@@ -202,11 +202,9 @@ get_cycles.exit47:                                ; preds = %bb.k, %bb.j, %bb.d,
   %i.bd = lshr i128 %i.bc, 64
   %i.be = trunc nuw i128 %i.bd to i64             ; 2 uses
   store i64 %i.be, ptr %3, align 8
-  %4 = and i128 %i.bc, 18446744073709551615
-  %5 = mul nuw nsw i128 %4, 1000000000
-  %6 = lshr i128 %5, 64
-  %7 = trunc nuw nsw i128 %6 to i64
-  store i64 %7, ptr %i.k, align 8
+  %4 = trunc i128 %i.bc to i64
+  %5 = tail call range(i64 0, 1000000000) i64 @llvm.umulh.i64(i64 %4, i64 1000000000)
+  store i64 %5, ptr %i.k, align 8
   %i.bf = load ptr, ptr %i.d, align 8
   %i.bg = getelementptr i8, ptr %i.bf, i64 72
   %i.bh = load i64, ptr %i.bg, align 8
@@ -378,6 +376,9 @@ declare i64 @llvm.read_register.i64(metadata) #10
 
 ; Function Attrs: nocallback nounwind
 declare void @llvm.write_register.i64(metadata, i64) #11
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umulh.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #12

@@ -202,11 +202,11 @@ bb.k:                                             ; preds = %bb.j, %.thread.i
   %i.br = sub nsw i32 32768, %i.bn
   %spec.select.i.i = select i1 %i.bq, i32 %i.br, i32 %i.bn
   %.0.i.i = select i1 %i.bo, i32 %i.bp, i32 %spec.select.i.i ; 3 uses
-  %i.bs = mul nsw i32 %.0.i.i, %.0.i.i
-  %i.bt = zext nneg i32 %i.bs to i64              ; 2 uses
-  %1 = mul nuw nsw i64 %i.bt, 1253300868
-  %2 = lshr i64 %1, 32
-  %3 = add nsw i64 %2, -691219193
+  %i.bs = mul nsw i32 %.0.i.i, %.0.i.i            ; 2 uses
+  %i.bt = zext nneg i32 %i.bs to i64
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.bs, i32 1253300868)
+  %2 = add nsw i32 %1, -691219193
+  %3 = sext i32 %2 to i64
   %i.bu = mul nsw i64 %3, %i.bt
   %i.bv = lshr i64 %i.bu, 32
   %i.bw = shl nsw i32 %.0.i.i, 8
@@ -607,6 +607,9 @@ declare ptr @av_ts_make_time_string2(ptr noundef, i64 noundef, i64) local_unname
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.fshl.i64(i64, i64, i64) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umulh.i32(i32, i32) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #9

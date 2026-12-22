@@ -198,19 +198,17 @@ bb.aa:                                            ; preds = %bb.a
   %i.z = mul i32 %i.y, -1640531527
   %i.aa = mul i32 %i.y, 826366246                 ; 2 uses
   %i.ab = xor i32 %i.z, %i.aa
-  %2 = zext i32 %i.ab to i64
-  %3 = mul nuw nsw i64 %2, 928
-  %4 = lshr i64 %3, 32
-  %i.ac = getelementptr inbounds nuw [2 x i8], ptr @10, i64 %4
+  %2 = tail call i32 @llvm.umulh.i32(i32 %i.ab, i32 928)
+  %3 = zext nneg i32 %2 to i64
+  %i.ac = getelementptr inbounds nuw [2 x i8], ptr @10, i64 %3
   %i.ad = load i16, ptr %i.ac, align 2, !noundef !4
   %i.ae = zext i16 %i.ad to i32
   %i.af = add i32 %i.y, %i.ae
   %i.ag = mul i32 %i.af, -1640531527
   %i.ah = xor i32 %i.ag, %i.aa
-  %5 = zext i32 %i.ah to i64
-  %6 = mul nuw nsw i64 %5, 928
-  %7 = lshr i64 %6, 32
-  %i.ai = getelementptr inbounds nuw [8 x i8], ptr @11, i64 %7 ; 2 uses
+  %4 = tail call i32 @llvm.umulh.i32(i32 %i.ah, i32 928)
+  %5 = zext nneg i32 %4 to i64
+  %i.ai = getelementptr inbounds nuw [8 x i8], ptr @11, i64 %5 ; 2 uses
   %i.aj = load i32, ptr %i.ai, align 4, !noundef !4
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
   %i.al = load i32, ptr %i.ak, align 4, !range !8, !noundef !4
@@ -247,19 +245,17 @@ bb.a:
   %i.a = mul i32 %0, -1640531527
   %i.b = mul i32 %0, 826366246                    ; 2 uses
   %i.c = xor i32 %i.a, %i.b
-  %1 = zext i32 %i.c to i64
-  %2 = mul nuw nsw i64 %1, 2501
-  %3 = lshr i64 %2, 32
-  %i.d = getelementptr inbounds nuw [2 x i8], ptr @12, i64 %3
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.c, i32 2501)
+  %2 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [2 x i8], ptr @12, i64 %2
   %i.e = load i16, ptr %i.d, align 2, !noundef !4
   %i.f = zext i16 %i.e to i32
   %i.g = add nuw nsw i32 %0, %i.f
   %i.h = mul i32 %i.g, -1640531527
   %i.i = xor i32 %i.h, %i.b
-  %4 = zext i32 %i.i to i64
-  %5 = mul nuw nsw i64 %4, 2501
-  %6 = lshr i64 %5, 32
-  %i.j = getelementptr inbounds nuw [4 x i8], ptr @13, i64 %6
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.i, i32 2501)
+  %4 = zext nneg i32 %3 to i64
+  %i.j = getelementptr inbounds nuw [4 x i8], ptr @13, i64 %4
   %i.k = load i32, ptr %i.j, align 4, !noundef !4
   %i.l = icmp eq i32 %0, %i.k
   ret i1 %i.l
@@ -273,19 +269,17 @@ _RINvNtCs7CqHJXwM7TD_21unicode_normalization12perfect_hash10mph_lookupmhNvNtB4_7
   %i.a = mul i32 %0, -1640531527
   %i.b = mul i32 %0, 826366246                    ; 2 uses
   %i.c = xor i32 %i.a, %i.b
-  %1 = zext i32 %i.c to i64
-  %2 = mul nuw nsw i64 %1, 934
-  %3 = lshr i64 %2, 32
-  %i.d = getelementptr inbounds nuw [2 x i8], ptr @14, i64 %3
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.c, i32 934)
+  %2 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [2 x i8], ptr @14, i64 %2
   %i.e = load i16, ptr %i.d, align 2, !alias.scope !17, !noundef !4
   %i.f = zext i16 %i.e to i32
   %i.g = add nuw nsw i32 %0, %i.f
   %i.h = mul i32 %i.g, -1640531527
   %i.i = xor i32 %i.h, %i.b
-  %4 = zext i32 %i.i to i64
-  %5 = mul nuw nsw i64 %4, 934
-  %6 = lshr i64 %5, 32
-  %i.j = getelementptr inbounds nuw [4 x i8], ptr @15, i64 %6
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.i, i32 934)
+  %4 = zext nneg i32 %3 to i64
+  %i.j = getelementptr inbounds nuw [4 x i8], ptr @15, i64 %4
   %i.k = load i32, ptr %i.j, align 4, !alias.scope !18, !noundef !4 ; 2 uses
   %i.l = lshr i32 %i.k, 8
   %i.m = icmp eq i32 %0, %i.l
@@ -302,19 +296,17 @@ _RINvNtCs7CqHJXwM7TD_21unicode_normalization12perfect_hash10mph_lookupTmTttEEINt
   %i.a = mul i32 %0, -1640531527
   %i.b = mul i32 %0, 826366246                    ; 2 uses
   %i.c = xor i32 %i.a, %i.b
-  %1 = zext i32 %i.c to i64
-  %2 = mul nuw nsw i64 %1, 2081
-  %3 = lshr i64 %2, 32
-  %i.d = getelementptr inbounds nuw [2 x i8], ptr @16, i64 %3
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.c, i32 2081)
+  %2 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [2 x i8], ptr @16, i64 %2
   %i.e = load i16, ptr %i.d, align 2, !alias.scope !23, !noundef !4
   %i.f = zext i16 %i.e to i32
   %i.g = add nuw nsw i32 %0, %i.f
   %i.h = mul i32 %i.g, -1640531527
   %i.i = xor i32 %i.h, %i.b
-  %4 = zext i32 %i.i to i64
-  %5 = mul nuw nsw i64 %4, 2081
-  %6 = lshr i64 %5, 32
-  %i.j = getelementptr inbounds nuw [8 x i8], ptr @17, i64 %6
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.i, i32 2081)
+  %4 = zext nneg i32 %3 to i64
+  %i.j = getelementptr inbounds nuw [8 x i8], ptr @17, i64 %4
   %.sroa.03.0.copyload.i = load i64, ptr %i.j, align 4, !alias.scope !24 ; 2 uses
   %.sroa.01.0.extract.trunc.i.i.i = trunc i64 %.sroa.03.0.copyload.i to i32
   %i.k = icmp eq i32 %0, %.sroa.01.0.extract.trunc.i.i.i
@@ -341,11 +333,11 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %bb.d, label %_RNCNvNtCs7CqHJXwM7TD_21unicode_normalization7lookups26canonical_fully_decomposed0B5_.exit, !prof !6
 
 bb.c:                                             ; preds = %bb.a
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef %i.m, i64 noundef 3450, i64 noundef 3450, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #6
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef %i.m, i64 noundef 3450, i64 noundef 3450, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #7
   unreachable
 
 bb.d:                                             ; preds = %bb.b
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.06.4.extract.trunc, i64 noundef %i.o, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #6
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.06.4.extract.trunc, i64 noundef %i.o, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #7
   unreachable
 
 _RNCNvNtCs7CqHJXwM7TD_21unicode_normalization7lookups26canonical_fully_decomposed0B5_.exit: ; preds = %bb.b
@@ -368,19 +360,17 @@ _RINvNtCs7CqHJXwM7TD_21unicode_normalization12perfect_hash10mph_lookupTmTttEEINt
   %i.a = mul i32 %0, -1640531527
   %i.b = mul i32 %0, 826366246                    ; 2 uses
   %i.c = xor i32 %i.a, %i.b
-  %1 = zext i32 %i.c to i64
-  %2 = mul nuw nsw i64 %1, 3848
-  %3 = lshr i64 %2, 32
-  %i.d = getelementptr inbounds nuw [2 x i8], ptr @18, i64 %3
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.c, i32 3848)
+  %2 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [2 x i8], ptr @18, i64 %2
   %i.e = load i16, ptr %i.d, align 2, !alias.scope !29, !noundef !4
   %i.f = zext i16 %i.e to i32
   %i.g = add nuw nsw i32 %0, %i.f
   %i.h = mul i32 %i.g, -1640531527
   %i.i = xor i32 %i.h, %i.b
-  %4 = zext i32 %i.i to i64
-  %5 = mul nuw nsw i64 %4, 3848
-  %6 = lshr i64 %5, 32
-  %i.j = getelementptr inbounds nuw [8 x i8], ptr @19, i64 %6
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.i, i32 3848)
+  %4 = zext nneg i32 %3 to i64
+  %i.j = getelementptr inbounds nuw [8 x i8], ptr @19, i64 %4
   %.sroa.03.0.copyload.i = load i64, ptr %i.j, align 4, !alias.scope !30 ; 2 uses
   %.sroa.01.0.extract.trunc.i.i.i = trunc i64 %.sroa.03.0.copyload.i to i32
   %i.k = icmp eq i32 %0, %.sroa.01.0.extract.trunc.i.i.i
@@ -407,11 +397,11 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %bb.d, label %_RNCNvNtCs7CqHJXwM7TD_21unicode_normalization7lookups30compatibility_fully_decomposed0B5_.exit, !prof !6
 
 bb.c:                                             ; preds = %bb.a
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef %i.m, i64 noundef 5771, i64 noundef 5771, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @6) #6
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef %i.m, i64 noundef 5771, i64 noundef 5771, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @6) #7
   unreachable
 
 bb.d:                                             ; preds = %bb.b
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.06.4.extract.trunc, i64 noundef %i.o, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @5) #6
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.06.4.extract.trunc, i64 noundef %i.o, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @5) #7
   unreachable
 
 _RNCNvNtCs7CqHJXwM7TD_21unicode_normalization7lookups30compatibility_fully_decomposed0B5_.exit: ; preds = %bb.b
@@ -434,19 +424,17 @@ _RINvNtCs7CqHJXwM7TD_21unicode_normalization12perfect_hash10mph_lookupmhNvNtB4_7
   %i.a = mul i32 %0, -1640531527
   %i.b = mul i32 %0, 826366246                    ; 2 uses
   %i.c = xor i32 %i.a, %i.b
-  %1 = zext i32 %i.c to i64
-  %2 = mul nuw nsw i64 %1, 1092
-  %3 = lshr i64 %2, 32
-  %i.d = getelementptr inbounds nuw [2 x i8], ptr @20, i64 %3
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.c, i32 1092)
+  %2 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [2 x i8], ptr @20, i64 %2
   %i.e = load i16, ptr %i.d, align 2, !alias.scope !35, !noundef !4
   %i.f = zext i16 %i.e to i32
   %i.g = add nuw nsw i32 %0, %i.f
   %i.h = mul i32 %i.g, -1640531527
   %i.i = xor i32 %i.h, %i.b
-  %4 = zext i32 %i.i to i64
-  %5 = mul nuw nsw i64 %4, 1092
-  %6 = lshr i64 %5, 32
-  %i.j = getelementptr inbounds nuw [4 x i8], ptr @21, i64 %6
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.i, i32 1092)
+  %4 = zext nneg i32 %3 to i64
+  %i.j = getelementptr inbounds nuw [4 x i8], ptr @21, i64 %4
   %i.k = load i32, ptr %i.j, align 4, !alias.scope !36, !noundef !4 ; 2 uses
   %i.l = lshr i32 %i.k, 8
   %i.m = icmp eq i32 %0, %i.l
@@ -464,19 +452,17 @@ _RINvNtCs7CqHJXwM7TD_21unicode_normalization12perfect_hash10mph_lookupTmTttEEINt
   %i.a = mul i32 %0, -1640531527
   %i.b = mul i32 %0, 826366246                    ; 2 uses
   %i.c = xor i32 %i.a, %i.b
-  %1 = zext i32 %i.c to i64
-  %2 = mul nuw nsw i64 %1, 1002
-  %3 = lshr i64 %2, 32
-  %i.d = getelementptr inbounds nuw [2 x i8], ptr @22, i64 %3
+  %1 = tail call i32 @llvm.umulh.i32(i32 %i.c, i32 1002)
+  %2 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [2 x i8], ptr @22, i64 %2
   %i.e = load i16, ptr %i.d, align 2, !alias.scope !41, !noundef !4
   %i.f = zext i16 %i.e to i32
   %i.g = add nuw nsw i32 %0, %i.f
   %i.h = mul i32 %i.g, -1640531527
   %i.i = xor i32 %i.h, %i.b
-  %4 = zext i32 %i.i to i64
-  %5 = mul nuw nsw i64 %4, 1002
-  %6 = lshr i64 %5, 32
-  %i.j = getelementptr inbounds nuw [8 x i8], ptr @23, i64 %6
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.i, i32 1002)
+  %4 = zext nneg i32 %3 to i64
+  %i.j = getelementptr inbounds nuw [8 x i8], ptr @23, i64 %4
   %.sroa.03.0.copyload.i = load i64, ptr %i.j, align 4, !alias.scope !42 ; 2 uses
   %.sroa.01.0.extract.trunc.i.i.i = trunc i64 %.sroa.03.0.copyload.i to i32
   %i.k = icmp eq i32 %0, %.sroa.01.0.extract.trunc.i.i.i
@@ -503,11 +489,11 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %bb.d, label %_RNCNvNtCs7CqHJXwM7TD_21unicode_normalization7lookups36cjk_compat_variants_fully_decomposed0B5_.exit, !prof !6
 
 bb.c:                                             ; preds = %bb.a
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef %i.m, i64 noundef 2004, i64 noundef 2004, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @9) #6
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef %i.m, i64 noundef 2004, i64 noundef 2004, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @9) #7
   unreachable
 
 bb.d:                                             ; preds = %bb.b
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.06.4.extract.trunc, i64 noundef %i.o, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #6
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.06.4.extract.trunc, i64 noundef %i.o, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #7
   unreachable
 
 _RNCNvNtCs7CqHJXwM7TD_21unicode_normalization7lookups36cjk_compat_variants_fully_decomposed0B5_.exit: ; preds = %bb.b
@@ -528,16 +514,20 @@ declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 nound
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
 declare void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 noundef, i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #4
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umulh.i32(i32, i32) #5
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #5
+declare void @llvm.experimental.noalias.scope.decl(metadata) #6
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(inaccessiblemem: readwrite) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #2 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #3 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #4 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #6 = { noreturn }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #7 = { noreturn }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

@@ -202,14 +202,10 @@ bb.ay:                                            ; preds = %bb.ax
   %i.gv = tail call i8 @llvm.umulh.i8(i8 %i.gu, i8 %.0.i369)
   store i8 %i.gv, ptr %i.dy, align 1, !tbaa !42
   %i.gw = load <4 x i8>, ptr %i.r, align 2, !tbaa !23
-  %3 = zext <4 x i8> %i.gw to <4 x i16>
-  %4 = zext i8 %.0.i369 to i16
-  %5 = insertelement <4 x i16> poison, i16 %4, i64 0
-  %6 = shufflevector <4 x i16> %5, <4 x i16> poison, <4 x i32> zeroinitializer
-  %7 = mul nuw <4 x i16> %6, %3
-  %8 = lshr <4 x i16> %7, splat (i16 8)
-  %9 = trunc nuw <4 x i16> %8 to <4 x i8>
-  store <4 x i8> %9, ptr %i.r, align 2, !tbaa !23
+  %.splatinsert = insertelement <4 x i8> poison, i8 %.0.i369, i64 0
+  %.splat = shufflevector <4 x i8> %.splatinsert, <4 x i8> poison, <4 x i32> zeroinitializer
+  %3 = tail call <4 x i8> @llvm.umulh.v4i8(<4 x i8> %i.gw, <4 x i8> %.splat)
+  store <4 x i8> %3, ptr %i.r, align 2, !tbaa !23
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.ay, %bb.ax
@@ -611,6 +607,9 @@ declare i32 @llvm.smax.i32(i32, i32) #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umax.i32(i32, i32) #4
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x i8> @llvm.umulh.v4i8(<4 x i8>, <4 x i8>) #4
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

@@ -205,12 +205,9 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.l = ptrtoint ptr %1 to i64                   ; 2 uses
-  %2 = zext i64 %i.l to i128
-  %3 = mul nuw i128 %2, 14181476777654086739
-  %4 = lshr i128 %3, 64
-  %5 = trunc nuw i128 %4 to i64
+  %2 = tail call i64 @llvm.umulh.i64(i64 %i.l, i64 -4265267296055464877)
   %i.m = mul i64 %i.l, -4265267296055464877
-  %i.n = xor i64 %i.m, %5
+  %i.n = xor i64 %2, %i.m
   %i.o = mul i64 %i.n, -4265267296055464877       ; 2 uses
   %i.p = lshr i64 %i.o, 14
   %i.q = and i64 %i.p, 255
@@ -325,12 +322,9 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.l = ptrtoint ptr %1 to i64                   ; 2 uses
-  %2 = zext i64 %i.l to i128
-  %3 = mul nuw i128 %2, 14181476777654086739
-  %4 = lshr i128 %3, 64
-  %5 = trunc nuw i128 %4 to i64
+  %2 = tail call i64 @llvm.umulh.i64(i64 %i.l, i64 -4265267296055464877)
   %i.m = mul i64 %i.l, -4265267296055464877
-  %i.n = xor i64 %i.m, %5
+  %i.n = xor i64 %2, %i.m
   %i.o = mul i64 %i.n, -4265267296055464877       ; 2 uses
   %i.p = lshr i64 %i.o, 14
   %i.q = and i64 %i.p, 255
@@ -446,12 +440,9 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.l = ptrtoint ptr %1 to i64                   ; 2 uses
-  %2 = zext i64 %i.l to i128
-  %3 = mul nuw i128 %2, 14181476777654086739
-  %4 = lshr i128 %3, 64
-  %5 = trunc nuw i128 %4 to i64
+  %2 = tail call i64 @llvm.umulh.i64(i64 %i.l, i64 -4265267296055464877)
   %i.m = mul i64 %i.l, -4265267296055464877
-  %i.n = xor i64 %i.m, %5
+  %i.n = xor i64 %2, %i.m
   %i.o = mul i64 %i.n, -4265267296055464877       ; 2 uses
   %i.p = lshr i64 %i.o, 14
   %i.q = and i64 %i.p, 255
@@ -555,12 +546,9 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a
   %i.m = ptrtoint ptr %1 to i64                   ; 2 uses
-  %5 = zext i64 %i.m to i128
-  %6 = mul nuw i128 %5, 14181476777654086739
-  %7 = lshr i128 %6, 64
-  %8 = trunc nuw i128 %7 to i64
+  %5 = tail call i64 @llvm.umulh.i64(i64 %i.m, i64 -4265267296055464877)
   %i.n = mul i64 %i.m, -4265267296055464877
-  %i.o = xor i64 %i.n, %8
+  %i.o = xor i64 %5, %i.n
   %i.p = mul i64 %i.o, -4265267296055464877       ; 2 uses
   %i.q = lshr i64 %i.p, 14
   %i.r = and i64 %i.q, 255
@@ -720,12 +708,9 @@ _ZNSt6vectorIN5folly18threadlocal_detail14ThreadEntrySet7ElementESaIS3_EE12empla
   store ptr %i.a, ptr %3, align 8, !tbaa !75, !alias.scope !188, !noalias !187
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31, !noalias !187
   %i.ck = ptrtoint ptr %1 to i64                  ; 2 uses
-  %9 = zext i64 %i.ck to i128
-  %10 = mul nuw i128 %9, 14181476777654086739
-  %11 = lshr i128 %10, 64
-  %12 = trunc nuw i128 %11 to i64
+  %6 = call i64 @llvm.umulh.i64(i64 %i.ck, i64 -4265267296055464877)
   %i.cl = mul i64 %i.ck, -4265267296055464877
-  %i.cm = xor i64 %i.cl, %12
+  %i.cm = xor i64 %6, %i.cl
   %i.cn = mul i64 %i.cm, -4265267296055464877     ; 2 uses
   %i.co = lshr i64 %i.cn, 14
   %i.cp = and i64 %i.co, 255
@@ -1128,12 +1113,9 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   %i.df = getelementptr i8, ptr %i.de, i64 16     ; 2 uses
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !64
   %i.dh = ptrtoint ptr %i.dg to i64               ; 2 uses
-  %8 = zext i64 %i.dh to i128
-  %9 = mul nuw i128 %8, 14181476777654086739
-  %10 = lshr i128 %9, 64
-  %11 = trunc nuw i128 %10 to i64
+  %8 = call i64 @llvm.umulh.i64(i64 %i.dh, i64 -4265267296055464877)
   %i.di = mul i64 %i.dh, -4265267296055464877
-  %i.dj = xor i64 %i.di, %11
+  %i.dj = xor i64 %8, %i.di
   %i.dk = mul i64 %i.dj, -4265267296055464877     ; 2 uses
   %i.dl = lshr i64 %i.dk, 14
   %i.dm = and i64 %i.dl, 255
@@ -1450,12 +1432,9 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   %i.n = load ptr, ptr %i.b, align 8, !tbaa !64   ; 2 uses
   %i.o = ptrtoint ptr %i.n to i64                 ; 2 uses
-  %5 = zext i64 %i.o to i128
-  %6 = mul nuw i128 %5, 14181476777654086739
-  %7 = lshr i128 %6, 64
-  %8 = trunc nuw i128 %7 to i64
+  %5 = tail call i64 @llvm.umulh.i64(i64 %i.o, i64 -4265267296055464877)
   %i.p = mul i64 %i.o, -4265267296055464877
-  %i.q = xor i64 %i.p, %8
+  %i.q = xor i64 %5, %i.p
   %i.r = mul i64 %i.q, -4265267296055464877       ; 2 uses
   %i.s = lshr i64 %i.r, 14
   %i.t = and i64 %i.s, 255
@@ -1612,12 +1591,9 @@ _ZNSt6vectorIN5folly18threadlocal_detail14ThreadEntrySet7ElementESaIS3_EE9push_b
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31, !noalias !231
   %i.ck = load ptr, ptr %i.b, align 8, !tbaa !64, !noalias !233
   %i.cl = ptrtoint ptr %i.ck to i64               ; 2 uses
-  %9 = zext i64 %i.cl to i128
-  %10 = mul nuw i128 %9, 14181476777654086739
-  %11 = lshr i128 %10, 64
-  %12 = trunc nuw i128 %11 to i64
+  %6 = tail call i64 @llvm.umulh.i64(i64 %i.cl, i64 -4265267296055464877)
   %i.cm = mul i64 %i.cl, -4265267296055464877
-  %i.cn = xor i64 %i.cm, %12
+  %i.cn = xor i64 %6, %i.cm
   %i.co = mul i64 %i.cn, -4265267296055464877     ; 2 uses
   %i.cp = lshr i64 %i.co, 14
   %i.cq = and i64 %i.cp, 255
@@ -1666,12 +1642,9 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a
   %i.m = ptrtoint ptr %2 to i64                   ; 2 uses
-  %7 = zext i64 %i.m to i128
-  %8 = mul nuw i128 %7, 14181476777654086739
-  %9 = lshr i128 %8, 64
-  %10 = trunc nuw i128 %9 to i64
+  %7 = tail call i64 @llvm.umulh.i64(i64 %i.m, i64 -4265267296055464877)
   %i.n = mul i64 %i.m, -4265267296055464877
-  %i.o = xor i64 %i.n, %10
+  %i.o = xor i64 %7, %i.n
   %i.p = mul i64 %i.o, -4265267296055464877       ; 2 uses
   %i.q = lshr i64 %i.p, 14
   %i.r = and i64 %i.q, 255
@@ -1763,12 +1736,9 @@ _ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyIPNS_18threadlocal_d
 
 bb.h:                                             ; preds = %_ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyIPNS_18threadlocal_detail11ThreadEntryEmvvvEEE4findERKS6_.exit.thread69
   %i.bh = ptrtoint ptr %2 to i64                  ; 2 uses
-  %11 = zext i64 %i.bh to i128
-  %12 = mul nuw i128 %11, 14181476777654086739
-  %13 = lshr i128 %12, 64
-  %14 = trunc nuw i128 %13 to i64
+  %8 = tail call i64 @llvm.umulh.i64(i64 %i.bh, i64 -4265267296055464877)
   %i.bi = mul i64 %i.bh, -4265267296055464877
-  %i.bj = xor i64 %i.bi, %14
+  %i.bj = xor i64 %8, %i.bi
   %i.bk = mul i64 %i.bj, -4265267296055464877     ; 2 uses
   %i.bl = lshr i64 %i.bk, 14
   %i.bm = and i64 %i.bl, 255
@@ -1854,12 +1824,9 @@ bb.l:                                             ; preds = %_ZN5folly3f146detai
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #31, !noalias !240
   %i.cp = load ptr, ptr %i.co, align 8, !tbaa !64, !noalias !242
   %i.cq = ptrtoint ptr %i.cp to i64               ; 2 uses
-  %15 = zext i64 %i.cq to i128
-  %16 = mul nuw i128 %15, 14181476777654086739
-  %17 = lshr i128 %16, 64
-  %18 = trunc nuw i128 %17 to i64
+  %9 = call i64 @llvm.umulh.i64(i64 %i.cq, i64 -4265267296055464877)
   %i.cr = mul i64 %i.cq, -4265267296055464877
-  %i.cs = xor i64 %i.cr, %18
+  %i.cs = xor i64 %9, %i.cr
   %i.ct = mul i64 %i.cs, -4265267296055464877     ; 2 uses
   %i.cu = lshr i64 %i.ct, 14
   %i.cv = and i64 %i.cu, 255
@@ -2262,12 +2229,9 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.m
   %i.be = getelementptr inbounds nuw i8, ptr %i.at, i64 24
   %i.bf = ptrtoint ptr %0 to i64                  ; 2 uses
-  %4 = zext i64 %i.bf to i128
-  %5 = mul nuw i128 %4, 14181476777654086739
-  %6 = lshr i128 %5, 64
-  %7 = trunc nuw i128 %6 to i64
+  %4 = call i64 @llvm.umulh.i64(i64 %i.bf, i64 -4265267296055464877)
   %i.bg = mul i64 %i.bf, -4265267296055464877
-  %i.bh = xor i64 %i.bg, %7
+  %i.bh = xor i64 %4, %i.bg
   %i.bi = mul i64 %i.bh, -4265267296055464877     ; 2 uses
   %i.bj = lshr i64 %i.bi, 14
   %i.bk = and i64 %i.bj, 255
@@ -2639,12 +2603,9 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.h
   %i.am = getelementptr inbounds nuw i8, ptr %i.ah, i64 24
   %i.an = ptrtoint ptr %0 to i64                  ; 2 uses
-  %5 = zext i64 %i.an to i128
-  %6 = mul nuw i128 %5, 14181476777654086739
-  %7 = lshr i128 %6, 64
-  %8 = trunc nuw i128 %7 to i64
+  %5 = call i64 @llvm.umulh.i64(i64 %i.an, i64 -4265267296055464877)
   %i.ao = mul i64 %i.an, -4265267296055464877
-  %i.ap = xor i64 %i.ao, %8
+  %i.ap = xor i64 %5, %i.ao
   %i.aq = mul i64 %i.ap, -4265267296055464877     ; 2 uses
   %i.ar = lshr i64 %i.aq, 14
   %i.as = and i64 %i.ar, 255
@@ -2757,12 +2718,9 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %_ZNK5folly18threadlocal_detail14ThreadEntrySet8containsEPNS0_11ThreadEntryE.exit.thread32
   %i.cu = getelementptr inbounds nuw i8, ptr %i.cj, i64 24
   %i.cv = ptrtoint ptr %0 to i64                  ; 2 uses
-  %9 = zext i64 %i.cv to i128
-  %10 = mul nuw i128 %9, 14181476777654086739
-  %11 = lshr i128 %10, 64
-  %12 = trunc nuw i128 %11 to i64
+  %6 = call i64 @llvm.umulh.i64(i64 %i.cv, i64 -4265267296055464877)
   %i.cw = mul i64 %i.cv, -4265267296055464877
-  %i.cx = xor i64 %i.cw, %12
+  %i.cx = xor i64 %6, %i.cw
   %i.cy = mul i64 %i.cx, -4265267296055464877     ; 2 uses
   %i.cz = lshr i64 %i.cy, 14
   %i.da = and i64 %i.cz, 255
@@ -2993,20 +2951,23 @@ bb.a:
   ret void
 }
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umulh.i64(i64, i64) #38
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #38
+declare void @llvm.experimental.noalias.scope.decl(metadata) #39
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #39
+declare i64 @llvm.umax.i64(i64, i64) #38
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #39
+declare i64 @llvm.umin.i64(i64, i64) #38
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.cttz.i16(i16, i1 immarg) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #39
+declare i32 @llvm.umin.i32(i32, i32) #38
 
 attributes #0 = { mustprogress norecurse nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { noinline noreturn nounwind uwtable "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -3046,8 +3007,8 @@ attributes #34 = { cold mustprogress noinline nounwind optsize uwtable "min-lega
 attributes #35 = { nofree nounwind }
 attributes #36 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #37 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #38 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #39 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #38 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #39 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
 attributes #40 = { noreturn nounwind }
 attributes #41 = { noreturn }
 attributes #42 = { builtin allocsize(0) }

@@ -205,11 +205,8 @@ bb.cc:                                            ; preds = %bb.cb
   %i.awd = icmp ugt i32 %i.awc, 65534
   %i.awe = add i32 %i.awc, -65535
   %spec.select.i.i.i.i = select i1 %i.awd, i32 %i.awe, i32 %i.awc ; 4 uses
-  %5 = sext i32 %spec.select.i.i.i.i to i64
-  %6 = mul nsw i64 %5, 477218589
-  %7 = lshr i64 %6, 32
-  %8 = trunc nuw i64 %7 to i32
-  %.neg.i.i.i.i = mul i32 %8, -9
+  %5 = call range(i32 -238609295, 238609295) i32 @llvm.smulh.i32(i32 range(i32 0, -65535) %spec.select.i.i.i.i, i32 477218589)
+  %.neg.i.i.i.i = mul i32 %5, -9
   %i.awf = add i32 %.neg.i.i.i.i, %spec.select.i.i.i.i
   %i.awg = zext i32 %i.awf to i64
   %i.awh = getelementptr inbounds nuw [8 x i8], ptr @pRNG.div_tbl, i64 %i.awg ; 2 uses
@@ -612,11 +609,8 @@ aw_pulse_set2.exit.thread.i.i.i:                  ; preds = %bb.dj, %bb.da
   %i.bid = icmp ugt i32 %i.bic, 65534
   %i.bie = add i32 %i.bic, -65535
   %spec.select.i119.i.i.i = select i1 %i.bid, i32 %i.bie, i32 %i.bic ; 4 uses
-  %9 = sext i32 %spec.select.i119.i.i.i to i64
-  %10 = mul nsw i64 %9, 477218589
-  %11 = lshr i64 %10, 32
-  %12 = trunc nuw i64 %11 to i32
-  %.neg.i120.i.i.i = mul i32 %12, -9
+  %6 = call range(i32 -238609295, 238609295) i32 @llvm.smulh.i32(i32 range(i32 0, -65535) %spec.select.i119.i.i.i, i32 477218589)
+  %.neg.i120.i.i.i = mul i32 %6, -9
   %i.bif = add i32 %.neg.i120.i.i.i, %spec.select.i119.i.i.i
   %i.big = zext i32 %i.bif to i64
   %i.bih = getelementptr inbounds nuw [8 x i8], ptr @pRNG.div_tbl, i64 %i.big ; 2 uses
@@ -1017,6 +1011,9 @@ declare i32 @llvm.bswap.i32(i32) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smulh.i32(i32, i32) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umulh.i32(i32, i32) #9

@@ -206,28 +206,26 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.va = and i128 %i.ug, 18446744073709551615
   %i.vb = mul nuw i128 %i.va, 10000000000000000000 ; 2 uses
   %i.vc = lshr i128 %i.vb, 64
-  %i.vd = trunc nuw i128 %i.vc to i64
+  %6 = trunc nuw i128 %i.vc to i64
+  %i.vd = trunc i128 %i.vb to i64
   %i.ve = zext i64 %i.us to i128
   %i.vf = mul nuw i128 %i.ve, 10000000000000000000 ; 2 uses
   %i.vg = lshr i128 %i.vf, 64
   %i.vh = trunc nuw i128 %i.vg to i64
   %i.vi = trunc i128 %i.vf to i64
-  %i.vj = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.vi, i64 %i.vd) ; 2 uses
+  %i.vj = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.vi, i64 %6) ; 2 uses
   %i.vk = extractvalue { i64, i1 } %i.vj, 1
   %i.vl = extractvalue { i64, i1 } %i.vj, 0
   %i.vm = zext i1 %i.vk to i64
   %i.vn = add i64 %i.uz, %i.vh
   %i.vo = add i64 %i.vn, %i.vm
-  %6 = and i128 %i.vb, 18446744073709027328
-  %7 = mul nuw nsw i128 %6, 1000
-  %8 = lshr i128 %7, 64
-  %9 = trunc nuw nsw i128 %8 to i64
+  %7 = tail call i64 @llvm.umulh.i64(i64 %i.vd, i64 1000)
   %i.vp = zext i64 %i.vl to i128
   %i.vq = mul nuw nsw i128 %i.vp, 1000            ; 2 uses
   %i.vr = lshr i128 %i.vq, 64
   %i.vs = trunc nuw nsw i128 %i.vr to i64
   %i.vt = trunc i128 %i.vq to i64
-  %i.vu = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.vt, i64 %9)
+  %i.vu = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.vt, i64 %7)
   %i.vv = extractvalue { i64, i1 } %i.vu, 1
   %i.vw = zext i1 %i.vv to i64
   %i.vx = add nuw nsw i64 %i.vw, %i.vs
@@ -291,10 +289,10 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE13discard_upperImEEvT_Pmm
   %i.xc = mul i64 %i.uv, %spec.select.i
   %i.xd = zext i64 %spec.select.i to i128         ; 2 uses
   %i.xe = and i128 %i.ug, 18446744073709551615
-  %i.xf = mul nuw i128 %i.xe, %i.xd               ; 3 uses
+  %i.xf = mul nuw i128 %i.xe, %i.xd               ; 2 uses
   %i.xg = lshr i128 %i.xf, 64
   %i.xh = trunc nuw i128 %i.xg to i64
-  %i.xi = trunc i128 %i.xf to i64
+  %i.xi = trunc i128 %i.xf to i64                 ; 3 uses
   store i64 %i.xi, ptr %i.uc, align 16, !tbaa !15
   %i.xj = zext i64 %i.us to i128
   %i.xk = mul nuw i128 %i.xj, %i.xd               ; 2 uses
@@ -310,20 +308,17 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE13discard_upperImEEvT_Pmm
   %i.xt = add i64 %i.xs, %i.xr                    ; 2 uses
   store i64 %i.xt, ptr %i.e, align 16, !tbaa !15
   %i.xu = icmp samesign ult i32 %i.qb, 10
-  %10 = and i128 %i.xf, 18446744073709551615      ; 2 uses
   %i.xv = zext i64 %i.xq to i128                  ; 2 uses
   %i.xw = zext i64 %i.xt to i128                  ; 2 uses
   br i1 %i.xu, label %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1259, label %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1256
 
 _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1259: ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE13discard_upperImEEvT_Pmm.exit1227
-  %11 = mul nuw nsw i128 %10, 1000000000
-  %12 = lshr i128 %11, 64
-  %13 = trunc nuw nsw i128 %12 to i64
+  %8 = tail call i64 @llvm.umulh.i64(i64 %i.xi, i64 1000000000)
   %i.xx = mul nuw nsw i128 %i.xv, 1000000000      ; 2 uses
   %i.xy = lshr i128 %i.xx, 64
   %i.xz = trunc nuw nsw i128 %i.xy to i64
   %i.ya = trunc i128 %i.xx to i64
-  %i.yb = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.ya, i64 %13)
+  %i.yb = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.ya, i64 %8)
   %i.yc = extractvalue { i64, i1 } %i.yb, 1
   %i.yd = zext i1 %i.yc to i64
   %i.ye = add nuw nsw i64 %i.yd, %i.xz
@@ -386,14 +381,12 @@ bb.ea:                                            ; preds = %bb.dz, %bb.dy
   br i1 %i.zk, label %.lr.ph2536, label %.loopexit, !llvm.loop !45
 
 _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1256: ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE13discard_upperImEEvT_Pmm.exit1227
-  %14 = mul nuw nsw i128 %10, 10000000000000000
-  %15 = lshr i128 %14, 64
-  %16 = trunc nuw nsw i128 %15 to i64
+  %9 = tail call i64 @llvm.umulh.i64(i64 %i.xi, i64 10000000000000000)
   %i.zl = mul nuw nsw i128 %i.xv, 10000000000000000 ; 2 uses
   %i.zm = lshr i128 %i.zl, 64
   %i.zn = trunc nuw nsw i128 %i.zm to i64
   %i.zo = trunc i128 %i.zl to i64
-  %i.zp = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.zo, i64 %16)
+  %i.zp = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.zo, i64 %9)
   %i.zq = extractvalue { i64, i1 } %i.zp, 1
   %i.zr = zext i1 %i.zq to i64
   %i.zs = add nuw nsw i64 %i.zr, %i.zn
@@ -463,10 +456,10 @@ bb.eb:                                            ; preds = %._crit_edge2529
 
 _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1253: ; preds = %bb.dw
   %i.abf = and i128 %i.ug, 18446744073709551615
-  %i.abg = mul nuw nsw i128 %i.abf, 1000000       ; 3 uses
+  %i.abg = mul nuw nsw i128 %i.abf, 1000000       ; 2 uses
   %i.abh = lshr i128 %i.abg, 64
   %i.abi = trunc nuw nsw i128 %i.abh to i64
-  %i.abj = trunc i128 %i.abg to i64
+  %i.abj = trunc i128 %i.abg to i64               ; 2 uses
   store i64 %i.abj, ptr %i.uc, align 16, !tbaa !15
   %i.abk = zext i64 %i.us to i128
   %i.abl = mul nuw nsw i128 %i.abk, 1000000       ; 2 uses
@@ -490,16 +483,13 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.acc = zext i1 %i.aca to i64
   %i.acd = add nuw nsw i64 %i.acc, %i.abx         ; 6 uses
   store i64 %i.acb, ptr %i.e, align 16, !tbaa !15
-  %17 = and i128 %i.abg, 18446744073709551552
-  %18 = mul nuw nsw i128 %17, 10000000000000000
-  %19 = lshr i128 %18, 64
-  %20 = trunc nuw nsw i128 %19 to i64
+  %10 = tail call i64 @llvm.umulh.i64(i64 %i.abj, i64 10000000000000000)
   %i.ace = zext i64 %i.abr to i128
   %i.acf = mul nuw nsw i128 %i.ace, 10000000000000000 ; 2 uses
   %i.acg = lshr i128 %i.acf, 64
   %i.ach = trunc nuw nsw i128 %i.acg to i64
   %i.aci = trunc i128 %i.acf to i64
-  %i.acj = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aci, i64 %20)
+  %i.acj = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aci, i64 %10)
   %i.ack = extractvalue { i64, i1 } %i.acj, 1
   %i.acl = zext i1 %i.ack to i64
   %i.acm = add nuw nsw i64 %i.acl, %i.ach
@@ -620,28 +610,26 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.aem = and i128 %i.ug, 18446744073709551615
   %i.aen = mul nuw i128 %i.aem, 10000000000000000000 ; 2 uses
   %i.aeo = lshr i128 %i.aen, 64
-  %i.aep = trunc nuw i128 %i.aeo to i64
+  %11 = trunc nuw i128 %i.aeo to i64
+  %i.aep = trunc i128 %i.aen to i64
   %i.aeq = zext i64 %i.us to i128
   %i.aer = mul nuw i128 %i.aeq, 10000000000000000000 ; 2 uses
   %i.aes = lshr i128 %i.aer, 64
   %i.aet = trunc nuw i128 %i.aes to i64
   %i.aeu = trunc i128 %i.aer to i64
-  %i.aev = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aeu, i64 %i.aep) ; 2 uses
+  %i.aev = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aeu, i64 %11) ; 2 uses
   %i.aew = extractvalue { i64, i1 } %i.aev, 1
   %i.aex = extractvalue { i64, i1 } %i.aev, 0
   %i.aey = zext i1 %i.aew to i64
   %i.aez = add i64 %i.ael, %i.aet
   %i.afa = add i64 %i.aez, %i.aey
-  %21 = and i128 %i.aen, 18446744073709027328
-  %22 = mul nuw nsw i128 %21, 2000
-  %23 = lshr i128 %22, 64
-  %24 = trunc nuw nsw i128 %23 to i64
+  %12 = tail call i64 @llvm.umulh.i64(i64 %i.aep, i64 2000)
   %i.afb = zext i64 %i.aex to i128
   %i.afc = mul nuw nsw i128 %i.afb, 2000          ; 2 uses
   %i.afd = lshr i128 %i.afc, 64
   %i.afe = trunc nuw nsw i128 %i.afd to i64
   %i.aff = trunc i128 %i.afc to i64
-  %i.afg = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aff, i64 %24)
+  %i.afg = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aff, i64 %12)
   %i.afh = extractvalue { i64, i1 } %i.afg, 1
   %i.afi = zext i1 %i.afh to i64
   %i.afj = add nuw nsw i64 %i.afi, %i.afe
@@ -661,12 +649,12 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
 
 bb.ek:                                            ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerIiEET_S5_Pmm.exit
   %i.afw = icmp eq i32 %.910062063, 1
-  %i.afx = mul i32 %i.afu, 42949673               ; 2 uses
-  %25 = zext i32 %i.afx to i64                    ; 2 uses
+  %i.afx = mul i32 %i.afu, 42949673               ; 3 uses
   br i1 %i.afw, label %bb.el, label %bb.eo
 
 bb.el:                                            ; preds = %bb.ek
-  %i.afy = mul nuw nsw i64 %25, 10                ; 2 uses
+  %13 = zext i32 %i.afx to i64
+  %i.afy = mul nuw nsw i64 %13, 10                ; 2 uses
   %i.afz = lshr i64 %i.afy, 32
   %i.aga = trunc nuw nsw i64 %i.afz to i32        ; 4 uses
   %i.agb = icmp ult i32 %i.px, 264
@@ -700,8 +688,7 @@ _ZN5boost8charconv6detailL42check_rounding_condition_inside_subsegmentIbJETnNSt9
   br i1 %.not2409, label %.thread2077.sink.split, label %.thread1981.sink.split
 
 bb.eo:                                            ; preds = %bb.ek
-  %26 = mul nuw nsw i64 %25, 100
-  %27 = lshr i64 %26, 32                          ; 2 uses
+  %14 = tail call i32 @llvm.umulh.i32(i32 %i.afx, i32 100) ; 2 uses
   %i.agm = icmp eq i32 %.910062063, 0
   br i1 %i.agm, label %bb.ep, label %bb.ew
 
@@ -728,7 +715,7 @@ _ZN5boost8charconv6detail18has_further_digitsILj1ELj0ENS1_24extended_cache_long_
   br i1 %i.agu, label %.thread2010.sink.split, label %_ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_next_subsegmentINS1_32uint_with_known_number_of_digitsILj2ELb1EEEbJETnNSt9enable_ifIXsr3std7is_sameIT0_bEE5valueEbE4typeELb1EEEbjT_S6_DpT1_.exit
 
 _ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_next_subsegmentINS1_32uint_with_known_number_of_digitsILj2ELb1EEEbJETnNSt9enable_ifIXsr3std7is_sameIT0_bEE5valueEbE4typeELb1EEEbjT_S6_DpT1_.exit: ; preds = %_ZN5boost8charconv6detail18has_further_digitsILj1ELj0ENS1_24extended_cache_long_implILb1EEEEEbmiRiNS1_6uconstIXT_EEENS6_IXT0_EEE.exit1368
-  %i.agv = icmp eq i64 %27, 50
+  %i.agv = icmp eq i32 %14, 50
   %i.agw = and i32 %.69382064, 1
   %i.agx = or i32 %.0.i.i1367, %i.agw
   %i.agy = icmp ne i32 %i.agx, 0
@@ -737,10 +724,8 @@ _ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_ne
   br i1 %cond.fr2107, label %.thread2010.sink.split, label %.thread2095.sink.split
 
 bb.es:                                            ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerIiEET_S5_Pmm.exit
-  %i.aha = mul i32 %i.afu, 429496730              ; 2 uses
-  %28 = zext i32 %i.aha to i64
-  %29 = mul nuw nsw i64 %28, 10
-  %30 = lshr i64 %29, 32                          ; 2 uses
+  %i.aha = mul i32 %i.afu, 429496730
+  %15 = tail call i32 @llvm.umulh.i32(i32 %i.aha, i32 10) ; 3 uses
   %.not1110 = icmp eq i32 %.910062063, 0
   br i1 %.not1110, label %bb.et, label %bb.ew
 
@@ -763,11 +748,11 @@ bb.ev:                                            ; preds = %bb.eu
 
 _ZN5boost8charconv6detail18has_further_digitsILj1ELj0ENS1_24extended_cache_long_implILb1EEEEEbmiRiNS1_6uconstIXT_EEENS6_IXT0_EEE.exit1371: ; preds = %bb.et, %bb.eu, %bb.ev
   %.0.i.i1370 = phi i32 [ %i.ahh, %bb.ev ], [ 1, %bb.et ], [ 0, %bb.eu ]
-  %i.ahi = icmp ugt i32 %i.aha, -1717986919
+  %i.ahi = icmp samesign ugt i32 %15, 5
   br i1 %i.ahi, label %.thread2010.sink.split, label %_ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_next_subsegmentINS1_32uint_with_known_number_of_digitsILj1ELb1EEEbJETnNSt9enable_ifIXsr3std7is_sameIT0_bEE5valueEbE4typeELb1EEEbjT_S6_DpT1_.exit
 
 _ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_next_subsegmentINS1_32uint_with_known_number_of_digitsILj1ELb1EEEbJETnNSt9enable_ifIXsr3std7is_sameIT0_bEE5valueEbE4typeELb1EEEbjT_S6_DpT1_.exit: ; preds = %_ZN5boost8charconv6detail18has_further_digitsILj1ELj0ENS1_24extended_cache_long_implILb1EEEEEbmiRiNS1_6uconstIXT_EEENS6_IXT0_EEE.exit1371
-  %i.ahj = icmp eq i64 %30, 5
+  %i.ahj = icmp eq i32 %15, 5
   %i.ahk = and i32 %.69382064, 1
   %i.ahl = or i32 %.0.i.i1370, %i.ahk
   %i.ahm = icmp ne i32 %i.ahl, 0
@@ -776,8 +761,7 @@ _ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_ne
   br i1 %cond.fr2115, label %.thread2010.sink.split, label %.thread2095.sink.split
 
 bb.ew:                                            ; preds = %bb.es, %bb.eo
-  %.10942.in = phi i64 [ %27, %bb.eo ], [ %30, %bb.es ]
-  %.10942 = trunc nuw nsw i64 %.10942.in to i32   ; 3 uses
+  %.10942 = phi i32 [ %14, %bb.eo ], [ %15, %bb.es ] ; 3 uses
   %i.aho = icmp ult i32 %i.px, 264
   %i.ahp = add nsw i32 %i.qf, %i.qa
   %i.ahq = icmp slt i32 %i.ahp, 0
@@ -829,28 +813,26 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.aig = and i128 %i.ug, 18446744073709551615
   %i.aih = mul nuw i128 %i.aig, %i.aif            ; 2 uses
   %i.aii = lshr i128 %i.aih, 64
-  %i.aij = trunc nuw i128 %i.aii to i64
+  %16 = trunc nuw i128 %i.aii to i64
+  %i.aij = trunc i128 %i.aih to i64
   %i.aik = zext i64 %i.us to i128
   %i.ail = mul nuw i128 %i.aik, %i.aif            ; 2 uses
   %i.aim = lshr i128 %i.ail, 64
   %i.ain = trunc nuw i128 %i.aim to i64
   %i.aio = trunc i128 %i.ail to i64
-  %i.aip = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aio, i64 %i.aij) ; 2 uses
+  %i.aip = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aio, i64 %16) ; 2 uses
   %i.aiq = extractvalue { i64, i1 } %i.aip, 1
   %i.air = extractvalue { i64, i1 } %i.aip, 0
   %i.ais = zext i1 %i.aiq to i64
   %i.ait = add i64 %i.aie, %i.ain
   %i.aiu = add i64 %i.ait, %i.ais
-  %31 = and i128 %i.aih, 18446744073709551615
-  %32 = mul nuw nsw i128 %31, 2000000000
-  %33 = lshr i128 %32, 64
-  %34 = trunc nuw nsw i128 %33 to i64
+  %17 = tail call i64 @llvm.umulh.i64(i64 %i.aij, i64 2000000000)
   %i.aiv = zext i64 %i.air to i128
   %i.aiw = mul nuw nsw i128 %i.aiv, 2000000000    ; 2 uses
   %i.aix = lshr i128 %i.aiw, 64
   %i.aiy = trunc nuw nsw i128 %i.aix to i64
   %i.aiz = trunc i128 %i.aiw to i64
-  %i.aja = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aiz, i64 %34)
+  %i.aja = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.aiz, i64 %17)
   %i.ajb = extractvalue { i64, i1 } %i.aja, 1
   %i.ajc = zext i1 %i.ajb to i64
   %i.ajd = add nuw nsw i64 %i.ajc, %i.aiy
@@ -1253,17 +1235,14 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.avd = phi i32 [ %i.aty, %bb.gy ], [ %i.auu, %.lr.ph2503 ] ; 10 uses
   %.45.lcssa = phi ptr [ %.44, %bb.gy ], [ %i.ava, %.lr.ph2503 ] ; 7 uses
   %i.ave = load i64, ptr %i.uc, align 16, !tbaa !15
-  %35 = zext i64 %i.ave to i128
-  %36 = mul nuw nsw i128 %35, 1000000000
-  %37 = lshr i128 %36, 64
-  %38 = trunc nuw nsw i128 %37 to i64
+  %18 = tail call i64 @llvm.umulh.i64(i64 %i.ave, i64 1000000000)
   %i.avf = load i64, ptr %i.uj, align 8, !tbaa !15
   %i.avg = zext i64 %i.avf to i128
   %i.avh = mul nuw nsw i128 %i.avg, 1000000000    ; 2 uses
   %i.avi = lshr i128 %i.avh, 64
   %i.avj = trunc nuw nsw i128 %i.avi to i64
   %i.avk = trunc i128 %i.avh to i64
-  %i.avl = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.avk, i64 %38)
+  %i.avl = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.avk, i64 %18)
   %i.avm = extractvalue { i64, i1 } %i.avl, 1
   %i.avn = zext i1 %i.avm to i64
   %i.avo = add nuw nsw i64 %i.avn, %i.avj
@@ -1666,17 +1645,14 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.blu = getelementptr inbounds nuw i8, ptr %.59, i64 16 ; 6 uses
   %i.blv = add nsw i32 %.221019, -16              ; 5 uses
   %i.blw = load i64, ptr %i.uc, align 16, !tbaa !15
-  %39 = zext i64 %i.blw to i128
-  %40 = mul nuw nsw i128 %39, 2000000
-  %41 = lshr i128 %40, 64
-  %42 = trunc nuw nsw i128 %41 to i64
+  %19 = tail call i64 @llvm.umulh.i64(i64 %i.blw, i64 2000000)
   %i.blx = load i64, ptr %i.uj, align 8, !tbaa !15
   %i.bly = zext i64 %i.blx to i128
   %i.blz = mul nuw nsw i128 %i.bly, 2000000       ; 2 uses
   %i.bma = lshr i128 %i.blz, 64
   %i.bmb = trunc nuw nsw i128 %i.bma to i64
   %i.bmc = trunc i128 %i.blz to i64
-  %i.bmd = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.bmc, i64 %42)
+  %i.bmd = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.bmc, i64 %19)
   %i.bme = extractvalue { i64, i1 } %i.bmd, 1
   %i.bmf = zext i1 %i.bme to i64
   %i.bmg = add nuw nsw i64 %i.bmf, %i.bmb
@@ -1863,17 +1839,14 @@ _ZN5boost8charconv6detailL42check_rounding_condition_inside_subsegmentIbJETnNSt9
 
 bb.ju:                                            ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE8generateImEET_S5_Pmm.exit
   %i.bpt = load i64, ptr %i.uc, align 16, !tbaa !15
-  %43 = zext i64 %i.bpt to i128
-  %44 = mul nuw nsw i128 %43, 1000000
-  %45 = lshr i128 %44, 64
-  %46 = trunc nuw nsw i128 %45 to i64
+  %20 = tail call i64 @llvm.umulh.i64(i64 %i.bpt, i64 1000000)
   %i.bpu = load i64, ptr %i.uj, align 8, !tbaa !15
   %i.bpv = zext i64 %i.bpu to i128
   %i.bpw = mul nuw nsw i128 %i.bpv, 1000000       ; 2 uses
   %i.bpx = lshr i128 %i.bpw, 64
   %i.bpy = trunc nuw nsw i128 %i.bpx to i64
   %i.bpz = trunc i128 %i.bpw to i64
-  %i.bqa = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.bpz, i64 %46)
+  %i.bqa = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.bpz, i64 %20)
   %i.bqb = extractvalue { i64, i1 } %i.bqa, 1
   %i.bqc = zext i1 %i.bqb to i64
   %i.bqd = add nuw nsw i64 %i.bqc, %i.bpy
@@ -1916,21 +1889,19 @@ bb.ju:                                            ; preds = %_ZN5boost8charconv6
   br label %bb.ik, !llvm.loop !52
 
 bb.jv:                                            ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE13discard_upperImEEvT_Pmm.exit
-  %47 = icmp sgt i32 %.221019, 8
-  %48 = and i128 %i.bic, 18446744073709551615     ; 2 uses
+  %21 = trunc i128 %i.bic to i64                  ; 2 uses
+  %22 = icmp sgt i32 %.221019, 8
   %i.bri = zext i64 %i.bin to i128                ; 2 uses
   %i.brj = zext i64 %i.biq to i128                ; 2 uses
-  br i1 %47, label %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1238, label %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit
+  br i1 %22, label %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1238, label %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit
 
 _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1238: ; preds = %bb.jv
-  %49 = mul nuw nsw i128 %48, 20000000000000000
-  %50 = lshr i128 %49, 64
-  %51 = trunc nuw nsw i128 %50 to i64
+  %23 = tail call i64 @llvm.umulh.i64(i64 %21, i64 20000000000000000)
   %i.brk = mul nuw nsw i128 %i.bri, 20000000000000000 ; 2 uses
   %i.brl = lshr i128 %i.brk, 64
   %i.brm = trunc nuw nsw i128 %i.brl to i64
   %i.brn = trunc i128 %i.brk to i64
-  %i.bro = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.brn, i64 %51)
+  %i.bro = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.brn, i64 %23)
   %i.brp = extractvalue { i64, i1 } %i.bro, 1
   %i.brq = zext i1 %i.brp to i64
   %i.brr = add nuw nsw i64 %i.brq, %i.brm
@@ -2168,14 +2139,12 @@ _ZN5boost8charconv6detail18has_further_digitsILj0ELj6ENS1_24extended_cache_long_
   br i1 %.0.i1275, label %.thread2010.sink.split, label %.thread2095.sink.split
 
 _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit: ; preds = %bb.jv
-  %52 = mul nuw nsw i128 %48, 200000000
-  %53 = lshr i128 %52, 64
-  %54 = trunc nuw nsw i128 %53 to i64
+  %24 = tail call i64 @llvm.umulh.i64(i64 %21, i64 200000000)
   %i.bvv = mul nuw nsw i128 %i.bri, 200000000     ; 2 uses
   %i.bvw = lshr i128 %i.bvv, 64
   %i.bvx = trunc nuw nsw i128 %i.bvw to i64
   %i.bvy = trunc i128 %i.bvv to i64
-  %i.bvz = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.bvy, i64 %54)
+  %i.bvz = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.bvy, i64 %24)
   %i.bwa = extractvalue { i64, i1 } %i.bvz, 1
   %i.bwb = zext i1 %i.bwa to i64
   %i.bwc = add nuw nsw i64 %i.bwb, %i.bvx
@@ -2576,6 +2545,9 @@ declare i32 @llvm.umax.i32(i32, i32) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.fshl.i64(i64, i64, i64) #5
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umulh.i32(i32, i32) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umulh.i64(i64, i64) #5

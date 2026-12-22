@@ -48,8 +48,8 @@ bb.a:
 
 vector.body:                                      ; preds = %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
-  %wide.load = load <8 x i16>, ptr %i.u, align 2, !tbaa !10
-  %i.v = sext <8 x i16> %wide.load to <8 x i32>   ; 2 uses
+  %wide.load = load <8 x i16>, ptr %i.u, align 2, !tbaa !10 ; 2 uses
+  %i.v = sext <8 x i16> %wide.load to <8 x i32>
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   %wide.load57 = load <8 x i16>, ptr %i.w, align 2, !tbaa !10
   %i.x = sext <8 x i16> %wide.load57 to <8 x i32> ; 2 uses
@@ -57,13 +57,13 @@ vector.body:                                      ; preds = %bb.a
   %wide.load58 = load <8 x i16>, ptr %i.y, align 2, !tbaa !10
   %i.z = sext <8 x i16> %wide.load58 to <8 x i32> ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %wide.load59 = load <8 x i16>, ptr %i.aa, align 2, !tbaa !10
-  %i.ab = sext <8 x i16> %wide.load59 to <8 x i32> ; 2 uses
-  %1 = mul nsw <8 x i32> %i.v, splat (i32 13036)
-  %2 = ashr <8 x i32> %1, splat (i32 16)
-  %i.ac = add nsw <8 x i32> %2, %i.ab             ; 2 uses
-  %3 = mul nsw <8 x i32> %i.ab, splat (i32 13036)
-  %4 = ashr <8 x i32> %3, splat (i32 16)
+  %wide.load59 = load <8 x i16>, ptr %i.aa, align 2, !tbaa !10 ; 2 uses
+  %i.ab = sext <8 x i16> %wide.load59 to <8 x i32>
+  %1 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load, <8 x i16> splat (i16 13036))
+  %2 = sext <8 x i16> %1 to <8 x i32>
+  %i.ac = add nsw <8 x i32> %i.ab, %2             ; 2 uses
+  %3 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load59, <8 x i16> splat (i16 13036))
+  %4 = sext <8 x i16> %3 to <8 x i32>
   %i.ad = sub nsw <8 x i32> %4, %i.v              ; 2 uses
   %i.ae = mul nsw <8 x i32> %i.x, splat (i32 43790)
   %i.af = ashr <8 x i32> %i.ae, splat (i32 16)
@@ -84,16 +84,16 @@ vector.body:                                      ; preds = %bb.a
   %i.au = ashr <8 x i32> %i.at, splat (i32 15)
   %i.av = and <8 x i32> %i.au, splat (i32 -2)     ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %wide.load60 = load <8 x i16>, ptr %i.aw, align 2, !tbaa !10
-  %i.ax = sext <8 x i16> %wide.load60 to <8 x i32> ; 2 uses
+  %wide.load60 = load <8 x i16>, ptr %i.aw, align 2, !tbaa !10 ; 2 uses
+  %i.ax = sext <8 x i16> %wide.load60 to <8 x i32>
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %wide.load61 = load <8 x i16>, ptr %i.ay, align 2, !tbaa !10
-  %i.az = sext <8 x i16> %wide.load61 to <8 x i32> ; 2 uses
-  %5 = mul nsw <8 x i32> %i.az, splat (i32 27146)
-  %6 = ashr <8 x i32> %5, splat (i32 16)
+  %wide.load61 = load <8 x i16>, ptr %i.ay, align 2, !tbaa !10 ; 2 uses
+  %i.az = sext <8 x i16> %wide.load61 to <8 x i32>
+  %5 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load61, <8 x i16> splat (i16 27146))
+  %6 = sext <8 x i16> %5 to <8 x i32>
   %i.ba = add nsw <8 x i32> %6, %i.ax             ; 2 uses
-  %7 = mul nsw <8 x i32> %i.ax, splat (i32 27146)
-  %8 = ashr <8 x i32> %7, splat (i32 16)
+  %7 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load60, <8 x i16> splat (i16 27146))
+  %8 = sext <8 x i16> %7 to <8 x i32>
   %i.bb = sub nsw <8 x i32> %8, %i.az             ; 2 uses
   %wide.load62 = load <8 x i16>, ptr %0, align 2, !tbaa !10
   %i.bc = sext <8 x i16> %wide.load62 to <8 x i32> ; 2 uses
@@ -144,16 +144,16 @@ bb.b:                                             ; preds = %bb.a
   %i.cj = and i32 %.4, 8
   %.not34 = icmp eq i32 %i.cj, 0
   %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %wide.load73 = load <8 x i16>, ptr %i.ck, align 2, !tbaa !10
-  %i.cl = sext <8 x i16> %wide.load73 to <8 x i32> ; 8 uses
+  %wide.load73 = load <8 x i16>, ptr %i.ck, align 2, !tbaa !10 ; 3 uses
+  %i.cl = sext <8 x i16> %wide.load73 to <8 x i32> ; 6 uses
   br i1 %.not34, label %vector.body72, label %vector.body65
 
 vector.body65:                                    ; preds = %bb.b
   %i.cm = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %wide.load67 = load <8 x i16>, ptr %i.cm, align 2, !tbaa !10
   %i.cn = sext <8 x i16> %wide.load67 to <8 x i32> ; 3 uses
-  %9 = mul nsw <8 x i32> %i.cl, splat (i32 13036)
-  %10 = ashr <8 x i32> %9, splat (i32 16)         ; 2 uses
+  %9 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load73, <8 x i16> splat (i16 13036))
+  %10 = sext <8 x i16> %9 to <8 x i32>            ; 2 uses
   %i.co = mul nsw <8 x i32> %i.cn, splat (i32 43790)
   %i.cp = ashr <8 x i32> %i.co, splat (i32 16)    ; 2 uses
   %i.cq = add nsw <8 x i32> %i.cn, %i.cl          ; 2 uses
@@ -171,10 +171,10 @@ vector.body65:                                    ; preds = %bb.b
   %wide.load68 = load <8 x i16>, ptr %0, align 2, !tbaa !10
   %i.dc = sext <8 x i16> %wide.load68 to <8 x i32> ; 4 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %wide.load69 = load <8 x i16>, ptr %i.dd, align 2, !tbaa !10
-  %i.de = sext <8 x i16> %wide.load69 to <8 x i32> ; 3 uses
-  %11 = mul nsw <8 x i32> %i.de, splat (i32 27146)
-  %12 = ashr <8 x i32> %11, splat (i32 16)        ; 2 uses
+  %wide.load69 = load <8 x i16>, ptr %i.dd, align 2, !tbaa !10 ; 2 uses
+  %i.de = sext <8 x i16> %wide.load69 to <8 x i32> ; 2 uses
+  %11 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load69, <8 x i16> splat (i16 27146))
+  %12 = sext <8 x i16> %11 to <8 x i32>           ; 2 uses
   %i.df = add nsw <8 x i32> %i.de, %i.dc          ; 2 uses
   %i.dg = sub nsw <8 x i32> %i.dc, %i.de          ; 2 uses
   %i.dh = add nsw <8 x i32> %i.df, %i.cq
@@ -218,8 +218,8 @@ vector.body65:                                    ; preds = %bb.b
   br label %.loopexit
 
 vector.body72:                                    ; preds = %bb.b
-  %13 = mul nsw <8 x i32> %i.cl, splat (i32 13036)
-  %14 = ashr <8 x i32> %13, splat (i32 16)        ; 4 uses
+  %13 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load73, <8 x i16> splat (i16 13036))
+  %14 = sext <8 x i16> %13 to <8 x i32>           ; 4 uses
   %i.el = add nsw <8 x i32> %14, %i.cl
   %i.em = sub nsw <8 x i32> %i.cl, %14
   %i.en = mul nsw <8 x i32> %i.el, splat (i32 23170)
@@ -231,10 +231,10 @@ vector.body72:                                    ; preds = %bb.b
   %wide.load74 = load <8 x i16>, ptr %0, align 2, !tbaa !10
   %i.et = sext <8 x i16> %wide.load74 to <8 x i32> ; 4 uses
   %i.eu = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %wide.load75 = load <8 x i16>, ptr %i.eu, align 2, !tbaa !10
-  %i.ev = sext <8 x i16> %wide.load75 to <8 x i32> ; 3 uses
-  %15 = mul nsw <8 x i32> %i.ev, splat (i32 27146)
-  %16 = ashr <8 x i32> %15, splat (i32 16)        ; 2 uses
+  %wide.load75 = load <8 x i16>, ptr %i.eu, align 2, !tbaa !10 ; 2 uses
+  %i.ev = sext <8 x i16> %wide.load75 to <8 x i32> ; 2 uses
+  %15 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %wide.load75, <8 x i16> splat (i16 27146))
+  %16 = sext <8 x i16> %15 to <8 x i32>           ; 2 uses
   %i.ew = add nsw <8 x i32> %i.ev, %i.et          ; 2 uses
   %i.ex = sub nsw <8 x i32> %i.et, %i.ev          ; 2 uses
   %i.ey = add nsw <8 x i32> %i.ew, %i.cl
@@ -528,7 +528,7 @@ bb.a:
 define internal void @xvid_idct_put(ptr noundef %0, i64 noundef %1, ptr noundef %2) #3 {
 bb.a:
   tail call void @ff_xvid_idct(ptr noundef %2)
-  tail call void @ff_put_pixels_clamped_c(ptr noundef %2, ptr noundef %0, i64 noundef %1) #5
+  tail call void @ff_put_pixels_clamped_c(ptr noundef %2, ptr noundef %0, i64 noundef %1) #6
   ret void
 }
 
@@ -536,7 +536,7 @@ bb.a:
 define internal void @xvid_idct_add(ptr noundef %0, i64 noundef %1, ptr noundef %2) #3 {
 bb.a:
   tail call void @ff_xvid_idct(ptr noundef %2)
-  tail call void @ff_add_pixels_clamped_c(ptr noundef %2, ptr noundef %0, i64 noundef %1) #5
+  tail call void @ff_add_pixels_clamped_c(ptr noundef %2, ptr noundef %0, i64 noundef %1) #6
   ret void
 }
 
@@ -544,12 +544,16 @@ declare void @ff_put_pixels_clamped_c(ptr noundef, ptr noundef, i64 noundef) loc
 
 declare void @ff_add_pixels_clamped_c(ptr noundef, ptr noundef, i64 noundef) local_unnamed_addr #4
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <8 x i16> @llvm.smulh.v8i16(<8 x i16>, <8 x i16>) #5
+
 attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { cold mustprogress nofree norecurse nosync nounwind optsize willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nounwind }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
