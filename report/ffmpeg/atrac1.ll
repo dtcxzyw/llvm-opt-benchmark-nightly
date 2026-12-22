@@ -205,8 +205,8 @@ bb.s:                                             ; preds = %bb.r
   %i.kl = zext i8 %i.kk to i32                    ; 2 uses
   %i.km = and i32 %i.kl, 253
   %or.cond.i = icmp ne i32 %i.km, 5
-  %4 = icmp samesign ult i64 %indvars.iv.i45, 2
-  %or.cond3.i = select i1 %or.cond.i, i1 %4, i1 false
+  %4 = icmp ne i64 %indvars.iv.i45, 2
+  %or.cond3.i = and i1 %4, %or.cond.i
   br i1 %or.cond3.i, label %.thread, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.s
