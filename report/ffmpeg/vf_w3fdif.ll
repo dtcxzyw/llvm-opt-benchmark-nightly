@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %deinterlac
   %i.o = load ptr, ptr %i.h, align 8, !tbaa !60   ; 3 uses
   %i.p = load ptr, ptr %i.i, align 8, !tbaa !61   ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.val, i64 8
-  %i.r = load i32, ptr %i.q, align 8, !tbaa !93   ; 2 uses
+  %i.r = load i32, ptr %i.q, align 8, !tbaa !93
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
   %i.s = getelementptr inbounds nuw [8 x i8], ptr %i.o, i64 %indvars.iv17
@@ -311,7 +311,6 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph.i
   %i.cl = getelementptr inbounds i8, ptr @n_coef_lf, i64 %i.ck
   %i.cm = load i8, ptr %i.cl, align 1, !tbaa !63  ; 2 uses
   %i.cn = sext i8 %i.cm to i32                    ; 4 uses
-  %4 = icmp ult i32 %i.r, 2                       ; 2 uses
   %i.co = getelementptr inbounds nuw i8, ptr %.val, i64 96 ; 3 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %.val, i64 120
   %i.cq = getelementptr inbounds [8 x i8], ptr @coef_lf, i64 %i.ck
@@ -348,9 +347,9 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph.i
   %broadcast.splat26 = shufflevector <2 x i32> %broadcast.splatinsert25, <2 x i32> poison, <2 x i32> zeroinitializer
   %broadcast.splatinsert27 = insertelement <2 x i32> poison, i32 %i.aj, i64 0
   %broadcast.splat28 = shufflevector <2 x i32> %broadcast.splatinsert27, <2 x i32> poison, <2 x i32> zeroinitializer
-  br label %.preheader3.i
+  br label %vector.ph47
 
-.preheader3.i:                                    ; preds = %bb.j, %.preheader3.lr.ph.i
+vector.ph47:                                      ; preds = %.preheader3.lr.ph.i, %bb.j
   %indvars.iv12 = phi i32 [ %indvars.iv.next13, %bb.j ], [ %i.de, %.preheader3.lr.ph.i ] ; 2 uses
   %indvars.iv = phi i32 [ %indvars.iv.next, %bb.j ], [ %i.df, %.preheader3.lr.ph.i ] ; 3 uses
   %indvars.iv39.i = phi i32 [ %indvars.iv.next40.i, %bb.j ], [ %i.dc, %.preheader3.lr.ph.i ] ; 2 uses
@@ -359,9 +358,6 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph.i
   %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.j ], [ %i.da, %.preheader3.lr.ph.i ] ; 3 uses
   %.121.i = phi i32 [ %i.gi, %bb.j ], [ %i.cf, %.preheader3.lr.ph.i ]
   %.113320.i = phi ptr [ %i.gj, %bb.j ], [ %i.cj, %.preheader3.lr.ph.i ] ; 2 uses
-  br i1 %4, label %vector.ph47, label %._crit_edge11.i
-
-vector.ph47:                                      ; preds = %.preheader3.i
   %i.dk = add i32 %indvars.iv, %i.di
   %i.dl = sub i32 %indvars.iv26.i, %i.dj
   %i.dm = add i32 %indvars.iv.i, %i.di
@@ -431,11 +427,11 @@ middle.block72:                                   ; preds = %vector.body62
   %indvars.iv.next10 = add i32 %indvars.iv9, 2
   br i1 %exitcond.not.i, label %._crit_edge11.i, label %.preheader2.preheader.i, !llvm.loop !87
 
-._crit_edge11.i:                                  ; preds = %.preheader2.preheader.i, %middle.block72, %.preheader3.i
+._crit_edge11.i:                                  ; preds = %.preheader2.preheader.i, %middle.block72
   %i.el = load ptr, ptr %i.co, align 8, !tbaa !25
   %i.em = getelementptr inbounds [8 x i8], ptr %i.el, i64 %i.j
   %i.en = load ptr, ptr %i.em, align 8, !tbaa !54
-  switch i8 %i.cm, label %5 [
+  switch i8 %i.cm, label %.lr.ph15.i [
     i8 2, label %.sink.split.i.a
     i8 4, label %bb.h
   ]
@@ -447,14 +443,11 @@ bb.h:                                             ; preds = %._crit_edge11.i
   %.sink.in.i = phi ptr [ %i.cp, %bb.h ], [ %i.cr, %._crit_edge11.i ]
   %.sink.i = load ptr, ptr %.sink.in.i, align 8, !tbaa !95
   call void %.sink.i(ptr noundef %i.en, ptr noundef nonnull %i.a, ptr noundef nonnull %i.cq, i32 noundef %i.aa) #11, !inline_history !88
-  br label %5
+  br label %.lr.ph15.i
 
-5:                                                ; preds = %.sink.split.i.a, %._crit_edge11.i
-  %6 = load i8, ptr %i.cs, align 1, !tbaa !63     ; 2 uses
-  br i1 %4, label %.lr.ph15.i, label %._crit_edge16.i
-
-.lr.ph15.i:                                       ; preds = %5
-  %i.eo = sext i8 %6 to i32                       ; 4 uses
+.lr.ph15.i:                                       ; preds = %.sink.split.i.a, %._crit_edge11.i
+  %4 = load i8, ptr %i.cs, align 1, !tbaa !63     ; 2 uses
+  %i.eo = sext i8 %4 to i32                       ; 4 uses
   %smax46.i = call i32 @llvm.smax.i32(i32 %i.eo, i32 1)
   %wide.trip.count47.i = zext nneg i32 %smax46.i to i64 ; 3 uses
   %i.ep = sub i32 %indvars.iv34.i, %i.eo          ; 2 uses
@@ -544,11 +537,11 @@ middle.block:                                     ; preds = %vector.body
   %indvars.iv.next15 = add i32 %indvars.iv14, 2
   br i1 %exitcond48.not.i, label %._crit_edge16.i, label %.preheader.preheader.i, !llvm.loop !90
 
-._crit_edge16.i:                                  ; preds = %.preheader.preheader.i, %middle.block, %5
+._crit_edge16.i:                                  ; preds = %.preheader.preheader.i, %middle.block
   %i.gd = load ptr, ptr %i.co, align 8, !tbaa !25
   %i.ge = getelementptr inbounds [8 x i8], ptr %i.gd, i64 %i.j
   %i.gf = load ptr, ptr %i.ge, align 8, !tbaa !54 ; 2 uses
-  switch i8 %6, label %bb.j [
+  switch i8 %4, label %bb.j [
     i8 3, label %.sink.split53.i
     i8 5, label %bb.i
   ]
@@ -578,7 +571,7 @@ bb.j:                                             ; preds = %.sink.split53.i, %.
   %indvars.iv.next40.i = add i32 %indvars.iv39.i, -2
   %indvars.iv.next = add i32 %indvars.iv, 2
   %indvars.iv.next13 = add i32 %indvars.iv12, 2
-  br i1 %i.gk, label %.preheader3.i, label %deinterlace_plane_slice.exit, !llvm.loop !91
+  br i1 %i.gk, label %vector.ph47, label %deinterlace_plane_slice.exit, !llvm.loop !91
 
 deinterlace_plane_slice.exit:                     ; preds = %bb.j, %._crit_edge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11

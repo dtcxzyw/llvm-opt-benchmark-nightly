@@ -204,9 +204,8 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %1 = add i32 %0, -1
-  %.not = icmp ult i32 %1, 2
-  br i1 %.not, label %bb.c, label %bb.b
+  %.not.not = icmp eq i32 %0, 0
+  br i1 %.not.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.k = call i32 @test_ptr(ptr noundef nonnull @.str.18, i32 noundef 2422, ptr noundef nonnull @.str.155, ptr noundef %i.j) #8
