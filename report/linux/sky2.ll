@@ -205,9 +205,9 @@ declare dso_local void @netif_device_attach(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc void @sky2_hw_up(ptr nofree noundef captures(none) initializes((66, 70), (74, 84)) %0) unnamed_addr #2 align 16 prefalign(16) {
 bb.a:
-  %i.a = load ptr, ptr %0, align 64               ; 101 uses
+  %i.a = load ptr, ptr %0, align 64               ; 100 uses
   %i.b = getelementptr i8, ptr %0, i64 16
-  %i.c = load i32, ptr %i.b, align 16             ; 9 uses
+  %i.c = load i32, ptr %i.b, align 16             ; 8 uses
   %i.d = getelementptr i8, ptr %i.a, i64 528      ; 2 uses
   %i.e = xor i32 %i.c, 1
   %i.f = zext i32 %i.e to i64
@@ -610,7 +610,7 @@ bb.as:                                            ; preds = %sky2_mac_init.exit
 
 bb.at:                                            ; preds = %bb.as
   %i.je = shl nuw nsw i32 %i.jc, 1
-  br label %1
+  br label %sky2_ramset.exit
 
 bb.au:                                            ; preds = %bb.as
   %.tr = zext i8 %i.jb to i16
@@ -619,74 +619,61 @@ bb.au:                                            ; preds = %bb.as
   %i.jg = udiv i16 %.lhs.trunc, 3
   %narrow = add nuw nsw i16 %i.jg, 8
   %i.jh = zext nneg i16 %narrow to i32
-  br label %1
+  br label %sky2_ramset.exit
 
-1:                                                ; preds = %bb.au, %bb.at
+sky2_ramset.exit:                                 ; preds = %bb.au, %bb.at
   %.0 = phi i32 [ %i.je, %bb.at ], [ %i.jh, %bb.au ] ; 4 uses
-  %2 = getelementptr [4 x i8], ptr @rxqaddr, i64 %i.ap
-  %3 = load i32, ptr %2, align 4
-  %4 = shl nuw nsw i32 %.0, 7                     ; 5 uses
-  %5 = add nsw i32 %4, -1
-  %.mask = and i32 %3, 65535
-  %6 = zext nneg i32 %.mask to i64                ; 9 uses
-  %7 = add nuw nsw i64 %6, 2088                   ; 4 uses
+  %1 = getelementptr [4 x i8], ptr @rxqaddr, i64 %i.ap
+  %2 = load i32, ptr %1, align 4
+  %3 = shl nuw nsw i32 %.0, 7                     ; 5 uses
+  %4 = add nsw i32 %3, -1
+  %.mask = and i32 %2, 65535
+  %5 = zext nneg i32 %.mask to i64                ; 9 uses
+  %6 = add nuw nsw i64 %5, 2088                   ; 3 uses
   %.val51.i = load ptr, ptr %i.a, align 8
-  %8 = getelementptr i8, ptr %.val51.i, i64 %7
-  tail call void asm sideeffect "movb $0,$1", "q,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i8 2, ptr elementtype(i8) %8) #22, !srcloc !19
+  %7 = getelementptr i8, ptr %.val51.i, i64 %6
+  tail call void asm sideeffect "movb $0,$1", "q,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i8 2, ptr elementtype(i8) %7) #22, !srcloc !19
   %.val48.i = load ptr, ptr %i.a, align 8
-  %9 = getelementptr i8, ptr %.val48.i, i64 %6
-  %10 = getelementptr i8, ptr %9, i64 2048
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 0, ptr elementtype(i32) %10) #22, !srcloc !18
+  %8 = getelementptr i8, ptr %.val48.i, i64 %5
+  %9 = getelementptr i8, ptr %8, i64 2048
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 0, ptr elementtype(i32) %9) #22, !srcloc !18
   %.val47.i = load ptr, ptr %i.a, align 8
-  %11 = getelementptr i8, ptr %.val47.i, i64 %6
-  %12 = getelementptr i8, ptr %11, i64 2052
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %5, ptr elementtype(i32) %12) #22, !srcloc !18
+  %10 = getelementptr i8, ptr %.val47.i, i64 %5
+  %11 = getelementptr i8, ptr %10, i64 2052
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %4, ptr elementtype(i32) %11) #22, !srcloc !18
   %.val46.i = load ptr, ptr %i.a, align 8
-  %13 = getelementptr i8, ptr %.val46.i, i64 %6
-  %14 = getelementptr i8, ptr %13, i64 2056
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 0, ptr elementtype(i32) %14) #22, !srcloc !18
+  %12 = getelementptr i8, ptr %.val46.i, i64 %5
+  %13 = getelementptr i8, ptr %12, i64 2056
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 0, ptr elementtype(i32) %13) #22, !srcloc !18
   %.val45.i = load ptr, ptr %i.a, align 8
-  %15 = getelementptr i8, ptr %.val45.i, i64 %6
-  %16 = getelementptr i8, ptr %15, i64 2060
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 0, ptr elementtype(i32) %16) #22, !srcloc !18
-  %or.cond.i60 = icmp ult i32 %i.c, 2
-  br i1 %or.cond.i60, label %17, label %30
-
-17:                                               ; preds = %1
-  %18 = shl nuw nsw i32 %.0, 5
-  %19 = mul nuw nsw i32 %.0, 96
+  %14 = getelementptr i8, ptr %.val45.i, i64 %5
+  %15 = getelementptr i8, ptr %14, i64 2060
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 0, ptr elementtype(i32) %15) #22, !srcloc !18
+  %16 = shl nuw nsw i32 %.0, 5
+  %17 = mul nuw nsw i32 %.0, 96
   %.val44.i = load ptr, ptr %i.a, align 8
-  %20 = getelementptr i8, ptr %.val44.i, i64 %6
-  %21 = getelementptr i8, ptr %20, i64 2072
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %19, ptr elementtype(i32) %21) #22, !srcloc !18
-  %22 = shl nuw nsw i32 %.0, 6
+  %18 = getelementptr i8, ptr %.val44.i, i64 %5
+  %19 = getelementptr i8, ptr %18, i64 2072
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %17, ptr elementtype(i32) %19) #22, !srcloc !18
+  %20 = shl nuw nsw i32 %.0, 6
   %.val43.i = load ptr, ptr %i.a, align 8
-  %23 = getelementptr i8, ptr %.val43.i, i64 %6
-  %24 = getelementptr i8, ptr %23, i64 2076
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %22, ptr elementtype(i32) %24) #22, !srcloc !18
-  %25 = add nsw i32 %4, -1024
+  %21 = getelementptr i8, ptr %.val43.i, i64 %5
+  %22 = getelementptr i8, ptr %21, i64 2076
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %20, ptr elementtype(i32) %22) #22, !srcloc !18
+  %23 = add nsw i32 %3, -1024
   %.val42.i = load ptr, ptr %i.a, align 8
-  %26 = getelementptr i8, ptr %.val42.i, i64 %6
-  %27 = getelementptr i8, ptr %26, i64 2064
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %25, ptr elementtype(i32) %27) #22, !srcloc !18
+  %24 = getelementptr i8, ptr %.val42.i, i64 %5
+  %25 = getelementptr i8, ptr %24, i64 2064
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %23, ptr elementtype(i32) %25) #22, !srcloc !18
   %.val.i61 = load ptr, ptr %i.a, align 8
-  %28 = getelementptr i8, ptr %.val.i61, i64 %6
-  %29 = getelementptr i8, ptr %28, i64 2068
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %18, ptr elementtype(i32) %29) #22, !srcloc !18
-  br label %sky2_ramset.exit
-
-30:                                               ; preds = %1
-  %.val50.i = load ptr, ptr %i.a, align 8
-  %31 = getelementptr i8, ptr %.val50.i, i64 %7
-  tail call void asm sideeffect "movb $0,$1", "q,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i8 32, ptr elementtype(i8) %31) #22, !srcloc !19
-  br label %sky2_ramset.exit
-
-sky2_ramset.exit:                                 ; preds = %17, %30
+  %26 = getelementptr i8, ptr %.val.i61, i64 %5
+  %27 = getelementptr i8, ptr %26, i64 2068
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %16, ptr elementtype(i32) %27) #22, !srcloc !18
   %.val49.i = load ptr, ptr %i.a, align 8
-  %i.ji = getelementptr i8, ptr %.val49.i, i64 %7
+  %i.ji = getelementptr i8, ptr %.val49.i, i64 %6
   tail call void asm sideeffect "movb $0,$1", "q,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i8 8, ptr elementtype(i8) %i.ji) #22, !srcloc !19
   %.val52.i = load ptr, ptr %i.a, align 8
-  %i.jj = getelementptr i8, ptr %.val52.i, i64 %7
+  %i.jj = getelementptr i8, ptr %.val52.i, i64 %6
   %i.jk = tail call i8 asm sideeffect "movb $1,$0", "=q,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.jj) #22, !srcloc !20 ; 0 uses
   %i.jl = getelementptr [4 x i8], ptr @txqaddr, i64 %i.ap
   %i.jm = load i32, ptr %i.jl, align 4            ; 2 uses
@@ -701,7 +688,7 @@ sky2_ramset.exit:                                 ; preds = %17, %30
   %.val48.i63 = load ptr, ptr %i.a, align 8
   %i.js = getelementptr i8, ptr %.val48.i63, i64 %i.jp
   %i.jt = getelementptr i8, ptr %i.js, i64 2048
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %4, ptr elementtype(i32) %i.jt) #22, !srcloc !18
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %3, ptr elementtype(i32) %i.jt) #22, !srcloc !18
   %.val47.i64 = load ptr, ptr %i.a, align 8
   %i.ju = getelementptr i8, ptr %.val47.i64, i64 %i.jp
   %i.jv = getelementptr i8, ptr %i.ju, i64 2052
@@ -709,11 +696,11 @@ sky2_ramset.exit:                                 ; preds = %17, %30
   %.val46.i65 = load ptr, ptr %i.a, align 8
   %i.jw = getelementptr i8, ptr %.val46.i65, i64 %i.jp
   %i.jx = getelementptr i8, ptr %i.jw, i64 2056
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %4, ptr elementtype(i32) %i.jx) #22, !srcloc !18
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %3, ptr elementtype(i32) %i.jx) #22, !srcloc !18
   %.val45.i66 = load ptr, ptr %i.a, align 8
   %i.jy = getelementptr i8, ptr %.val45.i66, i64 %i.jp
   %i.jz = getelementptr i8, ptr %i.jy, i64 2060
-  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %4, ptr elementtype(i32) %i.jz) #22, !srcloc !18
+  tail call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %3, ptr elementtype(i32) %i.jz) #22, !srcloc !18
   %.val50.i68 = load ptr, ptr %i.a, align 8
   %i.ka = getelementptr i8, ptr %.val50.i68, i64 %i.jq
   tail call void asm sideeffect "movb $0,$1", "q,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i8 32, ptr elementtype(i8) %i.ka) #22, !srcloc !19

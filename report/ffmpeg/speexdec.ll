@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   br label %bb.z
 
 bb.z:                                             ; preds = %.lr.ph, %bb.z
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.z ] ; 6 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.z ] ; 5 uses
   %i.dh = getelementptr inbounds nuw [2792 x i8], ptr %i.df, i64 %indvars.iv ; 19 uses
   %i.di = getelementptr inbounds nuw [112 x i8], ptr @speex_modes, i64 %indvars.iv ; 7 uses
   store ptr %i.di, ptr %i.dh, align 8, !tbaa !47
@@ -214,10 +214,8 @@ bb.z:                                             ; preds = %.lr.ph, %bb.z
   store i32 %i.dj, ptr %i.dk, align 8, !tbaa !49
   %i.dl = getelementptr inbounds nuw i8, ptr %i.dh, i64 12
   store i32 1, ptr %i.dl, align 4, !tbaa !50
-  %1 = trunc nuw nsw i64 %indvars.iv to i32
-  %2 = add nsw i32 %1, -1
-  %3 = icmp ult i32 %2, 2
-  %i.dm = zext i1 %3 to i32                       ; 2 uses
+  %1 = icmp ne i64 %indvars.iv, 0                 ; 2 uses
+  %i.dm = zext i1 %1 to i32                       ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %i.dh, i64 20
   store i32 %i.dm, ptr %i.dn, align 4, !tbaa !51
   %i.do = getelementptr inbounds nuw i8, ptr %i.dh, i64 48
@@ -258,8 +256,8 @@ bb.z:                                             ; preds = %.lr.ph, %bb.z
   %i.el = getelementptr inbounds nuw i8, ptr %i.dh, i64 44
   store float 0.000000e+00, ptr %i.el, align 4, !tbaa !63
   %i.em = getelementptr inbounds nuw i8, ptr %i.dh, i64 88
-  %4 = icmp eq i64 %indvars.iv, 0
-  %i.en = zext i1 %4 to i32
+  %.not89 = xor i1 %1, true
+  %i.en = zext i1 %.not89 to i32
   %i.eo = getelementptr inbounds nuw i8, ptr %i.dh, i64 108
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.em, i8 0, i64 20, i1 false), !tbaa !36
   store i32 %i.en, ptr %i.eo, align 4, !tbaa !64

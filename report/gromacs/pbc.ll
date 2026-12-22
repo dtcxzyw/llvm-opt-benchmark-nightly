@@ -205,13 +205,14 @@ bb.f:                                             ; preds = %.rtcont
   br i1 %i.p, label %.preheader258.split.us.preheader, label %.preheader258.split
 
 .preheader258.split.us.preheader:                 ; preds = %.preheader258
-  %i.r = load i32, ptr %2, align 4, !tbaa !32
-  %8 = icmp ne i32 %i.r, 0                        ; 4 uses
-  %spec.select = zext i1 %8 to i32                ; 5 uses
+  %i.r = load i32, ptr %2, align 4, !tbaa !32     ; 2 uses
+  %8 = icmp eq i32 %i.r, 0                        ; 11 uses
+  %not. = xor i1 %8, true
+  %spec.select = zext i1 %not. to i32
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.t = load i32, ptr %i.s, align 4, !tbaa !32
-  %i.u = icmp eq i32 %i.t, 0                      ; 9 uses
-  %i.v = select i1 %8, i32 2, i32 1
+  %i.t = load i32, ptr %i.s, align 4, !tbaa !32   ; 2 uses
+  %i.u = icmp eq i32 %i.t, 0                      ; 8 uses
+  %i.v = select i1 %8, i32 1, i32 2
   %.1207.us.1 = select i1 %i.u, i32 %spec.select, i32 %i.v
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.x = load i32, ptr %i.w, align 4, !tbaa !32
@@ -291,9 +292,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.n,
 bb.o:                                             ; preds = %.preheader258.split.us.preheader
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 10 uses
   store i32 5, ptr %i.aj, align 4, !tbaa !22
-  %9 = xor i1 %i.u, true
-  %10 = or i1 %8, %9
-  br i1 %10, label %bb.p, label %bb.q
+  %9 = or i32 %i.r, %i.t
+  %.demorgan.not = icmp eq i32 %9, 0
+  br i1 %.demorgan.not, label %bb.q, label %bb.p
 
 .lr.ph274:                                        ; preds = %.preheader252.thread, %.preheader252
   %i.ak = phi i32 [ 2, %.preheader252.thread ], [ %.pre, %.preheader252 ] ; 2 uses
@@ -433,7 +434,7 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af
 .split.us.thread:                                 ; preds = %.preheader258.split.us.preheader
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   store i32 3, ptr %i.ce, align 4, !tbaa !22
-  br i1 %8, label %bb.ai, label %.split
+  br i1 %8, label %.split, label %bb.ai
 
 .split:                                           ; preds = %.split.us.thread
   store i32 0, ptr %.rtmerge469.a, align 4, !tbaa !33
@@ -443,17 +444,15 @@ bb.ai:                                            ; preds = %.split.us.thread
   br i1 %i.u, label %.split423, label %bb.aj
 
 .split423:                                        ; preds = %.split, %bb.ai
-  %.sroa.0356.1388401412 = phi i32 [ 0, %.split ], [ 1, %bb.ai ] ; 2 uses
   store i32 1, ptr %.rtmerge469.a, align 4, !tbaa !33
   br i1 %or.cond285.2, label %.loopexit255.1.thread, label %.lr.ph.2
 
 bb.aj:                                            ; preds = %.split, %bb.ai
-  %.sroa.0356.1388401409 = phi i32 [ 0, %.split ], [ 1, %bb.ai ] ; 2 uses
   br i1 %or.cond285.2, label %.loopexit255.thread437, label %.lr.ph.1
 
 .loopexit255.thread437:                           ; preds = %.thread413, %bb.aj
   %.ph = phi ptr [ %i.ce, %bb.aj ], [ %i.aa, %.thread413 ]
-  %.sroa.0356.1388401409418.ph = phi i32 [ %.sroa.0356.1388401409, %bb.aj ], [ 1, %.thread413 ]
+  %.sroa.0353.1386398406415.ph = phi i1 [ %8, %bb.aj ], [ false, %.thread413 ]
   store i32 2, ptr %.rtmerge469.a, align 4, !tbaa !33
   br label %.lr.ph.1
 
@@ -462,7 +461,7 @@ bb.aj:                                            ; preds = %.split, %bb.ai
   br label %.loopexit253
 
 .lr.ph.1:                                         ; preds = %bb.aj, %.loopexit255.thread437
-  %.sroa.0356.1388401409417436 = phi i32 [ %.sroa.0356.1388401409418.ph, %.loopexit255.thread437 ], [ %.sroa.0356.1388401409, %bb.aj ] ; 4 uses
+  %.sroa.0353.1386398406414433 = phi i1 [ %.sroa.0353.1386398406415.ph, %.loopexit255.thread437 ], [ %8, %bb.aj ] ; 4 uses
   %.sroa.20.0383403407421434 = phi i1 [ true, %.loopexit255.thread437 ], [ false, %bb.aj ] ; 2 uses
   %i.cf = phi ptr [ %.ph, %.loopexit255.thread437 ], [ %i.ce, %bb.aj ] ; 3 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 28
@@ -481,7 +480,7 @@ bb.aj:                                            ; preds = %.split, %bb.ai
   %i.cj = phi i32 [ 4, %.split454 ], [ 3, %.loopexit255.1 ], [ 3, %.split423 ]
   %i.ck = phi ptr [ %i.cf, %.split454 ], [ %i.cf, %.loopexit255.1 ], [ %i.ce, %.split423 ] ; 2 uses
   %.sroa.11.0385402408419428452 = phi i1 [ false, %.split454 ], [ false, %.loopexit255.1 ], [ true, %.split423 ] ; 2 uses
-  %.sroa.0356.1388401409417429451 = phi i32 [ %.sroa.0356.1388401409417436, %.split454 ], [ %.sroa.0356.1388401409417436, %.loopexit255.1 ], [ %.sroa.0356.1388401412, %.split423 ] ; 2 uses
+  %.sroa.0353.1386398406414426448 = phi i1 [ %.sroa.0353.1386398406414433, %.split454 ], [ %.sroa.0353.1386398406414433, %.loopexit255.1 ], [ %8, %.split423 ] ; 2 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.cm = load float, ptr %i.cl, align 4, !tbaa !23
   %i.cn = fcmp une float %i.cm, 0.000000e+00
@@ -503,7 +502,7 @@ bb.am:                                            ; preds = %bb.al
   br label %.loopexit253
 
 .split.us.thread389:                              ; preds = %.preheader258.split, %.preheader258.split.us.preheader
-  %.sroa.0356.1396 = phi i32 [ %spec.select, %.preheader258.split.us.preheader ], [ 1, %.preheader258.split ] ; 4 uses
+  %.sroa.0353.1394 = phi i1 [ %8, %.preheader258.split.us.preheader ], [ false, %.preheader258.split ] ; 4 uses
   %.sroa.11.0395 = phi i1 [ %i.u, %.preheader258.split.us.preheader ], [ false, %.preheader258.split ] ; 4 uses
   %.sroa.20.0394 = phi i1 [ %or.cond285.2, %.preheader258.split.us.preheader ], [ false, %.preheader258.split ] ; 4 uses
   br i1 %i.o, label %bb.as, label %bb.an
@@ -595,7 +594,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax
   br i1 %epil.iter.cmp.not, label %.loopexit253, label %bb.ax, !llvm.loop !72
 
 .loopexit253:                                     ; preds = %.loopexit253.loopexit.unr-lcssa, %bb.az, %.loopexit255.1, %.loopexit255.1.thread, %.split454, %bb.am, %bb.al, %.preheader252, %bb.ar, %bb.aq, %bb.at, %bb.as
-  %.sroa.0356.1387 = phi i32 [ %.sroa.0356.1396, %bb.as ], [ %.sroa.0356.1388401409417429451, %bb.al ], [ %spec.select, %.preheader252 ], [ %.sroa.0356.1396, %bb.ar ], [ %.sroa.0356.1396, %bb.aq ], [ %.sroa.0356.1396, %bb.at ], [ %.sroa.0356.1388401409417436, %.split454 ], [ %.sroa.0356.1388401409417436, %.loopexit255.1 ], [ %.sroa.0356.1388401412, %.loopexit255.1.thread ], [ %.sroa.0356.1388401409417429451, %bb.am ], [ %spec.select, %bb.az ], [ %spec.select, %.loopexit253.loopexit.unr-lcssa ]
+  %.sroa.0353.1385 = phi i1 [ %.sroa.0353.1394, %bb.as ], [ %.sroa.0353.1386398406414426448, %bb.al ], [ %8, %.preheader252 ], [ %.sroa.0353.1394, %bb.ar ], [ %.sroa.0353.1394, %bb.aq ], [ %.sroa.0353.1394, %bb.at ], [ %.sroa.0353.1386398406414433, %.split454 ], [ %.sroa.0353.1386398406414433, %.loopexit255.1 ], [ %8, %.loopexit255.1.thread ], [ %.sroa.0353.1386398406414426448, %bb.am ], [ %8, %bb.az ], [ %8, %.loopexit253.loopexit.unr-lcssa ]
   %.sroa.11.0386 = phi i1 [ %.sroa.11.0395, %bb.as ], [ %.sroa.11.0385402408419428452, %bb.al ], [ %i.u, %.preheader252 ], [ %.sroa.11.0395, %bb.ar ], [ %.sroa.11.0395, %bb.aq ], [ %.sroa.11.0395, %bb.at ], [ false, %.split454 ], [ false, %.loopexit255.1 ], [ true, %.loopexit255.1.thread ], [ %.sroa.11.0385402408419428452, %bb.am ], [ %i.u, %bb.az ], [ %i.u, %.loopexit253.loopexit.unr-lcssa ]
   %.sroa.20.0384 = phi i1 [ %.sroa.20.0394, %bb.as ], [ false, %bb.al ], [ true, %.preheader252 ], [ %.sroa.20.0394, %bb.ar ], [ %.sroa.20.0394, %bb.aq ], [ %.sroa.20.0394, %bb.at ], [ true, %.split454 ], [ true, %.loopexit255.1 ], [ true, %.loopexit255.1.thread ], [ false, %bb.am ], [ %or.cond285.2, %bb.az ], [ %or.cond285.2, %.loopexit253.loopexit.unr-lcssa ]
   %i.dl = phi i32 [ 7, %bb.as ], [ %i.co, %bb.al ], [ 5, %.preheader252 ], [ 1, %bb.ar ], [ 2, %bb.aq ], [ 10, %bb.at ], [ 4, %.split454 ], [ 3, %.loopexit255.1 ], [ 3, %.loopexit255.1.thread ], [ 4, %bb.am ], [ %i.cd, %.loopexit253.loopexit.unr-lcssa ], [ %i.dk, %bb.az ]
@@ -672,7 +671,6 @@ bb.bd:                                            ; preds = %bb.bc
   br label %bb.be
 
 bb.be:                                            ; preds = %bb.bd, %bb.bc
-  %11 = icmp ne i32 %.sroa.0356.1387, 0
   %i.ey = getelementptr inbounds nuw i8, ptr %0, i64 240
   %i.ez = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.fa = getelementptr inbounds nuw i8, ptr %3, i64 28
@@ -680,13 +678,11 @@ bb.be:                                            ; preds = %bb.bd, %bb.bc
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be, %.loopexit250
-  %indvars.iv327 = phi i64 [ 0, %bb.be ], [ %indvars.iv.next328, %.loopexit250 ] ; 4 uses
+  %indvars.iv327 = phi i64 [ 0, %bb.be ], [ %indvars.iv.next328, %.loopexit250 ] ; 5 uses
   %i.fc = getelementptr inbounds nuw [4 x i8], ptr @__const._ZL11low_set_pbcP5t_pbc7PbcTypePKiPA3_Kf.order, i64 %indvars.iv327
   %i.fd = load i32, ptr %i.fc, align 4, !tbaa !32 ; 3 uses
-  %12 = trunc i64 %indvars.iv327 to i32
-  %13 = add i32 %12, -1
-  %14 = icmp ult i32 %13, 2                       ; 2 uses
-  %or.cond5 = and i1 %.sroa.20.0384, %14
+  %10 = icmp ne i64 %indvars.iv327, 0
+  %or.cond5 = and i1 %10, %.sroa.20.0384
   br i1 %or.cond5, label %.loopexit250, label %.preheader249
 
 .preheader249:                                    ; preds = %bb.bf
@@ -696,40 +692,40 @@ bb.bf:                                            ; preds = %bb.be, %.loopexit25
   br label %bb.bg
 
 bb.bg:                                            ; preds = %.preheader249, %.loopexit
-  %indvars.iv323 = phi i64 [ 0, %.preheader249 ], [ %indvars.iv.next324, %.loopexit ] ; 4 uses
+  %indvars.iv323 = phi i64 [ 0, %.preheader249 ], [ %indvars.iv.next324, %.loopexit ] ; 5 uses
   %i.fg = getelementptr inbounds nuw [4 x i8], ptr @__const._ZL11low_set_pbcP5t_pbc7PbcTypePKiPA3_Kf.order, i64 %indvars.iv323
   %i.fh = load i32, ptr %i.fg, align 4, !tbaa !32 ; 3 uses
-  %15 = trunc i64 %indvars.iv323 to i32
-  %16 = add i32 %15, -1
-  %17 = icmp ult i32 %16, 2                       ; 2 uses
-  %or.cond7 = and i1 %.sroa.11.0386, %17
+  %11 = icmp ne i64 %indvars.iv323, 0
+  %or.cond7 = and i1 %11, %.sroa.11.0386
   br i1 %or.cond7, label %.loopexit, label %.preheader248
 
 .preheader248:                                    ; preds = %bb.bg
-  %or.cond11 = or i1 %17, %14
-  %18 = sitofp i32 %i.fh to float                 ; 4 uses
-  %or.cond11.fr = freeze i1 %or.cond11
-  br i1 %or.cond11.fr, label %.preheader248.split.preheader, label %.loopexit
+  %12 = or i64 %indvars.iv323, %indvars.iv327
+  %.fr376 = freeze i64 %12
+  %13 = and i64 %.fr376, 4294967295
+  %or.cond11.not = icmp eq i64 %13, 0
+  %14 = sitofp i32 %i.fh to float                 ; 4 uses
+  br i1 %or.cond11.not, label %.loopexit, label %.preheader248.split.preheader
 
 .preheader248.split.preheader:                    ; preds = %.preheader248
   %.not229.1 = icmp eq i64 %indvars.iv323, 0
-  %i.fi = fneg float %18                          ; 3 uses
+  %i.fi = fneg float %14                          ; 3 uses
   br label %.preheader248.split
 
 .preheader248.split:                              ; preds = %.preheader248.split.preheader, %bb.bz
   %indvars.iv319 = phi i64 [ 0, %.preheader248.split.preheader ], [ %indvars.iv.next320, %bb.bz ] ; 4 uses
   %i.fj = getelementptr inbounds nuw [4 x i8], ptr @__const._ZL11low_set_pbcP5t_pbc7PbcTypePKiPA3_Kf.order, i64 %indvars.iv319
   %i.fk = load i32, ptr %i.fj, align 4, !tbaa !32 ; 3 uses
-  %19 = icmp eq i64 %indvars.iv319, 0
-  %or.cond9.not246 = or i1 %11, %19
-  br i1 %or.cond9.not246, label %bb.bh, label %bb.bz
+  %15 = icmp ne i64 %indvars.iv319, 0
+  %or.cond9 = and i1 %15, %.sroa.0353.1385
+  br i1 %or.cond9, label %bb.bz, label %bb.bh
 
 bb.bh:                                            ; preds = %.preheader248.split
   %i.fl = sitofp i32 %i.fk to float               ; 4 uses
   %i.fm = load i32, ptr %.rtmerge469.a, align 4, !tbaa !33 ; 3 uses
   %i.fn = load float, ptr %3, align 4, !tbaa !23  ; 2 uses
   %i.fo = load float, ptr %.rtmerge462.a, align 4, !tbaa !23 ; 2 uses
-  %i.fp = fmul float %i.fo, %18
+  %i.fp = fmul float %i.fo, %14
   %i.fq = tail call float @llvm.fmuladd.f32(float %i.fl, float %i.fn, float %i.fp)
   %i.fr = load float, ptr %.rtmerge465.a, align 4, !tbaa !23 ; 2 uses
   %i.fs = tail call float @llvm.fmuladd.f32(float %i.fe, float %i.fr, float %i.fq) ; 6 uses
@@ -766,7 +762,7 @@ bb.bl:                                            ; preds = %bb.bh, %bb.bj, %bb.
   %i.gc = fmul float %i.gb, %i.gb
   %i.gd = load float, ptr %.rtmerge460.a, align 4, !tbaa !23 ; 2 uses
   %i.ge = load float, ptr %.rtmerge472.a, align 4, !tbaa !23 ; 2 uses
-  %i.gf = fmul float %i.ge, %18
+  %i.gf = fmul float %i.ge, %14
   %i.gg = tail call float @llvm.fmuladd.f32(float %i.fl, float %i.gd, float %i.gf)
   %i.gh = load float, ptr %i.fa, align 4, !tbaa !23 ; 2 uses
   %i.gi = tail call float @llvm.fmuladd.f32(float %i.fe, float %i.gh, float %i.gg) ; 6 uses
@@ -801,7 +797,7 @@ bb.bp:                                            ; preds = %bb.bl, %bb.bo, %bb.
   %i.gu = fadd float %i.gc, %i.gt
   %i.gv = load float, ptr %.rtmerge461.a, align 4, !tbaa !23 ; 2 uses
   %i.gw = load float, ptr %i.fb, align 4, !tbaa !23 ; 2 uses
-  %i.gx = fmul float %i.gw, %18
+  %i.gx = fmul float %i.gw, %14
   %i.gy = tail call float @llvm.fmuladd.f32(float %i.fl, float %i.gv, float %i.gx)
   %i.gz = load float, ptr %.rtmerge474.a, align 4, !tbaa !23 ; 2 uses
   %i.ha = tail call float @llvm.fmuladd.f32(float %i.fe, float %i.gz, float %i.gy) ; 6 uses
