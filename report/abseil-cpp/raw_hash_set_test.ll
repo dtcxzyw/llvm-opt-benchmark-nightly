@@ -205,14 +205,12 @@ bb.b:                                             ; preds = %.backedge, %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.cr
   %.059.idx615 = phi i64 [ 0, %bb.b ], [ %.059.add, %bb.cr ] ; 2 uses
   %.059.ptr = getelementptr inbounds nuw i8, ptr @constinit.840, i64 %.059.idx615
-  %i.as = load i32, ptr %.059.ptr, align 4, !tbaa !187 ; 2 uses
+  %i.as = load i32, ptr %.059.ptr, align 4, !tbaa !187
   %i.at = zext i32 %i.as to i64                   ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #43
   store i64 0, ptr %i.c, align 8, !tbaa !165
   %i.au = mul nuw nsw i64 %i.at, 10
   store i64 %i.au, ptr %i.f, align 8, !tbaa !165
-  %23 = icmp ugt i32 %i.as, 1
-  %or.cond.i = and i1 %23, %i.ar
   br label %bb.e
 
 bb.d:                                             ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJEED2Ev.exit
@@ -350,7 +348,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #43
   call void @llvm.experimental.noalias.scope.decl(metadata !21974)
   store i64 1, ptr %14, align 8, !alias.scope !21974
-  br i1 %or.cond.i, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJEE7reserveEm.exit.i, !prof !657
+  br i1 %i.ar, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJEE7reserveEm.exit.i, !prof !657
 
 bb.j:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   invoke void @_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(24) %14, ptr noundef nonnull align 8 dereferenceable(72) @_ZZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJEE18GetPolicyFunctionsEvE5value, i64 noundef %i.at)
@@ -753,14 +751,12 @@ bb.b:                                             ; preds = %.backedge, %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.cy
   %.059.idx633 = phi i64 [ 0, %bb.b ], [ %.059.add, %bb.cy ] ; 2 uses
   %.059.ptr = getelementptr inbounds nuw i8, ptr @constinit.840, i64 %.059.idx633
-  %i.as = load i32, ptr %.059.ptr, align 4, !tbaa !187 ; 2 uses
+  %i.as = load i32, ptr %.059.ptr, align 4, !tbaa !187
   %i.at = zext i32 %i.as to i64                   ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #43
   store i64 0, ptr %i.c, align 8, !tbaa !165
   %i.au = mul nuw nsw i64 %i.at, 10
   store i64 %i.au, ptr %i.f, align 8, !tbaa !165
-  %.not.i.i = icmp ne i32 %i.as, 0
-  %or.cond.not.i = and i1 %.not.i.i, %i.ar
   br label %bb.e
 
 bb.d:                                             ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEED2Ev.exit
@@ -898,7 +894,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #43
   call void @llvm.experimental.noalias.scope.decl(metadata !22020)
   store i64 0, ptr %14, align 8, !alias.scope !22020
-  br i1 %or.cond.not.i, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7reserveEm.exit.i, !prof !657
+  br i1 %i.ar, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7reserveEm.exit.i, !prof !657
 
 bb.j:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   invoke void @_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(24) %14, ptr noundef nonnull align 8 dereferenceable(72) @_ZZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE18GetPolicyFunctionsEvE5value, i64 noundef %i.at)
@@ -1301,14 +1297,12 @@ bb.b:                                             ; preds = %.backedge, %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.cr
   %.059.idx615 = phi i64 [ 0, %bb.b ], [ %.059.add, %bb.cr ] ; 2 uses
   %.059.ptr = getelementptr inbounds nuw i8, ptr @constinit.840, i64 %.059.idx615
-  %i.as = load i32, ptr %.059.ptr, align 4, !tbaa !187 ; 2 uses
+  %i.as = load i32, ptr %.059.ptr, align 4, !tbaa !187
   %i.at = zext i32 %i.as to i64                   ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #43
   store i64 0, ptr %i.c, align 8, !tbaa !165
   %i.au = mul nuw nsw i64 %i.at, 10
   store i64 %i.au, ptr %i.f, align 8, !tbaa !165
-  %23 = icmp ugt i32 %i.as, 1
-  %or.cond.i = and i1 %23, %i.ar
   br label %bb.e
 
 bb.d:                                             ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJEED2Ev.exit
@@ -1446,7 +1440,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #43
   call void @llvm.experimental.noalias.scope.decl(metadata !22068)
   store i64 1, ptr %14, align 8, !alias.scope !22068
-  br i1 %or.cond.i, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJEE7reserveEm.exit.i, !prof !657
+  br i1 %i.ar, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJEE7reserveEm.exit.i, !prof !657
 
 bb.j:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   invoke void @_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(24) %14, ptr noundef nonnull align 8 dereferenceable(72) @_ZZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJEE18GetPolicyFunctionsEvE5value, i64 noundef %i.at)
@@ -1849,14 +1843,12 @@ bb.b:                                             ; preds = %.backedge, %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.cp
   %.059.idx592 = phi i64 [ 0, %bb.b ], [ %.059.add, %bb.cp ] ; 2 uses
   %.059.ptr = getelementptr inbounds nuw i8, ptr @constinit.840, i64 %.059.idx592
-  %i.at = load i32, ptr %.059.ptr, align 4, !tbaa !187 ; 2 uses
+  %i.at = load i32, ptr %.059.ptr, align 4, !tbaa !187
   %i.au = zext i32 %i.at to i64                   ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #43
   store i64 0, ptr %i.c, align 8, !tbaa !165
   %i.av = mul nuw nsw i64 %i.au, 10
   store i64 %i.av, ptr %i.f, align 8, !tbaa !165
-  %23 = icmp ugt i32 %i.at, 1
-  %or.cond.i = and i1 %23, %i.as
   br label %bb.e
 
 bb.d:                                             ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEED2Ev.exit
@@ -2010,7 +2002,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   store i64 %i.cn, ptr %.sroa.72.0..sroa_idx.i.i.i, align 8, !alias.scope !22116
   store i8 0, ptr %.sroa.8.0..sroa_idx.i.i.i, align 8, !alias.scope !22116
   store i32 0, ptr %.sroa.9.0..sroa_idx.i.i.i, align 1, !alias.scope !22116
-  br i1 %or.cond.i, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE7reserveEm.exit.i, !prof !657
+  br i1 %i.as, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE7reserveEm.exit.i, !prof !657
 
 bb.j:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   invoke void @_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(48) %14, ptr noundef nonnull align 8 dereferenceable(72) @_ZZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE18GetPolicyFunctionsEvE5value, i64 noundef %i.au)
@@ -2413,14 +2405,12 @@ bb.b:                                             ; preds = %.backedge, %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.cp
   %.059.idx592 = phi i64 [ 0, %bb.b ], [ %.059.add, %bb.cp ] ; 2 uses
   %.059.ptr = getelementptr inbounds nuw i8, ptr @constinit.840, i64 %.059.idx592
-  %i.at = load i32, ptr %.059.ptr, align 4, !tbaa !187 ; 2 uses
+  %i.at = load i32, ptr %.059.ptr, align 4, !tbaa !187
   %i.au = zext i32 %i.at to i64                   ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #43
   store i64 0, ptr %i.c, align 8, !tbaa !165
   %i.av = mul nuw nsw i64 %i.au, 10
   store i64 %i.av, ptr %i.f, align 8, !tbaa !165
-  %23 = icmp ugt i32 %i.at, 1
-  %or.cond.i = and i1 %23, %i.as
   br label %bb.e
 
 bb.d:                                             ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEED2Ev.exit
@@ -2574,7 +2564,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   store i64 %i.cn, ptr %.sroa.72.0..sroa_idx.i.i.i, align 8, !alias.scope !22164
   store i8 0, ptr %.sroa.8.0..sroa_idx.i.i.i, align 8, !alias.scope !22164
   store i32 0, ptr %.sroa.9.0..sroa_idx.i.i.i, align 1, !alias.scope !22164
-  br i1 %or.cond.i, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE7reserveEm.exit.i, !prof !657
+  br i1 %i.as, label %bb.j, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE7reserveEm.exit.i, !prof !657
 
 bb.j:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   invoke void @_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(48) %14, ptr noundef nonnull align 8 dereferenceable(72) @_ZZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE18GetPolicyFunctionsEvE5value, i64 noundef %i.au)

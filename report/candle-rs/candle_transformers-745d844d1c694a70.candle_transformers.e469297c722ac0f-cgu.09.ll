@@ -205,7 +205,7 @@ bb.ai:                                            ; preds = %bb.ah
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x)
   %i.fd = getelementptr inbounds nuw i8, ptr @229, i64 %i.es
-  %i.fe = load i64, ptr %i.fd, align 8, !noundef !5 ; 5 uses
+  %i.fe = load i64, ptr %i.fd, align 8, !noundef !5 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   invoke void @_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, i64 noundef %i.fe, i1 noundef zeroext false, i64 noundef 8, i64 noundef 248)
           to label %bb.ak unwind label %.loopexit.split-lp535.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -217,25 +217,21 @@ bb.ak:                                            ; preds = %bb.ai
   %i.ff = load i64, ptr %i.b, align 8, !range !4, !noundef !5
   %i.fg = trunc nuw i64 %i.ff to i1
   %i.fh = load i64, ptr %i.dy, align 8, !range !6, !noundef !5 ; 3 uses
-  br i1 %i.fg, label %bb.al, label %9, !prof !7
+  br i1 %i.fg, label %bb.al, label %.lr.ph650, !prof !7
 
 bb.al:                                            ; preds = %bb.ak
   %i.fi = load i64, ptr %i.dz, align 8
   invoke void @_RNvNtCsgCecv3eZDcN_5alloc7raw_vec12handle_error(i64 noundef %i.fh, i64 %i.fi) #24
           to label %bb.aj unwind label %.loopexit.split-lp535.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-9:                                                ; preds = %bb.ak
-  %10 = load ptr, ptr %i.dz, align 8, !nonnull !5, !noundef !5
-  %11 = icmp ule i64 %i.fe, %i.fh
-  call void @llvm.assume(i1 %11)
+.lr.ph650:                                        ; preds = %bb.ak
+  %9 = load ptr, ptr %i.dz, align 8, !nonnull !5, !noundef !5
+  %10 = icmp ule i64 %i.fe, %i.fh
+  call void @llvm.assume(i1 %10)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   store i64 %i.fh, ptr %i.x, align 8
-  store ptr %10, ptr %i.ea, align 8
+  store ptr %9, ptr %i.ea, align 8
   store i64 0, ptr %i.eb, align 8
-  %.not654 = icmp eq i64 %i.fe, 0
-  br i1 %.not654, label %._crit_edge651, label %.lr.ph650
-
-.lr.ph650:                                        ; preds = %9
   %.not366 = icmp eq ptr %i.eq, @226              ; 3 uses
   %.not980 = icmp eq i64 %i.es, 24
   %.sroa.0145.0 = select i1 %.not366, i64 0, i64 %4 ; 2 uses
@@ -321,7 +317,7 @@ bb.av:                                            ; preds = %bb.au
 bb.aw:                                            ; preds = %bb.av, %bb.ar
   %i.ft = phi ptr [ %.pre770.peel, %bb.av ], [ %i.fp, %bb.ar ]
   %i.fu = phi ptr [ %.pre769.peel, %bb.av ], [ %i.fo, %bb.ar ]
-  %.sroa.0136.1.peel = phi i32 [ 3, %bb.av ], [ 2, %bb.ar ] ; 2 uses
+  %.sroa.0136.1.peel = phi i32 [ 3, %bb.av ], [ 2, %bb.ar ]
   %.sroa.2172.0.peel = phi i8 [ %i.fr, %bb.av ], [ 2, %bb.ar ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(112) %i.eh, ptr noundef nonnull align 8 dereferenceable(112) %i.w, i64 112, i1 false)
@@ -348,8 +344,7 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w)
-  %exitcond752.not.peel = icmp eq i64 %i.fe, 1
-  br i1 %exitcond752.not.peel, label %._crit_edge651, label %.lr.ph650.peel.newph
+  br label %.lr.ph650.peel.newph
 
 .thread482.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.am, %.lr.ph650, %bb.bo, %.lr.ph650.peel.newph, %bb.ba, %bb.cc, %bb.bf
   %lpad.loopexit.split-lp884 = landingpad { ptr, i32 }
@@ -361,14 +356,13 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
           cleanup
   br label %.loopexit.split-lp535
 
-._crit_edge651:                                   ; preds = %bb.ay, %bb.cb, %9
-  %.sroa.0136.0.lcssa = phi i32 [ 0, %9 ], [ %.sroa.0136.1.peel, %bb.ay ], [ %.sroa.0136.1, %bb.cb ]
+._crit_edge651:                                   ; preds = %bb.cb
   %.not364 = icmp eq ptr %i.eq, @226              ; 2 uses
   br i1 %.not364, label %bb.az, label %bb.ba
 
 .lr.ph650.peel.newph:                             ; preds = %bb.ay, %bb.cb
-  %.sroa.0307.0648 = phi i64 [ %i.gb, %bb.cb ], [ 1, %bb.ay ]
-  %.sroa.0136.0647 = phi i32 [ %.sroa.0136.1, %bb.cb ], [ %.sroa.0136.1.peel, %bb.ay ] ; 4 uses
+  %.sroa.0307.0648 = phi i64 [ 1, %bb.ay ], [ %i.gb, %bb.cb ]
+  %.sroa.0136.0647 = phi i32 [ %.sroa.0136.1.peel, %bb.ay ], [ %.sroa.0136.1, %bb.cb ] ; 4 uses
   %i.gb = add nuw i64 %.sroa.0307.0648, 1         ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0148)
@@ -402,7 +396,7 @@ bb.ba:                                            ; preds = %._crit_edge651
   %i.ge = load i64, ptr %i.gd, align 8, !noundef !5
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
-  invoke void @_RINvMs0_NtCs3NyA1pFSltE_9candle_nn11var_builderINtB6_14VarBuilderArgsINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDNtB6_13SimpleBackendEL_EE11push_prefixlECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.j, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.z, i32 noundef %.sroa.0136.0.lcssa)
+  invoke void @_RINvMs0_NtCs3NyA1pFSltE_9candle_nn11var_builderINtB6_14VarBuilderArgsINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDNtB6_13SimpleBackendEL_EE11push_prefixlECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.j, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.z, i32 noundef %.sroa.0136.1)
           to label %bb.bb unwind label %.thread482.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bb:                                            ; preds = %bb.ba
@@ -642,7 +636,7 @@ bb.cb:                                            ; preds = %bb.bw, %bb.bv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w)
-  %exitcond752.not = icmp eq i64 %i.gb, %i.fe
+  %exitcond752.not = icmp eq i64 %i.fe, %i.gb
   br i1 %exitcond752.not, label %._crit_edge651, label %.lr.ph650.peel.newph, !llvm.loop !22041
 
 bb.cc:                                            ; preds = %.loopexit968, %.loopexit962

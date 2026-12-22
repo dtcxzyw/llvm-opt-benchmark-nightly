@@ -204,11 +204,11 @@ bb.av:                                            ; preds = %.lr.ph306, %_ZN4llv
   br i1 %.not.i112, label %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2, label %_ZN4llvm9StringRefC2EPKc.exit
 
 _ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %bb.av
-  %i.ks = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.kr) #17 ; 3 uses
+  %i.ks = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.kr) #17 ; 4 uses
   store ptr %i.kr, ptr %15, align 8, !tbaa !202
   store i64 %i.ks, ptr %i.jw, align 8, !tbaa !228
   %.not.i114 = icmp ult i64 %i.ks, 34
-  br i1 %.not.i114, label %_ZN4llvm9StringRefC2EPKc.exit163, label %_ZNK4llvm9StringRef11starts_withES0_.exit
+  br i1 %.not.i114, label %_ZNK4llvm9StringRef11starts_withES0_.exit.thread, label %_ZNK4llvm9StringRef11starts_withES0_.exit
 
 _ZNK4llvm9StringRef11starts_withES0_.exit:        ; preds = %_ZN4llvm9StringRefC2EPKc.exit
   %bcmp.i = call i32 @bcmp(ptr noundef nonnull dereferenceable(34) %i.kr, ptr noundef nonnull dereferenceable(34) @.str.49, i64 34)
@@ -391,7 +391,7 @@ _ZN4llvm11SmallVectorINS_9StringRefELj4EED2Ev.exit: ; preds = %._crit_edge302, %
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #17
   %.pr365 = load i64, ptr %i.jw, align 8, !tbaa !228
-  br label %_ZN4llvm9StringRefC2EPKc.exit163
+  br label %_ZNK4llvm9StringRef11starts_withES0_.exit.thread
 
 .lr.ph301:                                        ; preds = %_ZNK4llvm9StringRef5splitEc.exit, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit146
   %.057300 = phi ptr [ %i.nu, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit146 ], [ %i.ms, %_ZNK4llvm9StringRef5splitEc.exit ] ; 3 uses
@@ -476,6 +476,11 @@ _ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit146: ; preds = %bb.
   %.not58 = icmp eq ptr %i.nu, %i.mv
   br i1 %.not58, label %._crit_edge302.loopexit, label %.lr.ph301
 
+_ZNK4llvm9StringRef11starts_withES0_.exit.thread: ; preds = %_ZN4llvm9StringRefC2EPKc.exit, %_ZN4llvm11SmallVectorINS_9StringRefELj4EED2Ev.exit
+  %21 = phi i64 [ %.pr365, %_ZN4llvm11SmallVectorINS_9StringRefELj4EED2Ev.exit ], [ %i.ks, %_ZN4llvm9StringRefC2EPKc.exit ] ; 2 uses
+  %.not.i164 = icmp ult i64 %21, 15
+  br i1 %.not.i164, label %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2, label %_ZNK4llvm9StringRef11starts_withES0_.exit166
+
 .lr.ph.i.i150:                                    ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2, %.thread21.i.i157
   %.sroa.0209.1 = phi ptr [ %i.nx, %.thread21.i.i157 ], [ %i.pd, %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2 ] ; 3 uses
   %i.nv = load ptr, ptr %.sroa.0209.1, align 8, !tbaa !166 ; 2 uses
@@ -496,12 +501,8 @@ _ZN4llvm3opt12arg_iteratorIPKPNS0_3ArgELj1EEppEv.exit160: ; preds = %.preheader.
   %.not295 = icmp eq ptr %.sroa.0209.2, %i.js
   br i1 %.not295, label %._crit_edge307, label %bb.av
 
-_ZN4llvm9StringRefC2EPKc.exit163:                 ; preds = %_ZN4llvm11SmallVectorINS_9StringRefELj4EED2Ev.exit, %_ZN4llvm9StringRefC2EPKc.exit
-  %21 = phi i64 [ %i.ks, %_ZN4llvm9StringRefC2EPKc.exit ], [ %.pr365, %_ZN4llvm11SmallVectorINS_9StringRefELj4EED2Ev.exit ]
-  %.not.i164 = icmp ult i64 %21, 15
-  br i1 %.not.i164, label %_ZN4llvm9StringRefC2EPKc.exit163.1, label %_ZNK4llvm9StringRef11starts_withES0_.exit166
-
-_ZNK4llvm9StringRef11starts_withES0_.exit166:     ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit, %_ZN4llvm9StringRefC2EPKc.exit163
+_ZNK4llvm9StringRef11starts_withES0_.exit166:     ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit, %_ZNK4llvm9StringRef11starts_withES0_.exit.thread
+  %22 = phi i64 [ %21, %_ZNK4llvm9StringRef11starts_withES0_.exit.thread ], [ %i.ks, %_ZNK4llvm9StringRef11starts_withES0_.exit ]
   %i.ny = load ptr, ptr %15, align 8, !tbaa !202  ; 2 uses
   %i.nz = load i64, ptr %i.ny, align 1
   %i.oa = xor i64 %i.nz, 7954814264930301741
@@ -517,11 +518,12 @@ _ZNK4llvm9StringRef11starts_withES0_.exit166:     ; preds = %_ZNK4llvm9StringRef
 _ZN4llvm9StringRefC2EPKc.exit169:                 ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit166
   call fastcc void @"_ZZNK5clang6driver10toolchains11WebAssembly21addClangTargetOptionsERKN4llvm3opt7ArgListERNS3_11SmallVectorIPKcLj16EEENS_9BoundArchENS0_6Action11OffloadKindEENK3$_0clENS3_9StringRefE"(ptr noundef nonnull align 8 dereferenceable(24) %14, ptr nonnull @.str.48, i64 15)
   call fastcc void @"_ZZNK5clang6driver10toolchains11WebAssembly21addClangTargetOptionsERKN4llvm3opt7ArgListERNS3_11SmallVectorIPKcLj16EEENS_9BoundArchENS0_6Action11OffloadKindEENK3$_1clEv"(ptr nonnull %i.c, ptr nonnull %2)
+  %.pre320 = load i64, ptr %i.jw, align 8, !tbaa !228
   br label %_ZN4llvm9StringRefC2EPKc.exit163.1
 
-_ZN4llvm9StringRefC2EPKc.exit163.1:               ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit166, %_ZN4llvm9StringRefC2EPKc.exit169, %_ZN4llvm9StringRefC2EPKc.exit163
-  %.pr369 = load i64, ptr %i.jw, align 8, !tbaa !228
-  %.not.i164.1 = icmp ult i64 %.pr369, 17
+_ZN4llvm9StringRefC2EPKc.exit163.1:               ; preds = %_ZN4llvm9StringRefC2EPKc.exit169, %_ZNK4llvm9StringRef11starts_withES0_.exit166
+  %23 = phi i64 [ %22, %_ZNK4llvm9StringRef11starts_withES0_.exit166 ], [ %.pre320, %_ZN4llvm9StringRefC2EPKc.exit169 ] ; 2 uses
+  %.not.i164.1 = icmp ult i64 %23, 17
   br i1 %.not.i164.1, label %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2, label %_ZNK4llvm9StringRef11starts_withES0_.exit166.1
 
 _ZNK4llvm9StringRef11starts_withES0_.exit166.1:   ; preds = %_ZN4llvm9StringRefC2EPKc.exit163.1
@@ -541,11 +543,12 @@ _ZNK4llvm9StringRef11starts_withES0_.exit166.1:   ; preds = %_ZN4llvm9StringRefC
 _ZN4llvm9StringRefC2EPKc.exit169.1:               ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit166.1
   call fastcc void @"_ZZNK5clang6driver10toolchains11WebAssembly21addClangTargetOptionsERKN4llvm3opt7ArgListERNS3_11SmallVectorIPKcLj16EEENS_9BoundArchENS0_6Action11OffloadKindEENK3$_0clENS3_9StringRefE"(ptr noundef nonnull align 8 dereferenceable(24) %14, ptr nonnull @.str.55, i64 17)
   call fastcc void @"_ZZNK5clang6driver10toolchains11WebAssembly21addClangTargetOptionsERKN4llvm3opt7ArgListERNS3_11SmallVectorIPKcLj16EEENS_9BoundArchENS0_6Action11OffloadKindEENK3$_1clEv"(ptr nonnull %i.c, ptr nonnull %2)
+  %.pre321 = load i64, ptr %i.jw, align 8, !tbaa !228
   br label %_ZN4llvm9StringRefC2EPKc.exit163.2
 
-_ZN4llvm9StringRefC2EPKc.exit163.2:               ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit166.1, %_ZN4llvm9StringRefC2EPKc.exit169.1
-  %.pr371 = load i64, ptr %i.jw, align 8, !tbaa !228
-  %.not.i164.2 = icmp ult i64 %.pr371, 19
+_ZN4llvm9StringRefC2EPKc.exit163.2:               ; preds = %_ZN4llvm9StringRefC2EPKc.exit169.1, %_ZNK4llvm9StringRef11starts_withES0_.exit166.1
+  %24 = phi i64 [ %.pre321, %_ZN4llvm9StringRefC2EPKc.exit169.1 ], [ %23, %_ZNK4llvm9StringRef11starts_withES0_.exit166.1 ]
+  %.not.i164.2 = icmp ult i64 %24, 19
   br i1 %.not.i164.2, label %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2, label %_ZNK4llvm9StringRef11starts_withES0_.exit166.2
 
 _ZNK4llvm9StringRef11starts_withES0_.exit166.2:   ; preds = %_ZN4llvm9StringRefC2EPKc.exit163.2
@@ -566,7 +569,7 @@ _ZN4llvm9StringRefC2EPKc.exit169.2:               ; preds = %_ZNK4llvm9StringRef
   call fastcc void @"_ZZNK5clang6driver10toolchains11WebAssembly21addClangTargetOptionsERKN4llvm3opt7ArgListERNS3_11SmallVectorIPKcLj16EEENS_9BoundArchENS0_6Action11OffloadKindEENK3$_1clEv"(ptr nonnull %i.c, ptr nonnull %2)
   br label %_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2
 
-_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2: ; preds = %bb.av, %_ZN4llvm9StringRefC2EPKc.exit163.1, %_ZN4llvm9StringRefC2EPKc.exit169.2, %_ZNK4llvm9StringRef11starts_withES0_.exit166.2, %_ZN4llvm9StringRefC2EPKc.exit163.2
+_ZNK4llvm9StringRef11starts_withES0_.exit166.thread292.2: ; preds = %bb.av, %_ZNK4llvm9StringRef11starts_withES0_.exit.thread, %_ZN4llvm9StringRefC2EPKc.exit163.1, %_ZN4llvm9StringRefC2EPKc.exit169.2, %_ZNK4llvm9StringRef11starts_withES0_.exit166.2, %_ZN4llvm9StringRefC2EPKc.exit163.2
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #17
   %i.pd = getelementptr inbounds nuw i8, ptr %.sroa.0209.0305, i64 8 ; 3 uses
   %.not26.i.i147 = icmp eq ptr %i.pd, %i.js
@@ -809,36 +812,29 @@ bb.l:                                             ; preds = %bb.j, %_ZN4llvmeqEN
   %i.cs = load ptr, ptr %i.cm, align 8, !tbaa !25
   %i.ct = load ptr, ptr %i.cs, align 8, !tbaa !26 ; 3 uses
   %.not.i = icmp eq ptr %i.ct, null
-  br i1 %.not.i, label %_ZN4llvm9StringRefC2EPKc.exit, label %9
+  br i1 %.not.i, label %_ZN4llvm9StringRefC2EPKc.exit23, label %_ZN4llvm9StringRefC2EPKc.exit
 
-9:                                                ; preds = %bb.l
-  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ct) #17
-  br label %_ZN4llvm9StringRefC2EPKc.exit
+_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %bb.l
+  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ct) #17 ; 3 uses
+  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.cr) #17
+  %.not.i21 = icmp eq i64 %9, %10
+  br i1 %.not.i21, label %bb.m, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread109
 
-_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %bb.l, %9
-  %.sroa.0.0.i = phi i64 [ %10, %9 ], [ 0, %bb.l ] ; 3 uses
-  %.not.i21 = icmp eq ptr %i.cr, null
-  br i1 %.not.i21, label %_ZN4llvm9StringRefC2EPKc.exit23, label %11
+_ZN4llvm9StringRefC2EPKc.exit23:                  ; preds = %bb.l
+  %char0 = load i8, ptr %i.cr, align 1
+  %.not.i24 = icmp eq i8 %char0, 0
+  br i1 %.not.i24, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread109
 
-11:                                               ; preds = %_ZN4llvm9StringRefC2EPKc.exit
-  %12 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.cr) #17
-  br label %_ZN4llvm9StringRefC2EPKc.exit23
-
-_ZN4llvm9StringRefC2EPKc.exit23:                  ; preds = %_ZN4llvm9StringRefC2EPKc.exit, %11
-  %.sroa.0.0.i22 = phi i64 [ %12, %11 ], [ 0, %_ZN4llvm9StringRefC2EPKc.exit ]
-  %.not.i24 = icmp eq i64 %.sroa.0.0.i, %.sroa.0.0.i22
-  br i1 %.not.i24, label %bb.m, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread109
-
-bb.m:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit23
-  %i.cu = icmp eq i64 %.sroa.0.0.i, 0
+bb.m:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit
+  %i.cu = icmp eq i64 %9, 0
   br i1 %i.cu, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit:                ; preds = %bb.m
-  %bcmp.i = call i32 @bcmp(ptr %i.ct, ptr %i.cr, i64 %.sroa.0.0.i)
+  %bcmp.i = call i32 @bcmp(ptr nonnull %i.ct, ptr nonnull %i.cr, i64 %9)
   %i.cv = icmp eq i32 %bcmp.i, 0
   br i1 %i.cv, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread109
 
-_ZN4llvmeqENS_9StringRefES0_.exit.thread:         ; preds = %bb.m, %_ZN4llvmeqENS_9StringRefES0_.exit
+_ZN4llvmeqENS_9StringRefES0_.exit.thread:         ; preds = %_ZN4llvm9StringRefC2EPKc.exit23, %bb.m, %_ZN4llvmeqENS_9StringRefES0_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #17
   %i.cw = load ptr, ptr %i.bz, align 8, !tbaa !116, !nonnull !22, !align !23
   %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !163, !noalias !400, !nonnull !22, !align !23
@@ -1241,7 +1237,7 @@ _ZN5clang17DiagnosticBuilderD2Ev.exit:            ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #17
   br label %_ZN4llvmeqENS_9StringRefES0_.exit.thread109
 
-_ZN4llvmeqENS_9StringRefES0_.exit.thread109:      ; preds = %_ZN4llvm9StringRefC2EPKc.exit23, %_ZN5clang17DiagnosticBuilderD2Ev.exit, %_ZN4llvmeqENS_9StringRefES0_.exit
+_ZN4llvmeqENS_9StringRefES0_.exit.thread109:      ; preds = %_ZN4llvm9StringRefC2EPKc.exit23, %_ZN4llvm9StringRefC2EPKc.exit, %_ZN5clang17DiagnosticBuilderD2Ev.exit, %_ZN4llvmeqENS_9StringRefES0_.exit
   %.0.add = add nuw nsw i64 %.0.idx112, 8         ; 2 uses
   %.not = icmp eq i64 %.0.add, 24
   br i1 %.not, label %bb.k, label %bb.l

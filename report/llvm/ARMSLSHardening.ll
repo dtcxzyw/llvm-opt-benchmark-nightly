@@ -204,25 +204,17 @@ bb.g:                                             ; preds = %bb.l
 bb.h:                                             ; preds = %bb.l, %bb.f
   %.0.idx3.i.i.i = phi i64 [ 0, %bb.f ], [ %.0.add.i.i.i, %bb.l ] ; 2 uses
   %.0.ptr.i.i.i = getelementptr inbounds nuw i8, ptr @_ZL12SLSBLRThunks, i64 %.0.idx3.i.i.i ; 2 uses
-  %.sroa.0.0.copyload.i.i.i = load ptr, ptr %.0.ptr.i.i.i, align 16, !tbaa !16 ; 4 uses
+  %.sroa.0.0.copyload.i.i.i = load ptr, ptr %.0.ptr.i.i.i, align 16, !tbaa !16 ; 3 uses
   %.sroa.41.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.0.ptr.i.i.i, i64 12
   %.sroa.41.0.copyload.i.i.i = load i8, ptr %.sroa.41.0..sroa_idx.i.i.i, align 4, !tbaa !422 ; 2 uses
   %i.bv = load i8, ptr %i.as, align 1, !tbaa !282, !range !268, !noundef !147
   %i.bw = trunc i8 %.sroa.41.0.copyload.i.i.i to i1
   %i.bx = xor i8 %i.bv, %.sroa.41.0.copyload.i.i.i
   %i.by = trunc i8 %i.bx to i1
-  br i1 %i.by, label %bb.l, label %10
+  br i1 %i.by, label %bb.l, label %_ZN4llvm9StringRefC2EPKc.exit.i.i.i
 
-10:                                               ; preds = %bb.h
-  %.not.i.i.i.i = icmp eq ptr %.sroa.0.0.copyload.i.i.i, null
-  br i1 %.not.i.i.i.i, label %_ZN4llvm9StringRefC2EPKc.exit.i.i.i, label %11
-
-11:                                               ; preds = %10
-  %12 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sroa.0.0.copyload.i.i.i) #17
-  br label %_ZN4llvm9StringRefC2EPKc.exit.i.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i.i.i:              ; preds = %11, %10
-  %.sroa.0.0.i.i.i.i = phi i64 [ %12, %11 ], [ 0, %10 ] ; 2 uses
+_ZN4llvm9StringRefC2EPKc.exit.i.i.i:              ; preds = %bb.h
+  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sroa.0.0.copyload.i.i.i) #17 ; 2 uses
   %i.bz = load i8, ptr %i.ad, align 4, !tbaa !420, !range !268, !noundef !147
   %i.ca = trunc nuw i8 %i.bz to i1                ; 2 uses
   %i.cb = load ptr, ptr %i.at, align 8, !tbaa !555 ; 3 uses
@@ -234,7 +226,7 @@ _ZN4llvm9StringRefC2EPKc.exit.i.i.i:              ; preds = %11, %10
   store i8 5, ptr %i.au, align 8, !tbaa !646
   store i8 1, ptr %i.av, align 1, !tbaa !647
   store ptr %.sroa.0.0.copyload.i.i.i, ptr %6, align 8, !tbaa !331
-  store i64 %.sroa.0.0.i.i.i.i, ptr %i.aw, align 8, !tbaa !331
+  store i64 %10, ptr %i.aw, align 8, !tbaa !331
   %i.cg = call noundef ptr @_ZN4llvm4UsernwEmNS0_26HungOffOperandsAllocMarkerE(i64 noundef 144) #17 ; 6 uses
   call void @_ZN4llvm8FunctionC1EPNS_12FunctionTypeENS_11GlobalValue12LinkageTypesEjRKNS_5TwineEPNS_6ModuleE(ptr noundef nonnull align 8 dereferenceable(140) %i.cg, ptr noundef %i.ce, i32 noundef %i.cf, i32 noundef -1, ptr noundef nonnull align 8 dereferenceable(34) %6, ptr noundef nonnull %i.cb) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #17
@@ -249,7 +241,7 @@ _ZN4llvm11GlobalValue13setVisibilityENS0_15VisibilityTypesE.exit.i.i.i.i: ; pred
   %spec.select.v.i.i.i.i = select i1 %.not.i21.i.i.i, i32 16, i32 16400
   %spec.select.i.i.i.i = or i32 %spec.select.v.i.i.i.i, %i.cj
   store i32 %spec.select.i.i.i.i, ptr %i.ch, align 8
-  %i.cl = call noundef ptr @_ZN4llvm6Module17getOrInsertComdatENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(1288) %i.cb, ptr %.sroa.0.0.copyload.i.i.i, i64 %.sroa.0.0.i.i.i.i) #17
+  %i.cl = call noundef ptr @_ZN4llvm6Module17getOrInsertComdatENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(1288) %i.cb, ptr nonnull %.sroa.0.0.copyload.i.i.i, i64 %10) #17
   call void @_ZN4llvm12GlobalObject9setComdatEPNS_6ComdatE(ptr noundef nonnull align 8 dereferenceable(60) %i.cg, ptr noundef %i.cl) #17
   br label %bb.i
 

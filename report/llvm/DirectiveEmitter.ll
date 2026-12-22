@@ -204,7 +204,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZN4llvm16NamespaceEmitterD2Ev.exit:              ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit3.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i351
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #22
-  br label %51
+  br label %_ZN4llvm9StringRefC2EPKc.exit
 
 bb.md:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit397
   %i.byh = getelementptr inbounds nuw i8, ptr %41, i64 8 ; 2 uses
@@ -339,19 +339,11 @@ _ZN4llvm19IncludeGuardEmitterD2Ev.exit:           ; preds = %_ZN4llvm11raw_ostre
   call void @llvm.lifetime.end.p0(ptr nonnull %37) #22
   br label %bb.nf
 
-51:                                               ; preds = %_ZN4llvm16NamespaceEmitterD2Ev.exit, %_ZN4llvm11raw_ostreamlsEPKc.exit397
-  %.0.idx426 = phi i64 [ 0, %_ZN4llvm16NamespaceEmitterD2Ev.exit ], [ %.0.add, %_ZN4llvm11raw_ostreamlsEPKc.exit397 ] ; 2 uses
-  %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.0.idx426
-  %52 = load ptr, ptr %.0.ptr, align 8, !tbaa !92 ; 4 uses
-  %.not.i367 = icmp eq ptr %52, null
-  br i1 %.not.i367, label %_ZN4llvm9StringRefC2EPKc.exit, label %53
-
-53:                                               ; preds = %51
-  %54 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %52) #22
-  br label %_ZN4llvm9StringRefC2EPKc.exit
-
-_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %51, %53
-  %.sroa.0.0.i = phi i64 [ %54, %53 ], [ 0, %51 ] ; 5 uses
+_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %_ZN4llvm16NamespaceEmitterD2Ev.exit, %_ZN4llvm11raw_ostreamlsEPKc.exit397
+  %.sroa.0.0.i = phi i64 [ 0, %_ZN4llvm16NamespaceEmitterD2Ev.exit ], [ %.0.add, %_ZN4llvm11raw_ostreamlsEPKc.exit397 ] ; 2 uses
+  %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.sroa.0.0.i
+  %51 = load ptr, ptr %.0.ptr, align 8, !tbaa !92 ; 3 uses
+  %52 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %51) #22 ; 5 uses
   %i.cau = load ptr, ptr %i.y, align 8, !tbaa !99
   %i.cav = load ptr, ptr %i.aa, align 8, !tbaa !100 ; 2 uses
   %i.caw = icmp eq ptr %i.cau, %i.cav
@@ -456,23 +448,23 @@ _ZN4llvm11raw_ostreamlsEPKc.exit382:              ; preds = %bb.mu, %bb.mv
   %i.ccn = ptrtoint ptr %i.ccl to i64
   %i.cco = ptrtoint ptr %i.ccj to i64
   %i.ccp = sub i64 %i.ccn, %i.cco
-  %i.ccq = icmp ugt i64 %.sroa.0.0.i, %i.ccp
+  %i.ccq = icmp ugt i64 %52, %i.ccp
   br i1 %i.ccq, label %bb.mw, label %bb.mx
 
 bb.mw:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit382
-  %i.ccr = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i381, ptr noundef %52, i64 noundef %.sroa.0.0.i) #22 ; 2 uses
+  %i.ccr = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i381, ptr noundef nonnull %51, i64 noundef %52) #22 ; 2 uses
   %.phi.trans.insert493 = getelementptr inbounds nuw i8, ptr %i.ccr, i64 32
   %.pre494 = load ptr, ptr %.phi.trans.insert493, align 8, !tbaa !100
   br label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit385
 
 bb.mx:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit382
-  %.not.i383 = icmp eq i64 %.sroa.0.0.i, 0
+  %.not.i383 = icmp eq i64 %52, 0
   br i1 %.not.i383, label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit385, label %bb.my
 
 bb.my:                                            ; preds = %bb.mx
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ccj, ptr align 1 %52, i64 %.sroa.0.0.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ccj, ptr nonnull align 1 %51, i64 %52, i1 false)
   %i.ccs = load ptr, ptr %i.ccm, align 8, !tbaa !100
-  %i.cct = getelementptr inbounds nuw i8, ptr %i.ccs, i64 %.sroa.0.0.i ; 2 uses
+  %i.cct = getelementptr inbounds nuw i8, ptr %i.ccs, i64 %52 ; 2 uses
   store ptr %i.cct, ptr %i.ccm, align 8, !tbaa !100
   br label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit385
 
@@ -541,9 +533,9 @@ bb.ne:                                            ; preds = %_ZN4llvm11raw_ostre
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit397
 
 _ZN4llvm11raw_ostreamlsEPKc.exit397:              ; preds = %bb.nd, %bb.ne
-  %.0.add = add nuw nsw i64 %.0.idx426, 8         ; 2 uses
+  %.0.add = add nuw nsw i64 %.sroa.0.0.i, 8       ; 2 uses
   %.not = icmp eq i64 %.0.add, 40
-  br i1 %.not, label %bb.md, label %51
+  br i1 %.not, label %bb.md, label %_ZN4llvm9StringRefC2EPKc.exit
 
 bb.nf:                                            ; preds = %bb.a, %_ZN4llvm19IncludeGuardEmitterD2Ev.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #22

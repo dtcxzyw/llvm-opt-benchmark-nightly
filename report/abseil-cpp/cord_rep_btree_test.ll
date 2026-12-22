@@ -205,7 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a, %_ZNSt6vectorIPN4absl12lts_2026052613cord_internal11CordRepFlatESaIS4_EED2Ev.exit
   %.056.idx240 = phi i64 [ 0, %bb.a ], [ %.056.add, %_ZNSt6vectorIPN4absl12lts_2026052613cord_internal11CordRepFlatESaIS4_EED2Ev.exit ] ; 2 uses
   %.056.ptr = getelementptr inbounds nuw i8, ptr @constinit.342, i64 %.056.idx240
-  %i.t = load i32, ptr %.056.ptr, align 4, !tbaa !110 ; 2 uses
+  %i.t = load i32, ptr %.056.ptr, align 4, !tbaa !110
   %i.u = zext i32 %i.t to i64                     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
@@ -239,18 +239,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.c,
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #31
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !554
-  %.not242 = icmp eq i32 %i.t, 0
-  br i1 %.not242, label %._crit_edge, label %.lr.ph
+  %umax = call i64 @llvm.umax.i64(i64 %i.u, i64 1)
+  br label %.lr.ph
 
-._crit_edge.loopexit:                             ; preds = %_ZNSt6vectorIPN4absl12lts_2026052613cord_internal11CordRepFlatESaIS4_EE9push_backEOS4_.exit
-  %.pre = load ptr, ptr %5, align 8, !tbaa !554
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %19 = phi ptr [ %.pre, %._crit_edge.loopexit ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 2 uses
+._crit_edge:                                      ; preds = %_ZNSt6vectorIPN4absl12lts_2026052613cord_internal11CordRepFlatESaIS4_EE9push_backEOS4_.exit
+  %.pre = load ptr, ptr %5, align 8, !tbaa !554   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #31
-  store ptr %19, ptr %6, align 8
-  %i.ac = load ptr, ptr %19, align 8, !tbaa !358  ; 4 uses
+  store ptr %.pre, ptr %6, align 8
+  %i.ac = load ptr, ptr %.pre, align 8, !tbaa !358 ; 4 uses
   %i.ad = invoke noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #32
           to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 9 uses
 
@@ -397,8 +393,8 @@ _ZNSt6vectorIPN4absl12lts_2026052613cord_internal11CordRepFlatESaIS4_EE9push_bac
   %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !358
   store i64 1, ptr %i.ce, align 8, !tbaa !251
   %i.cf = add nuw nsw i64 %.038231, 1             ; 2 uses
-  %exitcond.not = icmp eq i64 %i.cf, %i.u
-  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !3217
+  %exitcond.not = icmp eq i64 %i.cf, %umax
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !3217
 
 .loopexit.split-lp190.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIPN4absl12lts_2026052613cord_internal11CordRepFlatESaIS4_EE12_M_check_lenEmPKc.exit.i.i.i, %.lr.ph, %bb.i
   %lpad.loopexit.split-lp358 = landingpad { ptr, i32 }

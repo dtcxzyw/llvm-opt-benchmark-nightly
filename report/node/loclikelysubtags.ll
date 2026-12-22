@@ -204,14 +204,13 @@ bb.j:                                             ; preds = %_ZN6icu_7812_GLOBAL
 bb.k:                                             ; preds = %bb.j, %.preheader.i
   %.0.idx28.i = phi i64 [ 0, %.preheader.i ], [ %.0.add.i, %bb.j ] ; 2 uses
   %.0.ptr.i = getelementptr inbounds nuw i8, ptr @_ZN6icu_7812_GLOBAL__N_120MACROREGION_HARDCODEE, i64 %.0.idx28.i
-  %i.am = load ptr, ptr %.0.ptr.i, align 8        ; 3 uses
+  %i.am = load ptr, ptr %.0.ptr.i, align 8        ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %2, align 8
   store i16 2, ptr %i.ai, align 8
-  %4 = icmp eq ptr %i.am, null
-  br i1 %4, label %_ZN6icu_7813UnicodeStringC2IPKDsvEERKT_.exit.i, label %.preheader.i.i.i
+  br label %.preheader.i.i.i
 
-.preheader.i.i.i:                                 ; preds = %bb.k, %.preheader.i.i.i
+.preheader.i.i.i:                                 ; preds = %.preheader.i.i.i, %bb.k
   %.0.i.i.i.i.i = phi i64 [ %i.aq, %.preheader.i.i.i ], [ 0, %bb.k ] ; 3 uses
   %i.an = getelementptr inbounds nuw [2 x i8], ptr %i.am, i64 %.0.i.i.i.i.i
   %i.ao = load i16, ptr %i.an, align 2
@@ -219,9 +218,8 @@ bb.k:                                             ; preds = %bb.j, %.preheader.i
   %i.aq = add i64 %.0.i.i.i.i.i, 1
   br i1 %i.ap, label %_ZN6icu_7813UnicodeStringC2IPKDsvEERKT_.exit.i, label %.preheader.i.i.i, !llvm.loop !68
 
-_ZN6icu_7813UnicodeStringC2IPKDsvEERKT_.exit.i:   ; preds = %.preheader.i.i.i, %bb.k
-  %.sroa.02.0.i.i.i = phi i64 [ 0, %bb.k ], [ %.0.i.i.i.i.i, %.preheader.i.i.i ]
-  %i.ar = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendESt17basic_string_viewIDsSt11char_traitsIDsEE(ptr noundef nonnull align 8 dereferenceable(64) %2, i64 %.sroa.02.0.i.i.i, ptr %i.am) #11 ; 0 uses
+_ZN6icu_7813UnicodeStringC2IPKDsvEERKT_.exit.i:   ; preds = %.preheader.i.i.i
+  %i.ar = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendESt17basic_string_viewIDsSt11char_traitsIDsEE(ptr noundef nonnull align 8 dereferenceable(64) %2, i64 %.0.i.i.i.i.i, ptr nonnull %i.am) #11 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   %i.as = load i32, ptr %0, align 4
   %i.at = icmp slt i32 %i.as, 1

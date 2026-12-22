@@ -204,14 +204,13 @@ bb.q:                                             ; preds = %.loopexit.i
 bb.r:                                             ; preds = %bb.q, %.preheader.i
   %.0.idx49.i = phi i64 [ 0, %.preheader.i ], [ %.0.add.i, %bb.q ] ; 2 uses
   %.0.ptr.i = getelementptr inbounds nuw i8, ptr @_ZN6icu_7812_GLOBAL__N_120MACROREGION_HARDCODEE, i64 %.0.idx49.i
-  %i.ap = load ptr, ptr %.0.ptr.i, align 8, !tbaa !108 ; 3 uses
+  %i.ap = load ptr, ptr %.0.ptr.i, align 8, !tbaa !108 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %2, align 8, !tbaa !57
   store i16 2, ptr %i.ak, align 8, !tbaa !50
-  %4 = icmp eq ptr %i.ap, null
-  br i1 %4, label %.loopexit.i.i, label %.preheader.i.i.i
+  br label %.preheader.i.i.i
 
-.preheader.i.i.i:                                 ; preds = %bb.r, %.preheader.i.i.i
+.preheader.i.i.i:                                 ; preds = %.preheader.i.i.i, %bb.r
   %.0.i.i.i.i.i = phi i64 [ %i.at, %.preheader.i.i.i ], [ 0, %bb.r ] ; 3 uses
   %i.aq = getelementptr inbounds nuw [2 x i8], ptr %i.ap, i64 %.0.i.i.i.i.i
   %i.ar = load i16, ptr %i.aq, align 2, !tbaa !110
@@ -219,9 +218,8 @@ bb.r:                                             ; preds = %bb.q, %.preheader.i
   %i.at = add i64 %.0.i.i.i.i.i, 1
   br i1 %i.as, label %.loopexit.i.i, label %.preheader.i.i.i, !llvm.loop !104
 
-.loopexit.i.i:                                    ; preds = %.preheader.i.i.i, %bb.r
-  %.sroa.02.0.i.i.i = phi i64 [ 0, %bb.r ], [ %.0.i.i.i.i.i, %.preheader.i.i.i ]
-  %i.au = invoke noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendESt17basic_string_viewIDsSt11char_traitsIDsEE(ptr noundef nonnull align 8 dereferenceable(64) %2, i64 %.sroa.02.0.i.i.i, ptr %i.ap)
+.loopexit.i.i:                                    ; preds = %.preheader.i.i.i
+  %i.au = invoke noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendESt17basic_string_viewIDsSt11char_traitsIDsEE(ptr noundef nonnull align 8 dereferenceable(64) %2, i64 %.0.i.i.i.i.i, ptr nonnull %i.ap)
           to label %_ZN6icu_7813UnicodeStringC2IPKDsvEERKT_.exit.i unwind label %bb.s ; 0 uses
 
 bb.s:                                             ; preds = %.loopexit.i.i

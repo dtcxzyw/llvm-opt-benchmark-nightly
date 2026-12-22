@@ -202,7 +202,6 @@ begin_hunk_0
 @"_ZTSZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_0" = internal constant [68 x i8] c"ZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_0\00", align 1
 @"_ZTIZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_1" = internal constant { ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv117__class_type_infoE, i64 2), ptr @"_ZTSZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_1" }, align 8
 @"_ZTSZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_1" = internal constant [68 x i8] c"ZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_1\00", align 1
-@.str.408 = private unnamed_addr constant [50 x i8] c"basic_string: construction from null is not valid\00", align 1
 @.str.409 = private unnamed_addr constant [110 x i8] c"/opt-bench/work/abseil-cpp/abseil-cpp/build/googletest-src/googletest/include/gtest/internal/gtest-internal.h\00", align 1
 @.str.410 = private unnamed_addr constant [51 x i8] c"Condition !test_case_fp || !test_suite_fp failed. \00", align 1
 @.str.411 = private unnamed_addr constant [107 x i8] c"Test can not provide both SetUpTestSuite and SetUpTestCase, please make sure there is only one present at \00", align 1
@@ -605,32 +604,24 @@ bb.c:                                             ; preds = %bb.a, %_ZNSt7__cxx1
   %.0.idx295 = phi i64 [ 0, %bb.a ], [ %.0.add, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit165 ] ; 2 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit.395, i64 %.0.idx295
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #21
-  %i.al = load ptr, ptr %.0.ptr, align 8, !tbaa !57 ; 4 uses
+  %i.al = load ptr, ptr %.0.ptr, align 8, !tbaa !57 ; 3 uses
   store ptr %i.d, ptr %1, align 8, !tbaa !61
-  %33 = icmp eq ptr %i.al, null
-  br i1 %33, label %.noexc, label %34
-
-.noexc:                                           ; preds = %bb.c
-  call void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.408) #25
-  unreachable
-
-34:                                               ; preds = %bb.c
-  %35 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.al) #21 ; 4 uses
+  %33 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.al) #21 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
-  store i64 %35, ptr %i.a, align 8, !tbaa !60
-  %36 = icmp ugt i64 %35, 15
-  br i1 %36, label %.noexc.i, label %._crit_edge.i.i
+  store i64 %33, ptr %i.a, align 8, !tbaa !60
+  %34 = icmp ugt i64 %33, 15
+  br i1 %34, label %.noexc.i, label %._crit_edge.i.i
 
-.noexc.i:                                         ; preds = %34
+.noexc.i:                                         ; preds = %bb.c
   %i.am = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.am, ptr %1, align 8, !tbaa !53
   %i.an = load i64, ptr %i.a, align 8, !tbaa !60
   store i64 %i.an, ptr %i.d, align 8, !tbaa !56
   br label %._crit_edge.i.i
 
-._crit_edge.i.i:                                  ; preds = %.noexc.i, %34
-  %i.ao = phi ptr [ %i.am, %.noexc.i ], [ %i.d, %34 ] ; 2 uses
-  switch i64 %35, label %bb.e [
+._crit_edge.i.i:                                  ; preds = %.noexc.i, %bb.c
+  %i.ao = phi ptr [ %i.am, %.noexc.i ], [ %i.d, %bb.c ] ; 2 uses
+  switch i64 %33, label %bb.e [
     i64 1, label %bb.d
     i64 0, label %bb.f
   ]
@@ -641,7 +632,7 @@ bb.d:                                             ; preds = %._crit_edge.i.i
   br label %bb.f
 
 bb.e:                                             ; preds = %._crit_edge.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ao, ptr nonnull align 1 %i.al, i64 %35, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ao, ptr nonnull align 1 %i.al, i64 %33, i1 false)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %._crit_edge.i.i
@@ -1044,32 +1035,24 @@ bb.c:                                             ; preds = %bb.a, %_ZNSt7__cxx1
   %.0.idx295 = phi i64 [ 0, %bb.a ], [ %.0.add, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit165 ] ; 2 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit.395, i64 %.0.idx295
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #21
-  %i.al = load ptr, ptr %.0.ptr, align 8, !tbaa !57 ; 4 uses
+  %i.al = load ptr, ptr %.0.ptr, align 8, !tbaa !57 ; 3 uses
   store ptr %i.d, ptr %1, align 8, !tbaa !61
-  %33 = icmp eq ptr %i.al, null
-  br i1 %33, label %.noexc, label %34
-
-.noexc:                                           ; preds = %bb.c
-  call void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.408) #25
-  unreachable
-
-34:                                               ; preds = %bb.c
-  %35 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.al) #21 ; 4 uses
+  %33 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.al) #21 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
-  store i64 %35, ptr %i.a, align 8, !tbaa !60
-  %36 = icmp ugt i64 %35, 15
-  br i1 %36, label %.noexc.i, label %._crit_edge.i.i
+  store i64 %33, ptr %i.a, align 8, !tbaa !60
+  %34 = icmp ugt i64 %33, 15
+  br i1 %34, label %.noexc.i, label %._crit_edge.i.i
 
-.noexc.i:                                         ; preds = %34
+.noexc.i:                                         ; preds = %bb.c
   %i.am = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.am, ptr %1, align 8, !tbaa !53
   %i.an = load i64, ptr %i.a, align 8, !tbaa !60
   store i64 %i.an, ptr %i.d, align 8, !tbaa !56
   br label %._crit_edge.i.i
 
-._crit_edge.i.i:                                  ; preds = %.noexc.i, %34
-  %i.ao = phi ptr [ %i.am, %.noexc.i ], [ %i.d, %34 ] ; 2 uses
-  switch i64 %35, label %bb.e [
+._crit_edge.i.i:                                  ; preds = %.noexc.i, %bb.c
+  %i.ao = phi ptr [ %i.am, %.noexc.i ], [ %i.d, %bb.c ] ; 2 uses
+  switch i64 %33, label %bb.e [
     i64 1, label %bb.d
     i64 0, label %bb.f
   ]
@@ -1080,7 +1063,7 @@ bb.d:                                             ; preds = %._crit_edge.i.i
   br label %bb.f
 
 bb.e:                                             ; preds = %._crit_edge.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ao, ptr nonnull align 1 %i.al, i64 %35, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ao, ptr nonnull align 1 %i.al, i64 %33, i1 false)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %._crit_edge.i.i
@@ -1482,9 +1465,6 @@ bb.b:                                             ; preds = %bb.a
 "_ZNSt14_Function_base13_Base_managerIZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_1E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation.exit": ; preds = %"_ZNSt14_Function_base13_Base_managerIZN12_GLOBAL__N_133FromChars_DecimalFloatLimits_Test8TestBodyEvE3$_1E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation.exit.sink.split", %bb.a
   ret i1 false
 }
-
-; Function Attrs: noreturn
-declare void @_ZSt19__throw_logic_errorPKc(ptr noundef) local_unnamed_addr #14
 
 declare noundef zeroext i1 @_ZN7testing8internal6IsTrueEb(i1 noundef zeroext) local_unnamed_addr #0
 
