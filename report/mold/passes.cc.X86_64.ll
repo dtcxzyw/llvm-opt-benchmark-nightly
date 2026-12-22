@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.b
 _ZNK4mold12InputSectionINS_6X86_64EE4nameEv.exit.i: ; preds = %bb.d, %bb.c, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i.i
   %.sroa.4.0.i.i = phi ptr [ %i.ac, %bb.c ], [ %i.ac, %bb.d ], [ %i.u, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i.i ] ; 33 uses
   %.sroa.0.0.i.i = phi i64 [ %i.ai, %bb.c ], [ %i.aj, %bb.d ], [ %i.v, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i.i ]
-  %.fr102.i.i = freeze i64 %.sroa.0.0.i.i         ; 21 uses
+  %.fr102.i.i = freeze i64 %.sroa.0.0.i.i         ; 20 uses
   br i1 %i.h, label %bb.e, label %.critedge.i
 
 bb.e:                                             ; preds = %_ZNK4mold12InputSectionINS_6X86_64EE4nameEv.exit.i
@@ -536,11 +536,11 @@ _ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.split.i.i.prehe
 _ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.split.i.i: ; preds = %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.split.i.i.preheader, %.critedge49.i.i
   %.041.idx96.i.i = phi i64 [ %.041.add.i.i, %.critedge49.i.i ], [ 0, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.split.i.i.preheader ] ; 2 uses
   %.041.ptr.i.i = getelementptr inbounds nuw i8, ptr @_ZZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_mE8prefixes_0, i64 %.041.idx96.i.i ; 2 uses
-  %.sroa.0.0.copyload64.i.i = load i64, ptr %.041.ptr.i.i, align 16, !tbaa !594, !noalias !3308 ; 5 uses
+  %.sroa.0.0.copyload64.i.i = load i64, ptr %.041.ptr.i.i, align 16, !tbaa !594, !noalias !3308 ; 4 uses
   %.sroa.7.0..041.ptr.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.041.ptr.i.i, i64 8
-  %.sroa.7.0.copyload.i.i = load ptr, ptr %.sroa.7.0..041.ptr.sroa_idx.i.i, align 8, !tbaa !615, !noalias !3308 ; 5 uses
+  %.sroa.7.0.copyload.i.i = load ptr, ptr %.sroa.7.0..041.ptr.sroa_idx.i.i, align 8, !tbaa !615, !noalias !3308 ; 4 uses
   %i.go = add i64 %.sroa.0.0.copyload64.i.i, -1
-  %.sroa.speculated.i50.i.i = call i64 @llvm.umin.i64(i64 %.sroa.0.0.copyload64.i.i, i64 %i.go) ; 3 uses
+  %.sroa.speculated.i50.i.i = call i64 @llvm.umin.i64(i64 %.sroa.0.0.copyload64.i.i, i64 %i.go) ; 2 uses
   %i.gp = icmp eq i64 %.fr102.i.i, %.sroa.speculated.i50.i.i
   br i1 %i.gp, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i, label %bb.t
 
@@ -550,16 +550,11 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i: ; preds = %_ZSteqIcSt11cha
   br i1 %i.gq, label %_ZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_m.exit.i, label %bb.t
 
 bb.t:                                             ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.split.i.i
-  %.sroa.speculated.i.i57.i.i = call i64 @llvm.umin.i64(i64 %.fr102.i.i, i64 %.sroa.0.0.copyload64.i.i)
   %.not.i58.i.i = icmp ugt i64 %.sroa.0.0.copyload64.i.i, %.fr102.i.i
-  br i1 %.not.i58.i.i, label %.critedge49.i.i, label %6
+  br i1 %.not.i58.i.i, label %.critedge49.i.i, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i
 
-6:                                                ; preds = %bb.t
-  %7 = icmp eq i64 %.sroa.0.0.copyload64.i.i, 0
-  br i1 %7, label %_ZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_m.exit.i, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i
-
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i: ; preds = %6
-  %bcmp.i.i60.i.i = call i32 @bcmp(ptr %.sroa.4.0.i.i, ptr %.sroa.7.0.copyload.i.i, i64 %.sroa.speculated.i.i57.i.i), !noalias !3308
+_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i: ; preds = %bb.t
+  %bcmp.i.i60.i.i = call i32 @bcmp(ptr %.sroa.4.0.i.i, ptr %.sroa.7.0.copyload.i.i, i64 %.sroa.0.0.copyload64.i.i), !noalias !3308
   %i.gr = icmp eq i32 %bcmp.i.i60.i.i, 0
   br i1 %i.gr, label %_ZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_m.exit.i, label %.critedge49.i.i
 
@@ -568,9 +563,9 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i: ; preds = %6
   %.not44.i.i = icmp eq i64 %.041.add.i.i, 304
   br i1 %.not44.i.i, label %_ZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_m.exit.i, label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.split.i.i
 
-_ZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_m.exit.i: ; preds = %.critedge49.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i, %6, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.4.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.4.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.3.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.3.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.2.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.2.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.1.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.1.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i35.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i, %.preheader.i.i, %bb.p, %bb.o, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i
-  %.sroa.030.5.i.i = phi i64 [ %.fr102.i.i, %bb.o ], [ %.fr102.i.i, %bb.p ], [ %.fr102.i.i, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.3.i.i ], [ 10, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.4.i.i ], [ 14, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.2.i.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.3.i.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.1.i.i ], [ 14, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.2.i.i ], [ 0, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.i.i ], [ 9, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i ], [ 10, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.4.i.i ], [ 9, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i35.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.1.i.i ], [ 0, %.preheader.i.i ], [ %.fr102.i.i, %.critedge49.i.i ], [ %.fr102.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i ], [ %.sroa.speculated.i50.i.i, %6 ], [ %.sroa.speculated.i50.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i ] ; 7 uses
-  %.sroa.9.5.i.i = phi ptr [ %.sroa.4.0.i.i, %bb.o ], [ %.sroa.4.0.i.i, %bb.p ], [ %.sroa.4.0.i.i, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i ], [ @.str.192, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.3.i.i ], [ @.str.193, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.4.i.i ], [ @.str.191, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.2.i.i ], [ @.str.192, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.3.i.i ], [ @.str.190, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.1.i.i ], [ @.str.191, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.2.i.i ], [ %.sroa.4.0.i.i, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.i.i ], [ @.str.189, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i ], [ @.str.193, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.4.i.i ], [ @.str.189, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i35.i ], [ @.str.190, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.1.i.i ], [ %.sroa.4.0.i.i, %.preheader.i.i ], [ %.sroa.4.0.i.i, %.critedge49.i.i ], [ %.sroa.7.0.copyload.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i ], [ %.sroa.7.0.copyload.i.i, %6 ], [ %.sroa.7.0.copyload.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i ] ; 12 uses
+_ZN4moldL15get_output_nameINS_6X86_64EEESt17basic_string_viewIcSt11char_traitsIcEERNS_7ContextIT_EES5_m.exit.i: ; preds = %.critedge49.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.4.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.4.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.3.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.3.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.2.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.2.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.1.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.1.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i35.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i, %.preheader.i.i, %bb.p, %bb.o, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i
+  %.sroa.030.5.i.i = phi i64 [ %.fr102.i.i, %bb.o ], [ %.fr102.i.i, %bb.p ], [ %.fr102.i.i, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i ], [ 14, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.2.i.i ], [ 14, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.2.i.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.3.i.i ], [ 10, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.4.i.i ], [ 0, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.i.i ], [ 9, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i ], [ 10, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.4.i.i ], [ 9, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i35.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.1.i.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.3.i.i ], [ 13, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.1.i.i ], [ 0, %.preheader.i.i ], [ %.fr102.i.i, %.critedge49.i.i ], [ %.sroa.speculated.i50.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i ], [ %.fr102.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i ] ; 7 uses
+  %.sroa.9.5.i.i = phi ptr [ %.sroa.4.0.i.i, %bb.o ], [ %.sroa.4.0.i.i, %bb.p ], [ %.sroa.4.0.i.i, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i ], [ @.str.191, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.2.i.i ], [ @.str.191, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.2.i.i ], [ @.str.192, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.3.i.i ], [ @.str.193, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.4.i.i ], [ %.sroa.4.0.i.i, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.i.i ], [ @.str.189, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i ], [ @.str.193, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.4.i.i ], [ @.str.189, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i35.i ], [ @.str.190, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.1.i.i ], [ @.str.192, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.3.i.i ], [ @.str.190, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.1.i.i ], [ %.sroa.4.0.i.i, %.preheader.i.i ], [ %.sroa.4.0.i.i, %.critedge49.i.i ], [ %.sroa.7.0.copyload.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i59.i.i ], [ %.sroa.7.0.copyload.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i53.i.i ] ; 12 uses
   %i.gs = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 4
   %.0.copyload.i37.i = load i32, ptr %i.gs, align 1, !noalias !3308 ; 2 uses
   %i.gt = zext i32 %.0.copyload.i37.i to i64

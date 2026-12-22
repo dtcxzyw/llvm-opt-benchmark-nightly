@@ -204,17 +204,13 @@ bb.b:                                             ; preds = %_ZN3re2L9AddUGroupE
 bb.c:                                             ; preds = %bb.a, %_ZN3re2L9AddUGroupEPNS_16CharClassBuilderEPKNS_6UGroupEiNS_6Regexp10ParseFlagsE.exit
   %.08.idx7 = phi i64 [ 0, %bb.a ], [ %.08.add, %_ZN3re2L9AddUGroupEPNS_16CharClassBuilderEPKNS_6UGroupEiNS_6Regexp10ParseFlagsE.exit ] ; 2 uses
   %.08.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.08.idx7
-  %i.c = load ptr, ptr %.08.ptr, align 8, !tbaa !28 ; 4 uses
-  %i.d = icmp eq ptr %i.c, null
-  br i1 %i.d, label %.lr.ph.i.us.preheader, label %_ZN3re211StringPieceC2EPKc.exit
-
-_ZN3re211StringPieceC2EPKc.exit:                  ; preds = %bb.c
+  %i.c = load ptr, ptr %.08.ptr, align 8, !tbaa !28 ; 3 uses
   %1 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #35
-  %2 = freeze i64 %1                              ; 3 uses
-  %3 = icmp eq i64 %2, 0
-  br i1 %3, label %.lr.ph.i.us.preheader, label %.lr.ph.i
+  %.fr8 = freeze i64 %1                           ; 3 uses
+  %i.d = icmp eq i64 %.fr8, 0
+  br i1 %i.d, label %.lr.ph.i.us.preheader, label %.lr.ph.i
 
-.lr.ph.i.us.preheader:                            ; preds = %bb.c, %_ZN3re211StringPieceC2EPKc.exit
+.lr.ph.i.us.preheader:                            ; preds = %bb.c
   %i.e = load ptr, ptr @_ZN3re214unicode_groupsE, align 8, !tbaa !153 ; 2 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %_ZN3re2L11LookupGroupERKNS_11StringPieceEPKNS_6UGroupEi.exit, label %_ZN3re211StringPieceC2EPKc.exit.i.us
@@ -235,8 +231,8 @@ _ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i.us: ; preds = %_ZN3re211StringPi
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %_ZN3re2L11LookupGroupERKNS_11StringPieceEPKNS_6UGroupEi.exit, label %_ZN3re211StringPieceC2EPKc.exit.i.us
 
-.lr.ph.i:                                         ; preds = %_ZN3re211StringPieceC2EPKc.exit, %_ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %_ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i ], [ 0, %_ZN3re211StringPieceC2EPKc.exit ] ; 2 uses
+.lr.ph.i:                                         ; preds = %bb.c, %_ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %_ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i ], [ 0, %bb.c ] ; 2 uses
   %i.l = getelementptr inbounds nuw [48 x i8], ptr @_ZN3re214unicode_groupsE, i64 %indvars.iv.i ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !153  ; 4 uses
   %i.n = icmp eq ptr %i.m, null
@@ -244,7 +240,7 @@ _ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i.us: ; preds = %_ZN3re211StringPi
 
 _ZN3re211StringPieceC2EPKc.exit.i:                ; preds = %.lr.ph.i
   %i.o = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.m) #35
-  %i.p = icmp eq i64 %i.o, %2
+  %i.p = icmp eq i64 %i.o, %.fr8
   br i1 %i.p, label %bb.d, label %_ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i
 
 bb.d:                                             ; preds = %_ZN3re211StringPieceC2EPKc.exit.i
@@ -252,7 +248,7 @@ bb.d:                                             ; preds = %_ZN3re211StringPiec
   br i1 %i.q, label %_ZN3re2L11LookupGroupERKNS_11StringPieceEPKNS_6UGroupEi.exit, label %_ZN3re2eqERKNS_11StringPieceES2_.exit.i
 
 _ZN3re2eqERKNS_11StringPieceES2_.exit.i:          ; preds = %bb.d
-  %bcmp.i.i = call i32 @bcmp(ptr nonnull %i.m, ptr nonnull readonly %i.c, i64 %2)
+  %bcmp.i.i = call i32 @bcmp(ptr nonnull %i.m, ptr nonnull readonly %i.c, i64 %.fr8)
   %i.r = icmp eq i32 %bcmp.i.i, 0
   br i1 %i.r, label %_ZN3re2L11LookupGroupERKNS_11StringPieceEPKNS_6UGroupEi.exit, label %_ZN3re2eqERKNS_11StringPieceES2_.exit.thread2.i
 

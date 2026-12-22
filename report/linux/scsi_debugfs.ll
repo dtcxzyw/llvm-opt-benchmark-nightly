@@ -112,33 +112,31 @@ bb.h:                                             ; preds = %scsi_cmd_list_info.
   br i1 %.not.i.peel.i, label %scsi_flags_show.exit, label %find_next_bit.exit.peel.i
 
 find_next_bit.exit.peel.i:                        ; preds = %bb.h
-  %i.an = call i64 asm "tzcnt $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -2147483648, 2147483648) %i.am) #6, !srcloc !14 ; 2 uses
+  %i.an = call i64 asm "tzcnt $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -2147483648, 2147483648) %i.am) #6, !srcloc !14 ; 3 uses
   %i.ao = trunc i64 %i.an to i32                  ; 3 uses
   %i.ap = icmp slt i32 %i.ao, 64
-  br i1 %i.ap, label %bb.i, label %scsi_flags_show.exit
+  br i1 %i.ap, label %2, label %scsi_flags_show.exit
 
-bb.i:                                             ; preds = %find_next_bit.exit.peel.i
-  %2 = icmp slt i32 %i.ao, 3
-  %sext16.peel.i.a = shl i64 %i.an, 32            ; 2 uses
-  br i1 %2, label %bb.j, label %._crit_edge8.i
+2:                                                ; preds = %find_next_bit.exit.peel.i
+  %3 = icmp slt i32 %i.ao, 3
+  br i1 %3, label %bb.j, label %bb.i
 
-bb.j:                                             ; preds = %bb.i
-  %i.aq = ashr exact i64 %sext16.peel.i.a, 29
-  %i.ar = getelementptr i8, ptr @scsi_cmd_flags, i64 %i.aq
-  %i.as = load ptr, ptr %i.ar, align 8            ; 2 uses
-  %.not.peel.i = icmp eq ptr %i.as, null
-  br i1 %.not.peel.i, label %._crit_edge8.i, label %3
-
-3:                                                ; preds = %bb.j
-  call void @__seq_puts(ptr noundef %0, ptr noundef nonnull %i.as) #5
-  br label %seq_puts.exit.peel.i
-
-._crit_edge8.i:                                   ; preds = %bb.j, %bb.i
+bb.i:                                             ; preds = %2
   call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.8, i32 noundef %i.ao) #5
+  %sext16.peel.i.a = shl i64 %i.an, 32
   br label %seq_puts.exit.peel.i
 
-seq_puts.exit.peel.i:                             ; preds = %._crit_edge8.i, %3
-  %sext.peel.i = add i64 %sext16.peel.i.a, 4294967296
+bb.j:                                             ; preds = %2
+  %sext16.peel.i = shl i64 %i.an, 32              ; 2 uses
+  %i.aq = ashr exact i64 %sext16.peel.i, 29
+  %i.ar = getelementptr i8, ptr @scsi_cmd_flags, i64 %i.aq
+  %i.as = load ptr, ptr %i.ar, align 8
+  call void @__seq_puts(ptr noundef %0, ptr noundef %i.as) #5
+  br label %seq_puts.exit.peel.i
+
+seq_puts.exit.peel.i:                             ; preds = %bb.j, %bb.i
+  %.pre-phi.i = phi i64 [ %sext16.peel.i, %bb.j ], [ %sext16.peel.i.a, %bb.i ]
+  %sext.peel.i = add i64 %.pre-phi.i, 4294967296
   %i.at = ashr exact i64 %sext.peel.i, 32         ; 2 uses
   %i.au = icmp ugt i64 %i.at, 63
   br i1 %i.au, label %scsi_flags_show.exit, label %.peel.next.i, !prof !15
@@ -151,7 +149,7 @@ seq_puts.exit.peel.i:                             ; preds = %._crit_edge8.i, %3
   br i1 %.not.i.i, label %scsi_flags_show.exit, label %find_next_bit.exit.i
 
 find_next_bit.exit.i:                             ; preds = %.peel.next.i
-  %i.ay = call i64 asm "tzcnt $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 1, 0) %i.ax) #6, !srcloc !14 ; 2 uses
+  %i.ay = call i64 asm "tzcnt $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 1, 0) %i.ax) #6, !srcloc !14 ; 3 uses
   %i.az = trunc i64 %i.ay to i32                  ; 3 uses
   %i.ba = icmp slt i32 %i.az, 64
   br i1 %i.ba, label %bb.k, label %scsi_flags_show.exit
@@ -159,26 +157,24 @@ find_next_bit.exit.i:                             ; preds = %.peel.next.i
 bb.k:                                             ; preds = %find_next_bit.exit.i
   call void @seq_putc(ptr noundef %0, i8 noundef zeroext 124) #5
   %i.bb = icmp slt i32 %i.az, 3
-  %sext16.i = shl i64 %i.ay, 32                   ; 2 uses
   br i1 %i.bb, label %bb.l, label %._crit_edge7.i
 
 bb.l:                                             ; preds = %bb.k
+  %sext16.i = shl i64 %i.ay, 32                   ; 2 uses
   %i.bc = ashr exact i64 %sext16.i, 29
   %i.bd = getelementptr i8, ptr @scsi_cmd_flags, i64 %i.bc
-  %i.be = load ptr, ptr %i.bd, align 8            ; 2 uses
-  %.not.i21 = icmp eq ptr %i.be, null
-  br i1 %.not.i21, label %._crit_edge7.i, label %4
-
-4:                                                ; preds = %bb.l
-  call void @__seq_puts(ptr noundef %0, ptr noundef nonnull %i.be) #5
+  %i.be = load ptr, ptr %i.bd, align 8
+  call void @__seq_puts(ptr noundef %0, ptr noundef %i.be) #5
   br label %seq_puts.exit.i
 
-._crit_edge7.i:                                   ; preds = %bb.l, %bb.k
+._crit_edge7.i:                                   ; preds = %bb.k
   call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.8, i32 noundef %i.az) #5
+  %.pre4.i = shl i64 %i.ay, 32
   br label %seq_puts.exit.i
 
-seq_puts.exit.i:                                  ; preds = %._crit_edge7.i, %4
-  %sext.i = add i64 %sext16.i, 4294967296
+seq_puts.exit.i:                                  ; preds = %._crit_edge7.i, %bb.l
+  %.pre-phi5.i = phi i64 [ %sext16.i, %bb.l ], [ %.pre4.i, %._crit_edge7.i ]
+  %sext.i = add i64 %.pre-phi5.i, 4294967296
   %i.bf = ashr exact i64 %sext.i, 32              ; 2 uses
   %i.bg = icmp ugt i64 %i.bf, 63
   br i1 %i.bg, label %scsi_flags_show.exit, label %.peel.next.i, !prof !15, !llvm.loop !12

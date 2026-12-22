@@ -205,16 +205,13 @@ _ZN4entt16basic_sparse_setIN11StorageBase9my_entityESaIS2_EE5eraseES2_.exit: ; p
   %i.ci = load ptr, ptr %i.h, align 8, !tbaa !201
   %i.cj = ptrtoint ptr %i.ch to i64
   %i.ck = ptrtoint ptr %i.ci to i64
-  %i.cl = sub i64 %i.cj, %i.ck
-  %i.cm = ashr exact i64 %i.cl, 2                 ; 2 uses
+  %i.cl = sub i64 %i.cj, %i.ck                    ; 2 uses
+  %i.cm = ashr exact i64 %i.cl, 2
   store i64 %i.cm, ptr %i.a, align 8, !tbaa !283
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #29
-  %i.cn = and i32 %i.o, 1048575                   ; 2 uses
-  %17 = icmp eq i32 %i.cn, 1048575
-  %18 = select i1 %17, i32 9, i32 8               ; 2 uses
-  store i32 %18, ptr %i.b, align 4, !tbaa !211
-  %19 = zext nneg i32 %18 to i64
-  %i.co = icmp eq i64 %i.cm, %19
+  %i.cn = and i32 %i.o, 1048575
+  store i32 8, ptr %i.b, align 4, !tbaa !211
+  %i.co = icmp eq i64 %i.cl, 32
   br i1 %i.co, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %_ZN4entt16basic_sparse_setIN11StorageBase9my_entityESaIS2_EE5eraseES2_.exit
