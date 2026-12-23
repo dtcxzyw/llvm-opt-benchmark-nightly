@@ -204,20 +204,21 @@ vector.body:                                      ; preds = %bb.a, %pred.store.c
   %i.r = load i16, ptr %i.d, align 8, !tbaa !35
   %i.s = load i16, ptr %i.f, align 8, !tbaa !35
   %i.t = load i16, ptr %i.h, align 8, !tbaa !35
-  %2 = load i16, ptr %i.j, align 8, !tbaa !35
-  %3 = load i16, ptr %i.l, align 8, !tbaa !35
-  %4 = load i16, ptr %i.n, align 8, !tbaa !35
-  %i.u = load i16, ptr %i.p, align 8, !tbaa !35
-  %5 = insertelement <8 x i16> poison, i16 %i.q, i64 0
-  %6 = insertelement <8 x i16> %5, i16 %i.r, i64 1
-  %7 = insertelement <8 x i16> %6, i16 %i.s, i64 2
-  %8 = insertelement <8 x i16> %7, i16 %i.t, i64 3
-  %9 = insertelement <8 x i16> %8, i16 %2, i64 4
-  %10 = insertelement <8 x i16> %9, i16 %3, i64 5
-  %11 = insertelement <8 x i16> %10, i16 %4, i64 6
-  %12 = insertelement <8 x i16> %11, i16 %i.u, i64 7
-  %13 = icmp eq <8 x i16> %12, splat (i16 -1)     ; 8 uses
-  %i.v = extractelement <8 x i1> %13, i64 0
+  %2 = insertelement <4 x i16> poison, i16 %i.q, i64 0
+  %3 = insertelement <4 x i16> %2, i16 %i.r, i64 1
+  %4 = insertelement <4 x i16> %3, i16 %i.s, i64 2
+  %5 = insertelement <4 x i16> %4, i16 %i.t, i64 3
+  %i.u = load i16, ptr %i.j, align 8, !tbaa !35
+  %6 = load i16, ptr %i.l, align 8, !tbaa !35
+  %7 = load i16, ptr %i.n, align 8, !tbaa !35
+  %8 = load i16, ptr %i.p, align 8, !tbaa !35
+  %9 = insertelement <4 x i16> poison, i16 %i.u, i64 0
+  %10 = insertelement <4 x i16> %9, i16 %6, i64 1
+  %11 = insertelement <4 x i16> %10, i16 %7, i64 2
+  %12 = insertelement <4 x i16> %11, i16 %8, i64 3
+  %13 = icmp eq <4 x i16> %5, splat (i16 -1)      ; 4 uses
+  %14 = icmp eq <4 x i16> %12, splat (i16 -1)     ; 4 uses
+  %i.v = extractelement <4 x i1> %13, i64 0
   br i1 %i.v, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
@@ -225,7 +226,7 @@ pred.store.if:                                    ; preds = %vector.body
   br label %pred.store.continue
 
 pred.store.continue:                              ; preds = %pred.store.if, %vector.body
-  %i.w = extractelement <8 x i1> %13, i64 1
+  %i.w = extractelement <4 x i1> %13, i64 1
   br i1 %i.w, label %pred.store.if11, label %pred.store.continue12
 
 pred.store.if11:                                  ; preds = %pred.store.continue
@@ -233,7 +234,7 @@ pred.store.if11:                                  ; preds = %pred.store.continue
   br label %pred.store.continue12
 
 pred.store.continue12:                            ; preds = %pred.store.if11, %pred.store.continue
-  %i.x = extractelement <8 x i1> %13, i64 2
+  %i.x = extractelement <4 x i1> %13, i64 2
   br i1 %i.x, label %pred.store.if13, label %pred.store.continue14
 
 pred.store.if13:                                  ; preds = %pred.store.continue12
@@ -241,7 +242,7 @@ pred.store.if13:                                  ; preds = %pred.store.continue
   br label %pred.store.continue14
 
 pred.store.continue14:                            ; preds = %pred.store.if13, %pred.store.continue12
-  %i.y = extractelement <8 x i1> %13, i64 3
+  %i.y = extractelement <4 x i1> %13, i64 3
   br i1 %i.y, label %pred.store.if15, label %pred.store.continue16
 
 pred.store.if15:                                  ; preds = %pred.store.continue14
@@ -249,7 +250,7 @@ pred.store.if15:                                  ; preds = %pred.store.continue
   br label %pred.store.continue16
 
 pred.store.continue16:                            ; preds = %pred.store.if15, %pred.store.continue14
-  %i.z = extractelement <8 x i1> %13, i64 4
+  %i.z = extractelement <4 x i1> %14, i64 0
   br i1 %i.z, label %pred.store.if17, label %pred.store.continue18
 
 pred.store.if17:                                  ; preds = %pred.store.continue16
@@ -257,7 +258,7 @@ pred.store.if17:                                  ; preds = %pred.store.continue
   br label %pred.store.continue18
 
 pred.store.continue18:                            ; preds = %pred.store.if17, %pred.store.continue16
-  %i.aa = extractelement <8 x i1> %13, i64 5
+  %i.aa = extractelement <4 x i1> %14, i64 1
   br i1 %i.aa, label %pred.store.if19, label %pred.store.continue20
 
 pred.store.if19:                                  ; preds = %pred.store.continue18
@@ -265,7 +266,7 @@ pred.store.if19:                                  ; preds = %pred.store.continue
   br label %pred.store.continue20
 
 pred.store.continue20:                            ; preds = %pred.store.if19, %pred.store.continue18
-  %i.ab = extractelement <8 x i1> %13, i64 6
+  %i.ab = extractelement <4 x i1> %14, i64 2
   br i1 %i.ab, label %pred.store.if21, label %pred.store.continue22
 
 pred.store.if21:                                  ; preds = %pred.store.continue20
@@ -273,7 +274,7 @@ pred.store.if21:                                  ; preds = %pred.store.continue
   br label %pred.store.continue22
 
 pred.store.continue22:                            ; preds = %pred.store.if21, %pred.store.continue20
-  %i.ac = extractelement <8 x i1> %13, i64 7
+  %i.ac = extractelement <4 x i1> %14, i64 3
   br i1 %i.ac, label %pred.store.if23, label %pred.store.continue24
 
 pred.store.if23:                                  ; preds = %pred.store.continue22

@@ -205,20 +205,22 @@ vector.body3641:                                  ; preds = %vector.body3641, %v
   %i.aqj = load i16, ptr %i.aqb, align 4, !alias.scope !36682
   %i.aqk = load i16, ptr %i.aqc, align 4, !alias.scope !36682
   %i.aql = load i16, ptr %i.aqd, align 4, !alias.scope !36682
-  %10 = load i16, ptr %i.aqe, align 4, !alias.scope !36682
-  %11 = load i16, ptr %i.aqf, align 4, !alias.scope !36682
-  %i.aqm = load i16, ptr %i.aqg, align 4, !alias.scope !36682
-  %i.aqn = load i16, ptr %i.aqh, align 4, !alias.scope !36682
-  %12 = insertelement <8 x i16> poison, i16 %i.aqi, i64 0
-  %13 = insertelement <8 x i16> %12, i16 %i.aqj, i64 1
-  %14 = insertelement <8 x i16> %13, i16 %i.aqk, i64 2
-  %15 = insertelement <8 x i16> %14, i16 %i.aql, i64 3
-  %16 = insertelement <8 x i16> %15, i16 %10, i64 4
-  %17 = insertelement <8 x i16> %16, i16 %11, i64 5
-  %18 = insertelement <8 x i16> %17, i16 %i.aqm, i64 6
-  %19 = insertelement <8 x i16> %18, i16 %i.aqn, i64 7
-  %20 = getelementptr inbounds nuw [2 x i8], ptr %i.aoz, i64 %index3642
-  store <8 x i16> %19, ptr %20, align 2, !alias.scope !36683, !noalias !36682
+  %10 = insertelement <4 x i16> poison, i16 %i.aqi, i64 0
+  %11 = insertelement <4 x i16> %10, i16 %i.aqj, i64 1
+  %12 = insertelement <4 x i16> %11, i16 %i.aqk, i64 2
+  %13 = insertelement <4 x i16> %12, i16 %i.aql, i64 3
+  %i.aqm = load i16, ptr %i.aqe, align 4, !alias.scope !36682
+  %i.aqn = load i16, ptr %i.aqf, align 4, !alias.scope !36682
+  %14 = load i16, ptr %i.aqg, align 4, !alias.scope !36682
+  %15 = load i16, ptr %i.aqh, align 4, !alias.scope !36682
+  %16 = insertelement <4 x i16> poison, i16 %i.aqm, i64 0
+  %17 = insertelement <4 x i16> %16, i16 %i.aqn, i64 1
+  %18 = insertelement <4 x i16> %17, i16 %14, i64 2
+  %19 = insertelement <4 x i16> %18, i16 %15, i64 3
+  %20 = getelementptr inbounds nuw [2 x i8], ptr %i.aoz, i64 %index3642 ; 2 uses
+  %21 = getelementptr inbounds nuw i8, ptr %20, i64 8
+  store <4 x i16> %13, ptr %20, align 2, !alias.scope !36683, !noalias !36682
+  store <4 x i16> %19, ptr %21, align 2, !alias.scope !36683, !noalias !36682
   %index.next3643 = add nuw i64 %index3642, 8     ; 2 uses
   %i.aqo = icmp eq i64 %index.next3643, %n.vec3640
   br i1 %i.aqo, label %scalar.ph3633.preheader, label %vector.body3641, !llvm.loop !35943

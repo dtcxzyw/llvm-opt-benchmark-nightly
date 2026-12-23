@@ -205,7 +205,7 @@ _RNvXNtCsbA1n9drshSs_12alloc_stdlib9std_allocNtB2_13StandardAllocINtNtCs2FBUFPee
   %i.bbd = add nsw i64 %.sroa.0.0.i, -1, !dbg !12849
   %i.bbe = call i64 @llvm.umin.i64(i64 %i.bbc, i64 %i.bbd), !dbg !12849 ; 3 uses
   %i.bbf = add i64 %i.bbe, 1, !dbg !12849         ; 3 uses
-  %min.iters.check4730 = icmp ult i64 %i.bbf, 25, !dbg !12849
+  %min.iters.check4730 = icmp ult i64 %i.bbf, 21, !dbg !12849
   br i1 %min.iters.check4730, label %scalar.ph4729.preheader, label %vector.memcheck4731, !dbg !12849
 
 scalar.ph4729.preheader:                          ; preds = %vector.body4737, %vector.memcheck4731, %.lr.ph1072
@@ -254,20 +254,22 @@ vector.body4737:                                  ; preds = %vector.body4737, %v
   %i.bch = load i16, ptr %i.bbz, align 4, !dbg !12852, !alias.scope !11333
   %i.bci = load i16, ptr %i.bca, align 4, !dbg !12852, !alias.scope !11333
   %i.bcj = load i16, ptr %i.bcb, align 4, !dbg !12852, !alias.scope !11333
-  %14 = load i16, ptr %i.bcc, align 4, !dbg !12852, !alias.scope !11333
-  %15 = load i16, ptr %i.bcd, align 4, !dbg !12852, !alias.scope !11333
-  %i.bck = load i16, ptr %i.bce, align 4, !dbg !12852, !alias.scope !11333
-  %i.bcl = load i16, ptr %i.bcf, align 4, !dbg !12852, !alias.scope !11333
-  %16 = insertelement <8 x i16> poison, i16 %i.bcg, i64 0
-  %17 = insertelement <8 x i16> %16, i16 %i.bch, i64 1
-  %18 = insertelement <8 x i16> %17, i16 %i.bci, i64 2
-  %19 = insertelement <8 x i16> %18, i16 %i.bcj, i64 3
-  %20 = insertelement <8 x i16> %19, i16 %14, i64 4
-  %21 = insertelement <8 x i16> %20, i16 %15, i64 5
-  %22 = insertelement <8 x i16> %21, i16 %i.bck, i64 6
-  %23 = insertelement <8 x i16> %22, i16 %i.bcl, i64 7
-  %24 = getelementptr inbounds nuw [2 x i8], ptr %i.bbb, i64 %index4738, !dbg !12850
-  store <8 x i16> %23, ptr %24, align 2, !dbg !12850, !alias.scope !11334, !noalias !11333
+  %14 = insertelement <4 x i16> poison, i16 %i.bcg, i64 0
+  %15 = insertelement <4 x i16> %14, i16 %i.bch, i64 1
+  %16 = insertelement <4 x i16> %15, i16 %i.bci, i64 2
+  %17 = insertelement <4 x i16> %16, i16 %i.bcj, i64 3
+  %i.bck = load i16, ptr %i.bcc, align 4, !dbg !12852, !alias.scope !11333
+  %i.bcl = load i16, ptr %i.bcd, align 4, !dbg !12852, !alias.scope !11333
+  %18 = load i16, ptr %i.bce, align 4, !dbg !12852, !alias.scope !11333
+  %19 = load i16, ptr %i.bcf, align 4, !dbg !12852, !alias.scope !11333
+  %20 = insertelement <4 x i16> poison, i16 %i.bck, i64 0
+  %21 = insertelement <4 x i16> %20, i16 %i.bcl, i64 1
+  %22 = insertelement <4 x i16> %21, i16 %18, i64 2
+  %23 = insertelement <4 x i16> %22, i16 %19, i64 3
+  %24 = getelementptr inbounds nuw [2 x i8], ptr %i.bbb, i64 %index4738, !dbg !12850 ; 2 uses
+  %25 = getelementptr inbounds nuw i8, ptr %24, i64 8, !dbg !12850
+  store <4 x i16> %17, ptr %24, align 2, !dbg !12850, !alias.scope !11334, !noalias !11333
+  store <4 x i16> %23, ptr %25, align 2, !dbg !12850, !alias.scope !11334, !noalias !11333
   %index.next4739 = add nuw i64 %index4738, 8, !dbg !12851 ; 2 uses
   %i.bcm = icmp eq i64 %index.next4739, %n.vec4736, !dbg !12849
   br i1 %i.bcm, label %scalar.ph4729.preheader, label %vector.body4737, !dbg !12849, !llvm.loop !7888
