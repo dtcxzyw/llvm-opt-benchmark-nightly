@@ -204,15 +204,16 @@ bb.e:                                             ; preds = %.loopexit88
 ._crit_edge:                                      ; preds = %bb.e, %.thread146
   %indvars.iv.next149 = phi i64 [ %indvars.iv.next148, %.thread146 ], [ %indvars.iv.next, %bb.e ] ; 2 uses
   store i32 0, ptr %2, align 4
-  %i.an = tail call ptr @__ctype_b_loc() #17
+  %i.an = tail call ptr @__ctype_b_loc() #17      ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %.pre141 = load ptr, ptr %i.an, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %._crit_edge, %bb.r
+  %5 = phi ptr [ %.pre141, %._crit_edge ], [ %6, %bb.r ] ; 3 uses
   %indvars.iv130 = phi i64 [ 0, %._crit_edge ], [ %indvars.iv.next131, %bb.r ] ; 3 uses
   %.0108 = phi i1 [ false, %._crit_edge ], [ %.2, %bb.r ] ; 3 uses
   %.059106 = phi i32 [ %1, %._crit_edge ], [ %.160, %bb.r ] ; 4 uses
-  %5 = load ptr, ptr %i.an, align 8
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %indvars.iv130 ; 2 uses
   %i.aq = load ptr, ptr %i.ap, align 8            ; 3 uses
   %i.ar = load i8, ptr %i.aq, align 1             ; 2 uses
@@ -309,9 +310,11 @@ bb.q:                                             ; preds = %bb.p
   %i.ca = or i32 %i.bz, %i.bv
   store i32 %i.ca, ptr %2, align 4
   store ptr null, ptr %i.ap, align 8
+  %.pre140 = load ptr, ptr %i.an, align 8
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.f, %bb.q, %DecodeSpecial.exit
+  %6 = phi ptr [ %5, %DecodeSpecial.exit ], [ %.pre140, %bb.q ], [ %5, %bb.f ]
   %.160 = phi i32 [ %.059106, %DecodeSpecial.exit ], [ %i.by, %bb.q ], [ %.059106, %bb.f ] ; 2 uses
   %.2 = phi i1 [ %.0108, %DecodeSpecial.exit ], [ %.1, %bb.q ], [ %.0108, %bb.f ] ; 2 uses
   %indvars.iv.next131 = add nuw nsw i64 %indvars.iv130, 1 ; 2 uses

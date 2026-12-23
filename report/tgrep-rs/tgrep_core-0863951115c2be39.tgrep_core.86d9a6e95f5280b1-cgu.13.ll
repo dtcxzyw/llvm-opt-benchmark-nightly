@@ -205,40 +205,41 @@ bb.c:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.c
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %2
-  %.val = load ptr, ptr %3, align 8, !nonnull !4, !align !5, !noundef !4 ; 2 uses
+  %.val = load ptr, ptr %3, align 8, !nonnull !4, !align !5, !noundef !4 ; 3 uses
+  %.val.i.i.pre41 = load ptr, ptr %.val, align 8
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit, %bb.c
   ret void
 
 bb.d:                                             ; preds = %.lr.ph, %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit
-  %.sroa.0.021.a = phi ptr [ %i.c, %.lr.ph ], [ %i.az, %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit ] ; 4 uses
-  %4 = getelementptr inbounds i8, ptr %.sroa.0.021.a, i64 -8 ; 3 uses
-  %.val11.i = load i64, ptr %.sroa.0.021.a, align 8, !noundef !4 ; 8 uses
-  %.val12.i.a = load i64, ptr %4, align 8, !noundef !4 ; 4 uses
-  %.val.i.i = load ptr, ptr %.val, align 8, !nonnull !4, !align !5, !noundef !4 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 8
+  %.sroa.0.021.a = phi ptr [ %.val.i.i.pre41, %.lr.ph ], [ %.val.i.i42, %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit ] ; 3 uses
+  %.sroa.0.021 = phi ptr [ %i.c, %.lr.ph ], [ %i.az, %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit ] ; 4 uses
+  %4 = getelementptr inbounds i8, ptr %.sroa.0.021, i64 -8 ; 3 uses
+  %.val12.i.a = load i64, ptr %.sroa.0.021, align 8, !noundef !4 ; 8 uses
+  %.val12.i = load i64, ptr %4, align 8, !noundef !4 ; 4 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %.sroa.0.021.a, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !nonnull !4, !noundef !4 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 16
+  %i.f = getelementptr inbounds nuw i8, ptr %.sroa.0.021.a, i64 16
   %i.g = load i64, ptr %i.f, align 8, !noundef !4 ; 4 uses
-  %i.h = icmp ult i64 %.val11.i, %i.g
+  %i.h = icmp ult i64 %.val12.i.a, %i.g
   br i1 %i.h, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %i.i = icmp ult i64 %.val12.i.a, %i.g
+  %i.i = icmp ult i64 %.val12.i, %i.g
   br i1 %i.i, label %_RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtBV_11IndexReader4opens0_0E0BX_.exit.i, label %bb.g
 
 bb.f:                                             ; preds = %bb.d
-  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.val11.i, i64 noundef %i.g, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #25
+  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.val12.i.a, i64 noundef %i.g, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #25
   unreachable
 
 bb.g:                                             ; preds = %bb.e
-  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.val12.i.a, i64 noundef %i.g, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #25
+  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.val12.i, i64 noundef %i.g, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #25
   unreachable
 
 _RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtBV_11IndexReader4opens0_0E0BX_.exit.i: ; preds = %bb.e
-  %i.j = getelementptr inbounds nuw [24 x i8], ptr %i.e, i64 %.val11.i ; 2 uses
-  %i.k = getelementptr inbounds nuw [24 x i8], ptr %i.e, i64 %.val12.i.a ; 2 uses
+  %i.j = getelementptr inbounds nuw [24 x i8], ptr %i.e, i64 %.val12.i.a ; 2 uses
+  %i.k = getelementptr inbounds nuw [24 x i8], ptr %i.e, i64 %.val12.i ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.m = load ptr, ptr %i.l, align 8, !nonnull !4, !noundef !4
   %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 16
@@ -257,7 +258,7 @@ _RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tg
   br i1 %i.x, label %.preheader.preheader, label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit
 
 .preheader.preheader:                             ; preds = %_RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtBV_11IndexReader4opens0_0E0BX_.exit.i
-  store i64 %.val12.i.a, ptr %.sroa.0.021.a, align 8
+  store i64 %.val12.i, ptr %.sroa.0.021, align 8
   %i.y = icmp eq ptr %4, %0
   br i1 %i.y, label %._crit_edge89, label %.lr.ph88.preheader
 
@@ -267,8 +268,8 @@ _RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tg
   %i.aa = load ptr, ptr %i.z, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.val.i13.i, i64 16
   %i.ac = load i64, ptr %i.ab, align 8, !noundef !4 ; 3 uses
-  %i.ad = icmp ult i64 %.val11.i, %i.ac
-  %i.ae = getelementptr inbounds nuw [24 x i8], ptr %i.aa, i64 %.val11.i ; 2 uses
+  %i.ad = icmp ult i64 %.val12.i.a, %i.ac
+  %i.ae = getelementptr inbounds nuw [24 x i8], ptr %i.aa, i64 %.val12.i.a ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
   %i.ag = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
   br label %.lr.ph88
@@ -289,7 +290,7 @@ bb.h:                                             ; preds = %.lr.ph88
   br i1 %i.aj, label %bb.i, label %.invoke
 
 .invoke:                                          ; preds = %bb.h, %.lr.ph88
-  %i.ak = phi i64 [ %.val11.i, %.lr.ph88 ], [ %.val9.i, %bb.h ]
+  %i.ak = phi i64 [ %.val12.i.a, %.lr.ph88 ], [ %.val9.i, %bb.h ]
   %i.al = phi ptr [ @3, %.lr.ph88 ], [ @4, %bb.h ]
   invoke void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %i.ak, i64 noundef %i.ac, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.al) #25
           to label %.cont unwind label %bb.j
@@ -316,17 +317,19 @@ bb.i:                                             ; preds = %bb.h
 
 ._crit_edge89:                                    ; preds = %.preheader, %bb.i, %.preheader.preheader
   %.sroa.0.0.i.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %0, %.preheader ], [ %.sroa.0.0.i87, %bb.i ]
-  store i64 %.val11.i, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !728
+  store i64 %.val12.i.a, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !728
+  %.val.i.i.pre = load ptr, ptr %.val, align 8
   br label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit
 
 bb.j:                                             ; preds = %.invoke
   %i.ay = landingpad { ptr, i32 }
           cleanup
-  store i64 %.val11.i, ptr %.sroa.0.0.i87, align 8, !noalias !729
+  store i64 %.val12.i.a, ptr %.sroa.0.0.i87, align 8, !noalias !729
   resume { ptr, i32 } %i.ay
 
 _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtB1H_11IndexReader4opens0_0E0EB1J_.exit: ; preds = %_RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtBV_11IndexReader4opens0_0E0BX_.exit.i, %._crit_edge89
-  %i.az = getelementptr inbounds nuw i8, ptr %.sroa.0.021.a, i64 8 ; 2 uses
+  %.val.i.i42 = phi ptr [ %.sroa.0.021.a, %_RNCINvMNtCsf3Ta7LF998c_4core5sliceSj16sort_unstable_byNCNvMNtCsbzNSmZPCnTx_10tgrep_core6readerNtBV_11IndexReader4opens0_0E0BX_.exit.i ], [ %.val.i.i.pre, %._crit_edge89 ]
+  %i.az = getelementptr inbounds nuw i8, ptr %.sroa.0.021, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.az, %i.b
   br i1 %.not, label %._crit_edge, label %bb.d
 }

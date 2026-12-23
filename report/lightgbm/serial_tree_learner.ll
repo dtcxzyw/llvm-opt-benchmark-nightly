@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not30, label %._crit_edge31, label %.preheader.lr.ph
 
 .preheader.lr.ph:                                 ; preds = %bb.b
-  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 408
+  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 408 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 56
   br label %.preheader
@@ -218,12 +218,13 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.preheader:                                 ; preds = %.preheader
   %i.r = sext i32 %i.q to i64
+  %.pre34 = load ptr, ptr %i.m, align 8, !tbaa !350
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.critedge2
   %i.s = phi i32 [ %i.p, %.lr.ph.preheader ], [ %i.at, %.critedge2 ] ; 5 uses
+  %5 = phi ptr [ %.pre34, %.lr.ph.preheader ], [ %6, %.critedge2 ] ; 6 uses
   %indvars.iv = phi i64 [ %i.r, %.lr.ph.preheader ], [ %indvars.iv.next, %.critedge2 ] ; 8 uses
-  %5 = load ptr, ptr %i.m, align 8, !tbaa !350
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 %indvars.iv
   %i.u = load i8, ptr %i.t, align 1, !tbaa !233
   %.not19 = icmp eq i8 %i.u, 0
@@ -289,11 +290,13 @@ bb.g:                                             ; preds = %bb.e, %.critedge
   %i.ar = load ptr, ptr %4, align 8, !tbaa !350
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 %indvars.iv
   store i8 1, ptr %i.as, align 1, !tbaa !233
+  %.pre = load ptr, ptr %i.m, align 8, !tbaa !350
   %.pre.a = load i32, ptr %i.b, align 4, !tbaa !200
   br label %.critedge2
 
 .critedge2:                                       ; preds = %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i, %bb.d, %bb.c, %bb.f, %bb.g, %_ZNKSt3setIiSt4lessIiESaIiEE4findERKi.exit
   %i.at = phi i32 [ %i.s, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i ], [ %i.s, %bb.d ], [ %i.s, %bb.c ], [ %i.s, %bb.f ], [ %.pre.a, %bb.g ], [ %i.s, %_ZNKSt3setIiSt4lessIiESaIiEE4findERKi.exit ] ; 3 uses
+  %6 = phi ptr [ %5, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i ], [ %5, %bb.d ], [ %5, %bb.c ], [ %5, %bb.f ], [ %.pre, %bb.g ], [ %5, %_ZNKSt3setIiSt4lessIiESaIiEE4findERKi.exit ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.au = sext i32 %i.at to i64
   %.not18.not = icmp slt i64 %indvars.iv, %i.au
@@ -696,7 +699,7 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader.lr.ph:                                 ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 80
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 128
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 32
@@ -712,16 +715,17 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.preheader:                                 ; preds = %.preheader
   %i.u = sext i32 %i.t to i64
+  %.pre33 = load ptr, ptr %i.m, align 8, !tbaa !197
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit26
+  %6 = phi ptr [ %.pre33, %.lr.ph.preheader ], [ %7, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit26 ] ; 3 uses
   %indvars.iv = phi i64 [ %i.u, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit26 ] ; 8 uses
-  %6 = load ptr, ptr %i.l, align 8, !tbaa !197
-  %i.v = load ptr, ptr %i.m, align 8, !tbaa !197  ; 3 uses
-  %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %indvars.iv
+  %i.v = load ptr, ptr %i.l, align 8, !tbaa !197
+  %i.w = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %indvars.iv
   %i.x = load i32, ptr %i.w, align 4, !tbaa !200
   %i.y = sext i32 %i.x to i64
-  %i.z = getelementptr inbounds [4 x i8], ptr %6, i64 %i.y ; 2 uses
+  %i.z = getelementptr inbounds [4 x i8], ptr %i.v, i64 %i.y ; 2 uses
   %i.aa = load ptr, ptr %i.n, align 8, !tbaa !197
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %indvars.iv
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !200 ; 3 uses
@@ -751,7 +755,7 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit
 
 _ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit:              ; preds = %.lr.ph, %bb.e, %bb.d
-  %i.am = phi ptr [ %i.v, %.lr.ph ], [ %i.v, %bb.e ], [ %.pre.a, %bb.d ]
+  %i.am = phi ptr [ %6, %.lr.ph ], [ %6, %bb.e ], [ %.pre.a, %bb.d ] ; 3 uses
   %i.an = load ptr, ptr %i.p, align 8, !tbaa !197
   %i.ao = getelementptr inbounds nuw [4 x i8], ptr %i.am, i64 %indvars.iv
   %i.ap = load i32, ptr %i.ao, align 4, !tbaa !200
@@ -777,6 +781,7 @@ bb.g:                                             ; preds = %bb.f
   %i.bc = zext nneg i32 %i.au to i64
   %.idx.i.i22 = shl nuw nsw i64 %i.bc, 2
   call void @llvm.memmove.p0.p0.i64(ptr align 4 %i.ba, ptr align 4 %i.ar, i64 %.idx.i.i22, i1 false)
+  %.pre = load ptr, ptr %i.m, align 8, !tbaa !197
   br label %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit26
 
 bb.h:                                             ; preds = %bb.f
@@ -785,6 +790,7 @@ bb.h:                                             ; preds = %bb.f
   br label %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit26
 
 _ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit26:            ; preds = %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit, %bb.h, %bb.g
+  %7 = phi ptr [ %i.am, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit ], [ %i.am, %bb.h ], [ %.pre, %bb.g ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.be = load i32, ptr %i.b, align 4, !tbaa !200 ; 2 uses
   %i.bf = sext i32 %i.be to i64

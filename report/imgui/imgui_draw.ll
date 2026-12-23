@@ -205,7 +205,8 @@ bb.h:                                             ; preds = %bb.g
   br i1 %.not202, label %._crit_edge134, label %.lr.ph133
 
 .lr.ph133:                                        ; preds = %.thread
-  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %.pre152 = load ptr, ptr %i.af, align 8, !tbaa !81
   br label %bb.q
 
 ._crit_edge134.loopexit:                          ; preds = %._crit_edge
@@ -331,12 +332,12 @@ _ZN8ImVectorItE6resizeEi.exit:                    ; preds = %_ZN8ImVectorI9ImDra
   br label %bb.aa
 
 bb.q:                                             ; preds = %.lr.ph133, %._crit_edge
+  %2 = phi ptr [ %.pre152, %.lr.ph133 ], [ %5, %._crit_edge ] ; 5 uses
   %indvars.iv146 = phi i64 [ 1, %.lr.ph133 ], [ %indvars.iv.next147, %._crit_edge ] ; 2 uses
   %.090131 = phi i32 [ %i.ae, %.lr.ph133 ], [ %.3.lcssa, %._crit_edge ] ; 5 uses
   %.092129 = phi ptr [ %i.ad, %.lr.ph133 ], [ %.193188, %._crit_edge ] ; 5 uses
   %.094128 = phi i32 [ 0, %.lr.ph133 ], [ %i.en, %._crit_edge ]
   %.095127 = phi i32 [ 0, %.lr.ph133 ], [ %i.em, %._crit_edge ]
-  %2 = load ptr, ptr %i.af, align 8, !tbaa !81
   %i.ch = getelementptr inbounds nuw [32 x i8], ptr %2, i64 %indvars.iv146 ; 10 uses
   %i.ci = load i32, ptr %i.ch, align 8, !tbaa !558 ; 6 uses
   %i.cj = icmp sgt i32 %i.ci, 0
@@ -404,9 +405,11 @@ bb.x:                                             ; preds = %bb.w
   %i.dr = load i32, ptr %i.ch, align 8, !tbaa !86
   %i.ds = add nsw i32 %i.dr, -1                   ; 2 uses
   store i32 %i.ds, ptr %i.ch, align 8, !tbaa !86
+  %.pre = load ptr, ptr %i.af, align 8, !tbaa !81
   br label %thread-pre-split
 
 thread-pre-split:                                 ; preds = %bb.x, %bb.u
+  %3 = phi ptr [ %2, %bb.u ], [ %.pre, %bb.x ]    ; 2 uses
   %i.dt = phi i32 [ %.pr, %bb.u ], [ %i.ds, %bb.x ] ; 3 uses
   %.2 = phi i32 [ %.090131, %bb.u ], [ %i.dm, %bb.x ] ; 2 uses
   %i.du = icmp sgt i32 %i.dt, 0
@@ -414,6 +417,7 @@ thread-pre-split:                                 ; preds = %bb.x, %bb.u
 
 .lr.ph:                                           ; preds = %bb.w, %bb.v, %thread-pre-split
   %.pr.sink199 = phi i32 [ %i.dt, %thread-pre-split ], [ %.pr, %bb.v ], [ %.pr, %bb.w ] ; 5 uses
+  %4 = phi ptr [ %3, %thread-pre-split ], [ %2, %bb.v ], [ %2, %bb.w ] ; 2 uses
   %.2182193 = phi i32 [ %.2, %thread-pre-split ], [ %.090131, %bb.v ], [ %.090131, %bb.w ] ; 2 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %i.ch, i64 8
   %i.dw = load ptr, ptr %i.dv, align 8, !tbaa !84
@@ -435,6 +439,7 @@ thread-pre-split:                                 ; preds = %bb.x, %bb.u
 
 ._crit_edge.sink.split:                           ; preds = %bb.q, %thread-pre-split
   %.sink = phi i32 [ %i.dt, %thread-pre-split ], [ %i.ci, %bb.q ]
+  %.ph204 = phi ptr [ %3, %thread-pre-split ], [ %2, %bb.q ]
   %.3.lcssa.ph = phi i32 [ %.2, %thread-pre-split ], [ %.090131, %bb.q ]
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ch, i64 16
   %i.eg = load i32, ptr %i.ef, align 8, !tbaa !559
@@ -470,6 +475,7 @@ bb.y:                                             ; preds = %bb.y, %.epil.prehea
   %.pn = phi i32 [ %i.eg, %._crit_edge.sink.split ], [ %i.eb, %bb.y ], [ %i.eb, %._crit_edge.loopexit.unr-lcssa ]
   %.pr.sink199.pn = phi i32 [ %.sink, %._crit_edge.sink.split ], [ %.pr.sink199, %bb.y ], [ %.pr.sink199, %._crit_edge.loopexit.unr-lcssa ]
   %.193188 = phi ptr [ %.092129, %._crit_edge.sink.split ], [ %i.dz, %bb.y ], [ %i.dz, %._crit_edge.loopexit.unr-lcssa ]
+  %5 = phi ptr [ %.ph204, %._crit_edge.sink.split ], [ %4, %bb.y ], [ %4, %._crit_edge.loopexit.unr-lcssa ]
   %.3.lcssa = phi i32 [ %.3.lcssa.ph, %._crit_edge.sink.split ], [ %i.fk, %._crit_edge.loopexit.unr-lcssa ], [ %i.el, %bb.y ]
   %i.em = add nsw i32 %.pr.sink199.pn, %.095127   ; 2 uses
   %i.en = add nsw i32 %.pn, %.094128              ; 2 uses

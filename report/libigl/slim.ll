@@ -205,8 +205,9 @@ bb.ag:                                            ; preds = %_ZN5Eigen8internal2
   br i1 %i.ds, label %.lr.ph, label %._crit_edge87
 
 .lr.ph:                                           ; preds = %bb.ag
-  %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 524
+  %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 524 ; 2 uses
   %i.du = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %.pre100 = load i32, ptr %i.dt, align 4, !tbaa !117
   %.pre102 = load ptr, ptr %3, align 8, !tbaa !27, !noalias !406
   %.pre104 = load i64, ptr %i.du, align 8, !tbaa !29, !noalias !406
   br label %bb.ak
@@ -246,12 +247,12 @@ bb.ak:                                            ; preds = %.lr.ph, %_ZN5Eigen5
   %i.ee = phi i64 [ %.pre104, %.lr.ph ], [ %i.hj, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit ] ; 20 uses
   %i.ef = phi ptr [ %.pre102, %.lr.ph ], [ %i.hk, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit ] ; 7 uses
   %i.eg = phi ptr [ %.pre105.a, %.lr.ph ], [ %i.hl, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit ] ; 7 uses
+  %13 = phi i32 [ %.pre100, %.lr.ph ], [ %16, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit ] ; 6 uses
   %indvars.iv97 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next98, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit ] ; 5 uses
-  %13 = ptrtoaddr ptr %i.ef to i64                ; 2 uses
-  %i.eh = ptrtoaddr ptr %i.eg to i64              ; 2 uses
-  %14 = load i32, ptr %i.dt, align 4, !tbaa !117
+  %i.eh = ptrtoaddr ptr %i.ef to i64              ; 2 uses
+  %14 = ptrtoaddr ptr %i.eg to i64                ; 2 uses
   %i.ei = trunc i64 %indvars.iv97 to i32
-  %i.ej = mul i32 %14, %i.ei
+  %i.ej = mul i32 %13, %i.ei
   %i.ek = sext i32 %i.ej to i64                   ; 3 uses
   %i.el = getelementptr inbounds [8 x i8], ptr %i.eg, i64 %i.ek ; 10 uses
   %i.em = mul nsw i64 %i.ee, %indvars.iv97
@@ -273,8 +274,8 @@ vector.memcheck144:                               ; preds = %.lr.ph.i.i.i.i.i.i.
   %i.er = shl nuw nsw i64 %indvars.iv97, 3
   %i.es = mul i64 %i.ee, %i.er
   %i.et = shl nsw i64 %i.ek, 3
-  %i.eu = add i64 %i.es, %13
-  %i.ev = add i64 %i.et, %i.eh
+  %i.eu = add i64 %i.es, %i.eh
+  %i.ev = add i64 %i.et, %14
   %i.ew = sub i64 %i.ev, %i.eu
   %diff.check145 = icmp ugt i64 %i.ew, -32
   br i1 %diff.check145, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader160, label %vector.ph146
@@ -370,6 +371,7 @@ _ZN5Eigen8internal13first_alignedILi16EdlEET1_PKT0_S2_.exit.i.i.i.i.i.i.i.i.i.i:
   br i1 %.not49.i.i.i.i.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i.i.i.i, label %.lr.ph46.i.i.i.i.i.i.i.i.i.i
 
 .preheader.i.i.i.i.i.i.i.i.i.i.loopexit:          ; preds = %.lr.ph46.i.i.i.i.i.i.i.i.i.i
+  %.pre = load i32, ptr %i.dt, align 4, !tbaa !117
   %.pre.a = load ptr, ptr %8, align 8, !tbaa !39, !noalias !407
   %.pre101 = load ptr, ptr %3, align 8, !tbaa !27, !noalias !406
   %.pre103 = load i64, ptr %i.du, align 8, !tbaa !29, !noalias !406
@@ -379,6 +381,7 @@ _ZN5Eigen8internal13first_alignedILi16EdlEET1_PKT0_S2_.exit.i.i.i.i.i.i.i.i.i.i:
   %i.gg = phi i64 [ %.pre103, %.preheader.i.i.i.i.i.i.i.i.i.i.loopexit ], [ %i.ee, %.preheader43.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.gh = phi ptr [ %.pre101, %.preheader.i.i.i.i.i.i.i.i.i.i.loopexit ], [ %i.ef, %.preheader43.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.gi = phi ptr [ %.pre.a, %.preheader.i.i.i.i.i.i.i.i.i.i.loopexit ], [ %i.eg, %.preheader43.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
+  %15 = phi i32 [ %.pre, %.preheader.i.i.i.i.i.i.i.i.i.i.loopexit ], [ %13, %.preheader43.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.gj = icmp slt i64 %i.gd, %i.ee
   br i1 %i.gj, label %.lr.ph48.i.i.i.i.i.i.i.i.i.i.preheader, label %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit
 
@@ -392,8 +395,8 @@ vector.memcheck128:                               ; preds = %.lr.ph48.i.i.i.i.i.
   %i.gm = shl nuw nsw i64 %indvars.iv97, 3
   %i.gn = mul i64 %i.ee, %i.gm
   %i.go = shl nsw i64 %i.ek, 3
-  %i.gp = add i64 %i.gn, %13
-  %i.gq = add i64 %i.go, %i.eh
+  %i.gp = add i64 %i.gn, %i.eh
+  %i.gq = add i64 %i.go, %14
   %i.gr = sub i64 %i.gq, %i.gp
   %diff.check129 = icmp ugt i64 %i.gr, -32
   br i1 %diff.check129, label %.lr.ph48.i.i.i.i.i.i.i.i.i.i.preheader159, label %vector.ph130
@@ -450,6 +453,7 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS0_INS1_
   %i.hj = phi i64 [ %i.gg, %middle.block137 ], [ %i.ee, %bb.al ], [ %i.gg, %.preheader.i.i.i.i.i.i.i.i.i.i ], [ %i.ee, %middle.block153 ], [ %i.gg, %.lr.ph48.i.i.i.i.i.i.i.i.i.i ], [ %i.ee, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ee, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit ]
   %i.hk = phi ptr [ %i.gh, %middle.block137 ], [ %i.ef, %bb.al ], [ %i.gh, %.preheader.i.i.i.i.i.i.i.i.i.i ], [ %i.ef, %middle.block153 ], [ %i.gh, %.lr.ph48.i.i.i.i.i.i.i.i.i.i ], [ %i.ef, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ef, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit ]
   %i.hl = phi ptr [ %i.gi, %middle.block137 ], [ %i.eg, %bb.al ], [ %i.gi, %.preheader.i.i.i.i.i.i.i.i.i.i ], [ %i.eg, %middle.block153 ], [ %i.gi, %.lr.ph48.i.i.i.i.i.i.i.i.i.i ], [ %i.eg, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.eg, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 2 uses
+  %16 = phi i32 [ %15, %middle.block137 ], [ %13, %bb.al ], [ %15, %.preheader.i.i.i.i.i.i.i.i.i.i ], [ %13, %middle.block153 ], [ %15, %.lr.ph48.i.i.i.i.i.i.i.i.i.i ], [ %13, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %13, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit ]
   %indvars.iv.next98 = add nuw nsw i64 %indvars.iv97, 1 ; 2 uses
   %i.hm = load i32, ptr %i.i, align 4, !tbaa !78
   %i.hn = sext i32 %i.hm to i64

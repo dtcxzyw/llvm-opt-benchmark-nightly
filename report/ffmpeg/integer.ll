@@ -203,6 +203,7 @@ bb.t:                                             ; preds = %bb.s
   br label %bb.u
 
 bb.u:                                             ; preds = %.lr.ph, %bb.w
+  %6 = phi i64 [ 0, %.lr.ph ], [ %7, %bb.w ]      ; 5 uses
   %i.dm = phi i64 [ %spec.store.select.sroa.sel.promoted, %.lr.ph ], [ %.sroa.5.8.insert.insert.i, %bb.w ] ; 4 uses
   %.in = phi i32 [ %i.q, %.lr.ph ], [ %i.dn, %bb.w ] ; 2 uses
   %.sroa.937.0263 = phi i64 [ %2, %.lr.ph ], [ %.sroa.937.1, %bb.w ] ; 9 uses
@@ -210,7 +211,6 @@ bb.u:                                             ; preds = %.lr.ph, %bb.w
   %.sroa.9.1261 = phi i64 [ %.sroa.9.0289, %.lr.ph ], [ %.sroa.5.8.insert.insert.i207, %bb.w ] ; 11 uses
   %.sroa.021.1260 = phi i64 [ %.sroa.021.0288, %.lr.ph ], [ %.sroa.0.0.insert.insert.i197, %bb.w ] ; 6 uses
   %i.dn = add nsw i32 %.in, -1
-  %6 = load i64, ptr %spec.store.select, align 2  ; 5 uses
   %.sroa.0.0.extract.trunc = trunc i64 %6 to i32
   %i.do = shl i64 %6, 1                           ; 2 uses
   %.sroa.0.4.extract.shift = lshr i64 %6, 32      ; 2 uses
@@ -238,7 +238,7 @@ bb.u:                                             ; preds = %.lr.ph, %bb.w
   %.sroa.2.0.insert.shift.i = and i64 %i.ea, 4294901760
   %.sroa.2.0.insert.insert.i = or disjoint i64 %.sroa.3.0.insert.insert.i, %.sroa.2.0.insert.shift.i
   %.sroa.0.0.insert.ext.i = and i64 %i.do, 65534
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.2.0.insert.insert.i, %.sroa.0.0.insert.ext.i
+  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.2.0.insert.insert.i, %.sroa.0.0.insert.ext.i ; 2 uses
   %i.eb = shl i64 %.sroa.11.12.extract.shift, 33
   %.sroa.9.8.insert.shift.i = and i64 %i.eb, -281474976710656
   %i.ec = and i32 %i.dt, 65535
@@ -423,6 +423,7 @@ av_cmp_i.exit.thread:                             ; preds = %av_cmp_i.exit.av_cm
   %.sroa.10.8.insert.insert.i186 = or disjoint i64 %.sroa.14.8.insert.insert.i184, %.sroa.10.8.insert.ext.i185
   %i.ge = or disjoint i16 %i.ee, 1
   store i16 %i.ge, ptr %spec.store.select, align 2, !tbaa !11
+  %.pre = load i64, ptr %spec.store.select, align 2
   br label %bb.w
 
 bb.w:                                             ; preds = %av_cmp_i.exit._crit_edge, %av_cmp_i.exit.thread
@@ -432,6 +433,7 @@ bb.w:                                             ; preds = %av_cmp_i.exit._crit
   %.pre-phi277.a = phi i32 [ %.pre276, %av_cmp_i.exit._crit_edge ], [ %.sroa.4.0.extract.trunc.i163, %av_cmp_i.exit.thread ]
   %.pre-phi275 = phi i32 [ %.pre274, %av_cmp_i.exit._crit_edge ], [ %.sroa.3.0.extract.trunc.i161, %av_cmp_i.exit.thread ]
   %.pre-phi = phi i32 [ %.pre273, %av_cmp_i.exit._crit_edge ], [ %.sroa.0.0.extract.trunc.i159, %av_cmp_i.exit.thread ]
+  %7 = phi i64 [ %.sroa.0.0.insert.insert.i, %av_cmp_i.exit._crit_edge ], [ %.pre, %av_cmp_i.exit.thread ]
   %.sroa.032.1 = phi i64 [ %.sroa.032.0262, %av_cmp_i.exit._crit_edge ], [ %.sroa.011.0.insert.insert.i177, %av_cmp_i.exit.thread ] ; 2 uses
   %.sroa.937.1 = phi i64 [ %.sroa.937.0263, %av_cmp_i.exit._crit_edge ], [ %.sroa.10.8.insert.insert.i186, %av_cmp_i.exit.thread ] ; 2 uses
   %i.gf = trunc i64 %.sroa.2.0.extract.shift.i146 to i32

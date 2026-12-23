@@ -205,11 +205,13 @@ bb.ao:                                            ; preds = %bb.an
   %i.abf = trunc nuw i64 %indvars.iv142.i.i.i to i32 ; 4 uses
   %i.abg = icmp eq i64 %indvars.iv142.i.i.i, %.pre-phi.i
   %.fr.i.i.i = freeze i1 %i.abg
-  %i.abh = getelementptr inbounds nuw [8 x i8], ptr %.sroa.7.0.i, i64 %indvars.iv142.i.i.i ; 2 uses
+  %i.abh = getelementptr inbounds nuw [8 x i8], ptr %.sroa.7.0.i, i64 %indvars.iv142.i.i.i ; 3 uses
   %i.abi = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.0.i, i64 %indvars.iv142.i.i.i ; 2 uses
+  %.pre149.i.i.pre.i = load i64, ptr %i.abh, align 8, !tbaa !55, !noalias !53 ; 2 uses
   br i1 %.fr.i.i.i, label %.lr.ph.us.i.i.i, label %.lr.ph.i.i.i
 
 .lr.ph.us.i.i.i:                                  ; preds = %.lr.ph123.i.i.i, %._crit_edge119.split.us.us.i.i.i
+  %.pre149.i.i.i = phi i64 [ %.pre149.i.i132.i, %._crit_edge119.split.us.us.i.i.i ], [ %.pre149.i.i.pre.i, %.lr.ph123.i.i.i ] ; 2 uses
   %indvars.iv139.i.i.i = phi i64 [ %indvars.iv.next140.i.i.i, %._crit_edge119.split.us.us.i.i.i ], [ 1, %.lr.ph123.i.i.i ] ; 4 uses
   %i.abj = add nsw i64 %indvars.iv139.i.i.i, -1   ; 2 uses
   %i.abk = sub nuw nsw i64 %indvars.iv142.i.i.i, %i.abj
@@ -224,18 +226,19 @@ bb.ao:                                            ; preds = %bb.an
   br label %bb.ap
 
 bb.ap:                                            ; preds = %PB_dpBucketCost.exit.thread.us.us.i.i.i, %.lr.ph.us.i.i.i
+  %.pre149.i.i133.i = phi i64 [ %.pre149.i.i.i, %.lr.ph.us.i.i.i ], [ %.pre149.i.i131.i, %PB_dpBucketCost.exit.thread.us.us.i.i.i ] ; 3 uses
+  %7 = phi i64 [ %.pre149.i.i.i, %.lr.ph.us.i.i.i ], [ %9, %PB_dpBucketCost.exit.thread.us.us.i.i.i ] ; 3 uses
   %.096118.us.us.i.i.i = phi i32 [ 1, %.lr.ph.us.i.i.i ], [ %i.acu, %PB_dpBucketCost.exit.thread.us.us.i.i.i ] ; 3 uses
-  %7 = sub nuw i32 %i.abf, %.096118.us.us.i.i.i   ; 3 uses
-  %8 = load i64, ptr %i.abh, align 8, !tbaa !55, !noalias !53
-  %i.abt = zext i32 %7 to i64                     ; 2 uses
+  %8 = sub nuw i32 %i.abf, %.096118.us.us.i.i.i   ; 3 uses
+  %i.abt = zext i32 %8 to i64                     ; 2 uses
   %i.abu = getelementptr inbounds nuw [8 x i8], ptr %.sroa.7.0.i, i64 %i.abt
   %i.abv = load i64, ptr %i.abu, align 8, !tbaa !55, !noalias !53
-  %i.abw = sub i64 %8, %i.abv                     ; 3 uses
+  %i.abw = sub i64 %7, %i.abv                     ; 3 uses
   %i.abx = icmp ugt i64 %i.abw, %.sroa.1867.0.i
   br i1 %i.abx, label %._crit_edge119.split.us.us.i.i.i, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  %i.aby = add i32 %7, %i.abm
+  %i.aby = add i32 %8, %i.abm
   %i.abz = zext i32 %i.aby to i64
   %i.aca = getelementptr inbounds nuw [8 x i8], ptr %i.aay, i64 %i.abz
   %i.acb = load i64, ptr %i.aca, align 8, !tbaa !55, !noalias !53 ; 2 uses
@@ -266,16 +269,20 @@ PB_dpBucketCost.exit.us.us.i.i.i:                 ; preds = %bb.aq
 
 bb.ar:                                            ; preds = %PB_dpBucketCost.exit.us.us.i.i.i
   store i64 %i.acs, ptr %i.abr, align 8, !tbaa !55, !noalias !53
-  store i32 %7, ptr %i.abs, align 4, !tbaa !61, !noalias !53
+  store i32 %8, ptr %i.abs, align 4, !tbaa !61, !noalias !53
+  %.pre148.i.i.i = load i64, ptr %i.abh, align 8, !tbaa !55, !noalias !53 ; 2 uses
   br label %PB_dpBucketCost.exit.thread.us.us.i.i.i
 
 PB_dpBucketCost.exit.thread.us.us.i.i.i:          ; preds = %bb.ar, %PB_dpBucketCost.exit.us.us.i.i.i, %bb.aq
+  %.pre149.i.i131.i = phi i64 [ %.pre148.i.i.i, %bb.ar ], [ %.pre149.i.i133.i, %PB_dpBucketCost.exit.us.us.i.i.i ], [ %.pre149.i.i133.i, %bb.aq ] ; 2 uses
+  %9 = phi i64 [ %.pre148.i.i.i, %bb.ar ], [ %7, %PB_dpBucketCost.exit.us.us.i.i.i ], [ %7, %bb.aq ]
   %i.acu = add i32 %.096118.us.us.i.i.i, 1        ; 2 uses
   %i.acv = zext i32 %i.acu to i64
   %.not114.us.us.i.i.i = icmp samesign ult i64 %i.abk, %i.acv
   br i1 %.not114.us.us.i.i.i, label %._crit_edge119.split.us.us.i.i.i, label %bb.ap, !llvm.loop !33
 
 ._crit_edge119.split.us.us.i.i.i:                 ; preds = %PB_dpBucketCost.exit.thread.us.us.i.i.i, %bb.ap
+  %.pre149.i.i132.i = phi i64 [ %.pre149.i.i131.i, %PB_dpBucketCost.exit.thread.us.us.i.i.i ], [ %.pre149.i.i133.i, %bb.ap ]
   %indvars.iv.next140.i.i.i = add nuw nsw i64 %indvars.iv139.i.i.i, 1
   %exitcond39.not.i.i = icmp eq i64 %indvars.iv139.i.i.i, %umax38.i.i
   br i1 %exitcond39.not.i.i, label %._crit_edge124.i.i.i, label %.lr.ph.us.i.i.i, !llvm.loop !34
@@ -286,6 +293,7 @@ PB_dpBucketCost.exit.thread.us.us.i.i.i:          ; preds = %bb.ar, %PB_dpBucket
   br i1 %exitcond.not.i10.i.i, label %._crit_edge.i.i.i, label %.lr.ph123.i.i.i, !llvm.loop !35
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph123.i.i.i, %._crit_edge.split.i.i.i
+  %.pre145.i.i.i = phi i64 [ %.pre145.i.i128.i, %._crit_edge.split.i.i.i ], [ %.pre149.i.i.pre.i, %.lr.ph123.i.i.i ] ; 2 uses
   %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %._crit_edge.split.i.i.i ], [ 1, %.lr.ph123.i.i.i ] ; 4 uses
   %i.acw = add nsw i64 %indvars.iv.i.i.i, -1      ; 2 uses
   %i.acx = sub nuw nsw i64 %indvars.iv142.i.i.i, %i.acw
@@ -300,10 +308,11 @@ PB_dpBucketCost.exit.thread.us.us.i.i.i:          ; preds = %bb.ar, %PB_dpBucket
   br label %bb.as
 
 bb.as:                                            ; preds = %PB_dpBucketCost.exit.thread.i.i.i, %.lr.ph.i.i.i
+  %.pre145.i.i129.i = phi i64 [ %.pre145.i.i.i, %.lr.ph.i.i.i ], [ %.pre145.i.i127.i, %PB_dpBucketCost.exit.thread.i.i.i ] ; 3 uses
+  %10 = phi i64 [ %.pre145.i.i.i, %.lr.ph.i.i.i ], [ %12, %PB_dpBucketCost.exit.thread.i.i.i ] ; 3 uses
   %.096118.i.i.i = phi i32 [ 1, %.lr.ph.i.i.i ], [ %i.aeh, %PB_dpBucketCost.exit.thread.i.i.i ] ; 3 uses
-  %9 = sub nuw i32 %i.abf, %.096118.i.i.i         ; 3 uses
-  %10 = load i64, ptr %i.abh, align 8, !tbaa !55, !noalias !53
-  %i.adg = zext i32 %9 to i64                     ; 2 uses
+  %11 = sub nuw i32 %i.abf, %.096118.i.i.i        ; 3 uses
+  %i.adg = zext i32 %11 to i64                    ; 2 uses
   %i.adh = getelementptr inbounds nuw [8 x i8], ptr %.sroa.7.0.i, i64 %i.adg
   %i.adi = load i64, ptr %i.adh, align 8, !tbaa !55, !noalias !53
   %i.adj = sub i64 %10, %i.adi                    ; 3 uses
@@ -311,7 +320,7 @@ bb.as:                                            ; preds = %PB_dpBucketCost.exi
   br i1 %i.adk, label %._crit_edge.split.i.i.i, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
-  %i.adl = add i32 %9, %i.acz
+  %i.adl = add i32 %11, %i.acz
   %i.adm = zext i32 %i.adl to i64
   %i.adn = getelementptr inbounds nuw [8 x i8], ptr %i.aay, i64 %i.adm
   %i.ado = load i64, ptr %i.adn, align 8, !tbaa !55, !noalias !53 ; 2 uses
@@ -342,16 +351,20 @@ PB_dpBucketCost.exit.i.i.i:                       ; preds = %bb.at
 
 bb.au:                                            ; preds = %PB_dpBucketCost.exit.i.i.i
   store i64 %i.aef, ptr %i.ade, align 8, !tbaa !55, !noalias !53
-  store i32 %9, ptr %i.adf, align 4, !tbaa !61, !noalias !53
+  store i32 %11, ptr %i.adf, align 4, !tbaa !61, !noalias !53
+  %.pre.i12.i.i = load i64, ptr %i.abh, align 8, !tbaa !55, !noalias !53 ; 2 uses
   br label %PB_dpBucketCost.exit.thread.i.i.i
 
 PB_dpBucketCost.exit.thread.i.i.i:                ; preds = %bb.au, %PB_dpBucketCost.exit.i.i.i, %bb.at
+  %.pre145.i.i127.i = phi i64 [ %.pre145.i.i129.i, %bb.at ], [ %.pre.i12.i.i, %bb.au ], [ %.pre145.i.i129.i, %PB_dpBucketCost.exit.i.i.i ] ; 2 uses
+  %12 = phi i64 [ %10, %bb.at ], [ %.pre.i12.i.i, %bb.au ], [ %10, %PB_dpBucketCost.exit.i.i.i ]
   %i.aeh = shl i32 %.096118.i.i.i, 1              ; 2 uses
   %i.aei = zext i32 %i.aeh to i64
   %.not114.i.i.i = icmp samesign ult i64 %i.acx, %i.aei
   br i1 %.not114.i.i.i, label %._crit_edge.split.i.i.i, label %bb.as, !llvm.loop !33
 
 ._crit_edge.split.i.i.i:                          ; preds = %PB_dpBucketCost.exit.thread.i.i.i, %bb.as
+  %.pre145.i.i128.i = phi i64 [ %.pre145.i.i127.i, %PB_dpBucketCost.exit.thread.i.i.i ], [ %.pre145.i.i129.i, %bb.as ]
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1
   %exitcond.not.i.i = icmp eq i64 %indvars.iv.i.i.i, %umax38.i.i
   br i1 %exitcond.not.i.i, label %._crit_edge124.i.i.i, label %.lr.ph.i.i.i, !llvm.loop !34

@@ -205,7 +205,7 @@ bb.ad:                                            ; preds = %bb.ad, %.epil.prehe
   store i8 1, ptr %i.ds, align 1, !tbaa !342
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 514 ; 5 uses
   store i16 0, ptr %i.dt, align 2, !tbaa !343
-  %i.du = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 4 uses
+  %i.du = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 5 uses
   %i.dv = load ptr, ptr %i.du, align 8, !tbaa !280
   %i.dw = add nsw i32 %i.e, 31
   %i.dx = ashr i32 %i.dw, 5
@@ -608,6 +608,7 @@ bb.bv:                                            ; preds = %bb.bt, %bb.bu
   %i.kc = icmp ne i32 %i.dq, 24576
   %i.kd = getelementptr inbounds nuw i8, ptr %0, i64 192
   %wide.trip.count793 = zext nneg i32 %i.e to i64
+  %.pre813 = load ptr, ptr %i.du, align 8, !tbaa !280
   br label %bb.bw
 
 ._crit_edge764:                                   ; preds = %bb.ct, %.critedge
@@ -642,10 +643,10 @@ bb.bv:                                            ; preds = %bb.bt, %bb.bu
   br i1 %i.kw, label %bb.cu, label %bb.cw
 
 bb.bw:                                            ; preds = %.lr.ph763, %bb.ct
+  %2 = phi ptr [ %.pre813, %.lr.ph763 ], [ %3, %bb.ct ] ; 2 uses
   %indvars.iv790 = phi i64 [ 0, %.lr.ph763 ], [ %indvars.iv.next791, %bb.ct ] ; 6 uses
-  %.0573760 = phi float [ 0.000000e+00, %.lr.ph763 ], [ %.2575, %bb.ct ] ; 3 uses
-  %.0576759.a = phi float [ 0.000000e+00, %.lr.ph763 ], [ %.2578, %bb.ct ] ; 4 uses
-  %2 = load ptr, ptr %i.du, align 8, !tbaa !280
+  %.0576759.a = phi float [ 0.000000e+00, %.lr.ph763 ], [ %.2575, %bb.ct ] ; 3 uses
+  %.0576759 = phi float [ 0.000000e+00, %.lr.ph763 ], [ %.2578, %bb.ct ] ; 4 uses
   %i.kx = trunc nuw nsw i64 %indvars.iv790 to i32
   %i.ky = lshr i64 %indvars.iv790, 5
   %i.kz = and i64 %i.ky, 134217727
@@ -732,7 +733,7 @@ bb.cg:                                            ; preds = %bb.cf
 bb.ch:                                            ; preds = %bb.cg, %bb.cf, %bb.ce, %bb.cd
   %i.mi = getelementptr inbounds nuw i8, ptr %i.lg, i64 16
   %i.mj = load float, ptr %i.mi, align 4, !tbaa !332
-  %i.mk = fadd float %.0576759.a, %i.mj
+  %i.mk = fadd float %.0576759, %i.mj
   br label %bb.cs
 
 bb.ci:                                            ; preds = %bb.bx
@@ -772,7 +773,7 @@ bb.cl:                                            ; preds = %bb.ck
 
 bb.cm:                                            ; preds = %.sink.split861, %bb.cj
   %i.mz = phi float [ %i.mp, %bb.cj ], [ %.sink862, %.sink.split861 ]
-  %i.na = fadd float %.0573760, %i.mz             ; 2 uses
+  %i.na = fadd float %.0576759.a, %i.mz           ; 2 uses
   %i.nb = load i16, ptr %i.jz, align 2, !tbaa !334 ; 2 uses
   %i.nc = icmp eq i16 %i.nb, -1
   br i1 %i.nc, label %bb.co, label %bb.cn
@@ -813,20 +814,22 @@ bb.cr:                                            ; preds = %bb.cq, %bb.cp
   br label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cq, %bb.cr, %bb.ch
-  %.1577 = phi float [ %i.mk, %bb.ch ], [ %.0576759.a, %bb.cr ], [ %.0576759.a, %bb.cq ]
-  %.1574 = phi float [ %.0573760, %bb.ch ], [ %i.na, %bb.cr ], [ %i.na, %bb.cq ]
+  %.1577 = phi float [ %i.mk, %bb.ch ], [ %.0576759, %bb.cr ], [ %.0576759, %bb.cq ]
+  %.1574 = phi float [ %.0576759.a, %bb.ch ], [ %i.na, %bb.cr ], [ %i.na, %bb.cq ]
   %i.nv = getelementptr inbounds nuw i8, ptr %i.lg, i64 113 ; 2 uses
   %i.nw = load i8, ptr %i.nv, align 1
   %i.nx = and i8 %i.nw, -2
   store i8 %i.nx, ptr %i.nv, align 1
   %i.ny = load float, ptr %i.kd, align 8, !tbaa !246
   %i.nz = tail call float @llvm.fmuladd.f32(float %i.ny, float 2.000000e+00, float %.1577)
+  %.pre812 = load ptr, ptr %i.du, align 8, !tbaa !280
   %i.oa = freeze float %.1574
   br label %bb.ct
 
 bb.ct:                                            ; preds = %bb.bw, %bb.cs
-  %.2578 = phi float [ %i.nz, %bb.cs ], [ %.0576759.a, %bb.bw ] ; 2 uses
-  %.2575 = phi float [ %i.oa, %bb.cs ], [ %.0573760, %bb.bw ] ; 2 uses
+  %3 = phi ptr [ %.pre812, %bb.cs ], [ %2, %bb.bw ]
+  %.2578 = phi float [ %i.nz, %bb.cs ], [ %.0576759, %bb.bw ] ; 2 uses
+  %.2575 = phi float [ %i.oa, %bb.cs ], [ %.0576759.a, %bb.bw ] ; 2 uses
   %indvars.iv.next791 = add nuw nsw i64 %indvars.iv790, 1 ; 2 uses
   %exitcond794.not = icmp eq i64 %indvars.iv.next791, %wide.trip.count793
   br i1 %exitcond794.not, label %._crit_edge764, label %bb.bw, !llvm.loop !546
@@ -1229,11 +1232,12 @@ bb.b:                                             ; preds = %.epil.preheader
 
 .lr.ph44:                                         ; preds = %._crit_edge
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 4
-  %i.s = getelementptr inbounds nuw i8, ptr %2, i64 12
+  %i.s = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 10
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 11
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 10064
+  %.pre48 = load i32, ptr %i.s, align 4, !tbaa !697
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.g, %.lr.ph.new
@@ -1286,6 +1290,7 @@ select.unfold._crit_edge:                         ; preds = %select.unfold, %._c
 
 bb.h:                                             ; preds = %.lr.ph44, %select.unfold
   %i.ao = phi ptr [ %i.q, %.lr.ph44 ], [ %i.bl, %select.unfold ] ; 3 uses
+  %3 = phi i32 [ %.pre48, %.lr.ph44 ], [ %4, %select.unfold ] ; 5 uses
   %.042 = phi ptr [ %i.r, %.lr.ph44 ], [ %i.bp, %select.unfold ] ; 5 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.042, i64 16 ; 2 uses
   %i.aq = load i16, ptr %i.ap, align 2            ; 5 uses
@@ -1296,7 +1301,6 @@ bb.h:                                             ; preds = %.lr.ph44, %select.u
   %i.at = icmp ugt i16 %i.aq, 2047
   %i.au = and i1 %.not1.i, %i.at
   %spec.select.i = and i1 %i.au, %.not.i35        ; 2 uses
-  %3 = load i32, ptr %i.s, align 4, !tbaa !697    ; 2 uses
   %.not32 = icmp eq i32 %3, 0
   br i1 %.not32, label %bb.n, label %bb.i
 
@@ -1359,11 +1363,13 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q, %bb.p
   %i.bk = load i16, ptr %i.w, align 8, !tbaa !302
   store i16 %i.bk, ptr %i.ap, align 4, !tbaa !302
+  %.pre47 = load i32, ptr %i.s, align 4, !tbaa !697
   %.pre47.a = load ptr, ptr %i.p, align 8, !tbaa !310
   br label %select.unfold
 
 select.unfold:                                    ; preds = %bb.o, %bb.r, %bb.q, %bb.m
   %i.bl = phi ptr [ %i.ao, %bb.o ], [ %.pre47.a, %bb.r ], [ %i.ao, %bb.q ], [ %i.ao, %bb.m ] ; 2 uses
+  %4 = phi i32 [ %3, %bb.o ], [ %.pre47, %bb.r ], [ %3, %bb.q ], [ %3, %bb.m ]
   %i.bm = getelementptr inbounds i8, ptr %.042, i64 -4
   %i.bn = load i32, ptr %i.bm, align 4, !tbaa !299
   %i.bo = sext i32 %i.bn to i64

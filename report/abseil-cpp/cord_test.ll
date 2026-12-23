@@ -205,7 +205,7 @@ bb.bu:                                            ; preds = %bb.bt
   call void @llvm.experimental.noalias.scope.decl(metadata !3708)
   %i.ov = load ptr, ptr %1, align 8, !tbaa !438, !noalias !3708 ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !3709)
-  %i.ow = getelementptr inbounds nuw i8, ptr %16, i64 24 ; 4 uses
+  %i.ow = getelementptr inbounds nuw i8, ptr %16, i64 24 ; 5 uses
   %i.ox = getelementptr inbounds nuw i8, ptr %16, i64 32 ; 3 uses
   %i.oy = getelementptr inbounds nuw i8, ptr %16, i64 40 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %16, i8 0, i64 40, i1 false), !tbaa !78, !alias.scope !3710
@@ -415,6 +415,7 @@ _ZNK4absl12lts_202605264Cord10ChunkRange5beginEv.exit173: ; preds = %bb.bv, %_ZN
 .lr.ph340:                                        ; preds = %_ZNK4absl12lts_202605264Cord10ChunkRange5beginEv.exit173
   %i.sb = getelementptr inbounds nuw i8, ptr %16, i64 56 ; 4 uses
   %i.sc = getelementptr inbounds nuw i8, ptr %16, i64 44 ; 5 uses
+  %.pre368 = load i64, ptr %i.ow, align 8, !tbaa !152
   br label %bb.ck
 
 ._crit_edge341:                                   ; preds = %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206, %_ZNK4absl12lts_202605264Cord10ChunkRange5beginEv.exit173
@@ -432,12 +433,12 @@ bb.ck:                                            ; preds = %.lr.ph340, %_ZN4abs
   %.sroa.2.0.copyload.i213371 = phi ptr [ %.sroa.2.0.copyload.i213373.a, %.lr.ph340 ], [ %.sroa.2.0.copyload.i213370, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ]
   %.sroa.0.0.copyload.i211368 = phi i64 [ %i.sa, %.lr.ph340 ], [ %.sroa.0.0.copyload.i211367, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ]
   %i.sf = phi i64 [ %i.rz, %.lr.ph340 ], [ %i.um, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ] ; 5 uses
-  %i.sg = phi i64 [ %i.sa, %.lr.ph340 ], [ %i.un, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ] ; 3 uses
-  %.032339.a = phi i64 [ 0, %.lr.ph340 ], [ %i.uo, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ]
-  %19 = load i64, ptr %i.ow, align 8, !tbaa !152  ; 2 uses
-  %i.sh = sub i64 %19, %i.sg
+  %i.sg = phi i64 [ %.pre368, %.lr.ph340 ], [ %20, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ] ; 3 uses
+  %.032339.a = phi i64 [ %i.sa, %.lr.ph340 ], [ %i.un, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ] ; 2 uses
+  %.032339 = phi i64 [ 0, %.lr.ph340 ], [ %i.uo, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206 ]
+  %i.sh = sub i64 %i.sg, %.032339.a               ; 5 uses
   store i64 %i.sh, ptr %i.ow, align 8, !tbaa !152
-  %.not.i176 = icmp eq i64 %19, %i.sg
+  %.not.i176 = icmp eq i64 %i.sg, %.032339.a
   br i1 %.not.i176, label %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206, label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck
@@ -519,9 +520,11 @@ bb.cq:                                            ; preds = %bb.cn
 
 _ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i204: ; preds = %bb.cp
   %.pre.i.i.i205 = load i64, ptr %i.ox, align 8, !tbaa !215
+  %.pre367 = load i64, ptr %i.ow, align 8, !tbaa !152
   br label %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.i.i.i180
 
 _ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.i.i.i180: ; preds = %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i204, %bb.cq
+  %19 = phi i64 [ %i.sh, %bb.cq ], [ %.pre367, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i204 ]
   %i.tu = phi i64 [ %i.sf, %bb.cq ], [ %.pre.i.i.i205, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i204 ]
   %.lcssa12.sink.i.i.i.i181 = phi ptr [ %i.so, %bb.cq ], [ %i.tl, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i204 ]
   %.lcssa.sink.i.i.i.i182 = phi i64 [ %i.tt, %bb.cq ], [ %i.tp, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i204 ]
@@ -570,8 +573,9 @@ _ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit206: ; preds = %bb.cl, %_ZNK4
   %.sroa.2.0.copyload.i213370 = phi ptr [ null, %bb.cm ], [ %.sroa.2.0.copyload.i213371, %bb.ck ], [ %.sroa.3.0.i.i.i.i187, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i185 ], [ null, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.i178 ], [ null, %bb.cl ] ; 2 uses
   %.sroa.0.0.copyload.i211367 = phi i64 [ 0, %bb.cm ], [ %.sroa.0.0.copyload.i211368, %bb.ck ], [ %i.ty, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i185 ], [ 0, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.i178 ], [ 0, %bb.cl ] ; 2 uses
   %i.um = phi i64 [ 0, %bb.cm ], [ %i.sf, %bb.ck ], [ %i.tz, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i185 ], [ %i.sf, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.i178 ], [ %i.sf, %bb.cl ]
+  %20 = phi i64 [ %i.sh, %bb.cm ], [ 0, %bb.ck ], [ %19, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i185 ], [ %i.sh, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.i178 ], [ %i.sh, %bb.cl ]
   %i.un = phi i64 [ 0, %bb.cm ], [ %i.sg, %bb.ck ], [ %i.ty, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i185 ], [ 0, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.i178 ], [ 0, %bb.cl ]
-  %i.uo = add nuw i64 %.032339.a, 1               ; 2 uses
+  %i.uo = add nuw i64 %.032339, 1                 ; 2 uses
   %.not58 = icmp eq i64 %i.uo, %storemerge320
   br i1 %.not58, label %._crit_edge341, label %bb.ck, !llvm.loop !3696
 

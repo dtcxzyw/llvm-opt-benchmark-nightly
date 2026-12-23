@@ -201,7 +201,7 @@ bb.k:                                             ; preds = %bb.b
 
 bb.l:                                             ; preds = %bb.k
   store i32 2, ptr %i.bc, align 8, !tbaa !30
-  %i.be = load ptr, ptr %i.h, align 8, !tbaa !26  ; 3 uses
+  %i.be = load ptr, ptr %i.h, align 8, !tbaa !26  ; 4 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 52
   %i.bg = load i32, ptr %i.bf, align 4, !tbaa !30
   %i.bh = getelementptr inbounds nuw i8, ptr %i.be, i64 16
@@ -280,13 +280,15 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %i.cm, label %.preheader97, label %.loopexit96, !llvm.loop !47
 
 .preheader97:                                     ; preds = %.preheader97.lr.ph, %.loopexit98.split
+  %.pre137 = phi ptr [ %.pre137146, %.loopexit98.split ], [ %i.be, %.preheader97.lr.ph ] ; 2 uses
   %indvars.iv113 = phi i64 [ %indvars.iv.next114, %.loopexit98.split ], [ %i.bj, %.preheader97.lr.ph ] ; 2 uses
   br label %bb.p
 
 bb.p:                                             ; preds = %.preheader97, %bb.r
+  %.pre137145 = phi ptr [ %.pre137, %.preheader97 ], [ %.pre137146, %bb.r ]
+  %3 = phi ptr [ %.pre137, %.preheader97 ], [ %4, %bb.r ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.preheader97 ], [ %indvars.iv.next, %bb.r ] ; 4 uses
   %.4100 = phi i1 [ false, %.preheader97 ], [ %.5, %bb.r ]
-  %3 = load ptr, ptr %i.h, align 8, !tbaa !26     ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %3, i64 64 ; 2 uses
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !30 ; 2 uses
   %i.cp = mul i64 %i.bi, %indvars.iv              ; 2 uses
@@ -323,9 +325,12 @@ bb.q:                                             ; preds = %bb.p
   %i.dl = load <2 x i32>, ptr %i.dk, align 4, !tbaa !38
   %i.dm = shufflevector <2 x i32> %i.dl, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   store <2 x i32> %i.dm, ptr %i.dk, align 4, !tbaa !38
+  %.pre = load ptr, ptr %i.h, align 8, !tbaa !26  ; 2 uses
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
+  %.pre137146 = phi ptr [ %.pre137145, %bb.p ], [ %.pre, %bb.q ] ; 2 uses
+  %4 = phi ptr [ %3, %bb.p ], [ %.pre, %bb.q ]
   %.5 = phi i1 [ %.4100, %bb.p ], [ true, %bb.q ] ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %indvars.iv113
   br i1 %exitcond.not, label %.loopexit98.split, label %bb.p, !llvm.loop !46
@@ -491,7 +496,7 @@ bb.k:                                             ; preds = %bb.b
 
 bb.l:                                             ; preds = %bb.k
   store i32 1, ptr %i.ba, align 8, !tbaa !30
-  %i.bc = load ptr, ptr %i.h, align 8, !tbaa !26  ; 3 uses
+  %i.bc = load ptr, ptr %i.h, align 8, !tbaa !26  ; 4 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 52
   %i.be = load i32, ptr %i.bd, align 4, !tbaa !30
   %i.bf = getelementptr inbounds nuw i8, ptr %i.bc, i64 16
@@ -567,13 +572,15 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %i.ch, label %.preheader93, label %.loopexit92, !llvm.loop !52
 
 .preheader93:                                     ; preds = %.preheader93.lr.ph, %.loopexit94.split
+  %.pre133 = phi ptr [ %.pre133142, %.loopexit94.split ], [ %i.bc, %.preheader93.lr.ph ] ; 2 uses
   %indvars.iv109 = phi i64 [ %indvars.iv.next110, %.loopexit94.split ], [ %i.bh, %.preheader93.lr.ph ] ; 2 uses
   br label %bb.p
 
 bb.p:                                             ; preds = %.preheader93, %bb.r
+  %.pre133141 = phi ptr [ %.pre133, %.preheader93 ], [ %.pre133142, %bb.r ]
+  %3 = phi ptr [ %.pre133, %.preheader93 ], [ %4, %bb.r ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.preheader93 ], [ %indvars.iv.next, %bb.r ] ; 4 uses
   %.496 = phi i1 [ false, %.preheader93 ], [ %.5, %bb.r ]
-  %3 = load ptr, ptr %i.h, align 8, !tbaa !26     ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 2 uses
   %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !30 ; 2 uses
   %i.ck = getelementptr inbounds nuw [8 x i8], ptr %i.cj, i64 %indvars.iv ; 2 uses
@@ -607,9 +614,12 @@ bb.q:                                             ; preds = %bb.p
   %i.dd = load <2 x i32>, ptr %i.dc, align 4, !tbaa !38
   %i.de = shufflevector <2 x i32> %i.dd, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   store <2 x i32> %i.de, ptr %i.dc, align 4, !tbaa !38
+  %.pre = load ptr, ptr %i.h, align 8, !tbaa !26  ; 2 uses
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
+  %.pre133142 = phi ptr [ %.pre133141, %bb.p ], [ %.pre, %bb.q ] ; 2 uses
+  %4 = phi ptr [ %3, %bb.p ], [ %.pre, %bb.q ]
   %.5 = phi i1 [ %.496, %bb.p ], [ true, %bb.q ]  ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %indvars.iv109
   br i1 %exitcond.not, label %.loopexit94.split, label %bb.p, !llvm.loop !51

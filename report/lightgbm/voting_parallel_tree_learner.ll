@@ -205,12 +205,13 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.o = sext i32 %i.l to i64
+  %.pre24 = load ptr, ptr %3, align 8, !tbaa !304
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.e
   %i.p = phi i32 [ %i.k, %.lr.ph ], [ %i.aw, %bb.e ]
+  %5 = phi ptr [ %.pre24, %.lr.ph ], [ %6, %bb.e ] ; 2 uses
   %indvars.iv = phi i64 [ %i.o, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 6 uses
-  %5 = load ptr, ptr %3, align 8, !tbaa !304
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 %indvars.iv
   %i.r = load i8, ptr %i.q, align 1, !tbaa !232
   %.not20 = icmp eq i8 %i.r, 0
@@ -249,11 +250,13 @@ bb.d:                                             ; preds = %bb.c
   %i.au = sext i32 %i.at to i64
   %i.av = shl nsw i64 %i.au, 4
   call void @llvm.memset.p0.i64(ptr align 1 %i.as, i8 0, i64 %i.av, i1 false)
+  %.pre = load ptr, ptr %3, align 8, !tbaa !304
   %.pre.a = load i32, ptr %i.b, align 4, !tbaa !179
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.aw = phi i32 [ %.pre.a, %bb.d ], [ %i.p, %bb.c ] ; 2 uses
+  %6 = phi ptr [ %.pre, %bb.d ], [ %5, %bb.c ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.ax = sext i32 %i.aw to i64
   %.not.not = icmp slt i64 %indvars.iv, %i.ax
@@ -423,12 +426,13 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.o = sext i32 %i.l to i64
+  %.pre24 = load ptr, ptr %3, align 8, !tbaa !304
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.e
   %i.p = phi i32 [ %i.k, %.lr.ph ], [ %i.aw, %bb.e ]
+  %5 = phi ptr [ %.pre24, %.lr.ph ], [ %6, %bb.e ] ; 2 uses
   %indvars.iv = phi i64 [ %i.o, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 6 uses
-  %5 = load ptr, ptr %3, align 8, !tbaa !304
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 %indvars.iv
   %i.r = load i8, ptr %i.q, align 1, !tbaa !232
   %.not20 = icmp eq i8 %i.r, 0
@@ -467,11 +471,13 @@ bb.d:                                             ; preds = %bb.c
   %i.au = sext i32 %i.at to i64
   %i.av = shl nsw i64 %i.au, 4
   call void @llvm.memset.p0.i64(ptr align 1 %i.as, i8 0, i64 %i.av, i1 false)
+  %.pre = load ptr, ptr %3, align 8, !tbaa !304
   %.pre.a = load i32, ptr %i.b, align 4, !tbaa !179
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.aw = phi i32 [ %.pre.a, %bb.d ], [ %i.p, %bb.c ] ; 2 uses
+  %6 = phi ptr [ %.pre, %bb.d ], [ %5, %bb.c ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.ax = sext i32 %i.aw to i64
   %.not.not = icmp slt i64 %indvars.iv, %i.ax
@@ -874,13 +880,14 @@ _ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.outer: ; preds = %_ZSt4swapIN8Ligh
   %.070.ph = phi i64 [ %indvars.iv.next144, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit99 ], [ %i.v, %_ZN8LightGBM9SplitInfoC2ERKS0_.exit ]
   %.068.ph = phi i32 [ %.169, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit99 ], [ %i.a, %_ZN8LightGBM9SplitInfoC2ERKS0_.exit ]
   %.067.ph = phi i32 [ %i.ck, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit99 ], [ %i.b, %_ZN8LightGBM9SplitInfoC2ERKS0_.exit ] ; 3 uses
+  %.ph = load ptr, ptr %0, align 8, !tbaa !312
   br label %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread
 
 _ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread:    ; preds = %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.backedge, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.outer
+  %5 = phi ptr [ %.ph, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.outer ], [ %i.cc, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.backedge ] ; 3 uses
   %.072 = phi i32 [ %.072.ph, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.outer ], [ %i.ah, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.backedge ] ; 2 uses
   %.070 = phi i64 [ %.070.ph, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.outer ], [ %indvars.iv.next144, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.backedge ]
   %.068 = phi i32 [ %.068.ph, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.outer ], [ %.169, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit96.thread.backedge ] ; 5 uses
-  %5 = load ptr, ptr %0, align 8, !tbaa !312      ; 3 uses
   %i.w = sext i32 %.072 to i64
   %i.x = add i32 %.072, 2
   br label %bb.i
@@ -953,7 +960,7 @@ _ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tupl
   %i.au = getelementptr inbounds nuw i8, ptr %i.y, i64 112 ; 2 uses
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !335
   %i.aw = getelementptr inbounds nuw i8, ptr %i.y, i64 120 ; 2 uses
-  %i.ax = getelementptr inbounds nuw i8, ptr %i.ai, i64 96 ; 2 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %i.ai, i64 96 ; 3 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ai, i64 112 ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ai, i64 120 ; 2 uses
   %i.ba = load <2 x ptr>, ptr %i.at, align 8, !tbaa !254
@@ -964,6 +971,7 @@ _ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tupl
   store <2 x ptr> %i.bc, ptr %i.at, align 8, !tbaa !254
   %i.bd = load ptr, ptr %i.ay, align 8, !tbaa !335
   store ptr %i.bd, ptr %i.au, align 8, !tbaa !335
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ax, i8 0, i64 24, i1 false), !tbaa !254
   %i.be = load i16, ptr %i.az, align 8
   store i16 %i.be, ptr %i.aw, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(122) %i.ai, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.0.i, i64 96, i1 false)
@@ -1017,7 +1025,7 @@ _ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tupl
   br label %_ZNK8LightGBM9SplitInfoeqERKS0_.exit.thread
 
 _ZNK8LightGBM9SplitInfoeqERKS0_.exit.thread:      ; preds = %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit92, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit
-  %i.cc = phi ptr [ %.pre165, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit92 ], [ %i.bf, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit ], [ %i.bf, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit ] ; 2 uses
+  %i.cc = phi ptr [ %.pre165, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit92 ], [ %i.bf, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit ], [ %i.bf, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit ] ; 3 uses
   %.169 = phi i32 [ %i.bn, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit92 ], [ %.068, %_ZNK8LightGBM9SplitInfoeqERKS0_.exit ], [ %.068, %_ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SE_.exit ] ; 2 uses
   %i.cd = getelementptr inbounds nuw [128 x i8], ptr %i.cc, i64 %indvars.iv.next144 ; 7 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 40
@@ -1074,7 +1082,7 @@ _ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tupl
   %i.dc = getelementptr inbounds nuw i8, ptr %i.y, i64 112 ; 2 uses
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !335
   %i.de = getelementptr inbounds nuw i8, ptr %i.y, i64 120 ; 2 uses
-  %i.df = getelementptr inbounds nuw i8, ptr %i.da, i64 96 ; 2 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %i.da, i64 96 ; 3 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.da, i64 112 ; 2 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %i.da, i64 120 ; 2 uses
   %i.di = load <2 x ptr>, ptr %i.db, align 8, !tbaa !254
@@ -1085,6 +1093,7 @@ _ZSt4swapIN8LightGBM9SplitInfoEENSt9enable_ifIXsr6__and_ISt6__not_ISt15__is_tupl
   store <2 x ptr> %i.dk, ptr %i.db, align 8, !tbaa !254
   %i.dl = load ptr, ptr %i.dg, align 8, !tbaa !335
   store ptr %i.dl, ptr %i.dc, align 8, !tbaa !335
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.df, i8 0, i64 24, i1 false), !tbaa !254
   %i.dm = load i16, ptr %i.dh, align 8
   store i16 %i.dm, ptr %i.de, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(122) %i.da, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.0.i100, i64 96, i1 false)
@@ -1487,12 +1496,13 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.o = sext i32 %i.l to i64
+  %.pre23 = load ptr, ptr %3, align 8, !tbaa !304
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.e
   %i.p = phi i32 [ %i.k, %.lr.ph ], [ %i.aw, %bb.e ]
+  %5 = phi ptr [ %.pre23, %.lr.ph ], [ %6, %bb.e ] ; 2 uses
   %indvars.iv = phi i64 [ %i.o, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 6 uses
-  %5 = load ptr, ptr %3, align 8, !tbaa !304
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 %indvars.iv
   %i.r = load i8, ptr %i.q, align 1, !tbaa !232
   %.not19 = icmp eq i8 %i.r, 0
@@ -1531,11 +1541,13 @@ bb.d:                                             ; preds = %bb.c
   %i.au = sext i32 %i.at to i64
   %i.av = shl nsw i64 %i.au, 4
   call void @llvm.memset.p0.i64(ptr align 1 %i.as, i8 0, i64 %i.av, i1 false)
+  %.pre = load ptr, ptr %3, align 8, !tbaa !304
   %.pre.a = load i32, ptr %i.b, align 4, !tbaa !179
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.aw = phi i32 [ %.pre.a, %bb.d ], [ %i.p, %bb.c ] ; 2 uses
+  %6 = phi ptr [ %.pre, %bb.d ], [ %5, %bb.c ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.ax = sext i32 %i.aw to i64
   %.not.not = icmp slt i64 %indvars.iv, %i.ax
@@ -1588,12 +1600,13 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.o = sext i32 %i.l to i64
+  %.pre23 = load ptr, ptr %3, align 8, !tbaa !304
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.e
   %i.p = phi i32 [ %i.k, %.lr.ph ], [ %i.aw, %bb.e ]
+  %5 = phi ptr [ %.pre23, %.lr.ph ], [ %6, %bb.e ] ; 2 uses
   %indvars.iv = phi i64 [ %i.o, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 6 uses
-  %5 = load ptr, ptr %3, align 8, !tbaa !304
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 %indvars.iv
   %i.r = load i8, ptr %i.q, align 1, !tbaa !232
   %.not19 = icmp eq i8 %i.r, 0
@@ -1632,11 +1645,13 @@ bb.d:                                             ; preds = %bb.c
   %i.au = sext i32 %i.at to i64
   %i.av = shl nsw i64 %i.au, 4
   call void @llvm.memset.p0.i64(ptr align 1 %i.as, i8 0, i64 %i.av, i1 false)
+  %.pre = load ptr, ptr %3, align 8, !tbaa !304
   %.pre.a = load i32, ptr %i.b, align 4, !tbaa !179
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.aw = phi i32 [ %.pre.a, %bb.d ], [ %i.p, %bb.c ] ; 2 uses
+  %6 = phi ptr [ %.pre, %bb.d ], [ %5, %bb.c ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.ax = sext i32 %i.aw to i64
   %.not.not = icmp slt i64 %indvars.iv, %i.ax

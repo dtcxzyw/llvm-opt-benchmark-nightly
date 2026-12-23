@@ -204,7 +204,7 @@ bb.a:
   br i1 %i.d, label %.lr.ph38, label %._crit_edge39
 
 .lr.ph38:                                         ; preds = %bb.a
-  %i.e = load i16, ptr %i.a, align 2, !tbaa !79   ; 2 uses
+  %i.e = load i16, ptr %i.a, align 2, !tbaa !79   ; 3 uses
   %i.f = zext i16 %i.e to i32                     ; 4 uses
   %i.g = shl nuw nsw i32 %i.f, 1
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -233,7 +233,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph38, %._crit_edge
-  %i.w = phi i16 [ %i.c, %.lr.ph38 ], [ %i.gp, %._crit_edge ]
+  %1 = phi i16 [ %i.c, %.lr.ph38 ], [ %2, %._crit_edge ]
+  %i.w = phi i16 [ %i.e, %.lr.ph38 ], [ %i.gp, %._crit_edge ] ; 2 uses
   %.03336 = phi i32 [ 2, %.lr.ph38 ], [ %i.gq, %._crit_edge ] ; 3 uses
   %i.x = shl nuw nsw i32 %.03336, 2
   %i.y = and i32 %i.x, 28
@@ -244,8 +245,7 @@ bb.b:                                             ; preds = %.lr.ph38, %._crit_e
   br i1 %i.ac, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.b
-  %1 = load i16, ptr %i.a, align 2, !tbaa !79
-  %i.ad = zext i16 %1 to i32
+  %i.ad = zext i16 %i.w to i32
   %i.ae = mul nuw i32 %.03336, %i.ad
   %i.af = add i32 %i.ae, 2
   %i.ag = add i32 %i.af, %i.aa
@@ -261,13 +261,13 @@ bb.b:                                             ; preds = %.lr.ph38, %._crit_e
   br i1 %min.iters.check, label %.lr.ph.preheader87, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
-  %i.al = shl nuw nsw i64 %i.ah, 3                ; 4 uses
+  %i.al = shl nsw i64 %i.ah, 3                    ; 4 uses
   %i.am = getelementptr i8, ptr %scevgep66, i64 %i.al ; 2 uses
   %i.an = sub nsw i32 %i.u, %i.aa
   %i.ao = lshr i32 %i.an, 1
   %i.ap = zext nneg i32 %i.ao to i64
   %i.aq = shl nuw nsw i64 %i.ap, 4
-  %i.ar = add nuw nsw i64 %i.aq, %i.al            ; 3 uses
+  %i.ar = add nsw i64 %i.aq, %i.al                ; 3 uses
   %i.as = getelementptr i8, ptr %scevgep65, i64 %i.ar ; 2 uses
   %i.at = getelementptr i8, ptr %scevgep64, i64 %i.al
   %i.au = getelementptr i8, ptr %scevgep63, i64 %i.ar
@@ -487,13 +487,15 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.go, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !243
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.pre = load i16, ptr %i.a, align 2, !tbaa !79
   %.pre42 = load i16, ptr %i.b, align 4, !tbaa !80
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
-  %i.gp = phi i16 [ %.pre42, %._crit_edge.loopexit ], [ %i.w, %bb.b ] ; 2 uses
+  %2 = phi i16 [ %.pre42, %._crit_edge.loopexit ], [ %1, %bb.b ] ; 2 uses
+  %i.gp = phi i16 [ %.pre, %._crit_edge.loopexit ], [ %i.w, %bb.b ]
   %i.gq = add nuw nsw i32 %.03336, 1              ; 2 uses
-  %i.gr = zext i16 %i.gp to i32
+  %i.gr = zext i16 %2 to i32
   %i.gs = add nsw i32 %i.gr, -2
   %i.gt = icmp slt i32 %i.gq, %i.gs
   br i1 %i.gt, label %bb.b, label %._crit_edge39, !llvm.loop !244

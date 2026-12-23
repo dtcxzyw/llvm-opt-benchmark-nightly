@@ -204,10 +204,14 @@ bb.p:                                             ; preds = %bb.n
 
 .lr.ph115:                                        ; preds = %.preheader
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.ap = load i32, ptr %i.e, align 8, !tbaa !53
   %.not118 = icmp eq i32 %i.ap, 0
-  br i1 %.not118, label %.lr.ph115.split.us, label %.lr.ph115.split
+  br i1 %.not118, label %.lr.ph115.split.us, label %.lr.ph115.split.preheader
+
+.lr.ph115.split.preheader:                        ; preds = %.lr.ph115
+  %.pre128 = load i32, ptr %i.ao, align 8, !tbaa !51
+  br label %.lr.ph115.split
 
 .lr.ph115.split.us:                               ; preds = %.lr.ph115
   %wide.trip.count = zext i32 %i.am to i64        ; 6 uses
@@ -323,11 +327,12 @@ bb.q:                                             ; preds = %bb.p
   %i.cb = icmp ugt i64 %i.ca, 4294967295
   br i1 %i.cb, label %bb.u, label %bb.v
 
-.lr.ph115.split:                                  ; preds = %.lr.ph115, %._crit_edge
-  %i.cc = phi i32 [ %i.cq, %._crit_edge ], [ %i.am, %.lr.ph115 ] ; 2 uses
-  %i.cd = phi ptr [ %i.cr, %._crit_edge ], [ %i.ak, %.lr.ph115 ]
-  %i.ce = phi i32 [ %i.cs, %._crit_edge ], [ 1, %.lr.ph115 ]
-  %indvars.iv122 = phi i64 [ %indvars.iv.next123, %._crit_edge ], [ 0, %.lr.ph115 ] ; 4 uses
+.lr.ph115.split:                                  ; preds = %.lr.ph115.split.preheader, %._crit_edge
+  %i.cc = phi i32 [ %i.am, %.lr.ph115.split.preheader ], [ %i.cq, %._crit_edge ] ; 2 uses
+  %i.cd = phi ptr [ %i.ak, %.lr.ph115.split.preheader ], [ %i.cr, %._crit_edge ]
+  %1 = phi i32 [ 1, %.lr.ph115.split.preheader ], [ %2, %._crit_edge ]
+  %i.ce = phi i32 [ %.pre128, %.lr.ph115.split.preheader ], [ %i.cs, %._crit_edge ] ; 2 uses
+  %indvars.iv122 = phi i64 [ 0, %.lr.ph115.split.preheader ], [ %indvars.iv.next123, %._crit_edge ] ; 4 uses
   %i.cf = load ptr, ptr %i.ag, align 8, !tbaa !57
   %i.cg = mul i64 %i.ac, %indvars.iv122
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cf, i64 %i.cg ; 6 uses
@@ -336,14 +341,14 @@ bb.q:                                             ; preds = %bb.p
   %i.ck = xor i32 %i.cj, -1
   %i.cl = add i32 %i.cc, %i.ck
   %i.cm = zext i32 %i.cl to i64
-  %1 = load i32, ptr %i.ao, align 8, !tbaa !51
-  %i.cn = zext i32 %1 to i64
+  %i.cn = zext i32 %i.ce to i64
   %i.co = mul nuw i64 %i.cn, %i.cm
   %i.cp = getelementptr inbounds nuw i8, ptr %i.ci, i64 %i.co
-  %.not119 = icmp eq i32 %i.ce, 0
+  %.not119 = icmp eq i32 %1, 0
   br i1 %.not119, label %._crit_edge, label %.lr.ph
 
 ._crit_edge.loopexit:                             ; preds = %bb.t
+  %.pre = load i32, ptr %i.ao, align 8, !tbaa !51
   %.pre.a = load ptr, ptr %i.al, align 8, !tbaa !58
   %.pre128.a = load i32, ptr %i.g, align 4, !tbaa !54
   br label %._crit_edge
@@ -351,7 +356,8 @@ bb.q:                                             ; preds = %bb.p
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.lr.ph115.split
   %i.cq = phi i32 [ %.pre128.a, %._crit_edge.loopexit ], [ %i.cc, %.lr.ph115.split ] ; 2 uses
   %i.cr = phi ptr [ %.pre.a, %._crit_edge.loopexit ], [ %i.cd, %.lr.ph115.split ] ; 3 uses
-  %i.cs = phi i32 [ %i.ek, %._crit_edge.loopexit ], [ 0, %.lr.ph115.split ]
+  %2 = phi i32 [ %i.ek, %._crit_edge.loopexit ], [ 0, %.lr.ph115.split ]
+  %i.cs = phi i32 [ %.pre, %._crit_edge.loopexit ], [ %i.ce, %.lr.ph115.split ]
   %i.ct = getelementptr inbounds nuw [8 x i8], ptr %i.cr, i64 %indvars.iv122
   store ptr %i.ch, ptr %i.ct, align 8, !tbaa !46
   %indvars.iv.next123 = add nuw nsw i64 %indvars.iv122, 1 ; 2 uses

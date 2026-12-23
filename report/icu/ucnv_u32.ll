@@ -204,24 +204,28 @@ bb.a:
 .outer.split.lr.ph.lr.ph:                         ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 2 ; 3 uses
   %i.n = icmp eq ptr %i.h, null                   ; 2 uses
-  %i.o = load i32, ptr %1, align 4, !tbaa !31
+  %i.o = load i32, ptr %1, align 4, !tbaa !31     ; 7 uses
   %i.p = icmp sgt i32 %i.o, 0
   br label %.outer.split
+
+.outer.split.lr.ph.jt8:                           ; preds = %.outer.outer.jt8
+  %.pre160.jt8 = load i32, ptr %1, align 4, !tbaa !31
+  br label %.outer.split.jt8
 
 .outer.split:                                     ; preds = %.outer.outer, %.outer.split.lr.ph.lr.ph
   %.088.ph.ph124 = phi i32 [ %i.k, %.outer.split.lr.ph.lr.ph ], [ %.2, %.outer.outer ] ; 9 uses
   %.091.ph.ph123 = phi ptr [ %i.d, %.outer.split.lr.ph.lr.ph ], [ %.192, %.outer.outer ] ; 12 uses
   br i1 %i.p, label %.critedge.split, label %.outer.split.split.preheader
 
-.outer.split.jt8:                                 ; preds = %.outer.outer.jt8, %.outer
-  %.0.ph.ph125175 = phi i32 [ 0, %.outer ], [ %.1.jt8, %.outer.outer.jt8 ] ; 2 uses
-  %.091.ph116.jt8 = phi ptr [ %i.an, %.outer ], [ %.192.jt8, %.outer.outer.jt8 ] ; 2 uses
-  %2 = load i32, ptr %1, align 4, !tbaa !31
+.outer.split.jt8:                                 ; preds = %.outer, %.outer.split.lr.ph.jt8
+  %.0.ph.ph125175 = phi i32 [ 0, %.outer ], [ %.1.jt8, %.outer.split.lr.ph.jt8 ] ; 2 uses
+  %2 = phi i32 [ %3, %.outer ], [ %.pre160.jt8, %.outer.split.lr.ph.jt8 ]
+  %.091.ph116.jt8 = phi ptr [ %i.an, %.outer ], [ %.192.jt8, %.outer.split.lr.ph.jt8 ] ; 2 uses
   %i.q = icmp sgt i32 %2, 0
   br i1 %i.q, label %.critedge.split, label %.loopexit147
 
 .outer.split.jt1:                                 ; preds = %.outer.outer.jt1
-  %i.r = load i32, ptr %1, align 4, !tbaa !31
+  %i.r = load i32, ptr %1, align 4, !tbaa !31     ; 2 uses
   %i.s = icmp sgt i32 %i.r, 0
   br i1 %i.s, label %.critedge.split, label %.outer.split.split.preheader.jt1
 
@@ -255,16 +259,17 @@ bb.b:                                             ; preds = %.outer.split.split.
 
 .outer.split.split.preheader.jt1:                 ; preds = %.outer.split.jt1, %.outer.split.split.preheader, %.outer.split.split.preheader, %.outer.split.split.preheader, %.outer.split.split.preheader, %.outer.split.split.preheader, %.outer.split.split.preheader
   %.091.ph116179 = phi ptr [ %.091.ph.ph123, %.outer.split.split.preheader ], [ %.091.ph.ph123, %.outer.split.split.preheader ], [ %.091.ph.ph123, %.outer.split.split.preheader ], [ %.091.ph.ph123, %.outer.split.split.preheader ], [ %.091.ph.ph123, %.outer.split.split.preheader ], [ %.091.ph.ph123, %.outer.split.split.preheader ], [ %i.bg, %.outer.split.jt1 ] ; 3 uses
-  %.088.ph117178 = phi i32 [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.189.jt1, %.outer.split.jt1 ] ; 4 uses
+  %.088.ph117180 = phi i32 [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.088.ph.ph124, %.outer.split.split.preheader ], [ %.189.jt1, %.outer.split.jt1 ] ; 4 uses
+  %.088.ph117178 = phi i32 [ %i.o, %.outer.split.split.preheader ], [ %i.o, %.outer.split.split.preheader ], [ %i.o, %.outer.split.split.preheader ], [ %i.o, %.outer.split.split.preheader ], [ %i.o, %.outer.split.split.preheader ], [ %i.o, %.outer.split.split.preheader ], [ %i.r, %.outer.split.jt1 ]
   %i.w = load i8, ptr %.091.ph116179, align 1, !tbaa !25
-  %i.x = zext nneg i32 %.088.ph117178 to i64
+  %i.x = zext nneg i32 %.088.ph117180 to i64
   %i.y = getelementptr inbounds nuw i8, ptr @_ZL8utf32BOM, i64 %i.x
   %i.z = load i8, ptr %i.y, align 1, !tbaa !25
   %i.aa = icmp eq i8 %i.w, %i.z
   br i1 %i.aa, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %.outer.split.split.preheader.jt1
-  %i.ab = add nuw nsw i32 %.088.ph117178, 1       ; 2 uses
+  %i.ab = add nuw nsw i32 %.088.ph117180, 1       ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.091.ph116179, i64 1 ; 5 uses
   switch i32 %i.ab, label %.outer.outer [
     i32 4, label %bb.d
@@ -293,13 +298,13 @@ bb.f:                                             ; preds = %.outer.split.split.
   %i.ap = ptrtoint ptr %i.an to i64
   %i.aq = sub i64 %i.ao, %i.ap
   %i.ar = trunc i64 %i.aq to i32                  ; 2 uses
-  %i.as = and i32 %.088.ph117178, 3               ; 2 uses
+  %i.as = and i32 %.088.ph117180, 3               ; 2 uses
   %i.at = icmp eq i32 %i.as, %i.ar
   br i1 %i.at, label %.outer, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.au = load i8, ptr %i.m, align 2, !tbaa !55
-  %i.av = and i32 %.088.ph117178, 4
+  %i.av = and i32 %.088.ph117180, 4
   %i.aw = zext nneg i32 %i.av to i64
   %i.ax = getelementptr inbounds nuw i8, ptr @_ZL8utf32BOM, i64 %i.aw ; 2 uses
   store ptr %i.ax, ptr %i.c, align 8, !tbaa !15
@@ -311,9 +316,11 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_ZL31T_UConverter_toUnicode_UTF32_BEP23UConverterToUnicodeArgsP10UErrorCode(ptr noundef nonnull %0, ptr noundef nonnull %1)
   store ptr %i.f, ptr %i.e, align 8, !tbaa !17
   store i8 %i.au, ptr %i.m, align 2, !tbaa !55
+  %.pre = load i32, ptr %1, align 4, !tbaa !31
   br label %.outer
 
 .outer:                                           ; preds = %bb.f, %bb.g
+  %3 = phi i32 [ %.088.ph117178, %bb.f ], [ %.pre, %bb.g ]
   %i.bb = icmp ult ptr %i.an, %i.f
   br i1 %i.bb, label %.outer.split.jt8, label %.critedge.split
 
@@ -366,7 +373,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %.192.jt8 = phi ptr [ %i.ac, %bb.d ], [ %i.bc, %bb.j ] ; 3 uses
   %.1.jt8 = phi i32 [ %i.ah, %bb.d ], [ %.0.ph.ph125177, %bb.j ] ; 2 uses
   %i.bf = icmp ult ptr %.192.jt8, %i.f
-  br i1 %i.bf, label %.outer.split.jt8, label %.critedge.split, !llvm.loop !52
+  br i1 %i.bf, label %.outer.split.lr.ph.jt8, label %.critedge.split, !llvm.loop !52
 
 .outer.outer.jt1:                                 ; preds = %.loopexit130, %bb.b
   %.189.jt1 = phi i32 [ 5, %.loopexit130 ], [ 1, %bb.b ] ; 3 uses

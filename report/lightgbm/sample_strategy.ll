@@ -204,9 +204,9 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not30, label %._crit_edge31, label %.preheader.lr.ph
 
 .preheader.lr.ph:                                 ; preds = %bb.b
-  %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 80 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 3 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 80 ; 3 uses
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 128
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 104
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 152
@@ -220,18 +220,21 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.preheader:                                 ; preds = %.preheader
   %i.t = sext i32 %i.s to i64
+  %.pre34 = load ptr, ptr %i.l, align 8, !tbaa !107
+  %.pre36 = load ptr, ptr %i.m, align 8, !tbaa !107
+  %.pre38 = load ptr, ptr %i.n, align 8, !tbaa !107
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27
+  %6 = phi ptr [ %.pre38, %.lr.ph.preheader ], [ %9, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27 ] ; 3 uses
+  %7 = phi ptr [ %.pre36, %.lr.ph.preheader ], [ %10, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27 ] ; 3 uses
+  %8 = phi ptr [ %.pre34, %.lr.ph.preheader ], [ %11, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27 ] ; 3 uses
   %indvars.iv = phi i64 [ %i.t, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27 ] ; 9 uses
-  %6 = load ptr, ptr %i.l, align 8, !tbaa !107    ; 3 uses
-  %7 = load ptr, ptr %i.m, align 8, !tbaa !107    ; 3 uses
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %7, i64 %indvars.iv
   %i.v = load i32, ptr %i.u, align 4, !tbaa !145
   %i.w = sext i32 %i.v to i64
-  %i.x = getelementptr inbounds [4 x i8], ptr %6, i64 %i.w ; 2 uses
-  %8 = load ptr, ptr %i.n, align 8, !tbaa !107    ; 3 uses
-  %i.y = getelementptr inbounds nuw [4 x i8], ptr %8, i64 %indvars.iv
+  %i.x = getelementptr inbounds [4 x i8], ptr %8, i64 %i.w ; 2 uses
+  %i.y = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %indvars.iv
   %i.z = load i32, ptr %i.y, align 4, !tbaa !145  ; 3 uses
   %i.aa = load ptr, ptr %4, align 8, !tbaa !23
   %i.ab = load ptr, ptr %i.o, align 8, !tbaa !107
@@ -261,9 +264,9 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit
 
 _ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit:              ; preds = %.lr.ph, %bb.e, %bb.d
-  %i.aj = phi ptr [ %8, %.lr.ph ], [ %8, %bb.e ], [ %.pre35.a, %bb.d ]
-  %i.ak = phi ptr [ %7, %.lr.ph ], [ %7, %bb.e ], [ %.pre34.a, %bb.d ]
-  %i.al = phi ptr [ %6, %.lr.ph ], [ %6, %bb.e ], [ %.pre.a, %bb.d ]
+  %i.aj = phi ptr [ %6, %.lr.ph ], [ %6, %bb.e ], [ %.pre35.a, %bb.d ] ; 3 uses
+  %i.ak = phi ptr [ %7, %.lr.ph ], [ %7, %bb.e ], [ %.pre34.a, %bb.d ] ; 3 uses
+  %i.al = phi ptr [ %8, %.lr.ph ], [ %8, %bb.e ], [ %.pre.a, %bb.d ] ; 3 uses
   %i.am = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %indvars.iv
   %i.an = load i32, ptr %i.am, align 4, !tbaa !145
   %i.ao = sext i32 %i.an to i64
@@ -292,6 +295,9 @@ bb.g:                                             ; preds = %bb.f
   %i.be = zext nneg i32 %i.aw to i64
   %.idx.i.i23 = shl nuw nsw i64 %i.be, 2
   call void @llvm.memmove.p0.p0.i64(ptr align 4 %i.bc, ptr align 4 %i.at, i64 %.idx.i.i23, i1 false)
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !107
+  %.pre35 = load ptr, ptr %i.m, align 8, !tbaa !107
+  %.pre37 = load ptr, ptr %i.n, align 8, !tbaa !107
   br label %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27
 
 bb.h:                                             ; preds = %bb.f
@@ -300,6 +306,9 @@ bb.h:                                             ; preds = %bb.f
   br label %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27
 
 _ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit27:            ; preds = %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit, %bb.h, %bb.g
+  %9 = phi ptr [ %i.aj, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit ], [ %i.aj, %bb.h ], [ %.pre37, %bb.g ]
+  %10 = phi ptr [ %i.ak, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit ], [ %i.ak, %bb.h ], [ %.pre35, %bb.g ]
+  %11 = phi ptr [ %i.al, %_ZSt6copy_nIPiiS0_ET1_T_T0_S1_.exit ], [ %i.al, %bb.h ], [ %.pre, %bb.g ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.bg = load i32, ptr %i.b, align 4, !tbaa !145 ; 2 uses
   %i.bh = sext i32 %i.bg to i64

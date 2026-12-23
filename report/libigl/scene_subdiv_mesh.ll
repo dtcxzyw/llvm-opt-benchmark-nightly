@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph169.i.i:                                    ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %.val.i, i64 104
-  %i.k = getelementptr inbounds nuw i8, ptr %.val.i, i64 64
+  %i.k = getelementptr inbounds nuw i8, ptr %.val.i, i64 64 ; 2 uses
   %.pre.i.i = load ptr, ptr %.val.i, align 8      ; 2 uses
   br label %bb.c
 
@@ -573,7 +573,11 @@ _ZNK6embree8HalfEdge5validERKNS_10BufferViewINS_6Vec3faEEE.exit.thread.i.i: ; pr
   %i.gy = getelementptr inbounds nuw i8, ptr %i.gu, i64 %i.gx
   %i.gz = load i32, ptr %i.gy, align 4
   %.not175.i.i = icmp eq i32 %i.gz, 0
-  br i1 %.not175.i.i, label %.preheader112.i.i, label %.lr.ph148.i.i
+  br i1 %.not175.i.i, label %.preheader112.i.i, label %.lr.ph148.i.preheader.i
+
+.lr.ph148.i.preheader.i:                          ; preds = %.loopexit114.i.i
+  %.pre48.i = load i32, ptr %i.k, align 8
+  br label %.lr.ph148.i.i
 
 .preheader112.i.i:                                ; preds = %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i, %.loopexit114.i.i
   %i.ha = phi ptr [ %i.gr, %.loopexit114.i.i ], [ %i.su, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i ]
@@ -976,10 +980,10 @@ _ZNK6embree8HalfEdge9patchTypeEv.exit.i.i:        ; preds = %_ZNK6embree8HalfEdg
   %.not176.i.i = icmp eq i32 %i.rw, 0
   br i1 %.not176.i.i, label %._crit_edge.i.i, label %.lr.ph166.i.i
 
-.lr.ph148.i.i:                                    ; preds = %.loopexit114.i.i, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i
-  %i.rx = phi ptr [ %i.su, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i ], [ %i.gr, %.loopexit114.i.i ] ; 4 uses
-  %.034147.i.i = phi i64 [ %i.sv, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i ], [ 0, %.loopexit114.i.i ] ; 5 uses
-  %1 = load i32, ptr %i.k, align 8
+.lr.ph148.i.i:                                    ; preds = %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i, %.lr.ph148.i.preheader.i
+  %i.rx = phi ptr [ %i.su, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i ], [ %i.gr, %.lr.ph148.i.preheader.i ] ; 4 uses
+  %1 = phi i32 [ %2, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i ], [ %.pre48.i, %.lr.ph148.i.preheader.i ] ; 2 uses
+  %.034147.i.i = phi i64 [ %i.sv, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i ], [ 0, %.lr.ph148.i.preheader.i ] ; 5 uses
   switch i32 %1, label %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i [
     i32 2, label %bb.cc
     i32 3, label %bb.cd
@@ -1034,11 +1038,13 @@ _ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.sink.split.i.i: ; preds = 
   %i.ss = getelementptr inbounds nuw [32 x i8], ptr %i.t, i64 %.034147.i.i
   %i.st = getelementptr inbounds nuw i8, ptr %i.ss, i64 20
   store float +inf, ptr %i.st, align 4
+  %.pre.i = load i32, ptr %i.k, align 8
   %.pre.i.a = load ptr, ptr %.val.i, align 8
   br label %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i
 
 _ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.i.i: ; preds = %bb.cf, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.sink.split.i.i, %_ZNK6embree8HalfEdge8isCornerEv.exit.i.i, %bb.cc, %.lr.ph148.i.i
   %i.su = phi ptr [ %i.rx, %.lr.ph148.i.i ], [ %.pre.i.a, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.sink.split.i.i ], [ %i.rx, %_ZNK6embree8HalfEdge8isCornerEv.exit.i.i ], [ %i.rx, %bb.cc ], [ %i.rx, %bb.cf ] ; 5 uses
+  %2 = phi i32 [ %1, %.lr.ph148.i.i ], [ %.pre.i, %_ZNK6embree8HalfEdge15vertexHasBorderEv.exit.thread62.sink.split.i.i ], [ 2, %_ZNK6embree8HalfEdge8isCornerEv.exit.i.i ], [ 2, %bb.cc ], [ 3, %bb.cf ]
   %i.sv = add nuw nsw i64 %.034147.i.i, 1         ; 2 uses
   %i.sw = getelementptr inbounds nuw i8, ptr %i.su, i64 96
   %i.sx = load ptr, ptr %i.sw, align 8            ; 2 uses

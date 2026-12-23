@@ -204,7 +204,7 @@ _ZN5QListIiED2Ev.exit58:                          ; preds = %_ZN5QListIiED2Ev.ex
 .lr.ph:                                           ; preds = %_ZN5QListIiED2Ev.exit58
   %i.cg = load i32, ptr %i.bq, align 8
   %i.ch = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 3 uses
-  %i.ci = getelementptr i8, ptr %0, i64 176       ; 2 uses
+  %i.ci = getelementptr i8, ptr %0, i64 176       ; 3 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   br label %bb.ag
 
@@ -521,15 +521,16 @@ _ZN16QCPLayoutElement12setOuterRectERK5QRect.exit.peel: ; preds = %bb.ak, %bb.al
   br i1 %i.fv, label %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader, label %.critedge
 
 _ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader: ; preds = %bb.aj, %_ZneRK5QRectS1_.exit.i.peel, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit.peel
-  %.ph187 = phi i64 [ %i.dy, %bb.aj ], [ %i.dy, %_ZneRK5QRectS1_.exit.i.peel ], [ %.pre, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit.peel ] ; 2 uses
+  %.ph187 = phi i64 [ %.pre, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit.peel ], [ %i.dy, %_ZneRK5QRectS1_.exit.i.peel ], [ %i.dy, %bb.aj ] ; 2 uses
+  %.pre150 = load ptr, ptr %i.ci, align 8
   br label %_ZNK13QCPLayoutGrid11columnCountEv.exit111
 
 _ZNK13QCPLayoutGrid11columnCountEv.exit111:       ; preds = %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit
-  %i.fw = phi i64 [ %i.hx, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ], [ %.ph187, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ] ; 3 uses
-  %i.fx = phi i64 [ %i.hy, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ], [ %.ph187, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ], [ 1, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ] ; 5 uses
-  %.022135 = phi i32 [ %i.gn, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ], [ %i.eh, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ]
-  %13 = load ptr, ptr %i.ci, align 8              ; 2 uses
+  %i.fw = phi i64 [ %.ph187, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ], [ %i.hx, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ] ; 3 uses
+  %i.fx = phi i64 [ %.ph187, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ], [ %i.hy, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ] ; 2 uses
+  %13 = phi ptr [ %.pre150, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ], [ %14, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ] ; 4 uses
+  %indvars.iv = phi i64 [ 1, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ], [ %indvars.iv.next, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ] ; 5 uses
+  %.022135 = phi i32 [ %i.eh, %_ZNK13QCPLayoutGrid11columnCountEv.exit111.preheader ], [ %i.gn, %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit ]
   %i.fy = getelementptr i8, ptr %13, i64 16
   %i.fz = load i64, ptr %i.fy, align 8
   %i.ga = shl i64 %i.fz, 32
@@ -626,12 +627,14 @@ _ZneRK5QRectS1_.exit.thread.i:                    ; preds = %_ZneRK5QRectS1_.exi
   store i64 %.sroa.06.0.insert.insert.i.i, ptr %i.hw, align 4
   %.sroa.4.0..sroa_idx.i = getelementptr i8, ptr %i.gs, i64 100
   store i64 %.sroa.3.8.insert.insert.i.i, ptr %.sroa.4.0..sroa_idx.i, align 4
+  %.pre149 = load ptr, ptr %i.ci, align 8
   %.pre150.a = load i64, ptr %i.a, align 8        ; 2 uses
   br label %_ZN16QCPLayoutElement12setOuterRectERK5QRect.exit
 
 _ZN16QCPLayoutElement12setOuterRectERK5QRect.exit: ; preds = %_ZneRK5QRectS1_.exit.thread.i, %_ZneRK5QRectS1_.exit.i, %bb.an
   %i.hx = phi i64 [ %.pre150.a, %_ZneRK5QRectS1_.exit.thread.i ], [ %i.fw, %_ZneRK5QRectS1_.exit.i ], [ %i.fw, %bb.an ] ; 2 uses
   %i.hy = phi i64 [ %.pre150.a, %_ZneRK5QRectS1_.exit.thread.i ], [ %i.fx, %_ZneRK5QRectS1_.exit.i ], [ %i.fx, %bb.an ] ; 2 uses
+  %14 = phi ptr [ %.pre149, %_ZneRK5QRectS1_.exit.thread.i ], [ %13, %_ZneRK5QRectS1_.exit.i ], [ %13, %bb.an ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.hz = icmp sgt i64 %i.hy, 0
   br i1 %i.hz, label %_ZNK13QCPLayoutGrid11columnCountEv.exit111, label %.critedge, !llvm.loop !383

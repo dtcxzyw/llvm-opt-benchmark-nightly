@@ -204,7 +204,7 @@ define internal fastcc void @nameserver_failed(ptr noundef %0, ptr noundef %1) u
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 440
-  %i.c = load ptr, ptr %i.b, align 8              ; 5 uses
+  %i.c = load ptr, ptr %i.b, align 8              ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 432 ; 2 uses
   %i.e = load i8, ptr %i.d, align 8
@@ -254,12 +254,13 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 
 .lr.ph:                                           ; preds = %.preheader41
   %i.v = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 4 uses
+  %.pre45 = load ptr, ptr %i.c, align 8
   br label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph, %.loopexit
   %i.w = phi i32 [ %i.t, %.lr.ph ], [ %i.ay, %.loopexit ]
+  %2 = phi ptr [ %.pre45, %.lr.ph ], [ %3, %.loopexit ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %.loopexit ] ; 2 uses
-  %2 = load ptr, ptr %i.c, align 8
   %i.x = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
   %i.y = load ptr, ptr %i.x, align 8              ; 3 uses
   %.not31 = icmp eq ptr %i.y, null
@@ -341,11 +342,13 @@ request_swap_ns.exit:                             ; preds = %bb.i, %bb.m, %bb.l,
   br i1 %.not32, label %.loopexit.loopexit, label %.preheader, !llvm.loop !52
 
 .loopexit.loopexit:                               ; preds = %request_swap_ns.exit
+  %.pre = load ptr, ptr %i.c, align 8
   %.pre.a = load i32, ptr %i.s, align 8
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %bb.g
   %i.ay = phi i32 [ %.pre.a, %.loopexit.loopexit ], [ %i.w, %bb.g ] ; 2 uses
+  %3 = phi ptr [ %.pre, %.loopexit.loopexit ], [ %2, %bb.g ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.az = sext i32 %i.ay to i64
   %i.ba = icmp slt i64 %indvars.iv.next, %i.az

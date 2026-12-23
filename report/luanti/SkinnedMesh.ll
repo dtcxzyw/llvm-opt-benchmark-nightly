@@ -205,12 +205,12 @@ _ZN5scene15SSkinMeshBuffer9getVertexEj.exit:      ; preds = %bb.e, %bb.f, %bb.g
   %.sroa.569.0.copyload = load float, ptr %.sroa.569.0..0.i44.sroa_idx, align 4, !tbaa !113 ; 5 uses
   %.sroa.053.0.vec.extract = extractelement <2 x float> %.sroa.068.0.copyload, i64 0 ; 4 uses
   %.sroa.053.4.vec.extract = extractelement <2 x float> %.sroa.068.0.copyload, i64 1 ; 4 uses
+  %.pre98 = load ptr, ptr %i.az, align 8, !tbaa !174 ; 4 uses
   %i.bp = insertelement <2 x float> poison, float %.sroa.569.0.copyload, i64 0
   %i.bq = shufflevector <2 x float> %i.bp, <2 x float> poison, <2 x i32> zeroinitializer ; 4 uses
   %i.br = shufflevector <2 x float> %.sroa.068.0.copyload, <2 x float> poison, <2 x i32> zeroinitializer ; 4 uses
   %i.bs = shufflevector <2 x float> %.sroa.068.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1> ; 4 uses
-  %2 = load ptr, ptr %i.az, align 8, !tbaa !174
-  %i.bt = getelementptr inbounds nuw [24 x i8], ptr %2, i64 %i.bc ; 2 uses
+  %i.bt = getelementptr inbounds nuw [24 x i8], ptr %.pre98, i64 %i.bc ; 2 uses
   %i.bu = load i16, ptr %i.bt, align 2, !tbaa !176
   %i.bv = zext i16 %i.bu to i64                   ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bt, i64 8
@@ -335,11 +335,12 @@ _ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7
   %.sroa.667.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.de, i64 20
   store float %i.dd, ptr %.sroa.667.0..sroa_idx, align 4
   store i8 1, ptr %i.df, align 4, !tbaa !319
+  %.pre = load ptr, ptr %i.az, align 8, !tbaa !174
   br label %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit
 
 _ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit: ; preds = %_ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS3_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES6_ISt6__and_IJSt9is_scalarIS2_ES7_IS2_NSt5decayISA_E4typeEEEEESt16is_constructibleIS2_JSA_EESt13is_assignableIRS2_SA_EEERS3_E4typeEOSA_.exit, %bb.t, %bb.u, %_ZN5scene15SSkinMeshBuffer9getVertexEj.exit
-  %3 = load ptr, ptr %i.az, align 8, !tbaa !174
-  %i.ec = getelementptr inbounds nuw [24 x i8], ptr %3, i64 %i.bc ; 2 uses
+  %2 = phi ptr [ %.pre, %_ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS3_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES6_ISt6__and_IJSt9is_scalarIS2_ES7_IS2_NSt5decayISA_E4typeEEEEESt16is_constructibleIS2_JSA_EESt13is_assignableIRS2_SA_EEERS3_E4typeEOSA_.exit ], [ %.pre98, %bb.t ], [ %.pre98, %bb.u ], [ %.pre98, %_ZN5scene15SSkinMeshBuffer9getVertexEj.exit ] ; 4 uses
+  %i.ec = getelementptr inbounds nuw [24 x i8], ptr %2, i64 %i.bc ; 2 uses
   %i.ed = getelementptr inbounds nuw i8, ptr %i.ec, i64 2
   %i.ee = load i16, ptr %i.ed, align 2, !tbaa !176
   %i.ef = zext i16 %i.ee to i64                   ; 2 uses
@@ -398,6 +399,7 @@ _ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7
   %.sroa.667.0..sroa_idx.1 = getelementptr inbounds nuw i8, ptr %i.fo, i64 20
   store float %i.fn, ptr %.sroa.667.0..sroa_idx.1, align 4
   store i8 1, ptr %i.fp, align 4, !tbaa !319
+  %.pre.1 = load ptr, ptr %i.az, align 8, !tbaa !174
   br label %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.1
 
 bb.y:                                             ; preds = %bb.x
@@ -462,8 +464,8 @@ bb.aj:                                            ; preds = %bb.ai
   br label %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.1
 
 _ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.1: ; preds = %bb.aj, %bb.ai, %_ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS3_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES6_ISt6__and_IJSt9is_scalarIS2_ES7_IS2_NSt5decayISA_E4typeEEEEESt16is_constructibleIS2_JSA_EESt13is_assignableIRS2_SA_EEERS3_E4typeEOSA_.exit.1, %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit
-  %4 = load ptr, ptr %i.az, align 8, !tbaa !174
-  %i.gl = getelementptr inbounds nuw [24 x i8], ptr %4, i64 %i.bc ; 2 uses
+  %3 = phi ptr [ %.pre.1, %_ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS3_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES6_ISt6__and_IJSt9is_scalarIS2_ES7_IS2_NSt5decayISA_E4typeEEEEESt16is_constructibleIS2_JSA_EESt13is_assignableIRS2_SA_EEERS3_E4typeEOSA_.exit.1 ], [ %2, %bb.ai ], [ %2, %bb.aj ], [ %2, %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit ] ; 4 uses
+  %i.gl = getelementptr inbounds nuw [24 x i8], ptr %3, i64 %i.bc ; 2 uses
   %i.gm = getelementptr inbounds nuw i8, ptr %i.gl, i64 4
   %i.gn = load i16, ptr %i.gm, align 2, !tbaa !176
   %i.go = zext i16 %i.gn to i64                   ; 2 uses
@@ -522,6 +524,7 @@ _ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7
   %.sroa.667.0..sroa_idx.2 = getelementptr inbounds nuw i8, ptr %i.hx, i64 20
   store float %i.hw, ptr %.sroa.667.0..sroa_idx.2, align 4
   store i8 1, ptr %i.hy, align 4, !tbaa !319
+  %.pre.2 = load ptr, ptr %i.az, align 8, !tbaa !174
   br label %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.2
 
 bb.am:                                            ; preds = %bb.al
@@ -586,8 +589,8 @@ bb.ax:                                            ; preds = %bb.aw
   br label %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.2
 
 _ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.2: ; preds = %bb.ax, %bb.aw, %_ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS3_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES6_ISt6__and_IJSt9is_scalarIS2_ES7_IS2_NSt5decayISA_E4typeEEEEESt16is_constructibleIS2_JSA_EESt13is_assignableIRS2_SA_EEERS3_E4typeEOSA_.exit.2, %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.1
-  %5 = load ptr, ptr %i.az, align 8, !tbaa !174
-  %i.iu = getelementptr inbounds nuw [24 x i8], ptr %5, i64 %i.bc ; 2 uses
+  %4 = phi ptr [ %.pre.2, %_ZNSt8optionalIN4core8aabbox3dIfEEEaSIS2_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS3_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES6_ISt6__and_IJSt9is_scalarIS2_ES7_IS2_NSt5decayISA_E4typeEEEEESt16is_constructibleIS2_JSA_EESt13is_assignableIRS2_SA_EEERS3_E4typeEOSA_.exit.2 ], [ %3, %bb.aw ], [ %3, %bb.ax ], [ %3, %_ZN4core8aabbox3dIfE16addInternalPointERKNS_8vector3dIfEE.exit.1 ]
+  %i.iu = getelementptr inbounds nuw [24 x i8], ptr %4, i64 %i.bc ; 2 uses
   %i.iv = getelementptr inbounds nuw i8, ptr %i.iu, i64 6
   %i.iw = load i16, ptr %i.iv, align 2, !tbaa !176
   %i.ix = zext i16 %i.iw to i64                   ; 2 uses

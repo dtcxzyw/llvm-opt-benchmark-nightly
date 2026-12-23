@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.q
   br i1 %i.co, label %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.lr.ph.i, label %.outer66._crit_edge.i, !dbg !23623
 
 _RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.lr.ph.i: ; preds = %.noexc16
-  %i.cp = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 3 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 2 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 3 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.f, i64 24 ; 2 uses
@@ -217,24 +217,25 @@ _RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIter
   %.sroa.08.0.ph84.i = phi i64 [ 0, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.lr.ph.i ], [ %i.fm, %.outer66.i ] ; 4 uses
   %.sroa.018.0.ph83.i = phi i64 [ 0, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.lr.ph.i ], [ %i.fl, %.outer66.i ]
   %.pre120.i = load ptr, ptr %i.g, align 8, !dbg !23624, !alias.scope !23488
-  %.pre122.i.a = load i32, ptr %i.cq, align 8, !dbg !23625, !alias.scope !23488
-  %.pre126.i = load ptr, ptr %i.f, align 8, !dbg !23626, !alias.scope !23489
-  %i.cu = load <2 x i64>, ptr %i.cr, align 8, !dbg !23627, !alias.scope !23489
-  %.pre130.i = load i32, ptr %i.cs, align 8, !dbg !23628, !alias.scope !23489
+  %.pre122.i = load i64, ptr %i.cp, align 8, !dbg !23625, !alias.scope !23488
+  %.pre122.i.a = load i32, ptr %i.cq, align 8, !dbg !23626, !alias.scope !23488
+  %.pre126.i = load ptr, ptr %i.f, align 8, !dbg !23627, !alias.scope !23489
+  %i.cu = load <2 x i64>, ptr %i.cr, align 8, !dbg !23628, !alias.scope !23489
+  %.pre130.i = load i32, ptr %i.cs, align 8, !dbg !23629, !alias.scope !23489
   br label %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i, !dbg !23623
 
 _RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i: ; preds = %bb.w, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i
-  %i.cv = phi i32 [ %.pre130.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.er, %bb.w ], !dbg !23628 ; 2 uses
-  %i.cw = phi ptr [ %.pre126.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.es, %bb.w ], !dbg !23626 ; 2 uses
-  %i.cx = phi i32 [ %.pre122.i.a, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.et, %bb.w ], !dbg !23625 ; 2 uses
+  %i.cv = phi i32 [ %.pre130.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.er, %bb.w ], !dbg !23629 ; 2 uses
+  %i.cw = phi ptr [ %.pre126.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.es, %bb.w ], !dbg !23627 ; 2 uses
+  %i.cx = phi i32 [ %.pre122.i.a, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.et, %bb.w ], !dbg !23626 ; 2 uses
+  %3 = phi i64 [ %.pre122.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %4, %bb.w ], !dbg !23625
   %i.cy = phi ptr [ %.pre120.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.eu, %bb.w ], !dbg !23624 ; 2 uses
   %i.cz = phi i64 [ %i.ct, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.eq, %bb.w ]
   %.sroa.0.077.i = phi ptr [ %.sroa.0.0.ph85.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %.sroa.0.3.i, %bb.w ] ; 5 uses
   %.sroa.018.076.i = phi i64 [ %.sroa.018.0.ph83.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %.sroa.018.3.i, %bb.w ] ; 3 uses
-  %i.da = phi <2 x i64> [ %i.cu, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.ev, %bb.w ], !dbg !23627 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !23488), !dbg !23629
-  %3 = load i64, ptr %i.cp, align 8, !dbg !23630, !alias.scope !23488, !noundef !1215
-  %i.db = add i64 %3, -7, !dbg !23631
+  %i.da = phi <2 x i64> [ %i.cu, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.lr.ph.i ], [ %i.ev, %bb.w ], !dbg !23628 ; 2 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !23488), !dbg !23630
+  %i.db = add i64 %3, -7, !dbg !23631             ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.cy, i64 7, !dbg !23632 ; 2 uses
   store ptr %i.dc, ptr %i.g, align 8, !dbg !23633, !alias.scope !23488
   store i64 %i.db, ptr %i.cp, align 8, !dbg !23633, !alias.scope !23488
@@ -346,6 +347,7 @@ bb.w:                                             ; preds = %bb.x, %_RNvXs5_NtNt
   %i.er = phi i32 [ %i.cv, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %.pre129.i, %bb.x ]
   %i.es = phi ptr [ %i.dl, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %.pre125.i, %bb.x ]
   %i.et = phi i32 [ %i.cx, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %.pre121.i.a, %bb.x ]
+  %4 = phi i64 [ %i.db, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %.pre121.i, %bb.x ]
   %i.eu = phi ptr [ %i.dc, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %.pre.i, %bb.x ]
   %.sroa.018.3.i = phi i64 [ %.sroa.018.076.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %i.fa, %bb.x ], !dbg !23645 ; 2 uses
   %.sroa.0.3.i = phi ptr [ %.sroa.0.077.i, %_RNvXs5_NtNtCs8774dFTUdNv_12polars_arrow6bitmap8iteratorNtB5_17FastU56BitmapIterNtNtNtNtCscgRAwXFJnXP_4core4iter6traits8iterator8Iterator4next.exit59.i ], [ %i.ez, %bb.x ] ; 2 uses
@@ -360,10 +362,11 @@ bb.x:                                             ; preds = %_RNvXs5_NtNtCs8774d
   %i.ez = getelementptr inbounds nuw i8, ptr %.sroa.0.077.i, i64 7, !dbg !23678
   %i.fa = lshr i64 %i.ey, 56, !dbg !23679
   %.pre.i = load ptr, ptr %i.g, align 8, !dbg !23624, !alias.scope !23488
-  %.pre121.i.a = load i32, ptr %i.cq, align 8, !dbg !23625, !alias.scope !23488
-  %.pre125.i = load ptr, ptr %i.f, align 8, !dbg !23626, !alias.scope !23489
-  %i.fb = load <2 x i64>, ptr %i.cr, align 8, !dbg !23627, !alias.scope !23489
-  %.pre129.i = load i32, ptr %i.cs, align 8, !dbg !23628, !alias.scope !23489
+  %.pre121.i = load i64, ptr %i.cp, align 8, !dbg !23625, !alias.scope !23488
+  %.pre121.i.a = load i32, ptr %i.cq, align 8, !dbg !23626, !alias.scope !23488
+  %.pre125.i = load ptr, ptr %i.f, align 8, !dbg !23627, !alias.scope !23489
+  %i.fb = load <2 x i64>, ptr %i.cr, align 8, !dbg !23628, !alias.scope !23489
+  %.pre129.i = load i32, ptr %i.cs, align 8, !dbg !23629, !alias.scope !23489
   %.pre131.i = load i64, ptr %i.cm, align 8, !dbg !23623, !alias.scope !23500
   br label %bb.w, !dbg !23680
 
@@ -766,12 +769,12 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !23622 = !DILocation(line: 211, column: 27, scope: !23243, inlinedAt: !23236)
 !23623 = !DILocation(line: 232, column: 12, scope: !23246, inlinedAt: !23251)
 !23624 = !DILocation(line: 236, column: 25, scope: !23254, inlinedAt: !23251)
-!23625 = !DILocation(line: 243, column: 34, scope: !23256, inlinedAt: !23251)
-!23626 = !DILocation(line: 236, column: 25, scope: !23254, inlinedAt: !23260)
-!23627 = !DILocation(line: 237, column: 30, scope: !23254, inlinedAt: !23260)
-!23628 = !DILocation(line: 243, column: 34, scope: !23256, inlinedAt: !23260)
-!23629 = !DILocation(line: 4266, column: 18, scope: !23247, inlinedAt: !23250)
-!23630 = !DILocation(line: 237, column: 30, scope: !23254, inlinedAt: !23251)
+!23625 = !DILocation(line: 237, column: 30, scope: !23254, inlinedAt: !23251)
+!23626 = !DILocation(line: 243, column: 34, scope: !23256, inlinedAt: !23251)
+!23627 = !DILocation(line: 236, column: 25, scope: !23254, inlinedAt: !23260)
+!23628 = !DILocation(line: 237, column: 30, scope: !23254, inlinedAt: !23260)
+!23629 = !DILocation(line: 243, column: 34, scope: !23256, inlinedAt: !23260)
+!23630 = !DILocation(line: 4266, column: 18, scope: !23247, inlinedAt: !23250)
 !23631 = !DILocation(line: 410, column: 27, scope: !23261, inlinedAt: !23266)
 !23632 = !DILocation(line: 89, column: 24, scope: !23268, inlinedAt: !23270)
 !23633 = !DILocation(line: 237, column: 17, scope: !23254, inlinedAt: !23251)

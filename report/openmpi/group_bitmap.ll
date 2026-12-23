@@ -71,7 +71,7 @@ bb.a:
   br i1 %i.a, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 56
   %wide.trip.count = zext nneg i32 %1 to i64
   br label %bb.b
 
@@ -88,7 +88,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = load i32, ptr %i.c, align 4, !tbaa !9    ; 3 uses
   %i.h = srem i32 %i.g, 8                         ; 9 uses
   %i.i = shl nuw nsw i32 1, %i.h
-  %i.j = load ptr, ptr %i.b, align 8, !tbaa !10
+  %i.j = load ptr, ptr %i.b, align 8, !tbaa !10   ; 2 uses
   %i.k = sdiv i32 %i.g, 8                         ; 3 uses
   %i.l = sext i32 %i.k to i64
   %i.m = getelementptr inbounds i8, ptr %i.j, i64 %i.l
@@ -102,7 +102,6 @@ bb.c:                                             ; preds = %bb.b
   br i1 %or.cond, label %.loopexit41, label %.preheader.lr.ph
 
 .preheader.lr.ph:                                 ; preds = %bb.c
-  %5 = load ptr, ptr %i.b, align 8, !tbaa !10
   %i.s = icmp eq i32 %i.h, 0
   %i.t = icmp eq i32 %i.h, 1
   %i.u = icmp eq i32 %i.h, 2
@@ -117,7 +116,7 @@ bb.c:                                             ; preds = %bb.b
   %.03547 = phi i32 [ 0, %.preheader.lr.ph ], [ %.3, %.loopexit ]
   %.03646 = phi i32 [ 0, %.preheader.lr.ph ], [ %i.bh, %.loopexit ] ; 4 uses
   %i.aa = zext nneg i32 %.03646 to i64
-  %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 %i.aa
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.aa
   %i.ac = load i8, ptr %i.ab, align 1, !tbaa !10
   %i.ad = zext i8 %i.ac to i32                    ; 15 uses
   %i.ae = icmp eq i32 %.03646, %i.k
@@ -231,7 +230,7 @@ bb.a:
   br i1 %i.a, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %wide.trip.count = zext nneg i32 %1 to i64
   br label %bb.b
@@ -250,6 +249,7 @@ bb.b:                                             ; preds = %.lr.ph, %.loopexit3
 
 .preheader.lr.ph:                                 ; preds = %.preheader31
   %i.i = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %indvars.iv
+  %.pre44 = load ptr, ptr %i.b, align 8, !tbaa !10
   br label %.preheader
 
 bb.c:                                             ; preds = %bb.b
@@ -259,15 +259,15 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %.loopexit
   %i.k = phi i32 [ %i.g, %.preheader.lr.ph ], [ %i.ax, %.loopexit ]
-  %.02638 = phi i32 [ 0, %.preheader.lr.ph ], [ %spec.select41, %.loopexit ]
-  %.02837.a = phi i32 [ 0, %.preheader.lr.ph ], [ %i.ay, %.loopexit ] ; 3 uses
-  %5 = load ptr, ptr %i.b, align 8, !tbaa !10
-  %i.l = sext i32 %.02837.a to i64
+  %5 = phi ptr [ %.pre44, %.preheader.lr.ph ], [ %6, %.loopexit ] ; 2 uses
+  %.02837.a = phi i32 [ 0, %.preheader.lr.ph ], [ %spec.select41, %.loopexit ]
+  %.02837 = phi i32 [ 0, %.preheader.lr.ph ], [ %i.ay, %.loopexit ] ; 3 uses
+  %i.l = sext i32 %.02837 to i64
   %i.m = getelementptr inbounds i8, ptr %5, i64 %i.l
   %i.n = load i8, ptr %i.m, align 1, !tbaa !10
   %i.o = zext i8 %i.n to i32                      ; 8 uses
   %i.p = and i32 %i.o, 1
-  %spec.select = add nsw i32 %i.p, %.02638        ; 3 uses
+  %spec.select = add nsw i32 %i.p, %.02837.a      ; 3 uses
   %i.q = add nsw i32 %spec.select, -1
   %i.r = icmp eq i32 %i.e, %i.q
   br i1 %i.r, label %bb.d, label %bb.e
@@ -275,11 +275,12 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %.preheader
   %.036.lcssa = phi i32 [ 0, %.preheader ], [ 1, %bb.e ], [ 2, %bb.f ], [ 3, %bb.g ], [ 4, %bb.h ], [ 5, %bb.i ], [ 6, %bb.j ], [ 7, %bb.k ]
   %spec.select.lcssa = phi i32 [ %spec.select, %.preheader ], [ %spec.select.1, %bb.e ], [ %spec.select.2, %bb.f ], [ %spec.select.3, %bb.g ], [ %spec.select.4, %bb.h ], [ %spec.select.5, %bb.i ], [ %spec.select.6, %bb.j ], [ %spec.select.7, %bb.k ]
-  %i.s = shl nsw i32 %.02837.a, 3
+  %i.s = shl nsw i32 %.02837, 3
   %i.t = or disjoint i32 %.036.lcssa, %i.s
   store i32 %i.t, ptr %i.i, align 4, !tbaa !9
   %i.u = load i32, ptr %i.c, align 8, !tbaa !10   ; 2 uses
   %i.v = add nsw i32 %i.u, 1
+  %.pre = load ptr, ptr %i.b, align 8, !tbaa !10
   br label %.loopexit
 
 bb.e:                                             ; preds = %.preheader
@@ -339,8 +340,9 @@ bb.k:                                             ; preds = %bb.j
 
 .loopexit:                                        ; preds = %bb.k, %bb.d
   %i.ax = phi i32 [ %i.u, %bb.d ], [ %i.k, %bb.k ] ; 2 uses
+  %6 = phi ptr [ %.pre, %bb.d ], [ %5, %bb.k ]
   %spec.select41 = phi i32 [ %spec.select.lcssa, %bb.d ], [ %spec.select.7, %bb.k ]
-  %.129 = phi i32 [ %i.v, %bb.d ], [ %.02837.a, %bb.k ]
+  %.129 = phi i32 [ %i.v, %bb.d ], [ %.02837, %bb.k ]
   %i.ay = add nsw i32 %.129, 1                    ; 2 uses
   %i.az = icmp slt i32 %i.ay, %i.ax
   br i1 %i.az, label %.preheader, label %.loopexit32, !llvm.loop !14

@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %.068.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %.169.i.lcssa.unr, %.lr.ph29.i.prol.loopexit ], [ %.169.i.3, %.lr.ph29.i ] ; 2 uses
   %i.ai = add i32 %i.i, -1
   store i32 %i.ai, ptr %i.h, align 8, !tbaa !37
-  %i.aj = load ptr, ptr %.068.lcssa.i, align 8, !tbaa !35 ; 34 uses
+  %i.aj = load ptr, ptr %.068.lcssa.i, align 8, !tbaa !35 ; 35 uses
   store ptr null, ptr %.068.lcssa.i, align 8, !tbaa !35
   %i.ak = icmp eq ptr %i.aj, %i.g
   br i1 %i.ak, label %bb.c, label %bb.e
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %bb.c
   br label %heap_remove.exit
 
 bb.e:                                             ; preds = %._crit_edge.i
-  %i.an = load ptr, ptr %i.g, align 8, !tbaa !43  ; 3 uses
+  %i.an = load ptr, ptr %i.g, align 8, !tbaa !43  ; 5 uses
   store ptr %i.an, ptr %i.aj, align 8, !tbaa !43
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.aj, i64 8 ; 5 uses
@@ -261,6 +261,7 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.k
   store ptr %i.aj, ptr %i.aw, align 8, !tbaa !43
+  %.pre36.pre.i = load ptr, ptr %i.aj, align 8, !tbaa !43
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.k
@@ -269,12 +270,13 @@ bb.m:                                             ; preds = %bb.k
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l, %bb.j
+  %.pre36.i = phi ptr [ %.pre36.pre.i, %bb.l ], [ %i.an, %bb.m ], [ %i.an, %bb.j ]
   %i.bb = getelementptr inbounds nuw i8, ptr %i.aj, i64 24 ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.aj, i64 40 ; 2 uses
   br label %bb.o
 
 bb.o:                                             ; preds = %heap_node_swap.exit.i, %bb.n
-  %1 = load ptr, ptr %i.aj, align 8, !tbaa !43    ; 4 uses
+  %1 = phi ptr [ %2, %heap_node_swap.exit.i ], [ %.pre36.i, %bb.n ] ; 4 uses
   %.not84.i = icmp eq ptr %1, null
   br i1 %.not84.i, label %timer_less_than.exit.thread.i, label %bb.p
 
@@ -369,7 +371,7 @@ bb.x:                                             ; preds = %bb.w
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.w
-  %i.cd = load ptr, ptr %i.aj, align 8, !tbaa !43 ; 2 uses
+  %i.cd = load ptr, ptr %i.aj, align 8, !tbaa !43 ; 4 uses
   %.not36.i.i = icmp eq ptr %i.cd, null
   br i1 %.not36.i.i, label %bb.aa, label %bb.z
 
@@ -405,6 +407,7 @@ bb.ae:                                            ; preds = %bb.ac
 
 bb.af:                                            ; preds = %bb.ae
   store ptr %.171.i, ptr %i.ci, align 8, !tbaa !43
+  %.pre.i = load ptr, ptr %i.aj, align 8, !tbaa !43
   br label %heap_node_swap.exit.i
 
 bb.ag:                                            ; preds = %bb.ae
@@ -413,6 +416,7 @@ bb.ag:                                            ; preds = %bb.ae
   br label %heap_node_swap.exit.i
 
 heap_node_swap.exit.i:                            ; preds = %bb.ag, %bb.af, %bb.ad
+  %2 = phi ptr [ %i.cd, %bb.ad ], [ %.pre.i, %bb.af ], [ %i.cd, %bb.ag ]
   br label %bb.o
 
 .lr.ph32.i:                                       ; preds = %.preheader.i, %heap_node_swap.exit101.i

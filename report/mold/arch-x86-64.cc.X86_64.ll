@@ -205,19 +205,21 @@ declare void @_ZN3tbb6detail2r15spawnERNS0_2d14taskERNS2_18task_group_contextE(p
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none)
 define internal fastcc void @"_ZN3tbb6detail2d19start_forINS1_13blocked_rangeImEENS0_2d225parallel_for_body_wrapperIN9__gnu_cxx17__normal_iteratorIPPN4mold10ObjectFileINS9_6X86_64EEESt6vectorISD_SaISD_EEEEZNS9_13rewrite_endbrERNS9_7ContextISB_EEE3$_0SD_EEKNS1_16auto_partitionerEE8run_bodyERS4_"(ptr nofree noundef nonnull readonly align 64 captures(none) dereferenceable(144) %0, i64 %.0.val, i64 %.8.val) unnamed_addr #18 align 2 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %.not1.i.i.i.i.i = icmp eq i64 %.8.val, %.0.val
   br i1 %.not1.i.i.i.i.i, label %"_ZN3tbb6detail2d06invokeIRKNS0_2d225parallel_for_body_wrapperIN9__gnu_cxx17__normal_iteratorIPPN4mold10ObjectFileINS7_6X86_64EEESt6vectorISB_SaISB_EEEEZNS7_13rewrite_endbrERNS7_7ContextIS9_EEE3$_0SB_EEJRNS0_2d113blocked_rangeImEEEEENSt13invoke_resultIT_JDpT0_EE4typeEOST_DpOSU_.exit", label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
+  %.pre3.i.i.i.i.i = load ptr, ptr %i.b, align 32, !tbaa !599
+  %.pre5.i.i.i.i.i = load ptr, ptr %i.a, align 8, !tbaa !459
   br label %bb.b
 
 bb.b:                                             ; preds = %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i", %.lr.ph.i.i.i.i.i
+  %1 = phi ptr [ %.pre5.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ %3, %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i" ] ; 2 uses
+  %2 = phi ptr [ %.pre3.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ %4, %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i" ] ; 4 uses
   %.02.i.i.i.i.i = phi i64 [ %.8.val, %.lr.ph.i.i.i.i.i ], [ %i.cf, %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i" ] ; 2 uses
-  %1 = load ptr, ptr %i.b, align 32, !tbaa !599, !nonnull !337, !align !349 ; 3 uses
-  %2 = load ptr, ptr %i.a, align 8, !tbaa !459
-  %i.c = getelementptr inbounds [8 x i8], ptr %2, i64 %.02.i.i.i.i.i
+  %i.c = getelementptr inbounds [8 x i8], ptr %1, i64 %.02.i.i.i.i.i
   %.val.i.i.i.i.i = load ptr, ptr %i.c, align 8, !tbaa !460 ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 56
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !364
@@ -230,8 +232,8 @@ bb.b:                                             ; preds = %"_ZN3tbb6detail2d23
   br i1 %i.k, label %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i", label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i:                     ; preds = %bb.b
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.m, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
@@ -325,7 +327,7 @@ bb.j:                                             ; preds = %_ZNK4mold12InputSec
   br i1 %.not19.i.i.i.i.i.i.i.i.i.i.i, label %bb.m, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.bk = load ptr, ptr %1, align 8, !tbaa !603, !nonnull !337, !align !349
+  %i.bk = load ptr, ptr %2, align 8, !tbaa !603, !nonnull !337, !align !349
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 13176
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !340
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bj, i64 48
@@ -354,9 +356,16 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j, %_ZNK4mold12InputSectionINS_6X86_64EE4shdrEv.exit.i.i.i.i.i.i.i.i.i.i.i, %bb.f, %_ZNK4mold6SymbolINS_6X86_64EE4esymEv.exit.i.i.i.i.i.i.i.i.i.i.i, %bb.c
   %i.cd = getelementptr inbounds nuw i8, ptr %.sroa.023.029.i.i.i.i.i.i.i.i.i.i.i, i64 4 ; 2 uses
   %i.ce = icmp eq ptr %i.cd, %i.g
-  br i1 %i.ce, label %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i", label %bb.c
+  br i1 %i.ce, label %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.loopexit.i.i.i.i.i", label %bb.c
 
-"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i": ; preds = %bb.m, %bb.b
+"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.loopexit.i.i.i.i.i": ; preds = %bb.m
+  %.pre.i.i.i.i.i = load ptr, ptr %i.b, align 32, !tbaa !599
+  %.pre4.i.i.i.i.i = load ptr, ptr %i.a, align 8, !tbaa !459
+  br label %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i"
+
+"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.i.i.i.i.i": ; preds = %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.loopexit.i.i.i.i.i", %bb.b
+  %3 = phi ptr [ %.pre4.i.i.i.i.i, %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.loopexit.i.i.i.i.i" ], [ %1, %bb.b ]
+  %4 = phi ptr [ %.pre.i.i.i.i.i, %"_ZN3tbb6detail2d235parallel_for_each_operator_selectorIZN4mold13rewrite_endbrERNS3_7ContextINS3_6X86_64EEEE3$_0E4callIRPNS3_10ObjectFileIS5_EENS1_11feeder_implIS8_SD_EEEEDTcmclsr3tbb6detailE6invokefp_clsr3stdE7forwardIT_Efp0_EEcvv_EERKS8_OSH_PT0_.exit.loopexit.i.i.i.i.i" ], [ %2, %bb.b ]
   %i.cf = add i64 %.02.i.i.i.i.i, 1               ; 2 uses
   %.not.i.i.i.i.i = icmp eq i64 %i.cf, %.0.val
   br i1 %.not.i.i.i.i.i, label %"_ZN3tbb6detail2d06invokeIRKNS0_2d225parallel_for_body_wrapperIN9__gnu_cxx17__normal_iteratorIPPN4mold10ObjectFileINS7_6X86_64EEESt6vectorISB_SaISB_EEEEZNS7_13rewrite_endbrERNS7_7ContextIS9_EEE3$_0SB_EEJRNS0_2d113blocked_rangeImEEEEENSt13invoke_resultIT_JDpT0_EE4typeEOST_DpOSU_.exit", label %bb.b, !llvm.loop !598

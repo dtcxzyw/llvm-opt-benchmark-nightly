@@ -58,7 +58,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ae = phi i64 [ %i.y, %bb.b ], [ %i.ad, %bb.c ]
   %i.af = trunc i64 %i.ae to i32
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 4552 ; 23 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 4552 ; 24 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 68 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 84 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 44408 ; 55 uses
@@ -84,6 +84,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 42 ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 2240
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 2224 ; 2 uses
+  %.pre1711 = load i32, ptr %i.ag, align 8, !tbaa !35
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 3416
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 3432
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 3448
@@ -95,13 +96,13 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br label %.thread943
 
 .thread943:                                       ; preds = %.thread943.backedge, %bb.d
+  %1 = phi i32 [ %.pre1711, %bb.d ], [ %.be, %.thread943.backedge ]
   %.sroa.407.0 = phi i32 [ %i.af, %bb.d ], [ %.sroa.407.0.be, %.thread943.backedge ] ; 17 uses
   %.sroa.323276.0 = phi ptr [ %i.r, %bb.d ], [ %.sroa.323276.0.be, %.thread943.backedge ] ; 68 uses
   %.sroa.265.0 = phi i32 [ %i.l, %bb.d ], [ %.sroa.265.0.be, %.thread943.backedge ] ; 38 uses
   %.sroa.219199.0 = phi ptr [ %i.j, %bb.d ], [ %.sroa.219199.0.be, %.thread943.backedge ] ; 37 uses
   %.sroa.130.0 = phi i32 [ %i.p, %bb.d ], [ %.sroa.130.0.be, %.thread943.backedge ] ; 38 uses
   %.sroa.5684.0 = phi i64 [ %i.n, %bb.d ], [ %.sroa.5684.0.be, %.thread943.backedge ] ; 32 uses
-  %1 = load i32, ptr %i.ag, align 8, !tbaa !35
   switch i32 %1, label %bb.fn [
     i32 8, label %.preheader980
     i32 9, label %.preheader981
@@ -504,7 +505,7 @@ bb.af:                                            ; preds = %._crit_edge1370
   br label %bb.ag
 
 bb.ag:                                            ; preds = %._crit_edge1370, %bb.af
-  %i.gm = phi i32 [ %i.gl, %bb.af ], [ 10, %._crit_edge1370 ]
+  %i.gm = phi i32 [ %i.gl, %bb.af ], [ 10, %._crit_edge1370 ] ; 2 uses
   store i32 %i.gm, ptr %i.ag, align 8, !tbaa !35
   br label %.thread943.backedge
 
@@ -694,9 +695,11 @@ bb.aw:                                            ; preds = %bb.ar, %bb.au, %bb.
   %i.jj = sub i32 %i.ji, %.
   store i32 %i.jj, ptr %i.i, align 8, !tbaa !19
   %.not801 = icmp eq i32 %i.ji, %.
+  %.pre = load i32, ptr %i.ag, align 8, !tbaa !35
   br i1 %.not801, label %bb.ax, label %.thread943.backedge
 
 .thread943.backedge:                              ; preds = %bb.aw, %bb.ax, %bb.bo, %bb.fl, %bb.k, %bb.v, %bb.w, %bb.fb, %._crit_edge1218, %bb.ea, %bb.dy, %bb.dl, %bb.dj, %bb.dh, %bb.df, %bb.ag
+  %.be = phi i32 [ 8, %bb.fl ], [ 9, %bb.k ], [ 0, %bb.v ], [ 11, %bb.w ], [ %i.gm, %bb.ag ], [ 0, %bb.fb ], [ 6, %bb.df ], [ 2, %bb.dh ], [ 1, %bb.dj ], [ 7, %bb.dl ], [ 17, %bb.bo ], [ 4, %bb.dy ], [ 3, %bb.ea ], [ 0, %._crit_edge1218 ], [ %i.jk, %bb.ax ], [ %.pre, %bb.aw ]
   %.sroa.407.0.be = phi i32 [ %i.ard, %bb.fl ], [ %.sroa.407.0, %bb.k ], [ %.sroa.407.0, %bb.v ], [ %.sroa.407.0, %bb.w ], [ %.sroa.407.0, %bb.ag ], [ %i.apl, %bb.fb ], [ %.sroa.407.0, %bb.df ], [ %.sroa.407.0, %bb.dh ], [ %.sroa.407.0, %bb.dj ], [ %.sroa.407.0, %bb.dl ], [ %.sroa.407.0, %bb.bo ], [ %.sroa.407.0, %bb.dy ], [ %.sroa.407.0, %bb.ea ], [ %.sroa.407.5.lcssa, %._crit_edge1218 ], [ %i.jh, %bb.ax ], [ %i.jh, %bb.aw ]
   %.sroa.323276.0.be = phi ptr [ %i.aqz, %bb.fl ], [ %.sroa.323276.0, %bb.k ], [ %.sroa.323276.0, %bb.v ], [ %.sroa.323276.0, %bb.w ], [ %.sroa.323276.0, %bb.ag ], [ %i.apk, %bb.fb ], [ %.sroa.323276.0, %bb.df ], [ %.sroa.323276.0, %bb.dh ], [ %.sroa.323276.0, %bb.dj ], [ %.sroa.323276.0, %bb.dl ], [ %.sroa.323276.0, %bb.bo ], [ %.sroa.323276.0, %bb.dy ], [ %.sroa.323276.0, %bb.ea ], [ %.sroa.323276.5.lcssa, %._crit_edge1218 ], [ %i.jg, %bb.ax ], [ %i.jg, %bb.aw ]
   %.sroa.265.0.be = phi i32 [ %.sroa.265.22, %bb.fl ], [ %.sroa.265.1.lcssa, %bb.k ], [ %.sroa.265.1.lcssa, %bb.v ], [ %.sroa.265.1.lcssa, %bb.w ], [ %.sroa.265.2.lcssa, %bb.ag ], [ %.sroa.265.0, %bb.fb ], [ %.sroa.265.16.lcssa, %bb.df ], [ %.sroa.265.16.lcssa, %bb.dh ], [ %.sroa.265.16.lcssa, %bb.dj ], [ %.sroa.265.16.lcssa, %bb.dl ], [ %.sroa.265.6.lcssa, %bb.bo ], [ %.sroa.265.19.lcssa, %bb.dy ], [ %.sroa.265.19.lcssa, %bb.ea ], [ %.sroa.265.21, %._crit_edge1218 ], [ %i.jf, %bb.ax ], [ %i.jf, %bb.aw ]
@@ -706,7 +709,7 @@ bb.aw:                                            ; preds = %bb.ar, %bb.au, %bb.
   br label %.thread943
 
 bb.ax:                                            ; preds = %bb.aw
-  %i.jk = load i32, ptr %i.am, align 8, !tbaa !39
+  %i.jk = load i32, ptr %i.am, align 8, !tbaa !39 ; 2 uses
   store i32 %i.jk, ptr %i.ag, align 8, !tbaa !35
   br label %.thread943.backedge
 

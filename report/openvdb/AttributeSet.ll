@@ -204,7 +204,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.f = load i64, ptr %0, align 8, !tbaa !104    ; 2 uses
   %i.g = inttoptr i64 %i.f to ptr                 ; 12 uses
-  %i.h = getelementptr inbounds i8, ptr %i.g, i64 -8 ; 7 uses
+  %i.h = getelementptr inbounds i8, ptr %i.g, i64 -8 ; 8 uses
   %i.i = sub i64 %i.f, %i.c
   %.fr = freeze i64 %i.i                          ; 2 uses
   %i.j = ashr i64 %.fr, 3                         ; 4 uses
@@ -218,6 +218,7 @@ bb.a:
   br i1 %i.m, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre31 = load i64, ptr %i.h, align 8, !tbaa !74
   %i.r = or disjoint i64 %i.p, 1
   %i.s = sub nsw i64 1, %i.j
   %i.t = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.s
@@ -228,15 +229,15 @@ bb.a:
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.d
-  %.sroa.05.07.us = phi ptr [ %6, %bb.d ], [ %i.d, %.lr.ph.split.us.preheader ]
-  %6 = getelementptr inbounds i8, ptr %.sroa.05.07.us, i64 -8 ; 4 uses
-  %7 = load i64, ptr %6, align 8, !tbaa !74       ; 3 uses
-  %i.y = load i64, ptr %i.h, align 8, !tbaa !74   ; 2 uses
-  %i.z = icmp ult i64 %7, %i.y
+  %6 = phi i64 [ %8, %bb.d ], [ %.pre31, %.lr.ph.split.us.preheader ] ; 3 uses
+  %.sroa.05.07.us = phi ptr [ %7, %bb.d ], [ %i.d, %.lr.ph.split.us.preheader ]
+  %7 = getelementptr inbounds i8, ptr %.sroa.05.07.us, i64 -8 ; 4 uses
+  %i.y = load i64, ptr %7, align 8, !tbaa !74     ; 3 uses
+  %i.z = icmp ult i64 %i.y, %6
   br i1 %i.z, label %.lr.ph.i.i.preheader.us, label %bb.d
 
 .lr.ph.i.i.preheader.us:                          ; preds = %.lr.ph.split.us
-  store i64 %i.y, ptr %6, align 8, !tbaa !74
+  store i64 %6, ptr %7, align 8, !tbaa !74
   br label %.lr.ph.i.i.us
 
 .lr.ph.i.i.us:                                    ; preds = %.lr.ph.i.i.preheader.us, %.lr.ph.i.i.us
@@ -286,7 +287,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i.loo
   %i.aw = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.av
   %i.ax = getelementptr inbounds i8, ptr %i.aw, i64 -8
   %i.ay = load i64, ptr %i.ax, align 8, !tbaa !74 ; 2 uses
-  %i.az = icmp ult i64 %i.ay, %7
+  %i.az = icmp ult i64 %i.ay, %i.y
   br i1 %i.az, label %bb.c, label %_ZSt10__pop_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPmSt6vectorImSaImEEEEENS1_5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit.us
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.us
@@ -302,11 +303,13 @@ _ZSt10__pop_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPmSt6vector
   %i.bd = sub nsw i64 0, %.09.lcssa.i.i.i.us
   %i.be = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.bd
   %i.bf = getelementptr inbounds i8, ptr %i.be, i64 -8
-  store i64 %7, ptr %i.bf, align 8, !tbaa !74
+  store i64 %i.y, ptr %i.bf, align 8, !tbaa !74
+  %.pre30 = load i64, ptr %i.h, align 8, !tbaa !74
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZSt10__pop_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPmSt6vectorImSaImEEEEENS1_5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit.us, %.lr.ph.split.us
-  %i.bg = icmp ult ptr %.sroa.0.0.copyload.i.i, %6
+  %8 = phi i64 [ %.pre30, %_ZSt10__pop_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPmSt6vectorImSaImEEEEENS1_5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit.us ], [ %6, %.lr.ph.split.us ]
+  %i.bg = icmp ult ptr %.sroa.0.0.copyload.i.i, %7
   br i1 %i.bg, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !448
 
 ._crit_edge.i.i.loopexit.us:                      ; preds = %.lr.ph.i.i.us

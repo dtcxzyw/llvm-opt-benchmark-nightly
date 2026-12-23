@@ -205,19 +205,20 @@ _ZNK5arrow9ArrayData9GetValuesIaEEPKT_i.exit.i.i: ; preds = %bb.ax, %bb.aw
   br i1 %i.fv, label %.lr.ph.split.i.i, label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %.lr.ph.i.i
-  %i.fw = getelementptr inbounds nuw i8, ptr %i.fu, i64 16
+  %i.fw = getelementptr inbounds nuw i8, ptr %i.fu, i64 16 ; 2 uses
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fr, i64 32 ; 2 uses
+  %.pre294.i.i = load ptr, ptr %i.fw, align 8
   %.pre294.i.i.a = load i64, ptr %i.fx, align 8, !tbaa !427
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.bd, %.lr.ph.split.us.i.i
   %i.fy = phi i64 [ %.pre294.i.i.a, %.lr.ph.split.us.i.i ], [ %i.gv, %bb.bd ] ; 3 uses
-  %162 = phi i64 [ 0, %.lr.ph.split.us.i.i ], [ %i.gw, %bb.bd ] ; 5 uses
-  %.042281.us.i.i.a = phi i64 [ 0, %.lr.ph.split.us.i.i ], [ %.2.us.i.i, %bb.bd ] ; 3 uses
-  %163 = load ptr, ptr %i.fw, align 8
-  %i.fz = add nsw i64 %162, %i.fy                 ; 2 uses
+  %162 = phi ptr [ %.pre294.i.i, %.lr.ph.split.us.i.i ], [ %164, %bb.bd ] ; 3 uses
+  %.042281.us.i.i.a = phi i64 [ 0, %.lr.ph.split.us.i.i ], [ %i.gw, %bb.bd ] ; 5 uses
+  %.042281.us.i.i = phi i64 [ 0, %.lr.ph.split.us.i.i ], [ %.2.us.i.i, %bb.bd ] ; 3 uses
+  %i.fz = add nsw i64 %.042281.us.i.i.a, %i.fy    ; 2 uses
   %i.ga = lshr i64 %i.fz, 3
-  %i.gb = getelementptr inbounds nuw i8, ptr %163, i64 %i.ga
+  %i.gb = getelementptr inbounds nuw i8, ptr %162, i64 %i.ga
   %i.gc = load i8, ptr %i.gb, align 1, !tbaa !428
   %i.gd = trunc i64 %i.fz to i8
   %i.ge = and i8 %i.gd, 7
@@ -227,7 +228,7 @@ bb.ay:                                            ; preds = %bb.bd, %.lr.ph.spli
 
 bb.az:                                            ; preds = %bb.ay
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x) #25, !noalias !2015
-  %i.gh = getelementptr inbounds nuw i8, ptr %.0.i.i.i.i, i64 %162
+  %i.gh = getelementptr inbounds nuw i8, ptr %.0.i.i.i.i, i64 %.042281.us.i.i.a
   %i.gi = load i8, ptr %i.gh, align 1, !tbaa !428 ; 5 uses
   store i8 %i.gi, ptr %i.x, align 1, !tbaa !428, !noalias !2015
   %i.gj = icmp sgt i8 %i.gi, -1
@@ -250,30 +251,33 @@ bb.ba:                                            ; preds = %bb.az
 bb.bb:                                            ; preds = %bb.ba
   %i.gr = or i64 %i.gp, %i.go
   store i64 %i.gr, ptr %i.gl, align 8, !tbaa !430
-  %i.gs = add nsw i64 %.042281.us.i.i.a, 1        ; 2 uses
+  %i.gs = add nsw i64 %.042281.us.i.i, 1          ; 2 uses
   %i.gt = icmp eq i64 %i.gs, %i.af
+  %.pre.i.i = load ptr, ptr %i.fw, align 8
   %.pre.i.i.a = load i64, ptr %i.fx, align 8, !tbaa !427
   br i1 %i.gt, label %.split283.us.i.i, label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba
   %i.gu = phi i64 [ %i.fy, %bb.ba ], [ %.pre.i.i.a, %bb.bb ]
-  %.143.us.i.i = phi i64 [ %.042281.us.i.i.a, %bb.ba ], [ %i.gs, %bb.bb ]
+  %163 = phi ptr [ %162, %bb.ba ], [ %.pre.i.i, %bb.bb ]
+  %.143.us.i.i = phi i64 [ %.042281.us.i.i, %bb.ba ], [ %i.gs, %bb.bb ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x) #25, !noalias !2015
   br label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc, %bb.ay
   %i.gv = phi i64 [ %i.fy, %bb.ay ], [ %i.gu, %bb.bc ]
-  %.2.us.i.i = phi i64 [ %.042281.us.i.i.a, %bb.ay ], [ %.143.us.i.i, %bb.bc ] ; 2 uses
-  %i.gw = add nuw nsw i64 %162, 1                 ; 2 uses
+  %164 = phi ptr [ %162, %bb.ay ], [ %163, %bb.bc ]
+  %.2.us.i.i = phi i64 [ %.042281.us.i.i, %bb.ay ], [ %.143.us.i.i, %bb.bc ] ; 2 uses
+  %i.gw = add nuw nsw i64 %.042281.us.i.i.a, 1    ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.gw, %i.ab
   br i1 %exitcond.not.i, label %._crit_edge.i.i, label %bb.ay, !llvm.loop !1611
 
 .split.us.i.i:                                    ; preds = %bb.az
-  store i64 %162, ptr %i.w, align 8, !noalias !2015
+  store i64 %.042281.us.i.i.a, ptr %i.w, align 8, !noalias !2015
   br label %.split.i.i
 
 .split283.us.i.i:                                 ; preds = %bb.bb
-  store i64 %162, ptr %i.w, align 8, !noalias !2015
+  store i64 %.042281.us.i.i.a, ptr %i.w, align 8, !noalias !2015
   br label %.split283.i.i
 
 .lr.ph.split.i.i:                                 ; preds = %.lr.ph.i.i, %bb.bx
@@ -676,17 +680,18 @@ _ZNK5arrow9ArrayData9GetValuesIsEEPKT_i.exit.i.i: ; preds = %bb.nb, %bb.na
   br i1 %i.atp, label %.lr.ph.split.i.i302, label %.lr.ph.split.us.i.i270
 
 .lr.ph.split.us.i.i270:                           ; preds = %.lr.ph.i.i269
-  %i.atq = getelementptr inbounds nuw i8, ptr %i.ato, i64 16
+  %i.atq = getelementptr inbounds nuw i8, ptr %i.ato, i64 16 ; 2 uses
   %i.atr = getelementptr inbounds nuw i8, ptr %i.atl, i64 32 ; 2 uses
+  %.pre295.i.i272 = load ptr, ptr %i.atq, align 8
   %.pre295.i.i = load i64, ptr %i.atr, align 8, !tbaa !427
   br label %bb.nc
 
 bb.nc:                                            ; preds = %bb.nh, %.lr.ph.split.us.i.i270
   %i.ats = phi i64 [ %.pre295.i.i, %.lr.ph.split.us.i.i270 ], [ %i.aup, %bb.nh ] ; 3 uses
-  %164 = phi i64 [ 0, %.lr.ph.split.us.i.i270 ], [ %i.auq, %bb.nh ] ; 5 uses
-  %.042282.us.i.i271 = phi i64 [ 0, %.lr.ph.split.us.i.i270 ], [ %.2.us.i.i272, %bb.nh ] ; 3 uses
-  %165 = load ptr, ptr %i.atq, align 8
-  %i.att = add nsw i64 %164, %i.ats               ; 2 uses
+  %165 = phi ptr [ %.pre295.i.i272, %.lr.ph.split.us.i.i270 ], [ %167, %bb.nh ] ; 3 uses
+  %.042282.us.i.i271 = phi i64 [ 0, %.lr.ph.split.us.i.i270 ], [ %i.auq, %bb.nh ] ; 5 uses
+  %.042282.us.i.i274 = phi i64 [ 0, %.lr.ph.split.us.i.i270 ], [ %.2.us.i.i272, %bb.nh ] ; 3 uses
+  %i.att = add nsw i64 %.042282.us.i.i271, %i.ats ; 2 uses
   %i.atu = lshr i64 %i.att, 3
   %i.atv = getelementptr inbounds nuw i8, ptr %165, i64 %i.atu
   %i.atw = load i8, ptr %i.atv, align 1, !tbaa !428
@@ -698,7 +703,7 @@ bb.nc:                                            ; preds = %bb.nh, %.lr.ph.spli
 
 bb.nd:                                            ; preds = %bb.nc
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #25, !noalias !2065
-  %i.aub = getelementptr inbounds nuw [2 x i8], ptr %.0.i.i.i.i170, i64 %164
+  %i.aub = getelementptr inbounds nuw [2 x i8], ptr %.0.i.i.i.i170, i64 %.042282.us.i.i271
   %i.auc = load i16, ptr %i.aub, align 2, !tbaa !429 ; 5 uses
   store i16 %i.auc, ptr %i.r, align 2, !tbaa !429, !noalias !2065
   %i.aud = icmp sgt i16 %i.auc, -1
@@ -721,30 +726,33 @@ bb.ne:                                            ; preds = %bb.nd
 bb.nf:                                            ; preds = %bb.ne
   %i.aul = or i64 %i.auj, %i.aui
   store i64 %i.aul, ptr %i.auf, align 8, !tbaa !430
-  %i.aum = add nsw i64 %.042282.us.i.i271, 1      ; 2 uses
+  %i.aum = add nsw i64 %.042282.us.i.i274, 1      ; 2 uses
   %i.aun = icmp eq i64 %i.aum, %i.anz
+  %.pre.i.i294 = load ptr, ptr %i.atq, align 8
   %.pre.i.i291 = load i64, ptr %i.atr, align 8, !tbaa !427
   br i1 %i.aun, label %.split284.us.i.i292, label %bb.ng
 
 bb.ng:                                            ; preds = %bb.nf, %bb.ne
   %i.auo = phi i64 [ %i.ats, %bb.ne ], [ %.pre.i.i291, %bb.nf ]
-  %.143.us.i.i290 = phi i64 [ %.042282.us.i.i271, %bb.ne ], [ %i.aum, %bb.nf ]
+  %166 = phi ptr [ %165, %bb.ne ], [ %.pre.i.i294, %bb.nf ]
+  %.143.us.i.i290 = phi i64 [ %.042282.us.i.i274, %bb.ne ], [ %i.aum, %bb.nf ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r) #25, !noalias !2065
   br label %bb.nh
 
 bb.nh:                                            ; preds = %bb.ng, %bb.nc
   %i.aup = phi i64 [ %i.ats, %bb.nc ], [ %i.auo, %bb.ng ]
-  %.2.us.i.i272 = phi i64 [ %.042282.us.i.i271, %bb.nc ], [ %.143.us.i.i290, %bb.ng ] ; 2 uses
-  %i.auq = add nuw nsw i64 %164, 1                ; 2 uses
+  %167 = phi ptr [ %165, %bb.nc ], [ %166, %bb.ng ]
+  %.2.us.i.i272 = phi i64 [ %.042282.us.i.i274, %bb.nc ], [ %.143.us.i.i290, %bb.ng ] ; 2 uses
+  %i.auq = add nuw nsw i64 %.042282.us.i.i271, 1  ; 2 uses
   %exitcond.not.i273 = icmp eq i64 %i.auq, %i.anv
   br i1 %exitcond.not.i273, label %._crit_edge.i.i171, label %bb.nc, !llvm.loop !1717
 
 .split.us.i.i276:                                 ; preds = %bb.nd
-  store i64 %164, ptr %i.q, align 8, !noalias !2065
+  store i64 %.042282.us.i.i271, ptr %i.q, align 8, !noalias !2065
   br label %.split.i.i277
 
 .split284.us.i.i292:                              ; preds = %bb.nf
-  store i64 %164, ptr %i.q, align 8, !noalias !2065
+  store i64 %.042282.us.i.i271, ptr %i.q, align 8, !noalias !2065
   br label %.split284.i.i293
 
 .lr.ph.split.i.i302:                              ; preds = %.lr.ph.i.i269, %bb.ob
@@ -1147,19 +1155,20 @@ _ZNK5arrow9ArrayData9GetValuesIiEEPKT_i.exit.i.i: ; preds = %bb.zf, %bb.ze
   br i1 %i.chj, label %.lr.ph.split.i.i679, label %.lr.ph.split.us.i.i650
 
 .lr.ph.split.us.i.i650:                           ; preds = %.lr.ph.i.i649
-  %i.chk = getelementptr inbounds nuw i8, ptr %i.chi, i64 16
+  %i.chk = getelementptr inbounds nuw i8, ptr %i.chi, i64 16 ; 2 uses
   %i.chl = getelementptr inbounds nuw i8, ptr %i.chf, i64 32 ; 2 uses
+  %.pre296.i.i654 = load ptr, ptr %i.chk, align 8
   %.pre296.i.i651 = load i64, ptr %i.chl, align 8, !tbaa !427
   br label %bb.zg
 
 bb.zg:                                            ; preds = %bb.zl, %.lr.ph.split.us.i.i650
   %i.chm = phi i64 [ %.pre296.i.i651, %.lr.ph.split.us.i.i650 ], [ %i.cij, %bb.zl ] ; 3 uses
-  %166 = phi i64 [ 0, %.lr.ph.split.us.i.i650 ], [ %i.cik, %bb.zl ] ; 5 uses
-  %.042283.us.i.i.a = phi i64 [ 0, %.lr.ph.split.us.i.i650 ], [ %.2.us.i.i652, %bb.zl ] ; 3 uses
-  %167 = load ptr, ptr %i.chk, align 8
-  %i.chn = add nsw i64 %166, %i.chm               ; 2 uses
+  %168 = phi ptr [ %.pre296.i.i654, %.lr.ph.split.us.i.i650 ], [ %170, %bb.zl ] ; 3 uses
+  %.042283.us.i.i.a = phi i64 [ 0, %.lr.ph.split.us.i.i650 ], [ %i.cik, %bb.zl ] ; 5 uses
+  %.042283.us.i.i = phi i64 [ 0, %.lr.ph.split.us.i.i650 ], [ %.2.us.i.i652, %bb.zl ] ; 3 uses
+  %i.chn = add nsw i64 %.042283.us.i.i.a, %i.chm  ; 2 uses
   %i.cho = lshr i64 %i.chn, 3
-  %i.chp = getelementptr inbounds nuw i8, ptr %167, i64 %i.cho
+  %i.chp = getelementptr inbounds nuw i8, ptr %168, i64 %i.cho
   %i.chq = load i8, ptr %i.chp, align 1, !tbaa !428
   %i.chr = trunc i64 %i.chn to i8
   %i.chs = and i8 %i.chr, 7
@@ -1169,7 +1178,7 @@ bb.zg:                                            ; preds = %bb.zl, %.lr.ph.spli
 
 bb.zh:                                            ; preds = %bb.zg
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #25, !noalias !2113
-  %i.chv = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i.i555, i64 %166
+  %i.chv = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i.i555, i64 %.042283.us.i.i.a
   %i.chw = load i32, ptr %i.chv, align 4, !tbaa !71 ; 5 uses
   store i32 %i.chw, ptr %i.l, align 4, !tbaa !71, !noalias !2113
   %i.chx = icmp sgt i32 %i.chw, -1
@@ -1192,30 +1201,33 @@ bb.zi:                                            ; preds = %bb.zh
 bb.zj:                                            ; preds = %bb.zi
   %i.cif = or i64 %i.cid, %i.cic
   store i64 %i.cif, ptr %i.chz, align 8, !tbaa !430
-  %i.cig = add nsw i64 %.042283.us.i.i.a, 1       ; 2 uses
+  %i.cig = add nsw i64 %.042283.us.i.i, 1         ; 2 uses
   %i.cih = icmp eq i64 %i.cig, %i.cbt
+  %.pre.i.i674 = load ptr, ptr %i.chk, align 8
   %.pre.i.i670 = load i64, ptr %i.chl, align 8, !tbaa !427
   br i1 %i.cih, label %.split285.us.i.i, label %bb.zk
 
 bb.zk:                                            ; preds = %bb.zj, %bb.zi
   %i.cii = phi i64 [ %i.chm, %bb.zi ], [ %.pre.i.i670, %bb.zj ]
-  %.143.us.i.i669 = phi i64 [ %.042283.us.i.i.a, %bb.zi ], [ %i.cig, %bb.zj ]
+  %169 = phi ptr [ %168, %bb.zi ], [ %.pre.i.i674, %bb.zj ]
+  %.143.us.i.i669 = phi i64 [ %.042283.us.i.i, %bb.zi ], [ %i.cig, %bb.zj ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #25, !noalias !2113
   br label %bb.zl
 
 bb.zl:                                            ; preds = %bb.zk, %bb.zg
   %i.cij = phi i64 [ %i.chm, %bb.zg ], [ %i.cii, %bb.zk ]
-  %.2.us.i.i652 = phi i64 [ %.042283.us.i.i.a, %bb.zg ], [ %.143.us.i.i669, %bb.zk ] ; 2 uses
-  %i.cik = add nuw nsw i64 %166, 1                ; 2 uses
+  %170 = phi ptr [ %168, %bb.zg ], [ %169, %bb.zk ]
+  %.2.us.i.i652 = phi i64 [ %.042283.us.i.i, %bb.zg ], [ %.143.us.i.i669, %bb.zk ] ; 2 uses
+  %i.cik = add nuw nsw i64 %.042283.us.i.i.a, 1   ; 2 uses
   %exitcond.not.i653 = icmp eq i64 %i.cik, %i.cbp
   br i1 %exitcond.not.i653, label %._crit_edge.i.i556, label %bb.zg, !llvm.loop !1823
 
 .split.us.i.i656:                                 ; preds = %bb.zh
-  store i64 %166, ptr %i.k, align 8, !noalias !2113
+  store i64 %.042283.us.i.i.a, ptr %i.k, align 8, !noalias !2113
   br label %.split.i.i657
 
 .split285.us.i.i:                                 ; preds = %bb.zj
-  store i64 %166, ptr %i.k, align 8, !noalias !2113
+  store i64 %.042283.us.i.i.a, ptr %i.k, align 8, !noalias !2113
   br label %.split285.i.i
 
 .lr.ph.split.i.i679:                              ; preds = %.lr.ph.i.i649, %bb.aaf

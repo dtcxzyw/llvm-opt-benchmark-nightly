@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.s
   %.0274332 = phi i1 [ %i.dr, %bb.t ], [ true, %._crit_edge345 ]
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 36
   %i.ea = load i32, ptr %i.dz, align 4, !tbaa !144
-  %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
+  %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 3 uses
   %i.ec = load i32, ptr %i.eb, align 8, !tbaa !380
   %i.ed = sub i32 %i.ea, %i.ec
   %i.ee = getelementptr inbounds nuw i8, ptr %0, i64 44
@@ -300,6 +300,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
 
 .lr.ph365:                                        ; preds = %._crit_edge353.1
   %i.fm = getelementptr inbounds nuw i8, ptr %0, i64 200
+  %.pre446 = load i32, ptr %i.eb, align 8, !tbaa !380
   br label %.lr.ph358
 
 .lr.ph352:                                        ; preds = %bb.z, %._crit_edge349
@@ -444,9 +445,9 @@ bb.ad:                                            ; preds = %bb.ac, %.lr.ph352.s
   %i.hy = phi i32 [ %i.hw, %.lr.ph365 ], [ %i.jc, %._crit_edge359 ]
   %i.hz = phi i32 [ %i.hu, %.lr.ph365 ], [ %i.jd, %._crit_edge359 ]
   %i.ia = phi i32 [ %i.hv, %.lr.ph365 ], [ %i.je, %._crit_edge359 ] ; 4 uses
-  %.1364.a = phi i32 [ 0, %.lr.ph365 ], [ %i.jf, %._crit_edge359 ] ; 2 uses
-  %2 = load i32, ptr %i.eb, align 8, !tbaa !380
-  %i.ib = add i32 %2, %.1364.a
+  %.1364.a = phi i32 [ %.pre446, %.lr.ph365 ], [ %2, %._crit_edge359 ] ; 2 uses
+  %.1364 = phi i32 [ 0, %.lr.ph365 ], [ %i.jf, %._crit_edge359 ] ; 2 uses
+  %i.ib = add i32 %.1364.a, %.1364
   %i.ic = and i32 %i.ib, 32767
   %i.id = zext nneg i32 %i.ic to i64
   %i.ie = getelementptr inbounds nuw i8, ptr %i.fm, i64 %i.id
@@ -501,6 +502,7 @@ bb.af:                                            ; preds = %bb.ae, %.lr.ph358.s
   br i1 %i.ja, label %.lr.ph358.split, label %._crit_edge359.loopexit, !llvm.loop !370
 
 ._crit_edge359.loopexit:                          ; preds = %bb.af
+  %.pre445 = load i32, ptr %i.eb, align 8, !tbaa !380
   %.pre451 = load i32, ptr %i.fp, align 4, !tbaa !145
   br label %._crit_edge359
 
@@ -510,7 +512,8 @@ bb.af:                                            ; preds = %bb.ae, %.lr.ph358.s
   %i.jc = phi i32 [ %.pre451, %._crit_edge359.loopexit ], [ %i.hy, %._crit_edge359.split.us ] ; 2 uses
   %i.jd = phi i32 [ %i.iy, %._crit_edge359.loopexit ], [ %i.im, %._crit_edge359.split.us ]
   %i.je = phi i32 [ %i.iz, %._crit_edge359.loopexit ], [ %i.ia, %._crit_edge359.split.us ]
-  %i.jf = add nuw i32 %.1364.a, 1                 ; 2 uses
+  %2 = phi i32 [ %.pre445, %._crit_edge359.loopexit ], [ %.1364.a, %._crit_edge359.split.us ]
+  %i.jf = add nuw i32 %.1364, 1                   ; 2 uses
   %i.jg = icmp ult i32 %i.jf, %i.jc
   br i1 %i.jg, label %.lr.ph358, label %.loopexit339, !llvm.loop !371
 
@@ -913,19 +916,19 @@ mz_zip_reader_filename_less.exit114._crit_edge:   ; preds = %bb.g, %mz_zip_reade
 
 .lr.ph56:                                         ; preds = %.lr.ph56.preheader, %mz_zip_reader_filename_less.exit._crit_edge
   %indvars.iv = phi i64 [ %i.l, %.lr.ph56.preheader ], [ %indvars.iv.next, %mz_zip_reader_filename_less.exit._crit_edge ] ; 3 uses
+  %0 = load i32, ptr %i.c, align 4, !tbaa !18
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 4 uses
-  %0 = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv.next ; 2 uses
-  %1 = load i32, ptr %0, align 4, !tbaa !18       ; 3 uses
-  %i.cn = load i32, ptr %i.c, align 4, !tbaa !18
-  store i32 %i.cn, ptr %0, align 4, !tbaa !18
-  store i32 %1, ptr %i.c, align 4, !tbaa !18
+  %1 = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv.next ; 2 uses
+  %i.cn = load i32, ptr %1, align 4, !tbaa !18    ; 3 uses
+  store i32 %0, ptr %1, align 4, !tbaa !18
+  store i32 %i.cn, ptr %i.c, align 4, !tbaa !18
   %.not49 = icmp samesign ugt i64 %indvars.iv, 2
   br i1 %.not49, label %.lr.ph52, label %._crit_edge57
 
 .lr.ph52:                                         ; preds = %.lr.ph56
   %i.co = load ptr, ptr %.104.val, align 8, !tbaa !170 ; 4 uses
   %i.cp = load ptr, ptr %i.a, align 8, !tbaa !170 ; 4 uses
-  %i.cq = zext i32 %1 to i64
+  %i.cq = zext i32 %i.cn to i64
   %i.cr = getelementptr inbounds nuw [4 x i8], ptr %i.cp, i64 %i.cq
   br label %bb.h
 
@@ -1075,7 +1078,7 @@ mz_zip_reader_filename_less.exit:                 ; preds = %mz_zip_reader_filen
 
 bb.m:                                             ; preds = %mz_zip_reader_filename_less.exit
   store i32 %i.el, ptr %i.ei, align 4, !tbaa !18
-  store i32 %1, ptr %i.ek, align 4, !tbaa !18
+  store i32 %i.cn, ptr %i.ek, align 4, !tbaa !18
   %i.fm = shl i32 %i.eg, 1                        ; 2 uses
   %i.fn = or disjoint i32 %i.fm, 1                ; 2 uses
   %i.fo = sext i32 %i.fn to i64

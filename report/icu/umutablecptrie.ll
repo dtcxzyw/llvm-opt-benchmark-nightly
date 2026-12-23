@@ -205,7 +205,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 define internal fastcc void @_ZN6icu_7812_GLOBAL__N_111MixedBlocks6extendIjEEvPKT_iii(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(28) %0, ptr nofree noundef nonnull readonly captures(none) %1, i32 noundef range(i32 0, -2147483648) %2, i32 noundef range(i32 128, -2147483648) %3) unnamed_addr #10 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !50   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !50   ; 3 uses
   %i.c = sub nsw i32 %2, %i.b
   %i.d = tail call i32 @llvm.smax.i32(i32 %i.c, i32 -1) ; 2 uses
   %i.e = sub nsw i32 %3, %i.b                     ; 2 uses
@@ -224,12 +224,12 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit
-  %.126.a = phi i32 [ %.0, %.lr.ph ], [ %i.k, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit ] ; 4 uses
-  %.val = load i32, ptr %i.a, align 8, !tbaa !50
-  %.fr45.i.i = freeze i32 %.val                   ; 4 uses
-  %i.j = add nsw i32 %.fr45.i.i, %.126.a
-  %i.k = add i32 %.126.a, 1                       ; 4 uses
-  %i.l = sext i32 %.126.a to i64
+  %.126.a = phi i32 [ %i.b, %.lr.ph ], [ %.val36, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit ]
+  %.126 = phi i32 [ %.0, %.lr.ph ], [ %i.k, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit ] ; 4 uses
+  %.fr45.i.i = freeze i32 %.126.a                 ; 5 uses
+  %i.j = add nsw i32 %.fr45.i.i, %.126
+  %i.k = add i32 %.126, 1                         ; 4 uses
+  %i.l = sext i32 %.126 to i64
   %i.m = getelementptr inbounds [4 x i8], ptr %1, i64 %i.l
   %i.n = load i32, ptr %i.m, align 4, !tbaa !35
   %i.o = sext i32 %i.k to i64
@@ -263,7 +263,7 @@ _ZNK6icu_7812_GLOBAL__N_111MixedBlocks12makeHashCodeIjEEjPKT_i.exit: ; preds = %
 .lr.ph.i.i:                                       ; preds = %_ZNK6icu_7812_GLOBAL__N_111MixedBlocks12makeHashCodeIjEEjPKT_i.exit
   %i.af = load i32, ptr %i.i, align 4, !tbaa !47  ; 2 uses
   %i.ag = xor i32 %i.af, -1                       ; 2 uses
-  %i.ah = zext nneg i32 %.126.a to i64
+  %i.ah = zext nneg i32 %.126 to i64
   %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ah
   %i.aj = icmp sgt i32 %.fr45.i.i, 0
   br i1 %i.aj, label %.lr.ph.split.us.i.i, label %.lr.ph.split.i.i
@@ -353,9 +353,11 @@ bb.e:                                             ; preds = %_ZNK6icu_7812_GLOBA
   %i.by = zext nneg i32 %i.bx to i64
   %i.bz = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.by
   store i32 %i.bw, ptr %i.bz, align 4, !tbaa !35
+  %.val.pre = load i32, ptr %i.a, align 8, !tbaa !50
   br label %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit
 
 _ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit: ; preds = %_ZNK6icu_7812_GLOBAL__N_111MixedBlocks9findEntryIjjEEiPKT_PKT0_ij.exit.i, %bb.e
+  %.val36 = phi i32 [ %.fr45.i.i, %_ZNK6icu_7812_GLOBAL__N_111MixedBlocks9findEntryIjjEEiPKT_PKT0_ij.exit.i ], [ %.val.pre, %bb.e ]
   %.not = icmp sgt i32 %i.k, %i.e
   br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !135
 }
@@ -364,7 +366,7 @@ _ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryIjEEvPKT_iji.exit: ; preds = %_ZNK
 define internal fastcc void @_ZN6icu_7812_GLOBAL__N_111MixedBlocks6extendItEEvPKT_iii(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(28) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef range(i32 -131012, 132097) %2, i32 noundef %3, i32 noundef %4) unnamed_addr #10 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !50   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !50   ; 3 uses
   %i.c = add i32 %3, 1
   %i.d = sub i32 %i.c, %i.b
   %.0 = tail call i32 @llvm.smax.i32(i32 %2, i32 %i.d) ; 2 uses
@@ -383,12 +385,12 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryItEEvPKT_iji.exit
-  %.127.a = phi i32 [ %.0, %.lr.ph ], [ %i.k, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryItEEvPKT_iji.exit ] ; 3 uses
-  %.val = load i32, ptr %i.a, align 8, !tbaa !50
-  %.fr45.i.i = freeze i32 %.val                   ; 4 uses
-  %i.j = add nsw i32 %.fr45.i.i, %.127.a
-  %i.k = add i32 %.127.a, 1                       ; 4 uses
-  %i.l = sext i32 %.127.a to i64
+  %.127.a = phi i32 [ %i.b, %.lr.ph ], [ %.val37, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryItEEvPKT_iji.exit ]
+  %.127 = phi i32 [ %.0, %.lr.ph ], [ %i.k, %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryItEEvPKT_iji.exit ] ; 3 uses
+  %.fr45.i.i = freeze i32 %.127.a                 ; 5 uses
+  %i.j = add nsw i32 %.fr45.i.i, %.127
+  %i.k = add i32 %.127, 1                         ; 4 uses
+  %i.l = sext i32 %.127 to i64
   %i.m = getelementptr inbounds [2 x i8], ptr %1, i64 %i.l ; 2 uses
   %i.n = load i16, ptr %i.m, align 2, !tbaa !42
   %i.o = zext i16 %i.n to i32
@@ -512,9 +514,11 @@ bb.e:                                             ; preds = %_ZNK6icu_7812_GLOBA
   %i.by = zext nneg i32 %i.bx to i64
   %i.bz = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.by
   store i32 %i.bw, ptr %i.bz, align 4, !tbaa !35
+  %.val.pre = load i32, ptr %i.a, align 8, !tbaa !50
   br label %_ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryItEEvPKT_iji.exit
 
 _ZN6icu_7812_GLOBAL__N_111MixedBlocks8addEntryItEEvPKT_iji.exit: ; preds = %_ZNK6icu_7812_GLOBAL__N_111MixedBlocks9findEntryIttEEiPKT_PKT0_ij.exit.i, %bb.e
+  %.val37 = phi i32 [ %.fr45.i.i, %_ZNK6icu_7812_GLOBAL__N_111MixedBlocks9findEntryIttEEiPKT_PKT0_ij.exit.i ], [ %.val.pre, %bb.e ]
   %.not17 = icmp sgt i32 %i.k, %i.e
   br i1 %.not17, label %._crit_edge, label %bb.b, !llvm.loop !136
 }

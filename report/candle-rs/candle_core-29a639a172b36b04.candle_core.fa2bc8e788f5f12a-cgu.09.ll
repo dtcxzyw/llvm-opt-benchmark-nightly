@@ -205,7 +205,7 @@ _RINvXs0_NtNtCsgCecv3eZDcN_5alloc3vec14spec_from_elemaNtB6_12SpecFromElem9from_e
   store i64 %i.o, ptr %i.k, align 8, !alias.scope !1319
   %i.s = getelementptr inbounds nuw i8, ptr %i.k, i64 8 ; 10 uses
   store ptr %i.r, ptr %i.s, align 8, !alias.scope !1319
-  %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 10 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 9 uses
   store i64 %1, ptr %i.t, align 8, !alias.scope !1319
   %.idx = shl nuw nsw i64 %1, 2
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 %.idx
@@ -319,10 +319,10 @@ bb.h:                                             ; preds = %.lr.ph121.split
 
 .preheader.split.us:                              ; preds = %bb.as
   %.not.i75 = icmp slt i32 %i.ai, %i.ah
+  %4 = load i64, ptr %i.t, align 8                ; 6 uses
   br i1 %.not.i75, label %.preheader.split.us.split.us, label %.lr.ph134.us, !prof !11
 
 .preheader.split.us.split.us:                     ; preds = %.preheader.split.us
-  %4 = load i64, ptr %i.t, align 8, !noundef !4   ; 3 uses
   %i.ba = load ptr, ptr %i.s, align 8, !nonnull !4
   br label %bb.i
 
@@ -349,6 +349,8 @@ bb.k:                                             ; preds = %bb.j
   br i1 %exitcond212.not, label %.split177.us, label %bb.i
 
 .lr.ph134.us:                                     ; preds = %.preheader.split.us, %bb.q
+  %.pre213216 = phi i64 [ %.pre213215, %bb.q ], [ %4, %.preheader.split.us ] ; 4 uses
+  %5 = phi i64 [ %6, %bb.q ], [ %4, %.preheader.split.us ] ; 6 uses
   %.sroa.08.3132.us = phi float [ %.sroa.08.4.us, %bb.q ], [ %i.ke, %.preheader.split.us ] ; 7 uses
   %.sroa.013.3131.us = phi float [ %.sroa.013.4.us, %bb.q ], [ %i.ki, %.preheader.split.us ] ; 6 uses
   %.sroa.018.0130.us = phi i32 [ %.sroa.018.1.us, %bb.q ], [ 0, %.preheader.split.us ] ; 5 uses
@@ -358,7 +360,6 @@ bb.k:                                             ; preds = %bb.j
   %i.bn = load float, ptr %i.bm, align 4, !noundef !4 ; 4 uses
   %i.bo = fmul float %i.bn, %i.bn                 ; 3 uses
   %i.bp = fmul float %i.bn, %i.bo                 ; 2 uses
-  %5 = load i64, ptr %i.t, align 8, !noundef !4   ; 2 uses
   %i.bq = icmp ult i64 %.sroa.049.0129.us161, %5
   br i1 %i.bq, label %bb.l, label %.invoke
 
@@ -411,9 +412,12 @@ bb.p:                                             ; preds = %bb.o
   %i.cv = trunc i32 %.sroa.0.0.i77.us to i8
   store i8 %i.cv, ptr %i.bs, align 1
   %i.cw = add i32 %.sroa.018.0130.us, 1
+  %.pre = load i64, ptr %i.t, align 8             ; 2 uses
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n, %bb.m, %bb.l
+  %.pre213215 = phi i64 [ %.pre, %bb.p ], [ %.pre213216, %bb.o ], [ %.pre213216, %bb.n ], [ %.pre213216, %bb.m ], [ %.pre213216, %bb.l ] ; 3 uses
+  %6 = phi i64 [ %.pre, %bb.p ], [ %5, %bb.o ], [ %5, %bb.n ], [ %5, %bb.m ], [ %5, %bb.l ] ; 2 uses
   %.sroa.018.1.us = phi i32 [ %i.cw, %bb.p ], [ %.sroa.018.0130.us, %bb.o ], [ %.sroa.018.0130.us, %bb.n ], [ %.sroa.018.0130.us, %bb.m ], [ %.sroa.018.0130.us, %bb.l ] ; 2 uses
   %.sroa.013.4.us = phi float [ %i.co, %bb.p ], [ %.sroa.013.3131.us, %bb.o ], [ %.sroa.013.3131.us, %bb.n ], [ %.sroa.013.3131.us, %bb.m ], [ %.sroa.013.3131.us, %bb.l ] ; 3 uses
   %.sroa.08.4.us = phi float [ %i.ck, %bb.p ], [ %.sroa.08.3132.us, %bb.o ], [ %.sroa.08.3132.us, %bb.n ], [ %.sroa.08.3132.us, %bb.m ], [ %.sroa.08.3132.us, %bb.l ] ; 3 uses
@@ -425,6 +429,8 @@ bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n,
   br i1 %.not, label %.split177.us, label %.lr.ph134.us.1
 
 .lr.ph134.us.1:                                   ; preds = %._crit_edge135.split.us162, %bb.w
+  %.pre213216.1 = phi i64 [ %.pre213215.1, %bb.w ], [ %.pre213215, %._crit_edge135.split.us162 ] ; 4 uses
+  %7 = phi i64 [ %8, %bb.w ], [ %.pre213215, %._crit_edge135.split.us162 ] ; 6 uses
   %.sroa.08.3132.us.1 = phi float [ %.sroa.08.4.us.1, %bb.w ], [ %.sroa.08.4.us, %._crit_edge135.split.us162 ] ; 7 uses
   %.sroa.013.3131.us.1 = phi float [ %.sroa.013.4.us.1, %bb.w ], [ %.sroa.013.4.us, %._crit_edge135.split.us162 ] ; 6 uses
   %.sroa.018.0130.us.1 = phi i32 [ %.sroa.018.1.us.1, %bb.w ], [ 0, %._crit_edge135.split.us162 ] ; 5 uses
@@ -434,8 +440,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n,
   %i.cz = load float, ptr %i.cy, align 4, !noundef !4 ; 4 uses
   %i.da = fmul float %i.cz, %i.cz                 ; 3 uses
   %i.db = fmul float %i.cz, %i.da                 ; 2 uses
-  %6 = load i64, ptr %i.t, align 8, !noundef !4   ; 2 uses
-  %i.dc = icmp ult i64 %.sroa.049.0129.us161.1, %6
+  %i.dc = icmp ult i64 %.sroa.049.0129.us161.1, %7
   br i1 %i.dc, label %bb.r, label %.invoke
 
 bb.r:                                             ; preds = %.lr.ph134.us.1
@@ -487,9 +492,12 @@ bb.v:                                             ; preds = %bb.u
   %i.eh = trunc i32 %.sroa.0.0.i77.us.1 to i8
   store i8 %i.eh, ptr %i.de, align 1
   %i.ei = add i32 %.sroa.018.0130.us.1, 1
+  %.pre.1 = load i64, ptr %i.t, align 8           ; 2 uses
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t, %bb.s, %bb.r
+  %.pre213215.1 = phi i64 [ %.pre.1, %bb.v ], [ %.pre213216.1, %bb.u ], [ %.pre213216.1, %bb.t ], [ %.pre213216.1, %bb.s ], [ %.pre213216.1, %bb.r ] ; 3 uses
+  %8 = phi i64 [ %.pre.1, %bb.v ], [ %7, %bb.u ], [ %7, %bb.t ], [ %7, %bb.s ], [ %7, %bb.r ] ; 2 uses
   %.sroa.018.1.us.1 = phi i32 [ %i.ei, %bb.v ], [ %.sroa.018.0130.us.1, %bb.u ], [ %.sroa.018.0130.us.1, %bb.t ], [ %.sroa.018.0130.us.1, %bb.s ], [ %.sroa.018.0130.us.1, %bb.r ] ; 2 uses
   %.sroa.013.4.us.1 = phi float [ %i.ea, %bb.v ], [ %.sroa.013.3131.us.1, %bb.u ], [ %.sroa.013.3131.us.1, %bb.t ], [ %.sroa.013.3131.us.1, %bb.s ], [ %.sroa.013.3131.us.1, %bb.r ] ; 3 uses
   %.sroa.08.4.us.1 = phi float [ %i.dw, %bb.v ], [ %.sroa.08.3132.us.1, %bb.u ], [ %.sroa.08.3132.us.1, %bb.t ], [ %.sroa.08.3132.us.1, %bb.s ], [ %.sroa.08.3132.us.1, %bb.r ] ; 3 uses
@@ -501,6 +509,8 @@ bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t,
   br i1 %.not311, label %.split177.us, label %.lr.ph134.us.2
 
 .lr.ph134.us.2:                                   ; preds = %._crit_edge135.split.us162.1, %bb.ac
+  %.pre213216.2 = phi i64 [ %.pre213215.2, %bb.ac ], [ %.pre213215.1, %._crit_edge135.split.us162.1 ] ; 4 uses
+  %9 = phi i64 [ %10, %bb.ac ], [ %.pre213215.1, %._crit_edge135.split.us162.1 ] ; 6 uses
   %.sroa.08.3132.us.2 = phi float [ %.sroa.08.4.us.2, %bb.ac ], [ %.sroa.08.4.us.1, %._crit_edge135.split.us162.1 ] ; 7 uses
   %.sroa.013.3131.us.2 = phi float [ %.sroa.013.4.us.2, %bb.ac ], [ %.sroa.013.4.us.1, %._crit_edge135.split.us162.1 ] ; 6 uses
   %.sroa.018.0130.us.2 = phi i32 [ %.sroa.018.1.us.2, %bb.ac ], [ 0, %._crit_edge135.split.us162.1 ] ; 5 uses
@@ -510,8 +520,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t,
   %i.el = load float, ptr %i.ek, align 4, !noundef !4 ; 4 uses
   %i.em = fmul float %i.el, %i.el                 ; 3 uses
   %i.en = fmul float %i.el, %i.em                 ; 2 uses
-  %7 = load i64, ptr %i.t, align 8, !noundef !4   ; 2 uses
-  %i.eo = icmp ult i64 %.sroa.049.0129.us161.2, %7
+  %i.eo = icmp ult i64 %.sroa.049.0129.us161.2, %9
   br i1 %i.eo, label %bb.x, label %.invoke
 
 bb.x:                                             ; preds = %.lr.ph134.us.2
@@ -563,9 +572,12 @@ bb.ab:                                            ; preds = %bb.aa
   %i.ft = trunc i32 %.sroa.0.0.i77.us.2 to i8
   store i8 %i.ft, ptr %i.eq, align 1
   %i.fu = add i32 %.sroa.018.0130.us.2, 1
+  %.pre.2 = load i64, ptr %i.t, align 8           ; 2 uses
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x
+  %.pre213215.2 = phi i64 [ %.pre.2, %bb.ab ], [ %.pre213216.2, %bb.aa ], [ %.pre213216.2, %bb.z ], [ %.pre213216.2, %bb.y ], [ %.pre213216.2, %bb.x ] ; 3 uses
+  %10 = phi i64 [ %.pre.2, %bb.ab ], [ %9, %bb.aa ], [ %9, %bb.z ], [ %9, %bb.y ], [ %9, %bb.x ] ; 2 uses
   %.sroa.018.1.us.2 = phi i32 [ %i.fu, %bb.ab ], [ %.sroa.018.0130.us.2, %bb.aa ], [ %.sroa.018.0130.us.2, %bb.z ], [ %.sroa.018.0130.us.2, %bb.y ], [ %.sroa.018.0130.us.2, %bb.x ] ; 2 uses
   %.sroa.013.4.us.2 = phi float [ %i.fm, %bb.ab ], [ %.sroa.013.3131.us.2, %bb.aa ], [ %.sroa.013.3131.us.2, %bb.z ], [ %.sroa.013.3131.us.2, %bb.y ], [ %.sroa.013.3131.us.2, %bb.x ] ; 3 uses
   %.sroa.08.4.us.2 = phi float [ %i.fi, %bb.ab ], [ %.sroa.08.3132.us.2, %bb.aa ], [ %.sroa.08.3132.us.2, %bb.z ], [ %.sroa.08.3132.us.2, %bb.y ], [ %.sroa.08.3132.us.2, %bb.x ] ; 3 uses
@@ -577,6 +589,8 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.
   br i1 %.not312, label %.split177.us, label %.lr.ph134.us.3
 
 .lr.ph134.us.3:                                   ; preds = %._crit_edge135.split.us162.2, %bb.ai
+  %.pre213216.3 = phi i64 [ %.pre213215.3, %bb.ai ], [ %.pre213215.2, %._crit_edge135.split.us162.2 ] ; 4 uses
+  %11 = phi i64 [ %12, %bb.ai ], [ %.pre213215.2, %._crit_edge135.split.us162.2 ] ; 6 uses
   %.sroa.08.3132.us.3 = phi float [ %.sroa.08.4.us.3, %bb.ai ], [ %.sroa.08.4.us.2, %._crit_edge135.split.us162.2 ] ; 7 uses
   %.sroa.013.3131.us.3 = phi float [ %.sroa.013.4.us.3, %bb.ai ], [ %.sroa.013.4.us.2, %._crit_edge135.split.us162.2 ] ; 6 uses
   %.sroa.018.0130.us.3 = phi i32 [ %.sroa.018.1.us.3, %bb.ai ], [ 0, %._crit_edge135.split.us162.2 ] ; 5 uses
@@ -586,8 +600,7 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.
   %i.fx = load float, ptr %i.fw, align 4, !noundef !4 ; 4 uses
   %i.fy = fmul float %i.fx, %i.fx                 ; 3 uses
   %i.fz = fmul float %i.fx, %i.fy                 ; 2 uses
-  %8 = load i64, ptr %i.t, align 8, !noundef !4   ; 2 uses
-  %i.ga = icmp ult i64 %.sroa.049.0129.us161.3, %8
+  %i.ga = icmp ult i64 %.sroa.049.0129.us161.3, %11
   br i1 %i.ga, label %bb.ad, label %.invoke
 
 bb.ad:                                            ; preds = %.lr.ph134.us.3
@@ -639,9 +652,12 @@ bb.ah:                                            ; preds = %bb.ag
   %i.hf = trunc i32 %.sroa.0.0.i77.us.3 to i8
   store i8 %i.hf, ptr %i.gc, align 1
   %i.hg = add i32 %.sroa.018.0130.us.3, 1
+  %.pre.3 = load i64, ptr %i.t, align 8           ; 2 uses
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad
+  %.pre213215.3 = phi i64 [ %.pre.3, %bb.ah ], [ %.pre213216.3, %bb.ag ], [ %.pre213216.3, %bb.af ], [ %.pre213216.3, %bb.ae ], [ %.pre213216.3, %bb.ad ] ; 2 uses
+  %12 = phi i64 [ %.pre.3, %bb.ah ], [ %11, %bb.ag ], [ %11, %bb.af ], [ %11, %bb.ae ], [ %11, %bb.ad ] ; 2 uses
   %.sroa.018.1.us.3 = phi i32 [ %i.hg, %bb.ah ], [ %.sroa.018.0130.us.3, %bb.ag ], [ %.sroa.018.0130.us.3, %bb.af ], [ %.sroa.018.0130.us.3, %bb.ae ], [ %.sroa.018.0130.us.3, %bb.ad ] ; 2 uses
   %.sroa.013.4.us.3 = phi float [ %i.gy, %bb.ah ], [ %.sroa.013.3131.us.3, %bb.ag ], [ %.sroa.013.3131.us.3, %bb.af ], [ %.sroa.013.3131.us.3, %bb.ae ], [ %.sroa.013.3131.us.3, %bb.ad ] ; 3 uses
   %.sroa.08.4.us.3 = phi float [ %i.gu, %bb.ah ], [ %.sroa.08.3132.us.3, %bb.ag ], [ %.sroa.08.3132.us.3, %bb.af ], [ %.sroa.08.3132.us.3, %bb.ae ], [ %.sroa.08.3132.us.3, %bb.ad ] ; 3 uses
@@ -653,6 +669,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   br i1 %.not313, label %.split177.us, label %.lr.ph134.us.4
 
 .lr.ph134.us.4:                                   ; preds = %._crit_edge135.split.us162.3, %bb.ao
+  %13 = phi i64 [ %14, %bb.ao ], [ %.pre213215.3, %._crit_edge135.split.us162.3 ] ; 6 uses
   %.sroa.08.3132.us.4 = phi float [ %.sroa.08.4.us.4, %bb.ao ], [ %.sroa.08.4.us.3, %._crit_edge135.split.us162.3 ] ; 7 uses
   %.sroa.013.3131.us.4 = phi float [ %.sroa.013.4.us.4, %bb.ao ], [ %.sroa.013.4.us.3, %._crit_edge135.split.us162.3 ] ; 6 uses
   %.sroa.018.0130.us.4 = phi i32 [ %.sroa.018.1.us.4, %bb.ao ], [ 0, %._crit_edge135.split.us162.3 ] ; 5 uses
@@ -662,8 +679,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   %i.hj = load float, ptr %i.hi, align 4, !noundef !4 ; 4 uses
   %i.hk = fmul float %i.hj, %i.hj                 ; 3 uses
   %i.hl = fmul float %i.hj, %i.hk                 ; 2 uses
-  %9 = load i64, ptr %i.t, align 8, !noundef !4   ; 2 uses
-  %i.hm = icmp ult i64 %.sroa.049.0129.us161.4, %9
+  %i.hm = icmp ult i64 %.sroa.049.0129.us161.4, %13
   br i1 %i.hm, label %bb.aj, label %.invoke
 
 bb.aj:                                            ; preds = %.lr.ph134.us.4
@@ -715,9 +731,11 @@ bb.an:                                            ; preds = %bb.am
   %i.ir = trunc i32 %.sroa.0.0.i77.us.4 to i8
   store i8 %i.ir, ptr %i.ho, align 1
   %i.is = add i32 %.sroa.018.0130.us.4, 1
+  %.pre.4 = load i64, ptr %i.t, align 8
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.al, %bb.ak, %bb.aj
+  %14 = phi i64 [ %.pre.4, %bb.an ], [ %13, %bb.am ], [ %13, %bb.al ], [ %13, %bb.ak ], [ %13, %bb.aj ] ; 2 uses
   %.sroa.018.1.us.4 = phi i32 [ %i.is, %bb.an ], [ %.sroa.018.0130.us.4, %bb.am ], [ %.sroa.018.0130.us.4, %bb.al ], [ %.sroa.018.0130.us.4, %bb.ak ], [ %.sroa.018.0130.us.4, %bb.aj ]
   %.sroa.013.4.us.4 = phi float [ %i.ik, %bb.an ], [ %.sroa.013.3131.us.4, %bb.am ], [ %.sroa.013.3131.us.4, %bb.al ], [ %.sroa.013.3131.us.4, %bb.ak ], [ %.sroa.013.3131.us.4, %bb.aj ] ; 2 uses
   %.sroa.08.4.us.4 = phi float [ %i.ig, %bb.an ], [ %.sroa.08.3132.us.4, %bb.am ], [ %.sroa.08.3132.us.4, %bb.al ], [ %.sroa.08.3132.us.4, %bb.ak ], [ %.sroa.08.3132.us.4, %bb.aj ] ; 2 uses
@@ -767,26 +785,26 @@ bb.ap:                                            ; preds = %.lr.ph126
   unreachable
 
 .split177.us:                                     ; preds = %._crit_edge135.split.us162, %._crit_edge135.split.us162.1, %._crit_edge135.split.us162.2, %._crit_edge135.split.us162.3, %bb.ao, %bb.k
+  %15 = phi i64 [ %4, %bb.k ], [ %6, %._crit_edge135.split.us162 ], [ %8, %._crit_edge135.split.us162.1 ], [ %10, %._crit_edge135.split.us162.2 ], [ %12, %._crit_edge135.split.us162.3 ], [ %14, %bb.ao ] ; 9 uses
   %.us-phi178 = phi float [ %i.ki, %bb.k ], [ %.sroa.013.4.us, %._crit_edge135.split.us162 ], [ %.sroa.013.4.us.1, %._crit_edge135.split.us162.1 ], [ %.sroa.013.4.us.2, %._crit_edge135.split.us162.2 ], [ %.sroa.013.4.us.3, %._crit_edge135.split.us162.3 ], [ %.sroa.013.4.us.4, %bb.ao ]
   %.us-phi179 = phi float [ %i.ke, %bb.k ], [ %.sroa.08.4.us, %._crit_edge135.split.us162 ], [ %.sroa.08.4.us.1, %._crit_edge135.split.us162.1 ], [ %.sroa.08.4.us.2, %._crit_edge135.split.us162.2 ], [ %.sroa.08.4.us.3, %._crit_edge135.split.us162.3 ], [ %.sroa.08.4.us.4, %bb.ao ]
   %i.iw = load ptr, ptr %i.s, align 8, !nonnull !4, !noundef !4 ; 6 uses
-  %10 = load i64, ptr %i.t, align 8, !noundef !4  ; 9 uses
-  %i.ix = getelementptr inbounds nuw i8, ptr %i.iw, i64 %10
-  %i.iy = icmp samesign eq i64 %10, 0
+  %i.ix = getelementptr inbounds nuw i8, ptr %i.iw, i64 %15
+  %i.iy = icmp samesign eq i64 %15, 0
   br i1 %i.iy, label %._crit_edge192, label %iter.check
 
 iter.check:                                       ; preds = %.split177.us
   %i.iz = trunc i32 %2 to i8                      ; 3 uses
-  %min.iters.check = icmp ult i64 %10, 8
+  %min.iters.check = icmp ult i64 %15, 8
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check265 = icmp ult i64 %10, 32
+  %min.iters.check265 = icmp ult i64 %15, 32
   br i1 %min.iters.check265, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.ja = and i64 %10, 24
-  %n.vec = and i64 %10, -32                       ; 4 uses
+  %i.ja = and i64 %15, 24
+  %n.vec = and i64 %15, -32                       ; 4 uses
   %i.jb = getelementptr i8, ptr %i.iw, i64 %n.vec
   %broadcast.splatinsert = insertelement <16 x i8> poison, i8 %i.iz, i64 0
   %broadcast.splat = shufflevector <16 x i8> %broadcast.splatinsert, <16 x i8> poison, <16 x i32> zeroinitializer ; 2 uses
@@ -807,7 +825,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.jf, label %middle.block, label %vector.body, !llvm.loop !1316
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %10, %n.vec
+  %cmp.n = icmp eq i64 %15, %n.vec
   br i1 %cmp.n, label %._crit_edge192, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
@@ -816,7 +834,7 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec267 = and i64 %10, -8                     ; 3 uses
+  %n.vec267 = and i64 %15, -8                     ; 3 uses
   %i.jg = getelementptr i8, ptr %i.iw, i64 %n.vec267
   %broadcast.splatinsert268 = insertelement <8 x i8> poison, i8 %i.iz, i64 0
   %broadcast.splat269 = shufflevector <8 x i8> %broadcast.splatinsert268, <8 x i8> poison, <8 x i32> zeroinitializer
@@ -833,7 +851,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.ji, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !1317
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n274 = icmp eq i64 %10, %n.vec267
+  %cmp.n274 = icmp eq i64 %15, %n.vec267
   br i1 %cmp.n274, label %._crit_edge192, label %vec.epilog.scalar.ph.preheader
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
@@ -898,7 +916,7 @@ bb.as:                                            ; preds = %.lr.ph126.split
 
 .invoke:                                          ; preds = %.lr.ph121.split, %.lr.ph126.split, %.lr.ph134.us, %.lr.ph134.us.1, %.lr.ph134.us.2, %.lr.ph134.us.3, %.lr.ph134.us.4, %bb.i
   %i.kj = phi i64 [ %4, %bb.i ], [ %.sroa.044.0123, %.lr.ph126.split ], [ %.sroa.049.0129.us161.4, %.lr.ph134.us.4 ], [ %.sroa.049.0129.us161.2, %.lr.ph134.us.2 ], [ %.sroa.049.0129.us161.3, %.lr.ph134.us.3 ], [ %.sroa.049.0129.us161, %.lr.ph134.us ], [ %.sroa.049.0129.us161.1, %.lr.ph134.us.1 ], [ %.sroa.051.0120, %.lr.ph121.split ]
-  %i.kk = phi i64 [ %4, %bb.i ], [ %i.it, %.lr.ph126.split ], [ %9, %.lr.ph134.us.4 ], [ %7, %.lr.ph134.us.2 ], [ %8, %.lr.ph134.us.3 ], [ %5, %.lr.ph134.us ], [ %6, %.lr.ph134.us.1 ], [ %i.am, %.lr.ph121.split ]
+  %i.kk = phi i64 [ %4, %bb.i ], [ %i.it, %.lr.ph126.split ], [ %13, %.lr.ph134.us.4 ], [ %9, %.lr.ph134.us.2 ], [ %11, %.lr.ph134.us.3 ], [ %5, %.lr.ph134.us ], [ %7, %.lr.ph134.us.1 ], [ %i.am, %.lr.ph121.split ]
   %i.kl = phi ptr [ @27, %bb.i ], [ @30, %.lr.ph126.split ], [ @27, %.lr.ph134.us ], [ @27, %.lr.ph134.us.4 ], [ @27, %.lr.ph134.us.3 ], [ @27, %.lr.ph134.us.2 ], [ @27, %.lr.ph134.us.1 ], [ @26, %.lr.ph121.split ]
   invoke void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %i.kj, i64 noundef %i.kk, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.kl) #33
           to label %.cont unwind label %bb.g

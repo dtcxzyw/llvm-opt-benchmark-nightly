@@ -48,7 +48,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.11.0.extract.shift.i = lshr i64 %.val, 32 ; 2 uses
   %.sroa.11.0.extract.trunc.i = trunc nuw i64 %.sroa.11.0.extract.shift.i to i32 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
-  %i.h = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 10 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 11 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !46
   store i64 %.val, ptr %5, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 4
@@ -314,6 +314,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x, %bb.w
 
 .preheader.preheader.i:                           ; preds = %.preheader49.i
   %.pre110.pre.i = load i32, ptr %5, align 8, !tbaa !51
+  %.pre112.pre.i = load ptr, ptr %i.h, align 8, !tbaa !20
   br label %.preheader.i
 
 bb.aa:                                            ; preds = %_ZNSt15__new_allocatorIhE8allocateEmPKv.exit.i.i.i.i.i.i, %.noexc.i.i.i.i
@@ -322,6 +323,7 @@ bb.aa:                                            ; preds = %_ZNSt15__new_alloca
   br label %_ZN6BitmapD2Ev.exit123.i
 
 .preheader.i:                                     ; preds = %._crit_edge82.i, %.preheader.preheader.i
+  %.pre112.i = phi ptr [ %.pre112117.i, %._crit_edge82.i ], [ %.pre112.pre.i, %.preheader.preheader.i ] ; 2 uses
   %.pre110.i = phi i32 [ %.pre110112.i, %._crit_edge82.i ], [ %.pre110.pre.i, %.preheader.preheader.i ] ; 2 uses
   %.07383.i = phi i32 [ %i.dx, %._crit_edge82.i ], [ 0, %.preheader.preheader.i ] ; 6 uses
   %i.cm = call i32 @llvm.usub.sat.i32(i32 %.07383.i, i32 1) ; 4 uses
@@ -443,7 +445,9 @@ bb.an:                                            ; preds = %bb.am
   br i1 %exitcond104.not.i, label %._crit_edge84.split.i, label %.preheader.i, !llvm.loop !33
 
 bb.ao:                                            ; preds = %._crit_edge73.thread.i, %.preheader.i
+  %.pre112118.i = phi ptr [ %.pre112.i, %.preheader.i ], [ %.pre112117.i, %._crit_edge73.thread.i ] ; 2 uses
   %.pre110113.i = phi i32 [ %.pre110.i, %.preheader.i ], [ %.pre110112.i, %._crit_edge73.thread.i ] ; 2 uses
+  %7 = phi ptr [ %.pre112.i, %.preheader.i ], [ %8, %._crit_edge73.thread.i ] ; 6 uses
   %i.dy = phi i32 [ %.pre110.i, %.preheader.i ], [ %i.jg, %._crit_edge73.thread.i ] ; 6 uses
   %indvars.iv99.i = phi i64 [ 0, %.preheader.i ], [ %indvars.iv.next100.i, %._crit_edge73.thread.i ] ; 7 uses
   %i.dz = trunc nuw i64 %indvars.iv99.i to i32    ; 4 uses
@@ -455,7 +459,6 @@ bb.ao:                                            ; preds = %._crit_edge73.threa
   %i.ee = add i32 %i.ed, %i.dz                    ; 2 uses
   %i.ef = lshr i32 %i.ee, 3
   %i.eg = zext nneg i32 %i.ef to i64
-  %7 = load ptr, ptr %i.h, align 8, !tbaa !20     ; 4 uses
   %i.eh = getelementptr inbounds nuw i8, ptr %7, i64 %i.eg
   %i.ei = load i8, ptr %i.eh, align 1, !tbaa !18
   %i.ej = zext i8 %i.ei to i32
@@ -465,7 +468,7 @@ bb.ao:                                            ; preds = %._crit_edge73.threa
   %.not46.i = icmp eq i32 %i.em, 0
   %i.en = call i32 @llvm.usub.sat.i32(i32 %i.dz, i32 1)
   %i.eo = icmp ult i32 %i.en, %.sroa.020.0.extract.trunc.i
-  %or.cond.i = and i1 %i.eo, %.not46.i
+  %or.cond.i = and i1 %.not46.i, %i.eo
   br i1 %or.cond.i, label %.lr.ph.us.i, label %._crit_edge73.thread.i
 
 .lr.ph.us.i:                                      ; preds = %bb.ao
@@ -682,10 +685,13 @@ bb.ay:                                            ; preds = %._crit_edge73.i
   %i.jf = or i8 %i.jd, %i.je
   store i8 %i.jf, ptr %i.jc, align 1, !tbaa !18
   %.pre109.i = load i32, ptr %5, align 8, !tbaa !51 ; 2 uses
+  %.pre111.i = load ptr, ptr %i.h, align 8, !tbaa !20 ; 2 uses
   br label %._crit_edge73.thread.i
 
 ._crit_edge73.thread.i:                           ; preds = %bb.ay, %._crit_edge73.i, %bb.ao
+  %.pre112117.i = phi ptr [ %.pre112118.i, %._crit_edge73.i ], [ %.pre111.i, %bb.ay ], [ %.pre112118.i, %bb.ao ] ; 2 uses
   %.pre110112.i = phi i32 [ %.pre110113.i, %._crit_edge73.i ], [ %.pre109.i, %bb.ay ], [ %.pre110113.i, %bb.ao ] ; 2 uses
+  %8 = phi ptr [ %7, %._crit_edge73.i ], [ %.pre111.i, %bb.ay ], [ %7, %bb.ao ]
   %i.jg = phi i32 [ %i.dy, %._crit_edge73.i ], [ %.pre109.i, %bb.ay ], [ %i.dy, %bb.ao ]
   %indvars.iv.next100.i = add nuw nsw i64 %indvars.iv99.i, 1 ; 2 uses
   %exitcond103.not.i = icmp eq i64 %indvars.iv.next100.i, %i.ck

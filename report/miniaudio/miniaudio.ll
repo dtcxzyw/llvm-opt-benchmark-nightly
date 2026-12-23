@@ -205,7 +205,7 @@ ma_zero_memory_default.exit:                      ; preds = %bb.b, %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 88
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 %i.u
   %.pre169 = select i1 %.not81, ptr %i.v, ptr %i.w ; 3 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 4 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 5 uses
   store ptr %.pre169, ptr %i.x, align 8, !tbaa !972
   %i.y = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.z = load i64, ptr %i.y, align 8, !tbaa !990  ; 2 uses
@@ -383,7 +383,7 @@ ma_node_get_output_bus_count.exit:                ; preds = %ma_zero_memory_defa
 
 ma_node_get_output_bus_count.exit._crit_edge:     ; preds = %ma_node_get_output_bus_count.exit, %ma_node_get_output_bus_count.exit.us, %ma_node_get_output_bus_count.exit.preheader
   %i.cr = phi i32 [ %i.aw, %ma_node_get_output_bus_count.exit.us ], [ 0, %ma_node_get_output_bus_count.exit.preheader ], [ %i.co, %ma_node_get_output_bus_count.exit ]
-  %i.cs = load ptr, ptr %i.ak, align 8, !tbaa !986
+  %i.cs = load ptr, ptr %i.ak, align 8, !tbaa !986 ; 3 uses
   %.not84 = icmp eq ptr %i.cs, null
   br i1 %.not84, label %ma_node_input_bus_init.exit, label %ma_node_get_input_bus_count.exit99.preheader
 
@@ -393,7 +393,9 @@ ma_node_get_input_bus_count.exit99.preheader:     ; preds = %ma_node_get_output_
   br i1 %.not139, label %ma_node_get_output_bus_count.exit104.preheader, label %.lr.ph134
 
 .lr.ph134:                                        ; preds = %ma_node_get_input_bus_count.exit99.preheader
-  %i.cu = getelementptr inbounds nuw i8, ptr %3, i64 48
+  %i.cu = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
+  %.pre177.pre188 = load i16, ptr %i.cu, align 8, !tbaa !985
+  %.pre178.pre191 = load ptr, ptr %i.x, align 8, !tbaa !972
   br label %bb.h
 
 ma_node_get_output_bus_count.exit104.preheader.loopexit: ; preds = %ma_silence_pcm_frames.exit
@@ -401,22 +403,25 @@ ma_node_get_output_bus_count.exit104.preheader.loopexit: ; preds = %ma_silence_p
   br label %ma_node_get_output_bus_count.exit104.preheader
 
 ma_node_get_output_bus_count.exit104.preheader:   ; preds = %ma_node_get_output_bus_count.exit104.preheader.loopexit, %ma_node_get_input_bus_count.exit99.preheader
+  %.pre184 = phi i32 [ %i.ee, %ma_node_get_output_bus_count.exit104.preheader.loopexit ], [ 0, %ma_node_get_input_bus_count.exit99.preheader ]
+  %.pre182 = phi ptr [ %7, %ma_node_get_output_bus_count.exit104.preheader.loopexit ], [ %i.cs, %ma_node_get_input_bus_count.exit99.preheader ]
   %i.cv = phi i32 [ %.pre178.a, %ma_node_get_output_bus_count.exit104.preheader.loopexit ], [ %i.cr, %ma_node_get_input_bus_count.exit99.preheader ] ; 2 uses
   %.not140 = icmp eq i32 %i.cv, 0
   br i1 %.not140, label %ma_node_input_bus_init.exit, label %.lr.ph136
 
 .lr.ph136:                                        ; preds = %ma_node_get_output_bus_count.exit104.preheader
-  %i.cw = getelementptr inbounds nuw i8, ptr %3, i64 48
+  %i.cw = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
+  %.pre185.pre.pre196 = load i16, ptr %i.cw, align 8, !tbaa !985
   br label %bb.j
 
 bb.h:                                             ; preds = %.lr.ph134, %ma_silence_pcm_frames.exit
+  %.pre178 = phi ptr [ %.pre178.pre191, %.lr.ph134 ], [ %.pre178192, %ma_silence_pcm_frames.exit ] ; 7 uses
+  %.pre177 = phi i16 [ %.pre177.pre188, %.lr.ph134 ], [ %.pre177189, %ma_silence_pcm_frames.exit ] ; 2 uses
   %5 = phi i32 [ %i.ct, %.lr.ph134 ], [ %i.ee, %ma_silence_pcm_frames.exit ]
+  %6 = phi ptr [ %i.cs, %.lr.ph134 ], [ %7, %ma_silence_pcm_frames.exit ] ; 4 uses
   %indvars.iv159 = phi i64 [ 0, %.lr.ph134 ], [ %indvars.iv.next160, %ma_silence_pcm_frames.exit ] ; 6 uses
-  %6 = load ptr, ptr %i.ak, align 8, !tbaa !986   ; 3 uses
   %.not.i100 = icmp eq i64 %indvars.iv159, 0
-  %.pre175 = load i16, ptr %i.cu, align 8, !tbaa !985
-  %.pre176 = load ptr, ptr %i.x, align 8, !tbaa !972 ; 6 uses
-  %.pre183.a = zext i16 %.pre175 to i64           ; 6 uses
+  %.pre183.a = zext i16 %.pre177 to i64           ; 6 uses
   br i1 %.not.i100, label %ma_node_get_cached_input_ptr.exit, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %bb.h
@@ -432,25 +437,25 @@ bb.h:                                             ; preds = %.lr.ph134, %ma_sile
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i.preheader.new ], [ %indvars.iv.next.i.3, %.lr.ph.i ] ; 5 uses
   %.011.i = phi ptr [ %6, %.lr.ph.i.preheader.new ], [ %i.dr, %.lr.ph.i ]
   %niter = phi i64 [ 0, %.lr.ph.i.preheader.new ], [ %niter.next.3, %.lr.ph.i ]
-  %i.cy = getelementptr inbounds nuw [72 x i8], ptr %.pre176, i64 %indvars.iv.i
+  %i.cy = getelementptr inbounds nuw [72 x i8], ptr %.pre178, i64 %indvars.iv.i
   %i.cz = getelementptr i8, ptr %i.cy, i64 64
   %.val.i = load i8, ptr %i.cz, align 8, !tbaa !988
   %i.da = zext i8 %.val.i to i64
   %i.db = mul nuw nsw i64 %i.da, %.pre183.a
   %i.dc = getelementptr inbounds nuw [4 x i8], ptr %.011.i, i64 %i.db
-  %i.dd = getelementptr inbounds nuw [72 x i8], ptr %.pre176, i64 %indvars.iv.i
+  %i.dd = getelementptr inbounds nuw [72 x i8], ptr %.pre178, i64 %indvars.iv.i
   %i.de = getelementptr i8, ptr %i.dd, i64 136
   %.val.i.1 = load i8, ptr %i.de, align 8, !tbaa !988
   %i.df = zext i8 %.val.i.1 to i64
   %i.dg = mul nuw nsw i64 %i.df, %.pre183.a
   %i.dh = getelementptr inbounds nuw [4 x i8], ptr %i.dc, i64 %i.dg
-  %i.di = getelementptr inbounds nuw [72 x i8], ptr %.pre176, i64 %indvars.iv.i
+  %i.di = getelementptr inbounds nuw [72 x i8], ptr %.pre178, i64 %indvars.iv.i
   %i.dj = getelementptr i8, ptr %i.di, i64 208
   %.val.i.2 = load i8, ptr %i.dj, align 8, !tbaa !988
   %i.dk = zext i8 %.val.i.2 to i64
   %i.dl = mul nuw nsw i64 %i.dk, %.pre183.a
   %i.dm = getelementptr inbounds nuw [4 x i8], ptr %i.dh, i64 %i.dl
-  %i.dn = getelementptr inbounds nuw [72 x i8], ptr %.pre176, i64 %indvars.iv.i
+  %i.dn = getelementptr inbounds nuw [72 x i8], ptr %.pre178, i64 %indvars.iv.i
   %i.do = getelementptr i8, ptr %i.dn, i64 280
   %.val.i.3 = load i8, ptr %i.do, align 8, !tbaa !988
   %i.dp = zext i8 %.val.i.3 to i64
@@ -476,7 +481,7 @@ ma_node_get_cached_input_ptr.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i
   %indvars.iv.i.epil = phi i64 [ %indvars.iv.next.i.epil, %.lr.ph.i.epil ], [ %indvars.iv.i.epil.init, %.lr.ph.i.epil.preheader ] ; 2 uses
   %.011.i.epil = phi ptr [ %i.dw, %.lr.ph.i.epil ], [ %.011.i.epil.init, %.lr.ph.i.epil.preheader ]
   %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.i.epil ], [ 0, %.lr.ph.i.epil.preheader ]
-  %i.ds = getelementptr inbounds nuw [72 x i8], ptr %.pre176, i64 %indvars.iv.i.epil
+  %i.ds = getelementptr inbounds nuw [72 x i8], ptr %.pre178, i64 %indvars.iv.i.epil
   %i.dt = getelementptr i8, ptr %i.ds, i64 64
   %.val.i.epil = load i8, ptr %i.dt, align 8, !tbaa !988
   %i.du = zext i8 %.val.i.epil to i64
@@ -489,7 +494,7 @@ ma_node_get_cached_input_ptr.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i
 
 ma_node_get_cached_input_ptr.exit:                ; preds = %ma_node_get_cached_input_ptr.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %bb.h
   %.0.lcssa.i = phi ptr [ %6, %bb.h ], [ %i.dr, %ma_node_get_cached_input_ptr.exit.loopexit.unr-lcssa ], [ %i.dw, %.lr.ph.i.epil ]
-  %i.dx = getelementptr inbounds nuw [72 x i8], ptr %.pre176, i64 %indvars.iv159
+  %i.dx = getelementptr inbounds nuw [72 x i8], ptr %.pre178, i64 %indvars.iv159
   %i.dy = getelementptr i8, ptr %i.dx, i64 64
   %.val89 = load i8, ptr %i.dy, align 8, !tbaa !988
   %i.dz = zext i8 %.val89 to i64
@@ -516,27 +521,33 @@ ma_zero_memory_default.exit.i.i:                  ; preds = %bb.i, %.lr.ph.i101
   br i1 %.not.i.i, label %ma_silence_pcm_frames.exit.loopexit, label %.lr.ph.i101, !llvm.loop !7
 
 ma_silence_pcm_frames.exit.loopexit:              ; preds = %ma_zero_memory_default.exit.i.i
+  %.pre175 = load ptr, ptr %i.ak, align 8, !tbaa !986
   %.pre177.a = load i32, ptr %i.p, align 8, !tbaa !971
+  %.pre177.pre = load i16, ptr %i.cu, align 8, !tbaa !985
+  %.pre178.pre = load ptr, ptr %i.x, align 8, !tbaa !972
   br label %ma_silence_pcm_frames.exit
 
 ma_silence_pcm_frames.exit:                       ; preds = %ma_silence_pcm_frames.exit.loopexit, %ma_node_get_cached_input_ptr.exit
-  %i.ee = phi i32 [ %.pre177.a, %ma_silence_pcm_frames.exit.loopexit ], [ %5, %ma_node_get_cached_input_ptr.exit ] ; 2 uses
+  %.pre178192 = phi ptr [ %.pre178.pre, %ma_silence_pcm_frames.exit.loopexit ], [ %.pre178, %ma_node_get_cached_input_ptr.exit ]
+  %.pre177189 = phi i16 [ %.pre177.pre, %ma_silence_pcm_frames.exit.loopexit ], [ %.pre177, %ma_node_get_cached_input_ptr.exit ]
+  %i.ee = phi i32 [ %.pre177.a, %ma_silence_pcm_frames.exit.loopexit ], [ %5, %ma_node_get_cached_input_ptr.exit ] ; 3 uses
+  %7 = phi ptr [ %.pre175, %ma_silence_pcm_frames.exit.loopexit ], [ %6, %ma_node_get_cached_input_ptr.exit ] ; 2 uses
   %indvars.iv.next160 = add nuw nsw i64 %indvars.iv159, 1 ; 2 uses
   %i.ef = zext i32 %i.ee to i64
   %i.eg = icmp samesign ult i64 %indvars.iv.next160, %i.ef
   br i1 %i.eg, label %bb.h, label %ma_node_get_output_bus_count.exit104.preheader.loopexit, !llvm.loop !2725
 
 bb.j:                                             ; preds = %.lr.ph136, %ma_silence_pcm_frames.exit121
-  %7 = phi i32 [ %i.cv, %.lr.ph136 ], [ %i.gq, %ma_silence_pcm_frames.exit121 ]
+  %.pre185.pre = phi i16 [ %.pre185.pre.pre196, %.lr.ph136 ], [ %.pre185.pre197, %ma_silence_pcm_frames.exit121 ] ; 3 uses
+  %8 = phi i32 [ %i.cv, %.lr.ph136 ], [ %11, %ma_silence_pcm_frames.exit121 ]
+  %9 = phi i32 [ %.pre184, %.lr.ph136 ], [ %i.gq, %ma_silence_pcm_frames.exit121 ] ; 4 uses
+  %10 = phi ptr [ %.pre182, %.lr.ph136 ], [ %12, %ma_silence_pcm_frames.exit121 ] ; 4 uses
   %indvars.iv162 = phi i64 [ 0, %.lr.ph136 ], [ %indvars.iv.next163, %ma_silence_pcm_frames.exit121 ] ; 6 uses
-  %8 = load ptr, ptr %i.ak, align 8, !tbaa !986   ; 3 uses
-  %9 = load i32, ptr %i.p, align 8, !tbaa !971    ; 3 uses
   %.not.i105 = icmp eq i32 %9, 0
-  %.pre179.pre = load i16, ptr %i.cw, align 8, !tbaa !985 ; 2 uses
   br i1 %.not.i105, label %.preheader.i, label %.lr.ph.i106
 
 .lr.ph.i106:                                      ; preds = %bb.j
-  %i.eh = zext i16 %.pre179.pre to i64            ; 5 uses
+  %i.eh = zext i16 %.pre185.pre to i64            ; 5 uses
   %i.ei = load ptr, ptr %i.x, align 8, !tbaa !972 ; 5 uses
   %wide.trip.count.i107 = zext i32 %9 to i64      ; 2 uses
   %xtraiter231 = and i64 %wide.trip.count.i107, 3 ; 3 uses
@@ -553,7 +564,7 @@ bb.j:                                             ; preds = %.lr.ph136, %ma_sile
 
 .epil.preheader:                                  ; preds = %.preheader.i.loopexit.unr-lcssa, %.lr.ph.i106
   %indvars.iv.i108.epil.init = phi i64 [ 0, %.lr.ph.i106 ], [ %indvars.iv.next.i110.3, %.preheader.i.loopexit.unr-lcssa ]
-  %.020.i.epil.init = phi ptr [ %8, %.lr.ph.i106 ], [ %i.fj, %.preheader.i.loopexit.unr-lcssa ]
+  %.020.i.epil.init = phi ptr [ %10, %.lr.ph.i106 ], [ %i.fj, %.preheader.i.loopexit.unr-lcssa ]
   %lcmp.mod235 = icmp ne i64 %xtraiter231, 0
   tail call void @llvm.assume(i1 %lcmp.mod235)
   br label %bb.k
@@ -574,10 +585,10 @@ bb.k:                                             ; preds = %bb.k, %.epil.prehea
   br i1 %epil.iter232.cmp.not, label %.preheader.i, label %bb.k, !llvm.loop !2726
 
 .preheader.i:                                     ; preds = %.preheader.i.loopexit.unr-lcssa, %bb.k, %bb.j
-  %.0.lcssa.i112 = phi ptr [ %8, %bb.j ], [ %i.fj, %.preheader.i.loopexit.unr-lcssa ], [ %i.eo, %bb.k ] ; 3 uses
+  %.0.lcssa.i112 = phi ptr [ %10, %bb.j ], [ %i.fj, %.preheader.i.loopexit.unr-lcssa ], [ %i.eo, %bb.k ] ; 3 uses
   %.not25.i = icmp eq i64 %indvars.iv162, 0
   %.pre180 = load ptr, ptr %i.ac, align 8, !tbaa !976 ; 6 uses
-  %.pre182.a = zext i16 %.pre179.pre to i64       ; 6 uses
+  %.pre182.a = zext i16 %.pre185.pre to i64       ; 6 uses
   br i1 %.not25.i, label %ma_node_get_cached_output_ptr.exit, label %.lr.ph23.i.preheader
 
 .lr.ph23.i.preheader:                             ; preds = %.preheader.i
@@ -591,7 +602,7 @@ bb.k:                                             ; preds = %bb.k, %.epil.prehea
 
 bb.l:                                             ; preds = %bb.l, %.lr.ph.i106.new
   %indvars.iv.i108 = phi i64 [ 0, %.lr.ph.i106.new ], [ %indvars.iv.next.i110.3, %bb.l ] ; 5 uses
-  %.020.i = phi ptr [ %8, %.lr.ph.i106.new ], [ %i.fj, %bb.l ]
+  %.020.i = phi ptr [ %10, %.lr.ph.i106.new ], [ %i.fj, %bb.l ]
   %niter237 = phi i64 [ 0, %.lr.ph.i106.new ], [ %niter237.next.3, %bb.l ]
   %i.eq = getelementptr inbounds nuw [72 x i8], ptr %i.ei, i64 %indvars.iv.i108
   %i.er = getelementptr i8, ptr %i.eq, i64 64
@@ -710,13 +721,19 @@ ma_zero_memory_default.exit.i.i119:               ; preds = %bb.m, %.lr.ph.i114
   br i1 %.not.i.i120, label %ma_silence_pcm_frames.exit121.loopexit, label %.lr.ph.i114, !llvm.loop !7
 
 ma_silence_pcm_frames.exit121.loopexit:           ; preds = %ma_zero_memory_default.exit.i.i119
+  %.pre181 = load ptr, ptr %i.ak, align 8, !tbaa !986
+  %.pre183 = load i32, ptr %i.p, align 8, !tbaa !971
   %.pre181.a = load i32, ptr %i.s, align 4, !tbaa !970
+  %.pre185.pre.pre = load i16, ptr %i.cw, align 8, !tbaa !985
   br label %ma_silence_pcm_frames.exit121
 
 ma_silence_pcm_frames.exit121:                    ; preds = %ma_silence_pcm_frames.exit121.loopexit, %ma_node_get_cached_output_ptr.exit
-  %i.gq = phi i32 [ %.pre181.a, %ma_silence_pcm_frames.exit121.loopexit ], [ %7, %ma_node_get_cached_output_ptr.exit ] ; 2 uses
+  %.pre185.pre197 = phi i16 [ %.pre185.pre.pre, %ma_silence_pcm_frames.exit121.loopexit ], [ %.pre185.pre, %ma_node_get_cached_output_ptr.exit ]
+  %11 = phi i32 [ %.pre181.a, %ma_silence_pcm_frames.exit121.loopexit ], [ %8, %ma_node_get_cached_output_ptr.exit ] ; 2 uses
+  %i.gq = phi i32 [ %.pre183, %ma_silence_pcm_frames.exit121.loopexit ], [ %9, %ma_node_get_cached_output_ptr.exit ]
+  %12 = phi ptr [ %.pre181, %ma_silence_pcm_frames.exit121.loopexit ], [ %10, %ma_node_get_cached_output_ptr.exit ]
   %indvars.iv.next163 = add nuw nsw i64 %indvars.iv162, 1 ; 2 uses
-  %i.gr = zext i32 %i.gq to i64
+  %i.gr = zext i32 %11 to i64
   %i.gs = icmp samesign ult i64 %indvars.iv.next163, %i.gr
   br i1 %i.gs, label %bb.j, label %ma_node_input_bus_init.exit, !llvm.loop !2728
 

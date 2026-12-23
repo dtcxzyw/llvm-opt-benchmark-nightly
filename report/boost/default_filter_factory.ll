@@ -205,19 +205,20 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader
   %i.b = ptrtoint ptr %0 to i64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %.pre21 = load ptr, ptr %0, align 8, !tbaa !135
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.e
+  %2 = phi ptr [ %.pre21, %.lr.ph ], [ %3, %bb.e ]
   %.019 = phi ptr [ %.016, %.lr.ph ], [ %.0, %bb.e ] ; 8 uses
   %.pn18 = phi ptr [ %0, %.lr.ph ], [ %.019, %bb.e ] ; 5 uses
-  %i.d = load ptr, ptr %.019, align 8             ; 2 uses
+  %i.d = load ptr, ptr %.019, align 8             ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !155  ; 2 uses
   %i.g = load i8, ptr %i.f, align 1, !tbaa !51
   %i.h = icmp eq i8 %i.g, 42
   %.idx.i.i.i.i.i.i = zext i1 %i.h to i64
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 %.idx.i.i.i.i.i.i ; 4 uses
-  %2 = load ptr, ptr %0, align 8, !tbaa !135
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !155  ; 2 uses
   %i.l = load i8, ptr %i.k, align 1, !tbaa !51
@@ -369,9 +370,11 @@ _ZSt25__unguarded_linear_insertIPSt4pairIN5boost9typeindex14stl_type_indexEPvEN9
   store i64 %i.o, ptr %.09.lcssa.i, align 8
   %i.cc = getelementptr inbounds nuw i8, ptr %.09.lcssa.i, i64 8
   store ptr %.sroa.5.0.copyload.i, ptr %i.cc, align 8, !tbaa !137
+  %.pre = load ptr, ptr %0, align 8, !tbaa !135
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZSt13move_backwardIPSt4pairIN5boost9typeindex14stl_type_indexEPvES6_ET0_T_S8_S7_.exit, %_ZSt25__unguarded_linear_insertIPSt4pairIN5boost9typeindex14stl_type_indexEPvEN9__gnu_cxx5__ops14_Val_comp_iterINS1_3log11v2_mt_posix3aux21dispatching_map_orderEEEEvT_T0_.exit
+  %3 = phi ptr [ %i.d, %_ZSt13move_backwardIPSt4pairIN5boost9typeindex14stl_type_indexEPvES6_ET0_T_S8_S7_.exit ], [ %.pre, %_ZSt25__unguarded_linear_insertIPSt4pairIN5boost9typeindex14stl_type_indexEPvEN9__gnu_cxx5__ops14_Val_comp_iterINS1_3log11v2_mt_posix3aux21dispatching_map_orderEEEEvT_T0_.exit ]
   %.0 = getelementptr inbounds nuw i8, ptr %.019, i64 16 ; 2 uses
   %.not = icmp eq ptr %.0, %1
   br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !296

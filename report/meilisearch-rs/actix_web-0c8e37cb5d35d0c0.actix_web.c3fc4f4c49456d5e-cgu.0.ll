@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %bb.a
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 2232 ; 23 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 2200 ; 9 uses
   %.ptr36.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1792 ; 3 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 1904 ; 4 uses
-  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 1912 ; 4 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 1904 ; 5 uses
+  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 1912 ; 5 uses
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 2160 ; 7 uses
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 2168 ; 7 uses
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 2144 ; 6 uses
@@ -609,15 +609,20 @@ bb.es:                                            ; preds = %.noexc29.i.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.ptr36.i.i.i.i.i.i, i8 0, i64 32, i1 false), !alias.scope !3806
   %i.vq = load i32, ptr %i.aq, align 8, !alias.scope !3806, !noundef !42 ; 2 uses
   %.not.i170.i.i.i.i.i = icmp eq i32 %i.vq, 0
-  br i1 %.not.i170.i.i.i.i.i, label %_ZN19brotli_decompressor6decode30DetectTrivialLiteralBlockTypes17ha80a564e7966400bE.exit.i.i.i.i.i, label %.lr.ph.i171.i.i.i.i.i.a
+  br i1 %.not.i170.i.i.i.i.i, label %_ZN19brotli_decompressor6decode30DetectTrivialLiteralBlockTypes17ha80a564e7966400bE.exit.i.i.i.i.i, label %.lr.ph.i171.i.i.i.i.i
 
-.lr.ph.i171.i.i.i.i.i.a:                          ; preds = %bb.es, %bb.ey
-  %i.vr = phi i32 [ %i.wg, %bb.ey ], [ %i.vq, %bb.es ]
-  %.sroa.01.074.i.i.i.i.i.i.a = phi i64 [ %i.wh, %bb.ey ], [ 0, %bb.es ] ; 5 uses
-  %1 = shl nuw nsw i64 %.sroa.01.074.i.i.i.i.i.i.a, 6 ; 4 uses
-  %.val44.i.i.i.i.i.i = load ptr, ptr %i.ar, align 8, !alias.scope !3806, !nonnull !42, !align !52, !noundef !42 ; 5 uses
-  %.val45.i.i.i.i.i.i = load i64, ptr %i.as, align 8, !alias.scope !3806, !noundef !42 ; 10 uses
-  %i.vs = icmp ult i64 %1, %.val45.i.i.i.i.i.i
+.lr.ph.i171.i.i.i.i.i:                            ; preds = %bb.es
+  %.val44.pre103.i.i.i.i.i.i = load ptr, ptr %i.ar, align 8, !alias.scope !3806
+  %.val45.pre106.i.i.i.i.i.i = load i64, ptr %i.as, align 8, !alias.scope !3806
+  br label %.lr.ph.i171.i.i.i.i.i.a
+
+.lr.ph.i171.i.i.i.i.i.a:                          ; preds = %bb.ey, %.lr.ph.i171.i.i.i.i.i
+  %i.vr = phi i32 [ %i.vq, %.lr.ph.i171.i.i.i.i.i ], [ %i.wg, %bb.ey ]
+  %.sroa.01.074.i.i.i.i.i.i.a = phi i64 [ %.val45.pre106.i.i.i.i.i.i, %.lr.ph.i171.i.i.i.i.i ], [ %.val45107.i.i.i.i.i.i, %bb.ey ] ; 11 uses
+  %.val44.i.i.i.i.i.i = phi ptr [ %.val44.pre103.i.i.i.i.i.i, %.lr.ph.i171.i.i.i.i.i ], [ %.val44104.i.i.i.i.i.i, %bb.ey ] ; 6 uses
+  %.sroa.01.074.i.i.i.i.i.i = phi i64 [ 0, %.lr.ph.i171.i.i.i.i.i ], [ %i.wh, %bb.ey ] ; 5 uses
+  %1 = shl nuw nsw i64 %.sroa.01.074.i.i.i.i.i.i, 6 ; 4 uses
+  %i.vs = icmp ult i64 %1, %.sroa.01.074.i.i.i.i.i.i.a
   br i1 %i.vs, label %bb.et, label %.invoke1500.i.i
 
 bb.et:                                            ; preds = %.lr.ph.i171.i.i.i.i.i.a
@@ -633,28 +638,32 @@ bb.ev:                                            ; preds = %bb.fc, %bb.et
   %.sroa.06.073.i.i.i.i.i.i = phi i64 [ 0, %bb.et ], [ %i.xg, %bb.fc ]
   %.sroa.011.072.i.i.i.i.i.i = phi i64 [ 0, %bb.et ], [ %i.xh, %bb.fc ] ; 3 uses
   %i.vw = or disjoint i64 %.sroa.011.072.i.i.i.i.i.i, %1 ; 6 uses
-  %i.vx = icmp ult i64 %i.vw, %.val45.i.i.i.i.i.i
+  %i.vx = icmp ult i64 %i.vw, %.sroa.01.074.i.i.i.i.i.i.a
   br i1 %i.vx, label %bb.ez, label %.invoke1500.i.i
 
 bb.ew:                                            ; preds = %bb.eu
-  %i.vy = lshr i64 %.sroa.01.074.i.i.i.i.i.i.a, 5 ; 2 uses
-  %i.vz = icmp samesign ult i64 %.sroa.01.074.i.i.i.i.i.i.a, 256
+  %i.vy = lshr i64 %.sroa.01.074.i.i.i.i.i.i, 5   ; 2 uses
+  %i.vz = icmp samesign ult i64 %.sroa.01.074.i.i.i.i.i.i, 256
   br i1 %i.vz, label %bb.ex, label %.invoke1500.i.i
 
 bb.ex:                                            ; preds = %bb.ew
-  %i.wa = trunc nuw nsw i64 %.sroa.01.074.i.i.i.i.i.i.a to i32
+  %i.wa = trunc nuw nsw i64 %.sroa.01.074.i.i.i.i.i.i to i32
   %i.wb = and i32 %i.wa, 31
   %i.wc = shl nuw i32 1, %i.wb
   %i.wd = getelementptr inbounds nuw [4 x i8], ptr %.ptr36.i.i.i.i.i.i, i64 %i.vy ; 2 uses
   %i.we = load i32, ptr %i.wd, align 4, !alias.scope !3806, !noundef !42
   %i.wf = or i32 %i.we, %i.wc
   store i32 %i.wf, ptr %i.wd, align 4, !alias.scope !3806
+  %.val44.pre.i.i.i.i.i.i = load ptr, ptr %i.ar, align 8, !alias.scope !3806
+  %.val45.pre.i.i.i.i.i.i = load i64, ptr %i.as, align 8, !alias.scope !3806
   %.pre.i.i.i.i.i.i = load i32, ptr %i.aq, align 8, !alias.scope !3806
   br label %bb.ey
 
 bb.ey:                                            ; preds = %bb.ex, %bb.eu
   %i.wg = phi i32 [ %i.vr, %bb.eu ], [ %.pre.i.i.i.i.i.i, %bb.ex ] ; 2 uses
-  %i.wh = add nuw nsw i64 %.sroa.01.074.i.i.i.i.i.i.a, 1 ; 2 uses
+  %.val45107.i.i.i.i.i.i = phi i64 [ %.sroa.01.074.i.i.i.i.i.i.a, %bb.eu ], [ %.val45.pre.i.i.i.i.i.i, %bb.ex ]
+  %.val44104.i.i.i.i.i.i = phi ptr [ %.val44.i.i.i.i.i.i, %bb.eu ], [ %.val44.pre.i.i.i.i.i.i, %bb.ex ]
+  %i.wh = add nuw nsw i64 %.sroa.01.074.i.i.i.i.i.i, 1 ; 2 uses
   %i.wi = zext i32 %i.wg to i64
   %i.wj = icmp samesign ult i64 %i.wh, %i.wi
   br i1 %i.wj, label %.lr.ph.i171.i.i.i.i.i.a, label %_ZN19brotli_decompressor6decode30DetectTrivialLiteralBlockTypes17ha80a564e7966400bE.exit.i.i.i.i.i
@@ -663,19 +672,19 @@ bb.ez:                                            ; preds = %bb.ev
   %i.wk = getelementptr inbounds nuw i8, ptr %.val44.i.i.i.i.i.i, i64 %i.vw
   %i.wl = load i8, ptr %i.wk, align 1, !noalias !3807, !noundef !42
   %i.wm = or disjoint i64 %i.vw, 1                ; 3 uses
-  %i.wn = icmp ult i64 %i.wm, %.val45.i.i.i.i.i.i
+  %i.wn = icmp ult i64 %i.wm, %.sroa.01.074.i.i.i.i.i.i.a
   br i1 %i.wn, label %bb.fa, label %.invoke1500.i.i
 
 bb.fa:                                            ; preds = %bb.ez
   %i.wo = getelementptr inbounds nuw i8, ptr %.val44.i.i.i.i.i.i, i64 %i.wm
   %i.wp = load i8, ptr %i.wo, align 1, !noalias !3807, !noundef !42
   %i.wq = or disjoint i64 %i.vw, 2                ; 3 uses
-  %i.wr = icmp ult i64 %i.wq, %.val45.i.i.i.i.i.i
+  %i.wr = icmp ult i64 %i.wq, %.sroa.01.074.i.i.i.i.i.i.a
   br i1 %i.wr, label %bb.fb, label %.invoke1500.i.i
 
 bb.fb:                                            ; preds = %bb.fa
   %i.ws = or disjoint i64 %i.vw, 3                ; 3 uses
-  %i.wt = icmp ult i64 %i.ws, %.val45.i.i.i.i.i.i
+  %i.wt = icmp ult i64 %i.ws, %.sroa.01.074.i.i.i.i.i.i.a
   br i1 %i.wt, label %bb.fc, label %.invoke1500.i.i
 
 bb.fc:                                            ; preds = %bb.fb
@@ -900,7 +909,7 @@ bb.fu:                                            ; preds = %bb.fr
 
 .invoke1500.i.i:                                  ; preds = %bb.fu, %bb.fk, %bb.fj, %bb.fi, %bb.eq, %bb.eo, %bb.ea, %bb.dz, %bb.dw, %bb.ew, %.lr.ph.i171.i.i.i.i.i.a, %bb.fb, %bb.fa, %bb.ez, %bb.ev, %bb.fs
   %i.zl = phi i64 [ %i.uz, %bb.eo ], [ %i.zh, %bb.fs ], [ %i.vy, %bb.ew ], [ %i.ws, %bb.fb ], [ %i.to, %bb.ea ], [ %i.wq, %bb.fa ], [ %i.wm, %bb.ez ], [ %i.vw, %bb.ev ], [ %1, %.lr.ph.i171.i.i.i.i.i.a ], [ %i.ti, %bb.dz ], [ %i.tc, %bb.dw ], [ %i.ye, %bb.fj ], [ %i.yf, %bb.fi ], [ %i.yc, %bb.fk ], [ %i.vj, %bb.eq ], [ %i.db, %bb.fu ]
-  %i.zm = phi i64 [ 26, %bb.eo ], [ 0, %bb.fs ], [ 8, %bb.ew ], [ %.val45.i.i.i.i.i.i, %bb.fb ], [ 3, %bb.ea ], [ %.val45.i.i.i.i.i.i, %bb.ev ], [ %.val45.i.i.i.i.i.i, %bb.ez ], [ %.val45.i.i.i.i.i.i, %bb.fa ], [ %.val45.i.i.i.i.i.i, %.lr.ph.i171.i.i.i.i.i.a ], [ 3, %bb.dw ], [ 3, %bb.dz ], [ %.val9.i.i.i.i.i, %bb.fj ], [ 8, %bb.fi ], [ %.val7.i.i.i.i.i, %bb.fk ], [ 3, %bb.eq ], [ 0, %bb.fu ]
+  %i.zm = phi i64 [ 26, %bb.eo ], [ 0, %bb.fs ], [ 8, %bb.ew ], [ %.sroa.01.074.i.i.i.i.i.i.a, %bb.fb ], [ 3, %bb.ea ], [ %.sroa.01.074.i.i.i.i.i.i.a, %bb.ev ], [ %.sroa.01.074.i.i.i.i.i.i.a, %bb.ez ], [ %.sroa.01.074.i.i.i.i.i.i.a, %bb.fa ], [ %.sroa.01.074.i.i.i.i.i.i.a, %.lr.ph.i171.i.i.i.i.i.a ], [ 3, %bb.dw ], [ 3, %bb.dz ], [ %.val9.i.i.i.i.i, %bb.fj ], [ 8, %bb.fi ], [ %.val7.i.i.i.i.i, %bb.fk ], [ 3, %bb.eq ], [ 0, %bb.fu ]
   %i.zn = phi ptr [ @244, %bb.eo ], [ @208, %bb.fs ], [ @248, %bb.ew ], [ @252, %bb.fb ], [ @204, %bb.ea ], [ @251, %bb.fa ], [ @250, %bb.ez ], [ @249, %bb.ev ], [ @247, %.lr.ph.i171.i.i.i.i.i.a ], [ @203, %bb.dz ], [ @202, %bb.dw ], [ @212, %bb.fj ], [ @211, %bb.fi ], [ @213, %bb.fk ], [ @206, %bb.eq ], [ @209, %bb.fu ]
   invoke void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %i.zl, i64 noundef %i.zm, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.zn) #52
           to label %.cont1501.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexi1486, !noalias !3756

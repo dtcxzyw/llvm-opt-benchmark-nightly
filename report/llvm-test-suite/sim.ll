@@ -204,18 +204,20 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ii = zext nneg i32 %.tr313399 to i64
   %i.ij = sext i32 %i.if to i64
   %i.ik = zext nneg i32 %i.eb to i64
+  %.pre475 = load i32, ptr %i.gr, align 4, !tbaa !11
   %invariant.gep498 = getelementptr [8 x i8], ptr %i.ie, i64 %i.ij
   br label %.lr.ph371
 
 .loopexit:                                        ; preds = %.thread301
+  %.pre474 = load i32, ptr %i.gr, align 4, !tbaa !11 ; 2 uses
   %.not277.not = icmp sgt i64 %indvars.iv.next453, %i.ik
   br i1 %.not277.not, label %.lr.ph371, label %.lr.ph386.preheader, !llvm.loop !165
 
 .lr.ph371:                                        ; preds = %.loopexit, %.lr.ph379
+  %6 = phi i32 [ %.pre475, %.lr.ph379 ], [ %.pre474, %.loopexit ]
   %indvars.iv452 = phi i64 [ %i.ii, %.lr.ph379 ], [ %indvars.iv.next453, %.loopexit ] ; 3 uses
   %.3376 = phi i32 [ %i.b, %.lr.ph379 ], [ %i.il, %.loopexit ]
   %indvars.iv.next453 = add nsw i64 %indvars.iv452, -1 ; 2 uses
-  %6 = load i32, ptr %i.gr, align 4, !tbaa !11
   %i.il = sub nsw i32 %.3376, %i.ia               ; 4 uses
   store i32 %i.il, ptr %i.gr, align 4, !tbaa !11
   %i.im = getelementptr inbounds nuw i8, ptr %.tr397, i64 %indvars.iv452
@@ -285,9 +287,8 @@ bb.af:                                            ; preds = %.lr.ph363, %bb.ae
   br i1 %i.jk, label %bb.ad, label %.loopexit, !llvm.loop !167
 
 .lr.ph386.preheader:                              ; preds = %.loopexit
-  %7 = load i32, ptr %i.gr, align 4, !tbaa !11
   %i.jl = getelementptr inbounds nuw [4 x i8], ptr %i.id, i64 %i.gq
-  store i32 %7, ptr %i.jl, align 4, !tbaa !11
+  store i32 %.pre474, ptr %i.jl, align 4, !tbaa !11
   %i.jm = load i32, ptr %i.gp, align 4, !tbaa !11
   %i.jn = add nsw i32 %i.jm, %i.fp
   %i.jo = add nuw i32 %.tr314400, 1

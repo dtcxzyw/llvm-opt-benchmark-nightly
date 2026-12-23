@@ -205,11 +205,12 @@ _ZNK4absl12lts_2025051216strings_internal8SplitterINS0_6ByCharENS0_14SkipWhitesp
   br i1 %.not3.i113.i, label %.lr.ph114.i, label %.loopexit
 
 .lr.ph114.i:                                      ; preds = %_ZNK4absl12lts_2025051216strings_internal8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEE5beginEv.exit.i
-  %i.cm = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
+  %i.cm = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.co = getelementptr inbounds nuw i8, ptr %4, i64 40
   %.sroa.7.0.copyload.pre.i = load ptr, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !54
+  %.sroa.066.0.copyload.i.pre50 = load i64, ptr %i.cm, align 8, !tbaa !41
   br label %bb.p
 
 .loopexit.split-lp80.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.h, %bb.g
@@ -227,8 +228,8 @@ _ZNK4absl12lts_2025051216strings_internal8SplitterINS0_6ByCharENS0_14SkipWhitesp
 bb.p:                                             ; preds = %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i, %.lr.ph114.i
   %.pre148.i.pre51 = phi i64 [ %i.ck, %.lr.ph114.i ], [ %.pre148.i.pre52, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i ] ; 3 uses
   %i.cp = phi i32 [ %i.ci, %.lr.ph114.i ], [ %i.iu, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i ]
+  %.sroa.066.0.copyload.i = phi i64 [ %.sroa.066.0.copyload.i.pre50, %.lr.ph114.i ], [ %.sroa.066.0.copyload.i51, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i ] ; 6 uses
   %.sroa.7.0.copyload.i = phi ptr [ %.sroa.7.0.copyload.pre.i, %.lr.ph114.i ], [ %.sroa.7.0.copyload145.i, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i ] ; 5 uses
-  %.sroa.066.0.copyload.i = load i64, ptr %i.cm, align 8, !tbaa !41 ; 3 uses
   %i.cq = icmp eq i64 %.sroa.066.0.copyload.i, 0
   br i1 %i.cq, label %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i.i
 
@@ -311,11 +312,13 @@ bb.t:                                             ; preds = %_ZNSt11char_traitsI
 _ZNSt14_Bit_referenceaSEb.exit51.sink.split.i:    ; preds = %bb.s, %bb.r
   %.sink.i = phi i64 [ %i.dq, %bb.s ], [ %i.dn, %bb.r ]
   store i64 %.sink.i, ptr %storemerge.i.i.i.i.i48.i, align 8, !tbaa !41
+  %.sroa.066.0.copyload.i.pre = load i64, ptr %i.cm, align 8, !tbaa !41
   %.pre148.i.pre.pre = load i64, ptr %4, align 8
   br label %_ZNSt14_Bit_referenceaSEb.exit51.i
 
 _ZNSt14_Bit_referenceaSEb.exit51.i:               ; preds = %bb.t, %bb.q, %_ZNSt14_Bit_referenceaSEb.exit51.sink.split.i, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i
   %.pre148.i.pre = phi i64 [ %.pre148.i.pre51, %bb.q ], [ %.pre148.i.pre51, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i ], [ %.pre148.i.pre.pre, %_ZNSt14_Bit_referenceaSEb.exit51.sink.split.i ], [ %.pre148.i.pre51, %bb.t ] ; 2 uses
+  %.sroa.066.0.copyload.i53 = phi i64 [ %.sroa.066.0.copyload.i, %bb.q ], [ %.sroa.066.0.copyload.i, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i ], [ %.sroa.066.0.copyload.i.pre, %_ZNSt14_Bit_referenceaSEb.exit51.sink.split.i ], [ %.sroa.066.0.copyload.i, %bb.t ]
   %i.ds = icmp eq i32 %i.cp, 1
   br i1 %i.ds, label %._crit_edge, label %.lr.ph
 
@@ -324,7 +327,8 @@ bb.u:                                             ; preds = %.noexc54.i
   br i1 %i.dt, label %._crit_edge, label %.lr.ph, !llvm.loop !2
 
 ._crit_edge:                                      ; preds = %bb.u, %_ZNSt14_Bit_referenceaSEb.exit51.i
-  %.pre148.i.pre53 = phi i64 [ %.pre148.i.pre, %_ZNSt14_Bit_referenceaSEb.exit51.i ], [ %i.ej, %bb.u ]
+  %.pre148.i.pre58 = phi i64 [ %.pre148.i.pre, %_ZNSt14_Bit_referenceaSEb.exit51.i ], [ %i.ej, %bb.u ]
+  %.pre148.i.pre53 = phi i64 [ %.sroa.066.0.copyload.i53, %_ZNSt14_Bit_referenceaSEb.exit51.i ], [ %.sroa.speculated.i.i.i, %bb.u ]
   %.sroa.7.0.copyload146.i.lcssa = phi ptr [ %.sroa.7.0.copyload.i, %_ZNSt14_Bit_referenceaSEb.exit51.i ], [ %i.ee, %bb.u ]
   store i32 2, ptr %i.ch, align 8, !tbaa !61
   br label %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i
@@ -360,7 +364,7 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit.i.i: ; preds = %bb
   %i.ef = ptrtoint ptr %i.ee to i64               ; 3 uses
   %i.eg = sub i64 %i.ed, %i.ef
   %i.eh = sub nuw i64 %.sroa.0.0.copyload.i.i.i, %i.eb
-  %.sroa.speculated.i.i.i = call i64 @llvm.umin.i64(i64 %i.eh, i64 %i.eg) ; 8 uses
+  %.sroa.speculated.i.i.i = call i64 @llvm.umin.i64(i64 %i.eh, i64 %i.eg) ; 10 uses
   store i64 %.sroa.speculated.i.i.i, ptr %i.cm, align 8, !tbaa !41
   store ptr %i.ee, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !54
   %i.ei = add i64 %i.eb, %i.dx
@@ -638,8 +642,9 @@ _ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCha
   br label %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i
 
 _ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.i: ; preds = %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i, %._crit_edge
-  %.pre148.i.pre52 = phi i64 [ %i.ej, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i ], [ %.pre148.i.pre53, %._crit_edge ] ; 2 uses
+  %.pre148.i.pre52 = phi i64 [ %i.ej, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i ], [ %.pre148.i.pre58, %._crit_edge ] ; 2 uses
   %i.iu = phi i32 [ %i.is, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i ], [ 2, %._crit_edge ]
+  %.sroa.066.0.copyload.i51 = phi i64 [ %.sroa.speculated.i.i.i, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i ], [ %.pre148.i.pre53, %._crit_edge ]
   %i.iv = phi i1 [ %i.it, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i ], [ false, %._crit_edge ]
   %.sroa.7.0.copyload145.i = phi ptr [ %i.ee, %_ZN4absl12lts_2025051216strings_internal13SplitIteratorINS1_8SplitterINS0_6ByCharENS0_14SkipWhitespaceESt17basic_string_viewIcSt11char_traitsIcEEEEEppEv.exit.loopexit.i ], [ %.sroa.7.0.copyload146.i.lcssa, %._crit_edge ]
   %i.iw = icmp ne i64 %.pre148.i.pre52, %.sroa.0.0.copyload.i.i.i.i

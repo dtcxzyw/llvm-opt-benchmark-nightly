@@ -145,7 +145,7 @@ bb.m:                                             ; preds = %.epil.preheader
   br label %sink_mark_snap.exit
 
 sink_mark_snap.exit:                              ; preds = %sink_mark_snap.exit.loopexit.unr-lcssa, %bb.m, %.epil.preheader, %bb.g, %bb.f
-  %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 20 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 19 uses
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !29
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !46
@@ -502,10 +502,12 @@ bb.at:                                            ; preds = %.sink.split.i, %bb.
 sink_mark_ins.exit:                               ; preds = %bb.n
   %i.hm = load i32, ptr %i.o, align 8, !tbaa !38
   %.not17 = icmp eq i32 %i.hm, 0
+  %.pre = load ptr, ptr %i.bj, align 8, !tbaa !29 ; 3 uses
   br i1 %.not17, label %sink_remark_phi.exit, label %.preheader
 
 .preheader:                                       ; preds = %sink_mark_ins.exit, %._crit_edge.i
-  %1 = load ptr, ptr %i.bj, align 8, !tbaa !29
+  %.pre27.i = phi ptr [ %.pre2729.i, %._crit_edge.i ], [ %.pre, %sink_mark_ins.exit ] ; 3 uses
+  %1 = phi ptr [ %.pre.i21, %._crit_edge.i ], [ %.pre, %sink_mark_ins.exit ]
   %i.hn = load i32, ptr %i.bl, align 4, !tbaa !46
   %i.ho = add i32 %i.hn, -1
   %i.hp = zext i32 %i.ho to i64
@@ -516,16 +518,17 @@ sink_mark_ins.exit:                               ; preds = %bb.n
   br i1 %i.ht, label %.lr.ph.i20, label %sink_remark_phi.exit
 
 .lr.ph.i20:                                       ; preds = %.preheader, %bb.aw
+  %.pre2730.i = phi ptr [ %.pre2729.i, %bb.aw ], [ %.pre27.i, %.preheader ]
+  %.01921.i.a = phi ptr [ %.pre.i21, %bb.aw ], [ %.pre27.i, %.preheader ] ; 3 uses
   %.022.i = phi i32 [ %.1.i, %bb.aw ], [ 0, %.preheader ] ; 2 uses
-  %.01921.i.a = phi ptr [ %i.iz, %bb.aw ], [ %i.hq, %.preheader ] ; 4 uses
-  %2 = load ptr, ptr %i.bj, align 8, !tbaa !29    ; 2 uses
-  %i.hu = load i16, ptr %.01921.i.a, align 8, !tbaa !30
+  %.01921.i = phi ptr [ %i.iz, %bb.aw ], [ %i.hq, %.preheader ] ; 4 uses
+  %i.hu = load i16, ptr %.01921.i, align 8, !tbaa !30
   %i.hv = zext i16 %i.hu to i64
-  %i.hw = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.hv ; 2 uses
-  %i.hx = getelementptr inbounds nuw i8, ptr %.01921.i.a, i64 2 ; 2 uses
+  %i.hw = getelementptr inbounds nuw [8 x i8], ptr %.01921.i.a, i64 %i.hv ; 2 uses
+  %i.hx = getelementptr inbounds nuw i8, ptr %.01921.i, i64 2 ; 2 uses
   %i.hy = load i16, ptr %i.hx, align 2, !tbaa !30
   %i.hz = zext i16 %i.hy to i64
-  %i.ia = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.hz ; 2 uses
+  %i.ia = getelementptr inbounds nuw [8 x i8], ptr %.01921.i.a, i64 %i.hz ; 2 uses
   %i.ib = getelementptr inbounds nuw i8, ptr %i.hw, i64 4 ; 2 uses
   %i.ic = load i8, ptr %i.ib, align 4, !tbaa !30  ; 3 uses
   %i.id = getelementptr inbounds nuw i8, ptr %i.ia, i64 4
@@ -559,12 +562,15 @@ bb.av:                                            ; preds = %bb.au, %.lr.ph.i20
   %i.ix = load i8, ptr %i.iw, align 4, !tbaa !30
   %i.iy = or i8 %i.ix, 32
   store i8 %i.iy, ptr %i.iw, align 4, !tbaa !30
+  %.pre26.i = load ptr, ptr %i.bj, align 8, !tbaa !29 ; 2 uses
   br label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av, %bb.au
+  %.pre2729.i = phi ptr [ %.pre26.i, %bb.av ], [ %.pre2730.i, %bb.au ] ; 3 uses
+  %.pre.i21 = phi ptr [ %.pre26.i, %bb.av ], [ %.01921.i.a, %bb.au ] ; 2 uses
   %.1.i = phi i32 [ %i.iq, %bb.av ], [ %.022.i, %bb.au ] ; 2 uses
-  %i.iz = getelementptr inbounds i8, ptr %.01921.i.a, i64 -8
-  %i.ja = getelementptr inbounds i8, ptr %.01921.i.a, i64 -3
+  %i.iz = getelementptr inbounds i8, ptr %.01921.i, i64 -8
+  %i.ja = getelementptr inbounds i8, ptr %.01921.i, i64 -3
   %i.jb = load i8, ptr %i.ja, align 1, !tbaa !30
   %i.jc = icmp eq i8 %i.jb, 19
   br i1 %i.jc, label %.lr.ph.i20, label %._crit_edge.i, !llvm.loop !32
@@ -574,8 +580,8 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   br i1 %i.jd, label %sink_remark_phi.exit, label %.preheader, !llvm.loop !33
 
 sink_remark_phi.exit:                             ; preds = %._crit_edge.i, %.preheader, %sink_mark_ins.exit
-  %3 = load ptr, ptr %i.bj, align 8, !tbaa !29    ; 3 uses
-  %i.je = getelementptr inbounds nuw i8, ptr %3, i64 262144 ; 2 uses
+  %2 = phi ptr [ %.pre, %sink_mark_ins.exit ], [ %.pre2729.i, %._crit_edge.i ], [ %.pre27.i, %.preheader ] ; 3 uses
+  %i.je = getelementptr inbounds nuw i8, ptr %2, i64 262144 ; 2 uses
   %i.jf = load i32, ptr %i.bl, align 4, !tbaa !46
   %i.jg = add i32 %i.jf, -1                       ; 2 uses
   %.not62.i = icmp ult i32 %i.jg, 32768
@@ -589,7 +595,7 @@ sink_remark_phi.exit:                             ; preds = %._crit_edge.i, %.pr
 
 bb.ax:                                            ; preds = %bb.bo, %.lr.ph.i21
   %.0.idx63.i = phi i64 [ %.idx.i, %.lr.ph.i21 ], [ %.0.add.i, %bb.bo ] ; 3 uses
-  %.0.ptr64.i = getelementptr inbounds i8, ptr %3, i64 %.0.idx63.i ; 16 uses
+  %.0.ptr64.i = getelementptr inbounds i8, ptr %2, i64 %.0.idx63.i ; 16 uses
   %i.jj = getelementptr inbounds nuw i8, ptr %.0.ptr64.i, i64 5
   %i.jk = load i8, ptr %i.jj, align 1, !tbaa !30
   switch i8 %i.jk, label %bb.bn [
@@ -764,7 +770,7 @@ bb.bo:                                            ; preds = %bb.bn, %bb.bm, %bb.
   br label %._crit_edge.i24
 
 ._crit_edge.i24:                                  ; preds = %._crit_edge.loopexit.i, %sink_remark_phi.exit
-  %i.lv = phi ptr [ %.pre.i23, %._crit_edge.loopexit.i ], [ %3, %sink_remark_phi.exit ]
+  %i.lv = phi ptr [ %.pre.i23, %._crit_edge.loopexit.i ], [ %2, %sink_remark_phi.exit ]
   %i.lw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.lx = load i32, ptr %i.lw, align 8, !tbaa !48
   %i.ly = zext i32 %i.lx to i64

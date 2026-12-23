@@ -202,7 +202,7 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit:               ; preds = %bb.c, %.noexc
   br i1 %.not4675.not, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit
-  %i.l = load ptr, ptr %1, align 8, !tbaa !15
+  %i.l = load ptr, ptr %1, align 8, !tbaa !15     ; 2 uses
   %i.m = load i8, ptr %i.l, align 1, !tbaa !14    ; 2 uses
   %i.n = zext i8 %i.m to i32
   %i.o = tail call i32 @isspace(i32 noundef %i.n) #12
@@ -228,11 +228,11 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph.prehe
 
 .lr.ph:                                           ; preds = %bb.f, %bb.n
   %i.t = phi i64 [ %i.aw, %bb.n ], [ %i.k, %bb.f ]
+  %2 = phi ptr [ %4, %bb.n ], [ %i.l, %bb.f ]     ; 3 uses
   %.03080 = phi i64 [ %.2, %bb.n ], [ %.2.peel, %bb.f ] ; 3 uses
   %.03278 = phi i64 [ %i.ax, %bb.n ], [ 1, %bb.f ] ; 4 uses
   %.03377 = phi i32 [ %.235, %bb.n ], [ %.235.peel, %bb.f ] ; 2 uses
   %.03676 = phi ptr [ %.4, %bb.n ], [ %i.g, %bb.f ] ; 5 uses
-  %2 = load ptr, ptr %1, align 8, !tbaa !15
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 %.03278
   %i.v = load i8, ptr %i.u, align 1, !tbaa !14    ; 2 uses
   %i.w = zext i8 %i.v to i32
@@ -276,7 +276,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %.137 = phi ptr [ %i.ap, %bb.j ], [ %i.ai, %bb.i ] ; 3 uses
-  %i.aq = load ptr, ptr %1, align 8, !tbaa !15
+  %i.aq = load ptr, ptr %1, align 8, !tbaa !15    ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 %.03278
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !14
   %.not44 = icmp eq i8 %i.as, 61
@@ -286,9 +286,11 @@ bb.l:                                             ; preds = %bb.k
   %i.at = trunc i32 %i.ad to i8
   %i.au = getelementptr inbounds nuw i8, ptr %.137, i64 1
   store i8 %i.at, ptr %.137, align 1, !tbaa !14
+  %.pre = load ptr, ptr %1, align 8, !tbaa !15
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.h, %bb.l, %bb.k
+  %3 = phi ptr [ %.pre, %bb.l ], [ %i.aq, %bb.k ], [ %2, %bb.h ]
   %.238 = phi ptr [ %i.au, %bb.l ], [ %.137, %bb.k ], [ %.03676, %bb.h ]
   %i.av = add i64 %.03080, 1
   %.pre.a = load i64, ptr %i.a, align 8, !tbaa !13
@@ -296,6 +298,7 @@ bb.m:                                             ; preds = %bb.h, %bb.l, %bb.k
 
 bb.n:                                             ; preds = %bb.m, %.lr.ph
   %i.aw = phi i64 [ %i.t, %.lr.ph ], [ %.pre.a, %bb.m ] ; 2 uses
+  %4 = phi ptr [ %2, %.lr.ph ], [ %3, %bb.m ]
   %.4 = phi ptr [ %.03676, %.lr.ph ], [ %.238, %bb.m ] ; 2 uses
   %.235 = phi i32 [ %.03377, %.lr.ph ], [ %i.ad, %bb.m ]
   %.2 = phi i64 [ %.03080, %.lr.ph ], [ %i.av, %bb.m ]

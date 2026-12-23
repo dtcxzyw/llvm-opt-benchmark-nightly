@@ -204,6 +204,7 @@ bb.a:
   %i.k = icmp eq i64 %i.j, 0
   %i.l = add nsw i64 %i.f, -2                     ; 2 uses
   %i.m = ashr exact i64 %i.l, 1                   ; 2 uses
+  %.pre13 = load i64, ptr %0, align 16, !tbaa !507
   %i.n = or disjoint i64 %i.l, 1                  ; 2 uses
   %i.o = getelementptr inbounds [16 x i8], ptr %0, i64 %i.n
   %i.p = getelementptr inbounds [16 x i8], ptr %0, i64 %i.m
@@ -213,14 +214,14 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11
+  %4 = phi i64 [ %.pre13, %.lr.ph ], [ %5, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11 ] ; 4 uses
   %.012 = phi ptr [ %1, %.lr.ph ], [ %i.bc, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11 ] ; 5 uses
-  %4 = load i64, ptr %.012, align 16, !tbaa !507  ; 5 uses
-  %i.q = load i64, ptr %0, align 16, !tbaa !507   ; 2 uses
-  %i.r = icmp ult i64 %4, %i.q
+  %i.q = load i64, ptr %.012, align 16, !tbaa !507 ; 5 uses
+  %i.r = icmp ult i64 %i.q, %4
   br i1 %i.r, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.s = icmp eq i64 %4, %i.q
+  %i.s = icmp eq i64 %i.q, %4
   br i1 %i.s, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11
 
 _ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit: ; preds = %bb.c
@@ -300,11 +301,11 @@ bb.g:                                             ; preds = %_ZNK9__gnu_cxx5__op
   %.018.i.i78.i = lshr i64 %.018.in.i.i.i, 1      ; 3 uses
   %i.at = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %.018.i.i78.i ; 3 uses
   %i.au = load i64, ptr %i.at, align 16, !tbaa !507 ; 2 uses
-  %i.av = icmp ult i64 %i.au, %4
+  %i.av = icmp ult i64 %i.au, %i.q
   br i1 %i.av, label %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.thread.i.i.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.aw = icmp eq i64 %i.au, %4
+  %i.aw = icmp eq i64 %i.au, %i.q
   br i1 %i.aw, label %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i, label %_ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit
 
 _ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i: ; preds = %bb.h
@@ -322,12 +323,14 @@ _ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelative
 _ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit: ; preds = %bb.h, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.thread.i.i.i, %bb.f
   %.013.lcssa.i.i.i = phi i64 [ %.1.i.i, %bb.f ], [ %.01317.i.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i ], [ 0, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.thread.i.i.i ], [ %.01317.i.i.i, %bb.h ]
   %i.bb = getelementptr inbounds [16 x i8], ptr %0, i64 %.013.lcssa.i.i.i ; 2 uses
-  store i64 %4, ptr %i.bb, align 16, !tbaa !57
+  store i64 %i.q, ptr %i.bb, align 16, !tbaa !57
   %.sroa.3.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bb, i64 8
   store i64 %.sroa.4.0.copyload.i, ptr %.sroa.3.0..sroa_idx.i.i.i, align 8
+  %.pre = load i64, ptr %0, align 16, !tbaa !507
   br label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11
 
 _ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11: ; preds = %bb.c, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit, %_ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit
+  %5 = phi i64 [ %4, %bb.c ], [ %4, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit ], [ %.pre, %_ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE1ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit ]
   %i.bc = getelementptr inbounds nuw i8, ptr %.012, i64 16 ; 2 uses
   %i.bd = icmp ult ptr %i.bc, %2
   br i1 %i.bd, label %bb.b, label %._crit_edge, !llvm.loop !875
@@ -730,6 +733,7 @@ bb.a:
   %i.k = icmp eq i64 %i.j, 0
   %i.l = add nsw i64 %i.f, -2                     ; 2 uses
   %i.m = ashr exact i64 %i.l, 1                   ; 2 uses
+  %.pre13 = load i64, ptr %0, align 16, !tbaa !510
   %i.n = or disjoint i64 %i.l, 1                  ; 2 uses
   %i.o = getelementptr inbounds [16 x i8], ptr %0, i64 %i.n
   %i.p = getelementptr inbounds [16 x i8], ptr %0, i64 %i.m
@@ -739,14 +743,14 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11
+  %4 = phi i64 [ %.pre13, %.lr.ph ], [ %5, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11 ] ; 4 uses
   %.012 = phi ptr [ %1, %.lr.ph ], [ %i.bc, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11 ] ; 5 uses
-  %4 = load i64, ptr %.012, align 16, !tbaa !510  ; 5 uses
-  %i.q = load i64, ptr %0, align 16, !tbaa !510   ; 2 uses
-  %i.r = icmp ult i64 %4, %i.q
+  %i.q = load i64, ptr %.012, align 16, !tbaa !510 ; 5 uses
+  %i.r = icmp ult i64 %i.q, %4
   br i1 %i.r, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.s = icmp eq i64 %4, %i.q
+  %i.s = icmp eq i64 %i.q, %4
   br i1 %i.s, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11
 
 _ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit: ; preds = %bb.c
@@ -826,11 +830,11 @@ bb.g:                                             ; preds = %_ZNK9__gnu_cxx5__op
   %.018.i.i78.i = lshr i64 %.018.in.i.i.i, 1      ; 3 uses
   %i.at = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %.018.i.i78.i ; 3 uses
   %i.au = load i64, ptr %i.at, align 16, !tbaa !510 ; 2 uses
-  %i.av = icmp ult i64 %i.au, %4
+  %i.av = icmp ult i64 %i.au, %i.q
   br i1 %i.av, label %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.thread.i.i.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.aw = icmp eq i64 %i.au, %4
+  %i.aw = icmp eq i64 %i.au, %i.q
   br i1 %i.aw, label %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i, label %_ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit
 
 _ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i: ; preds = %bb.h
@@ -848,12 +852,14 @@ _ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelative
 _ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit: ; preds = %bb.h, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.thread.i.i.i, %bb.f
   %.013.lcssa.i.i.i = phi i64 [ %.1.i.i, %bb.f ], [ %.01317.i.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.i.i.i ], [ 0, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordS9_EEbT_RT0_.exit.thread.i.i.i ], [ %.01317.i.i.i, %bb.h ]
   %i.bb = getelementptr inbounds [16 x i8], ptr %0, i64 %.013.lcssa.i.i.i ; 2 uses
-  store i64 %4, ptr %i.bb, align 16, !tbaa !57
+  store i64 %i.q, ptr %i.bb, align 16, !tbaa !57
   %.sroa.3.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bb, i64 8
   store i64 %.sroa.4.0.copyload.i, ptr %.sroa.3.0..sroa_idx.i.i.i, align 8
+  %.pre = load i64, ptr %0, align 16, !tbaa !510
   br label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11
 
 _ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit.thread11: ; preds = %bb.c, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit, %_ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit
+  %5 = phi i64 [ %4, %bb.c ], [ %4, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordSA_EEbT_T0_.exit ], [ %.pre, %_ZSt10__pop_heapIPZN11Contraction24siblingPairFromRelativesILN8GraphWay2enE0ELb0EEEvP13V3GraphVertexE13SortingRecordN9__gnu_cxx5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit ]
   %i.bc = getelementptr inbounds nuw i8, ptr %.012, i64 16 ; 2 uses
   %i.bd = icmp ult ptr %i.bc, %2
   br i1 %i.bd, label %bb.b, label %._crit_edge, !llvm.loop !885

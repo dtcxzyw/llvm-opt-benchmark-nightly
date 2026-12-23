@@ -205,7 +205,7 @@ allocset.exit.thread:                             ; preds = %.thread.i, %bb.y
 
 allocset.exit:                                    ; preds = %bb.x
   %i.dt = sext i32 %i.bi to i64
-  %i.du = getelementptr inbounds [16 x i8], ptr %i.dc, i64 %i.dt ; 32 uses
+  %i.du = getelementptr inbounds [16 x i8], ptr %i.dc, i64 %i.dt ; 33 uses
   %i.dv = sdiv i32 %i.bi, 8
   %i.dw = sext i32 %i.dv to i64
   %i.dx = mul nsw i64 %i.bm, %i.dw
@@ -214,7 +214,7 @@ allocset.exit:                                    ; preds = %bb.x
   %i.dz = and i32 %i.bi, 7
   %i.ea = shl nuw nsw i32 1, %i.dz
   %i.eb = trunc nuw i32 %i.ea to i8               ; 2 uses
-  %i.ec = getelementptr i8, ptr %i.du, i64 8      ; 21 uses
+  %i.ec = getelementptr i8, ptr %i.du, i64 8      ; 22 uses
   store i8 %i.eb, ptr %i.ec, align 8, !tbaa !66
   %i.ed = getelementptr inbounds nuw i8, ptr %i.du, i64 9 ; 42 uses
   store i8 0, ptr %i.ed, align 1, !tbaa !67
@@ -617,13 +617,15 @@ bb.dd:                                            ; preds = %bb.dc
 
 .lr.ph188:                                        ; preds = %bb.dd
   %i.rt = zext nneg i32 %i.rr to i64
+  %.val95.pre208 = load ptr, ptr %i.du, align 8, !tbaa !65
+  %.val96.pre211 = load i8, ptr %i.ec, align 8, !tbaa !66
   br label %bb.de
 
 bb.de:                                            ; preds = %.lr.ph188, %bb.dl
+  %.val96 = phi i8 [ %.val96.pre211, %.lr.ph188 ], [ %.val96212, %bb.dl ] ; 5 uses
+  %.val95 = phi ptr [ %.val95.pre208, %.lr.ph188 ], [ %.val95209, %bb.dl ] ; 5 uses
   %indvars.iv = phi i64 [ %i.rt, %.lr.ph188 ], [ %indvars.iv.next, %bb.dl ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 5 uses
-  %.val95 = load ptr, ptr %i.du, align 8, !tbaa !65 ; 2 uses
-  %.val96 = load i8, ptr %i.ec, align 8, !tbaa !66 ; 2 uses
   %i.ru = trunc nuw nsw i64 %indvars.iv.next to i32
   %i.rv = and i64 %indvars.iv.next, 255           ; 3 uses
   %i.rw = getelementptr inbounds nuw i8, ptr %.val95, i64 %i.rv
@@ -688,9 +690,13 @@ bb.dk:                                            ; preds = %othercase.exit
   %i.su = load i8, ptr %i.ed, align 1, !tbaa !67
   %i.sv = add i8 %i.su, %.0.i
   store i8 %i.sv, ptr %i.ed, align 1, !tbaa !67
+  %.val95.pre = load ptr, ptr %i.du, align 8, !tbaa !65
+  %.val96.pre = load i8, ptr %i.ec, align 8, !tbaa !66
   br label %bb.dl
 
 bb.dl:                                            ; preds = %bb.de, %bb.df, %bb.dk, %othercase.exit
+  %.val96212 = phi i8 [ %.val96, %bb.de ], [ %.val96, %bb.df ], [ %.val96.pre, %bb.dk ], [ %.val96, %othercase.exit ]
+  %.val95209 = phi ptr [ %.val95, %bb.de ], [ %.val95, %bb.df ], [ %.val95.pre, %bb.dk ], [ %.val95, %othercase.exit ]
   %i.sw = icmp samesign ugt i64 %indvars.iv, 1
   br i1 %i.sw, label %bb.de, label %.loopexit.loopexit
 

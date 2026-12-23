@@ -18,20 +18,21 @@ bb.a:
   br i1 %i.b, label %.lr.ph53, label %._crit_edge
 
 .lr.ph53:                                         ; preds = %bb.a
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.d = zext nneg i32 %i.a to i64                ; 2 uses
+  %.pre66 = load ptr, ptr %i.c, align 8, !tbaa !13
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph53, %CodeRepeatedZeros.exit
-  %.02952 = phi i32 [ 0, %.lr.ph53 ], [ %.0.lcssa, %CodeRepeatedZeros.exit ] ; 3 uses
-  %.03051.a = phi i32 [ 8, %.lr.ph53 ], [ %.1, %CodeRepeatedZeros.exit ] ; 4 uses
+  %3 = phi ptr [ %.pre66, %.lr.ph53 ], [ %4, %CodeRepeatedZeros.exit ] ; 9 uses
+  %.03051.a = phi i32 [ 0, %.lr.ph53 ], [ %.0.lcssa, %CodeRepeatedZeros.exit ] ; 3 uses
+  %.03051 = phi i32 [ 8, %.lr.ph53 ], [ %.1, %CodeRepeatedZeros.exit ] ; 4 uses
   %.03150 = phi ptr [ %1, %.lr.ph53 ], [ %.132, %CodeRepeatedZeros.exit ] ; 6 uses
-  %3 = load ptr, ptr %i.c, align 8, !tbaa !13     ; 2 uses
-  %i.e = zext nneg i32 %.02952 to i64             ; 2 uses
+  %i.e = zext nneg i32 %.03051.a to i64           ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 %i.e
   %i.g = load i8, ptr %i.f, align 1, !tbaa !14    ; 7 uses
   %i.h = zext i8 %i.g to i32                      ; 6 uses
-  %i.i = add nuw nsw i32 %.02952, 1
+  %i.i = add nuw nsw i32 %.03051.a, 1
   %smax = tail call i32 @llvm.smax.i32(i32 %i.a, i32 %i.i) ; 2 uses
   %indvars.iv.next92 = add nuw nsw i64 %i.e, 1    ; 2 uses
   %i.j = icmp samesign ult i64 %indvars.iv.next92, %i.d
@@ -55,7 +56,7 @@ bb.c:                                             ; preds = %.lr.ph95
 
 .critedge:                                        ; preds = %bb.c, %bb.b, %.critedge.split.loop.exit79
   %.0.lcssa = phi i32 [ %i.o, %.critedge.split.loop.exit79 ], [ %smax, %bb.b ], [ %smax, %bb.c ] ; 3 uses
-  %i.p = sub nsw i32 %.0.lcssa, %.02952           ; 5 uses
+  %i.p = sub nsw i32 %.0.lcssa, %.03051.a         ; 5 uses
   %i.q = icmp eq i8 %i.g, 0
   br i1 %i.q, label %.lr.ph.i.preheader, label %bb.g
 
@@ -71,6 +72,7 @@ bb.c:                                             ; preds = %.lr.ph95
   %i.u = zext nneg i32 %i.t to i64                ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.02232.i.lcssa, i8 0, i64 %i.u, i1 false), !tbaa !14
   %scevgep.i = getelementptr i8, ptr %.02232.i.lcssa, i64 %i.u
+  %.pre = load ptr, ptr %i.c, align 8, !tbaa !13
   br label %CodeRepeatedZeros.exit
 
 .lr.ph47:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
@@ -110,7 +112,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ai, label %.lr.ph35.preheader.i, label %.lr.ph47
 
 bb.g:                                             ; preds = %.critedge
-  %.not.i = icmp eq i32 %.03051.a, %i.h
+  %.not.i = icmp eq i32 %.03051, %i.h
   br i1 %.not.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
@@ -278,8 +280,9 @@ bb.j:                                             ; preds = %.lr.ph
   br i1 %i.cg, label %iter.check, label %.lr.ph, !llvm.loop !28
 
 CodeRepeatedZeros.exit:                           ; preds = %vec.epilog.scalar.ph, %middle.block, %vec.epilog.middle.block, %bb.j, %bb.i, %bb.f, %bb.d, %.lr.ph35.preheader.i
-  %.132 = phi ptr [ %i.cc, %bb.j ], [ %scevgep.i, %.lr.ph35.preheader.i ], [ %i.z, %bb.d ], [ %i.ae, %bb.f ], [ %.026.i, %bb.i ], [ %i.bs, %vec.epilog.middle.block ], [ %i.bm, %middle.block ], [ %i.bw, %vec.epilog.scalar.ph ] ; 2 uses
-  %.1 = phi i32 [ %i.h, %bb.j ], [ %.03051.a, %.lr.ph35.preheader.i ], [ %.03051.a, %bb.d ], [ %.03051.a, %bb.f ], [ %i.h, %bb.i ], [ %i.h, %vec.epilog.middle.block ], [ %i.h, %middle.block ], [ %i.h, %vec.epilog.scalar.ph ]
+  %4 = phi ptr [ %3, %bb.j ], [ %.pre, %.lr.ph35.preheader.i ], [ %3, %bb.d ], [ %3, %bb.f ], [ %3, %bb.i ], [ %3, %middle.block ], [ %3, %vec.epilog.middle.block ], [ %3, %vec.epilog.scalar.ph ]
+  %.132 = phi ptr [ %i.cc, %bb.j ], [ %scevgep.i, %.lr.ph35.preheader.i ], [ %i.z, %bb.d ], [ %i.ae, %bb.f ], [ %.026.i, %bb.i ], [ %i.bm, %middle.block ], [ %i.bs, %vec.epilog.middle.block ], [ %i.bw, %vec.epilog.scalar.ph ] ; 2 uses
+  %.1 = phi i32 [ %i.h, %bb.j ], [ %.03051, %.lr.ph35.preheader.i ], [ %.03051, %bb.d ], [ %.03051, %bb.f ], [ %i.h, %bb.i ], [ %i.h, %middle.block ], [ %i.h, %vec.epilog.middle.block ], [ %i.h, %vec.epilog.scalar.ph ]
   %i.ch = icmp slt i32 %.0.lcssa, %i.a
   br i1 %i.ch, label %bb.b, label %._crit_edge, !llvm.loop !29
 

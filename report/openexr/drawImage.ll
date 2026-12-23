@@ -205,11 +205,15 @@ scalar.ph.preheader:                              ; preds = %.preheader46, %midd
   %i.x = sitofp <2 x i32> %i.w to <2 x float>
   %i.y = mul nsw i32 %2, 3
   %i.z = sitofp i32 %i.y to float
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.ae = fadd <2 x float> %i.v, splat (float -1.000000e+00) ; 2 uses
+  %.val.pre57 = load i64, ptr %i.aa, align 8
+  %.val43.pre60 = load ptr, ptr %i.ab, align 8
+  %.val44.pre63 = load i64, ptr %i.ac, align 8
+  %.val45.pre66 = load ptr, ptr %i.ad, align 8
   %i.af = extractelement <2 x float> %i.v, i64 1  ; 2 uses
   br label %bb.c
 
@@ -232,6 +236,10 @@ bb.b:                                             ; preds = %_ZN12_GLOBAL__N_13z
   ret void
 
 bb.c:                                             ; preds = %.preheader, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit
+  %.val45 = phi ptr [ %.val45.pre66, %.preheader ], [ %.val4567, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit ] ; 3 uses
+  %.val44 = phi i64 [ %.val44.pre63, %.preheader ], [ %.val4464, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit ] ; 3 uses
+  %.val43 = phi ptr [ %.val43.pre60, %.preheader ], [ %.val4361, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit ] ; 3 uses
+  %.val = phi i64 [ %.val.pre57, %.preheader ], [ %.val58, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit ] ; 3 uses
   %.04149 = phi i32 [ 0, %.preheader ], [ %i.gc, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit ] ; 2 uses
   %i.ai = shl nuw nsw i32 %.04149, 1
   %i.aj = uitofp nneg i32 %i.ai to double
@@ -268,10 +276,6 @@ bb.c:                                             ; preds = %.preheader, %_ZN12_
   %i.bo = fmul double %i.bn, 2.500000e+00
   %i.bp = fmul double %i.bo, %i.bn
   %i.bq = fptrunc double %i.bp to float
-  %.val = load i64, ptr %i.aa, align 8
-  %.val43 = load ptr, ptr %i.ab, align 8
-  %.val44 = load i64, ptr %i.ac, align 8
-  %.val45 = load ptr, ptr %i.ad, align 8
   %i.br = insertelement <2 x double> poison, double %i.au, i64 0
   %i.bs = insertelement <2 x double> %i.br, double %i.ar, i64 1
   %i.bt = insertelement <2 x double> poison, double %i.at, i64 0
@@ -331,7 +335,7 @@ bb.c:                                             ; preds = %.preheader, %_ZN12_
 ._crit_edge.i:                                    ; preds = %bb.q
   %indvars.iv.next29.i = add nuw nsw i64 %indvars.iv28.i, 1 ; 2 uses
   %exitcond32.not.i = icmp eq i64 %indvars.iv.next29.i, %wide.trip.count31.i
-  br i1 %exitcond32.not.i, label %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit, label %.preheader.i, !llvm.loop !26
+  br i1 %exitcond32.not.i, label %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit, label %.preheader.i, !llvm.loop !26
 
 bb.d:                                             ; preds = %bb.q, %.preheader.i
   %indvars.iv.i = phi i64 [ %i.cw, %.preheader.i ], [ %indvars.iv.next.i, %bb.q ] ; 4 uses
@@ -467,7 +471,18 @@ bb.q:                                             ; preds = %_ZN9Imath_3_24halfa
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not.i, label %._crit_edge.i, label %bb.d, !llvm.loop !27
 
-_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit: ; preds = %._crit_edge.i, %bb.c, %.preheader.lr.ph.i
+_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit: ; preds = %._crit_edge.i
+  %.val.pre = load i64, ptr %i.aa, align 8
+  %.val43.pre = load ptr, ptr %i.ab, align 8
+  %.val44.pre = load i64, ptr %i.ac, align 8
+  %.val45.pre = load ptr, ptr %i.ad, align 8
+  br label %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit
+
+_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit: ; preds = %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit, %bb.c, %.preheader.lr.ph.i
+  %.val4567 = phi ptr [ %.val45.pre, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit ], [ %.val45, %bb.c ], [ %.val45, %.preheader.lr.ph.i ]
+  %.val4464 = phi i64 [ %.val44.pre, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit ], [ %.val44, %bb.c ], [ %.val44, %.preheader.lr.ph.i ]
+  %.val4361 = phi ptr [ %.val43.pre, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit ], [ %.val43, %bb.c ], [ %.val43, %.preheader.lr.ph.i ]
+  %.val58 = phi i64 [ %.val.pre, %_ZN12_GLOBAL__N_13zspERN7Imf_3_47Array2DIN9Imath_3_24halfEEERNS1_IfEEiifffff.exit.loopexit ], [ %.val, %bb.c ], [ %.val, %.preheader.lr.ph.i ]
   %i.gc = add nuw nsw i32 %.04149, 1              ; 2 uses
   %exitcond56.not = icmp eq i32 %i.gc, 2000
   br i1 %exitcond56.not, label %bb.b, label %bb.c, !llvm.loop !28

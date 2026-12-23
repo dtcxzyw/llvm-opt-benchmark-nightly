@@ -204,13 +204,13 @@ bb.cv:                                            ; preds = %bb.cv, %.lr.ph.i352
   br label %.preheader139.i
 
 .preheader139.i:                                  ; preds = %ZS_HashCache_skip.exit.i321, %.preheader139.lr.ph.i
+  %12 = phi i32 [ 2, %.preheader139.lr.ph.i ], [ %15, %ZS_HashCache_skip.exit.i321 ] ; 3 uses
   %.0132.i200.i = phi ptr [ %2, %.preheader139.lr.ph.i ], [ %.1133.i.i323, %ZS_HashCache_skip.exit.i321 ] ; 8 uses
   %.0134.i199.i = phi ptr [ %i.cdp, %.preheader139.lr.ph.i ], [ %.5.i.i322, %ZS_HashCache_skip.exit.i321 ] ; 4 uses
-  %i.chi = phi i32 [ 1, %.preheader139.lr.ph.i ], [ %.sroa.11.3195.i, %ZS_HashCache_skip.exit.i321 ] ; 4 uses
+  %i.chi = phi i32 [ 1, %.preheader139.lr.ph.i ], [ %.sroa.11.3195.i, %ZS_HashCache_skip.exit.i321 ] ; 5 uses
   %.0134.i199223.i = ptrtoaddr ptr %.0134.i199.i to i64 ; 2 uses
   %i.chj = zext i32 %i.chi to i64
   %i.chk = sub nsw i64 0, %i.chj                  ; 2 uses
-  %12 = load i32, ptr %i.cdo, align 4
   %i.chl = zext i32 %12 to i64
   %i.chm = sub nsw i64 0, %i.chl                  ; 2 uses
   br label %bb.cw
@@ -400,15 +400,18 @@ bb.de:                                            ; preds = %bb.dd
   %i.cka = shl nuw nsw i32 %.sroa.11.3.i, 2
   %i.ckb = zext nneg i32 %i.cka to i64
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cdo, ptr nonnull align 4 %i.d, i64 %i.ckb, i1 false)
+  %.pre932 = load i32, ptr %i.cdo, align 4
   br label %.sink.split.i331
 
 .sink.split.i331:                                 ; preds = %bb.de, %bb.dc
+  %13 = phi i32 [ %.pre932, %bb.de ], [ %i.chi, %bb.dc ]
   %.sink.i332 = phi i32 [ %i.cjz, %bb.de ], [ %.sroa.11.3.i, %bb.dc ] ; 2 uses
   %.sroa.11.4.ph.i = phi i32 [ 1, %bb.de ], [ %.sroa.11.3.i, %bb.dc ]
   store i32 %.sink.i332, ptr %i.d, align 4, !tbaa !22
   br label %bb.df
 
 bb.df:                                            ; preds = %.sink.split.i331, %bb.dd
+  %14 = phi i32 [ %12, %bb.dd ], [ %13, %.sink.split.i331 ] ; 5 uses
   %.sroa.11.3196.i = phi i32 [ %i.chi, %bb.dd ], [ %.sink.i332, %.sink.split.i331 ] ; 5 uses
   %.sroa.11.4.i = phi i32 [ 0, %bb.dd ], [ %.sroa.11.4.ph.i, %.sink.split.i331 ] ; 2 uses
   %i.ckc = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !22
@@ -649,6 +652,7 @@ bb.dn:                                            ; preds = %bb.dm, %.lr.ph194.i
   br i1 %exitcond.not.i336, label %ZS_HashCache_skip.exit.i321, label %.lr.ph194.i, !llvm.loop !6
 
 ZS_HashCache_skip.exit.i321:                      ; preds = %bb.dn, %.preheader135.i.loopexit, %.preheader.i335, %bb.dk, %ZS_seqStore_store.exit.i333, %bb.da
+  %15 = phi i32 [ %12, %bb.da ], [ %14, %ZS_seqStore_store.exit.i333 ], [ %14, %.preheader.i335 ], [ %14, %bb.dk ], [ %14, %.preheader135.i.loopexit ], [ %14, %bb.dn ]
   %.sroa.11.3195.i = phi i32 [ %i.chi, %bb.da ], [ %.sroa.11.3196.i, %ZS_seqStore_store.exit.i333 ], [ %.sroa.11.3196.i, %.preheader.i335 ], [ %.sroa.11.3196.i, %bb.dk ], [ %.sroa.11.3196.i, %.preheader135.i.loopexit ], [ %.sroa.11.3196.i, %bb.dn ]
   %.5.i.i322 = phi ptr [ %i.cig, %bb.da ], [ %i.ckt, %ZS_seqStore_store.exit.i333 ], [ %i.ckt, %.preheader.i335 ], [ %i.ckt, %bb.dk ], [ %i.ckt, %.preheader135.i.loopexit ], [ %i.ckt, %bb.dn ] ; 2 uses
   %.1133.i.i323 = phi ptr [ %.0132.i200.i, %bb.da ], [ %i.ckt, %ZS_seqStore_store.exit.i333 ], [ %i.ckt, %.preheader.i335 ], [ %i.ckt, %bb.dk ], [ %i.ckt, %.preheader135.i.loopexit ], [ %i.ckt, %bb.dn ] ; 2 uses
@@ -827,13 +831,13 @@ bb.dq:                                            ; preds = %bb.dq, %.lr.ph.i432
   br label %.preheader138.i
 
 .preheader138.i:                                  ; preds = %ZS_HashCache_skip.exit.i367, %.preheader138.lr.ph.i
+  %16 = phi i32 [ 4, %.preheader138.lr.ph.i ], [ %19, %ZS_HashCache_skip.exit.i367 ] ; 3 uses
   %.0132.i196.i = phi ptr [ %2, %.preheader138.lr.ph.i ], [ %.1133.i.i369, %ZS_HashCache_skip.exit.i367 ] ; 8 uses
   %.0134.i195.i = phi ptr [ %i.cqk, %.preheader138.lr.ph.i ], [ %.5.i.i368, %ZS_HashCache_skip.exit.i367 ]
-  %i.cuf = phi i32 [ 2, %.preheader138.lr.ph.i ], [ %i.dcq, %ZS_HashCache_skip.exit.i367 ] ; 4 uses
+  %i.cuf = phi i32 [ 2, %.preheader138.lr.ph.i ], [ %i.dcq, %ZS_HashCache_skip.exit.i367 ] ; 5 uses
   %i.cug = zext i32 %i.cuf to i64
   %i.cuh = sub nsw i64 0, %i.cug                  ; 2 uses
-  %13 = load i32, ptr %i.cqj, align 4
-  %i.cui = zext i32 %13 to i64
+  %i.cui = zext i32 %16 to i64
   %i.cuj = sub nsw i64 0, %i.cui                  ; 2 uses
   br label %bb.dr
 
@@ -1013,15 +1017,18 @@ bb.eb:                                            ; preds = %bb.ea
   %i.cwy = shl nuw nsw i32 %.sroa.11.3.i377, 2
   %i.cwz = zext nneg i32 %i.cwy to i64
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cqj, ptr nonnull align 4 %i.c, i64 %i.cwz, i1 false)
+  %.pre930 = load i32, ptr %i.cqj, align 4
   br label %.sink.split.i390
 
 .sink.split.i390:                                 ; preds = %bb.eb, %bb.dz
+  %17 = phi i32 [ %.pre930, %bb.eb ], [ %i.cuf, %bb.dz ]
   %.sink.i391 = phi i32 [ %i.cwx, %bb.eb ], [ %i.cwu, %bb.dz ] ; 2 uses
   %.sroa.11.4.ph.i392 = phi i32 [ 1, %bb.eb ], [ %.sroa.11.3.i377, %bb.dz ]
   store i32 %.sink.i391, ptr %i.c, align 4, !tbaa !22
   br label %bb.ec
 
 bb.ec:                                            ; preds = %.sink.split.i390, %bb.ea
+  %18 = phi i32 [ %16, %bb.ea ], [ %17, %.sink.split.i390 ] ; 5 uses
   %i.cxa = phi i32 [ %i.cuf, %bb.ea ], [ %.sink.i391, %.sink.split.i390 ] ; 5 uses
   %.sroa.11.4.i393 = phi i32 [ 0, %bb.ea ], [ %.sroa.11.4.ph.i392, %.sink.split.i390 ] ; 2 uses
   %i.cxb = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !22
@@ -1264,6 +1271,7 @@ bb.ek:                                            ; preds = %bb.ej, %.lr.ph194.i
   br i1 %i.dcp, label %.lr.ph194.i408, label %ZS_HashCache_skip.exit.i367, !llvm.loop !6
 
 ZS_HashCache_skip.exit.i367:                      ; preds = %bb.ek, %.preheader135.i402.loopexit, %.preheader.i407, %bb.eh, %ZS_seqStore_store.exit.i394, %bb.dx
+  %19 = phi i32 [ %16, %bb.dx ], [ %18, %ZS_seqStore_store.exit.i394 ], [ %18, %.preheader.i407 ], [ %18, %bb.eh ], [ %18, %.preheader135.i402.loopexit ], [ %18, %bb.ek ]
   %i.dcq = phi i32 [ %i.cuf, %bb.dx ], [ %i.cxa, %ZS_seqStore_store.exit.i394 ], [ %i.cxa, %.preheader.i407 ], [ %i.cxa, %bb.eh ], [ %i.cxa, %.preheader135.i402.loopexit ], [ %i.cxa, %bb.ek ]
   %.5.i.i368 = phi ptr [ %i.cve, %bb.dx ], [ %i.cxs, %ZS_seqStore_store.exit.i394 ], [ %i.cxs, %.preheader.i407 ], [ %i.cxs, %bb.eh ], [ %i.cxs, %.preheader135.i402.loopexit ], [ %i.cxs, %bb.ek ] ; 2 uses
   %.1133.i.i369 = phi ptr [ %.0132.i196.i, %bb.dx ], [ %i.cxs, %ZS_seqStore_store.exit.i394 ], [ %i.cxs, %.preheader.i407 ], [ %i.cxs, %bb.eh ], [ %i.cxs, %.preheader135.i402.loopexit ], [ %i.cxs, %bb.ek ] ; 2 uses
@@ -1444,13 +1452,13 @@ bb.en:                                            ; preds = %bb.en, %.lr.ph.i519
   br label %.preheader138.i441
 
 .preheader138.i441:                               ; preds = %ZS_HashCache_skip.exit.i452, %.preheader138.lr.ph.i440
+  %20 = phi i32 [ 8, %.preheader138.lr.ph.i440 ], [ %23, %ZS_HashCache_skip.exit.i452 ] ; 3 uses
   %.0132.i196.i442 = phi ptr [ %2, %.preheader138.lr.ph.i440 ], [ %.1133.i.i454, %ZS_HashCache_skip.exit.i452 ] ; 8 uses
   %.0134.i195.i443 = phi ptr [ %i.ddn, %.preheader138.lr.ph.i440 ], [ %.5.i.i453, %ZS_HashCache_skip.exit.i452 ]
-  %i.dhk = phi i32 [ 4, %.preheader138.lr.ph.i440 ], [ %i.dpt, %ZS_HashCache_skip.exit.i452 ] ; 4 uses
+  %i.dhk = phi i32 [ 4, %.preheader138.lr.ph.i440 ], [ %i.dpt, %ZS_HashCache_skip.exit.i452 ] ; 5 uses
   %i.dhl = zext i32 %i.dhk to i64
   %i.dhm = sub nsw i64 0, %i.dhl                  ; 2 uses
-  %14 = load i32, ptr %i.ddm, align 4
-  %i.dhn = zext i32 %14 to i64
+  %i.dhn = zext i32 %20 to i64
   %i.dho = sub nsw i64 0, %i.dhn                  ; 2 uses
   br label %bb.eo
 
@@ -1630,15 +1638,18 @@ bb.ey:                                            ; preds = %bb.ex
   %i.dkd = shl nuw nsw i32 %.sroa.11.3.i462, 2
   %i.dke = zext nneg i32 %i.dkd to i64
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.ddm, ptr nonnull align 4 %i.b, i64 %i.dke, i1 false)
+  %.pre928 = load i32, ptr %i.ddm, align 4
   br label %.sink.split.i475
 
 .sink.split.i475:                                 ; preds = %bb.ey, %bb.ew
+  %21 = phi i32 [ %.pre928, %bb.ey ], [ %i.dhk, %bb.ew ]
   %.sink.i476 = phi i32 [ %i.dkc, %bb.ey ], [ %i.djz, %bb.ew ] ; 2 uses
   %.sroa.11.4.ph.i477 = phi i32 [ 1, %bb.ey ], [ %.sroa.11.3.i462, %bb.ew ]
   store i32 %.sink.i476, ptr %i.b, align 4, !tbaa !22
   br label %bb.ez
 
 bb.ez:                                            ; preds = %.sink.split.i475, %bb.ex
+  %22 = phi i32 [ %20, %bb.ex ], [ %21, %.sink.split.i475 ] ; 5 uses
   %i.dkf = phi i32 [ %i.dhk, %bb.ex ], [ %.sink.i476, %.sink.split.i475 ] ; 5 uses
   %.sroa.11.4.i478 = phi i32 [ 0, %bb.ex ], [ %.sroa.11.4.ph.i477, %.sink.split.i475 ] ; 2 uses
   %i.dkg = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !22
@@ -1879,6 +1890,7 @@ bb.fh:                                            ; preds = %bb.fg, %.lr.ph194.i
   br i1 %i.dps, label %.lr.ph194.i490, label %ZS_HashCache_skip.exit.i452, !llvm.loop !6
 
 ZS_HashCache_skip.exit.i452:                      ; preds = %bb.fh, %.preheader135.i485.loopexit, %.preheader.i489, %bb.fe, %ZS_seqStore_store.exit.i479, %bb.eu
+  %23 = phi i32 [ %20, %bb.eu ], [ %22, %ZS_seqStore_store.exit.i479 ], [ %22, %.preheader.i489 ], [ %22, %bb.fe ], [ %22, %.preheader135.i485.loopexit ], [ %22, %bb.fh ]
   %i.dpt = phi i32 [ %i.dhk, %bb.eu ], [ %i.dkf, %ZS_seqStore_store.exit.i479 ], [ %i.dkf, %.preheader.i489 ], [ %i.dkf, %bb.fe ], [ %i.dkf, %.preheader135.i485.loopexit ], [ %i.dkf, %bb.fh ]
   %.5.i.i453 = phi ptr [ %i.dij, %bb.eu ], [ %i.dkx, %ZS_seqStore_store.exit.i479 ], [ %i.dkx, %.preheader.i489 ], [ %i.dkx, %bb.fe ], [ %i.dkx, %.preheader135.i485.loopexit ], [ %i.dkx, %bb.fh ] ; 2 uses
   %.1133.i.i454 = phi ptr [ %.0132.i196.i442, %bb.eu ], [ %i.dkx, %ZS_seqStore_store.exit.i479 ], [ %i.dkx, %.preheader.i489 ], [ %i.dkx, %bb.fe ], [ %i.dkx, %.preheader135.i485.loopexit ], [ %i.dkx, %bb.fh ] ; 2 uses
@@ -2059,13 +2071,13 @@ bb.fk:                                            ; preds = %bb.fk, %.lr.ph.i613
   br label %.preheader138.i530
 
 .preheader138.i530:                               ; preds = %ZS_HashCache_skip.exit.i541, %.preheader138.lr.ph.i529
+  %24 = phi i32 [ 16, %.preheader138.lr.ph.i529 ], [ %27, %ZS_HashCache_skip.exit.i541 ] ; 3 uses
   %.0132.i196.i531 = phi ptr [ %2, %.preheader138.lr.ph.i529 ], [ %.1133.i.i543, %ZS_HashCache_skip.exit.i541 ] ; 8 uses
   %.0134.i195.i532 = phi ptr [ %i.dqq, %.preheader138.lr.ph.i529 ], [ %.5.i.i542, %ZS_HashCache_skip.exit.i541 ]
-  %i.dun = phi i32 [ 8, %.preheader138.lr.ph.i529 ], [ %i.ecw, %ZS_HashCache_skip.exit.i541 ] ; 4 uses
+  %i.dun = phi i32 [ 8, %.preheader138.lr.ph.i529 ], [ %i.ecw, %ZS_HashCache_skip.exit.i541 ] ; 5 uses
   %i.duo = zext i32 %i.dun to i64
   %i.dup = sub nsw i64 0, %i.duo                  ; 2 uses
-  %15 = load i32, ptr %i.dqp, align 4
-  %i.duq = zext i32 %15 to i64
+  %i.duq = zext i32 %24 to i64
   %i.dur = sub nsw i64 0, %i.duq                  ; 2 uses
   br label %bb.fl
 
@@ -2245,15 +2257,18 @@ bb.fv:                                            ; preds = %bb.fu
   %i.dxg = shl nuw nsw i32 %.sroa.11.3.i551, 2
   %i.dxh = zext nneg i32 %i.dxg to i64
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.dqp, ptr nonnull align 4 %i.a, i64 %i.dxh, i1 false)
+  %.pre = load i32, ptr %i.dqp, align 4
   br label %.sink.split.i564
 
 .sink.split.i564:                                 ; preds = %bb.fv, %bb.ft
+  %25 = phi i32 [ %.pre, %bb.fv ], [ %i.dun, %bb.ft ]
   %.sink.i565 = phi i32 [ %i.dxf, %bb.fv ], [ %i.dxc, %bb.ft ] ; 2 uses
   %.sroa.11.4.ph.i566 = phi i32 [ 1, %bb.fv ], [ %.sroa.11.3.i551, %bb.ft ]
   store i32 %.sink.i565, ptr %i.a, align 4, !tbaa !22
   br label %bb.fw
 
 bb.fw:                                            ; preds = %.sink.split.i564, %bb.fu
+  %26 = phi i32 [ %24, %bb.fu ], [ %25, %.sink.split.i564 ] ; 5 uses
   %i.dxi = phi i32 [ %i.dun, %bb.fu ], [ %.sink.i565, %.sink.split.i564 ] ; 5 uses
   %.sroa.11.4.i567 = phi i32 [ 0, %bb.fu ], [ %.sroa.11.4.ph.i566, %.sink.split.i564 ] ; 2 uses
   %i.dxj = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !22
@@ -2494,6 +2509,7 @@ bb.ge:                                            ; preds = %bb.gd, %.lr.ph194.i
   br i1 %i.ecv, label %.lr.ph194.i582, label %ZS_HashCache_skip.exit.i541, !llvm.loop !6
 
 ZS_HashCache_skip.exit.i541:                      ; preds = %bb.ge, %.preheader135.i576.loopexit, %.preheader.i581, %bb.gb, %ZS_seqStore_store.exit.i568, %bb.fr
+  %27 = phi i32 [ %24, %bb.fr ], [ %26, %ZS_seqStore_store.exit.i568 ], [ %26, %.preheader.i581 ], [ %26, %bb.gb ], [ %26, %.preheader135.i576.loopexit ], [ %26, %bb.ge ]
   %i.ecw = phi i32 [ %i.dun, %bb.fr ], [ %i.dxi, %ZS_seqStore_store.exit.i568 ], [ %i.dxi, %.preheader.i581 ], [ %i.dxi, %bb.gb ], [ %i.dxi, %.preheader135.i576.loopexit ], [ %i.dxi, %bb.ge ]
   %.5.i.i542 = phi ptr [ %i.dvm, %bb.fr ], [ %i.dya, %ZS_seqStore_store.exit.i568 ], [ %i.dya, %.preheader.i581 ], [ %i.dya, %bb.gb ], [ %i.dya, %.preheader135.i576.loopexit ], [ %i.dya, %bb.ge ] ; 2 uses
   %.1133.i.i543 = phi ptr [ %.0132.i196.i531, %bb.fr ], [ %i.dya, %ZS_seqStore_store.exit.i568 ], [ %i.dya, %.preheader.i581 ], [ %i.dya, %bb.gb ], [ %i.dya, %.preheader135.i576.loopexit ], [ %i.dya, %bb.ge ] ; 2 uses

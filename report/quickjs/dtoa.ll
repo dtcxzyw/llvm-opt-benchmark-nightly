@@ -205,14 +205,15 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 4 uses
   %i.n = getelementptr inbounds [4 x i8], ptr @radix_base_table, i64 %i.f ; 2 uses
   %i.o = icmp eq i32 %2, 10
+  %.pre76 = load i32, ptr %1, align 4, !tbaa !18  ; 2 uses
   br i1 %i.o, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %limb_to_a.exit.us
-  %.169.us.a = phi i32 [ %5, %limb_to_a.exit.us ], [ %3, %.lr.ph ] ; 2 uses
-  %..i54.us = tail call noundef i32 @llvm.smin.i32(i32 %.169.us.a, i32 %i.i) ; 2 uses
-  %5 = sub nsw i32 %.169.us.a, %..i54.us          ; 3 uses
-  %6 = load i32, ptr %1, align 4, !tbaa !18       ; 3 uses
-  %.013.i55.us = add i32 %6, -1                   ; 3 uses
+  %.169.us.a = phi i32 [ %7, %limb_to_a.exit.us ], [ %.pre76, %.lr.ph ] ; 5 uses
+  %.169.us = phi i32 [ %5, %limb_to_a.exit.us ], [ %3, %.lr.ph ] ; 2 uses
+  %..i54.us = tail call noundef i32 @llvm.smin.i32(i32 %.169.us, i32 %i.i) ; 2 uses
+  %5 = sub nsw i32 %.169.us, %..i54.us            ; 3 uses
+  %.013.i55.us = add i32 %.169.us.a, -1           ; 3 uses
   %i.p = icmp sgt i32 %.013.i55.us, -1
   br i1 %i.p, label %.lr.ph.i56.us, label %mpb_renorm.exit.us
 
@@ -279,11 +280,11 @@ mp_div1.exit.us.unr-lcssa:                        ; preds = %bb.b
 mp_div1.exit.us:                                  ; preds = %mp_div1.exit.us.unr-lcssa, %.epil.preheader98
   %.lcssa = phi i64 [ %i.ak, %mp_div1.exit.us.unr-lcssa ], [ %i.at, %.epil.preheader98 ]
   %i.au = trunc nuw i64 %.lcssa to i32            ; 3 uses
-  %i.av = icmp sgt i32 %6, 1
+  %i.av = icmp sgt i32 %.169.us.a, 1
   br i1 %i.av, label %.lr.ph.i59.us, label %mpb_renorm.exit.us
 
 .lr.ph.i59.us:                                    ; preds = %mp_div1.exit.us, %bb.c
-  %i.aw = phi i32 [ %i.bb, %bb.c ], [ %6, %mp_div1.exit.us ] ; 3 uses
+  %i.aw = phi i32 [ %i.bb, %bb.c ], [ %.169.us.a, %mp_div1.exit.us ] ; 4 uses
   %i.ax = zext nneg i32 %i.aw to i64
   %i.ay = getelementptr [4 x i8], ptr %1, i64 %i.ax
   %i.az = load i32, ptr %i.ay, align 4, !tbaa !18
@@ -291,12 +292,13 @@ mp_div1.exit.us:                                  ; preds = %mp_div1.exit.us.unr
   br i1 %i.ba, label %bb.c, label %mpb_renorm.exit.us
 
 bb.c:                                             ; preds = %.lr.ph.i59.us
-  %i.bb = add nsw i32 %i.aw, -1                   ; 2 uses
+  %i.bb = add nsw i32 %i.aw, -1                   ; 3 uses
   store i32 %i.bb, ptr %1, align 4, !tbaa !18
   %i.bc = icmp sgt i32 %i.aw, 2
   br i1 %i.bc, label %.lr.ph.i59.us, label %mpb_renorm.exit.us, !llvm.loop !4
 
 mpb_renorm.exit.us:                               ; preds = %.lr.ph.i59.us, %bb.c, %mp_div1.exit.us, %.lr.ph.split.us
+  %6 = phi i32 [ %.169.us.a, %.lr.ph.split.us ], [ %.169.us.a, %mp_div1.exit.us ], [ %i.aw, %.lr.ph.i59.us ], [ %i.bb, %bb.c ]
   %.012.lcssa.i64.us = phi i32 [ 0, %.lr.ph.split.us ], [ %i.au, %mp_div1.exit.us ], [ %i.au, %bb.c ], [ %i.au, %.lr.ph.i59.us ] ; 3 uses
   %i.bd = zext nneg i32 %5 to i64
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 %i.bd ; 3 uses
@@ -324,7 +326,7 @@ mpb_renorm.exit.us:                               ; preds = %.lr.ph.i59.us, %bb.
   %indvars.iv.i.i.us.unr = phi i64 [ %i.bg, %.lr.ph.preheader.i.i.us ], [ %indvars.iv.next.i.i.us.prol, %.lr.ph.i.i.us.prol ]
   %.079.i.i.us.unr = phi i32 [ %.012.lcssa.i64.us, %.lr.ph.preheader.i.i.us ], [ %i.bj, %.lr.ph.i.i.us.prol ]
   %i.bn = icmp eq i32 %.08.i.i.us, 0
-  br i1 %i.bn, label %limb_to_a.exit.us, label %.lr.ph.i.i.us
+  br i1 %i.bn, label %limb_to_a.exit.us.loopexit, label %.lr.ph.i.i.us
 
 .lr.ph.i.i.us:                                    ; preds = %.lr.ph.i.i.us.prol.loopexit, %.lr.ph.i.i.us
   %indvars.iv.i.i.us = phi i64 [ %indvars.iv.next.i.i.us.1, %.lr.ph.i.i.us ], [ %indvars.iv.i.i.us.unr, %.lr.ph.i.i.us.prol.loopexit ] ; 3 uses
@@ -344,9 +346,14 @@ mpb_renorm.exit.us:                               ; preds = %.lr.ph.i59.us, %bb.
   store i8 %i.bw, ptr %i.bx, align 1, !tbaa !15
   %indvars.iv.next.i.i.us.1 = add nsw i64 %indvars.iv.i.i.us, -2
   %.not.i.i.us.1 = icmp eq i64 %indvars.iv.next.i.i.us, 0
-  br i1 %.not.i.i.us.1, label %limb_to_a.exit.us, label %.lr.ph.i.i.us, !llvm.loop !22
+  br i1 %.not.i.i.us.1, label %limb_to_a.exit.us.loopexit, label %.lr.ph.i.i.us, !llvm.loop !22
 
-limb_to_a.exit.us:                                ; preds = %.lr.ph.i.i.us.prol.loopexit, %.lr.ph.i.i.us, %mpb_renorm.exit.us
+limb_to_a.exit.us.loopexit:                       ; preds = %.lr.ph.i.i.us, %.lr.ph.i.i.us.prol.loopexit
+  %.pre75 = load i32, ptr %1, align 4, !tbaa !18
+  br label %limb_to_a.exit.us
+
+limb_to_a.exit.us:                                ; preds = %limb_to_a.exit.us.loopexit, %mpb_renorm.exit.us
+  %7 = phi i32 [ %.pre75, %limb_to_a.exit.us.loopexit ], [ %6, %mpb_renorm.exit.us ]
   %.not52.us = icmp eq i32 %5, 0
   br i1 %.not52.us, label %.loopexit, label %.lr.ph.split.us, !llvm.loop !23
 
@@ -420,11 +427,11 @@ bb.e:                                             ; preds = %u64toa_bin_len.exit
   br label %bb.d
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %limb_to_a.exit
-  %.169.a = phi i32 [ %7, %limb_to_a.exit ], [ %3, %.lr.ph ] ; 2 uses
-  %..i54 = tail call noundef i32 @llvm.smin.i32(i32 %.169.a, i32 %i.i) ; 4 uses
-  %7 = sub nsw i32 %.169.a, %..i54                ; 3 uses
-  %8 = load i32, ptr %1, align 4, !tbaa !18       ; 3 uses
-  %.013.i55 = add i32 %8, -1                      ; 3 uses
+  %.169.a = phi i32 [ %10, %limb_to_a.exit ], [ %.pre76, %.lr.ph ] ; 5 uses
+  %.169 = phi i32 [ %8, %limb_to_a.exit ], [ %3, %.lr.ph ] ; 2 uses
+  %..i54 = tail call noundef i32 @llvm.smin.i32(i32 %.169, i32 %i.i) ; 4 uses
+  %8 = sub nsw i32 %.169, %..i54                  ; 3 uses
+  %.013.i55 = add i32 %.169.a, -1                 ; 3 uses
   %i.dd = icmp sgt i32 %.013.i55, -1
   br i1 %i.dd, label %.lr.ph.i56, label %mpb_renorm.exit
 
@@ -491,11 +498,11 @@ mp_div1.exit.unr-lcssa:                           ; preds = %bb.f
 mp_div1.exit:                                     ; preds = %mp_div1.exit.unr-lcssa, %.epil.preheader
   %.lcssa90 = phi i64 [ %i.dy, %mp_div1.exit.unr-lcssa ], [ %i.eh, %.epil.preheader ]
   %i.ei = trunc nuw i64 %.lcssa90 to i32          ; 3 uses
-  %i.ej = icmp sgt i32 %8, 1
+  %i.ej = icmp sgt i32 %.169.a, 1
   br i1 %i.ej, label %.lr.ph.i59, label %mpb_renorm.exit
 
 .lr.ph.i59:                                       ; preds = %mp_div1.exit, %bb.g
-  %i.ek = phi i32 [ %i.ep, %bb.g ], [ %8, %mp_div1.exit ] ; 3 uses
+  %i.ek = phi i32 [ %i.ep, %bb.g ], [ %.169.a, %mp_div1.exit ] ; 4 uses
   %i.el = zext nneg i32 %i.ek to i64
   %i.em = getelementptr [4 x i8], ptr %1, i64 %i.el
   %i.en = load i32, ptr %i.em, align 4, !tbaa !18
@@ -503,14 +510,15 @@ mp_div1.exit:                                     ; preds = %mp_div1.exit.unr-lc
   br i1 %i.eo, label %bb.g, label %mpb_renorm.exit
 
 bb.g:                                             ; preds = %.lr.ph.i59
-  %i.ep = add nsw i32 %i.ek, -1                   ; 2 uses
+  %i.ep = add nsw i32 %i.ek, -1                   ; 3 uses
   store i32 %i.ep, ptr %1, align 4, !tbaa !18
   %i.eq = icmp sgt i32 %i.ek, 2
   br i1 %i.eq, label %.lr.ph.i59, label %mpb_renorm.exit, !llvm.loop !4
 
 mpb_renorm.exit:                                  ; preds = %.lr.ph.i59, %bb.g, %.lr.ph.split, %mp_div1.exit
+  %9 = phi i32 [ %.169.a, %.lr.ph.split ], [ %.169.a, %mp_div1.exit ], [ %i.ek, %.lr.ph.i59 ], [ %i.ep, %bb.g ]
   %.012.lcssa.i64 = phi i32 [ 0, %.lr.ph.split ], [ %i.ei, %mp_div1.exit ], [ %i.ei, %bb.g ], [ %i.ei, %.lr.ph.i59 ] ; 3 uses
-  %i.er = zext nneg i32 %7 to i64
+  %i.er = zext nneg i32 %8 to i64
   %i.es = getelementptr inbounds nuw i8, ptr %0, i64 %i.er ; 3 uses
   %i.et = icmp sgt i32 %..i54, 0
   br i1 %i.et, label %.lr.ph.preheader.i, label %limb_to_a.exit
@@ -537,7 +545,7 @@ mpb_renorm.exit:                                  ; preds = %.lr.ph.i59, %bb.g, 
   %indvars.iv.i61.unr = phi i64 [ %i.eu, %.lr.ph.preheader.i ], [ %indvars.iv.next.i62.prol, %.lr.ph.i60.prol ]
   %.01721.i.unr = phi i32 [ %.012.lcssa.i64, %.lr.ph.preheader.i ], [ %i.ew, %.lr.ph.i60.prol ]
   %i.fa = icmp eq i32 %..i54, 1
-  br i1 %i.fa, label %limb_to_a.exit, label %.lr.ph.i60
+  br i1 %i.fa, label %limb_to_a.exit.loopexit, label %.lr.ph.i60
 
 .lr.ph.i60:                                       ; preds = %.lr.ph.i60.prol.loopexit, %.lr.ph.i60
   %indvars.iv.i61 = phi i64 [ %indvars.iv.next.i62.1, %.lr.ph.i60 ], [ %indvars.iv.i61.unr, %.lr.ph.i60.prol.loopexit ] ; 3 uses
@@ -561,10 +569,15 @@ mpb_renorm.exit:                                  ; preds = %.lr.ph.i59, %bb.g, 
   %i.fl = getelementptr inbounds nuw i8, ptr %i.es, i64 %indvars.iv.next.i62.1
   store i8 %i.fk, ptr %i.fl, align 1, !tbaa !15
   %i.fm = icmp sgt i64 %indvars.iv.i61, 2
-  br i1 %i.fm, label %.lr.ph.i60, label %limb_to_a.exit, !llvm.loop !24
+  br i1 %i.fm, label %.lr.ph.i60, label %limb_to_a.exit.loopexit, !llvm.loop !24
 
-limb_to_a.exit:                                   ; preds = %.lr.ph.i60.prol.loopexit, %.lr.ph.i60, %mpb_renorm.exit
-  %.not52 = icmp eq i32 %7, 0
+limb_to_a.exit.loopexit:                          ; preds = %.lr.ph.i60, %.lr.ph.i60.prol.loopexit
+  %.pre = load i32, ptr %1, align 4, !tbaa !18
+  br label %limb_to_a.exit
+
+limb_to_a.exit:                                   ; preds = %limb_to_a.exit.loopexit, %mpb_renorm.exit
+  %10 = phi i32 [ %.pre, %limb_to_a.exit.loopexit ], [ %9, %mpb_renorm.exit ]
+  %.not52 = icmp eq i32 %8, 0
   br i1 %.not52, label %.loopexit, label %.lr.ph.split, !llvm.loop !23
 
 .loopexit:                                        ; preds = %u64toa_bin_len.exit, %limb_to_a.exit, %limb_to_a.exit.us, %.preheader

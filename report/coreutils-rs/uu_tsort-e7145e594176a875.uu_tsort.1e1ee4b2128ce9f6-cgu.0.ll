@@ -205,19 +205,20 @@ bb.c:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.c
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %2
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
+  %.val.i.i.pre7 = load ptr, ptr %.0.val, align 8
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit, %bb.c
   ret void
 
 bb.d:                                             ; preds = %.lr.ph, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit
-  %.sroa.0.04.a = phi ptr [ %i.c, %.lr.ph ], [ %i.ar, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit ] ; 4 uses
-  %3 = getelementptr inbounds i8, ptr %.sroa.0.04.a, i64 -8 ; 3 uses
-  %.val10.i = load i64, ptr %.sroa.0.04.a, align 8, !range !8, !noundef !4 ; 2 uses
-  %.val.i.i = load ptr, ptr %.0.val, align 8, !nonnull !4, !align !7, !noundef !4 ; 2 uses
-  %i.d = getelementptr i8, ptr %.val.i.i, i64 8
+  %.sroa.0.04.a = phi ptr [ %.val.i.i.pre7, %.lr.ph ], [ %.val.i.i8, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit ] ; 3 uses
+  %.sroa.0.04 = phi ptr [ %i.c, %.lr.ph ], [ %i.ar, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit ] ; 4 uses
+  %3 = getelementptr inbounds i8, ptr %.sroa.0.04, i64 -8 ; 3 uses
+  %.val10.i = load i64, ptr %.sroa.0.04, align 8, !range !8, !noundef !4 ; 2 uses
+  %i.d = getelementptr i8, ptr %.sroa.0.04.a, i64 8
   %.val6.i.i.i = load ptr, ptr %i.d, align 8      ; 3 uses
-  %i.e = getelementptr i8, ptr %.val.i.i, i64 16
+  %i.e = getelementptr i8, ptr %.sroa.0.04.a, i64 16
   %.val7.i.i.i = load i64, ptr %i.e, align 8, !noundef !4 ; 2 uses
   %i.f = add i64 %.val10.i, -1                    ; 4 uses
   %i.g = icmp ult i64 %i.f, %.val7.i.i.i
@@ -257,7 +258,7 @@ _RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11
   br i1 %i.v, label %.preheader.preheader, label %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit
 
 .preheader.preheader:                             ; preds = %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit.i
-  store i64 %.val11.i, ptr %.sroa.0.04.a, align 8
+  store i64 %.val11.i, ptr %.sroa.0.04, align 8
   %i.w = icmp eq ptr %3, %0
   br i1 %i.w, label %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit18.i._crit_edge, label %.lr.ph14.preheader
 
@@ -316,10 +317,12 @@ _RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11
 _RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit18.i._crit_edge: ; preds = %.preheader, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit18.i, %.preheader.preheader
   %.sroa.0.0.i.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %0, %.preheader ], [ %.sroa.0.0.i13, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit18.i ]
   store i64 %.val10.i, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !252
+  %.val.i.i.pre = load ptr, ptr %.0.val, align 8
   br label %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit
 
 _RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph12detect_cycle0E0EB2F_.exit: ; preds = %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit.i, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit18.i._crit_edge
-  %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.0.04.a, i64 8 ; 2 uses
+  %.val.i.i8 = phi ptr [ %.sroa.0.04.a, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit.i ], [ %.val.i.i.pre, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph12detect_cycle0E0B1Q_.exit18.i._crit_edge ]
+  %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.0.04, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.ar, %i.b
   br i1 %.not, label %._crit_edge, label %bb.d
 }
@@ -342,19 +345,20 @@ bb.c:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.c
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %2
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
+  %.val.i.i.pre7 = load ptr, ptr %.0.val, align 8
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit, %bb.c
   ret void
 
 bb.d:                                             ; preds = %.lr.ph, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit
-  %.sroa.0.04.a = phi ptr [ %i.c, %.lr.ph ], [ %i.ar, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit ] ; 4 uses
-  %3 = getelementptr inbounds i8, ptr %.sroa.0.04.a, i64 -8 ; 3 uses
-  %.val10.i = load i64, ptr %.sroa.0.04.a, align 8, !range !8, !noundef !4 ; 2 uses
-  %.val.i.i = load ptr, ptr %.0.val, align 8, !nonnull !4, !align !7, !noundef !4 ; 2 uses
-  %i.d = getelementptr i8, ptr %.val.i.i, i64 8
+  %.sroa.0.04.a = phi ptr [ %.val.i.i.pre7, %.lr.ph ], [ %.val.i.i8, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit ] ; 3 uses
+  %.sroa.0.04 = phi ptr [ %i.c, %.lr.ph ], [ %i.ar, %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit ] ; 4 uses
+  %3 = getelementptr inbounds i8, ptr %.sroa.0.04, i64 -8 ; 3 uses
+  %.val10.i = load i64, ptr %.sroa.0.04, align 8, !range !8, !noundef !4 ; 2 uses
+  %i.d = getelementptr i8, ptr %.sroa.0.04.a, i64 8
   %.val6.i.i.i = load ptr, ptr %i.d, align 8      ; 3 uses
-  %i.e = getelementptr i8, ptr %.val.i.i, i64 16
+  %i.e = getelementptr i8, ptr %.sroa.0.04.a, i64 16
   %.val7.i.i.i = load i64, ptr %i.e, align 8, !noundef !4 ; 2 uses
   %i.f = add i64 %.val10.i, -1                    ; 4 uses
   %i.g = icmp ult i64 %i.f, %.val7.i.i.i
@@ -394,7 +398,7 @@ _RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11
   br i1 %i.v, label %.preheader.preheader, label %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit
 
 .preheader.preheader:                             ; preds = %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit.i
-  store i64 %.val11.i, ptr %.sroa.0.04.a, align 8
+  store i64 %.val11.i, ptr %.sroa.0.04, align 8
   %i.w = icmp eq ptr %3, %0
   br i1 %i.w, label %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit18.i._crit_edge, label %.lr.ph14.preheader
 
@@ -453,10 +457,12 @@ _RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11
 _RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit18.i._crit_edge: ; preds = %.preheader, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit18.i, %.preheader.preheader
   %.sroa.0.0.i.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %0, %.preheader ], [ %.sroa.0.0.i13, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit18.i ]
   store i64 %.val10.i, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !257
+  %.val.i.i.pre = load ptr, ptr %.0.val, align 8
   br label %_RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit
 
 _RINvNtNtNtNtCs6JMX4GRUq9U_4core5slice4sort6shared9smallsort11insert_tailNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsizeNCINvMB8_SB18_16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB2F_5Graph9run_tsorts_0E0EB2F_.exit: ; preds = %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit.i, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit18.i._crit_edge
-  %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.0.04.a, i64 8 ; 2 uses
+  %.val.i.i8 = phi ptr [ %.sroa.0.04.a, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit.i ], [ %.val.i.i.pre, %_RNCINvMNtCs6JMX4GRUq9U_4core5sliceSNtNtCskMQyL8guyrm_15string_interner6symbol11SymbolUsize16sort_unstable_byNCNvMs1_Cs2AkyTgTLZ1a_8uu_tsortNtB1Q_5Graph9run_tsorts_0E0B1Q_.exit18.i._crit_edge ]
+  %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.0.04, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.ar, %i.b
   br i1 %.not, label %._crit_edge, label %bb.d
 }

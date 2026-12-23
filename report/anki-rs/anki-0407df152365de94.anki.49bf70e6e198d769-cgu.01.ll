@@ -205,43 +205,44 @@ bb.c:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.c
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %2
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
-  %i.d = getelementptr i8, ptr %.0.val, i64 8     ; 2 uses
+  %i.d = getelementptr i8, ptr %.0.val, i64 8     ; 3 uses
+  %.val3.i.i.pre38 = load ptr, ptr %i.d, align 8
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit, %bb.c
   ret void
 
 bb.d:                                             ; preds = %.lr.ph, %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit
-  %.sroa.0.018.a = phi ptr [ %i.c, %.lr.ph ], [ %i.ah, %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit ] ; 4 uses
-  %3 = getelementptr inbounds i8, ptr %.sroa.0.018.a, i64 -8 ; 3 uses
-  %.val11.i = load i64, ptr %.sroa.0.018.a, align 8, !noundef !13 ; 8 uses
-  %.val12.i.a = load i64, ptr %3, align 8         ; 4 uses
-  %.val3.i.i = load ptr, ptr %i.d, align 8, !nonnull !13, !align !16, !noundef !13 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %.val3.i.i, i64 8
+  %.sroa.0.018.a = phi ptr [ %.val3.i.i.pre38, %.lr.ph ], [ %.val3.i.i39, %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit ] ; 3 uses
+  %.sroa.0.018 = phi ptr [ %i.c, %.lr.ph ], [ %i.ah, %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit ] ; 4 uses
+  %3 = getelementptr inbounds i8, ptr %.sroa.0.018, i64 -8 ; 3 uses
+  %.val12.i.a = load i64, ptr %.sroa.0.018, align 8, !noundef !13 ; 8 uses
+  %.val12.i = load i64, ptr %3, align 8           ; 4 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %.sroa.0.018.a, i64 8
   %i.f = load i64, ptr %i.e, align 8, !noundef !13 ; 4 uses
-  %i.g = icmp ult i64 %.val11.i, %i.f
+  %i.g = icmp ult i64 %.val12.i.a, %i.f
   br i1 %i.g, label %"_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i.i", label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @_ZN4core9panicking18panic_bounds_check17h91fb439f93b2e326E(i64 noundef %.val11.i, i64 noundef %i.f, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #46
+  tail call void @_ZN4core9panicking18panic_bounds_check17h91fb439f93b2e326E(i64 noundef %.val12.i.a, i64 noundef %i.f, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #46
   unreachable
 
 "_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i.i": ; preds = %bb.d
-  %i.h = load ptr, ptr %.val3.i.i, align 8, !nonnull !13, !align !16, !noundef !13 ; 2 uses
-  %i.i = getelementptr inbounds nuw [24 x i8], ptr %i.h, i64 %.val11.i
+  %i.h = load ptr, ptr %.sroa.0.018.a, align 8, !nonnull !13, !align !16, !noundef !13 ; 2 uses
+  %i.i = getelementptr inbounds nuw [24 x i8], ptr %i.h, i64 %.val12.i.a
   %i.j = getelementptr i8, ptr %i.i, i64 16
   %.val.i.i.i = load i64, ptr %i.j, align 8, !noundef !13 ; 2 uses
   %i.k = icmp ult i64 %.val.i.i.i, 1152921504606846976
   tail call void @llvm.assume(i1 %i.k)
-  %i.l = icmp ult i64 %.val12.i.a, %i.f
+  %i.l = icmp ult i64 %.val12.i, %i.f
   br i1 %i.l, label %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17heb2bfbfa28c18898E.exit.i", label %bb.f
 
 bb.f:                                             ; preds = %"_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i.i"
-  tail call void @_ZN4core9panicking18panic_bounds_check17h91fb439f93b2e326E(i64 noundef %.val12.i.a, i64 noundef %i.f, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #46
+  tail call void @_ZN4core9panicking18panic_bounds_check17h91fb439f93b2e326E(i64 noundef %.val12.i, i64 noundef %i.f, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #46
   unreachable
 
 "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17heb2bfbfa28c18898E.exit.i": ; preds = %"_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i.i"
-  %i.m = getelementptr inbounds nuw [24 x i8], ptr %i.h, i64 %.val12.i.a
+  %i.m = getelementptr inbounds nuw [24 x i8], ptr %i.h, i64 %.val12.i
   %i.n = getelementptr i8, ptr %i.m, i64 16
   %.val.i5.i.i = load i64, ptr %i.n, align 8, !noundef !13 ; 2 uses
   %i.o = icmp ult i64 %.val.i5.i.i, 1152921504606846976
@@ -250,7 +251,7 @@ bb.f:                                             ; preds = %"_ZN11permutation11
   br i1 %i.p, label %.preheader.preheader, label %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit
 
 .preheader.preheader:                             ; preds = %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17heb2bfbfa28c18898E.exit.i"
-  store i64 %.val12.i.a, ptr %.sroa.0.018.a, align 8
+  store i64 %.val12.i, ptr %.sroa.0.018, align 8
   %i.q = icmp eq ptr %3, %0
   br i1 %i.q, label %._crit_edge86, label %.lr.ph85.preheader
 
@@ -258,7 +259,7 @@ bb.f:                                             ; preds = %"_ZN11permutation11
   %.val3.i13.i = load ptr, ptr %i.d, align 8, !nonnull !13, !align !16, !noundef !13 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %.val3.i13.i, i64 8
   %i.s = load i64, ptr %i.r, align 8, !noundef !13 ; 3 uses
-  %i.t = icmp ult i64 %.val11.i, %i.s
+  %i.t = icmp ult i64 %.val12.i.a, %i.s
   br label %.lr.ph85
 
 .preheader:                                       ; preds = %bb.g
@@ -274,7 +275,7 @@ bb.f:                                             ; preds = %"_ZN11permutation11
 
 "_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i14.i": ; preds = %.lr.ph85
   %i.w = load ptr, ptr %.val3.i13.i, align 8, !nonnull !13, !align !16, !noundef !13 ; 2 uses
-  %i.x = getelementptr inbounds nuw [24 x i8], ptr %i.w, i64 %.val11.i
+  %i.x = getelementptr inbounds nuw [24 x i8], ptr %i.w, i64 %.val12.i.a
   %i.y = getelementptr i8, ptr %i.x, i64 16
   %.val.i.i15.i = load i64, ptr %i.y, align 8, !noundef !13 ; 2 uses
   %i.z = icmp ult i64 %.val.i.i15.i, 1152921504606846976
@@ -283,7 +284,7 @@ bb.f:                                             ; preds = %"_ZN11permutation11
   br i1 %i.aa, label %bb.g, label %.invoke
 
 .invoke:                                          ; preds = %"_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i14.i", %.lr.ph85
-  %i.ab = phi i64 [ %.val11.i, %.lr.ph85 ], [ %.val9.i, %"_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i14.i" ]
+  %i.ab = phi i64 [ %.val12.i.a, %.lr.ph85 ], [ %.val9.i, %"_ZN11permutation11permutation20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17h712cebe56a893ac1E.exit.i14.i" ]
   invoke void @_ZN4core9panicking18panic_bounds_check17h91fb439f93b2e326E(i64 noundef %i.ab, i64 noundef %i.s, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #46
           to label %.cont unwind label %bb.h
 
@@ -301,17 +302,19 @@ bb.g:                                             ; preds = %"_ZN11permutation11
 
 ._crit_edge86:                                    ; preds = %.preheader, %bb.g, %.preheader.preheader
   %.sroa.0.0.i.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %0, %.preheader ], [ %.sroa.0.0.i84, %bb.g ]
-  store i64 %.val11.i, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !3019
+  store i64 %.val12.i.a, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !3019
+  %.val3.i.i.pre = load ptr, ptr %i.d, align 8
   br label %_ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit
 
 bb.h:                                             ; preds = %.invoke
   %i.ag = landingpad { ptr, i32 }
           cleanup
-  store i64 %.val11.i, ptr %.sroa.0.0.i84, align 8, !noalias !3020
+  store i64 %.val12.i.a, ptr %.sroa.0.0.i84, align 8, !noalias !3020
   resume { ptr, i32 } %i.ag
 
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hd474c72128b437d0E.exit: ; preds = %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17heb2bfbfa28c18898E.exit.i", %._crit_edge86
-  %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.018.a, i64 8 ; 2 uses
+  %.val3.i.i39 = phi ptr [ %.sroa.0.018.a, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$20sort_unstable_by_key28_$u7b$$u7b$closure$u7d$$u7d$17heb2bfbfa28c18898E.exit.i" ], [ %.val3.i.i.pre, %._crit_edge86 ]
+  %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.018, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.ah, %i.b
   br i1 %.not, label %._crit_edge, label %bb.d
 }

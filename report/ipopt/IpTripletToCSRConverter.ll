@@ -204,13 +204,15 @@ bb.av:                                            ; preds = %.lr.ph342, %.loopex
 
 .lr.ph334:                                        ; preds = %bb.av
   %i.ky = load ptr, ptr %i.d, align 8, !tbaa !23  ; 2 uses
-  %i.kz = getelementptr inbounds nuw [4 x i8], ptr %i.in, i64 %indvars.iv.next405 ; 2 uses
+  %i.kz = getelementptr inbounds nuw [4 x i8], ptr %i.in, i64 %indvars.iv.next405 ; 3 uses
   %i.la = load ptr, ptr %i.g, align 8, !tbaa !24  ; 2 uses
   %i.lb = sext i32 %i.ku to i64
+  %.pre432 = load i32, ptr %i.kz, align 4, !tbaa !29
   %i.lc = trunc nuw nsw i64 %indvars.iv404 to i32
   br label %bb.aw
 
 bb.aw:                                            ; preds = %.lr.ph334, %bb.ba
+  %5 = phi i32 [ %.pre432, %.lr.ph334 ], [ %6, %bb.ba ] ; 4 uses
   %indvars.iv401 = phi i64 [ %i.lb, %.lr.ph334 ], [ %indvars.iv.next402, %bb.ba ] ; 5 uses
   %.1330 = phi i32 [ %.0182339, %.lr.ph334 ], [ %.2.lcssa, %bb.ba ] ; 4 uses
   %.1184329 = phi i32 [ %.0183338, %.lr.ph334 ], [ %.2185.lcssa, %bb.ba ] ; 5 uses
@@ -219,7 +221,6 @@ bb.aw:                                            ; preds = %.lr.ph334, %bb.ba
   %i.lf = add nsw i32 %i.le, -1                   ; 2 uses
   %i.lg = load i32, ptr %i.km, align 4, !tbaa !18
   %i.lh = add nsw i32 %i.lf, %i.lg
-  %5 = load i32, ptr %i.kz, align 4, !tbaa !29    ; 4 uses
   %i.li = sext i32 %5 to i64                      ; 2 uses
   %i.lj = getelementptr inbounds [4 x i8], ptr %i.ky, i64 %i.li
   store i32 %i.lh, ptr %i.lj, align 4, !tbaa !29
@@ -314,7 +315,7 @@ bb.ay:                                            ; preds = %.lr.ph320.split
 .critedge:                                        ; preds = %bb.ay, %bb.ax, %.critedge.loopexit452.split.loop.exit456, %.critedge.loopexit.split.loop.exit459, %bb.aw
   %.2185.lcssa = phi i32 [ %.0195.lcssa, %bb.ax ], [ %.1184329, %bb.aw ], [ %i.mv, %.critedge.loopexit.split.loop.exit459 ], [ %i.mx, %.critedge.loopexit452.split.loop.exit456 ], [ %.0195.lcssa, %bb.ay ] ; 2 uses
   %.2.lcssa = phi i32 [ %i.ly, %bb.ax ], [ %.1330, %bb.aw ], [ %i.mu, %.critedge.loopexit.split.loop.exit459 ], [ %i.mw, %.critedge.loopexit452.split.loop.exit456 ], [ %i.lv, %bb.ay ] ; 2 uses
-  %i.my = add nsw i32 %5, 1
+  %i.my = add nsw i32 %5, 1                       ; 2 uses
   store i32 %i.my, ptr %i.kz, align 4, !tbaa !29
   %.not233 = icmp eq i64 %indvars.iv404, %i.lo
   br i1 %.not233, label %bb.ba, label %bb.az
@@ -333,9 +334,11 @@ bb.az:                                            ; preds = %.critedge
   store i32 %i.ng, ptr %i.nh, align 4, !tbaa !29
   %i.ni = add nsw i32 %i.nd, 1
   store i32 %i.ni, ptr %i.nc, align 4, !tbaa !29
+  %.pre431 = load i32, ptr %i.kz, align 4, !tbaa !29
   br label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az, %.critedge
+  %6 = phi i32 [ %.pre431, %bb.az ], [ %i.my, %.critedge ]
   %indvars.iv.next402 = add nsw i64 %indvars.iv401, 1 ; 2 uses
   %i.nj = load i32, ptr %i.kv, align 4, !tbaa !29 ; 2 uses
   %i.nk = sext i32 %i.nj to i64

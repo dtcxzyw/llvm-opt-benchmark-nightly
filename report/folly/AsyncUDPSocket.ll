@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph140, %bb.w
   %i.aa = getelementptr inbounds nuw i8, ptr %8, i64 %i.z
   %i.ab = getelementptr inbounds nuw i8, ptr %i.k, i64 32 ; 8 uses
   store ptr %i.aa, ptr %i.ab, align 8, !tbaa !8472
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.k, i64 40 ; 7 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %i.k, i64 40 ; 6 uses
   store i64 0, ptr %i.ac, align 8, !tbaa !8473
   %i.ad = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !8441 ; 2 uses
@@ -213,6 +213,7 @@ bb.b:                                             ; preds = %.lr.ph140, %bb.w
   br i1 %i.ag, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %__cmsg_nxthdr.exit.thread, %bb.b
+  %.pre147 = phi i64 [ 0, %bb.b ], [ %10, %__cmsg_nxthdr.exit.thread ] ; 2 uses
   %.0.lcssa = phi ptr [ null, %bb.b ], [ %.1116, %__cmsg_nxthdr.exit.thread ] ; 2 uses
   %i.ah = load ptr, ptr %i.i, align 16, !tbaa !8441 ; 2 uses
   %i.ai = icmp eq ptr %i.ah, %i.j
@@ -220,14 +221,14 @@ bb.b:                                             ; preds = %.lr.ph140, %bb.w
 
 .lr.ph:                                           ; preds = %bb.b, %__cmsg_nxthdr.exit.thread
   %i.aj = phi ptr [ %i.bj, %__cmsg_nxthdr.exit.thread ], [ %i.u, %bb.b ] ; 4 uses
+  %9 = phi i64 [ %10, %__cmsg_nxthdr.exit.thread ], [ 0, %bb.b ]
   %.0128 = phi ptr [ %.1116, %__cmsg_nxthdr.exit.thread ], [ null, %bb.b ] ; 4 uses
   %.sroa.0105.0127 = phi ptr [ %i.bk, %__cmsg_nxthdr.exit.thread ], [ %i.ae, %bb.b ] ; 3 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.sroa.0105.0127, i64 32
   %i.al = load <2 x i32>, ptr %i.ak, align 4, !tbaa !412
   %i.am = getelementptr inbounds nuw i8, ptr %.sroa.0105.0127, i64 44
   %i.an = load i32, ptr %i.am, align 4, !tbaa !8445
-  %9 = load i64, ptr %i.ac, align 8, !tbaa !8473
-  %i.ao = add i64 %9, 24                          ; 3 uses
+  %i.ao = add i64 %9, 24                          ; 7 uses
   store i64 %i.ao, ptr %i.ac, align 8, !tbaa !8473
   %.not93 = icmp eq ptr %.0128, null
   br i1 %.not93, label %bb.f, label %bb.c
@@ -277,11 +278,13 @@ bb.h:                                             ; preds = %__cmsg_nxthdr.exit
   store i64 20, ptr %.1, align 8, !tbaa !8474
   %i.bi = getelementptr inbounds nuw i8, ptr %.1, i64 16
   store i32 %i.an, ptr %i.bi, align 8
+  %.pre = load i64, ptr %i.ac, align 8, !tbaa !8473
   %.pre.a = load ptr, ptr %i.h, align 16, !tbaa !8502
   br label %__cmsg_nxthdr.exit.thread
 
 __cmsg_nxthdr.exit.thread:                        ; preds = %bb.d, %bb.c, %bb.f, %bb.h, %__cmsg_nxthdr.exit
   %i.bj = phi ptr [ %i.aj, %__cmsg_nxthdr.exit ], [ %.pre.a, %bb.h ], [ %i.aj, %bb.f ], [ %i.aj, %bb.c ], [ %i.aj, %bb.d ] ; 2 uses
+  %10 = phi i64 [ %i.ao, %__cmsg_nxthdr.exit ], [ %.pre, %bb.h ], [ %i.ao, %bb.f ], [ %i.ao, %bb.c ], [ %i.ao, %bb.d ] ; 2 uses
   %.1116 = phi ptr [ null, %__cmsg_nxthdr.exit ], [ %.1, %bb.h ], [ null, %bb.f ], [ null, %bb.c ], [ null, %bb.d ] ; 2 uses
   %i.bk = tail call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0105.0127) #39 ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bj, i64 8
@@ -289,10 +292,12 @@ __cmsg_nxthdr.exit.thread:                        ; preds = %bb.d, %bb.c, %bb.f,
   br i1 %i.bm, label %._crit_edge, label %.lr.ph, !llvm.loop !8726
 
 ._crit_edge133:                                   ; preds = %__cmsg_nxthdr.exit97.thread, %._crit_edge
+  %11 = phi i64 [ %.pre147, %._crit_edge ], [ %13, %__cmsg_nxthdr.exit97.thread ]
   %.2.lcssa = phi ptr [ %.0.lcssa, %._crit_edge ], [ %.3119, %__cmsg_nxthdr.exit97.thread ] ; 5 uses
   br i1 %.not, label %bb.v, label %bb.o
 
 .lr.ph132:                                        ; preds = %._crit_edge, %__cmsg_nxthdr.exit97.thread
+  %12 = phi i64 [ %13, %__cmsg_nxthdr.exit97.thread ], [ %.pre147, %._crit_edge ]
   %.2130 = phi ptr [ %.3119, %__cmsg_nxthdr.exit97.thread ], [ %.0.lcssa, %._crit_edge ] ; 4 uses
   %.sroa.0101.0129 = phi ptr [ %i.cw, %__cmsg_nxthdr.exit97.thread ], [ %i.ah, %._crit_edge ] ; 5 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.0101.0129, i64 32
@@ -301,9 +306,8 @@ __cmsg_nxthdr.exit.thread:                        ; preds = %bb.d, %bb.c, %bb.f,
   %i.bq = load i64, ptr %i.bp, align 8, !tbaa !410 ; 2 uses
   %i.br = add i64 %i.bq, 7
   %i.bs = and i64 %i.br, -8
-  %10 = load i64, ptr %i.ac, align 8, !tbaa !8473
-  %i.bt = add i64 %10, 16
-  %i.bu = add i64 %i.bt, %i.bs                    ; 3 uses
+  %i.bt = add i64 %12, 16
+  %i.bu = add i64 %i.bt, %i.bs                    ; 7 uses
   store i64 %i.bu, ptr %i.ac, align 8, !tbaa !8473
   %.not91 = icmp eq ptr %.2130, null
   br i1 %.not91, label %bb.l, label %bb.i
@@ -361,9 +365,11 @@ bb.n:                                             ; preds = %__cmsg_nxthdr.exit9
   %i.cu = load ptr, ptr %i.bo, align 8, !tbaa !409
   %i.cv = load i64, ptr %i.bp, align 8, !tbaa !410
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.ct, ptr align 1 %i.cu, i64 %i.cv, i1 false)
+  %.pre146 = load i64, ptr %i.ac, align 8, !tbaa !8473
   br label %__cmsg_nxthdr.exit97.thread
 
 __cmsg_nxthdr.exit97.thread:                      ; preds = %bb.j, %bb.i, %bb.l, %bb.n, %__cmsg_nxthdr.exit97
+  %13 = phi i64 [ %i.bu, %__cmsg_nxthdr.exit97 ], [ %.pre146, %bb.n ], [ %i.bu, %bb.l ], [ %i.bu, %bb.i ], [ %i.bu, %bb.j ] ; 2 uses
   %.3119 = phi ptr [ null, %__cmsg_nxthdr.exit97 ], [ %.3, %bb.n ], [ null, %bb.l ], [ null, %bb.i ], [ null, %bb.j ] ; 2 uses
   %i.cw = tail call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0101.0129) #39 ; 2 uses
   %i.cx = icmp eq ptr %i.cw, %i.j
@@ -376,7 +382,6 @@ bb.o:                                             ; preds = %._crit_edge133
   br i1 %i.da, label %bb.p, label %bb.v
 
 bb.p:                                             ; preds = %bb.o
-  %11 = load i64, ptr %i.ac, align 8, !tbaa !8473
   %i.db = add i64 %11, 24                         ; 3 uses
   store i64 %i.db, ptr %i.ac, align 8, !tbaa !8473
   %.not88 = icmp eq ptr %.2.lcssa, null

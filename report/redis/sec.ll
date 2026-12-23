@@ -204,7 +204,7 @@ declare void @je_pai_dalloc_batch_default(ptr noundef, ptr noundef, ptr noundef,
 ; Function Attrs: nounwind uwtable
 define hidden void @je_sec_flush(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 !guid !85 {
 bb.a:
-  %2 = alloca %struct.edata_list_active_t, align 8 ; 4 uses
+  %2 = alloca %struct.edata_list_active_t, align 8 ; 5 uses
   %i.a = alloca i8, align 1                       ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.c = load i64, ptr %i.b, align 8, !tbaa !41
@@ -259,25 +259,27 @@ malloc_mutex_lock.exit:                           ; preds = %bb.d, %bb.e
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 128
   store i64 0, ptr %i.v, align 8, !tbaa !35
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
+  store ptr null, ptr %2, align 8, !tbaa !52
   %i.w = load i32, ptr %i.e, align 8, !tbaa !40   ; 3 uses
   %.not.i12 = icmp eq i32 %i.w, 0
   br i1 %.not.i12, label %sec_flush_all_locked.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %malloc_mutex_lock.exit
-  %i.x = getelementptr inbounds nuw i8, ptr %i.u, i64 120
+  %i.x = getelementptr inbounds nuw i8, ptr %i.u, i64 120 ; 2 uses
+  %.pre14.i = load ptr, ptr %i.x, align 8, !tbaa !28
   br label %bb.f
 
 bb.f:                                             ; preds = %edata_list_active_concat.exit.i, %.lr.ph.i
   %.pre14.i.a = phi i32 [ %i.w, %.lr.ph.i ], [ %.pre15.i, %edata_list_active_concat.exit.i ] ; 2 uses
   %i.y = phi i32 [ %i.w, %.lr.ph.i ], [ %i.az, %edata_list_active_concat.exit.i ]
+  %3 = phi ptr [ %.pre14.i, %.lr.ph.i ], [ %6, %edata_list_active_concat.exit.i ] ; 3 uses
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %edata_list_active_concat.exit.i ] ; 2 uses
-  %3 = phi ptr [ null, %.lr.ph.i ], [ %i.ba, %edata_list_active_concat.exit.i ] ; 5 uses
-  %4 = load ptr, ptr %i.x, align 8, !tbaa !28
-  %i.z = getelementptr inbounds nuw [24 x i8], ptr %4, i64 %indvars.iv.i ; 2 uses
+  %4 = phi ptr [ null, %.lr.ph.i ], [ %i.ba, %edata_list_active_concat.exit.i ] ; 5 uses
+  %i.z = getelementptr inbounds nuw [24 x i8], ptr %3, i64 %indvars.iv.i ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   store i64 0, ptr %i.aa, align 8, !tbaa !54
   %i.ab = getelementptr inbounds nuw i8, ptr %i.z, i64 16 ; 5 uses
-  %i.ac = icmp eq ptr %3, null
+  %i.ac = icmp eq ptr %4, null
   %i.ad = load ptr, ptr %i.ab, align 8, !tbaa !52 ; 3 uses
   br i1 %i.ac, label %.sink.split.i.i, label %bb.g
 
@@ -286,7 +288,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.ae, label %edata_list_active_concat.exit.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 3 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 3 uses
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !34
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ad, i64 48
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !34
@@ -304,25 +306,28 @@ bb.h:                                             ; preds = %bb.g
   store ptr %i.ar, ptr %i.ao, align 8, !tbaa !34
   %i.as = load ptr, ptr %i.af, align 8, !tbaa !34
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 40
-  store ptr %3, ptr %i.at, align 8, !tbaa !34
+  store ptr %4, ptr %i.at, align 8, !tbaa !34
   %i.au = load ptr, ptr %i.ab, align 8, !tbaa !52 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 48
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !34
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 40
   store ptr %i.au, ptr %i.ax, align 8, !tbaa !34
+  %.pre.i = load ptr, ptr %i.x, align 8, !tbaa !28
   %.pre.pre.i = load i32, ptr %i.e, align 8, !tbaa !40
   br label %.sink.split.i.i
 
 .sink.split.i.i:                                  ; preds = %bb.h, %bb.f
   %.pre.i.a = phi i32 [ %.pre.pre.i, %bb.h ], [ %.pre14.i.a, %bb.f ] ; 2 uses
-  %i.ay = phi ptr [ %3, %bb.h ], [ %i.ad, %bb.f ]
+  %5 = phi ptr [ %.pre.i, %bb.h ], [ %3, %bb.f ]
+  %i.ay = phi ptr [ %4, %bb.h ], [ %i.ad, %bb.f ]
   store ptr null, ptr %i.ab, align 8, !tbaa !52
   br label %edata_list_active_concat.exit.i
 
 edata_list_active_concat.exit.i:                  ; preds = %.sink.split.i.i, %bb.g
   %.pre15.i = phi i32 [ %.pre14.i.a, %bb.g ], [ %.pre.i.a, %.sink.split.i.i ]
   %i.az = phi i32 [ %i.y, %bb.g ], [ %.pre.i.a, %.sink.split.i.i ] ; 2 uses
-  %i.ba = phi ptr [ %3, %bb.g ], [ %i.ay, %.sink.split.i.i ] ; 2 uses
+  %6 = phi ptr [ %3, %bb.g ], [ %5, %.sink.split.i.i ]
+  %i.ba = phi ptr [ %4, %bb.g ], [ %i.ay, %.sink.split.i.i ] ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.bb = zext i32 %i.az to i64
   %i.bc = icmp samesign ult i64 %indvars.iv.next.i, %i.bb
@@ -354,7 +359,7 @@ sec_flush_all_locked.exit:                        ; preds = %edata_list_active_c
 ; Function Attrs: nounwind uwtable
 define hidden void @je_sec_disable(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 !guid !87 {
 bb.a:
-  %2 = alloca %struct.edata_list_active_t, align 8 ; 4 uses
+  %2 = alloca %struct.edata_list_active_t, align 8 ; 5 uses
   %i.a = alloca i8, align 1                       ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.c = load i64, ptr %i.b, align 8, !tbaa !41
@@ -411,25 +416,27 @@ malloc_mutex_lock.exit:                           ; preds = %bb.d, %bb.e
   %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 128
   store i64 0, ptr %i.w, align 8, !tbaa !35
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
+  store ptr null, ptr %2, align 8, !tbaa !52
   %i.x = load i32, ptr %i.e, align 8, !tbaa !40   ; 3 uses
   %.not.i14 = icmp eq i32 %i.x, 0
   br i1 %.not.i14, label %sec_flush_all_locked.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %malloc_mutex_lock.exit
-  %i.y = getelementptr inbounds nuw i8, ptr %i.u, i64 120
+  %i.y = getelementptr inbounds nuw i8, ptr %i.u, i64 120 ; 2 uses
+  %.pre14.i = load ptr, ptr %i.y, align 8, !tbaa !28
   br label %bb.f
 
 bb.f:                                             ; preds = %edata_list_active_concat.exit.i, %.lr.ph.i
   %.pre14.i.a = phi i32 [ %i.x, %.lr.ph.i ], [ %.pre15.i, %edata_list_active_concat.exit.i ] ; 2 uses
   %i.z = phi i32 [ %i.x, %.lr.ph.i ], [ %i.ba, %edata_list_active_concat.exit.i ]
+  %3 = phi ptr [ %.pre14.i, %.lr.ph.i ], [ %6, %edata_list_active_concat.exit.i ] ; 3 uses
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %edata_list_active_concat.exit.i ] ; 2 uses
-  %3 = phi ptr [ null, %.lr.ph.i ], [ %i.bb, %edata_list_active_concat.exit.i ] ; 5 uses
-  %4 = load ptr, ptr %i.y, align 8, !tbaa !28
-  %i.aa = getelementptr inbounds nuw [24 x i8], ptr %4, i64 %indvars.iv.i ; 2 uses
+  %4 = phi ptr [ null, %.lr.ph.i ], [ %i.bb, %edata_list_active_concat.exit.i ] ; 5 uses
+  %i.aa = getelementptr inbounds nuw [24 x i8], ptr %3, i64 %indvars.iv.i ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   store i64 0, ptr %i.ab, align 8, !tbaa !54
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 5 uses
-  %i.ad = icmp eq ptr %3, null
+  %i.ad = icmp eq ptr %4, null
   %i.ae = load ptr, ptr %i.ac, align 8, !tbaa !52 ; 3 uses
   br i1 %i.ad, label %.sink.split.i.i, label %bb.g
 
@@ -438,7 +445,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.af, label %edata_list_active_concat.exit.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 3 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 3 uses
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !34
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ae, i64 48
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !34
@@ -456,25 +463,28 @@ bb.h:                                             ; preds = %bb.g
   store ptr %i.as, ptr %i.ap, align 8, !tbaa !34
   %i.at = load ptr, ptr %i.ag, align 8, !tbaa !34
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 40
-  store ptr %3, ptr %i.au, align 8, !tbaa !34
+  store ptr %4, ptr %i.au, align 8, !tbaa !34
   %i.av = load ptr, ptr %i.ac, align 8, !tbaa !52 ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 48
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !34
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 40
   store ptr %i.av, ptr %i.ay, align 8, !tbaa !34
+  %.pre.i = load ptr, ptr %i.y, align 8, !tbaa !28
   %.pre.pre.i = load i32, ptr %i.e, align 8, !tbaa !40
   br label %.sink.split.i.i
 
 .sink.split.i.i:                                  ; preds = %bb.h, %bb.f
   %.pre.i.a = phi i32 [ %.pre.pre.i, %bb.h ], [ %.pre14.i.a, %bb.f ] ; 2 uses
-  %i.az = phi ptr [ %3, %bb.h ], [ %i.ae, %bb.f ]
+  %5 = phi ptr [ %.pre.i, %bb.h ], [ %3, %bb.f ]
+  %i.az = phi ptr [ %4, %bb.h ], [ %i.ae, %bb.f ]
   store ptr null, ptr %i.ac, align 8, !tbaa !52
   br label %edata_list_active_concat.exit.i
 
 edata_list_active_concat.exit.i:                  ; preds = %.sink.split.i.i, %bb.g
   %.pre15.i = phi i32 [ %.pre14.i.a, %bb.g ], [ %.pre.i.a, %.sink.split.i.i ]
   %i.ba = phi i32 [ %i.z, %bb.g ], [ %.pre.i.a, %.sink.split.i.i ] ; 2 uses
-  %i.bb = phi ptr [ %3, %bb.g ], [ %i.az, %.sink.split.i.i ] ; 2 uses
+  %6 = phi ptr [ %3, %bb.g ], [ %5, %.sink.split.i.i ]
+  %i.bb = phi ptr [ %4, %bb.g ], [ %i.az, %.sink.split.i.i ] ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.bc = zext i32 %i.ba to i64
   %i.bd = icmp samesign ult i64 %indvars.iv.next.i, %i.bc
@@ -877,9 +887,10 @@ bb.n:                                             ; preds = %bb.l, %bb.m, %bb.g
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @sec_flush_some_and_unlock(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) unnamed_addr #0 !guid !106 {
 bb.a:
-  %3 = alloca %struct.edata_list_active_t, align 8 ; 4 uses
+  %3 = alloca %struct.edata_list_active_t, align 8 ; 5 uses
   %i.a = alloca i8, align 1                       ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
+  store ptr null, ptr %3, align 8, !tbaa !52
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 128 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 88 ; 2 uses
   %i.d = load i64, ptr %i.b, align 8, !tbaa !35   ; 2 uses
@@ -888,24 +899,27 @@ bb.a:
   br i1 %i.f, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 120
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 136 ; 2 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 112
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 120 ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 136 ; 3 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
+  %.pre20 = load ptr, ptr %i.g, align 8, !tbaa !28
+  %.pre22 = load i32, ptr %i.h, align 8, !tbaa !36
+  %.pre24 = load i32, ptr %i.i, align 8, !tbaa !40
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %edata_list_active_concat.exit
   %.pre2022 = phi i64 [ %i.e, %.lr.ph ], [ %.pre2023, %edata_list_active_concat.exit ] ; 3 uses
   %i.j = phi i64 [ %i.e, %.lr.ph ], [ %i.aq, %edata_list_active_concat.exit ] ; 2 uses
   %i.k = phi i64 [ %i.d, %.lr.ph ], [ %i.ar, %edata_list_active_concat.exit ] ; 2 uses
-  %4 = phi ptr [ null, %.lr.ph ], [ %i.as, %edata_list_active_concat.exit ] ; 6 uses
-  %5 = load ptr, ptr %i.g, align 8, !tbaa !28
-  %6 = load i32, ptr %i.h, align 8, !tbaa !36     ; 2 uses
-  %i.l = zext i32 %6 to i64
-  %i.m = getelementptr inbounds nuw [24 x i8], ptr %5, i64 %i.l ; 2 uses
-  %i.n = add i32 %6, 1                            ; 2 uses
-  %7 = load i32, ptr %i.i, align 8, !tbaa !40
-  %i.o = icmp eq i32 %i.n, %7
-  %spec.store.select = select i1 %i.o, i32 0, i32 %i.n
+  %4 = phi i32 [ %.pre24, %.lr.ph ], [ %11, %edata_list_active_concat.exit ] ; 4 uses
+  %5 = phi i32 [ %.pre22, %.lr.ph ], [ %12, %edata_list_active_concat.exit ] ; 2 uses
+  %6 = phi ptr [ %.pre20, %.lr.ph ], [ %13, %edata_list_active_concat.exit ] ; 4 uses
+  %7 = phi ptr [ null, %.lr.ph ], [ %i.as, %edata_list_active_concat.exit ] ; 6 uses
+  %i.l = zext i32 %5 to i64
+  %i.m = getelementptr inbounds nuw [24 x i8], ptr %6, i64 %i.l ; 2 uses
+  %i.n = add i32 %5, 1                            ; 2 uses
+  %i.o = icmp eq i32 %i.n, %4
+  %spec.store.select = select i1 %i.o, i32 0, i32 %i.n ; 4 uses
   store i32 %spec.store.select, ptr %i.h, align 8, !tbaa !36
   %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 8 ; 2 uses
   %i.q = load i64, ptr %i.p, align 8, !tbaa !54   ; 2 uses
@@ -917,7 +931,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 %i.r, ptr %i.b, align 8, !tbaa !35
   store i64 0, ptr %i.p, align 8, !tbaa !54
   %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 5 uses
-  %i.t = icmp eq ptr %4, null
+  %i.t = icmp eq ptr %7, null
   %i.u = load ptr, ptr %i.s, align 8, !tbaa !52   ; 3 uses
   br i1 %i.t, label %.sink.split.i, label %bb.d
 
@@ -926,7 +940,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.v, label %edata_list_active_concat.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.w = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 3 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 3 uses
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !34
   %i.y = getelementptr inbounds nuw i8, ptr %i.u, i64 48
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !34
@@ -944,12 +958,15 @@ bb.e:                                             ; preds = %bb.d
   store ptr %i.ai, ptr %i.af, align 8, !tbaa !34
   %i.aj = load ptr, ptr %i.w, align 8, !tbaa !34
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 40
-  store ptr %4, ptr %i.ak, align 8, !tbaa !34
+  store ptr %7, ptr %i.ak, align 8, !tbaa !34
   %i.al = load ptr, ptr %i.s, align 8, !tbaa !52  ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 48
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !34
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 40
   store ptr %i.al, ptr %i.ao, align 8, !tbaa !34
+  %.pre = load ptr, ptr %i.g, align 8, !tbaa !28
+  %.pre21 = load i32, ptr %i.h, align 8, !tbaa !36
+  %.pre23 = load i32, ptr %i.i, align 8, !tbaa !40
   %.pre.pre = load i64, ptr %i.b, align 8, !tbaa !35
   %.pre20.pre = load i64, ptr %i.c, align 8, !tbaa !107
   br label %.sink.split.i
@@ -957,7 +974,10 @@ bb.e:                                             ; preds = %bb.d
 .sink.split.i:                                    ; preds = %bb.c, %bb.e
   %.pre20.a = phi i64 [ %.pre20.pre, %bb.e ], [ %.pre2022, %bb.c ] ; 2 uses
   %.pre.a = phi i64 [ %.pre.pre, %bb.e ], [ %i.r, %bb.c ]
-  %i.ap = phi ptr [ %4, %bb.e ], [ %i.u, %bb.c ]
+  %8 = phi i32 [ %.pre23, %bb.e ], [ %4, %bb.c ]
+  %9 = phi i32 [ %.pre21, %bb.e ], [ %spec.store.select, %bb.c ]
+  %10 = phi ptr [ %.pre, %bb.e ], [ %6, %bb.c ]
+  %i.ap = phi ptr [ %7, %bb.e ], [ %i.u, %bb.c ]
   store ptr null, ptr %i.s, align 8, !tbaa !52
   br label %edata_list_active_concat.exit
 
@@ -965,7 +985,10 @@ edata_list_active_concat.exit:                    ; preds = %.sink.split.i, %bb.
   %.pre2023 = phi i64 [ %.pre20.a, %.sink.split.i ], [ %.pre2022, %bb.d ], [ %.pre2022, %bb.b ]
   %i.aq = phi i64 [ %.pre20.a, %.sink.split.i ], [ %i.j, %bb.d ], [ %i.j, %bb.b ] ; 2 uses
   %i.ar = phi i64 [ %.pre.a, %.sink.split.i ], [ %i.r, %bb.d ], [ %i.k, %bb.b ] ; 2 uses
-  %i.as = phi ptr [ %i.ap, %.sink.split.i ], [ %4, %bb.d ], [ %4, %bb.b ] ; 2 uses
+  %11 = phi i32 [ %8, %.sink.split.i ], [ %4, %bb.d ], [ %4, %bb.b ]
+  %12 = phi i32 [ %9, %.sink.split.i ], [ %spec.store.select, %bb.d ], [ %spec.store.select, %bb.b ]
+  %13 = phi ptr [ %10, %.sink.split.i ], [ %6, %bb.d ], [ %6, %bb.b ]
+  %i.as = phi ptr [ %i.ap, %.sink.split.i ], [ %7, %bb.d ], [ %7, %bb.b ] ; 2 uses
   %i.at = icmp ugt i64 %i.ar, %i.aq
   br i1 %i.at, label %bb.b, label %._crit_edge, !llvm.loop !104
 

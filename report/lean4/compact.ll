@@ -204,9 +204,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !142  ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !142  ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !142  ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !142  ; 3 uses
   %.not125132 = icmp eq ptr %i.g, %i.i
   br i1 %.not125132, label %.critedge, label %.lr.ph
 
@@ -236,15 +236,15 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread"
-  %.sroa.0116.0135.a = phi ptr [ %i.n, %bb.e ], [ %i.al, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread" ] ; 2 uses
-  %1 = load i64, ptr %.sroa.0116.0135.a, align 8, !tbaa !66
-  %2 = getelementptr inbounds nuw i8, ptr %i.s, i64 %1 ; 2 uses
-  %3 = load ptr, ptr %2, align 8, !tbaa !67
-  %4 = ptrtoint ptr %3 to i64                     ; 2 uses
-  %i.t = load ptr, ptr %i.f, align 8, !tbaa !142  ; 3 uses
-  %5 = load ptr, ptr %i.h, align 8, !tbaa !142
-  %i.u = ptrtoint ptr %5 to i64
-  %i.v = ptrtoint ptr %i.t to i64
+  %.sroa.0116.0135.a = phi ptr [ %i.i, %bb.e ], [ %5, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread" ] ; 4 uses
+  %1 = phi ptr [ %i.g, %bb.e ], [ %6, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread" ] ; 6 uses
+  %.sroa.0116.0135 = phi ptr [ %i.n, %bb.e ], [ %i.al, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread" ] ; 2 uses
+  %2 = load i64, ptr %.sroa.0116.0135, align 8, !tbaa !66
+  %3 = getelementptr inbounds nuw i8, ptr %i.s, i64 %2 ; 2 uses
+  %i.t = load ptr, ptr %3, align 8, !tbaa !67
+  %4 = ptrtoint ptr %i.t to i64                   ; 2 uses
+  %i.u = ptrtoint ptr %.sroa.0116.0135.a to i64
+  %i.v = ptrtoint ptr %1 to i64
   %i.w = sub i64 %i.u, %i.v
   %i.x = ashr exact i64 %i.w, 4                   ; 2 uses
   %i.y = icmp sgt i64 %i.x, 0
@@ -252,7 +252,7 @@ bb.f:                                             ; preds = %bb.e, %"_ZSt11upper
 
 _ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i: ; preds = %bb.f, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i
   %.07.i.i = phi i64 [ %.1.i.i, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i ], [ %i.x, %bb.f ] ; 2 uses
-  %.sroa.02.06.i.i = phi ptr [ %.sroa.02.1.i.i, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i ], [ %i.t, %bb.f ] ; 2 uses
+  %.sroa.02.06.i.i = phi ptr [ %.sroa.02.1.i.i, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i ], [ %1, %bb.f ] ; 2 uses
   %i.z = lshr i64 %.07.i.i, 1                     ; 3 uses
   %i.aa = getelementptr inbounds nuw [16 x i8], ptr %.sroa.02.06.i.i, i64 %i.z ; 2 uses
   %.val.i.i.i = load i64, ptr %i.aa, align 8, !tbaa !185
@@ -266,7 +266,7 @@ _ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEE
   br i1 %i.af, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i, label %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit", !llvm.loop !181
 
 "_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit": ; preds = %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i
-  %i.ag = icmp eq ptr %.sroa.02.1.i.i, %i.t
+  %i.ag = icmp eq ptr %.sroa.02.1.i.i, %1
   br i1 %i.ag, label %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread", label %bb.g
 
 bb.g:                                             ; preds = %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit"
@@ -278,11 +278,15 @@ bb.g:                                             ; preds = %"_ZSt11upper_boundI
 bb.h:                                             ; preds = %bb.g
   %i.aj = add nsw i64 %i.ai, %4
   %i.ak = inttoptr i64 %i.aj to ptr
-  store ptr %i.ak, ptr %2, align 8, !tbaa !67
+  store ptr %i.ak, ptr %3, align 8, !tbaa !67
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !142
+  %.pre143 = load ptr, ptr %i.h, align 8, !tbaa !142
   br label %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread"
 
 "_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit.thread": ; preds = %bb.f, %bb.g, %bb.h, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit"
-  %i.al = getelementptr inbounds nuw i8, ptr %.sroa.0116.0135.a, i64 8 ; 2 uses
+  %5 = phi ptr [ %.sroa.0116.0135.a, %bb.f ], [ %.sroa.0116.0135.a, %bb.g ], [ %.pre143, %bb.h ], [ %.sroa.0116.0135.a, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit" ]
+  %6 = phi ptr [ %1, %bb.f ], [ %1, %bb.g ], [ %.pre, %bb.h ], [ %1, %"_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPSt4pairImlESt6vectorIS3_SaIS3_EEEEmZN4lean13region_reader4readEvE3$_0ET_SC_SC_RKT0_T1_.exit" ]
+  %i.al = getelementptr inbounds nuw i8, ptr %.sroa.0116.0135, i64 8 ; 2 uses
   %i.am = icmp eq ptr %i.al, %i.p
   br i1 %i.am, label %.critedge, label %bb.f
 

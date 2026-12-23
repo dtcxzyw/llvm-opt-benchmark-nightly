@@ -205,6 +205,7 @@ bb.o:                                             ; preds = %bb.n
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.bp, i8 0, i64 %i.bk, i1 false)
   %i.bq = load i64, ptr %i.a, align 8, !tbaa !105 ; 2 uses
   %.not205 = icmp eq i64 %i.bq, 0
+  %.pre209 = load ptr, ptr %1, align 8, !tbaa !59 ; 2 uses
   br i1 %.not205, label %._crit_edge197, label %.lr.ph196
 
 .lr.ph196:                                        ; preds = %bb.o
@@ -216,8 +217,8 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %.lr.ph196, %bb.s
   %i.bv = phi i64 [ %i.bq, %.lr.ph196 ], [ %i.cq, %bb.s ]
+  %4 = phi ptr [ %.pre209, %.lr.ph196 ], [ %5, %bb.s ] ; 2 uses
   %.3135194 = phi i64 [ 0, %.lr.ph196 ], [ %i.cr, %bb.s ] ; 3 uses
-  %4 = load ptr, ptr %1, align 8, !tbaa !59
   %i.bw = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %.3135194
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !27 ; 2 uses
   %.not162 = icmp eq ptr %i.bx, null
@@ -262,21 +263,23 @@ bb.r:                                             ; preds = %.lr.ph191, %bb.r
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.cn, i64 %.3135194
   %i.cp = load ptr, ptr %i.co, align 8, !tbaa !27
   store ptr %i.cp, ptr %i.cm, align 8, !tbaa !27
+  %.pre = load ptr, ptr %1, align 8, !tbaa !59
   %.pre.a = load i64, ptr %i.a, align 8, !tbaa !105
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.p, %._crit_edge192
   %i.cq = phi i64 [ %i.bv, %bb.p ], [ %.pre.a, %._crit_edge192 ] ; 2 uses
+  %5 = phi ptr [ %4, %bb.p ], [ %.pre, %._crit_edge192 ] ; 2 uses
   %i.cr = add nuw i64 %.3135194, 1                ; 2 uses
   %i.cs = icmp ult i64 %i.cr, %i.cq
   br i1 %i.cs, label %bb.p, label %._crit_edge197, !llvm.loop !319
 
 ._crit_edge197:                                   ; preds = %bb.s, %bb.o
+  %6 = phi ptr [ %.pre209, %bb.o ], [ %5, %bb.s ]
   %i.ct = load ptr, ptr %i.bl, align 8, !tbaa !61
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 40
-  %5 = load ptr, ptr %i.cu, align 8, !tbaa !51
-  %i.cv = load ptr, ptr %1, align 8, !tbaa !59
-  tail call void %5(ptr noundef %i.cv) #19
+  %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !51
+  tail call void %i.cv(ptr noundef %6) #19
   store ptr %i.bp, ptr %1, align 8, !tbaa !59
   store i8 %i.bd, ptr %i.ay, align 8, !tbaa !58
   store i64 %i.bh, ptr %i.a, align 8, !tbaa !105

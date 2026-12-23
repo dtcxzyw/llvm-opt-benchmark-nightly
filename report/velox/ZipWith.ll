@@ -205,8 +205,8 @@ _ZZN8facebook5velox4bits10forEachBitIZNS0_9functions12_GLOBAL__N_115ZipWithFunct
   %i.jx = getelementptr inbounds nuw i8, ptr %13, i64 72
   %i.jy = getelementptr inbounds nuw i8, ptr %13, i64 64
   %i.jz = getelementptr inbounds nuw i8, ptr %13, i64 80
-  %i.ka = load ptr, ptr %.sroa.3.0..sroa_idx.i.i.i.i, align 8, !noalias !545, !nonnull !197, !align !334
-  %.pre.i.i.i.i.i.i.i = load ptr, ptr %.phi.trans.insert.i.i.i.i.i.i.i, align 8, !noalias !545 ; 2 uses
+  %i.ka = load ptr, ptr %.sroa.3.0..sroa_idx.i.i.i.i, align 8, !noalias !545 ; 2 uses
+  %.pre.i.i.i.i.i.i.i = load ptr, ptr %.phi.trans.insert.i.i.i.i.i.i.i, align 8, !noalias !545 ; 3 uses
   %i.kb = getelementptr inbounds nuw i8, ptr %.pre.i.i.i.i.i.i.i, i64 8 ; 2 uses
   %i.kc = load ptr, ptr %i.jt, align 8, !noalias !545, !nonnull !197, !align !334
   %i.kd = load ptr, ptr %i.ju, align 8, !noalias !545, !nonnull !197, !align !334
@@ -247,13 +247,15 @@ bb.br:                                            ; preds = %bb.bq
 
 .lr.ph21.i.i.i.i.i.i:                             ; preds = %bb.br
   %i.ks = sext i32 %i.kp to i64
+  %.pre54.i.i.i.i.i = load ptr, ptr %i.ka, align 8, !tbaa !314, !noalias !545
+  %.pre37.i.i.pre55.i.i.i.i.i = load ptr, ptr %.pre.i.i.i.i.i.i.i, align 8, !tbaa !243, !noalias !545
   br label %bb.bs
 
 bb.bs:                                            ; preds = %_ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i, %.lr.ph21.i.i.i.i.i.i
+  %.pre37.i.i.i.i.i.i.i = phi ptr [ %.pre37.i.i.pre55.i.i.i.i.i, %.lr.ph21.i.i.i.i.i.i ], [ %.pre37.i.i56.i.i.i.i.i, %_ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i ] ; 10 uses
+  %40 = phi ptr [ %.pre54.i.i.i.i.i, %.lr.ph21.i.i.i.i.i.i ], [ %41, %_ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i ] ; 3 uses
   %.020.i.i.i.i.i.i = phi i64 [ %i.ks, %.lr.ph21.i.i.i.i.i.i ], [ %i.ph, %_ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i ] ; 14 uses
-  %40 = load ptr, ptr %i.ka, align 8, !tbaa !314, !noalias !545 ; 2 uses
   %.not.i.i.i.i.i.i.i80 = icmp eq ptr %40, null
-  %.pre37.i.i.i.i.i.i.i = load ptr, ptr %.pre.i.i.i.i.i.i.i, align 8, !tbaa !243, !noalias !545 ; 9 uses
   br i1 %.not.i.i.i.i.i.i.i80, label %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit19.thread.i.i.i.i.i.i.i, label %bb.bt
 
 bb.bt:                                            ; preds = %bb.bs
@@ -379,6 +381,8 @@ bb.by:                                            ; preds = %_ZNK8facebook5velox
   %i.nm = load i8, ptr %i.nl, align 1, !tbaa !161, !noalias !545
   %i.nn = and i8 %i.nm, %i.ni
   store i8 %i.nn, ptr %i.nl, align 1, !tbaa !161, !noalias !545
+  %.pre.i.i.i.i.i = load ptr, ptr %i.ka, align 8, !tbaa !314, !noalias !545
+  %.pre37.i.i.pre.i.i.i.i.i = load ptr, ptr %.pre.i.i.i.i.i.i.i, align 8, !tbaa !243, !noalias !545
   br label %_ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i
 
 _ZNK8facebook5velox13DecodedVector8isNullAtEi.exit19.thread.i.i.i.i.i.i.i: ; preds = %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit19.i.i.i.i.i.i.i, %.split33.i.i.i.i.i.i.i, %.split32.i.i.i.i.i.i.i, %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.thread.i.i.i.i.i.i.i, %bb.bs
@@ -476,6 +480,8 @@ bb.ci:                                            ; preds = %bb.ch, %bb.cg
   br label %_ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i
 
 _ZZN8facebook5velox9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS2_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSD_ENKUlT_E_clImEEDaSE_.exit.i.i.i.i.i.i: ; preds = %bb.ci, %bb.by
+  %.pre37.i.i56.i.i.i.i.i = phi ptr [ %.pre37.i.i.i.i.i.i.i, %bb.ci ], [ %.pre37.i.i.pre.i.i.i.i.i, %bb.by ]
+  %41 = phi ptr [ %40, %bb.ci ], [ %.pre.i.i.i.i.i, %bb.by ]
   %i.ph = add nuw i64 %.020.i.i.i.i.i.i, 1        ; 2 uses
   %i.pi = icmp ult i64 %i.ph, %i.kr
   br i1 %i.pi, label %bb.bs, label %_ZZN8facebook5velox4bits10forEachBitIZNS0_9functions12_GLOBAL__N_115ZipWithFunction20computeResultBuffersERKNS4_13DecodedInputsERKNS0_17SelectivityVectorEPNS0_6memory10MemoryPoolERbSF_EUlT_E_EEvPKmiibSG_ENKUliE_clEi.exit.i.i.i.i.i, !llvm.loop !511

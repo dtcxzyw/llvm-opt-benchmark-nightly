@@ -205,9 +205,12 @@ bb.db:                                            ; preds = %bb.da, %bb.cc
 
 .lr.ph1595.preheader:                             ; preds = %bb.db
   %wide.trip.count1708 = zext nneg i32 %.4845.ph to i64
+  %.pre1773 = load i32, ptr %i.jd, align 8, !tbaa !133 ; 2 uses
   br label %.lr.ph1595
 
 .lr.ph1595:                                       ; preds = %.lr.ph1595.preheader, %.critedge943
+  %.pre17721776 = phi i32 [ %.pre1773, %.lr.ph1595.preheader ], [ %.pre1772, %.critedge943 ] ; 2 uses
+  %24 = phi i32 [ %.pre1773, %.lr.ph1595.preheader ], [ %26, %.critedge943 ] ; 6 uses
   %indvars.iv1705 = phi i64 [ 0, %.lr.ph1595.preheader ], [ %indvars.iv.next1706, %.critedge943 ] ; 2 uses
   %.61593 = phi i32 [ %.4834.ph, %.lr.ph1595.preheader ], [ %.7, %.critedge943 ] ; 9 uses
   %i.aff = getelementptr inbounds nuw [8 x i8], ptr %.1.i952, i64 %indvars.iv1705
@@ -226,7 +229,6 @@ bb.db:                                            ; preds = %bb.da, %bb.cc
   %i.afs = sext i32 %i.afr to i64
   %i.aft = shl nsw i64 %i.afq, 32
   %i.afu = or i64 %i.aft, %i.afs                  ; 2 uses
-  %24 = load i32, ptr %i.jd, align 8, !tbaa !133  ; 6 uses
   %.not24.i1207 = icmp slt i32 %24, 1
   br i1 %.not24.i1207, label %.critedge.thread.i1216, label %.lr.ph.preheader.i1208
 
@@ -254,11 +256,12 @@ bb.dc:                                            ; preds = %.lr.ph.i1210
   %i.afy = sext i32 %24 to i64
   %i.afz = getelementptr inbounds [8 x i8], ptr %18, i64 %i.afy
   store i64 %i.afu, ptr %i.afz, align 8, !tbaa !157
-  %i.aga = add nsw i32 %24, 1                     ; 2 uses
+  %i.aga = add nsw i32 %24, 1                     ; 3 uses
   store i32 %i.aga, ptr %i.jd, align 8, !tbaa !133
   br label %b3AddEdge.exit1218
 
 b3AddEdge.exit1218:                               ; preds = %.lr.ph.i1210, %.critedge.i1214, %.critedge.thread.i1216
+  %.pre17721775 = phi i32 [ %i.aga, %.critedge.thread.i1216 ], [ %.pre17721776, %.critedge.i1214 ], [ %.pre17721776, %.lr.ph.i1210 ] ; 2 uses
   %i.agb = phi i32 [ %i.aga, %.critedge.thread.i1216 ], [ 64, %.critedge.i1214 ], [ %24, %.lr.ph.i1210 ] ; 6 uses
   %.not23.i1217 = phi i1 [ true, %.critedge.thread.i1216 ], [ true, %.critedge.i1214 ], [ false, %.lr.ph.i1210 ]
   %i.agc = getelementptr inbounds nuw i8, ptr %i.afk, i64 48
@@ -296,12 +299,13 @@ bb.dd:                                            ; preds = %.lr.ph.i1222
   %i.agn = sext i32 %i.agb to i64
   %i.ago = getelementptr inbounds [8 x i8], ptr %18, i64 %i.agn
   store i64 %i.agj, ptr %i.ago, align 8, !tbaa !157
-  %i.agp = add nsw i32 %i.agb, 1                  ; 2 uses
+  %i.agp = add nsw i32 %i.agb, 1                  ; 3 uses
   store i32 %i.agp, ptr %i.jd, align 8, !tbaa !133
   br label %b3AddEdge.exit1230
 
 b3AddEdge.exit1230:                               ; preds = %.lr.ph.i1222, %.critedge.i1226, %.critedge.thread.i1228
-  %i.agq = phi i32 [ %i.agp, %.critedge.thread.i1228 ], [ 64, %.critedge.i1226 ], [ %i.agb, %.lr.ph.i1222 ] ; 5 uses
+  %.pre17721774 = phi i32 [ %i.agp, %.critedge.thread.i1228 ], [ %.pre17721775, %.critedge.i1226 ], [ %.pre17721775, %.lr.ph.i1222 ] ; 2 uses
+  %i.agq = phi i32 [ %i.agp, %.critedge.thread.i1228 ], [ 64, %.critedge.i1226 ], [ %i.agb, %.lr.ph.i1222 ] ; 6 uses
   %.not23.i1229 = phi i1 [ true, %.critedge.thread.i1228 ], [ true, %.critedge.i1226 ], [ false, %.lr.ph.i1222 ]
   %i.agr = call noundef i32 @llvm.smin.i32(i32 %i.agd, i32 %i.afm)
   %i.ags = sext i32 %i.agr to i64
@@ -336,11 +340,13 @@ bb.de:                                            ; preds = %.lr.ph.i1234
   %i.aha = sext i32 %i.agq to i64
   %i.ahb = getelementptr inbounds [8 x i8], ptr %18, i64 %i.aha
   store i64 %i.agw, ptr %i.ahb, align 8, !tbaa !157
-  %i.ahc = add nsw i32 %i.agq, 1
+  %i.ahc = add nsw i32 %i.agq, 1                  ; 3 uses
   store i32 %i.ahc, ptr %i.jd, align 8, !tbaa !133
   br label %b3AddEdge.exit1242
 
 b3AddEdge.exit1242:                               ; preds = %.lr.ph.i1234, %.critedge.i1238, %.critedge.thread.i1240
+  %.pre1772 = phi i32 [ %i.ahc, %.critedge.thread.i1240 ], [ %.pre17721774, %.critedge.i1238 ], [ %.pre17721774, %.lr.ph.i1234 ] ; 2 uses
+  %25 = phi i32 [ %i.ahc, %.critedge.thread.i1240 ], [ 64, %.critedge.i1238 ], [ %i.agq, %.lr.ph.i1234 ] ; 7 uses
   %.not23.i1241 = phi i1 [ true, %.critedge.thread.i1240 ], [ true, %.critedge.i1238 ], [ false, %.lr.ph.i1234 ]
   %i.ahd = load i32, ptr %i.je, align 4, !tbaa !135 ; 5 uses
   %.not19.i1243 = icmp slt i32 %i.ahd, 1
@@ -491,6 +497,7 @@ bb.dj:                                            ; preds = %.split1531, %.split
   br label %.critedge943
 
 .critedge943:                                     ; preds = %.split1531, %.split1530, %.split1529, %.split1528, %.split, %b3AddVertex.exit1278, %bb.dj, %bb.di
+  %26 = phi i32 [ %.pre1772, %bb.dj ], [ %25, %bb.di ], [ %25, %b3AddVertex.exit1278 ], [ %25, %.split ], [ %25, %.split1528 ], [ %25, %.split1529 ], [ %25, %.split1530 ], [ %25, %.split1531 ]
   %.7 = phi i32 [ %i.aib, %bb.dj ], [ %.61593, %bb.di ], [ %.61593, %b3AddVertex.exit1278 ], [ %.61593, %.split ], [ %.61593, %.split1528 ], [ %.61593, %.split1529 ], [ %.61593, %.split1530 ], [ %.61593, %.split1531 ] ; 2 uses
   %indvars.iv.next1706 = add nuw nsw i64 %indvars.iv1705, 1 ; 2 uses
   %exitcond1709.not = icmp eq i64 %indvars.iv.next1706, %wide.trip.count1708
@@ -893,8 +900,9 @@ bb.gm:                                            ; preds = %b3Bump.exit1339, %b
   br i1 %i.aoj, label %.lr.ph1639, label %._crit_edge1640
 
 .lr.ph1639:                                       ; preds = %bb.gm
-  %i.bdy = getelementptr inbounds nuw i8, ptr %2, i64 72
+  %i.bdy = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
   %wide.trip.count1756 = zext nneg i32 %.1900 to i64
+  %.pre1780 = load ptr, ptr %i.bdy, align 8, !tbaa !171
   %wide.trip.count1741 = zext nneg i32 %i.aqu to i64
   %i.bdz = insertelement <2 x float> %i.bds, float %i.bdv, i64 1
   %i.bea = insertelement <2 x float> %i.bdi, float %i.bdo, i64 1
@@ -921,12 +929,12 @@ bb.gm:                                            ; preds = %b3Bump.exit1339, %b
   br i1 %i.beo, label %bb.gv, label %bb.hc
 
 bb.gn:                                            ; preds = %.lr.ph1639, %._crit_edge1636
+  %27 = phi ptr [ %.pre1780, %.lr.ph1639 ], [ %28, %._crit_edge1636 ] ; 3 uses
   %indvars.iv1753 = phi i64 [ 0, %.lr.ph1639 ], [ %indvars.iv.next1754, %._crit_edge1636 ] ; 3 uses
   %i.bep = getelementptr inbounds nuw [40 x i8], ptr %.1.i1306, i64 %indvars.iv1753 ; 5 uses
   %i.beq = getelementptr inbounds nuw i8, ptr %i.bep, i64 36
   %i.ber = load i32, ptr %i.beq, align 4, !tbaa !177 ; 3 uses
-  %25 = load ptr, ptr %i.bdy, align 8, !tbaa !171
-  %i.bes = getelementptr inbounds nuw [268 x i8], ptr %25, i64 %indvars.iv1753 ; 7 uses
+  %i.bes = getelementptr inbounds nuw [268 x i8], ptr %27, i64 %indvars.iv1753 ; 7 uses
   %i.bet = getelementptr inbounds nuw i8, ptr %i.bes, i64 264
   store i32 %i.ber, ptr %i.bet, align 4, !tbaa !195
   %i.beu = getelementptr inbounds nuw i8, ptr %i.bes, i64 224
@@ -1026,9 +1034,11 @@ bb.gq:                                            ; preds = %._crit_edge1627
   store float %i.bgr, ptr %i.bgs, align 4, !tbaa !199
   %i.bgt = getelementptr inbounds i8, ptr %.0908, i64 %i.bgk
   store i8 1, ptr %i.bgt, align 1, !tbaa !196
+  %.pre1779 = load ptr, ptr %i.bdy, align 8, !tbaa !171
   br label %._crit_edge1627.thread
 
 ._crit_edge1627.thread:                           ; preds = %bb.gn, %bb.gq, %._crit_edge1627
+  %28 = phi ptr [ %.pre1779, %bb.gq ], [ %27, %._crit_edge1627 ], [ %27, %bb.gn ]
   %.0889 = phi ptr [ %i.bgl, %bb.gq ], [ null, %._crit_edge1627 ], [ null, %bb.gn ] ; 3 uses
   %i.bgu = icmp sgt i32 %i.ber, 0
   br i1 %i.bgu, label %.lr.ph1635, label %._crit_edge1636

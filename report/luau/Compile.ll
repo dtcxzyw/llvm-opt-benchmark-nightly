@@ -202,7 +202,7 @@ bb.a:
   %i.p = load i32, ptr %i.o, align 8, !tbaa !184
   %i.q = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.104, i32 noundef %i.p) #27 ; 0 uses
   %fwrite40 = tail call i64 @fwrite(ptr nonnull @.str.105, i64 39, i64 1, ptr %0) ; 0 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 3 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !28   ; 2 uses
   %i.u = load ptr, ptr %i.r, align 8, !tbaa !29   ; 2 uses
@@ -219,6 +219,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph52.preheader:                               ; preds = %bb.a
   %fwrite41 = tail call i64 @fwrite(ptr nonnull @.str.107, i64 2, i64 1, ptr %0) ; 0 uses
+  %.pre54 = load ptr, ptr %i.r, align 8, !tbaa !29
   br label %.lr.ph52
 
 ._crit_edge53:                                    ; preds = %bb.f
@@ -226,8 +227,8 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.g
 
 .lr.ph52:                                         ; preds = %.lr.ph52.preheader, %bb.f
+  %2 = phi ptr [ %3, %bb.f ], [ %.pre54, %.lr.ph52.preheader ]
   %.03850 = phi i64 [ %i.bb, %bb.f ], [ 0, %.lr.ph52.preheader ] ; 3 uses
-  %2 = load ptr, ptr %i.r, align 8, !tbaa !29
   %i.aa = getelementptr inbounds nuw [24 x i8], ptr %2, i64 %.03850 ; 4 uses
   %fwrite43 = tail call i64 @fwrite(ptr nonnull @.str.108, i64 25, i64 1, ptr %0) ; 0 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 3 uses
@@ -239,7 +240,7 @@ bb.b:                                             ; preds = %bb.a
 ._crit_edge:                                      ; preds = %bb.d, %.lr.ph52
   %fputc = tail call i32 @fputc(i32 93, ptr %0)   ; 0 uses
   %i.ae = load ptr, ptr %i.s, align 8, !tbaa !28
-  %i.af = load ptr, ptr %i.r, align 8, !tbaa !29
+  %i.af = load ptr, ptr %i.r, align 8, !tbaa !29  ; 2 uses
   %i.ag = ptrtoint ptr %i.ae to i64
   %i.ah = ptrtoint ptr %i.af to i64
   %i.ai = sub i64 %i.ag, %i.ah
@@ -283,9 +284,11 @@ bb.d:                                             ; preds = %.lr.ph, %bb.c
 
 bb.e:                                             ; preds = %._crit_edge
   %fwrite45 = tail call i64 @fwrite(ptr nonnull @.str.112, i64 2, i64 1, ptr %0) ; 0 uses
+  %.pre = load ptr, ptr %i.r, align 8, !tbaa !29
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %._crit_edge
+  %3 = phi ptr [ %.pre, %bb.e ], [ %i.af, %._crit_edge ]
   %i.bb = add nuw i64 %.03850, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.bb, %i.y
   br i1 %exitcond.not, label %._crit_edge53, label %.lr.ph52, !llvm.loop !175

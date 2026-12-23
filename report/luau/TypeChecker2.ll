@@ -204,14 +204,14 @@ bb.a:
   %i.d = shl i64 %i.b, 1
   %spec.select = select i1 %i.c, i64 16, i64 %i.d ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !274  ; 2 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !274  ; 3 uses
   %.not.i = icmp eq i64 %spec.select, 0
   br i1 %.not.i, label %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit, label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.a
   %i.g = shl i64 %spec.select, 4
   %i.h = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.g) #38 ; 6 uses
-  %.pre.i.i = load ptr, ptr %i.e, align 8, !tbaa !274 ; 5 uses
+  %.pre.i.i = load ptr, ptr %i.e, align 8, !tbaa !274 ; 6 uses
   %xtraiter = and i64 %spec.select, 2             ; 2 uses
   %i.i = icmp ult i64 %spec.select, 4
   br i1 %i.i, label %.lr.ph.i.i.epil.preheader, label %.lr.ph.preheader.i.i.new
@@ -274,6 +274,7 @@ _ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_
   br label %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit
 
 _ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit: ; preds = %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit.loopexit, %bb.a
+  %.pre32 = phi ptr [ %i.f, %bb.a ], [ %.pre.i.i, %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit.loopexit ]
   %i.y = phi i64 [ %i.b, %bb.a ], [ %.pre, %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit.loopexit ] ; 2 uses
   %.sroa.0.0 = phi ptr [ null, %bb.a ], [ %i.h, %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERSA_m.exit.loopexit ] ; 4 uses
   %.not = icmp eq i64 %i.y, 0
@@ -298,15 +299,15 @@ _ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_
   ret void
 
 bb.c:                                             ; preds = %.lr.ph26, %bb.e
+  %1 = phi ptr [ %.pre32, %.lr.ph26 ], [ %3, %bb.e ] ; 2 uses
   %.025 = phi i64 [ 0, %.lr.ph26 ], [ %i.au, %bb.e ] ; 2 uses
-  %1 = getelementptr inbounds nuw [16 x i8], ptr %.pre32.a, i64 %.025 ; 2 uses
-  %2 = load ptr, ptr %1, align 8, !tbaa !274      ; 6 uses
-  %i.aa = load ptr, ptr %i.e, align 8, !tbaa !274
-  %i.ab = icmp eq ptr %2, %i.aa
+  %2 = getelementptr inbounds nuw [16 x i8], ptr %.pre32.a, i64 %.025 ; 2 uses
+  %i.aa = load ptr, ptr %2, align 8, !tbaa !274   ; 6 uses
+  %i.ab = icmp eq ptr %i.aa, %1
   br i1 %i.ab, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.ac = ptrtoint ptr %2 to i64
+  %i.ac = ptrtoint ptr %i.aa to i64
   %i.ad = mul i64 %i.ac, -4658895280553007687     ; 2 uses
   %i.ae = lshr i64 %i.ad, 31
   %i.af = xor i64 %i.ae, %i.ad
@@ -317,16 +318,16 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.ai, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.d
-  %i.aj = icmp eq ptr %i.ah, %2
+  %i.aj = icmp eq ptr %i.ah, %i.aa
   br i1 %i.aj, label %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EE13insert_unsafeERSA_.exit, label %.lr.ph47
 
 ._crit_edge:                                      ; preds = %.lr.ph47, %bb.d
   %.lcssa = phi ptr [ %i.ag, %bb.d ], [ %i.an, %.lr.ph47 ] ; 2 uses
-  store ptr %2, ptr %.lcssa, align 8, !tbaa !887
+  store ptr %i.aa, ptr %.lcssa, align 8, !tbaa !887
   br label %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EE13insert_unsafeERSA_.exit
 
 .lr.ph:                                           ; preds = %.lr.ph47
-  %i.ak = icmp eq ptr %i.ao, %2
+  %i.ak = icmp eq ptr %i.ao, %i.aa
   br i1 %i.ak, label %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EE13insert_unsafeERSA_.exit, label %.lr.ph47
 
 .lr.ph47:                                         ; preds = %.lr.ph.preheader, %.lr.ph
@@ -344,14 +345,16 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EE13insert_unsafeERSA_.exit: ; preds = %.lr.ph, %.lr.ph.preheader, %._crit_edge
   %i.aq = phi ptr [ %.lcssa, %._crit_edge ], [ %i.ag, %.lr.ph.preheader ], [ %i.an, %.lr.ph ] ; 2 uses
-  store ptr %2, ptr %i.aq, align 8, !tbaa !887
-  %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr %i.aa, ptr %i.aq, align 8, !tbaa !887
+  %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !255
   %i.at = getelementptr inbounds nuw i8, ptr %i.aq, i64 8
   store ptr %i.as, ptr %i.at, align 8, !tbaa !1617
+  %.pre31 = load ptr, ptr %i.e, align 8, !tbaa !274
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EE13insert_unsafeERSA_.exit, %bb.c
+  %3 = phi ptr [ %1, %bb.c ], [ %.pre31, %_ZN4Luau6detail14DenseHashTableIPKNS_7AstExprESt4pairIS4_PKNS_4TypeEES5_IKS4_S8_ENS0_16ItemInterfaceMapIS4_S8_EENS_16DenseHashPointerESt8equal_toIS4_EE13insert_unsafeERSA_.exit ]
   %i.au = add nuw i64 %.025, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.au, %i.y
   br i1 %exitcond.not, label %._crit_edge27.thread, label %bb.c, !llvm.loop !1615

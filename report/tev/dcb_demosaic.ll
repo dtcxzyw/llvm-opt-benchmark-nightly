@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.d, label %.lr.ph38, label %._crit_edge39
 
 .lr.ph38:                                         ; preds = %bb.a
-  %i.e = load i16, ptr %i.a, align 2, !tbaa !77   ; 2 uses
+  %i.e = load i16, ptr %i.a, align 2, !tbaa !77   ; 3 uses
   %i.f = zext i16 %i.e to i32                     ; 2 uses
   %i.g = shl nuw nsw i32 %i.f, 1
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -220,7 +220,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph38, %._crit_edge
-  %i.o = phi i16 [ %i.c, %.lr.ph38 ], [ %i.cr, %._crit_edge ]
+  %1 = phi i16 [ %i.c, %.lr.ph38 ], [ %2, %._crit_edge ]
+  %i.o = phi i16 [ %i.e, %.lr.ph38 ], [ %i.cr, %._crit_edge ] ; 2 uses
   %.03336 = phi i32 [ 2, %.lr.ph38 ], [ %i.cs, %._crit_edge ] ; 3 uses
   %i.p = shl nuw nsw i32 %.03336, 2
   %i.q = and i32 %i.p, 28
@@ -231,8 +232,7 @@ bb.b:                                             ; preds = %.lr.ph38, %._crit_e
   br i1 %i.u, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.b
-  %1 = load i16, ptr %i.a, align 2, !tbaa !77
-  %i.v = zext i16 %1 to i32
+  %i.v = zext i16 %i.o to i32
   %i.w = mul nuw i32 %.03336, %i.v
   %i.x = add i32 %i.w, 2
   %i.y = add i32 %i.x, %i.s
@@ -321,13 +321,15 @@ bb.b:                                             ; preds = %.lr.ph38, %._crit_e
   br i1 %i.cq, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !199
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.pre = load i16, ptr %i.a, align 2, !tbaa !77
   %.pre42 = load i16, ptr %i.b, align 4, !tbaa !78
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
-  %i.cr = phi i16 [ %.pre42, %._crit_edge.loopexit ], [ %i.o, %bb.b ] ; 2 uses
+  %2 = phi i16 [ %.pre42, %._crit_edge.loopexit ], [ %1, %bb.b ] ; 2 uses
+  %i.cr = phi i16 [ %.pre, %._crit_edge.loopexit ], [ %i.o, %bb.b ]
   %i.cs = add nuw nsw i32 %.03336, 1              ; 2 uses
-  %i.ct = zext i16 %i.cr to i32
+  %i.ct = zext i16 %2 to i32
   %i.cu = add nsw i32 %i.ct, -2
   %i.cv = icmp slt i32 %i.cs, %i.cu
   br i1 %i.cv, label %bb.b, label %._crit_edge39, !llvm.loop !200

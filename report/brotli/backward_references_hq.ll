@@ -205,7 +205,7 @@ ComputeMinimumCopyLength.exit:                    ; preds = %.lr.ph.i, %bb.b, %b
   %i.bb = getelementptr inbounds nuw i8, ptr %10, i64 2816 ; 2 uses
   %i.bc = getelementptr [16 x i8], ptr %12, i64 %2 ; 2 uses
   %.not368 = icmp eq i64 %8, 0
-  %i.bd = getelementptr inbounds nuw i8, ptr %5, i64 60
+  %i.bd = getelementptr inbounds nuw i8, ptr %5, i64 60 ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %5, i64 56
   br label %bb.c
 
@@ -608,9 +608,11 @@ FindMatchLengthWithLimit.exit:                    ; preds = %.loopexit, %bb.l, %
   %i.it = shl nuw nsw i16 %.0.i, 3
   %i.iu = and i16 %i.it, 56
   %i.iv = trunc i64 %i.bl to i32
+  %.pre384 = load i32, ptr %i.bd, align 4, !tbaa !183
   br label %bb.am
 
 bb.am:                                            ; preds = %.lr.ph363, %._crit_edge
+  %13 = phi i32 [ %.pre384, %.lr.ph363 ], [ %14, %._crit_edge ] ; 2 uses
   %.0362 = phi i64 [ %.017.lcssa.i, %.lr.ph363 ], [ %.2.lcssa, %._crit_edge ] ; 2 uses
   %.1212361 = phi i64 [ 0, %.lr.ph363 ], [ %i.mt, %._crit_edge ] ; 2 uses
   %.6360 = phi i64 [ %.1218.lcssa, %.lr.ph363 ], [ %.7.lcssa, %._crit_edge ] ; 2 uses
@@ -621,7 +623,6 @@ bb.am:                                            ; preds = %.lr.ph363, %._crit_
   %i.iy = and i64 %i.ix, 4294967295               ; 3 uses
   %i.iz = icmp ult i64 %i.aw, %i.iy               ; 2 uses
   %i.ja = add nuw nsw i64 %i.iy, 15               ; 2 uses
-  %13 = load i32, ptr %i.bd, align 4, !tbaa !183
   %i.jb = zext i32 %13 to i64                     ; 2 uses
   %i.jc = add nuw nsw i64 %i.jb, 16               ; 2 uses
   %i.jd = icmp samesign ult i64 %i.ja, %i.jc
@@ -774,11 +775,16 @@ bb.au:                                            ; preds = %bb.at, %GetCopyLeng
   %.8 = phi i64 [ %i.mr, %bb.at ], [ %.7356, %GetCopyLengthCode.exit ] ; 2 uses
   %i.ms = add i64 %.2357, 1
   %exitcond.not = icmp eq i64 %.2357, %i.kk
-  br i1 %exitcond.not, label %._crit_edge, label %BackwardMatchLengthCode.exit, !llvm.loop !179
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %BackwardMatchLengthCode.exit, !llvm.loop !179
 
-._crit_edge:                                      ; preds = %bb.au, %PrefixEncodeCopyDistance.exit
-  %.7.lcssa = phi i64 [ %.6360, %PrefixEncodeCopyDistance.exit ], [ %.8, %bb.au ] ; 2 uses
-  %.2.lcssa = phi i64 [ %.1, %PrefixEncodeCopyDistance.exit ], [ %i.kp, %bb.au ]
+._crit_edge.loopexit:                             ; preds = %bb.au
+  %.pre = load i32, ptr %i.bd, align 4, !tbaa !183
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %PrefixEncodeCopyDistance.exit
+  %14 = phi i32 [ %13, %PrefixEncodeCopyDistance.exit ], [ %.pre, %._crit_edge.loopexit ]
+  %.7.lcssa = phi i64 [ %.6360, %PrefixEncodeCopyDistance.exit ], [ %.8, %._crit_edge.loopexit ] ; 2 uses
+  %.2.lcssa = phi i64 [ %.1, %PrefixEncodeCopyDistance.exit ], [ %i.kp, %._crit_edge.loopexit ]
   %i.mt = add nuw i64 %.1212361, 1                ; 2 uses
   %exitcond383.not = icmp eq i64 %i.mt, %8
   br i1 %exitcond383.not, label %.loopexit303, label %bb.am, !llvm.loop !180

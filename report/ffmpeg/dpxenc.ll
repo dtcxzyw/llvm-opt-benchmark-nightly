@@ -204,7 +204,7 @@ bb.s:                                             ; preds = %write16_internal.ex
 
 .preheader41.lr.ph.i:                             ; preds = %bb.s
   %i.iz = getelementptr inbounds nuw i8, ptr %i.al, i64 1664
-  %i.ja = load i32, ptr %i.be, align 8, !tbaa !50
+  %i.ja = load i32, ptr %i.be, align 8, !tbaa !50 ; 2 uses
   %i.jb = mul nsw i32 %i.ja, 6                    ; 2 uses
   %i.jc = add nsw i32 %i.jb, 2
   %i.jd = and i32 %i.jc, -4
@@ -226,16 +226,17 @@ bb.s:                                             ; preds = %write16_internal.ex
   br label %.preheader41.i
 
 .preheader41.i:                                   ; preds = %.preheader.i184, %.preheader41.lr.ph.i
+  %4 = phi i32 [ %i.ja, %.preheader41.lr.ph.i ], [ %6, %.preheader.i184 ] ; 2 uses
   %.sroa.12.0.i = phi ptr [ %i.jh, %.preheader41.lr.ph.i ], [ %i.lf, %.preheader.i184 ] ; 3 uses
   %.sroa.762.0.i = phi ptr [ %i.jj, %.preheader41.lr.ph.i ], [ %i.lc, %.preheader.i184 ] ; 3 uses
   %.sroa.059.0.i = phi ptr [ %i.jk, %.preheader41.lr.ph.i ], [ %i.kx, %.preheader.i184 ] ; 2 uses
   %.03552.i = phi i32 [ 0, %.preheader41.lr.ph.i ], [ %i.lg, %.preheader.i184 ]
   %.03751.i = phi ptr [ %i.iz, %.preheader41.lr.ph.i ], [ %.3.lcssa.i, %.preheader.i184 ] ; 2 uses
-  %4 = load i32, ptr %i.be, align 8, !tbaa !50
   %i.jt = icmp sgt i32 %4, 0
   br i1 %i.jt, label %.lr.ph.i185, label %.preheader40.i
 
 .preheader40.i:                                   ; preds = %write16_internal.exit.i, %.preheader41.i
+  %5 = phi i32 [ %4, %.preheader41.i ], [ %i.kr, %write16_internal.exit.i ]
   %.138.lcssa.i = phi ptr [ %.03751.i, %.preheader41.i ], [ %i.kq, %write16_internal.exit.i ] ; 3 uses
   br i1 %i.jl, label %.lr.ph48.preheader.i, label %.preheader.i184
 
@@ -243,6 +244,7 @@ bb.s:                                             ; preds = %write16_internal.ex
   tail call void @llvm.memset.p0.i64(ptr align 1 %.138.lcssa.i, i8 0, i64 %i.jo, i1 false), !tbaa !53
   %i.ju = getelementptr i8, ptr %.138.lcssa.i, i64 %i.jr
   %scevgep.i = getelementptr i8, ptr %i.ju, i64 2
+  %.pre.i185 = load i32, ptr %i.be, align 8, !tbaa !50
   br label %.preheader.i184
 
 .lr.ph.i185:                                      ; preds = %.preheader41.i, %write16_internal.exit.i
@@ -295,12 +297,13 @@ write16_internal.exit.i:                          ; preds = %bb.u, %bb.t
   store i16 %spec.select.2.i, ptr %i.kn, align 1, !tbaa !53
   %i.kq = getelementptr inbounds nuw i8, ptr %.13844.i, i64 6 ; 2 uses
   %indvars.iv.next.i189 = add nuw nsw i64 %indvars.iv.i186, 1 ; 2 uses
-  %i.kr = load i32, ptr %i.be, align 8, !tbaa !50
+  %i.kr = load i32, ptr %i.be, align 8, !tbaa !50 ; 2 uses
   %i.ks = sext i32 %i.kr to i64
   %i.kt = icmp slt i64 %indvars.iv.next.i189, %i.ks
   br i1 %i.kt, label %.lr.ph.i185, label %.preheader40.i, !llvm.loop !47
 
 .preheader.i184:                                  ; preds = %.lr.ph48.preheader.i, %.preheader40.i
+  %6 = phi i32 [ %5, %.preheader40.i ], [ %.pre.i185, %.lr.ph48.preheader.i ]
   %.3.lcssa.i = phi ptr [ %.138.lcssa.i, %.preheader40.i ], [ %scevgep.i, %.lr.ph48.preheader.i ]
   %i.ku = load i32, ptr %i.jm, align 8, !tbaa !60
   %i.kv = sdiv i32 %i.ku, 2

@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.x = load i32, ptr %i.w, align 4, !tbaa !24
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.z = load i32, ptr %i.y, align 8, !tbaa !27
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 52 ; 3 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 52 ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.ad = insertelement <2 x i64> poison, i64 %i.c, i64 0
@@ -215,6 +215,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ah = add <2 x i64> %i.ae, splat (i64 -2)     ; 2 uses
   %i.ai = trunc <2 x i64> %i.ah to <2 x i32>
   %i.aj = sext i32 %i.v to i64
+  %.pre171 = load float, ptr %i.aa, align 4, !tbaa !29
   %i.ak = ashr exact i64 %sext, 30
   %i.al = ashr exact i64 %sext130, 30
   %i.am = ashr exact i64 %sext129, 30
@@ -224,12 +225,18 @@ bb.b:                                             ; preds = %bb.a
   %i.aq = fdiv reassoc nsz arcp contract afn float 1.000000e+00, %i.t
   br label %bb.c
 
-.loopexit:                                        ; preds = %._crit_edge.us, %.lr.ph, %bb.c
+.loopexit.loopexit:                               ; preds = %._crit_edge.us
+  %.pre = load float, ptr %i.aa, align 4, !tbaa !29
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.lr.ph, %.loopexit.loopexit, %bb.c
+  %2 = phi float [ %3, %bb.c ], [ %.pre, %.loopexit.loopexit ], [ %3, %.lr.ph ]
   %indvars.iv.next162 = add nsw i64 %indvars.iv161, %i.aj
   %exitcond166.not = icmp eq i32 %i.as, %i.o
   br i1 %exitcond166.not, label %._crit_edge, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph157, %.loopexit
+  %3 = phi float [ %.pre171, %.lr.ph157 ], [ %2, %.loopexit ] ; 3 uses
   %indvars.iv161 = phi i64 [ 0, %.lr.ph157 ], [ %indvars.iv.next162, %.loopexit ] ; 2 uses
   %.0119156 = phi i32 [ 0, %.lr.ph157 ], [ %i.as, %.loopexit ] ; 3 uses
   %i.ar = mul nsw i32 %i.v, %.0119156             ; 2 uses
@@ -238,8 +245,7 @@ bb.c:                                             ; preds = %.lr.ph157, %.loopex
   %. = tail call i32 @llvm.smin.i32(i32 %i.at, i32 %i.x) ; 2 uses
   %i.au = mul nsw i32 %i.z, %.0119156
   %i.av = sitofp reassoc nsz arcp contract afn i32 %i.ar to float
-  %2 = load float, ptr %i.aa, align 4, !tbaa !29
-  %i.aw = fmul reassoc nsz arcp contract afn float %2, %i.av
+  %i.aw = fmul reassoc nsz arcp contract afn float %3, %i.av
   %i.ax = fptosi float %i.aw to i32
   %i.ay = sub i32 %i.au, %i.ax
   %i.az = icmp slt i32 %i.ar, %.
@@ -373,7 +379,7 @@ image_to_relgrid.exit.us:                         ; preds = %.lr.ph.split.us, %i
 ._crit_edge.us:                                   ; preds = %image_to_relgrid.exit.us
   %indvars.iv.next164 = add nsw i64 %indvars.iv163, 1 ; 2 uses
   %i.et = icmp slt i64 %indvars.iv.next164, %i.bf
-  br i1 %i.et, label %.lr.ph.split.us, label %.loopexit
+  br i1 %i.et, label %.lr.ph.split.us, label %.loopexit.loopexit
 
 ._crit_edge:                                      ; preds = %.loopexit, %bb.b, %bb.a
   ret void

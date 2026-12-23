@@ -202,13 +202,17 @@ bb.e:                                             ; preds = %bb.d
   %i.ab = load i32, ptr %i.k, align 8             ; 2 uses
   %i.ac = sext i32 %i.ab to i64
   %i.ad = icmp slt i64 %i.aa, %i.ac
-  br i1 %i.ad, label %.lr.ph, label %._crit_edge
+  br i1 %i.ad, label %.lr.ph.preheader, label %._crit_edge
 
-.lr.ph:                                           ; preds = %bb.e, %bb.i
-  %i.ae = phi i32 [ %i.bh, %bb.i ], [ %i.ab, %bb.e ] ; 2 uses
-  %indvars.iv190 = phi i64 [ %indvars.iv.next191, %bb.i ], [ %indvars.iv, %bb.e ] ; 6 uses
-  %.095144 = phi i32 [ %.196, %bb.i ], [ 0, %bb.e ] ; 4 uses
-  %2 = load ptr, ptr %0, align 8                  ; 2 uses
+.lr.ph.preheader:                                 ; preds = %bb.e
+  %.pre209 = load ptr, ptr %0, align 8
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.i
+  %i.ae = phi i32 [ %i.ab, %.lr.ph.preheader ], [ %i.bh, %bb.i ] ; 2 uses
+  %2 = phi ptr [ %.pre209, %.lr.ph.preheader ], [ %3, %bb.i ] ; 4 uses
+  %indvars.iv190 = phi i64 [ %indvars.iv, %.lr.ph.preheader ], [ %indvars.iv.next191, %bb.i ] ; 6 uses
+  %.095144 = phi i32 [ 0, %.lr.ph.preheader ], [ %.196, %bb.i ] ; 4 uses
   %i.af = getelementptr inbounds nuw [24 x i8], ptr %2, i64 %indvars.iv190 ; 2 uses
   %i.ag = load i16, ptr %i.af, align 8
   %i.ah = icmp eq i16 %i.ag, 0
@@ -256,11 +260,13 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %.not115, label %._crit_edge209, label %._crit_edge
 
 ._crit_edge209:                                   ; preds = %bb.h
+  %.pre = load ptr, ptr %0, align 8
   %.pre.a = load i32, ptr %i.k, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %._crit_edge209, %bb.g, %.lr.ph
   %i.bh = phi i32 [ %i.ae, %.lr.ph ], [ %i.ae, %bb.g ], [ %.pre.a, %._crit_edge209 ] ; 2 uses
+  %3 = phi ptr [ %2, %.lr.ph ], [ %2, %bb.g ], [ %.pre, %._crit_edge209 ]
   %.196 = phi i32 [ %.095144, %.lr.ph ], [ %.095144, %bb.g ], [ %i.bg, %._crit_edge209 ] ; 2 uses
   %indvars.iv.next191 = add nuw nsw i64 %indvars.iv190, 1 ; 2 uses
   %i.bi = trunc nuw i64 %indvars.iv.next191 to i32

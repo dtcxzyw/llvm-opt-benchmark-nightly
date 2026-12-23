@@ -205,19 +205,20 @@ bb.al:                                            ; preds = %bb.ad, %.loopexit.s
 ._crit_edge:                                      ; preds = %_ZNSt8__detail6_StateIcED2Ev.exit55, %_ZNSt5stackIlSt5dequeIlSaIlEEE4pushERKl.exit
   %i.ed = load ptr, ptr %i.d, align 8, !tbaa !498 ; 2 uses
   %i.ee = icmp eq ptr %i.ed, %i.b
+  %.pre113 = load ptr, ptr %1, align 8, !tbaa !3278 ; 2 uses
   br i1 %i.ee, label %._crit_edge104, label %.lr.ph103
 
 ._crit_edge104:                                   ; preds = %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66, %._crit_edge
-  %6 = load ptr, ptr %1, align 8, !tbaa !3278, !nonnull !547, !align !743
+  %6 = phi ptr [ %.pre113, %._crit_edge ], [ %7, %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66 ]
   %i.ef = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapIllSt4lessIlESaISt4pairIKllEEEixERS3_(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.g)
           to label %bb.as unwind label %bb.ac
 
 .lr.ph103:                                        ; preds = %._crit_edge, %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66
-  %.sroa.083.0101.a = phi ptr [ %i.fg, %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66 ], [ %i.ed, %._crit_edge ] ; 2 uses
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.083.0101.a, i64 40
+  %.sroa.083.0101.a = phi ptr [ %7, %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66 ], [ %.pre113, %._crit_edge ] ; 3 uses
+  %.sroa.083.0101 = phi ptr [ %i.fg, %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66 ], [ %i.ed, %._crit_edge ] ; 2 uses
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.083.0101, i64 40
   %.sroa.4.0.copyload = load i64, ptr %.sroa.4.0..sroa_idx, align 8
-  %7 = load ptr, ptr %1, align 8, !tbaa !3278, !nonnull !547, !align !743
-  %i.eg = getelementptr inbounds nuw i8, ptr %7, i64 56
+  %i.eg = getelementptr inbounds nuw i8, ptr %.sroa.083.0101.a, i64 56
   %i.eh = load ptr, ptr %i.eg, align 8, !tbaa !3223
   %i.ei = getelementptr inbounds nuw [48 x i8], ptr %i.eh, i64 %.sroa.4.0.copyload ; 3 uses
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ei, i64 8 ; 2 uses
@@ -311,10 +312,12 @@ _ZNSt3mapIllSt4lessIlESaISt4pairIKllEEE4findERS3_.exit79: ; preds = %bb.ar, %_ZN
   %i.fe = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i78, i64 40
   %i.ff = load i64, ptr %i.fe, align 8, !tbaa !3384
   store i64 %i.ff, ptr %i.ev, align 8, !tbaa !483
+  %.pre111 = load ptr, ptr %1, align 8, !tbaa !3278
   br label %_ZNKSt8__detail11_State_base10_M_has_altEv.exit66
 
 _ZNKSt8__detail11_State_base10_M_has_altEv.exit66: ; preds = %bb.ao, %_ZNSt3mapIllSt4lessIlESaISt4pairIKllEEE4findERS3_.exit79, %bb.ap
-  %i.fg = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.083.0101.a) #56 ; 2 uses
+  %7 = phi ptr [ %.sroa.083.0101.a, %bb.ao ], [ %.pre111, %_ZNSt3mapIllSt4lessIlESaISt4pairIKllEEE4findERS3_.exit79 ], [ %.sroa.083.0101.a, %bb.ap ] ; 2 uses
+  %i.fg = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.083.0101) #56 ; 2 uses
   %i.fh = icmp eq ptr %i.fg, %i.b
   br i1 %i.fh, label %._crit_edge104, label %.lr.ph103
 

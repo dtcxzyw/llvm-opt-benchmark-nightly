@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !tbaa !29
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #24
   store i64 0, ptr %16, align 8, !tbaa !278
-  %i.fg = getelementptr inbounds nuw i8, ptr %16, i64 840 ; 5 uses
+  %i.fg = getelementptr inbounds nuw i8, ptr %16, i64 840 ; 6 uses
   %i.fh = getelementptr inbounds nuw i8, ptr %16, i64 8
   store ptr %i.fh, ptr %i.fg, align 8, !tbaa !276
   %i.fi = getelementptr inbounds nuw i8, ptr %16, i64 848 ; 7 uses
@@ -563,7 +563,11 @@ bb.aj:                                            ; preds = %bb.ai
   %i.le = sdiv exact i64 %i.ld, 104
   %i.lf = add i64 %i.le, %i.ky                    ; 2 uses
   %.not365 = icmp eq i64 %i.lf, 0
-  br i1 %.not365, label %.loopexit303, label %.lr.ph340
+  br i1 %.not365, label %.loopexit303, label %.lr.ph340.preheader
+
+.lr.ph340.preheader:                              ; preds = %bb.aj
+  %.pre387 = load ptr, ptr %i.fg, align 8
+  br label %.lr.ph340
 
 bb.ak:                                            ; preds = %bb.ah
   %i.lg = landingpad { ptr, i32 }
@@ -571,11 +575,11 @@ bb.ak:                                            ; preds = %bb.ah
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #24
   br label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-.lr.ph340:                                        ; preds = %bb.aj, %._crit_edge335
-  %.0133338 = phi i64 [ %i.mk, %._crit_edge335 ], [ 0, %bb.aj ] ; 4 uses
-  %.1337 = phi i32 [ %.2.lcssa, %._crit_edge335 ], [ %.0135.lcssa, %bb.aj ] ; 3 uses
+.lr.ph340:                                        ; preds = %.lr.ph340.preheader, %._crit_edge335
+  %22 = phi ptr [ %23, %._crit_edge335 ], [ %.pre387, %.lr.ph340.preheader ] ; 2 uses
+  %.0133338 = phi i64 [ %i.mk, %._crit_edge335 ], [ 0, %.lr.ph340.preheader ] ; 4 uses
+  %.1337 = phi i32 [ %.2.lcssa, %._crit_edge335 ], [ %.0135.lcssa, %.lr.ph340.preheader ] ; 3 uses
   %i.lh = icmp ult i64 %.0133338, 8
-  %22 = load ptr, ptr %i.fg, align 8
   %i.li = getelementptr inbounds nuw [104 x i8], ptr %22, i64 %.0133338
   %i.lj = getelementptr [104 x i8], ptr %i.la, i64 %.0133338
   %i.lk = getelementptr i8, ptr %i.lj, i64 -832
@@ -607,7 +611,7 @@ bb.ak:                                            ; preds = %bb.ah
 
 ._crit_edge335.loopexit.unr-lcssa:                ; preds = %bb.am
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %._crit_edge335, label %.epil.preheader
+  br i1 %lcmp.mod.not, label %._crit_edge335.loopexit, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %._crit_edge335.loopexit.unr-lcssa, %.lr.ph334
   %.2332.epil.init = phi i32 [ %.1337, %.lr.ph334 ], [ %i.nz, %._crit_edge335.loopexit.unr-lcssa ]
@@ -636,10 +640,16 @@ bb.al:                                            ; preds = %bb.al, %.epil.prehe
   %i.mj = add nuw i64 %.sroa.5277.0331.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %._crit_edge335, label %bb.al, !llvm.loop !514
+  br i1 %epil.iter.cmp.not, label %._crit_edge335.loopexit, label %bb.al, !llvm.loop !514
 
-._crit_edge335:                                   ; preds = %._crit_edge335.loopexit.unr-lcssa, %bb.al, %.lr.ph340
-  %.2.lcssa = phi i32 [ %.1337, %.lr.ph340 ], [ %i.nz, %._crit_edge335.loopexit.unr-lcssa ], [ %i.mg, %bb.al ]
+._crit_edge335.loopexit:                          ; preds = %bb.al, %._crit_edge335.loopexit.unr-lcssa
+  %.lcssa526 = phi i32 [ %i.nz, %._crit_edge335.loopexit.unr-lcssa ], [ %i.mg, %bb.al ]
+  %.pre = load ptr, ptr %i.fg, align 8
+  br label %._crit_edge335
+
+._crit_edge335:                                   ; preds = %._crit_edge335.loopexit, %.lr.ph340
+  %23 = phi ptr [ %22, %.lr.ph340 ], [ %.pre, %._crit_edge335.loopexit ]
+  %.2.lcssa = phi i32 [ %.1337, %.lr.ph340 ], [ %.lcssa526, %._crit_edge335.loopexit ]
   %i.mk = add nuw i64 %.0133338, 1                ; 2 uses
   %exitcond.not = icmp eq i64 %i.mk, %i.lf
   br i1 %exitcond.not, label %.loopexit303, label %.lr.ph340, !llvm.loop !515

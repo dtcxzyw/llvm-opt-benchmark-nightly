@@ -205,12 +205,13 @@ _ZN10glTFCommon9FindArrayERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPo
   br i1 %.not.i.i.i98, label %.preheader.i.i.i, label %_ZN10glTFCommonL10ReadMemberINS_8NullableIA4_fEEEEbRN9rapidjson12GenericValueINS4_4UTF8IcEENS4_19MemoryPoolAllocatorINS4_12CrtAllocatorEEEEEPKcRT_.exit.sink.split
 
 .preheader.i.i.i:                                 ; preds = %_ZN10glTFCommon9FindArrayERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEEPKc.exit97
-  %i.gd = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i92, i64 24
+  %i.gd = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i92, i64 24 ; 2 uses
+  %.pre14.i.i.i = load ptr, ptr %i.gd, align 8
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.ab, %.preheader.i.i.i
+  %13 = phi ptr [ %.pre14.i.i.i, %.preheader.i.i.i ], [ %14, %bb.ab ] ; 2 uses
   %indvars.iv.i.i.i = phi i64 [ 0, %.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.ab ] ; 3 uses
-  %13 = load ptr, ptr %i.gd, align 8
   %i.ge = ptrtoint ptr %13 to i64
   %i.gf = and i64 %i.ge, 281474976710655
   %i.gg = inttoptr i64 %i.gf to ptr
@@ -270,9 +271,11 @@ _ZNK9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAlloca
   %i.gy = fptrunc double %.0.i.i.i.i to float
   %i.gz = getelementptr inbounds nuw [4 x i8], ptr %i.gb, i64 %indvars.iv.i.i.i
   store float %i.gy, ptr %i.gz, align 4
+  %.pre.i.i.i = load ptr, ptr %i.gd, align 8
   br label %bb.ab
 
 bb.ab:                                            ; preds = %_ZNK9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE9GetDoubleEv.exit.i.i.i, %bb.r
+  %14 = phi ptr [ %13, %bb.r ], [ %.pre.i.i.i, %_ZNK9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE9GetDoubleEv.exit.i.i.i ]
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
   %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, 16
   br i1 %exitcond.not.i.i.i, label %_ZN10glTFCommonL10ReadMemberINS_8NullableIA4_fEEEEbRN9rapidjson12GenericValueINS4_4UTF8IcEENS4_19MemoryPoolAllocatorINS4_12CrtAllocatorEEEEEPKcRT_.exit.sink.split, label %bb.r, !llvm.loop !1273

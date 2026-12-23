@@ -205,7 +205,7 @@ b3HullBuilder_BuildHorizon.exit.i.i:              ; preds = %bb.al
   br i1 %i.sd, label %.lr.ph.i.i.i, label %b3HullBuilder_MergeFaces.exit.thread.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %b3HullBuilder_BuildHorizon.exit.i.i
-  %i.se = load ptr, ptr %i.bh, align 8, !tbaa !187 ; 5 uses
+  %i.se = load ptr, ptr %i.bh, align 8, !tbaa !187 ; 6 uses
   %i.sf = zext nneg i32 %i.sb to i64              ; 4 uses
   %.pre138.i = load ptr, ptr %i.ay, align 8       ; 3 uses
   br label %bb.am
@@ -549,8 +549,8 @@ b3HullBuilder_NewFace.exit.i:                     ; preds = %bb.as, %b3HullBuild
 
 .lr.ph.i17.i.i:                                   ; preds = %.lr.ph.i17.i.i.preheader, %bb.ax
   %i.xr = phi i32 [ %i.yl, %bb.ax ], [ %i.sb, %.lr.ph.i17.i.i.preheader ] ; 2 uses
+  %4 = phi ptr [ %.pre94.i.i.i, %bb.ax ], [ %i.se, %.lr.ph.i17.i.i.preheader ] ; 3 uses
   %indvars.iv.i18.i.i = phi i64 [ %indvars.iv.next.i19.i.i, %bb.ax ], [ 0, %.lr.ph.i17.i.i.preheader ] ; 2 uses
-  %4 = load ptr, ptr %i.bh, align 8, !tbaa !187
   %i.xs = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv.i18.i.i
   %i.xt = load ptr, ptr %i.xs, align 8, !tbaa !60 ; 3 uses
   %i.xu = getelementptr inbounds nuw i8, ptr %i.xt, i64 24
@@ -590,11 +590,13 @@ bb.av:                                            ; preds = %bb.av, %bb.au
 
 bb.aw:                                            ; preds = %bb.av
   call fastcc void @b3HullBuilder_ConnectFaces(ptr noundef nonnull %3, ptr noundef %.1.i.i57.i)
+  %.pre.i21.i.i = load ptr, ptr %i.bh, align 8, !tbaa !187
   %.pre.i21.i.i.a = load i32, ptr %i.ou, align 4, !tbaa !206
   br label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw, %bb.at, %.lr.ph.i17.i.i
   %i.yl = phi i32 [ %.pre.i21.i.i.a, %bb.aw ], [ %i.xr, %bb.at ], [ %i.xr, %.lr.ph.i17.i.i ] ; 5 uses
+  %.pre94.i.i.i = phi ptr [ %.pre.i21.i.i, %bb.aw ], [ %4, %bb.at ], [ %4, %.lr.ph.i17.i.i ] ; 2 uses
   %indvars.iv.next.i19.i.i = add nuw nsw i64 %indvars.iv.i18.i.i, 1 ; 2 uses
   %i.ym = sext i32 %i.yl to i64
   %i.yn = icmp slt i64 %indvars.iv.next.i19.i.i, %i.ym
@@ -606,8 +608,8 @@ bb.ax:                                            ; preds = %bb.aw, %bb.at, %.lr
 
 .lr.ph79.i.i.i:                                   ; preds = %.preheader74.i.i.i, %b3HullBuilder_MergeConcave.exit.thread.i.i.i
   %i.yp = phi i32 [ %i.aaa, %b3HullBuilder_MergeConcave.exit.thread.i.i.i ], [ %i.yl, %.preheader74.i.i.i ]
+  %5 = phi ptr [ %.pre97.i.i.i, %b3HullBuilder_MergeConcave.exit.thread.i.i.i ], [ %.pre94.i.i.i, %.preheader74.i.i.i ] ; 2 uses
   %indvars.iv85.i.i.i = phi i64 [ %indvars.iv.next86.i.i.i, %b3HullBuilder_MergeConcave.exit.thread.i.i.i ], [ 0, %.preheader74.i.i.i ] ; 2 uses
-  %5 = load ptr, ptr %i.bh, align 8, !tbaa !187
   %i.yq = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv85.i.i.i
   %i.yr = load ptr, ptr %i.yq, align 8, !tbaa !60 ; 2 uses
   %i.ys = getelementptr inbounds nuw i8, ptr %i.yr, i64 24
@@ -688,11 +690,13 @@ b3HullBuilder_MergeConcave.exit.i.i.i:            ; preds = %bb.ba, %bb.az
   br label %bb.ay, !llvm.loop !152
 
 b3HullBuilder_MergeConcave.exit.thread.loopexit.i.i.i: ; preds = %bb.bb
+  %.pre93.i.i.i = load ptr, ptr %i.bh, align 8, !tbaa !187
   %.pre91.i.i.i = load i32, ptr %i.ou, align 4, !tbaa !206
   br label %b3HullBuilder_MergeConcave.exit.thread.i.i.i
 
 b3HullBuilder_MergeConcave.exit.thread.i.i.i:     ; preds = %b3HullBuilder_MergeConcave.exit.thread.loopexit.i.i.i, %.lr.ph79.i.i.i
   %i.aaa = phi i32 [ %.pre91.i.i.i, %b3HullBuilder_MergeConcave.exit.thread.loopexit.i.i.i ], [ %i.yp, %.lr.ph79.i.i.i ] ; 5 uses
+  %.pre97.i.i.i = phi ptr [ %.pre93.i.i.i, %b3HullBuilder_MergeConcave.exit.thread.loopexit.i.i.i ], [ %5, %.lr.ph79.i.i.i ] ; 2 uses
   %indvars.iv.next86.i.i.i = add nuw nsw i64 %indvars.iv85.i.i.i, 1 ; 2 uses
   %i.aab = sext i32 %i.aaa to i64
   %i.aac = icmp slt i64 %indvars.iv.next86.i.i.i, %i.aab
@@ -700,8 +704,8 @@ b3HullBuilder_MergeConcave.exit.thread.i.i.i:     ; preds = %b3HullBuilder_Merge
 
 .lr.ph81.i.i.i:                                   ; preds = %.preheader72.i.i.i, %b3HullBuilder_MergeCoplanar.exit.thread.i.i.i
   %i.aad = phi i32 [ %i.abp, %b3HullBuilder_MergeCoplanar.exit.thread.i.i.i ], [ %i.aaa, %.preheader72.i.i.i ]
+  %6 = phi ptr [ %7, %b3HullBuilder_MergeCoplanar.exit.thread.i.i.i ], [ %.pre97.i.i.i, %.preheader72.i.i.i ] ; 2 uses
   %indvars.iv88.i.i.i = phi i64 [ %indvars.iv.next89.i.i.i, %b3HullBuilder_MergeCoplanar.exit.thread.i.i.i ], [ 0, %.preheader72.i.i.i ] ; 2 uses
-  %6 = load ptr, ptr %i.bh, align 8, !tbaa !187
   %i.aae = getelementptr inbounds nuw [8 x i8], ptr %6, i64 %indvars.iv88.i.i.i
   %i.aaf = load ptr, ptr %i.aae, align 8, !tbaa !60 ; 2 uses
   %i.aag = getelementptr inbounds nuw i8, ptr %i.aaf, i64 24
@@ -783,11 +787,13 @@ b3HullBuilder_MergeCoplanar.exit.i.i.i:           ; preds = %bb.be, %bb.bd
   br label %bb.bc, !llvm.loop !155
 
 b3HullBuilder_MergeCoplanar.exit.thread.loopexit.i.i.i: ; preds = %bb.bf
+  %.pre96.i.i.i = load ptr, ptr %i.bh, align 8, !tbaa !187
   %.pre92.i.i.i = load i32, ptr %i.ou, align 4, !tbaa !206
   br label %b3HullBuilder_MergeCoplanar.exit.thread.i.i.i
 
 b3HullBuilder_MergeCoplanar.exit.thread.i.i.i:    ; preds = %b3HullBuilder_MergeCoplanar.exit.thread.loopexit.i.i.i, %.lr.ph81.i.i.i
   %i.abp = phi i32 [ %.pre92.i.i.i, %b3HullBuilder_MergeCoplanar.exit.thread.loopexit.i.i.i ], [ %i.aad, %.lr.ph81.i.i.i ] ; 3 uses
+  %7 = phi ptr [ %.pre96.i.i.i, %b3HullBuilder_MergeCoplanar.exit.thread.loopexit.i.i.i ], [ %6, %.lr.ph81.i.i.i ]
   %indvars.iv.next89.i.i.i = add nuw nsw i64 %indvars.iv88.i.i.i, 1 ; 2 uses
   %i.abq = sext i32 %i.abp to i64
   %i.abr = icmp slt i64 %indvars.iv.next89.i.i.i, %i.abq
@@ -1190,7 +1196,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   store ptr %.048, ptr %i.ab, align 8, !tbaa !55
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 356 ; 3 uses
-  %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 344 ; 2 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 344 ; 3 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !43
   store i32 1, ptr %i.ac, align 4, !tbaa !131
   store ptr %i.i, ptr %i.ae, align 8, !tbaa !60
@@ -1402,12 +1408,13 @@ b3HullBuilder_RecacheConflicts.exit:              ; preds = %.lr.ph.i58, %b3Newe
 .lr.ph37.i:                                       ; preds = %b3HullBuilder_RecacheConflicts.exit
   %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 2 uses
+  %.pre40.i = load ptr, ptr %i.ad, align 8, !tbaa !43
   br label %bb.f
 
 bb.f:                                             ; preds = %b3HullBuilder_RetireFace.exit.i, %.lr.ph37.i
   %i.du = phi i32 [ %i.dq, %.lr.ph37.i ], [ %i.fc, %b3HullBuilder_RetireFace.exit.i ] ; 2 uses
+  %2 = phi ptr [ %.pre40.i, %.lr.ph37.i ], [ %3, %b3HullBuilder_RetireFace.exit.i ] ; 3 uses
   %indvars.iv.i = phi i64 [ 0, %.lr.ph37.i ], [ %indvars.iv.next.i, %b3HullBuilder_RetireFace.exit.i ] ; 2 uses
-  %2 = load ptr, ptr %i.ad, align 8, !tbaa !43
   %i.dv = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv.i ; 2 uses
   %i.dw = load ptr, ptr %i.dv, align 8, !tbaa !60 ; 3 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dw, i64 64 ; 2 uses
@@ -1504,11 +1511,13 @@ bb.l:                                             ; preds = %b3QHList_Contains.e
   store ptr %i.fa, ptr %i.fb, align 8, !tbaa !28
   store ptr %i.ey, ptr %i.fa, align 8, !tbaa !27
   store i64 0, ptr %i.ex, align 8
+  %.pre.i = load ptr, ptr %i.ad, align 8, !tbaa !43
   %.pre40.i.a = load i32, ptr %i.ac, align 4, !tbaa !131
   br label %b3HullBuilder_RetireFace.exit.i
 
 b3HullBuilder_RetireFace.exit.i:                  ; preds = %bb.l, %b3QHList_Contains.exit.i.i, %._crit_edge.i72
   %i.fc = phi i32 [ %i.du, %._crit_edge.i72 ], [ %i.du, %b3QHList_Contains.exit.i.i ], [ %.pre40.i.a, %bb.l ] ; 2 uses
+  %3 = phi ptr [ %2, %._crit_edge.i72 ], [ %2, %b3QHList_Contains.exit.i.i ], [ %.pre.i, %bb.l ]
   %i.fd = getelementptr inbounds nuw i8, ptr %i.ex, i64 16
   store ptr null, ptr %i.fd, align 8, !tbaa !55
   %i.fe = load ptr, ptr %i.dt, align 8, !tbaa !62

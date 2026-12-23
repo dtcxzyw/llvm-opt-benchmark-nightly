@@ -203,6 +203,9 @@ bb.ao:                                            ; preds = %bb.ai, %bb.ak, %bb.
 .lr.ph644.preheader:                              ; preds = %.loopexit601
   %i.ul = sext i32 %.0540651 to i64
   %i.um = add i32 %.1535, 1
+  %.pre734 = load double, ptr %6, align 8, !tbaa !38
+  %.pre736 = load double, ptr %8, align 8, !tbaa !38
+  %.pre738 = load double, ptr %7, align 8, !tbaa !38
   br label %.lr.ph644
 
 .preheader598:                                    ; preds = %bb.au, %.loopexit601
@@ -334,6 +337,9 @@ vec.epilog.middle.block828:                       ; preds = %vec.epilog.vector.b
   br i1 %i.wh, label %._crit_edge649, label %.lr.ph648
 
 .lr.ph644:                                        ; preds = %.lr.ph644.preheader, %bb.au
+  %20 = phi double [ %.pre738, %.lr.ph644.preheader ], [ %26, %bb.au ] ; 3 uses
+  %21 = phi double [ %.pre736, %.lr.ph644.preheader ], [ %27, %bb.au ] ; 4 uses
+  %22 = phi double [ %.pre734, %.lr.ph644.preheader ], [ %28, %bb.au ] ; 4 uses
   %indvars.iv706 = phi i64 [ %i.ul, %.lr.ph644.preheader ], [ %indvars.iv.next707, %bb.au ] ; 5 uses
   %.0546640 = phi i32 [ %.0540651, %.lr.ph644.preheader ], [ %.1547, %bb.au ] ; 5 uses
   %i.wi = add nsw i64 %indvars.iv706, %i.he       ; 3 uses
@@ -352,12 +358,9 @@ vec.epilog.middle.block828:                       ; preds = %vec.epilog.vector.b
   %i.wv = select i1 %i.wt, double %i.wn, double %i.wu ; 2 uses
   %i.ww = fcmp oge double %i.ws, %i.wv
   %i.wx = select i1 %i.ww, double %i.ws, double %i.wv
-  %20 = load double, ptr %6, align 8, !tbaa !38   ; 2 uses
-  %21 = load double, ptr %8, align 8, !tbaa !38   ; 2 uses
-  %.inv = fcmp oge double %20, %21
-  %. = select i1 %.inv, double %20, double %21    ; 2 uses
-  %22 = load double, ptr %7, align 8, !tbaa !38
-  %i.wy = fmul double %22, %i.wx                  ; 2 uses
+  %.inv = fcmp oge double %22, %21
+  %. = select i1 %.inv, double %22, double %21    ; 2 uses
+  %i.wy = fmul double %20, %i.wx                  ; 2 uses
   %i.wz = fcmp oge double %., %i.wy
   %i.xa = select i1 %i.wz, double %., double %i.wy
   %i.xb = fcmp olt double %i.wp, %i.xa
@@ -403,6 +406,9 @@ bb.ar:                                            ; preds = %bb.aq
   store i32 %i.xl, ptr %i.xw, align 4, !tbaa !36
   %i.xy = load i32, ptr %0, align 4, !tbaa !36
   %i.xz = icmp eq i32 %i.xy, 3
+  %.pre733 = load double, ptr %6, align 8, !tbaa !38 ; 2 uses
+  %.pre735 = load double, ptr %8, align 8, !tbaa !38 ; 2 uses
+  %.pre737 = load double, ptr %7, align 8, !tbaa !38 ; 2 uses
   br i1 %i.xz, label %bb.as, label %bb.at
 
 bb.as:                                            ; preds = %bb.ar
@@ -415,10 +421,16 @@ bb.as:                                            ; preds = %bb.ar
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.ar, %bb.as, %bb.aq
+  %23 = phi double [ %.pre737, %bb.ar ], [ %.pre737, %bb.as ], [ %20, %bb.aq ]
+  %24 = phi double [ %.pre735, %bb.ar ], [ %.pre735, %bb.as ], [ %21, %bb.aq ]
+  %25 = phi double [ %.pre733, %bb.ar ], [ %.pre733, %bb.as ], [ %22, %bb.aq ]
   %i.ye = add nsw i32 %.0546640, 1
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.ap, %bb.at
+  %26 = phi double [ %23, %bb.at ], [ %20, %bb.ap ]
+  %27 = phi double [ %24, %bb.at ], [ %21, %bb.ap ]
+  %28 = phi double [ %25, %bb.at ], [ %22, %bb.ap ]
   %.1547 = phi i32 [ %i.ye, %bb.at ], [ %.0546640, %bb.ap ] ; 2 uses
   %indvars.iv.next707 = add nsw i64 %indvars.iv706, 1 ; 2 uses
   %lftr.wideiv709 = trunc i64 %indvars.iv.next707 to i32

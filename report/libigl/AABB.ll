@@ -205,20 +205,21 @@ bb.a:
   br i1 %i.h, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre33 = load i32, ptr %0, align 4, !tbaa !85
   %i.m = or disjoint i64 %i.k, 1                  ; 2 uses
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.m
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.l
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.d
+  %4 = phi i32 [ %5, %bb.d ], [ %.pre33, %.lr.ph.split.us.preheader ] ; 3 uses
   %.011.us = phi ptr [ %i.ak, %bb.d ], [ %1, %.lr.ph.split.us.preheader ] ; 3 uses
-  %4 = load i32, ptr %.011.us, align 4, !tbaa !85 ; 3 uses
-  %i.p = load i32, ptr %0, align 4, !tbaa !85     ; 2 uses
-  %i.q = icmp slt i32 %4, %i.p
+  %i.p = load i32, ptr %.011.us, align 4, !tbaa !85 ; 3 uses
+  %i.q = icmp slt i32 %i.p, %4
   br i1 %i.q, label %.lr.ph.i.i.preheader.us, label %bb.d
 
 .lr.ph.i.i.preheader.us:                          ; preds = %.lr.ph.split.us
-  store i32 %i.p, ptr %.011.us, align 4, !tbaa !85
+  store i32 %4, ptr %.011.us, align 4, !tbaa !85
   br label %.lr.ph.i.i.us
 
 .lr.ph.i.i.us:                                    ; preds = %.lr.ph.i.i.preheader.us, %.lr.ph.i.i.us
@@ -259,7 +260,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i.loo
   %.018.i.i67.i.us = lshr i64 %.018.in.i.i.i.us, 1 ; 3 uses
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.018.i.i67.i.us
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !85 ; 2 uses
-  %i.ah = icmp slt i32 %i.ag, %4
+  %i.ah = icmp slt i32 %i.ag, %i.p
   br i1 %i.ah, label %bb.c, label %_ZSt10__pop_heapIPiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_RT0_.exit.us
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.us
@@ -271,10 +272,12 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.us
 _ZSt10__pop_heapIPiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_RT0_.exit.us: ; preds = %.lr.ph.i.i.i.us, %bb.c, %bb.b
   %.013.lcssa.i.i.i.us = phi i64 [ 0, %bb.b ], [ %.01317.i.i.i.us, %.lr.ph.i.i.i.us ], [ 0, %bb.c ]
   %i.aj = getelementptr inbounds [4 x i8], ptr %0, i64 %.013.lcssa.i.i.i.us
-  store i32 %4, ptr %i.aj, align 4, !tbaa !85
+  store i32 %i.p, ptr %i.aj, align 4, !tbaa !85
+  %.pre32 = load i32, ptr %0, align 4, !tbaa !85
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZSt10__pop_heapIPiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_RT0_.exit.us, %.lr.ph.split.us
+  %5 = phi i32 [ %.pre32, %_ZSt10__pop_heapIPiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_RT0_.exit.us ], [ %4, %.lr.ph.split.us ]
   %i.ak = getelementptr inbounds nuw i8, ptr %.011.us, i64 4 ; 2 uses
   %i.al = icmp ult ptr %i.ak, %2
   br i1 %i.al, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !746

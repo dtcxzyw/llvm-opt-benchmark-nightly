@@ -204,14 +204,15 @@ bb.a:
   %i.b = ptrtoint ptr %0 to i64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %.sroa.0.0.copyload.i2.i.i.pre27 = load i32, ptr %0, align 4, !tbaa !17
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.g
+  %.sroa.0.0.copyload.i2.i.i = phi i32 [ %.sroa.0.0.copyload.i2.i.i.pre27, %.lr.ph ], [ %.sroa.0.0.copyload.i2.i.i29, %bb.g ] ; 5 uses
   %.sroa.08.023 = phi ptr [ %.sroa.08.020, %.lr.ph ], [ %.sroa.08.0, %bb.g ] ; 10 uses
   %.pn22 = phi ptr [ %0, %.lr.ph ], [ %.sroa.08.023, %bb.g ] ; 8 uses
   %.sroa.0.0.copyload.i.i.i = load i32, ptr %.sroa.08.023, align 4, !tbaa !17
-  %.sroa.03.0.copyload.fr.i = freeze i32 %.sroa.0.0.copyload.i.i.i ; 11 uses
-  %.sroa.0.0.copyload.i2.i.i = load i32, ptr %0, align 4, !tbaa !17 ; 5 uses
+  %.sroa.03.0.copyload.fr.i = freeze i32 %.sroa.0.0.copyload.i.i.i ; 12 uses
   %i.e = icmp eq i32 %.sroa.03.0.copyload.fr.i, %.sroa.0.0.copyload.i2.i.i
   br i1 %i.e, label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPN4llvm18HexagonBlockRanges10IndexRangeESt6vectorIS6_SaIS6_EEEESB_EEbT_T0_.exit.thread, label %bb.c
 
@@ -349,9 +350,11 @@ _ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm18HexagonB
   store i32 %.sroa.5.0.copyload.i, ptr %i.at, align 4, !tbaa !17
   %i.au = getelementptr inbounds nuw i8, ptr %.sroa.04.0.lcssa.i, i64 8
   store i16 %.sroa.6.0.copyload.i, ptr %i.au, align 4
+  %.sroa.0.0.copyload.i2.i.i.pre = load i32, ptr %0, align 4, !tbaa !17
   br label %bb.g
 
 bb.g:                                             ; preds = %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPN4llvm18HexagonBlockRanges10IndexRangeESt6vectorIS4_SaIS4_EEEES9_ET0_T_SB_SA_.exit, %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm18HexagonBlockRanges10IndexRangeESt6vectorIS4_SaIS4_EEEENS0_5__ops14_Val_less_iterEEvT_T0_.exit
+  %.sroa.0.0.copyload.i2.i.i29 = phi i32 [ %.sroa.03.0.copyload.fr.i, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPN4llvm18HexagonBlockRanges10IndexRangeESt6vectorIS4_SaIS4_EEEES9_ET0_T_SB_SA_.exit ], [ %.sroa.0.0.copyload.i2.i.i.pre, %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm18HexagonBlockRanges10IndexRangeESt6vectorIS4_SaIS4_EEEENS0_5__ops14_Val_less_iterEEvT_T0_.exit ]
   %.sroa.08.0 = getelementptr inbounds nuw i8, ptr %.sroa.08.023, i64 12 ; 2 uses
   %.not = icmp eq ptr %.sroa.08.0, %1
   br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !421

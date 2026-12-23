@@ -202,7 +202,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !28   ; 4 uses
-  %i.k = load ptr, ptr %i.h, align 8, !tbaa !29   ; 2 uses
+  %i.k = load ptr, ptr %i.h, align 8, !tbaa !29   ; 3 uses
   %.not40 = icmp eq ptr %i.j, %i.k
   br i1 %.not40, label %._crit_edge38, label %.lr.ph37
 
@@ -280,10 +280,10 @@ bb.h:                                             ; preds = %_ZNSt6vectorIPK8Var
 bb.i:                                             ; preds = %.lr.ph37, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread
   %i.an = phi ptr [ %i.j, %.lr.ph37 ], [ %i.bp, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 7 uses
   %i.ao = phi ptr [ %i.j, %.lr.ph37 ], [ %i.bq, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 4 uses
-  %.235 = phi i64 [ %i.o, %.lr.ph37 ], [ %.3, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 3 uses
-  %.01934.a = phi i64 [ 0, %.lr.ph37 ], [ %i.br, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 4 uses
-  %1 = load ptr, ptr %i.h, align 8, !tbaa !29     ; 4 uses
-  %i.ap = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.01934.a ; 4 uses
+  %1 = phi ptr [ %i.k, %.lr.ph37 ], [ %3, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 9 uses
+  %.01934.a = phi i64 [ %i.o, %.lr.ph37 ], [ %.3, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 3 uses
+  %.01934 = phi i64 [ 0, %.lr.ph37 ], [ %i.br, %_ZNK6Effect10is_writtenEPK8Variable.exit.thread ] ; 4 uses
+  %i.ap = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.01934 ; 4 uses
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !34
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 88
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !58 ; 2 uses
@@ -336,6 +336,7 @@ bb.l:                                             ; preds = %_ZNK6Effect10is_wri
 bb.m:                                             ; preds = %bb.l
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.ap, ptr nonnull align 8 %i.bd, i64 %i.bh, i1 false)
   %.pre.i.i23 = load ptr, ptr %i.i, align 8, !tbaa !28
+  %.pre42 = load ptr, ptr %i.h, align 8, !tbaa !29
   br label %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24
 
 bb.n:                                             ; preds = %bb.l
@@ -348,18 +349,20 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24
 
 _ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24: ; preds = %_ZNK6Effect10is_writtenEPK8Variable.exit, %bb.m, %bb.n, %bb.o
+  %2 = phi ptr [ %1, %bb.o ], [ %1, %bb.n ], [ %.pre42, %bb.m ], [ %1, %_ZNK6Effect10is_writtenEPK8Variable.exit ]
   %i.bl = phi ptr [ %i.an, %bb.o ], [ %i.an, %bb.n ], [ %.pre.i.i23, %bb.m ], [ %i.an, %_ZNK6Effect10is_writtenEPK8Variable.exit ]
   %i.bm = getelementptr inbounds i8, ptr %i.bl, i64 -8 ; 3 uses
   store ptr %i.bm, ptr %i.i, align 8, !tbaa !28
-  %i.bn = add i64 %.01934.a, -1
-  %i.bo = add i64 %.235, -1
+  %i.bn = add i64 %.01934, -1
+  %i.bo = add i64 %.01934.a, -1
   br label %_ZNK6Effect10is_writtenEPK8Variable.exit.thread
 
 _ZNK6Effect10is_writtenEPK8Variable.exit.thread:  ; preds = %..critedge_crit_edge.us.i, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24, %bb.i
   %i.bp = phi ptr [ %i.bm, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %i.an, %bb.i ], [ %i.an, %..critedge_crit_edge.us.i ]
   %i.bq = phi ptr [ %i.bm, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %i.ao, %bb.i ], [ %i.ao, %..critedge_crit_edge.us.i ]
-  %.120 = phi i64 [ %i.bn, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %.01934.a, %bb.i ], [ %.01934.a, %..critedge_crit_edge.us.i ]
-  %.3 = phi i64 [ %i.bo, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %.235, %bb.i ], [ %.235, %..critedge_crit_edge.us.i ] ; 2 uses
+  %3 = phi ptr [ %2, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %1, %bb.i ], [ %1, %..critedge_crit_edge.us.i ]
+  %.120 = phi i64 [ %i.bn, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %.01934, %bb.i ], [ %.01934, %..critedge_crit_edge.us.i ]
+  %.3 = phi i64 [ %i.bo, %_ZNSt6vectorIPK8VariableSaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit24 ], [ %.01934.a, %bb.i ], [ %.01934.a, %..critedge_crit_edge.us.i ] ; 2 uses
   %i.br = add i64 %.120, 1                        ; 2 uses
   %i.bs = icmp ult i64 %i.br, %.3
   br i1 %i.bs, label %bb.i, label %._crit_edge38, !llvm.loop !130

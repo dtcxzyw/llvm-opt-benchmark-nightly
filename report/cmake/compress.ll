@@ -205,7 +205,7 @@ bb.cc:                                            ; preds = %bb.cb, %bb.ca
   %i.cqz = add i32 %.214712204.i, 49
   %i.cra = add nsw i32 %i.cqy, -1
   %spec.select1525.i = call i32 @llvm.smin.i32(i32 %i.cqz, i32 %i.cra) ; 3 uses
-  %i.crb = getelementptr inbounds nuw i8, ptr %i.pd, i64 %indvars.iv2475.i ; 3 uses
+  %i.crb = getelementptr inbounds nuw i8, ptr %i.pd, i64 %indvars.iv2475.i ; 4 uses
   %i.crc = load i8, ptr %i.crb, align 1, !tbaa !19
   %i.crd = zext i8 %i.crc to i32
   %i.cre = icmp samesign ugt i32 %.01481.i, %i.crd
@@ -229,6 +229,7 @@ bb.ce:                                            ; preds = %bb.cd, %.lr.ph2206.
   %i.crh = sext i32 %.214712204.i to i64
   %smax2472.i = call i32 @llvm.smax.i32(i32 %.214712204.i, i32 %spec.select1525.i)
   %i.cri = add nsw i32 %smax2472.i, 1
+  %.pre2527.i = load i8, ptr %i.crb, align 1, !tbaa !19
   %.pre2526.i.a = load i32, ptr %i.cv, align 4, !tbaa !15
   %.pre.i1959.i.pre = load i32, ptr %i.cy, align 8, !tbaa !16
   br label %.lr.ph2201.i
@@ -631,8 +632,8 @@ bsW.exit1954.i:                                   ; preds = %bb.ed, %bsW.exit194
 .lr.ph2201.i:                                     ; preds = %bsW.exit1961.i, %.lr.ph2201.preheader.i
   %.pre.i1959.i = phi i32 [ %.pre.i1959.i.pre, %.lr.ph2201.preheader.i ], [ %i.euq, %bsW.exit1961.i ] ; 2 uses
   %i.etl = phi i32 [ %.pre2526.i.a, %.lr.ph2201.preheader.i ], [ %i.eun, %bsW.exit1961.i ] ; 2 uses
+  %2 = phi i8 [ %.pre2527.i, %.lr.ph2201.preheader.i ], [ %3, %bsW.exit1961.i ] ; 2 uses
   %indvars.iv2469.i = phi i64 [ %i.crh, %.lr.ph2201.preheader.i ], [ %indvars.iv.next2470.i, %bsW.exit1961.i ] ; 2 uses
-  %2 = load i8, ptr %i.crb, align 1, !tbaa !19
   %i.etm = zext i8 %2 to i64                      ; 2 uses
   %i.etn = getelementptr inbounds nuw [258 x i8], ptr %i.od, i64 %i.etm
   %i.eto = getelementptr inbounds [2 x i8], ptr %i.jr, i64 %indvars.iv2469.i
@@ -670,11 +671,16 @@ bb.ee:                                            ; preds = %bb.ee, %.lr.ph.i195
   %i.euk = add nsw i32 %i.euj, -8                 ; 2 uses
   store i32 %i.euk, ptr %i.cv, align 4, !tbaa !15
   %i.eul = icmp sgt i32 %i.euj, 15
-  br i1 %i.eul, label %bb.ee, label %bsW.exit1961.i, !llvm.loop !0
+  br i1 %i.eul, label %bb.ee, label %bsW.exit1961.loopexit.i, !llvm.loop !0
 
-bsW.exit1961.i:                                   ; preds = %bb.ee, %.lr.ph2201.i
-  %i.eum = phi i32 [ %.pre.i1959.i, %.lr.ph2201.i ], [ %i.eui, %bb.ee ]
-  %.lcssa.i1957.i = phi i32 [ %i.etl, %.lr.ph2201.i ], [ %i.euk, %bb.ee ]
+bsW.exit1961.loopexit.i:                          ; preds = %bb.ee
+  %.pre2526.i = load i8, ptr %i.crb, align 1, !tbaa !19
+  br label %bsW.exit1961.i
+
+bsW.exit1961.i:                                   ; preds = %bsW.exit1961.loopexit.i, %.lr.ph2201.i
+  %3 = phi i8 [ %.pre2526.i, %bsW.exit1961.loopexit.i ], [ %2, %.lr.ph2201.i ]
+  %i.eum = phi i32 [ %i.eui, %bsW.exit1961.loopexit.i ], [ %.pre.i1959.i, %.lr.ph2201.i ]
+  %.lcssa.i1957.i = phi i32 [ %i.euk, %bsW.exit1961.loopexit.i ], [ %i.etl, %.lr.ph2201.i ]
   %i.eun = add nsw i32 %.lcssa.i1957.i, %i.ett    ; 3 uses
   %i.euo = sub i32 32, %i.eun
   %i.eup = shl i32 %i.etw, %i.euo

@@ -205,9 +205,10 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.bi, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.e
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.n, i64 8
+  %i.bj = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.n, i64 4
   %i.bl = sext i32 %.05489 to i64
+  %.pre103 = load ptr, ptr %i.bj, align 8, !tbaa !317
   %i.bm = insertelement <2 x float> poison, float %i.ay, i64 0
   %i.bn = shufflevector <2 x float> %i.bm, <2 x float> poison, <2 x i32> zeroinitializer
   br label %bb.f
@@ -216,13 +217,13 @@ bb.f:                                             ; preds = %.lr.ph, %bb.u
   %.pre104.pre116 = phi i32 [ %i.bh, %.lr.ph ], [ %.pre104.pre117, %bb.u ] ; 5 uses
   %.pre104113 = phi i32 [ %i.bh, %.lr.ph ], [ %.pre104114, %bb.u ] ; 4 uses
   %i.bo = phi i32 [ %i.bh, %.lr.ph ], [ %i.fn, %bb.u ]
+  %6 = phi ptr [ %.pre103, %.lr.ph ], [ %9, %bb.u ] ; 7 uses
   %indvars.iv95 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next96, %bb.u ] ; 3 uses
   %indvars.iv = phi i64 [ %i.bl, %.lr.ph ], [ %indvars.iv.next, %bb.u ] ; 3 uses
   %.186 = phi i32 [ %.090, %.lr.ph ], [ %.2, %bb.u ] ; 3 uses
   %i.bp = phi <2 x i32> [ %i.ba, %.lr.ph ], [ %i.fo, %bb.u ] ; 2 uses
   %i.bq = phi <2 x i32> [ %i.ba, %.lr.ph ], [ %i.fp, %bb.u ] ; 5 uses
   %i.br = phi <2 x i32> [ %i.ba, %.lr.ph ], [ %i.fq, %bb.u ] ; 4 uses
-  %6 = load ptr, ptr %i.bj, align 8, !tbaa !317   ; 2 uses
   %i.bs = icmp eq ptr %6, null
   br i1 %i.bs, label %bb.g, label %bb.h
 
@@ -276,6 +277,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cn = shufflevector <4 x i1> %i.cm, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.co = select <4 x i1> %i.cn, <4 x i32> zeroinitializer, <4 x i32> %i.cl
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #49
+  %.pre = load ptr, ptr %i.bj, align 8, !tbaa !317
   %i.cp = load <2 x i32>, ptr %i.e, align 4, !tbaa !55
   %.pre104.pre.pre = load i32, ptr %i.bg, align 8, !tbaa !316
   br label %stbtt_GetGlyphBox.exit
@@ -358,6 +360,7 @@ bb.t:                                             ; preds = %bb.s
 
 stbtt_GetGlyphBox.exit:                           ; preds = %bb.t, %bb.m
   %.pre104.pre = phi i32 [ %.pre104.pre116, %bb.t ], [ %.pre104.pre.pre, %bb.m ] ; 2 uses
+  %7 = phi ptr [ %6, %bb.t ], [ %.pre, %bb.m ]
   %i.ek = phi <4 x i32> [ %i.ej, %bb.t ], [ %i.co, %bb.m ] ; 3 uses
   %i.el = phi <2 x i32> [ %i.bq, %bb.t ], [ %i.cp, %bb.m ] ; 2 uses
   %i.em = shufflevector <4 x i32> %i.ek, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
@@ -380,6 +383,7 @@ stbtt_GetGlyphBox.exit:                           ; preds = %bb.t, %bb.m
 stbtt_GetGlyphBitmapBoxSubpixel.exit:             ; preds = %bb.o, %bb.n, %bb.s, %stbtt_GetGlyphBox.exit
   %.pre104.pre118 = phi i32 [ %.pre104.pre, %stbtt_GetGlyphBox.exit ], [ %.pre104.pre116, %bb.s ], [ %.pre104.pre116, %bb.n ], [ %.pre104.pre116, %bb.o ]
   %.pre104 = phi i32 [ %.pre104.pre, %stbtt_GetGlyphBox.exit ], [ %.pre104113, %bb.s ], [ %.pre104113, %bb.n ], [ %.pre104113, %bb.o ] ; 2 uses
+  %8 = phi ptr [ %7, %stbtt_GetGlyphBox.exit ], [ %6, %bb.s ], [ %6, %bb.n ], [ %6, %bb.o ]
   %i.fb = phi <2 x i32> [ %i.fa, %stbtt_GetGlyphBox.exit ], [ splat (i32 -1), %bb.s ], [ splat (i32 -1), %bb.n ], [ splat (i32 -1), %bb.o ]
   %i.fc = phi <2 x i32> [ %i.ez, %stbtt_GetGlyphBox.exit ], [ zeroinitializer, %bb.s ], [ zeroinitializer, %bb.n ], [ zeroinitializer, %bb.o ]
   %i.fd = phi <2 x i32> [ %i.el, %stbtt_GetGlyphBox.exit ], [ %i.br, %bb.s ], [ %i.br, %bb.n ], [ %i.br, %bb.o ] ; 3 uses
@@ -400,6 +404,7 @@ bb.u:                                             ; preds = %stbtt_GetGlyphBitma
   %.pre104.pre117 = phi i32 [ %.pre104.pre116, %bb.k ], [ %.pre104.pre118, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %.pre104114 = phi i32 [ %.pre104113, %bb.k ], [ %.pre104, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %i.fn = phi i32 [ %i.bo, %bb.k ], [ %.pre104, %stbtt_GetGlyphBitmapBoxSubpixel.exit ] ; 2 uses
+  %9 = phi ptr [ %6, %bb.k ], [ %8, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %.2 = phi i32 [ %.186, %bb.k ], [ %spec.select, %stbtt_GetGlyphBitmapBoxSubpixel.exit ] ; 2 uses
   %i.fo = phi <2 x i32> [ %i.bp, %bb.k ], [ %i.fd, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %i.fp = phi <2 x i32> [ %i.bq, %bb.k ], [ %i.fe, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
@@ -802,7 +807,7 @@ nk_memset.exit:                                   ; preds = %.preheader.i147, %.
   %i.dd = mul nsw i64 %i.dc, 48
   %i.de = load ptr, ptr %i.j, align 8
   %i.df = tail call ptr %i.da(ptr %i.de, ptr noundef null, i64 noundef %i.dd) #49 ; 2 uses
-  %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 3 uses
+  %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 4 uses
   store ptr %i.df, ptr %i.dg, align 8, !tbaa !350
   %.not139 = icmp eq ptr %i.df, null
   br i1 %.not139, label %bb.x, label %bb.n
@@ -956,7 +961,11 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.gb = getelementptr inbounds nuw i8, ptr %0, i64 376
   %.0123165 = load ptr, ptr %i.gb, align 8, !tbaa !373 ; 2 uses
   %.not145166 = icmp eq ptr %.0123165, null
-  br i1 %.not145166, label %.preheader, label %.lr.ph
+  br i1 %.not145166, label %.preheader, label %.lr.ph.preheader
+
+.lr.ph.preheader:                                 ; preds = %bb.s
+  %.pre176 = load ptr, ptr %i.dg, align 8, !tbaa !350
+  br label %.lr.ph
 
 .preheader.loopexit:                              ; preds = %nk_font_init.exit
   %.pre.a = load i32, ptr %2, align 4, !tbaa !55
@@ -1095,15 +1104,15 @@ bb.s:                                             ; preds = %.thread, %bb.p
   %i.iw = load ptr, ptr %0, align 8, !tbaa !351
   br label %bb.ab
 
-.lr.ph:                                           ; preds = %bb.s, %nk_font_init.exit
-  %.0123167 = phi ptr [ %.0123, %nk_font_init.exit ], [ %.0123165, %bb.s ] ; 13 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %nk_font_init.exit
+  %5 = phi ptr [ %6, %nk_font_init.exit ], [ %.pre176, %.lr.ph.preheader ] ; 3 uses
+  %.0123167 = phi ptr [ %.0123, %nk_font_init.exit ], [ %.0123165, %.lr.ph.preheader ] ; 13 uses
   %i.ix = getelementptr inbounds nuw i8, ptr %.0123167, i64 120
   %i.iy = load ptr, ptr %i.ix, align 8, !tbaa !334 ; 5 uses
   %i.iz = getelementptr inbounds nuw i8, ptr %i.iy, i64 32
   %i.ja = load float, ptr %i.iz, align 8, !tbaa !339
   %i.jb = getelementptr inbounds nuw i8, ptr %i.iy, i64 64
   %i.jc = load i32, ptr %i.jb, align 8, !tbaa !343 ; 4 uses
-  %5 = load ptr, ptr %i.dg, align 8, !tbaa !350   ; 2 uses
   %i.jd = getelementptr inbounds nuw i8, ptr %i.iy, i64 56
   %i.je = load ptr, ptr %i.jd, align 8, !tbaa !359 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
@@ -1203,9 +1212,11 @@ nk_font_find_glyph.exit.i:                        ; preds = %._crit_edge.i.i, %b
   store <2 x ptr> <ptr @nk_font_text_width, ptr @nk_font_query_font_glyph>, ptr %i.kr, align 8, !tbaa !73
   %i.ks = getelementptr inbounds nuw i8, ptr %.0123167, i64 40
   store i64 0, ptr %i.ks, align 8, !tbaa !56
+  %.pre = load ptr, ptr %i.dg, align 8, !tbaa !350
   br label %nk_font_init.exit
 
 nk_font_init.exit:                                ; preds = %.lr.ph, %nk_font_find_glyph.exit.i
+  %6 = phi ptr [ %5, %.lr.ph ], [ %.pre, %nk_font_find_glyph.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   %.0123 = load ptr, ptr %.0123167, align 8, !tbaa !373 ; 2 uses
   %.not145 = icmp eq ptr %.0123, null

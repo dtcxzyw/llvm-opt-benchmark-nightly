@@ -202,6 +202,7 @@ bb.ay:                                            ; preds = %bb.aw
   %i.nj = sext i32 %i.nf to i64
   %i.nk = add nuw i32 %i.ne, 1
   %wide.trip.count870 = zext i32 %i.nk to i64
+  %.pre923 = load i32, ptr %2, align 4, !tbaa !31
   %i.nl = trunc nuw nsw i64 %indvars.iv872 to i32 ; 3 uses
   %broadcast.splatinsert998 = insertelement <4 x i32> poison, i32 %i.mf, i64 0
   %broadcast.splat999 = shufflevector <4 x i32> %broadcast.splatinsert998, <4 x i32> poison, <4 x i32> zeroinitializer ; 4 uses
@@ -217,8 +218,8 @@ bb.ay:                                            ; preds = %bb.aw
   br label %bb.az
 
 bb.az:                                            ; preds = %.lr.ph775, %._crit_edge771
+  %25 = phi i32 [ %.pre923, %.lr.ph775 ], [ %26, %._crit_edge771 ] ; 2 uses
   %indvars.iv867 = phi i64 [ 1, %.lr.ph775 ], [ %indvars.iv.next868, %._crit_edge771 ] ; 4 uses
-  %25 = load i32, ptr %2, align 4, !tbaa !31
   %i.nm = sext i32 %25 to i64                     ; 2 uses
   %i.nn = getelementptr [8 x i8], ptr %i.o, i64 %indvars.iv867
   %i.no = getelementptr [8 x i8], ptr %i.nn, i64 %i.nm
@@ -318,7 +319,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.om, %n.vec
-  br i1 %cmp.n, label %._crit_edge771, label %vec.epilog.iter.check
+  br i1 %cmp.n, label %._crit_edge771.loopexit, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.on, 0
@@ -359,7 +360,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %cmp.n1020 = icmp eq i64 %i.om, %n.vec1004
-  br i1 %cmp.n1020, label %._crit_edge771, label %.lr.ph770.preheader
+  br i1 %cmp.n1020, label %._crit_edge771.loopexit, label %.lr.ph770.preheader
 
 .lr.ph770.preheader:                              ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %indvars.iv862.ph = phi i64 [ %i.oh, %iter.check ], [ %i.pi, %vec.epilog.middle.block ], [ %i.oo, %vec.epilog.iter.check ]
@@ -380,9 +381,14 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %indvars.iv.next863 = add nsw i64 %indvars.iv862, 1 ; 2 uses
   %lftr.wideiv865 = trunc i64 %indvars.iv.next863 to i32
   %exitcond866.not = icmp eq i32 %i.oi, %lftr.wideiv865
-  br i1 %exitcond866.not, label %._crit_edge771, label %.lr.ph770, !llvm.loop !14
+  br i1 %exitcond866.not, label %._crit_edge771.loopexit, label %.lr.ph770, !llvm.loop !14
 
-._crit_edge771:                                   ; preds = %.lr.ph770, %middle.block, %vec.epilog.middle.block, %bb.az
+._crit_edge771.loopexit:                          ; preds = %.lr.ph770, %vec.epilog.middle.block, %middle.block
+  %.pre = load i32, ptr %2, align 4, !tbaa !31
+  br label %._crit_edge771
+
+._crit_edge771:                                   ; preds = %._crit_edge771.loopexit, %bb.az
+  %26 = phi i32 [ %.pre, %._crit_edge771.loopexit ], [ %25, %bb.az ]
   %indvars.iv.next868 = add nuw nsw i64 %indvars.iv867, 1 ; 2 uses
   %exitcond871.not = icmp eq i64 %indvars.iv.next868, %wide.trip.count870
   br i1 %exitcond871.not, label %._crit_edge776, label %bb.az, !llvm.loop !15
@@ -785,7 +791,7 @@ bb.cu:                                            ; preds = %.thread735
   br i1 %i.adu, label %bb.cv, label %.loopexit
 
 bb.cv:                                            ; preds = %bb.cu
-  %i.adv = load i32, ptr %15, align 4, !tbaa !31  ; 2 uses
+  %i.adv = load i32, ptr %15, align 4, !tbaa !31  ; 3 uses
   %.not693.not847 = icmp sgt i32 %i.adv, 1
   br i1 %.not693.not847, label %.lr.ph850.preheader, label %.loopexit
 
@@ -795,18 +801,18 @@ bb.cv:                                            ; preds = %bb.cu
 
 .lr.ph850:                                        ; preds = %.lr.ph850.preheader, %._crit_edge844.thread
   %indvar = phi i64 [ 0, %.lr.ph850.preheader ], [ %indvar.next, %._crit_edge844.thread ] ; 3 uses
+  %27 = phi i32 [ %i.adv, %.lr.ph850.preheader ], [ %28, %._crit_edge844.thread ] ; 4 uses
   %indvars.iv918 = phi i64 [ 1, %.lr.ph850.preheader ], [ %indvars.iv.next919, %._crit_edge844.thread ] ; 6 uses
   %indvars.iv911 = phi i64 [ 2, %.lr.ph850.preheader ], [ %indvars.iv.next912, %._crit_edge844.thread ] ; 3 uses
   %i.adw = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %indvars.iv918 ; 2 uses
   %i.adx = load double, ptr %i.adw, align 8, !tbaa !33 ; 3 uses
-  %26 = load i32, ptr %15, align 4, !tbaa !31     ; 2 uses
   %indvars.iv.next919 = add nuw nsw i64 %indvars.iv918, 1 ; 2 uses
-  %i.ady = sext i32 %26 to i64
+  %i.ady = sext i32 %27 to i64
   %.not696838.not = icmp slt i64 %indvars.iv918, %i.ady
   br i1 %.not696838.not, label %.lr.ph843.preheader, label %._crit_edge844.thread
 
 .lr.ph843.preheader:                              ; preds = %.lr.ph850
-  %i.adz = add i32 %26, 1
+  %i.adz = add i32 %27, 1
   %wide.trip.count916 = zext i32 %i.adz to i64    ; 2 uses
   %reass.sub1131 = sub i64 %wide.trip.count916, %indvar
   %i.aea = add i64 %reass.sub1131, -2             ; 2 uses
@@ -942,9 +948,11 @@ bb.cw:                                            ; preds = %._crit_edge844
   store double %i.afq, ptr %i.afw, align 8, !tbaa !33
   store i32 %i.afs, ptr %i.afy, align 4, !tbaa !31
   store i32 %i.afu, ptr %i.aga, align 4, !tbaa !31
+  %.pre928 = load i32, ptr %15, align 4, !tbaa !31
   br label %._crit_edge844.thread
 
 ._crit_edge844.thread:                            ; preds = %.lr.ph850, %._crit_edge844, %bb.cw
+  %28 = phi i32 [ %27, %._crit_edge844 ], [ %.pre928, %bb.cw ], [ %27, %.lr.ph850 ]
   %indvars.iv.next912 = add nuw nsw i64 %indvars.iv911, 1
   %exitcond922.not = icmp eq i64 %indvars.iv.next919, %wide.trip.count921
   %indvar.next = add i64 %indvar, 1
