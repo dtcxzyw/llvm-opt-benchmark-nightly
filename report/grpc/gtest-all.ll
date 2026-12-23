@@ -205,7 +205,6 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %_ZN7testing8internal8IsXDigitEDs.exit.thread
   %.020 = phi i64 [ %i.n, %_ZN7testing8internal8IsXDigitEDs.exit.thread ], [ 0, %bb.a ] ; 2 uses
-  %.01619 = phi i32 [ %spec.select, %_ZN7testing8internal8IsXDigitEDs.exit.thread ], [ 0, %bb.a ]
   %.01718 = phi i1 [ %i.m, %_ZN7testing8internal8IsXDigitEDs.exit.thread ], [ false, %bb.a ]
   %i.d = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %.020
   %i.e = load i16, ptr %i.d, align 2, !tbaa !2107 ; 2 uses
@@ -227,8 +226,7 @@ bb.b:                                             ; preds = %_ZN7testing8interna
 
 _ZN7testing8internal8IsXDigitEDs.exit.thread:     ; preds = %.lr.ph, %bb.b, %_ZN7testing8internal8IsXDigitEDs.exit
   %i.l = tail call fastcc noundef range(i32 0, 3) i32 @_ZN7testing8internalL22PrintAsStringLiteralToEDiPSo(i32 noundef zeroext %i.g, ptr noundef nonnull %2)
-  %i.m = icmp eq i32 %i.l, 1                      ; 2 uses
-  %spec.select = select i1 %i.m, i32 1, i32 %.01619
+  %i.m = icmp eq i32 %i.l, 1
   %i.n = add nuw i64 %.020, 1                     ; 2 uses
   %exitcond.not = icmp eq i64 %i.n, %1
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !15227
@@ -258,7 +256,6 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %_ZN7testing8internal8IsXDigitEDi.exit.thread
   %.020 = phi i64 [ %i.m, %_ZN7testing8internal8IsXDigitEDi.exit.thread ], [ 0, %bb.a ] ; 2 uses
-  %.01619 = phi i32 [ %spec.select, %_ZN7testing8internal8IsXDigitEDi.exit.thread ], [ 0, %bb.a ]
   %.01718 = phi i1 [ %i.l, %_ZN7testing8internal8IsXDigitEDi.exit.thread ], [ false, %bb.a ]
   %i.d = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.020
   %i.e = load i32, ptr %i.d, align 4, !tbaa !2109 ; 3 uses
@@ -279,8 +276,7 @@ bb.b:                                             ; preds = %_ZN7testing8interna
 
 _ZN7testing8internal8IsXDigitEDi.exit.thread:     ; preds = %bb.b, %_ZN7testing8internal8IsXDigitEDi.exit, %.lr.ph
   %i.k = tail call fastcc noundef i32 @_ZN7testing8internalL22PrintAsStringLiteralToEDiPSo(i32 noundef zeroext %i.e, ptr noundef nonnull %2)
-  %i.l = icmp eq i32 %i.k, 1                      ; 2 uses
-  %spec.select = select i1 %i.l, i32 1, i32 %.01619
+  %i.l = icmp eq i32 %i.k, 1
   %i.m = add nuw i64 %.020, 1                     ; 2 uses
   %exitcond.not = icmp eq i64 %i.m, %1
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !15233
@@ -310,7 +306,6 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %_ZN7testing8internal8IsXDigitEw.exit.thread
   %.020 = phi i64 [ %i.m, %_ZN7testing8internal8IsXDigitEw.exit.thread ], [ 0, %bb.a ] ; 2 uses
-  %.01619 = phi i32 [ %spec.select, %_ZN7testing8internal8IsXDigitEw.exit.thread ], [ 0, %bb.a ]
   %.01718 = phi i1 [ %i.l, %_ZN7testing8internal8IsXDigitEw.exit.thread ], [ false, %bb.a ]
   %i.d = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.020
   %i.e = load i32, ptr %i.d, align 4, !tbaa !2111 ; 3 uses
@@ -331,8 +326,7 @@ bb.b:                                             ; preds = %_ZN7testing8interna
 
 _ZN7testing8internal8IsXDigitEw.exit.thread:      ; preds = %bb.b, %_ZN7testing8internal8IsXDigitEw.exit, %.lr.ph
   %i.k = tail call fastcc noundef range(i32 0, 3) i32 @_ZN7testing8internalL22PrintAsStringLiteralToEDiPSo(i32 noundef zeroext %i.e, ptr noundef nonnull %2)
-  %i.l = icmp eq i32 %i.k, 1                      ; 2 uses
-  %spec.select = select i1 %i.l, i32 1, i32 %.01619
+  %i.l = icmp eq i32 %i.k, 1
   %i.m = add nuw i64 %.020, 1                     ; 2 uses
   %exitcond.not = icmp eq i64 %i.m, %1
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !15234

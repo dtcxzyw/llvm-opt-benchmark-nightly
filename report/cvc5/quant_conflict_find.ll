@@ -204,7 +204,6 @@ bb.a:
   %i.g = sub i64 %i.e, %i.f
   %i.h = ashr exact i64 %i.g, 3
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 200
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 192
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph181, %_ZNK4cvc58internal12NodeTemplateILb0EE6isNullEv.exit73
@@ -239,14 +238,12 @@ _ZNK4cvc58internal12NodeTemplateILb0EE6isNullEv.exit: ; preds = %bb.e, %bb.c, %b
   br i1 %.not10.i.i.i, label %_ZNKSt3mapImS_IN4cvc58internal12NodeTemplateILb0EEEmSt4lessIS3_ESaISt4pairIKS3_mEEES4_ImESaIS6_IKmSA_EEE4findERSC_.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNK4cvc58internal12NodeTemplateILb0EE6isNullEv.exit, %.lr.ph.i.i.i
-  %.012.i.i.i = phi ptr [ %.1.i.i.i, %.lr.ph.i.i.i ], [ %i.r, %_ZNK4cvc58internal12NodeTemplateILb0EE6isNullEv.exit ] ; 3 uses
-  %.0811.i.i.i = phi ptr [ %.19.i.i.i, %.lr.ph.i.i.i ], [ %2, %_ZNK4cvc58internal12NodeTemplateILb0EE6isNullEv.exit ]
-  %i.s = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
+  %.0811.i.i.i = phi ptr [ %.1.i.i.i, %.lr.ph.i.i.i ], [ %i.r, %_ZNK4cvc58internal12NodeTemplateILb0EE6isNullEv.exit ] ; 2 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %.0811.i.i.i, i64 32
   %i.t = load i64, ptr %i.s, align 8, !tbaa !141
-  %i.u = icmp ult i64 %i.t, %.0180                ; 2 uses
-  %.19.i.i.i = select i1 %i.u, ptr %.0811.i.i.i, ptr %.012.i.i.i
+  %i.u = icmp ult i64 %i.t, %.0180
   %.1.in.v.i.i.i = select i1 %i.u, i64 24, i64 16
-  %.1.in.i.i.i = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 %.1.in.v.i.i.i
+  %.1.in.i.i.i = getelementptr inbounds nuw i8, ptr %.0811.i.i.i, i64 %.1.in.v.i.i.i
   %.1.i.i.i = load ptr, ptr %.1.in.i.i.i, align 8, !tbaa !139 ; 2 uses
   %.not.i.i.i = icmp eq ptr %.1.i.i.i, null
   br i1 %.not.i.i.i, label %_ZNKSt3mapImS_IN4cvc58internal12NodeTemplateILb0EEEmSt4lessIS3_ESaISt4pairIKS3_mEEES4_ImESaIS6_IKmSA_EEE4findERSC_.exit, label %.lr.ph.i.i.i, !llvm.loop !857

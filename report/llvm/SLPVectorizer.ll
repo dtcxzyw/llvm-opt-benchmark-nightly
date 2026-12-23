@@ -205,7 +205,7 @@ bb.a:
   %.v.v.i.i.i.i.i = select i1 %i.d, i32 %i.f, i32 %i.h ; 2 uses
   %.v.i.i.i.i.i = zext i32 %.v.v.i.i.i.i.i to i64 ; 2 uses
   %.idx.i.i.i = shl nuw nsw i64 %.v.i.i.i.i.i, 3
-  %i.i = getelementptr i8, ptr %i.a, i64 %.idx.i.i.i ; 6 uses
+  %i.i = getelementptr i8, ptr %i.a, i64 %.idx.i.i.i ; 4 uses
   %.not1.i.i.i.i.i.i.i = icmp eq i32 %.v.v.i.i.i.i.i, 0
   br i1 %.not1.i.i.i.i.i.i.i, label %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit, label %.lr.ph.i.i.i.i.i.i.i
 
@@ -227,10 +227,9 @@ _ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4E
   br i1 %i.n, label %"_ZSt11max_elementIN4llvm19SmallPtrSetIteratorIPKNS0_13slpvectorizer7BoUpSLP9TreeEntryEEEZNS3_35isGatherShuffledSingleRegisterEntryES6_NS0_8ArrayRefIPNS0_5ValueEEENS0_15MutableArrayRefIiEERNS0_15SmallVectorImplIS6_EEjbjE3$_4ET_SI_SI_T0_.exit", label %.preheader.i.i
 
 .preheader.i.i:                                   ; preds = %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit, %bb.d
-  %.sroa.011.0.i.i = phi ptr [ %.sroa.011.2.i.i, %bb.d ], [ %.sroa.0.1.i.i.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ]
-  %.sroa.03.0.i.i.a = phi ptr [ %.sroa.03.1.i.i, %bb.d ], [ %.sroa.0.1.i.i.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ] ; 3 uses
-  %.sroa.5.0.i.i = phi ptr [ %.sroa.5.1.i.i, %bb.d ], [ %i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ]
-  %i.o = getelementptr inbounds nuw i8, ptr %.sroa.011.0.i.i, i64 8 ; 3 uses
+  %.sroa.03.0.i.i.a = phi ptr [ %.sroa.011.2.i.i, %bb.d ], [ %.sroa.0.1.i.i.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ]
+  %.sroa.5.0.i.i = phi ptr [ %.sroa.5.1.i.i, %bb.d ], [ %.sroa.0.1.i.i.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ] ; 3 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %.sroa.03.0.i.i.a, i64 8 ; 3 uses
   %.not1.i.i.i.i.i = icmp eq ptr %i.o, %i.i
   br i1 %.not1.i.i.i.i.i, label %_ZN4llvm19SmallPtrSetIteratorIPKNS_13slpvectorizer7BoUpSLP9TreeEntryEEppEv.exit.i.i, label %.lr.ph.i.i.i.i.i
 
@@ -251,19 +250,18 @@ _ZN4llvm19SmallPtrSetIteratorIPKNS_13slpvectorizer7BoUpSLP9TreeEntryEEppEv.exit.
   br i1 %.not.i.i, label %"_ZSt11max_elementIN4llvm19SmallPtrSetIteratorIPKNS0_13slpvectorizer7BoUpSLP9TreeEntryEEEZNS3_35isGatherShuffledSingleRegisterEntryES6_NS0_8ArrayRefIPNS0_5ValueEEENS0_15MutableArrayRefIiEERNS0_15SmallVectorImplIS6_EEjbjE3$_4ET_SI_SI_T0_.exit", label %bb.d
 
 bb.d:                                             ; preds = %_ZN4llvm19SmallPtrSetIteratorIPKNS_13slpvectorizer7BoUpSLP9TreeEntryEEppEv.exit.i.i
-  %i.s = load ptr, ptr %.sroa.03.0.i.i.a, align 8, !tbaa !845
+  %i.s = load ptr, ptr %.sroa.5.0.i.i, align 8, !tbaa !845
   %i.t = load ptr, ptr %.sroa.011.2.i.i, align 8, !tbaa !845
   %i.u = getelementptr i8, ptr %i.s, i64 200
   %.val.i.i.i = load i32, ptr %i.u, align 8, !tbaa !622
   %i.v = getelementptr i8, ptr %i.t, i64 200
   %.val1.i.i.i = load i32, ptr %i.v, align 8, !tbaa !622
-  %i.w = icmp ult i32 %.val.i.i.i, %.val1.i.i.i   ; 2 uses
-  %.sroa.03.1.i.i = select i1 %i.w, ptr %.sroa.011.2.i.i, ptr %.sroa.03.0.i.i.a
-  %.sroa.5.1.i.i = select i1 %i.w, ptr %i.i, ptr %.sroa.5.0.i.i
+  %i.w = icmp ult i32 %.val.i.i.i, %.val1.i.i.i
+  %.sroa.5.1.i.i = select i1 %i.w, ptr %.sroa.011.2.i.i, ptr %.sroa.5.0.i.i
   br label %.preheader.i.i, !llvm.loop !6870
 
 "_ZSt11max_elementIN4llvm19SmallPtrSetIteratorIPKNS0_13slpvectorizer7BoUpSLP9TreeEntryEEEZNS3_35isGatherShuffledSingleRegisterEntryES6_NS0_8ArrayRefIPNS0_5ValueEEENS0_15MutableArrayRefIiEERNS0_15SmallVectorImplIS6_EEjbjE3$_4ET_SI_SI_T0_.exit": ; preds = %_ZN4llvm19SmallPtrSetIteratorIPKNS_13slpvectorizer7BoUpSLP9TreeEntryEEppEv.exit.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit
-  %.sroa.03.2.i.i = phi ptr [ %.sroa.0.1.i.i.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ], [ %.sroa.03.0.i.i.a, %_ZN4llvm19SmallPtrSetIteratorIPKNS_13slpvectorizer7BoUpSLP9TreeEntryEEppEv.exit.i.i ]
+  %.sroa.03.2.i.i = phi ptr [ %.sroa.0.1.i.i.i.i, %_ZN4llvm9adl_beginIRNS_11SmallPtrSetIPKNS_13slpvectorizer7BoUpSLP9TreeEntryELj4EEEEEDTclsr10adl_detailE10begin_implclsr3stdE7forwardIT_Efp_EEEOS9_.exit ], [ %.sroa.5.0.i.i, %_ZN4llvm19SmallPtrSetIteratorIPKNS_13slpvectorizer7BoUpSLP9TreeEntryEEppEv.exit.i.i ]
   ret ptr %.sroa.03.2.i.i
 }
 

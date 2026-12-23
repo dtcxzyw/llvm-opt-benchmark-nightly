@@ -205,29 +205,16 @@ define void @Wln_SolveWithGuidance(ptr noundef %0, ptr nofree noundef readonly c
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 9 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !66
-  %i.c = tail call ptr @Wln_ReadGuidance(ptr noundef %0, ptr noundef %i.b) #38 ; 9 uses
+  %i.c = tail call ptr @Wln_ReadGuidance(ptr noundef %0, ptr noundef %i.b) #38 ; 8 uses
   %i.d = getelementptr i8, ptr %i.c, i64 4        ; 4 uses
   %.val73105 = load i32, ptr %i.d, align 4, !tbaa !108
   %i.e = icmp sgt i32 %.val73105, 0
-  br i1 %i.e, label %.lr.ph, label %.critedge
+  br i1 %i.e, label %bb.b, label %.critedge
 
-.lr.ph:                                           ; preds = %bb.a
-  %2 = getelementptr i8, ptr %i.c, i64 8
-  br label %bb.b
-
-bb.b:                                             ; preds = %.lr.ph, %bb.b
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
-  %.061107 = phi i32 [ 0, %.lr.ph ], [ %spec.select, %bb.b ]
-  %.val75 = load ptr, ptr %2, align 8, !tbaa !109
-  %3 = getelementptr inbounds nuw [16 x i8], ptr %.val75, i64 %indvars.iv
-  %4 = getelementptr i8, ptr %3, i64 8
-  %.val69 = load ptr, ptr %4, align 8, !tbaa !43
-  %5 = getelementptr inbounds nuw i8, ptr %.val69, i64 4
-  %6 = load i32, ptr %5, align 4, !tbaa !63
+bb.b:                                             ; preds = %bb.a, %bb.b
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ]
   %.val80 = load ptr, ptr %i.a, align 8, !tbaa !66
-  %i.f = tail call i32 @Abc_NamStrFind(ptr noundef %.val80, ptr noundef nonnull @.str.137) #38
-  %7 = icmp eq i32 %6, %i.f
-  %spec.select = select i1 %7, i32 1, i32 %.061107
+  %i.f = tail call i32 @Abc_NamStrFind(ptr noundef %.val80, ptr noundef nonnull @.str.137) #38 ; 0 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %.val73 = load i32, ptr %i.d, align 4, !tbaa !108
   %i.g = sext i32 %.val73 to i64
