@@ -204,8 +204,8 @@ _ZN4llvmeqENS_9StringRefES0_.exit.thread.2:       ; preds = %_ZN5clang20Comparis
   %i.ef = getelementptr inbounds nuw i8, ptr %.sroa.037.060, i64 8
   br label %.thread
 
-.thread:                                          ; preds = %bb.a, %bb.c, %.thread.loopexit63, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.2, %bb.h, %._crit_edge
-  %.7 = phi ptr [ %i.ef, %.thread.loopexit63 ], [ null, %._crit_edge ], [ null, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.2 ], [ %i.cy, %bb.h ], [ null, %bb.c ], [ null, %bb.a ]
+.thread:                                          ; preds = %bb.a, %bb.c, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.2, %.thread.loopexit63, %bb.h, %._crit_edge
+  %.7 = phi ptr [ null, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.2 ], [ null, %._crit_edge ], [ %i.ef, %.thread.loopexit63 ], [ %i.cy, %bb.h ], [ null, %bb.c ], [ null, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   ret ptr %.7
 }

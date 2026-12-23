@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not3.i.i.i.i, label %.thread, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.b, %.critedge2.i.i.i.i
-  %.sroa.0.0.i.i = phi ptr [ %i.o, %.critedge2.i.i.i.i ], [ %i.e, %bb.b ] ; 4 uses
+  %.sroa.0.0.i.i = phi ptr [ %i.o, %.critedge2.i.i.i.i ], [ %i.e, %bb.b ] ; 5 uses
   %i.f = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 28
   %i.g = load i32, ptr %i.f, align 4
   %i.h = and i32 %i.g, 127
@@ -234,13 +234,55 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i
   %i.s = trunc nuw i8 %i.r to i1
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !746, !nonnull !517, !align !518
-  %.sroa.09.0.copyload = load i64, ptr %i.u, align 8, !tbaa !83
-  %storemerge28.in.v = select i1 %i.s, i64 80, i64 88
-  br label %bb.d
+  %.sroa.09.0.copyload = load i64, ptr %i.u, align 8, !tbaa !83 ; 2 uses
+  br i1 %i.s, label %.lr.ph80.split.us, label %bb.d
+
+.lr.ph80.split.us:                                ; preds = %.lr.ph81, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us
+  %.sroa.061.079.us = phi ptr [ %.sroa.061.2.us, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us ], [ %.sroa.0.0.i.i, %.lr.ph81 ] ; 3 uses
+  %2 = getelementptr inbounds nuw i8, ptr %.sroa.061.079.us, i64 80
+  %storemerge28.us = load i64, ptr %2, align 8, !tbaa !83
+  %3 = icmp eq i64 %storemerge28.us, %.sroa.09.0.copyload
+  br i1 %3, label %.thread, label %4
+
+4:                                                ; preds = %.lr.ph80.split.us
+  %5 = getelementptr inbounds nuw i8, ptr %.sroa.061.079.us, i64 8
+  %.0.copyload.i.i.i.i.i.i.us = load i64, ptr %5, align 8
+  %6 = and i64 %.0.copyload.i.i.i.i.i.i.us, -8    ; 2 uses
+  %7 = inttoptr i64 %6 to ptr                     ; 2 uses
+  %.not3.i.i.us = icmp eq i64 %6, 0
+  br i1 %.not3.i.i.us, label %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us, label %.lr.ph.i.i.us
+
+.lr.ph.i.i.us:                                    ; preds = %4, %.critedge2.i.i.us
+  %.sroa.061.1.us = phi ptr [ %18, %.critedge2.i.i.us ], [ %7, %4 ] ; 4 uses
+  %8 = getelementptr inbounds nuw i8, ptr %.sroa.061.1.us, i64 28
+  %9 = load i32, ptr %8, align 4
+  %10 = and i32 %9, 127
+  %11 = icmp eq i32 %10, 76
+  br i1 %11, label %12, label %.critedge2.i.i.us
+
+12:                                               ; preds = %.lr.ph.i.i.us
+  %13 = getelementptr inbounds nuw i8, ptr %.sroa.061.1.us, i64 72
+  %14 = load i64, ptr %13, align 8
+  %15 = and i64 %14, 16384
+  %.not.i.i.i.us = icmp eq i64 %15, 0
+  br i1 %.not.i.i.i.us, label %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us, label %.critedge2.i.i.us
+
+.critedge2.i.i.us:                                ; preds = %12, %.lr.ph.i.i.us
+  %16 = getelementptr inbounds nuw i8, ptr %.sroa.061.1.us, i64 8
+  %.0.copyload.i.i.i.i.i.i.i.us = load i64, ptr %16, align 8
+  %17 = and i64 %.0.copyload.i.i.i.i.i.i.i.us, -8 ; 2 uses
+  %18 = inttoptr i64 %17 to ptr                   ; 2 uses
+  %.not.i.i.us = icmp eq i64 %17, 0
+  br i1 %.not.i.i.us, label %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us, label %.lr.ph.i.i.us, !llvm.loop !741
+
+_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us: ; preds = %12, %.critedge2.i.i.us, %4
+  %.sroa.061.2.us = phi ptr [ %7, %4 ], [ %18, %.critedge2.i.i.us ], [ %.sroa.061.1.us, %12 ] ; 2 uses
+  %.not70.us = icmp eq ptr %.sroa.061.2.us, null
+  br i1 %.not70.us, label %.thread, label %.lr.ph80.split.us
 
 bb.d:                                             ; preds = %.lr.ph81, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit
-  %.sroa.061.079 = phi ptr [ %.sroa.0.0.i.i, %.lr.ph81 ], [ %.sroa.061.2, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit ] ; 3 uses
-  %storemerge28.in = getelementptr inbounds nuw i8, ptr %.sroa.061.079, i64 %storemerge28.in.v
+  %.sroa.061.079 = phi ptr [ %.sroa.061.2, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit ], [ %.sroa.0.0.i.i, %.lr.ph81 ] ; 3 uses
+  %storemerge28.in = getelementptr inbounds nuw i8, ptr %.sroa.061.079, i64 88
   %storemerge28 = load i64, ptr %storemerge28.in, align 8, !tbaa !83
   %i.v = icmp eq i64 %storemerge28, %.sroa.09.0.copyload
   br i1 %i.v, label %.thread, label %bb.e
@@ -285,7 +327,7 @@ bb.g:                                             ; preds = %bb.a
   br i1 %.not3.i.i.i.i, label %.thread, label %.lr.ph.i.i.i.i33
 
 .lr.ph.i.i.i.i33:                                 ; preds = %bb.g, %.critedge2.i.i.i.i35
-  %.sroa.0.0.i.i34 = phi ptr [ %i.as, %.critedge2.i.i.i.i35 ], [ %i.e, %bb.g ] ; 4 uses
+  %.sroa.0.0.i.i34 = phi ptr [ %i.as, %.critedge2.i.i.i.i35 ], [ %i.e, %bb.g ] ; 5 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i34, i64 28
   %i.ak = load i32, ptr %i.aj, align 4
   %i.al = and i32 %i.ak, 127
@@ -314,13 +356,55 @@ bb.h:                                             ; preds = %.lr.ph.i.i.i.i33
   %i.aw = trunc nuw i8 %i.av to i1
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !746, !nonnull !517, !align !518
-  %.sroa.0.0.copyload = load i64, ptr %i.ay, align 8, !tbaa !83
-  %storemerge.in.v = select i1 %i.aw, i64 80, i64 88
-  br label %bb.i
+  %.sroa.0.0.copyload = load i64, ptr %i.ay, align 8, !tbaa !83 ; 2 uses
+  br i1 %i.aw, label %.lr.ph.split.us, label %bb.i
+
+.lr.ph.split.us:                                  ; preds = %.lr.ph, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us
+  %.sroa.056.074.us = phi ptr [ %.sroa.056.2.us, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us ], [ %.sroa.0.0.i.i34, %.lr.ph ] ; 3 uses
+  %19 = getelementptr inbounds nuw i8, ptr %.sroa.056.074.us, i64 80
+  %storemerge.us = load i64, ptr %19, align 8, !tbaa !83
+  %20 = icmp eq i64 %storemerge.us, %.sroa.0.0.copyload
+  br i1 %20, label %.thread, label %21
+
+21:                                               ; preds = %.lr.ph.split.us
+  %22 = getelementptr inbounds nuw i8, ptr %.sroa.056.074.us, i64 8
+  %.0.copyload.i.i.i.i.i.i49.us = load i64, ptr %22, align 8
+  %23 = and i64 %.0.copyload.i.i.i.i.i.i49.us, -8 ; 2 uses
+  %24 = inttoptr i64 %23 to ptr                   ; 2 uses
+  %.not4.i.i.us = icmp eq i64 %23, 0
+  br i1 %.not4.i.i.us, label %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us, label %.lr.ph.i.i50.us
+
+.lr.ph.i.i50.us:                                  ; preds = %21, %.critedge2.i.i51.us
+  %.sroa.056.1.us = phi ptr [ %35, %.critedge2.i.i51.us ], [ %24, %21 ] ; 4 uses
+  %25 = getelementptr inbounds nuw i8, ptr %.sroa.056.1.us, i64 28
+  %26 = load i32, ptr %25, align 4
+  %27 = and i32 %26, 127
+  %28 = icmp eq i32 %27, 76
+  br i1 %28, label %29, label %.critedge2.i.i51.us
+
+29:                                               ; preds = %.lr.ph.i.i50.us
+  %30 = getelementptr inbounds nuw i8, ptr %.sroa.056.1.us, i64 72
+  %31 = load i64, ptr %30, align 8
+  %32 = and i64 %31, 16384
+  %.not3.i.i54.us = icmp eq i64 %32, 0
+  br i1 %.not3.i.i54.us, label %.critedge2.i.i51.us, label %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us
+
+.critedge2.i.i51.us:                              ; preds = %29, %.lr.ph.i.i50.us
+  %33 = getelementptr inbounds nuw i8, ptr %.sroa.056.1.us, i64 8
+  %.0.copyload.i.i.i.i.i.i.i52.us = load i64, ptr %33, align 8
+  %34 = and i64 %.0.copyload.i.i.i.i.i.i.i52.us, -8 ; 2 uses
+  %35 = inttoptr i64 %34 to ptr                   ; 2 uses
+  %.not.i.i53.us = icmp eq i64 %34, 0
+  br i1 %.not.i.i53.us, label %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us, label %.lr.ph.i.i50.us, !llvm.loop !742
+
+_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us: ; preds = %29, %.critedge2.i.i51.us, %21
+  %.sroa.056.2.us = phi ptr [ %24, %21 ], [ %.sroa.056.1.us, %29 ], [ %35, %.critedge2.i.i51.us ] ; 2 uses
+  %.not.us = icmp eq ptr %.sroa.056.2.us, null
+  br i1 %.not.us, label %.thread, label %.lr.ph.split.us
 
 bb.i:                                             ; preds = %.lr.ph, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit
-  %.sroa.056.074 = phi ptr [ %.sroa.0.0.i.i34, %.lr.ph ], [ %.sroa.056.2, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit ] ; 3 uses
-  %storemerge.in = getelementptr inbounds nuw i8, ptr %.sroa.056.074, i64 %storemerge.in.v
+  %.sroa.056.074 = phi ptr [ %.sroa.056.2, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit ], [ %.sroa.0.0.i.i34, %.lr.ph ] ; 3 uses
+  %storemerge.in = getelementptr inbounds nuw i8, ptr %.sroa.056.074, i64 88
   %storemerge = load i64, ptr %storemerge.in, align 8, !tbaa !83
   %i.az = icmp eq i64 %storemerge, %.sroa.0.0.copyload
   br i1 %i.az, label %.thread, label %bb.j
@@ -361,8 +445,8 @@ _ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_
   %.not = icmp eq ptr %.sroa.056.2, null
   br i1 %.not, label %.thread, label %bb.i
 
-.thread:                                          ; preds = %.critedge2.i.i.i.i35, %bb.i, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit, %.critedge2.i.i.i.i, %bb.d, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit, %bb.g, %bb.b
-  %.6 = phi ptr [ %.sroa.056.074, %bb.i ], [ null, %bb.b ], [ null, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit ], [ null, %bb.g ], [ null, %.critedge2.i.i.i.i ], [ %.sroa.061.079, %bb.d ], [ null, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit ], [ null, %.critedge2.i.i.i.i35 ]
+.thread:                                          ; preds = %.critedge2.i.i.i.i35, %bb.i, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit, %.lr.ph.split.us, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us, %.critedge2.i.i.i.i, %bb.d, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit, %.lr.ph80.split.us, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us, %bb.g, %bb.b
+  %.6 = phi ptr [ %.sroa.061.079.us, %.lr.ph80.split.us ], [ null, %bb.b ], [ %.sroa.056.074, %bb.i ], [ null, %bb.g ], [ null, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit.us ], [ null, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit ], [ null, %.critedge2.i.i.i.i ], [ null, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_18isInstancePropertyEvEEEppEv.exit.us ], [ %.sroa.061.079, %bb.d ], [ %.sroa.056.074.us, %.lr.ph.split.us ], [ null, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_16ObjCPropertyDeclEXadL_ZNKS2_15isClassPropertyEvEEEppEv.exit ], [ null, %.critedge2.i.i.i.i35 ]
   ret ptr %.6
 }
 

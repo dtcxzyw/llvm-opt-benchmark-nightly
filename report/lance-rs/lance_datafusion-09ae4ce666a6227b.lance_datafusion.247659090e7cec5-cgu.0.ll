@@ -205,9 +205,8 @@ bb.aa:                                            ; preds = %bb.z
   %i.eq = zext nneg i16 %i.ep to i64
   %i.er = and i16 %i.eo, %.lcssa.i.i.i.i.i.i
   %i.es = sub nsw i64 0, %i.eq
-  %i.et = getelementptr inbounds [104 x i8], ptr %.sroa.09.0.copyload.i.i, i64 %i.es ; 4 uses
-  %2 = getelementptr inbounds i8, ptr %i.et, i64 -104
-  %i.eu = getelementptr inbounds i8, ptr %i.et, i64 -64
+  %i.et = getelementptr inbounds [104 x i8], ptr %.sroa.09.0.copyload.i.i, i64 %i.es ; 3 uses
+  %i.eu = getelementptr inbounds i8, ptr %i.et, i64 -104
   %i.ev = getelementptr inbounds i8, ptr %i.et, i64 -16
   %i.ew = load i64, ptr %i.ev, align 8, !alias.scope !92262, !noalias !92263, !noundef !330
   %i.ex = getelementptr inbounds i8, ptr %i.et, i64 -8
@@ -215,8 +214,7 @@ bb.aa:                                            ; preds = %bb.z
   br label %.outer.i.i.i.i.i.i
 
 .outer.i.i.i.i.i.i:                               ; preds = %._crit_edge.i.i.i.i3.i.i, %._crit_edge19.i.i.i.i.i.i
-  %.sroa.737.0.i.i = phi ptr [ %i.eu, %._crit_edge19.i.i.i.i.i.i ], [ %.sroa.737.0.copyload38.sroa.speculated.i.i, %._crit_edge.i.i.i.i3.i.i ]
-  %.sroa.633.0.i.i = phi ptr [ %2, %._crit_edge19.i.i.i.i.i.i ], [ %.sroa.633.0.copyload34.sroa.speculated.i.i, %._crit_edge.i.i.i.i3.i.i ] ; 7 uses
+  %.sroa.633.0.i.i = phi ptr [ %i.eu, %._crit_edge19.i.i.i.i.i.i ], [ %.sroa.737.0.copyload38.sroa.speculated.i.i, %._crit_edge.i.i.i.i3.i.i ] ; 7 uses
   %.sroa.425.0.i.i = phi i32 [ %i.ey, %._crit_edge19.i.i.i.i.i.i ], [ %.sroa.425.0.copyload26.sroa.speculated.i.i, %._crit_edge.i.i.i.i3.i.i ] ; 2 uses
   %.sroa.022.0.i.i = phi i64 [ %i.ew, %._crit_edge19.i.i.i.i.i.i ], [ %.sroa.022.0.copyload23.sroa.speculated.i.i, %._crit_edge.i.i.i.i3.i.i ] ; 3 uses
   %i.ez = phi i16 [ %i.er, %._crit_edge19.i.i.i.i.i.i ], [ %i.fe, %._crit_edge.i.i.i.i3.i.i ] ; 2 uses
@@ -240,9 +238,8 @@ bb.aa:                                            ; preds = %bb.z
   %i.fd = zext nneg i16 %i.fc to i64
   %i.fe = and i16 %i.fb, %.lcssa.i.i.i.i4.i.i
   %i.ff = sub nsw i64 0, %i.fd
-  %i.fg = getelementptr inbounds [104 x i8], ptr %.lcssa2326.i.i.i.i.i.i, i64 %i.ff ; 4 uses
-  %3 = getelementptr inbounds i8, ptr %i.fg, i64 -104
-  %i.fh = getelementptr inbounds i8, ptr %i.fg, i64 -64
+  %i.fg = getelementptr inbounds [104 x i8], ptr %.lcssa2326.i.i.i.i.i.i, i64 %i.ff ; 3 uses
+  %i.fh = getelementptr inbounds i8, ptr %i.fg, i64 -104
   %i.fi = getelementptr inbounds i8, ptr %i.fg, i64 -16
   %i.fj = load i64, ptr %i.fi, align 8, !alias.scope !92265, !noalias !92266, !noundef !330 ; 3 uses
   %i.fk = getelementptr inbounds i8, ptr %i.fg, i64 -8
@@ -250,11 +247,10 @@ bb.aa:                                            ; preds = %bb.z
   %i.fm = icmp eq i64 %.sroa.022.0.i.i, %i.fj
   %i.fn = icmp samesign ule i32 %.sroa.425.0.i.i, %i.fl
   %i.fo = icmp sle i64 %.sroa.022.0.i.i, %i.fj
-  %i.fp = select i1 %i.fm, i1 %i.fn, i1 %i.fo     ; 4 uses
+  %i.fp = select i1 %i.fm, i1 %i.fn, i1 %i.fo     ; 3 uses
   %.sroa.022.0.copyload23.sroa.speculated.i.i = select i1 %i.fp, i64 %.sroa.022.0.i.i, i64 %i.fj
   %.sroa.425.0.copyload26.sroa.speculated.i.i = select i1 %i.fp, i32 %.sroa.425.0.i.i, i32 %i.fl
-  %.sroa.633.0.copyload34.sroa.speculated.i.i = select i1 %i.fp, ptr %.sroa.633.0.i.i, ptr %3
-  %.sroa.737.0.copyload38.sroa.speculated.i.i = select i1 %i.fp, ptr %.sroa.737.0.i.i, ptr %i.fh
+  %.sroa.737.0.copyload38.sroa.speculated.i.i = select i1 %i.fp, ptr %.sroa.633.0.i.i, ptr %i.fh
   br label %.outer.i.i.i.i.i.i
 
 .lr.ph.split.i.i.i.i.i.i:                         ; preds = %.lr.ph.i.i.i.i5.i.i, %.lr.ph.split.i.i.i.i.i.i

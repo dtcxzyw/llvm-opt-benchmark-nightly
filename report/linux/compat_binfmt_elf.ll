@@ -204,12 +204,12 @@ ia32_enabled_verbose.exit482:                     ; preds = %bb.aa
   %.not411 = icmp eq ptr %i.co, null
   br i1 %.not411, label %.thread558, label %.thread564
 
-.thread564:                                       ; preds = %ia32_enabled_verbose.exit482, %load_elf_phdrs.exit, %._crit_edge
-  %i.cp = phi i1 [ false, %._crit_edge ], [ false, %load_elf_phdrs.exit ], [ true, %ia32_enabled_verbose.exit482 ] ; 4 uses
-  %.0329.lcssa692 = phi i32 [ %.0329.lcssa, %._crit_edge ], [ 0, %load_elf_phdrs.exit ], [ %.0329.lcssa, %ia32_enabled_verbose.exit482 ] ; 2 uses
-  %.2327685691 = phi ptr [ %.2327.ph, %._crit_edge ], [ null, %load_elf_phdrs.exit ], [ %.2327.ph, %ia32_enabled_verbose.exit482 ] ; 17 uses
-  %.2686690 = phi ptr [ null, %._crit_edge ], [ null, %load_elf_phdrs.exit ], [ %.2.ph, %ia32_enabled_verbose.exit482 ] ; 14 uses
-  %.0309567 = phi ptr [ null, %._crit_edge ], [ null, %load_elf_phdrs.exit ], [ %i.co, %ia32_enabled_verbose.exit482 ] ; 16 uses
+.thread564:                                       ; preds = %load_elf_phdrs.exit, %ia32_enabled_verbose.exit482, %._crit_edge
+  %i.cp = phi i1 [ false, %._crit_edge ], [ true, %ia32_enabled_verbose.exit482 ], [ false, %load_elf_phdrs.exit ] ; 4 uses
+  %.0329.lcssa692 = phi i32 [ %.0329.lcssa, %._crit_edge ], [ %.0329.lcssa, %ia32_enabled_verbose.exit482 ], [ 0, %load_elf_phdrs.exit ] ; 2 uses
+  %.2327685691 = phi ptr [ %.2327.ph, %._crit_edge ], [ %.2327.ph, %ia32_enabled_verbose.exit482 ], [ null, %load_elf_phdrs.exit ] ; 17 uses
+  %.2686690 = phi ptr [ null, %._crit_edge ], [ %.2.ph, %ia32_enabled_verbose.exit482 ], [ null, %load_elf_phdrs.exit ] ; 14 uses
+  %.0309567 = phi ptr [ null, %._crit_edge ], [ %i.co, %ia32_enabled_verbose.exit482 ], [ null, %load_elf_phdrs.exit ] ; 16 uses
   %i.cq = call i32 @begin_new_exec(ptr noundef %0) #14 ; 2 uses
   %.not412 = icmp eq i32 %i.cq, 0
   br i1 %.not412, label %mmap_is_ia32.exit, label %.thread558
