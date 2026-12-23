@@ -202,10 +202,10 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !588)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !589)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !590)
-  %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
-  %i.j = load ptr, ptr %i.i, align 8, !alias.scope !590, !nonnull !16, !noundef !16 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %i.g, i64 16 ; 2 uses
-  %i.l = load i64, ptr %i.k, align 8, !alias.scope !590, !noundef !16 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
+  %i.j = load ptr, ptr %i.i, align 8, !alias.scope !590, !nonnull !16, !noundef !16 ; 4 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %i.g, i64 16
+  %i.l = load i64, ptr %i.k, align 8, !alias.scope !590, !noundef !16 ; 4 uses
   %i.m = invoke { ptr, i64 } @_RNvMNtNtCs56aZGHL6Dc6_7ruff_db8vendored4pathNtB2_12VendoredPath9file_stem(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.j, i64 noundef %i.l)
           to label %bb.b unwind label %bb.br, !noalias !591 ; 2 uses
 
@@ -594,16 +594,9 @@ bb.ax:                                            ; preds = %_RINvMCsg7m2K3K1Fzf
 
 bb.ay:                                            ; preds = %bb.ax
   invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %i.eb, i64 noundef %.sroa.4.0.i.i)
-          to label %._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i_crit_edge unwind label %bb.z, !noalias !607
+          to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i unwind label %bb.z, !noalias !607
 
-._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i_crit_edge: ; preds = %bb.ay
-  %.pre = load ptr, ptr %i.i, align 8, !alias.scope !590
-  %.pre1 = load i64, ptr %i.k, align 8, !alias.scope !590
-  br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i
-
-_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i: ; preds = %._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i_crit_edge, %bb.ax
-  %3 = phi i64 [ %.pre1, %._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i_crit_edge ], [ %i.l, %bb.ax ] ; 3 uses
-  %4 = phi ptr [ %.pre, %._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i_crit_edge ], [ %i.j, %bb.ax ] ; 3 uses
+_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i: ; preds = %bb.ay, %bb.ax
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !591
   %i.ef = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.eg = load i8, ptr %i.ef, align 8, !range !15, !alias.scope !590, !noundef !16
@@ -613,7 +606,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
 bb.az:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameEBF_.exit40.i
   call void @llvm.experimental.noalias.scope.decl(metadata !608)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !609
-  invoke void @_RINvMNtNtCs56aZGHL6Dc6_7ruff_db8vendored4pathNtB3_12VendoredPath4joinReECsfDzkztWVnn_18ty_module_resolver(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %3, ptr noalias noundef nonnull readonly captures(address, read_provenance) @90, i64 noundef 12)
+  invoke void @_RINvMNtNtCs56aZGHL6Dc6_7ruff_db8vendored4pathNtB3_12VendoredPath4joinReECsfDzkztWVnn_18ty_module_resolver(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.j, i64 noundef %i.l, ptr noalias noundef nonnull readonly captures(address, read_provenance) @90, i64 noundef 12)
           to label %.noexc43.i unwind label %bb.z, !noalias !610
 
 .noexc43.i:                                       ; preds = %bb.az
@@ -672,7 +665,7 @@ _RINvNtCs56aZGHL6Dc6_7ruff_db5files21vendored_path_to_fileNtNtNtB4_8vendored4pat
 
 bb.bg:                                            ; preds = %.noexc44.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !609
-  invoke void @_RINvMNtNtCs56aZGHL6Dc6_7ruff_db8vendored4pathNtB3_12VendoredPath4joinReECsfDzkztWVnn_18ty_module_resolver(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.a, ptr noalias noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %3, ptr noalias noundef nonnull readonly captures(address, read_provenance) @91, i64 noundef 11)
+  invoke void @_RINvMNtNtCs56aZGHL6Dc6_7ruff_db8vendored4pathNtB3_12VendoredPath4joinReECsfDzkztWVnn_18ty_module_resolver(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.a, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.j, i64 noundef %i.l, ptr noalias noundef nonnull readonly captures(address, read_provenance) @91, i64 noundef 11)
           to label %.noexc45.i unwind label %bb.z, !noalias !591
 
 .noexc45.i:                                       ; preds = %bb.bg
@@ -728,7 +721,7 @@ bb.bn:                                            ; preds = %_RINvNtCs4NRVxsYgnA
           to label %.noexc47.i unwind label %bb.z, !noalias !620, !inline_history !567
 
 .noexc47.i:                                       ; preds = %bb.bn
-  %i.fe = invoke i64 @_RNvMNtCs56aZGHL6Dc6_7ruff_db5filesNtB2_5Files8vendored(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.fd, ptr noundef nonnull %i.u, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(168) %i.w, ptr noalias noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %3)
+  %i.fe = invoke i64 @_RNvMNtCs56aZGHL6Dc6_7ruff_db5filesNtB2_5Files8vendored(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.fd, ptr noundef nonnull %i.u, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(168) %i.w, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.j, i64 noundef %i.l)
           to label %_RINvNtCs56aZGHL6Dc6_7ruff_db5files21vendored_path_to_fileRNtNtNtB4_8vendored4path12VendoredPathECsfDzkztWVnn_18ty_module_resolver.exit.i unwind label %bb.z, !noalias !591 ; 2 uses
 
 bb.bo:                                            ; preds = %_RINvNtCs56aZGHL6Dc6_7ruff_db5files21vendored_path_to_fileNtNtNtB4_8vendored4path15VendoredPathBufECsfDzkztWVnn_18ty_module_resolver.exit14.i.i
@@ -1131,8 +1124,8 @@ begin_hunk_1_@llvm.umin.i8
 !480 = !{!415}
 !481 = !{!415, !413, !411, !409}
 !482 = !{!415, !413, !411, !409, !387, !388, !389}
-!483 = !{!423, !421, !419, !417}
-!484 = !{!431, !429, !427, !425}
+!483 = !{!423, !421, !419, !417, !387, !388, !389}
+!484 = !{!431, !429, !427, !425, !387, !388, !389}
 !485 = !{!434, !433, !387, !388, !389}
 !486 = !{!436}
 !487 = !{!436, !387, !388, !389}
@@ -1254,8 +1247,8 @@ begin_hunk_1_@llvm.umin.i8
 !603 = !{!537}
 !604 = !{!537, !535, !533, !531}
 !605 = !{!537, !535, !533, !531, !509, !510, !511}
-!606 = !{!545, !543, !541, !539}
-!607 = !{!553, !551, !549, !547}
+!606 = !{!545, !543, !541, !539, !509, !510, !511}
+!607 = !{!553, !551, !549, !547, !509, !510, !511}
 !608 = !{!555}
 !609 = !{!555, !556, !509, !510, !511}
 !610 = !{!555, !509, !510, !511}

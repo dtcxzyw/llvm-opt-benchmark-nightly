@@ -205,212 +205,120 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp, %bb.
   br i1 %i.nu, label %.preheader33, label %bb.bz
 
 .preheader33:                                     ; preds = %bb.br
-  %i.nv = load ptr, ptr %i.a, align 8, !tbaa !73  ; 13 uses
+  %i.nv = load ptr, ptr %i.a, align 8, !tbaa !73  ; 9 uses
   %wide.trip.count = zext nneg i32 %i.nt to i64   ; 5 uses
-  %min.iters.check = icmp ult i32 %i.nt, 9
+  %min.iters.check = icmp ult i32 %i.nt, 5
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader33
-  %i.nw = and i64 %wide.trip.count, 7             ; 2 uses
+  %i.nw = and i64 %wide.trip.count, 3             ; 2 uses
   %i.nx = icmp eq i64 %i.nw, 0
-  %i.ny = select i1 %i.nx, i64 8, i64 %i.nw
+  %i.ny = select i1 %i.nx, i64 4, i64 %i.nw
   %n.vec = sub nsw i64 %wide.trip.count, %i.ny    ; 2 uses
-  %broadcast.splat = shufflevector <2 x float> %i.nn, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat97 = shufflevector <2 x float> %i.nn, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat99 = shufflevector <2 x float> %i.lp, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat101 = shufflevector <2 x float> %i.nr, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat103 = shufflevector <2 x float> %i.no, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat105 = shufflevector <2 x float> %i.no, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat107 = shufflevector <2 x float> %i.lp, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat109 = shufflevector <2 x float> %i.nr, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat = shufflevector <2 x float> %i.nn, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat97 = shufflevector <2 x float> %i.nn, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat99 = shufflevector <2 x float> %i.lp, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat101 = shufflevector <2 x float> %i.nr, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat103 = shufflevector <2 x float> %i.no, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat105 = shufflevector <2 x float> %i.no, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat107 = shufflevector <2 x float> %i.lp, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat109 = shufflevector <2 x float> %i.nr, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 9 uses
-  %5 = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 5 uses
-  %6 = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 14 ; 2 uses
-  %8 = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 28 ; 2 uses
-  %10 = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 42 ; 2 uses
-  %i.nz = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %12 = getelementptr inbounds nuw i8, ptr %i.nz, i64 56 ; 2 uses
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 5 uses
+  %i.nz = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 5 uses
   %i.oa = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %i.ob = getelementptr inbounds nuw i8, ptr %i.oa, i64 70 ; 2 uses
+  %i.ob = getelementptr inbounds nuw i8, ptr %i.oa, i64 14 ; 2 uses
   %i.oc = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %i.od = getelementptr inbounds nuw i8, ptr %i.oc, i64 84 ; 2 uses
+  %i.od = getelementptr inbounds nuw i8, ptr %i.oc, i64 28 ; 2 uses
   %i.oe = getelementptr inbounds nuw [14 x i8], ptr %i.nv, i64 %index ; 4 uses
-  %i.of = getelementptr inbounds nuw i8, ptr %i.oe, i64 98 ; 2 uses
-  %13 = load i16, ptr %5, align 2, !tbaa !274
-  %14 = load i16, ptr %7, align 2, !tbaa !274
-  %15 = load i16, ptr %9, align 2, !tbaa !274
-  %16 = load i16, ptr %11, align 2, !tbaa !274
-  %i.og = load i16, ptr %12, align 2, !tbaa !274
+  %i.of = getelementptr inbounds nuw i8, ptr %i.oe, i64 42 ; 2 uses
+  %i.og = load i16, ptr %i.nz, align 2, !tbaa !274
   %i.oh = load i16, ptr %i.ob, align 2, !tbaa !274
   %i.oi = load i16, ptr %i.od, align 2, !tbaa !274
   %i.oj = load i16, ptr %i.of, align 2, !tbaa !274
-  %17 = insertelement <8 x i16> poison, i16 %13, i64 0
-  %18 = insertelement <8 x i16> %17, i16 %14, i64 1
-  %19 = insertelement <8 x i16> %18, i16 %15, i64 2
-  %20 = insertelement <8 x i16> %19, i16 %16, i64 3
-  %21 = insertelement <8 x i16> %20, i16 %i.og, i64 4
-  %22 = insertelement <8 x i16> %21, i16 %i.oh, i64 5
-  %23 = insertelement <8 x i16> %22, i16 %i.oi, i64 6
-  %24 = insertelement <8 x i16> %23, i16 %i.oj, i64 7
-  %25 = getelementptr inbounds nuw i8, ptr %5, i64 2
-  %26 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %27 = getelementptr inbounds nuw i8, ptr %8, i64 30
-  %28 = getelementptr inbounds nuw i8, ptr %10, i64 44
-  %i.ok = getelementptr inbounds nuw i8, ptr %i.nz, i64 58 ; 2 uses
-  %i.ol = getelementptr inbounds nuw i8, ptr %i.oa, i64 72 ; 2 uses
-  %i.om = getelementptr inbounds nuw i8, ptr %i.oc, i64 86 ; 2 uses
-  %i.on = getelementptr inbounds nuw i8, ptr %i.oe, i64 100 ; 2 uses
-  %29 = load i16, ptr %25, align 2, !tbaa !275
-  %30 = load i16, ptr %26, align 2, !tbaa !275
-  %31 = load i16, ptr %27, align 2, !tbaa !275
-  %32 = load i16, ptr %28, align 2, !tbaa !275
+  %5 = insertelement <4 x i16> poison, i16 %i.og, i64 0
+  %6 = insertelement <4 x i16> %5, i16 %i.oh, i64 1
+  %7 = insertelement <4 x i16> %6, i16 %i.oi, i64 2
+  %8 = insertelement <4 x i16> %7, i16 %i.oj, i64 3
+  %i.ok = getelementptr inbounds nuw i8, ptr %i.nz, i64 2
+  %i.ol = getelementptr inbounds nuw i8, ptr %i.oa, i64 16
+  %i.om = getelementptr inbounds nuw i8, ptr %i.oc, i64 30
+  %i.on = getelementptr inbounds nuw i8, ptr %i.oe, i64 44
   %i.oo = load i16, ptr %i.ok, align 2, !tbaa !275
   %i.op = load i16, ptr %i.ol, align 2, !tbaa !275
   %i.oq = load i16, ptr %i.om, align 2, !tbaa !275
   %i.or = load i16, ptr %i.on, align 2, !tbaa !275
-  %33 = insertelement <8 x i16> poison, i16 %29, i64 0
-  %34 = insertelement <8 x i16> %33, i16 %30, i64 1
-  %35 = insertelement <8 x i16> %34, i16 %31, i64 2
-  %36 = insertelement <8 x i16> %35, i16 %32, i64 3
-  %37 = insertelement <8 x i16> %36, i16 %i.oo, i64 4
-  %38 = insertelement <8 x i16> %37, i16 %i.op, i64 5
-  %39 = insertelement <8 x i16> %38, i16 %i.oq, i64 6
-  %40 = insertelement <8 x i16> %39, i16 %i.or, i64 7
-  %41 = sitofp <8 x i16> %24 to <8 x float>       ; 2 uses
-  %42 = sitofp <8 x i16> %40 to <8 x float>       ; 2 uses
-  %43 = fmul nnan <8 x float> %broadcast.splat, %42
-  %44 = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat97, <8 x float> %41, <8 x float> %43)
-  %45 = fadd <8 x float> %broadcast.splat99, %44
-  %46 = fmul <8 x float> %broadcast.splat101, %45
-  %47 = fptosi <8 x float> %46 to <8 x i16>       ; 8 uses
-  %48 = extractelement <8 x i16> %47, i64 4
-  store i16 %48, ptr %12, align 2, !tbaa !274
-  %49 = extractelement <8 x i16> %47, i64 5
-  store i16 %49, ptr %i.ob, align 2, !tbaa !274
-  %50 = extractelement <8 x i16> %47, i64 6
-  store i16 %50, ptr %i.od, align 2, !tbaa !274
-  %51 = extractelement <8 x i16> %47, i64 7
-  store i16 %51, ptr %i.of, align 2, !tbaa !274
-  %52 = fmul nnan <8 x float> %broadcast.splat103, %42
-  %53 = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat105, <8 x float> %41, <8 x float> %52)
-  %54 = fadd <8 x float> %broadcast.splat107, %53
-  %55 = fmul <8 x float> %broadcast.splat109, %54
-  %56 = fptosi <8 x float> %55 to <8 x i16>       ; 8 uses
-  %57 = extractelement <8 x i16> %56, i64 4
-  store i16 %57, ptr %i.ok, align 2, !tbaa !275
-  %58 = extractelement <8 x i16> %56, i64 5
-  store i16 %58, ptr %i.ol, align 2, !tbaa !275
-  %59 = extractelement <8 x i16> %56, i64 6
-  store i16 %59, ptr %i.om, align 2, !tbaa !275
-  %60 = extractelement <8 x i16> %56, i64 7
-  store i16 %60, ptr %i.on, align 2, !tbaa !275
-  %61 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  %62 = getelementptr inbounds nuw i8, ptr %6, i64 18
-  %63 = getelementptr inbounds nuw i8, ptr %8, i64 32
-  %64 = getelementptr inbounds nuw i8, ptr %10, i64 46
-  %i.os = getelementptr inbounds nuw i8, ptr %i.nz, i64 60 ; 2 uses
-  %i.ot = getelementptr inbounds nuw i8, ptr %i.oa, i64 74 ; 2 uses
-  %i.ou = getelementptr inbounds nuw i8, ptr %i.oc, i64 88 ; 2 uses
-  %i.ov = getelementptr inbounds nuw i8, ptr %i.oe, i64 102 ; 2 uses
-  %65 = load i16, ptr %61, align 2, !tbaa !276
-  %66 = load i16, ptr %62, align 2, !tbaa !276
-  %67 = load i16, ptr %63, align 2, !tbaa !276
-  %68 = load i16, ptr %64, align 2, !tbaa !276
+  %9 = insertelement <4 x i16> poison, i16 %i.oo, i64 0
+  %10 = insertelement <4 x i16> %9, i16 %i.op, i64 1
+  %11 = insertelement <4 x i16> %10, i16 %i.oq, i64 2
+  %12 = insertelement <4 x i16> %11, i16 %i.or, i64 3
+  %13 = sitofp <4 x i16> %8 to <4 x float>        ; 2 uses
+  %14 = sitofp <4 x i16> %12 to <4 x float>       ; 2 uses
+  %15 = fmul nnan <4 x float> %broadcast.splat, %14
+  %16 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat97, <4 x float> %13, <4 x float> %15)
+  %17 = fadd <4 x float> %broadcast.splat99, %16
+  %18 = fmul <4 x float> %broadcast.splat101, %17
+  %19 = fptosi <4 x float> %18 to <4 x i16>       ; 4 uses
+  %20 = fmul nnan <4 x float> %broadcast.splat103, %14
+  %21 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat105, <4 x float> %13, <4 x float> %20)
+  %22 = fadd <4 x float> %broadcast.splat107, %21
+  %23 = fmul <4 x float> %broadcast.splat109, %22
+  %24 = fptosi <4 x float> %23 to <4 x i16>       ; 4 uses
+  %i.os = getelementptr inbounds nuw i8, ptr %i.nz, i64 4
+  %i.ot = getelementptr inbounds nuw i8, ptr %i.oa, i64 18
+  %i.ou = getelementptr inbounds nuw i8, ptr %i.oc, i64 32
+  %i.ov = getelementptr inbounds nuw i8, ptr %i.oe, i64 46
   %i.ow = load i16, ptr %i.os, align 2, !tbaa !276
   %i.ox = load i16, ptr %i.ot, align 2, !tbaa !276
   %i.oy = load i16, ptr %i.ou, align 2, !tbaa !276
   %i.oz = load i16, ptr %i.ov, align 2, !tbaa !276
-  %69 = insertelement <8 x i16> poison, i16 %65, i64 0
-  %70 = insertelement <8 x i16> %69, i16 %66, i64 1
-  %71 = insertelement <8 x i16> %70, i16 %67, i64 2
-  %72 = insertelement <8 x i16> %71, i16 %68, i64 3
-  %73 = insertelement <8 x i16> %72, i16 %i.ow, i64 4
-  %74 = insertelement <8 x i16> %73, i16 %i.ox, i64 5
-  %75 = insertelement <8 x i16> %74, i16 %i.oy, i64 6
-  %76 = insertelement <8 x i16> %75, i16 %i.oz, i64 7
-  %77 = getelementptr inbounds nuw i8, ptr %5, i64 6
-  %78 = getelementptr inbounds nuw i8, ptr %6, i64 20
-  %79 = getelementptr inbounds nuw i8, ptr %8, i64 34
-  %80 = getelementptr inbounds nuw i8, ptr %10, i64 48
-  %i.pa = getelementptr inbounds nuw i8, ptr %i.nz, i64 62 ; 2 uses
-  %i.pb = getelementptr inbounds nuw i8, ptr %i.oa, i64 76 ; 2 uses
-  %i.pc = getelementptr inbounds nuw i8, ptr %i.oc, i64 90 ; 2 uses
-  %i.pd = getelementptr inbounds nuw i8, ptr %i.oe, i64 104 ; 2 uses
-  %81 = load i16, ptr %77, align 2, !tbaa !277
-  %82 = load i16, ptr %78, align 2, !tbaa !277
-  %83 = load i16, ptr %79, align 2, !tbaa !277
-  %84 = load i16, ptr %80, align 2, !tbaa !277
+  %25 = insertelement <4 x i16> poison, i16 %i.ow, i64 0
+  %26 = insertelement <4 x i16> %25, i16 %i.ox, i64 1
+  %27 = insertelement <4 x i16> %26, i16 %i.oy, i64 2
+  %28 = insertelement <4 x i16> %27, i16 %i.oz, i64 3
+  %i.pa = getelementptr inbounds nuw i8, ptr %i.nz, i64 6
+  %i.pb = getelementptr inbounds nuw i8, ptr %i.oa, i64 20
+  %i.pc = getelementptr inbounds nuw i8, ptr %i.oc, i64 34
+  %i.pd = getelementptr inbounds nuw i8, ptr %i.oe, i64 48
   %i.pe = load i16, ptr %i.pa, align 2, !tbaa !277
   %i.pf = load i16, ptr %i.pb, align 2, !tbaa !277
   %i.pg = load i16, ptr %i.pc, align 2, !tbaa !277
   %i.ph = load i16, ptr %i.pd, align 2, !tbaa !277
-  %85 = insertelement <8 x i16> poison, i16 %81, i64 0
-  %86 = insertelement <8 x i16> %85, i16 %82, i64 1
-  %87 = insertelement <8 x i16> %86, i16 %83, i64 2
-  %88 = insertelement <8 x i16> %87, i16 %84, i64 3
-  %89 = insertelement <8 x i16> %88, i16 %i.pe, i64 4
-  %90 = insertelement <8 x i16> %89, i16 %i.pf, i64 5
-  %91 = insertelement <8 x i16> %90, i16 %i.pg, i64 6
-  %92 = insertelement <8 x i16> %91, i16 %i.ph, i64 7
-  %93 = sitofp <8 x i16> %76 to <8 x float>       ; 2 uses
-  %94 = sitofp <8 x i16> %92 to <8 x float>       ; 2 uses
-  %95 = fmul nnan <8 x float> %broadcast.splat, %94
-  %96 = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat97, <8 x float> %93, <8 x float> %95)
-  %97 = fadd <8 x float> %broadcast.splat99, %96
-  %98 = fmul <8 x float> %broadcast.splat101, %97
-  %99 = fptosi <8 x float> %98 to <8 x i16>       ; 8 uses
-  %100 = extractelement <8 x i16> %99, i64 4
-  store i16 %100, ptr %i.os, align 2, !tbaa !276
-  %101 = extractelement <8 x i16> %99, i64 5
-  store i16 %101, ptr %i.ot, align 2, !tbaa !276
-  %102 = extractelement <8 x i16> %99, i64 6
-  store i16 %102, ptr %i.ou, align 2, !tbaa !276
-  %103 = extractelement <8 x i16> %99, i64 7
-  store i16 %103, ptr %i.ov, align 2, !tbaa !276
-  %104 = fmul nnan <8 x float> %broadcast.splat103, %94
-  %105 = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat105, <8 x float> %93, <8 x float> %104)
-  %106 = fadd <8 x float> %broadcast.splat107, %105
-  %107 = fmul <8 x float> %broadcast.splat109, %106
-  %108 = fptosi <8 x float> %107 to <8 x i16>     ; 8 uses
-  %109 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 0, i32 8, i32 poison, i32 poison>
-  %110 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
-  %i.pi = shufflevector <4 x i16> %109, <4 x i16> %110, <4 x i32> <i32 0, i32 1, i32 4, i32 poison>
-  %111 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
-  %i.pj = shufflevector <4 x i16> %i.pi, <4 x i16> %111, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
-  store <4 x i16> %i.pj, ptr %5, align 2, !tbaa !106
-  %112 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 1, i32 9, i32 poison, i32 poison>
-  %113 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %i.pk = shufflevector <4 x i16> %112, <4 x i16> %113, <4 x i32> <i32 0, i32 1, i32 5, i32 poison>
-  %114 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %i.pl = shufflevector <4 x i16> %i.pk, <4 x i16> %114, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
-  store <4 x i16> %i.pl, ptr %7, align 2, !tbaa !106
-  %115 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 2, i32 10, i32 poison, i32 poison>
-  %116 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 2, i32 poison>
-  %i.pm = shufflevector <4 x i16> %115, <4 x i16> %116, <4 x i32> <i32 0, i32 1, i32 6, i32 poison>
-  %117 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 2, i32 poison>
-  %i.pn = shufflevector <4 x i16> %i.pm, <4 x i16> %117, <4 x i32> <i32 0, i32 1, i32 2, i32 6>
-  store <4 x i16> %i.pn, ptr %9, align 2, !tbaa !106
-  %118 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 3, i32 11, i32 poison, i32 poison>
-  %119 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 3>
-  %i.po = shufflevector <4 x i16> %118, <4 x i16> %119, <4 x i32> <i32 0, i32 1, i32 7, i32 poison>
-  %120 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 3>
-  %i.pp = shufflevector <4 x i16> %i.po, <4 x i16> %120, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
-  store <4 x i16> %i.pp, ptr %11, align 2, !tbaa !106
-  %121 = extractelement <8 x i16> %108, i64 4
-  store i16 %121, ptr %i.pa, align 2, !tbaa !277
-  %122 = extractelement <8 x i16> %108, i64 5
-  store i16 %122, ptr %i.pb, align 2, !tbaa !277
-  %123 = extractelement <8 x i16> %108, i64 6
-  store i16 %123, ptr %i.pc, align 2, !tbaa !277
-  %124 = extractelement <8 x i16> %108, i64 7
-  store i16 %124, ptr %i.pd, align 2, !tbaa !277
-  %index.next = add nuw i64 %index, 8             ; 2 uses
+  %29 = insertelement <4 x i16> poison, i16 %i.pe, i64 0
+  %30 = insertelement <4 x i16> %29, i16 %i.pf, i64 1
+  %31 = insertelement <4 x i16> %30, i16 %i.pg, i64 2
+  %32 = insertelement <4 x i16> %31, i16 %i.ph, i64 3
+  %33 = sitofp <4 x i16> %28 to <4 x float>       ; 2 uses
+  %34 = sitofp <4 x i16> %32 to <4 x float>       ; 2 uses
+  %35 = fmul nnan <4 x float> %broadcast.splat, %34
+  %36 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat97, <4 x float> %33, <4 x float> %35)
+  %37 = fadd <4 x float> %broadcast.splat99, %36
+  %38 = fmul <4 x float> %broadcast.splat101, %37
+  %39 = fptosi <4 x float> %38 to <4 x i16>       ; 4 uses
+  %40 = fmul nnan <4 x float> %broadcast.splat103, %34
+  %41 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat105, <4 x float> %33, <4 x float> %40)
+  %42 = fadd <4 x float> %broadcast.splat107, %41
+  %43 = fmul <4 x float> %broadcast.splat109, %42
+  %44 = fptosi <4 x float> %43 to <4 x i16>       ; 4 uses
+  %45 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 0, i32 4, i32 poison, i32 poison>
+  %i.pi = shufflevector <4 x i16> %45, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 4, i32 poison>
+  %i.pj = shufflevector <4 x i16> %i.pi, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
+  store <4 x i16> %i.pj, ptr %i.nz, align 2, !tbaa !106
+  %46 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 1, i32 5, i32 poison, i32 poison>
+  %i.pk = shufflevector <4 x i16> %46, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 5, i32 poison>
+  %i.pl = shufflevector <4 x i16> %i.pk, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
+  store <4 x i16> %i.pl, ptr %i.ob, align 2, !tbaa !106
+  %47 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 2, i32 6, i32 poison, i32 poison>
+  %i.pm = shufflevector <4 x i16> %47, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 6, i32 poison>
+  %i.pn = shufflevector <4 x i16> %i.pm, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 6>
+  store <4 x i16> %i.pn, ptr %i.od, align 2, !tbaa !106
+  %48 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 3, i32 7, i32 poison, i32 poison>
+  %i.po = shufflevector <4 x i16> %48, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 7, i32 poison>
+  %i.pp = shufflevector <4 x i16> %i.po, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
+  store <4 x i16> %i.pp, ptr %i.of, align 2, !tbaa !106
+  %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.pq = icmp eq i64 %index.next, %n.vec
   br i1 %i.pq, label %scalar.ph.preheader, label %vector.body, !llvm.loop !811
 
@@ -813,20 +721,21 @@ vector.body:                                      ; preds = %pred.store.continue
   %i.bu = load i16, ptr %i.bm, align 4, !tbaa !627 ; 2 uses
   %i.bv = load i16, ptr %i.bn, align 4, !tbaa !627 ; 2 uses
   %i.bw = load i16, ptr %i.bo, align 4, !tbaa !627 ; 2 uses
-  %1 = load i16, ptr %i.bp, align 4, !tbaa !627   ; 2 uses
-  %2 = load i16, ptr %i.bq, align 4, !tbaa !627   ; 2 uses
-  %3 = load i16, ptr %i.br, align 4, !tbaa !627   ; 2 uses
-  %i.bx = load i16, ptr %i.bs, align 4, !tbaa !627 ; 2 uses
-  %4 = insertelement <8 x i16> poison, i16 %i.bt, i64 0
-  %5 = insertelement <8 x i16> %4, i16 %i.bu, i64 1
-  %6 = insertelement <8 x i16> %5, i16 %i.bv, i64 2
-  %7 = insertelement <8 x i16> %6, i16 %i.bw, i64 3
-  %8 = insertelement <8 x i16> %7, i16 %1, i64 4
-  %9 = insertelement <8 x i16> %8, i16 %2, i64 5
-  %10 = insertelement <8 x i16> %9, i16 %3, i64 6
-  %11 = insertelement <8 x i16> %10, i16 %i.bx, i64 7
-  %12 = icmp sgt <8 x i16> %11, splat (i16 -1)    ; 8 uses
-  %i.by = extractelement <8 x i1> %12, i64 0
+  %1 = insertelement <4 x i16> poison, i16 %i.bt, i64 0
+  %2 = insertelement <4 x i16> %1, i16 %i.bu, i64 1
+  %3 = insertelement <4 x i16> %2, i16 %i.bv, i64 2
+  %4 = insertelement <4 x i16> %3, i16 %i.bw, i64 3
+  %i.bx = load i16, ptr %i.bp, align 4, !tbaa !627 ; 2 uses
+  %5 = load i16, ptr %i.bq, align 4, !tbaa !627   ; 2 uses
+  %6 = load i16, ptr %i.br, align 4, !tbaa !627   ; 2 uses
+  %7 = load i16, ptr %i.bs, align 4, !tbaa !627   ; 2 uses
+  %8 = insertelement <4 x i16> poison, i16 %i.bx, i64 0
+  %9 = insertelement <4 x i16> %8, i16 %5, i64 1
+  %10 = insertelement <4 x i16> %9, i16 %6, i64 2
+  %11 = insertelement <4 x i16> %10, i16 %7, i64 3
+  %12 = icmp sgt <4 x i16> %4, splat (i16 -1)     ; 4 uses
+  %13 = icmp sgt <4 x i16> %11, splat (i16 -1)    ; 4 uses
+  %i.by = extractelement <4 x i1> %12, i64 0
   br i1 %i.by, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
@@ -835,7 +744,7 @@ pred.store.if:                                    ; preds = %vector.body
   br label %pred.store.continue
 
 pred.store.continue:                              ; preds = %pred.store.if, %vector.body
-  %i.ca = extractelement <8 x i1> %12, i64 1
+  %i.ca = extractelement <4 x i1> %12, i64 1
   br i1 %i.ca, label %pred.store.if91, label %pred.store.continue92
 
 pred.store.if91:                                  ; preds = %pred.store.continue
@@ -844,7 +753,7 @@ pred.store.if91:                                  ; preds = %pred.store.continue
   br label %pred.store.continue92
 
 pred.store.continue92:                            ; preds = %pred.store.if91, %pred.store.continue
-  %i.cc = extractelement <8 x i1> %12, i64 2
+  %i.cc = extractelement <4 x i1> %12, i64 2
   br i1 %i.cc, label %pred.store.if93, label %pred.store.continue94
 
 pred.store.if93:                                  ; preds = %pred.store.continue92
@@ -853,7 +762,7 @@ pred.store.if93:                                  ; preds = %pred.store.continue
   br label %pred.store.continue94
 
 pred.store.continue94:                            ; preds = %pred.store.if93, %pred.store.continue92
-  %i.ce = extractelement <8 x i1> %12, i64 3
+  %i.ce = extractelement <4 x i1> %12, i64 3
   br i1 %i.ce, label %pred.store.if95, label %pred.store.continue96
 
 pred.store.if95:                                  ; preds = %pred.store.continue94
@@ -862,38 +771,38 @@ pred.store.if95:                                  ; preds = %pred.store.continue
   br label %pred.store.continue96
 
 pred.store.continue96:                            ; preds = %pred.store.if95, %pred.store.continue94
-  %i.cg = extractelement <8 x i1> %12, i64 4
+  %i.cg = extractelement <4 x i1> %13, i64 0
   br i1 %i.cg, label %pred.store.if97, label %pred.store.continue98
 
 pred.store.if97:                                  ; preds = %pred.store.continue96
-  %i.ch = add i16 %1, %i.al
+  %i.ch = add i16 %i.bx, %i.al
   store i16 %i.ch, ptr %i.bp, align 4, !tbaa !627
   br label %pred.store.continue98
 
 pred.store.continue98:                            ; preds = %pred.store.if97, %pred.store.continue96
-  %i.ci = extractelement <8 x i1> %12, i64 5
+  %i.ci = extractelement <4 x i1> %13, i64 1
   br i1 %i.ci, label %pred.store.if99, label %pred.store.continue100
 
 pred.store.if99:                                  ; preds = %pred.store.continue98
-  %i.cj = add i16 %2, %i.al
+  %i.cj = add i16 %5, %i.al
   store i16 %i.cj, ptr %i.bq, align 4, !tbaa !627
   br label %pred.store.continue100
 
 pred.store.continue100:                           ; preds = %pred.store.if99, %pred.store.continue98
-  %i.ck = extractelement <8 x i1> %12, i64 6
+  %i.ck = extractelement <4 x i1> %13, i64 2
   br i1 %i.ck, label %pred.store.if101, label %pred.store.continue102
 
 pred.store.if101:                                 ; preds = %pred.store.continue100
-  %i.cl = add i16 %3, %i.al
+  %i.cl = add i16 %6, %i.al
   store i16 %i.cl, ptr %i.br, align 4, !tbaa !627
   br label %pred.store.continue102
 
 pred.store.continue102:                           ; preds = %pred.store.if101, %pred.store.continue100
-  %i.cm = extractelement <8 x i1> %12, i64 7
+  %i.cm = extractelement <4 x i1> %13, i64 3
   br i1 %i.cm, label %pred.store.if103, label %pred.store.continue104
 
 pred.store.if103:                                 ; preds = %pred.store.continue102
-  %i.cn = add i16 %i.bx, %i.al
+  %i.cn = add i16 %7, %i.al
   store i16 %i.cn, ptr %i.bs, align 4, !tbaa !627
   br label %pred.store.continue104
 
@@ -1296,20 +1205,21 @@ vector.body:                                      ; preds = %pred.store.continue
   %i.an = load i16, ptr %i.af, align 4, !tbaa !627 ; 2 uses
   %i.ao = load i16, ptr %i.ag, align 4, !tbaa !627 ; 2 uses
   %i.ap = load i16, ptr %i.ah, align 4, !tbaa !627 ; 2 uses
-  %1 = load i16, ptr %i.ai, align 4, !tbaa !627   ; 2 uses
-  %2 = load i16, ptr %i.aj, align 4, !tbaa !627   ; 2 uses
-  %3 = load i16, ptr %i.ak, align 4, !tbaa !627   ; 2 uses
-  %i.aq = load i16, ptr %i.al, align 4, !tbaa !627 ; 2 uses
-  %4 = insertelement <8 x i16> poison, i16 %i.am, i64 0
-  %5 = insertelement <8 x i16> %4, i16 %i.an, i64 1
-  %6 = insertelement <8 x i16> %5, i16 %i.ao, i64 2
-  %7 = insertelement <8 x i16> %6, i16 %i.ap, i64 3
-  %8 = insertelement <8 x i16> %7, i16 %1, i64 4
-  %9 = insertelement <8 x i16> %8, i16 %2, i64 5
-  %10 = insertelement <8 x i16> %9, i16 %3, i64 6
-  %11 = insertelement <8 x i16> %10, i16 %i.aq, i64 7
-  %12 = icmp sgt <8 x i16> %11, splat (i16 -1)    ; 8 uses
-  %i.ar = extractelement <8 x i1> %12, i64 0
+  %1 = insertelement <4 x i16> poison, i16 %i.am, i64 0
+  %2 = insertelement <4 x i16> %1, i16 %i.an, i64 1
+  %3 = insertelement <4 x i16> %2, i16 %i.ao, i64 2
+  %4 = insertelement <4 x i16> %3, i16 %i.ap, i64 3
+  %i.aq = load i16, ptr %i.ai, align 4, !tbaa !627 ; 2 uses
+  %5 = load i16, ptr %i.aj, align 4, !tbaa !627   ; 2 uses
+  %6 = load i16, ptr %i.ak, align 4, !tbaa !627   ; 2 uses
+  %7 = load i16, ptr %i.al, align 4, !tbaa !627   ; 2 uses
+  %8 = insertelement <4 x i16> poison, i16 %i.aq, i64 0
+  %9 = insertelement <4 x i16> %8, i16 %5, i64 1
+  %10 = insertelement <4 x i16> %9, i16 %6, i64 2
+  %11 = insertelement <4 x i16> %10, i16 %7, i64 3
+  %12 = icmp sgt <4 x i16> %4, splat (i16 -1)     ; 4 uses
+  %13 = icmp sgt <4 x i16> %11, splat (i16 -1)    ; 4 uses
+  %i.ar = extractelement <4 x i1> %12, i64 0
   br i1 %i.ar, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
@@ -1318,7 +1228,7 @@ pred.store.if:                                    ; preds = %vector.body
   br label %pred.store.continue
 
 pred.store.continue:                              ; preds = %pred.store.if, %vector.body
-  %i.at = extractelement <8 x i1> %12, i64 1
+  %i.at = extractelement <4 x i1> %12, i64 1
   br i1 %i.at, label %pred.store.if39, label %pred.store.continue40
 
 pred.store.if39:                                  ; preds = %pred.store.continue
@@ -1327,7 +1237,7 @@ pred.store.if39:                                  ; preds = %pred.store.continue
   br label %pred.store.continue40
 
 pred.store.continue40:                            ; preds = %pred.store.if39, %pred.store.continue
-  %i.av = extractelement <8 x i1> %12, i64 2
+  %i.av = extractelement <4 x i1> %12, i64 2
   br i1 %i.av, label %pred.store.if41, label %pred.store.continue42
 
 pred.store.if41:                                  ; preds = %pred.store.continue40
@@ -1336,7 +1246,7 @@ pred.store.if41:                                  ; preds = %pred.store.continue
   br label %pred.store.continue42
 
 pred.store.continue42:                            ; preds = %pred.store.if41, %pred.store.continue40
-  %i.ax = extractelement <8 x i1> %12, i64 3
+  %i.ax = extractelement <4 x i1> %12, i64 3
   br i1 %i.ax, label %pred.store.if43, label %pred.store.continue44
 
 pred.store.if43:                                  ; preds = %pred.store.continue42
@@ -1345,38 +1255,38 @@ pred.store.if43:                                  ; preds = %pred.store.continue
   br label %pred.store.continue44
 
 pred.store.continue44:                            ; preds = %pred.store.if43, %pred.store.continue42
-  %i.az = extractelement <8 x i1> %12, i64 4
+  %i.az = extractelement <4 x i1> %13, i64 0
   br i1 %i.az, label %pred.store.if45, label %pred.store.continue46
 
 pred.store.if45:                                  ; preds = %pred.store.continue44
-  %i.ba = sub i16 %1, %i.h
+  %i.ba = sub i16 %i.aq, %i.h
   store i16 %i.ba, ptr %i.ai, align 4, !tbaa !627
   br label %pred.store.continue46
 
 pred.store.continue46:                            ; preds = %pred.store.if45, %pred.store.continue44
-  %i.bb = extractelement <8 x i1> %12, i64 5
+  %i.bb = extractelement <4 x i1> %13, i64 1
   br i1 %i.bb, label %pred.store.if47, label %pred.store.continue48
 
 pred.store.if47:                                  ; preds = %pred.store.continue46
-  %i.bc = sub i16 %2, %i.h
+  %i.bc = sub i16 %5, %i.h
   store i16 %i.bc, ptr %i.aj, align 4, !tbaa !627
   br label %pred.store.continue48
 
 pred.store.continue48:                            ; preds = %pred.store.if47, %pred.store.continue46
-  %i.bd = extractelement <8 x i1> %12, i64 6
+  %i.bd = extractelement <4 x i1> %13, i64 2
   br i1 %i.bd, label %pred.store.if49, label %pred.store.continue50
 
 pred.store.if49:                                  ; preds = %pred.store.continue48
-  %i.be = sub i16 %3, %i.h
+  %i.be = sub i16 %6, %i.h
   store i16 %i.be, ptr %i.ak, align 4, !tbaa !627
   br label %pred.store.continue50
 
 pred.store.continue50:                            ; preds = %pred.store.if49, %pred.store.continue48
-  %i.bf = extractelement <8 x i1> %12, i64 7
+  %i.bf = extractelement <4 x i1> %13, i64 3
   br i1 %i.bf, label %pred.store.if51, label %pred.store.continue52
 
 pred.store.if51:                                  ; preds = %pred.store.continue50
-  %i.bg = sub i16 %i.aq, %i.h
+  %i.bg = sub i16 %7, %i.h
   store i16 %i.bg, ptr %i.al, align 4, !tbaa !627
   br label %pred.store.continue52
 
@@ -1777,9 +1687,6 @@ declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.bswap.i32(i32) #5
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <8 x float> @llvm.fmuladd.v8f32(<8 x float>, <8 x float>, <8 x float>) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #5

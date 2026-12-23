@@ -205,8 +205,8 @@ bb.p:                                             ; preds = %_ZN12_GLOBAL__N_112
   br label %bb.q
 
 bb.q:                                             ; preds = %_ZN12_GLOBAL__N_112RegisterRefsC2ERKS0_.exit, %bb.p
-  %i.eg = phi i32 [ %.pre2243, %bb.p ], [ 0, %_ZN12_GLOBAL__N_112RegisterRefsC2ERKS0_.exit ] ; 4 uses
-  %.val1025 = phi ptr [ %.val1025.pre, %bb.p ], [ %i.cp, %_ZN12_GLOBAL__N_112RegisterRefsC2ERKS0_.exit ] ; 124 uses
+  %i.eg = phi i32 [ %.pre2243, %bb.p ], [ 0, %_ZN12_GLOBAL__N_112RegisterRefsC2ERKS0_.exit ] ; 7 uses
+  %.val1025 = phi ptr [ %.val1025.pre, %bb.p ], [ %i.cp, %_ZN12_GLOBAL__N_112RegisterRefsC2ERKS0_.exit ] ; 121 uses
   %i.eh = phi i16 [ %i.ef, %bb.p ], [ 0, %_ZN12_GLOBAL__N_112RegisterRefsC2ERKS0_.exit ] ; 84 uses
   switch i32 %i.bi, label %bb.alr [
     i32 1055, label %bb.r
@@ -513,8 +513,7 @@ bb.x:                                             ; preds = %bb.q
   %i.fu = add i32 %i.fs, %i.ft
   %i.fv = call noundef range(i32 0, 33) i32 @llvm.cttz.i32(i32 %i.fu, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #17
-  %817 = load i32, ptr %.val1025, align 4, !tbaa !190
-  call void @_ZN4llvm10BitTracker12RegisterCell4selfEjt(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::BitTracker::RegisterCell") align 8 %11, i32 noundef %817, i16 noundef zeroext %i.eh)
+  call void @_ZN4llvm10BitTracker12RegisterCell4selfEjt(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::BitTracker::RegisterCell") align 8 %11, i32 noundef %i.eg, i16 noundef zeroext %i.eh)
   %i.fw = trunc nuw nsw i32 %i.fv to i16
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #17
   store i32 1, ptr %12, align 4, !tbaa !195
@@ -655,8 +654,7 @@ _ZN4llvm10BitTracker12RegisterCellD2Ev.exit1360:  ; preds = %_ZN4llvm10BitTracke
 
 bb.ai:                                            ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #17
-  %818 = load i32, ptr %.val1025, align 4, !tbaa !190
-  call void @_ZN4llvm10BitTracker12RegisterCell4selfEjt(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::BitTracker::RegisterCell") align 8 %22, i32 noundef %818, i16 noundef zeroext %i.eh)
+  call void @_ZN4llvm10BitTracker12RegisterCell4selfEjt(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::BitTracker::RegisterCell") align 8 %22, i32 noundef %i.eg, i16 noundef zeroext %i.eh)
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #17
   store i32 1, ptr %23, align 4, !tbaa !195
   %i.hf = getelementptr inbounds nuw i8, ptr %23, i64 4
@@ -1059,8 +1057,7 @@ _ZN4llvm10BitTracker12RegisterCellD2Ev.exit1475:  ; preds = %_ZN4llvm10BitTracke
 
 bb.fk:                                            ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %139) #17
-  %819 = load i32, ptr %.val1025, align 4, !tbaa !190
-  call void @_ZN4llvm10BitTracker12RegisterCell4selfEjt(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::BitTracker::RegisterCell") align 8 %139, i32 noundef %819, i16 noundef zeroext %i.eh)
+  call void @_ZN4llvm10BitTracker12RegisterCell4selfEjt(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::BitTracker::RegisterCell") align 8 %139, i32 noundef %i.eg, i16 noundef zeroext %i.eh)
   call void @llvm.lifetime.start.p0(ptr nonnull %140) #17
   store i32 1, ptr %140, align 4, !tbaa !195
   %i.xt = getelementptr inbounds nuw i8, ptr %140, i64 4

@@ -205,7 +205,7 @@ bb.a:
   %i.bm = sext i32 %i.bl to i64
   %i.bn = shl nsw i32 %i.c, 1
   %i.bo = sext i32 %i.bn to i64
-  %i.bp = sext i32 %i.c to i64                    ; 34 uses
+  %i.bp = sext i32 %i.c to i64                    ; 30 uses
   %wide.trip.count = zext i32 %i.c to i64         ; 67 uses
   %wide.trip.count340 = zext nneg i32 %i.c to i64
   %wide.trip.count345 = zext nneg i32 %i.c to i64
@@ -315,8 +315,8 @@ bb.a:
   %unroll_iter752 = and i64 %wide.trip.count, 2147483646
   %lcmp.mod750.not = icmp eq i64 %xtraiter749, 0
   %lcmp.mod751 = trunc i32 %i.c to i1
-  %min.iters.check467 = icmp ugt i32 %i.c, 7
-  %n.vec473 = and i64 %wide.trip.count, 2147483640 ; 3 uses
+  %min.iters.check467 = icmp ugt i32 %i.c, 3
+  %n.vec473 = and i64 %wide.trip.count, 2147483644 ; 3 uses
   %cmp.n478 = icmp eq i64 %n.vec473, %wide.trip.count
   %xtraiter754 = and i64 %wide.trip.count, 1
   %lcmp.mod755.not = icmp eq i64 %xtraiter754, 0
@@ -398,7 +398,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ed = load i32, ptr %i.bd, align 4, !tbaa !54 ; 4 uses
   %i.ee = mul i32 %i.ed, %.0192313
   %i.ef = sext i32 %i.ee to i64                   ; 7 uses
-  %i.eg = getelementptr inbounds i8, ptr %i.ec, i64 %i.ef ; 27 uses
+  %i.eg = getelementptr inbounds i8, ptr %i.ec, i64 %i.ef ; 23 uses
   %i.eh = load i32, ptr %i.bi, align 4, !tbaa !54 ; 8 uses
   switch i32 %i.ed, label %.preheader [
     i32 1, label %.preheader248
@@ -515,10 +515,6 @@ vector.memcheck468:                               ; preds = %.lr.ph306.preheader
   br i1 %found.conflict471, label %.lr.ph306.preheader704, label %vector.ph472
 
 vector.ph472:                                     ; preds = %vector.memcheck468
-  %4 = getelementptr i8, ptr %i.eg, i64 %i.bp
-  %invariant.gep766 = getelementptr i8, ptr %i.eg, i64 %i.bp
-  %invariant.gep768 = getelementptr i8, ptr %i.eg, i64 %i.bp
-  %invariant.gep770 = getelementptr i8, ptr %i.eg, i64 %i.bp
   %invariant.gep772 = getelementptr i8, ptr %i.eg, i64 %i.bp
   %invariant.gep774 = getelementptr i8, ptr %i.eg, i64 %i.bp
   %invariant.gep776 = getelementptr i8, ptr %i.eg, i64 %i.bp
@@ -526,43 +522,27 @@ vector.ph472:                                     ; preds = %vector.memcheck468
   br label %vector.body474
 
 vector.body474:                                   ; preds = %vector.body474, %vector.ph472
-  %index475 = phi i64 [ 0, %vector.ph472 ], [ %index.next476, %vector.body474 ] ; 10 uses
+  %index475 = phi i64 [ 0, %vector.ph472 ], [ %index.next476, %vector.body474 ] ; 6 uses
   %i.fy = shl nuw nsw i64 %index475, 1
   %i.fz = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.fy
-  %5 = xor i64 %index475, -1
-  %6 = xor i64 %index475, -2
-  %7 = xor i64 %index475, -3
-  %8 = xor i64 %index475, -4
-  %i.ga = xor i64 %index475, -5
-  %i.gb = xor i64 %index475, -6
-  %i.gc = xor i64 %index475, -7
-  %i.gd = xor i64 %index475, -8
-  %9 = getelementptr i8, ptr %4, i64 %5
-  %gep767 = getelementptr i8, ptr %invariant.gep766, i64 %6
-  %gep769 = getelementptr i8, ptr %invariant.gep768, i64 %7
-  %gep771 = getelementptr i8, ptr %invariant.gep770, i64 %8
+  %i.ga = xor i64 %index475, -1
+  %i.gb = xor i64 %index475, -2
+  %i.gc = xor i64 %index475, -3
+  %i.gd = xor i64 %index475, -4
   %gep773 = getelementptr i8, ptr %invariant.gep772, i64 %i.ga
   %gep775 = getelementptr i8, ptr %invariant.gep774, i64 %i.gb
   %gep777 = getelementptr i8, ptr %invariant.gep776, i64 %i.gc
   %gep779 = getelementptr i8, ptr %invariant.gep778, i64 %i.gd
-  %10 = load i16, ptr %9, align 2, !tbaa !140, !alias.scope !141
-  %11 = load i16, ptr %gep767, align 2, !tbaa !140, !alias.scope !141
-  %12 = load i16, ptr %gep769, align 2, !tbaa !140, !alias.scope !141
-  %13 = load i16, ptr %gep771, align 2, !tbaa !140, !alias.scope !141
   %i.ge = load i16, ptr %gep773, align 2, !tbaa !140, !alias.scope !141
   %i.gf = load i16, ptr %gep775, align 2, !tbaa !140, !alias.scope !141
   %i.gg = load i16, ptr %gep777, align 2, !tbaa !140, !alias.scope !141
   %i.gh = load i16, ptr %gep779, align 2, !tbaa !140, !alias.scope !141
-  %14 = insertelement <8 x i16> poison, i16 %10, i64 0
-  %15 = insertelement <8 x i16> %14, i16 %11, i64 1
-  %16 = insertelement <8 x i16> %15, i16 %12, i64 2
-  %17 = insertelement <8 x i16> %16, i16 %13, i64 3
-  %18 = insertelement <8 x i16> %17, i16 %i.ge, i64 4
-  %19 = insertelement <8 x i16> %18, i16 %i.gf, i64 5
-  %20 = insertelement <8 x i16> %19, i16 %i.gg, i64 6
-  %21 = insertelement <8 x i16> %20, i16 %i.gh, i64 7
-  store <8 x i16> %21, ptr %i.fz, align 2, !tbaa !140, !alias.scope !142, !noalias !141
-  %index.next476 = add nuw i64 %index475, 8       ; 2 uses
+  %4 = insertelement <4 x i16> poison, i16 %i.ge, i64 0
+  %5 = insertelement <4 x i16> %4, i16 %i.gf, i64 1
+  %6 = insertelement <4 x i16> %5, i16 %i.gg, i64 2
+  %7 = insertelement <4 x i16> %6, i16 %i.gh, i64 3
+  store <4 x i16> %7, ptr %i.fz, align 2, !tbaa !140, !alias.scope !142, !noalias !141
+  %index.next476 = add nuw i64 %index475, 4       ; 2 uses
   %i.gi = icmp eq i64 %index.next476, %n.vec473
   br i1 %i.gi, label %middle.block477, label %vector.body474, !llvm.loop !84
 
@@ -965,7 +945,7 @@ vector.memcheck663:                               ; preds = %.lr.ph286.preheader
 vector.body669:                                   ; preds = %vector.memcheck663, %vector.body669
   %index670 = phi i64 [ %index.next671, %vector.body669 ], [ 0, %vector.memcheck663 ] ; 10 uses
   %i.vu = shl nuw nsw i64 %index670, 1
-  %i.vv = getelementptr inbounds nuw i8, ptr %i.th, i64 %i.vu
+  %i.vv = getelementptr inbounds nuw i8, ptr %i.th, i64 %i.vu ; 2 uses
   %i.vw = getelementptr inbounds i8, ptr %i.tp, i64 %index670
   %i.vx = getelementptr i8, ptr %i.tp, i64 %index670
   %i.vy = getelementptr i8, ptr %i.vx, i64 1
@@ -985,19 +965,21 @@ vector.body669:                                   ; preds = %vector.memcheck663,
   %i.wm = load i16, ptr %i.vy, align 2, !tbaa !140, !alias.scope !155
   %i.wn = load i16, ptr %i.wa, align 2, !tbaa !140, !alias.scope !155
   %i.wo = load i16, ptr %i.wc, align 2, !tbaa !140, !alias.scope !155
-  %22 = load i16, ptr %i.we, align 2, !tbaa !140, !alias.scope !155
-  %23 = load i16, ptr %i.wg, align 2, !tbaa !140, !alias.scope !155
-  %i.wp = load i16, ptr %i.wi, align 2, !tbaa !140, !alias.scope !155
-  %i.wq = load i16, ptr %i.wk, align 2, !tbaa !140, !alias.scope !155
-  %24 = insertelement <8 x i16> poison, i16 %i.wl, i64 0
-  %25 = insertelement <8 x i16> %24, i16 %i.wm, i64 1
-  %26 = insertelement <8 x i16> %25, i16 %i.wn, i64 2
-  %27 = insertelement <8 x i16> %26, i16 %i.wo, i64 3
-  %28 = insertelement <8 x i16> %27, i16 %22, i64 4
-  %29 = insertelement <8 x i16> %28, i16 %23, i64 5
-  %30 = insertelement <8 x i16> %29, i16 %i.wp, i64 6
-  %31 = insertelement <8 x i16> %30, i16 %i.wq, i64 7
-  store <8 x i16> %31, ptr %i.vv, align 2, !tbaa !140, !alias.scope !156, !noalias !155
+  %8 = insertelement <4 x i16> poison, i16 %i.wl, i64 0
+  %9 = insertelement <4 x i16> %8, i16 %i.wm, i64 1
+  %10 = insertelement <4 x i16> %9, i16 %i.wn, i64 2
+  %11 = insertelement <4 x i16> %10, i16 %i.wo, i64 3
+  %i.wp = load i16, ptr %i.we, align 2, !tbaa !140, !alias.scope !155
+  %i.wq = load i16, ptr %i.wg, align 2, !tbaa !140, !alias.scope !155
+  %12 = load i16, ptr %i.wi, align 2, !tbaa !140, !alias.scope !155
+  %13 = load i16, ptr %i.wk, align 2, !tbaa !140, !alias.scope !155
+  %14 = insertelement <4 x i16> poison, i16 %i.wp, i64 0
+  %15 = insertelement <4 x i16> %14, i16 %i.wq, i64 1
+  %16 = insertelement <4 x i16> %15, i16 %12, i64 2
+  %17 = insertelement <4 x i16> %16, i16 %13, i64 3
+  %18 = getelementptr inbounds nuw i8, ptr %i.vv, i64 8
+  store <4 x i16> %11, ptr %i.vv, align 2, !tbaa !140, !alias.scope !156, !noalias !155
+  store <4 x i16> %17, ptr %18, align 2, !tbaa !140, !alias.scope !156, !noalias !155
   %index.next671 = add nuw i64 %index670, 8       ; 2 uses
   %i.wr = icmp eq i64 %index.next671, %n.vec668
   br i1 %i.wr, label %middle.block672, label %vector.body669, !llvm.loop !121

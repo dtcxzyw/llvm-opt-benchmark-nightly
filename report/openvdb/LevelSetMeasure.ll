@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %_ZNK7openvdb5v13_05
   %i.ck = load ptr, ptr %i.ag, align 8, !tbaa !81
   store float %i.cj, ptr %i.ck, align 4, !tbaa !215
   call void @_ZN7openvdb5v13_04math16CurvatureStencilINS0_4GridINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEEELb0EE4initERKNS1_5CoordE(ptr noundef nonnull align 8 dereferenceable(148) %i.ae, ptr noundef nonnull align 4 dereferenceable(12) %i.af)
-  %i.cl = load ptr, ptr %i.ag, align 8, !tbaa !81 ; 16 uses
+  %i.cl = load ptr, ptr %i.ag, align 8, !tbaa !81 ; 14 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 4
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cl, i64 24
   %i.co = load float, ptr %i.cn, align 4, !tbaa !215 ; 2 uses
@@ -215,9 +215,9 @@ bb.e:                                             ; preds = %_ZNK7openvdb5v13_05
   %i.cs = load float, ptr %i.ah, align 4, !tbaa !253 ; 3 uses
   %i.ct = fmul float %i.cs, %i.cr                 ; 2 uses
   %i.cu = fpext float %i.cr to double
-  %i.cv = load <4 x float>, ptr %i.cm, align 4, !tbaa !215 ; 3 uses
-  %i.cw = shufflevector <4 x float> %i.cv, <4 x float> poison, <2 x i32> <i32 1, i32 3>
-  %i.cx = shufflevector <4 x float> %i.cv, <4 x float> poison, <2 x i32> <i32 0, i32 2>
+  %i.cv = load <4 x float>, ptr %i.cm, align 4, !tbaa !215 ; 2 uses
+  %i.cw = shufflevector <4 x float> %i.cv, <4 x float> poison, <2 x i32> <i32 1, i32 3> ; 2 uses
+  %i.cx = shufflevector <4 x float> %i.cv, <4 x float> poison, <2 x i32> <i32 0, i32 2> ; 2 uses
   %i.cy = fsub <2 x float> %i.cw, %i.cx           ; 3 uses
   %i.cz = extractelement <2 x float> %i.cy, i64 0
   %i.da = fmul float %i.cz, %i.cs                 ; 2 uses
@@ -245,10 +245,6 @@ bb.e:                                             ; preds = %_ZNK7openvdb5v13_05
   br i1 %i.du, label %bb.f, label %_ZNK7openvdb5v13_04math16CurvatureStencilINS0_4GridINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEEELb0EE10curvaturesERfSG_.exit
 
 bb.f:                                             ; preds = %bb.e
-  %3 = getelementptr inbounds nuw i8, ptr %i.cl, i64 8
-  %4 = load <2 x float>, ptr %3, align 4, !tbaa !215 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.cl, i64 16
-  %6 = load float, ptr %5, align 4, !tbaa !215
   %i.dv = load float, ptr %i.cl, align 4, !tbaa !215 ; 2 uses
   %i.dw = call float @llvm.fmuladd.f32(float %i.dv, float -2.000000e+00, float %i.co)
   %i.dx = fadd float %i.cq, %i.dw
@@ -292,11 +288,8 @@ bb.f:                                             ; preds = %bb.e
   %sqrt.i22 = call double @llvm.sqrt.f64(double %i.dt) ; 3 uses
   %i.fj = insertelement <2 x float> poison, float %i.dv, i64 0
   %i.fk = shufflevector <2 x float> %i.fj, <2 x float> poison, <2 x i32> zeroinitializer
-  %7 = insertelement <2 x float> %4, float %6, i64 1
-  %i.fl = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.fk, <2 x float> splat (float -2.000000e+00), <2 x float> %7)
-  %8 = shufflevector <4 x float> %i.cv, <4 x float> poison, <2 x i32> <i32 0, i32 poison>
-  %9 = shufflevector <2 x float> %8, <2 x float> %4, <2 x i32> <i32 0, i32 3>
-  %i.fm = fadd <2 x float> %9, %i.fl
+  %i.fl = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.fk, <2 x float> splat (float -2.000000e+00), <2 x float> %i.cw)
+  %i.fm = fadd <2 x float> %i.cx, %i.fl
   %i.fn = fpext <2 x float> %i.fm to <2 x double> ; 6 uses
   %i.fo = fmul double %i.ep, 2.500000e-01         ; 6 uses
   %i.fp = insertelement <2 x float> poison, float %i.ed, i64 0

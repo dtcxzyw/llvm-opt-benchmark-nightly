@@ -204,105 +204,103 @@ vector.body:                                      ; preds = %pred.store.continue
   %i.abe = shl i64 %index, 2                      ; 8 uses
   %next.gep = getelementptr i8, ptr %i.aas, i64 %i.abe ; 2 uses
   %i.abf = getelementptr i8, ptr %i.aas, i64 %i.abe
-  %next.gep111 = getelementptr i8, ptr %i.abf, i64 4 ; 2 uses
+  %next.gep111 = getelementptr i8, ptr %i.abf, i64 4
   %i.abg = getelementptr i8, ptr %i.aas, i64 %i.abe
-  %next.gep112 = getelementptr i8, ptr %i.abg, i64 8 ; 2 uses
+  %next.gep112 = getelementptr i8, ptr %i.abg, i64 8
   %i.abh = getelementptr i8, ptr %i.aas, i64 %i.abe
-  %next.gep113 = getelementptr i8, ptr %i.abh, i64 12 ; 2 uses
+  %next.gep113 = getelementptr i8, ptr %i.abh, i64 12
   %i.abi = getelementptr i8, ptr %i.aas, i64 %i.abe
   %next.gep114 = getelementptr i8, ptr %i.abi, i64 16 ; 2 uses
   %i.abj = getelementptr i8, ptr %i.aas, i64 %i.abe
-  %next.gep115 = getelementptr i8, ptr %i.abj, i64 20 ; 2 uses
+  %next.gep115 = getelementptr i8, ptr %i.abj, i64 20
   %i.abk = getelementptr i8, ptr %i.aas, i64 %i.abe
-  %next.gep116 = getelementptr i8, ptr %i.abk, i64 24 ; 2 uses
+  %next.gep116 = getelementptr i8, ptr %i.abk, i64 24
   %i.abl = getelementptr i8, ptr %i.aas, i64 %i.abe
-  %next.gep117 = getelementptr i8, ptr %i.abl, i64 28 ; 2 uses
-  %1 = load i16, ptr %next.gep, align 4           ; 2 uses
-  %2 = load i16, ptr %next.gep111, align 4        ; 2 uses
-  %3 = load i16, ptr %next.gep112, align 4        ; 2 uses
-  %4 = load i16, ptr %next.gep113, align 4        ; 2 uses
-  %5 = load i16, ptr %next.gep114, align 4        ; 2 uses
-  %6 = load i16, ptr %next.gep115, align 4        ; 2 uses
-  %7 = load i16, ptr %next.gep116, align 4        ; 2 uses
-  %8 = load i16, ptr %next.gep117, align 4        ; 2 uses
-  %9 = insertelement <8 x i16> poison, i16 %1, i64 0
-  %10 = insertelement <8 x i16> %9, i16 %2, i64 1
-  %11 = insertelement <8 x i16> %10, i16 %3, i64 2
-  %12 = insertelement <8 x i16> %11, i16 %4, i64 3
-  %13 = insertelement <8 x i16> %12, i16 %5, i64 4
-  %14 = insertelement <8 x i16> %13, i16 %6, i64 5
-  %15 = insertelement <8 x i16> %14, i16 %7, i64 6
-  %16 = insertelement <8 x i16> %15, i16 %8, i64 7
-  %17 = and <8 x i16> %16, splat (i16 8)
-  %18 = icmp ne <8 x i16> %17, zeroinitializer    ; 8 uses
-  %i.abm = extractelement <8 x i1> %18, i64 0
+  %next.gep117 = getelementptr i8, ptr %i.abl, i64 28
+  %wide.vec = load <8 x i16>, ptr %next.gep, align 4 ; 5 uses
+  %strided.vec = shufflevector <8 x i16> %wide.vec, <8 x i16> poison, <4 x i32> <i32 0, i32 2, i32 4, i32 6>
+  %wide.vec118 = load <8 x i16>, ptr %next.gep114, align 4 ; 5 uses
+  %strided.vec119 = shufflevector <8 x i16> %wide.vec118, <8 x i16> poison, <4 x i32> <i32 0, i32 2, i32 4, i32 6>
+  %1 = and <4 x i16> %strided.vec, splat (i16 8)
+  %2 = and <4 x i16> %strided.vec119, splat (i16 8)
+  %3 = icmp ne <4 x i16> %1, zeroinitializer      ; 4 uses
+  %4 = icmp ne <4 x i16> %2, zeroinitializer      ; 4 uses
+  %i.abm = extractelement <4 x i1> %3, i64 0
   br i1 %i.abm, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
-  %i.abn = and i16 %1, -9
+  %5 = extractelement <8 x i16> %wide.vec, i64 0
+  %i.abn = and i16 %5, -9
   store i16 %i.abn, ptr %next.gep, align 4
   br label %pred.store.continue
 
 pred.store.continue:                              ; preds = %pred.store.if, %vector.body
-  %i.abo = extractelement <8 x i1> %18, i64 1
+  %i.abo = extractelement <4 x i1> %3, i64 1
   br i1 %i.abo, label %pred.store.if118, label %pred.store.continue119
 
 pred.store.if118:                                 ; preds = %pred.store.continue
-  %i.abp = and i16 %2, -9
+  %6 = extractelement <8 x i16> %wide.vec, i64 2
+  %i.abp = and i16 %6, -9
   store i16 %i.abp, ptr %next.gep111, align 4
   br label %pred.store.continue119
 
 pred.store.continue119:                           ; preds = %pred.store.if118, %pred.store.continue
-  %i.abq = extractelement <8 x i1> %18, i64 2
+  %i.abq = extractelement <4 x i1> %3, i64 2
   br i1 %i.abq, label %pred.store.if120, label %pred.store.continue121
 
 pred.store.if120:                                 ; preds = %pred.store.continue119
-  %i.abr = and i16 %3, -9
+  %7 = extractelement <8 x i16> %wide.vec, i64 4
+  %i.abr = and i16 %7, -9
   store i16 %i.abr, ptr %next.gep112, align 4
   br label %pred.store.continue121
 
 pred.store.continue121:                           ; preds = %pred.store.if120, %pred.store.continue119
-  %i.abs = extractelement <8 x i1> %18, i64 3
+  %i.abs = extractelement <4 x i1> %3, i64 3
   br i1 %i.abs, label %pred.store.if122, label %pred.store.continue123
 
 pred.store.if122:                                 ; preds = %pred.store.continue121
-  %i.abt = and i16 %4, -9
+  %8 = extractelement <8 x i16> %wide.vec, i64 6
+  %i.abt = and i16 %8, -9
   store i16 %i.abt, ptr %next.gep113, align 4
   br label %pred.store.continue123
 
 pred.store.continue123:                           ; preds = %pred.store.if122, %pred.store.continue121
-  %i.abu = extractelement <8 x i1> %18, i64 4
+  %i.abu = extractelement <4 x i1> %4, i64 0
   br i1 %i.abu, label %pred.store.if124, label %pred.store.continue125
 
 pred.store.if124:                                 ; preds = %pred.store.continue123
-  %i.abv = and i16 %5, -9
+  %9 = extractelement <8 x i16> %wide.vec118, i64 0
+  %i.abv = and i16 %9, -9
   store i16 %i.abv, ptr %next.gep114, align 4
   br label %pred.store.continue125
 
 pred.store.continue125:                           ; preds = %pred.store.if124, %pred.store.continue123
-  %i.abw = extractelement <8 x i1> %18, i64 5
+  %i.abw = extractelement <4 x i1> %4, i64 1
   br i1 %i.abw, label %pred.store.if126, label %pred.store.continue127
 
 pred.store.if126:                                 ; preds = %pred.store.continue125
-  %i.abx = and i16 %6, -9
+  %10 = extractelement <8 x i16> %wide.vec118, i64 2
+  %i.abx = and i16 %10, -9
   store i16 %i.abx, ptr %next.gep115, align 4
   br label %pred.store.continue127
 
 pred.store.continue127:                           ; preds = %pred.store.if126, %pred.store.continue125
-  %i.aby = extractelement <8 x i1> %18, i64 6
+  %i.aby = extractelement <4 x i1> %4, i64 2
   br i1 %i.aby, label %pred.store.if128, label %pred.store.continue129
 
 pred.store.if128:                                 ; preds = %pred.store.continue127
-  %i.abz = and i16 %7, -9
+  %11 = extractelement <8 x i16> %wide.vec118, i64 4
+  %i.abz = and i16 %11, -9
   store i16 %i.abz, ptr %next.gep116, align 4
   br label %pred.store.continue129
 
 pred.store.continue129:                           ; preds = %pred.store.if128, %pred.store.continue127
-  %i.aca = extractelement <8 x i1> %18, i64 7
+  %i.aca = extractelement <4 x i1> %4, i64 3
   br i1 %i.aca, label %pred.store.if130, label %pred.store.continue131
 
 pred.store.if130:                                 ; preds = %pred.store.continue129
-  %i.acb = and i16 %8, -9
+  %12 = extractelement <8 x i16> %wide.vec118, i64 6
+  %i.acb = and i16 %12, -9
   store i16 %i.acb, ptr %next.gep117, align 4
   br label %pred.store.continue131
 

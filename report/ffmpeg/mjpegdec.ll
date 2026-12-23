@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.i, %bb.g
   %i.al = zext i32 %i.ak to i64
   %i.am = shl nuw nsw i64 %i.al, 1
   tail call void @av_fast_malloc(ptr noundef nonnull %i.ag, ptr noundef nonnull %i.ah, i64 noundef %i.am) #10
-  %i.an = load ptr, ptr %i.ag, align 8, !tbaa !210 ; 42 uses
+  %i.an = load ptr, ptr %i.ag, align 8, !tbaa !210 ; 35 uses
   %.not316 = icmp eq ptr %i.an, null
   br i1 %.not316, label %ff_mjpeg_handle_restart.exit.thread342, label %.preheader396
 
@@ -608,40 +608,12 @@ vector.ph:                                        ; preds = %vector.memcheck
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 10 uses
-  %1 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %2 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 24
-  %8 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 32
-  %10 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 40
-  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %13 = getelementptr inbounds nuw i8, ptr %12, i64 48
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.ta = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %index
-  %14 = getelementptr inbounds nuw i8, ptr %i.ta, i64 56
-  %15 = load i16, ptr %1, align 2, !tbaa !72, !alias.scope !213
-  %16 = load i16, ptr %3, align 2, !tbaa !72, !alias.scope !213
-  %17 = load i16, ptr %5, align 2, !tbaa !72, !alias.scope !213
-  %18 = load i16, ptr %7, align 2, !tbaa !72, !alias.scope !213
-  %19 = load i16, ptr %9, align 2, !tbaa !72, !alias.scope !213
-  %20 = load i16, ptr %11, align 2, !tbaa !72, !alias.scope !213
-  %21 = load i16, ptr %13, align 2, !tbaa !72, !alias.scope !213
-  %22 = load i16, ptr %14, align 2, !tbaa !72, !alias.scope !213
-  %23 = insertelement <8 x i16> poison, i16 %15, i64 0
-  %24 = insertelement <8 x i16> %23, i16 %16, i64 1
-  %25 = insertelement <8 x i16> %24, i16 %17, i64 2
-  %26 = insertelement <8 x i16> %25, i16 %18, i64 3
-  %27 = insertelement <8 x i16> %26, i16 %19, i64 4
-  %28 = insertelement <8 x i16> %27, i16 %20, i64 5
-  %29 = insertelement <8 x i16> %28, i16 %21, i64 6
-  %30 = insertelement <8 x i16> %29, i16 %22, i64 7
+  %wide.vec = load <32 x i16>, ptr %i.ta, align 2, !tbaa !72, !alias.scope !213
+  %strided.vec = shufflevector <32 x i16> %wide.vec, <32 x i16> poison, <8 x i32> <i32 0, i32 4, i32 8, i32 12, i32 16, i32 20, i32 24, i32 28>
   %i.tb = getelementptr inbounds nuw [2 x i8], ptr %.0268, i64 %index
-  store <8 x i16> %30, ptr %i.tb, align 2, !tbaa !72, !alias.scope !214, !noalias !213
+  store <8 x i16> %strided.vec, ptr %i.tb, align 2, !tbaa !72, !alias.scope !214, !noalias !213
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.tc = icmp eq i64 %index.next, %n.vec
   br i1 %i.tc, label %.lr.ph427.preheader633, label %vector.body, !llvm.loop !202

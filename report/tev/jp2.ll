@@ -205,39 +205,11 @@ vector.ph153:                                     ; preds = %.lr.ph.i44.preheade
 vector.body157:                                   ; preds = %pred.store.continue172, %vector.ph153
   %index158 = phi i64 [ 0, %vector.ph153 ], [ %index.next173, %pred.store.continue172 ] ; 2 uses
   %i.ls = add nuw i64 %indvars.iv.i38, %index158  ; 8 uses
-  %4 = getelementptr inbounds nuw [6 x i8], ptr %i.ka, i64 %i.ls ; 2 uses
-  %5 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %6 = getelementptr i8, ptr %5, i64 6            ; 2 uses
-  %7 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %8 = getelementptr i8, ptr %7, i64 12           ; 2 uses
-  %9 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %10 = getelementptr i8, ptr %9, i64 18          ; 2 uses
-  %11 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %12 = getelementptr i8, ptr %11, i64 24         ; 2 uses
-  %13 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %14 = getelementptr i8, ptr %13, i64 30         ; 2 uses
-  %15 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %16 = getelementptr i8, ptr %15, i64 36         ; 2 uses
-  %i.lt = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
-  %17 = getelementptr i8, ptr %i.lt, i64 42       ; 2 uses
-  %18 = load i16, ptr %4, align 2, !tbaa !38
-  %19 = load i16, ptr %6, align 2, !tbaa !38
-  %20 = load i16, ptr %8, align 2, !tbaa !38
-  %21 = load i16, ptr %10, align 2, !tbaa !38
-  %22 = load i16, ptr %12, align 2, !tbaa !38
-  %23 = load i16, ptr %14, align 2, !tbaa !38
-  %24 = load i16, ptr %16, align 2, !tbaa !38
-  %25 = load i16, ptr %17, align 2, !tbaa !38
-  %26 = insertelement <8 x i16> poison, i16 %18, i64 0
-  %27 = insertelement <8 x i16> %26, i16 %19, i64 1
-  %28 = insertelement <8 x i16> %27, i16 %20, i64 2
-  %29 = insertelement <8 x i16> %28, i16 %21, i64 3
-  %30 = insertelement <8 x i16> %29, i16 %22, i64 4
-  %31 = insertelement <8 x i16> %30, i16 %23, i64 5
-  %32 = insertelement <8 x i16> %31, i16 %24, i64 6
-  %33 = insertelement <8 x i16> %32, i16 %25, i64 7 ; 2 uses
-  %i.lu = icmp eq <8 x i16> %33, %broadcast.splat ; 2 uses
-  %i.lv = icmp eq <8 x i16> %33, %broadcast.splat156
+  %i.lt = getelementptr inbounds nuw [6 x i8], ptr %i.ka, i64 %i.ls ; 2 uses
+  %wide.vec = load <24 x i16>, ptr %i.lt, align 2, !tbaa !38
+  %strided.vec = shufflevector <24 x i16> %wide.vec, <24 x i16> poison, <8 x i32> <i32 0, i32 3, i32 6, i32 9, i32 12, i32 15, i32 18, i32 21> ; 2 uses
+  %i.lu = icmp eq <8 x i16> %strided.vec, %broadcast.splat ; 2 uses
+  %i.lv = icmp eq <8 x i16> %strided.vec, %broadcast.splat156
   %i.lw = or <8 x i1> %i.lv, %i.lu                ; 8 uses
   %predphi = select <8 x i1> %i.lu, <8 x i16> %broadcast.splat156, <8 x i16> %broadcast.splat ; 8 uses
   %i.lx = extractelement <8 x i1> %i.lw, i64 0
@@ -245,7 +217,7 @@ vector.body157:                                   ; preds = %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body157
   %i.ly = extractelement <8 x i16> %predphi, i64 0
-  store i16 %i.ly, ptr %4, align 2, !tbaa !38
+  store i16 %i.ly, ptr %i.lt, align 2, !tbaa !38
   br label %pred.store.continue
 
 pred.store.continue:                              ; preds = %pred.store.if, %vector.body157
@@ -253,8 +225,10 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.lz, label %pred.store.if159, label %pred.store.continue160
 
 pred.store.if159:                                 ; preds = %pred.store.continue
+  %4 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %5 = getelementptr i8, ptr %4, i64 6
   %i.ma = extractelement <8 x i16> %predphi, i64 1
-  store i16 %i.ma, ptr %6, align 2, !tbaa !38
+  store i16 %i.ma, ptr %5, align 2, !tbaa !38
   br label %pred.store.continue160
 
 pred.store.continue160:                           ; preds = %pred.store.if159, %pred.store.continue
@@ -262,8 +236,10 @@ pred.store.continue160:                           ; preds = %pred.store.if159, %
   br i1 %i.mb, label %pred.store.if161, label %pred.store.continue162
 
 pred.store.if161:                                 ; preds = %pred.store.continue160
+  %6 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %7 = getelementptr i8, ptr %6, i64 12
   %i.mc = extractelement <8 x i16> %predphi, i64 2
-  store i16 %i.mc, ptr %8, align 2, !tbaa !38
+  store i16 %i.mc, ptr %7, align 2, !tbaa !38
   br label %pred.store.continue162
 
 pred.store.continue162:                           ; preds = %pred.store.if161, %pred.store.continue160
@@ -271,8 +247,10 @@ pred.store.continue162:                           ; preds = %pred.store.if161, %
   br i1 %i.md, label %pred.store.if163, label %pred.store.continue164
 
 pred.store.if163:                                 ; preds = %pred.store.continue162
+  %8 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %9 = getelementptr i8, ptr %8, i64 18
   %i.me = extractelement <8 x i16> %predphi, i64 3
-  store i16 %i.me, ptr %10, align 2, !tbaa !38
+  store i16 %i.me, ptr %9, align 2, !tbaa !38
   br label %pred.store.continue164
 
 pred.store.continue164:                           ; preds = %pred.store.if163, %pred.store.continue162
@@ -280,8 +258,10 @@ pred.store.continue164:                           ; preds = %pred.store.if163, %
   br i1 %i.mf, label %pred.store.if165, label %pred.store.continue166
 
 pred.store.if165:                                 ; preds = %pred.store.continue164
+  %10 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %11 = getelementptr i8, ptr %10, i64 24
   %i.mg = extractelement <8 x i16> %predphi, i64 4
-  store i16 %i.mg, ptr %12, align 2, !tbaa !38
+  store i16 %i.mg, ptr %11, align 2, !tbaa !38
   br label %pred.store.continue166
 
 pred.store.continue166:                           ; preds = %pred.store.if165, %pred.store.continue164
@@ -289,8 +269,10 @@ pred.store.continue166:                           ; preds = %pred.store.if165, %
   br i1 %i.mh, label %pred.store.if167, label %pred.store.continue168
 
 pred.store.if167:                                 ; preds = %pred.store.continue166
+  %12 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %13 = getelementptr i8, ptr %12, i64 30
   %i.mi = extractelement <8 x i16> %predphi, i64 5
-  store i16 %i.mi, ptr %14, align 2, !tbaa !38
+  store i16 %i.mi, ptr %13, align 2, !tbaa !38
   br label %pred.store.continue168
 
 pred.store.continue168:                           ; preds = %pred.store.if167, %pred.store.continue166
@@ -298,8 +280,10 @@ pred.store.continue168:                           ; preds = %pred.store.if167, %
   br i1 %i.mj, label %pred.store.if169, label %pred.store.continue170
 
 pred.store.if169:                                 ; preds = %pred.store.continue168
+  %14 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %15 = getelementptr i8, ptr %14, i64 36
   %i.mk = extractelement <8 x i16> %predphi, i64 6
-  store i16 %i.mk, ptr %16, align 2, !tbaa !38
+  store i16 %i.mk, ptr %15, align 2, !tbaa !38
   br label %pred.store.continue170
 
 pred.store.continue170:                           ; preds = %pred.store.if169, %pred.store.continue168
@@ -307,6 +291,8 @@ pred.store.continue170:                           ; preds = %pred.store.if169, %
   br i1 %i.ml, label %pred.store.if171, label %pred.store.continue172
 
 pred.store.if171:                                 ; preds = %pred.store.continue170
+  %16 = getelementptr [6 x i8], ptr %i.ka, i64 %i.ls
+  %17 = getelementptr i8, ptr %16, i64 42
   %i.mm = extractelement <8 x i16> %predphi, i64 7
   store i16 %i.mm, ptr %17, align 2, !tbaa !38
   br label %pred.store.continue172
