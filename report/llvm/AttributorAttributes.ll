@@ -205,20 +205,21 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define internal void @_ZNK12_GLOBAL__N_117AAPointerInfoImpl20addReturnedOffsetsToERN4llvm13AAPointerInfo10OffsetInfoE(ptr nofree noundef nonnull readonly align 8 captures(address) dereferenceable(376) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) unnamed_addr #3 align 2 {
 bb.a:
-  %2 = alloca %"struct.std::pair.1570", align 8   ; 6 uses
+  %2 = alloca %"struct.std::pair.1570", align 8   ; 12 uses
   %3 = alloca %"struct.std::pair.1570", align 8   ; 3 uses
-  %4 = alloca %"struct.llvm::AAPointerInfo::OffsetInfo", align 8 ; 16 uses
-  %5 = alloca %"struct.llvm::AAPointerInfo::OffsetInfo", align 8 ; 13 uses
+  %4 = alloca %"struct.llvm::AAPointerInfo::OffsetInfo", align 8 ; 18 uses
+  %5 = alloca %"struct.llvm::AAPointerInfo::OffsetInfo", align 8 ; 20 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 264 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 352
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !203  ; 2 uses
-  %i.d = icmp ne i64 %i.c, 0                      ; 8 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !203
+  %.fr23 = freeze i64 %i.c                        ; 2 uses
+  %i.d = icmp ne i64 %.fr23, 0                    ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 272
   %i.f = load i32, ptr %i.e, align 8              ; 2 uses
   %i.g = icmp ne i32 %i.f, 0
   %.not6.i = select i1 %i.d, i1 true, i1 %i.g
   %i.h = zext i32 %i.f to i64                     ; 2 uses
-  %i.i = select i1 %i.d, i64 %i.c, i64 %i.h
+  %i.i = select i1 %i.d, i64 %.fr23, i64 %i.h
   %i.j = icmp eq i64 %i.i, 1
   %or.cond.i = select i1 %.not6.i, i1 %i.j, i1 false
   br i1 %or.cond.i, label %_ZNK4llvm13AAPointerInfo10OffsetInfo9isUnknownEv.exit, label %_ZNK4llvm13AAPointerInfo10OffsetInfo9isUnknownEv.exit.thread
@@ -273,25 +274,85 @@ _ZNK4llvm13AAPointerInfo10OffsetInfo9isUnknownEv.exit.thread: ; preds = %bb.a, %
   store i64 0, ptr %i.ac, align 8, !tbaa !203
   %spec.select.idx.i.i6 = select i1 %i.d, i64 72, i64 0
   %spec.select.i.i7 = getelementptr inbounds nuw i8, ptr %i.a, i64 %spec.select.idx.i.i6
-  %.sink1.i.i8 = load ptr, ptr %spec.select.i.i7, align 8, !tbaa !415, !noalias !4156 ; 2 uses
+  %.sink1.i.i8 = load ptr, ptr %spec.select.i.i7, align 8, !tbaa !415, !noalias !4156 ; 3 uses
   %i.ad = load ptr, ptr %i.a, align 8, !noalias !4157
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr %i.ad, i64 %i.h
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 320
-  %.sink1.i.i9 = select i1 %i.d, ptr %i.af, ptr %i.ae ; 2 uses
+  %.sink1.i.i9 = select i1 %i.d, ptr %i.af, ptr %i.ae ; 3 uses
   %.not21 = icmp eq ptr %.sink1.i.i8, %.sink1.i.i9
   br i1 %.not21, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNK4llvm13AAPointerInfo10OffsetInfo9isUnknownEv.exit.thread
-  %.idx.i = select i1 %i.d, i64 32, i64 0
-  %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 88
-  %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 2 uses
-  %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 48
-  %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 64
-  %i.al = getelementptr inbounds nuw i8, ptr %5, i64 16
-  br label %bb.e
+  %.idx.i = select i1 %i.d, i64 32, i64 0         ; 2 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 88 ; 2 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 4 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 2 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 64 ; 2 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  br i1 %i.d, label %bb.e, label %.lr.ph.split.us
 
-._crit_edge:                                      ; preds = %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit, %_ZNK4llvm13AAPointerInfo10OffsetInfo9isUnknownEv.exit.thread
+.lr.ph.split.us:                                  ; preds = %.lr.ph, %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12.us
+  %.sroa.014.022.us = phi ptr [ %21, %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12.us ], [ %.sink1.i.i8, %.lr.ph ] ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %.sroa.014.022.us, i64 %.idx.i
+  %7 = load i64, ptr %6, align 8, !tbaa !157
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #38
+  call void @_ZN4llvm8SmallSetIlLj4ESt4lessIlEEC2ERKS3_(ptr noundef nonnull align 8 dereferenceable(96) %5, ptr noundef nonnull align 8 dereferenceable(96) %1)
+  call void @_ZN4llvm13AAPointerInfo10OffsetInfo8addToAllEl(ptr noundef nonnull align 8 dereferenceable(96) %5, i64 noundef %7)
+  %8 = load i64, ptr %i.ag, align 8, !tbaa !203, !noalias !4158
+  %.fr14.i.i.us = freeze i64 %8
+  %9 = icmp eq i64 %.fr14.i.i.us, 0               ; 3 uses
+  %spec.select.idx.i.i.i.sroa.sel.idx.us.sroa.sel.idx.sroa.sel.idx = select i1 %9, i64 0, i64 72
+  %spec.select.idx.i.i.i.sroa.sel.idx.us.sroa.sel.idx.sroa.sel = getelementptr inbounds nuw i8, ptr %5, i64 %spec.select.idx.i.i.i.sroa.sel.idx.us.sroa.sel.idx.sroa.sel.idx
+  %.sink1.i.i.i.us = load ptr, ptr %spec.select.idx.i.i.i.sroa.sel.idx.us.sroa.sel.idx.sroa.sel, align 8, !tbaa !415, !noalias !4158 ; 3 uses
+  %10 = load ptr, ptr %5, align 8, !noalias !4159
+  %11 = load i32, ptr %i.ah, align 8, !noalias !4159
+  %12 = zext i32 %11 to i64
+  %13 = getelementptr inbounds nuw [8 x i8], ptr %10, i64 %12 ; 2 uses
+  %.sink1.i5.i.i.us = select i1 %9, ptr %13, ptr %i.ai
+  %.not11.i.i.us = icmp eq ptr %.sink1.i.i.i.us, %.sink1.i5.i.i.us
+  br i1 %.not11.i.i.us, label %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit.us, label %.lr.ph.i.i.us
+
+.lr.ph.i.i.us:                                    ; preds = %.lr.ph.split.us
+  br i1 %9, label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.us.i.i.us, label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.i.i.us
+
+_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.i.i.us: ; preds = %.lr.ph.i.i.us, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.i.i.us
+  %.sroa.06.012.i.i.us = phi ptr [ %15, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.i.i.us ], [ %.sink1.i.i.i.us, %.lr.ph.i.i.us ] ; 2 uses
+  %14 = getelementptr inbounds nuw i8, ptr %.sroa.06.012.i.i.us, i64 32
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #38
+  call void @_ZN4llvm8SmallSetIlLj4ESt4lessIlEE10insertImplIRKlEESt4pairINS_16SmallSetIteratorIlLj4ES2_EEbEOT_(ptr dead_on_unwind nonnull writable sret(%"struct.std::pair.1570") align 8 %2, ptr noundef nonnull align 8 dereferenceable(96) %4, ptr noundef nonnull align 8 dereferenceable(8) %14)
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #38
+  %15 = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.06.012.i.i.us) #39 ; 2 uses
+  %.not.i.i11.us = icmp eq ptr %15, %i.ai
+  br i1 %.not.i.i11.us, label %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit.us, label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.i.i.us
+
+_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.us.i.i.us: ; preds = %.lr.ph.i.i.us, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.us.i.i.us
+  %.sroa.06.012.us.i.i.us = phi ptr [ %16, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.us.i.i.us ], [ %.sink1.i.i.i.us, %.lr.ph.i.i.us ] ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #38
+  call void @_ZN4llvm8SmallSetIlLj4ESt4lessIlEE10insertImplIRKlEESt4pairINS_16SmallSetIteratorIlLj4ES2_EEbEOT_(ptr dead_on_unwind nonnull writable sret(%"struct.std::pair.1570") align 8 %2, ptr noundef nonnull align 8 dereferenceable(96) %4, ptr noundef nonnull align 8 dereferenceable(8) %.sroa.06.012.us.i.i.us)
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #38
+  %16 = getelementptr inbounds nuw i8, ptr %.sroa.06.012.us.i.i.us, i64 8 ; 2 uses
+  %.not.us.i.i.us = icmp eq ptr %16, %13
+  br i1 %.not.us.i.i.us, label %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit.us, label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.us.i.i.us
+
+_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit.us: ; preds = %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.i.i.us, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit.us.i.i.us, %.lr.ph.split.us
+  %17 = load ptr, ptr %i.ak, align 8, !tbaa !817
+  call void @_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE8_M_eraseEPSt13_Rb_tree_nodeIlE(ptr noundef nonnull align 8 dereferenceable(48) %i.aj, ptr noundef %17)
+  %18 = load ptr, ptr %5, align 8, !tbaa !132     ; 2 uses
+  %19 = icmp eq ptr %18, %i.al
+  br i1 %19, label %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12.us, label %20
+
+20:                                               ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit.us
+  call void @free(ptr noundef %18) #38
+  br label %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12.us
+
+_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12.us: ; preds = %20, %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit.us
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #38
+  %21 = getelementptr inbounds nuw i8, ptr %.sroa.014.022.us, i64 8 ; 2 uses
+  %.not.us = icmp eq ptr %21, %.sink1.i.i9
+  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us
+
+._crit_edge:                                      ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12.us, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit, %_ZNK4llvm13AAPointerInfo10OffsetInfo9isUnknownEv.exit.thread
   %i.am = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4llvm15SmallVectorImplIlEaSEOS1_(ptr noundef nonnull align 8 dereferenceable(96) %1, ptr noundef nonnull align 8 dereferenceable(96) %4) ; 0 uses
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 3 uses
@@ -341,7 +402,7 @@ _ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit:     ; preds = %_ZN4llvm13AAPointer
   br label %bb.g
 
 bb.e:                                             ; preds = %.lr.ph, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit
-  %.sroa.014.022 = phi ptr [ %.sink1.i.i8, %.lr.ph ], [ %storemerge.i, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit ] ; 3 uses
+  %.sroa.014.022 = phi ptr [ %22, %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit ], [ %.sink1.i.i8, %.lr.ph ] ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.014.022, i64 %.idx.i
   %i.bd = load i64, ptr %i.bc, align 8, !tbaa !157
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #38
@@ -388,27 +449,16 @@ _ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit: ; preds = %_ZN4llvm16Small
   call void @_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE8_M_eraseEPSt13_Rb_tree_nodeIlE(ptr noundef nonnull align 8 dereferenceable(48) %i.aj, ptr noundef %i.bn)
   %i.bo = load ptr, ptr %5, align 8, !tbaa !132   ; 2 uses
   %i.bp = icmp eq ptr %i.bo, %i.al
-  br i1 %i.bp, label %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12, label %bb.f
+  br i1 %i.bp, label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit, label %bb.f
 
 bb.f:                                             ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit
   call void @free(ptr noundef %i.bo) #38
-  br label %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12
+  br label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit
 
-_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12:   ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit, %bb.f
+_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit: ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfo5mergeERKS1_.exit, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #38
-  br i1 %i.d, label %8, label %6
-
-6:                                                ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12
-  %7 = getelementptr inbounds nuw i8, ptr %.sroa.014.022, i64 8
-  br label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit
-
-8:                                                ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit12
-  %9 = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.014.022) #39
-  br label %_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit
-
-_ZN4llvm16SmallSetIteratorIlLj4ESt4lessIlEEppEv.exit: ; preds = %6, %8
-  %storemerge.i = phi ptr [ %9, %8 ], [ %7, %6 ]  ; 2 uses
-  %.not = icmp eq ptr %storemerge.i, %.sink1.i.i9
+  %22 = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.014.022) #39 ; 2 uses
+  %.not = icmp eq ptr %22, %.sink1.i.i9
   br i1 %.not, label %._crit_edge, label %bb.e
 
 bb.g:                                             ; preds = %_ZN4llvm13AAPointerInfo10OffsetInfoD2Ev.exit, %bb.b
