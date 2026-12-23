@@ -205,13 +205,9 @@ bb.z:                                             ; preds = %bb.w
   tail call void @_RNvNtCsbvkFyIu7lgC_4core6option13unwrap_failed(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @170) #26
   unreachable
 
-.lr.ph.splitthread-pre-split:                     ; preds = %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i
-  %.pr = load ptr, ptr %i.ce, align 8
-  br label %.lr.ph.split
-
-.lr.ph.split:                                     ; preds = %.lr.ph, %.lr.ph.splitthread-pre-split
-  %i.ck = phi ptr [ %.pr, %.lr.ph.splitthread-pre-split ], [ %i.ci, %.lr.ph ] ; 8 uses
-  %i.cl = phi ptr [ %i.da, %.lr.ph.splitthread-pre-split ], [ %i.cd, %.lr.ph ] ; 7 uses
+.lr.ph.split:                                     ; preds = %.lr.ph, %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i
+  %i.ck = phi ptr [ %1, %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i ], [ %i.ci, %.lr.ph ] ; 10 uses
+  %i.cl = phi ptr [ %i.da, %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i ], [ %i.cd, %.lr.ph ] ; 7 uses
   %.not5.i = icmp eq ptr %i.ck, null
   br i1 %.not5.i, label %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i, label %bb.aa
 
@@ -266,13 +262,15 @@ bb.ah:                                            ; preds = %.thread.i.i, %bb.ag
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cl, i64 24
   store ptr %i.ck, ptr %i.cz, align 8, !noalias !649
   store ptr %i.ck, ptr %i.cc, align 8, !alias.scope !649
+  %.pre224 = load ptr, ptr %i.ce, align 8
   br label %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i
 
 _RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i: ; preds = %bb.ah, %bb.ag, %bb.af, %bb.aa, %.lr.ph.split
+  %1 = phi ptr [ %.pre224, %bb.ah ], [ null, %bb.ag ], [ %i.ck, %bb.af ], [ %i.ck, %bb.aa ], [ null, %.lr.ph.split ]
   %i.da = phi ptr [ %i.ck, %bb.ah ], [ %i.cl, %bb.ag ], [ %i.cl, %bb.af ], [ %i.cl, %bb.aa ], [ %i.cl, %.lr.ph.split ] ; 2 uses
   %i.db = load i8, ptr %i.da, align 8, !range !11, !noundef !8
   %i.dc = icmp eq i8 %i.db, 0
-  br i1 %i.dc, label %_RNvMs0_NtNtCs95DO3lnzZ3L_4moka6common11timer_wheelINtB5_10TimerWheelNtNtCs6Po7BT7Nknu_5alloc6string6StringE26reset_timer_node_positionsCsgO8S5jLFugx_23deltalake_catalog_unity.exit.loopexit, label %.lr.ph.splitthread-pre-split, !llvm.loop !637
+  br i1 %i.dc, label %_RNvMs0_NtNtCs95DO3lnzZ3L_4moka6common11timer_wheelINtB5_10TimerWheelNtNtCs6Po7BT7Nknu_5alloc6string6StringE26reset_timer_node_positionsCsgO8S5jLFugx_23deltalake_catalog_unity.exit.loopexit, label %.lr.ph.split, !llvm.loop !637
 
 _RNvMs0_NtNtCs95DO3lnzZ3L_4moka6common11timer_wheelINtB5_10TimerWheelNtNtCs6Po7BT7Nknu_5alloc6string6StringE26reset_timer_node_positionsCsgO8S5jLFugx_23deltalake_catalog_unity.exit.loopexit: ; preds = %_RNvMs1_NtNtCs95DO3lnzZ3L_4moka6common5dequeINtB5_5DequeINtNtB7_11timer_wheel9TimerNodeNtNtCs6Po7BT7Nknu_5alloc6string6StringEE12move_to_backCsgO8S5jLFugx_23deltalake_catalog_unity.exit.i
   %.pre224.pre = load ptr, ptr %i.g, align 8
