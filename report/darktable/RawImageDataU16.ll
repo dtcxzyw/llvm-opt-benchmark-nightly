@@ -205,7 +205,7 @@ _ZNK8rawspeed10Array2DRefIiE15getAsArray1DRefEv.exit:
   %i.bz = or i32 %i.by, %i.bc
   %.sroa.0.0.vec.insert = insertelement <4 x i32> poison, i32 %i.bz, i64 0
   %.sroa.0.12.vec.insert = shufflevector <4 x i32> %.sroa.0.0.vec.insert, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.ca = load i8, ptr %i.o, align 4, !tbaa !88, !range !109, !noundef !110
+  %i.ca = load i8, ptr %i.o, align 4, !tbaa !88, !range !109, !noundef !110 ; 2 uses
   %i.cb = trunc nuw i8 %i.ca to i1
   %spec.select = select i1 %i.cb, <2 x i64> splat (i64 5593221364105289010), <2 x i64> zeroinitializer
   %i.cc = ashr i32 %i.am, 4
@@ -228,8 +228,8 @@ _ZNK8rawspeed10Array2DRefIiE15getAsArray1DRefEv.exit:
 
 bb.a:                                             ; preds = %.lr.ph185, %_ZN8rawspeed9roundDownEmm.exit._crit_edge
   %i.co = phi i32 [ %i.u, %.lr.ph185 ], [ %i.df, %_ZN8rawspeed9roundDownEmm.exit._crit_edge ] ; 2 uses
+  %3 = phi i8 [ %i.ca, %.lr.ph185 ], [ %4, %_ZN8rawspeed9roundDownEmm.exit._crit_edge ] ; 2 uses
   %.081184 = phi i32 [ %1, %.lr.ph185 ], [ %i.dg, %_ZN8rawspeed9roundDownEmm.exit._crit_edge ] ; 4 uses
-  %3 = load i8, ptr %i.o, align 4, !tbaa !88, !range !109, !noundef !110
   %i.cp = trunc nuw i8 %3 to i1
   br i1 %i.cp, label %bb.b, label %bb.c
 
@@ -260,8 +260,13 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.de = bitcast <4 x i32> %.079.v to <8 x i16>  ; 2 uses
   br label %_ZN8rawspeed9roundDownEmm.exit
 
-_ZN8rawspeed9roundDownEmm.exit._crit_edge:        ; preds = %_ZN8rawspeed9roundDownEmm.exit, %bb.c
-  %i.df = phi i32 [ %i.co, %bb.c ], [ %i.er, %_ZN8rawspeed9roundDownEmm.exit ]
+_ZN8rawspeed9roundDownEmm.exit._crit_edge.loopexit: ; preds = %_ZN8rawspeed9roundDownEmm.exit
+  %.pre = load i8, ptr %i.o, align 4, !tbaa !88, !range !109
+  br label %_ZN8rawspeed9roundDownEmm.exit._crit_edge
+
+_ZN8rawspeed9roundDownEmm.exit._crit_edge:        ; preds = %_ZN8rawspeed9roundDownEmm.exit._crit_edge.loopexit, %bb.c
+  %i.df = phi i32 [ %i.er, %_ZN8rawspeed9roundDownEmm.exit._crit_edge.loopexit ], [ %i.co, %bb.c ]
+  %4 = phi i8 [ %.pre, %_ZN8rawspeed9roundDownEmm.exit._crit_edge.loopexit ], [ %3, %bb.c ]
   %i.dg = add nsw i32 %.081184, 1                 ; 2 uses
   %exitcond.not = icmp eq i32 %i.dg, %2
   br i1 %exitcond.not, label %._crit_edge, label %bb.a, !llvm.loop !175
@@ -313,7 +318,7 @@ _ZN8rawspeed9roundDownEmm.exit:                   ; preds = %.lr.ph, %_ZN8rawspe
   %.0.i.i = and i32 %i.er, -8
   %i.es = sext i32 %.0.i.i to i64
   %i.et = icmp slt i64 %indvars.iv.next, %i.es
-  br i1 %i.et, label %_ZN8rawspeed9roundDownEmm.exit, label %_ZN8rawspeed9roundDownEmm.exit._crit_edge, !llvm.loop !176
+  br i1 %i.et, label %_ZN8rawspeed9roundDownEmm.exit, label %_ZN8rawspeed9roundDownEmm.exit._crit_edge.loopexit, !llvm.loop !176
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable

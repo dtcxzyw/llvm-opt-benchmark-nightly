@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %_ZN4pbrt5ErrorIJRKi
   %.zext.i = xor i32 %.lhs.trunc.i, 15
   %i.au = sub nsw i32 8, %.zext.i                 ; 2 uses
   %i.av = shl nuw nsw i32 1, %i.au                ; 2 uses
-  %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   store i32 %i.av, ptr %i.aw, align 8, !tbaa !259
   %i.ax = shl i32 %i.av, %i.au
   %i.ay = mul i32 %i.ax, %1                       ; 5 uses
@@ -349,10 +349,12 @@ _ZN4pstd3pmr21polymorphic_allocatorISt4byteE10new_objectINS_6vectorIN4pbrt6Point
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.di, i8 0, i64 %i.dh, i1 false), !tbaa !16
   %i.dj = getelementptr inbounds nuw [4 x i8], ptr %i.di, i64 %i.dg
   %i.dk = getelementptr inbounds nuw i8, ptr %i.di, i64 %i.dh
+  %.pre110.pre = load i32, ptr %i.aw, align 8, !tbaa !259
   %i.dl = ptrtoint ptr %i.dj to i64
   br label %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit
 
 _ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit:            ; preds = %.noexc, %_ZN4pstd3pmr21polymorphic_allocatorISt4byteE10new_objectINS_6vectorIN4pbrt6Point2IfEENS1_IS8_EEEEJRiRS3_EEEPT_DpOT0_.exit
+  %.pre110 = phi i32 [ 0, %_ZN4pstd3pmr21polymorphic_allocatorISt4byteE10new_objectINS_6vectorIN4pbrt6Point2IfEENS1_IS8_EEEEJRiRS3_EEEPT_DpOT0_.exit ], [ %.pre110.pre, %.noexc ]
   %.sroa.083.0 = phi ptr [ null, %_ZN4pstd3pmr21polymorphic_allocatorISt4byteE10new_objectINS_6vectorIN4pbrt6Point2IfEENS1_IS8_EEEEJRiRS3_EEEPT_DpOT0_.exit ], [ %i.di, %.noexc ] ; 7 uses
   %.sroa.17.0 = phi i64 [ 0, %_ZN4pstd3pmr21polymorphic_allocatorISt4byteE10new_objectINS_6vectorIN4pbrt6Point2IfEENS1_IS8_EEEEJRiRS3_EEEPT_DpOT0_.exit ], [ %i.dl, %.noexc ] ; 2 uses
   %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZN4pstd3pmr21polymorphic_allocatorISt4byteE10new_objectINS_6vectorIN4pbrt6Point2IfEENS1_IS8_EEEEJRiRS3_EEEPT_DpOT0_.exit ], [ %i.dk, %.noexc ] ; 2 uses
@@ -370,11 +372,11 @@ _ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit:            ; preds = %.noexc, %_ZN4pstd3p
   br label %.lr.ph
 
 bb.m:                                             ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit, %bb.v
+  %6 = phi i32 [ %.pre110, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit ], [ %8, %bb.v ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit ], [ %indvars.iv.next, %bb.v ] ; 2 uses
-  %6 = getelementptr inbounds nuw [8 x i8], ptr @_ZN4pbrt14pmj02bnSamplesE, i64 %indvars.iv
-  %7 = load i32, ptr %i.aw, align 8, !tbaa !259   ; 2 uses
-  %i.dq = sitofp i32 %7 to float
-  %i.dr = load <2 x i32>, ptr %6, align 8, !tbaa !16
+  %7 = getelementptr inbounds nuw [8 x i8], ptr @_ZN4pbrt14pmj02bnSamplesE, i64 %indvars.iv
+  %i.dq = sitofp i32 %6 to float
+  %i.dr = load <2 x i32>, ptr %7, align 8, !tbaa !16
   %i.ds = uitofp <2 x i32> %i.dr to <2 x double>
   %i.dt = fmul nnan <2 x double> %i.ds, splat (double f0x3DF0000000000000)
   %i.du = fptrunc nnan <2 x double> %i.dt to <2 x float>
@@ -385,7 +387,7 @@ bb.m:                                             ; preds = %_ZNSt6vectorIiSaIiE
   %i.dz = fptosi float %i.dy to i32
   %i.ea = extractelement <2 x float> %i.dx, i64 1
   %i.eb = fptosi float %i.ea to i32
-  %i.ec = mul nsw i32 %7, %i.eb
+  %i.ec = mul nsw i32 %6, %i.eb
   %i.ed = add nsw i32 %i.ec, %i.dz                ; 2 uses
   %i.ee = sext i32 %i.ed to i64
   %i.ef = getelementptr inbounds nuw [4 x i8], ptr %.sroa.083.0, i64 %i.ee ; 3 uses
@@ -439,9 +441,11 @@ bb.u:                                             ; preds = %bb.q
   %i.ey = load i32, ptr %i.ef, align 4, !tbaa !16
   %i.ez = add nsw i32 %i.ey, 1
   store i32 %i.ez, ptr %i.ef, align 4, !tbaa !16
+  %.pre = load i32, ptr %i.aw, align 8, !tbaa !259
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.n, %bb.u
+  %8 = phi i32 [ %6, %bb.n ], [ %.pre, %bb.u ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 65536
   br i1 %exitcond.not, label %.preheader100, label %bb.m, !llvm.loop !252

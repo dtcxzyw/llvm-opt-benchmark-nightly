@@ -204,7 +204,7 @@ define dso_local void @_ZN4absl12lts_202605264Cord13ChunkIterator19AdvanceAndRea
 bb.a:
   %3 = alloca %"class.absl::lts_20260526::Cord", align 8 ; 5 uses
   %i.a = alloca ptr, align 8                      ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 11 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 12 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !23
   %i.c = icmp ult i64 %2, 16
   br i1 %i.c, label %bb.b, label %bb.aa
@@ -229,20 +229,21 @@ bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 44 ; 5 uses
   %.pre = load ptr, ptr %i.h, align 8, !tbaa !84
+  %.pre138 = load i64, ptr %i.b, align 8, !tbaa !77
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit
-  %i.m = phi i64 [ %i.f, %.lr.ph ], [ %i.bw, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 6 uses
+  %4 = phi i64 [ %i.f, %.lr.ph ], [ %7, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 6 uses
+  %i.m = phi i64 [ %.pre138, %.lr.ph ], [ %i.bw, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 2 uses
   %i.n = phi ptr [ %.pre, %.lr.ph ], [ %i.bx, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 2 uses
   %.0120 = phi i64 [ %2, %.lr.ph ], [ %i.p, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ]
   %.046119 = phi ptr [ %i.e, %.lr.ph ], [ %i.o, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.046119, ptr align 1 %i.n, i64 %i.m, i1 false)
-  %i.o = getelementptr inbounds nuw i8, ptr %.046119, i64 %i.m ; 2 uses
-  %i.p = sub nuw nsw i64 %.0120, %i.m             ; 3 uses
-  %4 = load i64, ptr %i.b, align 8, !tbaa !77     ; 2 uses
-  %i.q = sub i64 %4, %i.m
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.046119, ptr align 1 %i.n, i64 %4, i1 false)
+  %i.o = getelementptr inbounds nuw i8, ptr %.046119, i64 %4 ; 2 uses
+  %i.p = sub nuw nsw i64 %.0120, %4               ; 3 uses
+  %i.q = sub i64 %i.m, %4                         ; 4 uses
   store i64 %i.q, ptr %i.b, align 8, !tbaa !77
-  %.not.i = icmp eq i64 %4, %i.m
+  %.not.i = icmp eq i64 %i.m, %4
   br i1 %.not.i, label %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
@@ -325,9 +326,11 @@ bb.i:                                             ; preds = %bb.f
 
 _ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i: ; preds = %bb.h
   %.pre.i.i.i = load i64, ptr %i.i, align 8, !tbaa !81
+  %.pre137 = load i64, ptr %i.b, align 8, !tbaa !77
   br label %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.i.i.i
 
 _ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.i.i.i: ; preds = %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i, %bb.i
+  %5 = phi i64 [ %i.q, %bb.i ], [ %.pre137, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i ]
   %i.be = phi i64 [ %i.w, %bb.i ], [ %.pre.i.i.i, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i ]
   %.lcssa12.sink.i.i.i.i = phi ptr [ %i.y, %bb.i ], [ %i.av, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i ]
   %.lcssa.sink.i.i.i.i = phi i64 [ %i.bd, %bb.i ], [ %i.az, %_ZN4absl12lts_2026052613cord_internal21CordRepBtreeNavigator6NextUpEv.exit.sink.split.i.loopexit.i.i.i ]
@@ -373,6 +376,7 @@ _ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i: ; pre
   br label %_ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i
 
 _ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i: ; preds = %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i, %bb.e
+  %6 = phi i64 [ %5, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %i.q, %bb.e ]
   %.sroa.0.0.i.i.i = phi i64 [ %i.bi, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ 0, %bb.e ] ; 2 uses
   %.sroa.3.0.i.i.i = phi ptr [ %.sroa.3.0.i.i.i.i, %_ZN4absl12lts_2026052613cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ null, %bb.e ] ; 2 uses
   store i64 %.sroa.0.0.i.i.i, ptr %1, align 8, !tbaa !86
@@ -384,16 +388,17 @@ _ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.thread.i: ;
   br label %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit
 
 _ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit: ; preds = %bb.c, %_ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.thread.i
-  %i.bw = phi i64 [ %i.m, %bb.c ], [ %.sroa.0.0.i.i.i, %_ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i ], [ 0, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.thread.i ] ; 3 uses
+  %7 = phi i64 [ %4, %bb.c ], [ %.sroa.0.0.i.i.i, %_ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i ], [ 0, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.thread.i ] ; 3 uses
+  %i.bw = phi i64 [ 0, %bb.c ], [ %6, %_ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i ], [ %i.q, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.thread.i ]
   %i.bx = phi ptr [ %i.n, %bb.c ], [ %.sroa.3.0.i.i.i, %_ZN4absl12lts_202605264Cord13ChunkIterator12AdvanceBtreeEv.exit.i ], [ null, %_ZNK4absl12lts_2026052613cord_internal18CordRepBtreeReadercvbEv.exit.thread.i ] ; 2 uses
-  %i.by = icmp ugt i64 %i.p, %i.bw
+  %i.by = icmp ugt i64 %i.p, %7
   br i1 %i.by, label %bb.c, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit, %.._crit_edge_crit_edge
   %i.bz = phi ptr [ %.pre137.a, %.._crit_edge_crit_edge ], [ %i.bx, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 2 uses
   %.046.lcssa = phi ptr [ %i.e, %.._crit_edge_crit_edge ], [ %i.o, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ]
   %.0.lcssa = phi i64 [ %2, %.._crit_edge_crit_edge ], [ %i.p, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 6 uses
-  %.lcssa113 = phi i64 [ %i.f, %.._crit_edge_crit_edge ], [ %i.bw, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 4 uses
+  %.lcssa113 = phi i64 [ %i.f, %.._crit_edge_crit_edge ], [ %7, %_ZN4absl12lts_202605264Cord13ChunkIteratorppEv.exit ] ; 4 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.046.lcssa, ptr align 1 %i.bz, i64 %.0.lcssa, i1 false)
   %i.cb = icmp ult i64 %.0.lcssa, %.lcssa113

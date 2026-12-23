@@ -202,19 +202,20 @@ _print_jag_prec.exit:                             ; preds = %bb.av, %._crit_edge
   br i1 %.not250, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_print_jag_prec.exit
-  %i.hs = getelementptr inbounds nuw i8, ptr %.0176, i64 40 ; 6 uses
+  %i.hs = getelementptr inbounds nuw i8, ptr %.0176, i64 40 ; 7 uses
   %i.ht = getelementptr inbounds nuw i8, ptr %i.au, i64 200
   %i.hu = getelementptr inbounds nuw i8, ptr %i.au, i64 152 ; 2 uses
   %i.hv = getelementptr inbounds nuw i8, ptr %i.au, i64 176
   %i.hw = getelementptr inbounds nuw i8, ptr %i.au, i64 208 ; 2 uses
   %i.hx = getelementptr inbounds nuw i8, ptr %i.au, i64 232
   %i.hy = getelementptr inbounds nuw i8, ptr %i.au, i64 256
+  %.pre254 = load ptr, ptr %i.hs, align 8
   br label %bb.bp
 
 bb.bp:                                            ; preds = %.lr.ph, %bb.bu
   %i.hz = phi i32 [ %i.hr, %.lr.ph ], [ %i.jt, %bb.bu ]
+  %8 = phi ptr [ %.pre254, %.lr.ph ], [ %9, %bb.bu ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.bu ] ; 14 uses
-  %8 = load ptr, ptr %i.hs, align 8
   %i.ia = getelementptr inbounds nuw [40 x i8], ptr %8, i64 %indvars.iv
   %i.ib = getelementptr inbounds nuw i8, ptr %i.ia, i64 24
   %i.ic = load i64, ptr %i.ib, align 8            ; 2 uses
@@ -285,11 +286,13 @@ bb.bt:                                            ; preds = %bb.bs, %bb.br, %bb.
   %i.jr = load ptr, ptr %i.hy, align 8
   %i.js = getelementptr inbounds nuw [8 x i8], ptr %i.jr, i64 %indvars.iv
   store i64 %i.jq, ptr %i.js, align 8
+  %.pre253 = load ptr, ptr %i.hs, align 8
   %.pre253.a = load i32, ptr %i.hq, align 8
   br label %bb.bu
 
 bb.bu:                                            ; preds = %bb.bp, %bb.bt
   %i.jt = phi i32 [ %i.hz, %bb.bp ], [ %.pre253.a, %bb.bt ] ; 2 uses
+  %9 = phi ptr [ %8, %bb.bp ], [ %.pre253, %bb.bt ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ju = zext i32 %i.jt to i64
   %i.jv = icmp samesign ult i64 %indvars.iv.next, %i.ju
@@ -692,12 +695,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.aa, label %.lr.ph.i, label %_aggregate_prec.exit
 
 .lr.ph.i:                                         ; preds = %.lr.ph
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.p, i64 40 ; 4 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.p, i64 40 ; 5 uses
+  %.pre44 = load ptr, ptr %i.ab, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.g, %.lr.ph.i
+  %4 = phi ptr [ %.pre44, %.lr.ph.i ], [ %5, %bb.g ] ; 2 uses
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.g ] ; 9 uses
-  %4 = load ptr, ptr %i.ab, align 8               ; 2 uses
   %i.ac = getelementptr inbounds nuw [40 x i8], ptr %4, i64 %indvars.iv.i
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %i.ae = load i64, ptr %i.ad, align 8            ; 2 uses
@@ -757,7 +761,7 @@ bb.e:                                             ; preds = %.sink.split75.i, %b
   br label %bb.f
 
 bb.f:                                             ; preds = %.sink.split77.i, %bb.e
-  %i.bf = phi ptr [ %.pre45, %.sink.split77.i ], [ %i.av, %bb.e ]
+  %i.bf = phi ptr [ %.pre45, %.sink.split77.i ], [ %i.av, %bb.e ] ; 2 uses
   %i.bg = getelementptr inbounds nuw [40 x i8], ptr %i.bf, i64 %indvars.iv.i
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 32
   %i.bi = load i64, ptr %i.bh, align 8            ; 2 uses
@@ -773,9 +777,11 @@ bb.f:                                             ; preds = %.sink.split77.i, %b
   %i.bo = select i1 %i.bn, i64 0, i64 %i.bm
   %.sink80.i = add i64 %i.bo, %i.bi
   store i64 %.sink80.i, ptr %i.bl, align 8
+  %.pre = load ptr, ptr %i.ab, align 8
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split79.i, %bb.f
+  %5 = phi ptr [ %.pre, %.sink.split79.i ], [ %i.bf, %bb.f ]
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.bp = load i32, ptr %i.y, align 8
   %i.bq = sext i32 %i.bp to i64
@@ -803,13 +809,14 @@ bb.h:                                             ; preds = %_aggregate_prec.exi
   br i1 %i.cc, label %.lr.ph.i26, label %_aggregate_prec.exit41
 
 .lr.ph.i26:                                       ; preds = %bb.h
-  %i.cd = getelementptr inbounds nuw i8, ptr %i.p, i64 40 ; 4 uses
+  %i.cd = getelementptr inbounds nuw i8, ptr %i.p, i64 40 ; 5 uses
+  %.pre49 = load ptr, ptr %i.cd, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.m, %.lr.ph.i26
+  %6 = phi ptr [ %.pre49, %.lr.ph.i26 ], [ %7, %bb.m ] ; 2 uses
   %indvars.iv.i27 = phi i64 [ 0, %.lr.ph.i26 ], [ %indvars.iv.next.i40, %bb.m ] ; 9 uses
-  %5 = load ptr, ptr %i.cd, align 8               ; 2 uses
-  %i.ce = getelementptr inbounds nuw [40 x i8], ptr %5, i64 %indvars.iv.i27
+  %i.ce = getelementptr inbounds nuw [40 x i8], ptr %6, i64 %indvars.iv.i27
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 8
   %i.cg = load i64, ptr %i.cf, align 8            ; 2 uses
   %.not.i28 = icmp eq i64 %i.cg, -1
@@ -828,7 +835,7 @@ bb.i:                                             ; preds = %bb.m, %.lr.ph.i26
   br label %bb.j
 
 bb.j:                                             ; preds = %.sink.split.i29, %bb.i
-  %i.cn = phi ptr [ %.pre46, %.sink.split.i29 ], [ %5, %bb.i ] ; 2 uses
+  %i.cn = phi ptr [ %.pre46, %.sink.split.i29 ], [ %6, %bb.i ] ; 2 uses
   %i.co = getelementptr inbounds nuw [40 x i8], ptr %i.cn, i64 %indvars.iv.i27
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 16
   %i.cq = load i64, ptr %i.cp, align 8            ; 2 uses
@@ -868,7 +875,7 @@ bb.k:                                             ; preds = %.sink.split75.i32, 
   br label %bb.l
 
 bb.l:                                             ; preds = %.sink.split77.i35, %bb.k
-  %i.dh = phi ptr [ %.pre48.a, %.sink.split77.i35 ], [ %i.cx, %bb.k ]
+  %i.dh = phi ptr [ %.pre48.a, %.sink.split77.i35 ], [ %i.cx, %bb.k ] ; 2 uses
   %i.di = getelementptr inbounds nuw [40 x i8], ptr %i.dh, i64 %indvars.iv.i27
   %i.dj = getelementptr inbounds nuw i8, ptr %i.di, i64 32
   %i.dk = load i64, ptr %i.dj, align 8            ; 2 uses
@@ -884,9 +891,11 @@ bb.l:                                             ; preds = %.sink.split77.i35, 
   %i.dq = select i1 %i.dp, i64 0, i64 %i.do
   %.sink80.i39 = add i64 %i.dq, %i.dk
   store i64 %.sink80.i39, ptr %i.dn, align 8
+  %.pre48 = load ptr, ptr %i.cd, align 8
   br label %bb.m
 
 bb.m:                                             ; preds = %.sink.split79.i38, %bb.l
+  %7 = phi ptr [ %.pre48, %.sink.split79.i38 ], [ %i.dh, %bb.l ]
   %indvars.iv.next.i40 = add nuw nsw i64 %indvars.iv.i27, 1 ; 2 uses
   %i.dr = load i32, ptr %i.y, align 8
   %i.ds = sext i32 %i.dr to i64

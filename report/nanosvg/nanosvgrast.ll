@@ -205,8 +205,8 @@ bb.a:
   br i1 %.not42, label %._crit_edge47, label %.lr.ph46
 
 .lr.ph46:                                         ; preds = %bb.a
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 4
@@ -289,11 +289,23 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   store float %i.be, ptr %i.k, align 4, !tbaa !30
   store <2 x float> %i.aq, ptr %i.a, align 16, !tbaa !30
   %i.bf = icmp samesign ugt i32 %i.q, 4
-  br i1 %i.bf, label %.lr.ph.peel.next.a, label %._crit_edge
+  br i1 %i.bf, label %.lr.ph.peel.next, label %._crit_edge
 
-.lr.ph.peel.next.a:                               ; preds = %bb.e, %.lr.ph.peel.next.a
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph.peel.next.a ], [ 3, %bb.e ] ; 3 uses
-  %i.bg = phi <4 x float> [ %i.cf, %.lr.ph.peel.next.a ], [ %i.bd, %bb.e ] ; 3 uses
+.lr.ph.peel.next:                                 ; preds = %bb.e
+  %3 = load <2 x float>, ptr %2, align 4, !tbaa !30
+  %4 = load <2 x float>, ptr %i.d, align 4, !tbaa !30
+  %5 = load <2 x float>, ptr %i.e, align 4, !tbaa !30
+  br label %.lr.ph.peel.next.a
+
+.lr.ph.peel.next.a:                               ; preds = %.lr.ph.peel.next, %.lr.ph.peel.next.a
+  %indvars.iv = phi i64 [ 3, %.lr.ph.peel.next ], [ %indvars.iv.next, %.lr.ph.peel.next.a ] ; 3 uses
+  %6 = phi <2 x float> [ %5, %.lr.ph.peel.next ], [ %13, %.lr.ph.peel.next.a ] ; 2 uses
+  %7 = phi <2 x float> [ %3, %.lr.ph.peel.next ], [ %15, %.lr.ph.peel.next.a ] ; 2 uses
+  %8 = phi <2 x float> [ %4, %.lr.ph.peel.next ], [ %14, %.lr.ph.peel.next.a ] ; 2 uses
+  %i.bg = phi <4 x float> [ %i.bd, %.lr.ph.peel.next ], [ %i.cf, %.lr.ph.peel.next.a ] ; 3 uses
+  %9 = shufflevector <2 x float> %8, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %10 = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %11 = shufflevector <2 x float> %6, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.bh = shl i64 %indvars.iv, 33
   %sext = add i64 %i.bh, 8589934592
   %i.bi = ashr exact i64 %sext, 30
@@ -303,29 +315,23 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.bl = add nuw i32 %i.bk, 4
   %i.bm = sext i32 %i.bl to i64
   %i.bn = getelementptr inbounds [4 x i8], ptr %i.l, i64 %i.bm
-  %3 = load <2 x float>, ptr %i.bj, align 4, !tbaa !30 ; 2 uses
-  %4 = load <2 x float>, ptr %2, align 4, !tbaa !30 ; 2 uses
-  %5 = shufflevector <2 x float> %4, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %6 = load <2 x float>, ptr %i.d, align 4, !tbaa !30 ; 2 uses
-  %7 = shufflevector <2 x float> %6, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %i.bo = load <2 x float>, ptr %i.e, align 4, !tbaa !30 ; 2 uses
-  %8 = shufflevector <2 x float> %i.bo, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %i.bp = load <2 x float>, ptr %i.bn, align 4, !tbaa !30 ; 2 uses
-  %i.bq = shufflevector <2 x float> %3, <2 x float> %i.bp, <4 x i32> <i32 1, i32 1, i32 3, i32 3>
-  %i.br = fmul <4 x float> %7, %i.bq
-  %i.bs = shufflevector <2 x float> %3, <2 x float> %i.bp, <4 x i32> <i32 0, i32 0, i32 2, i32 2>
-  %i.bt = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bs, <4 x float> %5, <4 x float> %i.br)
-  %i.bu = fadd <4 x float> %8, %i.bt
-  store <4 x float> %i.bu, ptr %i.f, align 8, !tbaa !30
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 3 uses
   %.idx = shl nuw nsw i64 %indvars.iv.next, 3
-  %9 = getelementptr inbounds nuw i8, ptr %i.l, i64 %.idx
-  %i.bv = load <2 x float>, ptr %9, align 4, !tbaa !30 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %i.l, i64 %.idx
+  %i.bo = load <2 x float>, ptr %i.bj, align 4, !tbaa !30 ; 2 uses
+  %i.bp = load <2 x float>, ptr %i.bn, align 4, !tbaa !30 ; 2 uses
+  %i.bq = shufflevector <2 x float> %i.bo, <2 x float> %i.bp, <4 x i32> <i32 1, i32 1, i32 3, i32 3>
+  %i.br = fmul <4 x float> %i.bq, %9
+  %i.bs = shufflevector <2 x float> %i.bo, <2 x float> %i.bp, <4 x i32> <i32 0, i32 0, i32 2, i32 2>
+  %i.bt = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bs, <4 x float> %10, <4 x float> %i.br)
+  %i.bu = fadd <4 x float> %11, %i.bt
+  store <4 x float> %i.bu, ptr %i.f, align 8, !tbaa !30
+  %i.bv = load <2 x float>, ptr %12, align 4, !tbaa !30 ; 2 uses
   %i.bw = shufflevector <2 x float> %i.bv, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %i.bx = fmul <2 x float> %6, %i.bw
+  %i.bx = fmul <2 x float> %8, %i.bw
   %i.by = shufflevector <2 x float> %i.bv, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bz = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.by, <2 x float> %4, <2 x float> %i.bx)
-  %i.ca = fadd <2 x float> %i.bo, %i.bz           ; 2 uses
+  %i.bz = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.by, <2 x float> %7, <2 x float> %i.bx)
+  %i.ca = fadd <2 x float> %6, %i.bz              ; 2 uses
   store <2 x float> %i.ca, ptr %i.g, align 8, !tbaa !30
   call fastcc void @nsvg__curveBounds(ptr noundef %i.b, ptr noundef nonnull %i.a)
   %i.cb = load <4 x float>, ptr %i.b, align 16, !tbaa !30 ; 3 uses
@@ -334,6 +340,9 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ce = shufflevector <4 x i1> %i.cc, <4 x i1> %i.cd, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.cf = select <4 x i1> %i.ce, <4 x float> %i.bg, <4 x float> %i.cb ; 2 uses
   store <4 x float> %i.cf, ptr %0, align 4, !tbaa !30
+  %13 = load <2 x float>, ptr %i.e, align 4, !tbaa !30
+  %14 = load <2 x float>, ptr %i.d, align 4, !tbaa !30
+  %15 = load <2 x float>, ptr %2, align 4, !tbaa !30
   store <2 x float> %i.ca, ptr %i.a, align 16, !tbaa !30
   %i.cg = icmp samesign ult i64 %indvars.iv.next, %i.z
   br i1 %i.cg, label %.lr.ph.peel.next.a, label %._crit_edge, !llvm.loop !313

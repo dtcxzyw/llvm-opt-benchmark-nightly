@@ -205,7 +205,7 @@ _ZN3sat9lookahead9sift_downEjj.exit.i:            ; preds = %bb.d, %._crit_edge.
   br i1 %.not.i, label %_ZN3sat9lookahead7heapifyEv.exit, label %_ZNK6vectorIN3sat9lookahead9candidateELb0EjE4sizeEv.exit.split.i, !llvm.loop !5
 
 _ZN3sat9lookahead7heapifyEv.exit:                 ; preds = %_ZN3sat9lookahead9sift_downEjj.exit.i
-  %i.an = load ptr, ptr %i.a, align 8, !tbaa !266 ; 2 uses
+  %i.an = load ptr, ptr %i.a, align 8, !tbaa !266 ; 3 uses
   %i.ao = icmp eq ptr %i.an, null
   br i1 %i.ao, label %.lr.ph.preheader, label %_ZNK6vectorIN3sat9lookahead9candidateELb0EjE4sizeEv.exit6
 
@@ -222,9 +222,9 @@ _ZNK6vectorIN3sat9lookahead9candidateELb0EjE4sizeEv.exit6: ; preds = %_ZN3sat9lo
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZN3sat9lookahead9sift_downEjj.exit
+  %2 = phi ptr [ %i.an, %.lr.ph.preheader ], [ %3, %_ZN3sat9lookahead9sift_downEjj.exit ] ; 2 uses
   %indvars.iv = phi i64 [ %i.as, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZN3sat9lookahead9sift_downEjj.exit ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %2 = load ptr, ptr %i.a, align 8, !tbaa !266    ; 2 uses
   %i.at = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %indvars.iv ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(16) %i.at, i64 16, i1 false), !tbaa.struct !276
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.at, ptr noundef nonnull align 8 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !276
@@ -248,7 +248,7 @@ _ZN3sat9lookahead9sift_downEjj.exit.thread:       ; preds = %.lr.ph
   %i.aw = add nuw i32 %.0.in27.i, 2               ; 2 uses
   %i.ax = zext i32 %i.aw to i64                   ; 2 uses
   %i.ay = icmp ugt i64 %indvars.iv, %i.ax
-  %.pre.i = load ptr, ptr %i.a, align 8, !tbaa !266 ; 5 uses
+  %.pre.i = load ptr, ptr %i.a, align 8, !tbaa !266 ; 6 uses
   %i.az = zext i32 %.028.i to i64                 ; 2 uses
   %i.ba = getelementptr inbounds nuw [16 x i8], ptr %.pre.i, i64 %i.az
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
@@ -299,9 +299,11 @@ bb.f:                                             ; preds = %.lr.ph._crit_edge.i
   store i64 %.sroa.0.0.copyload.i, ptr %i.br, align 8
   %.sroa.4.0..sroa_idx10.i = getelementptr inbounds nuw i8, ptr %i.br, i64 8
   store double %.sroa.4.0.copyload.i, ptr %.sroa.4.0..sroa_idx10.i, align 8, !tbaa !275
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !266
   br label %_ZN3sat9lookahead9sift_downEjj.exit
 
 _ZN3sat9lookahead9sift_downEjj.exit:              ; preds = %._crit_edge.i, %._crit_edge.i.thread
+  %3 = phi ptr [ %.pre, %._crit_edge.i.thread ], [ %.pre.i, %._crit_edge.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
   %i.bs = and i64 %indvars.iv.next, 4294967295

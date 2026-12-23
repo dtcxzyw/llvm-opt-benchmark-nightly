@@ -205,14 +205,16 @@ begin_hunk_0_@slab_automove_extstore_run:bb.a
   store i32 %spec.select.i, ptr %i.b, align 4, !tbaa !33
   %i.jn = getelementptr inbounds nuw i8, ptr %0, i64 3128 ; 2 uses
   %i.jo = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.jp = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  %i.jp = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.jq = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.jr = icmp ne i32 %i.d, 0
+  %.pre130 = load i32, ptr %i.jp, align 8, !tbaa !23
   %.pre.a = load ptr, ptr %0, align 8, !tbaa !22
   br label %bb.c
 
 bb.c:                                             ; preds = %global_pool_check.exit, %bb.r
   %i.js = phi ptr [ %.pre.a, %global_pool_check.exit ], [ %i.ln, %bb.r ]
+  %3 = phi i32 [ %.pre130, %global_pool_check.exit ], [ %5, %bb.r ] ; 2 uses
   %indvars.iv = phi i64 [ 1, %global_pool_check.exit ], [ %indvars.iv.next, %bb.r ] ; 7 uses
   %.0128 = phi i32 [ 0, %global_pool_check.exit ], [ %.2116, %bb.r ] ; 3 uses
   %.094127 = phi i32 [ 0, %global_pool_check.exit ], [ %.195114, %bb.r ] ; 2 uses
@@ -224,7 +226,6 @@ bb.c:                                             ; preds = %global_pool_check.e
   %i.jv = load i32, ptr %i.ju, align 4, !tbaa !42
   %i.jw = load i32, ptr %i.jo, align 8, !tbaa !24
   %i.jx = icmp uge i32 %i.jv, %i.jw               ; 2 uses
-  %3 = load i32, ptr %i.jp, align 8, !tbaa !23    ; 2 uses
   %i.jy = trunc nuw nsw i64 %indvars.iv to i32    ; 3 uses
   %i.jz = mul i32 %3, %i.jy                       ; 2 uses
   %i.ka = load i32, ptr %i.k, align 4, !tbaa !38
@@ -305,7 +306,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.ln = load ptr, ptr %0, align 8, !tbaa !22    ; 2 uses
   %i.lo = sext i32 %i.jz to i64
   %i.lp = getelementptr inbounds [32 x i8], ptr %i.ln, i64 %i.lo ; 5 uses
-  %i.lq = load i32, ptr %i.jp, align 8, !tbaa !23 ; 4 uses
+  %i.lq = load i32, ptr %i.jp, align 8, !tbaa !23 ; 6 uses
   %.not.i = icmp eq i32 %i.lq, 0
   br i1 %.not.i, label %window_sum.exit.thread, label %.lr.ph.i
 
@@ -401,9 +402,11 @@ window_sum.exit.thread:                           ; preds = %bb.l, %window_sum.e
 bb.o:                                             ; preds = %window_sum.exit.thread
   store i32 %i.jy, ptr %1, align 4, !tbaa !32
   store i32 0, ptr %2, align 4, !tbaa !32
+  %.pre = load i32, ptr %i.jp, align 8, !tbaa !23
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %window_sum.exit.thread
+  %4 = phi i32 [ %.pre, %bb.o ], [ %i.lq, %window_sum.exit.thread ] ; 2 uses
   %.197 = phi i1 [ true, %bb.o ], [ %.096126, %window_sum.exit.thread ] ; 2 uses
   %i.ng = icmp sgt i64 %i.kj, 2
   %or.cond134 = select i1 %i.jx, i1 %i.ng, i1 false
@@ -420,6 +423,7 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p, %window_sum.exit
+  %5 = phi i32 [ %i.lq, %window_sum.exit ], [ %4, %bb.p ], [ %4, %bb.q ]
   %.3105 = phi i32 [ %.0102124, %window_sum.exit ], [ %.0102124, %bb.p ], [ %spec.select, %bb.q ] ; 3 uses
   %.3 = phi i64 [ %.099125, %window_sum.exit ], [ %.099125, %bb.p ], [ %spec.select108, %bb.q ]
   %.298 = phi i1 [ %.096126, %window_sum.exit ], [ %.197, %bb.p ], [ %.197, %bb.q ] ; 2 uses

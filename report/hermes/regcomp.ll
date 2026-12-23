@@ -205,7 +205,7 @@ allocset.exit.thread:                             ; preds = %.thread.i, %bb.ab
 
 allocset.exit:                                    ; preds = %bb.aa
   %i.du = sext i32 %i.bi to i64
-  %i.dv = getelementptr inbounds [32 x i8], ptr %i.dd, i64 %i.du ; 34 uses
+  %i.dv = getelementptr inbounds [32 x i8], ptr %i.dd, i64 %i.du ; 35 uses
   %i.dw = sdiv i32 %i.bi, 8
   %i.dx = sext i32 %i.dw to i64
   %i.dy = mul nsw i64 %i.bm, %i.dx
@@ -214,7 +214,7 @@ allocset.exit:                                    ; preds = %bb.aa
   %i.ea = and i32 %i.bi, 7
   %i.eb = shl nuw nsw i32 1, %i.ea
   %i.ec = trunc nuw i32 %i.eb to i8               ; 2 uses
-  %i.ed = getelementptr inbounds nuw i8, ptr %i.dv, i64 8 ; 21 uses
+  %i.ed = getelementptr inbounds nuw i8, ptr %i.dv, i64 8 ; 22 uses
   store i8 %i.ec, ptr %i.ed, align 8, !tbaa !222
   %i.ee = getelementptr inbounds nuw i8, ptr %i.dv, i64 9 ; 42 uses
   store i8 0, ptr %i.ee, align 1, !tbaa !223
@@ -617,18 +617,20 @@ bb.df:                                            ; preds = %bb.de
 
 .lr.ph209:                                        ; preds = %bb.df
   %i.qk = zext nneg i32 %i.qi to i64
+  %.pre232 = load ptr, ptr %i.dv, align 8, !tbaa !221
+  %.pre234 = load i8, ptr %i.ed, align 8, !tbaa !222
   br label %bb.dg
 
 bb.dg:                                            ; preds = %.lr.ph209, %bb.dn
+  %1 = phi i8 [ %.pre234, %.lr.ph209 ], [ %3, %bb.dn ] ; 5 uses
+  %2 = phi ptr [ %.pre232, %.lr.ph209 ], [ %4, %bb.dn ] ; 5 uses
   %indvars.iv = phi i64 [ %i.qk, %.lr.ph209 ], [ %indvars.iv.next, %bb.dn ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 5 uses
-  %1 = load ptr, ptr %i.dv, align 8, !tbaa !221   ; 2 uses
   %i.ql = trunc nuw nsw i64 %indvars.iv.next to i32
   %i.qm = and i64 %indvars.iv.next, 255           ; 3 uses
-  %i.qn = getelementptr inbounds nuw i8, ptr %1, i64 %i.qm
-  %2 = load i8, ptr %i.qn, align 1, !tbaa !150
-  %i.qo = load i8, ptr %i.ed, align 8, !tbaa !222 ; 2 uses
-  %i.qp = and i8 %i.qo, %2
+  %i.qn = getelementptr inbounds nuw i8, ptr %2, i64 %i.qm
+  %i.qo = load i8, ptr %i.qn, align 1, !tbaa !150
+  %i.qp = and i8 %1, %i.qo
   %.not127 = icmp eq i8 %i.qp, 0
   br i1 %.not127, label %bb.dn, label %bb.dh
 
@@ -681,16 +683,20 @@ bb.dm:                                            ; preds = %othercase.exit
   %.0.i = trunc i32 %.0.in.i to i8
   %.0.i.mask = and i32 %.0.in.i, 255
   %i.rh = zext nneg i32 %.0.i.mask to i64
-  %i.ri = getelementptr inbounds nuw i8, ptr %1, i64 %i.rh ; 2 uses
+  %i.ri = getelementptr inbounds nuw i8, ptr %2, i64 %i.rh ; 2 uses
   %i.rj = load i8, ptr %i.ri, align 1, !tbaa !150
-  %i.rk = or i8 %i.rj, %i.qo
+  %i.rk = or i8 %i.rj, %1
   store i8 %i.rk, ptr %i.ri, align 1, !tbaa !150
   %i.rl = load i8, ptr %i.ee, align 1, !tbaa !223
   %i.rm = add i8 %i.rl, %.0.i
   store i8 %i.rm, ptr %i.ee, align 1, !tbaa !223
+  %.pre231 = load ptr, ptr %i.dv, align 8, !tbaa !221
+  %.pre233 = load i8, ptr %i.ed, align 8, !tbaa !222
   br label %bb.dn
 
 bb.dn:                                            ; preds = %bb.dg, %bb.dh, %bb.dm, %othercase.exit
+  %3 = phi i8 [ %1, %bb.dg ], [ %1, %bb.dh ], [ %.pre233, %bb.dm ], [ %1, %othercase.exit ]
+  %4 = phi ptr [ %2, %bb.dg ], [ %2, %bb.dh ], [ %.pre231, %bb.dm ], [ %2, %othercase.exit ]
   %i.rn = icmp samesign ugt i64 %indvars.iv, 1
   br i1 %i.rn, label %bb.dg, label %.loopexit.loopexit, !llvm.loop !211
 

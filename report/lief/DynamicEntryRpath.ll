@@ -205,7 +205,7 @@ bb.a:
 .lr.ph.i.i.i.i:                                   ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = load i64, ptr %i.i, align 8, !tbaa !58
-  %.fr45.i.i.i = freeze i64 %i.j                  ; 11 uses
+  %.fr45.i.i.i = freeze i64 %i.j                  ; 15 uses
   %i.k = and i64 %i.f, -128
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.a, i64 %i.k ; 2 uses
   %i.l = icmp eq i64 %.fr45.i.i.i, 0
@@ -362,7 +362,7 @@ bb.c:                                             ; preds = %"_ZN9__gnu_cxx5__op
 bb.d:                                             ; preds = %._crit_edge.i.i.i.i
   %.val1.i34.i.i.i.i = load ptr, ptr %.sroa.049.0.lcssa.i.i.i.i, align 8
   %i.ba = getelementptr i8, ptr %.sroa.049.0.lcssa.i.i.i.i, i64 8
-  %.val2.i35.i.i.i.i = load i64, ptr %i.ba, align 8, !tbaa !58 ; 3 uses
+  %.val2.i35.i.i.i.i = load i64, ptr %i.ba, align 8, !tbaa !58 ; 4 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.bc = load i64, ptr %i.bb, align 8, !tbaa !58 ; 2 uses
   %i.bd = icmp eq i64 %.val2.i35.i.i.i.i, %i.bc
@@ -383,7 +383,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.thread62.i.i.i.i", %._crit_edge._crit_edge.i.i.i.i
-  %i.bi = phi i64 [ %i.bc, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.thread62.i.i.i.i" ], [ %.pre.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i ] ; 4 uses
+  %i.bi = phi i64 [ %i.bc, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.thread62.i.i.i.i" ], [ %.pre.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i ] ; 5 uses
   %.sroa.049.1.i.i.i.i = phi ptr [ %i.bh, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.thread62.i.i.i.i" ], [ %.sroa.049.0.lcssa.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i ] ; 5 uses
   %.val1.i38.i.i.i.i = load ptr, ptr %.sroa.049.1.i.i.i.i, align 8
   %i.bj = getelementptr i8, ptr %.sroa.049.1.i.i.i.i, i64 8
@@ -406,7 +406,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.thread63.i.i.i.i", %._crit_edge._crit_edge95.i.i.i.i
-  %i.bp = phi i64 [ %i.bi, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.thread63.i.i.i.i" ], [ %.pre97.i.i.i.i, %._crit_edge._crit_edge95.i.i.i.i ] ; 3 uses
+  %i.bp = phi i64 [ %i.bi, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.thread63.i.i.i.i" ], [ %.pre97.i.i.i.i, %._crit_edge._crit_edge95.i.i.i.i ] ; 4 uses
   %.sroa.049.2.i.i.i.i = phi ptr [ %i.bo, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.thread63.i.i.i.i" ], [ %.sroa.049.0.lcssa.i.i.i.i, %._crit_edge._crit_edge95.i.i.i.i ] ; 4 uses
   %.val1.i42.i.i.i.i = load ptr, ptr %.sroa.049.2.i.i.i.i, align 8
   %i.bq = getelementptr i8, ptr %.sroa.049.2.i.i.i.i, i64 8
@@ -441,7 +441,8 @@ bb.i:                                             ; preds = %bb.h
   br label %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i"
 
 "_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i.i.i", %.lr.ph.i.split.us.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit", %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit60", %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit62", %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit27.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit45.i.i.i.i", %bb.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.i.i.i.i", %bb.g, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.i.i.i.i", %bb.e, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit29.split.us.i.i.i", %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit25.split.us.i.i.i"
-  %.sroa.08.0.in.sroa.speculated.i.i.i.i = phi ptr [ %.sroa.049.1.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.i.i.i.i" ], [ %.sroa.049.086.i.us.i.i.i, %.lr.ph.i.split.us.i.i.i ], [ %.sroa.049.1.i.i.i.i, %bb.g ], [ %.sroa.049.0.lcssa.i.i.i.i, %bb.e ], [ %.sroa.049.2.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit45.i.i.i.i" ], [ %.sroa.049.2.i.i.i.i, %bb.i ], [ %.sroa.049.0.lcssa.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.i.i.i.i" ], [ %i.v, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit29.split.us.i.i.i" ], [ %i.bv, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit27.i.i.i" ], [ %i.q, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit25.split.us.i.i.i" ], [ %i.bx, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit60" ], [ %i.bw, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit" ], [ %i.by, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit62" ], [ %.sroa.049.086.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i.i.i" ] ; 5 uses
+  %.pre49.i.i = phi i64 [ %i.bi, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.i.i.i.i" ], [ %.fr45.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit" ], [ 0, %bb.g ], [ 0, %bb.e ], [ %i.bp, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit45.i.i.i.i" ], [ 0, %bb.i ], [ %.val2.i35.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.i.i.i.i" ], [ 0, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit29.split.us.i.i.i" ], [ 0, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit27.i.i.i" ], [ 0, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit25.split.us.i.i.i" ], [ 0, %.lr.ph.i.split.us.i.i.i ], [ %.fr45.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit62" ], [ %.fr45.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit60" ], [ %.fr45.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i.i.i" ]
+  %.sroa.08.0.in.sroa.speculated.i.i.i.i = phi ptr [ %.sroa.049.1.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit41.i.i.i.i" ], [ %i.bw, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit" ], [ %.sroa.049.1.i.i.i.i, %bb.g ], [ %.sroa.049.0.lcssa.i.i.i.i, %bb.e ], [ %.sroa.049.2.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit45.i.i.i.i" ], [ %.sroa.049.2.i.i.i.i, %bb.i ], [ %.sroa.049.0.lcssa.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit37.i.i.i.i" ], [ %i.v, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit29.split.us.i.i.i" ], [ %i.bv, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit27.i.i.i" ], [ %i.q, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_St26random_access_iterator_tag.exit.loopexit.split.loop.exit25.split.us.i.i.i" ], [ %.sroa.049.086.i.us.i.i.i, %.lr.ph.i.split.us.i.i.i ], [ %i.by, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit62" ], [ %i.bx, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEENS0_5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0EEET_SM_SM_T0_.exit.i.i.loopexit54.split.loop.exit60" ], [ %.sroa.049.086.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i.i.i" ] ; 5 uses
   %i.bz = icmp eq ptr %.sroa.08.0.in.sroa.speculated.i.i.i.i, %i.c
   br i1 %i.bz, label %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEEZN4LIEF3ELF17DynamicEntryRpath6removeERKS7_E3$_0ET_SJ_SJ_T0_.exit", label %.preheader.i.i
 
@@ -455,23 +456,23 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i", %.lr.ph.i.i
+  %3 = phi i64 [ %.pre49.i.i, %.lr.ph.i.i ], [ %4, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i" ] ; 4 uses
   %.sroa.08.038.i.i = phi ptr [ %.sroa.08.034.i.i, %.lr.ph.i.i ], [ %.sroa.08.0.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i" ] ; 7 uses
   %.sroa.014.037.i.i = phi ptr [ %.sroa.08.0.in.sroa.speculated.i.i.i.i, %.lr.ph.i.i ], [ %.sroa.014.1.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i" ] ; 12 uses
   %.sroa.08.0.in.sroa.speculated.i.i.pn36.i.i = phi ptr [ %.sroa.08.0.in.sroa.speculated.i.i.i.i, %.lr.ph.i.i ], [ %.sroa.08.038.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i" ] ; 2 uses
   %.val1.i.i.i = load ptr, ptr %.sroa.08.038.i.i, align 8 ; 7 uses
   %i.cb = getelementptr i8, ptr %.sroa.08.0.in.sroa.speculated.i.i.pn36.i.i, i64 40 ; 3 uses
-  %.val2.i.i.i = load i64, ptr %i.cb, align 8, !tbaa !58 ; 8 uses
-  %i.cc = load i64, ptr %i.ca, align 8, !tbaa !58
-  %i.cd = icmp eq i64 %.val2.i.i.i, %i.cc
+  %i.cc = load i64, ptr %i.cb, align 8, !tbaa !58 ; 6 uses
+  %i.cd = icmp eq i64 %i.cc, %3
   br i1 %i.cd, label %bb.k, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread19.i.i"
 
 bb.k:                                             ; preds = %bb.j
-  %i.ce = icmp eq i64 %.val2.i.i.i, 0
+  %i.ce = icmp eq i64 %3, 0
   br i1 %i.ce, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i"
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i": ; preds = %bb.k
   %i.cf = load ptr, ptr %1, align 8, !tbaa !60
-  %bcmp.i.i.i.i.i = call i32 @bcmp(ptr readonly %.val1.i.i.i, ptr %i.cf, i64 %.val2.i.i.i)
+  %bcmp.i.i.i.i.i = call i32 @bcmp(ptr readonly %.val1.i.i.i, ptr %i.cf, i64 %3)
   %i.cg = icmp eq i32 %bcmp.i.i.i.i.i, 0
   br i1 %i.cg, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread19.i.i"
 
@@ -490,13 +491,13 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br i1 %i.cl, label %bb.l, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i
 
 bb.l:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  %i.cm = icmp ult i64 %.val2.i.i.i, 16
+  %i.cm = icmp ult i64 %i.cc, 16
   call void @llvm.assume(i1 %i.cm)
   %.not21.i.i.i = icmp eq ptr %.sroa.08.038.i.i, %.sroa.014.037.i.i
   br i1 %.not21.i.i.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i, label %bb.m, !prof !69
 
 bb.m:                                             ; preds = %bb.l
-  switch i64 %.val2.i.i.i, label %bb.o [
+  switch i64 %i.cc, label %bb.o [
     i64 0, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i
     i64 1, label %bb.n
   ]
@@ -507,7 +508,7 @@ bb.n:                                             ; preds = %bb.m
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i
 
 bb.o:                                             ; preds = %bb.m
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ch, ptr align 1 %.val1.i.i.i, i64 %.val2.i.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ch, ptr align 1 %.val1.i.i.i, i64 %i.cc, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i: ; preds = %bb.o, %bb.n, %bb.m
@@ -523,7 +524,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i:
 .thread.i.i.i:                                    ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   %i.cs = getelementptr inbounds nuw i8, ptr %.sroa.014.037.i.i, i64 8
   store ptr %.val1.i.i.i, ptr %.sroa.014.037.i.i, align 8, !tbaa !60
-  store i64 %.val2.i.i.i, ptr %i.cs, align 8, !tbaa !58
+  store i64 %i.cc, ptr %i.cs, align 8, !tbaa !58
   %i.ct = load i64, ptr %i.ck, align 8, !tbaa !59
   store i64 %i.ct, ptr %i.ci, align 8, !tbaa !59
   br label %bb.q
@@ -532,7 +533,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thr
   %i.cu = load i64, ptr %i.ci, align 8, !tbaa !59
   store ptr %.val1.i.i.i, ptr %.sroa.014.037.i.i, align 8, !tbaa !60
   %i.cv = getelementptr inbounds nuw i8, ptr %.sroa.014.037.i.i, i64 8
-  store i64 %.val2.i.i.i, ptr %i.cv, align 8, !tbaa !58
+  store i64 %i.cc, ptr %i.cv, align 8, !tbaa !58
   %i.cw = load i64, ptr %i.ck, align 8, !tbaa !59
   store i64 %i.cw, ptr %i.ci, align 8, !tbaa !59
   %.not.i.i.i = icmp eq ptr %i.ch, null
@@ -552,9 +553,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i: ; preds =
   store i64 0, ptr %i.cb, align 8, !tbaa !58
   store i8 0, ptr %i.cx, align 1, !tbaa !59
   %i.cy = getelementptr inbounds nuw i8, ptr %.sroa.014.037.i.i, i64 32
+  %.pre.i.i = load i64, ptr %i.ca, align 8, !tbaa !58
   br label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i"
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.thread.i.i": ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i", %bb.k
+  %4 = phi i64 [ %3, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i" ], [ %.pre.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i ], [ 0, %bb.k ]
   %.sroa.014.1.i.i = phi ptr [ %.sroa.014.037.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4LIEF3ELF17DynamicEntryRpath6removeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3$_0EclINS_17__normal_iteratorIPSA_St6vectorISA_SaISA_EEEEEEbT_.exit.i.i" ], [ %i.cy, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i ], [ %.sroa.014.037.i.i, %bb.k ] ; 2 uses
   %.sroa.08.0.i.i = getelementptr inbounds nuw i8, ptr %.sroa.08.038.i.i, i64 32 ; 2 uses
   %.not.i.i = icmp eq ptr %.sroa.08.0.i.i, %i.c

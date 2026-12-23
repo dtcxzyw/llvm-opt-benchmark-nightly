@@ -204,7 +204,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !noalias !58
   %i.e = ptrtoint ptr %i.d to i64
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8, !noalias !58
+  %i.g = load ptr, ptr %i.f, align 8, !noalias !58 ; 2 uses
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = sub i64 %i.e, %i.h
   %i.j = trunc i64 %i.i to i32                    ; 2 uses
@@ -221,8 +221,8 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit.thread
+  %4 = phi ptr [ %i.g, %.lr.ph ], [ %5, %_ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit.thread ] ; 5 uses
   %.sroa.027.040 = phi i32 [ 0, %.lr.ph ], [ %i.bb, %_ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit.thread ] ; 3 uses
-  %4 = load ptr, ptr %i.f, align 8
   %i.n = ptrtoint ptr %4 to i64
   %i.o = zext i32 %.sroa.027.040 to i64
   %i.p = add i64 %i.n, %i.o
@@ -285,9 +285,11 @@ _ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit: ; preds = %_ZNKSt3mapISt4
   %i.as = sub nuw nsw i8 2, %i.ar
   %i.at = getelementptr inbounds nuw i8, ptr %i.q, i64 4
   store i8 %i.as, ptr %i.at, align 4
+  %.pre = load ptr, ptr %i.f, align 8
   br label %_ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit.thread
 
 _ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit.thread: ; preds = %_ZNKSt8_Rb_treeISt4pairImmES0_IKS1_bESt10_Select1stIS3_ESt4lessIS1_ESaIS3_EE14_M_lower_boundEPKSt13_Rb_tree_nodeIS3_EPKSt18_Rb_tree_node_baseRS2_.exit.i.i.i, %bb.c, %_ZNKSt3mapISt4pairImmEbSt4lessIS1_ESaIS0_IKS1_bEEE4findERS4_.exit.i, %_ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit, %bb.b
+  %5 = phi ptr [ %4, %_ZNKSt8_Rb_treeISt4pairImmES0_IKS1_bESt10_Select1stIS3_ESt4lessIS1_ESaIS3_EE14_M_lower_boundEPKSt13_Rb_tree_nodeIS3_EPKSt18_Rb_tree_node_baseRS2_.exit.i.i.i ], [ %4, %bb.c ], [ %4, %_ZNKSt3mapISt4pairImmEbSt4lessIS1_ESaIS0_IKS1_bEEE4findERS4_.exit.i ], [ %.pre, %_ZNK2v88internal19ProfileDataFromFile7GetHintEmm.exit ], [ %4, %bb.b ]
   %i.au = load ptr, ptr %i.m, align 8
   %i.av = lshr i32 %.sroa.027.040, 4
   %i.aw = zext nneg i32 %i.av to i64

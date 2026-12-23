@@ -205,8 +205,9 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not14.i, label %._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.c
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.i = zext i32 %i.g to i64
+  %.pre16.i = load ptr, ptr %i.h, align 8
   br label %bb.d
 
 ._crit_edge.i:                                    ; preds = %_ZNK13hb_bit_page_t14get_populationEv.exit.i, %bb.c
@@ -215,9 +216,9 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZNK12hb_bit_set_t14get_populationEv.exit
 
 bb.d:                                             ; preds = %_ZNK13hb_bit_page_t14get_populationEv.exit.i, %.lr.ph.i
+  %1 = phi ptr [ %.pre16.i, %.lr.ph.i ], [ %2, %_ZNK13hb_bit_page_t14get_populationEv.exit.i ] ; 2 uses
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %_ZNK13hb_bit_page_t14get_populationEv.exit.i ] ; 2 uses
   %.0812.i = phi i32 [ 0, %.lr.ph.i ], [ %i.ac, %_ZNK13hb_bit_page_t14get_populationEv.exit.i ]
-  %1 = load ptr, ptr %i.h, align 8
   %i.j = getelementptr inbounds nuw [72 x i8], ptr %1, i64 %indvars.iv.i ; 5 uses
   %i.k = load i32, ptr %i.j, align 8, !tbaa !84   ; 2 uses
   %.not.i10.i = icmp eq i32 %i.k, -1
@@ -243,9 +244,11 @@ bb.e:                                             ; preds = %bb.d
   %i.ab = add nuw nsw <2 x i32> %i.aa, %i.y
   %op.rdx27 = tail call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %i.ab) ; 2 uses
   store i32 %op.rdx27, ptr %i.j, align 8, !tbaa !84
+  %.pre.i = load ptr, ptr %i.h, align 8
   br label %_ZNK13hb_bit_page_t14get_populationEv.exit.i
 
 _ZNK13hb_bit_page_t14get_populationEv.exit.i:     ; preds = %bb.e, %bb.d
+  %2 = phi ptr [ %.pre.i, %bb.e ], [ %1, %bb.d ]
   %.0.i11.i = phi i32 [ %op.rdx27, %bb.e ], [ %i.k, %bb.d ]
   %i.ac = add i32 %.0.i11.i, %.0812.i             ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -267,8 +270,9 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not14.i3, label %._crit_edge.i14, label %.lr.ph.i4
 
 .lr.ph.i4:                                        ; preds = %bb.g
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.ah = zext i32 %i.af to i64
+  %.pre16.i5 = load ptr, ptr %i.ag, align 8
   br label %bb.h
 
 ._crit_edge.i14:                                  ; preds = %_ZNK13hb_bit_page_t14get_populationEv.exit.i10, %bb.g
@@ -277,10 +281,10 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZNK12hb_bit_set_t14get_populationEv.exit16
 
 bb.h:                                             ; preds = %_ZNK13hb_bit_page_t14get_populationEv.exit.i10, %.lr.ph.i4
-  %indvars.iv.i5 = phi i64 [ 0, %.lr.ph.i4 ], [ %indvars.iv.next.i12, %_ZNK13hb_bit_page_t14get_populationEv.exit.i10 ] ; 2 uses
-  %.0812.i6 = phi i32 [ 0, %.lr.ph.i4 ], [ %i.bb, %_ZNK13hb_bit_page_t14get_populationEv.exit.i10 ]
-  %2 = load ptr, ptr %i.ag, align 8
-  %i.ai = getelementptr inbounds nuw [72 x i8], ptr %2, i64 %indvars.iv.i5 ; 5 uses
+  %3 = phi ptr [ %.pre16.i5, %.lr.ph.i4 ], [ %4, %_ZNK13hb_bit_page_t14get_populationEv.exit.i10 ] ; 2 uses
+  %indvars.iv.i6 = phi i64 [ 0, %.lr.ph.i4 ], [ %indvars.iv.next.i12, %_ZNK13hb_bit_page_t14get_populationEv.exit.i10 ] ; 2 uses
+  %.0812.i7 = phi i32 [ 0, %.lr.ph.i4 ], [ %i.bb, %_ZNK13hb_bit_page_t14get_populationEv.exit.i10 ]
+  %i.ai = getelementptr inbounds nuw [72 x i8], ptr %3, i64 %indvars.iv.i6 ; 5 uses
   %i.aj = load i32, ptr %i.ai, align 8, !tbaa !84 ; 2 uses
   %.not.i10.i9 = icmp eq i32 %i.aj, -1
   br i1 %.not.i10.i9, label %bb.i, label %_ZNK13hb_bit_page_t14get_populationEv.exit.i10
@@ -305,12 +309,14 @@ bb.i:                                             ; preds = %bb.h
   %i.ba = add nuw nsw <2 x i32> %i.az, %i.ax
   %op.rdx29 = tail call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %i.ba) ; 2 uses
   store i32 %op.rdx29, ptr %i.ai, align 8, !tbaa !84
+  %.pre.i17 = load ptr, ptr %i.ag, align 8
   br label %_ZNK13hb_bit_page_t14get_populationEv.exit.i10
 
 _ZNK13hb_bit_page_t14get_populationEv.exit.i10:   ; preds = %bb.i, %bb.h
+  %4 = phi ptr [ %.pre.i17, %bb.i ], [ %3, %bb.h ]
   %.0.i11.i11 = phi i32 [ %op.rdx29, %bb.i ], [ %i.aj, %bb.h ]
-  %i.bb = add i32 %.0.i11.i11, %.0812.i6          ; 2 uses
-  %indvars.iv.next.i12 = add nuw nsw i64 %indvars.iv.i5, 1 ; 2 uses
+  %i.bb = add i32 %.0.i11.i11, %.0812.i7          ; 2 uses
+  %indvars.iv.next.i12 = add nuw nsw i64 %indvars.iv.i6, 1 ; 2 uses
   %exitcond.not.i13 = icmp eq i64 %indvars.iv.next.i12, %i.ah
   br i1 %exitcond.not.i13, label %._crit_edge.i14, label %bb.h, !llvm.loop !197
 

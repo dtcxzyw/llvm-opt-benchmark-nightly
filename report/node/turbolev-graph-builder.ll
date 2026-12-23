@@ -205,9 +205,11 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 656
+  %.pre121 = load i8, ptr %3, align 1
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %.critedge
+  %5 = phi i8 [ %.pre121, %.lr.ph ], [ %6, %.critedge ] ; 9 uses
   %.sroa.060.098 = phi i32 [ %1, %.lr.ph ], [ %.sroa.060.5, %.critedge ] ; 16 uses
   %i.b = load ptr, ptr %i.a, align 8, !nonnull !397, !align !408
   %i.c = load ptr, ptr %i.b, align 8, !nonnull !397, !align !408
@@ -217,7 +219,6 @@ bb.b:                                             ; preds = %.lr.ph, %.critedge
   %i.g = zext i32 %.sroa.060.098 to i64
   %i.h = add i64 %i.f, %i.g
   %i.i = inttoptr i64 %i.h to ptr                 ; 13 uses
-  %5 = load i8, ptr %3, align 1                   ; 9 uses
   %i.j = load i8, ptr %i.i, align 4
   switch i8 %i.j, label %.critedge.thread83 [
     i8 75, label %bb.c
@@ -385,7 +386,7 @@ _ZNK2v88internal8compiler10turboshaft27MaybeRegisterRepresentation9bit_widthEv.e
 
 bb.t:                                             ; preds = %_ZNK2v88internal8compiler10turboshaft27MaybeRegisterRepresentation9bit_widthEv.exit.i
   %i.bq = trunc i64 %i.bm to i8
-  %i.br = add i8 %5, %i.bq
+  %i.br = add i8 %5, %i.bq                        ; 2 uses
   store i8 %i.br, ptr %3, align 1
   br label %.critedge, !llvm.loop !5498
 
@@ -470,9 +471,11 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ac
   store i32 %i.cw, ptr %2, align 4
+  %.pre = load i8, ptr %3, align 1
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.t, %bb.ad
+  %6 = phi i8 [ %i.br, %bb.t ], [ %.pre, %bb.ad ]
   %.sroa.060.5.in = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %.sroa.060.5 = load i32, ptr %.sroa.060.5.in, align 4 ; 2 uses
   %.not91 = icmp eq i32 %.sroa.060.5, -1

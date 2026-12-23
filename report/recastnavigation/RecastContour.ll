@@ -205,7 +205,7 @@ bb.et:                                            ; preds = %.thread135.i, %.lr.
   %i.bjy = load ptr, ptr %i.bjr, align 8, !tbaa !139
   %i.bjz = shl nsw i32 %.0105183.i, 2
   %i.bka = sext i32 %i.bjz to i64
-  %i.bkb = getelementptr inbounds [4 x i8], ptr %i.bjy, i64 %i.bka ; 5 uses
+  %i.bkb = getelementptr inbounds [4 x i8], ptr %i.bjy, i64 %i.bka ; 6 uses
   %i.bkc = load i32, ptr %i.bjn, align 8, !tbaa !141 ; 4 uses
   %i.bkd = icmp sgt i32 %i.bkc, 0
   br i1 %i.bkd, label %.lr.ph170.i, label %._crit_edge171.thread.i
@@ -301,7 +301,11 @@ _ZL6inConeiiPKiS0_.exit.thread.peel.i:            ; preds = %.split.peel.i, %_ZL
 
 _ZL6inConeiiPKiS0_.exit.thread131.peel.i:         ; preds = %_ZL6inConeiiPKiS0_.exit.thread.peel.i, %.split.peel.i, %bb.ev, %_ZL6inConeiiPKiS0_.exit.peel.i
   %.1.peel.i = phi i32 [ 1, %_ZL6inConeiiPKiS0_.exit.thread.peel.i ], [ 0, %_ZL6inConeiiPKiS0_.exit.peel.i ], [ 0, %.split.peel.i ], [ 0, %bb.ev ] ; 2 uses
-  br i1 %.not239.i, label %._crit_edge171.i, label %.peel.next.i.a
+  br i1 %.not239.i, label %._crit_edge171.i, label %.peel.next.i
+
+.peel.next.i:                                     ; preds = %_ZL6inConeiiPKiS0_.exit.thread131.peel.i
+  %.pre219.i = load i32, ptr %i.bkb, align 4, !tbaa !12
+  br label %.peel.next.i.a
 
 ._crit_edge171.i:                                 ; preds = %_ZL6inConeiiPKiS0_.exit.thread131.i, %_ZL6inConeiiPKiS0_.exit.thread131.peel.i
   %.0103.lcssa.i = phi i32 [ %.1.peel.i, %_ZL6inConeiiPKiS0_.exit.thread131.peel.i ], [ %.1.i386, %_ZL6inConeiiPKiS0_.exit.thread131.i ] ; 3 uses
@@ -317,9 +321,10 @@ _ZL6inConeiiPKiS0_.exit.thread131.peel.i:         ; preds = %_ZL6inConeiiPKiS0_.
   %wide.trip.count215.i = zext nneg i32 %.0103.lcssa.i to i64
   br label %bb.ez
 
-.peel.next.i.a:                                   ; preds = %_ZL6inConeiiPKiS0_.exit.thread131.peel.i, %_ZL6inConeiiPKiS0_.exit.thread131.i
-  %indvars.iv202.i = phi i64 [ %indvars.iv.next203.i, %_ZL6inConeiiPKiS0_.exit.thread131.i ], [ 1, %_ZL6inConeiiPKiS0_.exit.thread131.peel.i ] ; 3 uses
-  %.0103167.i = phi i32 [ %.1.i386, %_ZL6inConeiiPKiS0_.exit.thread131.i ], [ %.1.peel.i, %_ZL6inConeiiPKiS0_.exit.thread131.peel.i ] ; 5 uses
+.peel.next.i.a:                                   ; preds = %_ZL6inConeiiPKiS0_.exit.thread131.i, %.peel.next.i
+  %6 = phi i32 [ %.pre219.i, %.peel.next.i ], [ %7, %_ZL6inConeiiPKiS0_.exit.thread131.i ] ; 8 uses
+  %indvars.iv202.i = phi i64 [ 1, %.peel.next.i ], [ %indvars.iv.next203.i, %_ZL6inConeiiPKiS0_.exit.thread131.i ] ; 3 uses
+  %.0103167.i = phi i32 [ %.1.peel.i, %.peel.next.i ], [ %.1.i386, %_ZL6inConeiiPKiS0_.exit.thread131.i ] ; 5 uses
   %.idx.i385 = shl nuw nsw i64 %indvars.iv202.i, 4
   %i.bmj = getelementptr inbounds nuw i8, ptr %i.bke, i64 %.idx.i385 ; 2 uses
   %indvars.iv.next203.i = add nuw nsw i64 %indvars.iv202.i, 1 ; 4 uses
@@ -350,12 +355,11 @@ _ZL6inConeiiPKiS0_.exit.thread131.peel.i:         ; preds = %_ZL6inConeiiPKiS0_.
   %.neg8.i.i.i.i = mul i32 %.neg.i.i.i.i, %i.bne
   %i.bnh = add i32 %.neg8.i.i.i.i, %i.bnc
   %i.bni = icmp slt i32 %i.bnh, 1
-  %6 = load i32, ptr %i.bkb, align 4, !tbaa !12   ; 5 uses
   %i.bnj = sub nsw i32 %6, %i.bmu                 ; 2 uses
   br i1 %i.bni, label %bb.ew, label %bb.ex
 
 bb.ew:                                            ; preds = %.peel.next.i.a
-  %i.bnk = mul nsw i32 %i.bnj, %.neg.i.i.i.i
+  %i.bnk = mul nsw i32 %.neg.i.i.i.i, %i.bnj
   %i.bnl = sub nsw i32 %i.bmv, %i.bmu
   %i.bnm = load i32, ptr %i.bkf, align 4, !tbaa !12 ; 3 uses
   %.neg.i.i23.i.i = sub i32 %i.bng, %i.bnm        ; 2 uses
@@ -377,7 +381,7 @@ bb.ew:                                            ; preds = %.peel.next.i.a
 
 bb.ex:                                            ; preds = %.peel.next.i.a
   %i.bnv = sub nsw i32 %i.bmy, %i.bng
-  %i.bnw = mul nsw i32 %i.bnj, %i.bnv
+  %i.bnw = mul nsw i32 %i.bnv, %i.bnj
   %i.bnx = sub nsw i32 %i.bnd, %i.bmu
   %i.bny = load i32, ptr %i.bkf, align 4, !tbaa !12 ; 3 uses
   %.neg.i.i27.i.i = sub i32 %i.bng, %i.bny        ; 3 uses
@@ -409,9 +413,11 @@ _ZL6inConeiiPKiS0_.exit.thread.i:                 ; preds = %_ZL6inConeiiPKiS0_.
   %i.bom = getelementptr inbounds nuw i8, ptr %i.boi, i64 4
   store i32 %i.bol, ptr %i.bom, align 4, !tbaa !16
   %i.bon = add nsw i32 %.0103167.i, 1
+  %.pre218.i = load i32, ptr %i.bkb, align 4, !tbaa !12
   br label %_ZL6inConeiiPKiS0_.exit.thread131.i
 
 _ZL6inConeiiPKiS0_.exit.thread131.i:              ; preds = %_ZL6inConeiiPKiS0_.exit.thread.i, %_ZL6inConeiiPKiS0_.exit.i, %.split.i387, %bb.ew
+  %7 = phi i32 [ %.pre218.i, %_ZL6inConeiiPKiS0_.exit.thread.i ], [ %6, %_ZL6inConeiiPKiS0_.exit.i ], [ %6, %.split.i387 ], [ %6, %bb.ew ]
   %.1.i386 = phi i32 [ %i.bon, %_ZL6inConeiiPKiS0_.exit.thread.i ], [ %.0103167.i, %_ZL6inConeiiPKiS0_.exit.i ], [ %.0103167.i, %.split.i387 ], [ %.0103167.i, %bb.ew ] ; 2 uses
   %exitcond206.not.i = icmp eq i64 %indvars.iv.next203.i, %i.bkg
   br i1 %exitcond206.not.i, label %._crit_edge171.i, label %.peel.next.i.a, !llvm.loop !54

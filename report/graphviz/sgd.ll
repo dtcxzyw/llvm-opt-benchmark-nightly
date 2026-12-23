@@ -204,7 +204,7 @@ bitarray_new.exit179.i:                           ; preds = %bb.ad
   br i1 %.not256.i, label %bitarray_reset.exit.i, label %.lr.ph254.i
 
 .lr.ph254.i:                                      ; preds = %bitarray_new.exit179.i, %bitarray_new.exit179.thread.i
-  %i.fs = phi ptr [ %i.fn, %bitarray_new.exit179.thread.i ], [ %i.fr, %bitarray_new.exit179.i ] ; 4 uses
+  %i.fs = phi ptr [ %i.fn, %bitarray_new.exit179.thread.i ], [ %i.fr, %bitarray_new.exit179.i ] ; 5 uses
   %i.ft = phi ptr [ %i.fk, %bitarray_new.exit179.thread.i ], [ %i.fq, %bitarray_new.exit179.i ] ; 5 uses
   %i.fu = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.fv = getelementptr inbounds nuw i8, ptr %3, i64 8
@@ -355,11 +355,12 @@ bb.an:                                            ; preds = %._crit_edge247.i, %
 
 .lr.ph241.preheader.i:                            ; preds = %bb.an
   %.pre266.i = load ptr, ptr %6, align 8
+  %.pre268.i = load i64, ptr %i.fs, align 8
   br label %.lr.ph241.i
 
 ._crit_edge242.i:                                 ; preds = %bb.ao
   %.pre268.i.a = load i64, ptr %i.hv, align 8, !tbaa !72 ; 2 uses
-  %i.ib = icmp ult i64 %.pre268.i.a, %i.jf
+  %i.ib = icmp ult i64 %.pre268.i.a, %9
   %i.ic = add nsw i32 %.1142.i, %.0147.lcssa.i
   %i.id = shl i32 %.1144.i, 1
   %i.ie = sub i32 %i.ic, %i.id
@@ -369,23 +370,23 @@ bb.an:                                            ; preds = %._crit_edge247.i, %
   br i1 %i.ib, label %bitarray_set.exit189.i, label %._crit_edge247.i
 
 .lr.ph241.i:                                      ; preds = %bb.ao, %.lr.ph241.preheader.i
-  %i.ih = phi i64 [ %i.jf, %bb.ao ], [ %i.hy, %.lr.ph241.preheader.i ]
+  %8 = phi i64 [ %9, %bb.ao ], [ %i.hy, %.lr.ph241.preheader.i ]
+  %i.ih = phi i64 [ %i.jf, %bb.ao ], [ %.pre268.i, %.lr.ph241.preheader.i ] ; 3 uses
   %i.ii = phi ptr [ %i.jg, %bb.ao ], [ %.pre266.i, %.lr.ph241.preheader.i ] ; 4 uses
   %.0140239.i = phi i64 [ %i.jh, %bb.ao ], [ %i.hw, %.lr.ph241.preheader.i ] ; 2 uses
   %.0141238.i = phi i32 [ %.1142.i, %bb.ao ], [ 0, %.lr.ph241.preheader.i ] ; 2 uses
   %.0143237.i = phi i32 [ %.1144.i, %bb.ao ], [ 0, %.lr.ph241.preheader.i ] ; 2 uses
   %i.ij = getelementptr inbounds nuw [8 x i8], ptr %i.go, i64 %.0140239.i
-  %8 = load i64, ptr %i.ij, align 8, !tbaa !72    ; 2 uses
-  %i.ik = load i64, ptr %i.fs, align 8            ; 2 uses
+  %i.ik = load i64, ptr %i.ij, align 8, !tbaa !72 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   store ptr %i.ii, ptr %3, align 8
-  store i64 %i.ik, ptr %i.fv, align 8
-  %i.il = icmp ult i64 %i.ik, 65                  ; 2 uses
+  store i64 %i.ih, ptr %i.fv, align 8
+  %i.il = icmp ult i64 %i.ih, 65                  ; 2 uses
   %.0.i184.i = select i1 %i.il, ptr %3, ptr %i.ii
-  %i.im = lshr i64 %8, 3                          ; 3 uses
+  %i.im = lshr i64 %i.ik, 3                       ; 3 uses
   %i.in = getelementptr inbounds nuw i8, ptr %.0.i184.i, i64 %i.im
   %i.io = load i8, ptr %i.in, align 1, !tbaa !28
-  %i.ip = trunc i64 %8 to i8
+  %i.ip = trunc i64 %i.ik to i8
   %i.iq = and i8 %i.ip, 7                         ; 3 uses
   %i.ir = lshr i8 %i.io, %i.iq
   %i.is = trunc i8 %i.ir to i1
@@ -414,16 +415,18 @@ bitarray_set.exit186.i:                           ; preds = %.lr.ph241.i
   %i.je = zext nneg i8 %i.jd to i32
   %spec.select161.i = add nsw i32 %.0143237.i, %i.je
   %.pre265.i = load ptr, ptr %6, align 8
+  %.pre267.i = load i64, ptr %i.fs, align 8
   %.pre267.i.a = load i64, ptr %i.hx, align 8, !tbaa !72
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bitarray_set.exit186.i, %.lr.ph241.i
-  %i.jf = phi i64 [ %i.ih, %.lr.ph241.i ], [ %.pre267.i.a, %bitarray_set.exit186.i ] ; 3 uses
+  %9 = phi i64 [ %8, %.lr.ph241.i ], [ %.pre267.i.a, %bitarray_set.exit186.i ] ; 3 uses
+  %i.jf = phi i64 [ %i.ih, %.lr.ph241.i ], [ %.pre267.i, %bitarray_set.exit186.i ]
   %i.jg = phi ptr [ %i.ii, %.lr.ph241.i ], [ %.pre265.i, %bitarray_set.exit186.i ]
   %.1144.i = phi i32 [ %.0143237.i, %.lr.ph241.i ], [ %spec.select161.i, %bitarray_set.exit186.i ] ; 2 uses
   %.1142.i = phi i32 [ %.0141238.i, %.lr.ph241.i ], [ %i.ix, %bitarray_set.exit186.i ] ; 2 uses
   %i.jh = add nuw i64 %.0140239.i, 1              ; 2 uses
-  %i.ji = icmp ult i64 %i.jh, %i.jf
+  %i.ji = icmp ult i64 %i.jh, %9
   br i1 %i.ji, label %.lr.ph241.i, label %._crit_edge242.i, !llvm.loop !14
 
 ._crit_edge247.i:                                 ; preds = %bitarray_set.exit189.i, %._crit_edge242.i, %._crit_edge242.thread.i

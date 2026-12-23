@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
   %.03247.i = phi i64 [ %.us-phi46.i, %._crit_edge44.i ], [ 0, %bb.d ] ; 2 uses
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %.03148.i ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8 ; 2 uses
-  %i.ag = load i64, ptr %i.ae, align 8, !tbaa !28
+  %i.ag = load i64, ptr %i.ae, align 8, !tbaa !28 ; 2 uses
   %i.ah = load i64, ptr %i.af, align 8, !tbaa !28 ; 3 uses
   %i.ai = icmp slt i64 %i.ag, %i.ah
   br i1 %i.ai, label %.lr.ph43.split.i, label %._crit_edge44.i
@@ -217,27 +217,32 @@ bb.d:                                             ; preds = %bb.c
   br i1 %exitcond52.not.i, label %_ZN6casadi11casadi_kronIxEEvPKT_PKxS3_S5_PS1_.exit, label %.preheader.i, !llvm.loop !1291
 
 .lr.ph43.split.i:                                 ; preds = %.preheader.i, %._crit_edge39.i
-  %i.ak = phi i64 [ %i.as, %._crit_edge39.i ], [ %i.ah, %.preheader.i ] ; 3 uses
-  %i.al = phi i64 [ %i.at, %._crit_edge39.i ], [ %i.ah, %.preheader.i ] ; 3 uses
-  %.03042.i.a = phi i64 [ %i.au, %._crit_edge39.i ], [ 0, %.preheader.i ] ; 2 uses
-  %.141.i.a = phi i64 [ %.2.lcssa.i, %._crit_edge39.i ], [ %.03247.i, %.preheader.i ] ; 3 uses
-  %5 = load i64, ptr %i.ae, align 8, !tbaa !28    ; 2 uses
-  %i.am = icmp slt i64 %5, %i.al
+  %i.ak = phi i64 [ %5, %._crit_edge39.i ], [ %i.ah, %.preheader.i ] ; 3 uses
+  %i.al = phi i64 [ %i.as, %._crit_edge39.i ], [ %i.ah, %.preheader.i ] ; 3 uses
+  %.03042.i.a = phi i64 [ %i.at, %._crit_edge39.i ], [ %i.ag, %.preheader.i ] ; 4 uses
+  %.141.i.a = phi i64 [ %i.au, %._crit_edge39.i ], [ 0, %.preheader.i ] ; 2 uses
+  %.141.i = phi i64 [ %.2.lcssa.i, %._crit_edge39.i ], [ %.03247.i, %.preheader.i ] ; 3 uses
+  %i.am = icmp slt i64 %.03042.i.a, %i.al
   br i1 %i.am, label %.lr.ph38.i, label %._crit_edge39.i
 
 .lr.ph38.i:                                       ; preds = %.lr.ph43.split.i
-  %i.an = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %.03042.i.a ; 3 uses
+  %i.an = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %.141.i.a ; 3 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8 ; 2 uses
   %i.ap = load i64, ptr %i.an, align 8, !tbaa !28 ; 2 uses
   %i.aq = load i64, ptr %i.ao, align 8, !tbaa !28 ; 2 uses
   %i.ar = icmp slt i64 %i.ap, %i.aq
   br i1 %i.ar, label %.lr.ph38.split.i, label %._crit_edge39.i
 
-._crit_edge39.i:                                  ; preds = %._crit_edge.i, %.lr.ph38.i, %.lr.ph43.split.i
-  %i.as = phi i64 [ %i.ak, %.lr.ph43.split.i ], [ %i.ak, %.lr.ph38.i ], [ %i.bb, %._crit_edge.i ]
-  %i.at = phi i64 [ %i.al, %.lr.ph43.split.i ], [ %i.al, %.lr.ph38.i ], [ %i.bb, %._crit_edge.i ]
-  %.2.lcssa.i = phi i64 [ %.141.i.a, %.lr.ph43.split.i ], [ %.141.i.a, %.lr.ph38.i ], [ %.3.lcssa.i, %._crit_edge.i ] ; 2 uses
-  %i.au = add nuw nsw i64 %.03042.i.a, 1          ; 2 uses
+._crit_edge39.loopexit.i:                         ; preds = %._crit_edge.i
+  %.pre.i = load i64, ptr %i.ae, align 8, !tbaa !28
+  br label %._crit_edge39.i
+
+._crit_edge39.i:                                  ; preds = %._crit_edge39.loopexit.i, %.lr.ph38.i, %.lr.ph43.split.i
+  %5 = phi i64 [ %i.ak, %.lr.ph43.split.i ], [ %i.bb, %._crit_edge39.loopexit.i ], [ %i.ak, %.lr.ph38.i ]
+  %i.as = phi i64 [ %i.al, %.lr.ph43.split.i ], [ %i.bb, %._crit_edge39.loopexit.i ], [ %i.al, %.lr.ph38.i ]
+  %i.at = phi i64 [ %.03042.i.a, %.lr.ph43.split.i ], [ %.pre.i, %._crit_edge39.loopexit.i ], [ %.03042.i.a, %.lr.ph38.i ]
+  %.2.lcssa.i = phi i64 [ %.141.i, %.lr.ph43.split.i ], [ %.3.lcssa.i, %._crit_edge39.loopexit.i ], [ %.141.i, %.lr.ph38.i ] ; 2 uses
+  %i.au = add nuw nsw i64 %.141.i.a, 1            ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.au, %i.aa
   br i1 %exitcond.not.i, label %._crit_edge44.i, label %.lr.ph43.split.i, !llvm.loop !1292
 
@@ -245,8 +250,8 @@ bb.d:                                             ; preds = %bb.c
   %i.av = phi i64 [ %i.bb, %._crit_edge.i ], [ %i.ak, %.lr.ph38.i ]
   %i.aw = phi i64 [ %i.bc, %._crit_edge.i ], [ %i.aq, %.lr.ph38.i ] ; 2 uses
   %i.ax = phi i64 [ %i.bd, %._crit_edge.i ], [ %i.ap, %.lr.ph38.i ] ; 3 uses
-  %.02936.i = phi i64 [ %i.be, %._crit_edge.i ], [ %5, %.lr.ph38.i ] ; 2 uses
-  %.235.i = phi i64 [ %.3.lcssa.i, %._crit_edge.i ], [ %.141.i.a, %.lr.ph38.i ] ; 2 uses
+  %.02936.i = phi i64 [ %i.be, %._crit_edge.i ], [ %.03042.i.a, %.lr.ph38.i ] ; 2 uses
+  %.235.i = phi i64 [ %.3.lcssa.i, %._crit_edge.i ], [ %.141.i, %.lr.ph38.i ] ; 2 uses
   %i.ay = getelementptr inbounds [8 x i8], ptr %i.r, i64 %.02936.i
   %i.az = load i64, ptr %i.ay, align 8, !tbaa !28
   %i.ba = icmp slt i64 %i.ax, %i.aw
@@ -264,7 +269,7 @@ bb.d:                                             ; preds = %bb.c
   %.3.lcssa.i = phi i64 [ %.235.i, %.lr.ph38.split.i ], [ %i.bj, %._crit_edge.loopexit.i ] ; 2 uses
   %i.be = add nsw i64 %.02936.i, 1                ; 2 uses
   %i.bf = icmp slt i64 %i.be, %i.bb
-  br i1 %i.bf, label %.lr.ph38.split.i, label %._crit_edge39.i, !llvm.loop !1293
+  br i1 %i.bf, label %.lr.ph38.split.i, label %._crit_edge39.loopexit.i, !llvm.loop !1293
 
 .lr.ph.i:                                         ; preds = %.lr.ph38.split.i, %.lr.ph.i
   %.034.i = phi i64 [ %i.bl, %.lr.ph.i ], [ %i.ax, %.lr.ph38.split.i ] ; 2 uses

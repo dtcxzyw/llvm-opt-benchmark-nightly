@@ -205,20 +205,21 @@ bb.a:
   br i1 %i.h, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre33 = load i32, ptr %0, align 4, !tbaa !2532
   %i.m = or disjoint i64 %i.k, 1                  ; 2 uses
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.m
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.l
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.d
+  %4 = phi i32 [ %5, %bb.d ], [ %.pre33, %.lr.ph.split.us.preheader ] ; 3 uses
   %.011.us = phi ptr [ %i.ak, %bb.d ], [ %1, %.lr.ph.split.us.preheader ] ; 3 uses
-  %4 = load i32, ptr %.011.us, align 4, !tbaa !2532 ; 3 uses
-  %i.p = load i32, ptr %0, align 4, !tbaa !2532   ; 2 uses
-  %i.q = icmp ult i32 %4, %i.p
+  %i.p = load i32, ptr %.011.us, align 4, !tbaa !2532 ; 3 uses
+  %i.q = icmp ult i32 %i.p, %4
   br i1 %i.q, label %.lr.ph.i.i.preheader.us, label %bb.d
 
 .lr.ph.i.i.preheader.us:                          ; preds = %.lr.ph.split.us
-  store i32 %i.p, ptr %.011.us, align 4, !tbaa !469
+  store i32 %4, ptr %.011.us, align 4, !tbaa !469
   br label %.lr.ph.i.i.us
 
 .lr.ph.i.i.us:                                    ; preds = %.lr.ph.i.i.preheader.us, %.lr.ph.i.i.us
@@ -259,7 +260,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i.loo
   %.018.i.i910.i.us = lshr i64 %.018.in.i.i.i.us, 1 ; 3 uses
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.018.i.i910.i.us
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !2532 ; 2 uses
-  %i.ah = icmp ult i32 %i.ag, %4
+  %i.ah = icmp ult i32 %i.ag, %i.p
   br i1 %i.ah, label %bb.c, label %_ZSt10__pop_heapIPN7openvdb5v13_010PointIndexIjLj1EEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_4tree8LeafNodeIS3_Lj3EE9medianAllES4_EUlRKT_RKT0_E_EEEvSB_SB_SB_RSE_.exit.us
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.us
@@ -271,10 +272,12 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.us
 _ZSt10__pop_heapIPN7openvdb5v13_010PointIndexIjLj1EEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_4tree8LeafNodeIS3_Lj3EE9medianAllES4_EUlRKT_RKT0_E_EEEvSB_SB_SB_RSE_.exit.us: ; preds = %.lr.ph.i.i.i.us, %bb.c, %bb.b
   %.013.lcssa.i.i.i.us = phi i64 [ 0, %bb.b ], [ %.01317.i.i.i.us, %.lr.ph.i.i.i.us ], [ 0, %bb.c ]
   %i.aj = getelementptr inbounds [4 x i8], ptr %0, i64 %.013.lcssa.i.i.i.us
-  store i32 %4, ptr %i.aj, align 4, !tbaa !469
+  store i32 %i.p, ptr %i.aj, align 4, !tbaa !469
+  %.pre32 = load i32, ptr %0, align 4, !tbaa !2532
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZSt10__pop_heapIPN7openvdb5v13_010PointIndexIjLj1EEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_4tree8LeafNodeIS3_Lj3EE9medianAllES4_EUlRKT_RKT0_E_EEEvSB_SB_SB_RSE_.exit.us, %.lr.ph.split.us
+  %5 = phi i32 [ %.pre32, %_ZSt10__pop_heapIPN7openvdb5v13_010PointIndexIjLj1EEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_4tree8LeafNodeIS3_Lj3EE9medianAllES4_EUlRKT_RKT0_E_EEEvSB_SB_SB_RSE_.exit.us ], [ %4, %.lr.ph.split.us ]
   %i.ak = getelementptr inbounds nuw i8, ptr %.011.us, i64 4 ; 2 uses
   %i.al = icmp ult ptr %i.ak, %2
   br i1 %i.al, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !6944
@@ -677,16 +680,17 @@ bb.a:
   br i1 %i.h, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre34 = load i32, ptr %0, align 4, !tbaa !2532
   %i.m = or disjoint i64 %i.k, 1                  ; 2 uses
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.m
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.l
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.e
+  %4 = phi i32 [ %5, %bb.e ], [ %.pre34, %.lr.ph.split.us.preheader ] ; 2 uses
   %.011.us = phi ptr [ %i.aq, %bb.e ], [ %1, %.lr.ph.split.us.preheader ] ; 4 uses
-  %4 = load i32, ptr %.011.us, align 4, !tbaa !2532
-  %i.p = load i32, ptr %0, align 4, !tbaa !2532
-  %i.q = icmp ult i32 %4, %i.p
+  %i.p = load i32, ptr %.011.us, align 4, !tbaa !2532
+  %i.q = icmp ult i32 %i.p, %4
   br i1 %i.q, label %.lr.ph.i.i.preheader.us, label %bb.e
 
 .lr.ph.i.i.preheader.us:                          ; preds = %.lr.ph.split.us
@@ -752,9 +756,11 @@ _ZSt10__pop_heapIPN7openvdb5v13_04tree9NodeUnionINS1_10PointIndexIjLj1EEENS1_6po
   %.013.lcssa.i.i.i.us = phi i64 [ 0, %bb.b ], [ %.01317.i.i.i.us, %bb.c ], [ 0, %bb.d ]
   %i.ap = getelementptr inbounds [8 x i8], ptr %0, i64 %.013.lcssa.i.i.i.us
   store i64 %i.ao, ptr %i.ap, align 8, !tbaa !490
+  %.pre33 = load i32, ptr %0, align 8, !tbaa !2532
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZSt10__pop_heapIPN7openvdb5v13_04tree9NodeUnionINS1_10PointIndexIjLj1EEENS1_6points17PointDataLeafNodeIS5_Lj3EEEvEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_5tools16TolerancePruneOpINS2_4TreeINS2_8RootNodeINS2_12InternalNodeINSI_IS8_Lj4EEELj5EEEEEEELj0EE6medianISJ_EENT_9ValueTypeERSP_EUlRKS9_ST_E_EEEvSP_SP_SP_RT0_.exit.us, %.lr.ph.split.us
+  %5 = phi i32 [ %.pre33, %_ZSt10__pop_heapIPN7openvdb5v13_04tree9NodeUnionINS1_10PointIndexIjLj1EEENS1_6points17PointDataLeafNodeIS5_Lj3EEEvEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_5tools16TolerancePruneOpINS2_4TreeINS2_8RootNodeINS2_12InternalNodeINSI_IS8_Lj4EEELj5EEEEEEELj0EE6medianISJ_EENT_9ValueTypeERSP_EUlRKS9_ST_E_EEEvSP_SP_SP_RT0_.exit.us ], [ %4, %.lr.ph.split.us ]
   %i.aq = getelementptr inbounds nuw i8, ptr %.011.us, i64 8 ; 2 uses
   %i.ar = icmp ult ptr %i.aq, %2
   br i1 %i.ar, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !6964
@@ -1157,16 +1163,17 @@ bb.a:
   br i1 %i.h, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre34 = load i32, ptr %0, align 4, !tbaa !2532
   %i.m = or disjoint i64 %i.k, 1                  ; 2 uses
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.m
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.l
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.e
+  %4 = phi i32 [ %5, %bb.e ], [ %.pre34, %.lr.ph.split.us.preheader ] ; 2 uses
   %.011.us = phi ptr [ %i.aq, %bb.e ], [ %1, %.lr.ph.split.us.preheader ] ; 4 uses
-  %4 = load i32, ptr %.011.us, align 4, !tbaa !2532
-  %i.p = load i32, ptr %0, align 4, !tbaa !2532
-  %i.q = icmp ult i32 %4, %i.p
+  %i.p = load i32, ptr %.011.us, align 4, !tbaa !2532
+  %i.q = icmp ult i32 %i.p, %4
   br i1 %i.q, label %.lr.ph.i.i.preheader.us, label %bb.e
 
 .lr.ph.i.i.preheader.us:                          ; preds = %.lr.ph.split.us
@@ -1232,9 +1239,11 @@ _ZSt10__pop_heapIPN7openvdb5v13_04tree9NodeUnionINS1_10PointIndexIjLj1EEENS2_12I
   %.013.lcssa.i.i.i.us = phi i64 [ 0, %bb.b ], [ %.01317.i.i.i.us, %bb.c ], [ 0, %bb.d ]
   %i.ap = getelementptr inbounds [8 x i8], ptr %0, i64 %.013.lcssa.i.i.i.us
   store i64 %i.ao, ptr %i.ap, align 8, !tbaa !490
+  %.pre33 = load i32, ptr %0, align 8, !tbaa !2532
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZSt10__pop_heapIPN7openvdb5v13_04tree9NodeUnionINS1_10PointIndexIjLj1EEENS2_12InternalNodeINS1_6points17PointDataLeafNodeIS5_Lj3EEELj4EEEvEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_5tools16TolerancePruneOpINS2_4TreeINS2_8RootNodeINS6_ISA_Lj5EEEEEEELj0EE6medianISK_EENT_9ValueTypeERSP_EUlRKSB_ST_E_EEEvSP_SP_SP_RT0_.exit.us, %.lr.ph.split.us
+  %5 = phi i32 [ %.pre33, %_ZSt10__pop_heapIPN7openvdb5v13_04tree9NodeUnionINS1_10PointIndexIjLj1EEENS2_12InternalNodeINS1_6points17PointDataLeafNodeIS5_Lj3EEELj4EEEvEEN9__gnu_cxx5__ops15_Iter_comp_iterIZNKS1_5tools16TolerancePruneOpINS2_4TreeINS2_8RootNodeINS6_ISA_Lj5EEEEEEELj0EE6medianISK_EENT_9ValueTypeERSP_EUlRKSB_ST_E_EEEvSP_SP_SP_RT0_.exit.us ], [ %4, %.lr.ph.split.us ]
   %i.aq = getelementptr inbounds nuw i8, ptr %.011.us, i64 8 ; 2 uses
   %i.ar = icmp ult ptr %i.aq, %2
   br i1 %i.ar, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !6974

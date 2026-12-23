@@ -81,7 +81,7 @@ bb.c:                                             ; preds = %bb.a, %bb.bj
 
 bb.d:                                             ; preds = %bb.c
   %i.u = getelementptr inbounds nuw [16 x i8], ptr %i.c, i64 %indvars.iv605 ; 5 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8 ; 9 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8 ; 10 uses
   %i.w = load i32, ptr %i.v, align 8, !tbaa !32   ; 2 uses
   %i.x = icmp eq i32 %i.w, 0
   br i1 %i.x, label %bb.bj, label %bb.e
@@ -484,8 +484,13 @@ _ZN4ojph5local8tag_tree4initEPhPjjNS_4sizeEi.exit332: ; preds = %bb.n, %_ZN4ojph
   br label %.preheader530
 
 .preheader533:                                    ; preds = %._crit_edge, %_ZN4ojph5local8tag_tree4initEPhPjjNS_4sizeEi.exit332
+  %.pre611 = phi i32 [ 0, %_ZN4ojph5local8tag_tree4initEPhPjjNS_4sizeEi.exit332 ], [ %i.js, %._crit_edge ]
   %.not273542 = icmp eq i32 %spec.select, 0
-  br i1 %.not273542, label %._crit_edge545, label %.lr.ph544.a
+  br i1 %.not273542, label %._crit_edge545, label %.lr.ph544
+
+.lr.ph544:                                        ; preds = %.preheader533
+  %.pre613 = load i32, ptr %i.v, align 8, !tbaa !32
+  br label %.lr.ph544.a
 
 .preheader530:                                    ; preds = %.preheader530.lr.ph, %._crit_edge
   %i.jo = phi i32 [ %i.jc, %.preheader530.lr.ph ], [ %i.js, %._crit_edge ]
@@ -505,7 +510,7 @@ _ZN4ojph5local8tag_tree4initEPhPjjNS_4sizeEi.exit332: ; preds = %bb.n, %_ZN4ojph
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader530
-  %i.js = phi i32 [ %.pre609, %._crit_edge.loopexit ], [ %i.jo, %.preheader530 ] ; 2 uses
+  %i.js = phi i32 [ %.pre609, %._crit_edge.loopexit ], [ %i.jo, %.preheader530 ] ; 3 uses
   %i.jt = phi i32 [ %i.km, %._crit_edge.loopexit ], [ 0, %.preheader530 ]
   %i.ju = getelementptr inbounds nuw [32 x i8], ptr %.0267535, i64 %i.jn
   %i.jv = add nuw i32 %.0266536, 1                ; 2 uses
@@ -551,16 +556,16 @@ bb.o:                                             ; preds = %.lr.ph, %bb.o
   %i.ku = icmp eq ptr %i.kt, null                 ; 2 uses
   br i1 %.not274, label %bb.t, label %bb.p
 
-.lr.ph544.a:                                      ; preds = %.preheader533, %._crit_edge541.split
-  %indvars.iv594 = phi i64 [ %indvars.iv.next595, %._crit_edge541.split ], [ 1, %.preheader533 ] ; 7 uses
-  %8 = load i32, ptr %i.y, align 4, !tbaa !33
+.lr.ph544.a:                                      ; preds = %.lr.ph544, %._crit_edge541.split
+  %8 = phi i32 [ %.pre613, %.lr.ph544 ], [ %10, %._crit_edge541.split ] ; 3 uses
+  %9 = phi i32 [ %.pre611, %.lr.ph544 ], [ %11, %._crit_edge541.split ] ; 3 uses
+  %indvars.iv594 = phi i64 [ 1, %.lr.ph544 ], [ %indvars.iv.next595, %._crit_edge541.split ] ; 7 uses
   %i.kv = trunc nuw nsw i64 %indvars.iv594 to i32 ; 8 uses
   %notmask = shl nsw i32 -1, %i.kv
   %i.kw = xor i32 %notmask, -1                    ; 2 uses
-  %i.kx = add i32 %8, %i.kw
+  %i.kx = add i32 %9, %i.kw
   %i.ky = lshr i32 %i.kx, %i.kv                   ; 2 uses
-  %9 = load i32, ptr %i.v, align 8, !tbaa !32
-  %i.kz = add i32 %9, %i.kw
+  %i.kz = add i32 %8, %i.kw
   %i.la = lshr i32 %i.kz, %i.kv                   ; 4 uses
   %.not584 = icmp eq i32 %i.ky, 0
   br i1 %.not584, label %._crit_edge541.split, label %.preheader529.lr.ph
@@ -963,7 +968,14 @@ begin_hunk_2_@_ZN4ojph5local8precinct16prepare_precinctEiPjPNS_21mem_elastic_all
   %i.bfd = icmp eq i64 %index.next940, %n.vec938
   br i1 %i.bfd, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.vector.body, !llvm.loop !91
 
-._crit_edge541.split:                             ; preds = %._crit_edge539, %.preheader529.lr.ph, %.lr.ph544.a
+._crit_edge541.split.loopexit:                    ; preds = %._crit_edge539
+  %.pre610 = load i32, ptr %i.y, align 4, !tbaa !33
+  %.pre612 = load i32, ptr %i.v, align 8, !tbaa !32
+  br label %._crit_edge541.split
+
+._crit_edge541.split:                             ; preds = %._crit_edge541.split.loopexit, %.preheader529.lr.ph, %.lr.ph544.a
+  %10 = phi i32 [ %.pre612, %._crit_edge541.split.loopexit ], [ %8, %.preheader529.lr.ph ], [ %8, %.lr.ph544.a ]
+  %11 = phi i32 [ %.pre610, %._crit_edge541.split.loopexit ], [ %9, %.preheader529.lr.ph ], [ %9, %.lr.ph544.a ]
   %indvars.iv.next595 = add nuw nsw i64 %indvars.iv594, 1 ; 2 uses
   %exitcond598.not = icmp eq i64 %indvars.iv.next595, %wide.trip.count40.i
   br i1 %exitcond598.not, label %._crit_edge545, label %.lr.ph544.a, !llvm.loop !92
@@ -971,7 +983,7 @@ begin_hunk_2_@_ZN4ojph5local8precinct16prepare_precinctEiPjPNS_21mem_elastic_all
 ._crit_edge539:                                   ; preds = %vec.epilog.scalar.ph
   %i.bfe = add nuw i32 %.0262540, 1               ; 2 uses
   %exitcond593.not = icmp eq i32 %i.bfe, %i.ky
-  br i1 %exitcond593.not, label %._crit_edge541.split, label %iter.check, !llvm.loop !93
+  br i1 %exitcond593.not, label %._crit_edge541.split.loopexit, label %iter.check, !llvm.loop !93
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.preheader, %vec.epilog.scalar.ph
   %indvars.iv590 = phi i64 [ %indvars.iv.next591, %vec.epilog.scalar.ph ], [ %indvars.iv590.ph, %vec.epilog.scalar.ph.preheader ] ; 2 uses

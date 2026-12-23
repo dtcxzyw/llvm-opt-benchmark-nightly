@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %.thread25, %.thread
   store ptr %i.be, ptr %i.bc, align 16, !tbaa !49
   %i.bf = getelementptr inbounds nuw i8, ptr %i.b, i64 72
   %i.bg = getelementptr inbounds nuw i8, ptr %i.be, i64 %i.z ; 3 uses
-  %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 16 ; 9 uses
+  %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 16 ; 10 uses
   store ptr %i.bh, ptr %i.bf, align 8, !tbaa !49
   store volatile i16 0, ptr %i.be, align 8, !tbaa !34
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bd, i64 24 ; 4 uses
@@ -608,21 +608,25 @@ _sp_copy.exit143.i:                               ; preds = %bb.al, %bb.ak
   %i.ki = phi i16 [ %.pre.i142.i, %bb.al ], [ 0, %bb.ak ] ; 2 uses
   store i16 %i.ki, ptr %i.be, align 8, !tbaa !40
   %i.kj = icmp sgt i32 %.1123.lcssa.i, -1
-  br i1 %i.kj, label %.lr.ph218.i, label %.thread285.i
+  br i1 %i.kj, label %.lr.ph218.i.preheader, label %.thread285.i
 
-.lr.ph218.i:                                      ; preds = %_sp_copy.exit143.i, %.thread173.i
-  %.0117217.i = phi i32 [ %.2.i, %.thread173.i ], [ 0, %_sp_copy.exit143.i ]
-  %.1119216.i.a = phi i32 [ %.2120.i, %.thread173.i ], [ 0, %_sp_copy.exit143.i ]
-  %.2124215.i.a = phi i32 [ %i.lm, %.thread173.i ], [ %.1123.lcssa.i, %_sp_copy.exit143.i ] ; 4 uses
-  %4 = lshr i32 %.2124215.i.a, 6                  ; 2 uses
-  %5 = load i16, ptr %i.bh, align 8, !tbaa !40
-  %i.kk = zext i16 %5 to i32
-  %i.kl = icmp samesign ult i32 %4, %i.kk
+.lr.ph218.i.preheader:                            ; preds = %_sp_copy.exit143.i
+  %.pre53 = load i16, ptr %i.bh, align 8, !tbaa !40
+  br label %.lr.ph218.i
+
+.lr.ph218.i:                                      ; preds = %.lr.ph218.i.preheader, %.thread173.i
+  %4 = phi i16 [ %6, %.thread173.i ], [ %.pre53, %.lr.ph218.i.preheader ] ; 2 uses
+  %.1119216.i.a = phi i32 [ %.2.i, %.thread173.i ], [ 0, %.lr.ph218.i.preheader ]
+  %.2124215.i.a = phi i32 [ %.2120.i, %.thread173.i ], [ 0, %.lr.ph218.i.preheader ]
+  %.2124215.i = phi i32 [ %i.lm, %.thread173.i ], [ %.1123.lcssa.i, %.lr.ph218.i.preheader ] ; 4 uses
+  %5 = lshr i32 %.2124215.i, 6                    ; 2 uses
+  %i.kk = zext i16 %4 to i32
+  %i.kl = icmp samesign ult i32 %5, %i.kk
   br i1 %i.kl, label %bb.am, label %sp_is_bit_set.exit146.i
 
 bb.am:                                            ; preds = %.lr.ph218.i
-  %i.km = and i32 %.2124215.i.a, 63
-  %i.kn = zext nneg i32 %4 to i64
+  %i.km = and i32 %.2124215.i, 63
+  %i.kn = zext nneg i32 %5 to i64
   %i.ko = getelementptr inbounds nuw [8 x i8], ptr %i.bl, i64 %i.kn
   %i.kp = load i64, ptr %i.ko, align 8, !tbaa !36
   %i.kq = zext nneg i32 %i.km to i64
@@ -633,8 +637,8 @@ bb.am:                                            ; preds = %.lr.ph218.i
 
 sp_is_bit_set.exit146.i:                          ; preds = %bb.am, %.lr.ph218.i
   %.0.i145.i = phi i32 [ %i.kt, %bb.am ], [ 0, %.lr.ph218.i ] ; 3 uses
-  %i.ku = add nsw i32 %.0.i145.i, %.1119216.i.a   ; 4 uses
-  %i.kv = add nsw i32 %.0117217.i, 1              ; 2 uses
+  %i.ku = add nsw i32 %.0.i145.i, %.2124215.i.a   ; 4 uses
+  %i.kv = add nsw i32 %.1119216.i.a, 1            ; 2 uses
   %i.kw = icmp eq i32 %i.ku, 8
   br i1 %i.kw, label %bb.ao, label %bb.an
 
@@ -673,13 +677,15 @@ bb.ap:                                            ; preds = %.lr.ph212.i
 
 bb.aq:                                            ; preds = %.loopexit293.i
   tail call fastcc void @_sp_mont_red(ptr noundef nonnull %i.be, ptr noundef nonnull readonly %1, i64 noundef %3, i32 noundef 0)
+  %.pre = load i16, ptr %i.bh, align 8, !tbaa !40
   br label %.thread173.i
 
 .thread173.i:                                     ; preds = %bb.aq, %bb.an
+  %6 = phi i16 [ %4, %bb.an ], [ %.pre, %bb.aq ]
   %.2120.i = phi i32 [ %i.ku, %bb.an ], [ 0, %bb.aq ] ; 3 uses
   %.2.i = phi i32 [ %i.kv, %bb.an ], [ %i.kz, %bb.aq ] ; 3 uses
-  %i.lm = add nsw i32 %.2124215.i.a, -1
-  %i.ln = icmp sgt i32 %.2124215.i.a, 0
+  %i.lm = add nsw i32 %.2124215.i, -1
+  %i.ln = icmp sgt i32 %.2124215.i, 0
   br i1 %i.ln, label %.lr.ph218.i, label %.preheader.i, !llvm.loop !147
 
 .preheader.i:                                     ; preds = %.thread173.i
@@ -1082,7 +1088,7 @@ bb.a:
   br i1 %or.cond3.not, label %bb.b, label %.loopexit
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load i16, ptr %0, align 8, !tbaa !40
+  %i.d = load i16, ptr %0, align 8, !tbaa !40     ; 2 uses
   %i.e = icmp ne i16 %i.d, 0
   %i.f = icmp ne i32 %2, 0
   %or.cond = and i1 %i.e, %i.f
@@ -1094,9 +1100,9 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %.loopexit45
+  %3 = phi i16 [ %i.d, %.lr.ph ], [ %.pre, %.loopexit45 ]
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next62, %.loopexit45 ] ; 4 uses
   %.03351 = phi i32 [ %i.g, %.lr.ph ], [ %indvars.iv.next.7, %.loopexit45 ] ; 6 uses
-  %3 = load i16, ptr %0, align 8, !tbaa !40
   %i.i = zext i16 %3 to i64
   %i.j = icmp samesign ult i64 %indvars.iv, %i.i
   br i1 %i.j, label %bb.d, label %.lr.ph58.preheader.loopexit
@@ -1187,6 +1193,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.ay, label %.loopexit45.thread, label %.loopexit45
 
 .loopexit45:                                      ; preds = %bb.k
+  %.pre = load i16, ptr %0, align 8, !tbaa !40
   %indvars.iv.next.7 = add nsw i32 %.03351, -8
   %indvars.iv.next62 = add nuw nsw i64 %indvars.iv, 1
   %i.az = icmp sgt i32 %.03351, 7

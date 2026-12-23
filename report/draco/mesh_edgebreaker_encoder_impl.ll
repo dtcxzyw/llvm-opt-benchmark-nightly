@@ -205,7 +205,7 @@ bb.a:
   %i.g = sub i64 %i.e, %i.f
   %i.h = sdiv exact i64 %i.g, 12                  ; 3 uses
   %i.i = trunc i64 %i.h to i32                    ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !138
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 88
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !266
@@ -223,7 +223,7 @@ bb.b:                                             ; preds = %.preheader
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !266
   %i.r = and i64 %i.h, 4294967295
   %i.s = tail call noundef zeroext i1 @_ZN5draco13EncoderBuffer16StartBitEncodingElb(ptr noundef nonnull align 8 dereferenceable(41) %i.q, i64 noundef %i.r, i1 noundef zeroext false) ; 0 uses
-  %i.t = load ptr, ptr %i.j, align 8, !tbaa !138
+  %i.t = load ptr, ptr %i.j, align 8, !tbaa !138  ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 88
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !266  ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 32
@@ -256,8 +256,7 @@ bb.b:                                             ; preds = %.preheader
   br i1 %exitcond.not, label %bb.b, label %.preheader, !llvm.loop !567
 
 .split24.us.loopexit:                             ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
-  %.pre = load ptr, ptr %i.j, align 8, !tbaa !138
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 88
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 88
   %.pre32 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !266
   br label %.split24.us
 
@@ -267,8 +266,8 @@ bb.b:                                             ; preds = %.preheader
   br label %bb.c
 
 .split:                                           ; preds = %bb.b, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
+  %1 = phi ptr [ %2, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ], [ %i.t, %bb.b ] ; 2 uses
   %indvars.iv27 = phi i64 [ %indvars.iv.next28, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ], [ 0, %bb.b ] ; 2 uses
-  %1 = load ptr, ptr %i.j, align 8, !tbaa !138
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !266 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 32
@@ -308,9 +307,11 @@ _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit: ; preds
   %i.bv = load i64, ptr %i.be, align 8, !tbaa !312
   %i.bw = add i64 %i.bv, 1
   store i64 %i.bw, ptr %i.be, align 8, !tbaa !312
+  %.pre = load ptr, ptr %i.j, align 8, !tbaa !138
   br label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
 
 _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit: ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit, %.split
+  %2 = phi ptr [ %.pre, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit ], [ %1, %.split ] ; 2 uses
   %indvars.iv.next28 = add nuw nsw i64 %indvars.iv27, 1 ; 2 uses
   %exitcond31.not = icmp eq i64 %indvars.iv.next28, %wide.trip.count
   br i1 %exitcond31.not, label %.split24.us.loopexit, label %.split, !llvm.loop !568
@@ -713,7 +714,7 @@ bb.a:
   %i.g = sub i64 %i.e, %i.f
   %i.h = sdiv exact i64 %i.g, 12                  ; 3 uses
   %i.i = trunc i64 %i.h to i32                    ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !332
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 88
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !266
@@ -731,7 +732,7 @@ bb.b:                                             ; preds = %.preheader
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !266
   %i.r = and i64 %i.h, 4294967295
   %i.s = tail call noundef zeroext i1 @_ZN5draco13EncoderBuffer16StartBitEncodingElb(ptr noundef nonnull align 8 dereferenceable(41) %i.q, i64 noundef %i.r, i1 noundef zeroext false) ; 0 uses
-  %i.t = load ptr, ptr %i.j, align 8, !tbaa !332
+  %i.t = load ptr, ptr %i.j, align 8, !tbaa !332  ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 88
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !266  ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 32
@@ -764,8 +765,7 @@ bb.b:                                             ; preds = %.preheader
   br i1 %exitcond.not, label %bb.b, label %.preheader, !llvm.loop !728
 
 .split24.us.loopexit:                             ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
-  %.pre = load ptr, ptr %i.j, align 8, !tbaa !332
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 88
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 88
   %.pre32 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !266
   br label %.split24.us
 
@@ -775,8 +775,8 @@ bb.b:                                             ; preds = %.preheader
   br label %bb.c
 
 .split:                                           ; preds = %bb.b, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
+  %1 = phi ptr [ %2, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ], [ %i.t, %bb.b ] ; 2 uses
   %indvars.iv27 = phi i64 [ %indvars.iv.next28, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ], [ 0, %bb.b ] ; 2 uses
-  %1 = load ptr, ptr %i.j, align 8, !tbaa !332
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !266 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 32
@@ -816,9 +816,11 @@ _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit: ; preds
   %i.bv = load i64, ptr %i.be, align 8, !tbaa !312
   %i.bw = add i64 %i.bv, 1
   store i64 %i.bw, ptr %i.be, align 8, !tbaa !312
+  %.pre = load ptr, ptr %i.j, align 8, !tbaa !332
   br label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
 
 _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit: ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit, %.split
+  %2 = phi ptr [ %.pre, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit ], [ %1, %.split ] ; 2 uses
   %indvars.iv.next28 = add nuw nsw i64 %indvars.iv27, 1 ; 2 uses
   %exitcond31.not = icmp eq i64 %indvars.iv.next28, %wide.trip.count
   br i1 %exitcond31.not, label %.split24.us.loopexit, label %.split, !llvm.loop !729
@@ -1221,7 +1223,7 @@ bb.a:
   %i.g = sub i64 %i.e, %i.f
   %i.h = sdiv exact i64 %i.g, 12                  ; 3 uses
   %i.i = trunc i64 %i.h to i32                    ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !359
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 88
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !266
@@ -1239,7 +1241,7 @@ bb.b:                                             ; preds = %.preheader
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !266
   %i.r = and i64 %i.h, 4294967295
   %i.s = tail call noundef zeroext i1 @_ZN5draco13EncoderBuffer16StartBitEncodingElb(ptr noundef nonnull align 8 dereferenceable(41) %i.q, i64 noundef %i.r, i1 noundef zeroext false) ; 0 uses
-  %i.t = load ptr, ptr %i.j, align 8, !tbaa !359
+  %i.t = load ptr, ptr %i.j, align 8, !tbaa !359  ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 88
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !266  ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 32
@@ -1272,8 +1274,7 @@ bb.b:                                             ; preds = %.preheader
   br i1 %exitcond.not, label %bb.b, label %.preheader, !llvm.loop !968
 
 .split24.us.loopexit:                             ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
-  %.pre = load ptr, ptr %i.j, align 8, !tbaa !359
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 88
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 88
   %.pre32 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !266
   br label %.split24.us
 
@@ -1283,8 +1284,8 @@ bb.b:                                             ; preds = %.preheader
   br label %bb.c
 
 .split:                                           ; preds = %bb.b, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
+  %1 = phi ptr [ %2, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ], [ %i.t, %bb.b ] ; 2 uses
   %indvars.iv27 = phi i64 [ %indvars.iv.next28, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ], [ 0, %bb.b ] ; 2 uses
-  %1 = load ptr, ptr %i.j, align 8, !tbaa !359
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !266 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 32
@@ -1324,9 +1325,11 @@ _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit: ; preds
   %i.bv = load i64, ptr %i.be, align 8, !tbaa !312
   %i.bw = add i64 %i.bv, 1
   store i64 %i.bw, ptr %i.be, align 8, !tbaa !312
+  %.pre = load ptr, ptr %i.j, align 8, !tbaa !359
   br label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
 
 _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit: ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit, %.split
+  %2 = phi ptr [ %.pre, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit ], [ %1, %.split ] ; 2 uses
   %indvars.iv.next28 = add nuw nsw i64 %indvars.iv27, 1 ; 2 uses
   %exitcond31.not = icmp eq i64 %indvars.iv.next28, %wide.trip.count
   br i1 %exitcond31.not, label %.split24.us.loopexit, label %.split, !llvm.loop !969
@@ -1729,7 +1732,7 @@ bb.a:
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !296
-  %i.w = load ptr, ptr %i.t, align 8, !tbaa !297
+  %i.w = load ptr, ptr %i.t, align 8, !tbaa !297  ; 2 uses
   %i.x = ptrtoint ptr %i.v to i64
   %i.y = ptrtoint ptr %i.w to i64
   %i.z = sub i64 %i.x, %i.y
@@ -1742,7 +1745,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %i.af = load i64, ptr %i.ad, align 8, !tbaa !267
+  %i.af = load i64, ptr %i.ad, align 8, !tbaa !267 ; 2 uses
   %i.ag = icmp sgt i64 %i.af, 0
   br i1 %i.ag, label %.lr.ph.split.preheader, label %._crit_edge
 
@@ -1755,15 +1758,15 @@ bb.a:
   ret void
 
 .lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
-  %indvars.iv.a = phi i64 [ %i.ah, %.lr.ph.split.preheader ], [ %indvars.iv.next, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ] ; 3 uses
-  %1 = load ptr, ptr %i.t, align 8, !tbaa !297
-  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv.a
+  %indvars.iv.a = phi i64 [ %i.af, %.lr.ph.split.preheader ], [ %2, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ] ; 3 uses
+  %1 = phi ptr [ %i.w, %.lr.ph.split.preheader ], [ %3, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ] ; 3 uses
+  %indvars.iv = phi i64 [ %i.ah, %.lr.ph.split.preheader ], [ %indvars.iv.next, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit ] ; 3 uses
+  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !302 ; 2 uses
   %i.ak = zext i32 %i.aj to i64                   ; 2 uses
   %i.al = getelementptr inbounds nuw [4 x i8], ptr @_ZN5dracoL40edge_breaker_topology_bit_pattern_lengthE, i64 %i.ak
   %i.am = load i32, ptr %i.al, align 4, !tbaa !213
-  %2 = load i64, ptr %i.ad, align 8, !tbaa !267
-  %i.an = icmp sgt i64 %2, 0
+  %i.an = icmp sgt i64 %indvars.iv.a, 0
   br i1 %i.an, label %bb.b, label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
 
 bb.b:                                             ; preds = %.lr.ph.split
@@ -1806,11 +1809,18 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i.i
   store i64 %i.bm, ptr %i.ar, align 8, !tbaa !312
   %i.bn = add nuw nsw i32 %.05.i.i, 1             ; 2 uses
   %exitcond.not.i.i = icmp eq i32 %i.bn, %i.am
-  br i1 %exitcond.not.i.i, label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit, label %bb.c, !llvm.loop !1013
+  br i1 %exitcond.not.i.i, label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit, label %bb.c, !llvm.loop !1013
 
-_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit: ; preds = %bb.c, %.lr.ph.split, %bb.b
-  %indvars.iv.next = add nsw i64 %indvars.iv.a, -1
-  %i.bo = icmp sgt i64 %indvars.iv.a, 0
+_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit: ; preds = %bb.c
+  %.pre = load ptr, ptr %i.t, align 8, !tbaa !297
+  %.pre9 = load i64, ptr %i.ad, align 8, !tbaa !267
+  br label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit
+
+_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit: ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit, %.lr.ph.split, %bb.b
+  %2 = phi i64 [ %.pre9, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit ], [ %indvars.iv.a, %.lr.ph.split ], [ %indvars.iv.a, %bb.b ]
+  %3 = phi ptr [ %.pre, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.loopexit ], [ %1, %.lr.ph.split ], [ %1, %bb.b ]
+  %indvars.iv.next = add nsw i64 %indvars.iv, -1
+  %i.bo = icmp sgt i64 %indvars.iv, 0
   br i1 %i.bo, label %.lr.ph.split, label %._crit_edge, !llvm.loop !1014
 }
 

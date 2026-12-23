@@ -204,27 +204,31 @@ bb.h:                                             ; preds = %bb.e
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
-  %.val32 = phi ptr [ %.val34, %bb.f ], [ %.val31, %bb.g ], [ %.val.pre, %bb.h ] ; 5 uses
+  %.val32 = phi ptr [ %.val34, %bb.f ], [ %.val31, %bb.g ], [ %.val.pre, %bb.h ] ; 7 uses
   %.sroa.0.0 = phi i64 [ 8, %bb.f ], [ 4, %bb.g ], [ 1, %bb.h ] ; 4 uses
   %i.s = sub nuw nsw i64 %1, %i.d                 ; 2 uses
   %i.t = icmp samesign ult i64 %.sroa.0.0, %i.d
-  br i1 %i.t, label %.lr.ph, label %.loopexit
+  br i1 %i.t, label %.lr.ph.preheader, label %.loopexit
 
 .loopexit:                                        ; preds = %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit, %bb.i
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.d
   %i.v = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %i.d ; 4 uses
   %i.w = icmp samesign ult i64 %.sroa.0.0, %i.s
-  br i1 %i.w, label %.lr.ph.1, label %.loopexit.1
+  br i1 %i.w, label %.lr.ph.preheader.1, label %.loopexit.1
 
-.lr.ph.1:                                         ; preds = %.loopexit, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1
-  %.sroa.05.060.1 = phi i64 [ %i.bl, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1 ], [ %.sroa.0.0, %.loopexit ] ; 4 uses
+.lr.ph.preheader.1:                               ; preds = %.loopexit
+  %.val.i.i.1.pre107 = load ptr, ptr %.val32, align 8
+  br label %.lr.ph.1
+
+.lr.ph.1:                                         ; preds = %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1, %.lr.ph.preheader.1
+  %.val.i.i.1 = phi ptr [ %.val.i.i.1108, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1 ], [ %.val.i.i.1.pre107, %.lr.ph.preheader.1 ] ; 3 uses
+  %.sroa.05.060.1 = phi i64 [ %i.bl, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1 ], [ %.sroa.0.0, %.lr.ph.preheader.1 ] ; 4 uses
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.u, i64 %.sroa.05.060.1
   %.idx242 = shl nuw nsw i64 %.sroa.05.060.1, 2
   %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 %.idx242 ; 3 uses
   %i.z = load i32, ptr %i.x, align 4              ; 5 uses
   store i32 %i.z, ptr %i.y, align 4
   %i.aa = getelementptr inbounds i8, ptr %i.y, i64 -4 ; 2 uses
-  %.val.i.i.1 = load ptr, ptr %.val32, align 8, !nonnull !4, !align !5, !noundef !4 ; 2 uses
   %i.ab = zext i32 %i.z to i64                    ; 6 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.val.i.i.1, i64 8
   %i.ad = load ptr, ptr %i.ac, align 8, !nonnull !4, !noundef !4 ; 2 uses
@@ -300,9 +304,11 @@ bb.l:                                             ; preds = %bb.k
 ._crit_edge239:                                   ; preds = %.preheader.1, %bb.l, %.preheader.1.preheader
   %.sroa.0.0.i35.lcssa.1 = phi ptr [ %i.v, %.preheader.1.preheader ], [ %i.v, %.preheader.1 ], [ %.sroa.0.0.i35.1237, %bb.l ]
   store i32 %i.z, ptr %.sroa.0.0.i35.lcssa.1, align 4, !noalias !74
+  %.val.i.i.1.pre = load ptr, ptr %.val32, align 8
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1
 
 _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1: ; preds = %._crit_edge239, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternID7sort_byNCNvMNtNtBD_6packed7patternNtB1J_8Patterns14set_match_kind0E0BD_.exit.i.1
+  %.val.i.i.1108 = phi ptr [ %.val.i.i.1.pre, %._crit_edge239 ], [ %.val.i.i.1, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternID7sort_byNCNvMNtNtBD_6packed7patternNtB1J_8Patterns14set_match_kind0E0BD_.exit.i.1 ]
   %i.bl = add nuw nsw i64 %.sroa.05.060.1, 1      ; 2 uses
   %exitcond.1.not = icmp eq i64 %i.bl, %i.s
   br i1 %exitcond.1.not, label %.loopexit.1, label %.lr.ph.1
@@ -310,6 +316,10 @@ _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtC
 .loopexit.1:                                      ; preds = %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit.1, %.loopexit
   invoke fastcc void @_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort19bidirectional_mergeNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB1g_7sort_byNCNvMNtNtB1m_6packed7patternNtB34_8Patterns14set_match_kind0E0EB1m_(ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) %2, i64 noundef %1, ptr noundef nonnull %0, ptr %.val32)
           to label %bb.n unwind label %bb.m
+
+.lr.ph.preheader:                                 ; preds = %bb.i
+  %.val.i.i.pre104 = load ptr, ptr %.val32, align 8
+  br label %.lr.ph
 
 bb.m:                                             ; preds = %.loopexit.1
   %i.bm = landingpad { ptr, i32 }
@@ -325,15 +335,15 @@ bb.n:                                             ; preds = %.loopexit.1, %bb.a
   %.pn = phi { ptr, i32 } [ %i.bm, %bb.m ], [ %i.dd, %bb.r ]
   resume { ptr, i32 } %.pn
 
-.lr.ph:                                           ; preds = %bb.i, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit
-  %.sroa.05.060 = phi i64 [ %i.de, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit ], [ %.sroa.0.0, %bb.i ] ; 4 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit
+  %.val.i.i = phi ptr [ %.val.i.i105, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit ], [ %.val.i.i.pre104, %.lr.ph.preheader ] ; 3 uses
+  %.sroa.05.060 = phi i64 [ %i.de, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit ], [ %.sroa.0.0, %.lr.ph.preheader ] ; 4 uses
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.sroa.05.060
   %.idx = shl nuw nsw i64 %.sroa.05.060, 2
   %i.bp = getelementptr inbounds nuw i8, ptr %2, i64 %.idx ; 3 uses
   %i.bq = load i32, ptr %i.bo, align 4            ; 5 uses
   store i32 %i.bq, ptr %i.bp, align 4
   %i.br = getelementptr inbounds i8, ptr %i.bp, i64 -4 ; 2 uses
-  %.val.i.i = load ptr, ptr %.val32, align 8, !nonnull !4, !align !5, !noundef !4 ; 2 uses
   %i.bs = zext i32 %i.bq to i64                   ; 6 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 8
   %i.bu = load ptr, ptr %i.bt, align 8, !nonnull !4, !noundef !4 ; 2 uses
@@ -443,6 +453,7 @@ bb.q:                                             ; preds = %bb.p
 ._crit_edge:                                      ; preds = %.preheader, %bb.q, %.preheader.preheader
   %.sroa.0.0.i35.lcssa = phi ptr [ %2, %.preheader.preheader ], [ %2, %.preheader ], [ %.sroa.0.0.i35234, %bb.q ]
   store i32 %i.bq, ptr %.sroa.0.0.i35.lcssa, align 4, !noalias !74
+  %.val.i.i.pre = load ptr, ptr %.val32, align 8
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit
 
 bb.r:                                             ; preds = %.loopexit86, %.loopexit85
@@ -454,6 +465,7 @@ bb.r:                                             ; preds = %.loopexit86, %.loop
   br label %.body
 
 _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternIDNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_7sort_byNCNvMNtNtB1e_6packed7patternNtB2W_8Patterns14set_match_kind0E0EB1e_.exit: ; preds = %._crit_edge, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternID7sort_byNCNvMNtNtBD_6packed7patternNtB1J_8Patterns14set_match_kind0E0BD_.exit.i
+  %.val.i.i105 = phi ptr [ %.val.i.i.pre, %._crit_edge ], [ %.val.i.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSNtNtNtCs9OSMwK5JXHk_12aho_corasick4util10primitives9PatternID7sort_byNCNvMNtNtBD_6packed7patternNtB1J_8Patterns14set_match_kind0E0BD_.exit.i ]
   %i.de = add nuw nsw i64 %.sroa.05.060, 1        ; 2 uses
   %exitcond.not = icmp eq i64 %i.de, %i.d
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph

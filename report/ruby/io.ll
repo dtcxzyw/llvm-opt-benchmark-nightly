@@ -206,7 +206,7 @@ bb.x:                                             ; preds = %rb_io_check_closed.
 ; Function Attrs: inlinehint nounwind sspstrong uwtable
 define internal fastcc void @swallow(ptr noundef %0) unnamed_addr #9 !guid !1058 {
 bb.a:
-  %i.a = alloca i32, align 4                      ; 9 uses
+  %i.a = alloca i32, align 4                      ; 11 uses
   %i.b = alloca [1024 x i8], align 16             ; 7 uses
   %i.c = getelementptr i8, ptr %0, i64 104
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !491
@@ -315,7 +315,7 @@ io_read_encoding.exit:                            ; preds = %bb.d, %bb.e
   %.not82 = icmp eq i32 %.val95.fr, 1
   tail call fastcc void @make_readconv(ptr noundef %0, i32 noundef 0)
   %i.al = getelementptr i8, ptr %0, i64 148       ; 8 uses
-  %i.am = getelementptr i8, ptr %0, i64 136       ; 3 uses
+  %i.am = getelementptr i8, ptr %0, i64 136       ; 4 uses
   %i.an = getelementptr i8, ptr %0, i64 144       ; 7 uses
   %i.ao = getelementptr i8, ptr %0, i64 152       ; 2 uses
   br i1 %.not82, label %io_read_encoding.exit.split.us, label %io_read_encoding.exit.split
@@ -326,22 +326,24 @@ io_read_encoding.exit.split.us:                   ; preds = %io_read_encoding.ex
   br i1 %.not83105.us, label %.critedge92.us, label %.lr.ph.us.preheader
 
 .lr.ph.us.preheader:                              ; preds = %io_read_encoding.exit.split.us
+  %.pre126 = load ptr, ptr %i.am, align 8, !tbaa !506
   %.pre125.a = load i32, ptr %i.an, align 8, !tbaa !507
   br label %.lr.ph.us
 
 .lr.ph.us:                                        ; preds = %.lr.ph.us.preheader, %io_shift_cbuf.exit.us.us
   %i.aq = phi i32 [ %i.bj, %io_shift_cbuf.exit.us.us ], [ %.pre125.a, %.lr.ph.us.preheader ] ; 2 uses
-  %1 = phi i32 [ %i.bi, %io_shift_cbuf.exit.us.us ], [ %i.ap, %.lr.ph.us.preheader ] ; 2 uses
-  %2 = load ptr, ptr %i.am, align 8, !tbaa !506   ; 3 uses
+  %1 = phi ptr [ %4, %io_shift_cbuf.exit.us.us ], [ %.pre126, %.lr.ph.us.preheader ] ; 5 uses
+  %2 = phi i32 [ %i.bi, %io_shift_cbuf.exit.us.us ], [ %i.ap, %.lr.ph.us.preheader ] ; 3 uses
   %i.ar = sext i32 %i.aq to i64
-  %i.as = getelementptr i8, ptr %2, i64 %i.ar     ; 2 uses
+  %i.as = getelementptr i8, ptr %1, i64 %i.ar     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   %i.at = load i8, ptr %i.as, align 1, !tbaa !505
   %.not84.us.us = icmp eq i8 %i.at, 10
   br i1 %.not84.us.us, label %.preheader3, label %.critedge89
 
 .preheader3:                                      ; preds = %.lr.ph.us
-  %i.au = add i32 %1, -1                          ; 2 uses
+  store i32 %2, ptr %i.a, align 4, !tbaa !16
+  %i.au = add i32 %2, -1                          ; 2 uses
   %.not85.us.us16 = icmp eq i32 %i.au, 0
   br i1 %.not85.us.us16, label %.critedge.loopexit.us.us.thread, label %.lr.ph18
 
@@ -355,7 +357,7 @@ bb.f:                                             ; preds = %.lr.ph18
   br label %.sink.split.i.us.us
 
 .lr.ph18:                                         ; preds = %.preheader3, %bb.f
-  %i.aw = phi i32 [ %i.av, %bb.f ], [ %i.au, %.preheader3 ] ; 5 uses
+  %i.aw = phi i32 [ %i.av, %bb.f ], [ %i.au, %.preheader3 ] ; 6 uses
   %.068.us.us17 = phi ptr [ %i.ax, %bb.f ], [ %i.as, %.preheader3 ]
   %i.ax = getelementptr i8, ptr %.068.us.us17, i64 1 ; 2 uses
   %i.ay = load i8, ptr %i.ax, align 1, !tbaa !505
@@ -363,7 +365,8 @@ bb.f:                                             ; preds = %.lr.ph18
   br i1 %i.az, label %bb.f, label %bb.g, !llvm.loop !1054
 
 bb.g:                                             ; preds = %.lr.ph18
-  %i.ba = sub i32 %1, %i.aw
+  store i32 %i.aw, ptr %i.a, align 4, !tbaa !16
+  %i.ba = sub i32 %2, %i.aw
   %i.bb = add i32 %i.aq, %i.ba                    ; 4 uses
   store i32 %i.bb, ptr %i.an, align 8, !tbaa !507
   store i32 %i.aw, ptr %i.al, align 4, !tbaa !464
@@ -374,20 +377,23 @@ bb.g:                                             ; preds = %.lr.ph18
 
 bb.h:                                             ; preds = %bb.g
   %i.bf = sext i32 %i.bb to i64
-  %i.bg = getelementptr i8, ptr %2, i64 %i.bf
+  %i.bg = getelementptr i8, ptr %1, i64 %i.bf
   %i.bh = sext i32 %i.aw to i64
-  tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %2, ptr noundef nonnull align 1 dereferenceable(1) %i.bg, i64 noundef %i.bh, i1 noundef false) #28
+  tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 1 dereferenceable(1) %i.bg, i64 noundef %i.bh, i1 noundef false) #28
+  %.pre125 = load ptr, ptr %i.am, align 8, !tbaa !506
   %.pre126.pre = load i32, ptr %i.al, align 4, !tbaa !464
   br label %.sink.split.i.us.us
 
 .sink.split.i.us.us:                              ; preds = %.critedge.loopexit.us.us.thread, %bb.h
   %.pre126.a = phi i32 [ %.pre126.pre, %bb.h ], [ 0, %.critedge.loopexit.us.us.thread ]
+  %3 = phi ptr [ %.pre125, %bb.h ], [ %1, %.critedge.loopexit.us.us.thread ]
   store i32 0, ptr %i.an, align 8, !tbaa !507
   br label %io_shift_cbuf.exit.us.us
 
 io_shift_cbuf.exit.us.us:                         ; preds = %.sink.split.i.us.us, %bb.g
   %i.bi = phi i32 [ %.pre126.a, %.sink.split.i.us.us ], [ %i.aw, %bb.g ] ; 2 uses
   %i.bj = phi i32 [ 0, %.sink.split.i.us.us ], [ %i.bb, %bb.g ]
+  %4 = phi ptr [ %3, %.sink.split.i.us.us ], [ %1, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #28
   %.not83.us.us = icmp eq i32 %i.bi, 0
   br i1 %.not83.us.us, label %.critedge92.us, label %.lr.ph.us

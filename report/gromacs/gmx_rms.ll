@@ -205,7 +205,7 @@ _ZL13gmx_snew_implIPiEvPKcS2_iRPT_m.exit:         ; preds = %_ZL13gmx_snew_implI
   %i.kp = load i32, ptr @_ZZ7gmx_rmsiPPcE4nrms, align 4, !tbaa !10
   %i.kq = sext i32 %i.kp to i64
   %i.kr = invoke noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.115, ptr noundef nonnull @.str.105, i32 noundef 412, i64 noundef range(i64 -2147483648, 2147483648) %i.kq, i64 noundef 4)
-          to label %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit unwind label %.loopexit.split-lp1481.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 15 uses
+          to label %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit unwind label %.loopexit.split-lp1481.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 16 uses
 
 _ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit:          ; preds = %_ZL13gmx_snew_implIPiEvPKcS2_iRPT_m.exit
   %i.ks = load ptr, ptr @stderr, align 8, !tbaa !139
@@ -608,12 +608,13 @@ bb.dp:                                            ; preds = %_ZL11IS_CHEMBOND19I
 .preheader1508.preheader:                         ; preds = %bb.dp
   %i.ahd = udiv i32 %i.ahb, 3
   %wide.trip.count1873 = zext nneg i32 %i.ahd to i64
+  %.pre2042 = load i32, ptr %i.kr, align 4, !tbaa !10
   br label %.preheader1508
 
 .preheader1508:                                   ; preds = %.preheader1508.preheader, %._crit_edge1599.thread
+  %53 = phi i32 [ %.pre2042, %.preheader1508.preheader ], [ %54, %._crit_edge1599.thread ] ; 6 uses
   %indvars.iv1870 = phi i64 [ 0, %.preheader1508.preheader ], [ %indvars.iv.next1871, %._crit_edge1599.thread ] ; 3 uses
   %.17361602 = phi i32 [ %.07351606, %.preheader1508.preheader ], [ %.2737, %._crit_edge1599.thread ] ; 4 uses
-  %53 = load i32, ptr %i.kr, align 4, !tbaa !10   ; 4 uses
   %i.ahe = icmp sgt i32 %53, 0
   br i1 %i.ahe, label %iter.check2540, label %._crit_edge1599.thread
 
@@ -784,9 +785,11 @@ bb.dq:                                            ; preds = %._crit_edge1599
   %i.ajn = getelementptr inbounds [4 x i8], ptr %i.agn, i64 %i.ajg
   store i32 %i.ajm, ptr %i.ajn, align 4, !tbaa !10
   %i.ajo = add nsw i32 %.17361602, 1
+  %.pre2041 = load i32, ptr %i.kr, align 4, !tbaa !10
   br label %._crit_edge1599.thread
 
 ._crit_edge1599.thread:                           ; preds = %.preheader1508, %._crit_edge1599, %bb.dq
+  %54 = phi i32 [ %.pre2041, %bb.dq ], [ %53, %._crit_edge1599 ], [ %53, %.preheader1508 ]
   %.2737 = phi i32 [ %i.ajo, %bb.dq ], [ %.17361602, %._crit_edge1599 ], [ %.17361602, %.preheader1508 ] ; 2 uses
   %indvars.iv.next1871 = add nuw nsw i64 %indvars.iv1870, 1 ; 2 uses
   %exitcond1874.not = icmp eq i64 %indvars.iv.next1871, %wide.trip.count1873

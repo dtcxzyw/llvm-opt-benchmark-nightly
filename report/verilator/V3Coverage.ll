@@ -204,34 +204,37 @@ bb.a:
 
 .._crit_edge_crit_edge:                           ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %.pre.a = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !273
+  %.pre18 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !273
+  %.phi.trans.insert19 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %.pre.a = load ptr, ptr %.phi.trans.insert19, align 8, !tbaa !272
   br label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
   %i.e = udiv exact i64 %i.c, 48
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %.pre14 = load ptr, ptr %i.f, align 8, !tbaa !272
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit
   %i.i = phi ptr [ %.pre15, %.lr.ph ], [ %storemerge.i, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ] ; 3 uses
-  %.013.a = phi ptr [ %1, %.lr.ph ], [ %i.n, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ] ; 2 uses
+  %.013.a = phi ptr [ %.pre14, %.lr.ph ], [ %5, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ] ; 2 uses
+  %.013 = phi ptr [ %1, %.lr.ph ], [ %i.n, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ] ; 2 uses
   %storemerge12 = phi i64 [ %i.e, %.lr.ph ], [ %i.bp, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ] ; 2 uses
-  %4 = load ptr, ptr %i.f, align 8, !tbaa !272
-  %i.j = ptrtoint ptr %4 to i64
+  %i.j = ptrtoint ptr %.013.a to i64
   %i.k = ptrtoint ptr %i.i to i64                 ; 2 uses
   %i.l = sub i64 %i.j, %i.k                       ; 2 uses
   %i.m = sdiv exact i64 %i.l, 48
   %.sroa.speculated = tail call i64 @llvm.smin.i64(i64 %i.m, i64 %storemerge12) ; 5 uses
-  %i.n = getelementptr inbounds [48 x i8], ptr %.013.a, i64 %.sroa.speculated
+  %i.n = getelementptr inbounds [48 x i8], ptr %.013, i64 %.sroa.speculated
   %i.o = icmp sgt i64 %i.l, 0
   br i1 %i.o, label %.lr.ph.i.i.i, label %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit
 
 .lr.ph.i.i.i:                                     ; preds = %bb.b, %_ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i
   %.014.i.i.i = phi i64 [ %i.as, %_ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i ], [ %.sroa.speculated, %bb.b ] ; 2 uses
   %.0812.i.i.i = phi ptr [ %i.ar, %_ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i ], [ %i.i, %bb.b ] ; 8 uses
-  %.0910.i.i.i = phi ptr [ %i.aq, %_ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i ], [ %.013.a, %bb.b ] ; 9 uses
+  %.0910.i.i.i = phi ptr [ %i.aq, %_ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i ], [ %.013, %bb.b ] ; 9 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.0812.i.i.i, ptr noundef nonnull align 8 dereferenceable(48) %.0910.i.i.i, i64 9, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %.0812.i.i.i, i64 16 ; 4 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.0910.i.i.i, i64 16 ; 4 uses
@@ -325,6 +328,7 @@ _ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i: ; preds = %bb.h, %bb.g, %_ZNSt
   br i1 %i.at, label %.lr.ph.i.i.i, label %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loopexit, !llvm.loop !1049
 
 _ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loopexit: ; preds = %_ZN15CoverageVisitor9CoverTermaSEOS0_.exit.i.i.i
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !272
   %.pre14.a = load ptr, ptr %3, align 8, !tbaa !271 ; 2 uses
   %.pre16 = ptrtoint ptr %.pre14.a to i64
   br label %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit
@@ -332,6 +336,7 @@ _ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loo
 _ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit: ; preds = %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loopexit, %bb.b
   %.pre-phi = phi i64 [ %.pre16, %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loopexit ], [ %i.k, %bb.b ]
   %i.au = phi ptr [ %.pre14.a, %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loopexit ], [ %i.i, %bb.b ]
+  %4 = phi ptr [ %.pre, %_ZSt14__copy_move_a1ILb1EPN15CoverageVisitor9CoverTermES2_ET1_T0_S4_S3_.exit.loopexit ], [ %.013.a, %bb.b ]
   %i.av = load ptr, ptr %i.g, align 8, !tbaa !273 ; 2 uses
   %i.aw = ptrtoint ptr %i.av to i64
   %i.ax = sub i64 %.pre-phi, %i.aw
@@ -365,7 +370,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   store ptr %i.bj, ptr %i.h, align 8, !tbaa !270
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !223 ; 4 uses
   store ptr %i.bk, ptr %i.g, align 8, !tbaa !273
-  %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 480
+  %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 480 ; 2 uses
   store ptr %i.bl, ptr %i.f, align 8, !tbaa !272
   %.idx.i = mul i64 %i.bh, -480
   %i.bm = getelementptr i8, ptr %i.bk, i64 %.idx.i
@@ -374,6 +379,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 
 _ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit: ; preds = %bb.j, %bb.m
   %i.bo = phi ptr [ %i.bk, %bb.m ], [ %i.av, %bb.j ]
+  %5 = phi ptr [ %i.bl, %bb.m ], [ %4, %bb.j ]    ; 2 uses
   %storemerge.i = phi ptr [ %i.bn, %bb.m ], [ %i.bc, %bb.j ] ; 3 uses
   store ptr %storemerge.i, ptr %3, align 8, !tbaa !271
   %i.bp = sub nsw i64 %storemerge12, %.sroa.speculated ; 2 uses
@@ -381,15 +387,18 @@ _ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit: ; preds 
   br i1 %i.bq, label %bb.b, label %._crit_edge, !llvm.loop !1050
 
 ._crit_edge:                                      ; preds = %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit, %.._crit_edge_crit_edge
-  %i.br = phi ptr [ %.pre.a, %.._crit_edge_crit_edge ], [ %i.bo, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ]
+  %6 = phi ptr [ %.pre.a, %.._crit_edge_crit_edge ], [ %5, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ]
+  %i.br = phi ptr [ %.pre18, %.._crit_edge_crit_edge ], [ %i.bo, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ]
   %i.bs = phi ptr [ %.pre15, %.._crit_edge_crit_edge ], [ %storemerge.i, %_ZNSt15_Deque_iteratorIN15CoverageVisitor9CoverTermERS1_PS1_EpLEl.exit ]
   store ptr %i.bs, ptr %0, align 8, !tbaa !271
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.br, ptr %i.bt, align 8, !tbaa !273
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.bv = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %5 = load <2 x ptr>, ptr %i.bv, align 8, !tbaa !224
-  store <2 x ptr> %5, ptr %i.bu, align 8, !tbaa !224
+  store ptr %6, ptr %i.bu, align 8, !tbaa !272
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %i.bv = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %8 = load ptr, ptr %i.bv, align 8, !tbaa !270
+  store ptr %8, ptr %7, align 8, !tbaa !270
   ret void
 }
 

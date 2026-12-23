@@ -205,12 +205,13 @@ bb.l:                                             ; preds = %bb.j, %bb.k
 
 .preheader67:                                     ; preds = %.preheader68, %bb.v
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.v ], [ 0, %.preheader68 ] ; 2 uses
-  %i.n = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %indvars.iv
+  %i.n = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %indvars.iv ; 2 uses
+  %.pre88 = load ptr, ptr %i.n, align 16
   br label %bb.m
 
 bb.m:                                             ; preds = %.preheader67, %GC_set_fl_marks.exit
+  %3 = phi ptr [ %.pre88, %.preheader67 ], [ %4, %GC_set_fl_marks.exit ] ; 2 uses
   %.01772 = phi i64 [ 1, %.preheader67 ], [ %i.bf, %GC_set_fl_marks.exit ] ; 2 uses
-  %3 = load ptr, ptr %i.n, align 16
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %.01772
   %i.p = load ptr, ptr %i.o, align 8              ; 3 uses
   %.not36 = icmp eq ptr %i.p, null
@@ -278,7 +279,7 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q, %bb.p
   %i.aq = load ptr, ptr %.024.i, align 8          ; 4 uses
   %i.ar = icmp eq ptr %i.aq, null
-  br i1 %i.ar, label %GC_set_fl_marks.exit, label %bb.s
+  br i1 %i.ar, label %GC_set_fl_marks.exit.loopexit, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
   %i.as = ptrtoint ptr %i.aq to i64               ; 3 uses
@@ -305,7 +306,12 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.be = getelementptr inbounds nuw i8, ptr %.0.i31.i, i64 8216
   br i1 %i.bd, label %bb.u, label %.sink.split.loopexit, !llvm.loop !2
 
-GC_set_fl_marks.exit:                             ; preds = %bb.r, %bb.m
+GC_set_fl_marks.exit.loopexit:                    ; preds = %bb.r
+  %.pre = load ptr, ptr %i.n, align 16
+  br label %GC_set_fl_marks.exit
+
+GC_set_fl_marks.exit:                             ; preds = %GC_set_fl_marks.exit.loopexit, %bb.m
+  %4 = phi ptr [ %.pre, %GC_set_fl_marks.exit.loopexit ], [ %3, %bb.m ]
   %i.bf = add nuw nsw i64 %.01772, 1              ; 2 uses
   %exitcond.not = icmp eq i64 %i.bf, 129
   br i1 %exitcond.not, label %bb.v, label %bb.m, !llvm.loop !252

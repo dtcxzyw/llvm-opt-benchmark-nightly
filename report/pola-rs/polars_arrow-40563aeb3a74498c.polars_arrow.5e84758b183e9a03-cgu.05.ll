@@ -205,49 +205,50 @@ bb.c:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.c
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %2, !dbg !13296
-  %.val = load ptr, ptr %3, align 8, !nonnull !1999, !align !2174, !noundef !1999 ; 2 uses
+  %.val = load ptr, ptr %3, align 8, !nonnull !1999, !align !2174, !noundef !1999 ; 3 uses
+  %.val3.i.i.pre41 = load ptr, ptr %.val, align 8, !dbg !13297
   br label %bb.d, !dbg !13295
 
 ._crit_edge:                                      ; preds = %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit, %bb.c
-  ret void, !dbg !13297
+  ret void, !dbg !13298
 
 bb.d:                                             ; preds = %.lr.ph, %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit
-  %.sroa.0.021.a = phi ptr [ %i.c, %.lr.ph ], [ %i.ae, %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit ] ; 4 uses
-  %4 = getelementptr inbounds i8, ptr %.sroa.0.021.a, i64 -8, !dbg !13298 ; 3 uses
-  %.val11.i = load i64, ptr %.sroa.0.021.a, align 8, !dbg !13299, !noundef !1999 ; 8 uses
-  %.val12.i.a = load i64, ptr %4, align 8, !dbg !13299 ; 4 uses
-  %.val3.i.i = load ptr, ptr %.val, align 8, !dbg !13300, !nonnull !1999, !align !2174, !noundef !1999 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %.val3.i.i, i64 16, !dbg !13301
+  %.sroa.0.021.a = phi ptr [ %.val3.i.i.pre41, %.lr.ph ], [ %.val3.i.i42, %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit ], !dbg !13297 ; 3 uses
+  %.sroa.0.021 = phi ptr [ %i.c, %.lr.ph ], [ %i.ae, %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit ] ; 4 uses
+  %4 = getelementptr inbounds i8, ptr %.sroa.0.021, i64 -8, !dbg !13299 ; 3 uses
+  %.val12.i.a = load i64, ptr %.sroa.0.021, align 8, !dbg !13300, !noundef !1999 ; 8 uses
+  %.val12.i = load i64, ptr %4, align 8, !dbg !13300 ; 4 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %.sroa.0.021.a, i64 16, !dbg !13301
   %i.e = load i64, ptr %i.d, align 8, !dbg !13301, !noundef !1999 ; 4 uses
-  %i.f = icmp ult i64 %.val11.i, %i.e, !dbg !13302
+  %i.f = icmp ult i64 %.val12.i.a, %i.e, !dbg !13302
   br i1 %i.f, label %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i.i, label %bb.e, !dbg !13302
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %.val11.i, i64 noundef %i.e, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @16) #35, !dbg !13302
+  tail call void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %.val12.i.a, i64 noundef %i.e, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @16) #35, !dbg !13302
   unreachable, !dbg !13302
 
 _RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i.i: ; preds = %bb.d
-  %i.g = icmp ult i64 %.val12.i.a, %i.e, !dbg !13303
+  %i.g = icmp ult i64 %.val12.i, %i.e, !dbg !13303
   br i1 %i.g, label %_RNCINvMNtCscgRAwXFJnXP_4core5sliceSj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0B18_.exit.i, label %bb.f, !dbg !13303
 
 bb.f:                                             ; preds = %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i.i
-  tail call void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %.val12.i.a, i64 noundef %i.e, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @16) #35, !dbg !13303
+  tail call void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %.val12.i, i64 noundef %i.e, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @16) #35, !dbg !13303
   unreachable, !dbg !13303
 
 _RNCINvMNtCscgRAwXFJnXP_4core5sliceSj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0B18_.exit.i: ; preds = %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i.i
-  %i.h = getelementptr inbounds nuw i8, ptr %.val3.i.i, i64 8, !dbg !13304
+  %i.h = getelementptr inbounds nuw i8, ptr %.sroa.0.021.a, i64 8, !dbg !13304
   %i.i = load ptr, ptr %i.h, align 8, !dbg !13304, !nonnull !1999, !noundef !1999 ; 2 uses
-  %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %.val11.i, !dbg !13305
-  %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %.val12.i.a, !dbg !13306
+  %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %.val12.i.a, !dbg !13305
+  %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %.val12.i, !dbg !13306
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13281), !dbg !13307
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13282), !dbg !13307
   %i.l = load i64, ptr %i.j, align 8, !dbg !13308, !alias.scope !13281, !noundef !1999
   %i.m = load i64, ptr %i.k, align 8, !dbg !13309, !alias.scope !13282, !noundef !1999
   %i.n = icmp ult i64 %i.l, %i.m, !dbg !13308
-  br i1 %i.n, label %.preheader.preheader, label %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit, !dbg !13299
+  br i1 %i.n, label %.preheader.preheader, label %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit, !dbg !13300
 
 .preheader.preheader:                             ; preds = %_RNCINvMNtCscgRAwXFJnXP_4core5sliceSj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0B18_.exit.i
-  store i64 %.val12.i.a, ptr %.sroa.0.021.a, align 8, !dbg !13310
+  store i64 %.val12.i, ptr %.sroa.0.021, align 8, !dbg !13310
   %i.o = icmp eq ptr %4, %0, !dbg !13311
   br i1 %i.o, label %._crit_edge89, label %.lr.ph88.preheader, !dbg !13311
 
@@ -255,7 +256,7 @@ _RNCINvMNtCscgRAwXFJnXP_4core5sliceSj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774d
   %.val3.i13.i = load ptr, ptr %.val, align 8, !nonnull !1999, !align !2174, !noundef !1999 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.val3.i13.i, i64 16
   %i.q = load i64, ptr %i.p, align 8, !noundef !1999 ; 3 uses
-  %i.r = icmp ult i64 %.val11.i, %i.q
+  %i.r = icmp ult i64 %.val12.i.a, %i.q
   %i.s = getelementptr inbounds nuw i8, ptr %.val3.i13.i, i64 8
   br label %.lr.ph88, !dbg !13312
 
@@ -275,7 +276,7 @@ _RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projectio
   br i1 %i.v, label %bb.g, label %.invoke, !dbg !13315
 
 .invoke:                                          ; preds = %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i14.i, %.lr.ph88
-  %i.w = phi i64 [ %.val11.i, %.lr.ph88 ], [ %.val9.i, %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i14.i ]
+  %i.w = phi i64 [ %.val12.i.a, %.lr.ph88 ], [ %.val9.i, %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i14.i ]
   invoke void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %i.w, i64 noundef %i.q, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @16) #35
           to label %.cont unwind label %bb.h, !dbg !13316
 
@@ -284,7 +285,7 @@ _RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projectio
 
 bb.g:                                             ; preds = %_RNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0Bb_.exit.i14.i
   %i.x = load ptr, ptr %i.s, align 8, !dbg !13317, !nonnull !1999, !noundef !1999 ; 2 uses
-  %i.y = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %.val11.i, !dbg !13318
+  %i.y = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %.val12.i.a, !dbg !13318
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %.val9.i, !dbg !13319
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13287), !dbg !13320
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13288), !dbg !13320
@@ -295,17 +296,19 @@ bb.g:                                             ; preds = %_RNCNvNtNtNtNtCs877
 
 ._crit_edge89:                                    ; preds = %.preheader, %bb.g, %.preheader.preheader
   %.sroa.0.0.i.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %0, %.preheader ], [ %.sroa.0.0.i87, %bb.g ], !dbg !13323
-  store i64 %.val11.i, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !13324, !noalias !13289
+  store i64 %.val12.i.a, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !13324, !noalias !13289
+  %.val3.i.i.pre = load ptr, ptr %.val, align 8, !dbg !13297
   br label %_RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit, !dbg !13325
 
 bb.h:                                             ; preds = %.invoke
   %i.ad = landingpad { ptr, i32 }
           cleanup
-  store i64 %.val11.i, ptr %.sroa.0.0.i87, align 8, !dbg !13326, !noalias !13290
+  store i64 %.val12.i.a, ptr %.sroa.0.0.i87, align 8, !dbg !13326, !noalias !13290
   resume { ptr, i32 } %i.ad, !dbg !13327
 
 _RINvNtNtNtNtCscgRAwXFJnXP_4core5slice4sort6shared9smallsort11insert_tailjNCINvMB8_Sj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0EB1U_.exit: ; preds = %_RNCINvMNtCscgRAwXFJnXP_4core5sliceSj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0B18_.exit.i, %._crit_edge89
-  %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.0.021.a, i64 8, !dbg !13328 ; 2 uses
+  %.val3.i.i42 = phi ptr [ %.sroa.0.021.a, %_RNCINvMNtCscgRAwXFJnXP_4core5sliceSj20sort_unstable_by_keyRjNCNvNtNtNtNtCs8774dFTUdNv_12polars_arrow2io3ipc4read6common18prepare_projections_0E0B18_.exit.i ], [ %.val3.i.i.pre, %._crit_edge89 ]
+  %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.0.021, i64 8, !dbg !13328 ; 2 uses
   %.not = icmp eq ptr %i.ae, %i.b, !dbg !13295
   br i1 %.not, label %._crit_edge, label %bb.d, !dbg !13295
 }
@@ -708,15 +711,15 @@ begin_hunk_1_@llvm.usub.sat.i64
 !13218 = distinct !DILexicalBlock(scope: !13217, file: !2215, line: 597, column: 9)
 !13219 = distinct !DILexicalBlock(scope: !13218, file: !2215, line: 598, column: 9)
 !13220 = distinct !DILocation(line: 602, column: 13, scope: !13219)
-!13221 = distinct !DILocation(line: 546, column: 29, scope: !359, inlinedAt: !13220)
-!13222 = distinct !DILocation(line: 547, column: 13, scope: !360, inlinedAt: !13220)
-!13223 = distinct !DILocation(line: 3245, column: 48, scope: !288, inlinedAt: !13222)
+!13221 = distinct !DILocation(line: 547, column: 13, scope: !360, inlinedAt: !13220)
+!13222 = distinct !DILocation(line: 546, column: 29, scope: !359, inlinedAt: !13220)
+!13223 = distinct !DILocation(line: 3245, column: 48, scope: !288, inlinedAt: !13221)
 !13224 = distinct !DILocation(line: 333, column: 46, scope: !293, inlinedAt: !13223)
 !13225 = distinct !DILocation(line: 3831, column: 23, scope: !291, inlinedAt: !13224)
 !13226 = distinct !DILocation(line: 3756, column: 14, scope: !290, inlinedAt: !13225)
 !13227 = distinct !DILocation(line: 3831, column: 9, scope: !291, inlinedAt: !13224)
 !13228 = distinct !DILocation(line: 19, column: 15, scope: !295, inlinedAt: !13227)
-!13229 = distinct !DILocation(line: 3245, column: 57, scope: !288, inlinedAt: !13222)
+!13229 = distinct !DILocation(line: 3245, column: 57, scope: !288, inlinedAt: !13221)
 !13230 = distinct !DILocation(line: 333, column: 46, scope: !293, inlinedAt: !13229)
 !13231 = distinct !DILocation(line: 3831, column: 9, scope: !291, inlinedAt: !13230)
 !13232 = distinct !DILocation(line: 19, column: 15, scope: !295, inlinedAt: !13231)
@@ -726,7 +729,7 @@ begin_hunk_1_@llvm.usub.sat.i64
 !13236 = distinct !DILocation(line: 609, column: 14, scope: !297, inlinedAt: !13235)
 !13237 = distinct !{!13237, i1 true, !"_RNvXsU_NtNtCscgRAwXFJnXP_4core3cmp5implsjNtB7_10PartialOrd2lt"}
 !13238 = distinct !{!13238, !13237, !"_RNvXsU_NtNtCscgRAwXFJnXP_4core3cmp5implsjNtB7_10PartialOrd2lt: argument 0"}
-!13239 = distinct !DILocation(line: 3245, column: 53, scope: !288, inlinedAt: !13222)
+!13239 = distinct !DILocation(line: 3245, column: 53, scope: !288, inlinedAt: !13221)
 !13240 = distinct !{!13240, !13237, !"_RNvXsU_NtNtCscgRAwXFJnXP_4core3cmp5implsjNtB7_10PartialOrd2lt: argument 1"}
 !13241 = distinct !DILocation(line: 2143, column: 13, scope: !300, inlinedAt: !13239)
 !13242 = distinct !DILocation(line: 563, column: 13, scope: !363, inlinedAt: !13220)
@@ -784,10 +787,10 @@ begin_hunk_1_@llvm.usub.sat.i64
 !13294 = !DILocation(line: 961, column: 18, scope: !13216, inlinedAt: !13279)
 !13295 = !DILocation(line: 599, column: 15, scope: !13219)
 !13296 = !DILocation(line: 961, column: 18, scope: !13216, inlinedAt: !13280)
-!13297 = !DILocation(line: 608, column: 2, scope: !13214)
-!13298 = !DILocation(line: 1072, column: 22, scope: !358, inlinedAt: !13221)
-!13299 = !DILocation(line: 547, column: 13, scope: !360, inlinedAt: !13220)
-!13300 = !DILocation(line: 3245, column: 48, scope: !288, inlinedAt: !13222)
+!13297 = !DILocation(line: 3245, column: 48, scope: !288, inlinedAt: !13221)
+!13298 = !DILocation(line: 608, column: 2, scope: !13214)
+!13299 = !DILocation(line: 1072, column: 22, scope: !358, inlinedAt: !13222)
+!13300 = !DILocation(line: 547, column: 13, scope: !360, inlinedAt: !13220)
 !13301 = !DILocation(line: 1841, column: 86, scope: !289, inlinedAt: !13226)
 !13302 = !DILocation(line: 272, column: 10, scope: !294, inlinedAt: !13228)
 !13303 = !DILocation(line: 272, column: 10, scope: !294, inlinedAt: !13232)

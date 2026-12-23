@@ -204,6 +204,7 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader
   %.promoted = load double, ptr %i.f, align 8, !tbaa !73
   %.promoted14 = load double, ptr %i.g, align 8, !tbaa !74
+  %.pre20 = load i64, ptr %1, align 8, !tbaa !75
   %.pre20.a = load double, ptr %i.j, align 8
   %i.ac = load double, ptr %i.k, align 8
   %i.ad = load ptr, ptr %i.m, align 8
@@ -232,6 +233,7 @@ bb.b:                                             ; preds = %._crit_edge, %.preh
 
 bb.c:                                             ; preds = %.lr.ph, %_ZN11flip_detail7pooling6updateEjjd.exit
   %i.an = phi double [ %.pre20.a, %.lr.ph ], [ %i.bp, %_ZN11flip_detail7pooling6updateEjjd.exit ] ; 2 uses
+  %2 = phi i64 [ %.pre20, %.lr.ph ], [ %3, %_ZN11flip_detail7pooling6updateEjjd.exit ]
   %i.ao = phi double [ %.promoted14, %.lr.ph ], [ %i.az, %_ZN11flip_detail7pooling6updateEjjd.exit ]
   %i.ap = phi double [ %.promoted, %.lr.ph ], [ %i.ay, %_ZN11flip_detail7pooling6updateEjjd.exit ]
   %i.aq = phi i32 [ %i.aa, %.lr.ph ], [ %i.bv, %_ZN11flip_detail7pooling6updateEjjd.exit ]
@@ -242,9 +244,8 @@ bb.c:                                             ; preds = %.lr.ph, %_ZN11flip_
   %i.au = getelementptr inbounds nuw [12 x i8], ptr %i.e, i64 %i.at
   %i.av = load float, ptr %i.au, align 4, !tbaa !12
   %i.aw = fpext float %i.av to double             ; 10 uses
-  %2 = load i64, ptr %1, align 8, !tbaa !76
-  %i.ax = add i64 %2, 1
-  store i64 %i.ax, ptr %1, align 8, !tbaa !76
+  %i.ax = add i64 %2, 1                           ; 2 uses
+  store i64 %i.ax, ptr %1, align 8, !tbaa !75
   %i.ay = fadd double %i.ap, %i.aw                ; 2 uses
   %i.az = tail call double @llvm.fmuladd.f64(double %i.aw, double %i.aw, double %i.ao) ; 2 uses
   %i.ba = fcmp ogt double %i.i, %i.aw
@@ -275,6 +276,7 @@ bb.d:                                             ; preds = %_ZNK11flip_detail9h
   %i.bm = load i64, ptr %i.p, align 8, !tbaa !77
   %.sroa.speculated.i.i = tail call i64 @llvm.umax.i64(i64 %i.bm, i64 %spec.select.i.i.i)
   store i64 %.sroa.speculated.i.i, ptr %i.p, align 8, !tbaa !77
+  %.pre = load i64, ptr %1, align 8, !tbaa !75
   %.pre.a = load double, ptr %i.j, align 8
   br label %_ZN11flip_detail9histogram3incEdm.exit.i
 
@@ -286,6 +288,7 @@ _ZNK11flip_detail9histogram13valueBucketIdEd.exit.thread.i.i: ; preds = %_ZNK11f
 
 _ZN11flip_detail9histogram3incEdm.exit.i:         ; preds = %_ZNK11flip_detail9histogram13valueBucketIdEd.exit.thread.i.i, %bb.d
   %i.bp = phi double [ %i.an, %_ZNK11flip_detail9histogram13valueBucketIdEd.exit.thread.i.i ], [ %.pre.a, %bb.d ]
+  %3 = phi i64 [ %i.ax, %_ZNK11flip_detail9histogram13valueBucketIdEd.exit.thread.i.i ], [ %.pre, %bb.d ]
   %i.bq = load double, ptr %i.r, align 8, !tbaa !80
   %i.br = fcmp ogt double %i.bq, %i.aw
   br i1 %i.br, label %bb.e, label %bb.f
@@ -688,7 +691,7 @@ attributes #20 = { builtin nounwind }
 !59 = distinct !{!59, !27}
 !60 = distinct !{!60, !27}
 !61 = distinct !{!61, !27}
-!62 = distinct !{!62, !27, !75}
+!62 = distinct !{!62, !27, !76}
 !63 = distinct !{!63, !27}
 !64 = !{!"long", !6, i64 0}
 !65 = !{!"double", !6, i64 0}
@@ -701,8 +704,8 @@ attributes #20 = { builtin nounwind }
 !72 = !{!"_ZTSN11flip_detail7poolingE", !64, i64 0, !65, i64 8, !65, i64 16, !65, i64 24, !65, i64 32, !65, i64 40, !6, i64 48, !6, i64 56, !71, i64 64}
 !73 = !{!72, !65, i64 8}
 !74 = !{!72, !65, i64 16}
-!75 = !{!"llvm.loop.unswitch.partial.disable"}
-!76 = !{!72, !64, i64 0}
+!75 = !{!72, !64, i64 0}
+!76 = !{!"llvm.loop.unswitch.partial.disable"}
 !77 = !{!64, !64, i64 0}
 !78 = !{!71, !64, i64 16}
 !79 = !{!71, !64, i64 24}

@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   store ptr %i.bm, ptr %i.bk, align 8, !tbaa !100
   %i.bn = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 5 uses
   store i32 0, ptr %i.bn, align 8, !tbaa !101
-  %i.bo = getelementptr inbounds nuw i8, ptr %6, i64 52 ; 9 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %6, i64 52 ; 10 uses
   store i32 16384, ptr %i.bo, align 4, !tbaa !102
   %i.bp = invoke noundef zeroext i1 @_ZN5draco13EncoderBuffer16StartBitEncodingElb(ptr noundef nonnull align 8 dereferenceable(41) %5, i64 noundef %i.at, i1 noundef zeroext false)
           to label %bb.d unwind label %bb.f       ; 0 uses
@@ -218,36 +218,37 @@ bb.d:                                             ; preds = %bb.c
   %i.bs = icmp sgt i32 %2, 0
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %5, i64 24
+  %.pre74 = load ptr, ptr %3, align 8, !tbaa !86  ; 2 uses
   br i1 %i.bs, label %.lr.ph56.split.us.preheader, label %.lr.ph56.split.preheader
 
 .lr.ph56.split.preheader:                         ; preds = %.lr.ph56
-  %.pre69 = load ptr, ptr %3, align 8, !tbaa !86
   %.pre71 = load ptr, ptr %6, align 8, !tbaa !103
   %.pre72 = load i32, ptr %i.bo, align 4, !tbaa !102
   br label %.lr.ph56.split
 
 .lr.ph56.split.us.preheader:                      ; preds = %.lr.ph56
+  %.pre76 = load i32, ptr %i.bo, align 4, !tbaa !102
   %wide.trip.count = zext nneg i32 %2 to i64
   br label %.lr.ph56.split.us
 
 .lr.ph56.split.us:                                ; preds = %.lr.ph56.split.us.preheader, %._crit_edge53.us
-  %.03454.us.a = phi i32 [ %i.eb, %._crit_edge53.us ], [ %i.bq, %.lr.ph56.split.us.preheader ] ; 3 uses
-  %7 = udiv i32 %.03454.us.a, %2
-  %8 = zext nneg i32 %7 to i64
-  %9 = load ptr, ptr %3, align 8, !tbaa !86       ; 2 uses
-  %i.bv = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %8
+  %7 = phi ptr [ %12, %._crit_edge53.us ], [ %.pre74, %.lr.ph56.split.us.preheader ] ; 2 uses
+  %.03454.us.a = phi i32 [ %13, %._crit_edge53.us ], [ %.pre76, %.lr.ph56.split.us.preheader ] ; 3 uses
+  %.03454.us = phi i32 [ %i.eb, %._crit_edge53.us ], [ %i.bq, %.lr.ph56.split.us.preheader ] ; 3 uses
+  %8 = udiv i32 %.03454.us, %2
+  %9 = zext nneg i32 %8 to i64
+  %i.bv = getelementptr inbounds nuw [4 x i8], ptr %7, i64 %9
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !59
   %i.bx = zext i32 %i.bw to i64
   %i.by = load ptr, ptr %6, align 8, !tbaa !103
   %i.bz = getelementptr inbounds nuw [8 x i8], ptr %i.by, i64 %i.bx ; 2 uses
   %i.ca = load i32, ptr %i.bz, align 4, !tbaa !105 ; 3 uses
   %i.cb = shl i32 %i.ca, 10                       ; 2 uses
-  %10 = load i32, ptr %i.bo, align 4, !tbaa !102  ; 3 uses
-  %.not6.i.i.us = icmp ult i32 %10, %i.cb
+  %.not6.i.i.us = icmp ult i32 %.03454.us.a, %i.cb
   br i1 %.not6.i.i.us, label %.lr.ph52.us, label %.lr.ph.i.i.us
 
 .lr.ph.i.i.us:                                    ; preds = %.lr.ph56.split.us, %.lr.ph.i.i.us
-  %i.cc = phi i32 [ %i.ck, %.lr.ph.i.i.us ], [ %10, %.lr.ph56.split.us ]
+  %i.cc = phi i32 [ %i.ck, %.lr.ph.i.i.us ], [ %.03454.us.a, %.lr.ph56.split.us ]
   %i.cd = trunc i32 %i.cc to i8
   %i.ce = load ptr, ptr %i.bk, align 8, !tbaa !100
   %i.cf = load i32, ptr %i.bn, align 8, !tbaa !101 ; 2 uses
@@ -267,23 +268,23 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph52.us
 
 .lr.ph52.us:                                      ; preds = %.lr.ph52.us.loopexit, %.lr.ph56.split.us
-  %i.cl = phi ptr [ %9, %.lr.ph56.split.us ], [ %.pre73.a, %.lr.ph52.us.loopexit ]
-  %.lcssa.i.i.us = phi i32 [ %10, %.lr.ph56.split.us ], [ %i.ck, %.lr.ph52.us.loopexit ] ; 2 uses
+  %i.cl = phi ptr [ %7, %.lr.ph56.split.us ], [ %.pre73.a, %.lr.ph52.us.loopexit ] ; 2 uses
+  %.lcssa.i.i.us = phi i32 [ %.03454.us.a, %.lr.ph56.split.us ], [ %i.ck, %.lr.ph52.us.loopexit ] ; 2 uses
   %i.cm = udiv i32 %.lcssa.i.i.us, %i.ca
   %i.cn = shl i32 %i.cm, 12
   %i.co = urem i32 %.lcssa.i.i.us, %i.ca
   %i.cp = add i32 %i.cn, %i.co
   %i.cq = getelementptr inbounds nuw i8, ptr %i.bz, i64 4
   %i.cr = load i32, ptr %i.cq, align 4, !tbaa !106
-  %i.cs = add i32 %i.cp, %i.cr
+  %i.cs = add i32 %i.cp, %i.cr                    ; 2 uses
   store i32 %i.cs, ptr %i.bo, align 4, !tbaa !102
-  %i.ct = sub nsw i32 %i.bq, %.03454.us.a         ; 2 uses
+  %i.ct = sub nsw i32 %i.bq, %.03454.us           ; 2 uses
   %i.cu = sdiv i32 %i.ct, %2
   %i.cv = sext i32 %i.cu to i64
   %i.cw = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.cv
   %i.cx = load i32, ptr %i.cw, align 4, !tbaa !59
   %.fr62 = freeze i32 %i.cx                       ; 2 uses
-  %i.cy = load i64, ptr %i.bt, align 8, !tbaa !83
+  %i.cy = load i64, ptr %i.bt, align 8, !tbaa !83 ; 2 uses
   %i.cz = icmp sgt i64 %i.cy, 0
   %i.da = icmp sgt i32 %.fr62, 0
   %or.cond = and i1 %i.cz, %i.da
@@ -295,11 +296,11 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph52.split.us58.split.us
 
 .lr.ph52.split.us58.split.us:                     ; preds = %.lr.ph52.split.us58.split.us.preheader, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us
-  %indvars.iv.a = phi i64 [ 0, %.lr.ph52.split.us58.split.us.preheader ], [ %indvars.iv.next, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us ] ; 2 uses
-  %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %indvars.iv.a
-  %11 = load i32, ptr %gep, align 4, !tbaa !59
-  %12 = load i64, ptr %i.bt, align 8, !tbaa !83
-  %i.dc = icmp sgt i64 %12, 0
+  %indvars.iv.a = phi i64 [ %i.cy, %.lr.ph52.split.us58.split.us.preheader ], [ %11, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us ] ; 2 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph52.split.us58.split.us.preheader ], [ %indvars.iv.next, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us ] ; 2 uses
+  %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %indvars.iv
+  %10 = load i32, ptr %gep, align 4, !tbaa !59
+  %i.dc = icmp sgt i64 %indvars.iv.a, 0
   br i1 %i.dc, label %.lr.ph.i.i44.us.us, label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us
 
 .lr.ph.i.i44.us.us:                               ; preds = %.lr.ph52.split.us58.split.us
@@ -311,7 +312,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.e, %.lr.ph.i.i44.us.us
   %i.df = phi i64 [ %.pre.i.i.us.us, %.lr.ph.i.i44.us.us ], [ %i.dz, %bb.e ] ; 2 uses
   %.05.i.i.us.us = phi i32 [ 0, %.lr.ph.i.i44.us.us ], [ %i.ea, %bb.e ] ; 2 uses
-  %i.dg = lshr i32 %11, %.05.i.i.us.us
+  %i.dg = lshr i32 %10, %.05.i.i.us.us
   %i.dh = and i32 %i.dg, 1
   %i.di = lshr i64 %i.df, 3                       ; 2 uses
   %i.dj = trunc i64 %i.df to i32
@@ -336,15 +337,27 @@ bb.e:                                             ; preds = %bb.e, %.lr.ph.i.i44
   store i64 %i.dz, ptr %i.de, align 8, !tbaa !223
   %i.ea = add nuw nsw i32 %.05.i.i.us.us, 1       ; 2 uses
   %exitcond.not.i.i.us.us = icmp eq i32 %i.ea, %.fr62
-  br i1 %exitcond.not.i.i.us.us, label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us, label %bb.e, !llvm.loop !218
+  br i1 %exitcond.not.i.i.us.us, label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us.loopexit, label %bb.e, !llvm.loop !218
 
-_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us: ; preds = %bb.e, %.lr.ph52.split.us58.split.us
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv.a, 1 ; 2 uses
+_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us.loopexit: ; preds = %bb.e
+  %.pre78 = load i64, ptr %i.bt, align 8, !tbaa !83
+  br label %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us
+
+_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us: ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us.loopexit, %.lr.ph52.split.us58.split.us
+  %11 = phi i64 [ %.pre78, %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us.loopexit ], [ %indvars.iv.a, %.lr.ph52.split.us58.split.us ]
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond68.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond68.not, label %._crit_edge53.us, label %.lr.ph52.split.us58.split.us, !llvm.loop !219
+  br i1 %exitcond68.not, label %._crit_edge53.us.loopexit, label %.lr.ph52.split.us58.split.us, !llvm.loop !219
 
-._crit_edge53.us:                                 ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us, %.lr.ph52.us
-  %i.eb = sub nsw i32 %.03454.us.a, %2            ; 2 uses
+._crit_edge53.us.loopexit:                        ; preds = %_ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us
+  %.pre73 = load ptr, ptr %3, align 8, !tbaa !86
+  %.pre75 = load i32, ptr %i.bo, align 4, !tbaa !102
+  br label %._crit_edge53.us
+
+._crit_edge53.us:                                 ; preds = %.lr.ph52.us, %._crit_edge53.us.loopexit
+  %12 = phi ptr [ %.pre73, %._crit_edge53.us.loopexit ], [ %i.cl, %.lr.ph52.us ]
+  %13 = phi i32 [ %.pre75, %._crit_edge53.us.loopexit ], [ %i.cs, %.lr.ph52.us ]
+  %i.eb = sub nsw i32 %.03454.us, %2              ; 2 uses
   %i.ec = icmp sgt i32 %i.eb, -1
   br i1 %i.ec, label %.lr.ph56.split.us, label %._crit_edge57, !llvm.loop !220
 
@@ -355,7 +368,7 @@ _ZN5draco13EncoderBuffer28EncodeLeastSignificantBits32Eij.exit.us60.us: ; preds 
 .lr.ph56.split:                                   ; preds = %.loopexit, %.lr.ph56.split.preheader
   %i.ed = phi i32 [ %i.ff, %.loopexit ], [ %.pre72, %.lr.ph56.split.preheader ] ; 3 uses
   %i.ee = phi ptr [ %i.ex, %.loopexit ], [ %.pre71, %.lr.ph56.split.preheader ] ; 2 uses
-  %i.ef = phi ptr [ %i.ey, %.loopexit ], [ %.pre69, %.lr.ph56.split.preheader ] ; 2 uses
+  %i.ef = phi ptr [ %i.ey, %.loopexit ], [ %.pre74, %.lr.ph56.split.preheader ] ; 2 uses
   %.03454 = phi i32 [ %i.fg, %.loopexit ], [ %i.bq, %.lr.ph56.split.preheader ] ; 2 uses
   %i.eg = sdiv i32 %.03454, %2
   %i.eh = sext i32 %i.eg to i64

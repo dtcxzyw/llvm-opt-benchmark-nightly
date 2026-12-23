@@ -202,30 +202,33 @@ bb.a:
   br i1 %.not26, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.b = getelementptr i8, ptr %0, i64 8
+  %i.b = getelementptr i8, ptr %0, i64 8          ; 2 uses
   %i.c = getelementptr i8, ptr %0, i64 40
-  %i.d = getelementptr i8, ptr %0, i64 32
-  %i.e = getelementptr i8, ptr %0, i64 64
+  %i.d = getelementptr i8, ptr %0, i64 32         ; 2 uses
+  %i.e = getelementptr i8, ptr %0, i64 64         ; 2 uses
   %i.f = getelementptr i8, ptr %0, i64 12
   %i.g = getelementptr i8, ptr %0, i64 16
   %i.h = getelementptr i8, ptr %0, i64 44
   %i.i = getelementptr i8, ptr %0, i64 48
+  %.pre29 = load i16, ptr %i.d, align 8
+  %.pre31 = load i16, ptr %i.e, align 8
+  %.pre33 = load i32, ptr %i.b, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.h
+  %2 = phi i32 [ %.pre33, %.lr.ph ], [ %5, %bb.h ] ; 2 uses
+  %3 = phi i16 [ %.pre31, %.lr.ph ], [ %6, %bb.h ] ; 2 uses
+  %4 = phi i16 [ %.pre29, %.lr.ph ], [ %7, %bb.h ] ; 2 uses
   %.028 = phi ptr [ %.025, %.lr.ph ], [ %.0, %bb.h ] ; 10 uses
   %.01427 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.h ] ; 2 uses
-  %2 = load i16, ptr %i.d, align 8
-  %3 = load i16, ptr %i.e, align 8
   %i.j = getelementptr i8, ptr %.028, i64 64
   %i.k = getelementptr i8, ptr %.028, i64 88
   %i.l = getelementptr i8, ptr %.028, i64 60
   %i.m = load i16, ptr %i.l, align 4
   %i.n = getelementptr i8, ptr %.028, i64 62
   %i.o = load i16, ptr %i.n, align 2
-  %4 = load i32, ptr %i.b, align 8
   %i.p = load i32, ptr %i.j, align 8
-  %or.cond43.not.i = icmp eq i32 %4, %i.p
+  %or.cond43.not.i = icmp eq i32 %2, %i.p
   br i1 %or.cond43.not.i, label %bb.c, label %compare_headers.exit.thread
 
 bb.c:                                             ; preds = %bb.b
@@ -276,7 +279,7 @@ bb.g:                                             ; preds = %bb.f
 
 compare_headers.exit:                             ; preds = %bb.f, %bb.g
   %.0.i24.i = phi i1 [ %i.ai, %bb.g ], [ true, %bb.f ]
-  %i.aj = icmp eq i16 %2, %i.m
+  %i.aj = icmp eq i16 %4, %i.m
   %or.cond.i = and i1 %i.aj, %.0.i24.i
   %i.ak = icmp eq i16 %3, %i.o
   %spec.select.i = and i1 %i.ak, %or.cond.i
@@ -290,9 +293,15 @@ compare_headers.exit.thread:                      ; preds = %bb.e, %cmp_address.
   %i.ap = load i32, ptr %1, align 4
   %i.aq = add i32 %i.ap, %i.ao
   store i32 %i.aq, ptr %1, align 4
+  %.pre = load i16, ptr %i.d, align 8
+  %.pre30 = load i16, ptr %i.e, align 8
+  %.pre32 = load i32, ptr %i.b, align 8
   br label %bb.h
 
 bb.h:                                             ; preds = %compare_headers.exit, %compare_headers.exit.thread
+  %5 = phi i32 [ %2, %compare_headers.exit ], [ %.pre32, %compare_headers.exit.thread ]
+  %6 = phi i16 [ %3, %compare_headers.exit ], [ %.pre30, %compare_headers.exit.thread ]
+  %7 = phi i16 [ %4, %compare_headers.exit ], [ %.pre, %compare_headers.exit.thread ]
   %.1 = phi i32 [ %.01427, %compare_headers.exit ], [ %i.al, %compare_headers.exit.thread ] ; 2 uses
   %.0 = load ptr, ptr %.028, align 8              ; 2 uses
   %.not = icmp eq ptr %.0, null

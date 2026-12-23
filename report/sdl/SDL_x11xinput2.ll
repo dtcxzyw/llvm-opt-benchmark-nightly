@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 224
   %i.j = load i8, ptr %i.i, align 8, !range !3, !noundef !4
   %i.k = trunc nuw i8 %i.j to i1
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 12
@@ -212,13 +212,15 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.k, label %.lr.ph.split.preheader, label %.lr.ph.split.us.preheader
 
 .lr.ph.split.preheader:                           ; preds = %.lr.ph
+  %.pre62 = load ptr, ptr %i.l, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
   br label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph.thread, %.lr.ph
   %i.r = phi ptr [ %i.h, %.lr.ph.thread ], [ %i.m, %.lr.ph ]
-  %i.s = phi ptr [ %i.g, %.lr.ph.thread ], [ %i.l, %.lr.ph ]
+  %i.s = phi ptr [ %i.g, %.lr.ph.thread ], [ %i.l, %.lr.ph ] ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 88
+  %.pre65 = load ptr, ptr %i.s, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -228,16 +230,16 @@ bb.b:                                             ; preds = %bb.a
   %.pre62.pre73 = phi i32 [ %.pre62.pre74, %bb.g ], [ %i.e, %.lr.ph.split.us.preheader ] ; 3 uses
   %.pre6266 = phi i32 [ %.pre6267, %bb.g ], [ %i.e, %.lr.ph.split.us.preheader ] ; 2 uses
   %i.x = phi i32 [ %i.aw, %bb.g ], [ %i.e, %.lr.ph.split.us.preheader ]
-  %.03545.us = phi i32 [ %i.ax, %bb.g ], [ 0, %.lr.ph.split.us.preheader ] ; 5 uses
-  %.03644.us.a = phi i32 [ %.2.us, %bb.g ], [ 0, %.lr.ph.split.us.preheader ] ; 3 uses
-  %.03742.us.a = phi i32 [ %.138.us, %bb.g ], [ 0, %.lr.ph.split.us.preheader ] ; 3 uses
-  %2 = load ptr, ptr %i.s, align 8
-  %i.y = lshr i32 %.03545.us, 3
+  %2 = phi ptr [ %5, %bb.g ], [ %.pre65, %.lr.ph.split.us.preheader ] ; 4 uses
+  %.03644.us.a = phi i32 [ %i.ax, %bb.g ], [ 0, %.lr.ph.split.us.preheader ] ; 5 uses
+  %.03742.us.a = phi i32 [ %.2.us, %bb.g ], [ 0, %.lr.ph.split.us.preheader ] ; 3 uses
+  %.03742.us = phi i32 [ %.138.us, %bb.g ], [ 0, %.lr.ph.split.us.preheader ] ; 3 uses
+  %i.y = lshr i32 %.03644.us.a, 3
   %i.z = zext nneg i32 %i.y to i64
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 %i.z
   %i.ab = load i8, ptr %i.aa, align 1
   %i.ac = zext i8 %i.ab to i32
-  %i.ad = and i32 %.03545.us, 7
+  %i.ad = and i32 %.03644.us.a, 7
   %i.ae = shl nuw nsw i32 1, %i.ad
   %i.af = and i32 %i.ae, %i.ac
   %.not40.us = icmp eq i32 %i.af, 0
@@ -245,19 +247,19 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader.us.preheader:                          ; preds = %.lr.ph.split.us
   %i.ag = load i32, ptr %i.r, align 4
-  %i.ah = icmp eq i32 %i.ag, %.03545.us
+  %i.ah = icmp eq i32 %i.ag, %.03644.us.a
   br i1 %i.ah, label %bb.c, label %.preheader.us.1
 
 .preheader.us.1:                                  ; preds = %.preheader.us.preheader
   %i.ai = load i32, ptr %i.u, align 4
-  %i.aj = icmp eq i32 %i.ai, %.03545.us
+  %i.aj = icmp eq i32 %i.ai, %.03644.us.a
   br i1 %i.aj, label %bb.c, label %.loopexit.us
 
 bb.c:                                             ; preds = %.preheader.us.1, %.preheader.us.preheader
   %.lcssa.sroa.phi = phi ptr [ %.sroa.0, %.preheader.us.preheader ], [ %.sroa.8, %.preheader.us.1 ] ; 2 uses
   %.lcssa = phi i64 [ 0, %.preheader.us.preheader ], [ 1, %.preheader.us.1 ] ; 2 uses
   %i.ak = load ptr, ptr %i.t, align 8
-  %i.al = sext i32 %.03742.us.a to i64
+  %i.al = sext i32 %.03742.us to i64
   %i.am = getelementptr inbounds [8 x i8], ptr %i.ak, i64 %i.al
   %i.an = load double, ptr %i.am, align 8         ; 3 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.v, i64 %.lcssa
@@ -271,6 +273,7 @@ bb.d:                                             ; preds = %bb.c
   %i.at = fsub double %i.an, %i.as
   store double %i.at, ptr %.lcssa.sroa.phi, align 8
   store double %i.an, ptr %i.ar, align 8
+  %.pre64 = load ptr, ptr %i.s, align 8
   %.pre62.pre.pre = load i32, ptr %i.d, align 8
   br label %bb.f
 
@@ -280,23 +283,26 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %.pre62.pre = phi i32 [ %.pre62.pre73, %bb.e ], [ %.pre62.pre.pre, %bb.d ] ; 2 uses
-  %i.au = add nuw nsw i32 %.03644.us.a, 1
+  %3 = phi ptr [ %2, %bb.e ], [ %.pre64, %bb.d ]
+  %i.au = add nuw nsw i32 %.03742.us.a, 1
   br label %.loopexit.us
 
 .loopexit.us:                                     ; preds = %.preheader.us.1, %bb.f
   %.pre62.pre75 = phi i32 [ %.pre62.pre, %bb.f ], [ %.pre62.pre73, %.preheader.us.1 ]
   %.pre62.a = phi i32 [ %.pre62.pre, %bb.f ], [ %.pre6266, %.preheader.us.1 ] ; 2 uses
-  %.1.us = phi i32 [ %i.au, %bb.f ], [ %.03644.us.a, %.preheader.us.1 ]
-  %i.av = add nsw i32 %.03742.us.a, 1
+  %4 = phi ptr [ %3, %bb.f ], [ %2, %.preheader.us.1 ]
+  %.1.us = phi i32 [ %i.au, %bb.f ], [ %.03742.us.a, %.preheader.us.1 ]
+  %i.av = add nsw i32 %.03742.us, 1
   br label %bb.g
 
 bb.g:                                             ; preds = %.loopexit.us, %.lr.ph.split.us
   %.pre62.pre74 = phi i32 [ %.pre62.pre75, %.loopexit.us ], [ %.pre62.pre73, %.lr.ph.split.us ]
   %.pre6267 = phi i32 [ %.pre62.a, %.loopexit.us ], [ %.pre6266, %.lr.ph.split.us ]
   %i.aw = phi i32 [ %.pre62.a, %.loopexit.us ], [ %i.x, %.lr.ph.split.us ] ; 2 uses
-  %.138.us = phi i32 [ %i.av, %.loopexit.us ], [ %.03742.us.a, %.lr.ph.split.us ]
-  %.2.us = phi i32 [ %.1.us, %.loopexit.us ], [ %.03644.us.a, %.lr.ph.split.us ] ; 2 uses
-  %i.ax = add nuw nsw i32 %.03545.us, 1           ; 2 uses
+  %5 = phi ptr [ %4, %.loopexit.us ], [ %2, %.lr.ph.split.us ]
+  %.138.us = phi i32 [ %i.av, %.loopexit.us ], [ %.03742.us, %.lr.ph.split.us ]
+  %.2.us = phi i32 [ %.1.us, %.loopexit.us ], [ %.03742.us.a, %.lr.ph.split.us ] ; 2 uses
+  %i.ax = add nuw nsw i32 %.03644.us.a, 1         ; 2 uses
   %i.ay = shl nsw i32 %i.aw, 3
   %i.az = icmp slt i32 %i.ax, %i.ay
   %i.ba = icmp slt i32 %.2.us, 2
@@ -313,16 +319,16 @@ bb.g:                                             ; preds = %.loopexit.us, %.lr.
   %.pre.pre69 = phi i32 [ %.pre.pre70, %bb.l ], [ %i.e, %.lr.ph.split.preheader ] ; 3 uses
   %.pre63.a = phi i32 [ %.pre64.a, %bb.l ], [ %i.e, %.lr.ph.split.preheader ] ; 2 uses
   %i.bf = phi i32 [ %i.ce, %bb.l ], [ %i.e, %.lr.ph.split.preheader ]
-  %.03545 = phi i32 [ %i.cf, %bb.l ], [ 0, %.lr.ph.split.preheader ] ; 5 uses
-  %.03644.a = phi i32 [ %.2, %bb.l ], [ 0, %.lr.ph.split.preheader ] ; 3 uses
-  %.03742.a = phi i32 [ %.138, %bb.l ], [ 0, %.lr.ph.split.preheader ] ; 3 uses
-  %3 = load ptr, ptr %i.l, align 8
-  %i.bg = lshr i32 %.03545, 3
+  %6 = phi ptr [ %9, %bb.l ], [ %.pre62, %.lr.ph.split.preheader ] ; 4 uses
+  %.03644.a = phi i32 [ %i.cf, %bb.l ], [ 0, %.lr.ph.split.preheader ] ; 5 uses
+  %.03742.a = phi i32 [ %.2, %bb.l ], [ 0, %.lr.ph.split.preheader ] ; 3 uses
+  %.03742 = phi i32 [ %.138, %bb.l ], [ 0, %.lr.ph.split.preheader ] ; 3 uses
+  %i.bg = lshr i32 %.03644.a, 3
   %i.bh = zext nneg i32 %i.bg to i64
-  %i.bi = getelementptr inbounds nuw i8, ptr %3, i64 %i.bh
+  %i.bi = getelementptr inbounds nuw i8, ptr %6, i64 %i.bh
   %i.bj = load i8, ptr %i.bi, align 1
   %i.bk = zext i8 %i.bj to i32
-  %i.bl = and i32 %.03545, 7
+  %i.bl = and i32 %.03644.a, 7
   %i.bm = shl nuw nsw i32 1, %i.bl
   %i.bn = and i32 %i.bm, %i.bk
   %.not40 = icmp eq i32 %i.bn, 0
@@ -330,19 +336,19 @@ bb.g:                                             ; preds = %.loopexit.us, %.lr.
 
 .preheader.preheader:                             ; preds = %.lr.ph.split
   %i.bo = load i32, ptr %i.m, align 4
-  %i.bp = icmp eq i32 %i.bo, %.03545
+  %i.bp = icmp eq i32 %i.bo, %.03644.a
   br i1 %i.bp, label %bb.h, label %.preheader.1
 
 .preheader.1:                                     ; preds = %.preheader.preheader
   %i.bq = load i32, ptr %i.q, align 4
-  %i.br = icmp eq i32 %i.bq, %.03545
+  %i.br = icmp eq i32 %i.bq, %.03644.a
   br i1 %i.br, label %bb.h, label %.loopexit
 
 bb.h:                                             ; preds = %.preheader.1, %.preheader.preheader
   %.lcssa50.sroa.phi = phi ptr [ %.sroa.0, %.preheader.preheader ], [ %.sroa.8, %.preheader.1 ] ; 2 uses
   %.lcssa50 = phi i64 [ 0, %.preheader.preheader ], [ 1, %.preheader.1 ] ; 2 uses
   %i.bs = load ptr, ptr %i.n, align 8
-  %i.bt = sext i32 %.03742.a to i64
+  %i.bt = sext i32 %.03742 to i64
   %i.bu = getelementptr inbounds [8 x i8], ptr %i.bs, i64 %i.bt
   %i.bv = load double, ptr %i.bu, align 8         ; 3 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.o, i64 %.lcssa50
@@ -360,28 +366,32 @@ bb.j:                                             ; preds = %bb.h
   %i.cb = fsub double %i.bv, %i.ca
   store double %i.cb, ptr %.lcssa50.sroa.phi, align 8
   store double %i.bv, ptr %i.bz, align 8
+  %.pre = load ptr, ptr %i.l, align 8
   %.pre.pre.pre = load i32, ptr %i.d, align 8
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %.pre.pre = phi i32 [ %.pre.pre.pre, %bb.j ], [ %.pre.pre69, %bb.i ] ; 2 uses
-  %i.cc = add nuw nsw i32 %.03644.a, 1
+  %7 = phi ptr [ %.pre, %bb.j ], [ %6, %bb.i ]
+  %i.cc = add nuw nsw i32 %.03742.a, 1
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader.1, %bb.k
   %.pre.pre71 = phi i32 [ %.pre.pre, %bb.k ], [ %.pre.pre69, %.preheader.1 ]
   %.pre.a = phi i32 [ %.pre.pre, %bb.k ], [ %.pre63.a, %.preheader.1 ] ; 2 uses
-  %.1 = phi i32 [ %i.cc, %bb.k ], [ %.03644.a, %.preheader.1 ]
-  %i.cd = add nsw i32 %.03742.a, 1
+  %8 = phi ptr [ %7, %bb.k ], [ %6, %.preheader.1 ]
+  %.1 = phi i32 [ %i.cc, %bb.k ], [ %.03742.a, %.preheader.1 ]
+  %i.cd = add nsw i32 %.03742, 1
   br label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph.split, %.loopexit
   %.pre.pre70 = phi i32 [ %.pre.pre71, %.loopexit ], [ %.pre.pre69, %.lr.ph.split ]
   %.pre64.a = phi i32 [ %.pre.a, %.loopexit ], [ %.pre63.a, %.lr.ph.split ]
   %i.ce = phi i32 [ %.pre.a, %.loopexit ], [ %i.bf, %.lr.ph.split ] ; 2 uses
-  %.138 = phi i32 [ %i.cd, %.loopexit ], [ %.03742.a, %.lr.ph.split ]
-  %.2 = phi i32 [ %.1, %.loopexit ], [ %.03644.a, %.lr.ph.split ] ; 2 uses
-  %i.cf = add nuw nsw i32 %.03545, 1              ; 2 uses
+  %9 = phi ptr [ %8, %.loopexit ], [ %6, %.lr.ph.split ]
+  %.138 = phi i32 [ %i.cd, %.loopexit ], [ %.03742, %.lr.ph.split ]
+  %.2 = phi i32 [ %.1, %.loopexit ], [ %.03742.a, %.lr.ph.split ] ; 2 uses
+  %i.cf = add nuw nsw i32 %.03644.a, 1            ; 2 uses
   %i.cg = shl nsw i32 %i.ce, 3
   %i.ch = icmp slt i32 %i.cf, %i.cg
   %i.ci = icmp slt i32 %.2, 2

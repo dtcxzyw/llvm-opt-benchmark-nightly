@@ -205,16 +205,17 @@ bb.w:                                             ; preds = %ir_preallocate_call
   %i.em = getelementptr inbounds nuw i8, ptr %i.dv, i64 8
   %i.en = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 232
+  %.pre119.i = load ptr, ptr %0, align 8, !tbaa !42
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.ar, %.lr.ph.i66
+  %1 = phi ptr [ %.pre119.i, %.lr.ph.i66 ], [ %3, %bb.ar ] ; 8 uses
   %.0115.i = phi i32 [ 0, %.lr.ph.i66 ], [ %.1.i, %bb.ar ] ; 5 uses
   %.086114.i = phi i32 [ 0, %.lr.ph.i66 ], [ %.288.i, %bb.ar ] ; 5 uses
   %.089113.i = phi i32 [ 0, %.lr.ph.i66 ], [ %.291.i, %bb.ar ] ; 6 uses
   %.092112.i = phi ptr [ %i.eh, %.lr.ph.i66 ], [ %i.ho, %bb.ar ] ; 2 uses
   %.093111.i = phi i32 [ 0, %.lr.ph.i66 ], [ %i.hn, %bb.ar ]
   %i.ep = load i32, ptr %.092112.i, align 4, !tbaa !63
-  %1 = load ptr, ptr %0, align 8, !tbaa !42
   %i.eq = sext i32 %i.ep to i64                   ; 2 uses
   %i.er = getelementptr inbounds [16 x i8], ptr %1, i64 %i.eq ; 3 uses
   %i.es = load i8, ptr %i.er, align 8, !tbaa !22
@@ -358,13 +359,16 @@ bb.ao:                                            ; preds = %bb.an
 bb.ap:                                            ; preds = %bb.ao, %bb.an
   %i.hl = add nsw i32 %.0115.i, %i.dy
   store i32 %i.hl, ptr %i.hd, align 8, !tbaa !22
+  %.pre.i = load ptr, ptr %0, align 8, !tbaa !42
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap, %bb.ao, %bb.am, %bb.al, %bb.ak
+  %2 = phi ptr [ %1, %bb.al ], [ %1, %bb.am ], [ %1, %bb.ao ], [ %.pre.i, %bb.ap ], [ %1, %bb.ak ]
   %i.hm = add i32 %.0115.i, 8
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq, %bb.aj, %bb.ac, %bb.x
+  %3 = phi ptr [ %1, %bb.ac ], [ %2, %bb.aq ], [ %1, %bb.aj ], [ %1, %bb.x ]
   %.291.i = phi i32 [ %.089113.i, %bb.ac ], [ %.190.i, %bb.aq ], [ %.190.i, %bb.aj ], [ %.089113.i, %bb.x ] ; 2 uses
   %.288.i = phi i32 [ %.086114.i, %bb.ac ], [ %.187.i, %bb.aq ], [ %.187.i, %bb.aj ], [ %.086114.i, %bb.x ] ; 2 uses
   %.1.i = phi i32 [ %i.fu, %bb.ac ], [ %i.hm, %bb.aq ], [ %.0115.i, %bb.aj ], [ %.0115.i, %bb.x ] ; 2 uses

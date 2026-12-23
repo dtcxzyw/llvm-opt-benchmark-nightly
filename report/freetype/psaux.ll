@@ -205,8 +205,8 @@ bb.a:
   %i.c = mul i32 %i.b, %2                         ; 2 uses
   %i.d = getelementptr i8, ptr %1, i64 16         ; 2 uses
   %.val = load ptr, ptr %i.d, align 8, !tbaa !370 ; 2 uses
-  %i.e = getelementptr i8, ptr %1, i64 24         ; 4 uses
-  %.val31 = load ptr, ptr %i.e, align 8, !tbaa !371 ; 2 uses
+  %i.e = getelementptr i8, ptr %1, i64 24         ; 3 uses
+  %.val31 = load ptr, ptr %i.e, align 8, !tbaa !371 ; 3 uses
   %i.f = ptrtoint ptr %.val31 to i64
   %i.g = ptrtoint ptr %.val to i64
   %i.h = sub i64 %i.f, %i.g
@@ -218,21 +218,22 @@ bb.a:
 
 .lr.ph54:                                         ; preds = %bb.a
   %i.l = add i32 %i.k, %2
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %wide.trip.count = zext i32 %2 to i64
+  %.pre58 = load ptr, ptr %i.m, align 8, !tbaa !703
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph54, %cf2_stack_setReal.exit
-  %.val.i.a = phi ptr [ %.val, %.lr.ph54 ], [ %.val.i59, %cf2_stack_setReal.exit ] ; 7 uses
+  %.val.i.a = phi ptr [ %.val31, %.lr.ph54 ], [ %.val14.i62, %cf2_stack_setReal.exit ] ; 4 uses
+  %.val.i = phi ptr [ %.val, %.lr.ph54 ], [ %.val.i60, %cf2_stack_setReal.exit ] ; 7 uses
+  %3 = phi ptr [ %.pre58, %.lr.ph54 ], [ %.val.i59, %cf2_stack_setReal.exit ] ; 4 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph54 ], [ %indvars.iv.next, %cf2_stack_setReal.exit ] ; 2 uses
   %.02951 = phi i32 [ %i.l, %.lr.ph54 ], [ %.1.lcssa, %cf2_stack_setReal.exit ] ; 2 uses
-  %3 = load ptr, ptr %i.m, align 8, !tbaa !703
   %4 = trunc nuw i64 %indvars.iv to i32
   %5 = add i32 %i.k, %4                           ; 4 uses
-  %.val14.i = load ptr, ptr %i.e, align 8, !tbaa !371
-  %i.o = ptrtoint ptr %.val14.i to i64
-  %i.p = ptrtoint ptr %.val.i.a to i64
+  %i.o = ptrtoint ptr %.val.i.a to i64
+  %i.p = ptrtoint ptr %.val.i to i64
   %i.q = sub i64 %i.o, %i.p
   %i.r = lshr exact i64 %i.q, 3
   %i.s = trunc i64 %i.r to i32                    ; 3 uses
@@ -255,7 +256,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.b
   %i.v = zext i32 %5 to i64
-  %i.w = getelementptr inbounds nuw [8 x i8], ptr %.val.i.a, i64 %i.v ; 2 uses
+  %i.w = getelementptr inbounds nuw [8 x i8], ptr %.val.i, i64 %i.v ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 4
   %i.y = load i32, ptr %i.x, align 4, !tbaa !374
   %i.z = load i32, ptr %i.w, align 4, !tbaa !28   ; 4 uses
@@ -311,7 +312,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %.lr.ph
   %i.am = zext i32 %.146 to i64
-  %i.an = getelementptr inbounds nuw [8 x i8], ptr %.val.i.a, i64 %i.am ; 2 uses
+  %i.an = getelementptr inbounds nuw [8 x i8], ptr %.val.i, i64 %i.am ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 4
   %i.ap = load i32, ptr %i.ao, align 4, !tbaa !374
   %i.aq = load i32, ptr %i.an, align 4, !tbaa !28 ; 4 uses
@@ -368,24 +369,27 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %._crit_edge
   %i.bj = zext i32 %5 to i64                      ; 2 uses
-  %i.bk = getelementptr inbounds nuw [8 x i8], ptr %.val.i.a, i64 %i.bj
+  %i.bk = getelementptr inbounds nuw [8 x i8], ptr %.val.i, i64 %i.bj
   store i32 %.0.lcssa, ptr %i.bk, align 4, !tbaa !28
   %i.bl = load ptr, ptr %i.d, align 8, !tbaa !370 ; 2 uses
   %i.bm = getelementptr inbounds nuw [8 x i8], ptr %i.bl, i64 %i.bj
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 4
   store i32 0, ptr %i.bn, align 4, !tbaa !374
+  %.pre = load ptr, ptr %i.m, align 8, !tbaa !703
+  %.val14.i.pre = load ptr, ptr %i.e, align 8, !tbaa !371
   br label %cf2_stack_setReal.exit
 
 cf2_stack_setReal.exit:                           ; preds = %bb.o, %bb.p, %bb.q, %bb.r
-  %.val.i59 = phi ptr [ %.val.i.a, %bb.o ], [ %.val.i.a, %bb.p ], [ %.val.i.a, %bb.q ], [ %i.bl, %bb.r ] ; 2 uses
+  %.val14.i62 = phi ptr [ %.val.i.a, %bb.o ], [ %.val.i.a, %bb.p ], [ %.val.i.a, %bb.q ], [ %.val14.i.pre, %bb.r ] ; 3 uses
+  %.val.i60 = phi ptr [ %.val.i, %bb.o ], [ %.val.i, %bb.p ], [ %.val.i, %bb.q ], [ %i.bl, %bb.r ] ; 2 uses
+  %.val.i59 = phi ptr [ %3, %bb.o ], [ %3, %bb.p ], [ %3, %bb.q ], [ %.pre, %bb.r ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge55.loopexit, label %bb.b, !llvm.loop !701
 
 ._crit_edge55.loopexit:                           ; preds = %cf2_stack_setReal.exit
-  %.val4.i.pre = load ptr, ptr %i.e, align 8, !tbaa !371 ; 2 uses
-  %.pre62 = ptrtoint ptr %.val4.i.pre to i64
-  %.pre63 = ptrtoint ptr %.val.i59 to i64
+  %.pre62 = ptrtoint ptr %.val14.i62 to i64
+  %.pre63 = ptrtoint ptr %.val.i60 to i64
   %.pre65 = sub i64 %.pre62, %.pre63
   %.pre67 = lshr exact i64 %.pre65, 3
   %.pre69 = trunc i64 %.pre67 to i32
@@ -393,7 +397,7 @@ cf2_stack_setReal.exit:                           ; preds = %bb.o, %bb.p, %bb.q,
 
 ._crit_edge55:                                    ; preds = %._crit_edge55.loopexit, %bb.a
   %.pre-phi70 = phi i32 [ %.pre69, %._crit_edge55.loopexit ], [ %i.j, %bb.a ]
-  %.val4.i = phi ptr [ %.val4.i.pre, %._crit_edge55.loopexit ], [ %.val31, %bb.a ]
+  %.val4.i = phi ptr [ %.val14.i62, %._crit_edge55.loopexit ], [ %.val31, %bb.a ]
   %i.bo = sub i32 %i.c, %2                        ; 2 uses
   %i.bp = icmp ugt i32 %i.bo, %.pre-phi70
   br i1 %i.bp, label %bb.s, label %bb.v

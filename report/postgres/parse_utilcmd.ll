@@ -204,12 +204,12 @@ bb.q:                                             ; preds = %bb.n, %bb.o, %bb.m
 
 .lr.ph122:                                        ; preds = %.critedge85
   %i.dn = getelementptr inbounds nuw i8, ptr %i.dl, i64 16
+  %.pre140 = load i32, ptr %i.dm, align 4         ; 2 uses
   %i.do = load ptr, ptr %i.aq, align 8            ; 3 uses
   %.not82 = icmp eq ptr %i.do, null
   %i.dp = getelementptr inbounds nuw i8, ptr %i.do, i64 4
   %i.dq = getelementptr inbounds nuw i8, ptr %i.do, i64 16
-  %6 = load i32, ptr %i.dm, align 4
-  %i.dr = icmp sgt i32 %6, 0
+  %i.dr = icmp sgt i32 %.pre140, 0
   br i1 %i.dr, label %.lr.ph170, label %.critedge
 
 bb.r:                                             ; preds = %.lr.ph168
@@ -591,6 +591,7 @@ bb.ax:                                            ; preds = %transformTableLikeC
 
 .lr.ph170:                                        ; preds = %.lr.ph122, %.critedge89
   %indvars.iv134169 = phi i64 [ %indvars.iv.next135, %.critedge89 ], [ 0, %.lr.ph122 ] ; 2 uses
+  %6 = phi i32 [ %7, %.critedge89 ], [ %.pre140, %.lr.ph122 ] ; 4 uses
   %i.ks = load ptr, ptr %i.dn, align 8
   %i.kt = getelementptr inbounds nuw [8 x i8], ptr %i.ks, i64 %indvars.iv134169
   %i.ku = load ptr, ptr %i.kt, align 8
@@ -692,11 +693,12 @@ bb.ba:                                            ; preds = %.lr.ph120, %bb.az
 
 bb.bb:                                            ; preds = %.split
   store i8 1, ptr %i.mk, align 1
+  %.pre139 = load i32, ptr %i.dm, align 4
   br label %.critedge89
 
 .critedge89:                                      ; preds = %bb.az, %.lr.ph170, %.lr.ph117, %.split, %bb.bb
+  %7 = phi i32 [ %.pre139, %bb.bb ], [ %6, %.lr.ph170 ], [ %6, %.lr.ph117 ], [ %6, %.split ], [ %6, %bb.az ] ; 2 uses
   %indvars.iv.next135 = add nuw nsw i64 %indvars.iv134169, 1 ; 2 uses
-  %7 = load i32, ptr %i.dm, align 4
   %i.mn = sext i32 %7 to i64
   %i.mo = icmp slt i64 %indvars.iv.next135, %i.mn
   br i1 %i.mo, label %.lr.ph170, label %.critedge

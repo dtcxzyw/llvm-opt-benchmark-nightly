@@ -205,11 +205,15 @@ bb.l:                                             ; preds = %bb.k
   %i.ay = tail call ptr %i.aw(ptr noundef nonnull %4, i64 noundef %i.ax) #12 ; 3 uses
   store ptr %i.ay, ptr %3, align 8, !tbaa !72
   %i.az = icmp eq ptr %i.ay, null
-  br i1 %i.az, label %SzReadBoolVector2.exit.thread, label %.lr.ph
+  br i1 %i.az, label %SzReadBoolVector2.exit.thread, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.l, %bb.q
-  %.02641 = phi i64 [ %i.cf, %bb.q ], [ 0, %bb.l ] ; 3 uses
-  %5 = load ptr, ptr %2, align 8, !tbaa !61
+.lr.ph.preheader:                                 ; preds = %bb.l
+  %.pre52 = load ptr, ptr %2, align 8, !tbaa !61
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.q
+  %5 = phi ptr [ %6, %bb.q ], [ %.pre52, %.lr.ph.preheader ] ; 2 uses
+  %.02641 = phi i64 [ %i.cf, %bb.q ], [ 0, %.lr.ph.preheader ] ; 3 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %5, i64 %.02641
   %i.bb = load i8, ptr %i.ba, align 1, !tbaa !8
   %.not32 = icmp eq i8 %i.bb, 0
@@ -270,9 +274,11 @@ SzReadUInt32.exit:                                ; preds = %bb.p
   %i.cd = shl nuw i32 %i.cc, 24
   %i.ce = or disjoint i32 %i.cd, %i.bx
   store i32 %i.ce, ptr %i.bc, align 4, !tbaa !48
+  %.pre = load ptr, ptr %2, align 8, !tbaa !61
   br label %bb.q
 
 bb.q:                                             ; preds = %SzReadUInt32.exit, %.lr.ph
+  %6 = phi ptr [ %.pre, %SzReadUInt32.exit ], [ %5, %.lr.ph ]
   %i.cf = add nuw nsw i64 %.02641, 1              ; 2 uses
   %exitcond.not = icmp eq i64 %i.cf, %1
   br i1 %exitcond.not, label %SzReadBoolVector2.exit.thread, label %.lr.ph

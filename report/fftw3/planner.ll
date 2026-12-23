@@ -205,7 +205,7 @@ bb.a:
   %i.b = and i64 %i.a, 1048576
   %.not = icmp eq i64 %i.b, 0
   %.v = select i1 %.not, i64 160, i64 112
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 %.v ; 8 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 %.v ; 9 uses
   %i.d = getelementptr i8, ptr %i.c, i64 8        ; 3 uses
   %.val.i = load i32, ptr %i.d, align 8, !tbaa !57 ; 4 uses
   %.val44.i = load i32, ptr %1, align 4, !tbaa !34
@@ -215,24 +215,26 @@ bb.a:
   %i.g = add i32 %.val.i, -1
   %i.h = urem i32 %.val46.i, %i.g
   %i.i = add nuw i32 %i.h, 1                      ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 4 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 3 uses
   %.not.i.i = icmp eq i32 %3, 4095
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 6 uses
+  %.pre66.i = load ptr, ptr %i.c, align 8, !tbaa !56 ; 2 uses
+  %.pre68.i = load i32, ptr %i.j, align 8, !tbaa !61 ; 2 uses
   br i1 %.not.i.i, label %.split.us.i, label %.split.i
 
 .split.us.i:                                      ; preds = %bb.a, %md5eq.exit.thread.us.i
   %i.n = phi i32 [ %i.aw, %md5eq.exit.thread.us.i ], [ %.val.i, %bb.a ] ; 6 uses
-  %.036.us.i.a = phi i32 [ %i.az, %md5eq.exit.thread.us.i ], [ %i.e, %bb.a ] ; 2 uses
-  %.035.us.i.a = phi ptr [ %.2.us.i, %md5eq.exit.thread.us.i ], [ null, %bb.a ] ; 9 uses
-  %4 = load ptr, ptr %i.c, align 8, !tbaa !56
-  %5 = zext i32 %.036.us.i.a to i64
-  %6 = getelementptr inbounds nuw [24 x i8], ptr %4, i64 %5 ; 6 uses
-  %7 = load i32, ptr %i.j, align 8, !tbaa !61
-  %i.o = add nsw i32 %7, 1
+  %.036.us.i.a = phi i32 [ %6, %md5eq.exit.thread.us.i ], [ %.pre68.i, %bb.a ]
+  %.035.us.i.a = phi ptr [ %7, %md5eq.exit.thread.us.i ], [ %.pre66.i, %bb.a ] ; 7 uses
+  %.036.us.i = phi i32 [ %i.az, %md5eq.exit.thread.us.i ], [ %i.e, %bb.a ] ; 2 uses
+  %.035.us.i = phi ptr [ %.2.us.i, %md5eq.exit.thread.us.i ], [ null, %bb.a ] ; 9 uses
+  %4 = zext i32 %.036.us.i to i64
+  %5 = getelementptr inbounds nuw [24 x i8], ptr %.035.us.i.a, i64 %4 ; 6 uses
+  %i.o = add nsw i32 %.036.us.i.a, 1              ; 7 uses
   store i32 %i.o, ptr %i.j, align 8, !tbaa !61
-  %i.p = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   %i.q = load i64, ptr %i.p, align 4
   %i.r = trunc i64 %i.q to i32                    ; 4 uses
   %i.s = and i32 %i.r, 2097152
@@ -246,27 +248,27 @@ bb.b:                                             ; preds = %.split.us.i
 
 bb.c:                                             ; preds = %bb.b
   %i.u = load i32, ptr %1, align 4, !tbaa !34
-  %i.v = load i32, ptr %6, align 4, !tbaa !34
+  %i.v = load i32, ptr %5, align 4, !tbaa !34
   %i.w = icmp eq i32 %i.u, %i.v
   br i1 %i.w, label %bb.d, label %md5eq.exit.thread.us.i
 
 bb.d:                                             ; preds = %bb.c
   %i.x = load i32, ptr %i.f, align 4, !tbaa !34
-  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 4
+  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 4
   %i.z = load i32, ptr %i.y, align 4, !tbaa !34
   %i.aa = icmp eq i32 %i.x, %i.z
   br i1 %i.aa, label %bb.e, label %md5eq.exit.thread.us.i
 
 bb.e:                                             ; preds = %bb.d
   %i.ab = load i32, ptr %i.k, align 4, !tbaa !34
-  %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !34
   %i.ae = icmp eq i32 %i.ab, %i.ad
   br i1 %i.ae, label %md5eq.exit.us.i, label %md5eq.exit.thread.us.i
 
 md5eq.exit.us.i:                                  ; preds = %bb.e
   %i.af = load i32, ptr %i.l, align 4, !tbaa !34
-  %i.ag = getelementptr inbounds nuw i8, ptr %6, i64 12
+  %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !34
   %.not58.us.i = icmp eq i32 %i.af, %i.ah
   br i1 %.not58.us.i, label %subsumes.exit.us.i, label %md5eq.exit.thread.us.i
@@ -285,8 +287,8 @@ subsumes.exit.us.i:                               ; preds = %md5eq.exit.us.i
   br i1 %narrow.i.us.i, label %bb.f, label %md5eq.exit.thread.us.i
 
 bb.f:                                             ; preds = %subsumes.exit.us.i
-  %.not41.us.i = icmp eq ptr %.035.us.i.a, null
-  %spec.select.us.i = select i1 %.not41.us.i, ptr %6, ptr %.035.us.i.a
+  %.not41.us.i = icmp eq ptr %.035.us.i, null
+  %spec.select.us.i = select i1 %.not41.us.i, ptr %5, ptr %.035.us.i
   %i.ar = load i32, ptr %i.m, align 4, !tbaa !58
   %i.as = add i32 %i.ar, -1
   store i32 %i.as, ptr %i.m, align 4, !tbaa !58
@@ -294,13 +296,17 @@ bb.f:                                             ; preds = %subsumes.exit.us.i
   %i.au = and i64 %i.at, -7340033
   %i.av = or disjoint i64 %i.au, 2097152
   store i64 %i.av, ptr %i.p, align 4
+  %.pre65.i = load ptr, ptr %i.c, align 8, !tbaa !56
+  %.pre67.i = load i32, ptr %i.j, align 8, !tbaa !61
   %.pre61.i = load i32, ptr %i.d, align 8, !tbaa !57
   br label %md5eq.exit.thread.us.i
 
 md5eq.exit.thread.us.i:                           ; preds = %bb.f, %subsumes.exit.us.i, %md5eq.exit.us.i, %bb.e, %bb.d, %bb.c, %bb.b
   %i.aw = phi i32 [ %.pre61.i, %bb.f ], [ %i.n, %subsumes.exit.us.i ], [ %i.n, %md5eq.exit.us.i ], [ %i.n, %bb.b ], [ %i.n, %bb.c ], [ %i.n, %bb.e ], [ %i.n, %bb.d ] ; 3 uses
-  %.2.us.i = phi ptr [ %spec.select.us.i, %bb.f ], [ %.035.us.i.a, %subsumes.exit.us.i ], [ %.035.us.i.a, %md5eq.exit.us.i ], [ %.035.us.i.a, %bb.b ], [ %.035.us.i.a, %bb.c ], [ %.035.us.i.a, %bb.e ], [ %.035.us.i.a, %bb.d ] ; 2 uses
-  %i.ax = add i32 %.036.us.i.a, %i.i              ; 2 uses
+  %6 = phi i32 [ %.pre67.i, %bb.f ], [ %i.o, %subsumes.exit.us.i ], [ %i.o, %md5eq.exit.us.i ], [ %i.o, %bb.b ], [ %i.o, %bb.c ], [ %i.o, %bb.e ], [ %i.o, %bb.d ]
+  %7 = phi ptr [ %.pre65.i, %bb.f ], [ %.035.us.i.a, %subsumes.exit.us.i ], [ %.035.us.i.a, %md5eq.exit.us.i ], [ %.035.us.i.a, %bb.b ], [ %.035.us.i.a, %bb.c ], [ %.035.us.i.a, %bb.e ], [ %.035.us.i.a, %bb.d ]
+  %.2.us.i = phi ptr [ %spec.select.us.i, %bb.f ], [ %.035.us.i, %subsumes.exit.us.i ], [ %.035.us.i, %md5eq.exit.us.i ], [ %.035.us.i, %bb.b ], [ %.035.us.i, %bb.c ], [ %.035.us.i, %bb.e ], [ %.035.us.i, %bb.d ] ; 2 uses
+  %i.ax = add i32 %.036.us.i, %i.i                ; 2 uses
   %.not.i47.us.i = icmp ult i32 %i.ax, %i.aw
   %i.ay = select i1 %.not.i47.us.i, i32 0, i32 %i.aw
   %i.az = sub i32 %i.ax, %i.ay                    ; 2 uses
@@ -309,15 +315,15 @@ md5eq.exit.thread.us.i:                           ; preds = %bb.f, %subsumes.exi
 
 .split.i:                                         ; preds = %bb.a, %md5eq.exit.thread.i
   %i.ba = phi i32 [ %i.co, %md5eq.exit.thread.i ], [ %.val.i, %bb.a ] ; 7 uses
-  %.036.i.a = phi i32 [ %i.cr, %md5eq.exit.thread.i ], [ %i.e, %bb.a ] ; 2 uses
-  %.035.i.a = phi ptr [ %.2.i, %md5eq.exit.thread.i ], [ null, %bb.a ] ; 10 uses
-  %8 = load ptr, ptr %i.c, align 8, !tbaa !56
-  %9 = zext i32 %.036.i.a to i64
-  %10 = getelementptr inbounds nuw [24 x i8], ptr %8, i64 %9 ; 6 uses
-  %11 = load i32, ptr %i.j, align 8, !tbaa !61
-  %i.bb = add nsw i32 %11, 1
+  %.036.i.a = phi i32 [ %10, %md5eq.exit.thread.i ], [ %.pre68.i, %bb.a ]
+  %.035.i.a = phi ptr [ %11, %md5eq.exit.thread.i ], [ %.pre66.i, %bb.a ] ; 8 uses
+  %.036.i = phi i32 [ %i.cr, %md5eq.exit.thread.i ], [ %i.e, %bb.a ] ; 2 uses
+  %.035.i = phi ptr [ %.2.i, %md5eq.exit.thread.i ], [ null, %bb.a ] ; 10 uses
+  %8 = zext i32 %.036.i to i64
+  %9 = getelementptr inbounds nuw [24 x i8], ptr %.035.i.a, i64 %8 ; 6 uses
+  %i.bb = add nsw i32 %.036.i.a, 1                ; 8 uses
   store i32 %i.bb, ptr %i.j, align 8, !tbaa !61
-  %i.bc = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 3 uses
+  %i.bc = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 3 uses
   %i.bd = load i64, ptr %i.bc, align 4            ; 2 uses
   %i.be = trunc i64 %i.bd to i32                  ; 3 uses
   %i.bf = and i32 %i.be, 2097152
@@ -331,27 +337,27 @@ bb.g:                                             ; preds = %.split.i
 
 bb.h:                                             ; preds = %bb.g
   %i.bh = load i32, ptr %1, align 4, !tbaa !34
-  %i.bi = load i32, ptr %10, align 4, !tbaa !34
+  %i.bi = load i32, ptr %9, align 4, !tbaa !34
   %i.bj = icmp eq i32 %i.bh, %i.bi
   br i1 %i.bj, label %bb.i, label %md5eq.exit.thread.i
 
 bb.i:                                             ; preds = %bb.h
   %i.bk = load i32, ptr %i.f, align 4, !tbaa !34
-  %i.bl = getelementptr inbounds nuw i8, ptr %10, i64 4
+  %i.bl = getelementptr inbounds nuw i8, ptr %9, i64 4
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !34
   %i.bn = icmp eq i32 %i.bk, %i.bm
   br i1 %i.bn, label %bb.j, label %md5eq.exit.thread.i
 
 bb.j:                                             ; preds = %bb.i
   %i.bo = load i32, ptr %i.k, align 4, !tbaa !34
-  %i.bp = getelementptr inbounds nuw i8, ptr %10, i64 8
+  %i.bp = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.bq = load i32, ptr %i.bp, align 4, !tbaa !34
   %i.br = icmp eq i32 %i.bo, %i.bq
   br i1 %i.br, label %md5eq.exit.i, label %md5eq.exit.thread.i
 
 md5eq.exit.i:                                     ; preds = %bb.j
   %i.bs = load i32, ptr %i.l, align 4, !tbaa !34
-  %i.bt = getelementptr inbounds nuw i8, ptr %10, i64 12
+  %i.bt = getelementptr inbounds nuw i8, ptr %9, i64 12
   %i.bu = load i32, ptr %i.bt, align 4, !tbaa !34
   %.not58.i = icmp eq i32 %i.bs, %i.bu
   br i1 %.not58.i, label %bb.k, label %md5eq.exit.thread.i
@@ -377,8 +383,8 @@ subsumes.exit.i:                                  ; preds = %bb.k
   br i1 %i.ci, label %bb.l, label %md5eq.exit.thread.i
 
 bb.l:                                             ; preds = %subsumes.exit.i
-  %.not41.i = icmp eq ptr %.035.i.a, null
-  %spec.select.i = select i1 %.not41.i, ptr %10, ptr %.035.i.a
+  %.not41.i = icmp eq ptr %.035.i, null
+  %spec.select.i = select i1 %.not41.i, ptr %9, ptr %.035.i
   %i.cj = load i32, ptr %i.m, align 4, !tbaa !58
   %i.ck = add i32 %i.cj, -1
   store i32 %i.ck, ptr %i.m, align 4, !tbaa !58
@@ -386,13 +392,17 @@ bb.l:                                             ; preds = %subsumes.exit.i
   %i.cm = and i64 %i.cl, -7340033
   %i.cn = or disjoint i64 %i.cm, 2097152
   store i64 %i.cn, ptr %i.bc, align 4
+  %.pre.i = load ptr, ptr %i.c, align 8, !tbaa !56
+  %.pre62.i = load i32, ptr %i.j, align 8, !tbaa !61
   %.pre.i.a = load i32, ptr %i.d, align 8, !tbaa !57
   br label %md5eq.exit.thread.i
 
 md5eq.exit.thread.i:                              ; preds = %bb.l, %subsumes.exit.i, %bb.k, %md5eq.exit.i, %bb.j, %bb.i, %bb.h, %bb.g
   %i.co = phi i32 [ %.pre.i.a, %bb.l ], [ %i.ba, %subsumes.exit.i ], [ %i.ba, %md5eq.exit.i ], [ %i.ba, %bb.g ], [ %i.ba, %bb.h ], [ %i.ba, %bb.j ], [ %i.ba, %bb.i ], [ %i.ba, %bb.k ] ; 3 uses
-  %.2.i = phi ptr [ %spec.select.i, %bb.l ], [ %.035.i.a, %subsumes.exit.i ], [ %.035.i.a, %md5eq.exit.i ], [ %.035.i.a, %bb.g ], [ %.035.i.a, %bb.h ], [ %.035.i.a, %bb.j ], [ %.035.i.a, %bb.i ], [ %.035.i.a, %bb.k ] ; 2 uses
-  %i.cp = add i32 %.036.i.a, %i.i                 ; 2 uses
+  %10 = phi i32 [ %.pre62.i, %bb.l ], [ %i.bb, %subsumes.exit.i ], [ %i.bb, %md5eq.exit.i ], [ %i.bb, %bb.g ], [ %i.bb, %bb.h ], [ %i.bb, %bb.j ], [ %i.bb, %bb.i ], [ %i.bb, %bb.k ]
+  %11 = phi ptr [ %.pre.i, %bb.l ], [ %.035.i.a, %subsumes.exit.i ], [ %.035.i.a, %md5eq.exit.i ], [ %.035.i.a, %bb.g ], [ %.035.i.a, %bb.h ], [ %.035.i.a, %bb.j ], [ %.035.i.a, %bb.i ], [ %.035.i.a, %bb.k ]
+  %.2.i = phi ptr [ %spec.select.i, %bb.l ], [ %.035.i, %subsumes.exit.i ], [ %.035.i, %md5eq.exit.i ], [ %.035.i, %bb.g ], [ %.035.i, %bb.h ], [ %.035.i, %bb.j ], [ %.035.i, %bb.i ], [ %.035.i, %bb.k ] ; 2 uses
+  %i.cp = add i32 %.036.i, %i.i                   ; 2 uses
   %.not.i47.i = icmp ult i32 %i.cp, %i.co
   %i.cq = select i1 %.not.i47.i, i32 0, i32 %i.co
   %i.cr = sub i32 %i.cp, %i.cq                    ; 2 uses
@@ -400,7 +410,7 @@ md5eq.exit.thread.i:                              ; preds = %bb.l, %subsumes.exi
   br i1 %.not42.i, label %.thread.i, label %.split.i, !llvm.loop !92
 
 .thread.i:                                        ; preds = %md5eq.exit.thread.i, %.split.i, %md5eq.exit.thread.us.i, %.split.us.i
-  %.us-phi.i = phi ptr [ %.035.us.i.a, %.split.us.i ], [ %.2.us.i, %md5eq.exit.thread.us.i ], [ %.035.i.a, %.split.i ], [ %.2.i, %md5eq.exit.thread.i ] ; 6 uses
+  %.us-phi.i = phi ptr [ %.035.us.i, %.split.us.i ], [ %.2.us.i, %md5eq.exit.thread.us.i ], [ %.035.i, %.split.i ], [ %.2.i, %md5eq.exit.thread.i ] ; 6 uses
   %.not43.i = icmp eq ptr %.us-phi.i, null
   br i1 %.not43.i, label %bb.o, label %bb.m
 

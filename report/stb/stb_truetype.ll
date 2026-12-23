@@ -204,9 +204,10 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.bo, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.e
-  %i.bp = getelementptr inbounds nuw i8, ptr %i.n, i64 8
+  %i.bp = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.n, i64 4
   %i.br = sext i32 %.05487 to i64
+  %.pre101 = load ptr, ptr %i.bp, align 8, !tbaa !145
   %i.bs = insertelement <2 x float> poison, float %i.be, i64 0
   %i.bt = shufflevector <2 x float> %i.bs, <2 x float> poison, <2 x i32> zeroinitializer
   br label %bb.f
@@ -215,13 +216,13 @@ bb.f:                                             ; preds = %.lr.ph, %bb.u
   %.pre102.pre114 = phi i32 [ %i.bn, %.lr.ph ], [ %.pre102.pre115, %bb.u ] ; 5 uses
   %.pre102111 = phi i32 [ %i.bn, %.lr.ph ], [ %.pre102112, %bb.u ] ; 4 uses
   %i.bu = phi i32 [ %i.bn, %.lr.ph ], [ %i.fx, %bb.u ]
+  %6 = phi ptr [ %.pre101, %.lr.ph ], [ %9, %bb.u ] ; 7 uses
   %indvars.iv93 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next94, %bb.u ] ; 3 uses
   %indvars.iv = phi i64 [ %i.br, %.lr.ph ], [ %indvars.iv.next, %bb.u ] ; 3 uses
   %.184 = phi i32 [ %.088, %.lr.ph ], [ %.2, %bb.u ] ; 3 uses
   %i.bv = phi <2 x i32> [ %i.bg, %.lr.ph ], [ %i.fy, %bb.u ] ; 2 uses
   %i.bw = phi <2 x i32> [ %i.bg, %.lr.ph ], [ %i.fz, %bb.u ] ; 5 uses
   %i.bx = phi <2 x i32> [ %i.bg, %.lr.ph ], [ %i.ga, %bb.u ] ; 4 uses
-  %6 = load ptr, ptr %i.bp, align 8, !tbaa !145   ; 2 uses
   %i.by = icmp eq ptr %6, null
   br i1 %i.by, label %bb.g, label %bb.h
 
@@ -275,6 +276,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ct = shufflevector <4 x i1> %i.cs, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.cu = select <4 x i1> %i.ct, <4 x i32> zeroinitializer, <4 x i32> %i.cr
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #29
+  %.pre = load ptr, ptr %i.bp, align 8, !tbaa !145
   %i.cv = load <2 x i32>, ptr %i.e, align 4, !tbaa !39
   %.pre102.pre.pre = load i32, ptr %i.bm, align 8, !tbaa !144
   br label %stbtt_GetGlyphBox.exit
@@ -357,6 +359,7 @@ bb.t:                                             ; preds = %bb.s
 
 stbtt_GetGlyphBox.exit:                           ; preds = %bb.t, %bb.m
   %.pre102.pre = phi i32 [ %.pre102.pre114, %bb.t ], [ %.pre102.pre.pre, %bb.m ] ; 2 uses
+  %7 = phi ptr [ %6, %bb.t ], [ %.pre, %bb.m ]
   %i.eu = phi <4 x i32> [ %i.et, %bb.t ], [ %i.cu, %bb.m ] ; 3 uses
   %i.ev = phi <2 x i32> [ %i.bw, %bb.t ], [ %i.cv, %bb.m ] ; 2 uses
   %i.ew = shufflevector <4 x i32> %i.eu, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
@@ -379,6 +382,7 @@ stbtt_GetGlyphBox.exit:                           ; preds = %bb.t, %bb.m
 stbtt_GetGlyphBitmapBoxSubpixel.exit:             ; preds = %bb.o, %bb.n, %bb.s, %stbtt_GetGlyphBox.exit
   %.pre102.pre116 = phi i32 [ %.pre102.pre, %stbtt_GetGlyphBox.exit ], [ %.pre102.pre114, %bb.s ], [ %.pre102.pre114, %bb.n ], [ %.pre102.pre114, %bb.o ]
   %.pre102 = phi i32 [ %.pre102.pre, %stbtt_GetGlyphBox.exit ], [ %.pre102111, %bb.s ], [ %.pre102111, %bb.n ], [ %.pre102111, %bb.o ] ; 2 uses
+  %8 = phi ptr [ %7, %stbtt_GetGlyphBox.exit ], [ %6, %bb.s ], [ %6, %bb.n ], [ %6, %bb.o ]
   %i.fl = phi <2 x i32> [ %i.fk, %stbtt_GetGlyphBox.exit ], [ splat (i32 -1), %bb.s ], [ splat (i32 -1), %bb.n ], [ splat (i32 -1), %bb.o ]
   %i.fm = phi <2 x i32> [ %i.fj, %stbtt_GetGlyphBox.exit ], [ zeroinitializer, %bb.s ], [ zeroinitializer, %bb.n ], [ zeroinitializer, %bb.o ]
   %i.fn = phi <2 x i32> [ %i.ev, %stbtt_GetGlyphBox.exit ], [ %i.bx, %bb.s ], [ %i.bx, %bb.n ], [ %i.bx, %bb.o ] ; 3 uses
@@ -399,6 +403,7 @@ bb.u:                                             ; preds = %stbtt_GetGlyphBitma
   %.pre102.pre115 = phi i32 [ %.pre102.pre114, %bb.k ], [ %.pre102.pre116, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %.pre102112 = phi i32 [ %.pre102111, %bb.k ], [ %.pre102, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %i.fx = phi i32 [ %i.bu, %bb.k ], [ %.pre102, %stbtt_GetGlyphBitmapBoxSubpixel.exit ] ; 2 uses
+  %9 = phi ptr [ %6, %bb.k ], [ %8, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %.2 = phi i32 [ %.184, %bb.k ], [ %spec.select, %stbtt_GetGlyphBitmapBoxSubpixel.exit ] ; 2 uses
   %i.fy = phi <2 x i32> [ %i.bv, %bb.k ], [ %i.fn, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]
   %i.fz = phi <2 x i32> [ %i.bw, %bb.k ], [ %i.fo, %stbtt_GetGlyphBitmapBoxSubpixel.exit ]

@@ -204,42 +204,44 @@ bb.a:
   br i1 %i.d, label %.lr.ph.i, label %bb.i
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
+  %.pre23.i = load i32, ptr %i.e, align 4, !tbaa !25
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.f, %.lr.ph.i
-  %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %.lr.ph.i ] ; 2 uses
+  %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %.lr.ph.i ] ; 3 uses
+  %2 = phi i32 [ %7, %bb.f ], [ %.pre23.i, %.lr.ph.i ] ; 2 uses
   %.sroa.08.021.i.idx = phi i64 [ %.sroa.08.021.i.add, %bb.f ], [ 8, %.lr.ph.i ] ; 3 uses
-  %.pn20.i = phi ptr [ %.sroa.08.021.i.ptr, %bb.f ], [ %0, %.lr.ph.i ] ; 2 uses
-  %.sroa.08.021.i.ptr = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.08.021.i.idx ; 7 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %.pn20.i, i64 12
-  %2 = load i32, ptr %i.f, align 4, !tbaa !25     ; 2 uses
-  %i.g = load i32, ptr %i.e, align 4, !tbaa !25   ; 2 uses
-  %i.h = icmp slt i32 %2, %i.g
+  %.pn20.i = phi ptr [ %i.f, %bb.f ], [ %0, %.lr.ph.i ] ; 2 uses
+  %3 = add i64 %indvar, 1
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.08.021.i.idx ; 7 uses
+  %4 = getelementptr inbounds nuw i8, ptr %.pn20.i, i64 12
+  %i.g = load i32, ptr %4, align 4, !tbaa !25     ; 2 uses
+  %i.h = icmp slt i32 %i.g, %2
   br i1 %i.h, label %.lr.ph.i.i.i.i.i.preheader.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = icmp eq i32 %2, %i.g
+  %i.i = icmp eq i32 %i.g, %2
   br i1 %i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i: ; preds = %bb.c
-  %i.j = load i32, ptr %.sroa.08.021.i.ptr, align 4, !tbaa !24
+  %i.j = load i32, ptr %i.f, align 4, !tbaa !24
   %i.k = load i32, ptr %0, align 4, !tbaa !24
   %i.l = icmp slt i32 %i.j, %i.k
   br i1 %i.l, label %.lr.ph.i.i.i.i.i.preheader.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i
 
 .lr.ph.i.i.i.i.i.preheader.i:                     ; preds = %bb.b, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i
-  %i.m = load i64, ptr %.sroa.08.021.i.ptr, align 4
-  %i.n = lshr exact i64 %.sroa.08.021.i.idx, 3    ; 3 uses
+  %i.m = load i64, ptr %i.f, align 4              ; 2 uses
+  %i.n = lshr exact i64 %.sroa.08.021.i.idx, 3    ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %.pn20.i, i64 16 ; 2 uses
-  %xtraiter74 = and i64 %i.n, 3                   ; 2 uses
+  %xtraiter74 = and i64 %3, 3                     ; 2 uses
   %lcmp.mod75.not = icmp eq i64 %xtraiter74, 0
   br i1 %lcmp.mod75.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.prol:                          ; preds = %.lr.ph.i.i.i.i.i.preheader.i, %.lr.ph.i.i.i.i.i.i.prol
   %.010.i.i.i.i.i.i.prol = phi i64 [ %i.v, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.n, %.lr.ph.i.i.i.i.i.preheader.i ]
   %.069.i.i.i.i.i.i.prol = phi ptr [ %i.q, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.o, %.lr.ph.i.i.i.i.i.preheader.i ] ; 2 uses
-  %.078.i.i.i.i.i.i.prol = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.i.prol ], [ %.sroa.08.021.i.ptr, %.lr.ph.i.i.i.i.i.preheader.i ] ; 2 uses
+  %.078.i.i.i.i.i.i.prol = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.f, %.lr.ph.i.i.i.i.i.preheader.i ] ; 2 uses
   %prol.iter76 = phi i64 [ %prol.iter76.next, %.lr.ph.i.i.i.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.i.i.preheader.i ]
   %i.p = getelementptr inbounds i8, ptr %.078.i.i.i.i.i.i.prol, i64 -8 ; 3 uses
   %i.q = getelementptr inbounds i8, ptr %.069.i.i.i.i.i.i.prol, i64 -8 ; 3 uses
@@ -257,7 +259,7 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPS
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.preheader.i
   %.010.i.i.i.i.i.i.unr = phi i64 [ %i.n, %.lr.ph.i.i.i.i.i.preheader.i ], [ %i.v, %.lr.ph.i.i.i.i.i.i.prol ]
   %.069.i.i.i.i.i.i.unr = phi ptr [ %i.o, %.lr.ph.i.i.i.i.i.preheader.i ], [ %i.q, %.lr.ph.i.i.i.i.i.i.prol ]
-  %.078.i.i.i.i.i.i.unr = phi ptr [ %.sroa.08.021.i.ptr, %.lr.ph.i.i.i.i.i.preheader.i ], [ %i.p, %.lr.ph.i.i.i.i.i.i.prol ]
+  %.078.i.i.i.i.i.i.unr = phi ptr [ %i.f, %.lr.ph.i.i.i.i.i.preheader.i ], [ %i.p, %.lr.ph.i.i.i.i.i.i.prol ]
   %i.w = icmp ult i64 %indvar, 3
   br i1 %i.w, label %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i, label %.lr.ph.i.i.i.i.i.i
 
@@ -303,17 +305,19 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPS
 
 _ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i: ; preds = %.lr.ph.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.prol.loopexit
   store i64 %i.m, ptr %0, align 4
+  %5 = lshr i64 %i.m, 32
+  %6 = trunc nuw i64 %5 to i32
   br label %bb.f
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i, %bb.c
-  %i.ax = load i64, ptr %.sroa.08.021.i.ptr, align 4 ; 3 uses
+  %i.ax = load i64, ptr %i.f, align 4             ; 3 uses
   %.sroa.03.0.extract.trunc.i.i = trunc i64 %i.ax to i32
   %.sroa.5.0.extract.shift.i.i = lshr i64 %i.ax, 32
   %.sroa.5.0.extract.trunc.i.i = trunc nuw i64 %.sroa.5.0.extract.shift.i.i to i32 ; 2 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.thread.i.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i
-  %.sroa.06.0.i.i = phi ptr [ %.sroa.08.021.i.ptr, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i ], [ %.sroa.0.0.i.i, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.thread.i.i ] ; 5 uses
+  %.sroa.06.0.i.i = phi ptr [ %i.f, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i ], [ %.sroa.0.0.i.i, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.thread.i.i ] ; 5 uses
   %.sroa.0.0.i.i = getelementptr inbounds i8, ptr %.sroa.06.0.i.i, i64 -8 ; 3 uses
   %i.ay = getelementptr inbounds i8, ptr %.sroa.06.0.i.i, i64 -4
   %i.az = load i32, ptr %i.ay, align 4, !tbaa !25 ; 3 uses
@@ -342,9 +346,11 @@ _ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_i
 
 _ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIN3g2o7ColSortEEEEvT_T0_.exit.i: ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.i.i, %bb.e
   store i64 %i.ax, ptr %.sroa.06.0.i.i, align 4
+  %.pre.i = load i32, ptr %i.e, align 4, !tbaa !25
   br label %bb.f
 
 bb.f:                                             ; preds = %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIN3g2o7ColSortEEEEvT_T0_.exit.i, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i
+  %7 = phi i32 [ %6, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i ], [ %.pre.i, %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIN3g2o7ColSortEEEEvT_T0_.exit.i ]
   %.sroa.08.021.i.add = add nuw nsw i64 %.sroa.08.021.i.idx, 8 ; 2 uses
   %.not.i = icmp eq i64 %.sroa.08.021.i.add, 128
   %indvar.next = add i64 %indvar, 1
@@ -407,38 +413,39 @@ bb.i:                                             ; preds = %bb.a
   br i1 %.not19.i26, label %_ZSt26__unguarded_insertion_sortIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops15_Iter_comp_iterIN3g2o7ColSortEEEEvT_SE_T0_.exit, label %.lr.ph.i27
 
 .lr.ph.i27:                                       ; preds = %.preheader.i24
-  %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
+  %.pre23.i28 = load i32, ptr %i.bs, align 4, !tbaa !25
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.n, %.lr.ph.i27
-  %.sroa.08.021.i28 = phi ptr [ %.sroa.08.018.i25, %.lr.ph.i27 ], [ %.sroa.08.0.i37, %bb.n ] ; 9 uses
-  %.pn20.i29 = phi ptr [ %0, %.lr.ph.i27 ], [ %.sroa.08.021.i28, %bb.n ] ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.pn20.i29, i64 12
-  %4 = load i32, ptr %3, align 4, !tbaa !25       ; 2 uses
-  %i.bt = load i32, ptr %i.bs, align 4, !tbaa !25 ; 2 uses
-  %i.bu = icmp slt i32 %4, %i.bt
+  %8 = phi i32 [ %.pre23.i28, %.lr.ph.i27 ], [ %12, %bb.n ] ; 2 uses
+  %.pn20.i29 = phi ptr [ %.sroa.08.018.i25, %.lr.ph.i27 ], [ %.sroa.08.0.i37, %bb.n ] ; 9 uses
+  %.pn20.i30 = phi ptr [ %0, %.lr.ph.i27 ], [ %.pn20.i29, %bb.n ] ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %.pn20.i30, i64 12
+  %i.bt = load i32, ptr %9, align 4, !tbaa !25    ; 2 uses
+  %i.bu = icmp slt i32 %i.bt, %8
   br i1 %i.bu, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread.i44, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.bv = icmp eq i32 %4, %i.bt
+  %i.bv = icmp eq i32 %i.bt, %8
   br i1 %i.bv, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i43, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i30
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i43: ; preds = %bb.k
-  %i.bw = load i32, ptr %.sroa.08.021.i28, align 4, !tbaa !24
+  %i.bw = load i32, ptr %.pn20.i29, align 4, !tbaa !24
   %i.bx = load i32, ptr %0, align 4, !tbaa !24
   %i.by = icmp slt i32 %i.bw, %i.bx
   br i1 %i.by, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread.i44, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i30
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread.i44: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i43, %bb.j
-  %i.bz = load i64, ptr %.sroa.08.021.i28, align 4
-  %i.ca = ptrtoint ptr %.sroa.08.021.i28 to i64
+  %i.bz = load i64, ptr %.pn20.i29, align 4       ; 2 uses
+  %i.ca = ptrtoint ptr %.pn20.i29 to i64
   %i.cb = sub i64 %i.ca, %i.b
   %i.cc = ashr exact i64 %i.cb, 3                 ; 5 uses
   %i.cd = icmp sgt i64 %i.cc, 0
   br i1 %i.cd, label %.lr.ph.i.i.i.i.i.preheader.i46, label %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i45
 
 .lr.ph.i.i.i.i.i.preheader.i46:                   ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread.i44
-  %i.ce = getelementptr inbounds nuw i8, ptr %.pn20.i29, i64 16 ; 2 uses
+  %i.ce = getelementptr inbounds nuw i8, ptr %.pn20.i30, i64 16 ; 2 uses
   %xtraiter = and i64 %i.cc, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i47.prol.loopexit, label %.lr.ph.i.i.i.i.i.i47.prol
@@ -446,7 +453,7 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPS
 .lr.ph.i.i.i.i.i.i47.prol:                        ; preds = %.lr.ph.i.i.i.i.i.preheader.i46, %.lr.ph.i.i.i.i.i.i47.prol
   %.010.i.i.i.i.i.i48.prol = phi i64 [ %i.cl, %.lr.ph.i.i.i.i.i.i47.prol ], [ %i.cc, %.lr.ph.i.i.i.i.i.preheader.i46 ]
   %.069.i.i.i.i.i.i49.prol = phi ptr [ %i.cg, %.lr.ph.i.i.i.i.i.i47.prol ], [ %i.ce, %.lr.ph.i.i.i.i.i.preheader.i46 ] ; 2 uses
-  %.078.i.i.i.i.i.i50.prol = phi ptr [ %i.cf, %.lr.ph.i.i.i.i.i.i47.prol ], [ %.sroa.08.021.i28, %.lr.ph.i.i.i.i.i.preheader.i46 ] ; 2 uses
+  %.078.i.i.i.i.i.i50.prol = phi ptr [ %i.cf, %.lr.ph.i.i.i.i.i.i47.prol ], [ %.pn20.i29, %.lr.ph.i.i.i.i.i.preheader.i46 ] ; 2 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.i47.prol ], [ 0, %.lr.ph.i.i.i.i.i.preheader.i46 ]
   %i.cf = getelementptr inbounds i8, ptr %.078.i.i.i.i.i.i50.prol, i64 -8 ; 3 uses
   %i.cg = getelementptr inbounds i8, ptr %.069.i.i.i.i.i.i49.prol, i64 -8 ; 3 uses
@@ -464,7 +471,7 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPS
 .lr.ph.i.i.i.i.i.i47.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i47.prol, %.lr.ph.i.i.i.i.i.preheader.i46
   %.010.i.i.i.i.i.i48.unr = phi i64 [ %i.cc, %.lr.ph.i.i.i.i.i.preheader.i46 ], [ %i.cl, %.lr.ph.i.i.i.i.i.i47.prol ]
   %.069.i.i.i.i.i.i49.unr = phi ptr [ %i.ce, %.lr.ph.i.i.i.i.i.preheader.i46 ], [ %i.cg, %.lr.ph.i.i.i.i.i.i47.prol ]
-  %.078.i.i.i.i.i.i50.unr = phi ptr [ %.sroa.08.021.i28, %.lr.ph.i.i.i.i.i.preheader.i46 ], [ %i.cf, %.lr.ph.i.i.i.i.i.i47.prol ]
+  %.078.i.i.i.i.i.i50.unr = phi ptr [ %.pn20.i29, %.lr.ph.i.i.i.i.i.preheader.i46 ], [ %i.cf, %.lr.ph.i.i.i.i.i.i47.prol ]
   %i.cm = icmp ult i64 %i.cc, 4
   br i1 %i.cm, label %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i45, label %.lr.ph.i.i.i.i.i.i47
 
@@ -510,17 +517,19 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPS
 
 _ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i45: ; preds = %.lr.ph.i.i.i.i.i.i47.prol.loopexit, %.lr.ph.i.i.i.i.i.i47, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread.i44
   store i64 %i.bz, ptr %0, align 4
+  %10 = lshr i64 %i.bz, 32
+  %11 = trunc nuw i64 %10 to i32
   br label %bb.n
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i30: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.i43, %bb.k
-  %i.dn = load i64, ptr %.sroa.08.021.i28, align 4 ; 3 uses
+  %i.dn = load i64, ptr %.pn20.i29, align 4       ; 3 uses
   %.sroa.03.0.extract.trunc.i.i31 = trunc i64 %i.dn to i32
   %.sroa.5.0.extract.shift.i.i32 = lshr i64 %i.dn, 32
   %.sroa.5.0.extract.trunc.i.i33 = trunc nuw i64 %.sroa.5.0.extract.shift.i.i32 to i32 ; 2 uses
   br label %bb.l
 
 bb.l:                                             ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.thread.i.i40, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i30
-  %.sroa.06.0.i.i34 = phi ptr [ %.sroa.08.021.i28, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i30 ], [ %.sroa.0.0.i.i35, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.thread.i.i40 ] ; 5 uses
+  %.sroa.06.0.i.i34 = phi ptr [ %.pn20.i29, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN3g2o7ColSortEEclINS_17__normal_iteratorIPSt4pairIiiESt6vectorIS8_SaIS8_EEEESD_EEbT_T0_.exit.thread17.i30 ], [ %.sroa.0.0.i.i35, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.thread.i.i40 ] ; 5 uses
   %.sroa.0.0.i.i35 = getelementptr inbounds i8, ptr %.sroa.06.0.i.i34, i64 -8 ; 3 uses
   %i.do = getelementptr inbounds i8, ptr %.sroa.06.0.i.i34, i64 -4
   %i.dp = load i32, ptr %i.do, align 4, !tbaa !25 ; 3 uses
@@ -549,10 +558,12 @@ _ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_i
 
 _ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIN3g2o7ColSortEEEEvT_T0_.exit.i36: ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN3g2o7ColSortEEclISt4pairIiiENS_17__normal_iteratorIPS7_St6vectorIS7_SaIS7_EEEEEEbRT_T0_.exit.i.i39, %bb.m
   store i64 %i.dn, ptr %.sroa.06.0.i.i34, align 4
+  %.pre.i38 = load i32, ptr %i.bs, align 4, !tbaa !25
   br label %bb.n
 
 bb.n:                                             ; preds = %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIN3g2o7ColSortEEEEvT_T0_.exit.i36, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i45
-  %.sroa.08.0.i37 = getelementptr inbounds nuw i8, ptr %.sroa.08.021.i28, i64 8 ; 2 uses
+  %12 = phi i32 [ %11, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit.i45 ], [ %.pre.i38, %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIN3g2o7ColSortEEEEvT_T0_.exit.i36 ]
+  %.sroa.08.0.i37 = getelementptr inbounds nuw i8, ptr %.pn20.i29, i64 8 ; 2 uses
   %.not.i38 = icmp eq ptr %.sroa.08.0.i37, %1
   br i1 %.not.i38, label %_ZSt26__unguarded_insertion_sortIN9__gnu_cxx17__normal_iteratorIPSt4pairIiiESt6vectorIS3_SaIS3_EEEENS0_5__ops15_Iter_comp_iterIN3g2o7ColSortEEEEvT_SE_T0_.exit, label %bb.j, !llvm.loop !122
 

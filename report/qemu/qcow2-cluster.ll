@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %i.y = getelementptr i8, ptr %i.d, i64 384      ; 3 uses
+  %i.y = getelementptr i8, ptr %i.d, i64 384      ; 4 uses
   %.val125 = load i64, ptr %i.y, align 8
   %i.z = and i64 %.val125, 1
   %.not.i126 = icmp eq i64 %i.z, 0
@@ -262,6 +262,7 @@ bb.o:                                             ; preds = %bb.m
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.ba = getelementptr i8, ptr %i.d, i64 12
   %i.bb = getelementptr i8, ptr %i.d, i64 20
+  %.val121.pre145 = load i64, ptr %i.y, align 8
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.o
@@ -269,6 +270,7 @@ bb.p:                                             ; preds = %bb.o
   unreachable
 
 bb.q:                                             ; preds = %.lr.ph, %bb.x
+  %.val123 = phi i64 [ %.val121.pre145, %.lr.ph ], [ %.val121147, %bb.x ]
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.x ] ; 4 uses
   %.0103133 = phi i32 [ 0, %.lr.ph ], [ %.1104, %bb.x ] ; 3 uses
   %i.bc = load i32, ptr %i.d, align 8
@@ -277,8 +279,7 @@ bb.q:                                             ; preds = %.lr.ph, %bb.x
   %i.bf = add i64 %i.be, %i.f                     ; 2 uses
   %i.bg = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
   %i.bh = add i32 %i.al, %i.bg                    ; 2 uses
-  %.val121 = load i64, ptr %i.y, align 8
-  %i.bi = trunc i64 %.val121 to i32
+  %i.bi = trunc i64 %.val123 to i32
   %i.bj = lshr i32 %i.bi, 4
   %i.bk = and i32 %i.bj, 1
   %i.bl = shl i32 %i.bh, %i.bk
@@ -310,7 +311,7 @@ bb.u:                                             ; preds = %bb.s
   %i.bv = or disjoint i64 %i.bf, -9223372036854775808
   %i.bw = tail call noundef i64 @llvm.bswap.i64(i64 %i.bv)
   store i64 %i.bw, ptr %i.bn, align 8
-  %.val = load i64, ptr %i.y, align 8
+  %.val = load i64, ptr %i.y, align 8             ; 3 uses
   %i.bx = and i64 %.val, 16
   %.not129 = icmp eq i64 %i.bx, 0
   br i1 %.not129, label %bb.x, label %bb.v
@@ -370,9 +371,11 @@ set_l2_bitmap.exit:                               ; preds = %get_l2_bitmap.exit
   %i.dk = and i64 %i.dh, %i.dj
   %i.dl = tail call noundef i64 @llvm.bswap.i64(i64 %i.dk)
   store i64 %i.dl, ptr %i.cp, align 8
+  %.val121.pre = load i64, ptr %i.y, align 8
   br label %bb.x
 
 bb.x:                                             ; preds = %set_l2_bitmap.exit, %bb.v, %bb.u
+  %.val121147 = phi i64 [ %.val121.pre, %set_l2_bitmap.exit ], [ %.val, %bb.v ], [ %.val, %bb.u ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.dm = load i32, ptr %i.h, align 8
   %i.dn = sext i32 %i.dm to i64

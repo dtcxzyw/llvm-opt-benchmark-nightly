@@ -205,12 +205,12 @@ bb.as:                                            ; preds = %bb.ar
   %i.fv = getelementptr inbounds i8, ptr %i.fo, i64 -8 ; 4 uses
   %i.fw = icmp eq i32 %i.fl, 1
   %.phi.trans.insert.i.i.i = getelementptr inbounds nuw [4 x i8], ptr %i.fu, i64 %i.fm
+  %.pre57.i.i = load float, ptr %i.fn, align 4, !tbaa !63 ; 2 uses
   br i1 %i.fw, label %.lr.ph.split.us.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %.lr.ph.i.i
-  %.pre.i.i = load float, ptr %i.fn, align 4, !tbaa !63
   %i.fx = load float, ptr %i.fs, align 4, !tbaa !63 ; 2 uses
-  %i.fy = fcmp ogt float %.pre.i.i, %i.fx
+  %i.fy = fcmp ogt float %.pre57.i.i, %i.fx
   br i1 %i.fy, label %_ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit.us.i.i, label %_ZN5faiss12maxheap_addnIfEEvmPT_PlPKS1_PKlm.exit.i
 
 _ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit.us.i.i: ; preds = %.lr.ph.split.us.i.i
@@ -243,8 +243,8 @@ _ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit.us.i.i:
   br label %_ZN5faiss12maxheap_addnIfEEvmPT_PlPKS1_PKlm.exit.i
 
 .lr.ph.split.i.i:                                 ; preds = %.lr.ph.i.i, %bb.aw
+  %16 = phi float [ %17, %bb.aw ], [ %.pre57.i.i, %.lr.ph.i.i ] ; 2 uses
   %.043.i.i = phi i64 [ %i.hq, %bb.aw ], [ 0, %.lr.ph.i.i ] ; 3 uses
-  %16 = load float, ptr %i.fn, align 4, !tbaa !63
   %i.ge = getelementptr inbounds nuw [4 x i8], ptr %i.fs, i64 %.043.i.i
   %i.gf = load float, ptr %i.ge, align 4, !tbaa !63 ; 6 uses
   %i.gg = fcmp ogt float %16, %i.gf
@@ -326,9 +326,11 @@ _ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit.loopexi
   store float %i.gf, ptr %i.ho, align 4, !tbaa !63
   %i.hp = getelementptr inbounds nuw [8 x i8], ptr %i.fv, i64 %.0.lcssa.i.ph.i.i
   store i64 %i.gi, ptr %i.hp, align 8, !tbaa !57
+  %.pre.i.i = load float, ptr %i.fn, align 4, !tbaa !63
   br label %bb.aw
 
 bb.aw:                                            ; preds = %_ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit.loopexit.i.i, %.lr.ph.split.i.i
+  %17 = phi float [ %16, %.lr.ph.split.i.i ], [ %.pre.i.i, %_ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit.loopexit.i.i ]
   %i.hq = add nuw i64 %.043.i.i, 1                ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %i.hq, %i.fm
   br i1 %exitcond.not.i.i, label %_ZN5faiss12maxheap_addnIfEEvmPT_PlPKS1_PKlm.exit.i, label %.lr.ph.split.i.i, !llvm.loop !218

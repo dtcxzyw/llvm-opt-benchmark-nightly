@@ -204,7 +204,7 @@ declare void @_ZN11mpz_managerILb0EE3subERK3mpzS3_RS1_(ptr noundef nonnull align
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN7simplex13sparse_matrixINS_7mpz_extEE4_row8compressER11mpz_managerILb0EER6vectorINS2_6columnELb1EjE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(600) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) local_unnamed_addr #1 comdat align 2 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !71     ; 3 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !71     ; 4 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %_ZN6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE6shrinkEj.exit, label %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.exit
 
@@ -219,9 +219,9 @@ _ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.ex
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.e
+  %3 = phi ptr [ %i.a, %.lr.ph.preheader ], [ %5, %bb.e ] ; 4 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.e ] ; 3 uses
   %.02631 = phi i32 [ 0, %.lr.ph.preheader ], [ %.1, %bb.e ] ; 4 uses
-  %3 = load ptr, ptr %0, align 8, !tbaa !71       ; 2 uses
   %i.e = getelementptr inbounds nuw [24 x i8], ptr %3, i64 %indvars.iv ; 6 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.g = load i32, ptr %i.f, align 8, !tbaa !90   ; 3 uses
@@ -282,25 +282,27 @@ bb.c:                                             ; preds = %bb.b
   %i.as = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %i.ar
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 4
   store i32 %.02631, ptr %i.at, align 4, !tbaa !63
+  %.pre = load ptr, ptr %0, align 8, !tbaa !71
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
+  %4 = phi ptr [ %.pre, %bb.c ], [ %3, %bb.b ]
   %i.au = add i32 %.02631, 1
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.lr.ph
+  %5 = phi ptr [ %3, %.lr.ph ], [ %4, %bb.d ]     ; 3 uses
   %.1 = phi i32 [ %.02631, %.lr.ph ], [ %i.au, %bb.d ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !416
 
 ._crit_edge:                                      ; preds = %bb.e
-  %.pre = load ptr, ptr %0, align 8, !tbaa !71    ; 2 uses
-  %i.av = icmp eq ptr %.pre, null
+  %i.av = icmp eq ptr %5, null
   br i1 %i.av, label %_ZN6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE6shrinkEj.exit, label %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.exit28.thread.preheader
 
 _ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.exit28.thread.preheader: ; preds = %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.exit, %._crit_edge
-  %i.aw = phi ptr [ %.pre, %._crit_edge ], [ %i.a, %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.exit ]
+  %i.aw = phi ptr [ %5, %._crit_edge ], [ %i.a, %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpz_extEE10_row_entryELb1EjE4sizeEv.exit ]
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ay = load i32, ptr %i.ax, align 8, !tbaa !85
   %i.az = zext i32 %i.ay to i64
@@ -703,7 +705,7 @@ declare void @_ZN11mpq_managerILb0EE7rat_mulERK3mpqS3_RS1_(ptr noundef nonnull a
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN7simplex13sparse_matrixINS_7mpq_extEE4_row8compressER11mpq_managerILb0EER6vectorINS2_6columnELb1EjE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(728) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) local_unnamed_addr #1 comdat align 2 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !137    ; 3 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !137    ; 4 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %_ZN6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE6shrinkEj.exit, label %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.exit
 
@@ -718,9 +720,9 @@ _ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.ex
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.e
+  %3 = phi ptr [ %i.a, %.lr.ph.preheader ], [ %5, %bb.e ] ; 4 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.e ] ; 3 uses
   %.02631 = phi i32 [ 0, %.lr.ph.preheader ], [ %.1, %bb.e ] ; 4 uses
-  %3 = load ptr, ptr %0, align 8, !tbaa !137      ; 2 uses
   %i.e = getelementptr inbounds nuw [40 x i8], ptr %3, i64 %indvars.iv ; 9 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   %i.g = load i32, ptr %i.f, align 8, !tbaa !151  ; 3 uses
@@ -816,25 +818,27 @@ bb.c:                                             ; preds = %bb.b
   %i.bt = getelementptr inbounds nuw [8 x i8], ptr %i.br, i64 %i.bs
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 4
   store i32 %.02631, ptr %i.bu, align 4, !tbaa !63
+  %.pre = load ptr, ptr %0, align 8, !tbaa !137
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
+  %4 = phi ptr [ %.pre, %bb.c ], [ %3, %bb.b ]
   %i.bv = add i32 %.02631, 1
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.lr.ph
+  %5 = phi ptr [ %3, %.lr.ph ], [ %4, %bb.d ]     ; 3 uses
   %.1 = phi i32 [ %.02631, %.lr.ph ], [ %i.bv, %bb.d ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !423
 
 ._crit_edge:                                      ; preds = %bb.e
-  %.pre = load ptr, ptr %0, align 8, !tbaa !137   ; 2 uses
-  %i.bw = icmp eq ptr %.pre, null
+  %i.bw = icmp eq ptr %5, null
   br i1 %i.bw, label %_ZN6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE6shrinkEj.exit, label %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.exit28.thread.preheader
 
 _ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.exit28.thread.preheader: ; preds = %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.exit, %._crit_edge
-  %i.bx = phi ptr [ %.pre, %._crit_edge ], [ %i.a, %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.exit ]
+  %i.bx = phi ptr [ %5, %._crit_edge ], [ %i.a, %_ZNK6vectorIN7simplex13sparse_matrixINS0_7mpq_extEE10_row_entryELb1EjE4sizeEv.exit ]
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bz = load i32, ptr %i.by, align 8, !tbaa !148
   %i.ca = zext i32 %i.bz to i64

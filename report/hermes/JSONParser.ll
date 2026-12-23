@@ -204,16 +204,17 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader
   %i.b = ptrtoint ptr %0 to i64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %.val.pre26 = load ptr, ptr %0, align 8, !tbaa !128
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.d
-  %.024.a = phi ptr [ %.021, %.lr.ph ], [ %.0, %bb.d ] ; 7 uses
-  %.pn23.a = phi ptr [ %0, %.lr.ph ], [ %.024.a, %bb.d ] ; 3 uses
-  %.0.val = load ptr, ptr %.024.a, align 8, !tbaa !128 ; 3 uses
-  %.val = load ptr, ptr %0, align 8, !tbaa !128
-  %i.d = getelementptr i8, ptr %.0.val, i64 16
+  %.024.a = phi ptr [ %.val.pre26, %.lr.ph ], [ %.val28, %bb.d ]
+  %.pn23.a = phi ptr [ %.021, %.lr.ph ], [ %.0, %bb.d ] ; 7 uses
+  %.pn23 = phi ptr [ %0, %.lr.ph ], [ %.pn23.a, %bb.d ] ; 3 uses
+  %.val = load ptr, ptr %.pn23.a, align 8, !tbaa !128 ; 4 uses
+  %i.d = getelementptr i8, ptr %.val, i64 16
   %.0.val.val = load ptr, ptr %i.d, align 8, !tbaa !45 ; 2 uses
-  %i.e = getelementptr i8, ptr %.val, i64 16
+  %i.e = getelementptr i8, ptr %.024.a, i64 16
   %.val.val = load ptr, ptr %i.e, align 8, !tbaa !45 ; 2 uses
   %.0.val.val.val = load ptr, ptr %.0.val.val, align 8, !tbaa !47 ; 2 uses
   %i.f = getelementptr i8, ptr %.0.val.val, i64 8
@@ -240,16 +241,16 @@ _ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit.i.i.i.i: ; preds = %bb.b
   br i1 %.inv.i.i.i.i, label %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread19", label %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread"
 
 "_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread19": ; preds = %.thread.i.i.i, %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit"
-  %.sroa.4.0..0.sroa_idx = getelementptr inbounds nuw i8, ptr %.pn23.a, i64 24
+  %.sroa.4.0..0.sroa_idx = getelementptr inbounds nuw i8, ptr %.pn23, i64 24
   %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..0.sroa_idx, align 8
-  %i.k = ptrtoint ptr %.024.a to i64
+  %i.k = ptrtoint ptr %.pn23.a to i64
   %i.l = sub i64 %i.k, %i.b
   %i.m = ashr exact i64 %i.l, 4                   ; 5 uses
   %i.n = icmp sgt i64 %i.m, 0
   br i1 %i.n, label %.lr.ph.i.i.i.i.i.preheader, label %_ZSt13move_backwardIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEES8_ET0_T_SA_S9_.exit
 
 .lr.ph.i.i.i.i.i.preheader:                       ; preds = %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread19"
-  %i.o = getelementptr inbounds nuw i8, ptr %.pn23.a, i64 32 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %.pn23, i64 32 ; 2 uses
   %xtraiter = and i64 %i.m, 7                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol
@@ -257,7 +258,7 @@ _ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit.i.i.i.i: ; preds = %bb.b
 .lr.ph.i.i.i.i.i.prol:                            ; preds = %.lr.ph.i.i.i.i.i.preheader, %.lr.ph.i.i.i.i.i.prol
   %.010.i.i.i.i.i.prol = phi i64 [ %i.s, %.lr.ph.i.i.i.i.i.prol ], [ %i.m, %.lr.ph.i.i.i.i.i.preheader ]
   %.069.i.i.i.i.i.prol = phi ptr [ %i.q, %.lr.ph.i.i.i.i.i.prol ], [ %i.o, %.lr.ph.i.i.i.i.i.preheader ]
-  %.078.i.i.i.i.i.prol = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.prol ], [ %.024.a, %.lr.ph.i.i.i.i.i.preheader ]
+  %.078.i.i.i.i.i.prol = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.prol ], [ %.pn23.a, %.lr.ph.i.i.i.i.i.preheader ]
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.i.i.preheader ]
   %i.p = getelementptr inbounds i8, ptr %.078.i.i.i.i.i.prol, i64 -16 ; 3 uses
   %i.q = getelementptr inbounds i8, ptr %.069.i.i.i.i.i.prol, i64 -16 ; 3 uses
@@ -271,7 +272,7 @@ _ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit.i.i.i.i: ; preds = %bb.b
 .lr.ph.i.i.i.i.i.prol.loopexit:                   ; preds = %.lr.ph.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.preheader
   %.010.i.i.i.i.i.unr = phi i64 [ %i.m, %.lr.ph.i.i.i.i.i.preheader ], [ %i.s, %.lr.ph.i.i.i.i.i.prol ]
   %.069.i.i.i.i.i.unr = phi ptr [ %i.o, %.lr.ph.i.i.i.i.i.preheader ], [ %i.q, %.lr.ph.i.i.i.i.i.prol ]
-  %.078.i.i.i.i.i.unr = phi ptr [ %.024.a, %.lr.ph.i.i.i.i.i.preheader ], [ %i.p, %.lr.ph.i.i.i.i.i.prol ]
+  %.078.i.i.i.i.i.unr = phi ptr [ %.pn23.a, %.lr.ph.i.i.i.i.i.preheader ], [ %i.p, %.lr.ph.i.i.i.i.i.prol ]
   %i.t = icmp ult i64 %i.m, 8
   br i1 %i.t, label %_ZSt13move_backwardIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEES8_ET0_T_SA_S9_.exit, label %.lr.ph.i.i.i.i.i
 
@@ -316,17 +317,17 @@ _ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit.i.i.i.i: ; preds = %bb.b
   br i1 %i.at, label %.lr.ph.i.i.i.i.i, label %_ZSt13move_backwardIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEES8_ET0_T_SA_S9_.exit, !llvm.loop !248
 
 _ZSt13move_backwardIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEES8_ET0_T_SA_S9_.exit: ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread19"
-  store ptr %.0.val, ptr %0, align 8, !tbaa !128
+  store ptr %.val, ptr %0, align 8, !tbaa !128
   store ptr %.sroa.4.0.copyload, ptr %i.c, align 8, !tbaa !129
   br label %bb.d
 
 "_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread": ; preds = %.thread.i.i.i, %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit"
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.pn23.a, i64 24
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.pn23, i64 24
   %.sroa.5.0.copyload.i = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %"_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISA_SB_EEbRT_T0_.exit.thread13.i", %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread"
-  %.09.i = phi ptr [ %.024.a, %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread" ], [ %.0.i, %"_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISA_SB_EEbRT_T0_.exit.thread13.i" ] ; 6 uses
+  %.09.i = phi ptr [ %.pn23.a, %"_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISB_SB_EEbT_T0_.exit.thread" ], [ %.0.i, %"_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISA_SB_EEbRT_T0_.exit.thread13.i" ] ; 6 uses
   %.0.i = getelementptr inbounds i8, ptr %.09.i, i64 -16 ; 2 uses
   %.0.val.i = load ptr, ptr %.0.i, align 8, !tbaa !128 ; 2 uses
   %i.au = getelementptr i8, ptr %.0.val.i, i64 16
@@ -361,13 +362,15 @@ _ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit.i.i.i.i.i: ; preds = %bb.c
   br label %bb.c, !llvm.loop !1
 
 "_ZSt25__unguarded_linear_insertIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEEN9__gnu_cxx5__ops14_Val_comp_iterIZNS2_11JSONFactory9sortPropsES8_S8_E3$_0EEEvT_T0_.exit": ; preds = %.thread.i.i.i.i, %"_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN6hermes6parser11JSONFactory9sortPropsEPSt4pairIPNS3_10JSONStringEPNS3_9JSONValueEESB_E3$_0EclISA_SB_EEbRT_T0_.exit.i"
-  store ptr %.0.val, ptr %.09.i, align 8, !tbaa !128
+  store ptr %.val, ptr %.09.i, align 8, !tbaa !128
   %i.bc = getelementptr inbounds nuw i8, ptr %.09.i, i64 8
   store ptr %.sroa.5.0.copyload.i, ptr %i.bc, align 8, !tbaa !129
+  %.val.pre = load ptr, ptr %0, align 8, !tbaa !128
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZSt13move_backwardIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEES8_ET0_T_SA_S9_.exit, %"_ZSt25__unguarded_linear_insertIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEEN9__gnu_cxx5__ops14_Val_comp_iterIZNS2_11JSONFactory9sortPropsES8_S8_E3$_0EEEvT_T0_.exit"
-  %.0 = getelementptr inbounds nuw i8, ptr %.024.a, i64 16 ; 2 uses
+  %.val28 = phi ptr [ %.val, %_ZSt13move_backwardIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEES8_ET0_T_SA_S9_.exit ], [ %.val.pre, %"_ZSt25__unguarded_linear_insertIPSt4pairIPN6hermes6parser10JSONStringEPNS2_9JSONValueEEN9__gnu_cxx5__ops14_Val_comp_iterIZNS2_11JSONFactory9sortPropsES8_S8_E3$_0EEEvT_T0_.exit" ]
+  %.0 = getelementptr inbounds nuw i8, ptr %.pn23.a, i64 16 ; 2 uses
   %.not = icmp eq ptr %.0, %1
   br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !249
 

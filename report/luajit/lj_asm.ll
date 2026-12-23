@@ -205,7 +205,7 @@ asm_setup_target.exit:                            ; preds = %bb.s, %bb.j
   %i.lm = getelementptr inbounds nuw i8, ptr %i.v, i64 4
   %i.ln = getelementptr inbounds nuw i8, ptr %i.w, i64 4
   %i.lo = getelementptr inbounds nuw i8, ptr %5, i64 196 ; 7 uses
-  %i.lp = getelementptr inbounds nuw i8, ptr %5, i64 232 ; 3 uses
+  %i.lp = getelementptr inbounds nuw i8, ptr %5, i64 232 ; 4 uses
   %i.lq = getelementptr inbounds nuw i8, ptr %5, i64 240
   %i.lr = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ls = getelementptr inbounds nuw i8, ptr %i.p, i64 4
@@ -608,7 +608,11 @@ bb.gp:                                            ; preds = %bb.go
   %i.aop = getelementptr inbounds nuw i8, ptr %i.aoo, i64 12
   %i.aoq = load i32, ptr %i.aop, align 4, !tbaa !28
   %i.aor = icmp ult i32 %i.aon, %i.aoq
-  br i1 %i.aor, label %.lr.ph.i188.a, label %asm_snap_prep.exit
+  br i1 %i.aor, label %.lr.ph.i188, label %asm_snap_prep.exit
+
+.lr.ph.i188:                                      ; preds = %.preheader.i187
+  %.pre19.i = load i64, ptr %i.lp, align 8, !tbaa !84
+  br label %.lr.ph.i188.a
 
 bb.gq:                                            ; preds = %bb.gp
   store i32 0, ptr %i.li, align 4, !tbaa !67
@@ -661,15 +665,15 @@ asm_snap_alloc.exit.i:                            ; preds = %asm_snap_alloc.exit
   store i32 %i.apl, ptr %i.lf, align 8, !tbaa !64
   br label %asm_snap_prep.exit
 
-.lr.ph.i188.a:                                    ; preds = %.preheader.i187, %asm_snap_checkrename.exit.thread.i
-  %i.apm = phi ptr [ %i.arg, %asm_snap_checkrename.exit.thread.i ], [ %i.aoo, %.preheader.i187 ] ; 3 uses
-  %i.apn = phi i32 [ %i.ari, %asm_snap_checkrename.exit.thread.i ], [ %i.aon, %.preheader.i187 ] ; 3 uses
+.lr.ph.i188.a:                                    ; preds = %asm_snap_checkrename.exit.thread.i, %.lr.ph.i188
+  %i.apm = phi ptr [ %i.aoo, %.lr.ph.i188 ], [ %i.arg, %asm_snap_checkrename.exit.thread.i ] ; 3 uses
+  %6 = phi i64 [ %.pre19.i, %.lr.ph.i188 ], [ %7, %asm_snap_checkrename.exit.thread.i ] ; 3 uses
+  %i.apn = phi i32 [ %i.aon, %.lr.ph.i188 ], [ %i.ari, %asm_snap_checkrename.exit.thread.i ] ; 3 uses
   %i.apo = getelementptr inbounds nuw i8, ptr %i.apm, i64 32
   %i.app = load ptr, ptr %i.apo, align 8, !tbaa !29
   %i.apq = zext i32 %i.apn to i64
   %i.apr = getelementptr inbounds nuw [8 x i8], ptr %i.app, i64 %i.apq ; 2 uses
   %i.aps = load i16, ptr %i.apr, align 8, !tbaa !25 ; 2 uses
-  %6 = load i64, ptr %i.lp, align 8, !tbaa !84
   %i.apt = zext i16 %i.aps to i64                 ; 2 uses
   %i.apu = and i64 %i.apt, 63
   %i.apv = shl nuw i64 1, %i.apu
@@ -756,6 +760,7 @@ bb.hc:                                            ; preds = %bb.ha
 asm_snap_checkrename.exit.i:                      ; preds = %bb.hc, %bb.gu
   %i.arf = getelementptr inbounds nuw i8, ptr %i.apr, i64 2
   store i16 32767, ptr %i.arf, align 2, !tbaa !25
+  %.pre18.i = load i64, ptr %i.lp, align 8, !tbaa !84
   %.pre18.i.a = load i32, ptr %i.lf, align 8, !tbaa !64
   %.pre19.i.a = load ptr, ptr %i.av, align 16, !tbaa !45
   br label %asm_snap_checkrename.exit.thread.i
@@ -763,6 +768,7 @@ asm_snap_checkrename.exit.i:                      ; preds = %bb.hc, %bb.gu
 asm_snap_checkrename.exit.thread.i:               ; preds = %asm_snap_checkrename.exit.i, %bb.gt, %.lr.ph.i188.a
   %i.arg = phi ptr [ %i.apm, %bb.gt ], [ %i.apm, %.lr.ph.i188.a ], [ %.pre19.i.a, %asm_snap_checkrename.exit.i ] ; 2 uses
   %i.arh = phi i32 [ %i.apn, %bb.gt ], [ %i.apn, %.lr.ph.i188.a ], [ %.pre18.i.a, %asm_snap_checkrename.exit.i ]
+  %7 = phi i64 [ %6, %bb.gt ], [ %6, %.lr.ph.i188.a ], [ %.pre18.i, %asm_snap_checkrename.exit.i ]
   %i.ari = add i32 %i.arh, 1                      ; 3 uses
   store i32 %i.ari, ptr %i.lf, align 8, !tbaa !64
   %i.arj = getelementptr inbounds nuw i8, ptr %i.arg, i64 12
@@ -1165,11 +1171,12 @@ bb.a:
   br i1 %i.i, label %.lr.ph, label %.loopexit
 
 .lr.ph:                                           ; preds = %.preheader
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 232
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 240
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 5 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 196 ; 3 uses
+  %.pre19 = load i64, ptr %i.j, align 8, !tbaa !84
   br label %bb.e
 
 bb.b:                                             ; preds = %bb.a
@@ -1229,13 +1236,13 @@ asm_snap_alloc.exit:                              ; preds = %asm_snap_alloc.exit
 
 bb.e:                                             ; preds = %.lr.ph, %asm_snap_checkrename.exit.thread
   %i.am = phi ptr [ %i.f, %.lr.ph ], [ %i.ch, %asm_snap_checkrename.exit.thread ] ; 3 uses
+  %1 = phi i64 [ %.pre19, %.lr.ph ], [ %2, %asm_snap_checkrename.exit.thread ] ; 3 uses
   %i.an = phi i32 [ %i.e, %.lr.ph ], [ %i.cj, %asm_snap_checkrename.exit.thread ] ; 3 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.am, i64 32
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !29
   %i.aq = zext i32 %i.an to i64
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ap, i64 %i.aq ; 2 uses
   %i.as = load i16, ptr %i.ar, align 8, !tbaa !25 ; 2 uses
-  %1 = load i64, ptr %i.j, align 8, !tbaa !84
   %i.at = zext i16 %i.as to i64                   ; 2 uses
   %i.au = and i64 %i.at, 63
   %i.av = shl nuw i64 1, %i.au
@@ -1323,6 +1330,7 @@ bb.o:                                             ; preds = %bb.m
 asm_snap_checkrename.exit:                        ; preds = %bb.o, %bb.g
   %i.cg = getelementptr inbounds nuw i8, ptr %i.ar, i64 2
   store i16 32767, ptr %i.cg, align 2, !tbaa !25
+  %.pre18 = load i64, ptr %i.j, align 8, !tbaa !84
   %.pre18.a = load i32, ptr %i.c, align 8, !tbaa !64
   %.pre19.a = load ptr, ptr %i.d, align 8, !tbaa !45
   br label %asm_snap_checkrename.exit.thread
@@ -1330,6 +1338,7 @@ asm_snap_checkrename.exit:                        ; preds = %bb.o, %bb.g
 asm_snap_checkrename.exit.thread:                 ; preds = %bb.f, %bb.e, %asm_snap_checkrename.exit
   %i.ch = phi ptr [ %i.am, %bb.f ], [ %i.am, %bb.e ], [ %.pre19.a, %asm_snap_checkrename.exit ] ; 2 uses
   %i.ci = phi i32 [ %i.an, %bb.f ], [ %i.an, %bb.e ], [ %.pre18.a, %asm_snap_checkrename.exit ]
+  %2 = phi i64 [ %1, %bb.f ], [ %1, %bb.e ], [ %.pre18, %asm_snap_checkrename.exit ]
   %i.cj = add i32 %i.ci, 1                        ; 3 uses
   store i32 %i.cj, ptr %i.c, align 8, !tbaa !64
   %i.ck = getelementptr inbounds nuw i8, ptr %i.ch, i64 12

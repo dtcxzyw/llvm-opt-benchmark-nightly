@@ -205,7 +205,7 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !314  ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 10 uses
   store i64 0, ptr %i.d, align 8, !tbaa !332
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 13 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 14 uses
   %i.f = load i64, ptr %i.a, align 8, !tbaa !334  ; 3 uses
   %i.g = add i64 %i.f, 7
   %i.h = lshr i64 %i.g, 3                         ; 3 uses
@@ -312,6 +312,7 @@ bb.e:                                             ; preds = %_ZN6duckdb16fixed_s
 
 .lr.ph:                                           ; preds = %.preheader109
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
+  %.pre159 = load ptr, ptr %i.e, align 8, !tbaa !333, !noalias !835
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.e, %_ZN6duckdb16fixed_size_map_tINS_12list_entry_tEE5clearEv.exit
@@ -349,11 +350,11 @@ bb.f:                                             ; preds = %bb.e, %_ZN6duckdb16
   br label %.loopexit110
 
 bb.g:                                             ; preds = %.lr.ph, %bb.j
+  %4 = phi ptr [ %.pre159, %.lr.ph ], [ %5, %bb.j ] ; 3 uses
   %.070118 = phi i64 [ 0, %.lr.ph ], [ %i.dc, %bb.j ] ; 2 uses
   %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %.070118 ; 3 uses
   %i.bq = load i64, ptr %i.bp, align 8, !tbaa !212, !noalias !835 ; 3 uses
   %i.br = lshr i64 %i.bq, 3                       ; 2 uses
-  %4 = load ptr, ptr %i.e, align 8, !tbaa !333, !noalias !835 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %4, i64 %i.br
   %i.bt = load i8, ptr %i.bs, align 1, !tbaa !180, !noalias !835
   %i.bu = zext i8 %i.bt to i32                    ; 2 uses
@@ -396,6 +397,7 @@ bb.h:                                             ; preds = %bb.g
   store i64 0, ptr %i.cv, align 8, !tbaa !212
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 8
   store i64 1, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !212
+  %.pre = load ptr, ptr %i.e, align 8, !tbaa !333, !noalias !835
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g
@@ -410,6 +412,7 @@ bb.i:                                             ; preds = %bb.g
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
+  %5 = phi ptr [ %4, %bb.i ], [ %.pre, %bb.h ]
   %i.dc = add nuw i64 %.070118, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.dc, %2
   br i1 %exitcond.not, label %.loopexit110, label %bb.g, !llvm.loop !821
@@ -812,11 +815,12 @@ bb.a:
   %i.k = and i8 %i.j, 7
   %i.l = shl nuw i8 1, %i.k
   %i.m = xor i8 %i.l, -1
+  %.pre93 = load ptr, ptr %2, align 8, !tbaa !209
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
+  %12 = phi ptr [ %.pre93, %.lr.ph ], [ %13, %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread ] ; 4 uses
   %.06382 = phi i64 [ 0, %.lr.ph ], [ %i.ai, %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread ] ; 4 uses
-  %12 = load ptr, ptr %2, align 8, !tbaa !209     ; 2 uses
   %.not.i72 = icmp eq ptr %12, null
   br i1 %.not.i72, label %_ZNK6duckdb15SelectionVector9get_indexEm.exit, label %bb.c
 
@@ -861,9 +865,11 @@ _ZN6duckdb21TemplatedValidityMaskIhED2Ev.exit:    ; preds = %_ZNK6duckdb21Templa
   %i.ag = load i8, ptr %i.af, align 1, !tbaa !180
   %i.ah = and i8 %i.ag, %i.m
   store i8 %i.ah, ptr %i.af, align 1, !tbaa !180
+  %.pre = load ptr, ptr %2, align 8, !tbaa !209
   br label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
 
 _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread: ; preds = %_ZNK6duckdb15SelectionVector9get_indexEm.exit74, %_ZN6duckdb21TemplatedValidityMaskIhED2Ev.exit, %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit
+  %13 = phi ptr [ %12, %_ZNK6duckdb15SelectionVector9get_indexEm.exit74 ], [ %.pre, %_ZN6duckdb21TemplatedValidityMaskIhED2Ev.exit ], [ %12, %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit ]
   %i.ai = add nuw i64 %.06382, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.ai, %3
   br i1 %exitcond.not, label %.loopexit81, label %bb.b, !llvm.loop !1509

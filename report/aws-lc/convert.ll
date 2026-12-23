@@ -88,14 +88,15 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 
 .preheader.preheader:                             ; preds = %bb.f
   %i.m = zext nneg i32 %i.a to i64
+  %.pre42 = load ptr, ptr %0, align 8, !tbaa !17
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %.loopexit
+  %1 = phi ptr [ %.pre42, %.preheader.preheader ], [ %5, %.loopexit ] ; 2 uses
   %indvars.iv = phi i64 [ %i.m, %.preheader.preheader ], [ %indvars.iv.next, %.loopexit ] ; 2 uses
   %.02538 = phi i32 [ 0, %.preheader.preheader ], [ %.2.7, %.loopexit ]
   %.22837 = phi ptr [ %.127, %.preheader.preheader ], [ %.4.7, %.loopexit ] ; 5 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 9 uses
-  %1 = load ptr, ptr %0, align 8, !tbaa !17
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv.next
   %i.o = load i64, ptr %i.n, align 8, !tbaa !19   ; 4 uses
   %i.p = lshr i64 %i.o, 56                        ; 2 uses
@@ -141,13 +142,14 @@ bb.h:                                             ; preds = %.thread, %bb.g
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !16
   %i.al = getelementptr inbounds nuw i8, ptr %.464, i64 2
   store i8 %i.ak, ptr %i.ah, align 1, !tbaa !16
-  %.pre43 = load ptr, ptr %0, align 8, !tbaa !17
+  %.pre43 = load ptr, ptr %0, align 8, !tbaa !17  ; 2 uses
   %.phi.trans.insert44 = getelementptr inbounds nuw [8 x i8], ptr %.pre43, i64 %indvars.iv.next
   %.pre45 = load i64, ptr %.phi.trans.insert44, align 8, !tbaa !19
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %or.cond.165 = phi i1 [ true, %bb.h ], [ false, %bb.g ]
+  %2 = phi ptr [ %.pre43, %bb.h ], [ %1, %bb.g ]
   %i.am = phi i64 [ %.pre45, %bb.h ], [ %i.o, %bb.g ] ; 3 uses
   %.4.1 = phi ptr [ %i.al, %bb.h ], [ %.22837, %bb.g ] ; 5 uses
   %i.an = lshr i64 %i.am, 40                      ; 2 uses
@@ -199,13 +201,14 @@ bb.k:                                             ; preds = %.thread67, %bb.j
   %i.bp = load i8, ptr %i.bo, align 1, !tbaa !16
   %i.bq = getelementptr inbounds nuw i8, ptr %.4.270, i64 2
   store i8 %i.bp, ptr %i.bm, align 1, !tbaa !16
-  %.pre49 = load ptr, ptr %0, align 8, !tbaa !17
+  %.pre49 = load ptr, ptr %0, align 8, !tbaa !17  ; 2 uses
   %.phi.trans.insert50 = getelementptr inbounds nuw [8 x i8], ptr %.pre49, i64 %indvars.iv.next
   %.pre51 = load i64, ptr %.phi.trans.insert50, align 8, !tbaa !19
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
   %or.cond.371 = phi i1 [ true, %bb.k ], [ false, %bb.j ]
+  %3 = phi ptr [ %.pre49, %bb.k ], [ %2, %bb.j ]
   %i.br = phi i64 [ %.pre51, %bb.k ], [ %i.am, %bb.j ] ; 3 uses
   %.4.3 = phi ptr [ %i.bq, %bb.k ], [ %.4.1, %bb.j ] ; 5 uses
   %i.bs = lshr i64 %i.br, 24                      ; 2 uses
@@ -257,13 +260,14 @@ bb.n:                                             ; preds = %.thread73, %bb.m
   %i.cu = load i8, ptr %i.ct, align 1, !tbaa !16
   %i.cv = getelementptr inbounds nuw i8, ptr %.4.476, i64 2
   store i8 %i.cu, ptr %i.cr, align 1, !tbaa !16
-  %.pre55 = load ptr, ptr %0, align 8, !tbaa !17
+  %.pre55 = load ptr, ptr %0, align 8, !tbaa !17  ; 2 uses
   %.phi.trans.insert56 = getelementptr inbounds nuw [8 x i8], ptr %.pre55, i64 %indvars.iv.next
   %.pre57 = load i64, ptr %.phi.trans.insert56, align 8, !tbaa !19
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   %or.cond.577 = phi i1 [ true, %bb.n ], [ false, %bb.m ]
+  %4 = phi ptr [ %.pre55, %bb.n ], [ %3, %bb.m ]
   %i.cw = phi i64 [ %.pre57, %bb.n ], [ %i.br, %bb.m ] ; 3 uses
   %.4.5 = phi ptr [ %i.cv, %bb.n ], [ %.4.3, %bb.m ] ; 5 uses
   %i.cx = lshr i64 %i.cw, 8                       ; 2 uses
@@ -313,9 +317,11 @@ bb.q:                                             ; preds = %.thread79, %bb.p
   %i.dx = load i8, ptr %i.dw, align 1, !tbaa !16
   %i.dy = getelementptr inbounds nuw i8, ptr %.4.682, i64 2
   store i8 %i.dx, ptr %i.du, align 1, !tbaa !16
+  %.pre = load ptr, ptr %0, align 8, !tbaa !17
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.q, %bb.p
+  %5 = phi ptr [ %.pre, %bb.q ], [ %4, %bb.p ]
   %.4.7 = phi ptr [ %i.dy, %bb.q ], [ %.4.5, %bb.p ]
   %.2.7 = phi i32 [ 1, %bb.q ], [ 0, %bb.p ]
   %i.dz = icmp samesign ugt i64 %indvars.iv, 1

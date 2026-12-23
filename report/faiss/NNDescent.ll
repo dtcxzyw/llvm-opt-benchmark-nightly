@@ -205,7 +205,7 @@ _ZSt11__make_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss9nndescent8NeighborESt6
   br i1 %.not30, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %_ZSt11__make_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss9nndescent8NeighborESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEEvT_SC_RT0_.exit
-  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 6 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 7 uses
   %i.ap = sdiv i64 %.fr52, 12                     ; 3 uses
   %i.aq = add nsw i64 %i.ap, -1
   %i.ar = sdiv i64 %i.aq, 2
@@ -217,17 +217,18 @@ _ZSt11__make_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss9nndescent8NeighborESt6
   br i1 %i.as, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre61 = load float, ptr %i.ao, align 4, !tbaa !65
   %i.ax = or disjoint i64 %i.av, 1                ; 2 uses
   %i.ay = getelementptr inbounds nuw [12 x i8], ptr %0, i64 %i.ax
   %i.az = getelementptr inbounds [12 x i8], ptr %0, i64 %i.aw
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.k
+  %3 = phi float [ %5, %bb.k ], [ %.pre61, %.lr.ph.split.us.preheader ] ; 2 uses
   %.sroa.0.031.us = phi ptr [ %i.bw, %bb.k ], [ %1, %.lr.ph.split.us.preheader ] ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0.031.us, i64 4
-  %4 = load float, ptr %3, align 4, !tbaa !65
-  %i.ba = load float, ptr %i.ao, align 4, !tbaa !65
-  %i.bb = fcmp olt float %4, %i.ba
+  %4 = getelementptr inbounds nuw i8, ptr %.sroa.0.031.us, i64 4
+  %i.ba = load float, ptr %4, align 4, !tbaa !65
+  %i.bb = fcmp olt float %i.ba, %3
   br i1 %i.bb, label %.lr.ph.i.i25.preheader.us, label %bb.k
 
 .lr.ph.i.i25.preheader.us:                        ; preds = %.lr.ph.split.us
@@ -293,9 +294,11 @@ _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss9nndescent8NeighborESt6v
   store i64 %.sroa.05.0.copyload.i11.us, ptr %i.bv, align 4
   %.sroa.3.0..sroa.0.0..sroa_idx.i.i.i24.us = getelementptr inbounds nuw i8, ptr %i.bv, i64 8
   store i8 %.sroa.4.0.copyload.i13.us, ptr %.sroa.3.0..sroa.0.0..sroa_idx.i.i.i24.us, align 4, !tbaa !61
+  %.pre60 = load float, ptr %i.ao, align 4, !tbaa !65
   br label %bb.k
 
 bb.k:                                             ; preds = %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss9nndescent8NeighborESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.us, %.lr.ph.split.us
+  %5 = phi float [ %.pre60, %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss9nndescent8NeighborESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.us ], [ %3, %.lr.ph.split.us ]
   %i.bw = getelementptr inbounds nuw i8, ptr %.sroa.0.031.us, i64 12 ; 2 uses
   %.not.us = icmp ult ptr %i.bw, %2
   br i1 %.not.us, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !138

@@ -205,13 +205,14 @@ bb.a:
   %indvars.iv60 = phi i64 [ 0, %.lr.ph51.preheader ], [ %indvars.iv.next61, %.loopexit ] ; 2 uses
   %indvars.iv53 = phi i64 [ 1, %.lr.ph51.preheader ], [ %indvars.iv.next54, %.loopexit ] ; 2 uses
   %indvars.iv.next61 = add nuw nsw i64 %indvars.iv60, 1 ; 2 uses
-  %gep68 = getelementptr inbounds nuw [12 x i8], ptr %invariant.gep67, i64 %indvars.iv60 ; 2 uses
+  %gep68 = getelementptr inbounds nuw [12 x i8], ptr %invariant.gep67, i64 %indvars.iv60 ; 3 uses
+  %.pre65 = load i64, ptr %gep68, align 4
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph49, %bb.r
-  %indvars.iv55.a = phi i64 [ %indvars.iv53, %.lr.ph49 ], [ %indvars.iv.next56, %bb.r ] ; 2 uses
-  %3 = load i64, ptr %gep68, align 4              ; 3 uses
-  %i.aa = trunc i64 %3 to i32
+  %indvars.iv55.a = phi i64 [ %.pre65, %.lr.ph49 ], [ %3, %bb.r ] ; 4 uses
+  %indvars.iv55 = phi i64 [ %indvars.iv53, %.lr.ph49 ], [ %indvars.iv.next56, %bb.r ] ; 2 uses
+  %i.aa = trunc i64 %indvars.iv55.a to i32
   %i.ab = lshr i32 %i.aa, 20
   %i.ac = and i32 %i.ab, 15                       ; 2 uses
   %i.ad = zext nneg i32 %i.ac to i64
@@ -267,7 +268,7 @@ bb.i:                                             ; preds = %bb.g
 
 get_constraint_priority.exit:                     ; preds = %bb.b, %bb.c, %bb.e, %bb.f, %bb.i
   %.0.i = phi i32 [ %i.at, %bb.i ], [ %i.ap, %bb.e ], [ %i.as, %bb.f ], [ 2147483647, %bb.c ], [ 2147483647, %bb.b ]
-  %gep = getelementptr inbounds nuw [12 x i8], ptr %invariant.gep, i64 %indvars.iv55.a ; 3 uses
+  %gep = getelementptr inbounds nuw [12 x i8], ptr %invariant.gep, i64 %indvars.iv55 ; 3 uses
   %i.au = load i64, ptr %gep, align 4             ; 2 uses
   %i.av = trunc i64 %i.au to i32
   %i.aw = lshr i32 %i.av, 20
@@ -326,19 +327,21 @@ get_constraint_priority.exit44:                   ; preds = %get_constraint_prio
   br i1 %i.bp, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %get_constraint_priority.exit44
-  %i.bq = and i64 %3, 15728640
+  %i.bq = and i64 %indvars.iv55.a, 15728640
   %i.br = and i64 %i.au, 15728640
-  %i.bs = and i64 %3, -15728641
+  %i.bs = and i64 %indvars.iv55.a, -15728641
   %i.bt = or disjoint i64 %i.br, %i.bs
   store i64 %i.bt, ptr %gep68, align 4
   %i.bu = load i64, ptr %gep, align 4
   %i.bv = and i64 %i.bu, -15728641
   %i.bw = or disjoint i64 %i.bv, %i.bq
   store i64 %i.bw, ptr %gep, align 4
+  %.pre = load i64, ptr %gep68, align 4
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %get_constraint_priority.exit44
-  %indvars.iv.next56 = add nuw nsw i64 %indvars.iv55.a, 1 ; 2 uses
+  %3 = phi i64 [ %.pre, %bb.q ], [ %indvars.iv55.a, %get_constraint_priority.exit44 ]
+  %indvars.iv.next56 = add nuw nsw i64 %indvars.iv55, 1 ; 2 uses
   %exitcond59.not = icmp eq i64 %indvars.iv.next56, %wide.trip.count58
   br i1 %exitcond59.not, label %.loopexit, label %bb.b, !llvm.loop !104
 

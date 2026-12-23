@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %.lr.ph, %_ZZN8faceb
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 24
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !272 ; 4 uses
   %.not.i.i = icmp eq ptr %i.ca, null
-  %i.cb = getelementptr inbounds nuw i8, ptr %i.by, i64 57
+  %i.cb = getelementptr inbounds nuw i8, ptr %i.by, i64 57 ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.by, i64 59
   %i.cd = getelementptr inbounds nuw i8, ptr %i.by, i64 8
   %i.ce = load ptr, ptr %i.bj, align 8, !nonnull !140, !align !250 ; 4 uses
@@ -246,6 +246,7 @@ _ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i.us: ; preds = %_ZNK8facebo
   %i.cv = getelementptr inbounds nuw i8, ptr %i.by, i64 58
   %i.cw = load i8, ptr %i.cv, align 2, !tbaa !138, !range !139, !noundef !140
   %i.cx = trunc nuw i8 %i.cw to i1
+  %.pre65 = load i8, ptr %i.cb, align 1, !range !139
   br label %bb.k
 
 bb.i:                                             ; preds = %bb.h
@@ -269,11 +270,11 @@ bb.j:                                             ; preds = %bb.j, %.lr.ph21.i
   br i1 %i.de, label %bb.j, label %_ZZN8facebook5velox4bits10forEachBitIZNS0_9functions13countElementsINS0_11ArrayVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEEUliE_EEvPKmiibT_ENKUliE_clEi.exit.loopexit57, !llvm.loop !524
 
 bb.k:                                             ; preds = %_ZZN8facebook5velox9functions13countElementsINS0_11ArrayVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit, %.lr.ph.i.split
+  %6 = phi i8 [ %.pre65, %.lr.ph.i.split ], [ %7, %_ZZN8facebook5velox9functions13countElementsINS0_11ArrayVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit ] ; 2 uses
   %.01519.i = phi i64 [ %i.bw, %.lr.ph.i.split ], [ %i.fa, %_ZZN8facebook5velox9functions13countElementsINS0_11ArrayVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit ] ; 3 uses
   %i.df = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %.01519.i, i1 true)
   %i.dg = trunc nuw nsw i64 %i.df to i32
   %i.dh = or disjoint i32 %i.bx, %i.dg            ; 3 uses
-  %6 = load i8, ptr %i.cb, align 1, !range !139
   %i.di = trunc nuw i8 %6 to i1
   %or.cond.i.i = select i1 %i.cx, i1 true, i1 %i.di
   br i1 %or.cond.i.i, label %.split.i, label %bb.l
@@ -368,9 +369,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %b
 _ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i: ; preds = %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.thread.i
   %i.ey = extractvalue { i32, i1 } %i.eo, 0
   store i32 %i.ey, ptr %i.ce, align 4, !tbaa !147
+  %.pre64 = load i8, ptr %i.cb, align 1, !range !139
   br label %_ZZN8facebook5velox9functions13countElementsINS0_11ArrayVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit
 
 _ZZN8facebook5velox9functions13countElementsINS0_11ArrayVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit: ; preds = %.split.i, %.split3.i, %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.i, %_ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i
+  %7 = phi i8 [ %6, %.split.i ], [ 0, %.split3.i ], [ 0, %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.i ], [ %.pre64, %_ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i ]
   %i.ez = add i64 %.01519.i, -1
   %i.fa = and i64 %i.ez, %.01519.i                ; 2 uses
   %.not.i41 = icmp eq i64 %i.fa, 0
@@ -773,7 +776,7 @@ bb.h:                                             ; preds = %.lr.ph, %_ZZN8faceb
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 24
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !272 ; 4 uses
   %.not.i.i = icmp eq ptr %i.ca, null
-  %i.cb = getelementptr inbounds nuw i8, ptr %i.by, i64 57
+  %i.cb = getelementptr inbounds nuw i8, ptr %i.by, i64 57 ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.by, i64 59
   %i.cd = getelementptr inbounds nuw i8, ptr %i.by, i64 8
   %i.ce = load ptr, ptr %i.bj, align 8, !nonnull !140, !align !250 ; 4 uses
@@ -814,6 +817,7 @@ _ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i.us: ; preds = %_ZNK8facebo
   %i.cv = getelementptr inbounds nuw i8, ptr %i.by, i64 58
   %i.cw = load i8, ptr %i.cv, align 2, !tbaa !138, !range !139, !noundef !140
   %i.cx = trunc nuw i8 %i.cw to i1
+  %.pre65 = load i8, ptr %i.cb, align 1, !range !139
   br label %bb.k
 
 bb.i:                                             ; preds = %bb.h
@@ -837,11 +841,11 @@ bb.j:                                             ; preds = %bb.j, %.lr.ph21.i
   br i1 %i.de, label %bb.j, label %_ZZN8facebook5velox4bits10forEachBitIZNS0_9functions13countElementsINS0_9MapVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEEUliE_EEvPKmiibT_ENKUliE_clEi.exit.loopexit57, !llvm.loop !627
 
 bb.k:                                             ; preds = %_ZZN8facebook5velox9functions13countElementsINS0_9MapVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit, %.lr.ph.i.split
+  %6 = phi i8 [ %.pre65, %.lr.ph.i.split ], [ %7, %_ZZN8facebook5velox9functions13countElementsINS0_9MapVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit ] ; 2 uses
   %.01519.i = phi i64 [ %i.bw, %.lr.ph.i.split ], [ %i.fa, %_ZZN8facebook5velox9functions13countElementsINS0_9MapVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit ] ; 3 uses
   %i.df = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %.01519.i, i1 true)
   %i.dg = trunc nuw nsw i64 %i.df to i32
   %i.dh = or disjoint i32 %i.bx, %i.dg            ; 3 uses
-  %6 = load i8, ptr %i.cb, align 1, !range !139
   %i.di = trunc nuw i8 %6 to i1
   %or.cond.i.i = select i1 %i.cx, i1 true, i1 %i.di
   br i1 %or.cond.i.i, label %.split.i, label %bb.l
@@ -936,9 +940,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %b
 _ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i: ; preds = %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.thread.i
   %i.ey = extractvalue { i32, i1 } %i.eo, 0
   store i32 %i.ey, ptr %i.ce, align 4, !tbaa !147
+  %.pre64 = load i8, ptr %i.cb, align 1, !range !139
   br label %_ZZN8facebook5velox9functions13countElementsINS0_9MapVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit
 
 _ZZN8facebook5velox9functions13countElementsINS0_9MapVectorEEEiRKNS0_17SelectivityVectorERNS0_13DecodedVectorEENKUliE_clEi.exit: ; preds = %.split.i, %.split3.i, %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.i, %_ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i
+  %7 = phi i8 [ %6, %.split.i ], [ 0, %.split3.i ], [ 0, %_ZNK8facebook5velox13DecodedVector8isNullAtEi.exit.i ], [ %.pre64, %_ZN8facebook5velox11checkedPlusIiEET_S2_S2_PKc.exit.i ]
   %i.ez = add i64 %.01519.i, -1
   %i.fa = and i64 %i.ez, %.01519.i                ; 2 uses
   %.not.i41 = icmp eq i64 %i.fa, 0

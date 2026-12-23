@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %bb.i, %bb.l, %bb.k,
   br label %hwloc_type_cmp.exit
 
 hwloc_type_cmp.exit:                              ; preds = %bb.m, %bb.l, %bb.j
-  %.1172 = phi ptr [ %.0171239, %bb.l ], [ %spec.select, %bb.m ], [ %.0171239, %bb.j ] ; 4 uses
+  %.1172 = phi ptr [ %.0171239, %bb.l ], [ %spec.select, %bb.m ], [ %.0171239, %bb.j ] ; 5 uses
   %indvars.iv.next273 = add nuw nsw i64 %indvars.iv272, 1 ; 2 uses
   %exitcond277.not = icmp eq i64 %indvars.iv.next273, %wide.trip.count
   br i1 %exitcond277.not, label %bb.n, label %bb.g, !llvm.loop !195
@@ -305,6 +305,7 @@ bb.o:                                             ; preds = %bb.n
 
 .preheader:                                       ; preds = %.epilog-lcssa
   %i.dn = getelementptr inbounds nuw i8, ptr %.1172, i64 40
+  %.pre295 = load i32, ptr %.1172, align 8, !tbaa !60
   br label %bb.q
 
 bb.p:                                             ; preds = %.epilog-lcssa
@@ -315,12 +316,12 @@ bb.p:                                             ; preds = %.epilog-lcssa
   br label %bb.ap
 
 bb.q:                                             ; preds = %.preheader, %bb.y
+  %1 = phi i32 [ %.pre295, %.preheader ], [ %2, %bb.y ] ; 7 uses
   %indvars.iv283 = phi i64 [ 0, %.preheader ], [ %indvars.iv.next284, %bb.y ] ; 2 uses
   %.2244 = phi i32 [ 0, %.preheader ], [ %.3, %bb.y ] ; 3 uses
   %.0168243 = phi i32 [ 0, %.preheader ], [ %.1169, %bb.y ] ; 3 uses
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr %.0174250, i64 %indvars.iv283 ; 3 uses
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !68 ; 4 uses
-  %1 = load i32, ptr %.1172, align 8, !tbaa !60   ; 5 uses
   %i.dr = load i32, ptr %i.dq, align 8, !tbaa !60 ; 6 uses
   %i.ds = zext i32 %1 to i64
   %i.dt = getelementptr inbounds nuw [4 x i8], ptr @obj_type_order, i64 %i.ds
@@ -394,6 +395,7 @@ bb.w:                                             ; preds = %hwloc_type_cmp.exit
   %i.ff = zext i32 %i.fa to i64
   %i.fg = shl nuw nsw i64 %i.ff, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.fc, ptr align 8 %i.fe, i64 %i.fg, i1 false)
+  %.pre = load i32, ptr %.1172, align 8, !tbaa !60
   %.pre.a = load ptr, ptr %i.dp, align 8, !tbaa !68
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre.a, i64 104
   %.pre295.a = load i32, ptr %.phi.trans.insert, align 8, !tbaa !123
@@ -406,6 +408,7 @@ bb.x:                                             ; preds = %bb.s, %bb.v, %bb.u,
   br label %bb.y
 
 bb.y:                                             ; preds = %hwloc_type_cmp.exit214, %bb.w, %bb.x
+  %2 = phi i32 [ %1, %bb.x ], [ %.pre, %bb.w ], [ %1, %hwloc_type_cmp.exit214 ]
   %.1169 = phi i32 [ %.0168243, %bb.x ], [ %i.ev, %bb.w ], [ %i.ev, %hwloc_type_cmp.exit214 ] ; 8 uses
   %.pn = phi i32 [ 1, %bb.x ], [ %.pre295.a, %bb.w ], [ 0, %hwloc_type_cmp.exit214 ]
   %.3 = add i32 %.pn, %.2244                      ; 3 uses

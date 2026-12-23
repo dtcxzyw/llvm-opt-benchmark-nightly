@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %"_ZN53_$LT$u64$u20$
   %i.bk = load i32, ptr %i.bj, align 4, !noundef !7
   %i.bl = add i32 %i.bk, 1
   store i32 %i.bl, ptr %i.bj, align 4
-  %i.bm = load ptr, ptr %i.am, align 8, !noundef !7 ; 3 uses
+  %i.bm = load ptr, ptr %i.am, align 8, !noundef !7 ; 4 uses
   %i.bn = load i32, ptr %i.bm, align 4, !noundef !7
   switch i32 %i.bn, label %_ZN14unsafe_libyaml6dumper24yaml_emitter_anchor_node17he922d79992a470a6E.exit [
     i32 1, label %bb.w
@@ -276,12 +276,12 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   br i1 %i.cs, label %bb.z, label %_ZN14unsafe_libyaml6dumper24yaml_emitter_anchor_node17he922d79992a470a6E.exit
 
 bb.ac:                                            ; preds = %bb.ag, %.lr.ph.i
-  %.sroa.03.016.i.a = phi ptr [ %i.bw, %.lr.ph.i ], [ %i.du, %bb.ag ] ; 3 uses
-  %2 = load i32, ptr %.sroa.03.016.i.a, align 4, !noundef !7
-  %3 = load ptr, ptr %i.am, align 8, !noundef !7
+  %.sroa.03.016.i.a = phi ptr [ %i.bm, %.lr.ph.i ], [ %3, %bb.ag ]
+  %.sroa.03.016.i = phi ptr [ %i.bw, %.lr.ph.i ], [ %i.du, %bb.ag ] ; 3 uses
+  %2 = load i32, ptr %.sroa.03.016.i, align 4, !noundef !7
   %i.ct = add i32 %2, -1
   %i.cu = sext i32 %i.ct to i64                   ; 2 uses
-  %i.cv = getelementptr inbounds [12 x i8], ptr %3, i64 %i.cu ; 2 uses
+  %i.cv = getelementptr inbounds [12 x i8], ptr %.sroa.03.016.i.a, i64 %i.cu ; 2 uses
   %i.cw = load i32, ptr %i.cv, align 4, !noundef !7
   %i.cx = add i32 %i.cw, 1
   store i32 %i.cx, ptr %i.cv, align 4
@@ -302,7 +302,7 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %i.df = phi ptr [ %i.cy, %bb.ac ], [ %.pre.i.a, %bb.ad ]
-  %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.03.016.i.a, i64 4
+  %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.03.016.i, i64 4
   %i.dh = load i32, ptr %i.dg, align 4, !noundef !7
   %i.di = add i32 %i.dh, -1
   %i.dj = sext i32 %i.di to i64                   ; 2 uses
@@ -310,7 +310,7 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %i.dl = load i32, ptr %i.dk, align 4, !noundef !7
   %i.dm = add i32 %i.dl, 1
   store i32 %i.dm, ptr %i.dk, align 4
-  %i.dn = load ptr, ptr %i.am, align 8, !noundef !7
+  %i.dn = load ptr, ptr %i.am, align 8, !noundef !7 ; 2 uses
   %i.do = getelementptr inbounds [12 x i8], ptr %i.dn, i64 %i.dj ; 2 uses
   %i.dp = load i32, ptr %i.do, align 4, !noundef !7
   %i.dq = icmp eq i32 %i.dp, 2
@@ -322,10 +322,12 @@ bb.af:                                            ; preds = %bb.ae
   store i32 %i.ds, ptr %i.ca, align 8
   %i.dt = getelementptr inbounds nuw i8, ptr %i.do, i64 4
   store i32 %i.ds, ptr %i.dt, align 4
+  %.pre.i = load ptr, ptr %i.am, align 8
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae
-  %i.du = getelementptr i8, ptr %.sroa.03.016.i.a, i64 8 ; 2 uses
+  %3 = phi ptr [ %i.dn, %bb.ae ], [ %.pre.i, %bb.af ]
+  %i.du = getelementptr i8, ptr %.sroa.03.016.i, i64 8 ; 2 uses
   %i.dv = load ptr, ptr %i.bx, align 8, !noundef !7
   %i.dw = icmp ult ptr %i.du, %i.dv
   br i1 %i.dw, label %bb.ac, label %_ZN14unsafe_libyaml6dumper24yaml_emitter_anchor_node17he922d79992a470a6E.exit

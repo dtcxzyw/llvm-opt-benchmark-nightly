@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.b, %bb.c
   br i1 %i.s, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.e
-  %i.t = load ptr, ptr %1, align 8, !tbaa !12838, !nonnull !197, !align !797
+  %i.t = load ptr, ptr %1, align 8, !tbaa !12838  ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !12840, !nonnull !197, !align !849
   %i.v = load i32, ptr %i.u, align 4, !tbaa !308
   %i.w = icmp sgt i32 %i.v, 0
@@ -228,8 +228,8 @@ bb.f:                                             ; preds = %._crit_edge
   unreachable
 
 .lr.ph.split:                                     ; preds = %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit", %.lr.ph.split.from..lr.ph.split.preheader
+  %5 = phi ptr [ %i.t, %.lr.ph.split.from..lr.ph.split.preheader ], [ %6, %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit" ] ; 8 uses
   %indvars.iv = phi i64 [ %i.x, %.lr.ph.split.from..lr.ph.split.preheader ], [ %indvars.iv.next, %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit" ] ; 3 uses
-  %5 = load ptr, ptr %1, align 8, !tbaa !12838, !nonnull !197, !align !797 ; 7 uses
   %i.aa = load ptr, ptr %5, align 8, !tbaa !12840, !nonnull !197, !align !849 ; 2 uses
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !308 ; 2 uses
   %i.ac = icmp sgt i32 %i.ab, 0
@@ -329,9 +329,14 @@ _ZN3tev16applyOrientationENS_12EOrientationEN7nanogui5ArrayIiLm2EEES3_.exit.i: ;
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !308 ; 2 uses
   %i.bx = sext i32 %i.bw to i64
   %i.by = icmp slt i64 %indvars.iv.next.i, %i.bx
-  br i1 %i.by, label %bb.g, label %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit", !llvm.loop !12830
+  br i1 %i.by, label %bb.g, label %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.from._ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.loopexit", !llvm.loop !12830
 
-"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit": ; preds = %_ZN3tev16applyOrientationENS_12EOrientationEN7nanogui5ArrayIiLm2EEES3_.exit.i, %.lr.ph.split
+"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.from._ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.loopexit": ; preds = %_ZN3tev16applyOrientationENS_12EOrientationEN7nanogui5ArrayIiLm2EEES3_.exit.i
+  %.pre = load ptr, ptr %1, align 8, !tbaa !12838
+  br label %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit"
+
+"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit": ; preds = %.lr.ph.split, %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.from._ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.loopexit"
+  %6 = phi ptr [ %.pre, %"_ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.from._ZZN3tev15orientToTopLeftERNS_11PixelBufferEN7nanogui5ArrayIiLm2EEENS_12EOrientationEiENK3$_0clEi.exit.loopexit" ], [ %5, %.lr.ph.split ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !12831

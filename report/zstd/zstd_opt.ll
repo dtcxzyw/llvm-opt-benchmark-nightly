@@ -205,34 +205,35 @@ bb.bh:                                            ; preds = %._crit_edge306.us, 
   %i.xf = zext nneg i32 %i.vp to i64
   %i.xg = load i32, ptr %i.az, align 4, !tbaa !62
   %i.xh = load ptr, ptr %i.ba, align 8, !tbaa !63
-  %i.xi = getelementptr inbounds nuw [4 x i8], ptr %i.xh, i64 %i.xf
+  %i.xi = getelementptr inbounds nuw [4 x i8], ptr %i.xh, i64 %i.xf ; 2 uses
   %i.xj = load i32, ptr %i.bb, align 8, !tbaa !64
   %i.xk = load ptr, ptr %i.bc, align 8, !tbaa !65
   %.neg261 = add i32 %i.xg, 51
   %invariant.op316 = add i32 %.neg261, %i.xj
+  %.pre378 = load i32, ptr %i.xi, align 4, !tbaa !39
   br label %bb.bi
 
 bb.bi:                                            ; preds = %.lr.ph312.split, %bb.bm
-  %.0426.i310.a = phi i32 [ %i.vi, %.lr.ph312.split ], [ %i.zt, %bb.bm ] ; 4 uses
-  %.9.i309.a = phi i32 [ %.8.i318, %.lr.ph312.split ], [ %.12.i, %bb.bm ] ; 4 uses
-  %10 = add i32 %.0426.i310.a, %.2446.i321        ; 4 uses
-  %i.xl = add i32 %.0426.i310.a, -3               ; 3 uses
-  %11 = load i32, ptr %i.xi, align 4, !tbaa !39
-  %i.xm = add i32 %11, 1                          ; 2 uses
+  %.0426.i310.a = phi i32 [ %.pre378, %.lr.ph312.split ], [ %11, %bb.bm ] ; 2 uses
+  %.9.i309.a = phi i32 [ %i.vi, %.lr.ph312.split ], [ %i.zt, %bb.bm ] ; 4 uses
+  %.9.i309 = phi i32 [ %.8.i318, %.lr.ph312.split ], [ %.12.i, %bb.bm ] ; 4 uses
+  %i.xl = add i32 %.9.i309.a, %.2446.i321         ; 4 uses
+  %10 = add i32 %.9.i309.a, -3                    ; 3 uses
+  %i.xm = add i32 %.0426.i310.a, 1                ; 2 uses
   %i.xn = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %i.xm, i1 true)
   %i.xo = xor i32 %i.xn, 31                       ; 2 uses
   %i.xp = shl i32 %i.xm, 8
   %i.xq = lshr i32 %i.xp, %i.xo
-  %i.xr = icmp ugt i32 %i.xl, 127
+  %i.xr = icmp ugt i32 %10, 127
   br i1 %i.xr, label %bb.bj, label %bb.bk
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.xs = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %i.xl, i1 true)
+  %i.xs = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %10, i1 true)
   %i.xt = sub nuw nsw i32 67, %i.xs
   br label %ZSTD_MLcode.exit98
 
 bb.bk:                                            ; preds = %bb.bi
-  %i.xu = zext nneg i32 %i.xl to i64
+  %i.xu = zext nneg i32 %10 to i64
   %i.xv = getelementptr inbounds nuw i8, ptr @ZSTD_MLcode.ML_Code, i64 %i.xu
   %i.xw = load i8, ptr %i.xv, align 1, !tbaa !56
   %i.xx = zext i8 %i.xw to i32
@@ -259,23 +260,23 @@ ZSTD_MLcode.exit98:                               ; preds = %bb.bj, %bb.bk
   %i.yn = sub i32 %invariant.op316, %i.ym
   %i.yo = add i32 %i.yn, %reass.mul271
   %i.yp = add nsw i32 %i.um, %i.yo                ; 2 uses
-  %i.yq = icmp ugt i32 %10, %.9.i309.a
+  %i.yq = icmp ugt i32 %i.xl, %.9.i309
   br i1 %i.yq, label %.lr.ph305.preheader, label %bb.bl
 
 bb.bl:                                            ; preds = %ZSTD_MLcode.exit98
-  %i.yr = zext i32 %10 to i64
+  %i.yr = zext i32 %i.xl to i64
   %i.ys = getelementptr inbounds nuw [28 x i8], ptr %i.ad, i64 %i.yr
   %i.yt = load i32, ptr %i.ys, align 4, !tbaa !57
   %i.yu = icmp slt i32 %i.yp, %i.yt
   br i1 %i.yu, label %.._crit_edge306_crit_edge, label %bb.bm
 
 .._crit_edge306_crit_edge:                        ; preds = %bb.bl
-  %.pre387 = zext i32 %10 to i64
+  %.pre387 = zext i32 %i.xl to i64
   br label %._crit_edge306
 
 .lr.ph305.preheader:                              ; preds = %ZSTD_MLcode.exit98
-  %i.yv = zext i32 %.9.i309.a to i64              ; 4 uses
-  %i.yw = zext i32 %10 to i64                     ; 4 uses
+  %i.yv = zext i32 %.9.i309 to i64                ; 4 uses
+  %i.yw = zext i32 %i.xl to i64                   ; 4 uses
   %i.yx = sub nsw i64 %i.yw, %i.yv
   %xtraiter = and i64 %i.yx, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -332,20 +333,22 @@ bb.bl:                                            ; preds = %ZSTD_MLcode.exit98
 
 ._crit_edge306:                                   ; preds = %.._crit_edge306_crit_edge, %._crit_edge306.loopexit
   %.pre-phi388 = phi i64 [ %.pre387, %.._crit_edge306_crit_edge ], [ %i.yw, %._crit_edge306.loopexit ]
-  %.10.i.lcssa = phi i32 [ %.9.i309.a, %.._crit_edge306_crit_edge ], [ %i.zo, %._crit_edge306.loopexit ]
+  %.10.i.lcssa = phi i32 [ %.9.i309, %.._crit_edge306_crit_edge ], [ %i.zo, %._crit_edge306.loopexit ]
   %i.zp = getelementptr inbounds nuw [28 x i8], ptr %i.ad, i64 %.pre-phi388 ; 4 uses
   %i.zq = getelementptr inbounds nuw i8, ptr %i.zp, i64 8
-  store i32 %.0426.i310.a, ptr %i.zq, align 4, !tbaa !51
+  store i32 %.9.i309.a, ptr %i.zq, align 4, !tbaa !51
   %i.zr = getelementptr inbounds nuw i8, ptr %i.zp, i64 4
   store i32 %i.vg, ptr %i.zr, align 4, !tbaa !61
   %i.zs = getelementptr inbounds nuw i8, ptr %i.zp, i64 12
   store i32 0, ptr %i.zs, align 4, !tbaa !52
   store i32 %i.yp, ptr %i.zp, align 4, !tbaa !57
+  %.pre377 = load i32, ptr %i.xi, align 4, !tbaa !39
   br label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl, %._crit_edge306
-  %.12.i = phi i32 [ %.10.i.lcssa, %._crit_edge306 ], [ %.9.i309.a, %bb.bl ] ; 2 uses
-  %i.zt = add i32 %.0426.i310.a, -1               ; 2 uses
+  %11 = phi i32 [ %.pre377, %._crit_edge306 ], [ %.0426.i310.a, %bb.bl ]
+  %.12.i = phi i32 [ %.10.i.lcssa, %._crit_edge306 ], [ %.9.i309, %bb.bl ] ; 2 uses
+  %i.zt = add i32 %.9.i309.a, -1                  ; 2 uses
   %.not475.i = icmp ult i32 %i.zt, %i.vn
   br i1 %.not475.i, label %._crit_edge313, label %bb.bi, !llvm.loop !5
 

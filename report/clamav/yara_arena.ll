@@ -201,7 +201,7 @@ bb.a:
 
 bb.b:                                             ; preds = %._crit_edge
   %i.j = tail call ptr @cli_max_malloc(i64 noundef %.0.lcssa) #12 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 3 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 4 uses
   store ptr %i.j, ptr %i.k, align 8, !tbaa !14
   %i.l = icmp eq ptr %i.j, null
   br i1 %i.l, label %bb.c, label %_yr_arena_new_page.exit
@@ -302,14 +302,15 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 
 .lr.ph99:                                         ; preds = %._crit_edge94
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %.pre109 = load ptr, ptr %i.k, align 8, !tbaa !14
   br label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph99, %bb.s
-  %.197.a = phi ptr [ %.195.pre, %.lr.ph99 ], [ %.1, %bb.s ] ; 2 uses
-  %1 = load ptr, ptr %i.k, align 8, !tbaa !14
-  %i.ap = load i32, ptr %.197.a, align 8, !tbaa !22
+  %.197.a = phi ptr [ %.pre109, %.lr.ph99 ], [ %1, %bb.s ] ; 2 uses
+  %.197 = phi ptr [ %.195.pre, %.lr.ph99 ], [ %.1, %bb.s ] ; 2 uses
+  %i.ap = load i32, ptr %.197, align 8, !tbaa !22
   %i.aq = sext i32 %i.ap to i64
-  %i.ar = getelementptr inbounds i8, ptr %1, i64 %i.aq ; 2 uses
+  %i.ar = getelementptr inbounds i8, ptr %.197.a, i64 %i.aq ; 2 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !36 ; 6 uses
   %.not69 = icmp eq ptr %i.as, null
   br i1 %.not69, label %bb.s, label %bb.m
@@ -370,10 +371,12 @@ _yr_arena_page_for_address.exit:                  ; preds = %bb.q, %bb.o
   %i.bl = sub i64 %i.bj, %i.bk
   %i.bm = getelementptr inbounds i8, ptr %i.bi, i64 %i.bl
   store ptr %i.bm, ptr %i.ar, align 8, !tbaa !36
+  %.pre = load ptr, ptr %i.k, align 8, !tbaa !14
   br label %bb.s
 
 bb.s:                                             ; preds = %_yr_arena_page_for_address.exit, %bb.l
-  %i.bn = getelementptr inbounds nuw i8, ptr %.197.a, i64 8
+  %1 = phi ptr [ %.pre, %_yr_arena_page_for_address.exit ], [ %.197.a, %bb.l ]
+  %i.bn = getelementptr inbounds nuw i8, ptr %.197, i64 8
   %.1 = load ptr, ptr %i.bn, align 8, !tbaa !35   ; 2 uses
   %.not67 = icmp eq ptr %.1, null
   br i1 %.not67, label %._crit_edge100, label %bb.l

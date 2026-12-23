@@ -204,12 +204,13 @@ bb.d:                                             ; preds = %._crit_edge
 
 .lr.ph80:                                         ; preds = %.preheader
   %i.bo = getelementptr inbounds nuw i8, ptr %4, i64 232 ; 2 uses
+  %.pre84 = load i64, ptr %3, align 8, !tbaa !149
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph80, %bb.h
   %i.bp = phi i32 [ %i.bn, %.lr.ph80 ], [ %i.da, %bb.h ] ; 2 uses
+  %10 = phi i64 [ %.pre84, %.lr.ph80 ], [ %11, %bb.h ] ; 6 uses
   %.079 = phi i32 [ 1, %.lr.ph80 ], [ %i.db, %bb.h ] ; 6 uses
-  %10 = load i64, ptr %3, align 8, !tbaa !149     ; 4 uses
   %i.bq = trunc i64 %10 to i1
   br i1 %i.bq, label %.split, label %_ZNK4llvm14SmallBitVectorixEj.exit
 
@@ -266,11 +267,13 @@ bb.f:                                             ; preds = %_ZNK4llvm14SmallBit
   br i1 %.not49.not, label %.thread69, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
+  %.pre83 = load i64, ptr %3, align 8, !tbaa !149
   %.pre83.a = load i32, ptr %i.bm, align 8, !tbaa !147
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %.split, %_ZNK4llvm14SmallBitVectorixEj.exit
   %i.da = phi i32 [ %.pre83.a, %bb.g ], [ %i.bp, %_ZNK4llvm14SmallBitVectorixEj.exit ], [ %i.bp, %.split ] ; 2 uses
+  %11 = phi i64 [ %.pre83, %bb.g ], [ %10, %_ZNK4llvm14SmallBitVectorixEj.exit ], [ %10, %.split ]
   %i.db = add i32 %.079, 1                        ; 2 uses
   %.not48.not = icmp ugt i32 %i.db, %i.da
   br i1 %.not48.not, label %.thread69, label %bb.e, !llvm.loop !382

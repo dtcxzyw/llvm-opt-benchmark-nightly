@@ -204,7 +204,7 @@ bb.lp:                                            ; preds = %.lr.ph316
   br i1 %i.bsp, label %zend_jmp_optimization.exit, label %bb.lq
 
 bb.lq:                                            ; preds = %bb.lp
-  %i.bsq = load ptr, ptr %i.cj, align 8, !tbaa !46 ; 6 uses
+  %i.bsq = load ptr, ptr %i.cj, align 8, !tbaa !46 ; 7 uses
   %i.bsr = getelementptr inbounds nuw i8, ptr %.2313, i64 12
   %i.bss = load i32, ptr %i.bsr, align 4, !tbaa !47
   %i.bst = zext i32 %i.bss to i64
@@ -607,9 +607,9 @@ bb.oc:                                            ; preds = %get_target_block.ex
   %.26 = phi i32 [ %.23, %.lr.ph390.i ], [ %.27, %get_target_block.exit.i ] ; 6 uses
   %i.chz = phi ptr [ %i.cgs, %.lr.ph390.i ], [ %i.cma, %get_target_block.exit.i ] ; 3 uses
   %i.cia = phi ptr [ %i.cgr, %.lr.ph390.i ], [ %i.cmc, %get_target_block.exit.i ] ; 3 uses
+  %10 = phi ptr [ %i.bsq, %.lr.ph390.i ], [ %12, %get_target_block.exit.i ] ; 6 uses
   %indvars.iv472.i = phi i64 [ 0, %.lr.ph390.i ], [ %indvars.iv.next473.i, %get_target_block.exit.i ] ; 4 uses
   %.3257388.i = phi ptr [ %.1.i268.i, %.lr.ph390.i ], [ %.1.i.i, %get_target_block.exit.i ] ; 11 uses
-  %10 = load ptr, ptr %i.cj, align 8, !tbaa !46
   %i.cib = getelementptr inbounds nuw i8, ptr %.3257388.i, i64 12
   %i.cic = load i32, ptr %i.cib, align 4, !tbaa !47
   %i.cid = zext i32 %i.cic to i64
@@ -808,11 +808,13 @@ bb.pj:                                            ; preds = %bb.pi, %bb.pg
   %i.clt = getelementptr inbounds nuw i8, ptr %i.cie, i64 16
   %i.clu = load i32, ptr %i.clt, align 8, !tbaa !24
   store i32 %i.clu, ptr %i.chr, align 8, !tbaa !24
-  %i.clv = load ptr, ptr %.3257388.i, align 8, !tbaa !54
+  %11 = load ptr, ptr %.3257388.i, align 8, !tbaa !54
+  %i.clv = load ptr, ptr %i.cj, align 8, !tbaa !46
   br label %bb.pk
 
 bb.pk:                                            ; preds = %bb.pj, %bb.pd, %bb.ow, %bb.oq, %bb.oj, %bb.od
-  %.1253.in.i = phi ptr [ %i.cii, %bb.od ], [ %i.ciz, %bb.oj ], [ %i.cjs, %bb.oq ], [ %i.ckj, %bb.ow ], [ %i.cld, %bb.pd ], [ %i.clv, %bb.pj ]
+  %12 = phi ptr [ %10, %bb.od ], [ %10, %bb.oj ], [ %10, %bb.oq ], [ %10, %bb.ow ], [ %10, %bb.pd ], [ %i.clv, %bb.pj ]
+  %.1253.in.i = phi ptr [ %i.cii, %bb.od ], [ %i.ciz, %bb.oj ], [ %i.cjs, %bb.oq ], [ %i.ckj, %bb.ow ], [ %i.cld, %bb.pd ], [ %11, %bb.pj ]
   %.1253.i = load i32, ptr %.1253.in.i, align 4, !tbaa !56 ; 4 uses
   %.not435.i = icmp eq i64 %indvars.iv472.i, 0
   br i1 %.not435.i, label %in_hitlist.exit.i, label %.lr.ph.i127

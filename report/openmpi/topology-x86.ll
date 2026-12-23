@@ -204,7 +204,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
   %.not.i = icmp eq ptr %2, null                  ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  br i1 %.not.i, label %.split.us, label %.split
+  br i1 %.not.i, label %.split.us, label %.split.preheader
+
+.split.preheader:                                 ; preds = %bb.a
+  %.pre140 = load i32, ptr %2, align 8, !tbaa !65
+  br label %.split
 
 .split.us:                                        ; preds = %bb.a
   %i.c = call { i32, i64, i32, i32 } asm "mov %rbx,$2\0A\09cpuid\0A\09xchg $2,%rbx\0A\09movl ${2:k},$1\0A\09", "={ax},=*m,=&r,={cx},=&{dx},0,3,~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(i32) %i.a, i32 %1, i32 0) #21, !srcloc !76 ; 2 uses
@@ -238,18 +242,18 @@ cpuid_or_from_dump.exit.us..split108.us_crit_edge: ; preds = %cpuid_or_from_dump
   %i.p = extractvalue { i32, i64, i32, i32 } %.lcssa112, 3
   br label %.split108
 
-.split:                                           ; preds = %bb.a, %bb.k
-  %i.q = phi i32 [ %i.ao, %bb.k ], [ undef, %bb.a ] ; 2 uses
-  %.099.a = phi i32 [ %storemerge.i, %bb.k ], [ undef, %bb.a ] ; 2 uses
-  %.058.a = phi i32 [ %i.as, %bb.k ], [ 0, %bb.a ] ; 4 uses
-  %.0.a = phi i32 [ %i.ar, %bb.k ], [ 0, %bb.a ]
-  %3 = load i32, ptr %2, align 8, !tbaa !65       ; 2 uses
-  %.not42.i.i = icmp eq i32 %3, 0
+.split:                                           ; preds = %.split.preheader, %bb.k
+  %i.q = phi i32 [ %i.ao, %bb.k ], [ undef, %.split.preheader ] ; 2 uses
+  %.099.a = phi i32 [ %3, %bb.k ], [ %.pre140, %.split.preheader ] ; 3 uses
+  %.058.a = phi i32 [ %storemerge.i, %bb.k ], [ undef, %.split.preheader ] ; 2 uses
+  %.0.a = phi i32 [ %i.as, %bb.k ], [ 0, %.split.preheader ] ; 4 uses
+  %.0 = phi i32 [ %i.ar, %bb.k ], [ 0, %.split.preheader ]
+  %.not42.i.i = icmp eq i32 %.099.a, 0
   br i1 %.not42.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.split
   %i.r = load ptr, ptr %i.b, align 8, !tbaa !66
-  %wide.trip.count.i.i = zext i32 %3 to i64
+  %wide.trip.count.i.i = zext i32 %.099.a to i64
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.j, %.lr.ph.i.i
@@ -285,7 +289,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 bb.g:                                             ; preds = %bb.f
   %i.ab = getelementptr inbounds nuw i8, ptr %i.s, i64 12
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !71
-  %.not38.i.i = icmp eq i32 %.058.a, %i.ac
+  %.not38.i.i = icmp eq i32 %.0.a, %i.ac
   br i1 %.not38.i.i, label %bb.h, label %bb.j
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -296,7 +300,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 bb.i:                                             ; preds = %bb.h
   %i.ae = getelementptr inbounds nuw i8, ptr %i.s, i64 16
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !77
-  %.not40.i.i = icmp eq i32 %.099.a, %i.af
+  %.not40.i.i = icmp eq i32 %.058.a, %i.af
   br i1 %.not40.i.i, label %.critedge.i.i, label %bb.j
 
 .critedge.i.i:                                    ; preds = %bb.i, %bb.h
@@ -316,12 +320,14 @@ bb.j:                                             ; preds = %bb.i, %bb.g, %bb.e,
 
 ._crit_edge.i.i:                                  ; preds = %bb.j, %.split
   %i.am = load ptr, ptr @stderr, align 8, !tbaa !28
-  %i.an = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.am, ptr noundef nonnull @.str.17, i32 noundef %1, i32 noundef %i.q, i32 noundef %.058.a, i32 noundef %.099.a) #25 ; 0 uses
+  %i.an = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.am, ptr noundef nonnull @.str.17, i32 noundef %1, i32 noundef %i.q, i32 noundef %.0.a, i32 noundef %.058.a) #25 ; 0 uses
   store i32 0, ptr %i.a, align 4, !tbaa !12
+  %.pre = load i32, ptr %2, align 8, !tbaa !65
   br label %cpuid_or_from_dump.exit
 
 cpuid_or_from_dump.exit:                          ; preds = %.critedge.i.i, %._crit_edge.i.i
   %i.ao = phi i32 [ %i.aj, %.critedge.i.i ], [ 0, %._crit_edge.i.i ] ; 2 uses
+  %3 = phi i32 [ %.099.a, %.critedge.i.i ], [ %.pre, %._crit_edge.i.i ]
   %.0102 = phi i32 [ %i.ah, %.critedge.i.i ], [ 0, %._crit_edge.i.i ] ; 2 uses
   %storemerge.i = phi i32 [ %i.al, %.critedge.i.i ], [ 0, %._crit_edge.i.i ] ; 2 uses
   %i.ap = icmp ne i32 %.0102, 0
@@ -331,13 +337,13 @@ cpuid_or_from_dump.exit:                          ; preds = %.critedge.i.i, %._c
 
 bb.k:                                             ; preds = %cpuid_or_from_dump.exit
   %i.ar = and i32 %.0102, 31
-  %i.as = add i32 %.058.a, 1
+  %i.as = add i32 %.0.a, 1
   br label %.split
 
 .split108:                                        ; preds = %cpuid_or_from_dump.exit, %.split108.us
   %.us-phi = phi i32 [ %i.p, %.split108.us ], [ %storemerge.i, %cpuid_or_from_dump.exit ]
-  %.us-phi109 = phi i32 [ %.058.lcssa.us, %.split108.us ], [ %.058.a, %cpuid_or_from_dump.exit ] ; 3 uses
-  %.us-phi110 = phi i32 [ %.0.lcssa.us, %.split108.us ], [ %.0.a, %cpuid_or_from_dump.exit ] ; 2 uses
+  %.us-phi109 = phi i32 [ %.058.lcssa.us, %.split108.us ], [ %.0.a, %cpuid_or_from_dump.exit ] ; 3 uses
+  %.us-phi110 = phi i32 [ %.0.lcssa.us, %.split108.us ], [ %.0, %cpuid_or_from_dump.exit ] ; 2 uses
   %.not = icmp eq i32 %.us-phi109, 0
   br i1 %.not, label %bb.ai, label %bb.l
 

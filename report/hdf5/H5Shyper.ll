@@ -205,7 +205,7 @@ bb.af:                                            ; preds = %bb.u, %bb.s, %bb.y,
   br label %.thread
 
 .thread:                                          ; preds = %bb.af, %.thread.sink.split
-  %i.cb = load ptr, ptr %.phi.trans.insert212, align 8, !tbaa !24
+  %i.cb = load ptr, ptr %.phi.trans.insert212, align 8, !tbaa !24 ; 2 uses
   %i.cc = load i32, ptr %i.cb, align 8, !tbaa !25
   %i.cd = icmp eq i32 %i.cc, 2
   br i1 %i.cd, label %.lr.ph200.preheader, label %.loopexit
@@ -215,10 +215,10 @@ bb.af:                                            ; preds = %bb.u, %bb.s, %bb.y,
   br label %.lr.ph200
 
 .lr.ph200:                                        ; preds = %.lr.ph200.preheader, %bb.aj
+  %4 = phi ptr [ %i.cb, %.lr.ph200.preheader ], [ %5, %bb.aj ]
   %indvars.iv202 = phi i64 [ 0, %.lr.ph200.preheader ], [ %indvars.iv.next203, %bb.aj ] ; 13 uses
   %i.ce = getelementptr inbounds nuw [32 x i8], ptr %3, i64 %indvars.iv202 ; 4 uses
   %i.cf = load i64, ptr %i.ce, align 16, !tbaa !50 ; 5 uses
-  %4 = load ptr, ptr %.phi.trans.insert212, align 8, !tbaa !24
   %i.cg = getelementptr inbounds nuw i8, ptr %4, i64 1032
   %i.ch = getelementptr inbounds nuw [32 x i8], ptr %i.cg, i64 %indvars.iv202
   store i64 %i.cf, ptr %i.ch, align 8, !tbaa !50
@@ -273,7 +273,7 @@ bb.ag:                                            ; preds = %.lr.ph200
 
 bb.ah:                                            ; preds = %bb.ag, %.lr.ph200
   %i.do = phi i64 [ %.pre210, %bb.ag ], [ %i.dm, %.lr.ph200 ]
-  %i.dp = phi ptr [ %.pre207.a, %bb.ag ], [ %i.dj, %.lr.ph200 ]
+  %i.dp = phi ptr [ %.pre207.a, %bb.ag ], [ %i.dj, %.lr.ph200 ] ; 2 uses
   %i.dq = add i64 %i.cu, -1
   %i.dr = mul i64 %i.dq, %i.cm
   %i.ds = add i64 %i.cf, -1
@@ -286,9 +286,11 @@ bb.ai:                                            ; preds = %bb.ah
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dp, i64 2312
   %i.dx = getelementptr inbounds nuw [8 x i8], ptr %i.dw, i64 %indvars.iv202
   store i64 %i.du, ptr %i.dx, align 8, !tbaa !18
+  %.pre207 = load ptr, ptr %.phi.trans.insert212, align 8, !tbaa !24
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ah
+  %5 = phi ptr [ %.pre207, %bb.ai ], [ %i.dp, %bb.ah ]
   %indvars.iv.next203 = add nuw nsw i64 %indvars.iv202, 1 ; 2 uses
   %exitcond206.not = icmp eq i64 %indvars.iv.next203, %wide.trip.count205
   br i1 %exitcond206.not, label %.loopexit, label %.lr.ph200, !llvm.loop !196

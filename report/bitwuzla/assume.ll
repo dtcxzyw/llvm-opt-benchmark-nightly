@@ -204,29 +204,31 @@ bb.a:
 
 .lr.ph:                                           ; preds = %.preheader
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 324 ; 2 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 472
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 712
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 472 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 712 ; 2 uses
   %i.e = ptrtoint ptr %0 to i64
+  %.pre22 = load ptr, ptr %i.c, align 8, !tbaa !159
+  %.pre24 = load ptr, ptr %i.d, align 8, !tbaa !161
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit
+  %3 = phi ptr [ %.pre24, %.lr.ph ], [ %5, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit ] ; 7 uses
+  %4 = phi ptr [ %.pre22, %.lr.ph ], [ %6, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit ] ; 6 uses
   %.sroa.0.021 = phi ptr [ %.sroa.0.018, %.lr.ph ], [ %.sroa.0.0, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit ] ; 5 uses
   %.pn20 = phi ptr [ %0, %.lr.ph ], [ %.sroa.0.021, %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit ] ; 2 uses
   %i.f = load i32, ptr %i.b, align 4, !tbaa !158  ; 2 uses
   %i.g = add i32 %i.f, 1                          ; 2 uses
   %i.h = load i32, ptr %.sroa.0.021, align 4, !tbaa !167 ; 3 uses
-  %3 = load ptr, ptr %i.c, align 8, !tbaa !159    ; 3 uses
   %i.i = sext i32 %i.h to i64
-  %i.j = getelementptr inbounds i8, ptr %3, i64 %i.i ; 2 uses
+  %i.j = getelementptr inbounds i8, ptr %4, i64 %i.i ; 2 uses
   %i.k = load i8, ptr %i.j, align 1, !tbaa !160   ; 2 uses
   %.not.i.i.i = icmp eq i8 %i.k, 0
   %i.l = tail call i32 @llvm.abs.i32(i32 %i.h, i1 true) ; 4 uses
-  %4 = load ptr, ptr %i.d, align 8, !tbaa !161    ; 4 uses
   br i1 %.not.i.i.i, label %_ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.m = zext nneg i32 %i.l to i64
-  %i.n = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %i.m ; 2 uses
+  %i.n = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %i.m ; 2 uses
   %.else.val9.i.i = load i32, ptr %i.n, align 8, !tbaa !167
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 4
   %i.p = load i32, ptr %i.o, align 4, !tbaa !199
@@ -237,7 +239,7 @@ _ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i: ; preds = %bb.c, %b
   %i.r = phi i32 [ %i.p, %bb.c ], [ %i.l, %bb.b ]
   %i.s = load i32, ptr %0, align 4, !tbaa !167    ; 3 uses
   %i.t = sext i32 %i.s to i64
-  %i.u = getelementptr inbounds i8, ptr %3, i64 %i.t
+  %i.u = getelementptr inbounds i8, ptr %4, i64 %i.t
   %i.v = load i8, ptr %i.u, align 1, !tbaa !160
   %.not.i3.i.i = icmp eq i8 %i.v, 0
   %i.w = tail call i32 @llvm.abs.i32(i32 %i.s, i1 true) ; 2 uses
@@ -245,7 +247,7 @@ _ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i: ; preds = %bb.c, %b
 
 bb.d:                                             ; preds = %_ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i
   %i.x = zext nneg i32 %i.w to i64
-  %i.y = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %i.x ; 2 uses
+  %i.y = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %i.x ; 2 uses
   %.else.val.i.i = load i32, ptr %i.y, align 8, !tbaa !167
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 4
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !199
@@ -277,6 +279,8 @@ bb.f:                                             ; preds = %bb.e
   %i.ar = sub nsw i64 0, %i.ao
   %i.as = getelementptr inbounds [4 x i8], ptr %i.aq, i64 %i.ar
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.as, ptr noundef nonnull align 4 dereferenceable(1) %0, i64 %i.an, i1 false)
+  %.pre = load ptr, ptr %i.c, align 8, !tbaa !159
+  %.pre23 = load ptr, ptr %i.d, align 8, !tbaa !161
   br label %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit
 
 bb.g:                                             ; preds = %bb.e
@@ -290,7 +294,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL24sort_assumptions_smallerEEclINS_17__normal_iteratorIPiSt6vectorIiSaIiEEEESB_EEbT_T0_.exit
   %i.av = zext nneg i32 %i.l to i64
-  %i.aw = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %i.av ; 2 uses
+  %i.aw = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %i.av ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 4
   br label %bb.j
 
@@ -313,7 +317,7 @@ _ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i.i: ; preds = %bb.k, 
   %i.bd = phi i32 [ %i.bb, %bb.k ], [ %i.l, %bb.j ]
   %i.be = load i32, ptr %.sroa.0.0.i, align 4, !tbaa !167 ; 3 uses
   %i.bf = sext i32 %i.be to i64
-  %i.bg = getelementptr inbounds i8, ptr %3, i64 %i.bf
+  %i.bg = getelementptr inbounds i8, ptr %4, i64 %i.bf
   %i.bh = load i8, ptr %i.bg, align 1, !tbaa !160
   %.not.i3.i.i.i = icmp eq i8 %i.bh, 0
   %i.bi = tail call i32 @llvm.abs.i32(i32 %i.be, i1 true) ; 2 uses
@@ -321,7 +325,7 @@ _ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i.i: ; preds = %bb.k, 
 
 bb.l:                                             ; preds = %_ZNK7CaDiCaL30sort_assumptions_positive_rankclERKi.exit.i.i.i
   %i.bj = zext nneg i32 %i.bi to i64
-  %i.bk = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %i.bj ; 2 uses
+  %i.bk = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %i.bj ; 2 uses
   %.else.val.i.i.i = load i32, ptr %i.bk, align 8, !tbaa !167
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 4
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !199
@@ -349,6 +353,8 @@ bb.m:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEES6_ET0_T_S8_S7_.exit: ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL24sort_assumptions_smallerEEclIiNS_17__normal_iteratorIPiSt6vectorIiSaIiEEEEEEbRT_T0_.exit.i, %bb.h, %bb.g, %bb.f
   %.sink = phi ptr [ %0, %bb.h ], [ %0, %bb.f ], [ %0, %bb.g ], [ %.sroa.05.0.i, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL24sort_assumptions_smallerEEclIiNS_17__normal_iteratorIPiSt6vectorIiSaIiEEEEEEbRT_T0_.exit.i ]
+  %5 = phi ptr [ %3, %bb.h ], [ %.pre23, %bb.f ], [ %3, %bb.g ], [ %3, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL24sort_assumptions_smallerEEclIiNS_17__normal_iteratorIPiSt6vectorIiSaIiEEEEEEbRT_T0_.exit.i ]
+  %6 = phi ptr [ %4, %bb.h ], [ %.pre, %bb.f ], [ %4, %bb.g ], [ %4, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL24sort_assumptions_smallerEEclIiNS_17__normal_iteratorIPiSt6vectorIiSaIiEEEEEEbRT_T0_.exit.i ]
   store i32 %i.h, ptr %.sink, align 4, !tbaa !167
   %.sroa.0.0 = getelementptr inbounds nuw i8, ptr %.sroa.0.021, i64 4 ; 2 uses
   %.not = icmp eq ptr %.sroa.0.0, %1

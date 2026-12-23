@@ -206,7 +206,7 @@ bb.ai:                                            ; preds = %sqlite3VdbeChangeOp
 
 .lr.ph286:                                        ; preds = %bb.ai
   %.not296 = icmp eq i16 %i.fa, 0
-  %i.fq = getelementptr inbounds nuw i8, ptr %.1157, i64 8 ; 2 uses
+  %i.fq = getelementptr inbounds nuw i8, ptr %.1157, i64 8 ; 3 uses
   %i.fr = getelementptr inbounds nuw i8, ptr %.1157, i64 64 ; 3 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %.1157, i64 56
   %wide.trip.count = zext i16 %i.fa to i64
@@ -403,25 +403,26 @@ bb.at:                                            ; preds = %sqlite3DbMallocRaw.
   br label %.lr.ph280
 
 .lr.ph280:                                        ; preds = %._crit_edge275.thread357, %bb.at
-  %i.ja = load i16, ptr %i.hm, align 2, !tbaa !1156
+  %i.ja = load i16, ptr %i.hm, align 2, !tbaa !1156 ; 2 uses
   %i.jb = zext i16 %i.ja to i32
   %i.jc = getelementptr inbounds nuw i8, ptr %.0283, i64 8
   %i.jd = getelementptr inbounds nuw i8, ptr %.0283, i64 64 ; 2 uses
+  %.pre329 = load ptr, ptr %i.fq, align 8, !tbaa !1157
   %.pre326.pre = load ptr, ptr %i.jc, align 8, !tbaa !1157 ; 2 uses
   br label %bb.au
 
 bb.au:                                            ; preds = %.lr.ph280, %isDupColumn.exit222
+  %2 = phi ptr [ %.pre329, %.lr.ph280 ], [ %5, %isDupColumn.exit222 ] ; 3 uses
+  %3 = phi i16 [ %i.ja, %.lr.ph280 ], [ %6, %isDupColumn.exit222 ] ; 3 uses
   %indvars.iv308 = phi i64 [ 0, %.lr.ph280 ], [ %indvars.iv.next309, %isDupColumn.exit222 ] ; 5 uses
   %.2278 = phi i32 [ %i.jb, %.lr.ph280 ], [ %.3, %isDupColumn.exit222 ] ; 3 uses
-  %2 = load i16, ptr %i.hm, align 2, !tbaa !1156  ; 2 uses
-  %3 = load ptr, ptr %i.fq, align 8, !tbaa !1157
-  %i.je = getelementptr inbounds nuw [2 x i8], ptr %3, i64 %indvars.iv308
+  %i.je = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %indvars.iv308
   %i.jf = load i16, ptr %i.je, align 2, !tbaa !780 ; 2 uses
-  %.not258 = icmp eq i16 %2, 0
+  %.not258 = icmp eq i16 %3, 0
   br i1 %.not258, label %.loopexit, label %.lr.ph.i213
 
 .lr.ph.i213:                                      ; preds = %bb.au
-  %wide.trip.count.i214 = zext i16 %2 to i64
+  %wide.trip.count.i214 = zext i16 %3 to i64
   br label %bb.av
 
 bb.av:                                            ; preds = %sqlite3StrICmp.exit.i216, %.lr.ph.i213
@@ -486,19 +487,24 @@ sqlite3StrICmp.exit.i216:                         ; preds = %bb.az, %bb.av
   %i.kj = getelementptr inbounds nuw i8, ptr %i.ki, i64 %indvars.iv308
   %i.kk = load i8, ptr %i.kj, align 1, !tbaa !730
   %.not177 = icmp eq i8 %i.kk, 0
+  %.pre326 = load i16, ptr %i.hm, align 2, !tbaa !1156
   br i1 %.not177, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %.loopexit
   %i.kl = load i16, ptr %i.fz, align 1
   %i.km = or i16 %i.kl, 512
   store i16 %i.km, ptr %i.fz, align 1
+  %.pre328 = load ptr, ptr %i.fq, align 8, !tbaa !1157
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb, %.loopexit
+  %4 = phi ptr [ %.pre328, %bb.bb ], [ %2, %.loopexit ]
   %i.kn = add nsw i32 %.2278, 1
   br label %isDupColumn.exit222
 
 isDupColumn.exit222:                              ; preds = %bb.ay, %bb.bc
+  %5 = phi ptr [ %4, %bb.bc ], [ %2, %bb.ay ]
+  %6 = phi i16 [ %.pre326, %bb.bc ], [ %3, %bb.ay ]
   %.3 = phi i32 [ %i.kn, %bb.bc ], [ %.2278, %bb.ay ]
   %indvars.iv.next309 = add nuw nsw i64 %indvars.iv308, 1 ; 2 uses
   %exitcond312.not = icmp eq i64 %indvars.iv.next309, %wide.trip.count311
@@ -901,26 +907,28 @@ bb.q:                                             ; preds = %bb.o
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %bb.ao
-  %i.ci = phi i16 [ 0, %.preheader.lr.ph ], [ %i.ge, %bb.ao ]
+  %i.ci = phi i16 [ 0, %.preheader.lr.ph ], [ %9, %bb.ao ]
   %indvars.iv113 = phi i64 [ 0, %.preheader.lr.ph ], [ %indvars.iv.next114, %bb.ao ] ; 2 uses
-  %i.cj = getelementptr inbounds nuw [16 x i8], ptr %i.aj, i64 %indvars.iv113 ; 3 uses
-  %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 8
+  %i.cj = getelementptr inbounds nuw [16 x i8], ptr %i.aj, i64 %indvars.iv113 ; 4 uses
+  %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 8 ; 2 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %i.cj, i64 10
+  %.pre121 = load i64, ptr %i.cj, align 8, !tbaa !2423
+  %.pre123 = load i16, ptr %i.ck, align 8, !tbaa !2424
   br label %bb.r
 
 bb.r:                                             ; preds = %.preheader, %whereOrInsert.exit
-  %i.cm = phi i16 [ %i.ci, %.preheader ], [ %i.ge, %whereOrInsert.exit ] ; 10 uses
-  %indvars.iv.a = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %whereOrInsert.exit ] ; 2 uses
-  %8 = load i64, ptr %i.cj, align 8, !tbaa !2423
-  %i.cn = getelementptr inbounds nuw [16 x i8], ptr %i.ai, i64 %indvars.iv.a ; 3 uses
+  %8 = phi i16 [ %i.ci, %.preheader ], [ %9, %whereOrInsert.exit ] ; 10 uses
+  %i.cm = phi i16 [ %.pre123, %.preheader ], [ %i.ge, %whereOrInsert.exit ] ; 7 uses
+  %indvars.iv.a = phi i64 [ %.pre121, %.preheader ], [ %10, %whereOrInsert.exit ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %whereOrInsert.exit ] ; 2 uses
+  %i.cn = getelementptr inbounds nuw [16 x i8], ptr %i.ai, i64 %indvars.iv ; 3 uses
   %i.co = load i64, ptr %i.cn, align 8, !tbaa !2423
-  %i.cp = or i64 %i.co, %8                        ; 4 uses
-  %9 = load i16, ptr %i.ck, align 8, !tbaa !2424  ; 5 uses
+  %i.cp = or i64 %i.co, %indvars.iv.a             ; 4 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cn, i64 8
   %i.cr = load i16, ptr %i.cq, align 8, !tbaa !2424 ; 5 uses
-  %i.cs = sext i16 %9 to i32                      ; 6 uses
+  %i.cs = sext i16 %i.cm to i32                   ; 6 uses
   %i.ct = sext i16 %i.cr to i32                   ; 6 uses
-  %.not.i = icmp slt i16 %9, %i.cr
+  %.not.i = icmp slt i16 %i.cm, %i.cr
   br i1 %.not.i, label %bb.w, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -934,7 +942,7 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.cx, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
-  %i.cy = add i16 %9, 1
+  %i.cy = add i16 %i.cm, 1
   br label %sqlite3LogEstAdd.exit
 
 bb.v:                                             ; preds = %bb.t
@@ -943,7 +951,7 @@ bb.v:                                             ; preds = %bb.t
   %i.db = getelementptr inbounds i8, ptr @sqlite3LogEstAdd.x, i64 %i.da
   %i.dc = load i8, ptr %i.db, align 1, !tbaa !730
   %i.dd = zext i8 %i.dc to i16
-  %i.de = add i16 %9, %i.dd
+  %i.de = add i16 %i.cm, %i.dd
   br label %sqlite3LogEstAdd.exit
 
 bb.w:                                             ; preds = %bb.r
@@ -970,7 +978,7 @@ bb.z:                                             ; preds = %bb.x
   br label %sqlite3LogEstAdd.exit
 
 sqlite3LogEstAdd.exit:                            ; preds = %bb.s, %bb.u, %bb.v, %bb.w, %bb.y, %bb.z
-  %.0.i = phi i16 [ %i.dp, %bb.z ], [ %i.cy, %bb.u ], [ %i.de, %bb.v ], [ %9, %bb.s ], [ %i.dj, %bb.y ], [ %i.cr, %bb.w ] ; 4 uses
+  %.0.i = phi i16 [ %i.dp, %bb.z ], [ %i.cy, %bb.u ], [ %i.de, %bb.v ], [ %i.cm, %bb.s ], [ %i.dj, %bb.y ], [ %i.cr, %bb.w ] ; 4 uses
   %i.dq = load i16, ptr %i.cl, align 2, !tbaa !2425 ; 5 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %i.cn, i64 10
   %i.ds = load i16, ptr %i.dr, align 2, !tbaa !2425 ; 5 uses
@@ -1027,12 +1035,12 @@ bb.ah:                                            ; preds = %bb.af
 
 sqlite3LogEstAdd.exit83:                          ; preds = %bb.aa, %bb.ac, %bb.ad, %bb.ae, %bb.ag, %bb.ah
   %.0.i82 = phi i16 [ %i.eq, %bb.ah ], [ %i.dz, %bb.ac ], [ %i.ef, %bb.ad ], [ %i.dq, %bb.aa ], [ %i.ek, %bb.ag ], [ %i.ds, %bb.ae ] ; 3 uses
-  %.not49.i = icmp eq i16 %i.cm, 0
+  %.not49.i = icmp eq i16 %8, 0
   br i1 %.not49.i, label %._crit_edge.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %sqlite3LogEstAdd.exit83, %bb.al
   %.051.i = phi ptr [ %i.fa, %bb.al ], [ %i.ah, %sqlite3LogEstAdd.exit83 ] ; 5 uses
-  %.03950.i = phi i16 [ %i.ez, %bb.al ], [ %i.cm, %sqlite3LogEstAdd.exit83 ]
+  %.03950.i = phi i16 [ %i.ez, %bb.al ], [ %8, %sqlite3LogEstAdd.exit83 ]
   %i.er = getelementptr inbounds nuw i8, ptr %.051.i, i64 8
   %i.es = load i16, ptr %i.er, align 8, !tbaa !2424 ; 2 uses
   %.not44.i = icmp sgt i16 %.0.i, %i.es
@@ -1061,11 +1069,11 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   br i1 %.not.i84, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !425
 
 ._crit_edge.i:                                    ; preds = %bb.al
-  %i.fb = icmp ult i16 %i.cm, 3
+  %i.fb = icmp ult i16 %8, 3
   br i1 %i.fb, label %._crit_edge.thread.i, label %.preheader.preheader.i
 
 .preheader.preheader.i:                           ; preds = %._crit_edge.i
-  %wide.trip.count.i = zext i16 %i.cm to i64      ; 2 uses
+  %wide.trip.count.i = zext i16 %8 to i64         ; 2 uses
   %i.fc = add nsw i64 %wide.trip.count.i, -1      ; 3 uses
   %xtraiter = and i64 %i.fc, 1
   %.pre.i = load i16, ptr %.phi.trans.insert.i, align 8, !tbaa !2424
@@ -1073,9 +1081,9 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   br label %.preheader.i
 
 ._crit_edge.thread.i:                             ; preds = %._crit_edge.i, %sqlite3LogEstAdd.exit83
-  %i.fd = add nuw nsw i16 %i.cm, 1                ; 2 uses
+  %i.fd = add nuw nsw i16 %8, 1                   ; 2 uses
   store i16 %i.fd, ptr %5, align 8, !tbaa !2421
-  %i.fe = zext nneg i16 %i.cm to i64
+  %i.fe = zext nneg i16 %8 to i64
   %i.ff = getelementptr inbounds nuw [16 x i8], ptr %i.ah, i64 %i.fe ; 2 uses
   %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 10
   store i16 %.0.i82, ptr %i.fg, align 2, !tbaa !2425
@@ -1131,7 +1139,7 @@ bb.am:                                            ; preds = %.unr-lcssa, %.prehe
   br i1 %.not43.i, label %.loopexit.i, label %whereOrInsert.exit
 
 .loopexit.i:                                      ; preds = %bb.ai, %bb.am, %._crit_edge.thread.i
-  %i.fz = phi i16 [ %i.cm, %bb.am ], [ %i.fd, %._crit_edge.thread.i ], [ %i.cm, %bb.ai ] ; 2 uses
+  %i.fz = phi i16 [ %8, %bb.am ], [ %i.fd, %._crit_edge.thread.i ], [ %8, %bb.ai ] ; 2 uses
   %.3.i = phi ptr [ %.2.i.lcssa, %bb.am ], [ %i.ff, %._crit_edge.thread.i ], [ %.051.i, %bb.ai ] ; 3 uses
   store i64 %i.cp, ptr %.3.i, align 8, !tbaa !2423
   %i.ga = getelementptr inbounds nuw i8, ptr %.3.i, i64 8
@@ -1139,6 +1147,8 @@ bb.am:                                            ; preds = %.unr-lcssa, %.prehe
   %i.gb = getelementptr inbounds nuw i8, ptr %.3.i, i64 10 ; 2 uses
   %i.gc = load i16, ptr %i.gb, align 2, !tbaa !2425
   %i.gd = icmp sgt i16 %i.gc, %.0.i82
+  %.pre = load i64, ptr %i.cj, align 8, !tbaa !2423 ; 2 uses
+  %.pre122 = load i16, ptr %i.ck, align 8, !tbaa !2424 ; 2 uses
   br i1 %i.gd, label %bb.an, label %whereOrInsert.exit
 
 bb.an:                                            ; preds = %.loopexit.i
@@ -1146,8 +1156,10 @@ bb.an:                                            ; preds = %.loopexit.i
   br label %whereOrInsert.exit
 
 whereOrInsert.exit:                               ; preds = %bb.ak, %bb.am, %.loopexit.i, %bb.an
-  %i.ge = phi i16 [ %i.fz, %bb.an ], [ %i.cm, %bb.am ], [ %i.fz, %.loopexit.i ], [ %i.cm, %bb.ak ] ; 3 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv.a, 1 ; 2 uses
+  %9 = phi i16 [ %i.fz, %bb.an ], [ %8, %bb.am ], [ %i.fz, %.loopexit.i ], [ %8, %bb.ak ] ; 3 uses
+  %i.ge = phi i16 [ %.pre122, %bb.an ], [ %i.cm, %bb.am ], [ %.pre122, %.loopexit.i ], [ %i.cm, %bb.ak ]
+  %10 = phi i64 [ %.pre, %bb.an ], [ %indvars.iv.a, %bb.am ], [ %.pre, %.loopexit.i ], [ %indvars.iv.a, %bb.ak ]
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %bb.ao, label %bb.r, !llvm.loop !5315
 
@@ -1157,7 +1169,7 @@ bb.ao:                                            ; preds = %whereOrInsert.exit
   br i1 %exitcond117.not, label %._crit_edge, label %.preheader, !llvm.loop !5316
 
 ._crit_edge:                                      ; preds = %bb.ao, %bb.q
-  %i.gf = phi i16 [ 0, %bb.q ], [ %i.ge, %bb.ao ]
+  %i.gf = phi i16 [ 0, %bb.q ], [ %9, %bb.ao ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #57
   br label %bb.ap
 
@@ -1560,17 +1572,18 @@ bb.h:                                             ; preds = %sqlite3DbMallocRaw.
   %i.au = add nuw nsw i64 %i.at, 4294967295
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !1157
-  %i.ax = getelementptr inbounds nuw i8, ptr %i.af, i64 48
+  %i.ax = getelementptr inbounds nuw i8, ptr %i.af, i64 48 ; 2 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   %i.az = getelementptr inbounds nuw i8, ptr %i.af, i64 56
   %wide.trip.count = and i64 %i.au, 4294967295
+  %.pre42 = load i32, ptr %i.ax, align 8, !tbaa !1080
   br label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph, %bb.k
+  %4 = phi i32 [ %.pre42, %.lr.ph ], [ %5, %bb.k ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next.pre-phi, %bb.k ] ; 3 uses
   %i.ba = getelementptr inbounds nuw [2 x i8], ptr %i.aw, i64 %indvars.iv
   %i.bb = load i16, ptr %i.ba, align 2, !tbaa !780 ; 10 uses
-  %4 = load i32, ptr %i.ax, align 8, !tbaa !1080
   %i.bc = and i32 %4, 32
   %i.bd = icmp eq i32 %i.bc, 0
   %wide.trip.count.i = sext i16 %i.bb to i64      ; 6 uses
@@ -1778,10 +1791,12 @@ sqlite3TableColumnToStorage.exit.thread:          ; preds = %bb.j, %._crit_edge.
   %i.fy = getelementptr i8, ptr %i.fx, i64 4
   %i.fz = trunc nuw nsw i64 %i.fw to i32
   store i32 %i.fz, ptr %i.fy, align 4, !tbaa !566
+  %.pre = load i32, ptr %i.ax, align 8, !tbaa !1080
   br label %bb.k
 
 bb.k:                                             ; preds = %sqlite3TableColumnToStorage.exit._crit_edge, %sqlite3TableColumnToStorage.exit.thread
   %indvars.iv.next.pre-phi = phi i64 [ %.pre.a, %sqlite3TableColumnToStorage.exit._crit_edge ], [ %i.fw, %sqlite3TableColumnToStorage.exit.thread ] ; 2 uses
+  %5 = phi i32 [ %4, %sqlite3TableColumnToStorage.exit._crit_edge ], [ %.pre, %sqlite3TableColumnToStorage.exit.thread ]
   %exitcond.not = icmp eq i64 %indvars.iv.next.pre-phi, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.i, !llvm.loop !5393
 
@@ -2184,10 +2199,10 @@ nodeReference.exit:                               ; preds = %nodeHashLookup.exit
   br label %nodeHashLookup.exit.thread
 
 nodeHashLookup.exit.thread:                       ; preds = %bb.c, %bb.b, %nodeReference.exit, %bb.a
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 12 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 13 uses
   %i.r = load i32, ptr %i.q, align 8, !tbaa !2943
   %i.s = add nsw i32 %i.r, -4
-  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 39 ; 6 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 39 ; 7 uses
   %i.u = load i8, ptr %i.t, align 1, !tbaa !2915
   %i.v = zext i8 %i.u to i32                      ; 2 uses
   %i.w = sdiv i32 %i.s, %i.v                      ; 2 uses
@@ -2590,7 +2605,7 @@ bb.s:                                             ; preds = %sqlite3_malloc64.ex
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.ir, i8 0, i64 %i.ip, i1 false)
   %i.iz = load i8, ptr %i.ij, align 4, !tbaa !2942 ; 2 uses
   %.not234.i = icmp eq i8 %i.iz, 0
-  br i1 %.not234.i, label %._crit_edge229.i, label %.lr.ph.i41.preheader
+  br i1 %.not234.i, label %.._crit_edge229.i_crit_edge, label %.lr.ph.i41.preheader
 
 .lr.ph.i41.preheader:                             ; preds = %bb.s
   %i.ja = or disjoint i32 %i.bi, %i.bj            ; 2 uses
@@ -2601,15 +2616,20 @@ bb.s:                                             ; preds = %sqlite3_malloc64.ex
   %cmp.n = icmp eq i64 %n.vec, %i.jc
   br label %.lr.ph.i41
 
+.._crit_edge229.i_crit_edge:                      ; preds = %bb.s
+  %.pre142.pre = load i32, ptr %i.q, align 8, !tbaa !2943
+  %.pre144.pre = load i8, ptr %i.t, align 1, !tbaa !2915
+  br label %._crit_edge229.i
+
 .preheader.i:                                     ; preds = %.loopexit
   %.not235.i = icmp eq i8 %i.lj, 0
+  %.pre142.pre147 = load i32, ptr %i.q, align 8, !tbaa !2943 ; 4 uses
+  %.pre144.pre149 = load i8, ptr %i.t, align 1, !tbaa !2915 ; 4 uses
   br i1 %.not235.i, label %._crit_edge229.i, label %.lr.ph228.i
 
 .lr.ph228.i:                                      ; preds = %.preheader.i
-  %8 = load i32, ptr %i.q, align 8, !tbaa !2943
-  %i.jd = add nsw i32 %8, -4
-  %9 = load i8, ptr %i.t, align 1, !tbaa !2915
-  %i.je = zext i8 %9 to i32
+  %i.jd = add nsw i32 %.pre142.pre147, -4
+  %i.je = zext i8 %.pre144.pre149 to i32
   %i.jf = sdiv i32 %i.jd, %i.je                   ; 2 uses
   %i.jg = sdiv i32 %i.jf, 3                       ; 2 uses
   %.neg.i = sdiv i32 %i.jf, -3
@@ -3012,11 +3032,13 @@ bb.au:                                            ; preds = %bb.at, %bb.as
   %i.wi = sext i32 %.1133.i to i64
   br label %._crit_edge229.i
 
-._crit_edge229.i:                                 ; preds = %.lr.ph228.i, %._crit_edge229.loopexit242.i, %.preheader.i, %bb.s
-  %.0134.lcssa.i = phi i64 [ 0, %.preheader.i ], [ 0, %bb.s ], [ %i.wh, %._crit_edge229.loopexit242.i ], [ 0, %.lr.ph228.i ]
-  %.0132.lcssa.i = phi i64 [ 0, %.preheader.i ], [ 0, %bb.s ], [ %i.wi, %._crit_edge229.loopexit242.i ], [ 0, %.lr.ph228.i ] ; 2 uses
+._crit_edge229.i:                                 ; preds = %.lr.ph228.i, %.._crit_edge229.i_crit_edge, %._crit_edge229.loopexit242.i, %.preheader.i
+  %.pre144 = phi i8 [ %.pre144.pre149, %.preheader.i ], [ %.pre144.pre, %.._crit_edge229.i_crit_edge ], [ %.pre144.pre149, %._crit_edge229.loopexit242.i ], [ %.pre144.pre149, %.lr.ph228.i ]
+  %.pre142 = phi i32 [ %.pre142.pre147, %.preheader.i ], [ %.pre142.pre, %.._crit_edge229.i_crit_edge ], [ %.pre142.pre147, %._crit_edge229.loopexit242.i ], [ %.pre142.pre147, %.lr.ph228.i ]
+  %.0134.lcssa.i = phi i64 [ 0, %.preheader.i ], [ 0, %.._crit_edge229.i_crit_edge ], [ %i.wh, %._crit_edge229.loopexit242.i ], [ 0, %.lr.ph228.i ]
+  %.0132.lcssa.i = phi i64 [ 0, %.preheader.i ], [ 0, %.._crit_edge229.i_crit_edge ], [ %i.wi, %._crit_edge229.loopexit242.i ], [ 0, %.lr.ph228.i ] ; 2 uses
   %i.wj = getelementptr inbounds nuw [8 x i8], ptr %i.ir, i64 %.0134.lcssa.i ; 2 uses
-  %i.wk = load ptr, ptr %i.wj, align 8, !tbaa !783 ; 2 uses
+  %i.wk = load ptr, ptr %i.wj, align 8, !tbaa !783 ; 3 uses
   %i.wl = load i32, ptr %i.wk, align 4, !tbaa !566
   %i.wm = sext i32 %i.wl to i64
   %i.wn = getelementptr inbounds [48 x i8], ptr %i.bp, i64 %i.wm
@@ -3031,18 +3053,18 @@ bb.au:                                            ; preds = %bb.at, %bb.as
   br label %bb.av
 
 bb.av:                                            ; preds = %cellUnion.exit189.i, %._crit_edge229.i
+  %8 = phi i8 [ %.pre144, %._crit_edge229.i ], [ %11, %cellUnion.exit189.i ] ; 2 uses
+  %9 = phi i32 [ %.pre142, %._crit_edge229.i ], [ %12, %cellUnion.exit189.i ] ; 2 uses
+  %10 = phi ptr [ %i.wk, %._crit_edge229.i ], [ %13, %cellUnion.exit189.i ] ; 2 uses
   %indvars.iv268.i = phi i64 [ 0, %._crit_edge229.i ], [ %indvars.iv.next269.i, %cellUnion.exit189.i ] ; 3 uses
   %i.wu = icmp slt i64 %indvars.iv268.i, %.0132.lcssa.i ; 2 uses
   %i.wv = select i1 %i.wu, ptr %.0112.i, ptr %.0110.i ; 2 uses
-  %10 = load ptr, ptr %i.wj, align 8, !tbaa !783
   %i.ww = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %indvars.iv268.i
   %i.wx = load i32, ptr %i.ww, align 4, !tbaa !566
   %i.wy = sext i32 %i.wx to i64
   %i.wz = getelementptr inbounds [48 x i8], ptr %i.bp, i64 %i.wy ; 3 uses
-  %11 = load i32, ptr %i.q, align 8, !tbaa !2943
-  %i.xa = add nsw i32 %11, -4
-  %12 = load i8, ptr %i.t, align 1, !tbaa !2915
-  %i.xb = zext i8 %12 to i32                      ; 2 uses
+  %i.xa = add nsw i32 %9, -4
+  %i.xb = zext i8 %8 to i32                       ; 2 uses
   %i.xc = sdiv i32 %i.xa, %i.xb
   %i.xd = getelementptr inbounds nuw i8, ptr %i.wv, i64 24 ; 2 uses
   %i.xe = load ptr, ptr %i.xd, align 8, !tbaa !2914 ; 3 uses
@@ -3100,9 +3122,15 @@ nodeOverwriteCell.exit.i.i:                       ; preds = %bb.ax, %bb.aw
   %i.yi = getelementptr inbounds nuw i8, ptr %i.yc, i64 3
   store i8 %i.yh, ptr %i.yi, align 1, !tbaa !730
   store i32 1, ptr %i.yb, align 4, !tbaa !2955
+  %.pre = load ptr, ptr %i.wj, align 8, !tbaa !783
+  %.pre141 = load i32, ptr %i.q, align 8, !tbaa !2943
+  %.pre143 = load i8, ptr %i.t, align 1, !tbaa !2915
   br label %nodeInsertCell.exit.i
 
 nodeInsertCell.exit.i:                            ; preds = %nodeOverwriteCell.exit.i.i, %bb.av
+  %11 = phi i8 [ %.pre143, %nodeOverwriteCell.exit.i.i ], [ %8, %bb.av ]
+  %12 = phi i32 [ %.pre141, %nodeOverwriteCell.exit.i.i ], [ %9, %bb.av ]
+  %13 = phi ptr [ %.pre, %nodeOverwriteCell.exit.i.i ], [ %10, %bb.av ]
   %i.yj = load i8, ptr %i.ws, align 2, !tbaa !2932
   %i.yk = icmp eq i8 %i.yj, 0
   %.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.wu, ptr %6, ptr %7

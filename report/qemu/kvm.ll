@@ -205,7 +205,7 @@ bb.a:
 
 .lr.ph359:                                        ; preds = %.preheader307
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 528 ; 2 uses
-  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 592 ; 3 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 592 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 552
   %i.u = getelementptr i8, ptr %0, i64 564
   %i.v = getelementptr i8, ptr %0, i64 560
@@ -418,7 +418,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   br i1 %i.dx, label %.lr.ph336, label %._crit_edge337, !llvm.loop !73
 
 .preheader304:                                    ; preds = %.loopexit, %._crit_edge337
-  %i.dy = load ptr, ptr %i.s, align 8
+  %i.dy = load ptr, ptr %i.s, align 8             ; 2 uses
   %i.dz = load i32, ptr %i.dy, align 8            ; 2 uses
   %i.ea = icmp sgt i32 %i.dz, 0
   %.pre408.a = load i32, ptr %i.a, align 4        ; 3 uses
@@ -484,6 +484,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not373, label %.preheader302, label %.lr.ph347
 
 .preheader:                                       ; preds = %.preheader304, %._crit_edge344
+  %.pre406 = phi ptr [ %.pre406414, %._crit_edge344 ], [ %i.dy, %.preheader304 ] ; 3 uses
   %i.fc = phi i32 [ %i.ff, %._crit_edge344 ], [ %i.dz, %.preheader304 ]
   %i.fd = phi i32 [ %i.fg, %._crit_edge344 ], [ %.pre408.a, %.preheader304 ] ; 2 uses
   %i.fe = phi i32 [ %i.fh, %._crit_edge344 ], [ %.pre408.a, %.preheader304 ]
@@ -492,11 +493,11 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not372, label %._crit_edge344, label %.lr.ph343
 
 ._crit_edge344.loopexit:                          ; preds = %bb.s
-  %.pre406 = load ptr, ptr %i.s, align 8
-  %.pre407.a = load i32, ptr %.pre406, align 8
+  %.pre407.a = load i32, ptr %2, align 8
   br label %._crit_edge344
 
 ._crit_edge344:                                   ; preds = %._crit_edge344.loopexit, %.preheader
+  %.pre406414 = phi ptr [ %.pre406416, %._crit_edge344.loopexit ], [ %.pre406, %.preheader ]
   %i.ff = phi i32 [ %.pre407.a, %._crit_edge344.loopexit ], [ %i.fc, %.preheader ] ; 2 uses
   %i.fg = phi i32 [ %i.gl, %._crit_edge344.loopexit ], [ %i.fd, %.preheader ] ; 2 uses
   %i.fh = phi i32 [ %i.gl, %._crit_edge344.loopexit ], [ 0, %.preheader ]
@@ -506,13 +507,14 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.fj, label %.preheader, label %.preheader303, !llvm.loop !76
 
 .lr.ph343:                                        ; preds = %.preheader, %bb.s
+  %.pre406415 = phi ptr [ %.pre406416, %bb.s ], [ %.pre406, %.preheader ] ; 2 uses
   %i.fk = phi i32 [ %i.gl, %bb.s ], [ %i.fd, %.preheader ] ; 2 uses
+  %1 = phi ptr [ %2, %bb.s ], [ %.pre406, %.preheader ] ; 3 uses
   %.0206342 = phi i32 [ %i.gm, %bb.s ], [ 0, %.preheader ] ; 2 uses
   %i.fl = sext i32 %.0206342 to i64
   %i.fm = getelementptr inbounds [56 x i8], ptr %i.aq, i64 %i.fl ; 3 uses
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 24
   %i.fo = load i64, ptr %i.fn, align 8            ; 2 uses
-  %1 = load ptr, ptr %i.s, align 8
   %i.fp = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.fq = getelementptr inbounds nuw [176 x i8], ptr %i.fp, i64 %indvars.iv
   %i.fr = load i64, ptr %i.fq, align 8
@@ -578,11 +580,14 @@ x86_topo_ids_from_apicid.exit:                    ; preds = %apicid_die_offset.e
   %i.gj = lshr i32 %i.fw, %i.gi
   %i.gk = getelementptr inbounds nuw i8, ptr %i.fm, i64 16
   store i32 %i.gj, ptr %i.gk, align 8
+  %.pre405 = load ptr, ptr %i.s, align 8          ; 2 uses
   %.pre405.a = load i32, ptr %i.a, align 4
   br label %bb.s
 
 bb.s:                                             ; preds = %.lr.ph343, %bb.m, %x86_topo_ids_from_apicid.exit
+  %.pre406416 = phi ptr [ %.pre406415, %.lr.ph343 ], [ %.pre406415, %bb.m ], [ %.pre405, %x86_topo_ids_from_apicid.exit ] ; 2 uses
   %i.gl = phi i32 [ %i.fk, %.lr.ph343 ], [ %i.fk, %bb.m ], [ %.pre405.a, %x86_topo_ids_from_apicid.exit ] ; 4 uses
+  %2 = phi ptr [ %1, %.lr.ph343 ], [ %1, %bb.m ], [ %.pre405, %x86_topo_ids_from_apicid.exit ] ; 2 uses
   %i.gm = add nuw i32 %.0206342, 1                ; 2 uses
   %i.gn = icmp ult i32 %i.gm, %i.gl
   br i1 %i.gn, label %.lr.ph343, label %._crit_edge344.loopexit, !llvm.loop !77

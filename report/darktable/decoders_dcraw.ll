@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   unreachable
 
 bb.d:                                             ; preds = %bb.b
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 381738 ; 3 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 381738 ; 4 uses
   %i.i = load i16, ptr %i.h, align 2, !tbaa !96
   %.not67 = icmp eq i16 %i.i, 0
   br i1 %.not67, label %.lr.ph92, label %bb.e
@@ -274,9 +274,11 @@ bb.k:                                             ; preds = %bb.i
 .lr.ph.us:                                        ; preds = %bb.k, %bb.j, %bb.h
   %.149.us = phi i32 [ %.04889.us, %bb.h ], [ %i.ad, %bb.j ], [ %i.ae, %bb.k ]
   %i.af = mul nuw nsw i32 %.05588.us, %i.m
+  %.pre101 = load i16, ptr %i.h, align 2, !tbaa !96
   br label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph.us, %bb.v
+  %2 = phi i16 [ %.pre101, %.lr.ph.us ], [ %3, %bb.v ] ; 4 uses
   %.086.us = phi ptr [ %i.v, %.lr.ph.us ], [ %i.ag, %bb.v ] ; 2 uses
   %.185.us = phi i32 [ %.04790.us, %.lr.ph.us ], [ %spec.select78.us, %bb.v ]
   %.25084.us = phi i32 [ %.149.us, %.lr.ph.us ], [ %spec.select77.us, %bb.v ]
@@ -285,9 +287,8 @@ bb.l:                                             ; preds = %.lr.ph.us, %bb.v
   %i.ah = load i16, ptr %.086.us, align 2, !tbaa !96
   %i.ai = zext i16 %i.ah to i64
   %i.aj = getelementptr inbounds nuw [2 x i8], ptr %i.q, i64 %i.ai
-  %2 = load i16, ptr %i.aj, align 2, !tbaa !96
-  %i.ak = load i16, ptr %i.h, align 2, !tbaa !96  ; 2 uses
-  %.not72.us = icmp eq i16 %i.ak, 0
+  %i.ak = load i16, ptr %i.aj, align 2, !tbaa !96
+  %.not72.us = icmp eq i16 %2, 0
   br i1 %.not72.us, label %bb.o, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
@@ -298,7 +299,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ap = zext i16 %i.ao to i32
   %i.aq = mul nuw nsw i32 %i.ap, %i.an            ; 2 uses
   %i.ar = udiv i32 %i.al, %i.aq                   ; 2 uses
-  %i.as = zext i16 %i.ak to i32                   ; 2 uses
+  %i.as = zext i16 %2 to i32                      ; 2 uses
   %.not73.us = icmp slt i32 %i.ar, %i.as
   %spec.select.us = select i1 %.not73.us, i64 1, i64 2
   %i.at = getelementptr inbounds nuw [2 x i8], ptr %i.h, i64 %spec.select.us
@@ -357,12 +358,14 @@ bb.u:                                             ; preds = %bb.t
   %i.bq = add nuw nsw i32 %i.bp, %.3.us
   %i.br = zext nneg i32 %i.bq to i64
   %i.bs = getelementptr inbounds nuw [2 x i8], ptr %i.bo, i64 %i.br
-  store i16 %2, ptr %i.bs, align 2, !tbaa !96
+  store i16 %i.ak, ptr %i.bs, align 2, !tbaa !96
+  %.pre = load i16, ptr %i.h, align 2, !tbaa !96
   %.pre.a = load i16, ptr %i.t, align 2, !tbaa !118
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s
   %i.bt = phi i16 [ %.pre.a, %bb.u ], [ %i.bc, %bb.t ], [ %i.bc, %bb.s ]
+  %3 = phi i16 [ %.pre, %bb.u ], [ %2, %bb.t ], [ %2, %bb.s ]
   %i.bu = add nsw i32 %.3.us, 1                   ; 2 uses
   %i.bv = zext i16 %i.bt to i32
   %.not75.us = icmp sge i32 %i.bu, %i.bv          ; 2 uses

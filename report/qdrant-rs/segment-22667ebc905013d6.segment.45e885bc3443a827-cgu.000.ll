@@ -205,10 +205,10 @@ bb.a:
   %i.h = load i64, ptr %i.g, align 8, !alias.scope !1200, !noundef !15 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !alias.scope !1200, !nonnull !15, !align !24, !noundef !15 ; 2 uses
-  %i.k = load i32, ptr %i.j, align 4, !noalias !1201, !noundef !15
+  %i.k = load i32, ptr %i.j, align 4, !noalias !1201, !noundef !15 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.m = load ptr, ptr %i.l, align 8, !alias.scope !1200, !nonnull !15, !align !23, !noundef !15 ; 2 uses
-  %i.n = load i64, ptr %i.m, align 8, !noalias !1201, !noundef !15
+  %i.n = load i64, ptr %i.m, align 8, !noalias !1201, !noundef !15 ; 2 uses
   %i.o = zext i32 %i.k to i64
   %i.p = load ptr, ptr %1, align 8, !alias.scope !1199, !nonnull !15, !align !23 ; 2 uses
   %invariant.op = xor i64 %i.o, -6884282663029611473
@@ -273,14 +273,14 @@ bb.d:                                             ; preds = %_RNCINvMs_NtCsexYYU
   br label %_RINvMs_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecRoE10retain_mutNCINvB2_6retainNCINvMs1_NtNtCsl6yn9iTqhmQ_2ph4fmph8functionINtB1i_7BuilderNtCs3hXNDzclcbI_13seedable_hash11BuildWyHashE12build_levelsBF_uBv_Es4_0E0ECs607s0NAIaWN_7segment.exit
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.h
-  %.sroa.7.057.i.a = phi i64 [ %.sroa.7.0.i, %bb.h ], [ %i.am, %.preheader.i ] ; 4 uses
+  %.sroa.7.057.i.a = phi i64 [ %4, %bb.h ], [ %i.n, %.preheader.i ] ; 2 uses
+  %2 = phi i32 [ %5, %bb.h ], [ %i.k, %.preheader.i ] ; 2 uses
+  %.sroa.7.057.i = phi i64 [ %.sroa.7.0.i, %bb.h ], [ %i.am, %.preheader.i ] ; 4 uses
   %.sroa.13.056.i = phi i64 [ %.sroa.13.1.i, %bb.h ], [ %.sroa.0.0.i, %.preheader.i ] ; 5 uses
-  %2 = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.7.057.i.a
-  %.val9.i = load ptr, ptr %2, align 8, !alias.scope !1202, !noalias !1203, !nonnull !15, !align !1204, !noundef !15 ; 2 uses
-  %3 = load i32, ptr %i.j, align 4, !noalias !1207, !noundef !15
-  %4 = load i64, ptr %i.m, align 8, !noalias !1207, !noundef !15
-  %i.ap = zext i32 %3 to i64
-  %.val.i.i.i.i.i12.i = load i128, ptr %.val9.i, align 16, !noalias !1208, !noundef !15 ; 3 uses
+  %3 = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.7.057.i
+  %.val9.i = load ptr, ptr %3, align 8, !alias.scope !1202, !noalias !1203, !nonnull !15, !align !1204, !noundef !15 ; 2 uses
+  %i.ap = zext i32 %2 to i64
+  %.val.i.i.i.i.i12.i = load i128, ptr %.val9.i, align 16, !noalias !1207, !noundef !15 ; 3 uses
   %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i13.i = trunc i128 %.val.i.i.i.i.i12.i to i64 ; 2 uses
   %.sroa.6.0.extract.shift.i.i.i.i.i.i.i14.i = lshr i128 %.val.i.i.i.i.i12.i, 96
   %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i15.i = trunc nuw nsw i128 %.sroa.6.0.extract.shift.i.i.i.i.i.i.i14.i to i64
@@ -302,7 +302,7 @@ bb.d:                                             ; preds = %_RNCINvMs_NtCsexYYU
   %i.bc = lshr i128 %i.bb, 64
   %i.bd = xor i128 %i.bc, %i.bb
   %i.be = trunc i128 %i.bd to i64
-  %i.bf = tail call i64 @llvm.umulh.i64(i64 %i.be, i64 %4) ; 2 uses
+  %i.bf = tail call i64 @llvm.umulh.i64(i64 %i.be, i64 %.sroa.7.057.i.a) ; 2 uses
   %i.bg = lshr i64 %i.bf, 6                       ; 3 uses
   %i.bh = icmp ult i64 %i.bg, %i.h
   %i.bi = ptrtoint ptr %.val9.i to i64
@@ -310,14 +310,14 @@ bb.d:                                             ; preds = %_RNCINvMs_NtCsexYYU
 
 bb.e:                                             ; preds = %.lr.ph.i
   invoke void @_RNvNtCskKLDkoKarTP_4core9panicking18panic_bounds_check(i64 noundef %i.bg, i64 noundef %i.h, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @9) #32
-          to label %.noexc.i unwind label %bb.i, !noalias !1207
+          to label %.noexc.i unwind label %bb.i, !noalias !1208
 
 .noexc.i:                                         ; preds = %bb.e
   unreachable
 
 bb.f:                                             ; preds = %.lr.ph.i
   %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %i.bg
-  %i.bk = load i64, ptr %i.bj, align 8, !noalias !1207, !noundef !15
+  %i.bk = load i64, ptr %i.bj, align 8, !noalias !1208, !noundef !15
   %i.bl = and i64 %i.bf, 63
   %i.bm = shl nuw i64 1, %i.bl
   %i.bn = and i64 %i.bk, %i.bm
@@ -328,19 +328,23 @@ bb.g:                                             ; preds = %bb.f
   %i.bo = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.13.056.i
   store i64 %i.bi, ptr %i.bo, align 8, !noalias !1209
   %i.bp = add i64 %.sroa.13.056.i, 1
+  %.pre.i = load i32, ptr %i.j, align 4, !noalias !1208
+  %.pre69.i = load i64, ptr %i.m, align 8, !noalias !1208
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
+  %4 = phi i64 [ %.pre69.i, %bb.g ], [ %.sroa.7.057.i.a, %bb.f ]
+  %5 = phi i32 [ %.pre.i, %bb.g ], [ %2, %bb.f ]
   %.sroa.13.1.i = phi i64 [ %i.bp, %bb.g ], [ %.sroa.13.056.i, %bb.f ] ; 2 uses
-  %.sroa.7.0.i = add nuw nsw i64 %.sroa.7.057.i.a, 1 ; 2 uses
+  %.sroa.7.0.i = add nuw nsw i64 %.sroa.7.057.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %.sroa.7.0.i, %i.b
   br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i
 
 bb.i:                                             ; preds = %bb.e
   %i.bq = landingpad { ptr, i32 }
           cleanup
-  %i.br = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.7.057.i.a
-  %i.bs = sub nuw nsw i64 %i.b, %.sroa.7.057.i.a  ; 2 uses
+  %i.br = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.7.057.i
+  %i.bs = sub nuw nsw i64 %i.b, %.sroa.7.057.i    ; 2 uses
   %i.bt = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.13.056.i
   %i.bu = shl nuw nsw i64 %i.bs, 3
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.bt, ptr nonnull align 8 %i.br, i64 %i.bu, i1 false), !noalias !1210
@@ -743,8 +747,8 @@ begin_hunk_1_@llvm.bswap.i64
 !1204 = !{i64 16}
 !1205 = !{!1175}
 !1206 = !{!1185, !1183, !1181, !1175, !1172, !1173}
-!1207 = !{!1187, !1172, !1173}
-!1208 = !{!1193, !1191, !1189, !1187, !1172, !1173}
+!1207 = !{!1193, !1191, !1189, !1187, !1172, !1173}
+!1208 = !{!1187, !1172, !1173}
 !1209 = !{!1172, !1173}
 !1210 = !{!1197, !1195, !1172, !1173}
 !1211 = !{!1197, !1195}
