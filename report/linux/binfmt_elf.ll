@@ -204,12 +204,12 @@ bb.y:                                             ; preds = %bb.x
   %.not404 = icmp eq ptr %i.cf, null
   br i1 %.not404, label %.thread546, label %.thread552
 
-.thread552:                                       ; preds = %bb.y, %load_elf_phdrs.exit, %._crit_edge
-  %i.cg = phi i1 [ false, %._crit_edge ], [ false, %load_elf_phdrs.exit ], [ true, %bb.y ] ; 4 uses
-  %.0324.lcssa680 = phi i32 [ %.0324.lcssa, %._crit_edge ], [ 0, %load_elf_phdrs.exit ], [ %.0324.lcssa, %bb.y ] ; 2 uses
-  %.2322673679 = phi ptr [ %.2322.ph, %._crit_edge ], [ null, %load_elf_phdrs.exit ], [ %.2322.ph, %bb.y ] ; 17 uses
-  %.2674678 = phi ptr [ null, %._crit_edge ], [ null, %load_elf_phdrs.exit ], [ %.2.ph, %bb.y ] ; 14 uses
-  %.0304555 = phi ptr [ null, %._crit_edge ], [ null, %load_elf_phdrs.exit ], [ %i.cf, %bb.y ] ; 16 uses
+.thread552:                                       ; preds = %load_elf_phdrs.exit, %bb.y, %._crit_edge
+  %i.cg = phi i1 [ false, %._crit_edge ], [ true, %bb.y ], [ false, %load_elf_phdrs.exit ] ; 4 uses
+  %.0324.lcssa680 = phi i32 [ %.0324.lcssa, %._crit_edge ], [ %.0324.lcssa, %bb.y ], [ 0, %load_elf_phdrs.exit ] ; 2 uses
+  %.2322673679 = phi ptr [ %.2322.ph, %._crit_edge ], [ %.2322.ph, %bb.y ], [ null, %load_elf_phdrs.exit ] ; 17 uses
+  %.2674678 = phi ptr [ null, %._crit_edge ], [ %.2.ph, %bb.y ], [ null, %load_elf_phdrs.exit ] ; 14 uses
+  %.0304555 = phi ptr [ null, %._crit_edge ], [ %i.cf, %bb.y ], [ null, %load_elf_phdrs.exit ] ; 16 uses
   %i.ch = call i32 @begin_new_exec(ptr noundef %0) #14 ; 2 uses
   %.not405 = icmp eq i32 %i.ch, 0
   br i1 %.not405, label %mmap_is_ia32.exit, label %.thread546
