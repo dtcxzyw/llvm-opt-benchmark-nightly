@@ -202,21 +202,23 @@ vector.body376:                                   ; preds = %vector.body376, %ve
   %i.mj = load i16, ptr %i.mc, align 2, !tbaa !40
   %i.mk = load i16, ptr %i.lv, align 2, !tbaa !40
   %i.ml = load i16, ptr %i.md, align 2, !tbaa !40
-  %3 = load i16, ptr %i.me, align 2, !tbaa !40
-  %4 = load i16, ptr %i.mf, align 2, !tbaa !40
-  %i.mm = load i16, ptr %i.mg, align 2, !tbaa !40
-  %i.mn = load i16, ptr %i.mh, align 2, !tbaa !40
-  %5 = insertelement <8 x i16> poison, i16 %i.mi, i64 0
-  %6 = insertelement <8 x i16> %5, i16 %i.mj, i64 1
-  %7 = insertelement <8 x i16> %6, i16 %i.mk, i64 2
-  %8 = insertelement <8 x i16> %7, i16 %i.ml, i64 3
-  %9 = insertelement <8 x i16> %8, i16 %3, i64 4
-  %10 = insertelement <8 x i16> %9, i16 %4, i64 5
-  %11 = insertelement <8 x i16> %10, i16 %i.mm, i64 6
-  %12 = insertelement <8 x i16> %11, i16 %i.mn, i64 7
+  %3 = insertelement <4 x i16> poison, i16 %i.mi, i64 0
+  %4 = insertelement <4 x i16> %3, i16 %i.mj, i64 1
+  %5 = insertelement <4 x i16> %4, i16 %i.mk, i64 2
+  %6 = insertelement <4 x i16> %5, i16 %i.ml, i64 3
+  %i.mm = load i16, ptr %i.me, align 2, !tbaa !40
+  %i.mn = load i16, ptr %i.mf, align 2, !tbaa !40
+  %7 = load i16, ptr %i.mg, align 2, !tbaa !40
+  %8 = load i16, ptr %i.mh, align 2, !tbaa !40
+  %9 = insertelement <4 x i16> poison, i16 %i.mm, i64 0
+  %10 = insertelement <4 x i16> %9, i16 %i.mn, i64 1
+  %11 = insertelement <4 x i16> %10, i16 %7, i64 2
+  %12 = insertelement <4 x i16> %11, i16 %8, i64 3
   %13 = shl nuw nsw i64 %index377, 1
-  %14 = getelementptr inbounds nuw i8, ptr %i.b, i64 %13
-  store <8 x i16> %12, ptr %14, align 16, !tbaa !40
+  %14 = getelementptr inbounds nuw i8, ptr %i.b, i64 %13 ; 2 uses
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 8
+  store <4 x i16> %6, ptr %14, align 16, !tbaa !40
+  store <4 x i16> %12, ptr %15, align 8, !tbaa !40
   %index.next378 = add nuw i64 %index377, 8       ; 2 uses
   %i.mo = icmp eq i64 %index.next378, %n.vec375
   br i1 %i.mo, label %middle.block379, label %vector.body376, !llvm.loop !165
@@ -265,21 +267,23 @@ vector.body388:                                   ; preds = %vector.body388, %ve
   %i.ng = load i16, ptr %i.mz, align 2, !tbaa !40
   %i.nh = load i16, ptr %i.ms, align 2, !tbaa !40
   %i.ni = load i16, ptr %i.na, align 2, !tbaa !40
-  %15 = load i16, ptr %i.nb, align 2, !tbaa !40
-  %16 = load i16, ptr %i.nc, align 2, !tbaa !40
-  %i.nj = load i16, ptr %i.nd, align 2, !tbaa !40
-  %i.nk = load i16, ptr %i.ne, align 2, !tbaa !40
-  %17 = insertelement <8 x i16> poison, i16 %i.nf, i64 0
-  %18 = insertelement <8 x i16> %17, i16 %i.ng, i64 1
-  %19 = insertelement <8 x i16> %18, i16 %i.nh, i64 2
-  %20 = insertelement <8 x i16> %19, i16 %i.ni, i64 3
-  %21 = insertelement <8 x i16> %20, i16 %15, i64 4
-  %22 = insertelement <8 x i16> %21, i16 %16, i64 5
-  %23 = insertelement <8 x i16> %22, i16 %i.nj, i64 6
-  %24 = insertelement <8 x i16> %23, i16 %i.nk, i64 7
-  %25 = shl nuw nsw i64 %index389, 1
-  %26 = getelementptr inbounds nuw i8, ptr %i.b, i64 %25
-  store <8 x i16> %24, ptr %26, align 16, !tbaa !40
+  %16 = insertelement <4 x i16> poison, i16 %i.nf, i64 0
+  %17 = insertelement <4 x i16> %16, i16 %i.ng, i64 1
+  %18 = insertelement <4 x i16> %17, i16 %i.nh, i64 2
+  %19 = insertelement <4 x i16> %18, i16 %i.ni, i64 3
+  %i.nj = load i16, ptr %i.nb, align 2, !tbaa !40
+  %i.nk = load i16, ptr %i.nc, align 2, !tbaa !40
+  %20 = load i16, ptr %i.nd, align 2, !tbaa !40
+  %21 = load i16, ptr %i.ne, align 2, !tbaa !40
+  %22 = insertelement <4 x i16> poison, i16 %i.nj, i64 0
+  %23 = insertelement <4 x i16> %22, i16 %i.nk, i64 1
+  %24 = insertelement <4 x i16> %23, i16 %20, i64 2
+  %25 = insertelement <4 x i16> %24, i16 %21, i64 3
+  %26 = shl nuw nsw i64 %index389, 1
+  %27 = getelementptr inbounds nuw i8, ptr %i.b, i64 %26 ; 2 uses
+  %28 = getelementptr inbounds nuw i8, ptr %27, i64 8
+  store <4 x i16> %19, ptr %27, align 16, !tbaa !40
+  store <4 x i16> %25, ptr %28, align 8, !tbaa !40
   %index.next390 = add nuw i64 %index389, 8       ; 2 uses
   %i.nl = icmp eq i64 %index.next390, %n.vec387
   br i1 %i.nl, label %middle.block391, label %vector.body388, !llvm.loop !166
@@ -339,27 +343,28 @@ vector.body427:                                   ; preds = %vector.body427, %ve
   %i.om = load i16, ptr %i.of, align 2, !tbaa !40
   %i.on = load i16, ptr %i.ny, align 2, !tbaa !40
   %i.oo = load i16, ptr %i.og, align 2, !tbaa !40
-  %27 = load i16, ptr %i.oh, align 2, !tbaa !40
-  %28 = load i16, ptr %i.oi, align 2, !tbaa !40
-  %29 = load i16, ptr %i.oj, align 2, !tbaa !40
-  %30 = load i16, ptr %i.ok, align 2, !tbaa !40
-  %31 = insertelement <8 x i16> poison, i16 %i.ol, i64 0
-  %32 = insertelement <8 x i16> %31, i16 %i.om, i64 1
-  %33 = insertelement <8 x i16> %32, i16 %i.on, i64 2
-  %34 = insertelement <8 x i16> %33, i16 %i.oo, i64 3
-  %35 = insertelement <8 x i16> %34, i16 %27, i64 4
-  %36 = insertelement <8 x i16> %35, i16 %28, i64 5
-  %37 = insertelement <8 x i16> %36, i16 %29, i64 6
-  %38 = insertelement <8 x i16> %37, i16 %30, i64 7
+  %29 = insertelement <4 x i16> poison, i16 %i.oo, i64 0
+  %30 = insertelement <4 x i16> %29, i16 %i.on, i64 1
+  %31 = insertelement <4 x i16> %30, i16 %i.om, i64 2
+  %reverse = insertelement <4 x i16> %31, i16 %i.ol, i64 3
+  %32 = load i16, ptr %i.oh, align 2, !tbaa !40
+  %33 = load i16, ptr %i.oi, align 2, !tbaa !40
+  %34 = load i16, ptr %i.oj, align 2, !tbaa !40
+  %35 = load i16, ptr %i.ok, align 2, !tbaa !40
+  %36 = insertelement <4 x i16> poison, i16 %35, i64 0
+  %37 = insertelement <4 x i16> %36, i16 %34, i64 1
+  %38 = insertelement <4 x i16> %37, i16 %33, i64 2
+  %reverse429 = insertelement <4 x i16> %38, i16 %32, i64 3
   %i.op = trunc nuw nsw i64 %index428 to i32
   %i.oq = xor i32 %i.op, -1
   %i.or = add i32 %i.gt, %i.oq
   %i.os = shl nuw nsw i32 %i.or, 1
   %i.ot = zext nneg i32 %i.os to i64
-  %i.ou = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ot
-  %i.ov = getelementptr inbounds i8, ptr %i.ou, i64 -14
-  %reverse = shufflevector <8 x i16> %38, <8 x i16> poison, <8 x i32> <i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  store <8 x i16> %reverse, ptr %i.ov, align 2, !tbaa !40
+  %39 = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ot ; 2 uses
+  %i.ou = getelementptr inbounds i8, ptr %39, i64 -6
+  %i.ov = getelementptr inbounds i8, ptr %39, i64 -14
+  store <4 x i16> %reverse, ptr %i.ou, align 2, !tbaa !40
+  store <4 x i16> %reverse429, ptr %i.ov, align 2, !tbaa !40
   %index.next429 = add nuw i64 %index428, 8       ; 2 uses
   %i.ow = icmp eq i64 %index.next429, %n.vec426
   br i1 %i.ow, label %middle.block430, label %vector.body427, !llvm.loop !167
@@ -419,27 +424,28 @@ vector.body442:                                   ; preds = %vector.body442, %ve
   %i.pw = load i16, ptr %i.pp, align 2, !tbaa !40
   %i.px = load i16, ptr %i.pi, align 2, !tbaa !40
   %i.py = load i16, ptr %i.pq, align 2, !tbaa !40
-  %39 = load i16, ptr %i.pr, align 2, !tbaa !40
-  %40 = load i16, ptr %i.ps, align 2, !tbaa !40
-  %41 = load i16, ptr %i.pt, align 2, !tbaa !40
-  %42 = load i16, ptr %i.pu, align 2, !tbaa !40
-  %43 = insertelement <8 x i16> poison, i16 %i.pv, i64 0
-  %44 = insertelement <8 x i16> %43, i16 %i.pw, i64 1
-  %45 = insertelement <8 x i16> %44, i16 %i.px, i64 2
-  %46 = insertelement <8 x i16> %45, i16 %i.py, i64 3
-  %47 = insertelement <8 x i16> %46, i16 %39, i64 4
-  %48 = insertelement <8 x i16> %47, i16 %40, i64 5
-  %49 = insertelement <8 x i16> %48, i16 %41, i64 6
-  %50 = insertelement <8 x i16> %49, i16 %42, i64 7
+  %40 = insertelement <4 x i16> poison, i16 %i.py, i64 0
+  %41 = insertelement <4 x i16> %40, i16 %i.px, i64 1
+  %42 = insertelement <4 x i16> %41, i16 %i.pw, i64 2
+  %reverse445 = insertelement <4 x i16> %42, i16 %i.pv, i64 3
+  %43 = load i16, ptr %i.pr, align 2, !tbaa !40
+  %44 = load i16, ptr %i.ps, align 2, !tbaa !40
+  %45 = load i16, ptr %i.pt, align 2, !tbaa !40
+  %46 = load i16, ptr %i.pu, align 2, !tbaa !40
+  %47 = insertelement <4 x i16> poison, i16 %46, i64 0
+  %48 = insertelement <4 x i16> %47, i16 %45, i64 1
+  %49 = insertelement <4 x i16> %48, i16 %44, i64 2
+  %reverse446 = insertelement <4 x i16> %49, i16 %43, i64 3
   %i.pz = trunc nuw nsw i64 %index443 to i32
   %i.qa = xor i32 %i.pz, -1
   %i.qb = add nsw i32 %i.gt, %i.qa
   %i.qc = shl nuw nsw i32 %i.qb, 1
   %i.qd = zext nneg i32 %i.qc to i64
-  %i.qe = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.qd
-  %i.qf = getelementptr inbounds i8, ptr %i.qe, i64 -14
-  %reverse444 = shufflevector <8 x i16> %50, <8 x i16> poison, <8 x i32> <i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  store <8 x i16> %reverse444, ptr %i.qf, align 2, !tbaa !40
+  %50 = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.qd ; 2 uses
+  %i.qe = getelementptr inbounds i8, ptr %50, i64 -6
+  %i.qf = getelementptr inbounds i8, ptr %50, i64 -14
+  store <4 x i16> %reverse445, ptr %i.qe, align 2, !tbaa !40
+  store <4 x i16> %reverse446, ptr %i.qf, align 2, !tbaa !40
   %index.next445 = add nuw i64 %index443, 8       ; 2 uses
   %i.qg = icmp eq i64 %index.next445, %n.vec441
   br i1 %i.qg, label %middle.block446, label %vector.body442, !llvm.loop !168
@@ -842,7 +848,7 @@ bb.az:                                            ; preds = %bb.ay
 
 .lr.ph164.us.us.preheader:                        ; preds = %.preheader98.us.us
   %wide.trip.count281 = zext nneg i32 %i.yf to i64 ; 6 uses
-  %min.iters.check669 = icmp ult i32 %i.yf, 32
+  %min.iters.check669 = icmp ult i32 %i.yf, 28
   br i1 %min.iters.check669, label %.lr.ph164.us.us.preheader775, label %vector.scevcheck652
 
 vector.scevcheck652:                              ; preds = %.lr.ph164.us.us.preheader
@@ -899,27 +905,28 @@ vector.body676:                                   ; preds = %vector.body676, %ve
   %i.aao = load i16, ptr %i.aah, align 2, !tbaa !40, !alias.scope !209, !noalias !210
   %i.aap = load i16, ptr %i.aaa, align 2, !tbaa !40, !alias.scope !209, !noalias !210
   %i.aaq = load i16, ptr %i.aai, align 2, !tbaa !40, !alias.scope !209, !noalias !210
-  %51 = load i16, ptr %i.aaj, align 2, !tbaa !40, !alias.scope !209, !noalias !210
-  %52 = load i16, ptr %i.aak, align 2, !tbaa !40, !alias.scope !209, !noalias !210
-  %53 = load i16, ptr %i.aal, align 2, !tbaa !40, !alias.scope !209, !noalias !210
-  %54 = load i16, ptr %i.aam, align 2, !tbaa !40, !alias.scope !209, !noalias !210
-  %55 = insertelement <8 x i16> poison, i16 %i.aan, i64 0
-  %56 = insertelement <8 x i16> %55, i16 %i.aao, i64 1
-  %57 = insertelement <8 x i16> %56, i16 %i.aap, i64 2
-  %58 = insertelement <8 x i16> %57, i16 %i.aaq, i64 3
-  %59 = insertelement <8 x i16> %58, i16 %51, i64 4
-  %60 = insertelement <8 x i16> %59, i16 %52, i64 5
-  %61 = insertelement <8 x i16> %60, i16 %53, i64 6
-  %62 = insertelement <8 x i16> %61, i16 %54, i64 7
+  %51 = insertelement <4 x i16> poison, i16 %i.aaq, i64 0
+  %52 = insertelement <4 x i16> %51, i16 %i.aap, i64 1
+  %53 = insertelement <4 x i16> %52, i16 %i.aao, i64 2
+  %reverse681 = insertelement <4 x i16> %53, i16 %i.aan, i64 3
+  %54 = load i16, ptr %i.aaj, align 2, !tbaa !40, !alias.scope !209, !noalias !210
+  %55 = load i16, ptr %i.aak, align 2, !tbaa !40, !alias.scope !209, !noalias !210
+  %56 = load i16, ptr %i.aal, align 2, !tbaa !40, !alias.scope !209, !noalias !210
+  %57 = load i16, ptr %i.aam, align 2, !tbaa !40, !alias.scope !209, !noalias !210
+  %58 = insertelement <4 x i16> poison, i16 %57, i64 0
+  %59 = insertelement <4 x i16> %58, i16 %56, i64 1
+  %60 = insertelement <4 x i16> %59, i16 %55, i64 2
+  %reverse682 = insertelement <4 x i16> %60, i16 %54, i64 3
   %i.aar = trunc nuw nsw i64 %index677 to i32
   %i.aas = xor i32 %i.aar, -1
   %i.aat = add nsw i32 %i.yf, %i.aas
   %i.aau = shl nuw nsw i32 %i.aat, 1
   %i.aav = zext nneg i32 %i.aau to i64
-  %i.aaw = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.aav
-  %i.aax = getelementptr inbounds i8, ptr %i.aaw, i64 -14
-  %reverse678 = shufflevector <8 x i16> %62, <8 x i16> poison, <8 x i32> <i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  store <8 x i16> %reverse678, ptr %i.aax, align 2, !tbaa !40, !alias.scope !210
+  %61 = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.aav ; 2 uses
+  %i.aaw = getelementptr inbounds i8, ptr %61, i64 -6
+  %i.aax = getelementptr inbounds i8, ptr %61, i64 -14
+  store <4 x i16> %reverse681, ptr %i.aaw, align 2, !tbaa !40, !alias.scope !210
+  store <4 x i16> %reverse682, ptr %i.aax, align 2, !tbaa !40, !alias.scope !210
   %index.next679 = add nuw i64 %index677, 8       ; 2 uses
   %i.aay = icmp eq i64 %index.next679, %n.vec675
   br i1 %i.aay, label %middle.block680, label %vector.body676, !llvm.loop !185
@@ -967,7 +974,7 @@ middle.block680:                                  ; preds = %vector.body676
 
 .lr.ph166.us.us.preheader:                        ; preds = %.preheader97.us.us
   %i.abu = zext nneg i32 %i.zb to i64             ; 6 uses
-  %min.iters.check638 = icmp ult i32 %i.zb, 32
+  %min.iters.check638 = icmp ult i32 %i.zb, 28
   br i1 %min.iters.check638, label %.lr.ph166.us.us.preheader774, label %vector.scevcheck622
 
 vector.scevcheck622:                              ; preds = %.lr.ph166.us.us.preheader
@@ -1024,27 +1031,28 @@ vector.body645:                                   ; preds = %vector.body645, %ve
   %i.add = load i16, ptr %i.acw, align 2, !tbaa !40, !alias.scope !211, !noalias !212
   %i.ade = load i16, ptr %i.acp, align 2, !tbaa !40, !alias.scope !211, !noalias !212
   %i.adf = load i16, ptr %i.acx, align 2, !tbaa !40, !alias.scope !211, !noalias !212
-  %63 = load i16, ptr %i.acy, align 2, !tbaa !40, !alias.scope !211, !noalias !212
-  %64 = load i16, ptr %i.acz, align 2, !tbaa !40, !alias.scope !211, !noalias !212
-  %65 = load i16, ptr %i.ada, align 2, !tbaa !40, !alias.scope !211, !noalias !212
-  %66 = load i16, ptr %i.adb, align 2, !tbaa !40, !alias.scope !211, !noalias !212
-  %67 = insertelement <8 x i16> poison, i16 %i.adc, i64 0
-  %68 = insertelement <8 x i16> %67, i16 %i.add, i64 1
-  %69 = insertelement <8 x i16> %68, i16 %i.ade, i64 2
-  %70 = insertelement <8 x i16> %69, i16 %i.adf, i64 3
-  %71 = insertelement <8 x i16> %70, i16 %63, i64 4
-  %72 = insertelement <8 x i16> %71, i16 %64, i64 5
-  %73 = insertelement <8 x i16> %72, i16 %65, i64 6
-  %74 = insertelement <8 x i16> %73, i16 %66, i64 7
+  %62 = insertelement <4 x i16> poison, i16 %i.adf, i64 0
+  %63 = insertelement <4 x i16> %62, i16 %i.ade, i64 1
+  %64 = insertelement <4 x i16> %63, i16 %i.add, i64 2
+  %reverse649 = insertelement <4 x i16> %64, i16 %i.adc, i64 3
+  %65 = load i16, ptr %i.acy, align 2, !tbaa !40, !alias.scope !211, !noalias !212
+  %66 = load i16, ptr %i.acz, align 2, !tbaa !40, !alias.scope !211, !noalias !212
+  %67 = load i16, ptr %i.ada, align 2, !tbaa !40, !alias.scope !211, !noalias !212
+  %68 = load i16, ptr %i.adb, align 2, !tbaa !40, !alias.scope !211, !noalias !212
+  %69 = insertelement <4 x i16> poison, i16 %68, i64 0
+  %70 = insertelement <4 x i16> %69, i16 %67, i64 1
+  %71 = insertelement <4 x i16> %70, i16 %66, i64 2
+  %reverse650 = insertelement <4 x i16> %71, i16 %65, i64 3
   %i.adg = trunc nuw nsw i64 %index646 to i32
   %i.adh = xor i32 %i.adg, -1
   %i.adi = add i32 %i.yf, %i.adh
   %i.adj = shl nuw nsw i32 %i.adi, 1
   %i.adk = zext nneg i32 %i.adj to i64
-  %i.adl = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.adk
-  %i.adm = getelementptr inbounds i8, ptr %i.adl, i64 -14
-  %reverse647 = shufflevector <8 x i16> %74, <8 x i16> poison, <8 x i32> <i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  store <8 x i16> %reverse647, ptr %i.adm, align 2, !tbaa !40, !alias.scope !212
+  %72 = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.adk ; 2 uses
+  %i.adl = getelementptr inbounds i8, ptr %72, i64 -6
+  %i.adm = getelementptr inbounds i8, ptr %72, i64 -14
+  store <4 x i16> %reverse649, ptr %i.adl, align 2, !tbaa !40, !alias.scope !212
+  store <4 x i16> %reverse650, ptr %i.adm, align 2, !tbaa !40, !alias.scope !212
   %index.next648 = add nuw i64 %index646, 8       ; 2 uses
   %i.adn = icmp eq i64 %index.next648, %n.vec644
   br i1 %i.adn, label %middle.block649, label %vector.body645, !llvm.loop !190
@@ -1188,21 +1196,23 @@ vector.body589:                                   ; preds = %vector.body589, %ve
   %i.afn = load i16, ptr %i.afg, align 2, !tbaa !40, !alias.scope !213
   %i.afo = load i16, ptr %i.aez, align 2, !tbaa !40, !alias.scope !213
   %i.afp = load i16, ptr %i.afh, align 2, !tbaa !40, !alias.scope !213
-  %75 = load i16, ptr %i.afi, align 2, !tbaa !40, !alias.scope !213
-  %76 = load i16, ptr %i.afj, align 2, !tbaa !40, !alias.scope !213
-  %i.afq = load i16, ptr %i.afk, align 2, !tbaa !40, !alias.scope !213
-  %i.afr = load i16, ptr %i.afl, align 2, !tbaa !40, !alias.scope !213
-  %77 = insertelement <8 x i16> poison, i16 %i.afm, i64 0
-  %78 = insertelement <8 x i16> %77, i16 %i.afn, i64 1
-  %79 = insertelement <8 x i16> %78, i16 %i.afo, i64 2
-  %80 = insertelement <8 x i16> %79, i16 %i.afp, i64 3
-  %81 = insertelement <8 x i16> %80, i16 %75, i64 4
-  %82 = insertelement <8 x i16> %81, i16 %76, i64 5
-  %83 = insertelement <8 x i16> %82, i16 %i.afq, i64 6
-  %84 = insertelement <8 x i16> %83, i16 %i.afr, i64 7
-  %85 = shl nuw nsw i64 %index590, 1
-  %86 = getelementptr inbounds nuw i8, ptr %i.b, i64 %85
-  store <8 x i16> %84, ptr %86, align 16, !tbaa !40, !alias.scope !214, !noalias !213
+  %73 = insertelement <4 x i16> poison, i16 %i.afm, i64 0
+  %74 = insertelement <4 x i16> %73, i16 %i.afn, i64 1
+  %75 = insertelement <4 x i16> %74, i16 %i.afo, i64 2
+  %76 = insertelement <4 x i16> %75, i16 %i.afp, i64 3
+  %i.afq = load i16, ptr %i.afi, align 2, !tbaa !40, !alias.scope !213
+  %i.afr = load i16, ptr %i.afj, align 2, !tbaa !40, !alias.scope !213
+  %77 = load i16, ptr %i.afk, align 2, !tbaa !40, !alias.scope !213
+  %78 = load i16, ptr %i.afl, align 2, !tbaa !40, !alias.scope !213
+  %79 = insertelement <4 x i16> poison, i16 %i.afq, i64 0
+  %80 = insertelement <4 x i16> %79, i16 %i.afr, i64 1
+  %81 = insertelement <4 x i16> %80, i16 %77, i64 2
+  %82 = insertelement <4 x i16> %81, i16 %78, i64 3
+  %83 = shl nuw nsw i64 %index590, 1
+  %84 = getelementptr inbounds nuw i8, ptr %i.b, i64 %83 ; 2 uses
+  %85 = getelementptr inbounds nuw i8, ptr %84, i64 8
+  store <4 x i16> %76, ptr %84, align 16, !tbaa !40, !alias.scope !214, !noalias !213
+  store <4 x i16> %82, ptr %85, align 8, !tbaa !40, !alias.scope !214, !noalias !213
   %index.next591 = add nuw i64 %index590, 8       ; 2 uses
   %i.afs = icmp eq i64 %index.next591, %n.vec588
   br i1 %i.afs, label %middle.block592, label %vector.body589, !llvm.loop !198
@@ -1299,21 +1309,23 @@ vector.body566:                                   ; preds = %vector.body566, %ve
   %i.aho = load i16, ptr %i.ahh, align 2, !tbaa !40, !alias.scope !215
   %i.ahp = load i16, ptr %i.aha, align 2, !tbaa !40, !alias.scope !215
   %i.ahq = load i16, ptr %i.ahi, align 2, !tbaa !40, !alias.scope !215
-  %87 = load i16, ptr %i.ahj, align 2, !tbaa !40, !alias.scope !215
-  %88 = load i16, ptr %i.ahk, align 2, !tbaa !40, !alias.scope !215
-  %i.ahr = load i16, ptr %i.ahl, align 2, !tbaa !40, !alias.scope !215
-  %i.ahs = load i16, ptr %i.ahm, align 2, !tbaa !40, !alias.scope !215
-  %89 = insertelement <8 x i16> poison, i16 %i.ahn, i64 0
-  %90 = insertelement <8 x i16> %89, i16 %i.aho, i64 1
-  %91 = insertelement <8 x i16> %90, i16 %i.ahp, i64 2
-  %92 = insertelement <8 x i16> %91, i16 %i.ahq, i64 3
-  %93 = insertelement <8 x i16> %92, i16 %87, i64 4
-  %94 = insertelement <8 x i16> %93, i16 %88, i64 5
-  %95 = insertelement <8 x i16> %94, i16 %i.ahr, i64 6
-  %96 = insertelement <8 x i16> %95, i16 %i.ahs, i64 7
-  %97 = shl nuw nsw i64 %index567, 1
-  %98 = getelementptr inbounds nuw i8, ptr %i.b, i64 %97
-  store <8 x i16> %96, ptr %98, align 16, !tbaa !40, !alias.scope !216, !noalias !215
+  %86 = insertelement <4 x i16> poison, i16 %i.ahn, i64 0
+  %87 = insertelement <4 x i16> %86, i16 %i.aho, i64 1
+  %88 = insertelement <4 x i16> %87, i16 %i.ahp, i64 2
+  %89 = insertelement <4 x i16> %88, i16 %i.ahq, i64 3
+  %i.ahr = load i16, ptr %i.ahj, align 2, !tbaa !40, !alias.scope !215
+  %i.ahs = load i16, ptr %i.ahk, align 2, !tbaa !40, !alias.scope !215
+  %90 = load i16, ptr %i.ahl, align 2, !tbaa !40, !alias.scope !215
+  %91 = load i16, ptr %i.ahm, align 2, !tbaa !40, !alias.scope !215
+  %92 = insertelement <4 x i16> poison, i16 %i.ahr, i64 0
+  %93 = insertelement <4 x i16> %92, i16 %i.ahs, i64 1
+  %94 = insertelement <4 x i16> %93, i16 %90, i64 2
+  %95 = insertelement <4 x i16> %94, i16 %91, i64 3
+  %96 = shl nuw nsw i64 %index567, 1
+  %97 = getelementptr inbounds nuw i8, ptr %i.b, i64 %96 ; 2 uses
+  %98 = getelementptr inbounds nuw i8, ptr %97, i64 8
+  store <4 x i16> %89, ptr %97, align 16, !tbaa !40, !alias.scope !216, !noalias !215
+  store <4 x i16> %95, ptr %98, align 8, !tbaa !40, !alias.scope !216, !noalias !215
   %index.next568 = add nuw i64 %index567, 8       ; 2 uses
   %i.aht = icmp eq i64 %index.next568, %n.vec565
   br i1 %i.aht, label %middle.block569, label %vector.body566, !llvm.loop !203

@@ -140,10 +140,13 @@ bb.n:                                             ; preds = %bb.m
   %i.az = and i64 %8, 1
   %.not.i195 = icmp eq i64 %i.az, 0
   tail call void @llvm.assume(i1 %.not.i195)
-  %i.ba = ashr exact i64 %8, 1                    ; 12 uses
-  %wide.trip.count = zext nneg i32 %i.ax to i64   ; 6 uses
+  %i.ba = ashr exact i64 %8, 1                    ; 8 uses
+  %wide.trip.count = zext nneg i32 %i.ax to i64   ; 5 uses
   %min.iters.check = icmp ult i32 %i.ax, 56
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
+
+scalar.ph.preheader:                              ; preds = %vector.memcheck, %vector.scevcheck, %.lr.ph
+  br label %scalar.ph
 
 vector.scevcheck:                                 ; preds = %.lr.ph
   %i.bb = add nsw i64 %wide.trip.count, -1        ; 3 uses
@@ -196,87 +199,50 @@ vector.memcheck:                                  ; preds = %vector.scevcheck
   %bound0 = icmp ult ptr %i.cc, %i.co
   %bound1 = icmp ult ptr %i.cl, %i.cd
   %found.conflict = and i1 %bound0, %bound1
-  br i1 %found.conflict, label %scalar.ph.preheader, label %vector.ph
+  br i1 %found.conflict, label %scalar.ph.preheader, label %vector.body
 
-vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %wide.trip.count, 2147483640   ; 3 uses
-  br label %vector.body
-
-vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 10 uses
-  %17 = or disjoint i64 %index, 1
-  %18 = or disjoint i64 %index, 2
-  %19 = or disjoint i64 %index, 3
-  %20 = or disjoint i64 %index, 4
-  %i.cp = or disjoint i64 %index, 5
-  %i.cq = or disjoint i64 %index, 6
-  %i.cr = or disjoint i64 %index, 7
-  %21 = mul nsw i64 %i.ba, %index
-  %22 = mul nsw i64 %i.ba, %17
-  %23 = mul nsw i64 %i.ba, %18
-  %24 = mul nsw i64 %i.ba, %19
-  %i.cs = mul nsw i64 %i.ba, %20
+vector.body:                                      ; preds = %vector.memcheck, %vector.body
+  %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.memcheck ] ; 6 uses
+  %i.cp = or disjoint i64 %index, 1
+  %i.cq = or disjoint i64 %index, 2
+  %i.cr = or disjoint i64 %index, 3
+  %i.cs = mul nsw i64 %i.ba, %index
   %i.ct = mul nsw i64 %i.ba, %i.cp
   %i.cu = mul nsw i64 %i.ba, %i.cq
   %i.cv = mul nsw i64 %i.ba, %i.cr
-  %25 = getelementptr [2 x i8], ptr %7, i64 %21
-  %26 = getelementptr [2 x i8], ptr %7, i64 %22
-  %27 = getelementptr [2 x i8], ptr %7, i64 %23
-  %28 = getelementptr [2 x i8], ptr %7, i64 %24
   %i.cw = getelementptr [2 x i8], ptr %7, i64 %i.cs
   %i.cx = getelementptr [2 x i8], ptr %7, i64 %i.ct
   %i.cy = getelementptr [2 x i8], ptr %7, i64 %i.cu
   %i.cz = getelementptr [2 x i8], ptr %7, i64 %i.cv
-  %29 = getelementptr i8, ptr %25, i64 -2
-  %30 = getelementptr i8, ptr %26, i64 -2
-  %31 = getelementptr i8, ptr %27, i64 -2
-  %32 = getelementptr i8, ptr %28, i64 -2
   %i.da = getelementptr i8, ptr %i.cw, i64 -2
   %i.db = getelementptr i8, ptr %i.cx, i64 -2
   %i.dc = getelementptr i8, ptr %i.cy, i64 -2
   %i.dd = getelementptr i8, ptr %i.cz, i64 -2
-  %33 = load i16, ptr %29, align 2, !tbaa !45, !alias.scope !46
-  %34 = load i16, ptr %30, align 2, !tbaa !45, !alias.scope !46
-  %35 = load i16, ptr %31, align 2, !tbaa !45, !alias.scope !46
-  %36 = load i16, ptr %32, align 2, !tbaa !45, !alias.scope !46
   %i.de = load i16, ptr %i.da, align 2, !tbaa !45, !alias.scope !46
   %i.df = load i16, ptr %i.db, align 2, !tbaa !45, !alias.scope !46
   %i.dg = load i16, ptr %i.dc, align 2, !tbaa !45, !alias.scope !46
   %i.dh = load i16, ptr %i.dd, align 2, !tbaa !45, !alias.scope !46
-  %37 = insertelement <8 x i16> poison, i16 %33, i64 0
-  %38 = insertelement <8 x i16> %37, i16 %34, i64 1
-  %39 = insertelement <8 x i16> %38, i16 %35, i64 2
-  %40 = insertelement <8 x i16> %39, i16 %36, i64 3
-  %41 = insertelement <8 x i16> %40, i16 %i.de, i64 4
-  %42 = insertelement <8 x i16> %41, i16 %i.df, i64 5
-  %43 = insertelement <8 x i16> %42, i16 %i.dg, i64 6
-  %44 = insertelement <8 x i16> %43, i16 %i.dh, i64 7
+  %17 = insertelement <4 x i16> poison, i16 %i.dh, i64 0
+  %18 = insertelement <4 x i16> %17, i16 %i.dg, i64 1
+  %19 = insertelement <4 x i16> %18, i16 %i.df, i64 2
+  %reverse = insertelement <4 x i16> %19, i16 %i.de, i64 3
   %i.di = trunc i64 %index to i32
   %i.dj = xor i32 %i.di, -1
   %i.dk = add i32 %i.ar, %i.dj
   %i.dl = sext i32 %i.dk to i64
   %i.dm = getelementptr inbounds [2 x i8], ptr %i.au, i64 %i.dl
-  %i.dn = getelementptr inbounds i8, ptr %i.dm, i64 -14
-  %reverse = shufflevector <8 x i16> %44, <8 x i16> poison, <8 x i32> <i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  store <8 x i16> %reverse, ptr %i.dn, align 2, !tbaa !45, !alias.scope !47, !noalias !46
-  %index.next = add nuw i64 %index, 8             ; 2 uses
-  %i.do = icmp eq i64 %index.next, %n.vec
-  br i1 %i.do, label %middle.block, label %vector.body, !llvm.loop !11
+  %i.dn = getelementptr inbounds i8, ptr %i.dm, i64 -6
+  store <4 x i16> %reverse, ptr %i.dn, align 2, !tbaa !45, !alias.scope !47, !noalias !46
+  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %i.do = icmp eq i64 %index.next, %wide.trip.count
+  br i1 %i.do, label %._crit_edge, label %vector.body, !llvm.loop !11
 
-middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
-  br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
-
-scalar.ph.preheader:                              ; preds = %vector.memcheck, %vector.scevcheck, %.lr.ph, %middle.block
-  %indvars.iv.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
-
-._crit_edge:                                      ; preds = %scalar.ph, %middle.block, %bb.n
+._crit_edge:                                      ; preds = %vector.body, %scalar.ph, %bb.n
   %i.dp = icmp slt i32 %i.aw, %i.ar
   br i1 %i.dp, label %iter.check, label %pixel_set.exit
 
 scalar.ph:                                        ; preds = %scalar.ph, %scalar.ph.preheader
-  %indvars.iv = phi i64 [ %indvars.iv.ph, %scalar.ph.preheader ], [ %indvars.iv.next.1, %scalar.ph ] ; 4 uses
+  %indvars.iv = phi i64 [ 0, %scalar.ph.preheader ], [ %indvars.iv.next.1, %scalar.ph ] ; 4 uses
   %i.dq = mul nsw i64 %i.ba, %indvars.iv
   %i.dr = getelementptr [2 x i8], ptr %7, i64 %i.dq
   %i.ds = getelementptr i8, ptr %i.dr, i64 -2
@@ -452,11 +418,14 @@ bb.t:                                             ; preds = %bb.s
   %i.fp = and i64 %8, 1
   %.not.i202 = icmp eq i64 %i.fp, 0
   tail call void @llvm.assume(i1 %.not.i202)
-  %i.fq = ashr exact i64 %8, 1                    ; 14 uses
-  %i.fr = sext i32 %i.ar to i64                   ; 14 uses
-  %wide.trip.count257 = zext nneg i32 %i.fn to i64 ; 6 uses
-  %min.iters.check345 = icmp ult i32 %i.fn, 56
+  %i.fq = ashr exact i64 %8, 1                    ; 10 uses
+  %i.fr = sext i32 %i.ar to i64                   ; 10 uses
+  %wide.trip.count257 = zext nneg i32 %i.fn to i64 ; 5 uses
+  %min.iters.check345 = icmp ult i32 %i.fn, 88
   br i1 %min.iters.check345, label %scalar.ph344.preheader, label %vector.scevcheck332
+
+scalar.ph344.preheader:                           ; preds = %vector.memcheck346, %vector.scevcheck332, %.lr.ph247
+  br label %scalar.ph344
 
 vector.scevcheck332:                              ; preds = %.lr.ph247
   %i.fs = add nsw i64 %wide.trip.count257, -1
@@ -502,92 +471,51 @@ vector.memcheck346:                               ; preds = %vector.scevcheck332
   %bound0347 = icmp ult ptr %i.gj, %i.gy
   %bound1348 = icmp ult ptr %i.gv, %i.au
   %found.conflict349 = and i1 %bound0347, %bound1348
-  br i1 %found.conflict349, label %scalar.ph344.preheader, label %vector.ph350
+  br i1 %found.conflict349, label %scalar.ph344.preheader, label %vector.body352
 
-vector.ph350:                                     ; preds = %vector.memcheck346
-  %n.vec351 = and i64 %wide.trip.count257, 2147483640 ; 3 uses
-  br label %vector.body352
-
-vector.body352:                                   ; preds = %vector.body352, %vector.ph350
-  %index353 = phi i64 [ 0, %vector.ph350 ], [ %index.next355, %vector.body352 ] ; 10 uses
-  %45 = or disjoint i64 %index353, 1
-  %46 = or disjoint i64 %index353, 2
-  %47 = or disjoint i64 %index353, 3
-  %48 = or disjoint i64 %index353, 4
-  %i.gz = or disjoint i64 %index353, 5
-  %i.ha = or disjoint i64 %index353, 6
-  %i.hb = or disjoint i64 %index353, 7
-  %49 = add nuw nsw i64 %index353, %i.fr
-  %50 = add nuw nsw i64 %45, %i.fr
-  %51 = add nuw nsw i64 %46, %i.fr
-  %52 = add nuw nsw i64 %47, %i.fr
-  %i.hc = add nuw nsw i64 %48, %i.fr
+vector.body352:                                   ; preds = %vector.memcheck346, %vector.body352
+  %index353 = phi i64 [ %index.next355, %vector.body352 ], [ 0, %vector.memcheck346 ] ; 6 uses
+  %i.gz = or disjoint i64 %index353, 1
+  %i.ha = or disjoint i64 %index353, 2
+  %i.hb = or disjoint i64 %index353, 3
+  %i.hc = add nuw nsw i64 %index353, %i.fr
   %i.hd = add nuw nsw i64 %i.gz, %i.fr
   %i.he = add nuw nsw i64 %i.ha, %i.fr
   %i.hf = add nuw nsw i64 %i.hb, %i.fr
-  %53 = mul nsw i64 %i.fq, %49
-  %54 = mul nsw i64 %i.fq, %50
-  %55 = mul nsw i64 %i.fq, %51
-  %56 = mul nsw i64 %i.fq, %52
   %i.hg = mul nsw i64 %i.fq, %i.hc
   %i.hh = mul nsw i64 %i.fq, %i.hd
   %i.hi = mul nsw i64 %i.fq, %i.he
   %i.hj = mul nsw i64 %i.fq, %i.hf
-  %57 = getelementptr [2 x i8], ptr %7, i64 %53
-  %58 = getelementptr [2 x i8], ptr %7, i64 %54
-  %59 = getelementptr [2 x i8], ptr %7, i64 %55
-  %60 = getelementptr [2 x i8], ptr %7, i64 %56
   %i.hk = getelementptr [2 x i8], ptr %7, i64 %i.hg
   %i.hl = getelementptr [2 x i8], ptr %7, i64 %i.hh
   %i.hm = getelementptr [2 x i8], ptr %7, i64 %i.hi
   %i.hn = getelementptr [2 x i8], ptr %7, i64 %i.hj
-  %61 = getelementptr i8, ptr %57, i64 -2
-  %62 = getelementptr i8, ptr %58, i64 -2
-  %63 = getelementptr i8, ptr %59, i64 -2
-  %64 = getelementptr i8, ptr %60, i64 -2
   %i.ho = getelementptr i8, ptr %i.hk, i64 -2
   %i.hp = getelementptr i8, ptr %i.hl, i64 -2
   %i.hq = getelementptr i8, ptr %i.hm, i64 -2
   %i.hr = getelementptr i8, ptr %i.hn, i64 -2
-  %65 = load i16, ptr %61, align 2, !tbaa !45, !alias.scope !51
-  %66 = load i16, ptr %62, align 2, !tbaa !45, !alias.scope !51
-  %67 = load i16, ptr %63, align 2, !tbaa !45, !alias.scope !51
-  %68 = load i16, ptr %64, align 2, !tbaa !45, !alias.scope !51
   %i.hs = load i16, ptr %i.ho, align 2, !tbaa !45, !alias.scope !51
   %i.ht = load i16, ptr %i.hp, align 2, !tbaa !45, !alias.scope !51
   %i.hu = load i16, ptr %i.hq, align 2, !tbaa !45, !alias.scope !51
   %i.hv = load i16, ptr %i.hr, align 2, !tbaa !45, !alias.scope !51
-  %69 = insertelement <8 x i16> poison, i16 %65, i64 0
-  %70 = insertelement <8 x i16> %69, i16 %66, i64 1
-  %71 = insertelement <8 x i16> %70, i16 %67, i64 2
-  %72 = insertelement <8 x i16> %71, i16 %68, i64 3
-  %73 = insertelement <8 x i16> %72, i16 %i.hs, i64 4
-  %74 = insertelement <8 x i16> %73, i16 %i.ht, i64 5
-  %75 = insertelement <8 x i16> %74, i16 %i.hu, i64 6
-  %76 = insertelement <8 x i16> %75, i16 %i.hv, i64 7
+  %20 = insertelement <4 x i16> poison, i16 %i.hv, i64 0
+  %21 = insertelement <4 x i16> %20, i16 %i.hu, i64 1
+  %22 = insertelement <4 x i16> %21, i16 %i.ht, i64 2
+  %reverse354 = insertelement <4 x i16> %22, i16 %i.hs, i64 3
   %i.hw = xor i64 %index353, -1
   %i.hx = getelementptr inbounds [2 x i8], ptr %i.au, i64 %i.hw
-  %i.hy = getelementptr inbounds i8, ptr %i.hx, i64 -14
-  %reverse354 = shufflevector <8 x i16> %76, <8 x i16> poison, <8 x i32> <i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  store <8 x i16> %reverse354, ptr %i.hy, align 2, !tbaa !45, !alias.scope !52, !noalias !51
-  %index.next355 = add nuw i64 %index353, 8       ; 2 uses
-  %i.hz = icmp eq i64 %index.next355, %n.vec351
-  br i1 %i.hz, label %middle.block356, label %vector.body352, !llvm.loop !22
+  %i.hy = getelementptr inbounds i8, ptr %i.hx, i64 -6
+  store <4 x i16> %reverse354, ptr %i.hy, align 2, !tbaa !45, !alias.scope !52, !noalias !51
+  %index.next355 = add nuw i64 %index353, 4       ; 2 uses
+  %i.hz = icmp eq i64 %index.next355, %wide.trip.count257
+  br i1 %i.hz, label %._crit_edge248, label %vector.body352, !llvm.loop !22
 
-middle.block356:                                  ; preds = %vector.body352
-  %cmp.n357 = icmp eq i64 %n.vec351, %wide.trip.count257
-  br i1 %cmp.n357, label %._crit_edge248, label %scalar.ph344.preheader
-
-scalar.ph344.preheader:                           ; preds = %vector.memcheck346, %vector.scevcheck332, %.lr.ph247, %middle.block356
-  %indvars.iv254.ph = phi i64 [ 0, %vector.memcheck346 ], [ 0, %vector.scevcheck332 ], [ 0, %.lr.ph247 ], [ %n.vec351, %middle.block356 ]
-  br label %scalar.ph344
-
-._crit_edge248:                                   ; preds = %scalar.ph344, %middle.block356, %bb.t
+._crit_edge248:                                   ; preds = %vector.body352, %scalar.ph344, %bb.t
   %i.ia = icmp slt i32 %i.fm, %i.ar
   br i1 %i.ia, label %iter.check372, label %pixel_set.exit208
 
 scalar.ph344:                                     ; preds = %scalar.ph344, %scalar.ph344.preheader
-  %indvars.iv254 = phi i64 [ %indvars.iv254.ph, %scalar.ph344.preheader ], [ %indvars.iv.next255.1, %scalar.ph344 ] ; 5 uses
+  %indvars.iv254 = phi i64 [ 0, %scalar.ph344.preheader ], [ %indvars.iv.next255.1, %scalar.ph344 ] ; 5 uses
   %i.ib = add nuw nsw i64 %indvars.iv254, %i.fr
   %i.ic = mul nsw i64 %i.fq, %i.ib
   %i.id = getelementptr [2 x i8], ptr %7, i64 %i.ic

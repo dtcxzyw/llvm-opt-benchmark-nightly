@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %_ZZNK12_GLOBAL__N_1
 
 .thread185:                                       ; preds = %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit63.thread, %.thread139, %bb.n
   %.sroa.0118.0..sroa.0118.0..sroa.0118.0. = phi ptr [ %.sroa.03.0.i, %bb.n ], [ %.sroa.0.0.copyload.i.i.i.i66144178, %.thread139 ], [ %.sroa.03.0.i, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit63.thread ] ; 2 uses
-  %i.da = phi ptr [ %storemerge45.in.sroa.speculate.load.179, %bb.n ], [ %.sroa.0.0.copyload.i.i.i.i.i62177180, %.thread139 ], [ %.sroa.0.0.copyload.i.i.i.i.i62177180, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit63.thread ] ; 3 uses
+  %i.da = phi ptr [ %storemerge45.in.sroa.speculate.load.179, %bb.n ], [ %.sroa.0.0.copyload.i.i.i.i.i62177180, %.thread139 ], [ %.sroa.0.0.copyload.i.i.i.i.i62177180, %_ZZNK12_GLOBAL__N_123InsertSliceOpCastFolderIN4mlir6tensor13InsertSliceOpEE15matchAndRewriteES3_RNS1_15PatternRewriterEENKUlNS1_5ValueEE0_clES7_.exit63.thread ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #26
   %i.db = getelementptr inbounds nuw i8, ptr %.sroa.0118.0..sroa.0118.0..sroa.0118.0., i64 8
   %.0.copyload.i.i.i.i.i = load i64, ptr %i.db, align 8
@@ -218,7 +218,7 @@ bb.n:                                             ; preds = %_ZZNK12_GLOBAL__N_1
   %spec.select.i.i = select i1 %i.dg, ptr %i.dd, ptr null ; 2 uses
   store ptr %spec.select.i.i, ptr %16, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #26
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.da, i64 8
+  %i.dh = getelementptr inbounds nuw i8, ptr %i.da, i64 8 ; 2 uses
   %.0.copyload.i.i.i.i.i71 = load i64, ptr %i.dh, align 8
   %i.di = and i64 %.0.copyload.i.i.i.i.i71, -8
   %i.dj = inttoptr i64 %i.di to ptr               ; 2 uses
@@ -553,8 +553,7 @@ bb.ab:                                            ; preds = %_ZN4llvm11SmallVect
 
 _ZN4llvm11SmallVectorIN4mlir12OpFoldResultELj6EED2Ev.exit86: ; preds = %_ZN4llvm11SmallVectorIN4mlir12OpFoldResultELj6EED2Ev.exit85, %bb.ab
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #26
-  %32 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
-  %.0.copyload.i.i.i.i.i87 = load i64, ptr %32, align 8
+  %.0.copyload.i.i.i.i.i87 = load i64, ptr %i.dh, align 8
   %i.jo = load ptr, ptr %15, align 8, !tbaa !130
   %i.jp = getelementptr inbounds i8, ptr %i.jo, i64 -16
   %i.jq = call noundef ptr @_ZN4mlir6detail12OpResultImpl21getNextResultAtOffsetEl(ptr noundef nonnull align 8 dereferenceable(16) %i.jp, i64 noundef 0) #26

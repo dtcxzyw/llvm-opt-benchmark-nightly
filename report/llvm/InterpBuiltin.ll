@@ -205,7 +205,6 @@ bb.hl:                                            ; preds = %_ZN4llvm5APIntD2Ev.
 ; Function Attrs: mustprogress nounwind uwtable
 define internal fastcc noundef zeroext i1 @_ZN5clang6interpL31interp__builtin_elementwise_absERNS0_11InterpStateENS0_7CodePtrEPKNS0_11InterpFrameEPKNS_8CallExprEj(ptr noundef nonnull align 8 dereferenceable(456) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #0 {
 bb.a:
-  %.sroa.0.i = alloca ptr, align 8                ; 4 uses
   %2 = alloca %"class.clang::interp::IntegralAP.686", align 8 ; 5 uses
   %3 = alloca %"class.llvm::APInt", align 8       ; 6 uses
   %4 = alloca %"class.clang::interp::IntegralAP", align 8 ; 5 uses
@@ -608,7 +607,6 @@ bb.ee:                                            ; preds = %_ZNK5clang6interp7P
 
 _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit: ; preds = %_ZNK4llvm5APInt12getSExtValueEv.exit.i, %bb.ee
   %storemerge.i220 = phi b64 [ %i.afj, %bb.ee ], [ %i.afi, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   store b64 %storemerge.i220, ptr %2, align 8
   store i32 %i.aez, ptr %i.fw, align 8
@@ -632,21 +630,17 @@ _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit.i: ; preds = %_ZN5clan
   br label %_ZN5clang6interp10IntegralAPILb1EE4fromIS2_EES2_T_j.exit
 
 bb.ef:                                            ; preds = %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
-  %33 = load b64, ptr %3, align 8                 ; 2 uses
-  store b64 %33, ptr %.sroa.0.i, align 8, !tbaa !33
-  %.cast.i = bitcast b64 %33 to ptr               ; 2 uses
-  %i.afu = icmp eq ptr %.cast.i, null
+  %33 = load ptr, ptr %3, align 8                 ; 3 uses
+  %i.afu = icmp eq ptr %33, null
   br i1 %i.afu, label %_ZN5clang6interp10IntegralAPILb1EE4fromIS2_EES2_T_j.exit, label %bb.eg
 
 bb.eg:                                            ; preds = %bb.ef
-  call void @_ZdaPv(ptr noundef nonnull %.cast.i) #24
-  %.sroa.0.i.0..sroa.0.i.0..sroa.0.i.0..sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load.pre.i = load ptr, ptr %.sroa.0.i, align 8
+  call void @_ZdaPv(ptr noundef nonnull %33) #24
   br label %_ZN5clang6interp10IntegralAPILb1EE4fromIS2_EES2_T_j.exit
 
 _ZN5clang6interp10IntegralAPILb1EE4fromIS2_EES2_T_j.exit: ; preds = %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit.i, %bb.ef, %bb.eg
-  %.sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load.i = phi ptr [ %i.aft, %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit.i ], [ null, %bb.ef ], [ %.sroa.0.i.0..sroa.0.i.0..sroa.0.i.0..sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load.pre.i, %bb.eg ]
+  %.sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load.i = phi ptr [ %i.aft, %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit.i ], [ null, %bb.ef ], [ %33, %bb.eg ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   %i.afv = load ptr, ptr %i.ft, align 8, !tbaa !33, !noalias !2472 ; 3 uses
   %i.afw = load i32, ptr %i.fu, align 8, !tbaa !33, !noalias !2472 ; 3 uses

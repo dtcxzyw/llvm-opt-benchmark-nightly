@@ -204,42 +204,42 @@ bb.a:
   %11 = alloca %"class.testing::Message", align 8 ; 7 uses
   %12 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %14 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %14 = alloca %"class.std::unique_ptr.106", align 8 ; 6 uses
   %15 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %16 = alloca %"class.testing::Message", align 8 ; 7 uses
   %17 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %19 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %19 = alloca %"class.std::unique_ptr.106", align 8 ; 6 uses
   %20 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %21 = alloca %"class.testing::Message", align 8 ; 7 uses
   %22 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %24 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %24 = alloca %"class.std::unique_ptr.106", align 8 ; 6 uses
   %25 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %26 = alloca %"class.testing::Message", align 8 ; 7 uses
   %27 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %28 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %29 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %29 = alloca %"class.std::unique_ptr.106", align 8 ; 6 uses
   %30 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %31 = alloca %"class.testing::Message", align 8 ; 7 uses
   %32 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %33 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %34 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %34 = alloca %"class.std::unique_ptr.106", align 8 ; 6 uses
   %35 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %36 = alloca %"class.testing::Message", align 8 ; 7 uses
   %37 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %38 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %39 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %39 = alloca %"class.std::unique_ptr.106", align 8 ; 6 uses
   %40 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %41 = alloca %"class.testing::Message", align 8 ; 7 uses
   %42 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %43 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %44 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %44 = alloca %"class.std::unique_ptr.106", align 8 ; 5 uses
   %45 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %46 = alloca %"class.testing::Message", align 8 ; 7 uses
   %47 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %48 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %49 = alloca %"class.std::unique_ptr.106", align 8 ; 7 uses
+  %49 = alloca %"class.std::unique_ptr.106", align 8 ; 5 uses
   %50 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %51 = alloca %"class.testing::Message", align 8 ; 7 uses
   %52 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -462,7 +462,7 @@ bb.r:                                             ; preds = %bb.p, %.noexc
   store b64 %storemerge.i, ptr %14, align 8, !tbaa !1340, !alias.scope !2797
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #29, !noalias !2797
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #29
-  %i.am = bitcast b64 %storemerge.i to ptr        ; 2 uses
+  %i.am = bitcast b64 %storemerge.i to ptr        ; 3 uses
   %i.an = icmp ne ptr %i.am, null                 ; 2 uses
   %i.ao = zext i1 %i.an to i8
   store i8 %i.ao, ptr %15, align 8, !tbaa !1173
@@ -647,7 +647,7 @@ bb.ak:                                            ; preds = %bb.ai, %.noexc356
   store b64 %storemerge.i355, ptr %19, align 8, !tbaa !1340, !alias.scope !2798
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #29, !noalias !2798
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #29
-  %i.ca = bitcast b64 %storemerge.i355 to ptr
+  %i.ca = bitcast b64 %storemerge.i355 to ptr     ; 3 uses
   %i.cb = icmp ne ptr %i.ca, null                 ; 2 uses
   %i.cc = zext i1 %i.cb to i8
   store i8 %i.cc, ptr %20, align 8, !tbaa !1173
@@ -832,7 +832,7 @@ bb.bd:                                            ; preds = %bb.bb, %.noexc384
   store b64 %storemerge.i383, ptr %24, align 8, !tbaa !1340, !alias.scope !2799
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29, !noalias !2799
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #29
-  %i.do = bitcast b64 %storemerge.i383 to ptr
+  %i.do = bitcast b64 %storemerge.i383 to ptr     ; 2 uses
   %i.dp = icmp ne ptr %i.do, null                 ; 2 uses
   %i.dq = zext i1 %i.dp to i8
   store i8 %i.dq, ptr %25, align 8, !tbaa !1173
@@ -1017,7 +1017,7 @@ bb.bw:                                            ; preds = %bb.bu, %.noexc412
   store b64 %storemerge.i411, ptr %29, align 8, !tbaa !1340, !alias.scope !2800
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #29, !noalias !2800
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #29
-  %i.fc = bitcast b64 %storemerge.i411 to ptr
+  %i.fc = bitcast b64 %storemerge.i411 to ptr     ; 2 uses
   %i.fd = icmp ne ptr %i.fc, null                 ; 2 uses
   %i.fe = zext i1 %i.fd to i8
   store i8 %i.fe, ptr %30, align 8, !tbaa !1173
@@ -1104,9 +1104,9 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @_ZdlPvm(ptr noundef nonnull %i.fs, i64 noundef 32) #31
   br label %.thread982
 
-.thread982:                                       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i424, %_ZN7testing7MessageD2Ev.exit421
+.thread982:                                       ; preds = %_ZN7testing7MessageD2Ev.exit421, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i424
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #29
-  br label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit728
+  br label %bb.ln
 
 bb.cf:                                            ; preds = %bb.bz
   %i.fy = landingpad { ptr, i32 }
@@ -1202,7 +1202,7 @@ bb.cp:                                            ; preds = %bb.cn, %.noexc440
   store b64 %storemerge.i439, ptr %34, align 8, !tbaa !1340, !alias.scope !2801
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #29, !noalias !2801
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #29
-  %i.gq = bitcast b64 %storemerge.i439 to ptr
+  %i.gq = bitcast b64 %storemerge.i439 to ptr     ; 2 uses
   %i.gr = icmp ne ptr %i.gq, null                 ; 2 uses
   %i.gs = zext i1 %i.gr to i8
   store i8 %i.gs, ptr %35, align 8, !tbaa !1173
@@ -1289,9 +1289,9 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @_ZdlPvm(ptr noundef nonnull %i.hg, i64 noundef 32) #31
   br label %.thread980
 
-.thread980:                                       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i452, %_ZN7testing7MessageD2Ev.exit449
+.thread980:                                       ; preds = %_ZN7testing7MessageD2Ev.exit449, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i452
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #29
-  br label %bb.ln
+  br label %bb.lk
 
 bb.cy:                                            ; preds = %bb.cs
   %i.hm = landingpad { ptr, i32 }
@@ -1474,9 +1474,9 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @_ZdlPvm(ptr noundef nonnull %i.iu, i64 noundef 32) #31
   br label %.thread974
 
-.thread974:                                       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i480, %_ZN7testing7MessageD2Ev.exit477
+.thread974:                                       ; preds = %_ZN7testing7MessageD2Ev.exit477, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i480
   call void @llvm.lifetime.end.p0(ptr nonnull %40) #29
-  br label %bb.lk
+  br label %bb.lh
 
 bb.dr:                                            ; preds = %bb.dl
   %i.ja = landingpad { ptr, i32 }
@@ -1572,7 +1572,7 @@ bb.eb:                                            ; preds = %bb.dz, %.noexc496
   store b64 %storemerge.i495, ptr %44, align 8, !tbaa !1340, !alias.scope !2803
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29, !noalias !2803
   call void @llvm.lifetime.start.p0(ptr nonnull %45) #29
-  %i.js = bitcast b64 %storemerge.i495 to ptr     ; 2 uses
+  %i.js = bitcast b64 %storemerge.i495 to ptr     ; 3 uses
   %i.jt = icmp ne ptr %i.js, null                 ; 2 uses
   %i.ju = zext i1 %i.jt to i8
   store i8 %i.ju, ptr %45, align 8, !tbaa !1173
@@ -1659,10 +1659,9 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @_ZdlPvm(ptr noundef nonnull %i.ki, i64 noundef 32) #31
   br label %.thread976
 
-.thread976:                                       ; preds = %_ZN7testing7MessageD2Ev.exit505, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i508
+.thread976:                                       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i508, %_ZN7testing7MessageD2Ev.exit505
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #29
-  call void @llvm.lifetime.end.p0(ptr nonnull %44) #29
-  br label %bb.li
+  br label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722
 
 bb.ek:                                            ; preds = %bb.ee
   %i.ko = landingpad { ptr, i32 }
@@ -1758,7 +1757,7 @@ bb.eu:                                            ; preds = %bb.es, %.noexc524
   store b64 %storemerge.i523, ptr %49, align 8, !tbaa !1340, !alias.scope !2804
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #29, !noalias !2804
   call void @llvm.lifetime.start.p0(ptr nonnull %50) #29
-  %i.lg = bitcast b64 %storemerge.i523 to ptr
+  %i.lg = bitcast b64 %storemerge.i523 to ptr     ; 3 uses
   %i.lh = icmp ne ptr %i.lg, null                 ; 2 uses
   %i.li = zext i1 %i.lh to i8
   store i8 %i.li, ptr %50, align 8, !tbaa !1173
@@ -1827,7 +1826,7 @@ _ZN7testing7MessageD2Ev.exit533:                  ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.end.p0(ptr nonnull %51) #29
   %i.lw = load ptr, ptr %i.lj, align 8, !tbaa !1184 ; 4 uses
   %.not.i.i534 = icmp eq ptr %i.lw, null
-  br i1 %.not.i.i534, label %.thread969, label %bb.fc
+  br i1 %.not.i.i534, label %bb.lc, label %bb.fc
 
 bb.fc:                                            ; preds = %_ZN7testing7MessageD2Ev.exit533
   %i.lx = load ptr, ptr %i.lw, align 8, !tbaa !968 ; 2 uses
@@ -1843,12 +1842,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i536: ; preds = %bb.fc, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i535
   call void @_ZdlPvm(ptr noundef nonnull %i.lw, i64 noundef 32) #31
-  br label %.thread969
-
-.thread969:                                       ; preds = %_ZN7testing7MessageD2Ev.exit533, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i536
-  call void @llvm.lifetime.end.p0(ptr nonnull %50) #29
-  call void @llvm.lifetime.end.p0(ptr nonnull %49) #29
-  br label %bb.lf
+  br label %bb.lc
 
 bb.fd:                                            ; preds = %bb.ex
   %i.mc = landingpad { ptr, i32 }
@@ -2052,8 +2046,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit566:         ; preds = %bb.fj, %bb.fv, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i564
   call void @llvm.lifetime.end.p0(ptr nonnull %54) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %58) #29
-  %94 = load ptr, ptr %19, align 8, !tbaa !1340   ; 2 uses
-  %i.nv = invoke ptr @RSA_new_public_key(ptr noundef %i.ah, ptr noundef %94)
+  %i.nv = invoke ptr @RSA_new_public_key(ptr noundef %i.ah, ptr noundef nonnull %i.ca)
           to label %bb.fx unwind label %bb.fz
 
 bb.fx:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit566
@@ -2201,8 +2194,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit583:         ; preds = %bb.fx, %bb.gk, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i581
   call void @llvm.lifetime.end.p0(ptr nonnull %58) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #29
-  %95 = load ptr, ptr %14, align 8, !tbaa !1340
-  %i.pb = invoke ptr @RSA_new_private_key(ptr noundef %95, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
+  %i.pb = invoke ptr @RSA_new_private_key(ptr noundef nonnull %i.am, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
           to label %bb.gm unwind label %bb.go
 
 bb.gm:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit583
@@ -2350,7 +2342,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit600:         ; preds = %bb.gm, %bb.gz, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i598
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %66) #29
-  %i.qh = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %94, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
+  %i.qh = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef nonnull %i.ca, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
           to label %bb.hb unwind label %bb.hd
 
 bb.hb:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit600
@@ -2498,8 +2490,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit617:         ; preds = %bb.hb, %bb.ho, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i615
   call void @llvm.lifetime.end.p0(ptr nonnull %66) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %70) #29
-  %96 = load ptr, ptr %24, align 8, !tbaa !1340
-  %i.rn = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %96, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
+  %i.rn = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef nonnull %i.do, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
           to label %bb.hq unwind label %bb.hs
 
 bb.hq:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit617
@@ -2647,8 +2638,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit634:         ; preds = %bb.hq, %bb.id, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i632
   call void @llvm.lifetime.end.p0(ptr nonnull %70) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %74) #29
-  %97 = load ptr, ptr %29, align 8, !tbaa !1340
-  %i.st = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %97, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
+  %i.st = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef nonnull %i.fc, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
           to label %bb.if unwind label %bb.ih
 
 bb.if:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit634
@@ -2796,8 +2786,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit651:         ; preds = %bb.if, %bb.is, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i649
   call void @llvm.lifetime.end.p0(ptr nonnull %74) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %78) #29
-  %98 = load ptr, ptr %34, align 8, !tbaa !1340
-  %i.tz = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %98, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
+  %i.tz = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef nonnull %i.gq, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %i.lb)
           to label %bb.iu unwind label %bb.iw
 
 bb.iu:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit651
@@ -2945,8 +2934,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit668:         ; preds = %bb.iu, %bb.jh, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i666
   call void @llvm.lifetime.end.p0(ptr nonnull %78) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %82) #29
-  %99 = load ptr, ptr %39, align 8, !tbaa !1340   ; 2 uses
-  %i.vf = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %99, ptr noundef %i.jn, ptr noundef %i.lb)
+  %i.vf = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef nonnull %i.ie, ptr noundef %i.jn, ptr noundef %i.lb)
           to label %bb.jj unwind label %bb.jl
 
 bb.jj:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit668
@@ -3094,8 +3082,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit685:         ; preds = %bb.jj, %bb.jw, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i683
   call void @llvm.lifetime.end.p0(ptr nonnull %82) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %86) #29
-  %100 = load ptr, ptr %44, align 8, !tbaa !1340  ; 3 uses
-  %i.wl = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %100, ptr noundef %i.lb)
+  %i.wl = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef nonnull %i.js, ptr noundef %i.lb)
           to label %bb.jy unwind label %bb.ka
 
 bb.jy:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit685
@@ -3243,8 +3230,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit702:         ; preds = %bb.jy, %bb.kl, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i700
   call void @llvm.lifetime.end.p0(ptr nonnull %86) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %90) #29
-  %101 = load ptr, ptr %49, align 8, !tbaa !1340  ; 3 uses
-  %i.xr = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef %101)
+  %i.xr = invoke ptr @RSA_new_private_key(ptr noundef %i.ah, ptr noundef %i.bv, ptr noundef %i.dj, ptr noundef %i.ex, ptr noundef %i.gl, ptr noundef %i.hz, ptr noundef %i.jn, ptr noundef nonnull %i.lg)
           to label %bb.kn unwind label %bb.kp
 
 bb.kn:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit702
@@ -3253,7 +3239,7 @@ bb.kn:                                            ; preds = %_ZN7testing15Assert
   store i8 %i.xs, ptr %90, align 8, !tbaa !1173
   %i.xt = getelementptr inbounds nuw i8, ptr %90, i64 8 ; 2 uses
   store ptr null, ptr %i.xt, align 8, !tbaa !1174
-  br i1 %.not273, label %bb.lc, label %bb.kq
+  br i1 %.not273, label %bb.ld, label %bb.kq
 
 bb.ko:                                            ; preds = %_ZN7testing7MessageD2Ev.exit697, %bb.ka
   %.pn268.pn.pn.pn = phi { ptr, i32 } [ %.pn268.pn.pn, %_ZN7testing7MessageD2Ev.exit697 ], [ %i.wo, %bb.ka ]
@@ -3371,7 +3357,7 @@ bb.la:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %91) #29
   %.pr770 = load ptr, ptr %i.xt, align 8, !tbaa !1184 ; 4 uses
   %.not.i.i715 = icmp eq ptr %.pr770, null
-  br i1 %.not.i.i715, label %bb.lc, label %bb.lb
+  br i1 %.not.i.i715, label %bb.ld, label %bb.lb
 
 bb.lb:                                            ; preds = %bb.la
   %i.ys = load ptr, ptr %.pr770, align 8, !tbaa !968 ; 2 uses
@@ -3387,16 +3373,16 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i717: ; preds = %bb.lb, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i716
   call void @_ZdlPvm(ptr noundef nonnull %.pr770, i64 noundef 32) #31
-  br label %bb.lc
+  br label %bb.ld
 
-bb.lc:                                            ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i717, %bb.la, %bb.kn
+bb.lc:                                            ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i536, %_ZN7testing7MessageD2Ev.exit533
+  call void @llvm.lifetime.end.p0(ptr nonnull %50) #29
+  br label %bb.lf
+
+bb.ld:                                            ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i717, %bb.la, %bb.kn
   call void @llvm.lifetime.end.p0(ptr nonnull %90) #29
-  %.not.i720 = icmp eq ptr %101, null
-  br i1 %.not.i720, label %102, label %bb.ld
-
-bb.ld:                                            ; preds = %bb.lc
-  invoke void @BN_free(ptr noundef nonnull %101)
-          to label %102 unwind label %bb.le
+  invoke void @BN_free(ptr noundef nonnull %i.lg)
+          to label %bb.lf unwind label %bb.le
 
 bb.le:                                            ; preds = %bb.ld
   %i.yx = landingpad { ptr, i32 }
@@ -3405,19 +3391,10 @@ bb.le:                                            ; preds = %bb.ld
   call void @__clang_call_terminate(ptr %i.yy) #32
   unreachable
 
-102:                                              ; preds = %bb.ld, %bb.lc
+bb.lf:                                            ; preds = %bb.lc, %bb.ld
   call void @llvm.lifetime.end.p0(ptr nonnull %49) #29
-  %.not.i721 = icmp eq ptr %100, null
-  br i1 %.not.i721, label %bb.lh, label %bb.lf
-
-bb.lf:                                            ; preds = %.thread969, %102
-  %.pre965973 = phi ptr [ %i.js, %.thread969 ], [ %100, %102 ]
-  invoke void @BN_free(ptr noundef nonnull %.pre965973)
-          to label %._ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722_crit_edge unwind label %bb.lg
-
-._ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722_crit_edge: ; preds = %bb.lf
-  %.pre773.pre = load ptr, ptr %39, align 8, !tbaa !1340
-  br label %bb.lh
+  invoke void @BN_free(ptr noundef nonnull %i.js)
+          to label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722 unwind label %bb.lg
 
 bb.lg:                                            ; preds = %bb.lf
   %i.yz = landingpad { ptr, i32 }
@@ -3426,16 +3403,18 @@ bb.lg:                                            ; preds = %bb.lf
   call void @__clang_call_terminate(ptr %i.za) #32
   unreachable
 
-bb.lh:                                            ; preds = %102, %._ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722_crit_edge
-  %.pre773 = phi ptr [ %.pre773.pre, %._ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722_crit_edge ], [ %99, %102 ] ; 2 uses
+_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722: ; preds = %.thread976, %bb.lf
   call void @llvm.lifetime.end.p0(ptr nonnull %44) #29
-  %.not.i723 = icmp eq ptr %.pre773, null
-  br i1 %.not.i723, label %bb.lk, label %bb.li
+  br label %bb.lh
 
-bb.li:                                            ; preds = %.thread976, %bb.lh
-  %.pre773979 = phi ptr [ %i.ie, %.thread976 ], [ %.pre773, %bb.lh ]
-  invoke void @BN_free(ptr noundef nonnull %.pre773979)
-          to label %bb.lk unwind label %bb.lj
+bb.lh:                                            ; preds = %.thread974, %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit722
+  %94 = load ptr, ptr %39, align 8, !tbaa !1340   ; 2 uses
+  %.not.i723 = icmp eq ptr %94, null
+  br i1 %.not.i723, label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit724, label %bb.li
+
+bb.li:                                            ; preds = %bb.lh
+  invoke void @BN_free(ptr noundef nonnull %94)
+          to label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit724 unwind label %bb.lj
 
 bb.lj:                                            ; preds = %bb.li
   %i.zb = landingpad { ptr, i32 }
@@ -3444,15 +3423,18 @@ bb.lj:                                            ; preds = %bb.li
   call void @__clang_call_terminate(ptr %i.zc) #32
   unreachable
 
-bb.lk:                                            ; preds = %bb.li, %bb.lh, %.thread974
+_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit724: ; preds = %bb.lh, %bb.li
   call void @llvm.lifetime.end.p0(ptr nonnull %39) #29
+  br label %bb.lk
+
+bb.lk:                                            ; preds = %.thread980, %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit724
   %.pre774 = load ptr, ptr %34, align 8, !tbaa !1340 ; 2 uses
   %.not.i725 = icmp eq ptr %.pre774, null
-  br i1 %.not.i725, label %bb.ln, label %bb.ll
+  br i1 %.not.i725, label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit726, label %bb.ll
 
 bb.ll:                                            ; preds = %bb.lk
   invoke void @BN_free(ptr noundef nonnull %.pre774)
-          to label %bb.ln unwind label %bb.lm
+          to label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit726 unwind label %bb.lm
 
 bb.lm:                                            ; preds = %bb.ll
   %i.zd = landingpad { ptr, i32 }
@@ -3461,8 +3443,11 @@ bb.lm:                                            ; preds = %bb.ll
   call void @__clang_call_terminate(ptr %i.ze) #32
   unreachable
 
-bb.ln:                                            ; preds = %bb.ll, %bb.lk, %.thread980
+_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit726: ; preds = %bb.lk, %bb.ll
   call void @llvm.lifetime.end.p0(ptr nonnull %34) #29
+  br label %bb.ln
+
+bb.ln:                                            ; preds = %.thread982, %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit726
   %.pre775 = load ptr, ptr %29, align 8, !tbaa !1340 ; 2 uses
   %.not.i727 = icmp eq ptr %.pre775, null
   br i1 %.not.i727, label %_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit728, label %bb.lo
@@ -3478,7 +3463,7 @@ bb.lp:                                            ; preds = %bb.lo
   call void @__clang_call_terminate(ptr %i.zg) #32
   unreachable
 
-_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit728: ; preds = %.thread982, %bb.ln, %bb.lo
+_ZNSt10unique_ptrI9bignum_stN4bssl8internal7DeleterEED2Ev.exit728: ; preds = %bb.ln, %bb.lo
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #29
   br label %bb.lq
 

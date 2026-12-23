@@ -205,7 +205,6 @@ bb.aq:                                            ; preds = %.split, %_ZN5clang6
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden { ptr, i32 } @_ZNK5clang6interp10IntegralAPILb0EE8truncateEj(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %1) local_unnamed_addr #3 comdat align 2 {
 bb.a:
-  %.sroa.0 = alloca ptr, align 8                  ; 2 uses
   %2 = alloca %"class.llvm::APInt", align 8       ; 5 uses
   %3 = alloca %"class.llvm::APInt", align 8       ; 6 uses
   %4 = alloca %"class.llvm::APInt", align 8       ; 8 uses
@@ -239,16 +238,14 @@ _ZNK5clang6interp10IntegralAPILb0EE8getValueEv.exit: ; preds = %_ZN4llvm5APIntC2
   call void @_ZNK4llvm5APInt11zextOrTruncEj(ptr dead_on_unwind nonnull writable sret(%"class.llvm::APInt") align 8 %2, ptr noundef nonnull align 8 dereferenceable(12) %3, i32 noundef %i.j) #23
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.l = load i32, ptr %i.k, align 8, !tbaa !153  ; 2 uses
-  %storemerge.i = load b64, ptr %2, align 8       ; 2 uses
-  store b64 %storemerge.i, ptr %.sroa.0, align 8, !tbaa !80
+  %storemerge.i6 = load ptr, ptr %2, align 8      ; 3 uses
   %i.m = icmp ult i32 %i.l, 65
-  %5 = bitcast b64 %storemerge.i to ptr           ; 2 uses
-  %i.n = icmp eq ptr %5, null
+  %i.n = icmp eq ptr %storemerge.i6, null
   %or.cond = select i1 %i.m, i1 true, i1 %i.n
   br i1 %or.cond, label %_ZN4llvm5APIntD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %_ZNK5clang6interp10IntegralAPILb0EE8getValueEv.exit
-  call void @_ZdaPv(ptr noundef nonnull %5) #24
+  call void @_ZdaPv(ptr noundef nonnull %storemerge.i6) #24
   br label %_ZN4llvm5APIntD2Ev.exit
 
 _ZN4llvm5APIntD2Ev.exit:                          ; preds = %_ZNK5clang6interp10IntegralAPILb0EE8getValueEv.exit, %bb.c
@@ -285,8 +282,7 @@ _ZN4llvm5APIntD2Ev.exit2:                         ; preds = %_ZN4llvm5APIntD2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load = load ptr, ptr %.sroa.0, align 8
-  %.fca.0.insert = insertvalue { ptr, i32 } poison, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load, 0
+  %.fca.0.insert = insertvalue { ptr, i32 } poison, ptr %storemerge.i6, 0
   %.fca.1.insert = insertvalue { ptr, i32 } %.fca.0.insert, i32 %i.l, 1
   ret { ptr, i32 } %.fca.1.insert
 }
@@ -689,7 +685,6 @@ bb.ap:                                            ; preds = %.split, %_ZN5clang6
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden { ptr, i32 } @_ZNK5clang6interp10IntegralAPILb1EE8truncateEj(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %1) local_unnamed_addr #3 comdat align 2 {
 bb.a:
-  %.sroa.0 = alloca ptr, align 8                  ; 3 uses
   %2 = alloca %"class.llvm::APInt", align 8       ; 6 uses
   %3 = alloca %"class.llvm::APInt", align 8       ; 6 uses
   %4 = alloca %"class.llvm::APInt", align 8       ; 8 uses
@@ -740,23 +735,21 @@ _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit: ; preds = %_ZNK5clang
   %i.w = zext nneg i32 %i.v to i64                ; 2 uses
   %i.x = shl i64 %i.t, %i.w
   %i.y = ashr exact i64 %i.x, %i.w
-  %5 = bitcast i64 %i.y to b64
-  %6 = select i1 %i.u, b64 0, b64 %5
-  store b64 %6, ptr %.sroa.0, align 8, !tbaa !80
+  %5 = inttoptr i64 %i.y to ptr
+  %6 = select i1 %i.u, ptr null, ptr %5
   br label %_ZN4llvm5APIntD2Ev.exit
 
 bb.c:                                             ; preds = %_ZNK5clang6interp10IntegralAPILb1EE8getValueEv.exit
-  %7 = load b64, ptr %2, align 8                  ; 2 uses
-  store b64 %7, ptr %.sroa.0, align 8, !tbaa !80
-  %.cast = bitcast b64 %7 to ptr                  ; 2 uses
-  %i.z = icmp eq ptr %.cast, null
+  %7 = load ptr, ptr %2, align 8                  ; 3 uses
+  %i.z = icmp eq ptr %7, null
   br i1 %i.z, label %_ZN4llvm5APIntD2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  call void @_ZdaPv(ptr noundef nonnull %.cast) #24
+  call void @_ZdaPv(ptr noundef nonnull %7) #24
   br label %_ZN4llvm5APIntD2Ev.exit
 
 _ZN4llvm5APIntD2Ev.exit:                          ; preds = %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit, %bb.c, %bb.d
+  %.sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load = phi ptr [ %6, %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit ], [ null, %bb.c ], [ %7, %bb.d ]
   %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ab = load i32, ptr %i.aa, align 8, !tbaa !153
   %i.ac = icmp ugt i32 %i.ab, 64
@@ -790,8 +783,7 @@ _ZN4llvm5APIntD2Ev.exit2:                         ; preds = %_ZN4llvm5APIntD2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load = load ptr, ptr %.sroa.0, align 8
-  %.fca.0.insert = insertvalue { ptr, i32 } poison, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load, 0
+  %.fca.0.insert = insertvalue { ptr, i32 } poison, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..fca.0.load, 0
   %.fca.1.insert = insertvalue { ptr, i32 } %.fca.0.insert, i32 %i.r, 1
   ret { ptr, i32 } %.fca.1.insert
 }

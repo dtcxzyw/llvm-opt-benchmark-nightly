@@ -205,7 +205,7 @@ _ZN6BufferIhEC2Em.exit:                           ; preds = %bb.j, %bb.k
   br i1 %.not, label %.loopexit, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.preheader75
-  %wide.trip.count = zext i32 %3 to i64           ; 15 uses
+  %wide.trip.count = zext i32 %3 to i64           ; 19 uses
   %min.iters.check = icmp ult i32 %3, 9
   br i1 %min.iters.check, label %scalar.ph, label %vector.ph
 
@@ -219,42 +219,14 @@ vector.ph:                                        ; preds = %.lr.ph.preheader
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 10 uses
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.v = shl i64 %index, 1
-  %next.gep = getelementptr i8, ptr %storemerge.i, i64 %i.v
-  %9 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %10 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 4
-  %12 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %13 = getelementptr inbounds nuw i8, ptr %12, i64 8
-  %14 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %15 = getelementptr inbounds nuw i8, ptr %14, i64 12
-  %16 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %17 = getelementptr inbounds nuw i8, ptr %16, i64 16
-  %18 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %19 = getelementptr inbounds nuw i8, ptr %18, i64 20
-  %20 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %i.w = getelementptr inbounds nuw i8, ptr %20, i64 24
+  %i.w = getelementptr i8, ptr %storemerge.i, i64 %i.v
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %index
-  %21 = getelementptr inbounds nuw i8, ptr %i.x, i64 28
-  %22 = load i16, ptr %9, align 4, !tbaa !11
-  %23 = load i16, ptr %11, align 4, !tbaa !11
-  %24 = load i16, ptr %13, align 4, !tbaa !11
-  %25 = load i16, ptr %15, align 4, !tbaa !11
-  %26 = load i16, ptr %17, align 4, !tbaa !11
-  %27 = load i16, ptr %19, align 4, !tbaa !11
-  %28 = load i16, ptr %i.w, align 4, !tbaa !11
-  %29 = load i16, ptr %21, align 4, !tbaa !11
-  %30 = insertelement <8 x i16> poison, i16 %22, i64 0
-  %31 = insertelement <8 x i16> %30, i16 %23, i64 1
-  %32 = insertelement <8 x i16> %31, i16 %24, i64 2
-  %33 = insertelement <8 x i16> %32, i16 %25, i64 3
-  %34 = insertelement <8 x i16> %33, i16 %26, i64 4
-  %35 = insertelement <8 x i16> %34, i16 %27, i64 5
-  %36 = insertelement <8 x i16> %35, i16 %28, i64 6
-  %37 = insertelement <8 x i16> %36, i16 %29, i64 7
-  %38 = tail call <8 x i16> @llvm.bswap.v8i16(<8 x i16> %37)
-  store <8 x i16> %38, ptr %next.gep, align 1
+  %wide.vec = load <16 x i16>, ptr %i.x, align 4, !tbaa !11
+  %9 = tail call <16 x i16> @llvm.bswap.v16i16(<16 x i16> %wide.vec)
+  %10 = shufflevector <16 x i16> %9, <16 x i16> poison, <8 x i32> <i32 0, i32 2, i32 4, i32 6, i32 8, i32 10, i32 12, i32 14>
+  store <8 x i16> %10, ptr %i.w, align 1
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.y = icmp eq i64 %index.next, %n.vec
   br i1 %i.y, label %scalar.ph, label %vector.body, !llvm.loop !151
@@ -361,7 +333,7 @@ vec.epilog.scalar.ph200:                          ; preds = %vec.epilog.scalar.p
   br label %.loopexit
 
 iter.check:                                       ; preds = %.lr.ph
-  %wide.trip.count109 = zext i32 %3 to i64        ; 5 uses
+  %wide.trip.count109 = zext i32 %3 to i64
   %min.iters.check134 = icmp ult i32 %3, 9
   br i1 %min.iters.check134, label %vec.epilog.scalar.ph, label %vector.memcheck
 
@@ -520,7 +492,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.vector.b
   %bc.resume.val147 = phi i64 [ 0, %iter.check ], [ %n.vec137, %vec.epilog.iter.check ], [ 0, %vector.memcheck ], [ %n.vec143, %vec.epilog.vector.body ] ; 4 uses
   %bc.resume.val148 = phi ptr [ %i.fj, %iter.check ], [ %i.bb, %vec.epilog.iter.check ], [ %i.fj, %vector.memcheck ], [ %i.ds, %vec.epilog.vector.body ] ; 4 uses
   %bc.resume.val148157 = ptrtoaddr ptr %bc.resume.val148 to i64
-  %i.fa = sub nsw i64 %wide.trip.count109, %bc.resume.val147
+  %i.fa = sub nsw i64 %wide.trip.count, %bc.resume.val147
   %xtraiter = and i64 %i.fa, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph80.prol.loopexit, label %.lr.ph80.prol
@@ -543,7 +515,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.vector.b
   %.lcssa216.unr = phi ptr [ poison, %vec.epilog.scalar.ph ], [ %i.fe, %.lr.ph80.prol ]
   %indvars.iv106.unr = phi i64 [ %bc.resume.val147, %vec.epilog.scalar.ph ], [ %indvars.iv.next107.prol, %.lr.ph80.prol ]
   %.478.unr = phi ptr [ %bc.resume.val148, %vec.epilog.scalar.ph ], [ %i.fe, %.lr.ph80.prol ]
-  %i.ff = sub nsw i64 %bc.resume.val147, %wide.trip.count109
+  %i.ff = sub nsw i64 %bc.resume.val147, %wide.trip.count
   %i.fg = icmp ugt i64 %i.ff, -8
   br i1 %i.fg, label %iter.check173, label %.lr.ph80
 
@@ -671,7 +643,7 @@ vec.epilog.iter.check174:                         ; preds = %vector.body168
 .lr.ph84.preheader:                               ; preds = %vec.epilog.vector.body180, %iter.check173, %vector.memcheck160, %vec.epilog.iter.check174
   %indvars.iv111.ph = phi i64 [ 0, %iter.check173 ], [ 0, %vector.memcheck160 ], [ %n.vec167, %vec.epilog.iter.check174 ], [ %n.vec179, %vec.epilog.vector.body180 ] ; 4 uses
   %.582.ph = phi ptr [ %.lcssa216, %iter.check173 ], [ %.lcssa216, %vector.memcheck160 ], [ %i.fw, %vec.epilog.iter.check174 ], [ %i.iu, %vec.epilog.vector.body180 ] ; 2 uses
-  %i.ik = sub nsw i64 %wide.trip.count109, %indvars.iv111.ph
+  %i.ik = sub nsw i64 %wide.trip.count, %indvars.iv111.ph
   %xtraiter218 = and i64 %i.ik, 7                 ; 2 uses
   %lcmp.mod219.not = icmp eq i64 %xtraiter218, 0
   br i1 %lcmp.mod219.not, label %.lr.ph84.prol.loopexit, label %.lr.ph84.prol
@@ -693,7 +665,7 @@ vec.epilog.iter.check174:                         ; preds = %vector.body168
 .lr.ph84.prol.loopexit:                           ; preds = %.lr.ph84.prol, %.lr.ph84.preheader
   %indvars.iv111.unr = phi i64 [ %indvars.iv111.ph, %.lr.ph84.preheader ], [ %indvars.iv.next112.prol, %.lr.ph84.prol ]
   %.582.unr = phi ptr [ %.582.ph, %.lr.ph84.preheader ], [ %i.io, %.lr.ph84.prol ]
-  %i.ip = sub nsw i64 %indvars.iv111.ph, %wide.trip.count109
+  %i.ip = sub nsw i64 %indvars.iv111.ph, %wide.trip.count
   %i.iq = icmp ugt i64 %i.ip, -8
   br i1 %i.iq, label %.loopexit, label %.lr.ph84
 
@@ -1095,6 +1067,9 @@ declare <4 x double> @llvm.fmuladd.v4f64(<4 x double>, <4 x double>, <4 x double
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x i16> @llvm.bswap.v8i16(<8 x i16>) #16
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <16 x i16> @llvm.bswap.v16i16(<16 x i16>) #16
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

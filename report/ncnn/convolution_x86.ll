@@ -205,7 +205,7 @@ _ZN4ncnnL47conv3x3s1_winograd43_transform_kernel_tile_int8ERKNS_3MatERS0_iiiii.e
   %lcmp.mod188.not.not = icmp eq i32 %i.lk, 0
   %lcmp.mod191 = trunc i32 %i.bk to i1
   %i.ll = zext nneg i32 %.sroa.speculated to i64  ; 2 uses
-  %min.iters.check = icmp ult i32 %.sroa.speculated, 8
+  %min.iters.check = icmp ult i32 %.sroa.speculated, 12
   %stride.check = icmp slt i32 %i.bn, 0
   %n.vec = and i64 %i.ll, 2147483640              ; 5 uses
   %i.lm = trunc nuw nsw i64 %n.vec to i32
@@ -597,24 +597,26 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.sa = getelementptr i8, ptr %gep53.i, i64 %i.rt
   %next.gep175 = getelementptr i8, ptr %i.sa, i64 504
   %i.sb = shl i64 %index, 1
-  %next.gep176 = getelementptr i8, ptr %.648.i, i64 %i.sb
+  %next.gep176 = getelementptr i8, ptr %.648.i, i64 %i.sb ; 2 uses
   %i.sc = load i16, ptr %next.gep, align 2, !tbaa !110, !alias.scope !1197
   %i.sd = load i16, ptr %next.gep169, align 2, !tbaa !110, !alias.scope !1197
   %i.se = load i16, ptr %next.gep170, align 2, !tbaa !110, !alias.scope !1197
   %i.sf = load i16, ptr %next.gep171, align 2, !tbaa !110, !alias.scope !1197
-  %11 = load i16, ptr %next.gep172, align 2, !tbaa !110, !alias.scope !1197
-  %12 = load i16, ptr %next.gep173, align 2, !tbaa !110, !alias.scope !1197
-  %i.sg = load i16, ptr %next.gep174, align 2, !tbaa !110, !alias.scope !1197
-  %i.sh = load i16, ptr %next.gep175, align 2, !tbaa !110, !alias.scope !1197
-  %13 = insertelement <8 x i16> poison, i16 %i.sc, i64 0
-  %14 = insertelement <8 x i16> %13, i16 %i.sd, i64 1
-  %15 = insertelement <8 x i16> %14, i16 %i.se, i64 2
-  %16 = insertelement <8 x i16> %15, i16 %i.sf, i64 3
-  %17 = insertelement <8 x i16> %16, i16 %11, i64 4
-  %18 = insertelement <8 x i16> %17, i16 %12, i64 5
-  %19 = insertelement <8 x i16> %18, i16 %i.sg, i64 6
-  %20 = insertelement <8 x i16> %19, i16 %i.sh, i64 7
-  store <8 x i16> %20, ptr %next.gep176, align 2, !tbaa !110, !alias.scope !1198, !noalias !1197
+  %11 = insertelement <4 x i16> poison, i16 %i.sc, i64 0
+  %12 = insertelement <4 x i16> %11, i16 %i.sd, i64 1
+  %13 = insertelement <4 x i16> %12, i16 %i.se, i64 2
+  %14 = insertelement <4 x i16> %13, i16 %i.sf, i64 3
+  %i.sg = load i16, ptr %next.gep172, align 2, !tbaa !110, !alias.scope !1197
+  %i.sh = load i16, ptr %next.gep173, align 2, !tbaa !110, !alias.scope !1197
+  %15 = load i16, ptr %next.gep174, align 2, !tbaa !110, !alias.scope !1197
+  %16 = load i16, ptr %next.gep175, align 2, !tbaa !110, !alias.scope !1197
+  %17 = insertelement <4 x i16> poison, i16 %i.sg, i64 0
+  %18 = insertelement <4 x i16> %17, i16 %i.sh, i64 1
+  %19 = insertelement <4 x i16> %18, i16 %15, i64 2
+  %20 = insertelement <4 x i16> %19, i16 %16, i64 3
+  %21 = getelementptr i8, ptr %next.gep176, i64 8
+  store <4 x i16> %14, ptr %next.gep176, align 2, !tbaa !110, !alias.scope !1198, !noalias !1197
+  store <4 x i16> %20, ptr %21, align 2, !tbaa !110, !alias.scope !1198, !noalias !1197
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.si = icmp eq i64 %index.next, %n.vec
   br i1 %i.si, label %middle.block, label %vector.body, !llvm.loop !1191
@@ -1017,24 +1019,26 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.pf = getelementptr i8, ptr %gep53.i, i64 %i.oy
   %next.gep149 = getelementptr i8, ptr %i.pf, i64 224
   %i.pg = shl i64 %index, 1
-  %next.gep150 = getelementptr i8, ptr %.648.i, i64 %i.pg
+  %next.gep150 = getelementptr i8, ptr %.648.i, i64 %i.pg ; 2 uses
   %i.ph = load i16, ptr %next.gep, align 2, !tbaa !110, !alias.scope !1225
   %i.pi = load i16, ptr %next.gep143, align 2, !tbaa !110, !alias.scope !1225
   %i.pj = load i16, ptr %next.gep144, align 2, !tbaa !110, !alias.scope !1225
   %i.pk = load i16, ptr %next.gep145, align 2, !tbaa !110, !alias.scope !1225
-  %11 = load i16, ptr %next.gep146, align 2, !tbaa !110, !alias.scope !1225
-  %12 = load i16, ptr %next.gep147, align 2, !tbaa !110, !alias.scope !1225
-  %i.pl = load i16, ptr %next.gep148, align 2, !tbaa !110, !alias.scope !1225
-  %i.pm = load i16, ptr %next.gep149, align 2, !tbaa !110, !alias.scope !1225
-  %13 = insertelement <8 x i16> poison, i16 %i.ph, i64 0
-  %14 = insertelement <8 x i16> %13, i16 %i.pi, i64 1
-  %15 = insertelement <8 x i16> %14, i16 %i.pj, i64 2
-  %16 = insertelement <8 x i16> %15, i16 %i.pk, i64 3
-  %17 = insertelement <8 x i16> %16, i16 %11, i64 4
-  %18 = insertelement <8 x i16> %17, i16 %12, i64 5
-  %19 = insertelement <8 x i16> %18, i16 %i.pl, i64 6
-  %20 = insertelement <8 x i16> %19, i16 %i.pm, i64 7
-  store <8 x i16> %20, ptr %next.gep150, align 2, !tbaa !110, !alias.scope !1226, !noalias !1225
+  %11 = insertelement <4 x i16> poison, i16 %i.ph, i64 0
+  %12 = insertelement <4 x i16> %11, i16 %i.pi, i64 1
+  %13 = insertelement <4 x i16> %12, i16 %i.pj, i64 2
+  %14 = insertelement <4 x i16> %13, i16 %i.pk, i64 3
+  %i.pl = load i16, ptr %next.gep146, align 2, !tbaa !110, !alias.scope !1225
+  %i.pm = load i16, ptr %next.gep147, align 2, !tbaa !110, !alias.scope !1225
+  %15 = load i16, ptr %next.gep148, align 2, !tbaa !110, !alias.scope !1225
+  %16 = load i16, ptr %next.gep149, align 2, !tbaa !110, !alias.scope !1225
+  %17 = insertelement <4 x i16> poison, i16 %i.pl, i64 0
+  %18 = insertelement <4 x i16> %17, i16 %i.pm, i64 1
+  %19 = insertelement <4 x i16> %18, i16 %15, i64 2
+  %20 = insertelement <4 x i16> %19, i16 %16, i64 3
+  %21 = getelementptr i8, ptr %next.gep150, i64 8
+  store <4 x i16> %14, ptr %next.gep150, align 2, !tbaa !110, !alias.scope !1226, !noalias !1225
+  store <4 x i16> %20, ptr %21, align 2, !tbaa !110, !alias.scope !1226, !noalias !1225
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.pn = icmp eq i64 %index.next, %n.vec
   br i1 %i.pn, label %middle.block, label %vector.body, !llvm.loop !1215

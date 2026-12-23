@@ -202,7 +202,7 @@ bb.a:
   %9 = alloca %"class.llvm::MachineOperand", align 8 ; 6 uses
   %10 = alloca %"class.llvm::MachineOperand", align 8 ; 6 uses
   %11 = alloca %"class.llvm::MachineOperand", align 8 ; 7 uses
-  %12 = alloca %"class.llvm::DebugLoc", align 8   ; 7 uses
+  %12 = alloca %"class.llvm::DebugLoc", align 8   ; 6 uses
   %13 = alloca %"class.llvm::MCCFIInstruction", align 8 ; 13 uses
   %14 = alloca %"class.llvm::MCCFIInstruction", align 8 ; 13 uses
   %15 = alloca %"class.llvm::MIMetadata", align 8 ; 5 uses
@@ -605,7 +605,7 @@ _ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread: ; pred
   br label %.loopexit
 
 .loopexit:                                        ; preds = %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit, %_ZN4llvm16MCCFIInstructionD2Ev.exit91, %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread
-  %.sroa.0.0.copyload.i99 = phi ptr [ %i.p, %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread ], [ %.sroa.011.0.copyload, %_ZN4llvm16MCCFIInstructionD2Ev.exit91 ], [ %.sroa.011.0.copyload, %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit ]
+  %.sroa.0.0.copyload.i99 = phi ptr [ %i.p, %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread ], [ %.sroa.011.0.copyload, %_ZN4llvm16MCCFIInstructionD2Ev.exit91 ], [ %.sroa.011.0.copyload, %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit ] ; 3 uses
   %.0 = phi i64 [ %i.hv, %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread ], [ %i.ac, %_ZN4llvm16MCCFIInstructionD2Ev.exit91 ], [ %i.ac, %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit ] ; 2 uses
   br i1 %.not168, label %.critedge, label %.lr.ph182
 
@@ -782,18 +782,19 @@ bb.w:                                             ; preds = %_ZN4llvm16MCCFIInst
 
 bb.x:                                             ; preds = %bb.q, %bb.r
   %i.kl = getelementptr inbounds nuw i8, ptr %.sroa.0161.0180, i64 72
-  %i.km = load i64, ptr %i.kl, align 8, !tbaa !217
+  %i.km = load i64, ptr %i.kl, align 8, !tbaa !217 ; 2 uses
   store i64 %i.km, ptr %12, align 8, !tbaa !217
+  %20 = inttoptr i64 %i.km to ptr
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.w, %.loopexit, %bb.x
+  %.sroa.02.0.copyload = phi ptr [ %20, %bb.x ], [ %.sroa.0.0.copyload.i99, %.loopexit ], [ %.sroa.0.0.copyload.i99, %bb.w ] ; 2 uses
   %.sroa.0161.0174 = phi ptr [ %.sroa.0161.0180, %bb.x ], [ %i.l, %.loopexit ], [ %i.iv, %bb.w ] ; 6 uses
   %.not = icmp eq i64 %.0, 0
   br i1 %.not, label %bb.ac, label %bb.y
 
 bb.y:                                             ; preds = %.critedge
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #12
-  %.sroa.02.0.copyload = load ptr, ptr %12, align 8, !tbaa !217 ; 2 uses
   store ptr %.sroa.02.0.copyload, ptr %18, align 8, !tbaa !217
   %i.kn = getelementptr inbounds nuw i8, ptr %18, i64 8
   %i.ko = getelementptr inbounds nuw i8, ptr %i.j, i64 8

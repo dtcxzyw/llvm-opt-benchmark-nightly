@@ -204,42 +204,14 @@ vector.ph:                                        ; preds = %vector.memcheck
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 10 uses
-  %3 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %4 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %5 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %6 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %7 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %8 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %9 = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.s = getelementptr inbounds nuw [6 x i8], ptr %0, i64 %index
-  %10 = getelementptr i8, ptr %3, i64 2
-  %11 = getelementptr i8, ptr %4, i64 8
-  %12 = getelementptr i8, ptr %5, i64 14
-  %13 = getelementptr i8, ptr %6, i64 20
-  %14 = getelementptr i8, ptr %7, i64 26
-  %15 = getelementptr i8, ptr %8, i64 32
-  %16 = getelementptr i8, ptr %9, i64 38
-  %i.t = getelementptr i8, ptr %i.s, i64 44
-  %17 = load i16, ptr %10, align 1, !alias.scope !272, !noalias !273
-  %18 = load i16, ptr %11, align 1, !alias.scope !272, !noalias !273
-  %19 = load i16, ptr %12, align 1, !alias.scope !272, !noalias !273
-  %20 = load i16, ptr %13, align 1, !alias.scope !272, !noalias !273
-  %21 = load i16, ptr %14, align 1, !alias.scope !272, !noalias !273
-  %22 = load i16, ptr %15, align 1, !alias.scope !272, !noalias !273
-  %23 = load i16, ptr %16, align 1, !alias.scope !272, !noalias !273
-  %24 = load i16, ptr %i.t, align 1, !alias.scope !272, !noalias !273
-  %25 = insertelement <8 x i16> poison, i16 %17, i64 0
-  %26 = insertelement <8 x i16> %25, i16 %18, i64 1
-  %27 = insertelement <8 x i16> %26, i16 %19, i64 2
-  %28 = insertelement <8 x i16> %27, i16 %20, i64 3
-  %29 = insertelement <8 x i16> %28, i16 %21, i64 4
-  %30 = insertelement <8 x i16> %29, i16 %22, i64 5
-  %31 = insertelement <8 x i16> %30, i16 %23, i64 6
-  %32 = insertelement <8 x i16> %31, i16 %24, i64 7
-  %33 = tail call <8 x i16> @llvm.bswap.v8i16(<8 x i16> %32)
+  %i.t = getelementptr i8, ptr %i.s, i64 2
+  %wide.vec = load <24 x i16>, ptr %i.t, align 1, !alias.scope !272, !noalias !273
+  %3 = tail call <24 x i16> @llvm.bswap.v24i16(<24 x i16> %wide.vec)
+  %4 = shufflevector <24 x i16> %3, <24 x i16> poison, <8 x i32> <i32 0, i32 3, i32 6, i32 9, i32 12, i32 15, i32 18, i32 21>
   %i.u = getelementptr [2 x i8], ptr %i.r, i64 %index
-  store <8 x i16> %33, ptr %i.u, align 2, !alias.scope !274, !noalias !275
+  store <8 x i16> %4, ptr %i.u, align 2, !alias.scope !274, !noalias !275
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.v = icmp eq i64 %index.next, %n.vec
   br i1 %i.v, label %scalar.ph.preheader, label %vector.body, !llvm.loop !270
@@ -641,6 +613,9 @@ declare <8 x i16> @llvm.bswap.v8i16(<8 x i16>) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x i16> @llvm.bswap.v4i16(<4 x i16>) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <24 x i16> @llvm.bswap.v24i16(<24 x i16>) #14
 
 attributes #0 = { cold nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }

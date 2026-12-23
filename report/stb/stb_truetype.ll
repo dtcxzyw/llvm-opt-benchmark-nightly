@@ -204,212 +204,120 @@ stbtt_GetGlyphShape.exit:                         ; preds = %bb.br, %stbtt__GetG
   br i1 %i.ox, label %.preheader392, label %bb.cd
 
 .preheader392:                                    ; preds = %stbtt_GetGlyphShape.exit
-  %i.oy = load ptr, ptr %i.a, align 8, !tbaa !61  ; 13 uses
+  %i.oy = load ptr, ptr %i.a, align 8, !tbaa !61  ; 9 uses
   %wide.trip.count = zext nneg i32 %.0.i379 to i64 ; 5 uses
-  %min.iters.check = icmp ult i32 %.0.i379, 9
+  %min.iters.check = icmp ult i32 %.0.i379, 5
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader392
-  %i.oz = and i64 %wide.trip.count, 7             ; 2 uses
+  %i.oz = and i64 %wide.trip.count, 3             ; 2 uses
   %i.pa = icmp eq i64 %i.oz, 0
-  %i.pb = select i1 %i.pa, i64 8, i64 %i.oz
+  %i.pb = select i1 %i.pa, i64 4, i64 %i.oz
   %n.vec = sub nsw i64 %wide.trip.count, %i.pb    ; 2 uses
-  %broadcast.splat = shufflevector <2 x float> %i.oi, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat457 = shufflevector <2 x float> %i.oi, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat459 = shufflevector <2 x float> %i.me, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat461 = shufflevector <2 x float> %i.om, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat463 = shufflevector <2 x float> %i.oj, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat465 = shufflevector <2 x float> %i.oj, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
-  %broadcast.splat467 = shufflevector <2 x float> %i.me, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat469 = shufflevector <2 x float> %i.om, <2 x float> poison, <8 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat = shufflevector <2 x float> %i.oi, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat457 = shufflevector <2 x float> %i.oi, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat459 = shufflevector <2 x float> %i.me, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat461 = shufflevector <2 x float> %i.om, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat463 = shufflevector <2 x float> %i.oj, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat465 = shufflevector <2 x float> %i.oj, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splat467 = shufflevector <2 x float> %i.me, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splat469 = shufflevector <2 x float> %i.om, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 9 uses
-  %5 = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 5 uses
-  %6 = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 14 ; 2 uses
-  %8 = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 28 ; 2 uses
-  %10 = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 42 ; 2 uses
-  %i.pc = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %12 = getelementptr inbounds nuw i8, ptr %i.pc, i64 56 ; 2 uses
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 5 uses
+  %i.pc = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 5 uses
   %i.pd = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %i.pe = getelementptr inbounds nuw i8, ptr %i.pd, i64 70 ; 2 uses
+  %i.pe = getelementptr inbounds nuw i8, ptr %i.pd, i64 14 ; 2 uses
   %i.pf = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %i.pg = getelementptr inbounds nuw i8, ptr %i.pf, i64 84 ; 2 uses
+  %i.pg = getelementptr inbounds nuw i8, ptr %i.pf, i64 28 ; 2 uses
   %i.ph = getelementptr inbounds nuw [14 x i8], ptr %i.oy, i64 %index ; 4 uses
-  %i.pi = getelementptr inbounds nuw i8, ptr %i.ph, i64 98 ; 2 uses
-  %13 = load i16, ptr %5, align 2, !tbaa !66
-  %14 = load i16, ptr %7, align 2, !tbaa !66
-  %15 = load i16, ptr %9, align 2, !tbaa !66
-  %16 = load i16, ptr %11, align 2, !tbaa !66
-  %i.pj = load i16, ptr %12, align 2, !tbaa !66
+  %i.pi = getelementptr inbounds nuw i8, ptr %i.ph, i64 42 ; 2 uses
+  %i.pj = load i16, ptr %i.pc, align 2, !tbaa !66
   %i.pk = load i16, ptr %i.pe, align 2, !tbaa !66
   %i.pl = load i16, ptr %i.pg, align 2, !tbaa !66
   %i.pm = load i16, ptr %i.pi, align 2, !tbaa !66
-  %17 = insertelement <8 x i16> poison, i16 %13, i64 0
-  %18 = insertelement <8 x i16> %17, i16 %14, i64 1
-  %19 = insertelement <8 x i16> %18, i16 %15, i64 2
-  %20 = insertelement <8 x i16> %19, i16 %16, i64 3
-  %21 = insertelement <8 x i16> %20, i16 %i.pj, i64 4
-  %22 = insertelement <8 x i16> %21, i16 %i.pk, i64 5
-  %23 = insertelement <8 x i16> %22, i16 %i.pl, i64 6
-  %24 = insertelement <8 x i16> %23, i16 %i.pm, i64 7
-  %25 = getelementptr inbounds nuw i8, ptr %5, i64 2
-  %26 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %27 = getelementptr inbounds nuw i8, ptr %8, i64 30
-  %28 = getelementptr inbounds nuw i8, ptr %10, i64 44
-  %i.pn = getelementptr inbounds nuw i8, ptr %i.pc, i64 58 ; 2 uses
-  %i.po = getelementptr inbounds nuw i8, ptr %i.pd, i64 72 ; 2 uses
-  %i.pp = getelementptr inbounds nuw i8, ptr %i.pf, i64 86 ; 2 uses
-  %i.pq = getelementptr inbounds nuw i8, ptr %i.ph, i64 100 ; 2 uses
-  %29 = load i16, ptr %25, align 2, !tbaa !67
-  %30 = load i16, ptr %26, align 2, !tbaa !67
-  %31 = load i16, ptr %27, align 2, !tbaa !67
-  %32 = load i16, ptr %28, align 2, !tbaa !67
+  %5 = insertelement <4 x i16> poison, i16 %i.pj, i64 0
+  %6 = insertelement <4 x i16> %5, i16 %i.pk, i64 1
+  %7 = insertelement <4 x i16> %6, i16 %i.pl, i64 2
+  %8 = insertelement <4 x i16> %7, i16 %i.pm, i64 3
+  %i.pn = getelementptr inbounds nuw i8, ptr %i.pc, i64 2
+  %i.po = getelementptr inbounds nuw i8, ptr %i.pd, i64 16
+  %i.pp = getelementptr inbounds nuw i8, ptr %i.pf, i64 30
+  %i.pq = getelementptr inbounds nuw i8, ptr %i.ph, i64 44
   %i.pr = load i16, ptr %i.pn, align 2, !tbaa !67
   %i.ps = load i16, ptr %i.po, align 2, !tbaa !67
   %i.pt = load i16, ptr %i.pp, align 2, !tbaa !67
   %i.pu = load i16, ptr %i.pq, align 2, !tbaa !67
-  %33 = insertelement <8 x i16> poison, i16 %29, i64 0
-  %34 = insertelement <8 x i16> %33, i16 %30, i64 1
-  %35 = insertelement <8 x i16> %34, i16 %31, i64 2
-  %36 = insertelement <8 x i16> %35, i16 %32, i64 3
-  %37 = insertelement <8 x i16> %36, i16 %i.pr, i64 4
-  %38 = insertelement <8 x i16> %37, i16 %i.ps, i64 5
-  %39 = insertelement <8 x i16> %38, i16 %i.pt, i64 6
-  %40 = insertelement <8 x i16> %39, i16 %i.pu, i64 7
-  %41 = sitofp <8 x i16> %24 to <8 x float>       ; 2 uses
-  %42 = sitofp <8 x i16> %40 to <8 x float>       ; 2 uses
-  %43 = fmul nnan <8 x float> %broadcast.splat, %42
-  %44 = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat457, <8 x float> %41, <8 x float> %43)
-  %45 = fadd <8 x float> %broadcast.splat459, %44
-  %46 = fmul <8 x float> %broadcast.splat461, %45
-  %47 = fptosi <8 x float> %46 to <8 x i16>       ; 8 uses
-  %48 = extractelement <8 x i16> %47, i64 4
-  store i16 %48, ptr %12, align 2, !tbaa !66
-  %49 = extractelement <8 x i16> %47, i64 5
-  store i16 %49, ptr %i.pe, align 2, !tbaa !66
-  %50 = extractelement <8 x i16> %47, i64 6
-  store i16 %50, ptr %i.pg, align 2, !tbaa !66
-  %51 = extractelement <8 x i16> %47, i64 7
-  store i16 %51, ptr %i.pi, align 2, !tbaa !66
-  %52 = fmul nnan <8 x float> %broadcast.splat463, %42
-  %53 = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat465, <8 x float> %41, <8 x float> %52)
-  %54 = fadd <8 x float> %broadcast.splat467, %53
-  %55 = fmul <8 x float> %broadcast.splat469, %54
-  %56 = fptosi <8 x float> %55 to <8 x i16>       ; 8 uses
-  %57 = extractelement <8 x i16> %56, i64 4
-  store i16 %57, ptr %i.pn, align 2, !tbaa !67
-  %58 = extractelement <8 x i16> %56, i64 5
-  store i16 %58, ptr %i.po, align 2, !tbaa !67
-  %59 = extractelement <8 x i16> %56, i64 6
-  store i16 %59, ptr %i.pp, align 2, !tbaa !67
-  %60 = extractelement <8 x i16> %56, i64 7
-  store i16 %60, ptr %i.pq, align 2, !tbaa !67
-  %61 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  %62 = getelementptr inbounds nuw i8, ptr %6, i64 18
-  %63 = getelementptr inbounds nuw i8, ptr %8, i64 32
-  %64 = getelementptr inbounds nuw i8, ptr %10, i64 46
-  %i.pv = getelementptr inbounds nuw i8, ptr %i.pc, i64 60 ; 2 uses
-  %i.pw = getelementptr inbounds nuw i8, ptr %i.pd, i64 74 ; 2 uses
-  %i.px = getelementptr inbounds nuw i8, ptr %i.pf, i64 88 ; 2 uses
-  %i.py = getelementptr inbounds nuw i8, ptr %i.ph, i64 102 ; 2 uses
-  %65 = load i16, ptr %61, align 2, !tbaa !68
-  %66 = load i16, ptr %62, align 2, !tbaa !68
-  %67 = load i16, ptr %63, align 2, !tbaa !68
-  %68 = load i16, ptr %64, align 2, !tbaa !68
+  %9 = insertelement <4 x i16> poison, i16 %i.pr, i64 0
+  %10 = insertelement <4 x i16> %9, i16 %i.ps, i64 1
+  %11 = insertelement <4 x i16> %10, i16 %i.pt, i64 2
+  %12 = insertelement <4 x i16> %11, i16 %i.pu, i64 3
+  %13 = sitofp <4 x i16> %8 to <4 x float>        ; 2 uses
+  %14 = sitofp <4 x i16> %12 to <4 x float>       ; 2 uses
+  %15 = fmul nnan <4 x float> %broadcast.splat, %14
+  %16 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat457, <4 x float> %13, <4 x float> %15)
+  %17 = fadd <4 x float> %broadcast.splat459, %16
+  %18 = fmul <4 x float> %broadcast.splat461, %17
+  %19 = fptosi <4 x float> %18 to <4 x i16>       ; 4 uses
+  %20 = fmul nnan <4 x float> %broadcast.splat463, %14
+  %21 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat465, <4 x float> %13, <4 x float> %20)
+  %22 = fadd <4 x float> %broadcast.splat467, %21
+  %23 = fmul <4 x float> %broadcast.splat469, %22
+  %24 = fptosi <4 x float> %23 to <4 x i16>       ; 4 uses
+  %i.pv = getelementptr inbounds nuw i8, ptr %i.pc, i64 4
+  %i.pw = getelementptr inbounds nuw i8, ptr %i.pd, i64 18
+  %i.px = getelementptr inbounds nuw i8, ptr %i.pf, i64 32
+  %i.py = getelementptr inbounds nuw i8, ptr %i.ph, i64 46
   %i.pz = load i16, ptr %i.pv, align 2, !tbaa !68
   %i.qa = load i16, ptr %i.pw, align 2, !tbaa !68
   %i.qb = load i16, ptr %i.px, align 2, !tbaa !68
   %i.qc = load i16, ptr %i.py, align 2, !tbaa !68
-  %69 = insertelement <8 x i16> poison, i16 %65, i64 0
-  %70 = insertelement <8 x i16> %69, i16 %66, i64 1
-  %71 = insertelement <8 x i16> %70, i16 %67, i64 2
-  %72 = insertelement <8 x i16> %71, i16 %68, i64 3
-  %73 = insertelement <8 x i16> %72, i16 %i.pz, i64 4
-  %74 = insertelement <8 x i16> %73, i16 %i.qa, i64 5
-  %75 = insertelement <8 x i16> %74, i16 %i.qb, i64 6
-  %76 = insertelement <8 x i16> %75, i16 %i.qc, i64 7
-  %77 = getelementptr inbounds nuw i8, ptr %5, i64 6
-  %78 = getelementptr inbounds nuw i8, ptr %6, i64 20
-  %79 = getelementptr inbounds nuw i8, ptr %8, i64 34
-  %80 = getelementptr inbounds nuw i8, ptr %10, i64 48
-  %i.qd = getelementptr inbounds nuw i8, ptr %i.pc, i64 62 ; 2 uses
-  %i.qe = getelementptr inbounds nuw i8, ptr %i.pd, i64 76 ; 2 uses
-  %i.qf = getelementptr inbounds nuw i8, ptr %i.pf, i64 90 ; 2 uses
-  %i.qg = getelementptr inbounds nuw i8, ptr %i.ph, i64 104 ; 2 uses
-  %81 = load i16, ptr %77, align 2, !tbaa !69
-  %82 = load i16, ptr %78, align 2, !tbaa !69
-  %83 = load i16, ptr %79, align 2, !tbaa !69
-  %84 = load i16, ptr %80, align 2, !tbaa !69
+  %25 = insertelement <4 x i16> poison, i16 %i.pz, i64 0
+  %26 = insertelement <4 x i16> %25, i16 %i.qa, i64 1
+  %27 = insertelement <4 x i16> %26, i16 %i.qb, i64 2
+  %28 = insertelement <4 x i16> %27, i16 %i.qc, i64 3
+  %i.qd = getelementptr inbounds nuw i8, ptr %i.pc, i64 6
+  %i.qe = getelementptr inbounds nuw i8, ptr %i.pd, i64 20
+  %i.qf = getelementptr inbounds nuw i8, ptr %i.pf, i64 34
+  %i.qg = getelementptr inbounds nuw i8, ptr %i.ph, i64 48
   %i.qh = load i16, ptr %i.qd, align 2, !tbaa !69
   %i.qi = load i16, ptr %i.qe, align 2, !tbaa !69
   %i.qj = load i16, ptr %i.qf, align 2, !tbaa !69
   %i.qk = load i16, ptr %i.qg, align 2, !tbaa !69
-  %85 = insertelement <8 x i16> poison, i16 %81, i64 0
-  %86 = insertelement <8 x i16> %85, i16 %82, i64 1
-  %87 = insertelement <8 x i16> %86, i16 %83, i64 2
-  %88 = insertelement <8 x i16> %87, i16 %84, i64 3
-  %89 = insertelement <8 x i16> %88, i16 %i.qh, i64 4
-  %90 = insertelement <8 x i16> %89, i16 %i.qi, i64 5
-  %91 = insertelement <8 x i16> %90, i16 %i.qj, i64 6
-  %92 = insertelement <8 x i16> %91, i16 %i.qk, i64 7
-  %93 = sitofp <8 x i16> %76 to <8 x float>       ; 2 uses
-  %94 = sitofp <8 x i16> %92 to <8 x float>       ; 2 uses
-  %95 = fmul nnan <8 x float> %broadcast.splat, %94
-  %96 = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat457, <8 x float> %93, <8 x float> %95)
-  %97 = fadd <8 x float> %broadcast.splat459, %96
-  %98 = fmul <8 x float> %broadcast.splat461, %97
-  %99 = fptosi <8 x float> %98 to <8 x i16>       ; 8 uses
-  %100 = extractelement <8 x i16> %99, i64 4
-  store i16 %100, ptr %i.pv, align 2, !tbaa !68
-  %101 = extractelement <8 x i16> %99, i64 5
-  store i16 %101, ptr %i.pw, align 2, !tbaa !68
-  %102 = extractelement <8 x i16> %99, i64 6
-  store i16 %102, ptr %i.px, align 2, !tbaa !68
-  %103 = extractelement <8 x i16> %99, i64 7
-  store i16 %103, ptr %i.py, align 2, !tbaa !68
-  %104 = fmul nnan <8 x float> %broadcast.splat463, %94
-  %105 = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %broadcast.splat465, <8 x float> %93, <8 x float> %104)
-  %106 = fadd <8 x float> %broadcast.splat467, %105
-  %107 = fmul <8 x float> %broadcast.splat469, %106
-  %108 = fptosi <8 x float> %107 to <8 x i16>     ; 8 uses
-  %109 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 0, i32 8, i32 poison, i32 poison>
-  %110 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
-  %i.ql = shufflevector <4 x i16> %109, <4 x i16> %110, <4 x i32> <i32 0, i32 1, i32 4, i32 poison>
-  %111 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
-  %i.qm = shufflevector <4 x i16> %i.ql, <4 x i16> %111, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
-  store <4 x i16> %i.qm, ptr %5, align 2, !tbaa !70
-  %112 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 1, i32 9, i32 poison, i32 poison>
-  %113 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %i.qn = shufflevector <4 x i16> %112, <4 x i16> %113, <4 x i32> <i32 0, i32 1, i32 5, i32 poison>
-  %114 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %i.qo = shufflevector <4 x i16> %i.qn, <4 x i16> %114, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
-  store <4 x i16> %i.qo, ptr %7, align 2, !tbaa !70
-  %115 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 2, i32 10, i32 poison, i32 poison>
-  %116 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 2, i32 poison>
-  %i.qp = shufflevector <4 x i16> %115, <4 x i16> %116, <4 x i32> <i32 0, i32 1, i32 6, i32 poison>
-  %117 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 2, i32 poison>
-  %i.qq = shufflevector <4 x i16> %i.qp, <4 x i16> %117, <4 x i32> <i32 0, i32 1, i32 2, i32 6>
-  store <4 x i16> %i.qq, ptr %9, align 2, !tbaa !70
-  %118 = shufflevector <8 x i16> %47, <8 x i16> %56, <4 x i32> <i32 3, i32 11, i32 poison, i32 poison>
-  %119 = shufflevector <8 x i16> %99, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 3>
-  %i.qr = shufflevector <4 x i16> %118, <4 x i16> %119, <4 x i32> <i32 0, i32 1, i32 7, i32 poison>
-  %120 = shufflevector <8 x i16> %108, <8 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 3>
-  %i.qs = shufflevector <4 x i16> %i.qr, <4 x i16> %120, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
-  store <4 x i16> %i.qs, ptr %11, align 2, !tbaa !70
-  %121 = extractelement <8 x i16> %108, i64 4
-  store i16 %121, ptr %i.qd, align 2, !tbaa !69
-  %122 = extractelement <8 x i16> %108, i64 5
-  store i16 %122, ptr %i.qe, align 2, !tbaa !69
-  %123 = extractelement <8 x i16> %108, i64 6
-  store i16 %123, ptr %i.qf, align 2, !tbaa !69
-  %124 = extractelement <8 x i16> %108, i64 7
-  store i16 %124, ptr %i.qg, align 2, !tbaa !69
-  %index.next = add nuw i64 %index, 8             ; 2 uses
+  %29 = insertelement <4 x i16> poison, i16 %i.qh, i64 0
+  %30 = insertelement <4 x i16> %29, i16 %i.qi, i64 1
+  %31 = insertelement <4 x i16> %30, i16 %i.qj, i64 2
+  %32 = insertelement <4 x i16> %31, i16 %i.qk, i64 3
+  %33 = sitofp <4 x i16> %28 to <4 x float>       ; 2 uses
+  %34 = sitofp <4 x i16> %32 to <4 x float>       ; 2 uses
+  %35 = fmul nnan <4 x float> %broadcast.splat, %34
+  %36 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat457, <4 x float> %33, <4 x float> %35)
+  %37 = fadd <4 x float> %broadcast.splat459, %36
+  %38 = fmul <4 x float> %broadcast.splat461, %37
+  %39 = fptosi <4 x float> %38 to <4 x i16>       ; 4 uses
+  %40 = fmul nnan <4 x float> %broadcast.splat463, %34
+  %41 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat465, <4 x float> %33, <4 x float> %40)
+  %42 = fadd <4 x float> %broadcast.splat467, %41
+  %43 = fmul <4 x float> %broadcast.splat469, %42
+  %44 = fptosi <4 x float> %43 to <4 x i16>       ; 4 uses
+  %45 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 0, i32 4, i32 poison, i32 poison>
+  %i.ql = shufflevector <4 x i16> %45, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 4, i32 poison>
+  %i.qm = shufflevector <4 x i16> %i.ql, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
+  store <4 x i16> %i.qm, ptr %i.pc, align 2, !tbaa !70
+  %46 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 1, i32 5, i32 poison, i32 poison>
+  %i.qn = shufflevector <4 x i16> %46, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 5, i32 poison>
+  %i.qo = shufflevector <4 x i16> %i.qn, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
+  store <4 x i16> %i.qo, ptr %i.pe, align 2, !tbaa !70
+  %47 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 2, i32 6, i32 poison, i32 poison>
+  %i.qp = shufflevector <4 x i16> %47, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 6, i32 poison>
+  %i.qq = shufflevector <4 x i16> %i.qp, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 6>
+  store <4 x i16> %i.qq, ptr %i.pg, align 2, !tbaa !70
+  %48 = shufflevector <4 x i16> %19, <4 x i16> %24, <4 x i32> <i32 3, i32 7, i32 poison, i32 poison>
+  %i.qr = shufflevector <4 x i16> %48, <4 x i16> %39, <4 x i32> <i32 0, i32 1, i32 7, i32 poison>
+  %i.qs = shufflevector <4 x i16> %i.qr, <4 x i16> %44, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
+  store <4 x i16> %i.qs, ptr %i.pi, align 2, !tbaa !70
+  %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.qt = icmp eq i64 %index.next, %n.vec
   br i1 %i.qt, label %scalar.ph.preheader, label %vector.body, !llvm.loop !158
 
@@ -812,16 +720,13 @@ declare void @llvm.assume(i1 noundef) #28
 declare i32 @llvm.bswap.i32(i32) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <8 x float> @llvm.fmuladd.v8f32(<8 x float>, <8 x float>, <8 x float>) #15
+declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #15
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #15

@@ -202,9 +202,9 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
   store i64 %0, ptr %3, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store float %1, ptr %i.f, align 8, !tbaa !115
+  store float %1, ptr %i.f, align 8, !tbaa !117
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store float %2, ptr %i.g, align 4, !tbaa !116
+  store float %2, ptr %i.g, align 4, !tbaa !118
   call void @b2RecWrite_RevoluteJointSetLimits(ptr noundef nonnull %i.e, ptr noundef nonnull %3) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #11
   br label %bb.c
@@ -418,31 +418,31 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load i32, ptr %i.c, align 4, !tbaa !79
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !117  ; 2 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !119  ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 1920
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !118  ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !120  ; 2 uses
   %i.i = sext i32 %i.b to i64
   %i.j = getelementptr inbounds [104 x i8], ptr %i.h, i64 %i.i ; 2 uses
   %i.k = sext i32 %i.d to i64
   %i.l = getelementptr inbounds [104 x i8], ptr %i.h, i64 %i.k ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 1960
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !119  ; 2 uses
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !121  ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  %i.p = load i32, ptr %i.o, align 8, !tbaa !121  ; 2 uses
+  %i.p = load i32, ptr %i.o, align 8, !tbaa !123  ; 2 uses
   %i.q = sext i32 %i.p to i64
   %i.r = getelementptr inbounds [88 x i8], ptr %i.n, i64 %i.q
   %i.s = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  %i.t = load i32, ptr %i.s, align 8, !tbaa !121  ; 2 uses
+  %i.t = load i32, ptr %i.s, align 8, !tbaa !123  ; 2 uses
   %i.u = sext i32 %i.t to i64
   %i.v = getelementptr inbounds [88 x i8], ptr %i.n, i64 %i.u
   %i.w = getelementptr inbounds nuw i8, ptr %i.j, i64 12
-  %i.x = load i32, ptr %i.w, align 4, !tbaa !122  ; 2 uses
+  %i.x = load i32, ptr %i.w, align 4, !tbaa !124  ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.l, i64 12
-  %i.z = load i32, ptr %i.y, align 4, !tbaa !122  ; 2 uses
-  %i.aa = load ptr, ptr %i.r, align 8, !tbaa !132
+  %i.z = load i32, ptr %i.y, align 4, !tbaa !124  ; 2 uses
+  %i.aa = load ptr, ptr %i.r, align 8, !tbaa !134
   %i.ab = sext i32 %i.x to i64
   %i.ac = getelementptr inbounds [96 x i8], ptr %i.aa, i64 %i.ab ; 5 uses
-  %i.ad = load ptr, ptr %i.v, align 8, !tbaa !132
+  %i.ad = load ptr, ptr %i.v, align 8, !tbaa !134
   %i.ae = sext i32 %i.z to i64
   %i.af = getelementptr inbounds [96 x i8], ptr %i.ad, i64 %i.ae ; 5 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.ac, i64 60
@@ -451,9 +451,9 @@ bb.a:
   %i.aj = getelementptr inbounds nuw i8, ptr %i.af, i64 64
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.al = load <2 x float>, ptr %i.ag, align 4, !tbaa !81
-  %i.am = load float, ptr %i.ah, align 4, !tbaa !134
+  %i.am = load float, ptr %i.ah, align 4, !tbaa !136
   %i.an = load <2 x float>, ptr %i.ai, align 4, !tbaa !81
-  %i.ao = load float, ptr %i.aj, align 4, !tbaa !134
+  %i.ao = load float, ptr %i.aj, align 4, !tbaa !136
   %i.ap = shufflevector <2 x float> %i.al, <2 x float> %i.an, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
   store <4 x float> %i.ap, ptr %i.ak, align 4, !tbaa !81
   %i.aq = icmp eq i32 %i.p, 2
@@ -539,7 +539,7 @@ bb.a:
   store float %i.dj, ptr %i.dk, align 4, !tbaa !98
   %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 196
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 116
-  %i.dn = load float, ptr %i.dm, align 4, !tbaa !135 ; 2 uses
+  %i.dn = load float, ptr %i.dm, align 4, !tbaa !137 ; 2 uses
   %i.do = fcmp oeq float %i.dn, 0.000000e+00
   br i1 %i.do, label %b2MakeSoft.exit, label %bb.b
 
@@ -547,7 +547,7 @@ bb.b:                                             ; preds = %bb.a
   %i.dp = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.dq = load float, ptr %i.dp, align 8, !tbaa !99
   %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 120
-  %i.ds = load float, ptr %i.dr, align 4, !tbaa !136
+  %i.ds = load float, ptr %i.dr, align 4, !tbaa !138
   %i.dt = fmul float %i.dn, f0x40C90FDB           ; 2 uses
   %i.du = fmul float %i.ds, 2.000000e+00
   %i.dv = fmul float %i.dt, %i.dq                 ; 2 uses
@@ -568,7 +568,7 @@ b2MakeSoft.exit:                                  ; preds = %bb.a, %bb.b
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 204
   store float %.sroa.5.0.i, ptr %.sroa.4.0..sroa_idx, align 4, !tbaa !81
   %i.ec = getelementptr inbounds nuw i8, ptr %1, i64 188
-  %i.ed = load i8, ptr %i.ec, align 4, !tbaa !137, !range !70, !noundef !71
+  %i.ed = load i8, ptr %i.ec, align 4, !tbaa !139, !range !70, !noundef !71
   %i.ee = icmp eq i8 %i.ed, 0
   br i1 %i.ee, label %bb.c, label %bb.d
 
@@ -590,9 +590,9 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 52
   %i.d = load float, ptr %i.c, align 4, !tbaa !101
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.f = load float, ptr %i.e, align 4, !tbaa !138
+  %i.f = load float, ptr %i.e, align 4, !tbaa !102
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 60
-  %i.h = load float, ptr %i.g, align 4, !tbaa !139
+  %i.h = load float, ptr %i.g, align 4, !tbaa !103
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(32) %2, ptr noundef nonnull align 4 dereferenceable(32) @__const.b2SolveRevoluteJoint.dummyState, i64 32, i1 false)
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 4 uses
@@ -603,7 +603,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !102
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !104
   %i.o = sext i32 %i.k to i64
   %i.p = getelementptr inbounds [32 x i8], ptr %i.n, i64 %i.o
   br label %bb.c
@@ -617,7 +617,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.v = load ptr, ptr %i.u, align 8, !tbaa !102
+  %i.v = load ptr, ptr %i.u, align 8, !tbaa !104
   %i.w = sext i32 %i.s to i64
   %i.x = getelementptr inbounds [32 x i8], ptr %i.v, i64 %i.w
   br label %bb.e
@@ -637,18 +637,18 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   %i.aj = fadd <2 x float> %i.af, %i.ah
   %i.ak = shufflevector <2 x float> %i.aj, <2 x float> %i.ai, <2 x i32> <i32 0, i32 3>
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 100
-  %i.am = load float, ptr %i.al, align 4, !tbaa !103
+  %i.am = load float, ptr %i.al, align 4, !tbaa !105
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %i.ao = load float, ptr %i.an, align 4, !tbaa !104
+  %i.ao = load float, ptr %i.an, align 4, !tbaa !106
   %i.ap = fadd float %i.am, %i.ao
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 108
-  %i.ar = load float, ptr %i.aq, align 4, !tbaa !105
+  %i.ar = load float, ptr %i.aq, align 4, !tbaa !107
   %i.as = fadd float %i.ap, %i.ar
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.au = load float, ptr %i.at, align 4, !tbaa !83
   %i.av = fsub float %i.as, %i.au                 ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.q, i64 12
-  %i.ax = load i32, ptr %i.aw, align 4, !tbaa !107
+  %i.ax = load i32, ptr %i.aw, align 4, !tbaa !109
   %i.ay = and i32 %i.ax, 512
   %.not = icmp eq i32 %i.ay, 0
   br i1 %.not, label %bb.g, label %bb.f
@@ -681,14 +681,14 @@ bb.f:                                             ; preds = %bb.e
   %i.bu = fadd float %i.av, %i.bt
   %i.bv = fmul float %i.f, %i.bu
   %i.bw = getelementptr inbounds nuw i8, ptr %i.q, i64 8 ; 2 uses
-  %i.bx = load float, ptr %i.bw, align 4, !tbaa !108
+  %i.bx = load float, ptr %i.bw, align 4, !tbaa !110
   %i.by = fsub float %i.bx, %i.bv
-  store float %i.by, ptr %i.bw, align 4, !tbaa !108
+  store float %i.by, ptr %i.bw, align 4, !tbaa !110
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %i.bz = getelementptr inbounds nuw i8, ptr %i.y, i64 12
-  %i.ca = load i32, ptr %i.bz, align 4, !tbaa !107
+  %i.ca = load i32, ptr %i.bz, align 4, !tbaa !109
   %i.cb = and i32 %i.ca, 512
   %.not41 = icmp eq i32 %i.cb, 0
   br i1 %.not41, label %bb.i, label %bb.h
@@ -709,9 +709,9 @@ bb.h:                                             ; preds = %bb.g
   %i.cl = fadd float %i.av, %i.ck
   %i.cm = fmul float %i.h, %i.cl
   %i.cn = getelementptr inbounds nuw i8, ptr %i.y, i64 8 ; 2 uses
-  %i.co = load float, ptr %i.cn, align 4, !tbaa !108
+  %i.co = load float, ptr %i.cn, align 4, !tbaa !110
   %i.cp = fadd float %i.co, %i.cm
-  store float %i.cp, ptr %i.cn, align 4, !tbaa !108
+  store float %i.cp, ptr %i.cn, align 4, !tbaa !110
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -726,9 +726,11 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 52
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.d = load float, ptr %i.a, align 4, !tbaa !100 ; 3 uses
-  %i.e = load float, ptr %i.b, align 4, !tbaa !101 ; 2 uses
-  %4 = load <2 x float>, ptr %i.c, align 4, !tbaa !81 ; 12 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %5 = load float, ptr %i.a, align 4, !tbaa !100  ; 3 uses
+  %i.d = load float, ptr %i.b, align 4, !tbaa !101 ; 2 uses
+  %i.e = load float, ptr %i.c, align 4, !tbaa !102 ; 8 uses
+  %6 = load float, ptr %4, align 4, !tbaa !103    ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(32) %3, ptr noundef nonnull align 4 dereferenceable(32) @__const.b2SolveRevoluteJoint.dummyState, i64 32, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 2 uses
@@ -739,7 +741,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !102
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !104
   %i.l = sext i32 %i.h to i64
   %i.m = getelementptr inbounds [32 x i8], ptr %i.k, i64 %i.l
   br label %bb.c
@@ -753,7 +755,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !102
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !104
   %i.t = sext i32 %i.p to i64
   %i.u = getelementptr inbounds [32 x i8], ptr %i.s, i64 %i.t ; 2 uses
   %.sroa.0117.0.copyload.pre = load <2 x float>, ptr %i.u, align 4, !tbaa !81
@@ -764,9 +766,9 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   %i.v = phi ptr [ %i.u, %bb.d ], [ %3, %bb.c ]   ; 5 uses
   %.sroa.0131.0.copyload = load <2 x float>, ptr %i.n, align 4, !tbaa !81 ; 4 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
-  %i.x = load float, ptr %i.w, align 4, !tbaa !108 ; 3 uses
+  %i.x = load float, ptr %i.w, align 4, !tbaa !110 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 8 ; 2 uses
-  %i.z = load float, ptr %i.y, align 4, !tbaa !108 ; 3 uses
+  %i.z = load float, ptr %i.y, align 4, !tbaa !110 ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.n, i64 24 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 160
@@ -800,10 +802,10 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   %shift369 = shufflevector <4 x float> %i.ba, <4 x float> poison, <4 x i32> <i32 poison, i32 poison, i32 3, i32 poison>
   %foldExtExtBinop370 = fadd <4 x float> %shift369, %i.ba
   %i.bc = extractelement <4 x float> %foldExtExtBinop370, i64 2 ; 2 uses
-  %5 = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %4)
-  %i.bd = fcmp oeq float %5, 0.000000e+00         ; 3 uses
+  %7 = fadd float %i.e, %6
+  %i.bd = fcmp oeq float %7, 0.000000e+00         ; 3 uses
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %i.bf = load i8, ptr %i.be, align 4, !tbaa !109, !range !70, !noundef !71
+  %i.bf = load i8, ptr %i.be, align 4, !tbaa !111, !range !70, !noundef !71
   %i.bg = trunc nuw i8 %i.bf to i1
   %.not254 = xor i1 %i.bg, true
   %brmerge = select i1 %.not254, i1 true, i1 %i.bd
@@ -812,7 +814,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.bh = tail call float @b2Atan2(float noundef %i.bb, float noundef %i.bc) #11
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 124
-  %i.bj = load float, ptr %i.bi, align 4, !tbaa !110
+  %i.bj = load float, ptr %i.bi, align 4, !tbaa !112
   %i.bk = fsub float %i.bh, %i.bj                 ; 3 uses
   %i.bl = fcmp olt float %i.bk, -1.000000e+06
   %i.bm = fcmp ogt float %i.bk, 1.000000e+06
@@ -840,16 +842,14 @@ bb.f:                                             ; preds = %bb.e
   %i.ci = fadd float %i.cd, %i.by
   %i.cj = fmul float %i.ch, %i.ci
   %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 100 ; 2 uses
-  %i.cl = load float, ptr %i.ck, align 4, !tbaa !103 ; 2 uses
+  %i.cl = load float, ptr %i.ck, align 4, !tbaa !105 ; 2 uses
   %i.cm = fmul float %i.cc, %i.cl
   %i.cn = fsub float %i.cj, %i.cm                 ; 3 uses
   %i.co = fadd float %i.cl, %i.cn
-  store float %i.co, ptr %i.ck, align 4, !tbaa !103
-  %6 = extractelement <2 x float> %4, i64 0
-  %i.cp = fmul float %6, %i.cn
+  store float %i.co, ptr %i.ck, align 4, !tbaa !105
+  %i.cp = fmul float %i.e, %i.cn
   %i.cq = fsub float %i.x, %i.cp
-  %7 = extractelement <2 x float> %4, i64 1
-  %i.cr = fmul float %7, %i.cn
+  %i.cr = fmul float %6, %i.cn
   %i.cs = fadd float %i.z, %i.cr
   br label %bb.g
 
@@ -871,7 +871,7 @@ bb.h:                                             ; preds = %bb.g
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.db = load float, ptr %i.da, align 4, !tbaa !98
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
-  %i.dd = load float, ptr %i.dc, align 4, !tbaa !104 ; 2 uses
+  %i.dd = load float, ptr %i.dc, align 4, !tbaa !106 ; 2 uses
   %i.de = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.df = load float, ptr %i.de, align 8, !tbaa !99
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 128
@@ -884,13 +884,11 @@ bb.h:                                             ; preds = %bb.g
   %i.dn = fcmp ogt float %i.dk, %i.di
   %i.do = select i1 %i.dn, float %i.di, float %i.dk
   %i.dp = select i1 %i.dm, float %i.dl, float %i.do ; 2 uses
-  store float %i.dp, ptr %i.dc, align 4, !tbaa !104
+  store float %i.dp, ptr %i.dc, align 4, !tbaa !106
   %i.dq = fsub float %i.dp, %i.dd                 ; 2 uses
-  %8 = extractelement <2 x float> %4, i64 0
-  %i.dr = fmul float %8, %i.dq
+  %i.dr = fmul float %i.e, %i.dq
   %i.ds = fsub float %.0, %i.dr
-  %9 = extractelement <2 x float> %4, i64 1
-  %i.dt = fmul float %9, %i.dq
+  %i.dt = fmul float %6, %i.dq
   %i.du = fadd float %.0236, %i.dt
   br label %bb.i
 
@@ -898,7 +896,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   %.1237 = phi float [ %i.du, %bb.h ], [ %.0236, %bb.g ] ; 3 uses
   %.1 = phi float [ %i.ds, %bb.h ], [ %.0, %bb.g ] ; 3 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %0, i64 210
-  %i.dw = load i8, ptr %i.dv, align 2, !tbaa !111, !range !70, !noundef !71
+  %i.dw = load i8, ptr %i.dv, align 2, !tbaa !113, !range !70, !noundef !71
   %i.dx = trunc nuw i8 %i.dw to i1
   %.not259 = xor i1 %i.dx, true
   %brmerge261 = select i1 %.not259, i1 true, i1 %i.bd
@@ -907,7 +905,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.dy = tail call float @b2Atan2(float noundef %i.bb, float noundef %i.bc) #11 ; 2 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %i.ea = load float, ptr %i.dz, align 4, !tbaa !112
+  %i.ea = load float, ptr %i.dz, align 4, !tbaa !114
   %i.eb = fsub float %i.dy, %i.ea                 ; 3 uses
   %i.ec = fcmp ogt float %i.eb, 0.000000e+00
   br i1 %i.ec, label %bb.k, label %bb.l
@@ -937,7 +935,7 @@ bb.n:                                             ; preds = %bb.l, %bb.m, %bb.k
   %.0241 = phi float [ %i.ef, %bb.k ], [ %i.ei, %bb.m ], [ 0.000000e+00, %bb.l ]
   %i.en = fsub float %.1237, %.1
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 108 ; 2 uses
-  %i.ep = load float, ptr %i.eo, align 4, !tbaa !105 ; 3 uses
+  %i.ep = load float, ptr %i.eo, align 4, !tbaa !107 ; 3 uses
   %i.eq = fneg float %.0242
   %i.er = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.es = load float, ptr %i.er, align 4, !tbaa !98 ; 2 uses
@@ -949,16 +947,14 @@ bb.n:                                             ; preds = %bb.l, %bb.m, %bb.k
   %i.ey = fadd float %i.ep, %i.ex                 ; 2 uses
   %i.ez = fcmp ogt float %i.ey, 0.000000e+00
   %i.fa = select i1 %i.ez, float %i.ey, float 0.000000e+00 ; 2 uses
-  store float %i.fa, ptr %i.eo, align 4, !tbaa !105
+  store float %i.fa, ptr %i.eo, align 4, !tbaa !107
   %i.fb = fsub float %i.fa, %i.ep                 ; 2 uses
-  %10 = extractelement <2 x float> %4, i64 0      ; 2 uses
-  %i.fc = fmul float %10, %i.fb
+  %i.fc = fmul float %i.e, %i.fb
   %i.fd = fsub float %.1, %i.fc                   ; 2 uses
-  %11 = extractelement <2 x float> %4, i64 1      ; 2 uses
-  %i.fe = fmul float %11, %i.fb
+  %i.fe = fmul float %6, %i.fb
   %i.ff = fadd float %.1237, %i.fe                ; 2 uses
   %i.fg = getelementptr inbounds nuw i8, ptr %0, i64 140
-  %i.fh = load float, ptr %i.fg, align 4, !tbaa !113
+  %i.fh = load float, ptr %i.fg, align 4, !tbaa !115
   %i.fi = fsub float %i.fh, %i.dy                 ; 3 uses
   %i.fj = fcmp ogt float %i.fi, 0.000000e+00
   br i1 %i.fj, label %bb.o, label %bb.p
@@ -1000,9 +996,9 @@ bb.r:                                             ; preds = %bb.p, %bb.q, %bb.o
   %i.gf = select i1 %i.ge, float %i.gd, float 0.000000e+00 ; 2 uses
   store float %i.gf, ptr %i.fv, align 4, !tbaa !83
   %i.gg = fsub float %i.gf, %i.fw                 ; 2 uses
-  %i.gh = fmul float %10, %i.gg
+  %i.gh = fmul float %i.e, %i.gg
   %i.gi = fadd float %i.fd, %i.gh
-  %i.gj = fmul float %11, %i.gg
+  %i.gj = fmul float %6, %i.gg
   %i.gk = fsub float %i.ff, %i.gj
   br label %bb.s
 
@@ -1078,24 +1074,24 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.io = fneg float %i.in
   %i.ip = extractelement <2 x float> %i.gu, i64 1
   %i.iq = fmul float %i.ip, %i.io
-  %12 = extractelement <2 x float> %4, i64 0
-  %i.ir = fmul float %12, %i.iq
+  %i.ir = fmul float %i.e, %i.iq
   %i.is = extractelement <2 x float> %i.hd, i64 0 ; 2 uses
   %i.it = extractelement <2 x float> %i.hc, i64 1 ; 2 uses
   %i.iu = fmul float %i.it, %i.is
-  %13 = extractelement <2 x float> %4, i64 1      ; 2 uses
-  %i.iv = fmul float %13, %i.iu
+  %i.iv = fmul float %6, %i.iu
   %i.iw = extractelement <2 x float> %i.ij, i64 0
   %i.ix = fneg float %i.iw
-  %i.iy = fadd float %i.d, %i.e
+  %i.iy = fadd float %5, %i.d
   %i.iz = fsub float %i.ir, %i.iv                 ; 3 uses
-  %i.ja = shufflevector <2 x float> %4, <2 x float> poison, <2 x i32> zeroinitializer
+  %8 = insertelement <2 x float> poison, float %i.e, i64 0
+  %i.ja = shufflevector <2 x float> %8, <2 x float> poison, <2 x i32> zeroinitializer
   %i.jb = fmul <2 x float> %i.ja, %i.il
   %i.jc = insertelement <2 x float> poison, float %i.iy, i64 0
   %i.jd = shufflevector <2 x float> %i.jc, <2 x float> poison, <2 x i32> zeroinitializer
   %i.je = fadd <2 x float> %i.jd, %i.jb
-  %14 = shufflevector <2 x float> %4, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %i.jf = fmul <2 x float> %14, %i.im
+  %9 = insertelement <2 x float> poison, float %6, i64 0
+  %10 = shufflevector <2 x float> %9, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.jf = fmul <2 x float> %10, %i.im
   %i.jg = fadd <2 x float> %i.je, %i.jf           ; 3 uses
   %i.jh = fadd <2 x float> %i.hs, %.sroa.025.0    ; 2 uses
   %shift372 = shufflevector <2 x float> %i.jg, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
@@ -1126,17 +1122,17 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.ke = extractelement <2 x float> %i.kc, i64 1 ; 2 uses
   %i.kf = fadd <2 x float> %i.jz, %i.kc
   store <2 x float> %i.kf, ptr %i.f, align 4, !tbaa !81
-  %i.kg = insertelement <2 x float> poison, float %i.e, i64 0
+  %i.kg = insertelement <2 x float> poison, float %i.d, i64 0
   %i.kh = shufflevector <2 x float> %i.kg, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ki = fmul <2 x float> %i.kh, %i.kc
   %i.kj = fadd <2 x float> %.sroa.0117.0.copyload, %i.ki
   %i.kk = fmul float %i.is, %i.ke
   %i.kl = fmul float %i.it, %i.kd
   %i.km = fsub float %i.kk, %i.kl
-  %i.kn = fmul float %13, %i.km
+  %i.kn = fmul float %6, %i.km
   %i.ko = fadd float %.2238, %i.kn
   %i.kp = getelementptr inbounds nuw i8, ptr %i.n, i64 12
-  %i.kq = load i32, ptr %i.kp, align 4, !tbaa !107
+  %i.kq = load i32, ptr %i.kp, align 4, !tbaa !109
   %i.kr = and i32 %i.kq, 512
   %.not = icmp eq i32 %i.kr, 0
   br i1 %.not, label %bb.w, label %bb.v
@@ -1145,29 +1141,29 @@ bb.v:                                             ; preds = %bb.u
   %i.ks = fmul <2 x float> %i.gw, %i.kc           ; 2 uses
   %shift375 = shufflevector <2 x float> %i.ks, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop376 = fsub <2 x float> %shift375, %i.ks
-  %i.kt = fmul float %i.d, %i.kd
+  %11 = extractelement <2 x float> %foldExtExtBinop376, i64 0
+  %i.kt = fmul float %5, %i.kd
   %i.ku = fsub float %.sroa.01.0.vec.extract.i297, %i.kt
   %.sroa.03.0.vec.insert.i = insertelement <2 x float> poison, float %i.ku, i64 0
-  %i.kv = fmul float %i.d, %i.ke
+  %i.kv = fmul float %5, %i.ke
   %i.kw = fsub float %.sroa.01.4.vec.extract.i300, %i.kv
   %.sroa.03.4.vec.insert.i = insertelement <2 x float> %.sroa.03.0.vec.insert.i, float %i.kw, i64 1
-  %foldExtExtBinop378 = fmul <2 x float> %4, %foldExtExtBinop376
-  %15 = extractelement <2 x float> %foldExtExtBinop378, i64 0
-  %i.kx = fsub float %.2, %15
+  %12 = fmul float %i.e, %11
+  %i.kx = fsub float %.2, %12
   store <2 x float> %.sroa.03.4.vec.insert.i, ptr %i.n, align 4, !tbaa !81
-  store float %i.kx, ptr %i.w, align 4, !tbaa !108
+  store float %i.kx, ptr %i.w, align 4, !tbaa !110
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
   %i.ky = getelementptr inbounds nuw i8, ptr %i.v, i64 12
-  %i.kz = load i32, ptr %i.ky, align 4, !tbaa !107
+  %i.kz = load i32, ptr %i.ky, align 4, !tbaa !109
   %i.la = and i32 %i.kz, 512
   %.not253 = icmp eq i32 %i.la, 0
   br i1 %.not253, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   store <2 x float> %i.kj, ptr %i.v, align 4, !tbaa !81
-  store float %i.ko, ptr %i.y, align 4, !tbaa !108
+  store float %i.ko, ptr %i.y, align 4, !tbaa !110
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.w
@@ -1286,15 +1282,15 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 210
-  %i.co = load i8, ptr %i.cn, align 2, !tbaa !111, !range !70, !noundef !71
+  %i.co = load i8, ptr %i.cn, align 2, !tbaa !113, !range !70, !noundef !71
   %i.cp = trunc nuw i8 %i.co to i1
   br i1 %i.cp, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 140
-  %i.cr = load float, ptr %i.cq, align 4, !tbaa !113
+  %i.cr = load float, ptr %i.cq, align 4, !tbaa !115
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 136
-  %i.ct = load float, ptr %i.cs, align 4, !tbaa !112
+  %i.ct = load float, ptr %i.cs, align 4, !tbaa !114
   %i.cu = call <2 x float> @b2ComputeCosSin(float noundef %i.ct) #11 ; 2 uses
   %i.cv = call <2 x float> @b2ComputeCosSin(float noundef %i.cr) #11 ; 2 uses
   %i.cw = load ptr, ptr %i.al, align 8, !tbaa !154
@@ -1337,13 +1333,13 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ee = getelementptr inbounds nuw i8, ptr %1, i64 208
-  %i.ef = load i8, ptr %i.ee, align 4, !tbaa !109, !range !70, !noundef !71
+  %i.ef = load i8, ptr %i.ee, align 4, !tbaa !111, !range !70, !noundef !71
   %i.eg = trunc nuw i8 %i.ef to i1
   br i1 %i.eg, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.eh = getelementptr inbounds nuw i8, ptr %1, i64 124
-  %i.ei = load float, ptr %i.eh, align 4, !tbaa !110
+  %i.ei = load float, ptr %i.eh, align 4, !tbaa !112
   %i.ej = call <2 x float> @b2ComputeCosSin(float noundef %i.ei) #11 ; 2 uses
   %i.ek = load ptr, ptr %i.al, align 8, !tbaa !154
   %i.el = shufflevector <2 x float> %i.af, <2 x float> poison, <2 x i32> zeroinitializer
@@ -1517,44 +1513,44 @@ attributes #11 = { nounwind }
 !99 = !{!95, !56, i64 8}
 !100 = !{!77, !56, i64 48}
 !101 = !{!77, !56, i64 52}
-!102 = !{!95, !86, i64 72}
-!103 = !{!82, !56, i64 8}
-!104 = !{!82, !56, i64 12}
-!105 = !{!82, !56, i64 16}
-!106 = !{!"b2BodyState", !57, i64 0, !56, i64 8, !5, i64 12, !57, i64 16, !74, i64 24}
-!107 = !{!106, !5, i64 12}
-!108 = !{!106, !56, i64 8}
-!109 = !{!82, !63, i64 116}
-!110 = !{!82, !56, i64 32}
-!111 = !{!82, !63, i64 118}
-!112 = !{!82, !56, i64 44}
-!113 = !{!82, !56, i64 48}
-!114 = !{!"", !66, i64 0, !56, i64 8, !56, i64 12}
-!115 = !{!114, !56, i64 8}
-!116 = !{!114, !56, i64 12}
-!117 = !{!95, !84, i64 56}
-!118 = !{!64, !23, i64 1920}
-!119 = !{!64, !25, i64 1960}
-!120 = !{!"b2Body", !8, i64 0, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !5, i64 24, !5, i64 28, !5, i64 32, !5, i64 36, !5, i64 40, !5, i64 44, !5, i64 48, !56, i64 52, !56, i64 56, !56, i64 60, !56, i64 64, !56, i64 68, !5, i64 72, !5, i64 76, !5, i64 80, !5, i64 84, !58, i64 88, !4, i64 90}
-!121 = !{!120, !5, i64 8}
-!122 = !{!120, !5, i64 12}
-!123 = !{!"b2DynamicArray_b2BodySim", !87, i64 0, !5, i64 8, !5, i64 12}
-!124 = !{!"b2DynamicArray_b2BodyState", !86, i64 0, !5, i64 8, !5, i64 12}
-!125 = !{!"p1 _ZTS10b2JointSim", !8, i64 0}
-!126 = !{!"b2DynamicArray_b2JointSim", !125, i64 0, !5, i64 8, !5, i64 12}
-!127 = !{!"p1 _ZTS12b2ContactSim", !8, i64 0}
-!128 = !{!"b2DynamicArray_b2ContactSim", !127, i64 0, !5, i64 8, !5, i64 12}
-!129 = !{!"p1 _ZTS11b2IslandSim", !8, i64 0}
-!130 = !{!"b2DynamicArray_b2IslandSim", !129, i64 0, !5, i64 8, !5, i64 12}
-!131 = !{!"b2SolverSet", !123, i64 0, !124, i64 16, !126, i64 32, !128, i64 48, !130, i64 64, !5, i64 80}
-!132 = !{!131, !87, i64 0}
-!133 = !{!"b2BodySim", !75, i64 0, !57, i64 16, !74, i64 24, !57, i64 32, !57, i64 40, !57, i64 48, !56, i64 56, !56, i64 60, !56, i64 64, !56, i64 68, !56, i64 72, !56, i64 76, !56, i64 80, !56, i64 84, !5, i64 88, !5, i64 92}
-!134 = !{!133, !56, i64 64}
-!135 = !{!82, !56, i64 24}
-!136 = !{!82, !56, i64 28}
-!137 = !{!95, !63, i64 188}
-!138 = !{!77, !56, i64 56}
-!139 = !{!77, !56, i64 60}
+!102 = !{!77, !56, i64 56}
+!103 = !{!77, !56, i64 60}
+!104 = !{!95, !86, i64 72}
+!105 = !{!82, !56, i64 8}
+!106 = !{!82, !56, i64 12}
+!107 = !{!82, !56, i64 16}
+!108 = !{!"b2BodyState", !57, i64 0, !56, i64 8, !5, i64 12, !57, i64 16, !74, i64 24}
+!109 = !{!108, !5, i64 12}
+!110 = !{!108, !56, i64 8}
+!111 = !{!82, !63, i64 116}
+!112 = !{!82, !56, i64 32}
+!113 = !{!82, !63, i64 118}
+!114 = !{!82, !56, i64 44}
+!115 = !{!82, !56, i64 48}
+!116 = !{!"", !66, i64 0, !56, i64 8, !56, i64 12}
+!117 = !{!116, !56, i64 8}
+!118 = !{!116, !56, i64 12}
+!119 = !{!95, !84, i64 56}
+!120 = !{!64, !23, i64 1920}
+!121 = !{!64, !25, i64 1960}
+!122 = !{!"b2Body", !8, i64 0, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !5, i64 24, !5, i64 28, !5, i64 32, !5, i64 36, !5, i64 40, !5, i64 44, !5, i64 48, !56, i64 52, !56, i64 56, !56, i64 60, !56, i64 64, !56, i64 68, !5, i64 72, !5, i64 76, !5, i64 80, !5, i64 84, !58, i64 88, !4, i64 90}
+!123 = !{!122, !5, i64 8}
+!124 = !{!122, !5, i64 12}
+!125 = !{!"b2DynamicArray_b2BodySim", !87, i64 0, !5, i64 8, !5, i64 12}
+!126 = !{!"b2DynamicArray_b2BodyState", !86, i64 0, !5, i64 8, !5, i64 12}
+!127 = !{!"p1 _ZTS10b2JointSim", !8, i64 0}
+!128 = !{!"b2DynamicArray_b2JointSim", !127, i64 0, !5, i64 8, !5, i64 12}
+!129 = !{!"p1 _ZTS12b2ContactSim", !8, i64 0}
+!130 = !{!"b2DynamicArray_b2ContactSim", !129, i64 0, !5, i64 8, !5, i64 12}
+!131 = !{!"p1 _ZTS11b2IslandSim", !8, i64 0}
+!132 = !{!"b2DynamicArray_b2IslandSim", !131, i64 0, !5, i64 8, !5, i64 12}
+!133 = !{!"b2SolverSet", !125, i64 0, !126, i64 16, !128, i64 32, !130, i64 48, !132, i64 64, !5, i64 80}
+!134 = !{!133, !87, i64 0}
+!135 = !{!"b2BodySim", !75, i64 0, !57, i64 16, !74, i64 24, !57, i64 32, !57, i64 40, !57, i64 48, !56, i64 56, !56, i64 60, !56, i64 64, !56, i64 68, !56, i64 72, !56, i64 76, !56, i64 80, !56, i64 84, !5, i64 88, !5, i64 92}
+!136 = !{!135, !56, i64 64}
+!137 = !{!82, !56, i64 24}
+!138 = !{!82, !56, i64 28}
+!139 = !{!95, !63, i64 188}
 !140 = !{!82, !56, i64 104}
 !141 = !{!82, !56, i64 108}
 !142 = !{!82, !56, i64 112}

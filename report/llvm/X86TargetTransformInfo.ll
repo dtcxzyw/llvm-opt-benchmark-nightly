@@ -205,82 +205,124 @@ bb.v:                                             ; preds = %bb.u
   br i1 %i.bs, label %vector.ph343, label %.thread
 
 vector.ph343:                                     ; preds = %bb.v
-  %broadcast.splatinsert344 = insertelement <8 x i32> poison, i32 %3, i64 0
-  %broadcast.splat345 = shufflevector <8 x i32> %broadcast.splatinsert344, <8 x i32> poison, <8 x i32> zeroinitializer ; 8 uses
-  %broadcast.splatinsert346 = insertelement <8 x i16> poison, i16 %i.bm, i64 0
-  %broadcast.splat347 = shufflevector <8 x i16> %broadcast.splatinsert346, <8 x i16> poison, <8 x i32> zeroinitializer ; 8 uses
-  %12 = icmp eq <8 x i32> %broadcast.splat345, <i32 2, i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3>
-  %13 = icmp eq <8 x i16> %broadcast.splat347, <i16 41, i16 49, i16 77, i16 97, i16 43, i16 56, i16 64, i16 82>
-  %14 = and <8 x i1> %12, %13                     ; 2 uses
-  %15 = icmp eq <8 x i32> %broadcast.splat345, <i32 2, i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3>
-  %16 = icmp eq <8 x i16> %broadcast.splat347, <i16 43, i16 62, i16 82, i16 98, i16 47, i16 58, i16 71, i16 84>
-  %17 = and <8 x i1> %15, %16                     ; 2 uses
-  %18 = icmp eq <8 x i32> %broadcast.splat345, <i32 2, i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3>
-  %19 = icmp eq <8 x i16> %broadcast.splat347, <i16 47, i16 63, i16 84, i16 99, i16 48, i16 62, i16 73, i16 94>
-  %20 = and <8 x i1> %18, %19                     ; 2 uses
-  %21 = icmp eq <8 x i32> %broadcast.splat345, <i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3, i32 3>
-  %22 = icmp eq <8 x i16> %broadcast.splat347, <i16 48, i16 64, i16 96, i16 41, i16 49, i16 63, i16 77, i16 96>
-  %23 = and <8 x i1> %21, %22
-  %24 = or <8 x i1> %17, %23
-  %25 = or <8 x i1> %24, %14
-  %26 = or <8 x i1> %25, %20
-  %27 = freeze <8 x i1> %26                       ; 2 uses
-  %28 = bitcast <8 x i1> %27 to i8
-  %.not362 = icmp eq i8 %28, 0
-  br i1 %.not362, label %vector.body.interim351.a, label %vector.early.exit.check353
+  %broadcast.splatinsert344 = insertelement <4 x i32> poison, i32 %3, i64 0
+  %broadcast.splat345 = shufflevector <4 x i32> %broadcast.splatinsert344, <4 x i32> poison, <4 x i32> zeroinitializer ; 16 uses
+  %broadcast.splatinsert346 = insertelement <4 x i16> poison, i16 %i.bm, i64 0
+  %broadcast.splat347 = shufflevector <4 x i16> %broadcast.splatinsert346, <4 x i16> poison, <4 x i32> zeroinitializer ; 16 uses
+  %12 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 2)
+  %13 = icmp eq <4 x i16> %broadcast.splat347, <i16 41, i16 49, i16 77, i16 97>
+  %14 = and <4 x i1> %12, %13                     ; 2 uses
+  %15 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 2)
+  %16 = icmp eq <4 x i16> %broadcast.splat347, <i16 43, i16 62, i16 82, i16 98>
+  %17 = and <4 x i1> %15, %16                     ; 2 uses
+  %18 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 2)
+  %19 = icmp eq <4 x i16> %broadcast.splat347, <i16 47, i16 63, i16 84, i16 99>
+  %20 = and <4 x i1> %18, %19                     ; 2 uses
+  %21 = icmp eq <4 x i32> %broadcast.splat345, <i32 2, i32 2, i32 2, i32 3>
+  %22 = icmp eq <4 x i16> %broadcast.splat347, <i16 48, i16 64, i16 96, i16 41>
+  %23 = and <4 x i1> %21, %22
+  %24 = or <4 x i1> %17, %23
+  %25 = or <4 x i1> %24, %14
+  %26 = or <4 x i1> %25, %20
+  %27 = freeze <4 x i1> %26                       ; 2 uses
+  %28 = bitcast <4 x i1> %27 to i4
+  %.not362 = icmp eq i4 %28, 0
+  br i1 %.not362, label %vector.body.interim351, label %vector.early.exit.check353
 
-vector.body.interim351.a:                         ; preds = %vector.ph343
-  %29 = icmp eq <8 x i32> %broadcast.splat345, <i32 3, i32 4, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6>
-  %30 = icmp eq <8 x i16> %broadcast.splat347, <i16 97, i16 47, i16 58, i16 71, i16 84, i16 98, i16 48, i16 62>
-  %31 = and <8 x i1> %29, %30                     ; 2 uses
-  %32 = icmp eq <8 x i32> %broadcast.splat345, <i32 3, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %33 = icmp eq <8 x i16> %broadcast.splat347, <i16 98, i16 48, i16 62, i16 73, i16 94, i16 41, i16 49, i16 63>
-  %34 = and <8 x i1> %32, %33                     ; 2 uses
-  %35 = icmp eq <8 x i32> %broadcast.splat345, <i32 4, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %36 = icmp eq <8 x i16> %broadcast.splat347, <i16 41, i16 49, i16 63, i16 77, i16 96, i16 43, i16 56, i16 64>
-  %37 = and <8 x i1> %35, %36                     ; 2 uses
-  %38 = icmp eq <8 x i32> %broadcast.splat345, <i32 4, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %39 = icmp eq <8 x i16> %broadcast.splat347, <i16 43, i16 56, i16 64, i16 82, i16 97, i16 47, i16 58, i16 71>
-  %40 = and <8 x i1> %38, %39
-  %41 = or <8 x i1> %34, %40
-  %42 = or <8 x i1> %41, %31
-  %43 = or <8 x i1> %42, %37
-  %44 = freeze <8 x i1> %43                       ; 2 uses
-  %45 = bitcast <8 x i1> %44 to i8
-  %.not362.1.a = icmp eq i8 %45, 0
+vector.body.interim351:                           ; preds = %vector.ph343
+  %29 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 3)
+  %30 = icmp eq <4 x i16> %broadcast.splat347, <i16 43, i16 56, i16 64, i16 82>
+  %31 = and <4 x i1> %29, %30                     ; 2 uses
+  %32 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 3)
+  %33 = icmp eq <4 x i16> %broadcast.splat347, <i16 47, i16 58, i16 71, i16 84>
+  %34 = and <4 x i1> %32, %33                     ; 2 uses
+  %35 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 3)
+  %36 = icmp eq <4 x i16> %broadcast.splat347, <i16 48, i16 62, i16 73, i16 94>
+  %37 = and <4 x i1> %35, %36                     ; 2 uses
+  %38 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 3)
+  %39 = icmp eq <4 x i16> %broadcast.splat347, <i16 49, i16 63, i16 77, i16 96>
+  %40 = and <4 x i1> %38, %39
+  %41 = or <4 x i1> %34, %40
+  %42 = or <4 x i1> %41, %31
+  %43 = or <4 x i1> %42, %37
+  %44 = freeze <4 x i1> %43                       ; 2 uses
+  %45 = bitcast <4 x i1> %44 to i4
+  %.not362.1 = icmp eq i4 %45, 0
+  br i1 %.not362.1, label %vector.body.interim351.1, label %vector.early.exit.check353
+
+vector.body.interim351.1:                         ; preds = %vector.body.interim351
+  %46 = icmp eq <4 x i32> %broadcast.splat345, <i32 3, i32 4, i32 4, i32 4>
+  %47 = icmp eq <4 x i16> %broadcast.splat347, <i16 97, i16 47, i16 58, i16 71>
+  %48 = and <4 x i1> %46, %47                     ; 2 uses
+  %49 = icmp eq <4 x i32> %broadcast.splat345, <i32 3, i32 4, i32 4, i32 4>
+  %50 = icmp eq <4 x i16> %broadcast.splat347, <i16 98, i16 48, i16 62, i16 73>
+  %51 = and <4 x i1> %49, %50                     ; 2 uses
+  %52 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 4)
+  %53 = icmp eq <4 x i16> %broadcast.splat347, <i16 41, i16 49, i16 63, i16 77>
+  %54 = and <4 x i1> %52, %53                     ; 2 uses
+  %55 = icmp eq <4 x i32> %broadcast.splat345, splat (i32 4)
+  %56 = icmp eq <4 x i16> %broadcast.splat347, <i16 43, i16 56, i16 64, i16 82>
+  %57 = and <4 x i1> %55, %56
+  %58 = or <4 x i1> %51, %57
+  %59 = or <4 x i1> %58, %48
+  %60 = or <4 x i1> %59, %54
+  %61 = freeze <4 x i1> %60                       ; 2 uses
+  %62 = bitcast <4 x i1> %61 to i4
+  %.not362.2 = icmp eq i4 %62, 0
+  br i1 %.not362.2, label %vector.body.interim351.a, label %vector.early.exit.check353
+
+vector.body.interim351.a:                         ; preds = %vector.body.interim351.1
+  %63 = icmp eq <4 x i32> %broadcast.splat345, <i32 4, i32 4, i32 6, i32 6>
+  %64 = icmp eq <4 x i16> %broadcast.splat347, <i16 84, i16 98, i16 48, i16 62>
+  %65 = and <4 x i1> %63, %64                     ; 2 uses
+  %66 = icmp eq <4 x i32> %broadcast.splat345, <i32 4, i32 6, i32 6, i32 6>
+  %67 = icmp eq <4 x i16> %broadcast.splat347, <i16 94, i16 41, i16 49, i16 63>
+  %68 = and <4 x i1> %66, %67                     ; 2 uses
+  %69 = icmp eq <4 x i32> %broadcast.splat345, <i32 4, i32 6, i32 6, i32 6>
+  %70 = icmp eq <4 x i16> %broadcast.splat347, <i16 96, i16 43, i16 56, i16 64>
+  %71 = and <4 x i1> %69, %70                     ; 2 uses
+  %72 = icmp eq <4 x i32> %broadcast.splat345, <i32 4, i32 6, i32 6, i32 6>
+  %73 = icmp eq <4 x i16> %broadcast.splat347, <i16 97, i16 47, i16 58, i16 71>
+  %74 = and <4 x i1> %72, %73
+  %75 = or <4 x i1> %68, %74
+  %76 = or <4 x i1> %75, %65
+  %77 = or <4 x i1> %76, %71
+  %78 = freeze <4 x i1> %77                       ; 2 uses
+  %79 = bitcast <4 x i1> %78 to i4
+  %.not362.1.a = icmp eq i4 %79, 0
   br i1 %.not362.1.a, label %.lr.ph.i.i, label %vector.early.exit.check353
 
-vector.early.exit.check353:                       ; preds = %vector.body.interim351.a, %vector.ph343
-  %index349.lcssa = phi i64 [ 0, %vector.ph343 ], [ 8, %vector.body.interim351.a ]
-  %.lcssa376 = phi <8 x i1> [ %14, %vector.ph343 ], [ %31, %vector.body.interim351.a ]
-  %.lcssa374 = phi <8 x i64> [ <i64 6, i64 30, i64 54, i64 78, i64 102, i64 126, i64 150, i64 174>, %vector.ph343 ], [ <i64 198, i64 222, i64 246, i64 270, i64 294, i64 318, i64 342, i64 366>, %vector.body.interim351.a ]
-  %.lcssa372 = phi <8 x i1> [ %17, %vector.ph343 ], [ %34, %vector.body.interim351.a ]
-  %.lcssa370 = phi <8 x i64> [ <i64 12, i64 36, i64 60, i64 84, i64 108, i64 132, i64 156, i64 180>, %vector.ph343 ], [ <i64 204, i64 228, i64 252, i64 276, i64 300, i64 324, i64 348, i64 372>, %vector.body.interim351.a ]
-  %.lcssa368 = phi <8 x i1> [ %20, %vector.ph343 ], [ %37, %vector.body.interim351.a ]
-  %.lcssa366 = phi <8 x i64> [ <i64 18, i64 42, i64 66, i64 90, i64 114, i64 138, i64 162, i64 186>, %vector.ph343 ], [ <i64 210, i64 234, i64 258, i64 282, i64 306, i64 330, i64 354, i64 378>, %vector.body.interim351.a ]
-  %.lcssa = phi <8 x i1> [ %27, %vector.ph343 ], [ %44, %vector.body.interim351.a ]
-  %first.active.lane354 = call i64 @llvm.experimental.cttz.elts.i64.v8i1(<8 x i1> %.lcssa, i1 false) ; 7 uses
-  %i.bt = extractelement <8 x i1> %.lcssa376, i64 %first.active.lane354
+vector.early.exit.check353:                       ; preds = %vector.body.interim351.a, %vector.body.interim351.1, %vector.body.interim351, %vector.ph343
+  %index349.lcssa = phi i64 [ 0, %vector.ph343 ], [ 4, %vector.body.interim351 ], [ 8, %vector.body.interim351.1 ], [ 12, %vector.body.interim351.a ]
+  %.lcssa376 = phi <4 x i1> [ %14, %vector.ph343 ], [ %31, %vector.body.interim351 ], [ %48, %vector.body.interim351.1 ], [ %65, %vector.body.interim351.a ]
+  %.lcssa374 = phi <4 x i64> [ <i64 6, i64 30, i64 54, i64 78>, %vector.ph343 ], [ <i64 102, i64 126, i64 150, i64 174>, %vector.body.interim351 ], [ <i64 198, i64 222, i64 246, i64 270>, %vector.body.interim351.1 ], [ <i64 294, i64 318, i64 342, i64 366>, %vector.body.interim351.a ]
+  %.lcssa372 = phi <4 x i1> [ %17, %vector.ph343 ], [ %34, %vector.body.interim351 ], [ %51, %vector.body.interim351.1 ], [ %68, %vector.body.interim351.a ]
+  %.lcssa370 = phi <4 x i64> [ <i64 12, i64 36, i64 60, i64 84>, %vector.ph343 ], [ <i64 108, i64 132, i64 156, i64 180>, %vector.body.interim351 ], [ <i64 204, i64 228, i64 252, i64 276>, %vector.body.interim351.1 ], [ <i64 300, i64 324, i64 348, i64 372>, %vector.body.interim351.a ]
+  %.lcssa368 = phi <4 x i1> [ %20, %vector.ph343 ], [ %37, %vector.body.interim351 ], [ %54, %vector.body.interim351.1 ], [ %71, %vector.body.interim351.a ]
+  %.lcssa366 = phi <4 x i64> [ <i64 18, i64 42, i64 66, i64 90>, %vector.ph343 ], [ <i64 114, i64 138, i64 162, i64 186>, %vector.body.interim351 ], [ <i64 210, i64 234, i64 258, i64 282>, %vector.body.interim351.1 ], [ <i64 306, i64 330, i64 354, i64 378>, %vector.body.interim351.a ]
+  %.lcssa = phi <4 x i1> [ %27, %vector.ph343 ], [ %44, %vector.body.interim351 ], [ %61, %vector.body.interim351.1 ], [ %78, %vector.body.interim351.a ]
+  %first.active.lane354 = call i64 @llvm.experimental.cttz.elts.i64.v4i1(<4 x i1> %.lcssa, i1 false) ; 7 uses
+  %i.bt = extractelement <4 x i1> %.lcssa376, i64 %first.active.lane354
   br i1 %i.bt, label %vector.early.exit.0360, label %vector.early.exit.check.0355
 
 vector.early.exit.check.0355:                     ; preds = %vector.early.exit.check353
-  %i.bu = extractelement <8 x i1> %.lcssa372, i64 %first.active.lane354
+  %i.bu = extractelement <4 x i1> %.lcssa372, i64 %first.active.lane354
   br i1 %i.bu, label %vector.early.exit.1359, label %vector.early.exit.check.1356
 
 vector.early.exit.check.1356:                     ; preds = %vector.early.exit.check.0355
-  %i.bv = extractelement <8 x i1> %.lcssa368, i64 %first.active.lane354
+  %i.bv = extractelement <4 x i1> %.lcssa368, i64 %first.active.lane354
   br i1 %i.bv, label %vector.early.exit.2358, label %vector.early.exit.3357
 
 vector.early.exit.3357:                           ; preds = %vector.early.exit.check.1356
-  %i.bw = extractelement <8 x i64> %.lcssa366, i64 %first.active.lane354
+  %i.bw = extractelement <4 x i64> %.lcssa366, i64 %first.active.lane354
   br label %_ZN4llvm15CostTableLookupILm71EtEEPKNS_13CostTblEntryTIT0_EERAT__S4_iNS_3MVTE.exit
 
 vector.early.exit.2358:                           ; preds = %vector.early.exit.check.1356
-  %i.bx = extractelement <8 x i64> %.lcssa370, i64 %first.active.lane354
+  %i.bx = extractelement <4 x i64> %.lcssa370, i64 %first.active.lane354
   br label %_ZN4llvm15CostTableLookupILm71EtEEPKNS_13CostTblEntryTIT0_EERAT__S4_iNS_3MVTE.exit.thread325
 
 vector.early.exit.1359:                           ; preds = %vector.early.exit.check.0355
-  %i.by = extractelement <8 x i64> %.lcssa374, i64 %first.active.lane354
+  %i.by = extractelement <4 x i64> %.lcssa374, i64 %first.active.lane354
   br label %_ZN4llvm15CostTableLookupILm71EtEEPKNS_13CostTblEntryTIT0_EERAT__S4_iNS_3MVTE.exit.thread325
 
 vector.early.exit.0360:                           ; preds = %vector.early.exit.check353
@@ -419,82 +461,124 @@ bb.af:                                            ; preds = %bb.u
   br i1 %i.bs, label %vector.ph, label %.thread297
 
 vector.ph:                                        ; preds = %bb.af
-  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %3, i64 0
-  %broadcast.splat = shufflevector <8 x i32> %broadcast.splatinsert, <8 x i32> poison, <8 x i32> zeroinitializer ; 8 uses
-  %broadcast.splatinsert340 = insertelement <8 x i16> poison, i16 %i.bm, i64 0
-  %broadcast.splat341 = shufflevector <8 x i16> %broadcast.splatinsert340, <8 x i16> poison, <8 x i32> zeroinitializer ; 8 uses
-  %46 = icmp eq <8 x i32> %broadcast.splat, <i32 2, i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3>
-  %47 = icmp eq <8 x i16> %broadcast.splat341, <i16 48, i16 64, i16 84, i16 98, i16 47, i16 58, i16 71, i16 84>
-  %48 = and <8 x i1> %46, %47                     ; 2 uses
-  %49 = icmp eq <8 x i32> %broadcast.splat, <i32 2, i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3>
-  %50 = icmp eq <8 x i16> %broadcast.splat341, <i16 49, i16 73, i16 94, i16 99, i16 48, i16 62, i16 73, i16 94>
-  %51 = and <8 x i1> %49, %50                     ; 2 uses
-  %52 = icmp eq <8 x i32> %broadcast.splat, <i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3, i32 3>
-  %53 = icmp eq <8 x i16> %broadcast.splat341, <i16 62, i16 77, i16 96, i16 41, i16 49, i16 63, i16 77, i16 96>
-  %54 = and <8 x i1> %52, %53                     ; 2 uses
-  %55 = icmp eq <8 x i32> %broadcast.splat, <i32 2, i32 2, i32 2, i32 3, i32 3, i32 3, i32 3, i32 3>
-  %56 = icmp eq <8 x i16> %broadcast.splat341, <i16 63, i16 82, i16 97, i16 43, i16 56, i16 64, i16 82, i16 97>
-  %57 = and <8 x i1> %55, %56
-  %58 = or <8 x i1> %51, %57
-  %59 = or <8 x i1> %58, %48
-  %60 = or <8 x i1> %59, %54
-  %61 = freeze <8 x i1> %60                       ; 2 uses
-  %62 = bitcast <8 x i1> %61 to i8
-  %.not361 = icmp eq i8 %62, 0
-  br i1 %.not361, label %vector.body.interim.a, label %vector.early.exit.check
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %3, i64 0
+  %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 16 uses
+  %broadcast.splatinsert340 = insertelement <4 x i16> poison, i16 %i.bm, i64 0
+  %broadcast.splat341 = shufflevector <4 x i16> %broadcast.splatinsert340, <4 x i16> poison, <4 x i32> zeroinitializer ; 16 uses
+  %80 = icmp eq <4 x i32> %broadcast.splat, splat (i32 2)
+  %81 = icmp eq <4 x i16> %broadcast.splat341, <i16 48, i16 64, i16 84, i16 98>
+  %82 = and <4 x i1> %80, %81                     ; 2 uses
+  %83 = icmp eq <4 x i32> %broadcast.splat, splat (i32 2)
+  %84 = icmp eq <4 x i16> %broadcast.splat341, <i16 49, i16 73, i16 94, i16 99>
+  %85 = and <4 x i1> %83, %84                     ; 2 uses
+  %86 = icmp eq <4 x i32> %broadcast.splat, <i32 2, i32 2, i32 2, i32 3>
+  %87 = icmp eq <4 x i16> %broadcast.splat341, <i16 62, i16 77, i16 96, i16 41>
+  %88 = and <4 x i1> %86, %87                     ; 2 uses
+  %89 = icmp eq <4 x i32> %broadcast.splat, <i32 2, i32 2, i32 2, i32 3>
+  %90 = icmp eq <4 x i16> %broadcast.splat341, <i16 63, i16 82, i16 97, i16 43>
+  %91 = and <4 x i1> %89, %90
+  %92 = or <4 x i1> %85, %91
+  %93 = or <4 x i1> %92, %82
+  %94 = or <4 x i1> %93, %88
+  %95 = freeze <4 x i1> %94                       ; 2 uses
+  %96 = bitcast <4 x i1> %95 to i4
+  %.not361 = icmp eq i4 %96, 0
+  br i1 %.not361, label %vector.body.interim, label %vector.early.exit.check
 
-vector.body.interim.a:                            ; preds = %vector.ph
-  %63 = icmp eq <8 x i32> %broadcast.splat, <i32 3, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %64 = icmp eq <8 x i16> %broadcast.splat341, <i16 98, i16 48, i16 62, i16 73, i16 94, i16 41, i16 49, i16 63>
-  %65 = and <8 x i1> %63, %64                     ; 2 uses
-  %66 = icmp eq <8 x i32> %broadcast.splat, <i32 4, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %67 = icmp eq <8 x i16> %broadcast.splat341, <i16 41, i16 49, i16 63, i16 77, i16 96, i16 43, i16 56, i16 64>
-  %68 = and <8 x i1> %66, %67                     ; 2 uses
-  %69 = icmp eq <8 x i32> %broadcast.splat, <i32 4, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %70 = icmp eq <8 x i16> %broadcast.splat341, <i16 43, i16 56, i16 64, i16 82, i16 97, i16 47, i16 58, i16 71>
-  %71 = and <8 x i1> %69, %70                     ; 2 uses
-  %72 = icmp eq <8 x i32> %broadcast.splat, <i32 4, i32 4, i32 4, i32 4, i32 4, i32 6, i32 6, i32 6>
-  %73 = icmp eq <8 x i16> %broadcast.splat341, <i16 47, i16 58, i16 71, i16 84, i16 98, i16 48, i16 62, i16 73>
-  %74 = and <8 x i1> %72, %73
-  %75 = or <8 x i1> %68, %74
-  %76 = or <8 x i1> %75, %65
-  %77 = or <8 x i1> %76, %71
-  %78 = freeze <8 x i1> %77                       ; 2 uses
-  %79 = bitcast <8 x i1> %78 to i8
-  %.not361.1.a = icmp eq i8 %79, 0
+vector.body.interim:                              ; preds = %vector.ph
+  %97 = icmp eq <4 x i32> %broadcast.splat, splat (i32 3)
+  %98 = icmp eq <4 x i16> %broadcast.splat341, <i16 47, i16 58, i16 71, i16 84>
+  %99 = and <4 x i1> %97, %98                     ; 2 uses
+  %100 = icmp eq <4 x i32> %broadcast.splat, splat (i32 3)
+  %101 = icmp eq <4 x i16> %broadcast.splat341, <i16 48, i16 62, i16 73, i16 94>
+  %102 = and <4 x i1> %100, %101                  ; 2 uses
+  %103 = icmp eq <4 x i32> %broadcast.splat, splat (i32 3)
+  %104 = icmp eq <4 x i16> %broadcast.splat341, <i16 49, i16 63, i16 77, i16 96>
+  %105 = and <4 x i1> %103, %104                  ; 2 uses
+  %106 = icmp eq <4 x i32> %broadcast.splat, splat (i32 3)
+  %107 = icmp eq <4 x i16> %broadcast.splat341, <i16 56, i16 64, i16 82, i16 97>
+  %108 = and <4 x i1> %106, %107
+  %109 = or <4 x i1> %102, %108
+  %110 = or <4 x i1> %109, %99
+  %111 = or <4 x i1> %110, %105
+  %112 = freeze <4 x i1> %111                     ; 2 uses
+  %113 = bitcast <4 x i1> %112 to i4
+  %.not361.1 = icmp eq i4 %113, 0
+  br i1 %.not361.1, label %vector.body.interim.1, label %vector.early.exit.check
+
+vector.body.interim.1:                            ; preds = %vector.body.interim
+  %114 = icmp eq <4 x i32> %broadcast.splat, <i32 3, i32 4, i32 4, i32 4>
+  %115 = icmp eq <4 x i16> %broadcast.splat341, <i16 98, i16 48, i16 62, i16 73>
+  %116 = and <4 x i1> %114, %115                  ; 2 uses
+  %117 = icmp eq <4 x i32> %broadcast.splat, splat (i32 4)
+  %118 = icmp eq <4 x i16> %broadcast.splat341, <i16 41, i16 49, i16 63, i16 77>
+  %119 = and <4 x i1> %117, %118                  ; 2 uses
+  %120 = icmp eq <4 x i32> %broadcast.splat, splat (i32 4)
+  %121 = icmp eq <4 x i16> %broadcast.splat341, <i16 43, i16 56, i16 64, i16 82>
+  %122 = and <4 x i1> %120, %121                  ; 2 uses
+  %123 = icmp eq <4 x i32> %broadcast.splat, splat (i32 4)
+  %124 = icmp eq <4 x i16> %broadcast.splat341, <i16 47, i16 58, i16 71, i16 84>
+  %125 = and <4 x i1> %123, %124
+  %126 = or <4 x i1> %119, %125
+  %127 = or <4 x i1> %126, %116
+  %128 = or <4 x i1> %127, %122
+  %129 = freeze <4 x i1> %128                     ; 2 uses
+  %130 = bitcast <4 x i1> %129 to i4
+  %.not361.2 = icmp eq i4 %130, 0
+  br i1 %.not361.2, label %vector.body.interim.a, label %vector.early.exit.check
+
+vector.body.interim.a:                            ; preds = %vector.body.interim.1
+  %131 = icmp eq <4 x i32> %broadcast.splat, <i32 4, i32 6, i32 6, i32 6>
+  %132 = icmp eq <4 x i16> %broadcast.splat341, <i16 94, i16 41, i16 49, i16 63>
+  %133 = and <4 x i1> %131, %132                  ; 2 uses
+  %134 = icmp eq <4 x i32> %broadcast.splat, <i32 4, i32 6, i32 6, i32 6>
+  %135 = icmp eq <4 x i16> %broadcast.splat341, <i16 96, i16 43, i16 56, i16 64>
+  %136 = and <4 x i1> %134, %135                  ; 2 uses
+  %137 = icmp eq <4 x i32> %broadcast.splat, <i32 4, i32 6, i32 6, i32 6>
+  %138 = icmp eq <4 x i16> %broadcast.splat341, <i16 97, i16 47, i16 58, i16 71>
+  %139 = and <4 x i1> %137, %138                  ; 2 uses
+  %140 = icmp eq <4 x i32> %broadcast.splat, <i32 4, i32 6, i32 6, i32 6>
+  %141 = icmp eq <4 x i16> %broadcast.splat341, <i16 98, i16 48, i16 62, i16 73>
+  %142 = and <4 x i1> %140, %141
+  %143 = or <4 x i1> %136, %142
+  %144 = or <4 x i1> %143, %133
+  %145 = or <4 x i1> %144, %139
+  %146 = freeze <4 x i1> %145                     ; 2 uses
+  %147 = bitcast <4 x i1> %146 to i4
+  %.not361.1.a = icmp eq i4 %147, 0
   br i1 %.not361.1.a, label %.lr.ph.i.i190, label %vector.early.exit.check
 
-vector.early.exit.check:                          ; preds = %vector.body.interim.a, %vector.ph
-  %index.lcssa = phi i64 [ 0, %vector.ph ], [ 8, %vector.body.interim.a ] ; 2 uses
-  %.lcssa395 = phi <8 x i1> [ %48, %vector.ph ], [ %65, %vector.body.interim.a ]
-  %.lcssa393 = phi <8 x i64> [ <i64 6, i64 30, i64 54, i64 78, i64 102, i64 126, i64 150, i64 174>, %vector.ph ], [ <i64 198, i64 222, i64 246, i64 270, i64 294, i64 318, i64 342, i64 366>, %vector.body.interim.a ]
-  %.lcssa391 = phi <8 x i1> [ %51, %vector.ph ], [ %68, %vector.body.interim.a ]
-  %.lcssa389 = phi <8 x i64> [ <i64 12, i64 36, i64 60, i64 84, i64 108, i64 132, i64 156, i64 180>, %vector.ph ], [ <i64 204, i64 228, i64 252, i64 276, i64 300, i64 324, i64 348, i64 372>, %vector.body.interim.a ]
-  %.lcssa387 = phi <8 x i1> [ %54, %vector.ph ], [ %71, %vector.body.interim.a ]
-  %.lcssa385 = phi <8 x i64> [ <i64 18, i64 42, i64 66, i64 90, i64 114, i64 138, i64 162, i64 186>, %vector.ph ], [ <i64 210, i64 234, i64 258, i64 282, i64 306, i64 330, i64 354, i64 378>, %vector.body.interim.a ]
-  %.lcssa383 = phi <8 x i1> [ %61, %vector.ph ], [ %78, %vector.body.interim.a ]
-  %first.active.lane = call i64 @llvm.experimental.cttz.elts.i64.v8i1(<8 x i1> %.lcssa383, i1 false) ; 8 uses
-  %i.em = extractelement <8 x i1> %.lcssa395, i64 %first.active.lane
+vector.early.exit.check:                          ; preds = %vector.body.interim.a, %vector.body.interim.1, %vector.body.interim, %vector.ph
+  %index.lcssa = phi i64 [ 0, %vector.ph ], [ 4, %vector.body.interim ], [ 8, %vector.body.interim.1 ], [ 12, %vector.body.interim.a ] ; 2 uses
+  %.lcssa395 = phi <4 x i1> [ %82, %vector.ph ], [ %99, %vector.body.interim ], [ %116, %vector.body.interim.1 ], [ %133, %vector.body.interim.a ]
+  %.lcssa393 = phi <4 x i64> [ <i64 6, i64 30, i64 54, i64 78>, %vector.ph ], [ <i64 102, i64 126, i64 150, i64 174>, %vector.body.interim ], [ <i64 198, i64 222, i64 246, i64 270>, %vector.body.interim.1 ], [ <i64 294, i64 318, i64 342, i64 366>, %vector.body.interim.a ]
+  %.lcssa391 = phi <4 x i1> [ %85, %vector.ph ], [ %102, %vector.body.interim ], [ %119, %vector.body.interim.1 ], [ %136, %vector.body.interim.a ]
+  %.lcssa389 = phi <4 x i64> [ <i64 12, i64 36, i64 60, i64 84>, %vector.ph ], [ <i64 108, i64 132, i64 156, i64 180>, %vector.body.interim ], [ <i64 204, i64 228, i64 252, i64 276>, %vector.body.interim.1 ], [ <i64 300, i64 324, i64 348, i64 372>, %vector.body.interim.a ]
+  %.lcssa387 = phi <4 x i1> [ %88, %vector.ph ], [ %105, %vector.body.interim ], [ %122, %vector.body.interim.1 ], [ %139, %vector.body.interim.a ]
+  %.lcssa385 = phi <4 x i64> [ <i64 18, i64 42, i64 66, i64 90>, %vector.ph ], [ <i64 114, i64 138, i64 162, i64 186>, %vector.body.interim ], [ <i64 210, i64 234, i64 258, i64 282>, %vector.body.interim.1 ], [ <i64 306, i64 330, i64 354, i64 378>, %vector.body.interim.a ]
+  %.lcssa383 = phi <4 x i1> [ %95, %vector.ph ], [ %112, %vector.body.interim ], [ %129, %vector.body.interim.1 ], [ %146, %vector.body.interim.a ]
+  %first.active.lane = call i64 @llvm.experimental.cttz.elts.i64.v4i1(<4 x i1> %.lcssa383, i1 false) ; 8 uses
+  %i.em = extractelement <4 x i1> %.lcssa395, i64 %first.active.lane
   br i1 %i.em, label %vector.early.exit.0, label %vector.early.exit.check.0
 
 vector.early.exit.check.0:                        ; preds = %vector.early.exit.check
-  %i.en = extractelement <8 x i1> %.lcssa391, i64 %first.active.lane
+  %i.en = extractelement <4 x i1> %.lcssa391, i64 %first.active.lane
   br i1 %i.en, label %vector.early.exit.1, label %vector.early.exit.check.1
 
 vector.early.exit.check.1:                        ; preds = %vector.early.exit.check.0
-  %i.eo = extractelement <8 x i1> %.lcssa387, i64 %first.active.lane
+  %i.eo = extractelement <4 x i1> %.lcssa387, i64 %first.active.lane
   br i1 %i.eo, label %vector.early.exit.2, label %vector.early.exit.3
 
 vector.early.exit.3:                              ; preds = %vector.early.exit.check.1
-  %i.ep = extractelement <8 x i64> %.lcssa385, i64 %first.active.lane
+  %i.ep = extractelement <4 x i64> %.lcssa385, i64 %first.active.lane
   br label %_ZN4llvm15CostTableLookupILm69EtEEPKNS_13CostTblEntryTIT0_EERAT__S4_iNS_3MVTE.exit.thread
 
 vector.early.exit.2:                              ; preds = %vector.early.exit.check.1
-  %i.eq = extractelement <8 x i64> %.lcssa389, i64 %first.active.lane
+  %i.eq = extractelement <4 x i64> %.lcssa389, i64 %first.active.lane
   br label %_ZN4llvm15CostTableLookupILm69EtEEPKNS_13CostTblEntryTIT0_EERAT__S4_iNS_3MVTE.exit.thread
 
 vector.early.exit.1:                              ; preds = %vector.early.exit.check.0
-  %i.er = extractelement <8 x i64> %.lcssa393, i64 %first.active.lane
+  %i.er = extractelement <4 x i64> %.lcssa393, i64 %first.active.lane
   %i.es = add i64 %index.lcssa, %first.active.lane
   %i.et = mul i64 %i.es, 24
   %i.eu = icmp eq i64 %i.et, 408
@@ -897,11 +981,11 @@ declare i64 @llvm.smax.i64(i64, i64) #14
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.uadd.sat.i64(i64, i64) #14
 
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.experimental.cttz.elts.i64.v8i1(<8 x i1>, i1 immarg) #13
-
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #14
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.experimental.cttz.elts.i64.v4i1(<4 x i1>, i1 immarg) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i64> @llvm.ctpop.v2i64(<2 x i64>) #14

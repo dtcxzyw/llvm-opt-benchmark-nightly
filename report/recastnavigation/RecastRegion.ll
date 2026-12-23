@@ -205,8 +205,8 @@ bb.bn:                                            ; preds = %bb.bm
   br i1 %min.iters.check876, label %scalar.ph875.preheader, label %vector.ph877
 
 vector.ph877:                                     ; preds = %bb.bn
-  %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %i.aka, i64 0
-  %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer
+  %broadcast.splatinsert = insertelement <4 x i16> poison, i16 %i.aka, i64 0
+  %broadcast.splat = shufflevector <4 x i16> %broadcast.splatinsert, <4 x i16> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body879
 
 vector.body879:                                   ; preds = %pred.store.continue896, %vector.ph877
@@ -231,20 +231,21 @@ vector.body879:                                   ; preds = %pred.store.continue
   %i.aks = load i16, ptr %i.akk, align 4, !tbaa !103
   %i.akt = load i16, ptr %i.akl, align 4, !tbaa !103
   %i.aku = load i16, ptr %i.akm, align 4, !tbaa !103
-  %7 = load i16, ptr %i.akn, align 4, !tbaa !103
-  %8 = load i16, ptr %i.ako, align 4, !tbaa !103
-  %9 = load i16, ptr %i.akp, align 4, !tbaa !103
-  %i.akv = load i16, ptr %i.akq, align 4, !tbaa !103
-  %10 = insertelement <8 x i16> poison, i16 %i.akr, i64 0
-  %11 = insertelement <8 x i16> %10, i16 %i.aks, i64 1
-  %12 = insertelement <8 x i16> %11, i16 %i.akt, i64 2
-  %13 = insertelement <8 x i16> %12, i16 %i.aku, i64 3
-  %14 = insertelement <8 x i16> %13, i16 %7, i64 4
-  %15 = insertelement <8 x i16> %14, i16 %8, i64 5
-  %16 = insertelement <8 x i16> %15, i16 %9, i64 6
-  %17 = insertelement <8 x i16> %16, i16 %i.akv, i64 7
-  %18 = icmp eq <8 x i16> %17, %broadcast.splat   ; 8 uses
-  %i.akw = extractelement <8 x i1> %18, i64 0
+  %7 = insertelement <4 x i16> poison, i16 %i.akr, i64 0
+  %8 = insertelement <4 x i16> %7, i16 %i.aks, i64 1
+  %9 = insertelement <4 x i16> %8, i16 %i.akt, i64 2
+  %10 = insertelement <4 x i16> %9, i16 %i.aku, i64 3
+  %i.akv = load i16, ptr %i.akn, align 4, !tbaa !103
+  %11 = load i16, ptr %i.ako, align 4, !tbaa !103
+  %12 = load i16, ptr %i.akp, align 4, !tbaa !103
+  %13 = load i16, ptr %i.akq, align 4, !tbaa !103
+  %14 = insertelement <4 x i16> poison, i16 %i.akv, i64 0
+  %15 = insertelement <4 x i16> %14, i16 %11, i64 1
+  %16 = insertelement <4 x i16> %15, i16 %12, i64 2
+  %17 = insertelement <4 x i16> %16, i16 %13, i64 3
+  %18 = icmp eq <4 x i16> %10, %broadcast.splat   ; 4 uses
+  %19 = icmp eq <4 x i16> %17, %broadcast.splat   ; 4 uses
+  %i.akw = extractelement <4 x i1> %18, i64 0
   br i1 %i.akw, label %pred.store.if881, label %pred.store.continue882
 
 pred.store.if881:                                 ; preds = %vector.body879
@@ -252,7 +253,7 @@ pred.store.if881:                                 ; preds = %vector.body879
   br label %pred.store.continue882
 
 pred.store.continue882:                           ; preds = %pred.store.if881, %vector.body879
-  %i.akx = extractelement <8 x i1> %18, i64 1
+  %i.akx = extractelement <4 x i1> %18, i64 1
   br i1 %i.akx, label %pred.store.if883, label %pred.store.continue884
 
 pred.store.if883:                                 ; preds = %pred.store.continue882
@@ -260,7 +261,7 @@ pred.store.if883:                                 ; preds = %pred.store.continue
   br label %pred.store.continue884
 
 pred.store.continue884:                           ; preds = %pred.store.if883, %pred.store.continue882
-  %i.aky = extractelement <8 x i1> %18, i64 2
+  %i.aky = extractelement <4 x i1> %18, i64 2
   br i1 %i.aky, label %pred.store.if885, label %pred.store.continue886
 
 pred.store.if885:                                 ; preds = %pred.store.continue884
@@ -268,7 +269,7 @@ pred.store.if885:                                 ; preds = %pred.store.continue
   br label %pred.store.continue886
 
 pred.store.continue886:                           ; preds = %pred.store.if885, %pred.store.continue884
-  %i.akz = extractelement <8 x i1> %18, i64 3
+  %i.akz = extractelement <4 x i1> %18, i64 3
   br i1 %i.akz, label %pred.store.if887, label %pred.store.continue888
 
 pred.store.if887:                                 ; preds = %pred.store.continue886
@@ -276,7 +277,7 @@ pred.store.if887:                                 ; preds = %pred.store.continue
   br label %pred.store.continue888
 
 pred.store.continue888:                           ; preds = %pred.store.if887, %pred.store.continue886
-  %i.ala = extractelement <8 x i1> %18, i64 4
+  %i.ala = extractelement <4 x i1> %19, i64 0
   br i1 %i.ala, label %pred.store.if889, label %pred.store.continue890
 
 pred.store.if889:                                 ; preds = %pred.store.continue888
@@ -284,7 +285,7 @@ pred.store.if889:                                 ; preds = %pred.store.continue
   br label %pred.store.continue890
 
 pred.store.continue890:                           ; preds = %pred.store.if889, %pred.store.continue888
-  %i.alb = extractelement <8 x i1> %18, i64 5
+  %i.alb = extractelement <4 x i1> %19, i64 1
   br i1 %i.alb, label %pred.store.if891, label %pred.store.continue892
 
 pred.store.if891:                                 ; preds = %pred.store.continue890
@@ -292,7 +293,7 @@ pred.store.if891:                                 ; preds = %pred.store.continue
   br label %pred.store.continue892
 
 pred.store.continue892:                           ; preds = %pred.store.if891, %pred.store.continue890
-  %i.alc = extractelement <8 x i1> %18, i64 6
+  %i.alc = extractelement <4 x i1> %19, i64 2
   br i1 %i.alc, label %pred.store.if893, label %pred.store.continue894
 
 pred.store.if893:                                 ; preds = %pred.store.continue892
@@ -300,7 +301,7 @@ pred.store.if893:                                 ; preds = %pred.store.continue
   br label %pred.store.continue894
 
 pred.store.continue894:                           ; preds = %pred.store.if893, %pred.store.continue892
-  %i.ald = extractelement <8 x i1> %18, i64 7
+  %i.ald = extractelement <4 x i1> %19, i64 3
   br i1 %i.ald, label %pred.store.if895, label %pred.store.continue896
 
 pred.store.if895:                                 ; preds = %pred.store.continue894
