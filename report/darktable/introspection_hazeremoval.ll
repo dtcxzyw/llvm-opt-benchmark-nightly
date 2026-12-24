@@ -113,7 +113,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree nounwind willreturn memory(argmem: write, inaccessiblemem: readwrite, errnomem: write) uwtable
 define void @init_pipe(ptr nofree noundef readnone captures(none) %0, ptr nofree noundef readnone captures(none) %1, ptr nofree noundef writeonly captures(none) initializes((16, 24)) %2) local_unnamed_addr #4 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(16) ptr @calloc(i64 noundef 1, i64 noundef 16) #22
+  %i.a = tail call noalias dereferenceable_or_null(16) ptr @calloc(i64 noundef 1, i64 noundef 16) #23
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16
   store ptr %i.a, ptr %i.b, align 16, !tbaa !29
   ret void
@@ -144,7 +144,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #23 ; 3 uses
+  %i.a = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #24 ; 3 uses
   %i.b = load i64, ptr %1, align 4
   store i64 %i.b, ptr %i.a, align 4
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -152,7 +152,7 @@ bb.b:                                             ; preds = %bb.a
   br label %.sink.split
 
 bb.c:                                             ; preds = %bb.a
-  %i.d = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #23 ; 2 uses
+  %i.d = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #24 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.d, ptr noundef nonnull align 4 dereferenceable(12) %1, i64 12, i1 false)
   br label %.sink.split
 
@@ -179,7 +179,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 ; Function Attrs: mustprogress nofree nounwind willreturn memory(write, inaccessiblemem: readwrite, target_mem: none) uwtable
 define void @init_global(ptr nofree noundef writeonly captures(none) initializes((520, 528)) %0) local_unnamed_addr #11 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(24) ptr @malloc(i64 noundef 24) #23 ; 4 uses
+  %i.a = tail call noalias dereferenceable_or_null(24) ptr @malloc(i64 noundef 24) #24 ; 4 uses
   store <4 x i32> splat (i32 -999), ptr %i.a, align 4, !tbaa !33
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i32 -999, ptr %i.b, align 4, !tbaa !58
@@ -506,7 +506,7 @@ _partition.exit:                                  ; preds = %bb.s, %_partition.e
 define void @process(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #14 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 132
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !77
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !83
   %i.c = tail call i32 @dt_iop_have_required_input_format(i32 noundef 4, ptr noundef %0, i32 noundef %i.b, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) #21
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.ae, label %bb.b
@@ -517,12 +517,13 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.g = load ptr, ptr %i.f, align 16, !tbaa !29  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !78   ; 3 uses
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !84   ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 12
-  %i.k = load i32, ptr %i.j, align 4, !tbaa !79   ; 2 uses
+  %i.k = load i32, ptr %i.j, align 4, !tbaa !85   ; 2 uses
   %i.l = sext i32 %i.i to i64                     ; 8 uses
   %i.m = sext i32 %i.k to i64                     ; 9 uses
-  %i.n = mul nsw i64 %i.m, %i.l                   ; 27 uses
+  %i.n = mul nsw i64 %i.m, %i.l
+  %.fr = freeze i64 %i.n                          ; 29 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.g, i64 12
   %i.p = load i32, ptr %i.o, align 4, !tbaa !32
   %.not126 = icmp eq i32 %i.p, 0
@@ -530,16 +531,16 @@ bb.b:                                             ; preds = %bb.a
 
 ._crit_edge196:                                   ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre195.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !80
+  %.pre195.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !86
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.r = load float, ptr %i.q, align 4, !tbaa !81
+  %i.r = load float, ptr %i.q, align 4, !tbaa !87
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !80   ; 3 uses
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !86   ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 152
-  %i.v = load float, ptr %i.u, align 8, !tbaa !96
+  %i.v = load float, ptr %i.u, align 8, !tbaa !102
   %i.w = fdiv reassoc nsz arcp contract afn float %i.r, %i.v ; 3 uses
   %i.x = fcmp reassoc nsz arcp contract afn ult float %i.w, 0.000000e+00
   br i1 %i.x, label %bb.e, label %bb.d
@@ -560,27 +561,27 @@ bb.e:                                             ; preds = %._crit_edge196, %bb
   %i.ae = tail call reassoc nsz arcp contract afn float @llvm.ceil.f32(float %i.ad)
   %i.af = fptosi float %i.ae to i32
   %i.ag = add nuw nsw i32 %i.af, 3
-  %i.ah = load float, ptr %i.g, align 4, !tbaa !97 ; 4 uses
+  %i.ah = load float, ptr %i.g, align 4, !tbaa !103 ; 4 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.g, i64 4
-  %i.aj = load float, ptr %i.ai, align 4, !tbaa !98
+  %i.aj = load float, ptr %i.ai, align 4, !tbaa !104
   %i.ak = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.al = load i32, ptr %i.ak, align 4, !tbaa !31 ; 3 uses
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 664 ; 3 uses
-  %i.an = load ptr, ptr %i.am, align 8, !tbaa !99
-  %i.ao = load i32, ptr %i.an, align 16, !tbaa !116
+  %i.an = load ptr, ptr %i.am, align 8, !tbaa !105
+  %i.ao = load i32, ptr %i.an, align 16, !tbaa !122
   %i.ap = icmp eq i32 %i.ao, 0
   %i.aq = icmp eq ptr %i.e, null
   %.not132 = select i1 %i.ap, i1 true, i1 %i.aq
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
-  %i.as = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 64), align 8, !tbaa !154
+  %i.as = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 64), align 8, !tbaa !160
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 2616
-  %i.au = load i32, ptr %i.at, align 8, !tbaa !155
+  %i.au = load i32, ptr %i.at, align 8, !tbaa !161
   %i.av = icmp ne i32 %i.au, 0                    ; 3 uses
   br i1 %.not132, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.aw = getelementptr i8, ptr %.pre195, i64 644
-  %.val = load i32, ptr %i.aw, align 4, !tbaa !156 ; 3 uses
+  %.val = load i32, ptr %i.aw, align 4, !tbaa !162 ; 3 uses
   %i.ax = and i32 %.val, 2
   %i.ay = icmp ne i32 %i.ax, 0
   %i.az = and i1 %i.av, %i.ay
@@ -602,10 +603,10 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not133, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.bk = load ptr, ptr %i.am, align 8, !tbaa !99
-  %i.bl = load ptr, ptr %i.ar, align 8, !tbaa !80
+  %i.bk = load ptr, ptr %i.am, align 8, !tbaa !105
+  %i.bl = load ptr, ptr %i.ar, align 8, !tbaa !86
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 480
-  %i.bn = load i32, ptr %i.bm, align 16, !tbaa !157
+  %i.bn = load i32, ptr %i.bm, align 16, !tbaa !163
   %i.bo = sitofp reassoc nsz arcp contract afn i32 %i.bn to double
   %i.bp = tail call i32 @dt_dev_sync_pixelpipe_hash(ptr noundef %i.bk, ptr noundef %i.bl, double noundef %i.bo, i32 noundef 3, ptr noundef nonnull %i.bf, ptr noundef nonnull %i.bh) #21
   %.not134 = icmp eq i32 %i.bp, 0
@@ -625,7 +626,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   %i.bw = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   %i.bx = load float, ptr %i.bw, align 16, !tbaa !52
   %i.by = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.bf) #21 ; 0 uses
-  %.pre = load ptr, ptr %i.ar, align 8, !tbaa !80
+  %.pre = load ptr, ptr %i.ar, align 8, !tbaa !86
   br label %.thread
 
 .thread:                                          ; preds = %bb.e, %bb.j, %bb.f
@@ -635,7 +636,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   %.0121 = phi nsz float [ +qnan, %bb.f ], [ %i.bx, %bb.j ], [ +qnan, %bb.e ] ; 2 uses
   %i.cb = phi <2 x float> [ splat (float +qnan), %bb.f ], [ %i.bt, %bb.j ], [ splat (float +qnan), %bb.e ]
   %i.cc = getelementptr i8, ptr %i.bz, i64 644
-  %.val141 = load i32, ptr %i.cc, align 4, !tbaa !156
+  %.val141 = load i32, ptr %i.cc, align 4, !tbaa !162
   %i.cd = and i32 %.val141, 512
   %i.ce = icmp eq i32 %i.cd, 0
   %or.cond5 = or i1 %i.av, %i.ce
@@ -653,14 +654,14 @@ bb.l:                                             ; preds = %bb.k, %.thread
 bb.m:                                             ; preds = %bb.l
   %i.ch = shl nsw i64 %i.l, 2
   %i.ci = mul i64 %i.ch, %i.m                     ; 2 uses
-  %i.cj = tail call ptr @dt_alloc_aligned(i64 noundef %i.ci) #21 ; 19 uses
+  %i.cj = tail call ptr @dt_alloc_aligned(i64 noundef %i.ci) #21 ; 22 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.cj, i64 64) ]
   %.sroa.2.8.insert.ext.i.i = zext i32 %i.i to i64
-  %.not.i.i = icmp eq i64 %i.n, 0                 ; 3 uses
+  %.not.i.i = icmp eq i64 %.fr, 0                 ; 3 uses
   br i1 %.not.i.i, label %_dark_channel.exit.i, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %bb.m
-  %min.iters.check = icmp ult i64 %i.n, 9
+  %min.iters.check = icmp ult i64 %.fr, 9
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader240, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.preheader
@@ -676,17 +677,17 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.preheade
   br i1 %found.conflict, label %.lr.ph.i.i.preheader240, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %i.cq = and i64 %i.n, 7                         ; 2 uses
+  %i.cq = and i64 %.fr, 7                         ; 2 uses
   %i.cr = icmp eq i64 %i.cq, 0
   %i.cs = select i1 %i.cr, i64 8, i64 %i.cq
-  %n.vec = sub i64 %i.n, %i.cs                    ; 2 uses
+  %n.vec = sub i64 %.fr, %i.cs                    ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.ct = shl i64 %index, 4
   %i.cu = getelementptr inbounds nuw i8, ptr %2, i64 %i.ct
-  %wide.vec = load <32 x float>, ptr %i.cu, align 4, !tbaa !53, !alias.scope !158 ; 3 uses
+  %wide.vec = load <32 x float>, ptr %i.cu, align 4, !tbaa !53, !alias.scope !164 ; 3 uses
   %strided.vec = shufflevector <32 x float> %wide.vec, <32 x float> poison, <8 x i32> <i32 0, i32 4, i32 8, i32 12, i32 16, i32 20, i32 24, i32 28> ; 2 uses
   %strided.vec208 = shufflevector <32 x float> %wide.vec, <32 x float> poison, <8 x i32> <i32 1, i32 5, i32 9, i32 13, i32 17, i32 21, i32 25, i32 29> ; 2 uses
   %strided.vec209 = shufflevector <32 x float> %wide.vec, <32 x float> poison, <8 x i32> <i32 2, i32 6, i32 10, i32 14, i32 18, i32 22, i32 26, i32 30> ; 2 uses
@@ -695,14 +696,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.cx = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.cw, %strided.vec209
   %i.cy = select reassoc nsz arcp contract afn <8 x i1> %i.cx, <8 x float> %i.cw, <8 x float> %strided.vec209
   %i.cz = getelementptr inbounds nuw [4 x i8], ptr %i.cj, i64 %index
-  store <8 x float> %i.cy, ptr %i.cz, align 32, !tbaa !53, !alias.scope !159, !noalias !158
+  store <8 x float> %i.cy, ptr %i.cz, align 32, !tbaa !53, !alias.scope !165, !noalias !164
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.da = icmp eq i64 %index.next, %n.vec
   br i1 %i.da, label %.lr.ph.i.i.preheader240, label %vector.body, !llvm.loop !66
 
 .lr.ph.i.i.preheader240:                          ; preds = %vector.body, %vector.memcheck, %.lr.ph.i.i.preheader
   %.025.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph.i.i.preheader ], [ %n.vec, %vector.body ] ; 4 uses
-  %i.db = sub i64 %i.n, %.025.i.i.ph
+  %i.db = sub i64 %.fr, %.025.i.i.ph
   %xtraiter = and i64 %i.db, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
@@ -730,7 +731,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 .lr.ph.i.i.prol.loopexit:                         ; preds = %.lr.ph.i.i.prol, %.lr.ph.i.i.preheader240
   %.025.i.i.unr = phi i64 [ %.025.i.i.ph, %.lr.ph.i.i.preheader240 ], [ %i.dl, %.lr.ph.i.i.prol ]
-  %i.dm = sub i64 %.025.i.i.ph, %i.n
+  %i.dm = sub i64 %.025.i.i.ph, %.fr
   %i.dn = icmp ugt i64 %i.dm, -4
   br i1 %i.dn, label %_dark_channel.exit.i, label %.lr.ph.i.i
 
@@ -792,26 +793,26 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.fa = getelementptr inbounds nuw [4 x i8], ptr %i.cj, i64 %i.er
   store float %spec.select.i.i.3, ptr %i.fa, align 4, !tbaa !53
   %i.fb = add nuw i64 %.025.i.i, 4                ; 2 uses
-  %exitcond.not.i.i.3 = icmp eq i64 %i.fb, %i.n
+  %exitcond.not.i.i.3 = icmp eq i64 %i.fb, %.fr
   br i1 %exitcond.not.i.i.3, label %_dark_channel.exit.i, label %.lr.ph.i.i, !llvm.loop !68
 
 _dark_channel.exit.i:                             ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i, %bb.m
   %i.fc = shl nuw i64 %.sroa.2.8.insert.ext.i.i, 32
   %i.fd = sext i32 %i.ac to i64
   tail call void @dt_box_min(ptr noundef %i.cj, i64 noundef %i.m, i64 noundef %i.l, i32 noundef 1, i64 noundef %i.fd) #21
-  %i.fe = tail call ptr @dt_alloc_aligned(i64 noundef %i.ci) #21 ; 18 uses
+  %i.fe = tail call ptr @dt_alloc_aligned(i64 noundef %i.ci) #21 ; 22 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.fe, i64 64) ]
   %i.ff = ashr exact i64 %i.fc, 30
   %i.fg = mul i64 %i.ff, %i.m
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 64 %i.fe, ptr readonly align 64 %i.cj, i64 %i.fg, i1 false)
-  %i.fh = uitofp reassoc nsz arcp contract afn i64 %i.n to float
+  %i.fh = uitofp reassoc nsz arcp contract afn i64 %.fr to float
   %i.fi = fmul reassoc nnan nsz arcp contract afn float %i.fh, f0x3F733333
   %i.fj = fptoui float %i.fi to i64
   %i.fk = getelementptr inbounds nuw [4 x i8], ptr %i.fe, i64 %i.fj ; 2 uses
-  %i.fl = getelementptr inbounds nuw [4 x i8], ptr %i.fe, i64 %i.n
+  %i.fl = getelementptr inbounds nuw [4 x i8], ptr %i.fe, i64 %.fr
   tail call void @_quick_select(ptr noundef %i.fe, ptr noundef %i.fk, ptr noundef %i.fl, i32 noundef %i.al)
-  %i.fm = load float, ptr %i.fk, align 4, !tbaa !53 ; 9 uses
-  %i.fn = lshr i64 %i.n, 1                        ; 9 uses
+  %i.fm = load float, ptr %i.fk, align 4, !tbaa !53 ; 10 uses
+  %i.fn = lshr i64 %.fr, 1                        ; 25 uses
   switch i64 %i.fn, label %.lr.ph.i.preheader.new [
     i64 0, label %.preheader139.i
     i64 1, label %.lr.ph.i.epil.preheader
@@ -822,7 +823,7 @@ _dark_channel.exit.i:                             ; preds = %.lr.ph.i.i.prol.loo
   br label %.lr.ph.i
 
 .preheader139.i.loopexit.unr-lcssa:               ; preds = %bb.q
-  %i.fo = and i64 %i.n, 2
+  %i.fo = and i64 %.fr, 2
   %lcmp.mod242.not = icmp eq i64 %i.fo, 0
   br i1 %lcmp.mod242.not, label %.preheader139.i, label %.lr.ph.i.epil.preheader
 
@@ -853,7 +854,120 @@ bb.n:                                             ; preds = %.lr.ph.i.epil.prehe
 
 .preheader139.i:                                  ; preds = %.preheader139.i.loopexit.unr-lcssa, %bb.n, %.lr.ph.i.epil.preheader, %_dark_channel.exit.i
   %.0116.lcssa.i = phi i64 [ 0, %_dark_channel.exit.i ], [ %.1117.i.1, %.preheader139.i.loopexit.unr-lcssa ], [ %i.ga, %bb.n ], [ %.0116140.i.epil.init, %.lr.ph.i.epil.preheader ] ; 12 uses
-  br i1 %.not.i.i, label %._crit_edge.i, label %.lr.ph144.i
+  br i1 %.not.i.i, label %._crit_edge.i, label %.lr.ph144.i.preheader
+
+.lr.ph144.i.preheader:                            ; preds = %.preheader139.i
+  %6 = add nuw i64 %i.fn, 1
+  %7 = tail call i64 @llvm.umax.i64(i64 %.fr, i64 %6) ; 3 uses
+  %8 = sub i64 %7, %i.fn                          ; 3 uses
+  %min.iters.check233 = icmp ult i64 %8, 64
+  br i1 %min.iters.check233, label %.lr.ph144.i.preheader291, label %vector.scevcheck
+
+vector.scevcheck:                                 ; preds = %.lr.ph144.i.preheader
+  %9 = add nuw i64 %i.fn, 1
+  %umax = tail call i64 @llvm.umax.i64(i64 %.fr, i64 %9)
+  %10 = xor i64 %i.fn, -1
+  %11 = add i64 %umax, %10                        ; 4 uses
+  %12 = shl i64 %i.fn, 2
+  %scevgep = getelementptr i8, ptr %i.fe, i64 %12 ; 2 uses
+  %mul.result = shl i64 %11, 2
+  %mul.overflow = icmp ugt i64 %11, 4611686018427387903
+  %13 = getelementptr i8, ptr %scevgep, i64 %mul.result
+  %14 = icmp ult ptr %13, %scevgep
+  %15 = or i1 %14, %mul.overflow
+  %16 = freeze i1 %15
+  %17 = shl i64 %i.fn, 4                          ; 3 uses
+  %scevgep210 = getelementptr i8, ptr %2, i64 %17 ; 2 uses
+  %mul.result212 = shl i64 %11, 4                 ; 3 uses
+  %mul.overflow213 = icmp ugt i64 %11, 1152921504606846975 ; 3 uses
+  %18 = getelementptr i8, ptr %scevgep210, i64 %mul.result212
+  %19 = icmp ult ptr %18, %scevgep210
+  %20 = or i1 %19, %mul.overflow213
+  %21 = freeze i1 %20
+  %22 = getelementptr i8, ptr %2, i64 %17
+  %scevgep214 = getelementptr i8, ptr %22, i64 4  ; 2 uses
+  %23 = getelementptr i8, ptr %scevgep214, i64 %mul.result212
+  %24 = icmp ult ptr %23, %scevgep214
+  %25 = or i1 %24, %mul.overflow213
+  %26 = freeze i1 %25
+  %27 = getelementptr i8, ptr %2, i64 %17
+  %scevgep215 = getelementptr i8, ptr %27, i64 8  ; 2 uses
+  %28 = getelementptr i8, ptr %scevgep215, i64 %mul.result212
+  %29 = icmp ult ptr %28, %scevgep215
+  %30 = or i1 %29, %mul.overflow213
+  %31 = freeze i1 %30
+  %32 = or i1 %16, %21
+  %33 = or i1 %32, %26
+  %34 = or i1 %33, %31
+  br i1 %34, label %.lr.ph144.i.preheader291, label %vector.memcheck234
+
+vector.memcheck234:                               ; preds = %vector.scevcheck
+  %35 = shl i64 %i.fn, 2                          ; 2 uses
+  %36 = getelementptr i8, ptr %i.cj, i64 %35
+  %37 = shl i64 %7, 2                             ; 2 uses
+  %38 = getelementptr i8, ptr %i.cj, i64 %37
+  %39 = getelementptr i8, ptr %i.fe, i64 %35      ; 2 uses
+  %40 = getelementptr i8, ptr %i.fe, i64 %37      ; 2 uses
+  %41 = shl i64 %i.fn, 4
+  %42 = getelementptr i8, ptr %2, i64 %41
+  %43 = shl i64 %7, 4
+  %44 = getelementptr i8, ptr %2, i64 %43
+  %45 = getelementptr i8, ptr %44, i64 -4
+  %bound0235 = icmp ult ptr %36, %40
+  %bound1236 = icmp ult ptr %39, %38
+  %found.conflict237 = and i1 %bound0235, %bound1236
+  %bound0238 = icmp ult ptr %39, %45
+  %bound1239 = icmp ult ptr %42, %40
+  %found.conflict240 = and i1 %bound0238, %bound1239
+  %conflict.rdx = or i1 %found.conflict237, %found.conflict240
+  br i1 %conflict.rdx, label %.lr.ph144.i.preheader291, label %vector.ph241
+
+vector.ph241:                                     ; preds = %vector.memcheck234
+  %n.vec242 = and i64 %8, -8                      ; 3 uses
+  %46 = add i64 %i.fn, %n.vec242
+  %broadcast.splatinsert = insertelement <8 x float> poison, float %i.fm, i64 0
+  %broadcast.splat = shufflevector <8 x float> %broadcast.splatinsert, <8 x float> poison, <8 x i32> zeroinitializer
+  %broadcast.splatinsert243 = insertelement <8 x i64> poison, i64 %i.fn, i64 0
+  %broadcast.splat244 = shufflevector <8 x i64> %broadcast.splatinsert243, <8 x i64> poison, <8 x i32> zeroinitializer
+  %induction = add nuw <8 x i64> %broadcast.splat244, <i64 0, i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7>
+  %47 = getelementptr inbounds nuw [4 x i8], ptr %i.cj, i64 %i.fn
+  br label %vector.body245
+
+vector.body245:                                   ; preds = %vector.body245, %vector.ph241
+  %index246 = phi i64 [ 0, %vector.ph241 ], [ %index.next251, %vector.body245 ] ; 2 uses
+  %vec.ind = phi <8 x i64> [ %induction, %vector.ph241 ], [ %vec.ind.next, %vector.body245 ] ; 2 uses
+  %conditional.iv = phi i64 [ %i.fn, %vector.ph241 ], [ %conditional.step, %vector.body245 ] ; 2 uses
+  %48 = getelementptr inbounds nuw [4 x i8], ptr %47, i64 %index246
+  %wide.load = load <8 x float>, ptr %48, align 4, !tbaa !53, !alias.scope !169, !noalias !170
+  %49 = fcmp reassoc nsz arcp contract afn oge <8 x float> %wide.load, %broadcast.splat ; 5 uses
+  %50 = shl <8 x i64> %vec.ind, splat (i64 4)
+  %wide.gep = getelementptr inbounds nuw i8, ptr %2, <8 x i64> %50 ; 3 uses
+  %wide.masked.gather = tail call <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr> align 4 %wide.gep, <8 x i1> %49, <8 x float> poison), !tbaa !53, !alias.scope !171
+  %wide.gep247 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep, i64 4
+  %wide.masked.gather248 = tail call <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr> align 4 %wide.gep247, <8 x i1> %49, <8 x float> poison), !tbaa !53, !alias.scope !171
+  %51 = fadd reassoc nsz arcp contract afn <8 x float> %wide.masked.gather248, %wide.masked.gather
+  %wide.gep249 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep, i64 8
+  %wide.masked.gather250 = tail call <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr> align 4 %wide.gep249, <8 x i1> %49, <8 x float> poison), !tbaa !53, !alias.scope !171
+  %52 = fadd reassoc nsz arcp contract afn <8 x float> %51, %wide.masked.gather250
+  %53 = getelementptr inbounds nuw [4 x i8], ptr %i.fe, i64 %conditional.iv
+  tail call void @llvm.masked.compressstore.v8f32.p0(<8 x float> %52, ptr align 4 %53, <8 x i1> %49), !tbaa !53, !alias.scope !170, !noalias !171
+  %54 = bitcast <8 x i1> %49 to i8
+  %55 = tail call range(i8 0, 9) i8 @llvm.ctpop.i8(i8 %54)
+  %56 = zext nneg i8 %55 to i64
+  %conditional.step = add i64 %conditional.iv, %56 ; 3 uses
+  %index.next251 = add nuw i64 %index246, 8       ; 2 uses
+  %vec.ind.next = add nuw <8 x i64> %vec.ind, splat (i64 8)
+  %57 = icmp eq i64 %index.next251, %n.vec242
+  br i1 %57, label %middle.block252, label %vector.body245, !llvm.loop !73
+
+middle.block252:                                  ; preds = %vector.body245
+  %cmp.n = icmp eq i64 %8, %n.vec242
+  br i1 %cmp.n, label %._crit_edge.i, label %.lr.ph144.i.preheader291
+
+.lr.ph144.i.preheader291:                         ; preds = %vector.memcheck234, %vector.scevcheck, %.lr.ph144.i.preheader, %middle.block252
+  %.0112143.i.ph = phi i64 [ %i.fn, %vector.memcheck234 ], [ %i.fn, %vector.scevcheck ], [ %i.fn, %.lr.ph144.i.preheader ], [ %46, %middle.block252 ]
+  %.0114142.i.ph = phi i64 [ %i.fn, %vector.memcheck234 ], [ %i.fn, %vector.scevcheck ], [ %i.fn, %.lr.ph144.i.preheader ], [ %conditional.step, %middle.block252 ]
+  br label %.lr.ph144.i
 
 .lr.ph.i:                                         ; preds = %bb.q, %.lr.ph.i.preheader.new
   %.0113141.i = phi i64 [ 0, %.lr.ph.i.preheader.new ], [ %i.hd, %bb.q ] ; 4 uses
@@ -909,14 +1023,14 @@ bb.q:                                             ; preds = %bb.p, %.lr.ph.i.1
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.preheader139.i.loopexit.unr-lcssa, label %.lr.ph.i
 
-._crit_edge.i:                                    ; preds = %bb.s, %.preheader139.i
-  %.0114.lcssa.i = phi i64 [ 0, %.preheader139.i ], [ %.1115.i, %bb.s ] ; 2 uses
+._crit_edge.i:                                    ; preds = %bb.s, %middle.block252, %.preheader139.i
+  %.0114.lcssa.i = phi i64 [ 0, %.preheader139.i ], [ %conditional.step, %middle.block252 ], [ %.1115.i, %bb.s ] ; 2 uses
   %.not.i = icmp eq i32 %i.al, 0
   br i1 %.not.i, label %.loopexit138.i, label %bb.t
 
-.lr.ph144.i:                                      ; preds = %.preheader139.i, %bb.s
-  %.0112143.i = phi i64 [ %i.hr, %bb.s ], [ %i.fn, %.preheader139.i ] ; 3 uses
-  %.0114142.i = phi i64 [ %.1115.i, %bb.s ], [ %i.fn, %.preheader139.i ] ; 3 uses
+.lr.ph144.i:                                      ; preds = %.lr.ph144.i.preheader291, %bb.s
+  %.0112143.i = phi i64 [ %i.hr, %bb.s ], [ %.0112143.i.ph, %.lr.ph144.i.preheader291 ] ; 3 uses
+  %.0114142.i = phi i64 [ %.1115.i, %bb.s ], [ %.0114142.i.ph, %.lr.ph144.i.preheader291 ] ; 3 uses
   %i.he = getelementptr inbounds nuw [4 x i8], ptr %i.cj, i64 %.0112143.i
   %i.hf = load float, ptr %i.he, align 4, !tbaa !53
   %i.hg = fcmp reassoc nsz arcp contract afn ult float %i.hf, %i.fm
@@ -940,8 +1054,8 @@ bb.r:                                             ; preds = %.lr.ph144.i
 bb.s:                                             ; preds = %bb.r, %.lr.ph144.i
   %.1115.i = phi i64 [ %i.hp, %bb.r ], [ %.0114142.i, %.lr.ph144.i ] ; 2 uses
   %i.hr = add nuw i64 %.0112143.i, 1              ; 2 uses
-  %i.hs = icmp ult i64 %i.hr, %i.n
-  br i1 %i.hs, label %.lr.ph144.i, label %._crit_edge.i
+  %i.hs = icmp ult i64 %i.hr, %.fr
+  br i1 %i.hs, label %.lr.ph144.i, label %._crit_edge.i, !llvm.loop !74
 
 bb.t:                                             ; preds = %._crit_edge.i
   %i.ht = sub i64 %i.fn, %.0116.lcssa.i
@@ -971,7 +1085,7 @@ bb.t:                                             ; preds = %._crit_edge.i
   %i.ic = add nuw i64 %.0111146.i.prol, 1         ; 2 uses
   %prol.iter247.next = add i64 %prol.iter247, 1   ; 2 uses
   %prol.iter247.cmp.not = icmp eq i64 %prol.iter247.next, %xtraiter245
-  br i1 %prol.iter247.cmp.not, label %.lr.ph148.i.prol.loopexit, label %.lr.ph148.i.prol, !llvm.loop !69
+  br i1 %prol.iter247.cmp.not, label %.lr.ph148.i.prol.loopexit, label %.lr.ph148.i.prol, !llvm.loop !75
 
 .lr.ph148.i.prol.loopexit:                        ; preds = %.lr.ph148.i.prol, %.lr.ph148.i.preheader
   %.0111146.i.unr = phi i64 [ %.0116.lcssa.i, %.lr.ph148.i.preheader ], [ %i.ic, %.lr.ph148.i.prol ]
@@ -1033,12 +1147,12 @@ bb.t:                                             ; preds = %._crit_edge.i
   br i1 %.not.i.i, label %.loopexit.i, label %.lr.ph153.i.preheader
 
 .lr.ph153.i.preheader:                            ; preds = %.loopexit138.i
-  %xtraiter248 = and i64 %i.n, 1
-  %i.jg = icmp eq i64 %i.n, 1
+  %xtraiter248 = and i64 %.fr, 1
+  %i.jg = icmp eq i64 %.fr, 1
   br i1 %i.jg, label %.lr.ph153.i.epil.preheader, label %.lr.ph153.i.preheader.new
 
 .lr.ph153.i.preheader.new:                        ; preds = %.lr.ph153.i.preheader
-  %unroll_iter254 = and i64 %i.n, -2
+  %unroll_iter254 = and i64 %.fr, -2
   br label %.lr.ph153.i
 
 ._crit_edge154.i.unr-lcssa:                       ; preds = %bb.x
@@ -1050,7 +1164,7 @@ bb.t:                                             ; preds = %._crit_edge.i
   %.0109151.i.epil.init = phi i64 [ 0, %.lr.ph153.i.preheader ], [ %i.la, %._crit_edge154.i.unr-lcssa ] ; 2 uses
   %.0110150.i.epil.init = phi i64 [ 0, %.lr.ph153.i.preheader ], [ %.1.i.1, %._crit_edge154.i.unr-lcssa ] ; 3 uses
   %.epil.init = phi <2 x float> [ zeroinitializer, %.lr.ph153.i.preheader ], [ %i.kz, %._crit_edge154.i.unr-lcssa ] ; 3 uses
-  %lcmp.mod253 = trunc i64 %i.n to i1
+  %lcmp.mod253 = trunc i64 %.fr to i1
   tail call void @llvm.assume(i1 %lcmp.mod253)
   %i.jh = getelementptr inbounds nuw [4 x i8], ptr %i.cj, i64 %.0109151.i.epil.init
   %i.ji = load float, ptr %i.jh, align 4, !tbaa !53
@@ -1146,7 +1260,7 @@ bb.x:                                             ; preds = %.preheader137.prehe
   %.1.i.1 = phi i64 [ %.1.i, %.lr.ph153.i.1 ], [ %.1.i, %bb.w ], [ %i.ky, %.preheader137.preheader.i.1 ] ; 3 uses
   %i.kz = phi <2 x float> [ %i.kl, %.lr.ph153.i.1 ], [ %i.kl, %bb.w ], [ %i.kw, %.preheader137.preheader.i.1 ] ; 3 uses
   %i.la = add nuw i64 %.0109151.i, 2              ; 2 uses
-  %niter255.next.1 = add i64 %niter255, 2         ; 2 uses
+  %niter255.next.1 = add nuw i64 %niter255, 2     ; 2 uses
   %niter255.ncmp.1 = icmp eq i64 %niter255.next.1, %unroll_iter254
   br i1 %niter255.ncmp.1, label %._crit_edge154.i.unr-lcssa, label %.lr.ph153.i
 
@@ -1169,10 +1283,10 @@ _ambient_light.exit:                              ; preds = %bb.y, %.loopexit.i,
   br i1 %i.ca, label %bb.z, label %bb.ab
 
 bb.z:                                             ; preds = %_ambient_light.exit
-  %i.lg = load ptr, ptr %i.am, align 8, !tbaa !99
-  %i.lh = load ptr, ptr %i.ar, align 8, !tbaa !80
+  %i.lg = load ptr, ptr %i.am, align 8, !tbaa !105
+  %i.lh = load ptr, ptr %i.ar, align 8, !tbaa !86
   %i.li = getelementptr inbounds nuw i8, ptr %0, i64 480
-  %i.lj = load i32, ptr %i.li, align 16, !tbaa !157
+  %i.lj = load i32, ptr %i.li, align 16, !tbaa !163
   %i.lk = sitofp reassoc nsz arcp contract afn i32 %i.lj to double
   %i.ll = tail call i64 @dt_dev_hash_plus(ptr noundef %i.lg, ptr noundef %i.lh, double noundef %i.lk, i32 noundef 3) #21
   %i.lm = getelementptr inbounds nuw i8, ptr %0, i64 712 ; 2 uses
@@ -1203,11 +1317,11 @@ bb.ab:                                            ; preds = %bb.z, %bb.aa, %_amb
   %i.lz = mul i64 %i.ly, %i.m                     ; 2 uses
   %i.ma = tail call ptr @dt_alloc_aligned(i64 noundef %i.lz) #21 ; 11 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.ma, i64 64) ]
-  %.not.i143 = icmp eq i64 %i.n, 0                ; 2 uses
+  %.not.i143 = icmp eq i64 %.fr, 0                ; 2 uses
   br i1 %.not.i143, label %_transition_map.exit, label %.lr.ph.i144.preheader
 
 .lr.ph.i144.preheader:                            ; preds = %bb.ab
-  %min.iters.check216 = icmp ult i64 %i.n, 9
+  %min.iters.check216 = icmp ult i64 %.fr, 9
   br i1 %min.iters.check216, label %.lr.ph.i144.preheader239, label %vector.memcheck217
 
 vector.memcheck217:                               ; preds = %.lr.ph.i144.preheader
@@ -1223,10 +1337,10 @@ vector.memcheck217:                               ; preds = %.lr.ph.i144.prehead
   br i1 %found.conflict220, label %.lr.ph.i144.preheader239, label %vector.ph221
 
 vector.ph221:                                     ; preds = %vector.memcheck217
-  %i.mh = and i64 %i.n, 7                         ; 2 uses
+  %i.mh = and i64 %.fr, 7                         ; 2 uses
   %i.mi = icmp eq i64 %i.mh, 0
   %i.mj = select i1 %i.mi, i64 8, i64 %i.mh
-  %n.vec222 = sub i64 %i.n, %i.mj                 ; 2 uses
+  %n.vec222 = sub i64 %.fr, %i.mj                 ; 2 uses
   %broadcast.splat.a = shufflevector <2 x float> %i.lf, <2 x float> poison, <8 x i32> zeroinitializer
   %broadcast.splat224 = shufflevector <2 x float> %i.lf, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
   %broadcast.splatinsert225 = insertelement <8 x float> poison, float %.sroa.15.1, i64 0
@@ -1242,7 +1356,7 @@ vector.body229:                                   ; preds = %vector.body229, %ve
   %index230 = phi i64 [ 0, %vector.ph221 ], [ %index.next235, %vector.body229 ] ; 3 uses
   %i.mn = shl i64 %index230, 4
   %i.mo = getelementptr inbounds nuw i8, ptr %2, i64 %i.mn
-  %wide.vec231 = load <32 x float>, ptr %i.mo, align 4, !tbaa !53, !alias.scope !163 ; 3 uses
+  %wide.vec231 = load <32 x float>, ptr %i.mo, align 4, !tbaa !53, !alias.scope !172 ; 3 uses
   %strided.vec232 = shufflevector <32 x float> %wide.vec231, <32 x float> poison, <8 x i32> <i32 0, i32 4, i32 8, i32 12, i32 16, i32 20, i32 24, i32 28>
   %strided.vec233 = shufflevector <32 x float> %wide.vec231, <32 x float> poison, <8 x i32> <i32 1, i32 5, i32 9, i32 13, i32 17, i32 21, i32 25, i32 29>
   %strided.vec234 = shufflevector <32 x float> %wide.vec231, <32 x float> poison, <8 x i32> <i32 2, i32 6, i32 10, i32 14, i32 18, i32 22, i32 26, i32 30>
@@ -1256,14 +1370,14 @@ vector.body229:                                   ; preds = %vector.body229, %ve
   %i.mw = fmul reassoc nsz arcp contract afn <8 x float> %i.mv, %broadcast.splat228
   %i.mx = fsub reassoc nsz arcp contract afn <8 x float> splat (float 1.000000e+00), %i.mw
   %i.my = getelementptr inbounds nuw [4 x i8], ptr %i.ma, i64 %index230
-  store <8 x float> %i.mx, ptr %i.my, align 32, !tbaa !53, !alias.scope !164, !noalias !163
+  store <8 x float> %i.mx, ptr %i.my, align 32, !tbaa !53, !alias.scope !173, !noalias !172
   %index.next235 = add nuw i64 %index230, 8       ; 2 uses
   %i.mz = icmp eq i64 %index.next235, %n.vec222
-  br i1 %i.mz, label %.lr.ph.i144.preheader239, label %vector.body229, !llvm.loop !73
+  br i1 %i.mz, label %.lr.ph.i144.preheader239, label %vector.body229, !llvm.loop !79
 
 .lr.ph.i144.preheader239:                         ; preds = %vector.body229, %vector.memcheck217, %.lr.ph.i144.preheader
   %.037.i.ph = phi i64 [ 0, %vector.memcheck217 ], [ 0, %.lr.ph.i144.preheader ], [ %n.vec222, %vector.body229 ] ; 6 uses
-  %i.na = sub i64 %i.n, %.037.i.ph
+  %i.na = sub i64 %.fr, %.037.i.ph
   %.neg = add i64 %.037.i.ph, 1
   %xtraiter256 = and i64 %i.na, 1
   %lcmp.mod257.not = icmp eq i64 %xtraiter256, 0
@@ -1292,7 +1406,7 @@ vector.body229:                                   ; preds = %vector.body229, %ve
 
 .lr.ph.i144.prol.loopexit:                        ; preds = %.lr.ph.i144.prol, %.lr.ph.i144.preheader239
   %.037.i.unr = phi i64 [ %.037.i.ph, %.lr.ph.i144.preheader239 ], [ %i.no, %.lr.ph.i144.prol ]
-  %i.np = icmp eq i64 %i.n, %.neg
+  %i.np = icmp eq i64 %.fr, %.neg
   br i1 %i.np, label %_transition_map.exit, label %.lr.ph.i144.preheader239.new
 
 .lr.ph.i144.preheader239.new:                     ; preds = %.lr.ph.i144.prol.loopexit
@@ -1340,8 +1454,8 @@ vector.body229:                                   ; preds = %vector.body229, %ve
   %i.ou = getelementptr inbounds nuw [4 x i8], ptr %i.ma, i64 %i.oh
   store float %i.ot, ptr %i.ou, align 4, !tbaa !53
   %i.ov = add nuw i64 %.037.i, 2                  ; 2 uses
-  %exitcond.not.i146.1 = icmp eq i64 %i.ov, %i.n
-  br i1 %exitcond.not.i146.1, label %_transition_map.exit, label %.lr.ph.i144, !llvm.loop !74
+  %exitcond.not.i146.1 = icmp eq i64 %i.ov, %.fr
+  br i1 %exitcond.not.i146.1, label %_transition_map.exit, label %.lr.ph.i144, !llvm.loop !80
 
 _transition_map.exit:                             ; preds = %.lr.ph.i144.prol.loopexit, %.lr.ph.i144, %bb.ab
   %i.ow = sext i32 %i.ac to i64                   ; 2 uses
@@ -1357,13 +1471,13 @@ _transition_map.exit:                             ; preds = %.lr.ph.i144.prol.lo
   %i.pc = fcmp reassoc nsz arcp contract afn olt float %i.pa, f0x3A800000
   %spec.select138 = select reassoc nsz arcp contract afn i1 %i.pc, float f0x3A800000, float %i.pa
   %i.pd = select reassoc nsz arcp contract afn i1 %i.pb, float 1.000000e+00, float %spec.select138 ; 7 uses
-  %i.pe = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 8), align 8, !tbaa !165
+  %i.pe = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 8), align 8, !tbaa !174
   %i.pf = and i32 %i.pe, 16777216
   %.not136.not = icmp eq i32 %i.pf, 0
   br i1 %.not136.not, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %_transition_map.exit
-  %i.pg = load ptr, ptr %i.ar, align 8, !tbaa !80
+  %i.pg = load ptr, ptr %i.ar, align 8, !tbaa !86
   %i.ph = fpext reassoc nsz arcp contract afn float %i.pd to double
   %i.pi = fpext reassoc nsz arcp contract afn float %.1 to double
   %i.pj = fpext reassoc nsz arcp contract afn <2 x float> %i.lf to <2 x double> ; 2 uses
@@ -1377,12 +1491,12 @@ bb.ad:                                            ; preds = %bb.ac, %_transition
   br i1 %.not.i143, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.ad
-  %xtraiter259 = and i64 %i.n, 1
-  %i.pn = icmp eq i64 %i.n, 1
+  %xtraiter259 = and i64 %.fr, 1
+  %i.pn = icmp eq i64 %.fr, 1
   br i1 %i.pn, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter262 = and i64 %i.n, -2
+  %unroll_iter262 = and i64 %.fr, -2
   %i.po = shufflevector <2 x float> %i.lf, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
   %i.pp = insertelement <4 x float> %i.po, float 0.000000e+00, i64 3
   %i.pq = insertelement <4 x float> %i.pp, float %.sroa.15.1, i64 2
@@ -1399,7 +1513,7 @@ bb.ad:                                            ; preds = %bb.ac, %_transition
 
 .lr.ph.epil.preheader:                            ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.preheader
   %.0120191.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %i.rl, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
-  %lcmp.mod261 = trunc i64 %i.n to i1
+  %lcmp.mod261 = trunc i64 %.fr to i1
   tail call void @llvm.assume(i1 %lcmp.mod261)
   %i.pw = getelementptr inbounds nuw [4 x i8], ptr %i.ox, i64 %.0120191.epil.init
   %i.px = load float, ptr %i.pw, align 4, !tbaa !53 ; 2 uses
@@ -1419,7 +1533,7 @@ bb.ad:                                            ; preds = %bb.ac, %_transition
   %i.qj = fadd reassoc nsz arcp contract afn <4 x float> %i.qh, %i.qi
   %i.qk = shufflevector <4 x float> %i.qj, <4 x float> %i.qh, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.ql = getelementptr inbounds nuw i8, ptr %3, i64 %.idx137.epil
-  store <4 x float> %i.qk, ptr %i.ql, align 16, !tbaa !55, !alias.scope !166, !nontemporal !167
+  store <4 x float> %i.qk, ptr %i.ql, align 16, !tbaa !55, !alias.scope !175, !nontemporal !176
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.lr.ph.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %bb.ad
@@ -1445,7 +1559,7 @@ bb.ad:                                            ; preds = %bb.ac, %_transition
   %i.qv = fadd reassoc nsz arcp contract afn <4 x float> %i.qu, %i.pr
   %i.qw = shufflevector <4 x float> %i.qv, <4 x float> %i.qu, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.qx = getelementptr inbounds nuw i8, ptr %3, i64 %.idx137
-  store <4 x float> %i.qw, ptr %i.qx, align 16, !tbaa !55, !alias.scope !166, !nontemporal !167
+  store <4 x float> %i.qw, ptr %i.qx, align 16, !tbaa !55, !alias.scope !175, !nontemporal !176
   %i.qy = or disjoint i64 %.0120191, 1            ; 2 uses
   %i.qz = getelementptr inbounds nuw [4 x i8], ptr %i.ox, i64 %i.qy
   %i.ra = load float, ptr %i.qz, align 4, !tbaa !53 ; 2 uses
@@ -1461,9 +1575,9 @@ bb.ad:                                            ; preds = %bb.ac, %_transition
   %i.ri = fadd reassoc nsz arcp contract afn <4 x float> %i.rh, %i.pv
   %i.rj = shufflevector <4 x float> %i.ri, <4 x float> %i.rh, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.rk = getelementptr inbounds nuw i8, ptr %3, i64 %.idx137.1
-  store <4 x float> %i.rj, ptr %i.rk, align 16, !tbaa !55, !alias.scope !166, !nontemporal !167
+  store <4 x float> %i.rj, ptr %i.rk, align 16, !tbaa !55, !alias.scope !175, !nontemporal !176
   %i.rl = add nuw i64 %.0120191, 2                ; 2 uses
-  %niter263.next.1 = add i64 %niter263, 2         ; 2 uses
+  %niter263.next.1 = add nuw i64 %niter263, 2     ; 2 uses
   %niter263.ncmp.1 = icmp eq i64 %niter263.next.1, %unroll_iter262
   br i1 %niter263.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.lr.ph
 
@@ -1509,7 +1623,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
 define range(i32 0, 2) i32 @introspection_init(ptr noundef %0, i32 noundef %1) local_unnamed_addr #17 {
 bb.a:
-  %i.a = load i32, ptr @introspection, align 8, !tbaa !170
+  %i.a = load i32, ptr @introspection, align 8, !tbaa !179
   %i.b = icmp ne i32 %i.a, 8
   %i.c = icmp ne i32 %1, 8
   %or.cond = or i1 %i.c, %i.b
@@ -1533,12 +1647,12 @@ bb.b:                                             ; preds = %bb.a, %.preheader.p
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define ptr @get_p(ptr nofree noundef readnone captures(ret: address, provenance) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #18 {
 bb.a:
-  %i.a = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(9) @.str.12) #24
+  %i.a = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(9) @.str.12) #25
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(9) @.str.14) #24
+  %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(9) @.str.14) #25
   %.not10 = icmp eq i32 %i.b, 0
   br i1 %.not10, label %bb.c, label %bb.d
 
@@ -1547,7 +1661,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.b
-  %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(19) @.str.20) #24
+  %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(19) @.str.20) #25
   %.not11 = icmp eq i32 %i.d, 0
   br i1 %.not11, label %bb.e, label %bb.f
 
@@ -1556,7 +1670,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
-  %i.f = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(9) @.str.21) #24
+  %i.f = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(9) @.str.21) #25
   %.not12 = icmp eq i32 %i.f, 0
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 12
   %spec.select = select i1 %.not12, ptr %i.g, ptr null
@@ -1620,6 +1734,18 @@ declare void @dt_box_max(ptr noundef, i64 noundef, i64 noundef, i32 noundef, i64
 declare void @llvm.x86.sse.sfence() #21
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #15
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
+declare <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr>, <8 x i1>, <8 x float>) #22
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
+declare void @llvm.masked.compressstore.v8f32.p0(<8 x float>, ptr captures(none), <8 x i1>) #16
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i8 @llvm.ctpop.i8(i8) #15
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #15
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
@@ -1644,9 +1770,10 @@ attributes #18 = { mustprogress nofree norecurse nosync nounwind willreturn memo
 attributes #19 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #20 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
 attributes #21 = { nounwind }
-attributes #22 = { nounwind allocsize(0,1) }
-attributes #23 = { nounwind allocsize(0) }
-attributes #24 = { nounwind willreturn memory(read) }
+attributes #22 = { nocallback nofree nosync nounwind willreturn memory(read) }
+attributes #23 = { nounwind allocsize(0,1) }
+attributes #24 = { nounwind allocsize(0) }
+attributes #25 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}
@@ -1718,109 +1845,118 @@ attributes #24 = { nounwind willreturn memory(read) }
 !63 = distinct !{!63, i1 false, !"LVerDomain"}
 !64 = distinct !{!64, !63}
 !65 = distinct !{!65, !63}
-!66 = distinct !{!66, !160, !161}
-!67 = distinct !{!67, !162}
-!68 = distinct !{!68, !160}
-!69 = distinct !{!69, !162}
-!70 = distinct !{!70, i1 false, !"LVerDomain"}
-!71 = distinct !{!71, !70}
-!72 = distinct !{!72, !70}
-!73 = distinct !{!73, !160, !161}
-!74 = distinct !{!74, !160}
-!75 = distinct !{!75, i1 true, !"copy_pixel_nontemporal"}
-!76 = distinct !{!76, !75, !"copy_pixel_nontemporal: argument 0"}
-!77 = !{!28, !8, i64 132}
-!78 = !{!20, !8, i64 8}
-!79 = !{!20, !8, i64 12}
-!80 = !{!28, !13, i64 8}
-!81 = !{!20, !19, i64 16}
-!82 = !{!"any p2 pointer", !11, i64 0}
-!83 = !{!"p1 long", !11, i64 0}
-!84 = !{!"p1 _ZTS19dt_iop_buffer_dsc_t", !11, i64 0}
-!85 = !{!"dt_dev_pixelpipe_cache_t", !8, i64 0, !17, i64 8, !17, i64 16, !82, i64 24, !83, i64 32, !84, i64 40, !83, i64 48, !16, i64 56, !16, i64 64, !17, i64 72, !8, i64 80, !17, i64 88, !17, i64 96, !8, i64 104, !8, i64 108, !8, i64 112}
-!86 = !{!"p1 _ZTS30dt_iop_order_iccprofile_info_t", !11, i64 0}
-!87 = !{!"p1 _ZTS6_GList", !11, i64 0}
-!88 = !{!"dt_dev_detail_mask_t", !20, i64 0, !17, i64 24, !26, i64 32}
-!89 = !{!"dt_image_raw_parameters_t", !8, i64 0, !8, i64 3}
-!90 = !{!"double", !7, i64 0}
-!91 = !{!"dt_image_geoloc_t", !90, i64 0, !90, i64 8, !90, i64 16}
-!92 = !{!"_color_harmony_t", !8, i64 0, !8, i64 4, !8, i64 8, !8, i64 12, !7, i64 16}
-!93 = !{!"p1 _ZTS16dt_cache_entry_t", !11, i64 0}
-!94 = !{!"dt_image_t", !8, i64 0, !8, i64 4, !19, i64 8, !19, i64 12, !19, i64 16, !19, i64 20, !19, i64 24, !19, i64 28, !19, i64 32, !19, i64 36, !8, i64 40, !7, i64 44, !7, i64 108, !7, i64 172, !7, i64 300, !7, i64 364, !7, i64 428, !7, i64 492, !17, i64 560, !8, i64 568, !7, i64 572, !7, i64 800, !7, i64 864, !7, i64 928, !7, i64 992, !8, i64 1120, !7, i64 1124, !8, i64 1380, !8, i64 1384, !8, i64 1388, !8, i64 1392, !8, i64 1396, !8, i64 1400, !8, i64 1404, !8, i64 1408, !8, i64 1412, !8, i64 1416, !19, i64 1420, !8, i64 1424, !8, i64 1428, !8, i64 1432, !8, i64 1436, !8, i64 1440, !8, i64 1444, !17, i64 1448, !17, i64 1456, !17, i64 1464, !17, i64 1472, !8, i64 1480, !24, i64 1488, !7, i64 1616, !34, i64 1656, !8, i64 1664, !8, i64 1668, !89, i64 1672, !91, i64 1680, !92, i64 1704, !21, i64 1736, !7, i64 1738, !8, i64 1748, !8, i64 1752, !19, i64 1756, !19, i64 1760, !7, i64 1776, !7, i64 1792, !7, i64 1840, !87, i64 1856, !93, i64 1864, !8, i64 1872, !8, i64 1876}
-!95 = !{!"dt_dev_pixelpipe_t", !85, i64 0, !8, i64 120, !17, i64 128, !26, i64 136, !8, i64 144, !8, i64 148, !19, i64 152, !8, i64 156, !8, i64 160, !24, i64 176, !86, i64 304, !86, i64 312, !86, i64 320, !86, i64 328, !87, i64 336, !8, i64 344, !8, i64 348, !8, i64 352, !8, i64 356, !34, i64 360, !17, i64 368, !8, i64 376, !8, i64 380, !19, i64 384, !7, i64 388, !17, i64 416, !41, i64 424, !41, i64 464, !41, i64 504, !8, i64 544, !8, i64 548, !8, i64 552, !88, i64 560, !8, i64 600, !8, i64 604, !8, i64 608, !7, i64 612, !8, i64 616, !8, i64 620, !8, i64 624, !8, i64 628, !8, i64 632, !8, i64 636, !8, i64 640, !8, i64 644, !8, i64 648, !8, i64 652, !94, i64 656, !8, i64 2544, !34, i64 2552, !8, i64 2560, !87, i64 2568, !87, i64 2576, !87, i64 2584, !8, i64 2592, !26, i64 2600, !17, i64 2608, !7, i64 2616, !7, i64 2632}
-!96 = !{!95, !19, i64 152}
-!97 = !{!30, !19, i64 0}
-!98 = !{!30, !19, i64 4}
-!99 = !{!49, !40, i64 664}
-!100 = !{!"p1 _ZTS15dt_masks_form_t", !11, i64 0}
-!101 = !{!"p1 _ZTS19dt_masks_form_gui_t", !11, i64 0}
-!102 = !{!"dt_dev_proxy_exposure_t", !12, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32}
-!103 = !{!"p1 _ZTS15dt_lib_module_t", !11, i64 0}
-!104 = !{!"", !103, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32, !11, i64 40, !11, i64 48, !11, i64 56, !11, i64 64}
-!105 = !{!"", !103, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32}
-!106 = !{!"", !102, i64 0, !12, i64 40, !104, i64 48, !105, i64 120}
-!107 = !{!"dt_dev_chroma_t", !12, i64 0, !12, i64 8, !7, i64 16, !7, i64 32, !7, i64 64, !8, i64 96}
-!108 = !{!"", !12, i64 0, !12, i64 8, !11, i64 16}
-!109 = !{!"", !46, i64 0, !46, i64 8, !8, i64 16, !8, i64 20, !19, i64 24, !19, i64 28, !8, i64 32}
-!110 = !{!"", !46, i64 0, !46, i64 8, !8, i64 16, !8, i64 20, !8, i64 24, !19, i64 28}
-!111 = !{!"", !46, i64 0, !46, i64 8}
-!112 = !{!"", !46, i64 0, !8, i64 8}
-!113 = !{!"", !46, i64 0, !46, i64 8, !46, i64 16, !46, i64 24, !46, i64 32}
-!114 = !{!"dt_dev_viewport_t", !46, i64 0, !8, i64 8, !8, i64 12, !8, i64 16, !8, i64 20, !8, i64 24, !90, i64 32, !90, i64 40, !90, i64 48, !8, i64 56, !8, i64 60, !8, i64 64, !19, i64 68, !19, i64 72, !19, i64 76, !13, i64 80, !46, i64 88, !40, i64 96}
-!115 = !{!"dt_develop_t", !8, i64 0, !8, i64 4, !8, i64 8, !11, i64 16, !90, i64 24, !90, i64 32, !8, i64 40, !8, i64 44, !8, i64 48, !8, i64 52, !8, i64 56, !90, i64 64, !8, i64 72, !8, i64 76, !8, i64 80, !12, i64 88, !13, i64 96, !94, i64 112, !8, i64 2000, !8, i64 2004, !41, i64 2008, !8, i64 2048, !87, i64 2056, !8, i64 2064, !12, i64 2072, !8, i64 2080, !87, i64 2088, !87, i64 2096, !8, i64 2104, !87, i64 2112, !87, i64 2120, !16, i64 2128, !16, i64 2136, !8, i64 2144, !8, i64 2148, !87, i64 2152, !100, i64 2160, !101, i64 2168, !87, i64 2176, !8, i64 2184, !8, i64 2188, !8, i64 2192, !19, i64 2196, !19, i64 2200, !12, i64 2208, !8, i64 2216, !106, i64 2224, !107, i64 2384, !108, i64 2496, !109, i64 2520, !110, i64 2560, !111, i64 2592, !112, i64 2608, !113, i64 2624, !46, i64 2664, !46, i64 2672, !114, i64 2680, !114, i64 2784, !8, i64 2888, !8, i64 2892, !8, i64 2896, !8, i64 2900, !87, i64 2904, !8, i64 2912, !40, i64 2920}
-!116 = !{!115, !8, i64 0}
-!117 = !{!"dt_codepath_t", !8, i64 0}
-!118 = !{!"p1 _ZTS11_JsonParser", !11, i64 0}
-!119 = !{!"p1 _ZTS9dt_conf_t", !11, i64 0}
-!120 = !{!"p1 _ZTS8dt_lib_t", !11, i64 0}
-!121 = !{!"p1 _ZTS17dt_view_manager_t", !11, i64 0}
-!122 = !{!"p1 _ZTS12dt_control_t", !11, i64 0}
-!123 = !{!"p1 _ZTS19dt_control_signal_t", !11, i64 0}
-!124 = !{!"p1 _ZTS12dt_gui_gtk_t", !11, i64 0}
-!125 = !{!"p1 _ZTS17dt_mipmap_cache_t", !11, i64 0}
-!126 = !{!"p1 _ZTS16dt_image_cache_t", !11, i64 0}
-!127 = !{!"p1 _ZTS12dt_bauhaus_t", !11, i64 0}
-!128 = !{!"p1 _ZTS13dt_database_t", !11, i64 0}
-!129 = !{!"p1 _ZTS14dt_pwstorage_t", !11, i64 0}
-!130 = !{!"p1 _ZTS11dt_camctl_t", !11, i64 0}
-!131 = !{!"p1 _ZTS15dt_collection_t", !11, i64 0}
-!132 = !{!"p1 _ZTS14dt_selection_t", !11, i64 0}
-!133 = !{!"p1 _ZTS11dt_points_t", !11, i64 0}
-!134 = !{!"p1 _ZTS12dt_imageio_t", !11, i64 0}
-!135 = !{!"p1 _ZTS11dt_opencl_t", !11, i64 0}
-!136 = !{!"p1 _ZTS9dt_dbus_t", !11, i64 0}
-!137 = !{!"p1 _ZTS9dt_undo_t", !11, i64 0}
-!138 = !{!"p1 _ZTS16dt_colorspaces_t", !11, i64 0}
-!139 = !{!"p1 _ZTS9dt_l10n_t", !11, i64 0}
-!140 = !{!"p1 _ZTS9lua_State", !11, i64 0}
-!141 = !{!"_Bool", !7, i64 0}
-!142 = !{!"p1 _ZTS10_GMainLoop", !11, i64 0}
-!143 = !{!"p1 _ZTS13_GMainContext", !11, i64 0}
-!144 = !{!"p1 _ZTS12_GThreadPool", !11, i64 0}
-!145 = !{!"p1 _ZTS12_GAsyncQueue", !11, i64 0}
-!146 = !{!"", !140, i64 0, !41, i64 8, !7, i64 48, !141, i64 96, !141, i64 97, !142, i64 104, !143, i64 112, !144, i64 120, !145, i64 128, !145, i64 136, !145, i64 144}
-!147 = !{!"p1 _ZTS10_GTimeZone", !11, i64 0}
-!148 = !{!"p1 _ZTS10_GDateTime", !11, i64 0}
-!149 = !{!"dt_sys_resources_t", !17, i64 0, !17, i64 8, !16, i64 16, !16, i64 24, !8, i64 32}
-!150 = !{!"dt_backthumb_t", !90, i64 0, !90, i64 8, !8, i64 16, !8, i64 20}
-!151 = !{!"dt_gimp_t", !8, i64 0, !34, i64 8, !34, i64 16, !8, i64 24, !8, i64 28}
-!152 = !{!"dt_splash_t", !46, i64 0, !46, i64 8, !46, i64 16, !46, i64 24, !8, i64 32}
-!153 = !{!"darktable_t", !117, i64 0, !8, i64 4, !8, i64 8, !87, i64 16, !87, i64 24, !87, i64 32, !87, i64 40, !118, i64 48, !119, i64 56, !40, i64 64, !120, i64 72, !121, i64 80, !122, i64 88, !123, i64 96, !124, i64 104, !125, i64 112, !126, i64 120, !127, i64 128, !128, i64 136, !129, i64 144, !130, i64 152, !131, i64 160, !132, i64 168, !133, i64 176, !134, i64 184, !135, i64 192, !136, i64 200, !137, i64 208, !138, i64 216, !139, i64 224, !7, i64 232, !41, i64 2792, !41, i64 2832, !41, i64 2872, !41, i64 2912, !41, i64 2952, !41, i64 2992, !34, i64 3032, !34, i64 3040, !34, i64 3048, !34, i64 3056, !34, i64 3064, !34, i64 3072, !34, i64 3080, !34, i64 3088, !34, i64 3096, !34, i64 3104, !34, i64 3112, !34, i64 3120, !34, i64 3128, !146, i64 3136, !87, i64 3288, !90, i64 3296, !87, i64 3304, !8, i64 3312, !7, i64 3316, !8, i64 3512, !8, i64 3516, !147, i64 3520, !148, i64 3528, !149, i64 3536, !150, i64 3576, !151, i64 3600, !152, i64 3632, !8, i64 3672}
-!154 = !{!153, !40, i64 64}
-!155 = !{!115, !8, i64 2616}
-!156 = !{!95, !8, i64 644}
-!157 = !{!49, !8, i64 480}
-!158 = !{!64}
-!159 = !{!65}
-!160 = !{!"llvm.loop.isvectorized", i32 1}
-!161 = !{!"llvm.loop.unroll.runtime.disable"}
-!162 = !{!"llvm.loop.unroll.disable"}
-!163 = !{!71}
-!164 = !{!72}
-!165 = !{!153, !8, i64 8}
-!166 = !{!76}
-!167 = !{i32 1}
-!168 = !{!"p1 _ZTS24dt_introspection_field_t", !11, i64 0}
-!169 = !{!"dt_introspection_t", !8, i64 0, !8, i64 4, !34, i64 8, !17, i64 16, !168, i64 24, !17, i64 32, !17, i64 40}
-!170 = !{!169, !8, i64 0}
+!66 = distinct !{!66, !166, !167}
+!67 = distinct !{!67, !168}
+!68 = distinct !{!68, !166}
+!69 = distinct !{!69, i1 false, !"LVerDomain"}
+!70 = distinct !{!70, !69}
+!71 = distinct !{!71, !69}
+!72 = distinct !{!72, !69}
+!73 = distinct !{!73, !166, !167}
+!74 = distinct !{!74, !166}
+!75 = distinct !{!75, !168}
+!76 = distinct !{!76, i1 false, !"LVerDomain"}
+!77 = distinct !{!77, !76}
+!78 = distinct !{!78, !76}
+!79 = distinct !{!79, !166, !167}
+!80 = distinct !{!80, !166}
+!81 = distinct !{!81, i1 true, !"copy_pixel_nontemporal"}
+!82 = distinct !{!82, !81, !"copy_pixel_nontemporal: argument 0"}
+!83 = !{!28, !8, i64 132}
+!84 = !{!20, !8, i64 8}
+!85 = !{!20, !8, i64 12}
+!86 = !{!28, !13, i64 8}
+!87 = !{!20, !19, i64 16}
+!88 = !{!"any p2 pointer", !11, i64 0}
+!89 = !{!"p1 long", !11, i64 0}
+!90 = !{!"p1 _ZTS19dt_iop_buffer_dsc_t", !11, i64 0}
+!91 = !{!"dt_dev_pixelpipe_cache_t", !8, i64 0, !17, i64 8, !17, i64 16, !88, i64 24, !89, i64 32, !90, i64 40, !89, i64 48, !16, i64 56, !16, i64 64, !17, i64 72, !8, i64 80, !17, i64 88, !17, i64 96, !8, i64 104, !8, i64 108, !8, i64 112}
+!92 = !{!"p1 _ZTS30dt_iop_order_iccprofile_info_t", !11, i64 0}
+!93 = !{!"p1 _ZTS6_GList", !11, i64 0}
+!94 = !{!"dt_dev_detail_mask_t", !20, i64 0, !17, i64 24, !26, i64 32}
+!95 = !{!"dt_image_raw_parameters_t", !8, i64 0, !8, i64 3}
+!96 = !{!"double", !7, i64 0}
+!97 = !{!"dt_image_geoloc_t", !96, i64 0, !96, i64 8, !96, i64 16}
+!98 = !{!"_color_harmony_t", !8, i64 0, !8, i64 4, !8, i64 8, !8, i64 12, !7, i64 16}
+!99 = !{!"p1 _ZTS16dt_cache_entry_t", !11, i64 0}
+!100 = !{!"dt_image_t", !8, i64 0, !8, i64 4, !19, i64 8, !19, i64 12, !19, i64 16, !19, i64 20, !19, i64 24, !19, i64 28, !19, i64 32, !19, i64 36, !8, i64 40, !7, i64 44, !7, i64 108, !7, i64 172, !7, i64 300, !7, i64 364, !7, i64 428, !7, i64 492, !17, i64 560, !8, i64 568, !7, i64 572, !7, i64 800, !7, i64 864, !7, i64 928, !7, i64 992, !8, i64 1120, !7, i64 1124, !8, i64 1380, !8, i64 1384, !8, i64 1388, !8, i64 1392, !8, i64 1396, !8, i64 1400, !8, i64 1404, !8, i64 1408, !8, i64 1412, !8, i64 1416, !19, i64 1420, !8, i64 1424, !8, i64 1428, !8, i64 1432, !8, i64 1436, !8, i64 1440, !8, i64 1444, !17, i64 1448, !17, i64 1456, !17, i64 1464, !17, i64 1472, !8, i64 1480, !24, i64 1488, !7, i64 1616, !34, i64 1656, !8, i64 1664, !8, i64 1668, !95, i64 1672, !97, i64 1680, !98, i64 1704, !21, i64 1736, !7, i64 1738, !8, i64 1748, !8, i64 1752, !19, i64 1756, !19, i64 1760, !7, i64 1776, !7, i64 1792, !7, i64 1840, !93, i64 1856, !99, i64 1864, !8, i64 1872, !8, i64 1876}
+!101 = !{!"dt_dev_pixelpipe_t", !91, i64 0, !8, i64 120, !17, i64 128, !26, i64 136, !8, i64 144, !8, i64 148, !19, i64 152, !8, i64 156, !8, i64 160, !24, i64 176, !92, i64 304, !92, i64 312, !92, i64 320, !92, i64 328, !93, i64 336, !8, i64 344, !8, i64 348, !8, i64 352, !8, i64 356, !34, i64 360, !17, i64 368, !8, i64 376, !8, i64 380, !19, i64 384, !7, i64 388, !17, i64 416, !41, i64 424, !41, i64 464, !41, i64 504, !8, i64 544, !8, i64 548, !8, i64 552, !94, i64 560, !8, i64 600, !8, i64 604, !8, i64 608, !7, i64 612, !8, i64 616, !8, i64 620, !8, i64 624, !8, i64 628, !8, i64 632, !8, i64 636, !8, i64 640, !8, i64 644, !8, i64 648, !8, i64 652, !100, i64 656, !8, i64 2544, !34, i64 2552, !8, i64 2560, !93, i64 2568, !93, i64 2576, !93, i64 2584, !8, i64 2592, !26, i64 2600, !17, i64 2608, !7, i64 2616, !7, i64 2632}
+!102 = !{!101, !19, i64 152}
+!103 = !{!30, !19, i64 0}
+!104 = !{!30, !19, i64 4}
+!105 = !{!49, !40, i64 664}
+!106 = !{!"p1 _ZTS15dt_masks_form_t", !11, i64 0}
+!107 = !{!"p1 _ZTS19dt_masks_form_gui_t", !11, i64 0}
+!108 = !{!"dt_dev_proxy_exposure_t", !12, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32}
+!109 = !{!"p1 _ZTS15dt_lib_module_t", !11, i64 0}
+!110 = !{!"", !109, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32, !11, i64 40, !11, i64 48, !11, i64 56, !11, i64 64}
+!111 = !{!"", !109, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32}
+!112 = !{!"", !108, i64 0, !12, i64 40, !110, i64 48, !111, i64 120}
+!113 = !{!"dt_dev_chroma_t", !12, i64 0, !12, i64 8, !7, i64 16, !7, i64 32, !7, i64 64, !8, i64 96}
+!114 = !{!"", !12, i64 0, !12, i64 8, !11, i64 16}
+!115 = !{!"", !46, i64 0, !46, i64 8, !8, i64 16, !8, i64 20, !19, i64 24, !19, i64 28, !8, i64 32}
+!116 = !{!"", !46, i64 0, !46, i64 8, !8, i64 16, !8, i64 20, !8, i64 24, !19, i64 28}
+!117 = !{!"", !46, i64 0, !46, i64 8}
+!118 = !{!"", !46, i64 0, !8, i64 8}
+!119 = !{!"", !46, i64 0, !46, i64 8, !46, i64 16, !46, i64 24, !46, i64 32}
+!120 = !{!"dt_dev_viewport_t", !46, i64 0, !8, i64 8, !8, i64 12, !8, i64 16, !8, i64 20, !8, i64 24, !96, i64 32, !96, i64 40, !96, i64 48, !8, i64 56, !8, i64 60, !8, i64 64, !19, i64 68, !19, i64 72, !19, i64 76, !13, i64 80, !46, i64 88, !40, i64 96}
+!121 = !{!"dt_develop_t", !8, i64 0, !8, i64 4, !8, i64 8, !11, i64 16, !96, i64 24, !96, i64 32, !8, i64 40, !8, i64 44, !8, i64 48, !8, i64 52, !8, i64 56, !96, i64 64, !8, i64 72, !8, i64 76, !8, i64 80, !12, i64 88, !13, i64 96, !100, i64 112, !8, i64 2000, !8, i64 2004, !41, i64 2008, !8, i64 2048, !93, i64 2056, !8, i64 2064, !12, i64 2072, !8, i64 2080, !93, i64 2088, !93, i64 2096, !8, i64 2104, !93, i64 2112, !93, i64 2120, !16, i64 2128, !16, i64 2136, !8, i64 2144, !8, i64 2148, !93, i64 2152, !106, i64 2160, !107, i64 2168, !93, i64 2176, !8, i64 2184, !8, i64 2188, !8, i64 2192, !19, i64 2196, !19, i64 2200, !12, i64 2208, !8, i64 2216, !112, i64 2224, !113, i64 2384, !114, i64 2496, !115, i64 2520, !116, i64 2560, !117, i64 2592, !118, i64 2608, !119, i64 2624, !46, i64 2664, !46, i64 2672, !120, i64 2680, !120, i64 2784, !8, i64 2888, !8, i64 2892, !8, i64 2896, !8, i64 2900, !93, i64 2904, !8, i64 2912, !40, i64 2920}
+!122 = !{!121, !8, i64 0}
+!123 = !{!"dt_codepath_t", !8, i64 0}
+!124 = !{!"p1 _ZTS11_JsonParser", !11, i64 0}
+!125 = !{!"p1 _ZTS9dt_conf_t", !11, i64 0}
+!126 = !{!"p1 _ZTS8dt_lib_t", !11, i64 0}
+!127 = !{!"p1 _ZTS17dt_view_manager_t", !11, i64 0}
+!128 = !{!"p1 _ZTS12dt_control_t", !11, i64 0}
+!129 = !{!"p1 _ZTS19dt_control_signal_t", !11, i64 0}
+!130 = !{!"p1 _ZTS12dt_gui_gtk_t", !11, i64 0}
+!131 = !{!"p1 _ZTS17dt_mipmap_cache_t", !11, i64 0}
+!132 = !{!"p1 _ZTS16dt_image_cache_t", !11, i64 0}
+!133 = !{!"p1 _ZTS12dt_bauhaus_t", !11, i64 0}
+!134 = !{!"p1 _ZTS13dt_database_t", !11, i64 0}
+!135 = !{!"p1 _ZTS14dt_pwstorage_t", !11, i64 0}
+!136 = !{!"p1 _ZTS11dt_camctl_t", !11, i64 0}
+!137 = !{!"p1 _ZTS15dt_collection_t", !11, i64 0}
+!138 = !{!"p1 _ZTS14dt_selection_t", !11, i64 0}
+!139 = !{!"p1 _ZTS11dt_points_t", !11, i64 0}
+!140 = !{!"p1 _ZTS12dt_imageio_t", !11, i64 0}
+!141 = !{!"p1 _ZTS11dt_opencl_t", !11, i64 0}
+!142 = !{!"p1 _ZTS9dt_dbus_t", !11, i64 0}
+!143 = !{!"p1 _ZTS9dt_undo_t", !11, i64 0}
+!144 = !{!"p1 _ZTS16dt_colorspaces_t", !11, i64 0}
+!145 = !{!"p1 _ZTS9dt_l10n_t", !11, i64 0}
+!146 = !{!"p1 _ZTS9lua_State", !11, i64 0}
+!147 = !{!"_Bool", !7, i64 0}
+!148 = !{!"p1 _ZTS10_GMainLoop", !11, i64 0}
+!149 = !{!"p1 _ZTS13_GMainContext", !11, i64 0}
+!150 = !{!"p1 _ZTS12_GThreadPool", !11, i64 0}
+!151 = !{!"p1 _ZTS12_GAsyncQueue", !11, i64 0}
+!152 = !{!"", !146, i64 0, !41, i64 8, !7, i64 48, !147, i64 96, !147, i64 97, !148, i64 104, !149, i64 112, !150, i64 120, !151, i64 128, !151, i64 136, !151, i64 144}
+!153 = !{!"p1 _ZTS10_GTimeZone", !11, i64 0}
+!154 = !{!"p1 _ZTS10_GDateTime", !11, i64 0}
+!155 = !{!"dt_sys_resources_t", !17, i64 0, !17, i64 8, !16, i64 16, !16, i64 24, !8, i64 32}
+!156 = !{!"dt_backthumb_t", !96, i64 0, !96, i64 8, !8, i64 16, !8, i64 20}
+!157 = !{!"dt_gimp_t", !8, i64 0, !34, i64 8, !34, i64 16, !8, i64 24, !8, i64 28}
+!158 = !{!"dt_splash_t", !46, i64 0, !46, i64 8, !46, i64 16, !46, i64 24, !8, i64 32}
+!159 = !{!"darktable_t", !123, i64 0, !8, i64 4, !8, i64 8, !93, i64 16, !93, i64 24, !93, i64 32, !93, i64 40, !124, i64 48, !125, i64 56, !40, i64 64, !126, i64 72, !127, i64 80, !128, i64 88, !129, i64 96, !130, i64 104, !131, i64 112, !132, i64 120, !133, i64 128, !134, i64 136, !135, i64 144, !136, i64 152, !137, i64 160, !138, i64 168, !139, i64 176, !140, i64 184, !141, i64 192, !142, i64 200, !143, i64 208, !144, i64 216, !145, i64 224, !7, i64 232, !41, i64 2792, !41, i64 2832, !41, i64 2872, !41, i64 2912, !41, i64 2952, !41, i64 2992, !34, i64 3032, !34, i64 3040, !34, i64 3048, !34, i64 3056, !34, i64 3064, !34, i64 3072, !34, i64 3080, !34, i64 3088, !34, i64 3096, !34, i64 3104, !34, i64 3112, !34, i64 3120, !34, i64 3128, !152, i64 3136, !93, i64 3288, !96, i64 3296, !93, i64 3304, !8, i64 3312, !7, i64 3316, !8, i64 3512, !8, i64 3516, !153, i64 3520, !154, i64 3528, !155, i64 3536, !156, i64 3576, !157, i64 3600, !158, i64 3632, !8, i64 3672}
+!160 = !{!159, !40, i64 64}
+!161 = !{!121, !8, i64 2616}
+!162 = !{!101, !8, i64 644}
+!163 = !{!49, !8, i64 480}
+!164 = !{!64}
+!165 = !{!65}
+!166 = !{!"llvm.loop.isvectorized", i32 1}
+!167 = !{!"llvm.loop.unroll.runtime.disable"}
+!168 = !{!"llvm.loop.unroll.disable"}
+!169 = !{!70}
+!170 = !{!71}
+!171 = !{!72}
+!172 = !{!77}
+!173 = !{!78}
+!174 = !{!159, !8, i64 8}
+!175 = !{!82}
+!176 = !{i32 1}
+!177 = !{!"p1 _ZTS24dt_introspection_field_t", !11, i64 0}
+!178 = !{!"dt_introspection_t", !8, i64 0, !8, i64 4, !34, i64 8, !17, i64 16, !177, i64 24, !17, i64 32, !17, i64 40}
+!179 = !{!178, !8, i64 0}
 end_hunk_0
