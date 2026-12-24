@@ -204,19 +204,17 @@ bb.cw:                                            ; preds = %.tail.i
   br i1 %i.ady, label %bb.cx, label %bb.cy
 
 bb.cx:                                            ; preds = %bb.cw
-  %i.adz = lshr i32 %i.adx, 1                     ; 5 uses
-  %i.aea = load i32, ptr %i.ej, align 4, !tbaa !8 ; 2 uses
-  %..i = call i32 @llvm.smin.i32(i32 %i.adz, i32 %i.aea)
+  %i.adz = lshr i32 %i.adx, 1                     ; 4 uses
+  %i.aea = load i32, ptr %i.ej, align 4, !tbaa !8
+  %..i = call i32 @llvm.smin.i32(i32 %i.adz, i32 %i.aea) ; 2 uses
   store i32 %..i, ptr %i.ae, align 4, !tbaa !8
-  %i.aeb = load i32, ptr %i.ie, align 4, !tbaa !8 ; 2 uses
-  %17 = sub nsw i32 %i.aeb, %i.adz
-  %18 = sub nsw i32 %i.aeb, %i.aea
+  %i.aeb = load i32, ptr %i.ie, align 4, !tbaa !8
   %i.aec = add nuw i32 %i.adx, 1
   %i.aed = sub i32 %i.aec, %i.adz
   %i.aee = sext i32 %i.aed to i64                 ; 2 uses
   %i.aef = getelementptr inbounds [8 x i8], ptr %i.fk, i64 %i.aee
-  %19 = call i32 @llvm.smax.i32(i32 %17, i32 %18)
-  %i.aeg = sext i32 %19 to i64
+  %17 = sub nsw i32 %i.aeb, %..i
+  %i.aeg = sext i32 %17 to i64
   %i.aeh = getelementptr [8 x i8], ptr %i.fk, i64 %i.aeg
   %i.aei = getelementptr i8, ptr %i.aeh, i64 8
   call void @dswap_(ptr noundef nonnull %i.ae, ptr noundef nonnull %i.aef, ptr noundef nonnull %i.ac, ptr noundef %i.aei, ptr noundef nonnull %i.ac)
@@ -619,19 +617,17 @@ bb.cw:                                            ; preds = %.tail.i
   br i1 %i.aeq, label %bb.cx, label %bb.cy
 
 bb.cx:                                            ; preds = %bb.cw
-  %i.aer = lshr i32 %i.aep, 1                     ; 5 uses
-  %i.aes = load i32, ptr %i.ej, align 4, !tbaa !8 ; 2 uses
-  %..i = call i32 @llvm.smin.i32(i32 %i.aer, i32 %i.aes)
+  %i.aer = lshr i32 %i.aep, 1                     ; 4 uses
+  %i.aes = load i32, ptr %i.ej, align 4, !tbaa !8
+  %..i = call i32 @llvm.smin.i32(i32 %i.aer, i32 %i.aes) ; 2 uses
   store i32 %..i, ptr %i.ae, align 4, !tbaa !8
-  %i.aet = load i32, ptr %i.ie, align 4, !tbaa !8 ; 2 uses
-  %17 = sub nsw i32 %i.aet, %i.aer
-  %18 = sub nsw i32 %i.aet, %i.aes
+  %i.aet = load i32, ptr %i.ie, align 4, !tbaa !8
   %i.aeu = add nuw i32 %i.aep, 1
   %i.aev = sub i32 %i.aeu, %i.aer
   %i.aew = sext i32 %i.aev to i64                 ; 2 uses
   %i.aex = getelementptr inbounds [4 x i8], ptr %i.fk, i64 %i.aew
-  %19 = call i32 @llvm.smax.i32(i32 %17, i32 %18)
-  %i.aey = sext i32 %19 to i64
+  %17 = sub nsw i32 %i.aet, %..i
+  %i.aey = sext i32 %17 to i64
   %i.aez = getelementptr [4 x i8], ptr %i.fk, i64 %i.aey
   %i.afa = getelementptr i8, ptr %i.aez, i64 4
   call void @sswap_(ptr noundef nonnull %i.ae, ptr noundef nonnull %i.aex, ptr noundef nonnull %i.ac, ptr noundef %i.afa, ptr noundef nonnull %i.ac)
