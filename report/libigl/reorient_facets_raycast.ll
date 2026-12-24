@@ -205,7 +205,7 @@ middle.block2560:                                 ; preds = %vector.body2553
   br i1 %exitcond96.not.i.i.i.i261, label %_ZNK5Eigen9DenseBaseINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEE8maxCoeffEv.exit262, label %.lr.ph89.i.i.i.i258, !llvm.loop !160
 
 _ZNK5Eigen9DenseBaseINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEE8maxCoeffEv.exit262: ; preds = %.lr.ph84.i.i.i.i246, %.lr.ph89.i.i.i.i258, %middle.block2542, %middle.block2560, %bb.v, %bb.u
-  %.3.i.i.i.i245 = phi i32 [ %i.hf, %.lr.ph89.i.i.i.i258 ], [ %i.gs, %bb.v ], [ %i.gd, %bb.u ], [ %i.hc, %middle.block2560 ], [ %i.gn, %middle.block2542 ], [ %i.gq, %.lr.ph84.i.i.i.i246 ] ; 5 uses
+  %.3.i.i.i.i245 = phi i32 [ %i.hf, %.lr.ph89.i.i.i.i258 ], [ %i.gs, %bb.v ], [ %i.gd, %bb.u ], [ %i.hc, %middle.block2560 ], [ %i.gn, %middle.block2542 ], [ %i.gq, %.lr.ph84.i.i.i.i246 ] ; 6 uses
   %i.hh = add i32 %.3.i.i.i.i245, 1               ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #20
   invoke void @_ZN3igl6embree17EmbreeIntersectorC1Ev(ptr noundef nonnull align 8 dereferenceable(56) %11)
@@ -378,7 +378,7 @@ bb.af:                                            ; preds = %bb.aa
 
 _ZNK5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE3sumEv.exit: ; preds = %.lr.ph82.i.i.i.prol.loopexit, %.lr.ph82.i.i.i, %bb.z, %bb.ae, %bb.af
   %.0.i = phi double [ 0.000000e+00, %bb.z ], [ %i.ik, %bb.ae ], [ %i.jz, %bb.af ], [ %.lcssa2941.unr, %.lr.ph82.i.i.i.prol.loopexit ], [ %i.jx, %.lr.ph82.i.i.i ] ; 2 uses
-  %i.ka = sext i32 %i.hh to i64                   ; 12 uses
+  %i.ka = sext i32 %i.hh to i64                   ; 11 uses
   %.not.i.i.i265.not = icmp eq i32 %i.hh, 0       ; 2 uses
   %or.cond = icmp slt i32 %.3.i.i.i.i245, 0       ; 8 uses
   br i1 %or.cond, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEl.exit, label %bb.ag
@@ -583,8 +583,8 @@ bb.au:                                            ; preds = %bb.ah
   %i.me = sdiv i32 %i.hh, 4
   %.sext1048 = sext i32 %i.me to i64
   %i.mf = shl nsw i64 %.sext1048, 2               ; 6 uses
-  %.off.i.i.i268 = add nsw i64 %i.ka, 3
-  %.not.i.i.i269 = icmp ult i64 %.off.i.i.i268, 7
+  %27 = add i32 %.3.i.i.i.i245, 4
+  %.not.i.i.i269 = icmp ult i32 %27, 7
   br i1 %.not.i.i.i269, label %bb.az, label %bb.av
 
 bb.av:                                            ; preds = %._crit_edge1458.thread
@@ -987,7 +987,7 @@ middle.block2557:                                 ; preds = %vector.body2550
   br i1 %exitcond96.not.i.i.i.i261, label %_ZNK5Eigen9DenseBaseINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEE8maxCoeffEv.exit262, label %.lr.ph89.i.i.i.i258, !llvm.loop !229
 
 _ZNK5Eigen9DenseBaseINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEE8maxCoeffEv.exit262: ; preds = %.lr.ph84.i.i.i.i246, %.lr.ph89.i.i.i.i258, %middle.block2539, %middle.block2557, %bb.v, %bb.u
-  %.3.i.i.i.i245 = phi i32 [ %i.hf, %.lr.ph89.i.i.i.i258 ], [ %i.gs, %bb.v ], [ %i.gd, %bb.u ], [ %i.hc, %middle.block2557 ], [ %i.gn, %middle.block2539 ], [ %i.gq, %.lr.ph84.i.i.i.i246 ] ; 5 uses
+  %.3.i.i.i.i245 = phi i32 [ %i.hf, %.lr.ph89.i.i.i.i258 ], [ %i.gs, %bb.v ], [ %i.gd, %bb.u ], [ %i.hc, %middle.block2557 ], [ %i.gn, %middle.block2539 ], [ %i.gq, %.lr.ph84.i.i.i.i246 ] ; 6 uses
   %i.hh = add i32 %.3.i.i.i.i245, 1               ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #20
   invoke void @_ZN3igl6embree17EmbreeIntersectorC1Ev(ptr noundef nonnull align 8 dereferenceable(56) %11)
@@ -1160,7 +1160,7 @@ bb.af:                                            ; preds = %bb.aa
 
 _ZNK5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE3sumEv.exit: ; preds = %.lr.ph82.i.i.i.prol.loopexit, %.lr.ph82.i.i.i, %bb.z, %bb.ae, %bb.af
   %.0.i = phi double [ 0.000000e+00, %bb.z ], [ %i.ik, %bb.ae ], [ %i.jz, %bb.af ], [ %.lcssa2938.unr, %.lr.ph82.i.i.i.prol.loopexit ], [ %i.jx, %.lr.ph82.i.i.i ] ; 2 uses
-  %i.ka = sext i32 %i.hh to i64                   ; 12 uses
+  %i.ka = sext i32 %i.hh to i64                   ; 11 uses
   %.not.i.i.i265.not = icmp eq i32 %i.hh, 0       ; 2 uses
   %or.cond = icmp slt i32 %.3.i.i.i.i245, 0       ; 8 uses
   br i1 %or.cond, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEl.exit, label %bb.ag
@@ -1365,8 +1365,8 @@ bb.au:                                            ; preds = %bb.ah
   %i.me = sdiv i32 %i.hh, 4
   %.sext1045 = sext i32 %i.me to i64
   %i.mf = shl nsw i64 %.sext1045, 2               ; 6 uses
-  %.off.i.i.i268 = add nsw i64 %i.ka, 3
-  %.not.i.i.i269 = icmp ult i64 %.off.i.i.i268, 7
+  %27 = add i32 %.3.i.i.i.i245, 4
+  %.not.i.i.i269 = icmp ult i32 %27, 7
   br i1 %.not.i.i.i269, label %bb.az, label %bb.av
 
 bb.av:                                            ; preds = %._crit_edge1455.thread

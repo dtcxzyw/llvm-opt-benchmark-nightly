@@ -205,19 +205,19 @@ bb.u:                                             ; preds = %bb.u, %.lr.ph.new
   br i1 %niter.ncmp.3, label %._crit_edge.loopexit.unr-lcssa, label %bb.u, !llvm.loop !541
 
 bb.v:                                             ; preds = %_ZNSt6vectorIfSaIfEE6resizeEm.exit51
-  %i.dt = shl i32 %.pre81, 1
-  %6 = sext i32 %i.dt to i64                      ; 2 uses
+  %i.dt = shl i32 %.pre81, 1                      ; 2 uses
   %.not.i = icmp eq i32 %.pre81, 0
   br i1 %.not.i, label %._crit_edge67, label %.preheader.i.preheader
 
 .preheader.i.preheader:                           ; preds = %bb.v
   %i.du = load ptr, ptr %i.am, align 8, !tbaa !112 ; 2 uses
-  %7 = add nsw i64 %6, -1
-  %i.dv = icmp ult i64 %7, 3
+  %6 = add i32 %i.dt, -1
+  %i.dv = icmp ult i32 %6, 3
   br i1 %i.dv, label %.preheader.i.epil.preheader, label %.preheader.i.preheader.new
 
 .preheader.i.preheader.new:                       ; preds = %.preheader.i.preheader
-  %unroll_iter123 = and i64 %6, -4
+  %7 = and i32 %i.dt, -4
+  %unroll_iter123 = sext i32 %7 to i64
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %.preheader.i, %.preheader.i.preheader.new

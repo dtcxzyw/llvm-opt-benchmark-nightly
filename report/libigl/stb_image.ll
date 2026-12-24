@@ -205,12 +205,12 @@ _ZL14stbi__zreceiveP10stbi__zbufi.exit116.i.i:    ; preds = %_ZL11stbi__zget8P10
   br label %bb.dz
 
 bb.dz:                                            ; preds = %_ZL14stbi__zreceiveP10stbi__zbufi.exit116.i.i, %bb.du
-  %.0.i63.i = phi i32 [ %i.abi, %_ZL14stbi__zreceiveP10stbi__zbufi.exit116.i.i ], [ %i.aal, %bb.du ] ; 2 uses
+  %.0.i63.i = phi i32 [ %i.abi, %_ZL14stbi__zreceiveP10stbi__zbufi.exit116.i.i ], [ %i.aal, %bb.du ] ; 3 uses
   %i.abj = load ptr, ptr %i.d, align 8, !tbaa !60 ; 2 uses
   %i.abk = ptrtoint ptr %.058.i.i to i64
   %i.abl = ptrtoint ptr %i.abj to i64             ; 2 uses
   %i.abm = sub i64 %i.abk, %i.abl                 ; 3 uses
-  %i.abn = sext i32 %.0.i63.i to i64              ; 3 uses
+  %i.abn = sext i32 %.0.i63.i to i64              ; 2 uses
   %i.abo = icmp slt i64 %i.abm, %i.abn
   br i1 %i.abo, label %bb.ea, label %bb.eb
 
@@ -296,9 +296,9 @@ bb.el:                                            ; preds = %bb.ej
 iter.check:                                       ; preds = %bb.el
   %i.aco = zext i32 %.054.i.i to i64              ; 5 uses
   %min.iters.check = icmp ult i32 %.054.i.i, 4
-  %6 = add nsw i64 %i.abn, -1
-  %diff.check = icmp ult i64 %6, 31
-  %or.cond = select i1 %min.iters.check, i1 true, i1 %diff.check
+  %6 = add i32 %.0.i63.i, -1
+  %diff.check = icmp ult i32 %6, 31
+  %or.cond = or i1 %min.iters.check, %diff.check
   br i1 %or.cond, label %.preheader138.i.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
@@ -701,7 +701,7 @@ bb.g:                                             ; preds = %.lr.ph827, %.loopex
   br i1 %i.cs, label %bb.h, label %.loopexit704.sink.split
 
 bb.h:                                             ; preds = %bb.g
-  %.1544 = select i1 %i.aj, i32 1, i32 %.0543825  ; 30 uses
+  %.1544 = select i1 %i.aj, i32 1, i32 %.0543825  ; 35 uses
   %.1541 = select i1 %i.aj, i32 %i.af, i32 %.0540826 ; 2 uses
   %.0529 = getelementptr i8, ptr %i.cp, i64 %.0529.idx ; 3 uses
   %i.ct = getelementptr i8, ptr %.0529, i64 %i.am ; 4 uses
@@ -858,7 +858,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.eh, label %iter.check1270, label %.loopexit714
 
 iter.check1270:                                   ; preds = %.preheader723
-  %i.ei = sext i32 %.1544 to i64                  ; 6 uses
+  %i.ei = sext i32 %.1544 to i64                  ; 5 uses
   %wide.trip.count938 = zext nneg i32 %i.eg to i64 ; 8 uses
   %min.iters.check1252 = icmp ult i32 %i.eg, 4
   br i1 %min.iters.check1252, label %.lr.ph812.preheader, label %vector.memcheck1253
@@ -866,8 +866,8 @@ iter.check1270:                                   ; preds = %.preheader723
 vector.memcheck1253:                              ; preds = %iter.check1270
   %i.ej = sub i64 %.15721070, %.15301071
   %diff.check1254 = icmp ugt i64 %i.ej, -32
-  %8 = add nsw i64 %i.ei, -1
-  %diff.check1255 = icmp ult i64 %8, 31
+  %8 = add i32 %.1544, -1
+  %diff.check1255 = icmp ult i32 %8, 31
   %conflict.rdx1256 = or i1 %diff.check1254, %diff.check1255
   br i1 %conflict.rdx1256, label %.lr.ph812.preheader, label %vector.main.loop.iter.check1257
 
@@ -961,7 +961,7 @@ vec.epilog.middle.block1282:                      ; preds = %vec.epilog.vector.b
   br i1 %i.fj, label %iter.check1233, label %.loopexit714
 
 iter.check1233:                                   ; preds = %.preheader721
-  %i.fk = sext i32 %.1544 to i64                  ; 6 uses
+  %i.fk = sext i32 %.1544 to i64                  ; 5 uses
   %wide.trip.count943 = zext nneg i32 %i.eg to i64 ; 8 uses
   %min.iters.check1215 = icmp ult i32 %i.eg, 4
   br i1 %min.iters.check1215, label %.lr.ph814.preheader, label %vector.memcheck1216
@@ -969,8 +969,8 @@ iter.check1233:                                   ; preds = %.preheader721
 vector.memcheck1216:                              ; preds = %iter.check1233
   %i.fl = sub i64 %.15721070, %.15301071
   %diff.check1217 = icmp ugt i64 %i.fl, -32
-  %9 = add nsw i64 %i.fk, -1
-  %diff.check1218 = icmp ult i64 %9, 31
+  %9 = add i32 %.1544, -1
+  %diff.check1218 = icmp ult i32 %9, 31
   %conflict.rdx1219 = or i1 %diff.check1217, %diff.check1218
   br i1 %conflict.rdx1219, label %.lr.ph814.preheader, label %vector.main.loop.iter.check1220
 
@@ -1068,7 +1068,7 @@ vec.epilog.middle.block1245:                      ; preds = %vec.epilog.vector.b
   br i1 %i.gp, label %iter.check1194, label %.loopexit714
 
 iter.check1194:                                   ; preds = %.preheader719
-  %i.gq = sext i32 %.1544 to i64                  ; 5 uses
+  %i.gq = sext i32 %.1544 to i64                  ; 4 uses
   %wide.trip.count948 = zext nneg i32 %i.eg to i64 ; 6 uses
   %min.iters.check1172 = icmp ult i32 %i.eg, 4
   br i1 %min.iters.check1172, label %.lr.ph816.preheader, label %vector.memcheck1173
@@ -1076,8 +1076,8 @@ iter.check1194:                                   ; preds = %.preheader719
 vector.memcheck1173:                              ; preds = %iter.check1194
   %i.gr = sub i64 %.15721070, %.15301071
   %diff.check1174 = icmp ugt i64 %i.gr, -16
-  %10 = add nsw i64 %i.gq, -1
-  %diff.check1175 = icmp ult i64 %10, 15
+  %10 = add i32 %.1544, -1
+  %diff.check1175 = icmp ult i32 %10, 15
   %conflict.rdx1176 = or i1 %diff.check1174, %diff.check1175
   %i.gs = add i64 %.sink1032, %i.cl
   %i.gt = add i64 %i.gs, %i.co
@@ -1199,7 +1199,7 @@ vec.epilog.middle.block1208:                      ; preds = %vec.epilog.vector.b
   br i1 %i.iy, label %iter.check1148, label %.loopexit714
 
 iter.check1148:                                   ; preds = %.preheader717
-  %i.iz = sext i32 %.1544 to i64                  ; 6 uses
+  %i.iz = sext i32 %.1544 to i64                  ; 5 uses
   %wide.trip.count953 = zext nneg i32 %i.eg to i64 ; 8 uses
   %min.iters.check1126 = icmp ult i32 %i.eg, 8
   br i1 %min.iters.check1126, label %.lr.ph818.preheader, label %vector.memcheck1127
@@ -1213,8 +1213,8 @@ vector.memcheck1127:                              ; preds = %iter.check1148
   %.reass1817 = add i64 %i.jd, %invariant.op1816
   %diff.check1129 = icmp ult i64 %.reass1817, 31
   %conflict.rdx1130 = or i1 %diff.check1128, %diff.check1129
-  %11 = add nsw i64 %i.iz, -1
-  %diff.check1131 = icmp ult i64 %11, 31
+  %11 = add i32 %.1544, -1
+  %diff.check1131 = icmp ult i32 %11, 31
   %conflict.rdx1132 = or i1 %conflict.rdx1130, %diff.check1131
   br i1 %conflict.rdx1132, label %.lr.ph818.preheader, label %vector.main.loop.iter.check1133
 
@@ -1442,7 +1442,7 @@ vec.epilog.middle.block1117:                      ; preds = %vec.epilog.vector.b
   br i1 %i.mc, label %iter.check, label %.loopexit714
 
 iter.check:                                       ; preds = %.preheader713
-  %i.md = sext i32 %.1544 to i64                  ; 6 uses
+  %i.md = sext i32 %.1544 to i64                  ; 5 uses
   %wide.trip.count963 = zext nneg i32 %i.eg to i64 ; 8 uses
   %min.iters.check = icmp ult i32 %i.eg, 4
   br i1 %min.iters.check, label %.lr.ph822.preheader, label %vector.memcheck
@@ -1450,8 +1450,8 @@ iter.check:                                       ; preds = %.preheader713
 vector.memcheck:                                  ; preds = %iter.check
   %i.me = sub i64 %.15721070, %.15301071
   %diff.check = icmp ugt i64 %i.me, -32
-  %12 = add nsw i64 %i.md, -1
-  %diff.check1072 = icmp ult i64 %12, 31
+  %12 = add i32 %.1544, -1
+  %diff.check1072 = icmp ult i32 %12, 31
   %conflict.rdx = or i1 %diff.check, %diff.check1072
   br i1 %conflict.rdx, label %.lr.ph822.preheader, label %vector.main.loop.iter.check
 

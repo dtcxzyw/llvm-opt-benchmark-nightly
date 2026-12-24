@@ -205,8 +205,8 @@ bb.bp:                                            ; preds = %.lr.ph632, %bb.cf
   %i.nc = load ptr, ptr %i.nb, align 32, !tbaa !41 ; 6 uses
   %i.nd = getelementptr inbounds nuw i8, ptr %i.nc, i64 25
   %i.ne = load i8, ptr %i.nd, align 1, !tbaa !68
-  %.fr639 = freeze i8 %i.ne                       ; 6 uses
-  %wide.trip.count664 = sext i8 %.fr639 to i64    ; 3 uses
+  %.fr639 = freeze i8 %i.ne                       ; 7 uses
+  %wide.trip.count664 = sext i8 %.fr639 to i64    ; 2 uses
   %i.nf = getelementptr inbounds nuw i8, ptr %i.na, i64 544 ; 3 uses
   %i.ng = load i32, ptr %i.nf, align 32, !tbaa !73
   %.not477 = icmp eq i32 %i.ng, 0
@@ -289,9 +289,9 @@ bb.bv:                                            ; preds = %bb.bt
   br i1 %i.oj, label %.lr.ph624.split.us, label %.lr.ph624.split.preheader
 
 .lr.ph624.split.preheader:                        ; preds = %.lr.ph624
-  %7 = add nsw i64 %wide.trip.count664, -1
   %xtraiter784 = and i64 %wide.trip.count664, 3
-  %i.on = icmp ult i64 %7, 3
+  %7 = add nsw i8 %.fr639, -1
+  %i.on = icmp ult i8 %7, 3
   %unroll_iter789 = and i64 %wide.trip.count664, 124
   %i.oo = and i8 %.fr639, 3
   %lcmp.mod786.not = icmp eq i8 %i.oo, 0

@@ -204,14 +204,14 @@ _ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit25: ; preds = %bb.e, %bb.f
   %i.av = phi i32 [ %i.aj, %bb.e ], [ %i.au, %bb.f ]
   %i.aw = phi i32 [ %i.ag, %bb.e ], [ 0, %bb.f ]
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
-  %i.ay = load i32, ptr %i.ax, align 4, !tbaa !16 ; 2 uses
-  %2 = sext i32 %i.ay to i64                      ; 2 uses
-  %3 = add nsw i64 %2, -3
-  %i.az = icmp ult i64 %3, 10
+  %i.ay = load i32, ptr %i.ax, align 4, !tbaa !16 ; 3 uses
+  %2 = add i32 %i.ay, -3
+  %i.az = icmp ult i32 %2, 10
   br i1 %i.az, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %_ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit25
-  %i.ba = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %2
+  %3 = zext nneg i32 %i.ay to i64
+  %i.ba = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %3
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !9
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses

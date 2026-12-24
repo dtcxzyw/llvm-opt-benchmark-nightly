@@ -204,40 +204,40 @@ bb.i:                                             ; preds = %OPENSSL_malloc.exit
   %.055 = phi i64 [ %i.az, %.critedge ], [ 0, %.lr.ph.preheader ] ; 3 uses
   %i.ae = shl nuw nsw i64 %.055, 1
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 %i.ae ; 2 uses
-  %i.ag = load i8, ptr %i.af, align 1, !tbaa !19  ; 2 uses
-  %i.ah = sext i8 %i.ag to i32                    ; 3 uses
+  %i.ag = load i8, ptr %i.af, align 1, !tbaa !19  ; 4 uses
+  %i.ah = sext i8 %i.ag to i32
   %i.ai = add nsw i32 %i.ah, -58
   %i.aj = icmp ult i32 %i.ai, -10
   br i1 %i.aj, label %bb.j, label %bb.l
 
 bb.j:                                             ; preds = %.lr.ph
-  %2 = add nsw i32 %i.ah, -97
-  %or.cond.i = icmp ult i32 %2, 6
+  %2 = add i8 %i.ag, -97
+  %or.cond.i = icmp ult i8 %2, 6
   br i1 %or.cond.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %3 = add nsw i32 %i.ah, -65
-  %or.cond3.i = icmp ult i32 %3, 6
+  %3 = add i8 %i.ag, -65
+  %or.cond3.i = icmp ult i8 %3, 6
   br i1 %or.cond3.i, label %bb.l, label %OPENSSL_fromxdigit.exit.thread
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %.lr.ph
   %.sink16.i = phi i8 [ -87, %bb.j ], [ -48, %.lr.ph ], [ -55, %bb.k ]
   %i.ak = add nsw i8 %.sink16.i, %i.ag
   %i.al = getelementptr inbounds nuw i8, ptr %i.af, i64 1
-  %i.am = load i8, ptr %i.al, align 1, !tbaa !19  ; 2 uses
-  %i.an = sext i8 %i.am to i32                    ; 3 uses
+  %i.am = load i8, ptr %i.al, align 1, !tbaa !19  ; 4 uses
+  %i.an = sext i8 %i.am to i32
   %i.ao = add nsw i32 %i.an, -58
   %i.ap = icmp ult i32 %i.ao, -10
   br i1 %i.ap, label %bb.m, label %.critedge
 
 bb.m:                                             ; preds = %bb.l
-  %4 = add nsw i32 %i.an, -97
-  %or.cond.i38 = icmp ult i32 %4, 6
+  %4 = add i8 %i.am, -97
+  %or.cond.i38 = icmp ult i8 %4, 6
   br i1 %or.cond.i38, label %.critedge, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %5 = add nsw i32 %i.an, -65
-  %or.cond3.i39 = icmp ult i32 %5, 6
+  %5 = add i8 %i.am, -65
+  %or.cond3.i39 = icmp ult i8 %5, 6
   br i1 %or.cond3.i39, label %.critedge, label %OPENSSL_fromxdigit.exit.thread
 
 OPENSSL_fromxdigit.exit.thread:                   ; preds = %bb.n, %bb.k
@@ -338,16 +338,16 @@ bb.a:
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
 define range(i32 -1, 2) i32 @OPENSSL_strcasecmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #6 {
 bb.a:
-  %i.a = load i8, ptr %0, align 1, !tbaa !19
-  %i.b = sext i8 %i.a to i32                      ; 3 uses
-  %2 = add nsw i32 %i.b, -65
-  %or.cond.i20 = icmp ult i32 %2, 26
+  %i.a = load i8, ptr %0, align 1, !tbaa !19      ; 2 uses
+  %i.b = sext i8 %i.a to i32                      ; 2 uses
+  %2 = add i8 %i.a, -65
+  %or.cond.i20 = icmp ult i8 %2, 26
   %i.c = or disjoint i32 %i.b, 32
   %.0.i21 = select i1 %or.cond.i20, i32 %i.c, i32 %i.b ; 2 uses
-  %i.d = load i8, ptr %1, align 1, !tbaa !19
-  %i.e = sext i8 %i.d to i32                      ; 3 uses
-  %3 = add nsw i32 %i.e, -65
-  %or.cond.i1522 = icmp ult i32 %3, 26
+  %i.d = load i8, ptr %1, align 1, !tbaa !19      ; 2 uses
+  %i.e = sext i8 %i.d to i32                      ; 2 uses
+  %3 = add i8 %i.d, -65
+  %or.cond.i1522 = icmp ult i8 %3, 26
   %i.f = or disjoint i32 %i.e, 32
   %.0.i1623 = select i1 %or.cond.i1522, i32 %i.f, i32 %i.e ; 2 uses
   %i.g = icmp slt i32 %.0.i21, %.0.i1623
@@ -356,17 +356,17 @@ bb.a:
 bb.b:                                             ; preds = %bb.c
   %i.h = add i64 %.01125, 1                       ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 %i.h
-  %i.j = load i8, ptr %i.i, align 1, !tbaa !19
-  %i.k = sext i8 %i.j to i32                      ; 3 uses
-  %4 = add nsw i32 %i.k, -65
-  %or.cond.i = icmp ult i32 %4, 26
+  %i.j = load i8, ptr %i.i, align 1, !tbaa !19    ; 2 uses
+  %i.k = sext i8 %i.j to i32                      ; 2 uses
+  %4 = add i8 %i.j, -65
+  %or.cond.i = icmp ult i8 %4, 26
   %i.l = or disjoint i32 %i.k, 32
   %.0.i = select i1 %or.cond.i, i32 %i.l, i32 %i.k ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 %i.h
-  %i.n = load i8, ptr %i.m, align 1, !tbaa !19
-  %i.o = sext i8 %i.n to i32                      ; 3 uses
-  %5 = add nsw i32 %i.o, -65
-  %or.cond.i15 = icmp ult i32 %5, 26
+  %i.n = load i8, ptr %i.m, align 1, !tbaa !19    ; 2 uses
+  %i.o = sext i8 %i.n to i32                      ; 2 uses
+  %5 = add i8 %i.n, -65
+  %or.cond.i15 = icmp ult i8 %5, 26
   %i.p = or disjoint i32 %i.o, 32
   %.0.i16 = select i1 %or.cond.i15, i32 %i.p, i32 %i.o ; 2 uses
   %i.q = icmp slt i32 %.0.i, %.0.i16
@@ -397,17 +397,17 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a, %bb.c
   %.01428 = phi i64 [ %i.k, %bb.c ], [ 0, %bb.a ] ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %.01428
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !19
-  %i.c = sext i8 %i.b to i32                      ; 3 uses
-  %3 = add nsw i32 %i.c, -65
-  %or.cond.i = icmp ult i32 %3, 26
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !19    ; 2 uses
+  %i.c = sext i8 %i.b to i32                      ; 2 uses
+  %3 = add i8 %i.b, -65
+  %or.cond.i = icmp ult i8 %3, 26
   %i.d = or disjoint i32 %i.c, 32
   %.0.i = select i1 %or.cond.i, i32 %i.d, i32 %i.c ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 %.01428
-  %i.f = load i8, ptr %i.e, align 1, !tbaa !19
-  %i.g = sext i8 %i.f to i32                      ; 3 uses
-  %4 = add nsw i32 %i.g, -65
-  %or.cond.i19 = icmp ult i32 %4, 26
+  %i.f = load i8, ptr %i.e, align 1, !tbaa !19    ; 2 uses
+  %i.g = sext i8 %i.f to i32                      ; 2 uses
+  %4 = add i8 %i.f, -65
+  %or.cond.i19 = icmp ult i8 %4, 26
   %i.h = or disjoint i32 %i.g, 32
   %.0.i20 = select i1 %or.cond.i19, i32 %i.h, i32 %i.g ; 2 uses
   %i.i = icmp slt i32 %.0.i, %.0.i20

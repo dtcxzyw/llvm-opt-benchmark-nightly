@@ -204,10 +204,10 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %bb.u
   %i.cf = getelementptr inbounds nuw i8, ptr %8, i64 2
-  %i.cg = load i16, ptr %i.cf, align 2            ; 2 uses
-  %i.ch = sext i16 %i.cg to i32                   ; 3 uses
-  %.off112 = add nsw i32 %i.ch, -1
-  %switch113 = icmp ult i32 %.off112, 2
+  %i.cg = load i16, ptr %i.cf, align 2            ; 3 uses
+  %i.ch = sext i16 %i.cg to i32                   ; 2 uses
+  %13 = add i16 %i.cg, -1
+  %switch113 = icmp ult i16 %13, 2
   br i1 %switch113, label %bb.w, label %bb.aw
 
 bb.w:                                             ; preds = %bb.v

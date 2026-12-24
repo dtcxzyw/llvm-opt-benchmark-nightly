@@ -204,9 +204,9 @@ bb.d:                                             ; preds = %bb.c, %test_binary_
   %i.x = call i32 @rand() #21
   %i.y = trunc i32 %i.x to i8                     ; 10 uses
   %i.z = call i32 @rand() #21
-  %i.aa = srem i32 %i.z, 250                      ; 5 uses
+  %i.aa = srem i32 %i.z, 250                      ; 6 uses
   %i.ab = add nsw i32 %i.aa, 1                    ; 9 uses
-  %i.ac = sext i32 %i.ab to i64                   ; 15 uses
+  %i.ac = sext i32 %i.ab to i64                   ; 14 uses
   switch i8 %i.y, label %bb.u [
     i8 2, label %bb.e
     i8 18, label %bb.e
@@ -336,8 +336,8 @@ raw_command.exit35.i:                             ; preds = %bb.k
   br label %bb.v
 
 bb.m:                                             ; preds = %.lr.ph.i, %.lr.ph.i, %.lr.ph.i, %.lr.ph.i
-  %1 = add nsw i64 %i.ac, 48
-  %i.au = icmp ult i64 %1, 66560
+  %1 = add nsw i32 %i.aa, 49
+  %i.au = icmp ult i32 %1, 66560
   br i1 %i.au, label %arithmetic_command.exit.i, label %bb.n
 
 bb.n:                                             ; preds = %bb.m

@@ -204,14 +204,14 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
 _ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i.us: ; preds = %bb.ab, %bb.y
   %i.go = phi i32 [ %i.gc, %bb.y ], [ 8, %bb.ab ]
   %i.gp = phi i32 [ %i.ga, %bb.y ], [ 0, %bb.ab ]
-  %i.gq = load i32, ptr %i.j, align 4, !tbaa !31  ; 2 uses
-  %11 = sext i32 %i.gq to i64                     ; 2 uses
-  %12 = add nsw i64 %11, -3
-  %i.gr = icmp ult i64 %12, 10
+  %i.gq = load i32, ptr %i.j, align 4, !tbaa !31  ; 3 uses
+  %11 = add i32 %i.gq, -3
+  %i.gr = icmp ult i32 %11, 10
   br i1 %i.gr, label %.lr.ph.i1022.us, label %._crit_edge.i.us
 
 .lr.ph.i1022.us:                                  ; preds = %_ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i.us
-  %i.gs = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %11
+  %12 = zext nneg i32 %i.gq to i64
+  %i.gs = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %12
   %i.gt = load i32, ptr %i.gs, align 4, !tbaa !14
   %i.gu = load i32, ptr %i.i, align 8, !tbaa !30
   %.promoted.us = load i32, ptr %i.e, align 8
@@ -614,14 +614,14 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz
 _ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i1078.us: ; preds = %bb.cb, %bb.by
   %i.ta = phi i32 [ %i.so, %bb.by ], [ 8, %bb.cb ]
   %i.tb = phi i32 [ %i.sm, %bb.by ], [ 0, %bb.cb ]
-  %i.tc = load i32, ptr %i.j, align 4, !tbaa !31  ; 2 uses
-  %13 = sext i32 %i.tc to i64                     ; 2 uses
-  %14 = add nsw i64 %13, -3
-  %i.td = icmp ult i64 %14, 10
+  %i.tc = load i32, ptr %i.j, align 4, !tbaa !31  ; 3 uses
+  %13 = add i32 %i.tc, -3
+  %i.td = icmp ult i32 %13, 10
   br i1 %i.td, label %.lr.ph.i1081.us, label %._crit_edge.i1079.us
 
 .lr.ph.i1081.us:                                  ; preds = %_ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i1078.us
-  %i.te = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %13
+  %14 = zext nneg i32 %i.tc to i64
+  %i.te = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %14
   %i.tf = load i32, ptr %i.te, align 4, !tbaa !14
   %i.tg = load i32, ptr %i.i, align 8, !tbaa !30
   %.promoted1410.us = load i32, ptr %i.e, align 8
@@ -1024,14 +1024,14 @@ _ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28: ; preds = %bb.g, %bb.j
   %i.bj = phi i32 [ %i.aq, %bb.g ], [ %i.bi, %bb.j ]
   %i.bk = phi i32 [ %i.an, %bb.g ], [ 0, %bb.j ]
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
-  %i.bm = load i32, ptr %i.bl, align 4, !tbaa !31 ; 2 uses
-  %2 = sext i32 %i.bm to i64                      ; 2 uses
-  %3 = add nsw i64 %2, -3
-  %i.bn = icmp ult i64 %3, 10
+  %i.bm = load i32, ptr %i.bl, align 4, !tbaa !31 ; 3 uses
+  %2 = add i32 %i.bm, -3
+  %i.bn = icmp ult i32 %2, 10
   br i1 %i.bn, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %_ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28
-  %i.bo = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %2
+  %3 = zext nneg i32 %i.bm to i64
+  %i.bo = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %3
   %i.bp = load i32, ptr %i.bo, align 4, !tbaa !14
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
@@ -1434,14 +1434,14 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
 _ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i.us: ; preds = %bb.ab, %bb.y
   %i.gu = phi i32 [ %i.gi, %bb.y ], [ 8, %bb.ab ]
   %i.gv = phi i32 [ %i.gg, %bb.y ], [ 0, %bb.ab ]
-  %i.gw = load i32, ptr %i.j, align 4, !tbaa !31  ; 2 uses
-  %11 = sext i32 %i.gw to i64                     ; 2 uses
-  %12 = add nsw i64 %11, -3
-  %i.gx = icmp ult i64 %12, 10
+  %i.gw = load i32, ptr %i.j, align 4, !tbaa !31  ; 3 uses
+  %11 = add i32 %i.gw, -3
+  %i.gx = icmp ult i32 %11, 10
   br i1 %i.gx, label %.lr.ph.i1096.us, label %._crit_edge.i.us
 
 .lr.ph.i1096.us:                                  ; preds = %_ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i.us
-  %i.gy = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %11
+  %12 = zext nneg i32 %i.gw to i64
+  %i.gy = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %12
   %i.gz = load i32, ptr %i.gy, align 4, !tbaa !14
   %i.ha = load i32, ptr %i.i, align 8, !tbaa !30
   %.promoted.us = load i32, ptr %i.e, align 8
@@ -1844,14 +1844,14 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz
 _ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i1152.us: ; preds = %bb.cb, %bb.by
   %i.ua = phi i32 [ %i.to, %bb.by ], [ 8, %bb.cb ]
   %i.ub = phi i32 [ %i.tm, %bb.by ], [ 0, %bb.cb ]
-  %i.uc = load i32, ptr %i.j, align 4, !tbaa !31  ; 2 uses
-  %13 = sext i32 %i.uc to i64                     ; 2 uses
-  %14 = add nsw i64 %13, -3
-  %i.ud = icmp ult i64 %14, 10
+  %i.uc = load i32, ptr %i.j, align 4, !tbaa !31  ; 3 uses
+  %13 = add i32 %i.uc, -3
+  %i.ud = icmp ult i32 %13, 10
   br i1 %i.ud, label %.lr.ph.i1155.us, label %._crit_edge.i1153.us
 
 .lr.ph.i1155.us:                                  ; preds = %_ZN4ojph5localL12mel_emit_bitEPNS0_10mel_structEi.exit28.i1152.us
-  %i.ue = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %13
+  %14 = zext nneg i32 %i.uc to i64
+  %i.ue = getelementptr inbounds nuw [4 x i8], ptr @_ZZN4ojph5localL10mel_encodeEPNS0_10mel_structEbE7mel_exp, i64 %14
   %i.uf = load i32, ptr %i.ue, align 4, !tbaa !14
   %i.ug = load i32, ptr %i.i, align 8, !tbaa !30
   %.promoted1510.us = load i32, ptr %i.e, align 8

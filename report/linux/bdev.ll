@@ -202,9 +202,9 @@ declare dso_local i32 @invalidate_inode_pages2_range(ptr noundef, i64 noundef, i
 ; Function Attrs: fn_ret_thunk_extern mustprogress nofree norecurse noredzone nosync nounwind null_pointer_is_valid sspstrong willreturn memory(read, inaccessiblemem: none, target_mem: none)
 define dso_local range(i32 -22, 1) i32 @bdev_validate_blocksize(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) #1 align 16 prefalign(16) {
 bb.a:
-  %i.a = sext i32 %1 to i64                       ; 3 uses
-  %2 = add nsw i64 %i.a, -512
-  %or.cond.i = icmp ult i64 %2, 3585
+  %i.a = sext i32 %1 to i64                       ; 2 uses
+  %2 = add i32 %1, -512
+  %or.cond.i = icmp ult i32 %2, 3585
   %i.b = add nsw i64 %i.a, -1                     ; 2 uses
   %i.c = xor i64 %i.b, %i.a
   %i.d = icmp samesign ult i64 %i.b, %i.c
@@ -232,9 +232,9 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = load ptr, ptr %i.b, align 8              ; 7 uses
   %i.d = getelementptr i8, ptr %i.c, i64 -952
-  %i.e = sext i32 %1 to i64                       ; 3 uses
-  %2 = add nsw i64 %i.e, -512
-  %or.cond.i.i = icmp ult i64 %2, 3585
+  %i.e = sext i32 %1 to i64                       ; 2 uses
+  %2 = add i32 %1, -512
+  %or.cond.i.i = icmp ult i32 %2, 3585
   %i.f = add nsw i64 %i.e, -1                     ; 3 uses
   %i.g = xor i64 %i.f, %i.e
   %i.h = icmp samesign ult i64 %i.f, %i.g
@@ -260,7 +260,7 @@ bb.c:                                             ; preds = %bdev_validate_block
   %i.o = load i8, ptr %i.n, align 2
   %i.p = zext i8 %i.o to i32
   %i.q = lshr i32 %1, 9                           ; 2 uses
-  %i.r = icmp ugt i32 %1, 1023
+  %i.r = icmp samesign ugt i32 %1, 1023
   br i1 %i.r, label %fls64.exit.i.i, label %blksize_bits.exit
 
 fls64.exit.i.i:                                   ; preds = %bb.c
@@ -305,7 +305,7 @@ bb.f:                                             ; preds = %sync_blockdev.exit
   br label %kill_bdev.exit
 
 kill_bdev.exit:                                   ; preds = %bb.f, %sync_blockdev.exit
-  %i.ah = icmp ugt i32 %1, 1023
+  %i.ah = icmp samesign ugt i32 %1, 1023
   br i1 %i.ah, label %fls64.exit.i.i29, label %blksize_bits.exit32
 
 fls64.exit.i.i29:                                 ; preds = %kill_bdev.exit

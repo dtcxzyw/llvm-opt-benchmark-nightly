@@ -205,7 +205,7 @@ bb.ee:                                            ; preds = %bb.fz, %.preheader2
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.ey, %.preheader2127
-  %.1668.lcssa = phi i32 [ 0, %.preheader2127 ], [ %.2669, %bb.ey ] ; 34 uses
+  %.1668.lcssa = phi i32 [ 0, %.preheader2127 ], [ %.2669, %bb.ey ] ; 35 uses
   %.1664.lcssa = phi i32 [ 0, %.preheader2127 ], [ %.3666, %bb.ey ] ; 16 uses
   %.1660.lcssa = phi i32 [ 0, %.preheader2127 ], [ %.3662, %bb.ey ] ; 16 uses
   %i.ou = load i32, ptr %i.og, align 8, !tbaa !123 ; 2 uses
@@ -608,7 +608,7 @@ bb.iz:                                            ; preds = %bb.iy
   br i1 %.not19972229, label %.loopexit2111, label %.lr.ph2233
 
 .lr.ph2233:                                       ; preds = %bb.iz
-  %i.agi = sext i32 %.1668.lcssa to i64           ; 6 uses
+  %i.agi = sext i32 %.1668.lcssa to i64           ; 5 uses
   %i.agj = icmp slt i32 %.1668.lcssa, 0
   %.not.i.i.i.i = icmp eq i32 %.1668.lcssa, 0
   %i.agk = shl nuw nsw i64 %i.agi, 5
@@ -633,11 +633,11 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_ch
   %wide.trip.count2511 = zext nneg i32 %.1664.lcssa to i64
   %wide.trip.count2517 = zext nneg i32 %.1660.lcssa to i64
   %wide.trip.count2523 = zext nneg i32 %.1660.lcssa to i64
-  %70 = add nsw i64 %i.agi, -1
   %xtraiter3522 = and i64 %i.agi, 3
   %i.agx = and i32 %.1668.lcssa, 3
   %lcmp.mod3523.not = icmp eq i32 %i.agx, 0
-  %i.agy = icmp ult i64 %70, 3
+  %70 = add nsw i32 %.1668.lcssa, -1
+  %i.agy = icmp ult i32 %70, 3
   br label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i
 
 .lr.ph2233.split.us:                              ; preds = %.lr.ph2233

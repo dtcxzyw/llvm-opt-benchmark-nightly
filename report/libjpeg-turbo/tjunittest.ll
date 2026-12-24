@@ -205,7 +205,7 @@ declare ptr @tj3LoadImage16(ptr noundef, ptr noundef, ptr noundef, i32 noundef, 
 ; Function Attrs: nofree norecurse nounwind memory(read) uwtable
 define internal fastcc range(i32 0, 2) i32 @cmpBitmap(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef %2, i32 noundef range(i32 0, 2) %3, i32 noundef range(i32 0, 2) %4, i32 noundef range(i32 -2147483648, 17) %5, ptr nofree noundef readonly captures(none) %6) unnamed_addr #9 {
 bb.a:
-  %i.a = sext i32 %2 to i64                       ; 6 uses
+  %i.a = sext i32 %2 to i64                       ; 5 uses
   %i.b = getelementptr inbounds [4 x i8], ptr @tjRedOffset, i64 %i.a
   %i.c = load i32, ptr %i.b, align 4, !tbaa !12
   %i.d = getelementptr inbounds [4 x i8], ptr @tjGreenOffset, i64 %i.a
@@ -234,8 +234,8 @@ bb.a:
   %i.v = icmp samesign ult i32 %spec.select, 13   ; 9 uses
   %i.w = uitofp nneg i32 %i.m to double           ; 2 uses
   %.not192 = icmp eq i32 %4, 0                    ; 2 uses
-  %7 = add nsw i64 %i.a, -7
-  %i.x = icmp ult i64 %7, 4
+  %7 = add i32 %2, -7
+  %i.x = icmp ult i32 %7, 4
   %i.y = sext i32 %i.k to i64
   %i.z = sext i32 %i.c to i64
   %i.aa = sext i32 %i.e to i64                    ; 4 uses
@@ -638,7 +638,7 @@ bb.a:
   %.sroa.0.0.extract.trunc = trunc i64 %5 to i32  ; 2 uses
   %.sroa.3.0.extract.shift = lshr i64 %5, 32
   %.sroa.3.0.extract.trunc = trunc nuw i64 %.sroa.3.0.extract.shift to i32 ; 2 uses
-  %i.a = sext i32 %3 to i64                       ; 6 uses
+  %i.a = sext i32 %3 to i64                       ; 5 uses
   %i.b = getelementptr inbounds [4 x i8], ptr @tjRedOffset, i64 %i.a
   %i.c = load i32, ptr %i.b, align 4, !tbaa !12
   %i.d = getelementptr inbounds [4 x i8], ptr @tjGreenOffset, i64 %i.a
@@ -670,8 +670,8 @@ bb.a:
   %i.t = load i32, ptr @precision, align 4        ; 2 uses
   %i.u = icmp slt i32 %i.t, 9
   %i.v = icmp samesign ult i32 %i.t, 13
-  %7 = add nsw i64 %i.a, -7
-  %i.w = icmp ult i64 %7, 4                       ; 3 uses
+  %7 = add i32 %3, -7
+  %i.w = icmp ult i32 %7, 4                       ; 3 uses
   %i.x = load i32, ptr @maxSample, align 4        ; 11 uses
   %i.y = icmp eq i32 %4, 3
   %i.z = load i32, ptr @tolerance, align 4        ; 11 uses

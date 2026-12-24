@@ -204,10 +204,10 @@ bb.r:                                             ; preds = %bb.q
 _ZNK6icu_7811PtnSkeleton12getFirstCharEv.exit:    ; preds = %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r
   %.lcssa.i.i = phi i64 [ 0, %bb.c ], [ 1, %bb.d ], [ 2, %bb.e ], [ 3, %bb.f ], [ 4, %bb.g ], [ 5, %bb.h ], [ 6, %bb.i ], [ 7, %bb.j ], [ 8, %bb.k ], [ 9, %bb.l ], [ 10, %bb.m ], [ 11, %bb.n ], [ 12, %bb.o ], [ 13, %bb.p ], [ 14, %bb.q ], [ 15, %bb.r ]
   %i.ah = getelementptr inbounds nuw i8, ptr %i.a, i64 %.lcssa.i.i
-  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !32
-  %i.aj = sext i8 %i.ai to i16                    ; 4 uses
-  %3 = add nsw i16 %i.aj, -65
-  %or.cond.i = icmp ult i16 %3, 26
+  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !32  ; 3 uses
+  %i.aj = sext i8 %i.ai to i16                    ; 2 uses
+  %3 = add i8 %i.ai, -65
+  %or.cond.i = icmp ult i8 %3, 26
   br i1 %or.cond.i, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %_ZNK6icu_7811PtnSkeleton12getFirstCharEv.exit
@@ -217,8 +217,8 @@ bb.s:                                             ; preds = %_ZNK6icu_7811PtnSke
   br label %_ZNK6icu_7810PatternMap9getHeaderEDs.exit
 
 bb.t:                                             ; preds = %_ZNK6icu_7811PtnSkeleton12getFirstCharEv.exit
-  %4 = add nsw i16 %i.aj, -97
-  %or.cond5.i = icmp ult i16 %4, 26
+  %4 = add i8 %i.ai, -97
+  %or.cond5.i = icmp ult i8 %4, 26
   br i1 %or.cond5.i, label %bb.u, label %_ZNK6icu_7810PatternMap9getHeaderEDs.exit.thread
 
 bb.u:                                             ; preds = %bb.t
