@@ -190,14 +190,18 @@ bb.e:                                             ; preds = %_ZL4helpv.exit
   br i1 %i.aj, label %bb.f, label %.thread.thread
 
 bb.f:                                             ; preds = %bb.e
-  %i.ak = load i8, ptr %i.ah, align 1, !tbaa !12
-  %43 = sext i8 %i.ak to i32
-  %isdigittmp = add nsw i32 %43, -48              ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
-  br i1 %isdigit, label %bb.g, label %.thread.thread
+  %i.ak = load i8, ptr %i.ah, align 1, !tbaa !12  ; 2 uses
+  %43 = add i8 %i.ak, -48
+  %isdigit = icmp ult i8 %43, 10
+  br i1 %isdigit, label %44, label %.thread.thread
 
-bb.g:                                             ; preds = %bb.f, %_ZL4helpv.exit
-  %i.al = phi i32 [ 0, %_ZL4helpv.exit ], [ %isdigittmp, %bb.f ]
+44:                                               ; preds = %bb.f
+  %45 = zext nneg i8 %i.ak to i32
+  %46 = add nsw i32 %45, -48
+  br label %bb.g
+
+bb.g:                                             ; preds = %_ZL4helpv.exit, %44
+  %i.al = phi i32 [ %46, %44 ], [ 0, %_ZL4helpv.exit ]
   %i.am = invoke noundef zeroext i1 @_ZN2cv12VideoCapture4openEii(ptr noundef nonnull align 8 dereferenceable(25) %7, i32 noundef %i.al, i32 noundef 0)
           to label %bb.u unwind label %bb.h       ; 0 uses
 

@@ -204,11 +204,11 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ab
   %i.ca = icmp eq i32 %i.bx, 2
-  %.pr.pre = load i8, ptr %i.ag, align 1, !tbaa !40 ; 6 uses
+  %.pr.pre = load i8, ptr %i.ag, align 1, !tbaa !40 ; 7 uses
   br i1 %i.ca, label %bb.ae, label %thread-pre-split
 
 bb.ae:                                            ; preds = %bb.ad
-  %i.cb = sext i8 %.pr.pre to i32                 ; 3 uses
+  %i.cb = sext i8 %.pr.pre to i32                 ; 2 uses
   switch i8 %.pr.pre, label %bb.af [
     i8 99, label %.backedge.backedge
     i8 115, label %.backedge.backedge
@@ -216,28 +216,28 @@ bb.ae:                                            ; preds = %bb.ad
   ]
 
 .backedge.backedge:                               ; preds = %.lr.ph, %bb.g, %bb.at, %bb.ar, %bb.ao, %bb.an, %bb.ap, %.fold.split, %.loopexit1156, %bb.ae, %bb.ae, %bb.ae, %bb.k, %bb.o, %bb.n, %bb.m, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.aa, %bb.au, %bb.av, %bb.aw, %bb.ax, %bb.ay, %bb.az, %.thread1127, %bb.ah
-  %.0852.be = phi i32 [ %.0852, %bb.az ], [ %.0852, %bb.at ], [ %.0852, %bb.p ], [ %.0852, %bb.q ], [ %.0852, %bb.r ], [ %.0852, %bb.s ], [ %.0852, %bb.t ], [ %.0852, %bb.aa ], [ 0, %bb.ae ], [ %.1853, %.thread1127 ], [ %.0852, %bb.k ], [ %i.cb, %bb.ah ], [ %.5857, %.fold.split ], [ %.0852, %bb.au ], [ %.0852, %bb.av ], [ %.0852, %bb.aw ], [ %.0852, %bb.ax ], [ %.0852, %bb.ay ], [ %.0852, %bb.m ], [ %.0852, %bb.n ], [ %.0852, %bb.o ], [ 0, %bb.ae ], [ %.5857, %bb.ao ], [ %.5857, %bb.an ], [ %.5857, %.loopexit1156 ], [ %.2, %bb.ap ], [ %.0852, %bb.g ], [ %.0852, %bb.ar ], [ 0, %bb.ae ], [ %.0852, %.lr.ph ]
-  %.0825.be = phi i32 [ %i.ew, %bb.az ], [ %i.dn, %bb.at ], [ %i.bf, %bb.p ], [ %spec.select, %bb.q ], [ %spec.select1021, %bb.r ], [ %i.bn, %bb.s ], [ %i.bo, %bb.t ], [ %spec.select1024, %bb.aa ], [ %.0825, %bb.ae ], [ %.0825, %.thread1127 ], [ %.0825, %bb.k ], [ %.0825, %bb.ah ], [ %.0825, %.fold.split ], [ %.5830, %bb.au ], [ %.6831, %bb.av ], [ %i.eq, %bb.aw ], [ %i.es, %bb.ax ], [ %i.eu, %bb.ay ], [ %.0825, %bb.m ], [ %.0825, %bb.n ], [ %.0825, %bb.o ], [ %.0825, %bb.ae ], [ %i.dl, %bb.ao ], [ %.0825, %bb.an ], [ %.0825, %.loopexit1156 ], [ %.0825, %bb.ap ], [ %.0825, %bb.g ], [ %i.dn, %bb.ar ], [ %.0825, %bb.ae ], [ %i.dn, %.lr.ph ]
-  %.0759.be = phi i32 [ %.0759, %bb.az ], [ %.0759, %bb.at ], [ %.0759, %bb.p ], [ %.0759, %bb.q ], [ %.0759, %bb.r ], [ %.0759, %bb.s ], [ %.0759, %bb.t ], [ %.0759, %bb.aa ], [ 2, %bb.ae ], [ %i.bx, %.thread1127 ], [ %.0759, %bb.k ], [ 2, %bb.ah ], [ %.3762, %.fold.split ], [ %.0759, %bb.au ], [ %.0759, %bb.av ], [ %.0759, %bb.aw ], [ %.0759, %bb.ax ], [ %.0759, %bb.ay ], [ %.0759, %bb.m ], [ %.0759, %bb.n ], [ %.0759, %bb.o ], [ 2, %bb.ae ], [ 0, %bb.ao ], [ 0, %bb.an ], [ %.3762, %.loopexit1156 ], [ %.3762, %bb.ap ], [ %.0759, %bb.g ], [ %.0759, %bb.ar ], [ 2, %bb.ae ], [ %.0759, %.lr.ph ]
-  %.0756.be = phi i32 [ %.0756, %bb.az ], [ %.0756, %bb.at ], [ %.0756, %bb.p ], [ %.0756, %bb.q ], [ %.0756, %bb.r ], [ %.0756, %bb.s ], [ %.0756, %bb.t ], [ %.0756, %bb.aa ], [ %.0756, %bb.ae ], [ %.0756, %.thread1127 ], [ %.0756, %bb.k ], [ %.0756, %bb.ah ], [ %.0756, %.fold.split ], [ %.0756, %bb.au ], [ %.0756, %bb.av ], [ %.0756, %bb.aw ], [ %.0756, %bb.ax ], [ %.0756, %bb.ay ], [ %.0756, %bb.m ], [ %.0756, %bb.n ], [ %.0756, %bb.o ], [ %.0756, %bb.ae ], [ %i.dj, %bb.ao ], [ %.2, %bb.an ], [ %.0756, %.loopexit1156 ], [ %.0756, %bb.ap ], [ %.0756, %bb.g ], [ %.0756, %bb.ar ], [ %.0756, %bb.ae ], [ %.0756, %.lr.ph ]
-  %.0740.be = phi i32 [ %.0740, %bb.az ], [ %.0740, %bb.at ], [ %.0740, %bb.p ], [ %.0740, %bb.q ], [ %.0740, %bb.r ], [ %.0740, %bb.s ], [ %.0740, %bb.t ], [ %.0740, %bb.aa ], [ %.0740, %bb.ae ], [ %.1741, %.thread1127 ], [ %.0740, %bb.k ], [ %.0740, %bb.ah ], [ %.5745, %.fold.split ], [ %.0740, %bb.au ], [ %.0740, %bb.av ], [ %.0740, %bb.aw ], [ %.0740, %bb.ax ], [ %.0740, %bb.ay ], [ %.0740, %bb.m ], [ %.0740, %bb.n ], [ %.0740, %bb.o ], [ %.0740, %bb.ae ], [ %.5745, %bb.ao ], [ %.5745, %bb.an ], [ %.2, %.loopexit1156 ], [ %.5745, %bb.ap ], [ %.0740, %bb.g ], [ %.0740, %bb.ar ], [ %.0740, %bb.ae ], [ %.0740, %.lr.ph ]
-  %.0723.be = phi i32 [ %.0723, %bb.az ], [ %i.ee, %bb.at ], [ %.0723, %bb.p ], [ %.0723, %bb.q ], [ %.0723, %bb.r ], [ %.0723, %bb.s ], [ %.0723, %bb.t ], [ %.0723, %bb.aa ], [ %.0723, %bb.ae ], [ %.0723, %.thread1127 ], [ %.0723, %bb.k ], [ %.0723, %bb.ah ], [ %.2725, %.fold.split ], [ %.0723, %bb.au ], [ %.0723, %bb.av ], [ %.0723, %bb.aw ], [ %.0723, %bb.ax ], [ %.0723, %bb.ay ], [ %i.aw, %bb.m ], [ %i.aw, %bb.n ], [ %i.aw, %bb.o ], [ %.0723, %bb.ae ], [ %.2725, %bb.ao ], [ %.2725, %bb.an ], [ %.2725, %.loopexit1156 ], [ %.2725, %bb.ap ], [ %.0723, %bb.g ], [ %.0723, %bb.ar ], [ %.0723, %bb.ae ], [ %.3726, %.lr.ph ]
-  %.0717.be = phi i64 [ -1, %bb.az ], [ %i.eg, %bb.at ], [ %.0717, %bb.p ], [ %.0717, %bb.q ], [ %.0717, %bb.r ], [ %.0717, %bb.s ], [ %.0717, %bb.t ], [ %.0717, %bb.aa ], [ %.0717, %bb.ae ], [ %.0717, %.thread1127 ], [ %.0717, %bb.k ], [ %.0717, %bb.ah ], [ %.0717, %.fold.split ], [ -1, %bb.au ], [ -1, %bb.av ], [ -1, %bb.aw ], [ -1, %bb.ax ], [ -1, %bb.ay ], [ %.0717, %bb.m ], [ %.0717, %bb.n ], [ %.0717, %bb.o ], [ %.0717, %bb.ae ], [ %.0717, %bb.ao ], [ %.0717, %bb.an ], [ %.0717, %.loopexit1156 ], [ %.0717, %bb.ap ], [ %.0717, %bb.g ], [ 0, %bb.ar ], [ %.0717, %bb.ae ], [ %i.dt, %.lr.ph ]
-  %.0713.be = phi ptr [ %.0713, %bb.az ], [ %.0713, %bb.at ], [ %.0713, %bb.p ], [ %.0713, %bb.q ], [ %.0713, %bb.r ], [ %.0713, %bb.s ], [ %.0713, %bb.t ], [ %.0713, %bb.aa ], [ %.0713, %bb.ae ], [ %.0713, %.thread1127 ], [ %i.ag, %bb.k ], [ %.0713, %bb.ah ], [ %.0713, %.fold.split ], [ %.0713, %bb.au ], [ %.0713, %bb.av ], [ %.0713, %bb.aw ], [ %.0713, %bb.ax ], [ %.0713, %bb.ay ], [ null, %bb.m ], [ %i.ay, %bb.n ], [ %i.ay, %bb.o ], [ %.0713, %bb.ae ], [ %.0713, %bb.ao ], [ %.0713, %bb.an ], [ %.0713, %.loopexit1156 ], [ %.0713, %bb.ap ], [ null, %bb.g ], [ %.0713, %bb.ar ], [ %.0713, %bb.ae ], [ %.0713, %.lr.ph ]
-  %.0711.be = phi i64 [ %.0711, %bb.az ], [ %.0711, %bb.at ], [ %.0711, %bb.p ], [ %.0711, %bb.q ], [ %.0711, %bb.r ], [ %.0711, %bb.s ], [ %.0711, %bb.t ], [ %.0711, %bb.aa ], [ %.0711, %bb.ae ], [ %.0711, %.thread1127 ], [ %i.at, %bb.k ], [ %.0711, %bb.ah ], [ %.0711, %.fold.split ], [ %.0711, %bb.au ], [ %.0711, %bb.av ], [ %.0711, %bb.aw ], [ %.0711, %bb.ax ], [ %.0711, %bb.ay ], [ %.0711, %bb.m ], [ %i.bb, %bb.n ], [ %i.bd, %bb.o ], [ %.0711, %bb.ae ], [ %.0711, %bb.ao ], [ %.0711, %bb.an ], [ %.0711, %.loopexit1156 ], [ %.0711, %bb.ap ], [ 0, %bb.g ], [ %.0711, %bb.ar ], [ %.0711, %bb.ae ], [ %.0711, %.lr.ph ]
-  %.1707.be = phi i32 [ %.1707, %bb.az ], [ %i.ee, %bb.at ], [ %.1707, %bb.p ], [ %.1707, %bb.q ], [ %.1707, %bb.r ], [ %.1707, %bb.s ], [ %.1707, %bb.t ], [ %.1707, %bb.aa ], [ %.1707, %bb.ae ], [ %.1707, %.thread1127 ], [ %.1707, %bb.k ], [ %.1707, %bb.ah ], [ %.3709, %.fold.split ], [ %.1707, %bb.au ], [ %.1707, %bb.av ], [ %.1707, %bb.aw ], [ %.1707, %bb.ax ], [ %.1707, %bb.ay ], [ %i.au, %bb.m ], [ %i.au, %bb.n ], [ %i.au, %bb.o ], [ %.1707, %bb.ae ], [ %.3709, %bb.ao ], [ %.3709, %bb.an ], [ %.3709, %.loopexit1156 ], [ %.3709, %bb.ap ], [ %.1707, %bb.g ], [ %.1707, %bb.ar ], [ %.1707, %bb.ae ], [ %.1707, %.lr.ph ]
-  %.1697.be = phi i8 [ %.1697, %bb.az ], [ %.1697, %bb.at ], [ %.1697, %bb.p ], [ %.1697, %bb.q ], [ %.1697, %bb.r ], [ %.1697, %bb.s ], [ %.1697, %bb.t ], [ %.3699, %bb.aa ], [ %.1697, %bb.ae ], [ %.1697, %.thread1127 ], [ %.1697, %bb.k ], [ %.1697, %bb.ah ], [ %.1697, %.fold.split ], [ %.1697, %bb.au ], [ %.1697, %bb.av ], [ %.1697, %bb.aw ], [ %.1697, %bb.ax ], [ %.1697, %bb.ay ], [ %.1697, %bb.m ], [ %.1697, %bb.n ], [ %.1697, %bb.o ], [ %.1697, %bb.ae ], [ %.1697, %bb.ao ], [ %.1697, %bb.an ], [ %.1697, %.loopexit1156 ], [ %.1697, %bb.ap ], [ %.1697, %bb.g ], [ %.1697, %bb.ar ], [ %.1697, %bb.ae ], [ %.1697, %.lr.ph ]
-  %.1690.be = phi i8 [ %.1690, %bb.az ], [ %.1690, %bb.at ], [ %.1690, %bb.p ], [ %.1690, %bb.q ], [ %.1690, %bb.r ], [ %.1690, %bb.s ], [ %.1690, %bb.t ], [ %.2691, %bb.aa ], [ %.1690, %bb.ae ], [ %.1690, %.thread1127 ], [ %.1690, %bb.k ], [ %.1690, %bb.ah ], [ %.1690, %.fold.split ], [ %.1690, %bb.au ], [ %.1690, %bb.av ], [ %.1690, %bb.aw ], [ %.1690, %bb.ax ], [ %.1690, %bb.ay ], [ %.1690, %bb.m ], [ %.1690, %bb.n ], [ %.1690, %bb.o ], [ %.1690, %bb.ae ], [ %.1690, %bb.ao ], [ %.1690, %bb.an ], [ %.1690, %.loopexit1156 ], [ %.1690, %bb.ap ], [ %.1690, %bb.g ], [ %.1690, %bb.ar ], [ %.1690, %bb.ae ], [ %.1690, %.lr.ph ]
-  %.2678.be = phi ptr [ %i.ag, %bb.az ], [ %i.ea, %bb.at ], [ %i.ag, %bb.p ], [ %i.ag, %bb.q ], [ %i.ag, %bb.r ], [ %i.ag, %bb.s ], [ %i.ag, %bb.t ], [ %i.ag, %bb.aa ], [ %i.ag, %bb.ae ], [ %i.ag, %.thread1127 ], [ %i.am, %bb.k ], [ %i.cg, %bb.ah ], [ %.7683, %.fold.split ], [ %.10686, %bb.au ], [ %.11687, %bb.av ], [ %i.ag, %bb.aw ], [ %i.ag, %bb.ax ], [ %i.ag, %bb.ay ], [ %i.am, %bb.m ], [ %i.am, %bb.n ], [ %i.am, %bb.o ], [ %i.ag, %bb.ae ], [ %.7683, %bb.ao ], [ %.7683, %bb.an ], [ %.7683, %.loopexit1156 ], [ %.7683, %bb.ap ], [ %i.ag, %bb.g ], [ %i.ag, %bb.ar ], [ %i.ag, %bb.ae ], [ %i.du, %.lr.ph ]
+  %.0852.be = phi i32 [ %.0852, %bb.az ], [ %.0852, %bb.at ], [ %.0852, %bb.p ], [ %.0852, %bb.q ], [ %.0852, %bb.r ], [ %.0852, %bb.s ], [ %.0852, %bb.t ], [ %.0852, %bb.aa ], [ 0, %bb.ae ], [ %.1853, %.thread1127 ], [ %.0852, %bb.k ], [ %i.cb, %bb.ah ], [ %.5857, %.fold.split ], [ %.0852, %bb.au ], [ %.0852, %bb.av ], [ %.0852, %bb.aw ], [ %.0852, %bb.ax ], [ %.0852, %bb.ay ], [ %.0852, %bb.m ], [ %.0852, %bb.n ], [ %.0852, %bb.o ], [ 0, %bb.ae ], [ %.5857, %bb.ao ], [ %.5857, %bb.an ], [ %.5857, %.loopexit1156 ], [ %.2, %bb.ap ], [ 0, %bb.ae ], [ %.0852, %bb.g ], [ %.0852, %bb.ar ], [ %.0852, %.lr.ph ]
+  %.0825.be = phi i32 [ %i.ew, %bb.az ], [ %i.dn, %bb.at ], [ %i.bf, %bb.p ], [ %spec.select, %bb.q ], [ %spec.select1021, %bb.r ], [ %i.bn, %bb.s ], [ %i.bo, %bb.t ], [ %spec.select1024, %bb.aa ], [ %.0825, %bb.ae ], [ %.0825, %.thread1127 ], [ %.0825, %bb.k ], [ %.0825, %bb.ah ], [ %.0825, %.fold.split ], [ %.5830, %bb.au ], [ %.6831, %bb.av ], [ %i.eq, %bb.aw ], [ %i.es, %bb.ax ], [ %i.eu, %bb.ay ], [ %.0825, %bb.m ], [ %.0825, %bb.n ], [ %.0825, %bb.o ], [ %.0825, %bb.ae ], [ %i.dl, %bb.ao ], [ %.0825, %bb.an ], [ %.0825, %.loopexit1156 ], [ %.0825, %bb.ap ], [ %.0825, %bb.ae ], [ %.0825, %bb.g ], [ %i.dn, %bb.ar ], [ %i.dn, %.lr.ph ]
+  %.0759.be = phi i32 [ %.0759, %bb.az ], [ %.0759, %bb.at ], [ %.0759, %bb.p ], [ %.0759, %bb.q ], [ %.0759, %bb.r ], [ %.0759, %bb.s ], [ %.0759, %bb.t ], [ %.0759, %bb.aa ], [ 2, %bb.ae ], [ %i.bx, %.thread1127 ], [ %.0759, %bb.k ], [ 2, %bb.ah ], [ %.3762, %.fold.split ], [ %.0759, %bb.au ], [ %.0759, %bb.av ], [ %.0759, %bb.aw ], [ %.0759, %bb.ax ], [ %.0759, %bb.ay ], [ %.0759, %bb.m ], [ %.0759, %bb.n ], [ %.0759, %bb.o ], [ 2, %bb.ae ], [ 0, %bb.ao ], [ 0, %bb.an ], [ %.3762, %.loopexit1156 ], [ %.3762, %bb.ap ], [ 2, %bb.ae ], [ %.0759, %bb.g ], [ %.0759, %bb.ar ], [ %.0759, %.lr.ph ]
+  %.0756.be = phi i32 [ %.0756, %bb.az ], [ %.0756, %bb.at ], [ %.0756, %bb.p ], [ %.0756, %bb.q ], [ %.0756, %bb.r ], [ %.0756, %bb.s ], [ %.0756, %bb.t ], [ %.0756, %bb.aa ], [ %.0756, %bb.ae ], [ %.0756, %.thread1127 ], [ %.0756, %bb.k ], [ %.0756, %bb.ah ], [ %.0756, %.fold.split ], [ %.0756, %bb.au ], [ %.0756, %bb.av ], [ %.0756, %bb.aw ], [ %.0756, %bb.ax ], [ %.0756, %bb.ay ], [ %.0756, %bb.m ], [ %.0756, %bb.n ], [ %.0756, %bb.o ], [ %.0756, %bb.ae ], [ %i.dj, %bb.ao ], [ %.2, %bb.an ], [ %.0756, %.loopexit1156 ], [ %.0756, %bb.ap ], [ %.0756, %bb.ae ], [ %.0756, %bb.g ], [ %.0756, %bb.ar ], [ %.0756, %.lr.ph ]
+  %.0740.be = phi i32 [ %.0740, %bb.az ], [ %.0740, %bb.at ], [ %.0740, %bb.p ], [ %.0740, %bb.q ], [ %.0740, %bb.r ], [ %.0740, %bb.s ], [ %.0740, %bb.t ], [ %.0740, %bb.aa ], [ %.0740, %bb.ae ], [ %.1741, %.thread1127 ], [ %.0740, %bb.k ], [ %.0740, %bb.ah ], [ %.5745, %.fold.split ], [ %.0740, %bb.au ], [ %.0740, %bb.av ], [ %.0740, %bb.aw ], [ %.0740, %bb.ax ], [ %.0740, %bb.ay ], [ %.0740, %bb.m ], [ %.0740, %bb.n ], [ %.0740, %bb.o ], [ %.0740, %bb.ae ], [ %.5745, %bb.ao ], [ %.5745, %bb.an ], [ %.2, %.loopexit1156 ], [ %.5745, %bb.ap ], [ %.0740, %bb.ae ], [ %.0740, %bb.g ], [ %.0740, %bb.ar ], [ %.0740, %.lr.ph ]
+  %.0723.be = phi i32 [ %.0723, %bb.az ], [ %i.ee, %bb.at ], [ %.0723, %bb.p ], [ %.0723, %bb.q ], [ %.0723, %bb.r ], [ %.0723, %bb.s ], [ %.0723, %bb.t ], [ %.0723, %bb.aa ], [ %.0723, %bb.ae ], [ %.0723, %.thread1127 ], [ %.0723, %bb.k ], [ %.0723, %bb.ah ], [ %.2725, %.fold.split ], [ %.0723, %bb.au ], [ %.0723, %bb.av ], [ %.0723, %bb.aw ], [ %.0723, %bb.ax ], [ %.0723, %bb.ay ], [ %i.aw, %bb.m ], [ %i.aw, %bb.n ], [ %i.aw, %bb.o ], [ %.0723, %bb.ae ], [ %.2725, %bb.ao ], [ %.2725, %bb.an ], [ %.2725, %.loopexit1156 ], [ %.2725, %bb.ap ], [ %.0723, %bb.ae ], [ %.0723, %bb.g ], [ %.0723, %bb.ar ], [ %.3726, %.lr.ph ]
+  %.0717.be = phi i64 [ -1, %bb.az ], [ %i.eg, %bb.at ], [ %.0717, %bb.p ], [ %.0717, %bb.q ], [ %.0717, %bb.r ], [ %.0717, %bb.s ], [ %.0717, %bb.t ], [ %.0717, %bb.aa ], [ %.0717, %bb.ae ], [ %.0717, %.thread1127 ], [ %.0717, %bb.k ], [ %.0717, %bb.ah ], [ %.0717, %.fold.split ], [ -1, %bb.au ], [ -1, %bb.av ], [ -1, %bb.aw ], [ -1, %bb.ax ], [ -1, %bb.ay ], [ %.0717, %bb.m ], [ %.0717, %bb.n ], [ %.0717, %bb.o ], [ %.0717, %bb.ae ], [ %.0717, %bb.ao ], [ %.0717, %bb.an ], [ %.0717, %.loopexit1156 ], [ %.0717, %bb.ap ], [ %.0717, %bb.ae ], [ %.0717, %bb.g ], [ 0, %bb.ar ], [ %i.dt, %.lr.ph ]
+  %.0713.be = phi ptr [ %.0713, %bb.az ], [ %.0713, %bb.at ], [ %.0713, %bb.p ], [ %.0713, %bb.q ], [ %.0713, %bb.r ], [ %.0713, %bb.s ], [ %.0713, %bb.t ], [ %.0713, %bb.aa ], [ %.0713, %bb.ae ], [ %.0713, %.thread1127 ], [ %i.ag, %bb.k ], [ %.0713, %bb.ah ], [ %.0713, %.fold.split ], [ %.0713, %bb.au ], [ %.0713, %bb.av ], [ %.0713, %bb.aw ], [ %.0713, %bb.ax ], [ %.0713, %bb.ay ], [ null, %bb.m ], [ %i.ay, %bb.n ], [ %i.ay, %bb.o ], [ %.0713, %bb.ae ], [ %.0713, %bb.ao ], [ %.0713, %bb.an ], [ %.0713, %.loopexit1156 ], [ %.0713, %bb.ap ], [ %.0713, %bb.ae ], [ null, %bb.g ], [ %.0713, %bb.ar ], [ %.0713, %.lr.ph ]
+  %.0711.be = phi i64 [ %.0711, %bb.az ], [ %.0711, %bb.at ], [ %.0711, %bb.p ], [ %.0711, %bb.q ], [ %.0711, %bb.r ], [ %.0711, %bb.s ], [ %.0711, %bb.t ], [ %.0711, %bb.aa ], [ %.0711, %bb.ae ], [ %.0711, %.thread1127 ], [ %i.at, %bb.k ], [ %.0711, %bb.ah ], [ %.0711, %.fold.split ], [ %.0711, %bb.au ], [ %.0711, %bb.av ], [ %.0711, %bb.aw ], [ %.0711, %bb.ax ], [ %.0711, %bb.ay ], [ %.0711, %bb.m ], [ %i.bb, %bb.n ], [ %i.bd, %bb.o ], [ %.0711, %bb.ae ], [ %.0711, %bb.ao ], [ %.0711, %bb.an ], [ %.0711, %.loopexit1156 ], [ %.0711, %bb.ap ], [ %.0711, %bb.ae ], [ 0, %bb.g ], [ %.0711, %bb.ar ], [ %.0711, %.lr.ph ]
+  %.1707.be = phi i32 [ %.1707, %bb.az ], [ %i.ee, %bb.at ], [ %.1707, %bb.p ], [ %.1707, %bb.q ], [ %.1707, %bb.r ], [ %.1707, %bb.s ], [ %.1707, %bb.t ], [ %.1707, %bb.aa ], [ %.1707, %bb.ae ], [ %.1707, %.thread1127 ], [ %.1707, %bb.k ], [ %.1707, %bb.ah ], [ %.3709, %.fold.split ], [ %.1707, %bb.au ], [ %.1707, %bb.av ], [ %.1707, %bb.aw ], [ %.1707, %bb.ax ], [ %.1707, %bb.ay ], [ %i.au, %bb.m ], [ %i.au, %bb.n ], [ %i.au, %bb.o ], [ %.1707, %bb.ae ], [ %.3709, %bb.ao ], [ %.3709, %bb.an ], [ %.3709, %.loopexit1156 ], [ %.3709, %bb.ap ], [ %.1707, %bb.ae ], [ %.1707, %bb.g ], [ %.1707, %bb.ar ], [ %.1707, %.lr.ph ]
+  %.1697.be = phi i8 [ %.1697, %bb.az ], [ %.1697, %bb.at ], [ %.1697, %bb.p ], [ %.1697, %bb.q ], [ %.1697, %bb.r ], [ %.1697, %bb.s ], [ %.1697, %bb.t ], [ %.3699, %bb.aa ], [ %.1697, %bb.ae ], [ %.1697, %.thread1127 ], [ %.1697, %bb.k ], [ %.1697, %bb.ah ], [ %.1697, %.fold.split ], [ %.1697, %bb.au ], [ %.1697, %bb.av ], [ %.1697, %bb.aw ], [ %.1697, %bb.ax ], [ %.1697, %bb.ay ], [ %.1697, %bb.m ], [ %.1697, %bb.n ], [ %.1697, %bb.o ], [ %.1697, %bb.ae ], [ %.1697, %bb.ao ], [ %.1697, %bb.an ], [ %.1697, %.loopexit1156 ], [ %.1697, %bb.ap ], [ %.1697, %bb.ae ], [ %.1697, %bb.g ], [ %.1697, %bb.ar ], [ %.1697, %.lr.ph ]
+  %.1690.be = phi i8 [ %.1690, %bb.az ], [ %.1690, %bb.at ], [ %.1690, %bb.p ], [ %.1690, %bb.q ], [ %.1690, %bb.r ], [ %.1690, %bb.s ], [ %.1690, %bb.t ], [ %.2691, %bb.aa ], [ %.1690, %bb.ae ], [ %.1690, %.thread1127 ], [ %.1690, %bb.k ], [ %.1690, %bb.ah ], [ %.1690, %.fold.split ], [ %.1690, %bb.au ], [ %.1690, %bb.av ], [ %.1690, %bb.aw ], [ %.1690, %bb.ax ], [ %.1690, %bb.ay ], [ %.1690, %bb.m ], [ %.1690, %bb.n ], [ %.1690, %bb.o ], [ %.1690, %bb.ae ], [ %.1690, %bb.ao ], [ %.1690, %bb.an ], [ %.1690, %.loopexit1156 ], [ %.1690, %bb.ap ], [ %.1690, %bb.ae ], [ %.1690, %bb.g ], [ %.1690, %bb.ar ], [ %.1690, %.lr.ph ]
+  %.2678.be = phi ptr [ %i.ag, %bb.az ], [ %i.ea, %bb.at ], [ %i.ag, %bb.p ], [ %i.ag, %bb.q ], [ %i.ag, %bb.r ], [ %i.ag, %bb.s ], [ %i.ag, %bb.t ], [ %i.ag, %bb.aa ], [ %i.ag, %bb.ae ], [ %i.ag, %.thread1127 ], [ %i.am, %bb.k ], [ %i.cg, %bb.ah ], [ %.7683, %.fold.split ], [ %.10686, %bb.au ], [ %.11687, %bb.av ], [ %i.ag, %bb.aw ], [ %i.ag, %bb.ax ], [ %i.ag, %bb.ay ], [ %i.am, %bb.m ], [ %i.am, %bb.n ], [ %i.am, %bb.o ], [ %i.ag, %bb.ae ], [ %.7683, %bb.ao ], [ %.7683, %bb.an ], [ %.7683, %.loopexit1156 ], [ %.7683, %bb.ap ], [ %i.ag, %bb.ae ], [ %i.ag, %bb.g ], [ %i.ag, %bb.ar ], [ %i.du, %.lr.ph ]
   br label %.backedge
 
 bb.af:                                            ; preds = %bb.ae
   %i.cc = and i32 %i.cb, -33
   %i.cd = add nsw i32 %i.cc, -65
   %i.ce = icmp ult i32 %i.cd, 26
-  %3 = add nsw i32 %i.cb, -48
-  %i.cf = icmp ult i32 %3, 10
-  %4 = select i1 %i.ce, i1 true, i1 %i.cf
+  %3 = add i8 %.pr.pre, -48
+  %i.cf = icmp ult i8 %3, 10
+  %4 = or i1 %i.cf, %i.ce
   br i1 %4, label %thread-pre-split, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
@@ -253,15 +253,15 @@ bb.ah:                                            ; preds = %bb.ag, %bb.ag
   br i1 %i.ci, label %bb.aj, label %.backedge.backedge
 
 thread-pre-split:                                 ; preds = %bb.ag, %bb.ad, %bb.af, %bb.ac
-  %i.cj = phi i8 [ %i.bz, %bb.ac ], [ %.pr.pre, %bb.af ], [ %.pr.pre, %bb.ad ], [ %.pr.pre, %bb.ag ] ; 2 uses
+  %i.cj = phi i8 [ %i.bz, %bb.ac ], [ %.pr.pre, %bb.af ], [ %.pr.pre, %bb.ad ], [ %.pr.pre, %bb.ag ] ; 3 uses
   %.1853 = phi i32 [ %.0852, %bb.ac ], [ 0, %bb.af ], [ %.0852, %bb.ad ], [ 0, %bb.ag ] ; 3 uses
   %.1741 = phi i32 [ %spec.select1025, %bb.ac ], [ %.0740, %bb.af ], [ %.0740, %bb.ad ], [ %.0740, %bb.ag ] ; 3 uses
-  %5 = sext i8 %i.cj to i32                       ; 2 uses
-  %6 = add nsw i32 %5, -48
-  %i.ck = icmp ult i32 %6, 10
+  %5 = add i8 %i.cj, -48
+  %i.ck = icmp ult i8 %5, 10
   br i1 %i.ck, label %bb.ai, label %.thread1127
 
 bb.ai:                                            ; preds = %thread-pre-split
+  %6 = zext nneg i8 %i.cj to i32
   %i.cl = getelementptr inbounds nuw i8, ptr %.2678, i64 2
   br label %bb.am
 
@@ -299,7 +299,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %.backedge, %.backedge, %.backedge, %.backedge, %.backedge, %.backedge, %.backedge, %.backedge, %.backedge, %bb.ai
   %.4856 = phi i32 [ %.1853, %bb.ai ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ], [ %.0852, %.backedge ] ; 2 uses
-  %.0843 = phi i32 [ %5, %bb.ai ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ]
+  %.0843 = phi i32 [ %6, %bb.ai ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ], [ %i.ai, %.backedge ]
   %.2761 = phi i32 [ %i.bx, %bb.ai ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ], [ %.0759, %.backedge ] ; 2 uses
   %.4744 = phi i32 [ %.1741, %bb.ai ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ], [ %.0740, %.backedge ] ; 2 uses
   %.5681 = phi ptr [ %i.cl, %bb.ai ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ], [ %i.ag, %.backedge ] ; 3 uses
@@ -356,16 +356,20 @@ bb.ap:                                            ; preds = %.loopexit1156
 bb.aq:                                            ; preds = %.backedge
   %i.dm = and i32 %.0825, -1695801
   %i.dn = or disjoint i32 %i.dm, 524288           ; 3 uses
-  %i.do = load i8, ptr %i.ag, align 1, !tbaa !40  ; 2 uses
-  %7 = sext i8 %i.do to i32
-  %8 = add nsw i32 %7, -48                        ; 2 uses
-  %i.dp = icmp ult i32 %8, 10
-  br i1 %i.dp, label %.lr.ph, label %bb.ar
+  %i.do = load i8, ptr %i.ag, align 1, !tbaa !40  ; 3 uses
+  %7 = add i8 %i.do, -48
+  %i.dp = icmp ult i8 %7, 10
+  br i1 %i.dp, label %.preheader1157, label %bb.ar
 
-.lr.ph:                                           ; preds = %bb.aq, %.lr.ph
-  %i.dq = phi i32 [ %i.dv, %.lr.ph ], [ %8, %bb.aq ]
-  %.86841267 = phi ptr [ %i.du, %.lr.ph ], [ %i.ag, %bb.aq ]
-  %.17181266 = phi i64 [ %i.dt, %.lr.ph ], [ 0, %bb.aq ]
+.preheader1157:                                   ; preds = %bb.aq
+  %.37261265 = zext nneg i8 %i.do to i32
+  %8 = add nsw i32 %.37261265, -48
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.preheader1157, %.lr.ph
+  %i.dq = phi i32 [ %i.dv, %.lr.ph ], [ %8, %.preheader1157 ]
+  %.86841267 = phi ptr [ %i.du, %.lr.ph ], [ %i.ag, %.preheader1157 ]
+  %.17181266 = phi i64 [ %i.dt, %.lr.ph ], [ 0, %.preheader1157 ]
   %i.dr = mul nsw i64 %.17181266, 10
   %i.ds = zext nneg i32 %i.dq to i64
   %i.dt = add nsw i64 %i.dr, %i.ds                ; 2 uses
@@ -768,9 +772,8 @@ bb.fv:                                            ; preds = %bb.ft, %bb.fk
   %.10750 = phi i32 [ %i.qt, %bb.fk ], [ %i.rx, %bb.ft ] ; 3 uses
   %i.rz = load i8, ptr %.4771, align 1, !tbaa !40 ; 3 uses
   %i.sa = and i8 %i.rz, -33
-  %9 = sext i8 %i.sa to i32
-  %10 = add nsw i32 %9, -65
-  %i.sb = icmp ult i32 %10, 26
+  %9 = add i8 %i.sa, -65
+  %i.sb = icmp ult i8 %9, 26
   br i1 %i.sb, label %bb.gl, label %bb.fw
 
 bb.fw:                                            ; preds = %bb.fv
@@ -912,9 +915,8 @@ bb.gk:                                            ; preds = %bb.fu, %bb.fl
   %.11751 = phi i32 [ %i.qx, %bb.fl ], [ %i.ry, %bb.fu ] ; 5 uses
   %i.uc = load i8, ptr %.10777, align 1, !tbaa !40
   %i.ud = and i8 %i.uc, -33
-  %11 = sext i8 %i.ud to i32
-  %12 = add nsw i32 %11, -65
-  %i.ue = icmp ult i32 %12, 26
+  %10 = add i8 %i.ud, -65
+  %i.ue = icmp ult i8 %10, 26
   br i1 %i.ue, label %bb.gl, label %bb.gm
 
 bb.gl:                                            ; preds = %bb.gk, %bb.fv, %bb.fo

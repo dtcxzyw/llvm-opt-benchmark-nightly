@@ -202,20 +202,21 @@ bb.o:                                             ; preds = %.preheader.i
   %.not51.i = phi i1 [ true, %bb.s ], [ false, %.preheader54.preheader.i ]
   %.24556.i = phi ptr [ %i.ac, %bb.s ], [ %i.t, %.preheader54.preheader.i ] ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.24556.i, i64 1 ; 2 uses
-  %i.ad = load i8, ptr %i.ac, align 1
+  %i.ad = load i8, ptr %i.ac, align 1             ; 2 uses
   %i.ae = sext i8 %i.ad to i32                    ; 3 uses
   %i.af = tail call i32 @isxdigit(i32 noundef %i.ae) #17
   %.not52.i = icmp eq i32 %i.af, 0
   br i1 %.not52.i, label %.critedge2.i, label %bb.p
 
 bb.p:                                             ; preds = %.preheader54.i
-  %isdigittmp.i = add nsw i32 %i.ae, -48          ; 2 uses
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %3 = add i8 %i.ad, -48
+  %isdigit.i = icmp ult i8 %3, 10
   %i.ag = shl nsw i32 %.158.i, 4                  ; 2 uses
   br i1 %isdigit.i, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %i.ah = or disjoint i32 %isdigittmp.i, %i.ag
+  %4 = add nsw i32 %i.ae, -48
+  %i.ah = or disjoint i32 %4, %i.ag
   br label %bb.s
 
 bb.r:                                             ; preds = %bb.p

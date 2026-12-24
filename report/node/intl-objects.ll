@@ -206,30 +206,36 @@ _ZN2v84JustINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS_5MaybeIT_EE
 
 iter.check:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ISt17basic_string_viewIcS2_EvEERKT_RKS3_.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %bb.m, %_ZN2v88internal12_GLOBAL__N_128IsDeprecatedOrLegacyLanguageESt17basic_string_viewIcSt11char_traitsIcEE.exit, %_ZN2v88internal12_GLOBAL__N_119IsTwoLetterLanguageESt17basic_string_viewIcSt11char_traitsIcEE.exit, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i39.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i35.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i31.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i27.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i23.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i43.i
   %i.bz = getelementptr inbounds nuw i8, ptr %i.w, i64 %i.x
-  %min.iters.check = icmp ult i64 %i.x, 4
+  %min.iters.check = icmp ult i64 %i.x, 8
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check85 = icmp ult i64 %i.x, 16
+  %min.iters.check85 = icmp ult i64 %i.x, 32
   br i1 %min.iters.check85, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.ca = and i64 %i.x, 12
-  %n.vec = and i64 %i.x, -16                      ; 4 uses
+  %i.ca = and i64 %i.x, 24
+  %n.vec = and i64 %i.x, -32                      ; 4 uses
   %i.cb = getelementptr i8, ptr %i.w, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %next.gep.a = getelementptr i8, ptr %i.w, i64 %index ; 2 uses
+  %next.gep = getelementptr i8, ptr %i.w, i64 %index ; 3 uses
+  %next.gep.a = getelementptr i8, ptr %next.gep, i64 16 ; 2 uses
+  %wide.load = load <16 x i8>, ptr %next.gep, align 1 ; 2 uses
   %wide.load.a = load <16 x i8>, ptr %next.gep.a, align 1 ; 2 uses
-  %14 = sext <16 x i8> %wide.load.a to <16 x i32>
-  %15 = add nsw <16 x i32> %14, splat (i32 -65)
-  %i.cc = icmp ult <16 x i32> %15, splat (i32 26)
+  %14 = add <16 x i8> %wide.load, splat (i8 -65)
+  %15 = add <16 x i8> %wide.load.a, splat (i8 -65)
+  %16 = icmp ult <16 x i8> %14, splat (i8 26)
+  %i.cc = icmp ult <16 x i8> %15, splat (i8 26)
+  %17 = select <16 x i1> %16, <16 x i8> splat (i8 32), <16 x i8> zeroinitializer
   %i.cd = select <16 x i1> %i.cc, <16 x i8> splat (i8 32), <16 x i8> zeroinitializer
+  %18 = or <16 x i8> %17, %wide.load
   %i.ce = or <16 x i8> %i.cd, %wide.load.a
+  store <16 x i8> %18, ptr %next.gep, align 1
   store <16 x i8> %i.ce, ptr %next.gep.a, align 1
-  %index.next = add nuw i64 %index, 16            ; 2 uses
+  %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.cf = icmp eq i64 %index.next, %n.vec
   br i1 %i.cf, label %middle.block, label %vector.body, !llvm.loop !372
 
@@ -239,25 +245,24 @@ middle.block:                                     ; preds = %vector.body
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.ca, 0
-  br i1 %min.epilog.iters.check, label %.lr.ph.i.preheader, label %vec.epilog.ph, !prof !164
+  br i1 %min.epilog.iters.check, label %.lr.ph.i.preheader, label %vec.epilog.ph, !prof !166
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec86 = and i64 %i.x, -4                     ; 3 uses
+  %n.vec86 = and i64 %i.x, -8                     ; 3 uses
   %i.cg = getelementptr i8, ptr %i.w, i64 %n.vec86
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index87 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next90, %vec.epilog.vector.body ] ; 2 uses
   %next.gep88 = getelementptr i8, ptr %i.w, i64 %index87 ; 2 uses
-  %wide.load89 = load <4 x i8>, ptr %next.gep88, align 1 ; 2 uses
-  %16 = sext <4 x i8> %wide.load89 to <4 x i32>
-  %17 = add nsw <4 x i32> %16, splat (i32 -65)
-  %18 = icmp ult <4 x i32> %17, splat (i32 26)
-  %19 = select <4 x i1> %18, <4 x i8> splat (i8 32), <4 x i8> zeroinitializer
-  %20 = or <4 x i8> %19, %wide.load89
-  store <4 x i8> %20, ptr %next.gep88, align 1
-  %index.next90 = add nuw i64 %index87, 4         ; 2 uses
+  %wide.load90 = load <8 x i8>, ptr %next.gep88, align 1 ; 2 uses
+  %19 = add <8 x i8> %wide.load90, splat (i8 -65)
+  %20 = icmp ult <8 x i8> %19, splat (i8 26)
+  %21 = select <8 x i1> %20, <8 x i8> splat (i8 32), <8 x i8> zeroinitializer
+  %22 = or <8 x i8> %21, %wide.load90
+  store <8 x i8> %22, ptr %next.gep88, align 1
+  %index.next90 = add nuw i64 %index87, 8         ; 2 uses
   %i.ch = icmp eq i64 %index.next90, %n.vec86
   br i1 %i.ch, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !373
 
@@ -272,9 +277,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
   %.sroa.0.07.i = phi ptr [ %i.cm, %.lr.ph.i ], [ %.sroa.0.07.i.ph, %.lr.ph.i.preheader ] ; 3 uses
   %i.ci = load i8, ptr %.sroa.0.07.i, align 1     ; 2 uses
-  %21 = sext i8 %i.ci to i32
-  %22 = add nsw i32 %21, -65
-  %i.cj = icmp ult i32 %22, 26
+  %23 = add i8 %i.ci, -65
+  %i.cj = icmp ult i8 %23, 26
   %i.ck = select i1 %i.cj, i8 32, i8 0
   %i.cl = or i8 %i.ck, %i.ci
   store i8 %i.cl, ptr %.sroa.0.07.i, align 1

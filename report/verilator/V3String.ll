@@ -205,15 +205,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.019119, label %bb.c, label %bb.ag
 
 bb.c:                                             ; preds = %.lr.ph
-  %3 = sext i8 %i.g to i32                        ; 2 uses
-  %isdigittmp = add nsw i32 %3, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %3 = add i8 %i.g, -48                           ; 2 uses
+  %isdigit = icmp ult i8 %3, 10
   br i1 %isdigit, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %bb.c
   %i.h = shl i8 %.015120, 3
-  %4 = add i8 %i.h, -48
-  %i.i = add i8 %4, %i.g                          ; 2 uses
+  %i.i = add i8 %3, %i.h                          ; 2 uses
   %i.j = add nsw i32 %.0121, 1                    ; 2 uses
   %i.k = icmp eq i32 %i.j, 3
   br i1 %i.k, label %bb.e, label %bb.am
@@ -555,7 +553,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEc.exit68: ; preds = %_ZN
 
 bb.x:                                             ; preds = %bb.k
   %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.091.0118, i64 1
-  %i.dh = load i8, ptr %i.dg, align 1, !tbaa !26
+  %i.dh = load i8, ptr %i.dg, align 1, !tbaa !26  ; 2 uses
   %i.di = sext i8 %i.dh to i32                    ; 3 uses
   %i.dj = tail call i32 @isxdigit(i32 noundef %i.di) #36
   %.not23 = icmp eq i32 %i.dj, 0
@@ -563,43 +561,52 @@ bb.x:                                             ; preds = %bb.k
 
 bb.y:                                             ; preds = %bb.x
   %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.091.0118, i64 2 ; 2 uses
-  %i.dl = load i8, ptr %i.dk, align 1, !tbaa !26
+  %i.dl = load i8, ptr %i.dk, align 1, !tbaa !26  ; 2 uses
   %i.dm = sext i8 %i.dl to i32                    ; 3 uses
   %i.dn = tail call i32 @isxdigit(i32 noundef %i.dm) #36
   %.not24 = icmp eq i32 %i.dn, 0
   br i1 %.not24, label %bb.ac, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  %isdigittmp.i = add nsw i32 %i.di, -48          ; 2 uses
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
-  br i1 %isdigit.i, label %_ZL15vl_decodexdigitc.exit, label %bb.aa
+  %4 = add i8 %i.dh, -48
+  %isdigit.i = icmp ult i8 %4, 10
+  br i1 %isdigit.i, label %5, label %bb.aa
+
+5:                                                ; preds = %bb.z
+  %6 = add nsw i32 %i.di, -48
+  br label %_ZL15vl_decodexdigitc.exit
 
 bb.aa:                                            ; preds = %bb.z
   %i.do = tail call i32 @tolower(i32 noundef %i.di) #36
   %i.dp = add nsw i32 %i.do, -87
   br label %_ZL15vl_decodexdigitc.exit
 
-_ZL15vl_decodexdigitc.exit:                       ; preds = %bb.z, %bb.aa
-  %i.dq = phi i32 [ %i.dp, %bb.aa ], [ %isdigittmp.i, %bb.z ]
+_ZL15vl_decodexdigitc.exit:                       ; preds = %5, %bb.aa
+  %i.dq = phi i32 [ %6, %5 ], [ %i.dp, %bb.aa ]
   %i.dr = shl nsw i32 %i.dq, 4
-  %isdigittmp.i69 = add nsw i32 %i.dm, -48        ; 2 uses
-  %isdigit.i70 = icmp ult i32 %isdigittmp.i69, 10
-  br i1 %isdigit.i70, label %_ZL15vl_decodexdigitc.exit71, label %bb.ab
+  %7 = add i8 %i.dl, -48
+  %isdigit.i70 = icmp ult i8 %7, 10
+  br i1 %isdigit.i70, label %8, label %bb.ab
+
+8:                                                ; preds = %_ZL15vl_decodexdigitc.exit
+  %9 = add nsw i32 %i.dm, -48
+  br label %_ZL15vl_decodexdigitc.exit71
 
 bb.ab:                                            ; preds = %_ZL15vl_decodexdigitc.exit
   %i.ds = tail call i32 @tolower(i32 noundef %i.dm) #36
   %i.dt = add nsw i32 %i.ds, -87
   br label %_ZL15vl_decodexdigitc.exit71
 
-_ZL15vl_decodexdigitc.exit71:                     ; preds = %_ZL15vl_decodexdigitc.exit, %bb.ab
-  %i.du = phi i32 [ %i.dt, %bb.ab ], [ %isdigittmp.i69, %_ZL15vl_decodexdigitc.exit ]
+_ZL15vl_decodexdigitc.exit71:                     ; preds = %8, %bb.ab
+  %i.du = phi i32 [ %9, %8 ], [ %i.dt, %bb.ab ]
   %i.dv = add nsw i32 %i.du, %i.dr
   %i.dw = trunc i32 %i.dv to i8
   %i.dx = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEc(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 noundef signext %i.dw)
           to label %bb.am unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ac:                                            ; preds = %bb.k, %bb.y, %bb.x
-  %i.dy = tail call i32 @isalnum(i32 noundef %3) #36
+  %10 = sext i8 %i.g to i32
+  %i.dy = tail call i32 @isalnum(i32 noundef %10) #36
   %.not25 = icmp eq i32 %i.dy, 0
   br i1 %.not25, label %bb.ae, label %bb.ad
 

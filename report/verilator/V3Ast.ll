@@ -204,7 +204,7 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.r
   %i.aw = getelementptr inbounds nuw i8, ptr %.048, i64 3
-  %i.ax = load i8, ptr %i.aw, align 1, !tbaa !50
+  %i.ax = load i8, ptr %i.aw, align 1, !tbaa !50  ; 2 uses
   %i.ay = sext i8 %i.ax to i32                    ; 3 uses
   %i.az = tail call i32 @isxdigit(i32 noundef %i.ay) #34
   %.not53 = icmp eq i32 %i.az, 0
@@ -212,36 +212,44 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.s
   %i.ba = getelementptr inbounds nuw i8, ptr %.048, i64 4
-  %i.bb = load i8, ptr %i.ba, align 1, !tbaa !50
+  %i.bb = load i8, ptr %i.ba, align 1, !tbaa !50  ; 2 uses
   %i.bc = sext i8 %i.bb to i32                    ; 3 uses
   %i.bd = tail call i32 @isxdigit(i32 noundef %i.bc) #34
   %.not54 = icmp eq i32 %i.bd, 0
   br i1 %.not54, label %.thread, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %isdigittmp = add nsw i32 %i.ay, -48            ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
-  br i1 %isdigit, label %bb.w, label %bb.v
+  %4 = add i8 %i.ax, -48
+  %isdigit = icmp ult i8 %4, 10
+  br i1 %isdigit, label %5, label %bb.v
+
+5:                                                ; preds = %bb.u
+  %6 = add nsw i32 %i.ay, -48
+  br label %bb.w
 
 bb.v:                                             ; preds = %bb.u
   %i.be = tail call i32 @tolower(i32 noundef %i.ay) #34
   %i.bf = add nsw i32 %i.be, -87
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.u, %bb.v
-  %i.bg = phi i32 [ %i.bf, %bb.v ], [ %isdigittmp, %bb.u ]
+bb.w:                                             ; preds = %bb.v, %5
+  %i.bg = phi i32 [ %6, %5 ], [ %i.bf, %bb.v ]
   %i.bh = shl i32 %i.bg, 4
-  %isdigittmp55 = add nsw i32 %i.bc, -48          ; 2 uses
-  %isdigit56 = icmp ult i32 %isdigittmp55, 10
-  br i1 %isdigit56, label %bb.y, label %bb.x
+  %7 = add i8 %i.bb, -48
+  %isdigit56 = icmp ult i8 %7, 10
+  br i1 %isdigit56, label %8, label %bb.x
+
+8:                                                ; preds = %bb.w
+  %9 = add nsw i32 %i.bc, -48
+  br label %bb.y
 
 bb.x:                                             ; preds = %bb.w
   %i.bi = tail call i32 @tolower(i32 noundef %i.bc) #34
   %i.bj = add nsw i32 %i.bi, -87
   br label %bb.y
 
-bb.y:                                             ; preds = %bb.w, %bb.x
-  %i.bk = phi i32 [ %i.bj, %bb.x ], [ %isdigittmp55, %bb.w ]
+bb.y:                                             ; preds = %bb.x, %8
+  %i.bk = phi i32 [ %9, %8 ], [ %i.bj, %bb.x ]
   %i.bl = add i32 %i.bk, %i.bh
   %i.bm = trunc i32 %i.bl to i8
   %i.bn = load i64, ptr %i.b, align 8, !tbaa !28  ; 4 uses
@@ -503,7 +511,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %.tail
   %i.ae = getelementptr inbounds nuw i8, ptr %.063, i64 3
-  %i.af = load i8, ptr %i.ae, align 1, !tbaa !50
+  %i.af = load i8, ptr %i.ae, align 1, !tbaa !50  ; 2 uses
   %i.ag = sext i8 %i.af to i32                    ; 3 uses
   %i.ah = tail call i32 @isxdigit(i32 noundef %i.ag) #34
   %.not78 = icmp eq i32 %i.ah, 0
@@ -511,36 +519,44 @@ bb.l:                                             ; preds = %.tail
 
 bb.m:                                             ; preds = %bb.l
   %i.ai = getelementptr inbounds nuw i8, ptr %.063, i64 4
-  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !50
+  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !50  ; 2 uses
   %i.ak = sext i8 %i.aj to i32                    ; 3 uses
   %i.al = tail call i32 @isxdigit(i32 noundef %i.ak) #34
   %.not79 = icmp eq i32 %i.al, 0
   br i1 %.not79, label %.thread131, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %isdigittmp = add nsw i32 %i.ag, -48            ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
-  br i1 %isdigit, label %bb.p, label %bb.o
+  %4 = add i8 %i.af, -48
+  %isdigit = icmp ult i8 %4, 10
+  br i1 %isdigit, label %5, label %bb.o
+
+5:                                                ; preds = %bb.n
+  %6 = add nsw i32 %i.ag, -48
+  br label %bb.p
 
 bb.o:                                             ; preds = %bb.n
   %i.am = tail call i32 @tolower(i32 noundef %i.ag) #34
   %i.an = add nsw i32 %i.am, -87
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.n, %bb.o
-  %i.ao = phi i32 [ %i.an, %bb.o ], [ %isdigittmp, %bb.n ]
+bb.p:                                             ; preds = %bb.o, %5
+  %i.ao = phi i32 [ %6, %5 ], [ %i.an, %bb.o ]
   %i.ap = shl i32 %i.ao, 4
-  %isdigittmp80 = add nsw i32 %i.ak, -48          ; 2 uses
-  %isdigit81 = icmp ult i32 %isdigittmp80, 10
-  br i1 %isdigit81, label %bb.r, label %bb.q
+  %7 = add i8 %i.aj, -48
+  %isdigit81 = icmp ult i8 %7, 10
+  br i1 %isdigit81, label %8, label %bb.q
+
+8:                                                ; preds = %bb.p
+  %9 = add nsw i32 %i.ak, -48
+  br label %bb.r
 
 bb.q:                                             ; preds = %bb.p
   %i.aq = tail call i32 @tolower(i32 noundef %i.ak) #34
   %i.ar = add nsw i32 %i.aq, -87
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.p, %bb.q
-  %i.as = phi i32 [ %i.ar, %bb.q ], [ %isdigittmp80, %bb.p ]
+bb.r:                                             ; preds = %bb.q, %8
+  %i.as = phi i32 [ %9, %8 ], [ %i.ar, %bb.q ]
   %i.at = add i32 %i.as, %i.ap                    ; 2 uses
   %i.au = trunc i32 %i.at to i8
   %sext.mask = and i32 %i.at, 255

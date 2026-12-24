@@ -205,11 +205,12 @@ bb.bs:                                            ; preds = %bb.bk
   %i.kh = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.jj) #31 ; 2 uses
   %i.ki = getelementptr i8, ptr %i.jj, i64 %i.kh
   %i.kj = getelementptr i8, ptr %i.ki, i64 -1
-  %i.kk = load i8, ptr %i.kj, align 1, !tbaa !33  ; 2 uses
-  %27 = sext i8 %i.kk to i32                      ; 2 uses
-  %isdigittmp.i.i = add nsw i32 %27, -48          ; 2 uses
-  %isdigit.i.i = icmp ult i32 %isdigittmp.i.i, 10
-  %storemerge.i.i = select i1 %isdigit.i.i, i32 %isdigittmp.i.i, i32 0 ; 2 uses
+  %i.kk = load i8, ptr %i.kj, align 1, !tbaa !33  ; 3 uses
+  %27 = add i8 %i.kk, -48
+  %isdigit.i.i = icmp ult i8 %27, 10
+  %28 = zext nneg i8 %i.kk to i32                 ; 2 uses
+  %29 = add nsw i32 %28, -48
+  %storemerge.i.i = select i1 %isdigit.i.i, i32 %29, i32 0 ; 2 uses
   %i.kl = icmp slt i32 %storemerge.i.i, 1
   %i.km = icmp sgt i32 %storemerge.i.i, %i.jk
   %or.cond.i = or i1 %i.kl, %i.km
@@ -234,8 +235,8 @@ _ZL15atomname_cmp_nrPKcPK13MoleculePatchPi.exit.i: ; preds = %bb.bu
   br i1 %i.kv, label %bb.bv, label %_ZL15atomname_cmp_nrPKcPK13MoleculePatchPi.exit.thread.i
 
 bb.bv:                                            ; preds = %_ZL15atomname_cmp_nrPKcPK13MoleculePatchPi.exit.i
-  %28 = icmp slt i8 %i.kk, 50
-  br i1 %28, label %.thread332.i, label %bb.bw
+  %30 = icmp ult i8 %i.kk, 50
+  br i1 %30, label %.thread332.i, label %bb.bw
 
 .thread332.i:                                     ; preds = %bb.bv, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
   %i.kw = shl i64 %i.jg, 29
@@ -254,7 +255,7 @@ bb.bw:                                            ; preds = %bb.bv
   %i.ld = getelementptr inbounds nuw i8, ptr %i.lb, i64 %i.lc
   %i.le = getelementptr inbounds nuw i8, ptr %i.ld, i64 40
   %i.lf = load ptr, ptr %i.le, align 8, !tbaa !31
-  %i.lg = add nsw i32 %27, -49
+  %i.lg = add nsw i32 %28, -49
   invoke void (ptr, ptr, ...) @_ZN3gmx12formatStringB5cxx11EPKcz(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %21, ptr noundef nonnull @.str.93, ptr noundef %i.lf, i32 noundef %i.lg)
           to label %bb.bx unwind label %bb.cd
 

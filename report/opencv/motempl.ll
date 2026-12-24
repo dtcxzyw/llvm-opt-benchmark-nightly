@@ -194,14 +194,18 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = load i8, ptr %i.c, align 1, !tbaa !26
-  %46 = sext i8 %i.f to i32
-  %isdigittmp = add nsw i32 %46, -48              ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
-  br i1 %isdigit, label %bb.d, label %bb.f
+  %i.f = load i8, ptr %i.c, align 1, !tbaa !26    ; 2 uses
+  %46 = add i8 %i.f, -48
+  %isdigit = icmp ult i8 %46, 10
+  br i1 %isdigit, label %47, label %bb.f
 
-bb.d:                                             ; preds = %bb.a, %bb.c
-  %i.g = phi i32 [ 0, %bb.a ], [ %isdigittmp, %bb.c ]
+47:                                               ; preds = %bb.c
+  %48 = zext nneg i8 %i.f to i32
+  %49 = add nsw i32 %48, -48
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.a, %47
+  %i.g = phi i32 [ %49, %47 ], [ 0, %bb.a ]
   %i.h = invoke noundef zeroext i1 @_ZN2cv12VideoCapture4openEii(ptr noundef nonnull align 8 dereferenceable(25) %38, i32 noundef %i.g, i32 noundef 0)
           to label %.critedge unwind label %bb.e  ; 0 uses
 

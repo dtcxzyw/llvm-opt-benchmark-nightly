@@ -205,12 +205,12 @@ bb.i:                                             ; preds = %.critedge.i
   br i1 %i.bj, label %.lr.ph892.i, label %._crit_edge893.i, !llvm.loop !41
 
 ._crit_edge893.i:                                 ; preds = %.lr.ph892.i, %.preheader747.i
-  %.0506.lcssa.in.i = phi i8 [ %i.be, %.preheader747.i ], [ %i.bi, %.lr.ph892.i ]
+  %.0506.lcssa.in.i = phi i8 [ %i.be, %.preheader747.i ], [ %i.bi, %.lr.ph892.i ] ; 2 uses
   %.0467.lcssa.i = phi i32 [ 0, %.preheader747.i ], [ %i.bg, %.lr.ph892.i ] ; 2 uses
   %.5451.lcssa.i = phi ptr [ %i.bd, %.preheader747.i ], [ %i.bh, %.lr.ph892.i ] ; 4 uses
-  %.0506.lcssa.i = sext i8 %.0506.lcssa.in.i to i32 ; 3 uses
-  %4 = add nsw i32 %.0506.lcssa.i, -49
-  %or.cond.i = icmp ult i32 %4, 9
+  %.0506.lcssa.i = sext i8 %.0506.lcssa.in.i to i32 ; 2 uses
+  %4 = add i8 %.0506.lcssa.in.i, -49
+  %or.cond.i = icmp ult i8 %4, 9
   br i1 %or.cond.i, label %._crit_edge904.i.thread, label %bb.q
 
 bb.j:                                             ; preds = %bb.p, %bb.i
@@ -226,15 +226,16 @@ bb.j:                                             ; preds = %bb.p, %bb.i
   %.0443.i = phi ptr [ %.1444.i28, %bb.p ], [ %.3449.i, %bb.i ] ; 5 uses
   %.2428.i = phi i32 [ %.7433.i, %bb.p ], [ %.1427.i, %bb.i ] ; 5 uses
   %.2422.i = phi i32 [ %.7.i, %bb.p ], [ %.1421.i, %bb.i ] ; 5 uses
-  %.1507.in.i = load i8, ptr %.6452.i, align 1, !tbaa !25
+  %.1507.in.i = load i8, ptr %.6452.i, align 1, !tbaa !25 ; 2 uses
   %.1507.i = sext i8 %.1507.in.i to i32           ; 2 uses
-  %5 = add nsw i32 %.1507.i, -48                  ; 4 uses
-  %i.bl = icmp ult i32 %5, 10
+  %5 = add i8 %.1507.in.i, -48
+  %i.bl = icmp ult i8 %5, 10
   br i1 %i.bl, label %bb.k, label %bb.q
 
 bb.k:                                             ; preds = %bb.j
   %i.bm = add i32 %.1468.i, 1                     ; 2 uses
-  %.not595.i = icmp eq i32 %5, 0
+  %6 = add nsw i32 %.1507.i, -48                  ; 3 uses
+  %.not595.i = icmp eq i32 %6, 0
   br i1 %.not595.i, label %bb.p, label %bb.l
 
 ._crit_edge904.i.thread:                          ; preds = %._crit_edge893.i
@@ -321,7 +322,7 @@ bb.m:                                             ; preds = %._crit_edge904.i.th
   %i.co = phi i32 [ 1, %._crit_edge904.i.thread ], [ %i.cm, %._crit_edge904.i ]
   %.4424.lcssa.i62 = phi i32 [ 0, %._crit_edge904.i.thread ], [ %.4424.lcssa.i, %._crit_edge904.i ]
   %.4430.lcssa.i61 = phi i32 [ 0, %._crit_edge904.i.thread ], [ %.4430.lcssa.i, %._crit_edge904.i ]
-  %i.cp = phi i32 [ %i.br, %._crit_edge904.i.thread ], [ %5, %._crit_edge904.i ]
+  %i.cp = phi i32 [ %i.br, %._crit_edge904.i.thread ], [ %6, %._crit_edge904.i ]
   %.1444.i274360 = phi ptr [ %.5451.lcssa.i, %._crit_edge904.i.thread ], [ %.0443.i, %._crit_edge904.i ]
   %.7453.i254459 = phi ptr [ %.5451.lcssa.i, %._crit_edge904.i.thread ], [ %.6452.i, %._crit_edge904.i ]
   %.sroa.0.1.i204558 = phi i32 [ %i.bp, %._crit_edge904.i.thread ], [ %.sroa.0.0.i, %._crit_edge904.i ]
@@ -339,7 +340,7 @@ bb.n:                                             ; preds = %._crit_edge904.i
 
 bb.o:                                             ; preds = %bb.n
   %i.cv = mul i32 %.4424.lcssa.i, 10
-  %i.cw = add i32 %i.cv, %5
+  %i.cw = add i32 %i.cv, %6
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n, %bb.m, %bb.k
