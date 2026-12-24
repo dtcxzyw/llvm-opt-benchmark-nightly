@@ -205,7 +205,7 @@ _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit: ; pred
 
 bb.c:                                             ; preds = %.lr.ph, %_ZNSt13unordered_mapISt17basic_string_viewIcSt11char_traitsIcEES3_St4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S3_EEE7emplaceIJRS3_SE_EEES8_INSt8__detail14_Node_iteratorISA_Lb0ELb1EEEbEDpOT_.exit
   %.sroa.040.049 = phi ptr [ %i.a, %.lr.ph ], [ %i.v, %_ZNSt13unordered_mapISt17basic_string_viewIcSt11char_traitsIcEES3_St4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S3_EEE7emplaceIJRS3_SE_EEES8_INSt8__detail14_Node_iteratorISA_Lb0ELb1EEEbEDpOT_.exit ] ; 3 uses
-  %.sroa.027.0.copyload = load i64, ptr %.sroa.040.049, align 8, !tbaa !537 ; 8 uses
+  %.sroa.027.0.copyload = load i64, ptr %.sroa.040.049, align 8, !tbaa !537 ; 7 uses
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.040.049, i64 8
   %.sroa.11.0.copyload = load ptr, ptr %.sroa.11.0..sroa_idx, align 8, !tbaa !720 ; 6 uses
   %i.l = icmp eq i64 %.sroa.027.0.copyload, 0
@@ -216,7 +216,7 @@ _ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i:       ; preds = %bb.c
   %.not.i = icmp eq ptr %i.m, null
   %i.n = ptrtoint ptr %i.m to i64
   %i.o = ptrtoint ptr %.sroa.11.0.copyload to i64
-  %i.p = sub i64 %i.n, %i.o                       ; 5 uses
+  %i.p = sub i64 %i.n, %i.o                       ; 4 uses
   %.not = icmp eq i64 %i.p, -1
   %or.cond = select i1 %.not.i, i1 true, i1 %.not
   br i1 %or.cond, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit20.thread, label %bb.d
@@ -241,9 +241,7 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 bb.g:                                             ; preds = %bb.e
-  %6 = sub nuw i64 %.sroa.027.0.copyload, %i.p
   %i.s = sub nuw i64 %.sroa.027.0.copyload, %i.r
-  %.sroa.speculated.i21 = call i64 @llvm.umin.i64(i64 %i.s, i64 %6)
   %i.t = getelementptr inbounds nuw i8, ptr %.sroa.11.0.copyload, i64 %i.r
   br label %bb.h
 
@@ -253,7 +251,7 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit20.thread: ; preds = 
   br label %bb.h
 
 bb.h:                                             ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit20.thread, %bb.g
-  %storemerge59 = phi i64 [ %.sroa.speculated.i21, %bb.g ], [ 0, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit20.thread ]
+  %storemerge59 = phi i64 [ %i.s, %bb.g ], [ 0, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit20.thread ]
   %storemerge = phi ptr [ %i.t, %bb.g ], [ @.str.1226, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit20.thread ]
   store i64 %storemerge59, ptr %4, align 8, !tbaa !537
   store ptr %storemerge, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !720

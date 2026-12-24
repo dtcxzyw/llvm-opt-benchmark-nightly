@@ -49,10 +49,9 @@ bb.b:                                             ; preds = %bb.a
   %.0142 = phi i64 [ %.1, %.lr.ph ], [ %i.j, %bb.b ] ; 2 uses
   %.0110141 = phi i64 [ %.1111, %.lr.ph ], [ %i.i, %bb.b ] ; 2 uses
   %.0115140 = phi i64 [ %i.ak, %.lr.ph ], [ %4, %bb.b ] ; 2 uses
-  %5 = sub nuw nsw i64 8, %.0122144
-  %i.n = sub nuw nsw i64 8, %.0118143
-  %6 = tail call i64 @llvm.umin.i64(i64 %5, i64 %i.n)
-  %.0115. = tail call i64 @llvm.umin.i64(i64 %.0115140, i64 %6) ; 4 uses
+  %5 = tail call i64 @llvm.umax.i64(i64 %.0122144, i64 %.0118143)
+  %i.n = sub nuw nsw i64 8, %5
+  %.0115. = tail call i64 @llvm.umin.i64(i64 %.0115140, i64 %i.n) ; 4 uses
   %notmask137 = shl nsw i64 -1, %.0115.
   %i.o = xor i64 %notmask137, -1                  ; 2 uses
   %i.p = shl nuw nsw i64 %i.o, %.0122144
@@ -262,10 +261,9 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %.2117162 = phi i64 [ %i.ed, %.lr.ph165 ], [ %.2117162.ph, %.lr.ph165.preheader ] ; 2 uses
   %.2120161 = phi i64 [ %i.dx, %.lr.ph165 ], [ %.0118.lcssa, %.lr.ph165.preheader ] ; 3 uses
   %.2124160 = phi i64 [ %i.eb, %.lr.ph165 ], [ %.0122.lcssa, %.lr.ph165.preheader ] ; 4 uses
-  %7 = sub nuw nsw i64 8, %.2124160
-  %i.de = sub nuw nsw i64 8, %.2120161
-  %8 = tail call i64 @llvm.umin.i64(i64 %7, i64 %i.de)
-  %.2117. = tail call i64 @llvm.umin.i64(i64 %.2117162, i64 %8) ; 4 uses
+  %6 = tail call i64 @llvm.umax.i64(i64 %.2124160, i64 %.2120161)
+  %i.de = sub nuw nsw i64 8, %6
+  %.2117. = tail call i64 @llvm.umin.i64(i64 %.2117162, i64 %i.de) ; 4 uses
   %notmask = shl nsw i64 -1, %.2117.
   %i.df = xor i64 %notmask, -1                    ; 2 uses
   %i.dg = shl nuw nsw i64 %i.df, %.2124160
@@ -667,6 +665,9 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %._cri
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #5
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.abs.i64(i64, i1 immarg) #6

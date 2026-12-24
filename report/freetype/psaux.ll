@@ -205,12 +205,11 @@ bb.bt:                                            ; preds = %bb.bs
   %i.ks = and i32 %i.kn, 65535                    ; 3 uses
   %i.kt = and i32 %i.kq, 65535                    ; 3 uses
   %i.ku = icmp eq i32 %i.ks, 0
-  %15 = sub nuw nsw i32 65536, %i.ks
   %i.kv = icmp eq i32 %i.kt, 0
-  %16 = sub nuw nsw i32 65536, %i.kt
-  %17 = tail call i32 @llvm.umin.i32(i32 %15, i32 %16)
+  %15 = tail call i32 @llvm.umax.i32(i32 %i.ks, i32 %i.kt)
+  %16 = sub nuw nsw i32 65536, %15
   %i.kw = select i1 %i.ku, i1 true, i1 %i.kv
-  %i.kx = select i1 %i.kw, i32 0, i32 %17         ; 6 uses
+  %i.kx = select i1 %i.kw, i32 0, i32 %16         ; 6 uses
   %i.ky = tail call i32 @llvm.umin.i32(i32 %i.ks, i32 %i.kt) ; 5 uses
   %i.kz = sub nsw i32 0, %i.ky                    ; 3 uses
   %i.la = add i32 %i.kh, -1
@@ -613,13 +612,13 @@ declare i32 @llvm.abs.i32(i32, i1 immarg) #15
 declare i32 @llvm.umin.i32(i32, i32) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #16
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #16
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i64(i64, i64) #16

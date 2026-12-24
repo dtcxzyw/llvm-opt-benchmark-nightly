@@ -202,11 +202,10 @@ bb.aj:                                            ; preds = %bb.aj, %.lr.ph19.i.
   %i.gj = and i64 %.07117.i.i, 4095               ; 2 uses
   %i.gk = and i64 %.07216.i.i, 4095               ; 2 uses
   %i.gl = trunc nuw nsw i64 %i.gj to i32
-  %7 = sub nuw nsw i32 4096, %i.gl
   %i.gm = trunc nuw nsw i64 %i.gk to i32
-  %8 = sub nuw nsw i32 4096, %i.gm
-  %9 = call i32 @llvm.umin.i32(i32 %7, i32 %8)
-  %i.gn = call i32 @llvm.umin.i32(i32 %.115.i.i, i32 %9) ; 2 uses
+  %7 = call i32 @llvm.umax.i32(i32 %i.gl, i32 %i.gm)
+  %8 = sub nuw nsw i32 4096, %7
+  %i.gn = call i32 @llvm.umin.i32(i32 %.115.i.i, i32 %8) ; 2 uses
   %i.go = shl i64 %.07117.i.i, 20
   %i.gp = ashr i64 %i.go, 32
   %i.gq = getelementptr [8 x i8], ptr %i.fl, i64 %i.gp
@@ -608,6 +607,9 @@ declare dso_local void @cache_unregister_net(ptr noundef, ptr noundef) local_unn
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #10
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #10
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #19

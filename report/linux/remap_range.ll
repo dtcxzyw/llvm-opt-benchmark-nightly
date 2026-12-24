@@ -204,12 +204,11 @@ bb.b:                                             ; preds = %.lr.ph, %folio_put.
   %.066110 = phi i64 [ %1, %.lr.ph ], [ %i.ca, %folio_put.exit ] ; 4 uses
   %.067109 = phi i64 [ %3, %.lr.ph ], [ %i.cb, %folio_put.exit ] ; 4 uses
   %.069108 = phi i64 [ %4, %.lr.ph ], [ %i.cc, %folio_put.exit ] ; 3 uses
-  %i.c = and i64 %.066110, 4095
-  %6 = sub nuw nsw i64 4096, %i.c
-  %i.d = and i64 %.067109, 4095
-  %7 = sub nuw nsw i64 4096, %i.d
-  %8 = tail call i64 @llvm.umin.i64(i64 %6, i64 %7)
-  %i.e = tail call i64 @llvm.smin.i64(i64 %8, i64 %.069108) ; 4 uses
+  %i.c = and i64 %.067109, 4095
+  %i.d = and i64 %.066110, 4095
+  %6 = tail call i64 @llvm.umax.i64(i64 %i.d, i64 %i.c)
+  %7 = sub nuw nsw i64 4096, %6
+  %i.e = tail call i64 @llvm.smin.i64(i64 %7, i64 %.069108) ; 4 uses
   %i.f = icmp slt i64 %.069108, 1
   br i1 %i.f, label %folio_put.exit.thread, label %bb.c
 
@@ -610,6 +609,9 @@ declare dso_local void @fput(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #2
