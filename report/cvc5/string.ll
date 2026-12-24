@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %bb.h
 bb.l:                                             ; preds = %.critedge91.outer.peel.begin
   %i.bf = load ptr, ptr %1, align 8, !tbaa !39
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 %i.bc
-  %i.bh = load i8, ptr %i.bg, align 1, !tbaa !40  ; 5 uses
+  %i.bh = load i8, ptr %i.bg, align 1, !tbaa !40  ; 6 uses
   %i.bi = icmp eq i8 %i.bh, 123
   br i1 %i.bi, label %.split202.us.peel, label %.loopexit305
 
@@ -222,12 +222,11 @@ bb.l:                                             ; preds = %.critedge91.outer.p
   br i1 %i.bm, label %bb.u, label %.thread150
 
 .loopexit305:                                     ; preds = %bb.l
-  %8 = sext i8 %i.bh to i32                       ; 2 uses
-  %9 = add nsw i32 %8, -48
-  %i.bn = icmp ult i32 %9, 10
-  %10 = and i32 %8, -33
-  %11 = add nsw i32 %10, -65
-  %i.bo = icmp ult i32 %11, 6
+  %8 = add i8 %i.bh, -48
+  %i.bn = icmp ult i8 %8, 10
+  %9 = and i8 %i.bh, -33
+  %10 = add i8 %9, -65
+  %i.bo = icmp ult i8 %10, 6
   %i.bp = or i1 %i.bn, %i.bo
   br i1 %i.bp, label %bb.m, label %.thread150
 
@@ -310,17 +309,16 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
 bb.u:                                             ; preds = %.critedge91.outer
   %i.co = load ptr, ptr %1, align 8, !tbaa !39
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 %i.bk
-  %i.cq = load i8, ptr %i.cp, align 1, !tbaa !40  ; 5 uses
+  %i.cq = load i8, ptr %i.cp, align 1, !tbaa !40  ; 6 uses
   %i.cr = icmp eq i8 %i.cq, 125
   br i1 %i.cr, label %.split.us.thread, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %12 = sext i8 %i.cq to i32                      ; 2 uses
-  %13 = add nsw i32 %12, -48
-  %i.cs = icmp ult i32 %13, 10
-  %14 = and i32 %12, -33
-  %15 = add nsw i32 %14, -65
-  %i.ct = icmp ult i32 %15, 6
+  %11 = add i8 %i.cq, -48
+  %i.cs = icmp ult i8 %11, 10
+  %12 = and i8 %i.cq, -33
+  %13 = add i8 %12, -65
+  %i.ct = icmp ult i8 %13, 6
   %i.cu = or i1 %i.cs, %i.ct
   br i1 %i.cu, label %bb.w, label %.thread150
 
@@ -376,7 +374,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
 bb.aa:                                            ; preds = %.critedge91
   %i.dk = load ptr, ptr %1, align 8, !tbaa !39
   %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 %i.dh
-  %i.dm = load i8, ptr %i.dl, align 1, !tbaa !40  ; 5 uses
+  %i.dm = load i8, ptr %i.dl, align 1, !tbaa !40  ; 6 uses
   %i.dn = icmp eq i8 %i.dm, 125
   br i1 %i.dn, label %.critedge, label %bb.af
 
@@ -454,12 +452,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   br label %.loopexit.loopexit.split
 
 bb.af:                                            ; preds = %bb.aa
-  %16 = sext i8 %i.dm to i32                      ; 2 uses
-  %17 = add nsw i32 %16, -48
-  %i.ej = icmp ult i32 %17, 10
-  %18 = and i32 %16, -33
-  %19 = add nsw i32 %18, -65
-  %i.ek = icmp ult i32 %19, 6
+  %14 = add i8 %i.dm, -48
+  %i.ej = icmp ult i8 %14, 10
+  %15 = and i8 %i.dm, -33
+  %16 = add i8 %15, -65
+  %i.ek = icmp ult i8 %16, 6
   %i.el = or i1 %i.ej, %i.ek
   br i1 %i.el, label %bb.ag, label %.thread150
 

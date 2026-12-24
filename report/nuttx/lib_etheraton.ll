@@ -24,15 +24,15 @@ bb.a:
 bb.b:                                             ; preds = %bb.j, %bb.a
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.j ] ; 3 uses
   %.01838 = phi ptr [ %0, %bb.a ], [ %i.v, %bb.j ] ; 4 uses
-  %i.a = load i8, ptr %.01838, align 1            ; 2 uses
-  %i.b = sext i8 %i.a to i32                      ; 5 uses
+  %i.a = load i8, ptr %.01838, align 1            ; 3 uses
+  %i.b = sext i8 %i.a to i32                      ; 3 uses
   %i.c = add nsw i32 %i.b, -48                    ; 2 uses
   %i.d = icmp ult i32 %i.c, 10
   br i1 %i.d, label %xdigit.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %2 = add nsw i32 %i.b, -97
-  %i.e = icmp ult i32 %2, 6
+  %2 = add i8 %i.a, -97
+  %i.e = icmp ult i8 %2, 6
   br i1 %i.e, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -40,25 +40,23 @@ bb.d:                                             ; preds = %bb.c
   br label %xdigit.exit.thread
 
 bb.e:                                             ; preds = %bb.c
-  %3 = add nsw i32 %i.b, -71
-  %4 = icmp ult i32 %3, -6
   %i.g = add nsw i32 %i.b, -55
-  %5 = icmp slt i8 %i.a, 55
-  %or.cond = or i1 %5, %4
+  %3 = add i8 %i.a, -71
+  %or.cond = icmp ult i8 %3, -6
   br i1 %or.cond, label %xdigit.exit.thread28, label %xdigit.exit.thread
 
 xdigit.exit.thread:                               ; preds = %bb.e, %bb.d, %bb.b
   %.0.i27 = phi i32 [ %i.g, %bb.e ], [ %i.f, %bb.d ], [ %i.c, %bb.b ]
   %i.h = getelementptr inbounds nuw i8, ptr %.01838, i64 1
-  %i.i = load i8, ptr %i.h, align 1               ; 2 uses
-  %i.j = sext i8 %i.i to i32                      ; 5 uses
+  %i.i = load i8, ptr %i.h, align 1               ; 3 uses
+  %i.j = sext i8 %i.i to i32                      ; 3 uses
   %i.k = add nsw i32 %i.j, -48                    ; 2 uses
   %i.l = icmp ult i32 %i.k, 10
   br i1 %i.l, label %xdigit.exit25.thread, label %bb.f
 
 bb.f:                                             ; preds = %xdigit.exit.thread
-  %6 = add nsw i32 %i.j, -97
-  %i.m = icmp ult i32 %6, 6
+  %4 = add i8 %i.i, -97
+  %i.m = icmp ult i8 %4, 6
   br i1 %i.m, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
@@ -66,11 +64,9 @@ bb.g:                                             ; preds = %bb.f
   br label %xdigit.exit25.thread
 
 bb.h:                                             ; preds = %bb.f
-  %7 = add nsw i32 %i.j, -71
-  %8 = icmp ult i32 %7, -6
   %i.o = add nsw i32 %i.j, -55
-  %9 = icmp slt i8 %i.i, 55
-  %or.cond36 = or i1 %9, %8
+  %5 = add i8 %i.i, -71
+  %or.cond36 = icmp ult i8 %5, -6
   br i1 %or.cond36, label %xdigit.exit.thread28, label %xdigit.exit25.thread
 
 xdigit.exit25.thread:                             ; preds = %bb.g, %xdigit.exit.thread, %bb.h

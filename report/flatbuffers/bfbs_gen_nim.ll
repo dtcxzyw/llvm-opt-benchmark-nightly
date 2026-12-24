@@ -204,14 +204,14 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i31.i.i.i.i: ; preds 
 _ZNK10reflection4Type9base_typeEv.exit.i.i.i.i.i: ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i31.i.i.i.i
   %i.ax = zext i16 %i.aw to i64
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ao, i64 %i.ax
-  %i.az = load i8, ptr %i.ay, align 1, !tbaa !26, !noalias !325
-  %13 = sext i8 %i.az to i32                      ; 2 uses
-  %14 = add nsw i32 %13, -1
-  %i.ba = icmp ult i32 %14, 12
+  %i.az = load i8, ptr %i.ay, align 1, !tbaa !26, !noalias !325 ; 2 uses
+  %13 = add i8 %i.az, -1
+  %i.ba = icmp ult i8 %13, 12
   br i1 %i.ba, label %bb.d, label %_ZNK10reflection4Type9base_typeEv.exit.thread.i.i.i.i.i
 
 bb.d:                                             ; preds = %_ZNK10reflection4Type9base_typeEv.exit.i.i.i.i.i
-  invoke fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias nonnull writable align 8 %6, i32 noundef %13)
+  %14 = zext nneg i8 %i.az to i32
+  invoke fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias nonnull writable align 8 %6, i32 noundef %14)
           to label %._ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator17GenerateTypeBasicB5cxx11EPKN10reflection4TypeEb.exit_crit_edge.i.i.i.i unwind label %bb.aa
 
 ._ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator17GenerateTypeBasicB5cxx11EPKN10reflection4TypeEb.exit_crit_edge.i.i.i.i: ; preds = %bb.d
@@ -614,10 +614,9 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i732: ; preds = %_ZNK
 _ZNK10reflection4Type9base_typeEv.exit.i:         ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i732
   %i.anc = zext i16 %i.anb to i64
   %i.and = getelementptr inbounds nuw i8, ptr %i.amt, i64 %i.anc
-  %i.ane = load i8, ptr %i.and, align 1, !tbaa !26, !noalias !815 ; 3 uses
-  %92 = sext i8 %i.ane to i32                     ; 2 uses
-  %93 = add nsw i32 %92, -11
-  %i.anf = icmp ult i32 %93, 2
+  %i.ane = load i8, ptr %i.and, align 1, !tbaa !26, !noalias !815 ; 4 uses
+  %92 = add i8 %i.ane, -11
+  %i.anf = icmp ult i8 %92, 2
   br i1 %i.anf, label %bb.eo, label %bb.es
 
 bb.eo:                                            ; preds = %_ZNK10reflection4Type9base_typeEv.exit.i
@@ -752,8 +751,8 @@ bb.ex:                                            ; preds = %bb.ew, %bb.ev, %._c
   br label %_ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator12DefaultValueB5cxx11EPKN10reflection5FieldE.exit
 
 bb.ey:                                            ; preds = %bb.es
-  %94 = add nsw i32 %92, -1
-  %i.aos = icmp ult i32 %94, 12
+  %93 = add i8 %i.ane, -1
+  %i.aos = icmp ult i8 %93, 12
   br i1 %i.aos, label %_ZNK10reflection4Type7elementEv.exit.i.i, label %bb.fj
 
 _ZNK10reflection4Type7elementEv.exit.i.i:         ; preds = %bb.ey
@@ -1156,9 +1155,8 @@ bb.gz:                                            ; preds = %_ZNK11flatbuffers5T
   %i.bcy = zext i16 %i.bcx to i64
   %i.bcz = getelementptr inbounds nuw i8, ptr %i.bcp, i64 %i.bcy
   %i.bda = load i8, ptr %i.bcz, align 1, !tbaa !26
-  %95 = sext i8 %i.bda to i32
-  %96 = add nsw i32 %95, -15
-  %i.bdb = icmp ult i32 %96, 2
+  %94 = add i8 %i.bda, -15
+  %i.bdb = icmp ult i8 %94, 2
   br label %_ZNK10reflection4Type7elementEv.exit
 
 _ZNK10reflection4Type7elementEv.exit:             ; preds = %bb.gz, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i892
@@ -1561,24 +1559,22 @@ _ZNK10reflection4Type7elementEv.exit:             ; preds = %_ZNK11flatbuffers5T
   %i.n = zext i16 %i.j to i64
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 %i.n
   %i.p = load i8, ptr %i.o, align 1, !tbaa !26    ; 2 uses
-  %i.q = sext i8 %i.p to i32                      ; 3 uses
-  %19 = add nsw i32 %i.q, -1
-  %i.r = icmp ult i32 %19, 12
+  %i.q = sext i8 %i.p to i32                      ; 2 uses
+  %19 = add i8 %i.p, -1
+  %i.r = icmp ult i8 %19, 12
   br i1 %i.r, label %_ZNK10reflection4Type7elementEv.exit.i, label %bb.r
 
 _ZNK10reflection4Type7elementEv.exit.thread191:   ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i44
   %i.s = zext i16 %i.m to i64
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 %i.s
   %i.u = load i8, ptr %i.t, align 1, !tbaa !26    ; 2 uses
-  %i.v = sext i8 %i.u to i32                      ; 3 uses
-  %20 = add nsw i32 %i.v, -1
-  %i.w = icmp ult i32 %20, 12
+  %i.v = sext i8 %i.u to i32                      ; 2 uses
+  %20 = add i8 %i.u, -1
+  %i.w = icmp ult i8 %20, 12
   br i1 %i.w, label %_ZNK10reflection4Type7elementEv.exit.i, label %bb.r
 
 _ZNK10reflection4Type7elementEv.exit.i:           ; preds = %_ZNK10reflection4Type7elementEv.exit, %_ZNK10reflection4Type7elementEv.exit.thread191
-  %21 = phi i8 [ %i.p, %_ZNK10reflection4Type7elementEv.exit ], [ %i.u, %_ZNK10reflection4Type7elementEv.exit.thread191 ]
   %i.x = phi i32 [ %i.q, %_ZNK10reflection4Type7elementEv.exit ], [ %i.v, %_ZNK10reflection4Type7elementEv.exit.thread191 ]
-  %22 = icmp eq i8 %21, 15
   %i.y = icmp ugt i16 %i.g, 8
   br i1 %i.y, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i9.i, label %.critedge
 
@@ -1594,8 +1590,7 @@ _ZNK10reflection4Type5indexEv.exit.i:             ; preds = %_ZNK11flatbuffers5T
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 %i.ac
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !68 ; 3 uses
   %i.af = icmp slt i32 %i.ae, 0
-  %or.cond.i = or i1 %i.af, %22
-  br i1 %or.cond.i, label %.critedge, label %_ZNK10reflection4Type5indexEv.exit13.i
+  br i1 %i.af, label %.critedge, label %_ZNK10reflection4Type5indexEv.exit13.i
 
 _ZNK10reflection4Type5indexEv.exit13.i:           ; preds = %_ZNK10reflection4Type5indexEv.exit.i
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -1998,14 +1993,14 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i89.i.i.i: ; preds = 
 _ZNK10reflection4Type9base_typeEv.exit.i.i.i.i:   ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i89.i.i.i
   %i.ag = zext i16 %i.af to i64
   %i.ah = getelementptr inbounds nuw i8, ptr %i.x, i64 %i.ag
-  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !26, !noalias !1211
-  %35 = sext i8 %i.ai to i32                      ; 2 uses
-  %36 = add nsw i32 %35, -1
-  %i.aj = icmp ult i32 %36, 12
+  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !26, !noalias !1211 ; 2 uses
+  %35 = add i8 %i.ai, -1
+  %i.aj = icmp ult i8 %35, 12
   br i1 %i.aj, label %bb.b, label %_ZNK10reflection4Type9base_typeEv.exit.thread.i.i.i.i
 
 bb.b:                                             ; preds = %_ZNK10reflection4Type9base_typeEv.exit.i.i.i.i
-  invoke fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias nonnull writable align 8 %4, i32 noundef %35)
+  %36 = zext nneg i8 %i.ai to i32
+  invoke fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias nonnull writable align 8 %4, i32 noundef %36)
           to label %_ZNK11flatbuffers12_GLOBAL__N_116NimBfbsGenerator17GenerateTypeBasicB5cxx11EPKN10reflection4TypeEb.exit.i.i.i unwind label %bb.br
 
 _ZNK10reflection4Type9base_typeEv.exit.thread.i.i.i.i: ; preds = %_ZNK10reflection4Type9base_typeEv.exit.i.i.i.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i89.i.i.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i.i.i.i

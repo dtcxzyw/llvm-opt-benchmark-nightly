@@ -204,18 +204,17 @@ bb.w:                                             ; preds = %bb.v, %bb.u
 .thread:                                          ; preds = %bb.w, %bb.j, %bb.k, %vp6_get_nb_null.exit, %bb.e
   %.383 = phi i32 [ %.080, %bb.e ], [ 0, %vp6_get_nb_null.exit ], [ 0, %bb.k ], [ 0, %bb.j ], [ %i.hj, %bb.w ] ; 2 uses
   %.4 = phi i32 [ 1, %bb.e ], [ 1, %vp6_get_nb_null.exit ], [ %i.cw, %bb.k ], [ %i.ck, %bb.j ], [ 1, %bb.w ]
-  %i.ik = add nsw i32 %.4, %.088                  ; 4 uses
+  %i.ik = add nsw i32 %.4, %.088                  ; 5 uses
   %i.il = icmp sgt i32 %i.ik, 63
   br i1 %i.il, label %.loopexit, label %bb.x
 
 bb.x:                                             ; preds = %.thread
-  %1 = sext i32 %i.ik to i64                      ; 2 uses
-  %2 = add nsw i64 %1, -22
-  %3 = icmp ult i64 %2, 42
-  br i1 %3, label %bb.z, label %bb.y
+  %1 = icmp sgt i32 %i.ik, 21
+  br i1 %1, label %bb.z, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %i.im = getelementptr inbounds i8, ptr @vp6_coeff_groups, i64 %1
+  %2 = sext i32 %i.ik to i64
+  %i.im = getelementptr inbounds i8, ptr @vp6_coeff_groups, i64 %2
   %i.in = load i8, ptr %i.im, align 1, !tbaa !54
   %i.io = zext i8 %i.in to i64
   br label %bb.z

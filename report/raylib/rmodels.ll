@@ -205,15 +205,15 @@ bb.a:
 
 .lr.ph:                                           ; preds = %.preheader
   %i.j = getelementptr inbounds nuw i8, ptr %.04773, i64 1 ; 2 uses
-  %i.k = load i8, ptr %.04773, align 1            ; 2 uses
-  %i.l = sext i8 %i.k to i32                      ; 5 uses
+  %i.k = load i8, ptr %.04773, align 1            ; 4 uses
+  %i.l = sext i8 %i.k to i32                      ; 3 uses
   %i.m = add nsw i32 %i.l, -65                    ; 2 uses
   %i.n = icmp ult i32 %i.m, 26
   br i1 %i.n, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
-  %4 = add nsw i32 %i.l, -97
-  %i.o = icmp ult i32 %4, 26
+  %4 = add i8 %i.k, -97
+  %i.o = icmp ult i8 %4, 26
   br i1 %i.o, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -221,8 +221,8 @@ bb.c:                                             ; preds = %bb.b
   br label %.thread
 
 bb.d:                                             ; preds = %bb.b
-  %5 = add nsw i32 %i.l, -48
-  %i.q = icmp ult i32 %5, 10
+  %5 = add i8 %i.k, -48
+  %i.q = icmp ult i8 %5, 10
   br i1 %i.q, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -254,20 +254,20 @@ bb.g:                                             ; preds = %bb.f
 
 .lr.ph.1:                                         ; preds = %.backedge
   %i.x = getelementptr inbounds nuw i8, ptr %.04773, i64 2
-  %i.y = load i8, ptr %i.j, align 1               ; 2 uses
-  %i.z = sext i8 %i.y to i32                      ; 5 uses
+  %i.y = load i8, ptr %i.j, align 1               ; 4 uses
+  %i.z = sext i8 %i.y to i32                      ; 3 uses
   %i.aa = add nsw i32 %i.z, -65                   ; 2 uses
   %i.ab = icmp ult i32 %i.aa, 26
   br i1 %i.ab, label %.thread.1, label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph.1
-  %6 = add nsw i32 %i.z, -97
-  %i.ac = icmp ult i32 %6, 26
+  %6 = add i8 %i.y, -97
+  %i.ac = icmp ult i8 %6, 26
   br i1 %i.ac, label %bb.m, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %7 = add nsw i32 %i.z, -48
-  %i.ad = icmp ult i32 %7, 10
+  %7 = add i8 %i.y, -48
+  %i.ad = icmp ult i8 %7, 10
   br i1 %i.ad, label %bb.l, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
@@ -356,8 +356,8 @@ bb.a:
 
 .preheader.preheader:                             ; preds = %.lr.ph
   %i.i = getelementptr inbounds nuw i8, ptr %.05468, i64 3
-  %i.j = load i8, ptr %i.g, align 1
-  %i.k = sext i8 %i.j to i32                      ; 5 uses
+  %i.j = load i8, ptr %i.g, align 1               ; 3 uses
+  %i.k = sext i8 %i.j to i32                      ; 3 uses
   %i.l = add nsw i32 %i.k, -48                    ; 2 uses
   %i.m = icmp ult i32 %i.l, 10
   br i1 %i.m, label %cgltf_unhex.exit, label %bb.j
@@ -403,8 +403,8 @@ bb.i:                                             ; preds = %.lr.ph
   br label %bb.z
 
 bb.j:                                             ; preds = %.preheader.preheader
-  %1 = add nsw i32 %i.k, -65
-  %i.v = icmp ult i32 %1, 6
+  %1 = add i8 %i.j, -65
+  %i.v = icmp ult i8 %1, 6
   br i1 %i.v, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
@@ -412,8 +412,8 @@ bb.k:                                             ; preds = %bb.j
   br label %cgltf_unhex.exit
 
 bb.l:                                             ; preds = %bb.j
-  %2 = add nsw i32 %i.k, -97
-  %i.x = icmp ult i32 %2, 6
+  %2 = add i8 %i.j, -97
+  %i.x = icmp ult i8 %2, 6
   %i.y = add nsw i32 %i.k, -87
   %i.z = select i1 %i.x, i32 %i.y, i32 -1
   br label %cgltf_unhex.exit
@@ -421,20 +421,20 @@ bb.l:                                             ; preds = %bb.j
 cgltf_unhex.exit:                                 ; preds = %.preheader.preheader, %bb.k, %bb.l
   %i.aa = phi i32 [ %i.z, %bb.l ], [ %i.w, %bb.k ], [ %i.l, %.preheader.preheader ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.05468, i64 4
-  %i.ac = load i8, ptr %i.i, align 1
-  %i.ad = sext i8 %i.ac to i32                    ; 5 uses
+  %i.ac = load i8, ptr %i.i, align 1              ; 3 uses
+  %i.ad = sext i8 %i.ac to i32                    ; 3 uses
   %i.ae = add nsw i32 %i.ad, -48                  ; 2 uses
   %i.af = icmp ult i32 %i.ae, 10
   br i1 %i.af, label %cgltf_unhex.exit.1, label %bb.m
 
 bb.m:                                             ; preds = %cgltf_unhex.exit
-  %3 = add nsw i32 %i.ad, -65
-  %i.ag = icmp ult i32 %3, 6
+  %3 = add i8 %i.ac, -65
+  %i.ag = icmp ult i8 %3, 6
   br i1 %i.ag, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %4 = add nsw i32 %i.ad, -97
-  %i.ah = icmp ult i32 %4, 6
+  %4 = add i8 %i.ac, -97
+  %i.ah = icmp ult i8 %4, 6
   %i.ai = add nsw i32 %i.ad, -87
   %i.aj = select i1 %i.ah, i32 %i.ai, i32 -1
   br label %cgltf_unhex.exit.1
@@ -449,20 +449,20 @@ cgltf_unhex.exit.1:                               ; preds = %bb.o, %bb.n, %cgltf
   %i.an = shl nsw i32 %i.al, 4
   %i.ao = add nsw i32 %i.am, %i.an
   %i.ap = getelementptr inbounds nuw i8, ptr %.05468, i64 5
-  %i.aq = load i8, ptr %i.ab, align 1
-  %i.ar = sext i8 %i.aq to i32                    ; 5 uses
+  %i.aq = load i8, ptr %i.ab, align 1             ; 3 uses
+  %i.ar = sext i8 %i.aq to i32                    ; 3 uses
   %i.as = add nsw i32 %i.ar, -48                  ; 2 uses
   %i.at = icmp ult i32 %i.as, 10
   br i1 %i.at, label %cgltf_unhex.exit.2, label %bb.p
 
 bb.p:                                             ; preds = %cgltf_unhex.exit.1
-  %5 = add nsw i32 %i.ar, -65
-  %i.au = icmp ult i32 %5, 6
+  %5 = add i8 %i.aq, -65
+  %i.au = icmp ult i8 %5, 6
   br i1 %i.au, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %6 = add nsw i32 %i.ar, -97
-  %i.av = icmp ult i32 %6, 6
+  %6 = add i8 %i.aq, -97
+  %i.av = icmp ult i8 %6, 6
   %i.aw = add nsw i32 %i.ar, -87
   %i.ax = select i1 %i.av, i32 %i.aw, i32 -1
   br label %cgltf_unhex.exit.2
@@ -475,20 +475,20 @@ cgltf_unhex.exit.2:                               ; preds = %bb.r, %bb.q, %cgltf
   %i.az = phi i32 [ %i.ax, %bb.q ], [ %i.ay, %bb.r ], [ %i.as, %cgltf_unhex.exit.1 ]
   %i.ba = add nsw i32 %i.az, %i.ao
   %i.bb = shl nsw i32 %i.ba, 4
-  %i.bc = load i8, ptr %i.ap, align 1
-  %i.bd = sext i8 %i.bc to i32                    ; 5 uses
+  %i.bc = load i8, ptr %i.ap, align 1             ; 3 uses
+  %i.bd = sext i8 %i.bc to i32                    ; 3 uses
   %i.be = add nsw i32 %i.bd, -48                  ; 2 uses
   %i.bf = icmp ult i32 %i.be, 10
   br i1 %i.bf, label %cgltf_unhex.exit.3, label %bb.s
 
 bb.s:                                             ; preds = %cgltf_unhex.exit.2
-  %7 = add nsw i32 %i.bd, -65
-  %i.bg = icmp ult i32 %7, 6
+  %7 = add i8 %i.bc, -65
+  %i.bg = icmp ult i8 %7, 6
   br i1 %i.bg, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %8 = add nsw i32 %i.bd, -97
-  %i.bh = icmp ult i32 %8, 6
+  %8 = add i8 %i.bc, -97
+  %i.bh = icmp ult i8 %8, 6
   %i.bi = add nsw i32 %i.bd, -87
   %i.bj = select i1 %i.bh, i32 %i.bi, i32 -1
   br label %cgltf_unhex.exit.3
@@ -589,15 +589,15 @@ bb.b:                                             ; preds = %.backedge, %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.b = getelementptr inbounds nuw i8, ptr %.018, i64 1
-  %i.c = load i8, ptr %i.b, align 1               ; 2 uses
-  %i.d = sext i8 %i.c to i32                      ; 5 uses
+  %i.c = load i8, ptr %i.b, align 1               ; 3 uses
+  %i.d = sext i8 %i.c to i32                      ; 3 uses
   %i.e = add nsw i32 %i.d, -48                    ; 2 uses
   %i.f = icmp ult i32 %i.e, 10
   br i1 %i.f, label %cgltf_unhex.exit.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %1 = add nsw i32 %i.d, -65
-  %i.g = icmp ult i32 %1, 6
+  %1 = add i8 %i.c, -65
+  %i.g = icmp ult i8 %1, 6
   br i1 %i.g, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -605,25 +605,23 @@ bb.e:                                             ; preds = %bb.d
   br label %cgltf_unhex.exit.thread
 
 bb.f:                                             ; preds = %bb.d
-  %2 = add nsw i32 %i.d, -97
-  %3 = icmp ult i32 %2, 6
   %i.i = add nsw i32 %i.d, -87
-  %4 = icmp sgt i8 %i.c, 86
-  %or.cond = and i1 %4, %3
+  %2 = add i8 %i.c, -97
+  %or.cond = icmp ult i8 %2, 6
   br i1 %or.cond, label %cgltf_unhex.exit.thread, label %.thread45
 
 cgltf_unhex.exit.thread:                          ; preds = %bb.f, %bb.c, %bb.e
   %i.j = phi i32 [ %i.i, %bb.f ], [ %i.e, %bb.c ], [ %i.h, %bb.e ] ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.018, i64 2
-  %i.l = load i8, ptr %i.k, align 1               ; 3 uses
-  %i.m = sext i8 %i.l to i32                      ; 4 uses
+  %i.l = load i8, ptr %i.k, align 1               ; 4 uses
+  %i.m = sext i8 %i.l to i32                      ; 2 uses
   %i.n = add nsw i32 %i.m, -48                    ; 2 uses
   %i.o = icmp ult i32 %i.n, 10
   br i1 %i.o, label %bb.j, label %bb.g
 
 bb.g:                                             ; preds = %cgltf_unhex.exit.thread
-  %5 = add nsw i32 %i.m, -65
-  %i.p = icmp ult i32 %5, 6
+  %3 = add i8 %i.l, -65
+  %i.p = icmp ult i8 %3, 6
   br i1 %i.p, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
@@ -631,11 +629,9 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g
-  %6 = add nsw i32 %i.m, -103
-  %i.r = icmp ult i32 %6, -6
-  %7 = icmp slt i8 %i.l, 87
-  %or.cond49 = or i1 %7, %i.r
-  br i1 %or.cond49, label %.thread45, label %.thread42
+  %4 = add i8 %i.l, -103
+  %i.r = icmp ult i8 %4, -6
+  br i1 %i.r, label %.thread45, label %.thread42
 
 .thread42:                                        ; preds = %bb.i
   %.tr = trunc i32 %i.j to i8
@@ -803,15 +799,15 @@ bb.m:                                             ; preds = %bb.l
 
 .lr.ph.i:                                         ; preds = %.preheader.i
   %i.bd = getelementptr inbounds nuw i8, ptr %.04773.i, i64 1 ; 2 uses
-  %i.be = load i8, ptr %.04773.i, align 1         ; 2 uses
-  %i.bf = sext i8 %i.be to i32                    ; 5 uses
+  %i.be = load i8, ptr %.04773.i, align 1         ; 4 uses
+  %i.bf = sext i8 %i.be to i32                    ; 3 uses
   %i.bg = add nsw i32 %i.bf, -65                  ; 2 uses
   %i.bh = icmp ult i32 %i.bg, 26
   br i1 %i.bh, label %.thread.i, label %bb.n
 
 bb.n:                                             ; preds = %.lr.ph.i
-  %3 = add nsw i32 %i.bf, -97
-  %i.bi = icmp ult i32 %3, 26
+  %3 = add i8 %i.be, -97
+  %i.bi = icmp ult i8 %3, 26
   br i1 %i.bi, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
@@ -819,8 +815,8 @@ bb.o:                                             ; preds = %bb.n
   br label %.thread.i
 
 bb.p:                                             ; preds = %bb.n
-  %4 = add nsw i32 %i.bf, -48
-  %i.bk = icmp ult i32 %4, 10
+  %4 = add i8 %i.be, -48
+  %i.bk = icmp ult i8 %4, 10
   br i1 %i.bk, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
@@ -852,20 +848,20 @@ bb.s:                                             ; preds = %bb.r
 
 .lr.ph.i.1:                                       ; preds = %.backedge.i
   %i.br = getelementptr inbounds nuw i8, ptr %.04773.i, i64 2
-  %i.bs = load i8, ptr %i.bd, align 1             ; 2 uses
-  %i.bt = sext i8 %i.bs to i32                    ; 5 uses
+  %i.bs = load i8, ptr %i.bd, align 1             ; 4 uses
+  %i.bt = sext i8 %i.bs to i32                    ; 3 uses
   %i.bu = add nsw i32 %i.bt, -65                  ; 2 uses
   %i.bv = icmp ult i32 %i.bu, 26
   br i1 %i.bv, label %.thread.i.1, label %bb.t
 
 bb.t:                                             ; preds = %.lr.ph.i.1
-  %5 = add nsw i32 %i.bt, -97
-  %i.bw = icmp ult i32 %5, 26
+  %5 = add i8 %i.bs, -97
+  %i.bw = icmp ult i8 %5, 26
   br i1 %i.bw, label %bb.y, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %6 = add nsw i32 %i.bt, -48
-  %i.bx = icmp ult i32 %6, 10
+  %6 = add i8 %i.bs, -48
+  %i.bx = icmp ult i8 %6, 10
   br i1 %i.bx, label %bb.x, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
@@ -997,15 +993,15 @@ bb.ae:                                            ; preds = %.backedge.i.i, %cgl
 
 bb.af:                                            ; preds = %bb.ae
   %i.ds = getelementptr inbounds nuw i8, ptr %.018.i.i, i64 1
-  %i.dt = load i8, ptr %i.ds, align 1             ; 2 uses
-  %i.du = sext i8 %i.dt to i32                    ; 5 uses
+  %i.dt = load i8, ptr %i.ds, align 1             ; 3 uses
+  %i.du = sext i8 %i.dt to i32                    ; 3 uses
   %i.dv = add nsw i32 %i.du, -48                  ; 2 uses
   %i.dw = icmp ult i32 %i.dv, 10
   br i1 %i.dw, label %cgltf_unhex.exit.thread.i.i, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %7 = add nsw i32 %i.du, -65
-  %i.dx = icmp ult i32 %7, 6
+  %7 = add i8 %i.dt, -65
+  %i.dx = icmp ult i8 %7, 6
   br i1 %i.dx, label %bb.ah, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ag
@@ -1013,25 +1009,23 @@ bb.ah:                                            ; preds = %bb.ag
   br label %cgltf_unhex.exit.thread.i.i
 
 bb.ai:                                            ; preds = %bb.ag
-  %8 = add nsw i32 %i.du, -97
-  %9 = icmp ult i32 %8, 6
   %i.dz = add nsw i32 %i.du, -87
-  %10 = icmp sgt i8 %i.dt, 86
-  %or.cond.i.i = and i1 %10, %9
+  %8 = add i8 %i.dt, -97
+  %or.cond.i.i = icmp ult i8 %8, 6
   br i1 %or.cond.i.i, label %cgltf_unhex.exit.thread.i.i, label %.thread45.i.i
 
 cgltf_unhex.exit.thread.i.i:                      ; preds = %bb.ai, %bb.ah, %bb.af
   %i.ea = phi i32 [ %i.dz, %bb.ai ], [ %i.dv, %bb.af ], [ %i.dy, %bb.ah ] ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %.018.i.i, i64 2
-  %i.ec = load i8, ptr %i.eb, align 1             ; 3 uses
-  %i.ed = sext i8 %i.ec to i32                    ; 4 uses
+  %i.ec = load i8, ptr %i.eb, align 1             ; 4 uses
+  %i.ed = sext i8 %i.ec to i32                    ; 2 uses
   %i.ee = add nsw i32 %i.ed, -48                  ; 2 uses
   %i.ef = icmp ult i32 %i.ee, 10
   br i1 %i.ef, label %bb.am, label %bb.aj
 
 bb.aj:                                            ; preds = %cgltf_unhex.exit.thread.i.i
-  %11 = add nsw i32 %i.ed, -65
-  %i.eg = icmp ult i32 %11, 6
+  %9 = add i8 %i.ec, -65
+  %i.eg = icmp ult i8 %9, 6
   br i1 %i.eg, label %bb.ak, label %bb.al
 
 bb.ak:                                            ; preds = %bb.aj
@@ -1039,17 +1033,15 @@ bb.ak:                                            ; preds = %bb.aj
   br label %bb.am
 
 bb.al:                                            ; preds = %bb.aj
-  %12 = add nsw i32 %i.ed, -103
-  %i.ei = icmp ult i32 %12, -6
-  %13 = icmp slt i8 %i.ec, 87
-  %or.cond49.i.i = or i1 %13, %i.ei
-  br i1 %or.cond49.i.i, label %.thread45.i.i, label %.thread42.i.i
+  %10 = add i8 %i.ec, -103
+  %i.ei = icmp ult i8 %10, -6
+  br i1 %i.ei, label %.thread45.i.i, label %.thread42.i.i
 
 .thread42.i.i:                                    ; preds = %bb.al
   %.tr.i.i = trunc i32 %i.ea to i8
   %i.ej = shl i8 %.tr.i.i, 4
   %i.ek = add nsw i8 %i.ec, -87
-  %i.el = add i8 %i.ek, %i.ej
+  %i.el = add nuw i8 %i.ek, %i.ej
   br label %bb.an
 
 bb.am:                                            ; preds = %bb.ak, %cgltf_unhex.exit.thread.i.i
@@ -1452,12 +1444,12 @@ _m3dstbi__zreceive.exit116.i.i.i:                 ; preds = %_m3dstbi__zget8.exi
   br label %bb.dn
 
 bb.dn:                                            ; preds = %_m3dstbi__zreceive.exit116.i.i.i, %bb.di
-  %.0.i64.i.i = phi i32 [ %i.aca, %_m3dstbi__zreceive.exit116.i.i.i ], [ %i.abd, %bb.di ] ; 2 uses
+  %.0.i64.i.i = phi i32 [ %i.aca, %_m3dstbi__zreceive.exit116.i.i.i ], [ %i.abd, %bb.di ] ; 3 uses
   %i.acb = load ptr, ptr %i.j, align 8            ; 2 uses
   %i.acc = ptrtoint ptr %.058.i.i.i to i64
   %i.acd = ptrtoint ptr %i.acb to i64             ; 2 uses
   %i.ace = sub i64 %i.acc, %i.acd                 ; 3 uses
-  %i.acf = sext i32 %.0.i64.i.i to i64            ; 3 uses
+  %i.acf = sext i32 %.0.i64.i.i to i64            ; 2 uses
   %i.acg = icmp slt i64 %i.ace, %i.acf
   br i1 %i.acg, label %.loopexit, label %bb.do
 
@@ -1530,9 +1522,9 @@ bb.dw:                                            ; preds = %bb.du
 iter.check:                                       ; preds = %bb.dw
   %i.adg = zext i32 %.054.i.i.i to i64            ; 5 uses
   %min.iters.check = icmp ult i32 %.054.i.i.i, 4
-  %7 = add nsw i64 %i.acf, -1
-  %diff.check = icmp ult i64 %7, 31
-  %or.cond = select i1 %min.iters.check, i1 true, i1 %diff.check
+  %7 = add i32 %.0.i64.i.i, -1
+  %diff.check = icmp ult i32 %7, 31
+  %or.cond = or i1 %min.iters.check, %diff.check
   br i1 %or.cond, label %.preheader138.i.i.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
@@ -1935,9 +1927,8 @@ bb.e:                                             ; preds = %bb.d, %bb.d
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
-  %1 = sext i8 %i.b to i32
-  %2 = add nsw i32 %1, -48
-  %i.o = icmp ult i32 %2, 10
+  %1 = add i8 %i.b, -48
+  %i.o = icmp ult i8 %1, 10
   br i1 %i.o, label %bb.g, label %tryParseDouble.exit
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -1986,10 +1977,9 @@ bb.i:                                             ; preds = %.critedge.thread.i
   %.299152.i = phi ptr [ %.299.i, %.epilog-lcssa ], [ %.299148.i, %.preheader135.i ] ; 4 uses
   %.195151.i = phi i32 [ %i.an, %.epilog-lcssa ], [ 1, %.preheader135.i ] ; 3 uses
   %.1107150.i = phi double [ %i.am, %.epilog-lcssa ], [ %.0106142.i, %.preheader135.i ] ; 4 uses
-  %i.z = load i8, ptr %.299152.i, align 1         ; 2 uses
-  %3 = sext i8 %i.z to i32
-  %4 = add nsw i32 %3, -48                        ; 2 uses
-  %i.aa = icmp ult i32 %4, 10
+  %i.z = load i8, ptr %.299152.i, align 1         ; 3 uses
+  %2 = add i8 %i.z, -48
+  %i.aa = icmp ult i8 %2, 10
   br i1 %i.aa, label %.preheader134.i.preheader, label %bb.j
 
 .preheader134.i.preheader:                        ; preds = %.lr.ph153.i
@@ -2036,6 +2026,8 @@ bb.i:                                             ; preds = %.critedge.thread.i
 
 .epilog-lcssa:                                    ; preds = %.preheader134.i.epil, %.unr-lcssa
   %.lcssa97 = phi double [ %i.aj, %.unr-lcssa ], [ %i.ak, %.preheader134.i.epil ]
+  %3 = zext nneg i8 %i.z to i32
+  %4 = add nsw i32 %3, -48
   %i.al = uitofp nneg i32 %4 to double
   %i.am = tail call double @llvm.fmuladd.f64(double %i.al, double %.lcssa97, double %.1107150.i) ; 2 uses
   %i.an = add nuw i32 %.195151.i, 1
@@ -2069,9 +2061,8 @@ bb.l:                                             ; preds = %bb.k, %bb.k
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.k, %.thread130.i
-  %5 = sext i8 %.pre.i to i32
-  %6 = add nsw i32 %5, -48
-  %i.aq = icmp ult i32 %6, 10
+  %5 = add i8 %.pre.i, -48
+  %i.aq = icmp ult i8 %5, 10
   br i1 %i.aq, label %bb.n, label %tryParseDouble.exit
 
 bb.n:                                             ; preds = %bb.m, %bb.l
@@ -2474,7 +2465,7 @@ bb.k:                                             ; preds = %.lr.ph836, %.loopex
   br i1 %i.cx, label %bb.l, label %.loopexit713.sink.split
 
 bb.l:                                             ; preds = %bb.k
-  %.1552 = select i1 %i.aq, i32 1, i32 %.0551833  ; 30 uses
+  %.1552 = select i1 %i.aq, i32 1, i32 %.0551833  ; 35 uses
   %.1549 = select i1 %i.aq, i32 %i.af, i32 %.0548834 ; 2 uses
   %.0537 = getelementptr i8, ptr %i.cu, i64 %.0537.idx ; 3 uses
   %i.cy = getelementptr i8, ptr %.0537, i64 %i.ap ; 4 uses
@@ -2631,7 +2622,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.em, label %iter.check1279, label %.loopexit723
 
 iter.check1279:                                   ; preds = %.preheader732
-  %i.en = sext i32 %.1552 to i64                  ; 6 uses
+  %i.en = sext i32 %.1552 to i64                  ; 5 uses
   %wide.trip.count947 = zext nneg i32 %i.el to i64 ; 8 uses
   %min.iters.check1261 = icmp ult i32 %i.el, 4
   br i1 %min.iters.check1261, label %.lr.ph820.preheader, label %vector.memcheck1262
@@ -2639,8 +2630,8 @@ iter.check1279:                                   ; preds = %.preheader732
 vector.memcheck1262:                              ; preds = %iter.check1279
   %i.eo = sub i64 %.15801079, %.15381080
   %diff.check1263 = icmp ugt i64 %i.eo, -32
-  %8 = add nsw i64 %i.en, -1
-  %diff.check1264 = icmp ult i64 %8, 31
+  %8 = add i32 %.1552, -1
+  %diff.check1264 = icmp ult i32 %8, 31
   %conflict.rdx1265 = or i1 %diff.check1263, %diff.check1264
   br i1 %conflict.rdx1265, label %.lr.ph820.preheader, label %vector.main.loop.iter.check1266
 
@@ -2734,7 +2725,7 @@ vec.epilog.middle.block1291:                      ; preds = %vec.epilog.vector.b
   br i1 %i.fo, label %iter.check1242, label %.loopexit723
 
 iter.check1242:                                   ; preds = %.preheader730
-  %i.fp = sext i32 %.1552 to i64                  ; 6 uses
+  %i.fp = sext i32 %.1552 to i64                  ; 5 uses
   %wide.trip.count952 = zext nneg i32 %i.el to i64 ; 8 uses
   %min.iters.check1224 = icmp ult i32 %i.el, 4
   br i1 %min.iters.check1224, label %.lr.ph822.preheader, label %vector.memcheck1225
@@ -2742,8 +2733,8 @@ iter.check1242:                                   ; preds = %.preheader730
 vector.memcheck1225:                              ; preds = %iter.check1242
   %i.fq = sub i64 %.15801079, %.15381080
   %diff.check1226 = icmp ugt i64 %i.fq, -32
-  %9 = add nsw i64 %i.fp, -1
-  %diff.check1227 = icmp ult i64 %9, 31
+  %9 = add i32 %.1552, -1
+  %diff.check1227 = icmp ult i32 %9, 31
   %conflict.rdx1228 = or i1 %diff.check1226, %diff.check1227
   br i1 %conflict.rdx1228, label %.lr.ph822.preheader, label %vector.main.loop.iter.check1229
 
@@ -2841,7 +2832,7 @@ vec.epilog.middle.block1254:                      ; preds = %vec.epilog.vector.b
   br i1 %i.gu, label %iter.check1203, label %.loopexit723
 
 iter.check1203:                                   ; preds = %.preheader728
-  %i.gv = sext i32 %.1552 to i64                  ; 5 uses
+  %i.gv = sext i32 %.1552 to i64                  ; 4 uses
   %wide.trip.count957 = zext nneg i32 %i.el to i64 ; 6 uses
   %min.iters.check1181 = icmp ult i32 %i.el, 4
   br i1 %min.iters.check1181, label %.lr.ph824.preheader, label %vector.memcheck1182
@@ -2849,8 +2840,8 @@ iter.check1203:                                   ; preds = %.preheader728
 vector.memcheck1182:                              ; preds = %iter.check1203
   %i.gw = sub i64 %.15801079, %.15381080
   %diff.check1183 = icmp ugt i64 %i.gw, -16
-  %10 = add nsw i64 %i.gv, -1
-  %diff.check1184 = icmp ult i64 %10, 15
+  %10 = add i32 %.1552, -1
+  %diff.check1184 = icmp ult i32 %10, 15
   %conflict.rdx1185 = or i1 %diff.check1183, %diff.check1184
   %i.gx = add i64 %.sink1041, %i.cq
   %i.gy = add i64 %i.gx, %i.ct
@@ -2972,7 +2963,7 @@ vec.epilog.middle.block1217:                      ; preds = %vec.epilog.vector.b
   br i1 %i.jd, label %iter.check1157, label %.loopexit723
 
 iter.check1157:                                   ; preds = %.preheader726
-  %i.je = sext i32 %.1552 to i64                  ; 6 uses
+  %i.je = sext i32 %.1552 to i64                  ; 5 uses
   %wide.trip.count962 = zext nneg i32 %i.el to i64 ; 8 uses
   %min.iters.check1135 = icmp ult i32 %i.el, 8
   br i1 %min.iters.check1135, label %.lr.ph826.preheader, label %vector.memcheck1136
@@ -2986,8 +2977,8 @@ vector.memcheck1136:                              ; preds = %iter.check1157
   %.reass1826 = add i64 %i.ji, %invariant.op1825
   %diff.check1138 = icmp ult i64 %.reass1826, 31
   %conflict.rdx1139 = or i1 %diff.check1137, %diff.check1138
-  %11 = add nsw i64 %i.je, -1
-  %diff.check1140 = icmp ult i64 %11, 31
+  %11 = add i32 %.1552, -1
+  %diff.check1140 = icmp ult i32 %11, 31
   %conflict.rdx1141 = or i1 %conflict.rdx1139, %diff.check1140
   br i1 %conflict.rdx1141, label %.lr.ph826.preheader, label %vector.main.loop.iter.check1142
 
@@ -3215,7 +3206,7 @@ vec.epilog.middle.block1126:                      ; preds = %vec.epilog.vector.b
   br i1 %i.mh, label %iter.check, label %.loopexit723
 
 iter.check:                                       ; preds = %.preheader722
-  %i.mi = sext i32 %.1552 to i64                  ; 6 uses
+  %i.mi = sext i32 %.1552 to i64                  ; 5 uses
   %wide.trip.count972 = zext nneg i32 %i.el to i64 ; 8 uses
   %min.iters.check = icmp ult i32 %i.el, 4
   br i1 %min.iters.check, label %.lr.ph830.preheader, label %vector.memcheck
@@ -3223,8 +3214,8 @@ iter.check:                                       ; preds = %.preheader722
 vector.memcheck:                                  ; preds = %iter.check
   %i.mj = sub i64 %.15801079, %.15381080
   %diff.check = icmp ugt i64 %i.mj, -32
-  %12 = add nsw i64 %i.mi, -1
-  %diff.check1081 = icmp ult i64 %12, 31
+  %12 = add i32 %.1552, -1
+  %diff.check1081 = icmp ult i32 %12, 31
   %conflict.rdx = or i1 %diff.check, %diff.check1081
   br i1 %conflict.rdx, label %.lr.ph830.preheader, label %vector.main.loop.iter.check
 

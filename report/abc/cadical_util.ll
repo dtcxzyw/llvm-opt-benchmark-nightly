@@ -50,43 +50,41 @@ bb.c:                                             ; preds = %bb.b
   %i.d = icmp eq i8 %i.c, 45                      ; 2 uses
   %.044.idx = zext i1 %i.d to i64
   %.044 = getelementptr inbounds nuw i8, ptr %0, i64 %.044.idx ; 3 uses
-  %i.e = load i8, ptr %.044, align 1, !tbaa !8
-  %2 = sext i8 %i.e to i32
-  %isdigittmp = add nsw i32 %2, -48               ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %i.e = load i8, ptr %.044, align 1, !tbaa !8    ; 2 uses
+  %2 = add i8 %i.e, -48
+  %isdigit = icmp ult i8 %2, 10
   br i1 %isdigit, label %bb.d, label %.thread
 
 bb.d:                                             ; preds = %bb.c
+  %3 = zext nneg i8 %i.e to i64
   %i.f = getelementptr inbounds nuw i8, ptr %.044, i64 1
-  %3 = zext nneg i32 %isdigittmp to i64           ; 2 uses
+  %4 = add nsw i64 %3, -48                        ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %.044, i64 2 ; 2 uses
   %i.h = load i8, ptr %i.f, align 1, !tbaa !8     ; 2 uses
-  %4 = sext i8 %i.h to i32
-  %isdigittmp5262 = add nsw i32 %4, -48           ; 2 uses
-  %isdigit5363 = icmp ult i32 %isdigittmp5262, 10
+  %5 = add i8 %i.h, -48                           ; 2 uses
+  %isdigit5363 = icmp ult i8 %5, 10
   br i1 %isdigit5363, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.d, %.lr.ph
-  %isdigittmp5265 = phi i32 [ %isdigittmp52, %.lr.ph ], [ %isdigittmp5262, %bb.d ]
+  %6 = phi i8 [ %7, %.lr.ph ], [ %5, %bb.d ]
   %i.i = phi ptr [ %i.p, %.lr.ph ], [ %i.g, %bb.d ] ; 2 uses
-  %.03964 = phi i64 [ %.2, %.lr.ph ], [ %3, %bb.d ] ; 2 uses
+  %.03964 = phi i64 [ %.2, %.lr.ph ], [ %4, %bb.d ] ; 2 uses
   %i.j = icmp sgt i64 %.03964, 214748364
   %i.k = mul nsw i64 %.03964, 10
   %.140 = select i1 %i.j, i64 2147483648, i64 %i.k ; 2 uses
-  %i.l = zext nneg i32 %isdigittmp5265 to i64     ; 2 uses
+  %i.l = zext nneg i8 %6 to i64                   ; 2 uses
   %i.m = sub nuw nsw i64 2147483648, %i.l
   %i.n = icmp slt i64 %i.m, %.140
   %i.o = add nsw i64 %.140, %i.l
   %.2 = select i1 %i.n, i64 2147483648, i64 %i.o  ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.i, i64 1 ; 2 uses
   %i.q = load i8, ptr %i.i, align 1, !tbaa !8     ; 2 uses
-  %5 = sext i8 %i.q to i32
-  %isdigittmp52 = add nsw i32 %5, -48             ; 2 uses
-  %isdigit53 = icmp ult i32 %isdigittmp52, 10
+  %7 = add i8 %i.q, -48                           ; 2 uses
+  %isdigit53 = icmp ult i8 %7, 10
   br i1 %isdigit53, label %.lr.ph, label %._crit_edge, !llvm.loop !10
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.d
-  %.039.lcssa = phi i64 [ %3, %bb.d ], [ %.2, %.lr.ph ] ; 4 uses
+  %.039.lcssa = phi i64 [ %4, %bb.d ], [ %.2, %.lr.ph ] ; 4 uses
   %.lcssa61 = phi ptr [ %i.g, %bb.d ], [ %i.p, %.lr.ph ] ; 2 uses
   %.lcssa60 = phi i8 [ %i.h, %bb.d ], [ %i.q, %.lr.ph ]
   switch i8 %.lcssa60, label %.thread [
@@ -95,28 +93,28 @@ bb.d:                                             ; preds = %bb.c
   ]
 
 .preheader:                                       ; preds = %._crit_edge
-  %i.r = load i8, ptr %.lcssa61, align 1, !tbaa !8 ; 2 uses
-  %6 = sext i8 %i.r to i32
-  %isdigittmp5568 = add nsw i32 %6, -48           ; 2 uses
-  %isdigit5669 = icmp ult i32 %isdigittmp5568, 10
+  %i.r = load i8, ptr %.lcssa61, align 1, !tbaa !8 ; 3 uses
+  %8 = add i8 %i.r, -48
+  %isdigit5669 = icmp ult i8 %8, 10
   br i1 %isdigit5669, label %.lr.ph73, label %._crit_edge74
 
 .lr.ph73:                                         ; preds = %.preheader, %.lr.ph73
-  %isdigittmp5572 = phi i32 [ %isdigittmp55, %.lr.ph73 ], [ %isdigittmp5568, %.preheader ]
-  %.03771 = phi i32 [ %7, %.lr.ph73 ], [ 0, %.preheader ]
+  %9 = phi i8 [ %13, %.lr.ph73 ], [ %i.r, %.preheader ]
+  %.03771 = phi i32 [ %12, %.lr.ph73 ], [ 0, %.preheader ]
   %.24670 = phi ptr [ %i.s, %.lr.ph73 ], [ %.lcssa61, %.preheader ]
+  %10 = zext nneg i8 %9 to i32
   %i.s = getelementptr inbounds nuw i8, ptr %.24670, i64 1 ; 2 uses
   %.not58 = icmp eq i32 %.03771, 0
-  %7 = select i1 %.not58, i32 %isdigittmp5572, i32 10 ; 2 uses
-  %8 = load i8, ptr %i.s, align 1, !tbaa !8       ; 2 uses
-  %9 = sext i8 %8 to i32
-  %isdigittmp55 = add nsw i32 %9, -48             ; 2 uses
-  %isdigit56 = icmp ult i32 %isdigittmp55, 10
+  %11 = add nsw i32 %10, -48
+  %12 = select i1 %.not58, i32 %11, i32 10        ; 2 uses
+  %13 = load i8, ptr %i.s, align 1, !tbaa !8      ; 3 uses
+  %14 = add i8 %13, -48
+  %isdigit56 = icmp ult i8 %14, 10
   br i1 %isdigit56, label %.lr.ph73, label %._crit_edge74, !llvm.loop !11
 
 ._crit_edge74:                                    ; preds = %.lr.ph73, %.preheader
-  %.037.lcssa = phi i32 [ 0, %.preheader ], [ %7, %.lr.ph73 ] ; 4 uses
-  %.lcssa = phi i8 [ %i.r, %.preheader ], [ %8, %.lr.ph73 ]
+  %.037.lcssa = phi i32 [ 0, %.preheader ], [ %12, %.lr.ph73 ] ; 4 uses
+  %.lcssa = phi i8 [ %i.r, %.preheader ], [ %13, %.lr.ph73 ]
   %.not57 = icmp eq i8 %.lcssa, 0
   br i1 %.not57, label %bb.e, label %.thread
 

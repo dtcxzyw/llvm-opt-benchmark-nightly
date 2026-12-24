@@ -205,49 +205,45 @@ bb.at:                                            ; preds = %_ZN5vcpkg4Util4Sets
   %.047.i.i.i.i.i.i.i = phi i64 [ %i.gu, %bb.ax ], [ 32, %bb.at ] ; 2 uses
   %.02946.i.i.i.i.i.idx.i.i = phi i64 [ %.02946.i.i.i.i.i.add17.i.i, %bb.ax ], [ 0, %bb.at ] ; 3 uses
   %.02946.i.i.i.i.i.ptr.i.i = getelementptr inbounds nuw i8, ptr %i.ga, i64 %.02946.i.i.i.i.i.idx.i.i ; 4 uses
-  %i.ge = load i8, ptr %.02946.i.i.i.i.i.ptr.i.i, align 1, !tbaa !33
-  %33 = sext i8 %i.ge to i32                      ; 2 uses
-  %34 = add nsw i32 %33, -48
-  %i.gf = icmp ult i32 %34, 10
-  %35 = and i32 %33, -33
-  %36 = add nsw i32 %35, -65
-  %i.gg = icmp ult i32 %36, 6
+  %i.ge = load i8, ptr %.02946.i.i.i.i.i.ptr.i.i, align 1, !tbaa !33 ; 2 uses
+  %33 = add i8 %i.ge, -48
+  %i.gf = icmp ult i8 %33, 10
+  %34 = and i8 %i.ge, -33
+  %35 = add i8 %34, -65
+  %i.gg = icmp ult i8 %35, 6
   %i.gh = or i1 %i.gf, %i.gg
   br i1 %i.gh, label %bb.au, label %_ZN5vcpkgL9is_sha512ENS_10StringViewE.exit.i
 
 bb.au:                                            ; preds = %.lr.ph.i.i.i.i.i.i.i
   %.ptr.i.i = getelementptr inbounds nuw i8, ptr %.02946.i.i.i.i.i.ptr.i.i, i64 1
-  %i.gi = load i8, ptr %.ptr.i.i, align 1, !tbaa !33
-  %37 = sext i8 %i.gi to i32                      ; 2 uses
-  %38 = add nsw i32 %37, -48
-  %i.gj = icmp ult i32 %38, 10
-  %39 = and i32 %37, -33
-  %40 = add nsw i32 %39, -65
-  %i.gk = icmp ult i32 %40, 6
+  %i.gi = load i8, ptr %.ptr.i.i, align 1, !tbaa !33 ; 2 uses
+  %36 = add i8 %i.gi, -48
+  %i.gj = icmp ult i8 %36, 10
+  %37 = and i8 %i.gi, -33
+  %38 = add i8 %37, -65
+  %i.gk = icmp ult i8 %38, 6
   %i.gl = or i1 %i.gj, %i.gk
   br i1 %i.gl, label %bb.av, label %_ZN5vcpkgL9is_sha512ENS_10StringViewE.exit.thread.i
 
 bb.av:                                            ; preds = %bb.au
   %.ptr19.i.i = getelementptr inbounds nuw i8, ptr %.02946.i.i.i.i.i.ptr.i.i, i64 2
-  %i.gm = load i8, ptr %.ptr19.i.i, align 1, !tbaa !33
-  %41 = sext i8 %i.gm to i32                      ; 2 uses
-  %42 = add nsw i32 %41, -48
-  %i.gn = icmp ult i32 %42, 10
-  %43 = and i32 %41, -33
-  %44 = add nsw i32 %43, -65
-  %i.go = icmp ult i32 %44, 6
+  %i.gm = load i8, ptr %.ptr19.i.i, align 1, !tbaa !33 ; 2 uses
+  %39 = add i8 %i.gm, -48
+  %i.gn = icmp ult i8 %39, 10
+  %40 = and i8 %i.gm, -33
+  %41 = add i8 %40, -65
+  %i.go = icmp ult i8 %41, 6
   %i.gp = or i1 %i.gn, %i.go
   br i1 %i.gp, label %bb.aw, label %_ZN5vcpkgL9is_sha512ENS_10StringViewE.exit.thread.i
 
 bb.aw:                                            ; preds = %bb.av
   %.ptr18.i.i = getelementptr inbounds nuw i8, ptr %.02946.i.i.i.i.i.ptr.i.i, i64 3
-  %i.gq = load i8, ptr %.ptr18.i.i, align 1, !tbaa !33
-  %45 = sext i8 %i.gq to i32                      ; 2 uses
-  %46 = add nsw i32 %45, -48
-  %i.gr = icmp ult i32 %46, 10
-  %47 = and i32 %45, -33
-  %48 = add nsw i32 %47, -65
-  %i.gs = icmp ult i32 %48, 6
+  %i.gq = load i8, ptr %.ptr18.i.i, align 1, !tbaa !33 ; 2 uses
+  %42 = add i8 %i.gq, -48
+  %i.gr = icmp ult i8 %42, 10
+  %43 = and i8 %i.gq, -33
+  %44 = add i8 %43, -65
+  %i.gs = icmp ult i8 %44, 6
   %i.gt = or i1 %i.gr, %i.gs
   br i1 %i.gt, label %bb.ax, label %_ZN5vcpkgL9is_sha512ENS_10StringViewE.exit.thread.i
 

@@ -204,14 +204,14 @@ _ZNK10reflection4Type7elementEv.exit65:           ; preds = %_ZNK11flatbuffers5T
   %.pn73.in = phi i16 [ %i.ar, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i63 ], [ %i.az, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i60 ]
   %.pn73 = zext i16 %.pn73.in to i64
   %.in72.in = getelementptr inbounds nuw i8, ptr %2, i64 %.pn73
-  %.in72 = load i8, ptr %.in72.in, align 1, !tbaa !18, !noalias !896 ; 2 uses
-  %8 = sext i8 %.in72 to i32                      ; 2 uses
-  %9 = add nsw i32 %8, -1
-  %i.bb = icmp ult i32 %9, 12
+  %.in72 = load i8, ptr %.in72.in, align 1, !tbaa !18, !noalias !896 ; 3 uses
+  %8 = add i8 %.in72, -1
+  %i.bb = icmp ult i8 %8, 12
   br i1 %i.bb, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %_ZNK10reflection4Type7elementEv.exit65
-  call fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116LuaBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias nonnull writable align 8 %7, i32 noundef %8), !inline_history !886
+  %9 = zext nneg i8 %.in72 to i32
+  call fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116LuaBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias nonnull writable align 8 %7, i32 noundef %9), !inline_history !886
   br label %_ZNK11flatbuffers12_GLOBAL__N_116LuaBfbsGenerator12GenerateTypeB5cxx11EPKN10reflection4TypeEb.exit
 
 bb.g:                                             ; preds = %_ZNK10reflection4Type7elementEv.exit65
@@ -612,10 +612,9 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i: ; preds = %_ZNK11fla
 _ZNK10reflection4Type9base_typeEv.exit:           ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i
   %i.w = zext i16 %i.v to i64
   %i.x = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.w
-  %i.y = load i8, ptr %i.x, align 1, !tbaa !18    ; 2 uses
-  %2 = sext i8 %i.y to i32                        ; 2 uses
-  %3 = add nsw i32 %2, -11
-  %i.z = icmp ult i32 %3, 2
+  %i.y = load i8, ptr %i.x, align 1, !tbaa !18    ; 3 uses
+  %2 = add i8 %i.y, -11
+  %i.z = icmp ult i8 %2, 2
   br i1 %i.z, label %bb.a, label %bb.c
 
 bb.a:                                             ; preds = %_ZNK10reflection4Type9base_typeEv.exit
@@ -708,8 +707,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %._cri
   br label %bb.l
 
 bb.i:                                             ; preds = %bb.c
-  %4 = add nsw i32 %2, -1
-  %i.ba = icmp ult i32 %4, 12
+  %3 = add i8 %i.y, -1
+  %i.ba = icmp ult i8 %3, 12
   br i1 %i.ba, label %bb.j, label %.thread4
 
 bb.j:                                             ; preds = %bb.i
@@ -1112,16 +1111,16 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i: ; preds = %_ZNK11fla
 _ZNK10reflection4Type9base_typeEv.exit:           ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i
   %i.u = zext i16 %i.t to i64
   %i.v = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.u
-  %i.w = load i8, ptr %i.v, align 1, !tbaa !18    ; 2 uses
-  %4 = sext i8 %i.w to i32                        ; 2 uses
-  %5 = add nsw i32 %4, -1
-  %i.x = icmp ult i32 %5, 12
+  %i.w = load i8, ptr %i.v, align 1, !tbaa !18    ; 3 uses
+  %4 = add i8 %i.w, -1
+  %i.x = icmp ult i8 %4, 12
   br i1 %i.x, label %bb.a, label %bb.c
 
 bb.a:                                             ; preds = %_ZNK10reflection4Type9base_typeEv.exit
+  %5 = zext nneg i8 %i.w to i32
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 240 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #22
-  call fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116LuaBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias writable align 8 %3, i32 noundef %4)
+  call fastcc void @_ZNK11flatbuffers12_GLOBAL__N_116LuaBfbsGenerator12GenerateTypeB5cxx11EN10reflection8BaseTypeE(ptr dead_on_unwind noalias writable align 8 %3, i32 noundef %5)
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 248
   %i.aa = load i32, ptr %i.z, align 8, !tbaa !96, !noalias !1006
   %i.ab = load ptr, ptr %i.y, align 8, !tbaa !24, !noalias !1006

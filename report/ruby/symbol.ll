@@ -202,8 +202,8 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i48.i, label %bb.d, label %enc_synmane_type_leading_chars.exit.thread78
 
 bb.d:                                             ; preds = %bb.c
-  %i.i = load i8, ptr %i.h, align 1, !tbaa !141   ; 2 uses
-  %i.j = sext i8 %i.i to i32                      ; 4 uses
+  %i.i = load i8, ptr %i.h, align 1, !tbaa !141   ; 3 uses
+  %i.j = sext i8 %i.i to i32                      ; 3 uses
   %i.k = add nsw i32 %i.j, -127
   %or.cond.i.i.i = icmp ult i32 %i.k, -94
   br i1 %or.cond.i.i.i, label %is_global_name_punct.exit.thread.i.i, label %is_global_name_punct.exit.i.i
@@ -255,8 +255,8 @@ bb.h:                                             ; preds = %bb.g
   br label %is_special_global_name.exit.i
 
 bb.i:                                             ; preds = %is_global_name_punct.exit.thread.i.i
-  %4 = add nsw i32 %i.j, -58
-  %i.ag = icmp ult i32 %4, -10
+  %4 = add i8 %i.i, -58
+  %i.ag = icmp ult i8 %4, -10
   br i1 %i.ag, label %enc_synmane_type_leading_chars.exit.thread78, label %.preheader.i.i.preheader
 
 .preheader.i.i.preheader:                         ; preds = %bb.i
@@ -272,9 +272,8 @@ bb.i:                                             ; preds = %is_global_name_punc
 .lr.ph129:                                        ; preds = %.preheader.i.i.preheader, %.preheader.i.i
   %i.al = phi ptr [ %i.aj, %.preheader.i.i ], [ %i.ah, %.preheader.i.i.preheader ] ; 3 uses
   %i.am = load i8, ptr %i.al, align 1, !tbaa !141
-  %5 = sext i8 %i.am to i32
-  %6 = add nsw i32 %5, -58
-  %i.an = icmp ult i32 %6, -10
+  %5 = add i8 %i.am, -58
+  %i.an = icmp ult i8 %5, -10
   br i1 %i.an, label %.is_special_global_name.exit.i.loopexit_crit_edge, label %.preheader.i.i, !llvm.loop !199
 
 .is_special_global_name.exit.i.loopexit_crit_edge: ; preds = %.lr.ph129
@@ -505,9 +504,8 @@ bb.aj:                                            ; preds = %bb.ai
 
 bb.ak:                                            ; preds = %bb.aj
   %i.cs = and i8 %i.cr, -33
-  %7 = sext i8 %i.cs to i32
-  %8 = add nsw i32 %7, -65
-  %narrow.i = icmp ult i32 %8, 26
+  %6 = add i8 %i.cs, -65
+  %narrow.i = icmp ult i8 %6, 26
   %i.ct = icmp slt i8 %i.cr, 0
   %or.cond99 = or i1 %i.ct, %narrow.i
   br i1 %or.cond99, label %.lr.ph.preheader, label %bb.al

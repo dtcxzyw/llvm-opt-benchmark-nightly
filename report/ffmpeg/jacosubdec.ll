@@ -118,10 +118,10 @@ bb.f:                                             ; preds = %jss_skip_whitespace
 bb.g:                                             ; preds = %bb.f
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 1 ; 3 uses
   call void @av_bprint_init(ptr noundef nonnull %4, i32 noundef 512, i32 noundef 512) #7
-  %i.p = load i8, ptr %i.o, align 1, !tbaa !35    ; 2 uses
-  %i.q = sext i8 %i.p to i32                      ; 3 uses
-  %5 = add nsw i32 %i.q, -97
-  %or.cond.i.i = icmp ult i32 %5, 26
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !35    ; 3 uses
+  %i.q = sext i8 %i.p to i32                      ; 2 uses
+  %5 = add i8 %i.p, -97
+  %or.cond.i.i = icmp ult i8 %5, 26
   %i.r = and i32 %i.q, 95
   %spec.select.i.i = select i1 %or.cond.i.i, i32 %i.r, i32 %i.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
@@ -136,9 +136,8 @@ bb.g:                                             ; preds = %bb.f
   %.062.idx.i = phi i64 [ %.062.add.i, %switch.early.test.i ], [ 0, %bb.g ] ; 3 uses
   %.062.ptr.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.062.idx.i
   %i.u = getelementptr inbounds nuw i8, ptr %.066.i, i64 1 ; 3 uses
-  %6 = sext i8 %i.t to i32
-  %7 = add nsw i32 %6, -97
-  %or.cond.i84.i = icmp ult i32 %7, 26
+  %6 = add i8 %i.t, -97
+  %or.cond.i84.i = icmp ult i8 %6, 26
   %i.v = and i8 %i.t, 95
   %i.w = select i1 %or.cond.i84.i, i8 %i.v, i8 %i.t
   %.062.add.i = add nuw nsw i64 %.062.idx.i, 1    ; 2 uses

@@ -205,14 +205,13 @@ bb.c:                                             ; preds = %bb.a
 define internal fastcc void @num_funcall_op_1_recursion(i64 noundef %0, i64 noundef %1, i64 noundef %2) unnamed_addr #14 !guid !460 {
 bb.a:
   %i.a = tail call ptr @rb_id2name(i64 noundef %1) #25
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !206
-  %3 = sext i8 %i.b to i32                        ; 2 uses
-  %4 = and i32 %3, -33
-  %5 = add nsw i32 %4, -91
-  %narrow.i.i = icmp ult i32 %5, -26
-  %6 = add nsw i32 %3, -58
-  %i.c = icmp ult i32 %6, -10
-  %narrow.i.not = select i1 %narrow.i.i, i1 %i.c, i1 false
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !206   ; 2 uses
+  %3 = and i8 %i.b, -33
+  %4 = add i8 %3, -91
+  %narrow.i.i = icmp ult i8 %4, -26
+  %5 = add i8 %i.b, -58
+  %i.c = icmp ult i8 %5, -10
+  %narrow.i.not = and i1 %i.c, %narrow.i.i
   %i.d = tail call i64 @rb_id2sym(i64 noundef %1) #25 ; 2 uses
   br i1 %narrow.i.not, label %bb.c, label %bb.b
 
@@ -615,14 +614,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = tail call ptr @rb_id2name(i64 noundef %1) #25 ; 3 uses
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !206   ; 2 uses
-  %i.c = sext i8 %i.b to i32                      ; 3 uses
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !206   ; 3 uses
+  %i.c = sext i8 %i.b to i32                      ; 2 uses
   %i.d = and i32 %i.c, -33
   %i.e = add nsw i32 %i.d, -91
   %narrow.i.i = icmp ult i32 %i.e, -26
-  %3 = add nsw i32 %i.c, -58
-  %i.f = icmp ult i32 %3, -10
-  %narrow.i.not = select i1 %narrow.i.i, i1 %i.f, i1 false
+  %3 = add i8 %i.b, -58
+  %i.f = icmp ult i8 %3, -10
+  %narrow.i.not = and i1 %i.f, %narrow.i.i
   br i1 %narrow.i.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b

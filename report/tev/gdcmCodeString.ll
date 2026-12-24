@@ -41,21 +41,18 @@ bb.c:                                             ; preds = %.lr.ph, %.critedge
   %i.s = load i16, ptr %i.r, align 2, !tbaa !15
   %i.t = and i16 %i.s, 256
   %.not = icmp eq i16 %i.t, 0
-  br i1 %.not, label %1, label %.critedge
+  %1 = add i8 %.fr, -58
+  %isdigit = icmp ult i8 %1, -10
+  %or.cond = and i1 %isdigit, %.not
+  br i1 %or.cond, label %switch.early.test, label %.critedge
 
-1:                                                ; preds = %bb.c
-  %2 = sext i8 %.fr to i32
-  %3 = add nsw i32 %2, -58
-  %isdigit = icmp ult i32 %3, -10
-  br i1 %isdigit, label %switch.early.test, label %.critedge
-
-switch.early.test:                                ; preds = %1
+switch.early.test:                                ; preds = %bb.c
   switch i8 %.fr, label %.loopexit [
     i8 95, label %.critedge
     i8 32, label %.critedge
   ]
 
-.critedge:                                        ; preds = %switch.early.test, %switch.early.test, %1, %bb.c
+.critedge:                                        ; preds = %switch.early.test, %switch.early.test, %bb.c
   %i.u = getelementptr inbounds nuw i8, ptr %.sroa.010.016, i64 1 ; 2 uses
   %.not13 = icmp eq ptr %i.u, %i.m
   br i1 %.not13, label %.loopexit, label %bb.c, !llvm.loop !9

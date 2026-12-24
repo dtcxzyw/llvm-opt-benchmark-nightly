@@ -110,8 +110,8 @@ entry:
   %buf_host = getelementptr inbounds nuw i8, ptr %input.buffer, i64 8
   %input.host = load ptr, ptr %buf_host, align 8  ; 3 uses
   %buf_extent = getelementptr inbounds nuw i8, ptr %input.buffer, i64 16 ; 2 uses
-  %input.extent.0 = load i32, ptr %buf_extent, align 8 ; 5 uses
-  %x1 = sext i32 %input.extent.0 to i64           ; 2 uses
+  %input.extent.0 = load i32, ptr %buf_extent, align 8 ; 6 uses
+  %x1 = sext i32 %input.extent.0 to i64
   %buf_extent1 = getelementptr inbounds nuw i8, ptr %input.buffer, i64 20 ; 2 uses
   %input.extent.1 = load i32, ptr %buf_extent1, align 4 ; 5 uses
   %i.b = sext i32 %input.extent.1 to i64          ; 2 uses
@@ -408,8 +408,8 @@ call_destructor.exit290:                          ; preds = %call_destructor.exi
   %i.o = icmp ne ptr %local_laplacian.host, null
   %local_laplacian.host_and_dev_are_null.not276 = or i1 %i.o, %i.n ; 2 uses
   %buf_extent16 = getelementptr inbounds nuw i8, ptr %local_laplacian.buffer, i64 16 ; 2 uses
-  %local_laplacian.extent.0 = load i32, ptr %buf_extent16, align 8 ; 5 uses
-  %x7 = sext i32 %local_laplacian.extent.0 to i64 ; 2 uses
+  %local_laplacian.extent.0 = load i32, ptr %buf_extent16, align 8 ; 6 uses
+  %x7 = sext i32 %local_laplacian.extent.0 to i64
   %buf_extent17 = getelementptr inbounds nuw i8, ptr %local_laplacian.buffer, i64 20 ; 2 uses
   %local_laplacian.extent.1 = load i32, ptr %buf_extent17, align 4 ; 5 uses
   %i.p = sext i32 %local_laplacian.extent.1 to i64 ; 2 uses
@@ -812,9 +812,8 @@ true_bb58:                                        ; preds = %after_bb
 "assert succeeded78":                             ; preds = %"assert succeeded76"
   %input.total_extent.1 = mul nsw i64 %i.b, %x1   ; 3 uses
   %local_laplacian.total_extent.1 = mul nuw nsw i64 %i.p, %x7 ; 3 uses
-  %13 = add nsw i64 %x1, 2147483647
-  %14 = icmp ult i64 %13, 4294967295
-  br i1 %14, label %"assert succeeded80", label %"assert failed79", !prof !42
+  %.not1085 = icmp eq i32 %input.extent.0, -2147483648
+  br i1 %.not1085, label %"assert failed79", label %"assert succeeded80", !prof !41
 
 "assert failed79":                                ; preds = %"assert succeeded78"
   %i.es = tail call i32 @halide_error_buffer_allocation_too_large(ptr null, ptr nonnull @str, i64 2147483648, i64 2147483647) #3
@@ -858,9 +857,8 @@ true_bb58:                                        ; preds = %after_bb
   br label %call_destructor.exit210.thread823
 
 "assert succeeded88":                             ; preds = %"assert succeeded86"
-  %15 = add nsw i64 %x7, 2147483647
-  %16 = icmp ult i64 %15, 4294967295
-  br i1 %16, label %"assert succeeded90", label %"assert failed89", !prof !42
+  %.not1086 = icmp eq i32 %local_laplacian.extent.0, -2147483648
+  br i1 %.not1086, label %"assert failed89", label %"assert succeeded90", !prof !41
 
 "assert failed89":                                ; preds = %"assert succeeded88"
   %i.fe = tail call i32 @halide_error_buffer_allocation_too_large(ptr null, ptr nonnull @str.2, i64 2147483648, i64 2147483647) #3

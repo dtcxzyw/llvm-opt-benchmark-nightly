@@ -202,9 +202,8 @@ bb.dh:                                            ; preds = %bb.dg
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.dh, %bb.di
   %i.abe = phi i8 [ %i.abh, %bb.di ], [ %i.abd, %bb.dh ] ; 2 uses
   %.034.i.i.i.i.i = phi ptr [ %i.abg, %bb.di ], [ %i.abc, %bb.dh ] ; 2 uses
-  %44 = sext i8 %i.abe to i32
-  %45 = add nsw i32 %44, -48
-  %i.abf = icmp ult i32 %45, 10
+  %44 = add i8 %i.abe, -48
+  %i.abf = icmp ult i8 %44, 10
   br i1 %i.abf, label %.critedge.i.i.i.i.i, label %bb.di
 
 bb.di:                                            ; preds = %.lr.ph.i.i.i.i.i
@@ -469,9 +468,8 @@ bb.eb:                                            ; preds = %bb.ea
 .lr.ph.i.i.i42.i.i:                               ; preds = %bb.eb, %bb.ec
   %i.aef = phi i8 [ %i.aei, %bb.ec ], [ %i.aee, %bb.eb ] ; 2 uses
   %.034.i.i.i43.i.i = phi ptr [ %i.aeh, %bb.ec ], [ %i.aed, %bb.eb ] ; 2 uses
-  %46 = sext i8 %i.aef to i32
-  %47 = add nsw i32 %46, -48
-  %i.aeg = icmp ult i32 %47, 10
+  %45 = add i8 %i.aef, -48
+  %i.aeg = icmp ult i8 %45, 10
   br i1 %i.aeg, label %.critedge.i.i.i52.i.i, label %bb.ec
 
 bb.ec:                                            ; preds = %.lr.ph.i.i.i42.i.i
@@ -874,9 +872,8 @@ bb.fi:                                            ; preds = %bb.fb, %bb.fa
 .lr.ph.i.i74.i:                                   ; preds = %bb.fi, %bb.fj
   %i.ajl = phi i8 [ %i.ajo, %bb.fj ], [ %i.ajk, %bb.fi ] ; 2 uses
   %.034.i.i.i = phi ptr [ %i.ajn, %bb.fj ], [ %i.ajj, %bb.fi ] ; 2 uses
-  %48 = sext i8 %i.ajl to i32
-  %49 = add nsw i32 %48, -48
-  %i.ajm = icmp ult i32 %49, 10
+  %46 = add i8 %i.ajl, -48
+  %i.ajm = icmp ult i8 %46, 10
   br i1 %i.ajm, label %.critedge.i.i76.i, label %bb.fj
 
 bb.fj:                                            ; preds = %.lr.ph.i.i74.i
@@ -1279,9 +1276,8 @@ bb.i:                                             ; preds = %bb.h
 .lr.ph.i.i:                                       ; preds = %bb.i, %bb.j
   %i.at = phi i8 [ %i.aw, %bb.j ], [ %i.as, %bb.i ] ; 2 uses
   %.034.i.i = phi ptr [ %i.av, %bb.j ], [ %i.ar, %bb.i ] ; 2 uses
-  %2 = sext i8 %i.at to i32
-  %3 = add nsw i32 %2, -48
-  %i.au = icmp ult i32 %3, 10
+  %2 = add i8 %i.at, -48
+  %i.au = icmp ult i8 %2, 10
   br i1 %i.au, label %.critedge.i.i, label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph.i.i

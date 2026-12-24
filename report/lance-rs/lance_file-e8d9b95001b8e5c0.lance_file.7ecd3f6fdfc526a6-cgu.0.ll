@@ -205,9 +205,8 @@ bb.i:                                             ; preds = %bb.h
 
 _RNvMs_NtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_arrayINtB4_14PrimitiveArrayNtNtB8_5types10Date32TypeE5valueCsaSXGKSfiU2E_10lance_file.exit188: ; preds = %bb.h
   %i.be = getelementptr inbounds nuw [4 x i8], ptr %.val182, i64 %0
-  %i.bf = load i32, ptr %i.be, align 4, !noundef !82 ; 4 uses
+  %i.bf = load i32, ptr %i.be, align 4, !noundef !82 ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p)
-  %2 = sext i32 %i.bf to i64                      ; 3 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.aj, i64 8 ; 2 uses
   %i.bh = load ptr, ptr %i.bg, align 8, !noundef !82 ; 2 uses
   %.not173 = icmp eq ptr %i.bh, null
@@ -242,14 +241,13 @@ bb.k:                                             ; preds = %bb.j
 
 _RNvMs_NtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_arrayINtB4_14PrimitiveArrayNtNtB8_5types10Date32TypeE5valueCsaSXGKSfiU2E_10lance_file.exit191: ; preds = %bb.j
   %i.bn = getelementptr inbounds nuw [4 x i8], ptr %.val180, i64 %0
-  %i.bo = load i32, ptr %i.bn, align 4, !noundef !82 ; 2 uses
+  %i.bo = load i32, ptr %i.bn, align 4, !noundef !82 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
-  %i.bp = sext i32 %i.bo to i64                   ; 2 uses
+  %i.bp = sext i32 %i.bo to i64
   store i64 %i.bp, ptr %i.ai, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !29145
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 14, i64 24, i1 false), !noalias !29145
-  %3 = add nsw i64 %i.bp, -2146764485
-  %or.cond.i.i = icmp ult i64 %3, -4294967296
+  %or.cond.i.i = icmp sgt i32 %i.bo, 2146764484
   br i1 %or.cond.i.i, label %bb.au, label %bb.l
 
 bb.l:                                             ; preds = %_RNvMs_NtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_arrayINtB4_14PrimitiveArrayNtNtB8_5types10Date32TypeE5valueCsaSXGKSfiU2E_10lance_file.exit191
@@ -316,8 +314,7 @@ bb.q:                                             ; preds = %_RNvMs_NtNtCs4ytUTZ
 bb.r:                                             ; preds = %_RNvMs_NtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_arrayINtB4_14PrimitiveArrayNtNtB8_5types10Date32TypeE5valueCsaSXGKSfiU2E_10lance_file.exit188
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !29147
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 14, i64 24, i1 false), !noalias !29147
-  %4 = add nsw i64 %2, -2146764485
-  %or.cond.i.i195 = icmp ult i64 %4, -4294967296
+  %or.cond.i.i195 = icmp sgt i32 %i.bf, 2146764484
   br i1 %or.cond.i.i195, label %bb.w, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -376,8 +373,7 @@ bb.w:                                             ; preds = %bb.r, %.noexc.i196
 bb.x:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !29149
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 14, i64 24, i1 false), !noalias !29149
-  %5 = add nsw i64 %2, -2146764485
-  %or.cond.i.i202 = icmp ult i64 %5, -4294967296
+  %or.cond.i.i202 = icmp sgt i32 %i.bf, 2146764484
   br i1 %or.cond.i.i202, label %bb.aa, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
@@ -416,8 +412,7 @@ bb.ac:                                            ; preds = %bb.q
   store i64 %.sroa.010.0.copyload, ptr %i.c, align 8, !noalias !29151
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !29152
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 14, i64 24, i1 false), !noalias !29152
-  %6 = add nsw i64 %2, -2146764485
-  %or.cond.i.i.i = icmp ult i64 %6, -4294967296
+  %or.cond.i.i.i = icmp sgt i32 %i.bf, 2146764484
   br i1 %or.cond.i.i.i, label %.thread, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac

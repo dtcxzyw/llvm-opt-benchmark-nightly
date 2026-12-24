@@ -202,20 +202,19 @@ bb.h:                                             ; preds = %bb.g
   %indvars.iv218 = phi i64 [ %indvars.iv.next219, %bb.w ], [ 0, %bb.h ] ; 10 uses
   %.0128174.us = phi i32 [ %.3131.ph.us, %bb.w ], [ 0, %bb.h ] ; 11 uses
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv218 ; 2 uses
-  %i.z = load i8, ptr %i.y, align 1, !tbaa !13    ; 5 uses
-  %14 = sext i8 %i.z to i32                       ; 2 uses
+  %i.z = load i8, ptr %i.y, align 1, !tbaa !13    ; 6 uses
+  %14 = zext nneg i8 %i.z to i64
   %i.aa = icmp slt i8 %i.z, 0
   %i.ab = trunc nuw nsw i64 %indvars.iv218 to i32 ; 4 uses
   br i1 %i.aa, label %.split178.us, label %bb.i
 
 bb.i:                                             ; preds = %.split.us
-  %15 = add nsw i32 %14, -65
-  %i.ac = icmp ult i32 %15, 26
+  %15 = add nsw i8 %i.z, -65
+  %i.ac = icmp ult i8 %15, 26
   br i1 %i.ac, label %bb.v, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %16 = zext nneg i32 %14 to i64
-  %i.ad = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %16
+  %i.ad = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %14
   %i.ae = load i8, ptr %i.ad, align 1, !tbaa !13
   %i.af = icmp slt i8 %i.ae, 0
   %or.cond5.us = and i1 %i.af, %i.v
@@ -297,7 +296,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   br label %bb.w
 
 bb.v:                                             ; preds = %bb.i
-  %i.bk = or i8 %i.z, 32
+  %i.bk = or disjoint i8 %i.z, 32
   %i.bl = getelementptr inbounds nuw i8, ptr %i.r, i64 %indvars.iv218
   store i8 %i.bk, ptr %i.bl, align 1, !tbaa !13
   br label %bb.w
@@ -309,7 +308,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t,
   br i1 %.not149.us, label %.split181.us, label %.split.us, !llvm.loop !54
 
 .split:                                           ; preds = %bb.h
-  %i.bm = load i8, ptr %1, align 1, !tbaa !13     ; 10 uses
+  %i.bm = load i8, ptr %1, align 1, !tbaa !13     ; 11 uses
   br i1 %i.v, label %.split.split.preheader, label %.split.split.us.preheader
 
 .split.split.us.preheader:                        ; preds = %.split
@@ -498,18 +497,17 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax, %bb.
   br i1 %.not149.us190.peel275, label %.split181.us, label %.split.split.us
 
 .split.split.preheader:                           ; preds = %.split
-  %17 = sext i8 %i.bm to i32                      ; 2 uses
+  %16 = zext nneg i8 %i.bm to i64
   %i.do = icmp slt i8 %i.bm, 0
   br i1 %i.do, label %.split178.us, label %bb.ba
 
 bb.ba:                                            ; preds = %.split.split.preheader
-  %18 = add nsw i32 %17, -65
-  %i.dp = icmp ult i32 %18, 26
+  %17 = add nsw i8 %i.bm, -65
+  %i.dp = icmp ult i8 %17, 26
   br i1 %i.dp, label %bb.bg, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %19 = zext nneg i32 %17 to i64
-  %i.dq = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %19
+  %i.dq = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %16
   %i.dr = load i8, ptr %i.dq, align 1, !tbaa !13
   %i.ds = icmp slt i8 %i.dr, 0
   br i1 %i.ds, label %.split178.us, label %bb.bc
@@ -541,7 +539,7 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd
   br label %bb.bh
 
 bb.bg:                                            ; preds = %bb.ba
-  %i.eb = or i8 %i.bm, 32
+  %i.eb = or disjoint i8 %i.bm, 32
   store i8 %i.eb, ptr %i.r, align 1, !tbaa !13
   br label %bb.bh
 
@@ -551,19 +549,18 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf, %bb.
 
 .split.split.peel:                                ; preds = %bb.bh
   %i.ec = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.ed = load i8, ptr %i.ec, align 1, !tbaa !13  ; 5 uses
-  %20 = sext i8 %i.ed to i32                      ; 2 uses
+  %i.ed = load i8, ptr %i.ec, align 1, !tbaa !13  ; 6 uses
+  %18 = zext nneg i8 %i.ed to i64
   %i.ee = icmp slt i8 %i.ed, 0
   br i1 %i.ee, label %.split178.us, label %bb.bi
 
 bb.bi:                                            ; preds = %.split.split.peel
-  %21 = add nsw i32 %20, -65
-  %i.ef = icmp ult i32 %21, 26
+  %19 = add nsw i8 %i.ed, -65
+  %i.ef = icmp ult i8 %19, 26
   br i1 %i.ef, label %bb.bo, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
-  %22 = zext nneg i32 %20 to i64
-  %i.eg = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %22
+  %i.eg = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %18
   %i.eh = load i8, ptr %i.eg, align 1, !tbaa !13
   %i.ei = icmp slt i8 %i.eh, 0
   br i1 %i.ei, label %.split178.us, label %bb.bk
@@ -593,7 +590,7 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bl
   br label %bb.bp
 
 bb.bo:                                            ; preds = %bb.bi
-  %i.eq = or i8 %i.ed, 32
+  %i.eq = or disjoint i8 %i.ed, 32
   %i.er = getelementptr inbounds nuw i8, ptr %i.r, i64 1
   store i8 %i.eq, ptr %i.er, align 1, !tbaa !13
   br label %bb.bp
@@ -604,19 +601,18 @@ bb.bp:                                            ; preds = %bb.bo, %bb.bn, %bb.
 
 .split.split.peel279:                             ; preds = %bb.bp
   %i.es = getelementptr inbounds nuw i8, ptr %1, i64 2
-  %i.et = load i8, ptr %i.es, align 1, !tbaa !13  ; 5 uses
-  %23 = sext i8 %i.et to i32                      ; 2 uses
+  %i.et = load i8, ptr %i.es, align 1, !tbaa !13  ; 6 uses
+  %20 = zext nneg i8 %i.et to i64
   %i.eu = icmp slt i8 %i.et, 0
   br i1 %i.eu, label %.split178.us, label %bb.bq
 
 bb.bq:                                            ; preds = %.split.split.peel279
-  %24 = add nsw i32 %23, -65
-  %i.ev = icmp ult i32 %24, 26
+  %21 = add nsw i8 %i.et, -65
+  %i.ev = icmp ult i8 %21, 26
   br i1 %i.ev, label %bb.bw, label %bb.br
 
 bb.br:                                            ; preds = %bb.bq
-  %25 = zext nneg i32 %23 to i64
-  %i.ew = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %25
+  %i.ew = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %20
   %i.ex = load i8, ptr %i.ew, align 1, !tbaa !13
   %i.ey = icmp slt i8 %i.ex, 0
   br i1 %i.ey, label %.split178.us, label %bb.bs
@@ -646,7 +642,7 @@ bb.bv:                                            ; preds = %bb.bu, %bb.bt
   br label %bb.bx
 
 bb.bw:                                            ; preds = %bb.bq
-  %i.fg = or i8 %i.et, 32
+  %i.fg = or disjoint i8 %i.et, 32
   %i.fh = getelementptr inbounds nuw i8, ptr %i.r, i64 2
   store i8 %i.fg, ptr %i.fh, align 1, !tbaa !13
   br label %bb.bx
@@ -657,19 +653,18 @@ bb.bx:                                            ; preds = %bb.bw, %bb.bv, %bb.
 
 .split.split.peel284:                             ; preds = %bb.bx
   %i.fi = getelementptr inbounds nuw i8, ptr %1, i64 3
-  %i.fj = load i8, ptr %i.fi, align 1, !tbaa !13  ; 5 uses
-  %26 = sext i8 %i.fj to i32                      ; 2 uses
+  %i.fj = load i8, ptr %i.fi, align 1, !tbaa !13  ; 6 uses
+  %22 = zext nneg i8 %i.fj to i64
   %i.fk = icmp slt i8 %i.fj, 0
   br i1 %i.fk, label %.split178.us, label %bb.by
 
 bb.by:                                            ; preds = %.split.split.peel284
-  %27 = add nsw i32 %26, -65
-  %i.fl = icmp ult i32 %27, 26
+  %23 = add nsw i8 %i.fj, -65
+  %i.fl = icmp ult i8 %23, 26
   br i1 %i.fl, label %bb.cf, label %bb.bz
 
 bb.bz:                                            ; preds = %bb.by
-  %28 = zext nneg i32 %26 to i64
-  %i.fm = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %28
+  %i.fm = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %22
   %i.fn = load i8, ptr %i.fm, align 1, !tbaa !13
   %i.fo = icmp slt i8 %i.fn, 0
   br i1 %i.fo, label %.split178.us, label %bb.ca
@@ -705,7 +700,7 @@ bb.ce:                                            ; preds = %bb.cd, %bb.cc
   br label %bb.cg
 
 bb.cf:                                            ; preds = %bb.by
-  %i.fz = or i8 %i.fj, 32
+  %i.fz = or disjoint i8 %i.fj, 32
   %i.ga = getelementptr inbounds nuw i8, ptr %i.r, i64 3
   store i8 %i.fz, ptr %i.ga, align 1, !tbaa !13
   br label %bb.cg
@@ -820,25 +815,24 @@ bb.cu:                                            ; preds = %bb.ct
 .split.split:                                     ; preds = %bb.cg, %bb.dc
   %indvars.iv214 = phi i64 [ %indvars.iv.next215, %bb.dc ], [ 4, %bb.cg ] ; 6 uses
   %i.hh = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv214
-  %i.hi = load i8, ptr %i.hh, align 1, !tbaa !13  ; 5 uses
-  %29 = sext i8 %i.hi to i32                      ; 2 uses
+  %i.hi = load i8, ptr %i.hh, align 1, !tbaa !13  ; 6 uses
+  %24 = zext nneg i8 %i.hi to i64
   %i.hj = icmp slt i8 %i.hi, 0
   br i1 %i.hj, label %.split178.us.loopexit256.loopexit, label %bb.cv
 
 bb.cv:                                            ; preds = %.split.split
-  %30 = add nsw i32 %29, -65
-  %i.hk = icmp ult i32 %30, 26
+  %25 = add nsw i8 %i.hi, -65
+  %i.hk = icmp ult i8 %25, 26
   br i1 %i.hk, label %bb.cw, label %bb.cx
 
 bb.cw:                                            ; preds = %bb.cv
-  %i.hl = or i8 %i.hi, 32
+  %i.hl = or disjoint i8 %i.hi, 32
   %i.hm = getelementptr inbounds nuw i8, ptr %i.r, i64 %indvars.iv214
   store i8 %i.hl, ptr %i.hm, align 1, !tbaa !13
   br label %bb.dc
 
 bb.cx:                                            ; preds = %bb.cv
-  %31 = zext nneg i32 %29 to i64
-  %i.hn = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %31
+  %i.hn = getelementptr inbounds nuw i8, ptr @_ZN6icu_78L9asciiDataE, i64 %24
   %i.ho = load i8, ptr %i.hn, align 1, !tbaa !13
   %i.hp = icmp slt i8 %i.ho, 0
   br i1 %i.hp, label %.split178.us.loopexit256.loopexit, label %bb.cy

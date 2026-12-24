@@ -204,7 +204,7 @@ bb.a:
   store i32 0, ptr %i.c, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #8
-  %i.i = sext i32 %0 to i64                       ; 3 uses
+  %i.i = sext i32 %0 to i64                       ; 2 uses
   %i.j = getelementptr inbounds [56 x i8], ptr @ingest_tvs, i64 %i.i ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #8
   store i64 0, ptr %i.f, align 8, !tbaa !15
@@ -249,17 +249,15 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %.not = icmp ult i32 %0, 8                      ; 2 uses
-  %1 = add nsw i64 %i.i, -8
-  %.not61 = icmp ult i64 %1, 29
-  %or.cond = select i1 %.not, i1 true, i1 %.not61
-  br i1 %or.cond, label %bb.i, label %bb.h
+  %.not61 = icmp ult i32 %0, 37
+  br i1 %.not61, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   tail call void (ptr, i32, ptr, ...) @test_info(ptr noundef nonnull @.str.37, i32 noundef 913, ptr noundef nonnull @.str.39) #8
   br label %.loopexit
 
 bb.i:                                             ; preds = %bb.g
+  %.not = icmp samesign ult i32 %0, 8
   %i.ab = tail call i64 @time(ptr noundef null) #8 ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.j, i64 28 ; 2 uses
   br i1 %.not, label %bb.j, label %bb.k
@@ -279,7 +277,7 @@ bb.k:                                             ; preds = %bb.i
   br i1 %.not64, label %.loopexit, label %.thread
 
 .thread:                                          ; preds = %bb.j, %bb.k
-  %i.aj = shl nuw i64 1, %i.i
+  %i.aj = shl nuw nsw i64 1, %i.i
   %i.ak = and i64 %i.aj, 31719
   %.not65.not = icmp eq i64 %i.ak, 0
   br i1 %.not65.not, label %.loopexit, label %bb.l

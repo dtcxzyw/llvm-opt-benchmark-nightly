@@ -205,9 +205,8 @@ _ZN5scene18COBJMeshFileLoader11goFirstWordEPKcS2_b.exit: ; preds = %.lr.ph23.i, 
 
 bb.c:                                             ; preds = %.lr.ph
   %i.h = load i8, ptr %.03948, align 1, !tbaa !47 ; 3 uses
-  %7 = sext i8 %i.h to i32
-  %8 = add nsw i32 %7, -48
-  %i.i = icmp ult i32 %8, 10
+  %7 = add i8 %i.h, -48
+  %i.i = icmp ult i8 %7, 10
   br i1 %i.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
@@ -610,23 +609,23 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not2025.i, label %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.c, %bb.e
-  %i.m = phi i8 [ %i.aa, %bb.e ], [ %i.l, %bb.c ]
+  %i.m = phi i8 [ %i.aa, %bb.e ], [ %i.l, %bb.c ] ; 2 uses
   %.026.i = phi i32 [ %i.w, %bb.e ], [ 0, %bb.c ] ; 2 uses
   %i.n = zext i32 %.026.i to i64
   %i.o = getelementptr inbounds nuw i8, ptr %.pre.i, i64 %i.n
-  %i.p = load i8, ptr %i.o, align 1, !tbaa !47    ; 2 uses
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !47    ; 3 uses
   %.not21.i = icmp eq i8 %i.p, 0
   br i1 %.not21.i, label %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit.thread, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph.i
-  %i.q = sext i8 %i.m to i32                      ; 3 uses
-  %4 = add nsw i32 %i.q, -65
-  %or.cond.i.i = icmp ult i32 %4, 26
+  %i.q = sext i8 %i.m to i32                      ; 2 uses
+  %4 = add i8 %i.m, -65
+  %or.cond.i.i = icmp ult i8 %4, 26
   %i.r = add nuw nsw i32 %i.q, 32
   %i.s = select i1 %or.cond.i.i, i32 %i.r, i32 %i.q
-  %i.t = sext i8 %i.p to i32                      ; 3 uses
-  %5 = add nsw i32 %i.t, -65
-  %or.cond.i23.i = icmp ult i32 %5, 26
+  %i.t = sext i8 %i.p to i32                      ; 2 uses
+  %5 = add i8 %i.p, -65
+  %or.cond.i23.i = icmp ult i8 %5, 26
   %i.u = add nuw nsw i32 %i.t, 32
   %i.v = select i1 %or.cond.i23.i, i32 %i.u, i32 %i.t
   %.not22.i = icmp eq i32 %i.s, %i.v
@@ -657,23 +656,23 @@ _ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit.thread: ; preds = 
   br i1 %.not2025.i, label %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27, label %.lr.ph.i17
 
 .lr.ph.i17:                                       ; preds = %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit.thread, %bb.g
-  %i.af = phi i8 [ %i.at, %bb.g ], [ %i.l, %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit.thread ]
+  %i.af = phi i8 [ %i.at, %bb.g ], [ %i.l, %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit.thread ] ; 2 uses
   %.026.i18 = phi i32 [ %i.ap, %bb.g ], [ 0, %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit.thread ] ; 2 uses
   %i.ag = zext i32 %.026.i18 to i64
   %i.ah = getelementptr inbounds nuw i8, ptr %.pre.i16, i64 %i.ag
-  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !47  ; 2 uses
+  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !47  ; 3 uses
   %.not21.i19 = icmp eq i8 %i.ai, 0
   br i1 %.not21.i19, label %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27.thread, label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph.i17
-  %i.aj = sext i8 %i.af to i32                    ; 3 uses
-  %6 = add nsw i32 %i.aj, -65
-  %or.cond.i.i20 = icmp ult i32 %6, 26
+  %i.aj = sext i8 %i.af to i32                    ; 2 uses
+  %6 = add i8 %i.af, -65
+  %or.cond.i.i20 = icmp ult i8 %6, 26
   %i.ak = add nuw nsw i32 %i.aj, 32
   %i.al = select i1 %or.cond.i.i20, i32 %i.ak, i32 %i.aj
-  %i.am = sext i8 %i.ai to i32                    ; 3 uses
-  %7 = add nsw i32 %i.am, -65
-  %or.cond.i23.i21 = icmp ult i32 %7, 26
+  %i.am = sext i8 %i.ai to i32                    ; 2 uses
+  %7 = add i8 %i.ai, -65
+  %or.cond.i23.i21 = icmp ult i8 %7, 26
   %i.an = add nuw nsw i32 %i.am, 32
   %i.ao = select i1 %or.cond.i23.i21, i32 %i.an, i32 %i.am
   %.not22.i22 = icmp eq i32 %i.al, %i.ao
@@ -704,23 +703,23 @@ _ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27.thread: ; preds 
   br i1 %.not2025.i, label %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit42, label %.lr.ph.i32
 
 .lr.ph.i32:                                       ; preds = %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27.thread, %bb.i
-  %i.ay = phi i8 [ %i.bm, %bb.i ], [ %i.l, %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27.thread ]
+  %i.ay = phi i8 [ %i.bm, %bb.i ], [ %i.l, %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27.thread ] ; 2 uses
   %.026.i33 = phi i32 [ %i.bi, %bb.i ], [ 0, %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit27.thread ] ; 2 uses
   %i.az = zext i32 %.026.i33 to i64
   %i.ba = getelementptr inbounds nuw i8, ptr %.pre.i31, i64 %i.az
-  %i.bb = load i8, ptr %i.ba, align 1, !tbaa !47  ; 2 uses
+  %i.bb = load i8, ptr %i.ba, align 1, !tbaa !47  ; 3 uses
   %.not21.i34 = icmp eq i8 %i.bb, 0
   br i1 %.not21.i34, label %_ZNK4core6stringIcE28equals_substring_ignore_caseERKS1_j.exit42.thread, label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph.i32
-  %i.bc = sext i8 %i.ay to i32                    ; 3 uses
-  %8 = add nsw i32 %i.bc, -65
-  %or.cond.i.i35 = icmp ult i32 %8, 26
+  %i.bc = sext i8 %i.ay to i32                    ; 2 uses
+  %8 = add i8 %i.ay, -65
+  %or.cond.i.i35 = icmp ult i8 %8, 26
   %i.bd = add nuw nsw i32 %i.bc, 32
   %i.be = select i1 %or.cond.i.i35, i32 %i.bd, i32 %i.bc
-  %i.bf = sext i8 %i.bb to i32                    ; 3 uses
-  %9 = add nsw i32 %i.bf, -65
-  %or.cond.i23.i36 = icmp ult i32 %9, 26
+  %i.bf = sext i8 %i.bb to i32                    ; 2 uses
+  %9 = add i8 %i.bb, -65
+  %or.cond.i23.i36 = icmp ult i8 %9, 26
   %i.bg = add nuw nsw i32 %i.bf, 32
   %i.bh = select i1 %or.cond.i23.i36, i32 %i.bg, i32 %i.bf
   %.not22.i37 = icmp eq i32 %i.be, %i.bh

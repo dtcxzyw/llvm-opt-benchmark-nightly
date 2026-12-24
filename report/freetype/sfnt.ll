@@ -205,18 +205,15 @@ bb.am:                                            ; preds = %bb.al
   br i1 %.not182298.i, label %.thread282.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.am, %bb.ao
-  %i.fr = phi i8 [ %i.fw, %bb.ao ], [ %i.fq, %bb.am ] ; 2 uses
+  %i.fr = phi i8 [ %i.fw, %bb.ao ], [ %i.fq, %bb.am ] ; 3 uses
   %.0135300.i = phi ptr [ %i.fv, %bb.ao ], [ %i.fp, %bb.am ]
   %.0138299.i = phi ptr [ %.1139.i, %bb.ao ], [ %i.fo, %bb.am ] ; 3 uses
-  %1 = sext i8 %i.fr to i32                       ; 3 uses
-  %2 = add nsw i32 %1, -48
-  %3 = icmp ult i32 %2, 10
-  %4 = add nsw i32 %1, -65
-  %i.fs = icmp ult i32 %4, 26
-  %or.cond193.i = select i1 %3, i1 true, i1 %i.fs
-  %5 = add nsw i32 %1, -97
-  %i.ft = icmp ult i32 %5, 26
-  %or.cond195.i = select i1 %or.cond193.i, i1 true, i1 %i.ft
+  %1 = add i8 %i.fr, -48
+  %i.fs = icmp ult i8 %1, 10
+  %2 = and i8 %i.fr, -33
+  %3 = add i8 %2, -65
+  %i.ft = icmp ult i8 %3, 26
+  %or.cond195.i = or i1 %i.fs, %i.ft
   br i1 %or.cond195.i, label %bb.an, label %bb.ao
 
 bb.an:                                            ; preds = %.lr.ph.i
@@ -563,20 +560,17 @@ fixed2float.exit.i:                               ; preds = %._crit_edge88.i.i, 
   %i.kc = getelementptr inbounds nuw i8, ptr %.0134303.i, i64 32 ; 4 uses
   %i.kd = load i64, ptr %i.kc, align 8, !tbaa !817 ; 3 uses
   %i.ke = lshr i64 %i.kd, 24
-  %i.kf = trunc i64 %i.ke to i8                   ; 3 uses
+  %i.kf = trunc i64 %i.ke to i8                   ; 4 uses
   %.not184.i = icmp eq i8 %i.kf, 32
   br i1 %.not184.i, label %bb.bj, label %bb.bh
 
 bb.bh:                                            ; preds = %fixed2float.exit.i
-  %6 = sext i8 %i.kf to i32                       ; 3 uses
-  %7 = add nsw i32 %6, -48
-  %8 = icmp ult i32 %7, 10
-  %9 = add nsw i32 %6, -65
-  %i.kg = icmp ult i32 %9, 26
-  %or.cond197.i = select i1 %8, i1 true, i1 %i.kg
-  %10 = add nsw i32 %6, -97
-  %i.kh = icmp ult i32 %10, 26
-  %or.cond199.i = select i1 %or.cond197.i, i1 true, i1 %i.kh
+  %4 = add i8 %i.kf, -48
+  %i.kg = icmp ult i8 %4, 10
+  %5 = and i8 %i.kf, -33
+  %6 = add i8 %5, -65
+  %i.kh = icmp ult i8 %6, 26
+  %or.cond199.i = or i1 %i.kg, %i.kh
   br i1 %or.cond199.i, label %bb.bi, label %bb.bj
 
 bb.bi:                                            ; preds = %bb.bh
@@ -589,20 +583,17 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh, %fix
   %i.kj = phi i64 [ %.pre329.i, %bb.bi ], [ %i.kd, %bb.bh ], [ %i.kd, %fixed2float.exit.i ] ; 3 uses
   %.5.i = phi ptr [ %i.ki, %bb.bi ], [ %.049.i.i, %bb.bh ], [ %.049.i.i, %fixed2float.exit.i ] ; 4 uses
   %i.kk = lshr i64 %i.kj, 16
-  %i.kl = trunc i64 %i.kk to i8                   ; 3 uses
+  %i.kl = trunc i64 %i.kk to i8                   ; 4 uses
   %.not185.i = icmp eq i8 %i.kl, 32
   br i1 %.not185.i, label %bb.bm, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
-  %11 = sext i8 %i.kl to i32                      ; 3 uses
-  %12 = add nsw i32 %11, -48
-  %13 = icmp ult i32 %12, 10
-  %14 = add nsw i32 %11, -65
-  %i.km = icmp ult i32 %14, 26
-  %or.cond201.i = select i1 %13, i1 true, i1 %i.km
-  %15 = add nsw i32 %11, -97
-  %i.kn = icmp ult i32 %15, 26
-  %or.cond203.i = select i1 %or.cond201.i, i1 true, i1 %i.kn
+  %7 = add i8 %i.kl, -48
+  %i.km = icmp ult i8 %7, 10
+  %8 = and i8 %i.kl, -33
+  %9 = add i8 %8, -65
+  %i.kn = icmp ult i8 %9, 26
+  %or.cond203.i = or i1 %i.km, %i.kn
   br i1 %or.cond203.i, label %bb.bl, label %bb.bm
 
 bb.bl:                                            ; preds = %bb.bk
@@ -615,20 +606,17 @@ bb.bm:                                            ; preds = %bb.bl, %bb.bk, %bb.
   %i.kp = phi i64 [ %.pre330.i, %bb.bl ], [ %i.kj, %bb.bk ], [ %i.kj, %bb.bj ] ; 3 uses
   %.6.i = phi ptr [ %i.ko, %bb.bl ], [ %.5.i, %bb.bk ], [ %.5.i, %bb.bj ] ; 4 uses
   %i.kq = lshr i64 %i.kp, 8
-  %i.kr = trunc i64 %i.kq to i8                   ; 3 uses
+  %i.kr = trunc i64 %i.kq to i8                   ; 4 uses
   %.not186.i = icmp eq i8 %i.kr, 32
   br i1 %.not186.i, label %bb.bp, label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm
-  %16 = sext i8 %i.kr to i32                      ; 3 uses
-  %17 = add nsw i32 %16, -48
-  %18 = icmp ult i32 %17, 10
-  %19 = add nsw i32 %16, -65
-  %i.ks = icmp ult i32 %19, 26
-  %or.cond205.i = select i1 %18, i1 true, i1 %i.ks
-  %20 = add nsw i32 %16, -97
-  %i.kt = icmp ult i32 %20, 26
-  %or.cond207.i = select i1 %or.cond205.i, i1 true, i1 %i.kt
+  %10 = add i8 %i.kr, -48
+  %i.ks = icmp ult i8 %10, 10
+  %11 = and i8 %i.kr, -33
+  %12 = add i8 %11, -65
+  %i.kt = icmp ult i8 %12, 26
+  %or.cond207.i = or i1 %i.ks, %i.kt
   br i1 %or.cond207.i, label %bb.bo, label %bb.bp
 
 bb.bo:                                            ; preds = %bb.bn
@@ -640,20 +628,17 @@ bb.bo:                                            ; preds = %bb.bn
 bb.bp:                                            ; preds = %bb.bo, %bb.bn, %bb.bm
   %i.kv = phi i64 [ %.pre331.i, %bb.bo ], [ %i.kp, %bb.bn ], [ %i.kp, %bb.bm ]
   %.7.i = phi ptr [ %i.ku, %bb.bo ], [ %.6.i, %bb.bn ], [ %.6.i, %bb.bm ] ; 4 uses
-  %i.kw = trunc i64 %i.kv to i8                   ; 3 uses
+  %i.kw = trunc i64 %i.kv to i8                   ; 4 uses
   %.not187.i = icmp eq i8 %i.kw, 32
   br i1 %.not187.i, label %bb.bs, label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bp
-  %21 = sext i8 %i.kw to i32                      ; 3 uses
-  %22 = add nsw i32 %21, -48
-  %23 = icmp ult i32 %22, 10
-  %24 = add nsw i32 %21, -65
-  %i.kx = icmp ult i32 %24, 26
-  %or.cond209.i = select i1 %23, i1 true, i1 %i.kx
-  %25 = add nsw i32 %21, -97
-  %i.ky = icmp ult i32 %25, 26
-  %or.cond211.i = select i1 %or.cond209.i, i1 true, i1 %i.ky
+  %13 = add i8 %i.kw, -48
+  %i.kx = icmp ult i8 %13, 10
+  %14 = and i8 %i.kw, -33
+  %15 = add i8 %14, -65
+  %i.ky = icmp ult i8 %15, 26
+  %or.cond211.i = or i1 %i.kx, %i.ky
   br i1 %or.cond211.i, label %bb.br, label %bb.bs
 
 bb.br:                                            ; preds = %bb.bq
