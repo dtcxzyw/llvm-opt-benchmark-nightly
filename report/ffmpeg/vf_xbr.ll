@@ -34,7 +34,6 @@ bb.a:
   %.04453 = phi i32 [ -255, %bb.a ], [ %i.al, %bb.d ] ; 7 uses
   %i.d = mul nsw i32 %.04453, 500
   %.neg = mul nsw i32 %.04453, -81
-  %1 = sub nsw i32 255, %.04453
   %i.e = mul nsw i32 %.04453, 114
   %i.f = insertelement <2 x i32> poison, i32 %.neg, i64 0
   %i.g = insertelement <2 x i32> %i.f, i32 %i.d, i64 1
@@ -45,9 +44,10 @@ bb.b:                                             ; preds = %.preheader, %._crit
   %i.h = tail call i32 @llvm.smin.i32(i32 %.04453, i32 %.04352)
   %i.i = tail call i32 @llvm.smin.i32(i32 %i.h, i32 0) ; 3 uses
   %spec.select = sub nsw i32 0, %i.i              ; 2 uses
-  %2 = sub nsw i32 255, %.04352
-  %3 = tail call i32 @llvm.smin.i32(i32 %1, i32 %2)
-  %4 = tail call i32 @llvm.smin.i32(i32 %3, i32 255) ; 2 uses
+  %1 = tail call i32 @llvm.smax.i32(i32 %.04453, i32 %.04352) ; 2 uses
+  %2 = icmp slt i32 %1, 0
+  %3 = sub nsw i32 255, %1
+  %4 = select i1 %2, i32 255, i32 %3              ; 2 uses
   %.not48 = icmp slt i32 %4, %spec.select
   br i1 %.not48, label %._crit_edge, label %.lr.ph
 
@@ -86,7 +86,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   store i32 %i.af, ptr %i.ah, align 4, !tbaa !22
   %i.ai = add nsw i32 %.04549, 65793
   %i.aj = add nuw nsw i32 %.04250, 1
-  %.not.not = icmp samesign ult i32 %.04250, %4
+  %.not.not = icmp slt i32 %.04250, %4
   br i1 %.not.not, label %bb.c, label %._crit_edge, !llvm.loop !53
 
 ._crit_edge:                                      ; preds = %bb.c, %bb.b
@@ -487,6 +487,9 @@ xbr_filter.exit:                                  ; preds = %._crit_edge, %bb.a
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.abs.i32(i32, i1 immarg) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #8
