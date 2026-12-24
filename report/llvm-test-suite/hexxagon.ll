@@ -202,9 +202,8 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %bb.j
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 6
   %i.s = load i8, ptr %i.r, align 1, !tbaa !37
-  %4 = sext i8 %i.s to i32
-  %isdigittmp = add nsw i32 %4, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %4 = add i8 %i.s, -48
+  %isdigit = icmp ult i8 %4, 10
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 7
   %i.u = load i8, ptr %i.t, align 1
   %i.v = icmp eq i8 %i.u, 0
@@ -233,9 +232,8 @@ bb.o:                                             ; preds = %bb.m
   %.0152.idx = phi i64 [ %.0152.add, %.preheader ], [ 5, %bb.o ] ; 4 uses
   %.0152.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.0152.idx
   %i.z = load i8, ptr %.0152.ptr, align 1, !tbaa !37 ; 2 uses
-  %5 = sext i8 %i.z to i32
-  %isdigittmp200 = add nsw i32 %5, -48
-  %isdigit201 = icmp ult i32 %isdigittmp200, 10
+  %5 = add i8 %i.z, -48
+  %isdigit201 = icmp ult i8 %5, 10
   %.0152.add = add nuw nsw i64 %.0152.idx, 1
   br i1 %isdigit201, label %.preheader, label %bb.p, !llvm.loop !47
 
@@ -638,7 +636,7 @@ bb.cu:                                            ; preds = %bb.cs
   %puts261 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.82) ; 0 uses
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.lr.ph, %bb.d, %bb.bn, %bb.k, %bb.i, %bb.n, %bb.v, %bb.ab, %bb.aa, %bb.ah, %bb.ap, %bb.aw, %bb.br, %bb.cg, %bb.ct, %bb.cu, %bb.cq, %bb.cd, %bb.bp, %bb.bi, %bb.bo, %bb.ae, %bb.af, %bb.x, %bb.l, %bb.g, %bb.e, %.thread, %bb.t, %bb.s, %bb.al, %bb.an, %bb.am, %bb.ak, %bb.at, %bb.au, %bb.as, %bb.be, %bb.be, %bb.bk, %bb.bk
+.loopexit:                                        ; preds = %.lr.ph, %bb.k, %bb.d, %bb.bn, %bb.i, %bb.n, %bb.v, %bb.ab, %bb.aa, %bb.ah, %bb.ap, %bb.aw, %bb.br, %bb.cg, %bb.ct, %bb.cu, %bb.cq, %bb.cd, %bb.bp, %bb.bi, %bb.bo, %bb.ae, %bb.af, %bb.x, %bb.l, %bb.g, %bb.e, %.thread, %bb.t, %bb.s, %bb.al, %bb.an, %bb.am, %bb.ak, %bb.at, %bb.au, %bb.as, %bb.be, %bb.be, %bb.bk, %bb.bk
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   ret i32 0
 

@@ -205,18 +205,19 @@ _ZNK4llvm13DICompileUnit11getProducerEv.exit:     ; preds = %_ZNK4llvm6DINode12g
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %bb.i
   %.01827.i = phi ptr [ %i.ca, %bb.i ], [ %.sroa.0.054, %.lr.ph.i.preheader ] ; 2 uses
   %.01926.i = phi i32 [ %.120.i, %bb.i ], [ 0, %.lr.ph.i.preheader ] ; 6 uses
-  %i.bq = load i8, ptr %.01827.i, align 1, !tbaa !103 ; 2 uses
-  %8 = sext i8 %i.bq to i32
-  %isdigittmp.i = add nsw i32 %8, -48             ; 2 uses
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %i.bq = load i8, ptr %.01827.i, align 1, !tbaa !103 ; 3 uses
+  %8 = add i8 %i.bq, -48
+  %isdigit.i = icmp ult i8 %8, 10
   br i1 %isdigit.i, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %.lr.ph.i
+  %9 = zext nneg i8 %i.bq to i32
   %i.br = sext i32 %.01926.i to i64
   %i.bs = getelementptr inbounds [4 x i8], ptr %2, i64 %i.br ; 2 uses
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !359
   %i.bu = mul nsw i32 %i.bt, 10
-  %i.bv = add nsw i32 %i.bu, %isdigittmp.i
+  %10 = add nsw i32 %9, -48
+  %i.bv = add nsw i32 %10, %i.bu
   %.sroa.speculated.i = call i32 @llvm.smin.i32(i32 %i.bv, i32 65535)
   store i32 %.sroa.speculated.i, ptr %i.bs, align 4, !tbaa !359
   br label %bb.i

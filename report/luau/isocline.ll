@@ -205,7 +205,7 @@ ic_get_env.exit.thread7:                          ; preds = %bb.a, %ic_get_env.e
   br i1 %i.i, label %ic_get_env.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %ic_get_env.exit.thread7
-  %2 = sext i32 %1 to i64                         ; 2 uses
+  %2 = zext nneg i32 %1 to i64
   %or.cond.i = icmp ult i32 %1, 8
   br i1 %or.cond.i, label %bb.d, label %bb.e
 
@@ -222,8 +222,8 @@ bb.f:                                             ; preds = %bb.e
   br label %color_from_ansi256.exit
 
 bb.g:                                             ; preds = %bb.e
-  %3 = add nsw i64 %2, -16
-  %or.cond5.i = icmp ult i64 %3, 240
+  %3 = add i32 %1, -16
+  %or.cond5.i = icmp ult i32 %3, 240
   br i1 %or.cond5.i, label %bb.h, label %color_from_ansi256.exit
 
 bb.h:                                             ; preds = %bb.g

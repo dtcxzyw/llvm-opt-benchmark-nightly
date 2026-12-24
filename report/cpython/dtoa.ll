@@ -128,15 +128,18 @@ bb.f:                                             ; preds = %._crit_edge847, %bb
 .lr.ph852:                                        ; preds = %bb.f, %.lr.ph852
   %.5435850 = phi ptr [ %i.aj, %.lr.ph852 ], [ %.4434, %bb.f ]
   %i.aj = getelementptr i8, ptr %.5435850, i64 1  ; 3 uses
-  %i.ak = load i8, ptr %i.aj, align 1, !tbaa !15
-  %4 = sext i8 %i.ak to i32                       ; 2 uses
-  %5 = add nsw i32 %4, -48
-  %i.al = icmp ult i32 %5, 10
-  br i1 %i.al, label %.lr.ph852, label %._crit_edge853, !llvm.loop !130
+  %i.ak = load i8, ptr %i.aj, align 1, !tbaa !15  ; 2 uses
+  %4 = add i8 %i.ak, -48
+  %i.al = icmp ult i8 %4, 10
+  br i1 %i.al, label %.lr.ph852, label %._crit_edge853.loopexit, !llvm.loop !130
 
-._crit_edge853:                                   ; preds = %.lr.ph852, %bb.f
-  %.5471.lcssa = phi i32 [ %.4470, %bb.f ], [ %4, %.lr.ph852 ]
-  %.5435.lcssa = phi ptr [ %.4434, %bb.f ], [ %i.aj, %.lr.ph852 ] ; 2 uses
+._crit_edge853.loopexit:                          ; preds = %.lr.ph852
+  %5 = sext i8 %i.ak to i32
+  br label %._crit_edge853
+
+._crit_edge853:                                   ; preds = %._crit_edge853.loopexit, %bb.f
+  %.5471.lcssa = phi i32 [ %.4470, %bb.f ], [ %5, %._crit_edge853.loopexit ]
+  %.5435.lcssa = phi ptr [ %.4434, %bb.f ], [ %i.aj, %._crit_edge853.loopexit ] ; 2 uses
   %i.am = ptrtoint ptr %.5435.lcssa to i64
   %i.an = ptrtoint ptr %.4434 to i64
   %i.ao = sub i64 %i.am, %i.an                    ; 2 uses

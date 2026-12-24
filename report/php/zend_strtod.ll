@@ -205,12 +205,12 @@ bb.i:                                             ; preds = %.critedge
   br i1 %i.bk, label %.lr.ph873, label %._crit_edge874, !llvm.loop !68
 
 ._crit_edge874:                                   ; preds = %.lr.ph873, %.preheader734
-  %.0474.lcssa.in = phi i8 [ %i.bf, %.preheader734 ], [ %i.bj, %.lr.ph873 ]
+  %.0474.lcssa.in = phi i8 [ %i.bf, %.preheader734 ], [ %i.bj, %.lr.ph873 ] ; 2 uses
   %.0435.lcssa = phi i32 [ 0, %.preheader734 ], [ %i.bh, %.lr.ph873 ] ; 2 uses
   %.5419.lcssa = phi ptr [ %i.be, %.preheader734 ], [ %i.bi, %.lr.ph873 ] ; 4 uses
-  %.0474.lcssa = sext i8 %.0474.lcssa.in to i32   ; 3 uses
-  %3 = add nsw i32 %.0474.lcssa, -49
-  %or.cond = icmp ult i32 %3, 9
+  %.0474.lcssa = sext i8 %.0474.lcssa.in to i32   ; 2 uses
+  %3 = add i8 %.0474.lcssa.in, -49
+  %or.cond = icmp ult i8 %3, 9
   br i1 %or.cond, label %bb.j, label %.thread
 
 bb.j:                                             ; preds = %._crit_edge874
@@ -233,10 +233,10 @@ bb.k:                                             ; preds = %bb.i, %bb.q
   %.0411 = phi ptr [ %.1412, %bb.q ], [ %.3417, %bb.i ] ; 2 uses
   %.2402 = phi i32 [ %.7407, %bb.q ], [ %.1401, %bb.i ] ; 2 uses
   %.2396 = phi i32 [ %.7, %bb.q ], [ %.1395, %bb.i ] ; 2 uses
-  %.1475.in = load i8, ptr %.6420, align 1, !tbaa !52
-  %.1475 = sext i8 %.1475.in to i32               ; 3 uses
-  %4 = add nsw i32 %.1475, -48
-  %i.bq = icmp ult i32 %4, 10
+  %.1475.in = load i8, ptr %.6420, align 1, !tbaa !52 ; 2 uses
+  %.1475 = sext i8 %.1475.in to i32               ; 2 uses
+  %4 = add i8 %.1475.in, -48
+  %i.bq = icmp ult i8 %4, 10
   br i1 %i.bq, label %bb.l, label %bb.r
 
 bb.l:                                             ; preds = %bb.k, %bb.j

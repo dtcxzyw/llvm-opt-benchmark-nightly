@@ -205,7 +205,7 @@ atom_and_align_for_opc.exit:                      ; preds = %memop_alignment_bit
   %notmask = shl nsw i32 -1, %.0.i                ; 3 uses
   %notmask60 = shl nsw i32 -1, %i.c               ; 2 uses
   %i.s = shl i32 %3, 4
-  %i.t = and i32 %i.s, 496
+  %i.t = and i32 %i.s, 496                        ; 2 uses
   %i.u = sub nuw nsw i32 -64, %i.t                ; 3 uses
   %i.v = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @tcg_ctx)
   %i.w = load ptr, ptr %i.v, align 8              ; 4 uses
@@ -334,7 +334,6 @@ tcg_out_shifti.exit:                              ; preds = %bb.l, %bb.m
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 1
   store ptr %i.cd, ptr %i.bu, align 8
   store i8 %.sink, ptr %i.cc, align 1
-  %5 = sext i32 %i.u to i64                       ; 2 uses
   br i1 %i.al, label %tcg_out_modrm_offset.exit, label %bb.n
 
 bb.n:                                             ; preds = %tcg_out_shifti.exit
@@ -346,13 +345,12 @@ bb.n:                                             ; preds = %tcg_out_shifti.exit
   br label %tcg_out_modrm_offset.exit
 
 tcg_out_modrm_offset.exit:                        ; preds = %tcg_out_shifti.exit, %bb.n
-  %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 40 uses
+  %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 41 uses
   %i.ci = load ptr, ptr %i.ch, align 8            ; 2 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 1
   store ptr %i.cj, ptr %i.ch, align 8
   store i8 35, ptr %i.ci, align 1
-  %6 = add nsw i64 %5, 128
-  %i.ck = icmp ult i64 %6, 256                    ; 3 uses
+  %i.ck = icmp samesign ult i32 %i.t, 80          ; 3 uses
   %i.cl = select i1 %i.ck, i8 125, i8 -67         ; 2 uses
   %i.cm = load ptr, ptr %i.ch, align 8            ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 1
@@ -377,7 +375,7 @@ bb.p:                                             ; preds = %tcg_out_modrm_offse
 
 tcg_out_sib_offset.exit:                          ; preds = %bb.o, %bb.p
   %i.ct = phi ptr [ %.pre, %bb.o ], [ %i.cs, %bb.p ] ; 2 uses
-  %7 = or disjoint i64 %5, 8                      ; 2 uses
+  %5 = or disjoint i32 %i.u, 8                    ; 2 uses
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 1
   store ptr %i.cu, ptr %i.ch, align 8
   store i8 72, ptr %i.ct, align 1
@@ -389,20 +387,20 @@ tcg_out_sib_offset.exit:                          ; preds = %bb.o, %bb.p
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 1
   store ptr %i.cy, ptr %i.ch, align 8
   store i8 %i.cl, ptr %i.cx, align 1
-  %8 = load ptr, ptr %i.ch, align 8               ; 4 uses
   br i1 %i.ck, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %tcg_out_sib_offset.exit
-  %i.cz = trunc nsw i64 %7 to i8
-  %i.da = getelementptr inbounds nuw i8, ptr %8, i64 1
+  %i.cz = trunc i32 %5 to i8
+  %6 = load ptr, ptr %i.ch, align 8               ; 2 uses
+  %i.da = getelementptr inbounds nuw i8, ptr %6, i64 1
   store ptr %i.da, ptr %i.ch, align 8
-  store i8 %i.cz, ptr %8, align 1
+  store i8 %i.cz, ptr %6, align 1
   br label %tcg_out_sib_offset.exit69
 
 bb.r:                                             ; preds = %tcg_out_sib_offset.exit
-  %9 = trunc nsw i64 %7 to i32
-  store i32 %9, ptr %8, align 1
-  %i.db = getelementptr inbounds nuw i8, ptr %8, i64 4
+  %7 = load ptr, ptr %i.ch, align 8               ; 2 uses
+  store i32 %5, ptr %7, align 1
+  %i.db = getelementptr inbounds nuw i8, ptr %7, i64 4
   store ptr %i.db, ptr %i.ch, align 8
   br label %tcg_out_sib_offset.exit69
 

@@ -205,8 +205,7 @@ bb.ah:                                            ; preds = %_ZNSt7__cxx1112basi
           to label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 18 uses
 
 _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.preheader: ; preds = %bb.ah
-  %i.eg = load i32, ptr %i.w, align 4, !tbaa !10  ; 3 uses
-  %42 = sext i32 %i.eg to i64                     ; 2 uses
+  %i.eg = load i32, ptr %i.w, align 4, !tbaa !10  ; 4 uses
   %i.eh = icmp sgt i32 %i.eg, 0
   br i1 %i.eh, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.peel, label %.loopexit875
 
@@ -224,14 +223,15 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.peel:     ; preds = %_ZL13gmx_snew_implI
   br i1 %exitcond.peel.not, label %.loopexit875, label %.peel.next.preheader
 
 .peel.next.preheader:                             ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.peel
-  %43 = add nsw i64 %42, -1                       ; 2 uses
-  %44 = add nsw i64 %42, -2
-  %xtraiter = and i64 %43, 3                      ; 3 uses
-  %i.eq = icmp ult i64 %44, 3
+  %narrow = add nsw i32 %i.eg, -1                 ; 3 uses
+  %42 = sext i32 %narrow to i64                   ; 2 uses
+  %xtraiter = and i64 %42, 3
+  %43 = add nsw i32 %i.eg, -2
+  %i.eq = icmp ult i32 %43, 3
   br i1 %i.eq, label %.peel.next.epil.preheader, label %.peel.next.preheader.new
 
 .peel.next.preheader.new:                         ; preds = %.peel.next.preheader
-  %unroll_iter = and i64 %43, -4
+  %unroll_iter = and i64 %42, -4
   br label %.peel.next
 
 .peel.next:                                       ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.3, %.peel.next.preheader.new
@@ -361,13 +361,15 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.3:        ; preds = %_ZL13gmx_snew_implI
   br i1 %niter.ncmp.3, label %.loopexit875.loopexit.unr-lcssa, label %.peel.next, !llvm.loop !36
 
 .loopexit875.loopexit.unr-lcssa:                  ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.3
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %44 = and i32 %narrow, 3
+  %lcmp.mod.not = icmp eq i32 %44, 0
   br i1 %lcmp.mod.not, label %.loopexit875, label %.peel.next.epil.preheader
 
 .peel.next.epil.preheader:                        ; preds = %.loopexit875.loopexit.unr-lcssa, %.peel.next.preheader
   %.0380888.epil.init = phi i8 [ 0, %.peel.next.preheader ], [ %.1381.3, %.loopexit875.loopexit.unr-lcssa ]
   %.0398887.epil.init = phi i64 [ 1, %.peel.next.preheader ], [ %i.hm, %.loopexit875.loopexit.unr-lcssa ]
-  %lcmp.mod1634 = icmp ne i64 %xtraiter, 0
+  %45 = and i32 %narrow, 3
+  %lcmp.mod1634 = icmp ne i32 %45, 0
   call void @llvm.assume(i1 %lcmp.mod1634)
   br label %.peel.next.epil
 
@@ -411,8 +413,8 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.epil:     ; preds = %bb.ak, %.peel.next.
           to label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 29 uses
 
 _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.preheader: ; preds = %.loopexit875
-  %i.if = load i32, ptr %i.l, align 4, !tbaa !10  ; 8 uses
-  %i.ig = sext i32 %i.if to i64                   ; 8 uses
+  %i.if = load i32, ptr %i.l, align 4, !tbaa !10  ; 9 uses
+  %i.ig = sext i32 %i.if to i64                   ; 7 uses
   %i.ih = icmp sgt i32 %i.if, 0
   br i1 %i.ih, label %.lr.ph891, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539._crit_edge
 
@@ -492,9 +494,9 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.peel: ; preds = %.lr.ph891
 
 .lr.ph891.split.us.peel.next.preheader:           ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.peel
   %i.ja = add nsw i64 %i.ig, -1                   ; 2 uses
-  %45 = add nsw i64 %i.ig, -2
   %xtraiter1635 = and i64 %i.ja, 3                ; 3 uses
-  %i.jb = icmp ult i64 %45, 3
+  %46 = add nsw i32 %i.if, -2
+  %i.jb = icmp ult i32 %46, 3
   br i1 %i.jb, label %.lr.ph891.split.us.peel.next.epil.preheader, label %.lr.ph891.split.us.peel.next.preheader.new
 
 .lr.ph891.split.us.peel.next.preheader.new:       ; preds = %.lr.ph891.split.us.peel.next.preheader

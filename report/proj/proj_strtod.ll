@@ -72,8 +72,8 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.bc
 
 bb.k:                                             ; preds = %bb.h
-  %i.n = load i8, ptr %.0167, align 1, !tbaa !24  ; 6 uses
-  %i.o = sext i8 %i.n to i32                      ; 2 uses
+  %i.n = load i8, ptr %.0167, align 1, !tbaa !24  ; 7 uses
+  %i.o = sext i8 %i.n to i32
   %memchr = tail call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.1, i32 %i.o, i64 15)
   %i.p = icmp eq ptr %memchr, null
   br i1 %i.p, label %bb.l, label %bb.n
@@ -96,8 +96,8 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.s
 
 bb.p:                                             ; preds = %bb.n
-  %isdigittmp = add nsw i32 %i.o, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %2 = add i8 %i.n, -48
+  %isdigit = icmp ult i8 %2, 10
   br i1 %isdigit, label %.thread, label %switch.early.test
 
 switch.early.test:                                ; preds = %bb.p
@@ -139,7 +139,7 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.v
 
 bb.v:                                             ; preds = %.critedge, %.thread
-  %i.x = phi i8 [ %i.v, %.thread ], [ %.pre, %.critedge ] ; 5 uses
+  %i.x = phi i8 [ %i.v, %.thread ], [ %.pre, %.critedge ] ; 7 uses
   %.2169 = phi ptr [ %.1168245, %.thread ], [ %i.y, %.critedge ] ; 4 uses
   switch i8 %i.x, label %bb.w [
     i8 48, label %.critedge
@@ -153,7 +153,7 @@ bb.v:                                             ; preds = %.critedge, %.thread
   br label %bb.v, !llvm.loop !10
 
 bb.w:                                             ; preds = %bb.v
-  %i.z = sext i8 %i.x to i32                      ; 2 uses
+  %i.z = sext i8 %i.x to i32
   %memchr209 = tail call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.3, i32 %i.z, i64 14)
   %i.aa = icmp eq ptr %memchr209, null
   br i1 %i.aa, label %.loopexit251, label %bb.x
@@ -168,8 +168,8 @@ bb.x:                                             ; preds = %bb.w
   br i1 %.not210, label %.preheader249, label %.loopexit251
 
 .preheader249:                                    ; preds = %bb.x
-  %isdigittmp211271283 = add nsw i32 %i.z, -48    ; 2 uses
-  %isdigit212272284 = icmp ult i32 %isdigittmp211271283, 10
+  %3 = add i8 %i.x, -48
+  %isdigit212272284 = icmp ult i8 %3, 10
   %i.ag = icmp eq i8 %i.x, 95                     ; 2 uses
   %or.cond238273285 = or i1 %i.ag, %isdigit212272284
   br i1 %or.cond238273285, label %.critedge2.lr.ph, label %.outer250._crit_edge
@@ -192,32 +192,32 @@ bb.z:                                             ; preds = %bb.y, %.loopexit251
 .lr.ph548:                                        ; preds = %.critedge2.lr.ph, %.critedge2
   %.3274547 = phi ptr [ %i.ah, %.critedge2 ], [ %.3.ph287, %.critedge2.lr.ph ]
   %i.ah = getelementptr inbounds nuw i8, ptr %.3274547, i64 1 ; 4 uses
-  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !24  ; 3 uses
-  %2 = sext i8 %i.ai to i32
-  %isdigittmp211 = add nsw i32 %2, -48            ; 2 uses
-  %isdigit212 = icmp ult i32 %isdigittmp211, 10
+  %i.ai = load i8, ptr %i.ah, align 1, !tbaa !24  ; 4 uses
+  %4 = add i8 %i.ai, -48
+  %isdigit212 = icmp ult i8 %4, 10
   %i.aj = icmp eq i8 %i.ai, 95                    ; 2 uses
   %or.cond238 = or i1 %i.aj, %isdigit212
   br i1 %or.cond238, label %.critedge2, label %.outer250._crit_edge, !llvm.loop !11
 
 .outer250:                                        ; preds = %.critedge2, %.critedge2.lr.ph
-  %isdigittmp211275.lcssa = phi i32 [ %isdigittmp211271289, %.critedge2.lr.ph ], [ %isdigittmp211, %.critedge2 ]
+  %.lcssa511 = phi i8 [ %9, %.critedge2.lr.ph ], [ %i.ai, %.critedge2 ]
   %.3274.lcssa = phi ptr [ %.3.ph287, %.critedge2.lr.ph ], [ %i.ah, %.critedge2 ]
-  %3 = sitofp i32 %isdigittmp211275.lcssa to double
-  %i.ak = tail call double @llvm.fmuladd.f64(double %.0176.ph286, double 1.000000e+01, double %3) ; 2 uses
+  %5 = zext nneg i8 %.lcssa511 to i32
+  %6 = add nsw i32 %5, -48
+  %7 = uitofp nneg i32 %6 to double
+  %i.ak = tail call double @llvm.fmuladd.f64(double %.0176.ph286, double 1.000000e+01, double %7) ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %.3274.lcssa, i64 1 ; 3 uses
   %i.am = add nuw nsw i32 %.0162.ph288, 1         ; 2 uses
-  %i.an = load i8, ptr %i.al, align 1, !tbaa !24  ; 3 uses
-  %4 = sext i8 %i.an to i32
-  %isdigittmp211271 = add nsw i32 %4, -48         ; 2 uses
-  %isdigit212272 = icmp ult i32 %isdigittmp211271, 10
+  %i.an = load i8, ptr %i.al, align 1, !tbaa !24  ; 4 uses
+  %8 = add i8 %i.an, -48
+  %isdigit212272 = icmp ult i8 %8, 10
   %i.ao = icmp eq i8 %i.an, 95                    ; 2 uses
   %or.cond238273 = or i1 %i.ao, %isdigit212272
   br i1 %or.cond238273, label %.critedge2.lr.ph, label %.outer250._crit_edge, !llvm.loop !11
 
 .critedge2.lr.ph:                                 ; preds = %.preheader249, %.outer250
   %i.ap = phi i1 [ %i.ao, %.outer250 ], [ %i.ag, %.preheader249 ]
-  %isdigittmp211271289 = phi i32 [ %isdigittmp211271, %.outer250 ], [ %isdigittmp211271283, %.preheader249 ]
+  %9 = phi i8 [ %i.an, %.outer250 ], [ %i.x, %.preheader249 ]
   %.0162.ph288 = phi i32 [ %i.am, %.outer250 ], [ 0, %.preheader249 ] ; 2 uses
   %.3.ph287 = phi ptr [ %i.al, %.outer250 ], [ %.2169, %.preheader249 ] ; 2 uses
   %.0176.ph286 = phi double [ %i.ak, %.outer250 ], [ 0.000000e+00, %.preheader249 ] ; 2 uses
@@ -275,21 +275,21 @@ thread-pre-split:                                 ; preds = %bb.ae
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader248, %thread-pre-split
-  %i.ax = phi i8 [ %.pr, %thread-pre-split ], [ %i.at, %.preheader248 ] ; 5 uses
+  %i.ax = phi i8 [ %.pr, %thread-pre-split ], [ %i.at, %.preheader248 ] ; 6 uses
   %.5 = phi ptr [ %i.ar, %thread-pre-split ], [ %.4, %.preheader248 ] ; 4 uses
   %.2 = phi i32 [ 0, %thread-pre-split ], [ %.0160, %.preheader248 ]
   %i.ay = icmp eq i8 %i.ax, 0
   br i1 %i.ay, label %bb.ag, label %bb.af
 
 bb.af:                                            ; preds = %.loopexit
-  %i.az = sext i8 %i.ax to i32                    ; 2 uses
+  %i.az = sext i8 %i.ax to i32
   %memchr213 = tail call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.4, i32 %i.az, i64 16)
   %i.ba = icmp eq ptr %memchr213, null
   br i1 %i.ba, label %bb.ag, label %.preheader246
 
 .preheader246:                                    ; preds = %bb.af
-  %isdigittmp214294337 = add nsw i32 %i.az, -48   ; 2 uses
-  %isdigit215295338 = icmp ult i32 %isdigittmp214294337, 10
+  %10 = add i8 %i.ax, -48
+  %isdigit215295338 = icmp ult i8 %10, 10
   %i.bb = icmp eq i8 %i.ax, 95                    ; 2 uses
   %or.cond239296339 = or i1 %i.bb, %isdigit215295338
   br i1 %or.cond239296339, label %.critedge6.lr.ph.preheader, label %.outer247._crit_edge.thread
@@ -322,28 +322,27 @@ bb.aj:                                            ; preds = %bb.ai
   %.6297333 = phi ptr [ %i.be, %.critedge6 ], [ %.6.ph342554, %.critedge6.lr.ph.split ]
   %i.be = getelementptr inbounds nuw i8, ptr %.6297333, i64 1 ; 4 uses
   %i.bf = load i8, ptr %i.be, align 1, !tbaa !24  ; 4 uses
-  %5 = sext i8 %i.bf to i32
-  %isdigittmp214 = add nsw i32 %5, -48            ; 2 uses
-  %isdigit215 = icmp ult i32 %isdigittmp214, 10
+  %11 = add i8 %i.bf, -48
+  %isdigit215 = icmp ult i8 %11, 10
   %i.bg = icmp eq i8 %i.bf, 95                    ; 2 uses
   %or.cond239 = or i1 %i.bg, %isdigit215
   br i1 %or.cond239, label %.critedge6, label %.outer247._crit_edge, !llvm.loop !13
 
 .outer247:                                        ; preds = %.critedge6, %.critedge6.lr.ph.split
   %.6.lcssa259 = phi ptr [ %.6.ph342554, %.critedge6.lr.ph.split ], [ %i.be, %.critedge6 ]
-  %.lcssa258 = phi i8 [ %i.bq, %.critedge6.lr.ph.split ], [ %i.bf, %.critedge6 ]
-  %isdigittmp214.lcssa256 = phi i32 [ %isdigittmp214294345551, %.critedge6.lr.ph.split ], [ %isdigittmp214, %.critedge6 ]
-  %6 = sitofp i32 %isdigittmp214.lcssa256 to double
-  %i.bh = tail call double @llvm.fmuladd.f64(double %.1177.ph340556, double 1.000000e+01, double %6) ; 3 uses
+  %.lcssa258 = phi i8 [ %i.bq, %.critedge6.lr.ph.split ], [ %i.bf, %.critedge6 ] ; 2 uses
+  %12 = zext nneg i8 %.lcssa258 to i32
+  %13 = add nsw i32 %12, -48
+  %14 = uitofp nneg i32 %13 to double
+  %i.bh = tail call double @llvm.fmuladd.f64(double %.1177.ph340556, double 1.000000e+01, double %14) ; 3 uses
   %.not226 = icmp eq i8 %.lcssa258, 48
   %spec.select240 = select i1 %.not226, i32 %.0172.ph341555, i32 1 ; 3 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %.6.lcssa259, i64 1 ; 4 uses
   %i.bj = add i32 %.1163.ph343553, 1              ; 2 uses
   %i.bk = add nuw i32 %.0161.ph344552, 1          ; 3 uses
   %i.bl = load i8, ptr %i.bi, align 1, !tbaa !24  ; 4 uses
-  %7 = sext i8 %i.bl to i32
-  %isdigittmp214294 = add nsw i32 %7, -48         ; 2 uses
-  %isdigit215295 = icmp ult i32 %isdigittmp214294, 10
+  %15 = add i8 %i.bl, -48
+  %isdigit215295 = icmp ult i8 %15, 10
   %i.bm = icmp eq i8 %i.bl, 95                    ; 2 uses
   %or.cond239296 = or i1 %i.bm, %isdigit215295
   br i1 %or.cond239296, label %.critedge6.lr.ph, label %.outer247._crit_edge, !llvm.loop !13
@@ -362,9 +361,8 @@ bb.aj:                                            ; preds = %bb.ai
   %.6297.us = phi ptr [ %.6.ph342.lcssa, %.critedge6.lr.ph.split.us ], [ %i.bn, %.critedge6.us ]
   %i.bn = getelementptr inbounds nuw i8, ptr %.6297.us, i64 1 ; 3 uses
   %i.bo = load i8, ptr %i.bn, align 1, !tbaa !24  ; 3 uses
-  %8 = sext i8 %i.bo to i32
-  %isdigittmp214.us = add nsw i32 %8, -48
-  %isdigit215.us = icmp ult i32 %isdigittmp214.us, 10
+  %16 = add i8 %i.bo, -48
+  %isdigit215.us = icmp ult i8 %16, 10
   %i.bp = icmp eq i8 %i.bo, 95
   %or.cond239.us = or i1 %i.bp, %isdigit215.us
   br i1 %or.cond239.us, label %.critedge6.us, label %.outer247._crit_edge, !llvm.loop !13
@@ -376,7 +374,6 @@ bb.aj:                                            ; preds = %bb.ai
   %.1163.ph343553 = phi i32 [ %i.bj, %.critedge6.lr.ph ], [ %.0162.ph.lcssa.fr, %.critedge6.lr.ph.preheader ] ; 2 uses
   %.0161.ph344552 = phi i32 [ %i.bk, %.critedge6.lr.ph ], [ 0, %.critedge6.lr.ph.preheader ] ; 2 uses
   %i.bq = phi i8 [ %i.bl, %.critedge6.lr.ph ], [ %i.ax, %.critedge6.lr.ph.preheader ]
-  %isdigittmp214294345551 = phi i32 [ %isdigittmp214294, %.critedge6.lr.ph ], [ %isdigittmp214294337, %.critedge6.lr.ph.preheader ]
   %i.br = phi i1 [ %i.bm, %.critedge6.lr.ph ], [ %i.bb, %.critedge6.lr.ph.preheader ]
   br i1 %i.br, label %.lr.ph, label %.outer247
 
@@ -449,9 +446,8 @@ bb.ap:                                            ; preds = %.preheader
   ]
 
 bb.aq:                                            ; preds = %bb.ap
-  %9 = sext i8 %i.ce to i32
-  %isdigittmp218 = add nsw i32 %9, -48
-  %isdigit219 = icmp ult i32 %isdigittmp218, 10
+  %17 = add i8 %i.ce, -48
+  %isdigit219 = icmp ult i8 %17, 10
   br i1 %isdigit219, label %bb.at, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
@@ -464,19 +460,18 @@ bb.as:                                            ; preds = %bb.ar
 
 bb.at:                                            ; preds = %bb.ap, %bb.ap, %bb.aq
   %.9 = phi ptr [ %.8, %bb.aq ], [ %i.cg, %bb.ap ], [ %i.cg, %bb.ap ] ; 3 uses
-  %i.ci = load i8, ptr %.9, align 1, !tbaa !24    ; 2 uses
-  %10 = sext i8 %i.ci to i32
-  %isdigittmp221352362 = add nsw i32 %10, -48     ; 2 uses
-  %isdigit222353363 = icmp ult i32 %isdigittmp221352362, 10
+  %i.ci = load i8, ptr %.9, align 1, !tbaa !24    ; 3 uses
+  %18 = add i8 %i.ci, -48
+  %isdigit222353363 = icmp ult i8 %18, 10
   %i.cj = icmp eq i8 %i.ci, 95                    ; 2 uses
   %or.cond241354364 = or i1 %i.cj, %isdigit222353363
   br i1 %or.cond241354364, label %.critedge11.lr.ph, label %.outer._crit_edge
 
 .critedge11.lr.ph:                                ; preds = %bb.at, %.outer
   %i.ck = phi i1 [ %i.cq, %.outer ], [ %i.cj, %bb.at ]
-  %isdigittmp221352367 = phi i32 [ %isdigittmp221352, %.outer ], [ %isdigittmp221352362, %bb.at ]
-  %.0165.ph366 = phi i32 [ %i.cp, %.outer ], [ 0, %bb.at ] ; 2 uses
-  %.10.ph365 = phi ptr [ %12, %.outer ], [ %.9, %bb.at ] ; 2 uses
+  %19 = phi i8 [ %24, %.outer ], [ %i.ci, %bb.at ]
+  %.0165.ph366 = phi i32 [ %22, %.outer ], [ 0, %bb.at ] ; 2 uses
+  %.10.ph365 = phi ptr [ %23, %.outer ], [ %.9, %bb.at ] ; 2 uses
   br i1 %i.ck, label %.lr.ph561, label %.outer
 
 .critedge11:                                      ; preds = %.lr.ph561
@@ -485,31 +480,31 @@ bb.at:                                            ; preds = %bb.ap, %bb.ap, %bb.
 .lr.ph561:                                        ; preds = %.critedge11.lr.ph, %.critedge11
   %.10355560 = phi ptr [ %i.cl, %.critedge11 ], [ %.10.ph365, %.critedge11.lr.ph ]
   %i.cl = getelementptr inbounds nuw i8, ptr %.10355560, i64 1 ; 4 uses
-  %i.cm = load i8, ptr %i.cl, align 1, !tbaa !24  ; 2 uses
-  %11 = sext i8 %i.cm to i32
-  %isdigittmp221 = add nsw i32 %11, -48           ; 2 uses
-  %isdigit222 = icmp ult i32 %isdigittmp221, 10
+  %i.cm = load i8, ptr %i.cl, align 1, !tbaa !24  ; 3 uses
+  %20 = add i8 %i.cm, -48
+  %isdigit222 = icmp ult i8 %20, 10
   %i.cn = icmp eq i8 %i.cm, 95                    ; 2 uses
   %or.cond241 = or i1 %i.cn, %isdigit222
   br i1 %or.cond241, label %.critedge11, label %.outer._crit_edge, !llvm.loop !15
 
 .outer:                                           ; preds = %.critedge11, %.critedge11.lr.ph
-  %isdigittmp221356.lcssa = phi i32 [ %isdigittmp221352367, %.critedge11.lr.ph ], [ %isdigittmp221, %.critedge11 ]
+  %.lcssa480 = phi i8 [ %19, %.critedge11.lr.ph ], [ %i.cm, %.critedge11 ]
   %.10355.lcssa = phi ptr [ %.10.ph365, %.critedge11.lr.ph ], [ %i.cl, %.critedge11 ]
+  %21 = zext nneg i8 %.lcssa480 to i32
   %i.co = mul nsw i32 %.0165.ph366, 10
-  %i.cp = add nsw i32 %isdigittmp221356.lcssa, %i.co ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %.10355.lcssa, i64 1 ; 3 uses
-  %13 = load i8, ptr %12, align 1, !tbaa !24      ; 2 uses
-  %14 = sext i8 %13 to i32
-  %isdigittmp221352 = add nsw i32 %14, -48        ; 2 uses
-  %isdigit222353 = icmp ult i32 %isdigittmp221352, 10
-  %i.cq = icmp eq i8 %13, 95                      ; 2 uses
+  %i.cp = add i32 %i.co, -48
+  %22 = add i32 %i.cp, %21                        ; 2 uses
+  %23 = getelementptr inbounds nuw i8, ptr %.10355.lcssa, i64 1 ; 3 uses
+  %24 = load i8, ptr %23, align 1, !tbaa !24      ; 3 uses
+  %25 = add i8 %24, -48
+  %isdigit222353 = icmp ult i8 %25, 10
+  %i.cq = icmp eq i8 %24, 95                      ; 2 uses
   %or.cond241354 = or i1 %i.cq, %isdigit222353
   br i1 %or.cond241354, label %.critedge11.lr.ph, label %.outer._crit_edge, !llvm.loop !15
 
 .outer._crit_edge:                                ; preds = %.outer, %.lr.ph561, %bb.at
-  %.0165.ph.lcssa = phi i32 [ %.0165.ph366, %.lr.ph561 ], [ 0, %bb.at ], [ %i.cp, %.outer ] ; 2 uses
-  %.10.lcssa = phi ptr [ %i.cl, %.lr.ph561 ], [ %.9, %bb.at ], [ %12, %.outer ]
+  %.0165.ph.lcssa = phi i32 [ %.0165.ph366, %.lr.ph561 ], [ 0, %bb.at ], [ %22, %.outer ] ; 2 uses
+  %.10.lcssa = phi ptr [ %i.cl, %.lr.ph561 ], [ %.9, %bb.at ], [ %23, %.outer ]
   %i.cr = sub nsw i32 0, %.0165.ph.lcssa
   %spec.select242 = select i1 %i.ch, i32 %i.cr, i32 %.0165.ph.lcssa
   %i.cs = add nsw i32 %spec.select242, %.0174

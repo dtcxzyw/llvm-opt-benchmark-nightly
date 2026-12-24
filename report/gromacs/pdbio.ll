@@ -202,9 +202,8 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   %i.ay = load i8, ptr %i.k, align 1, !tbaa !15
-  %13 = sext i8 %i.ay to i32
-  %isdigittmp = add nsw i32 %13, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %13 = add i8 %i.ay, -48
+  %isdigit = icmp ult i8 %13, 10
   br i1 %isdigit, label %bb.aa, label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
@@ -446,13 +445,13 @@ bb.aa:                                            ; preds = %_ZNSt7__cxx1112basi
 .lr.ph:                                           ; preds = %bb.aa, %.critedge2
   %.046183 = phi i64 [ %i.dm, %.critedge2 ], [ 0, %bb.aa ] ; 3 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.d, i64 %.046183
-  %i.dj = load i8, ptr %i.di, align 1, !tbaa !15
-  %i.dk = sext i8 %i.dj to i32                    ; 2 uses
+  %i.dj = load i8, ptr %i.di, align 1, !tbaa !15  ; 2 uses
+  %i.dk = sext i8 %i.dj to i32
   %i.dl = call i32 @isspace(i32 noundef %i.dk) #28
   %.not61 = icmp ne i32 %i.dl, 0
-  %isdigittmp62 = add nsw i32 %i.dk, -48
-  %isdigit63 = icmp ult i32 %isdigittmp62, 10
-  %or.cond = select i1 %.not61, i1 true, i1 %isdigit63
+  %14 = add i8 %i.dj, -48
+  %isdigit63 = icmp ult i8 %14, 10
+  %or.cond = or i1 %.not61, %isdigit63
   br i1 %or.cond, label %.critedge2, label %._crit_edge
 
 .critedge2:                                       ; preds = %.lr.ph
@@ -855,9 +854,8 @@ bb.a:
   br i1 %i.d, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = sext i8 %i.c to i32
-  %isdigittmp = add nsw i32 %1, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %1 = add i8 %i.c, -48
+  %isdigit = icmp ult i8 %1, 10
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 1
   %i.f = load i8, ptr %i.e, align 1
   %i.g = icmp eq i8 %i.f, 72
@@ -888,9 +886,8 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr i8, ptr %i.a, i64 %i.e
   %i.g = getelementptr i8, ptr %i.f, i64 -1
   %i.h = load i8, ptr %i.g, align 1, !tbaa !15
-  %1 = sext i8 %i.h to i32
-  %isdigittmp = add nsw i32 %1, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %1 = add i8 %i.h, -48
+  %isdigit = icmp ult i8 %1, 10
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a

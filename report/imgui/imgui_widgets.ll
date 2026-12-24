@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %struct.ImGuiDataTypeStorage, align 1 ; 5 uses
   %i.b = alloca [32 x i8], align 16               ; 8 uses
   %i.c = alloca i32, align 4                      ; 8 uses
-  %i.d = sext i32 %1 to i64                       ; 3 uses
+  %i.d = sext i32 %1 to i64                       ; 2 uses
   %i.e = getelementptr inbounds [32 x i8], ptr @_ZL13GDataTypeInfo, i64 %i.d ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #39
   %i.f = load i64, ptr %i.e, align 16, !tbaa !355 ; 4 uses
@@ -443,8 +443,8 @@ bb.w:                                             ; preds = %.sink.split, %_Z32I
   %.034 = phi ptr [ %i.b, %_Z32ImParseFormatSanitizeForScanningPKcPcm.exit ], [ %i.az, %.sink.split ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #39
   store i32 0, ptr %i.c, align 4, !tbaa !208
-  %6 = add nsw i64 %i.d, -4
-  %i.ba = icmp ult i64 %6, 6
+  %6 = add i32 %1, -4
+  %i.ba = icmp ult i32 %6, 6
   %i.bb = select i1 %i.ba, ptr %2, ptr %i.c
   %i.bc = call i32 (ptr, ptr, ...) @__isoc23_sscanf(ptr noundef nonnull %.035, ptr noundef %.034, ptr noundef %i.bb) #39
   %i.bd = icmp slt i32 %i.bc, 1

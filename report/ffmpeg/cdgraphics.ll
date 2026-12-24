@@ -205,7 +205,7 @@ bb.a:
   %.092 = select i1 %i.aa, i32 %i.ab, i32 %i.z    ; 2 uses
   %i.ac = icmp eq i8 %i.q, 1
   %i.ad = add nsw i32 %.092, 12
-  %.1 = select i1 %i.ac, i32 %i.ad, i32 %.092     ; 12 uses
+  %.1 = select i1 %i.ac, i32 %i.ad, i32 %.092     ; 13 uses
   %i.ae = icmp eq i32 %i.m, 2
   %i.af = add nsw i32 %i.w, -6
   %.093 = select i1 %i.ae, i32 %i.af, i32 %i.w    ; 2 uses
@@ -438,7 +438,7 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph.i.i98
 
 .lr.ph.i16.i103:                                  ; preds = %bb.g
   %i.ee = sext i32 %i.dl to i64                   ; 9 uses
-  %i.ef = sext i32 %i.aq to i64                   ; 4 uses
+  %i.ef = sext i32 %i.aq to i64                   ; 3 uses
   %i.eg = sub nsw i64 0, %i.ef
   %xtraiter168 = and i64 %i.eg, 7                 ; 2 uses
   %lcmp.mod169.not = icmp eq i64 %xtraiter168, 0
@@ -457,9 +457,8 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph.i.i98
 
 .prol.loopexit167:                                ; preds = %.prol.preheader166, %.lr.ph.i16.i103
   %indvars.iv.i17.i104.unr = phi i64 [ %i.ef, %.lr.ph.i16.i103 ], [ %indvars.iv.next.i18.i105.prol, %.prol.preheader166 ]
-  %4 = add nsw i64 %i.ef, -209
-  %5 = icmp ult i64 %4, 7
-  br i1 %5, label %cdg_fill_wrapper.exit, label %.lr.ph.i16.i103.new
+  %4 = icmp ugt i32 %.1, -8
+  br i1 %4, label %cdg_fill_wrapper.exit, label %.lr.ph.i16.i103.new
 
 .lr.ph.i16.i103.new:                              ; preds = %.prol.loopexit167, %.lr.ph.i16.i103.new
   %indvars.iv.i17.i104 = phi i64 [ %indvars.iv.next.i18.i105.7, %.lr.ph.i16.i103.new ], [ %indvars.iv.i17.i104.unr, %.prol.loopexit167 ] ; 9 uses

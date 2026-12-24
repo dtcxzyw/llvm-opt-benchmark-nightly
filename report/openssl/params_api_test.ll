@@ -204,10 +204,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -6
-  %i.f = icmp ult i64 %2, 8
+  %2 = add i32 %0, -6
+  %i.f = icmp ult i32 %2, 8
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -282,10 +282,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -10
-  %i.f = icmp ult i64 %2, 4
+  %2 = add i32 %0, -10
+  %i.f = icmp ult i32 %2, 4
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -360,10 +360,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -6
-  %i.f = icmp ult i64 %2, 8
+  %2 = add i32 %0, -6
+  %i.f = icmp ult i32 %2, 8
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -438,10 +438,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -10
-  %i.f = icmp ult i64 %2, 4
+  %2 = add i32 %0, -10
+  %i.f = icmp ult i32 %2, 4
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -516,10 +516,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -6
-  %i.f = icmp ult i64 %2, 8
+  %2 = add i32 %0, -6
+  %i.f = icmp ult i32 %2, 8
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -594,10 +594,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -6
-  %i.f = icmp ult i64 %2, 8
+  %2 = add i32 %0, -6
+  %i.f = icmp ult i32 %2, 8
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -672,10 +672,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -10
-  %i.f = icmp ult i64 %2, 4
+  %2 = add i32 %0, -10
+  %i.f = icmp ult i32 %2, 4
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -750,10 +750,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -10
-  %i.f = icmp ult i64 %2, 4
+  %2 = add i32 %0, -10
+  %i.f = icmp ult i32 %2, 4
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -828,10 +828,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -10
-  %i.f = icmp ult i64 %2, 4
+  %2 = add i32 %0, -10
+  %i.f = icmp ult i32 %2, 4
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -906,10 +906,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #3
-  %i.d = sext i32 %0 to i64                       ; 2 uses
+  %i.d = sext i32 %0 to i64
   %i.e = getelementptr inbounds [32 x i8], ptr @raw_values, i64 %i.d ; 2 uses
-  %2 = add nsw i64 %i.d, -10
-  %i.f = icmp ult i64 %2, 4
+  %2 = add i32 %0, -10
+  %i.f = icmp ult i32 %2, 4
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a

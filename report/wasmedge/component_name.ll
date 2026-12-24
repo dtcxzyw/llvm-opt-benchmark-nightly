@@ -205,8 +205,8 @@ bb.a:
   %.03158 = phi i8 [ %.132, %bb.h ], [ 0, %bb.a ] ; 4 uses
   %.03457 = phi i8 [ %.135, %bb.h ], [ 0, %bb.a ] ; 3 uses
   %.03756 = phi i1 [ %.138, %bb.h ], [ true, %bb.a ] ; 4 uses
-  %i.b = load i8, ptr %.02860, align 1, !tbaa !16 ; 2 uses
-  %i.c = sext i8 %i.b to i32                      ; 3 uses
+  %i.b = load i8, ptr %.02860, align 1, !tbaa !16 ; 3 uses
+  %i.c = sext i8 %i.b to i32                      ; 2 uses
   %i.d = tail call i32 @islower(i32 noundef %i.c) #26
   %.not44 = icmp eq i32 %i.d, 0
   br i1 %.not44, label %bb.c, label %bb.b
@@ -225,8 +225,8 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.g, label %.critedge, label %bb.h
 
 bb.e:                                             ; preds = %bb.c
-  %isdigittmp = add nsw i32 %i.c, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %2 = add i8 %i.b, -48
+  %isdigit = icmp ult i8 %2, 10
   %i.h = trunc nuw i8 %.03457 to i1               ; 2 uses
   br i1 %isdigit, label %bb.f, label %bb.g
 
@@ -355,8 +355,8 @@ bb.b:                                             ; preds = %_ZNSt11char_traitsI
   %.03158.i = phi i8 [ %.132.i, %bb.i ], [ 0, %bb.b ] ; 4 uses
   %.03457.i = phi i8 [ %.135.i, %bb.i ], [ 0, %bb.b ] ; 3 uses
   %.03756.i = phi i1 [ %.138.i, %bb.i ], [ true, %bb.b ] ; 4 uses
-  %i.r = load i8, ptr %.02860.i, align 1, !tbaa !16 ; 2 uses
-  %i.s = sext i8 %i.r to i32                      ; 3 uses
+  %i.r = load i8, ptr %.02860.i, align 1, !tbaa !16 ; 3 uses
+  %i.s = sext i8 %i.r to i32                      ; 2 uses
   %i.t = tail call i32 @islower(i32 noundef %i.s) #26
   %.not44.i = icmp eq i32 %i.t, 0
   br i1 %.not44.i, label %bb.d, label %bb.c
@@ -375,8 +375,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.w, label %_ZN8WasmEdge9Validator13isKebabStringESt17basic_string_viewIcSt11char_traitsIcEE.exit.thread, label %bb.i
 
 bb.f:                                             ; preds = %bb.d
-  %isdigittmp.i = add nsw i32 %i.s, -48
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %32 = add i8 %i.r, -48
+  %isdigit.i = icmp ult i8 %32, 10
   %i.x = trunc nuw i8 %.03457.i to i1             ; 2 uses
   br i1 %isdigit.i, label %bb.g, label %bb.h
 
@@ -779,8 +779,8 @@ bb.e:                                             ; preds = %_ZNKSt17basic_strin
   %.03158.i = phi i8 [ %.132.i, %bb.l ], [ 0, %bb.e ] ; 4 uses
   %.03457.i = phi i8 [ %.135.i, %bb.l ], [ 0, %bb.e ] ; 3 uses
   %.03756.i = phi i1 [ %.138.i, %bb.l ], [ true, %bb.e ] ; 4 uses
-  %i.s = load i8, ptr %.02860.i, align 1, !tbaa !16 ; 2 uses
-  %i.t = sext i8 %i.s to i32                      ; 3 uses
+  %i.s = load i8, ptr %.02860.i, align 1, !tbaa !16 ; 3 uses
+  %i.t = sext i8 %i.s to i32                      ; 2 uses
   %i.u = tail call i32 @islower(i32 noundef %i.t) #26
   %.not44.i = icmp eq i32 %i.u, 0
   br i1 %.not44.i, label %bb.g, label %bb.f
@@ -799,8 +799,8 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.x, label %_ZN8WasmEdge9Validator13isKebabStringESt17basic_string_viewIcSt11char_traitsIcEE.exit.thread, label %bb.l
 
 bb.i:                                             ; preds = %bb.g
-  %isdigittmp.i = add nsw i32 %i.t, -48
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %6 = add i8 %i.s, -48
+  %isdigit.i = icmp ult i8 %6, 10
   %i.y = trunc nuw i8 %.03457.i to i1             ; 2 uses
   br i1 %isdigit.i, label %bb.j, label %bb.k
 
@@ -845,8 +845,8 @@ bb.m:                                             ; preds = %_ZN8WasmEdge9Valida
   %.03158.i16 = phi i8 [ %.132.i22, %bb.t ], [ 0, %bb.m ] ; 4 uses
   %.03457.i17 = phi i8 [ %.135.i21, %bb.t ], [ 0, %bb.m ] ; 3 uses
   %.03756.i18 = phi i1 [ %.138.i20, %bb.t ], [ true, %bb.m ] ; 4 uses
-  %i.ag = load i8, ptr %.02860.i14, align 1, !tbaa !16 ; 2 uses
-  %i.ah = sext i8 %i.ag to i32                    ; 3 uses
+  %i.ag = load i8, ptr %.02860.i14, align 1, !tbaa !16 ; 3 uses
+  %i.ah = sext i8 %i.ag to i32                    ; 2 uses
   %i.ai = tail call i32 @islower(i32 noundef %i.ah) #26
   %.not44.i19 = icmp eq i32 %i.ai, 0
   br i1 %.not44.i19, label %bb.o, label %bb.n
@@ -865,8 +865,8 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.al, label %_ZN8WasmEdge9Validator13isKebabStringESt17basic_string_viewIcSt11char_traitsIcEE.exit.thread, label %bb.t
 
 bb.q:                                             ; preds = %bb.o
-  %isdigittmp.i28 = add nsw i32 %i.ah, -48
-  %isdigit.i29 = icmp ult i32 %isdigittmp.i28, 10
+  %7 = add i8 %i.ag, -48
+  %isdigit.i29 = icmp ult i8 %7, 10
   %i.am = trunc nuw i8 %.03457.i17 to i1          ; 2 uses
   br i1 %isdigit.i29, label %bb.r, label %bb.s
 
@@ -1232,9 +1232,8 @@ bb.b:                                             ; preds = %.preheader.preheade
   %.010.i = phi i64 [ %i.g, %bb.c ], [ 1, %bb.b ] ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 %.010.i
   %i.f = load i8, ptr %i.e, align 1, !tbaa !16
-  %2 = sext i8 %i.f to i32
-  %isdigittmp.i = add nsw i32 %2, -48
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %2 = add i8 %i.f, -48
+  %isdigit.i = icmp ult i8 %2, 10
   br i1 %isdigit.i, label %bb.c, label %_ZN8WasmEdge9Validator12_GLOBAL__N_112parseNumericESt17basic_string_viewIcSt11char_traitsIcEE.exit
 
 bb.c:                                             ; preds = %.lr.ph.i
@@ -1281,9 +1280,8 @@ bb.f:                                             ; preds = %bb.e
   %.010.i.1 = phi i64 [ %i.r, %bb.g ], [ 1, %bb.f ] ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.sroa.21.1, i64 %.010.i.1
   %i.q = load i8, ptr %i.p, align 1, !tbaa !16
-  %3 = sext i8 %i.q to i32
-  %isdigittmp.i.1 = add nsw i32 %3, -48
-  %isdigit.i.1 = icmp ult i32 %isdigittmp.i.1, 10
+  %3 = add i8 %i.q, -48
+  %isdigit.i.1 = icmp ult i8 %3, 10
   br i1 %isdigit.i.1, label %bb.g, label %_ZN8WasmEdge9Validator12_GLOBAL__N_112parseNumericESt17basic_string_viewIcSt11char_traitsIcEE.exit.1
 
 bb.g:                                             ; preds = %.lr.ph.i.1
@@ -1332,9 +1330,8 @@ bb.j:                                             ; preds = %bb.i
   %.010.i.2 = phi i64 [ %i.ac, %bb.k ], [ 1, %.preheader.i.2 ] ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.21.1.1, i64 %.010.i.2
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !16
-  %4 = sext i8 %i.ab to i32
-  %isdigittmp.i.2 = add nsw i32 %4, -48
-  %isdigit.i.2 = icmp ult i32 %isdigittmp.i.2, 10
+  %4 = add i8 %i.ab, -48
+  %isdigit.i.2 = icmp ult i8 %4, 10
   br i1 %isdigit.i.2, label %bb.k, label %_ZN8WasmEdge9Validator12_GLOBAL__N_112parseNumericESt17basic_string_viewIcSt11char_traitsIcEE.exit.2
 
 bb.k:                                             ; preds = %.lr.ph.i.2
@@ -1737,17 +1734,17 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.critedge
   %.01330 = phi ptr [ %i.i, %.critedge ], [ %1, %.lr.ph.preheader ] ; 2 uses
-  %i.f = load i8, ptr %.01330, align 1, !tbaa !16 ; 2 uses
+  %i.f = load i8, ptr %.01330, align 1, !tbaa !16 ; 3 uses
   %.not16 = icmp eq i8 %i.f, 45
   br i1 %.not16, label %.critedge, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph
-  %i.g = sext i8 %i.f to i32                      ; 2 uses
+  %i.g = sext i8 %i.f to i32
   %i.h = tail call i32 @islower(i32 noundef %i.g) #26
   %.not17 = icmp ne i32 %i.h, 0
-  %isdigittmp = add nsw i32 %i.g, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
-  %or.cond = select i1 %.not17, i1 true, i1 %isdigit
+  %2 = add i8 %i.f, -48
+  %isdigit = icmp ult i8 %2, 10
+  %or.cond = or i1 %isdigit, %.not17
   br i1 %or.cond, label %.critedge, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit
 
 .critedge:                                        ; preds = %bb.c, %.lr.ph
@@ -1853,8 +1850,8 @@ bb.b:                                             ; preds = %.lr.ph
   %.03158.i = phi i8 [ %.132.i, %bb.i ], [ 0, %._crit_edge ] ; 4 uses
   %.03457.i = phi i8 [ %.135.i, %bb.i ], [ 0, %._crit_edge ] ; 3 uses
   %.03756.i = phi i1 [ %.138.i, %bb.i ], [ true, %._crit_edge ] ; 4 uses
-  %i.n = load i8, ptr %.02860.i, align 1, !tbaa !16 ; 2 uses
-  %i.o = sext i8 %i.n to i32                      ; 3 uses
+  %i.n = load i8, ptr %.02860.i, align 1, !tbaa !16 ; 3 uses
+  %i.o = sext i8 %i.n to i32                      ; 2 uses
   %i.p = tail call i32 @islower(i32 noundef %i.o) #26
   %.not44.i = icmp eq i32 %i.p, 0
   br i1 %.not44.i, label %bb.d, label %bb.c
@@ -1873,8 +1870,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.s, label %_ZN8WasmEdge9Validator13isKebabStringESt17basic_string_viewIcSt11char_traitsIcEE.exit, label %bb.i
 
 bb.f:                                             ; preds = %bb.d
-  %isdigittmp.i = add nsw i32 %i.o, -48
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %2 = add i8 %i.n, -48
+  %isdigit.i = icmp ult i8 %2, 10
   %i.t = trunc nuw i8 %.03457.i to i1             ; 2 uses
   br i1 %isdigit.i, label %bb.g, label %bb.h
 
@@ -1936,9 +1933,8 @@ bb.a:
   %.010.i.i = phi i64 [ %i.f, %bb.b ], [ 1, %.preheader.i.i ] ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.sroa.7.022.i, i64 %.010.i.i
   %i.e = load i8, ptr %i.d, align 1, !tbaa !16
-  %2 = sext i8 %i.e to i32
-  %isdigittmp.i.i = add nsw i32 %2, -48
-  %isdigit.i.i = icmp ult i32 %isdigittmp.i.i, 10
+  %2 = add i8 %i.e, -48
+  %isdigit.i.i = icmp ult i8 %2, 10
   br i1 %isdigit.i.i, label %bb.b, label %_ZN8WasmEdge9Validator12_GLOBAL__N_114isCanonVersionESt17basic_string_viewIcSt11char_traitsIcEE.exit
 
 bb.b:                                             ; preds = %.lr.ph.i.i
@@ -2341,33 +2337,29 @@ bb.b:                                             ; preds = %.lr.ph.us
   %.050.i.i.i.i.us = phi i64 [ %i.aa, %bb.f ], [ %i.t, %.lr.ph.preheader.i.i.i.i.us ] ; 2 uses
   %.02949.i.i.i.i.us = phi ptr [ %i.z, %bb.f ], [ %i.d, %.lr.ph.preheader.i.i.i.i.us ] ; 9 uses
   %.029.val32.i.i.i.i.us = load i8, ptr %.02949.i.i.i.i.us, align 1, !tbaa !16
-  %3 = sext i8 %.029.val32.i.i.i.i.us to i32
-  %4 = add nsw i32 %3, -58
-  %isdigit.i.i.i.i.i.i.us = icmp ult i32 %4, -10
+  %3 = add i8 %.029.val32.i.i.i.i.us, -58
+  %isdigit.i.i.i.i.i.i.us = icmp ult i8 %3, -10
   br i1 %isdigit.i.i.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us", label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.i.us
   %i.w = getelementptr inbounds nuw i8, ptr %.02949.i.i.i.i.us, i64 1
   %.val31.i.i.i.i.us = load i8, ptr %i.w, align 1, !tbaa !16
-  %5 = sext i8 %.val31.i.i.i.i.us to i32
-  %6 = add nsw i32 %5, -58
-  %isdigit.i.i33.i.i.i.i.us = icmp ult i32 %6, -10
+  %4 = add i8 %.val31.i.i.i.i.us, -58
+  %isdigit.i.i33.i.i.i.i.us = icmp ult i8 %4, -10
   br i1 %isdigit.i.i33.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us.loopexit.split.loop.exit115", label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %.02949.i.i.i.i.us, i64 2
   %.val30.i.i.i.i.us = load i8, ptr %i.x, align 1, !tbaa !16
-  %7 = sext i8 %.val30.i.i.i.i.us to i32
-  %8 = add nsw i32 %7, -58
-  %isdigit.i.i34.i.i.i.i.us = icmp ult i32 %8, -10
+  %5 = add i8 %.val30.i.i.i.i.us, -58
+  %isdigit.i.i34.i.i.i.i.us = icmp ult i8 %5, -10
   br i1 %isdigit.i.i34.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us.loopexit.split.loop.exit117", label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.y = getelementptr inbounds nuw i8, ptr %.02949.i.i.i.i.us, i64 3
   %.val.i.i.i.i.us = load i8, ptr %i.y, align 1, !tbaa !16
-  %9 = sext i8 %.val.i.i.i.i.us to i32
-  %10 = add nsw i32 %9, -58
-  %isdigit.i.i35.i.i.i.i.us = icmp ult i32 %10, -10
+  %6 = add i8 %.val.i.i.i.i.us, -58
+  %isdigit.i.i35.i.i.i.i.us = icmp ult i8 %6, -10
   br i1 %isdigit.i.i35.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us.loopexit.split.loop.exit119", label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -2388,9 +2380,8 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i.i.us
   %.029.val.i.i.i.i.us = load i8, ptr %.029.lcssa.i.i.i.i.us, align 1, !tbaa !16
-  %11 = sext i8 %.029.val.i.i.i.i.us to i32
-  %12 = add nsw i32 %11, -58
-  %isdigit.i.i36.i.i.i.i.us = icmp ult i32 %12, -10
+  %7 = add i8 %.029.val.i.i.i.i.us, -58
+  %isdigit.i.i36.i.i.i.i.us = icmp ult i8 %7, -10
   br i1 %isdigit.i.i36.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us", label %bb.h
 
 bb.h:                                             ; preds = %bb.g
@@ -2400,9 +2391,8 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.h, %._crit_edge.i.i.i.i.us
   %.1.i.i.i.i.us = phi ptr [ %i.ad, %bb.h ], [ %.029.lcssa.i.i.i.i.us, %._crit_edge.i.i.i.i.us ] ; 3 uses
   %.1.val.i.i.i.i.us = load i8, ptr %.1.i.i.i.i.us, align 1, !tbaa !16
-  %13 = sext i8 %.1.val.i.i.i.i.us to i32
-  %14 = add nsw i32 %13, -58
-  %isdigit.i.i37.i.i.i.i.us = icmp ult i32 %14, -10
+  %8 = add i8 %.1.val.i.i.i.i.us, -58
+  %isdigit.i.i37.i.i.i.i.us = icmp ult i8 %8, -10
   br i1 %isdigit.i.i37.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us", label %bb.j
 
 bb.j:                                             ; preds = %bb.i
@@ -2412,9 +2402,8 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j, %._crit_edge.i.i.i.i.us
   %.2.i.i.i.i.us = phi ptr [ %i.ae, %bb.j ], [ %.029.lcssa.i.i.i.i.us, %._crit_edge.i.i.i.i.us ] ; 2 uses
   %.2.val.i.i.i.i.us = load i8, ptr %.2.i.i.i.i.us, align 1, !tbaa !16
-  %15 = sext i8 %.2.val.i.i.i.i.us to i32
-  %16 = add nsw i32 %15, -58
-  %isdigit.i.i38.i.i.i.i.us = icmp ult i32 %16, -10
+  %9 = add i8 %.2.val.i.i.i.i.us, -58
+  %isdigit.i.i38.i.i.i.i.us = icmp ult i8 %9, -10
   br i1 %isdigit.i.i38.i.i.i.i.us, label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.us", label %"_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.thread.us"
 
 "_ZSt6all_ofIPKcZN8WasmEdge9Validator12_GLOBAL__N_119isPreReleaseOrBuildESt17basic_string_viewIcSt11char_traitsIcEEbE3$_0EbT_SA_T0_.exit.thread.us": ; preds = %bb.k, %._crit_edge.i.i.i.i.us

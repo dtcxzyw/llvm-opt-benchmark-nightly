@@ -205,8 +205,8 @@ sinfl_decode.exit234:                             ; preds = %bb.ax, %bb.ay
   %i.qu = getelementptr inbounds nuw [2 x i8], ptr @sinfl_decompress.dbase, i64 %i.qj
   %i.qv = load i16, ptr %i.qu, align 2
   %i.qw = sext i16 %i.qv to i32
-  %i.qx = add nsw i32 %i.qq, %i.qw                ; 5 uses
-  %i.qy = sext i32 %i.qx to i64                   ; 3 uses
+  %i.qx = add nsw i32 %i.qq, %i.qw                ; 7 uses
+  %i.qy = sext i32 %i.qx to i64
   %i.qz = sub nsw i64 0, %i.qy
   %i.ra = getelementptr inbounds i8, ptr %.3156, i64 %i.qz ; 10 uses
   %i.rb = ptrtoint ptr %.3156 to i64              ; 10 uses
@@ -336,9 +336,9 @@ iter.check:                                       ; preds = %bb.bc
   %i.tj = add i64 %umax, -2
   %i.tk = sub i64 %i.tj, %i.rb                    ; 7 uses
   %min.iters.check478 = icmp ult i64 %i.tk, 8
-  %5 = add nsw i64 %i.qy, -1
-  %diff.check480 = icmp ult i64 %5, 31
-  %or.cond542 = select i1 %min.iters.check478, i1 true, i1 %diff.check480
+  %5 = add i32 %i.qx, -1
+  %diff.check480 = icmp ult i32 %5, 31
+  %or.cond542 = or i1 %min.iters.check478, %diff.check480
   br i1 %or.cond542, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
@@ -425,9 +425,9 @@ iter.check522:                                    ; preds = %bb.az
   %i.ug = add i64 %umax504, -2
   %i.uh = sub i64 %i.ug, %i.rb                    ; 7 uses
   %min.iters.check506 = icmp ult i64 %i.uh, 8
-  %6 = add nsw i64 %i.qy, -1
-  %diff.check508 = icmp ult i64 %6, 31
-  %or.cond543 = select i1 %min.iters.check506, i1 true, i1 %diff.check508
+  %6 = add i32 %i.qx, -1
+  %diff.check508 = icmp ult i32 %6, 31
+  %or.cond543 = or i1 %min.iters.check506, %diff.check508
   br i1 %or.cond543, label %vec.epilog.scalar.ph524.preheader, label %vector.main.loop.iter.check509
 
 vector.main.loop.iter.check509:                   ; preds = %iter.check522

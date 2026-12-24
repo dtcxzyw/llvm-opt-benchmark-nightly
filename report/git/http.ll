@@ -204,15 +204,15 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.e, %.lr.ph.i
-  %i.e = phi i8 [ %i.b, %.lr.ph.i ], [ %i.r, %bb.e ] ; 2 uses
+  %i.e = phi i8 [ %i.b, %.lr.ph.i ], [ %i.r, %bb.e ] ; 3 uses
   %.09.i = phi ptr [ %i.a, %.lr.ph.i ], [ %i.q, %bb.e ]
-  %i.f = sext i8 %i.e to i32                      ; 3 uses
+  %i.f = sext i8 %i.e to i32                      ; 2 uses
   %i.g = and i32 %i.f, -33
   %i.h = add nsw i32 %i.g, -65
   %or.cond21.i.i = icmp ult i32 %i.h, 26
-  %5 = add nsw i32 %i.f, -45
-  %or.cond11.i.i = icmp ult i32 %5, 13
-  %or.cond22.not.i.not.i = select i1 %or.cond21.i.i, i1 true, i1 %or.cond11.i.i
+  %5 = add i8 %i.e, -45
+  %or.cond11.i.i = icmp ult i8 %5, 13
+  %or.cond22.not.i.not.i = or i1 %or.cond11.i.i, %or.cond21.i.i
   br i1 %or.cond22.not.i.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b

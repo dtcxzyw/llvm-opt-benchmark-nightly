@@ -202,15 +202,15 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.w
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bd, i64 1
-  %i.bi = load i8, ptr %i.bh, align 1, !tbaa !17
-  %i.bj = sext i8 %i.bi to i32                    ; 5 uses
+  %i.bi = load i8, ptr %i.bh, align 1, !tbaa !17  ; 3 uses
+  %i.bj = sext i8 %i.bi to i32                    ; 3 uses
   %i.bk = add nsw i32 %i.bj, -48                  ; 2 uses
   %or.cond.i271 = icmp ult i32 %i.bk, 10
   br i1 %or.cond.i271, label %to_digit.exit276, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %5 = add nsw i32 %i.bj, -65
-  %or.cond3.i272 = icmp ult i32 %5, 26
+  %5 = add i8 %i.bi, -65
+  %or.cond3.i272 = icmp ult i8 %5, 26
   br i1 %or.cond3.i272, label %bb.z, label %bb.aa
 
 bb.z:                                             ; preds = %bb.y
@@ -218,8 +218,8 @@ bb.z:                                             ; preds = %bb.y
   br label %to_digit.exit276
 
 bb.aa:                                            ; preds = %bb.y
-  %6 = add nsw i32 %i.bj, -97
-  %or.cond5.i273 = icmp ult i32 %6, 26
+  %6 = add i8 %i.bi, -97
+  %or.cond5.i273 = icmp ult i8 %6, 26
   %i.bm = add nsw i32 %i.bj, -87
   %spec.select.i274 = select i1 %or.cond5.i273, i32 %i.bm, i32 36
   br label %to_digit.exit276
@@ -300,15 +300,15 @@ bb.ak:                                            ; preds = %bb.aj
 
 bb.al:                                            ; preds = %bb.ak
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cd, i64 1
-  %i.ch = load i8, ptr %i.cg, align 1, !tbaa !17
-  %i.ci = sext i8 %i.ch to i32                    ; 5 uses
+  %i.ch = load i8, ptr %i.cg, align 1, !tbaa !17  ; 3 uses
+  %i.ci = sext i8 %i.ch to i32                    ; 3 uses
   %i.cj = add nsw i32 %i.ci, -48                  ; 2 uses
   %or.cond.i277 = icmp ult i32 %i.cj, 10
   br i1 %or.cond.i277, label %to_digit.exit282, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
-  %7 = add nsw i32 %i.ci, -65
-  %or.cond3.i278 = icmp ult i32 %7, 26
+  %7 = add i8 %i.ch, -65
+  %or.cond3.i278 = icmp ult i8 %7, 26
   br i1 %or.cond3.i278, label %bb.an, label %bb.ao
 
 bb.an:                                            ; preds = %bb.am
@@ -316,8 +316,8 @@ bb.an:                                            ; preds = %bb.am
   br label %to_digit.exit282
 
 bb.ao:                                            ; preds = %bb.am
-  %8 = add nsw i32 %i.ci, -97
-  %or.cond5.i279 = icmp ult i32 %8, 26
+  %8 = add i8 %i.ch, -97
+  %or.cond5.i279 = icmp ult i8 %8, 26
   %i.cl = add nsw i32 %i.ci, -87
   %spec.select.i280 = select i1 %or.cond5.i279, i32 %i.cl, i32 36
   br label %to_digit.exit282
@@ -342,7 +342,7 @@ bb.ar:                                            ; preds = %bb.aq
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %bb.ap, %to_digit.exit282, %bb.aj
-  %i.cp = phi i8 [ 46, %bb.ap ], [ %.pre420, %bb.ar ], [ 46, %to_digit.exit282 ], [ %i.cc, %bb.aj ]
+  %i.cp = phi i8 [ 46, %bb.ap ], [ %.pre420, %bb.ar ], [ 46, %to_digit.exit282 ], [ %i.cc, %bb.aj ] ; 3 uses
   %i.cq = phi ptr [ %i.cd, %bb.ap ], [ %i.co, %bb.ar ], [ %i.cd, %to_digit.exit282 ], [ %i.cd, %bb.aj ] ; 4 uses
   %.4 = phi i32 [ %.3, %bb.ap ], [ %.1173, %bb.ar ], [ %.3, %to_digit.exit282 ], [ %.3, %bb.aj ] ; 2 uses
   %i.cr = sext i8 %i.cp to i32                    ; 3 uses
@@ -353,15 +353,15 @@ bb.as:                                            ; preds = %bb.ar, %bb.ap, %to_
 
 bb.at:                                            ; preds = %bb.as
   %i.cu = getelementptr inbounds nuw i8, ptr %i.cq, i64 1 ; 4 uses
-  %i.cv = load i8, ptr %i.cu, align 1, !tbaa !17
-  %i.cw = sext i8 %i.cv to i32                    ; 5 uses
+  %i.cv = load i8, ptr %i.cu, align 1, !tbaa !17  ; 3 uses
+  %i.cw = sext i8 %i.cv to i32                    ; 3 uses
   %i.cx = add nsw i32 %i.cw, -48                  ; 2 uses
   %or.cond.i283 = icmp ult i32 %i.cx, 10
   br i1 %or.cond.i283, label %to_digit.exit288, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %9 = add nsw i32 %i.cw, -65
-  %or.cond3.i284 = icmp ult i32 %9, 26
+  %9 = add i8 %i.cv, -65
+  %or.cond3.i284 = icmp ult i8 %9, 26
   br i1 %or.cond3.i284, label %bb.av, label %bb.aw
 
 bb.av:                                            ; preds = %bb.au
@@ -369,8 +369,8 @@ bb.av:                                            ; preds = %bb.au
   br label %to_digit.exit288
 
 bb.aw:                                            ; preds = %bb.au
-  %10 = add nsw i32 %i.cw, -97
-  %or.cond5.i285 = icmp ult i32 %10, 26
+  %10 = add i8 %i.cv, -97
+  %or.cond5.i285 = icmp ult i8 %10, 26
   %i.cz = add nsw i32 %i.cw, -87
   %spec.select.i286 = select i1 %or.cond5.i285, i32 %i.cz, i32 36
   br label %to_digit.exit288
@@ -382,20 +382,21 @@ to_digit.exit288:                                 ; preds = %bb.at, %bb.av, %bb.
 
 bb.ax:                                            ; preds = %to_digit.exit288
   store ptr %i.cu, ptr %i.a, align 8, !tbaa !38
-  %.pre421 = load i8, ptr %i.cu, align 1, !tbaa !17
+  %.pre421 = load i8, ptr %i.cu, align 1, !tbaa !17 ; 2 uses
   %.pre425 = sext i8 %.pre421 to i32
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax, %to_digit.exit288, %bb.as
-  %.pre-phi426 = phi i32 [ %.pre425, %bb.ax ], [ %i.cr, %to_digit.exit288 ], [ %i.cr, %bb.as ] ; 5 uses
+  %.pre-phi426 = phi i32 [ %.pre425, %bb.ax ], [ %i.cr, %to_digit.exit288 ], [ %i.cr, %bb.as ] ; 3 uses
+  %11 = phi i8 [ %.pre421, %bb.ax ], [ %i.cp, %to_digit.exit288 ], [ %i.cp, %bb.as ] ; 2 uses
   %i.db = phi ptr [ %i.cu, %bb.ax ], [ %i.cq, %to_digit.exit288 ], [ %i.cq, %bb.as ] ; 2 uses
   %i.dc = add nsw i32 %.pre-phi426, -48           ; 2 uses
   %or.cond.i289 = icmp ult i32 %i.dc, 10
   br i1 %or.cond.i289, label %to_digit.exit294, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
-  %11 = add nsw i32 %.pre-phi426, -65
-  %or.cond3.i290 = icmp ult i32 %11, 26
+  %12 = add i8 %11, -65
+  %or.cond3.i290 = icmp ult i8 %12, 26
   br i1 %or.cond3.i290, label %bb.ba, label %bb.bb
 
 bb.ba:                                            ; preds = %bb.az
@@ -403,8 +404,8 @@ bb.ba:                                            ; preds = %bb.az
   br label %to_digit.exit294
 
 bb.bb:                                            ; preds = %bb.az
-  %12 = add nsw i32 %.pre-phi426, -97
-  %or.cond5.i291 = icmp ult i32 %12, 26
+  %13 = add i8 %11, -97
+  %or.cond5.i291 = icmp ult i8 %13, 26
   %i.de = add nsw i32 %.pre-phi426, -87
   %spec.select.i292 = select i1 %or.cond5.i291, i32 %i.de, i32 36
   br label %to_digit.exit294
@@ -536,84 +537,54 @@ bb.bu:                                            ; preds = %bb.bt
 bb.bv:                                            ; preds = %.sink.split, %bb.bt
   %.promoted405 = phi ptr [ %i.ef, %bb.bt ], [ %i.eh, %.sink.split ] ; 2 uses
   %.not247 = phi i1 [ true, %bb.bt ], [ %.not247.ph, %.sink.split ] ; 2 uses
-  %i.ei = load i8, ptr %.promoted405, align 1, !tbaa !17 ; 2 uses
-  %i.ej = sext i8 %i.ei to i32                    ; 4 uses
+  %i.ei = load i8, ptr %.promoted405, align 1, !tbaa !17
+  %i.ej = sext i8 %i.ei to i32
   %i.ek = add nsw i32 %i.ej, -48                  ; 2 uses
   %or.cond.i295 = icmp ult i32 %i.ek, 10
-  br i1 %or.cond.i295, label %.preheader.preheader, label %13
+  br i1 %or.cond.i295, label %.preheader, label %.thread349
 
-13:                                               ; preds = %bb.bv
-  %14 = add nsw i32 %i.ej, -65
-  %or.cond3.i296 = icmp ult i32 %14, 26
-  br i1 %or.cond3.i296, label %.thread349, label %15
-
-15:                                               ; preds = %13
-  %16 = add nsw i32 %i.ej, -123
-  %or.cond5.i297 = icmp ult i32 %16, -26
-  %17 = add nsw i32 %i.ej, -87
-  %18 = icmp sgt i8 %i.ei, 96
-  %or.cond463 = or i1 %or.cond5.i297, %18
-  br i1 %or.cond463, label %.thread349, label %.preheader.preheader
-
-.preheader.preheader:                             ; preds = %15, %bb.bv
-  %.0179.ph = phi i32 [ %i.ek, %bb.bv ], [ %17, %15 ]
-  br label %.preheader
-
-.preheader:                                       ; preds = %.preheader.preheader, %to_digit.exit312.thread364
-  %.pn407 = phi ptr [ %.pn406, %to_digit.exit312.thread364 ], [ %.promoted405, %.preheader.preheader ] ; 2 uses
-  %.0179 = phi i32 [ %.1180, %to_digit.exit312.thread364 ], [ %.0179.ph, %.preheader.preheader ] ; 5 uses
-  %.0167 = phi i1 [ %or.cond268, %to_digit.exit312.thread364 ], [ false, %.preheader.preheader ] ; 2 uses
-  %storemerge = getelementptr inbounds nuw i8, ptr %.pn407, i64 1 ; 5 uses
+.preheader:                                       ; preds = %bb.bv, %to_digit.exit312.thread364
+  %.pn407 = phi ptr [ %.pn406, %to_digit.exit312.thread364 ], [ %.promoted405, %bb.bv ] ; 2 uses
+  %.0179 = phi i32 [ %.1180, %to_digit.exit312.thread364 ], [ %i.ek, %bb.bv ] ; 5 uses
+  %.0167 = phi i1 [ %or.cond268, %to_digit.exit312.thread364 ], [ false, %bb.bv ] ; 2 uses
+  %storemerge = getelementptr inbounds nuw i8, ptr %.pn407, i64 1 ; 4 uses
   store ptr %storemerge, ptr %i.a, align 8, !tbaa !38
-  %i.el = load i8, ptr %storemerge, align 1, !tbaa !17 ; 4 uses
-  %i.em = sext i8 %i.el to i32                    ; 4 uses
+  %i.el = load i8, ptr %storemerge, align 1, !tbaa !17 ; 3 uses
+  %i.em = sext i8 %i.el to i32                    ; 3 uses
   %i.en = icmp eq i32 %.1187329, %i.em
   br i1 %i.en, label %bb.bw, label %to_digit.exit306.thread
 
 bb.bw:                                            ; preds = %.preheader
   %i.eo = getelementptr inbounds nuw i8, ptr %.pn407, i64 2 ; 4 uses
-  %i.ep = load i8, ptr %i.eo, align 1, !tbaa !17  ; 2 uses
-  %19 = sext i8 %i.ep to i32                      ; 3 uses
-  %20 = add nsw i32 %19, -48
-  %or.cond.i301 = icmp ult i32 %20, 10
-  br i1 %or.cond.i301, label %to_digit.exit306.thread360, label %21
+  %i.ep = load i8, ptr %i.eo, align 1, !tbaa !17
+  %14 = add i8 %i.ep, -48
+  %or.cond.i301 = icmp ult i8 %14, 10
+  br i1 %or.cond.i301, label %to_digit.exit306.thread360, label %to_digit.exit306.thread
 
-21:                                               ; preds = %bb.bw
-  %22 = add nsw i32 %19, -65
-  %or.cond3.i302 = icmp ult i32 %22, 26
-  br i1 %or.cond3.i302, label %to_digit.exit306.thread, label %23
-
-23:                                               ; preds = %21
-  %24 = add nsw i32 %19, -97
-  %or.cond5.i303 = icmp ult i32 %24, 26
-  %25 = icmp slt i8 %i.ep, 97
-  %or.cond393 = and i1 %25, %or.cond5.i303
-  br i1 %or.cond393, label %to_digit.exit306.thread360, label %to_digit.exit306.thread
-
-to_digit.exit306.thread360:                       ; preds = %23, %bb.bw
+to_digit.exit306.thread360:                       ; preds = %bb.bw
   store ptr %i.eo, ptr %i.a, align 8, !tbaa !38
   %.pre422 = load i8, ptr %i.eo, align 1, !tbaa !17 ; 2 uses
   %.pre424 = sext i8 %.pre422 to i32
   br label %to_digit.exit306.thread
 
-to_digit.exit306.thread:                          ; preds = %21, %23, %to_digit.exit306.thread360, %.preheader
-  %.pre-phi = phi i32 [ %i.em, %21 ], [ %i.em, %23 ], [ %.pre424, %to_digit.exit306.thread360 ], [ %i.em, %.preheader ] ; 4 uses
-  %26 = phi i8 [ %i.el, %21 ], [ %i.el, %23 ], [ %.pre422, %to_digit.exit306.thread360 ], [ %i.el, %.preheader ]
-  %.pn406 = phi ptr [ %storemerge, %21 ], [ %storemerge, %23 ], [ %i.eo, %to_digit.exit306.thread360 ], [ %storemerge, %.preheader ] ; 2 uses
+to_digit.exit306.thread:                          ; preds = %bb.bw, %to_digit.exit306.thread360, %.preheader
+  %.pre-phi = phi i32 [ %i.em, %bb.bw ], [ %.pre424, %to_digit.exit306.thread360 ], [ %i.em, %.preheader ] ; 3 uses
+  %15 = phi i8 [ %i.el, %bb.bw ], [ %.pre422, %to_digit.exit306.thread360 ], [ %i.el, %.preheader ] ; 2 uses
+  %.pn406 = phi ptr [ %storemerge, %bb.bw ], [ %i.eo, %to_digit.exit306.thread360 ], [ %storemerge, %.preheader ] ; 2 uses
   %i.eq = add nsw i32 %.pre-phi, -48              ; 2 uses
   %or.cond.i307 = icmp ult i32 %i.eq, 10
   br i1 %or.cond.i307, label %to_digit.exit312.thread364, label %bb.bx
 
 bb.bx:                                            ; preds = %to_digit.exit306.thread
-  %27 = add nsw i32 %.pre-phi, -65
-  %or.cond3.i308 = icmp ult i32 %27, 26
+  %16 = add i8 %15, -65
+  %or.cond3.i308 = icmp ult i8 %16, 26
   br i1 %or.cond3.i308, label %to_digit.exit312.thread, label %bb.by
 
 bb.by:                                            ; preds = %bb.bx
   %i.er = add nsw i32 %.pre-phi, -123
   %or.cond5.i309 = icmp ult i32 %i.er, -26
   %i.es = add nsw i32 %.pre-phi, -87
-  %i.et = icmp sgt i8 %26, 96
+  %i.et = icmp sgt i8 %15, 96
   %or.cond395 = or i1 %i.et, %or.cond5.i309
   br i1 %or.cond395, label %to_digit.exit312.thread, label %to_digit.exit312.thread364
 
@@ -724,8 +695,8 @@ bb.cn:                                            ; preds = %to_digit.exit312.th
   %i.gg = bitcast i64 %i.gf to double
   br label %.thread349
 
-.thread349:                                       ; preds = %13, %15, %to_digit.exit, %.thread373, %bb.cn
-  %.0171 = phi double [ %i.gg, %bb.cn ], [ +qnan, %.thread373 ], [ +qnan, %15 ], [ +qnan, %to_digit.exit ], [ +qnan, %13 ]
+.thread349:                                       ; preds = %bb.bv, %to_digit.exit, %.thread373, %bb.cn
+  %.0171 = phi double [ %i.gg, %bb.cn ], [ +qnan, %.thread373 ], [ +qnan, %to_digit.exit ], [ +qnan, %bb.bv ]
   %.not253 = icmp eq ptr %1, null
   br i1 %.not253, label %bb.cp, label %bb.co
 

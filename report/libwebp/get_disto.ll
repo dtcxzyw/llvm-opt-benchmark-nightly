@@ -204,8 +204,8 @@ bb.a:
   %i.b = mul nsw i32 %i.a, %5
   %i.c = sext i32 %i.b to i64
   %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #19 ; 9 uses
-  %i.e = mul i32 %5, %4
-  %i.f = sext i32 %i.e to i64                     ; 2 uses
+  %i.e = mul i32 %5, %4                           ; 2 uses
+  %i.f = sext i32 %i.e to i64
   %i.g = getelementptr inbounds i8, ptr %i.d, i64 %i.f ; 6 uses
   %i.h = icmp eq ptr %i.d, null
   br i1 %i.h, label %RescalePlane.exit, label %.preheader83
@@ -223,9 +223,9 @@ bb.a:
   %wide.trip.count110 = zext nneg i32 %5 to i64
   %wide.trip.count = zext nneg i32 %4 to i64      ; 5 uses
   %min.iters.check = icmp ult i32 %4, 9
-  %7 = add nsw i64 %i.f, -1
-  %diff.check = icmp ult i64 %7, 15
-  %or.cond30 = select i1 %min.iters.check, i1 true, i1 %diff.check
+  %7 = add i32 %i.e, -1
+  %diff.check = icmp ult i32 %7, 15
+  %or.cond30 = or i1 %min.iters.check, %diff.check
   %min.iters.check6 = icmp ult i32 %4, 17
   %i.n = and i64 %wide.trip.count, 15             ; 2 uses
   %i.o = icmp eq i64 %i.n, 0

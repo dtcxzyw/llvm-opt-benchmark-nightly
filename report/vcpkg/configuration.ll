@@ -205,14 +205,13 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.b, %bb.f
   %.029 = phi ptr [ %i.r, %bb.f ], [ %0, %bb.b ]  ; 4 uses
-  %i.d = load i8, ptr %.029, align 1, !tbaa !47   ; 2 uses
-  %2 = sext i8 %i.d to i32                        ; 2 uses
-  %3 = add nsw i32 %2, -97
-  %i.e = icmp ult i32 %3, 26
-  %4 = add nsw i32 %2, -48
-  %i.f = icmp ult i32 %4, 10
-  %5 = select i1 %i.e, i1 true, i1 %i.f
-  br i1 %5, label %.preheader.preheader, label %bb.c
+  %i.d = load i8, ptr %.029, align 1, !tbaa !47   ; 3 uses
+  %2 = add i8 %i.d, -97
+  %i.e = icmp ult i8 %2, 26
+  %3 = add i8 %i.d, -48
+  %i.f = icmp ult i8 %3, 10
+  %4 = or i1 %i.e, %i.f
+  br i1 %4, label %.preheader.preheader, label %bb.c
 
 .preheader.preheader:                             ; preds = %.lr.ph
   %i.g = getelementptr inbounds nuw i8, ptr %.029, i64 1 ; 2 uses
@@ -236,14 +235,13 @@ bb.d:                                             ; preds = %bb.c
 .lr.ph64:                                         ; preds = %.preheader.preheader, %.preheader
   %i.n = phi ptr [ %i.l, %.preheader ], [ %i.g, %.preheader.preheader ] ; 3 uses
   %.163 = phi ptr [ %i.n, %.preheader ], [ %.029, %.preheader.preheader ] ; 2 uses
-  %i.o = load i8, ptr %i.n, align 1, !tbaa !47    ; 2 uses
-  %6 = sext i8 %i.o to i32                        ; 2 uses
-  %7 = add nsw i32 %6, -97
-  %i.p = icmp ult i32 %7, 26
-  %8 = add nsw i32 %6, -48
-  %i.q = icmp ult i32 %8, 10
-  %9 = select i1 %i.p, i1 true, i1 %i.q
-  br i1 %9, label %.preheader, label %bb.e, !llvm.loop !3
+  %i.o = load i8, ptr %i.n, align 1, !tbaa !47    ; 3 uses
+  %5 = add i8 %i.o, -97
+  %i.p = icmp ult i8 %5, 26
+  %6 = add i8 %i.o, -48
+  %i.q = icmp ult i8 %6, 10
+  %7 = or i1 %i.p, %i.q
+  br i1 %7, label %.preheader, label %bb.e, !llvm.loop !3
 
 bb.e:                                             ; preds = %.lr.ph64
   switch i8 %i.o, label %.loopexit [
@@ -646,14 +644,13 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.i:                                         ; preds = %bb.b, %bb.e
   %.029.i = phi ptr [ %i.s, %bb.e ], [ %3, %bb.b ] ; 4 uses
-  %i.e = load i8, ptr %.029.i, align 1, !tbaa !47 ; 2 uses
-  %9 = sext i8 %i.e to i32                        ; 2 uses
-  %10 = add nsw i32 %9, -97
-  %i.f = icmp ult i32 %10, 26
-  %11 = add nsw i32 %9, -48
-  %i.g = icmp ult i32 %11, 10
-  %12 = select i1 %i.f, i1 true, i1 %i.g
-  br i1 %12, label %.preheader.i.preheader, label %bb.c
+  %i.e = load i8, ptr %.029.i, align 1, !tbaa !47 ; 3 uses
+  %9 = add i8 %i.e, -97
+  %i.f = icmp ult i8 %9, 26
+  %10 = add i8 %i.e, -48
+  %i.g = icmp ult i8 %10, 10
+  %11 = or i1 %i.f, %i.g
+  br i1 %11, label %.preheader.i.preheader, label %bb.c
 
 .preheader.i.preheader:                           ; preds = %.lr.ph.i
   %i.h = getelementptr inbounds nuw i8, ptr %.029.i, i64 1 ; 2 uses
@@ -675,14 +672,13 @@ bb.c:                                             ; preds = %.lr.ph.i
 .lr.ph:                                           ; preds = %.preheader.i.preheader, %.preheader.i
   %i.o = phi ptr [ %i.m, %.preheader.i ], [ %i.h, %.preheader.i.preheader ] ; 3 uses
   %.1.i83 = phi ptr [ %i.o, %.preheader.i ], [ %.029.i, %.preheader.i.preheader ] ; 2 uses
-  %i.p = load i8, ptr %i.o, align 1, !tbaa !47    ; 2 uses
-  %13 = sext i8 %i.p to i32                       ; 2 uses
-  %14 = add nsw i32 %13, -97
-  %i.q = icmp ult i32 %14, 26
-  %15 = add nsw i32 %13, -48
-  %i.r = icmp ult i32 %15, 10
-  %16 = select i1 %i.q, i1 true, i1 %i.r
-  br i1 %16, label %.preheader.i, label %bb.d, !llvm.loop !3
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !47    ; 3 uses
+  %12 = add i8 %i.p, -97
+  %i.q = icmp ult i8 %12, 26
+  %13 = add i8 %i.p, -48
+  %i.r = icmp ult i8 %13, 10
+  %14 = or i1 %i.q, %i.r
+  br i1 %14, label %.preheader.i, label %bb.d, !llvm.loop !3
 
 bb.d:                                             ; preds = %.lr.ph
   switch i8 %i.p, label %_ZN5vcpkg18is_package_patternENS_10StringViewE.exit.thread [

@@ -202,7 +202,6 @@ bb.a:
   %i.a = sext i32 %2 to i64                       ; 3 uses
   %i.b = getelementptr inbounds i8, ptr %1, i64 %i.a ; 4 uses
   %i.c = load i8, ptr %i.b, align 1, !tbaa !20    ; 7 uses
-  %4 = sext i8 %i.c to i32                        ; 3 uses
   switch i8 %i.c, label %bb.j [
     i8 39, label %bb.b
     i8 34, label %bb.b
@@ -306,17 +305,14 @@ bb.j:                                             ; preds = %bb.a, %bb.f
   %indvars.iv.next123 = add nsw i64 %indvars.iv122, 1 ; 3 uses
   %i.al = getelementptr inbounds i8, ptr %1, i64 %indvars.iv.next123
   %i.am = load i8, ptr %i.al, align 1, !tbaa !20
-  %.fr137 = freeze i8 %i.am                       ; 2 uses
-  %5 = sext i8 %.fr137 to i32                     ; 3 uses
-  %6 = add nsw i32 %5, -58
-  %or.cond.i = icmp ult i32 %6, -10
-  %7 = add nsw i32 %5, -91
-  %or.cond3.i = icmp ult i32 %7, -26
-  %or.cond15.i.not146 = select i1 %or.cond.i, i1 %or.cond3.i, i1 false
-  %8 = add nsw i32 %5, -123
-  %or.cond5.i = icmp ult i32 %8, -26
-  %or.cond141 = select i1 %or.cond15.i.not146, i1 %or.cond5.i, i1 false
-  br i1 %or.cond141, label %switch.early.test, label %.critedge102.backedge
+  %.fr137 = freeze i8 %i.am                       ; 3 uses
+  %4 = add i8 %.fr137, -58
+  %or.cond3.i = icmp ult i8 %4, -10
+  %5 = and i8 %.fr137, -33
+  %6 = add i8 %5, -91
+  %or.cond5.i = icmp ult i8 %6, -26
+  %or.cond140 = and i1 %or.cond3.i, %or.cond5.i
+  br i1 %or.cond140, label %switch.early.test, label %.critedge102.backedge
 
 switch.early.test:                                ; preds = %.critedge102
   switch i8 %.fr137, label %bb.k [
@@ -333,15 +329,10 @@ bb.k:                                             ; preds = %switch.early.test
   br label %.loopexit
 
 bb.l:                                             ; preds = %bb.j
-  %9 = add nsw i32 %4, -58
-  %or.cond.i88 = icmp ult i32 %9, -10
-  %10 = add nsw i32 %4, -91
-  %or.cond3.i89 = icmp ult i32 %10, -26
-  %or.cond15.i90.not144 = select i1 %or.cond.i88, i1 %or.cond3.i89, i1 false
-  %11 = add nsw i32 %4, -123
-  %or.cond5.i91 = icmp ult i32 %11, -26
-  %or.cond142 = select i1 %or.cond15.i90.not144, i1 %or.cond5.i91, i1 false
-  br i1 %or.cond142, label %switch.early.test132, label %.critedge104.preheader
+  %7 = and i8 %i.c, -33
+  %8 = add i8 %7, -91
+  %or.cond5.i91 = icmp ult i8 %8, -26
+  br i1 %or.cond5.i91, label %switch.early.test132, label %.critedge104.preheader
 
 switch.early.test132:                             ; preds = %bb.l
   switch i8 %i.c, label %.loopexit [
@@ -360,17 +351,14 @@ switch.early.test132:                             ; preds = %bb.l
   %indvars.iv.next115 = add nsw i64 %indvars.iv114, 1 ; 3 uses
   %i.ar = getelementptr inbounds i8, ptr %1, i64 %indvars.iv.next115
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !20
-  %.fr = freeze i8 %i.as                          ; 2 uses
-  %12 = sext i8 %.fr to i32                       ; 3 uses
-  %13 = add nsw i32 %12, -58
-  %or.cond.i94 = icmp ult i32 %13, -10
-  %14 = add nsw i32 %12, -91
-  %or.cond3.i95 = icmp ult i32 %14, -26
-  %or.cond15.i96.not145 = select i1 %or.cond.i94, i1 %or.cond3.i95, i1 false
-  %15 = add nsw i32 %12, -123
-  %or.cond5.i97 = icmp ult i32 %15, -26
-  %or.cond143 = select i1 %or.cond15.i96.not145, i1 %or.cond5.i97, i1 false
-  br i1 %or.cond143, label %switch.early.test133, label %.critedge104.backedge
+  %.fr = freeze i8 %i.as                          ; 3 uses
+  %9 = add i8 %.fr, -58
+  %or.cond3.i95 = icmp ult i8 %9, -10
+  %10 = and i8 %.fr, -33
+  %11 = add i8 %10, -91
+  %or.cond5.i97 = icmp ult i8 %11, -26
+  %or.cond141 = and i1 %or.cond3.i95, %or.cond5.i97
+  br i1 %or.cond141, label %switch.early.test133, label %.critedge104.backedge
 
 switch.early.test133:                             ; preds = %.critedge104
   switch i8 %.fr, label %bb.m [

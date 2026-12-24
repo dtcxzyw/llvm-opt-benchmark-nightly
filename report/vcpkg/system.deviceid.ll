@@ -48,12 +48,11 @@ bb.c:                                             ; preds = %bb.b, %.preheader
 
 bb.d:                                             ; preds = %bb.c
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %.0713
-  %i.g = load i8, ptr %i.f, align 1, !tbaa !10
-  %2 = sext i8 %i.g to i32                        ; 2 uses
-  %3 = add nsw i32 %2, -48
-  %i.h = icmp ult i32 %3, 10
-  %4 = add nsw i32 %2, -97
-  %i.i = icmp ult i32 %4, 6
+  %i.g = load i8, ptr %i.f, align 1, !tbaa !10    ; 2 uses
+  %2 = add i8 %i.g, -48
+  %i.h = icmp ult i8 %2, 10
+  %3 = add i8 %i.g, -97
+  %i.i = icmp ult i8 %3, 6
   %i.j = or i1 %i.h, %i.i
   br i1 %i.j, label %bb.e, label %.loopexit
 
@@ -196,12 +195,11 @@ bb.o:                                             ; preds = %bb.n, %.preheader.i
 
 bb.p:                                             ; preds = %bb.o
   %i.ae = getelementptr inbounds nuw i8, ptr %i.w, i64 %.0713.i
-  %i.af = load i8, ptr %i.ae, align 1, !tbaa !10
-  %12 = sext i8 %i.af to i32                      ; 2 uses
-  %13 = add nsw i32 %12, -48
-  %i.ag = icmp ult i32 %13, 10
-  %14 = add nsw i32 %12, -97
-  %i.ah = icmp ult i32 %14, 6
+  %i.af = load i8, ptr %i.ae, align 1, !tbaa !10  ; 2 uses
+  %12 = add i8 %i.af, -48
+  %i.ag = icmp ult i8 %12, 10
+  %13 = add i8 %i.af, -97
+  %i.ah = icmp ult i8 %13, 6
   %i.ai = or i1 %i.ag, %i.ah
   br i1 %i.ai, label %bb.q, label %.loopexit
 

@@ -202,15 +202,15 @@ bb.at:                                            ; preds = %bb.as, %bb.aq
 bb.au:                                            ; preds = %.preheader383, %.preheader383
   %i.ea = getelementptr inbounds nuw i8, ptr %.0203, i64 2 ; 2 uses
   %i.eb = load i8, ptr %i.ea, align 1, !tbaa !14
-  %10 = sext i8 %i.eb to i32
-  %isdigittmp = add nsw i32 %10, -48              ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %10 = add i8 %i.eb, -48                         ; 2 uses
+  %isdigit = icmp ult i8 %10, 10
   br i1 %isdigit, label %bb.av, label %.invoke555
 
 bb.av:                                            ; preds = %bb.au
+  %11 = zext nneg i8 %10 to i32
   %i.ec = icmp eq i8 %i.al, 87
   %i.ed = zext i1 %i.ec to i32
-  invoke void @_Z10set_rtodmsii(i32 noundef %isdigittmp, i32 noundef %i.ed)
+  invoke void @_Z10set_rtodmsii(i32 noundef %11, i32 noundef %i.ed)
           to label %.preheader383.backedge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.aw:                                            ; preds = %.preheader383

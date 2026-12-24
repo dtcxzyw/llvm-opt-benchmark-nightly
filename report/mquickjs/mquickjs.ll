@@ -204,13 +204,12 @@ bb.x:                                             ; preds = %bb.t
 bb.y:                                             ; preds = %bb.t
   %i.cg = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.bn
   %i.ch = load i32, ptr %i.cg, align 4, !tbaa !45 ; 3 uses
-  %6 = sext i32 %i.ch to i64
-  %7 = add nsw i64 %6, -1073741824
-  %8 = icmp ult i64 %7, -2147483648
-  br i1 %8, label %bb.aa, label %bb.z, !prof !67
+  %6 = add i32 %i.ch, 1073741824
+  %7 = icmp slt i32 %6, 0
+  br i1 %7, label %bb.aa, label %bb.z, !prof !67
 
 bb.z:                                             ; preds = %bb.y
-  %i.ci = shl i32 %i.ch, 1
+  %i.ci = shl nsw i32 %i.ch, 1
   %i.cj = sext i32 %i.ci to i64
   br label %JS_NewInt64.exit.thread
 
@@ -613,12 +612,11 @@ bb.a:
   br i1 %.not, label %bb.b, label %JS_NewInt64.exit
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = load i32, ptr %i.a, align 4, !tbaa !45
-  %i.g = xor i32 %i.f, -1                         ; 3 uses
-  %1 = sext i32 %i.g to i64
-  %2 = add nsw i64 %1, -1073741824
-  %3 = icmp ult i64 %2, -2147483648
-  br i1 %3, label %bb.d, label %bb.c, !prof !67
+  %i.f = load i32, ptr %i.a, align 4, !tbaa !45   ; 2 uses
+  %i.g = xor i32 %i.f, -1                         ; 2 uses
+  %notsub = add i32 %i.f, -1073741824
+  %.not.i = icmp sgt i32 %notsub, -1
+  br i1 %.not.i, label %bb.d, label %bb.c, !prof !67
 
 bb.c:                                             ; preds = %bb.b
   %i.h = shl i32 %i.g, 1
@@ -725,13 +723,12 @@ bb.l:                                             ; preds = %bb.c
 
 bb.m:                                             ; preds = %bb.k, %bb.j, %bb.i, %bb.e, %bb.d
   %.0 = phi i32 [ %i.n, %bb.d ], [ %i.r, %bb.e ], [ %i.ad, %bb.i ], [ %i.ag, %bb.j ], [ %i.aj, %bb.k ] ; 3 uses
-  %2 = sext i32 %.0 to i64
-  %3 = add nsw i64 %2, -1073741824
-  %4 = icmp ult i64 %3, -2147483648
-  br i1 %4, label %bb.o, label %bb.n, !prof !67
+  %2 = add i32 %.0, 1073741824
+  %3 = icmp slt i32 %2, 0
+  br i1 %3, label %bb.o, label %bb.n, !prof !67
 
 bb.n:                                             ; preds = %bb.m
-  %i.ak = shl i32 %.0, 1
+  %i.ak = shl nsw i32 %.0, 1
   %i.al = sext i32 %i.ak to i64
   br label %JS_NewInt64.exit
 
@@ -1134,7 +1131,7 @@ bb.e:                                             ; preds = %bb.d, %.critedge
 .preheader191:                                    ; preds = %.preheader191.backedge, %.preheader191.outer
   %.1.pn = phi ptr [ %.1.pn.ph, %.preheader191.outer ], [ %.2, %.preheader191.backedge ]
   %.2 = getelementptr inbounds nuw i8, ptr %.1.pn, i64 1 ; 7 uses
-  %i.s = load i8, ptr %.2, align 1, !tbaa !51     ; 3 uses
+  %i.s = load i8, ptr %.2, align 1, !tbaa !51     ; 4 uses
   switch i8 %i.s, label %.preheader189 [
     i8 48, label %bb.f
     i8 35, label %bb.g
@@ -1148,9 +1145,8 @@ bb.e:                                             ; preds = %bb.d, %.critedge
   br label %.preheader191
 
 .preheader189:                                    ; preds = %.preheader191
-  %4 = sext i8 %i.s to i32                        ; 2 uses
-  %5 = add nsw i32 %4, -58
-  %i.t = icmp ult i32 %5, -10
+  %4 = add i8 %i.s, -58
+  %i.t = icmp ult i8 %4, -10
   br i1 %i.t, label %.loopexit190, label %.lr.ph
 
 bb.f:                                             ; preds = %.preheader191
@@ -1195,17 +1191,17 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br label %.loopexit190
 
 .lr.ph:                                           ; preds = %.preheader189, %.lr.ph
-  %6 = phi i32 [ %7, %.lr.ph ], [ %4, %.preheader189 ]
+  %5 = phi i8 [ %i.al, %.lr.ph ], [ %i.s, %.preheader189 ]
   %.3197 = phi ptr [ %i.ak, %.lr.ph ], [ %.2, %.preheader189 ]
   %.0125196 = phi i32 [ %i.aj, %.lr.ph ], [ 0, %.preheader189 ]
+  %6 = zext nneg i8 %5 to i32
   %i.ah = mul nsw i32 %.0125196, 10
   %i.ai = add i32 %i.ah, -48
   %i.aj = add i32 %i.ai, %6                       ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.3197, i64 1 ; 3 uses
-  %i.al = load i8, ptr %i.ak, align 1, !tbaa !51  ; 2 uses
-  %7 = sext i8 %i.al to i32                       ; 2 uses
-  %8 = add nsw i32 %7, -58
-  %i.am = icmp ult i32 %8, -10
+  %i.al = load i8, ptr %i.ak, align 1, !tbaa !51  ; 3 uses
+  %7 = add i8 %i.al, -58
+  %i.am = icmp ult i8 %7, -10
   br i1 %i.am, label %.loopexit190, label %.lr.ph, !llvm.loop !364
 
 .loopexit190:                                     ; preds = %.lr.ph, %.preheader189, %bb.l
@@ -1222,9 +1218,8 @@ bb.m:                                             ; preds = %.loopexit190
   br i1 %i.ar, label %bb.n, label %.preheader
 
 .preheader:                                       ; preds = %bb.m
-  %9 = sext i8 %i.aq to i32
-  %10 = add nsw i32 %9, -58
-  %i.as = icmp ult i32 %10, -10
+  %8 = add i8 %i.aq, -58
+  %i.as = icmp ult i8 %8, -10
   br i1 %i.as, label %.loopexit, label %.lr.ph201
 
 bb.n:                                             ; preds = %bb.m
@@ -1247,9 +1242,8 @@ bb.p:                                             ; preds = %bb.n
   %.5200 = phi ptr [ %i.ay, %.lr.ph201 ], [ %i.ap, %.preheader ]
   %i.ay = getelementptr inbounds nuw i8, ptr %.5200, i64 1 ; 3 uses
   %i.az = load i8, ptr %i.ay, align 1, !tbaa !51
-  %11 = sext i8 %i.az to i32
-  %12 = add nsw i32 %11, -58
-  %i.ba = icmp ult i32 %12, -10
+  %9 = add i8 %i.az, -58
+  %i.ba = icmp ult i8 %9, -10
   br i1 %i.ba, label %.loopexit, label %.lr.ph201, !llvm.loop !365
 
 .loopexit:                                        ; preds = %.lr.ph201, %.preheader, %bb.o, %bb.p, %.loopexit190
@@ -1652,9 +1646,8 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i, %bb.g
   %.0.in.i = phi i8 [ %i.ao, %bb.i ], [ %i.ak, %bb.g ]
-  %.0.i = sext i8 %.0.in.i to i32
-  %4 = add nsw i32 %.0.i, -58
-  %i.ap = icmp ult i32 %4, -10
+  %4 = add i8 %.0.in.i, -58
+  %i.ap = icmp ult i8 %4, -10
   br i1 %i.ap, label %bb.q, label %bb.k
 
 bb.k:                                             ; preds = %bb.j

@@ -202,9 +202,8 @@ hexfloat.exit:                                    ; preds = %bb.at, %bb.z, %bb.a
   br label %bb.bz
 
 bb.au:                                            ; preds = %.critedge3.thread
-  %3 = sext i8 %i.ab to i32
-  %isdigittmp = add nsw i32 %3, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %3 = add i8 %i.ab, -48
+  %isdigit = icmp ult i8 %3, 10
   br i1 %isdigit, label %.thread, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
@@ -214,9 +213,8 @@ bb.av:                                            ; preds = %bb.au
 bb.aw:                                            ; preds = %bb.av
   %i.ed = getelementptr inbounds nuw i8, ptr %i.aa, i64 1
   %i.ee = load i8, ptr %i.ed, align 1
-  %4 = sext i8 %i.ee to i32
-  %isdigittmp65 = add nsw i32 %4, -48
-  %isdigit66 = icmp ult i32 %isdigittmp65, 10
+  %4 = add i8 %i.ee, -48
+  %isdigit66 = icmp ult i8 %4, 10
   br i1 %isdigit66, label %.thread, label %bb.bx
 
 .thread:                                          ; preds = %bb.n, %bb.aw, %bb.au
@@ -231,9 +229,8 @@ bb.ax:                                            ; preds = %bb.ax, %.thread
   br i1 %i.ef, label %bb.ax, label %ifallzero.exit.i.preheader, !llvm.loop !19
 
 ifallzero.exit.i.preheader:                       ; preds = %bb.ax
-  %.041.i113 = sext i8 %.0.in.i.i to i32          ; 2 uses
-  %isdigittmp.i114 = add nsw i32 %.041.i113, -48
-  %isdigit.i115 = icmp ult i32 %isdigittmp.i114, 10
+  %5 = add i8 %.0.in.i.i, -48
+  %isdigit.i115 = icmp ult i8 %5, 10
   br i1 %isdigit.i115, label %thread-pre-split.i.lr.ph, label %bb.ay, !llvm.loop !20
 
 thread-pre-split.i.lr.ph:                         ; preds = %ifallzero.exit.i.preheader
@@ -244,9 +241,8 @@ thread-pre-split.i:                               ; preds = %thread-pre-split.i.
   %storemerge63.i116 = phi ptr [ %.08.i.i, %thread-pre-split.i.lr.ph ], [ %storemerge63.i, %thread-pre-split.i ] ; 3 uses
   %.041.in.pr.i = load i8, ptr %storemerge63.i116, align 1 ; 2 uses
   %storemerge63.i = getelementptr inbounds nuw i8, ptr %storemerge63.i116, i64 1 ; 2 uses
-  %.041.i = sext i8 %.041.in.pr.i to i32          ; 2 uses
-  %isdigittmp.i = add nsw i32 %.041.i, -48
-  %isdigit.i = icmp ult i32 %isdigittmp.i, 10
+  %6 = add i8 %.041.in.pr.i, -48
+  %isdigit.i = icmp ult i8 %6, 10
   %i.eh = add nuw nsw i64 %i.eg, 1                ; 2 uses
   br i1 %isdigit.i, label %thread-pre-split.i, label %ifallzero.exit.i._crit_edge, !llvm.loop !20
 
@@ -254,11 +250,10 @@ ifallzero.exit.i._crit_edge:                      ; preds = %thread-pre-split.i
   br label %bb.ay, !llvm.loop !20
 
 bb.ay:                                            ; preds = %ifallzero.exit.i._crit_edge, %ifallzero.exit.i.preheader
-  %.041.in.i.lcssa = phi i8 [ %.041.in.pr.i, %ifallzero.exit.i._crit_edge ], [ %.0.in.i.i, %ifallzero.exit.i.preheader ]
+  %.041.in.i.lcssa = phi i8 [ %.041.in.pr.i, %ifallzero.exit.i._crit_edge ], [ %.0.in.i.i, %ifallzero.exit.i.preheader ] ; 2 uses
   %.041.in.in100.i.lcssa = phi ptr [ %storemerge63.i116, %ifallzero.exit.i._crit_edge ], [ %.0.in.in.i.i, %ifallzero.exit.i.preheader ]
   %.035.i.lcssa = phi i64 [ %i.eg, %ifallzero.exit.i._crit_edge ], [ 0, %ifallzero.exit.i.preheader ] ; 3 uses
   %storemerge63.i.lcssa = phi ptr [ %storemerge63.i, %ifallzero.exit.i._crit_edge ], [ %.08.i.i, %ifallzero.exit.i.preheader ] ; 4 uses
-  %.041.i.lcssa = phi i32 [ %.041.i, %ifallzero.exit.i._crit_edge ], [ %.041.i113, %ifallzero.exit.i.preheader ]
   %.lcssa102 = phi i64 [ %i.eh, %ifallzero.exit.i._crit_edge ], [ 1, %ifallzero.exit.i.preheader ]
   store ptr %storemerge63.i.lcssa, ptr %i.a, align 8
   %i.ei = icmp eq i8 %.041.in.i.lcssa, 46
@@ -266,23 +261,21 @@ bb.ay:                                            ; preds = %ifallzero.exit.i._c
 
 .preheader90.i:                                   ; preds = %bb.ay, %.preheader90.i
   %.0.in.in.i64.i = phi ptr [ %.08.i66.i, %.preheader90.i ], [ %storemerge63.i.lcssa, %bb.ay ] ; 2 uses
-  %.0.in.i65.i = load i8, ptr %.0.in.in.i64.i, align 1 ; 2 uses
+  %.0.in.i65.i = load i8, ptr %.0.in.in.i64.i, align 1 ; 3 uses
   %i.ej = icmp eq i8 %.0.in.i65.i, 48
   %.08.i66.i = getelementptr inbounds nuw i8, ptr %.0.in.in.i64.i, i64 1 ; 2 uses
   br i1 %i.ej, label %.preheader90.i, label %ifallzero.exit69.i, !llvm.loop !19
 
 ifallzero.exit69.i:                               ; preds = %.preheader90.i
-  %.0.i67.i = sext i8 %.0.in.i65.i to i32         ; 2 uses
-  %5 = add nsw i32 %.0.i67.i, -58
-  %isdigit.i68.i = icmp ult i32 %5, -10
+  %7 = add i8 %.0.in.i65.i, -58
+  %isdigit.i68.i = icmp ult i8 %7, -10
   br i1 %isdigit.i68.i, label %.sink.split.i84, label %.preheader.i83
 
 .preheader.i83:                                   ; preds = %ifallzero.exit69.i
   %storemerge101.i = getelementptr inbounds nuw i8, ptr %.041.in.in100.i.lcssa, i64 2 ; 2 uses
-  %.142.in102.i = load i8, ptr %storemerge63.i.lcssa, align 1
-  %.142103.i = sext i8 %.142.in102.i to i32       ; 2 uses
-  %isdigittmp54104.i = add nsw i32 %.142103.i, -48
-  %isdigit55105.i = icmp ult i32 %isdigittmp54104.i, 10
+  %.142.in102.i = load i8, ptr %storemerge63.i.lcssa, align 1 ; 2 uses
+  %8 = add i8 %.142.in102.i, -48
+  %isdigit55105.i = icmp ult i8 %8, 10
   br i1 %isdigit55105.i, label %.lr.ph.i85, label %.sink.split.i84
 
 .lr.ph.i85:                                       ; preds = %.preheader.i83, %.lr.ph.i85
@@ -292,15 +285,14 @@ ifallzero.exit69.i:                               ; preds = %.preheader90.i
   %i.ek = add nuw nsw i64 %.136106.i, 1           ; 2 uses
   %i.el = add nsw i64 %.034107.i, -1              ; 2 uses
   %storemerge.i = getelementptr inbounds nuw i8, ptr %storemerge108.i, i64 1 ; 2 uses
-  %.142.in.i = load i8, ptr %storemerge108.i, align 1
-  %.142.i = sext i8 %.142.in.i to i32             ; 2 uses
-  %isdigittmp54.i = add nsw i32 %.142.i, -48
-  %isdigit55.i.a = icmp ult i32 %isdigittmp54.i, 10
+  %.142.in.i = load i8, ptr %storemerge108.i, align 1 ; 2 uses
+  %9 = add i8 %.142.in.i, -48
+  %isdigit55.i.a = icmp ult i8 %9, 10
   br i1 %isdigit55.i.a, label %.lr.ph.i85, label %.sink.split.i84, !llvm.loop !21
 
 .sink.split.i84:                                  ; preds = %.lr.ph.i85, %.preheader.i83, %ifallzero.exit69.i
   %storemerge.lcssa.sink.i = phi ptr [ %.08.i66.i, %ifallzero.exit69.i ], [ %storemerge101.i, %.preheader.i83 ], [ %storemerge.i, %.lr.ph.i85 ] ; 2 uses
-  %.243.ph.i = phi i32 [ %.0.i67.i, %ifallzero.exit69.i ], [ %.142103.i, %.preheader.i83 ], [ %.142.i, %.lr.ph.i85 ]
+  %.243.in.ph.i = phi i8 [ %.0.in.i65.i, %ifallzero.exit69.i ], [ %.142.in102.i, %.preheader.i83 ], [ %.142.in.i, %.lr.ph.i85 ]
   %.237.ph.i = phi i64 [ %.lcssa102, %ifallzero.exit69.i ], [ %.035.i.lcssa, %.preheader.i83 ], [ %i.ek, %.lr.ph.i85 ]
   %.1.ph.i = phi i64 [ 0, %ifallzero.exit69.i ], [ 0, %.preheader.i83 ], [ %i.el, %.lr.ph.i85 ]
   store ptr %storemerge.lcssa.sink.i, ptr %i.a, align 8
@@ -308,18 +300,17 @@ ifallzero.exit69.i:                               ; preds = %.preheader90.i
 
 bb.az:                                            ; preds = %.sink.split.i84, %bb.ay
   %i.em = phi ptr [ %storemerge63.i.lcssa, %bb.ay ], [ %storemerge.lcssa.sink.i, %.sink.split.i84 ] ; 3 uses
-  %.243.i = phi i32 [ %.041.i.lcssa, %bb.ay ], [ %.243.ph.i, %.sink.split.i84 ]
+  %.243.in.i = phi i8 [ %.041.in.i.lcssa, %bb.ay ], [ %.243.in.ph.i, %.sink.split.i84 ]
   %.237.i = phi i64 [ %.035.i.lcssa, %bb.ay ], [ %.237.ph.i, %.sink.split.i84 ] ; 3 uses
   %.1.i = phi i64 [ 0, %bb.ay ], [ %.1.ph.i, %.sink.split.i84 ] ; 2 uses
-  %6 = and i32 %.243.i, -33
-  %i.en = icmp eq i32 %6, 69
+  %10 = and i8 %.243.in.i, -33
+  %i.en = icmp eq i8 %10, 69
   br i1 %i.en, label %bb.ba, label %bb.bg
 
 bb.ba:                                            ; preds = %bb.az
   %i.eo = load i8, ptr %i.em, align 1             ; 2 uses
-  %7 = sext i8 %i.eo to i32
-  %isdigittmp56.i = add nsw i32 %7, -48
-  %isdigit57.i = icmp ult i32 %isdigittmp56.i, 10
+  %11 = add i8 %i.eo, -48
+  %isdigit57.i = icmp ult i8 %11, 10
   br i1 %isdigit57.i, label %bb.bd, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
@@ -331,9 +322,8 @@ bb.bb:                                            ; preds = %bb.ba
 bb.bc:                                            ; preds = %bb.bb, %bb.bb
   %i.ep = getelementptr inbounds nuw i8, ptr %i.em, i64 1
   %i.eq = load i8, ptr %i.ep, align 1
-  %8 = sext i8 %i.eq to i32
-  %isdigittmp58.i = add nsw i32 %8, -48
-  %isdigit59.i = icmp ult i32 %isdigittmp58.i, 10
+  %12 = add i8 %i.eq, -48
+  %isdigit59.i = icmp ult i8 %12, 10
   br i1 %isdigit59.i, label %bb.bd, label %bb.bg
 
 bb.bd:                                            ; preds = %bb.bc, %bb.ba
@@ -378,24 +368,41 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh
   %.038.ph.i = phi x86_fp80 [ %.139.i, %.critedge.i ], [ 0.000000e+00, %bb.bj ] ; 4 uses
   br label %bb.bk
 
-bb.bk:                                            ; preds = %ifallzero.exit76.i, %.outer.i
-  %i.ey = phi ptr [ %11, %ifallzero.exit76.i ], [ %.lcssa114117.i, %.outer.i ] ; 3 uses
-  %.044.i = phi i32 [ 1, %ifallzero.exit76.i ], [ %.044.ph.i, %.outer.i ] ; 2 uses
-  %i.ez = load i8, ptr %i.ey, align 1             ; 2 uses
-  %9 = sext i8 %i.ez to i32
-  %isdigittmp.i.i = add nsw i32 %9, -48           ; 2 uses
-  %isdigit.i70.i.a = icmp ult i32 %isdigittmp.i.i, 10
+bb.bk:                                            ; preds = %ifallzero.exit71.i, %.outer.i
+  %i.ey = phi ptr [ %15, %ifallzero.exit71.i ], [ %.lcssa114117.i, %.outer.i ] ; 3 uses
+  %.044.i = phi i32 [ 1, %ifallzero.exit71.i ], [ %.044.ph.i, %.outer.i ] ; 2 uses
+  %i.ez = load i8, ptr %i.ey, align 1             ; 3 uses
+  %13 = add i8 %i.ez, -48
+  %isdigit.i70.i.a = icmp ult i8 %13, 10
   br i1 %isdigit.i70.i.a, label %.critedge.i, label %chtou.exit.i
 
 chtou.exit.i:                                     ; preds = %bb.bk
   %i.fa = icmp eq i8 %i.ez, 46
   %.not60.i = icmp eq i32 %.044.i, 0
-  %or.cond119.i = select i1 %i.fa, i1 %.not60.i, i1 false
-  br i1 %or.cond119.i, label %10, label %.loopexit.i71
+  %or.cond84.i = and i1 %.not60.i, %i.fa
+  br i1 %or.cond84.i, label %14, label %.loopexit.i71
+
+14:                                               ; preds = %chtou.exit.i
+  %15 = getelementptr inbounds nuw i8, ptr %i.ey, i64 1 ; 2 uses
+  br label %16
+
+16:                                               ; preds = %16, %14
+  %.0.in.in.i67.i = phi ptr [ %15, %14 ], [ %.08.i69.i, %16 ] ; 2 uses
+  %.0.in.i68.i = load i8, ptr %.0.in.in.i67.i, align 1 ; 2 uses
+  %17 = icmp eq i8 %.0.in.i68.i, 48
+  %.08.i69.i = getelementptr inbounds nuw i8, ptr %.0.in.in.i67.i, i64 1
+  br i1 %17, label %16, label %ifallzero.exit71.i, !llvm.loop !19
+
+ifallzero.exit71.i:                               ; preds = %16
+  %18 = add i8 %.0.in.i68.i, -58
+  %isdigit.i70.i = icmp ult i8 %18, -10
+  br i1 %isdigit.i70.i, label %.loopexit.i71, label %bb.bk, !llvm.loop !22
 
 .critedge.i:                                      ; preds = %bb.bk
+  %19 = zext nneg i8 %i.ez to i32
   %i.fb = mul i32 %.081.ph.i, 10
-  %i.fc = add i32 %isdigittmp.i.i, %i.fb          ; 2 uses
+  %20 = add i32 %i.fb, -48
+  %i.fc = add i32 %20, %19                        ; 2 uses
   %i.fd = getelementptr inbounds nuw i8, ptr %i.ey, i64 1
   %i.fe = add nsw i32 %.045.ph.i, 1               ; 2 uses
   %i.ff = icmp eq i32 %i.fe, 9                    ; 3 uses
@@ -406,24 +413,7 @@ chtou.exit.i:                                     ; preds = %bb.bk
   %.139.i = select i1 %i.ff, x86_fp80 %i.fh, x86_fp80 %.038.ph.i
   br label %.outer.i, !llvm.loop !22
 
-10:                                               ; preds = %chtou.exit.i
-  %11 = getelementptr inbounds nuw i8, ptr %i.ey, i64 1 ; 2 uses
-  br label %12
-
-12:                                               ; preds = %12, %10
-  %.0.in.in.i71.i = phi ptr [ %11, %10 ], [ %.08.i73.i, %12 ] ; 2 uses
-  %.0.in.i72.i = load i8, ptr %.0.in.in.i71.i, align 1 ; 2 uses
-  %13 = icmp eq i8 %.0.in.i72.i, 48
-  %.08.i73.i = getelementptr inbounds nuw i8, ptr %.0.in.in.i71.i, i64 1
-  br i1 %13, label %12, label %ifallzero.exit76.i, !llvm.loop !19
-
-ifallzero.exit76.i:                               ; preds = %12
-  %.0.i74.i = sext i8 %.0.in.i72.i to i32
-  %14 = add nsw i32 %.0.i74.i, -58
-  %isdigit.i75.i = icmp ult i32 %14, -10
-  br i1 %isdigit.i75.i, label %.loopexit.i71, label %bb.bk, !llvm.loop !22
-
-.loopexit.i71:                                    ; preds = %ifallzero.exit76.i, %chtou.exit.i
+.loopexit.i71:                                    ; preds = %ifallzero.exit71.i, %chtou.exit.i
   %i.fi = icmp slt i64 %.237.i, 9
   %i.fj = icmp eq i64 %.2.i, 0                    ; 2 uses
   %or.cond.i72 = select i1 %i.fi, i1 %i.fj, i1 false
@@ -566,8 +556,7 @@ define internal fastcc i64 @scanexp(ptr nofree noundef nonnull captures(none) %0
 bb.a:
   %i.a = load ptr, ptr %0, align 8                ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1 ; 3 uses
-  %i.c = load i8, ptr %i.a, align 1               ; 3 uses
-  %1 = sext i8 %i.c to i32                        ; 2 uses
+  %i.c = load i8, ptr %i.a, align 1               ; 4 uses
   %i.d = icmp eq i8 %i.c, 45
   switch i8 %i.c, label %bb.d [
     i8 45, label %bb.b
@@ -575,10 +564,9 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a, %bb.a
-  %i.e = load i8, ptr %i.b, align 1
-  %2 = sext i8 %i.e to i32                        ; 2 uses
-  %isdigittmp = add nsw i32 %2, -48
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %i.e = load i8, ptr %i.b, align 1               ; 2 uses
+  %1 = add i8 %i.e, -48
+  %isdigit = icmp ult i8 %1, 10
   br i1 %isdigit, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -587,25 +575,24 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %.023 = phi ptr [ %i.f, %bb.c ], [ %i.b, %bb.b ], [ %i.b, %bb.a ] ; 2 uses
-  %.022 = phi i32 [ %2, %bb.c ], [ %1, %bb.b ], [ %1, %bb.a ] ; 2 uses
+  %.022.in = phi i8 [ %i.e, %bb.c ], [ %i.c, %bb.b ], [ %i.c, %bb.a ] ; 2 uses
   %.0 = phi i1 [ %i.d, %bb.c ], [ false, %bb.b ], [ false, %bb.a ]
-  %isdigittmp2628 = add nsw i32 %.022, -48
-  %isdigit2729 = icmp ult i32 %isdigittmp2628, 10
+  %2 = add i8 %.022.in, -48
+  %isdigit2729 = icmp ult i8 %2, 10
   br i1 %isdigit2729, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.d, %.lr.ph
   %.02132 = phi i64 [ %i.j, %.lr.ph ], [ 0, %bb.d ]
-  %.131 = phi i32 [ %3, %.lr.ph ], [ %.022, %bb.d ]
+  %.1.in29 = phi i8 [ %i.l, %.lr.ph ], [ %.022.in, %bb.d ]
   %.12430 = phi ptr [ %i.k, %.lr.ph ], [ %.023, %bb.d ] ; 2 uses
   %i.g = mul nsw i64 %.02132, 10
-  %i.h = zext nneg i32 %.131 to i64
+  %i.h = zext nneg i8 %.1.in29 to i64
   %i.i = add nsw i64 %i.h, -48
   %i.j = add i64 %i.i, %i.g                       ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.12430, i64 1 ; 2 uses
-  %i.l = load i8, ptr %.12430, align 1
-  %3 = sext i8 %i.l to i32                        ; 2 uses
-  %isdigittmp26 = add nsw i32 %3, -48
-  %isdigit27 = icmp ult i32 %isdigittmp26, 10
+  %i.l = load i8, ptr %.12430, align 1            ; 2 uses
+  %3 = add i8 %i.l, -48
+  %isdigit27 = icmp ult i8 %3, 10
   br i1 %isdigit27, label %.lr.ph, label %._crit_edge, !llvm.loop !28
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.d

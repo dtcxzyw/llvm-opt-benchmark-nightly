@@ -205,8 +205,8 @@ bb.ib:                                            ; preds = %bb.ia
   br label %.outer.i.i
 
 bb.ic:                                            ; preds = %bb.he
-  %i.xt = load i8, ptr %i.ws, align 1, !tbaa !33
-  %i.xu = sext i8 %i.xt to i32                    ; 6 uses
+  %i.xt = load i8, ptr %i.ws, align 1, !tbaa !33  ; 3 uses
+  %i.xu = sext i8 %i.xt to i32                    ; 4 uses
   %i.xv = and i32 %i.xu, 255                      ; 2 uses
   %i.xw = icmp samesign ult i32 %i.xv, 128
   br i1 %i.xw, label %bb.id, label %hextoint.exit.thread.i.i
@@ -224,8 +224,8 @@ bb.ie:                                            ; preds = %bb.id
   br label %hextoint.exit.i.i
 
 bb.if:                                            ; preds = %bb.id
-  %6 = add nsw i32 %i.xu, -97
-  %or.cond.i.i.i = icmp ult i32 %6, 6
+  %6 = add i8 %i.xt, -97
+  %or.cond.i.i.i = icmp ult i8 %6, 6
   br i1 %or.cond.i.i.i, label %hextoint.exit.thread161.i.i, label %bb.ig
 
 hextoint.exit.thread161.i.i:                      ; preds = %bb.if
@@ -233,8 +233,8 @@ hextoint.exit.thread161.i.i:                      ; preds = %bb.if
   br label %bb.ih
 
 bb.ig:                                            ; preds = %bb.if
-  %7 = add nsw i32 %i.xu, -65
-  %or.cond3.i.i.i = icmp ult i32 %7, 6
+  %7 = add i8 %i.xt, -65
+  %or.cond3.i.i.i = icmp ult i8 %7, 6
   %i.yd = add nsw i32 %i.xu, -55
   br i1 %or.cond3.i.i.i, label %hextoint.exit.i.i, label %hextoint.exit.thread.i.i
 
@@ -246,8 +246,8 @@ hextoint.exit.i.i:                                ; preds = %bb.ig, %bb.ie
 bb.ih:                                            ; preds = %hextoint.exit.i.i, %hextoint.exit.thread161.i.i
   %.0.i163.i.i = phi i32 [ %i.yc, %hextoint.exit.thread161.i.i ], [ %.0.i.i.i, %hextoint.exit.i.i ] ; 4 uses
   %i.yf = getelementptr inbounds nuw i8, ptr %.0103192.i.i, i64 3 ; 4 uses
-  %i.yg = load i8, ptr %i.yf, align 1, !tbaa !33
-  %i.yh = sext i8 %i.yg to i32                    ; 6 uses
+  %i.yg = load i8, ptr %i.yf, align 1, !tbaa !33  ; 3 uses
+  %i.yh = sext i8 %i.yg to i32                    ; 4 uses
   %i.yi = and i32 %i.yh, 255                      ; 2 uses
   %i.yj = icmp samesign ult i32 %i.yi, 128
   br i1 %i.yj, label %bb.ii, label %hextoint.exit.thread.i.i
@@ -265,8 +265,8 @@ bb.ij:                                            ; preds = %bb.ii
   br label %hextoint.exit152.i.i
 
 bb.ik:                                            ; preds = %bb.ii
-  %8 = add nsw i32 %i.yh, -97
-  %or.cond.i149.i.i = icmp ult i32 %8, 6
+  %8 = add i8 %i.yg, -97
+  %or.cond.i149.i.i = icmp ult i8 %8, 6
   br i1 %or.cond.i149.i.i, label %hextoint.exit152.thread166.i.i, label %bb.il
 
 hextoint.exit152.thread166.i.i:                   ; preds = %bb.ik
@@ -274,8 +274,8 @@ hextoint.exit152.thread166.i.i:                   ; preds = %bb.ik
   br label %bb.im
 
 bb.il:                                            ; preds = %bb.ik
-  %9 = add nsw i32 %i.yh, -65
-  %or.cond3.i150.i.i = icmp ult i32 %9, 6
+  %9 = add i8 %i.yg, -65
+  %or.cond3.i150.i.i = icmp ult i8 %9, 6
   %i.yq = add nsw i32 %i.yh, -55
   br i1 %or.cond3.i150.i.i, label %hextoint.exit152.i.i, label %hextoint.exit.thread.i.i
 

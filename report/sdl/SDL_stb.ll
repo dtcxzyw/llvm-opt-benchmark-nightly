@@ -205,12 +205,12 @@ stbi__zreceive.exit93.i54.i.i.i.i.i.i:            ; preds = %stbi__zget8.exit.i.
   br label %bb.ky
 
 bb.ky:                                            ; preds = %stbi__zreceive.exit93.i54.i.i.i.i.i.i, %bb.kt
-  %.0.i55.i.i.i.i.i.i = phi i32 [ %i.asp, %stbi__zreceive.exit93.i54.i.i.i.i.i.i ], [ %i.ars, %bb.kt ] ; 2 uses
+  %.0.i55.i.i.i.i.i.i = phi i32 [ %i.asp, %stbi__zreceive.exit93.i54.i.i.i.i.i.i ], [ %i.ars, %bb.kt ] ; 3 uses
   %i.asq = load ptr, ptr %i.zy, align 8           ; 2 uses
   %i.asr = ptrtoint ptr %.063.i.i.i.i.i.i.i to i64 ; 2 uses
   %i.ass = ptrtoint ptr %i.asq to i64             ; 2 uses
   %i.ast = sub i64 %i.asr, %i.ass                 ; 3 uses
-  %i.asu = sext i32 %.0.i55.i.i.i.i.i.i to i64    ; 3 uses
+  %i.asu = sext i32 %.0.i55.i.i.i.i.i.i to i64    ; 2 uses
   %i.asv = icmp slt i64 %i.ast, %i.asu
   br i1 %i.asv, label %.loopexit100.sink.split.i.i.i.i.i.i.i, label %bb.kz
 
@@ -309,9 +309,9 @@ bb.lk:                                            ; preds = %bb.li
 iter.check:                                       ; preds = %bb.lk
   %i.aud = zext i32 %.059.i.i.i.i.i.i.i to i64    ; 5 uses
   %min.iters.check = icmp ult i32 %.059.i.i.i.i.i.i.i, 4
-  %11 = add nsw i64 %i.asu, -1
-  %diff.check = icmp ult i64 %11, 31
-  %or.cond = select i1 %min.iters.check, i1 true, i1 %diff.check
+  %11 = add i32 %.0.i55.i.i.i.i.i.i, -1
+  %diff.check = icmp ult i32 %11, 31
+  %or.cond = or i1 %min.iters.check, %diff.check
   br i1 %or.cond, label %.preheader98.i.i.i.i.i.i.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
@@ -714,10 +714,10 @@ bb.l:                                             ; preds = %bb.j
   br i1 %i.k, label %._crit_edge, label %.lr.ph400
 
 .lr.ph400:                                        ; preds = %bb.l
-  %spec.select = select i1 %i.au, i32 1, i32 %i.i ; 10 uses
+  %spec.select = select i1 %i.au, i32 1, i32 %i.i ; 14 uses
   %spec.select297 = select i1 %i.au, i32 %i.ah, i32 %4
   %i.av = mul i32 %spec.select297, %spec.select   ; 6 uses
-  %i.aw = sext i32 %spec.select to i64            ; 40 uses
+  %i.aw = sext i32 %spec.select to i64            ; 36 uses
   %i.ax = icmp slt i32 %spec.select, %i.av        ; 4 uses
   %i.ay = icmp sgt i32 %spec.select, 0            ; 2 uses
   %i.az = icmp sgt i32 %i.av, 0
@@ -749,8 +749,8 @@ bb.l:                                             ; preds = %bb.j
   %i.br = sub nsw i64 %i.ba, %i.aw                ; 28 uses
   %i.bs = add nuw nsw i64 %i.bf, 1
   %min.iters.check749 = icmp ult i64 %i.br, 8
-  %8 = add nsw i64 %i.aw, -1
-  %diff.check751 = icmp ult i64 %8, 31
+  %8 = add i32 %spec.select, -1
+  %diff.check751 = icmp ult i32 %8, 31
   %or.cond784 = select i1 %min.iters.check749, i1 true, i1 %diff.check751
   %min.iters.check753 = icmp ult i64 %i.br, 32
   %i.bt = and i64 %i.br, 24
@@ -773,8 +773,8 @@ bb.l:                                             ; preds = %bb.j
   %xtraiter799 = and i64 %wide.trip.count424, 3   ; 2 uses
   %lcmp.mod800.not = icmp eq i64 %xtraiter799, 0
   %min.iters.check675 = icmp ult i64 %i.br, 4
-  %9 = add nsw i64 %i.aw, -1
-  %diff.check677 = icmp ult i64 %9, 15
+  %9 = add i32 %spec.select, -1
+  %diff.check677 = icmp ult i32 %9, 15
   %min.iters.check683 = icmp ult i64 %i.br, 16
   %i.by = and i64 %i.br, 12
   %n.vec685 = and i64 %i.br, -16                  ; 4 uses
@@ -796,8 +796,8 @@ bb.l:                                             ; preds = %bb.j
   %lcmp.mod802.not = icmp eq i64 %xtraiter801, 0
   %i.cc = add nsw i64 %wide.trip.count424, -1
   %min.iters.check602 = icmp ult i64 %i.br, 4
-  %10 = add nsw i64 %i.aw, -1
-  %diff.check605 = icmp ult i64 %10, 15
+  %10 = add i32 %spec.select, -1
+  %diff.check605 = icmp ult i32 %10, 15
   %min.iters.check607 = icmp ult i64 %i.br, 16
   %i.cd = and i64 %i.br, 12
   %n.vec609 = and i64 %i.br, -16                  ; 4 uses
@@ -819,8 +819,8 @@ bb.l:                                             ; preds = %bb.j
   %xtraiter807 = and i64 %wide.trip.count444, 3   ; 2 uses
   %lcmp.mod808.not = icmp eq i64 %xtraiter807, 0
   %min.iters.check543 = icmp ult i64 %i.br, 8
-  %11 = add nsw i64 %i.aw, -1
-  %diff.check = icmp ult i64 %11, 31
+  %11 = add i32 %spec.select, -1
+  %diff.check = icmp ult i32 %11, 31
   %or.cond783 = select i1 %min.iters.check543, i1 true, i1 %diff.check
   %min.iters.check545 = icmp ult i64 %i.br, 32
   %i.ci = and i64 %i.br, 24

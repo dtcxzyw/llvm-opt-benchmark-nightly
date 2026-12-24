@@ -204,16 +204,20 @@ bb.ay:                                            ; preds = %bb.av
 
 bb.az:                                            ; preds = %bb.ay
   %i.hm = load ptr, ptr %5, align 8, !tbaa !19
-  %i.hn = load i8, ptr %i.hm, align 1, !tbaa !17
-  %23 = sext i8 %i.hn to i32
-  %isdigittmp = add nsw i32 %23, -48              ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %i.hn = load i8, ptr %i.hm, align 1, !tbaa !17  ; 2 uses
+  %23 = add i8 %i.hn, -48
+  %isdigit = icmp ult i8 %23, 10
   %i.ho = icmp eq i64 %i.hk, 1
   %or.cond = and i1 %i.ho, %isdigit
-  br i1 %or.cond, label %.thread, label %bb.bd
+  br i1 %or.cond, label %24, label %bb.bd
 
-.thread:                                          ; preds = %bb.az, %bb.ay
-  %i.hp = phi i32 [ 0, %bb.ay ], [ %isdigittmp, %bb.az ] ; 2 uses
+24:                                               ; preds = %bb.az
+  %25 = zext nneg i8 %i.hn to i32
+  %26 = add nsw i32 %25, -48
+  br label %.thread
+
+.thread:                                          ; preds = %bb.ay, %24
+  %i.hp = phi i32 [ %26, %24 ], [ 0, %bb.ay ]     ; 2 uses
   %i.hq = invoke noundef zeroext i1 @_ZN2cv12VideoCapture4openEii(ptr noundef nonnull align 8 dereferenceable(25) %2, i32 noundef %i.hp, i32 noundef 0)
           to label %bb.ba unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

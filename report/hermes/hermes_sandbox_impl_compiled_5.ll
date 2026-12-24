@@ -204,17 +204,16 @@ bb.ah:                                            ; preds = %bb.ag
   %i.hg = zext i32 %i.ft to i64                   ; 2 uses
   %.val2382 = load ptr, ptr %i.e, align 8, !tbaa !18
   %i.hh = getelementptr inbounds nuw i8, ptr %.val2382, i64 %i.hg
-  %.0.copyload.i2475 = load i8, ptr %i.hh, align 1 ; 2 uses
+  %.0.copyload.i2475 = load i8, ptr %i.hh, align 1 ; 3 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i2475) #8, !srcloc !22
-  %4 = sext i8 %.0.copyload.i2475 to i32          ; 2 uses
-  %5 = add nsw i32 %4, -48
-  %i.hi = icmp ult i32 %5, 10
+  %4 = add i8 %.0.copyload.i2475, -48
+  %i.hi = icmp ult i8 %4, 10
   br i1 %i.hi, label %bb.ak, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  %6 = or i32 %4, 32
-  %7 = add nsw i32 %6, -97
-  %i.hj = icmp ult i32 %7, 6
+  %5 = or i8 %.0.copyload.i2475, 32
+  %6 = add i8 %5, -97
+  %i.hj = icmp ult i8 %6, 6
   br i1 %i.hj, label %bb.ak, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ag, %bb.ae, %bb.ac, %bb.aa
@@ -617,9 +616,8 @@ bb.bu:                                            ; preds = %bb.br
   %i.iv = getelementptr inbounds nuw i8, ptr %.val1566, i64 %i.iu
   %.0.copyload.i1645 = load i8, ptr %i.iv, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i1645) #8, !srcloc !22
-  %5 = sext i8 %.0.copyload.i1645 to i32
-  %6 = add nsw i32 %5, -48
-  %i.iw = icmp ult i32 %6, 10
+  %5 = add i8 %.0.copyload.i1645, -48
+  %i.iw = icmp ult i8 %5, 10
   br i1 %i.iw, label %.preheader1695, label %.loopexit
 
 bb.bv:                                            ; preds = %bb.bq
@@ -631,11 +629,11 @@ bb.bv:                                            ; preds = %bb.bq
   %i.iy = zext i32 %.61413 to i64
   %.val1565 = load ptr, ptr %i.d, align 8, !tbaa !18
   %i.iz = getelementptr inbounds nuw i8, ptr %.val1565, i64 %i.iy
-  %.0.copyload.i1646 = load i8, ptr %i.iz, align 1 ; 2 uses
+  %.0.copyload.i1646 = load i8, ptr %i.iz, align 1 ; 3 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i1646) #8, !srcloc !22
-  %i.ja = sext i8 %.0.copyload.i1646 to i32       ; 2 uses
-  %7 = add nsw i32 %i.ja, -48
-  %i.jb = icmp ult i32 %7, 10
+  %i.ja = sext i8 %.0.copyload.i1646 to i32
+  %6 = add i8 %.0.copyload.i1646, -48
+  %i.jb = icmp ult i8 %6, 10
   %.not1488 = icmp sgt i32 %i.ix, %i.ja
   %or.cond1504 = select i1 %i.jb, i1 %.not1488, i1 false
   br i1 %or.cond1504, label %bb.bw, label %.loopexit

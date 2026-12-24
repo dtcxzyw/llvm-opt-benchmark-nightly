@@ -204,15 +204,14 @@ bb.b:                                             ; preds = %bb.e, %bb.a
   %i.y = zext i32 %.04343 to i64                  ; 2 uses
   %.val4824 = load ptr, ptr %i.d, align 8, !tbaa !12
   %i.z = getelementptr inbounds nuw i8, ptr %.val4824, i64 %i.y
-  %.0.copyload.i = load i8, ptr %i.z, align 1     ; 3 uses
+  %.0.copyload.i = load i8, ptr %i.z, align 1     ; 4 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i) #8, !srcloc !34
-  %3 = sext i8 %.0.copyload.i to i32              ; 2 uses
-  %4 = add nsw i32 %3, -9
-  %i.aa = icmp ult i32 %4, 5
+  %3 = add i8 %.0.copyload.i, -9
+  %i.aa = icmp ult i8 %3, 5
   br i1 %i.aa, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  switch i8 %.0.copyload.i, label %.loopexit5085.a [
+  switch i8 %.0.copyload.i, label %.loopexit5085 [
     i8 32, label %bb.e
     i8 0, label %.loopexit5084
     i8 45, label %.loopexit5087
@@ -237,10 +236,14 @@ bb.d:                                             ; preds = %.loopexit5087
   %i.ae = add i32 %.04343, 1
   br label %.loopexit5085.a
 
-.loopexit5085.a:                                  ; preds = %bb.c, %bb.d
-  %.14344 = phi i32 [ %i.ae, %bb.d ], [ %.04343, %bb.c ] ; 2 uses
-  %.04221 = phi i32 [ %i.ad, %bb.d ], [ %3, %bb.c ] ; 7 uses
-  %.14165 = phi i32 [ %.04164, %bb.d ], [ 0, %bb.c ] ; 10 uses
+.loopexit5085:                                    ; preds = %bb.c
+  %4 = sext i8 %.0.copyload.i to i32
+  br label %.loopexit5085.a
+
+.loopexit5085.a:                                  ; preds = %.loopexit5085, %bb.d
+  %.14344 = phi i32 [ %i.ae, %bb.d ], [ %.04343, %.loopexit5085 ] ; 2 uses
+  %.04221 = phi i32 [ %i.ad, %bb.d ], [ %4, %.loopexit5085 ] ; 7 uses
+  %.14165 = phi i32 [ %.04164, %bb.d ], [ 0, %.loopexit5085 ] ; 10 uses
   %i.af = and i32 %.04221, 255
   %.not4461 = icmp ne i32 %i.af, 48               ; 3 uses
   br i1 %.not4461, label %bb.f, label %.preheader5082
@@ -377,12 +380,12 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.by, label %.preheader5080, label %.loopexit5081
 
 .loopexit5081:                                    ; preds = %.preheader5080, %bb.n
-  %.34321.in = phi i8 [ %.0.copyload.i4871, %bb.n ], [ %.0.copyload.i4872, %.preheader5080 ]
+  %.34321.in = phi i8 [ %.0.copyload.i4871, %bb.n ], [ %.0.copyload.i4872, %.preheader5080 ] ; 2 uses
   %.14266 = phi i32 [ %i.bp, %bb.n ], [ %i.bx, %.preheader5080 ] ; 4 uses
   %.14192 = phi i32 [ 0, %bb.n ], [ %i.bt, %.preheader5080 ] ; 3 uses
-  %i.bz = sext i8 %.34321.in to i32               ; 3 uses
-  %5 = add nsw i32 %i.bz, -49
-  %i.ca = icmp ult i32 %5, 9
+  %i.bz = sext i8 %.34321.in to i32               ; 2 uses
+  %5 = add i8 %.34321.in, -49
+  %i.ca = icmp ult i8 %5, 9
   br i1 %i.ca, label %bb.p, label %.loopexit5075
 
 bb.o:                                             ; preds = %.loopexit5078
@@ -785,11 +788,11 @@ bb.cx:                                            ; preds = %bb.co, %bb.ck, %bb.
   %i.on = zext i32 %i.om to i64
   %.val2919 = load ptr, ptr %i.d, align 8, !tbaa !12
   %i.oo = getelementptr inbounds nuw i8, ptr %.val2919, i64 %i.on
-  %.0.copyload.i3042 = load i8, ptr %i.oo, align 1 ; 2 uses
+  %.0.copyload.i3042 = load i8, ptr %i.oo, align 1 ; 3 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i3042) #8, !srcloc !34
-  %i.op = sext i8 %.0.copyload.i3042 to i32       ; 2 uses
-  %5 = add nsw i32 %i.op, -48
-  %i.oq = icmp ult i32 %5, 10
+  %i.op = sext i8 %.0.copyload.i3042 to i32
+  %5 = add i8 %.0.copyload.i3042, -48
+  %i.oq = icmp ult i8 %5, 10
   %i.or = shl nsw i32 %i.op, 12                   ; 2 uses
   %i.os = add nsw i32 %i.or, -28672
   %i.ot = select i1 %i.oq, i32 %i.or, i32 %i.os

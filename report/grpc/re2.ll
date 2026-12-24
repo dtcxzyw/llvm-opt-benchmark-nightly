@@ -204,9 +204,8 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.l, label %bb.h, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = sext i8 %i.k to i32
-  %isdigittmp = add nsw i32 %4, -48               ; 2 uses
-  %isdigit = icmp ult i32 %isdigittmp, 10
+  %4 = add i8 %i.k, -48                           ; 2 uses
+  %isdigit = icmp ult i8 %4, 10
   br i1 %isdigit, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -216,7 +215,8 @@ bb.f:                                             ; preds = %bb.e
   br label %.thread45
 
 bb.g:                                             ; preds = %bb.e
-  %spec.select = tail call i32 @llvm.smax.i32(i32 %.02750, i32 %isdigittmp)
+  %5 = zext nneg i8 %4 to i32
+  %spec.select = tail call i32 @llvm.smax.i32(i32 %.02750, i32 %5)
   br label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph, %bb.g, %bb.d

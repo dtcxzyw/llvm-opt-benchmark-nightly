@@ -205,13 +205,13 @@ _ZN8ImVectorI13ImGuiColorModE9push_backERKS0_.exit: ; preds = %._ZN8ImVectorI13I
 define dso_local void @_ZN6ImPlot12PushStyleVarEiRK6ImVec2(i32 noundef %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %1) local_unnamed_addr #4 {
 bb.a:
   %i.a = load ptr, ptr @GImPlot, align 8, !tbaa !35 ; 5 uses
-  %2 = sext i32 %0 to i64                         ; 2 uses
-  %3 = add nsw i64 %2, -11
-  %i.b = icmp ult i64 %3, 16
+  %2 = add i32 %0, -11
+  %i.b = icmp ult i32 %2, 16
   br i1 %i.b, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = getelementptr inbounds nuw [12 x i8], ptr @_ZN6ImPlotL17GPlotStyleVarInfoE, i64 %2
+  %3 = zext nneg i32 %0 to i64
+  %i.c = getelementptr inbounds nuw [12 x i8], ptr @_ZN6ImPlotL17GPlotStyleVarInfoE, i64 %3
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 256
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.f = load i32, ptr %i.e, align 4, !tbaa !470
@@ -474,8 +474,8 @@ bb.k:                                             ; preds = %bb.j, %_ZN6ImPlot13
   %i.bp = sext i32 %.pre.i112 to i64
   %i.bq = getelementptr [12 x i8], ptr %i.bn, i64 %i.bp ; 5 uses
   %i.br = getelementptr i8, ptr %i.bq, i64 -12
-  %i.bs = load i32, ptr %i.br, align 4, !tbaa !476 ; 3 uses
-  %i.bt = sext i32 %i.bs to i64                   ; 2 uses
+  %i.bs = load i32, ptr %i.br, align 4, !tbaa !476 ; 4 uses
+  %i.bt = sext i32 %i.bs to i64
   %i.bu = getelementptr inbounds [12 x i8], ptr @_ZN6ImPlotL17GPlotStyleVarInfoE, i64 %i.bt ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bu, i64 8
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !470
@@ -498,8 +498,7 @@ bb.m:                                             ; preds = %bb.l
   br label %.thread22.i
 
 bb.n:                                             ; preds = %bb.l
-  %3 = add nsw i64 %i.bt, -11
-  %i.cd = icmp ult i64 %3, 16
+  %i.cd = icmp ult i32 %i.bs, 27
   br i1 %i.cd, label %bb.o, label %.thread22.i
 
 bb.o:                                             ; preds = %bb.n
@@ -546,8 +545,8 @@ bb.s:                                             ; preds = %bb.r, %.thread22.i
   %i.cv = sext i32 %.pre.i114 to i64
   %i.cw = getelementptr [12 x i8], ptr %i.ct, i64 %i.cv ; 5 uses
   %i.cx = getelementptr i8, ptr %i.cw, i64 -12
-  %i.cy = load i32, ptr %i.cx, align 4, !tbaa !476 ; 3 uses
-  %i.cz = sext i32 %i.cy to i64                   ; 2 uses
+  %i.cy = load i32, ptr %i.cx, align 4, !tbaa !476 ; 4 uses
+  %i.cz = sext i32 %i.cy to i64
   %i.da = getelementptr inbounds [12 x i8], ptr @_ZN6ImPlotL17GPlotStyleVarInfoE, i64 %i.cz ; 2 uses
   %i.db = getelementptr inbounds nuw i8, ptr %i.da, i64 8
   %i.dc = load i32, ptr %i.db, align 4, !tbaa !470
@@ -570,8 +569,7 @@ bb.u:                                             ; preds = %bb.t
   br label %.thread22.i116
 
 bb.v:                                             ; preds = %bb.t
-  %4 = add nsw i64 %i.cz, -11
-  %i.dj = icmp ult i64 %4, 16
+  %i.dj = icmp ult i32 %i.cy, 27
   br i1 %i.dj, label %bb.w, label %.thread22.i116
 
 bb.w:                                             ; preds = %bb.v
@@ -974,8 +972,8 @@ bb.d:                                             ; preds = %.lr.ph, %.thread22
   %i.j = sext i32 %i.i to i64
   %i.k = getelementptr [12 x i8], ptr %i.g, i64 %i.j ; 5 uses
   %i.l = getelementptr i8, ptr %i.k, i64 -12
-  %i.m = load i32, ptr %i.l, align 4, !tbaa !476  ; 3 uses
-  %i.n = sext i32 %i.m to i64                     ; 2 uses
+  %i.m = load i32, ptr %i.l, align 4, !tbaa !476  ; 4 uses
+  %i.n = sext i32 %i.m to i64
   %i.o = getelementptr inbounds [12 x i8], ptr @_ZN6ImPlotL17GPlotStyleVarInfoE, i64 %i.n ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   %i.q = load i32, ptr %i.p, align 4, !tbaa !470
@@ -998,8 +996,7 @@ bb.f:                                             ; preds = %bb.e
   br label %.thread22
 
 bb.g:                                             ; preds = %bb.e
-  %1 = add nsw i64 %i.n, -11
-  %i.x = icmp ult i64 %1, 16
+  %i.x = icmp ult i32 %i.m, 27
   br i1 %i.x, label %bb.h, label %.thread22
 
 bb.h:                                             ; preds = %bb.g

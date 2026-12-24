@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !356, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -265,8 +265,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -669,8 +669,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !497, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -729,8 +729,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -1133,8 +1133,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !657, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -1193,8 +1193,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -1597,8 +1597,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !663, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -1657,8 +1657,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -2061,8 +2061,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !668, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -2121,8 +2121,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -2525,8 +2525,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !673, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -2585,8 +2585,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -2989,8 +2989,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !679, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -3049,8 +3049,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -3453,8 +3453,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !685, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -3513,8 +3513,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -3917,8 +3917,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !691, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -3977,8 +3977,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -4381,8 +4381,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !697, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -4441,8 +4441,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
@@ -4845,8 +4845,8 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !703, !nonnull !250, !align !336
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !237
-  %i.i = sext i32 %i.h to i64                     ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !237  ; 2 uses
+  %i.i = sext i32 %i.h to i64
   %i.j = add nsw i64 %i.i, 1900                   ; 2 uses
   %i.k = sdiv i64 %i.j, 100                       ; 2 uses
   %or.cond3 = icmp ugt i64 %i.j, -100
@@ -4905,8 +4905,8 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit18:        ; preds = %_ZN3fmt3v1214basic_
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %3 = add nsw i64 %i.i, 1999
-  %or.cond5 = icmp ult i64 %3, 10099
+  %3 = add i32 %i.h, 1999
+  %or.cond5 = icmp ult i32 %3, 10099
   br i1 %or.cond5, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f

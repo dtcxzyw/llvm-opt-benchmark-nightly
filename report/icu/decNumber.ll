@@ -205,7 +205,7 @@ bb.ah:                                            ; preds = %.lr.ph311, %bb.ag
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph311, !llvm.loop !54
 
 .loopexit:                                        ; preds = %bb.ah, %.lr.ph311, %bb.af
-  %.6178 = phi i32 [ %.3175, %bb.af ], [ %.4176308, %.lr.ph311 ], [ %.5177, %bb.ah ] ; 8 uses
+  %.6178 = phi i32 [ %.3175, %bb.af ], [ %.4176308, %.lr.ph311 ], [ %.5177, %bb.ah ] ; 9 uses
   %.5169 = phi ptr [ %.3167, %bb.af ], [ %.6310, %.lr.ph311 ], [ %scevgep, %bb.ah ] ; 2 uses
   %.not234 = icmp ne ptr %.0170.lcssa357, null
   %i.ch = icmp ult ptr %.0170.lcssa357, %.3163
@@ -229,13 +229,12 @@ bb.aj:                                            ; preds = %.loopexit
   br i1 %i.cn, label %bb.ak, label %.thread264
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.co = sext i32 %.6178 to i64                  ; 2 uses
+  %i.co = sext i32 %.6178 to i64
   %i.cp = getelementptr inbounds i8, ptr @_ZL8d2utable, i64 %i.co
   %i.cq = load i8, ptr %i.cp, align 1, !tbaa !19
   %i.cr = zext i8 %i.cq to i32
-  %3 = add nsw i64 %i.co, -46
-  %4 = icmp ult i64 %3, 4
-  br i1 %4, label %.thread264, label %.thread266
+  %3 = icmp sgt i32 %.6178, 45
+  br i1 %3, label %.thread264, label %.thread266
 
 .thread264:                                       ; preds = %bb.aj, %bb.ak
   %i.cs = phi i32 [ %i.cr, %bb.ak ], [ %.6178, %bb.aj ]
@@ -638,18 +637,17 @@ bb.a:
   br i1 %.not, label %bb.h, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = load i32, ptr %1, align 4, !tbaa !18     ; 3 uses
+  %i.f = load i32, ptr %1, align 4, !tbaa !18     ; 4 uses
   %i.g = icmp slt i32 %i.f, 50
   br i1 %i.g, label %bb.c, label %.thread
 
 bb.c:                                             ; preds = %bb.b
-  %i.h = sext i32 %i.f to i64                     ; 2 uses
+  %i.h = sext i32 %i.f to i64
   %i.i = getelementptr inbounds i8, ptr @_ZL8d2utable, i64 %i.h
   %i.j = load i8, ptr %i.i, align 1, !tbaa !19
   %i.k = zext i8 %i.j to i32
-  %6 = add nsw i64 %i.h, -38
-  %7 = icmp ult i64 %6, 12
-  br i1 %7, label %.thread, label %bb.d
+  %6 = icmp sgt i32 %i.f, 37
+  br i1 %6, label %.thread, label %bb.d
 
 .thread:                                          ; preds = %bb.b, %bb.c
   %i.l = phi i32 [ %i.k, %bb.c ], [ %i.f, %bb.b ]
@@ -722,18 +720,17 @@ bb.h:                                             ; preds = %uprv_decNumberCopy_
   br i1 %.not52, label %bb.p, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.ao = load i32, ptr %2, align 4, !tbaa !18    ; 3 uses
+  %i.ao = load i32, ptr %2, align 4, !tbaa !18    ; 4 uses
   %i.ap = icmp slt i32 %i.ao, 50
   br i1 %i.ap, label %bb.j, label %.thread64
 
 bb.j:                                             ; preds = %bb.i
-  %i.aq = sext i32 %i.ao to i64                   ; 2 uses
+  %i.aq = sext i32 %i.ao to i64
   %i.ar = getelementptr inbounds i8, ptr @_ZL8d2utable, i64 %i.aq
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !19
   %i.at = zext i8 %i.as to i32
-  %8 = add nsw i64 %i.aq, -38
-  %9 = icmp ult i64 %8, 12
-  br i1 %9, label %.thread64, label %bb.l
+  %7 = icmp sgt i32 %i.ao, 37
+  br i1 %7, label %.thread64, label %bb.l
 
 .thread64:                                        ; preds = %bb.i, %bb.j
   %i.au = phi i32 [ %i.at, %bb.j ], [ %i.ao, %bb.i ]

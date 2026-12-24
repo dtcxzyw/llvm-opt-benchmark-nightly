@@ -205,7 +205,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %i.hw, label %bb.j, label %bb.m
 
 bb.j:                                             ; preds = %.lr.ph.i29
-  %i.hx = sdiv i32 %i.hv, 8                       ; 5 uses
+  %i.hx = sdiv i32 %i.hv, 8                       ; 6 uses
   %i.hy = ptrtoint ptr %.1103.i to i64
   %i.hz = sub i64 %i.gt, %i.hy
   %i.ia = icmp ugt i64 %i.hz, 7
@@ -217,15 +217,15 @@ bb.k:                                             ; preds = %bb.j
   br label %ZL_writeLE64_N.exit.i
 
 bb.l:                                             ; preds = %bb.j
-  %i.ib = sext i32 %i.hx to i64                   ; 6 uses
+  %i.ib = sext i32 %i.hx to i64                   ; 5 uses
   %.off.i = add i32 %i.hv, 7
   %.not.i.i31 = icmp ult i32 %.off.i, 15
   br i1 %.not.i.i31, label %ZL_writeLE64_N.exit.i, label %.lr.ph.i.i32.preheader
 
 .lr.ph.i.i32.preheader:                           ; preds = %bb.l
-  %5 = add nsw i64 %i.ib, -1
   %xtraiter = and i64 %i.ib, 3
-  %i.ic = icmp ult i64 %5, 3
+  %5 = add nsw i32 %i.hx, -1
+  %i.ic = icmp ult i32 %5, 3
   br i1 %i.ic, label %.lr.ph.i.i32.epil.preheader, label %.lr.ph.i.i32.preheader.new
 
 .lr.ph.i.i32.preheader.new:                       ; preds = %.lr.ph.i.i32.preheader

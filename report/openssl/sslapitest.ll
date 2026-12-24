@@ -204,7 +204,7 @@ bb.a:
   store ptr null, ptr %i.c, align 8, !tbaa !24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #24
   store ptr null, ptr %i.d, align 8, !tbaa !24
-  %i.e = sext i32 %0 to i64                       ; 4 uses
+  %i.e = sext i32 %0 to i64                       ; 3 uses
   %i.f = tail call i32 @test_size_t_le(ptr noundef nonnull @.str.14, i32 noundef 3845, ptr noundef nonnull @.str.338, ptr noundef nonnull @.str.339, i64 noundef %i.e, i64 noundef 30) #24
   %.not = icmp eq i32 %i.f, 0
   br i1 %.not, label %bb.v, label %bb.b
@@ -256,19 +256,18 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.028.in = phi i64 [ %i.ab, %bb.e ], [ %i.af, %bb.f ]
   %i.ag = and i64 %.028.in, 4294967295
   %.not39 = icmp eq i64 %i.ag, 0
-  %1 = add nsw i64 %i.e, -7
-  %.not40 = icmp ult i64 %1, 8                    ; 2 uses
+  %1 = icmp samesign ugt i32 %0, 6                ; 2 uses
   br i1 %.not39, label %bb.h, label %bb.j
 
 bb.h:                                             ; preds = %bb.g
-  br i1 %.not40, label %.thread, label %bb.i
+  br i1 %1, label %.thread, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void (ptr, i32, ptr, ...) @test_info(ptr noundef nonnull @.str.14, i32 noundef 3869, ptr noundef nonnull @.str.340, i32 noundef %0) #24
   br label %.thread
 
 bb.j:                                             ; preds = %bb.g
-  br i1 %.not40, label %bb.k, label %bb.l
+  br i1 %1, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
   call void (ptr, i32, ptr, ...) @test_info(ptr noundef nonnull @.str.14, i32 noundef 3875, ptr noundef nonnull @.str.341, i32 noundef %0) #24

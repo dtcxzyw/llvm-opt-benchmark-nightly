@@ -205,21 +205,21 @@ bb.a:
   %.085123 = phi i1 [ true, %.lr.ph.preheader ], [ %or.cond.i116, %bb.i ]
   %.086122 = phi i32 [ 0, %.lr.ph.preheader ], [ %.187, %bb.i ]
   %.089119 = phi ptr [ %2, %.lr.ph.preheader ], [ %.291, %bb.i ] ; 4 uses
-  %i.e = load i8, ptr %.089119, align 1, !tbaa !56 ; 2 uses
+  %i.e = load i8, ptr %.089119, align 1, !tbaa !56 ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv ; 2 uses
-  %i.g = load i8, ptr %i.f, align 1, !tbaa !56    ; 6 uses
-  %i.h = sext i8 %i.e to i32                      ; 6 uses
+  %i.g = load i8, ptr %i.f, align 1, !tbaa !56    ; 8 uses
+  %i.h = sext i8 %i.e to i32                      ; 4 uses
   %.not97 = icmp eq i8 %i.e, 0                    ; 2 uses
   br i1 %.not97, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
-  %4 = add nsw i32 %i.h, -65
-  %or.cond.i = icmp ult i32 %4, 26
+  %4 = add i8 %i.e, -65
+  %or.cond.i = icmp ult i8 %4, 26
   %i.i = add nuw nsw i32 %i.h, -162
   %i.j = select i1 %or.cond.i, i32 %i.i, i32 %i.h
-  %i.k = sext i8 %i.g to i32                      ; 3 uses
-  %5 = add nsw i32 %i.k, -65
-  %or.cond.i110 = icmp ult i32 %5, 26
+  %i.k = sext i8 %i.g to i32                      ; 2 uses
+  %5 = add i8 %i.g, -65
+  %or.cond.i110 = icmp ult i8 %5, 26
   %i.l = add nuw nsw i32 %i.k, -162
   %i.m = select i1 %or.cond.i110, i32 %i.l, i32 %i.k
   %i.n = icmp eq i32 %i.j, %i.m
@@ -232,27 +232,27 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph
   br i1 %.not117, label %.thread149, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.p = load i8, ptr %.080125, align 1, !tbaa !56
-  %i.q = sext i8 %i.p to i32                      ; 6 uses
-  %6 = add nsw i32 %i.q, -97
-  %or.cond.i111 = icmp ult i32 %6, 26
+  %i.p = load i8, ptr %.080125, align 1, !tbaa !56 ; 3 uses
+  %i.q = sext i8 %i.p to i32                      ; 4 uses
+  %6 = add i8 %i.p, -97
+  %or.cond.i111 = icmp ult i8 %6, 26
   %i.r = add nsw i32 %i.q, -32
   %i.s = select i1 %or.cond.i111, i32 %i.r, i32 %i.q
-  %i.t = sext i8 %i.g to i32                      ; 3 uses
-  %7 = add nsw i32 %i.t, -97
-  %or.cond.i112 = icmp ult i32 %7, 26
+  %i.t = sext i8 %i.g to i32                      ; 2 uses
+  %7 = add i8 %i.g, -97
+  %or.cond.i112 = icmp ult i8 %7, 26
   %i.u = add nsw i32 %i.t, -32
   %i.v = select i1 %or.cond.i112, i32 %i.u, i32 %i.t
   %i.w = icmp eq i32 %i.s, %i.v                   ; 3 uses
   br i1 %.not97, label %.critedge, label %.split
 
 .split:                                           ; preds = %bb.d
-  %8 = add nsw i32 %i.q, -65
-  %or.cond.i113 = icmp ult i32 %8, 26
+  %8 = add i8 %i.p, -65
+  %or.cond.i113 = icmp ult i8 %8, 26
   %i.x = add nuw nsw i32 %i.q, -162
   %i.y = select i1 %or.cond.i113, i32 %i.x, i32 %i.q
-  %9 = add nsw i32 %i.h, -65
-  %or.cond.i114 = icmp ult i32 %9, 26
+  %9 = add i8 %i.e, -65
+  %or.cond.i114 = icmp ult i8 %9, 26
   %i.z = add nuw nsw i32 %i.h, -162
   %i.aa = select i1 %or.cond.i114, i32 %i.z, i32 %i.h
   %i.ab = icmp eq i32 %i.y, %i.aa
@@ -292,9 +292,8 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %spec.select = select i1 %.not98, i32 0, i32 5  ; 2 uses
   %i.al = or disjoint i32 %spec.select, 10
   %.174 = select i1 %.084124, i32 %spec.select, i32 %i.al ; 2 uses
-  %10 = sext i8 %i.g to i32                       ; 2 uses
-  %11 = add nsw i32 %10, -91
-  %or.cond.i115 = icmp ult i32 %11, -26
+  %10 = add i8 %i.g, -91
+  %or.cond.i115 = icmp ult i8 %10, -26
   %i.am = add nuw nsw i32 %.174, 10
   %i.an = select i1 %.085123, i1 true, i1 %or.cond.i115
   %.275 = select i1 %i.an, i32 %.174, i32 %i.am   ; 2 uses
@@ -311,18 +310,16 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 bb.h:                                             ; preds = %.thread149
   %i.ao = add nsw i32 %.1, -1
-  %.pre = sext i8 %i.g to i32
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  %.pre-phi = phi i32 [ %.pre, %bb.h ], [ %10, %bb.g ]
-  %.291 = phi ptr [ %.089119, %bb.h ], [ %spec.select107, %bb.g ] ; 2 uses
-  %.187 = phi i32 [ 0, %bb.h ], [ 1, %bb.g ]
-  %.383 = phi ptr [ %i.af, %bb.h ], [ %.282, %bb.g ] ; 2 uses
-  %.379 = phi i32 [ %i.ad, %bb.h ], [ %.278, %bb.g ] ; 2 uses
-  %.5 = phi i32 [ %i.ao, %bb.h ], [ %.4, %bb.g ]  ; 2 uses
-  %12 = add nsw i32 %.pre-phi, -123
-  %or.cond.i116 = icmp ult i32 %12, -26
+  %.291 = phi ptr [ %spec.select107, %bb.g ], [ %.089119, %bb.h ] ; 2 uses
+  %.187 = phi i32 [ 1, %bb.g ], [ 0, %bb.h ]
+  %.383 = phi ptr [ %.282, %bb.g ], [ %i.af, %bb.h ] ; 2 uses
+  %.379 = phi i32 [ %.278, %bb.g ], [ %i.ad, %bb.h ] ; 2 uses
+  %.5 = phi i32 [ %.4, %bb.g ], [ %i.ao, %bb.h ]  ; 2 uses
+  %11 = add i8 %i.g, -123
+  %or.cond.i116 = icmp ult i8 %11, -26
   %i.ap = icmp ne i8 %i.g, 95
   %i.aq = icmp ne i8 %i.g, 32
   %.not102 = and i1 %i.ap, %i.aq
@@ -725,7 +722,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv = phi i32 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 3 uses
+  %indvars.iv = phi i32 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 4 uses
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.b ], [ 1, %bb.a ] ; 6 uses
   %i.c = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i
   %i.d = load i32, ptr %i.c, align 4, !tbaa !55
@@ -744,8 +741,7 @@ nk_utf_validate.exit:                             ; preds = %bb.b
   br i1 %.not25, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.preheader
-  %i.h = sext i32 %indvars.iv to i64              ; 4 uses
-  %3 = add nsw i64 %i.h, -1
+  %i.h = sext i32 %indvars.iv to i64              ; 3 uses
   %xtraiter = and i64 %i.h, 3
   %i.i = and i32 %indvars.iv, 3
   %lcmp.mod.not = icmp eq i32 %i.i, 0
@@ -770,7 +766,8 @@ nk_utf_validate.exit:                             ; preds = %bb.b
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader ], [ %i.n, %.lr.ph.prol ]
   %indvars.iv28.unr = phi i64 [ %i.h, %.lr.ph.preheader ], [ %indvars.iv.next29.prol, %.lr.ph.prol ]
   %.02226.unr = phi i32 [ %spec.select23, %.lr.ph.preheader ], [ %i.n, %.lr.ph.prol ]
-  %i.o = icmp ult i64 %3, 3
+  %3 = add i32 %indvars.iv, -1
+  %i.o = icmp ult i32 %3, 3
   br i1 %i.o, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph
@@ -1173,7 +1170,7 @@ bb.b:                                             ; preds = %.lr.ph, %nk_str_app
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %bb.b
-  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.c ], [ 0, %bb.b ] ; 3 uses
+  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.c ], [ 0, %bb.b ] ; 4 uses
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.c ], [ 1, %bb.b ] ; 8 uses
   %i.k = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i
   %i.l = load i32, ptr %i.k, align 4, !tbaa !55
@@ -1188,8 +1185,7 @@ nk_utf_validate.exit.i:                           ; preds = %bb.c
   br i1 %.not25.i, label %nk_utf_encode.exit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %nk_utf_validate.exit.i
-  %i.o = sext i32 %indvars.iv.i to i64            ; 4 uses
-  %3 = add nsw i64 %i.o, -1
+  %i.o = sext i32 %indvars.iv.i to i64            ; 3 uses
   %xtraiter = and i64 %i.o, 3
   %i.p = and i32 %indvars.iv.i, 3
   %lcmp.mod.not = icmp eq i32 %i.p, 0
@@ -1214,7 +1210,8 @@ nk_utf_validate.exit.i:                           ; preds = %bb.c
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i ], [ %i.u, %.lr.ph.i.prol ]
   %indvars.iv28.i.unr = phi i64 [ %i.o, %.lr.ph.preheader.i ], [ %indvars.iv.next29.i.prol, %.lr.ph.i.prol ]
   %.02226.i.unr = phi i32 [ %spec.select23.i, %.lr.ph.preheader.i ], [ %i.u, %.lr.ph.i.prol ]
-  %i.v = icmp ult i64 %3, 3
+  %3 = add i32 %indvars.iv.i, -1
+  %i.v = icmp ult i32 %3, 3
   br i1 %i.v, label %nk_utf_encode.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i
@@ -1316,7 +1313,7 @@ bb.b:                                             ; preds = %.lr.ph, %nk_str_app
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %bb.b
-  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.c ], [ 0, %bb.b ] ; 3 uses
+  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.c ], [ 0, %bb.b ] ; 4 uses
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.c ], [ 1, %bb.b ] ; 8 uses
   %i.i = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i
   %i.j = load i32, ptr %i.i, align 4, !tbaa !55
@@ -1331,8 +1328,7 @@ nk_utf_validate.exit.i:                           ; preds = %bb.c
   br i1 %.not25.i, label %.loopexit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %nk_utf_validate.exit.i
-  %i.m = sext i32 %indvars.iv.i to i64            ; 4 uses
-  %2 = add nsw i64 %i.m, -1
+  %i.m = sext i32 %indvars.iv.i to i64            ; 3 uses
   %xtraiter = and i64 %i.m, 3
   %i.n = and i32 %indvars.iv.i, 3
   %lcmp.mod.not = icmp eq i32 %i.n, 0
@@ -1357,7 +1353,8 @@ nk_utf_validate.exit.i:                           ; preds = %bb.c
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i ], [ %i.s, %.lr.ph.i.prol ]
   %indvars.iv28.i.unr = phi i64 [ %i.m, %.lr.ph.preheader.i ], [ %indvars.iv.next29.i.prol, %.lr.ph.i.prol ]
   %.02226.i.unr = phi i32 [ %spec.select23.i, %.lr.ph.preheader.i ], [ %i.s, %.lr.ph.i.prol ]
-  %i.t = icmp ult i64 %2, 3
+  %2 = add i32 %indvars.iv.i, -1
+  %i.t = icmp ult i32 %2, 3
   br i1 %i.t, label %.loopexit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i
@@ -1760,7 +1757,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph
-  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.b ], [ 0, %.lr.ph ] ; 3 uses
+  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.b ], [ 0, %.lr.ph ] ; 4 uses
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.b ], [ 1, %.lr.ph ] ; 6 uses
   %i.j = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i
   %i.k = load i32, ptr %i.j, align 4, !tbaa !55
@@ -1775,8 +1772,7 @@ nk_utf_validate.exit.i:                           ; preds = %bb.b
   br i1 %.not25.i, label %nk_utf_encode.exit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %nk_utf_validate.exit.i
-  %i.n = sext i32 %indvars.iv.i to i64            ; 4 uses
-  %4 = add nsw i64 %i.n, -1
+  %i.n = sext i32 %indvars.iv.i to i64            ; 3 uses
   %xtraiter = and i64 %i.n, 3
   %i.o = and i32 %indvars.iv.i, 3
   %lcmp.mod.not = icmp eq i32 %i.o, 0
@@ -1801,7 +1797,8 @@ nk_utf_validate.exit.i:                           ; preds = %bb.b
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i ], [ %i.t, %.lr.ph.i.prol ]
   %indvars.iv28.i.unr = phi i64 [ %i.n, %.lr.ph.preheader.i ], [ %indvars.iv.next29.i.prol, %.lr.ph.i.prol ]
   %.02226.i.unr = phi i32 [ %spec.select23.i, %.lr.ph.preheader.i ], [ %i.t, %.lr.ph.i.prol ]
-  %i.u = icmp ult i64 %4, 3
+  %4 = add i32 %indvars.iv.i, -1
+  %i.u = icmp ult i32 %4, 3
   br i1 %i.u, label %nk_utf_encode.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i
@@ -1889,7 +1886,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph
-  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.b ], [ 0, %.lr.ph ] ; 3 uses
+  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.b ], [ 0, %.lr.ph ] ; 4 uses
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.b ], [ 1, %.lr.ph ] ; 6 uses
   %i.h = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i
   %i.i = load i32, ptr %i.h, align 4, !tbaa !55
@@ -1904,8 +1901,7 @@ nk_utf_validate.exit.i:                           ; preds = %bb.b
   br i1 %.not25.i, label %._crit_edge.i, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %nk_utf_validate.exit.i
-  %i.l = sext i32 %indvars.iv.i to i64            ; 4 uses
-  %3 = add nsw i64 %i.l, -1
+  %i.l = sext i32 %indvars.iv.i to i64            ; 3 uses
   %xtraiter = and i64 %i.l, 3
   %i.m = and i32 %indvars.iv.i, 3
   %lcmp.mod.not = icmp eq i32 %i.m, 0
@@ -1930,7 +1926,8 @@ nk_utf_validate.exit.i:                           ; preds = %bb.b
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i ], [ %i.r, %.lr.ph.i.prol ]
   %indvars.iv28.i.unr = phi i64 [ %i.l, %.lr.ph.preheader.i ], [ %indvars.iv.next29.i.prol, %.lr.ph.i.prol ]
   %.02226.i.unr = phi i32 [ %spec.select23.i, %.lr.ph.preheader.i ], [ %i.r, %.lr.ph.i.prol ]
-  %i.s = icmp ult i64 %3, 3
+  %3 = add i32 %indvars.iv.i, -1
+  %i.s = icmp ult i32 %3, 3
   br i1 %i.s, label %._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i
@@ -2333,7 +2330,7 @@ bb.l:                                             ; preds = %nk_utf_validate.exi
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.m, %bb.l
-  %indvars.iv.i14 = phi i32 [ %indvars.iv.next.i15, %bb.m ], [ 0, %bb.l ] ; 3 uses
+  %indvars.iv.i14 = phi i32 [ %indvars.iv.next.i15, %bb.m ], [ 0, %bb.l ] ; 4 uses
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.m ], [ 1, %bb.l ] ; 6 uses
   %i.at = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i
   %i.au = load i32, ptr %i.at, align 4, !tbaa !55
@@ -2356,8 +2353,7 @@ nk_utf_validate.exit.i:                           ; preds = %bb.m
   br i1 %.not25.i, label %._crit_edge.i17, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %.preheader.i
-  %i.bc = sext i32 %indvars.iv.i14 to i64         ; 4 uses
-  %2 = add nsw i64 %i.bc, -1
+  %i.bc = sext i32 %indvars.iv.i14 to i64         ; 3 uses
   %xtraiter = and i64 %i.bc, 3
   %i.bd = and i32 %indvars.iv.i14, 3
   %lcmp.mod.not = icmp eq i32 %i.bd, 0
@@ -2382,7 +2378,8 @@ nk_utf_validate.exit.i:                           ; preds = %bb.m
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i ], [ %i.bi, %.lr.ph.i16.prol ]
   %indvars.iv28.i.unr = phi i64 [ %i.bc, %.lr.ph.preheader.i ], [ %indvars.iv.next29.i.prol, %.lr.ph.i16.prol ]
   %.02226.i.unr = phi i32 [ %spec.select23.i, %.lr.ph.preheader.i ], [ %i.bi, %.lr.ph.i16.prol ]
-  %i.bj = icmp ult i64 %2, 3
+  %2 = add i32 %indvars.iv.i14, -1
+  %i.bj = icmp ult i32 %2, 3
   br i1 %i.bj, label %._crit_edge.i17, label %.lr.ph.i16
 
 .lr.ph.i16:                                       ; preds = %.lr.ph.i16.prol.loopexit, %.lr.ph.i16
@@ -2480,7 +2477,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %bb.b
-  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.c ], [ 0, %bb.b ] ; 3 uses
+  %indvars.iv.i = phi i32 [ %indvars.iv.next.i, %bb.c ], [ 0, %bb.b ] ; 4 uses
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.c ], [ 1, %bb.b ] ; 5 uses
   %i.d = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i
   %i.e = load i32, ptr %i.d, align 4, !tbaa !55
@@ -2494,8 +2491,7 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   br i1 %.not25.i, label %._crit_edge.i, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %.preheader.i
-  %i.g = sext i32 %indvars.iv.i to i64            ; 4 uses
-  %2 = add nsw i64 %i.g, -1
+  %i.g = sext i32 %indvars.iv.i to i64            ; 3 uses
   %xtraiter = and i64 %i.g, 3
   %i.h = and i32 %indvars.iv.i, 3
   %lcmp.mod.not = icmp eq i32 %i.h, 0
@@ -2520,7 +2516,8 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i ], [ %i.m, %.lr.ph.i.prol ]
   %indvars.iv28.i.unr = phi i64 [ %i.g, %.lr.ph.preheader.i ], [ %indvars.iv.next29.i.prol, %.lr.ph.i.prol ]
   %.02226.i.unr = phi i32 [ %spec.select23.i, %.lr.ph.preheader.i ], [ %i.m, %.lr.ph.i.prol ]
-  %i.n = icmp ult i64 %2, 3
+  %2 = add i32 %indvars.iv.i, -1
+  %i.n = icmp ult i32 %2, 3
   br i1 %i.n, label %._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i
@@ -2923,7 +2920,7 @@ bb.n:                                             ; preds = %.loopexit.thread, %
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.o, %.lr.ph.i58
-  %indvars.iv.i.i = phi i32 [ %indvars.iv.next.i.i, %bb.o ], [ 0, %.lr.ph.i58 ] ; 3 uses
+  %indvars.iv.i.i = phi i32 [ %indvars.iv.next.i.i, %bb.o ], [ 0, %.lr.ph.i58 ] ; 4 uses
   %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %bb.o ], [ 1, %.lr.ph.i58 ] ; 6 uses
   %i.el = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i.i
   %i.em = load i32, ptr %i.el, align 4, !tbaa !55
@@ -2938,8 +2935,7 @@ nk_utf_validate.exit.i.i:                         ; preds = %bb.o
   br i1 %.not25.i.i, label %nk_utf_encode.exit.i, label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %nk_utf_validate.exit.i.i
-  %i.ep = sext i32 %indvars.iv.i.i to i64         ; 4 uses
-  %1 = add nsw i64 %i.ep, -1
+  %i.ep = sext i32 %indvars.iv.i.i to i64         ; 3 uses
   %xtraiter = and i64 %i.ep, 3
   %i.eq = and i32 %indvars.iv.i.i, 3
   %lcmp.mod.not = icmp eq i32 %i.eq, 0
@@ -2964,7 +2960,8 @@ nk_utf_validate.exit.i.i:                         ; preds = %bb.o
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i.i ], [ %i.ev, %.lr.ph.i.i.prol ]
   %indvars.iv28.i.i.unr = phi i64 [ %i.ep, %.lr.ph.preheader.i.i ], [ %indvars.iv.next29.i.i.prol, %.lr.ph.i.i.prol ]
   %.02226.i.i.unr = phi i32 [ %spec.select23.i.i, %.lr.ph.preheader.i.i ], [ %i.ev, %.lr.ph.i.i.prol ]
-  %i.ew = icmp ult i64 %1, 3
+  %1 = add i32 %indvars.iv.i.i, -1
+  %i.ew = icmp ult i32 %1, 3
   br i1 %i.ew, label %nk_utf_encode.exit.i, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i
@@ -3163,7 +3160,7 @@ bb.g:                                             ; preds = %.loopexit, %bb.b
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.h, %.lr.ph.i
-  %indvars.iv.i.i = phi i32 [ %indvars.iv.next.i.i, %bb.h ], [ 0, %.lr.ph.i ] ; 3 uses
+  %indvars.iv.i.i = phi i32 [ %indvars.iv.next.i.i, %bb.h ], [ 0, %.lr.ph.i ] ; 4 uses
   %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %bb.h ], [ 1, %.lr.ph.i ] ; 6 uses
   %i.at = getelementptr inbounds nuw [4 x i8], ptr @nk_utfmax, i64 %indvars.iv.i.i.i
   %i.au = load i32, ptr %i.at, align 4, !tbaa !55
@@ -3178,8 +3175,7 @@ nk_utf_validate.exit.i.i:                         ; preds = %bb.h
   br i1 %.not25.i.i, label %nk_utf_encode.exit.i, label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %nk_utf_validate.exit.i.i
-  %i.ax = sext i32 %indvars.iv.i.i to i64         ; 4 uses
-  %1 = add nsw i64 %i.ax, -1
+  %i.ax = sext i32 %indvars.iv.i.i to i64         ; 3 uses
   %xtraiter = and i64 %i.ax, 3
   %i.ay = and i32 %indvars.iv.i.i, 3
   %lcmp.mod.not = icmp eq i32 %i.ay, 0
@@ -3204,7 +3200,8 @@ nk_utf_validate.exit.i.i:                         ; preds = %bb.h
   %.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i.i ], [ %i.bd, %.lr.ph.i.i.prol ]
   %indvars.iv28.i.i.unr = phi i64 [ %i.ax, %.lr.ph.preheader.i.i ], [ %indvars.iv.next29.i.i.prol, %.lr.ph.i.i.prol ]
   %.02226.i.i.unr = phi i32 [ %spec.select23.i.i, %.lr.ph.preheader.i.i ], [ %i.bd, %.lr.ph.i.i.prol ]
-  %i.be = icmp ult i64 %1, 3
+  %1 = add i32 %indvars.iv.i.i, -1
+  %i.be = icmp ult i32 %1, 3
   br i1 %i.be, label %nk_utf_encode.exit.i, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i
