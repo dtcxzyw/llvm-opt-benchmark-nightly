@@ -205,7 +205,7 @@ pm_parameters_node_create.exit:                   ; preds = %bb.a
   %i.r = getelementptr i8, ptr %0, i64 472        ; 16 uses
   %i.s = getelementptr i8, ptr %i.e, i64 128      ; 4 uses
   %i.t = getelementptr i8, ptr %i.e, i64 8        ; 31 uses
-  %i.u = getelementptr i8, ptr %i.e, i64 16       ; 5 uses
+  %i.u = getelementptr i8, ptr %i.e, i64 16       ; 3 uses
   %i.v = getelementptr i8, ptr %i.e, i64 80       ; 8 uses
   %.sroa.4500.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 4
   %.sroa.5501.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
@@ -608,7 +608,7 @@ pm_optional_parameter_node_create.exit:           ; preds = %bb.at
   %i.gz = add i32 %i.gy, 1                        ; 2 uses
   store i32 %i.gz, ptr %0, align 8, !tbaa !422
   %i.ha = getelementptr i8, ptr %i.gn, i64 16
-  %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !447 ; 3 uses
+  %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !447 ; 2 uses
   %i.hc = tail call i32 @pm_constant_pool_insert_shared(ptr noundef %i.o, ptr noundef %.val271, i64 noundef %i.er) #27
   store i16 113, ptr %i.gu, align 8, !tbaa !423
   %.sroa.3.0..sroa_idx.i300 = getelementptr inbounds nuw i8, ptr %i.gu, i64 4
@@ -637,18 +637,15 @@ pm_node_flag_set_repeated_parameter.exit305:      ; preds = %pm_optional_paramet
   br label %bb.av
 
 bb.av:                                            ; preds = %pm_node_flag_set_repeated_parameter.exit305, %pm_optional_parameter_node_create.exit
-  %15 = load ptr, ptr %i.t, align 8, !tbaa !1052  ; 3 uses
-  %16 = icmp eq ptr %15, null
-  %17 = icmp uge ptr %15, %.val271
-  %18 = or i1 %16, %17
-  %storemerge.i.i306 = select i1 %18, ptr %.val271, ptr %15
-  store ptr %storemerge.i.i306, ptr %i.t, align 8, !tbaa !1052
-  %19 = load ptr, ptr %i.u, align 8, !tbaa !586   ; 3 uses
-  %20 = icmp eq ptr %19, null
-  %21 = icmp ule ptr %19, %i.hb
-  %22 = select i1 %20, i1 true, i1 %21
-  %storemerge19.i.i307 = select i1 %22, ptr %i.hb, ptr %19
-  store ptr %storemerge19.i.i307, ptr %i.u, align 8, !tbaa !586
+  %15 = load <2 x ptr>, ptr %i.t, align 8, !tbaa !347 ; 4 uses
+  %16 = icmp eq <2 x ptr> %15, splat (ptr null)
+  %17 = insertelement <2 x ptr> %15, ptr %i.hb, i64 1 ; 2 uses
+  %18 = insertelement <2 x ptr> %15, ptr %.val271, i64 0
+  %19 = icmp uge <2 x ptr> %17, %18
+  %20 = select <2 x i1> %16, <2 x i1> splat (i1 true), <2 x i1> %19
+  %21 = insertelement <2 x ptr> %17, ptr %.val271, i64 0
+  %22 = select <2 x i1> %20, <2 x ptr> %21, <2 x ptr> %15
+  store <2 x ptr> %22, ptr %i.t, align 8, !tbaa !347
   tail call void @pm_node_list_append(ptr noundef %i.aj, ptr noundef nonnull %i.gu) #27
   %i.hg = load i32, ptr %i.ac, align 8, !tbaa !386
   %i.hh = icmp ult i32 %i.hg, 2
