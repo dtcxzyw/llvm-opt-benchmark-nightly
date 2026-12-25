@@ -204,19 +204,17 @@ bb.a:
   store float f0x00800000, ptr %i.i, align 4, !tbaa !16
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #27
   call void @_ZN5boost12lexical_castINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEfEET_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %18, ptr noundef nonnull align 4 dereferenceable(4) %i.i)
-  %i.k = load float, ptr %i.i, align 4, !tbaa !16 ; 2 uses
-  %24 = fsub float %i.k, %i.k
-  %25 = fadd float %24, f0x34000000
-  %26 = fcmp ole float %25, f0x34800000
-  %i.l = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.487, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %26)
+  %i.k = load float, ptr %i.i, align 4, !tbaa !16
+  %24 = call float @llvm.fabs.f32(float %i.k)
+  %25 = fcmp one float %24, +inf
+  %i.l = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.487, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %25)
           to label %bb.b unwind label %bb.al      ; 0 uses
 
 bb.b:                                             ; preds = %bb.a
-  %i.m = load float, ptr %i.i, align 4, !tbaa !16 ; 2 uses
-  %27 = fsub float %i.m, %i.m
-  %28 = fadd float %27, f0x34000000
-  %29 = fcmp ole float %28, f0x34800000
-  %i.n = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.488, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %29)
+  %i.m = load float, ptr %i.i, align 4, !tbaa !16
+  %26 = call float @llvm.fabs.f32(float %i.m)
+  %27 = fcmp one float %26, +inf
+  %i.n = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.488, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %27)
           to label %bb.c unwind label %bb.al      ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
@@ -372,19 +370,17 @@ bb.o:                                             ; preds = %bb.n
           to label %bb.p unwind label %bb.am
 
 bb.p:                                             ; preds = %bb.o
-  %i.bd = load float, ptr %i.j, align 4, !tbaa !16 ; 2 uses
-  %30 = fsub float %i.bd, %i.bd
-  %31 = fadd float %30, f0x34000000
-  %32 = fcmp ole float %31, f0x34800000
-  %i.be = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.491, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %32)
+  %i.bd = load float, ptr %i.j, align 4, !tbaa !16
+  %28 = call float @llvm.fabs.f32(float %i.bd)
+  %29 = fcmp one float %28, +inf
+  %i.be = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.491, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %29)
           to label %bb.q unwind label %.body238   ; 0 uses
 
 bb.q:                                             ; preds = %bb.p
-  %i.bf = load float, ptr %i.j, align 4, !tbaa !16 ; 2 uses
-  %33 = fsub float %i.bf, %i.bf
-  %34 = fadd float %33, f0x34000000
-  %35 = fcmp ole float %34, f0x34800000
-  %i.bg = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.492, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %35)
+  %i.bf = load float, ptr %i.j, align 4, !tbaa !16
+  %30 = call float @llvm.fabs.f32(float %i.bf)
+  %31 = fcmp one float %30, +inf
+  %i.bg = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.492, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIfEvv, i1 noundef zeroext %31)
           to label %bb.r unwind label %.body238   ; 0 uses
 
 bb.r:                                             ; preds = %bb.q
@@ -787,19 +783,17 @@ bb.a:
   store double f0x0010000000000000, ptr %i.i, align 8, !tbaa !49
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #27
   call void @_ZN5boost12lexical_castINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdEET_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %17, ptr noundef nonnull align 8 dereferenceable(8) %i.i)
-  %i.k = load double, ptr %i.i, align 8, !tbaa !49 ; 2 uses
-  %23 = fsub double %i.k, %i.k
-  %24 = fadd double %23, f0x3CB0000000000000
-  %25 = fcmp ole double %24, f0x3CC0000000000000
-  %i.l = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.487, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %25)
+  %i.k = load double, ptr %i.i, align 8, !tbaa !49
+  %23 = call double @llvm.fabs.f64(double %i.k)
+  %24 = fcmp one double %23, +inf
+  %i.l = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.487, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %24)
           to label %bb.b unwind label %bb.al      ; 0 uses
 
 bb.b:                                             ; preds = %bb.a
-  %i.m = load double, ptr %i.i, align 8, !tbaa !49 ; 2 uses
-  %26 = fsub double %i.m, %i.m
-  %27 = fadd double %26, f0x3CB0000000000000
-  %28 = fcmp ole double %27, f0x3CC0000000000000
-  %i.n = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.488, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %28)
+  %i.m = load double, ptr %i.i, align 8, !tbaa !49
+  %25 = call double @llvm.fabs.f64(double %i.m)
+  %26 = fcmp one double %25, +inf
+  %i.n = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.488, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %26)
           to label %bb.c unwind label %bb.al      ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
@@ -955,19 +949,17 @@ bb.o:                                             ; preds = %bb.n
           to label %bb.p unwind label %bb.am
 
 bb.p:                                             ; preds = %bb.o
-  %i.bd = load double, ptr %i.j, align 8, !tbaa !49 ; 2 uses
-  %29 = fsub double %i.bd, %i.bd
-  %30 = fadd double %29, f0x3CB0000000000000
-  %31 = fcmp ole double %30, f0x3CC0000000000000
-  %i.be = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.491, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %31)
+  %i.bd = load double, ptr %i.j, align 8, !tbaa !49
+  %27 = call double @llvm.fabs.f64(double %i.bd)
+  %28 = fcmp one double %27, +inf
+  %i.be = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.491, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %28)
           to label %bb.q unwind label %.body196   ; 0 uses
 
 bb.q:                                             ; preds = %bb.p
-  %i.bf = load double, ptr %i.j, align 8, !tbaa !49 ; 2 uses
-  %32 = fsub double %i.bf, %i.bf
-  %33 = fadd double %32, f0x3CB0000000000000
-  %34 = fcmp ole double %33, f0x3CC0000000000000
-  %i.bg = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.492, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %34)
+  %i.bf = load double, ptr %i.j, align 8, !tbaa !49
+  %29 = call double @llvm.fabs.f64(double %i.bf)
+  %30 = fcmp one double %29, +inf
+  %i.bg = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.492, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIdEvv, i1 noundef zeroext %30)
           to label %bb.r unwind label %.body196   ; 0 uses
 
 bb.r:                                             ; preds = %bb.q
@@ -1370,19 +1362,17 @@ bb.a:
   store x86_fp80 f0x00018000000000000000, ptr %i.i, align 16, !tbaa !56
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #27
   call void @_ZN5boost12lexical_castINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEeEET_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %16, ptr noundef nonnull align 16 dereferenceable(16) %i.i)
-  %i.k = load x86_fp80, ptr %i.i, align 16, !tbaa !56 ; 2 uses
-  %22 = fsub x86_fp80 %i.k, %i.k
-  %23 = fadd x86_fp80 %22, f0x3FC08000000000000000
-  %24 = fcmp ole x86_fp80 %23, f0x3FC18000000000000000
-  %i.l = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.487, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %24)
+  %i.k = load x86_fp80, ptr %i.i, align 16, !tbaa !56
+  %22 = call x86_fp80 @llvm.fabs.f80(x86_fp80 %i.k)
+  %23 = fcmp one x86_fp80 %22, +inf
+  %i.l = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.487, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %23)
           to label %bb.b unwind label %bb.al      ; 0 uses
 
 bb.b:                                             ; preds = %bb.a
-  %i.m = load x86_fp80, ptr %i.i, align 16, !tbaa !56 ; 2 uses
-  %25 = fsub x86_fp80 %i.m, %i.m
-  %26 = fadd x86_fp80 %25, f0x3FC08000000000000000
-  %27 = fcmp ole x86_fp80 %26, f0x3FC18000000000000000
-  %i.n = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.488, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %27)
+  %i.m = load x86_fp80, ptr %i.i, align 16, !tbaa !56
+  %24 = call x86_fp80 @llvm.fabs.f80(x86_fp80 %i.m)
+  %25 = fcmp one x86_fp80 %24, +inf
+  %i.n = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.488, ptr noundef nonnull @.str.1, i32 noundef 291, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %25)
           to label %bb.c unwind label %bb.al      ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
@@ -1538,19 +1528,17 @@ bb.o:                                             ; preds = %bb.n
           to label %bb.p unwind label %bb.am
 
 bb.p:                                             ; preds = %bb.o
-  %i.bd = load x86_fp80, ptr %i.j, align 16, !tbaa !56 ; 2 uses
-  %28 = fsub x86_fp80 %i.bd, %i.bd
-  %29 = fadd x86_fp80 %28, f0x3FC08000000000000000
-  %30 = fcmp ole x86_fp80 %29, f0x3FC18000000000000000
-  %i.be = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.491, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %30)
+  %i.bd = load x86_fp80, ptr %i.j, align 16, !tbaa !56
+  %26 = call x86_fp80 @llvm.fabs.f80(x86_fp80 %i.bd)
+  %27 = fcmp one x86_fp80 %26, +inf
+  %i.be = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.491, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %27)
           to label %bb.q unwind label %bb.co      ; 0 uses
 
 bb.q:                                             ; preds = %bb.p
-  %i.bf = load x86_fp80, ptr %i.j, align 16, !tbaa !56 ; 2 uses
-  %31 = fsub x86_fp80 %i.bf, %i.bf
-  %32 = fadd x86_fp80 %31, f0x3FC08000000000000000
-  %33 = fcmp ole x86_fp80 %32, f0x3FC18000000000000000
-  %i.bg = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.492, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %33)
+  %i.bf = load x86_fp80, ptr %i.j, align 16, !tbaa !56
+  %28 = call x86_fp80 @llvm.fabs.f80(x86_fp80 %i.bf)
+  %29 = fcmp one x86_fp80 %28, +inf
+  %i.bg = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.492, ptr noundef nonnull @.str.1, i32 noundef 296, ptr noundef nonnull @__PRETTY_FUNCTION__._Z31test_float_typess_for_overflowsIeEvv, i1 noundef zeroext %29)
           to label %bb.r unwind label %bb.co      ; 0 uses
 
 bb.r:                                             ; preds = %bb.q

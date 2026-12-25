@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.067 = phi double [ %i.h, %bb.c ], [ %0, %bb.b ] ; 7 uses
+  %.067 = phi double [ %i.h, %bb.c ], [ %0, %bb.b ] ; 6 uses
   %i.i = fcmp oeq double %.067, 0.000000e+00
   br i1 %i.i, label %bb.e, label %bb.f
 
@@ -221,8 +221,8 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.q
 
 bb.h:                                             ; preds = %bb.f
-  %1 = fsub double %.067, %.067
-  %2 = fcmp uno double %1, 0.000000e+00
+  %1 = tail call double @llvm.fabs.f64(double %.067)
+  %2 = fcmp ueq double %1, +inf
   br i1 %2, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
@@ -625,14 +625,14 @@ bb.h:                                             ; preds = %UnityIsOneArrayNull
   %.02545 = phi ptr [ %0, %UnityIsOneArrayNull.exit.preheader ], [ %spec.select, %UnityFloatsWithin.exit.thread ] ; 3 uses
   %.02644 = phi i32 [ %2, %UnityIsOneArrayNull.exit.preheader ], [ %i.m, %UnityFloatsWithin.exit.thread ] ; 2 uses
   %i.m = add i32 %.02644, -1                      ; 2 uses
-  %i.n = load float, ptr %.02545, align 4, !tbaa !33 ; 7 uses
+  %i.n = load float, ptr %.02545, align 4, !tbaa !33 ; 6 uses
   %i.o = fmul float %i.n, f0x3727C5AC
-  %i.p = load float, ptr %.046, align 4, !tbaa !33 ; 6 uses
-  %6 = fsub float %i.n, %i.n
-  %7 = fcmp ord float %6, 0.000000e+00
+  %i.p = load float, ptr %.046, align 4, !tbaa !33 ; 5 uses
+  %6 = tail call float @llvm.fabs.f32(float %i.n)
+  %7 = fcmp one float %6, +inf
   %i.q = fcmp uno float %i.n, 0.000000e+00        ; 2 uses
-  %8 = fsub float %i.p, %i.p
-  %9 = fcmp ord float %8, 0.000000e+00
+  %8 = tail call float @llvm.fabs.f32(float %i.p)
+  %9 = fcmp one float %8, +inf
   %i.r = or i1 %7, %9
   %i.s = fcmp uno float %i.p, 0.000000e+00        ; 2 uses
   %i.t = fcmp uno float %i.p, %i.n
@@ -652,15 +652,12 @@ bb.j:                                             ; preds = %bb.h
   br i1 %or.cond42.old.i, label %UnityFloatsWithin.exit.thread, label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %i.x = fsub float %i.p, %i.n                    ; 3 uses
-  %10 = fcmp olt float %i.x, 0.000000e+00
-  %11 = fneg float %i.x
-  %.0.i32 = select i1 %10, float %11, float %i.x  ; 4 uses
-  %12 = fsub float %.0.i32, %.0.i32
-  %or.cond44.i = fcmp uno float %.0.i32, %12
+  %i.x = fsub float %i.p, %i.n
+  %10 = tail call float @llvm.fabs.f32(float %i.x) ; 2 uses
+  %11 = fcmp ueq float %10, +inf
   %.035.i = tail call float @llvm.fabs.f32(float %i.o)
-  %i.y = fcmp ogt float %.0.i32, %.035.i
-  %or.cond40 = or i1 %i.y, %or.cond44.i
+  %i.y = fcmp ogt float %10, %.035.i
+  %or.cond40 = or i1 %11, %i.y
   br i1 %or.cond40, label %UnityFloatsWithin.exit.thread37, label %UnityFloatsWithin.exit.thread
 
 UnityFloatsWithin.exit.thread37:                  ; preds = %bb.k
@@ -703,11 +700,11 @@ bb.a:
   br i1 %or.cond, label %UnityFloatsWithin.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %5 = fsub float %1, %1
-  %6 = fcmp ord float %5, 0.000000e+00
+  %5 = tail call float @llvm.fabs.f32(float %1)
+  %6 = fcmp one float %5, +inf
   %i.e = fcmp uno float %1, 0.000000e+00          ; 2 uses
-  %7 = fsub float %2, %2
-  %8 = fcmp ord float %7, 0.000000e+00
+  %7 = tail call float @llvm.fabs.f32(float %2)
+  %8 = fcmp one float %7, +inf
   %i.f = or i1 %6, %8
   %i.g = fcmp uno float %2, 0.000000e+00          ; 2 uses
   %i.h = fcmp uno float %2, %1
@@ -727,15 +724,12 @@ bb.d:                                             ; preds = %bb.b
   br i1 %or.cond42.old.i, label %UnityFloatsWithin.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.l = fsub float %2, %1                        ; 3 uses
-  %9 = fcmp olt float %i.l, 0.000000e+00
-  %10 = fneg float %i.l
-  %.0.i = select i1 %9, float %10, float %i.l     ; 4 uses
-  %11 = fsub float %.0.i, %.0.i
-  %or.cond44.i = fcmp uno float %.0.i, %11
+  %i.l = fsub float %2, %1
+  %9 = tail call float @llvm.fabs.f32(float %i.l) ; 2 uses
+  %10 = fcmp ueq float %9, +inf
   %.035.i = tail call float @llvm.fabs.f32(float %0)
-  %i.m = fcmp ogt float %.0.i, %.035.i
-  %or.cond12 = or i1 %i.m, %or.cond44.i
+  %i.m = fcmp ogt float %9, %.035.i
+  %or.cond12 = or i1 %10, %i.m
   br i1 %or.cond12, label %UnityFloatsWithin.exit.thread9, label %UnityFloatsWithin.exit.thread
 
 UnityFloatsWithin.exit.thread9:                   ; preds = %bb.e
@@ -783,17 +777,11 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 bb.c:                                             ; preds = %bb.b, %bb.b
-  %4 = fsub float %0, %0
-  %5 = fcmp uno float %4, 0.000000e+00
-  %6 = fcmp ogt float %0, 0.000000e+00
-  %narrow47 = and i1 %6, %5
+  %narrow45 = fcmp oeq float %0, +inf
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.b, %bb.b
-  %7 = fsub float %0, %0
-  %8 = fcmp uno float %7, 0.000000e+00
-  %9 = fcmp olt float %0, 0.000000e+00
-  %narrow44 = and i1 %9, %8
+  %narrow44 = fcmp oeq float %0, -inf
   br label %bb.g
 
 bb.e:                                             ; preds = %bb.b, %bb.b
@@ -801,8 +789,8 @@ bb.e:                                             ; preds = %bb.b, %bb.b
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.b, %bb.b
-  %10 = fsub float %0, %0
-  %narrow = fcmp ord float %10, %0
+  %4 = tail call float @llvm.fabs.f32(float %0)
+  %narrow = fcmp one float %4, +inf
   br label %bb.g
 
 .thread:                                          ; preds = %bb.b
@@ -810,7 +798,7 @@ bb.f:                                             ; preds = %bb.b, %bb.b
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d, %bb.c
-  %.035.in = phi i1 [ %narrow, %bb.f ], [ %narrow47, %bb.c ], [ %narrow44, %bb.d ], [ %i.g, %bb.e ]
+  %.035.in = phi i1 [ %narrow, %bb.f ], [ %narrow45, %bb.c ], [ %narrow44, %bb.d ], [ %i.g, %bb.e ]
   %.0.shrunk = phi i64 [ 3, %bb.f ], [ 0, %bb.c ], [ 1, %bb.d ], [ 2, %bb.e ]
   %i.h = trunc i32 %3 to i1
   %i.i = xor i1 %.035.in, %i.h
@@ -903,14 +891,14 @@ bb.h:                                             ; preds = %UnityIsOneArrayNull
   %.02545 = phi ptr [ %0, %UnityIsOneArrayNull.exit.preheader ], [ %spec.select, %UnityDoublesWithin.exit.thread ] ; 3 uses
   %.02644 = phi i32 [ %2, %UnityIsOneArrayNull.exit.preheader ], [ %i.m, %UnityDoublesWithin.exit.thread ] ; 2 uses
   %i.m = add i32 %.02644, -1                      ; 2 uses
-  %i.n = load double, ptr %.02545, align 8, !tbaa !35 ; 7 uses
+  %i.n = load double, ptr %.02545, align 8, !tbaa !35 ; 6 uses
   %i.o = fmul double %i.n, f0x3D719799812DEA11
-  %i.p = load double, ptr %.046, align 8, !tbaa !35 ; 6 uses
-  %6 = fsub double %i.n, %i.n
-  %7 = fcmp ord double %6, 0.000000e+00
+  %i.p = load double, ptr %.046, align 8, !tbaa !35 ; 5 uses
+  %6 = tail call double @llvm.fabs.f64(double %i.n)
+  %7 = fcmp one double %6, +inf
   %i.q = fcmp uno double %i.n, 0.000000e+00       ; 2 uses
-  %8 = fsub double %i.p, %i.p
-  %9 = fcmp ord double %8, 0.000000e+00
+  %8 = tail call double @llvm.fabs.f64(double %i.p)
+  %9 = fcmp one double %8, +inf
   %i.r = or i1 %7, %9
   %i.s = fcmp uno double %i.p, 0.000000e+00       ; 2 uses
   %i.t = fcmp uno double %i.p, %i.n
@@ -930,15 +918,12 @@ bb.j:                                             ; preds = %bb.h
   br i1 %or.cond42.old.i, label %UnityDoublesWithin.exit.thread, label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %i.x = fsub double %i.p, %i.n                   ; 3 uses
-  %10 = fcmp olt double %i.x, 0.000000e+00
-  %11 = fneg double %i.x
-  %.0.i32 = select i1 %10, double %11, double %i.x ; 4 uses
-  %12 = fsub double %.0.i32, %.0.i32
-  %or.cond44.i = fcmp uno double %.0.i32, %12
+  %i.x = fsub double %i.p, %i.n
+  %10 = tail call double @llvm.fabs.f64(double %i.x) ; 2 uses
+  %11 = fcmp ueq double %10, +inf
   %.035.i = tail call double @llvm.fabs.f64(double %i.o)
-  %i.y = fcmp ogt double %.0.i32, %.035.i
-  %or.cond40 = or i1 %i.y, %or.cond44.i
+  %i.y = fcmp ogt double %10, %.035.i
+  %or.cond40 = or i1 %11, %i.y
   br i1 %or.cond40, label %UnityDoublesWithin.exit.thread37, label %UnityDoublesWithin.exit.thread
 
 UnityDoublesWithin.exit.thread37:                 ; preds = %bb.k
@@ -979,11 +964,11 @@ bb.a:
   br i1 %or.cond, label %UnityDoublesWithin.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %5 = fsub double %1, %1
-  %6 = fcmp ord double %5, 0.000000e+00
+  %5 = tail call double @llvm.fabs.f64(double %1)
+  %6 = fcmp one double %5, +inf
   %i.e = fcmp uno double %1, 0.000000e+00         ; 2 uses
-  %7 = fsub double %2, %2
-  %8 = fcmp ord double %7, 0.000000e+00
+  %7 = tail call double @llvm.fabs.f64(double %2)
+  %8 = fcmp one double %7, +inf
   %i.f = or i1 %6, %8
   %i.g = fcmp uno double %2, 0.000000e+00         ; 2 uses
   %i.h = fcmp uno double %2, %1
@@ -1003,15 +988,12 @@ bb.d:                                             ; preds = %bb.b
   br i1 %or.cond42.old.i, label %UnityDoublesWithin.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.l = fsub double %2, %1                       ; 3 uses
-  %9 = fcmp olt double %i.l, 0.000000e+00
-  %10 = fneg double %i.l
-  %.0.i = select i1 %9, double %10, double %i.l   ; 4 uses
-  %11 = fsub double %.0.i, %.0.i
-  %or.cond44.i = fcmp uno double %.0.i, %11
+  %i.l = fsub double %2, %1
+  %9 = tail call double @llvm.fabs.f64(double %i.l) ; 2 uses
+  %10 = fcmp ueq double %9, +inf
   %.035.i = tail call double @llvm.fabs.f64(double %0)
-  %i.m = fcmp ogt double %.0.i, %.035.i
-  %or.cond12 = or i1 %i.m, %or.cond44.i
+  %i.m = fcmp ogt double %9, %.035.i
+  %or.cond12 = or i1 %10, %i.m
   br i1 %or.cond12, label %UnityDoublesWithin.exit.thread9, label %UnityDoublesWithin.exit.thread
 
 UnityDoublesWithin.exit.thread9:                  ; preds = %bb.e
@@ -1057,17 +1039,11 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 bb.c:                                             ; preds = %bb.b, %bb.b
-  %4 = fsub double %0, %0
-  %5 = fcmp uno double %4, 0.000000e+00
-  %6 = fcmp ogt double %0, 0.000000e+00
-  %narrow47 = and i1 %6, %5
+  %narrow45 = fcmp oeq double %0, +inf
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.b, %bb.b
-  %7 = fsub double %0, %0
-  %8 = fcmp uno double %7, 0.000000e+00
-  %9 = fcmp olt double %0, 0.000000e+00
-  %narrow44 = and i1 %9, %8
+  %narrow44 = fcmp oeq double %0, -inf
   br label %bb.g
 
 bb.e:                                             ; preds = %bb.b, %bb.b
@@ -1075,8 +1051,8 @@ bb.e:                                             ; preds = %bb.b, %bb.b
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.b, %bb.b
-  %10 = fsub double %0, %0
-  %narrow = fcmp ord double %10, %0
+  %4 = tail call double @llvm.fabs.f64(double %0)
+  %narrow = fcmp one double %4, +inf
   br label %bb.g
 
 .thread:                                          ; preds = %bb.b
@@ -1084,7 +1060,7 @@ bb.f:                                             ; preds = %bb.b, %bb.b
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d, %bb.c
-  %.035.in = phi i1 [ %narrow, %bb.f ], [ %narrow47, %bb.c ], [ %narrow44, %bb.d ], [ %i.g, %bb.e ]
+  %.035.in = phi i1 [ %narrow, %bb.f ], [ %narrow45, %bb.c ], [ %narrow44, %bb.d ], [ %i.g, %bb.e ]
   %.0.shrunk = phi i64 [ 3, %bb.f ], [ 0, %bb.c ], [ 1, %bb.d ], [ 2, %bb.e ]
   %i.h = trunc i32 %3 to i1
   %i.i = xor i1 %.035.in, %i.h
@@ -1487,16 +1463,16 @@ UnityPrintNumber.exit16:                          ; preds = %.preheader.i.i10
 declare noundef i32 @putc(i32 noundef, ptr noundef captures(none)) local_unnamed_addr #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.umin.i8(i8, i8) #7
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
+declare double @llvm.fabs.f64(double) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.fabs.f32(float) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.fabs.f64(double) #7
+declare i8 @llvm.umin.i8(i8, i8) #7
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nofree nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
