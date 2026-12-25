@@ -133,7 +133,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define range(i32 -1, 1) i32 @H5G__dense_create(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(address_is_null) %2) local_unnamed_addr #0 {
 bb.a:
-  %3 = alloca %struct.H5HF_create_t, align 8      ; 12 uses
+  %3 = alloca %struct.H5HF_create_t, align 8      ; 10 uses
   %4 = alloca %struct.H5B2_create_t, align 8      ; 12 uses
   %i.a = alloca i64, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
@@ -150,24 +150,20 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %3, i8 0, i64 120, i1 false)
   store i32 4, ptr %3, align 8, !tbaa !92
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 512, ptr %5, align 8, !tbaa !93
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 65536, ptr %6, align 8, !tbaa !94
-  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i32 32, ptr %i.h, align 8, !tbaa !95
-  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 28
-  store i32 1, ptr %i.i, align 4, !tbaa !96
+  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 512, ptr %i.h, align 8, !tbaa !93
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store <16 x i8> <i8 0, i8 0, i8 1, i8 0, i8 0, i8 0, i8 0, i8 0, i8 32, i8 0, i8 0, i8 0, i8 1, i8 0, i8 0, i8 0>, ptr %i.i, align 8, !tbaa !16
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i8 1, ptr %i.j, align 8, !tbaa !97
+  store i8 1, ptr %i.j, align 8, !tbaa !94
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 36
-  store i32 4096, ptr %i.k, align 4, !tbaa !98
+  store i32 4096, ptr %i.k, align 4, !tbaa !95
   %.not = icmp eq ptr %2, null
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 48
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.l, ptr noundef nonnull align 8 dereferenceable(72) %2, i64 72, i1 false), !tbaa.struct !102
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.l, ptr noundef nonnull align 8 dereferenceable(72) %2, i64 72, i1 false), !tbaa.struct !99
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -201,18 +197,18 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.g
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 16
   store i64 0, ptr %i.z, align 8
-  store ptr @H5G_BT2_NAME, ptr %4, align 8, !tbaa !105
+  store ptr @H5G_BT2_NAME, ptr %4, align 8, !tbaa !102
   %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  store i32 512, ptr %i.aa, align 8, !tbaa !106
+  store i32 512, ptr %i.aa, align 8, !tbaa !103
   %i.ab = load i64, ptr %i.a, align 8, !tbaa !17
   %i.ac = trunc i64 %i.ab to i32
   %i.ad = add i32 %i.ac, 4
   %i.ae = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
-  store i32 %i.ad, ptr %i.ae, align 4, !tbaa !107
+  store i32 %i.ad, ptr %i.ae, align 4, !tbaa !104
   %i.af = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  store i8 100, ptr %i.af, align 8, !tbaa !108
+  store i8 100, ptr %i.af, align 8, !tbaa !105
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 17 ; 2 uses
-  store i8 40, ptr %i.ag, align 1, !tbaa !109
+  store i8 40, ptr %i.ag, align 1, !tbaa !106
   %i.ah = call ptr @H5B2_create(ptr noundef %0, ptr noundef nonnull %4, ptr noundef null) #9 ; 7 uses
   %i.ai = icmp eq ptr %i.ah, null
   br i1 %i.ai, label %bb.j, label %bb.k
@@ -244,14 +240,14 @@ bb.m:                                             ; preds = %bb.k
 bb.n:                                             ; preds = %bb.m
   %i.av = getelementptr inbounds nuw i8, ptr %4, i64 16
   store i64 0, ptr %i.av, align 8
-  store ptr @H5G_BT2_CORDER, ptr %4, align 8, !tbaa !105
-  store i32 512, ptr %i.aa, align 8, !tbaa !106
+  store ptr @H5G_BT2_CORDER, ptr %4, align 8, !tbaa !102
+  store i32 512, ptr %i.aa, align 8, !tbaa !103
   %i.aw = load i64, ptr %i.a, align 8, !tbaa !17
   %i.ax = trunc i64 %i.aw to i32
   %i.ay = add i32 %i.ax, 8
-  store i32 %i.ay, ptr %i.ae, align 4, !tbaa !107
-  store i8 100, ptr %i.af, align 8, !tbaa !108
-  store i8 40, ptr %i.ag, align 1, !tbaa !109
+  store i32 %i.ay, ptr %i.ae, align 4, !tbaa !104
+  store i8 100, ptr %i.af, align 8, !tbaa !105
+  store i8 40, ptr %i.ag, align 1, !tbaa !106
   %i.az = call ptr @H5B2_create(ptr noundef %0, ptr noundef nonnull %4, ptr noundef null) #9 ; 4 uses
   %i.ba = icmp eq ptr %i.az, null
   br i1 %i.ba, label %bb.o, label %bb.p
@@ -460,21 +456,21 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.w
 
 bb.p:                                             ; preds = %bb.n
-  store ptr %0, ptr %3, align 8, !tbaa !111
+  store ptr %0, ptr %3, align 8, !tbaa !108
   %i.av = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store ptr %i.ad, ptr %i.av, align 8, !tbaa !112
+  store ptr %i.ad, ptr %i.av, align 8, !tbaa !109
   %i.aw = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !26 ; 3 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr %i.ax, ptr %i.ay, align 8, !tbaa !113
+  store ptr %i.ax, ptr %i.ay, align 8, !tbaa !110
   %i.az = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ax) #10
   %i.ba = call i32 @H5_checksum_lookup3(ptr noundef nonnull %i.ax, i64 noundef %i.az, i32 noundef 0) #9
   %i.bb = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i32 %i.ba, ptr %i.bb, align 8, !tbaa !114
+  store i32 %i.ba, ptr %i.bb, align 8, !tbaa !111
   %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.bd = load i64, ptr %i.bc, align 8, !tbaa !27
   %i.be = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i64 %i.bd, ptr %i.be, align 8, !tbaa !115
+  store i64 %i.bd, ptr %i.be, align 8, !tbaa !112
   %i.bf = getelementptr inbounds nuw i8, ptr %3, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bf, i8 0, i64 16, i1 false), !tbaa !28
   %i.bg = call i32 @H5B2_insert(ptr noundef nonnull %i.aq, ptr noundef nonnull %3) #9
@@ -639,9 +635,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.g
 
 bb.e:                                             ; preds = %bb.c
-  store ptr %0, ptr %5, align 8, !tbaa !116
+  store ptr %0, ptr %5, align 8, !tbaa !113
   %i.r = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store ptr %i.i, ptr %i.r, align 8, !tbaa !117
+  store ptr %i.i, ptr %i.r, align 8, !tbaa !114
   %i.s = getelementptr inbounds nuw i8, ptr %5, i64 16
   store ptr %2, ptr %i.s, align 8, !tbaa !30
   %i.t = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #10
@@ -649,9 +645,9 @@ bb.e:                                             ; preds = %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %5, i64 24
   store i32 %i.u, ptr %i.v, align 8, !tbaa !31
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 40
-  store ptr @H5G__dense_lookup_cb, ptr %i.w, align 8, !tbaa !118
+  store ptr @H5G__dense_lookup_cb, ptr %i.w, align 8, !tbaa !115
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 48
-  store ptr %4, ptr %i.x, align 8, !tbaa !119
+  store ptr %4, ptr %i.x, align 8, !tbaa !116
   %i.y = call i32 @H5B2_find(ptr noundef nonnull %i.m, ptr noundef nonnull %5, ptr noundef %3, ptr noundef null, ptr noundef null) #9
   %i.z = icmp slt i32 %i.y, 0
   br i1 %i.z, label %bb.f, label %bb.g
@@ -955,7 +951,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.h = load i64, ptr %i.g, align 8, !tbaa !122  ; 6 uses
+  %i.h = load i64, ptr %i.g, align 8, !tbaa !119  ; 6 uses
   store i64 %i.h, ptr %4, align 8, !tbaa !38
   %.not = icmp eq i64 %i.h, 0
   br i1 %.not, label %bb.i, label %bb.c
@@ -998,11 +994,11 @@ bb.d:                                             ; preds = %bb.c
   %.02225.epil = phi i64 [ %i.r, %.preheader.epil ], [ %.02225.epil.init, %.preheader.epil.preheader ] ; 2 uses
   %epil.iter = phi i64 [ %epil.iter.next, %.preheader.epil ], [ 0, %.preheader.epil.preheader ]
   %i.q = getelementptr inbounds nuw [48 x i8], ptr %i.j, i64 %.02225.epil
-  store i32 -1, ptr %i.q, align 8, !tbaa !123
+  store i32 -1, ptr %i.q, align 8, !tbaa !120
   %i.r = add nuw i64 %.02225.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %.preheader.epil, !llvm.loop !120
+  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %.preheader.epil, !llvm.loop !117
 
 .epilog-lcssa:                                    ; preds = %.preheader.epil, %.unr-lcssa
   store ptr %4, ptr %5, align 8, !tbaa !44
@@ -1016,20 +1012,20 @@ bb.d:                                             ; preds = %bb.c
   %.02225 = phi i64 [ 0, %.preheader.preheader.new ], [ %i.ac, %.preheader ] ; 5 uses
   %niter = phi i64 [ 0, %.preheader.preheader.new ], [ %niter.next.3, %.preheader ]
   %i.v = getelementptr inbounds nuw [48 x i8], ptr %i.j, i64 %.02225
-  store i32 -1, ptr %i.v, align 8, !tbaa !123
+  store i32 -1, ptr %i.v, align 8, !tbaa !120
   %i.w = getelementptr inbounds nuw [48 x i8], ptr %i.j, i64 %.02225
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 48
-  store i32 -1, ptr %i.x, align 8, !tbaa !123
+  store i32 -1, ptr %i.x, align 8, !tbaa !120
   %i.y = getelementptr inbounds nuw [48 x i8], ptr %i.j, i64 %.02225
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 96
-  store i32 -1, ptr %i.z, align 8, !tbaa !123
+  store i32 -1, ptr %i.z, align 8, !tbaa !120
   %i.aa = getelementptr inbounds nuw [48 x i8], ptr %i.j, i64 %.02225
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 144
-  store i32 -1, ptr %i.ab, align 8, !tbaa !123
+  store i32 -1, ptr %i.ab, align 8, !tbaa !120
   %i.ac = add nuw i64 %.02225, 4                  ; 2 uses
   %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %.unr-lcssa, label %.preheader, !llvm.loop !121
+  br i1 %niter.ncmp.3, label %.unr-lcssa, label %.preheader, !llvm.loop !118
 
 bb.e:                                             ; preds = %.epilog-lcssa
   %i.ad = load i64, ptr @H5E_SYM_g, align 8, !tbaa !17
@@ -1432,36 +1428,33 @@ attributes #11 = { nounwind allocsize(0,1) }
 !91 = !{!"H5HF_create_t", !86, i64 0, !8, i64 32, !5, i64 36, !87, i64 40, !90, i64 48}
 !92 = !{!91, !5, i64 0}
 !93 = !{!91, !13, i64 8}
-!94 = !{!91, !13, i64 16}
-!95 = !{!91, !5, i64 24}
-!96 = !{!91, !5, i64 28}
-!97 = !{!91, !8, i64 32}
-!98 = !{!91, !5, i64 36}
-!99 = !{!5, !5, i64 0}
-!100 = !{!15, !15, i64 0}
-!101 = !{!89, !89, i64 0}
-!102 = !{i64 0, i64 4, !99, i64 8, i64 8, !100, i64 16, i64 4, !99, i64 24, i64 16, !16, i64 40, i64 4, !99, i64 48, i64 8, !17, i64 56, i64 8, !17, i64 64, i64 8, !101}
-!103 = !{!"p1 _ZTS12H5B2_class_t", !14, i64 0}
-!104 = !{!"H5B2_create_t", !103, i64 0, !5, i64 8, !5, i64 12, !4, i64 16, !4, i64 17}
-!105 = !{!104, !103, i64 0}
-!106 = !{!104, !5, i64 8}
-!107 = !{!104, !5, i64 12}
-!108 = !{!104, !4, i64 16}
-!109 = !{!104, !4, i64 17}
-!110 = !{!"H5G_bt2_ud_ins_t", !24, i64 0, !4, i64 56}
-!111 = !{!110, !15, i64 0}
-!112 = !{!110, !22, i64 8}
-!113 = !{!110, !23, i64 16}
-!114 = !{!110, !5, i64 24}
-!115 = !{!110, !13, i64 32}
-!116 = !{!24, !15, i64 0}
-!117 = !{!24, !22, i64 8}
-!118 = !{!24, !14, i64 40}
-!119 = !{!24, !14, i64 48}
-!120 = distinct !{!120, !124}
-!121 = distinct !{!121, !125}
-!122 = !{!18, !13, i64 24}
-!123 = !{!25, !5, i64 0}
-!124 = !{!"llvm.loop.unroll.disable"}
-!125 = !{!"llvm.loop.mustprogress"}
+!94 = !{!91, !8, i64 32}
+!95 = !{!91, !5, i64 36}
+!96 = !{!5, !5, i64 0}
+!97 = !{!15, !15, i64 0}
+!98 = !{!89, !89, i64 0}
+!99 = !{i64 0, i64 4, !96, i64 8, i64 8, !97, i64 16, i64 4, !96, i64 24, i64 16, !16, i64 40, i64 4, !96, i64 48, i64 8, !17, i64 56, i64 8, !17, i64 64, i64 8, !98}
+!100 = !{!"p1 _ZTS12H5B2_class_t", !14, i64 0}
+!101 = !{!"H5B2_create_t", !100, i64 0, !5, i64 8, !5, i64 12, !4, i64 16, !4, i64 17}
+!102 = !{!101, !100, i64 0}
+!103 = !{!101, !5, i64 8}
+!104 = !{!101, !5, i64 12}
+!105 = !{!101, !4, i64 16}
+!106 = !{!101, !4, i64 17}
+!107 = !{!"H5G_bt2_ud_ins_t", !24, i64 0, !4, i64 56}
+!108 = !{!107, !15, i64 0}
+!109 = !{!107, !22, i64 8}
+!110 = !{!107, !23, i64 16}
+!111 = !{!107, !5, i64 24}
+!112 = !{!107, !13, i64 32}
+!113 = !{!24, !15, i64 0}
+!114 = !{!24, !22, i64 8}
+!115 = !{!24, !14, i64 40}
+!116 = !{!24, !14, i64 48}
+!117 = distinct !{!117, !121}
+!118 = distinct !{!118, !122}
+!119 = !{!18, !13, i64 24}
+!120 = !{!25, !5, i64 0}
+!121 = !{!"llvm.loop.unroll.disable"}
+!122 = !{!"llvm.loop.mustprogress"}
 end_hunk_1

@@ -204,7 +204,7 @@ bb.a:
   %.sroa.415.sroa.2 = alloca [32 x i8], align 1   ; 2 uses
   %i.a = alloca [64 x i8], align 1                ; 8 uses
   %i.b = alloca [1 x i8], align 1                 ; 3 uses
-  %i.c = alloca [104 x i8], align 8               ; 9 uses
+  %i.c = alloca [104 x i8], align 8               ; 7 uses
   %i.d = alloca [88 x i8], align 8                ; 6 uses
   %i.e = alloca [88 x i8], align 8                ; 4 uses
   %i.f = alloca [112 x i8], align 8               ; 4 uses
@@ -213,16 +213,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %i.c, ptr noundef nonnull align 8 dereferenceable(104) @0, i64 104, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 88
-  store i32 16384, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 96
-  store i32 1, ptr %5, align 8
-  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 92
-  store i32 32, ptr %i.g, align 4
+  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 96
+  store i32 1, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
   store i64 1, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 80
-  store i64 64, ptr %i.i, align 8
+  store <4 x i32> <i32 64, i32 0, i32 16384, i32 32>, ptr %i.i, align 8
   call void @_RNvMs3_NtCsiSX70uxB8i9_6argon26paramsNtB5_13ParamsBuilder5build(ptr noalias nofree noundef nonnull sret([88 x i8]) align 8 captures(address) dereferenceable(88) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(104) %i.c)
   call void @llvm.experimental.noalias.scope.decl(metadata !176)
   call void @llvm.experimental.noalias.scope.decl(metadata !177)
@@ -625,7 +621,7 @@ bb.a:
   %i.d = alloca [1 x i8], align 1                 ; 3 uses
   %i.e = alloca [240 x i8], align 8               ; 7 uses
   %i.f = alloca [240 x i8], align 8               ; 6 uses
-  %i.g = alloca [104 x i8], align 8               ; 9 uses
+  %i.g = alloca [104 x i8], align 8               ; 7 uses
   %i.h = alloca [88 x i8], align 8                ; 6 uses
   %i.i = alloca [88 x i8], align 8                ; 4 uses
   %i.j = alloca [112 x i8], align 8               ; 4 uses
@@ -639,16 +635,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !659
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !659
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %i.g, ptr noundef nonnull align 8 dereferenceable(104) @0, i64 104, i1 false), !noalias !659
-  %3 = getelementptr inbounds nuw i8, ptr %i.g, i64 88
-  store i32 512, ptr %3, align 8, !noalias !659
-  %4 = getelementptr inbounds nuw i8, ptr %i.g, i64 96
-  store i32 1, ptr %4, align 8, !noalias !659
-  %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 92
-  store i32 64, ptr %i.l, align 4, !noalias !659
+  %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 96
+  store i32 1, ptr %i.l, align 8, !noalias !659
   %i.m = getelementptr inbounds nuw i8, ptr %i.g, i64 72
   store i64 1, ptr %i.m, align 8, !noalias !659
   %i.n = getelementptr inbounds nuw i8, ptr %i.g, i64 80
-  store i64 32, ptr %i.n, align 8, !noalias !659
+  store <4 x i32> <i32 32, i32 0, i32 512, i32 64>, ptr %i.n, align 8, !noalias !659
   call void @_RNvMs3_NtCsiSX70uxB8i9_6argon26paramsNtB5_13ParamsBuilder5build(ptr noalias nofree noundef nonnull sret([88 x i8]) align 8 captures(address) dereferenceable(88) %i.h, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(104) %i.g), !noalias !659
   call void @llvm.experimental.noalias.scope.decl(metadata !660)
   call void @llvm.experimental.noalias.scope.decl(metadata !661)

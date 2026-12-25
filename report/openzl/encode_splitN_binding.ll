@@ -204,21 +204,17 @@ declare i32 @ZL_Compressor_registerParameterizedNode(ptr noundef, ptr noundef) l
 ; Function Attrs: nounwind uwtable
 define i32 @ZL_Compressor_registerSplitNode_withParser(ptr noundef %0, i32 noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = alloca [2 x %struct.ZL_RefParam], align 16 ; 11 uses
+  %4 = alloca [2 x %struct.ZL_RefParam], align 16 ; 9 uses
   %5 = alloca %struct.ZL_LocalParams, align 8     ; 6 uses
   %6 = alloca %struct.ZL_ParameterizedNodeDesc, align 8 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
   store i32 436, ptr %4, align 16, !tbaa !28
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i32 0, ptr %7, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store ptr %2, ptr %8, align 8, !tbaa !30
-  %i.a = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 0, ptr %i.a, align 16, !tbaa !31
-  %i.b = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i32 437, ptr %i.b, align 8, !tbaa !28
-  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 28
-  store i32 0, ptr %i.c, align 4
+  %i.a = getelementptr inbounds nuw i8, ptr %4, i64 4
+  store i32 0, ptr %i.a, align 4
+  %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store ptr %2, ptr %i.b, align 8, !tbaa !30
+  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16
+  store <4 x i32> <i32 0, i32 0, i32 437, i32 0>, ptr %i.c, align 16
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %3, ptr %i.d, align 16, !tbaa !30
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 40

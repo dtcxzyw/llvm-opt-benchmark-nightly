@@ -204,18 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i8 8, ptr @_ZZ4mainE3res, align 16, !tbaa !57
-  store i8 7, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 1), align 1, !tbaa !58
-  store i16 513, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 2), align 2
-  store i8 3, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 4), align 4, !tbaa !57
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 5), align 1, !tbaa !58
-  store i16 1029, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 6), align 2
-  store i8 9, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 8), align 8, !tbaa !57
-  store i8 8, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 9), align 1, !tbaa !58
-  store i16 1026, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 10), align 2
-  store i8 6, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 12), align 4, !tbaa !57
-  store i8 2, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 13), align 1, !tbaa !58
-  store i16 1031, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 14), align 2
+  store <16 x i8> <i8 8, i8 7, i8 1, i8 2, i8 3, i8 1, i8 5, i8 4, i8 9, i8 8, i8 2, i8 4, i8 6, i8 2, i8 7, i8 4>, ptr @_ZZ4mainE3res, align 16
   store i8 2, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 16), align 16, !tbaa !57
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @_ZZ4mainE3res, i64 17), align 1, !tbaa !58
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZ4mainE3res) #16

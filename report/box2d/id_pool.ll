@@ -9,14 +9,10 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define hidden void @b2CreateIdPool(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b2IdPool) align 8 captures(none) initializes((0, 24)) %0) local_unnamed_addr #0 {
 bb.a:
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 0, ptr %1, align 8
   %i.a = tail call ptr @b2GrowAlloc(ptr noundef null, i64 noundef 0, i64 noundef 128) #5
   store ptr %i.a, ptr %0, align 8, !tbaa !12
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 0, ptr %i.b, align 8, !tbaa !13
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 32, ptr %2, align 4, !tbaa !14
+  store <4 x i32> <i32 0, i32 32, i32 0, i32 0>, ptr %i.b, align 8
   ret void
 }
 
@@ -30,7 +26,7 @@ define hidden void @b2DestroyIdPool(ptr nofree noundef captures(none) initialize
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !12
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.c = load i32, ptr %i.b, align 4, !tbaa !14
+  %i.c = load i32, ptr %i.b, align 4, !tbaa !13
   %i.d = sext i32 %i.c to i64
   %i.e = shl nsw i64 %i.d, 2
   tail call void @b2Free(ptr noundef %i.a, i64 noundef %i.e) #5
@@ -44,14 +40,14 @@ declare void @b2Free(ptr noundef, i64 noundef) local_unnamed_addr #2
 define hidden i32 @b2AllocId(ptr nofree noundef captures(none) %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !13   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !14   ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %0, align 8, !tbaa !12
   %i.e = add nsw i32 %i.b, -1                     ; 2 uses
-  store i32 %i.e, ptr %i.a, align 8, !tbaa !13
+  store i32 %i.e, ptr %i.a, align 8, !tbaa !14
   %i.f = zext nneg i32 %i.e to i64
   %i.g = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.f
   %i.h = load i32, ptr %i.g, align 4, !tbaa !15
@@ -73,9 +69,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 define hidden void @b2FreeId(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !13   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !14   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !14   ; 4 uses
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !13   ; 4 uses
   %.not = icmp slt i32 %i.b, %i.d
   %.pre = load ptr, ptr %0, align 8, !tbaa !12    ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
@@ -90,8 +86,8 @@ bb.b:                                             ; preds = %bb.a
   %i.j = sext i32 %i.h to i64
   %i.k = tail call ptr @b2GrowAlloc(ptr noundef %.pre, i64 noundef %i.i, i64 noundef %i.j) #5 ; 2 uses
   store ptr %i.k, ptr %0, align 8, !tbaa !12
-  store i32 %spec.select, ptr %i.c, align 4, !tbaa !14
-  %.pre17 = load i32, ptr %i.a, align 8, !tbaa !13
+  store i32 %spec.select, ptr %i.c, align 4, !tbaa !13
+  %.pre17 = load i32, ptr %i.a, align 8, !tbaa !14
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -100,9 +96,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.n = sext i32 %i.l to i64
   %i.o = getelementptr inbounds [4 x i8], ptr %i.m, i64 %i.n
   store i32 %1, ptr %i.o, align 4, !tbaa !15
-  %i.p = load i32, ptr %i.a, align 8, !tbaa !13
+  %i.p = load i32, ptr %i.a, align 8, !tbaa !14
   %i.q = add nsw i32 %i.p, 1
-  store i32 %i.q, ptr %i.a, align 8, !tbaa !13
+  store i32 %i.q, ptr %i.a, align 8, !tbaa !14
   ret void
 }
 
@@ -142,8 +138,8 @@ attributes #5 = { nounwind }
 !10 = !{!"b2DynamicArray_int", !9, i64 0, !5, i64 8, !5, i64 12}
 !11 = !{!"b2IdPool", !10, i64 0, !5, i64 16}
 !12 = !{!11, !9, i64 0}
-!13 = !{!11, !5, i64 8}
-!14 = !{!11, !5, i64 12}
+!13 = !{!11, !5, i64 12}
+!14 = !{!11, !5, i64 8}
 !15 = !{!5, !5, i64 0}
 !16 = !{!11, !5, i64 16}
 end_hunk_0

@@ -125,7 +125,7 @@ declare hidden void @luaF_close(ptr noundef, ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @lua_newstate(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !guid !66 {
 bb.a:
-  %i.a = tail call ptr %0(ptr noundef %1, ptr noundef null, i64 noundef 0, i64 noundef 616) #3 ; 53 uses
+  %i.a = tail call ptr %0(ptr noundef %1, ptr noundef null, i64 noundef 0, i64 noundef 616) #3 ; 51 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.d, label %bb.b
 
@@ -202,14 +202,10 @@ bb.b:                                             ; preds = %bb.a
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 304
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ak, i8 0, i64 32, i1 false), !tbaa !78
   store i64 616, ptr %i.al, align 8, !tbaa !60
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 328
-  store i32 200, ptr %2, align 8, !tbaa !79
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 332
-  store i32 200, ptr %3, align 4, !tbaa !80
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 320
-  store i64 0, ptr %i.am, align 8, !tbaa !81
+  store <4 x i32> <i32 0, i32 0, i32 200, i32 200>, ptr %i.am, align 8, !tbaa !47
   %i.an = getelementptr inbounds nuw i8, ptr %i.a, i64 408
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.an, i8 0, i64 72, i1 false), !tbaa !83
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.an, i8 0, i64 72, i1 false), !tbaa !80
   %i.ao = tail call i32 @luaD_rawrunprotected(ptr noundef nonnull %i.a, ptr noundef nonnull @f_luaopen, ptr noundef null) #3
   %.not = icmp eq i32 %i.ao, 0
   br i1 %.not, label %bb.d, label %bb.c
@@ -258,7 +254,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 declare hidden i32 @luaD_rawrunprotected(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal void @f_luaopen(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !84 {
+define internal void @f_luaopen(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !81 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !21   ; 2 uses
@@ -317,12 +313,12 @@ bb.a:
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !60
   %i.ai = shl i64 %i.ah, 2
   %i.aj = getelementptr inbounds nuw i8, ptr %i.b, i64 112
-  store i64 %i.ai, ptr %i.aj, align 8, !tbaa !85
+  store i64 %i.ai, ptr %i.aj, align 8, !tbaa !82
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @lua_close(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 !guid !87 {
+define dso_local void @lua_close(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 !guid !84 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !21
@@ -348,11 +344,11 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !44   ; 2 uses
   store ptr %i.p, ptr %i.k, align 8, !tbaa !42
   store ptr %i.p, ptr %i.l, align 8, !tbaa !45
-  store i16 0, ptr %i.m, align 2, !tbaa !88
-  store i16 0, ptr %i.n, align 8, !tbaa !89
+  store i16 0, ptr %i.m, align 2, !tbaa !85
+  store i16 0, ptr %i.n, align 8, !tbaa !86
   %i.q = tail call i32 @luaD_rawrunprotected(ptr noundef nonnull %i.d, ptr noundef nonnull @callallgcTM, ptr noundef null) #3
   %.not = icmp eq i32 %i.q, 0
-  br i1 %.not, label %bb.c, label %bb.b, !llvm.loop !86
+  br i1 %.not, label %bb.c, label %bb.b, !llvm.loop !83
 
 bb.c:                                             ; preds = %bb.b
   %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 32 ; 2 uses
@@ -397,7 +393,7 @@ bb.c:                                             ; preds = %bb.b
 declare hidden i64 @luaC_separateudata(ptr noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal void @callallgcTM(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !91 {
+define internal void @callallgcTM(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !88 {
 bb.a:
   tail call void @luaC_callGCTM(ptr noundef %0) #3
   ret void
@@ -508,17 +504,14 @@ attributes #3 = { nounwind }
 !76 = !{!55, !7, i64 36}
 !77 = !{!55, !49, i64 48}
 !78 = !{!11, !11, i64 0}
-!79 = !{!55, !7, i64 144}
-!80 = !{!55, !7, i64 148}
-!81 = !{!55, !19, i64 136}
-!82 = !{!"p1 _ZTS5Table", !10, i64 0}
-!83 = !{!82, !82, i64 0}
-!84 = !{i64 -8264512505778655947}
-!85 = !{!55, !19, i64 112}
-!86 = distinct !{!86, !90}
-!87 = !{i64 7912616596277064562}
-!88 = !{!20, !16, i64 98}
-!89 = !{!20, !16, i64 96}
-!90 = !{!"llvm.loop.mustprogress"}
-!91 = !{i64 1077762045904319959}
+!79 = !{!"p1 _ZTS5Table", !10, i64 0}
+!80 = !{!79, !79, i64 0}
+!81 = !{i64 -8264512505778655947}
+!82 = !{!55, !19, i64 112}
+!83 = distinct !{!83, !87}
+!84 = !{i64 7912616596277064562}
+!85 = !{!20, !16, i64 98}
+!86 = !{!20, !16, i64 96}
+!87 = !{!"llvm.loop.mustprogress"}
+!88 = !{i64 1077762045904319959}
 end_hunk_0

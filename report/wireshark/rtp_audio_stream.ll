@@ -197,13 +197,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.m, i8 0, i64 128, i1 false)
   store i16 1, ptr %i.s, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 7650
-  store i16 1, ptr %i.t, align 2
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 7652
-  store i32 0, ptr %4, align 4
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 7656
-  store i16 -1, ptr %5, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 7658
-  store i64 0, ptr %6, align 2
+  store <8 x i16> <i16 1, i16 0, i16 0, i16 -1, i16 0, i16 0, i16 0, i16 0>, ptr %i.t, align 2
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 7668
   store i32 50, ptr %i.u, align 4
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 7672

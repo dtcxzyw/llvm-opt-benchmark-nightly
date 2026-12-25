@@ -202,7 +202,7 @@ bb.a:
 define internal void @_ZN12_GLOBAL__N_141AssignOrReturn_WorksWithCommasInType_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"class.absl::lts_20260526::Status", align 8 ; 6 uses
-  %2 = alloca %"class.absl::lts_20260526::StatusOr.76", align 8 ; 7 uses
+  %2 = alloca %"class.absl::lts_20260526::StatusOr.76", align 16 ; 5 uses
   %3 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %4 = alloca %"class.testing::Message", align 8  ; 7 uses
   %5 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -225,11 +225,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #20
   tail call void @llvm.experimental.noalias.scope.decl(metadata !248)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20, !noalias !248
-  %18 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i32 1, ptr %18, align 8, !tbaa !76, !alias.scope !249, !noalias !248
-  %19 = getelementptr inbounds nuw i8, ptr %2, i64 12
-  store i32 1, ptr %19, align 4, !tbaa !76, !alias.scope !249, !noalias !248
-  store i64 1, ptr %2, align 8, !tbaa !31, !alias.scope !249, !noalias !248
+  store <4 x i32> <i32 1, i32 0, i32 1, i32 1>, ptr %2, align 16, !tbaa !29, !alias.scope !249, !noalias !248
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20, !noalias !248
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %3)
           to label %_ZN7testing8internal8EqHelper7CompareISt5tupleIJiiEES4_TnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSE_RKS6_RKS7_.exit.i unwind label %bb.b, !noalias !248
@@ -632,7 +628,7 @@ bb.a:
   %3 = alloca %"class.std::unique_ptr.164", align 8 ; 5 uses
   %4 = alloca %"class.std::unique_ptr.164", align 8 ; 5 uses
   %5 = alloca %"class.absl::lts_20260526::Status", align 8 ; 6 uses
-  %6 = alloca %"class.absl::lts_20260526::StatusOr.186", align 8 ; 9 uses
+  %6 = alloca %"class.absl::lts_20260526::StatusOr.186", align 16 ; 9 uses
   %7 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %8 = alloca %"class.testing::Message", align 8  ; 7 uses
   %9 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -718,13 +714,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.experimental.noalias.scope.decl(metadata !477)
   call void @llvm.lifetime.start.p0(ptr nonnull %20)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #20, !noalias !477
-  %i.o = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
-  store i32 3, ptr %i.o, align 8, !tbaa !76, !alias.scope !478, !noalias !477
-  %i.p = getelementptr inbounds nuw i8, ptr %6, i64 12 ; 3 uses
-  store i32 2, ptr %i.p, align 4, !tbaa !76, !alias.scope !478, !noalias !477
+  %i.o = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %6, i64 12 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i32 1, ptr %i.q, align 8, !tbaa !76, !alias.scope !478, !noalias !477
-  store i64 1, ptr %6, align 8, !tbaa !31, !alias.scope !478, !noalias !477
+  store i32 1, ptr %i.q, align 16, !tbaa !76, !alias.scope !478, !noalias !477
+  store <4 x i32> <i32 1, i32 0, i32 3, i32 2>, ptr %6, align 16, !tbaa !29, !alias.scope !478, !noalias !477
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #20, !noalias !477
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %7)
           to label %_ZN7testing8internal8EqHelper7CompareIiiTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit.i unwind label %bb.d, !noalias !477
@@ -1127,7 +1121,7 @@ bb.bq:                                            ; preds = %.body66, %.body70
 
 bb.br:                                            ; preds = %bb.bo, %_ZN4absl12lts_2026052613StatusBuilderD2Ev.exit, %.thread23.i
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #20, !noalias !477
-  %i.eq = load i64, ptr %6, align 8, !tbaa !31, !noalias !477 ; 2 uses
+  %i.eq = load i64, ptr %6, align 16, !tbaa !31, !noalias !477 ; 2 uses
   %i.er = trunc i64 %i.eq to i1
   br i1 %i.er, label %bb.bv, label %bb.bs
 

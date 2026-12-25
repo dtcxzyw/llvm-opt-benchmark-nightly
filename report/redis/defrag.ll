@@ -204,15 +204,11 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.l, label %.lr.ph.i, label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i, %bb.f
-  %i.m = tail call noalias dereferenceable_or_null(32) ptr @zmalloc(i64 noundef 32) #13, !inline_history !321 ; 6 uses
+  %i.m = tail call noalias dereferenceable_or_null(32) ptr @zmalloc(i64 noundef 32) #13, !inline_history !321 ; 4 uses
   %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 8120), align 8, !tbaa !327
   store ptr %i.n, ptr %i.m, align 8, !tbaa !328
-  %.sroa.211.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  store i32 -2, ptr %.sroa.211.0..sroa_idx.i, align 8, !tbaa !16
-  %.sroa.312.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 12
-  store i32 0, ptr %.sroa.312.0..sroa_idx.i, align 4
-  %.sroa.413.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 16
-  store i64 0, ptr %.sroa.413.0..sroa_idx.i, align 8, !tbaa !132
+  %.sroa.413.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
+  store <4 x i32> <i32 -2, i32 0, i32 0, i32 0>, ptr %.sroa.413.0..sroa_idx.i, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   store ptr @getClientPubSubChannels, ptr %i.o, align 8, !tbaa !186
   %i.p = tail call noalias dereferenceable_or_null(24) ptr @zmalloc(i64 noundef 24) #13, !inline_history !321 ; 4 uses
@@ -223,15 +219,11 @@ bb.f:                                             ; preds = %bb.d
   store ptr %i.m, ptr %i.r, align 8, !tbaa !129
   %i.s = load ptr, ptr @defrag.5, align 8, !tbaa !194
   %i.t = tail call ptr @listAddNodeTail(ptr noundef %i.s, ptr noundef nonnull %i.p) #11, !inline_history !321 ; 0 uses
-  %i.u = tail call noalias dereferenceable_or_null(32) ptr @zmalloc(i64 noundef 32) #13, !inline_history !321 ; 6 uses
+  %i.u = tail call noalias dereferenceable_or_null(32) ptr @zmalloc(i64 noundef 32) #13, !inline_history !321 ; 4 uses
   %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 8144), align 8, !tbaa !329
   store ptr %i.v, ptr %i.u, align 8, !tbaa !328
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 8
-  store i32 -2, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !16
-  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 12
-  store i32 0, ptr %.sroa.3.0..sroa_idx.i, align 4
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !132
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 8
+  store <4 x i32> <i32 -2, i32 0, i32 0, i32 0>, ptr %.sroa.4.0..sroa_idx.i, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   store ptr @getClientPubSubShardChannels, ptr %i.w, align 8, !tbaa !186
   %i.x = tail call noalias dereferenceable_or_null(24) ptr @zmalloc(i64 noundef 24) #13, !inline_history !321 ; 4 uses
@@ -259,15 +251,11 @@ bb.f:                                             ; preds = %bb.d
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i ], [ 0, %bb.f ] ; 3 uses
   %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 64), align 8, !tbaa !178
   %i.aj = getelementptr inbounds nuw [96 x i8], ptr %i.ai, i64 %indvars.iv.i ; 3 uses
-  %i.ak = tail call noalias dereferenceable_or_null(48) ptr @zcalloc(i64 noundef 48) #13, !inline_history !321 ; 6 uses
+  %i.ak = tail call noalias dereferenceable_or_null(48) ptr @zcalloc(i64 noundef 48) #13, !inline_history !321 ; 4 uses
   %i.al = load ptr, ptr %i.aj, align 8, !tbaa !183
   store ptr %i.al, ptr %i.ak, align 8, !tbaa !328
-  %.sroa.230.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
-  store i32 -2, ptr %.sroa.230.0..sroa_idx.i, align 8, !tbaa !16
-  %.sroa.331.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ak, i64 12
-  store i32 0, ptr %.sroa.331.0..sroa_idx.i, align 4
-  %.sroa.432.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
-  store i64 0, ptr %.sroa.432.0..sroa_idx.i, align 8, !tbaa !132
+  %.sroa.432.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
+  store <4 x i32> <i32 -2, i32 0, i32 0, i32 0>, ptr %.sroa.432.0..sroa_idx.i, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 24
   %i.an = trunc nuw nsw i64 %indvars.iv.i to i32  ; 3 uses
   store i32 %i.an, ptr %i.am, align 8, !tbaa !179
@@ -277,16 +265,12 @@ bb.f:                                             ; preds = %bb.d
   store ptr %i.ak, ptr %i.ap, align 8, !tbaa !129
   %i.aq = load ptr, ptr @defrag.5, align 8, !tbaa !194
   %i.ar = tail call ptr @listAddNodeTail(ptr noundef %i.aq, ptr noundef nonnull %i.ao) #11, !inline_history !321 ; 0 uses
-  %i.as = tail call noalias dereferenceable_or_null(48) ptr @zcalloc(i64 noundef 48) #13, !inline_history !321 ; 6 uses
+  %i.as = tail call noalias dereferenceable_or_null(48) ptr @zcalloc(i64 noundef 48) #13, !inline_history !321 ; 4 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !182
   store ptr %i.au, ptr %i.as, align 8, !tbaa !328
-  %.sroa.223.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.as, i64 8
-  store i32 -2, ptr %.sroa.223.0..sroa_idx.i, align 8, !tbaa !16
-  %.sroa.324.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.as, i64 12
-  store i32 0, ptr %.sroa.324.0..sroa_idx.i, align 4
-  %.sroa.425.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.as, i64 16
-  store i64 0, ptr %.sroa.425.0..sroa_idx.i, align 8, !tbaa !132
+  %.sroa.425.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.as, i64 8
+  store <4 x i32> <i32 -2, i32 0, i32 0, i32 0>, ptr %.sroa.425.0..sroa_idx.i, align 8
   %i.av = getelementptr inbounds nuw i8, ptr %i.as, i64 24
   store i32 %i.an, ptr %i.av, align 8, !tbaa !179
   %i.aw = tail call noalias dereferenceable_or_null(24) ptr @zmalloc(i64 noundef 24) #13, !inline_history !321 ; 3 uses

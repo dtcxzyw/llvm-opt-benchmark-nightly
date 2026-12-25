@@ -205,23 +205,17 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.r
 
 bb.h:                                             ; preds = %bb.a
-  %i.g = tail call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #32 ; 12 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i32 0, ptr %1, align 8, !tbaa !84
-  %2 = getelementptr inbounds nuw i8, ptr %i.g, i64 12
-  store i16 5, ptr %2, align 4, !tbaa !66
-  %3 = getelementptr inbounds nuw i8, ptr %i.g, i64 14
-  store i16 5, ptr %3, align 2, !tbaa !67
-  %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  store i16 5, ptr %i.h, align 8, !tbaa !68
-  %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  store i64 0, ptr %i.i, align 8, !tbaa !70
-  %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 32
-  store i16 1, ptr %i.j, align 8, !tbaa !60
-  %i.k = getelementptr inbounds nuw i8, ptr %i.g, i64 34
-  store i16 31007, ptr %i.k, align 2, !tbaa !62
-  %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 36
-  store i32 0, ptr %i.l, align 4, !tbaa !64
+  %i.g = tail call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #32 ; 9 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
+  store i32 0, ptr %i.h, align 8, !tbaa !84
+  %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 12
+  store i16 5, ptr %i.i, align 4, !tbaa !66
+  %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 14
+  store i16 5, ptr %i.j, align 2, !tbaa !67
+  %i.k = getelementptr inbounds nuw i8, ptr %i.g, i64 16
+  store i16 5, ptr %i.k, align 8, !tbaa !68
+  %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 24
+  store <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 1, i16 31007, i16 0, i16 0>, ptr %i.l, align 8, !tbaa !16
   %i.m = getelementptr inbounds nuw i8, ptr %i.g, i64 40
   store i32 0, ptr %i.m, align 8, !tbaa !276
   %i.n = getelementptr inbounds nuw i8, ptr %i.g, i64 48

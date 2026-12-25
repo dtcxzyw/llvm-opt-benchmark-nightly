@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   store i64 0, ptr %i.g, align 8
   tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #41, !noalias !3090
-  %i.h = tail call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 56, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3090 ; 11 uses
+  %i.h = tail call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 56, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3090 ; 9 uses
   %i.i = icmp eq ptr %i.h, null
   br i1 %i.i, label %.invoke.i.i, label %_RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder15op_code_handler14InvalidHandlerE3newBK_.exit.i.i.i, !prof !26
 
@@ -216,11 +216,7 @@ _RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.5.0..sroa_idx.i.i, align 8
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
-  store i64 0, ptr %.sroa.7.0..sroa_idx.i.i, align 8
-  %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 32
-  store i32 0, ptr %.sroa.9.0..sroa_idx.i.i, align 8
-  %.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 36
-  store i32 -1, ptr %.sroa.10.0..sroa_idx.i.i, align 4
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %.sroa.7.0..sroa_idx.i.i, align 8
   %.sroa.11.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   store i32 -1, ptr %.sroa.11.0..sroa_idx.i.i, align 8
   %.sroa.12.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 44
@@ -623,7 +619,7 @@ switch.lookup185:                                 ; preds = %bb.bx
   %switch.gep186 = getelementptr inbounds nuw i8, ptr @switch.table._RNCINvMs0_NtNtCsG258MDvU3F_3std4sync4onceNtB8_4Once9call_onceNCINvMNtCs8iezizh0UHa_11lazy_static4lazyINtB13_4LazyINtNtCsexYYUdYSQU6_5alloc5boxed3BoxARNtNtNtCsf8MNnN4IDbl_8iced_x867encoder15op_code_handler13OpCodeHandlerj1348_EE3getNvNvXNtB2s_14handlers_tableNtB3M_14HANDLERS_TABLENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5deref23___static_ref_initializeE0E0B2u_.670, i64 %i.ja
   %switch.load187 = load i8, ptr %switch.gep186, align 1, !range !3100, !noundef !21
   tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #41, !noalias !3101
-  %i.jb = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3101 ; 12 uses
+  %i.jb = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3101 ; 10 uses
   %i.jc = icmp eq ptr %i.jb, null
   br i1 %i.jc, label %.invoke.i.i, label %_RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder15op_code_handler18DeclareDataHandlerE3newBK_.exit.i.i.i, !prof !26
 
@@ -845,7 +841,7 @@ bb.cv:                                            ; preds = %bb.cu
 
 bb.cw:                                            ; preds = %bb.by
   tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #41, !noalias !3105
-  %i.md = tail call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 56, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3105 ; 11 uses
+  %i.md = tail call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 56, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3105 ; 9 uses
   %i.me = icmp eq ptr %i.md, null
   br i1 %i.me, label %.invoke.i.i, label %_RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder15op_code_handler16ZeroBytesHandlerE3newBK_.exit.i.i.i, !prof !26
 
@@ -864,11 +860,7 @@ _RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder
   %.sroa.5183.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.md, i64 16
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.5183.0..sroa_idx.i.i, align 8
   %.sroa.7184.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.md, i64 24
-  store i64 0, ptr %.sroa.7184.0..sroa_idx.i.i, align 8
-  %.sroa.9185.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.md, i64 32
-  store i32 0, ptr %.sroa.9185.0..sroa_idx.i.i, align 8
-  %.sroa.10186.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.md, i64 36
-  store i32 -1, ptr %.sroa.10186.0..sroa_idx.i.i, align 4
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %.sroa.7184.0..sroa_idx.i.i, align 8
   %.sroa.11187.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.md, i64 40
   store i32 -1, ptr %.sroa.11187.0..sroa_idx.i.i, align 8
   %.sroa.12188.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.md, i64 44
@@ -963,11 +955,7 @@ _RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder
   %.sroa.5173.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.jb, i64 16
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.5173.0..sroa_idx.i.i, align 8
   %.sroa.7174.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.jb, i64 24
-  store i64 0, ptr %.sroa.7174.0..sroa_idx.i.i, align 8
-  %.sroa.9175.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.jb, i64 32
-  store i32 0, ptr %.sroa.9175.0..sroa_idx.i.i, align 8
-  %.sroa.10176.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.jb, i64 36
-  store i32 -1, ptr %.sroa.10176.0..sroa_idx.i.i, align 4
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %.sroa.7174.0..sroa_idx.i.i, align 8
   %.sroa.11177.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.jb, i64 40
   store i32 -1, ptr %.sroa.11177.0..sroa_idx.i.i, align 8
   %.sroa.12178.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.jb, i64 44
@@ -1273,7 +1261,7 @@ bb.dl:                                            ; preds = %bb.bv
   %i.qd = getelementptr inbounds nuw i8, ptr %i.iw, i64 16
   store <2 x ptr> <ptr @11099, ptr @8372>, ptr %i.qd, align 8, !noalias !3114
   tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #41, !noalias !3115
-  %i.qe = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3115 ; 15 uses
+  %i.qe = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef range(i64 1, -9223372036854775807) 8) #41, !noalias !3115 ; 13 uses
   %i.qf = icmp eq ptr %i.qe, null
   br i1 %i.qf, label %bb.dm, label %_RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder15op_code_handler12D3nowHandlerE3newBK_.exit.i.i.i, !prof !26
 
@@ -1301,11 +1289,7 @@ _RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCsf8MNnN4IDbl_8iced_x867encoder
   %.sroa.5256.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.qe, i64 16
   store ptr %i.iw, ptr %.sroa.5256.0..sroa_idx.i.i, align 8
   %.sroa.7257.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.qe, i64 24
-  store i64 2, ptr %.sroa.7257.0..sroa_idx.i.i, align 8
-  %.sroa.9258.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.qe, i64 32
-  store i32 15, ptr %.sroa.9258.0..sroa_idx.i.i, align 8
-  %.sroa.10259.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.qe, i64 36
-  store i32 -1, ptr %.sroa.10259.0..sroa_idx.i.i, align 4
+  store <4 x i32> <i32 2, i32 0, i32 15, i32 -1>, ptr %.sroa.7257.0..sroa_idx.i.i, align 8
   %.sroa.11260.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.qe, i64 40
   store i32 -1, ptr %.sroa.11260.0..sroa_idx.i.i, align 8
   %.sroa.12261.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.qe, i64 44

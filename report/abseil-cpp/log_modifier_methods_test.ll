@@ -202,14 +202,10 @@ bb.q:                                             ; preds = %bb.o, %bb.n, %_ZNK7
   %i.an = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
   store ptr @_ZZN7testing8internal11MatcherBaseIN4absl12lts_202605264TimeEE9GetVTableINS5_11ValuePolicyINS0_9EqMatcherIS4_EELb0EEEEEPKNS5_6VTableEvE7kVTable, ptr %i.am, align 8, !tbaa !182
   %i.ao = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #33
-          to label %bb.r unwind label %bb.an      ; 4 uses
+          to label %bb.r unwind label %bb.an      ; 2 uses
 
 bb.r:                                             ; preds = %bb.q
-  store i32 1, ptr %i.ao, align 4, !tbaa !79
-  %9 = getelementptr inbounds nuw i8, ptr %i.ao, i64 4
-  store i64 0, ptr %9, align 4
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
-  store i32 0, ptr %.sroa.5.0..sroa_idx, align 4
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.ao, align 4
   store ptr %i.ao, ptr %i.an, align 8, !tbaa !60
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7testing7MatcherIN4absl12lts_202605264TimeEEE, i64 16), ptr %7, align 8, !tbaa !37
   invoke void @_ZN4absl12lts_2026052612log_internal9TimestampERKN7testing7MatcherINS0_4TimeEEE(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %6, ptr noundef nonnull align 8 dereferenceable(24) %7)
@@ -612,14 +608,10 @@ bb.w:                                             ; preds = %bb.v
   %i.bb = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 3 uses
   store ptr @_ZZN7testing8internal11MatcherBaseIN4absl12lts_202605264TimeEE9GetVTableINS5_11ValuePolicyINS0_9EqMatcherIS4_EELb0EEEEEPKNS5_6VTableEvE7kVTable, ptr %i.ba, align 8, !tbaa !182
   %i.bc = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #33
-          to label %bb.x unwind label %bb.dr      ; 4 uses
+          to label %bb.x unwind label %bb.dr      ; 2 uses
 
 bb.x:                                             ; preds = %bb.w
-  store i32 1, ptr %i.bc, align 4, !tbaa !79
-  %28 = getelementptr inbounds nuw i8, ptr %i.bc, i64 4
-  store i64 0, ptr %28, align 4
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 12
-  store i32 0, ptr %.sroa.5.0..sroa_idx, align 4
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.bc, align 4
   store ptr %i.bc, ptr %i.bb, align 8, !tbaa !60
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7testing7MatcherIN4absl12lts_202605264TimeEEE, i64 16), ptr %20, align 8, !tbaa !37
   invoke void @_ZN4absl12lts_2026052612log_internal9TimestampERKN7testing7MatcherINS0_4TimeEEE(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %19, ptr noundef nonnull align 8 dereferenceable(24) %20)

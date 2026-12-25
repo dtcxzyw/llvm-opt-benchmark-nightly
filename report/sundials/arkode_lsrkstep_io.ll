@@ -202,19 +202,15 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load ptr, ptr %i.a, align 8, !tbaa !23   ; 7 uses
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !23   ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 28
   store i32 0, ptr %i.d, align 4, !tbaa !40
-  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 136
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 152
-  store i64 25, ptr %i.e, align 8, !tbaa !41
-  store <2 x double> <double 1.010000e+00, double f0x3FC3B13B13B13B14>, ptr %1, align 8, !tbaa !69
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 180
-  store i32 0, ptr %i.f, align 4, !tbaa !42
-  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 160
-  store i32 -1, ptr %i.g, align 8, !tbaa !46
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 164
-  store i32 0, ptr %2, align 4, !tbaa !47
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 136
+  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 152
+  store <2 x double> <double 1.010000e+00, double f0x3FC3B13B13B13B14>, ptr %i.e, align 8, !tbaa !69
+  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 180
+  store i32 0, ptr %i.g, align 4, !tbaa !42
+  store <4 x i32> <i32 25, i32 0, i32 -1, i32 0>, ptr %i.f, align 8, !tbaa !70
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 188
   store i32 1, ptr %i.h, align 4, !tbaa !45
   %i.i = call i32 @arkReplaceAdaptController(ptr noundef %0, ptr noundef null, i32 noundef 1) #7
@@ -242,7 +238,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr %i.a, align 8, !tbaa !23   ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !70
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !71
   store i32 %i.e, ptr %1, align 4, !tbaa !52
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 28
   %i.g = load i32, ptr %i.f, align 4, !tbaa !40
@@ -365,11 +361,11 @@ sunfprintf_long.exit31:                           ; preds = %sunfprintf_long.exi
   %i.bc = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.64, i32 noundef 29, ptr noundef nonnull @.str.39, i64 noundef %i.bb) #7 ; 0 uses
   %i.bd = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.be = getelementptr inbounds nuw i8, ptr %i.bd, i64 120
-  %i.bf = load double, ptr %i.be, align 8, !tbaa !71
+  %i.bf = load double, ptr %i.be, align 8, !tbaa !72
   %i.bg = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.67, i32 noundef 29, ptr noundef nonnull @.str.40, double noundef %i.bf) #7 ; 0 uses
   %i.bh = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 128
-  %i.bj = load double, ptr %i.bi, align 8, !tbaa !72
+  %i.bj = load double, ptr %i.bi, align 8, !tbaa !73
   %i.bk = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.67, i32 noundef 29, ptr noundef nonnull @.str.41, double noundef %i.bj) #7 ; 0 uses
   br label %sunfprintf_long.exit25
 
@@ -388,12 +384,12 @@ bb.f:                                             ; preds = %sunfprintf_long.exi
   %i.bu = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.66, ptr noundef nonnull @.str.39, i64 noundef %i.bt) #7 ; 0 uses
   %i.bv = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 120
-  %i.bx = load double, ptr %i.bw, align 8, !tbaa !71
+  %i.bx = load double, ptr %i.bw, align 8, !tbaa !72
   %fputc.i36 = call i32 @fputc(i32 44, ptr %1)    ; 0 uses
   %i.by = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.68, ptr noundef nonnull @.str.40, double noundef %i.bx) #7 ; 0 uses
   %i.bz = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 128
-  %i.cb = load double, ptr %i.ca, align 8, !tbaa !72
+  %i.cb = load double, ptr %i.ca, align 8, !tbaa !73
   %fputc.i37 = call i32 @fputc(i32 44, ptr %1)    ; 0 uses
   %i.cc = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.68, ptr noundef nonnull @.str.41, double noundef %i.cb) #7 ; 0 uses
   br label %sunfprintf_long.exit25
@@ -491,7 +487,7 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l, %bb.k
   %i.ac = phi ptr [ %.pre, %bb.l ], [ %i.w, %bb.k ]
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 112
-  %i.ae = load double, ptr %i.ad, align 8, !tbaa !73
+  %i.ae = load double, ptr %i.ad, align 8, !tbaa !74
   %i.af = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.52, double noundef %i.ae) #7 ; 0 uses
   %i.ag = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 136
@@ -503,7 +499,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.an = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.54, i32 noundef %i.am) #7 ; 0 uses
   %i.ao = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 144
-  %i.aq = load double, ptr %i.ap, align 8, !tbaa !74
+  %i.aq = load double, ptr %i.ap, align 8, !tbaa !75
   %i.ar = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.55, double noundef %i.aq) #7 ; 0 uses
   %i.as = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 152
@@ -590,13 +586,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 800
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !75
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !76
   %.not7 = icmp eq i32 %i.d, 0
   br i1 %.not7, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 656
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !76
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !77
   call void @N_VScale(double noundef 1.000000e+00, ptr noundef %i.f, ptr noundef %1) #7
   br label %bb.d
 
@@ -704,11 +700,12 @@ attributes #8 = { nounwind willreturn memory(read) }
 !67 = !{!"sunKeyIntPair", !64, i64 0, !8, i64 8}
 !68 = !{!67, !64, i64 0}
 !69 = !{!12, !12, i64 0}
-!70 = !{!28, !5, i64 24}
-!71 = !{!28, !12, i64 120}
-!72 = !{!28, !12, i64 128}
-!73 = !{!28, !12, i64 112}
-!74 = !{!28, !12, i64 144}
-!75 = !{!20, !5, i64 800}
-!76 = !{!20, !13, i64 656}
+!70 = !{!4, !4, i64 0}
+!71 = !{!28, !5, i64 24}
+!72 = !{!28, !12, i64 120}
+!73 = !{!28, !12, i64 128}
+!74 = !{!28, !12, i64 112}
+!75 = !{!28, !12, i64 144}
+!76 = !{!20, !5, i64 800}
+!77 = !{!20, !13, i64 656}
 end_hunk_0

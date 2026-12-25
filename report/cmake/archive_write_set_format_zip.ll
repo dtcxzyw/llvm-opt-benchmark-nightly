@@ -202,7 +202,7 @@ bb.cl:                                            ; preds = %bb.ck, %bb.cj
 ; Function Attrs: nounwind uwtable
 define internal range(i32 -30, 1) i32 @archive_write_zip_close(ptr noundef %0) #0 {
 bb.a:
-  %i.a = alloca [64 x i8], align 16               ; 23 uses
+  %i.a = alloca [64 x i8], align 16               ; 21 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 248
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !20   ; 5 uses
@@ -261,13 +261,7 @@ bb.c:                                             ; preds = %._crit_edge
 ._crit_edge._crit_edge:                           ; preds = %._crit_edge, %bb.c
   %i.ad = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.ad, i8 0, i64 16, i1 false)
-  store i32 101075792, ptr %i.a, align 16
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
-  store i64 44, ptr %1, align 4
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i16 45, ptr %2, align 4
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 14
-  store i16 45, ptr %3, align 2
+  store <8 x i16> <i16 19280, i16 1542, i16 44, i16 0, i16 0, i16 0, i16 45, i16 45>, ptr %i.a, align 16
   %i.ae = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 256
   store i64 %.pre, ptr %i.ae, align 8
@@ -282,6 +276,7 @@ bb.c:                                             ; preds = %._crit_edge
   br i1 %.not49, label %bb.d, label %.loopexit
 
 bb.d:                                             ; preds = %._crit_edge._crit_edge
+  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.ak = load i64, ptr %i.d, align 8, !tbaa !43
   %i.al = add nsw i64 %i.ak, 56
   store i64 %i.al, ptr %i.d, align 8, !tbaa !43

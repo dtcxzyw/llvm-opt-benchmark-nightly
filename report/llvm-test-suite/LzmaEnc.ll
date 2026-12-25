@@ -205,11 +205,7 @@ bb.a:
   %scevgep37 = getelementptr i8, ptr %0, i64 6
   store i16 1285, ptr %scevgep37, align 1
   %scevgep36 = getelementptr i8, ptr %0, i64 8
-  store i32 101058054, ptr %scevgep36, align 1
-  %scevgep35 = getelementptr i8, ptr %0, i64 12
-  store i32 117901063, ptr %scevgep35, align 1
-  %scevgep34 = getelementptr i8, ptr %0, i64 16
-  store i64 578721382704613384, ptr %scevgep34, align 1
+  store <8 x i16> <i16 1542, i16 1542, i16 1799, i16 1799, i16 2056, i16 2056, i16 2056, i16 2056>, ptr %scevgep36, align 1
   %scevgep33 = getelementptr i8, ptr %0, i64 24
   store i64 651061555542690057, ptr %scevgep33, align 1
   %scevgep32 = getelementptr i8, ptr %0, i64 32
@@ -612,11 +608,7 @@ bb.a:
   %scevgep37.i = getelementptr i8, ptr %0, i64 199490
   store i16 1285, ptr %scevgep37.i, align 2
   %scevgep36.i = getelementptr i8, ptr %0, i64 199492
-  store i32 101058054, ptr %scevgep36.i, align 4
-  %scevgep35.i = getelementptr i8, ptr %0, i64 199496
-  store i32 117901063, ptr %scevgep35.i, align 8
-  %scevgep34.i = getelementptr i8, ptr %0, i64 199500
-  store i64 578721382704613384, ptr %scevgep34.i, align 4
+  store <8 x i16> <i16 1542, i16 1542, i16 1799, i16 1799, i16 2056, i16 2056, i16 2056, i16 2056>, ptr %scevgep36.i, align 4
   %scevgep33.i = getelementptr i8, ptr %0, i64 199508
   store i64 651061555542690057, ptr %scevgep33.i, align 4
   %scevgep32.i = getelementptr i8, ptr %0, i64 199516

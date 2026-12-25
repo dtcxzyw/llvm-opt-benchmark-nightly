@@ -205,11 +205,7 @@ bb.o:                                             ; preds = %bb.l
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 128
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ak, i8 0, i64 16, i1 false)
   %.sroa.01.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
-  store i64 67108860, ptr %.sroa.01.sroa.4.0..sroa_idx, align 8
-  %.sroa.01.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 152
-  store i32 0, ptr %.sroa.01.sroa.5.0..sroa_idx, align 8
-  %.sroa.01.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 156
-  store i32 0, ptr %.sroa.01.sroa.6.0..sroa_idx, align 4
+  store <4 x i32> <i32 67108860, i32 0, i32 0, i32 0>, ptr %.sroa.01.sroa.4.0..sroa_idx, align 8
   %.sroa.01.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 160
   store i32 64, ptr %.sroa.01.sroa.7.0..sroa_idx, align 8
   %.sroa.52.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 168
@@ -612,12 +608,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_
   ret void
 
 bb.ao:                                            ; preds = %.lr.ph
-  %i.fh = getelementptr inbounds nuw [20 x i8], ptr %.sroa.0.0, i64 %.sroa.05.070 ; 4 uses
-  store i64 9151254648282152960, ptr %i.fh, align 4
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fh, i64 8
-  store i32 1, ptr %.sroa.4.0..sroa_idx, align 4
-  %.sroa.54.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fh, i64 12
-  store i32 0, ptr %.sroa.54.0..sroa_idx, align 4
+  %i.fh = getelementptr inbounds nuw [20 x i8], ptr %.sroa.0.0, i64 %.sroa.05.070 ; 2 uses
+  store <4 x i32> <i32 0, i32 2130692510, i32 1, i32 0>, ptr %i.fh, align 4
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fh, i64 16
   store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
   %i.fi = add nuw i64 %.sroa.05.070, 1
@@ -1020,12 +1012,8 @@ bb.bh:                                            ; preds = %.loopexit381
   br i1 %i.do, label %.preheader, label %bb.o
 
 bb.bi:                                            ; preds = %.lr.ph595
-  %i.mh = getelementptr inbounds nuw [20 x i8], ptr %.sroa.045.0, i64 %.sroa.060.0594 ; 4 uses
-  store i64 9151254648282152960, ptr %i.mh, align 4
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.mh, i64 8
-  store i32 1, ptr %.sroa.4.0..sroa_idx, align 4
-  %.sroa.558.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.mh, i64 12
-  store i32 0, ptr %.sroa.558.0..sroa_idx, align 4
+  %i.mh = getelementptr inbounds nuw [20 x i8], ptr %.sroa.045.0, i64 %.sroa.060.0594 ; 2 uses
+  store <4 x i32> <i32 0, i32 2130692510, i32 1, i32 0>, ptr %i.mh, align 4
   %.sroa.659.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.mh, i64 16
   store i32 0, ptr %.sroa.659.0..sroa_idx, align 4
   %i.mi = add nuw i64 %.sroa.060.0594, 1

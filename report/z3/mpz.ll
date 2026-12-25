@@ -205,20 +205,16 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 592 ; 5 uses
   store ptr null, ptr %i.l, align 8, !tbaa !26
   %i.m = invoke noalias noundef ptr @_ZN6memory8allocateEm(i64 noundef 32)
-          to label %bb.b unwind label %bb.j, !inline_history !54 ; 4 uses
+          to label %bb.b unwind label %bb.j, !inline_history !54 ; 2 uses
 
 bb.b:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %i.m, i64 4
-  store i32 6, ptr %2, align 4, !tbaa !22
   store ptr %i.m, ptr %i.g, align 8, !tbaa !26
   %i.n = load i8, ptr %i.d, align 4
   %i.o = and i8 %i.n, -4
   %i.p = or disjoint i8 %i.o, 1
   store i8 %i.p, ptr %i.d, align 4
   store i32 1, ptr %i.c, align 8, !tbaa !27
-  %3 = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  store i64 2147483648, ptr %3, align 4
-  store i32 1, ptr %i.m, align 4, !tbaa !35
+  store <4 x i32> <i32 1, i32 6, i32 -2147483648, i32 0>, ptr %i.m, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #19
   store i32 1, ptr %1, align 8, !tbaa !27
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 4

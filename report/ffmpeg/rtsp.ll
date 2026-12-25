@@ -204,7 +204,7 @@ bb.dc:                                            ; preds = %get_word.exit96
   %i.qa = load ptr, ptr %i.pz, align 8, !tbaa !96 ; 7 uses
   %i.qb = load ptr, ptr %i.e, align 8, !tbaa !14  ; 2 uses
   %i.qc = getelementptr inbounds nuw i8, ptr %i.qa, i64 16 ; 2 uses
-  %i.qd = load ptr, ptr %i.qc, align 8, !tbaa !88 ; 12 uses
+  %i.qd = load ptr, ptr %i.qc, align 8, !tbaa !88 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
   %i.qe = load i8, ptr %i.qb, align 1, !tbaa !15
   %i.qf = icmp eq i8 %i.qe, 47
@@ -420,11 +420,8 @@ bb.dx:                                            ; preds = %get_word_sep.exit58
   %i.sr = getelementptr inbounds nuw i8, ptr %i.qd, i64 152 ; 3 uses
   store i32 44100, ptr %i.sr, align 8, !tbaa !176
   %i.ss = getelementptr inbounds nuw i8, ptr %i.qd, i64 128 ; 2 uses
-  store i32 1, ptr %i.ss, align 8, !tbaa !97
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.qd, i64 132 ; 2 uses
-  store i32 1, ptr %.sroa.2.0..sroa_idx.i, align 4, !tbaa !97
-  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.qd, i64 136
-  store i64 4, ptr %.sroa.3.0..sroa_idx.i, align 8, !tbaa !15
+  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.qd, i64 132
+  store <4 x i32> <i32 1, i32 1, i32 4, i32 0>, ptr %i.ss, align 8, !tbaa !15
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.qd, i64 144
   store ptr null, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !78
   %i.st = icmp sgt i32 %i.sp, 0

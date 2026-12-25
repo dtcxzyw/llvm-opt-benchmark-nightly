@@ -204,19 +204,15 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN7obj_mapI3app14expr_free_varsE6removeEPS0_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.obj_map<app, expr_free_vars>::key_data", align 8 ; 12 uses
+  %2 = alloca %"struct.obj_map<app, expr_free_vars>::key_data", align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   store ptr %1, ptr %2, align 8, !tbaa !282
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 0, ptr %4, align 8
-  %i.a = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i32 8, ptr %i.a, align 8, !tbaa !267
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 0, ptr %i.b, align 4, !tbaa !268
+  %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store <4 x i32> <i32 8, i32 0, i32 0, i32 0>, ptr %i.b, align 8
   %i.c = tail call noalias noundef ptr @_ZN6memory8allocateEm(i64 noundef 64) ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.c, i8 0, i64 64, i1 false), !tbaa !271
-  store ptr %i.c, ptr %3, align 8, !tbaa !272
+  store ptr %i.c, ptr %i.a, align 8, !tbaa !272
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !273
   invoke void @_ZN14core_hashtableIN7obj_mapI3app14expr_free_varsE13obj_map_entryE8obj_hashINS3_8key_dataEE10default_eqIS6_EE6removeERKS6_(ptr noundef nonnull align 8 dereferenceable(20) %0, ptr noundef nonnull align 8 dereferenceable(48) %2)
@@ -258,7 +254,7 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 _ZN6vectorIP4sortLb0EjED2Ev.exit.i.i:             ; preds = %bb.e, %_ZN6vectorIP4exprLb0EjED2Ev.exit.i.i
-  %i.n = load ptr, ptr %3, align 8, !tbaa !272    ; 2 uses
+  %i.n = load ptr, ptr %i.a, align 8, !tbaa !272  ; 2 uses
   %i.o = icmp eq ptr %i.n, null
   br i1 %i.o, label %_ZN7obj_mapI3app14expr_free_varsE8key_dataD2Ev.exit, label %bb.g
 

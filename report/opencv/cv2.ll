@@ -205,7 +205,7 @@ _ZNSt12__shared_ptrIN2cv6detail14BasicOpaqueRefELN9__gnu_cxx12_Lock_policyE2EE5r
   br label %bb.i
 
 bb.i:                                             ; preds = %_ZNSt12__shared_ptrIN2cv6detail14BasicOpaqueRefELN9__gnu_cxx12_Lock_policyE2EE5resetINS1_10OpaqueRefTINS0_6Point_IfEEEEEENSt9enable_ifIXsr21__sp_is_constructibleIS2_T_EE5valueEvE4typeEPSC_.exit, %bb.a
-  %i.x = phi ptr [ %.pre, %_ZNSt12__shared_ptrIN2cv6detail14BasicOpaqueRefELN9__gnu_cxx12_Lock_policyE2EE5resetINS1_10OpaqueRefTINS0_6Point_IfEEEEEENSt9enable_ifIXsr21__sp_is_constructibleIS2_T_EE5valueEvE4typeEPSC_.exit ], [ %i.a, %bb.a ] ; 5 uses
+  %i.x = phi ptr [ %.pre, %_ZNSt12__shared_ptrIN2cv6detail14BasicOpaqueRefELN9__gnu_cxx12_Lock_policyE2EE5resetINS1_10OpaqueRefTINS0_6Point_IfEEEEEENSt9enable_ifIXsr21__sp_is_constructibleIS2_T_EE5valueEvE4typeEPSC_.exit ], [ %i.a, %bb.a ] ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 9, ptr %i.y, align 8, !tbaa !1585
   %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 16 ; 2 uses
@@ -216,11 +216,7 @@ bb.i:                                             ; preds = %_ZNSt12__shared_ptr
   ]
 
 _ZN2cv4util7variantIJNS0_9monostateEPKNS_6Point_IfEEPS4_S4_EEaSIS4_vEERS8_OT_.exit.i: ; preds = %bb.i
-  %3 = getelementptr inbounds nuw i8, ptr %i.x, i64 24
-  store i32 0, ptr %3, align 8, !tbaa !1505
-  %.sroa_idx20.i = getelementptr inbounds nuw i8, ptr %i.x, i64 28
-  store i32 0, ptr %.sroa_idx20.i, align 4, !tbaa !1505
-  store i64 3, ptr %i.z, align 8, !tbaa !1608
+  store <4 x i32> <i32 3, i32 0, i32 0, i32 0>, ptr %i.z, align 8, !tbaa !797
   br label %_ZN2cv6detail10OpaqueRefTINS_6Point_IfEEE5resetEv.exit
 
 _ZN2cv4util3getINS_6Point_IfEEJNS0_9monostateEPKS3_PS3_S3_EEERT_RNS0_7variantIJDpT0_EEE.exit.i: ; preds = %bb.i
@@ -623,11 +619,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i64 5, ptr %0, align 8, !tbaa !1563
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 0, ptr %11, align 8, !tbaa !1000
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 640, ptr %.sroa.4.0..sroa_idx, align 4, !tbaa !798
+  store <4 x i32> <i32 5, i32 0, i32 0, i32 640>, ptr %0, align 8, !tbaa !797
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 480, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !798
   br label %bb.aq

@@ -205,7 +205,7 @@ declare void @_ZN3gmx8internal13assertHandlerEPKcS2_S2_S2_i(ptr noundef, ptr nou
 ; Function Attrs: mustprogress uwtable
 define void @_Z15write_tpx_stateRKNSt10filesystem7__cxx114pathEPK10t_inputrecPK7t_stateRK10gmx_mtop_t(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef %1, ptr noundef %2, ptr noundef nonnull align 8 dereferenceable(768) %3) local_unnamed_addr #10 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %struct.TpxFileHeader, align 8      ; 19 uses
+  %4 = alloca %struct.TpxFileHeader, align 8      ; 17 uses
   %5 = alloca %"class.gmx::InMemorySerializer", align 8 ; 8 uses
   %6 = alloca %"class.std::vector.79", align 8    ; 11 uses
   %7 = alloca %"class.gmx::XdrSerializer", align 8 ; 9 uses
@@ -213,7 +213,6 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !385)
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
-  store i64 0, ptr %i.b, align 8, !alias.scope !385
   %i.c = load i32, ptr %2, align 8, !tbaa !86, !noalias !385
   store i32 %i.c, ptr %i.a, align 8, !tbaa !87, !alias.scope !385
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -245,14 +244,11 @@ bb.a:
   %i.x = trunc i32 %i.w to i8
   %i.y = and i8 %i.x, 1
   store i8 %i.y, ptr %i.v, align 4, !tbaa !95, !alias.scope !385
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 5
-  store i8 0, ptr %8, align 1, !tbaa !96, !alias.scope !385
-  %i.z = getelementptr inbounds nuw i8, ptr %4, i64 1
-  store i8 1, ptr %i.z, align 1, !tbaa !97, !alias.scope !385
-  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 32
-  store i32 138, ptr %i.aa, align 8, !tbaa !42, !alias.scope !385
-  %9 = getelementptr inbounds nuw i8, ptr %4, i64 36
-  store i32 29, ptr %9, align 4, !tbaa !43, !alias.scope !385
+  %i.z = getelementptr inbounds nuw i8, ptr %4, i64 5
+  store i8 0, ptr %i.z, align 1, !tbaa !96, !alias.scope !385
+  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 1
+  store i8 1, ptr %i.aa, align 1, !tbaa !97, !alias.scope !385
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 -118, i8 0, i8 0, i8 0, i8 29, i8 0, i8 0, i8 0>, ptr %i.b, align 8, !alias.scope !385
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 40
   store i8 0, ptr %i.ab, align 8, !tbaa !36, !alias.scope !385
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
@@ -655,11 +651,7 @@ bb.i:                                             ; preds = %bb.h, %bb.f
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i32 %i.al, ptr %.sroa.13.0..sroa_idx, align 4, !tbaa !28
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 0, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !39
-  %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 138, ptr %.sroa.15.0..sroa_idx, align 8, !tbaa !28
-  %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 29, ptr %.sroa.16.0..sroa_idx, align 4, !tbaa !28
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 -118, i8 0, i8 0, i8 0, i8 29, i8 0, i8 0, i8 0>, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !25
   %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i8 0, ptr %.sroa.17.0..sroa_idx, align 8, !tbaa !27
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #26

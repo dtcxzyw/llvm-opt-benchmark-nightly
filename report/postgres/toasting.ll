@@ -202,16 +202,8 @@ bb.m:                                             ; preds = %bb.k, %bb.l
   %i.cf = call i32 @heap_create_with_catalog(ptr noundef nonnull %i.b, i32 noundef %.080, i32 noundef %i.bu, i32 noundef %1, i32 noundef 0, i32 noundef 0, i32 noundef %i.bw, i32 noundef %i.cb, ptr noundef nonnull %i.al, ptr noundef null, i8 noundef signext 116, i8 noundef signext %i.ce, i1 noundef zeroext %i.bm, i1 noundef zeroext %i.bs, i32 noundef 0, i64 noundef %3, i1 noundef zeroext false, i1 noundef zeroext true, i1 noundef zeroext true, i32 noundef %6, ptr noundef null) #5 ; 4 uses
   call void @CommandCounterIncrement() #5
   %i.cg = call ptr @table_open(i32 noundef %i.cf, i32 noundef 5) #5 ; 2 uses
-  %i.ch = call noundef ptr @palloc0(i64 noundef 200) #5 ; 15 uses
-  store i32 401, ptr %i.ch, align 4
-  %10 = getelementptr inbounds nuw i8, ptr %i.ch, i64 4
-  store i32 2, ptr %10, align 4
-  %11 = getelementptr inbounds nuw i8, ptr %i.ch, i64 8
-  store i32 2, ptr %11, align 8
-  %12 = getelementptr inbounds nuw i8, ptr %i.ch, i64 12
-  store i16 1, ptr %12, align 4
-  %13 = getelementptr inbounds nuw i8, ptr %i.ch, i64 14
-  store i16 2, ptr %13, align 2
+  %i.ch = call noundef ptr @palloc0(i64 noundef 200) #5 ; 11 uses
+  store <8 x i16> <i16 401, i16 0, i16 2, i16 0, i16 2, i16 0, i16 1, i16 2>, ptr %i.ch, align 4
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 80
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ch, i64 160
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.ci, i8 0, i64 56, i1 false)

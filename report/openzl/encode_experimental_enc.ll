@@ -205,22 +205,18 @@ declare { i32, i64 } @ZL_ContextClustering_encode(ptr noundef, ptr noundef) loca
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @encodeCodes(ptr noundef nonnull %0, ptr noundef %1, i64 noundef range(i64 0, 4294967296) %2, i32 noundef range(i32 4, 256) %3, ptr noundef %4, i32 noundef range(i32 0, 536870912) %5) unnamed_addr #3 {
 bb.a:
-  %6 = alloca %struct.ZS_Entropy_EncodeParameters, align 8 ; 10 uses
+  %6 = alloca %struct.ZS_Entropy_EncodeParameters, align 16 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
-  store i32 -1, ptr %6, align 8, !tbaa !78
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 2, ptr %7, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 1, ptr %8, align 8
+  store <4 x i32> <i32 -1, i32 2, i32 1, i32 0>, ptr %6, align 16
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store ptr null, ptr %i.a, align 8, !tbaa !79
+  store ptr null, ptr %i.a, align 16, !tbaa !78
   %i.b = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.c = add nuw nsw i32 %3, 1
   %i.d = zext nneg i32 %i.c to i64
-  store i64 %i.d, ptr %i.b, align 8, !tbaa !80
+  store i64 %i.d, ptr %i.b, align 8, !tbaa !79
   %i.e = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.f = zext nneg i32 %3 to i64
-  store i64 %i.f, ptr %i.e, align 8, !tbaa !81
+  store i64 %i.f, ptr %i.e, align 16, !tbaa !80
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.h = getelementptr i8, ptr %0, i64 8          ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
@@ -392,8 +388,7 @@ attributes #15 = { noreturn nounwind }
 !75 = !{!"", !8, i64 0, !8, i64 4}
 !76 = !{!"p1 _ZTS25ZS_Entropy_TableManager_s", !13, i64 0}
 !77 = !{!"", !8, i64 0, !18, i64 4, !75, i64 8, !13, i64 16, !16, i64 24, !16, i64 32, !8, i64 40, !12, i64 44, !7, i64 45, !13, i64 48, !76, i64 56}
-!78 = !{!77, !8, i64 0}
-!79 = !{!77, !13, i64 16}
-!80 = !{!77, !16, i64 24}
-!81 = !{!77, !16, i64 32}
+!78 = !{!77, !13, i64 16}
+!79 = !{!77, !16, i64 24}
+!80 = !{!77, !16, i64 32}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.a:
   %i.d = alloca i64, align 8                      ; 6 uses
   %i.e = alloca [3 x i32], align 4                ; 7 uses
   %i.f = alloca i64, align 8                      ; 5 uses
-  %5 = alloca %"class.absl::lts_20260526::InlinedVector.367", align 8 ; 11 uses
+  %5 = alloca %"class.absl::lts_20260526::InlinedVector.367", align 16 ; 10 uses
   %6 = alloca %"class.testing::Message", align 8  ; 7 uses
   %7 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %8 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
@@ -393,14 +393,11 @@ _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.n, %_ZNKSt14defa
   store i64 %i.as, ptr %i.d, align 8, !tbaa !128
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
-  %12 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
-  store i32 1, ptr %12, align 8, !tbaa !133
-  %.sroa.5112.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 2, ptr %.sroa.5112.0..sroa_idx, align 4, !tbaa !133
+  %.sroa.5112.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %.sroa.6113.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i32 3, ptr %.sroa.6113.0..sroa_idx, align 8, !tbaa !133
-  store i64 6, ptr %5, align 8, !tbaa !128
-  %i.at = invoke noundef i64 @_ZN4absl12lts_2026052613hash_internal15MixingHashState18combine_contiguousES2_PKhm(i64 ptrtoint (ptr @_ZN4absl12lts_2026052613hash_internal15MixingHashState5kSeedE to i64), ptr noundef nonnull %12, i64 noundef 12)
+  store i32 3, ptr %.sroa.6113.0..sroa_idx, align 16, !tbaa !133
+  store <4 x i32> <i32 6, i32 0, i32 1, i32 2>, ptr %5, align 16, !tbaa !51
+  %i.at = invoke noundef i64 @_ZN4absl12lts_2026052613hash_internal15MixingHashState18combine_contiguousES2_PKhm(i64 ptrtoint (ptr @_ZN4absl12lts_2026052613hash_internal15MixingHashState5kSeedE to i64), ptr noundef nonnull %.sroa.5112.0..sroa_idx, i64 noundef 12)
           to label %_ZN4absl12lts_202605266HashOfITpTnRiJEJNS0_13InlinedVectorIiLm2ESaIiEEEEEEmDpRKT0_.exit unwind label %bb.t ; 2 uses
 
 _ZN4absl12lts_202605266HashOfITpTnRiJEJNS0_13InlinedVectorIiLm2ESaIiEEEEEEmDpRKT0_.exit: ; preds = %_ZN7testing15AssertionResultD2Ev.exit
@@ -418,14 +415,14 @@ bb.q:                                             ; preds = %_ZN4absl12lts_20260
           to label %_ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit58 unwind label %bb.t
 
 _ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit58: ; preds = %bb.p, %bb.q
-  %i.aw = load i64, ptr %5, align 8, !tbaa !128
+  %i.aw = load i64, ptr %5, align 16, !tbaa !128
   %i.ax = trunc i64 %i.aw to i1
   br i1 %i.ax, label %bb.r, label %_ZN4absl12lts_2026052613InlinedVectorIiLm2ESaIiEED2Ev.exit
 
 bb.r:                                             ; preds = %_ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit58
-  %i.ay = load ptr, ptr %12, align 8, !tbaa !51
+  %i.ay = load ptr, ptr %.sroa.5112.0..sroa_idx, align 8, !tbaa !51
   %i.az = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.ba = load i64, ptr %i.az, align 8, !tbaa !51
+  %i.ba = load i64, ptr %i.az, align 16, !tbaa !51
   %i.bb = shl i64 %i.ba, 2
   call void @_ZdlPvm(ptr noundef %i.ay, i64 noundef %i.bb) #28
   br label %_ZN4absl12lts_2026052613InlinedVectorIiLm2ESaIiEED2Ev.exit
@@ -447,14 +444,14 @@ bb.s:                                             ; preds = %_ZN7testing7Message
 bb.t:                                             ; preds = %bb.q, %bb.p, %_ZN7testing15AssertionResultD2Ev.exit
   %i.be = landingpad { ptr, i32 }
           cleanup
-  %i.bf = load i64, ptr %5, align 8, !tbaa !128
+  %i.bf = load i64, ptr %5, align 16, !tbaa !128
   %i.bg = trunc i64 %i.bf to i1
   br i1 %i.bg, label %bb.u, label %_ZN4absl12lts_2026052613InlinedVectorIiLm2ESaIiEED2Ev.exit59
 
 bb.u:                                             ; preds = %bb.t
-  %i.bh = load ptr, ptr %12, align 8, !tbaa !51
+  %i.bh = load ptr, ptr %.sroa.5112.0..sroa_idx, align 8, !tbaa !51
   %i.bi = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.bj = load i64, ptr %i.bi, align 8, !tbaa !51
+  %i.bj = load i64, ptr %i.bi, align 16, !tbaa !51
   %i.bk = shl i64 %i.bj, 2
   call void @_ZdlPvm(ptr noundef %i.bh, i64 noundef %i.bk) #28
   br label %_ZN4absl12lts_2026052613InlinedVectorIiLm2ESaIiEED2Ev.exit59

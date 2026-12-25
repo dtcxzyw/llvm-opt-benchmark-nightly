@@ -204,7 +204,7 @@ declare i32 @socketpair(i32 noundef, i32 noundef, i32 noundef, ptr noundef) loca
 ; Function Attrs: nounwind uwtable
 define range(i32 -1, 1) i32 @evutil_ersatz_socketpair_(i32 noundef %0, i32 noundef %1, i32 noundef %2, ptr nofree noundef writeonly captures(address_is_null) %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = alloca %struct.sockaddr_in, align 4        ; 9 uses
+  %4 = alloca %struct.sockaddr_in, align 16       ; 8 uses
   %5 = alloca %struct.sockaddr_in, align 4        ; 9 uses
   %i.a = alloca i32, align 4                      ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
@@ -236,13 +236,9 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.h, label %bb.y, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 0, ptr %6, align 4
-  store i16 2, ptr %4, align 4
-  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
-  store i32 16777343, ptr %i.i, align 4
-  %i.j = getelementptr inbounds nuw i8, ptr %4, i64 2 ; 2 uses
-  store i16 0, ptr %i.j, align 2
+  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 4
+  %i.j = getelementptr inbounds nuw i8, ptr %4, i64 2
+  store <8 x i16> <i16 2, i16 0, i16 127, i16 256, i16 0, i16 0, i16 0, i16 0>, ptr %4, align 16
   %i.k = call i32 @bind(i32 noundef %i.g, ptr nonnull %4, i32 noundef 16) #21
   %i.l = icmp eq i32 %i.k, -1
   br i1 %i.l, label %bb.t, label %bb.g
@@ -296,7 +292,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not47, label %bb.p, label %.thread61
 
 bb.p:                                             ; preds = %bb.o
-  %i.ab = load i16, ptr %4, align 4
+  %i.ab = load i16, ptr %4, align 16
   %i.ac = load i16, ptr %5, align 4
   %.not48 = icmp eq i16 %i.ab, %i.ac
   br i1 %.not48, label %bb.q, label %.thread61

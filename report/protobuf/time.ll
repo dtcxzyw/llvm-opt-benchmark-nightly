@@ -202,21 +202,17 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !83)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = tail call { i64, i64 } @_ZN4absl12lts_2025051213time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef 9223372036854775807, i8 noundef signext 12, i64 noundef 31, i64 noundef 0, i8 noundef signext 23, i8 noundef signext 59, i8 noundef signext 59) #13, !noalias !83 ; 2 uses
   %.fca.1.extract.i.i.i.i = extractvalue { i64, i64 } %i.e, 1
   %.sroa.2.8.insert.ext.i.i = and i64 %.fca.1.extract.i.i.i.i, 1099511627775
   %i.f = extractvalue { i64, i64 } %i.e, 0
   store i64 %i.f, ptr %0, align 8, !tbaa !19, !alias.scope !83
   store i64 %.sroa.2.8.insert.ext.i.i, ptr %i.c, align 8, !alias.scope !83
-  store i64 9223372036854775807, ptr %i.d, align 8, !tbaa !7, !alias.scope !83
-  store i32 -1, ptr %6, align 8, !tbaa !7, !alias.scope !83
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 0, ptr %7, align 4, !tbaa !86, !alias.scope !83
+  store <16 x i8> <i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 127, i8 -1, i8 -1, i8 -1, i8 -1, i8 0, i8 0, i8 0, i8 0>, ptr %i.d, align 8, !tbaa !7, !alias.scope !83
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 0, ptr %i.g, align 8, !tbaa !87, !alias.scope !83
+  store i8 0, ptr %i.g, align 8, !tbaa !86, !alias.scope !83
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr @.str, ptr %i.h, align 8, !tbaa !88, !alias.scope !83
+  store ptr @.str, ptr %i.h, align 8, !tbaa !87, !alias.scope !83
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.a
@@ -227,17 +223,13 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 -9223372036854775808, ptr %0, align 8, !tbaa !19, !alias.scope !89
-  store i64 257, ptr %i.j, align 8, !alias.scope !89
-  store i64 -9223372036854775808, ptr %i.k, align 8, !tbaa !7, !alias.scope !89
-  store i32 -1, ptr %8, align 8, !tbaa !7, !alias.scope !89
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 0, ptr %9, align 4, !tbaa !86, !alias.scope !89
+  store i64 -9223372036854775808, ptr %0, align 8, !tbaa !19, !alias.scope !88
+  store i64 257, ptr %i.j, align 8, !alias.scope !88
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 -128, i8 -1, i8 -1, i8 -1, i8 -1, i8 0, i8 0, i8 0, i8 0>, ptr %i.k, align 8, !tbaa !7, !alias.scope !88
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 0, ptr %i.l, align 8, !tbaa !87, !alias.scope !89
+  store i8 0, ptr %i.l, align 8, !tbaa !86, !alias.scope !88
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr @.str, ptr %i.m, align 8, !tbaa !88, !alias.scope !89
+  store ptr @.str, ptr %i.m, align 8, !tbaa !87, !alias.scope !88
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
@@ -259,15 +251,15 @@ bb.e:                                             ; preds = %bb.c
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.r = load i32, ptr %i.q, align 8, !tbaa !25
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 %i.r, ptr %i.s, align 4, !tbaa !86
+  store i32 %i.r, ptr %i.s, align 4, !tbaa !89
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 20
   %i.u = load i8, ptr %i.t, align 4, !tbaa !26, !range !27, !noundef !28
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 %i.u, ptr %i.v, align 8, !tbaa !87
+  store i8 %i.u, ptr %i.v, align 8, !tbaa !86
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !29
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.x, ptr %i.y, align 8, !tbaa !88
+  store ptr %i.x, ptr %i.y, align 8, !tbaa !87
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #13
   br label %bb.f
@@ -670,10 +662,10 @@ attributes #14 = { nounwind willreturn memory(none) }
 !83 = !{!79}
 !84 = !{!"_ZTSN4absl12lts_2025051213time_internal4cctz6detail10civil_timeINS1_10second_tagEEE", !22, i64 0}
 !85 = !{!"_ZTSN4absl12lts_202505128TimeZone9CivilInfoE", !84, i64 0, !15, i64 16, !6, i64 28, !16, i64 32, !18, i64 40}
-!86 = !{!85, !6, i64 28}
-!87 = !{!85, !16, i64 32}
-!88 = !{!85, !18, i64 40}
-!89 = !{!81}
+!86 = !{!85, !16, i64 32}
+!87 = !{!85, !18, i64 40}
+!88 = !{!81}
+!89 = !{!85, !6, i64 28}
 !90 = !{i64 5401616706929485491}
 !91 = !{!"_ZTSN4absl12lts_202505128TimeZone8TimeInfo9CivilKindE", !5, i64 0}
 !92 = !{!"_ZTSN4absl12lts_202505128TimeZone8TimeInfoE", !91, i64 0, !37, i64 4, !37, i64 16, !37, i64 28}

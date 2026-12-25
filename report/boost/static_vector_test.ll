@@ -205,8 +205,8 @@ bb.cg:                                            ; preds = %bb.cd, %bb.cc, %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z21test_swap_and_move_ndIiLm10EEvv() local_unnamed_addr #0 comdat personality ptr @__gxx_personality_v0 {
 _ZN5boost9container13static_vectorIiLm10EvEC2EOS2_.exit:
-  %0 = alloca %"class.boost::container::static_vector.19", align 16 ; 12 uses
-  %1 = alloca %"class.boost::container::static_vector.19", align 16 ; 12 uses
+  %0 = alloca %"class.boost::container::static_vector.19", align 16 ; 11 uses
+  %1 = alloca %"class.boost::container::static_vector.19", align 16 ; 11 uses
   %2 = alloca %"class.boost::container::static_vector.19", align 16 ; 15 uses
   %3 = alloca %"class.boost::container::static_vector.19", align 16 ; 15 uses
   %4 = alloca %"class.boost::container::static_vector.19", align 16 ; 9 uses
@@ -214,9 +214,9 @@ _ZN5boost9container13static_vectorIiLm10EvEC2EOS2_.exit:
   %6 = alloca %"class.boost::container::static_vector.19", align 8 ; 7 uses
   %7 = alloca %"class.boost::container::static_vector.232", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #25
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 40
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
@@ -229,20 +229,14 @@ _ZN5boost9container13static_vectorIiLm10EvEC2EOS2_.exit:
   store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %0, align 16, !tbaa !41
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 12
   store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %1, align 16, !tbaa !41
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %8, align 16, !tbaa !41
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %i.k, align 16, !tbaa !41
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 8, ptr %i.l, align 16, !tbaa !41
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i32 8, ptr %9, align 16, !tbaa !41
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 9, ptr %i.m, align 4, !tbaa !41
-  store i64 10, ptr %i.a, align 8, !tbaa !95
-  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 36
-  store i32 9, ptr %i.n, align 4, !tbaa !41
-  store i64 10, ptr %i.b, align 8, !tbaa !95
+  store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %i.l, align 16, !tbaa !41
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <4 x i32> <i32 8, i32 9, i32 10, i32 0>, ptr %i.m, align 16, !tbaa !73
+  store <4 x i32> <i32 8, i32 9, i32 10, i32 0>, ptr %i.n, align 16, !tbaa !73
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 4
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -299,10 +293,10 @@ _ZN5boost9container13static_vectorIiLm10EvEC2EOS2_.exit:
   %i.bh = load i32, ptr %i.j, align 4, !tbaa !41
   %i.bi = icmp eq i32 %i.bh, 103
   %i.bj = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.113, ptr noundef nonnull @.str.1, i32 noundef 493, ptr noundef nonnull @__PRETTY_FUNCTION__._Z21test_swap_and_move_ndIiLm10EEvv, i1 noundef zeroext %i.bi) ; 0 uses
-  %i.bk = load i32, ptr %8, align 16, !tbaa !41
+  %i.bk = load i32, ptr %i.k, align 16, !tbaa !41
   %i.bl = icmp eq i32 %i.bk, 104
   %i.bm = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.112, ptr noundef nonnull @.str.1, i32 noundef 492, ptr noundef nonnull @__PRETTY_FUNCTION__._Z21test_swap_and_move_ndIiLm10EEvv, i1 noundef zeroext %i.bl) ; 0 uses
-  %i.bn = load i32, ptr %i.k, align 16, !tbaa !41
+  %i.bn = load i32, ptr %i.l, align 16, !tbaa !41
   %i.bo = icmp eq i32 %i.bn, 104
   %i.bp = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.113, ptr noundef nonnull @.str.1, i32 noundef 493, ptr noundef nonnull @__PRETTY_FUNCTION__._Z21test_swap_and_move_ndIiLm10EEvv, i1 noundef zeroext %i.bo) ; 0 uses
   %i.bq = load i32, ptr %2, align 16, !tbaa !41
@@ -688,8 +682,8 @@ bb.y:                                             ; preds = %bb.w, %bb.v, %bb.r,
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z21test_swap_and_move_ndI8value_ndLm10EEvv() local_unnamed_addr #0 comdat personality ptr @__gxx_personality_v0 {
 _ZN5boost9container13static_vectorI8value_ndLm10EvEC2EOS3_.exit:
-  %0 = alloca %"class.boost::container::static_vector.43", align 16 ; 12 uses
-  %1 = alloca %"class.boost::container::static_vector.43", align 16 ; 12 uses
+  %0 = alloca %"class.boost::container::static_vector.43", align 16 ; 11 uses
+  %1 = alloca %"class.boost::container::static_vector.43", align 16 ; 11 uses
   %2 = alloca %"class.boost::container::static_vector.43", align 16 ; 15 uses
   %3 = alloca %"class.boost::container::static_vector.43", align 16 ; 15 uses
   %4 = alloca %"class.boost::container::static_vector.43", align 16 ; 9 uses
@@ -697,9 +691,9 @@ _ZN5boost9container13static_vectorI8value_ndLm10EvEC2EOS3_.exit:
   %6 = alloca %"class.boost::container::static_vector.43", align 8 ; 7 uses
   %7 = alloca %"class.boost::container::static_vector.245", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #25
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 40
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
@@ -712,20 +706,14 @@ _ZN5boost9container13static_vectorI8value_ndLm10EvEC2EOS3_.exit:
   store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %0, align 16, !tbaa !41
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 12
   store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %1, align 16, !tbaa !41
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %8, align 16, !tbaa !41
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %i.k, align 16, !tbaa !41
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 8, ptr %i.l, align 16, !tbaa !41
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i32 8, ptr %9, align 16, !tbaa !41
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 9, ptr %i.m, align 4, !tbaa !41
-  store i64 10, ptr %i.a, align 8, !tbaa !120
-  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 36
-  store i32 9, ptr %i.n, align 4, !tbaa !41
-  store i64 10, ptr %i.b, align 8, !tbaa !120
+  store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %i.l, align 16, !tbaa !41
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <4 x i32> <i32 8, i32 9, i32 10, i32 0>, ptr %i.m, align 16, !tbaa !73
+  store <4 x i32> <i32 8, i32 9, i32 10, i32 0>, ptr %i.n, align 16, !tbaa !73
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 4
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -782,10 +770,10 @@ _ZN5boost9container13static_vectorI8value_ndLm10EvEC2EOS3_.exit:
   %i.bh = load i32, ptr %i.j, align 4, !tbaa !77
   %i.bi = icmp eq i32 %i.bh, 103
   %i.bj = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.113, ptr noundef nonnull @.str.1, i32 noundef 493, ptr noundef nonnull @__PRETTY_FUNCTION__._Z21test_swap_and_move_ndI8value_ndLm10EEvv, i1 noundef zeroext %i.bi) ; 0 uses
-  %i.bk = load i32, ptr %8, align 16, !tbaa !77
+  %i.bk = load i32, ptr %i.k, align 16, !tbaa !77
   %i.bl = icmp eq i32 %i.bk, 104
   %i.bm = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.112, ptr noundef nonnull @.str.1, i32 noundef 492, ptr noundef nonnull @__PRETTY_FUNCTION__._Z21test_swap_and_move_ndI8value_ndLm10EEvv, i1 noundef zeroext %i.bl) ; 0 uses
-  %i.bn = load i32, ptr %i.k, align 16, !tbaa !77
+  %i.bn = load i32, ptr %i.l, align 16, !tbaa !77
   %i.bo = icmp eq i32 %i.bn, 104
   %i.bp = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.113, ptr noundef nonnull @.str.1, i32 noundef 493, ptr noundef nonnull @__PRETTY_FUNCTION__._Z21test_swap_and_move_ndI8value_ndLm10EEvv, i1 noundef zeroext %i.bo) ; 0 uses
   %i.bq = load i32, ptr %2, align 16, !tbaa !77

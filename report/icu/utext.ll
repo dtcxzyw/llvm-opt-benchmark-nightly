@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.f
 
 bb.d:                                             ; preds = %bb.b
-  %i.f = tail call ptr @utext_setup_78(ptr noundef %0, i32 noundef 64, ptr noundef nonnull %2) ; 17 uses
+  %i.f = tail call ptr @utext_setup_78(ptr noundef %0, i32 noundef 64, ptr noundef nonnull %2) ; 15 uses
   %i.g = load i32, ptr %2, align 4, !tbaa !38
   %i.h = icmp sgt i32 %i.g, 0
   br i1 %i.h, label %bb.f, label %bb.e
@@ -234,16 +234,12 @@ bb.e:                                             ; preds = %bb.d
   store i32 -1, ptr %i.v, align 4, !tbaa !47
   %i.w = getelementptr inbounds nuw i8, ptr %i.f, i64 48
   store ptr %i.q, ptr %i.w, align 8, !tbaa !21
-  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 32
-  store i64 -1, ptr %3, align 8, !tbaa !26
-  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
-  store i32 1, ptr %4, align 8, !tbaa !15
   %i.x = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   store i64 0, ptr %i.x, align 8, !tbaa !17
   %i.y = getelementptr inbounds nuw i8, ptr %i.f, i64 44
   store i32 0, ptr %i.y, align 4, !tbaa !16
   %i.z = getelementptr inbounds nuw i8, ptr %i.f, i64 28
-  store i32 1, ptr %i.z, align 4, !tbaa !30
+  store <4 x i32> <i32 1, i32 -1, i32 -1, i32 1>, ptr %i.z, align 4, !tbaa !45
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e, %bb.a, %bb.c
@@ -646,16 +642,14 @@ bb.h:                                             ; preds = %bb.g
   store i32 -1, ptr %i.ad, align 4, !tbaa !47
   %i.ae = getelementptr inbounds nuw i8, ptr %i.n, i64 48 ; 3 uses
   store ptr %i.y, ptr %i.ae, align 8, !tbaa !21
-  %i.af = getelementptr inbounds nuw i8, ptr %i.n, i64 32 ; 3 uses
-  store i64 -1, ptr %i.af, align 8, !tbaa !26
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.n, i64 40 ; 6 uses
-  store i32 1, ptr %i.ag, align 8, !tbaa !15
+  %i.af = getelementptr inbounds nuw i8, ptr %i.n, i64 32 ; 2 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %i.n, i64 40 ; 5 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 2 uses
   store i64 0, ptr %i.ah, align 8, !tbaa !17
   %i.ai = getelementptr inbounds nuw i8, ptr %i.n, i64 44 ; 2 uses
   store i32 0, ptr %i.ai, align 4, !tbaa !16
   %i.aj = getelementptr inbounds nuw i8, ptr %i.n, i64 28 ; 2 uses
-  store i32 1, ptr %i.aj, align 4, !tbaa !30
+  store <4 x i32> <i32 1, i32 -1, i32 -1, i32 1>, ptr %i.aj, align 4, !tbaa !45
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.al = load i32, ptr %i.ak, align 8, !tbaa !15 ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 28

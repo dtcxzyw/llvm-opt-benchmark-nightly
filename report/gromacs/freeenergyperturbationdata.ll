@@ -204,11 +204,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.x = trunc nuw i8 %.pre to i1
-  store i64 -1, ptr %i.w, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i32 -1, ptr %.sroa.5.0..sroa_idx, align 8
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
+  store <4 x i32> <i32 -1, i32 -1, i32 -1, i32 0>, ptr %i.w, align 8
   %.sroa.613.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 -1, ptr %.sroa.613.0..sroa_idx, align 8
   br i1 %i.x, label %_ZNSt8optionalIN3gmx15FepStateSettingEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit.thread, label %bb.h
@@ -611,7 +607,7 @@ declare void @_Z14update_mdatomsP9t_mdatomsf(ptr noundef, float noundef) local_u
 ; Function Attrs: mustprogress uwtable
 define noundef nonnull ptr @_ZNK3gmx26FreeEnergyPerturbationData29enableExternalFepStateSettingEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !29     ; 8 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !29     ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.c = load i8, ptr %i.b, align 8, !tbaa !27, !range !16, !noundef !17
   %i.d = trunc nuw i8 %i.c to i1
@@ -650,11 +646,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _ZNSt8optionalIN3gmx15FepStateSettingEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit.i: ; preds = %bb.f
-  store i64 -1, ptr %i.h, align 8
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  store i32 -1, ptr %.sroa.5.0..sroa_idx.i, align 8
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 52
-  store i32 0, ptr %.sroa.6.0..sroa_idx.i, align 4
+  store <16 x i8> <i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 0, i8 0, i8 0, i8 0>, ptr %i.h, align 8
   %.sroa.61.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   store i64 -1, ptr %.sroa.61.0..sroa_idx.i, align 8
   store i8 1, ptr %i.i, align 8, !tbaa !15
@@ -705,11 +697,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _ZNSt8optionalIN3gmx15FepStateSettingEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit: ; preds = %bb.f
-  store i64 -1, ptr %i.g, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i32 -1, ptr %.sroa.5.0..sroa_idx, align 8
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
+  store <16 x i8> <i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 0, i8 0, i8 0, i8 0>, ptr %i.g, align 8
   %.sroa.61.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 -1, ptr %.sroa.61.0..sroa_idx, align 8
   store i8 1, ptr %i.h, align 8, !tbaa !15
@@ -1112,11 +1100,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28: ; preds = %bb.
   br i1 %i.ae, label %bb.e, label %_ZNSt8optionalIN3gmx15FepStateSettingEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit
 
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28
-  store i64 -1, ptr %i.q, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i32 -1, ptr %.sroa.5.0..sroa_idx, align 8
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
+  store <4 x i32> <i32 -1, i32 -1, i32 -1, i32 0>, ptr %i.q, align 8
   %.sroa.657.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 -1, ptr %.sroa.657.0..sroa_idx, align 8
   br i1 %i.af, label %.noexc.i36, label %bb.f

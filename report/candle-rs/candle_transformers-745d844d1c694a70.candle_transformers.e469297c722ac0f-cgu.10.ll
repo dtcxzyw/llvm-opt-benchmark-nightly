@@ -205,11 +205,11 @@ bb.a:
   %i.s = alloca [8 x i8], align 8                 ; 21 uses
   %i.t = alloca [80 x i8], align 8                ; 7 uses
   %i.u = alloca [8 x i8], align 8                 ; 21 uses
-  %i.v = alloca [24 x i8], align 8                ; 8 uses
+  %i.v = alloca [24 x i8], align 16               ; 6 uses
   %i.w = alloca [24 x i8], align 8                ; 4 uses
   %i.x = alloca [136 x i8], align 8               ; 6 uses
   %i.y = alloca [128 x i8], align 4               ; 7 uses
-  %i.z = alloca [24 x i8], align 8                ; 8 uses
+  %i.z = alloca [24 x i8], align 16               ; 6 uses
   %i.aa = alloca [24 x i8], align 8               ; 4 uses
   %i.ab = alloca [136 x i8], align 8              ; 6 uses
   %i.ac = alloca [128 x i8], align 4              ; 7 uses
@@ -323,13 +323,9 @@ bb.j:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
   call void @llvm.experimental.noalias.scope.decl(metadata !27065)
-  %3 = getelementptr inbounds nuw i8, ptr %i.z, i64 8
-  store i32 0, ptr %3, align 8, !alias.scope !27066
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.z, i64 12
-  store i32 63, ptr %.sroa.4.0..sroa_idx, align 4, !alias.scope !27066
   %.sroa.5395.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.z, i64 16
-  store i8 0, ptr %.sroa.5395.0..sroa_idx, align 8, !alias.scope !27066
-  store i64 1, ptr %i.z, align 8, !alias.scope !27067
+  store i8 0, ptr %.sroa.5395.0..sroa_idx, align 16, !alias.scope !27066
+  store <16 x i8> <i8 1, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 63, i8 0, i8 0, i8 0>, ptr %i.z, align 16, !alias.scope !27066
   %i.ba = getelementptr inbounds nuw i8, ptr %i.z, i64 20
   store i8 1, ptr %i.ba, align 4, !alias.scope !27067
   invoke void @_RNvXNtNtCsgCecv3eZDcN_5alloc3vec21spec_from_iter_nestedINtB4_3VecmEINtB2_18SpecFromIterNestedmINtNtNtNtCsf3Ta7LF998c_4core4iter8adapters7step_by6StepByINtNtNtB1D_3ops5range14RangeInclusivemEEE9from_iterCs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.aa, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.z)
@@ -379,13 +375,9 @@ bb.q:                                             ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v)
   call void @llvm.experimental.noalias.scope.decl(metadata !27073)
-  %4 = getelementptr inbounds nuw i8, ptr %i.v, i64 8
-  store i32 1, ptr %4, align 8, !alias.scope !27074
-  %.sroa.4397.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 12
-  store i32 63, ptr %.sroa.4397.0..sroa_idx, align 4, !alias.scope !27074
   %.sroa.5398.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 16
-  store i8 0, ptr %.sroa.5398.0..sroa_idx, align 8, !alias.scope !27074
-  store i64 1, ptr %i.v, align 8, !alias.scope !27075
+  store i8 0, ptr %.sroa.5398.0..sroa_idx, align 16, !alias.scope !27074
+  store <16 x i8> <i8 1, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 1, i8 0, i8 0, i8 0, i8 63, i8 0, i8 0, i8 0>, ptr %i.v, align 16, !alias.scope !27074
   %i.bh = getelementptr inbounds nuw i8, ptr %i.v, i64 20
   store i8 1, ptr %i.bh, align 4, !alias.scope !27075
   invoke void @_RNvXNtNtCsgCecv3eZDcN_5alloc3vec21spec_from_iter_nestedINtB4_3VecmEINtB2_18SpecFromIterNestedmINtNtNtNtCsf3Ta7LF998c_4core4iter8adapters7step_by6StepByINtNtNtB1D_3ops5range14RangeInclusivemEEE9from_iterCs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.w, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.v)

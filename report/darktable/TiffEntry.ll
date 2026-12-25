@@ -202,15 +202,7 @@ _ZNSt6vectorIhSaIhEE17_S_check_init_lenEmRKS0_.exit.i.i:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr null, ptr %i.b, align 8
   %.sroa.423.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  store i32 0, ptr %.sroa.423.0..sroa_idx, align 8
-  %.sroa.524.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i16 -8531, ptr %.sroa.524.0..sroa_idx, align 4
-  %.sroa.625.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 30
-  store i16 0, ptr %.sroa.625.0..sroa_idx, align 2
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  store i32 0, ptr %.sroa.7.0..sroa_idx, align 8
-  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 0, ptr %.sroa.8.0..sroa_idx, align 4
+  store <8 x i16> <i16 0, i16 0, i16 -8531, i16 0, i16 0, i16 0, i16 0, i16 0>, ptr %.sroa.423.0..sroa_idx, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i16 %2, ptr %i.c, align 8, !tbaa !28
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 42
@@ -275,6 +267,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.a, %bb.b, %bb.c
   %i.y = phi ptr [ %i.l, %bb.a ], [ null, %bb.b ], [ %i.l, %bb.c ] ; 2 uses
   %i.z = phi ptr [ %i.m, %bb.a ], [ %i.o, %bb.b ], [ %i.m, %bb.c ] ; 2 uses
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 56
   store ptr %i.z, ptr %i.aa, align 8, !tbaa !45
   %i.ab = ptrtoint ptr %i.z to i64

@@ -202,7 +202,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #4
 define dso_local void @_ZN14TestConnection26testNetworkPacketSerializeEv(ptr nofree nonnull readnone align 8 captures(none) %0) local_unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 ._crit_edge.i.i:
   %1 = alloca %class.NetworkPacket, align 8       ; 12 uses
-  %2 = alloca %"class.std::__cxx11::basic_string.5", align 8 ; 9 uses
+  %2 = alloca %"class.std::__cxx11::basic_string.5", align 8 ; 8 uses
   %3 = alloca %class.Buffer, align 8              ; 7 uses
   %4 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 8 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 4 uses
@@ -219,23 +219,20 @@ define dso_local void @_ZN14TestConnection26testNetworkPacketSerializeEv(ptr nof
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 34
   store i16 0, ptr %i.b, align 2, !tbaa !30
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #27
-  %12 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
-  store ptr %12, ptr %2, align 8, !tbaa !110
-  store i32 134042, ptr %12, align 8, !tbaa !112
-  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 1, ptr %i.c, align 8, !tbaa !114
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 0, ptr %i.d, align 4, !tbaa !112
-  %i.e = invoke noundef nonnull align 8 dereferenceable(36) ptr @_ZN13NetworkPacketlsESt17basic_string_viewIwSt11char_traitsIwEE(ptr noundef nonnull align 8 dereferenceable(36) %1, i64 1, ptr nonnull %12)
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
+  store ptr %i.c, ptr %2, align 8, !tbaa !110
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <4 x i32> <i32 1, i32 0, i32 134042, i32 0>, ptr %i.d, align 8, !tbaa !19
+  %i.e = invoke noundef nonnull align 8 dereferenceable(36) ptr @_ZN13NetworkPacketlsESt17basic_string_viewIwSt11char_traitsIwEE(ptr noundef nonnull align 8 dereferenceable(36) %1, i64 1, ptr nonnull %i.c)
           to label %bb.a unwind label %bb.i       ; 0 uses
 
 bb.a:                                             ; preds = %._crit_edge.i.i
-  %i.f = load ptr, ptr %2, align 8, !tbaa !115    ; 2 uses
-  %i.g = icmp eq ptr %i.f, %12
+  %i.f = load ptr, ptr %2, align 8, !tbaa !112    ; 2 uses
+  %i.g = icmp eq ptr %i.f, %i.c
   br i1 %i.g, label %_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.i.i: ; preds = %bb.a
-  %i.h = load i64, ptr %12, align 8, !tbaa !19
+  %i.h = load i64, ptr %i.c, align 8, !tbaa !19
   %i.i = shl i64 %i.h, 2
   %i.j = add i64 %i.i, 4
   call void @_ZdlPvm(ptr noundef %i.f, i64 noundef %i.j) #26
@@ -303,12 +300,12 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %._crit_edge.i.i
   %i.w = landingpad { ptr, i32 }
           cleanup
-  %i.x = load ptr, ptr %2, align 8, !tbaa !115    ; 2 uses
-  %i.y = icmp eq ptr %i.x, %12
+  %i.x = load ptr, ptr %2, align 8, !tbaa !112    ; 2 uses
+  %i.y = icmp eq ptr %i.x, %i.c
   br i1 %i.y, label %_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit52, label %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.i.i50
 
 _ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.i.i50: ; preds = %bb.i
-  %i.z = load i64, ptr %12, align 8, !tbaa !19
+  %i.z = load i64, ptr %i.c, align 8, !tbaa !19
   %i.aa = shl i64 %i.z, 2
   %i.ab = add i64 %i.aa, 4
   call void @_ZdlPvm(ptr noundef %i.x, i64 noundef %i.ab) #26
@@ -457,18 +454,18 @@ bb.z:                                             ; preds = %_ZN13NetworkPacketD
   %i.bc = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 6 uses
   store ptr %i.bc, ptr %9, align 8, !tbaa !110
   %i.bd = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
-  store i64 0, ptr %i.bd, align 8, !tbaa !114
-  store i32 0, ptr %i.bc, align 8, !tbaa !112
+  store i64 0, ptr %i.bd, align 8, !tbaa !113
+  store i32 0, ptr %i.bc, align 8, !tbaa !115
   %i.be = invoke noundef nonnull align 8 dereferenceable(36) ptr @_ZN13NetworkPacketrsERNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEE(ptr noundef nonnull align 8 dereferenceable(36) %8, ptr noundef nonnull align 8 dereferenceable(32) %9)
           to label %bb.aa unwind label %bb.ai     ; 0 uses
 
 bb.aa:                                            ; preds = %bb.z
-  %i.bf = load i64, ptr %i.bd, align 8, !tbaa !114
+  %i.bf = load i64, ptr %i.bd, align 8, !tbaa !113
   %i.bg = icmp eq i64 %i.bf, 1
   br i1 %i.bg, label %_ZSteqIwSt11char_traitsIwESaIwEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, label %_ZSteqIwSt11char_traitsIwESaIwEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread78
 
 _ZSteqIwSt11char_traitsIwESaIwEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit: ; preds = %bb.aa
-  %i.bh = load ptr, ptr %9, align 8, !tbaa !115   ; 3 uses
+  %i.bh = load ptr, ptr %9, align 8, !tbaa !112   ; 3 uses
   %i.bi = call i32 @wmemcmp(ptr noundef %i.bh, ptr noundef nonnull @.str.3, i64 noundef 1) #30
   %i.bj = icmp eq i32 %i.bi, 0
   br i1 %i.bj, label %_ZSteqIwSt11char_traitsIwESaIwEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread, label %_ZSteqIwSt11char_traitsIwESaIwEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread78
@@ -594,7 +591,7 @@ _ZN13NetworkPacketD2Ev.exit66:                    ; preds = %_ZNSt7__cxx1112basi
 
 bb.am:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61, %bb.ak, %bb.ai
   %.pn32.pn = phi { ptr, i32 } [ %.pn3281, %bb.ak ], [ %i.bw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61 ], [ %i.bu, %bb.ai ], [ %i.bw, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59 ]
-  %i.cm = load ptr, ptr %9, align 8, !tbaa !115   ; 2 uses
+  %i.cm = load ptr, ptr %9, align 8, !tbaa !112   ; 2 uses
   %i.cn = icmp eq ptr %i.cm, %i.bc
   br i1 %i.cn, label %_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit69, label %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.i.i67
 
@@ -997,11 +994,11 @@ attributes #31 = { builtin allocsize(0) }
 !108 = !{!"p1 wchar_t", !13, i64 0}
 !109 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE12_Alloc_hiderE", !108, i64 0}
 !110 = !{!109, !108, i64 0}
-!111 = !{!"wchar_t", !7, i64 0}
-!112 = !{!111, !111, i64 0}
-!113 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEE", !109, i64 0, !16, i64 8, !7, i64 16}
-!114 = !{!113, !16, i64 8}
-!115 = !{!113, !108, i64 0}
+!111 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEE", !109, i64 0, !16, i64 8, !7, i64 16}
+!112 = !{!111, !108, i64 0}
+!113 = !{!111, !16, i64 8}
+!114 = !{!"wchar_t", !7, i64 0}
+!115 = !{!114, !114, i64 0}
 !116 = !{!"_ZTS19TestFailedException", !17, i64 0, !17, i64 32, !8, i64 64}
 !117 = !{!116, !8, i64 64}
 !118 = distinct !{ptr @_ZNSt12__shared_ptrIN3con14BufferedPacketELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}

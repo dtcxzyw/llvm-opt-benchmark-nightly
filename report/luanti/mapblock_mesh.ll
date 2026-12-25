@@ -205,7 +205,7 @@ declare void @_ZN16VoxelManipulator7addAreaERK9VoxelArea(ptr noundef nonnull ali
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN12MeshMakeData14fillSingleNodeE7MapNodeS0_(ptr noundef nonnull align 8 dereferenceable(80) initializes((48, 54)) %0, i32 %1, i32 %2) local_unnamed_addr #2 align 2 {
 bb.a:
-  %3 = alloca %class.VoxelArea, align 8           ; 9 uses
+  %3 = alloca %class.VoxelArea, align 8           ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i16 0, ptr %i.a, align 8, !tbaa !43
   %.sroa.414.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 50
@@ -215,16 +215,8 @@ bb.a:
   tail call void @_ZN16VoxelManipulator5clearEv(ptr noundef nonnull align 8 dereferenceable(48) %0)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
   store <4 x i16> <i16 -3, i16 -3, i16 -3, i16 3>, ptr %3, align 8, !tbaa !43
-  %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i16 3, ptr %.sroa.48.0..sroa_idx, align 8, !tbaa !43
-  %.sroa.59.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 10
-  store i16 3, ptr %.sroa.59.0..sroa_idx, align 2, !tbaa !43
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 20
-  store i32 7, ptr %4, align 4, !tbaa !47
-  store i32 7, ptr %5, align 8, !tbaa !47
-  store i32 7, ptr %i.b, align 4, !tbaa !47
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store <8 x i16> <i16 3, i16 3, i16 7, i16 0, i16 7, i16 0, i16 7, i16 0>, ptr %i.b, align 8, !tbaa !31
   call void @_ZN16VoxelManipulator7addAreaERK9VoxelArea(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 4 dereferenceable(24) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #30
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8

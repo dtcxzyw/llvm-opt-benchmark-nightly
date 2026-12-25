@@ -169,7 +169,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN3ozz9animation21GetRestPoseModelSpaceERKNS0_8SkeletonE(ptr dead_on_unwind noalias writable sret(%"class.std::vector") align 8 %0, ptr noundef nonnull align 8 dereferenceable(56) %1) local_unnamed_addr #4 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.ozz::animation::LocalToModelJob", align 8 ; 13 uses
+  %2 = alloca %"struct.ozz::animation::LocalToModelJob", align 8 ; 11 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.b = load i64, ptr %i.a, align 8, !tbaa !34   ; 2 uses
   %i.c = shl i64 %i.b, 32                         ; 3 uses
@@ -286,31 +286,27 @@ _ZNSt12_Vector_baseIN3ozz4math8Float4x4ENS0_12StdAllocatorIS2_EEEC2EmRKS4_.exit.
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.0.lcssa.i.i.i, ptr %i.an, align 8, !tbaa !38
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 0, ptr %4, align 8
-  store i32 -1, ptr %3, align 8, !tbaa !44
-  %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 1024, ptr %i.ao, align 4, !tbaa !45
+  %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 -1, i8 -1, i8 -1, i8 -1, i8 0, i8 4, i8 0, i8 0>, ptr %i.ao, align 8
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i8 0, ptr %i.ap, align 8, !tbaa !46
+  store i8 0, ptr %i.ap, align 8, !tbaa !44
   %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store ptr %1, ptr %2, align 8, !tbaa !47
+  store ptr %1, ptr %2, align 8, !tbaa !45
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !14
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.au = load i64, ptr %i.at, align 8, !tbaa !48
-  store ptr %i.as, ptr %i.aq, align 8, !tbaa !49
+  %i.au = load i64, ptr %i.at, align 8, !tbaa !46
+  store ptr %i.as, ptr %i.aq, align 8, !tbaa !47
   %i.av = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store i64 %i.au, ptr %i.av, align 8, !tbaa !50
+  store i64 %i.au, ptr %i.av, align 8, !tbaa !48
   %i.aw = ptrtoint ptr %.0.lcssa.i.i.i to i64
   %i.ax = ptrtoint ptr %i.am to i64
   %i.ay = sub i64 %i.aw, %i.ax
   %i.az = ashr exact i64 %i.ay, 6
   %i.ba = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store ptr %i.am, ptr %i.ba, align 8, !tbaa !51
+  store ptr %i.am, ptr %i.ba, align 8, !tbaa !49
   %i.bb = getelementptr inbounds nuw i8, ptr %2, i64 56
-  store i64 %i.az, ptr %i.bb, align 8, !tbaa !52
+  store i64 %i.az, ptr %i.bb, align 8, !tbaa !50
   %i.bc = invoke noundef zeroext i1 @_ZNK3ozz9animation15LocalToModelJob3RunEv(ptr noundef nonnull align 8 dereferenceable(64) %2)
           to label %bb.f unwind label %bb.g       ; 0 uses
 
@@ -346,7 +342,7 @@ bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.e = load ptr, ptr %i.d, align 8
   invoke void %i.e(ptr noundef nonnull align 8 dereferenceable(8) %i.b, ptr noundef nonnull %i.a)
-          to label %_ZNSt12_Vector_baseIN3ozz4math8Float4x4ENS0_12StdAllocatorIS2_EEED2Ev.exit unwind label %bb.d, !inline_history !53
+          to label %_ZNSt12_Vector_baseIN3ozz4math8Float4x4ENS0_12StdAllocatorIS2_EEED2Ev.exit unwind label %bb.d, !inline_history !51
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.f = landingpad { ptr, i32 }
@@ -444,14 +440,12 @@ attributes #14 = { noreturn nounwind }
 !41 = !{!"_ZTSN3ozz4spanIKNS_4math12SoaTransformEEE", !12, i64 0, !10, i64 8}
 !42 = !{!"_ZTSN3ozz4spanINS_4math8Float4x4EEE", !16, i64 0, !10, i64 8}
 !43 = !{!"_ZTSN3ozz9animation15LocalToModelJobE", !39, i64 0, !16, i64 8, !6, i64 16, !6, i64 20, !40, i64 24, !41, i64 32, !42, i64 48}
-!44 = !{!43, !6, i64 16}
-!45 = !{!43, !6, i64 20}
-!46 = !{!43, !40, i64 24}
-!47 = !{!43, !39, i64 0}
-!48 = !{!13, !10, i64 8}
-!49 = !{!41, !12, i64 0}
-!50 = !{!41, !10, i64 8}
-!51 = !{!42, !16, i64 0}
-!52 = !{!42, !10, i64 8}
-!53 = distinct !{null, null, null, null}
+!44 = !{!43, !40, i64 24}
+!45 = !{!43, !39, i64 0}
+!46 = !{!13, !10, i64 8}
+!47 = !{!41, !12, i64 0}
+!48 = !{!41, !10, i64 8}
+!49 = !{!42, !16, i64 0}
+!50 = !{!42, !10, i64 8}
+!51 = distinct !{null, null, null, null}
 end_hunk_0

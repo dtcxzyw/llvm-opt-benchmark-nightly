@@ -45,16 +45,12 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 ; Function Attrs: nounwind uwtable
 define ptr @ossl_namemap_new(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.ht_config_st, align 8       ; 8 uses
+  %1 = alloca %struct.ht_config_st, align 8       ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #8
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.a, i8 0, i64 40, i1 false)
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 512, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i32 1, ptr %3, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 36
-  store i32 1, ptr %i.b, align 4
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store <4 x i32> <i32 512, i32 0, i32 1, i32 1>, ptr %i.b, align 8
   store ptr %0, ptr %1, align 8, !tbaa !37
   %i.c = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 40, ptr noundef nonnull @.str, i32 noundef 554) #8 ; 9 uses
   %i.d = icmp eq ptr %i.c, null

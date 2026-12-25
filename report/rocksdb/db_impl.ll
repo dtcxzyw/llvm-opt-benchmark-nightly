@@ -205,7 +205,7 @@ bb.bg:                                            ; preds = %_ZNK7rocksdb23Times
   %i.hw = getelementptr inbounds nuw i8, ptr %24, i64 8 ; 4 uses
   store ptr null, ptr %i.hw, align 8, !tbaa !638
   %i.hx = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #42
-          to label %bb.bk unwind label %_ZNSt5_BindIFMN7rocksdb6DBImplEFvPKNS0_8SnapshotEEPS1_St12_PlaceholderILi1EEEE6__callIvJRPNS0_12SnapshotImplEEJLm0ELm1EEEET_OSt5tupleIJDpT0_EESt12_Index_tupleIJXspT1_EEE.exit.i.i.i.i.i, !noalias !3220 ; 8 uses
+          to label %bb.bk unwind label %_ZNSt5_BindIFMN7rocksdb6DBImplEFvPKNS0_8SnapshotEEPS1_St12_PlaceholderILi1EEEE6__callIvJRPNS0_12SnapshotImplEEJLm0ELm1EEEET_OSt5tupleIJDpT0_EESt12_Index_tupleIJXspT1_EEE.exit.i.i.i.i.i, !noalias !3220 ; 6 uses
 
 _ZNSt5_BindIFMN7rocksdb6DBImplEFvPKNS0_8SnapshotEEPS1_St12_PlaceholderILi1EEEE6__callIvJRPNS0_12SnapshotImplEEJLm0ELm1EEEET_OSt5tupleIJDpT0_EESt12_Index_tupleIJXspT1_EEE.exit.i.i.i.i.i: ; preds = %bb.bg
   %i.hy = landingpad { ptr, i32 }
@@ -241,12 +241,8 @@ bb.bj:                                            ; preds = %_ZNSt5_BindIFMN7roc
 bb.bk:                                            ; preds = %bb.bg
   %i.ih = ptrtoint ptr %1 to i64
   %i.ii = getelementptr inbounds nuw i8, ptr %i.hx, i64 8
-  store i32 1, ptr %i.ii, align 8, !tbaa !636
-  %25 = getelementptr inbounds nuw i8, ptr %i.hx, i64 12
-  store i32 1, ptr %25, align 4, !tbaa !637
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt19_Sp_counted_deleterIPN7rocksdb12SnapshotImplESt5_BindIFMNS0_6DBImplEFvPKNS0_8SnapshotEEPS4_St12_PlaceholderILi1EEEESaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.hx, align 8, !tbaa !252
-  %26 = getelementptr inbounds nuw i8, ptr %i.hx, i64 16
-  store i64 601, ptr %26, align 8, !tbaa !3225
+  store <4 x i32> <i32 1, i32 1, i32 601, i32 0>, ptr %i.ii, align 8, !tbaa !167
   %.repack5.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.hx, i64 24
   store i64 0, ptr %.repack5.i.i.i.i.i.i.i.i, align 8, !tbaa !3225
   %i.ij = getelementptr inbounds nuw i8, ptr %i.hx, i64 32

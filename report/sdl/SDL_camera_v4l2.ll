@@ -147,7 +147,7 @@ bb.a:
   %5 = alloca %struct.v4l2_crop, align 4          ; 5 uses
   %6 = alloca %struct.v4l2_format, align 8        ; 11 uses
   %7 = alloca %struct.v4l2_streamparm, align 4    ; 10 uses
-  %8 = alloca %struct.v4l2_requestbuffers, align 4 ; 12 uses
+  %8 = alloca %struct.v4l2_requestbuffers, align 4 ; 9 uses
   %i.a = alloca i64, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 3 uses
   %i.c = alloca i32, align 4                      ; 5 uses
@@ -397,13 +397,9 @@ bb.ae:                                            ; preds = %bb.ac
 
 bb.af:                                            ; preds = %bb.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #10
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 12
-  store i64 0, ptr %9, align 4
   store i32 8, ptr %8, align 4
-  %10 = getelementptr inbounds nuw i8, ptr %8, i64 4 ; 2 uses
-  store i32 1, ptr %10, align 4
-  %i.cq = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 2 uses
-  store i32 1, ptr %i.cq, align 4
+  %i.cq = getelementptr inbounds nuw i8, ptr %8, i64 4 ; 2 uses
+  store <4 x i32> <i32 1, i32 1, i32 0, i32 0>, ptr %i.cq, align 4
   %i.cr = call fastcc i32 @xioctl(i32 noundef %i.h, i32 noundef -1072409080, ptr noundef %8)
   %i.cs = icmp eq i32 %i.cr, 0
   %i.ct = load i32, ptr %8, align 4               ; 2 uses
@@ -412,11 +408,8 @@ bb.af:                                            ; preds = %bb.ae
   br i1 %or.cond, label %.thread94, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %11 = getelementptr inbounds nuw i8, ptr %8, i64 12
-  store i64 0, ptr %11, align 4
   store i32 8, ptr %8, align 4
-  store i32 1, ptr %10, align 4
-  store i32 2, ptr %i.cq, align 4
+  store <4 x i32> <i32 1, i32 2, i32 0, i32 0>, ptr %i.cq, align 4
   %i.cv = call fastcc i32 @xioctl(i32 noundef %i.h, i32 noundef -1072409080, ptr noundef %8)
   %i.cw = icmp eq i32 %i.cv, 0
   br i1 %i.cw, label %.thread94, label %bb.ah

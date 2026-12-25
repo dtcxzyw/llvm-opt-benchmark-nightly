@@ -205,12 +205,8 @@ _ZN8ImVectorI12ImGuiTabItemE9push_backERKS0_.exit: ; preds = %._ZN8ImVectorI12Im
   %i.az = phi i32 [ %.pre, %._ZN8ImVectorI12ImGuiTabItemE7reserveEi.exit_crit_edge.i ], [ %.pre3.i, %bb.o ]
   %i.ba = phi ptr [ %.pre.i, %._ZN8ImVectorI12ImGuiTabItemE7reserveEi.exit_crit_edge.i ], [ %i.as, %bb.o ]
   %i.bb = sext i32 %i.az to i64
-  %i.bc = getelementptr inbounds [44 x i8], ptr %i.ba, i64 %i.bb ; 7 uses
-  store i64 0, ptr %i.bc, align 4
-  %.sroa.4336.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
-  store i32 -1, ptr %.sroa.4336.0..sroa_idx, align 4
-  %.sroa.5337.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 12
-  store i32 -1, ptr %.sroa.5337.0..sroa_idx, align 4
+  %i.bc = getelementptr inbounds [44 x i8], ptr %i.ba, i64 %i.bb ; 5 uses
+  store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %i.bc, align 4
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %.sroa.6.0..sroa_idx, i8 0, i64 12, i1 false)
   %.sroa.6338.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 28

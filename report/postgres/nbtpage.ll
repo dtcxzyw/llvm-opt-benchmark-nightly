@@ -204,16 +204,8 @@ BufferGetPage.exit126:                            ; preds = %bb.q, %bb.r
   %i.bc = getelementptr inbounds nuw i8, ptr %.0.i.i125, i64 16
   %i.bd = load i16, ptr %i.bc, align 8
   %i.be = zext i16 %i.bd to i64
-  %5 = getelementptr inbounds nuw i8, ptr %.0.i.i125, i64 %i.be ; 5 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store i32 0, ptr %6, align 4
-  store i32 0, ptr %5, align 4
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i16 3, ptr %7, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i32 0, ptr %8, align 4
-  %i.bf = getelementptr inbounds nuw i8, ptr %5, i64 14
-  store i16 0, ptr %i.bf, align 2
+  %i.bf = getelementptr inbounds nuw i8, ptr %.0.i.i125, i64 %i.be
+  store <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 0, i16 0, i16 3, i16 0>, ptr %i.bf, align 4
   %i.bg = icmp slt i32 %i.aj, 0
   br i1 %i.bg, label %bb.s, label %bb.t
 

@@ -202,25 +202,21 @@ bb.a:
   %i.e = alloca [304 x i8], align 8               ; 9 uses
   %i.f = alloca [8 x i8], align 8                 ; 6 uses
   %i.g = alloca [8 x i8], align 8                 ; 5 uses
-  %i.h = alloca [312 x i8], align 8               ; 8 uses
+  %i.h = alloca [312 x i8], align 8               ; 6 uses
   %i.i = alloca [304 x i8], align 8               ; 4 uses
   %i.j = tail call noundef i64 @_RNvMNtCslxWRlZ2j4ks_17iceoryx2_bb_posix20system_configurationNtB2_10SystemInfo5value(ptr noalias nofree noundef readonly align 4 captures(address, read_provenance) dereferenceable(4) @158) #9
   %i.k = shl i64 %i.j, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
-  %0 = getelementptr inbounds nuw i8, ptr %i.h, i64 272
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 280
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 296
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 300
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 272
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 280
   %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 288
-  store i64 0, ptr %i.l, align 8
-  store i32 2, ptr %.sroa.7.0..sroa_idx, align 4
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 304
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 264
   store i8 6, ptr %.sroa.3.0..sroa_idx, align 8
-  store i32 3, ptr %.sroa.6.0..sroa_idx, align 8
-  store i64 1, ptr %0, align 8
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 3, i8 0, i8 0, i8 0, i8 2, i8 0, i8 0, i8 0>, ptr %i.l, align 8
+  store i64 1, ptr %.sroa.6.0..sroa_idx, align 8
   store i8 1, ptr %.sroa.8.0..sroa_idx, align 8
-  store i64 %i.k, ptr %.sroa.4.0..sroa_idx, align 8
+  store i64 %i.k, ptr %.sroa.7.0..sroa_idx, align 8
   call void @_RNvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix14memory_mappingNtB5_20MemoryMappingBuilder6create(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address) dereferenceable(312) %i.h) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)

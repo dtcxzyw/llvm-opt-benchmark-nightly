@@ -95,18 +95,14 @@ declare void @_ZSt9terminatev() local_unnamed_addr #2
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr noundef ptr @_ZN5folly6detail5thunk4makeINS_10rcu_domainEJEEEPvDpT0_() #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #10 ; 9 uses
-  store i64 0, ptr %i.a, align 8, !tbaa !15
-  %0 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 0, ptr %0, align 8, !tbaa !17
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 -1, ptr %1, align 4, !tbaa !17
+  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #10 ; 7 uses
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %i.a, align 8, !tbaa !13
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.b, i8 0, i64 20, i1 false), !tbaa !18
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.b, i8 0, i64 20, i1 false), !tbaa !13
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(68) %i.c, i8 0, i64 68, i1 false)
-  store i32 -1, ptr %i.d, align 8, !tbaa !17
+  store i32 -1, ptr %i.d, align 8, !tbaa !15
   %i.e = invoke noundef nonnull align 8 dereferenceable(48) ptr @_ZN5folly23QueuedImmediateExecutor8instanceEv()
           to label %_ZN5folly10rcu_domainC2EPNS_8ExecutorE.exit unwind label %bb.b
 
@@ -119,9 +115,9 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN5folly10rcu_domainC2EPNS_8ExecutorE.exit:      ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 120
-  store ptr %i.e, ptr %i.h, align 8, !tbaa !38
+  store ptr %i.e, ptr %i.h, align 8, !tbaa !37
   %scevgep.i = getelementptr inbounds nuw i8, ptr %i.a, i64 128
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %scevgep.i, i8 0, i64 32, i1 false), !tbaa !39
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %scevgep.i, i8 0, i64 32, i1 false), !tbaa !38
   ret ptr %i.a
 }
 
@@ -171,7 +167,7 @@ define internal void @_GLOBAL__I_000102() #7 section ".text.startup" personality
 bb.a:
   %i.a = load atomic ptr, ptr @_ZZN5folly6detail30StaticSingletonManagerWithRtti6globalINS_10rcu_domainEvNS1_9ArgCreateILb1EEEEERT1_vE3arg acquire, align 8 ; 2 uses
   %.not.i.i = icmp eq ptr %i.a, null
-  br i1 %.not.i.i, label %bb.b, label %__cxx_global_var_init.exit, !prof !40
+  br i1 %.not.i.i, label %bb.b, label %__cxx_global_var_init.exit, !prof !39
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call noundef ptr @_ZN5folly6detail30StaticSingletonManagerWithRtti7create_ILb1EEEPvRNS1_3ArgE(ptr noundef nonnull align 8 dereferenceable(32) @_ZZN5folly6detail30StaticSingletonManagerWithRtti6globalINS_10rcu_domainEvNS1_9ArgCreateILb1EEEEERT1_vE3arg) #8
@@ -179,7 +175,7 @@ bb.b:                                             ; preds = %bb.a
 
 __cxx_global_var_init.exit:                       ; preds = %bb.a, %bb.b
   %i.c = phi ptr [ %i.b, %bb.b ], [ %i.a, %bb.a ]
-  store ptr %i.c, ptr @_ZN5folly19rcu_default_domain_E, align 8, !tbaa !42
+  store ptr %i.c, ptr @_ZN5folly19rcu_default_domain_E, align 8, !tbaa !41
   ret void
 }
 
@@ -212,34 +208,33 @@ attributes #10 = { builtin allocsize(0) }
 !10 = !{!"__libc_errno", !9, i64 0}
 !11 = !{!10, !9, i64 0}
 !12 = !{!"any pointer", !8, i64 0}
-!13 = !{!"long", !8, i64 0}
-!14 = !{!"_ZTSSt13__atomic_baseImE", !13, i64 0}
-!15 = !{!14, !13, i64 0}
-!16 = !{!"_ZTSSt13__atomic_baseIjE", !9, i64 0}
-!17 = !{!16, !9, i64 0}
-!18 = !{!8, !8, i64 0}
-!19 = !{!"_ZTSSt6atomicImE", !14, i64 0}
-!20 = !{!"_ZTSN5folly6detail19relaxed_atomic_baseImEE", !19, i64 0}
-!21 = !{!"_ZTSN5folly6detail28relaxed_atomic_integral_baseImEE", !20, i64 0}
-!22 = !{!"_ZTSN5folly14relaxed_atomicImEE", !21, i64 0}
-!23 = !{!"_ZTSSt6atomicIjE", !16, i64 0}
-!24 = !{!"_ZTSN5folly18threadlocal_detail14StaticMetaBase7EntryIDE", !23, i64 0}
-!25 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail19ThreadCachedReaders10EpochCountENS1_15ThreadCachedTagEvEE", !24, i64 0}
-!26 = !{!"_ZTSN5folly6detail19ThreadCachedReadersE", !22, i64 0, !23, i64 8, !25, i64 12}
-!27 = !{!"_ZTSN5folly6detail13TurnSequencerISt6atomicEE", !23, i64 0}
-!28 = !{!"_ZTSSt12__mutex_base", !8, i64 0}
-!29 = !{!"_ZTSSt5mutex", !28, i64 0}
-!30 = !{!"p1 _ZTSN5folly6detail21ThreadCachedListsBase4NodeE", !12, i64 0}
-!31 = !{!"_ZTSN5folly6detail17ThreadCachedLists8ListHeadE", !30, i64 0, !30, i64 8}
-!32 = !{!"_ZTSN5folly15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEE", !23, i64 0}
-!33 = !{!"_ZTSN5folly12SynchronizedINS_6detail17ThreadCachedLists8ListHeadENS_15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEEEE", !31, i64 0, !32, i64 16}
-!34 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail17ThreadCachedLists6TLHeadENS1_15ThreadCachedTagEvEE", !24, i64 0}
-!35 = !{!"_ZTSN5folly6detail17ThreadCachedListsE", !33, i64 0, !34, i64 24}
-!36 = !{!"p1 _ZTSN5folly8ExecutorE", !12, i64 0}
-!37 = !{!"_ZTSN5folly10rcu_domainE", !26, i64 0, !19, i64 16, !19, i64 24, !27, i64 32, !29, i64 40, !19, i64 80, !35, i64 88, !36, i64 120, !8, i64 128}
-!38 = !{!37, !36, i64 120}
-!39 = !{!30, !30, i64 0}
-!40 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!41 = !{!"p1 _ZTSN5folly10rcu_domainE", !12, i64 0}
-!42 = !{!41, !41, i64 0}
+!13 = !{!8, !8, i64 0}
+!14 = !{!"_ZTSSt13__atomic_baseIjE", !9, i64 0}
+!15 = !{!14, !9, i64 0}
+!16 = !{!"long", !8, i64 0}
+!17 = !{!"_ZTSSt13__atomic_baseImE", !16, i64 0}
+!18 = !{!"_ZTSSt6atomicImE", !17, i64 0}
+!19 = !{!"_ZTSN5folly6detail19relaxed_atomic_baseImEE", !18, i64 0}
+!20 = !{!"_ZTSN5folly6detail28relaxed_atomic_integral_baseImEE", !19, i64 0}
+!21 = !{!"_ZTSN5folly14relaxed_atomicImEE", !20, i64 0}
+!22 = !{!"_ZTSSt6atomicIjE", !14, i64 0}
+!23 = !{!"_ZTSN5folly18threadlocal_detail14StaticMetaBase7EntryIDE", !22, i64 0}
+!24 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail19ThreadCachedReaders10EpochCountENS1_15ThreadCachedTagEvEE", !23, i64 0}
+!25 = !{!"_ZTSN5folly6detail19ThreadCachedReadersE", !21, i64 0, !22, i64 8, !24, i64 12}
+!26 = !{!"_ZTSN5folly6detail13TurnSequencerISt6atomicEE", !22, i64 0}
+!27 = !{!"_ZTSSt12__mutex_base", !8, i64 0}
+!28 = !{!"_ZTSSt5mutex", !27, i64 0}
+!29 = !{!"p1 _ZTSN5folly6detail21ThreadCachedListsBase4NodeE", !12, i64 0}
+!30 = !{!"_ZTSN5folly6detail17ThreadCachedLists8ListHeadE", !29, i64 0, !29, i64 8}
+!31 = !{!"_ZTSN5folly15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEE", !22, i64 0}
+!32 = !{!"_ZTSN5folly12SynchronizedINS_6detail17ThreadCachedLists8ListHeadENS_15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEEEE", !30, i64 0, !31, i64 16}
+!33 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail17ThreadCachedLists6TLHeadENS1_15ThreadCachedTagEvEE", !23, i64 0}
+!34 = !{!"_ZTSN5folly6detail17ThreadCachedListsE", !32, i64 0, !33, i64 24}
+!35 = !{!"p1 _ZTSN5folly8ExecutorE", !12, i64 0}
+!36 = !{!"_ZTSN5folly10rcu_domainE", !25, i64 0, !18, i64 16, !18, i64 24, !26, i64 32, !28, i64 40, !18, i64 80, !34, i64 88, !35, i64 120, !8, i64 128}
+!37 = !{!36, !35, i64 120}
+!38 = !{!29, !29, i64 0}
+!39 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!40 = !{!"p1 _ZTSN5folly10rcu_domainE", !12, i64 0}
+!41 = !{!40, !40, i64 0}
 end_hunk_0

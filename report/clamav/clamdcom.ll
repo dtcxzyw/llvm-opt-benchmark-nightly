@@ -202,7 +202,7 @@ define range(i32 -1, 2) i32 @send_fdpass_fd(i32 noundef %0, i32 noundef %1) loca
 bb.a:
   %2 = alloca [1 x %struct.iovec], align 16       ; 5 uses
   %3 = alloca %struct.msghdr, align 8             ; 8 uses
-  %i.a = alloca [24 x i8], align 16               ; 7 uses
+  %i.a = alloca [24 x i8], align 16               ; 5 uses
   %i.b = alloca [1 x i8], align 1                 ; 4 uses
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
@@ -249,19 +249,15 @@ bb.e:                                             ; preds = %bb.d
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 1, ptr %i.m, align 8, !tbaa !35
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %3, i8 0, i64 56, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store ptr %i.a, ptr %4, align 8, !tbaa !38
-  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr %2, ptr %i.n, align 8, !tbaa !39
-  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 1, ptr %i.o, align 8, !tbaa !40
-  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i64 20, ptr %i.p, align 8, !tbaa !41
-  store i64 20, ptr %i.a, align 16, !tbaa !42
-  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 1, ptr %i.q, align 8, !tbaa !8
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 1, ptr %5, align 4, !tbaa !8
+  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 32
+  store ptr %i.a, ptr %i.n, align 8, !tbaa !38
+  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store ptr %2, ptr %i.o, align 8, !tbaa !39
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i64 1, ptr %i.p, align 8, !tbaa !40
+  %i.q = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i64 20, ptr %i.q, align 8, !tbaa !41
+  store <4 x i32> <i32 20, i32 0, i32 1, i32 1>, ptr %i.a, align 16, !tbaa !17
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i32 %1, ptr %i.r, align 16, !tbaa !8
   %i.s = call i64 @sendmsg(i32 noundef %0, ptr noundef nonnull %3, i32 noundef 0) #14
@@ -664,13 +660,13 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.h, %bb.g
   %.031 = phi ptr [ %spec.select, %bb.h ], [ null, %bb.g ] ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %1, i8 0, i64 48, i1 false)
-  store i32 1, ptr %i.v, align 8, !tbaa !46
+  store i32 1, ptr %i.v, align 8, !tbaa !45
   %i.ab = call i32 @getaddrinfo(ptr noundef %.031, ptr noundef nonnull %i.b, ptr noundef nonnull %1, ptr noundef nonnull %i.a) #14 ; 2 uses
   %.not42 = icmp eq i32 %i.ab, 0
   br i1 %.not42, label %.preheader, label %bb.j
 
 .preheader:                                       ; preds = %bb.i
-  %.03245 = load ptr, ptr %i.a, align 8, !tbaa !47 ; 2 uses
+  %.03245 = load ptr, ptr %i.a, align 8, !tbaa !46 ; 2 uses
   %.not4346 = icmp eq ptr %.03245, null
   br i1 %.not4346, label %._crit_edge, label %.lr.ph
 
@@ -690,11 +686,11 @@ bb.j:                                             ; preds = %bb.i
 .lr.ph:                                           ; preds = %.preheader, %bb.o
   %.03247 = phi ptr [ %.032, %bb.o ], [ %.03245, %.preheader ] ; 6 uses
   %i.af = getelementptr inbounds nuw i8, ptr %.03247, i64 4
-  %i.ag = load i32, ptr %i.af, align 4, !tbaa !48
+  %i.ag = load i32, ptr %i.af, align 4, !tbaa !47
   %i.ah = getelementptr inbounds nuw i8, ptr %.03247, i64 8
-  %i.ai = load i32, ptr %i.ah, align 8, !tbaa !46
+  %i.ai = load i32, ptr %i.ah, align 8, !tbaa !45
   %i.aj = getelementptr inbounds nuw i8, ptr %.03247, i64 12
-  %i.ak = load i32, ptr %i.aj, align 4, !tbaa !49
+  %i.ak = load i32, ptr %i.aj, align 4, !tbaa !48
   %i.al = call i32 @socket(i32 noundef %i.ag, i32 noundef %i.ai, i32 noundef %i.ak) #14 ; 4 uses
   %i.am = icmp slt i32 %i.al, 0
   br i1 %i.am, label %bb.k, label %bb.l
@@ -708,9 +704,9 @@ bb.k:                                             ; preds = %.lr.ph
 
 bb.l:                                             ; preds = %.lr.ph
   %i.ar = getelementptr inbounds nuw i8, ptr %.03247, i64 24
-  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !50
+  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !49
   %i.at = getelementptr inbounds nuw i8, ptr %.03247, i64 16
-  %i.au = load i32, ptr %i.at, align 8, !tbaa !51
+  %i.au = load i32, ptr %i.at, align 8, !tbaa !50
   %i.av = call i32 @connect(i32 noundef %i.al, ptr %i.as, i32 noundef %i.au) #14
   %i.aw = icmp slt i32 %i.av, 0
   br i1 %i.aw, label %bb.m, label %bb.n
@@ -725,18 +721,18 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %i.bd = load ptr, ptr %i.a, align 8, !tbaa !47
+  %i.bd = load ptr, ptr %i.a, align 8, !tbaa !46
   call void @freeaddrinfo(ptr noundef %i.bd) #14
   br label %.loopexit
 
 bb.o:                                             ; preds = %bb.m, %bb.k
   %i.be = getelementptr inbounds nuw i8, ptr %.03247, i64 40
-  %.032 = load ptr, ptr %i.be, align 8, !tbaa !47 ; 2 uses
+  %.032 = load ptr, ptr %i.be, align 8, !tbaa !46 ; 2 uses
   %.not43 = icmp eq ptr %.032, null
   br i1 %.not43, label %._crit_edge.loopexit, label %.lr.ph
 
 ._crit_edge.loopexit:                             ; preds = %bb.o
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !47
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !46
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader
@@ -783,7 +779,7 @@ bb.a:
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load ptr, ptr %3, align 8, !tbaa !55
+  %i.d = load ptr, ptr %3, align 8, !tbaa !54
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -889,7 +885,7 @@ bb.m:                                             ; preds = %bb.c
 
 bb.n:                                             ; preds = %bb.m
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.am = load i32, ptr %i.al, align 8, !tbaa !56
+  %i.am = load i32, ptr %i.al, align 8, !tbaa !55
   %i.an = call fastcc range(i32 -1, 2) i32 @send_stream_fd_common(i32 noundef %0, i32 noundef %i.am, ptr noundef %i.e, ptr noundef %7, i1 noundef zeroext true)
   br label %send_stream.exit
 
@@ -920,7 +916,7 @@ bb.s:                                             ; preds = %bb.c
 
 bb.t:                                             ; preds = %bb.s
   %i.at = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.au = load i32, ptr %i.at, align 8, !tbaa !56
+  %i.au = load i32, ptr %i.at, align 8, !tbaa !55
   %i.av = call i32 @send_fdpass_fd(i32 noundef %0, i32 noundef %i.au)
   br label %send_stream.exit
 
@@ -1305,7 +1301,7 @@ bb.cb:                                            ; preds = %.thread149
 
 .thread153.peel.backedge:                         ; preds = %bb.cb, %bb.ci, %bb.cj, %bb.cg, %bb.bv, %bb.bz, %bb.ca, %bb.bx, %bb.by, %bb.be
   %.091.be = phi i32 [ %.091, %bb.be ], [ %.1, %bb.bv ], [ %.1, %bb.bz ], [ %.1, %bb.ca ], [ %.1, %bb.bx ], [ %.1, %bb.by ], [ %.091, %bb.cg ], [ %.091, %bb.cj ], [ %.091, %bb.ci ], [ %.091, %bb.cb ]
-  br label %.thread153.peel, !llvm.loop !52
+  br label %.thread153.peel, !llvm.loop !51
 
 bb.cc:                                            ; preds = %bb.cb
   br i1 %.not134, label %bb.ce, label %bb.cd
@@ -1477,19 +1473,18 @@ attributes #17 = { nounwind allocsize(0) }
 !39 = !{!37, !36, i64 16}
 !40 = !{!37, !27, i64 24}
 !41 = !{!37, !27, i64 40}
-!42 = !{!27, !27, i64 0}
-!43 = !{!"p1 _ZTS8sockaddr", !9, i64 0}
-!44 = !{!"p1 _ZTS8addrinfo", !9, i64 0}
-!45 = !{!"addrinfo", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !5, i64 16, !43, i64 24, !10, i64 32, !44, i64 40}
-!46 = !{!45, !5, i64 8}
-!47 = !{!44, !44, i64 0}
-!48 = !{!45, !5, i64 4}
-!49 = !{!45, !5, i64 12}
-!50 = !{!45, !43, i64 24}
-!51 = !{!45, !5, i64 16}
-!52 = distinct !{!52, !16}
-!53 = !{!"_Bool", !4, i64 0}
-!54 = !{!"action_source", !10, i64 0, !10, i64 8, !5, i64 16, !30, i64 24, !53, i64 168}
-!55 = !{!54, !10, i64 0}
-!56 = !{!54, !5, i64 16}
+!42 = !{!"p1 _ZTS8sockaddr", !9, i64 0}
+!43 = !{!"p1 _ZTS8addrinfo", !9, i64 0}
+!44 = !{!"addrinfo", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !5, i64 16, !42, i64 24, !10, i64 32, !43, i64 40}
+!45 = !{!44, !5, i64 8}
+!46 = !{!43, !43, i64 0}
+!47 = !{!44, !5, i64 4}
+!48 = !{!44, !5, i64 12}
+!49 = !{!44, !42, i64 24}
+!50 = !{!44, !5, i64 16}
+!51 = distinct !{!51, !16}
+!52 = !{!"_Bool", !4, i64 0}
+!53 = !{!"action_source", !10, i64 0, !10, i64 8, !5, i64 16, !30, i64 24, !52, i64 168}
+!54 = !{!53, !10, i64 0}
+!55 = !{!53, !5, i64 16}
 end_hunk_1

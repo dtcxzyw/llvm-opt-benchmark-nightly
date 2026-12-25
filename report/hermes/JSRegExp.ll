@@ -205,7 +205,7 @@ bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string.267", align 8 ; 6 uses
   %3 = alloca %"class.hermes::vm::SmallXString", align 8 ; 23 uses
   %4 = alloca %"class.hermes::vm::StringView", align 8 ; 5 uses
-  %5 = alloca %"class.hermes::vm::SmallXString", align 8 ; 8 uses
+  %5 = alloca %"class.hermes::vm::SmallXString", align 8 ; 7 uses
   %6 = alloca %"class.llvh::ArrayRef.174", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 9 uses
@@ -608,13 +608,10 @@ _ZN6hermes2vm10StringView14const_iteratorppEv.exit: ; preds = %_ZN6hermes2vm12Sm
 
 _ZNSt11char_traitsIDsE6lengthEPKDs.exit.i:        ; preds = %bb.ad
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
-  %i.gh = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
+  %i.gh = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store ptr %i.gh, ptr %5, align 8, !tbaa !71
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.gi = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 32, ptr %i.gi, align 4, !tbaa !73
-  store i64 11540723157368872, ptr %i.gh, align 8
-  store i32 4, ptr %7, align 8, !tbaa !72
+  %i.gi = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store <4 x i32> <i32 4, i32 32, i32 4128808, i32 2687034>, ptr %i.gi, align 8
   %i.gj = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4llvh15SmallVectorImplIDsEaSEOS1_(ptr noundef nonnull align 8 dereferenceable(80) %3, ptr noundef nonnull align 8 dereferenceable(80) %5) ; 0 uses
   %i.gk = load ptr, ptr %5, align 8, !tbaa !71    ; 2 uses
   %i.gl = icmp eq ptr %i.gk, %i.gh

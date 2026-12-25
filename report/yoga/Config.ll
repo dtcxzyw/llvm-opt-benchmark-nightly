@@ -202,9 +202,7 @@ bb.d:                                             ; preds = %bb.c
   %i.e = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 16), align 8
   %i.f = and i8 %i.e, -2
   store i8 %i.f, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 16), align 8
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 20), align 4, !tbaa !20
-  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 24), align 8, !tbaa !19
-  store i32 8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 32), align 8, !tbaa !17
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 8>, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 20), align 4, !tbaa !27
   store float 1.000000e+00, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 36), align 4, !tbaa !18
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @_ZZN8facebook4yoga6Config10getDefaultEvE6config, i64 40), align 8, !tbaa !22
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN8facebook4yoga6Config10getDefaultEvE6config) #8
@@ -277,4 +275,5 @@ attributes #8 = { nounwind }
 !24 = !{!16, !9, i64 0}
 !25 = !{!11, !11, i64 0}
 !26 = !{!"branch_weights", i32 1, i32 1048575}
+!27 = !{!5, !5, i64 0}
 end_hunk_0

@@ -205,19 +205,15 @@ _ZN7svectorIcmEaSERKS0_.exit:                     ; preds = %_ZN14core_hashtable
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN7datalog19sparse_table_plugin24join_involves_functionalERKNS_15table_signatureES3_jPKjS5_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(12) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(12) %1, i32 noundef %2, ptr noundef %3, ptr noundef %4) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %5 = alloca %class.counter, align 8             ; 10 uses
-  %6 = alloca %class.counter, align 8             ; 10 uses
+  %5 = alloca %class.counter, align 8             ; 8 uses
+  %6 = alloca %class.counter, align 8             ; 8 uses
   %i.a = icmp eq i32 %2, 0
   br i1 %i.a, label %bb.v, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i64 0, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i32 8, ptr %8, align 8, !tbaa !145
-  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 0, ptr %i.b, align 4, !tbaa !146
+  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store <4 x i32> <i32 8, i32 0, i32 0, i32 0>, ptr %i.b, align 8
   %i.c = tail call noalias noundef ptr @_ZN6memory8allocateEm(i64 noundef 128) ; 17 uses
   store i32 0, ptr %i.c, align 4, !tbaa !150
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 4
@@ -282,12 +278,8 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 
 bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
-  %9 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i64 0, ptr %9, align 8
-  %10 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 8, ptr %10, align 8, !tbaa !145
-  %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 12
-  store i32 0, ptr %i.ac, align 4, !tbaa !146
+  %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store <4 x i32> <i32 8, i32 0, i32 0, i32 0>, ptr %i.ac, align 8
   %i.ad = invoke noalias noundef ptr @_ZN6memory8allocateEm(i64 noundef 128)
           to label %bb.h unwind label %bb.r       ; 17 uses
 

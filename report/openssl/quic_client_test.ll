@@ -99,15 +99,9 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal range(i32 0, 2) i32 @test_quic_client_connect_first() #1 {
 bb.a:
-  %0 = alloca %struct.sockaddr_in, align 4        ; 7 uses
+  %0 = alloca %struct.sockaddr_in, align 16       ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #6
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %1, align 4
-  store i16 2, ptr %0, align 4, !tbaa !12
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i16 20753, ptr %2, align 2, !tbaa !13
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 16777343, ptr %3, align 4, !tbaa !14
+  store <8 x i16> <i16 2, i16 20753, i16 127, i16 256, i16 0, i16 0, i16 0, i16 0>, ptr %0, align 16
   %i.a = tail call i32 @socket(i32 noundef 2, i32 noundef 2, i32 noundef 17) #6 ; 6 uses
   %i.b = tail call i32 @test_int_ne(ptr noundef nonnull @.str.14, i32 noundef 192, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, i32 noundef %i.a, i32 noundef -1) #6
   %.not = icmp eq i32 %i.b, 0
@@ -155,7 +149,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #6
   store i32 0, ptr %1, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  store i64 0, ptr %i.a, align 8, !tbaa !16
+  store i64 0, ptr %i.a, align 8, !tbaa !10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) %i.b, ptr noundef nonnull align 1 dereferenceable(9) @__const.test_quic_client_ex.alpn, i64 9, i1 false)
   %i.c = icmp eq i32 %0, -1                       ; 2 uses
@@ -182,7 +176,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not81, label %.loopexit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  store i32 16777343, ptr %1, align 4, !tbaa !17
+  store i32 16777343, ptr %1, align 4, !tbaa !12
   %i.l = call i32 @BIO_ADDR_rawmake(ptr noundef %i.j, i32 noundef 2, ptr noundef nonnull %1, i64 noundef 4, i16 noundef zeroext 20753) #6
   %i.m = icmp ne i32 %i.l, 0
   %i.n = zext i1 %i.m to i32
@@ -343,7 +337,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %.not100, label %.loopexit, label %.thread108
 
 bb.x:                                             ; preds = %bb.u
-  %i.bo = load i64, ptr %i.a, align 8, !tbaa !16
+  %i.bo = load i64, ptr %i.a, align 8, !tbaa !10
   %i.bp = add i64 %i.bo, %.064125                 ; 2 uses
   %i.bq = call i32 @test_size_t_lt(ptr noundef nonnull @.str.14, i32 noundef 143, ptr noundef nonnull @.str.37, ptr noundef nonnull @.str.38, i64 noundef %i.bp, i64 noundef 15999) #6
   %.not99 = icmp eq i32 %i.bq, 0
@@ -503,13 +497,8 @@ attributes #6 = { nounwind }
 !6 = !{!"int", !5, i64 0}
 !7 = !{!"__libc_errno", !6, i64 0}
 !8 = !{!7, !6, i64 0}
-!9 = !{!"in_addr", !6, i64 0}
-!10 = !{!"short", !5, i64 0}
-!11 = !{!"sockaddr_in", !10, i64 0, !10, i64 2, !9, i64 4, !5, i64 8}
-!12 = !{!11, !10, i64 0}
-!13 = !{!11, !10, i64 2}
-!14 = !{!11, !6, i64 4}
-!15 = !{!"long", !5, i64 0}
-!16 = !{!15, !15, i64 0}
-!17 = !{!9, !6, i64 0}
+!9 = !{!"long", !5, i64 0}
+!10 = !{!9, !9, i64 0}
+!11 = !{!"in_addr", !6, i64 0}
+!12 = !{!11, !6, i64 0}
 end_hunk_0

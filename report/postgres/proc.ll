@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %SpinLockAcquire.exi
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 36
   tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !9
   store volatile i8 0, ptr %i.af, align 1
-  %i.ag = load ptr, ptr @MyProc, align 8          ; 32 uses
+  %i.ag = load ptr, ptr @MyProc, align 8          ; 30 uses
   %i.ah = load ptr, ptr @ProcGlobal, align 8
   %i.ai = load ptr, ptr %i.ah, align 8
   %i.aj = ptrtoint ptr %i.ag to i64
@@ -220,7 +220,6 @@ bb.j:                                             ; preds = %SpinLockAcquire.exi
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ag, i64 768
   store i8 0, ptr %i.aq, align 128
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ag, i64 772
-  store i32 0, ptr %i.ar, align 4
   %i.as = getelementptr inbounds nuw i8, ptr %i.ag, i64 60
   store i32 0, ptr %i.as, align 4
   %i.at = getelementptr inbounds nuw i8, ptr %i.ag, i64 64
@@ -257,10 +256,7 @@ bb.j:                                             ; preds = %SpinLockAcquire.exi
   store volatile i64 0, ptr %i.bj, align 16
   %i.bk = getelementptr inbounds nuw i8, ptr %i.ag, i64 356
   store volatile i32 0, ptr %i.bk, align 4
-  %0 = getelementptr inbounds nuw i8, ptr %i.ag, i64 776
-  store i64 0, ptr %0, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.ag, i64 784
-  store i32 0, ptr %1, align 16
+  store <4 x i32> zeroinitializer, ptr %i.ar, align 4
   %i.bl = getelementptr inbounds nuw i8, ptr %i.ag, i64 792
   %i.bm = getelementptr inbounds nuw i8, ptr %i.ag, i64 816
   store i32 0, ptr %i.bm, align 16

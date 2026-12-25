@@ -204,13 +204,11 @@ bb.c:                                             ; preds = %bb.b
   %i.ai = getelementptr inbounds nuw i8, ptr %i.h, i64 1000 ; 10 uses
   store i32 0, ptr %i.ai, align 8, !tbaa !44
   %i.aj = getelementptr inbounds nuw i8, ptr %i.h, i64 960 ; 2 uses
-  store i32 0, ptr %i.aj, align 8, !tbaa !18
-  %i.ak = getelementptr inbounds nuw i8, ptr %i.h, i64 964 ; 2 uses
-  store i32 0, ptr %i.ak, align 4, !tbaa !19
-  %i.al = getelementptr inbounds nuw i8, ptr %i.h, i64 968 ; 3 uses
-  store i64 1, ptr %i.al, align 8, !tbaa !45
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.h, i64 964
+  %i.al = getelementptr inbounds nuw i8, ptr %i.h, i64 968 ; 2 uses
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %i.aj, align 8, !tbaa !12
   %i.am = getelementptr inbounds nuw i8, ptr %i.h, i64 976 ; 2 uses
-  store i64 1, ptr %i.am, align 8, !tbaa !46
+  store i64 1, ptr %i.am, align 8, !tbaa !45
   %i.an = getelementptr inbounds nuw i8, ptr %i.h, i64 984 ; 4 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.h, i64 988
   %i.ap = getelementptr inbounds nuw i8, ptr %i.h, i64 992 ; 2 uses
@@ -257,25 +255,25 @@ bb.d:                                             ; preds = %.critedge.i, %.lr.p
   ]
 
 bb.e:                                             ; preds = %bb.d
-  %i.bg = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.bg = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   %i.bh = call fastcc i64 @parse_size_directive(ptr noundef %i.bg)
-  store i64 %i.bh, ptr %i.al, align 8, !tbaa !45
+  store i64 %i.bh, ptr %i.al, align 8, !tbaa !46
   br label %.critedge.i
 
 bb.f:                                             ; preds = %bb.d
-  %i.bi = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.bi = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   %i.bj = call fastcc i64 @parse_size_directive(ptr noundef %i.bi)
   store i64 %i.bj, ptr %i.ad, align 8, !tbaa !47
   br label %.critedge.i
 
 bb.g:                                             ; preds = %bb.d
-  %i.bk = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.bk = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   %i.bl = call fastcc i64 @parse_size_directive(ptr noundef %i.bk)
   store i64 %i.bl, ptr %i.i, align 8, !tbaa !48
   br label %.critedge.i
 
 bb.h:                                             ; preds = %bb.d
-  %i.bm = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.bm = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.r, %bb.h
@@ -355,7 +353,7 @@ bb.r:                                             ; preds = %bb.p, %.critedge2.i
 
 bb.s:                                             ; preds = %bb.d
   store i32 1, ptr %i.an, align 8, !tbaa !54
-  %i.cj = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.cj = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   br label %bb.t
 
 bb.t:                                             ; preds = %.critedge7.i, %bb.s
@@ -425,7 +423,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   br label %.critedge.i
 
 bb.aa:                                            ; preds = %bb.d
-  %i.dd = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.dd = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.bm, %bb.aa
@@ -660,7 +658,7 @@ bb.bi:                                            ; preds = %bb.bh
   br label %bb.bm
 
 bb.bj:                                            ; preds = %bb.bh
-  store i32 1, ptr %i.aj, align 8, !tbaa !18
+  store i32 1, ptr %i.aj, align 8, !tbaa !20
   br label %bb.bm
 
 bb.bk:                                            ; preds = %bb.bh
@@ -681,7 +679,7 @@ bb.bm:                                            ; preds = %bb.bk, %bb.bj, %bb.
   br i1 %i.gi, label %.critedge.i, label %bb.ab
 
 bb.bn:                                            ; preds = %bb.d
-  %i.gk = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.gk = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   br label %bb.bo
 
 bb.bo:                                            ; preds = %.critedge21.i, %bb.bn
@@ -751,25 +749,25 @@ bb.bu:                                            ; preds = %bb.bt, %bb.bs
   br label %.critedge.i
 
 bb.bv:                                            ; preds = %bb.d
-  %i.he = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.he = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   %i.hf = call i64 @__isoc23_strtol(ptr noundef nonnull %i.he, ptr noundef null, i32 noundef 10) #19, !inline_history !30
   %i.hg = trunc i64 %i.hf to i32                  ; 2 uses
   store i32 %i.hg, ptr %i.j, align 8, !tbaa !43
   br label %.critedge.i
 
 bb.bw:                                            ; preds = %bb.d
-  %i.hh = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.hh = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   store ptr %i.hh, ptr %i.ae, align 8, !tbaa !58
   br label %.critedge.i
 
 bb.bx:                                            ; preds = %bb.d
-  %i.hi = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.hi = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   %i.hj = call fastcc i64 @parse_size_directive(ptr noundef %i.hi)
-  store i64 %i.hj, ptr %i.am, align 8, !tbaa !46
+  store i64 %i.hj, ptr %i.am, align 8, !tbaa !45
   br label %.critedge.i
 
 bb.by:                                            ; preds = %bb.d
-  %i.hk = load ptr, ptr @H5_optarg, align 8, !tbaa !20 ; 8 uses
+  %i.hk = load ptr, ptr @H5_optarg, align 8, !tbaa !18 ; 8 uses
   %i.hl = call i32 @strcasecmp(ptr noundef %i.hk, ptr noundef nonnull @.str.71) #22
   %.not279.i = icmp eq i32 %i.hl, 0
   br i1 %.not279.i, label %bb.bz, label %bb.ca
@@ -847,7 +845,7 @@ bb.co:                                            ; preds = %bb.d
   br label %.critedge.i
 
 bb.cp:                                            ; preds = %bb.d
-  %i.hu = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.hu = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   br label %bb.cq
 
 bb.cq:                                            ; preds = %.critedge27.i, %bb.cp
@@ -917,7 +915,7 @@ bb.cw:                                            ; preds = %bb.cv, %bb.cu
   br label %.critedge.i
 
 bb.cx:                                            ; preds = %bb.d
-  %i.io = load ptr, ptr @H5_optarg, align 8, !tbaa !20
+  %i.io = load ptr, ptr @H5_optarg, align 8, !tbaa !18
   br label %bb.cy
 
 bb.cy:                                            ; preds = %.critedge33.i, %bb.cx
@@ -1320,7 +1318,7 @@ accumulate_minmax_stuff.exit:                     ; preds = %bb.b, %bb.a
   %i.bv = select i1 %i.br, double 0.000000e+00, double %i.bu
   tail call void (ptr, ...) @output_report(ptr noundef nonnull @.str.25, double noundef %i.bv)
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 960 ; 3 uses
-  %i.bx = load i32, ptr %i.bw, align 8, !tbaa !18
+  %i.bx = load i32, ptr %i.bw, align 8, !tbaa !20
   %.not = icmp eq i32 %i.bx, 0
   br i1 %.not, label %bb.d, label %bb.c
 
@@ -1372,7 +1370,7 @@ bb.d:                                             ; preds = %accumulate_minmax_s
   %i.di = fdiv double %i.bt, %i.df
   %i.dj = select i1 %i.dh, double 0.000000e+00, double %i.di
   tail call void (ptr, ...) @output_report(ptr noundef nonnull @.str.28, double noundef %i.dj)
-  %i.dk = load i32, ptr %i.bw, align 8, !tbaa !18
+  %i.dk = load i32, ptr %i.bw, align 8, !tbaa !20
   %.not9 = icmp eq i32 %i.dk, 0
   br i1 %.not9, label %bb.f, label %bb.e
 
@@ -1422,7 +1420,7 @@ bb.f:                                             ; preds = %.lr.ph.i17
   %i.et = fdiv double %i.bt, %.sroa.6.2
   %i.eu = select i1 %i.es, double 0.000000e+00, double %i.et
   tail call void (ptr, ...) @output_report(ptr noundef nonnull @.str.29, double noundef %i.eu)
-  %i.ev = load i32, ptr %i.bw, align 8, !tbaa !18
+  %i.ev = load i32, ptr %i.bw, align 8, !tbaa !20
   %.not10 = icmp eq i32 %i.ev, 0
   br i1 %.not10, label %bb.h, label %bb.g
 
@@ -1506,7 +1504,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.b = call i64 @__isoc23_strtoull(ptr noundef %0, ptr noundef nonnull %i.a, i32 noundef 10) #19 ; 5 uses
-  %i.c = load ptr, ptr %i.a, align 8, !tbaa !20   ; 3 uses
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !18   ; 3 uses
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.g, label %bb.b
 
@@ -1531,7 +1529,7 @@ bb.b:                                             ; preds = %bb.a
 
 .critedge2:                                       ; preds = %.preheader, %.preheader
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 1 ; 3 uses
-  store ptr %i.g, ptr %i.a, align 8, !tbaa !20
+  store ptr %i.g, ptr %i.a, align 8, !tbaa !18
   %.pre = load i8, ptr %i.g, align 1, !tbaa !12
   br label %.preheader, !llvm.loop !78
 
@@ -1649,9 +1647,9 @@ attributes #26 = { nounwind allocsize(0,1) }
 !15 = !{!"options", !13, i64 0, !14, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !6, i64 40, !5, i64 48, !5, i64 304, !5, i64 560, !5, i64 816, !6, i64 944, !6, i64 948, !6, i64 952, !6, i64 956, !6, i64 960, !6, i64 964, !13, i64 968, !13, i64 976, !6, i64 984, !6, i64 988, !6, i64 992, !6, i64 996, !6, i64 1000, !13, i64 1008, !13, i64 1016}
 !16 = !{!6, !6, i64 0}
 !17 = !{!"llvm.loop.mustprogress"}
-!18 = !{!15, !6, i64 960}
+!18 = !{!14, !14, i64 0}
 !19 = !{!15, !6, i64 964}
-!20 = !{!14, !14, i64 0}
+!20 = !{!15, !6, i64 960}
 !21 = !{!"parameters_", !6, i64 0, !6, i64 4, !13, i64 8, !13, i64 16, !13, i64 24, !6, i64 32, !6, i64 36, !5, i64 40, !5, i64 296, !5, i64 552, !5, i64 808, !13, i64 936, !13, i64 944, !6, i64 952, !6, i64 956, !6, i64 960, !6, i64 964, !13, i64 968, !13, i64 976}
 !22 = !{!21, !6, i64 32}
 !23 = !{!"double", !5, i64 0}
@@ -1676,8 +1674,8 @@ attributes #26 = { nounwind allocsize(0,1) }
 !42 = !{!13, !13, i64 0}
 !43 = !{!15, !6, i64 40}
 !44 = !{!15, !6, i64 1000}
-!45 = !{!15, !13, i64 968}
-!46 = !{!15, !13, i64 976}
+!45 = !{!15, !13, i64 976}
+!46 = !{!15, !13, i64 968}
 !47 = !{!15, !13, i64 1016}
 !48 = !{!15, !13, i64 1008}
 !49 = !{!"p1 short", !9, i64 0}

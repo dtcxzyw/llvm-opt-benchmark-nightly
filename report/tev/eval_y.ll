@@ -205,11 +205,9 @@ bb.w:                                             ; preds = %Alloc_Node.exit140.
   %i.df = getelementptr inbounds nuw i8, ptr %i.da, i64 8 ; 2 uses
   store ptr @Do_REG, ptr %i.df, align 8, !tbaa !36
   %i.dg = getelementptr inbounds nuw i8, ptr %i.da, i64 60
-  store i32 258, ptr %i.dg, align 4, !tbaa !22
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.da, i64 64 ; 3 uses
-  store i64 1, ptr %i.dh, align 8, !tbaa !23
-  %i.di = getelementptr inbounds nuw i8, ptr %i.da, i64 72 ; 3 uses
-  store i32 1, ptr %i.di, align 8, !tbaa !25
+  %i.dh = getelementptr inbounds nuw i8, ptr %i.da, i64 64 ; 2 uses
+  %i.di = getelementptr inbounds nuw i8, ptr %i.da, i64 72 ; 2 uses
+  store <4 x i32> <i32 258, i32 1, i32 0, i32 1>, ptr %i.dg, align 4, !tbaa !10
   %i.dj = getelementptr inbounds nuw i8, ptr %i.da, i64 80 ; 13 uses
   store i64 1, ptr %i.dj, align 8, !tbaa !26
   %i.dk = getelementptr inbounds nuw [384 x i8], ptr %i.cy, i64 %i.ay ; 4 uses

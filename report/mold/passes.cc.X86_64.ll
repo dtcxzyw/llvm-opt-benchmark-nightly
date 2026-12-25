@@ -205,8 +205,8 @@ bb.o:                                             ; preds = %bb.n, %.critedge.i
   %i.cv = phi i64 [ %i.dj, %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.cr, %.lr.ph.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.cw = phi ptr [ %i.dk, %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.pre7.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %.04.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.dl, %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 0, %.lr.ph.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  %i.cx = getelementptr inbounds nuw [56 x i8], ptr %i.cw, i64 %.04.i.i.i.i.i.i.i.i.i.i.i.i.i ; 6 uses
-  %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 16 ; 3 uses
+  %i.cx = getelementptr inbounds nuw [56 x i8], ptr %i.cw, i64 %.04.i.i.i.i.i.i.i.i.i.i.i.i.i ; 5 uses
+  %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 16 ; 2 uses
   %i.cz = load i32, ptr %i.cy, align 4, !tbaa !721 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %i.cz, 0
   %i.da = ptrtoint ptr %i.cy to i64
@@ -218,12 +218,9 @@ bb.o:                                             ; preds = %bb.n, %.critedge.i
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.p
 
 bb.p:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
-  store i32 0, ptr %i.cy, align 4, !tbaa !721
   store i64 0, ptr %i.cx, align 8, !tbaa !869
   %i.de = getelementptr inbounds nuw i8, ptr %i.cx, i64 8
-  store i64 -1, ptr %i.de, align 8, !tbaa !601
-  %5 = getelementptr inbounds nuw i8, ptr %i.cx, i64 20
-  store i32 -1, ptr %5, align 4, !tbaa !568
+  store <4 x i32> <i32 -1, i32 -1, i32 0, i32 -1>, ptr %i.de, align 8, !tbaa !177
   %i.df = getelementptr inbounds nuw i8, ptr %i.cx, i64 28
   store i16 -1, ptr %i.df, align 4, !tbaa !569
   %i.dg = getelementptr inbounds nuw i8, ptr %i.cx, i64 33 ; 2 uses
@@ -477,8 +474,8 @@ _ZN3tbb6detail2d119auto_partition_type16check_for_demandINS1_9start_forINS1_13bl
   %i.hu = phi i64 [ %i.ii, %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i32.i.i ], [ %i.hq, %.lr.ph.preheader.i.i.i.i.i.i.i.i.i.i.i23.i.i ]
   %i.hv = phi ptr [ %i.ij, %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i32.i.i ], [ %.pre7.i.i.i.i.i.i.i.i.i.i.i24.i.i, %.lr.ph.preheader.i.i.i.i.i.i.i.i.i.i.i23.i.i ] ; 2 uses
   %.04.i.i.i.i.i.i.i.i.i.i.i26.i.i = phi i64 [ %i.ik, %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i32.i.i ], [ 0, %.lr.ph.preheader.i.i.i.i.i.i.i.i.i.i.i23.i.i ] ; 2 uses
-  %i.hw = getelementptr inbounds nuw [56 x i8], ptr %i.hv, i64 %.04.i.i.i.i.i.i.i.i.i.i.i26.i.i ; 6 uses
-  %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 16 ; 3 uses
+  %i.hw = getelementptr inbounds nuw [56 x i8], ptr %i.hv, i64 %.04.i.i.i.i.i.i.i.i.i.i.i26.i.i ; 5 uses
+  %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 16 ; 2 uses
   %i.hy = load i32, ptr %i.hx, align 4, !tbaa !721 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i27.i.i = icmp eq i32 %i.hy, 0
   %i.hz = ptrtoint ptr %i.hx to i64
@@ -490,12 +487,9 @@ _ZN3tbb6detail2d119auto_partition_type16check_for_demandINS1_9start_forINS1_13bl
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i29.i.i, label %_ZZN4moldL13clear_symbolsINS_6X86_64EEEvRNS_7ContextIT_EEENKUlRNS_6SymbolIS1_EEE_clES8_.exit.i.i.i.i.i.i.i.i.i.i.i32.i.i, label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i25.i.i
-  store i32 0, ptr %i.hx, align 4, !tbaa !721
   store i64 0, ptr %i.hw, align 8, !tbaa !869
   %i.id = getelementptr inbounds nuw i8, ptr %i.hw, i64 8
-  store i64 -1, ptr %i.id, align 8, !tbaa !601
-  %6 = getelementptr inbounds nuw i8, ptr %i.hw, i64 20
-  store i32 -1, ptr %6, align 4, !tbaa !568
+  store <4 x i32> <i32 -1, i32 -1, i32 0, i32 -1>, ptr %i.id, align 8, !tbaa !177
   %i.ie = getelementptr inbounds nuw i8, ptr %i.hw, i64 28
   store i16 -1, ptr %i.ie, align 4, !tbaa !569
   %i.if = getelementptr inbounds nuw i8, ptr %i.hw, i64 33 ; 2 uses

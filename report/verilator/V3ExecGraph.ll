@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.b,
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !95   ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   store ptr %i.a, ptr %3, align 8, !tbaa !280
-  %i.o = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 17 uses
+  %i.o = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 15 uses
   %i.p = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads17selfTestHierFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %3)
           to label %bb.c unwind label %bb.k
 
@@ -239,13 +239,9 @@ bb.d:                                             ; preds = %.noexc116
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #25
   %i.x = getelementptr inbounds nuw i8, ptr %i.o, i64 128
   %i.y = getelementptr inbounds nuw i8, ptr %i.o, i64 144
-  %6 = getelementptr inbounds nuw i8, ptr %i.o, i64 136
-  store i64 0, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.o, i64 132
-  store i32 1000, ptr %7, align 4, !tbaa !109
-  store i32 1100, ptr %i.x, align 8, !tbaa !108
+  store <4 x i32> <i32 1100, i32 1000, i32 0, i32 0>, ptr %i.x, align 8
   store i32 2, ptr %i.y, align 8, !tbaa !107
-  %i.z = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 18 uses
+  %i.z = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 16 uses
   %i.aa = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads17selfTestHierFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %3)
           to label %bb.e unwind label %bb.l
 
@@ -279,12 +275,8 @@ bb.f:                                             ; preds = %.noexc120
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #25
   %i.ai = getelementptr inbounds nuw i8, ptr %i.z, i64 128
   %i.aj = getelementptr inbounds nuw i8, ptr %i.z, i64 144
-  %8 = getelementptr inbounds nuw i8, ptr %i.z, i64 136
-  store i64 0, ptr %8, align 8
   store i32 1, ptr %i.aj, align 8, !tbaa !107
-  %9 = getelementptr inbounds nuw i8, ptr %i.z, i64 132
-  store i32 100, ptr %9, align 4, !tbaa !109
-  store i32 100, ptr %i.ai, align 8, !tbaa !108
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.ai, align 8
   %i.ak = call noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #29 ; 4 uses
   store ptr getelementptr inbounds nuw inrange(-16, 72) (i8, ptr @_ZTV11V3GraphEdge, i64 16), ptr %i.ak, align 8, !tbaa !48
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
@@ -687,7 +679,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.b,
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !95   ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #25
   store ptr %i.a, ptr %8, align 8, !tbaa !280
-  %i.o = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 19 uses
+  %i.o = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 17 uses
   %i.p = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.c unwind label %bb.u
 
@@ -721,13 +713,9 @@ bb.d:                                             ; preds = %.noexc363
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
   %i.x = getelementptr inbounds nuw i8, ptr %i.o, i64 128
   %i.y = getelementptr inbounds nuw i8, ptr %i.o, i64 144
-  %11 = getelementptr inbounds nuw i8, ptr %i.o, i64 136
-  store i64 0, ptr %11, align 8
   store i32 1, ptr %i.y, align 8, !tbaa !107
-  %12 = getelementptr inbounds nuw i8, ptr %i.o, i64 132
-  store i32 1000, ptr %12, align 4, !tbaa !109
-  store i32 1100, ptr %i.x, align 8, !tbaa !108
-  %i.z = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 18 uses
+  store <4 x i32> <i32 1100, i32 1000, i32 0, i32 0>, ptr %i.x, align 8
+  %i.z = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 16 uses
   %i.aa = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.e unwind label %bb.v
 
@@ -761,13 +749,9 @@ bb.f:                                             ; preds = %.noexc367
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
   %i.ai = getelementptr inbounds nuw i8, ptr %i.z, i64 128
   %i.aj = getelementptr inbounds nuw i8, ptr %i.z, i64 144
-  %13 = getelementptr inbounds nuw i8, ptr %i.z, i64 136
-  store i64 0, ptr %13, align 8
   store i32 1, ptr %i.aj, align 8, !tbaa !107
-  %14 = getelementptr inbounds nuw i8, ptr %i.z, i64 132
-  store i32 100, ptr %14, align 4, !tbaa !109
-  store i32 100, ptr %i.ai, align 8, !tbaa !108
-  %i.ak = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 26 uses
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.ai, align 8
+  %i.ak = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 24 uses
   %i.al = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.g unwind label %bb.w
 
@@ -801,13 +785,9 @@ bb.h:                                             ; preds = %.noexc372
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #25
   %i.at = getelementptr inbounds nuw i8, ptr %i.ak, i64 128
   %i.au = getelementptr inbounds nuw i8, ptr %i.ak, i64 144
-  %15 = getelementptr inbounds nuw i8, ptr %i.ak, i64 136
-  store i64 0, ptr %15, align 8
-  %16 = getelementptr inbounds nuw i8, ptr %i.ak, i64 132
-  store i32 100, ptr %16, align 4, !tbaa !109
-  store i32 100, ptr %i.at, align 8, !tbaa !108
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.at, align 8
   store i32 2, ptr %i.au, align 8, !tbaa !107
-  %i.av = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 23 uses
+  %i.av = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 21 uses
   %i.aw = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.i unwind label %bb.x
 
@@ -841,13 +821,9 @@ bb.j:                                             ; preds = %.noexc377
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
   %i.be = getelementptr inbounds nuw i8, ptr %i.av, i64 128
   %i.bf = getelementptr inbounds nuw i8, ptr %i.av, i64 144
-  %17 = getelementptr inbounds nuw i8, ptr %i.av, i64 136
-  store i64 0, ptr %17, align 8
-  %18 = getelementptr inbounds nuw i8, ptr %i.av, i64 132
-  store i32 100, ptr %18, align 4, !tbaa !109
-  store i32 100, ptr %i.be, align 8, !tbaa !108
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.be, align 8
   store i32 3, ptr %i.bf, align 8, !tbaa !107
-  %i.bg = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 23 uses
+  %i.bg = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 21 uses
   %i.bh = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.k unwind label %bb.y
 
@@ -881,13 +857,9 @@ bb.l:                                             ; preds = %.noexc382
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bg, i64 128
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bg, i64 144
-  %19 = getelementptr inbounds nuw i8, ptr %i.bg, i64 136
-  store i64 0, ptr %19, align 8
-  %20 = getelementptr inbounds nuw i8, ptr %i.bg, i64 132
-  store i32 100, ptr %20, align 4, !tbaa !109
-  store i32 100, ptr %i.bp, align 8, !tbaa !108
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.bp, align 8
   store i32 3, ptr %i.bq, align 8, !tbaa !107
-  %i.br = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 16 uses
+  %i.br = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 14 uses
   %i.bs = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.m unwind label %bb.z
 
@@ -921,13 +893,9 @@ bb.n:                                             ; preds = %.noexc387
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #25
   %i.ca = getelementptr inbounds nuw i8, ptr %i.br, i64 128
   %i.cb = getelementptr inbounds nuw i8, ptr %i.br, i64 144
-  %21 = getelementptr inbounds nuw i8, ptr %i.br, i64 136
-  store i64 0, ptr %21, align 8
   store i32 1, ptr %i.cb, align 8, !tbaa !107
-  %22 = getelementptr inbounds nuw i8, ptr %i.br, i64 132
-  store i32 100, ptr %22, align 4, !tbaa !109
-  store i32 100, ptr %i.ca, align 8, !tbaa !108
-  %i.cc = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 16 uses
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.ca, align 8
+  %i.cc = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #29 ; 14 uses
   %i.cd = invoke noundef ptr @_ZZN11V3ExecGraph11PackThreads19selfTestNormalFirstEvENKUlvE_clEv(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.o unwind label %bb.aa
 
@@ -961,12 +929,8 @@ bb.p:                                             ; preds = %.noexc392
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #25
   %i.cl = getelementptr inbounds nuw i8, ptr %i.cc, i64 128
   %i.cm = getelementptr inbounds nuw i8, ptr %i.cc, i64 144
-  %23 = getelementptr inbounds nuw i8, ptr %i.cc, i64 136
-  store i64 0, ptr %23, align 8
   store i32 1, ptr %i.cm, align 8, !tbaa !107
-  %24 = getelementptr inbounds nuw i8, ptr %i.cc, i64 132
-  store i32 100, ptr %24, align 4, !tbaa !109
-  store i32 100, ptr %i.cl, align 8, !tbaa !108
+  store <4 x i32> <i32 100, i32 100, i32 0, i32 0>, ptr %i.cl, align 8
   %i.cn = call noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #29 ; 4 uses
   store ptr getelementptr inbounds nuw inrange(-16, 72) (i8, ptr @_ZTV11V3GraphEdge, i64 16), ptr %i.cn, align 8, !tbaa !48
   %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 8

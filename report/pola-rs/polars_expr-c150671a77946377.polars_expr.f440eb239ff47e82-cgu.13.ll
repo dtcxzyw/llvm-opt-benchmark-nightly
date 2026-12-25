@@ -205,11 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   store i32 %i.g, ptr %0, align 8, !dbg !146557, !alias.scope !146543
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !146557
-  store i64 0, ptr %i.v, align 8, !dbg !146557, !alias.scope !146543
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !146557
-  store i32 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !146557, !alias.scope !146543
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 20, !dbg !146557
-  store i32 1, ptr %.sroa.5.0..sroa_idx.i, align 4, !dbg !146557, !alias.scope !146543
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 1>, ptr %i.v, align 8, !dbg !146557, !alias.scope !146543
   br label %_RNCNCNvNtNtCskY9G75ZWc4U_11polars_expr8dispatch15groups_dispatch10drop_itemss_0s_0B9_.exit, !dbg !146558
 
 bb.c:                                             ; preds = %bb.a

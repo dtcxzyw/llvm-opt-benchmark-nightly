@@ -205,8 +205,8 @@ bb.a:
   %3 = alloca %"class.ConstBitOpTreeVisitor::LeafInfo", align 8 ; 11 uses
   %4 = alloca %"class.ConstBitOpTreeVisitor::LeafInfo", align 8 ; 12 uses
   %5 = alloca %"class.ConstBitOpTreeVisitor::Restorer", align 8 ; 11 uses
-  %6 = alloca %"class.ConstBitOpTreeVisitor::LeafInfo", align 8 ; 17 uses
-  %7 = alloca %"class.ConstBitOpTreeVisitor::LeafInfo", align 8 ; 18 uses
+  %6 = alloca %"class.ConstBitOpTreeVisitor::LeafInfo", align 16 ; 15 uses
+  %7 = alloca %"class.ConstBitOpTreeVisitor::LeafInfo", align 16 ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
   store ptr %0, ptr %5, align 8, !tbaa !344
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8
@@ -404,20 +404,16 @@ bb.n:                                             ; preds = %_ZN14VNVisitorConst
   br i1 %.not14.i, label %.thread.i86, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %3, i64 32, i1 false), !tbaa.struct !386
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %3, i64 32, i1 false), !tbaa.struct !386
   %.phi.trans.insert179 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %.pre180 = load ptr, ptr %.phi.trans.insert179, align 8, !tbaa !369
+  %.pre180 = load ptr, ptr %.phi.trans.insert179, align 16, !tbaa !369
   %i.cf = icmp eq ptr %.pre180, null
   br label %bb.p
 
 .thread.i86:                                      ; preds = %bb.n, %_ZN14VNVisitorConst12iterateConstEP7AstNode.exit.i84
-  store i64 1, ptr %6, align 8, !alias.scope !848
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 0, ptr %8, align 8, !tbaa !373, !alias.scope !848
-  %9 = getelementptr inbounds nuw i8, ptr %6, i64 12
-  store i32 -1, ptr %9, align 4, !tbaa !370, !alias.scope !848
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 -1>, ptr %6, align 16, !alias.scope !848
   %i.cg = getelementptr inbounds nuw i8, ptr %6, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cg, i8 0, i64 16, i1 false), !tbaa !285, !alias.scope !848
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.cg, i8 0, i64 16, i1 false), !tbaa !285, !alias.scope !848
   br label %bb.p
 
 bb.p:                                             ; preds = %.thread.i86, %bb.o
@@ -459,7 +455,7 @@ _ZNK7AstNode5widthEv.exit.i:                      ; preds = %bb.t, %bb.s
   br i1 %or.cond7.not.i.i, label %bb.u, label %_ZN21ConstBitOpTreeVisitor8LeafInfo14updateBitRangeEPK8AstCCast.exit
 
 bb.u:                                             ; preds = %_ZNK7AstNode5widthEv.exit.i
-  store i8 1, ptr %6, align 8, !tbaa !372
+  store i8 1, ptr %6, align 16, !tbaa !372
   br label %_ZN21ConstBitOpTreeVisitor8LeafInfo14updateBitRangeEPK8AstCCast.exit
 
 _ZN21ConstBitOpTreeVisitor8LeafInfo14updateBitRangeEPK8AstCCast.exit: ; preds = %_ZNK7AstNode5widthEv.exit.i, %bb.u
@@ -566,7 +562,7 @@ _ZNK8V3Number6bitIs0Ei.exit.thread152:            ; preds = %bb.z, %tailrecurse.
   br i1 %.not.i92, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %_ZNK8V3Number6bitIs0Ei.exit.thread152
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.eo, ptr noundef nonnull align 8 dereferenceable(32) %6, i64 32, i1 false), !tbaa.struct !386
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.eo, ptr noundef nonnull align 16 dereferenceable(32) %6, i64 32, i1 false), !tbaa.struct !386
   %i.eq = getelementptr inbounds nuw i8, ptr %i.eo, i64 32
   store i8 1, ptr %i.eq, align 8, !tbaa !361
   %i.er = getelementptr inbounds nuw i8, ptr %i.eo, i64 36
@@ -606,7 +602,7 @@ _ZNKSt6vectorIN21ConstBitOpTreeVisitor16BitPolarityEntryESaIS1_EE12_M_check_lenE
 
 .noexc93:                                         ; preds = %_ZNKSt6vectorIN21ConstBitOpTreeVisitor16BitPolarityEntryESaIS1_EE12_M_check_lenEmPKc.exit.i.i
   %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 %i.ex ; 3 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.fg, ptr noundef nonnull align 8 dereferenceable(32) %6, i64 32, i1 false), !tbaa.struct !386
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.fg, ptr noundef nonnull align 16 dereferenceable(32) %6, i64 32, i1 false), !tbaa.struct !386
   %i.fh = getelementptr inbounds nuw i8, ptr %i.fg, i64 32
   store i8 1, ptr %i.fh, align 8, !tbaa !361
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fg, i64 36
@@ -710,20 +706,16 @@ bb.ah:                                            ; preds = %_ZN14VNVisitorConst
   br i1 %.not14.i97, label %.thread.i98, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %2, i64 32, i1 false), !tbaa.struct !386
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %2, i64 32, i1 false), !tbaa.struct !386
   %.phi.trans.insert178 = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %.pre = load ptr, ptr %.phi.trans.insert178, align 8, !tbaa !369
+  %.pre = load ptr, ptr %.phi.trans.insert178, align 16, !tbaa !369
   %i.gj = icmp eq ptr %.pre, null
   br label %bb.aj
 
 .thread.i98:                                      ; preds = %bb.ah, %_ZN14VNVisitorConst12iterateConstEP7AstNode.exit.i94
-  store i64 1, ptr %7, align 8, !alias.scope !850
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i32 0, ptr %10, align 8, !tbaa !373, !alias.scope !850
-  %11 = getelementptr inbounds nuw i8, ptr %7, i64 12
-  store i32 -1, ptr %11, align 4, !tbaa !370, !alias.scope !850
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 -1>, ptr %7, align 16, !alias.scope !850
   %i.gk = getelementptr inbounds nuw i8, ptr %7, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.gk, i8 0, i64 16, i1 false), !tbaa !285, !alias.scope !850
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.gk, i8 0, i64 16, i1 false), !tbaa !285, !alias.scope !850
   br label %bb.aj
 
 bb.aj:                                            ; preds = %.thread.i98, %bb.ai
@@ -764,7 +756,7 @@ _ZNK7AstNode5widthEv.exit.i103:                   ; preds = %bb.an, %bb.am
   br i1 %or.cond7.not.i.i107, label %bb.ao, label %_ZN21ConstBitOpTreeVisitor8LeafInfo14updateBitRangeEPK8AstCCast.exit108
 
 bb.ao:                                            ; preds = %_ZNK7AstNode5widthEv.exit.i103
-  store i8 1, ptr %7, align 8, !tbaa !372
+  store i8 1, ptr %7, align 16, !tbaa !372
   br label %_ZN21ConstBitOpTreeVisitor8LeafInfo14updateBitRangeEPK8AstCCast.exit108
 
 _ZN21ConstBitOpTreeVisitor8LeafInfo14updateBitRangeEPK8AstCCast.exit108: ; preds = %_ZNK7AstNode5widthEv.exit.i103, %bb.ao
@@ -806,7 +798,7 @@ bb.au:                                            ; preds = %bb.as
   br i1 %.not.i112, label %bb.aw, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.he, ptr noundef nonnull align 8 dereferenceable(32) %7, i64 32, i1 false), !tbaa.struct !386
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.he, ptr noundef nonnull align 16 dereferenceable(32) %7, i64 32, i1 false), !tbaa.struct !386
   %i.hg = getelementptr inbounds nuw i8, ptr %i.he, i64 32
   store i8 1, ptr %i.hg, align 8, !tbaa !361
   %i.hh = getelementptr inbounds nuw i8, ptr %i.he, i64 36
@@ -846,7 +838,7 @@ _ZNKSt6vectorIN21ConstBitOpTreeVisitor16BitPolarityEntryESaIS1_EE12_M_check_lenE
 
 .noexc126:                                        ; preds = %_ZNKSt6vectorIN21ConstBitOpTreeVisitor16BitPolarityEntryESaIS1_EE12_M_check_lenEmPKc.exit.i.i113
   %i.hw = getelementptr inbounds nuw i8, ptr %i.hv, i64 %i.hn ; 3 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.hw, ptr noundef nonnull align 8 dereferenceable(32) %7, i64 32, i1 false), !tbaa.struct !386
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.hw, ptr noundef nonnull align 16 dereferenceable(32) %7, i64 32, i1 false), !tbaa.struct !386
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 32
   store i8 1, ptr %i.hx, align 8, !tbaa !361
   %i.hy = getelementptr inbounds nuw i8, ptr %i.hw, i64 36

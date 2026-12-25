@@ -205,15 +205,12 @@ _ZNSt12_Vector_baseISt10shared_ptrISt6threadESaIS2_EE13_M_deallocateEPS2_m.exit:
 define linkonce_odr dso_local void @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2ISt6threadSaIvEJZN7coro_io15io_context_pool3runEvEUlSt10shared_ptrIN4asio10io_contextEEE_RSB_EEERPT_St20_Sp_alloc_shared_tagIT0_EDpOT1_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr %2, ptr noundef nonnull align 1 dereferenceable(1) %3, ptr noundef nonnull align 8 dereferenceable(16) %4) unnamed_addr #10 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %5 = alloca %"class.std::unique_ptr.437", align 8 ; 6 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #51, !noalias !6033 ; 6 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 1, ptr %6, align 8, !tbaa !498
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 1, ptr %i.b, align 4, !tbaa !499
+  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #51, !noalias !6033 ; 5 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceISt6threadSaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.a, align 8, !tbaa !451
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 3 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  store i64 0, ptr %i.c, align 8, !tbaa !604
+  store <4 x i32> <i32 1, i32 1, i32 0, i32 0>, ptr %i.b, align 8, !tbaa !467
   %i.d = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #51
           to label %.noexc unwind label %bb.g     ; 3 uses
 

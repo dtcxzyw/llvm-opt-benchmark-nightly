@@ -204,7 +204,7 @@ bb.bf:                                            ; preds = %bb.be
 lean_inc_n.exit:                                  ; preds = %lean_del_object.exit, %bb.bd, %bb.be, %bb.bf
   %i.ck = tail call ptr @lean_mk_syntax_ident(ptr noundef %i.o) #7
   tail call void @lean_inc_heartbeat() #7
-  %i.cl = tail call noalias ptr @mi_malloc_small(i64 noundef 16) #7 ; 5 uses
+  %i.cl = tail call noalias ptr @mi_malloc_small(i64 noundef 16) #7 ; 3 uses
   %i.cm = icmp eq ptr %i.cl, null
   br i1 %i.cm, label %bb.bg, label %lean_alloc_ctor.exit233
 
@@ -213,11 +213,7 @@ bb.bg:                                            ; preds = %lean_inc_n.exit
   unreachable
 
 lean_alloc_ctor.exit233:                          ; preds = %lean_inc_n.exit
-  %6 = getelementptr inbounds nuw i8, ptr %i.cl, i64 4
-  %7 = getelementptr inbounds nuw i8, ptr %i.cl, i64 8
-  store i64 0, ptr %7, align 8, !tbaa !15
-  store i32 1, ptr %i.cl, align 8, !tbaa !12
-  store i32 134217744, ptr %6, align 4
+  store <4 x i32> <i32 1, i32 134217744, i32 0, i32 0>, ptr %i.cl, align 8
   br i1 %.not.i200, label %bb.bh, label %lean_dec.exit167
 
 bb.bh:                                            ; preds = %lean_alloc_ctor.exit233

@@ -204,7 +204,7 @@ declare void @g_ptr_array_add(ptr noundef, ptr noundef) local_unnamed_addr #1
 define void @dt_action_define_fallback(i32 noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [2 x ptr], align 16               ; 5 uses
-  %2 = alloca %struct.dt_shortcut_t, align 8      ; 16 uses
+  %2 = alloca %struct.dt_shortcut_t, align 16     ; 14 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !110  ; 2 uses
   %.not = icmp eq ptr %i.c, null
@@ -224,8 +224,6 @@ bb.b:                                             ; preds = %bb.a
   %i.j = inttoptr i64 %i.i to ptr
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   store ptr %i.j, ptr %i.k, align 8, !tbaa !100
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 20
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 22
@@ -259,9 +257,7 @@ bb.e:                                             ; preds = %bb.d
 
 .critedge:                                        ; preds = %bb.d, %bb.c, %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
-  store i32 0, ptr %2, align 8, !tbaa !89
-  store i32 1, ptr %3, align 4, !tbaa !161
-  store i64 0, ptr %4, align 8
+  store <4 x i32> <i32 0, i32 1, i32 0, i32 0>, ptr %2, align 16
   %i.ab = tail call ptr @gdk_display_get_default() #23
   %i.ac = tail call ptr @gdk_keymap_get_for_display(ptr noundef %i.ab) #23
   %i.ad = and i32 %i.v, 4
@@ -276,7 +272,7 @@ bb.f:                                             ; preds = %.critedge
 
 _mods_fix_primary.exit:                           ; preds = %.critedge, %bb.f
   %.0.i = phi i32 [ %i.ag, %bb.f ], [ %i.v, %.critedge ]
-  store i32 %.0.i, ptr %i.l, align 8, !tbaa !94
+  store i32 %.0.i, ptr %i.l, align 16, !tbaa !94
   %i.ah = getelementptr inbounds nuw i8, ptr %.0, i64 4
   %i.ai = load i16, ptr %i.ah, align 4
   %i.aj = and i16 %i.ai, 2047
@@ -287,7 +283,7 @@ _mods_fix_primary.exit:                           ; preds = %.critedge, %bb.f
   %i.al = load i32, ptr %i.ak, align 4, !tbaa !280
   store i32 %i.al, ptr %i.p, align 8, !tbaa !93
   store i32 0, ptr %i.q, align 4
-  store ptr %i.h, ptr %i.r, align 8, !tbaa !95
+  store ptr %i.h, ptr %i.r, align 16, !tbaa !95
   %i.am = getelementptr inbounds nuw i8, ptr %.0, i64 12
   %i.an = load <2 x i32>, ptr %i.am, align 4, !tbaa !12
   store <2 x i32> %i.an, ptr %i.s, align 8, !tbaa !12
@@ -295,7 +291,7 @@ _mods_fix_primary.exit:                           ; preds = %.critedge, %bb.f
   %i.ap = load float, ptr %i.ao, align 4, !tbaa !281 ; 2 uses
   %i.aq = fcmp reassoc nsz arcp contract afn une float %i.ap, 0.000000e+00
   %spec.select = select i1 %i.aq, float %i.ap, float 1.000000e+00
-  store float %spec.select, ptr %i.t, align 8, !tbaa !131
+  store float %spec.select, ptr %i.t, align 16, !tbaa !131
   store i32 0, ptr %i.u, align 4, !tbaa !98
   %i.ar = call fastcc i32 @_insert_shortcut(ptr noundef %2, i32 noundef 0, i32 noundef 0) ; 0 uses
   %i.as = getelementptr inbounds nuw i8, ptr %.0, i64 24

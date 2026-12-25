@@ -204,16 +204,12 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #22
   call void @llvm.experimental.noalias.scope.decl(metadata !266)
   %i.k = invoke noalias noundef nonnull dereferenceable(280) ptr @_Znwm(i64 noundef 280) #25
-          to label %.noexc24 unwind label %bb.g, !noalias !267 ; 35 uses
+          to label %.noexc24 unwind label %bb.g, !noalias !267 ; 34 uses
 
 .noexc24:                                         ; preds = %bb.d
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i32 1, ptr %i.l, align 8, !tbaa !50, !noalias !266
-  %6 = getelementptr inbounds nuw i8, ptr %i.k, i64 12
-  store i32 1, ptr %6, align 4, !tbaa !51, !noalias !266
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceIN2cv11large_kinfu6ParamsESaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.k, align 8, !tbaa !53, !noalias !266
-  %7 = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 2 uses
-  store i64 2061584302720, ptr %7, align 8, !noalias !266
+  store <4 x i32> <i32 1, i32 1, i32 640, i32 480>, ptr %i.l, align 8, !noalias !266
   %.sroa.846.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   store <4 x float> <float 5.250000e+02, float 0.000000e+00, float 3.195000e+02, float 0.000000e+00>, ptr %.sroa.846.0..sroa_idx, align 8, !noalias !266
   %.sroa.1250.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 40
@@ -242,6 +238,7 @@ bb.d:                                             ; preds = %bb.c
           to label %.noexc3.i.i unwind label %_ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN2cv11large_kinfu6ParamsESaIvELN9__gnu_cxx12_Lock_policyE2EEEED2Ev.exit11.i, !noalias !266 ; 3 uses
 
 .noexc3.i.i:                                      ; preds = %.noexc24
+  %6 = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   store ptr %i.o, ptr %i.n, align 8, !tbaa !72, !noalias !266
   %i.p = getelementptr inbounds nuw i8, ptr %i.k, i64 152
   %i.q = getelementptr inbounds nuw i8, ptr %i.o, i64 12 ; 2 uses
@@ -279,7 +276,7 @@ bb.d:                                             ; preds = %bb.c
   store i32 64, ptr %.sroa.87.152..sroa_idx, align 4, !noalias !266
   %.sroa.89.152..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 272
   store <2 x float> <float 0.000000e+00, float 2.500000e-01>, ptr %.sroa.89.152..sroa_idx, align 8, !noalias !266
-  store ptr %7, ptr %0, align 8, !tbaa !77, !alias.scope !266
+  store ptr %6, ptr %0, align 8, !tbaa !77, !alias.scope !266
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.k, ptr %i.t, align 8, !tbaa !62, !alias.scope !266
   call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 12) #24

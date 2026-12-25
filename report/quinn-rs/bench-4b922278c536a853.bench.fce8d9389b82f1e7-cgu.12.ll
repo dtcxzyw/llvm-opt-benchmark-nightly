@@ -202,13 +202,13 @@ bb.a:
   %i.r = alloca [16 x i8], align 8                ; 10 uses
   %i.s = alloca [72 x i8], align 8                ; 21 uses
   %i.t = alloca [48 x i8], align 8                ; 14 uses
-  %i.u = alloca [72 x i8], align 8                ; 20 uses
-  %i.v = alloca [72 x i8], align 8                ; 20 uses
+  %i.u = alloca [72 x i8], align 8                ; 18 uses
+  %i.v = alloca [72 x i8], align 8                ; 18 uses
   %i.w = alloca [8 x i8], align 8                 ; 9 uses
   %i.x = alloca [8 x i8], align 8                 ; 9 uses
   %i.y = alloca [16 x i8], align 8                ; 12 uses
   %i.z = alloca [16 x i8], align 8                ; 10 uses
-  %i.aa = alloca [72 x i8], align 8               ; 20 uses
+  %i.aa = alloca [72 x i8], align 8               ; 18 uses
   %i.ab = alloca [40 x i8], align 8               ; 8 uses
   %.sroa.8 = alloca [32 x i8], align 8            ; 12 uses
   %i.ac = alloca [32 x i8], align 8               ; 11 uses
@@ -611,8 +611,6 @@ _RNvXs5_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterINtNtCs7n8GKOt6esj_
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ab, i64 8 ; 10 uses
   %i.ei = getelementptr inbounds nuw i8, ptr %i.aa, i64 48 ; 2 uses
   %.sroa.4224.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 49 ; 2 uses
-  %.sroa.12231.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 57 ; 2 uses
-  %.sroa.13232.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 61 ; 2 uses
   %.sroa.4448.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   %.sroa.5449.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
   %i.ej = getelementptr inbounds nuw i8, ptr %i.aa, i64 24 ; 2 uses
@@ -620,15 +618,11 @@ _RNvXs5_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterINtNtCs7n8GKOt6esj_
   %i.ek = getelementptr inbounds nuw i8, ptr %i.y, i64 8 ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %i.v, i64 48 ; 2 uses
   %.sroa.4234.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 49 ; 2 uses
-  %.sroa.12242.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 57 ; 2 uses
-  %.sroa.13243.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 61 ; 2 uses
   %.sroa.4463.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 8 ; 2 uses
   %.sroa.5464.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 16 ; 2 uses
   %i.em = getelementptr inbounds nuw i8, ptr %i.v, i64 24 ; 2 uses
   %i.en = getelementptr inbounds nuw i8, ptr %i.u, i64 48 ; 2 uses
   %.sroa.4245.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 49 ; 2 uses
-  %.sroa.12253.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 57 ; 2 uses
-  %.sroa.13254.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 61 ; 2 uses
   %.sroa.4466.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 8 ; 2 uses
   %.sroa.5467.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 16 ; 2 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %i.u, i64 24 ; 2 uses
@@ -685,9 +679,7 @@ bb.aj:                                            ; preds = %_RNvXs5_NtNtCsexYYU
     #dbg_value(ptr %i.ew, !4375, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !4752)
     #dbg_value(i64 %i.ey, !4375, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !4752)
   store i8 %i.ec, ptr %i.ei, align 8, !dbg !5079
-  store i64 0, ptr %.sroa.4224.0..sroa_idx, align 1, !dbg !5079
-  store i32 255, ptr %.sroa.12231.0..sroa_idx, align 1, !dbg !5079
-  store i32 255, ptr %.sroa.13232.0..sroa_idx, align 1, !dbg !5079
+  store <4 x i32> <i32 0, i32 0, i32 255, i32 255>, ptr %.sroa.4224.0..sroa_idx, align 1, !dbg !5079
   store i64 -1, ptr %i.aa, align 8, !dbg !5079
   store ptr %i.ew, ptr %.sroa.4448.0..sroa_idx, align 8, !dbg !5079
   store i64 %i.ey, ptr %.sroa.5449.0..sroa_idx, align 8, !dbg !5079
@@ -758,9 +750,7 @@ bb.aq:                                            ; preds = %bb.ap
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 72, 32), !4378)
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 104, 32), !4378)
   store i8 %i.ec, ptr %i.el, align 8, !dbg !5099
-  store i64 0, ptr %.sroa.4234.0..sroa_idx, align 1, !dbg !5099
-  store i32 255, ptr %.sroa.12242.0..sroa_idx, align 1, !dbg !5099
-  store i32 255, ptr %.sroa.13243.0..sroa_idx, align 1, !dbg !5099
+  store <4 x i32> <i32 0, i32 0, i32 255, i32 255>, ptr %.sroa.4234.0..sroa_idx, align 1, !dbg !5099
   store i64 -1, ptr %i.v, align 8, !dbg !5099
   store ptr @26, ptr %.sroa.4463.0..sroa_idx, align 8, !dbg !5099
   store i64 1, ptr %.sroa.5464.0..sroa_idx, align 8, !dbg !5099
@@ -780,9 +770,7 @@ bb.aq:                                            ; preds = %bb.ap
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 72, 32), !4380)
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 104, 32), !4380)
   store i8 %i.ec, ptr %i.en, align 8, !dbg !5101
-  store i64 0, ptr %.sroa.4245.0..sroa_idx, align 1, !dbg !5101
-  store i32 255, ptr %.sroa.12253.0..sroa_idx, align 1, !dbg !5101
-  store i32 255, ptr %.sroa.13254.0..sroa_idx, align 1, !dbg !5101
+  store <4 x i32> <i32 0, i32 0, i32 255, i32 255>, ptr %.sroa.4245.0..sroa_idx, align 1, !dbg !5101
   store i64 -1, ptr %i.u, align 8, !dbg !5101
   store ptr @27, ptr %.sroa.4466.0..sroa_idx, align 8, !dbg !5101
   store i64 1, ptr %.sroa.5467.0..sroa_idx, align 8, !dbg !5101
@@ -993,9 +981,7 @@ bb.bd:                                            ; preds = %_RNvXs5_NtNtCsexYYU
     #dbg_value(ptr %i.ga, !4375, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !4752)
     #dbg_value(i64 %i.gc, !4375, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !4752)
   store i8 %i.ec, ptr %i.ei, align 8, !dbg !5079
-  store i64 0, ptr %.sroa.4224.0..sroa_idx, align 1, !dbg !5079
-  store i32 255, ptr %.sroa.12231.0..sroa_idx, align 1, !dbg !5079
-  store i32 255, ptr %.sroa.13232.0..sroa_idx, align 1, !dbg !5079
+  store <4 x i32> <i32 0, i32 0, i32 255, i32 255>, ptr %.sroa.4224.0..sroa_idx, align 1, !dbg !5079
   store i64 -1, ptr %i.aa, align 8, !dbg !5079
   store ptr %i.ga, ptr %.sroa.4448.0..sroa_idx, align 8, !dbg !5079
   store i64 %i.gc, ptr %.sroa.5449.0..sroa_idx, align 8, !dbg !5079
@@ -1119,9 +1105,7 @@ bb.bl:                                            ; preds = %bb.bj
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 72, 32), !4378)
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 104, 32), !4378)
   store i8 %i.ec, ptr %i.el, align 8, !dbg !5099
-  store i64 0, ptr %.sroa.4234.0..sroa_idx, align 1, !dbg !5099
-  store i32 255, ptr %.sroa.12242.0..sroa_idx, align 1, !dbg !5099
-  store i32 255, ptr %.sroa.13243.0..sroa_idx, align 1, !dbg !5099
+  store <4 x i32> <i32 0, i32 0, i32 255, i32 255>, ptr %.sroa.4234.0..sroa_idx, align 1, !dbg !5099
   store i64 -1, ptr %i.v, align 8, !dbg !5099
   store ptr @26, ptr %.sroa.4463.0..sroa_idx, align 8, !dbg !5099
   store i64 1, ptr %.sroa.5464.0..sroa_idx, align 8, !dbg !5099
@@ -1141,9 +1125,7 @@ bb.bl:                                            ; preds = %bb.bj
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 72, 32), !4380)
     #dbg_value(i32 255, !4374, !DIExpression(DW_OP_LLVM_fragment, 104, 32), !4380)
   store i8 %i.ec, ptr %i.en, align 8, !dbg !5101
-  store i64 0, ptr %.sroa.4245.0..sroa_idx, align 1, !dbg !5101
-  store i32 255, ptr %.sroa.12253.0..sroa_idx, align 1, !dbg !5101
-  store i32 255, ptr %.sroa.13254.0..sroa_idx, align 1, !dbg !5101
+  store <4 x i32> <i32 0, i32 0, i32 255, i32 255>, ptr %.sroa.4245.0..sroa_idx, align 1, !dbg !5101
   store i64 -1, ptr %i.u, align 8, !dbg !5101
   store ptr @27, ptr %.sroa.4466.0..sroa_idx, align 8, !dbg !5101
   store i64 1, ptr %.sroa.5467.0..sroa_idx, align 8, !dbg !5101

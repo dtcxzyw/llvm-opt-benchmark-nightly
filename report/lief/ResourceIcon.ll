@@ -205,7 +205,7 @@ bb.a:
   %i.i = alloca i16, align 2                      ; 7 uses
   %i.j = alloca i16, align 2                      ; 6 uses
   %3 = alloca %"class.LIEF::SpanStream", align 8  ; 29 uses
-  %4 = alloca %"class.LIEF::PE::ResourceIcon", align 8 ; 19 uses
+  %4 = alloca %"class.LIEF::PE::ResourceIcon", align 8 ; 17 uses
   %5 = alloca %"class.std::vector.38", align 8    ; 9 uses
   %i.k = icmp ult i64 %2, 22
   br i1 %i.k, label %bb.b, label %_ZNK4LIEF10SpanStream7read_atEmmm.exit
@@ -318,12 +318,8 @@ bb.j:                                             ; preds = %_ZNK4LIEF12BinarySt
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   call void @_ZN4LIEF6ObjectC2Ev(ptr noundef nonnull align 8 dereferenceable(56) %4) #23
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4LIEF2PE12ResourceIconE, i64 16), ptr %4, align 8, !tbaa !44
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 0, ptr %6, align 8
-  store i32 -1, ptr %7, align 8, !tbaa !56
-  %i.am = getelementptr inbounds nuw i8, ptr %4, i64 20
-  store i32 0, ptr %i.am, align 4, !tbaa !57
+  %i.am = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  store <4 x i32> <i32 0, i32 0, i32 -1, i32 0>, ptr %i.am, align 8
   %i.an = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i32 0, ptr %i.an, align 8, !tbaa !58
   %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 6 uses
@@ -371,7 +367,7 @@ _ZNK4LIEF12BinaryStream4readIhEENS_6resultIT_EEv.exit: ; preds = %_ZNK4LIEF12Bin
   %.not129 = icmp eq i64 %i.bd, 0
   %.sroa.098.0.extract.trunc = trunc i64 %.sroa.0.sroa.2.0.extract.trunc6.i29 to i8
   %i.be = select i1 %.not129, i8 0, i8 %.sroa.098.0.extract.trunc
-  store i8 %i.be, ptr %6, align 8, !tbaa !68
+  store i8 %i.be, ptr %i.am, align 8, !tbaa !68
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #23
   store i8 0, ptr %i.g, align 1, !tbaa !45
   %i.bf = load ptr, ptr %3, align 8, !tbaa !44
@@ -730,7 +726,7 @@ _ZNSt6vectorIhSaIhEED2Ev.exit:                    ; preds = %bb.af, %_ZN4LIEF12B
   %i.gf = phi ptr [ %.pre, %bb.af ], [ %i.fq, %_ZN4LIEF12BinaryStream9read_dataERSt6vectorIhSaIhEEm.exit ]
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4LIEF2PE12ResourceIconE, i64 16), ptr %0, align 8, !tbaa !44
   %i.gg = getelementptr inbounds nuw i8, ptr %0, i64 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.gg, ptr noundef nonnull align 8 dereferenceable(20) %6, i64 20, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.gg, ptr noundef nonnull align 8 dereferenceable(20) %i.am, i64 20, i1 false)
   %i.gh = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.gf, ptr %i.gh, align 8, !tbaa !75
   %i.gi = getelementptr inbounds nuw i8, ptr %0, i64 40

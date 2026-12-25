@@ -205,7 +205,7 @@ bb.a:
   %15 = alloca %struct.CProp, align 8             ; 7 uses
   %16 = alloca %struct.CProp, align 8             ; 7 uses
   %17 = alloca %struct.CProp, align 8             ; 7 uses
-  %18 = alloca %"struct.NArchive::N7z::CMethodFull", align 8 ; 10 uses
+  %18 = alloca %"struct.NArchive::N7z::CMethodFull", align 8 ; 9 uses
   %19 = alloca %"class.NWindows::NFile::NIO::CInFile", align 8 ; 12 uses
   %i.a = alloca [512 x i8], align 16              ; 5 uses
   %i.b = alloca i32, align 4                      ; 5 uses
@@ -608,11 +608,10 @@ bb.ed:                                            ; preds = %bb.ec
   store i64 0, ptr %i.acb, align 8, !tbaa !380
   %i.acc = getelementptr inbounds nuw i8, ptr %23, i64 16
   %i.acd = getelementptr inbounds nuw i8, ptr %7, i64 17
-  %46 = getelementptr inbounds nuw i8, ptr %18, i64 8 ; 5 uses
-  %i.ace = getelementptr inbounds nuw i8, ptr %18, i64 16
-  %i.acf = getelementptr inbounds nuw i8, ptr %18, i64 32
-  %i.acg = getelementptr inbounds nuw i8, ptr %18, i64 40 ; 2 uses
-  %i.ach = getelementptr inbounds nuw i8, ptr %18, i64 44
+  %i.ace = getelementptr inbounds nuw i8, ptr %18, i64 8 ; 5 uses
+  %i.acf = getelementptr inbounds nuw i8, ptr %18, i64 16
+  %i.acg = getelementptr inbounds nuw i8, ptr %18, i64 32
+  %i.ach = getelementptr inbounds nuw i8, ptr %18, i64 40
   %i.aci = getelementptr inbounds nuw i8, ptr %26, i64 16 ; 4 uses
   %i.acj = getelementptr inbounds nuw i8, ptr %26, i64 32 ; 5 uses
   %i.ack = getelementptr inbounds nuw i8, ptr %26, i64 48 ; 4 uses
@@ -620,8 +619,8 @@ bb.ed:                                            ; preds = %bb.ec
   %i.acm = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 12 uses
   %i.acn = getelementptr inbounds nuw i8, ptr %12, i64 16
   %i.aco = getelementptr inbounds nuw i8, ptr %12, i64 32
-  %i.acp = getelementptr inbounds nuw i8, ptr %12, i64 40 ; 5 uses
-  %i.acq = getelementptr inbounds nuw i8, ptr %12, i64 44 ; 2 uses
+  %i.acp = getelementptr inbounds nuw i8, ptr %12, i64 40 ; 4 uses
+  %i.acq = getelementptr inbounds nuw i8, ptr %12, i64 44
   %i.acr = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 5 uses
   %i.acs = getelementptr inbounds nuw i8, ptr %13, i64 10
   %i.act = getelementptr inbounds nuw i8, ptr %12, i64 24 ; 5 uses
@@ -778,11 +777,9 @@ bb.eg:                                            ; preds = %bb.ef
 bb.eh:                                            ; preds = %.noexc708
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #17
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.acn, i8 0, i64 16, i1 false), !tbaa !104
-  store i64 8, ptr %i.aco, align 8, !tbaa !180
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV13CObjectVectorI5CPropE, i64 16), ptr %i.acm, align 8, !tbaa !120
   store i64 50528539, ptr %12, align 8, !tbaa !203
-  store i32 4, ptr %i.acp, align 8, !tbaa !383
-  store i32 1, ptr %i.acq, align 4, !tbaa !384
+  store <4 x i32> <i32 8, i32 0, i32 4, i32 1>, ptr %i.aco, align 8, !tbaa !104
   %i.ahr = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #18
           to label %.noexc.i unwind label %bb.ga  ; 7 uses
 
@@ -1185,12 +1182,10 @@ bb.ga:                                            ; preds = %bb.fn, %bb.fm, %bb.
 
 bb.gb:                                            ; preds = %.noexc708
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ace, i8 0, i64 16, i1 false), !tbaa !104
-  store i64 8, ptr %i.acf, align 8, !tbaa !180
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV13CObjectVectorI5CPropE, i64 16), ptr %46, align 8, !tbaa !120
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.acf, i8 0, i64 16, i1 false), !tbaa !104
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV13CObjectVectorI5CPropE, i64 16), ptr %i.ace, align 8, !tbaa !120
   store i64 50528515, ptr %18, align 8, !tbaa !203
-  store i32 1, ptr %i.acg, align 8, !tbaa !383
-  store i32 1, ptr %i.ach, align 4, !tbaa !384
+  store <4 x i32> <i32 8, i32 0, i32 1, i32 1>, ptr %i.acg, align 8, !tbaa !104
   %i.anf = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #18
           to label %.noexc115.i unwind label %bb.gg ; 7 uses
 
@@ -1202,7 +1197,7 @@ bb.gb:                                            ; preds = %.noexc708
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.anh, i8 0, i64 16, i1 false), !tbaa !104
   store i64 8, ptr %i.ani, align 8, !tbaa !180
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV13CObjectVectorI5CPropE, i64 16), ptr %i.ang, align 8, !tbaa !120
-  %i.anj = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN13CObjectVectorI5CPropEaSERKS1_(ptr noundef nonnull align 8 dereferenceable(32) %i.ang, ptr noundef nonnull align 8 dereferenceable(32) %46)
+  %i.anj = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN13CObjectVectorI5CPropEaSERKS1_(ptr noundef nonnull align 8 dereferenceable(32) %i.ang, ptr noundef nonnull align 8 dereferenceable(32) %i.ace)
           to label %bb.gc unwind label %.body.i114.i ; 0 uses
 
 .body.i114.i:                                     ; preds = %.noexc115.i
@@ -1214,7 +1209,7 @@ bb.gb:                                            ; preds = %.noexc708
 
 bb.gc:                                            ; preds = %.noexc115.i
   %i.anl = getelementptr inbounds nuw i8, ptr %i.anf, i64 40
-  %i.anm = load i64, ptr %i.acg, align 8
+  %i.anm = load i64, ptr %i.ach, align 8
   store i64 %i.anm, ptr %i.anl, align 8
   invoke void @_ZN17CBaseRecordVector13InsertOneItemEi(ptr noundef nonnull align 8 dereferenceable(88) %26, i32 noundef 0)
           to label %bb.gd unwind label %bb.gg
@@ -1236,8 +1231,8 @@ bb.ge:                                            ; preds = %bb.gd
   %i.ans = load i32, ptr %i.acl, align 4, !tbaa !126
   %i.ant = add nsw i32 %i.ans, 1
   store i32 %i.ant, ptr %i.acl, align 4, !tbaa !126
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV13CObjectVectorI5CPropE, i64 16), ptr %46, align 8, !tbaa !120
-  invoke void @_ZN17CBaseRecordVector5ClearEv(ptr noundef nonnull align 8 dereferenceable(32) %46)
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV13CObjectVectorI5CPropE, i64 16), ptr %i.ace, align 8, !tbaa !120
+  invoke void @_ZN17CBaseRecordVector5ClearEv(ptr noundef nonnull align 8 dereferenceable(32) %i.ace)
           to label %_ZN7CMethodD2Ev.exit123.i unwind label %bb.gf, !inline_history !209
 
 bb.gf:                                            ; preds = %bb.ge
@@ -1248,7 +1243,7 @@ bb.gf:                                            ; preds = %bb.ge
   unreachable
 
 _ZN7CMethodD2Ev.exit123.i:                        ; preds = %bb.ge
-  call void @_ZN17CBaseRecordVectorD2Ev(ptr noundef nonnull align 8 dereferenceable(32) %46) #17, !inline_history !209
+  call void @_ZN17CBaseRecordVectorD2Ev(ptr noundef nonnull align 8 dereferenceable(32) %i.ace) #17, !inline_history !209
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #17
   br label %_ZN8NArchive3N7zL13MakeExeMethodERKNS0_22CCompressionMethodModeEbRS1_.exit
 
