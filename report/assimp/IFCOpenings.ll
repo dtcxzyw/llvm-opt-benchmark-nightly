@@ -205,14 +205,14 @@ bb.f:                                             ; preds = %bb.e
   %i.bm = extractelement <2 x double> %i.bj, i64 1
   %i.bn = tail call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.q)
   %i.bo = fcmp olt <2 x double> %i.bn, splat (double f0x3E112E0BE0000000) ; 2 uses
-  %foldExtExtBinop113 = and <2 x i1> %i.bo, %i.bl
-  %or.cond100 = extractelement <2 x i1> %foldExtExtBinop113, i64 1
-  %.0 = select i1 %or.cond100, double 0.000000e+00, double %i.bm ; 2 uses
-  %i.bp = extractelement <2 x i1> %i.bl, i64 0
-  %6 = extractelement <2 x i1> %i.bo, i64 0
-  %or.cond = select i1 %i.bp, i1 %6, i1 false
-  %7 = extractelement <2 x double> %i.bj, i64 0
-  br i1 %or.cond, label %bb.g, label %bb.j
+  %6 = shufflevector <2 x i1> %i.bo, <2 x i1> %i.bl, <2 x i32> <i32 1, i32 2>
+  %7 = shufflevector <2 x i1> %i.bl, <2 x i1> %i.bo, <2 x i32> <i32 1, i32 2>
+  %8 = select <2 x i1> %6, <2 x i1> %7, <2 x i1> zeroinitializer ; 2 uses
+  %i.bp = extractelement <2 x i1> %8, i64 0
+  %.0 = select i1 %i.bp, double 0.000000e+00, double %i.bm ; 2 uses
+  %9 = extractelement <2 x double> %i.bj, i64 0
+  %10 = extractelement <2 x i1> %8, i64 1
+  br i1 %10, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
   br label %bb.j
@@ -225,20 +225,20 @@ bb.h:                                             ; preds = %bb.e
   %i.bu = extractelement <2 x double> %i.br, i64 1
   %i.bv = tail call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.u)
   %i.bw = fcmp olt <2 x double> %i.bv, splat (double f0x3E112E0BE0000000) ; 2 uses
-  %foldExtExtBinop115 = and <2 x i1> %i.bw, %i.bt
-  %or.cond102 = extractelement <2 x i1> %foldExtExtBinop115, i64 1
-  %.196 = select i1 %or.cond102, double 0.000000e+00, double %i.bu ; 2 uses
-  %i.bx = extractelement <2 x i1> %i.bt, i64 0
-  %8 = extractelement <2 x i1> %i.bw, i64 0
-  %or.cond20 = select i1 %i.bx, i1 %8, i1 false
-  %9 = extractelement <2 x double> %i.br, i64 0
-  br i1 %or.cond20, label %bb.i, label %bb.j
+  %11 = shufflevector <2 x i1> %i.bw, <2 x i1> %i.bt, <2 x i32> <i32 1, i32 2>
+  %12 = shufflevector <2 x i1> %i.bt, <2 x i1> %i.bw, <2 x i32> <i32 1, i32 2>
+  %13 = select <2 x i1> %11, <2 x i1> %12, <2 x i1> zeroinitializer ; 2 uses
+  %i.bx = extractelement <2 x i1> %13, i64 0
+  %.196 = select i1 %i.bx, double 0.000000e+00, double %i.bu ; 2 uses
+  %14 = extractelement <2 x double> %i.br, i64 0
+  %15 = extractelement <2 x i1> %13, i64 1
+  br i1 %15, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.h, %bb.i, %bb.f, %bb.g
-  %.097 = phi double [ 0.000000e+00, %bb.g ], [ %7, %bb.f ], [ 0.000000e+00, %bb.i ], [ %9, %bb.h ] ; 3 uses
+  %.097 = phi double [ 0.000000e+00, %bb.g ], [ %9, %bb.f ], [ 0.000000e+00, %bb.i ], [ %14, %bb.h ] ; 3 uses
   %.2 = phi double [ %.0, %bb.g ], [ %.0, %bb.f ], [ %.196, %bb.i ], [ %.196, %bb.h ] ; 3 uses
   %i.by = fcmp olt double %.097, %.2              ; 2 uses
   %.198 = select i1 %i.by, double %.2, double %.097 ; 2 uses
@@ -540,14 +540,14 @@ bb.r:                                             ; preds = %bb.q
   %i.eo = extractelement <2 x double> %i.el, i64 1
   %i.ep = tail call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.dn)
   %i.eq = fcmp olt <2 x double> %i.ep, splat (double f0x3E112E0BE0000000) ; 2 uses
-  %foldExtExtBinop = and <2 x i1> %i.eq, %i.en
-  %or.cond100.i = extractelement <2 x i1> %foldExtExtBinop, i64 1
-  %.0.i = select i1 %or.cond100.i, double 0.000000e+00, double %i.eo ; 2 uses
-  %i.er = extractelement <2 x i1> %i.en, i64 0
-  %2 = extractelement <2 x i1> %i.eq, i64 0
-  %or.cond.i59 = select i1 %i.er, i1 %2, i1 false
-  %3 = extractelement <2 x double> %i.el, i64 0
-  br i1 %or.cond.i59, label %bb.s, label %bb.v
+  %2 = shufflevector <2 x i1> %i.eq, <2 x i1> %i.en, <2 x i32> <i32 1, i32 2>
+  %3 = shufflevector <2 x i1> %i.en, <2 x i1> %i.eq, <2 x i32> <i32 1, i32 2>
+  %4 = select <2 x i1> %2, <2 x i1> %3, <2 x i1> zeroinitializer ; 2 uses
+  %i.er = extractelement <2 x i1> %4, i64 0
+  %.0.i = select i1 %i.er, double 0.000000e+00, double %i.eo ; 2 uses
+  %5 = extractelement <2 x double> %i.el, i64 0
+  %6 = extractelement <2 x i1> %4, i64 1
+  br i1 %6, label %bb.s, label %bb.v
 
 bb.s:                                             ; preds = %bb.r
   br label %bb.v
@@ -559,20 +559,20 @@ bb.t:                                             ; preds = %bb.q
   %i.ev = extractelement <2 x double> %i.es, i64 1
   %i.ew = tail call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.dq)
   %i.ex = fcmp olt <2 x double> %i.ew, splat (double f0x3E112E0BE0000000) ; 2 uses
-  %foldExtExtBinop244 = and <2 x i1> %i.ex, %i.eu
-  %or.cond102.i = extractelement <2 x i1> %foldExtExtBinop244, i64 1
-  %.196.i = select i1 %or.cond102.i, double 0.000000e+00, double %i.ev ; 2 uses
-  %i.ey = extractelement <2 x i1> %i.eu, i64 0
-  %4 = extractelement <2 x i1> %i.ex, i64 0
-  %or.cond20.i = select i1 %i.ey, i1 %4, i1 false
-  %5 = extractelement <2 x double> %i.es, i64 0
-  br i1 %or.cond20.i, label %bb.u, label %bb.v
+  %7 = shufflevector <2 x i1> %i.ex, <2 x i1> %i.eu, <2 x i32> <i32 1, i32 2>
+  %8 = shufflevector <2 x i1> %i.eu, <2 x i1> %i.ex, <2 x i32> <i32 1, i32 2>
+  %9 = select <2 x i1> %7, <2 x i1> %8, <2 x i1> zeroinitializer ; 2 uses
+  %i.ey = extractelement <2 x i1> %9, i64 0
+  %.196.i = select i1 %i.ey, double 0.000000e+00, double %i.ev ; 2 uses
+  %10 = extractelement <2 x double> %i.es, i64 0
+  %11 = extractelement <2 x i1> %9, i64 1
+  br i1 %11, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s, %bb.r
-  %.097.i = phi double [ 0.000000e+00, %bb.s ], [ %3, %bb.r ], [ 0.000000e+00, %bb.u ], [ %5, %bb.t ] ; 3 uses
+  %.097.i = phi double [ 0.000000e+00, %bb.s ], [ %5, %bb.r ], [ 0.000000e+00, %bb.u ], [ %10, %bb.t ] ; 3 uses
   %.2.i = phi double [ %.0.i, %bb.s ], [ %.0.i, %bb.r ], [ %.196.i, %bb.u ], [ %.196.i, %bb.t ] ; 3 uses
   %i.ez = fcmp olt double %.097.i, %.2.i          ; 2 uses
   %.198.i = select i1 %i.ez, double %.2.i, double %.097.i
