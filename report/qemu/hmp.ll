@@ -202,17 +202,15 @@ bb.bq:                                            ; preds = %bb.bp, %bb.bo
   %.7.i = phi ptr [ %i.gj, %bb.bp ], [ %i.at, %bb.bo ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #21
   store ptr null, ptr %i.d, align 8, !annotation !11
-  %i.gl = call double @strtod(ptr noundef nonnull %i.ga, ptr noundef nonnull %i.d) #21 ; 7 uses
+  %i.gl = call double @strtod(ptr noundef nonnull %i.ga, ptr noundef nonnull %i.d) #21 ; 5 uses
   %i.gm = load ptr, ptr %i.d, align 8             ; 5 uses
   %i.gn = icmp eq ptr %i.gm, %i.ga
   br i1 %i.gn, label %get_double.exit.thread.i, label %bb.br
 
 bb.br:                                            ; preds = %bb.bq
-  %3 = fcmp uno double %i.gl, 0.000000e+00
-  %4 = fsub double %i.gl, %i.gl
-  %5 = fcmp une double %4, 0.000000e+00
-  %or.cond.i.i = or i1 %3, %5
-  br i1 %or.cond.i.i, label %get_double.exit.thread.i, label %bb.bs
+  %3 = call double @llvm.fabs.f64(double %i.gl)
+  %4 = fcmp ueq double %3, +inf
+  br i1 %4, label %get_double.exit.thread.i, label %bb.bs
 
 get_double.exit.thread.i:                         ; preds = %bb.br, %bb.bq
   %.str.76.sink.i = phi ptr [ @.str.76, %bb.bq ], [ @.str.77, %bb.br ]
@@ -613,6 +611,9 @@ declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_add
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #16
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.fabs.f64(double) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #16
