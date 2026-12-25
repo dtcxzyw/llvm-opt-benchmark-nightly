@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/linux/original/cgroup?download=true
-inline.NumInlined: 954
+inline.NumInlined: 953
 inline.NumDeleted: 256
 loop-unroll.NumCompletelyUnrolled: 8
 loop-unroll.NumRuntimeUnrolled: 4
@@ -205,15 +205,29 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %task_cgroup_from_root.exit.thread
-  %.pn91 = phi ptr [ %i.c, %.lr.ph ], [ %i.eu, %task_cgroup_from_root.exit.thread ] ; 8 uses
+  %.pn91 = phi ptr [ %i.c, %.lr.ph ], [ %i.eu, %task_cgroup_from_root.exit.thread ] ; 7 uses
   %.05192 = getelementptr i8, ptr %.pn91, i64 -16 ; 2 uses
-  %i.f = icmp eq ptr %.05192, @cgrp_dfl_root
+  %i.f = icmp eq ptr %.05192, @cgrp_dfl_root      ; 2 uses
   br i1 %i.f, label %4, label %.split
+
+4:                                                ; preds = %bb.c
+  %5 = load volatile i8, ptr @cgrp_dfl_visible, align 1, !range !51, !noundef !52
+  %6 = trunc nuw i8 %5 to i1
+  br i1 %6, label %7, label %task_cgroup_from_root.exit.thread
+
+7:                                                ; preds = %4
+  %8 = load volatile ptr, ptr %i.d, align 8       ; 2 uses
+  %9 = icmp eq ptr %8, @init_css_set
+  br i1 %9, label %10, label %task_cgroup_from_root.exit.thread121
 
 .split:                                           ; preds = %bb.c
   %i.g = load volatile ptr, ptr %i.d, align 8     ; 2 uses
   %i.h = icmp eq ptr %i.g, @init_css_set
-  br i1 %i.h, label %task_cgroup_from_root.exit.thread114, label %bb.d
+  br i1 %i.h, label %10, label %bb.d
+
+10:                                               ; preds = %.split, %7
+  %11 = getelementptr i8, ptr %.pn91, i64 4208
+  br label %.split57
 
 bb.d:                                             ; preds = %.split
   %i.i = getelementptr i8, ptr %i.g, i64 480      ; 2 uses
@@ -227,34 +241,19 @@ bb.e:                                             ; preds = %bb.f, %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %.017.i.i.i = getelementptr i8, ptr %.pn.i.i.i, i64 -32
-  %i.j = load ptr, ptr %.017.i.i.i, align 8       ; 3 uses
+  %i.j = load ptr, ptr %.017.i.i.i, align 8       ; 2 uses
   %i.k = getelementptr i8, ptr %i.j, i64 616
   %i.l = load ptr, ptr %i.k, align 8
   %i.m = icmp eq ptr %i.l, %.05192
-  br i1 %i.m, label %task_cgroup_from_root.exit, label %bb.e
+  br i1 %i.m, label %.split57, label %bb.e
 
-4:                                                ; preds = %bb.c
-  %5 = load volatile i8, ptr @cgrp_dfl_visible, align 1, !range !51, !noundef !52
-  %6 = trunc nuw i8 %5 to i1
-  br i1 %6, label %.split57, label %task_cgroup_from_root.exit.thread
+.split57:                                         ; preds = %bb.f, %10
+  %.3.i.i.i = phi ptr [ %11, %10 ], [ %i.j, %bb.f ] ; 4 uses
+  %i.n = icmp eq ptr %.3.i.i.i, null
+  br i1 %i.n, label %task_cgroup_from_root.exit.thread, label %task_cgroup_from_root.exit.thread114
 
-.split57:                                         ; preds = %4
-  %7 = load volatile ptr, ptr %i.d, align 8       ; 2 uses
-  %i.n = icmp eq ptr %7, @init_css_set
-  br i1 %i.n, label %.thread, label %task_cgroup_from_root.exit.thread121
-
-.thread:                                          ; preds = %.split57
-  %8 = getelementptr i8, ptr %.pn91, i64 -4
-  %9 = load i32, ptr %8, align 4
-  tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.15, i32 noundef %9) #29
-  br label %.critedge
-
-task_cgroup_from_root.exit:                       ; preds = %bb.f
-  %.not60 = icmp eq ptr %i.j, null
-  br i1 %.not60, label %task_cgroup_from_root.exit.thread, label %.preheader
-
-task_cgroup_from_root.exit.thread121:             ; preds = %.split57
-  %i.o = getelementptr i8, ptr %7, i64 128
+task_cgroup_from_root.exit.thread121:             ; preds = %7
+  %i.o = getelementptr i8, ptr %8, i64 128
   %i.p = load ptr, ptr %i.o, align 8              ; 2 uses
   %.not60123 = icmp eq ptr %i.p, null
   br i1 %.not60123, label %task_cgroup_from_root.exit.thread, label %.thread124
@@ -265,16 +264,13 @@ task_cgroup_from_root.exit.thread121:             ; preds = %.split57
   tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.15, i32 noundef %i.r) #29
   br label %.critedge
 
-task_cgroup_from_root.exit.thread114:             ; preds = %.split
-  %i.s = getelementptr i8, ptr %.pn91, i64 4208   ; 2 uses
-  %.not60116 = icmp eq ptr %i.s, null
-  br i1 %.not60116, label %task_cgroup_from_root.exit.thread, label %.preheader
+task_cgroup_from_root.exit.thread114:             ; preds = %.split57
+  %i.s = getelementptr i8, ptr %.pn91, i64 -4
+  %12 = load i32, ptr %i.s, align 4
+  tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.15, i32 noundef %12) #29
+  br i1 %i.f, label %.critedge, label %.preheader
 
-.preheader:                                       ; preds = %task_cgroup_from_root.exit, %task_cgroup_from_root.exit.thread114
-  %phi.call117120 = phi ptr [ %i.s, %task_cgroup_from_root.exit.thread114 ], [ %i.j, %task_cgroup_from_root.exit ] ; 2 uses
-  %10 = getelementptr i8, ptr %.pn91, i64 -4
-  %11 = load i32, ptr %10, align 4
-  tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.15, i32 noundef %11) #29
+.preheader:                                       ; preds = %task_cgroup_from_root.exit.thread114
   %i.t = getelementptr i8, ptr %.pn91, i64 -8     ; 14 uses
   %i.u = load i32, ptr %i.t, align 8              ; 2 uses
   %i.v = and i32 %i.u, 1
@@ -525,9 +521,9 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
   %spec.select = select i1 %i.dk, ptr @.str, ptr @.str.17
   br label %.critedge
 
-.critedge:                                        ; preds = %.critedge.loopexit, %.critedge.loopexit.thread, %.thread124, %.thread
-  %phi.call8082 = phi ptr [ getelementptr inbounds nuw (i8, ptr @cgrp_dfl_root, i64 4224), %.thread ], [ %phi.call117120, %.critedge.loopexit ], [ %i.p, %.thread124 ], [ %phi.call117120, %.critedge.loopexit.thread ] ; 3 uses
-  %.254 = phi ptr [ @.str, %.thread ], [ %spec.select, %.critedge.loopexit ], [ @.str, %.thread124 ], [ @.str.17, %.critedge.loopexit.thread ]
+.critedge:                                        ; preds = %.critedge.loopexit, %.critedge.loopexit.thread, %.thread124, %task_cgroup_from_root.exit.thread114
+  %phi.call8082 = phi ptr [ %.3.i.i.i, %task_cgroup_from_root.exit.thread114 ], [ %i.p, %.thread124 ], [ %.3.i.i.i, %.critedge.loopexit.thread ], [ %.3.i.i.i, %.critedge.loopexit ] ; 3 uses
+  %.254 = phi ptr [ @.str, %task_cgroup_from_root.exit.thread114 ], [ @.str, %.thread124 ], [ @.str.17, %.critedge.loopexit.thread ], [ %spec.select, %.critedge.loopexit ]
   %i.dl = getelementptr i8, ptr %.pn91, i64 4136  ; 2 uses
   %char0 = load i8, ptr %i.dl, align 1
   %.not62 = icmp eq i8 %char0, 0
@@ -632,7 +628,7 @@ bb.au:                                            ; preds = %bb.as, %seq_puts.ex
   tail call void @seq_putc(ptr noundef %0, i8 noundef zeroext 10) #29
   br label %task_cgroup_from_root.exit.thread
 
-task_cgroup_from_root.exit.thread:                ; preds = %bb.e, %task_cgroup_from_root.exit.thread121, %task_cgroup_from_root.exit.thread114, %task_cgroup_from_root.exit, %4, %bb.au, %bb.at
+task_cgroup_from_root.exit.thread:                ; preds = %bb.e, %task_cgroup_from_root.exit.thread121, %.split57, %4, %bb.au, %bb.at
   %i.eu = load volatile ptr, ptr %.pn91, align 16 ; 2 uses
   %.not59 = icmp eq ptr %i.eu, @cgroup_roots
   br i1 %.not59, label %cgroup_path_ns_locked.exit._crit_edge, label %bb.c, !llvm.loop !366

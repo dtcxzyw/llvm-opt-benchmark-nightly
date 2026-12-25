@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cpython/original/_threadmodule?download=true
-inline.NumInlined: 197
-inline.NumDeleted: 75
+inline.NumInlined: 198
+inline.NumDeleted: 76
 begin_hunk_0_@thread_PyThread_start_joinable_thread:bb.a
   %i.am = icmp eq i32 %i.al, 0
   br i1 %i.am, label %bb.p, label %Py_DECREF.exit17
@@ -202,6 +202,7 @@ bb.h:                                             ; preds = %bb.c, %bb.e, %bb.f,
 ; Function Attrs: nounwind uwtable
 define internal ptr @thread_excepthook(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #0 !guid !387 {
 bb.a:
+  %2 = alloca ptr, align 8                        ; 6 uses
   %i.a = alloca ptr, align 8                      ; 6 uses
   %i.b = getelementptr i8, ptr %0, i64 24
   %.val = load ptr, ptr %i.b, align 8, !tbaa !238
@@ -225,7 +226,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.i = tail call ptr @PyStructSequence_GetItem(ptr noundef %1, i64 noundef 1) #12
   %i.j = tail call ptr @PyStructSequence_GetItem(ptr noundef %1, i64 noundef 2) #12
-  %i.k = tail call ptr @PyStructSequence_GetItem(ptr noundef %1, i64 noundef 3) #12 ; 3 uses
+  %i.k = tail call ptr @PyStructSequence_GetItem(ptr noundef %1, i64 noundef 3) #12 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %i.l = call i32 @PySys_GetOptionalAttr(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 100800), ptr noundef nonnull %i.a) #12
   %i.m = icmp slt i32 %i.l, 0
@@ -236,7 +237,7 @@ bb.e:                                             ; preds = %bb.d
   %i.o = icmp eq ptr %i.n, null                   ; 2 uses
   %i.p = icmp eq ptr %i.n, @_Py_NoneStruct
   %or.cond = or i1 %i.o, %i.p
-  br i1 %or.cond, label %bb.f, label %.split
+  br i1 %or.cond, label %bb.f, label %3
 
 bb.f:                                             ; preds = %bb.e
   br i1 %i.o, label %Py_XDECREF.exit, label %bb.g
@@ -268,7 +269,7 @@ bb.j:                                             ; preds = %Py_XDECREF.exit
 
 bb.k:                                             ; preds = %bb.j
   %i.w = icmp eq ptr %i.u, @_Py_NoneStruct
-  br i1 %i.w, label %bb.l, label %.split
+  br i1 %i.w, label %bb.l, label %3
 
 bb.l:                                             ; preds = %bb.k
   %i.x = load i32, ptr %i.u, align 8, !tbaa !228  ; 2 uses
@@ -279,37 +280,144 @@ bb.m:                                             ; preds = %bb.l
   %i.y = add nsw i32 %i.x, -1                     ; 2 uses
   store i32 %i.y, ptr %i.u, align 8, !tbaa !228
   %i.z = icmp eq i32 %i.y, 0
-  br i1 %i.z, label %bb.n, label %Py_DECREF.exit21
+  br i1 %i.z, label %Py_DECREF.exit20.sink.split, label %Py_DECREF.exit21
 
-bb.n:                                             ; preds = %bb.m
-  call void @_Py_Dealloc(ptr noundef nonnull %i.u) #12
-  br label %Py_DECREF.exit21
+3:                                                ; preds = %bb.k, %bb.e
+  %4 = phi ptr [ %i.u, %bb.k ], [ %i.n, %bb.e ]   ; 7 uses
+  %5 = call i32 @PyFile_WriteString(ptr noundef nonnull @.str.50, ptr noundef %4) #12
+  %6 = icmp slt i32 %5, 0
+  br i1 %6, label %thread_excepthook_file.exit, label %bb.n
 
-.split:                                           ; preds = %bb.k, %bb.e
-  %.sink = phi ptr [ %i.n, %bb.e ], [ %i.u, %bb.k ]
-  %2 = call fastcc i32 @thread_excepthook_file(ptr noundef nonnull %.sink, ptr noundef %i.f, ptr noundef %i.i, ptr noundef %i.j, ptr noundef %i.k)
-  %i.aa = load ptr, ptr %i.a, align 8, !tbaa !246 ; 3 uses
-  %i.ab = load i32, ptr %i.aa, align 8, !tbaa !228 ; 2 uses
-  %.not.i.a = icmp sgt i32 %i.ab, -1
-  br i1 %.not.i.a, label %bb.o, label %Py_DECREF.exit
+bb.n:                                             ; preds = %3
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
+  store ptr null, ptr %2, align 8, !tbaa !246
+  %.not.i24 = icmp eq ptr %i.k, @_Py_NoneStruct
+  br i1 %.not.i24, label %.thread.i, label %7
 
-bb.o:                                             ; preds = %.split
-  %i.ac = add nsw i32 %i.ab, -1                   ; 2 uses
-  store i32 %i.ac, ptr %i.aa, align 8, !tbaa !228
-  %i.ad = icmp eq i32 %i.ac, 0
-  br i1 %i.ad, label %bb.p, label %Py_DECREF.exit
+7:                                                ; preds = %bb.n
+  %8 = call i32 @PyObject_GetOptionalAttr(ptr noundef %i.k, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 92600), ptr noundef nonnull %2) #12
+  %9 = icmp slt i32 %8, 0
+  br i1 %9, label %.critedge.i, label %10
 
-bb.p:                                             ; preds = %bb.o
+10:                                               ; preds = %7
+  %.pr.i = load ptr, ptr %2, align 8, !tbaa !246  ; 2 uses
+  %.not22.i = icmp eq ptr %.pr.i, null
+  br i1 %.not22.i, label %.thread.i, label %.split
+
+.split:                                           ; preds = %10
+  %11 = call i32 @PyFile_WriteObject(ptr noundef nonnull %.pr.i, ptr noundef %4, i32 noundef 1) #12
+  %12 = icmp slt i32 %11, 0
+  %i.aa = load ptr, ptr %2, align 8, !tbaa !246   ; 5 uses
+  %i.ab = load i32, ptr %i.aa, align 8, !tbaa !228 ; 3 uses
+  %.not.i.a = icmp sgt i32 %i.ab, -1              ; 2 uses
+  br i1 %12, label %13, label %18
+
+13:                                               ; preds = %.split
+  br i1 %.not.i.a, label %14, label %.critedge.i
+
+14:                                               ; preds = %13
+  %15 = add nsw i32 %i.ab, -1                     ; 2 uses
+  store i32 %15, ptr %i.aa, align 8, !tbaa !228
+  %16 = icmp eq i32 %15, 0
+  br i1 %16, label %17, label %.critedge.i
+
+17:                                               ; preds = %14
   call void @_Py_Dealloc(ptr noundef nonnull %i.aa) #12
-  br label %Py_DECREF.exit
+  br label %.critedge.i
 
-Py_DECREF.exit:                                   ; preds = %.split, %bb.o, %bb.p
-  %i.ae = icmp slt i32 %2, 0
+18:                                               ; preds = %.split
+  br i1 %.not.i.a, label %19, label %Py_DECREF.exit27.i
+
+19:                                               ; preds = %18
+  %20 = add nsw i32 %i.ab, -1                     ; 2 uses
+  store i32 %20, ptr %i.aa, align 8, !tbaa !228
+  %21 = icmp eq i32 %20, 0
+  br i1 %21, label %bb.p, label %Py_DECREF.exit27.i
+
+.thread.i:                                        ; preds = %10, %bb.n
+  %22 = call i64 @PyThread_get_thread_ident_ex() #12
+  %23 = call ptr (ptr, ...) @PyUnicode_FromFormat(ptr noundef nonnull @.str.51, i64 noundef %22) #12 ; 7 uses
+  %.not23.i = icmp eq ptr %23, null
+  br i1 %.not23.i, label %34, label %24
+
+24:                                               ; preds = %.thread.i
+  %25 = call i32 @PyFile_WriteObject(ptr noundef nonnull %23, ptr noundef %4, i32 noundef 1) #12
+  %26 = icmp slt i32 %25, 0
+  %27 = load i32, ptr %23, align 8, !tbaa !228    ; 3 uses
+  %.not.i24.i = icmp sgt i32 %27, -1              ; 2 uses
+  br i1 %26, label %28, label %33
+
+28:                                               ; preds = %24
+  br i1 %.not.i24.i, label %29, label %.critedge.i
+
+29:                                               ; preds = %28
+  %30 = add nsw i32 %27, -1                       ; 2 uses
+  store i32 %30, ptr %23, align 8, !tbaa !228
+  %31 = icmp eq i32 %30, 0
+  br i1 %31, label %32, label %.critedge.i
+
+32:                                               ; preds = %29
+  call void @_Py_Dealloc(ptr noundef nonnull %23) #12
+  br label %.critedge.i
+
+33:                                               ; preds = %24
+  br i1 %.not.i24.i, label %bb.o, label %Py_DECREF.exit27.i
+
+bb.o:                                             ; preds = %33
+  %i.ac = add nsw i32 %27, -1                     ; 2 uses
+  store i32 %i.ac, ptr %23, align 8, !tbaa !228
+  %i.ad = icmp eq i32 %i.ac, 0
+  br i1 %i.ad, label %bb.p, label %Py_DECREF.exit27.i
+
+34:                                               ; preds = %.thread.i
+  call void @PyErr_Clear() #12
+  %35 = call i32 @PyFile_WriteString(ptr noundef nonnull @.str.52, ptr noundef %4) #12
+  %36 = icmp slt i32 %35, 0
+  br i1 %36, label %.critedge.i, label %Py_DECREF.exit27.i
+
+bb.p:                                             ; preds = %bb.o, %19
+  %.sink.i = phi ptr [ %i.aa, %19 ], [ %23, %bb.o ]
+  call void @_Py_Dealloc(ptr noundef nonnull %.sink.i) #12
+  br label %Py_DECREF.exit27.i
+
+Py_DECREF.exit27.i:                               ; preds = %bb.p, %34, %bb.o, %33, %19, %18
+  %37 = call i32 @PyFile_WriteString(ptr noundef nonnull @.str.53, ptr noundef %4) #12
+  %38 = icmp slt i32 %37, 0
+  br i1 %38, label %.critedge.i, label %Py_DECREF.exit
+
+Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit27.i
+  call void @_PyErr_Display(ptr noundef %4, ptr noundef %i.f, ptr noundef %i.i, ptr noundef %i.j) #12
+  %39 = call i32 @_PyFile_Flush(ptr noundef %4) #12
+  %i.ae = icmp slt i32 %39, 0
   %._Py_NoneStruct = select i1 %i.ae, ptr null, ptr @_Py_NoneStruct
+  br label %.critedge.i
+
+.critedge.i:                                      ; preds = %Py_DECREF.exit, %Py_DECREF.exit27.i, %34, %32, %29, %28, %17, %14, %13, %7
+  %.1.i = phi ptr [ null, %Py_DECREF.exit27.i ], [ null, %17 ], [ null, %7 ], [ %._Py_NoneStruct, %Py_DECREF.exit ], [ null, %34 ], [ null, %13 ], [ null, %14 ], [ null, %28 ], [ null, %29 ], [ null, %32 ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #12
+  br label %thread_excepthook_file.exit
+
+thread_excepthook_file.exit:                      ; preds = %3, %.critedge.i
+  %.2.i = phi ptr [ %.1.i, %.critedge.i ], [ null, %3 ] ; 3 uses
+  %40 = load ptr, ptr %i.a, align 8, !tbaa !246   ; 3 uses
+  %41 = load i32, ptr %40, align 8, !tbaa !228    ; 2 uses
+  %.not.i = icmp sgt i32 %41, -1
+  br i1 %.not.i, label %42, label %Py_DECREF.exit21
+
+42:                                               ; preds = %thread_excepthook_file.exit
+  %43 = add nsw i32 %41, -1                       ; 2 uses
+  store i32 %43, ptr %40, align 8, !tbaa !228
+  %44 = icmp eq i32 %43, 0
+  br i1 %44, label %Py_DECREF.exit20.sink.split, label %Py_DECREF.exit21
+
+Py_DECREF.exit20.sink.split:                      ; preds = %42, %bb.m
+  %.sink = phi ptr [ %i.u, %bb.m ], [ %40, %42 ]
+  %.1.ph = phi ptr [ @_Py_NoneStruct, %bb.m ], [ %.2.i, %42 ]
+  call void @_Py_Dealloc(ptr noundef nonnull %.sink) #12
   br label %Py_DECREF.exit21
 
-Py_DECREF.exit21:                                 ; preds = %bb.n, %bb.m, %bb.l, %bb.j, %Py_XDECREF.exit, %bb.d, %Py_DECREF.exit
-  %.1 = phi ptr [ %._Py_NoneStruct, %Py_DECREF.exit ], [ null, %bb.d ], [ @_Py_NoneStruct, %Py_XDECREF.exit ], [ null, %bb.j ], [ @_Py_NoneStruct, %bb.l ], [ @_Py_NoneStruct, %bb.m ], [ @_Py_NoneStruct, %bb.n ]
+Py_DECREF.exit21:                                 ; preds = %Py_DECREF.exit20.sink.split, %42, %thread_excepthook_file.exit, %bb.m, %bb.l, %bb.j, %Py_XDECREF.exit, %bb.d
+  %.1 = phi ptr [ %.2.i, %42 ], [ null, %bb.d ], [ @_Py_NoneStruct, %Py_XDECREF.exit ], [ null, %bb.j ], [ @_Py_NoneStruct, %bb.l ], [ @_Py_NoneStruct, %bb.m ], [ %.2.i, %thread_excepthook_file.exit ], [ %.1.ph, %Py_DECREF.exit20.sink.split ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   br label %bb.q
 
@@ -712,126 +820,6 @@ declare i32 @PySys_GetOptionalAttr(ptr noundef, ptr noundef) local_unnamed_addr 
 
 declare ptr @PyObject_GetAttrString(ptr noundef, ptr noundef) local_unnamed_addr #2
 
-; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @thread_excepthook_file(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %4) unnamed_addr #0 !guid !485 {
-  %6 = alloca ptr, align 8                        ; 6 uses
-  %7 = tail call i32 @PyFile_WriteString(ptr noundef nonnull @.str.50, ptr noundef %0) #12
-  %8 = icmp slt i32 %7, 0
-  br i1 %8, label %50, label %9
-
-9:                                                ; preds = %5
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #12
-  store ptr null, ptr %6, align 8, !tbaa !246
-  %.not = icmp eq ptr %4, @_Py_NoneStruct
-  br i1 %.not, label %.thread, label %10
-
-10:                                               ; preds = %9
-  %11 = call i32 @PyObject_GetOptionalAttr(ptr noundef %4, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 92600), ptr noundef nonnull %6) #12
-  %12 = icmp slt i32 %11, 0
-  br i1 %12, label %.critedge, label %13
-
-13:                                               ; preds = %10
-  %.pr = load ptr, ptr %6, align 8, !tbaa !246    ; 2 uses
-  %.not22 = icmp eq ptr %.pr, null
-  br i1 %.not22, label %.thread, label %14
-
-14:                                               ; preds = %13
-  %15 = call i32 @PyFile_WriteObject(ptr noundef nonnull %.pr, ptr noundef %0, i32 noundef 1) #12
-  %16 = icmp slt i32 %15, 0
-  %17 = load ptr, ptr %6, align 8, !tbaa !246     ; 5 uses
-  %18 = load i32, ptr %17, align 8, !tbaa !228    ; 3 uses
-  %.not.i28 = icmp sgt i32 %18, -1                ; 2 uses
-  br i1 %16, label %19, label %24
-
-19:                                               ; preds = %14
-  br i1 %.not.i28, label %20, label %.critedge
-
-20:                                               ; preds = %19
-  %21 = add nsw i32 %18, -1                       ; 2 uses
-  store i32 %21, ptr %17, align 8, !tbaa !228
-  %22 = icmp eq i32 %21, 0
-  br i1 %22, label %23, label %.critedge
-
-23:                                               ; preds = %20
-  call void @_Py_Dealloc(ptr noundef nonnull %17) #12
-  br label %.critedge
-
-24:                                               ; preds = %14
-  br i1 %.not.i28, label %25, label %Py_DECREF.exit27
-
-25:                                               ; preds = %24
-  %26 = add nsw i32 %18, -1                       ; 2 uses
-  store i32 %26, ptr %17, align 8, !tbaa !228
-  %27 = icmp eq i32 %26, 0
-  br i1 %27, label %Py_DECREF.exit27.sink.split, label %Py_DECREF.exit27
-
-.thread:                                          ; preds = %9, %13
-  %28 = call i64 @PyThread_get_thread_ident_ex() #12
-  %29 = call ptr (ptr, ...) @PyUnicode_FromFormat(ptr noundef nonnull @.str.51, i64 noundef %28) #12 ; 7 uses
-  %.not23 = icmp eq ptr %29, null
-  br i1 %.not23, label %43, label %30
-
-30:                                               ; preds = %.thread
-  %31 = call i32 @PyFile_WriteObject(ptr noundef nonnull %29, ptr noundef %0, i32 noundef 1) #12
-  %32 = icmp slt i32 %31, 0
-  %33 = load i32, ptr %29, align 8, !tbaa !228    ; 3 uses
-  %.not.i24 = icmp sgt i32 %33, -1                ; 2 uses
-  br i1 %32, label %34, label %39
-
-34:                                               ; preds = %30
-  br i1 %.not.i24, label %35, label %.critedge
-
-35:                                               ; preds = %34
-  %36 = add nsw i32 %33, -1                       ; 2 uses
-  store i32 %36, ptr %29, align 8, !tbaa !228
-  %37 = icmp eq i32 %36, 0
-  br i1 %37, label %38, label %.critedge
-
-38:                                               ; preds = %35
-  call void @_Py_Dealloc(ptr noundef nonnull %29) #12
-  br label %.critedge
-
-39:                                               ; preds = %30
-  br i1 %.not.i24, label %40, label %Py_DECREF.exit27
-
-40:                                               ; preds = %39
-  %41 = add nsw i32 %33, -1                       ; 2 uses
-  store i32 %41, ptr %29, align 8, !tbaa !228
-  %42 = icmp eq i32 %41, 0
-  br i1 %42, label %Py_DECREF.exit27.sink.split, label %Py_DECREF.exit27
-
-43:                                               ; preds = %.thread
-  call void @PyErr_Clear() #12
-  %44 = call i32 @PyFile_WriteString(ptr noundef nonnull @.str.52, ptr noundef %0) #12
-  %45 = icmp slt i32 %44, 0
-  br i1 %45, label %.critedge, label %Py_DECREF.exit27
-
-Py_DECREF.exit27.sink.split:                      ; preds = %40, %25
-  %.sink = phi ptr [ %17, %25 ], [ %29, %40 ]
-  call void @_Py_Dealloc(ptr noundef nonnull %.sink) #12
-  br label %Py_DECREF.exit27
-
-Py_DECREF.exit27:                                 ; preds = %Py_DECREF.exit27.sink.split, %40, %39, %25, %24, %43
-  %46 = call i32 @PyFile_WriteString(ptr noundef nonnull @.str.53, ptr noundef %0) #12
-  %47 = icmp slt i32 %46, 0
-  br i1 %47, label %.critedge, label %48
-
-48:                                               ; preds = %Py_DECREF.exit27
-  call void @_PyErr_Display(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) #12
-  %49 = call i32 @_PyFile_Flush(ptr noundef %0) #12
-  %.lobit = ashr i32 %49, 31
-  br label %.critedge
-
-.critedge:                                        ; preds = %38, %35, %34, %23, %20, %19, %43, %48, %Py_DECREF.exit27, %10
-  %.1 = phi i32 [ -1, %Py_DECREF.exit27 ], [ -1, %23 ], [ -1, %10 ], [ %.lobit, %48 ], [ -1, %43 ], [ -1, %19 ], [ -1, %20 ], [ -1, %34 ], [ -1, %35 ], [ -1, %38 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #12
-  br label %50
-
-50:                                               ; preds = %5, %.critedge
-  %.2 = phi i32 [ %.1, %.critedge ], [ -1, %5 ]
-  ret i32 %.2
-}
-
 declare i32 @PyFile_WriteString(ptr noundef, ptr noundef) local_unnamed_addr #2
 
 declare i32 @PyObject_GetOptionalAttr(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
@@ -849,7 +837,7 @@ declare ptr @PyBool_FromLong(i64 noundef) local_unnamed_addr #2
 declare ptr @_PyInterpreterState_Main() local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @ThreadHandle_join(ptr noundef %0, i64 noundef %1) unnamed_addr #0 !guid !487 {
+define internal fastcc range(i32 -1, 1) i32 @ThreadHandle_join(ptr noundef %0, i64 noundef %1) unnamed_addr #0 !guid !486 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 56         ; 8 uses
   %i.b = cmpxchg ptr %i.a, i8 0, i8 1 seq_cst seq_cst, align 1
@@ -956,7 +944,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %.split.us.split
   %i.aa = tail call i32 @Py_MakePendingCalls() #12
   %i.ab = icmp slt i32 %i.aa, 0
-  br i1 %i.ab, label %.thread, label %.split.us.split, !llvm.loop !486
+  br i1 %i.ab, label %.thread, label %.split.us.split, !llvm.loop !485
 
 .split:                                           ; preds = %bb.k, %bb.o
   %.0 = phi i64 [ %i.af, %bb.o ], [ %1, %bb.k ]
@@ -977,7 +965,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.n
   %i.ag = tail call i32 @Py_MakePendingCalls() #12
   %i.ah = icmp slt i32 %i.ag, 0
-  br i1 %i.ah, label %.thread, label %.split, !llvm.loop !486
+  br i1 %i.ah, label %.thread, label %.split, !llvm.loop !485
 
 .split30.us:                                      ; preds = %.split, %.split.us.split, %.split.us.split.us
   %i.ai = getelementptr i8, ptr %0, i64 58        ; 2 uses
@@ -1010,7 +998,7 @@ declare i64 @_PyDeadline_Get(i64 noundef) local_unnamed_addr #2
 declare i32 @Py_MakePendingCalls() local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -1, 1) i32 @join_thread(ptr noundef %0) #0 !guid !488 {
+define internal range(i32 -1, 1) i32 @join_thread(ptr noundef %0) #0 !guid !487 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 56         ; 8 uses
   %i.b = cmpxchg ptr %i.a, i8 0, i8 1 seq_cst seq_cst, align 1
@@ -1115,7 +1103,7 @@ declare i32 @pthread_getname_np(i64 noundef, ptr noundef, i64 noundef) local_unn
 declare ptr @PyUnicode_DecodeFSDefault(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -1, 1) i32 @thread_module_exec(ptr noundef %0) #0 !guid !489 {
+define internal range(i32 -1, 1) i32 @thread_module_exec(ptr noundef %0) #0 !guid !488 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24
   %.val = load ptr, ptr %i.a, align 8, !tbaa !238 ; 8 uses
@@ -1251,7 +1239,7 @@ declare ptr @PyFloat_FromDouble(double noundef) local_unnamed_addr #2
 declare i32 @PyModule_AddIntConstant(ptr noundef, ptr noundef, i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal void @PyThreadHandleObject_dealloc(ptr noundef %0) #0 !guid !490 {
+define internal void @PyThreadHandleObject_dealloc(ptr noundef %0) #0 !guid !489 {
 bb.a:
   tail call void @PyObject_GC_UnTrack(ptr noundef %0) #12
   %i.a = getelementptr i8, ptr %0, i64 8
@@ -1281,7 +1269,7 @@ Py_DECREF.exit:                                   ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @PyThreadHandleObject_repr(ptr nofree noundef readonly captures(none) %0) #0 !guid !491 {
+define internal ptr @PyThreadHandleObject_repr(ptr nofree noundef readonly captures(none) %0) #0 !guid !490 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !260  ; 2 uses
@@ -1317,7 +1305,7 @@ ThreadHandle_ident.exit:                          ; preds = %_PyMutex_Lock.exit.
 declare i32 @_PyObject_VisitType(ptr noundef, ptr noundef, ptr noundef) #2
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @PyThreadHandleObject_tp_new(ptr noundef %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2) #0 !guid !492 {
+define internal ptr @PyThreadHandleObject_tp_new(ptr noundef %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2) #0 !guid !491 {
 bb.a:
   %i.a = tail call fastcc ptr @PyThreadHandleObject_new(ptr noundef %0)
   ret ptr %i.a
@@ -1326,7 +1314,7 @@ bb.a:
 declare void @PyObject_GC_UnTrack(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @PyThreadHandleObject_get_ident(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !493 {
+define internal ptr @PyThreadHandleObject_get_ident(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !492 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !260  ; 2 uses
@@ -1356,7 +1344,7 @@ ThreadHandle_ident.exit:                          ; preds = %_PyMutex_Lock.exit.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @PyThreadHandleObject_join(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #0 !guid !494 {
+define internal ptr @PyThreadHandleObject_join(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #0 !guid !493 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 5 uses
@@ -1405,7 +1393,7 @@ bb.f:                                             ; preds = %bb.a, %bb.e
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @PyThreadHandleObject_set_done(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !495 {
+define internal noundef ptr @PyThreadHandleObject_set_done(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !494 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !260  ; 4 uses
@@ -1459,7 +1447,7 @@ ThreadHandle_set_done.exit.thread4:               ; preds = %check_started.exit.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @PyThreadHandleObject_is_done(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !496 {
+define internal noundef ptr @PyThreadHandleObject_is_done(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !495 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16         ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !260
@@ -1490,7 +1478,7 @@ _PyOnceFlag_CallOnce.exit.thread:                 ; preds = %_PyOnceFlag_CallOnc
 declare i32 @_PyTime_FromSecondsObject(ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -1, 1) i32 @set_done(ptr noundef %0) #0 !guid !497 {
+define internal range(i32 -1, 1) i32 @set_done(ptr noundef %0) #0 !guid !496 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 48
   %i.b = load i32, ptr %i.a, align 8, !tbaa !342
@@ -1540,7 +1528,7 @@ set_thread_handle_state.exit:                     ; preds = %bb.f, %_PyMutex_Loc
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @lock_dealloc(ptr noundef %0) #0 !guid !498 {
+define internal void @lock_dealloc(ptr noundef %0) #0 !guid !497 {
 bb.a:
   tail call void @PyObject_GC_UnTrack(ptr noundef %0) #12
   tail call void @PyObject_ClearWeakRefs(ptr noundef %0) #12
@@ -1568,7 +1556,7 @@ Py_DECREF.exit:                                   ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @lock_repr(ptr noundef %0) #0 !guid !499 {
+define internal ptr @lock_repr(ptr noundef %0) #0 !guid !498 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load atomic i8, ptr %i.a seq_cst, align 1
@@ -1584,7 +1572,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @lock_new(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !500 {
+define internal ptr @lock_new(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !499 {
 get_thread_state_by_cls.exit:
   %i.a = tail call ptr @PyType_GetModuleByDef(ptr noundef %0, ptr noundef nonnull @thread_module) #12, !inline_history !1 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.a) ]
@@ -1661,7 +1649,7 @@ lock_new_impl.exit:                               ; preds = %bb.f, %bb.e, %.thre
 declare void @PyObject_ClearWeakRefs(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_lock_acquire_lock(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #0 !guid !501 {
+define internal ptr @_thread_lock_acquire_lock(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #0 !guid !500 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca [2 x ptr], align 16               ; 3 uses
@@ -1753,7 +1741,7 @@ bb.l:                                             ; preds = %bb.e, %bb.c, %_thre
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_lock_acquire(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #0 !guid !502 {
+define internal ptr @_thread_lock_acquire(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #0 !guid !501 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca [2 x ptr], align 16               ; 3 uses
@@ -1845,7 +1833,7 @@ bb.l:                                             ; preds = %bb.e, %bb.c, %_thre
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @_thread_lock_release_lock(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !503 {
+define internal noundef ptr @_thread_lock_release_lock(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !502 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = tail call i32 @_PyMutex_TryUnlock(ptr noundef %i.a) #12
@@ -1863,7 +1851,7 @@ _thread_lock_release_lock_impl.exit:              ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @_thread_lock_release(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !504 {
+define internal noundef ptr @_thread_lock_release(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !503 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = tail call i32 @_PyMutex_TryUnlock(ptr noundef %i.a) #12
@@ -1881,7 +1869,7 @@ _thread_lock_release_impl.exit:                   ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_lock_locked_lock(ptr nofree noundef captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !505 {
+define internal ptr @_thread_lock_locked_lock(ptr nofree noundef captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !504 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load atomic i8, ptr %i.a seq_cst, align 1
@@ -1892,7 +1880,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_lock_locked(ptr nofree noundef captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !506 {
+define internal ptr @_thread_lock_locked(ptr nofree noundef captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !505 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load atomic i8, ptr %i.a seq_cst, align 1
@@ -1903,7 +1891,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_lock___enter__(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !507 {
+define internal ptr @_thread_lock___enter__(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !506 {
 bb.a:
   %i.a = tail call i64 @_PyTime_FromSeconds(i32 noundef -1) #12
   %i.b = getelementptr i8, ptr %0, i64 16
@@ -1930,7 +1918,7 @@ _thread_lock___enter___impl.exit:                 ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @_thread_lock___exit__(ptr noundef %0, ptr nofree readnone captures(none) %1, i64 noundef %2) #0 !guid !508 {
+define internal noundef ptr @_thread_lock___exit__(ptr noundef %0, ptr nofree readnone captures(none) %1, i64 noundef %2) #0 !guid !507 {
 bb.a:
   %or.cond = icmp eq i64 %2, 3
   br i1 %or.cond, label %bb.c, label %bb.b
@@ -1957,7 +1945,7 @@ _thread_lock___exit___impl.exit:                  ; preds = %bb.d, %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define internal noundef nonnull ptr @_thread_lock__at_fork_reinit(ptr nofree noundef writeonly captures(none) initializes((16, 17)) %0, ptr nofree readnone captures(none) %1) #8 !guid !509 {
+define internal noundef nonnull ptr @_thread_lock__at_fork_reinit(ptr nofree noundef writeonly captures(none) initializes((16, 17)) %0, ptr nofree readnone captures(none) %1) #8 !guid !508 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   store i8 0, ptr %i.a, align 1
@@ -1967,7 +1955,7 @@ bb.a:
 declare i32 @PyObject_IsTrue(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @lock_acquire_parse_timeout(ptr noundef %0, i32 noundef range(i32 0, -2147483648) %1, ptr noundef nonnull initializes((0, 8)) %2) unnamed_addr #0 !guid !510 {
+define internal fastcc range(i32 -1, 1) i32 @lock_acquire_parse_timeout(ptr noundef %0, i32 noundef range(i32 0, -2147483648) %1, ptr noundef nonnull initializes((0, 8)) %2) unnamed_addr #0 !guid !509 {
 bb.a:
   %i.a = tail call i64 @_PyTime_FromSeconds(i32 noundef -1) #12 ; 3 uses
   store i64 %i.a, ptr %2, align 8, !tbaa !339
@@ -2045,7 +2033,7 @@ declare i32 @_PyArg_NoKeywords(ptr noundef, ptr noundef) local_unnamed_addr #2
 declare ptr @PyType_GetModuleByDef(ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal void @rlock_dealloc(ptr noundef %0) #0 !guid !511 {
+define internal void @rlock_dealloc(ptr noundef %0) #0 !guid !510 {
 bb.a:
   tail call void @PyObject_GC_UnTrack(ptr noundef %0) #12
   tail call void @PyObject_ClearWeakRefs(ptr noundef %0) #12
@@ -2073,7 +2061,7 @@ Py_DECREF.exit:                                   ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @rlock_repr(ptr noundef %0) #0 !guid !512 {
+define internal ptr @rlock_repr(ptr noundef %0) #0 !guid !511 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24
   %i.b = load i64, ptr %i.a, align 8, !tbaa !356
@@ -2103,7 +2091,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 declare ptr @PyType_GenericAlloc(ptr noundef, i64 noundef) #2
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @rlock_new(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !514 {
+define internal ptr @rlock_new(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !513 {
 get_thread_state_by_cls.exit:
   %i.a = tail call ptr @PyType_GetModuleByDef(ptr noundef %0, ptr noundef nonnull @thread_module) #12, !inline_history !1 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.a) ]
@@ -2163,7 +2151,7 @@ bb.d:                                             ; preds = %.thread23, %.thread
 bb.e:                                             ; preds = %bb.d, %.thread, %.thread23
   %i.s = getelementptr i8, ptr %0, i64 304
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !338
-  %i.u = tail call ptr %i.t(ptr noundef %0, i64 noundef 0) #12, !inline_history !513 ; 3 uses
+  %i.u = tail call ptr %i.t(ptr noundef %0, i64 noundef 0) #12, !inline_history !512 ; 3 uses
   %i.v = icmp eq ptr %i.u, null
   br i1 %i.v, label %rlock_new_impl.exit, label %bb.f
 
@@ -2178,7 +2166,7 @@ rlock_new_impl.exit:                              ; preds = %bb.f, %bb.e, %.thre
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_RLock_acquire(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #0 !guid !515 {
+define internal ptr @_thread_RLock_acquire(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #0 !guid !514 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca [2 x ptr], align 16               ; 3 uses
@@ -2270,7 +2258,7 @@ bb.l:                                             ; preds = %bb.e, %bb.c, %_thre
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @_thread_RLock_release(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !516 {
+define internal noundef ptr @_thread_RLock_release(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !515 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = tail call i32 @_PyRecursiveMutex_TryUnlock(ptr noundef %i.a) #12
@@ -2288,7 +2276,7 @@ _thread_RLock_release_impl.exit:                  ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_RLock_locked(ptr nofree noundef captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !517 {
+define internal ptr @_thread_RLock_locked(ptr nofree noundef captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !516 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load atomic i8, ptr %i.a seq_cst, align 1
@@ -2299,7 +2287,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_RLock__is_owned(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !518 {
+define internal ptr @_thread_RLock__is_owned(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !517 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = tail call i32 @_PyRecursiveMutex_IsLockedByCurrentThread(ptr noundef %i.a) #12
@@ -2309,7 +2297,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @_thread_RLock__acquire_restore(ptr noundef %0, ptr noundef %1) #0 !guid !519 {
+define internal noundef ptr @_thread_RLock__acquire_restore(ptr noundef %0, ptr noundef %1) #0 !guid !518 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -2339,7 +2327,7 @@ _thread_RLock__acquire_restore_impl.exit:         ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_RLock__release_save(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !520 {
+define internal ptr @_thread_RLock__release_save(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !519 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16         ; 2 uses
   %i.b = tail call i32 @_PyRecursiveMutex_IsLockedByCurrentThread(ptr noundef %i.a) #12
@@ -2368,7 +2356,7 @@ _thread_RLock__release_save_impl.exit:            ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_RLock__recursion_count(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !521 {
+define internal ptr @_thread_RLock__recursion_count(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !520 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = tail call i32 @_PyRecursiveMutex_IsLockedByCurrentThread(ptr noundef %i.a) #12
@@ -2392,7 +2380,7 @@ _thread_RLock__recursion_count_impl.exit:         ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @_thread_RLock___enter__(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !522 {
+define internal ptr @_thread_RLock___enter__(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !521 {
 bb.a:
   %i.a = tail call i64 @_PyTime_FromSeconds(i32 noundef -1) #12
   %i.b = getelementptr i8, ptr %0, i64 16
@@ -2419,7 +2407,7 @@ _thread_RLock___enter___impl.exit:                ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @_thread_RLock___exit__(ptr noundef %0, ptr nofree readnone captures(none) %1, i64 noundef %2) #0 !guid !523 {
+define internal noundef ptr @_thread_RLock___exit__(ptr noundef %0, ptr nofree readnone captures(none) %1, i64 noundef %2) #0 !guid !522 {
 bb.a:
   %or.cond = icmp eq i64 %2, 3
   br i1 %or.cond, label %bb.c, label %bb.b
@@ -2446,7 +2434,7 @@ _thread_RLock___exit___impl.exit:                 ; preds = %bb.d, %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define internal noundef nonnull ptr @_thread_RLock__at_fork_reinit(ptr nofree noundef writeonly captures(none) initializes((16, 40)) %0, ptr nofree readnone captures(none) %1) #8 !guid !524 {
+define internal noundef nonnull ptr @_thread_RLock__at_fork_reinit(ptr nofree noundef writeonly captures(none) initializes((16, 40)) %0, ptr nofree readnone captures(none) %1) #8 !guid !523 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
@@ -2472,10 +2460,10 @@ declare ptr @PyLong_FromSize_t(i64 noundef) local_unnamed_addr #2
 declare ptr @PyLong_FromLong(i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal void @localdummy_dealloc(ptr noundef %0) #0 !guid !525 {
+define internal void @localdummy_dealloc(ptr noundef %0) #0 !guid !524 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !527
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !526
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -2508,10 +2496,10 @@ Py_DECREF.exit:                                   ; preds = %bb.c, %bb.d, %bb.e
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @local_dealloc(ptr noundef %0) #0 !guid !528 {
+define internal void @local_dealloc(ptr noundef %0) #0 !guid !527 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 32
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !529
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !528
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -2546,7 +2534,7 @@ Py_DECREF.exit:                                   ; preds = %bb.c, %bb.d, %bb.e
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @local_getattro(ptr noundef %0, ptr noundef %1) #0 !guid !530 {
+define internal ptr @local_getattro(ptr noundef %0, ptr noundef %1) #0 !guid !529 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = getelementptr i8, ptr %0, i64 8          ; 2 uses
@@ -2655,7 +2643,7 @@ Py_DECREF.exit34:                                 ; preds = %bb.i, %bb.h, %bb.g,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal i32 @local_setattro(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !531 {
+define internal i32 @local_setattro(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !530 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8          ; 2 uses
   %.val21 = load ptr, ptr %i.a, align 8, !tbaa !247
@@ -2715,7 +2703,7 @@ Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit.sink
 }
 
 ; Function Attrs: nounwind uwtable
-define internal i32 @local_traverse(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) #0 !guid !532 {
+define internal i32 @local_traverse(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) #0 !guid !531 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
   %.val62 = load ptr, ptr %i.a, align 8, !tbaa !247 ; 2 uses
@@ -2780,7 +2768,7 @@ bb.l:                                             ; preds = %bb.b, %bb.d, %bb.f,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef i32 @local_clear(ptr nofree noundef captures(none) %0) #0 !guid !533 {
+define internal noundef i32 @local_clear(ptr nofree noundef captures(none) %0) #0 !guid !532 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16         ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !246  ; 4 uses
@@ -2874,7 +2862,7 @@ Py_DECREF.exit:                                   ; preds = %bb.m, %bb.l, %bb.k,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @local_new(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !534 {
+define internal ptr @local_new(ptr noundef %0, ptr noundef %1, ptr noundef %2) #0 !guid !533 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 3 uses
   %i.b = alloca ptr, align 8                      ; 3 uses
@@ -3034,7 +3022,7 @@ Py_DECREF.exit37:                                 ; preds = %.thread, %bb.w, %bb
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @_ldict(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #0 !guid !535 {
+define internal fastcc ptr @_ldict(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #0 !guid !534 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 7 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
@@ -3228,7 +3216,7 @@ declare ptr @_PyObject_GenericGetAttrWithDict(ptr noundef, ptr noundef, ptr noun
 declare i32 @PyDict_GetItemRef(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @create_localsdict(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull writeonly captures(none) %3) unnamed_addr #0 !guid !536 {
+define internal fastcc range(i32 -1, 1) i32 @create_localsdict(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull writeonly captures(none) %3) unnamed_addr #0 !guid !535 {
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_Py_tss_tstate)
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !363  ; 2 uses
@@ -3467,11 +3455,11 @@ declare i32 @PyDict_SetItem(ptr noundef, ptr noundef, ptr noundef) local_unnamed
 declare i32 @PySet_Add(ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal noundef nonnull ptr @clear_locals(ptr noundef %0, ptr noundef %1) #0 !guid !537 {
+define internal noundef nonnull ptr @clear_locals(ptr noundef %0, ptr noundef %1) #0 !guid !536 {
 bb.a:
   %i.a = tail call ptr @PyTuple_GetItem(ptr noundef %0, i64 noundef 0) #12
   %i.b = getelementptr i8, ptr %i.a, i64 16
-  %.val = load ptr, ptr %i.b, align 8, !tbaa !540 ; 10 uses
+  %.val = load ptr, ptr %i.b, align 8, !tbaa !539 ; 10 uses
   %i.c = icmp eq ptr %.val, @_Py_NoneStruct
   br i1 %i.c, label %Py_DECREF.exit, label %bb.b
 
@@ -3874,60 +3862,59 @@ begin_hunk_2_@llvm.assume
 !482 = !{i64 -6349231737655582403}
 !483 = !{i64 3003373042111359104}
 !484 = !{i64 -1703423148099581603}
-!485 = !{i64 -2485109236443208756}
-!486 = distinct !{!486, !232}
-!487 = !{i64 3776527747910997504}
-!488 = !{i64 2538626553067870554}
-!489 = !{i64 6722712418385065754}
-!490 = !{i64 3660773289473658871}
-!491 = !{i64 8111884985607258170}
-!492 = !{i64 -1146119028895551320}
-!493 = !{i64 -3808667747061528457}
-!494 = !{i64 8938952450151894488}
-!495 = !{i64 -4775294285811437419}
-!496 = !{i64 66670615551908760}
-!497 = !{i64 7357385394671670983}
-!498 = !{i64 -2660218099053736504}
-!499 = !{i64 -7157763085596557145}
-!500 = !{i64 -3782342681024104734}
-!501 = !{i64 -7704428900871257503}
-!502 = !{i64 8905414844649609098}
-!503 = !{i64 -364926725276455695}
-!504 = !{i64 3663662049856931256}
-!505 = !{i64 7782552462325581744}
-!506 = !{i64 2138005415495939719}
-!507 = !{i64 3080164895870025115}
-!508 = !{i64 -2157063544953122085}
-!509 = !{i64 -8551670874943819149}
-!510 = !{i64 3309004068786327834}
-!511 = !{i64 -8292578527297462227}
-!512 = !{i64 -1586037563653545142}
-!513 = distinct !{null}
-!514 = !{i64 3483993723082910669}
-!515 = !{i64 9170381244624730195}
-!516 = !{i64 -6675049245550859066}
-!517 = !{i64 -5640606207436273957}
-!518 = !{i64 -7004817897783838762}
-!519 = !{i64 -7006667294312894045}
-!520 = !{i64 1126640637752629843}
-!521 = !{i64 -8695257687938881159}
-!522 = !{i64 -2270165213612992675}
-!523 = !{i64 -4418150495786238594}
-!524 = !{i64 -3891984740461275068}
-!525 = !{i64 -1497110903385039012}
-!526 = !{!"", !234, i64 0, !235, i64 16}
-!527 = !{!526, !235, i64 16}
-!528 = !{i64 3819577713336653672}
-!529 = !{!358, !235, i64 32}
-!530 = !{i64 -8528766925166539314}
-!531 = !{i64 1083977828990104216}
-!532 = !{i64 5158337029857338980}
-!533 = !{i64 -5443992605364327958}
-!534 = !{i64 3683697189662619660}
-!535 = !{i64 169810641613043902}
-!536 = !{i64 -4084242673319208088}
-!537 = !{i64 -4485073856474362024}
-!538 = !{!"p1 _ZTS16_PyWeakReference", !215, i64 0}
-!539 = !{!"_PyWeakReference", !234, i64 0, !235, i64 16, !235, i64 24, !222, i64 32, !538, i64 40, !538, i64 48, !215, i64 56}
-!540 = !{!539, !235, i64 16}
+!485 = distinct !{!485, !232}
+!486 = !{i64 3776527747910997504}
+!487 = !{i64 2538626553067870554}
+!488 = !{i64 6722712418385065754}
+!489 = !{i64 3660773289473658871}
+!490 = !{i64 8111884985607258170}
+!491 = !{i64 -1146119028895551320}
+!492 = !{i64 -3808667747061528457}
+!493 = !{i64 8938952450151894488}
+!494 = !{i64 -4775294285811437419}
+!495 = !{i64 66670615551908760}
+!496 = !{i64 7357385394671670983}
+!497 = !{i64 -2660218099053736504}
+!498 = !{i64 -7157763085596557145}
+!499 = !{i64 -3782342681024104734}
+!500 = !{i64 -7704428900871257503}
+!501 = !{i64 8905414844649609098}
+!502 = !{i64 -364926725276455695}
+!503 = !{i64 3663662049856931256}
+!504 = !{i64 7782552462325581744}
+!505 = !{i64 2138005415495939719}
+!506 = !{i64 3080164895870025115}
+!507 = !{i64 -2157063544953122085}
+!508 = !{i64 -8551670874943819149}
+!509 = !{i64 3309004068786327834}
+!510 = !{i64 -8292578527297462227}
+!511 = !{i64 -1586037563653545142}
+!512 = distinct !{null}
+!513 = !{i64 3483993723082910669}
+!514 = !{i64 9170381244624730195}
+!515 = !{i64 -6675049245550859066}
+!516 = !{i64 -5640606207436273957}
+!517 = !{i64 -7004817897783838762}
+!518 = !{i64 -7006667294312894045}
+!519 = !{i64 1126640637752629843}
+!520 = !{i64 -8695257687938881159}
+!521 = !{i64 -2270165213612992675}
+!522 = !{i64 -4418150495786238594}
+!523 = !{i64 -3891984740461275068}
+!524 = !{i64 -1497110903385039012}
+!525 = !{!"", !234, i64 0, !235, i64 16}
+!526 = !{!525, !235, i64 16}
+!527 = !{i64 3819577713336653672}
+!528 = !{!358, !235, i64 32}
+!529 = !{i64 -8528766925166539314}
+!530 = !{i64 1083977828990104216}
+!531 = !{i64 5158337029857338980}
+!532 = !{i64 -5443992605364327958}
+!533 = !{i64 3683697189662619660}
+!534 = !{i64 169810641613043902}
+!535 = !{i64 -4084242673319208088}
+!536 = !{i64 -4485073856474362024}
+!537 = !{!"p1 _ZTS16_PyWeakReference", !215, i64 0}
+!538 = !{!"_PyWeakReference", !234, i64 0, !235, i64 16, !235, i64 24, !222, i64 32, !537, i64 40, !537, i64 48, !215, i64 56}
+!539 = !{!538, !235, i64 16}
 end_hunk_2

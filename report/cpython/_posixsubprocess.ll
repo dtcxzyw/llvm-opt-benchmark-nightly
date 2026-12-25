@@ -202,9 +202,8 @@ bb.d:                                             ; preds = %bb.a, %bb.c
   call void @PyOS_AfterFork_Child() #11
   br label %.split
 
-.split:                                           ; preds = %.thread, %.split33
-  %_Py_NoneStruct.sink = phi ptr [ %24, %.split33 ], [ @_Py_NoneStruct, %.thread ]
-  call fastcc void @child_exec(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8, i32 noundef %9, i32 noundef %10, i32 noundef %11, i32 noundef %12, i32 noundef %13, i32 noundef %14, i32 noundef %15, i32 noundef %16, i64 noundef %17, ptr noundef %18, i32 noundef %19, i32 noundef %20, ptr noundef %21, ptr noundef %22, i64 noundef %23, ptr noundef %_Py_NoneStruct.sink, ptr noundef %25)
+.split:                                           ; preds = %.split33, %.thread
+  call fastcc void @child_exec(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8, i32 noundef %9, i32 noundef %10, i32 noundef %11, i32 noundef %12, i32 noundef %13, i32 noundef %14, i32 noundef %15, i32 noundef %16, i64 noundef %17, ptr noundef %18, i32 noundef %19, i32 noundef %20, ptr noundef %21, ptr noundef %22, i64 noundef %23, ptr noundef %24, ptr noundef %25)
   call void @_exit(i32 noundef 255) #14
   unreachable
 }
