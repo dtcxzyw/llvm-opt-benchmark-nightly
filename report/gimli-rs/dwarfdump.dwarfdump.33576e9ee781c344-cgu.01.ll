@@ -205,17 +205,9 @@ bb.an:                                            ; preds = %bb.g
 bb.ao:                                            ; preds = %bb.h
   %i.ge = ptrtoint ptr %i.ch to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !454
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 17, ptr %4, align 8
-  %.sroa.4657.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i8 0, ptr %.sroa.4657.0..sroa_idx, align 1
-  %.sroa.5658.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 10
-  store i16 0, ptr %.sroa.5658.0..sroa_idx, align 2
-  %.sroa.6659.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %.sroa.6659.0..sroa_idx, align 4
   %.sroa.6659.sroa.4.0..sroa.6659.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.ge, ptr %.sroa.6659.sroa.4.0..sroa.6659.0..sroa_idx.sroa_idx, align 16
-  store i64 -1, ptr %0, align 16
+  store <16 x i8> <i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 -1, i8 17, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, ptr %0, align 16
   br label %bb.bo
 
 bb.ap:                                            ; preds = %bb.h

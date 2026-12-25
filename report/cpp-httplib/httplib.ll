@@ -205,16 +205,12 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit", label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i32 8, ptr %7, align 8, !tbaa !587
-  %13 = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %13, align 4, !tbaa !588
-  %14 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 0, ptr %14, align 8, !tbaa !589
+  store <4 x i32> <i32 8, i32 0, i32 0, i32 0>, ptr %7, align 8, !tbaa !204
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit"
 
 bb.d:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %8, i64 40
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !593  ; 4 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !589  ; 4 uses
   %.not45.not = icmp eq ptr %i.d, null            ; 3 uses
   br i1 %.not45.not, label %_ZNSt11unique_lockISt5mutexED2Ev.exit, label %bb.e
 
@@ -280,11 +276,11 @@ bb.k:                                             ; preds = %_ZNSt11unique_lockI
   br i1 %.not.i78, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit", label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  store i32 8, ptr %7, align 8, !tbaa !587
+  store i32 8, ptr %7, align 8, !tbaa !591
   %i.m = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %i.m, align 4, !tbaa !588
+  store i32 0, ptr %i.m, align 4, !tbaa !592
   %i.n = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %i.l, ptr %i.n, align 8, !tbaa !589
+  store i64 %i.l, ptr %i.n, align 8, !tbaa !593
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit"
 
 bb.m:                                             ; preds = %bb.f, %bb.g, %.noexc71, %bb.h, %bb.i
@@ -336,11 +332,11 @@ _ZN7httplib3tls7set_sniEPvPKcb.exit.thread:       ; preds = %bb.p, %_ZN7httplib3
   br i1 %.not.i84, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit", label %bb.q
 
 bb.q:                                             ; preds = %_ZN7httplib3tls7set_sniEPvPKcb.exit.thread
-  store i32 8, ptr %7, align 8, !tbaa !587
+  store i32 8, ptr %7, align 8, !tbaa !591
   %i.ad = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %i.ad, align 4, !tbaa !588
+  store i32 0, ptr %i.ad, align 4, !tbaa !592
   %i.ae = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %i.ac, ptr %i.ae, align 8, !tbaa !589
+  store i64 %i.ac, ptr %i.ae, align 8, !tbaa !593
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit"
 
 bb.r:                                             ; preds = %_ZN7httplib6detail13is_ip_addressERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, %_ZN7httplib3tls7set_sniEPvPKcb.exit, %_ZN7httplib6detail13is_ip_addressERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
@@ -363,11 +359,11 @@ bb.t:                                             ; preds = %bb.s
   %switch.selectcmp = icmp eq i32 %i.aj, 7
   %switch.select = select i1 %switch.selectcmp, i32 11, i32 8
   %switch.select53 = select i1 %switch.selectcmp52, i32 10, i32 %switch.select
-  store i32 %switch.select53, ptr %7, align 8, !tbaa !587
+  store i32 %switch.select53, ptr %7, align 8, !tbaa !591
   %i.ak = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 %i.aj, ptr %i.ak, align 4, !tbaa !588
+  store i32 %i.aj, ptr %i.ak, align 4, !tbaa !592
   %i.al = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %i.ai, ptr %i.al, align 8, !tbaa !589
+  store i64 %i.ai, ptr %i.al, align 8, !tbaa !593
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit87"
 
 bb.u:                                             ; preds = %bb.r
@@ -394,11 +390,11 @@ bb.w:                                             ; preds = %bb.v
   br i1 %.not.i90, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit87", label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  store i32 10, ptr %7, align 8, !tbaa !587
+  store i32 10, ptr %7, align 8, !tbaa !591
   %i.av = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %i.av, align 4, !tbaa !588
+  store i32 0, ptr %i.av, align 4, !tbaa !592
   %i.aw = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %i.au, ptr %i.aw, align 8, !tbaa !589
+  store i64 %i.au, ptr %i.aw, align 8, !tbaa !593
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit87"
 
 .thread119:                                       ; preds = %bb.u, %bb.v
@@ -423,11 +419,11 @@ _ZN7httplib3tls17get_verify_resultEPKv.exit:      ; preds = %bb.y
   br i1 %.not.i94, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit87", label %bb.z
 
 bb.z:                                             ; preds = %.critedge
-  store i32 10, ptr %7, align 8, !tbaa !587
+  store i32 10, ptr %7, align 8, !tbaa !591
   %i.ba = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %i.ba, align 4, !tbaa !588
+  store i32 0, ptr %i.ba, align 4, !tbaa !592
   %i.bb = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %.0.i93124, ptr %i.bb, align 8, !tbaa !589
+  store i64 %.0.i93124, ptr %i.bb, align 8, !tbaa !593
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit87"
 
 bb.aa:                                            ; preds = %_ZN7httplib3tls17get_verify_resultEPKv.exit
@@ -448,11 +444,11 @@ _ZN7httplib3tls13get_peer_certEPKv.exit:          ; preds = %bb.aa
   br i1 %.not.i98, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit99", label %bb.ab
 
 bb.ab:                                            ; preds = %.critedge55
-  store i32 10, ptr %7, align 8, !tbaa !587
+  store i32 10, ptr %7, align 8, !tbaa !591
   %i.bf = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %i.bf, align 4, !tbaa !588
+  store i32 0, ptr %i.bf, align 4, !tbaa !592
   %i.bg = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %i.be, ptr %i.bg, align 8, !tbaa !589
+  store i64 %i.be, ptr %i.bg, align 8, !tbaa !593
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit99"
 
 "_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit99": ; preds = %.critedge55, %bb.ab
@@ -488,11 +484,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %.not.i101, label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit102", label %bb.ae
 
 bb.ae:                                            ; preds = %.critedge57
-  store i32 11, ptr %7, align 8, !tbaa !587
-  %15 = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 0, ptr %15, align 4, !tbaa !588
-  %16 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 62, ptr %16, align 8, !tbaa !589
+  store <4 x i32> <i32 11, i32 0, i32 62, i32 0>, ptr %7, align 8, !tbaa !204
   br label %"_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit102"
 
 "_ZZN7httplib6detail24setup_client_tls_sessionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvRS9_ibllPNS0_21ClientTlsSessionErrorERKNS0_23ClientTlsSessionOptionsEENK3$_1clENS_5ErrorEim.exit102": ; preds = %.critedge57, %bb.ae
@@ -895,7 +887,7 @@ _ZN7httplib6detail10scope_exitC2EOSt8functionIFvvEE.exit: ; preds = %bb.s, %_ZNS
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 1184
   %i.ay = getelementptr inbounds nuw i8, ptr %6, i64 40
-  store ptr %i.ax, ptr %i.ay, align 8, !tbaa !593
+  store ptr %i.ax, ptr %i.ay, align 8, !tbaa !589
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #23
   store ptr null, ptr %i.d, align 8, !tbaa !220
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #23
@@ -929,14 +921,14 @@ bb.u:                                             ; preds = %_ZN7httplib6detail1
   br i1 %i.bm, label %bb.ad, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.bn = load i32, ptr %8, align 8, !tbaa !587
+  %i.bn = load i32, ptr %8, align 8, !tbaa !591
   store i32 %i.bn, ptr %2, align 4, !tbaa !300
   %i.bo = getelementptr inbounds nuw i8, ptr %8, i64 4
-  %i.bp = load i32, ptr %i.bo, align 4, !tbaa !588
+  %i.bp = load i32, ptr %i.bo, align 4, !tbaa !592
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 1160
   store i32 %i.bp, ptr %i.bq, align 8, !tbaa !890
   %i.br = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %i.bs = load i64, ptr %i.br, align 8, !tbaa !589
+  %i.bs = load i64, ptr %i.br, align 8, !tbaa !593
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 1168
   store i64 %i.bs, ptr %i.bt, align 8, !tbaa !891
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 896
@@ -1339,13 +1331,13 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ai, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.aj = load i32, ptr %6, align 8, !tbaa !587
+  %i.aj = load i32, ptr %6, align 8, !tbaa !591
   store i32 %i.aj, ptr %2, align 4, !tbaa !300
   %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 4
-  %i.al = load i32, ptr %i.ak, align 4, !tbaa !588
+  %i.al = load i32, ptr %i.ak, align 4, !tbaa !592
   store i32 %i.al, ptr %3, align 4, !tbaa !304
   %i.am = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %i.an = load i64, ptr %i.am, align 8, !tbaa !589
+  %i.an = load i64, ptr %i.am, align 8, !tbaa !593
   store i64 %i.an, ptr %4, align 8, !tbaa !214
   br label %_ZNSt10unique_ptrIN7httplib6StreamESt14default_deleteIS1_EED2Ev.exit
 
@@ -1748,19 +1740,19 @@ begin_hunk_3_@llvm.bswap.i64
 !583 = !{!582, !197, i64 0}
 !584 = !{!"p1 _ZTSSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !156, i64 0}
 !585 = !{!584, !584, i64 0}
-!586 = !{!"_ZTSN7httplib6detail21ClientTlsSessionErrorE", !165, i64 0, !153, i64 4, !181, i64 8}
-!587 = !{!586, !165, i64 0}
-!588 = !{!586, !153, i64 4}
-!589 = !{!586, !181, i64 8}
-!590 = !{!"_ZTSSt8functionIFN7httplib19SSLVerifierResponseEPvEE", !247, i64 0, !156, i64 24}
-!591 = !{!"p1 _ZTSSt5mutex", !156, i64 0}
-!592 = !{!"_ZTSN7httplib6detail23ClientTlsSessionOptionsE", !166, i64 0, !590, i64 8, !591, i64 40}
-!593 = !{!592, !591, i64 40}
+!586 = !{!"_ZTSSt8functionIFN7httplib19SSLVerifierResponseEPvEE", !247, i64 0, !156, i64 24}
+!587 = !{!"p1 _ZTSSt5mutex", !156, i64 0}
+!588 = !{!"_ZTSN7httplib6detail23ClientTlsSessionOptionsE", !166, i64 0, !586, i64 8, !587, i64 40}
+!589 = !{!588, !587, i64 40}
+!590 = !{!"_ZTSN7httplib6detail21ClientTlsSessionErrorE", !165, i64 0, !153, i64 4, !181, i64 8}
+!591 = !{!590, !165, i64 0}
+!592 = !{!590, !153, i64 4}
+!593 = !{!590, !181, i64 8}
 !594 = !{!"_ZTSN7httplib3tls9ErrorCodeE", !152, i64 0}
 !595 = !{!"_ZTSN7httplib3tls8TlsErrorE", !594, i64 0, !181, i64 8, !153, i64 16}
 !596 = !{!595, !594, i64 0}
 !597 = !{!595, !181, i64 8}
-!598 = !{!592, !166, i64 0}
+!598 = !{!588, !166, i64 0}
 !599 = !{!"p1 _ZTS6bio_st", !156, i64 0}
 !600 = !{!599, !599, i64 0}
 !601 = !{!"_ZTSN7httplib6detail26insertion_ordered_multimapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8equal_toIS7_EE10iterator_tIKSt4pairIS7_S7_EEE", !232, i64 0, !181, i64 8, !181, i64 16, !181, i64 24}
@@ -2089,7 +2081,7 @@ begin_hunk_3_@llvm.bswap.i64
 !924 = !{!"_ZTSZN7httplib10ClientImpl15process_requestERNS_6StreamERNS_7RequestERNS_8ResponseEbRNS_5ErrorEE3$_2", !786, i64 0, !432, i64 8, !156, i64 16, !291, i64 24}
 !925 = !{!924, !291, i64 24}
 !926 = !{!"_ZTSSt9once_flag", !153, i64 0}
-!927 = !{!"_ZTSN7httplib9SSLClientE", !868, i64 0, !156, i64 1176, !271, i64 1184, !926, i64 1224, !166, i64 1228, !590, i64 1232}
+!927 = !{!"_ZTSN7httplib9SSLClientE", !868, i64 0, !156, i64 1176, !271, i64 1184, !926, i64 1224, !166, i64 1228, !586, i64 1232}
 !928 = !{!927, !156, i64 1176}
 !929 = !{!832, !166, i64 744}
 !930 = !{!"p1 _ZTSSt10unique_ptrIN7httplib6detail10compressorESt14default_deleteIS2_EE", !156, i64 0}
@@ -2492,7 +2484,7 @@ begin_hunk_4_@llvm.bswap.i64
 !1964 = !{!1912}
 !1965 = distinct !{!1965, !256}
 !1966 = distinct !{null}
-!1967 = !{!590, !156, i64 24}
+!1967 = !{!586, !156, i64 24}
 !1968 = distinct !{!1968, !256}
 !1969 = distinct !{!1969, i1 true, !"_ZNK7httplib7Request16get_header_valueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcm"}
 !1970 = distinct !{!1970, !1969, !"_ZNK7httplib7Request16get_header_valueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcm: argument 0"}
@@ -2698,8 +2690,8 @@ begin_hunk_4_@llvm.bswap.i64
 !2170 = distinct !{!2170, !256}
 !2171 = distinct !{!2171, !256}
 !2172 = distinct !{null, null, ptr @_ZNSt14_Function_baseD2Ev}
-!2173 = !{!"_ZTSSt11unique_lockISt5mutexE", !591, i64 0, !166, i64 8}
-!2174 = !{!2173, !591, i64 0}
+!2173 = !{!"_ZTSSt11unique_lockISt5mutexE", !587, i64 0, !166, i64 8}
+!2174 = !{!2173, !587, i64 0}
 !2175 = !{!2173, !166, i64 8}
 !2176 = distinct !{!2176, i1 true, !"_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm"}
 !2177 = distinct !{!2177, !2176, !"_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm: argument 0"}

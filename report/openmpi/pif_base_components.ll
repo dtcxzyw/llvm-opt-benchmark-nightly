@@ -41,18 +41,10 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 144
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(257) %i.a, i8 0, i64 257, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 404
-  store i32 -1, ptr %i.b, align 4, !tbaa !26
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 408
-  store i16 -1, ptr %1, align 8, !tbaa !27
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 410
-  store i16 0, ptr %2, align 2, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 412
-  store i32 0, ptr %3, align 4, !tbaa !29
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 416
-  store i32 0, ptr %4, align 8, !tbaa !30
+  store <8 x i16> <i16 -1, i16 -1, i16 -1, i16 0, i16 0, i16 0, i16 0, i16 0>, ptr %i.b, align 4, !tbaa !23
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 424
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 568
-  store i32 0, ptr %i.d, align 8, !tbaa !31
+  store i32 0, ptr %i.d, align 8, !tbaa !27
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(142) %i.c, i8 0, i64 142, i1 false)
   ret void
 }
@@ -60,7 +52,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal noundef i32 @pmix_pif_base_register(i32 %0) #1 {
 bb.a:
-  store i8 0, ptr @pmix_if_do_not_resolve, align 1, !tbaa !33
+  store i8 0, ptr @pmix_if_do_not_resolve, align 1, !tbaa !29
   %i.a = tail call i32 @pmix_mca_base_framework_var_register(ptr noundef nonnull @pmix_pif_base_framework, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4, i32 noundef 7, ptr noundef nonnull @pmix_if_do_not_resolve) #9 ; 0 uses
   ret i32 0
 }
@@ -74,7 +66,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   store i1 true, ptr @frameopen, align 1
   %i.a = load i32, ptr @pmix_class_init_epoch, align 4, !tbaa !16
-  %i.b = load i32, ptr getelementptr inbounds nuw (i8, ptr @pmix_list_t_class, i64 32), align 8, !tbaa !36
+  %i.b = load i32, ptr getelementptr inbounds nuw (i8, ptr @pmix_list_t_class, i64 32), align 8, !tbaa !32
   %.not = icmp eq i32 %i.a, %i.b
   br i1 %.not, label %bb.d, label %bb.c
 
@@ -86,7 +78,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store ptr @pmix_list_t_class, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 40), align 8, !tbaa !19
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 48), align 8, !tbaa !20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 56), i8 0, i64 64, i1 false), !tbaa !21
-  %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_list_t_class, i64 40), align 8, !tbaa !37 ; 2 uses
+  %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_list_t_class, i64 40), align 8, !tbaa !33 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !21   ; 2 uses
   %.not1.i = icmp eq ptr %i.d, null
   br i1 %.not1.i, label %pmix_obj_run_constructors.exit, label %.lr.ph.i
@@ -94,11 +86,11 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 .lr.ph.i:                                         ; preds = %bb.d, %.lr.ph.i
   %i.e = phi ptr [ %i.g, %.lr.ph.i ], [ %i.d, %bb.d ]
   %.02.i = phi ptr [ %i.f, %.lr.ph.i ], [ %i.c, %bb.d ]
-  tail call void %i.e(ptr noundef nonnull @pmix_if_list) #9, !inline_history !34
+  tail call void %i.e(ptr noundef nonnull @pmix_if_list) #9, !inline_history !30
   %i.f = getelementptr inbounds nuw i8, ptr %.02.i, i64 8 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !21   ; 2 uses
   %.not.i = icmp eq ptr %i.g, null
-  br i1 %.not.i, label %pmix_obj_run_constructors.exit, label %.lr.ph.i, !llvm.loop !35
+  br i1 %.not.i, label %pmix_obj_run_constructors.exit, label %.lr.ph.i, !llvm.loop !31
 
 pmix_obj_run_constructors.exit:                   ; preds = %.lr.ph.i, %bb.d
   %i.h = tail call i32 @pmix_mca_base_framework_components_open(ptr noundef nonnull @pmix_pif_base_framework, i32 noundef %0) #9
@@ -117,23 +109,23 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   store i1 false, ptr @frameopen, align 1
-  %i.a = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !43
+  %i.a = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !39
   %i.b = icmp eq i64 %i.a, 0
   br i1 %i.b, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.g
-  %i.c = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !43
+  %i.c = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !39
   %i.d = add i64 %i.c, -1
-  store volatile i64 %i.d, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !43
-  %i.e = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 240), align 8, !tbaa !44 ; 11 uses
+  store volatile i64 %i.d, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !39
+  %i.e = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 240), align 8, !tbaa !40 ; 11 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 128
-  %i.g = load volatile ptr, ptr %i.f, align 8, !tbaa !45
+  %i.g = load volatile ptr, ptr %i.f, align 8, !tbaa !41
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 120 ; 2 uses
-  %i.i = load volatile ptr, ptr %i.h, align 8, !tbaa !46
+  %i.i = load volatile ptr, ptr %i.h, align 8, !tbaa !42
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 128
-  store volatile ptr %i.g, ptr %i.j, align 8, !tbaa !45
-  %i.k = load volatile ptr, ptr %i.h, align 8, !tbaa !46
-  store ptr %i.k, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 240), align 8, !tbaa !44
+  store volatile ptr %i.g, ptr %i.j, align 8, !tbaa !41
+  %i.k = load volatile ptr, ptr %i.h, align 8, !tbaa !42
+  store ptr %i.k, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 240), align 8, !tbaa !40
   %i.l = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.e) #9
   %i.m = icmp eq i32 %i.l, 35
   br i1 %i.m, label %bb.c, label %pmix_obj_update.exit
@@ -158,7 +150,7 @@ bb.d:                                             ; preds = %pmix_obj_update.exi
   %i.t = getelementptr inbounds nuw i8, ptr %i.e, i64 40
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !19
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 48
-  %i.w = load ptr, ptr %i.v, align 8, !tbaa !47   ; 2 uses
+  %i.w = load ptr, ptr %i.v, align 8, !tbaa !43   ; 2 uses
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !21   ; 2 uses
   %.not6.i = icmp eq ptr %i.x, null
   br i1 %.not6.i, label %pmix_obj_run_destructors.exit, label %.lr.ph.i
@@ -166,21 +158,21 @@ bb.d:                                             ; preds = %pmix_obj_update.exi
 .lr.ph.i:                                         ; preds = %bb.d, %.lr.ph.i
   %i.y = phi ptr [ %i.aa, %.lr.ph.i ], [ %i.x, %bb.d ]
   %.07.i = phi ptr [ %i.z, %.lr.ph.i ], [ %i.w, %bb.d ]
-  tail call void %i.y(ptr noundef nonnull %i.e) #9, !inline_history !38
+  tail call void %i.y(ptr noundef nonnull %i.e) #9, !inline_history !34
   %i.z = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !21  ; 2 uses
   %.not.i = icmp eq ptr %i.aa, null
-  br i1 %.not.i, label %pmix_obj_run_destructors.exit, label %.lr.ph.i, !llvm.loop !39
+  br i1 %.not.i, label %pmix_obj_run_destructors.exit, label %.lr.ph.i, !llvm.loop !35
 
 pmix_obj_run_destructors.exit:                    ; preds = %.lr.ph.i, %bb.d
   %i.ab = getelementptr inbounds nuw i8, ptr %i.e, i64 96
-  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !48 ; 2 uses
+  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !44 ; 2 uses
   %.not8 = icmp eq ptr %i.ac, null
   br i1 %.not8, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %pmix_obj_run_destructors.exit
   %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 56
-  tail call void %i.ac(ptr noundef nonnull %i.ad, ptr noundef nonnull %i.e) #9, !inline_history !40
+  tail call void %i.ac(ptr noundef nonnull %i.ad, ptr noundef nonnull %i.e) #9, !inline_history !36
   br label %bb.g
 
 bb.f:                                             ; preds = %pmix_obj_run_destructors.exit
@@ -188,14 +180,14 @@ bb.f:                                             ; preds = %pmix_obj_run_destru
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f, %pmix_obj_update.exit
-  %i.ae = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !43
+  %i.ae = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 264), align 8, !tbaa !39
   %i.af = icmp eq i64 %i.ae, 0
-  br i1 %i.af, label %._crit_edge, label %.lr.ph, !llvm.loop !41
+  br i1 %i.af, label %._crit_edge, label %.lr.ph, !llvm.loop !37
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.b
   %i.ag = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_if_list, i64 40), align 8, !tbaa !19
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 48
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !47 ; 2 uses
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !43 ; 2 uses
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !21 ; 2 uses
   %.not6.i9 = icmp eq ptr %i.aj, null
   br i1 %.not6.i9, label %pmix_obj_run_destructors.exit13, label %.lr.ph.i10
@@ -203,11 +195,11 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %pmix_
 .lr.ph.i10:                                       ; preds = %._crit_edge, %.lr.ph.i10
   %i.ak = phi ptr [ %i.am, %.lr.ph.i10 ], [ %i.aj, %._crit_edge ]
   %.07.i11 = phi ptr [ %i.al, %.lr.ph.i10 ], [ %i.ai, %._crit_edge ]
-  tail call void %i.ak(ptr noundef nonnull @pmix_if_list) #9, !inline_history !38
+  tail call void %i.ak(ptr noundef nonnull @pmix_if_list) #9, !inline_history !34
   %i.al = getelementptr inbounds nuw i8, ptr %.07.i11, i64 8 ; 2 uses
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !21 ; 2 uses
   %.not.i12 = icmp eq ptr %i.am, null
-  br i1 %.not.i12, label %pmix_obj_run_destructors.exit13, label %.lr.ph.i10, !llvm.loop !39
+  br i1 %.not.i12, label %pmix_obj_run_destructors.exit13, label %.lr.ph.i10, !llvm.loop !35
 
 pmix_obj_run_destructors.exit13:                  ; preds = %.lr.ph.i10, %._crit_edge
   %i.an = tail call i32 @pmix_mca_base_framework_components_close(ptr noundef nonnull @pmix_pif_base_framework, ptr noundef null) #9
@@ -288,30 +280,26 @@ attributes #12 = { noreturn nounwind }
 !20 = !{!12, !5, i64 48}
 !21 = !{!8, !8, i64 0}
 !22 = !{!"llvm.loop.mustprogress"}
-!23 = !{!"short", !4, i64 0}
-!24 = !{!"sockaddr_storage", !23, i64 0, !4, i64 2, !15, i64 120}
-!25 = !{!"pmix_pif_t", !14, i64 0, !4, i64 144, !5, i64 404, !23, i64 408, !23, i64 410, !5, i64 412, !5, i64 416, !24, i64 424, !5, i64 552, !5, i64 556, !4, i64 560, !5, i64 568}
-!26 = !{!25, !5, i64 404}
-!27 = !{!25, !23, i64 408}
-!28 = !{!25, !23, i64 410}
-!29 = !{!25, !5, i64 412}
-!30 = !{!25, !5, i64 416}
-!31 = !{!25, !5, i64 568}
-!32 = !{!"_Bool", !4, i64 0}
-!33 = !{!32, !32, i64 0}
+!23 = !{!4, !4, i64 0}
+!24 = !{!"short", !4, i64 0}
+!25 = !{!"sockaddr_storage", !24, i64 0, !4, i64 2, !15, i64 120}
+!26 = !{!"pmix_pif_t", !14, i64 0, !4, i64 144, !5, i64 404, !24, i64 408, !24, i64 410, !5, i64 412, !5, i64 416, !25, i64 424, !5, i64 552, !5, i64 556, !4, i64 560, !5, i64 568}
+!27 = !{!26, !5, i64 568}
+!28 = !{!"_Bool", !4, i64 0}
+!29 = !{!28, !28, i64 0}
+!30 = distinct !{null}
+!31 = distinct !{!31, !22}
+!32 = !{!18, !5, i64 32}
+!33 = !{!18, !10, i64 40}
 !34 = distinct !{null}
 !35 = distinct !{!35, !22}
-!36 = !{!18, !5, i64 32}
-!37 = !{!18, !10, i64 40}
-!38 = distinct !{null}
-!39 = distinct !{!39, !22}
-!40 = distinct !{null}
-!41 = distinct !{!41, !22}
-!42 = !{!"pmix_list_t", !12, i64 0, !14, i64 120, !15, i64 264}
-!43 = !{!42, !15, i64 264}
-!44 = !{!42, !13, i64 240}
-!45 = !{!14, !13, i64 128}
-!46 = !{!14, !13, i64 120}
-!47 = !{!18, !10, i64 48}
-!48 = !{!12, !8, i64 96}
+!36 = distinct !{null}
+!37 = distinct !{!37, !22}
+!38 = !{!"pmix_list_t", !12, i64 0, !14, i64 120, !15, i64 264}
+!39 = !{!38, !15, i64 264}
+!40 = !{!38, !13, i64 240}
+!41 = !{!14, !13, i64 128}
+!42 = !{!14, !13, i64 120}
+!43 = !{!18, !10, i64 48}
+!44 = !{!12, !8, i64 96}
 end_hunk_0

@@ -205,16 +205,12 @@ bb.cw:                                            ; preds = %bb.ca
 
 bb.cx:                                            ; preds = %._crit_edge378.i.i, %bb.cb
   %i.pv = phi ptr [ %.pre.i.i, %._crit_edge378.i.i ], [ %i.mp, %bb.cb ] ; 2 uses
-  %i.pw = getelementptr inbounds nuw [32 x i8], ptr %i.pv, i64 %i.mq ; 5 uses
+  %i.pw = getelementptr inbounds nuw [32 x i8], ptr %i.pv, i64 %i.mq ; 3 uses
   store i64 0, ptr %i.pw, align 8, !noalias !112407
-  %.sroa.4.0..sroa_idx.i97.i.i = getelementptr inbounds nuw i8, ptr %i.pw, i64 8
-  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx.i97.i.i, align 8, !noalias !112408
-  %.sroa.6.8..sroa.4.0..sroa_idx.i97.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.pw, i64 16
-  store i64 0, ptr %.sroa.6.8..sroa.4.0..sroa_idx.i97.sroa_idx.i.i, align 8, !noalias !112408
-  %.sroa.516.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.pw, i64 24
-  store i32 -1, ptr %.sroa.516.0..sroa_idx.i.i.i, align 8, !noalias !112407
-  %.sroa.617.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.pw, i64 28
-  store i32 -1, ptr %.sroa.617.0..sroa_idx.i.i.i, align 4, !noalias !112407
+  %.sroa.516.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.pw, i64 8
+  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.516.0..sroa_idx.i.i.i, align 8, !noalias !112408
+  %.sroa.617.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.pw, i64 16
+  store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %.sroa.617.0..sroa_idx.i.i.i, align 8, !noalias !112408
   %i.px = add nuw nsw i64 %i.mq, 1                ; 3 uses
   store i64 %i.px, ptr %.sroa.7.0..sroa_idx.i.i.i, align 8, !alias.scope !112379, !noalias !112367
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.sroa.0.0.copyload.i.i) ]

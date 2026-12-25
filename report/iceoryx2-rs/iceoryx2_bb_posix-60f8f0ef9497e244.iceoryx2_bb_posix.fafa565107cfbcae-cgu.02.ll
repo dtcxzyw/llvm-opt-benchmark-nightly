@@ -204,11 +204,7 @@ bb.d:                                             ; preds = %bb.a
   call void @_RNvCsjTb8cw1cD0P_12iceoryx2_log24___internal_print_log_msg(i8 noundef 1, ptr noundef nonnull @1, ptr noundef nonnull %i.b, ptr noundef nonnull @50, ptr noundef nonnull %i.a) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 13, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %3, align 4
-  store i64 2, ptr %0, align 8
+  store <4 x i32> <i32 2, i32 0, i32 13, i32 0>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   br label %bb.c
 
@@ -611,11 +607,7 @@ bb.al:                                            ; preds = %bb.ak
   call void @_RNvCsjTb8cw1cD0P_12iceoryx2_log24___internal_print_log_msg(i8 noundef 1, ptr noundef nonnull @1, ptr noundef nonnull %i.ap, ptr noundef nonnull @69, ptr noundef nonnull %i.ao) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ao)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ap)
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 13, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %5, align 4
-  store i64 -1, ptr %0, align 8
+  store <4 x i32> <i32 -1, i32 -1, i32 13, i32 0>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aq)
   br label %bb.an
 
@@ -656,11 +648,7 @@ bb.ao:                                            ; preds = %bb.am
   call void @_RNvCsjTb8cw1cD0P_12iceoryx2_log24___internal_print_log_msg(i8 noundef 1, ptr noundef nonnull @1, ptr noundef nonnull %i.am, ptr noundef nonnull @70, ptr noundef nonnull %i.al) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.al)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am)
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 13, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %7, align 4
-  store i64 -1, ptr %0, align 8
+  store <4 x i32> <i32 -1, i32 -1, i32 13, i32 0>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.an)
   br label %bb.an
 
@@ -697,11 +685,7 @@ bb.aq:                                            ; preds = %bb.ap
   call void @_RNvCsjTb8cw1cD0P_12iceoryx2_log24___internal_print_log_msg(i8 noundef 1, ptr noundef nonnull @1, ptr noundef nonnull %i.ag, ptr noundef nonnull @73, ptr noundef nonnull %i.af) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.af)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag)
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 13, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %9, align 4
-  store i64 -1, ptr %0, align 8
+  store <4 x i32> <i32 -1, i32 -1, i32 13, i32 0>, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ah)
   br label %bb.an
 

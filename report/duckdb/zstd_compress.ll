@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 ; Function Attrs: mustprogress uwtable
 define noundef ptr @_ZN11duckdb_zstd20ZSTD_initStaticCDictEPvmPKvmNS_21ZSTD_dictLoadMethod_eENS_22ZSTD_dictContentType_eENS_26ZSTD_compressionParametersE(ptr noundef %0, i64 noundef %1, ptr noundef %2, i64 noundef %3, i32 noundef %4, i32 noundef %5, ptr nofree noundef readonly byval(%"struct.duckdb_zstd::ZSTD_compressionParameters") align 8 captures(none) %6) local_unnamed_addr #2 !guid !505 {
 _ZN11duckdb_zstdL30ZSTD_resolveRowMatchFinderModeENS_18ZSTD_paramSwitch_eEPKNS_26ZSTD_compressionParametersE.exit:
-  %7 = alloca %"struct.duckdb_zstd::ZSTD_CCtx_params_s", align 8 ; 9 uses
+  %7 = alloca %"struct.duckdb_zstd::ZSTD_CCtx_params_s", align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.b = load i32, ptr %i.a, align 8, !tbaa !123
   %i.c = add i32 %i.b, -6
@@ -291,14 +291,10 @@ bb.c:                                             ; preds = %bb.b
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 6068
   store i32 0, ptr %i.am, align 4, !tbaa !253
   store i64 %.sroa.032.sroa.0.4.insert.shift, ptr %7, align 8
-  %.sroa.032.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store <6 x i32> %.sroa.032.sroa.5.4.copyload, ptr %.sroa.032.sroa.5.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 32
-  store i32 1, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !17
-  %.sroa.633.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 36
-  store i64 0, ptr %.sroa.633.0..sroa_idx, align 4, !tbaa !17
-  %.sroa.634.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 44
-  store i32 0, ptr %.sroa.634.0..sroa_idx, align 4, !tbaa !17
+  %.sroa.633.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store <6 x i32> %.sroa.032.sroa.5.4.copyload, ptr %.sroa.633.0..sroa_idx, align 8
+  %.sroa.634.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 32
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %.sroa.634.0..sroa_idx, align 8, !tbaa !17
   %.sroa.735.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 144
   store i32 %.0.i, ptr %.sroa.735.0..sroa_idx, align 8, !tbaa !157
   %i.an = tail call fastcc noundef i64 @_ZN11duckdb_zstdL23ZSTD_initCDict_internalEPNS_12ZSTD_CDict_sEPKvmNS_21ZSTD_dictLoadMethod_eENS_22ZSTD_dictContentType_eENS_18ZSTD_CCtx_params_sE(ptr noundef nonnull %0, ptr noundef %2, i64 noundef %3, i32 noundef %4, i32 noundef %5, ptr noundef nonnull byval(%"struct.duckdb_zstd::ZSTD_CCtx_params_s") align 8 %7)
@@ -701,16 +697,12 @@ _ZN11duckdb_zstdL26ZSTD_cwksp_reserve_alignedEPNS_10ZSTD_cwkspEm.exit223: ; pred
   store ptr %.0.i.i218, ptr %i.hu, align 8, !tbaa !297
   %i.hv = getelementptr inbounds nuw i8, ptr %0, i64 3152
   store i64 %i.aq, ptr %i.hv, align 8, !tbaa !298
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1064
-  store i64 0, ptr %6, align 8
   %i.hw = getelementptr inbounds nuw i8, ptr %0, i64 1040
   store ptr @.str, ptr %i.hw, align 8, !tbaa !234
   %i.hx = getelementptr inbounds nuw i8, ptr %0, i64 1048
   store ptr @.str, ptr %i.hx, align 8, !tbaa !231
   %i.hy = getelementptr inbounds nuw i8, ptr %0, i64 1056
-  store i32 2, ptr %i.hy, align 8, !tbaa !233
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 1060
-  store i32 2, ptr %7, align 4, !tbaa !232
+  store <4 x i32> <i32 2, i32 2, i32 0, i32 0>, ptr %i.hy, align 8
   store ptr getelementptr inbounds nuw (i8, ptr @.str, i64 2), ptr %i.gr, align 8, !tbaa !230
   %i.hz = getelementptr inbounds nuw i8, ptr %0, i64 1080
   store i32 0, ptr %i.hz, align 8, !tbaa !598

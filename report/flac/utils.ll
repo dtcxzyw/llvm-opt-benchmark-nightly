@@ -202,16 +202,14 @@ bb.e:                                             ; preds = %bb.d, %bb.a
 define dso_local range(i32 0, 2) i32 @flac__utils_parse_skip_until_specification(ptr noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %1) local_unnamed_addr #12 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
-  store i32 0, ptr %1, align 8, !tbaa !18
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 3 uses
-  store i32 1, ptr %i.b, align 4, !tbaa !19
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
-  store i64 0, ptr %i.c, align 8, !tbaa !20
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
+  store <4 x i32> <i32 0, i32 1, i32 0, i32 0>, ptr %1, align 8, !tbaa !17
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %bb.p, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load i8, ptr %0, align 1, !tbaa !20      ; 3 uses
+  %i.d = load i8, ptr %0, align 1, !tbaa !17      ; 3 uses
   %.not32.not = icmp eq i8 %i.d, 45               ; 2 uses
   switch i8 %i.d, label %bb.c [
     i8 45, label %thread-pre-split
@@ -219,9 +217,9 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 thread-pre-split:                                 ; preds = %bb.b, %bb.b
-  store i32 1, ptr %1, align 8, !tbaa !18
+  store i32 1, ptr %1, align 8, !tbaa !19
   %.025.ph = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
-  %.pr = load i8, ptr %.025.ph, align 1, !tbaa !20
+  %.pr = load i8, ptr %.025.ph, align 1, !tbaa !17
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %thread-pre-split
@@ -263,22 +261,22 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %.1.i = phi i64 [ %i.m, %bb.e ], [ %i.q, %bb.f ] ; 4 uses
-  %.pr.i = load i8, ptr %i.h, align 1, !tbaa !20  ; 2 uses
+  %.pr.i = load i8, ptr %i.h, align 1, !tbaa !17  ; 2 uses
   %.not.i = icmp eq i8 %.pr.i, 0
   br i1 %.not.i, label %local__parse_uint64_.exit, label %.preheader.i, !llvm.loop !28
 
 local__parse_uint64_.exit:                        ; preds = %bb.g
-  store i32 1, ptr %i.b, align 4, !tbaa !19
+  store i32 1, ptr %i.b, align 4, !tbaa !20
   %i.r = icmp slt i64 %.1.i, 0
   br i1 %i.r, label %bb.p, label %bb.h
 
 bb.h:                                             ; preds = %local__parse_uint64_.exit
-  store i64 %.1.i, ptr %i.c, align 8, !tbaa !20
+  store i64 %.1.i, ptr %i.c, align 8, !tbaa !17
   br i1 %.not32.not, label %bb.i, label %bb.p
 
 bb.i:                                             ; preds = %bb.h
   %i.s = sub nsw i64 0, %.1.i
-  store i64 %i.s, ptr %i.c, align 8, !tbaa !20
+  store i64 %i.s, ptr %i.c, align 8, !tbaa !17
   br label %bb.p
 
 bb.j:                                             ; preds = %.preheader.i, %bb.e
@@ -292,7 +290,7 @@ bb.k:                                             ; preds = %bb.j
   %i.v = getelementptr inbounds nuw i8, ptr %.025, i64 1
   %i.w = add nsw i32 %i.u, -48                    ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %.025, i64 2 ; 2 uses
-  %i.y = load i8, ptr %i.v, align 1, !tbaa !20    ; 2 uses
+  %i.y = load i8, ptr %i.v, align 1, !tbaa !17    ; 2 uses
   %.not31.i = icmp eq i8 %i.y, 58
   br i1 %.not31.i, label %._crit_edge.i, label %.lr.ph.i
 
@@ -309,7 +307,7 @@ bb.l:                                             ; preds = %.lr.ph.i
   %i.ad = zext nneg i8 %i.ab to i32
   %i.ae = add i32 %i.ac, %i.ad                    ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.aa, i64 1 ; 2 uses
-  %i.ag = load i8, ptr %i.aa, align 1, !tbaa !20  ; 2 uses
+  %i.ag = load i8, ptr %i.aa, align 1, !tbaa !17  ; 2 uses
   %.not.i35 = icmp eq i8 %i.ag, 58
   br i1 %.not.i35, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !29
 
@@ -331,16 +329,16 @@ bb.m:                                             ; preds = %._crit_edge.i
   br i1 %i.ao, label %.critedge, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.ap = load i8, ptr %i.an, align 1, !tbaa !20
+  %i.ap = load i8, ptr %i.an, align 1, !tbaa !17
   %.not28.i = icmp eq i8 %i.ap, 0
   br i1 %.not28.i, label %bb.o, label %.critedge
 
 bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
-  store i32 0, ptr %i.b, align 4, !tbaa !19
+  store i32 0, ptr %i.b, align 4, !tbaa !20
   %i.aq = fneg double %i.am
   %storemerge = select i1 %.not32.not, double %i.aq, double %i.am
-  store double %storemerge, ptr %i.c, align 8, !tbaa !20
+  store double %storemerge, ptr %i.c, align 8, !tbaa !17
   br label %bb.p
 
 .critedge:                                        ; preds = %.lr.ph.i, %bb.j, %bb.m, %._crit_edge.i, %bb.n, %.thread
@@ -356,18 +354,18 @@ bb.p:                                             ; preds = %bb.a, %bb.h, %bb.i,
 define dso_local range(i32 0, 2) i32 @flac__utils_check_empty_skip_until_specification(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #13 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !19
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !20
   %.not = icmp eq i32 %i.b, 0
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !20
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !17
   %i.e = icmp eq i64 %i.d, 0
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.f = load double, ptr %i.c, align 8, !tbaa !20
+  %i.f = load double, ptr %i.c, align 8, !tbaa !17
   %i.g = fcmp oeq double %i.f, 0.000000e+00
   br label %bb.d
 
@@ -381,13 +379,13 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 define dso_local range(i32 0, 2) i32 @flac__utils_canonicalize_skip_until_specification(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #14 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !19
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !20
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.d = load double, ptr %i.c, align 8, !tbaa !20
+  %i.d = load double, ptr %i.c, align 8, !tbaa !17
   %i.e = uitofp i32 %1 to double
   %i.f = fmul double %i.d, %i.e                   ; 2 uses
   %i.g = tail call double @llvm.fabs.f64(double %i.f)
@@ -396,8 +394,8 @@ bb.b:                                             ; preds = %bb.a
 
 .thread:                                          ; preds = %bb.b
   %i.h = fptosi double %i.f to i64
-  store i64 %i.h, ptr %i.c, align 8, !tbaa !20
-  store i32 1, ptr %i.a, align 4, !tbaa !19
+  store i64 %i.h, ptr %i.c, align 8, !tbaa !17
+  store i32 1, ptr %i.a, align 4, !tbaa !20
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %.thread, %bb.b
@@ -418,7 +416,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = icmp eq ptr %i.b, %0
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 2 uses
-  %i.e = load i8, ptr %i.d, align 1, !tbaa !20
+  %i.e = load i8, ptr %i.d, align 1, !tbaa !17
   %i.f = icmp eq i8 %i.e, 0
   %spec.store.select1 = select i1 %i.f, ptr null, ptr %i.d ; 2 uses
   br i1 %i.c, label %bb.e, label %bb.c
@@ -443,7 +441,7 @@ bb.e:                                             ; preds = %bb.b, %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
-  %i.l = load i8, ptr %.033, align 1, !tbaa !20   ; 4 uses
+  %i.l = load i8, ptr %.033, align 1, !tbaa !17   ; 4 uses
   %.not41.us74.i = icmp eq i8 %i.l, 0
   br i1 %.not41.us74.i, label %local__parse_cue_.exit.thread37, label %.lr.ph.preheader.i
 
@@ -456,7 +454,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %.lr.ph.preheader.i
   %i.o = zext nneg i8 %i.l to i32
   %i.p = add nsw i32 %i.o, -48                    ; 2 uses
-  %i.q = load i8, ptr %i.m, align 1, !tbaa !20    ; 2 uses
+  %i.q = load i8, ptr %i.m, align 1, !tbaa !17    ; 2 uses
   %.not41.us.peel.i = icmp eq i8 %i.q, 0
   br i1 %.not41.us.peel.i, label %local__parse_cue_.exit.thread37, label %.lr.ph.i
 
@@ -474,7 +472,7 @@ bb.h:                                             ; preds = %.lr.ph.i
   %i.v = mul i32 %.030.us76.i, 10
   %i.w = add nsw i32 %i.u, -48
   %i.x = add i32 %i.w, %i.v                       ; 2 uses
-  %i.y = load i8, ptr %i.s, align 1, !tbaa !20    ; 2 uses
+  %i.y = load i8, ptr %i.s, align 1, !tbaa !17    ; 2 uses
   %.not41.us.i = icmp eq i8 %i.y, 0
   br i1 %.not41.us.i, label %local__parse_cue_.exit.thread37, label %.lr.ph.i, !llvm.loop !1
 
@@ -486,7 +484,7 @@ bb.h:                                             ; preds = %.lr.ph.i
   br i1 %i.z, label %.loopexit43.i, label %local__parse_cue_.exit.thread
 
 .loopexit43.i:                                    ; preds = %.split60.us.i
-  %.pr150.i = load i8, ptr %.us-phi62.i, align 1, !tbaa !20 ; 2 uses
+  %.pr150.i = load i8, ptr %.us-phi62.i, align 1, !tbaa !17 ; 2 uses
   %.not42.us93.i = icmp eq i8 %.pr150.i, 0
   br i1 %.not42.us93.i, label %local__parse_cue_.exit.thread37, label %.lr.ph96.i
 
@@ -504,7 +502,7 @@ bb.i:                                             ; preds = %.lr.ph96.i
   %i.ae = mul i32 %.0.us95.i, 10
   %i.af = add nsw i32 %i.ac, -48
   %i.ag = add i32 %i.af, %i.ae                    ; 2 uses
-  %i.ah = load i8, ptr %i.ad, align 1, !tbaa !20  ; 2 uses
+  %i.ah = load i8, ptr %i.ad, align 1, !tbaa !17  ; 2 uses
   %.not42.us.i = icmp eq i8 %i.ah, 0
   br i1 %.not42.us.i, label %local__parse_cue_.exit, label %.lr.ph96.i, !llvm.loop !2
 
@@ -540,7 +538,7 @@ bb.a:
   br i1 %.not, label %.split55.us, label %.split55
 
 .split55.us:                                      ; preds = %bb.a
-  %i.c = load i8, ptr %0, align 1, !tbaa !20      ; 4 uses
+  %i.c = load i8, ptr %0, align 1, !tbaa !17      ; 4 uses
   %.not41.us74 = icmp eq i8 %i.c, 0
   br i1 %.not41.us74, label %.split83.us, label %.lr.ph.preheader
 
@@ -553,7 +551,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph.preheader
   %i.f = zext nneg i8 %i.c to i32
   %i.g = add nsw i32 %i.f, -48                    ; 2 uses
-  %i.h = load i8, ptr %i.d, align 1, !tbaa !20    ; 2 uses
+  %i.h = load i8, ptr %i.d, align 1, !tbaa !17    ; 2 uses
   %.not41.us.peel = icmp eq i8 %i.h, 0
   br i1 %.not41.us.peel, label %.split83.us, label %.lr.ph
 
@@ -571,7 +569,7 @@ bb.c:                                             ; preds = %.lr.ph
   %i.m = mul i32 %.030.us76, 10
   %i.n = add i32 %i.m, -48
   %i.o = add i32 %i.n, %i.l                       ; 2 uses
-  %i.p = load i8, ptr %i.j, align 1, !tbaa !20    ; 2 uses
+  %i.p = load i8, ptr %i.j, align 1, !tbaa !17    ; 2 uses
   %.not41.us = icmp eq i8 %i.p, 0
   br i1 %.not41.us, label %.split83.us, label %.lr.ph, !llvm.loop !1
 
@@ -582,7 +580,7 @@ bb.c:                                             ; preds = %.lr.ph
 thread-pre-split.preheader:                       ; preds = %.split55
   %i.r = sub i64 %i.b, %i.a
   %scevgep = getelementptr i8, ptr %0, i64 %i.r   ; 2 uses
-  %.pr.peel = load i8, ptr %0, align 1, !tbaa !20 ; 3 uses
+  %.pr.peel = load i8, ptr %0, align 1, !tbaa !17 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 3 uses
   %i.t = add i8 %.pr.peel, -48
   %or.cond.peel = icmp ult i8 %i.t, 10
@@ -597,7 +595,7 @@ thread-pre-split.preheader:                       ; preds = %.split55
 thread-pre-split:                                 ; preds = %.split.peel, %.split
   %.03071 = phi i32 [ %i.ab, %.split ], [ %i.v, %.split.peel ] ; 2 uses
   %.03470 = phi ptr [ %i.w, %.split ], [ %i.s, %.split.peel ] ; 2 uses
-  %.pr = load i8, ptr %.03470, align 1, !tbaa !20 ; 3 uses
+  %.pr = load i8, ptr %.03470, align 1, !tbaa !17 ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.03470, i64 1 ; 3 uses
   %i.x = add i8 %.pr, -48
   %or.cond = icmp ult i8 %i.x, 10
@@ -623,7 +621,7 @@ thread-pre-split:                                 ; preds = %.split.peel, %.spli
   br i1 %.not, label %.split81.us, label %.split81
 
 .split81.us:                                      ; preds = %.loopexit43
-  %.pr150 = load i8, ptr %.us-phi62, align 1, !tbaa !20 ; 2 uses
+  %.pr150 = load i8, ptr %.us-phi62, align 1, !tbaa !17 ; 2 uses
   %.not42.us93 = icmp eq i8 %.pr150, 0
   br i1 %.not42.us93, label %.split83.us, label %.lr.ph96
 
@@ -641,7 +639,7 @@ bb.d:                                             ; preds = %.lr.ph96
   %i.ah = mul i32 %.0.us95, 10
   %i.ai = add i32 %i.ah, -48
   %i.aj = add i32 %i.ai, %i.af                    ; 2 uses
-  %i.ak = load i8, ptr %i.ag, align 1, !tbaa !20  ; 2 uses
+  %i.ak = load i8, ptr %i.ag, align 1, !tbaa !17  ; 2 uses
   %.not42.us = icmp eq i8 %i.ak, 0
   br i1 %.not42.us, label %.split83.us, label %.lr.ph96, !llvm.loop !2
 
@@ -655,7 +653,7 @@ bb.d:                                             ; preds = %.lr.ph96
 .lr.ph90:                                         ; preds = %.split81, %.split40
   %.089 = phi i32 [ %i.at, %.split40 ], [ 0, %.split81 ]
   %.288 = phi ptr [ %i.aq, %.split40 ], [ %.1149, %.split81 ] ; 2 uses
-  %i.an = load i8, ptr %.288, align 1, !tbaa !20  ; 2 uses
+  %i.an = load i8, ptr %.288, align 1, !tbaa !17  ; 2 uses
   %i.ao = add i8 %i.an, -48
   %or.cond5 = icmp ult i8 %i.ao, 10
   br i1 %or.cond5, label %.split40, label %.loopexit
@@ -685,12 +683,12 @@ bb.d:                                             ; preds = %.lr.ph96
 ; Function Attrs: nofree norecurse nosync nounwind sspstrong memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define dso_local void @flac__utils_canonicalize_cue_specification(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %3, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %4) local_unnamed_addr #17 {
 bb.a:
-  store i32 0, ptr %3, align 8, !tbaa !18
+  store i32 0, ptr %3, align 8, !tbaa !19
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 1, ptr %i.a, align 4, !tbaa !19
-  store i32 0, ptr %4, align 8, !tbaa !18
+  store i32 1, ptr %i.a, align 4, !tbaa !20
+  store i32 0, ptr %4, align 8, !tbaa !19
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i32 1, ptr %i.b, align 4, !tbaa !19
+  store i32 1, ptr %i.b, align 4, !tbaa !20
   %i.c = load i32, ptr %0, align 4, !tbaa !25
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %local__find_closest_cue_.exit, label %bb.b
@@ -774,7 +772,7 @@ bb.e:                                             ; preds = %bb.d
 local__find_closest_cue_.exit:                    ; preds = %.loopexit.i, %bb.a, %.split68.i, %bb.b
   %.sink = phi i64 [ 0, %bb.a ], [ %i.ai, %.split68.i ], [ 0, %bb.b ], [ 0, %.loopexit.i ]
   %i.ak = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 %.sink, ptr %i.ak, align 8, !tbaa !20
+  store i64 %.sink, ptr %i.ak, align 8, !tbaa !17
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.am = load i32, ptr %i.al, align 4, !tbaa !24
   %.not18 = icmp eq i32 %i.am, 0
@@ -856,7 +854,7 @@ bb.h:                                             ; preds = %bb.g
 local__find_closest_cue_.exit20:                  ; preds = %._crit_edge.split.i, %local__find_closest_cue_.exit, %.split.i, %bb.f
   %.sink76 = phi i64 [ %2, %local__find_closest_cue_.exit ], [ %i.bo, %.split.i ], [ %2, %bb.f ], [ %2, %._crit_edge.split.i ]
   %i.bp = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 %.sink76, ptr %i.bp, align 8, !tbaa !20
+  store i64 %.sink76, ptr %i.bp, align 8, !tbaa !17
   ret void
 }
 
@@ -898,7 +896,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !20
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !17
   %i.g = zext nneg i32 %i.c to i64
   %i.h = getelementptr inbounds nuw [16 x i8], ptr %i.f, i64 %i.g ; 2 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !52
@@ -1002,10 +1000,10 @@ attributes #22 = { nounwind allocsize(0) }
 !14 = !{!"p1 _ZTS8_IO_FILE", !13, i64 0}
 !15 = !{!14, !14, i64 0}
 !16 = !{!"llvm.loop.mustprogress"}
-!17 = !{!"", !9, i64 0, !9, i64 4, !8, i64 8}
-!18 = !{!17, !9, i64 0}
-!19 = !{!17, !9, i64 4}
-!20 = !{!8, !8, i64 0}
+!17 = !{!8, !8, i64 0}
+!18 = !{!"", !9, i64 0, !9, i64 4, !8, i64 8}
+!19 = !{!18, !9, i64 0}
+!20 = !{!18, !9, i64 4}
 !21 = !{!"p1 omnipotent char", !13, i64 0}
 !22 = !{!21, !21, i64 0}
 !23 = !{!"", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20}

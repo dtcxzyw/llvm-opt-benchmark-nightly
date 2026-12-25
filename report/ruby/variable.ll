@@ -205,7 +205,7 @@ autoloading_const_entry.exit.thread:              ; preds = %.thread.i, %bb.d, %
 ; Function Attrs: nounwind sspstrong uwtable
 define dso_local i64 @rb_autoload_load(i64 noundef %0, i64 noundef %1) local_unnamed_addr #0 !guid !400 {
 bb.a:
-  %2 = alloca %struct.autoload_load_arguments, align 8 ; 9 uses
+  %2 = alloca %struct.autoload_load_arguments, align 8 ; 8 uses
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
   %i.c = tail call ptr @rb_const_lookup(i64 noundef %0, i64 noundef %1) ; 3 uses
@@ -234,14 +234,10 @@ bb.d:                                             ; preds = %rb_ractor_main_p.ex
 rb_ractor_main_p.exit.thread:                     ; preds = %bb.c, %rb_ractor_main_p.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
   store i64 %0, ptr %2, align 8, !tbaa !244
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 %1, ptr %3, align 8, !tbaa !245
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  store i32 0, ptr %4, align 8, !tbaa !246
-  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 0, ptr %i.j, align 4
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  store i64 4, ptr %i.k, align 8, !tbaa !247
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i64 %1, ptr %i.j, align 8, !tbaa !245
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
+  store <4 x i32> <i32 0, i32 0, i32 4, i32 0>, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.l, i8 0, i64 16, i1 false), !tbaa !401
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
@@ -253,10 +249,11 @@ rb_ractor_main_p.exit.thread:                     ; preds = %bb.c, %rb_ractor_ma
   br i1 %i.p, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %rb_ractor_main_p.exit.thread
-  %i.q = load i32, ptr %i.c, align 8, !tbaa !248
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  %i.q = load i32, ptr %i.c, align 8, !tbaa !246
   %i.r = and i32 %i.q, 511
-  store i32 %i.r, ptr %4, align 8, !tbaa !246
-  %i.s = load i64, ptr %i.k, align 8, !tbaa !247
+  store i32 %i.r, ptr %i.k, align 8, !tbaa !247
+  %i.s = load i64, ptr %3, align 8, !tbaa !248
   %i.t = call i64 @rb_mutex_synchronize(i64 noundef %i.s, ptr noundef nonnull @autoload_try_load, i64 noundef %i.n) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
   store ptr %i.a, ptr %i.b, align 8, !tbaa !124
@@ -493,7 +490,7 @@ bb.k:                                             ; preds = %bb.j, %rb_obj_write
   %i.am = phi ptr [ %i.z, %bb.j ], [ %i.ab, %rb_obj_write.exit ]
   %i.an = load i64, ptr %i.am, align 8, !tbaa !240
   %i.ao = getelementptr i8, ptr %i.b, i64 24
-  store i64 %i.an, ptr %i.ao, align 8, !tbaa !247
+  store i64 %i.an, ptr %i.ao, align 8, !tbaa !248
   %i.ap = getelementptr i8, ptr %i.b, i64 32
   store ptr %i.p, ptr %i.ap, align 8, !tbaa !251
   br label %get_autoload_data.exit
@@ -594,10 +591,10 @@ bb.h:                                             ; preds = %bb.f
 
 bb.i:                                             ; preds = %bb.e
   %i.ao = getelementptr i8, ptr %i.a, i64 16
-  %i.ap = load i32, ptr %i.ao, align 8, !tbaa !246
-  %i.aq = load i32, ptr %i.aa, align 8, !tbaa !248
+  %i.ap = load i32, ptr %i.ao, align 8, !tbaa !247
+  %i.aq = load i32, ptr %i.aa, align 8, !tbaa !246
   %i.ar = or i32 %i.aq, %i.ap
-  store i32 %i.ar, ptr %i.aa, align 8, !tbaa !248
+  store i32 %i.ar, ptr %i.aa, align 8, !tbaa !246
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.g, %bb.h, %bb.i
@@ -891,7 +888,7 @@ get_autoload_data.exit:                           ; preds = %bb.b, %bb.g, %autol
 ; Function Attrs: nounwind sspstrong uwtable
 define hidden void @rb_const_warn_if_deprecated(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !412 {
 bb.a:
-  %i.a = load i32, ptr %0, align 8, !tbaa !248
+  %i.a = load i32, ptr %0, align 8, !tbaa !246
   %i.b = and i32 %i.a, 256
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.f, label %bb.b
@@ -1270,7 +1267,7 @@ bb.l:                                             ; preds = %RCLASS_EXT_WRITABLE
   br label %bb.m
 
 bb.m:                                             ; preds = %RCLASS_EXT_WRITABLE.exit55, %bb.l, %RCLASS_EXT_WRITABLE.exit
-  %i.ar = load i32, ptr %i.m, align 8, !tbaa !248
+  %i.ar = load i32, ptr %i.m, align 8, !tbaa !246
   %i.as = and i32 %i.ar, 256
   %.not.i56 = icmp eq i32 %i.as, 0
   br i1 %.not.i56, label %rb_const_warn_if_deprecated.exit, label %bb.n
@@ -1673,7 +1670,7 @@ declare void @rb_st_foreach_safe(ptr noundef, ptr noundef, i64 noundef) local_un
 define internal noundef i32 @list_i(i64 noundef %0, i64 noundef %1, i64 noundef %2) #0 !guid !431 {
 bb.a:
   %i.a = inttoptr i64 %1 to ptr
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !248
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !246
   %i.c = and i32 %i.b, 255
   %i.d = icmp eq i32 %i.c, 0
   br i1 %i.d, label %bb.b, label %bb.c
@@ -1907,7 +1904,7 @@ bb.a:
   br i1 %.not26, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.split.us
-  %i.l = load i32, ptr %.us-phi42, align 8, !tbaa !248
+  %i.l = load i32, ptr %.us-phi42, align 8, !tbaa !246
   %i.m = and i32 %i.l, 255
   %i.n = icmp eq i32 %i.m, 1
   br i1 %i.n, label %rb_autoloading_value.exit.thread, label %bb.c
@@ -2283,7 +2280,7 @@ RCLASS_WRITE_CONST_TBL.exit:                      ; preds = %bb.l, %.split.i.i, 
   %i.ba = call noalias nonnull dereferenceable(24) ptr @ruby_xcalloc(i64 noundef 1, i64 noundef 24) #30 ; 5 uses
   %i.bb = ptrtoint ptr %i.ba to i64
   %i.bc = call i32 @rb_id_table_insert(ptr noundef %i.ao, i64 noundef %1, i64 noundef %i.bb) #25 ; 0 uses
-  store i32 0, ptr %i.ba, align 8, !tbaa !248
+  store i32 0, ptr %i.ba, align 8, !tbaa !246
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
   store i64 %2, ptr %i.bd, align 8, !tbaa !93
   %i.be = icmp eq i64 %2, 0
@@ -2509,9 +2506,9 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 bb.e:                                             ; preds = %bb.c
-  %i.f = load i32, ptr %i.d, align 8, !tbaa !248
+  %i.f = load i32, ptr %i.d, align 8, !tbaa !246
   %i.g = or i32 %i.f, 256
-  store i32 %i.g, ptr %i.d, align 8, !tbaa !248
+  store i32 %i.g, ptr %i.d, align 8, !tbaa !246
   ret void
 }
 
@@ -2568,10 +2565,10 @@ bb.e:                                             ; preds = %bb.c
   br i1 %.not31, label %bb.k, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !248
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !246
   %i.m = and i32 %i.l, %i.d
   %i.n = or i32 %i.m, %3
-  store i32 %i.n, ptr %i.k, align 8, !tbaa !248
+  store i32 %i.n, ptr %i.k, align 8, !tbaa !246
   %i.o = getelementptr i8, ptr %i.k, i64 8
   %i.p = load i64, ptr %i.o, align 8, !tbaa !218
   %i.q = icmp eq i64 %i.p, 36
@@ -2974,7 +2971,7 @@ bb.n:                                             ; preds = %rb_obj_write.exit
 
 autoload_const_value_for_named_constant.exit.thread: ; preds = %.thread.i, %bb.k, %autoload_by_current.exit.i, %bb.i, %bb.h
   call fastcc void @autoload_delete(i64 noundef %i.d, i64 noundef %i.h)
-  store i32 %i.ag, ptr %i.aj, align 8, !tbaa !248
+  store i32 %i.ag, ptr %i.aj, align 8, !tbaa !246
   store i64 %i.f, ptr %i.ak, align 8, !tbaa !93
   %i.bp = icmp eq i64 %i.f, 0
   %i.bq = and i64 %i.f, 7
@@ -3006,7 +3003,7 @@ rb_obj_write.exit55:                              ; preds = %rb_obj_write.exit54
 
 bb.q:                                             ; preds = %bb.g
   %i.bz = call i64 @rb_id_quote_unprintable(i64 noundef %i.h) #25 ; 3 uses
-  %i.ca = load i32, ptr %i.aj, align 8, !tbaa !248
+  %i.ca = load i32, ptr %i.aj, align 8, !tbaa !246
   %i.cb = load i64, ptr @rb_cObject, align 8, !tbaa !93
   %i.cc = icmp eq i64 %i.d, %i.cb
   br i1 %i.cc, label %bb.r, label %bb.s
@@ -3051,7 +3048,7 @@ RSTRING_PTR.exit:                                 ; preds = %bb.v, %bb.w
 
 bb.x:                                             ; preds = %RSTRING_PTR.exit, %bb.u, %bb.t
   call void @rb_clear_constant_cache_for_id(i64 noundef %i.h) #25
-  store i32 %i.ca, ptr %i.aj, align 8, !tbaa !248
+  store i32 %i.ca, ptr %i.aj, align 8, !tbaa !246
   store i64 %i.f, ptr %i.ak, align 8, !tbaa !93
   %i.cp = icmp eq i64 %i.f, 0
   %i.cq = and i64 %i.f, 7
@@ -3125,7 +3122,7 @@ RCLASS_EXT_WRITABLE.exit:                         ; preds = %bb.ab, %.split.i60,
   %i.do = call noalias nonnull dereferenceable(24) ptr @ruby_xcalloc(i64 noundef 1, i64 noundef 24) #30 ; 5 uses
   %i.dp = ptrtoint ptr %i.do to i64
   %i.dq = call i32 @rb_id_table_insert(ptr noundef %i.dn, i64 noundef %i.h, i64 noundef %i.dp) #25 ; 0 uses
-  store i32 %i.ag, ptr %i.do, align 8, !tbaa !248
+  store i32 %i.ag, ptr %i.do, align 8, !tbaa !246
   %i.dr = getelementptr inbounds nuw i8, ptr %i.do, i64 8
   store i64 %i.f, ptr %i.dr, align 8, !tbaa !93
   %i.ds = icmp eq i64 %i.f, 0
@@ -3372,7 +3369,7 @@ rb_vm_lock_leave.exit.i.i.peel:                   ; preds = %bb.p, %rb_vm_lock_e
   br i1 %or.cond109.peel, label %rb_const_lookup.exit.thread, label %bb.q
 
 bb.q:                                             ; preds = %rb_vm_lock_leave.exit.i.i.peel
-  %.pre134 = load i32, ptr %i.bi, align 8, !tbaa !248 ; 2 uses
+  %.pre134 = load i32, ptr %i.bi, align 8, !tbaa !246 ; 2 uses
   %i.bj = and i32 %.pre134, 255
   %i.bk = icmp eq i32 %i.bj, 1
   %or.cond167 = select i1 %.not52, i1 %i.bk, i1 false
@@ -3562,7 +3559,7 @@ rb_vm_lock_leave.exit.i.i:                        ; preds = %bb.ak, %rb_vm_lock_
   br i1 %or.cond109, label %rb_const_lookup.exit.thread, label %bb.al
 
 bb.al:                                            ; preds = %rb_vm_lock_leave.exit.i.i
-  %.pre135 = load i32, ptr %i.dh, align 8, !tbaa !248 ; 2 uses
+  %.pre135 = load i32, ptr %i.dh, align 8, !tbaa !246 ; 2 uses
   %i.di = and i32 %.pre135, 255
   %i.dj = icmp eq i32 %i.di, 1
   %or.cond170 = select i1 %.not52, i1 %i.dj, i1 false
@@ -3965,7 +3962,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = inttoptr i64 %1 to ptr
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !248
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !246
   %i.d = and i32 %i.c, 255
   %i.e = icmp eq i32 %i.d, 1
   br i1 %i.e, label %bb.d, label %bb.c
@@ -4368,9 +4365,9 @@ begin_hunk_4_@llvm.memmove.p0.p0.i64
 !243 = !{!"autoload_load_arguments", !92, i64 0, !92, i64 8, !13, i64 16, !92, i64 24, !241, i64 32, !242, i64 40}
 !244 = !{!243, !92, i64 0}
 !245 = !{!243, !92, i64 8}
-!246 = !{!243, !13, i64 16}
-!247 = !{!243, !92, i64 24}
-!248 = !{!217, !13, i64 0}
+!246 = !{!217, !13, i64 0}
+!247 = !{!243, !13, i64 16}
+!248 = !{!243, !92, i64 24}
 !249 = !{!104, !88, i64 32}
 !250 = !{!123, !123, i64 0}
 !251 = !{!243, !241, i64 32}

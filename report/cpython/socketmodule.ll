@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %._crit_edge79, %bb.l
-  %i.ak = phi ptr [ %.pre80, %._crit_edge79 ], [ %i.ac, %bb.l ] ; 12 uses
+  %i.ak = phi ptr [ %.pre80, %._crit_edge79 ], [ %i.ac, %bb.l ] ; 10 uses
   %i.al = phi i64 [ %.pre, %._crit_edge79 ], [ %.1, %bb.l ] ; 3 uses
   %i.am = icmp ult i64 %i.al, 16
   %i.an = icmp eq ptr %i.ak, null
@@ -215,11 +215,7 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.w
 
 bb.p:                                             ; preds = %bb.n
-  %6 = getelementptr i8, ptr %i.ak, i64 8
-  store i32 279, ptr %6, align 8, !tbaa !9
-  %7 = getelementptr i8, ptr %i.ak, i64 12
-  store i32 3, ptr %7, align 4, !tbaa !9
-  store i64 20, ptr %i.ak, align 8, !tbaa !789
+  store <4 x i32> <i32 20, i32 0, i32 279, i32 3>, ptr %i.ak, align 8, !tbaa !765
   %i.aq = getelementptr i8, ptr %i.ak, i64 16
   store i32 %i.l, ptr %i.aq, align 8, !tbaa !9
   %i.ar = load ptr, ptr %3, align 8, !tbaa !776   ; 2 uses
@@ -284,7 +280,7 @@ bb.s:                                             ; preds = %bb.r
 __cmsg_nxthdr.exit73:                             ; preds = %.thread98
   %i.br = add nuw i64 %i.bg, 7
   %i.bs = and i64 %i.br, -8
-  %i.bt = getelementptr i8, ptr %.04897100, i64 %i.bs ; 5 uses
+  %i.bt = getelementptr i8, ptr %.04897100, i64 %i.bs ; 3 uses
   %i.bu = icmp eq ptr %i.bt, null
   br i1 %i.bu, label %__cmsg_nxthdr.exit73.thread, label %bb.t
 
@@ -294,11 +290,7 @@ __cmsg_nxthdr.exit73.thread:                      ; preds = %.thread98, %bb.s, %
   br label %bb.w
 
 bb.t:                                             ; preds = %__cmsg_nxthdr.exit73
-  %8 = getelementptr i8, ptr %i.bt, i64 8
-  store i32 279, ptr %8, align 8, !tbaa !9
-  %9 = getelementptr i8, ptr %i.bt, i64 12
-  store i32 4, ptr %9, align 4, !tbaa !9
-  store i64 20, ptr %i.bt, align 8, !tbaa !789
+  store <4 x i32> <i32 20, i32 0, i32 279, i32 4>, ptr %i.bt, align 8, !tbaa !765
   %i.bw = getelementptr i8, ptr %i.bt, i64 16
   store i32 %.049, ptr %i.bw, align 8, !tbaa !9
   br label %bb.u

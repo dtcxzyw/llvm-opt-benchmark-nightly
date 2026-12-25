@@ -205,18 +205,14 @@ _ZNK11flatbuffers6Parser7IsIdentEPKc.exit:        ; preds = %bb.bi
 bb.bj:                                            ; preds = %_ZNK11flatbuffers6Parser7IsIdentEPKc.exit
   %i.ga = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.gb = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 4 uses
-  %i.gc = load ptr, ptr %i.gb, align 8, !tbaa !470 ; 7 uses
+  %i.gc = load ptr, ptr %i.gb, align 8, !tbaa !470 ; 5 uses
   %i.gd = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   %i.ge = load ptr, ptr %i.gd, align 8, !tbaa !377
   %.not.i.i.i = icmp eq ptr %i.gc, %i.ge
   br i1 %.not.i.i.i, label %bb.bl, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
-  store i64 1, ptr %i.gc, align 8, !tbaa !81
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.gc, i64 8
-  store i32 26, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !471
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.gc, i64 12
-  store i32 0, ptr %.sroa.6.0..sroa_idx.i, align 4, !tbaa !472
+  store <4 x i32> <i32 1, i32 0, i32 26, i32 0>, ptr %i.gc, align 8, !tbaa !81
   %i.gf = load ptr, ptr %i.gb, align 8, !tbaa !470
   %i.gg = getelementptr inbounds nuw i8, ptr %i.gf, i64 16
   store ptr %i.gg, ptr %i.gb, align 8, !tbaa !470
@@ -244,12 +240,8 @@ _ZNKSt6vectorIN11flexbuffers7Builder5ValueESaIS2_EE12_M_check_lenEmPKc.exit.i.i.
           to label %.noexc139 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
 
 .noexc139:                                        ; preds = %_ZNKSt6vectorIN11flexbuffers7Builder5ValueESaIS2_EE12_M_check_lenEmPKc.exit.i.i.i.i
-  %i.gt = getelementptr inbounds nuw i8, ptr %i.gs, i64 %i.gk ; 3 uses
-  store i64 1, ptr %i.gt, align 8, !tbaa !81
-  %.sroa.5.0..sroa_idx2.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 8
-  store i32 26, ptr %.sroa.5.0..sroa_idx2.i, align 8, !tbaa !471
-  %.sroa.6.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.gt, i64 12
-  store i32 0, ptr %.sroa.6.0..sroa_idx4.i, align 4, !tbaa !472
+  %i.gt = getelementptr inbounds nuw i8, ptr %i.gs, i64 %i.gk
+  store <4 x i32> <i32 1, i32 0, i32 26, i32 0>, ptr %i.gt, align 8, !tbaa !81
   %.not10.i.i.i.i.i.i.i = icmp eq ptr %i.gh, %i.gc
   br i1 %.not10.i.i.i.i.i.i.i, label %_ZNSt6vectorIN11flexbuffers7Builder5ValueESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i
 

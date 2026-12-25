@@ -138,7 +138,7 @@ bb.a:
   %i.i = alloca ptr, align 8                      ; 7 uses
   %i.j = alloca ptr, align 8                      ; 7 uses
   %i.k = alloca ptr, align 8                      ; 7 uses
-  %1 = alloca %struct.gres_slurmd_conf, align 8   ; 12 uses
+  %1 = alloca %struct.gres_slurmd_conf, align 16  ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #8
   %i.l = tail call noalias ptr @opendir(ptr noundef nonnull @.str.4) ; 5 uses
   %.not.i = icmp eq ptr %i.l, null
@@ -184,8 +184,6 @@ _get_system_gpu_list_neuron.exit.thread7:         ; preds = %_count_devices.exit
   br label %.sink.split
 
 .lr.ph.i:                                         ; preds = %_count_devices.exit.i
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 20
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -211,14 +209,12 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #8
   store ptr null, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #8
-  store i32 32768, ptr %1, align 8
-  store i32 0, ptr %2, align 4
-  store i64 1, ptr %3, align 8
+  store <4 x i32> <i32 32768, i32 0, i32 1, i32 0>, ptr %1, align 16
   %i.ah = load i32, ptr %0, align 8
-  store i32 %i.ah, ptr %i.x, align 8
+  store i32 %i.ah, ptr %i.x, align 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %i.y, i8 0, i64 36, i1 false)
   store ptr @.str.7, ptr %i.ab, align 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ac, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.ac, i8 0, i64 24, i1 false)
   %i.ai = load i32, ptr %i.h, align 4
   call void (ptr, ptr, ...) @slurm_xstrfmtcat(ptr noundef nonnull %i.i, ptr noundef nonnull @.str.8, i32 noundef %i.ai) #8
   %i.aj = load i32, ptr %i.h, align 4
@@ -456,9 +452,9 @@ bb.af:                                            ; preds = %bb.ae
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae
   %i.cg = load ptr, ptr %i.k, align 8
-  store ptr %i.cg, ptr %i.ac, align 8
+  store ptr %i.cg, ptr %i.ac, align 16
   %i.ch = load ptr, ptr %i.j, align 8
-  store ptr %i.ch, ptr %i.aa, align 8
+  store ptr %i.ch, ptr %i.aa, align 16
   %i.ci = load ptr, ptr %i.i, align 8
   store ptr %i.ci, ptr %i.z, align 8
   %.not13.i = icmp eq ptr %.025.i, null

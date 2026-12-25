@@ -202,7 +202,7 @@ _RNvMsG_NtCsbqH9stoieM8_5alloc3vecINtB5_3VeclE8push_mutCslxWRlZ2j4ks_17iceoryx2_
 
 bb.g:                                             ; preds = %._crit_edge
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 3160
-  %i.aj = load ptr, ptr %i.ai, align 8, !noundef !5 ; 6 uses
+  %i.aj = load ptr, ptr %i.ai, align 8, !noundef !5 ; 4 uses
   %.not = icmp eq ptr %i.aj, null
   br i1 %.not, label %.thread, label %bb.h, !prof !45
 
@@ -211,11 +211,7 @@ bb.g:                                             ; preds = %._crit_edge
   unreachable
 
 bb.h:                                             ; preds = %bb.g
-  %1 = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
-  store i32 1, ptr %1, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.aj, i64 12
-  store i64 0, ptr %i.aj, align 8
-  store i32 1, ptr %2, align 4
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 1>, ptr %i.aj, align 8
   %i.ak = load ptr, ptr %i.o, align 8, !nonnull !5, !noundef !5
   %i.al = load i64, ptr %i.p, align 8, !noundef !5
   %i.am = shl nuw nsw i64 %i.al, 2                ; 2 uses
@@ -280,12 +276,8 @@ bb.o:                                             ; preds = %bb.n
   unreachable
 
 bb.p:                                             ; preds = %bb.n, %bb.q
-  %.sink40 = phi ptr [ %i.bq, %bb.q ], [ %i.bk, %bb.n ] ; 6 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.sink40, i64 8
-  store i32 1, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %.sink40, i64 12
-  store i32 0, ptr %4, align 4
-  store i64 0, ptr %.sink40, align 8
+  %.sink40 = phi ptr [ %i.bq, %bb.q ], [ %i.bk, %bb.n ] ; 4 uses
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %.sink40, align 8
   %i.bl = getelementptr inbounds nuw i8, ptr %.sink40, i64 12
   store i32 2, ptr %i.bl, align 4
   %i.bm = getelementptr inbounds nuw i8, ptr %.sink40, i64 16

@@ -205,8 +205,8 @@ bb.j:                                             ; preds = %bb.h, %bb.i
 
 .lr.ph249:                                        ; preds = %bb.j
   %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 3 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 11 uses
-  %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 8 uses
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 10 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 4 uses
   %i.as = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.at = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
@@ -390,12 +390,10 @@ _PyUnicodeWriter_WriteCharInline.exit.i:          ; preds = %bb.ab, %bb.aa, %bb.
   br label %unicode_format_arg.exit
 
 bb.ac:                                            ; preds = %PyUnicode_READ.exit.i
-  store i32 0, ptr %i.ao, align 4, !tbaa !92
-  store i64 -1, ptr %i.ap, align 8, !tbaa !132
-  store i32 -1, ptr %i.aq, align 8, !tbaa !93
-  store i32 0, ptr %i.ar, align 4, !tbaa !133
-  store i64 %i.bd, ptr %i.as, align 8, !tbaa !134
-  store ptr null, ptr %i.at, align 8, !tbaa !94
+  store <4 x i32> <i32 0, i32 -1, i32 -1, i32 -1>, ptr %i.ao, align 4, !tbaa !59
+  store i32 0, ptr %i.ar, align 4, !tbaa !132
+  store i64 %i.bd, ptr %i.as, align 8, !tbaa !133
+  store ptr null, ptr %i.at, align 8, !tbaa !92
   store ptr null, ptr %i.b, align 8, !tbaa !57
   %i.dd = icmp eq i32 %.0.i.i45, 40
   br i1 %i.dd, label %bb.ad, label %bb.ar
@@ -485,7 +483,7 @@ bb.al:                                            ; preds = %bb.ak, %PyUnicode_R
   store i32 %.0.i.i.i, ptr %2, align 8
   %i.ef = load ptr, ptr %i.j, align 8, !tbaa !123
   %i.eg = call ptr @PyUnicode_Substring(ptr noundef %i.ef, i64 noundef %i.dj, i64 noundef %i.dq) #7 ; 5 uses
-  store ptr %i.eg, ptr %i.at, align 8, !tbaa !94
+  store ptr %i.eg, ptr %i.at, align 8, !tbaa !92
   %i.eh = icmp eq ptr %i.eg, null
   br i1 %i.eh, label %unicode_format_arg.exit.thread, label %bb.am
 
@@ -591,7 +589,7 @@ PyUnicode_READ.exit210.i.i:                       ; preds = %bb.ax, %bb.aw, %bb.
 switch.lookup:                                    ; preds = %PyUnicode_READ.exit210.i.i
   %i.fo = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.PyUnicode_Format, i64 %i.fo
-  %switch.load = load i8, ptr %switch.gep, align 1, !range !135
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !134
   %switch.ext = zext nneg i8 %switch.load to i32
   %i.fp = or i32 %i.fb, %switch.ext               ; 2 uses
   %i.fq = add nsw i64 %i.fc, -1                   ; 2 uses
@@ -677,7 +675,7 @@ bb.bg:                                            ; preds = %bb.be
 
 bb.bh:                                            ; preds = %bb.bb
   %i.gu = call i64 @PyLong_AsSsize_t(ptr noundef nonnull %i.gi) #7 ; 5 uses
-  store i64 %i.gu, ptr %i.ap, align 8, !tbaa !132
+  store i64 %i.gu, ptr %i.ap, align 8, !tbaa !135
   %i.gv = icmp eq i64 %i.gu, -1
   br i1 %i.gv, label %bb.bi, label %thread-pre-split226.i.i
 
@@ -721,9 +719,9 @@ thread-pre-split226.i.i:                          ; preds = %bb.bh
 
 thread-pre-split226.i.thread.i:                   ; preds = %thread-pre-split226.i.i, %bb.bi
   %i.hh = or i32 %i.fv, 1                         ; 2 uses
-  store i32 %i.hh, ptr %i.ao, align 4, !tbaa !92
+  store i32 %i.hh, ptr %i.ao, align 4, !tbaa !93
   %i.hi = sub i64 0, %i.gu                        ; 2 uses
-  store i64 %i.hi, ptr %i.ap, align 8, !tbaa !132
+  store i64 %i.hi, ptr %i.ap, align 8, !tbaa !135
   br label %bb.bp
 
 bb.bp:                                            ; preds = %thread-pre-split226.i.thread.i, %thread-pre-split226.i.i
@@ -775,7 +773,7 @@ bb.bu:                                            ; preds = %thread-pre-split.i.
 
 bb.bv:                                            ; preds = %bb.bu
   %i.ib = zext nneg i32 %i.ia to i64              ; 2 uses
-  store i64 %i.ib, ptr %i.ap, align 8, !tbaa !132
+  store i64 %i.ib, ptr %i.ap, align 8, !tbaa !135
   %i.ic = add i64 %i.fu, -1                       ; 3 uses
   store i64 %i.ic, ptr %i.t, align 8, !tbaa !126
   %i.id = icmp sgt i64 %i.ic, -1
@@ -858,7 +856,7 @@ thread-pre-split228.i.i:                          ; preds = %thread-pre-split228
   br i1 %i.jh, label %bb.cd, label %.loopexit.i.i
 
 bb.cd:                                            ; preds = %thread-pre-split228.i.i
-  store i32 0, ptr %i.aq, align 8, !tbaa !93
+  store i32 0, ptr %i.aq, align 8, !tbaa !94
   %i.ji = add i64 %i.je, -1                       ; 3 uses
   store i64 %i.ji, ptr %i.t, align 8, !tbaa !126
   %i.jj = icmp sgt i64 %i.ji, -1
@@ -947,7 +945,7 @@ bb.cq:                                            ; preds = %bb.co
 
 bb.cr:                                            ; preds = %bb.cl
   %i.kn = call i32 @PyLong_AsInt(ptr noundef nonnull %i.kb) #7 ; 4 uses
-  store i32 %i.kn, ptr %i.aq, align 8, !tbaa !93
+  store i32 %i.kn, ptr %i.aq, align 8, !tbaa !94
   %i.ko = icmp eq i32 %i.kn, -1
   br i1 %i.ko, label %bb.cs, label %thread-pre-split232.i.i
 
@@ -990,7 +988,7 @@ thread-pre-split232.i.i:                          ; preds = %bb.cr
   br i1 %i.kz, label %thread-pre-split232.i.thread.i, label %bb.cz
 
 thread-pre-split232.i.thread.i:                   ; preds = %thread-pre-split232.i.i, %bb.cs
-  store i32 0, ptr %i.aq, align 8, !tbaa !93
+  store i32 0, ptr %i.aq, align 8, !tbaa !94
   br label %bb.cz
 
 bb.cz:                                            ; preds = %thread-pre-split232.i.thread.i, %thread-pre-split232.i.i
@@ -1040,7 +1038,7 @@ bb.de:                                            ; preds = %thread-pre-split230
   br i1 %or.cond204.i.i, label %bb.df, label %.loopexit.thread.i.i
 
 bb.df:                                            ; preds = %bb.de
-  store i32 %i.lq, ptr %i.aq, align 8, !tbaa !93
+  store i32 %i.lq, ptr %i.aq, align 8, !tbaa !94
   %i.lr = add i64 %i.je, -2                       ; 3 uses
   store i64 %i.lr, ptr %i.t, align 8, !tbaa !126
   %i.ls = icmp sgt i64 %i.lr, -1
@@ -1443,7 +1441,7 @@ bb.fd:                                            ; preds = %bb.fb
 
 unicode_format_arg_format.exit.thread100.thread104.i: ; preds = %Py_DECREF.exit.i.i.i
   store ptr %i.pn, ptr %i.b, align 8, !tbaa !57
-  store i32 1, ptr %i.ar, align 4, !tbaa !133
+  store i32 1, ptr %i.ar, align 4, !tbaa !132
   br label %unicode_format_arg_format.exit.thread100.thread249.i
 
 bb.fe:                                            ; preds = %bb.dv, %bb.dv, %bb.dv, %bb.dv, %bb.dv, %bb.dv
@@ -1461,7 +1459,7 @@ bb.ff:                                            ; preds = %bb.fe
   br i1 %i.qk, label %unicode_format_arg_parse.exit.thread.i, label %unicode_format_arg_format.exit.thread94.i
 
 bb.fg:                                            ; preds = %bb.fe
-  store i32 1, ptr %i.ar, align 4, !tbaa !133
+  store i32 1, ptr %i.ar, align 4, !tbaa !132
   %i.ql = call fastcc i32 @formatfloat(ptr noundef %.0.i.i28.i, ptr noundef nonnull %3, ptr noundef nonnull %2, ptr noundef nonnull %i.b, ptr noundef null)
   %i.qm = icmp eq i32 %i.ql, -1
   %.pre.i29.i = load ptr, ptr %i.b, align 8       ; 2 uses
@@ -1860,7 +1858,7 @@ bb.hm:                                            ; preds = %bb.hl
   br i1 %.not190.i59.i, label %bb.hn, label %bb.ho
 
 bb.hn:                                            ; preds = %bb.hm
-  store i32 0, ptr %i.ar, align 4, !tbaa !133
+  store i32 0, ptr %i.ar, align 4, !tbaa !132
   br label %bb.ho
 
 bb.ho:                                            ; preds = %bb.hn, %bb.hm, %bb.hl, %bb.hk, %_PyUnicode_DATA.exit.i.i
@@ -1873,7 +1871,7 @@ bb.ho:                                            ; preds = %bb.hn, %bb.hm, %bb.
   br i1 %i.us, label %bb.hp, label %bb.hq
 
 bb.hp:                                            ; preds = %bb.ho
-  store i64 %.2169.i.i, ptr %i.ap, align 8, !tbaa !132
+  store i64 %.2169.i.i, ptr %i.ap, align 8, !tbaa !135
   br label %bb.hq
 
 bb.hq:                                            ; preds = %bb.hp, %bb.ho
@@ -2007,7 +2005,7 @@ bb.ii:                                            ; preds = %PyUnicode_WRITE.exi
 
 bb.ij:                                            ; preds = %bb.ii
   %i.we = add nsw i64 %i.ut, -1                   ; 2 uses
-  store i64 %i.we, ptr %i.ap, align 8, !tbaa !132
+  store i64 %i.we, ptr %i.ap, align 8, !tbaa !135
   br label %bb.ik
 
 bb.ik:                                            ; preds = %bb.ij, %bb.ii, %.critedge.i50.i
@@ -2091,7 +2089,7 @@ bb.iu:                                            ; preds = %PyUnicode_WRITE.exi
   %.2.i54.i = phi i64 [ %i.wy, %PyUnicode_WRITE.exit213.i.i ], [ %.1166.i.i, %bb.im ]
   %i.wz = add i64 %i.wf, -2
   %spec.select207.i.i = call i64 @llvm.smax.i64(i64 %i.wz, i64 0) ; 2 uses
-  store i64 %spec.select207.i.i, ptr %i.ap, align 8, !tbaa !132
+  store i64 %spec.select207.i.i, ptr %i.ap, align 8, !tbaa !135
   %i.xa = add i64 %.2169.i.i, -2
   br label %bb.iv
 
@@ -2260,7 +2258,7 @@ _PyUnicode_Fill.exit.i.i:                         ; preds = %.lr.ph.i.i.i, %.lr.
   %i.yv = phi i64 [ %i.xg, %middle.block748 ], [ %i.xg, %bb.iz ], [ %.pre233.i.i, %bb.ix ], [ %i.xg, %bb.iy ], [ %i.xg, %middle.block776 ], [ %i.xg, %vec.epilog.middle.block763 ], [ %i.xg, %.lr.ph30.i.i.i ], [ %i.xg, %.lr.ph.i.i.i ]
   %i.yw = add i64 %i.yv, %i.xd
   store i64 %i.yw, ptr %i.ax, align 8, !tbaa !89
-  store i64 %.3170.i.i, ptr %i.ap, align 8, !tbaa !132
+  store i64 %.3170.i.i, ptr %i.ap, align 8, !tbaa !135
   br label %bb.jb
 
 bb.jb:                                            ; preds = %_PyUnicode_Fill.exit.i.i, %bb.iv
@@ -2663,7 +2661,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.f = getelementptr i8, ptr %2, i64 32
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !94   ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !92   ; 2 uses
   %.not39 = icmp eq ptr %i.g, null
   br i1 %.not39, label %bb.f, label %bb.e
 
@@ -2691,11 +2689,11 @@ bb.h:                                             ; preds = %bb.f
 
 bb.i:                                             ; preds = %bb.b, %bb.a
   %i.r = getelementptr i8, ptr %2, i64 16
-  %i.s = load i32, ptr %i.r, align 8, !tbaa !93   ; 2 uses
+  %i.s = load i32, ptr %i.r, align 8, !tbaa !94   ; 2 uses
   %i.t = icmp slt i32 %i.s, 0
   %spec.store.select = select i1 %i.t, i32 6, i32 %i.s
   %i.u = getelementptr i8, ptr %2, i64 4
-  %i.v = load i32, ptr %i.u, align 4, !tbaa !92
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !93
   %i.w = lshr i32 %i.v, 1
   %spec.select = and i32 %i.w, 4
   %i.x = load i32, ptr %2, align 8, !tbaa !86
@@ -2879,9 +2877,9 @@ attributes #8 = { nounwind willreturn memory(read) }
 !89 = !{!79, !62, i64 32}
 !90 = !{!79, !9, i64 16}
 !91 = !{!79, !55, i64 8}
-!92 = !{!85, !9, i64 4}
-!93 = !{!85, !9, i64 16}
-!94 = !{!85, !56, i64 32}
+!92 = !{!85, !56, i64 32}
+!93 = !{!85, !9, i64 4}
+!94 = !{!85, !9, i64 16}
 !95 = distinct !{!95, !66, !67, !68}
 !96 = distinct !{!96, !66, !67, !68}
 !97 = distinct !{!97, !105}
@@ -2919,10 +2917,10 @@ attributes #8 = { nounwind willreturn memory(read) }
 !129 = !{!80, !8, i64 132}
 !130 = !{!80, !9, i64 8}
 !131 = !{!80, !56, i64 32}
-!132 = !{!85, !62, i64 8}
-!133 = !{!85, !9, i64 20}
-!134 = !{!85, !62, i64 24}
-!135 = !{i8 1, i8 17}
+!132 = !{!85, !9, i64 20}
+!133 = !{!85, !62, i64 24}
+!134 = !{i8 1, i8 17}
+!135 = !{!85, !62, i64 8}
 !136 = !{!79, !56, i64 0}
 !137 = !{!"branch_weights", i32 8, i32 8}
 !138 = !{i64 1860666109756272713}

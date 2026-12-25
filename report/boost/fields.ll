@@ -204,7 +204,7 @@ _ZN5boost5beast4http6headerILb1ENS1_12basic_fieldsISaIcEEEE6methodENS1_4verbE.ex
   %i.f = alloca i8, align 1                       ; 5 uses
   %i.g = alloca i8, align 1                       ; 5 uses
   %i.h = alloca i8, align 1                       ; 5 uses
-  %96 = alloca %"class.boost::beast::http::message.187", align 8 ; 41 uses
+  %96 = alloca %"class.boost::beast::http::message.187", align 8 ; 39 uses
   %i.i = alloca i8, align 1                       ; 5 uses
   %i.j = alloca i8, align 1                       ; 5 uses
   %i.k = alloca i8, align 1                       ; 5 uses
@@ -216,7 +216,7 @@ _ZN5boost5beast4http6headerILb1ENS1_12basic_fieldsISaIcEEEE6methodENS1_4verbE.ex
   %i.p = alloca i8, align 1                       ; 5 uses
   %i.q = alloca i8, align 1                       ; 5 uses
   %i.r = alloca i8, align 1                       ; 5 uses
-  %98 = alloca %"class.boost::beast::http::message.187", align 8 ; 33 uses
+  %98 = alloca %"class.boost::beast::http::message.187", align 8 ; 31 uses
   %i.s = alloca i8, align 1                       ; 5 uses
   %i.t = alloca i8, align 1                       ; 5 uses
   %i.u = alloca i8, align 1                       ; 5 uses
@@ -236,7 +236,7 @@ _ZN5boost5beast4http6headerILb1ENS1_12basic_fieldsISaIcEEEE6methodENS1_4verbE.ex
   %i.af = alloca i8, align 1                      ; 5 uses
   %i.ag = alloca i8, align 1                      ; 5 uses
   %i.ah = alloca i8, align 1                      ; 5 uses
-  %102 = alloca %"class.boost::beast::http::message.193", align 8 ; 32 uses
+  %102 = alloca %"class.boost::beast::http::message.193", align 8 ; 30 uses
   %i.ai = alloca i8, align 1                      ; 5 uses
   %i.aj = alloca i8, align 1                      ; 5 uses
   %i.ak = alloca i8, align 1                      ; 5 uses
@@ -245,7 +245,7 @@ _ZN5boost5beast4http6headerILb1ENS1_12basic_fieldsISaIcEEEE6methodENS1_4verbE.ex
   %i.am = alloca i8, align 1                      ; 5 uses
   %i.an = alloca i8, align 1                      ; 5 uses
   %104 = alloca %"class.boost::beast::http::message.193", align 8 ; 19 uses
-  %105 = alloca %"class.boost::beast::http::message.193", align 8 ; 22 uses
+  %105 = alloca %"class.boost::beast::http::message.193", align 8 ; 20 uses
   %i.ao = alloca i8, align 1                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %95) #30
   %i.ap = getelementptr inbounds nuw i8, ptr %95, i64 8
@@ -648,13 +648,9 @@ _ZN5boost5beast4http6headerILb1ENS1_12basic_fieldsISaIcEEEE6methodENS1_4verbE.ex
   store ptr %i.ji, ptr %i.jj, align 8, !tbaa !124
   %i.jk = getelementptr inbounds nuw i8, ptr %96, i64 48 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.jk, i8 0, i64 32, i1 false), !tbaa !54
-  %106 = getelementptr inbounds nuw i8, ptr %96, i64 80
-  %107 = getelementptr inbounds nuw i8, ptr %96, i64 84
-  store i32 11, ptr %106, align 8, !tbaa !1654
-  store i32 2, ptr %107, align 4, !tbaa !198
-  %i.jl = getelementptr inbounds nuw i8, ptr %96, i64 56
-  %i.jm = getelementptr inbounds nuw i8, ptr %96, i64 88
-  store i64 50, ptr %i.jm, align 8, !tbaa !51
+  %i.jl = getelementptr inbounds nuw i8, ptr %96, i64 80
+  %i.jm = getelementptr inbounds nuw i8, ptr %96, i64 56
+  store <4 x i32> <i32 11, i32 2, i32 50, i32 0>, ptr %i.jl, align 8, !tbaa !54
   invoke void @_ZN5boost5beast4http7messageILb1ENS1_11fields_test10sized_bodyENS1_12basic_fieldsISaIcEEEE15prepare_payloadESt17integral_constantIbLb1EE(ptr noundef nonnull align 8 dereferenceable(96) %96)
           to label %bb.ab unwind label %bb.fa
 
@@ -1032,7 +1028,7 @@ _ZN5boost5beast9unit_test5suite6expectIbEEbRKT_PKci.exit327: ; preds = %_ZN5boos
   br i1 %.not.i.i331, label %_ZN5boost5beast4http12basic_fieldsISaIcEE11delete_listEv.exit.i332, label %.lr.ph.i.i329, !llvm.loop !1
 
 _ZN5boost5beast4http12basic_fieldsISaIcEE11delete_listEv.exit.i332: ; preds = %.lr.ph.i.i329, %_ZN5boost5beast9unit_test5suite6expectIbEEbRKT_PKci.exit327
-  %i.pj = load i64, ptr %i.jl, align 8, !tbaa !132 ; 2 uses
+  %i.pj = load i64, ptr %i.jm, align 8, !tbaa !132 ; 2 uses
   %i.pk = icmp eq i64 %i.pj, 0
   br i1 %i.pk, label %_ZN5boost5beast4http12basic_fieldsISaIcEE14realloc_stringERNS_4core17basic_string_viewIcEES7_.exit.i333, label %bb.au
 
@@ -1426,13 +1422,9 @@ _ZN5boost5beast4http6headerILb1ENS1_12basic_fieldsISaIcEEEE6methodENS1_4verbE.ex
   store ptr %i.ut, ptr %i.uu, align 8, !tbaa !124
   %i.uv = getelementptr inbounds nuw i8, ptr %98, i64 48 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.uv, i8 0, i64 32, i1 false), !tbaa !54
-  %108 = getelementptr inbounds nuw i8, ptr %98, i64 80
-  %109 = getelementptr inbounds nuw i8, ptr %98, i64 84
-  store i32 11, ptr %108, align 8, !tbaa !1654
-  store i32 5, ptr %109, align 4, !tbaa !198
-  %i.uw = getelementptr inbounds nuw i8, ptr %98, i64 56
-  %i.ux = getelementptr inbounds nuw i8, ptr %98, i64 88
-  store i64 50, ptr %i.ux, align 8, !tbaa !51
+  %i.uw = getelementptr inbounds nuw i8, ptr %98, i64 80
+  %i.ux = getelementptr inbounds nuw i8, ptr %98, i64 56
+  store <4 x i32> <i32 11, i32 5, i32 50, i32 0>, ptr %i.uw, align 8, !tbaa !54
   invoke void @_ZN5boost5beast4http7messageILb1ENS1_11fields_test10sized_bodyENS1_12basic_fieldsISaIcEEEE15prepare_payloadESt17integral_constantIbLb1EE(ptr noundef nonnull align 8 dereferenceable(96) %98)
           to label %bb.bm unwind label %bb.fo
 
@@ -1708,7 +1700,7 @@ _ZN5boost5beast9unit_test5suite6expectIbEEbRKT_PKci.exit471: ; preds = %_ZN5boos
   br i1 %.not.i.i475, label %_ZN5boost5beast4http12basic_fieldsISaIcEE11delete_listEv.exit.i476, label %.lr.ph.i.i473, !llvm.loop !1
 
 _ZN5boost5beast4http12basic_fieldsISaIcEE11delete_listEv.exit.i476: ; preds = %.lr.ph.i.i473, %_ZN5boost5beast9unit_test5suite6expectIbEEbRKT_PKci.exit471
-  %i.zf = load i64, ptr %i.uw, align 8, !tbaa !132 ; 2 uses
+  %i.zf = load i64, ptr %i.ux, align 8, !tbaa !132 ; 2 uses
   %i.zg = icmp eq i64 %i.zf, 0
   br i1 %i.zg, label %_ZN5boost5beast4http12basic_fieldsISaIcEE14realloc_stringERNS_4core17basic_string_viewIcEES7_.exit.i477, label %bb.bz
 
@@ -2111,12 +2103,8 @@ _ZN5boost5beast4http12basic_fieldsISaIcEED2Ev.exit746: ; preds = %_ZN5boost5beas
   store ptr %i.aoe, ptr %i.aof, align 8, !tbaa !124
   %i.aog = getelementptr inbounds nuw i8, ptr %102, i64 48 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aog, i8 0, i64 32, i1 false), !tbaa !54
-  %110 = getelementptr inbounds nuw i8, ptr %102, i64 80
-  %111 = getelementptr inbounds nuw i8, ptr %102, i64 84
-  store i32 200, ptr %111, align 4, !tbaa !208
-  store i32 11, ptr %110, align 8, !tbaa !209
-  %i.aoh = getelementptr inbounds nuw i8, ptr %102, i64 88
-  store i64 50, ptr %i.aoh, align 8, !tbaa !51
+  %i.aoh = getelementptr inbounds nuw i8, ptr %102, i64 80
+  store <4 x i32> <i32 11, i32 200, i32 50, i32 0>, ptr %i.aoh, align 8, !tbaa !54
   invoke void @_ZN5boost5beast4http7messageILb0ENS1_11fields_test10sized_bodyENS1_12basic_fieldsISaIcEEEE15prepare_payloadESt17integral_constantIbLb0EE(ptr noundef nonnull align 8 dereferenceable(96) %102)
           to label %bb.du unwind label %bb.gk
 
@@ -2519,12 +2507,8 @@ bb.ep:                                            ; preds = %_ZN5boost5beast4htt
   store ptr %i.awc, ptr %i.awd, align 8, !tbaa !124
   %i.awe = getelementptr inbounds nuw i8, ptr %105, i64 48 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.awe, i8 0, i64 32, i1 false), !tbaa !54
-  %112 = getelementptr inbounds nuw i8, ptr %105, i64 80
-  %113 = getelementptr inbounds nuw i8, ptr %105, i64 84
-  store i32 11, ptr %112, align 8, !tbaa !209
-  store i32 200, ptr %113, align 4, !tbaa !208
-  %i.awf = getelementptr inbounds nuw i8, ptr %105, i64 88
-  store i64 1, ptr %i.awf, align 8, !tbaa !51
+  %i.awf = getelementptr inbounds nuw i8, ptr %105, i64 80
+  store <4 x i32> <i32 11, i32 200, i32 1, i32 0>, ptr %i.awf, align 8, !tbaa !54
   invoke void @_ZN5boost5beast4http7messageILb0ENS1_11fields_test10sized_bodyENS1_12basic_fieldsISaIcEEEE15prepare_payloadESt17integral_constantIbLb0EE(ptr noundef nonnull align 8 dereferenceable(96) %105)
           to label %bb.hi unwind label %bb.hn
 

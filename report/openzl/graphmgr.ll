@@ -205,7 +205,7 @@ bb.a:
   %6 = alloca %struct.GM_GraphMetadata, align 8   ; 4 uses
   %7 = alloca %struct.ZL_ErrorContext, align 8    ; 7 uses
   %8 = alloca %struct.GR_SelectorFunction, align 8 ; 4 uses
-  %9 = alloca %struct.ZL_FunctionGraphDesc, align 8 ; 16 uses
+  %9 = alloca %struct.ZL_FunctionGraphDesc, align 8 ; 14 uses
   %i.a = alloca [1 x i32], align 4                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 8
@@ -320,12 +320,8 @@ bb.g:                                             ; preds = %bb.f
   %i.ax = load i32, ptr %i.aw, align 8, !tbaa !114
   store i32 %i.ax, ptr %i.a, align 4, !tbaa !27
   store ptr %i.a, ptr %i.av, align 8, !tbaa !68
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 32
-  store i64 1, ptr %10, align 8, !tbaa !69
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 40
-  store i32 0, ptr %11, align 8, !tbaa !78
-  %i.ay = getelementptr inbounds nuw i8, ptr %9, i64 44
-  store i32 0, ptr %i.ay, align 4
+  %i.ay = getelementptr inbounds nuw i8, ptr %9, i64 32
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.ay, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %9, i64 48
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !113
@@ -336,7 +332,7 @@ bb.g:                                             ; preds = %bb.f
   %i.be = getelementptr inbounds nuw i8, ptr %9, i64 80
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bd, i8 0, i64 16, i1 false), !tbaa !44
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.be, ptr noundef nonnull align 8 dereferenceable(48) %i.bf, i64 48, i1 false), !tbaa.struct !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.be, ptr noundef nonnull align 8 dereferenceable(48) %i.bf, i64 48, i1 false), !tbaa.struct !78
   %i.bg = getelementptr inbounds nuw i8, ptr %9, i64 128
   %i.bh = load ptr, ptr %i.f, align 8, !tbaa !119
   store ptr %i.bh, ptr %i.bg, align 8, !tbaa !120
@@ -594,7 +590,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cc = getelementptr inbounds nuw i8, ptr %7, i64 40
   %i.cd = getelementptr inbounds nuw i8, ptr %i.n, i64 40
   %i.ce = load i32, ptr %i.cd, align 8, !tbaa !134
-  store i32 %i.ce, ptr %i.cc, align 8, !tbaa !78
+  store i32 %i.ce, ptr %i.cc, align 8, !tbaa !79
   %i.cf = getelementptr inbounds nuw i8, ptr %7, i64 44
   store i32 0, ptr %i.cf, align 4
   %i.cg = getelementptr inbounds nuw i8, ptr %7, i64 48
@@ -613,7 +609,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not115, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %._crit_edge
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ck, ptr noundef nonnull align 8 dereferenceable(48) %i.cm, i64 48, i1 false), !tbaa.struct !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ck, ptr noundef nonnull align 8 dereferenceable(48) %i.cm, i64 48, i1 false), !tbaa.struct !78
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %._crit_edge
@@ -966,7 +962,7 @@ bb.x:                                             ; preds = %bb.w, %bb.t
 
 bb.y:                                             ; preds = %bb.x
   %i.dw = getelementptr inbounds nuw i8, ptr %i.t, i64 80 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.dw, ptr noundef nonnull align 8 dereferenceable(48) %i.dv, i64 48, i1 false), !tbaa.struct !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.dw, ptr noundef nonnull align 8 dereferenceable(48) %i.dv, i64 48, i1 false), !tbaa.struct !78
   %i.dx = getelementptr i8, ptr %0, i64 88
   %.val158 = load ptr, ptr %i.dx, align 8, !tbaa !22
   %i.dy = call { i32, i64 } @LP_transferLocalParams(ptr noundef %.val158, ptr noundef nonnull %i.dw) #19 ; 2 uses
@@ -1369,7 +1365,7 @@ select.unfold:                                    ; preds = %bb.e, %bb.c
 
 bb.f:                                             ; preds = %select.unfold
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 56
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.z, ptr noundef nonnull align 8 dereferenceable(48) %i.y, i64 48, i1 false), !tbaa.struct !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.z, ptr noundef nonnull align 8 dereferenceable(48) %i.y, i64 48, i1 false), !tbaa.struct !78
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %select.unfold
@@ -1495,7 +1491,7 @@ select.unfold103:                                 ; preds = %bb.q, %bb.s
 
 bb.t:                                             ; preds = %select.unfold103
   %i.bw = getelementptr inbounds nuw i8, ptr %5, i64 80
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bw, ptr noundef nonnull align 8 dereferenceable(48) %i.bv, i64 48, i1 false), !tbaa.struct !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bw, ptr noundef nonnull align 8 dereferenceable(48) %i.bv, i64 48, i1 false), !tbaa.struct !78
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %select.unfold103
@@ -1731,7 +1727,7 @@ GM_getSegmenterMetadata.exit:                     ; preds = %bb.i, %bb.j
   store i32 %i.bb, ptr %i.bc, align 8, !tbaa !174, !alias.scope !170
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.be = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 56
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bd, ptr noundef nonnull align 8 dereferenceable(48) %i.be, i64 48, i1 false), !tbaa.struct !79
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bd, ptr noundef nonnull align 8 dereferenceable(48) %i.be, i64 48, i1 false), !tbaa.struct !78
   %i.bf = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 40
   %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !88, !noalias !170
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -1819,7 +1815,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.cq = getelementptr inbounds nuw i8, ptr %.1.i, i64 32
   %i.cr = load i64, ptr %i.cq, align 8, !tbaa !69
   %i.cs = getelementptr inbounds nuw i8, ptr %.1.i, i64 40
-  %i.ct = load i32, ptr %i.cs, align 8, !tbaa !78
+  %i.ct = load i32, ptr %i.cs, align 8, !tbaa !79
   %i.cu = getelementptr inbounds nuw i8, ptr %.1.i, i64 80
   %.not32 = icmp eq i32 %.sroa.011.036, 0
   br i1 %.not32, label %bb.t, label %bb.s
@@ -1860,7 +1856,7 @@ bb.t:                                             ; preds = %bb.r, %bb.s
   %.sroa.25.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 96
   store i64 %.sroa.25.0, ptr %.sroa.25.0..sroa_idx, align 8, !tbaa !43
   %.sroa.27.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.27.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %i.cu, i64 48, i1 false), !tbaa.struct !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.27.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %i.cu, i64 48, i1 false), !tbaa.struct !78
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %GM_getSegmenterMetadata.exit
@@ -2263,8 +2259,8 @@ attributes #22 = { nounwind memory(none) }
 !75 = !{!52, !13, i64 0}
 !76 = !{!52, !12, i64 8}
 !77 = !{!52, !12, i64 16}
-!78 = !{!52, !8, i64 40}
-!79 = !{i64 0, i64 8, !41, i64 8, i64 8, !43, i64 16, i64 8, !41, i64 24, i64 8, !43, i64 32, i64 8, !41, i64 40, i64 8, !43}
+!78 = !{i64 0, i64 8, !41, i64 8, i64 8, !43, i64 16, i64 8, !41, i64 24, i64 8, !43, i64 32, i64 8, !41, i64 40, i64 8, !43}
+!79 = !{!52, !8, i64 40}
 !80 = !{i64 0, i64 8, !41, i64 8, i64 8, !43, i64 16, i64 32, !44}
 !81 = !{!"", !8, i64 0, !65, i64 8}
 !82 = !{!81, !8, i64 0}

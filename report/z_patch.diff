@@ -1,0 +1,709 @@
+diff --git a/llvm/include/llvm/Transforms/Vectorize/SLPVectorizer.h b/llvm/include/llvm/Transforms/Vectorize/SLPVectorizer.h
+index 1cca888c2c376..980e6b87ec921 100644
+--- a/llvm/include/llvm/Transforms/Vectorize/SLPVectorizer.h
++++ b/llvm/include/llvm/Transforms/Vectorize/SLPVectorizer.h
+@@ -32,6 +32,7 @@ class BasicBlock;
+ class DataLayout;
+ class DemandedBits;
+ class DominatorTree;
++class FixedVectorType;
+ class Function;
+ class GetElementPtrInst;
+ class InsertElementInst;
+@@ -207,10 +208,10 @@ struct SLPVectorizerPass : public OptionalPassInfoMixin<SLPVectorizerPass> {
+   bool vectorizeChainsInBlock(BasicBlock *BB, slpvectorizer::BoUpSLP &R,
+                               SmallSetVector<Instruction *, 8> &FMACandidates);
+ 
+-  std::optional<bool> vectorizeStoreChain(ArrayRef<Value *> Chain,
+-                                          slpvectorizer::BoUpSLP &R,
+-                                          unsigned Idx, unsigned MinVF,
+-                                          unsigned &Size);
++  std::optional<bool>
++  vectorizeStoreChain(ArrayRef<Value *> Chain, slpvectorizer::BoUpSLP &R,
++                      unsigned Idx, unsigned MinVF, unsigned &Size,
++                      FixedVectorType *MixedStoreTy = nullptr);
+ 
+   /// Single vectorization attempt for a store chain. \p vectorizeStoreChain
+   /// wraps this to retry once with runtime alias checks enabled when the
+@@ -222,13 +223,16 @@ struct SLPVectorizerPass : public OptionalPassInfoMixin<SLPVectorizerPass> {
+   std::optional<bool>
+   vectorizeStoreChainImpl(ArrayRef<Value *> Chain, slpvectorizer::BoUpSLP &R,
+                           unsigned Idx, unsigned MinVF, unsigned &Size,
+-                          bool PriceSplittable, InstructionCost &UnsplitCost);
++                          bool PriceSplittable, InstructionCost &UnsplitCost,
++                          FixedVectorType *MixedStoreTy);
++
++  enum class StoreChainKind { Regular, AllowMasked, MixedConstants };
+ 
+   bool vectorizeStores(
+       ArrayRef<StoreInst *> Stores, slpvectorizer::BoUpSLP &R,
+       DenseSet<std::tuple<Value *, Value *, Value *, Value *, unsigned>>
+           &Visited,
+-      bool AllowMaskedStores = true);
++      StoreChainKind Kind);
+ 
+   /// Set by runImpl() when runtime alias check versioning changed the CFG, so
+   /// run() can drop CFG-analysis preservation only when necessary.
+diff --git a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+index b3d57edfcd41b..acf965fddf1fc 100644
+--- a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
++++ b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+@@ -129,6 +129,8 @@ STATISTIC(NumVectorInstructions, "Number of vector instructions generated");
+ STATISTIC(NumStridedStoreChains, "Number of vectorized stride stores");
+ STATISTIC(NumStoreChains, "Number of vector stores created");
+ STATISTIC(NumVectorizedStores, "Number of vectorized stores");
++STATISTIC(NumMixedConstantStores,
++          "Number of mixed-width constant store bundles");
+ 
+ DEBUG_COUNTER(VectorizedGraphs, "slp-vectorized",
+               "Controls which SLP graphs should be vectorized.");
+@@ -302,7 +304,8 @@ class slpvectorizer::BoUpSLP {
+                  ArrayRef<Value *> UnfrozenOrLikeCmpOps = {});
+ 
+   /// Construct a vectorizable tree that starts at \p Roots.
+-  void buildTree(ArrayRef<Value *> Roots);
++  void buildTree(ArrayRef<Value *> Roots,
++                 FixedVectorType *MixedStoreTy = nullptr);
+ 
+   /// Sets the narrowed reduction chain instructions, dropped together with
+   /// the reduction.
+@@ -2536,7 +2539,8 @@ class slpvectorizer::BoUpSLP {
+ 
+   /// This is the recursive part of buildTree.
+   void buildTreeRec(ArrayRef<Value *> Roots, unsigned Depth, const EdgeInfo &EI,
+-                    unsigned InterleaveFactor = 0);
++                    unsigned InterleaveFactor = 0,
++                    FixedVectorType *MixedStoreTy = nullptr);
+ 
+   /// \returns true if the ExtractElement/ExtractValue instructions in \p VL can
+   /// be vectorized to use the original vector (or aggregate "bitcast" to a
+@@ -3648,7 +3652,7 @@ class slpvectorizer::BoUpSLP {
+       const InstructionsState &S, ArrayRef<Value *> VL,
+       bool IsScatterVectorizeUserTE, OrdersType &CurrentOrder,
+       SmallVectorImpl<Value *> &PointerOps, StridedPtrInfo &SPtrInfo,
+-      SmallVectorImpl<int> &ReuseShuffleIndices);
++      SmallVectorImpl<int> &ReuseShuffleIndices, FixedVectorType *MixedStoreTy);
+ 
+   /// Maps the loops to their loop nests.
+   SmallDenseMap<const Loop *, SmallVector<const Loop *>> LoopToLoopNest;
+@@ -3915,6 +3919,10 @@ class slpvectorizer::BoUpSLP {
+     /// after the candidate state that refers to them.
+     TreeEntry::VecTreeTy VectorizableTree;
+ 
++    /// A constant vector for the root only. Original memory operations and
++    /// their operand columns stay one-to-one for scheduling and costing.
++    Constant *MixedStoreValue = nullptr;
++
+     /// Peeled reassociated scalars that must survive erasure: claimed by a
+     /// gather node, listed in some tree entry's scalars, or feeding another
+     /// kept scalar.
+@@ -4134,6 +4142,7 @@ class slpvectorizer::BoUpSLP {
+       OrLikeFreezes.clear();
+       TreeEntryToStridedPtrInfoMap.clear();
+       // Destroy the entries after dropping all candidate references to them.
++      MixedStoreValue = nullptr;
+       VectorizableTree.clear();
+     }
+   };
+@@ -9063,13 +9072,14 @@ void BoUpSLP::buildTree(ArrayRef<Value *> Roots,
+ #endif
+ }
+ 
+-void BoUpSLP::buildTree(ArrayRef<Value *> Roots) {
++void BoUpSLP::buildTree(ArrayRef<Value *> Roots,
++                        FixedVectorType *MixedStoreTy) {
+   resetCandidate();
+   assert(Candidate.TreeEntryToStridedPtrInfoMap.empty() &&
+          "TreeEntryToStridedPtrInfoMap is not cleared");
+   if (!allSameType(Roots))
+     return;
+-  buildTreeRec(Roots, 0, EdgeInfo());
++  buildTreeRec(Roots, 0, EdgeInfo(), /*InterleaveFactor=*/0, MixedStoreTy);
+   // Build splat-gather subtrees here so the reordering passes cover them too.
+   tryToVectorizeSplatGatheredScalars();
+ #ifdef EXPENSIVE_CHECKS
+@@ -9855,7 +9865,7 @@ BoUpSLP::TreeEntry::EntryState BoUpSLP::getScalarsVectorizationState(
+     const InstructionsState &S, ArrayRef<Value *> VL,
+     bool IsScatterVectorizeUserTE, OrdersType &CurrentOrder,
+     SmallVectorImpl<Value *> &PointerOps, StridedPtrInfo &SPtrInfo,
+-    SmallVectorImpl<int> &ReuseShuffleIndices) {
++    SmallVectorImpl<int> &ReuseShuffleIndices, FixedVectorType *MixedStoreTy) {
+   assert(S.getMainOp() &&
+          "Expected instructions with same/alternate opcodes only.");
+ 
+@@ -10220,6 +10230,17 @@ BoUpSLP::TreeEntry::EntryState BoUpSLP::getScalarsVectorizationState(
+       PointerOps.push_back(SI->getPointerOperand());
+     }
+ 
++    if (MixedStoreTy) {
++      // The root is in address order. Check each pair against the actual
++      // width of its first store. The end-to-end distance test below assumes
++      // equal widths and would not detect an interior gap or overlap.
++      if (llvm::adjacent_find(VL, [&](Value *A, Value *B) {
++            return !isConsecutiveAccess(A, B, *DL, *SE, /*CheckType=*/false);
++          }) != VL.end())
++        return TreeEntry::NeedToGather;
++      return TreeEntry::Vectorize;
++    }
++
+     // Check the order of pointer operands.
+     if (Cache.sortPtrAccesses(PointerOps, ScalarTy, *DL, *SE, CurrentOrder)) {
+       Value *Ptr0;
+@@ -13197,7 +13218,8 @@ getReassocColumnsQuality(ArrayRef<BoUpSLP::ValueList> Columns, const BoUpSLP &R,
+ 
+ void BoUpSLP::buildTreeRec(ArrayRef<Value *> VLRef, unsigned Depth,
+                            const EdgeInfo &UserTreeIdx,
+-                           unsigned InterleaveFactor) {
++                           unsigned InterleaveFactor,
++                           FixedVectorType *MixedStoreTy) {
+   assert((allConstant(VLRef) || allSameType(VLRef)) && "Invalid types!");
+ 
+   SmallVector<int> ReuseShuffleIndices;
+@@ -13330,7 +13352,7 @@ void BoUpSLP::buildTreeRec(ArrayRef<Value *> VLRef, unsigned Depth,
+   SmallVector<int> ExpandShuffleMask;
+   TreeEntry::EntryState State = getScalarsVectorizationState(
+       S, VL, IsScatterVectorizeUserTE, CurrentOrder, PointerOps, SPtrInfo,
+-      ExpandShuffleMask);
++      ExpandShuffleMask, MixedStoreTy);
+   // Postpone the reused loads of a binary operator operand, if both operands
+   // form a single vector load, to load them at once with the gathered loads.
+   auto IsMergeableLoadOperand = [&]() {
+@@ -14051,6 +14073,27 @@ void BoUpSLP::buildTreeRec(ArrayRef<Value *> VLRef, unsigned Depth,
+       LLVM_DEBUG(dbgs() << "SLP: added a new TreeEntry (StoreInst).\n";
+                  TE->dump());
+       TE->setOperands(Operands);
++      if (MixedStoreTy) {
++        // Keep a single leaf. Each store contributes complete lanes of a
++        // constant value and needs no vectorizable operand instructions.
++        assert(Depth == 0 && TE->isInOrder());
++        unsigned Bits = MixedStoreTy->getScalarSizeInBits();
++        SmallVector<Constant *> Lanes;
++        for (Value *V : TE->getOperand(0)) {
++          const APInt &C = cast<ConstantInt>(V)->getValue();
++          unsigned N = C.getBitWidth() / Bits;
++          // The stores are in address order. Only the lanes within a value
++          // change order on big-endian targets.
++          for (unsigned I : seq(N)) {
++            unsigned Lane = DL->isLittleEndian() ? I : N - I - 1;
++            Lanes.push_back(ConstantInt::get(V->getContext(),
++                                             C.extractBits(Bits, Lane * Bits)));
++          }
++        }
++        Candidate.MixedStoreValue = ConstantVector::get(Lanes);
++        assert(Candidate.MixedStoreValue->getType() == MixedStoreTy);
++        return;
++      }
+       buildTreeRec(TE->getOperand(0), Depth + 1, {TE, 0});
+       return;
+     }
+@@ -18077,6 +18120,11 @@ BoUpSLP::getEntryCost(const TreeEntry *E, ArrayRef<Value *> VectorizedVals,
+   auto *VecTy = getWidenedType(ScalarTy, VL.size());
+   unsigned EntryVF = E->getVectorFactor();
+   auto *FinalVecTy = getWidenedType(ScalarTy, EntryVF);
++  if (Candidate.MixedStoreValue && E->Idx == 0) {
++    auto *Ty = cast<FixedVectorType>(Candidate.MixedStoreValue->getType());
++    VecTy = FinalVecTy = Ty;
++    ScalarTy = Ty->getElementType();
++  }
+ 
+   const InstructionCost SpillsReloads =
+       getVectorSpillReloadCost(E, ScalarTy, VecTy, FinalVecTy, CostKind);
+@@ -19390,9 +19438,9 @@ BoUpSLP::getEntryCost(const TreeEntry *E, ArrayRef<Value *> VectorizedVals,
+     auto GetScalarCost = [=](unsigned Idx) {
+       auto *VI = cast<StoreInst>(VL[Idx]);
+       TTI::OperandValueInfo OpInfo = TTI::getOperandInfo(VI->getValueOperand());
+-      return TTI->getMemoryOpCost(Instruction::Store, OrigScalarTy,
+-                                  VI->getAlign(), VI->getPointerAddressSpace(),
+-                                  CostKind, OpInfo, VI);
++      return TTI->getMemoryOpCost(
++          Instruction::Store, VI->getValueOperand()->getType(), VI->getAlign(),
++          VI->getPointerAddressSpace(), CostKind, OpInfo, VI);
+     };
+     auto *BaseSI =
+         cast<StoreInst>(IsReorder ? VL[E->ReorderIndices.front()] : VL0);
+@@ -19447,7 +19495,10 @@ BoUpSLP::getEntryCost(const TreeEntry *E, ArrayRef<Value *> VectorizedVals,
+               Instruction::Store, VecTy, Factor, {}, BaseSI->getAlign(),
+               BaseSI->getPointerAddressSpace(), CostKind);
+         } else {
+-          TTI::OperandValueInfo OpInfo = TTI::getOperandInfo(E->getOperand(0));
++          TTI::OperandValueInfo OpInfo =
++              Candidate.MixedStoreValue
++                  ? TTI::getOperandInfo(Candidate.MixedStoreValue)
++                  : TTI::getOperandInfo(E->getOperand(0));
+           VecStCost = TTI->getMemoryOpCost(
+               Instruction::Store, VecTy, BaseSI->getAlign(),
+               BaseSI->getPointerAddressSpace(), CostKind, OpInfo);
+@@ -26219,6 +26270,11 @@ Value *BoUpSLP::vectorizeTree(TreeEntry *E) {
+   if (E->VectorizedValue)
+     return E->VectorizedValue;
+   auto *VecTy = getWidenedType(ScalarTy, E->Scalars.size());
++  if (Candidate.MixedStoreValue && E->Idx == 0) {
++    auto *Ty = cast<FixedVectorType>(Candidate.MixedStoreValue->getType());
++    VecTy = Ty;
++    ScalarTy = Ty->getElementType();
++  }
+   if (E->isGather() || Shared.TransformedToGatherNodes.contains(E)) {
+     // Set insert point for non-reduction initial nodes.
+     if (E->hasState() && E->Idx == 0 && !Candidate.isReductionTree())
+@@ -27692,7 +27748,8 @@ Value *BoUpSLP::vectorizeTree(TreeEntry *E) {
+ 
+       setInsertPointAfterBundle(E);
+ 
+-      Value *VecValue = vectorizeOperand(E, 0);
++      Value *VecValue = Candidate.MixedStoreValue ? Candidate.MixedStoreValue
++                                                  : vectorizeOperand(E, 0);
+       if (VecValue->getType() != VecTy)
+         VecValue =
+             Builder.CreateIntCast(VecValue, VecTy, GetOperandSignedness(0));
+@@ -32871,27 +32928,28 @@ bool SLPVectorizerPass::runImpl(Function &F, ScalarEvolution *SE_,
+   return Changed;
+ }
+ 
+-std::optional<bool>
+-SLPVectorizerPass::vectorizeStoreChain(ArrayRef<Value *> Chain, BoUpSLP &R,
+-                                       unsigned Idx, unsigned MinVF,
+-                                       unsigned &Size) {
++std::optional<bool> SLPVectorizerPass::vectorizeStoreChain(
++    ArrayRef<Value *> Chain, BoUpSLP &R, unsigned Idx, unsigned MinVF,
++    unsigned &Size, FixedVectorType *MixedStoreTy) {
+   // The tree, wider than the vector register, with the alternate stored values
+   // (looking through the cast) split into halves is priced too, the cheaper
+   // tree is vectorized. The halves share the common operands instead of
+   // extracting them for the scalar stores of the other half.
+-  const bool CanSplit = Chain.size() > SmallNodeSize && Chain.size() % 2 == 0 &&
++  const bool CanSplit = !MixedStoreTy && Chain.size() > SmallNodeSize &&
++                        Chain.size() % 2 == 0 &&
+                         Chain.size() * R.getVectorElementSize(Chain.front()) >
+                             R.getMaxVecRegSize();
+   InstructionCost Cost = InstructionCost::getInvalid();
+-  std::optional<bool> Res =
+-      vectorizeStoreChainImpl(Chain, R, Idx, MinVF, Size, CanSplit, Cost);
++  std::optional<bool> Res = vectorizeStoreChainImpl(
++      Chain, R, Idx, MinVF, Size, CanSplit, Cost, MixedStoreTy);
+   // The unsplit tree may be rejected before it is priced.
+   if (CanSplit && Res && !*Res && R.canSplitStoredValues(Chain)) {
+     {
+       SaveAndRestore<bool> SplitGuard = R.splitStoredValues();
+       unsigned SplitSize;
+       std::optional<bool> SplitRes = vectorizeStoreChainImpl(
+-          Chain, R, Idx, MinVF, SplitSize, /*PriceSplittable=*/false, Cost);
++          Chain, R, Idx, MinVF, SplitSize, /*PriceSplittable=*/false, Cost,
++          MixedStoreTy);
+       if (SplitRes.value_or(false)) {
+         Size = SplitSize;
+         return SplitRes;
+@@ -32899,7 +32957,8 @@ SLPVectorizerPass::vectorizeStoreChain(ArrayRef<Value *> Chain, BoUpSLP &R,
+     }
+     if (Cost < -R.getCostThreshold()) {
+       return vectorizeStoreChainImpl(Chain, R, Idx, MinVF, Size,
+-                                     /*PriceSplittable=*/false, Cost);
++                                     /*PriceSplittable=*/false, Cost,
++                                     MixedStoreTy);
+     }
+   }
+   assert(!R.isTryingRuntimeAliasChecks() &&
+@@ -32944,8 +33003,9 @@ SLPVectorizerPass::vectorizeStoreChain(ArrayRef<Value *> Chain, BoUpSLP &R,
+   }
+   R.setTryRuntimeAliasChecks(true);
+   unsigned RTSize = Size;
+-  std::optional<bool> RTRes = vectorizeStoreChainImpl(
+-      Chain, R, Idx, MinVF, RTSize, /*PriceSplittable=*/false, Cost);
++  std::optional<bool> RTRes =
++      vectorizeStoreChainImpl(Chain, R, Idx, MinVF, RTSize,
++                              /*PriceSplittable=*/false, Cost, MixedStoreTy);
+   R.setTryRuntimeAliasChecks(false);
+   if (RTRes && *RTRes) {
+     Size = RTSize;
+@@ -32958,26 +33018,28 @@ SLPVectorizerPass::vectorizeStoreChain(ArrayRef<Value *> Chain, BoUpSLP &R,
+ 
+ std::optional<bool> SLPVectorizerPass::vectorizeStoreChainImpl(
+     ArrayRef<Value *> Chain, BoUpSLP &R, unsigned Idx, unsigned MinVF,
+-    unsigned &Size, bool PriceSplittable, InstructionCost &UnsplitCost) {
++    unsigned &Size, bool PriceSplittable, InstructionCost &UnsplitCost,
++    FixedVectorType *MixedStoreTy) {
+   Size = 0;
+   LLVM_DEBUG(dbgs() << "SLP: Analyzing a store chain of length " << Chain.size()
+                     << "\n");
+-  const unsigned Sz = R.getVectorElementSize(Chain[0]);
+-  unsigned VF = Chain.size();
++  const unsigned Sz = MixedStoreTy ? MixedStoreTy->getScalarSizeInBits()
++                                   : R.getVectorElementSize(Chain[0]);
++  unsigned VF = MixedStoreTy ? MixedStoreTy->getNumElements() : Chain.size();
+ 
++  Type *StoreTy = MixedStoreTy ? MixedStoreTy->getElementType()
++                               : getLoadStoreType(Chain.front());
+   if (!has_single_bit(Sz) ||
+-      !hasFullVectorsOrPowerOf2(
+-          *TTI, cast<StoreInst>(Chain.front())->getValueOperand()->getType(),
+-          VF, Opts->slp_revec) ||
+-      VF < 2 || VF < MinVF) {
++      !hasFullVectorsOrPowerOf2(*TTI, StoreTy, VF, Opts->slp_revec) || VF < 2 ||
++      VF < MinVF) {
+     // Check if vectorizing with a non-power-of-2 VF should be considered; see
+     // isAllowedNonPowerOf2VF for supported widths.
+     if (!Opts->slp_vectorize_non_power_of_2 || (VF < MinVF && VF + 1 != MinVF))
+       return false;
+   }
+ 
+-  LLVM_DEBUG(dbgs() << "SLP: Analyzing " << VF << " stores at offset " << Idx
+-                    << "\n");
++  LLVM_DEBUG(dbgs() << "SLP: Analyzing " << Chain.size() << " stores at offset "
++                    << Idx << "\n");
+ 
+   SetVector<Value *> ValOps;
+   for (Value *V : Chain)
+@@ -33052,7 +33114,7 @@ std::optional<bool> SLPVectorizerPass::vectorizeStoreChainImpl(
+       return false;
+     }
+   }
+-  R.buildTree(Chain);
++  R.buildTree(Chain, MixedStoreTy);
+   // Check if tree tiny and store itself or its value is not vectorized.
+   if (R.isTreeTinyAndNotFullyVectorizable()) {
+     if (R.isGathered(Chain.front()) ||
+@@ -33141,9 +33203,9 @@ class StoreChainContext {
+                              ArrayRef<Value *> Ops,
+                              ArrayRef<SizePair> RangeSizes,
+                              SmallVector<unsigned> &RangeSizesByIdx,
+-                             unsigned Stride)
++                             unsigned Stride, IntegerType *LaneTy = nullptr)
+       : Opts(Opts), Operands(Ops), RangeSizesStorage(RangeSizes),
+-        RangeSizesByIdx(RangeSizesByIdx), Stride(Stride) {}
++        RangeSizesByIdx(RangeSizesByIdx), Stride(Stride), LaneTy(LaneTy) {}
+ 
+   /// Set up initial values using the already set Operands
+   bool initializeContext(
+@@ -33158,11 +33220,12 @@ class StoreChainContext {
+   unsigned getStride() const { return Stride; }
+   /// Attempt to vectorize Operands for the given VF
+   /// Returns false if no more attempts should be made for the context
+-  bool vectorizeOneVF(const TargetTransformInfo &TTI, unsigned VF,
+-                      BoUpSLP::ValueSet &VectorizedStores, bool &Changed,
+-                      llvm::function_ref<std::optional<bool>(
+-                          ArrayRef<Value *>, unsigned, unsigned, unsigned &)>
+-                          VectorizeStoreChain);
++  bool vectorizeOneVF(
++      const TargetTransformInfo &TTI, unsigned VF,
++      BoUpSLP::ValueSet &VectorizedStores, bool &Changed,
++      llvm::function_ref<std::optional<bool>(
++          ArrayRef<Value *>, unsigned, unsigned, unsigned &, FixedVectorType *)>
++          VectorizeStoreChain);
+   /// Add an additional store to the chain
+   /// \p Store store too append to Operands
+   /// \p Idx position within VectorizeStores::Stores
+@@ -33268,6 +33331,9 @@ class StoreChainContext {
+   bool RepeatChanged = false;
+   /// For constant strided stores, what is the stride amount
+   const unsigned Stride = 0;
++  // Non-null for a mixed-width context. Operands and RangeSizes are then
++  // indexed by lane, with wide stores sharing their original store index.
++  IntegerType *LaneTy;
+   /// Store information about failed vectorization attempts due to scheduling
+   SmallDenseMap<Value *, SizePair> NonSchedulable;
+ };
+@@ -33319,12 +33385,13 @@ bool StoreChainContext::initializeContext(
+   RangeSizes = MutableArrayRef(RangeSizesStorage);
+ 
+   unsigned MaxVecRegSize = R.getMaxVecRegSize();
+-  unsigned EltSize = R.getVectorElementSize(Operands[0]);
++  unsigned EltSize =
++      LaneTy ? LaneTy->getBitWidth() : R.getVectorElementSize(Operands[0]);
+   unsigned MaxElts = llvm::bit_floor(MaxVecRegSize / EltSize);
+ 
+   MaxVF = std::min(R.getMaximumVF(EltSize, Instruction::Store), MaxElts);
+   auto *Store = cast<StoreInst>(Operands[0]);
+-  StoreTy = Store->getValueOperand()->getType();
++  StoreTy = LaneTy ? LaneTy : Store->getValueOperand()->getType();
+   Type *ValueTy = StoreTy;
+   if (auto *Trunc = dyn_cast<TruncInst>(Store->getValueOperand()))
+     ValueTy = Trunc->getSrcTy();
+@@ -33356,7 +33423,8 @@ bool StoreChainContext::initializeContext(
+   // power-of-2 VF below it. Otherwise, start from the power-of-2 VF.
+   unsigned NonPowerOf2VF = 0;
+   unsigned CandVF = std::clamp<unsigned>(Operands.size(), MinVF, MaxVF);
+-  if (isAllowedNonPowerOf2VF(CandVF, Opts.slp_vectorize_non_power_of_2)) {
++  if (!LaneTy &&
++      isAllowedNonPowerOf2VF(CandVF, Opts.slp_vectorize_non_power_of_2)) {
+     unsigned PowerOf2VF = bit_floor(CandVF);
+     Type *EltTy = IntegerType::get(
+         StoreTy->getContext(),
+@@ -33382,7 +33450,7 @@ bool StoreChainContext::initializeContext(
+ 
+   // With the non-power-of-2 vectorization, the non-power-of-2 number of stores,
+   // which takes a whole number of vector registers, is tried first.
+-  if (Opts.slp_vectorize_non_power_of_2) {
++  if (!LaneTy && Opts.slp_vectorize_non_power_of_2) {
+     unsigned FullVF = getFloorFullVectorNumberOfElements(
+         TTI, StoreTy, Operands.size(), Opts.slp_revec);
+     if (!has_single_bit(FullVF) && FullVF < StoresLimit)
+@@ -33518,8 +33586,8 @@ bool StoreChainContext::checkTreeSizes(const unsigned SliceStartIdx,
+ bool StoreChainContext::vectorizeOneVF(
+     const TargetTransformInfo &TTI, unsigned VF,
+     BoUpSLP::ValueSet &VectorizedStores, bool &Changed,
+-    llvm::function_ref<std::optional<bool>(ArrayRef<Value *>, unsigned,
+-                                           unsigned, unsigned &)>
++    llvm::function_ref<std::optional<bool>(
++        ArrayRef<Value *>, unsigned, unsigned, unsigned &, FixedVectorType *)>
+         VectorizeStoreChain) {
+   bool AnyProfitableGraph = false;
+   bool PreferWideSlices = false;
+@@ -33537,13 +33605,39 @@ bool StoreChainContext::vectorizeOneVF(
+         continue;
+       }
+       ArrayRef<Value *> Slice = ArrayRef(Operands).slice(SliceStartIdx, VF);
+-      assert(all_of(Slice,
+-                    [&](Value *V) {
+-                      return cast<StoreInst>(V)->getValueOperand()->getType() ==
+-                             cast<StoreInst>(Slice.front())
+-                                 ->getValueOperand()
+-                                 ->getType();
+-                    }) &&
++      // For i32 A, i64 B, i32 C, a 4-lane i32 window is [A,B,B,C].
++      // Never split B across windows. Schedule and charge [A,B,C] once.
++      SmallVector<Value *, 4> Roots;
++      FixedVectorType *MixedStoreTy = nullptr;
++      if (LaneTy) {
++        if ((SliceStartIdx && Operands[SliceStartIdx - 1] == Slice.front()) ||
++            (SliceStartIdx + VF < Operands.size() &&
++             Operands[SliceStartIdx + VF] == Slice.back())) {
++          ++SliceStartIdx;
++          continue;
++        }
++        std::unique_copy(Slice.begin(), Slice.end(), std::back_inserter(Roots));
++        auto *SI = cast<StoreInst>(Roots.front());
++        MixedStoreTy = FixedVectorType::get(LaneTy, VF);
++        if (all_of(Roots,
++                   [&](Value *V) {
++                     return getLoadStoreType(V) ==
++                            SI->getValueOperand()->getType();
++                   }) ||
++            !TTI.isTypeLegal(MixedStoreTy) ||
++            !TTI.isLegalToVectorizeStoreChain(VF * LaneTy->getBitWidth() / 8,
++                                              SI->getAlign(),
++                                              SI->getPointerAddressSpace())) {
++          ++SliceStartIdx;
++          continue;
++        }
++        Slice = Roots;
++      }
++      assert((LaneTy || all_of(Slice,
++                               [&](Value *V) {
++                                 return getLoadStoreType(V) ==
++                                        getLoadStoreType(Slice.front());
++                               })) &&
+              "Expected all operands of same type.");
+       if (!NonSchedulable.empty()) {
+         auto [NonSchedSizeMax, NonSchedSizeMin] =
+@@ -33568,21 +33662,23 @@ bool StoreChainContext::vectorizeOneVF(
+         ++NumStoreChains;
+         if (Stride > 1)
+           ++NumStridedStoreChains;
+-        NumVectorizedStores += Len;
++        NumVectorizedStores += LaneTy ? Slice.size() : Len;
++        if (LaneTy)
++          ++NumMixedConstantStores;
+       };
+       // With the register VF 2 the instruction count check may reject the
+       // leading slice, shifting it strands its stores and the wider VFs are
+       // tried only if nothing is vectorized: try the wider slice at the same
+       // position. Once the chain took the wider slices, try them first.
+       auto TryWideSlice = [&]() {
+-        if (MaxRegVF != 2 || VF != MaxRegVF ||
++        if (LaneTy || MaxRegVF != 2 || VF != MaxRegVF ||
+             SliceStartIdx != FirstUnvecStore ||
+             SliceStartIdx + 2 * VF > MaxSliceEnd)
+           return false;
+         unsigned WideTreeSize;
+         if (!VectorizeStoreChain(
+                  ArrayRef(Operands).slice(SliceStartIdx, 2 * VF), SliceStartIdx,
+-                 MinVF, WideTreeSize)
++                 MinVF, WideTreeSize, nullptr)
+                  .value_or(false))
+           return false;
+         MarkVectorized(2 * VF);
+@@ -33593,8 +33689,8 @@ bool StoreChainContext::vectorizeOneVF(
+         continue;
+       PreferWideSlices = false;
+       unsigned TreeSize;
+-      std::optional<bool> Res =
+-          VectorizeStoreChain(Slice, SliceStartIdx, MinVF, TreeSize);
++      std::optional<bool> Res = VectorizeStoreChain(Slice, SliceStartIdx, MinVF,
++                                                    TreeSize, MixedStoreTy);
+       if (!Res) {
+         // Update the range of non schedulable VFs for slices starting
+         // at SliceStartIdx.
+@@ -33650,7 +33746,7 @@ bool StoreChainContext::vectorizeOneVF(
+       return false;
+     // Check if tried all attempts or no need for the last attempts at
+     // all.
+-    if (Repeat >= MaxAttempts ||
++    if (LaneTy || Repeat >= MaxAttempts ||
+         (Repeat > 1 && (RepeatChanged || !AnyProfitableGraph)))
+       return false;
+ 
+@@ -33696,8 +33792,14 @@ class RelatedStoreInsts {
+   /// If \p SI is related to this group of stores, return the distance of its
+   /// pointer operand to the one the group's BaseInstr.
+   std::optional<int64_t> getPointerDiff(StoreInst &SI, const DataLayout &DL,
+-                                        ScalarEvolution &SE) const {
++                                        ScalarEvolution &SE,
++                                        bool InBytes) const {
+     StoreInst &BaseStore = *AllStores[BaseInstrIdx];
++    if (InBytes) {
++      Type *ByteTy = Type::getInt8Ty(SI.getContext());
++      return getPointersDiff(ByteTy, BaseStore.getPointerOperand(), ByteTy,
++                             SI.getPointerOperand(), DL, SE);
++    }
+     return getPointersDiff(
+         BaseStore.getValueOperand()->getType(), BaseStore.getPointerOperand(),
+         SI.getValueOperand()->getType(), SI.getPointerOperand(), DL, SE,
+@@ -33736,7 +33838,8 @@ class RelatedStoreInsts {
+ bool SLPVectorizerPass::vectorizeStores(
+     ArrayRef<StoreInst *> Stores, BoUpSLP &R,
+     DenseSet<std::tuple<Value *, Value *, Value *, Value *, unsigned>> &Visited,
+-    bool AllowMaskedStores) {
++    StoreChainKind Kind) {
++  const bool InBytes = Kind == StoreChainKind::MixedConstants;
+   // We may run into multiple chains that merge into a single chain. We mark the
+   // stores that we vectorized so that we don't visit the same store twice.
+   BoUpSLP::ValueSet VectorizedStores;
+@@ -33745,6 +33848,42 @@ bool SLPVectorizerPass::vectorizeStores(
+   SmallVector<unsigned> RangeSizesByIdx(Stores.size(), 1);
+ 
+   auto ExtendContexts = [&](const RelatedStoreInsts::DistToInstMap &StoreSeq) {
++    if (InBytes) {
++      // A hole or overlap ends the run. Use the narrowest integer as the
++      // lane type so every store contributes a whole number of lanes.
++      auto Width = [&](unsigned Idx) {
++        return getLoadStoreType(Stores[Idx])->getIntegerBitWidth();
++      };
++      for (auto It = StoreSeq.begin(); It != StoreSeq.end();) {
++        auto First = It++;
++        unsigned LaneBits = Width(First->second);
++        bool Mixed = false;
++        while (It != StoreSeq.end()) {
++          auto Prev = std::prev(It);
++          if (uint64_t(It->first) - uint64_t(Prev->first) !=
++              Width(Prev->second) / 8)
++            break;
++          unsigned Bits = Width(It->second);
++          Mixed |= Bits != LaneBits;
++          LaneBits = std::min(Bits, LaneBits);
++          ++It;
++        }
++        if (!Mixed)
++          continue;
++        auto *LaneTy =
++            IntegerType::get(Stores[First->second]->getContext(), LaneBits);
++        auto &Ctx =
++            AllContexts.emplace_back(std::make_unique<StoreChainContext>(
++                *Opts, ArrayRef<Value *>(),
++                ArrayRef<StoreChainContext::SizePair>(), RangeSizesByIdx,
++                /*Stride=*/1, LaneTy));
++        for (auto [Dist, Idx] : make_range(First, It))
++          for (unsigned I = 0, N = Width(Idx) / LaneBits; I < N; ++I)
++            Ctx->addOperand(Stores[Idx], Idx);
++      }
++      return;
++    }
++
+     const unsigned MaxStride =
+         Opts->slp_enable_strided_stores ? Opts->slp_max_stride : 1;
+ 
+@@ -33848,8 +33987,10 @@ bool SLPVectorizerPass::vectorizeStores(
+           if (!Context.vectorizeOneVF(
+                   *TTI, VF, VectorizedStores, Changed,
+                   [this, &R](ArrayRef<Value *> Chain, unsigned Idx,
+-                             unsigned MinVF, unsigned &Size) {
+-                    return vectorizeStoreChain(Chain, R, Idx, MinVF, Size);
++                             unsigned MinVF, unsigned &Size,
++                             FixedVectorType *MixedStoreTy) {
++                    return vectorizeStoreChain(Chain, R, Idx, MinVF, Size,
++                                               MixedStoreTy);
+                   })) {
+             CtxPtr.reset();
+             break;
+@@ -33896,9 +34037,9 @@ bool SLPVectorizerPass::vectorizeStores(
+   // - Try to vectorize the sequence {1, {1, 0}, {3, 2}}.
+   auto FillStoresSet = [&](unsigned Idx, StoreInst *SI) {
+     std::optional<int64_t> PtrDist;
+-    auto *RelatedStores = find_if(
+-        SortedStores, [&PtrDist, SI, this](const RelatedStoreInsts &StoreSeq) {
+-          PtrDist = StoreSeq.getPointerDiff(*SI, *DL, *SE);
++    auto *RelatedStores =
++        find_if(SortedStores, [&](const RelatedStoreInsts &StoreSeq) {
++          PtrDist = StoreSeq.getPointerDiff(*SI, *DL, *SE, InBytes);
+           return PtrDist.has_value();
+         });
+ 
+@@ -33925,8 +34066,8 @@ bool SLPVectorizerPass::vectorizeStores(
+        })) {
+     if (!PrevValTy)
+       PrevValTy = SI->getValueOperand()->getType();
+-    // Check that we do not try to vectorize stores of different types.
+-    if (PrevValTy != SI->getValueOperand()->getType()) {
++    // Fixed-stride contexts use distances in elements of a single type.
++    if (!InBytes && PrevValTy != SI->getValueOperand()->getType()) {
+       for (RelatedStoreInsts &StoreSeq : SortedStores)
+         ExtendContexts(StoreSeq.getStores());
+       SortedStores.clear();
+@@ -33943,7 +34084,7 @@ bool SLPVectorizerPass::vectorizeStores(
+ 
+   // When some stores are still not vectorized, try to lower them together as a
+   // single masked store (expand + masked.store).
+-  if (!AllowMaskedStores)
++  if (Kind != StoreChainKind::AllowMasked)
+     return Changed;
+ 
+   SmallVector<Value *> Remaining;
+@@ -40529,7 +40670,9 @@ bool SLPVectorizerPass::vectorizeStoreChains(BoUpSLP &R) {
+           SmallVector<Value *> Vals(map_range(
+               Candidates, [](StoreInst *SI) { return SI->getValueOperand(); }));
+           return vectorizeSeedReductions(Vals, R) ||
+-                 vectorizeStores(Candidates, R, Attempted, AllowMaskedStores);
++                 vectorizeStores(Candidates, R, Attempted,
++                                 AllowMaskedStores ? StoreChainKind::AllowMasked
++                                                   : StoreChainKind::Regular);
+         },
+         /*MaxVFOnly=*/false, R);
+   };
+@@ -40550,5 +40693,39 @@ bool SLPVectorizerPass::vectorizeStoreChains(BoUpSLP &R) {
+   Attempted.clear();
+   for (auto *Pair : ArrayRef(Rejected).take_front(NumToRetry))
+     Changed |= TryToVectorizeGroup(*Pair);
++
++  // Preserve same-type retries, including masked stores. Their rejected
++  // small groups need not contain all the remaining constants at this base.
++  Attempted.clear();
++  SmallVector<StoreInst *> Constants;
++  for (auto *Group : Groups) {
++    // Groups are in decreasing size. Two distinct powers of two cannot
++    // sum to a power-of-two vector width.
++    if (Group->second.size() < 3)
++      break;
++    Constants.clear();
++    bool Mixed = false;
++    for (StoreInst *SI : reverse(Group->second)) {
++      if (R.isDeleted(SI))
++        continue;
++      auto *C = dyn_cast<ConstantInt>(SI->getValueOperand());
++      if (!C || !has_single_bit(C->getBitWidth()) ||
++          !DL->typeSizeEqualsStoreSize(C->getType()) ||
++          C->getBitWidth() >= R.getMaxVecRegSize() ||
++          SI->hasMetadata(LLVMContext::MD_nontemporal) ||
++          SI->hasMetadata(LLVMContext::MD_invariant_group))
++        continue;
++      Mixed |= !Constants.empty() &&
++               getLoadStoreType(Constants.front()) != C->getType();
++      Constants.push_back(SI);
++    }
++    if (!Mixed || Constants.size() < 3)
++      continue;
++    erase_if(Constants,
++             [&](StoreInst *SI) { return !TTI->isLegalToVectorizeStore(SI); });
++    if (Constants.size() >= 3)
++      Changed |= vectorizeStores(Constants, R, Attempted,
++                                 StoreChainKind::MixedConstants);
++  }
+   return Changed;
+ }

@@ -205,14 +205,11 @@ bb.e:                                             ; preds = %_ZN4entt9dense_mapI
   tail call void @llvm.experimental.noalias.scope.decl(metadata !687)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !688)
   %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.ac = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #30, !noalias !689 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
-  store i32 1, ptr %3, align 8, !tbaa !112, !noalias !690
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 12
-  store i32 1, ptr %i.ad, align 4, !tbaa !113, !noalias !690
+  %i.ac = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #30, !noalias !689 ; 4 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceImSaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.ac, align 8, !tbaa !41, !noalias !690
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.ac, i64 16 ; 2 uses
-  store i64 0, ptr %i.ae, align 8, !tbaa !101, !noalias !690
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
+  store <4 x i32> <i32 1, i32 1, i32 0, i32 0>, ptr %i.ad, align 8, !tbaa !82, !noalias !690
   store ptr %i.ac, ptr %i.ab, align 8, !tbaa !116, !alias.scope !690
   store ptr %i.ae, ptr %2, align 8, !tbaa !73, !alias.scope !690
   %i.af = invoke { ptr, i8 } @_ZN4entt9dense_mapIjSt10shared_ptrImESt8identitySt8equal_toIvEN4test18throwing_allocatorISt4pairIKjS2_EEEE20insert_or_do_nothingIRS9_JS2_EEEDaOT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(100) %0, ptr noundef nonnull align 4 dereferenceable(4) %i.a, ptr noundef nonnull align 8 dereferenceable(16) %2)
@@ -298,14 +295,11 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !697)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !698)
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.c = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #30, !noalias !699 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i32 1, ptr %3, align 8, !tbaa !112, !noalias !700
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 12
-  store i32 1, ptr %i.d, align 4, !tbaa !113, !noalias !700
+  %i.c = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #30, !noalias !699 ; 4 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceImSaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.c, align 8, !tbaa !41, !noalias !700
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  store i64 0, ptr %i.e, align 8, !tbaa !101, !noalias !700
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  store <4 x i32> <i32 1, i32 1, i32 0, i32 0>, ptr %i.d, align 8, !tbaa !82, !noalias !700
   store ptr %i.c, ptr %i.b, align 8, !tbaa !116, !alias.scope !700
   store ptr %i.e, ptr %2, align 8, !tbaa !73, !alias.scope !700
   %i.f = invoke { ptr, i8 } @_ZN4entt9dense_mapIjSt10shared_ptrImESt8identitySt8equal_toIvEN4test18throwing_allocatorISt4pairIKjS2_EEEE19insert_or_overwriteIRS9_S2_EEDaOT_OT0_(ptr noundef nonnull align 8 dereferenceable(100) %0, ptr noundef nonnull align 4 dereferenceable(4) %i.a, ptr noundef nonnull align 8 dereferenceable(16) %2)

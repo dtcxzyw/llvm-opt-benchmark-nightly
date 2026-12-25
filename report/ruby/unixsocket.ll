@@ -204,7 +204,7 @@ bb.a:
   %2 = alloca %struct.iomsg_arg, align 8          ; 12 uses
   %3 = alloca [1 x %struct.iovec], align 16       ; 5 uses
   %i.a = alloca [1 x i8], align 1                 ; 4 uses
-  %4 = alloca %union.anon.17, align 8             ; 8 uses
+  %4 = alloca %union.anon.17, align 16            ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
@@ -264,14 +264,10 @@ bb.f:                                             ; preds = %bb.d, %bb.b
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 56
   store i32 0, ptr %i.y, align 8, !tbaa !76
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.z, i8 0, i64 24, i1 false)
-  store i64 20, ptr %4, align 8, !tbaa !39
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i32 1, ptr %5, align 8, !tbaa !39
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 12
-  store i32 1, ptr %6, align 4, !tbaa !39
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.z, i8 0, i64 24, i1 false)
+  store <4 x i32> <i32 20, i32 0, i32 1, i32 1>, ptr %4, align 16, !tbaa !39
   %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i32 %storemerge, ptr %i.aa, align 8
+  store i32 %storemerge, ptr %i.aa, align 16
   %i.ab = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !63
   store i32 %i.ac, ptr %2, align 8, !tbaa !77
@@ -309,7 +305,7 @@ bb.a:
   %3 = alloca %struct.iomsg_arg, align 8          ; 12 uses
   %4 = alloca [2 x %struct.iovec], align 16       ; 5 uses
   %i.a = alloca [1 x i8], align 1                 ; 3 uses
-  %5 = alloca %union.anon.18, align 8             ; 9 uses
+  %5 = alloca %union.anon.18, align 16            ; 9 uses
   %i.b = alloca [2 x i64], align 16               ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
@@ -363,8 +359,8 @@ rb_scan_args_set.exit:                            ; preds = %bb.d
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.w = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %3, i64 56
-  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 12 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   br label %bb.f
 
@@ -384,10 +380,8 @@ bb.f:                                             ; preds = %.backedge, %rb_scan
   store ptr %5, ptr %i.v, align 8, !tbaa !74
   store i64 24, ptr %i.w, align 8, !tbaa !75
   store i32 0, ptr %i.x, align 8, !tbaa !76
-  store i64 20, ptr %5, align 8, !tbaa !39
-  store i32 1, ptr %i.y, align 8, !tbaa !39
-  store i32 1, ptr %i.z, align 4, !tbaa !39
-  store i32 -1, ptr %i.aa, align 8
+  store <4 x i32> <i32 20, i32 0, i32 1, i32 1>, ptr %5, align 16, !tbaa !39
+  store i32 -1, ptr %i.aa, align 16
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
   %i.ag = load i32, ptr %i.af, align 8, !tbaa !63
   store i32 %i.ag, ptr %3, align 8, !tbaa !77
@@ -490,20 +484,20 @@ bb.v:                                             ; preds = %bb.u
   unreachable
 
 bb.w:                                             ; preds = %bb.u
-  %i.bk = load i64, ptr %5, align 8, !tbaa !39
+  %i.bk = load i64, ptr %5, align 16, !tbaa !39
   %.not29 = icmp eq i64 %i.bk, 20
   br i1 %.not29, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   call void @rsock_discard_cmsg_resource(ptr noundef nonnull %i.q, i32 noundef 0) #6
   %i.bl = load i64, ptr @rb_eSocket, align 8, !tbaa !40
-  %i.bm = load i64, ptr %5, align 8, !tbaa !39
+  %i.bm = load i64, ptr %5, align 16, !tbaa !39
   %i.bn = trunc i64 %i.bm to i32
   call void (i64, ptr, ...) @rb_raise(i64 noundef %i.bl, ptr noundef nonnull @.str.25, i32 noundef %i.bn, i32 noundef 20) #7
   unreachable
 
 bb.y:                                             ; preds = %bb.w
-  %.0.copyload39 = load i32, ptr %i.aa, align 8   ; 4 uses
+  %.0.copyload39 = load i32, ptr %i.aa, align 16  ; 4 uses
   call void @rb_update_max_fd(i32 noundef %.0.copyload39) #6
   call void @rb_maygvl_fd_fix_cloexec(i32 noundef %.0.copyload39) #6
   %i.bo = icmp eq i64 %i.p, 4

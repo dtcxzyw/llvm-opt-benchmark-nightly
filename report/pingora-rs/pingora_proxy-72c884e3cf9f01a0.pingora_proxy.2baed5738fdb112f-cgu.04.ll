@@ -204,8 +204,8 @@ bb.a:
 define void @_RNvNtNtCs3Kwrwkha1e5_13pingora_proxy10subrequest4pipe20do_send_body_to_pipe(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(32) %1, i1 noundef zeroext %2, ptr noalias nofree noundef align 8 captures(address_is_null) dereferenceable_or_null(48) %3, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) %4) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [0 x i8], align 1                 ; 2 uses
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
-  %i.c = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
+  %i.c = alloca [96 x i8], align 8                ; 14 uses
   %i.d = alloca [40 x i8], align 8                ; 6 uses
   %i.e = alloca [32 x i8], align 16               ; 8 uses
   %i.f = alloca [16 x i8], align 8                ; 5 uses
@@ -302,7 +302,6 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtCs1eA6bChxBZF_5bytes5bytes5B
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   store ptr @9, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !noalias !379
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 64
-  store i64 31, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !noalias !379
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 80
   store ptr @7, ptr %i.af, align 8, !noalias !379
   %i.ag = getelementptr inbounds nuw i8, ptr %i.c, i64 88
@@ -318,10 +317,7 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtCs1eA6bChxBZF_5bytes5bytes5B
   store ptr @8, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !noalias !379
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   store i64 36, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !noalias !379
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 72
-  store i32 1, ptr %5, align 8, !noalias !379
-  %6 = getelementptr inbounds nuw i8, ptr %i.c, i64 76
-  store i32 380, ptr %6, align 4, !noalias !379
+  store <4 x i32> <i32 31, i32 0, i32 1, i32 380>, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !noalias !379
   invoke void @_RNvXs0_NtCsdYyxaOYRLxS_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.c)
           to label %bb.j unwind label %bb.g, !noalias !379
 
@@ -479,7 +475,6 @@ bb.z:                                             ; preds = %bb.y
   %.sroa.422.0..sroa_idx.i.i29 = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store ptr @9, ptr %.sroa.422.0..sroa_idx.i.i29, align 8, !noalias !393
   %.sroa.523.0..sroa_idx.i.i30 = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store i64 31, ptr %.sroa.523.0..sroa_idx.i.i30, align 8, !noalias !393
   %i.cg = getelementptr inbounds nuw i8, ptr %i.b, i64 80
   store ptr @10, ptr %i.cg, align 8, !noalias !393
   %i.ch = getelementptr inbounds nuw i8, ptr %i.b, i64 88
@@ -495,10 +490,7 @@ bb.z:                                             ; preds = %bb.y
   store ptr @8, ptr %.sroa.434.0..sroa_idx.i.i33, align 8, !noalias !393
   %.sroa.535.0..sroa_idx.i.i34 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   store i64 36, ptr %.sroa.535.0..sroa_idx.i.i34, align 8, !noalias !393
-  %7 = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 1, ptr %7, align 8, !noalias !393
-  %8 = getelementptr inbounds nuw i8, ptr %i.b, i64 76
-  store i32 387, ptr %8, align 4, !noalias !393
+  store <4 x i32> <i32 31, i32 0, i32 1, i32 387>, ptr %.sroa.523.0..sroa_idx.i.i30, align 8, !noalias !393
   invoke void @_RNvXs0_NtCsdYyxaOYRLxS_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b)
           to label %bb.aa unwind label %bb.g, !noalias !393
 

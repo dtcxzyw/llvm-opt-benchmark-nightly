@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.l
   %i.al = load ptr, ptr @Curl_ccalloc, align 8, !tbaa !81
-  %i.am = tail call ptr %i.al(i64 noundef 1, i64 noundef 184) #5, !inline_history !102 ; 11 uses
+  %i.am = tail call ptr %i.al(i64 noundef 1, i64 noundef 184) #5, !inline_history !102 ; 9 uses
   %.not21.i = icmp eq ptr %i.am, null
   br i1 %.not21.i, label %tunnel_init.exit.thread, label %bb.o
 
@@ -241,24 +241,20 @@ tunnel_is_established.exit.i.thread:              ; preds = %bb.o, %bb.p, %bb.r,
   tail call void @Curl_httpchunk_init(ptr noundef %1, ptr noundef nonnull %i.ax, i1 noundef zeroext true) #5
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.av) #5
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.aw) #5
-  %3 = getelementptr inbounds nuw i8, ptr %i.am, i64 176
-  store i32 0, ptr %3, align 8, !tbaa !90
   %i.ay = getelementptr inbounds nuw i8, ptr %i.am, i64 164
-  store i32 1, ptr %i.ay, align 4, !tbaa !91
-  %4 = getelementptr inbounds nuw i8, ptr %i.am, i64 168
-  store i64 0, ptr %4, align 8, !tbaa !92
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.ay, align 4, !tbaa !88
   %i.az = getelementptr inbounds nuw i8, ptr %i.am, i64 180 ; 2 uses
   %i.ba = load i8, ptr %i.az, align 4
   %i.bb = and i8 %i.ba, -15
   store i8 %i.bb, ptr %i.az, align 4
   %i.bc = getelementptr inbounds nuw i8, ptr %i.am, i64 72
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bc, i8 0, i64 16, i1 false), !tbaa !93
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bc, i8 0, i64 16, i1 false), !tbaa !89
   store ptr %i.am, ptr %i.g, align 8, !tbaa !85
   br label %.thread.preheader.i
 
 tunnel_is_established.exit.i:                     ; preds = %bb.k
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.h, i64 176
-  %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !90
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !92
   switch i32 %.pre, label %.thread.preheader.i [
     i32 4, label %.loopexit
     i32 5, label %.critedge
@@ -266,7 +262,7 @@ tunnel_is_established.exit.i:                     ; preds = %bb.k
 
 .thread.preheader.i:                              ; preds = %tunnel_is_established.exit.i.thread, %tunnel_is_established.exit.i
   %.056103 = phi ptr [ %i.am, %tunnel_is_established.exit.i.thread ], [ %i.h, %tunnel_is_established.exit.i ] ; 16 uses
-  %i.bd = getelementptr inbounds nuw i8, ptr %.056103, i64 176 ; 11 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %.056103, i64 176 ; 10 uses
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !114
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 2187 ; 15 uses
@@ -280,7 +276,7 @@ tunnel_is_established.exit.i:                     ; preds = %bb.k
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.bp = getelementptr inbounds nuw i8, ptr %.056103, i64 180 ; 15 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %.056103, i64 88 ; 2 uses
-  %i.br = getelementptr inbounds nuw i8, ptr %.056103, i64 168 ; 3 uses
+  %i.br = getelementptr inbounds nuw i8, ptr %.056103, i64 168 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %1, i64 476
   %i.bt = getelementptr inbounds nuw i8, ptr %1, i64 3072
   %i.bu = getelementptr inbounds nuw i8, ptr %1, i64 400 ; 3 uses
@@ -299,7 +295,7 @@ bb.t:                                             ; preds = %.thread.i
   br label %.thread246.i
 
 bb.u:                                             ; preds = %.thread.i
-  %i.ca = load i32, ptr %i.bd, align 8, !tbaa !90
+  %i.ca = load i32, ptr %i.bd, align 8, !tbaa !92
   switch i32 %i.ca, label %h1_tunnel_go_state.exit218.i [
     i32 0, label %bb.v
     i32 1, label %h1_tunnel_go_state.exit.i
@@ -345,7 +341,7 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z, %bb.y
   %i.cm = load ptr, ptr %i.bi, align 8, !tbaa !126
   call void %i.cl(ptr noundef %i.cm) #5, !inline_history !103
   store ptr null, ptr %i.bi, align 8, !tbaa !126
-  %i.cn = load ptr, ptr %.056103, align 8, !tbaa !94
+  %i.cn = load ptr, ptr %.056103, align 8, !tbaa !93
   %.val.i.i = load ptr, ptr %i.f, align 8, !tbaa !82
   %i.co = getelementptr i8, ptr %.val.i.i, i64 8
   %.val.val.i.i = load i8, ptr %i.co, align 8
@@ -356,8 +352,8 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z, %bb.y
 
 bb.ac:                                            ; preds = %bb.ab
   call void @curlx_dyn_reset(ptr noundef nonnull %i.bj) #5
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bk, i8 0, i64 16, i1 false), !tbaa !93
-  %i.cr = load i32, ptr %i.bl, align 8, !tbaa !95
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bk, i8 0, i64 16, i1 false), !tbaa !89
+  %i.cr = load i32, ptr %i.bl, align 8, !tbaa !94
   %i.cs = srem i32 %i.cr, 10
   %i.ct = load ptr, ptr %i.e, align 8, !tbaa !125
   %i.cu = call i32 @Curl_h1_req_write_head(ptr noundef %i.ct, i32 noundef %i.cs, ptr noundef nonnull %i.bj) #5 ; 2 uses
@@ -390,7 +386,7 @@ start_CONNECT.exit.i:                             ; preds = %bb.af, %bb.ae
   br i1 %.not174.i, label %bb.ag, label %.thread246.i
 
 bb.ag:                                            ; preds = %start_CONNECT.exit.i
-  %i.cx = load i32, ptr %i.bd, align 8, !tbaa !90
+  %i.cx = load i32, ptr %i.bd, align 8, !tbaa !92
   %i.cy = icmp eq i32 %i.cx, 1
   br i1 %i.cy, label %h1_tunnel_go_state.exit.thread.i, label %bb.ah
 
@@ -423,8 +419,8 @@ bb.al:                                            ; preds = %bb.ak
   br label %bb.am
 
 bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.aj, %bb.ah
-  store i32 1, ptr %i.bd, align 8, !tbaa !90
-  store i32 1, ptr %i.bm, align 4, !tbaa !91
+  store i32 1, ptr %i.bd, align 8, !tbaa !92
+  store i32 1, ptr %i.bm, align 4, !tbaa !95
   call void @curlx_dyn_reset(ptr noundef nonnull %i.bn) #5
   br label %h1_tunnel_go_state.exit.thread.i
 
@@ -482,7 +478,7 @@ bb.as:                                            ; preds = %bb.ar
   ]
 
 bb.at:                                            ; preds = %bb.as
-  %i.ed = load i64, ptr %i.d, align 8, !tbaa !93  ; 2 uses
+  %i.ed = load i64, ptr %i.d, align 8, !tbaa !89  ; 2 uses
   %i.ee = load i64, ptr %i.bk, align 8, !tbaa !127
   %i.ef = add i64 %i.ee, %i.ed
   store i64 %i.ef, ptr %i.bk, align 8, !tbaa !127
@@ -501,7 +497,7 @@ send_CONNECT.exit.i:                              ; preds = %bb.at, %bb.as, %bb.
   br i1 %.not250.i, label %.loopexit, label %bb.au
 
 bb.au:                                            ; preds = %send_CONNECT.exit.i
-  %i.eh = load i32, ptr %i.bd, align 8, !tbaa !90
+  %i.eh = load i32, ptr %i.bd, align 8, !tbaa !92
   %i.ei = icmp eq i32 %i.eh, 2
   br i1 %i.ei, label %h1_tunnel_go_state.exit210.i, label %bb.av
 
@@ -537,7 +533,7 @@ bb.ba:                                            ; preds = %bb.az
   br label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba, %bb.az, %bb.ay, %bb.aw, %bb.av
-  store i32 2, ptr %i.bd, align 8, !tbaa !90
+  store i32 2, ptr %i.bd, align 8, !tbaa !92
   br label %h1_tunnel_go_state.exit210.i
 
 h1_tunnel_go_state.exit210.i:                     ; preds = %bb.bb, %bb.au, %bb.u
@@ -572,7 +568,7 @@ bb.bg:                                            ; preds = %bb.bf
   br label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg, %bb.bf, %bb.be, %bb.bc, %h1_tunnel_go_state.exit210.i
-  %i.fd = load i32, ptr %i.bm, align 4, !tbaa !91
+  %i.fd = load i32, ptr %i.bm, align 4, !tbaa !95
   %.not184.i.i = icmp eq i32 %i.fd, 0
   br i1 %.not184.i.i, label %.loopexit.thread.i.i, label %.lr.ph.i.i
 
@@ -593,13 +589,13 @@ bb.bi:                                            ; preds = %.lr.ph.i.i
 
 .loopexit.thread198.i.i:                          ; preds = %bb.bi, %.lr.ph.i.i
   %.196153.i.i = phi i32 [ %i.fg, %bb.bi ], [ %i.ff, %.lr.ph.i.i ]
-  store i32 0, ptr %i.bm, align 4, !tbaa !91
+  store i32 0, ptr %i.bm, align 4, !tbaa !95
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   br label %recv_CONNECT_resp.exit.i
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.fh = load i64, ptr %i.a, align 8, !tbaa !93
+  %i.fh = load i64, ptr %i.a, align 8, !tbaa !89
   %.not122.i.i = icmp eq i64 %i.fh, 0
   br i1 %.not122.i.i, label %bb.bk, label %bb.bu
 
@@ -660,7 +656,7 @@ bb.bt:                                            ; preds = %bb.bs, %bb.br
   br label %.loopexit.thread.sink.split.i.i
 
 bb.bu:                                            ; preds = %bb.bj
-  %i.fy = load i32, ptr %i.bm, align 4, !tbaa !91
+  %i.fy = load i32, ptr %i.bm, align 4, !tbaa !95
   %i.fz = icmp eq i32 %i.fy, 2
   %i.ga = load i8, ptr %i.bp, align 4             ; 3 uses
   br i1 %i.fz, label %bb.bv, label %bb.ch
@@ -672,7 +668,7 @@ bb.bv:                                            ; preds = %bb.bu
 
 bb.bw:                                            ; preds = %bb.bv
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #5
-  store i64 0, ptr %i.c, align 8, !tbaa !93
+  store i64 0, ptr %i.c, align 8, !tbaa !89
   %i.gc = call i32 @Curl_httpchunk_read(ptr noundef %1, ptr noundef nonnull %i.bq, ptr noundef nonnull %i.b, i64 noundef 1, ptr noundef nonnull %i.c) #5 ; 2 uses
   %.not142.i.i = icmp eq i32 %i.gc, 0
   br i1 %.not142.i.i, label %bb.bx, label %bb.ce
@@ -706,7 +702,7 @@ bb.cc:                                            ; preds = %bb.cb, %bb.ca
   br label %bb.cd
 
 bb.cd:                                            ; preds = %bb.cc, %bb.cb, %bb.bz, %bb.by
-  store i32 0, ptr %i.bm, align 4, !tbaa !91
+  store i32 0, ptr %i.bm, align 4, !tbaa !95
   br label %select.unfold.i.i
 
 bb.ce:                                            ; preds = %bb.bw
@@ -714,13 +710,13 @@ bb.ce:                                            ; preds = %bb.bw
   br label %.thread161.i.i
 
 bb.cf:                                            ; preds = %bb.bv
-  %i.gk = load i64, ptr %i.br, align 8, !tbaa !92 ; 3 uses
+  %i.gk = load i64, ptr %i.br, align 8, !tbaa !97 ; 3 uses
   %.not141.i.i = icmp eq i64 %i.gk, 0
   br i1 %.not141.i.i, label %select.unfold160.i.i, label %bb.cg, !llvm.loop !105
 
 bb.cg:                                            ; preds = %bb.cf
   %i.gl = add nsw i64 %i.gk, -1
-  store i64 %i.gl, ptr %i.br, align 8, !tbaa !92
+  store i64 %i.gl, ptr %i.br, align 8, !tbaa !97
   %i.gm = icmp slt i64 %i.gk, 2
   br i1 %i.gm, label %.loopexit.thread.sink.split.i.i, label %select.unfold160.i.i, !llvm.loop !105
 
@@ -730,7 +726,7 @@ bb.ch:                                            ; preds = %bb.bu
   br i1 %.not131.i.i, label %bb.cm, label %bb.ci
 
 bb.ci:                                            ; preds = %bb.ch
-  %i.go = load i8, ptr %i.b, align 1, !tbaa !97
+  %i.go = load i8, ptr %i.b, align 1, !tbaa !88
   switch i8 %i.go, label %bb.ck [
     i8 32, label %bb.cj
     i8 9, label %bb.cj
@@ -764,7 +760,7 @@ bb.cm:                                            ; preds = %bb.cl, %bb.ch
   br i1 %.not133.i.i, label %bb.cr, label %bb.cn
 
 bb.cn:                                            ; preds = %bb.cm
-  %i.gw = load i8, ptr %i.b, align 1, !tbaa !97
+  %i.gw = load i8, ptr %i.b, align 1, !tbaa !88
   switch i8 %i.gw, label %bb.co [
     i8 32, label %select.unfold160.i.i
     i8 9, label %select.unfold160.i.i
@@ -795,7 +791,7 @@ bb.cs:                                            ; preds = %bb.cr
   br label %.thread161.i.i
 
 bb.ct:                                            ; preds = %bb.cr
-  %i.hb = load i8, ptr %i.b, align 1, !tbaa !97
+  %i.hb = load i8, ptr %i.b, align 1, !tbaa !88
   %.not136.i.i = icmp eq i8 %i.hb, 10
   br i1 %.not136.i.i, label %bb.cu, label %select.unfold160.i.i, !llvm.loop !105
 
@@ -806,7 +802,7 @@ bb.cu:                                            ; preds = %bb.ct
   br i1 %.not137.i.i, label %bb.cx, label %bb.cv
 
 bb.cv:                                            ; preds = %bb.cu
-  %i.he = load i8, ptr %i.hc, align 1, !tbaa !97
+  %i.he = load i8, ptr %i.hc, align 1, !tbaa !88
   switch i8 %i.he, label %bb.cx [
     i8 10, label %bb.cw
     i8 13, label %bb.cw
@@ -836,19 +832,19 @@ select.unfold.i.i:                                ; preds = %bb.cd, %bb.bx
 select.unfold160.i.i:                             ; preds = %select.unfold.i.i, %bb.cx, %bb.cw, %bb.ct, %bb.cn, %bb.cn, %bb.cg, %bb.cf
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
-  %i.hi = load i32, ptr %i.bm, align 4, !tbaa !91
+  %i.hi = load i32, ptr %i.bm, align 4, !tbaa !95
   %.not.i211.i = icmp eq i32 %i.hi, 0
   br i1 %.not.i211.i, label %.loopexit.thread.i.i, label %.lr.ph.i.i
 
 .loopexit.i.i:                                    ; preds = %bb.bp, %bb.bo, %bb.bn
   call void (ptr, ptr, ...) @Curl_failf(ptr noundef nonnull %1, ptr noundef nonnull @.str.28) #5
-  store i32 0, ptr %i.bm, align 4, !tbaa !91
+  store i32 0, ptr %i.bm, align 4, !tbaa !95
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   br label %recv_CONNECT_resp.exit.i
 
 .loopexit.thread.sink.split.i.i:                  ; preds = %bb.cg, %bb.bt, %bb.bs, %bb.bq
-  store i32 0, ptr %i.bm, align 4, !tbaa !91
+  store i32 0, ptr %i.bm, align 4, !tbaa !95
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   br label %.loopexit.thread.i.i
@@ -918,7 +914,7 @@ bb.df:                                            ; preds = %bb.de, %bb.cy, %.lo
   br i1 %or.cond16.i, label %bb.dg, label %.loopexit.i
 
 bb.dg:                                            ; preds = %bb.df
-  %i.ib = load i32, ptr %i.bd, align 8, !tbaa !90
+  %i.ib = load i32, ptr %i.bd, align 8, !tbaa !92
   %i.ic = icmp eq i32 %i.ib, 3
   br i1 %i.ic, label %h1_tunnel_go_state.exit215.i, label %bb.dh
 
@@ -954,7 +950,7 @@ bb.dm:                                            ; preds = %bb.dl
   br label %bb.dn
 
 bb.dn:                                            ; preds = %bb.dm, %bb.dl, %bb.dk, %bb.di, %bb.dh
-  store i32 3, ptr %i.bd, align 8, !tbaa !90
+  store i32 3, ptr %i.bd, align 8, !tbaa !92
   br label %h1_tunnel_go_state.exit215.i
 
 h1_tunnel_go_state.exit215.i:                     ; preds = %bb.dn, %bb.dg, %bb.u
@@ -1058,7 +1054,7 @@ bb.ea:                                            ; preds = %bb.dz
   br label %.critedge
 
 bb.eb:                                            ; preds = %bb.dv
-  %i.jr = load i32, ptr %i.bd, align 8, !tbaa !90
+  %i.jr = load i32, ptr %i.bd, align 8, !tbaa !92
   %i.js = icmp eq i32 %i.jr, 0
   br i1 %i.js, label %h1_tunnel_go_state.exit218.i, label %bb.ec
 
@@ -1093,13 +1089,11 @@ bb.eg:                                            ; preds = %bb.ef
 bb.eh:                                            ; preds = %bb.eg, %bb.ef, %bb.ee, %bb.ec
   call void @curlx_dyn_reset(ptr noundef nonnull %i.bn) #5
   call void @curlx_dyn_reset(ptr noundef nonnull %i.bj) #5
-  store i32 0, ptr %i.bd, align 8, !tbaa !90
-  store i32 1, ptr %i.bm, align 4, !tbaa !91
-  store i64 0, ptr %i.br, align 8, !tbaa !92
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.bm, align 4, !tbaa !88
   %i.kd = load i8, ptr %i.bp, align 4
   %i.ke = and i8 %i.kd, -15
   store i8 %i.ke, ptr %i.bp, align 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bk, i8 0, i64 16, i1 false), !tbaa !93
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bk, i8 0, i64 16, i1 false), !tbaa !89
   br label %h1_tunnel_go_state.exit218.i
 
 h1_tunnel_go_state.exit218.i:                     ; preds = %bb.eh, %bb.eb, %bb.u
@@ -1191,7 +1185,7 @@ bb.es:                                            ; preds = %bb.er
 
 .thread246.i:                                     ; preds = %bb.de, %start_CONNECT.exit.i, %.loopexit.i, %.thread238.i, %bb.dd, %bb.dc, %bb.da, %bb.t
   %.1249.i = phi i32 [ %.1.i, %.loopexit.i ], [ 28, %bb.t ], [ %.5104.i.i, %.thread238.i ], [ %.5104.i.i, %bb.da ], [ %.5104.i.i, %bb.dd ], [ %.5104.i.i, %bb.dc ], [ %.026.i.i, %start_CONNECT.exit.i ], [ %.5104.i.i, %bb.de ] ; 2 uses
-  %i.la = load i32, ptr %i.bd, align 8, !tbaa !90
+  %i.la = load i32, ptr %i.bd, align 8, !tbaa !92
   %i.lb = icmp eq i32 %i.la, 5
   br i1 %i.lb, label %.critedge, label %bb.et
 
@@ -1227,7 +1221,7 @@ bb.ey:                                            ; preds = %bb.ex
   br label %bb.ez
 
 bb.ez:                                            ; preds = %bb.ey, %bb.ex, %bb.ew, %bb.eu, %bb.et
-  store i32 5, ptr %i.bd, align 8, !tbaa !90
+  store i32 5, ptr %i.bd, align 8, !tbaa !92
   call void @curlx_dyn_reset(ptr noundef nonnull %i.bn) #5
   call void @curlx_dyn_reset(ptr noundef nonnull %i.bj) #5
   %i.lm = getelementptr inbounds nuw i8, ptr %1, i64 4640
@@ -1260,7 +1254,7 @@ tunnel_is_established.exit.thread:                ; preds = %.loopexit
 
 tunnel_is_established.exit:                       ; preds = %.loopexit
   %i.lu = getelementptr inbounds nuw i8, ptr %i.lt, i64 176
-  %i.lv = load i32, ptr %i.lu, align 8, !tbaa !90
+  %i.lv = load i32, ptr %i.lu, align 8, !tbaa !92
   %i.lw = icmp eq i32 %i.lv, 4                    ; 2 uses
   %i.lx = zext i1 %i.lw to i8
   store i8 %i.lx, ptr %2, align 1, !tbaa !110
@@ -1308,7 +1302,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr i8, ptr %i.c, i64 176
-  %.val = load i32, ptr %i.h, align 8, !tbaa !90
+  %.val = load i32, ptr %i.h, align 8, !tbaa !92
   %i.i = icmp eq i32 %.val, 1
   br i1 %i.i, label %bb.d, label %bb.e
 
@@ -1396,7 +1390,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not23, label %bb.h, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !94   ; 3 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !93   ; 3 uses
   %.not24 = icmp eq ptr %i.e, null
   br i1 %.not24, label %bb.h, label %bb.f
 
@@ -1452,7 +1446,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   tail call void @Curl_peer_link(ptr noundef nonnull %i.d, ptr noundef nonnull %2) #5
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 160
-  store i32 %3, ptr %i.e, align 8, !tbaa !95
+  store i32 %3, ptr %i.e, align 8, !tbaa !94
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
   tail call void @curlx_dyn_init(ptr noundef nonnull %i.f, i64 noundef 16384) #5
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 40 ; 2 uses
@@ -1539,7 +1533,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 176 ; 2 uses
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !90
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !92
   %i.f = icmp eq i32 %i.e, 5
   br i1 %i.f, label %tunnel_free.exit, label %bb.e
 
@@ -1578,7 +1572,7 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h, %bb.f, %bb.e
-  store i32 5, ptr %i.d, align 8, !tbaa !90
+  store i32 5, ptr %i.d, align 8, !tbaa !92
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.s) #5
   %i.t = getelementptr inbounds nuw i8, ptr %i.c, i64 40
@@ -1612,8 +1606,8 @@ tunnel_free.exit:                                 ; preds = %bb.d, %bb.k
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @h1_tunnel_go_state(ptr noundef %0, ptr noundef %1, i32 noundef range(i32 0, 6) %2, ptr noundef %3) unnamed_addr #0 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 176 ; 6 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !90
+  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 176 ; 5 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !92
   %i.c = icmp eq i32 %i.b, %2
   br i1 %i.c, label %bb.az, label %bb.b
 
@@ -1672,17 +1666,14 @@ bb.j:                                             ; preds = %bb.c, %bb.d, %bb.f,
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.q) #5
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.r) #5
-  store i32 0, ptr %i.a, align 8, !tbaa !90
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 164
-  store i32 1, ptr %i.s, align 4, !tbaa !91
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 168
-  store i64 0, ptr %4, align 8, !tbaa !92
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.s, align 4, !tbaa !88
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 180 ; 2 uses
   %i.u = load i8, ptr %i.t, align 4
   %i.v = and i8 %i.u, -15
   store i8 %i.v, ptr %i.t, align 4
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 72
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.w, i8 0, i64 16, i1 false), !tbaa !93
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.w, i8 0, i64 16, i1 false), !tbaa !89
   br label %bb.az
 
 bb.k:                                             ; preds = %bb.b
@@ -1725,9 +1716,9 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.k, %bb.l, %bb.n, %bb.o, %bb.p, %bb.q
-  store i32 1, ptr %i.a, align 8, !tbaa !90
+  store i32 1, ptr %i.a, align 8, !tbaa !92
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 164
-  store i32 1, ptr %i.ak, align 4, !tbaa !91
+  store i32 1, ptr %i.ak, align 4, !tbaa !95
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 8
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.al) #5
   br label %bb.az
@@ -1772,7 +1763,7 @@ bb.y:                                             ; preds = %bb.x
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.s, %bb.t, %bb.v, %bb.w, %bb.x, %bb.y
-  store i32 2, ptr %i.a, align 8, !tbaa !90
+  store i32 2, ptr %i.a, align 8, !tbaa !92
   br label %bb.az
 
 bb.aa:                                            ; preds = %bb.b
@@ -1815,7 +1806,7 @@ bb.ag:                                            ; preds = %bb.af
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.aa, %bb.ab, %bb.ad, %bb.ae, %bb.af, %bb.ag
-  store i32 3, ptr %i.a, align 8, !tbaa !90
+  store i32 3, ptr %i.a, align 8, !tbaa !92
   br label %bb.az
 
 bb.ai:                                            ; preds = %bb.b
@@ -1930,7 +1921,7 @@ bb.ax:                                            ; preds = %bb.aw
   br label %bb.ay
 
 bb.ay:                                            ; preds = %.thread, %bb.ax, %bb.aw, %bb.av, %bb.au, %bb.as, %bb.ar
-  store i32 %2, ptr %i.a, align 8, !tbaa !90
+  store i32 %2, ptr %i.a, align 8, !tbaa !92
   %i.da = getelementptr inbounds nuw i8, ptr %1, i64 8
   tail call void @curlx_dyn_reset(ptr noundef nonnull %i.da) #5
   %i.db = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -2012,7 +2003,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not77, label %bb.d, label %bb.ad
 
 bb.d:                                             ; preds = %bb.c
-  %i.m = load i8, ptr %i.b, align 1, !tbaa !97
+  %i.m = load i8, ptr %i.b, align 1, !tbaa !88
   switch i8 %i.m, label %bb.y [
     i8 10, label %bb.e
     i8 13, label %bb.e
@@ -2033,9 +2024,9 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 164 ; 2 uses
-  store i32 2, ptr %i.t, align 4, !tbaa !91
+  store i32 2, ptr %i.t, align 4, !tbaa !95
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 168
-  %i.v = load i64, ptr %i.u, align 8, !tbaa !92   ; 2 uses
+  %i.v = load i64, ptr %i.u, align 8, !tbaa !97   ; 2 uses
   %.not80 = icmp eq i64 %i.v, 0
   br i1 %.not80, label %bb.l, label %bb.h
 
@@ -2125,12 +2116,12 @@ bb.v:                                             ; preds = %bb.u
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t, %bb.s, %bb.q
-  store i32 0, ptr %i.t, align 4, !tbaa !91
+  store i32 0, ptr %i.t, align 4, !tbaa !95
   br label %bb.ad
 
 bb.x:                                             ; preds = %bb.f, %bb.e
   %i.az = getelementptr inbounds nuw i8, ptr %2, i64 164
-  store i32 0, ptr %i.az, align 4, !tbaa !91
+  store i32 0, ptr %i.az, align 4, !tbaa !95
   br label %bb.ad
 
 bb.y:                                             ; preds = %bb.d
@@ -2533,41 +2524,41 @@ bb.bg:                                            ; preds = %bb.ay
 
 bb.bh:                                            ; preds = %bb.bg
   %i.du = getelementptr inbounds nuw i8, ptr %3, i64 7
-  %i.dv = load i8, ptr %i.du, align 1, !tbaa !97
+  %i.dv = load i8, ptr %i.du, align 1, !tbaa !88
   %i.dw = and i8 %i.dv, -2
   %switch = icmp eq i8 %i.dw, 48
   br i1 %switch, label %bb.bi, label %.thread
 
 bb.bi:                                            ; preds = %bb.bh
   %i.dx = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.dy = load i8, ptr %i.dx, align 1, !tbaa !97
+  %i.dy = load i8, ptr %i.dx, align 1, !tbaa !88
   %i.dz = icmp eq i8 %i.dy, 32
   br i1 %i.dz, label %bb.bj, label %.thread
 
 bb.bj:                                            ; preds = %bb.bi
   %i.ea = getelementptr inbounds nuw i8, ptr %3, i64 9
-  %i.eb = load i8, ptr %i.ea, align 1, !tbaa !97  ; 2 uses
+  %i.eb = load i8, ptr %i.ea, align 1, !tbaa !88  ; 2 uses
   %i.ec = add i8 %i.eb, -48
   %or.cond194 = icmp ult i8 %i.ec, 10
   br i1 %or.cond194, label %bb.bk, label %.thread
 
 bb.bk:                                            ; preds = %bb.bj
   %i.ed = getelementptr inbounds nuw i8, ptr %3, i64 10
-  %i.ee = load i8, ptr %i.ed, align 1, !tbaa !97  ; 2 uses
+  %i.ee = load i8, ptr %i.ed, align 1, !tbaa !88  ; 2 uses
   %i.ef = add i8 %i.ee, -48
   %or.cond195 = icmp ult i8 %i.ef, 10
   br i1 %or.cond195, label %bb.bl, label %.thread
 
 bb.bl:                                            ; preds = %bb.bk
   %i.eg = getelementptr inbounds nuw i8, ptr %3, i64 11
-  %i.eh = load i8, ptr %i.eg, align 1, !tbaa !97  ; 2 uses
+  %i.eh = load i8, ptr %i.eg, align 1, !tbaa !88  ; 2 uses
   %i.ei = add i8 %i.eh, -48
   %or.cond196 = icmp ult i8 %i.ei, 10
   br i1 %or.cond196, label %bb.bm, label %.thread
 
 bb.bm:                                            ; preds = %bb.bl
   %i.ej = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %i.ek = load i8, ptr %i.ej, align 1, !tbaa !97
+  %i.ek = load i8, ptr %i.ej, align 1, !tbaa !88
   %i.el = add i8 %i.ek, -48
   %or.cond197 = icmp ult i8 %i.el, 10
   br i1 %or.cond197, label %.thread, label %bb.bn
@@ -2851,41 +2842,41 @@ bb.ak:                                            ; preds = %bb.ai
 
 bb.al:                                            ; preds = %bb.ak
   %i.bx = getelementptr inbounds nuw i8, ptr %3, i64 7
-  %i.by = load i8, ptr %i.bx, align 1, !tbaa !97
+  %i.by = load i8, ptr %i.bx, align 1, !tbaa !88
   %i.bz = and i8 %i.by, -2
   %switch = icmp eq i8 %i.bz, 48
   br i1 %switch, label %bb.am, label %.thread
 
 bb.am:                                            ; preds = %bb.al
   %i.ca = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.cb = load i8, ptr %i.ca, align 1, !tbaa !97
+  %i.cb = load i8, ptr %i.ca, align 1, !tbaa !88
   %i.cc = icmp eq i8 %i.cb, 32
   br i1 %i.cc, label %bb.an, label %.thread
 
 bb.an:                                            ; preds = %bb.am
   %i.cd = getelementptr inbounds nuw i8, ptr %3, i64 9
-  %i.ce = load i8, ptr %i.cd, align 1, !tbaa !97  ; 2 uses
+  %i.ce = load i8, ptr %i.cd, align 1, !tbaa !88  ; 2 uses
   %i.cf = add i8 %i.ce, -48
   %or.cond118 = icmp ult i8 %i.cf, 10
   br i1 %or.cond118, label %bb.ao, label %.thread
 
 bb.ao:                                            ; preds = %bb.an
   %i.cg = getelementptr inbounds nuw i8, ptr %3, i64 10
-  %i.ch = load i8, ptr %i.cg, align 1, !tbaa !97  ; 2 uses
+  %i.ch = load i8, ptr %i.cg, align 1, !tbaa !88  ; 2 uses
   %i.ci = add i8 %i.ch, -48
   %or.cond119 = icmp ult i8 %i.ci, 10
   br i1 %or.cond119, label %bb.ap, label %.thread
 
 bb.ap:                                            ; preds = %bb.ao
   %i.cj = getelementptr inbounds nuw i8, ptr %3, i64 11
-  %i.ck = load i8, ptr %i.cj, align 1, !tbaa !97  ; 2 uses
+  %i.ck = load i8, ptr %i.cj, align 1, !tbaa !88  ; 2 uses
   %i.cl = add i8 %i.ck, -48
   %or.cond120 = icmp ult i8 %i.cl, 10
   br i1 %or.cond120, label %bb.aq, label %.thread
 
 bb.aq:                                            ; preds = %bb.ap
   %i.cm = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %i.cn = load i8, ptr %i.cm, align 1, !tbaa !97
+  %i.cn = load i8, ptr %i.cm, align 1, !tbaa !88
   %i.co = add i8 %i.cn, -48
   %or.cond121 = icmp ult i8 %i.co, 10
   br i1 %or.cond121, label %.thread, label %bb.ar
@@ -3042,16 +3033,16 @@ attributes #6 = { nounwind willreturn memory(read) }
 !85 = !{!84, !83, i64 0}
 !86 = !{!77, !76, i64 8}
 !87 = !{!"p1 _ZTS11Curl_scheme", !10, i64 0}
-!88 = !{!"Curl_chunker", !9, i64 0, !6, i64 8, !6, i64 12, !48, i64 16, !5, i64 48, !5, i64 49, !6, i64 66}
-!89 = !{!"h1_tunnel_state", !49, i64 0, !48, i64 8, !48, i64 40, !9, i64 72, !9, i64 80, !88, i64 88, !6, i64 160, !6, i64 164, !9, i64 168, !6, i64 176, !6, i64 180, !6, i64 180, !6, i64 180, !6, i64 180}
-!90 = !{!89, !6, i64 176}
-!91 = !{!89, !6, i64 164}
-!92 = !{!89, !9, i64 168}
-!93 = !{!9, !9, i64 0}
-!94 = !{!89, !49, i64 0}
-!95 = !{!89, !6, i64 160}
+!88 = !{!5, !5, i64 0}
+!89 = !{!9, !9, i64 0}
+!90 = !{!"Curl_chunker", !9, i64 0, !6, i64 8, !6, i64 12, !48, i64 16, !5, i64 48, !5, i64 49, !6, i64 66}
+!91 = !{!"h1_tunnel_state", !49, i64 0, !48, i64 8, !48, i64 40, !9, i64 72, !9, i64 80, !90, i64 88, !6, i64 160, !6, i64 164, !9, i64 168, !6, i64 176, !6, i64 180, !6, i64 180, !6, i64 180, !6, i64 180}
+!92 = !{!91, !6, i64 176}
+!93 = !{!91, !49, i64 0}
+!94 = !{!91, !6, i64 160}
+!95 = !{!91, !6, i64 164}
 !96 = !{!71, !29, i64 400}
-!97 = !{!5, !5, i64 0}
+!97 = !{!91, !9, i64 168}
 !98 = !{!71, !6, i64 4644}
 !99 = !{!71, !6, i64 4640}
 !100 = !{!29, !29, i64 0}
@@ -3081,7 +3072,7 @@ attributes #6 = { nounwind willreturn memory(read) }
 !124 = !{!"p1 _ZTS7httpreq", !10, i64 0}
 !125 = !{!124, !124, i64 0}
 !126 = !{!71, !29, i64 376}
-!127 = !{!89, !9, i64 72}
+!127 = !{!91, !9, i64 72}
 !128 = !{!79, !10, i64 56}
 !129 = !{!77, !6, i64 32}
 !130 = !{!71, !6, i64 476}
@@ -3097,5 +3088,5 @@ attributes #6 = { nounwind willreturn memory(read) }
 !140 = !{!79, !10, i64 96}
 !141 = !{!76, !76, i64 0}
 !142 = !{ptr @h1_tunnel_go_state}
-!143 = !{!89, !9, i64 80}
+!143 = !{!91, !9, i64 80}
 end_hunk_1

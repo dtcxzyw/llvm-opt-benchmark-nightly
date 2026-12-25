@@ -8,11 +8,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define hidden void @mbedtls_ssl_cache_init(ptr nofree noundef writeonly captures(none) initializes((0, 16)) %0) local_unnamed_addr #0 {
 bb.a:
-  store i64 0, ptr %0, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 86400, ptr %1, align 8, !tbaa !12
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 50, ptr %2, align 4, !tbaa !13
+  store <4 x i32> <i32 0, i32 0, i32 86400, i32 50>, ptr %0, align 8
   ret void
 }
 
@@ -20,20 +16,20 @@ bb.a:
 define hidden i32 @mbedtls_ssl_cache_get(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2, ptr noundef %3) local_unnamed_addr #1 {
 bb.a:
   %i.a = tail call i64 @time(ptr noundef null) #9
-  %.022.i = load ptr, ptr %0, align 8, !tbaa !14  ; 3 uses
+  %.022.i = load ptr, ptr %0, align 8, !tbaa !11  ; 3 uses
   %.not23.i = icmp eq ptr %.022.i, null
   br i1 %.not23.i, label %ssl_cache_find_entry.exit.thread, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !12   ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !13   ; 2 uses
   %.not18.i = icmp eq i32 %i.c, 0
   br i1 %.not18.i, label %.lr.ph.split.us.i, label %.lr.ph.split.i
 
 .lr.ph.split.us.i:                                ; preds = %.lr.ph.i, %bb.c
   %.024.us.i = phi ptr [ %.0.us.i, %bb.c ], [ %.022.i, %.lr.ph.i ] ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.024.us.i, i64 40
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !18
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !17
   %.not19.us.i = icmp eq i64 %2, %i.e
   br i1 %.not19.us.i, label %bb.b, label %bb.c
 
@@ -45,13 +41,13 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i
   %i.g = getelementptr inbounds nuw i8, ptr %.024.us.i, i64 64
-  %.0.us.i = load ptr, ptr %i.g, align 8, !tbaa !14 ; 2 uses
+  %.0.us.i = load ptr, ptr %i.g, align 8, !tbaa !11 ; 2 uses
   %.not.us.i = icmp eq ptr %.0.us.i, null
   br i1 %.not.us.i, label %ssl_cache_find_entry.exit.thread, label %.lr.ph.split.us.i, !llvm.loop !0
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %bb.f
   %.024.i = phi ptr [ %.0.i, %bb.f ], [ %.022.i, %.lr.ph.i ] ; 5 uses
-  %i.h = load i64, ptr %.024.i, align 8, !tbaa !20
+  %i.h = load i64, ptr %.024.i, align 8, !tbaa !19
   %i.i = sub nsw i64 %i.a, %i.h
   %i.j = trunc i64 %i.i to i32
   %i.k = icmp slt i32 %i.c, %i.j
@@ -59,7 +55,7 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph.split
 
 bb.d:                                             ; preds = %.lr.ph.split.i
   %i.l = getelementptr inbounds nuw i8, ptr %.024.i, i64 40
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !18
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !17
   %.not19.i = icmp eq i64 %2, %i.m
   br i1 %.not19.i, label %bb.e, label %bb.f
 
@@ -71,16 +67,16 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %.lr.ph.split.i
   %i.o = getelementptr inbounds nuw i8, ptr %.024.i, i64 64
-  %.0.i = load ptr, ptr %i.o, align 8, !tbaa !14  ; 2 uses
+  %.0.i = load ptr, ptr %i.o, align 8, !tbaa !11  ; 2 uses
   %.not.i = icmp eq ptr %.0.i, null
   br i1 %.not.i, label %ssl_cache_find_entry.exit.thread, label %.lr.ph.split.i, !llvm.loop !0
 
 ssl_cache_find_entry.exit:                        ; preds = %bb.e, %bb.b
   %.08 = phi ptr [ %.024.us.i, %bb.b ], [ %.024.i, %bb.e ] ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.08, i64 48
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !21
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !20
   %i.r = getelementptr inbounds nuw i8, ptr %.08, i64 56
-  %i.s = load i64, ptr %i.r, align 8, !tbaa !22
+  %i.s = load i64, ptr %i.r, align 8, !tbaa !21
   %i.t = tail call i32 @mbedtls_ssl_session_load(ptr noundef %3, ptr noundef %i.q, i64 noundef %i.s) #9
   br label %ssl_cache_find_entry.exit.thread
 
@@ -104,14 +100,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   store i64 0, ptr %i.a, align 8, !tbaa !27
   %i.b = tail call i64 @time(ptr noundef null) #9 ; 2 uses
-  %.04160.i = load ptr, ptr %0, align 8, !tbaa !14 ; 4 uses
+  %.04160.i = load ptr, ptr %0, align 8, !tbaa !11 ; 4 uses
   %.not61.i = icmp eq ptr %.04160.i, null
   br i1 %.not61.i, label %._crit_edge.i.thread, label %.lr.ph.i
 
 .preheader.i:                                     ; preds = %bb.c
   %i.c = getelementptr inbounds nuw i8, ptr %.04163.i, i64 64
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !12   ; 2 uses
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !13   ; 2 uses
   %.not52.i = icmp eq i32 %i.e, 0
   br i1 %.not52.i, label %.lr.ph70.split.us.i, label %.lr.ph70.split.i
 
@@ -120,13 +116,13 @@ bb.a:
   %.04368.us.i = phi ptr [ %.144.us.i, %.lr.ph70.split.us.i ], [ null, %.preheader.i ]
   %.04567.us.i = phi i64 [ %.146.us.i, %.lr.ph70.split.us.i ], [ 0, %.preheader.i ] ; 3 uses
   %i.f = icmp eq i64 %.04567.us.i, 0
-  %.pre.i = load i64, ptr %.169.us.i, align 8, !tbaa !20 ; 2 uses
+  %.pre.i = load i64, ptr %.169.us.i, align 8, !tbaa !19 ; 2 uses
   %i.g = icmp slt i64 %.pre.i, %.04567.us.i
   %or.cond.i = select i1 %i.f, i1 true, i1 %i.g   ; 2 uses
   %.146.us.i = select i1 %or.cond.i, i64 %.pre.i, i64 %.04567.us.i
   %.144.us.i = select i1 %or.cond.i, ptr %.169.us.i, ptr %.04368.us.i ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %.169.us.i, i64 64
-  %.1.us.i = load ptr, ptr %i.h, align 8, !tbaa !14 ; 2 uses
+  %.1.us.i = load ptr, ptr %i.h, align 8, !tbaa !11 ; 2 uses
   %.not51.us.i = icmp eq ptr %.1.us.i, null
   br i1 %.not51.us.i, label %._crit_edge.i, label %.lr.ph70.split.us.i, !llvm.loop !25
 
@@ -135,7 +131,7 @@ bb.a:
   %.04262.i = phi i32 [ %i.i, %bb.c ], [ 0, %bb.a ]
   %i.i = add nuw nsw i32 %.04262.i, 1             ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.04163.i, i64 40
-  %i.k = load i64, ptr %i.j, align 8, !tbaa !18
+  %i.k = load i64, ptr %i.j, align 8, !tbaa !17
   %i.l = icmp eq i64 %2, %i.k
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -147,7 +143,7 @@ bb.b:                                             ; preds = %.lr.ph.i
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.i
   %i.o = getelementptr inbounds nuw i8, ptr %.04163.i, i64 64
-  %.041.i = load ptr, ptr %i.o, align 8, !tbaa !14 ; 2 uses
+  %.041.i = load ptr, ptr %i.o, align 8, !tbaa !11 ; 2 uses
   %.not.i = icmp eq ptr %.041.i, null
   br i1 %.not.i, label %.preheader.i, label %.lr.ph.i, !llvm.loop !26
 
@@ -155,7 +151,7 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph.i
   %.169.i = phi ptr [ %.1.i, %bb.d ], [ %.04160.i, %.preheader.i ] ; 4 uses
   %.04368.i = phi ptr [ %.144.i, %bb.d ], [ null, %.preheader.i ]
   %.04567.i = phi i64 [ %.146.i, %bb.d ], [ 0, %.preheader.i ] ; 3 uses
-  %i.p = load i64, ptr %.169.i, align 8, !tbaa !20 ; 3 uses
+  %i.p = load i64, ptr %.169.i, align 8, !tbaa !19 ; 3 uses
   %i.q = sub nsw i64 %i.b, %i.p
   %i.r = trunc i64 %i.q to i32
   %i.s = icmp slt i32 %i.e, %i.r
@@ -168,20 +164,20 @@ bb.d:                                             ; preds = %.lr.ph70.split.i
   %.146.i = select i1 %or.cond89.i, i64 %i.p, i64 %.04567.i
   %.144.i = select i1 %or.cond89.i, ptr %.169.i, ptr %.04368.i ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.169.i, i64 64
-  %.1.i = load ptr, ptr %i.v, align 8, !tbaa !14  ; 2 uses
+  %.1.i = load ptr, ptr %i.v, align 8, !tbaa !11  ; 2 uses
   %.not51.i = icmp eq ptr %.1.i, null
   br i1 %.not51.i, label %._crit_edge.i, label %.lr.ph70.split.i, !llvm.loop !25
 
 ._crit_edge.i:                                    ; preds = %bb.d, %.lr.ph70.split.us.i
   %.043.lcssa.i = phi ptr [ %.144.us.i, %.lr.ph70.split.us.i ], [ %.144.i, %bb.d ] ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.x = load i32, ptr %i.w, align 4, !tbaa !13
+  %i.x = load i32, ptr %i.w, align 4, !tbaa !22
   %i.y = icmp slt i32 %i.i, %i.x
   br i1 %i.y, label %bb.e, label %bb.h
 
 ._crit_edge.i.thread:                             ; preds = %bb.a
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.aa = load i32, ptr %i.z, align 4, !tbaa !13
+  %i.aa = load i32, ptr %i.z, align 4, !tbaa !22
   %i.ab = icmp sgt i32 %i.aa, 0
   br i1 %i.ab, label %.thread43, label %.thread38
 
@@ -210,7 +206,7 @@ bb.h:                                             ; preds = %._crit_edge.i
 .loopexit.i:                                      ; preds = %bb.b, %.lr.ph70.split.i, %bb.h, %bb.g, %bb.f
   %.2.i = phi ptr [ %.169.i, %.lr.ph70.split.i ], [ %.043.lcssa.i, %bb.h ], [ %i.ae, %bb.f ], [ %i.ac, %bb.g ], [ %.04163.i, %bb.b ] ; 8 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %.2.i, i64 48 ; 2 uses
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !21 ; 2 uses
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !20 ; 2 uses
   %.not53.i = icmp eq ptr %i.ai, null
   br i1 %.not53.i, label %bb.i, label %ssl_cache_entry_zeroize.exit.i
 
@@ -218,14 +214,14 @@ ssl_cache_entry_zeroize.exit.i:                   ; preds = %.loopexit.i
   %i.aj = getelementptr inbounds nuw i8, ptr %.2.i, i64 64 ; 2 uses
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !24
   %i.al = getelementptr inbounds nuw i8, ptr %.2.i, i64 56
-  %i.am = load i64, ptr %i.al, align 8, !tbaa !22
+  %i.am = load i64, ptr %i.al, align 8, !tbaa !21
   tail call void @mbedtls_zeroize_and_free(ptr noundef nonnull %i.ai, i64 noundef %i.am) #9
   tail call void @mbedtls_platform_zeroize(ptr noundef nonnull %.2.i, i64 noundef 72) #9
   store ptr %i.ak, ptr %i.aj, align 8, !tbaa !24
   br label %bb.i
 
 bb.i:                                             ; preds = %ssl_cache_entry_zeroize.exit.i, %.loopexit.i
-  store i64 %i.b, ptr %.2.i, align 8, !tbaa !20
+  store i64 %i.b, ptr %.2.i, align 8, !tbaa !19
   %i.an = call i32 @mbedtls_ssl_session_save(ptr noundef %3, ptr noundef null, i64 noundef 0, ptr noundef nonnull %i.a) #9 ; 2 uses
   %.not24 = icmp eq i32 %i.an, -138
   br i1 %.not24, label %bb.j, label %.thread38
@@ -247,13 +243,13 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l
   %i.at = getelementptr inbounds nuw i8, ptr %.2.i, i64 40
-  store i64 %2, ptr %i.at, align 8, !tbaa !18
+  store i64 %2, ptr %i.at, align 8, !tbaa !17
   %i.au = getelementptr inbounds nuw i8, ptr %.2.i, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.au, ptr align 1 %1, i64 %2, i1 false)
-  store ptr %i.ap, ptr %i.ah, align 8, !tbaa !21
+  store ptr %i.ap, ptr %i.ah, align 8, !tbaa !20
   %i.av = load i64, ptr %i.a, align 8, !tbaa !27
   %i.aw = getelementptr inbounds nuw i8, ptr %.2.i, i64 56
-  store i64 %i.av, ptr %i.aw, align 8, !tbaa !22
+  store i64 %i.av, ptr %i.aw, align 8, !tbaa !21
   br label %.thread38
 
 bb.n:                                             ; preds = %bb.k, %bb.l
@@ -282,20 +278,20 @@ declare void @mbedtls_zeroize_and_free(ptr noundef, i64 noundef) local_unnamed_a
 define hidden noundef i32 @mbedtls_ssl_cache_remove(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2) local_unnamed_addr #1 {
 bb.a:
   %i.a = tail call i64 @time(ptr noundef null) #9
-  %.022.i = load ptr, ptr %0, align 8, !tbaa !14  ; 5 uses
+  %.022.i = load ptr, ptr %0, align 8, !tbaa !11  ; 5 uses
   %.not23.i = icmp eq ptr %.022.i, null
   br i1 %.not23.i, label %ssl_cache_find_entry.exit.thread, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !12   ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !13   ; 2 uses
   %.not18.i = icmp eq i32 %i.c, 0
   br i1 %.not18.i, label %.lr.ph.split.us.i, label %.lr.ph.split.i
 
 .lr.ph.split.us.i:                                ; preds = %.lr.ph.i, %bb.c
   %.024.us.i = phi ptr [ %.0.us.i, %bb.c ], [ %.022.i, %.lr.ph.i ] ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.024.us.i, i64 40
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !18
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !17
   %.not19.us.i = icmp eq i64 %2, %i.e
   br i1 %.not19.us.i, label %bb.b, label %bb.c
 
@@ -307,13 +303,13 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i
   %i.g = getelementptr inbounds nuw i8, ptr %.024.us.i, i64 64
-  %.0.us.i = load ptr, ptr %i.g, align 8, !tbaa !14 ; 2 uses
+  %.0.us.i = load ptr, ptr %i.g, align 8, !tbaa !11 ; 2 uses
   %.not.us.i = icmp eq ptr %.0.us.i, null
   br i1 %.not.us.i, label %ssl_cache_find_entry.exit.thread, label %.lr.ph.split.us.i, !llvm.loop !0
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %bb.f
   %.024.i = phi ptr [ %.0.i, %bb.f ], [ %.022.i, %.lr.ph.i ] ; 5 uses
-  %i.h = load i64, ptr %.024.i, align 8, !tbaa !20
+  %i.h = load i64, ptr %.024.i, align 8, !tbaa !19
   %i.i = sub nsw i64 %i.a, %i.h
   %i.j = trunc i64 %i.i to i32
   %i.k = icmp slt i32 %i.c, %i.j
@@ -321,7 +317,7 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph.split
 
 bb.d:                                             ; preds = %.lr.ph.split.i
   %i.l = getelementptr inbounds nuw i8, ptr %.024.i, i64 40
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !18
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !17
   %.not19.i = icmp eq i64 %2, %i.m
   br i1 %.not19.i, label %bb.e, label %bb.f
 
@@ -333,7 +329,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %.lr.ph.split.i
   %i.o = getelementptr inbounds nuw i8, ptr %.024.i, i64 64
-  %.0.i = load ptr, ptr %i.o, align 8, !tbaa !14  ; 2 uses
+  %.0.i = load ptr, ptr %i.o, align 8, !tbaa !11  ; 2 uses
   %.not.i = icmp eq ptr %.0.i, null
   br i1 %.not.i, label %ssl_cache_find_entry.exit.thread, label %.lr.ph.split.i, !llvm.loop !0
 
@@ -368,13 +364,13 @@ bb.i:                                             ; preds = %bb.h
 
 .thread:                                          ; preds = %.preheader, %bb.g, %bb.i
   %i.y = getelementptr inbounds nuw i8, ptr %.022, i64 48
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !21   ; 2 uses
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !20   ; 2 uses
   %.not.i18 = icmp eq ptr %i.z, null
   br i1 %.not.i18, label %ssl_cache_entry_zeroize.exit, label %bb.j
 
 bb.j:                                             ; preds = %.thread
   %i.aa = getelementptr inbounds nuw i8, ptr %.022, i64 56
-  %i.ab = load i64, ptr %i.aa, align 8, !tbaa !22
+  %i.ab = load i64, ptr %i.aa, align 8, !tbaa !21
   tail call void @mbedtls_zeroize_and_free(ptr noundef nonnull %i.z, i64 noundef %i.ab) #9
   br label %ssl_cache_entry_zeroize.exit
 
@@ -395,7 +391,7 @@ define hidden void @mbedtls_ssl_cache_set_timeout(ptr nofree noundef writeonly c
 bb.a:
   %spec.store.select = tail call i32 @llvm.smax.i32(i32 %1, i32 0)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %spec.store.select, ptr %i.a, align 8, !tbaa !12
+  store i32 %spec.store.select, ptr %i.a, align 8, !tbaa !13
   ret void
 }
 
@@ -404,7 +400,7 @@ define hidden void @mbedtls_ssl_cache_set_max_entries(ptr nofree noundef writeon
 bb.a:
   %spec.store.select = tail call i32 @llvm.smax.i32(i32 %1, i32 0)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %spec.store.select, ptr %i.a, align 4, !tbaa !13
+  store i32 %spec.store.select, ptr %i.a, align 4, !tbaa !22
   ret void
 }
 
@@ -420,13 +416,13 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %.08, i64 64
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !24   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.08, i64 48
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !21   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !20   ; 2 uses
   %.not.i = icmp eq ptr %i.e, null
   br i1 %.not.i, label %ssl_cache_entry_zeroize.exit, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
   %i.f = getelementptr inbounds nuw i8, ptr %.08, i64 56
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !22
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !21
   tail call void @mbedtls_zeroize_and_free(ptr noundef nonnull %i.e, i64 noundef %i.g) #9
   br label %ssl_cache_entry_zeroize.exit
 
@@ -468,7 +464,7 @@ attributes #10 = { nounwind allocsize(0,1) }
 !llvm.ident = !{!3}
 !llvm.errno.tbaa = !{!8}
 
-!0 = distinct !{!0, !19}
+!0 = distinct !{!0, !18}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
@@ -479,23 +475,23 @@ attributes #10 = { nounwind allocsize(0,1) }
 !8 = !{!7, !6, i64 0}
 !9 = !{!"any pointer", !5, i64 0}
 !10 = !{!"p1 _ZTS23mbedtls_ssl_cache_entry", !9, i64 0}
-!11 = !{!"mbedtls_ssl_cache_context", !10, i64 0, !6, i64 8, !6, i64 12}
-!12 = !{!11, !6, i64 8}
-!13 = !{!11, !6, i64 12}
-!14 = !{!10, !10, i64 0}
-!15 = !{!"long", !5, i64 0}
-!16 = !{!"p1 omnipotent char", !9, i64 0}
-!17 = !{!"mbedtls_ssl_cache_entry", !15, i64 0, !5, i64 8, !15, i64 40, !16, i64 48, !15, i64 56, !10, i64 64}
-!18 = !{!17, !15, i64 40}
-!19 = !{!"llvm.loop.mustprogress"}
-!20 = !{!17, !15, i64 0}
-!21 = !{!17, !16, i64 48}
-!22 = !{!17, !15, i64 56}
-!23 = !{!11, !10, i64 0}
-!24 = !{!17, !10, i64 64}
-!25 = distinct !{!25, !19}
-!26 = distinct !{!26, !19}
-!27 = !{!15, !15, i64 0}
-!28 = distinct !{!28, !19}
-!29 = distinct !{!29, !19}
+!11 = !{!10, !10, i64 0}
+!12 = !{!"mbedtls_ssl_cache_context", !10, i64 0, !6, i64 8, !6, i64 12}
+!13 = !{!12, !6, i64 8}
+!14 = !{!"long", !5, i64 0}
+!15 = !{!"p1 omnipotent char", !9, i64 0}
+!16 = !{!"mbedtls_ssl_cache_entry", !14, i64 0, !5, i64 8, !14, i64 40, !15, i64 48, !14, i64 56, !10, i64 64}
+!17 = !{!16, !14, i64 40}
+!18 = !{!"llvm.loop.mustprogress"}
+!19 = !{!16, !14, i64 0}
+!20 = !{!16, !15, i64 48}
+!21 = !{!16, !14, i64 56}
+!22 = !{!12, !6, i64 12}
+!23 = !{!12, !10, i64 0}
+!24 = !{!16, !10, i64 64}
+!25 = distinct !{!25, !18}
+!26 = distinct !{!26, !18}
+!27 = !{!14, !14, i64 0}
+!28 = distinct !{!28, !18}
+!29 = distinct !{!29, !18}
 end_hunk_0

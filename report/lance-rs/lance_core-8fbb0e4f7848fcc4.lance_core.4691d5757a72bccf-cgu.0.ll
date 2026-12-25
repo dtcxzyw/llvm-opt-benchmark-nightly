@@ -205,9 +205,9 @@ bb.ai:                                            ; preds = %bb.ah
 define void @_RNvMs0_NtNtCs63DIHKhvmTb_10lance_core5cache5codecNtB5_10CacheCodec11deserialize(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(40) %1, ptr noundef nonnull align 8 %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !15863 {
 bb.a:
   %i.a = alloca [0 x i8], align 1                 ; 3 uses
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
-  %i.c = alloca [96 x i8], align 8                ; 16 uses
-  %i.d = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
+  %i.c = alloca [96 x i8], align 8                ; 14 uses
+  %i.d = alloca [96 x i8], align 8                ; 14 uses
   %i.e = alloca [24 x i8], align 8                ; 7 uses
   %i.f = alloca [40 x i8], align 8                ; 8 uses
   %i.g = alloca [48 x i8], align 8                ; 9 uses
@@ -442,11 +442,7 @@ bb.x:                                             ; preds = %bb.m
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 56
   store ptr @443, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !noalias !15865
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 64
-  store i64 24, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !15865
-  %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 72
-  store i32 1, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !15865
-  %.sroa.11.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 76
-  store i32 349, ptr %.sroa.11.0..sroa_idx.i.i, align 4, !noalias !15865
+  store <4 x i32> <i32 24, i32 0, i32 1, i32 349>, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !15865
   %.sroa.13.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 80
   store ptr @444, ptr %.sroa.13.0..sroa_idx.i.i, align 8, !noalias !15865
   %.sroa.15.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 88
@@ -490,11 +486,7 @@ bb.z:                                             ; preds = %bb.j
   %.sroa.7.0..sroa_idx.i.i48 = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   store ptr @443, ptr %.sroa.7.0..sroa_idx.i.i48, align 8, !noalias !15866
   %.sroa.8.0..sroa_idx.i.i49 = getelementptr inbounds nuw i8, ptr %i.c, i64 64
-  store i64 24, ptr %.sroa.8.0..sroa_idx.i.i49, align 8, !noalias !15866
-  %.sroa.9.0..sroa_idx.i.i50 = getelementptr inbounds nuw i8, ptr %i.c, i64 72
-  store i32 1, ptr %.sroa.9.0..sroa_idx.i.i50, align 8, !noalias !15866
-  %.sroa.11.0..sroa_idx.i.i51 = getelementptr inbounds nuw i8, ptr %i.c, i64 76
-  store i32 337, ptr %.sroa.11.0..sroa_idx.i.i51, align 4, !noalias !15866
+  store <4 x i32> <i32 24, i32 0, i32 1, i32 337>, ptr %.sroa.8.0..sroa_idx.i.i49, align 8, !noalias !15866
   %.sroa.13.0..sroa_idx.i.i52 = getelementptr inbounds nuw i8, ptr %i.c, i64 80
   store ptr @445, ptr %.sroa.13.0..sroa_idx.i.i52, align 8, !noalias !15866
   %.sroa.15.0..sroa_idx.i.i53 = getelementptr inbounds nuw i8, ptr %i.c, i64 88
@@ -522,11 +514,7 @@ bb.aa:                                            ; preds = %bb.h
   %.sroa.7.0..sroa_idx.i.i60 = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store ptr @443, ptr %.sroa.7.0..sroa_idx.i.i60, align 8, !noalias !15867
   %.sroa.8.0..sroa_idx.i.i61 = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store i64 24, ptr %.sroa.8.0..sroa_idx.i.i61, align 8, !noalias !15867
-  %.sroa.9.0..sroa_idx.i.i62 = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 1, ptr %.sroa.9.0..sroa_idx.i.i62, align 8, !noalias !15867
-  %.sroa.11.0..sroa_idx.i.i63 = getelementptr inbounds nuw i8, ptr %i.b, i64 76
-  store i32 332, ptr %.sroa.11.0..sroa_idx.i.i63, align 4, !noalias !15867
+  store <4 x i32> <i32 24, i32 0, i32 1, i32 332>, ptr %.sroa.8.0..sroa_idx.i.i61, align 8, !noalias !15867
   %.sroa.13.0..sroa_idx.i.i64 = getelementptr inbounds nuw i8, ptr %i.b, i64 80
   store ptr @446, ptr %.sroa.13.0..sroa_idx.i.i64, align 8, !noalias !15867
   %.sroa.15.0..sroa_idx.i.i65 = getelementptr inbounds nuw i8, ptr %i.b, i64 88
@@ -929,7 +917,7 @@ _RINvMs0_NtNtCsgczF5crJ4sT_3std4sync4onceNtB6_4Once15call_once_forceNCNvMNtB8_9l
 define internal noundef i64 @_RNvNtNtCs63DIHKhvmTb_10lance_core5utils5tokio36calculate_num_compute_intensive_cpus() unnamed_addr #0 personality ptr @rust_eh_personality !guid !22667 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
   %i.d = alloca [8 x i8], align 8                 ; 4 uses
   %i.e = alloca [8 x i8], align 8                 ; 4 uses
@@ -1085,11 +1073,7 @@ bb.p:                                             ; preds = %bb.o
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store ptr @681, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !noalias !22671
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store i64 24, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !22671
-  %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 1, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !22671
-  %.sroa.11.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 76
-  store i32 34, ptr %.sroa.11.0..sroa_idx.i.i, align 4, !noalias !22671
+  store <4 x i32> <i32 24, i32 0, i32 1, i32 34>, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !22671
   %.sroa.13.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 80
   store ptr @680, ptr %.sroa.13.0..sroa_idx.i.i, align 8, !noalias !22671
   %.sroa.15.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 88

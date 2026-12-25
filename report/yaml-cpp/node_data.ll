@@ -110,11 +110,7 @@ define void @_ZN4YAML6detail9node_dataC2Ev(ptr noundef nonnull align 8 dereferen
 bb.a:
   store i8 0, ptr %0, align 8, !tbaa !41
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i64 -1, ptr %i.a, align 4
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 -1, ptr %.sroa.2.0..sroa_idx, align 4
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 1, ptr %1, align 8, !tbaa !42
+  store <4 x i32> <i32 -1, i32 -1, i32 -1, i32 1>, ptr %i.a, align 4
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   store ptr %i.c, ptr %i.b, align 8, !tbaa !14
@@ -122,7 +118,7 @@ bb.a:
   store i64 0, ptr %i.d, align 8, !tbaa !17
   store i8 0, ptr %i.c, align 8, !tbaa !18
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 0, ptr %i.e, align 8, !tbaa !43
+  store i32 0, ptr %i.e, align 8, !tbaa !42
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   store ptr %i.g, ptr %i.f, align 8, !tbaa !14
@@ -133,10 +129,10 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 160
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.i, i8 0, i64 56, i1 false)
-  store ptr %i.j, ptr %i.k, align 8, !tbaa !44
-  store ptr %i.j, ptr %i.j, align 8, !tbaa !45
+  store ptr %i.j, ptr %i.k, align 8, !tbaa !43
+  store ptr %i.j, ptr %i.j, align 8, !tbaa !44
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.l, align 8, !tbaa !46
+  store i64 0, ptr %i.l, align 8, !tbaa !45
   ret void
 }
 
@@ -150,12 +146,12 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 define void @_ZN4YAML6detail9node_data12mark_definedEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(176) initializes((0, 1)) %0) local_unnamed_addr #5 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46
   %i.c = icmp eq i32 %i.b, 0
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i32 1, ptr %i.a, align 8, !tbaa !42
+  store i32 1, ptr %i.a, align 8, !tbaa !46
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -179,19 +175,19 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %i.b, align 8, !tbaa !42
+  store i32 0, ptr %i.b, align 8, !tbaa !46
   store i8 0, ptr %0, align 8, !tbaa !41
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
   store i8 1, ptr %0, align 8, !tbaa !41
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !42
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !46
   %i.e = icmp eq i32 %1, %i.d
   br i1 %i.e, label %bb.h, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  store i32 %1, ptr %i.c, align 8, !tbaa !42
+  store i32 %1, ptr %i.c, align 8, !tbaa !46
   switch i32 %1, label %bb.h [
     i32 4, label %bb.g
     i32 2, label %bb.e
@@ -237,23 +233,23 @@ _ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i: ; 
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i: ; preds = %_ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i, %bb.g
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !45   ; 2 uses
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !44   ; 2 uses
   %.not8.i.i.i = icmp eq ptr %i.s, %i.r
   br i1 %.not8.i.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i, %.lr.ph.i.i.i
   %.09.i.i.i = phi ptr [ %i.t, %.lr.ph.i.i.i ], [ %i.s, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i ] ; 2 uses
-  %i.t = load ptr, ptr %.09.i.i.i, align 8, !tbaa !45 ; 2 uses
+  %i.t = load ptr, ptr %.09.i.i.i, align 8, !tbaa !44 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i.i) #23
   %.not.i.i1.i = icmp eq ptr %i.t, %i.r
   br i1 %.not.i.i1.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZN4YAML6detail9node_data9reset_mapEv.exit:       ; preds = %.lr.ph.i.i.i, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.r, ptr %i.u, align 8, !tbaa !44
-  store ptr %i.r, ptr %i.r, align 8, !tbaa !45
+  store ptr %i.r, ptr %i.u, align 8, !tbaa !43
+  store ptr %i.r, ptr %i.r, align 8, !tbaa !44
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.v, align 8, !tbaa !46
+  store i64 0, ptr %i.v, align 8, !tbaa !45
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.c, %_ZN4YAML6detail9node_data9reset_mapEv.exit, %_ZN4YAML6detail9node_data14reset_sequenceEv.exit, %bb.e, %bb.d, %bb.b
@@ -296,23 +292,23 @@ _ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i: ; pr
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit: ; preds = %bb.a, %_ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !45   ; 2 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !44   ; 2 uses
   %.not8.i.i = icmp eq ptr %i.f, %i.e
   br i1 %.not8.i.i, label %_ZNSt7__cxx114listISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EE5clearEv.exit, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit, %.lr.ph.i.i
   %.09.i.i = phi ptr [ %i.g, %.lr.ph.i.i ], [ %i.f, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit ] ; 2 uses
-  %i.g = load ptr, ptr %.09.i.i, align 8, !tbaa !45 ; 2 uses
+  %i.g = load ptr, ptr %.09.i.i, align 8, !tbaa !44 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i) #23
   %.not.i.i1 = icmp eq ptr %i.g, %i.e
   br i1 %.not.i.i1, label %_ZNSt7__cxx114listISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EE5clearEv.exit, label %.lr.ph.i.i, !llvm.loop !0
 
 _ZNSt7__cxx114listISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EE5clearEv.exit: ; preds = %.lr.ph.i.i, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.e, ptr %i.h, align 8, !tbaa !44
-  store ptr %i.e, ptr %i.e, align 8, !tbaa !45
+  store ptr %i.e, ptr %i.h, align 8, !tbaa !43
+  store ptr %i.e, ptr %i.e, align 8, !tbaa !44
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.i, align 8, !tbaa !46
+  store i64 0, ptr %i.i, align 8, !tbaa !45
   ret void
 }
 
@@ -328,7 +324,7 @@ bb.a:
 define void @_ZN4YAML6detail9node_data9set_styleENS_12EmitterStyle5valueE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(176) initializes((56, 60)) %0, i32 noundef %1) local_unnamed_addr #2 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %1, ptr %i.a, align 8, !tbaa !43
+  store i32 %1, ptr %i.a, align 8, !tbaa !42
   ret void
 }
 
@@ -337,7 +333,7 @@ define void @_ZN4YAML6detail9node_data8set_nullEv(ptr nofree noundef nonnull wri
 bb.a:
   store i8 1, ptr %0, align 8, !tbaa !41
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 1, ptr %i.a, align 8, !tbaa !42
+  store i32 1, ptr %i.a, align 8, !tbaa !46
   ret void
 }
 
@@ -346,7 +342,7 @@ define void @_ZN4YAML6detail9node_data10set_scalarERKNSt7__cxx1112basic_stringIc
 bb.a:
   store i8 1, ptr %0, align 8, !tbaa !41
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 2, ptr %i.a, align 8, !tbaa !42
+  store i32 2, ptr %i.a, align 8, !tbaa !46
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 64
   tail call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.b, ptr noundef nonnull align 8 dereferenceable(32) %1)
   ret void
@@ -361,7 +357,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !42
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !46
   switch i32 %i.d, label %_ZNK4YAML6detail9node_data16compute_seq_sizeEv.exit [
     i32 3, label %bb.c
     i32 4, label %bb.e
@@ -399,7 +395,7 @@ bb.d:                                             ; preds = %.lr.ph.i
 
 bb.e:                                             ; preds = %bb.b
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !45   ; 2 uses
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !44   ; 2 uses
   %.not9.i = icmp eq ptr %i.x, %i.w
   br i1 %.not9.i, label %_ZNK4YAML6detail9node_data16compute_map_sizeEv.exit, label %.preheader.lr.ph.i
 
@@ -409,7 +405,7 @@ bb.e:                                             ; preds = %bb.b
 
 .preheader.i:                                     ; preds = %bb.h, %.preheader.lr.ph.i
   %storemerge10.i = phi ptr [ %i.x, %.preheader.lr.ph.i ], [ %i.z, %bb.h ] ; 5 uses
-  %i.z = load ptr, ptr %storemerge10.i, align 8, !tbaa !45 ; 2 uses
+  %i.z = load ptr, ptr %storemerge10.i, align 8, !tbaa !44 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %storemerge10.i, i64 16
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !69
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !64
@@ -498,7 +494,7 @@ bb.b:                                             ; preds = %.lr.ph
 define void @_ZNK4YAML6detail9node_data16compute_map_sizeEv(ptr nofree noundef nonnull align 8 captures(address) dereferenceable(176) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !45   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !44   ; 2 uses
   %.not9 = icmp eq ptr %i.b, %i.a
   br i1 %.not9, label %._crit_edge, label %.preheader.lr.ph
 
@@ -508,7 +504,7 @@ bb.a:
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %bb.d
   %storemerge10 = phi ptr [ %i.b, %.preheader.lr.ph ], [ %i.d, %bb.d ] ; 5 uses
-  %i.d = load ptr, ptr %storemerge10, align 8, !tbaa !45 ; 2 uses
+  %i.d = load ptr, ptr %storemerge10, align 8, !tbaa !44 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %storemerge10, i64 16
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !69
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !64
@@ -563,7 +559,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !42
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !46
   switch i32 %i.e, label %bb.f [
     i32 3, label %bb.d
     i32 4, label %bb.e
@@ -646,7 +642,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !42
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !46
   switch i32 %i.e, label %bb.f [
     i32 3, label %bb.d
     i32 4, label %bb.e
@@ -729,7 +725,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !42
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !46
   switch i32 %i.e, label %bb.e [
     i32 3, label %bb.d
     i32 4, label %_ZN4YAML6detail18node_iterator_baseIKNS0_4nodeEEC2EN9__gnu_cxx17__normal_iteratorIPKSt4pairIPS2_S8_ESt6vectorIS9_SaIS9_EEEESF_.exit
@@ -782,7 +778,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !42
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !46
   switch i32 %i.e, label %bb.e [
     i32 3, label %bb.d
     i32 4, label %_ZN4YAML6detail18node_iterator_baseINS0_4nodeEEC2EN9__gnu_cxx17__normal_iteratorIPSt4pairIPS2_S7_ESt6vectorIS8_SaIS8_EEEESD_.exit
@@ -824,12 +820,12 @@ bb.f:                                             ; preds = %bb.e, %_ZN4YAML6det
 define void @_ZN4YAML6detail9node_data9push_backERNS0_4nodeERKSt10shared_ptrINS0_13memory_holderEE(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(176) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(16) %2) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46   ; 2 uses
   %switch = icmp ult i32 %i.b, 2
   br i1 %switch, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i32 3, ptr %i.a, align 8, !tbaa !42
+  store i32 3, ptr %i.a, align 8, !tbaa !46
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !50   ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
@@ -1010,7 +1006,7 @@ declare void @__cxa_throw(ptr, ptr, ptr) local_unnamed_addr #9
 define void @_ZN4YAML6detail9node_data6insertERNS0_4nodeES3_RKSt10shared_ptrINS0_13memory_holderEE(ptr noundef nonnull align 8 dereferenceable(176) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(72) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %3) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46
   switch i32 %i.b, label %_ZN4YAML6detail9node_data14convert_to_mapERKSt10shared_ptrINS0_13memory_holderEE.exit [
     i32 2, label %bb.d
     i32 0, label %bb.b
@@ -1032,24 +1028,24 @@ _ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i.i: 
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i: ; preds = %_ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i.i, %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !45   ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !44   ; 2 uses
   %.not8.i.i.i.i = icmp eq ptr %i.h, %i.g
   br i1 %.not8.i.i.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i, %.lr.ph.i.i.i.i
   %.09.i.i.i.i = phi ptr [ %i.i, %.lr.ph.i.i.i.i ], [ %i.h, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i ] ; 2 uses
-  %i.i = load ptr, ptr %.09.i.i.i.i, align 8, !tbaa !45 ; 2 uses
+  %i.i = load ptr, ptr %.09.i.i.i.i, align 8, !tbaa !44 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i.i.i) #23
   %.not.i.i1.i.i = icmp eq ptr %i.i, %i.g
   br i1 %.not.i.i1.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit.i, label %.lr.ph.i.i.i.i, !llvm.loop !0
 
 _ZN4YAML6detail9node_data9reset_mapEv.exit.i:     ; preds = %.lr.ph.i.i.i.i, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.g, ptr %i.j, align 8, !tbaa !44
-  store ptr %i.g, ptr %i.g, align 8, !tbaa !45
+  store ptr %i.g, ptr %i.j, align 8, !tbaa !43
+  store ptr %i.g, ptr %i.g, align 8, !tbaa !44
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.k, align 8, !tbaa !46
-  store i32 4, ptr %i.a, align 8, !tbaa !42
+  store i64 0, ptr %i.k, align 8, !tbaa !45
+  store i32 4, ptr %i.a, align 8, !tbaa !46
   br label %_ZN4YAML6detail9node_data14convert_to_mapERKSt10shared_ptrINS0_13memory_holderEE.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -1081,7 +1077,7 @@ _ZN4YAML6detail9node_data14convert_to_mapERKSt10shared_ptrINS0_13memory_holderEE
 define void @_ZN4YAML6detail9node_data14convert_to_mapERKSt10shared_ptrINS0_13memory_holderEE(ptr noundef nonnull align 8 dereferenceable(176) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46
   switch i32 %i.b, label %bb.d [
     i32 0, label %bb.b
     i32 1, label %bb.b
@@ -1102,24 +1098,24 @@ _ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i: ; 
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i: ; preds = %_ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i, %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !45   ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !44   ; 2 uses
   %.not8.i.i.i = icmp eq ptr %i.h, %i.g
   br i1 %.not8.i.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i, %.lr.ph.i.i.i
   %.09.i.i.i = phi ptr [ %i.i, %.lr.ph.i.i.i ], [ %i.h, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i ] ; 2 uses
-  %i.i = load ptr, ptr %.09.i.i.i, align 8, !tbaa !45 ; 2 uses
+  %i.i = load ptr, ptr %.09.i.i.i, align 8, !tbaa !44 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i.i) #23
   %.not.i.i1.i = icmp eq ptr %i.i, %i.g
   br i1 %.not.i.i1.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZN4YAML6detail9node_data9reset_mapEv.exit:       ; preds = %.lr.ph.i.i.i, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.g, ptr %i.j, align 8, !tbaa !44
-  store ptr %i.g, ptr %i.g, align 8, !tbaa !45
+  store ptr %i.g, ptr %i.j, align 8, !tbaa !43
+  store ptr %i.g, ptr %i.g, align 8, !tbaa !44
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.k, align 8, !tbaa !46
-  store i32 4, ptr %i.a, align 8, !tbaa !42
+  store i64 0, ptr %i.k, align 8, !tbaa !45
+  store i32 4, ptr %i.a, align 8, !tbaa !46
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -1359,7 +1355,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 define noundef ptr @_ZNK4YAML6detail9node_data3getERNS0_4nodeERKSt10shared_ptrINS0_13memory_holderEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(176) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(72) %1, ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(16) %2) local_unnamed_addr #10 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46
   %.not = icmp eq i32 %i.b, 4
   br i1 %.not, label %bb.b, label %.loopexit
 
@@ -1401,7 +1397,7 @@ bb.e:                                             ; preds = %bb.c
 define noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAML6detail9node_data3getERNS0_4nodeERKSt10shared_ptrINS0_13memory_holderEE(ptr noundef nonnull align 8 dereferenceable(176) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %2) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46
   switch i32 %i.b, label %_ZN4YAML6detail9node_data14convert_to_mapERKSt10shared_ptrINS0_13memory_holderEE.exit [
     i32 2, label %bb.d
     i32 0, label %bb.b
@@ -1423,24 +1419,24 @@ _ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i.i: 
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i: ; preds = %_ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i.i, %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !45   ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !44   ; 2 uses
   %.not8.i.i.i.i = icmp eq ptr %i.h, %i.g
   br i1 %.not8.i.i.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i, %.lr.ph.i.i.i.i
   %.09.i.i.i.i = phi ptr [ %i.i, %.lr.ph.i.i.i.i ], [ %i.h, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i ] ; 2 uses
-  %i.i = load ptr, ptr %.09.i.i.i.i, align 8, !tbaa !45 ; 2 uses
+  %i.i = load ptr, ptr %.09.i.i.i.i, align 8, !tbaa !44 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i.i.i) #23
   %.not.i.i1.i.i = icmp eq ptr %i.i, %i.g
   br i1 %.not.i.i1.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit.i, label %.lr.ph.i.i.i.i, !llvm.loop !0
 
 _ZN4YAML6detail9node_data9reset_mapEv.exit.i:     ; preds = %.lr.ph.i.i.i.i, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i.i
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.g, ptr %i.j, align 8, !tbaa !44
-  store ptr %i.g, ptr %i.g, align 8, !tbaa !45
+  store ptr %i.g, ptr %i.j, align 8, !tbaa !43
+  store ptr %i.g, ptr %i.g, align 8, !tbaa !44
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.k, align 8, !tbaa !46
-  store i32 4, ptr %i.a, align 8, !tbaa !42
+  store i64 0, ptr %i.k, align 8, !tbaa !45
+  store i32 4, ptr %i.a, align 8, !tbaa !46
   br label %_ZN4YAML6detail9node_data14convert_to_mapERKSt10shared_ptrINS0_13memory_holderEE.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -1508,13 +1504,13 @@ bb.j:                                             ; preds = %bb.i, %._crit_edge
 define noundef zeroext i1 @_ZN4YAML6detail9node_data6removeERNS0_4nodeERKSt10shared_ptrINS0_13memory_holderEE(ptr nofree noundef nonnull align 8 captures(address) dereferenceable(176) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(72) %1, ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(16) %2) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !42
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !46
   %.not = icmp eq i32 %i.b, 4
   br i1 %.not, label %bb.b, label %"_ZSt7find_ifIN9__gnu_cxx17__normal_iteratorIPSt4pairIPN4YAML6detail4nodeES6_ESt6vectorIS7_SaIS7_EEEEZNS4_9node_data6removeERS5_RKSt10shared_ptrINS4_13memory_holderEEE3$_0ET_SL_SL_T0_.exit.thread"
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !45   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !44   ; 2 uses
   %.not2022 = icmp eq ptr %i.d, %i.c
   br i1 %.not2022, label %._crit_edge, label %.preheader.lr.ph
 
@@ -1524,7 +1520,7 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %bb.n
   %storemerge23 = phi ptr [ %i.d, %.preheader.lr.ph ], [ %i.f, %bb.n ] ; 4 uses
-  %i.f = load ptr, ptr %storemerge23, align 8, !tbaa !45 ; 2 uses
+  %i.f = load ptr, ptr %storemerge23, align 8, !tbaa !44 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %storemerge23, i64 16
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !69
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !64
@@ -1841,23 +1837,23 @@ _ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i: ; 
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i: ; preds = %_ZSt8_DestroyIPSt4pairIPN4YAML6detail4nodeES4_ES5_EvT_S7_RSaIT0_E.exit.i.i.i, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 6 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !45   ; 2 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !44   ; 2 uses
   %.not8.i.i.i = icmp eq ptr %i.f, %i.e
   br i1 %.not8.i.i.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i, %.lr.ph.i.i.i
   %.09.i.i.i = phi ptr [ %i.g, %.lr.ph.i.i.i ], [ %i.f, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i ] ; 2 uses
-  %i.g = load ptr, ptr %.09.i.i.i, align 8, !tbaa !45 ; 2 uses
+  %i.g = load ptr, ptr %.09.i.i.i, align 8, !tbaa !44 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i.i) #23
   %.not.i.i1.i = icmp eq ptr %i.g, %i.e
   br i1 %.not.i.i1.i, label %_ZN4YAML6detail9node_data9reset_mapEv.exit, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZN4YAML6detail9node_data9reset_mapEv.exit:       ; preds = %.lr.ph.i.i.i, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE5clearEv.exit.i
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.e, ptr %i.h, align 8, !tbaa !44
-  store ptr %i.e, ptr %i.e, align 8, !tbaa !45
+  store ptr %i.e, ptr %i.h, align 8, !tbaa !43
+  store ptr %i.e, ptr %i.e, align 8, !tbaa !44
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %i.i, align 8, !tbaa !46
+  store i64 0, ptr %i.i, align 8, !tbaa !45
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 3 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !51
@@ -1899,7 +1895,7 @@ _ZN4YAML6detail9node_data14reset_sequenceEv.exit: ; preds = %_ZN4YAML6detail9nod
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 120
   store i64 0, ptr %i.ah, align 8, !tbaa !52
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 4, ptr %i.ai, align 8, !tbaa !42
+  store i32 4, ptr %i.ai, align 8, !tbaa !46
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev.exit
@@ -1972,7 +1968,7 @@ _ZNKSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEE3strEv.exit: ; preds
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !67 ; 3 uses
   store i8 1, ptr %i.be, align 8, !tbaa !41
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 16
-  store i32 2, ptr %i.bf, align 8, !tbaa !42
+  store i32 2, ptr %i.bf, align 8, !tbaa !46
   %i.bg = getelementptr inbounds nuw i8, ptr %i.be, i64 64
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.bg, ptr noundef nonnull align 8 dereferenceable(32) %4)
           to label %_ZN4YAML6detail4node10set_scalarERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit unwind label %bb.j
@@ -2375,12 +2371,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !42
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !46
   %i.g = icmp eq i32 %i.f, 0
   br i1 %i.g, label %bb.c, label %_ZN4YAML6detail8node_ref12mark_definedEv.exit
 
 bb.c:                                             ; preds = %bb.b
-  store i32 1, ptr %i.e, align 8, !tbaa !42
+  store i32 1, ptr %i.e, align 8, !tbaa !46
   br label %_ZN4YAML6detail8node_ref12mark_definedEv.exit
 
 _ZN4YAML6detail8node_ref12mark_definedEv.exit:    ; preds = %bb.b, %bb.c
@@ -2565,11 +2561,11 @@ attributes #27 = { nounwind willreturn memory(read) }
 !39 = !{!"_ZTSNSt7__cxx114listISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EEE", !38, i64 0}
 !40 = !{!"_ZTSN4YAML6detail9node_dataE", !19, i64 0, !20, i64 4, !21, i64 16, !16, i64 24, !22, i64 56, !16, i64 64, !28, i64 96, !15, i64 120, !33, i64 128, !39, i64 152}
 !41 = !{!40, !19, i64 0}
-!42 = !{!40, !21, i64 16}
-!43 = !{!40, !22, i64 56}
-!44 = !{!35, !34, i64 8}
-!45 = !{!35, !34, i64 0}
-!46 = !{!36, !15, i64 16}
+!42 = !{!40, !22, i64 56}
+!43 = !{!35, !34, i64 8}
+!44 = !{!35, !34, i64 0}
+!45 = !{!36, !15, i64 16}
+!46 = !{!40, !21, i64 16}
 !47 = !{!8, !8, i64 0}
 !48 = !{i64 0, i64 4, !47, i64 4, i64 4, !47, i64 8, i64 4, !47}
 !49 = !{!16, !12, i64 0}

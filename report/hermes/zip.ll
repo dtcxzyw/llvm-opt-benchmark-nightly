@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not29, label %bb.n, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.f = load i32, ptr %i.e, align 4, !tbaa !158
   %.not30 = icmp eq i32 %i.f, 0
   br i1 %.not30, label %bb.e, label %bb.n
@@ -249,12 +249,9 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
-  store i32 2, ptr %i.e, align 4, !tbaa !158
   store i64 %1, ptr %0, align 8, !tbaa !169
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.q, align 8, !tbaa !176
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %2, align 8, !tbaa !175
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 2>, ptr %i.q, align 8, !tbaa !80
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !162
   %i.t = tail call ptr %i.l(ptr noundef %i.s, i64 noundef 1, i64 noundef 152) #33 ; 3 uses
@@ -299,7 +296,7 @@ bb.a:
   br i1 %.not28.i, label %bb.b, label %mz_zip_writer_init.exit.thread
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.f = load i32, ptr %i.e, align 4, !tbaa !158
   %.not30.i = icmp eq i32 %i.f, 0
   br i1 %.not30.i, label %bb.c, label %mz_zip_writer_init.exit.thread
@@ -343,12 +340,9 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  store i32 2, ptr %i.e, align 4, !tbaa !158
   store i64 %1, ptr %0, align 8, !tbaa !169
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.q, align 8, !tbaa !176
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %3, align 8, !tbaa !175
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 2>, ptr %i.q, align 8, !tbaa !80
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !162
   %i.t = tail call ptr %i.l(ptr noundef %i.s, i64 noundef 1, i64 noundef 152) #33, !inline_history !211 ; 3 uses
@@ -559,7 +553,7 @@ bb.a:
   br i1 %.not28.i, label %bb.b, label %mz_zip_writer_init.exit.thread
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.g = load i32, ptr %i.f, align 4, !tbaa !158
   %.not30.i = icmp eq i32 %i.g, 0
   br i1 %.not30.i, label %bb.c, label %mz_zip_writer_init.exit.thread
@@ -603,12 +597,9 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  store i32 2, ptr %i.f, align 4, !tbaa !158
   store i64 %2, ptr %0, align 8, !tbaa !169
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.r, align 8, !tbaa !176
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %3, align 8, !tbaa !175
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 2>, ptr %i.r, align 8, !tbaa !80
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !162
   %i.u = tail call ptr %i.m(ptr noundef %i.t, i64 noundef 1, i64 noundef 152) #33, !inline_history !211 ; 3 uses

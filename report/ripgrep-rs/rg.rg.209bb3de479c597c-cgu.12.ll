@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 define hidden void @_RINvMs0_NtCsdq8xsXUia3c_10grep_regex6configNtB6_13ConfiguredHIR3newNtNtCsexYYUdYSQU6_5alloc6string6StringECs2NzvFoTxuAy_2rg(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([88 x i8]) align 8 captures(none) dereferenceable(88) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(40) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address) %2, i64 noundef range(i64 0, 384307168202282326) %3) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !923 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
   %i.d = alloca [32 x i8], align 8                ; 4 uses
   %i.e = alloca [80 x i8], align 8                ; 4 uses
@@ -605,7 +605,6 @@ bb.cd:                                            ; preds = %._crit_edge
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !1679
   store ptr @4, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !dbg !1679, !noalias !1426
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !1679
-  store i64 18, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !1679, !noalias !1426
   %i.kq = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !1679
   store ptr @2, ptr %i.kq, align 8, !dbg !1679, !noalias !1426
   %i.kr = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !1679
@@ -621,10 +620,7 @@ bb.cd:                                            ; preds = %._crit_edge
   store ptr @3, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !dbg !1679, !noalias !1426
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !1679
   store i64 26, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !dbg !1679, !noalias !1426
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 72, !dbg !1679
-  store i32 1, ptr %4, align 8, !dbg !1679, !noalias !1426
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 76, !dbg !1679
-  store i32 175, ptr %5, align 4, !dbg !1679, !noalias !1426
+  store <4 x i32> <i32 18, i32 0, i32 1, i32 175>, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !1679, !noalias !1426
   invoke void @_RNvXs0_NtCs40PPaThNnQP_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b)
           to label %bb.cf unwind label %.body180.thread212.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !dbg !1680, !noalias !1426
 
@@ -1027,7 +1023,7 @@ bb.a:
 define hidden void @_RNvXs3_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_8JSONSinkRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtCs6Ur84ob3I15_9termcolor6BufferENtNtCshqpdr3wwzuw_13grep_searcher4sink4Sink11binary_dataCs2NzvFoTxuAy_2rg(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 2)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(232) %1, ptr nofree noundef nonnull readonly align 8 captures(none) %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !7779 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
   %i.c = alloca [32 x i8], align 8                ; 7 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
   %i.e = alloca [8 x i8], align 8                 ; 2 uses
@@ -1077,7 +1073,6 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !7831
   store ptr @400, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !dbg !7831, !noalias !7816
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !7831
-  store i64 18, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !7831, !noalias !7816
   %i.t = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !7831
   store ptr @399, ptr %i.t, align 8, !dbg !7831, !noalias !7816
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !7831
@@ -1093,10 +1088,7 @@ bb.e:                                             ; preds = %bb.c
   store ptr @9, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !dbg !7831, !noalias !7816
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !7831
   store i64 26, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !dbg !7831, !noalias !7816
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 72, !dbg !7831
-  store i32 1, ptr %4, align 8, !dbg !7831, !noalias !7816
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 76, !dbg !7831
-  store i32 792, ptr %5, align 4, !dbg !7831, !noalias !7816
+  store <4 x i32> <i32 18, i32 0, i32 1, i32 792>, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !7831, !noalias !7816
   call void @_RNvXs0_NtCs40PPaThNnQP_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !dbg !7832, !noalias !7816
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !7833, !noalias !7816
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !7824
@@ -1499,7 +1491,7 @@ bb.ab:                                            ; preds = %bb.s
 define hidden void @_RNvXs3_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_8JSONSinkRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamENtNtCshqpdr3wwzuw_13grep_searcher4sink4Sink11binary_dataCs2NzvFoTxuAy_2rg(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 2)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(232) %1, ptr nofree noundef nonnull readonly align 8 captures(none) %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !8474 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
   %i.c = alloca [32 x i8], align 8                ; 7 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
   %i.e = alloca [8 x i8], align 8                 ; 2 uses
@@ -1549,7 +1541,6 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !8526
   store ptr @400, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !dbg !8526, !noalias !8511
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !8526
-  store i64 18, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !8526, !noalias !8511
   %i.t = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !8526
   store ptr @399, ptr %i.t, align 8, !dbg !8526, !noalias !8511
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !8526
@@ -1565,10 +1556,7 @@ bb.e:                                             ; preds = %bb.c
   store ptr @9, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !dbg !8526, !noalias !8511
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !8526
   store i64 26, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !dbg !8526, !noalias !8511
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 72, !dbg !8526
-  store i32 1, ptr %4, align 8, !dbg !8526, !noalias !8511
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 76, !dbg !8526
-  store i32 792, ptr %5, align 4, !dbg !8526, !noalias !8511
+  store <4 x i32> <i32 18, i32 0, i32 1, i32 792>, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !8526, !noalias !8511
   call void @_RNvXs0_NtCs40PPaThNnQP_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !dbg !8527, !noalias !8511
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !8528, !noalias !8511
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !8519
@@ -1971,7 +1959,7 @@ bb.a:
 define hidden void @_RNvXs6_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtCs6Ur84ob3I15_9termcolor6BufferENtNtCshqpdr3wwzuw_13grep_searcher4sink4Sink11binary_dataCs2NzvFoTxuAy_2rg(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 2)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(208) %1, ptr nofree noundef nonnull readonly align 8 captures(none) %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !9249 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
   %i.c = alloca [32 x i8], align 8                ; 7 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
   %i.e = alloca [8 x i8], align 8                 ; 2 uses
@@ -2021,7 +2009,6 @@ bb.d:                                             ; preds = %bb.b
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !9308
   store ptr @427, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !dbg !9308, !noalias !9294
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !9308
-  store i64 21, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !9308, !noalias !9294
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !9308
   store ptr @399, ptr %i.r, align 8, !dbg !9308, !noalias !9294
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !9308
@@ -2037,10 +2024,7 @@ bb.d:                                             ; preds = %bb.b
   store ptr @10, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !dbg !9308, !noalias !9294
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !9308
   store i64 29, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !dbg !9308, !noalias !9294
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 72, !dbg !9308
-  store i32 1, ptr %4, align 8, !dbg !9308, !noalias !9294
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 76, !dbg !9308
-  store i32 686, ptr %5, align 4, !dbg !9308, !noalias !9294
+  store <4 x i32> <i32 21, i32 0, i32 1, i32 686>, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !9308, !noalias !9294
   call void @_RNvXs0_NtCs40PPaThNnQP_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !dbg !9309, !noalias !9294
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !9310, !noalias !9294
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !9300
@@ -2443,7 +2427,7 @@ bb.k:                                             ; preds = %bb.c, %bb.j, %bb.i
 define hidden void @_RNvXs6_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamENtNtCshqpdr3wwzuw_13grep_searcher4sink4Sink11binary_dataCs2NzvFoTxuAy_2rg(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 2)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(208) %1, ptr nofree noundef nonnull readonly align 8 captures(none) %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !9809 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 14 uses
   %i.c = alloca [32 x i8], align 8                ; 7 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
   %i.e = alloca [8 x i8], align 8                 ; 2 uses
@@ -2493,7 +2477,6 @@ bb.d:                                             ; preds = %bb.b
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !9868
   store ptr @427, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !dbg !9868, !noalias !9854
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !9868
-  store i64 21, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !9868, !noalias !9854
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !9868
   store ptr @399, ptr %i.r, align 8, !dbg !9868, !noalias !9854
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !9868
@@ -2509,10 +2492,7 @@ bb.d:                                             ; preds = %bb.b
   store ptr @10, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !dbg !9868, !noalias !9854
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !9868
   store i64 29, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !dbg !9868, !noalias !9854
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 72, !dbg !9868
-  store i32 1, ptr %4, align 8, !dbg !9868, !noalias !9854
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 76, !dbg !9868
-  store i32 686, ptr %5, align 4, !dbg !9868, !noalias !9854
+  store <4 x i32> <i32 21, i32 0, i32 1, i32 686>, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !dbg !9868, !noalias !9854
   call void @_RNvXs0_NtCs40PPaThNnQP_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !dbg !9869, !noalias !9854
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !9870, !noalias !9854
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !9860

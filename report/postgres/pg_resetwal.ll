@@ -202,13 +202,9 @@ bb.du:                                            ; preds = %bb.dt, %bb.ds
   %i.ky = zext nneg i32 %i.kx to i64
   %i.kz = or disjoint i64 %i.kv, %i.ky
   store i64 %i.kz, ptr @ControlFile, align 8
-  store i64 40, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 40), align 8
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 48), align 8
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 52), align 4
+  store <16 x i8> <i8 40, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 1, i8 0, i8 0, i8 0, i8 1, i8 0, i8 0, i8 0>, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 40), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 56), align 8
-  store i64 3, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 72), align 8
-  store i32 10000, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 80), align 8
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 84), align 4
+  store <4 x i32> <i32 3, i32 0, i32 10000, i32 1>, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 72), align 8
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 88), align 8
   store <4 x i32> <i32 3, i32 0, i32 1, i32 0>, ptr getelementptr inbounds nuw (i8, ptr @ControlFile, i64 96), align 8
   %i.la = call i64 @time(ptr noundef null) #12

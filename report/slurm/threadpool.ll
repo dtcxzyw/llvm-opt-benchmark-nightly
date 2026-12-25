@@ -131,16 +131,13 @@ target triple = "x86_64-pc-linux-gnu"
 define dso_local i32 @threadpool_create(ptr noundef %0, ptr noundef %1, ptr noundef %2, i1 noundef zeroext %3, ptr noundef %4, ptr nofree noundef writeonly captures(address_is_null) %5, ptr noundef %6) #0 {
 bb.a:
   %i.a = zext i1 %3 to i8
-  %i.b = tail call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 88, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 854, ptr noundef nonnull @__func__.threadpool_create) #11 ; 17 uses
+  %i.b = tail call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 88, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 854, ptr noundef nonnull @__func__.threadpool_create) #11 ; 16 uses
   %i.c = tail call { i64, i64 } @timespec_now() #11 ; 2 uses
   %i.d = extractvalue { i64, i64 } %i.c, 0
   %i.e = extractvalue { i64, i64 } %i.c, 1
   %i.f = tail call ptr @xstrdup(ptr noundef %4) #11
-  store i32 -1540033326, ptr %i.b, align 8
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 4
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 4 uses
-  store i64 0, ptr %.sroa.3.0..sroa_idx, align 8
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
+  store <4 x i32> <i32 -1540033326, i32 0, i32 0, i32 0>, ptr %i.b, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i8 %i.a, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 17

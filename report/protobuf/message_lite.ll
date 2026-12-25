@@ -204,23 +204,20 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define weak_odr noundef zeroext i1 @_ZN6google8protobuf8internal13MergeFromImplILb1EEEbSt17basic_string_viewIcSt11char_traitsIcEEPNS0_11MessageLiteEPKNS1_16TcParseTableBaseENS7_10ParseFlagsE(i64 %0, ptr %1, ptr noundef %2, ptr noundef %3, i32 noundef %4) local_unnamed_addr #0 comdat !guid !165 {
 bb.a:
-  %5 = alloca %"class.google::protobuf::internal::ParseContext", align 8 ; 31 uses
+  %5 = alloca %"class.google::protobuf::internal::ParseContext", align 8 ; 30 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   %i.a = load i32, ptr @_ZN6google8protobuf2io16CodedInputStream24default_recursion_limit_E, align 4, !tbaa !22
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 72 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.b, i8 0, i64 40, i1 false), !tbaa !51
-  store i64 1, ptr %i.c, align 8, !tbaa !69
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 3 uses
-  store i32 0, ptr %6, align 8, !tbaa !79
-  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 84
+  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 88
   store i32 %i.a, ptr %i.e, align 8, !tbaa !61
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 92 ; 2 uses
   store i32 -32768, ptr %i.f, align 4, !tbaa !62
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 96
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !63
-  store i32 0, ptr %i.d, align 4, !tbaa !64
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %i.c, align 8, !tbaa !51
   %i.h = icmp ugt i64 %0, 16
   br i1 %i.h, label %bb.b, label %bb.c
 
@@ -346,7 +343,7 @@ _ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread14: ; preds = %b
   br i1 %i.bm, label %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread, label %bb.i
 
 bb.i:                                             ; preds = %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread14
-  %i.bn = load i32, ptr %6, align 8, !tbaa !79
+  %i.bn = load i32, ptr %i.d, align 8, !tbaa !79
   %.not.i = icmp eq i32 %i.bn, 0
   br i1 %.not.i, label %bb.f, label %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread, !llvm.loop !1
 
@@ -368,7 +365,7 @@ bb.j:                                             ; preds = %_ZN6google8protobuf
 _ZN6google8protobuf8internal8TcParser9ParseLoopEPNS0_11MessageLiteEPKcPNS1_12ParseContextEPKNS1_16TcParseTableBaseE.exit: ; preds = %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread, %bb.j
   %.013.i = phi ptr [ %i.bt, %bb.j ], [ %.1, %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread ]
   %.not = icmp ne ptr %.013.i, null
-  %i.bu = load i32, ptr %6, align 8
+  %i.bu = load i32, ptr %i.d, align 8
   %i.bv = icmp eq i32 %i.bu, 0
   %or.cond = select i1 %.not, i1 %i.bv, i1 false, !prof !82
   br i1 %or.cond, label %bb.k, label %.critedge, !prof !82
@@ -543,17 +540,14 @@ bb.i:                                             ; preds = %_ZNK6google8protobu
 ; Function Attrs: mustprogress uwtable
 define weak_odr noundef zeroext i1 @_ZN6google8protobuf8internal13MergeFromImplILb1EEEbPNS0_2io19ZeroCopyInputStreamEPNS0_11MessageLiteEPKNS1_16TcParseTableBaseENS6_10ParseFlagsE(ptr noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef %3) local_unnamed_addr #0 comdat !guid !167 {
 bb.a:
-  %4 = alloca %"class.google::protobuf::internal::ParseContext", align 8 ; 17 uses
+  %4 = alloca %"class.google::protobuf::internal::ParseContext", align 8 ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #27
   %i.a = load i32, ptr @_ZN6google8protobuf2io16CodedInputStream24default_recursion_limit_E, align 4, !tbaa !22
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 72
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.b, i8 0, i64 40, i1 false), !tbaa !51
-  store i64 1, ptr %i.c, align 8, !tbaa !69
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 80 ; 3 uses
-  store i32 0, ptr %5, align 8, !tbaa !79
-  %i.d = getelementptr inbounds nuw i8, ptr %4, i64 84
-  store i32 2147483647, ptr %i.d, align 4, !tbaa !64
+  %i.d = getelementptr inbounds nuw i8, ptr %4, i64 80 ; 2 uses
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 2147483647>, ptr %i.c, align 8, !tbaa !51
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 88
   store i32 %i.a, ptr %i.e, align 8, !tbaa !61
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 92 ; 2 uses
@@ -625,7 +619,7 @@ _ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread14: ; preds = %b
   br i1 %i.ar, label %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread14
-  %i.as = load i32, ptr %5, align 8, !tbaa !79
+  %i.as = load i32, ptr %i.d, align 8, !tbaa !79
   %.not.i = icmp eq i32 %i.as, 0
   br i1 %.not.i, label %bb.b, label %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread, !llvm.loop !1
 
@@ -647,7 +641,7 @@ bb.f:                                             ; preds = %_ZN6google8protobuf
 _ZN6google8protobuf8internal8TcParser9ParseLoopEPNS0_11MessageLiteEPKcPNS1_12ParseContextEPKNS1_16TcParseTableBaseE.exit: ; preds = %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread, %bb.f
   %.013.i = phi ptr [ %i.ay, %bb.f ], [ %.1, %_ZN6google8protobuf8internal12ParseContext4DoneEPPKc.exit.thread ]
   %.not = icmp ne ptr %.013.i, null
-  %i.az = load i32, ptr %5, align 8
+  %i.az = load i32, ptr %i.d, align 8
   %i.ba = icmp eq i32 %i.az, 1
   %or.cond = select i1 %.not, i1 %i.ba, i1 false, !prof !82
   br i1 %or.cond, label %bb.g, label %.critedge, !prof !82
@@ -899,11 +893,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 72
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.b, i8 0, i64 40, i1 false), !tbaa !51
-  store i64 1, ptr %i.c, align 8, !tbaa !69
-  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 3 uses
-  store i32 0, ptr %i.d, align 8, !tbaa !79
-  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 84 ; 4 uses
-  store i32 2147483647, ptr %i.e, align 4, !tbaa !64
+  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 84 ; 3 uses
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 2147483647>, ptr %i.c, align 8, !tbaa !51
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 88
   store i32 %i.a, ptr %i.f, align 8, !tbaa !61
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 92 ; 2 uses

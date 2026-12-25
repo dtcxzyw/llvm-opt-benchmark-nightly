@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define hidden noalias noundef nonnull ptr @_ZN6embree4sse238BVH4QuantizedTriangle4iSceneBuilderSAHEPvPNS_5SceneEm(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #18 ; 20 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #18 ; 18 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 0, ptr %i.b, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN6embree4sse223BVHNBuilderSAHQuantizedILi4ENS_10TriangleMiILi4EEEEE, i64 16), ptr %i.a, align 8
@@ -233,22 +233,18 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 96
   %i.p = tail call noundef i64 asm "bsr $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 4) #19, !srcloc !12
   store i64 %i.p, ptr %i.o, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  store i64 4, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  store i64 28, ptr %4, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 120
-  store <2 x float> splat (float 1.000000e+00), ptr %i.q, align 8
-  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 128
-  store i64 1024, ptr %i.r, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 136
-  store i64 -1, ptr %i.s, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 144
-  store i64 1048576, ptr %i.t, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 152
-  store i32 -1, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 156
-  store i32 0, ptr %i.v, align 4
+  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 104
+  store i64 4, ptr %i.q, align 8
+  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store i64 28, ptr %i.r, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 120
+  store <2 x float> splat (float 1.000000e+00), ptr %i.s, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 128
+  store i64 1024, ptr %i.t, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 136
+  store i64 -1, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 144
+  store <4 x i32> <i32 1048576, i32 0, i32 -1, i32 0>, ptr %i.v, align 8
   ret ptr %i.a
 }
 
@@ -463,7 +459,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define hidden noalias noundef nonnull ptr @_ZN6embree4sse234BVH4QuantizedQuad4vSceneBuilderSAHEPvPNS_5SceneEm(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #18 ; 20 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #18 ; 18 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 0, ptr %i.b, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN6embree4sse223BVHNBuilderSAHQuantizedILi4ENS_6QuadMvILi4EEEEE, i64 16), ptr %i.a, align 8
@@ -491,29 +487,25 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 96
   %i.p = tail call noundef i64 asm "bsr $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 4) #19, !srcloc !12
   store i64 %i.p, ptr %i.o, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  store i64 4, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  store i64 28, ptr %4, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 120
-  store <2 x float> splat (float 1.000000e+00), ptr %i.q, align 8
-  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 128
-  store i64 1024, ptr %i.r, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 136
-  store i64 -1, ptr %i.s, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 144
-  store i64 2097152, ptr %i.t, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 152
-  store i32 -1, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 156
-  store i32 0, ptr %i.v, align 4
+  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 104
+  store i64 4, ptr %i.q, align 8
+  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store i64 28, ptr %i.r, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 120
+  store <2 x float> splat (float 1.000000e+00), ptr %i.s, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 128
+  store i64 1024, ptr %i.t, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 136
+  store i64 -1, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 144
+  store <4 x i32> <i32 2097152, i32 0, i32 -1, i32 0>, ptr %i.v, align 8
   ret ptr %i.a
 }
 
 ; Function Attrs: mustprogress uwtable
 define hidden noalias noundef nonnull ptr @_ZN6embree4sse234BVH4QuantizedQuad4iSceneBuilderSAHEPvPNS_5SceneEm(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #18 ; 20 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #18 ; 18 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 0, ptr %i.b, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN6embree4sse223BVHNBuilderSAHQuantizedILi4ENS_6QuadMiILi4EEEEE, i64 16), ptr %i.a, align 8
@@ -541,22 +533,18 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 96
   %i.p = tail call noundef i64 asm "bsr $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 4) #19, !srcloc !12
   store i64 %i.p, ptr %i.o, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  store i64 4, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  store i64 28, ptr %4, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 120
-  store <2 x float> splat (float 1.000000e+00), ptr %i.q, align 8
-  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 128
-  store i64 1024, ptr %i.r, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 136
-  store i64 -1, ptr %i.s, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 144
-  store i64 2097152, ptr %i.t, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 152
-  store i32 -1, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 156
-  store i32 0, ptr %i.v, align 4
+  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 104
+  store i64 4, ptr %i.q, align 8
+  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store i64 28, ptr %i.r, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 120
+  store <2 x float> splat (float 1.000000e+00), ptr %i.s, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 128
+  store i64 1024, ptr %i.t, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 136
+  store i64 -1, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 144
+  store <4 x i32> <i32 2097152, i32 0, i32 -1, i32 0>, ptr %i.v, align 8
   ret ptr %i.a
 }
 
@@ -948,7 +936,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define hidden noalias noundef nonnull ptr @_ZN6embree4sse223BVH4GridSceneBuilderSAHEPvPNS_5SceneEm(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #18 ; 22 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #18 ; 20 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 0, ptr %i.b, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN6embree4sse218BVHNBuilderSAHGridILi4EEE, i64 16), ptr %i.a, align 8
@@ -982,20 +970,16 @@ bb.a:
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 136
   %i.s = tail call noundef i64 asm "bsr $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 4) #19, !srcloc !12
   store i64 %i.s, ptr %i.r, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 144
-  store i64 4, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 152
-  store i64 4, ptr %4, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 160
-  store <2 x float> splat (float 1.000000e+00), ptr %i.t, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 168
-  store i64 1024, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 176
-  store i64 -1, ptr %i.v, align 8
-  %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 184
-  store i32 -1, ptr %i.w, align 8
-  %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 188
-  store i32 0, ptr %i.x, align 4
+  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 144
+  store i64 4, ptr %i.t, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 152
+  store i64 4, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 160
+  store <2 x float> splat (float 1.000000e+00), ptr %i.v, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 168
+  store i64 1024, ptr %i.w, align 8
+  %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 176
+  store <4 x i32> <i32 -1, i32 -1, i32 -1, i32 0>, ptr %i.x, align 8
   ret ptr %i.a
 }
 

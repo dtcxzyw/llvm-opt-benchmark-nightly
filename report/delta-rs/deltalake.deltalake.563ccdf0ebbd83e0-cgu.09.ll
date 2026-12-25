@@ -204,8 +204,8 @@ define internal fastcc void @_RNCINvMNtNtNtCsbG4i8A5DnWX_18tracing_subscriber6fi
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [48 x i8], align 8                ; 9 uses
-  %i.c = alloca [72 x i8], align 8                ; 13 uses
-  %i.d = alloca [72 x i8], align 8                ; 13 uses
+  %i.c = alloca [72 x i8], align 8                ; 11 uses
+  %i.d = alloca [72 x i8], align 8                ; 11 uses
   %i.e = alloca [24 x i8], align 8                ; 4 uses
   %i.f = alloca [72 x i8], align 8                ; 12 uses
   %i.g = alloca [24 x i8], align 8                ; 8 uses
@@ -227,14 +227,10 @@ bb.a:
   store i8 1, ptr %i.h, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  %0 = getelementptr inbounds nuw i8, ptr %i.d, i64 48
-  store i8 1, ptr %0, align 8
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 49
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 57
-  store i64 0, ptr %.sroa.3.0..sroa_idx, align 1
-  store i32 21, ptr %.sroa.11.0..sroa_idx, align 1
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 61
-  store i32 21, ptr %.sroa.12.0..sroa_idx, align 1
+  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 48
+  store i8 1, ptr %.sroa.11.0..sroa_idx, align 8
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 49
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 21, i8 0, i8 0, i8 0, i8 21, i8 0, i8 0, i8 0>, ptr %.sroa.12.0..sroa_idx, align 1
   store i64 -9223372036854775808, ptr %i.d, align 8
   %.sroa.456.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store ptr @47, ptr %.sroa.456.0..sroa_idx, align 8
@@ -243,14 +239,10 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 -9223372036854775806, ptr %i.j, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 48
-  store i8 1, ptr %1, align 8
-  %.sroa.3.0..sroa_idx2 = getelementptr inbounds nuw i8, ptr %i.c, i64 49
-  %.sroa.11.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %i.c, i64 57
-  store i64 0, ptr %.sroa.3.0..sroa_idx2, align 1
-  store i32 21, ptr %.sroa.11.0..sroa_idx18, align 1
-  %.sroa.12.0..sroa_idx20 = getelementptr inbounds nuw i8, ptr %i.c, i64 61
-  store i32 21, ptr %.sroa.12.0..sroa_idx20, align 1
+  %.sroa.11.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %i.c, i64 48
+  store i8 1, ptr %.sroa.11.0..sroa_idx18, align 8
+  %.sroa.12.0..sroa_idx20 = getelementptr inbounds nuw i8, ptr %i.c, i64 49
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 21, i8 0, i8 0, i8 0, i8 21, i8 0, i8 0, i8 0>, ptr %.sroa.12.0..sroa_idx20, align 1
   store i64 -9223372036854775808, ptr %i.c, align 8
   %.sroa.459.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @11, ptr %.sroa.459.0..sroa_idx, align 8
@@ -464,7 +456,7 @@ define internal fastcc void @_RNCINvMNtNtNtCsbG4i8A5DnWX_18tracing_subscriber6fi
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [48 x i8], align 8                ; 9 uses
-  %i.c = alloca [72 x i8], align 8                ; 13 uses
+  %i.c = alloca [72 x i8], align 8                ; 11 uses
   %i.d = alloca [24 x i8], align 8                ; 4 uses
   %i.e = alloca [72 x i8], align 8                ; 12 uses
   %i.f = alloca [24 x i8], align 8                ; 8 uses
@@ -490,14 +482,10 @@ bb.a:
   store i8 1, ptr %i.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 48
-  store i8 1, ptr %2, align 8
-  %.sroa.42.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 49
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 57
-  store i64 0, ptr %.sroa.42.0..sroa_idx, align 1
-  store i32 21, ptr %.sroa.12.0..sroa_idx, align 1
-  %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 61
-  store i32 21, ptr %.sroa.13.0..sroa_idx, align 1
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 48
+  store i8 1, ptr %.sroa.12.0..sroa_idx, align 8
+  %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 49
+  store <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 21, i8 0, i8 0, i8 0, i8 21, i8 0, i8 0, i8 0>, ptr %.sroa.13.0..sroa_idx, align 1
   store i64 -9223372036854775808, ptr %i.c, align 8
   %.sroa.443.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @14, ptr %.sroa.443.0..sroa_idx, align 8

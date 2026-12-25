@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 6 uses
   %i.b = alloca [8 x i8], align 8                 ; 6 uses
   %i.c = alloca [64 x i8], align 8                ; 5 uses
-  %i.d = alloca [56 x i8], align 8                ; 13 uses
+  %i.d = alloca [56 x i8], align 8                ; 11 uses
   %i.e = alloca [4 x i8], align 4                 ; 5 uses
   %i.f = alloca [4 x i8], align 4                 ; 5 uses
   %i.g = alloca [4 x i8], align 4                 ; 5 uses
@@ -233,8 +233,6 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8397)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   store ptr %i.u, ptr %i.r, align 8, !noalias !8398
-  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 48
-  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 52
   %.sroa.412.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %.sroa.414.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32
@@ -565,13 +563,11 @@ bb.am:                                            ; preds = %"_ZN10anki_proto9sc
 
 bb.an:                                            ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !8413
-  store i32 0, ptr %3, align 8, !noalias !8413
-  store i32 0, ptr %4, align 4, !noalias !8413
   store i64 0, ptr %i.d, align 8, !noalias !8413
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.412.0..sroa_idx.i.i.i, align 8, !noalias !8413
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx.i.i.i, i8 0, i64 16, i1 false), !noalias !8413
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.414.0..sroa_idx.i.i.i, align 8, !noalias !8413
-  store i64 0, ptr %.sroa.515.0..sroa_idx.i.i.i, align 8, !noalias !8413
+  store <4 x i32> zeroinitializer, ptr %.sroa.515.0..sroa_idx.i.i.i, align 8, !noalias !8413
   %i.bc = invoke fastcc noundef align 8 ptr @_ZN5prost8encoding7message5merge17h39f0146f10968db7E(i8 noundef range(i8 0, 6) %.sroa.11.8.extract.trunc.i, ptr noalias noundef align 8 dereferenceable(56) %i.d, ptr noalias noundef nonnull align 8 dereferenceable(8) %i.r)
           to label %bb.ap unwind label %bb.ar     ; 2 uses
 
@@ -974,15 +970,13 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
-  %i.u = getelementptr inbounds nuw i8, ptr %i.r, i64 24 ; 2 uses
-  store i32 0, ptr %i.u, align 8, !alias.scope !10390
-  %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 28 ; 2 uses
-  store i32 0, ptr %i.v, align 4, !alias.scope !10390
+  %i.u = getelementptr inbounds nuw i8, ptr %i.r, i64 24
+  %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 28
   store i64 0, ptr %i.r, align 8, !alias.scope !10390
   %.sroa.4.0..sroa_idx.i10 = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.4.0..sroa_idx.i10, align 8, !alias.scope !10390
   %.sroa.5.0..sroa_idx.i11 = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i11, align 8, !alias.scope !10390
+  store <4 x i32> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i11, align 8, !alias.scope !10390
   tail call void @llvm.experimental.noalias.scope.decl(metadata !10391)
   %i.w = icmp eq i32 %3, 0
   br i1 %i.w, label %.invoke, label %bb.c, !prof !12

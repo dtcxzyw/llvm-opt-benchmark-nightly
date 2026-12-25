@@ -204,13 +204,10 @@ bb.a:
 
 _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit: ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 240
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 256
   store ptr %i.c, ptr %i.b, align 8, !tbaa !79
-  store i32 93, ptr %i.c, align 8, !tbaa !81
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 248
-  store i64 1, ptr %i.d, align 8, !tbaa !76
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 260
-  store i32 0, ptr %1, align 4, !tbaa !81
+  store <4 x i32> <i32 1, i32 0, i32 93, i32 0>, ptr %i.d, align 8, !tbaa !36
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 272
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 288 ; 2 uses
   store ptr %i.f, ptr %i.e, align 8, !tbaa !79

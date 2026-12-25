@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %select.unfold.i
 _ZNSt8_Rb_treeI15BannerSlideTypeSt4pairIKS0_15SlideTypeConfigESt10_Select1stIS4_ESt4lessIS0_ESaIS4_EE10_M_insert_IS4_NSA_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i: ; preds = %bb.f, %select.unfold.i
   %i.ab = phi i1 [ %i.aa, %bb.f ], [ true, %select.unfold.i ]
   %i.ac = invoke noalias noundef dereferenceable_or_null(112) ptr @_Znwm(i64 noundef 112) #27
-          to label %.noexc unwind label %_ZN15SlideTypeConfigD2Ev.exit18 ; 10 uses
+          to label %.noexc unwind label %_ZN15SlideTypeConfigD2Ev.exit18 ; 7 uses
 
 .noexc:                                           ; preds = %_ZNSt8_Rb_treeI15BannerSlideTypeSt4pairIKS0_15SlideTypeConfigESt10_Select1stIS4_ESt4lessIS0_ESaIS4_EE10_M_insert_IS4_NSA_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i
   %i.ad = getelementptr i8, ptr %i.ac, i64 32
@@ -213,13 +213,7 @@ _ZNSt8_Rb_treeI15BannerSlideTypeSt4pairIKS0_15SlideTypeConfigESt10_Select1stIS4_
   %i.ae = getelementptr i8, ptr %i.ac, i64 40
   %.sroa.16.8..sroa_idx = getelementptr i8, ptr %i.ac, i64 56
   tail call void @llvm.memset.p0.i64(ptr noundef align 8 dereferenceable(16) %i.ae, i8 0, i64 16, i1 false)
-  store i16 -1, ptr %.sroa.16.8..sroa_idx, align 8
-  %.sroa.17.8..sroa_idx = getelementptr i8, ptr %i.ac, i64 58
-  store i64 0, ptr %.sroa.17.8..sroa_idx, align 2
-  %.sroa.18.8..sroa_idx = getelementptr i8, ptr %i.ac, i64 66
-  store i16 0, ptr %.sroa.18.8..sroa_idx, align 2
-  %.sroa.19.8..sroa_idx = getelementptr i8, ptr %i.ac, i64 68
-  store i32 0, ptr %.sroa.19.8..sroa_idx, align 4
+  store <8 x i16> <i16 -1, i16 0, i16 0, i16 0, i16 0, i16 0, i16 0, i16 0>, ptr %.sroa.16.8..sroa_idx, align 8
   %.sroa.20.8..sroa_idx = getelementptr i8, ptr %i.ac, i64 72
   store i16 -1, ptr %.sroa.20.8..sroa_idx, align 8
   %.sroa.21.8..sroa_idx = getelementptr i8, ptr %i.ac, i64 74

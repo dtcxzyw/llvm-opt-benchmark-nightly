@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.cf
 
 .critedge:                                        ; preds = %bb.d, %bb.g
-  %i.q = tail call ptr @_TIFFmalloc(i64 noundef %i.h) #10 ; 68 uses
+  %i.q = tail call ptr @_TIFFmalloc(i64 noundef %i.h) #10 ; 65 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %bb.i, label %bb.j
 
@@ -438,10 +438,10 @@ bb.ap:                                            ; preds = %bb.an
   %i.cm = and i32 %i.ci, 524288
   %.not266 = icmp eq i32 %i.cm, 0
   %i.cn = getelementptr inbounds nuw i8, ptr %i.q, i64 826 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %i.q, i64 828 ; 2 uses
   br i1 %.not266, label %bb.aq, label %bb.ar
 
 bb.aq:                                            ; preds = %bb.ap
+  %12 = getelementptr inbounds nuw i8, ptr %i.q, i64 828
   store i16 42, ptr %i.cn, align 2, !tbaa !25
   store i32 0, ptr %12, align 4, !tbaa !25
   %i.co = getelementptr inbounds nuw i8, ptr %i.q, i64 840
@@ -453,14 +453,7 @@ bb.aq:                                            ; preds = %bb.ap
   br i1 %.not267, label %bb.at, label %.sink.split291
 
 bb.ar:                                            ; preds = %bb.ap
-  store i16 43, ptr %i.cn, align 2, !tbaa !25
-  store i16 8, ptr %12, align 4, !tbaa !25
-  %13 = getelementptr inbounds nuw i8, ptr %i.q, i64 830
-  store i16 0, ptr %13, align 2, !tbaa !25
-  %14 = getelementptr inbounds nuw i8, ptr %i.q, i64 832
-  store i64 0, ptr %14, align 8, !tbaa !25
-  %15 = getelementptr inbounds nuw i8, ptr %i.q, i64 840
-  store i16 16, ptr %15, align 8, !tbaa !88
+  store <8 x i16> <i16 43, i16 8, i16 0, i16 0, i16 0, i16 0, i16 0, i16 16>, ptr %i.cn, align 2, !tbaa !25
   call void @_TIFFmemcpy(ptr noundef nonnull %11, ptr noundef nonnull %i.cl, i64 noundef 16) #10
   %i.cr = load i32, ptr %i.bc, align 8, !tbaa !62
   %i.cs = and i32 %i.cr, 128

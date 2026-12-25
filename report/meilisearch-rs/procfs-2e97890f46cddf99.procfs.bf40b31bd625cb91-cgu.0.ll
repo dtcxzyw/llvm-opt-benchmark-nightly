@@ -205,7 +205,7 @@ define internal fastcc { i32, i32 } @"_ZN106_$LT$core..iter..adapters..GenericSh
 bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !375)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %0, align 8, !alias.scope !375, !nonnull !6, !align !9, !noundef !6 ; 12 uses
+  %i.b = load ptr, ptr %0, align 8, !alias.scope !375, !nonnull !6, !align !9, !noundef !6 ; 10 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !376)
   %i.c = tail call fastcc { ptr, i64 } @_ZN4core4iter6traits8iterator8Iterator8try_fold17h175cc59bda92894dE(ptr noalias noundef nonnull align 8 dereferenceable(64) %i.a) ; 2 uses
   %i.d = extractvalue { ptr, i64 } %i.c, 0        ; 7 uses
@@ -350,11 +350,7 @@ bb.l:                                             ; preds = %bb.k
   resume { ptr, i32 } %i.am
 
 "_ZN4core3ptr127drop_in_place$LT$core..option..Option$LT$core..result..Result$LT$core..convert..Infallible$C$procfs_core..ProcError$GT$$GT$$GT$17h6e8008cbe7523dd9E.exit.i.i.i.i.i": ; preds = %bb.k, %bb.j
-  store i64 -9223372036854775804, ptr %i.b, align 8, !alias.scope !376, !noalias !385
-  %.sroa.5.0..8.val.sroa_idx8.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i32 33, ptr %.sroa.5.0..8.val.sroa_idx8.i.i.i.i.i, align 8, !alias.scope !376, !noalias !385
-  %.sroa.610.0..8.val.sroa_idx11.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  store i32 0, ptr %.sroa.610.0..8.val.sroa_idx11.i.i.i.i.i, align 4, !alias.scope !376, !noalias !387
+  store <4 x i32> <i32 4, i32 -2147483648, i32 33, i32 0>, ptr %i.b, align 8, !alias.scope !376, !noalias !387
   %.sroa.5.sroa.5.0..sroa.610.0..8.val.sroa_idx11.i.sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store ptr %i.ai, ptr %.sroa.5.sroa.5.0..sroa.610.0..8.val.sroa_idx11.i.sroa_idx.i.i.i.i, align 8, !alias.scope !376, !noalias !387
   %.sroa.5.sroa.6.0..sroa.610.0..8.val.sroa_idx11.i.sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
@@ -757,11 +753,7 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp
   %.sroa.5232.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 %.sroa.6591.28.extract.trunc, ptr %.sroa.5232.0..sroa_idx, align 4
   %.sroa.6233.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 108, ptr %.sroa.6233.0..sroa_idx, align 8
-  %.sroa.7234.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %.sroa.7234.0..sroa_idx, align 4
-  %.sroa.8235.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 33, ptr %.sroa.8235.0..sroa_idx, align 8
+  store <4 x i32> <i32 108, i32 0, i32 33, i32 0>, ptr %.sroa.6233.0..sroa_idx, align 8
   store i64 1, ptr %0, align 8
   br i1 %i.gd, label %"_ZN4core3ptr47drop_in_place$LT$std..ffi..os_str..OsString$GT$17h3e92cabc75bbb45eE.exit", label %bb.bs
 

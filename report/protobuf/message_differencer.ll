@@ -205,11 +205,7 @@ bb.a:
   tail call void @_ZN6google8protobuf4util21SimpleFieldComparatorC2Ev(ptr noundef nonnull align 8 dereferenceable(64) %i.a)
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN6google8protobuf4util22DefaultFieldComparatorE, i64 16), ptr %i.a, align 8, !tbaa !153
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i32 0, ptr %i.b, align 8, !tbaa !242
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 76
-  store i32 0, ptr %1, align 4, !tbaa !218
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
-  store i64 1, ptr %2, align 8
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %i.b, align 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.4.0..sroa_idx.i.i, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
@@ -281,10 +277,11 @@ bb.d:                                             ; preds = %bb.c
   br label %_ZNSt6vectorIPN6google8protobuf4util18MessageDifferencer16MapKeyComparatorESaIS5_EED2Ev.exit
 
 _ZNSt6vectorIPN6google8protobuf4util18MessageDifferencer16MapKeyComparatorESaIS5_EED2Ev.exit: ; preds = %bb.c, %bb.d
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 80
   tail call void @_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyIPKN6google8protobuf15FieldDescriptorENS5_4util18MessageDifferencer23RepeatedFieldComparisonEEENS1_6HashEqIS8_vE4HashENSE_2EqESaISt4pairIKS8_SB_EEED2Ev(ptr noundef nonnull align 8 dereferenceable(32) %i.f) #40
   tail call void @_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashSetPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS1_10StringHashENS1_8StringEqESaIS9_EED2Ev(ptr noundef nonnull align 8 dereferenceable(32) %i.d) #40
   tail call void @_ZN6google8protobuf10TextFormat6Parser19UnsetFieldsMetadataD2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %i.c) #40
-  tail call void @_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashSetPolicyIPKN6google8protobuf15FieldDescriptorEEENS1_6HashEqIS8_vE4HashENSB_2EqESaIS8_EED2Ev(ptr noundef nonnull align 8 dereferenceable(32) %2) #40
+  tail call void @_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashSetPolicyIPKN6google8protobuf15FieldDescriptorEEENS1_6HashEqIS8_vE4HashENSB_2EqESaIS8_EED2Ev(ptr noundef nonnull align 8 dereferenceable(32) %1) #40
   tail call void @_ZN6google8protobuf4util21SimpleFieldComparatorD2Ev(ptr noundef nonnull align 8 dereferenceable(64) %i.a) #40
   resume { ptr, i32 } %i.u
 }

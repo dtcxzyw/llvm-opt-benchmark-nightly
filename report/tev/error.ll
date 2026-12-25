@@ -64,7 +64,7 @@ $_ZNSt3__116__pad_and_outputB8ne180100IcNS_11char_traitsIcEEEENS_19ostreambuf_it
 @cUnknownError = hidden local_unnamed_addr global ptr @.str.1, align 8
 @_ZN5Error2OkE = hidden global %class.Error zeroinitializer, align 8
 @__dso_handle = external hidden global i8
-@_ZN5Error13InternalErrorE = hidden global %class.Error zeroinitializer, align 8
+@_ZN5Error13InternalErrorE = hidden global %class.Error zeroinitializer, align 16
 @.str.5 = private unnamed_addr constant [3 x i8] c": \00", align 1
 @.str.6 = private unnamed_addr constant [8 x i8] c"Success\00", align 1
 @.str.7 = private unnamed_addr constant [26 x i8] c"Input file does not exist\00", align 1
@@ -467,10 +467,8 @@ define internal void @_GLOBAL__sub_I_error.cc() #19 section ".text.startup" pers
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) @_ZN5Error2OkE, i8 0, i64 10, i1 false), !tbaa !8
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZN5ErrorD2Ev, ptr nonnull @_ZN5Error2OkE, ptr nonnull @__dso_handle) #24 ; 0 uses
-  store i32 4, ptr @_ZN5Error13InternalErrorE, align 8, !tbaa !16
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5Error13InternalErrorE, i64 4), align 4, !tbaa !17
-  store i64 7020674649187830044, ptr getelementptr inbounds nuw (i8, ptr @_ZN5Error13InternalErrorE, i64 8), align 8, !tbaa !8
-  store i64 32210684681199724, ptr getelementptr inbounds nuw (i8, ptr @_ZN5Error13InternalErrorE, i64 16), align 8, !tbaa !8
+  store <4 x i32> <i32 4, i32 0, i32 1953384732, i32 1634628197>, ptr @_ZN5Error13InternalErrorE, align 16, !tbaa !8
+  store i64 32210684681199724, ptr getelementptr inbounds nuw (i8, ptr @_ZN5Error13InternalErrorE, i64 16), align 16, !tbaa !8
   %i.b = tail call i32 @__cxa_atexit(ptr nonnull @_ZN5ErrorD2Ev, ptr nonnull @_ZN5Error13InternalErrorE, ptr nonnull @__dso_handle) #24 ; 0 uses
   ret void
 }

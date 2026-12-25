@@ -205,17 +205,14 @@ bb.bx:                                            ; preds = %bb.bw
   %i.jv = getelementptr inbounds nuw i8, ptr %i.is, i64 8
   store i64 %i.ju, ptr %i.jv, align 8, !tbaa !96
   %i.jw = getelementptr inbounds nuw i8, ptr %0, i64 568 ; 5 uses
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 600
-  store i64 0, ptr %10, align 8
   %i.jx = getelementptr inbounds nuw i8, ptr %0, i64 576 ; 4 uses
   store ptr @.str, ptr %i.jx, align 8, !tbaa !101
   %i.jy = getelementptr inbounds nuw i8, ptr %0, i64 584 ; 3 uses
   store ptr @.str, ptr %i.jy, align 8, !tbaa !102
   %i.jz = getelementptr inbounds nuw i8, ptr %0, i64 592 ; 4 uses
-  store i32 2, ptr %i.jz, align 8, !tbaa !103
-  %i.ka = getelementptr inbounds nuw i8, ptr %0, i64 596 ; 5 uses
-  store i32 2, ptr %i.ka, align 4, !tbaa !104
-  store ptr getelementptr inbounds nuw (i8, ptr @.str, i64 2), ptr %i.jw, align 8, !tbaa !105
+  %i.ka = getelementptr inbounds nuw i8, ptr %0, i64 596 ; 4 uses
+  store <4 x i32> <i32 2, i32 2, i32 0, i32 0>, ptr %i.jz, align 8
+  store ptr getelementptr inbounds nuw (i8, ptr @.str, i64 2), ptr %i.jw, align 8, !tbaa !103
   %i.kb = getelementptr inbounds nuw i8, ptr %0, i64 608 ; 3 uses
   %i.kc = load ptr, ptr %i.kb, align 8, !tbaa !62 ; 4 uses
   %i.kd = icmp eq ptr %i.kc, null
@@ -318,14 +315,14 @@ bb.cl:                                            ; preds = %bb.ck, %bb.cj
 
 bb.cm:                                            ; preds = %.thread93.i
   %i.kv = getelementptr inbounds nuw i8, ptr %1, i64 %2 ; 5 uses
-  %i.kw = load ptr, ptr %i.jw, align 8, !tbaa !105 ; 2 uses
+  %i.kw = load ptr, ptr %i.jw, align 8, !tbaa !103 ; 2 uses
   %.not.i69.i = icmp eq ptr %1, %i.kw
   br i1 %.not.i69.i, label %._crit_edge.i.i, label %bb.cn
 
 ._crit_edge.i.i:                                  ; preds = %bb.cm
   %.pre.i.i = load ptr, ptr %i.jy, align 8, !tbaa !102
   %.pre46.i.i = load i32, ptr %i.ka, align 4, !tbaa !104
-  %.pre48.i.i = load i32, ptr %i.jz, align 8, !tbaa !103
+  %.pre48.i.i = load i32, ptr %i.jz, align 8, !tbaa !105
   br label %bb.cp
 
 bb.cn:                                            ; preds = %bb.cm
@@ -333,10 +330,10 @@ bb.cn:                                            ; preds = %bb.cm
   %i.ky = ptrtoint ptr %i.kw to i64
   %i.kz = ptrtoint ptr %i.kx to i64
   %i.la = sub i64 %i.ky, %i.kz                    ; 2 uses
-  %i.lb = load i32, ptr %i.jz, align 8, !tbaa !103 ; 3 uses
+  %i.lb = load i32, ptr %i.jz, align 8, !tbaa !105 ; 3 uses
   store i32 %i.lb, ptr %i.ka, align 4, !tbaa !104
   %i.lc = trunc i64 %i.la to i32                  ; 6 uses
-  store i32 %i.lc, ptr %i.jz, align 8, !tbaa !103
+  store i32 %i.lc, ptr %i.jz, align 8, !tbaa !105
   store ptr %i.kx, ptr %i.jy, align 8, !tbaa !102
   %i.ld = sub i64 0, %i.la
   %i.le = getelementptr inbounds i8, ptr %1, i64 %i.ld
@@ -353,7 +350,7 @@ bb.cp:                                            ; preds = %bb.co, %bb.cn, %._c
   %i.lh = phi i32 [ %.pre48.i.i, %._crit_edge.i.i ], [ %i.lc, %bb.co ], [ %i.lc, %bb.cn ]
   %i.li = phi i32 [ %.pre46.i.i, %._crit_edge.i.i ], [ %i.lc, %bb.co ], [ %i.lb, %bb.cn ]
   %i.lj = phi ptr [ %.pre.i.i, %._crit_edge.i.i ], [ %i.kx, %bb.co ], [ %i.kx, %bb.cn ] ; 3 uses
-  store ptr %i.kv, ptr %i.jw, align 8, !tbaa !105
+  store ptr %i.kv, ptr %i.jw, align 8, !tbaa !103
   %i.lk = zext i32 %i.li to i64
   %i.ll = getelementptr inbounds nuw i8, ptr %i.lj, i64 %i.lk
   %i.lm = icmp ugt ptr %i.kv, %i.ll
@@ -756,7 +753,7 @@ bb.al:                                            ; preds = %bb.ak
   br i1 %i.db, label %_ZN11duckdb_zstdL18ZSTD_window_updateEPNS_13ZSTD_window_tEPKvmi.exit.i, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
-  %i.dc = load ptr, ptr %i.da, align 8, !tbaa !105 ; 2 uses
+  %i.dc = load ptr, ptr %i.da, align 8, !tbaa !103 ; 2 uses
   %.not.i.i160 = icmp eq ptr %.sroa.0.0.copyload, %i.dc
   br i1 %.not.i.i160, label %._crit_edge.i.i, label %bb.an
 
@@ -766,7 +763,7 @@ bb.am:                                            ; preds = %bb.al
   %.phi.trans.insert45.i.i = getelementptr inbounds nuw i8, ptr %i.cq, i64 252
   %.pre46.i.i = load i32, ptr %.phi.trans.insert45.i.i, align 4, !tbaa !104
   %.phi.trans.insert47.i.i = getelementptr inbounds nuw i8, ptr %i.cq, i64 248
-  %.pre48.i.i = load i32, ptr %.phi.trans.insert47.i.i, align 8, !tbaa !103
+  %.pre48.i.i = load i32, ptr %.phi.trans.insert47.i.i, align 8, !tbaa !105
   br label %bb.ap
 
 bb.an:                                            ; preds = %bb.am
@@ -776,11 +773,11 @@ bb.an:                                            ; preds = %bb.am
   %i.dg = ptrtoint ptr %i.de to i64
   %i.dh = sub i64 %i.df, %i.dg                    ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.cq, i64 248 ; 2 uses
-  %i.dj = load i32, ptr %i.di, align 8, !tbaa !103 ; 3 uses
+  %i.dj = load i32, ptr %i.di, align 8, !tbaa !105 ; 3 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %i.cq, i64 252 ; 2 uses
   store i32 %i.dj, ptr %i.dk, align 4, !tbaa !104
   %i.dl = trunc i64 %i.dh to i32                  ; 6 uses
-  store i32 %i.dl, ptr %i.di, align 8, !tbaa !103
+  store i32 %i.dl, ptr %i.di, align 8, !tbaa !105
   %i.dm = getelementptr inbounds nuw i8, ptr %i.cq, i64 240
   store ptr %i.de, ptr %i.dm, align 8, !tbaa !102
   %i.dn = sub i64 0, %i.dh
@@ -799,7 +796,7 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an, %._c
   %i.ds = phi i32 [ %.pre46.i.i, %._crit_edge.i.i ], [ %i.dl, %bb.ao ], [ %i.dj, %bb.an ]
   %i.dt = phi ptr [ %.pre.i.i, %._crit_edge.i.i ], [ %i.de, %bb.ao ], [ %i.de, %bb.an ] ; 3 uses
   %i.du = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 %.sroa.2.0.copyload ; 3 uses
-  store ptr %i.du, ptr %i.da, align 8, !tbaa !105
+  store ptr %i.du, ptr %i.da, align 8, !tbaa !103
   %i.dv = zext i32 %i.ds to i64
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dt, i64 %i.dv
   %i.dx = icmp ugt ptr %i.du, %i.dw
@@ -978,7 +975,7 @@ bb.bf:                                            ; preds = %.thread183
   %i.gs = add i32 %i.gp, 1
   store i32 %i.gs, ptr %i.gq, align 8, !tbaa !99
   %i.gt = getelementptr inbounds nuw i8, ptr %i.gn, i64 2440
-  %i.gu = load ptr, ptr %i.gt, align 8, !tbaa !105
+  %i.gu = load ptr, ptr %i.gt, align 8, !tbaa !103
   %i.gv = getelementptr inbounds nuw i8, ptr %i.gn, i64 2448
   %i.gw = load ptr, ptr %i.gv, align 8, !tbaa !101
   %i.gx = ptrtoint ptr %i.gu to i64
@@ -988,7 +985,7 @@ bb.bf:                                            ; preds = %.thread183
   %i.hb = getelementptr inbounds nuw i8, ptr %i.gn, i64 2468
   store i32 %i.ha, ptr %i.hb, align 4, !tbaa !104
   %i.hc = getelementptr inbounds nuw i8, ptr %i.gn, i64 2464
-  store i32 %i.ha, ptr %i.hc, align 8, !tbaa !103
+  store i32 %i.ha, ptr %i.hc, align 8, !tbaa !105
   br label %_ZN11duckdb_zstdL33ZSTDMT_serialState_ensureFinishedEPNS_13serialState_tEjm.exit
 
 _ZN11duckdb_zstdL33ZSTDMT_serialState_ensureFinishedEPNS_13serialState_tEjm.exit: ; preds = %.thread183, %bb.bf
@@ -1237,9 +1234,9 @@ attributes #16 = { nounwind allocsize(0) }
 !100 = !{!26, !9, i64 36}
 !101 = !{!32, !30, i64 8}
 !102 = !{!32, !30, i64 16}
-!103 = !{!32, !9, i64 24}
+!103 = !{!32, !30, i64 0}
 !104 = !{!32, !9, i64 28}
-!105 = !{!32, !30, i64 0}
+!105 = !{!32, !9, i64 24}
 !106 = !{!30, !30, i64 0}
 !107 = !{i64 0, i64 8, !106, i64 8, i64 8, !106, i64 16, i64 8, !106, i64 24, i64 4, !10, i64 28, i64 4, !10, i64 32, i64 4, !10}
 !108 = !{!8, !8, i64 0}

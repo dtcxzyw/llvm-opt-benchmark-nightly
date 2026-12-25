@@ -205,16 +205,12 @@ GC_new_kind_inner.exit12:                         ; preds = %bb.p
   %i.ac = add nuw nsw i32 %i.q, 1
   store i32 %i.ac, ptr @GC_n_kinds, align 4
   %i.ad = zext nneg i32 %i.q to i64
-  %i.ae = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.ad ; 7 uses
+  %i.ae = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.ad ; 5 uses
   store ptr %i.n, ptr %i.ae, align 16
-  %2 = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
-  store ptr null, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
-  store i64 -21, ptr %3, align 16
-  %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 24
-  store i32 0, ptr %i.af, align 8
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.ae, i64 28
-  store i32 1, ptr %i.ag, align 4
+  %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
+  store ptr null, ptr %i.af, align 8
+  %i.ag = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
+  store <4 x i32> <i32 -21, i32 -1, i32 0, i32 1>, ptr %i.ag, align 16
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ae, i64 32
   store i32 0, ptr %i.ah, align 16
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ae, i64 40
@@ -617,16 +613,12 @@ GC_new_kind_inner.exit:                           ; preds = %GC_new_free_list_in
   %i.g = add nuw nsw i32 %i.d, 1
   store i32 %i.g, ptr @GC_n_kinds, align 4
   %i.h = zext nneg i32 %i.d to i64
-  %i.i = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.h ; 7 uses
+  %i.i = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.h ; 5 uses
   store ptr %i.a, ptr %i.i, align 16
-  %0 = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  store ptr null, ptr %0, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  store i64 -5, ptr %1, align 16
-  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 24
-  store i32 1, ptr %i.j, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 28
-  store i32 1, ptr %i.k, align 4
+  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8
+  store ptr null, ptr %i.j, align 8
+  %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 16
+  store <4 x i32> <i32 -5, i32 -1, i32 1, i32 1>, ptr %i.k, align 16
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 32
   store i32 0, ptr %i.l, align 16
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 40

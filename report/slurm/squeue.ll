@@ -202,18 +202,15 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.d = load i32, ptr %i.c, align 8
   %i.e = sext i32 %i.d to i64
-  %i.f = getelementptr inbounds [40 x i8], ptr %i.b, i64 %i.e ; 5 uses
+  %i.f = getelementptr inbounds [40 x i8], ptr %i.b, i64 %i.e ; 4 uses
   store ptr null, ptr %i.f, align 8
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
-  store i32 -2, ptr %.sroa.2.0..sroa_idx, align 8
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 12
-  store i32 -2, ptr %.sroa.3.0..sroa_idx, align 4
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
-  store i64 0, ptr %.sroa.4.0..sroa_idx, align 8
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 16
+  store <4 x i32> <i32 -2, i32 -2, i32 0, i32 0>, ptr %.sroa.3.0..sroa_idx, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   store <4 x i32> <i32 -2, i32 -2, i32 -2, i32 0>, ptr %.sroa.5.0..sroa_idx, align 8
   %i.g = load i32, ptr %0, align 8
-  store i32 %i.g, ptr %.sroa.2.0..sroa_idx, align 8
+  store i32 %i.g, ptr %.sroa.3.0..sroa_idx, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.4.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.h, i64 24, i1 false)
   %i.i = load i32, ptr %i.c, align 8

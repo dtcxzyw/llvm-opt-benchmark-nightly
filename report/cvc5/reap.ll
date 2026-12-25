@@ -105,13 +105,9 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN4Reap7releaseEv(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(816) initializes((0, 20)) %0) local_unnamed_addr #2 align 2 {
 bb.a:
-  store i64 0, ptr %0, align 8, !tbaa !18
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 0, ptr %1, align 8, !tbaa !19
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 32, ptr %2, align 4, !tbaa !10
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 32>, ptr %0, align 8, !tbaa !18
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %i.a, align 8, !tbaa !20
+  store i32 0, ptr %i.a, align 8, !tbaa !19
   ret void
 }
 
@@ -119,14 +115,10 @@ bb.a:
 define void @_ZN4ReapC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(816) initializes((0, 20), (24, 816)) %0) unnamed_addr #2 align 2 {
 bb.a:
   %scevgep = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(792) %scevgep, i8 0, i64 792, i1 false), !tbaa !21
-  store i64 0, ptr %0, align 8, !tbaa !18
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 0, ptr %1, align 8, !tbaa !19
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 32, ptr %2, align 4, !tbaa !10
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(792) %scevgep, i8 0, i64 792, i1 false), !tbaa !20
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 32>, ptr %0, align 8, !tbaa !18
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %i.a, align 8, !tbaa !20
+  store i32 0, ptr %i.a, align 8, !tbaa !19
   ret void
 }
 
@@ -134,7 +126,7 @@ bb.a:
 define void @_ZN4Reap4pushEj(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(816) %0, i32 noundef %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !19
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !21
   %i.c = xor i32 %i.b, %1
   %i.d = tail call noundef range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.c, i1 false)
   %i.e = sub nuw nsw i32 32, %i.d                 ; 5 uses
@@ -214,18 +206,18 @@ bb.g:                                             ; preds = %_ZNSt6vectorIjSaIjE
 
 bb.h:                                             ; preds = %bb.g, %_ZNSt6vectorIjSaIjEE9push_backERKj.exit
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.ah = load i32, ptr %i.ag, align 8, !tbaa !20
+  %i.ah = load i32, ptr %i.ag, align 8, !tbaa !19
   %i.ai = icmp ult i32 %i.ah, %i.e
   br i1 %i.ai, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  store i32 %i.e, ptr %i.ag, align 8, !tbaa !20
+  store i32 %i.e, ptr %i.ag, align 8, !tbaa !19
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %i.aj = load i64, ptr %0, align 8, !tbaa !18
+  %i.aj = load i64, ptr %0, align 8, !tbaa !22
   %i.ak = add i64 %i.aj, 1
-  store i64 %i.ak, ptr %0, align 8, !tbaa !18
+  store i64 %i.ak, ptr %0, align 8, !tbaa !22
   ret void
 }
 
@@ -246,16 +238,16 @@ bb.b:                                             ; preds = %bb.s, %bb.a
   %.029 = phi i32 [ %i.b, %bb.a ], [ %.130, %bb.s ] ; 9 uses
   %i.h = zext i32 %.029 to i64
   %i.i = getelementptr inbounds nuw [24 x i8], ptr %i.c, i64 %i.h ; 3 uses
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !21   ; 5 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !20   ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 4 uses
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !21   ; 3 uses
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !20   ; 3 uses
   %i.m = icmp eq ptr %i.j, %i.l                   ; 2 uses
   br i1 %i.m, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.n = add i32 %.029, 1                         ; 3 uses
   store i32 %i.n, ptr %i.a, align 4, !tbaa !10
-  br label %bb.s, !llvm.loop !22
+  br label %bb.s, !llvm.loop !23
 
 bb.d:                                             ; preds = %bb.b
   %.not = icmp eq i32 %.029, 0
@@ -271,7 +263,7 @@ bb.d:                                             ; preds = %bb.b
   %spec.select50 = tail call i32 @llvm.umin.i32(i32 %i.o, i32 %.057) ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.sroa.044.055, i64 4 ; 2 uses
   %.not51 = icmp eq ptr %i.p, %i.l
-  br i1 %.not51, label %.lr.ph61, label %.lr.ph, !llvm.loop !23
+  br i1 %.not51, label %.lr.ph61, label %.lr.ph, !llvm.loop !24
 
 ._crit_edge:                                      ; preds = %bb.l
   %.pre = load ptr, ptr %i.i, align 8, !tbaa !16  ; 4 uses
@@ -284,7 +276,7 @@ _ZSt8_DestroyIPjjEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %._crit_edge
   br label %_ZNSt6vectorIjSaIjEE5clearEv.exit
 
 _ZNSt6vectorIjSaIjEE5clearEv.exit:                ; preds = %._crit_edge, %_ZSt8_DestroyIPjjEvT_S1_RSaIT0_E.exit.i.i
-  %i.q = load i32, ptr %i.d, align 8, !tbaa !20
+  %i.q = load i32, ptr %i.d, align 8, !tbaa !19
   %i.r = icmp eq i32 %i.q, %.029
   br i1 %i.r, label %bb.m, label %bb.o
 
@@ -375,15 +367,15 @@ bb.l:                                             ; preds = %_ZNSt6vectorIjSaIjE
   %i.ax = phi i32 [ %i.av, %_ZNSt6vectorIjSaIjEE9push_backERKj.exit ], [ %i.x, %bb.k ], [ %i.s, %.lr.ph61 ] ; 3 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %.sroa.0.060, i64 4 ; 2 uses
   %.not52 = icmp eq ptr %i.ay, %i.l
-  br i1 %.not52, label %._crit_edge, label %.lr.ph61, !llvm.loop !24
+  br i1 %.not52, label %._crit_edge, label %.lr.ph61, !llvm.loop !25
 
 bb.m:                                             ; preds = %_ZNSt6vectorIjSaIjEE5clearEv.exit
   %i.az = add i32 %.029, -1
-  store i32 %i.az, ptr %i.d, align 8, !tbaa !20
+  store i32 %i.az, ptr %i.d, align 8, !tbaa !19
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.d
-  %i.ba = load i32, ptr %i.e, align 8, !tbaa !19
+  %i.ba = load i32, ptr %i.e, align 8, !tbaa !21
   %i.bb = load ptr, ptr %i.f, align 8, !tbaa !17
   %i.bc = getelementptr inbounds i8, ptr %i.bb, i64 -4
   store ptr %i.bc, ptr %i.f, align 8, !tbaa !17
@@ -397,7 +389,7 @@ bb.o:                                             ; preds = %_ZNSt6vectorIjSaIjE
   br i1 %i.bf, label %bb.p, label %bb.r
 
 bb.p:                                             ; preds = %bb.o
-  %i.bg = load ptr, ptr %i.k, align 8, !tbaa !21
+  %i.bg = load ptr, ptr %i.k, align 8, !tbaa !20
   %i.bh = icmp eq ptr %i.bd, %i.bg
   br i1 %i.bh, label %bb.q, label %bb.r
 
@@ -409,10 +401,10 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.p, %bb.q, %bb.o
   %i.bj = phi i32 [ %.029, %bb.p ], [ %.sroa.speculated, %bb.q ], [ %i.be, %bb.o ]
-  %i.bk = load i64, ptr %0, align 8, !tbaa !18
+  %i.bk = load i64, ptr %0, align 8, !tbaa !22
   %i.bl = add i64 %i.bk, -1
-  store i64 %i.bl, ptr %0, align 8, !tbaa !18
-  store i32 %.2, ptr %i.e, align 8, !tbaa !19
+  store i64 %i.bl, ptr %0, align 8, !tbaa !22
+  store i32 %.2, ptr %i.e, align 8, !tbaa !21
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %bb.c
@@ -815,13 +807,9 @@ _ZSt8_DestroyIPjjEvT_S1_RSaIT0_E.exit.i.i.32:     ; preds = %_ZNSt6vectorIjSaIjE
   br label %_ZNSt6vectorIjSaIjEE5clearEv.exit.32
 
 _ZNSt6vectorIjSaIjEE5clearEv.exit.32:             ; preds = %_ZSt8_DestroyIPjjEvT_S1_RSaIT0_E.exit.i.i.32, %_ZNSt6vectorIjSaIjEE5clearEv.exit.31
-  store i64 0, ptr %0, align 8, !tbaa !18
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 0, ptr %1, align 8, !tbaa !19
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 32, ptr %2, align 4, !tbaa !10
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 32>, ptr %0, align 8, !tbaa !18
   %i.ec = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 0, ptr %i.ec, align 8, !tbaa !20
+  store i32 0, ptr %i.ec, align 8, !tbaa !19
   ret void
 }
 
@@ -898,12 +886,13 @@ attributes #14 = { noreturn }
 !15 = !{!14, !13, i64 16}
 !16 = !{!14, !13, i64 0}
 !17 = !{!14, !13, i64 8}
-!18 = !{!9, !8, i64 0}
-!19 = !{!9, !5, i64 8}
-!20 = !{!9, !5, i64 16}
-!21 = !{!13, !13, i64 0}
-!22 = distinct !{!22, !25}
-!23 = distinct !{!23, !25}
-!24 = distinct !{!24, !25}
-!25 = !{!"llvm.loop.mustprogress"}
+!18 = !{!4, !4, i64 0}
+!19 = !{!9, !5, i64 16}
+!20 = !{!13, !13, i64 0}
+!21 = !{!9, !5, i64 8}
+!22 = !{!9, !8, i64 0}
+!23 = distinct !{!23, !26}
+!24 = distinct !{!24, !26}
+!25 = distinct !{!25, !26}
+!26 = !{!"llvm.loop.mustprogress"}
 end_hunk_1

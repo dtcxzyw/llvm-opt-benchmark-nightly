@@ -206,17 +206,13 @@ define internal fastcc { ptr, i64 } @_RINvNtCs8frGy5WneL6_4fish11tty_handoff18se
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 5 uses
   %i.b = alloca [32 x i8], align 8                ; 7 uses
-  %i.c = alloca [56 x i8], align 8                ; 18 uses
+  %i.c = alloca [56 x i8], align 8                ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i64 0, ptr %i.c, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
-  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  store i64 0, ptr %.sroa.5.0..sroa_idx, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store i32 0, ptr %i.d, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 28
-  store i32 -1, ptr %i.e, align 4
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
+  store ptr inttoptr (i64 1 to ptr), ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store <4 x i8> <i8 0, i8 0, i8 1, i8 1>, ptr %i.f, align 8
   %.sroa.06.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 36
@@ -281,8 +277,8 @@ bb.d:                                             ; preds = %_RNvXs4_NtNtCs1xwej
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEEB1t_.exit24: ; preds = %_RNvXs4_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtB5_8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4nextB10_.exit.thread
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %i.q = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !nonnull !10, !noundef !10
-  %i.r = load i64, ptr %.sroa.5.0..sroa_idx, align 8, !noundef !10 ; 5 uses
+  %i.q = load ptr, ptr %i.d, align 8, !nonnull !10, !noundef !10
+  %i.r = load i64, ptr %i.e, align 8, !noundef !10 ; 5 uses
   %i.s = icmp eq i64 %i.r, 0
   br i1 %i.s, label %bb.g, label %bb.e
 
@@ -348,17 +344,13 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 5 uses
   %.sroa.9 = alloca [23 x i8], align 1            ; 6 uses
   %i.b = alloca [80 x i8], align 8                ; 11 uses
-  %i.c = alloca [56 x i8], align 8                ; 18 uses
+  %i.c = alloca [56 x i8], align 8                ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i64 0, ptr %i.c, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
-  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  store i64 0, ptr %.sroa.5.0..sroa_idx, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store i32 0, ptr %i.d, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 28
-  store i32 -1, ptr %i.e, align 4
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
+  store ptr inttoptr (i64 1 to ptr), ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store <4 x i8> <i8 0, i8 0, i8 1, i8 1>, ptr %i.f, align 8
   %.sroa.06.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 36
@@ -481,8 +473,8 @@ bb.g:                                             ; preds = %bb.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEINtNtNtB4_5array4iter8IntoIterB21_Kj1_EEEB25_.exit25: ; preds = %_RINvNtNtNtCs3oUPovFnLWP_4core4iter8adapters5chain17and_then_or_clearINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextEB1W_.exit.thread.i, %bb.d, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters5chainINtB4_5ChainINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEINtNtNtBa_5array4iter8IntoIterB1N_Kj1_EENtNtNtB8_6traits8iterator8Iterator4nextB1R_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9)
-  %.pre = load ptr, ptr %.sroa.4.0..sroa_idx, align 8
-  %.pre39 = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 5 uses
+  %.pre = load ptr, ptr %i.d, align 8
+  %.pre39 = load i64, ptr %i.e, align 8           ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.ab = icmp eq i64 %.pre39, 0
   br i1 %i.ab, label %bb.j, label %bb.h
@@ -547,17 +539,13 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 5 uses
   %.sroa.9 = alloca [23 x i8], align 1            ; 6 uses
   %i.b = alloca [104 x i8], align 8               ; 10 uses
-  %i.c = alloca [56 x i8], align 8                ; 18 uses
+  %i.c = alloca [56 x i8], align 8                ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i64 0, ptr %i.c, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
-  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  store i64 0, ptr %.sroa.5.0..sroa_idx, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store i32 0, ptr %i.d, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 28
-  store i32 -1, ptr %i.e, align 4
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
+  store ptr inttoptr (i64 1 to ptr), ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store <4 x i8> <i8 0, i8 0, i8 1, i8 1>, ptr %i.f, align 8
   %.sroa.06.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 36
@@ -682,8 +670,8 @@ bb.g:                                             ; preds = %bb.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEINtNtNtB4_5array4iter8IntoIterB21_Kj2_EEEB25_.exit25: ; preds = %_RINvNtNtNtCs3oUPovFnLWP_4core4iter8adapters5chain17and_then_or_clearINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextEB1W_.exit.thread.i, %bb.d, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters5chainINtB4_5ChainINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtCs8frGy5WneL6_4fish8terminal15TerminalCommandEINtNtNtBa_5array4iter8IntoIterB1N_Kj2_EENtNtNtB8_6traits8iterator8Iterator4nextB1R_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9)
-  %.pre = load ptr, ptr %.sroa.4.0..sroa_idx, align 8
-  %.pre39 = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 5 uses
+  %.pre = load ptr, ptr %i.d, align 8
+  %.pre39 = load i64, ptr %i.e, align 8           ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.ad = icmp eq i64 %.pre39, 0
   br i1 %i.ad, label %bb.j, label %bb.h

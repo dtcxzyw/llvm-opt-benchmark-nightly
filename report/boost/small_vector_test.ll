@@ -205,10 +205,10 @@ bb.ho:                                            ; preds = %_ZN5boost9container
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden noundef zeroext i1 @_ZN5boost9container4test57test_vector_methods_with_initializer_list_as_argument_forINS0_12small_vectorIiLm5EvvEEEEbv() local_unnamed_addr #0 comdat personality ptr @__gxx_personality_v0 {
 _ZN5boost9container12small_vectorIiLm5EvvEC2ESt16initializer_listIiERKNS0_13new_allocatorIiEE.exit:
-  %0 = alloca %"class.boost::container::small_vector", align 8 ; 12 uses
-  %1 = alloca %"class.boost::container::small_vector", align 8 ; 12 uses
-  %2 = alloca %"class.boost::container::small_vector", align 8 ; 13 uses
-  %3 = alloca %"class.boost::container::small_vector", align 8 ; 10 uses
+  %0 = alloca %"class.boost::container::small_vector", align 8 ; 11 uses
+  %1 = alloca %"class.boost::container::small_vector", align 8 ; 11 uses
+  %2 = alloca %"class.boost::container::small_vector", align 8 ; 12 uses
+  %3 = alloca %"class.boost::container::small_vector", align 8 ; 9 uses
   %4 = alloca %"class.boost::container::small_vector", align 8 ; 12 uses
   %5 = alloca %"class.boost::container::small_vector", align 8 ; 14 uses
   %i.a = alloca [3 x i32], align 4                ; 6 uses
@@ -220,24 +220,21 @@ _ZN5boost9container12small_vectorIiLm5EvvEC2ESt16initializer_listIiERKNS0_13new_
   %i.c = alloca [6 x i32], align 4                ; 5 uses
   %10 = alloca %"class.std::allocator", align 1   ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #22
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   store ptr %i.d, ptr %0, align 8, !tbaa !65
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  store i64 5, ptr %i.e, align 8, !tbaa !66
-  store i32 1, ptr %i.d, align 8
-  %.sroa.4286.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 2, ptr %.sroa.4286.0..sroa_idx, align 4
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %.sroa.4286.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  store <4 x i32> <i32 5, i32 0, i32 1, i32 2>, ptr %.sroa.4286.0..sroa_idx, align 8
   %.sroa.5287.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 3, ptr %.sroa.5287.0..sroa_idx, align 8
-  store i64 3, ptr %11, align 8, !tbaa !80
+  store i64 3, ptr %i.e, align 8, !tbaa !80
   %i.f = invoke noalias noundef nonnull dereferenceable(12) ptr @_Znwm(i64 noundef 12) #24
           to label %bb.a unwind label %_ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i ; 4 uses
 
 _ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i:           ; preds = %_ZN5boost9container12small_vectorIiLm5EvvEC2ESt16initializer_listIiERKNS0_13new_allocatorIiEE.exit
   %i.g = landingpad { ptr, i32 }
           cleanup
-  %i.h = load i64, ptr %i.e, align 8, !tbaa !66   ; 2 uses
+  %i.h = load i64, ptr %.sroa.4286.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i86 = icmp eq i64 %i.h, 0
   br i1 %.not.i.i86, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit87, label %bb.e
 
@@ -247,7 +244,7 @@ bb.a:                                             ; preds = %_ZN5boost9container
   store i32 2, ptr %.sroa.5261.0..sroa_idx, align 4
   %.sroa.6262.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   store i32 3, ptr %.sroa.6262.0..sroa_idx, align 4
-  %i.i = load i64, ptr %11, align 8, !tbaa !70
+  %i.i = load i64, ptr %i.e, align 8, !tbaa !70
   %.not.i = icmp eq i64 %i.i, 3
   br i1 %.not.i, label %.lr.ph.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit68
 
@@ -272,7 +269,7 @@ bb.a:                                             ; preds = %_ZN5boost9container
 _ZNSt6vectorIiSaIiEED2Ev.exit68:                  ; preds = %.lr.ph.i.2, %.lr.ph.i, %.lr.ph.i.1, %bb.a
   %.2.i = phi i1 [ false, %bb.a ], [ %i.p, %.lr.ph.i.2 ], [ false, %.lr.ph.i ], [ false, %.lr.ph.i.1 ]
   call void @_ZdlPvm(ptr noundef nonnull %i.f, i64 noundef 12) #26
-  %i.q = load i64, ptr %i.e, align 8, !tbaa !66   ; 2 uses
+  %i.q = load i64, ptr %.sroa.4286.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i = icmp eq i64 %i.q, 0
   br i1 %.not.i.i, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit, label %bb.b
 
@@ -292,24 +289,21 @@ _ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvE
 
 _ZN5boost9container12small_vectorIiLm5EvvEC2ESt16initializer_listIiERKNS0_13new_allocatorIiEE.exit71: ; preds = %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #22
-  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
   store ptr %i.u, ptr %1, align 8, !tbaa !65
-  %12 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
-  store i64 5, ptr %i.v, align 8, !tbaa !66
-  store i32 1, ptr %i.u, align 8
-  %.sroa.4283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 28
-  store i32 2, ptr %.sroa.4283.0..sroa_idx, align 4
+  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %.sroa.4283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
+  store <4 x i32> <i32 5, i32 0, i32 1, i32 2>, ptr %.sroa.4283.0..sroa_idx, align 8
   %.sroa.5284.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i32 3, ptr %.sroa.5284.0..sroa_idx, align 8
-  store i64 3, ptr %12, align 8, !tbaa !80
+  store i64 3, ptr %i.v, align 8, !tbaa !80
   %i.w = invoke noalias noundef nonnull dereferenceable(12) ptr @_Znwm(i64 noundef 12) #24
           to label %bb.d unwind label %_ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i73 ; 4 uses
 
 _ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i73:         ; preds = %_ZN5boost9container12small_vectorIiLm5EvvEC2ESt16initializer_listIiERKNS0_13new_allocatorIiEE.exit71
   %i.x = landingpad { ptr, i32 }
           cleanup
-  %i.y = load i64, ptr %i.v, align 8, !tbaa !66   ; 2 uses
+  %i.y = load i64, ptr %.sroa.4283.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i121 = icmp eq i64 %i.y, 0
   br i1 %.not.i.i121, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit122, label %bb.n
 
@@ -319,7 +313,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   store i32 2, ptr %.sroa.5248.0..sroa_idx, align 4
   %.sroa.6249.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   store i32 3, ptr %.sroa.6249.0..sroa_idx, align 4
-  %i.z = load i64, ptr %12, align 8, !tbaa !70
+  %i.z = load i64, ptr %i.v, align 8, !tbaa !70
   %.not.i77 = icmp eq i64 %i.z, 3
   br i1 %.not.i77, label %.lr.ph.i81, label %_ZNSt6vectorIiSaIiEED2Ev.exit93
 
@@ -358,7 +352,7 @@ _ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvE
 _ZNSt6vectorIiSaIiEED2Ev.exit93:                  ; preds = %.lr.ph.i81.2, %.lr.ph.i81, %.lr.ph.i81.1, %bb.d
   %.2.i78 = phi i1 [ false, %bb.d ], [ %i.ag, %.lr.ph.i81.2 ], [ false, %.lr.ph.i81 ], [ false, %.lr.ph.i81.1 ]
   call void @_ZdlPvm(ptr noundef nonnull %i.w, i64 noundef 12) #26
-  %i.ak = load i64, ptr %i.v, align 8, !tbaa !66  ; 2 uses
+  %i.ak = load i64, ptr %.sroa.4283.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i94 = icmp eq i64 %i.ak, 0
   br i1 %.not.i.i94, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit95, label %bb.g
 
@@ -378,29 +372,23 @@ _ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvE
 
 bb.i:                                             ; preds = %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit95
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #22
-  %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 4 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
   store ptr %i.ao, ptr %2, align 8, !tbaa !65
-  %13 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
-  store i64 5, ptr %i.ap, align 8, !tbaa !66
-  store i32 1, ptr %i.ao, align 8
-  %.sroa.4280.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 28
-  store i32 2, ptr %.sroa.4280.0..sroa_idx, align 4
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %.sroa.4280.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
+  store <4 x i32> <i32 5, i32 0, i32 1, i32 2>, ptr %.sroa.4280.0..sroa_idx, align 8
   %.sroa.5281.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 32
   store i32 3, ptr %.sroa.5281.0..sroa_idx, align 8
-  store i64 3, ptr %13, align 8, !tbaa !80
+  store i64 3, ptr %i.ap, align 8, !tbaa !80
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #22
-  %i.aq = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 4 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 3 uses
   store ptr %i.aq, ptr %3, align 8, !tbaa !65
-  %14 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  store i64 5, ptr %i.ar, align 8, !tbaa !66
-  store i32 11, ptr %i.aq, align 8
-  %.sroa.4277.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 28
-  store i32 12, ptr %.sroa.4277.0..sroa_idx, align 4
+  %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %.sroa.4277.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  store <4 x i32> <i32 5, i32 0, i32 11, i32 12>, ptr %.sroa.4277.0..sroa_idx, align 8
   %.sroa.5278.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 13, ptr %.sroa.5278.0..sroa_idx, align 8
-  store i64 3, ptr %14, align 8, !tbaa !80
+  store i64 3, ptr %i.ar, align 8, !tbaa !80
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 36
   invoke void @_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvE6assignINS_13move_iteratorIPiEEEEvT_SB_PNS_11move_detail13disable_if_orIvNSC_7is_sameINSC_17integral_constantIjLj1EEENSF_IjLj0EEEEENSC_14is_convertibleISB_mEENS0_3dtl17is_input_iteratorISB_Xsr21has_iterator_categoryISB_EE5valueEEENSC_5bool_ILb0EEEE4typeE(ptr noundef nonnull align 8 dereferenceable(44) %2, ptr nonnull %i.aq, ptr nonnull %i.as, ptr noundef null)
           to label %_ZN5boost9container12small_vectorIiLm5EvvEaSEOS2_.exit unwind label %bb.j
@@ -413,8 +401,8 @@ bb.j:                                             ; preds = %bb.i
   unreachable
 
 _ZN5boost9container12small_vectorIiLm5EvvEaSEOS2_.exit: ; preds = %bb.i
-  store i64 0, ptr %14, align 8, !tbaa !70
-  %.pr = load i64, ptr %i.ar, align 8, !tbaa !66  ; 2 uses
+  store i64 0, ptr %i.ar, align 8, !tbaa !70
+  %.pr = load i64, ptr %.sroa.4277.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i105 = icmp eq i64 %.pr, 0
   br i1 %.not.i.i105, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit106, label %bb.k
 
@@ -436,7 +424,7 @@ _ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvE
 _ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i108:        ; preds = %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit106
   %i.az = landingpad { ptr, i32 }
           cleanup
-  %i.ba = load i64, ptr %i.ap, align 8, !tbaa !66 ; 2 uses
+  %i.ba = load i64, ptr %.sroa.4280.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i148 = icmp eq i64 %i.ba, 0
   br i1 %.not.i.i148, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit149, label %bb.s
 
@@ -446,7 +434,7 @@ bb.m:                                             ; preds = %_ZN5boost9container
   store i32 12, ptr %.sroa.5234.0..sroa_idx, align 4
   %.sroa.6235.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ay, i64 8
   store i32 13, ptr %.sroa.6235.0..sroa_idx, align 4
-  %i.bb = load i64, ptr %13, align 8, !tbaa !70
+  %i.bb = load i64, ptr %i.ap, align 8, !tbaa !70
   %.not.i112 = icmp eq i64 %i.bb, 3
   br i1 %.not.i112, label %.lr.ph.i116, label %_ZNSt6vectorIiSaIiEED2Ev.exit128
 
@@ -485,7 +473,7 @@ _ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvE
 _ZNSt6vectorIiSaIiEED2Ev.exit128:                 ; preds = %.lr.ph.i116.2, %.lr.ph.i116, %.lr.ph.i116.1, %bb.m
   %.2.i113 = phi i1 [ false, %bb.m ], [ %i.bi, %.lr.ph.i116.2 ], [ false, %.lr.ph.i116 ], [ false, %.lr.ph.i116.1 ]
   call void @_ZdlPvm(ptr noundef nonnull %i.ay, i64 noundef 12) #26
-  %i.bm = load i64, ptr %i.ap, align 8, !tbaa !66 ; 2 uses
+  %i.bm = load i64, ptr %.sroa.4280.0..sroa_idx, align 8, !tbaa !66 ; 2 uses
   %.not.i.i129 = icmp eq i64 %i.bm, 0
   br i1 %.not.i.i129, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvED2Ev.exit130, label %bb.p
 

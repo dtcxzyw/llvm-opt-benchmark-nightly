@@ -204,11 +204,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color3
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.n, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 3, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 3, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.p, align 8
   ret void
@@ -343,11 +339,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color3
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.n, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 3, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 3, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.p, align 8
   ret void
@@ -482,11 +474,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color3
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.n, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 3, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 3, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.p, align 8
   ret void
@@ -587,11 +575,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color4
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.g, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 1, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.k, align 8
   ret void
@@ -692,11 +676,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color4
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.g, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 1, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 1, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.k, align 8
   ret void
@@ -827,11 +807,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color4
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.j, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 4, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 4, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.n, align 8
   ret void
@@ -962,11 +938,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color4
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.j, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 4, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 4, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.n, align 8
   ret void
@@ -1013,11 +985,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color4
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.j, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 4, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 4, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.m, align 8
   ret void
@@ -1148,11 +1116,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color4
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.j, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 4, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 4, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.n, align 8
   ret void
@@ -1283,11 +1247,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color5
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.j, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 2, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 2, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.n, align 8
   ret void
@@ -1418,11 +1378,7 @@ _RNvMsx_NtNtCsa5QsYiPB8Gl_5image6images6bufferINtB5_11ImageBufferINtNtB9_5color5
   %.sroa.64.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.j, ptr %.sroa.64.0..sroa_idx, align 8
   %.sroa.75.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 2, ptr %.sroa.75.0..sroa_idx, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
+  store <4 x i32> <i32 2, i32 0, i32 0, i32 0>, ptr %.sroa.75.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %i.b, ptr %i.n, align 8
   ret void

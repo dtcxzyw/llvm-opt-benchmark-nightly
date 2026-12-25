@@ -205,14 +205,10 @@ bb.bd:                                            ; preds = %bb.bc, %bb.bb
 
 bb.be:                                            ; preds = %bb.bd
   %i.fc = call ptr @wtap_block_create(i32 noundef 1) ; 5 uses
-  %i.fd = call ptr @wtap_block_get_mandatory_data(ptr noundef %i.fc) ; 6 uses
+  %i.fd = call ptr @wtap_block_get_mandatory_data(ptr noundef %i.fc) ; 4 uses
   store i32 98, ptr %i.fd, align 8
-  %12 = getelementptr i8, ptr %i.fd, i64 8
-  store i64 1000000000, ptr %12, align 8
-  %13 = getelementptr i8, ptr %i.fd, i64 16
-  store i32 9, ptr %13, align 8
-  %i.fe = getelementptr i8, ptr %i.fd, i64 20
-  store i32 65535, ptr %i.fe, align 4
+  %i.fe = getelementptr i8, ptr %i.fd, i64 8
+  store <16 x i8> <i8 0, i8 -54, i8 -102, i8 59, i8 0, i8 0, i8 0, i8 0, i8 9, i8 0, i8 0, i8 0, i8 -1, i8 -1, i8 0, i8 0>, ptr %i.fe, align 8
   %i.ff = call i32 @wtap_block_add_uint8_option(ptr noundef %i.fc, i32 noundef 9, i8 noundef zeroext 9) ; 0 uses
   %i.fg = getelementptr i8, ptr %i.fd, i64 24
   store i8 0, ptr %i.fg, align 8

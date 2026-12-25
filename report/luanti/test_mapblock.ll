@@ -204,10 +204,10 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #4
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN12TestMapBlock13testMonoblockEP8IGameDef(ptr nofree nonnull readnone align 8 captures(none) %0, ptr noundef %1) local_unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %class.VoxelArea, align 8           ; 9 uses
-  %3 = alloca %class.VoxelArea, align 8           ; 9 uses
-  %4 = alloca %class.VoxelArea, align 8           ; 9 uses
-  %5 = alloca %class.VoxelArea, align 8           ; 9 uses
+  %2 = alloca %class.VoxelArea, align 8           ; 5 uses
+  %3 = alloca %class.VoxelArea, align 8           ; 5 uses
+  %4 = alloca %class.VoxelArea, align 8           ; 5 uses
+  %5 = alloca %class.VoxelArea, align 8           ; 5 uses
   %6 = alloca %class.MapBlock, align 8            ; 60 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 4 uses
   %8 = alloca %"class.std::allocator", align 1    ; 5 uses
@@ -610,16 +610,8 @@ bb.em:                                            ; preds = %_ZNKSt7__cxx1112bas
 bb.en:                                            ; preds = %bb.eh
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
   store <4 x i16> splat (i16 5), ptr %5, align 8, !tbaa !79
-  %.sroa.7370.0..sroa_idx371 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i16 5, ptr %.sroa.7370.0..sroa_idx371, align 8, !tbaa !79
-  %.sroa.8373.0..sroa_idx374 = getelementptr inbounds nuw i8, ptr %5, i64 10
-  store i16 5, ptr %.sroa.8373.0..sroa_idx374, align 2, !tbaa !79
-  %64 = getelementptr inbounds nuw i8, ptr %5, i64 12
-  %65 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.mn = getelementptr inbounds nuw i8, ptr %5, i64 20
-  store i32 1, ptr %64, align 4, !tbaa !80
-  store i32 1, ptr %65, align 8, !tbaa !80
-  store i32 1, ptr %i.mn, align 4, !tbaa !80
+  %i.mn = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store <8 x i16> <i16 5, i16 5, i16 1, i16 0, i16 1, i16 0, i16 1, i16 0>, ptr %i.mn, align 8, !tbaa !18
   invoke void @_ZN16VoxelManipulator7addAreaERK9VoxelArea(ptr noundef nonnull align 8 dereferenceable(48) %37, ptr noundef nonnull align 4 dereferenceable(24) %5)
           to label %bb.eo unwind label %bb.fr
 
@@ -709,16 +701,8 @@ bb.eu:                                            ; preds = %_ZNKSt7__cxx1112bas
 bb.ev:                                            ; preds = %bb.ep
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   store <4 x i16> splat (i16 5), ptr %4, align 8, !tbaa !79
-  %.sroa.7359.0..sroa_idx360 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i16 5, ptr %.sroa.7359.0..sroa_idx360, align 8, !tbaa !79
-  %.sroa.8362.0..sroa_idx363 = getelementptr inbounds nuw i8, ptr %4, i64 10
-  store i16 5, ptr %.sroa.8362.0..sroa_idx363, align 2, !tbaa !79
-  %66 = getelementptr inbounds nuw i8, ptr %4, i64 12
-  %67 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.nx = getelementptr inbounds nuw i8, ptr %4, i64 20
-  store i32 1, ptr %66, align 4, !tbaa !80
-  store i32 1, ptr %67, align 8, !tbaa !80
-  store i32 1, ptr %i.nx, align 4, !tbaa !80
+  %i.nx = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store <8 x i16> <i16 5, i16 5, i16 1, i16 0, i16 1, i16 0, i16 1, i16 0>, ptr %i.nx, align 8, !tbaa !18
   invoke void @_ZN16VoxelManipulator7addAreaERK9VoxelArea(ptr noundef nonnull align 8 dereferenceable(48) %37, ptr noundef nonnull align 4 dereferenceable(24) %4)
           to label %bb.ew unwind label %bb.fr
 
@@ -804,16 +788,8 @@ bb.fc:                                            ; preds = %_ZNKSt7__cxx1112bas
 bb.fd:                                            ; preds = %bb.ex
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   store <4 x i16> splat (i16 5), ptr %3, align 8, !tbaa !79
-  %.sroa.7348.0..sroa_idx349 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i16 5, ptr %.sroa.7348.0..sroa_idx349, align 8, !tbaa !79
-  %.sroa.8351.0..sroa_idx352 = getelementptr inbounds nuw i8, ptr %3, i64 10
-  store i16 5, ptr %.sroa.8351.0..sroa_idx352, align 2, !tbaa !79
-  %68 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %69 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.pd = getelementptr inbounds nuw i8, ptr %3, i64 20
-  store i32 1, ptr %68, align 4, !tbaa !80
-  store i32 1, ptr %69, align 8, !tbaa !80
-  store i32 1, ptr %i.pd, align 4, !tbaa !80
+  %i.pd = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store <8 x i16> <i16 5, i16 5, i16 1, i16 0, i16 1, i16 0, i16 1, i16 0>, ptr %i.pd, align 8, !tbaa !18
   invoke void @_ZN16VoxelManipulator7addAreaERK9VoxelArea(ptr noundef nonnull align 8 dereferenceable(48) %37, ptr noundef nonnull align 4 dereferenceable(24) %3)
           to label %bb.fe unwind label %bb.fr
 
@@ -899,16 +875,8 @@ bb.fk:                                            ; preds = %_ZNKSt7__cxx1112bas
 bb.fl:                                            ; preds = %bb.ff
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
   store <4 x i16> splat (i16 5), ptr %2, align 8, !tbaa !79
-  %.sroa.7.0..sroa_idx339 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i16 5, ptr %.sroa.7.0..sroa_idx339, align 8, !tbaa !79
-  %.sroa.8.0..sroa_idx341 = getelementptr inbounds nuw i8, ptr %2, i64 10
-  store i16 5, ptr %.sroa.8.0..sroa_idx341, align 2, !tbaa !79
-  %70 = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %71 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.qj = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 1, ptr %70, align 4, !tbaa !80
-  store i32 1, ptr %71, align 8, !tbaa !80
-  store i32 1, ptr %i.qj, align 4, !tbaa !80
+  %i.qj = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <8 x i16> <i16 5, i16 5, i16 1, i16 0, i16 1, i16 0, i16 1, i16 0>, ptr %i.qj, align 8, !tbaa !18
   invoke void @_ZN16VoxelManipulator7addAreaERK9VoxelArea(ptr noundef nonnull align 8 dereferenceable(48) %37, ptr noundef nonnull align 4 dereferenceable(24) %2)
           to label %bb.fm unwind label %bb.fr
 

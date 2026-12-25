@@ -205,11 +205,9 @@ bb.k:                                             ; preds = %bb.f, %bb.e, %_ZN3t
   %i.ao = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   store i64 9223372034707292159, ptr %i.an, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 9 uses
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 7 uses
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 7 uses
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i, align 4, !tbaa !76
+  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 6 uses
+  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 6 uses
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 5 uses
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 5 uses
@@ -612,11 +610,9 @@ bb.k:                                             ; preds = %bb.f, %bb.e, %_ZN3t
   %i.ao = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   store i64 9223372034707292159, ptr %i.an, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 9 uses
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 7 uses
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 7 uses
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i, align 4, !tbaa !76
+  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 6 uses
+  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 6 uses
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 5 uses
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 5 uses
@@ -1019,11 +1015,9 @@ bb.k:                                             ; preds = %bb.f, %bb.e, %_ZN3t
   %i.ao = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   store i64 9223372034707292159, ptr %i.an, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 9 uses
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 7 uses
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 7 uses
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i, align 4, !tbaa !76
+  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 6 uses
+  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 6 uses
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 5 uses
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 5 uses
@@ -1426,11 +1420,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   store i64 9223372034707292159, ptr %i.u, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -1833,11 +1823,9 @@ bb.k:                                             ; preds = %bb.f, %bb.e, %_ZN3t
   %i.ao = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   store i64 9223372034707292159, ptr %i.an, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 9 uses
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 7 uses
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 7 uses
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i, align 4, !tbaa !76
+  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 6 uses
+  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 6 uses
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 5 uses
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 5 uses
@@ -2240,11 +2228,9 @@ bb.k:                                             ; preds = %bb.f, %bb.e, %_ZN3t
   %i.ao = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   store i64 9223372034707292159, ptr %i.an, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 9 uses
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 7 uses
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 7 uses
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i, align 4, !tbaa !76
+  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 6 uses
+  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 6 uses
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 5 uses
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 5 uses
@@ -2647,11 +2633,9 @@ bb.k:                                             ; preds = %bb.f, %bb.e, %_ZN3t
   %i.ao = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   store i64 9223372034707292159, ptr %i.an, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 9 uses
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 7 uses
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 7 uses
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i, align 4, !tbaa !76
+  %.06.i.i.i.i.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 6 uses
+  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 6 uses
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 5 uses
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 5 uses
@@ -3054,11 +3038,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   store i64 9223372034707292159, ptr %i.u, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -3461,11 +3441,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372034707292159, ptr %i.a, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -3529,11 +3505,7 @@ _ZN7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12Interna
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372034707292159, ptr %i.b, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -3936,11 +3908,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   store i64 9223372034707292159, ptr %i.v, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -4343,11 +4311,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   store i64 9223372034707292159, ptr %i.v, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -4750,11 +4714,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   store i64 9223372034707292159, ptr %i.v, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -5157,11 +5117,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372034707292159, ptr %i.a, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -5225,11 +5181,7 @@ _ZN7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12Interna
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372034707292159, ptr %i.b, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -5632,11 +5584,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   store i64 9223372034707292159, ptr %i.v, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -6039,11 +5987,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   store i64 9223372034707292159, ptr %i.v, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -6446,11 +6390,7 @@ bb.i:                                             ; preds = %bb.d, %bb.c, %_ZN3t
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   store i64 9223372034707292159, ptr %i.v, align 8, !tbaa !76
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 2147483647, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
-  %.06.i.i.i.i.ptr.1.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.1.i.i.i, align 4, !tbaa !76
-  %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 2147483647, ptr %.sroa.6.0..06.i.i.i.i.ptr.1.i.sroa_idx.i.i, align 4, !tbaa !76
+  store <4 x i32> splat (i32 2147483647), ptr %.sroa.6.0..sroa_idx.i.i, align 8, !tbaa !76
   %.06.i.i.i.i.ptr.2.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 9223372034707292159, ptr %.06.i.i.i.i.ptr.2.i.i.i, align 8, !tbaa !76
   %.sroa.6.0..06.i.i.i.i.ptr.2.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 64

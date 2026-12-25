@@ -205,23 +205,19 @@ define linkonce_odr hidden noundef zeroext i1 @_ZN3jxl17TreeToLookupTableItLb0EL
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #18
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
-  %i.c = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #15 ; 6 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 5 uses
-  store i32 -8193, ptr %i.c, align 8, !tbaa !27
-  %.sroa.5178.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 4
-  store i32 8191, ptr %.sroa.5178.0..sroa_idx, align 4, !tbaa !27
-  %.sroa.6181.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 0, ptr %.sroa.6181.0..sroa_idx, align 8, !tbaa !33
+  %i.c = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #15 ; 4 uses
+  %.sroa.6181.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 5 uses
+  store <4 x i32> <i32 -8193, i32 8191, i32 0, i32 0>, ptr %i.c, align 8, !tbaa !43
   store ptr %i.c, ptr %2, align 8, !tbaa !858
-  store ptr %3, ptr %i.b, align 8, !tbaa !858
+  store ptr %.sroa.6181.0..sroa_idx, ptr %i.b, align 8, !tbaa !858
   br label %.lr.ph225
 
 .lr.ph225:                                        ; preds = %.lr.ph225.preheader, %.loopexit
   %.pr = phi ptr [ %i.hn, %.loopexit ], [ %i.c, %.lr.ph225.preheader ] ; 15 uses
-  %i.d = phi ptr [ %i.ho, %.loopexit ], [ %3, %.lr.ph225.preheader ] ; 7 uses
-  %i.e = phi ptr [ %i.hp, %.loopexit ], [ %3, %.lr.ph225.preheader ] ; 4 uses
-  %i.f = phi ptr [ %i.hq, %.loopexit ], [ %3, %.lr.ph225.preheader ] ; 6 uses
-  %i.g = phi ptr [ %i.hm, %.loopexit ], [ %3, %.lr.ph225.preheader ] ; 5 uses
+  %i.d = phi ptr [ %i.ho, %.loopexit ], [ %.sroa.6181.0..sroa_idx, %.lr.ph225.preheader ] ; 7 uses
+  %i.e = phi ptr [ %i.hp, %.loopexit ], [ %.sroa.6181.0..sroa_idx, %.lr.ph225.preheader ] ; 4 uses
+  %i.f = phi ptr [ %i.hq, %.loopexit ], [ %.sroa.6181.0..sroa_idx, %.lr.ph225.preheader ] ; 6 uses
+  %i.g = phi ptr [ %i.hm, %.loopexit ], [ %.sroa.6181.0..sroa_idx, %.lr.ph225.preheader ] ; 5 uses
   %i.h = getelementptr inbounds i8, ptr %i.g, i64 -16 ; 13 uses
   %.sroa.0.0.copyload = load i32, ptr %i.h, align 8, !tbaa !27 ; 7 uses
   %.sroa.8.0..sroa_idx = getelementptr inbounds i8, ptr %i.g, i64 -12

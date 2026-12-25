@@ -200,7 +200,7 @@ define dso_local i32 @nc_sendmsg(i32 noundef %0, i32 noundef %1) local_unnamed_a
 bb.a:
   %2 = alloca [1 x %struct.iovec], align 16       ; 5 uses
   %3 = alloca %struct.msghdr, align 8             ; 8 uses
-  %i.a = alloca [24 x i8], align 16               ; 7 uses
+  %i.a = alloca [24 x i8], align 16               ; 5 uses
   %i.b = alloca [1 x i8], align 1                 ; 4 uses
   %i.c = alloca [256 x i8], align 16              ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
@@ -212,19 +212,15 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 1, ptr %i.d, align 8, !tbaa !34
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %3, i8 0, i64 56, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store ptr %i.a, ptr %4, align 8, !tbaa !37
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr %2, ptr %i.e, align 8, !tbaa !38
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 1, ptr %i.f, align 8, !tbaa !39
-  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i64 20, ptr %i.g, align 8, !tbaa !40
-  store i64 20, ptr %i.a, align 16, !tbaa !14
-  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 1, ptr %i.h, align 8, !tbaa !9
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 1, ptr %5, align 4, !tbaa !9
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 32
+  store ptr %i.a, ptr %i.e, align 8, !tbaa !37
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store ptr %2, ptr %i.f, align 8, !tbaa !38
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i64 1, ptr %i.g, align 8, !tbaa !39
+  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i64 20, ptr %i.h, align 8, !tbaa !40
+  store <4 x i32> <i32 20, i32 0, i32 1, i32 1>, ptr %i.a, align 16, !tbaa !16
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i32 %1, ptr %i.i, align 16, !tbaa !9
   %i.j = call i64 @sendmsg(i32 noundef %0, ptr noundef nonnull %3, i32 noundef 0) #15

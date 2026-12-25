@@ -205,7 +205,7 @@ Vec_WrdFillExtra.exit:                            ; preds = %._crit_edge.i, %bb.
   br i1 %i.di, label %.lr.ph205.preheader, label %._crit_edge
 
 .lr.ph205.preheader:                              ; preds = %Vec_WrdFillExtra.exit
-  %wide.trip.count = zext nneg i32 %3 to i64
+  %wide.trip.count = zext nneg i32 %3 to i64      ; 3 uses
   br label %.lr.ph205
 
 .preheader198.split.us.preheader:                 ; preds = %.lr.ph205
@@ -216,10 +216,10 @@ Vec_WrdFillExtra.exit:                            ; preds = %._crit_edge.i, %bb.
   %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %wide.trip.count286 = zext nneg i32 %3 to i64   ; 3 uses
+  %wide.trip.count286 = zext nneg i32 %3 to i64
   %i.do = or disjoint i64 %i.c, 8
-  %xtraiter370 = and i64 %wide.trip.count286, 1
-  %unroll_iter = and i64 %wide.trip.count286, 2147483646
+  %xtraiter370 = and i64 %wide.trip.count, 1
+  %unroll_iter = and i64 %wide.trip.count, 2147483646
   %lcmp.mod371.not = icmp eq i64 %xtraiter370, 0
   %lcmp.mod373 = trunc i32 %3 to i1
   br label %.preheader198.split.us
@@ -622,20 +622,16 @@ bb.bk:                                            ; preds = %bb.bj, %.lr.ph231.u
 .lr.ph205:                                        ; preds = %.lr.ph205.preheader, %.lr.ph205
   %indvars.iv274 = phi i64 [ 0, %.lr.ph205.preheader ], [ %indvars.iv.next275, %.lr.ph205 ] ; 3 uses
   %i.ix = call ptr @Ifn_NtkParse(ptr noundef %1) #40
-  %i.iy = getelementptr inbounds nuw [632 x i8], ptr %10, i64 %indvars.iv274 ; 9 uses
+  %i.iy = getelementptr inbounds nuw [632 x i8], ptr %10, i64 %indvars.iv274 ; 7 uses
   store ptr %i.ix, ptr %i.iy, align 8, !tbaa !141
-  %11 = getelementptr inbounds nuw i8, ptr %i.iy, i64 604
-  store i32 -1, ptr %11, align 4, !tbaa !142
-  %12 = getelementptr inbounds nuw i8, ptr %i.iy, i64 608
-  store i32 -1, ptr %12, align 8, !tbaa !139
-  %i.iz = getelementptr inbounds nuw i8, ptr %i.iy, i64 612
-  store i32 %2, ptr %i.iz, align 4, !tbaa !143
-  %i.ja = getelementptr inbounds nuw i8, ptr %i.iy, i64 616
-  store i32 -1, ptr %i.ja, align 8, !tbaa !144
-  %i.jb = getelementptr inbounds nuw i8, ptr %i.iy, i64 620
-  store i32 0, ptr %i.jb, align 4, !tbaa !146
-  %i.jc = getelementptr inbounds nuw i8, ptr %i.iy, i64 624
-  store i64 0, ptr %i.jc, align 8, !tbaa !145
+  %i.iz = getelementptr inbounds nuw i8, ptr %i.iy, i64 604
+  store i32 -1, ptr %i.iz, align 4, !tbaa !142
+  %i.ja = getelementptr inbounds nuw i8, ptr %i.iy, i64 608
+  store i32 -1, ptr %i.ja, align 8, !tbaa !139
+  %i.jb = getelementptr inbounds nuw i8, ptr %i.iy, i64 612
+  store i32 %2, ptr %i.jb, align 4, !tbaa !143
+  %i.jc = getelementptr inbounds nuw i8, ptr %i.iy, i64 616
+  store <4 x i32> <i32 -1, i32 0, i32 0, i32 0>, ptr %i.jc, align 8, !tbaa !113
   %i.jd = load i32, ptr %i.aq, align 4, !tbaa !43
   %i.je = getelementptr inbounds nuw i8, ptr %i.iy, i64 600
   store i32 %i.jd, ptr %i.je, align 8, !tbaa !140

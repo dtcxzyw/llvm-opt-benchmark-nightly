@@ -205,9 +205,9 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 0, 10) i32 @cgltf_parse_json(ptr nofree noundef nonnull captures(none) %0, ptr noundef %1, i64 noundef %2, ptr nofree noundef writeonly captures(none) %3) unnamed_addr #0 {
 bb.a:
-  %4 = alloca %struct.jsmn_parser, align 8        ; 8 uses
+  %4 = alloca %struct.jsmn_parser, align 16       ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #53
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %4, i8 0, i64 16, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.b = load i64, ptr %i.a, align 8              ; 2 uses
   %i.c = icmp eq i64 %i.b, 0
@@ -236,11 +236,7 @@ bb.d:                                             ; preds = %bb.c, %bb.a
   br i1 %.not, label %.critedge, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  store i64 0, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i32 0, ptr %5, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 12
-  store i32 -1, ptr %6, align 4
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr %4, align 16
   %i.o = load i64, ptr %i.a, align 8
   %i.p = call fastcc i32 @jsmn_parse(ptr noundef %4, ptr noundef %1, i64 noundef %2, ptr noundef nonnull %i.n, i64 noundef %i.o) ; 2 uses
   %i.q = icmp slt i32 %i.p, 1

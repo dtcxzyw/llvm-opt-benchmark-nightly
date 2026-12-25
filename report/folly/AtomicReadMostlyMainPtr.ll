@@ -202,14 +202,12 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) @_ZN5folly6detail18atomicReadMostlyMuE, i8 0, i64 40, i1 false)
   %i.a = tail call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #18 ; 2 uses
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN5folly6detail12_GLOBAL__N_115FailingExecutorE, i64 16), ptr %i.a, align 8, !tbaa !15
-  store i64 0, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, align 8, !tbaa !165
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 8), align 8, !tbaa !167
-  store i32 -1, ptr getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 12), align 4, !tbaa !167
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 -1>, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, align 8, !tbaa !12
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 16), i8 0, i64 20, i1 false), !tbaa !12
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(68) getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 40), i8 0, i64 68, i1 false)
-  store i32 -1, ptr getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 112), align 8, !tbaa !167
-  store ptr %i.a, ptr getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 120), align 8, !tbaa !187
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 128), i8 0, i64 32, i1 false), !tbaa !188
+  store i32 -1, ptr getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 112), align 8, !tbaa !164
+  store ptr %i.a, ptr getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 120), align 8, !tbaa !186
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @_ZN5folly6detail22atomicReadMostlyDomainE, i64 128), i8 0, i64 32, i1 false), !tbaa !187
   ret void
 }
 
@@ -400,30 +398,29 @@ attributes #18 = { builtin allocsize(0) }
 !160 = !DISubroutineType(types: !159)
 !161 = !DITemplateTypeParameter(name: "FunctionType", type: !160)
 !162 = !{!161}
-!163 = !{!"long", !8, i64 0}
-!164 = !{!"_ZTSSt13__atomic_baseImE", !163, i64 0}
-!165 = !{!164, !163, i64 0}
-!166 = !{!"_ZTSSt13__atomic_baseIjE", !9, i64 0}
-!167 = !{!166, !9, i64 0}
-!168 = !{!"_ZTSSt6atomicImE", !164, i64 0}
-!169 = !{!"_ZTSN5folly6detail19relaxed_atomic_baseImEE", !168, i64 0}
-!170 = !{!"_ZTSN5folly6detail28relaxed_atomic_integral_baseImEE", !169, i64 0}
-!171 = !{!"_ZTSN5folly14relaxed_atomicImEE", !170, i64 0}
-!172 = !{!"_ZTSSt6atomicIjE", !166, i64 0}
-!173 = !{!"_ZTSN5folly18threadlocal_detail14StaticMetaBase7EntryIDE", !172, i64 0}
-!174 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail19ThreadCachedReaders10EpochCountENS1_15ThreadCachedTagEvEE", !173, i64 0}
-!175 = !{!"_ZTSN5folly6detail19ThreadCachedReadersE", !171, i64 0, !172, i64 8, !174, i64 12}
-!176 = !{!"_ZTSN5folly6detail13TurnSequencerISt6atomicEE", !172, i64 0}
-!177 = !{!"_ZTSSt12__mutex_base", !8, i64 0}
-!178 = !{!"_ZTSSt5mutex", !177, i64 0}
-!179 = !{!"p1 _ZTSN5folly6detail21ThreadCachedListsBase4NodeE", !13, i64 0}
-!180 = !{!"_ZTSN5folly6detail17ThreadCachedLists8ListHeadE", !179, i64 0, !179, i64 8}
-!181 = !{!"_ZTSN5folly15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEE", !172, i64 0}
-!182 = !{!"_ZTSN5folly12SynchronizedINS_6detail17ThreadCachedLists8ListHeadENS_15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEEEE", !180, i64 0, !181, i64 16}
-!183 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail17ThreadCachedLists6TLHeadENS1_15ThreadCachedTagEvEE", !173, i64 0}
-!184 = !{!"_ZTSN5folly6detail17ThreadCachedListsE", !182, i64 0, !183, i64 24}
-!185 = !{!"p1 _ZTSN5folly8ExecutorE", !13, i64 0}
-!186 = !{!"_ZTSN5folly10rcu_domainE", !175, i64 0, !168, i64 16, !168, i64 24, !176, i64 32, !178, i64 40, !168, i64 80, !184, i64 88, !185, i64 120, !8, i64 128}
-!187 = !{!186, !185, i64 120}
-!188 = !{!179, !179, i64 0}
+!163 = !{!"_ZTSSt13__atomic_baseIjE", !9, i64 0}
+!164 = !{!163, !9, i64 0}
+!165 = !{!"long", !8, i64 0}
+!166 = !{!"_ZTSSt13__atomic_baseImE", !165, i64 0}
+!167 = !{!"_ZTSSt6atomicImE", !166, i64 0}
+!168 = !{!"_ZTSN5folly6detail19relaxed_atomic_baseImEE", !167, i64 0}
+!169 = !{!"_ZTSN5folly6detail28relaxed_atomic_integral_baseImEE", !168, i64 0}
+!170 = !{!"_ZTSN5folly14relaxed_atomicImEE", !169, i64 0}
+!171 = !{!"_ZTSSt6atomicIjE", !163, i64 0}
+!172 = !{!"_ZTSN5folly18threadlocal_detail14StaticMetaBase7EntryIDE", !171, i64 0}
+!173 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail19ThreadCachedReaders10EpochCountENS1_15ThreadCachedTagEvEE", !172, i64 0}
+!174 = !{!"_ZTSN5folly6detail19ThreadCachedReadersE", !170, i64 0, !171, i64 8, !173, i64 12}
+!175 = !{!"_ZTSN5folly6detail13TurnSequencerISt6atomicEE", !171, i64 0}
+!176 = !{!"_ZTSSt12__mutex_base", !8, i64 0}
+!177 = !{!"_ZTSSt5mutex", !176, i64 0}
+!178 = !{!"p1 _ZTSN5folly6detail21ThreadCachedListsBase4NodeE", !13, i64 0}
+!179 = !{!"_ZTSN5folly6detail17ThreadCachedLists8ListHeadE", !178, i64 0, !178, i64 8}
+!180 = !{!"_ZTSN5folly15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEE", !171, i64 0}
+!181 = !{!"_ZTSN5folly12SynchronizedINS_6detail17ThreadCachedLists8ListHeadENS_15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEEEEE", !179, i64 0, !180, i64 16}
+!182 = !{!"_ZTSN5folly14ThreadLocalPtrINS_6detail17ThreadCachedLists6TLHeadENS1_15ThreadCachedTagEvEE", !172, i64 0}
+!183 = !{!"_ZTSN5folly6detail17ThreadCachedListsE", !181, i64 0, !182, i64 24}
+!184 = !{!"p1 _ZTSN5folly8ExecutorE", !13, i64 0}
+!185 = !{!"_ZTSN5folly10rcu_domainE", !174, i64 0, !167, i64 16, !167, i64 24, !175, i64 32, !177, i64 40, !167, i64 80, !183, i64 88, !184, i64 120, !8, i64 128}
+!186 = !{!185, !184, i64 120}
+!187 = !{!178, !178, i64 0}
 end_hunk_0

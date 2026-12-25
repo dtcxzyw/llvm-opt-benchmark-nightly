@@ -204,12 +204,8 @@ bb.o:                                             ; preds = %bb.n
 zend_string_alloc.exit:                           ; preds = %bb.m, %bb.n
   %i.bx = and i64 %i.bi, -8
   %i.by = add i64 %i.bx, 32
-  %i.bz = call noalias ptr @_emalloc(i64 noundef %i.by) #13 ; 7 uses
-  store i32 1, ptr %i.bz, align 4, !tbaa !50
-  %5 = getelementptr inbounds nuw i8, ptr %i.bz, i64 4
-  store i32 22, ptr %5, align 4, !tbaa !14
-  %6 = getelementptr inbounds nuw i8, ptr %i.bz, i64 8
-  store i64 0, ptr %6, align 8, !tbaa !129
+  %i.bz = call noalias ptr @_emalloc(i64 noundef %i.by) #13 ; 5 uses
+  store <4 x i32> <i32 1, i32 22, i32 0, i32 0>, ptr %i.bz, align 4, !tbaa !14
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 16
   store i64 %i.bi, ptr %i.ca, align 8, !tbaa !100
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bz, i64 24

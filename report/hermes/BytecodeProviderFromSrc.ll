@@ -204,7 +204,7 @@ define hidden void @_ZN6hermes3hbc17BCProviderFromSrc27createBCProviderFromSrcIm
 bb.a:
   %11 = alloca %"class.std::unique_ptr", align 8  ; 5 uses
   %i.a = alloca i64, align 8                      ; 6 uses
-  %12 = alloca %"struct.hermes::CodeGenerationSettings", align 8 ; 60 uses
+  %12 = alloca %"struct.hermes::CodeGenerationSettings", align 8 ; 57 uses
   %13 = alloca %"struct.hermes::OptimizationSettings", align 1 ; 9 uses
   %14 = alloca %"class.std::vector.167", align 8  ; 10 uses
   %15 = alloca %"class.std::unique_ptr.172", align 8 ; 6 uses
@@ -251,12 +251,9 @@ bb.a:
   store i64 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.2.i, align 8, !tbaa !73
   %.06.i.i.i.i.ptr.3.i = getelementptr inbounds nuw i8, ptr %12, i64 80
   store ptr inttoptr (i64 -1 to ptr), ptr %.06.i.i.i.i.ptr.3.i, align 8, !tbaa !78
-  %.sroa.4.0..sroa_idx.i.i.i.i.3.i = getelementptr inbounds nuw i8, ptr %12, i64 88
-  %i.i = getelementptr inbounds nuw i8, ptr %12, i64 96 ; 2 uses
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.3.i, align 8
-  store i32 1, ptr %i.i, align 8
-  %i.j = getelementptr inbounds nuw i8, ptr %12, i64 100
-  store i32 0, ptr %i.j, align 4, !tbaa !102
+  %i.i = getelementptr inbounds nuw i8, ptr %12, i64 88
+  %i.j = getelementptr inbounds nuw i8, ptr %12, i64 96
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %i.i, align 8
   %.06.i.i.i.i.ptr.i44 = getelementptr inbounds nuw i8, ptr %12, i64 104 ; 2 uses
   store ptr inttoptr (i64 -1 to ptr), ptr %.06.i.i.i.i.ptr.i44, align 8, !tbaa !78
   %.sroa.4.0..sroa_idx.i.i.i.i.i45 = getelementptr inbounds nuw i8, ptr %12, i64 112
@@ -293,12 +290,9 @@ bb.a:
   store i64 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.2.i57, align 8, !tbaa !73
   %.06.i.i.i.i.ptr.3.i58 = getelementptr inbounds nuw i8, ptr %12, i64 232
   store ptr inttoptr (i64 -1 to ptr), ptr %.06.i.i.i.i.ptr.3.i58, align 8, !tbaa !78
-  %.sroa.4.0..sroa_idx.i.i.i.i.3.i59 = getelementptr inbounds nuw i8, ptr %12, i64 240
-  %i.n = getelementptr inbounds nuw i8, ptr %12, i64 248 ; 2 uses
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.3.i59, align 8
-  store i32 1, ptr %i.n, align 8
-  %i.o = getelementptr inbounds nuw i8, ptr %12, i64 252
-  store i32 0, ptr %i.o, align 4, !tbaa !102
+  %i.n = getelementptr inbounds nuw i8, ptr %12, i64 240
+  %i.o = getelementptr inbounds nuw i8, ptr %12, i64 248
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %i.n, align 8
   %.06.i.i.i.i.ptr.i60 = getelementptr inbounds nuw i8, ptr %12, i64 256 ; 2 uses
   store ptr inttoptr (i64 -1 to ptr), ptr %.06.i.i.i.i.ptr.i60, align 8, !tbaa !78
   %.sroa.4.0..sroa_idx.i.i.i.i.i61 = getelementptr inbounds nuw i8, ptr %12, i64 264
@@ -313,12 +307,9 @@ bb.a:
   store i64 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.2.i65, align 8, !tbaa !73
   %.06.i.i.i.i.ptr.3.i66 = getelementptr inbounds nuw i8, ptr %12, i64 304
   store ptr inttoptr (i64 -1 to ptr), ptr %.06.i.i.i.i.ptr.3.i66, align 8, !tbaa !78
-  %.sroa.4.0..sroa_idx.i.i.i.i.3.i67 = getelementptr inbounds nuw i8, ptr %12, i64 312
-  %i.p = getelementptr inbounds nuw i8, ptr %12, i64 320 ; 2 uses
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.3.i67, align 8
-  store i32 1, ptr %i.p, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %12, i64 324
-  store i32 0, ptr %i.q, align 4, !tbaa !102
+  %i.p = getelementptr inbounds nuw i8, ptr %12, i64 312
+  %i.q = getelementptr inbounds nuw i8, ptr %12, i64 320
+  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %i.p, align 8
   %.06.i.i.i.i.ptr.i68 = getelementptr inbounds nuw i8, ptr %12, i64 328 ; 2 uses
   store ptr inttoptr (i64 -1 to ptr), ptr %.06.i.i.i.i.ptr.i68, align 8, !tbaa !78
   %.sroa.4.0..sroa_idx.i.i.i.i.i69 = getelementptr inbounds nuw i8, ptr %12, i64 336
@@ -721,7 +712,7 @@ bb.cg:                                            ; preds = %_ZN9__gnu_cxx27__ex
 
 _ZNSt12__shared_ptrIN6hermes7ContextELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit152: ; preds = %bb.cc, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i150, %bb.cg
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #17
-  %i.pt = load i32, ptr %i.p, align 8
+  %i.pt = load i32, ptr %i.q, align 8
   %i.pu = and i32 %i.pt, 1
   %.not.i.i.i.i153 = icmp eq i32 %i.pu, 0
   br i1 %.not.i.i.i.i153, label %bb.ch, label %_ZN4llvh6detail12DenseSetImplINS_9StringRefENS_13SmallDenseMapIS2_NS0_13DenseSetEmptyELj4ENS_12DenseMapInfoIS2_EENS0_12DenseSetPairIS2_EEEES6_ED2Ev.exit.i
@@ -732,7 +723,7 @@ bb.ch:                                            ; preds = %_ZNSt12__shared_ptr
   br label %_ZN4llvh6detail12DenseSetImplINS_9StringRefENS_13SmallDenseMapIS2_NS0_13DenseSetEmptyELj4ENS_12DenseMapInfoIS2_EENS0_12DenseSetPairIS2_EEEES6_ED2Ev.exit.i
 
 _ZN4llvh6detail12DenseSetImplINS_9StringRefENS_13SmallDenseMapIS2_NS0_13DenseSetEmptyELj4ENS_12DenseMapInfoIS2_EENS0_12DenseSetPairIS2_EEEES6_ED2Ev.exit.i: ; preds = %bb.ch, %_ZNSt12__shared_ptrIN6hermes7ContextELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit152
-  %i.pw = load i32, ptr %i.n, align 8
+  %i.pw = load i32, ptr %i.o, align 8
   %i.px = and i32 %i.pw, 1
   %.not.i.i.i.i.i154 = icmp eq i32 %i.px, 0
   br i1 %.not.i.i.i.i.i154, label %bb.ci, label %_ZN4llvh6detail12DenseSetImplINS_9StringRefENS_13SmallDenseMapIS2_NS0_13DenseSetEmptyELj4ENS_12DenseMapInfoIS2_EENS0_12DenseSetPairIS2_EEEES6_ED2Ev.exit.i.i
@@ -754,7 +745,7 @@ bb.cj:                                            ; preds = %_ZN4llvh6detail12De
   br label %_ZN6hermes35CodeGenerationSettings_DumpSettingsD2Ev.exit.i
 
 _ZN6hermes35CodeGenerationSettings_DumpSettingsD2Ev.exit.i: ; preds = %bb.cj, %_ZN4llvh6detail12DenseSetImplINS_9StringRefENS_13SmallDenseMapIS2_NS0_13DenseSetEmptyELj4ENS_12DenseMapInfoIS2_EENS0_12DenseSetPairIS2_EEEES6_ED2Ev.exit.i.i
-  %i.qc = load i32, ptr %i.i, align 8
+  %i.qc = load i32, ptr %i.j, align 8
   %i.qd = and i32 %i.qc, 1
   %.not.i.i.i.i1.i = icmp eq i32 %i.qd, 0
   br i1 %.not.i.i.i.i1.i, label %bb.ck, label %_ZN4llvh6detail12DenseSetImplINS_9StringRefENS_13SmallDenseMapIS2_NS0_13DenseSetEmptyELj4ENS_12DenseMapInfoIS2_EENS0_12DenseSetPairIS2_EEEES6_ED2Ev.exit.i2.i

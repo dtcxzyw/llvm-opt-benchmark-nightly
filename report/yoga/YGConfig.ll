@@ -10,7 +10,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress uwtable
 define noundef nonnull ptr @YGConfigNew() local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #5 ; 10 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #5 ; 8 uses
   %i.b = invoke noundef ptr @_ZN8facebook4yoga16getDefaultLoggerEv()
           to label %bb.b unwind label %bb.c
 
@@ -23,15 +23,11 @@ bb.b:                                             ; preds = %bb.a
   %i.f = and i8 %i.e, -2
   store i8 %i.f, ptr %i.d, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 20
-  store i32 0, ptr %i.g, align 4, !tbaa !19
-  %0 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 0, ptr %0, align 8, !tbaa !20
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store i32 8, ptr %1, align 8, !tbaa !21
+  store <4 x i32> <i32 0, i32 0, i32 0, i32 8>, ptr %i.g, align 4, !tbaa !19
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 36
-  store float 1.000000e+00, ptr %i.h, align 4, !tbaa !22
+  store float 1.000000e+00, ptr %i.h, align 4, !tbaa !20
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  store ptr null, ptr %i.i, align 8, !tbaa !23
+  store ptr null, ptr %i.i, align 8, !tbaa !21
   ret ptr %i.a
 
 bb.c:                                             ; preds = %bb.a
@@ -228,9 +224,7 @@ attributes #6 = { builtin nounwind }
 !16 = !{!"_ZTSN8facebook4yoga6ConfigE", !9, i64 0, !9, i64 8, !10, i64 16, !6, i64 20, !13, i64 24, !14, i64 32, !15, i64 36, !9, i64 40}
 !17 = !{!16, !9, i64 0}
 !18 = !{!16, !9, i64 8}
-!19 = !{!16, !6, i64 20}
-!20 = !{!12, !11, i64 0}
-!21 = !{!16, !14, i64 32}
-!22 = !{!16, !15, i64 36}
-!23 = !{!16, !9, i64 40}
+!19 = !{!5, !5, i64 0}
+!20 = !{!16, !15, i64 36}
+!21 = !{!16, !9, i64 40}
 end_hunk_0

@@ -204,9 +204,9 @@ define internal fastcc { i32, i64 } @entropyDynamicGraph(ptr noundef %0, ptr nou
 bb.a:
   %4 = alloca [2 x %struct.ZL_RefParam], align 16 ; 9 uses
   %5 = alloca %struct.ZL_LocalParams, align 8     ; 6 uses
-  %6 = alloca [2 x %struct.ZL_RefParam], align 16 ; 11 uses
+  %6 = alloca [2 x %struct.ZL_RefParam], align 16 ; 9 uses
   %7 = alloca %struct.ZL_LocalParams, align 8     ; 6 uses
-  %8 = alloca [2 x %struct.ZL_RefParam], align 16 ; 11 uses
+  %8 = alloca [2 x %struct.ZL_RefParam], align 16 ; 9 uses
   %9 = alloca %struct.ZL_LocalParams, align 8     ; 6 uses
   %10 = alloca %struct.ZL_ErrorContext, align 8   ; 20 uses
   %11 = alloca %union.ZL_Result_ZL_EdgeList_u, align 8 ; 6 uses
@@ -388,22 +388,18 @@ bb.g:                                             ; preds = %chunkInputStream.ex
   %.sroa.93.0..sroa_idx257.i = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
   %.sroa.93.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
   %i.bb = icmp eq i32 %2, 0
-  %19 = getelementptr inbounds nuw i8, ptr %8, i64 4
-  %20 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %i.bc = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %i.bd = getelementptr inbounds nuw i8, ptr %8, i64 24
-  %i.be = getelementptr inbounds nuw i8, ptr %8, i64 28
+  %i.bc = getelementptr inbounds nuw i8, ptr %8, i64 4
+  %i.bd = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %i.be = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.bf = getelementptr inbounds nuw i8, ptr %8, i64 32
   %i.bg = getelementptr inbounds nuw i8, ptr %8, i64 40
   %i.bh = getelementptr inbounds nuw i8, ptr %9, i64 32
   %i.bi = getelementptr inbounds nuw i8, ptr %9, i64 40
   %.sroa.93.0..sroa_idx261.i = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 2 uses
   %i.bj = icmp eq i32 %3, 1
-  %21 = getelementptr inbounds nuw i8, ptr %6, i64 4
-  %22 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %i.bk = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %i.bl = getelementptr inbounds nuw i8, ptr %6, i64 24
-  %i.bm = getelementptr inbounds nuw i8, ptr %6, i64 28
+  %i.bk = getelementptr inbounds nuw i8, ptr %6, i64 4
+  %i.bl = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.bm = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.bn = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.bo = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.bp = getelementptr inbounds nuw i8, ptr %7, i64 32
@@ -806,11 +802,9 @@ bb.bd:                                            ; preds = %bb.bc
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #9, !noalias !104
   store i32 246, ptr %6, align 16, !tbaa !100, !noalias !104
-  store i32 0, ptr %21, align 4, !noalias !104
-  store ptr %i.gh, ptr %22, align 8, !tbaa !32, !noalias !104
-  store i64 0, ptr %i.bk, align 16, !tbaa !101, !noalias !104
-  store i32 247, ptr %i.bl, align 8, !tbaa !100, !noalias !104
-  store i32 0, ptr %i.bm, align 4, !noalias !104
+  store i32 0, ptr %i.bk, align 4, !noalias !104
+  store ptr %i.gh, ptr %i.bl, align 8, !tbaa !32, !noalias !104
+  store <4 x i32> <i32 0, i32 0, i32 247, i32 0>, ptr %i.bm, align 16, !noalias !104
   store ptr %.0275.i, ptr %i.bn, align 16, !tbaa !32, !noalias !104
   store i64 0, ptr %i.bo, align 8, !tbaa !101, !noalias !104
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #9, !noalias !104
@@ -873,11 +867,9 @@ bb.bj:                                            ; preds = %bb.bc
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #9, !noalias !105
   store i32 246, ptr %8, align 16, !tbaa !100, !noalias !105
-  store i32 0, ptr %19, align 4, !noalias !105
-  store ptr %i.gh, ptr %20, align 8, !tbaa !32, !noalias !105
-  store i64 0, ptr %i.bc, align 16, !tbaa !101, !noalias !105
-  store i32 247, ptr %i.bd, align 8, !tbaa !100, !noalias !105
-  store i32 0, ptr %i.be, align 4, !noalias !105
+  store i32 0, ptr %i.bc, align 4, !noalias !105
+  store ptr %i.gh, ptr %i.bd, align 8, !tbaa !32, !noalias !105
+  store <4 x i32> <i32 0, i32 0, i32 247, i32 0>, ptr %i.be, align 16, !noalias !105
   store ptr %.0275.i, ptr %i.bf, align 16, !tbaa !32, !noalias !105
   store i64 0, ptr %i.bg, align 8, !tbaa !101, !noalias !105
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #9, !noalias !105

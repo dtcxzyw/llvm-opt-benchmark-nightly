@@ -129,7 +129,7 @@ bb.i:                                             ; preds = %bb.h, %load_actions
 
 bb.j:                                             ; preds = %load_actions.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(104) @base_state, i64 104, i1 false), !tbaa.struct !54
-  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 14 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 12 uses
   store i32 0, ptr %i.w, align 8, !tbaa !76
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 6 uses
   store i64 0, ptr %i.x, align 8, !tbaa !77
@@ -147,7 +147,7 @@ fmap_need_off_once_len.exit.lr.ph:                ; preds = %bb.j
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 12 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 6 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 60 ; 3 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 60
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 9 uses
   br label %fmap_need_off_once_len.exit
 
@@ -550,9 +550,7 @@ bb.bt:                                            ; preds = %bb.br
   br i1 %.not176, label %bb.bv, label %bb.bu
 
 bb.bu:                                            ; preds = %bb.bt
-  store i32 4, ptr %i.w, align 8, !tbaa !76
-  store i64 0, ptr %i.ah, align 16, !tbaa !85
-  store i32 1, ptr %i.ai, align 4, !tbaa !86
+  store <4 x i32> <i32 0, i32 0, i32 4, i32 1>, ptr %i.ah, align 16, !tbaa !8
   br label %pop_state.exit
 
 bb.bv:                                            ; preds = %bb.bt
@@ -561,9 +559,7 @@ bb.bv:                                            ; preds = %bb.bt
 
 bb.bw:                                            ; preds = %bb.bv
   %i.gi = getelementptr inbounds nuw i8, ptr %.0130244, i64 1
-  store i32 4, ptr %i.w, align 8, !tbaa !76
-  store i64 0, ptr %i.ah, align 16, !tbaa !85
-  store i32 -1, ptr %i.ai, align 4, !tbaa !86
+  store <4 x i32> <i32 0, i32 0, i32 4, i32 -1>, ptr %i.ah, align 16, !tbaa !8
   br label %pop_state.exit
 
 bb.bx:                                            ; preds = %bb.bv

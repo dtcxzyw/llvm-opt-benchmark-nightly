@@ -206,15 +206,11 @@ bb.ap:                                            ; preds = %bb.ac
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !75396
   store i128 -170141183460469231731687303715884105728, ptr %i.d, align 16, !noalias !75397
   %.sroa.7.0..sroa_idx3.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 2 uses
-  store i32 -2147483648, ptr %.sroa.7.0..sroa_idx3.i.i.i, align 16, !noalias !75397
-  %.sroa.8.0..sroa_idx7.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 20 ; 2 uses
-  store i32 -2147483648, ptr %.sroa.8.0..sroa_idx7.i.i.i, align 4, !noalias !75397
-  %.sroa.9.0..sroa_idx11.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 24 ; 2 uses
-  store i32 -1, ptr %.sroa.9.0..sroa_idx11.i.i.i, align 8, !noalias !75397
-  %.sroa.10.0..sroa_idx15.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 28 ; 2 uses
-  store i16 -32768, ptr %.sroa.10.0..sroa_idx15.i.i.i, align 4, !noalias !75397
-  %.sroa.11.0..sroa_idx19.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 30 ; 2 uses
-  store i16 -32768, ptr %.sroa.11.0..sroa_idx19.i.i.i, align 2, !noalias !75397
+  %.sroa.8.0..sroa_idx7.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 20
+  %.sroa.9.0..sroa_idx11.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 24
+  %.sroa.10.0..sroa_idx15.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 28
+  %.sroa.11.0..sroa_idx19.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 30
+  store <8 x i16> <i16 0, i16 -32768, i16 0, i16 -32768, i16 -1, i16 -1, i16 -32768, i16 -32768>, ptr %.sroa.7.0..sroa_idx3.i.i.i, align 16, !noalias !75397
   %.sroa.12.0..sroa_idx23.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32 ; 2 uses
   store i16 0, ptr %.sroa.12.0..sroa_idx23.i.i.i, align 16, !noalias !75397
   %.sroa.13.0..sroa_idx27.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 34 ; 2 uses

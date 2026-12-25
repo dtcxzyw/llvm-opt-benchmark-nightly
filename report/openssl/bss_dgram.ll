@@ -204,7 +204,7 @@ pack_local.exit.us:                               ; preds = %translate_msg.exit.
   %.057 = phi i64 [ %i.co, %pack_local.exit ], [ 0, %bb.b ] ; 5 uses
   %i.bc = getelementptr inbounds nuw [64 x i8], ptr %6, i64 %.057 ; 8 uses
   %i.bd = getelementptr inbounds nuw [16 x i8], ptr %7, i64 %.057 ; 3 uses
-  %i.be = getelementptr inbounds nuw [40 x i8], ptr %i.a, i64 %.057 ; 12 uses
+  %i.be = getelementptr inbounds nuw [40 x i8], ptr %i.a, i64 %.057 ; 8 uses
   %i.bf = mul i64 %.057, %2
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 %i.bf ; 4 uses
   %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !34
@@ -269,11 +269,7 @@ bb.g:                                             ; preds = %translate_msg.exit
   br label %._crit_edge
 
 bb.h:                                             ; preds = %bb.g
-  store i64 28, ptr %i.be, align 8, !tbaa !25
-  %8 = getelementptr inbounds nuw i8, ptr %i.be, i64 8
-  store i32 0, ptr %8, align 8, !tbaa !19
-  %9 = getelementptr inbounds nuw i8, ptr %i.be, i64 12
-  store i32 8, ptr %9, align 4, !tbaa !19
+  store <4 x i32> <i32 28, i32 0, i32 0, i32 8>, ptr %i.be, align 8, !tbaa !31
   %i.bx = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   %i.by = getelementptr inbounds nuw i8, ptr %i.be, i64 20
   %i.bz = getelementptr inbounds nuw i8, ptr %i.br, i64 4
@@ -293,11 +289,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not40.i, label %pack_local.exit.sink.split, label %.loopexit.sink.split
 
 bb.j:                                             ; preds = %bb.g
-  store i64 36, ptr %i.be, align 8, !tbaa !25
-  %10 = getelementptr inbounds nuw i8, ptr %i.be, i64 8
-  store i32 41, ptr %10, align 8, !tbaa !19
-  %11 = getelementptr inbounds nuw i8, ptr %i.be, i64 12
-  store i32 50, ptr %11, align 4, !tbaa !19
+  store <4 x i32> <i32 36, i32 0, i32 41, i32 50>, ptr %i.be, align 8, !tbaa !31
   %i.cf = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   %i.cg = getelementptr inbounds nuw i8, ptr %i.br, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cf, ptr noundef nonnull readonly align 4 dereferenceable(16) %i.cg, i64 16, i1 false), !tbaa.struct !51

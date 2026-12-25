@@ -205,7 +205,7 @@ bb.a:
   %i.cm = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   %i.cn = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.co = alloca [176 x i8], align 8              ; 7 uses
-  %i.cp = alloca [32 x i8], align 8               ; 20 uses
+  %i.cp = alloca [32 x i8], align 16              ; 18 uses
   %i.cq = alloca [40 x i8], align 8               ; 6 uses
   %i.cr = alloca [40 x i8], align 8               ; 6 uses
   %i.cs = alloca [40 x i8], align 8               ; 6 uses
@@ -608,7 +608,7 @@ _RNCNCNCNvCshDScVpnq8df_5uu_pr13build_optionss1_00s0_0B7_.exit.i.i.i: ; preds = 
   %.sroa.023.0.copyload.i.i.i = load i64, ptr %i.be, align 8, !noalias !1877 ; 2 uses
   %.sroa.625.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.be, i64 8
   %.sroa.625.0.copyload.i.i.i = load i32, ptr %.sroa.625.0..sroa_idx.i.i.i, align 8, !noalias !1877 ; 2 uses
-  store i64 %.sroa.023.0.copyload.i.i.i, ptr %i.cp, align 8
+  store i64 %.sroa.023.0.copyload.i.i.i, ptr %i.cp, align 16
   %.sroa.457.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
   store i32 %.sroa.625.0.copyload.i.i.i, ptr %.sroa.457.0..sroa_idx.i.i.i, align 8
   %.sroa.558.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.cp, i64 12
@@ -636,7 +636,7 @@ _RNvMsp_NtCs6JMX4GRUq9U_4core3numl27from_ascii_bytes_radix_impl.exit.thread.i.i.
   %.sroa.05.0.copyload.i.i.i = load i64, ptr %i.bf, align 8, !noalias !1877 ; 2 uses
   %.sroa.67.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bf, i64 8
   %.sroa.67.0.copyload.i.i.i = load i32, ptr %.sroa.67.0..sroa_idx.i.i.i, align 8, !noalias !1877 ; 2 uses
-  store i64 %.sroa.05.0.copyload.i.i.i, ptr %i.cp, align 8
+  store i64 %.sroa.05.0.copyload.i.i.i, ptr %i.cp, align 16
   %.sroa.444.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
   store i32 %.sroa.67.0.copyload.i.i.i, ptr %.sroa.444.0..sroa_idx.i.i.i, align 8
   %.sroa.545.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.cp, i64 12
@@ -654,15 +654,11 @@ bb.dc:                                            ; preds = %bb.db
   br label %_RNCNvCshDScVpnq8df_5uu_pr13build_optionss1_0B3_.exitthread-pre-split
 
 _RNCNvCshDScVpnq8df_5uu_pr13build_optionss1_0B3_.exit.thread: ; preds = %bb.bj
-  store i64 -1, ptr %i.cp, align 8
-  %.sroa.4.0..sroa_idx.i630 = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
-  store i32 9, ptr %.sroa.4.0..sroa_idx.i630, align 8
-  %.sroa.5.0..sroa_idx.i631 = getelementptr inbounds nuw i8, ptr %i.cp, i64 12
-  store i32 8, ptr %.sroa.5.0..sroa_idx.i631, align 4
+  store <4 x i32> <i32 -1, i32 -1, i32 9, i32 8>, ptr %i.cp, align 16
   br label %bb.df
 
 _RNCNvCshDScVpnq8df_5uu_pr13build_optionss1_0B3_.exitthread-pre-split: ; preds = %bb.dc, %bb.da, %bb.cz, %bb.ch
-  %.sroa.065.0.copyload.pr.pr = load i64, ptr %i.cp, align 8
+  %.sroa.065.0.copyload.pr.pr = load i64, ptr %i.cp, align 16
   %.sroa.667.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
   %.sroa.667.0.copyload.pre = load i32, ptr %.sroa.667.0..sroa_idx.phi.trans.insert, align 8
   br label %_RNCNvCshDScVpnq8df_5uu_pr13build_optionss1_0B3_.exit
@@ -674,7 +670,7 @@ _RNCNvCshDScVpnq8df_5uu_pr13build_optionss1_0B3_.exit.thread1074: ; preds = %bb.
   store i32 %spec.select.ph.i.sink, ptr %i.su, align 8
   %i.sv = getelementptr inbounds nuw i8, ptr %i.cp, i64 12
   store i32 %.sink, ptr %i.sv, align 4
-  store i64 -1, ptr %i.cp, align 8
+  store i64 -1, ptr %i.cp, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.be), !noalias !1875
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bf), !noalias !1875
   br label %bb.df
@@ -698,7 +694,7 @@ bb.dd:                                            ; preds = %_RINvMNtNtCsgNwXemy
 
 bb.de:                                            ; preds = %_RNCNvCshDScVpnq8df_5uu_pr13build_optionss1_0B3_.exit
   %.sroa.6371.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6371.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %i.ds, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6371.0..sroa_idx, ptr noundef nonnull align 16 dereferenceable(16) %i.ds, i64 16, i1 false)
   %i.sx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.065.0.copyload.pr, ptr %i.sx, align 8
   %.sroa.4369.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16

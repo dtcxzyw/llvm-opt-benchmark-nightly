@@ -205,13 +205,12 @@ declare { i64, i64 } @JS_GetException(ptr noundef) local_unnamed_addr #3
 ; Function Attrs: cold nounwind uwtable
 define internal fastcc void @js_std_dump_error1(ptr noundef %0, i64 %1, i64 %2) unnamed_addr #14 {
 .peel.begin:
-  %3 = alloca %struct.JSValue, align 8            ; 15 uses
+  %3 = alloca %struct.JSValue, align 16           ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #34
   %i.a = tail call { i64, i64 } @JS_DupValue(ptr noundef %0, i64 %1, i64 %2) #34 ; 2 uses
   %i.b = extractvalue { i64, i64 } %i.a, 0        ; 7 uses
   %i.c = extractvalue { i64, i64 } %i.a, 1        ; 7 uses
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 10 uses
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 9 uses
   %i.d = tail call zeroext i1 @JS_IsError(i64 %i.b, i64 %i.c) #34 ; 2 uses
   %i.e = load ptr, ptr @stderr, align 8, !tbaa !28 ; 2 uses
   %i.f = tail call ptr @JS_ToCStringLen2(ptr noundef %0, ptr noundef null, i64 %i.b, i64 %i.c, i1 noundef zeroext false) #34 ; 3 uses
@@ -239,7 +238,7 @@ bb.d:                                             ; preds = %js_dump_obj.exit.pe
   %i.i = tail call { i64, i64 } @JS_GetPropertyStr(ptr noundef %0, i64 %i.b, i64 %i.c, ptr noundef nonnull @.str.242) #34 ; 2 uses
   %i.j = extractvalue { i64, i64 } %i.i, 0
   %i.k = extractvalue { i64, i64 } %i.i, 1        ; 2 uses
-  store i64 %i.j, ptr %3, align 8, !tbaa !12
+  store i64 %i.j, ptr %3, align 16, !tbaa !12
   store i64 %i.k, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
   br label %bb.e
 
@@ -251,7 +250,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.o = load ptr, ptr @stderr, align 8, !tbaa !28 ; 2 uses
-  %i.p = load i64, ptr %3, align 8
+  %i.p = load i64, ptr %3, align 16
   %i.q = call ptr @JS_ToCStringLen2(ptr noundef %0, ptr noundef null, i64 %i.p, i64 %i.l, i1 noundef zeroext false) #34 ; 3 uses
   %.not.i34.peel = icmp eq ptr %i.q, null
   br i1 %.not.i34.peel, label %bb.h, label %bb.g
@@ -266,7 +265,7 @@ bb.h:                                             ; preds = %bb.f
   br label %js_dump_obj.exit36.peel
 
 js_dump_obj.exit36.peel:                          ; preds = %bb.h, %bb.g
-  %i.s = load i64, ptr %3, align 8
+  %i.s = load i64, ptr %3, align 16
   %i.t = load i64, ptr %.sroa.3.0..sroa_idx, align 8
   call void @JS_FreeValue(ptr noundef %0, i64 %i.s, i64 %i.t) #34
   br label %bb.i
@@ -278,7 +277,7 @@ bb.j:                                             ; preds = %bb.i
   %i.u = call { i64, i64 } @JS_GetPropertyStr(ptr noundef %0, i64 %i.b, i64 %i.c, ptr noundef nonnull @.str.243) #34 ; 2 uses
   %i.v = extractvalue { i64, i64 } %i.u, 0        ; 2 uses
   %i.w = extractvalue { i64, i64 } %i.u, 1        ; 3 uses
-  store i64 %i.v, ptr %3, align 8, !tbaa !12
+  store i64 %i.v, ptr %3, align 16, !tbaa !12
   store i64 %i.w, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
   %i.x = and i64 %i.w, 4294967295
   %i.y = icmp eq i64 %i.x, 3
@@ -294,7 +293,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.t, %.peel.next
   %.0 = phi i32 [ 1, %.peel.next ], [ %i.aw, %bb.t ] ; 2 uses
   %.sroa.10.0 = phi i64 [ %.sroa.10.0.copyload.peel, %.peel.next ], [ %.sroa.10.0.copyload, %bb.t ] ; 8 uses
-  %.sroa.011.0 = load i64, ptr %3, align 8, !tbaa !12 ; 8 uses
+  %.sroa.011.0 = load i64, ptr %3, align 16, !tbaa !12 ; 8 uses
   %i.aa = call zeroext i1 @JS_IsError(i64 %.sroa.011.0, i64 %.sroa.10.0) #34
   %i.ab = load ptr, ptr @stderr, align 8, !tbaa !28 ; 2 uses
   %i.ac = call ptr @JS_ToCStringLen2(ptr noundef %0, ptr noundef null, i64 %.sroa.011.0, i64 %.sroa.10.0, i1 noundef zeroext false) #34 ; 3 uses
@@ -314,16 +313,14 @@ js_dump_obj.exit:                                 ; preds = %bb.l, %bb.m
   br i1 %i.aa, label %bb.n, label %.thread54
 
 .thread54:                                        ; preds = %js_dump_obj.exit
-  store i32 0, ptr %3, align 8, !tbaa !12
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !12
-  store i64 3, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
+  store <4 x i32> <i32 0, i32 0, i32 3, i32 0>, ptr %3, align 16, !tbaa !12
   br label %.loopexit
 
 bb.n:                                             ; preds = %js_dump_obj.exit
   %i.ae = call { i64, i64 } @JS_GetPropertyStr(ptr noundef %0, i64 %.sroa.011.0, i64 %.sroa.10.0, ptr noundef nonnull @.str.242) #34 ; 2 uses
   %i.af = extractvalue { i64, i64 } %i.ae, 0
   %i.ag = extractvalue { i64, i64 } %i.ae, 1      ; 3 uses
-  store i64 %i.af, ptr %3, align 8, !tbaa !12
+  store i64 %i.af, ptr %3, align 16, !tbaa !12
   store i64 %i.ag, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
   %i.ah = and i64 %i.ag, 4294967295
   %i.ai = icmp eq i64 %i.ah, 3
@@ -331,7 +328,7 @@ bb.n:                                             ; preds = %js_dump_obj.exit
 
 bb.o:                                             ; preds = %bb.n
   %i.aj = load ptr, ptr @stderr, align 8, !tbaa !28 ; 2 uses
-  %i.ak = load i64, ptr %3, align 8
+  %i.ak = load i64, ptr %3, align 16
   %i.al = call ptr @JS_ToCStringLen2(ptr noundef %0, ptr noundef null, i64 %i.ak, i64 %i.ag, i1 noundef zeroext false) #34 ; 3 uses
   %.not.i34 = icmp eq ptr %i.al, null
   br i1 %.not.i34, label %bb.q, label %bb.p
@@ -346,7 +343,7 @@ bb.q:                                             ; preds = %bb.o
   br label %js_dump_obj.exit36
 
 js_dump_obj.exit36:                               ; preds = %bb.p, %bb.q
-  %i.an = load i64, ptr %3, align 8
+  %i.an = load i64, ptr %3, align 16
   %i.ao = load i64, ptr %.sroa.3.0..sroa_idx, align 8
   call void @JS_FreeValue(ptr noundef %0, i64 %i.an, i64 %i.ao) #34
   br label %bb.r
@@ -359,7 +356,7 @@ bb.s:                                             ; preds = %bb.r
   %i.aq = call { i64, i64 } @JS_GetPropertyStr(ptr noundef %0, i64 %.sroa.011.0, i64 %.sroa.10.0, ptr noundef nonnull @.str.243) #34 ; 2 uses
   %i.ar = extractvalue { i64, i64 } %i.aq, 0      ; 2 uses
   %i.as = extractvalue { i64, i64 } %i.aq, 1      ; 3 uses
-  store i64 %i.ar, ptr %3, align 8, !tbaa !12
+  store i64 %i.ar, ptr %3, align 16, !tbaa !12
   store i64 %i.as, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
   %i.at = and i64 %i.as, 4294967295
   %i.au = icmp eq i64 %i.at, 3
@@ -762,7 +759,7 @@ bb.f:                                             ; preds = %bb.d
   br i1 %.not39, label %bb.g, label %bb.i
 
 bb.g:                                             ; preds = %bb.f
-  %i.y = tail call ptr @js_mallocz(ptr noundef %0, i64 noundef 40) #34 ; 11 uses
+  %i.y = tail call ptr @js_mallocz(ptr noundef %0, i64 noundef 40) #34 ; 9 uses
   %.not40 = icmp eq ptr %i.y, null
   br i1 %.not40, label %bb.j, label %bb.h
 
@@ -772,11 +769,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ab = getelementptr inbounds nuw i8, ptr %i.y, i64 16
   store ptr %i.z, ptr %i.ab, align 8, !tbaa !41
   %i.ac = getelementptr inbounds nuw i8, ptr %i.y, i64 24
-  store i32 0, ptr %i.ac, align 8, !tbaa !12
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 28
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !12
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 32
-  store i64 2, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
+  store <4 x i32> <i32 0, i32 0, i32 2, i32 0>, ptr %i.ac, align 8, !tbaa !12
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 48 ; 3 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !44 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
@@ -1179,15 +1172,12 @@ bb.e:                                             ; preds = %bb.d
 find_rh.exit:                                     ; preds = %bb.e
   %i.p = getelementptr inbounds nuw i8, ptr %.0.i, i64 24 ; 2 uses
   %i.q = sext i32 %5 to i64
-  %i.r = getelementptr inbounds [16 x i8], ptr %i.p, i64 %i.q ; 4 uses
+  %i.r = getelementptr inbounds [16 x i8], ptr %i.p, i64 %i.q ; 3 uses
   %i.s = load i64, ptr %i.r, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %i.u = load i64, ptr %i.t, align 8
   call void @JS_FreeValue(ptr noundef %0, i64 %i.s, i64 %i.u) #34
-  store i32 0, ptr %i.r, align 8, !tbaa !12
-  %.sroa.26.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 4
-  store i32 0, ptr %.sroa.26.0..sroa_idx, align 4, !tbaa !12
-  store i64 2, ptr %i.t, align 8, !tbaa !15
+  store <4 x i32> <i32 0, i32 0, i32 2, i32 0>, ptr %i.r, align 8, !tbaa !12
   %i.v = getelementptr inbounds nuw i8, ptr %.0.i, i64 32 ; 2 uses
   %i.w = load i64, ptr %i.v, align 8
   %i.x = and i64 %i.w, 4294967295
@@ -1248,7 +1238,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.au, label %find_rh.exit57, label %bb.k, !llvm.loop !0
 
 bb.m:                                             ; preds = %bb.k
-  %i.av = call ptr @js_mallocz(ptr noundef %0, i64 noundef 56) #34 ; 13 uses
+  %i.av = call ptr @js_mallocz(ptr noundef %0, i64 noundef 56) #34 ; 9 uses
   %.not50 = icmp eq ptr %i.av, null
   br i1 %.not50, label %find_rh.exit.thread, label %bb.n
 
@@ -1257,17 +1247,9 @@ bb.n:                                             ; preds = %bb.m
   %i.ax = getelementptr inbounds nuw i8, ptr %i.av, i64 16
   store i32 %i.aw, ptr %i.ax, align 8, !tbaa !38
   %i.ay = getelementptr inbounds nuw i8, ptr %i.av, i64 24
-  store i32 0, ptr %i.ay, align 8, !tbaa !12
-  %.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.av, i64 28
-  store i32 0, ptr %.sroa.23.0..sroa_idx, align 4, !tbaa !12
-  %.sroa.34.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.av, i64 32
-  store i64 2, ptr %.sroa.34.0..sroa_idx, align 8, !tbaa !15
+  store <4 x i32> <i32 0, i32 0, i32 2, i32 0>, ptr %i.ay, align 8, !tbaa !12
   %i.az = getelementptr inbounds nuw i8, ptr %i.av, i64 40
-  store i32 0, ptr %i.az, align 8, !tbaa !12
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.av, i64 44
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !12
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.av, i64 48
-  store i64 2, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !15
+  store <4 x i32> <i32 0, i32 0, i32 2, i32 0>, ptr %i.az, align 8, !tbaa !12
   %i.ba = load ptr, ptr %i.d, align 8, !tbaa !44  ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
   store ptr %i.av, ptr %i.bb, align 8, !tbaa !30

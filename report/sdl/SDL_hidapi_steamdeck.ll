@@ -43,7 +43,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal zeroext i1 @HIDAPI_DriverSteamDeck_InitDevice(ptr noundef %0) #0 {
 bb.a:
-  %i.a = alloca [65 x i8], align 16               ; 19 uses
+  %i.a = alloca [65 x i8], align 16               ; 9 uses
   %i.b = alloca [64 x i8], align 16               ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   %i.c = tail call noalias dereferenceable_or_null(48) ptr @SDL_calloc_REAL(i64 noundef 1, i64 noundef 48) #7 ; 3 uses
@@ -73,27 +73,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   store i8 -121, ptr %i.k, align 1
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  store i8 15, ptr %i.m, align 2
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 3
-  store i8 24, ptr %1, align 1
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i16 0, ptr %2, align 4
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 6
-  store i8 7, ptr %3, align 2
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 7
-  store i16 7, ptr %4, align 1
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 9
-  store i8 8, ptr %5, align 1
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 10
-  store i16 7, ptr %6, align 2
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i8 52, ptr %7, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 13
-  store i16 -1, ptr %8, align 1
-  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 15
-  store i8 53, ptr %9, align 1
-  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i16 -1, ptr %10, align 16
+  store <16 x i8> <i8 15, i8 24, i8 0, i8 0, i8 7, i8 7, i8 0, i8 8, i8 7, i8 0, i8 52, i8 -1, i8 -1, i8 53, i8 -1, i8 -1>, ptr %i.m, align 2
   %i.n = call i32 @SDL_hid_send_feature_report_REAL(ptr noundef %i.j, ptr noundef nonnull %i.a, i64 noundef 65) #6
   %.not18.i = icmp eq i32 %i.n, 65
   br i1 %.not18.i, label %bb.e, label %DisableDeckLizardMode.exit.thread

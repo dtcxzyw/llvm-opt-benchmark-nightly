@@ -202,9 +202,7 @@ _ZNSt13__atomic_baseIjE23compare_exchange_strongERjjSt12memory_orderS2_.exit.thr
   br i1 %i.l, label %bb.e, label %_ZSt3minIN4absl12lts_202605268DurationEERKT_S5_S5_.exit.i.i.i.i
 
 bb.e:                                             ; preds = %.noexc
-  store i32 5000, ptr getelementptr inbounds nuw (i8, ptr @_ZN4absl12lts_2026052612_GLOBAL__N_17globalsE, i64 8), align 8, !tbaa !15
-  store i32 250, ptr getelementptr inbounds nuw (i8, ptr @_ZN4absl12lts_2026052612_GLOBAL__N_17globalsE, i64 12), align 4, !tbaa !15
-  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN4absl12lts_2026052612_GLOBAL__N_17globalsE, i64 16), align 16, !tbaa !15
+  store <4 x i32> <i32 5000, i32 250, i32 0, i32 0>, ptr getelementptr inbounds nuw (i8, ptr @_ZN4absl12lts_2026052612_GLOBAL__N_17globalsE, i64 8), align 8, !tbaa !15
   store i32 40000, ptr getelementptr inbounds nuw (i8, ptr @_ZN4absl12lts_2026052612_GLOBAL__N_17globalsE, i64 24), align 8, !tbaa !15
   br label %"_ZSt6invokeIZN4absl12lts_2026052612_GLOBAL__N_115GetMutexGlobalsEvE3$_0JEENSt13invoke_resultIT_JDpT0_EE4typeEOS5_DpOS6_.exit"
 
