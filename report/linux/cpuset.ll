@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/linux/original/cpuset?download=true
-inline.NumInlined: 457
+inline.NumInlined: 456
 inline.NumDeleted: 120
 loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 1
@@ -205,13 +205,7 @@ xcpus_empty.exit:                                 ; preds = %bb.f
 
 xcpus_empty.exit.thread:                          ; preds = %bb.f, %xcpus_empty.exit
   %i.q = icmp eq ptr %.val76, @top_cpuset
-  br i1 %i.q, label %bb.g, label %.split
-
-.split:                                           ; preds = %xcpus_empty.exit.thread
-  %3 = getelementptr i8, ptr %.val76, i64 316
-  %.val = load i32, ptr %3, align 4
-  %4 = icmp sgt i32 %.val, 0
-  br i1 %4, label %bb.i, label %bb.j
+  br i1 %i.q, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %xcpus_empty.exit.thread
   %i.r = getelementptr i8, ptr %0, i64 296
@@ -221,18 +215,19 @@ bb.g:                                             ; preds = %xcpus_empty.exit.th
   %.not147 = icmp eq i64 %i.u, 0
   br i1 %.not147, label %bb.h, label %update_partition_exclusive_flag.exit.thread139
 
-bb.h:                                             ; preds = %bb.g
-  %top_cpuset.val = load i32, ptr getelementptr inbounds nuw (i8, ptr @top_cpuset, i64 316), align 4
+bb.h:                                             ; preds = %bb.g, %xcpus_empty.exit.thread
+  %3 = getelementptr i8, ptr %.val76, i64 316
+  %top_cpuset.val = load i32, ptr %3, align 4
   %i.v = icmp sgt i32 %top_cpuset.val, 0
   br i1 %i.v, label %bb.i, label %bb.j
 
-bb.i:                                             ; preds = %.split, %bb.h
+bb.i:                                             ; preds = %bb.h
   %i.w = icmp ne i32 %1, 1
   %i.x = zext i1 %i.w to i32
   %i.y = call fastcc i32 @update_parent_effective_cpumask(ptr noundef %0, i32 noundef %i.x, ptr noundef null, ptr noundef nonnull %2) #25, !srcloc !166
   br label %update_partition_exclusive_flag.exit
 
-bb.j:                                             ; preds = %.split, %bb.h
+bb.j:                                             ; preds = %bb.h
   %i.z = call fastcc i32 @remote_partition_enable(ptr noundef %0, i32 noundef %1, ptr noundef nonnull %2) #25, !srcloc !167
   br label %update_partition_exclusive_flag.exit
 

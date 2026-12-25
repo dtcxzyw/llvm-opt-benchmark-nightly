@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openblas/original/memory?download=true
-inline.NumInlined: 6
+inline.NumInlined: 5
 inline.NumDeleted: 1
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 8
@@ -204,8 +204,7 @@ bb.g:                                             ; preds = %bb.e
   br label %.split12
 
 .split12:                                         ; preds = %bb.d, %.split
-  %.sink = phi ptr [ %.0, %.split ], [ inttoptr (i64 -1 to ptr), %bb.d ]
-  %i.o = tail call i64 (i64, ...) @syscall(i64 noundef 237, ptr noundef %.sink, i64 noundef 134217728, i32 noundef 1, ptr noundef null, i64 noundef 0, i32 noundef 0) #17 ; 0 uses
+  %i.o = tail call i64 (i64, ...) @syscall(i64 noundef 237, ptr noundef %.0, i64 noundef 134217728, i32 noundef 1, ptr noundef null, i64 noundef 0, i32 noundef 0) #17 ; 0 uses
   ret ptr %.0
 }
 

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cpython/original/_elementtree?download=true
-inline.NumInlined: 446
+inline.NumInlined: 445
 inline.NumDeleted: 84
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 2
@@ -205,36 +205,27 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 5 uses
   %i.d = alloca [2 x ptr], align 16               ; 5 uses
   %i.e = icmp eq ptr %1, @_Py_NoneStruct
-  br i1 %i.e, label %.split, label %bb.b
-
-.split:                                           ; preds = %bb.a
-  %3 = load i32, ptr @_Py_NoneStruct, align 8, !tbaa !238 ; 2 uses
-  %4 = icmp ugt i32 %3, -1073741825
-  br i1 %4, label %_Py_NewRef.exit, label %5
-
-5:                                                ; preds = %.split
-  %6 = add nuw i32 %3, 1
-  store i32 %6, ptr @_Py_NoneStruct, align 8, !tbaa !238
-  br label %_Py_NewRef.exit
+  br i1 %i.e, label %.split25, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr i8, ptr %1, i64 8
   %.val42.a = load ptr, ptr %i.f, align 8, !tbaa !242 ; 3 uses
   %.not = icmp eq ptr %.val42.a, @PyUnicode_Type
-  %7 = load i32, ptr %1, align 8, !tbaa !238      ; 3 uses
   br i1 %.not, label %.split25, label %bb.d
 
-.split25:                                         ; preds = %bb.b
-  %i.g = icmp ugt i32 %7, -1073741825
+.split25:                                         ; preds = %bb.b, %bb.a
+  %3 = load i32, ptr %1, align 8, !tbaa !238      ; 2 uses
+  %i.g = icmp ugt i32 %3, -1073741825
   br i1 %i.g, label %_Py_NewRef.exit, label %bb.c
 
 bb.c:                                             ; preds = %.split25
-  %i.h = add nuw i32 %7, 1
+  %i.h = add nuw i32 %3, 1
   store i32 %i.h, ptr %1, align 8, !tbaa !238
   br label %_Py_NewRef.exit
 
 bb.d:                                             ; preds = %bb.b
-  %.not46.a = icmp eq i32 %7, 1
+  %.val42 = load i32, ptr %1, align 8, !tbaa !238
+  %.not46.a = icmp eq i32 %.val42, 1
   br i1 %.not46.a, label %bb.e, label %bb.n
 
 bb.e:                                             ; preds = %bb.d
@@ -350,8 +341,8 @@ Py_DECREF.exit:                                   ; preds = %Py_INCREF.exit, %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #11
   br label %_Py_NewRef.exit
 
-_Py_NewRef.exit:                                  ; preds = %bb.m, %bb.l, %Py_INCREF.exit38, %bb.j, %bb.c, %.split25, %5, %.split, %Py_DECREF.exit, %bb.o
-  %.1 = phi ptr [ %1, %bb.c ], [ %i.ac, %Py_DECREF.exit ], [ null, %bb.o ], [ %i.n, %bb.j ], [ @_Py_NoneStruct, %5 ], [ @_Py_NoneStruct, %.split ], [ %1, %.split25 ], [ %i.q, %Py_INCREF.exit38 ], [ %i.q, %bb.l ], [ %i.q, %bb.m ]
+_Py_NewRef.exit:                                  ; preds = %bb.m, %bb.l, %Py_INCREF.exit38, %bb.j, %bb.c, %.split25, %Py_DECREF.exit, %bb.o
+  %.1 = phi ptr [ %1, %bb.c ], [ %i.ac, %Py_DECREF.exit ], [ null, %bb.o ], [ %i.n, %bb.j ], [ %1, %.split25 ], [ %i.q, %Py_INCREF.exit38 ], [ %i.q, %bb.l ], [ %i.q, %bb.m ]
   ret ptr %.1
 }
 

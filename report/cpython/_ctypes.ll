@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cpython/original/_ctypes?download=true
-inline.NumInlined: 551
+inline.NumInlined: 550
 inline.NumDeleted: 93
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 4
@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.b = getelementptr i8, ptr %0, i64 96
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !382  ; 2 uses
-  %i.d = getelementptr i8, ptr %3, i64 8          ; 6 uses
+  %i.d = getelementptr i8, ptr %3, i64 8          ; 7 uses
   %.val89 = load ptr, ptr %i.d, align 8, !tbaa !339 ; 2 uses
   %.not.i91 = icmp eq ptr %.val89, %i.c
   br i1 %.not.i91, label %PyObject_TypeCheck.exit.thread, label %PyObject_TypeCheck.exit
@@ -293,21 +293,21 @@ PyObject_TypeCheck.exit93:                        ; preds = %bb.m
   br i1 %.not13, label %.split63, label %PyObject_TypeCheck.exit93.thread
 
 .split63:                                         ; preds = %PyObject_TypeCheck.exit93
-  %_Py_NoneStruct.val = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_Py_NoneStruct, i64 8), align 8, !tbaa !339
+  %_Py_NoneStruct.val = load ptr, ptr %i.d, align 8, !tbaa !339
   br label %.split
 
 PyObject_TypeCheck.exit93.thread:                 ; preds = %bb.m, %PyObject_TypeCheck.exit93
   store ptr null, ptr %5, align 8, !tbaa !377
   br label %Py_DECREF.exit
 
-.split:                                           ; preds = %bb.l, %.split63
+.split:                                           ; preds = %.split63, %bb.l
   %phi.call = phi ptr [ %_Py_NoneStruct.val, %.split63 ], [ %.val84.a, %bb.l ]
-  %.in = getelementptr i8, ptr %1, i64 24
-  %6 = load ptr, ptr %.in, align 8, !tbaa !384
-  %i.ae = load ptr, ptr @PyExc_TypeError, align 8, !tbaa !354
+  %6 = load ptr, ptr @PyExc_TypeError, align 8, !tbaa !354
+  %7 = getelementptr i8, ptr %1, i64 24
+  %i.ae = load ptr, ptr %7, align 8, !tbaa !384
   %i.af = getelementptr i8, ptr %phi.call, i64 24
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !384
-  %i.ah = tail call ptr (ptr, ptr, ...) @PyErr_Format(ptr noundef %i.ae, ptr noundef nonnull @.str.23, ptr noundef %6, ptr noundef %i.ag) #17 ; 0 uses
+  %i.ah = tail call ptr (ptr, ptr, ...) @PyErr_Format(ptr noundef %6, ptr noundef nonnull @.str.23, ptr noundef %i.ae, ptr noundef %i.ag) #17 ; 0 uses
   br label %Py_DECREF.exit
 
 PyObject_TypeCheck.exit.thread:                   ; preds = %bb.c, %PyObject_TypeCheck.exit

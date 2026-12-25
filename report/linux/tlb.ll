@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/linux/original/tlb?download=true
-inline.NumInlined: 179
+inline.NumInlined: 177
 inline.NumDeleted: 76
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumUnrolled: 3
@@ -204,7 +204,7 @@ _test_bit.exit:                                   ; preds = %cond_mitigation.exi
   tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !73
   br label %arch_set_bit.exit
 
-arch_set_bit.exit:                                ; preds = %.split, %mm_needs_global_asid.exit, %.split74
+arch_set_bit.exit:                                ; preds = %.split74, %.split, %mm_needs_global_asid.exit
   %i.ap = getelementptr i8, ptr %1, i64 1432
   %i.aq = load volatile i64, ptr %i.ap, align 8   ; 2 uses
   %i.ar = tail call fastcc i32 @choose_new_asid(ptr noundef %1, i64 noundef %i.aq) #12 ; 6 uses

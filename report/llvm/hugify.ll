@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/hugify?download=true
-inline.NumInlined: 30
+inline.NumInlined: 29
 inline.NumDeleted: 17
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumRuntimeUnrolled: 4
@@ -206,7 +206,7 @@ bb.a:
   %i.e = alloca [40 x i8], align 16               ; 4 uses
   %i.f = and i64 ptrtoint (ptr @__hot_start to i64), 2097144
   %i.g = sub nsw i64 0, %i.f
-  %i.h = getelementptr inbounds i8, ptr @__hot_start, i64 %i.g ; 8 uses
+  %i.h = getelementptr inbounds i8, ptr @__hot_start, i64 %i.g ; 7 uses
   %i.i = and i64 ptrtoint (ptr getelementptr inbounds nuw (i8, ptr @__hot_end, i64 2097151) to i64), 2097151
   %i.j = sub nsw i64 0, %i.i
   %i.k = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @__hot_end, i64 2097151), i64 %i.j ; 2 uses
@@ -488,39 +488,26 @@ _ZL22hasPagecacheTHPSupportv.exit:                ; preds = %_ZL16getKernelVersi
 bb.f:                                             ; preds = %.sink.split, %_ZL22hasPagecacheTHPSupportv.exit
   %i.bx = ptrtoint ptr %i.k to i64
   %i.by = ptrtoint ptr %i.h to i64                ; 2 uses
-  %i.bz = sub i64 %i.bx, %i.by                    ; 11 uses
+  %i.bz = sub i64 %i.bx, %i.by                    ; 8 uses
   %i.ca = call noundef ptr asm sideeffect "movq $$9, %rax\0Asyscall\0A", "={ax},{di},{si},{dx},{r10},{r8},{r9},~{cc},~{rcx},~{r11},~{memory},~{dirflag},~{fpsr},~{flags}"(i64 0, i64 %i.bz, i64 3, i64 34, i64 -1, i64 0) #8, !srcloc !25 ; 4 uses
   %i.cb = icmp eq ptr %i.ca, inttoptr (i64 -1 to ptr)
-  br i1 %i.cb, label %.split18.i, label %.split.i
+  br i1 %i.cb, label %.lr.ph.i.i.a, label %.split18.i
 
-.split.i:                                         ; preds = %bb.f
-  %.not7.i.i = icmp eq i64 %i.bz, 0
-  br i1 %.not7.i.i, label %memcpy.exit.i, label %.lr.ph.i.i.a
-
-.lr.ph.i.i.a:                                     ; preds = %.split.i, %.lr.ph.i.i.a
-  %.010.i.i = phi ptr [ %2, %.lr.ph.i.i.a ], [ %i.h, %.split.i ] ; 2 uses
-  %.059.i.i = phi ptr [ %4, %.lr.ph.i.i.a ], [ %i.ca, %.split.i ] ; 2 uses
-  %.068.i.i = phi i64 [ %1, %.lr.ph.i.i.a ], [ %i.bz, %.split.i ]
-  %1 = add i64 %.068.i.i, -1                      ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.010.i.i, i64 1
-  %3 = load i8, ptr %.010.i.i, align 1, !tbaa !8
-  %4 = getelementptr inbounds nuw i8, ptr %.059.i.i, i64 1
-  store i8 %3, ptr %.059.i.i, align 1, !tbaa !8
-  %.not.i.i10 = icmp eq i64 %1, 0
-  br i1 %.not.i.i10, label %memcpy.exit.i, label %.lr.ph.i.i.a, !llvm.loop !0
-
-.split18.i:                                       ; preds = %bb.f
+.lr.ph.i.i.a:                                     ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(50) %i.a, ptr noundef nonnull align 16 dereferenceable(50) @__const._ZL18hugifyForOldKernelPhS_.Msg, i64 50, i1 false)
-  %5 = call noundef i64 asm sideeffect "movq $$1, %rax\0Asyscall\0A", "={ax},{di},{si},{dx},~{cc},~{rcx},~{r11},~{memory},~{dirflag},~{fpsr},~{flags}"(i64 2, ptr nonnull %i.a, i64 range(i64 40, 65) 50) #8, !srcloc !26 ; 0 uses
-  %6 = call noundef i64 asm sideeffect "movq $$231, %rax\0Asyscall\0A", "={ax},{di},~{cc},~{rcx},~{r11},~{memory},~{dirflag},~{fpsr},~{flags}"(i64 1) #8, !srcloc !27 ; 0 uses
+  %1 = call noundef i64 asm sideeffect "movq $$1, %rax\0Asyscall\0A", "={ax},{di},{si},{dx},~{cc},~{rcx},~{r11},~{memory},~{dirflag},~{fpsr},~{flags}"(i64 2, ptr nonnull %i.a, i64 range(i64 40, 65) 50) #8, !srcloc !26 ; 0 uses
+  %2 = call noundef i64 asm sideeffect "movq $$231, %rax\0Asyscall\0A", "={ax},{di},~{cc},~{rcx},~{r11},~{memory},~{dirflag},~{fpsr},~{flags}"(i64 1) #8, !srcloc !27 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
-  %.not7.i19.i = icmp eq i64 %i.bz, 0
+  br label %.split18.i
+
+.split18.i:                                       ; preds = %.lr.ph.i.i.a, %bb.f
+  %.not7.i19.i = icmp eq i64 %i.bz, 0             ; 2 uses
   br i1 %.not7.i19.i, label %memcpy.exit.i, label %.lr.ph.i20.i
 
 .lr.ph.i20.i:                                     ; preds = %.split18.i, %.lr.ph.i20.i
   %.010.i21.i = phi ptr [ %i.cd, %.lr.ph.i20.i ], [ %i.h, %.split18.i ] ; 2 uses
-  %.059.i22.i = phi ptr [ %i.cf, %.lr.ph.i20.i ], [ inttoptr (i64 -1 to ptr), %.split18.i ] ; 2 uses
+  %.059.i22.i = phi ptr [ %i.cf, %.lr.ph.i20.i ], [ %i.ca, %.split18.i ] ; 2 uses
   %.068.i23.i = phi i64 [ %i.cc, %.lr.ph.i20.i ], [ %i.bz, %.split18.i ]
   %i.cc = add i64 %.068.i23.i, -1                 ; 2 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %.010.i21.i, i64 1
@@ -530,7 +517,7 @@ bb.f:                                             ; preds = %.sink.split, %_ZL22
   %.not.i24.i = icmp eq i64 %i.cc, 0
   br i1 %.not.i24.i, label %memcpy.exit.i, label %.lr.ph.i20.i, !llvm.loop !0
 
-memcpy.exit.i:                                    ; preds = %.lr.ph.i.i.a, %.lr.ph.i20.i, %.split18.i, %.split.i
+memcpy.exit.i:                                    ; preds = %.lr.ph.i20.i, %.split18.i
   %i.cg = call noundef i32 asm sideeffect "movq $$157, %rax\0Asyscall\0A", "={ax},{di},{si},{rdx},{r10},{r8},~{dirflag},~{fpsr},~{flags}"(i32 41, i64 0, i64 0, i64 0, i64 0) #8, !srcloc !28 ; 0 uses
   %i.ch = call noundef ptr asm sideeffect "movq $$9, %rax\0Asyscall\0A", "={ax},{di},{si},{dx},{r10},{r8},{r9},~{cc},~{rcx},~{r11},~{memory},~{dirflag},~{fpsr},~{flags}"(i64 %i.by, i64 %i.bz, i64 3, i64 50, i64 -1, i64 0) #8, !srcloc !25
   %i.ci = icmp eq ptr %i.ch, inttoptr (i64 -1 to ptr)
@@ -558,8 +545,7 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %.not7.i26.i = icmp eq i64 %i.bz, 0
-  br i1 %.not7.i26.i, label %_ZL18hugifyForOldKernelPhS_.exit, label %.lr.ph.i27.i
+  br i1 %.not7.i19.i, label %_ZL18hugifyForOldKernelPhS_.exit, label %.lr.ph.i27.i
 
 .lr.ph.i27.i:                                     ; preds = %bb.j, %.lr.ph.i27.i
   %.010.i28.i = phi ptr [ %i.cq, %.lr.ph.i27.i ], [ %i.ca, %bb.j ] ; 2 uses

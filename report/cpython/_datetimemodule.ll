@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %_Py_NewRef.exit
 
 time_utcoffset.exit:                              ; preds = %_Py_NewRef.exit, %bb.h
   %i.aq = phi ptr [ %i.ap, %bb.h ], [ @_Py_NoneStruct, %_Py_NewRef.exit ]
-  %i.ar = tail call fastcc ptr @call_tzinfo_method(ptr noundef %i.aq, ptr noundef nonnull @.str.10, ptr noundef nonnull @_Py_NoneStruct) ; 12 uses
+  %i.ar = tail call fastcc ptr @call_tzinfo_method(ptr noundef %i.aq, ptr noundef nonnull @.str.10, ptr noundef nonnull @_Py_NoneStruct) ; 10 uses
   %i.as = load i32, ptr %.046, align 8, !tbaa !423 ; 2 uses
   %.not.i71 = icmp sgt i32 %i.as, -1
   br i1 %.not.i71, label %bb.i, label %Py_DECREF.exit72
@@ -229,17 +229,9 @@ bb.k:                                             ; preds = %Py_DECREF.exit72
   br i1 %i.aw, label %.split, label %bb.l
 
 .split:                                           ; preds = %bb.k
-  %i.ay = tail call i64 @Py_HashBuffer(ptr noundef %i.ax, i64 noundef 6) #16 ; 4 uses
+  %i.ay = tail call i64 @Py_HashBuffer(ptr noundef %i.ax, i64 noundef 6) #16 ; 2 uses
   store i64 %i.ay, ptr %i.a, align 8, !tbaa !428
-  %1 = load i32, ptr @_Py_NoneStruct, align 8, !tbaa !423 ; 2 uses
-  %.not.i61 = icmp sgt i32 %1, -1
-  br i1 %.not.i61, label %2, label %.critedge
-
-2:                                                ; preds = %.split
-  %3 = add nsw i32 %1, -1                         ; 2 uses
-  store i32 %3, ptr @_Py_NoneStruct, align 8, !tbaa !423
-  %4 = icmp eq i32 %3, 0
-  br i1 %4, label %.critedge.sink.split, label %.critedge
+  br label %.split53
 
 bb.l:                                             ; preds = %bb.k
   %i.az = load i8, ptr %i.ax, align 1, !tbaa !423
@@ -387,7 +379,8 @@ bb.w:                                             ; preds = %bb.v
   tail call void @_Py_Dealloc(ptr noundef nonnull %i.cu) #16
   br label %.split53
 
-.split53:                                         ; preds = %bb.u, %bb.v, %bb.w
+.split53:                                         ; preds = %bb.w, %bb.v, %bb.u, %.split
+  %.148 = phi i64 [ %i.ay, %.split ], [ %i.dc, %bb.u ], [ %i.dc, %bb.v ], [ %i.dc, %bb.w ] ; 3 uses
   %i.dg = load i32, ptr %i.ar, align 8, !tbaa !423 ; 2 uses
   %.not.i = icmp sgt i32 %i.dg, -1
   br i1 %.not.i, label %bb.x, label %.critedge
@@ -398,14 +391,13 @@ bb.x:                                             ; preds = %.split53
   %i.di = icmp eq i32 %i.dh, 0
   br i1 %i.di, label %.critedge.sink.split, label %.critedge
 
-.critedge.sink.split:                             ; preds = %bb.x, %bb.t, %bb.p, %2
-  %.sink = phi ptr [ @_Py_NoneStruct, %2 ], [ %i.ar, %bb.p ], [ %i.ar, %bb.t ], [ %i.ar, %bb.x ]
-  %.352.ph = phi i64 [ %i.ay, %2 ], [ -1, %bb.p ], [ -1, %bb.t ], [ %i.dc, %bb.x ]
-  tail call void @_Py_Dealloc(ptr noundef nonnull %.sink) #16
+.critedge.sink.split:                             ; preds = %bb.x, %bb.t, %bb.p
+  %.352.ph = phi i64 [ -1, %bb.t ], [ -1, %bb.p ], [ %.148, %bb.x ]
+  tail call void @_Py_Dealloc(ptr noundef nonnull %i.ar) #16
   br label %.critedge
 
-.critedge:                                        ; preds = %.critedge.sink.split, %bb.t, %bb.s, %bb.p, %bb.o, %bb.x, %.split53, %2, %.split, %bb.e, %Py_DECREF.exit72, %bb.a
-  %.352 = phi i64 [ -1, %bb.o ], [ %i.b, %bb.a ], [ -1, %bb.p ], [ -1, %Py_DECREF.exit72 ], [ -1, %bb.e ], [ %i.ay, %.split ], [ %i.ay, %2 ], [ %i.dc, %.split53 ], [ %i.dc, %bb.x ], [ -1, %bb.s ], [ -1, %bb.t ], [ %.352.ph, %.critedge.sink.split ]
+.critedge:                                        ; preds = %.critedge.sink.split, %bb.x, %.split53, %bb.t, %bb.s, %bb.p, %bb.o, %bb.e, %Py_DECREF.exit72, %bb.a
+  %.352 = phi i64 [ %i.b, %bb.a ], [ %.148, %.split53 ], [ -1, %Py_DECREF.exit72 ], [ -1, %bb.e ], [ %.148, %bb.x ], [ -1, %bb.o ], [ -1, %bb.p ], [ -1, %bb.s ], [ -1, %bb.t ], [ %.352.ph, %.critedge.sink.split ]
   ret i64 %.352
 }
 
@@ -808,7 +800,7 @@ bb.h:                                             ; preds = %_Py_NewRef.exit
 
 datetime_utcoffset.exit:                          ; preds = %_Py_NewRef.exit, %bb.h
   %i.be = phi ptr [ %i.bd, %bb.h ], [ @_Py_NoneStruct, %_Py_NewRef.exit ]
-  %i.bf = tail call fastcc ptr @call_tzinfo_method(ptr noundef %i.be, ptr noundef nonnull @.str.10, ptr noundef nonnull %.054) ; 12 uses
+  %i.bf = tail call fastcc ptr @call_tzinfo_method(ptr noundef %i.be, ptr noundef nonnull @.str.10, ptr noundef nonnull %.054) ; 10 uses
   %i.bg = load i32, ptr %.054, align 8, !tbaa !423 ; 2 uses
   %.not.i79 = icmp sgt i32 %i.bg, -1
   br i1 %.not.i79, label %bb.i, label %Py_DECREF.exit80
@@ -833,17 +825,9 @@ bb.k:                                             ; preds = %Py_DECREF.exit80
   br i1 %i.bk, label %.split, label %bb.l
 
 .split:                                           ; preds = %bb.k
-  %i.bm = tail call i64 @Py_HashBuffer(ptr noundef %i.bl, i64 noundef 10) #16 ; 4 uses
+  %i.bm = tail call i64 @Py_HashBuffer(ptr noundef %i.bl, i64 noundef 10) #16 ; 2 uses
   store i64 %i.bm, ptr %i.a, align 8, !tbaa !475
-  %1 = load i32, ptr @_Py_NoneStruct, align 8, !tbaa !423 ; 2 uses
-  %.not.i69 = icmp sgt i32 %1, -1
-  br i1 %.not.i69, label %2, label %.critedge
-
-2:                                                ; preds = %.split
-  %3 = add nsw i32 %1, -1                         ; 2 uses
-  store i32 %3, ptr @_Py_NoneStruct, align 8, !tbaa !423
-  %4 = icmp eq i32 %3, 0
-  br i1 %4, label %.critedge.sink.split, label %.critedge
+  br label %.split61
 
 bb.l:                                             ; preds = %bb.k
   %i.bn = load i8, ptr %i.bl, align 1, !tbaa !423
@@ -1057,7 +1041,8 @@ bb.y:                                             ; preds = %bb.x
   tail call void @_Py_Dealloc(ptr noundef nonnull %i.er) #16
   br label %.split61
 
-.split61:                                         ; preds = %bb.w, %bb.x, %bb.y
+.split61:                                         ; preds = %bb.y, %bb.x, %bb.w, %.split
+  %.156 = phi i64 [ %i.bm, %.split ], [ %i.ez, %bb.w ], [ %i.ez, %bb.x ], [ %i.ez, %bb.y ] ; 3 uses
   %i.fd = load i32, ptr %i.bf, align 8, !tbaa !423 ; 2 uses
   %.not.i = icmp sgt i32 %i.fd, -1
   br i1 %.not.i, label %bb.z, label %.critedge
@@ -1068,14 +1053,13 @@ bb.z:                                             ; preds = %.split61
   %i.ff = icmp eq i32 %i.fe, 0
   br i1 %i.ff, label %.critedge.sink.split, label %.critedge
 
-.critedge.sink.split:                             ; preds = %bb.z, %bb.v, %bb.r, %2
-  %.sink = phi ptr [ @_Py_NoneStruct, %2 ], [ %i.bf, %bb.r ], [ %i.bf, %bb.v ], [ %i.bf, %bb.z ]
-  %.360.ph = phi i64 [ %i.bm, %2 ], [ -1, %bb.r ], [ -1, %bb.v ], [ %i.ez, %bb.z ]
-  tail call void @_Py_Dealloc(ptr noundef nonnull %.sink) #16
+.critedge.sink.split:                             ; preds = %bb.z, %bb.v, %bb.r
+  %.360.ph = phi i64 [ -1, %bb.v ], [ -1, %bb.r ], [ %.156, %bb.z ]
+  tail call void @_Py_Dealloc(ptr noundef nonnull %i.bf) #16
   br label %.critedge
 
-.critedge:                                        ; preds = %.critedge.sink.split, %bb.v, %bb.u, %bb.r, %bb.q, %bb.z, %.split61, %2, %.split, %bb.e, %Py_DECREF.exit80, %bb.a
-  %.360 = phi i64 [ -1, %bb.q ], [ %i.b, %bb.a ], [ -1, %bb.r ], [ -1, %Py_DECREF.exit80 ], [ -1, %bb.e ], [ %i.bm, %.split ], [ %i.bm, %2 ], [ %i.ez, %.split61 ], [ %i.ez, %bb.z ], [ -1, %bb.u ], [ -1, %bb.v ], [ %.360.ph, %.critedge.sink.split ]
+.critedge:                                        ; preds = %.critedge.sink.split, %bb.z, %.split61, %bb.v, %bb.u, %bb.r, %bb.q, %bb.e, %Py_DECREF.exit80, %bb.a
+  %.360 = phi i64 [ %i.b, %bb.a ], [ %.156, %.split61 ], [ -1, %Py_DECREF.exit80 ], [ -1, %bb.e ], [ %.156, %bb.z ], [ -1, %bb.q ], [ -1, %bb.r ], [ -1, %bb.u ], [ -1, %bb.v ], [ %.360.ph, %.critedge.sink.split ]
   ret i64 %.360
 }
 
@@ -1478,24 +1462,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.e = tail call fastcc ptr @call_tzinfo_method(ptr noundef %i.d, ptr noundef nonnull @.str.12, ptr noundef %0) ; 8 uses
   %.not27 = icmp eq ptr %i.e, null
-  br i1 %.not27, label %.critedge, label %2
+  br i1 %.not27, label %.critedge, label %bb.d
 
-2:                                                ; preds = %bb.c
-  %.not26 = icmp eq ptr %i.e, @_Py_NoneStruct
-  br i1 %.not26, label %.split, label %.split22
+bb.d:                                             ; preds = %bb.c
+  %i.f = icmp eq ptr %i.e, @_Py_NoneStruct
+  br i1 %i.f, label %delta_bool.exit, label %.split22
 
-.split:                                           ; preds = %2
-  %3 = load i32, ptr @_Py_NoneStruct, align 8, !tbaa !423 ; 2 uses
-  %.not.i28 = icmp sgt i32 %3, -1
-  br i1 %.not.i28, label %bb.d, label %Py_DECREF.exit29
-
-bb.d:                                             ; preds = %.split
-  %4 = add nsw i32 %3, -1                         ; 2 uses
-  store i32 %4, ptr @_Py_NoneStruct, align 8, !tbaa !423
-  %i.f = icmp eq i32 %4, 0
-  br i1 %i.f, label %Py_DECREF.exit29.sink.split, label %Py_DECREF.exit29
-
-.split22:                                         ; preds = %2
+.split22:                                         ; preds = %bb.d
   %i.g = getelementptr i8, ptr %i.e, i64 24
   %i.h = load i32, ptr %i.g, align 8, !tbaa !420
   %.not.i31 = icmp eq i32 %i.h, 0
@@ -1514,8 +1487,8 @@ bb.f:                                             ; preds = %bb.e
   %i.n = zext i1 %i.m to i32
   br label %delta_bool.exit
 
-delta_bool.exit:                                  ; preds = %.split22, %bb.e, %bb.f
-  %5 = phi i32 [ 1, %bb.e ], [ 1, %.split22 ], [ %i.n, %bb.f ] ; 3 uses
+delta_bool.exit:                                  ; preds = %bb.f, %bb.e, %.split22, %bb.d
+  %.018 = phi i32 [ -1, %bb.d ], [ 1, %bb.e ], [ 1, %.split22 ], [ %i.n, %bb.f ] ; 3 uses
   %i.o = load i32, ptr %i.e, align 8, !tbaa !423  ; 2 uses
   %.not.i = icmp sgt i32 %i.o, -1
   br i1 %.not.i, label %bb.g, label %Py_DECREF.exit29
@@ -1526,14 +1499,12 @@ bb.g:                                             ; preds = %delta_bool.exit
   %i.q = icmp eq i32 %i.p, 0
   br i1 %i.q, label %Py_DECREF.exit29.sink.split, label %Py_DECREF.exit29
 
-Py_DECREF.exit29.sink.split:                      ; preds = %bb.g, %bb.d
-  %_Py_NoneStruct.sink = phi ptr [ @_Py_NoneStruct, %bb.d ], [ %i.e, %bb.g ]
-  %.2.ph = phi i32 [ -1, %bb.d ], [ %5, %bb.g ]
-  tail call void @_Py_Dealloc(ptr noundef nonnull %_Py_NoneStruct.sink) #16
+Py_DECREF.exit29.sink.split:                      ; preds = %bb.g
+  tail call void @_Py_Dealloc(ptr noundef nonnull %i.e) #16
   br label %Py_DECREF.exit29
 
-Py_DECREF.exit29:                                 ; preds = %Py_DECREF.exit29.sink.split, %.split, %bb.d, %delta_bool.exit, %bb.g, %bb.b, %bb.a
-  %.2 = phi i32 [ -1, %bb.a ], [ -1, %bb.b ], [ %5, %bb.g ], [ -1, %.split ], [ -1, %bb.d ], [ %5, %delta_bool.exit ], [ %.2.ph, %Py_DECREF.exit29.sink.split ]
+Py_DECREF.exit29:                                 ; preds = %Py_DECREF.exit29.sink.split, %bb.g, %delta_bool.exit, %bb.b, %bb.a
+  %.2 = phi i32 [ -1, %bb.a ], [ -1, %bb.b ], [ %.018, %delta_bool.exit ], [ %.018, %bb.g ], [ %.018, %Py_DECREF.exit29.sink.split ]
   %i.r = getelementptr i8, ptr %0, i64 25
   %i.s = load i8, ptr %i.r, align 1, !tbaa !423
   %i.t = zext i8 %i.s to i32

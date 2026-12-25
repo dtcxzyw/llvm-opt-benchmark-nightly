@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
 
 Py_DECREF.exit58:                                 ; preds = %Py_DECREF.exit64, %bb.u, %bb.v
   %i.ao = icmp eq ptr %.1, null
-  br i1 %i.ao, label %bb.w, label %3
+  br i1 %i.ao, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %Py_DECREF.exit58
   %i.ap = load ptr, ptr %i.d, align 8, !tbaa !2142
@@ -213,26 +213,11 @@ bb.w:                                             ; preds = %Py_DECREF.exit58
   store i32 40, ptr %1, align 4, !tbaa !9
   br label %Py_DECREF.exit54
 
-3:                                                ; preds = %Py_DECREF.exit58
-  %4 = icmp eq ptr %.1, @_Py_NoneStruct
-  br i1 %4, label %.split, label %bb.y
+bb.x:                                             ; preds = %Py_DECREF.exit58
+  %i.aq = icmp eq ptr %.1, @_Py_NoneStruct
+  br i1 %i.aq, label %.split44, label %bb.y
 
-.split:                                           ; preds = %3
-  %5 = load i32, ptr @_Py_NoneStruct, align 8, !tbaa !2101 ; 2 uses
-  %.not.i53 = icmp sgt i32 %5, -1
-  br i1 %.not.i53, label %bb.x, label %Py_DECREF.exit54
-
-bb.x:                                             ; preds = %.split
-  %6 = add nsw i32 %5, -1                         ; 2 uses
-  store i32 %6, ptr @_Py_NoneStruct, align 8, !tbaa !2101
-  %i.aq = icmp eq i32 %6, 0
-  br i1 %i.aq, label %7, label %Py_DECREF.exit54
-
-7:                                                ; preds = %bb.x
-  call void @_Py_Dealloc(ptr noundef nonnull @_Py_NoneStruct) #10
-  br label %Py_DECREF.exit54
-
-bb.y:                                             ; preds = %3
+bb.y:                                             ; preds = %bb.x
   %i.ar = call i64 @PyLong_AsLong(ptr noundef nonnull %.1) #10
   %i.as = trunc i64 %i.ar to i32
   store i32 %i.as, ptr %1, align 4, !tbaa !9
@@ -245,7 +230,8 @@ bb.z:                                             ; preds = %bb.y
   store i32 80, ptr %1, align 4, !tbaa !9
   br label %.split44
 
-.split44:                                         ; preds = %bb.y, %bb.z
+.split44:                                         ; preds = %bb.y, %bb.z, %bb.x
+  %.040 = phi i32 [ 0, %bb.x ], [ 2, %bb.z ], [ 2, %bb.y ] ; 3 uses
   %i.au = load i32, ptr %.1, align 8, !tbaa !2101 ; 2 uses
   %.not.i.a = icmp sgt i32 %i.au, -1
   br i1 %.not.i.a, label %bb.aa, label %Py_DECREF.exit54
@@ -260,8 +246,8 @@ bb.ab:                                            ; preds = %bb.aa
   call void @_Py_Dealloc(ptr noundef nonnull %.1) #10
   br label %Py_DECREF.exit54
 
-Py_DECREF.exit54:                                 ; preds = %bb.ab, %bb.aa, %.split44, %7, %bb.x, %.split, %bb.w
-  %.141 = phi i32 [ 2, %bb.w ], [ 0, %7 ], [ 0, %.split ], [ 0, %bb.x ], [ 2, %.split44 ], [ 2, %bb.aa ], [ 2, %bb.ab ]
+Py_DECREF.exit54:                                 ; preds = %bb.ab, %bb.aa, %.split44, %bb.w
+  %.141 = phi i32 [ 2, %bb.w ], [ %.040, %.split44 ], [ %.040, %bb.aa ], [ %.040, %bb.ab ]
   call void @PyGILState_Release(i32 noundef %i.c) #10
   br label %bb.ae
 

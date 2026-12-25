@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/DynamicLibrary?download=true
-inline.NumInlined: 274
+inline.NumInlined: 272
 inline.NumDeleted: 152
 begin_hunk_0_@_ZN4llvm3sys14DynamicLibrary9HandleSetD2Ev:bb.a
   %.not.i.i.i = icmp eq ptr %i.j, null
@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZN12_GLOBAL__N_110getGlobalsEv.exit
 
 _ZN12_GLOBAL__N_110getGlobalsEv.exit:             ; preds = %bb.a, %bb.b, %bb.c
-  %i.e = tail call ptr @dlopen(ptr noundef %0, i32 noundef 257) #15 ; 4 uses
+  %i.e = tail call ptr @dlopen(ptr noundef %0, i32 noundef 257) #15 ; 5 uses
   %.not.i10 = icmp eq ptr %i.e, null
   br i1 %.not.i10, label %bb.d, label %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
 
@@ -237,8 +237,8 @@ _ZNSt10lock_guardIN4llvm3sys10SmartMutexILb1EEEEC2ERS3_.exit: ; preds = %.split9
   %i.n = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(44) getelementptr inbounds nuw (i8, ptr @_ZZN12_GLOBAL__N_110getGlobalsEvE1G, i64 88)) #15 ; 0 uses
   br label %.split
 
-.split:                                           ; preds = %bb.e, %bb.d, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZNSt10lock_guardIN4llvm3sys10SmartMutexILb1EEEEC2ERS3_.exit
-  %.sroa.011.0 = phi ptr [ %i.e, %_ZNSt10lock_guardIN4llvm3sys10SmartMutexILb1EEEEC2ERS3_.exit ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.d ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.e ]
+.split:                                           ; preds = %bb.e, %bb.d, %_ZNSt10lock_guardIN4llvm3sys10SmartMutexILb1EEEEC2ERS3_.exit, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
+  %.sroa.011.0 = phi ptr [ %i.e, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ %i.e, %_ZNSt10lock_guardIN4llvm3sys10SmartMutexILb1EEEEC2ERS3_.exit ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.d ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.e ]
   ret ptr %.sroa.011.0
 }
 
@@ -514,7 +514,7 @@ bb.f:                                             ; preds = %bb.e, %_ZNSt10lock_
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local ptr @_ZN4llvm3sys14DynamicLibrary10getLibraryEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 align 2 {
 bb.a:
-  %i.a = tail call ptr @dlopen(ptr noundef %0, i32 noundef 257) #15 ; 5 uses
+  %i.a = tail call ptr @dlopen(ptr noundef %0, i32 noundef 257) #15 ; 6 uses
   %.not.i = icmp eq ptr %i.a, null
   br i1 %.not.i, label %bb.b, label %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
 
@@ -635,8 +635,8 @@ _ZN4llvm3sys14DynamicLibrary9HandleSet10AddLibraryEPvbbb.exit: ; preds = %bb.g, 
   %i.ah = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(44) getelementptr inbounds nuw (i8, ptr @_ZZN12_GLOBAL__N_110getGlobalsEvE1G, i64 88)) #15 ; 0 uses
   br label %.split
 
-.split:                                           ; preds = %bb.c, %bb.b, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN4llvm3sys14DynamicLibrary9HandleSet10AddLibraryEPvbbb.exit
-  %.sroa.011.0 = phi ptr [ %i.a, %_ZN4llvm3sys14DynamicLibrary9HandleSet10AddLibraryEPvbbb.exit ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.b ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.c ]
+.split:                                           ; preds = %bb.c, %bb.b, %_ZN4llvm3sys14DynamicLibrary9HandleSet10AddLibraryEPvbbb.exit, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
+  %.sroa.011.0 = phi ptr [ %i.a, %_ZN4llvm3sys14DynamicLibrary9HandleSet6DLOpenEPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ %i.a, %_ZN4llvm3sys14DynamicLibrary9HandleSet10AddLibraryEPvbbb.exit ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.b ], [ @_ZN4llvm3sys14DynamicLibrary7InvalidE, %bb.c ]
   ret ptr %.sroa.011.0
 }
 

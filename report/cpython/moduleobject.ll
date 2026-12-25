@@ -202,7 +202,7 @@ PyObject_TypeCheck.exit.thread.i:                 ; preds = %PyObject_TypeCheck.
   %i.f = getelementptr i8, ptr %0, i64 16
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !116  ; 2 uses
   %i.h = icmp eq ptr %i.g, null
-  br i1 %i.h, label %.split, label %bb.b
+  br i1 %i.h, label %bb.i, label %bb.b
 
 bb.b:                                             ; preds = %PyObject_TypeCheck.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
@@ -245,7 +245,7 @@ bb.g:                                             ; preds = %bb.f
 
 _PyModule_GetFilenameObject.exit.thread19:        ; preds = %bb.c, %bb.g, %bb.e, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
-  br label %.split
+  br label %bb.i
 
 _PyModule_GetFilenameObject.exit:                 ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
@@ -254,20 +254,13 @@ _PyModule_GetFilenameObject.exit:                 ; preds = %bb.d
 
 bb.h:                                             ; preds = %_PyModule_GetFilenameObject.exit
   %i.t = icmp eq ptr %i.l, @_Py_NoneStruct
-  br i1 %i.t, label %.split, label %bb.j
+  br i1 %i.t, label %bb.i, label %bb.j
 
-.split:                                           ; preds = %PyObject_TypeCheck.exit.thread.i, %_PyModule_GetFilenameObject.exit.thread19, %bb.h
+bb.i:                                             ; preds = %PyObject_TypeCheck.exit.thread.i, %_PyModule_GetFilenameObject.exit.thread19, %bb.h
+  %.2.i1320 = phi ptr [ %i.l, %bb.h ], [ @_Py_NoneStruct, %_PyModule_GetFilenameObject.exit.thread19 ], [ @_Py_NoneStruct, %PyObject_TypeCheck.exit.thread.i ]
   store i8 0, ptr %1, align 1, !tbaa !114
   store i64 0, ptr %i.b, align 8, !tbaa !144
-  %3 = load i32, ptr @_Py_NoneStruct, align 8, !tbaa !114 ; 2 uses
-  %.not.i12 = icmp sgt i32 %3, -1
-  br i1 %.not.i12, label %bb.i, label %Py_DECREF.exit13
-
-bb.i:                                             ; preds = %.split
-  %4 = add nsw i32 %3, -1                         ; 2 uses
-  store i32 %4, ptr @_Py_NoneStruct, align 8, !tbaa !114
-  %5 = icmp eq i32 %4, 0
-  br i1 %5, label %Py_DECREF.exit13.sink.split, label %Py_DECREF.exit13
+  br label %.split10
 
 bb.j:                                             ; preds = %bb.h
   %i.u = call ptr @PyUnicode_AsUTF8AndSize(ptr noundef nonnull %i.l, ptr noundef nonnull %i.b) #10
@@ -285,23 +278,23 @@ bb.l:                                             ; preds = %bb.j
   %i.y = call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.u) #10 ; 0 uses
   br label %.split10
 
-.split10:                                         ; preds = %bb.k, %bb.l
-  %i.z = load i32, ptr %i.l, align 8, !tbaa !114  ; 2 uses
+.split10:                                         ; preds = %bb.k, %bb.l, %bb.i
+  %.2.i1319 = phi ptr [ %i.l, %bb.k ], [ %i.l, %bb.l ], [ %.2.i1320, %bb.i ] ; 3 uses
+  %i.z = load i32, ptr %.2.i1319, align 8, !tbaa !114 ; 2 uses
   %.not.i = icmp sgt i32 %i.z, -1
   br i1 %.not.i, label %bb.m, label %Py_DECREF.exit13
 
 bb.m:                                             ; preds = %.split10
   %i.aa = add nsw i32 %i.z, -1                    ; 2 uses
-  store i32 %i.aa, ptr %i.l, align 8, !tbaa !114
+  store i32 %i.aa, ptr %.2.i1319, align 8, !tbaa !114
   %i.ab = icmp eq i32 %i.aa, 0
   br i1 %i.ab, label %Py_DECREF.exit13.sink.split, label %Py_DECREF.exit13
 
-Py_DECREF.exit13.sink.split:                      ; preds = %bb.m, %bb.i
-  %.sink = phi ptr [ @_Py_NoneStruct, %bb.i ], [ %i.l, %bb.m ]
-  call void @_Py_Dealloc(ptr noundef nonnull %.sink) #10
+Py_DECREF.exit13.sink.split:                      ; preds = %bb.m
+  call void @_Py_Dealloc(ptr noundef nonnull %.2.i1319) #10
   br label %Py_DECREF.exit13
 
-Py_DECREF.exit13:                                 ; preds = %Py_DECREF.exit13.sink.split, %bb.m, %.split10, %bb.i, %.split
+Py_DECREF.exit13:                                 ; preds = %.split10, %bb.m, %Py_DECREF.exit13.sink.split
   %i.ac = load i64, ptr %i.b, align 8, !tbaa !144
   br label %bb.n
 
