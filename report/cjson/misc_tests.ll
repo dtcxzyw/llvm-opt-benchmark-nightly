@@ -204,7 +204,7 @@ ensure.exit59:                                    ; preds = %bb.au, %bb.aj
 
 bb.av:                                            ; preds = %.split
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.dl = load double, ptr %i.dk, align 8, !tbaa !38 ; 8 uses
+  %i.dl = load double, ptr %i.dk, align 8, !tbaa !38 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(26) %i.a, i8 0, i64 26, i1 false)
   %i.dm = tail call ptr @localeconv() #29
@@ -212,9 +212,9 @@ bb.av:                                            ; preds = %.split
   %i.do = load i8, ptr %i.dn, align 1, !tbaa !54  ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #29
   store double 0.000000e+00, ptr %i.b, align 8, !tbaa !75
-  %2 = fsub double %i.dl, %i.dl
-  %or.cond44.i = fcmp uno double %i.dl, %2
-  br i1 %or.cond44.i, label %.thread.i, label %bb.aw
+  %2 = tail call double @llvm.fabs.f64(double %i.dl) ; 3 uses
+  %3 = fcmp ueq double %2, +inf
+  br i1 %3, label %.thread.i, label %bb.aw
 
 .thread.i:                                        ; preds = %bb.av
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(5) %i.a, ptr noundef nonnull align 1 dereferenceable(5) @.str.34, i64 5, i1 false)
@@ -239,10 +239,9 @@ bb.ay:                                            ; preds = %bb.aw
 
 bb.az:                                            ; preds = %bb.ay
   %i.dw = load double, ptr %i.b, align 8, !tbaa !75 ; 2 uses
-  %3 = call double @llvm.fabs.f64(double %i.dw)   ; 2 uses
-  %i.dx = call double @llvm.fabs.f64(double %i.dl) ; 2 uses
-  %i.dy = fcmp ogt double %3, %i.dx
-  %..i.i = select i1 %i.dy, double %3, double %i.dx
+  %i.dx = call double @llvm.fabs.f64(double %i.dw) ; 2 uses
+  %i.dy = fcmp ogt double %i.dx, %2
+  %..i.i = select i1 %i.dy, double %i.dx, double %2
   %i.dz = fsub double %i.dw, %i.dl
   %i.ea = call double @llvm.fabs.f64(double %i.dz)
   %i.eb = fmul double %..i.i, f0x3CB0000000000000

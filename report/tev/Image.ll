@@ -205,9 +205,9 @@ middle.block:                                     ; preds = %vector.body
   %i.dm = load float, ptr %i.dl, align 4, !tbaa !141
   %.sroa.0.12.vec.insert.i16.i.i.i = insertelement <4 x float> %.sroa.0.8.vec.insert.i15.i.i.i, float %i.dm, i64 3
   %i.dn = fmul <4 x float> %.sroa.0.12.vec.insert.i16.i.i.i, splat (float 7.220000e-02)
-  %i.do = fadd <4 x float> %i.cy, %i.dn           ; 3 uses
-  %3 = fsub <4 x float> %i.do, %i.do
-  %4 = fcmp oeq <4 x float> %3, zeroinitializer
+  %i.do = fadd <4 x float> %i.cy, %i.dn           ; 2 uses
+  %3 = call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.do)
+  %4 = fcmp one <4 x float> %3, splat (float +inf)
   %i.dp = select <4 x i1> %4, <4 x float> %i.do, <4 x float> zeroinitializer
   %i.dq = load ptr, ptr %i.ad, align 8, !tbaa !3832, !nonnull !197, !align !797
   %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !342
@@ -610,6 +610,9 @@ _ZN3tev11TaskPromiseINS_4TaskIvEEvED2Ev.exit:     ; preds = %bb.b, %bb.a, %_ZN3t
   ret void
 }
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #3
+
 ; Function Attrs: inlinehint mustprogress nofree norecurse noreturn nosync nounwind willreturn memory(none) uwtable
 define internal void @"_ZZN3tev10ThreadPool11parallelForITkNSt3__18integralEmTkNS2_9invocableIT_S4_EEZNS_15simdParallelForITkNS2_8integralEmZNS_9ImageData28deriveWhiteLevelFromMetadataEiE3$_0EENS_4TaskIvEERS0_S4_S4_mT0_iEUlmmE_EES9_S4_S4_mSB_iENKUlvE_clEv.resume"(ptr nofree nonnull readnone align 8 captures(none) %0) #41 align 2 personality ptr @__gxx_personality_v0 {
 unreachable:
@@ -1010,9 +1013,6 @@ _ZNSt3__110shared_ptrIN3tev5ImageEED2B8ne180100Ev.exit86: ; preds = %_ZN3tev11Ta
 unreachable:                                      ; preds = %resume.entry
   unreachable
 }
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x i32> @llvm.smax.v4i32(<4 x i32>, <4 x i32>) #3
