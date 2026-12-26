@@ -205,7 +205,7 @@ bb.a:
   %i.i = trunc i64 %i.h to i32                    ; 2 uses
   %i.j = add nsw i32 %i.i, -1
   %i.k = mul nsw i32 %i.j, %i.i
-  %3 = sdiv i32 %i.k, 2
+  %3 = ashr exact i32 %i.k, 1
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 2 uses
   %i.m = sext i32 %3 to i64                       ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 2 uses
@@ -608,7 +608,7 @@ define linkonce_odr void @_ZN3g2o21BaseVariableSizedEdgeILi3ENS_7Plane3DEE16mapH
 bb.a:
   %i.a = add nsw i32 %3, -1
   %i.b = mul nsw i32 %i.a, %3
-  %5 = sdiv i32 %i.b, 2
+  %5 = ashr exact i32 %i.b, 1
   %i.c = add nsw i32 %5, %2
   %i.d = sext i32 %2 to i64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1011,7 +1011,7 @@ bb.n:                                             ; preds = %bb.m
   %i.dr = trunc i64 %.087 to i32                  ; 2 uses
   %i.ds = add nsw i32 %i.dr, -1
   %i.dt = mul nsw i32 %i.ds, %i.dr
-  %18 = sdiv i32 %i.dt, 2
+  %18 = ashr exact i32 %i.dt, 1
   %i.du = add nsw i32 %18, %i.df
   %i.dv = sext i32 %i.du to i64
   %i.dw = load ptr, ptr %i.ac, align 16, !tbaa !60

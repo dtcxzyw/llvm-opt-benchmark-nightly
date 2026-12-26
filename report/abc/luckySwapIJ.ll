@@ -20,7 +20,7 @@ bb.a:
   %i.e = sub i32 9, %2
   %i.f = mul i32 %i.e, %2
   %i.g = add nsw i32 %i.f, -2
-  %4 = sdiv i32 %i.g, 2
+  %4 = ashr exact i32 %i.g, 1
   %i.h = add nsw i32 %4, %3
   %i.i = mul nsw i32 %i.h, 3
   %i.j = sext i32 %i.i to i64
@@ -343,7 +343,7 @@ bb.d:                                             ; preds = %bb.c
   %i.j = sub i32 9, %.tr43
   %i.k = mul i32 %i.j, %.tr43
   %i.l = add nsw i32 %i.k, -2
-  %4 = sdiv i32 %i.l, 2
+  %4 = ashr exact i32 %i.l, 1
   %i.m = add nsw i32 %4, %.tr44
   %i.n = mul nsw i32 %i.m, 3
   %i.o = sext i32 %i.n to i64

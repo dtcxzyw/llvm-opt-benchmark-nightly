@@ -15,7 +15,7 @@ bb.a:
   %i.a = add nsw i32 %1, %0                       ; 2 uses
   %i.b = add nsw i32 %i.a, 1
   %i.c = mul nsw i32 %i.b, %i.a
-  %2 = sdiv i32 %i.c, 2
+  %2 = ashr exact i32 %i.c, 1
   %i.d = add i32 %0, 1
   %i.e = add i32 %i.d, %2
   %i.f = sitofp i32 %i.e to double
@@ -55,7 +55,7 @@ bb.a:
   %.reass = add i64 %indvars.iv, %invariant.op
   %i.g = mul i64 %.reass, %i.f
   %i.h = trunc i64 %i.g to i32
-  %i.i = lshr i32 %i.h, 1
+  %i.i = lshr exact i32 %i.h, 1
   %i.j = add nuw i32 %i.i, %i.d
   %i.k = sitofp i32 %i.j to double
   %i.l = fdiv double 1.000000e+00, %i.k
@@ -68,7 +68,7 @@ bb.a:
   %.reass.1 = add i64 %indvars.iv.next, %invariant.op
   %i.q = mul i64 %.reass.1, %i.p
   %i.r = trunc i64 %i.q to i32
-  %i.s = lshr i32 %i.r, 1
+  %i.s = lshr exact i32 %i.r, 1
   %i.t = add nuw i32 %i.s, %i.d
   %i.u = sitofp i32 %i.t to double
   %i.v = fdiv double 1.000000e+00, %i.u
@@ -92,7 +92,7 @@ bb.a:
   %.reass.epil = add i64 %indvars.iv.epil.init, %invariant.op
   %i.aa = mul i64 %.reass.epil, %i.z
   %i.ab = trunc i64 %i.aa to i32
-  %i.ac = lshr i32 %i.ab, 1
+  %i.ac = lshr exact i32 %i.ab, 1
   %i.ad = add nuw i32 %i.ac, %i.d
   %i.ae = sitofp i32 %i.ad to double
   %i.af = fdiv double 1.000000e+00, %i.ae
@@ -143,7 +143,7 @@ bb.a:
   %.reass = add i64 %indvars.iv, %invariant.op
   %i.e = mul i64 %.reass, %i.d
   %i.f = trunc i64 %i.e to i32
-  %i.g = lshr i32 %i.f, 1
+  %i.g = lshr exact i32 %i.f, 1
   %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 4 uses
   %i.h = trunc nuw nsw i64 %indvars.iv.next to i32
   %i.i = add nuw i32 %i.g, %i.h
@@ -157,7 +157,7 @@ bb.a:
   %.reass.1 = add i64 %indvars.iv.next, %invariant.op
   %i.p = mul i64 %.reass.1, %i.o
   %i.q = trunc i64 %i.p to i32
-  %i.r = lshr i32 %i.q, 1
+  %i.r = lshr exact i32 %i.q, 1
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 3 uses
   %i.s = trunc nuw nsw i64 %indvars.iv.next.1 to i32
   %i.t = add nuw i32 %i.r, %i.s
@@ -182,7 +182,7 @@ bb.a:
   %.reass.epil = add i64 %indvars.iv.epil.init, %invariant.op
   %i.aa = mul i64 %.reass.epil, %i.z
   %i.ab = trunc i64 %i.aa to i32
-  %i.ac = lshr i32 %i.ab, 1
+  %i.ac = lshr exact i32 %i.ab, 1
   %i.ad = trunc i64 %indvars.iv.epil.init to i32
   %i.ae = add i32 %i.ad, 1
   %i.af = add nuw i32 %i.ac, %i.ae
@@ -235,7 +235,7 @@ bb.a:
   %.reass.i = add nuw nsw i64 %indvars.iv.i, %indvars.iv.next22.i
   %i.j = mul nuw i64 %.reass.i, %i.i
   %i.k = trunc i64 %i.j to i32
-  %i.l = lshr i32 %i.k, 1
+  %i.l = lshr exact i32 %i.k, 1
   %i.m = add nuw i32 %i.l, %i.g
   %i.n = sitofp i32 %i.m to double
   %i.o = fdiv double 1.000000e+00, %i.n
@@ -247,7 +247,7 @@ bb.a:
   %.reass.i.1 = add nuw nsw i64 %indvars.iv.next.i, %indvars.iv.next22.i
   %i.t = mul nuw i64 %.reass.i.1, %i.s
   %i.u = trunc i64 %i.t to i32
-  %i.v = lshr i32 %i.u, 1
+  %i.v = lshr exact i32 %i.u, 1
   %i.w = add nuw i32 %i.v, %i.g
   %i.x = sitofp i32 %i.w to double
   %i.y = fdiv double 1.000000e+00, %i.x
@@ -270,7 +270,7 @@ bb.a:
   %.reass.i.epil = add nuw nsw i64 %indvars.iv.i.epil.init, %indvars.iv.next22.i
   %i.ad = mul nuw i64 %.reass.i.epil, %i.ac
   %i.ae = trunc i64 %i.ad to i32
-  %i.af = lshr i32 %i.ae, 1
+  %i.af = lshr exact i32 %i.ae, 1
   %i.ag = add nuw i32 %i.af, %i.g
   %i.ah = sitofp i32 %i.ag to double
   %i.ai = fdiv double 1.000000e+00, %i.ah
@@ -307,7 +307,7 @@ bb.a:
   %.reass.i9 = add nuw nsw i64 %indvars.iv.i8, %invariant.op.i7
   %i.ap = mul nuw i64 %.reass.i9, %i.ao
   %i.aq = trunc i64 %i.ap to i32
-  %i.ar = lshr i32 %i.aq, 1
+  %i.ar = lshr exact i32 %i.aq, 1
   %indvars.iv.next.i10 = or disjoint i64 %indvars.iv.i8, 1 ; 4 uses
   %i.as = trunc nuw nsw i64 %indvars.iv.next.i10 to i32
   %i.at = add nuw i32 %i.ar, %i.as
@@ -320,7 +320,7 @@ bb.a:
   %.reass.i9.1 = add nuw nsw i64 %indvars.iv.next.i10, %invariant.op.i7
   %i.ba = mul nuw i64 %.reass.i9.1, %i.az
   %i.bb = trunc i64 %i.ba to i32
-  %i.bc = lshr i32 %i.bb, 1
+  %i.bc = lshr exact i32 %i.bb, 1
   %indvars.iv.next.i10.1 = add nuw nsw i64 %indvars.iv.i8, 2 ; 3 uses
   %i.bd = trunc nuw nsw i64 %indvars.iv.next.i10.1 to i32
   %i.be = add nuw i32 %i.bc, %i.bd
@@ -344,7 +344,7 @@ bb.a:
   %.reass.i9.epil = add nuw nsw i64 %indvars.iv.i8.epil.init, %invariant.op.i7
   %i.bl = mul nuw i64 %.reass.i9.epil, %i.bk
   %i.bm = trunc i64 %i.bl to i32
-  %i.bn = lshr i32 %i.bm, 1
+  %i.bn = lshr exact i32 %i.bm, 1
   %i.bo = trunc i64 %indvars.iv.i8.epil.init to i32
   %i.bp = add i32 %i.bo, 1
   %i.bq = add nuw i32 %i.bn, %i.bp

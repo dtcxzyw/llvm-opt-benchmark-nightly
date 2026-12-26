@@ -205,14 +205,14 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %7, i64 32
   store i32 %i.d, ptr %i.i, align 8, !tbaa !992
   %i.j = add nsw i32 %i.d, 1
-  %i.k = mul nsw i32 %i.j, %i.d                   ; 3 uses
-  %13 = sdiv i32 %i.k, 2                          ; 4 uses
-  %i.l = icmp sgt i32 %i.k, 1
+  %i.k = mul nsw i32 %i.j, %i.d
+  %13 = ashr exact i32 %i.k, 1                    ; 5 uses
+  %i.l = icmp sgt i32 %13, 0
   br i1 %i.l, label %bb.b, label %_ZN11btSymMatrixIiEC2EiRKi.exit
 
 bb.b:                                             ; preds = %bb.a
-  %14 = shl nuw i32 %13, 2
-  %15 = zext i32 %14 to i64
+  %14 = zext nneg i32 %13 to i64                  ; 4 uses
+  %15 = shl nuw nsw i64 %14, 2
   %i.m = invoke noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %15, i32 noundef 16)
           to label %_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i.i.i unwind label %bb.d ; 10 uses
 
@@ -323,12 +323,11 @@ bb.c:                                             ; preds = %_ZNK20btAlignedObje
   store i8 1, ptr %i.e, align 8, !tbaa !249
   store ptr %i.m, ptr %i.f, align 8, !tbaa !250
   store i32 %13, ptr %i.h, align 8, !tbaa !252
-  %wide.trip.count.i.i.i = zext nneg i32 %13 to i64 ; 3 uses
-  %min.iters.check692 = icmp ult i32 %i.k, 16
+  %min.iters.check692 = icmp ult i32 %13, 8
   br i1 %min.iters.check692, label %scalar.ph691.preheader, label %vector.ph693
 
 vector.ph693:                                     ; preds = %.lr.ph.i.i.i
-  %n.vec694 = and i64 %wide.trip.count.i.i.i, 1073741816 ; 3 uses
+  %n.vec694 = and i64 %14, 2147483640             ; 3 uses
   br label %vector.body695
 
 vector.body695:                                   ; preds = %vector.body695, %vector.ph693
@@ -342,7 +341,7 @@ vector.body695:                                   ; preds = %vector.body695, %ve
   br i1 %i.as, label %middle.block698, label %vector.body695, !llvm.loop !974
 
 middle.block698:                                  ; preds = %vector.body695
-  %cmp.n699 = icmp eq i64 %n.vec694, %wide.trip.count.i.i.i
+  %cmp.n699 = icmp eq i64 %n.vec694, %14
   br i1 %cmp.n699, label %_ZN11btSymMatrixIiEC2EiRKi.exit, label %scalar.ph691.preheader
 
 scalar.ph691.preheader:                           ; preds = %.lr.ph.i.i.i, %middle.block698
@@ -354,7 +353,7 @@ scalar.ph691:                                     ; preds = %scalar.ph691.prehea
   %i.at = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %indvars.iv.i.i.i
   store i32 -2, ptr %i.at, align 4, !tbaa !274
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
+  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %14
   br i1 %exitcond.not.i.i.i, label %_ZN11btSymMatrixIiEC2EiRKi.exit, label %scalar.ph691, !llvm.loop !975
 
 common.resume:                                    ; preds = %.loopexit.split-lp445, %bb.d
@@ -483,7 +482,7 @@ bb.k:                                             ; preds = %.lr.ph470, %bb.k
   %spec.select5.i.i = tail call i32 @llvm.smax.i32(i32 %i.cz, i32 %i.df) ; 2 uses
   %i.dg = add nsw i32 %spec.select5.i.i, 1
   %i.dh = mul nsw i32 %i.dg, %spec.select5.i.i
-  %16 = sdiv i32 %i.dh, 2
+  %16 = ashr exact i32 %i.dh, 1
   %i.di = add nsw i32 %16, %spec.select.i.i
   %i.dj = sext i32 %i.di to i64
   %i.dk = getelementptr inbounds [4 x i8], ptr %i.bd, i64 %i.dj
@@ -525,7 +524,7 @@ bb.l:                                             ; preds = %.lr.ph472, %bb.l
   %spec.select5.i.i329 = tail call i32 @llvm.smax.i32(i32 %i.dz, i32 %i.ef) ; 2 uses
   %i.eg = add nsw i32 %spec.select5.i.i329, 1
   %i.eh = mul nsw i32 %i.eg, %spec.select5.i.i329
-  %17 = sdiv i32 %i.eh, 2
+  %17 = ashr exact i32 %i.eh, 1
   %i.ei = add nsw i32 %17, %spec.select.i.i328
   %i.ej = sext i32 %i.ei to i64
   %i.ek = getelementptr inbounds [4 x i8], ptr %i.cs, i64 %i.ej
@@ -540,7 +539,7 @@ bb.l:                                             ; preds = %.lr.ph472, %bb.l
   %spec.select5.i.i331 = tail call i32 @llvm.smax.i32(i32 %i.ef, i32 %i.eq) ; 2 uses
   %i.er = add nsw i32 %spec.select5.i.i331, 1
   %i.es = mul nsw i32 %i.er, %spec.select5.i.i331
-  %18 = sdiv i32 %i.es, 2
+  %18 = ashr exact i32 %i.es, 1
   %i.et = add nsw i32 %18, %spec.select.i.i330
   %i.eu = sext i32 %i.et to i64
   %i.ev = getelementptr inbounds [4 x i8], ptr %i.cs, i64 %i.eu
@@ -549,7 +548,7 @@ bb.l:                                             ; preds = %.lr.ph472, %bb.l
   %spec.select5.i.i333 = tail call i32 @llvm.smax.i32(i32 %i.eq, i32 %i.dz) ; 2 uses
   %i.ew = add nsw i32 %spec.select5.i.i333, 1
   %i.ex = mul nsw i32 %i.ew, %spec.select5.i.i333
-  %19 = sdiv i32 %i.ex, 2
+  %19 = ashr exact i32 %i.ex, 1
   %i.ey = add nsw i32 %19, %spec.select.i.i332
   %i.ez = sext i32 %i.ey to i64
   %i.fa = getelementptr inbounds [4 x i8], ptr %i.cs, i64 %i.ez
@@ -577,7 +576,7 @@ bb.m:                                             ; preds = %.lr.ph479, %.loopex
   %indvars.iv.next537 = add nuw nsw i64 %indvars.iv536, 1 ; 2 uses
   %i.ff = add nuw i64 %indvars.iv536, 1
   %i.fg = mul i64 %i.ff, %indvars.iv536
-  %i.fh = lshr i64 %i.fg, 1
+  %i.fh = lshr exact i64 %i.fg, 1
   %i.fi = and i64 %i.fh, 2147483647
   %i.fj = add nuw nsw i64 %i.fi, %indvars.iv539   ; 2 uses
   %i.fk = load ptr, ptr %i.f, align 8, !tbaa !250
@@ -861,7 +860,7 @@ bb.af:                                            ; preds = %bb.ae
   %spec.select5.i.i348 = call i32 @llvm.smax.i32(i32 %i.km, i32 %i.ks) ; 2 uses
   %i.kv = add nsw i32 %spec.select5.i.i348, 1
   %i.kw = mul nsw i32 %i.kv, %spec.select5.i.i348
-  %20 = sdiv i32 %i.kw, 2
+  %20 = ashr exact i32 %i.kw, 1
   %i.kx = add nsw i32 %20, %spec.select.i.i347
   %i.ky = load ptr, ptr %i.f, align 8, !tbaa !250
   %i.kz = sext i32 %i.kx to i64
@@ -951,7 +950,7 @@ bb.ak:                                            ; preds = %bb.aj
   %spec.select5.i.i350 = call i32 @llvm.smax.i32(i32 %i.mu, i32 %i.mi) ; 2 uses
   %i.my = add nsw i32 %spec.select5.i.i350, 1
   %i.mz = mul nsw i32 %i.my, %spec.select5.i.i350
-  %21 = sdiv i32 %i.mz, 2
+  %21 = ashr exact i32 %i.mz, 1
   %i.na = add nsw i32 %21, %spec.select.i.i349
   %i.nb = sext i32 %i.na to i64
   %i.nc = getelementptr inbounds [4 x i8], ptr %i.mv, i64 %i.nb
@@ -1302,7 +1301,7 @@ bb.bg:                                            ; preds = %.thread
   %spec.select5.i.i350.1 = call i32 @llvm.smax.i32(i32 %i.mi, i32 %i.mo) ; 2 uses
   %i.sa = add nsw i32 %spec.select5.i.i350.1, 1
   %i.sb = mul nsw i32 %i.sa, %spec.select5.i.i350.1
-  %22 = sdiv i32 %i.sb, 2
+  %22 = ashr exact i32 %i.sb, 1
   %i.sc = add nsw i32 %22, %spec.select.i.i349.1
   %i.sd = sext i32 %i.sc to i64
   %i.se = getelementptr inbounds [4 x i8], ptr %i.mv, i64 %i.sd
@@ -1320,7 +1319,7 @@ bb.bh:                                            ; preds = %.thread.1
   %spec.select5.i.i350.2 = call i32 @llvm.smax.i32(i32 %i.mo, i32 %i.mu) ; 2 uses
   %i.si = add nsw i32 %spec.select5.i.i350.2, 1
   %i.sj = mul nsw i32 %i.si, %spec.select5.i.i350.2
-  %23 = sdiv i32 %i.sj, 2
+  %23 = ashr exact i32 %i.sj, 1
   %i.sk = add nsw i32 %23, %spec.select.i.i349.2
   %i.sl = sext i32 %i.sk to i64
   %i.sm = getelementptr inbounds [4 x i8], ptr %i.mv, i64 %i.sl

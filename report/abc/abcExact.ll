@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %i.bn = mul nsw i32 %i.bm, %1
   %i.bo = add nsw i32 %1, 1
   %i.bp = mul nsw i32 %i.bo, %1
-  %6 = sdiv i32 %i.bp, 2
+  %6 = ashr exact i32 %i.bp, 1
   %i.bq = add nsw i32 %i.bn, %6
   br label %bb.g
 
@@ -608,7 +608,7 @@ Vec_IntPush.exit.i:                               ; preds = %Vec_IntGrow.exit11.
 .lr.ph200.i:                                      ; preds = %.loopexit171.i
   %i.mc = add nuw nsw i32 %.0111204.i, 1
   %i.md = mul nuw nsw i32 %i.mc, %.0111204.i
-  %i.me = lshr i32 %i.md, 1                       ; 2 uses
+  %i.me = lshr exact i32 %i.md, 1                 ; 2 uses
   %i.mf = add nsw i32 %i.me, -1
   br label %bb.y
 
@@ -1011,7 +1011,7 @@ bb.j:                                             ; preds = %bb.i
 .lr.ph236:                                        ; preds = %bb.j
   %i.dq = add nuw nsw i32 %.0178237, 1
   %i.dr = mul nuw nsw i32 %i.dq, %.0178237
-  %i.ds = lshr i32 %i.dr, 1
+  %i.ds = lshr exact i32 %i.dr, 1
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph236, %bb.k

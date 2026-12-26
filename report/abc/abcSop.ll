@@ -206,7 +206,7 @@ define ptr @Abc_SopCreateOrMultiCube(ptr noundef %0, i32 noundef %1, ptr nofree 
 bb.a:
   %i.a = add nsw i32 %1, 3                        ; 2 uses
   %i.b = mul nsw i32 %i.a, %1                     ; 2 uses
-  %3 = add nsw i32 %i.b, 1
+  %3 = or disjoint i32 %i.b, 1
   %i.c = tail call ptr @Mem_FlexEntryFetch(ptr noundef %0, i32 noundef %3) #23 ; 7 uses
   %i.d = sext i32 %i.b to i64                     ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr align 1 %i.c, i8 45, i64 %i.d, i1 false)

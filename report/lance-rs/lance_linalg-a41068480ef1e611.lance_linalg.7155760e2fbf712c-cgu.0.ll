@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = trunc nuw i32 %5 to i1
   %i.d = add nsw i64 %2, -1
   %i.e = mul i64 %i.d, %2
-  %i.f = lshr i64 %i.e, 1
+  %i.f = lshr exact i64 %i.e, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %.sroa.0.0.i = tail call noundef i64 @llvm.umin.i64(i64 %i.f, i64 1000000)
   call void @_RNvMs_NtNtCs9JgWGBoX3PY_12lance_linalg8distance7hammingNtB4_14PairwiseResult13with_capacity(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %i.a, i64 noundef %.sroa.0.0.i)
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %bb.b
   %i.m = trunc nuw i32 %4 to i1
   %i.n = add i64 %i.c, -1
   %i.o = mul i64 %i.n, %i.c
-  %i.p = lshr i64 %i.o, 1
+  %i.p = lshr exact i64 %i.o, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %.sroa.0.0.i = tail call noundef i64 @llvm.umin.i64(i64 %i.p, i64 1000000)
   call void @_RNvMs_NtNtCs9JgWGBoX3PY_12lance_linalg8distance7hammingNtB4_14PairwiseResult13with_capacity(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %i.a, i64 noundef %.sroa.0.0.i)
@@ -897,7 +897,7 @@ bb.b:                                             ; preds = %bb.a
   store i32 %., ptr %i.n, align 4
   %i.s = add nsw i64 %2, -1                       ; 2 uses
   %i.t = mul i64 %i.s, %2                         ; 2 uses
-  %i.u = lshr i64 %i.t, 1                         ; 2 uses
+  %i.u = lshr exact i64 %i.t, 1                   ; 2 uses
   %i.v = icmp ult i64 %i.t, 20000
   br i1 %i.v, label %bb.e, label %bb.d
 
@@ -1300,7 +1300,7 @@ bb.f:                                             ; preds = %bb.b
   store i32 %., ptr %i.n, align 4
   %i.ab = add i64 %i.r, -1                        ; 2 uses
   %i.ac = mul i64 %i.ab, %i.r                     ; 2 uses
-  %i.ad = lshr i64 %i.ac, 1                       ; 2 uses
+  %i.ad = lshr exact i64 %i.ac, 1                 ; 2 uses
   %i.ae = icmp ult i64 %i.ac, 20000
   br i1 %i.ae, label %bb.h, label %bb.g
 
