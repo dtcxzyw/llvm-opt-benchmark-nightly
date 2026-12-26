@@ -204,9 +204,9 @@ bb.f:                                             ; preds = %._crit_edge130
   store float %i.dz, ptr %.sroa_idx118, align 4, !tbaa !98
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
   %i.fo = add nsw i64 %i.m, -1
-  %i.fp = mul i64 %i.fo, %i.m                     ; 2 uses
-  %i.fq = lshr i64 %i.fp, 1                       ; 3 uses
-  %i.fr = icmp ugt i64 %i.fp, 2305843009213693951
+  %i.fp = mul i64 %i.fo, %i.m                     ; 4 uses
+  %i.fq = lshr exact i64 %i.fp, 1
+  %i.fr = icmp ugt i64 %i.fp, 2305843009213693950
   br i1 %i.fr, label %bb.g, label %_ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i
 
 bb.g:                                             ; preds = %bb.f
@@ -217,7 +217,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.f
-  %.not.i.i.i.i101 = icmp eq i64 %i.fq, 0
+  %.not.i.i.i.i101 = icmp eq i64 %i.fp, 0
   br i1 %.not.i.i.i.i101, label %_ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_.exit.thread.i, label %bb.h
 
 _ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_.exit.thread.i: ; preds = %_ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i
@@ -225,7 +225,7 @@ _ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_.exit.thread.i: ; preds = %_ZNSt6vectorIdSaI
   br label %.loopexit
 
 bb.h:                                             ; preds = %_ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i
-  %i.fs = shl nuw nsw i64 %i.fq, 3                ; 3 uses
+  %i.fs = shl nuw nsw i64 %i.fp, 2                ; 3 uses
   %i.ft = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.fs) #28
           to label %.noexc107 unwind label %bb.i  ; 5 uses
 
@@ -234,7 +234,8 @@ bb.h:                                             ; preds = %_ZNSt6vectorIdSaIdE
   %i.fu = getelementptr inbounds nuw [8 x i8], ptr %i.ft, i64 %i.fq
   %i.fv = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr %i.fu, ptr %i.fv, align 8, !tbaa !195
-  call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.ft, i8 0, i64 %i.fs, i1 false), !tbaa !15
+  %8 = and i64 %i.fs, 9223372036854775800
+  call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.ft, i8 0, i64 %8, i1 false), !tbaa !15
   %i.fw = getelementptr inbounds nuw i8, ptr %i.ft, i64 %i.fs
   br label %.loopexit
 

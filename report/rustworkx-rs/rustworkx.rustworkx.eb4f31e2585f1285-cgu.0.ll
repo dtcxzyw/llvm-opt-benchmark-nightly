@@ -205,7 +205,7 @@ bb.aa:                                            ; preds = %_RNvMs1_NtCs3sCKvcU
 _RNCINvNtNtNtCslwFuT2d6ECx_4core4iter8adapters3map8map_foldRNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexTjjEB1I_RNCINvNtCsbNMRYq9Xj9a_14rustworkx_core12transitivity18graph_transitivityRINtNtBX_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB3F_5types3any5PyAnyEB3A_NtBZ_10UndirectedEE0RNCB1T_s0_0E0CskcxRuJ53GpR_9rustworkx.exit.i.i.i.i.i: ; preds = %bb.aa, %_RNvMs1_NtCs3sCKvcUjPpt_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvXsX_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_4KeysNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuENtNtNtNtCslwFuT2d6ECx_4core4iter6traits8iterator8Iterator4foldjNCINvNtNtB1G_8adapters3map8map_foldRBL_jjNCINvNtCsbNMRYq9Xj9a_14rustworkx_core12transitivity20graph_node_trianglesRINtNtBN_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB56_5types3any5PyAnyEB51_NtBP_10UndirectedEEs_0NCINvXsK_NtB1E_5accumjNtB6B_3Sum3sumINtB2G_3MapINtNtB8_3set4IterBL_EB3g_EE0E0ECskcxRuJ53GpR_9rustworkx.exit.i.i.i.i.i.i.i.i.i
   %i.fs = add i64 %.sroa.119.0.copyload.fr.i.i.i.i.i.i.i.i.i, -1
   %i.ft = mul i64 %i.fs, %.sroa.119.0.copyload.fr.i.i.i.i.i.i.i.i.i
-  %i.fu = lshr i64 %i.ft, 1
+  %i.fu = lshr exact i64 %i.ft, 1
   %i.fv = add i64 %.us-phi39.i.i.i.i.i.i.i.i.i, %.sroa.02.0.i.i.i.i.i ; 2 uses
   %i.fw = add i64 %i.fu, %.sroa.6.0.i.i.i.i.i     ; 2 uses
   %i.fx = add nuw i64 %.sroa.05.0.i.i.i.i.i, 1    ; 2 uses
@@ -608,7 +608,7 @@ bb.au:                                            ; preds = %bb.as
 bb.av:                                            ; preds = %bb.au
   %i.he = add i64 %i.hc, -1
   %i.hf = mul i64 %i.he, %i.hc
-  %i.hg = lshr i64 %i.hf, 1
+  %i.hg = lshr exact i64 %i.hf, 1
   %i.hh = uitofp nneg i64 %i.hg to double
   %i.hi = fdiv double %i.gz, %i.hh
   br label %bb.at
@@ -1011,7 +1011,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.sroa.09.0.i = phi i64 [ %i.ae, %bb.e ], [ %2, %bb.f ] ; 3 uses
   %i.ah = add i64 %.sroa.09.0.i, -1
   %i.ai = mul i64 %i.ah, %.sroa.09.0.i
-  %i.aj = lshr i64 %i.ai, 1
+  %i.aj = lshr exact i64 %i.ai, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z), !noalias !102388
   invoke fastcc void @_RNvMsj_NtCs68Jln09rRqb_8petgraph10graph_implINtB5_5GraphINtNtCslwFuT2d6ECx_4core6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1z_5types3any5PyAnyEEBS_NtB7_10UndirectedE13with_capacityCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(72) %i.z, i64 noundef %.sroa.09.0.i, i64 noundef %i.aj)
           to label %bb.k unwind label %bb.i, !noalias !102388
@@ -1414,7 +1414,7 @@ _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs68Jln09rRqb_8petgraph10graph_impl
 bb.s:                                             ; preds = %_RNvXs4_NtCs68Jln09rRqb_8petgraph4dataINtNtNtB7_10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1r_5types3any5PyAnyEB1m_NtB7_10UndirectedENtB5_5Build8add_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i
   %i.fd = add i64 %i.au, -1                       ; 3 uses
   %i.fe = mul i64 %i.fd, %i.au
-  %i.ff = lshr i64 %i.fe, 1
+  %i.ff = lshr exact i64 %i.fe, 1
   %.not.i.i = icmp ult i64 %i.bd, %i.ff
   br i1 %.not.i.i, label %bb.t, label %.preheader.i.i
 
@@ -1817,9 +1817,9 @@ bb.ac:                                            ; preds = %bb.ab
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ak), !noalias !120871
   %i.dp = add nsw i64 %.val.i.i, -1
   %i.dq = mul i64 %i.dp, %.val.i.i                ; 2 uses
-  %i.dr = lshr i64 %i.dq, 1                       ; 3 uses
+  %i.dr = lshr exact i64 %i.dq, 1                 ; 3 uses
   %i.ds = mul i64 %i.dr, 48                       ; 3 uses
-  %or.cond.i.i.i = icmp ugt i64 %i.dq, 384307168202282325
+  %or.cond.i.i.i = icmp ugt i64 %i.dq, 384307168202282324
   br i1 %or.cond.i.i.i, label %bb.ag, label %bb.ad, !prof !95
 
 bb.ad:                                            ; preds = %bb.ac
@@ -1837,8 +1837,9 @@ bb.af:                                            ; preds = %bb.ae
   br label %bb.ah
 
 bb.ag:                                            ; preds = %bb.ae, %bb.ac
+  %.sroa.10100.0.ph.i.i = phi i64 [ %i.ds, %bb.ae ], [ undef, %bb.ac ]
   %.sroa.498.0.ph.i.i = phi i64 [ 8, %bb.ae ], [ 0, %bb.ac ]
-  invoke void @_RNvNtCs87CvPiUlf0m_5alloc7raw_vec12handle_error(i64 noundef %.sroa.498.0.ph.i.i, i64 %i.ds) #61
+  invoke void @_RNvNtCs87CvPiUlf0m_5alloc7raw_vec12handle_error(i64 noundef %.sroa.498.0.ph.i.i, i64 %.sroa.10100.0.ph.i.i) #61
           to label %.noexc47.i unwind label %bb.gc, !noalias !120873
 
 .noexc47.i:                                       ; preds = %bb.ag
