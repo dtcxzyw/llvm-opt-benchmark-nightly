@@ -202,10 +202,10 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.o = icmp slt i64 %i.n, 0
   %i.p = add i64 %i.n, -9223372036854775807
   %i.q = select i1 %i.o, i64 %i.p, i64 0          ; 6 uses
-  %i.r = load i64, ptr %.sroa.04.0, align 16, !range !141, !alias.scope !143, !noundef !4 ; 2 uses
-  %5 = icmp slt i64 %i.r, 0
-  %i.s = add i64 %i.r, -9223372036854775807
-  %i.t = select i1 %5, i64 %i.s, i64 0            ; 5 uses
+  %i.r = load i64, ptr %.sroa.04.0, align 16, !range !141, !alias.scope !143, !noundef !4 ; 3 uses
+  %5 = icmp sgt i64 %i.r, -1                      ; 2 uses
+  %i.s = add i64 %i.r, -9223372036854775807       ; 2 uses
+  %i.t = select i1 %5, i64 0, i64 %i.s            ; 2 uses
   %i.u = icmp eq i64 %i.q, %i.t
   %i.v = icmp samesign ult i64 %i.q, %i.t
   br i1 %i.u, label %bb.d, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit
@@ -222,6 +222,7 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 bb.f:                                             ; preds = %bb.d
+  tail call void @llvm.assume(i1 %5)
   %i.w = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 8
   %i.x = load ptr, ptr %i.w, align 8, !alias.scope !142, !nonnull !4, !noundef !4
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 16
@@ -274,9 +275,9 @@ _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoK
   tail call void @llvm.experimental.noalias.scope.decl(metadata !151)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !152)
   %i.ay = load i64, ptr %.sroa.08.0, align 16, !range !141, !alias.scope !153, !noundef !4 ; 2 uses
-  %6 = icmp slt i64 %i.ay, 0
+  %6 = icmp sgt i64 %i.ay, -1                     ; 3 uses
   %i.az = add i64 %i.ay, -9223372036854775807
-  %i.ba = select i1 %6, i64 %i.az, i64 0          ; 4 uses
+  %i.ba = select i1 %6, i64 0, i64 %i.az          ; 5 uses
   %i.bb = icmp eq i64 %i.q, %i.ba
   %i.bc = icmp samesign ult i64 %i.q, %i.ba
   br i1 %i.bb, label %bb.i, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit16
@@ -293,6 +294,7 @@ bb.j:                                             ; preds = %bb.i
   unreachable
 
 bb.k:                                             ; preds = %bb.i
+  tail call void @llvm.assume(i1 %6)
   %i.bd = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 8
   %i.be = load ptr, ptr %i.bd, align 8, !alias.scope !154, !nonnull !4, !noundef !4
   %i.bf = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 16
@@ -348,12 +350,14 @@ bb.n:                                             ; preds = %_RNvYNvYNtNtNtCs607
   tail call void @llvm.experimental.noalias.scope.decl(metadata !161)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !162)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !163)
-  %i.cg = icmp eq i64 %i.t, %i.ba
-  %i.ch = icmp samesign ult i64 %i.t, %i.ba
+  %7 = icmp slt i64 %i.r, 0
+  %8 = select i1 %7, i64 %i.s, i64 0              ; 2 uses
+  %i.cg = icmp eq i64 %8, %i.ba
+  %i.ch = icmp samesign ult i64 %8, %i.ba
   br i1 %i.cg, label %bb.o, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit21
 
 bb.o:                                             ; preds = %bb.n
-  switch i64 %i.t, label %bb.p [
+  switch i64 %i.ba, label %bb.p [
     i64 0, label %bb.q
     i64 1, label %bb.r
     i64 2, label %bb.s
@@ -364,6 +368,7 @@ bb.p:                                             ; preds = %bb.o
   unreachable
 
 bb.q:                                             ; preds = %bb.o
+  tail call void @llvm.assume(i1 %6)
   %i.ci = getelementptr inbounds nuw i8, ptr %.sroa.04.0, i64 8
   %i.cj = load ptr, ptr %i.ci, align 8, !alias.scope !164, !nonnull !4, !noundef !4
   %i.ck = getelementptr inbounds nuw i8, ptr %.sroa.04.0, i64 16

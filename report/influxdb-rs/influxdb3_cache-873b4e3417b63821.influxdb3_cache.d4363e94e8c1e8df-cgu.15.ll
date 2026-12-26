@@ -202,9 +202,9 @@ bb.c:                                             ; preds = %bb.g, %bb.b
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2047), !noalias !2042
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2048), !noalias !2042
   %i.ag = load i64, ptr %i.af, align 8, !range !18, !alias.scope !2049, !noalias !2050, !noundef !4 ; 2 uses
-  %2 = icmp slt i64 %i.ag, 0
+  %2 = icmp sgt i64 %i.ag, -1                     ; 2 uses
   %i.ah = add i64 %i.ag, -9223372036854775807
-  %i.ai = select i1 %2, i64 %i.ah, i64 0
+  %i.ai = select i1 %2, i64 0, i64 %i.ah
   %i.aj = icmp eq i64 %i.q, %i.ai
   br i1 %i.aj, label %bb.d, label %_RNCINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB8_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBU_14LastCacheStateEE4findNCINvNtBa_3map14equivalent_keyBS_BS_B1U_E0E0BY_.exit.thread.i.i.i, !prof !13
 
@@ -220,6 +220,7 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 bb.f:                                             ; preds = %bb.d
+  tail call void @llvm.assume(i1 %2), !noalias !2042
   %i.ak = getelementptr inbounds i8, ptr %i.ae, i64 -184
   %i.al = load i64, ptr %i.ak, align 8, !alias.scope !2049, !noalias !2050, !noundef !4
   %i.am = icmp eq i64 %i.v, %i.al
@@ -622,9 +623,9 @@ bb.f:                                             ; preds = %_RNvXs4_NtNtCscdodA
   %i.n = icmp slt i64 %.sroa.0.016, 0
   %i.o = add i64 %.sroa.0.016, -9223372036854775807
   %i.p = select i1 %i.n, i64 %i.o, i64 0          ; 2 uses
-  %2 = icmp slt i64 %.sroa.0.0.copyload1.i.i.i, 0
+  %2 = icmp sgt i64 %.sroa.0.0.copyload1.i.i.i, -1 ; 2 uses
   %i.q = add i64 %.sroa.0.0.copyload1.i.i.i, -9223372036854775807
-  %i.r = select i1 %2, i64 %i.q, i64 0
+  %i.r = select i1 %2, i64 0, i64 %i.q
   %i.s = icmp eq i64 %i.p, %i.r
   br i1 %i.s, label %bb.g, label %.thread20
 
@@ -640,6 +641,7 @@ bb.h:                                             ; preds = %bb.g
   unreachable
 
 bb.i:                                             ; preds = %bb.g
+  call void @llvm.assume(i1 %2)
   %i.t = load i64, ptr %i.e, align 8, !alias.scope !2166, !noundef !4 ; 2 uses
   %i.u = load i64, ptr %i.f, align 8, !alias.scope !2167, !noundef !4
   %i.v = icmp eq i64 %i.t, %i.u

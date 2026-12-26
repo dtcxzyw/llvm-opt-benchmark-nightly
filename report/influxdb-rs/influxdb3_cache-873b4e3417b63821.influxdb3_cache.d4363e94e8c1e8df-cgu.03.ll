@@ -205,7 +205,7 @@ _RNvMsi_NtNtNtCscdodAO9FK5_5alloc11collections5btree3mapINtB5_8BTreeMapNtNtNtCsi
   %.sroa.5.0..sroa_idx5.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx5.i, i8 0, i64 16, i1 false)
   %i.ae = call { ptr, ptr } @_RNvMsP_NtNtNtCscdodAO9FK5_5alloc11collections5btree4nodeINtB5_6HandleINtB5_7NodeRefNtNtB5_6marker5ImmutNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtB7_7set_val9SetValZSTNtB1l_4LeafENtB1l_2KVE7into_kvB1J_(ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.d)
-  %i.af = extractvalue { ptr, ptr } %i.ae, 0      ; 5 uses
+  %i.af = extractvalue { ptr, ptr } %i.ae, 0      ; 8 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %.not = icmp eq ptr %i.af, null
   br i1 %.not, label %_RNvMsi_NtNtNtCscdodAO9FK5_5alloc11collections5btree3mapINtB5_8BTreeMapNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtB7_7set_val9SetValZSTE15first_key_valueB1c_.exit.thread, label %bb.b
@@ -330,7 +330,7 @@ _RNvMsi_NtNtNtCscdodAO9FK5_5alloc11collections5btree3mapINtB5_8BTreeMapNtNtNtCsi
   %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx5.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 %i.cy, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx5.sroa_idx.i, align 8
   %i.cz = call { ptr, ptr } @_RNvMsP_NtNtNtCscdodAO9FK5_5alloc11collections5btree4nodeINtB5_6HandleINtB5_7NodeRefNtNtB5_6marker5ImmutNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtB7_7set_val9SetValZSTNtB1l_4LeafENtB1l_2KVE7into_kvB1J_(ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.c)
-  %i.da = extractvalue { ptr, ptr } %i.cz, 0      ; 5 uses
+  %i.da = extractvalue { ptr, ptr } %i.cz, 0      ; 8 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %.not244 = icmp eq ptr %i.da, null
   br i1 %.not244, label %_RNvMsi_NtNtNtCscdodAO9FK5_5alloc11collections5btree3mapINtB5_8BTreeMapNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtB7_7set_val9SetValZSTE15first_key_valueB1c_.exit.thread, label %bb.c
@@ -549,15 +549,14 @@ bb.e:                                             ; preds = %_RNvMsi_NtNtNtCscdo
   %i.ha = add i64 %i.gy, -9223372036854775807
   %i.hb = select i1 %i.gz, i64 %i.ha, i64 0       ; 3 uses
   %i.hc = load i64, ptr %i.gx, align 8, !range !9, !alias.scope !1415, !noundef !4 ; 2 uses
-  %3 = icmp slt i64 %i.hc, 0
+  %3 = icmp sgt i64 %i.hc, -1                     ; 2 uses
   %i.hd = add i64 %i.hc, -9223372036854775807
-  %i.he = select i1 %3, i64 %i.hd, i64 0          ; 2 uses
+  %i.he = select i1 %3, i64 0, i64 %i.hd          ; 2 uses
   %i.hf = tail call i8 @llvm.scmp.i8.i64(i64 %i.hb, i64 %i.he)
   %i.hg = icmp eq i64 %i.hb, %i.he
   br i1 %i.hg, label %bb.f, label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 bb.f:                                             ; preds = %bb.e
-  %4 = getelementptr inbounds nuw i8, ptr %i.af, i64 8 ; 4 uses
   switch i64 %i.hb, label %bb.g [
     i64 0, label %bb.h
     i64 1, label %bb.i
@@ -569,6 +568,8 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 bb.h:                                             ; preds = %bb.f
+  tail call void @llvm.assume(i1 %3)
+  %4 = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   %i.hh = load ptr, ptr %4, align 8, !alias.scope !1414, !nonnull !4, !noundef !4
   %i.hi = getelementptr inbounds nuw i8, ptr %i.af, i64 16
   %i.hj = load i64, ptr %i.hi, align 8, !alias.scope !1414, !noundef !4 ; 2 uses
@@ -586,21 +587,24 @@ bb.h:                                             ; preds = %bb.f
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 bb.i:                                             ; preds = %bb.f
-  %i.ht = load i64, ptr %4, align 8, !alias.scope !1414, !noundef !4
+  %5 = getelementptr inbounds nuw i8, ptr %i.af, i64 8
+  %i.ht = load i64, ptr %5, align 8, !alias.scope !1414, !noundef !4
   %i.hu = getelementptr inbounds nuw i8, ptr %i.gx, i64 8
   %i.hv = load i64, ptr %i.hu, align 8, !alias.scope !1415, !noundef !4
   %i.hw = tail call i8 @llvm.scmp.i8.i64(i64 %i.ht, i64 %i.hv)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 bb.j:                                             ; preds = %bb.f
-  %i.hx = load i64, ptr %4, align 8, !alias.scope !1414, !noundef !4
+  %6 = getelementptr inbounds nuw i8, ptr %i.af, i64 8
+  %i.hx = load i64, ptr %6, align 8, !alias.scope !1414, !noundef !4
   %i.hy = getelementptr inbounds nuw i8, ptr %i.gx, i64 8
   %i.hz = load i64, ptr %i.hy, align 8, !alias.scope !1415, !noundef !4
   %i.ia = tail call i8 @llvm.ucmp.i8.i64(i64 %i.hx, i64 %i.hz)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 switch.lookup.i:                                  ; preds = %bb.f
-  %i.ib = load i8, ptr %4, align 8, !range !10, !alias.scope !1414, !noundef !4
+  %7 = getelementptr inbounds nuw i8, ptr %i.af, i64 8
+  %i.ib = load i8, ptr %7, align 8, !range !10, !alias.scope !1414, !noundef !4
   %i.ic = getelementptr inbounds nuw i8, ptr %i.gx, i64 8
   %i.id = load i8, ptr %i.ic, align 8, !range !10, !alias.scope !1415, !noundef !4
   %i.ie = sub nsw i8 %i.ib, %i.id
@@ -615,15 +619,14 @@ _RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtC
   %i.ih = add i64 %i.if, -9223372036854775807
   %i.ii = select i1 %i.ig, i64 %i.ih, i64 0       ; 3 uses
   %i.ij = load i64, ptr %i.ec, align 8, !range !9, !alias.scope !1418, !noundef !4 ; 2 uses
-  %5 = icmp slt i64 %i.ij, 0
+  %8 = icmp sgt i64 %i.ij, -1                     ; 2 uses
   %i.ik = add i64 %i.ij, -9223372036854775807
-  %i.il = select i1 %5, i64 %i.ik, i64 0          ; 2 uses
+  %i.il = select i1 %8, i64 0, i64 %i.ik          ; 2 uses
   %i.im = tail call i8 @llvm.scmp.i8.i64(i64 %i.ii, i64 %i.il)
   %i.in = icmp eq i64 %i.ii, %i.il
   br i1 %i.in, label %bb.k, label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit293
 
 bb.k:                                             ; preds = %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
-  %6 = getelementptr inbounds nuw i8, ptr %i.da, i64 8 ; 4 uses
   switch i64 %i.ii, label %bb.l [
     i64 0, label %bb.m
     i64 1, label %bb.n
@@ -635,7 +638,9 @@ bb.l:                                             ; preds = %bb.k
   unreachable
 
 bb.m:                                             ; preds = %bb.k
-  %i.io = load ptr, ptr %6, align 8, !alias.scope !1417, !nonnull !4, !noundef !4
+  tail call void @llvm.assume(i1 %8)
+  %9 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
+  %i.io = load ptr, ptr %9, align 8, !alias.scope !1417, !nonnull !4, !noundef !4
   %i.ip = getelementptr inbounds nuw i8, ptr %i.da, i64 16
   %i.iq = load i64, ptr %i.ip, align 8, !alias.scope !1417, !noundef !4 ; 2 uses
   %i.ir = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
@@ -652,21 +657,24 @@ bb.m:                                             ; preds = %bb.k
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit293
 
 bb.n:                                             ; preds = %bb.k
-  %i.ja = load i64, ptr %6, align 8, !alias.scope !1417, !noundef !4
+  %10 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
+  %i.ja = load i64, ptr %10, align 8, !alias.scope !1417, !noundef !4
   %i.jb = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
   %i.jc = load i64, ptr %i.jb, align 8, !alias.scope !1418, !noundef !4
   %i.jd = tail call i8 @llvm.scmp.i8.i64(i64 %i.ja, i64 %i.jc)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit293
 
 bb.o:                                             ; preds = %bb.k
-  %i.je = load i64, ptr %6, align 8, !alias.scope !1417, !noundef !4
+  %11 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
+  %i.je = load i64, ptr %11, align 8, !alias.scope !1417, !noundef !4
   %i.jf = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
   %i.jg = load i64, ptr %i.jf, align 8, !alias.scope !1418, !noundef !4
   %i.jh = tail call i8 @llvm.ucmp.i8.i64(i64 %i.je, i64 %i.jg)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit293
 
 switch.lookup.i290:                               ; preds = %bb.k
-  %i.ji = load i8, ptr %6, align 8, !range !10, !alias.scope !1417, !noundef !4
+  %12 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
+  %i.ji = load i8, ptr %12, align 8, !range !10, !alias.scope !1417, !noundef !4
   %i.jj = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
   %i.jk = load i8, ptr %i.jj, align 8, !range !10, !alias.scope !1418, !noundef !4
   %i.jl = sub nsw i8 %i.ji, %i.jk
@@ -1069,7 +1077,7 @@ bb.t:                                             ; preds = %.noexc64.i
   br label %bb.ab
 
 bb.u:                                             ; preds = %bb.t
-  %i.be = extractvalue { ptr, ptr } %i.bc, 0      ; 4 uses
+  %i.be = extractvalue { ptr, ptr } %i.bc, 0      ; 7 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !1513
   %.not.i63.i = icmp eq ptr %i.be, null
   br i1 %.not.i63.i, label %bb.ab, label %bb.v
@@ -1082,15 +1090,14 @@ bb.v:                                             ; preds = %bb.u
   %i.bh = add i64 %i.bf, -9223372036854775807
   %i.bi = select i1 %i.bg, i64 %i.bh, i64 0       ; 3 uses
   %i.bj = load i64, ptr %i.aa, align 8, !range !9, !alias.scope !1517, !noalias !1496, !noundef !4 ; 2 uses
-  %2 = icmp slt i64 %i.bj, 0
+  %2 = icmp sgt i64 %i.bj, -1                     ; 2 uses
   %i.bk = add i64 %i.bj, -9223372036854775807
-  %i.bl = select i1 %2, i64 %i.bk, i64 0          ; 2 uses
+  %i.bl = select i1 %2, i64 0, i64 %i.bk          ; 2 uses
   %i.bm = call i8 @llvm.scmp.i8.i64(i64 %i.bi, i64 %i.bl)
   %i.bn = icmp eq i64 %i.bi, %i.bl
   br i1 %i.bn, label %bb.w, label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i
 
 bb.w:                                             ; preds = %bb.v
-  %3 = getelementptr inbounds nuw i8, ptr %i.be, i64 8 ; 4 uses
   switch i64 %i.bi, label %bb.x [
     i64 0, label %bb.y
     i64 1, label %bb.z
@@ -1102,6 +1109,8 @@ bb.x:                                             ; preds = %bb.w
   unreachable
 
 bb.y:                                             ; preds = %bb.w
+  call void @llvm.assume(i1 %2)
+  %3 = getelementptr inbounds nuw i8, ptr %i.be, i64 8
   %i.bo = load ptr, ptr %3, align 8, !alias.scope !1516, !noalias !1495, !nonnull !4, !noundef !4
   %i.bp = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   %i.bq = load i64, ptr %i.bp, align 8, !alias.scope !1516, !noalias !1495, !noundef !4 ; 2 uses
@@ -1119,21 +1128,24 @@ bb.y:                                             ; preds = %bb.w
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i
 
 bb.z:                                             ; preds = %bb.w
-  %i.ca = load i64, ptr %3, align 8, !alias.scope !1516, !noalias !1495, !noundef !4
+  %4 = getelementptr inbounds nuw i8, ptr %i.be, i64 8
+  %i.ca = load i64, ptr %4, align 8, !alias.scope !1516, !noalias !1495, !noundef !4
   %i.cb = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %i.cc = load i64, ptr %i.cb, align 8, !alias.scope !1517, !noalias !1496, !noundef !4
   %i.cd = call i8 @llvm.scmp.i8.i64(i64 %i.ca, i64 %i.cc)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i
 
 bb.aa:                                            ; preds = %bb.w
-  %i.ce = load i64, ptr %3, align 8, !alias.scope !1516, !noalias !1495, !noundef !4
+  %5 = getelementptr inbounds nuw i8, ptr %i.be, i64 8
+  %i.ce = load i64, ptr %5, align 8, !alias.scope !1516, !noalias !1495, !noundef !4
   %i.cf = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %i.cg = load i64, ptr %i.cf, align 8, !alias.scope !1517, !noalias !1496, !noundef !4
   %i.ch = call i8 @llvm.ucmp.i8.i64(i64 %i.ce, i64 %i.cg)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i
 
 switch.lookup.i.i:                                ; preds = %bb.w
-  %i.ci = load i8, ptr %3, align 8, !range !10, !alias.scope !1516, !noalias !1495, !noundef !4
+  %6 = getelementptr inbounds nuw i8, ptr %i.be, i64 8
+  %i.ci = load i8, ptr %6, align 8, !range !10, !alias.scope !1516, !noalias !1495, !noundef !4
   %i.cj = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %i.ck = load i8, ptr %i.cj, align 8, !range !10, !alias.scope !1517, !noalias !1496, !noundef !4
   %i.cl = sub nsw i8 %i.ci, %i.ck
@@ -1341,7 +1353,7 @@ bb.aw:                                            ; preds = %.noexc79.i
   br label %.loopexit.i
 
 bb.ax:                                            ; preds = %bb.aw
-  %i.dl = extractvalue { ptr, ptr } %i.dk, 0      ; 4 uses
+  %i.dl = extractvalue { ptr, ptr } %i.dk, 0      ; 7 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !1531
   %.not.i77.i = icmp eq ptr %i.dl, null
   br i1 %.not.i77.i, label %.loopexit.i, label %bb.ay
@@ -1354,15 +1366,14 @@ bb.ay:                                            ; preds = %bb.ax
   %i.do = add i64 %i.dm, -9223372036854775807
   %i.dp = select i1 %i.dn, i64 %i.do, i64 0       ; 3 uses
   %i.dq = load i64, ptr %i.r, align 8, !range !9, !alias.scope !1533, !noalias !1496, !noundef !4 ; 2 uses
-  %4 = icmp slt i64 %i.dq, 0
+  %7 = icmp sgt i64 %i.dq, -1                     ; 2 uses
   %i.dr = add i64 %i.dq, -9223372036854775807
-  %i.ds = select i1 %4, i64 %i.dr, i64 0          ; 2 uses
+  %i.ds = select i1 %7, i64 0, i64 %i.dr          ; 2 uses
   %i.dt = call i8 @llvm.scmp.i8.i64(i64 %i.dp, i64 %i.ds)
   %i.du = icmp eq i64 %i.dp, %i.ds
   br i1 %i.du, label %bb.az, label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit86.i
 
 bb.az:                                            ; preds = %bb.ay
-  %5 = getelementptr inbounds nuw i8, ptr %i.dl, i64 8 ; 4 uses
   switch i64 %i.dp, label %bb.ba [
     i64 0, label %bb.bb
     i64 1, label %bb.bc
@@ -1374,7 +1385,9 @@ bb.ba:                                            ; preds = %bb.az
   unreachable
 
 bb.bb:                                            ; preds = %bb.az
-  %i.dv = load ptr, ptr %5, align 8, !alias.scope !1532, !noalias !1495, !nonnull !4, !noundef !4
+  call void @llvm.assume(i1 %7)
+  %8 = getelementptr inbounds nuw i8, ptr %i.dl, i64 8
+  %i.dv = load ptr, ptr %8, align 8, !alias.scope !1532, !noalias !1495, !nonnull !4, !noundef !4
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dl, i64 16
   %i.dx = load i64, ptr %i.dw, align 8, !alias.scope !1532, !noalias !1495, !noundef !4 ; 2 uses
   %i.dy = load ptr, ptr %i.cu, align 8, !alias.scope !1533, !noalias !1496, !nonnull !4, !noundef !4
@@ -1389,19 +1402,22 @@ bb.bb:                                            ; preds = %bb.az
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit86.i
 
 bb.bc:                                            ; preds = %bb.az
-  %i.ef = load i64, ptr %5, align 8, !alias.scope !1532, !noalias !1495, !noundef !4
+  %9 = getelementptr inbounds nuw i8, ptr %i.dl, i64 8
+  %i.ef = load i64, ptr %9, align 8, !alias.scope !1532, !noalias !1495, !noundef !4
   %i.eg = load i64, ptr %i.cu, align 8, !alias.scope !1533, !noalias !1496, !noundef !4
   %i.eh = call i8 @llvm.scmp.i8.i64(i64 %i.ef, i64 %i.eg)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit86.i
 
 bb.bd:                                            ; preds = %bb.az
-  %i.ei = load i64, ptr %5, align 8, !alias.scope !1532, !noalias !1495, !noundef !4
+  %10 = getelementptr inbounds nuw i8, ptr %i.dl, i64 8
+  %i.ei = load i64, ptr %10, align 8, !alias.scope !1532, !noalias !1495, !noundef !4
   %i.ej = load i64, ptr %i.cu, align 8, !alias.scope !1533, !noalias !1496, !noundef !4
   %i.ek = call i8 @llvm.ucmp.i8.i64(i64 %i.ei, i64 %i.ej)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit86.i
 
 switch.lookup.i83.i:                              ; preds = %bb.az
-  %i.el = load i8, ptr %5, align 8, !range !10, !alias.scope !1532, !noalias !1495, !noundef !4
+  %11 = getelementptr inbounds nuw i8, ptr %i.dl, i64 8
+  %i.el = load i8, ptr %11, align 8, !range !10, !alias.scope !1532, !noalias !1495, !noundef !4
   %i.em = load i8, ptr %i.cu, align 8, !range !10, !alias.scope !1533, !noalias !1496, !noundef !4
   %i.en = sub nsw i8 %i.el, %i.em
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit86.i
@@ -1804,7 +1820,7 @@ bb.d:                                             ; preds = %bb.b
   br label %.preheader56
 
 .preheader56:                                     ; preds = %.preheader56.outer, %bb.j
-  %.sroa.07.0 = phi ptr [ %i.ax, %bb.j ], [ %.sroa.07.0.ph, %.preheader56.outer ] ; 5 uses
+  %.sroa.07.0 = phi ptr [ %i.ax, %bb.j ], [ %.sroa.07.0.ph, %.preheader56.outer ] ; 8 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2027)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2028)
   %i.u = load i64, ptr %.sroa.07.0, align 8, !range !9, !alias.scope !2027, !noundef !4 ; 2 uses
@@ -1812,15 +1828,14 @@ bb.d:                                             ; preds = %bb.b
   %i.w = add i64 %i.u, -9223372036854775807
   %i.x = select i1 %i.v, i64 %i.w, i64 0          ; 3 uses
   %i.y = load i64, ptr %.sroa.011.0.ph, align 8, !range !9, !alias.scope !2028, !noundef !4 ; 2 uses
-  %1 = icmp slt i64 %i.y, 0
+  %1 = icmp sgt i64 %i.y, -1                      ; 2 uses
   %i.z = add i64 %i.y, -9223372036854775807
-  %i.aa = select i1 %1, i64 %i.z, i64 0           ; 2 uses
+  %i.aa = select i1 %1, i64 0, i64 %i.z           ; 2 uses
   %i.ab = tail call i8 @llvm.scmp.i8.i64(i64 %i.x, i64 %i.aa)
   %i.ac = icmp eq i64 %i.x, %i.aa
   br i1 %i.ac, label %bb.e, label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 bb.e:                                             ; preds = %.preheader56
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 8 ; 4 uses
   switch i64 %i.x, label %bb.f [
     i64 0, label %bb.g
     i64 1, label %bb.h
@@ -1832,6 +1847,8 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 bb.g:                                             ; preds = %bb.e
+  tail call void @llvm.assume(i1 %1)
+  %2 = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 8
   %i.ad = load ptr, ptr %2, align 8, !alias.scope !2027, !nonnull !4, !noundef !4
   %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 16
   %i.af = load i64, ptr %i.ae, align 8, !alias.scope !2027, !noundef !4 ; 2 uses
@@ -1847,19 +1864,22 @@ bb.g:                                             ; preds = %bb.e
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 bb.h:                                             ; preds = %bb.e
-  %i.an = load i64, ptr %2, align 8, !alias.scope !2027, !noundef !4
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 8
+  %i.an = load i64, ptr %3, align 8, !alias.scope !2027, !noundef !4
   %i.ao = load i64, ptr %i.r, align 8, !alias.scope !2028, !noundef !4
   %i.ap = tail call i8 @llvm.scmp.i8.i64(i64 %i.an, i64 %i.ao)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 bb.i:                                             ; preds = %bb.e
-  %i.aq = load i64, ptr %2, align 8, !alias.scope !2027, !noundef !4
+  %4 = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 8
+  %i.aq = load i64, ptr %4, align 8, !alias.scope !2027, !noundef !4
   %i.ar = load i64, ptr %i.q, align 8, !alias.scope !2028, !noundef !4
   %i.as = tail call i8 @llvm.ucmp.i8.i64(i64 %i.aq, i64 %i.ar)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit
 
 switch.lookup.i:                                  ; preds = %bb.e
-  %i.at = load i8, ptr %2, align 8, !range !10, !alias.scope !2027, !noundef !4
+  %5 = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 8
+  %i.at = load i8, ptr %5, align 8, !range !10, !alias.scope !2027, !noundef !4
   %i.au = load i8, ptr %i.p, align 8, !range !10, !alias.scope !2028, !noundef !4
   %i.av = sub nsw i8 %i.at, %i.au
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit

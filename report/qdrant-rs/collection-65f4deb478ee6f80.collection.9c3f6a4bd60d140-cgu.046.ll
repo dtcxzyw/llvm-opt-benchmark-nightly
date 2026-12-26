@@ -204,10 +204,10 @@ bb.d:                                             ; preds = %.lr.ph318
   %i.q = icmp slt i64 %i.p, 0
   %i.r = add i64 %i.p, -9223372036854775807
   %i.s = select i1 %i.q, i64 %i.r, i64 0          ; 6 uses
-  %i.t = load i64, ptr %i.l, align 16, !range !472, !alias.scope !474, !noundef !4 ; 2 uses
-  %7 = icmp slt i64 %i.t, 0
-  %i.u = add i64 %i.t, -9223372036854775807
-  %i.v = select i1 %7, i64 %i.u, i64 0            ; 5 uses
+  %i.t = load i64, ptr %i.l, align 16, !range !472, !alias.scope !474, !noundef !4 ; 3 uses
+  %7 = icmp sgt i64 %i.t, -1                      ; 2 uses
+  %i.u = add i64 %i.t, -9223372036854775807       ; 2 uses
+  %i.v = select i1 %7, i64 0, i64 %i.u            ; 2 uses
   %i.w = icmp eq i64 %i.s, %i.v
   %i.x = icmp samesign ult i64 %i.s, %i.v
   br i1 %i.w, label %bb.e, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit.i
@@ -224,6 +224,7 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 bb.g:                                             ; preds = %bb.e
+  call void @llvm.assume(i1 %7)
   %i.y = load ptr, ptr %i.c, align 8, !alias.scope !473, !nonnull !4, !noundef !4
   %i.z = load i64, ptr %i.d, align 16, !alias.scope !473, !noundef !4 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.l, i64 8
@@ -271,9 +272,9 @@ _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoK
   call void @llvm.experimental.noalias.scope.decl(metadata !482)
   call void @llvm.experimental.noalias.scope.decl(metadata !483)
   %i.av = load i64, ptr %i.m, align 16, !range !472, !alias.scope !484, !noundef !4 ; 2 uses
-  %8 = icmp slt i64 %i.av, 0
+  %8 = icmp sgt i64 %i.av, -1                     ; 3 uses
   %i.aw = add i64 %i.av, -9223372036854775807
-  %i.ax = select i1 %8, i64 %i.aw, i64 0          ; 4 uses
+  %i.ax = select i1 %8, i64 0, i64 %i.aw          ; 5 uses
   %i.ay = icmp eq i64 %i.s, %i.ax
   %i.az = icmp samesign ult i64 %i.s, %i.ax
   br i1 %i.ay, label %bb.j, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit7.i
@@ -290,6 +291,7 @@ bb.k:                                             ; preds = %bb.j
   unreachable
 
 bb.l:                                             ; preds = %bb.j
+  call void @llvm.assume(i1 %8)
   %i.ba = load ptr, ptr %i.c, align 8, !alias.scope !485, !nonnull !4, !noundef !4
   %i.bb = load i64, ptr %i.d, align 16, !alias.scope !485, !noundef !4 ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.m, i64 8
@@ -340,12 +342,14 @@ bb.o:                                             ; preds = %_RNvYNvYNtNtNtCs607
   call void @llvm.experimental.noalias.scope.decl(metadata !492)
   call void @llvm.experimental.noalias.scope.decl(metadata !493)
   call void @llvm.experimental.noalias.scope.decl(metadata !494)
-  %i.by = icmp eq i64 %i.v, %i.ax
-  %i.bz = icmp samesign ult i64 %i.v, %i.ax
+  %9 = icmp slt i64 %i.t, 0
+  %10 = select i1 %9, i64 %i.u, i64 0             ; 2 uses
+  %i.by = icmp eq i64 %10, %i.ax
+  %i.bz = icmp samesign ult i64 %10, %i.ax
   br i1 %i.by, label %bb.p, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit12.i
 
 bb.p:                                             ; preds = %bb.o
-  switch i64 %i.v, label %bb.q [
+  switch i64 %i.ax, label %bb.q [
     i64 0, label %bb.r
     i64 1, label %bb.s
     i64 2, label %bb.t
@@ -356,6 +360,7 @@ bb.q:                                             ; preds = %bb.p
   unreachable
 
 bb.r:                                             ; preds = %bb.p
+  call void @llvm.assume(i1 %8)
   %i.ca = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.cb = load ptr, ptr %i.ca, align 8, !alias.scope !495, !nonnull !4, !noundef !4
   %i.cc = getelementptr inbounds nuw i8, ptr %i.l, i64 16
@@ -432,9 +437,9 @@ bb.w:                                             ; preds = %bb.v
   %i.dj = add i64 %i.dh, -9223372036854775807
   %i.dk = select i1 %i.di, i64 %i.dj, i64 0       ; 3 uses
   %i.dl = load i64, ptr %i.dg, align 16, !range !472, !alias.scope !507, !noundef !4 ; 2 uses
-  %9 = icmp slt i64 %i.dl, 0
+  %11 = icmp sgt i64 %i.dl, -1                    ; 2 uses
   %i.dm = add i64 %i.dl, -9223372036854775807
-  %i.dn = select i1 %9, i64 %i.dm, i64 0          ; 2 uses
+  %i.dn = select i1 %11, i64 0, i64 %i.dm         ; 2 uses
   %i.do = icmp eq i64 %i.dk, %i.dn
   br i1 %i.do, label %bb.x, label %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit
 
@@ -450,6 +455,7 @@ bb.y:                                             ; preds = %bb.x
   unreachable
 
 .split:                                           ; preds = %bb.x
+  call void @llvm.assume(i1 %11)
   %i.dp = load ptr, ptr %i.f, align 8, !alias.scope !506, !nonnull !4, !noundef !4
   %i.dq = load i64, ptr %i.g, align 16, !alias.scope !506, !noundef !4 ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dg, i64 8
@@ -517,9 +523,9 @@ bb.ac:                                            ; preds = %bb.aj, %bb.aa
 
 .lr.ph.i:                                         ; preds = %bb.ac
   %i.es = load i64, ptr %i.dg, align 16, !range !472, !alias.scope !511, !noundef !4 ; 2 uses
-  %10 = icmp slt i64 %i.es, 0
+  %12 = icmp sgt i64 %i.es, -1                    ; 2 uses
   %i.et = add i64 %i.es, -9223372036854775807
-  %i.eu = select i1 %10, i64 %i.et, i64 0         ; 3 uses
+  %i.eu = select i1 %12, i64 0, i64 %i.et         ; 3 uses
   br label %bb.ad
 
 ._crit_edge.i:                                    ; preds = %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit.i38, %bb.ac
@@ -561,6 +567,7 @@ bb.af:                                            ; preds = %bb.ae
   unreachable
 
 bb.ag:                                            ; preds = %bb.ae
+  call void @llvm.assume(i1 %12)
   %i.fc = getelementptr inbounds nuw i8, ptr %.sroa.5.114.i, i64 8
   %i.fd = load ptr, ptr %i.fc, align 8, !alias.scope !520, !nonnull !4, !noundef !4
   %i.fe = getelementptr inbounds nuw i8, ptr %.sroa.5.114.i, i64 16
@@ -739,9 +746,9 @@ bb.ar:                                            ; preds = %_RNCINvNtNtNtNtCskK
   call void @llvm.experimental.noalias.scope.decl(metadata !537)
   call void @llvm.experimental.noalias.scope.decl(metadata !538)
   %i.hk = load i64, ptr %.sroa.5.114.i59, align 16, !range !472, !alias.scope !539, !noundef !4 ; 2 uses
-  %11 = icmp slt i64 %i.hk, 0
+  %13 = icmp sgt i64 %i.hk, -1                    ; 2 uses
   %i.hl = add i64 %i.hk, -9223372036854775807
-  %i.hm = select i1 %11, i64 %i.hl, i64 0         ; 2 uses
+  %i.hm = select i1 %13, i64 0, i64 %i.hl         ; 2 uses
   %i.hn = icmp eq i64 %i.hi, %i.hm
   %i.ho = icmp samesign ult i64 %i.hi, %i.hm
   br i1 %i.hn, label %bb.as, label %_RNCINvNtNtNtNtCskKLDkoKarTP_4core5slice4sort6stable9quicksort9quicksortNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNvYB17_NtNtBc_3cmp10PartialOrd2ltE0CsPYQCUnoTxQ_10collection.exit.i
@@ -758,6 +765,7 @@ bb.at:                                            ; preds = %bb.as
   unreachable
 
 bb.au:                                            ; preds = %bb.as
+  call void @llvm.assume(i1 %13)
   %i.hp = load ptr, ptr %i.hb, align 8, !alias.scope !528, !nonnull !4, !noundef !4
   %i.hq = load i64, ptr %i.hc, align 16, !alias.scope !528, !noundef !4 ; 2 uses
   %i.hr = getelementptr inbounds nuw i8, ptr %.sroa.5.114.i59, i64 8

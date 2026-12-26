@@ -202,18 +202,19 @@ bb.a:
   %i.c = add i64 %i.a, -9223372036854775807
   %i.d = select i1 %i.b, i64 %i.c, i64 0          ; 2 uses
   %i.e = load i64, ptr %1, align 8, !range !11, !noundef !6 ; 2 uses
-  %2 = icmp slt i64 %i.e, 0
+  %2 = icmp sgt i64 %i.e, -1                      ; 2 uses
   %i.f = add i64 %i.e, -9223372036854775807
-  %i.g = select i1 %2, i64 %i.f, i64 0
+  %i.g = select i1 %2, i64 0, i64 %i.f
   %i.h = icmp eq i64 %i.d, %i.g
   br i1 %i.h, label %.lr.ph, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 
 .lr.ph:                                           ; preds = %bb.a, %tailrecurse.backedge
+  %3 = phi i1 [ %5, %tailrecurse.backedge ], [ %2, %bb.a ]
   %i.i = phi i64 [ %i.dm, %tailrecurse.backedge ], [ %i.d, %bb.a ]
   %.tr1642 = phi ptr [ %.tr16.be, %tailrecurse.backedge ], [ %1, %bb.a ] ; 19 uses
   %.tr41 = phi ptr [ %.tr.be, %tailrecurse.backedge ], [ %0, %bb.a ] ; 19 uses
   switch i64 %i.i, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit [
-    i64 0, label %bb.d
+    i64 0, label %4
     i64 1, label %bb.h
     i64 2, label %bb.i
     i64 3, label %bb.j
@@ -227,9 +228,12 @@ bb.a:
     i64 13, label %tailrecurse.backedge
   ]
 
-_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit: ; preds = %tailrecurse.backedge, %.lr.ph, %bb.b, %bb.c, %bb.t, %_RNvXs8_NtCsf3Ta7LF998c_4core5tupleTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBx_ENtNtB7_3cmp9PartialEq2neCskVIURZGHVHJ_12tensor_tools.exit, %.lr.ph50, %.lr.ph57, %.lr.ph63, %bb.a, %bb.s, %bb.q, %bb.o, %bb.r, %bb.p, %bb.n, %bb.k, %bb.f, %bb.e, %bb.d, %bb.l, %bb.g, %bb.m, %bb.j, %bb.i, %bb.h
-  %.sroa.0.0.shrunk = phi i1 [ %i.cp, %.lr.ph57 ], [ %i.am, %bb.g ], [ false, %bb.e ], [ false, %bb.a ], [ %i.ar, %bb.h ], [ %i.aw, %bb.i ], [ %i.bb, %bb.j ], [ %i.bl, %bb.l ], [ false, %bb.f ], [ %i.bq, %bb.m ], [ true, %bb.s ], [ false, %bb.k ], [ false, %bb.d ], [ false, %bb.n ], [ false, %bb.r ], [ false, %bb.p ], [ true, %bb.o ], [ false, %.lr.ph50 ], [ %i.cc, %.lr.ph63 ], [ true, %bb.q ], [ true, %bb.t ], [ false, %_RNvXs8_NtCsf3Ta7LF998c_4core5tupleTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBx_ENtNtB7_3cmp9PartialEq2neCskVIURZGHVHJ_12tensor_tools.exit ], [ false, %tailrecurse.backedge ], [ false, %bb.c ], [ false, %bb.b ], [ true, %.lr.ph ]
+_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit: ; preds = %tailrecurse.backedge, %.lr.ph, %bb.b, %bb.c, %bb.t, %_RNvXs8_NtCsf3Ta7LF998c_4core5tupleTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBx_ENtNtB7_3cmp9PartialEq2neCskVIURZGHVHJ_12tensor_tools.exit, %.lr.ph50, %.lr.ph57, %.lr.ph63, %bb.a, %bb.s, %bb.q, %bb.o, %bb.r, %bb.p, %bb.n, %bb.k, %bb.f, %bb.e, %bb.d, %4, %bb.l, %bb.g, %bb.m, %bb.j, %bb.i, %bb.h
+  %.sroa.0.0.shrunk = phi i1 [ %i.cp, %.lr.ph57 ], [ %i.am, %bb.g ], [ false, %bb.e ], [ false, %bb.a ], [ %i.ar, %bb.h ], [ %i.aw, %bb.i ], [ %i.bb, %bb.j ], [ %i.bl, %bb.l ], [ false, %bb.f ], [ %i.bq, %bb.m ], [ true, %bb.s ], [ false, %bb.k ], [ false, %bb.d ], [ false, %bb.n ], [ false, %bb.r ], [ false, %bb.p ], [ true, %4 ], [ true, %bb.o ], [ false, %.lr.ph50 ], [ %i.cc, %.lr.ph63 ], [ true, %bb.q ], [ true, %bb.t ], [ false, %_RNvXs8_NtCsf3Ta7LF998c_4core5tupleTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBx_ENtNtB7_3cmp9PartialEq2neCskVIURZGHVHJ_12tensor_tools.exit ], [ false, %tailrecurse.backedge ], [ false, %bb.c ], [ false, %bb.b ], [ true, %.lr.ph ]
   ret i1 %.sroa.0.0.shrunk
+
+4:                                                ; preds = %.lr.ph
+  br i1 %3, label %bb.d, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 
 bb.b:                                             ; preds = %.lr.ph
   %i.j = getelementptr inbounds nuw i8, ptr %.tr41, i64 8
@@ -247,7 +251,7 @@ bb.c:                                             ; preds = %.lr.ph
   %i.s = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.p, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.r) #24
   br i1 %i.s, label %tailrecurse.backedge, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 
-bb.d:                                             ; preds = %.lr.ph
+bb.d:                                             ; preds = %4
   %i.t = getelementptr inbounds nuw i8, ptr %.tr41, i64 16
   %i.u = load i64, ptr %i.t, align 8, !noundef !6 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.tr1642, i64 16
@@ -427,9 +431,9 @@ tailrecurse.backedge:                             ; preds = %bb.b, %.lr.ph, %bb.
   %i.dl = add i64 %i.dj, -9223372036854775807
   %i.dm = select i1 %i.dk, i64 %i.dl, i64 0       ; 2 uses
   %i.dn = load i64, ptr %.tr16.be, align 8, !range !11, !noundef !6 ; 2 uses
-  %3 = icmp slt i64 %i.dn, 0
+  %5 = icmp sgt i64 %i.dn, -1                     ; 2 uses
   %i.do = add i64 %i.dn, -9223372036854775807
-  %i.dp = select i1 %3, i64 %i.do, i64 0
+  %i.dp = select i1 %5, i64 0, i64 %i.do
   %i.dq = icmp eq i64 %i.dm, %i.dp
   br i1 %i.dq, label %.lr.ph, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 }

@@ -204,10 +204,10 @@ bb.c:                                             ; preds = %bb.a
   %i.h = load ptr, ptr %1, align 8, !alias.scope !2613, !nonnull !13, !noundef !13 ; 2 uses
   %i.i = insertelement <16 x i8> poison, i8 %i.e, i64 0
   %i.j = shufflevector <16 x i8> %i.i, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.k = load i64, ptr %2, align 16, !range !33, !alias.scope !2611 ; 3 uses
-  %3 = icmp slt i64 %i.k, 0
+  %i.k = load i64, ptr %2, align 16, !range !33, !alias.scope !2611 ; 2 uses
+  %3 = icmp sgt i64 %i.k, -1                      ; 3 uses
   %i.l = add i64 %i.k, -9223372036854775807
-  %i.m = select i1 %3, i64 %i.l, i64 0            ; 2 uses
+  %i.m = select i1 %3, i64 0, i64 %i.l            ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.o = load i8, ptr %i.n, align 8, !range !18, !alias.scope !2611
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -235,7 +235,7 @@ bb.d:                                             ; preds = %bb.h, %bb.c
   %i.y = add i64 %.sroa.01.0.i.i, %i.x
   %i.z = and i64 %i.y, %i.g
   %i.aa = sub nsw i64 0, %i.z
-  %i.ab = getelementptr inbounds [48 x i8], ptr %i.h, i64 %i.aa ; 7 uses
+  %i.ab = getelementptr inbounds [48 x i8], ptr %i.h, i64 %i.aa ; 8 uses
   %i.ac = getelementptr inbounds i8, ptr %i.ab, i64 -48
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2615), !noalias !2616
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2617), !noalias !2616
@@ -258,6 +258,7 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 bb.g:                                             ; preds = %bb.e
+  tail call void @llvm.assume(i1 %3), !noalias !2616
   %i.ai = getelementptr inbounds i8, ptr %i.ab, i64 -32
   %i.aj = load i64, ptr %i.ai, align 16, !alias.scope !2618, !noalias !2619, !noundef !13
   %i.ak = icmp eq i64 %i.aj, %i.s
@@ -280,7 +281,15 @@ bb.g:                                             ; preds = %bb.e
   %i.as = load ptr, ptr %i.ar, align 8, !alias.scope !2618, !noalias !2619, !nonnull !13, !noundef !13
   %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.as, ptr nonnull %.cast.i, i64 %i.s), !noalias !2620
   %i.at = icmp eq i32 %bcmp.i.i.i.i, 0
-  br i1 %i.at, label %bb.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.thread.i, !prof !43
+  br i1 %i.at, label %.thread, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.thread.i, !prof !43
+
+.thread:                                          ; preds = %.split.i
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.ab, ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store ptr %1, ptr %5, align 16
+  store i64 -1, ptr %0, align 16
+  br label %bb.j
 
 _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.i: ; preds = %bb.e
   %i.au = getelementptr inbounds i8, ptr %i.ab, i64 -40
@@ -305,16 +314,15 @@ bb.h:                                             ; preds = %._crit_edge.i
   %i.bd = add i64 %.sroa.01.0.i.i, %i.bc
   br label %bb.d
 
-bb.i:                                             ; preds = %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.i, %.split.i, %.split25.i, %.split26.i
+bb.i:                                             ; preds = %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.i, %.split25.i, %.split26.i
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ab, ptr %i.be, align 8
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %1, ptr %i.bf, align 16
   store i64 -1, ptr %0, align 16
-  %4 = icmp sgt i64 %i.k, -1
-  br i1 %4, label %bb.j, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueECsl8OoimOLbh_6qdrant.exit
+  br i1 %3, label %bb.j, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueECsl8OoimOLbh_6qdrant.exit
 
-bb.j:                                             ; preds = %bb.i
+bb.j:                                             ; preds = %.thread, %bb.i
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 16 dereferenceable(32) %2)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsl8OoimOLbh_6qdrant.exit.i unwind label %bb.k
 

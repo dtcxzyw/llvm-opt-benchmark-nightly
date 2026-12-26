@@ -205,15 +205,15 @@ bb.a:
   %i.n = add i64 %i.l, -9223372036854775807
   %i.o = select i1 %i.m, i64 %i.n, i64 0          ; 2 uses
   %i.p = load i64, ptr %i.k, align 8, !range !156, !alias.scope !121367, !noundef !54 ; 2 uses
-  %2 = icmp slt i64 %i.p, 0
+  %2 = icmp sgt i64 %i.p, -1                      ; 2 uses
   %i.q = add i64 %i.p, -9223372036854775807
-  %i.r = select i1 %2, i64 %i.q, i64 0
+  %i.r = select i1 %2, i64 0, i64 %i.q
   %i.s = icmp eq i64 %i.o, %i.r
   br i1 %i.s, label %bb.b, label %"_ZN9hashbrown3map14equivalent_key28_$u7b$$u7b$closure$u7d$$u7d$17hd96b2aa71e2f577dE.exit"
 
 bb.b:                                             ; preds = %bb.a
   switch i64 %i.o, label %"_ZN9hashbrown3map14equivalent_key28_$u7b$$u7b$closure$u7d$$u7d$17hd96b2aa71e2f577dE.exit" [
-    i64 0, label %bb.c
+    i64 0, label %3
     i64 1, label %bb.e
     i64 2, label %bb.f
     i64 4, label %bb.g
@@ -221,7 +221,10 @@ bb.b:                                             ; preds = %bb.a
     i64 9, label %bb.i
   ]
 
-bb.c:                                             ; preds = %bb.b
+3:                                                ; preds = %bb.b
+  br i1 %2, label %bb.c, label %"_ZN9hashbrown3map14equivalent_key28_$u7b$$u7b$closure$u7d$$u7d$17hd96b2aa71e2f577dE.exit"
+
+bb.c:                                             ; preds = %3
   %i.t = getelementptr inbounds nuw i8, ptr %.val, i64 8
   %.val5.i.i.i = load ptr, ptr %i.t, align 8, !alias.scope !121366, !noalias !121361, !nonnull !54, !noundef !54
   %i.u = getelementptr inbounds nuw i8, ptr %.val, i64 16
@@ -332,8 +335,8 @@ bb.j:                                             ; preds = %bb.i
   %i.bf = icmp eq i32 %bcmp.i.i.i.i.i, 0
   br label %"_ZN9hashbrown3map14equivalent_key28_$u7b$$u7b$closure$u7d$$u7d$17hd96b2aa71e2f577dE.exit"
 
-"_ZN9hashbrown3map14equivalent_key28_$u7b$$u7b$closure$u7d$$u7d$17hd96b2aa71e2f577dE.exit": ; preds = %.lr.ph.i.i.i.i.i, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %.preheader.split.i.i.i.i.i, %bb.i, %bb.j
-  %.sroa.0.0.shrunk.i.i.i = phi i1 [ false, %bb.a ], [ %i.ac, %bb.d ], [ true, %bb.b ], [ %i.ah, %bb.e ], [ %i.am, %bb.f ], [ %i.ar, %bb.g ], [ false, %bb.c ], [ %i.bf, %bb.j ], [ false, %bb.h ], [ false, %bb.i ], [ true, %.preheader.split.i.i.i.i.i ], [ %.not7.i.i.i.i.i, %.lr.ph.i.i.i.i.i ]
+"_ZN9hashbrown3map14equivalent_key28_$u7b$$u7b$closure$u7d$$u7d$17hd96b2aa71e2f577dE.exit": ; preds = %.lr.ph.i.i.i.i.i, %bb.a, %bb.b, %3, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %.preheader.split.i.i.i.i.i, %bb.i, %bb.j
+  %.sroa.0.0.shrunk.i.i.i = phi i1 [ false, %bb.a ], [ %i.ac, %bb.d ], [ true, %bb.b ], [ %i.ah, %bb.e ], [ %i.am, %bb.f ], [ %i.ar, %bb.g ], [ false, %bb.c ], [ %i.bf, %bb.j ], [ true, %3 ], [ false, %bb.i ], [ true, %.preheader.split.i.i.i.i.i ], [ false, %bb.h ], [ %.not7.i.i.i.i.i, %.lr.ph.i.i.i.i.i ]
   ret i1 %.sroa.0.0.shrunk.i.i.i
 }
 

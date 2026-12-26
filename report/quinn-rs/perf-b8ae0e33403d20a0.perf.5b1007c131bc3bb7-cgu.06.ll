@@ -204,13 +204,20 @@ bb.g:                                             ; preds = %bb.e
     #dbg_value(ptr %i.au, !11122, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10027)
     #dbg_value(i64 %i.av, !11122, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10027)
   %i.aw = icmp samesign ult i64 %i.ap, 17, !dbg !11704
+  br i1 %i.aw, label %.preheader146.i, label %.lr.ph.i.a, !dbg !11705
+
+.preheader146.i:                                  ; preds = %bb.g
     #dbg_value(ptr %i.au, !11085, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10023)
     #dbg_value(ptr %i.au, !11079, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10022)
     #dbg_value(i64 %i.av, !11085, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10023)
     #dbg_value(i64 %i.av, !11079, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10022)
-  br i1 %i.aw, label %.preheader146.i, label %.lr.ph.i.a, !dbg !11705
-
-.preheader146.i:                                  ; preds = %bb.g
+    #dbg_value(i64 0, !11158, !DIExpression(), !10057)
+    #dbg_value(i64 0, !11152, !DIExpression(), !10054)
+    #dbg_value(i64 0, !11147, !DIExpression(), !10046)
+    #dbg_value(i64 0, !11142, !DIExpression(), !10043)
+    #dbg_value(i64 0, !11134, !DIExpression(), !10039)
+    #dbg_value(i64 0, !11125, !DIExpression(), !10035)
+    #dbg_value(i64 0, !11089, !DIExpression(), !10030)
   %.not135169.i = icmp eq i64 %i.av, 0, !dbg !11706
   br i1 %.not135169.i, label %_RNvMsr_NtCskKLDkoKarTP_4core3numx27from_ascii_bytes_radix_impl.exit, label %.lr.ph173.i, !dbg !11706
 

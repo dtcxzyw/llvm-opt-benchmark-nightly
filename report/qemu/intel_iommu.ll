@@ -204,7 +204,7 @@ bb.a:
   %19 = alloca %struct.VTDContextEntry, align 8   ; 28 uses
   %i.d = alloca i8, align 1                       ; 9 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 1552
-  %i.f = load ptr, ptr %i.e, align 16             ; 26 uses
+  %i.f = load ptr, ptr %i.e, align 16             ; 27 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #17
   %i.g = tail call i32 @pci_bus_num(ptr noundef %1) #17 ; 4 uses
   %i.h = trunc i32 %i.g to i8
@@ -538,7 +538,7 @@ bb.ah:                                            ; preds = %.split, %vtd_dev_pt
   %i.dp = trunc nuw i8 %i.do to i1
   %.pre350 = load i8, ptr %i.cm, align 8, !range !15
   %i.dq = trunc nuw i8 %.pre350 to i1             ; 2 uses
-  %i.dr = getelementptr inbounds nuw i8, ptr %i.f, i64 6340 ; 3 uses
+  %i.dr = getelementptr inbounds nuw i8, ptr %i.f, i64 6340 ; 2 uses
   %i.ds = load i8, ptr %i.dr, align 4             ; 3 uses
   br i1 %i.dp, label %bb.ai, label %bb.bd
 
@@ -601,7 +601,7 @@ bb.am:                                            ; preds = %vtd_get_iova_pgtbl_
   br label %vtd_get_iova_level.exit.i
 
 vtd_get_iova_level.exit.i:                        ; preds = %bb.am, %bb.al, %bb.ak
-  %.0.i64.i = phi i32 [ %i.ei, %bb.ak ], [ %i.en, %bb.al ], [ %i.er, %bb.am ] ; 3 uses
+  %.0.i64.i = phi i32 [ %i.ei, %bb.ak ], [ %i.en, %bb.al ], [ %i.er, %bb.am ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #17
   %i.es = load i8, ptr %i.dr, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #17
@@ -653,21 +653,20 @@ vtd_iova_level_offset.exit.lr.ph.i:               ; preds = %vtd_iova_fs_check_c
   %notmask.i.i = shl nsw i64 -1, %i.fl
   %i.fm = and i64 %notmask.i.i, 9223372036854771712
   %i.fn = xor i64 %i.fm, 9223372036854771712
-  %.first_iter = icmp samesign ult i32 %.0.i64.i, 5
   br label %vtd_iova_level_offset.exit.i
 
 vtd_iova_level_offset.exit.i:                     ; preds = %bb.bc, %vtd_iova_level_offset.exit.lr.ph.i
-  %.2229 = phi i32 [ %.0.i64.i, %vtd_iova_level_offset.exit.lr.ph.i ], [ %i.hm, %bb.bc ] ; 14 uses
+  %.2229 = phi i32 [ %.0.i64.i, %vtd_iova_level_offset.exit.lr.ph.i ], [ %i.hm, %bb.bc ] ; 15 uses
   %.1220 = phi i8 [ 1, %vtd_iova_level_offset.exit.lr.ph.i ], [ %i.gy, %bb.bc ]
   %.05993.i = phi i64 [ %.0.i.i, %vtd_iova_level_offset.exit.lr.ph.i ], [ %i.hl, %bb.bc ]
   %.06092.i = phi i64 [ 32, %vtd_iova_level_offset.exit.lr.ph.i ], [ %spec.select.i, %bb.bc ] ; 2 uses
-  %i.fo = mul nuw nsw i32 %.2229, 9
-  %i.fp = add nuw nsw i32 %i.fo, 3
+  %i.fo = mul nsw i32 %.2229, 9
+  %i.fp = add nsw i32 %i.fo, 3
   %i.fq = zext nneg i32 %i.fp to i64              ; 2 uses
   %i.fr = lshr i64 %3, %i.fq
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #17
   store i64 0, ptr %i.c, align 8, !annotation !14
-  %i.fs = shl nuw nsw i64 %i.fr, 3
+  %i.fs = shl i64 %i.fr, 3
   %i.ft = and i64 %i.fs, 4088
   %i.fu = add nuw i64 %i.ft, %.05993.i            ; 2 uses
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #17, !srcloc !13
@@ -746,7 +745,8 @@ bb.ax:                                            ; preds = %bb.aw
   br i1 %or.cond94.i, label %vtd_is_recoverable_fault.exit.thread, label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax
-  br i1 %.first_iter, label %vtd_fspte_nonzero_rsvd.exit.i, label %bb.az
+  %20 = icmp ult i32 %.2229, 5
+  br i1 %20, label %vtd_fspte_nonzero_rsvd.exit.i, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
   call void @__assert_fail(ptr noundef nonnull @.str.256, ptr noundef nonnull @.str.1, i32 noundef 1928, ptr noundef nonnull @__PRETTY_FUNCTION__.vtd_fspte_nonzero_rsvd) #19
@@ -1044,19 +1044,20 @@ bb.cb:                                            ; preds = %bb.ca
   br label %vtd_iova_level_offset.exit.i179
 
 vtd_pt_level_page_mask.exit:                      ; preds = %bb.ca, %vtd_set_flag_in_pte.exit._crit_edge.i
+  %.pre-phi335 = phi i64 [ %i.fq, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %i.jf, %bb.ca ]
   %.lcssa395.sink = phi i64 [ %i.fw, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %i.jl, %bb.ca ] ; 5 uses
-  %.pre-phi353 = phi i64 [ %i.fq, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %i.jf, %bb.ca ]
-  %.0132267 = phi i8 [ 1, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ 2, %bb.ca ]
+  %.0227 = phi i32 [ %.2229, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %.055.i, %bb.ca ] ; 3 uses
+  %.0132267 = phi i8 [ 1, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %i.kl, %bb.ca ]
   %.0219266 = phi i8 [ %i.gy, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %i.kn, %bb.ca ]
-  %.0222265 = phi i8 [ 1, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %i.kl, %bb.ca ]
-  %.0227264 = phi i32 [ %.2229, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ %.055.i, %bb.ca ] ; 3 uses
-  %.sink414 = load i8, ptr %i.dr, align 4
+  %.0222265 = phi i8 [ 1, %vtd_set_flag_in_pte.exit._crit_edge.i ], [ 2, %bb.ca ]
+  %21 = getelementptr inbounds nuw i8, ptr %i.f, i64 6340
+  %.sink414 = load i8, ptr %21, align 4
   %i.la = zext nneg i8 %.sink414 to i64
   %notmask.i = shl nsw i64 -1, %i.la
   %i.lb = and i64 %notmask.i, 9223372036854771712
   %i.lc = xor i64 %i.lb, 9223372036854771712
   %i.ld = and i64 %i.lc, %.lcssa395.sink          ; 3 uses
-  %notmask.i190 = shl nsw i64 -1, %.pre-phi353    ; 5 uses
+  %notmask.i190 = shl nsw i64 -1, %.pre-phi335    ; 5 uses
   %i.le = icmp samesign ult i64 %i.ld, 4277141504
   %i.lf = sub nuw i64 %notmask.i190, %i.ld
   %i.lg = icmp ult i64 %i.lf, -4276092928
@@ -1066,7 +1067,7 @@ vtd_pt_level_page_mask.exit:                      ; preds = %bb.ca, %vtd_set_fla
 bb.cc:                                            ; preds = %vtd_pt_level_page_mask.exit
   %i.lh = sub nsw i64 0, %notmask.i190
   %i.li = zext i1 %4 to i32
-  %i.lj = call zeroext i1 (ptr, ptr, ...) @error_report_once_cond(ptr noundef nonnull @vtd_do_iommu_translate.print_once_, ptr noundef nonnull @.str.247, ptr noundef nonnull @__func__.vtd_do_iommu_translate, i64 noundef %3, i32 noundef %.0227264, i64 noundef %.lcssa395.sink, i32 noundef %i.li, i64 noundef %i.ld, i64 noundef %i.lh, i32 noundef %i.j) #17 ; 0 uses
+  %i.lj = call zeroext i1 (ptr, ptr, ...) @error_report_once_cond(ptr noundef nonnull @vtd_do_iommu_translate.print_once_, ptr noundef nonnull @.str.247, ptr noundef nonnull @__func__.vtd_do_iommu_translate, i64 noundef %3, i32 noundef %.0227, i64 noundef %.lcssa395.sink, i32 noundef %i.li, i64 noundef %i.ld, i64 noundef %i.lh, i32 noundef %i.j) #17 ; 0 uses
   %i.lk = getelementptr inbounds nuw i8, ptr %i.f, i64 4165
   %i.ll = load i8, ptr %i.lk, align 1, !range !15, !noundef !16
   %i.lm = trunc nuw i8 %i.ll to i1
@@ -1074,7 +1075,7 @@ bb.cc:                                            ; preds = %vtd_pt_level_page_m
   br label %vtd_iova_to_fspte.exit.thread
 
 vtd_iova_to_fspte.exit.thread:                    ; preds = %vtd_set_flag_in_pte.exit.i, %bb.aw, %bb.av, %bb.bw, %bb.bz, %bb.bo, %vtd_get_iova_level.exit64.i, %bb.ba, %bb.ap, %vtd_get_iova_level.exit71.i, %bb.cc
-  %.0227250.ph = phi i32 [ %.0227264, %bb.cc ], [ -1, %bb.bz ], [ -1, %bb.bo ], [ -1, %bb.bw ], [ -1, %vtd_get_iova_level.exit64.i ], [ %.0.i64.i, %bb.ap ], [ %.2229, %bb.ba ], [ %.2229, %vtd_get_iova_level.exit71.i ], [ %.2229, %bb.av ], [ %.2229, %bb.aw ], [ %.2229, %vtd_set_flag_in_pte.exit.i ] ; 3 uses
+  %.0227250.ph = phi i32 [ %.0227, %bb.cc ], [ -1, %bb.bz ], [ -1, %bb.bo ], [ -1, %bb.bw ], [ -1, %vtd_get_iova_level.exit64.i ], [ %.0.i64.i, %bb.ap ], [ %.2229, %bb.ba ], [ %.2229, %vtd_get_iova_level.exit71.i ], [ %.2229, %bb.av ], [ %.2229, %bb.aw ], [ %.2229, %vtd_set_flag_in_pte.exit.i ] ; 3 uses
   %.2.ph.neg = phi i32 [ %.neg, %bb.cc ], [ 12, %bb.bz ], [ 4, %bb.bo ], [ %.neg282, %bb.bw ], [ %..i185.neg, %vtd_get_iova_level.exit64.i ], [ 128, %bb.ap ], [ 114, %bb.ba ], [ %..i.neg, %vtd_get_iova_level.exit71.i ], [ 145, %vtd_set_flag_in_pte.exit.i ], [ 129, %bb.aw ], [ 113, %bb.av ] ; 3 uses
   %i.ln = icmp eq i32 %6, 2
   br i1 %i.ln, label %vtd_is_recoverable_fault.exit, label %vtd_is_recoverable_fault.exit.thread
@@ -1096,7 +1097,7 @@ vtd_is_recoverable_fault.exit.thread:             ; preds = %bb.ax, %vtd_iova_to
 
 vtd_pt_level_page_mask.exit193:                   ; preds = %vtd_pt_level_page_mask.exit
   %i.lv = shl nuw nsw i8 %.0219266, 1
-  %i.lw = add nuw nsw i8 %.0222265, %i.lv         ; 2 uses
+  %i.lw = add nuw nsw i8 %i.lv, %.0132267         ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
   %i.lx = load i8, ptr %i.cm, align 8, !range !15, !noundef !16
   %i.ly = trunc nuw i8 %i.lx to i1
@@ -1198,11 +1199,11 @@ vtd_update_iotlb.exit:                            ; preds = %trace_vtd_iotlb_pag
   %i.nb = getelementptr inbounds nuw i8, ptr %i.mf, i64 12
   store i32 %i.j, ptr %i.nb, align 4
   %i.nc = getelementptr inbounds nuw i8, ptr %i.mf, i64 33
-  store i8 %.0132267, ptr %i.nc, align 1
+  store i8 %.0222265, ptr %i.nc, align 1
   store i64 %i.mw, ptr %i.mg, align 8
   %i.nd = getelementptr inbounds nuw i8, ptr %i.mg, i64 12
   store i16 %i.n, ptr %i.nd, align 4
-  %i.ne = trunc nuw nsw i32 %.0227264 to i8
+  %i.ne = trunc nuw nsw i32 %.0227 to i8
   %i.nf = getelementptr inbounds nuw i8, ptr %i.mg, i64 14
   store i8 %i.ne, ptr %i.nf, align 2
   %i.ng = getelementptr inbounds nuw i8, ptr %i.mg, i64 8

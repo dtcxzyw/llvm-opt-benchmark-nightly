@@ -205,6 +205,7 @@ _RNvXs8_NtNtCsj6eKBz9Db1c_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB
   %i.cx = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   %i.cy = getelementptr inbounds nuw i8, ptr %i.an, i64 16
   %i.cz = getelementptr inbounds nuw i8, ptr %i.am, i64 8 ; 3 uses
+  %1 = getelementptr inbounds nuw i8, ptr %i.am, i64 24
   %i.da = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
   %.sroa.4626.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
   %.sroa.5627.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ak, i64 17
@@ -215,7 +216,6 @@ _RNvXs8_NtNtCsj6eKBz9Db1c_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB
   %.sroa.6.0..sroa_idx.i505 = getelementptr inbounds nuw i8, ptr %i.al, i64 16 ; 3 uses
   %.sroa.715.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.al, i64 24 ; 3 uses
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.al, i64 32 ; 2 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.am, i64 24
   %i.db = getelementptr inbounds nuw i8, ptr %i.ae, i64 8 ; 4 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.ae, i64 16 ; 4 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 560 ; 3 uses
@@ -618,11 +618,11 @@ bb.oj:                                            ; preds = %_RNvMs2_NtCse6cJcrs
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am)
   %i.asl = load i32, ptr %i.bw, align 8, !noundef !29
   call void @_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse14scan_reference(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.am, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.bo, i64 noundef %i.bm, i64 noundef %i.aaq, i32 noundef %i.asl)
-  %i.asm = load i8, ptr %i.am, align 8, !range !58, !noundef !29 ; 5 uses
-  %2 = icmp samesign ugt i8 %i.asm, 2
+  %i.asm = load i8, ptr %i.am, align 8, !range !58, !noundef !29 ; 3 uses
+  %2 = icmp samesign ult i8 %i.asm, 3             ; 4 uses
   %i.asn = zext nneg i8 %i.asm to i64
   %i.aso = add nsw i64 %i.asn, -2
-  %i.asp = select i1 %2, i64 %i.aso, i64 0
+  %i.asp = select i1 %2, i64 0, i64 %i.aso
   switch i64 %i.asp, label %bb.pd [
     i64 0, label %bb.pe
     i64 1, label %bb.pi
@@ -841,7 +841,7 @@ _RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496: ; preds = 
   store i8 6, ptr %i.aue, align 8
   %.sroa.4152.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aue, i64 1
   store i8 0, ptr %.sroa.4152.0..sroa_idx, align 1
-  %i.aum = load i64, ptr %i.bg, align 8, !noundef !29 ; 2 uses
+  %i.aum = load i64, ptr %i.bg, align 8, !noundef !29 ; 3 uses
   %i.aun = icmp ult i64 %.sroa.0.03.i490, %i.aum
   br i1 %i.aun, label %.thread3850, label %.invoke
 
@@ -849,26 +849,19 @@ _RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496: ; preds = 
   %.sroa.0154.0.ph = phi i64 [ %i.aaq, %bb.pj ], [ %i.aut, %bb.pk ]
   %.sroa.0237.0.ph = phi i8 [ 7, %bb.pj ], [ 5, %bb.pk ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al)
-  %3 = icmp ne i64 %i.vx, 0
-  call void @llvm.assume(i1 %3)
-  %i.auo = load i64, ptr %i.bg, align 8, !noundef !29 ; 4 uses
-  %4 = icmp ult i64 %i.vx, %i.auo
-  br i1 %4, label %bb.po, label %.invoke
+  %i.auo = load i64, ptr %i.bg, align 8
+  br label %3
 
 .thread3850:                                      ; preds = %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496
   %i.aup = load ptr, ptr %i.bf, align 8, !nonnull !29, !noundef !29
   %i.auq = getelementptr inbounds nuw [48 x i8], ptr %i.aup, i64 %.sroa.0.03.i490
   %i.aur = getelementptr inbounds nuw i8, ptr %i.auq, i64 40
-  %i.aus = load i64, ptr %i.aur, align 8, !noundef !29
+  %i.aus = load i64, ptr %i.aur, align 8, !noundef !29 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.4.0..sroa_idx.i504, ptr noundef nonnull align 8 dereferenceable(24) %i.am, i64 24, i1 false)
-  store i64 0, ptr %i.al, align 8
-  store i64 %i.aub, ptr %.sroa.8.0..sroa_idx.i, align 8
-  br label %bb.pz
+  br i1 %2, label %.thread3852, label %3
 
 _RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496.thread: ; preds = %bb.ph, %bb.pe, %bb.pi, %bb.pj
-  %5 = icmp samesign ult i8 %i.asm, 3
-  br i1 %5, label %bb.pl, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit500
+  br i1 %2, label %bb.pl, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit500
 
 bb.pk:                                            ; preds = %bb.pi
   %i.aut = load i64, ptr %i.cz, align 8, !noundef !29
@@ -897,6 +890,21 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strin
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am)
   br label %.backedge
 
+.thread3852:                                      ; preds = %.thread3850
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.4.0..sroa_idx.i504, ptr noundef nonnull align 8 dereferenceable(24) %i.am, i64 24, i1 false)
+  store i64 0, ptr %i.al, align 8
+  store i64 %i.aub, ptr %.sroa.8.0..sroa_idx.i, align 8
+  br label %bb.pz
+
+3:                                                ; preds = %.thread706, %.thread3850
+  %4 = phi i64 [ %i.auo, %.thread706 ], [ %i.aum, %.thread3850 ] ; 4 uses
+  %.sroa.0237.0712 = phi i8 [ %.sroa.0237.0.ph, %.thread706 ], [ 3, %.thread3850 ]
+  %.sroa.0154.0710 = phi i64 [ %.sroa.0154.0.ph, %.thread706 ], [ %i.aus, %.thread3850 ]
+  %5 = icmp ne i64 %i.vx, 0
+  call void @llvm.assume(i1 %5)
+  %6 = icmp ult i64 %i.vx, %4
+  br i1 %6, label %bb.po, label %.invoke
+
 .thread3862:                                      ; preds = %bb.px, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit.sink.split.i.i4.i, %bb.pv
   store i64 2, ptr %i.al, align 8, !alias.scope !62724
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6616)
@@ -916,13 +924,13 @@ bb.pn:                                            ; preds = %bb.pw
   %i.auw = trunc nuw i64 %i.avz to i1
   br label %bb.pz
 
-bb.po:                                            ; preds = %.thread706
+bb.po:                                            ; preds = %3
   %i.aux = load ptr, ptr %i.bf, align 8, !nonnull !29, !noundef !29 ; 2 uses
   %i.auy = getelementptr inbounds nuw [48 x i8], ptr %i.aux, i64 %i.vx
   %i.auz = getelementptr inbounds nuw i8, ptr %i.auy, i64 24
   %i.ava = load i64, ptr %i.auz, align 8, !noundef !29
   %i.avb = add i64 %i.ava, -1                     ; 8 uses
-  %i.avc = icmp ult i64 %.sroa.0180.02284, %i.auo
+  %i.avc = icmp ult i64 %.sroa.0180.02284, %4
   br i1 %i.avc, label %bb.pp, label %.invoke
 
 bb.pp:                                            ; preds = %bb.po
@@ -956,10 +964,10 @@ bb.pt:                                            ; preds = %bb.pr
   %i.avp = icmp sgt i8 %i.avo, -65
   br i1 %i.avp, label %bb.ps, label %_RNvNtNtCsj6eKBz9Db1c_4core3str6traits11check_range.exit.thread715, !prof !33
 
-.invoke:                                          ; preds = %bb.po, %.thread706, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496
-  %i.avq = phi i64 [ %i.vx, %.thread706 ], [ %.sroa.0.03.i490, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496 ], [ %.sroa.0180.02284, %bb.po ]
-  %i.avr = phi i64 [ %i.auo, %.thread706 ], [ %i.aum, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496 ], [ %i.auo, %bb.po ]
-  %i.avs = phi ptr [ @1148, %.thread706 ], [ @1147, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496 ], [ @1149, %bb.po ]
+.invoke:                                          ; preds = %bb.po, %3, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496
+  %i.avq = phi i64 [ %i.vx, %3 ], [ %.sroa.0.03.i490, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496 ], [ %.sroa.0180.02284, %bb.po ]
+  %i.avr = phi i64 [ %4, %3 ], [ %i.aum, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496 ], [ %4, %bb.po ]
+  %i.avs = phi ptr [ @1148, %3 ], [ @1147, %_RNvNtCse6cJcrsIENc_14pulldown_cmark5parse16scan_nodes_to_ix.exit496 ], [ @1149, %bb.po ]
   invoke void @_RNvNtCsj6eKBz9Db1c_4core9panicking18panic_bounds_check(i64 noundef %i.avq, i64 noundef %i.avr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.avs) #70
           to label %.cont unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1019,13 +1027,13 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strin
 bb.py:                                            ; preds = %bb.pz
   br i1 %i.awh, label %bb.qb, label %bb.rd
 
-bb.pz:                                            ; preds = %bb.pn, %.thread3850
-  %i.awf = phi i64 [ %i.avf, %bb.pn ], [ %i.aub, %.thread3850 ] ; 3 uses
-  %i.awg = phi i64 [ %i.avz, %bb.pn ], [ 0, %.thread3850 ]
-  %.sroa.0198.13859 = phi i8 [ 1, %bb.pn ], [ 0, %.thread3850 ] ; 10 uses
-  %.sroa.0154.07093857 = phi i64 [ %.sroa.0154.0.ph, %bb.pn ], [ %i.aus, %.thread3850 ]
-  %.sroa.0237.07113855 = phi i8 [ %.sroa.0237.0.ph, %bb.pn ], [ 3, %.thread3850 ] ; 5 uses
-  %i.awh = phi i1 [ %i.auw, %bb.pn ], [ false, %.thread3850 ] ; 5 uses
+bb.pz:                                            ; preds = %bb.pn, %.thread3852
+  %i.awf = phi i64 [ %i.avf, %bb.pn ], [ %i.aub, %.thread3852 ] ; 3 uses
+  %i.awg = phi i64 [ %i.avz, %bb.pn ], [ 0, %.thread3852 ]
+  %.sroa.0198.13859 = phi i8 [ 1, %bb.pn ], [ 0, %.thread3852 ] ; 10 uses
+  %.sroa.0154.07093857 = phi i64 [ %.sroa.0154.0710, %bb.pn ], [ %i.aus, %.thread3852 ]
+  %.sroa.0237.07113855 = phi i8 [ %.sroa.0237.0712, %bb.pn ], [ 3, %.thread3852 ] ; 5 uses
+  %i.awh = phi i1 [ %i.auw, %bb.pn ], [ false, %.thread3852 ] ; 5 uses
   invoke void @_RNvXs7_NtCse6cJcrsIENc_14pulldown_cmark7stringsNtB5_6CowStrNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.ae, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.sroa.4.0..sroa_idx.i504)
           to label %bb.py unwind label %bb.qa
 
@@ -1268,9 +1276,8 @@ _RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Al
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit513: ; preds = %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i511, %bb.rc, %bb.rb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.al)
-  %6 = icmp samesign ult i8 %i.asm, 3
   %i.azl = trunc nuw i8 %.sroa.0198.13859 to i1
-  %or.cond6 = and i1 %6, %i.azl
+  %or.cond6 = and i1 %2, %i.azl
   br i1 %or.cond6, label %bb.pl, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit500
 
 bb.rd:                                            ; preds = %bb.py
