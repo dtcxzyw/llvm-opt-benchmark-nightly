@@ -1,0 +1,444 @@
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfo.h b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+index 203112ab7d93e..0d1128f04006f 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfo.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+@@ -847,7 +847,7 @@ class TargetTransformInfo {
+   LLVM_ABI std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const;
+   /// @}
+ 
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+index 9ffca5a8a05a8..701240bc1d728 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+@@ -301,7 +301,7 @@ class LLVM_ABI TargetTransformInfoImplBase {
+   virtual std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const {
+     return std::nullopt;
+   }
+diff --git a/llvm/include/llvm/CodeGen/BasicTTIImpl.h b/llvm/include/llvm/CodeGen/BasicTTIImpl.h
+index 52e4c9c4caaff..5d84f2d1864bf 100644
+--- a/llvm/include/llvm/CodeGen/BasicTTIImpl.h
++++ b/llvm/include/llvm/CodeGen/BasicTTIImpl.h
+@@ -853,7 +853,7 @@ class BasicTTIImplBase : public TargetTransformInfoImplCRTPBase<T> {
+   std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const override {
+     return BaseT::simplifyDemandedVectorEltsIntrinsic(
+         IC, II, DemandedElts, UndefElts, UndefElts2, UndefElts3,
+diff --git a/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h b/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h
+index 60327b95bbc3e..259bdf1be89ed 100644
+--- a/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h
++++ b/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h
+@@ -384,7 +384,7 @@ class LLVM_LIBRARY_VISIBILITY InstCombiner {
+   LLVM_ABI std::optional<Value *> targetSimplifyDemandedVectorEltsIntrinsic(
+       IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp);
+ 
+   LLVM_ABI void computeBackEdges();
+diff --git a/llvm/lib/Analysis/TargetTransformInfo.cpp b/llvm/lib/Analysis/TargetTransformInfo.cpp
+index 02879145d87ed..648222dbe90a3 100644
+--- a/llvm/lib/Analysis/TargetTransformInfo.cpp
++++ b/llvm/lib/Analysis/TargetTransformInfo.cpp
+@@ -401,7 +401,7 @@ std::optional<Value *> TargetTransformInfo::simplifyDemandedUseBitsIntrinsic(
+ std::optional<Value *> TargetTransformInfo::simplifyDemandedVectorEltsIntrinsic(
+     InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+     APInt &UndefElts2, APInt &UndefElts3,
+-    std::function<void(Instruction *, unsigned, APInt, APInt &)>
++    std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+         SimplifyAndSetOp) const {
+   return TTIImpl->simplifyDemandedVectorEltsIntrinsic(
+       IC, II, DemandedElts, UndefElts, UndefElts2, UndefElts3,
+diff --git a/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.cpp b/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.cpp
+index 841d67284092c..e3e4fb60ec60a 100644
+--- a/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.cpp
++++ b/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.cpp
+@@ -3856,7 +3856,7 @@ AArch64TTIImpl::instCombineIntrinsic(InstCombiner &IC,
+ std::optional<Value *> AArch64TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     InstCombiner &IC, IntrinsicInst &II, APInt OrigDemandedElts,
+     APInt &UndefElts, APInt &UndefElts2, APInt &UndefElts3,
+-    std::function<void(Instruction *, unsigned, APInt, APInt &)>
++    std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+         SimplifyAndSetOp) const {
+   switch (II.getIntrinsicID()) {
+   default:
+@@ -3872,7 +3872,8 @@ std::optional<Value *> AArch64TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   case Intrinsic::aarch64_neon_uqrshrn:
+   case Intrinsic::aarch64_neon_uqshrn:
+   case Intrinsic::aarch64_neon_uqxtn:
+-    SimplifyAndSetOp(&II, 0, OrigDemandedElts, UndefElts);
++    SimplifyAndSetOp(&II, 0, OrigDemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+     break;
+   }
+ 
+diff --git a/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.h b/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.h
+index a0f07519f9bc5..f55543ffb3586 100644
+--- a/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.h
++++ b/llvm/lib/Target/AArch64/AArch64TargetTransformInfo.h
+@@ -149,7 +149,7 @@ class AArch64TTIImpl final : public BasicTTIImplBase<AArch64TTIImpl> {
+   std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const override;
+ 
+   TypeSize
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUInstCombineIntrinsic.cpp b/llvm/lib/Target/AMDGPU/AMDGPUInstCombineIntrinsic.cpp
+index 5c200628d3b66..327cc1cb73002 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUInstCombineIntrinsic.cpp
++++ b/llvm/lib/Target/AMDGPU/AMDGPUInstCombineIntrinsic.cpp
+@@ -2676,11 +2676,12 @@ Value *GCNTTIImpl::simplifyAMDGCNLaneIntrinsicDemanded(
+ std::optional<Value *> GCNTTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+     APInt &UndefElts2, APInt &UndefElts3,
+-    std::function<void(Instruction *, unsigned, APInt, APInt &)>
++    std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+         SimplifyAndSetOp) const {
+   switch (II.getIntrinsicID()) {
+   case Intrinsic::amdgcn_readfirstlane:
+-    SimplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
++    SimplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+     return simplifyAMDGCNLaneIntrinsicDemanded(IC, II, DemandedElts, UndefElts);
+   default:
+     if (const AMDGPU::BufferIntrinsicInfo *BufInfo =
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUTargetTransformInfo.h b/llvm/lib/Target/AMDGPU/AMDGPUTargetTransformInfo.h
+index bbf02f3dde305..5076248fd8fbb 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUTargetTransformInfo.h
++++ b/llvm/lib/Target/AMDGPU/AMDGPUTargetTransformInfo.h
+@@ -249,7 +249,7 @@ class GCNTTIImpl final : public BasicTTIImplBase<GCNTTIImpl> {
+   std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const override;
+ 
+   InstructionCost getVectorSplitCost() const { return 0; }
+diff --git a/llvm/lib/Target/ARM/ARMTargetTransformInfo.cpp b/llvm/lib/Target/ARM/ARMTargetTransformInfo.cpp
+index be24fe6d3491d..4cdf36f54c67c 100644
+--- a/llvm/lib/Target/ARM/ARMTargetTransformInfo.cpp
++++ b/llvm/lib/Target/ARM/ARMTargetTransformInfo.cpp
+@@ -283,7 +283,7 @@ ARMTTIImpl::instCombineIntrinsic(InstCombiner &IC, IntrinsicInst &II) const {
+ std::optional<Value *> ARMTTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     InstCombiner &IC, IntrinsicInst &II, APInt OrigDemandedElts,
+     APInt &UndefElts, APInt &UndefElts2, APInt &UndefElts3,
+-    std::function<void(Instruction *, unsigned, APInt, APInt &)>
++    std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+         SimplifyAndSetOp) const {
+ 
+   // Compute the demanded bits for a narrowing MVE intrinsic. The TopOpc is the
+@@ -298,7 +298,8 @@ std::optional<Value *> ARMTTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     APInt DemandedElts =
+         APInt::getSplat(NumElts, IsTop ? APInt::getLowBitsSet(2, 1)
+                                        : APInt::getHighBitsSet(2, 1));
+-    SimplifyAndSetOp(&II, 0, OrigDemandedElts & DemandedElts, UndefElts);
++    SimplifyAndSetOp(&II, 0, OrigDemandedElts & DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+     // The other lanes will be defined from the inserted elements.
+     UndefElts &= APInt::getSplat(NumElts, IsTop ? APInt::getLowBitsSet(2, 1)
+                                                 : APInt::getHighBitsSet(2, 1));
+diff --git a/llvm/lib/Target/ARM/ARMTargetTransformInfo.h b/llvm/lib/Target/ARM/ARMTargetTransformInfo.h
+index 3872bbb7ba9c7..827391a524134 100644
+--- a/llvm/lib/Target/ARM/ARMTargetTransformInfo.h
++++ b/llvm/lib/Target/ARM/ARMTargetTransformInfo.h
+@@ -73,7 +73,7 @@ class ARMTTIImpl final : public BasicTTIImplBase<ARMTTIImpl> {
+   std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const override;
+ 
+   /// \name Scalar TTI Implementations
+diff --git a/llvm/lib/Target/X86/X86InstCombineIntrinsic.cpp b/llvm/lib/Target/X86/X86InstCombineIntrinsic.cpp
+index cebdccaa82508..e242a564f55ea 100644
+--- a/llvm/lib/Target/X86/X86InstCombineIntrinsic.cpp
++++ b/llvm/lib/Target/X86/X86InstCombineIntrinsic.cpp
+@@ -3142,7 +3142,7 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedUseBitsIntrinsic(
+ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+     APInt &UndefElts2, APInt &UndefElts3,
+-    std::function<void(Instruction *, unsigned, APInt, APInt &)>
++    std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+         simplifyAndSetOp) const {
+   unsigned VWidth = cast<FixedVectorType>(II.getType())->getNumElements();
+   switch (II.getIntrinsicID()) {
+@@ -3161,7 +3161,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+ 
+     // Only the lower element is used.
+     DemandedElts = 1;
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // Only the lower element is undefined. The high elements are zero.
+     UndefElts = UndefElts[0];
+@@ -3170,7 +3171,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   // Unary scalar-as-vector operations that work column-wise.
+   case Intrinsic::x86_sse_rcp_ss:
+   case Intrinsic::x86_sse_rsqrt_ss:
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // If lowest element of a scalar op isn't used then use Arg0.
+     if (!DemandedElts[0]) {
+@@ -3190,7 +3192,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   case Intrinsic::x86_sse2_min_sd:
+   case Intrinsic::x86_sse2_max_sd:
+   case Intrinsic::x86_sse2_cmp_sd: {
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // If lowest element of a scalar op isn't used then use Arg0.
+     if (!DemandedElts[0]) {
+@@ -3200,7 +3203,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+ 
+     // Only lower element is used for operand 1.
+     DemandedElts = 1;
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // Lower element is undefined if both lower elements are undefined.
+     // Consider things like undef&0.  The result is known zero, not undef.
+@@ -3217,7 +3221,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     // Don't use the low element of operand 0.
+     APInt DemandedElts2 = DemandedElts;
+     DemandedElts2.clearBit(0);
+-    simplifyAndSetOp(&II, 0, DemandedElts2, UndefElts);
++    simplifyAndSetOp(&II, 0, DemandedElts2, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // If lowest element of a scalar op isn't used then use Arg0.
+     if (!DemandedElts[0]) {
+@@ -3227,7 +3232,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+ 
+     // Only lower element is used for operand 1.
+     DemandedElts = 1;
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // Take the high undef elements from operand 0 and take the lower element
+     // from operand 1.
+@@ -3251,7 +3257,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   case Intrinsic::x86_avx512_mask_sub_sd_round:
+   case Intrinsic::x86_avx512_mask_max_sd_round:
+   case Intrinsic::x86_avx512_mask_min_sd_round:
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // If lowest element of a scalar op isn't used then use Arg0.
+     if (!DemandedElts[0]) {
+@@ -3261,8 +3268,10 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+ 
+     // Only lower element is used for operand 1 and 2.
+     DemandedElts = 1;
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2);
+-    simplifyAndSetOp(&II, 2, DemandedElts, UndefElts3);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2,
++                     /*AllowMultipleUsers=*/false);
++    simplifyAndSetOp(&II, 2, DemandedElts, UndefElts3,
++                     /*AllowMultipleUsers=*/false);
+ 
+     // Lower element is undefined if all three lower elements are undefined.
+     // Consider things like undef&0.  The result is known zero, not undef.
+@@ -3290,8 +3299,10 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+           IsSubOnly ? Instruction::FSub : Instruction::FAdd, Arg0, Arg1);
+     }
+ 
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2,
++                     /*AllowMultipleUsers=*/false);
+     UndefElts &= UndefElts2;
+     break;
+   }
+@@ -3307,8 +3318,10 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   case Intrinsic::x86_avx2_psrlv_q_256:
+   case Intrinsic::x86_avx2_psrav_d:
+   case Intrinsic::x86_avx2_psrav_d_256: {
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2,
++                     /*AllowMultipleUsers=*/false);
+     UndefElts &= UndefElts2;
+     break;
+   }
+@@ -3316,8 +3329,10 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   case Intrinsic::x86_ssse3_pmul_hr_sw_128:
+   case Intrinsic::x86_avx2_pmul_hr_sw:
+   case Intrinsic::x86_avx512_pmul_hr_sw_512: {
+-    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts);
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2);
++    simplifyAndSetOp(&II, 0, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts2,
++                     /*AllowMultipleUsers=*/false);
+     // NOTE: mulh(undef,undef) != undef.
+     break;
+   }
+@@ -3359,7 +3374,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+ 
+       // Demand elements from the operand.
+       APInt OpUndefElts(InnerVWidth, 0);
+-      simplifyAndSetOp(&II, OpNum, OpDemandedElts, OpUndefElts);
++      simplifyAndSetOp(&II, OpNum, OpDemandedElts, OpUndefElts,
++                       /*AllowMultipleUsers=*/false);
+ 
+       // Pack the operand's UNDEF elements, one lane at a time.
+       OpUndefElts = OpUndefElts.zext(VWidth);
+@@ -3386,8 +3402,10 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+     APInt OpDemandedElts = APIntOps::ScaleBitMask(DemandedElts, InnerVWidth);
+     APInt Op0UndefElts(InnerVWidth, 0);
+     APInt Op1UndefElts(InnerVWidth, 0);
+-    simplifyAndSetOp(&II, 0, OpDemandedElts, Op0UndefElts);
+-    simplifyAndSetOp(&II, 1, OpDemandedElts, Op1UndefElts);
++    simplifyAndSetOp(&II, 0, OpDemandedElts, Op0UndefElts,
++                     /*AllowMultipleUsers=*/false);
++    simplifyAndSetOp(&II, 1, OpDemandedElts, Op1UndefElts,
++                     /*AllowMultipleUsers=*/false);
+     // NOTE: madd(undef,undef) != undef.
+     break;
+   }
+@@ -3410,9 +3428,18 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+         OpDemandedElts.insertBits(SrcMask, LaneStart);
+     }
+     APInt Op0UndefElts(VWidth, 0);
+-    APInt Op1UndefElts(VWidth, 0);
+-    simplifyAndSetOp(&II, 0, OpDemandedElts, Op0UndefElts);
+-    simplifyAndSetOp(&II, 1, OpDemandedElts, Op1UndefElts);
++    bool AllowMultipleUsers = II.getArgOperand(0) == II.getArgOperand(1) &&
++                              II.getArgOperand(0)->hasOneUser();
++    if (AllowMultipleUsers) {
++      simplifyAndSetOp(&II, 0, OpDemandedElts, Op0UndefElts,
++                       AllowMultipleUsers);
++    } else {
++      APInt Op1UndefElts(VWidth, 0);
++      simplifyAndSetOp(&II, 0, OpDemandedElts, Op0UndefElts,
++                       /*AllowMultipleUsers=*/false);
++      simplifyAndSetOp(&II, 1, OpDemandedElts, Op1UndefElts,
++                       /*AllowMultipleUsers=*/false);
++    }
+     // NOTE: dp(undef,undef) != undef.
+     break;
+   }
+@@ -3431,7 +3458,8 @@ std::optional<Value *> X86TTIImpl::simplifyDemandedVectorEltsIntrinsic(
+   // PERMV
+   case Intrinsic::x86_avx2_permd:
+   case Intrinsic::x86_avx2_permps: {
+-    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts);
++    simplifyAndSetOp(&II, 1, DemandedElts, UndefElts,
++                     /*AllowMultipleUsers=*/false);
+     break;
+   }
+ 
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.h b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+index 502d7a9bc4536..1387b16bf0861 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.h
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+@@ -136,7 +136,7 @@ class X86TTIImpl final : public BasicTTIImplBase<X86TTIImpl> {
+   std::optional<Value *> simplifyDemandedVectorEltsIntrinsic(
+       InstCombiner &IC, IntrinsicInst &II, APInt DemandedElts, APInt &UndefElts,
+       APInt &UndefElts2, APInt &UndefElts3,
+-      std::function<void(Instruction *, unsigned, APInt, APInt &)>
++      std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+           SimplifyAndSetOp) const override;
+ 
+   unsigned getAtomicMemIntrinsicMaxElementSize() const override;
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp b/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp
+index c49711cd3c69a..9da1bb893f297 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp
+@@ -1628,10 +1628,11 @@ Value *InstCombinerImpl::SimplifyDemandedVectorElts(Value *V,
+ 
+   bool MadeChange = false;
+   auto simplifyAndSetOp = [&](Instruction *Inst, unsigned OpNum, APInt Demanded,
+-                              APInt &Undef) {
++                              APInt &Undef, bool AllowMultipleUsers = false) {
+     auto *II = dyn_cast<IntrinsicInst>(Inst);
+     Value *Op = II ? II->getArgOperand(OpNum) : Inst->getOperand(OpNum);
+-    if (Value *V = SimplifyDemandedVectorElts(Op, Demanded, Undef, Depth + 1)) {
++    if (Value *V = SimplifyDemandedVectorElts(Op, Demanded, Undef, Depth + 1,
++                                              AllowMultipleUsers)) {
+       replaceOperand(*Inst, OpNum, V);
+       MadeChange = true;
+     }
+diff --git a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+index 72495db0c3ef7..fffada1190925 100644
+--- a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+@@ -167,7 +167,7 @@ std::optional<Value *> InstCombiner::targetSimplifyDemandedUseBitsIntrinsic(
+ std::optional<Value *> InstCombiner::targetSimplifyDemandedVectorEltsIntrinsic(
+     IntrinsicInst &II, APInt DemandedElts, APInt &PoisonElts,
+     APInt &PoisonElts2, APInt &PoisonElts3,
+-    std::function<void(Instruction *, unsigned, APInt, APInt &)>
++    std::function<void(Instruction *, unsigned, APInt, APInt &, bool)>
+         SimplifyAndSetOp) {
+   // Handle target specific intrinsics
+   if (II.getCalledFunction()->isTargetIntrinsic()) {
+diff --git a/llvm/test/Transforms/InstCombine/X86/x86-dpps.ll b/llvm/test/Transforms/InstCombine/X86/x86-dpps.ll
+index b04834fa930c4..fb6d311827d6b 100644
+--- a/llvm/test/Transforms/InstCombine/X86/x86-dpps.ll
++++ b/llvm/test/Transforms/InstCombine/X86/x86-dpps.ll
+@@ -5,6 +5,8 @@
+ ; Demanded Elts
+ ;
+ 
++declare void @use(<4 x float>)
++
+ ; imm = 0x11: srcmask = slot 0, dstmask = slot 0
+ define <4 x float> @elts_dpps_srcmask(<4 x float> %a0, <4 x float> %a1) {
+ ; CHECK-LABEL: @elts_dpps_srcmask(
+@@ -50,14 +52,26 @@ define <4 x float> @elts_dpps_insertelt(float %x, float %y, float %z, float %w,
+ }
+ 
+ ; imm = 0x11: srcmask = slot 0, dstmask = slot 0
+-; same value for both operands (DP(X,X,M)) - the shuffle has multiple uses, so it isn't simplified
++; same value for both operands (DP(X,X,M)) - single user with multiple uses
+ define <4 x float> @elts_dpps_repeated(<4 x float> %a0) {
+ ; CHECK-LABEL: @elts_dpps_repeated(
++; CHECK-NEXT:    [[I2:%.*]] = call <4 x float> @llvm.x86.sse41.dpps(<4 x float> [[A0:%.*]], <4 x float> [[A0]], i8 17)
++; CHECK-NEXT:    ret <4 x float> [[I2]]
++;
++  %i1 = shufflevector <4 x float> %a0, <4 x float> poison, <4 x i32> <i32 0, i32 2, i32 3, i32 1>
++  %i2 = call <4 x float> @llvm.x86.sse41.dpps(<4 x float> %i1, <4 x float> %i1, i8 17)
++  ret <4 x float> %i2
++}
++
++define <4 x float> @elts_dpps_repeated_multiuse(<4 x float> %a0) {
++; CHECK-LABEL: @elts_dpps_repeated_multiuse(
+ ; CHECK-NEXT:    [[I1:%.*]] = shufflevector <4 x float> [[A0:%.*]], <4 x float> poison, <4 x i32> <i32 0, i32 2, i32 3, i32 1>
++; CHECK-NEXT:    call void @use(<4 x float> [[I1]])
+ ; CHECK-NEXT:    [[I2:%.*]] = call <4 x float> @llvm.x86.sse41.dpps(<4 x float> [[I1]], <4 x float> [[I1]], i8 17)
+ ; CHECK-NEXT:    ret <4 x float> [[I2]]
+ ;
+   %i1 = shufflevector <4 x float> %a0, <4 x float> poison, <4 x i32> <i32 0, i32 2, i32 3, i32 1>
++  call void @use(<4 x float> %i1)
+   %i2 = call <4 x float> @llvm.x86.sse41.dpps(<4 x float> %i1, <4 x float> %i1, i8 17)
+   ret <4 x float> %i2
+ }
