@@ -205,9 +205,9 @@ bb.i:                                             ; preds = %.loopexit
   %i.bs = tail call { ptr, i64 } @_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB2_4Node9leaf_text(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1008) %i.br) ; 2 uses
   %i.bt = extractvalue { ptr, i64 } %i.bs, 0      ; 4 uses
   %i.bu = extractvalue { ptr, i64 } %i.bs, 1      ; 5 uses
-  %1 = icmp slt i64 %i.l, 0
-  %i.bv = sub i64 0, %i.l
-  %.sroa.014.0 = select i1 %1, i64 %i.bv, i64 0   ; 7 uses
+  %1 = icmp sgt i64 %i.l, -1                      ; 2 uses
+  %i.bv = sub i64 0, %i.l                         ; 2 uses
+  %.sroa.014.0 = select i1 %1, i64 0, i64 %i.bv   ; 5 uses
   %i.bw = sub i64 %i.j, %i.l                      ; 2 uses
   %..i = tail call noundef i64 @llvm.umin.i64(i64 %i.bw, i64 %i.bu) ; 4 uses
   %i.bx = icmp ugt i64 %.sroa.014.0, %..i
@@ -218,15 +218,14 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.by, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %2 = icmp eq i64 %.sroa.014.0, 0
-  br i1 %2, label %bb.l, label %bb.m
+  br i1 %1, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.m, %bb.k
   %.not47 = icmp ugt i64 %i.bu, %i.bw
   br i1 %.not47, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread
 
 bb.m:                                             ; preds = %bb.k
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.bt, i64 %.sroa.014.0
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.bt, i64 %i.bv
   %i.ca = load i8, ptr %i.bz, align 1, !alias.scope !405, !noundef !5
   %i.cb = icmp sgt i8 %i.ca, -65
   br i1 %i.cb, label %bb.l, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread45, !prof !13
@@ -445,9 +444,9 @@ bb.l:                                             ; preds = %bb.k
   %i.bu = extractvalue { ptr, i64 } %i.bs, 1      ; 5 uses
   %i.bv = sub i64 %i.l, %i.bu                     ; 4 uses
   store i64 %i.bv, ptr %i.k, align 8
-  %1 = icmp slt i64 %i.bv, 0
-  %i.bw = sub i64 0, %i.bv
-  %.sroa.015.0 = select i1 %1, i64 %i.bw, i64 0   ; 7 uses
+  %1 = icmp sgt i64 %i.bv, -1                     ; 2 uses
+  %i.bw = sub i64 0, %i.bv                        ; 2 uses
+  %.sroa.015.0 = select i1 %1, i64 0, i64 %i.bw   ; 5 uses
   %i.bx = sub i64 %i.j, %i.bv                     ; 2 uses
   %..i = tail call noundef i64 @llvm.umin.i64(i64 %i.bx, i64 %i.bu) ; 4 uses
   %i.by = icmp ugt i64 %.sroa.015.0, %..i
@@ -458,15 +457,14 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bz, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %2 = icmp eq i64 %.sroa.015.0, 0
-  br i1 %2, label %bb.o, label %bb.p
+  br i1 %1, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.p, %bb.n
   %.not = icmp ugt i64 %i.bu, %i.bx
   br i1 %.not, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread
 
 bb.p:                                             ; preds = %bb.n
-  %i.ca = getelementptr inbounds nuw i8, ptr %i.bt, i64 %.sroa.015.0
+  %i.ca = getelementptr inbounds nuw i8, ptr %i.bt, i64 %i.bw
   %i.cb = load i8, ptr %i.ca, align 1, !alias.scope !408, !noundef !5
   %i.cc = icmp sgt i8 %i.cb, -65
   br i1 %i.cc, label %bb.o, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread43, !prof !13

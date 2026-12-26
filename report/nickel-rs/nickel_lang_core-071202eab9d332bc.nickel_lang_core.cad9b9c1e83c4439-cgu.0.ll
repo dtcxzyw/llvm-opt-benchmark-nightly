@@ -206,7 +206,7 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.p
 
 bb.p:                                             ; preds = %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.i", %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.thread.i"
-  %i.eo = phi i64 [ %.lcssa113, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.i" ], [ %i.bi, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.thread.i" ] ; 3 uses
+  %i.eo = phi i64 [ %.lcssa113, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.i" ], [ %i.bi, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.thread.i" ] ; 2 uses
   %i.ep = phi i64 [ %i.bm, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.i" ], [ %.pre.i8, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$9lookahead17h3b15d584fe62e15dE.exit.thread.i" ] ; 2 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %1, i64 304 ; 11 uses
   %i.er = add i64 %i.ep, 1
@@ -237,23 +237,15 @@ bb.q:                                             ; preds = %bb.p
   store i64 %i.fa, ptr %i.ey, align 8, !alias.scope !34950
   %i.fb = getelementptr inbounds nuw i8, ptr %1, i64 372 ; 4 uses
   store i8 0, ptr %i.fb, align 4, !alias.scope !34950
-  %2 = icmp eq i64 %i.eo, 0
-  br i1 %2, label %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i", label %3
-
-3:                                                ; preds = %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i"
-  %4 = add i64 %i.ep, 2
-  %5 = and i64 %4, 15
-  %6 = add i64 %i.eo, -1                          ; 2 uses
-  store i64 %5, ptr %i.eq, align 8, !alias.scope !34951
-  store i64 %6, ptr %i.bg, align 8, !alias.scope !34951
-  br label %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i"
-
-"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i": ; preds = %3, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i"
-  %7 = phi i64 [ 0, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i" ], [ %6, %3 ]
-  %8 = add i64 %i.ew, 2
-  store i64 %8, ptr %i.bd, align 8, !alias.scope !34950
-  %9 = add i64 %i.ez, 2
-  store i64 %9, ptr %i.ey, align 8, !alias.scope !34950
+  %2 = add i64 %i.ep, 2
+  %3 = and i64 %2, 15
+  %4 = add i64 %i.eo, -1                          ; 2 uses
+  store i64 %3, ptr %i.eq, align 8, !alias.scope !34951
+  store i64 %4, ptr %i.bg, align 8, !alias.scope !34951
+  %5 = add i64 %i.ew, 2
+  store i64 %5, ptr %i.bd, align 8, !alias.scope !34950
+  %6 = add i64 %i.ez, 2
+  store i64 %6, ptr %i.ey, align 8, !alias.scope !34950
   store i8 0, ptr %i.fb, align 4, !alias.scope !34950
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !34952
   store i64 0, ptr %i.h, align 8, !noalias !34952
@@ -261,14 +253,14 @@ bb.q:                                             ; preds = %bb.p
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !34952
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 5 uses
   store i64 0, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !34952
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 232
-  %11 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 232
+  %8 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   br label %bb.r
 
-bb.r:                                             ; preds = %.backedge, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i"
-  %i.fc = phi ptr [ inttoptr (i64 1 to ptr), %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i" ], [ %.be, %.backedge ]
-  %i.fd = phi i64 [ 0, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i" ], [ %.be107, %.backedge ] ; 10 uses
-  %i.fe = phi i64 [ %7, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit23.i.i" ], [ %.be108, %.backedge ]
+bb.r:                                             ; preds = %.backedge, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i"
+  %i.fc = phi ptr [ inttoptr (i64 1 to ptr), %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i" ], [ %.be, %.backedge ]
+  %i.fd = phi i64 [ 0, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i" ], [ %.be107, %.backedge ] ; 10 uses
+  %i.fe = phi i64 [ %4, %"_ZN102_$LT$saphyr_parser..input..buffered..BufferedInput$LT$T$GT$$u20$as$u20$saphyr_parser..input..Input$GT$4skip17hf9c5252fb99fbe3fE.exit.i.i" ], [ %.be108, %.backedge ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34953)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34954)
   %.not.i.i.i93.i = icmp eq i64 %i.fe, 0
@@ -283,7 +275,7 @@ bb.r:                                             ; preds = %.backedge, %"_ZN102
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.r
   %.promoted.i.i.i.i = load ptr, ptr %i.be, align 8, !alias.scope !34957 ; 6 uses
-  %i.ff = load ptr, ptr %10, align 8, !alias.scope !34958, !nonnull !169, !noundef !169 ; 4 uses
+  %i.ff = load ptr, ptr %7, align 8, !alias.scope !34958, !nonnull !169, !noundef !169 ; 4 uses
   %i.fg = load i64, ptr %i.eq, align 8, !alias.scope !34957 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34959)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34960)
@@ -515,7 +507,7 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %bb.ah
   %i.hu = load i64, ptr %i.g, align 8, !range !191, !noalias !34952, !noundef !169 ; 2 uses
   %.not.i94.i = icmp eq i64 %i.hu, -9223372036854775808
-  %i.hv = load i32, ptr %11, align 8, !noalias !34952 ; 11 uses
+  %i.hv = load i32, ptr %8, align 8, !noalias !34952 ; 11 uses
   br i1 %.not.i94.i, label %bb.ak, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
@@ -918,9 +910,9 @@ bb.t:                                             ; preds = %bb.b
   %i.de = add i64 %i.dc, -9223372036854775807
   %i.df = select i1 %i.dd, i64 %i.de, i64 0       ; 2 uses
   %i.dg = load i64, ptr %i.db, align 8, !range !192, !alias.scope !119495, !noundef !169 ; 2 uses
-  %2 = icmp slt i64 %i.dg, 0
+  %2 = icmp sgt i64 %i.dg, -1                     ; 2 uses
   %i.dh = add i64 %i.dg, -9223372036854775807
-  %i.di = select i1 %2, i64 %i.dh, i64 0
+  %i.di = select i1 %2, i64 0, i64 %i.dh
   %i.dj = icmp eq i64 %i.df, %i.di
   br i1 %i.dj, label %bb.u, label %.critedge28
 
@@ -936,6 +928,7 @@ bb.v:                                             ; preds = %bb.u
   unreachable
 
 bb.w:                                             ; preds = %bb.u
+  tail call void @llvm.assume(i1 %2)
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.dl = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -1338,15 +1331,15 @@ bb.a:
   %i.g = add i64 %i.e, -9223372036854775807
   %i.h = select i1 %i.f, i64 %i.g, i64 0          ; 2 uses
   %i.i = load i64, ptr %0, align 8, !range !305, !alias.scope !132773, !noundef !169 ; 2 uses
-  %1 = icmp slt i64 %i.i, 0
+  %1 = icmp sgt i64 %i.i, -1                      ; 2 uses
   %i.j = add i64 %i.i, -9223372036854775807
-  %i.k = select i1 %1, i64 %i.j, i64 0
+  %i.k = select i1 %1, i64 0, i64 %i.j
   %i.l = icmp eq i64 %i.h, %i.k
   br i1 %i.l, label %bb.b, label %"_ZN52_$LT$Q$u20$as$u20$hashbrown..Equivalent$LT$K$GT$$GT$10equivalent17h30711b606a178879E.exit"
 
 bb.b:                                             ; preds = %bb.a
   switch i64 %i.h, label %"_ZN52_$LT$Q$u20$as$u20$hashbrown..Equivalent$LT$K$GT$$GT$10equivalent17h30711b606a178879E.exit" [
-    i64 0, label %bb.c
+    i64 0, label %2
     i64 1, label %bb.e
     i64 2, label %bb.f
     i64 4, label %bb.g
@@ -1354,7 +1347,10 @@ bb.b:                                             ; preds = %bb.a
     i64 9, label %bb.i
   ]
 
-bb.c:                                             ; preds = %bb.b
+2:                                                ; preds = %bb.b
+  br i1 %1, label %bb.c, label %"_ZN52_$LT$Q$u20$as$u20$hashbrown..Equivalent$LT$K$GT$$GT$10equivalent17h30711b606a178879E.exit"
+
+bb.c:                                             ; preds = %2
   %i.m = getelementptr inbounds nuw i8, ptr %.0.val, i64 8
   %.val13.i.i = load ptr, ptr %i.m, align 8, !alias.scope !132772, !nonnull !169, !noundef !169
   %i.n = getelementptr inbounds nuw i8, ptr %.0.val, i64 16
@@ -1465,8 +1461,8 @@ bb.j:                                             ; preds = %bb.i
   %i.ay = icmp eq i32 %bcmp.i.i.i.i, 0
   br label %"_ZN52_$LT$Q$u20$as$u20$hashbrown..Equivalent$LT$K$GT$$GT$10equivalent17h30711b606a178879E.exit"
 
-"_ZN52_$LT$Q$u20$as$u20$hashbrown..Equivalent$LT$K$GT$$GT$10equivalent17h30711b606a178879E.exit": ; preds = %.lr.ph.i.i.i.i, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %.preheader.split.i.i.i.i, %bb.i, %bb.j
-  %.sroa.0.0.shrunk.i.i = phi i1 [ false, %bb.a ], [ %i.v, %bb.d ], [ true, %bb.b ], [ %i.aa, %bb.e ], [ %i.af, %bb.f ], [ %i.ak, %bb.g ], [ false, %bb.c ], [ %i.ay, %bb.j ], [ false, %bb.h ], [ false, %bb.i ], [ true, %.preheader.split.i.i.i.i ], [ %.not7.i.i.i.i, %.lr.ph.i.i.i.i ]
+"_ZN52_$LT$Q$u20$as$u20$hashbrown..Equivalent$LT$K$GT$$GT$10equivalent17h30711b606a178879E.exit": ; preds = %.lr.ph.i.i.i.i, %bb.a, %bb.b, %2, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %.preheader.split.i.i.i.i, %bb.i, %bb.j
+  %.sroa.0.0.shrunk.i.i = phi i1 [ false, %bb.a ], [ %i.v, %bb.d ], [ true, %bb.b ], [ %i.aa, %bb.e ], [ %i.af, %bb.f ], [ %i.ak, %bb.g ], [ false, %bb.c ], [ %i.ay, %bb.j ], [ true, %2 ], [ false, %bb.i ], [ true, %.preheader.split.i.i.i.i ], [ false, %bb.h ], [ %.not7.i.i.i.i, %.lr.ph.i.i.i.i ]
   ret i1 %.sroa.0.0.shrunk.i.i
 }
 

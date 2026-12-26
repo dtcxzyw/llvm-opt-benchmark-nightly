@@ -202,23 +202,19 @@ bb.ba:                                            ; preds = %_ZNSt6vectorISt4pai
   %i.ri = sub i64 %i.rg, %i.rh
   %i.rj = ashr exact i64 %i.ri, 5                 ; 2 uses
   %i.rk = icmp ugt i64 %i.rj, 1
-  br i1 %i.rk, label %.preheader781, label %.loopexit782
+  br i1 %i.rk, label %.preheader.us.preheader, label %.loopexit782
 
-.preheader781:                                    ; preds = %bb.ba
-  %19 = add nsw i64 %i.rj, -1                     ; 2 uses
-  %.not951 = icmp eq i64 %19, 0
-  br i1 %.not951, label %.loopexit782, label %.preheader.us.preheader
-
-.preheader.us.preheader:                          ; preds = %.preheader781
+.preheader.us.preheader:                          ; preds = %bb.ba
+  %19 = add nsw i64 %i.rj, -2
+  %20 = shufflevector <3 x double> %i.pw, <3 x double> poison, <2 x i32> zeroinitializer
   %i.rl = shufflevector <3 x double> %i.pw, <3 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.rm = shufflevector <3 x double> %i.pw, <3 x double> poison, <2 x i32> <i32 2, i32 2>
-  %20 = shufflevector <3 x double> %i.pw, <3 x double> poison, <2 x i32> zeroinitializer
   br label %.preheader.us
 
-.preheader.us:                                    ; preds = %.preheader.us.preheader, %bb.bc
-  %.0185885.us = phi i64 [ %.mux, %bb.bc ], [ 0, %.preheader.us.preheader ] ; 2 uses
+.preheader.us:                                    ; preds = %bb.bc, %.preheader.us.preheader
+  %.0185885.us = phi i64 [ %.mux, %bb.bc ], [ 0, %.preheader.us.preheader ] ; 3 uses
   %.1187884.us = phi i1 [ %.2188.us.mux, %bb.bc ], [ false, %.preheader.us.preheader ]
-  %i.rn = add nuw i64 %.0185885.us, 1             ; 3 uses
+  %i.rn = add nuw i64 %.0185885.us, 1             ; 2 uses
   %i.ro = getelementptr inbounds nuw [32 x i8], ptr %i.rf, i64 %i.rn ; 4 uses
   %i.rp = getelementptr inbounds nuw i8, ptr %i.ro, i64 8 ; 3 uses
   %i.rq = getelementptr inbounds nuw i8, ptr %i.ro, i64 24
@@ -256,7 +252,7 @@ bb.bb:                                            ; preds = %.preheader.us
 
 bb.bc:                                            ; preds = %bb.bb, %.preheader.us
   %.2188.us = phi i1 [ true, %bb.bb ], [ %.1187884.us, %.preheader.us ] ; 2 uses
-  %exitcond1032.not.a = icmp ne i64 %i.rn, %19    ; 3 uses
+  %exitcond1032.not.a = icmp ne i64 %.0185885.us, %19 ; 3 uses
   %brmerge = select i1 %exitcond1032.not.a, i1 true, i1 %.2188.us
   %.mux = select i1 %exitcond1032.not.a, i64 %i.rn, i64 0
   %.2188.us.mux = select i1 %exitcond1032.not.a, i1 %.2188.us, i1 false
@@ -267,7 +263,7 @@ bb.bd:                                            ; preds = %_ZNSt6vectorISt4pai
           cleanup
   br label %bb.bi
 
-.loopexit782:                                     ; preds = %bb.bc, %.preheader781, %bb.ba
+.loopexit782:                                     ; preds = %bb.bc, %bb.ba
   %.not952 = icmp eq ptr %i.re, %i.rf
   br i1 %.not952, label %._crit_edge, label %.lr.ph
 

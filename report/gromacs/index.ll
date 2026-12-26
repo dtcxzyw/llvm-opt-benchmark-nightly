@@ -202,8 +202,8 @@ sub_0.i:                                          ; preds = %.preheader.i, %.lr.
   %i.yo = getelementptr inbounds [8 x i8], ptr %i.yn, i64 %indvars.iv816.i1288
   %i.yp = load ptr, ptr %i.yo, align 8, !tbaa !128
   %i.yq = load ptr, ptr %i.yp, align 8, !tbaa !17 ; 5 uses
-  %i.yr = load i8, ptr %i.yq, align 1             ; 2 uses
-  switch i8 %i.yr, label %.tail375.i.thread [
+  %i.yr = load i8, ptr %i.yq, align 1
+  switch i8 %i.yr, label %.tail379.thread.i [
     i8 67, label %sub_1.i
     i8 79, label %.tail375.i
   ]
@@ -436,14 +436,11 @@ bb.ej:                                            ; preds = %bb.ea
 
 .tail375.i:                                       ; preds = %sub_0.i
   %i.aax = getelementptr inbounds nuw i8, ptr %i.yq, i64 1
-  %i.aay = load i8, ptr %i.aax, align 1           ; 3 uses
-  %38 = icmp eq i8 %i.aay, 0
-  br i1 %38, label %bb.ek, label %sub_1381.i
-
-.tail375.i.thread:                                ; preds = %sub_0.i
-  %39 = zext i8 %i.yr to i32
-  %40 = sub nsw i32 79, %39
-  br label %.tail379.i
+  %i.aay = load i8, ptr %i.aax, align 1
+  switch i8 %i.aay, label %.tail379.thread.i [
+    i8 0, label %bb.ek
+    i8 49, label %sub_2382.i
+  ]
 
 bb.ek:                                            ; preds = %.tail375.i
   %i.aaz = icmp eq i32 %.0696.i1289, -1
@@ -510,25 +507,13 @@ bb.et:                                            ; preds = %bb.ek
   store i32 %indvars1646, ptr %i.abk, align 4, !tbaa !29
   br label %_ZNSt6vectorIiSaIiEE6resizeEm.exit.i
 
-sub_1381.i:                                       ; preds = %.tail375.i
-  %41 = zext i8 %i.aay to i32
-  %42 = sub nsw i32 49, %41
-  %.not726.i = icmp eq i8 %i.aay, 49
-  br i1 %.not726.i, label %sub_2382.i, label %.tail379.i
-
-sub_2382.i:                                       ; preds = %sub_1381.i
+sub_2382.i:                                       ; preds = %.tail375.i
   %i.abl = getelementptr inbounds nuw i8, ptr %i.yq, i64 2
   %i.abm = load i8, ptr %i.abl, align 1
-  %43 = zext i8 %i.abm to i32
-  %44 = sub nsw i32 0, %43
-  br label %.tail379.i
+  %38 = icmp eq i8 %i.abm, 0
+  br i1 %38, label %bb.eu, label %.tail379.thread.i
 
-.tail379.i:                                       ; preds = %.tail375.i.thread, %sub_2382.i, %sub_1381.i
-  %45 = phi i32 [ %40, %.tail375.i.thread ], [ %42, %sub_1381.i ], [ %44, %sub_2382.i ]
-  %46 = icmp eq i32 %45, 0
-  br i1 %46, label %bb.eu, label %.tail379.thread.i
-
-bb.eu:                                            ; preds = %.tail379.i
+bb.eu:                                            ; preds = %sub_2382.i
   %i.abn = icmp eq i32 %.0696.i1289, -1
   br i1 %i.abn, label %bb.ev, label %bb.fd
 
@@ -593,7 +578,7 @@ bb.fd:                                            ; preds = %bb.eu
   store i32 %indvars1646, ptr %i.aby, align 4, !tbaa !29
   br label %_ZNSt6vectorIiSaIiEE6resizeEm.exit.i
 
-.tail379.thread.i:                                ; preds = %sub_1.i, %.tail.i.thread, %.tail379.i
+.tail379.thread.i:                                ; preds = %.tail375.i, %sub_1.i, %.tail.i.thread, %sub_2382.i, %sub_0.i
   %.not.i239.i = icmp eq ptr %.sroa.35.10692.i1291, %.sroa.71.10691.i1292
   br i1 %.not.i239.i, label %bb.ff, label %bb.fe
 

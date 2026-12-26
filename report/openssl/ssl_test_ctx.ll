@@ -204,37 +204,27 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.q
 
 sub_0:                                            ; preds = %bb.h
-  %i.n = load i8, ptr %1, align 1                 ; 2 uses
-  %2 = zext i8 %i.n to i32
-  %3 = sub nsw i32 69, %2
+  %i.n = load i8, ptr %1, align 1
   %.not = icmp eq i8 %i.n, 69
-  br i1 %.not, label %sub_1, label %.tail
+  br i1 %.not, label %sub_1, label %bb.k
 
 sub_1:                                            ; preds = %sub_0
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.p = load i8, ptr %i.o, align 1               ; 2 uses
-  %4 = zext i8 %i.p to i32
-  %5 = sub nsw i32 67, %4
+  %i.p = load i8, ptr %i.o, align 1
   %.not33 = icmp eq i8 %i.p, 67
-  br i1 %.not33, label %sub_2, label %.tail
+  br i1 %.not33, label %sub_2, label %bb.k
 
 sub_2:                                            ; preds = %sub_1
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.r = load i8, ptr %i.q, align 1
-  %6 = zext i8 %i.r to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail
+  %2 = icmp eq i8 %i.r, 0
+  br i1 %2, label %bb.j, label %bb.k
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %8 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ], [ %7, %sub_2 ]
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %bb.j, label %bb.k
-
-bb.j:                                             ; preds = %.tail
+bb.j:                                             ; preds = %sub_2
   %i.s = tail call i32 @OBJ_sn2nid(ptr noundef nonnull @.str.148) #9
   br label %bb.q
 
-bb.k:                                             ; preds = %.tail
+bb.k:                                             ; preds = %sub_1, %sub_0, %sub_2
   %i.t = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.149, ptr noundef nonnull dereferenceable(1) %1) #10
   %i.u = icmp eq i32 %i.t, 0
   br i1 %i.u, label %.thread27, label %bb.l

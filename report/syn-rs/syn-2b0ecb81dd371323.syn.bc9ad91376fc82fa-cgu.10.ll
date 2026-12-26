@@ -204,10 +204,6 @@ bb.b:                                             ; preds = %bb.a
   %i.g = icmp eq i8 %i.f, 45                      ; 2 uses
   br i1 %i.g, label %bb.c, label %.thread214
 
-thread-pre-split:                                 ; preds = %bb.d
-  %3 = add i64 %2, -1
-  br label %.thread214
-
 bb.c:                                             ; preds = %bb.b
   %.not.i.not = icmp eq i64 %2, 1
   br i1 %.not.i.not, label %.thread225, label %bb.d
@@ -221,6 +217,10 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   tail call void @_RNvNtCsj6eKBz9Db1c_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, i64 noundef 1, i64 noundef %2, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @10) #17
   unreachable
+
+thread-pre-split:                                 ; preds = %bb.d
+  %3 = add i64 %2, -1
+  br label %.thread214
 
 .thread214:                                       ; preds = %bb.b, %thread-pre-split
   %i.k = phi i8 [ %i.i, %thread-pre-split ], [ %i.f, %bb.b ] ; 2 uses
@@ -624,7 +624,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i.not, label %.split.i90.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 1
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 1 ; 3 uses
   %i.i = load i8, ptr %i.h, align 1, !alias.scope !122, !noundef !4 ; 7 uses
   %i.j = icmp sgt i8 %i.i, -65
   br i1 %i.j, label %bb.f, label %3
@@ -633,14 +633,14 @@ bb.e:                                             ; preds = %.thread, %bb.b
   call void @_RINvNtCsj6eKBz9Db1c_4core9panicking13assert_failedhhECsgbWeKYPjk8w_3syn(i8 noundef 0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) dereferenceable(1) %i.e, ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) @21, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @27) #17
   unreachable
 
+3:                                                ; preds = %bb.d
+  tail call void @_RNvNtCsj6eKBz9Db1c_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, i64 noundef 1, i64 noundef %2, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @25) #17
+  unreachable
+
 bb.f:                                             ; preds = %bb.d
   %i.k = add i64 %2, -1                           ; 8 uses
   %i.l = icmp eq i8 %i.i, 92
   br i1 %i.l, label %bb.i, label %bb.g
-
-3:                                                ; preds = %bb.d
-  tail call void @_RNvNtCsj6eKBz9Db1c_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, i64 noundef 1, i64 noundef %2, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @25) #17
-  unreachable
 
 bb.g:                                             ; preds = %bb.f
   %i.m = icmp sgt i8 %i.i, -1
@@ -830,16 +830,14 @@ _RNvNtNtCsgbWeKYPjk8w_3syn3lit5value8next_chr.exit.thread: ; preds = %bb.h, %bb.
   br i1 %i.bh, label %bb.ae, label %.split.i90.thread
 
 bb.ad:                                            ; preds = %_RNvNtNtCsgbWeKYPjk8w_3syn3lit5value8next_chr.exit.thread
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 %.sroa.050.0
+  %i.bi = getelementptr inbounds nuw i8, ptr %i.h, i64 %.sroa.050.0
   %i.bj = load i8, ptr %i.bi, align 1, !alias.scope !126, !noundef !4
   %i.bk = icmp sgt i8 %i.bj, -65
   br i1 %i.bk, label %bb.ae, label %.split.i90.thread
 
 bb.ae:                                            ; preds = %bb.ad, %.split.i90
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.bl = sub nuw i64 %i.k, %.sroa.050.0
-  %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 %.sroa.050.0
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.h, i64 %.sroa.050.0
   br label %bb.aa
 
 .split.i90.thread:                                ; preds = %bb.c, %bb.ad, %.split.i90

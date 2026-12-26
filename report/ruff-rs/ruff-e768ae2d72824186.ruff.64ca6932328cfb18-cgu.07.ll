@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %.noexc6
   %i.ag = icmp eq i64 %i.ad, %i.af
   br i1 %i.ag, label %bb.k, label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtCs8EvorvD8vmS_4ruff8commands6linter10LinterInfoE7reserveBJ_.exit.i.i
 
-_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtCs8EvorvD8vmS_4ruff8commands6linter10LinterInfoE7reserveBJ_.exit.i.i: ; preds = %3, %bb.k, %.lr.ph.i.i
+_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtCs8EvorvD8vmS_4ruff8commands6linter10LinterInfoE7reserveBJ_.exit.i.i: ; preds = %bb.k, %.lr.ph.i.i
   %i.ah = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !4236, !nonnull !6, !noundef !6
   %i.ai = getelementptr inbounds nuw [72 x i8], ptr %i.ah, i64 %i.ad
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.ai, ptr noundef nonnull align 8 dereferenceable(72) %i.b, i64 72, i1 false)
@@ -219,7 +219,7 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtCs8EvorvD8vmS_4ruff8commands6lin
   %.not.i.i = icmp eq i64 %i.ak, -2
   br i1 %.not.i.i, label %.loopexit10, label %.lr.ph.i.i
 
-bb.i:                                             ; preds = %3
+bb.i:                                             ; preds = %bb.k
   %i.al = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.am = load i64, ptr %i.a, align 8, !range !16, !alias.scope !4237, !noalias !4236, !noundef !6
@@ -231,16 +231,12 @@ bb.j:                                             ; preds = %bb.i
           to label %.body unwind label %bb.l
 
 bb.k:                                             ; preds = %.lr.ph.i.i
-  %.val.i.i.a = load i64, ptr %i.c, align 8, !noalias !4236, !noundef !6
-  %.val4.i.i = load i64, ptr %i.ab, align 8, !noalias !4236, !noundef !6
+  %.val.i.i.a = load i64, ptr %i.ab, align 8, !noalias !4236, !noundef !6
+  %.val4.i.i = load i64, ptr %i.c, align 8, !noalias !4236, !noundef !6
   %i.ao = add i64 %.val4.i.i, %.val.i.i.a         ; 2 uses
   %i.ap = icmp ugt i64 %i.ao, 58
   %i.aq = sub nuw nsw i64 60, %i.ao
-  %i.ar = select i1 %i.ap, i64 1, i64 %i.aq       ; 2 uses
-  %.not6.i.i = icmp eq i64 %i.ar, 0
-  br i1 %.not6.i.i, label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtCs8EvorvD8vmS_4ruff8commands6linter10LinterInfoE7reserveBJ_.exit.i.i, label %3, !prof !9
-
-3:                                                ; preds = %bb.k
+  %i.ar = select i1 %i.ap, i64 1, i64 %i.aq
   invoke void @_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.ad, i64 noundef range(i64 1, 0) %i.ar, i64 noundef 8, i64 noundef 72)
           to label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtCs8EvorvD8vmS_4ruff8commands6linter10LinterInfoE7reserveBJ_.exit.i.i unwind label %bb.i
 

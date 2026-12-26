@@ -204,7 +204,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 3984
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 160
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 792
-  %i.h = icmp ne ptr %0, null                     ; 4 uses
+  %i.h = icmp ne ptr %0, null                     ; 5 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 2049 ; 4 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 4296 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 184
@@ -354,26 +354,21 @@ switch.early.test.i.i:                            ; preds = %.lr.ph.i.i
 
 sub_1.i.i:                                        ; preds = %switch.early.test.i.i
   %i.ax = getelementptr inbounds nuw i8, ptr %.0139.i.i, i64 1 ; 4 uses
-  %i.ay = load i8, ptr %i.ax, align 1             ; 5 uses
-  %3 = zext i8 %i.ay to i32
-  %4 = sub nsw i32 50, %3
+  %i.ay = load i8, ptr %i.ax, align 1             ; 4 uses
   %.not147.i.i = icmp eq i8 %i.ay, 50
   br i1 %.not147.i.i, label %sub_2.i.i, label %.tail.i.i
 
 sub_2.i.i:                                        ; preds = %sub_1.i.i
   %i.az = getelementptr inbounds nuw i8, ptr %.0139.i.i, i64 2
   %i.ba = load i8, ptr %i.az, align 1
-  %5 = zext i8 %i.ba to i32
-  %6 = sub nsw i32 53, %5
-  br label %.tail.i.i
+  %3 = icmp ne i8 %i.ba, 53
+  %4 = and i1 %i.h, %3
+  br i1 %4, label %bb.p, label %.lr.ph143.i.i.preheader
 
-.tail.i.i:                                        ; preds = %sub_2.i.i, %sub_1.i.i
-  %7 = phi i32 [ %6, %sub_2.i.i ], [ %4, %sub_1.i.i ]
-  %8 = icmp ne i32 %7, 0
-  %or.cond.i.i = and i1 %i.h, %8
-  br i1 %or.cond.i.i, label %bb.p, label %bb.t
+.tail.i.i:                                        ; preds = %sub_1.i.i
+  br i1 %i.h, label %bb.p, label %bb.t
 
-bb.p:                                             ; preds = %.tail.i.i
+bb.p:                                             ; preds = %sub_2.i.i, %.tail.i.i
   %i.bb = load i32, ptr %i.i, align 1
   %i.bc = and i32 %i.bb, 134217728
   %.not104.i.i = icmp eq i32 %i.bc, 0
@@ -398,11 +393,15 @@ bb.s:                                             ; preds = %bb.r, %bb.q
 bb.t:                                             ; preds = %bb.s, %bb.r, %bb.p, %.tail.i.i
   %i.bh = phi i8 [ %.pre.i, %bb.s ], [ %i.ay, %bb.r ], [ %i.ay, %bb.p ], [ %i.ay, %.tail.i.i ] ; 2 uses
   %.not106141.i.i = icmp eq i8 %i.bh, 0
-  br i1 %.not106141.i.i, label %.critedge4.thread.i.i, label %.lr.ph143.i.i
+  br i1 %.not106141.i.i, label %.critedge4.thread.i.i, label %.lr.ph143.i.i.preheader
 
-.lr.ph143.i.i:                                    ; preds = %bb.t, %.critedge6.i.i
-  %i.bi = phi i8 [ %i.bm, %.critedge6.i.i ], [ %i.bh, %bb.t ] ; 4 uses
-  %.1142.i.i = phi ptr [ %.1.i.i, %.critedge6.i.i ], [ %i.ax, %bb.t ] ; 2 uses
+.lr.ph143.i.i.preheader:                          ; preds = %sub_2.i.i, %bb.t
+  %.ph = phi i8 [ 50, %sub_2.i.i ], [ %i.bh, %bb.t ]
+  br label %.lr.ph143.i.i
+
+.lr.ph143.i.i:                                    ; preds = %.lr.ph143.i.i.preheader, %.critedge6.i.i
+  %i.bi = phi i8 [ %i.bm, %.critedge6.i.i ], [ %.ph, %.lr.ph143.i.i.preheader ] ; 4 uses
+  %.1142.i.i = phi ptr [ %.1.i.i, %.critedge6.i.i ], [ %i.ax, %.lr.ph143.i.i.preheader ] ; 2 uses
   %i.bj = and i8 %i.bi, -33
   %i.bk = add i8 %i.bj, -65
   %or.cond132.i.i = icmp ult i8 %i.bk, 26

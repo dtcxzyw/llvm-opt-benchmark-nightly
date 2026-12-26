@@ -205,8 +205,8 @@ bb.f:                                             ; preds = %.noexc.i
   br i1 %.not6.i.i.i, label %.loopexit9.i, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.noexc7.i
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.d, i64 16
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.d, i64 16
+  %i.ac = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   br label %bb.g
 
 bb.g:                                             ; preds = %.noexc8.i, %.lr.ph.i.i.i
@@ -219,7 +219,7 @@ bb.g:                                             ; preds = %.noexc8.i, %.lr.ph.
   %i.ag = icmp eq i64 %i.ad, %i.af
   br i1 %i.ag, label %bb.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h85c71db3a4e3847aE.exit.i.i.i"
 
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h85c71db3a4e3847aE.exit.i.i.i": ; preds = %2, %bb.i, %bb.g
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h85c71db3a4e3847aE.exit.i.i.i": ; preds = %bb.i, %bb.g
   %i.ah = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !7183, !noalias !7176, !nonnull !8, !noundef !8
   %i.ai = getelementptr inbounds nuw [24 x i8], ptr %i.ah, i64 %i.ad
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, ptr noundef nonnull align 8 dereferenceable(24) %i.b, i64 24, i1 false), !noalias !7184
@@ -236,7 +236,7 @@ bb.g:                                             ; preds = %.noexc8.i, %.lr.ph.
   %.not.i.i.i = icmp eq i64 %i.ak, -9223372036854775808
   br i1 %.not.i.i.i, label %.loopexit9.i, label %bb.g
 
-bb.h:                                             ; preds = %2
+bb.h:                                             ; preds = %bb.i
   %i.al = landingpad { ptr, i32 }
           cleanup
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hd53fd36962195c26E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.a)
@@ -248,11 +248,7 @@ bb.i:                                             ; preds = %bb.g
   %i.am = add i64 %.val4.i.i.i, %.val.i.i.i.a     ; 2 uses
   %i.an = icmp ugt i64 %i.am, 10
   %i.ao = sub nuw nsw i64 12, %i.am
-  %i.ap = select i1 %i.an, i64 1, i64 %i.ao       ; 2 uses
-  %.not5.i.i.i = icmp eq i64 %i.ap, 0
-  br i1 %.not5.i.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h85c71db3a4e3847aE.exit.i.i.i", label %2, !prof !12
-
-2:                                                ; preds = %bb.i
+  %i.ap = select i1 %i.an, i64 1, i64 %i.ao
   invoke void @"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$7reserve21do_reserve_and_handle17hfa7e2c2ea4f912a3E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.ad, i64 noundef %i.ap, i64 noundef 8, i64 noundef 24)
           to label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h85c71db3a4e3847aE.exit.i.i.i" unwind label %bb.h, !noalias !7184
 

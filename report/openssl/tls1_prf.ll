@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.z, %.lr.ph.i
-  %i.i = phi i32 [ 0, %.lr.ph.i ], [ %10, %bb.z ] ; 18 uses
+  %i.i = phi i32 [ 0, %.lr.ph.i ], [ %5, %bb.z ]  ; 19 uses
   %i.j = phi ptr [ %i.e, %.lr.ph.i ], [ %i.at, %bb.z ] ; 17 uses
   %.03952.i = phi ptr [ %1, %.lr.ph.i ], [ %i.as, %bb.z ] ; 5 uses
   %i.k = load i8, ptr %i.j, align 1, !tbaa !20
@@ -323,27 +323,19 @@ bb.v:                                             ; preds = %bb.t
 
 sub_0.i:                                          ; preds = %bb.r
   %i.ak = getelementptr inbounds nuw i8, ptr %i.j, i64 3
-  %i.al = load i8, ptr %i.ak, align 1             ; 2 uses
-  %4 = zext i8 %i.al to i32
-  %5 = sub nsw i32 100, %4
+  %i.al = load i8, ptr %i.ak, align 1
   %.not53.i = icmp eq i8 %i.al, 100
-  br i1 %.not53.i, label %sub_1.i, label %.tail.i
+  br i1 %.not53.i, label %sub_1.i, label %bb.z, !prof !40
 
 sub_1.i:                                          ; preds = %sub_0.i
   %i.am = getelementptr inbounds nuw i8, ptr %i.j, i64 4
   %i.an = load i8, ptr %i.am, align 1
-  %6 = zext i8 %i.an to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail.i
+  %4 = icmp eq i8 %i.an, 0
+  br i1 %4, label %bb.w, label %bb.z, !prof !41
 
-.tail.i:                                          ; preds = %sub_1.i, %sub_0.i
-  %8 = phi i32 [ %5, %sub_0.i ], [ %7, %sub_1.i ]
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %bb.w, label %bb.z, !prof !24
-
-bb.w:                                             ; preds = %.tail.i
+bb.w:                                             ; preds = %sub_1.i
   %i.ao = icmp sgt i32 %i.i, 5
-  br i1 %i.ao, label %bb.x, label %bb.y, !prof !40
+  br i1 %i.ao, label %bb.x, label %bb.y, !prof !42
 
 bb.x:                                             ; preds = %bb.w
   tail call void @ERR_new() #8
@@ -355,11 +347,11 @@ bb.y:                                             ; preds = %bb.w
   %i.ap = add nsw i32 %i.i, 1
   %i.aq = sext i32 %i.i to i64
   %i.ar = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.aq
-  store ptr %.03952.i, ptr %i.ar, align 8, !tbaa !41
+  store ptr %.03952.i, ptr %i.ar, align 8, !tbaa !43
   br label %bb.z
 
-bb.z:                                             ; preds = %bb.y, %.tail.i, %bb.v, %bb.s, %bb.r, %bb.q, %bb.p, %bb.m, %bb.l, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c
-  %10 = phi i32 [ %i.i, %bb.i ], [ %i.i, %bb.c ], [ %i.i, %bb.e ], [ %i.i, %bb.g ], [ %i.i, %bb.l ], [ %i.i, %bb.h ], [ %i.i, %bb.f ], [ %i.i, %bb.d ], [ %i.i, %bb.p ], [ %i.i, %bb.m ], [ %i.i, %bb.r ], [ %i.i, %bb.v ], [ %i.i, %bb.s ], [ %i.ap, %bb.y ], [ %i.i, %.tail.i ], [ %i.i, %bb.q ] ; 3 uses
+bb.z:                                             ; preds = %bb.y, %sub_1.i, %sub_0.i, %bb.v, %bb.s, %bb.r, %bb.q, %bb.p, %bb.m, %bb.l, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c
+  %5 = phi i32 [ %i.i, %bb.i ], [ %i.i, %bb.c ], [ %i.i, %bb.e ], [ %i.i, %bb.g ], [ %i.i, %bb.l ], [ %i.i, %bb.h ], [ %i.i, %bb.f ], [ %i.i, %bb.d ], [ %i.i, %bb.p ], [ %i.i, %bb.m ], [ %i.i, %bb.r ], [ %i.i, %bb.v ], [ %i.i, %bb.s ], [ %i.ap, %bb.y ], [ %i.i, %sub_1.i ], [ %i.i, %bb.q ], [ %i.i, %sub_0.i ] ; 3 uses
   %i.as = getelementptr inbounds nuw i8, ptr %.03952.i, i64 40 ; 2 uses
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !23 ; 2 uses
   %.not43.i = icmp eq ptr %i.at, null
@@ -385,7 +377,7 @@ bb.aa:                                            ; preds = %tls1prf_set_ctx_par
   br i1 %.not72, label %.critedge, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.az = load ptr, ptr %i.a, align 8, !tbaa !42
+  %i.az = load ptr, ptr %i.a, align 8, !tbaa !44
   %i.ba = call i32 @OPENSSL_strcasecmp(ptr noundef %i.az, ptr noundef nonnull @.str.6) #8
   %i.bb = icmp eq i32 %i.ba, 0
   br i1 %i.bb, label %bb.ac, label %bb.ae
@@ -443,7 +435,7 @@ bb.ai:                                            ; preds = %bb.ag
   br label %bb.aj
 
 bb.aj:                                            ; preds = %tls1prf_set_ctx_params_decoder.exit.thread130, %bb.ai, %tls1prf_set_ctx_params_decoder.exit
-  %i.bs = phi i32 [ 0, %tls1prf_set_ctx_params_decoder.exit.thread130 ], [ %10, %bb.ai ], [ %10, %tls1prf_set_ctx_params_decoder.exit ] ; 2 uses
+  %i.bs = phi i32 [ 0, %tls1prf_set_ctx_params_decoder.exit.thread130 ], [ %5, %bb.ai ], [ %5, %tls1prf_set_ctx_params_decoder.exit ] ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.bu = load ptr, ptr %i.bt, align 8, !tbaa !39 ; 2 uses
   %.not78 = icmp eq ptr %i.bu, null
@@ -480,17 +472,17 @@ bb.an:                                            ; preds = %bb.am, %bb.as
   %i.ce = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %indvars.iv
   store i64 0, ptr %i.ce, align 8, !tbaa !25
   %i.cf = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %indvars.iv
-  store ptr null, ptr %i.cf, align 8, !tbaa !43
+  store ptr null, ptr %i.cf, align 8, !tbaa !45
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %i.cd, i64 %indvars.iv
-  %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !41 ; 3 uses
+  %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !43 ; 3 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 24
-  %i.cj = load i64, ptr %i.ci, align 8, !tbaa !44
+  %i.cj = load i64, ptr %i.ci, align 8, !tbaa !46
   %.not82 = icmp eq i64 %i.cj, 0
   br i1 %.not82, label %bb.as, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
   %i.ck = getelementptr inbounds nuw i8, ptr %i.ch, i64 16
-  %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !45
+  %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !47
   %.not83 = icmp eq ptr %i.cl, null
   br i1 %.not83, label %bb.as, label %bb.ap
 
@@ -555,7 +547,7 @@ bb.av:                                            ; preds = %bb.au
   %i.dc = load ptr, ptr %i.cw, align 8, !tbaa !18
   %i.dd = getelementptr inbounds nuw i8, ptr %i.dc, i64 %i.db
   %i.de = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %indvars.iv115
-  %i.df = load ptr, ptr %i.de, align 16, !tbaa !43
+  %i.df = load ptr, ptr %i.de, align 16, !tbaa !45
   %i.dg = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %indvars.iv115 ; 2 uses
   %i.dh = load i64, ptr %i.dg, align 16, !tbaa !25
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.dd, ptr align 1 %i.df, i64 %i.dh, i1 false)
@@ -567,7 +559,7 @@ bb.av:                                            ; preds = %bb.au
   %i.dl = load ptr, ptr %i.cw, align 8, !tbaa !18
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dl, i64 %i.dk
   %i.dn = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %indvars.iv.next116
-  %i.do = load ptr, ptr %i.dn, align 8, !tbaa !43
+  %i.do = load ptr, ptr %i.dn, align 8, !tbaa !45
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %indvars.iv.next116 ; 2 uses
   %i.dq = load i64, ptr %i.dp, align 8, !tbaa !25
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.dm, ptr align 1 %i.do, i64 %i.dq, i1 false)
@@ -592,7 +584,7 @@ bb.av:                                            ; preds = %bb.au
   %i.du = load ptr, ptr %i.cw, align 8, !tbaa !18
   %i.dv = getelementptr inbounds nuw i8, ptr %i.du, i64 %.epil.init
   %i.dw = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %indvars.iv115.epil.init
-  %i.dx = load ptr, ptr %i.dw, align 8, !tbaa !43
+  %i.dx = load ptr, ptr %i.dw, align 8, !tbaa !45
   %i.dy = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %indvars.iv115.epil.init ; 2 uses
   %i.dz = load i64, ptr %i.dy, align 8, !tbaa !25
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.dv, ptr align 1 %i.dx, i64 %i.dz, i1 false)
@@ -669,7 +661,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %.lr.p
   %i.j = getelementptr inbounds nuw i8, ptr %.01017.i, i64 40 ; 2 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !23   ; 2 uses
   %.not13.i = icmp eq ptr %i.k, null
-  br i1 %.not13.i, label %bb.f, label %.lr.ph.i, !llvm.loop !46
+  br i1 %.not13.i, label %bb.f, label %.lr.ph.i, !llvm.loop !48
 
 tls1prf_get_ctx_params_decoder.exit:              ; preds = %bb.d
   tail call void @ERR_new() #8
@@ -974,11 +966,13 @@ attributes #9 = { nounwind willreturn memory(read) }
 !37 = !{!36, !35, i64 0}
 !38 = !{!36, !35, i64 8}
 !39 = !{!36, !35, i64 16}
-!40 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!41 = !{!35, !35, i64 0}
-!42 = !{!10, !10, i64 0}
-!43 = !{!8, !8, i64 0}
-!44 = !{!22, !11, i64 24}
-!45 = !{!22, !8, i64 16}
-!46 = distinct !{!46, !21}
+!40 = !{!"branch_weights", i32 2146410443, i32 1073205}
+!41 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!42 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!43 = !{!35, !35, i64 0}
+!44 = !{!10, !10, i64 0}
+!45 = !{!8, !8, i64 0}
+!46 = !{!22, !11, i64 24}
+!47 = !{!22, !8, i64 16}
+!48 = distinct !{!48, !21}
 end_hunk_0

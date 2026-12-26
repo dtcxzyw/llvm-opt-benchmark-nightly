@@ -202,30 +202,24 @@ sub_0:                                            ; preds = %bb.a
   %i.k = and i8 %i.j, 15                          ; 4 uses
   %i.l = and i8 %i.j, 64
   %i.m = icmp ne i8 %i.l, 0                       ; 2 uses
-  %i.n = load i8, ptr %3, align 1                 ; 2 uses
-  %4 = zext i8 %i.n to i32
-  %5 = sub nsw i32 71, %4
+  %i.n = load i8, ptr %3, align 1
   %.not56 = icmp eq i8 %i.n, 71
   br i1 %.not56, label %sub_1, label %.tail
 
 sub_1:                                            ; preds = %sub_0
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 1
-  %i.p = load i8, ptr %i.o, align 1               ; 2 uses
-  %6 = zext i8 %i.p to i32
-  %7 = sub nsw i32 68, %6
+  %i.p = load i8, ptr %i.o, align 1
   %.not57 = icmp eq i8 %i.p, 68
   br i1 %.not57, label %sub_2, label %.tail
 
 sub_2:                                            ; preds = %sub_1
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 2
   %i.r = load i8, ptr %i.q, align 1
-  %8 = zext i8 %i.r to i32
-  %9 = sub nsw i32 80, %8
+  %4 = icmp eq i8 %i.r, 80
   br label %.tail
 
 .tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %10 = phi i32 [ %5, %sub_0 ], [ %7, %sub_1 ], [ %9, %sub_2 ]
-  %.not49 = icmp eq i32 %10, 0                    ; 2 uses
+  %.not49 = phi i1 [ false, %sub_0 ], [ false, %sub_1 ], [ %4, %sub_2 ] ; 2 uses
   %i.s = tail call i32 @strncmp(ptr noundef dereferenceable(8) @.str.356, ptr noundef nonnull dereferenceable(1) %3, i64 noundef 7) #6
   %.not50 = icmp eq i32 %i.s, 0                   ; 5 uses
   %i.t = tail call i32 @strncmp(ptr noundef dereferenceable(8) @.str.357, ptr noundef nonnull dereferenceable(1) %3, i64 noundef 7) #6

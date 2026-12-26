@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.cx, label %bb.p, label %bb.q
 
 ._crit_edge3065:                                  ; preds = %bb.l, %bb.p, %bb.n
-  %.sroa.014.1 = phi i64 [ %i.cz, %bb.p ], [ %.sroa.014.01640, %bb.n ], [ %.sroa.014.01640, %bb.l ] ; 29 uses
+  %.sroa.014.1 = phi i64 [ %i.cz, %bb.p ], [ %.sroa.014.01640, %bb.n ], [ %.sroa.014.01640, %bb.l ] ; 28 uses
   %.not39 = icmp eq i64 %i.ci, 0
   %brmerge = or i1 %.sroa.0.0, %.not39
   %brmerge.not = xor i1 %brmerge, true
@@ -239,10 +239,9 @@ _RNvMs_NtNtCs98D8VPWzHuM_14regex_automata4util10sparse_setNtB4_9SparseSet4iter.e
   %i.dd = getelementptr inbounds nuw [4 x i8], ptr %i.dc, i64 %i.da ; 2 uses
   %i.de = icmp ult i64 %.sroa.014.1, %i.ai        ; 9 uses
   %i.df = getelementptr i8, ptr %i.ag, i64 %.sroa.014.1 ; 26 uses
-  %i.dg = add i64 %.sroa.014.1, 1                 ; 27 uses
+  %i.dg = add i64 %.sroa.014.1, 1                 ; 26 uses
   %i.dh = add i64 %.sroa.014.1, 2                 ; 4 uses
   %.not.i32.i.i = icmp eq i64 %i.dh, 0            ; 3 uses
-  %6 = icmp ne i64 %i.dg, -1                      ; 3 uses
   %i.di = icmp ult i64 %i.dg, %i.ai               ; 21 uses
   %i.dj = getelementptr i8, ptr %i.ag, i64 %i.dg  ; 25 uses
   %i.dk = icmp eq i64 %i.dg, %i.ai                ; 9 uses
@@ -645,7 +644,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i32.i.i, label %bb.cl, label %bb.ck, !prof !8
 
 bb.ck:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit93
-  call void @llvm.assume(i1 %6)
   store i64 %i.dh, ptr %i.lf, align 8, !alias.scope !1049, !noalias !1039
   br label %.backedge
 
@@ -1048,7 +1046,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i32.i.i, label %bb.ea, label %bb.dz, !prof !8
 
 bb.dz:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit136
-  call void @llvm.assume(i1 %6)
   store i64 %i.dh, ptr %i.ss, align 8, !alias.scope !1085, !noalias !1039
   br label %.backedge367
 
@@ -1451,7 +1448,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i32.i.i, label %bb.fo, label %bb.fn, !prof !8
 
 bb.fn:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit175
-  call void @llvm.assume(i1 %6)
   store i64 %i.dh, ptr %i.aac, align 8, !alias.scope !1120, !noalias !1039
   br label %.backedge368
 
@@ -1532,7 +1528,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
 .lr.ph1603:                                       ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit179
   %i.abd = add i64 %.sroa.014.1, 1                ; 2 uses
   %.not.i = icmp eq i64 %i.abd, 0
-  %7 = icmp ne i64 %.sroa.014.1, -1
   %i.abe = icmp ult i64 %.sroa.014.1, %i.ai       ; 9 uses
   %i.abf = getelementptr i8, ptr %i.ag, i64 %.sroa.014.1 ; 10 uses
   %.not.i210 = icmp eq i64 %.sroa.014.1, 0        ; 9 uses
@@ -1935,7 +1930,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i, label %bb.ih, label %bb.ig, !prof !8
 
 bb.ig:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit214
-  call void @llvm.assume(i1 %7)
   store i64 %i.abd, ptr %i.ahw, align 8, !alias.scope !1154
   br label %.backedge372
 
@@ -2338,10 +2332,9 @@ _RNvMs_NtNtCs98D8VPWzHuM_14regex_automata4util10sparse_setNtB4_9SparseSet4iter.e
   %i.jm = icmp ult i64 %.sroa.0.02281358, %i.af   ; 10 uses
   %i.jn = icmp eq i64 %.sroa.0.02281358, %i.af
   %i.jo = getelementptr i8, ptr %i.bk, i64 %.sroa.0.02281358 ; 27 uses
-  %i.jp = add i64 %.sroa.0.02281358, 1            ; 25 uses
+  %i.jp = add i64 %.sroa.0.02281358, 1            ; 24 uses
   %i.jq = add i64 %.sroa.0.02281358, 2            ; 4 uses
   %.not.i32.i = icmp eq i64 %i.jq, 0              ; 3 uses
-  %4 = icmp ne i64 %i.jp, -1                      ; 3 uses
   %i.jr = icmp ult i64 %i.jp, %i.af               ; 21 uses
   %i.js = getelementptr i8, ptr %i.bk, i64 %i.jp  ; 25 uses
   %i.jt = icmp eq i64 %i.jp, %i.af                ; 9 uses
@@ -2744,7 +2737,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i32.i, label %bb.es, label %bb.er, !prof !8
 
 bb.er:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit108
-  tail call void @llvm.assume(i1 %4)
   store i64 %i.jq, ptr %i.rg, align 8, !alias.scope !1468, !noalias !1459
   br label %.backedge
 
@@ -3147,7 +3139,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i32.i, label %bb.gh, label %bb.gg, !prof !8
 
 bb.gg:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit151
-  tail call void @llvm.assume(i1 %4)
   store i64 %i.jq, ptr %i.yt, align 8, !alias.scope !1504, !noalias !1459
   br label %.backedge355
 
@@ -3550,7 +3541,6 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automat
   br i1 %.not.i32.i, label %bb.hv, label %bb.hu, !prof !8
 
 bb.hu:                                            ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCs98D8VPWzHuM_14regex_automata3nfa8thompson6pikevm13FollowEpsilonE8push_mutBM_.exit190
-  tail call void @llvm.assume(i1 %4)
   store i64 %i.jq, ptr %i.agd, align 8, !alias.scope !1539, !noalias !1459
   br label %.backedge356
 

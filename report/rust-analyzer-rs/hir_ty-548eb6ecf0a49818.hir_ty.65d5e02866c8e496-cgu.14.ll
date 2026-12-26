@@ -206,18 +206,15 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph
   tail call void @llvm.experimental.noalias.scope.decl(metadata !10502)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !10503)
-  %3 = icmp slt i64 %i.d, 0
-  %4 = add i64 %i.d, -9223372036854775807
-  %5 = select i1 %3, i64 %4, i64 0                ; 2 uses
-  %6 = icmp slt i64 %i.e, 0
-  %7 = add i64 %i.e, -9223372036854775807
-  %8 = select i1 %6, i64 %7, i64 0
-  %i.g = icmp eq i64 %5, %8
+  %3 = tail call i64 @llvm.umax.i64(i64 %i.d, i64 9223372036854775807)
+  %4 = tail call i64 @llvm.umax.i64(i64 %i.e, i64 9223372036854775807)
+  %i.g = icmp eq i64 %3, %4
   br i1 %i.g, label %bb.c, label %_RNvYINtNtCshzWfHUSfYae_4core6option6OptionNtNtNtCs8K4cjrcxBsw_6hir_ty3mir8borrowck16MutabilityReasonENtNtB7_3cmp9PartialEq2neBK_.exit.thread
 
 bb.c:                                             ; preds = %bb.b
-  %or.cond.i.i.i = icmp eq i64 %5, 0
-  br i1 %or.cond.i.i.i, label %bb.d, label %_RNvYINtNtCshzWfHUSfYae_4core6option6OptionNtNtNtCs8K4cjrcxBsw_6hir_ty3mir8borrowck16MutabilityReasonENtNtB7_3cmp9PartialEq2neBK_.exit.thread6
+  %5 = or i64 %i.e, %i.d
+  %brmerge.not.i.i.i = icmp sgt i64 %5, -1
+  br i1 %brmerge.not.i.i.i, label %bb.d, label %_RNvYINtNtCshzWfHUSfYae_4core6option6OptionNtNtNtCs8K4cjrcxBsw_6hir_ty3mir8borrowck16MutabilityReasonENtNtB7_3cmp9PartialEq2neBK_.exit.thread6
 
 bb.d:                                             ; preds = %bb.c
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 16
@@ -620,14 +617,14 @@ declare hidden noundef zeroext i1 @_RINvXs6_NtNtCs8K4cjrcxBsw_6hir_ty11next_solv
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.usub.sat.i64(i64, i64) #34
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #34
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #36
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #34
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #34
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #37

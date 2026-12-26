@@ -204,16 +204,15 @@ cipso_v4_map_lvl_ntoh.exit.i37:                   ; preds = %bb.ak, %bb.ai
 bb.al:                                            ; preds = %cipso_v4_map_lvl_ntoh.exit.i37
   %i.ff = zext i8 %i.ek to i64
   %i.fg = getelementptr i8, ptr %0, i64 10
-  %i.fh = add nsw i64 %i.ff, -4                   ; 3 uses
-  %.not111 = icmp eq i64 %i.fh, 0
-  br i1 %.not111, label %._crit_edge, label %.lr.ph
+  %i.fh = add nsw i64 %i.ff, -4                   ; 2 uses
+  br label %.lr.ph
 
 bb.am:                                            ; preds = %bb.ao
   %i.fi = icmp samesign ult i64 %indvars.iv.next.i.i41, %i.fh
   br i1 %i.fi, label %.lr.ph, label %._crit_edge, !llvm.loop !41
 
 .lr.ph:                                           ; preds = %bb.al, %bb.am
-  %indvars.iv.i.i39110 = phi i64 [ %indvars.iv.next.i.i41, %bb.am ], [ 0, %bb.al ] ; 2 uses
+  %indvars.iv.i.i39110 = phi i64 [ 0, %bb.al ], [ %indvars.iv.next.i.i41, %bb.am ] ; 2 uses
   %i.fj = getelementptr i8, ptr %i.fg, i64 %indvars.iv.i.i39110 ; 2 uses
   %.val19.i.i = load i16, ptr %i.fj, align 1
   %i.fk = tail call i16 @llvm.bswap.i16(i16 %.val19.i.i)
@@ -248,7 +247,7 @@ cipso_v4_map_cat_rng_ntoh.exit.i:                 ; preds = %bb.ao
   %.not.i23.i48 = icmp eq ptr %i.fs, null
   br i1 %.not.i23.i48, label %cipso_v4_doi_search.exit.thread, label %.lr.ph.i.i46, !llvm.loop !39
 
-._crit_edge:                                      ; preds = %bb.am, %bb.al
+._crit_edge:                                      ; preds = %bb.am
   %i.ft = load ptr, ptr %i.fa, align 8
   %.not21.i40 = icmp eq ptr %i.ft, null
   br i1 %.not21.i40, label %cipso_v4_parsetag_rbm.exit, label %cipso_v4_parsetag_rbm.exit.sink.split

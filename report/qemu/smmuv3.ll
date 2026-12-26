@@ -204,25 +204,17 @@ bb.r:                                             ; preds = %smmu_validate_prope
   br i1 %.not.i25, label %.thread.i, label %sub_0.i26
 
 sub_0.i26:                                        ; preds = %bb.r
-  %i.au = load i8, ptr %i.at, align 1             ; 2 uses
-  %2 = zext i8 %i.au to i32
-  %3 = sub nsw i32 50, %2
+  %i.au = load i8, ptr %i.at, align 1
   %.not147.i = icmp eq i8 %i.au, 50
-  br i1 %.not147.i, label %sub_1.i, label %.tail.i27
+  br i1 %.not147.i, label %sub_1.i, label %bb.s
 
 sub_1.i:                                          ; preds = %sub_0.i26
   %i.av = getelementptr inbounds nuw i8, ptr %i.at, i64 1
   %i.aw = load i8, ptr %i.av, align 1
-  %4 = zext i8 %i.aw to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail.i27
+  %2 = icmp eq i8 %i.aw, 0
+  br i1 %2, label %smmuv3_init_id_regs.exit, label %bb.s
 
-.tail.i27:                                        ; preds = %sub_1.i, %sub_0.i26
-  %6 = phi i32 [ %3, %sub_0.i26 ], [ %5, %sub_1.i ]
-  %.not143.i = icmp eq i32 %6, 0
-  br i1 %.not143.i, label %smmuv3_init_id_regs.exit, label %bb.s
-
-bb.s:                                             ; preds = %.tail.i27
+bb.s:                                             ; preds = %sub_1.i, %sub_0.i26
   %i.ax = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.176, ptr noundef nonnull dereferenceable(1) %i.at) #14
   %.not145.i = icmp eq i32 %i.ax, 0
   br i1 %.not145.i, label %smmuv3_init_id_regs.exit, label %.thread.i
@@ -230,8 +222,8 @@ bb.s:                                             ; preds = %.tail.i27
 .thread.i:                                        ; preds = %bb.s, %bb.r
   br label %smmuv3_init_id_regs.exit
 
-smmuv3_init_id_regs.exit:                         ; preds = %.tail.i27, %bb.s, %.thread.i
-  %.sink148.i = phi i32 [ 1, %.tail.i27 ], [ 2, %.thread.i ], [ 3, %bb.s ]
+smmuv3_init_id_regs.exit:                         ; preds = %sub_1.i, %bb.s, %.thread.i
+  %.sink148.i = phi i32 [ 1, %sub_1.i ], [ 2, %.thread.i ], [ 3, %bb.s ]
   %i.ay = getelementptr inbounds nuw i8, ptr %i.c, i64 3560 ; 2 uses
   %i.az = load i32, ptr %i.ay, align 8
   %i.ba = or i32 %i.az, %.sink148.i               ; 2 uses

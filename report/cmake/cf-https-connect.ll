@@ -204,33 +204,23 @@ cf_hc_ctx_close.exit:                             ; preds = %cf_hc_baller_discar
   br i1 %.not31, label %bb.e, label %sub_0
 
 sub_0:                                            ; preds = %cf_hc_ctx_close.exit
-  %i.u = load i8, ptr %i.t, align 1               ; 2 uses
-  %3 = zext i8 %i.u to i32
-  %4 = sub nsw i32 104, %3
+  %i.u = load i8, ptr %i.t, align 1
   %.not36 = icmp eq i8 %i.u, 104
-  br i1 %.not36, label %sub_1, label %.tail
+  br i1 %.not36, label %sub_1, label %bb.e
 
 sub_1:                                            ; preds = %sub_0
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 1
-  %i.w = load i8, ptr %i.v, align 1               ; 2 uses
-  %5 = zext i8 %i.w to i32
-  %6 = sub nsw i32 50, %5
+  %i.w = load i8, ptr %i.v, align 1
   %.not37 = icmp eq i8 %i.w, 50
-  br i1 %.not37, label %sub_2, label %.tail
+  br i1 %.not37, label %sub_2, label %bb.e
 
 sub_2:                                            ; preds = %sub_1
   %i.x = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   %i.y = load i8, ptr %i.x, align 1
-  %7 = zext i8 %i.y to i32
-  %8 = sub nsw i32 0, %7
-  br label %.tail
+  %3 = icmp eq i8 %i.y, 0
+  br i1 %3, label %bb.d, label %bb.e
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %9 = phi i32 [ %4, %sub_0 ], [ %6, %sub_1 ], [ %8, %sub_2 ]
-  %.not32 = icmp eq i32 %9, 0
-  br i1 %.not32, label %bb.d, label %bb.e
-
-bb.d:                                             ; preds = %.tail
+bb.d:                                             ; preds = %sub_2
   %i.z = tail call i32 @Curl_http2_switch_at(ptr noundef nonnull %0, ptr noundef %1) #6 ; 3 uses
   %.not33 = icmp eq i32 %i.z, 0
   br i1 %.not33, label %bb.e, label %.critedge
@@ -241,8 +231,8 @@ bb.d:                                             ; preds = %.tail
   store i32 %i.z, ptr %i.aa, align 8, !tbaa !102
   br label %bb.e
 
-bb.e:                                             ; preds = %.critedge, %bb.d, %.tail, %cf_hc_ctx_close.exit, %bb.b, %bb.a
-  %.3 = phi i32 [ 2, %bb.a ], [ 2, %bb.b ], [ %i.z, %.critedge ], [ 0, %bb.d ], [ 0, %.tail ], [ 0, %cf_hc_ctx_close.exit ]
+bb.e:                                             ; preds = %sub_1, %sub_0, %.critedge, %bb.d, %sub_2, %cf_hc_ctx_close.exit, %bb.b, %bb.a
+  %.3 = phi i32 [ 2, %bb.a ], [ 2, %bb.b ], [ %i.z, %.critedge ], [ 0, %bb.d ], [ 0, %sub_2 ], [ 0, %cf_hc_ctx_close.exit ], [ 0, %sub_0 ], [ 0, %sub_1 ]
   ret i32 %.3
 }
 

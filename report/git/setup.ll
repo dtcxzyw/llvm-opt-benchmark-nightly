@@ -204,33 +204,23 @@ bb.e:                                             ; preds = %bb.d
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !19
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 %i.b ; 2 uses
-  %.val = load i8, ptr %i.s, align 1, !tbaa !13   ; 3 uses
-  %.not48 = icmp eq i8 %.val, 47
-  br i1 %.not48, label %bb.i, label %sub_0
+  %.val = load i8, ptr %i.s, align 1, !tbaa !13
+  switch i8 %.val, label %bb.g [
+    i8 47, label %bb.i
+    i8 46, label %sub_1
+  ]
 
-sub_0:                                            ; preds = %bb.e
-  %5 = zext i8 %.val to i32
-  %6 = sub nsw i32 46, %5
-  %.not49 = icmp eq i8 %.val, 46
-  br i1 %.not49, label %sub_1, label %.tail
-
-sub_1:                                            ; preds = %sub_0
+sub_1:                                            ; preds = %bb.e
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 1
   %i.u = load i8, ptr %i.t, align 1
-  %7 = zext i8 %i.u to i32
-  %8 = sub nsw i32 0, %7
-  br label %.tail
+  %5 = icmp eq i8 %i.u, 0
+  br i1 %5, label %bb.f, label %bb.g
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %9 = phi i32 [ %6, %sub_0 ], [ %8, %sub_1 ]
-  %.not28 = icmp eq i32 %9, 0
-  br i1 %.not28, label %bb.f, label %bb.g
-
-bb.f:                                             ; preds = %.tail
+bb.f:                                             ; preds = %sub_1
   call fastcc void @strbuf_setlen(ptr noundef nonnull %1, i64 noundef %i.b)
   br label %bb.h
 
-bb.g:                                             ; preds = %.tail
+bb.g:                                             ; preds = %bb.e, %sub_1
   %i.v = load i64, ptr %2, align 8, !tbaa !22     ; 2 uses
   %.not.i.i = icmp eq i64 %i.v, 0
   %.neg.i = add nuw i64 %i.o, 1                   ; 2 uses
@@ -265,7 +255,7 @@ bb.h:                                             ; preds = %strbuf_addch.exit, 
   call void @strbuf_insert(ptr noundef nonnull %1, i64 noundef %i.b, ptr noundef %i.ae, i64 noundef %i.af) #20
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.e, %bb.d
+bb.i:                                             ; preds = %bb.e, %bb.h, %bb.d
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.ah = call ptr @getenv(ptr noundef nonnull @.str.9) #20 ; 3 uses
   %.not.i29 = icmp eq ptr %i.ah, null

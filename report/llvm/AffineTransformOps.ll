@@ -205,7 +205,7 @@ _ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_conver
   %i.be = load i32, ptr %i.bd, align 4
   %i.bf = and i32 %i.be, 8388608
   %.not.i.i.i.i31 = icmp eq i32 %i.bf, 0
-  br i1 %.not.i.i.i.i31, label %_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit37, label %_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit, !prof !38
+  br i1 %.not.i.i.i.i31, label %bb.k, label %_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit, !prof !38
 
 _ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit: ; preds = %_ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_convertibleIRT0_RNS_5ValueEEE5valuentsr3std14is_convertibleIS5_RNS_4TypeEEE5valuentsr3std14is_convertibleIS5_RNS_9AttributeEEE5valuentsr3std14is_convertibleIS5_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS5_RN4llvm7APFloatEEE5valuentsr4llvm9is_one_ofIS4_bfdEE5valueES4_E4typeELPS2_0EvEERT_SL_RKS4_.exit
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bc, i64 68
@@ -218,19 +218,15 @@ bb.j:                                             ; preds = %_ZN4mlir9transform2
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !71
   %i.bl = zext i32 %i.bh to i64
   %i.bm = add nsw i64 %i.bl, -1
-  br label %_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit37
+  br label %bb.k
 
-_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit37: ; preds = %_ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_convertibleIRT0_RNS_5ValueEEE5valuentsr3std14is_convertibleIS5_RNS_4TypeEEE5valuentsr3std14is_convertibleIS5_RNS_9AttributeEEE5valuentsr3std14is_convertibleIS5_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS5_RN4llvm7APFloatEEE5valuentsr4llvm9is_one_ofIS4_bfdEE5valueES4_E4typeELPS2_0EvEERT_SL_RKS4_.exit, %bb.j
-  %.narrow.i.i33 = phi i64 [ %i.bm, %bb.j ], [ -1, %_ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_convertibleIRT0_RNS_5ValueEEE5valuentsr3std14is_convertibleIS5_RNS_4TypeEEE5valuentsr3std14is_convertibleIS5_RNS_9AttributeEEE5valuentsr3std14is_convertibleIS5_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS5_RN4llvm7APFloatEEE5valuentsr4llvm9is_one_ofIS4_bfdEE5valueES4_E4typeELPS2_0EvEERT_SL_RKS4_.exit ] ; 3 uses
+bb.k:                                             ; preds = %bb.j, %_ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_convertibleIRT0_RNS_5ValueEEE5valuentsr3std14is_convertibleIS5_RNS_4TypeEEE5valuentsr3std14is_convertibleIS5_RNS_9AttributeEEE5valuentsr3std14is_convertibleIS5_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS5_RN4llvm7APFloatEEE5valuentsr4llvm9is_one_ofIS4_bfdEE5valueES4_E4typeELPS2_0EvEERT_SL_RKS4_.exit
+  %.narrow.i.i33 = phi i64 [ %i.bm, %bb.j ], [ -1, %_ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_convertibleIRT0_RNS_5ValueEEE5valuentsr3std14is_convertibleIS5_RNS_4TypeEEE5valuentsr3std14is_convertibleIS5_RNS_9AttributeEEE5valuentsr3std14is_convertibleIS5_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS5_RN4llvm7APFloatEEE5valuentsr4llvm9is_one_ofIS4_bfdEE5valueES4_E4typeELPS2_0EvEERT_SL_RKS4_.exit ] ; 2 uses
   %.sroa.0.0.i.i.i.i.i34 = phi ptr [ %i.bk, %bb.j ], [ null, %_ZN4mlirlsINS_12OpAsmPrinterEA2_cTnPNSt9enable_ifIXaaaaaaaaaantsr3std14is_convertibleIRT0_RNS_5ValueEEE5valuentsr3std14is_convertibleIS5_RNS_4TypeEEE5valuentsr3std14is_convertibleIS5_RNS_9AttributeEEE5valuentsr3std14is_convertibleIS5_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS5_RN4llvm7APFloatEEE5valuentsr4llvm9is_one_ofIS4_bfdEE5valueES4_E4typeELPS2_0EvEERT_SL_RKS4_.exit ] ; 2 uses
   %9 = load ptr, ptr %1, align 8, !tbaa !103
   %10 = getelementptr inbounds nuw i8, ptr %9, i64 16
   %11 = load ptr, ptr %10, align 8
   %12 = tail call noundef nonnull align 8 dereferenceable(48) ptr %11(ptr noundef nonnull align 8 dereferenceable(16) %1) #24, !inline_history !562 ; 3 uses
-  %13 = icmp eq i64 %.narrow.i.i33, 0
-  br i1 %13, label %_ZN4mlirlsINS_12OperandRangeETnPNSt9enable_ifIXaasr3std14is_convertibleIRT_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS4_RNS_5ValueEEE5valueES3_E4typeELPS1_0EEERNS_12OpAsmPrinterESD_RKS3_.exit, label %bb.k
-
-bb.k:                                             ; preds = %_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit37
   %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i34, i64 56
   %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i = load ptr, ptr %i.bn, align 8, !tbaa !73
   %i.bo = load ptr, ptr %1, align 8, !tbaa !103
@@ -278,7 +274,7 @@ _ZZN4llvm10interleaveINS_14iterator_rangeINS_6detail27indexed_accessor_range_bas
   %.not.i.i.i.i.i.i = icmp eq i64 %.sroa.3.0.i.i.i.i.i.i, %.narrow.i.i33
   br i1 %.not.i.i.i.i.i.i, label %_ZN4mlirlsINS_12OperandRangeETnPNSt9enable_ifIXaasr3std14is_convertibleIRT_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS4_RNS_5ValueEEE5valueES3_E4typeELPS1_0EEERNS_12OpAsmPrinterESD_RKS3_.exit, label %bb.l, !llvm.loop !564
 
-_ZN4mlirlsINS_12OperandRangeETnPNSt9enable_ifIXaasr3std14is_convertibleIRT_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS4_RNS_5ValueEEE5valueES3_E4typeELPS1_0EEERNS_12OpAsmPrinterESD_RKS3_.exit: ; preds = %_ZZN4llvm10interleaveINS_14iterator_rangeINS_6detail27indexed_accessor_range_baseIN4mlir12OperandRangeEPNS4_9OpOperandENS4_5ValueES8_S8_E8iteratorEEEZNS4_12OpAsmPrinter13printOperandsISA_EEvT_SE_EUlS8_E_NS_11raw_ostreamES8_EEvRKSE_RT1_T0_RKNS_9StringRefEENKUlvE_clEv.exit.i.i.i.i.i.i, %_ZN4mlir9transform26SimplifyBoundedAffineOpsOp16getBoundedValuesEv.exit37, %bb.k
+_ZN4mlirlsINS_12OperandRangeETnPNSt9enable_ifIXaasr3std14is_convertibleIRT_NS_10ValueRangeEEE5valuentsr3std14is_convertibleIS4_RNS_5ValueEEE5valueES3_E4typeELPS1_0EEERNS_12OpAsmPrinterESD_RKS3_.exit: ; preds = %_ZZN4llvm10interleaveINS_14iterator_rangeINS_6detail27indexed_accessor_range_baseIN4mlir12OperandRangeEPNS4_9OpOperandENS4_5ValueES8_S8_E8iteratorEEEZNS4_12OpAsmPrinter13printOperandsISA_EEvT_SE_EUlS8_E_NS_11raw_ostreamES8_EEvRKSE_RT1_T0_RKNS_9StringRefEENKUlvE_clEv.exit.i.i.i.i.i.i, %bb.k
   %i.ch = load ptr, ptr %1, align 8, !tbaa !103
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 16
   %i.cj = load ptr, ptr %i.ci, align 8

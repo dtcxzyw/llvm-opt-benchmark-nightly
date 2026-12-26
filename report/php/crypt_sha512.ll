@@ -31,31 +31,25 @@ sub_0:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #11
-  %i.d = load i8, ptr %1, align 1                 ; 2 uses
-  %6 = zext i8 %i.d to i32
-  %7 = sub nsw i32 36, %6
+  %i.d = load i8, ptr %1, align 1
   %.not758 = icmp eq i8 %i.d, 36
   br i1 %.not758, label %sub_1, label %.tail
 
 sub_1:                                            ; preds = %sub_0
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.f = load i8, ptr %i.e, align 1               ; 2 uses
-  %8 = zext i8 %i.f to i32
-  %9 = sub nsw i32 54, %8
+  %i.f = load i8, ptr %i.e, align 1
   %.not759 = icmp eq i8 %i.f, 54
   br i1 %.not759, label %sub_2, label %.tail
 
 sub_2:                                            ; preds = %sub_1
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.h = load i8, ptr %i.g, align 1
-  %10 = zext i8 %i.h to i32
-  %11 = sub nsw i32 36, %10
+  %6 = icmp eq i8 %i.h, 36
+  %7 = select i1 %6, i64 3, i64 0
   br label %.tail
 
 .tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %12 = phi i32 [ %7, %sub_0 ], [ %9, %sub_1 ], [ %11, %sub_2 ]
-  %13 = icmp eq i32 %12, 0
-  %spec.select.idx = select i1 %13, i64 3, i64 0
+  %spec.select.idx = phi i64 [ 0, %sub_0 ], [ 0, %sub_1 ], [ %7, %sub_2 ]
   %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx ; 4 uses
   %i.i = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %spec.select, ptr noundef nonnull dereferenceable(8) @sha512_rounds_prefix, i64 noundef 7) #12
   %i.j = icmp eq i32 %i.i, 0

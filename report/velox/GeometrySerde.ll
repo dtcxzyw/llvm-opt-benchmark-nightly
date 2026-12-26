@@ -204,7 +204,7 @@ bb.a:
   %i.d = load ptr, ptr %1, align 8, !tbaa !47     ; 2 uses
   %i.e = sext i32 %i.c to i64
   %i.f = getelementptr inbounds i8, ptr %i.d, i64 %i.e
-  %i.g = load i32, ptr %i.f, align 4, !tbaa !67   ; 9 uses
+  %i.g = load i32, ptr %i.f, align 4, !tbaa !67   ; 7 uses
   %i.h = add i32 %i.b, 40                         ; 2 uses
   store i32 %i.h, ptr %i.a, align 8, !tbaa !48
   %i.i = sext i32 %i.g to i64                     ; 12 uses
@@ -270,7 +270,7 @@ bb.g:                                             ; preds = %bb.a
 
 _ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.g
   %i.y = shl nuw nsw i64 %i.i, 3                  ; 7 uses
-  %i.z = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #19 ; 14 uses
+  %i.z = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #19 ; 13 uses
   store i64 0, ptr %i.z, align 8, !tbaa !82
   %i.aa = add nsw i64 %i.i, -1                    ; 9 uses
   %i.ab = icmp eq i64 %i.aa, 0                    ; 2 uses
@@ -425,11 +425,11 @@ vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.p
 
 _ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i53: ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
   %i.cm = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #19
-          to label %.noexc60 unwind label %bb.i   ; 10 uses
+          to label %.noexc60 unwind label %bb.i   ; 9 uses
 
 .noexc60:                                         ; preds = %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i53
   store i64 0, ptr %i.cm, align 8, !tbaa !82
-  br i1 %i.ab, label %_ZNSt6vectorImSaImEEC2EmRKS0_.exit61.thread, label %_ZNSt6vectorImSaImEEC2EmRKS0_.exit61
+  br i1 %i.ab, label %_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i, label %bb.h
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph
   %.033131 = phi i64 [ %i.db, %vec.epilog.scalar.ph ], [ %.033131.unr, %vec.epilog.scalar.ph.prol.loopexit ] ; 3 uses
@@ -455,24 +455,10 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %exitcond.not.1 = icmp eq i64 %i.db, %i.i
   br i1 %exitcond.not.1, label %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i53, label %vec.epilog.scalar.ph, !llvm.loop !173
 
-_ZNSt6vectorImSaImEEC2EmRKS0_.exit61:             ; preds = %.noexc60
+bb.h:                                             ; preds = %.noexc60
   %10 = getelementptr i8, ptr %i.cm, i64 8
   %.idx.i.i.i.i.i.i.i56 = shl nuw nsw i64 %i.aa, 3
   tail call void @llvm.memset.p0.i64(ptr align 8 %10, i8 0, i64 %.idx.i.i.i.i.i.i.i56, i1 false), !tbaa !82
-  %.not = icmp eq i32 %i.g, 1
-  br i1 %.not, label %_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i, label %bb.h
-
-_ZNSt6vectorImSaImEEC2EmRKS0_.exit61.thread:      ; preds = %.noexc60
-  %.not167 = icmp eq i32 %i.g, 1
-  br i1 %.not167, label %_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i, label %.thread
-
-.thread:                                          ; preds = %_ZNSt6vectorImSaImEEC2EmRKS0_.exit61.thread
-  %11 = getelementptr inbounds nuw i8, ptr %i.z, i64 8
-  %12 = load i64, ptr %11, align 8, !tbaa !82
-  store i64 %12, ptr %i.cm, align 8, !tbaa !82
-  br label %_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i
-
-bb.h:                                             ; preds = %_ZNSt6vectorImSaImEEC2EmRKS0_.exit61
   %i.dc = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   %i.dd = load i64, ptr %i.dc, align 8, !tbaa !82 ; 3 uses
   store i64 %i.dd, ptr %i.cm, align 8, !tbaa !82
@@ -550,7 +536,7 @@ bb.i:                                             ; preds = %_ZNSt6vectorImSaImE
   %exitcond141.not = icmp eq i64 %i.eb, %i.aa
   br i1 %exitcond141.not, label %_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i, label %.lr.ph, !llvm.loop !175
 
-_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i: ; preds = %.lr.ph, %middle.block209, %.thread, %_ZNSt6vectorImSaImEEC2EmRKS0_.exit61.thread, %bb.h, %_ZNSt6vectorImSaImEEC2EmRKS0_.exit61
+_ZNSt12_Vector_baseISt10unique_ptrIN4geos4geom10LineStringESt14default_deleteIS3_EESaIS6_EE11_M_allocateEm.exit.i: ; preds = %.lr.ph, %middle.block209, %.noexc60, %bb.h
   %i.eg = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %i.aa
   %i.eh = load i64, ptr %i.eg, align 8, !tbaa !82
   %i.ei = sub i64 %i.n, %i.eh
@@ -953,7 +939,7 @@ bb.a:
   %i.d = load ptr, ptr %1, align 8, !tbaa !47     ; 2 uses
   %i.e = sext i32 %i.c to i64
   %i.f = getelementptr inbounds i8, ptr %i.d, i64 %i.e
-  %i.g = load i32, ptr %i.f, align 4, !tbaa !67   ; 9 uses
+  %i.g = load i32, ptr %i.f, align 4, !tbaa !67   ; 7 uses
   %i.h = add i32 %i.b, 40                         ; 2 uses
   store i32 %i.h, ptr %i.a, align 8, !tbaa !48
   %i.i = sext i32 %i.g to i64                     ; 11 uses
@@ -1019,7 +1005,7 @@ bb.g:                                             ; preds = %bb.a
 
 _ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.g
   %i.y = shl nuw nsw i64 %i.i, 3                  ; 6 uses
-  %i.z = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #19 ; 14 uses
+  %i.z = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #19 ; 13 uses
   store i64 0, ptr %i.z, align 8, !tbaa !82
   %i.aa = add nsw i64 %i.i, -1                    ; 9 uses
   %i.ab = icmp eq i64 %i.aa, 0                    ; 2 uses
@@ -1174,11 +1160,11 @@ vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.p
 
 _ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i65: ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
   %i.cm = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #19
-          to label %.noexc72 unwind label %bb.i   ; 10 uses
+          to label %.noexc72 unwind label %bb.i   ; 9 uses
 
 .noexc72:                                         ; preds = %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i65
   store i64 0, ptr %i.cm, align 8, !tbaa !82
-  br i1 %i.ab, label %_ZNSt6vectorImSaImEEC2EmRKS0_.exit73.thread, label %_ZNSt6vectorImSaImEEC2EmRKS0_.exit73
+  br i1 %i.ab, label %.loopexit223, label %bb.h
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph
   %.035237 = phi i64 [ %i.db, %vec.epilog.scalar.ph ], [ %.035237.unr, %vec.epilog.scalar.ph.prol.loopexit ] ; 3 uses
@@ -1204,24 +1190,10 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %exitcond.not.1 = icmp eq i64 %i.db, %i.i
   br i1 %exitcond.not.1, label %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i65, label %vec.epilog.scalar.ph, !llvm.loop !228
 
-_ZNSt6vectorImSaImEEC2EmRKS0_.exit73:             ; preds = %.noexc72
+bb.h:                                             ; preds = %.noexc72
   %14 = getelementptr i8, ptr %i.cm, i64 8
   %.idx.i.i.i.i.i.i.i68 = shl nuw nsw i64 %i.aa, 3
   tail call void @llvm.memset.p0.i64(ptr align 8 %14, i8 0, i64 %.idx.i.i.i.i.i.i.i68, i1 false), !tbaa !82
-  %.not = icmp eq i32 %i.g, 1
-  br i1 %.not, label %.loopexit223, label %bb.h
-
-_ZNSt6vectorImSaImEEC2EmRKS0_.exit73.thread:      ; preds = %.noexc72
-  %.not315 = icmp eq i32 %i.g, 1
-  br i1 %.not315, label %.loopexit223, label %.thread
-
-.thread:                                          ; preds = %_ZNSt6vectorImSaImEEC2EmRKS0_.exit73.thread
-  %15 = getelementptr inbounds nuw i8, ptr %i.z, i64 8
-  %16 = load i64, ptr %15, align 8, !tbaa !82
-  store i64 %16, ptr %i.cm, align 8, !tbaa !82
-  br label %.loopexit223
-
-bb.h:                                             ; preds = %_ZNSt6vectorImSaImEEC2EmRKS0_.exit73
   %i.dc = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   %i.dd = load i64, ptr %i.dc, align 8, !tbaa !82 ; 3 uses
   store i64 %i.dd, ptr %i.cm, align 8, !tbaa !82
@@ -1299,7 +1271,7 @@ bb.i:                                             ; preds = %_ZNSt6vectorImSaImE
   %exitcond264.not = icmp eq i64 %i.eb, %i.aa
   br i1 %exitcond264.not, label %.loopexit223, label %.lr.ph, !llvm.loop !230
 
-.loopexit223:                                     ; preds = %.lr.ph, %middle.block381, %.thread, %_ZNSt6vectorImSaImEEC2EmRKS0_.exit73.thread, %bb.h, %_ZNSt6vectorImSaImEEC2EmRKS0_.exit73
+.loopexit223:                                     ; preds = %.lr.ph, %middle.block381, %.noexc72, %bb.h
   %i.eg = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %i.aa
   %i.eh = load i64, ptr %i.eg, align 8, !tbaa !82
   %i.ei = sub i64 %i.n, %i.eh

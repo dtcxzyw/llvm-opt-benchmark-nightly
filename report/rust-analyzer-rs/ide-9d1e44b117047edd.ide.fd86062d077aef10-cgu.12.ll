@@ -204,16 +204,15 @@ _RINvXs8q_Cs8Xq8PKFYOms_3hirNtB7_12GenericParamNtNtCshzWfHUSfYae_4core4hash4Hash
   %i.dl = add i64 %i.c, %i.dk
   %i.dm = mul i64 %i.dl, -1065810590584100411
   %i.dn = load i32, ptr %i.dj, align 8, !range !46, !alias.scope !1588, !noalias !1580, !noundef !17 ; 2 uses
-  %2 = icmp samesign ugt i32 %i.dn, 2
+  %2 = icmp samesign ult i32 %i.dn, 3             ; 2 uses
   %i.do = zext nneg i32 %i.dn to i64              ; 2 uses
   %i.dp = add nsw i64 %i.do, -2
-  %i.dq = select i1 %2, i64 %i.dp, i64 0          ; 2 uses
+  %i.dq = select i1 %2, i64 0, i64 %i.dp
   %i.dr = add i64 %i.dq, %i.dm
   %i.ds = mul i64 %i.dr, -1065810590584100411     ; 2 uses
-  %3 = icmp eq i64 %i.dq, 0
   %i.dt = add i64 %i.ds, %i.do
   %i.du = mul i64 %i.dt, -1065810590584100411
-  %.sink2.i3.i.i.i = select i1 %3, i64 %i.du, i64 %i.ds
+  %.sink2.i3.i.i.i = select i1 %2, i64 %i.du, i64 %i.ds
   %i.dv = load i64, ptr %i.di, align 4, !alias.scope !1588, !noalias !1580
   %i.dw = add i64 %.sink2.i3.i.i.i, %i.dv
   %i.dx = mul i64 %i.dw, -1065810590584100411
@@ -238,16 +237,15 @@ bb.q:                                             ; preds = %bb.a
   ]
 
 _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECslLuZgPVt6hg_3ide.exit.i5.i.i: ; preds = %bb.q
-  %4 = icmp samesign ugt i32 %i.ei, 2
+  %3 = icmp samesign ult i32 %i.ei, 3             ; 2 uses
   %i.ej = zext nneg i32 %i.ei to i64              ; 2 uses
   %i.ek = add nsw i64 %i.ej, -2
-  %i.el = select i1 %4, i64 %i.ek, i64 0          ; 2 uses
+  %i.el = select i1 %3, i64 0, i64 %i.ek
   %i.em = add i64 %i.el, %i.eg
   %i.en = mul i64 %i.em, -1065810590584100411     ; 2 uses
-  %5 = icmp eq i64 %i.el, 0
   %i.eo = add i64 %i.en, %i.ej
   %i.ep = mul i64 %i.eo, -1065810590584100411
-  %.sink2.i.i.i.i = select i1 %5, i64 %i.ep, i64 %i.en
+  %.sink2.i.i.i.i = select i1 %3, i64 %i.ep, i64 %i.en
   br label %_RINvXs8Y_CsileJQcQObtj_7hir_defNtB7_22ExpressionStoreOwnerIdNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECslLuZgPVt6hg_3ide.exit.i.i
 
 bb.r:                                             ; preds = %bb.q
@@ -304,16 +302,15 @@ bb.t:                                             ; preds = %bb.a
   ]
 
 _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECslLuZgPVt6hg_3ide.exit.i9.i.i: ; preds = %bb.t
-  %6 = icmp samesign ugt i32 %i.fx, 2
+  %4 = icmp samesign ult i32 %i.fx, 3             ; 2 uses
   %i.fy = zext nneg i32 %i.fx to i64              ; 2 uses
   %i.fz = add nsw i64 %i.fy, -2
-  %i.ga = select i1 %6, i64 %i.fz, i64 0          ; 2 uses
+  %i.ga = select i1 %4, i64 0, i64 %i.fz
   %i.gb = add i64 %i.ga, %i.fv
   %i.gc = mul i64 %i.gb, -1065810590584100411     ; 2 uses
-  %7 = icmp eq i64 %i.ga, 0
   %i.gd = add i64 %i.gc, %i.fy
   %i.ge = mul i64 %i.gd, -1065810590584100411
-  %.sink2.i.i10.i.i = select i1 %7, i64 %i.ge, i64 %i.gc
+  %.sink2.i.i10.i.i = select i1 %4, i64 %i.ge, i64 %i.gc
   br label %_RINvXs8Y_CsileJQcQObtj_7hir_defNtB7_22ExpressionStoreOwnerIdNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECslLuZgPVt6hg_3ide.exit12.i.i
 
 bb.u:                                             ; preds = %bb.t
@@ -415,16 +412,15 @@ bb.aa:                                            ; preds = %bb.a
   ]
 
 _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECslLuZgPVt6hg_3ide.exit.i15.i.i: ; preds = %bb.aa
-  %8 = icmp samesign ugt i32 %i.ip, 2
+  %5 = icmp samesign ult i32 %i.ip, 3             ; 2 uses
   %i.iq = zext nneg i32 %i.ip to i64              ; 2 uses
   %i.ir = add nsw i64 %i.iq, -2
-  %i.is = select i1 %8, i64 %i.ir, i64 0          ; 2 uses
+  %i.is = select i1 %5, i64 0, i64 %i.ir
   %i.it = add i64 %i.is, %i.in
   %i.iu = mul i64 %i.it, -1065810590584100411     ; 2 uses
-  %9 = icmp eq i64 %i.is, 0
   %i.iv = add i64 %i.iu, %i.iq
   %i.iw = mul i64 %i.iv, -1065810590584100411
-  %.sink2.i.i16.i.i = select i1 %9, i64 %i.iw, i64 %i.iu
+  %.sink2.i.i16.i.i = select i1 %5, i64 %i.iw, i64 %i.iu
   br label %_RINvXs8Y_CsileJQcQObtj_7hir_defNtB7_22ExpressionStoreOwnerIdNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECslLuZgPVt6hg_3ide.exit18.i.i
 
 bb.ab:                                            ; preds = %bb.aa
@@ -827,16 +823,14 @@ bb.ad:                                            ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1863)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1864)
   %i.fm = load i32, ptr %i.fl, align 4, !range !46, !alias.scope !1865, !noalias !1826, !noundef !17 ; 2 uses
-  %2 = icmp samesign ugt i32 %i.fm, 2
+  %2 = icmp samesign ult i32 %i.fm, 3             ; 2 uses
   %i.fn = zext nneg i32 %i.fm to i64              ; 2 uses
-  %3 = add nsw i64 %i.fn, -2
-  %4 = select i1 %2, i64 %3, i64 0                ; 2 uses
-  %i.fo = mul nsw i64 %4, -1065810590584100411
-  %i.fp = add nsw i64 %i.fo, -2037443161950214568 ; 2 uses
-  %5 = icmp eq i64 %4, 0
-  %i.fq = add nsw i64 %i.fp, %i.fn
+  %i.fo = mul nsw i64 %i.fn, -1065810590584100411
+  %i.fp = add nsw i64 %i.fo, 94178019217986254    ; 2 uses
+  %3 = select i1 %2, i64 -2037443161950214568, i64 %i.fp
+  %i.fq = add nsw i64 %3, %i.fn
   %i.fr = mul i64 %i.fq, -1065810590584100411
-  %.sink2.i.i.i.i.i = select i1 %5, i64 %i.fr, i64 %i.fp
+  %.sink2.i.i.i.i.i = select i1 %2, i64 %i.fr, i64 %i.fp
   %i.fs = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ft = load i64, ptr %i.fs, align 8, !alias.scope !1865, !noalias !1826
   %i.fu = add i64 %.sink2.i.i.i.i.i, %i.ft

@@ -205,29 +205,21 @@ bb.gs:                                            ; preds = %bb.gp
   br i1 %.not580, label %sub_0, label %bb.gx
 
 sub_0:                                            ; preds = %bb.gs
-  %i.tq = load i8, ptr %4, align 1                ; 2 uses
-  %7 = zext i8 %i.tq to i32
-  %8 = sub nsw i32 78, %7
+  %i.tq = load i8, ptr %4, align 1
   %.not770 = icmp eq i8 %i.tq, 78
-  br i1 %.not770, label %sub_1, label %.tail
+  br i1 %.not770, label %sub_1, label %bb.gv
 
 sub_1:                                            ; preds = %sub_0
   %i.tr = getelementptr inbounds nuw i8, ptr %4, i64 1
   %i.ts = load i8, ptr %i.tr, align 1
-  %9 = zext i8 %i.ts to i32
-  %10 = sub nsw i32 0, %9
-  br label %.tail
+  %7 = icmp eq i8 %i.ts, 0
+  br i1 %7, label %bb.gt, label %bb.gv
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %11 = phi i32 [ %8, %sub_0 ], [ %10, %sub_1 ]
-  %12 = icmp eq i32 %11, 0
-  %13 = getelementptr inbounds nuw i8, ptr %6, i64 1800 ; 2 uses
-  %14 = getelementptr inbounds nuw i8, ptr %6, i64 1784 ; 4 uses
-  br i1 %12, label %bb.gt, label %bb.gv
-
-bb.gt:                                            ; preds = %.tail
-  store double 1.000000e+00, ptr %13, align 8, !tbaa !202
-  %i.tt = load double, ptr %14, align 8, !tbaa !203 ; 4 uses
+bb.gt:                                            ; preds = %sub_1
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 1800
+  store double 1.000000e+00, ptr %8, align 8, !tbaa !202
+  %9 = getelementptr inbounds nuw i8, ptr %6, i64 1784 ; 2 uses
+  %i.tt = load double, ptr %9, align 8, !tbaa !203 ; 4 uses
   %i.tu = fcmp uno double %i.tt, 0.000000e+00
   br i1 %i.tu, label %bb.id, label %bb.gu
 
@@ -235,12 +227,14 @@ bb.gu:                                            ; preds = %bb.gt
   %i.tv = fcmp reassoc nsz arcp contract afn ogt double %i.tt, 0.000000e+00
   %i.tw = fneg reassoc nsz arcp contract afn double %i.tt
   %i.tx = select reassoc nsz arcp contract afn i1 %i.tv, double %i.tt, double %i.tw
-  store double %i.tx, ptr %14, align 8, !tbaa !203
+  store double %i.tx, ptr %9, align 8, !tbaa !203
   br label %bb.id
 
-bb.gv:                                            ; preds = %.tail
-  store double -1.000000e+00, ptr %13, align 8, !tbaa !202
-  %i.ty = load double, ptr %14, align 8, !tbaa !203 ; 4 uses
+bb.gv:                                            ; preds = %sub_0, %sub_1
+  %10 = getelementptr inbounds nuw i8, ptr %6, i64 1800
+  store double -1.000000e+00, ptr %10, align 8, !tbaa !202
+  %11 = getelementptr inbounds nuw i8, ptr %6, i64 1784 ; 2 uses
+  %i.ty = load double, ptr %11, align 8, !tbaa !203 ; 4 uses
   %i.tz = fcmp uno double %i.ty, 0.000000e+00
   br i1 %i.tz, label %bb.id, label %bb.gw
 
@@ -248,7 +242,7 @@ bb.gw:                                            ; preds = %bb.gv
   %i.ua = fcmp reassoc nsz arcp contract afn olt double %i.ty, 0.000000e+00
   %i.ub = fneg reassoc nsz arcp contract afn double %i.ty
   %i.uc = select reassoc nsz arcp contract afn i1 %i.ua, double %i.ty, double %i.ub
-  store double %i.uc, ptr %14, align 8, !tbaa !203
+  store double %i.uc, ptr %11, align 8, !tbaa !203
   br label %bb.id
 
 bb.gx:                                            ; preds = %bb.gs
@@ -257,29 +251,21 @@ bb.gx:                                            ; preds = %bb.gs
   br i1 %.not581, label %sub_0707, label %bb.hi
 
 sub_0707:                                         ; preds = %bb.gx
-  %i.ue = load i8, ptr %4, align 1                ; 2 uses
-  %15 = zext i8 %i.ue to i32
-  %16 = sub nsw i32 69, %15
+  %i.ue = load i8, ptr %4, align 1
   %.not769 = icmp eq i8 %i.ue, 69
-  br i1 %.not769, label %sub_1708, label %.tail706
+  br i1 %.not769, label %sub_1708, label %bb.hd
 
 sub_1708:                                         ; preds = %sub_0707
   %i.uf = getelementptr inbounds nuw i8, ptr %4, i64 1
   %i.ug = load i8, ptr %i.uf, align 1
-  %17 = zext i8 %i.ug to i32
-  %18 = sub nsw i32 0, %17
-  br label %.tail706
+  %12 = icmp eq i8 %i.ug, 0
+  br i1 %12, label %bb.gy, label %bb.hd
 
-.tail706:                                         ; preds = %sub_0707, %sub_1708
-  %19 = phi i32 [ %16, %sub_0707 ], [ %18, %sub_1708 ]
-  %20 = icmp eq i32 %19, 0
-  %21 = getelementptr inbounds nuw i8, ptr %6, i64 1808 ; 2 uses
-  %22 = getelementptr inbounds nuw i8, ptr %6, i64 1792 ; 4 uses
-  br i1 %20, label %bb.gy, label %bb.hd
-
-bb.gy:                                            ; preds = %.tail706
-  store double 1.000000e+00, ptr %21, align 8, !tbaa !204
-  %i.uh = load double, ptr %22, align 8, !tbaa !205 ; 3 uses
+bb.gy:                                            ; preds = %sub_1708
+  %13 = getelementptr inbounds nuw i8, ptr %6, i64 1808
+  store double 1.000000e+00, ptr %13, align 8, !tbaa !204
+  %14 = getelementptr inbounds nuw i8, ptr %6, i64 1792 ; 2 uses
+  %i.uh = load double, ptr %14, align 8, !tbaa !205 ; 3 uses
   %i.ui = fcmp uno double %i.uh, 0.000000e+00
   br i1 %i.ui, label %bb.id, label %bb.gz
 
@@ -298,12 +284,14 @@ bb.hb:                                            ; preds = %bb.gz
 
 bb.hc:                                            ; preds = %bb.hb, %bb.ha
   %i.un = phi reassoc nsz arcp contract afn double [ %i.ul, %bb.ha ], [ %i.um, %bb.hb ]
-  store double %i.un, ptr %22, align 8, !tbaa !205
+  store double %i.un, ptr %14, align 8, !tbaa !205
   br label %bb.id
 
-bb.hd:                                            ; preds = %.tail706
-  store double -1.000000e+00, ptr %21, align 8, !tbaa !204
-  %i.uo = load double, ptr %22, align 8, !tbaa !205 ; 3 uses
+bb.hd:                                            ; preds = %sub_0707, %sub_1708
+  %15 = getelementptr inbounds nuw i8, ptr %6, i64 1808
+  store double -1.000000e+00, ptr %15, align 8, !tbaa !204
+  %16 = getelementptr inbounds nuw i8, ptr %6, i64 1792 ; 2 uses
+  %i.uo = load double, ptr %16, align 8, !tbaa !205 ; 3 uses
   %i.up = fcmp uno double %i.uo, 0.000000e+00
   br i1 %i.up, label %bb.id, label %bb.he
 
@@ -322,7 +310,7 @@ bb.hg:                                            ; preds = %bb.he
 
 bb.hh:                                            ; preds = %bb.hg, %bb.hf
   %i.uu = phi reassoc nsz arcp contract afn double [ %i.us, %bb.hf ], [ %i.ut, %bb.hg ]
-  store double %i.uu, ptr %22, align 8, !tbaa !205
+  store double %i.uu, ptr %16, align 8, !tbaa !205
   br label %bb.id
 
 bb.hi:                                            ; preds = %bb.gx

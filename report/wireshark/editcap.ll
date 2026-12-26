@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %bb.k
   br i1 %.not501, label %bb.v, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.bm = load i8, ptr %i.bl, align 1             ; 3 uses
+  %i.bm = load i8, ptr %i.bl, align 1             ; 2 uses
   %.not502 = icmp eq i8 %i.bm, 0
   br i1 %.not502, label %bb.v, label %bb.o
 
@@ -220,32 +220,22 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not.1.i, label %lookup_secrets_type.exit, label %sub_0
 
 sub_0:                                            ; preds = %bb.p
-  %13 = zext i8 %i.bm to i32
-  %14 = sub nsw i32 119, %13
   %.not1056 = icmp eq i8 %i.bm, 119
-  br i1 %.not1056, label %sub_1, label %.tail
+  br i1 %.not1056, label %sub_1, label %bb.q
 
 sub_1:                                            ; preds = %sub_0
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bl, i64 1
-  %i.bq = load i8, ptr %i.bp, align 1             ; 2 uses
-  %15 = zext i8 %i.bq to i32
-  %16 = sub nsw i32 103, %15
+  %i.bq = load i8, ptr %i.bp, align 1
   %.not1057 = icmp eq i8 %i.bq, 103
-  br i1 %.not1057, label %sub_2, label %.tail
+  br i1 %.not1057, label %sub_2, label %bb.q
 
 sub_2:                                            ; preds = %sub_1
   %i.br = getelementptr inbounds nuw i8, ptr %i.bl, i64 2
   %i.bs = load i8, ptr %i.br, align 1
-  %17 = zext i8 %i.bs to i32
-  %18 = sub nsw i32 0, %17
-  br label %.tail
+  %13 = icmp eq i8 %i.bs, 0
+  br i1 %13, label %lookup_secrets_type.exit, label %bb.q
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %19 = phi i32 [ %14, %sub_0 ], [ %16, %sub_1 ], [ %18, %sub_2 ]
-  %.not.2.i = icmp eq i32 %19, 0
-  br i1 %.not.2.i, label %lookup_secrets_type.exit, label %bb.q
-
-bb.q:                                             ; preds = %.tail
+bb.q:                                             ; preds = %sub_1, %sub_0, %sub_2
   %i.bt = call i32 @strcmp(ptr noundef dereferenceable(6) @.str.96, ptr noundef nonnull readonly dereferenceable(1) %i.bl) #19
   %.not.3.i = icmp eq i32 %i.bt, 0
   br i1 %.not.3.i, label %lookup_secrets_type.exit, label %bb.r
@@ -259,8 +249,8 @@ lookup_secrets_type.exit.thread:                  ; preds = %bb.r
   store i32 0, ptr %i.y, align 4
   br label %.loopexit666
 
-lookup_secrets_type.exit:                         ; preds = %bb.o, %bb.p, %.tail, %bb.q, %bb.r
-  %.lcssa.i = phi ptr [ @secrets_types, %bb.o ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 16), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 32), %.tail ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 48), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 64), %bb.r ]
+lookup_secrets_type.exit:                         ; preds = %bb.o, %bb.p, %sub_2, %bb.q, %bb.r
+  %.lcssa.i = phi ptr [ @secrets_types, %bb.o ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 16), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 32), %sub_2 ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 48), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @secrets_types, i64 64), %bb.r ]
   %i.bv = getelementptr i8, ptr %.lcssa.i, i64 8
   %i.bw = load i32, ptr %i.bv, align 8            ; 2 uses
   store i32 %i.bw, ptr %i.y, align 4

@@ -205,13 +205,12 @@ bb.i:                                             ; preds = %BIGNUM_DIGITS.exit
   br i1 %i.al, label %bb.n, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %1 = icmp sgt i64 %i.ak, 54                     ; 2 uses
+  %1 = icmp slt i64 %i.ak, 55                     ; 2 uses
   %i.am = add nsw i64 %i.ak, -54                  ; 2 uses
   %i.an = lshr i64 %i.am, 5
-  %.051 = select i1 %1, i64 %i.an, i64 0          ; 5 uses
-  %.050 = select i1 %1, i64 %i.am, i64 0          ; 2 uses
+  %.050 = select i1 %1, i64 0, i64 %i.an          ; 5 uses
   %i.ao = add i64 %.0.i6671, -1                   ; 3 uses
-  %i.ap = icmp sgt i64 %i.ao, %.051
+  %i.ap = icmp sgt i64 %i.ao, %.050
   br i1 %i.ap, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.j, %.lr.ph
@@ -222,19 +221,18 @@ bb.j:                                             ; preds = %bb.i
   %i.at = uitofp i32 %i.as to double
   %i.au = tail call double @llvm.fmuladd.f64(double %.05478, double f0x41F0000000000000, double %i.at) ; 2 uses
   %i.av = add nsw i64 %i.aq, -1                   ; 2 uses
-  %i.aw = icmp samesign ugt i64 %i.av, %.051
+  %i.aw = icmp samesign ugt i64 %i.av, %.050
   br i1 %i.aw, label %.lr.ph, label %._crit_edge, !llvm.loop !395
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.j
   %.054.lcssa = phi double [ 0.000000e+00, %bb.j ], [ %i.au, %.lr.ph ] ; 6 uses
-  %.lcssa = phi i64 [ %i.ao, %bb.j ], [ %.051, %.lr.ph ] ; 3 uses
+  %.lcssa = phi i64 [ %i.ao, %bb.j ], [ %.050, %.lr.ph ] ; 3 uses
   %i.ax = getelementptr [4 x i8], ptr %.0.i68, i64 %.lcssa
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !44 ; 7 uses
-  %.not60 = icmp eq i64 %.050, 0
-  br i1 %.not60, label %.loopexit, label %bb.k
+  br i1 %1, label %.loopexit, label %bb.k
 
 bb.k:                                             ; preds = %._crit_edge
-  %i.az = trunc i64 %.050 to i32
+  %i.az = trunc nuw nsw i64 %i.am to i32
   %i.ba = and i32 %i.az, 31                       ; 2 uses
   %i.bb = shl nuw i32 1, %i.ba                    ; 2 uses
   %i.bc = and i32 %i.ay, %i.bb
@@ -277,11 +275,11 @@ bb.l:                                             ; preds = %bb.k
   %.149 = phi i32 [ %i.ay, %._crit_edge ], [ %i.ay, %bb.k ], [ %i.bm, %.loopexit77 ], [ %i.ay, %.preheader.preheader ], [ %i.ay, %.preheader ]
   %i.bo = uitofp i32 %.149 to double
   %i.bp = tail call double @llvm.fmuladd.f64(double %.3, double f0x41F0000000000000, double %i.bo) ; 2 uses
-  %.not64 = icmp eq i64 %.051, 0
+  %.not64 = icmp eq i64 %.050, 0
   br i1 %.not64, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %.loopexit
-  %.051.tr = trunc nuw nsw i64 %.051 to i32
+  %.051.tr = trunc nuw nsw i64 %.050 to i32
   %i.bq = shl nuw nsw i32 %.051.tr, 5
   %i.br = tail call double @ldexp(double noundef %i.bp, i32 noundef %i.bq) #23, !tbaa !44
   br label %bb.n
@@ -684,7 +682,7 @@ bb.e:                                             ; preds = %rb_num2ll_inline.ex
   br label %rb_num2ll_inline.exit80
 
 rb_num2ll_inline.exit80:                          ; preds = %bb.d, %bb.e
-  %.0.i79 = phi i64 [ %i.i, %bb.d ], [ %i.j, %bb.e ] ; 3 uses
+  %.0.i79 = phi i64 [ %i.i, %bb.d ], [ %i.j, %bb.e ] ; 5 uses
   %i.k = tail call i64 @rb_int_plus(i64 noundef %i.c, i64 noundef %i.d) #23 ; 3 uses
   %i.l = trunc i64 %i.k to i1
   br i1 %i.l, label %bb.f, label %bb.g
@@ -699,9 +697,9 @@ bb.g:                                             ; preds = %rb_num2ll_inline.ex
 
 rb_num2ll_inline.exit82:                          ; preds = %bb.f, %bb.g
   %.0.i81 = phi i64 [ %i.m, %bb.f ], [ %i.n, %bb.g ] ; 3 uses
-  %3 = icmp slt i64 %.0.i79, 0
-  %i.o = sub i64 0, %.0.i79
-  %i.p = select i1 %3, i64 %i.o, i64 0            ; 6 uses
+  %3 = icmp sgt i64 %.0.i79, -1                   ; 2 uses
+  %i.o = sub i64 0, %.0.i79                       ; 4 uses
+  %i.p = select i1 %3, i64 0, i64 %.0.i79
   %i.q = inttoptr i64 %0 to ptr                   ; 5 uses
   %i.r = load i64, ptr %i.q, align 8, !tbaa !96   ; 2 uses
   %i.s = and i64 %i.r, 16384
@@ -946,7 +944,7 @@ bb.ab:                                            ; preds = %bb.l, %bignorm.exit
   br i1 %.not.i93, label %bb.ac, label %bb.aj
 
 bb.ac:                                            ; preds = %bb.ab
-  %4 = sub i64 %.0.i, %i.p                        ; 4 uses
+  %4 = add i64 %i.p, %.0.i                        ; 4 uses
   %i.da = icmp ult i64 %4, 4611686018427387904
   br i1 %i.da, label %bb.ad, label %bb.ae
 
@@ -1062,22 +1060,19 @@ bb.ao:                                            ; preds = %rb_ull2num_inline.e
   %i.es = load ptr, ptr %i.b, align 8, !tbaa !101
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #23
   %i.et = load volatile i64, ptr %i.es, align 8, !tbaa !94 ; 0 uses
-  %.not76 = icmp eq i64 %i.p, 0
-  br i1 %.not76, label %bb.av, label %bb.ap
+  br i1 %3, label %bb.av, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
-  %5 = add i64 %i.p, 4611686018427387904
-  %or.cond.i = icmp sgt i64 %5, -1
-  br i1 %or.cond.i, label %bb.aq, label %bb.ar
+  %5 = icmp samesign ugt i64 %.0.i79, -4611686018427387904
+  br i1 %5, label %bb.aq, label %bb.ar
 
 bb.aq:                                            ; preds = %bb.ap
-  %i.eu = shl nsw i64 %i.p, 1
+  %i.eu = shl nuw nsw i64 %i.o, 1
   %i.ev = or disjoint i64 %i.eu, 1
   br label %rb_ll2num_inline.exit
 
 bb.ar:                                            ; preds = %bb.ap
-  %i.ew = icmp sgt i64 %i.p, -1
-  %.0.i.i.i = call i64 @llvm.abs.i64(i64 range(i64 1, 0) %i.p, i1 false) ; 2 uses
+  %i.ew = icmp sgt i64 %i.o, -1
   %i.ex = load i64, ptr @rb_cInteger, align 8, !tbaa !94
   %i.ey = call fastcc i64 @bignew_1(i64 noundef %i.ex, i64 noundef 2, i32 noundef 1) ; 3 uses
   %i.ez = inttoptr i64 %i.ey to ptr               ; 7 uses
@@ -1088,7 +1083,7 @@ bb.ar:                                            ; preds = %bb.ap
 
 bb.as:                                            ; preds = %bb.ar
   %i.fc = getelementptr i8, ptr %i.ez, i64 16
-  store i64 %.0.i.i.i, ptr %i.fc, align 8
+  store i64 %i.o, ptr %i.fc, align 8
   %i.fd = and i64 %i.fa, -16744449
   %i.fe = or disjoint i64 %i.fd, 65536
   store i64 %i.fe, ptr %i.ez, align 8, !tbaa !96
@@ -1097,7 +1092,7 @@ bb.as:                                            ; preds = %bb.ar
 bb.at:                                            ; preds = %bb.ar
   %i.ff = getelementptr i8, ptr %i.ez, i64 24
   %i.fg = load ptr, ptr %i.ff, align 8, !tbaa !97
-  store i64 %.0.i.i.i, ptr %i.fg, align 4
+  store i64 %i.o, ptr %i.fg, align 4
   %i.fh = getelementptr i8, ptr %i.ez, i64 16
   store i64 2, ptr %i.fh, align 8, !tbaa !97
   br label %rb_ull2big.exit.i.i.i

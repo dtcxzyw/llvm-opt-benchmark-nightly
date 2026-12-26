@@ -204,25 +204,23 @@ hwloc_bitmap_fill.exit:                           ; preds = %hwloc_bitmap_reset_
 
 sub_0:                                            ; preds = %bb.a
   %i.s = load i8, ptr %1, align 1                 ; 2 uses
-  %2 = zext i8 %i.s to i32
-  %3 = sub nsw i32 48, %2
   %.not65 = icmp eq i8 %i.s, 48
   br i1 %.not65, label %sub_1, label %.tail
 
 sub_1:                                            ; preds = %sub_0
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.u = load i8, ptr %i.t, align 1
-  %4 = zext i8 %i.u to i32
-  %5 = sub nsw i32 120, %4
+  %2 = icmp eq i8 %i.u, 120
+  %3 = select i1 %2, i64 2, i64 0                 ; 2 uses
+  %spec.select.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 %3
+  %.pre = load i8, ptr %spec.select.phi.trans.insert, align 1, !tbaa !23
   br label %.tail
 
 .tail:                                            ; preds = %sub_0, %sub_1
-  %6 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ]
-  %.not39 = icmp eq i32 %6, 0
-  %spec.select.idx = select i1 %.not39, i64 2, i64 0
-  %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx ; 2 uses
-  %7 = load i8, ptr %spec.select, align 1, !tbaa !23
-  %i.v = icmp eq i8 %7, 0
+  %4 = phi i8 [ %i.s, %sub_0 ], [ %.pre, %sub_1 ]
+  %.not39 = phi i64 [ 0, %sub_0 ], [ %3, %sub_1 ]
+  %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %.not39
+  %i.v = icmp eq i8 %4, 0
   br i1 %i.v, label %bb.f, label %bb.i
 
 bb.f:                                             ; preds = %.tail

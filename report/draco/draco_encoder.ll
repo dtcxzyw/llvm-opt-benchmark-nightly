@@ -202,7 +202,7 @@ bb.a:
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 80 ; 3 uses
   store i64 0, ptr %i.aa, align 8, !tbaa !15
   store i8 0, ptr %i.z, align 8, !tbaa !16
-  %i.ab = add nsw i32 %0, -1                      ; 2 uses
+  %i.ab = add nsw i32 %0, -1                      ; 3 uses
   %.not145413 = icmp sgt i32 %0, 1
   br i1 %.not145413, label %sub_0.lr.ph, label %._crit_edge.thread
 
@@ -220,57 +220,39 @@ sub_0.lr.ph:                                      ; preds = %bb.a
   br label %sub_0
 
 sub_0:                                            ; preds = %sub_0.lr.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
-  %.0115414 = phi i32 [ 1, %sub_0.lr.ph ], [ %i.gk, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit ] ; 15 uses
+  %.0115414 = phi i32 [ 1, %sub_0.lr.ph ], [ %i.gk, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit ] ; 16 uses
   %i.am = sext i32 %.0115414 to i64
   %i.an = getelementptr inbounds [8 x i8], ptr %1, i64 %i.am
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !59 ; 18 uses
-  %i.ap = load i8, ptr %i.ao, align 1             ; 2 uses
-  %19 = zext i8 %i.ap to i32
-  %20 = sub nsw i32 45, %19                       ; 2 uses
-  %.not415 = icmp eq i8 %i.ap, 45                 ; 2 uses
-  br i1 %.not415, label %sub_1, label %.tail367
+  %i.ap = load i8, ptr %i.ao, align 1
+  %.not415 = icmp eq i8 %i.ap, 45
+  br i1 %.not415, label %sub_1, label %sub_1379.a
 
 sub_1:                                            ; preds = %sub_0
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ao, i64 1
-  %i.ar = load i8, ptr %i.aq, align 1             ; 2 uses
-  %21 = zext i8 %i.ar to i32
-  %22 = sub nsw i32 104, %21
+  %i.ar = load i8, ptr %i.aq, align 1
   %.not416 = icmp eq i8 %i.ar, 104
-  br i1 %.not416, label %sub_2, label %.tail
+  br i1 %.not416, label %sub_2, label %sub_1369
 
 sub_2:                                            ; preds = %sub_1
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 2
   %i.at = load i8, ptr %i.as, align 1
-  %23 = zext i8 %i.at to i32
-  %24 = sub nsw i32 0, %23
-  br label %.tail
+  %19 = icmp eq i8 %i.at, 0
+  br i1 %19, label %bb.b, label %sub_1369
 
-.tail:                                            ; preds = %sub_1, %sub_2
-  %25 = phi i32 [ %24, %sub_2 ], [ %22, %sub_1 ]
-  %.not = icmp eq i32 %25, 0
-  br i1 %.not, label %bb.b, label %sub_1369
-
-sub_1369:                                         ; preds = %.tail
+sub_1369:                                         ; preds = %sub_2, %sub_1
   %i.au = getelementptr inbounds nuw i8, ptr %i.ao, i64 1
-  %i.av = load i8, ptr %i.au, align 1             ; 2 uses
-  %26 = zext i8 %i.av to i32
-  %27 = sub nsw i32 63, %26
+  %i.av = load i8, ptr %i.au, align 1
   %.not418 = icmp eq i8 %i.av, 63
-  br i1 %.not418, label %sub_2370, label %.tail367
+  br i1 %.not418, label %sub_2370, label %sub_1374
 
 sub_2370:                                         ; preds = %sub_1369
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ao, i64 2
   %i.ax = load i8, ptr %i.aw, align 1
-  %28 = zext i8 %i.ax to i32
-  %29 = sub nsw i32 0, %28
-  br label %.tail367
+  %20 = icmp eq i8 %i.ax, 0
+  br i1 %20, label %bb.b, label %sub_1374
 
-.tail367:                                         ; preds = %sub_0, %sub_1369, %sub_2370
-  %30 = phi i32 [ %29, %sub_2370 ], [ %27, %sub_1369 ], [ %20, %sub_0 ]
-  %.not127 = icmp eq i32 %30, 0
-  br i1 %.not127, label %bb.b, label %sub_0373
-
-bb.b:                                             ; preds = %.tail367, %.tail
+bb.b:                                             ; preds = %sub_2370, %sub_2
   call fastcc void @_ZN12_GLOBAL__N_15UsageEv()
   br label %_ZNSt10unique_ptrIN5draco10PointCloudESt14default_deleteIS1_EED2Ev.exit
 
@@ -279,34 +261,23 @@ bb.c:                                             ; preds = %bb.e, %bb.d
           cleanup
   br label %_ZNSt10unique_ptrIN5draco10PointCloudESt14default_deleteIS1_EED2Ev.exit282
 
-sub_0373:                                         ; preds = %.tail367
-  br i1 %.not415, label %sub_1374, label %.tail372.thread
-
-sub_1374:                                         ; preds = %sub_0373
+sub_1374:                                         ; preds = %sub_2370, %sub_1369
   %i.az = getelementptr inbounds nuw i8, ptr %i.ao, i64 1
-  %i.ba = load i8, ptr %i.az, align 1             ; 2 uses
-  %31 = zext i8 %i.ba to i32
-  %32 = sub nsw i32 105, %31
+  %i.ba = load i8, ptr %i.az, align 1
   %.not420 = icmp eq i8 %i.ba, 105
-  br i1 %.not420, label %sub_2375, label %.tail372
+  br i1 %.not420, label %.tail372, label %sub_2375
 
 sub_2375:                                         ; preds = %sub_1374
-  %33 = getelementptr inbounds nuw i8, ptr %i.ao, i64 2
-  %34 = load i8, ptr %33, align 1
-  %35 = zext i8 %34 to i32
-  %36 = sub nsw i32 0, %35
-  br label %.tail372
+  %21 = icmp slt i32 %.0115414, %i.ab
+  br label %sub_2380
 
-.tail372:                                         ; preds = %sub_1374, %sub_2375
-  %37 = phi i32 [ %36, %sub_2375 ], [ %32, %sub_1374 ]
-  %.not128 = icmp eq i32 %37, 0
-  %i.bb = icmp slt i32 %.0115414, %i.ab           ; 3 uses
+.tail372:                                         ; preds = %sub_1374
+  %22 = getelementptr inbounds nuw i8, ptr %i.ao, i64 2
+  %23 = load i8, ptr %22, align 1
+  %.not128 = icmp eq i8 %23, 0
+  %i.bb = icmp slt i32 %.0115414, %i.ab           ; 2 uses
   %or.cond173 = select i1 %.not128, i1 %i.bb, i1 false
-  br i1 %or.cond173, label %bb.d, label %sub_1379.a
-
-.tail372.thread:                                  ; preds = %sub_0373
-  %38 = icmp slt i32 %.0115414, %i.ab
-  br label %.tail377
+  br i1 %or.cond173, label %bb.d, label %sub_2380
 
 bb.d:                                             ; preds = %.tail372
   %i.bc = add nsw i32 %.0115414, 1                ; 2 uses
@@ -318,26 +289,22 @@ bb.d:                                             ; preds = %.tail372
   %i.bi = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.v, i64 noundef 0, i64 noundef %i.bg, ptr noundef nonnull %i.bf, i64 noundef %i.bh)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.c ; 0 uses
 
-sub_1379.a:                                       ; preds = %.tail372
-  %39 = getelementptr inbounds nuw i8, ptr %i.ao, i64 1
-  %40 = load i8, ptr %39, align 1                 ; 2 uses
-  %41 = zext i8 %40 to i32
-  %42 = sub nsw i32 111, %41
-  %.not422 = icmp eq i8 %40, 111
-  br i1 %.not422, label %sub_2380, label %.tail377
+sub_1379.a:                                       ; preds = %sub_0
+  %24 = icmp slt i32 %.0115414, %i.ab
+  br label %bb.f
 
-sub_2380:                                         ; preds = %sub_1379.a
-  %43 = getelementptr inbounds nuw i8, ptr %i.ao, i64 2
-  %44 = load i8, ptr %43, align 1
-  %45 = zext i8 %44 to i32
-  %46 = sub nsw i32 0, %45
-  br label %.tail377
+sub_2380:                                         ; preds = %.tail372, %sub_2375
+  %25 = phi i1 [ %21, %sub_2375 ], [ %i.bb, %.tail372 ] ; 3 uses
+  %26 = getelementptr inbounds nuw i8, ptr %i.ao, i64 1
+  %27 = load i8, ptr %26, align 1
+  %.not422 = icmp eq i8 %27, 111
+  br i1 %.not422, label %.tail377, label %bb.f
 
-.tail377:                                         ; preds = %.tail372.thread, %sub_1379.a, %sub_2380
-  %47 = phi i1 [ %38, %.tail372.thread ], [ %i.bb, %sub_1379.a ], [ %i.bb, %sub_2380 ] ; 7 uses
-  %48 = phi i32 [ %20, %.tail372.thread ], [ %42, %sub_1379.a ], [ %46, %sub_2380 ]
-  %.not129 = icmp eq i32 %48, 0
-  %or.cond174 = select i1 %.not129, i1 %47, i1 false
+.tail377:                                         ; preds = %sub_2380
+  %28 = getelementptr inbounds nuw i8, ptr %i.ao, i64 2
+  %29 = load i8, ptr %28, align 1
+  %.not129 = icmp eq i8 %29, 0
+  %or.cond174 = select i1 %.not129, i1 %25, i1 false
   br i1 %or.cond174, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %.tail377
@@ -350,7 +317,8 @@ bb.e:                                             ; preds = %.tail377
   %i.bp = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.y, i64 noundef 0, i64 noundef %i.bn, ptr noundef nonnull %i.bm, i64 noundef %i.bo)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.c ; 0 uses
 
-bb.f:                                             ; preds = %.tail377
+bb.f:                                             ; preds = %sub_2380, %sub_1379.a, %.tail377
+  %30 = phi i1 [ %25, %.tail377 ], [ %25, %sub_2380 ], [ %24, %sub_1379.a ] ; 6 uses
   %i.bq = call i32 @strcmp(ptr noundef nonnull dereferenceable(13) @.str.4, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not130 = icmp eq i32 %i.bq, 0
   br i1 %.not130, label %bb.g, label %bb.h
@@ -362,7 +330,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.f
   %i.br = call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.5, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not131 = icmp eq i32 %i.br, 0
-  %or.cond175 = select i1 %.not131, i1 %47, i1 false
+  %or.cond175 = select i1 %.not131, i1 %30, i1 false
   br i1 %or.cond175, label %bb.i, label %bb.p
 
 bb.i:                                             ; preds = %bb.h
@@ -458,7 +426,7 @@ bb.o:                                             ; preds = %_ZNSt7__cxx1112basi
 bb.p:                                             ; preds = %bb.h
   %i.co = call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.7, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not132 = icmp eq i32 %i.co, 0
-  %or.cond176 = select i1 %.not132, i1 %47, i1 false
+  %or.cond176 = select i1 %.not132, i1 %30, i1 false
   br i1 %or.cond176, label %bb.q, label %bb.x
 
 bb.q:                                             ; preds = %bb.p
@@ -554,7 +522,7 @@ bb.w:                                             ; preds = %_ZNSt7__cxx1112basi
 bb.x:                                             ; preds = %bb.p
   %i.dl = call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.9, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not134 = icmp eq i32 %i.dl, 0
-  %or.cond177 = select i1 %.not134, i1 %47, i1 false
+  %or.cond177 = select i1 %.not134, i1 %30, i1 false
   br i1 %or.cond177, label %bb.y, label %bb.af
 
 bb.y:                                             ; preds = %bb.x
@@ -650,7 +618,7 @@ bb.ae:                                            ; preds = %_ZNSt7__cxx1112basi
 bb.af:                                            ; preds = %bb.x
   %i.ei = call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.11, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not136 = icmp eq i32 %i.ei, 0
-  %or.cond178 = select i1 %.not136, i1 %47, i1 false
+  %or.cond178 = select i1 %.not136, i1 %30, i1 false
   br i1 %or.cond178, label %bb.ag, label %bb.an
 
 bb.ag:                                            ; preds = %bb.af
@@ -746,7 +714,7 @@ bb.am:                                            ; preds = %_ZNSt7__cxx1112basi
 bb.an:                                            ; preds = %bb.af
   %i.ff = call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.13, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not138 = icmp eq i32 %i.ff, 0
-  %or.cond179 = select i1 %.not138, i1 %47, i1 false
+  %or.cond179 = select i1 %.not138, i1 %30, i1 false
   br i1 %or.cond179, label %bb.ao, label %bb.au
 
 bb.ao:                                            ; preds = %bb.an
@@ -835,7 +803,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit218: ; preds = %bb
 bb.au:                                            ; preds = %bb.an
   %i.ga = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.14, ptr noundef nonnull dereferenceable(1) %i.ao) #19
   %.not140 = icmp eq i32 %i.ga, 0
-  %or.cond180 = select i1 %.not140, i1 %47, i1 false
+  %or.cond180 = select i1 %.not140, i1 %30, i1 false
   br i1 %or.cond180, label %bb.av, label %bb.bc
 
 bb.av:                                            ; preds = %bb.au

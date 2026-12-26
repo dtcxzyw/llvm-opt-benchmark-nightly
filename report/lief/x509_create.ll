@@ -205,18 +205,20 @@ bb.d:                                             ; preds = %bb.c
   ]
 
 sub_0:                                            ; preds = %bb.d
-  %i.m = load i8, ptr %.058206, align 1           ; 6 uses
-  %3 = zext i8 %i.m to i32                        ; 2 uses
-  switch i8 %i.m, label %sub_0177 [
+  %i.m = load i8, ptr %.058206, align 1
+  switch i8 %i.m, label %x509_attr_descr_from_name.exit [
     i8 67, label %.tail.thread
     i8 79, label %.tail172.thread238
+    i8 83, label %sub_1178
+    i8 71, label %.tail184.thread
+    i8 68, label %sub_1190
   ]
 
 .tail.thread:                                     ; preds = %sub_0
   %i.n = getelementptr inbounds nuw i8, ptr %.058206, i64 1
   %i.o = load i8, ptr %i.n, align 1
   %i.p = icmp eq i8 %i.o, 78
-  br i1 %i.p, label %bb.v, label %.tail184
+  br i1 %i.p, label %bb.v, label %x509_attr_descr_from_name.exit
 
 bb.e:                                             ; preds = %bb.d
   %i.q = call i32 @strncmp(ptr noundef nonnull dereferenceable(11) @.str.2, ptr noundef nonnull readonly dereferenceable(1) %.058206, i64 noundef 10) #15
@@ -248,29 +250,18 @@ bb.i:                                             ; preds = %bb.d
   %i.z = getelementptr inbounds nuw i8, ptr %.058206, i64 1
   %i.aa = load i8, ptr %i.z, align 1
   %i.ab = icmp eq i8 %i.aa, 85
-  br i1 %i.ab, label %bb.v, label %.tail184
+  br i1 %i.ab, label %bb.v, label %x509_attr_descr_from_name.exit
 
 bb.j:                                             ; preds = %bb.d
   %i.ac = call i32 @strncmp(ptr noundef nonnull dereferenceable(23) @.str.16, ptr noundef nonnull readonly dereferenceable(1) %.058206, i64 noundef 22) #15
   %i.ad = icmp eq i32 %i.ac, 0
   br i1 %i.ad, label %bb.v, label %x509_attr_descr_from_name.exit
 
-sub_0177:                                         ; preds = %sub_0
-  %4 = sub nsw i32 83, %3                         ; 2 uses
-  %.not214 = icmp eq i8 %i.m, 83                  ; 2 uses
-  br i1 %.not214, label %sub_1178, label %.tail176
-
-sub_1178:                                         ; preds = %sub_0177
+sub_1178:                                         ; preds = %sub_0
   %i.ae = getelementptr inbounds nuw i8, ptr %.058206, i64 1
   %i.af = load i8, ptr %i.ae, align 1
-  %5 = zext i8 %i.af to i32
-  %6 = sub nsw i32 84, %5
-  br label %.tail176
-
-.tail176:                                         ; preds = %sub_0177, %sub_1178
-  %7 = phi i32 [ %4, %sub_0177 ], [ %6, %sub_1178 ]
-  %8 = icmp eq i32 %7, 0
-  br i1 %8, label %bb.v, label %sub_0181
+  %3 = icmp eq i8 %i.af, 84
+  br i1 %3, label %bb.v, label %sub_1182
 
 bb.k:                                             ; preds = %bb.d
   %i.ag = call i32 @strncmp(ptr noundef nonnull dereferenceable(20) @.str.19, ptr noundef nonnull readonly dereferenceable(1) %.058206, i64 noundef 19) #15
@@ -312,35 +303,18 @@ bb.r:                                             ; preds = %bb.d
   %i.av = icmp eq i32 %i.au, 0
   br i1 %i.av, label %bb.v, label %x509_attr_descr_from_name.exit
 
-sub_0181:                                         ; preds = %.tail176
-  br i1 %.not214, label %sub_1182, label %.tail180
-
-sub_1182:                                         ; preds = %sub_0181
+sub_1182:                                         ; preds = %sub_1178
   %i.aw = getelementptr inbounds nuw i8, ptr %.058206, i64 1
   %i.ax = load i8, ptr %i.aw, align 1
-  %9 = zext i8 %i.ax to i32
-  %10 = sub nsw i32 78, %9
-  br label %.tail180
-
-.tail180:                                         ; preds = %sub_0181, %sub_1182
-  %11 = phi i32 [ %4, %sub_0181 ], [ %10, %sub_1182 ]
-  %12 = icmp eq i32 %11, 0
-  br i1 %12, label %bb.v, label %sub_0185
+  %4 = icmp eq i8 %i.ax, 78
+  br i1 %4, label %bb.v, label %x509_attr_descr_from_name.exit
 
 bb.s:                                             ; preds = %bb.d
   %i.ay = call i32 @strncmp(ptr noundef nonnull dereferenceable(10) @.str.34, ptr noundef nonnull readonly dereferenceable(1) %.058206, i64 noundef 9) #15
   %i.az = icmp eq i32 %i.ay, 0
   br i1 %i.az, label %bb.v, label %.thread85.i
 
-sub_0185:                                         ; preds = %.tail180
-  %cond = icmp eq i8 %i.m, 71
-  br i1 %cond, label %.tail184.thread, label %sub_0189
-
-.tail184:                                         ; preds = %.tail172.thread238, %.tail.thread
-  %13 = icmp eq i8 %i.m, 71
-  br i1 %13, label %bb.v, label %sub_0189
-
-.tail184.thread:                                  ; preds = %sub_0185
+.tail184.thread:                                  ; preds = %sub_0
   %i.ba = getelementptr inbounds nuw i8, ptr %.058206, i64 1
   %i.bb = load i8, ptr %i.ba, align 1
   %i.bc = icmp eq i8 %i.bb, 78
@@ -366,24 +340,13 @@ bb.u:                                             ; preds = %bb.d
   %i.bk = icmp eq i32 %i.bj, 0
   br i1 %i.bk, label %bb.v, label %x509_attr_descr_from_name.exit
 
-sub_0189:                                         ; preds = %sub_0185, %.tail184
-  %14 = sub nsw i32 68, %3
-  %.not217 = icmp eq i8 %i.m, 68
-  br i1 %.not217, label %sub_1190, label %.tail188
-
-sub_1190:                                         ; preds = %sub_0189
+sub_1190:                                         ; preds = %sub_0
   %i.bl = getelementptr inbounds nuw i8, ptr %.058206, i64 1
   %i.bm = load i8, ptr %i.bl, align 1
-  %15 = zext i8 %i.bm to i32
-  %16 = sub nsw i32 67, %15
-  br label %.tail188
+  %5 = icmp eq i8 %i.bm, 67
+  br i1 %5, label %bb.v, label %x509_attr_descr_from_name.exit
 
-.tail188:                                         ; preds = %sub_0189, %sub_1190
-  %17 = phi i32 [ %14, %sub_0189 ], [ %16, %sub_1190 ]
-  %18 = icmp eq i32 %17, 0
-  br i1 %18, label %bb.v, label %x509_attr_descr_from_name.exit
-
-x509_attr_descr_from_name.exit:                   ; preds = %switch.hole_check, %bb.f, %.tail184.thread, %bb.d, %bb.p, %bb.h, %bb.r, %bb.q, %.thread91.thread.i, %bb.n, %bb.j, %bb.o, %bb.m, %bb.t, %.thread85.i, %.tail188, %bb.u
+x509_attr_descr_from_name.exit:                   ; preds = %switch.hole_check, %bb.f, %sub_0, %.tail172.thread238, %.tail.thread, %.tail184.thread, %sub_1182, %bb.d, %bb.p, %bb.h, %bb.r, %bb.q, %.thread91.thread.i, %bb.n, %bb.j, %bb.o, %bb.m, %bb.t, %.thread85.i, %sub_1190, %bb.u
   %i.bn = call i32 @mbedtls_oid_from_numeric_string(ptr noundef nonnull %2, ptr noundef %.058206, i64 noundef %i.l)
   %.not78 = icmp eq i32 %i.bn, 0
   br i1 %.not78, label %bb.w, label %.critedge86
@@ -400,8 +363,8 @@ switch.lookup:                                    ; preds = %switch.hole_check
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %bb.v
 
-bb.v:                                             ; preds = %switch.lookup, %.tail184.thread, %.tail172.thread238, %.tail.thread, %bb.e, %.tail188, %bb.r, %bb.g, %bb.u, %bb.n, %bb.h, %bb.t, %.tail180, %bb.i, %.thread85.i, %bb.o, %.thread91.thread.i, %bb.j, %bb.q, %.tail176, %.tail184, %bb.k, %bb.p, %bb.l, %bb.s, %bb.m
-  %..0.i.ph = phi ptr [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 448), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 672), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 416), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 544), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 384), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 352), %.tail176 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 576), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 320), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 736), %.thread91.thread.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 288), %.tail172.thread238 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 512), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 32), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 768), %.thread85.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 224), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 640), %.tail180 ], [ @x509_attrs, %.tail.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 800), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 160), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 480), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 832), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 96), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 608), %bb.r ], [ %switch.load, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 864), %.tail188 ] ; 2 uses
+bb.v:                                             ; preds = %switch.lookup, %.tail.thread, %bb.e, %sub_1190, %bb.r, %bb.g, %bb.u, %bb.n, %bb.h, %bb.t, %sub_1182, %bb.i, %.thread85.i, %bb.o, %.tail172.thread238, %.thread91.thread.i, %bb.j, %bb.q, %sub_1178, %.tail184.thread, %bb.k, %bb.p, %bb.l, %bb.s, %bb.m
+  %..0.i.ph = phi ptr [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 448), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 672), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 416), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 544), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 384), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 352), %sub_1178 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 576), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 320), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 736), %.thread91.thread.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 288), %.tail172.thread238 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 512), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 32), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 768), %.thread85.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 224), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 640), %sub_1182 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 864), %sub_1190 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 800), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 160), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 480), %bb.n ], [ @x509_attrs, %.tail.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 832), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 96), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 608), %bb.r ], [ %switch.load, %switch.lookup ] ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %..0.i.ph, i64 16
   %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !44 ; 2 uses
   %i.br = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bq) #15 ; 3 uses

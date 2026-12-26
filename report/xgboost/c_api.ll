@@ -205,10 +205,11 @@ declare noundef nonnull align 8 dereferenceable(16) ptr @_ZNSirsERi(ptr noundef 
 define linkonce_odr noundef i32 @_ZN7xgboost10FeatureMap7GetTypeEPKc(ptr noundef %0) local_unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 {
 sub_0:
   %1 = alloca %"class.dmlc::LogMessageFatal", align 1 ; 7 uses
-  %i.a = load i8, ptr %0, align 1                 ; 4 uses
-  %2 = zext i8 %i.a to i32                        ; 2 uses
-  %.not19 = icmp eq i8 %i.a, 105
-  br i1 %.not19, label %.tail.thread, label %sub_012
+  %i.a = load i8, ptr %0, align 1                 ; 2 uses
+  switch i8 %i.a, label %.tail11.thread [
+    i8 105, label %.tail.thread
+    i8 113, label %sub_113
+  ]
 
 .tail.thread:                                     ; preds = %sub_0
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1
@@ -216,24 +217,13 @@ sub_0:
   %.not22 = icmp eq i8 %i.c, 0
   br i1 %.not22, label %bb.e, label %.tail11.thread
 
-sub_012:                                          ; preds = %sub_0
-  %3 = sub nsw i32 113, %2
-  %.not20 = icmp eq i8 %i.a, 113
-  br i1 %.not20, label %sub_113, label %.tail11
-
-sub_113:                                          ; preds = %sub_012
+sub_113:                                          ; preds = %sub_0
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.e = load i8, ptr %i.d, align 1
-  %4 = zext i8 %i.e to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail11
+  %2 = icmp eq i8 %i.e, 0
+  br i1 %2, label %bb.e, label %.tail11.thread
 
-.tail11:                                          ; preds = %sub_012, %sub_113
-  %6 = phi i32 [ %3, %sub_012 ], [ %5, %sub_113 ]
-  %.not7 = icmp eq i32 %6, 0
-  br i1 %.not7, label %bb.e, label %.tail11.thread
-
-.tail11.thread:                                   ; preds = %.tail.thread, %.tail11
+.tail11.thread:                                   ; preds = %sub_0, %.tail.thread, %sub_113
   %i.f = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.300, ptr noundef nonnull dereferenceable(1) %0) #38
   %.not8 = icmp eq i32 %i.f, 0
   br i1 %.not8, label %bb.e, label %bb.a
@@ -244,23 +234,16 @@ bb.a:                                             ; preds = %.tail11.thread
   br i1 %.not9, label %bb.e, label %sub_016
 
 sub_016:                                          ; preds = %bb.a
-  %7 = sub nsw i32 99, %2
   %.not21 = icmp eq i8 %i.a, 99
-  br i1 %.not21, label %sub_117, label %.tail15
+  br i1 %.not21, label %sub_117, label %bb.b
 
 sub_117:                                          ; preds = %sub_016
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.i = load i8, ptr %i.h, align 1
-  %8 = zext i8 %i.i to i32
-  %9 = sub nsw i32 0, %8
-  br label %.tail15
+  %3 = icmp eq i8 %i.i, 0
+  br i1 %3, label %bb.e, label %bb.b
 
-.tail15:                                          ; preds = %sub_016, %sub_117
-  %10 = phi i32 [ %7, %sub_016 ], [ %9, %sub_117 ]
-  %.not10 = icmp eq i32 %10, 0
-  br i1 %.not10, label %bb.e, label %bb.b
-
-bb.b:                                             ; preds = %.tail15
+bb.b:                                             ; preds = %sub_016, %sub_117
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #19
   %i.j = call noundef nonnull align 8 dereferenceable(376) ptr @_ZN4dmlc15LogMessageFatal8GetEntryEv(ptr noundef nonnull align 1 dereferenceable(1) %1)
   call void @_ZN4dmlc15LogMessageFatal5Entry4InitEPKci(ptr noundef nonnull align 8 dereferenceable(376) %i.j, ptr noundef nonnull @.str.295, i32 noundef 87)
@@ -286,8 +269,8 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #19
   resume { ptr, i32 } %i.m
 
-bb.e:                                             ; preds = %.tail.thread, %.tail15, %bb.a, %.tail11.thread, %.tail11, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
-  %.0 = phi i32 [ 0, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit ], [ 3, %bb.a ], [ 2, %.tail11.thread ], [ 1, %.tail11 ], [ 0, %.tail.thread ], [ 4, %.tail15 ]
+bb.e:                                             ; preds = %sub_117, %bb.a, %.tail11.thread, %sub_113, %.tail.thread, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
+  %.0 = phi i32 [ 0, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit ], [ 3, %bb.a ], [ 2, %.tail11.thread ], [ 1, %sub_113 ], [ 0, %.tail.thread ], [ 4, %sub_117 ]
   ret i32 %.0
 
 bb.f:                                             ; preds = %bb.c

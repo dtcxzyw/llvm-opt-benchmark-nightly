@@ -204,29 +204,21 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %i.bf, label %sub_0, label %._crit_edge
 
 sub_0:                                            ; preds = %bb.h
-  %i.bi = load i8, ptr %i.bh, align 1             ; 2 uses
-  %4 = zext i8 %i.bi to i32
-  %5 = sub nsw i32 48, %4
+  %i.bi = load i8, ptr %i.bh, align 1
   %.not185 = icmp eq i8 %i.bi, 48
-  br i1 %.not185, label %sub_1, label %.tail
+  br i1 %.not185, label %sub_1, label %._crit_edge
 
 sub_1:                                            ; preds = %sub_0
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bh, i64 1
   %i.bk = load i8, ptr %i.bj, align 1
-  %6 = zext i8 %i.bk to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail
+  %4 = icmp eq i8 %i.bk, 0
+  br i1 %4, label %bb.i, label %._crit_edge
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %8 = phi i32 [ %5, %sub_0 ], [ %7, %sub_1 ]
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %bb.i, label %._crit_edge
-
-bb.i:                                             ; preds = %.tail
+bb.i:                                             ; preds = %sub_1
   call void @appendPQExpBufferStr(ptr noundef nonnull %3, ptr noundef nonnull @.str.1772) #11
   br label %bb.j
 
-._crit_edge:                                      ; preds = %bb.h, %.tail
+._crit_edge:                                      ; preds = %bb.h, %sub_0, %sub_1
   call void (ptr, ptr, ...) @appendPQExpBuffer(ptr noundef nonnull %3, ptr noundef nonnull @.str.1773, ptr noundef %i.bh) #11
   br label %bb.j
 

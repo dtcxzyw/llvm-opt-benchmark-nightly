@@ -202,30 +202,22 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
   store ptr null, ptr %i.b, align 8, !tbaa !77
   tail call fastcc void @remove_expired(ptr noundef nonnull %i.e)
-  %i.k = load i8, ptr %i.g, align 1               ; 2 uses
-  %2 = zext i8 %i.k to i32
-  %3 = sub nsw i32 45, %2
+  %i.k = load i8, ptr %i.g, align 1
   %.not83.i = icmp eq i8 %i.k, 45
-  br i1 %.not83.i, label %sub_1.i, label %.tail.i
+  br i1 %.not83.i, label %sub_1.i, label %bb.f
 
 sub_1.i:                                          ; preds = %bb.d
   %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 1
   %i.m = load i8, ptr %i.l, align 1
-  %4 = zext i8 %i.m to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail.i
+  %2 = icmp eq i8 %i.m, 0
+  br i1 %2, label %bb.e, label %bb.f
 
-.tail.i:                                          ; preds = %sub_1.i, %bb.d
-  %6 = phi i32 [ %3, %bb.d ], [ %5, %sub_1.i ]
-  %.not.i = icmp eq i32 %6, 0
-  br i1 %.not.i, label %bb.e, label %bb.f
-
-bb.e:                                             ; preds = %.tail.i
+bb.e:                                             ; preds = %sub_1.i
   %i.n = load ptr, ptr @stdout, align 8, !tbaa !96 ; 2 uses
   store ptr %i.n, ptr %i.a, align 8, !tbaa !96
   br label %bb.g
 
-bb.f:                                             ; preds = %.tail.i
+bb.f:                                             ; preds = %sub_1.i, %bb.d
   %i.o = call i32 @Curl_fopen(ptr noundef nonnull %0, ptr noundef nonnull %i.g, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #10 ; 2 uses
   %.not60.i = icmp eq i32 %i.o, 0
   br i1 %.not60.i, label %._crit_edge86.i, label %.thread71.i

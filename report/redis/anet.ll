@@ -202,37 +202,33 @@ bb.a:
   br label %bb.c
 
 sub_0:                                            ; preds = %bb.a
-  %i.j = load i8, ptr %2, align 1                 ; 2 uses
-  %6 = zext i8 %i.j to i32
-  %7 = sub nsw i32 42, %6
+  %i.j = load i8, ptr %2, align 1
   %.not61 = icmp eq i8 %i.j, 42
   br i1 %.not61, label %sub_1, label %.tail
 
 sub_1:                                            ; preds = %sub_0
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 1
   %i.l = load i8, ptr %i.k, align 1
-  %8 = zext i8 %i.l to i32
-  %9 = sub nsw i32 0, %8
+  %6 = icmp eq i8 %i.l, 0
+  %7 = select i1 %6, ptr null, ptr %2
   br label %.tail
 
 .tail:                                            ; preds = %sub_0, %sub_1
-  %10 = phi i32 [ %7, %sub_0 ], [ %9, %sub_1 ]
-  %.not41 = icmp eq i32 %10, 0
-  %spec.store.select = select i1 %.not41, ptr null, ptr %2 ; 3 uses
+  %.not41 = phi ptr [ %2, %sub_0 ], [ %7, %sub_1 ] ; 3 uses
   %i.m = icmp eq i32 %3, 10                       ; 2 uses
-  %i.n = icmp ne ptr %spec.store.select, null
+  %i.n = icmp ne ptr %.not41, null
   %or.cond = select i1 %i.m, i1 %i.n, i1 false
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %.tail
   %i.o = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.19, ptr noundef nonnull dereferenceable(1) %2) #14
   %.not42 = icmp eq i32 %i.o, 0
-  %spec.store.select2 = select i1 %.not42, ptr null, ptr %spec.store.select
+  %spec.store.select2 = select i1 %.not42, ptr null, ptr %.not41
   br label %bb.c
 
 bb.c:                                             ; preds = %.thread, %bb.b, %.tail
   %i.p = phi i1 [ true, %bb.b ], [ %i.m, %.tail ], [ %i.i, %.thread ]
-  %.135 = phi ptr [ %spec.store.select2, %bb.b ], [ %spec.store.select, %.tail ], [ null, %.thread ]
+  %.135 = phi ptr [ %spec.store.select2, %bb.b ], [ %.not41, %.tail ], [ null, %.thread ]
   %i.q = call i32 @getaddrinfo(ptr noundef %.135, ptr noundef nonnull %i.c, ptr noundef nonnull %5, ptr noundef nonnull %i.d) #12 ; 2 uses
   %.not43 = icmp eq i32 %i.q, 0
   br i1 %.not43, label %.preheader, label %bb.d

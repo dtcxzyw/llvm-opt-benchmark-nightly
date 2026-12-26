@@ -40,25 +40,17 @@ sub_0:                                            ; preds = %sub_0.lr.ph, %bb.c
 
 sub_128:                                          ; preds = %.tail
   %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 20
-  %i.o = load i8, ptr %i.n, align 1               ; 2 uses
-  %1 = zext i8 %i.o to i32
-  %2 = sub nsw i32 46, %1
+  %i.o = load i8, ptr %i.n, align 1
   %.not51 = icmp eq i8 %i.o, 46
-  br i1 %.not51, label %sub_2, label %.tail26
+  br i1 %.not51, label %sub_2, label %.outer
 
 sub_2:                                            ; preds = %sub_128
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 21
   %i.q = load i8, ptr %i.p, align 1
-  %3 = zext i8 %i.q to i32
-  %4 = sub nsw i32 0, %3
-  br label %.tail26
+  %1 = icmp eq i8 %i.q, 0
+  br i1 %1, label %bb.c, label %.outer
 
-.tail26:                                          ; preds = %sub_128, %sub_2
-  %5 = phi i32 [ %4, %sub_2 ], [ %2, %sub_128 ]
-  %6 = icmp eq i32 %5, 0
-  br i1 %6, label %bb.c, label %.outer
-
-bb.c:                                             ; preds = %.tail26, %.tail
+bb.c:                                             ; preds = %sub_2, %.tail
   store i32 0, ptr %i.c, align 4
   %i.r = tail call ptr @readdir(ptr noundef nonnull %i.a) #6 ; 2 uses
   %.not = icmp eq ptr %i.r, null
@@ -70,9 +62,9 @@ bb.c:                                             ; preds = %.tail26, %.tail
   %i.u = icmp eq i32 %i.t, 0
   br i1 %i.u, label %.outer, label %.loopexit
 
-.outer:                                           ; preds = %.tail26, %.thread
-  %.119 = phi i1 [ %.018.ph44, %.thread ], [ true, %.tail26 ] ; 2 uses
-  %.1 = phi i1 [ true, %.thread ], [ %.0.ph45, %.tail26 ] ; 2 uses
+.outer:                                           ; preds = %sub_2, %sub_128, %.thread
+  %.119 = phi i1 [ %.018.ph44, %.thread ], [ true, %sub_128 ], [ true, %sub_2 ] ; 2 uses
+  %.1 = phi i1 [ true, %.thread ], [ %.0.ph45, %sub_128 ], [ %.0.ph45, %sub_2 ] ; 2 uses
   store i32 0, ptr %i.c, align 4
   %i.v = tail call ptr @readdir(ptr noundef nonnull %i.a) #6 ; 2 uses
   %.not37 = icmp eq ptr %i.v, null
@@ -80,7 +72,7 @@ bb.c:                                             ; preds = %.tail26, %.tail
 
 sub_0.lr.ph:                                      ; preds = %.preheader, %.outer
   %i.w = phi ptr [ %i.v, %.outer ], [ %i.d, %.preheader ]
-  %.0.ph45 = phi i1 [ %.1, %.outer ], [ false, %.preheader ] ; 3 uses
+  %.0.ph45 = phi i1 [ %.1, %.outer ], [ false, %.preheader ] ; 4 uses
   %.018.ph44 = phi i1 [ %.119, %.outer ], [ false, %.preheader ] ; 3 uses
   br label %sub_0
 

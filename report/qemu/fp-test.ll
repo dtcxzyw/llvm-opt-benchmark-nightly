@@ -200,33 +200,23 @@ bb.r:                                             ; preds = %bb.q
   br i1 %.not.2.i, label %round_name_to_mode.exit.thread, label %sub_0
 
 sub_0:                                            ; preds = %bb.r
-  %i.z = load i8, ptr %i.u, align 1               ; 2 uses
-  %2 = zext i8 %i.z to i32
-  %3 = sub nsw i32 117, %2
+  %i.z = load i8, ptr %i.u, align 1
   %.not48 = icmp eq i8 %i.z, 117
-  br i1 %.not48, label %sub_1, label %.tail
+  br i1 %.not48, label %sub_1, label %bb.s
 
 sub_1:                                            ; preds = %sub_0
   %i.aa = getelementptr inbounds nuw i8, ptr %i.u, i64 1
-  %i.ab = load i8, ptr %i.aa, align 1             ; 2 uses
-  %4 = zext i8 %i.ab to i32
-  %5 = sub nsw i32 112, %4
+  %i.ab = load i8, ptr %i.aa, align 1
   %.not49 = icmp eq i8 %i.ab, 112
-  br i1 %.not49, label %sub_2, label %.tail
+  br i1 %.not49, label %sub_2, label %bb.s
 
 sub_2:                                            ; preds = %sub_1
   %i.ac = getelementptr inbounds nuw i8, ptr %i.u, i64 2
   %i.ad = load i8, ptr %i.ac, align 1
-  %6 = zext i8 %i.ad to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail
+  %2 = icmp eq i8 %i.ad, 0
+  br i1 %2, label %round_name_to_mode.exit.thread, label %bb.s
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %8 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ], [ %7, %sub_2 ]
-  %.not.3.i = icmp eq i32 %8, 0
-  br i1 %.not.3.i, label %round_name_to_mode.exit.thread, label %bb.s
-
-bb.s:                                             ; preds = %.tail
+bb.s:                                             ; preds = %sub_1, %sub_0, %sub_2
   %i.ae = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.13, ptr noundef nonnull readonly dereferenceable(1) %i.u) #17
   %.not.4.i = icmp eq i32 %i.ae, 0
   br i1 %.not.4.i, label %round_name_to_mode.exit.thread, label %bb.t
@@ -236,8 +226,8 @@ bb.t:                                             ; preds = %bb.s
   %.not.5.i = icmp eq i32 %i.af, 0
   br i1 %.not.5.i, label %round_name_to_mode.exit.thread, label %bb.u
 
-round_name_to_mode.exit.thread:                   ; preds = %bb.p, %.tail, %bb.q, %bb.r, %bb.s, %bb.t
-  %.05.i.ph = phi i32 [ 1, %bb.p ], [ 5, %bb.s ], [ 3, %bb.r ], [ 2, %bb.q ], [ 4, %.tail ], [ 6, %bb.t ]
+round_name_to_mode.exit.thread:                   ; preds = %bb.p, %sub_2, %bb.q, %bb.r, %bb.s, %bb.t
+  %.05.i.ph = phi i32 [ 1, %bb.p ], [ 5, %bb.s ], [ 3, %bb.r ], [ 2, %bb.q ], [ 4, %sub_2 ], [ 6, %bb.t ]
   store i32 %.05.i.ph, ptr @test_round_mode, align 4
   br label %set_init_flags.exit.thread
 

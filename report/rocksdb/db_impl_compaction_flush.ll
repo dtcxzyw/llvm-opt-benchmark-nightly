@@ -205,9 +205,9 @@ _ZN7rocksdb10autovectorIPNS_16ColumnFamilyDataELm8EED2Ev.exit896: ; preds = %_ZN
 
 bb.js:                                            ; preds = %.thread1364
   %i.bgc = sext i32 %i.bga to i64
-  %i.bgd = add nsw i64 %i.bgc, -8                 ; 3 uses
+  %i.bgd = add nsw i64 %i.bgc, -8                 ; 2 uses
   %i.bge = icmp slt i32 %i.bga, 8
-  br i1 %i.bge, label %.invoke2355, label %72
+  br i1 %i.bge, label %.invoke2355, label %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread
 
 .invoke2355:                                      ; preds = %bb.kl, %bb.js
   %i.bgf = phi ptr [ @.str.135, %bb.js ], [ @.str.134, %bb.kl ]
@@ -217,27 +217,15 @@ bb.js:                                            ; preds = %.thread1364
 .cont2356:                                        ; preds = %.invoke2355
   unreachable
 
-72:                                               ; preds = %bb.js
-  %73 = getelementptr inbounds nuw i8, ptr %60, i64 40 ; 2 uses
-  %.not2192 = icmp eq i64 %i.bgd, 0
-  br i1 %.not2192, label %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread, label %_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit.i.i
-
-_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread: ; preds = %72
-  %i.bgg = getelementptr inbounds nuw i8, ptr %1, i64 1232
-  %74 = load ptr, ptr %i.bgg, align 16, !tbaa !785
-  %i.bgh = getelementptr inbounds nuw i8, ptr %1, i64 1240
-  %75 = load ptr, ptr %i.bgh, align 8, !tbaa !785
-  %76 = icmp ne ptr %74, %75
-  br label %.lr.ph1627
-
-_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit.i.i: ; preds = %72
-  %77 = getelementptr inbounds nuw i8, ptr %60, i64 32 ; 2 uses
-  %78 = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bgd) #36
+_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread: ; preds = %bb.js
+  %i.bgg = getelementptr inbounds nuw i8, ptr %60, i64 40 ; 2 uses
+  %i.bgh = getelementptr inbounds nuw i8, ptr %60, i64 32 ; 2 uses
+  %72 = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bgd) #36
           to label %.noexc898 unwind label %.loopexit.split-lp1421.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 4 uses
 
-.noexc898:                                        ; preds = %_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit.i.i
+.noexc898:                                        ; preds = %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread
   %i.bgi = load ptr, ptr %i.bfz, align 8, !tbaa !1805 ; 4 uses
-  %i.bgj = load ptr, ptr %77, align 8, !tbaa !1806
+  %i.bgj = load ptr, ptr %i.bgh, align 8, !tbaa !1806
   %i.bgk = ptrtoint ptr %i.bgj to i64
   %i.bgl = ptrtoint ptr %i.bgi to i64             ; 2 uses
   %i.bgm = sub i64 %i.bgk, %i.bgl                 ; 2 uses
@@ -245,7 +233,7 @@ _ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit.i.i: ; preds = %72
   br i1 %i.bgn, label %bb.jt, label %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i.i
 
 bb.jt:                                            ; preds = %.noexc898
-  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %78, ptr align 1 %i.bgi, i64 %i.bgm, i1 false)
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %72, ptr align 1 %i.bgi, i64 %i.bgm, i1 false)
   br label %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i.i
 
 _ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i.i: ; preds = %bb.jt, %.noexc898
@@ -253,17 +241,17 @@ _ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i.i: ; preds = %bb.jt, %.noe
   br i1 %.not.i8.i.i, label %_ZNSt12_Vector_baseIhSaIhEE13_M_deallocateEPhm.exit.i.i, label %bb.ju
 
 bb.ju:                                            ; preds = %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i.i
-  %i.bgo = load ptr, ptr %73, align 8, !tbaa !1807
+  %i.bgo = load ptr, ptr %i.bgg, align 8, !tbaa !1807
   %i.bgp = ptrtoint ptr %i.bgo to i64
   %i.bgq = sub i64 %i.bgp, %i.bgl
   call void @_ZdlPvm(ptr noundef nonnull %i.bgi, i64 noundef %i.bgq) #33
   br label %_ZNSt12_Vector_baseIhSaIhEE13_M_deallocateEPhm.exit.i.i
 
 _ZNSt12_Vector_baseIhSaIhEE13_M_deallocateEPhm.exit.i.i: ; preds = %bb.ju, %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i.i
-  store ptr %78, ptr %i.bfz, align 8, !tbaa !1805
-  store ptr %78, ptr %77, align 8, !tbaa !1806
-  %i.bgr = getelementptr inbounds nuw i8, ptr %78, i64 %i.bgd
-  store ptr %i.bgr, ptr %73, align 8, !tbaa !1807
+  store ptr %72, ptr %i.bfz, align 8, !tbaa !1805
+  store ptr %72, ptr %i.bgh, align 8, !tbaa !1806
+  %i.bgr = getelementptr inbounds nuw i8, ptr %72, i64 %i.bgd
+  store ptr %i.bgr, ptr %i.bgg, align 8, !tbaa !1807
   %.pre1864 = load i32, ptr %i.a, align 4, !tbaa !671
   br label %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit
 
@@ -277,8 +265,7 @@ _ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit:    ; preds = %_ZNSt12_Vector_base
   %.not3651625 = icmp eq i32 %i.bgs, 0
   br i1 %.not3651625, label %._crit_edge1628, label %.lr.ph1627
 
-.lr.ph1627:                                       ; preds = %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread, %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit
-  %79 = phi i1 [ %76, %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread ], [ %i.bgx, %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit ]
+.lr.ph1627:                                       ; preds = %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit
   %i.bgy = getelementptr inbounds nuw i8, ptr %34, i64 16
   %i.bgz = getelementptr inbounds nuw i8, ptr %34, i64 24
   %i.bha = load ptr, ptr %29, align 8
@@ -316,7 +303,7 @@ bb.jy:                                            ; preds = %.lr.ph1627, %_ZN7ro
   %indvars.iv1763 = phi i64 [ 0, %.lr.ph1627 ], [ %indvars.iv.next1764, %_ZN7rocksdb10autovectorIhLm8EE9push_backEOh.exit ] ; 7 uses
   %i.bhk = load i8, ptr %0, align 8, !tbaa !696
   %i.bhl = icmp eq i8 %i.bhk, 0
-  %or.cond = and i1 %79, %i.bhl
+  %or.cond = and i1 %i.bgx, %i.bhl
   br i1 %or.cond, label %bb.jz, label %.thread1366
 
 bb.jz:                                            ; preds = %bb.jy
@@ -476,7 +463,7 @@ _ZN7rocksdb10autovectorIhLm8EE9push_backEOh.exit: ; preds = %_ZNSt6vectorIhSaIhE
   %.not365 = icmp eq i64 %indvars.iv.next1764, %i.bkc
   br i1 %.not365, label %._crit_edge1628, label %bb.jy, !llvm.loop !1707
 
-.loopexit.split-lp1421.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke2355, %_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit.i.i
+.loopexit.split-lp1421.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke2355, %_ZN7rocksdb10autovectorIhLm8EE7reserveEm.exit.thread
   %lpad.loopexit.split-lp2503 = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp1421

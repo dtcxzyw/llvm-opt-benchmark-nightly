@@ -204,25 +204,17 @@ bb.t:                                             ; preds = %_ZL4helpPc.exit, %b
 sub_0:                                            ; preds = %bb.t
   %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.da = load ptr, ptr %i.cz, align 8, !tbaa !33 ; 2 uses
-  %i.db = load i8, ptr %i.da, align 1             ; 2 uses
-  %24 = zext i8 %i.db to i32
-  %25 = sub nsw i32 71, %24
+  %i.db = load i8, ptr %i.da, align 1
   %.not198 = icmp eq i8 %i.db, 71
-  br i1 %.not198, label %sub_1, label %.tail
+  br i1 %.not198, label %sub_1, label %bb.ai
 
 sub_1:                                            ; preds = %sub_0
   %i.dc = getelementptr inbounds nuw i8, ptr %i.da, i64 1
   %i.dd = load i8, ptr %i.dc, align 1
-  %26 = zext i8 %i.dd to i32
-  %27 = sub nsw i32 0, %26
-  br label %.tail
+  %24 = icmp eq i8 %i.dd, 0
+  br i1 %24, label %bb.u, label %bb.ai
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %28 = phi i32 [ %25, %sub_0 ], [ %27, %sub_1 ]
-  %.not = icmp eq i32 %28, 0
-  br i1 %.not, label %bb.u, label %bb.ai
-
-bb.u:                                             ; preds = %.tail
+bb.u:                                             ; preds = %sub_1
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
@@ -373,7 +365,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit77: ; preds = %_ZN
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
   br label %bb.cj
 
-bb.ai:                                            ; preds = %.tail, %bb.t
+bb.ai:                                            ; preds = %sub_0, %sub_1, %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #13

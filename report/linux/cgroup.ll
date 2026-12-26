@@ -205,11 +205,8 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   store i64 %i.dh, ptr %i.dj, align 16
   %i.dk = tail call i32 @blocking_notifier_call_chain_robust(ptr noundef @cgroup_lifetime_notifier, i64 noundef 0, i64 noundef 1, ptr noundef nonnull %i.w) #29
   %i.dl = and i32 %i.dk, -32769                   ; 2 uses
-  %3 = icmp sgt i32 %i.dl, 1
-  %4 = sub nsw i32 1, %i.dl
-  %5 = select i1 %3, i32 %4, i32 0                ; 2 uses
-  %.not101.i = icmp eq i32 %5, 0
-  br i1 %.not101.i, label %bb.o, label %bb.x
+  %3 = icmp slt i32 %i.dl, 2
+  br i1 %3, label %bb.o, label %bb.x
 
 bb.o:                                             ; preds = %bb.n
   tail call void @_raw_spin_lock_irq(ptr noundef @css_set_lock) #29
@@ -325,11 +322,12 @@ bb.w:                                             ; preds = %bb.v, %._crit_edge1
   br label %cgroup_create.exit
 
 bb.x:                                             ; preds = %bb.n
+  %4 = sub nsw i32 1, %i.dl
   tail call void @css_rstat_exit(ptr noundef nonnull %i.w) #29
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.h
-  %.1.i = phi i32 [ %i.cm, %bb.h ], [ %5, %bb.x ]
+  %.1.i = phi i32 [ %i.cm, %bb.h ], [ %4, %bb.x ]
   %i.fb = load ptr, ptr %i.al, align 8
   tail call void @kernfs_remove(ptr noundef %i.fb) #29
   br label %bb.z

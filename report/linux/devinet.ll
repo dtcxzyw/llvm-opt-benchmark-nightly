@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.a, %refcount_inc
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc range(i32 32770, 2) i32 @inet_set_ifa(ptr nofree captures(none) initializes((336, 344)) %.1064.val, ptr noundef nonnull %0) unnamed_addr #0 align 16 {
+define internal fastcc range(i32 -2147483646, 1) i32 @inet_set_ifa(ptr nofree captures(none) initializes((336, 344)) %.1064.val, ptr noundef nonnull %0) unnamed_addr #0 align 16 {
 bb.a:
   %i.a = getelementptr i8, ptr %.1064.val, i64 336
   store i64 -1, ptr %i.a, align 8
@@ -607,7 +607,7 @@ in_dev_put.exit:                                  ; preds = %bb.b, %bb.c, %bb.j,
 declare i32 @llvm.bswap.i32(i32) #14
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc range(i32 32770, 2) i32 @__inet_insert_ifa(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3) unnamed_addr #0 align 16 prefalign(16) {
+define internal fastcc range(i32 -2147483646, 1) i32 @__inet_insert_ifa(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
   %4 = alloca %struct.in_validator_info, align 8  ; 7 uses
   %i.a = getelementptr i8, ptr %0, i64 24         ; 2 uses
@@ -742,13 +742,11 @@ bb.o:                                             ; preds = %bb.n, %bb.g, %bb.f
   store ptr %3, ptr %i.av, align 8
   %i.aw = call i32 @blocking_notifier_call_chain(ptr noundef @inetaddr_validator_chain, i64 noundef 1, ptr noundef nonnull %4) #16
   %i.ax = and i32 %i.aw, -32769                   ; 2 uses
-  %5 = icmp sgt i32 %i.ax, 1
-  %6 = sub nsw i32 1, %i.ax
-  %7 = select i1 %5, i32 %6, i32 0                ; 2 uses
-  %.not66 = icmp eq i32 %7, 0
-  br i1 %.not66, label %bb.q, label %bb.p
+  %5 = icmp slt i32 %i.ax, 2
+  br i1 %5, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %._crit_edge
+  %6 = sub nsw i32 1, %i.ax
   %i.ay = getelementptr i8, ptr %0, i64 32
   call void @call_rcu(ptr noundef %i.ay, ptr noundef @inet_rcu_free_ifa) #16
   br label %bb.u
@@ -834,7 +832,7 @@ inet_hash_insert.exit:                            ; preds = %bb.s, %bb.t
   br label %bb.u
 
 bb.u:                                             ; preds = %inet_hash_insert.exit, %bb.p, %bb.m, %bb.i
-  %.0 = phi i32 [ -17, %bb.i ], [ -22, %bb.m ], [ %7, %bb.p ], [ 0, %inet_hash_insert.exit ]
+  %.0 = phi i32 [ -17, %bb.i ], [ -22, %bb.m ], [ %6, %bb.p ], [ 0, %inet_hash_insert.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
   ret i32 %.0
 }

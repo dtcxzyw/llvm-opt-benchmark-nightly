@@ -204,31 +204,21 @@ parse_pathspec_attr_match.exit.i.i:               ; preds = %.critedge.i.i.i
   br label %.outer, !llvm.loop !96
 
 sub_0.i:                                          ; preds = %.preheader.preheader.i.i
-  %i.cu = load i8, ptr %.0.i.i, align 1           ; 2 uses
-  %7 = zext i8 %i.cu to i32
-  %8 = sub nsw i32 116, %7
+  %i.cu = load i8, ptr %.0.i.i, align 1
   %.not33.i = icmp eq i8 %i.cu, 116
-  br i1 %.not33.i, label %sub_1.i, label %.tail.i
+  br i1 %.not33.i, label %sub_1.i, label %.preheader.5.i.i
 
 sub_1.i:                                          ; preds = %sub_0.i
   %i.cv = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 1
-  %i.cw = load i8, ptr %i.cv, align 1             ; 2 uses
-  %9 = zext i8 %i.cw to i32
-  %10 = sub nsw i32 111, %9
+  %i.cw = load i8, ptr %i.cv, align 1
   %.not34.i = icmp eq i8 %i.cw, 111
-  br i1 %.not34.i, label %sub_2.i, label %.tail.i
+  br i1 %.not34.i, label %sub_2.i, label %.preheader.5.i.i
 
 sub_2.i:                                          ; preds = %sub_1.i
   %i.cx = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 2
   %i.cy = load i8, ptr %i.cx, align 1
-  %11 = zext i8 %i.cy to i32
-  %12 = sub nsw i32 112, %11
-  br label %.tail.i
-
-.tail.i:                                          ; preds = %sub_2.i, %sub_1.i, %sub_0.i
-  %13 = phi i32 [ %8, %sub_0.i ], [ %10, %sub_1.i ], [ %12, %sub_2.i ]
-  %.not48.i.i = icmp eq i32 %13, 0
-  br i1 %.not48.i.i, label %bb.an, label %.preheader.5.i.i
+  %7 = icmp eq i8 %i.cy, 112
+  br i1 %7, label %bb.an, label %.preheader.5.i.i
 
 bb.aj:                                            ; preds = %.preheader.preheader.i.i
   %i.cz = call i32 @strncmp(ptr noundef nonnull dereferenceable(8) @.str.16, ptr noundef nonnull dereferenceable(1) %.0.i.i, i64 noundef 7) #17
@@ -255,14 +245,14 @@ bb.am:                                            ; preds = %bb.aj
   %.not48.5.i.i = icmp eq i32 %i.dd, 0
   br i1 %.not48.5.i.i, label %bb.an, label %.preheader.5.i.i
 
-.preheader.5.i.i:                                 ; preds = %.preheader.5.thread.i.i, %bb.am, %bb.al, %.tail.i, %.preheader.preheader.i.i
+.preheader.5.i.i:                                 ; preds = %.preheader.5.thread.i.i, %bb.am, %bb.al, %sub_2.i, %sub_1.i, %sub_0.i, %.preheader.preheader.i.i
   %i.de = call fastcc ptr @_(ptr noundef nonnull @.str.33)
   %i.df = trunc i64 %i.aa to i32
   call void (ptr, ...) @die(ptr noundef %i.de, i32 noundef %i.df, ptr noundef nonnull %.0.i.i, ptr noundef nonnull %4) #16
   unreachable
 
-bb.an:                                            ; preds = %.preheader.5.thread.i.i, %bb.am, %bb.al, %bb.ak, %bb.aj, %.tail.i
-  %.lcssa.i.i = phi ptr [ @pathspec_magic, %.tail.i ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 16), %bb.aj ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 32), %bb.ak ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 48), %bb.al ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 64), %bb.am ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 80), %.preheader.5.thread.i.i ]
+bb.an:                                            ; preds = %.preheader.5.thread.i.i, %bb.am, %bb.al, %bb.ak, %bb.aj, %sub_2.i
+  %.lcssa.i.i = phi ptr [ @pathspec_magic, %sub_2.i ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 16), %bb.aj ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 32), %bb.ak ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 48), %bb.al ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 64), %bb.am ], [ getelementptr inbounds nuw (i8, ptr @pathspec_magic, i64 80), %.preheader.5.thread.i.i ]
   %i.dg = load i32, ptr %.lcssa.i.i, align 16, !tbaa !105
   %i.dh = or i32 %i.dg, %.298.ph
   br label %.outer.backedge

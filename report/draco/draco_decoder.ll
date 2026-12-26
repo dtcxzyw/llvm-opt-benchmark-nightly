@@ -126,84 +126,55 @@ bb.a:
   br i1 %.not86221, label %sub_0, label %.critedge.thread
 
 sub_0:                                            ; preds = %bb.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
-  %.069222 = phi i32 [ %i.al, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit ], [ 1, %bb.a ] ; 6 uses
+  %.069222 = phi i32 [ %i.al, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit ], [ 1, %bb.a ] ; 8 uses
   %i.g = sext i32 %.069222 to i64
   %i.h = getelementptr inbounds [8 x i8], ptr %1, i64 %i.g
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !35   ; 9 uses
-  %i.j = load i8, ptr %i.i, align 1               ; 2 uses
-  %18 = zext i8 %i.j to i32
-  %19 = sub nsw i32 45, %18                       ; 2 uses
-  %.not223 = icmp eq i8 %i.j, 45                  ; 2 uses
-  br i1 %.not223, label %sub_1, label %.tail206
+  %i.j = load i8, ptr %i.i, align 1
+  %.not223 = icmp eq i8 %i.j, 45
+  br i1 %.not223, label %sub_1, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
 
 sub_1:                                            ; preds = %sub_0
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  %i.l = load i8, ptr %i.k, align 1               ; 2 uses
-  %20 = zext i8 %i.l to i32
-  %21 = sub nsw i32 104, %20
+  %i.l = load i8, ptr %i.k, align 1
   %.not224 = icmp eq i8 %i.l, 104
-  br i1 %.not224, label %sub_2, label %.tail
+  br i1 %.not224, label %sub_2, label %sub_1208
 
 sub_2:                                            ; preds = %sub_1
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 2
   %i.n = load i8, ptr %i.m, align 1
-  %22 = zext i8 %i.n to i32
-  %23 = sub nsw i32 0, %22
-  br label %.tail
+  %18 = icmp eq i8 %i.n, 0
+  br i1 %18, label %bb.d, label %sub_1208
 
-.tail:                                            ; preds = %sub_1, %sub_2
-  %24 = phi i32 [ %23, %sub_2 ], [ %21, %sub_1 ]
-  %.not = icmp eq i32 %24, 0
-  br i1 %.not, label %bb.d, label %sub_1208
-
-sub_1208:                                         ; preds = %.tail
+sub_1208:                                         ; preds = %sub_2, %sub_1
   %i.o = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  %i.p = load i8, ptr %i.o, align 1               ; 2 uses
-  %25 = zext i8 %i.p to i32
-  %26 = sub nsw i32 63, %25
+  %i.p = load i8, ptr %i.o, align 1
   %.not226 = icmp eq i8 %i.p, 63
-  br i1 %.not226, label %sub_2209, label %.tail206
+  br i1 %.not226, label %sub_2209, label %sub_1213
 
 sub_2209:                                         ; preds = %sub_1208
   %i.q = getelementptr inbounds nuw i8, ptr %i.i, i64 2
   %i.r = load i8, ptr %i.q, align 1
-  %27 = zext i8 %i.r to i32
-  %28 = sub nsw i32 0, %27
-  br label %.tail206
+  %19 = icmp eq i8 %i.r, 0
+  br i1 %19, label %bb.d, label %sub_1213
 
-.tail206:                                         ; preds = %sub_0, %sub_1208, %sub_2209
-  %29 = phi i32 [ %28, %sub_2209 ], [ %26, %sub_1208 ], [ %19, %sub_0 ]
-  %.not85 = icmp eq i32 %29, 0
-  br i1 %.not85, label %bb.d, label %sub_0212
-
-sub_0212:                                         ; preds = %.tail206
-  br i1 %.not223, label %sub_1213, label %.tail211.thread
-
-sub_1213:                                         ; preds = %sub_0212
+sub_1213:                                         ; preds = %sub_2209, %sub_1208
   %i.s = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  %i.t = load i8, ptr %i.s, align 1               ; 2 uses
-  %30 = zext i8 %i.t to i32
-  %31 = sub nsw i32 105, %30
+  %i.t = load i8, ptr %i.s, align 1
   %.not228 = icmp eq i8 %i.t, 105
-  br i1 %.not228, label %sub_2214, label %.tail211
+  br i1 %.not228, label %.tail211, label %sub_2214
 
 sub_2214:                                         ; preds = %sub_1213
-  %32 = getelementptr inbounds nuw i8, ptr %i.i, i64 2
-  %33 = load i8, ptr %32, align 1
-  %34 = zext i8 %33 to i32
-  %35 = sub nsw i32 0, %34
-  br label %.tail211
+  %20 = icmp slt i32 %.069222, %i.f
+  br label %sub_1218
 
-.tail211:                                         ; preds = %sub_1213, %sub_2214
-  %36 = phi i32 [ %35, %sub_2214 ], [ %31, %sub_1213 ]
-  %.not119 = icmp eq i32 %36, 0
-  %i.u = icmp slt i32 %.069222, %i.f              ; 3 uses
+.tail211:                                         ; preds = %sub_1213
+  %21 = getelementptr inbounds nuw i8, ptr %i.i, i64 2
+  %22 = load i8, ptr %21, align 1
+  %.not119 = icmp eq i8 %22, 0
+  %i.u = icmp slt i32 %.069222, %i.f              ; 2 uses
   %or.cond = select i1 %.not119, i1 %i.u, i1 false
   br i1 %or.cond, label %bb.b, label %sub_1218
-
-.tail211.thread:                                  ; preds = %sub_0212
-  %37 = icmp slt i32 %.069222, %i.f
-  br label %.tail216
 
 bb.b:                                             ; preds = %.tail211
   %i.v = add nsw i32 %.069222, 1                  ; 2 uses
@@ -215,26 +186,18 @@ bb.b:                                             ; preds = %.tail211
   %i.ab = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, i64 noundef 0, i64 noundef %i.z, ptr noundef nonnull %i.y, i64 noundef %i.aa)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.e ; 0 uses
 
-sub_1218:                                         ; preds = %.tail211
+sub_1218:                                         ; preds = %.tail211, %sub_2214
+  %23 = phi i1 [ %20, %sub_2214 ], [ %i.u, %.tail211 ]
   %i.ac = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  %i.ad = load i8, ptr %i.ac, align 1             ; 2 uses
-  %38 = zext i8 %i.ad to i32
-  %39 = sub nsw i32 111, %38
+  %i.ad = load i8, ptr %i.ac, align 1
   %.not230 = icmp eq i8 %i.ad, 111
-  br i1 %.not230, label %sub_2219, label %.tail216
+  br i1 %.not230, label %.tail216, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
 
-sub_2219:                                         ; preds = %sub_1218
-  %40 = getelementptr inbounds nuw i8, ptr %i.i, i64 2
-  %41 = load i8, ptr %40, align 1
-  %42 = zext i8 %41 to i32
-  %43 = sub nsw i32 0, %42
-  br label %.tail216
-
-.tail216:                                         ; preds = %.tail211.thread, %sub_1218, %sub_2219
-  %44 = phi i1 [ %37, %.tail211.thread ], [ %i.u, %sub_1218 ], [ %i.u, %sub_2219 ]
-  %45 = phi i32 [ %19, %.tail211.thread ], [ %39, %sub_1218 ], [ %43, %sub_2219 ]
-  %.not120 = icmp eq i32 %45, 0
-  %or.cond123 = select i1 %.not120, i1 %44, i1 false
+.tail216:                                         ; preds = %sub_1218
+  %24 = getelementptr inbounds nuw i8, ptr %i.i, i64 2
+  %25 = load i8, ptr %24, align 1
+  %.not120 = icmp eq i8 %25, 0
+  %or.cond123 = select i1 %.not120, i1 %23, i1 false
   br i1 %or.cond123, label %bb.c, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
 
 bb.c:                                             ; preds = %.tail216
@@ -247,13 +210,13 @@ bb.c:                                             ; preds = %.tail216
   %i.ak = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 noundef 0, i64 noundef %i.ai, ptr noundef nonnull %i.ah, i64 noundef %i.aj)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.e ; 0 uses
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %bb.c, %bb.b, %.tail216
-  %.170 = phi i32 [ %.069222, %.tail216 ], [ %i.v, %bb.b ], [ %i.ae, %bb.c ]
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %sub_0, %sub_1218, %bb.c, %bb.b, %.tail216
+  %.170 = phi i32 [ %.069222, %.tail216 ], [ %i.v, %bb.b ], [ %i.ae, %bb.c ], [ %.069222, %sub_1218 ], [ %.069222, %sub_0 ]
   %i.al = add nsw i32 %.170, 1                    ; 2 uses
   %.not86 = icmp slt i32 %i.al, %0
   br i1 %.not86, label %sub_0, label %.critedge, !llvm.loop !34
 
-bb.d:                                             ; preds = %.tail, %.tail206
+bb.d:                                             ; preds = %sub_2, %sub_2209
   %puts.i = call i32 @puts(ptr nonnull dereferenceable(1) @str.10) ; 0 uses
   %putchar.i = call i32 @putchar(i32 10)          ; 0 uses
   %puts1.i = call i32 @puts(ptr nonnull dereferenceable(1) @str.11) ; 0 uses
