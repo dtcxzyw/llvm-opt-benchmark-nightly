@@ -204,15 +204,15 @@ _RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsg6ZEkMtNi4J_8iceoryx24node4NodeNt
   br label %.lr.ph.a
 
 .lr.ph.a:                                         ; preds = %.lr.ph.preheader, %bb.l
-  %.sroa.06.0121 = phi ptr [ %i.cn, %bb.l ], [ %i.bn, %.lr.ph.preheader ] ; 3 uses
-  %.sroa.58.0120 = phi i64 [ %i.br, %bb.l ], [ %i.bq, %.lr.ph.preheader ]
+  %.sroa.06.0121 = phi ptr [ %i.bn, %.lr.ph.preheader ], [ %i.cn, %bb.l ] ; 3 uses
+  %.sroa.58.0120 = phi i64 [ %i.bq, %.lr.ph.preheader ], [ %i.br, %bb.l ]
   %i.br = add nsw i64 %.sroa.58.0120, -1          ; 2 uses
   %i.bs = icmp eq ptr %.sroa.06.0121, %i.bp
   br i1 %i.bs, label %bb.g, label %bb.i
 
-bb.g:                                             ; preds = %.lr.ph.a, %bb.l
-  %.pre = load ptr, ptr %i.ba, align 8            ; 2 uses
-  %.pre157 = load i64, ptr %i.bb, align 8         ; 2 uses
+bb.g:                                             ; preds = %bb.l, %.lr.ph.a
+  %.pre = load ptr, ptr %i.ba, align 8, !nonnull !6, !noundef !6 ; 2 uses
+  %.pre157 = load i64, ptr %i.bb, align 8, !noundef !6 ; 2 uses
   %.idx214 = mul nuw nsw i64 %.pre157, 264        ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.pre, i64 %.idx214
   %.not = icmp ne i64 %.sroa.055.0123, 0
@@ -225,7 +225,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bu = getelementptr inbounds nuw i8, ptr %.pre, i64 %.idx ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
-  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service14ipc_threadsafe7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
+  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service14ipc_threadsafe7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
   %i.bw = extractvalue { i1, i8 } %i.bv, 0
   %i.bx = extractvalue { i1, i8 } %i.bv, 1        ; 3 uses
   br i1 %i.bw, label %.loopexit, label %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultbNtNtCsg6ZEkMtNi4J_8iceoryx27service19ServiceDetailsErrorE6unwrapCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit93.peel, !prof !14
@@ -628,15 +628,15 @@ _RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsg6ZEkMtNi4J_8iceoryx24node4NodeNt
   br label %.lr.ph.a
 
 .lr.ph.a:                                         ; preds = %.lr.ph.preheader, %bb.l
-  %.sroa.06.0121 = phi ptr [ %i.cn, %bb.l ], [ %i.bn, %.lr.ph.preheader ] ; 3 uses
-  %.sroa.58.0120 = phi i64 [ %i.br, %bb.l ], [ %i.bq, %.lr.ph.preheader ]
+  %.sroa.06.0121 = phi ptr [ %i.bn, %.lr.ph.preheader ], [ %i.cn, %bb.l ] ; 3 uses
+  %.sroa.58.0120 = phi i64 [ %i.bq, %.lr.ph.preheader ], [ %i.br, %bb.l ]
   %i.br = add nsw i64 %.sroa.58.0120, -1          ; 2 uses
   %i.bs = icmp eq ptr %.sroa.06.0121, %i.bp
   br i1 %i.bs, label %bb.g, label %bb.i
 
-bb.g:                                             ; preds = %.lr.ph.a, %bb.l
-  %.pre = load ptr, ptr %i.ba, align 8            ; 2 uses
-  %.pre157 = load i64, ptr %i.bb, align 8         ; 2 uses
+bb.g:                                             ; preds = %bb.l, %.lr.ph.a
+  %.pre = load ptr, ptr %i.ba, align 8, !nonnull !6, !noundef !6 ; 2 uses
+  %.pre157 = load i64, ptr %i.bb, align 8, !noundef !6 ; 2 uses
   %.idx214 = mul nuw nsw i64 %.pre157, 264        ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.pre, i64 %.idx214
   %.not = icmp ne i64 %.sroa.055.0123, 0
@@ -649,7 +649,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bu = getelementptr inbounds nuw i8, ptr %.pre, i64 %.idx ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
-  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service3ipc7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
+  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service3ipc7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
   %i.bw = extractvalue { i1, i8 } %i.bv, 0
   %i.bx = extractvalue { i1, i8 } %i.bv, 1        ; 3 uses
   br i1 %i.bw, label %.loopexit, label %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultbNtNtCsg6ZEkMtNi4J_8iceoryx27service19ServiceDetailsErrorE6unwrapCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit93.peel, !prof !14
@@ -1052,15 +1052,15 @@ _RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsg6ZEkMtNi4J_8iceoryx24node4NodeNt
   br label %.lr.ph.a
 
 .lr.ph.a:                                         ; preds = %.lr.ph.preheader, %bb.l
-  %.sroa.06.0121 = phi ptr [ %i.cn, %bb.l ], [ %i.bn, %.lr.ph.preheader ] ; 3 uses
-  %.sroa.58.0120 = phi i64 [ %i.br, %bb.l ], [ %i.bq, %.lr.ph.preheader ]
+  %.sroa.06.0121 = phi ptr [ %i.bn, %.lr.ph.preheader ], [ %i.cn, %bb.l ] ; 3 uses
+  %.sroa.58.0120 = phi i64 [ %i.bq, %.lr.ph.preheader ], [ %i.br, %bb.l ]
   %i.br = add nsw i64 %.sroa.58.0120, -1          ; 2 uses
   %i.bs = icmp eq ptr %.sroa.06.0121, %i.bp
   br i1 %i.bs, label %bb.g, label %bb.i
 
-bb.g:                                             ; preds = %.lr.ph.a, %bb.l
-  %.pre = load ptr, ptr %i.ba, align 8            ; 2 uses
-  %.pre157 = load i64, ptr %i.bb, align 8         ; 2 uses
+bb.g:                                             ; preds = %bb.l, %.lr.ph.a
+  %.pre = load ptr, ptr %i.ba, align 8, !nonnull !6, !noundef !6 ; 2 uses
+  %.pre157 = load i64, ptr %i.bb, align 8, !noundef !6 ; 2 uses
   %.idx214 = mul nuw nsw i64 %.pre157, 264        ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.pre, i64 %.idx214
   %.not = icmp ne i64 %.sroa.055.0123, 0
@@ -1073,7 +1073,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bu = getelementptr inbounds nuw i8, ptr %.pre, i64 %.idx ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
-  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service5local7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
+  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service5local7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
   %i.bw = extractvalue { i1, i8 } %i.bv, 0
   %i.bx = extractvalue { i1, i8 } %i.bv, 1        ; 3 uses
   br i1 %i.bw, label %.loopexit, label %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultbNtNtCsg6ZEkMtNi4J_8iceoryx27service19ServiceDetailsErrorE6unwrapCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit93.peel, !prof !14
@@ -1476,15 +1476,15 @@ bb.f:                                             ; preds = %bb.e
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.l, %.lr.ph.preheader.i.i
-  %.sroa.06.0121.i.i = phi ptr [ %i.cn, %bb.l ], [ %i.bn, %.lr.ph.preheader.i.i ] ; 3 uses
-  %.sroa.58.0120.i.i = phi i64 [ %i.br, %bb.l ], [ %i.bq, %.lr.ph.preheader.i.i ]
+  %.sroa.06.0121.i.i = phi ptr [ %i.bn, %.lr.ph.preheader.i.i ], [ %i.cn, %bb.l ] ; 3 uses
+  %.sroa.58.0120.i.i = phi i64 [ %i.bq, %.lr.ph.preheader.i.i ], [ %i.br, %bb.l ]
   %i.br = add nsw i64 %.sroa.58.0120.i.i, -1      ; 2 uses
   %i.bs = icmp eq ptr %.sroa.06.0121.i.i, %i.bp
   br i1 %i.bs, label %bb.g, label %bb.i
 
 bb.g:                                             ; preds = %bb.l, %.lr.ph.i.i
-  %.pre.i.i = load ptr, ptr %i.ba, align 8        ; 2 uses
-  %.pre157.i.i = load i64, ptr %i.bb, align 8     ; 2 uses
+  %.pre.i.i = load ptr, ptr %i.ba, align 8, !nonnull !6, !noundef !6 ; 2 uses
+  %.pre157.i.i = load i64, ptr %i.bb, align 8, !noundef !6 ; 2 uses
   %.idx83 = mul nuw nsw i64 %.pre157.i.i, 264     ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.pre.i.i, i64 %.idx83
   %.not.i.i = icmp ne i64 %.sroa.055.0123.i.i, 0
@@ -1497,7 +1497,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bu = getelementptr inbounds nuw i8, ptr %.pre.i.i, i64 %.idx ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
-  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service16local_threadsafe7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
+  %i.bv = call { i1, i8 } @_RNvYNtNtNtCsg6ZEkMtNi4J_8iceoryx27service16local_threadsafe7ServiceNtB6_7Service10does_existCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %i.bu, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.ap, i32 noundef 3) #17 ; 2 uses
   %i.bw = extractvalue { i1, i8 } %i.bv, 0
   %i.bx = extractvalue { i1, i8 } %i.bv, 1        ; 3 uses
   br i1 %i.bw, label %.loopexit.i.i, label %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultbNtNtCsg6ZEkMtNi4J_8iceoryx27service19ServiceDetailsErrorE6unwrapCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit93.peel.i.i, !prof !14

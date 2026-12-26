@@ -205,9 +205,9 @@ bb.be:                                            ; preds = %bb.bd
   br label %_ZNSt6vectorIfSaIfEE6resizeEm.exit
 
 _ZNSt6vectorIfSaIfEE6resizeEm.exit:               ; preds = %bb.be, %bb.bb, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i, %bb.bd
-  %.sroa.0237.7 = phi ptr [ %.sroa.0237.1561, %bb.bd ], [ %.sroa.0237.1561, %bb.be ], [ %.sroa.0237.1561, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i ], [ %.sroa.0237.1561, %bb.bb ], [ %i.rb, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i ] ; 2 uses
-  %.sroa.19.5 = phi ptr [ %.sroa.19.1562, %bb.bd ], [ %spec.select336, %bb.be ], [ %i.qy, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i ], [ %i.qw, %bb.bb ], [ %i.rh, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i ] ; 2 uses
-  %.sroa.37.7 = phi ptr [ %.sroa.37.1563, %bb.bd ], [ %.sroa.37.1563, %bb.be ], [ %.sroa.37.1563, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i ], [ %.sroa.37.1563, %bb.bb ], [ %i.ri, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i ] ; 2 uses
+  %.sroa.0237.7 = phi ptr [ %.sroa.0237.1561, %bb.bd ], [ %.sroa.0237.1561, %bb.be ], [ %.sroa.0237.1561, %bb.bb ], [ %i.rb, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i ], [ %.sroa.0237.1561, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i ] ; 2 uses
+  %.sroa.19.5 = phi ptr [ %.sroa.19.1562, %bb.bd ], [ %spec.select336, %bb.be ], [ %i.qw, %bb.bb ], [ %i.rh, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i ], [ %i.qy, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i ] ; 2 uses
+  %.sroa.37.7 = phi ptr [ %.sroa.37.1563, %bb.bd ], [ %.sroa.37.1563, %bb.be ], [ %.sroa.37.1563, %bb.bb ], [ %i.ri, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit36.i ], [ %.sroa.37.1563, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i ] ; 2 uses
   %i.rk = load ptr, ptr %i.ip, align 8, !tbaa !247
   %i.rl = load ptr, ptr %5, align 8, !tbaa !248   ; 2 uses
   %.not569 = icmp eq ptr %i.rk, %i.rl

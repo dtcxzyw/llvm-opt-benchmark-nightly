@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %._crit_edge102, %bb
   %exitcond138.not = icmp eq i64 %indvars.iv.next136, %wide.trip.count
   br i1 %exitcond138.not, label %._crit_edge111, label %.lr.ph110, !llvm.loop !3789
 
-._crit_edge111:                                   ; preds = %.lr.ph110, %middle.block, %._crit_edge92, %bb.a
+._crit_edge111:                                   ; preds = %.lr.ph110, %middle.block, %bb.a, %._crit_edge92
   %.082.lcssa141 = phi double [ undef, %bb.a ], [ %.pre, %._crit_edge92 ], [ %i.ef, %middle.block ], [ %i.ef, %.lr.ph110 ]
   %i.ek = fptrunc double %.082.lcssa141 to float
   br label %bb.e

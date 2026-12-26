@@ -205,7 +205,7 @@ _ZN5boost5beast9unit_test5suite4passIvEEvv.exit.i1571: ; preds = %bb.mw
   call void @_ZN5boost5beast9unit_test6runner4passIvEEvv(ptr noundef nonnull align 8 dereferenceable(88) %i.ccz)
   br label %_ZN5boost5beast9unit_test5suite6expectIbA1_cEEbRKT_RKT0_PKci.exit1572
 
-.critedge:                                        ; preds = %_ZNK5boost5beast15buffers_adaptorINS0_14buffers_tripleEE4dataEv.exit1436, %_ZN5boost5beast9unit_test5suite6expectIbA1_cEEbRKT_RKT0_PKci.exit, %.thread.i.i1442
+.critedge:                                        ; preds = %_ZN5boost5beast9unit_test5suite6expectIbA1_cEEbRKT_RKT0_PKci.exit, %_ZNK5boost5beast15buffers_adaptorINS0_14buffers_tripleEE4dataEv.exit1436, %.thread.i.i1442
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #28
   call void @_ZN5boost5beast9unit_test6detail11make_reasonIA1_cEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKT_PKci(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %16, ptr noundef nonnull align 1 dereferenceable(1) @.str.6, ptr noundef nonnull @.str.9, i32 noundef 585)
   %i.cda = getelementptr inbounds nuw i8, ptr %i.caz, i64 8 ; 2 uses

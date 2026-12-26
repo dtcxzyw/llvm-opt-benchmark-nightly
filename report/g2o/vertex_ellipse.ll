@@ -205,13 +205,17 @@ _ZN5Eigen10MatrixBaseINS_5BlockINS_6MatrixIfLi1ELi1ELi0ELi1ELi1EEELin1ELi1ELb0EE
 define linkonce_odr void @_ZNK5Eigen10MatrixBaseINS_5BlockINS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEE15makeHouseholderINS_11VectorBlockIS5_Lin1EEEEEvRT_RfSC_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(144) %1, ptr noundef nonnull align 4 dereferenceable(4) %2, ptr noundef nonnull align 4 dereferenceable(4) %3) local_unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !55   ; 6 uses
-  %i.c = add i64 %i.b, -1                         ; 8 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !55   ; 10 uses
+  %i.c = add nsw i64 %i.b, -1                     ; 4 uses
   %i.d = load ptr, ptr %0, align 8, !tbaa !54     ; 5 uses
   %i.e = ptrtoaddr ptr %i.d to i64                ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 4 ; 28 uses
-  %i.g = icmp eq i64 %i.c, 0
+  %i.g = icmp eq i64 %i.b, 1
   br i1 %i.g, label %_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread, label %bb.b
+
+_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread: ; preds = %bb.a
+  %4 = load float, ptr %i.d, align 4, !tbaa !12
+  br label %bb.h
 
 bb.b:                                             ; preds = %bb.a
   %i.h = sdiv i64 %i.c, 8
@@ -225,14 +229,14 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.l = load <4 x float>, ptr %i.f, align 1, !tbaa !13 ; 2 uses
   %i.m = fmul <4 x float> %i.l, %i.l              ; 3 uses
-  %i.n = icmp sgt i64 %i.c, 7
+  %i.n = icmp sgt i64 %i.b, 8
   br i1 %i.n, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 20
   %i.p = load <4 x float>, ptr %i.o, align 1, !tbaa !13 ; 2 uses
   %i.q = fmul <4 x float> %i.p, %i.p              ; 2 uses
-  %i.r = icmp samesign ugt i64 %i.c, 15
+  %i.r = icmp samesign ugt i64 %i.b, 16
   br i1 %i.r, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i, %bb.d
@@ -334,12 +338,12 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
 bb.g:                                             ; preds = %bb.b
   %i.bp = load float, ptr %i.f, align 4, !tbaa !12 ; 2 uses
   %i.bq = fmul float %i.bp, %i.bp                 ; 3 uses
-  %i.br = icmp sgt i64 %i.c, 1
+  %i.br = icmp sgt i64 %i.b, 2
   br i1 %i.br, label %.lr.ph90.i.i.i.i.preheader, label %_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit
 
 .lr.ph90.i.i.i.i.preheader:                       ; preds = %bb.g
-  %i.bs = add i64 %i.b, -2                        ; 2 uses
-  %i.bt = add i64 %i.b, -3
+  %i.bs = add nsw i64 %i.b, -2                    ; 2 uses
+  %i.bt = add nsw i64 %i.b, -3
   %xtraiter73 = and i64 %i.bs, 3                  ; 3 uses
   %i.bu = icmp ult i64 %i.bt, 3
   br i1 %i.bu, label %.lr.ph90.i.i.i.i.epil.preheader, label %.lr.ph90.i.i.i.i.preheader.new
@@ -375,10 +379,6 @@ bb.g:                                             ; preds = %bb.b
   %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.loopexit.unr-lcssa, label %.lr.ph90.i.i.i.i, !llvm.loop !204
-
-_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread: ; preds = %bb.a
-  %4 = load float, ptr %i.d, align 4, !tbaa !12
-  br label %bb.h
 
 _ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.loopexit.unr-lcssa: ; preds = %.lr.ph90.i.i.i.i
   %lcmp.mod74.not = icmp eq i64 %xtraiter73, 0

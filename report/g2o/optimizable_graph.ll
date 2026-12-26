@@ -205,13 +205,17 @@ _ZN5Eigen15SelfAdjointViewINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1E
 define linkonce_odr void @_ZNK5Eigen10MatrixBaseINS_5BlockINS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEEE15makeHouseholderINS_11VectorBlockIS5_Lin1EEEEEvRT_RdSC_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(152) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) local_unnamed_addr #17 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !211  ; 4 uses
-  %i.c = add i64 %i.b, -1                         ; 7 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !211  ; 7 uses
+  %i.c = add nsw i64 %i.b, -1                     ; 4 uses
   %i.d = load ptr, ptr %0, align 8, !tbaa !240    ; 5 uses
   %i.e = ptrtoaddr ptr %i.d to i64                ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 23 uses
-  %i.g = icmp eq i64 %i.c, 0
+  %i.g = icmp eq i64 %i.b, 1
   br i1 %i.g, label %_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread, label %bb.b
+
+_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread: ; preds = %bb.a
+  %4 = load double, ptr %i.d, align 8, !tbaa !213
+  br label %bb.h
 
 bb.b:                                             ; preds = %bb.a
   %i.h = sdiv i64 %i.c, 4
@@ -224,14 +228,14 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.l = load <2 x double>, ptr %i.f, align 1, !tbaa !92 ; 2 uses
   %i.m = fmul <2 x double> %i.l, %i.l             ; 3 uses
-  %i.n = icmp sgt i64 %i.c, 3
+  %i.n = icmp sgt i64 %i.b, 4
   br i1 %i.n, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.p = load <2 x double>, ptr %i.o, align 1, !tbaa !92 ; 2 uses
   %i.q = fmul <2 x double> %i.p, %i.p             ; 2 uses
-  %i.r = icmp samesign ugt i64 %i.c, 7
+  %i.r = icmp samesign ugt i64 %i.b, 8
   br i1 %i.r, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i, %bb.d
@@ -333,10 +337,6 @@ bb.g:                                             ; preds = %bb.b
   %i.bo = load double, ptr %i.f, align 8, !tbaa !213 ; 2 uses
   %i.bp = fmul double %i.bo, %i.bo
   br label %_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit
-
-_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread: ; preds = %bb.a
-  %4 = load double, ptr %i.d, align 8, !tbaa !213
-  br label %bb.h
 
 _ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit: ; preds = %.lr.ph85.i.i.i.i.prol.loopexit, %.lr.ph85.i.i.i.i, %bb.g, %bb.f
   %i.bq = phi double [ %i.bp, %bb.g ], [ %i.ai, %bb.f ], [ %.lcssa.unr, %.lr.ph85.i.i.i.i.prol.loopexit ], [ %i.bm, %.lr.ph85.i.i.i.i ] ; 2 uses

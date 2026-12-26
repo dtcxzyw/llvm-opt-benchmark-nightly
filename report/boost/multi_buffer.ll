@@ -204,7 +204,7 @@ _ZN5boost5beast9unit_test5suite4passIvEEvv.exit.i1270: ; preds = %bb.yw
   invoke void @_ZN5boost5beast9unit_test6runner4passIvEEvv(ptr noundef nonnull align 8 dereferenceable(88) %i.cri)
           to label %bb.zc unwind label %bb.aaa
 
-_ZNK5boost5beast6detail17buffer_bytes_implclINS0_18basic_multi_bufferISaIcEE8subrangeILb0EEEvEEmRKT_.exit696.thread: ; preds = %bb.yq, %bb.yn, %bb.yu, %_ZN5boost5beast18basic_multi_bufferISaIcEE8subrangeILb0EEC2ERKS3_mm.exit1260, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_18basic_multi_bufferISaIcEE8subrangeILb0EEEvEEmRKT_.exit696
+_ZNK5boost5beast6detail17buffer_bytes_implclINS0_18basic_multi_bufferISaIcEE8subrangeILb0EEEvEEmRKT_.exit696.thread: ; preds = %bb.yu, %bb.yq, %bb.yn, %_ZN5boost5beast18basic_multi_bufferISaIcEE8subrangeILb0EEC2ERKS3_mm.exit1260, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_18basic_multi_bufferISaIcEE8subrangeILb0EEEvEEmRKT_.exit696
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #29
   invoke void @_ZN5boost5beast9unit_test6detail11make_reasonIA1_cEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKT_PKci(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %8, ptr noundef nonnull align 1 dereferenceable(1) @.str.3, ptr noundef nonnull @.str.20, i32 noundef 585)
           to label %.noexc1274 unwind label %bb.aaa

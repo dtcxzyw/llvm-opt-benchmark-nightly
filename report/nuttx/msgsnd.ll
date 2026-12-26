@@ -202,7 +202,7 @@ bb.y:                                             ; preds = %bb.x
   call void @up_switch_context(ptr noundef %i.bx, ptr noundef %i.bn) #8
   br label %msgsnd_wait.exit.thread60
 
-msgsnd_wait.exit.thread60:                        ; preds = %msgsnd_wait.exit, %msgsnd_wait.exit.thread, %bb.r, %.loopexit.loopexit.i, %bb.x, %bb.y, %bb.c, %bb.b, %list_remove_head.exit
+msgsnd_wait.exit.thread60:                        ; preds = %msgsnd_wait.exit.thread, %bb.r, %.loopexit.loopexit.i, %msgsnd_wait.exit, %bb.x, %bb.y, %bb.c, %bb.b, %list_remove_head.exit
   %.1 = phi i32 [ %i.aq, %msgsnd_wait.exit ], [ -22, %bb.b ], [ -90, %bb.c ], [ -12, %msgsnd_wait.exit.thread ], [ 0, %list_remove_head.exit ], [ 0, %bb.y ], [ 0, %bb.x ], [ -11, %bb.r ], [ -11, %.loopexit.loopexit.i ] ; 2 uses
   %i.by = and i64 %i.c, 512
   %.not65 = icmp eq i64 %i.by, 0

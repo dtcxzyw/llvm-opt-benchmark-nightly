@@ -205,14 +205,14 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.k, label %.lr.ph.preheader, label %.preheader.i.thread
 
 .lr.ph.preheader:                                 ; preds = %bb.c
-  %4 = add nsw i64 %2, -2
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %5 = add nsw i64 %2, -2
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %.054 = phi i64 [ %i.q, %.lr.ph ], [ %4, %.lr.ph.preheader ] ; 3 uses
-  %.153 = phi ptr [ %i.p, %.lr.ph ], [ %5, %.lr.ph.preheader ] ; 3 uses
-  %.14152 = phi ptr [ %i.l, %.lr.ph ], [ %i.f, %.lr.ph.preheader ] ; 2 uses
+  %.054 = phi i64 [ %5, %.lr.ph.preheader ], [ %i.q, %.lr.ph ] ; 3 uses
+  %.153 = phi ptr [ %4, %.lr.ph.preheader ], [ %i.p, %.lr.ph ] ; 3 uses
+  %.14152 = phi ptr [ %i.f, %.lr.ph.preheader ], [ %i.l, %.lr.ph ] ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.14152, i64 8 ; 2 uses
   %i.m = load i64, ptr %.14152, align 8, !tbaa !82
   %i.n = tail call i64 @bn_mul_add_words(ptr noundef nonnull %.153, ptr noundef nonnull %i.l, i64 noundef %.054, i64 noundef %i.m)

@@ -205,9 +205,9 @@ bb.af:                                            ; preds = %bb.ae
   br label %.loopexit, !dbg !4126
 
 .lr.ph86:                                         ; preds = %.lr.ph86.preheader, %.lr.ph86
-  %i.cs = phi i32 [ %i.ct, %.lr.ph86 ], [ %.lcssa8796, %.lr.ph86.preheader ], !dbg !4127
-  %.sroa.0.585 = phi float [ %i.cu, %.lr.ph86 ], [ %.sroa.0.291, %.lr.ph86.preheader ]
-  %.sroa.019.384 = phi i32 [ %i.cv, %.lr.ph86 ], [ %i.cp, %.lr.ph86.preheader ]
+  %i.cs = phi i32 [ %.lcssa8796, %.lr.ph86.preheader ], [ %i.ct, %.lr.ph86 ], !dbg !4127
+  %.sroa.0.585 = phi float [ %.sroa.0.291, %.lr.ph86.preheader ], [ %i.cu, %.lr.ph86 ]
+  %.sroa.019.384 = phi i32 [ %i.cp, %.lr.ph86.preheader ], [ %i.cv, %.lr.ph86 ]
   %i.ct = add i32 %i.cs, 1, !dbg !4127            ; 2 uses
   %i.cu = fadd float %.sroa.0.585, 3.000000e+00, !dbg !4128 ; 2 uses
   %i.cv = lshr i32 %.sroa.019.384, 3, !dbg !4129  ; 2 uses
@@ -502,9 +502,9 @@ bb.af:                                            ; preds = %bb.ae
   br label %.loopexit, !dbg !4308
 
 .lr.ph86:                                         ; preds = %.lr.ph86.preheader, %.lr.ph86
-  %i.cs = phi i32 [ %i.ct, %.lr.ph86 ], [ %.lcssa8796, %.lr.ph86.preheader ], !dbg !4309
-  %.sroa.0.585 = phi float [ %i.cu, %.lr.ph86 ], [ %.sroa.0.291, %.lr.ph86.preheader ]
-  %.sroa.019.384 = phi i32 [ %i.cv, %.lr.ph86 ], [ %i.cp, %.lr.ph86.preheader ]
+  %i.cs = phi i32 [ %.lcssa8796, %.lr.ph86.preheader ], [ %i.ct, %.lr.ph86 ], !dbg !4309
+  %.sroa.0.585 = phi float [ %.sroa.0.291, %.lr.ph86.preheader ], [ %i.cu, %.lr.ph86 ]
+  %.sroa.019.384 = phi i32 [ %i.cp, %.lr.ph86.preheader ], [ %i.cv, %.lr.ph86 ]
   %i.ct = add i32 %i.cs, 1, !dbg !4309            ; 2 uses
   %i.cu = fadd float %.sroa.0.585, 3.000000e+00, !dbg !4310 ; 2 uses
   %i.cv = lshr i32 %.sroa.019.384, 3, !dbg !4311  ; 2 uses
@@ -799,9 +799,9 @@ bb.af:                                            ; preds = %bb.ae
   br label %.loopexit, !dbg !4490
 
 .lr.ph86:                                         ; preds = %.lr.ph86.preheader, %.lr.ph86
-  %i.cs = phi i32 [ %i.ct, %.lr.ph86 ], [ %.lcssa8796, %.lr.ph86.preheader ], !dbg !4491
-  %.sroa.0.585 = phi float [ %i.cu, %.lr.ph86 ], [ %.sroa.0.291, %.lr.ph86.preheader ]
-  %.sroa.019.384 = phi i32 [ %i.cv, %.lr.ph86 ], [ %i.cp, %.lr.ph86.preheader ]
+  %i.cs = phi i32 [ %.lcssa8796, %.lr.ph86.preheader ], [ %i.ct, %.lr.ph86 ], !dbg !4491
+  %.sroa.0.585 = phi float [ %.sroa.0.291, %.lr.ph86.preheader ], [ %i.cu, %.lr.ph86 ]
+  %.sroa.019.384 = phi i32 [ %i.cp, %.lr.ph86.preheader ], [ %i.cv, %.lr.ph86 ]
   %i.ct = add i32 %i.cs, 1, !dbg !4491            ; 2 uses
   %i.cu = fadd float %.sroa.0.585, 3.000000e+00, !dbg !4492 ; 2 uses
   %i.cv = lshr i32 %.sroa.019.384, 3, !dbg !4493  ; 2 uses

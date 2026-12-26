@@ -205,7 +205,7 @@ bb.a:
   %17 = alloca %class.obj_ref, align 8            ; 9 uses
   %18 = alloca %class.obj_ref, align 8            ; 14 uses
   %19 = alloca %class.obj_ref, align 8            ; 15 uses
-  %20 = alloca %class.obj_ref, align 8            ; 21 uses
+  %20 = alloca %class.obj_ref, align 8            ; 23 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #29
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !207, !nonnull !99, !align !100 ; 11 uses
@@ -608,18 +608,18 @@ bb.ey:                                            ; preds = %bb.ew, %bb.ev, %bb.
 
 bb.ez:                                            ; preds = %bb.ey
   %i.adq = icmp ugt i32 %i.zd, 1
-  %.pre758 = load ptr, ptr %20, align 8, !tbaa !110 ; 2 uses
   br i1 %i.adq, label %.lr.ph632.preheader, label %.loopexit585
 
 .lr.ph632.preheader:                              ; preds = %bb.ez
+  %.pre = load ptr, ptr %20, align 8, !tbaa !110
   %i.adr = add i32 %i.zd, -2
   br label %.lr.ph632
 
 .lr.ph632:                                        ; preds = %.lr.ph632.preheader, %bb.fe
-  %i.ads = phi ptr [ %i.adt, %bb.fe ], [ %.pre758, %.lr.ph632.preheader ]
+  %i.ads = phi ptr [ %i.adt, %bb.fe ], [ %.pre, %.lr.ph632.preheader ]
   %.050631 = phi i32 [ %i.aec, %bb.fe ], [ 0, %.lr.ph632.preheader ] ; 2 uses
   %i.adt = invoke noundef ptr @_ZN10polynomial7manager3imp9exact_divEPKNS_10polynomialES4_(ptr noundef nonnull align 8 dereferenceable(824) %0, ptr noundef %i.ads, ptr noundef %i.ua)
-          to label %bb.fa unwind label %.loopexit.split-lp.loopexit ; 6 uses
+          to label %bb.fa unwind label %.loopexit.split-lp.loopexit ; 5 uses
 
 bb.fa:                                            ; preds = %.lr.ph632
   %.not.i397 = icmp eq ptr %i.adt, null
@@ -656,7 +656,7 @@ bb.fe:                                            ; preds = %bb.fc, %bb.fb, %bb.
   br i1 %exitcond746.not, label %.loopexit585, label %.lr.ph632, !llvm.loop !429
 
 .loopexit585:                                     ; preds = %bb.fe, %bb.ez
-  %21 = phi ptr [ %.pre758, %bb.ez ], [ %i.adt, %bb.fe ] ; 3 uses
+  %21 = load ptr, ptr %20, align 8, !tbaa !110    ; 3 uses
   %.not.i403 = icmp eq ptr %i.ua, %21
   br i1 %.not.i403, label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEEaSERKS3_.exit410, label %bb.ff
 
@@ -1059,18 +1059,18 @@ bb.gm:                                            ; preds = %bb.gk, %bb.gj, %bb.
 
 bb.gn:                                            ; preds = %bb.gm
   %i.aly = icmp ugt i32 %.122.i458, 1
-  %.pre761 = load ptr, ptr %20, align 8, !tbaa !110 ; 2 uses
   br i1 %i.aly, label %.lr.ph662, label %.loopexit
 
 .lr.ph662:                                        ; preds = %bb.gn
+  %.pre755 = load ptr, ptr %20, align 8, !tbaa !110
   %i.alz = add i32 %.122.i458, -2
   br label %bb.go
 
 bb.go:                                            ; preds = %.lr.ph662, %bb.gt
-  %i.ama = phi ptr [ %.pre761, %.lr.ph662 ], [ %i.amb, %bb.gt ]
+  %i.ama = phi ptr [ %.pre755, %.lr.ph662 ], [ %i.amb, %bb.gt ]
   %.0661 = phi i32 [ 0, %.lr.ph662 ], [ %i.amk, %bb.gt ] ; 2 uses
   %i.amb = invoke noundef ptr @_ZN10polynomial7manager3imp9exact_divEPKNS_10polynomialES4_(ptr noundef nonnull align 8 dereferenceable(824) %0, ptr noundef %i.ama, ptr noundef %i.aek)
-          to label %bb.gp unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 6 uses
+          to label %bb.gp unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
 
 bb.gp:                                            ; preds = %bb.go
   %.not.i506 = icmp eq ptr %i.amb, null
@@ -1157,27 +1157,27 @@ bb.gt:                                            ; preds = %bb.gr, %bb.gq, %bb.
   %.pre759 = load ptr, ptr %19, align 8, !tbaa !110
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.gn, %.loopexit.loopexit
-  %i.amn = phi ptr [ %i.amb, %.loopexit.loopexit ], [ %.pre761, %bb.gn ] ; 3 uses
-  %22 = phi ptr [ %.pre759, %.loopexit.loopexit ], [ %i.aek, %bb.gn ] ; 6 uses
-  %.not.i512 = icmp eq ptr %22, %i.amn
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.gn
+  %i.amn = phi ptr [ %i.aek, %bb.gn ], [ %.pre759, %.loopexit.loopexit ] ; 6 uses
+  %22 = load ptr, ptr %20, align 8, !tbaa !110    ; 3 uses
+  %.not.i512 = icmp eq ptr %i.amn, %22
   br i1 %.not.i512, label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEEaSERKS3_.exit519, label %bb.gu
 
 bb.gu:                                            ; preds = %.loopexit
-  %.not.i.i513 = icmp eq ptr %22, null
+  %.not.i.i513 = icmp eq ptr %i.amn, null
   br i1 %.not.i.i513, label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514, label %bb.gv
 
 bb.gv:                                            ; preds = %bb.gu
   %i.amo = load ptr, ptr %i.tt, align 8, !tbaa !111, !nonnull !99, !align !100
   %i.amp = load ptr, ptr %i.amo, align 8, !tbaa !94
-  %i.amq = load i32, ptr %22, align 8, !tbaa !108
+  %i.amq = load i32, ptr %i.amn, align 8, !tbaa !108
   %i.amr = add i32 %i.amq, -1                     ; 2 uses
-  store i32 %i.amr, ptr %22, align 8, !tbaa !108
+  store i32 %i.amr, ptr %i.amn, align 8, !tbaa !108
   %i.ams = icmp eq i32 %i.amr, 0
   br i1 %i.ams, label %bb.gw, label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514
 
 bb.gw:                                            ; preds = %bb.gv
-  invoke void @_ZN10polynomial7manager3imp3delEPNS_10polynomialE(ptr noundef nonnull align 8 dereferenceable(824) %i.amp, ptr noundef nonnull %22)
+  invoke void @_ZN10polynomial7manager3imp3delEPNS_10polynomialE(ptr noundef nonnull align 8 dereferenceable(824) %i.amp, ptr noundef nonnull %i.amn)
           to label %.noexc518 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc518:                                        ; preds = %bb.gw
@@ -1185,7 +1185,7 @@ bb.gw:                                            ; preds = %bb.gv
   br label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514
 
 _ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514: ; preds = %.noexc518, %bb.gv, %bb.gu
-  %i.amt = phi ptr [ %i.amn, %bb.gu ], [ %.pr.pre.i517, %.noexc518 ], [ %i.amn, %bb.gv ] ; 5 uses
+  %i.amt = phi ptr [ %22, %bb.gu ], [ %.pr.pre.i517, %.noexc518 ], [ %22, %bb.gv ] ; 5 uses
   store ptr %i.amt, ptr %19, align 8, !tbaa !110
   %.not.i3.i515 = icmp eq ptr %i.amt, null
   br i1 %.not.i3.i515, label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEEaSERKS3_.exit519, label %_ZN10polynomial7manager7inc_refEPNS_10polynomialE.exit.i.i516
@@ -1197,7 +1197,7 @@ _ZN10polynomial7manager7inc_refEPNS_10polynomialE.exit.i.i516: ; preds = %_ZN7ob
   br label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEEaSERKS3_.exit519
 
 _ZN7obj_refIN10polynomial10polynomialENS0_7managerEEaSERKS3_.exit519: ; preds = %_ZN10polynomial7manager7inc_refEPNS_10polynomialE.exit.i.i516, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514, %.loopexit
-  %i.amw = phi ptr [ %i.amt, %_ZN10polynomial7manager7inc_refEPNS_10polynomialE.exit.i.i516 ], [ null, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514 ], [ %22, %.loopexit ]
+  %i.amw = phi ptr [ %i.amt, %_ZN10polynomial7manager7inc_refEPNS_10polynomialE.exit.i.i516 ], [ null, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEE7dec_refEv.exit.i514 ], [ %i.amn, %.loopexit ]
   %i.amx = load ptr, ptr %16, align 8, !tbaa !110
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
   store i32 0, ptr %5, align 8, !tbaa !91
