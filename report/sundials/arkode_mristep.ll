@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !156  ; 4 uses
   %.not66 = icmp eq ptr %i.r, null                ; 2 uses
-  %i.s = add i32 %i.c, -1                         ; 4 uses
+  %i.s = add i32 %i.c, -1                         ; 3 uses
   %i.t = tail call i32 @llvm.umin.i32(i32 %1, i32 %i.s) ; 8 uses
   br i1 %.not, label %.lr.ph82.split.us, label %.lr.ph82.split
 
@@ -420,7 +420,6 @@ bb.l:                                             ; preds = %.epil.preheader181
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod174 = trunc i32 %i.t to i1
   %xtraiter176 = and i64 %wide.trip.count115, 1
-  %5 = icmp eq i32 %i.s, 0
   %unroll_iter179 = and i64 %wide.trip.count115, 4294967294
   %lcmp.mod177.not = icmp eq i64 %xtraiter176, 0
   %lcmp.mod178 = trunc i32 %i.cz to i1
@@ -508,11 +507,11 @@ bb.q:                                             ; preds = %.epil.preheader
 
 ..loopexit70_crit_edge.us88:                      ; preds = %.epil.preheader, %bb.q, %..loopexit70_crit_edge.us88.unr-lcssa
   %i.ep = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %indvars.iv117 ; 3 uses
-  br i1 %5, label %.epil.preheader175, label %..loopexit70_crit_edge.us88.new
+  br label %..loopexit70_crit_edge.us88.new
 
-..loopexit70_crit_edge.us88.new:                  ; preds = %..loopexit70_crit_edge.us88, %bb.u
-  %indvars.iv112 = phi i64 [ %indvars.iv.next113.1, %bb.u ], [ 0, %..loopexit70_crit_edge.us88 ] ; 4 uses
-  %niter180 = phi i64 [ %niter180.next.1, %bb.u ], [ 0, %..loopexit70_crit_edge.us88 ]
+..loopexit70_crit_edge.us88.new:                  ; preds = %bb.u, %..loopexit70_crit_edge.us88
+  %indvars.iv112 = phi i64 [ 0, %..loopexit70_crit_edge.us88 ], [ %indvars.iv.next113.1, %bb.u ] ; 4 uses
+  %niter180 = phi i64 [ 0, %..loopexit70_crit_edge.us88 ], [ %niter180.next.1, %bb.u ]
   %i.eq = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv112
   %i.er = load i32, ptr %i.eq, align 4, !tbaa !35 ; 2 uses
   %i.es = icmp sgt i32 %i.er, -1
@@ -552,7 +551,7 @@ bb.t:                                             ; preds = %bb.s
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
-  %indvars.iv.next113.1 = add nuw nsw i64 %indvars.iv112, 2 ; 2 uses
+  %indvars.iv.next113.1 = add nuw nsw i64 %indvars.iv112, 2 ; 3 uses
   %niter180.next.1 = add i64 %niter180, 2         ; 2 uses
   %niter180.ncmp.1 = icmp eq i64 %niter180.next.1, %unroll_iter179
   br i1 %niter180.ncmp.1, label %..loopexit_crit_edge.us93.unr-lcssa, label %..loopexit70_crit_edge.us88.new
@@ -560,10 +559,9 @@ bb.u:                                             ; preds = %bb.t, %bb.s
 ..loopexit_crit_edge.us93.unr-lcssa:              ; preds = %bb.u
   br i1 %lcmp.mod177.not, label %..loopexit_crit_edge.us93, label %.epil.preheader175
 
-.epil.preheader175:                               ; preds = %..loopexit_crit_edge.us93.unr-lcssa, %..loopexit70_crit_edge.us88
-  %indvars.iv112.epil.init = phi i64 [ 0, %..loopexit70_crit_edge.us88 ], [ %indvars.iv.next113.1, %..loopexit_crit_edge.us93.unr-lcssa ] ; 2 uses
+.epil.preheader175:                               ; preds = %..loopexit_crit_edge.us93.unr-lcssa
   tail call void @llvm.assume(i1 %lcmp.mod178)
-  %i.fo = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv112.epil.init
+  %i.fo = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.next113.1
   %i.fp = load i32, ptr %i.fo, align 4, !tbaa !35 ; 2 uses
   %i.fq = icmp sgt i32 %i.fp, -1
   br i1 %i.fq, label %bb.v, label %..loopexit_crit_edge.us93
@@ -572,7 +570,7 @@ bb.v:                                             ; preds = %.epil.preheader175
   %i.fr = load ptr, ptr %i.ep, align 8, !tbaa !158
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %i.fr, i64 %i.p
   %i.ft = load ptr, ptr %i.fs, align 8, !tbaa !159
-  %i.fu = getelementptr inbounds nuw [8 x i8], ptr %i.ft, i64 %indvars.iv112.epil.init
+  %i.fu = getelementptr inbounds nuw [8 x i8], ptr %i.ft, i64 %indvars.iv.next113.1
   %i.fv = load double, ptr %i.fu, align 8, !tbaa !48
   %i.fw = zext nneg i32 %i.fp to i64
   %i.fx = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.fw ; 2 uses

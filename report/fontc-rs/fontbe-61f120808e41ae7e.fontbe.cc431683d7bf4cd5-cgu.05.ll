@@ -204,16 +204,16 @@ bb.a:
   %i.c = add i64 %i.a, -9223372036854775807
   %i.d = select i1 %i.b, i64 %i.c, i64 0          ; 3 uses
   %i.e = load i64, ptr %1, align 8, !range !29, !noundef !10 ; 2 uses
-  %2 = icmp slt i64 %i.e, 0
+  %2 = icmp sgt i64 %i.e, -1                      ; 2 uses
   %i.f = add i64 %i.e, -9223372036854775807
-  %i.g = select i1 %2, i64 %i.f, i64 0            ; 2 uses
+  %i.g = select i1 %2, i64 0, i64 %i.f            ; 2 uses
   %i.h = tail call i8 @llvm.scmp.i8.i64(i64 %i.d, i64 %i.g)
   %i.i = icmp eq i64 %i.d, %i.g
   br i1 %i.i, label %bb.b, label %_RNvXsbi_NtNtCs6WnK4nVnpEz_11write_fonts6tables6layoutNtB6_6DeviceNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit
 
 bb.b:                                             ; preds = %bb.a
   switch i64 %i.d, label %bb.c [
-    i64 0, label %bb.d
+    i64 0, label %3
     i64 1, label %bb.i
     i64 2, label %_RNvXsbi_NtNtCs6WnK4nVnpEz_11write_fonts6tables6layoutNtB6_6DeviceNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit
   ]
@@ -221,7 +221,10 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   unreachable
 
-bb.d:                                             ; preds = %bb.b
+3:                                                ; preds = %bb.b
+  br i1 %2, label %bb.d, label %_RNvXsbi_NtNtCs6WnK4nVnpEz_11write_fonts6tables6layoutNtB6_6DeviceNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit
+
+bb.d:                                             ; preds = %3
   tail call void @llvm.experimental.noalias.scope.decl(metadata !4298)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !4299)
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 26
@@ -287,8 +290,8 @@ bb.h:                                             ; preds = %.lr.ph.i.i
   %i.ap = icmp eq i16 %.val10.i.i, %.val11.i.i
   br i1 %i.ap, label %bb.h, label %.loopexit.i.i
 
-_RNvXsbi_NtNtCs6WnK4nVnpEz_11write_fonts6tables6layoutNtB6_6DeviceNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit: ; preds = %_RNCNvXs7_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsENtB7_8SliceOrd7compare0CshxhuDJfZv4T_6fontbe.exit.i, %._crit_edge.i, %.loopexit.i.i, %._crit_edge.i.i, %bb.f, %bb.e, %bb.d, %bb.b, %bb.a
-  %.sroa.0.0 = phi i8 [ 0, %bb.b ], [ %i.h, %bb.a ], [ %i.am, %.loopexit.i.i ], [ %i.al, %._crit_edge.i.i ], [ %i.ba, %._crit_edge.i ], [ %i.n, %bb.d ], [ %i.z, %bb.f ], [ %i.t, %bb.e ], [ %.sroa.0.0.i.i.i, %_RNCNvXs7_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsENtB7_8SliceOrd7compare0CshxhuDJfZv4T_6fontbe.exit.i ]
+_RNvXsbi_NtNtCs6WnK4nVnpEz_11write_fonts6tables6layoutNtB6_6DeviceNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit: ; preds = %_RNCNvXs7_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsENtB7_8SliceOrd7compare0CshxhuDJfZv4T_6fontbe.exit.i, %._crit_edge.i, %.loopexit.i.i, %._crit_edge.i.i, %bb.f, %bb.e, %bb.d, %bb.b, %3, %bb.a
+  %.sroa.0.0 = phi i8 [ 0, %bb.b ], [ %i.h, %bb.a ], [ %i.am, %.loopexit.i.i ], [ %i.ba, %._crit_edge.i ], [ 0, %3 ], [ %i.n, %bb.d ], [ %i.z, %bb.f ], [ %i.t, %bb.e ], [ %i.al, %._crit_edge.i.i ], [ %.sroa.0.0.i.i.i, %_RNCNvXs7_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsENtB7_8SliceOrd7compare0CshxhuDJfZv4T_6fontbe.exit.i ]
   ret i8 %.sroa.0.0
 
 bb.i:                                             ; preds = %bb.b

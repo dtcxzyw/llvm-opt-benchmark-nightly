@@ -202,10 +202,10 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not1823.i, label %.thread29, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.f
-  %.sroa.0.0 = phi ptr [ %.sroa.0.1, %bb.f ], [ null, %.preheader.i ] ; 4 uses
-  %.sroa.6.0 = phi ptr [ %.sroa.6.1, %bb.f ], [ null, %.preheader.i ] ; 4 uses
-  %i.c = phi ptr [ %10, %bb.f ], [ null, %.preheader.i ] ; 5 uses
-  %i.d = phi ptr [ %11, %bb.f ], [ null, %.preheader.i ] ; 5 uses
+  %.sroa.0.0 = phi ptr [ %.sroa.0.1, %bb.f ], [ null, %.preheader.i ] ; 6 uses
+  %.sroa.6.0 = phi ptr [ %.sroa.6.1, %bb.f ], [ null, %.preheader.i ] ; 6 uses
+  %i.c = phi ptr [ %3, %bb.f ], [ null, %.preheader.i ] ; 7 uses
+  %i.d = phi ptr [ %4, %bb.f ], [ null, %.preheader.i ] ; 7 uses
   %i.e = phi ptr [ %i.q, %bb.f ], [ %i.b, %.preheader.i ] ; 6 uses
   %.01524.i = phi ptr [ %i.p, %bb.f ], [ %1, %.preheader.i ] ; 5 uses
   %i.f = load i8, ptr %i.e, align 1, !tbaa !26
@@ -226,41 +226,31 @@ bb.d:                                             ; preds = %bb.c
 
 sub_0.i:                                          ; preds = %.lr.ph.i
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 1
-  %i.k = load i8, ptr %i.j, align 1               ; 2 uses
-  %2 = zext i8 %i.k to i32
-  %3 = sub nsw i32 97, %2
+  %i.k = load i8, ptr %i.j, align 1
   %.not25.i = icmp eq i8 %i.k, 97
-  br i1 %.not25.i, label %sub_1.i, label %.tail.i
+  br i1 %.not25.i, label %sub_1.i, label %bb.f, !prof !33
 
 sub_1.i:                                          ; preds = %sub_0.i
   %i.l = getelementptr inbounds nuw i8, ptr %i.e, i64 2
-  %i.m = load i8, ptr %i.l, align 1               ; 2 uses
-  %4 = zext i8 %i.m to i32
-  %5 = sub nsw i32 99, %4
+  %i.m = load i8, ptr %i.l, align 1
   %.not26.i = icmp eq i8 %i.m, 99
-  br i1 %.not26.i, label %sub_2.i, label %.tail.i
+  br i1 %.not26.i, label %sub_2.i, label %bb.f, !prof !33
 
 sub_2.i:                                          ; preds = %sub_1.i
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 3
   %i.o = load i8, ptr %i.n, align 1
-  %6 = zext i8 %i.o to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail.i
+  %2 = icmp eq i8 %i.o, 0
+  br i1 %2, label %bb.e, label %bb.f, !prof !34
 
-.tail.i:                                          ; preds = %sub_2.i, %sub_1.i, %sub_0.i
-  %8 = phi i32 [ %3, %sub_0.i ], [ %5, %sub_1.i ], [ %7, %sub_2.i ]
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %bb.e, label %bb.f, !prof !27
-
-bb.e:                                             ; preds = %.tail.i
+bb.e:                                             ; preds = %sub_2.i
   %.not19.i = icmp eq ptr %i.d, null
   br i1 %.not19.i, label %bb.f, label %hmac_drbg_kdf_get_ctx_params_decoder.exit, !prof !27
 
-bb.f:                                             ; preds = %bb.e, %bb.d, %.tail.i, %bb.c, %.lr.ph.i
-  %.sroa.0.1 = phi ptr [ %.sroa.0.0, %.lr.ph.i ], [ %.sroa.0.0, %.tail.i ], [ %.sroa.0.0, %bb.c ], [ %.01524.i, %bb.d ], [ %.sroa.0.0, %bb.e ] ; 3 uses
-  %.sroa.6.1 = phi ptr [ %.sroa.6.0, %.lr.ph.i ], [ %.sroa.6.0, %.tail.i ], [ %.sroa.6.0, %bb.c ], [ %.sroa.6.0, %bb.d ], [ %.01524.i, %bb.e ] ; 3 uses
-  %10 = phi ptr [ %i.c, %.lr.ph.i ], [ %i.c, %.tail.i ], [ %i.c, %bb.c ], [ %.01524.i, %bb.d ], [ %i.c, %bb.e ]
-  %11 = phi ptr [ %i.d, %.lr.ph.i ], [ %i.d, %.tail.i ], [ %i.d, %bb.c ], [ %i.d, %bb.d ], [ %.01524.i, %bb.e ]
+bb.f:                                             ; preds = %bb.e, %bb.d, %sub_2.i, %sub_1.i, %sub_0.i, %bb.c, %.lr.ph.i
+  %.sroa.0.1 = phi ptr [ %.sroa.0.0, %.lr.ph.i ], [ %.sroa.0.0, %sub_0.i ], [ %.sroa.0.0, %bb.c ], [ %.01524.i, %bb.d ], [ %.sroa.0.0, %sub_2.i ], [ %.sroa.0.0, %sub_1.i ], [ %.sroa.0.0, %bb.e ] ; 3 uses
+  %.sroa.6.1 = phi ptr [ %.sroa.6.0, %.lr.ph.i ], [ %.sroa.6.0, %sub_0.i ], [ %.sroa.6.0, %bb.c ], [ %.sroa.6.0, %bb.d ], [ %.sroa.6.0, %sub_2.i ], [ %.sroa.6.0, %sub_1.i ], [ %.01524.i, %bb.e ] ; 3 uses
+  %3 = phi ptr [ %i.c, %.lr.ph.i ], [ %i.c, %sub_0.i ], [ %i.c, %bb.c ], [ %.01524.i, %bb.d ], [ %i.c, %sub_2.i ], [ %i.c, %sub_1.i ], [ %i.c, %bb.e ]
+  %4 = phi ptr [ %i.d, %.lr.ph.i ], [ %i.d, %sub_0.i ], [ %i.d, %bb.c ], [ %i.d, %bb.d ], [ %i.d, %sub_2.i ], [ %i.d, %sub_1.i ], [ %.01524.i, %bb.e ]
   %i.p = getelementptr inbounds nuw i8, ptr %.01524.i, i64 40 ; 2 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !25   ; 2 uses
   %.not18.i = icmp eq ptr %i.q, null
@@ -422,4 +412,6 @@ attributes #6 = { nounwind willreturn memory(read) }
 !30 = !{!8, !8, i64 0}
 !31 = !{!12, !12, i64 0}
 !32 = distinct !{!32, !28}
+!33 = !{!"branch_weights", i32 2146410443, i32 1073205}
+!34 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 end_hunk_0

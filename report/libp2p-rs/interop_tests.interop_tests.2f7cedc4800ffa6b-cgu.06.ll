@@ -205,10 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %_RNvMs_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB4_10NegotiatedINtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEE4pollCs44McOc0n4RX_13interop_tests.exit, %bb.a
   %i.al = load i64, ptr %0, align 8, !range !36, !noundef !10 ; 2 uses
-  %4 = icmp slt i64 %i.al, 0
-  %5 = add i64 %i.al, -9223372036854775807
-  %6 = select i1 %4, i64 %5, i64 0                ; 2 uses
-  %i.am = icmp eq i64 %6, 1
+  %i.am = icmp eq i64 %i.al, -9223372036854775808
   br i1 %i.am, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -216,9 +213,9 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.bw
 
 bb.d:                                             ; preds = %bb.b
+  %4 = icmp sgt i64 %i.al, -1
   call void @llvm.experimental.noalias.scope.decl(metadata !10554)
-  %7 = icmp eq i64 %6, 0
-  br i1 %7, label %_RNvXs1_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB5_10NegotiatedINtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEENtNtCs5vIp9T9TAX9_10futures_io6if_std10AsyncWrite10poll_flushCs44McOc0n4RX_13interop_tests.exit.i, label %bb.e, !prof !54
+  br i1 %4, label %_RNvXs1_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB5_10NegotiatedINtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEENtNtCs5vIp9T9TAX9_10futures_io6if_std10AsyncWrite10poll_flushCs44McOc0n4RX_13interop_tests.exit.i, label %bb.e, !prof !54
 
 _RNvXs1_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB5_10NegotiatedINtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEENtNtCs5vIp9T9TAX9_10futures_io6if_std10AsyncWrite10poll_flushCs44McOc0n4RX_13interop_tests.exit.i: ; preds = %bb.d
   %i.ao = call { i64, ptr } @_RNvXs1_NtCsbVDXp34Q3tF_18multistream_select16length_delimitedINtB5_15LengthDelimitedINtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEEINtCs7OkeAlsyVKR_12futures_sink4SinkNtNtCs1eA6bChxBZF_5bytes5bytes5BytesE10poll_flushCs44McOc0n4RX_13interop_tests(ptr noalias nofree noundef nonnull align 8 dereferenceable(144) %i.u, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1) ; 2 uses
@@ -621,10 +618,7 @@ bb.a:
 
 bb.b:                                             ; preds = %_RNvMs_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB4_10NegotiatedINtNtCshuexzQAPOo_12libp2p_noise2io6OutputIBR_INtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEEEE4pollCs44McOc0n4RX_13interop_tests.exit, %bb.a
   %i.ak = load i64, ptr %0, align 8, !range !36, !noundef !10 ; 2 uses
-  %4 = icmp slt i64 %i.ak, 0
-  %5 = add i64 %i.ak, -9223372036854775807
-  %6 = select i1 %4, i64 %5, i64 0                ; 2 uses
-  %i.al = icmp eq i64 %6, 1
+  %i.al = icmp eq i64 %i.ak, -9223372036854775808
   br i1 %i.al, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -632,9 +626,9 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.bw
 
 bb.d:                                             ; preds = %bb.b
+  %4 = icmp sgt i64 %i.ak, -1
   call void @llvm.experimental.noalias.scope.decl(metadata !10605)
-  %7 = icmp eq i64 %6, 0
-  br i1 %7, label %_RNvXs1_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB5_10NegotiatedINtNtCshuexzQAPOo_12libp2p_noise2io6OutputIBS_INtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEEEENtNtCs5vIp9T9TAX9_10futures_io6if_std10AsyncWrite10poll_flushCs44McOc0n4RX_13interop_tests.exit.i, label %bb.e, !prof !54
+  br i1 %4, label %_RNvXs1_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB5_10NegotiatedINtNtCshuexzQAPOo_12libp2p_noise2io6OutputIBS_INtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEEEENtNtCs5vIp9T9TAX9_10futures_io6if_std10AsyncWrite10poll_flushCs44McOc0n4RX_13interop_tests.exit.i, label %bb.e, !prof !54
 
 _RNvXs1_NtCsbVDXp34Q3tF_18multistream_select10negotiatedINtB5_10NegotiatedINtNtCshuexzQAPOo_12libp2p_noise2io6OutputIBS_INtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEEEENtNtCs5vIp9T9TAX9_10futures_io6if_std10AsyncWrite10poll_flushCs44McOc0n4RX_13interop_tests.exit.i: ; preds = %bb.d
   %i.an = call { i64, ptr } @_RNvXs1_NtCsbVDXp34Q3tF_18multistream_select16length_delimitedINtB5_15LengthDelimitedINtNtCshuexzQAPOo_12libp2p_noise2io6OutputINtNtB7_10negotiated10NegotiatedINtCshlctkzJY7Kq_14rw_stream_sink12RwStreamSinkINtCsknXHD0xsxtc_16libp2p_websocket15BytesConnectionNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEEEEEINtCs7OkeAlsyVKR_12futures_sink4SinkNtNtCs1eA6bChxBZF_5bytes5bytes5BytesE10poll_flushCs44McOc0n4RX_13interop_tests(ptr noalias nofree noundef nonnull align 8 dereferenceable(632) %0, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1) ; 2 uses

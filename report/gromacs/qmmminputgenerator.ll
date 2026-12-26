@@ -204,21 +204,16 @@ bb.c:                                             ; preds = %bb.a
   store <2 x float> zeroinitializer, ptr %4, align 8, !tbaa !52
   %i.at = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   store float 0.000000e+00, ptr %i.at, align 8, !tbaa !52
-  %5 = add nsw i64 %i.i, -1                       ; 2 uses
-  %.not = icmp eq i64 %5, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph304
-
-.lr.ph304:                                        ; preds = %bb.c
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 176
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 176
+  %6 = add nsw i64 %i.i, -2
   br label %.lr.ph.preheader
 
 .loopexit:                                        ; preds = %.lr.ph
-  %exitcond309.not = icmp eq i64 %i.gu, %5
+  %exitcond309.not = icmp eq i64 %.094302, %6
   br i1 %exitcond309.not, label %._crit_edge, label %.lr.ph.preheader, !llvm.loop !89
 
-._crit_edge:                                      ; preds = %.loopexit, %bb.c
-  %.0.lcssa = phi float [ 0.000000e+00, %bb.c ], [ %spec.select, %.loopexit ]
-  %i.au = fmul float %1, %.0.lcssa                ; 3 uses
+._crit_edge:                                      ; preds = %.loopexit
+  %i.au = fmul float %1, %spec.select             ; 3 uses
   %i.av = load float, ptr %i.ar, align 4, !tbaa !52 ; 8 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ax = load float, ptr %i.aw, align 8, !tbaa !52 ; 8 uses
@@ -444,10 +439,10 @@ bb.f:                                             ; preds = %_ZN3gmx15computeQMB
   %i.gt = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 2 uses
   br label %bb.g
 
-.lr.ph.preheader:                                 ; preds = %.loopexit, %.lr.ph304
-  %.0303 = phi float [ 0.000000e+00, %.lr.ph304 ], [ %spec.select, %.loopexit ]
-  %.094302 = phi i64 [ 0, %.lr.ph304 ], [ %i.gu, %.loopexit ] ; 2 uses
-  %i.gu = add nuw i64 %.094302, 1                 ; 3 uses
+.lr.ph.preheader:                                 ; preds = %.loopexit, %bb.c
+  %.0303 = phi float [ 0.000000e+00, %bb.c ], [ %spec.select, %.loopexit ]
+  %.094302 = phi i64 [ 0, %bb.c ], [ %i.gu, %.loopexit ] ; 3 uses
+  %i.gu = add nuw i64 %.094302, 1                 ; 2 uses
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
@@ -458,7 +453,7 @@ bb.f:                                             ; preds = %_ZN3gmx15computeQMB
   %i.gx = load ptr, ptr %i.gw, align 8, !tbaa !59 ; 2 uses
   %i.gy = getelementptr inbounds nuw [8 x i8], ptr %i.gx, i64 %.094302
   %i.gz = load i64, ptr %i.gy, align 8, !tbaa !26
-  %i.ha = load i64, ptr %6, align 8
+  %i.ha = load i64, ptr %5, align 8
   %i.hb = inttoptr i64 %i.ha to ptr               ; 2 uses
   %i.hc = getelementptr inbounds [12 x i8], ptr %i.hb, i64 %i.gz
   %i.hd = getelementptr inbounds nuw [8 x i8], ptr %i.gx, i64 %.095300

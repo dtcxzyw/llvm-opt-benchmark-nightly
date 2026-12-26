@@ -204,33 +204,23 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not.2.i.i, label %round_name_to_mode.exit.thread.i, label %sub_0.i
 
 sub_0.i:                                          ; preds = %bb.m
-  %i.ah = load i8, ptr %i.ad, align 1             ; 2 uses
-  %2 = zext i8 %i.ah to i32
-  %3 = sub nsw i32 117, %2
+  %i.ah = load i8, ptr %i.ad, align 1
   %.not46.i = icmp eq i8 %i.ah, 117
-  br i1 %.not46.i, label %sub_1.i, label %.tail.i
+  br i1 %.not46.i, label %sub_1.i, label %bb.n
 
 sub_1.i:                                          ; preds = %sub_0.i
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ad, i64 1
-  %i.aj = load i8, ptr %i.ai, align 1             ; 2 uses
-  %4 = zext i8 %i.aj to i32
-  %5 = sub nsw i32 112, %4
+  %i.aj = load i8, ptr %i.ai, align 1
   %.not47.i = icmp eq i8 %i.aj, 112
-  br i1 %.not47.i, label %sub_2.i, label %.tail.i
+  br i1 %.not47.i, label %sub_2.i, label %bb.n
 
 sub_2.i:                                          ; preds = %sub_1.i
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ad, i64 2
   %i.al = load i8, ptr %i.ak, align 1
-  %6 = zext i8 %i.al to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail.i
+  %2 = icmp eq i8 %i.al, 0
+  br i1 %2, label %round_name_to_mode.exit.thread.i, label %bb.n
 
-.tail.i:                                          ; preds = %sub_2.i, %sub_1.i, %sub_0.i
-  %8 = phi i32 [ %3, %sub_0.i ], [ %5, %sub_1.i ], [ %7, %sub_2.i ]
-  %.not.3.i.i = icmp eq i32 %8, 0
-  br i1 %.not.3.i.i, label %round_name_to_mode.exit.thread.i, label %bb.n
-
-bb.n:                                             ; preds = %.tail.i
+bb.n:                                             ; preds = %sub_2.i, %sub_1.i, %sub_0.i
   %i.am = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.31, ptr noundef nonnull readonly dereferenceable(1) %i.ad) #15
   %.not.4.i.i = icmp eq i32 %i.am, 0
   br i1 %.not.4.i.i, label %round_name_to_mode.exit.thread.i, label %round_name_to_mode.exit.i
@@ -275,8 +265,8 @@ bb.p:                                             ; preds = %.lr.ph.i
   store i64 %i.az, ptr @soft_status, align 8
   br label %round_name_to_mode.exit.thread.i
 
-round_name_to_mode.exit.thread.i:                 ; preds = %bb.p, %bb.o, %find_name.exit23.i, %bb.n, %.tail.i, %bb.m, %bb.l, %bb.k, %bb.i, %bb.g, %bb.e, %find_name.exit.i, %bb.b, %.lr.ph.i
-  %.1.i = phi i32 [ %.045.i, %.lr.ph.i ], [ %.045.i, %bb.b ], [ %.045.i, %find_name.exit.i ], [ %.045.i, %bb.i ], [ %.045.i, %bb.g ], [ %.045.i, %bb.e ], [ %.045.i, %bb.p ], [ %.045.i, %find_name.exit23.i ], [ %.045.i, %bb.o ], [ 0, %bb.k ], [ 2, %bb.m ], [ 1, %bb.l ], [ 3, %.tail.i ], [ 4, %bb.n ] ; 2 uses
+round_name_to_mode.exit.thread.i:                 ; preds = %bb.p, %bb.o, %find_name.exit23.i, %bb.n, %sub_2.i, %bb.m, %bb.l, %bb.k, %bb.i, %bb.g, %bb.e, %find_name.exit.i, %bb.b, %.lr.ph.i
+  %.1.i = phi i32 [ %.045.i, %.lr.ph.i ], [ %.045.i, %bb.b ], [ %.045.i, %find_name.exit.i ], [ %.045.i, %bb.i ], [ %.045.i, %bb.g ], [ %.045.i, %bb.e ], [ %.045.i, %bb.p ], [ %.045.i, %find_name.exit23.i ], [ %.045.i, %bb.o ], [ 0, %bb.k ], [ 2, %bb.m ], [ 1, %bb.l ], [ 3, %sub_2.i ], [ 4, %bb.n ] ; 2 uses
   %i.ba = tail call i32 @getopt(i32 noundef %0, ptr noundef %1, ptr noundef nonnull @.str) #13 ; 2 uses
   %i.bb = icmp slt i32 %i.ba, 0
   br i1 %i.bb, label %._crit_edge.i, label %.lr.ph.i

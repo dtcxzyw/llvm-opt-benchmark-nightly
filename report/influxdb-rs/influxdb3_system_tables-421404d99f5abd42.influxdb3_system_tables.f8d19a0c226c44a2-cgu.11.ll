@@ -202,19 +202,15 @@ bb.b:                                             ; preds = %.lr.ph
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1704)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1705)
   %i.g = load i64, ptr %i.e, align 8, !range !29, !alias.scope !1704, !noundef !12 ; 2 uses
-  %2 = icmp slt i64 %i.g, 0
-  %3 = add i64 %i.g, -9223372036854775807
-  %4 = select i1 %2, i64 %3, i64 0                ; 2 uses
-  %i.h = load i64, ptr %i.f, align 8, !range !29, !alias.scope !1705, !noundef !12 ; 2 uses
-  %5 = icmp slt i64 %i.h, 0
-  %6 = add i64 %i.h, -9223372036854775807
-  %7 = select i1 %5, i64 %6, i64 0
-  %i.i = icmp eq i64 %4, %7
+  %i.h = load i64, ptr %i.f, align 8, !range !29, !alias.scope !1705, !noundef !12
+  %2 = tail call i64 @llvm.umax.i64(i64 %i.g, i64 9223372036854775807)
+  %3 = tail call i64 @llvm.umax.i64(i64 %i.h, i64 9223372036854775807)
+  %i.i = icmp eq i64 %2, %3
   br i1 %i.i, label %bb.c, label %_RNvXs9D_NtNtCsaNmiEuYuYZf_9sqlparser3ast5queryNtB6_20MatchRecognizeSymbolNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.c:                                             ; preds = %bb.b
-  %8 = icmp eq i64 %4, 0
-  br i1 %8, label %bb.d, label %_RNvXs9D_NtNtCsaNmiEuYuYZf_9sqlparser3ast5queryNtB6_20MatchRecognizeSymbolNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
+  %4 = icmp sgt i64 %i.g, -1
+  br i1 %4, label %bb.d, label %_RNvXs9D_NtNtCsaNmiEuYuYZf_9sqlparser3ast5queryNtB6_20MatchRecognizeSymbolNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.d:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %.tr32, i64 24
@@ -255,19 +251,15 @@ bb.i:                                             ; preds = %.lr.ph
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1707)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1708)
   %i.ab = load i64, ptr %i.z, align 8, !range !29, !alias.scope !1707, !noundef !12 ; 2 uses
-  %9 = icmp slt i64 %i.ab, 0
-  %10 = add i64 %i.ab, -9223372036854775807
-  %11 = select i1 %9, i64 %10, i64 0              ; 2 uses
-  %i.ac = load i64, ptr %i.aa, align 8, !range !29, !alias.scope !1708, !noundef !12 ; 2 uses
-  %12 = icmp slt i64 %i.ac, 0
-  %13 = add i64 %i.ac, -9223372036854775807
-  %14 = select i1 %12, i64 %13, i64 0
-  %i.ad = icmp eq i64 %11, %14
+  %i.ac = load i64, ptr %i.aa, align 8, !range !29, !alias.scope !1708, !noundef !12
+  %5 = tail call i64 @llvm.umax.i64(i64 %i.ab, i64 9223372036854775807)
+  %6 = tail call i64 @llvm.umax.i64(i64 %i.ac, i64 9223372036854775807)
+  %i.ad = icmp eq i64 %5, %6
   br i1 %i.ad, label %bb.j, label %_RNvXs9D_NtNtCsaNmiEuYuYZf_9sqlparser3ast5queryNtB6_20MatchRecognizeSymbolNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.j:                                             ; preds = %bb.i
-  %15 = icmp eq i64 %11, 0
-  br i1 %15, label %bb.k, label %_RNvXs9D_NtNtCsaNmiEuYuYZf_9sqlparser3ast5queryNtB6_20MatchRecognizeSymbolNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
+  %7 = icmp sgt i64 %i.ab, -1
+  br i1 %7, label %bb.k, label %_RNvXs9D_NtNtCsaNmiEuYuYZf_9sqlparser3ast5queryNtB6_20MatchRecognizeSymbolNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.k:                                             ; preds = %bb.j
   %i.ae = getelementptr inbounds nuw i8, ptr %.tr32, i64 24
@@ -670,9 +662,9 @@ bb.q:                                             ; preds = %bb.b
   %i.bu = add i64 %i.bs, -9223372036854775807
   %i.bv = select i1 %i.bt, i64 %i.bu, i64 0       ; 2 uses
   %i.bw = load i64, ptr %i.br, align 8, !range !40, !alias.scope !1809, !noundef !12 ; 2 uses
-  %2 = icmp slt i64 %i.bw, 0
+  %2 = icmp sgt i64 %i.bw, -1                     ; 2 uses
   %i.bx = add i64 %i.bw, -9223372036854775807
-  %i.by = select i1 %2, i64 %i.bx, i64 0
+  %i.by = select i1 %2, i64 0, i64 %i.bx
   %i.bz = icmp eq i64 %i.bv, %i.by
   br i1 %i.bz, label %bb.r, label %_RNvXsz2_NtCsaNmiEuYuYZf_9sqlparser3astNtB6_19SetSessionParamKindNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
@@ -688,6 +680,7 @@ bb.s:                                             ; preds = %bb.r
   unreachable
 
 bb.t:                                             ; preds = %bb.r
+  tail call void @llvm.assume(i1 %2)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1810)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1811)
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -1089,6 +1082,9 @@ declare i64 @llvm.usub.sat.i64(i64, i64) #16
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #17
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #16
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #18

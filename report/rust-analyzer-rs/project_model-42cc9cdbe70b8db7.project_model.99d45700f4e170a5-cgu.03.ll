@@ -202,15 +202,15 @@ bb.v:                                             ; preds = %.split8.i, %bb.u
   %i.ca = add i64 %i.by, -9223372036854775807
   %i.cb = select i1 %i.bz, i64 %i.ca, i64 0       ; 2 uses
   %i.cc = load i64, ptr %i.bx, align 8, !range !51, !alias.scope !598, !noundef !42 ; 2 uses
-  %2 = icmp slt i64 %i.cc, 0
+  %2 = icmp sgt i64 %i.cc, -1                     ; 2 uses
   %i.cd = add i64 %i.cc, -9223372036854775807
-  %i.ce = select i1 %2, i64 %i.cd, i64 0
+  %i.ce = select i1 %2, i64 0, i64 %i.cd
   %i.cf = icmp eq i64 %i.cb, %i.ce
   br i1 %i.cf, label %bb.w, label %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit.thread
 
 bb.w:                                             ; preds = %bb.v
   switch i64 %i.cb, label %bb.x [
-    i64 0, label %bb.y
+    i64 0, label %3
     i64 1, label %.split13.i
     i64 2, label %bb.ab
     i64 3, label %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.thread10.i
@@ -219,7 +219,10 @@ bb.w:                                             ; preds = %bb.v
 bb.x:                                             ; preds = %bb.w
   unreachable
 
-bb.y:                                             ; preds = %bb.w
+3:                                                ; preds = %bb.w
+  br i1 %2, label %bb.y, label %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.thread10.i
+
+bb.y:                                             ; preds = %3
   %i.cg = tail call fastcc noundef zeroext i1 @_RNvXsa_NtCsdcPuHeDsw6v_13project_model15cargo_workspaceNtB5_14CargoWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(184) %i.bw, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(184) %i.bx) #28
   br i1 %i.cg, label %bb.z, label %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit.thread
 
@@ -285,7 +288,7 @@ _RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCsh
   %.mux.i.i11 = icmp eq i64 %i.do, -1
   br i1 %.mux.i.i11, label %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.thread10.i, label %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit.thread
 
-_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.thread10.i: ; preds = %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.i, %.split14.i, %.split13.i, %.split12.i, %bb.w
+_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.thread10.i: ; preds = %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.i, %.split14.i, %.split13.i, %.split12.i, %3, %bb.w
   %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 424
   %i.dq = load i64, ptr %i.dp, align 8, !range !41, !alias.scope !593, !noundef !42 ; 2 uses
   %.not6.i = icmp eq i64 %i.dq, -1
@@ -368,8 +371,8 @@ bb.al:                                            ; preds = %bb.ak
   %i.fb = tail call noundef zeroext i1 @_RNvXs4_NtNtNtCscAsMj0W7j8b_3std11collections4hash3mapINtB5_7HashMapNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs4kMRW8zVVbM_3cfg7CfgDiffNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherENtNtCshzWfHUSfYae_4core3cmp9PartialEq2eqCsdcPuHeDsw6v_13project_model(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.ez, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.fa)
   br label %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit.thread
 
-_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit.thread: ; preds = %bb.aa, %bb.v, %bb.ab, %bb.y, %.split13.i, %.split12.i, %.split14.i, %.split8.i, %.split.i, %bb.ad, %bb.u, %bb.q, %bb.t, %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.i, %bb.ac, %bb.r, %bb.j, %bb.m, %bb.k, %bb.i, %bb.h, %bb.e, %.split18, %.split17, %.split15, %.split14, %.split13, %.split, %bb.ak, %bb.al, %bb.ah, %bb.ae, %bb.o, %bb.c, %bb.aj, %bb.ai, %bb.af, %_RNvXs4_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_7SysrootNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit, %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit, %bb.a, %bb.d, %bb.n
-  %.sroa.0.1 = phi i1 [ false, %bb.a ], [ false, %bb.n ], [ false, %bb.d ], [ %i.fb, %bb.al ], [ false, %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit ], [ false, %bb.ah ], [ false, %bb.ae ], [ false, %bb.o ], [ false, %bb.c ], [ false, %bb.aj ], [ false, %bb.ai ], [ false, %bb.af ], [ false, %_RNvXs4_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_7SysrootNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit ], [ false, %bb.ak ], [ false, %.split18 ], [ false, %.split ], [ false, %.split13 ], [ false, %.split14 ], [ false, %.split15 ], [ false, %bb.j ], [ false, %.split17 ], [ false, %bb.e ], [ false, %bb.h ], [ false, %bb.i ], [ false, %bb.k ], [ false, %bb.m ], [ false, %bb.r ], [ false, %bb.ac ], [ false, %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.i ], [ false, %bb.t ], [ false, %bb.q ], [ false, %bb.u ], [ false, %bb.ad ], [ false, %.split.i ], [ false, %.split8.i ], [ false, %.split14.i ], [ false, %.split12.i ], [ false, %.split13.i ], [ false, %bb.y ], [ false, %bb.ab ], [ false, %bb.v ], [ false, %bb.aa ]
+_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit.thread: ; preds = %bb.ac, %bb.aa, %bb.v, %bb.y, %.split14.i, %.split12.i, %.split13.i, %.split8.i, %.split.i, %bb.ad, %bb.u, %bb.q, %bb.t, %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.i, %bb.ab, %bb.r, %bb.j, %bb.m, %bb.k, %bb.i, %bb.h, %bb.e, %.split18, %.split17, %.split15, %.split14, %.split13, %.split, %bb.ak, %bb.al, %bb.ah, %bb.ae, %bb.o, %bb.c, %bb.aj, %bb.ai, %bb.af, %_RNvXs4_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_7SysrootNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit, %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit, %bb.a, %bb.d, %bb.n
+  %.sroa.0.1 = phi i1 [ false, %bb.a ], [ false, %bb.n ], [ false, %bb.d ], [ %i.fb, %bb.al ], [ false, %_RNvXsw_NtCshzWfHUSfYae_4core6resultINtB5_6ResultINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxTNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace14CargoWorkspaceNtNtB1o_18build_dependencies21WorkspaceBuildScriptsEEINtNtB7_6option6OptionNtNtBP_6string6StringEENtNtB7_3cmp9PartialEq2eqB1o_.exit ], [ false, %bb.ah ], [ false, %bb.ae ], [ false, %bb.o ], [ false, %bb.c ], [ false, %bb.aj ], [ false, %bb.ai ], [ false, %bb.af ], [ false, %_RNvXs4_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_7SysrootNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit ], [ false, %bb.ak ], [ false, %.split18 ], [ false, %.split ], [ false, %.split13 ], [ false, %.split14 ], [ false, %.split15 ], [ false, %bb.j ], [ false, %.split17 ], [ false, %bb.e ], [ false, %bb.h ], [ false, %bb.i ], [ false, %bb.k ], [ false, %bb.m ], [ false, %bb.r ], [ false, %bb.ab ], [ false, %_RNvXsa_NtCsdcPuHeDsw6v_13project_model7sysrootNtB5_19RustLibSrcWorkspaceNtNtCshzWfHUSfYae_4core3cmp9PartialEq2eq.exit.i ], [ false, %bb.t ], [ false, %bb.q ], [ false, %bb.u ], [ false, %bb.ad ], [ false, %.split.i ], [ false, %.split8.i ], [ false, %.split13.i ], [ false, %.split12.i ], [ false, %.split14.i ], [ false, %bb.y ], [ false, %bb.v ], [ false, %bb.aa ], [ false, %bb.ac ]
   ret i1 %.sroa.0.1
 }
 

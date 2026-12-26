@@ -204,10 +204,10 @@ bb.a:
     #dbg_value(i64 0, !27895, !DIExpression(), !27967)
     #dbg_value(ptr %1, !27969, !DIExpression(), !27975)
   %i.n = load i8, ptr %1, align 8, !dbg !28394, !range !27976, !noundef !1339 ; 5 uses
-  %7 = icmp samesign ugt i8 %i.n, 3, !dbg !28394
+  %7 = icmp samesign ult i8 %i.n, 4, !dbg !28394  ; 2 uses
   %i.o = zext nneg i8 %i.n to i64, !dbg !28394
   %i.p = add nsw i64 %i.o, -3, !dbg !28394
-  %i.q = select i1 %7, i64 %i.p, i64 0, !dbg !28394 ; 2 uses
+  %i.q = select i1 %7, i64 0, i64 %i.p, !dbg !28394
   switch i64 %i.q, label %bb.d [
     i64 2, label %bb.b
     i64 4, label %bb.b
@@ -257,8 +257,7 @@ bb.d:                                             ; preds = %bb.a
     #dbg_value(i64 %i.z, !27756, !DIExpression(), !27985)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !dbg !28405
     #dbg_value(ptr %1, !27986, !DIExpression(), !28004)
-  %cond = icmp eq i64 %i.q, 0, !dbg !28406
-  br i1 %cond, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCshovLROGBtMy_11quinn_proto15transport_error5ErrorEEB11_.exit, label %bb.e, !dbg !28406
+  br i1 %7, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCshovLROGBtMy_11quinn_proto15transport_error5ErrorEEB11_.exit, label %bb.e, !dbg !28406
 
 bb.e:                                             ; preds = %bb.d
     #dbg_value(i8 -1, !28005, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !28023)

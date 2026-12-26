@@ -28,7 +28,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond, label %bb.ah, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.l = load i8, ptr %1, align 1, !tbaa !10      ; 3 uses
+  %i.l = load i8, ptr %1, align 1, !tbaa !10      ; 2 uses
   %.not38 = icmp eq i8 %i.l, 0
   br i1 %.not38, label %bb.ah, label %sub_0
 
@@ -36,24 +36,16 @@ sub_0:                                            ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #7
   store ptr %1, ptr %i.h, align 8, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #7
-  %2 = zext i8 %i.l to i32
-  %3 = sub nsw i32 42, %2
   %.not64 = icmp eq i8 %i.l, 42
-  br i1 %.not64, label %sub_1, label %.tail
+  br i1 %.not64, label %sub_1, label %bb.d
 
 sub_1:                                            ; preds = %sub_0
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.n = load i8, ptr %i.m, align 1
-  %4 = zext i8 %i.n to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail
+  %2 = icmp eq i8 %i.n, 0
+  br i1 %2, label %.sink.split, label %bb.d
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %6 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ]
-  %.not39 = icmp eq i32 %6, 0
-  br i1 %.not39, label %.sink.split, label %bb.d
-
-bb.d:                                             ; preds = %.tail
+bb.d:                                             ; preds = %sub_0, %sub_1
   %i.o = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #8 ; 2 uses
   %i.p = call i32 @inet_pton(i32 noundef 2, ptr noundef nonnull %0, ptr noundef nonnull %i.i) #7
   %.not83 = icmp eq i32 %i.p, 1                   ; 3 uses
@@ -396,8 +388,8 @@ match_host.exit.thread:                           ; preds = %match_host.exit.thr
     i8 0, label %.sink.split
   ]
 
-.sink.split:                                      ; preds = %.split.us, %match_host.exit.us, %match_host.exit.thread.us, %.lr.ph.us, %.split58, %cidr4_match.exit.i, %match_host.exit.thread, %.lr.ph, %.tail, %match_ip.exit, %bb.f, %.thread74
-  %.6.ph = phi i1 [ false, %bb.f ], [ false, %.thread74 ], [ false, %match_host.exit.thread ], [ true, %match_ip.exit ], [ true, %.tail ], [ false, %.lr.ph ], [ false, %.lr.ph.us ], [ true, %cidr4_match.exit.i ], [ true, %.split58 ], [ true, %.split.us ], [ false, %match_host.exit.thread.us ], [ true, %match_host.exit.us ]
+.sink.split:                                      ; preds = %.split.us, %match_host.exit.us, %match_host.exit.thread.us, %.lr.ph.us, %.split58, %cidr4_match.exit.i, %match_host.exit.thread, %.lr.ph, %sub_1, %match_ip.exit, %bb.f, %.thread74
+  %.6.ph = phi i1 [ false, %bb.f ], [ false, %.thread74 ], [ false, %match_host.exit.thread ], [ true, %match_ip.exit ], [ true, %sub_1 ], [ false, %.lr.ph ], [ false, %.lr.ph.us ], [ true, %cidr4_match.exit.i ], [ true, %.split58 ], [ true, %.split.us ], [ false, %match_host.exit.thread.us ], [ true, %match_host.exit.us ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #7
   br label %bb.ah

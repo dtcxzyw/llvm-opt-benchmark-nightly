@@ -205,33 +205,23 @@ bb.lv:                                            ; preds = %.thread1152, %bb.lu
   br label %malloc_conf_error.exit.thread
 
 sub_0:                                            ; preds = %bb.ln
-  %i.aej = load i8, ptr %i.er, align 1            ; 2 uses
-  %5 = zext i8 %i.aej to i32
-  %6 = sub nsw i32 104, %5
+  %i.aej = load i8, ptr %i.er, align 1
   %.not = icmp eq i8 %i.aej, 104
-  br i1 %.not, label %sub_1, label %.tail
+  br i1 %.not, label %sub_1, label %.thread1163
 
 sub_1:                                            ; preds = %sub_0
   %i.aek = getelementptr inbounds nuw i8, ptr %i.er, i64 1
-  %i.ael = load i8, ptr %i.aek, align 1           ; 2 uses
-  %7 = zext i8 %i.ael to i32
-  %8 = sub nsw i32 112, %7
+  %i.ael = load i8, ptr %i.aek, align 1
   %.not1297 = icmp eq i8 %i.ael, 112
-  br i1 %.not1297, label %sub_2, label %.tail
+  br i1 %.not1297, label %sub_2, label %.thread1163
 
 sub_2:                                            ; preds = %sub_1
   %i.aem = getelementptr inbounds nuw i8, ptr %i.er, i64 2
   %i.aen = load i8, ptr %i.aem, align 1
-  %9 = zext i8 %i.aen to i32
-  %10 = sub nsw i32 97, %9
-  br label %.tail
+  %5 = icmp eq i8 %i.aen, 97
+  br i1 %5, label %bb.lw, label %.thread1163
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %11 = phi i32 [ %6, %sub_0 ], [ %8, %sub_1 ], [ %10, %sub_2 ]
-  %12 = icmp eq i32 %11, 0
-  br i1 %12, label %bb.lw, label %.thread1163
-
-bb.lw:                                            ; preds = %.tail
+bb.lw:                                            ; preds = %sub_2
   %i.aeo = load i64, ptr %i.e, align 8, !tbaa !175 ; 3 uses
   %.pre1344 = load ptr, ptr %i.c, align 8, !tbaa !288 ; 4 uses
   switch i64 %i.aeo, label %.thread1159 [
@@ -313,8 +303,8 @@ bb.mg:                                            ; preds = %.thread1164, %bb.mf
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai) #21
   br label %malloc_conf_error.exit.thread
 
-.thread1163:                                      ; preds = %bb.lo, %bb.lh, %.tail, %bb.mb, %.thread1157
-  %13 = phi i1 [ false, %.thread1157 ], [ false, %bb.mb ], [ true, %.tail ], [ false, %bb.lh ], [ false, %bb.lo ]
+.thread1163:                                      ; preds = %bb.lo, %bb.lh, %sub_1, %sub_0, %sub_2, %bb.mb, %.thread1157
+  %6 = phi i1 [ false, %.thread1157 ], [ false, %bb.mb ], [ true, %sub_2 ], [ true, %sub_1 ], [ true, %sub_0 ], [ false, %bb.lh ], [ false, %bb.lo ]
   br i1 %i.acu, label %bb.mh, label %bb.mn
 
 bb.mh:                                            ; preds = %.thread1163
@@ -564,25 +554,17 @@ bb.nq:                                            ; preds = %bb.np
   br i1 %i.aif, label %sub_01262, label %bb.nt
 
 sub_01262:                                        ; preds = %bb.nq
-  %i.aig = load i8, ptr %.pre1364, align 1        ; 2 uses
-  %14 = zext i8 %i.aig to i32
-  %15 = sub nsw i32 45, %14
+  %i.aig = load i8, ptr %.pre1364, align 1
   %.not1300 = icmp eq i8 %i.aig, 45
-  br i1 %.not1300, label %sub_11263, label %.tail1261
+  br i1 %.not1300, label %sub_11263, label %bb.nt
 
 sub_11263:                                        ; preds = %sub_01262
   %i.aih = getelementptr inbounds nuw i8, ptr %.pre1364, i64 1
   %i.aii = load i8, ptr %i.aih, align 1
-  %16 = zext i8 %i.aii to i32
-  %17 = sub nsw i32 49, %16
-  br label %.tail1261
+  %7 = icmp eq i8 %i.aii, 49
+  br i1 %7, label %bb.nr, label %bb.nt
 
-.tail1261:                                        ; preds = %sub_01262, %sub_11263
-  %18 = phi i32 [ %15, %sub_01262 ], [ %17, %sub_11263 ]
-  %19 = icmp eq i32 %18, 0
-  br i1 %19, label %bb.nr, label %bb.nt
-
-bb.nr:                                            ; preds = %.tail1261
+bb.nr:                                            ; preds = %sub_11263
   store i32 -1, ptr getelementptr inbounds nuw (i8, ptr @duckdb_je_opt_hpa_opts, i64 16), align 8, !tbaa !378
   %i.aij = load i8, ptr @duckdb_je_opt_confirm_conf, align 1, !range !247
   %i.aik = trunc nuw i8 %i.aij to i1
@@ -593,7 +575,7 @@ bb.ns:                                            ; preds = %bb.nr
   call void (ptr, ...) @duckdb_je_malloc_printf(ptr noundef nonnull @.str.95, i32 noundef %i.ail, ptr noundef nonnull %i.er, i32 noundef 2, ptr noundef nonnull %.pre1364) #21
   br label %malloc_conf_error.exit.thread
 
-bb.nt:                                            ; preds = %.tail1261, %bb.nq
+bb.nt:                                            ; preds = %sub_01262, %sub_11263, %bb.nq
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ao) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ap) #21
   %i.aim = call zeroext i1 @duckdb_je_fxp_parse(ptr noundef nonnull %i.ao, ptr noundef %.pre1364, ptr noundef nonnull %i.ap) #21
@@ -953,36 +935,26 @@ bb.pq:                                            ; preds = %.thread1220, %bb.pp
   br label %malloc_conf_error.exit.thread
 
 bb.pr:                                            ; preds = %bb.pg, %bb.pf
-  br i1 %13, label %sub_01266, label %bb.pv
+  br i1 %6, label %sub_01266, label %bb.pv
 
 sub_01266:                                        ; preds = %bb.pr
-  %i.amm = load i8, ptr %i.er, align 1            ; 2 uses
-  %20 = zext i8 %i.amm to i32
-  %21 = sub nsw i32 116, %20
+  %i.amm = load i8, ptr %i.er, align 1
   %.not1298 = icmp eq i8 %i.amm, 116
-  br i1 %.not1298, label %sub_11267, label %.tail1265
+  br i1 %.not1298, label %sub_11267, label %bb.pv
 
 sub_11267:                                        ; preds = %sub_01266
   %i.amn = getelementptr inbounds nuw i8, ptr %i.er, i64 1
-  %i.amo = load i8, ptr %i.amn, align 1           ; 2 uses
-  %22 = zext i8 %i.amo to i32
-  %23 = sub nsw i32 104, %22
+  %i.amo = load i8, ptr %i.amn, align 1
   %.not1299 = icmp eq i8 %i.amo, 104
-  br i1 %.not1299, label %sub_21268, label %.tail1265
+  br i1 %.not1299, label %sub_21268, label %bb.pv
 
 sub_21268:                                        ; preds = %sub_11267
   %i.amp = getelementptr inbounds nuw i8, ptr %i.er, i64 2
   %i.amq = load i8, ptr %i.amp, align 1
-  %24 = zext i8 %i.amq to i32
-  %25 = sub nsw i32 112, %24
-  br label %.tail1265
+  %8 = icmp eq i8 %i.amq, 112
+  br i1 %8, label %.preheader1279, label %bb.pv
 
-.tail1265:                                        ; preds = %sub_01266, %sub_11267, %sub_21268
-  %26 = phi i32 [ %21, %sub_01266 ], [ %23, %sub_11267 ], [ %25, %sub_21268 ]
-  %27 = icmp eq i32 %26, 0
-  br i1 %27, label %.preheader1279, label %bb.pv
-
-.preheader1279:                                   ; preds = %.tail1265
+.preheader1279:                                   ; preds = %sub_21268
   %i.amr = load ptr, ptr %i.c, align 8, !tbaa !288 ; 5 uses
   %i.ams = load i64, ptr %i.e, align 8, !tbaa !175 ; 5 uses
   %i.amt = load ptr, ptr @duckdb_je_thp_mode_names, align 8, !tbaa !288
@@ -1012,7 +984,7 @@ bb.pu:                                            ; preds = %bb.pt
   call fastcc void @malloc_conf_error(ptr noundef nonnull @.str.94, ptr noundef nonnull %i.er, i64 noundef %i.bz, ptr noundef %i.amr, i64 noundef %i.ams)
   br label %malloc_conf_error.exit.thread
 
-bb.pv:                                            ; preds = %.tail1265, %bb.pr
+bb.pv:                                            ; preds = %sub_11267, %sub_01266, %sub_21268, %bb.pr
   br i1 %i.ca, label %bb.pw, label %bb.qd
 
 bb.pw:                                            ; preds = %bb.pv

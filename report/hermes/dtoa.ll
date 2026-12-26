@@ -205,7 +205,7 @@ Balloc.exit.i.i:                                  ; preds = %bb.ch, %bb.cf
   %.111218.i = phi i32 [ %.8434.i, %bb.cf ], [ %.111219.i, %bb.ch ]
   %.24781214.i = phi i32 [ %.2478.i, %bb.cf ], [ %.24781215.i, %bb.ch ] ; 3 uses
   %.64851210.i = phi i32 [ %.6485.i, %bb.cf ], [ %.64851211.i, %bb.ch ] ; 4 uses
-  %.25051206.i = phi i32 [ %.2505.i, %bb.cf ], [ %.25051207.i, %bb.ch ] ; 3 uses
+  %.25051206.i = phi i32 [ %.2505.i, %bb.cf ], [ %.25051207.i, %bb.ch ] ; 4 uses
   %.1.i.i.i = phi ptr [ %.pre, %bb.cf ], [ %.0.i.i.i, %bb.ch ] ; 5 uses
   %i.ol = getelementptr inbounds nuw i8, ptr %.1.i.i.i, i64 20
   %i.om = getelementptr inbounds nuw i8, ptr %.1.i.i.i, i64 16
@@ -270,12 +270,10 @@ s2b.exit.i:                                       ; preds = %.lr.ph45.i.i, %bb.c
   %i.pj = getelementptr inbounds nuw i8, ptr %.231.lcssa.i.i, i64 16
   %i.pk = getelementptr inbounds nuw i8, ptr %.231.lcssa.i.i, i64 20
   %i.pl = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 6 uses
-  %i.pm = icmp sgt i32 %.25051206.i, -1           ; 2 uses
+  %i.pm = icmp sgt i32 %.25051206.i, -1           ; 3 uses
   %i.pn = sub nsw i32 0, %.25051206.i
-  %.0517.i = select i1 %i.pm, i32 0, i32 %i.pn    ; 3 uses
   %.0513.i = select i1 %i.pm, i32 %.25051206.i, i32 0 ; 3 uses
   %.1515.i = add i32 %.0513.i, %.sroa.44710.1.i
-  %.not571.i = icmp eq i32 %.0517.i, 0
   %i.po = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 13 uses
   %i.pp = ptrtoint ptr %i.g to i64                ; 4 uses
   %i.pq = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 4 uses
@@ -286,6 +284,7 @@ s2b.exit.i:                                       ; preds = %.lr.ph45.i.i, %bb.c
   %i.pv = icmp eq i32 %i.kb, %.64851210.i
   %.not1075.i = xor i1 %i.pu, true
   %or.cond44.not735.i = and i1 %i.pv, %.not1075.i
+  %4 = select i1 %i.pm, i32 0, i32 %.25051206.i
   br label %Bfree.exit669.i
 
 Bfree.exit669.i:                                  ; preds = %Bfree.exit669.i.backedge, %s2b.exit.i
@@ -413,7 +412,7 @@ i2b.exit.i:                                       ; preds = %bb.cy, %bb.cu
   %i.rz = load i32, ptr %i.e, align 4, !tbaa !7   ; 4 uses
   %i.sa = icmp sgt i32 %i.rz, -1                  ; 2 uses
   %i.sb = select i1 %i.sa, i32 %i.rz, i32 0
-  %.1519.i = add nuw nsw i32 %i.sb, %.0517.i      ; 3 uses
+  %.15191348.i = sub i32 %i.sb, %4                ; 3 uses
   %i.sc = select i1 %i.sa, i32 0, i32 %i.rz
   %i.sd = sub nsw i32 %i.rz, %.sroa.44710.1.i
   %i.se = load i32, ptr %i.f, align 4, !tbaa !7   ; 2 uses
@@ -445,19 +444,19 @@ bb.dd:                                            ; preds = %bb.dc, %bb.db, %bb.
   %.6492.i = phi i32 [ %i.sj, %bb.da ], [ %i.sj, %bb.dc ], [ %i.sg, %i2b.exit.i ], [ %i.sj, %bb.db ] ; 2 uses
   %.0400.i = phi i32 [ %i.sl, %bb.da ], [ 1, %bb.dc ], [ 1, %i2b.exit.i ], [ 1, %bb.db ]
   %.0399.i = phi i32 [ 0, %bb.da ], [ %i.so, %bb.dc ], [ 0, %i2b.exit.i ], [ 2146435072, %bb.db ] ; 2 uses
-  %i.sp = add nsw i32 %.6492.i, %.1519.i          ; 2 uses
+  %i.sp = add nsw i32 %.6492.i, %.15191348.i      ; 2 uses
   %i.sq = sub i32 %.1515.i, %i.sc
   %i.sr = add i32 %i.sq, %.6492.i                 ; 2 uses
   %i.ss = call i32 @llvm.smin.i32(i32 %i.sp, i32 %i.sr)
-  %spec.select600.i = call i32 @llvm.smin.i32(i32 %i.ss, i32 %.1519.i)
+  %spec.select600.i = call i32 @llvm.smin.i32(i32 %i.ss, i32 %.15191348.i)
   %i.st = call i32 @llvm.smax.i32(i32 %spec.select600.i, i32 0) ; 3 uses
   %.2520.i = sub nsw i32 %i.sp, %i.st             ; 2 uses
   %.2516.i = sub nsw i32 %i.sr, %i.st             ; 2 uses
-  %.0512.i = sub nsw i32 %.1519.i, %i.st          ; 2 uses
-  br i1 %.not571.i, label %Bfree.exit631.i, label %bb.de
+  %.0512.i = sub nsw i32 %.15191348.i, %i.st      ; 2 uses
+  br i1 %i.pm, label %Bfree.exit631.i, label %bb.de
 
 bb.de:                                            ; preds = %bb.dd
-  %i.su = call fastcc ptr @pow5mult(ptr noundef nonnull %3, ptr noundef nonnull %.1.i.i627.i, i32 noundef %.0517.i) ; 4 uses
+  %i.su = call fastcc ptr @pow5mult(ptr noundef nonnull %3, ptr noundef nonnull %.1.i.i627.i, i32 noundef %i.pn) ; 4 uses
   %i.sv = call fastcc ptr @mult(ptr noundef nonnull %3, ptr noundef %i.su, ptr noundef %i.ri) ; 3 uses
   %.not.i630.i = icmp eq ptr %i.ri, null
   br i1 %.not.i630.i, label %Bfree.exit631.i, label %bb.df

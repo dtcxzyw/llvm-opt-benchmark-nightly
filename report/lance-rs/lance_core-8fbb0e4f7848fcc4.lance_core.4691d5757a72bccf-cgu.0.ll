@@ -205,9 +205,9 @@ bb.a:
     i64 1, label %bb.b
   ]
 
-.loopexit:                                        ; preds = %bb.j, %bb.g, %bb.i, %bb.m, %bb.o, %bb.p, %.lr.ph149, %bb.f, %..loopexit116_crit_edge, %.lr.ph138, %bb.l, %bb.n, %bb.h, %bb.b, %bb.b, %bb.a
-  %.sroa.12.0 = phi i8 [ %spec.select171, %.lr.ph149 ], [ 1, %bb.b ], [ 0, %bb.a ], [ 1, %bb.b ], [ %spec.select, %bb.h ], [ %i.ae, %..loopexit116_crit_edge ], [ 1, %.lr.ph138 ], [ %spec.select107, %bb.n ], [ 0, %bb.l ], [ %i.av, %bb.p ], [ 0, %bb.f ], [ 1, %bb.m ], [ 2, %bb.o ], [ %i.y, %bb.j ], [ 3, %bb.i ], [ 1, %bb.g ]
-  %.sroa.037.0 = phi i1 [ %i.az, %.lr.ph149 ], [ true, %bb.b ], [ true, %bb.a ], [ true, %bb.b ], [ true, %bb.h ], [ false, %..loopexit116_crit_edge ], [ true, %.lr.ph138 ], [ true, %bb.n ], [ false, %bb.l ], [ false, %bb.p ], [ false, %bb.f ], [ true, %bb.m ], [ true, %bb.o ], [ false, %bb.j ], [ true, %bb.i ], [ true, %bb.g ]
+.loopexit:                                        ; preds = %bb.i, %bb.g, %bb.j, %bb.m, %bb.o, %bb.p, %.lr.ph149, %bb.f, %..loopexit116_crit_edge, %.lr.ph138, %bb.l, %bb.n, %bb.h, %bb.b, %bb.b, %bb.a
+  %.sroa.12.0 = phi i8 [ %spec.select171, %.lr.ph149 ], [ 1, %bb.b ], [ 0, %bb.a ], [ 1, %bb.b ], [ %spec.select, %bb.h ], [ 0, %bb.f ], [ 1, %.lr.ph138 ], [ %spec.select107, %bb.n ], [ 0, %bb.l ], [ %i.av, %bb.p ], [ %i.ae, %..loopexit116_crit_edge ], [ 1, %bb.m ], [ 2, %bb.o ], [ %i.y, %bb.j ], [ 1, %bb.g ], [ 3, %bb.i ]
+  %.sroa.037.0 = phi i1 [ %i.az, %.lr.ph149 ], [ true, %bb.b ], [ true, %bb.a ], [ true, %bb.b ], [ true, %bb.h ], [ false, %bb.f ], [ true, %.lr.ph138 ], [ true, %bb.n ], [ false, %bb.l ], [ false, %bb.p ], [ false, %..loopexit116_crit_edge ], [ true, %bb.m ], [ true, %bb.o ], [ false, %bb.j ], [ true, %bb.g ], [ true, %bb.i ]
   %i.a = insertvalue { i1, i8 } poison, i1 %.sroa.037.0, 0
   %i.b = insertvalue { i1, i8 } %i.a, i8 %.sroa.12.0, 1
   ret { i1, i8 } %i.b

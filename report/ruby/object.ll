@@ -204,33 +204,23 @@ declare i64 @rb_ary_new_capa(i64 noundef) local_unnamed_addr #4
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(argmem: read) uwtable
 define internal fastcc range(i32 0, 13) i32 @conv_method_index(ptr nofree noundef readonly captures(none) %0) unnamed_addr #17 !guid !458 {
 sub_0:
-  %i.a = load i8, ptr %0, align 1                 ; 2 uses
-  %1 = zext i8 %i.a to i32
-  %2 = sub nsw i32 116, %1
+  %i.a = load i8, ptr %0, align 1
   %.not = icmp eq i8 %i.a, 116
-  br i1 %.not, label %sub_1, label %.tail
+  br i1 %.not, label %sub_1, label %.thread
 
 sub_1:                                            ; preds = %sub_0
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.c = load i8, ptr %i.b, align 1               ; 2 uses
-  %3 = zext i8 %i.c to i32
-  %4 = sub nsw i32 111, %3
+  %i.c = load i8, ptr %i.b, align 1
   %.not13 = icmp eq i8 %i.c, 111
-  br i1 %.not13, label %sub_2, label %.tail
+  br i1 %.not13, label %sub_2, label %.thread
 
 sub_2:                                            ; preds = %sub_1
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.e = load i8, ptr %i.d, align 1
-  %5 = zext i8 %i.e to i32
-  %6 = sub nsw i32 95, %5
-  br label %.tail
+  %1 = icmp eq i8 %i.e, 95
+  br i1 %1, label %bb.a, label %.thread
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %7 = phi i32 [ %2, %sub_0 ], [ %4, %sub_1 ], [ %6, %sub_2 ]
-  %8 = icmp eq i32 %7, 0
-  br i1 %8, label %bb.a, label %.thread
-
-bb.a:                                             ; preds = %.tail
+bb.a:                                             ; preds = %sub_2
   %i.f = getelementptr i8, ptr %0, i64 3          ; 13 uses
   %i.g = load i8, ptr %i.f, align 1, !tbaa !240   ; 3 uses
   %i.h = icmp eq i8 %i.g, 105                     ; 2 uses
@@ -318,8 +308,8 @@ bb.l:                                             ; preds = %bb.c, %.thread32
 .thread35:                                        ; preds = %bb.c, %.thread32, %bb.h, %bb.g, %bb.j, %bb.k, %bb.l
   br label %.thread
 
-.thread:                                          ; preds = %bb.b, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %.thread21.thread.thread, %.thread26.thread43, %bb.j, %bb.k, %bb.l, %.thread35, %.tail
-  %.1 = phi i32 [ 12, %.tail ], [ 0, %bb.b ], [ 12, %.thread35 ], [ 1, %bb.d ], [ 11, %bb.l ], [ 2, %bb.e ], [ 8, %.thread26.thread43 ], [ 3, %bb.f ], [ 10, %bb.k ], [ 4, %bb.g ], [ 7, %.thread21.thread.thread ], [ 5, %bb.h ], [ 9, %bb.j ], [ 6, %bb.i ]
+.thread:                                          ; preds = %sub_1, %sub_0, %bb.b, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %.thread21.thread.thread, %.thread26.thread43, %bb.j, %bb.k, %bb.l, %.thread35, %sub_2
+  %.1 = phi i32 [ 12, %sub_2 ], [ 6, %bb.i ], [ 0, %bb.b ], [ 12, %.thread35 ], [ 1, %bb.d ], [ 11, %bb.l ], [ 2, %bb.e ], [ 8, %.thread26.thread43 ], [ 3, %bb.f ], [ 10, %bb.k ], [ 4, %bb.g ], [ 7, %.thread21.thread.thread ], [ 5, %bb.h ], [ 9, %bb.j ], [ 12, %sub_0 ], [ 12, %sub_1 ]
   ret i32 %.1
 }
 

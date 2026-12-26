@@ -205,12 +205,11 @@ bb.bw:                                            ; preds = %bb.ap
   call void @llvm.experimental.noalias.scope.decl(metadata !13736)
   call void @llvm.experimental.noalias.scope.decl(metadata !13737)
   %i.mc = load i8, ptr %i.ft, align 8, !range !8, !alias.scope !13736, !noalias !13722, !noundef !5 ; 2 uses
-  %2 = icmp samesign ugt i8 %i.mc, 23
+  %2 = icmp samesign ult i8 %i.mc, 24             ; 2 uses
   %i.md = zext nneg i8 %i.mc to i64               ; 7 uses
   %i.me = add nsw i64 %i.md, -23
-  %i.mf = select i1 %2, i64 %i.me, i64 0          ; 6 uses
-  %3 = icmp eq i64 %i.mf, 0
-  br i1 %3, label %bb.by, label %.sink.split.i
+  %i.mf = select i1 %2, i64 0, i64 %i.me          ; 5 uses
+  br i1 %2, label %bb.by, label %.sink.split.i
 
 bb.bx:                                            ; preds = %bb.fl, %bb.eh, %_RNvNtNtCsf3Ta7LF998c_4core3str6traits11check_range.exit92.thread.i.i, %bb.da, %bb.cq, %bb.cl, %bb.ck, %bb.cf, %bb.ca
   unreachable
@@ -223,12 +222,11 @@ bb.bx:                                            ; preds = %bb.fl, %bb.eh, %_RN
 bb.by:                                            ; preds = %.sink.split.i, %bb.bw
   %.sroa.0.0.i.i = phi i64 [ %i.md, %bb.bw ], [ %i.mh, %.sink.split.i ]
   %i.mi = load i8, ptr %i.fu, align 8, !range !8, !alias.scope !13737, !noalias !13722, !noundef !5 ; 2 uses
-  %4 = icmp samesign ugt i8 %i.mi, 23
+  %3 = icmp samesign ult i8 %i.mi, 24             ; 2 uses
   %i.mj = zext nneg i8 %i.mi to i64               ; 6 uses
   %i.mk = add nsw i64 %i.mj, -23
-  %i.ml = select i1 %4, i64 %i.mk, i64 0          ; 5 uses
-  %5 = icmp eq i64 %i.ml, 0
-  br i1 %5, label %bb.bz, label %.sink.split140.i
+  %i.ml = select i1 %3, i64 0, i64 %i.mk          ; 4 uses
+  br i1 %3, label %bb.bz, label %.sink.split140.i
 
 .sink.split140.i:                                 ; preds = %bb.by
   %i.mm = getelementptr inbounds nuw i8, ptr %i.fu, i64 16

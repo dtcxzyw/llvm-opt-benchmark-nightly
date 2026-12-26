@@ -204,15 +204,15 @@ bb.d:                                             ; preds = %bb.c
   %i.y = add i64 %i.w, -9223372036854775807
   %i.z = select i1 %i.x, i64 %i.y, i64 0          ; 2 uses
   %i.aa = load i64, ptr %i.v, align 8, !range !6, !alias.scope !441, !noalias !435, !noundef !5 ; 2 uses
-  %2 = icmp slt i64 %i.aa, 0
+  %2 = icmp sgt i64 %i.aa, -1                     ; 2 uses
   %i.ab = add i64 %i.aa, -9223372036854775807
-  %i.ac = select i1 %2, i64 %i.ab, i64 0
+  %i.ac = select i1 %2, i64 0, i64 %i.ab
   %i.ad = icmp eq i64 %i.z, %i.ac
   br i1 %i.ad, label %bb.e, label %_RNvXs7_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit
 
 bb.e:                                             ; preds = %.lr.ph.i.i
   switch i64 %i.z, label %bb.f [
-    i64 0, label %bb.g
+    i64 0, label %3
     i64 1, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.i.i
     i64 2, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6.i.i
   ]
@@ -220,7 +220,10 @@ bb.e:                                             ; preds = %.lr.ph.i.i
 bb.f:                                             ; preds = %bb.e
   unreachable
 
-bb.g:                                             ; preds = %bb.e
+3:                                                ; preds = %bb.e
+  br i1 %2, label %bb.g, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6.i.i
+
+bb.g:                                             ; preds = %3
   %i.ae = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %i.af = load i64, ptr %i.ae, align 8, !alias.scope !440, !noalias !435, !noundef !5 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.v, i64 16
@@ -245,7 +248,7 @@ _RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3c
   %i.as = icmp eq i64 %i.ap, %i.ar
   br i1 %i.as, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6.i.i, label %_RNvXs7_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit
 
-_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6.i.i: ; preds = %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.i.i, %.split.i.i, %bb.e
+_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6.i.i: ; preds = %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.i.i, %.split.i.i, %3, %bb.e
   %i.at = add nuw i64 %.sroa.01.09.i.i, 1         ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %i.at, %i.l
   br i1 %exitcond.not.i.i, label %_RNvXs7_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit, label %.lr.ph.i.i
@@ -641,15 +644,15 @@ bb.a:
   %i.f = add i64 %i.d, -9223372036854775807
   %i.g = select i1 %i.e, i64 %i.f, i64 0          ; 2 uses
   %i.h = load i64, ptr %i.c, align 8, !range !6, !alias.scope !498, !noundef !5 ; 2 uses
-  %3 = icmp slt i64 %i.h, 0
+  %3 = icmp sgt i64 %i.h, -1                      ; 2 uses
   %i.i = add i64 %i.h, -9223372036854775807
-  %i.j = select i1 %3, i64 %i.i, i64 0
+  %i.j = select i1 %3, i64 0, i64 %i.i
   %i.k = icmp eq i64 %i.g, %i.j
   br i1 %i.k, label %bb.b, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread
 
 bb.b:                                             ; preds = %.lr.ph
   switch i64 %i.g, label %bb.c [
-    i64 0, label %bb.d
+    i64 0, label %4
     i64 1, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit
     i64 2, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6
   ]
@@ -657,7 +660,10 @@ bb.b:                                             ; preds = %.lr.ph
 bb.c:                                             ; preds = %bb.b
   unreachable
 
-bb.d:                                             ; preds = %bb.b
+4:                                                ; preds = %bb.b
+  br i1 %3, label %bb.d, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6
+
+bb.d:                                             ; preds = %4
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.m = load i64, ptr %i.l, align 8, !alias.scope !497, !noundef !5 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -686,7 +692,7 @@ _RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3c
   %.lcssa = phi i1 [ true, %bb.a ], [ false, %.split ], [ false, %bb.d ], [ false, %.lr.ph ], [ false, %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit ], [ true, %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6 ]
   ret i1 %.lcssa
 
-_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6: ; preds = %.split, %bb.b, %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit
+_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread6: ; preds = %.split, %4, %bb.b, %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit
   %i.aa = add nuw i64 %.sroa.01.09, 1             ; 2 uses
   %exitcond.not = icmp eq i64 %i.aa, %2
   br i1 %exitcond.not, label %_RNvYNtNtCs607s0NAIaWN_7segment9json_path12JsonPathItemNtNtCskKLDkoKarTP_4core3cmp9PartialEq2neCsl8OoimOLbh_6qdrant.exit.thread, label %.lr.ph

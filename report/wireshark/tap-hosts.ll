@@ -74,33 +74,23 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.g, label %.sink.split, label %sub_0
 
 sub_0:                                            ; preds = %.lr.ph
-  %i.h = load i8, ptr %i.e, align 1               ; 2 uses
-  %2 = zext i8 %i.h to i32
-  %3 = sub nsw i32 105, %2
+  %i.h = load i8, ptr %i.e, align 1
   %.not23 = icmp eq i8 %i.h, 105
-  br i1 %.not23, label %sub_1, label %.tail
+  br i1 %.not23, label %sub_1, label %bb.d
 
 sub_1:                                            ; preds = %sub_0
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 1
-  %i.j = load i8, ptr %i.i, align 1               ; 2 uses
-  %4 = zext i8 %i.j to i32
-  %5 = sub nsw i32 112, %4
+  %i.j = load i8, ptr %i.i, align 1
   %.not24 = icmp eq i8 %i.j, 112
-  br i1 %.not24, label %sub_2, label %.tail
+  br i1 %.not24, label %sub_2, label %bb.d
 
 sub_2:                                            ; preds = %sub_1
   %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 2
   %i.l = load i8, ptr %i.k, align 1
-  %6 = zext i8 %i.l to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail
+  %2 = icmp eq i8 %i.l, 0
+  br i1 %2, label %.sink.split, label %bb.d
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %8 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ], [ %7, %sub_2 ]
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %.sink.split, label %bb.d
-
-bb.d:                                             ; preds = %.tail
+bb.d:                                             ; preds = %sub_1, %sub_0, %sub_2
   %i.m = tail call i32 @strcmp(ptr noundef dereferenceable(5) @.str.5, ptr noundef nonnull dereferenceable(1) %i.e) #3
   %i.n = icmp eq i32 %i.m, 0
   br i1 %i.n, label %.sink.split, label %bb.e
@@ -113,8 +103,8 @@ bb.f:                                             ; preds = %bb.e
   tail call void (ptr, ...) @cmdarg_err(ptr noundef @.str.6)
   br label %bb.j
 
-.sink.split:                                      ; preds = %bb.d, %.lr.ph, %.tail
-  %dump_v6.sink = phi ptr [ @dump_v4, %.lr.ph ], [ @dump_v4, %.tail ], [ @dump_v6, %bb.d ]
+.sink.split:                                      ; preds = %bb.d, %.lr.ph, %sub_2
+  %dump_v6.sink = phi ptr [ @dump_v4, %.lr.ph ], [ @dump_v4, %sub_2 ], [ @dump_v6, %bb.d ]
   store i1 true, ptr %dump_v6.sink, align 1
   br label %bb.g
 

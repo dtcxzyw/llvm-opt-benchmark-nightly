@@ -204,33 +204,23 @@ bb.mu:                                            ; preds = %bb.mm, %bb.ml
   br i1 %i.ael, label %sub_0, label %bb.my
 
 sub_0:                                            ; preds = %bb.mu
-  %i.aem = load i8, ptr %.020482481, align 1      ; 2 uses
-  %5 = zext i8 %i.aem to i32
-  %6 = sub nsw i32 104, %5
+  %i.aem = load i8, ptr %.020482481, align 1
   %.not = icmp eq i8 %i.aem, 104
-  br i1 %.not, label %sub_1, label %.tail
+  br i1 %.not, label %sub_1, label %bb.my
 
 sub_1:                                            ; preds = %sub_0
   %i.aen = getelementptr inbounds nuw i8, ptr %.020482481, i64 1
-  %i.aeo = load i8, ptr %i.aen, align 1           ; 2 uses
-  %7 = zext i8 %i.aeo to i32
-  %8 = sub nsw i32 112, %7
+  %i.aeo = load i8, ptr %i.aen, align 1
   %.not2485 = icmp eq i8 %i.aeo, 112
-  br i1 %.not2485, label %sub_2, label %.tail
+  br i1 %.not2485, label %sub_2, label %bb.my
 
 sub_2:                                            ; preds = %sub_1
   %i.aep = getelementptr inbounds nuw i8, ptr %.020482481, i64 2
   %i.aeq = load i8, ptr %i.aep, align 1
-  %9 = zext i8 %i.aeq to i32
-  %10 = sub nsw i32 97, %9
-  br label %.tail
+  %5 = icmp eq i8 %i.aeq, 97
+  br i1 %5, label %bb.mv, label %bb.my
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %11 = phi i32 [ %6, %sub_0 ], [ %8, %sub_1 ], [ %10, %sub_2 ]
-  %12 = icmp eq i32 %11, 0
-  br i1 %12, label %bb.mv, label %bb.my
-
-bb.mv:                                            ; preds = %.tail
+bb.mv:                                            ; preds = %sub_2
   %i.aer = call fastcc zeroext i1 @conf_handle_bool(ptr noundef nonnull %i.bx, i64 noundef %.42037, ptr noundef nonnull @je_opt_hpa)
   br i1 %i.aer, label %.thread2333, label %bb.mw
 
@@ -248,7 +238,7 @@ bb.mx:                                            ; preds = %bb.mw
   call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.10, i32 noundef 3, ptr noundef nonnull %.020482481, i32 noundef %i.aeu, ptr noundef nonnull %i.bx) #10
   br label %conf_error.exit.thread, !llvm.loop !24
 
-bb.my:                                            ; preds = %.tail, %bb.mu
+bb.my:                                            ; preds = %sub_1, %sub_0, %sub_2, %bb.mu
   br i1 %i.ha, label %bb.mz, label %bb.nf
 
 bb.mz:                                            ; preds = %bb.my
@@ -651,25 +641,17 @@ bb.pu:                                            ; preds = %bb.pt
   br i1 %i.akj, label %sub_02446, label %bb.px
 
 sub_02446:                                        ; preds = %bb.pu
-  %i.akk = load i8, ptr %i.bx, align 1            ; 2 uses
-  %13 = zext i8 %i.akk to i32
-  %14 = sub nsw i32 45, %13
+  %i.akk = load i8, ptr %i.bx, align 1
   %.not2488 = icmp eq i8 %i.akk, 45
-  br i1 %.not2488, label %sub_12447, label %.tail2445
+  br i1 %.not2488, label %sub_12447, label %bb.px
 
 sub_12447:                                        ; preds = %sub_02446
   %i.akl = getelementptr inbounds nuw i8, ptr %.049.i, i64 2
   %i.akm = load i8, ptr %i.akl, align 1
-  %15 = zext i8 %i.akm to i32
-  %16 = sub nsw i32 49, %15
-  br label %.tail2445
+  %6 = icmp eq i8 %i.akm, 49
+  br i1 %6, label %bb.pv, label %bb.px
 
-.tail2445:                                        ; preds = %sub_02446, %sub_12447
-  %17 = phi i32 [ %14, %sub_02446 ], [ %16, %sub_12447 ]
-  %18 = icmp eq i32 %17, 0
-  br i1 %18, label %bb.pv, label %bb.px
-
-bb.pv:                                            ; preds = %.tail2445
+bb.pv:                                            ; preds = %sub_12447
   store i32 -1, ptr getelementptr inbounds nuw (i8, ptr @je_opt_hpa_opts, i64 16), align 8, !tbaa !43
   %i.akn = load i8, ptr @je_opt_confirm_conf, align 1, !range !17
   %i.ako = trunc nuw i8 %i.akn to i1
@@ -679,7 +661,7 @@ bb.pw:                                            ; preds = %bb.pv
   call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.10, i32 noundef 14, ptr noundef nonnull %.020482481, i32 noundef 2, ptr noundef nonnull %i.bx) #10
   br label %conf_error.exit.thread, !llvm.loop !24
 
-bb.px:                                            ; preds = %.tail2445, %bb.pu
+bb.px:                                            ; preds = %sub_02446, %sub_12447, %bb.pu
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am) #10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an) #10
   %i.akp = call zeroext i1 @je_fxp_parse(ptr noundef nonnull %i.am, ptr noundef nonnull %i.bx, ptr noundef nonnull %i.an) #10
@@ -973,33 +955,23 @@ bb.rp:                                            ; preds = %bb.re, %bb.rd
   br i1 %i.ael, label %sub_02450, label %bb.rs
 
 sub_02450:                                        ; preds = %bb.rp
-  %i.anm = load i8, ptr %.020482481, align 1      ; 2 uses
-  %19 = zext i8 %i.anm to i32
-  %20 = sub nsw i32 116, %19
+  %i.anm = load i8, ptr %.020482481, align 1
   %.not2486 = icmp eq i8 %i.anm, 116
-  br i1 %.not2486, label %sub_12451, label %.tail2449
+  br i1 %.not2486, label %sub_12451, label %.thread2414
 
 sub_12451:                                        ; preds = %sub_02450
   %i.ann = getelementptr inbounds nuw i8, ptr %.020482481, i64 1
-  %i.ano = load i8, ptr %i.ann, align 1           ; 2 uses
-  %21 = zext i8 %i.ano to i32
-  %22 = sub nsw i32 104, %21
+  %i.ano = load i8, ptr %i.ann, align 1
   %.not2487 = icmp eq i8 %i.ano, 104
-  br i1 %.not2487, label %sub_22452, label %.tail2449
+  br i1 %.not2487, label %sub_22452, label %.thread2414
 
 sub_22452:                                        ; preds = %sub_12451
   %i.anp = getelementptr inbounds nuw i8, ptr %.020482481, i64 2
   %i.anq = load i8, ptr %i.anp, align 1
-  %23 = zext i8 %i.anq to i32
-  %24 = sub nsw i32 112, %23
-  br label %.tail2449
+  %7 = icmp eq i8 %i.anq, 112
+  br i1 %7, label %.preheader2461.preheader, label %.thread2414
 
-.tail2449:                                        ; preds = %sub_02450, %sub_12451, %sub_22452
-  %25 = phi i32 [ %20, %sub_02450 ], [ %22, %sub_12451 ], [ %24, %sub_22452 ]
-  %26 = icmp eq i32 %25, 0
-  br i1 %26, label %.preheader2461.preheader, label %.thread2414
-
-.preheader2461.preheader:                         ; preds = %.tail2449
+.preheader2461.preheader:                         ; preds = %sub_22452
   %i.anr = load ptr, ptr @je_thp_mode_names, align 8, !tbaa !30
   %i.ans = call i32 @strncmp(ptr noundef %i.anr, ptr noundef nonnull %i.bx, i64 noundef %.42037) #12
   %i.ant = icmp eq i32 %i.ans, 0
@@ -1078,7 +1050,7 @@ bb.rz:                                            ; preds = %bb.ry
   call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.10, i32 noundef 12, ptr noundef nonnull %.020482481, i32 noundef %i.aon, ptr noundef nonnull %i.bx) #10
   br label %conf_error.exit.thread, !llvm.loop !24
 
-.thread2414:                                      ; preds = %.tail2449, %bb.rt, %bb.rs
+.thread2414:                                      ; preds = %sub_12451, %sub_02450, %sub_22452, %bb.rt, %bb.rs
   br i1 %i.hb, label %bb.sa, label %bb.sm
 
 bb.sa:                                            ; preds = %.thread2414

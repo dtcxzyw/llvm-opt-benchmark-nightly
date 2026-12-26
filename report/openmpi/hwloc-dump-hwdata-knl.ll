@@ -111,36 +111,26 @@ bb.b:                                             ; preds = %bb.a
   br label %print_result.exit
 
 sub_0:                                            ; preds = %sub_0.lr.ph, %bb.u
-  %.020.lcssa.i63 = phi i32 [ 0, %sub_0.lr.ph ], [ %.020.lcssa.i62, %bb.u ]
+  %.020.lcssa.i63 = phi i32 [ 0, %sub_0.lr.ph ], [ %.020.lcssa.i62, %bb.u ] ; 3 uses
   %i.q = phi ptr [ %i.j, %sub_0.lr.ph ], [ %i.bz, %bb.u ] ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 19 ; 2 uses
-  %i.s = load i8, ptr %i.r, align 1               ; 2 uses
-  %3 = zext i8 %i.s to i32
-  %4 = sub nsw i32 49, %3
+  %i.s = load i8, ptr %i.r, align 1
   %.not113 = icmp eq i8 %i.s, 49
-  br i1 %.not113, label %sub_1, label %.tail
+  br i1 %.not113, label %sub_1, label %bb.u
 
 sub_1:                                            ; preds = %sub_0
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 20
-  %i.u = load i8, ptr %i.t, align 1               ; 2 uses
-  %5 = zext i8 %i.u to i32
-  %6 = sub nsw i32 52, %5
+  %i.u = load i8, ptr %i.t, align 1
   %.not114 = icmp eq i8 %i.u, 52
-  br i1 %.not114, label %sub_2, label %.tail
+  br i1 %.not114, label %sub_2, label %bb.u
 
 sub_2:                                            ; preds = %sub_1
   %i.v = getelementptr inbounds nuw i8, ptr %i.q, i64 21
   %i.w = load i8, ptr %i.v, align 1
-  %7 = zext i8 %i.w to i32
-  %8 = sub nsw i32 45, %7
-  br label %.tail
+  %3 = icmp eq i8 %i.w, 45
+  br i1 %3, label %bb.c, label %bb.u
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %9 = phi i32 [ %4, %sub_0 ], [ %6, %sub_1 ], [ %8, %sub_2 ]
-  %10 = icmp eq i32 %9, 0
-  br i1 %10, label %bb.c, label %bb.u
-
-bb.c:                                             ; preds = %.tail
+bb.c:                                             ; preds = %sub_2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #12
   %i.x = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.c, i64 noundef 511, ptr noundef nonnull @.str.8, ptr noundef %0, ptr noundef nonnull %i.r) #12 ; 0 uses
@@ -296,8 +286,8 @@ bb.t:                                             ; preds = %bb.r, %.loopexit.i,
   %i.by = call i32 @closedir(ptr noundef nonnull %i.i) ; 0 uses
   br label %print_result.exit
 
-bb.u:                                             ; preds = %process_smbios_group.exit, %.tail
-  %.020.lcssa.i62 = phi i32 [ %.020.lcssa.i, %process_smbios_group.exit ], [ %.020.lcssa.i63, %.tail ] ; 4 uses
+bb.u:                                             ; preds = %sub_1, %sub_0, %process_smbios_group.exit, %sub_2
+  %.020.lcssa.i62 = phi i32 [ %.020.lcssa.i, %process_smbios_group.exit ], [ %.020.lcssa.i63, %sub_2 ], [ %.020.lcssa.i63, %sub_0 ], [ %.020.lcssa.i63, %sub_1 ] ; 4 uses
   %i.bz = call ptr @readdir(ptr noundef nonnull %i.i) #12 ; 2 uses
   %.not32 = icmp eq ptr %i.bz, null
   br i1 %.not32, label %bb.v, label %sub_0, !llvm.loop !18

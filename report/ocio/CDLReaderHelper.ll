@@ -202,33 +202,23 @@ sub_0.lr.ph:                                      ; preds = %bb.a
 sub_0:                                            ; preds = %sub_0.lr.ph, %bb.n
   %i.i = phi ptr [ %i.c, %sub_0.lr.ph ], [ %i.bd, %bb.n ] ; 3 uses
   %.01442 = phi i32 [ 0, %sub_0.lr.ph ], [ %i.ba, %bb.n ] ; 2 uses
-  %i.j = load i8, ptr %i.i, align 1               ; 2 uses
-  %4 = zext i8 %i.j to i32
-  %5 = sub nsw i32 105, %4
+  %i.j = load i8, ptr %i.i, align 1
   %.not43 = icmp eq i8 %i.j, 105
-  br i1 %.not43, label %sub_1, label %.tail
+  br i1 %.not43, label %sub_1, label %bb.n
 
 sub_1:                                            ; preds = %sub_0
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  %i.l = load i8, ptr %i.k, align 1               ; 2 uses
-  %6 = zext i8 %i.l to i32
-  %7 = sub nsw i32 100, %6
+  %i.l = load i8, ptr %i.k, align 1
   %.not44 = icmp eq i8 %i.l, 100
-  br i1 %.not44, label %sub_2, label %.tail
+  br i1 %.not44, label %sub_2, label %bb.n
 
 sub_2:                                            ; preds = %sub_1
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 2
   %i.n = load i8, ptr %i.m, align 1
-  %8 = zext i8 %i.n to i32
-  %9 = sub nsw i32 0, %8
-  br label %.tail
+  %4 = icmp eq i8 %i.n, 0
+  br i1 %4, label %bb.b, label %bb.n
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %10 = phi i32 [ %5, %sub_0 ], [ %7, %sub_1 ], [ %9, %sub_2 ]
-  %11 = icmp eq i32 %10, 0
-  br i1 %11, label %bb.b, label %bb.n
-
-bb.b:                                             ; preds = %.tail
+bb.b:                                             ; preds = %sub_2
   %i.o = or disjoint i32 %.01442, 1
   %i.p = zext i32 %i.o to i64
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.p
@@ -379,7 +369,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit34: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21
   br label %bb.o
 
-bb.n:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit31, %.tail
+bb.n:                                             ; preds = %sub_1, %sub_0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit31, %sub_2
   %i.ba = add i32 %.01442, 2                      ; 2 uses
   %i.bb = zext i32 %i.ba to i64
   %i.bc = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.bb

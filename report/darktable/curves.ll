@@ -202,25 +202,23 @@ vec.epilog.middle.block361:                       ; preds = %vec.epilog.vector.b
   br i1 %exitcond228.not, label %._crit_edge194, label %.lr.ph193, !llvm.loop !23
 
 ._crit_edge194:                                   ; preds = %.lr.ph193, %vec.epilog.middle.block361, %middle.block347
-  %i.bz = add nsw i32 %3, -1                      ; 8 uses
+  %i.bz = add nsw i32 %3, -1                      ; 7 uses
   %.not319 = icmp eq i32 %3, 1
   br i1 %.not319, label %.preheader.split.preheader, label %.lr.ph197.preheader
 
 .lr.ph197.preheader:                              ; preds = %._crit_edge194
   %i.ca = zext i32 %i.bz to i64                   ; 7 uses
-  %4 = icmp ne i32 %i.bz, 0
-  %5 = zext i1 %4 to i64                          ; 3 uses
   %i.cb = zext nneg i32 %3 to i64
-  %6 = sub nsw i64 %i.cb, %5                      ; 3 uses
-  %min.iters.check382 = icmp ult i64 %6, 32
+  %4 = add nsw i64 %i.cb, -1                      ; 2 uses
+  %min.iters.check382 = icmp ult i32 %3, 33
   br i1 %min.iters.check382, label %.lr.ph197.preheader533, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph197.preheader
   %i.cc = shl nuw nsw i64 %i.f, 3                 ; 3 uses
-  %7 = or disjoint i64 %5, %i.ag
-  %8 = shl nuw nsw i64 %7, 2                      ; 3 uses
+  %5 = shl nuw nsw i64 %i.ag, 2
+  %6 = or disjoint i64 %5, 4                      ; 3 uses
   %i.cd = getelementptr i8, ptr %i.g, i64 %i.cc
-  %i.ce = getelementptr i8, ptr %i.cd, i64 %8     ; 2 uses
+  %i.ce = getelementptr i8, ptr %i.cd, i64 %6     ; 2 uses
   %i.cf = shl nuw nsw i64 %i.ag, 2                ; 4 uses
   %i.cg = shl nuw nsw i64 %i.ca, 2                ; 4 uses
   %i.ch = getelementptr i8, ptr %i.g, i64 %i.cc
@@ -230,13 +228,13 @@ vector.memcheck:                                  ; preds = %.lr.ph197.preheader
   %i.cl = mul nuw nsw i64 %wide.trip.count, 12
   %i.cm = add nuw nsw i64 %i.cl, %i.cc            ; 4 uses
   %i.cn = getelementptr i8, ptr %i.g, i64 %i.cm
-  %i.co = getelementptr i8, ptr %i.cn, i64 %8
+  %i.co = getelementptr i8, ptr %i.cn, i64 %6
   %i.cp = getelementptr i8, ptr %i.co, i64 -4     ; 2 uses
   %i.cq = getelementptr i8, ptr %i.g, i64 %i.cm
   %i.cr = getelementptr i8, ptr %i.cq, i64 %i.cf
   %i.cs = getelementptr i8, ptr %i.cr, i64 %i.cg
   %i.ct = getelementptr i8, ptr %i.cs, i64 4      ; 2 uses
-  %i.cu = add nuw nsw i64 %5, %wide.trip.count227
+  %i.cu = add nuw nsw i64 %wide.trip.count227, 1
   %i.cv = add nuw nsw i64 %i.cu, %i.ag
   %i.cw = shl nuw nsw i64 %i.cv, 2
   %i.cx = getelementptr i8, ptr %i.g, i64 %i.cm
@@ -251,7 +249,7 @@ vector.memcheck:                                  ; preds = %.lr.ph197.preheader
   %i.dg = add nuw nsw i64 %i.f, %wide.trip.count
   %i.dh = shl nuw nsw i64 %i.dg, 3
   %i.di = getelementptr i8, ptr %i.g, i64 %i.dh
-  %i.dj = getelementptr i8, ptr %i.di, i64 %8
+  %i.dj = getelementptr i8, ptr %i.di, i64 %6
   %i.dk = getelementptr i8, ptr %i.dj, i64 -4     ; 2 uses
   %i.dl = add nuw nsw i64 %i.f, %wide.trip.count
   %i.dm = shl nuw nsw i64 %i.dl, 3
@@ -276,7 +274,7 @@ vector.memcheck:                                  ; preds = %.lr.ph197.preheader
   br i1 %conflict.rdx393, label %.lr.ph197.preheader533, label %vector.ph394
 
 vector.ph394:                                     ; preds = %vector.memcheck
-  %n.vec395 = and i64 %6, -8                      ; 3 uses
+  %n.vec395 = and i64 %4, -8                      ; 3 uses
   %i.dq = sub nsw i64 %i.ca, %n.vec395
   br label %vector.body396
 
@@ -316,7 +314,7 @@ vector.body396:                                   ; preds = %vector.body396, %ve
   br i1 %i.el, label %middle.block406, label %vector.body396, !llvm.loop !29
 
 middle.block406:                                  ; preds = %vector.body396
-  %cmp.n407 = icmp eq i64 %6, %n.vec395
+  %cmp.n407 = icmp eq i64 %4, %n.vec395
   br i1 %cmp.n407, label %.preheader189, label %.lr.ph197.preheader533
 
 .lr.ph197.preheader533:                           ; preds = %vector.memcheck, %.lr.ph197.preheader, %middle.block406

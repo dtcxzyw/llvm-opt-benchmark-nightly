@@ -204,9 +204,9 @@ bb.aa:                                            ; preds = %.lr.ph200, %.loopex
 
 sub_0:                                            ; preds = %.lr.ph
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bk, i64 19 ; 3 uses
-  %i.bo = load i8, ptr %i.bn, align 1             ; 2 uses
+  %i.bo = load i8, ptr %i.bn, align 1
   %.not202 = icmp eq i8 %i.bo, 46
-  br i1 %.not202, label %.tail, label %.tail.thread
+  br i1 %.not202, label %.tail, label %bb.ab
 
 .tail:                                            ; preds = %sub_0
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bk, i64 20
@@ -214,32 +214,19 @@ sub_0:                                            ; preds = %.lr.ph
   %.not159 = icmp eq i8 %i.bq, 0
   br i1 %.not159, label %bb.at, label %sub_1187
 
-.tail.thread:                                     ; preds = %sub_0
-  %4 = zext i8 %i.bo to i32
-  %5 = sub nsw i32 46, %4
-  br label %.tail185
-
 sub_1187:                                         ; preds = %.tail
   %i.br = getelementptr inbounds nuw i8, ptr %i.bk, i64 20
-  %i.bs = load i8, ptr %i.br, align 4             ; 2 uses
-  %6 = zext i8 %i.bs to i32
-  %7 = sub nsw i32 46, %6
+  %i.bs = load i8, ptr %i.br, align 4
   %.not204 = icmp eq i8 %i.bs, 46
-  br i1 %.not204, label %sub_2, label %.tail185
+  br i1 %.not204, label %sub_2, label %bb.ab
 
 sub_2:                                            ; preds = %sub_1187
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bk, i64 21
   %i.bu = load i8, ptr %i.bt, align 1
-  %8 = zext i8 %i.bu to i32
-  %9 = sub nsw i32 0, %8
-  br label %.tail185
+  %4 = icmp eq i8 %i.bu, 0
+  br i1 %4, label %bb.at, label %bb.ab
 
-.tail185:                                         ; preds = %.tail.thread, %sub_1187, %sub_2
-  %10 = phi i32 [ %5, %.tail.thread ], [ %7, %sub_1187 ], [ %9, %sub_2 ]
-  %.not160 = icmp eq i32 %10, 0
-  br i1 %.not160, label %bb.at, label %bb.ab
-
-bb.ab:                                            ; preds = %.tail185
+bb.ab:                                            ; preds = %sub_0, %sub_1187, %sub_2
   %i.bv = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.h, i64 noundef 4353, ptr noundef nonnull @.str.292, ptr noundef nonnull %i.a, ptr noundef nonnull %i.bn) #20 ; 0 uses
   %i.bw = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %i.bn, i32 noundef 95) #22 ; 2 uses
   %.not161 = icmp eq ptr %i.bw, null
@@ -401,7 +388,7 @@ bb.as:                                            ; preds = %bb.ar
   %i.dv = call i32 @close(i32 noundef %i.cd) #20  ; 0 uses
   br label %bb.at
 
-bb.at:                                            ; preds = %.sink.split, %bb.ae, %bb.ad, %.tail, %.tail185, %.lr.ph
+bb.at:                                            ; preds = %.sink.split, %bb.ae, %bb.ad, %.tail, %sub_2, %.lr.ph
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #20

@@ -205,30 +205,26 @@ _ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit246
 
 sub_0:                                            ; preds = %_ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit246
   %i.ml = load ptr, ptr %3, align 8, !tbaa !792   ; 2 uses
-  %i.mm = load i8, ptr %i.ml, align 1             ; 2 uses
-  %11 = zext i8 %i.mm to i32
-  %12 = sub nsw i32 121, %11
+  %i.mm = load i8, ptr %i.ml, align 1
   %.not674 = icmp eq i8 %i.mm, 121
   br i1 %.not674, label %sub_1, label %.tail
 
 sub_1:                                            ; preds = %sub_0
   %i.mn = getelementptr inbounds nuw i8, ptr %i.ml, i64 1
   %i.mo = load i8, ptr %i.mn, align 1
-  %13 = zext i8 %i.mo to i32
-  %14 = sub nsw i32 0, %13
+  %11 = icmp eq i8 %i.mo, 0
+  %12 = zext i1 %11 to i8
   br label %.tail
 
 .tail:                                            ; preds = %sub_0, %sub_1
-  %15 = phi i32 [ %12, %sub_0 ], [ %14, %sub_1 ]
-  %.not = icmp eq i32 %15, 0
+  %.not = phi i8 [ 0, %sub_0 ], [ %12, %sub_1 ]   ; 2 uses
   %i.mp = getelementptr inbounds nuw i8, ptr %0, i64 147 ; 2 uses
   %i.mq = load i8, ptr %i.mp, align 1, !tbaa !1082, !range !981, !noundef !912
-  %16 = zext i1 %.not to i8                       ; 2 uses
-  %.not59 = icmp eq i8 %i.mq, %16
+  %.not59 = icmp eq i8 %i.mq, %.not
   br i1 %.not59, label %_ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit278.thread, label %bb.bc
 
 bb.bc:                                            ; preds = %.tail
-  store i8 %16, ptr %i.mp, align 1, !tbaa !1082
+  store i8 %.not, ptr %i.mp, align 1, !tbaa !1082
   br label %.thread583
 
 _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i250: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i138, %_ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit142

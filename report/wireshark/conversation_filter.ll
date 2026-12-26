@@ -67,7 +67,7 @@ add_conversation_filter_protocol.exit8:           ; preds = %.lr.ph.i3, %._crit_
   %.not9.i10 = icmp eq ptr %.068.i17.pr, null
   br i1 %.not9.i10, label %._crit_edge.i15, label %.lr.ph.i11
 
-bb.d:                                             ; preds = %.lr.ph.i11.tail
+bb.d:                                             ; preds = %sub_1, %.lr.ph.i11, %sub_2
   %i.k = getelementptr i8, ptr %.0610.i12, i64 8
   %.06.i13 = load ptr, ptr %i.k, align 8          ; 2 uses
   %.not.i14 = icmp eq ptr %.06.i13, null
@@ -76,39 +76,29 @@ bb.d:                                             ; preds = %.lr.ph.i11.tail
 .lr.ph.i11:                                       ; preds = %add_conversation_filter_protocol.exit8, %bb.d
   %.0610.i12 = phi ptr [ %.06.i13, %bb.d ], [ %.068.i17.pr, %add_conversation_filter_protocol.exit8 ] ; 2 uses
   %i.l = load ptr, ptr %.0610.i12, align 8        ; 3 uses
-  %i.m = load i8, ptr %i.l, align 1               ; 2 uses
-  %0 = zext i8 %i.m to i32
-  %1 = sub nsw i32 105, %0
+  %i.m = load i8, ptr %i.l, align 1
   %.not = icmp eq i8 %i.m, 105
-  br i1 %.not, label %sub_1, label %.lr.ph.i11.tail
+  br i1 %.not, label %sub_1, label %bb.d
 
 sub_1:                                            ; preds = %.lr.ph.i11
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 1
-  %i.o = load i8, ptr %i.n, align 1               ; 2 uses
-  %2 = zext i8 %i.o to i32
-  %3 = sub nsw i32 112, %2
+  %i.o = load i8, ptr %i.n, align 1
   %.not33 = icmp eq i8 %i.o, 112
-  br i1 %.not33, label %sub_2, label %.lr.ph.i11.tail
+  br i1 %.not33, label %sub_2, label %bb.d
 
 sub_2:                                            ; preds = %sub_1
   %i.p = getelementptr inbounds nuw i8, ptr %i.l, i64 2
   %i.q = load i8, ptr %i.p, align 1
-  %4 = zext i8 %i.q to i32
-  %5 = sub nsw i32 0, %4
-  br label %.lr.ph.i11.tail
-
-.lr.ph.i11.tail:                                  ; preds = %.lr.ph.i11, %sub_1, %sub_2
-  %6 = phi i32 [ %1, %.lr.ph.i11 ], [ %3, %sub_1 ], [ %5, %sub_2 ]
-  %7 = icmp eq i32 %6, 0
-  br i1 %7, label %add_conversation_filter_protocol.exit16, label %bb.d
+  %0 = icmp eq i8 %i.q, 0
+  br i1 %0, label %add_conversation_filter_protocol.exit16, label %bb.d
 
 ._crit_edge.i15:                                  ; preds = %bb.d, %add_conversation_filter_protocol.exit8
   %i.r = tail call ptr @g_slist_prepend(ptr noundef %.068.i17.pr, ptr noundef @.str.2) ; 2 uses
   store ptr %i.r, ptr @conversation_proto_names, align 8
   br label %add_conversation_filter_protocol.exit16
 
-add_conversation_filter_protocol.exit16:          ; preds = %.lr.ph.i11.tail, %._crit_edge.i15
-  %.068.i25.pr = phi ptr [ %i.r, %._crit_edge.i15 ], [ %.068.i17.pr, %.lr.ph.i11.tail ] ; 4 uses
+add_conversation_filter_protocol.exit16:          ; preds = %sub_2, %._crit_edge.i15
+  %.068.i25.pr = phi ptr [ %i.r, %._crit_edge.i15 ], [ %.068.i17.pr, %sub_2 ] ; 4 uses
   %.not9.i18 = icmp eq ptr %.068.i25.pr, null
   br i1 %.not9.i18, label %._crit_edge.i23, label %.lr.ph.i19
 

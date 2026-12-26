@@ -126,39 +126,29 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.z, label %ompi_mca_osc_monitoring_set_template.exit, label %sub_0
 
 sub_0:                                            ; preds = %bb.j
-  %i.aa = load i8, ptr %i.t, align 4              ; 2 uses
-  %8 = zext i8 %i.aa to i32
-  %9 = sub nsw i32 115, %8
+  %i.aa = load i8, ptr %i.t, align 4
   %.not51 = icmp eq i8 %i.aa, 115
-  br i1 %.not51, label %sub_1, label %.tail
+  br i1 %.not51, label %sub_1, label %._crit_edge.thread
 
 sub_1:                                            ; preds = %sub_0
   %i.ab = getelementptr inbounds nuw i8, ptr %.236, i64 85
-  %i.ac = load i8, ptr %i.ab, align 1             ; 2 uses
-  %10 = zext i8 %i.ac to i32
-  %11 = sub nsw i32 109, %10
+  %i.ac = load i8, ptr %i.ab, align 1
   %.not52 = icmp eq i8 %i.ac, 109
-  br i1 %.not52, label %sub_2, label %.tail
+  br i1 %.not52, label %sub_2, label %._crit_edge.thread
 
 sub_2:                                            ; preds = %sub_1
   %i.ad = getelementptr inbounds nuw i8, ptr %.236, i64 86
   %i.ae = load i8, ptr %i.ad, align 2
-  %12 = zext i8 %i.ae to i32
-  %13 = sub nsw i32 0, %12
-  br label %.tail
+  %8 = icmp eq i8 %i.ae, 0
+  br i1 %8, label %ompi_mca_osc_monitoring_set_template.exit, label %._crit_edge.thread
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %14 = phi i32 [ %9, %sub_0 ], [ %11, %sub_1 ], [ %13, %sub_2 ]
-  %15 = icmp eq i32 %14, 0
-  br i1 %15, label %ompi_mca_osc_monitoring_set_template.exit, label %._crit_edge.thread
-
-ompi_mca_osc_monitoring_set_template.exit:        ; preds = %bb.h, %bb.i, %bb.j, %.tail
-  %.sroa.6.010.lcssa.i = phi ptr [ @ompi_osc_monitoring_portals4_set_template, %bb.h ], [ @ompi_osc_monitoring_rdma_set_template, %bb.i ], [ @ompi_osc_monitoring_ucx_set_template, %bb.j ], [ @ompi_osc_monitoring_sm_set_template, %.tail ]
+ompi_mca_osc_monitoring_set_template.exit:        ; preds = %bb.h, %bb.i, %bb.j, %sub_2
+  %.sroa.6.010.lcssa.i = phi ptr [ @ompi_osc_monitoring_portals4_set_template, %bb.h ], [ @ompi_osc_monitoring_rdma_set_template, %bb.i ], [ @ompi_osc_monitoring_ucx_set_template, %bb.j ], [ @ompi_osc_monitoring_sm_set_template, %sub_2 ]
   %i.af = tail call ptr %.sroa.6.010.lcssa.i(ptr noundef %i.s) #8, !inline_history !80 ; 0 uses
   br label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %bb.a, %ompi_mca_osc_monitoring_set_template.exit, %.tail, %bb.g, %._crit_edge
-  %.038 = phi i32 [ %i.p, %bb.g ], [ -8, %._crit_edge ], [ 0, %ompi_mca_osc_monitoring_set_template.exit ], [ 0, %.tail ], [ -8, %bb.a ]
+._crit_edge.thread:                               ; preds = %sub_1, %sub_0, %bb.a, %ompi_mca_osc_monitoring_set_template.exit, %sub_2, %bb.g, %._crit_edge
+  %.038 = phi i32 [ %i.p, %bb.g ], [ -8, %._crit_edge ], [ 0, %ompi_mca_osc_monitoring_set_template.exit ], [ 0, %sub_2 ], [ -8, %bb.a ], [ 0, %sub_0 ], [ 0, %sub_1 ]
   ret i32 %.038
 }
 

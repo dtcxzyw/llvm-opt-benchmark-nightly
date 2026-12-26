@@ -204,31 +204,23 @@ bb.aa:                                            ; preds = %bb.z, %der_data.exi
   br i1 %.not43, label %bb.ab, label %sub_0
 
 sub_0:                                            ; preds = %bb.aa
-  %i.ff = load i8, ptr %i.ch, align 1             ; 2 uses
-  %2 = zext i8 %i.ff to i32
-  %3 = sub nsw i32 120, %2
+  %i.ff = load i8, ptr %i.ch, align 1
   %.not80 = icmp eq i8 %i.ff, 120
-  br i1 %.not80, label %sub_1, label %.tail
+  br i1 %.not80, label %sub_1, label %gettag.exit.thread
 
 sub_1:                                            ; preds = %sub_0
   %i.fg = getelementptr inbounds nuw i8, ptr %.036, i64 2
   %i.fh = load i8, ptr %i.fg, align 1
-  %4 = zext i8 %i.fh to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail
+  %2 = icmp eq i8 %i.fh, 0
+  br i1 %2, label %bb.ab, label %gettag.exit.thread
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %6 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ]
-  %.not44 = icmp eq i32 %6, 0
-  br i1 %.not44, label %bb.ab, label %gettag.exit.thread
-
-bb.ab:                                            ; preds = %.tail, %bb.aa
+bb.ab:                                            ; preds = %sub_1, %bb.aa
   %i.fi = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.fj = call i64 @strlcpy(ptr noundef nonnull dereferenceable(1) %i.fi, ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 128) #8 ; 0 uses
   br label %gettag.exit.thread
 
-gettag.exit.thread:                               ; preds = %bb.d, %bb.n, %bb.v, %bb.y, %._crit_edge.i, %bb.f, %bb.e, %bb.a, %bb.c, %bb.ab, %bb.l, %.tail, %gettag.exit
-  %.138 = phi i32 [ -1, %._crit_edge.i ], [ -1, %gettag.exit ], [ 1, %bb.ab ], [ -1, %bb.a ], [ -1, %bb.e ], [ 0, %bb.l ], [ -1, %bb.f ], [ 0, %.tail ], [ 0, %bb.v ], [ -1, %bb.c ], [ 0, %bb.y ], [ 1, %bb.n ], [ -1, %bb.d ]
+gettag.exit.thread:                               ; preds = %bb.d, %bb.n, %bb.v, %bb.y, %sub_0, %._crit_edge.i, %bb.f, %bb.e, %bb.a, %bb.c, %bb.ab, %bb.l, %sub_1, %gettag.exit
+  %.138 = phi i32 [ -1, %._crit_edge.i ], [ -1, %gettag.exit ], [ 1, %bb.ab ], [ -1, %bb.a ], [ -1, %bb.e ], [ 0, %bb.l ], [ -1, %bb.f ], [ 0, %sub_1 ], [ 0, %bb.v ], [ -1, %bb.c ], [ 0, %sub_0 ], [ 0, %bb.y ], [ 1, %bb.n ], [ -1, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret i32 %.138
 }

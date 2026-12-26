@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.s
   br i1 %.not58, label %bb.s, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.j = load i8, ptr %i.i, align 1, !tbaa !8     ; 3 uses
+  %i.j = load i8, ptr %i.i, align 1, !tbaa !8     ; 2 uses
   %.not59 = icmp eq i8 %i.j, 0
   br i1 %.not59, label %bb.s, label %bb.d
 
@@ -234,32 +234,22 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.t, label %bb.m, label %sub_0
 
 sub_0:                                            ; preds = %bb.h
-  %6 = zext i8 %i.j to i32
-  %7 = sub nsw i32 109, %6
   %.not99 = icmp eq i8 %i.j, 109
-  br i1 %.not99, label %sub_1, label %.tail
+  br i1 %.not99, label %sub_1, label %bb.i
 
 sub_1:                                            ; preds = %sub_0
   %i.u = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  %i.v = load i8, ptr %i.u, align 1               ; 2 uses
-  %8 = zext i8 %i.v to i32
-  %9 = sub nsw i32 117, %8
+  %i.v = load i8, ptr %i.u, align 1
   %.not100 = icmp eq i8 %i.v, 117
-  br i1 %.not100, label %sub_2, label %.tail
+  br i1 %.not100, label %sub_2, label %bb.i
 
 sub_2:                                            ; preds = %sub_1
   %i.w = getelementptr inbounds nuw i8, ptr %i.i, i64 2
   %i.x = load i8, ptr %i.w, align 1
-  %10 = zext i8 %i.x to i32
-  %11 = sub nsw i32 0, %10
-  br label %.tail
+  %6 = icmp eq i8 %i.x, 0
+  br i1 %6, label %bb.m, label %bb.i
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %12 = phi i32 [ %7, %sub_0 ], [ %9, %sub_1 ], [ %11, %sub_2 ]
-  %13 = icmp eq i32 %12, 0
-  br i1 %13, label %bb.m, label %bb.i
-
-bb.i:                                             ; preds = %.tail
+bb.i:                                             ; preds = %sub_1, %sub_0, %sub_2
   %i.y = call i32 @strcmp(ptr noundef nonnull dereferenceable(15) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 38), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.z = icmp eq i32 %i.y, 0
   br i1 %i.z, label %bb.m, label %bb.j
@@ -279,9 +269,9 @@ bb.l:                                             ; preds = %bb.k
   %i.af = icmp eq i32 %i.ae, 0
   br i1 %i.af, label %bb.m, label %ps_check_extra_glyph_name.exit
 
-bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j, %bb.i, %.tail, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d
-  %.lcssa.i.sroa.phi = phi ptr [ %.sroa.0, %bb.d ], [ %.sroa.4, %bb.e ], [ %.sroa.6, %bb.f ], [ %.sroa.8, %bb.g ], [ %.sroa.10, %bb.h ], [ %.sroa.12, %.tail ], [ %.sroa.14, %bb.i ], [ %.sroa.16, %bb.j ], [ %.sroa.18, %bb.k ], [ %.sroa.20, %bb.l ]
-  %.lcssa.i.sroa.phi72 = phi ptr [ %.sroa.0103, %bb.d ], [ %.sroa.6104, %bb.e ], [ %.sroa.9, %bb.f ], [ %.sroa.12105, %bb.g ], [ %.sroa.15, %bb.h ], [ %.sroa.18106, %.tail ], [ %.sroa.21, %bb.i ], [ %.sroa.24, %bb.j ], [ %.sroa.27, %bb.k ], [ %.sroa.30, %bb.l ] ; 2 uses
+bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j, %bb.i, %sub_2, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d
+  %.lcssa.i.sroa.phi = phi ptr [ %.sroa.0, %bb.d ], [ %.sroa.4, %bb.e ], [ %.sroa.6, %bb.f ], [ %.sroa.8, %bb.g ], [ %.sroa.10, %bb.h ], [ %.sroa.12, %sub_2 ], [ %.sroa.14, %bb.i ], [ %.sroa.16, %bb.j ], [ %.sroa.18, %bb.k ], [ %.sroa.20, %bb.l ]
+  %.lcssa.i.sroa.phi72 = phi ptr [ %.sroa.0103, %bb.d ], [ %.sroa.6104, %bb.e ], [ %.sroa.9, %bb.f ], [ %.sroa.12105, %bb.g ], [ %.sroa.15, %bb.h ], [ %.sroa.18106, %sub_2 ], [ %.sroa.21, %bb.i ], [ %.sroa.24, %bb.j ], [ %.sroa.27, %bb.k ], [ %.sroa.30, %bb.l ] ; 2 uses
   %i.ag = load i32, ptr %.lcssa.i.sroa.phi72, align 4, !tbaa !20
   %i.ah = icmp eq i32 %i.ag, 0
   br i1 %i.ah, label %bb.n, label %ps_check_extra_glyph_name.exit

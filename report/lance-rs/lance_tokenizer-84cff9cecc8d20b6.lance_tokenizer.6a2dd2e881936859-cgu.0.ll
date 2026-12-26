@@ -205,19 +205,14 @@ _RNvXs3_NtNtCscI6d9CVNmLh_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6trait
   br i1 %i.sq, label %._crit_edge, label %bb.bj
 
 ._crit_edge:                                      ; preds = %_RNvXs3_NtNtCscI6d9CVNmLh_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4next.exit186, %bb.c
-  %i.sr = add i64 %i.c, -1                        ; 5 uses
+  %i.sr = add i64 %i.c, -1                        ; 4 uses
   %i.ss = shl nuw nsw i64 %i.sr, 3                ; 2 uses
   %.not.i.i.i.i = icmp samesign ugt i64 %i.sr, 1152921504606846975
   br i1 %.not.i.i.i.i, label %bb.bq, label %bb.bp, !prof !6
 
 bb.bp:                                            ; preds = %._crit_edge
   %.not.i.i.not = icmp eq i64 %i.c, 1
-  br i1 %.not.i.i.not, label %.thread491, label %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator8allocate.exit.i.i.i.i
-
-.thread491:                                       ; preds = %bb.bp
-  %1 = icmp eq i64 %i.sr, 0
-  tail call void @llvm.assume(i1 %1)
-  br label %_RNvXNtNtCs40k4W9msRzi_5alloc3vec14spec_from_iterINtB4_3VecjEINtB2_12SpecFromIterjINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB1m_4skip4SkipINtNtNtB1q_5slice4iter4IterjEENCNvXNtCsfkUXCDQUGzY_13icu_segmenter14rule_segmenterINtB2X_17RuleBreakIteratorNtB2X_4Utf8ENtNtNtB1o_6traits8iterator8Iterator4next0EE9from_iterCs97bFUy425Ar_15lance_tokenizer.exit
+  br i1 %.not.i.i.not, label %_RNvXNtNtCs40k4W9msRzi_5alloc3vec14spec_from_iterINtB4_3VecjEINtB2_12SpecFromIterjINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB1m_4skip4SkipINtNtNtB1q_5slice4iter4IterjEENCNvXNtCsfkUXCDQUGzY_13icu_segmenter14rule_segmenterINtB2X_17RuleBreakIteratorNtB2X_4Utf8ENtNtNtB1o_6traits8iterator8Iterator4next0EE9from_iterCs97bFUy425Ar_15lance_tokenizer.exit, label %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator8allocate.exit.i.i.i.i
 
 _RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator8allocate.exit.i.i.i.i: ; preds = %bb.bp
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #29, !noalias !1128
@@ -279,10 +274,10 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.tk = icmp eq i64 %i.tj, %i.sx
   br i1 %i.tk, label %_RNvXNtNtCs40k4W9msRzi_5alloc3vec14spec_from_iterINtB4_3VecjEINtB2_12SpecFromIterjINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB1m_4skip4SkipINtNtNtB1q_5slice4iter4IterjEENCNvXNtCsfkUXCDQUGzY_13icu_segmenter14rule_segmenterINtB2X_17RuleBreakIteratorNtB2X_4Utf8ENtNtNtB1o_6traits8iterator8Iterator4next0EE9from_iterCs97bFUy425Ar_15lance_tokenizer.exit, label %scalar.ph, !llvm.loop !1084
 
-_RNvXNtNtCs40k4W9msRzi_5alloc3vec14spec_from_iterINtB4_3VecjEINtB2_12SpecFromIterjINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB1m_4skip4SkipINtNtNtB1q_5slice4iter4IterjEENCNvXNtCsfkUXCDQUGzY_13icu_segmenter14rule_segmenterINtB2X_17RuleBreakIteratorNtB2X_4Utf8ENtNtNtB1o_6traits8iterator8Iterator4next0EE9from_iterCs97bFUy425Ar_15lance_tokenizer.exit: ; preds = %scalar.ph, %middle.block, %.thread491
-  %.sroa.4.0.i.i.i495 = phi i64 [ 0, %.thread491 ], [ %i.sr, %middle.block ], [ %i.sr, %scalar.ph ]
-  %.sroa.10.0.i.i.i494 = phi ptr [ inttoptr (i64 8 to ptr), %.thread491 ], [ %i.st, %middle.block ], [ %i.st, %scalar.ph ]
-  %.sroa.5.0.copyload.sink.i.i.i.i.i.i = phi i64 [ 0, %.thread491 ], [ %i.sx, %middle.block ], [ %i.sx, %scalar.ph ]
+_RNvXNtNtCs40k4W9msRzi_5alloc3vec14spec_from_iterINtB4_3VecjEINtB2_12SpecFromIterjINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB1m_4skip4SkipINtNtNtB1q_5slice4iter4IterjEENCNvXNtCsfkUXCDQUGzY_13icu_segmenter14rule_segmenterINtB2X_17RuleBreakIteratorNtB2X_4Utf8ENtNtNtB1o_6traits8iterator8Iterator4next0EE9from_iterCs97bFUy425Ar_15lance_tokenizer.exit: ; preds = %scalar.ph, %middle.block, %bb.bp
+  %.sroa.4.0.i.i.i495 = phi i64 [ 0, %bb.bp ], [ %i.sr, %middle.block ], [ %i.sr, %scalar.ph ]
+  %.sroa.10.0.i.i.i494 = phi ptr [ inttoptr (i64 8 to ptr), %bb.bp ], [ %i.st, %middle.block ], [ %i.st, %scalar.ph ]
+  %.sroa.5.0.copyload.sink.i.i.i.i.i.i = phi i64 [ 0, %bb.bp ], [ %i.sx, %middle.block ], [ %i.sx, %scalar.ph ]
   %.val121 = load i64, ptr %0, align 8            ; 2 uses
   %i.tl = icmp eq i64 %.val121, 0
   br i1 %i.tl, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecjEECs97bFUy425Ar_15lance_tokenizer.exit, label %bb.bs

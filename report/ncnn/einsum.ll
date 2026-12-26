@@ -205,6 +205,16 @@ _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i: ; preds = %.noexc284
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.dl, i8 0, i64 %.idx.i.i.i.i.i31.i, i1 false), !tbaa !33
   br label %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i.thread
 
+_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i.thread: ; preds = %.noexc284, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(64) %i.dh, ptr noundef nonnull align 4 dereferenceable(64) %i.cq, i64 64, i1 false)
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.cq, i64 noundef 64) #20
+  store ptr %i.dh, ptr %4, align 8, !tbaa !47
+  %6 = getelementptr [4 x i8], ptr %i.dh, i64 %i.df
+  store ptr %6, ptr %i.ct, align 8, !tbaa !48
+  %7 = getelementptr inbounds nuw i8, ptr %i.dh, i64 128 ; 2 uses
+  store ptr %7, ptr %i.cs, align 8, !tbaa !92
+  br label %.sink.split
+
 bb.d:                                             ; preds = %._crit_edge365
   %.not = icmp eq i32 %.1.lcssa, 16
   br i1 %.not, label %.sink.split, label %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
@@ -469,16 +479,6 @@ bb.i:                                             ; preds = %bb.i, %.lr.ph.split
   %niter.next.3 = add i64 %niter, 4
   %niter.ncmp.3 = icmp eq i64 %niter, %i.hr
   br i1 %niter.ncmp.3, label %._crit_edge.loopexit689.unr-lcssa, label %bb.i, !llvm.loop !74
-
-_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i.thread: ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i, %.noexc284
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(64) %i.dh, ptr noundef nonnull align 4 dereferenceable(64) %i.cq, i64 64, i1 false)
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.cq, i64 noundef 64) #20
-  store ptr %i.dh, ptr %4, align 8, !tbaa !47
-  %6 = getelementptr [4 x i8], ptr %i.dh, i64 %i.df
-  store ptr %6, ptr %i.ct, align 8, !tbaa !48
-  %7 = getelementptr inbounds nuw i8, ptr %i.dh, i64 128 ; 2 uses
-  store ptr %7, ptr %i.cs, align 8, !tbaa !92
-  br label %.sink.split
 
 _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.d
   %.idx = shl nuw nsw i64 %i.df, 2

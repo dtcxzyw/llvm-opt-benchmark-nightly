@@ -202,33 +202,26 @@ bb.g:                                             ; preds = %switch.early.test, 
   br i1 %exitcond.not, label %.critedge.thread, label %.lr.ph, !llvm.loop !36
 
 bb.h:                                             ; preds = %switch.early.test
-  %i.g = add nuw i64 %.088131, 1                  ; 3 uses
+  %i.g = add nuw i64 %.088131, 1                  ; 4 uses
   br i1 %2, label %sub_0, label %bb.i
 
 sub_0:                                            ; preds = %bb.h
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 %i.g ; 2 uses
-  %i.i = load i8, ptr %i.h, align 1               ; 2 uses
-  %5 = zext i8 %i.i to i32
-  %6 = sub nsw i32 50, %5
+  %i.i = load i8, ptr %i.h, align 1
   %.not151 = icmp eq i8 %i.i, 50
-  br i1 %.not151, label %sub_1, label %.tail
+  br i1 %.not151, label %.tail, label %bb.i
 
-sub_1:                                            ; preds = %sub_0
-  %7 = getelementptr inbounds nuw i8, ptr %i.h, i64 1
-  %8 = load i8, ptr %7, align 1
-  %9 = zext i8 %8 to i32
-  %10 = sub nsw i32 53, %9
-  br label %.tail
-
-.tail:                                            ; preds = %sub_0, %sub_1
-  %11 = phi i32 [ %6, %sub_0 ], [ %10, %sub_1 ]
-  %.not110 = icmp eq i32 %11, 0
+.tail:                                            ; preds = %sub_0
+  %5 = getelementptr inbounds nuw i8, ptr %i.h, i64 1
+  %6 = load i8, ptr %5, align 1
+  %.fr = freeze i8 %6
+  %.not110 = icmp eq i8 %.fr, 53
   %i.j = add i64 %.088131, 3
   %spec.select = select i1 %.not110, i64 %i.j, i64 %i.g
   br label %bb.i
 
-bb.i:                                             ; preds = %.tail, %bb.h
-  %.190 = phi i64 [ %spec.select, %.tail ], [ %i.g, %bb.h ] ; 5 uses
+bb.i:                                             ; preds = %.tail, %sub_0, %bb.h
+  %.190 = phi i64 [ %i.g, %bb.h ], [ %i.g, %sub_0 ], [ %spec.select, %.tail ] ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 %.190 ; 4 uses
   %i.l = icmp ult i64 %.190, %1
   br i1 %i.l, label %.lr.ph140.preheader, label %.critedge

@@ -204,15 +204,11 @@ bb.b:                                             ; preds = %bb.a
   br label %ompi_pmix_convert_string_to_jobid.exit
 
 sub_0.i:                                          ; preds = %bb.a
-  %i.c = load i8, ptr %1, align 1                 ; 3 uses
-  %.not.i = icmp eq i8 %i.c, 42
-  br i1 %.not.i, label %.tail.thread.i, label %.tail.i
-
-.tail.i:                                          ; preds = %sub_0.i
-  %2 = zext i8 %i.c to i32
-  %3 = sub nsw i32 36, %2
-  %.not13.i = icmp eq i8 %i.c, 36
-  br i1 %.not13.i, label %sub_111.i, label %.tail9.i
+  %i.c = load i8, ptr %1, align 1
+  switch i8 %i.c, label %.tail9.thread.i [
+    i8 42, label %.tail.thread.i
+    i8 36, label %sub_111.i
+  ]
 
 .tail.thread.i:                                   ; preds = %sub_0.i
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 1
@@ -220,26 +216,20 @@ sub_0.i:                                          ; preds = %bb.a
   %i.f = icmp eq i8 %i.e, 0
   br i1 %i.f, label %ompi_pmix_convert_string_to_jobid.exit, label %.tail9.thread.i
 
-sub_111.i:                                        ; preds = %.tail.i
+sub_111.i:                                        ; preds = %sub_0.i
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.h = load i8, ptr %i.g, align 1
-  %4 = zext i8 %i.h to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail9.i
+  %2 = icmp eq i8 %i.h, 0
+  br i1 %2, label %ompi_pmix_convert_string_to_jobid.exit, label %.tail9.thread.i
 
-.tail9.i:                                         ; preds = %sub_111.i, %.tail.i
-  %6 = phi i32 [ %3, %.tail.i ], [ %5, %sub_111.i ]
-  %7 = icmp eq i32 %6, 0
-  br i1 %7, label %ompi_pmix_convert_string_to_jobid.exit, label %.tail9.thread.i
-
-.tail9.thread.i:                                  ; preds = %.tail9.i, %.tail.thread.i
+.tail9.thread.i:                                  ; preds = %sub_111.i, %.tail.thread.i, %sub_0.i
   %i.i = tail call i64 @__isoc23_strtoul(ptr noundef nonnull %1, ptr noundef null, i32 noundef 10) #19
   %i.j = trunc i64 %i.i to i32
   br label %ompi_pmix_convert_string_to_jobid.exit
 
-ompi_pmix_convert_string_to_jobid.exit:           ; preds = %bb.b, %.tail.thread.i, %.tail9.i, %.tail9.thread.i
-  %.sink.i = phi i32 [ %i.j, %.tail9.thread.i ], [ -1, %.tail9.i ], [ -1, %bb.b ], [ -2, %.tail.thread.i ]
-  %.0.i = phi i32 [ 0, %.tail9.thread.i ], [ 0, %.tail9.i ], [ -5, %bb.b ], [ 0, %.tail.thread.i ]
+ompi_pmix_convert_string_to_jobid.exit:           ; preds = %bb.b, %.tail.thread.i, %sub_111.i, %.tail9.thread.i
+  %.sink.i = phi i32 [ %i.j, %.tail9.thread.i ], [ -2, %.tail.thread.i ], [ -1, %bb.b ], [ -1, %sub_111.i ]
+  %.0.i = phi i32 [ 0, %.tail9.thread.i ], [ 0, %.tail.thread.i ], [ -5, %bb.b ], [ 0, %sub_111.i ]
   store i32 %.sink.i, ptr %0, align 4, !tbaa !16
   ret i32 %.0.i
 }

@@ -205,38 +205,28 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %sub_0
 
 sub_0:                                            ; preds = %bb.b
-  %i.aq = load i8, ptr %i.ap, align 1             ; 2 uses
-  %8 = zext i8 %i.aq to i32
-  %9 = sub nsw i32 45, %8
+  %i.aq = load i8, ptr %i.ap, align 1
   %.not423 = icmp eq i8 %i.aq, 45
-  br i1 %.not423, label %sub_1, label %.tail
+  br i1 %.not423, label %sub_1, label %bb.d
 
 sub_1:                                            ; preds = %sub_0
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 1
-  %i.as = load i8, ptr %i.ar, align 1             ; 2 uses
-  %10 = zext i8 %i.as to i32
-  %11 = sub nsw i32 86, %10
+  %i.as = load i8, ptr %i.ar, align 1
   %.not424 = icmp eq i8 %i.as, 86
-  br i1 %.not424, label %sub_2, label %.tail
+  br i1 %.not424, label %sub_2, label %bb.d
 
 sub_2:                                            ; preds = %sub_1
   %i.at = getelementptr inbounds nuw i8, ptr %i.ap, i64 2
   %i.au = load i8, ptr %i.at, align 1
-  %12 = zext i8 %i.au to i32
-  %13 = sub nsw i32 0, %12
-  br label %.tail
+  %8 = icmp eq i8 %i.au, 0
+  br i1 %8, label %bb.c, label %bb.d
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %14 = phi i32 [ %9, %sub_0 ], [ %11, %sub_1 ], [ %13, %sub_2 ]
-  %15 = icmp eq i32 %14, 0
-  br i1 %15, label %bb.c, label %bb.d
-
-bb.c:                                             ; preds = %.tail
+bb.c:                                             ; preds = %sub_2
   tail call void @print_version(ptr noundef nonnull @.str.10) #20
   tail call void @exit(i32 noundef 0) #22
   unreachable
 
-bb.d:                                             ; preds = %.tail, %bb.b
+bb.d:                                             ; preds = %sub_1, %sub_0, %sub_2, %bb.b
   %i.av = icmp slt i32 %0, 2
   br i1 %i.av, label %bb.e, label %.preheader
 
@@ -639,58 +629,37 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.2.i, label %select.unfold, label %sub_0
 
 sub_0:                                            ; preds = %bb.c
-  %i.d = load i8, ptr %1, align 1                 ; 3 uses
-  %2 = zext i8 %i.d to i32                        ; 2 uses
-  %3 = sub nsw i32 70, %2
-  %.not = icmp eq i8 %i.d, 70
-  br i1 %.not, label %sub_1, label %.tail
+  %i.d = load i8, ptr %1, align 1
+  switch i8 %i.d, label %bb.d [
+    i8 70, label %sub_1
+    i8 73, label %sub_19
+  ]
 
 sub_1:                                            ; preds = %sub_0
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.f = load i8, ptr %i.e, align 1               ; 2 uses
-  %4 = zext i8 %i.f to i32
-  %5 = sub nsw i32 80, %4
+  %i.f = load i8, ptr %i.e, align 1
   %.not12 = icmp eq i8 %i.f, 80
-  br i1 %.not12, label %sub_2, label %.tail
+  br i1 %.not12, label %sub_2, label %bb.d
 
 sub_2:                                            ; preds = %sub_1
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.h = load i8, ptr %i.g, align 1
-  %6 = zext i8 %i.h to i32
-  %7 = sub nsw i32 0, %6
-  br label %.tail
+  %2 = icmp eq i8 %i.h, 0
+  br i1 %2, label %select.unfold, label %bb.d
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %8 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ], [ %7, %sub_2 ]
-  %.not.3.i = icmp eq i32 %8, 0
-  br i1 %.not.3.i, label %select.unfold, label %sub_08
-
-sub_08:                                           ; preds = %.tail
-  %9 = sub nsw i32 73, %2
-  %.not13 = icmp eq i8 %i.d, 73
-  br i1 %.not13, label %sub_19, label %.tail7
-
-sub_19:                                           ; preds = %sub_08
+sub_19:                                           ; preds = %sub_0
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.j = load i8, ptr %i.i, align 1               ; 2 uses
-  %10 = zext i8 %i.j to i32
-  %11 = sub nsw i32 78, %10
+  %i.j = load i8, ptr %i.i, align 1
   %.not14 = icmp eq i8 %i.j, 78
-  br i1 %.not14, label %sub_210, label %.tail7
+  br i1 %.not14, label %sub_210, label %bb.d
 
 sub_210:                                          ; preds = %sub_19
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.l = load i8, ptr %i.k, align 1
-  %12 = zext i8 %i.l to i32
-  %13 = sub nsw i32 0, %12
-  br label %.tail7
+  %3 = icmp eq i8 %i.l, 0
+  br i1 %3, label %select.unfold, label %bb.d
 
-.tail7:                                           ; preds = %sub_08, %sub_19, %sub_210
-  %14 = phi i32 [ %9, %sub_08 ], [ %11, %sub_19 ], [ %13, %sub_210 ]
-  %.not.4.i = icmp eq i32 %14, 0
-  br i1 %.not.4.i, label %select.unfold, label %bb.d
-
-bb.d:                                             ; preds = %.tail7
+bb.d:                                             ; preds = %sub_0, %sub_2, %sub_1, %sub_19, %sub_210
   %i.m = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) getelementptr inbounds nuw (i8, ptr @__const.InputClassStrToInt.classKeywordTable, i64 75), ptr noundef nonnull readonly dereferenceable(1) %1) #23
   %.not.5.i = icmp eq i32 %i.m, 0
   br i1 %.not.5.i, label %select.unfold, label %bb.e
@@ -710,8 +679,8 @@ InputClassStrToInt.exit:                          ; preds = %bb.f
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.21, i64 31, i64 1, ptr %i.p) ; 0 uses
   br label %bb.g
 
-select.unfold:                                    ; preds = %bb.f, %bb.a, %.tail7, %bb.b, %bb.c, %bb.d, %.tail, %bb.e
-  %.05.i.ph = phi i32 [ 0, %bb.a ], [ 6, %bb.e ], [ 3, %.tail ], [ 5, %bb.d ], [ 2, %bb.c ], [ 1, %bb.b ], [ 4, %.tail7 ], [ 7, %bb.f ]
+select.unfold:                                    ; preds = %bb.f, %bb.a, %sub_210, %bb.b, %bb.c, %bb.d, %sub_2, %bb.e
+  %.05.i.ph = phi i32 [ 0, %bb.a ], [ 6, %bb.e ], [ 3, %sub_2 ], [ 5, %bb.d ], [ 2, %bb.c ], [ 1, %bb.b ], [ 4, %sub_210 ], [ 7, %bb.f ]
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 5108
   store i32 %.05.i.ph, ptr %i.q, align 4, !tbaa !20
   br label %bb.g

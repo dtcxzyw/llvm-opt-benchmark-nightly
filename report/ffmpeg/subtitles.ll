@@ -44,9 +44,11 @@ sub_0:
   %i.p = sext i32 %i.n to i64
   %i.q = getelementptr inbounds i8, ptr %i.d, i64 %i.p
   store i8 %i.m, ptr %i.q, align 1, !tbaa !22
-  %i.r = load i8, ptr %i.d, align 8               ; 3 uses
-  %.not35 = icmp eq i8 %i.r, -1
-  br i1 %.not35, label %.tail.thread, label %sub_027
+  %i.r = load i8, ptr %i.d, align 8
+  switch i8 %i.r, label %sub_031 [
+    i8 -1, label %.tail.thread
+    i8 -2, label %sub_128
+  ]
 
 .tail.thread:                                     ; preds = %sub_0
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 17
@@ -54,23 +56,13 @@ sub_0:
   %i.u = icmp eq i8 %i.t, -2
   br i1 %i.u, label %.sink.split.sink.split, label %sub_031
 
-sub_027:                                          ; preds = %sub_0
-  %narrow = sub nuw i8 -2, %i.r
-  %.not36 = icmp eq i8 %i.r, -2
-  br i1 %.not36, label %sub_128, label %.tail26
-
-sub_128:                                          ; preds = %sub_027
+sub_128:                                          ; preds = %sub_0
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 17
   %i.w = load i8, ptr %i.v, align 1
-  %3 = xor i8 %i.w, -1
-  br label %.tail26
+  %3 = icmp eq i8 %i.w, -1
+  br i1 %3, label %.sink.split.sink.split, label %sub_031
 
-.tail26:                                          ; preds = %sub_027, %sub_128
-  %.in = phi i8 [ %narrow, %sub_027 ], [ %3, %sub_128 ]
-  %4 = icmp eq i8 %.in, 0
-  br i1 %4, label %.sink.split.sink.split, label %sub_031
-
-sub_031:                                          ; preds = %.tail.thread, %.tail26
+sub_031:                                          ; preds = %sub_0, %.tail.thread, %sub_128
   %i.x = load ptr, ptr %i.a, align 8, !tbaa !18
   %i.y = tail call i32 @avio_r8(ptr noundef %i.x) #9
   %i.z = trunc i32 %i.y to i8
@@ -80,45 +72,35 @@ sub_031:                                          ; preds = %.tail.thread, %.tai
   %i.ac = sext i32 %i.aa to i64
   %i.ad = getelementptr inbounds i8, ptr %i.d, i64 %i.ac
   store i8 %i.z, ptr %i.ad, align 1, !tbaa !22
-  %i.ae = load i8, ptr %i.d, align 8              ; 2 uses
-  %5 = zext i8 %i.ae to i32
-  %6 = sub nsw i32 239, %5
+  %i.ae = load i8, ptr %i.d, align 8
   %.not37 = icmp eq i8 %i.ae, -17
-  br i1 %.not37, label %sub_132, label %.tail30
+  br i1 %.not37, label %sub_132, label %bb.a
 
 sub_132:                                          ; preds = %sub_031
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 17
-  %i.ag = load i8, ptr %i.af, align 1             ; 2 uses
-  %7 = zext i8 %i.ag to i32
-  %8 = sub nsw i32 187, %7
+  %i.ag = load i8, ptr %i.af, align 1
   %.not38 = icmp eq i8 %i.ag, -69
-  br i1 %.not38, label %sub_2, label %.tail30
+  br i1 %.not38, label %sub_2, label %bb.a
 
 sub_2:                                            ; preds = %sub_132
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 18
   %i.ai = load i8, ptr %i.ah, align 2
-  %9 = zext i8 %i.ai to i32
-  %10 = sub nsw i32 191, %9
-  br label %.tail30
+  %4 = icmp eq i8 %i.ai, -65
+  br i1 %4, label %.sink.split, label %bb.a
 
-.tail30:                                          ; preds = %sub_031, %sub_132, %sub_2
-  %11 = phi i32 [ %6, %sub_031 ], [ %8, %sub_132 ], [ %10, %sub_2 ]
-  %12 = icmp eq i32 %11, 0
-  br i1 %12, label %.sink.split, label %bb.a
-
-.sink.split.sink.split:                           ; preds = %.tail26, %.tail.thread
-  %.sink = phi i32 [ 2, %.tail26 ], [ 1, %.tail.thread ]
+.sink.split.sink.split:                           ; preds = %sub_128, %.tail.thread
+  %.sink = phi i32 [ 1, %.tail.thread ], [ 2, %sub_128 ]
   store i32 %.sink, ptr %1, align 8, !tbaa !21
   br label %.sink.split
 
-.sink.split:                                      ; preds = %.sink.split.sink.split, %.tail30
-  %.sink41 = phi i32 [ 3, %.tail30 ], [ 2, %.sink.split.sink.split ]
+.sink.split:                                      ; preds = %.sink.split.sink.split, %sub_2
+  %.sink41 = phi i32 [ 3, %sub_2 ], [ 2, %.sink.split.sink.split ]
   %i.aj = load i32, ptr %i.c, align 8, !tbaa !20
   %i.ak = add nsw i32 %i.aj, %.sink41
   store i32 %i.ak, ptr %i.c, align 8, !tbaa !20
   br label %bb.a
 
-bb.a:                                             ; preds = %.sink.split, %.tail30
+bb.a:                                             ; preds = %.sink.split, %sub_132, %sub_031, %sub_2
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %bb.d, label %bb.b
 

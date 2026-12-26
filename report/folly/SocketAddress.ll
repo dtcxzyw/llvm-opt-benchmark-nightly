@@ -204,7 +204,7 @@ _ZNK5folly13SocketAddress9getFamilyEv.exit18.thread: ; preds = %_ZNK5folly13Sock
 
 _ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit: ; preds = %_ZNK5folly13SocketAddress9getFamilyEv.exit18
   %cond = icmp eq i8 %i.b, 1
-  br i1 %cond, label %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit20, label %bb.d, !prof !84
+  br i1 %cond, label %bb.e, label %bb.d, !prof !84
 
 bb.d:                                             ; preds = %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit
   %i.q = tail call ptr @__cxa_allocate_exception(i64 16) #27 ; 3 uses
@@ -214,19 +214,15 @@ bb.d:                                             ; preds = %_ZSt3getIN5folly13S
   tail call void @__cxa_throw(ptr nonnull %i.q, ptr nonnull @_ZTISt18bad_variant_access, ptr nonnull @_ZNSt9exceptionD2Ev) #30
   unreachable
 
-_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit20: ; preds = %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load i32, ptr %2, align 8, !tbaa !73       ; 2 uses
-  %4 = add i32 %3, -2                             ; 2 uses
-  %5 = icmp eq i32 %4, 0
-  br i1 %5, label %bb.o, label %bb.e
-
-bb.e:                                             ; preds = %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit20
-  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8
+bb.e:                                             ; preds = %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.t = load i32, ptr %i.s, align 8, !tbaa !73   ; 2 uses
-  %i.u = icmp ne i32 %i.t, 2
-  %.not14 = icmp eq i32 %3, %i.t
-  %or.cond = and i1 %i.u, %.not14
+  %2 = add i32 %i.t, -2                           ; 2 uses
+  %i.u = icmp ne i32 %2, 0
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %4 = load i32, ptr %3, align 8
+  %.not14 = icmp eq i32 %i.t, %4
+  %or.cond = select i1 %i.u, i1 %.not14, i1 false
   br i1 %or.cond, label %bb.f, label %bb.o
 
 bb.f:                                             ; preds = %bb.e
@@ -234,7 +230,7 @@ bb.f:                                             ; preds = %bb.e
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 2
   %i.x = load ptr, ptr %1, align 8, !tbaa !55
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 2
-  %i.z = zext i32 %4 to i64
+  %i.z = zext i32 %2 to i64
   %bcmp = tail call i32 @bcmp(ptr nonnull %i.w, ptr nonnull %i.y, i64 %i.z)
   %i.aa = icmp eq i32 %bcmp, 0
   br label %bb.o
@@ -338,8 +334,8 @@ bb.n:                                             ; preds = %_ZNK5folly13SocketA
   tail call void @_ZN5folly6detail16throw_exception_ISt16invalid_argumentJPKcEEEvDpT0_(ptr noundef nonnull @.str.38) #5
   unreachable
 
-bb.o:                                             ; preds = %_ZNK5folly13SocketAddress9getFamilyEv.exit18.thread, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit27, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit31, %bb.f, %bb.e, %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit20, %_ZNK5folly13SocketAddress9getFamilyEv.exit18, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit33
-  %.1 = phi i1 [ %i.ax, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit33 ], [ false, %_ZNK5folly13SocketAddress9getFamilyEv.exit18 ], [ false, %_ZNK5folly13SocketAddress9getFamilyEv.exit18.thread ], [ %i.aa, %bb.f ], [ false, %_ZSt3getIN5folly13SocketAddress16ExternalUnixAddrEJNS1_6IPAddrES2_NS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit20 ], [ false, %bb.e ], [ false, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit27 ], [ %i.as, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit31 ]
+bb.o:                                             ; preds = %_ZNK5folly13SocketAddress9getFamilyEv.exit18.thread, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit27, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit31, %bb.f, %bb.e, %_ZNK5folly13SocketAddress9getFamilyEv.exit18, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit33
+  %.1 = phi i1 [ %i.ax, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit33 ], [ false, %_ZNK5folly13SocketAddress9getFamilyEv.exit18 ], [ false, %_ZNK5folly13SocketAddress9getFamilyEv.exit18.thread ], [ %i.aa, %bb.f ], [ false, %bb.e ], [ %i.as, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit31 ], [ false, %_ZSt3getIN5folly13SocketAddress6IPAddrEJS2_NS1_16ExternalUnixAddrENS1_9VsockAddrEEERKT_RKSt7variantIJDpT0_EE.exit27 ]
   ret i1 %.1
 }
 

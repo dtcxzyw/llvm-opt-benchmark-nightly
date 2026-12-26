@@ -205,14 +205,11 @@ _ZNK2c415basic_substringIKcE15begins_with_anyES2_.exit.thread: ; preds = %.lr.ph
   br i1 %i.af, label %_ZNK2c415basic_substringIKcE7compareEc.exit, label %bb.d, !prof !100
 
 _ZNK2c415basic_substringIKcE7compareEc.exit:      ; preds = %_ZNK2c415basic_substringIKcE15begins_with_anyES2_.exit.thread
-  %i.ag = load i8, ptr %i.ad, align 1, !tbaa !85  ; 3 uses
+  %i.ag = load i8, ptr %i.ad, align 1, !tbaa !85  ; 2 uses
   %.not5.i = icmp eq i8 %i.ag, 58
-  %4 = sext i8 %i.ag to i32
-  %5 = add nsw i32 %4, -58
-  %6 = trunc i64 %.pr to i32
-  %7 = add nsw i32 %6, -1
-  %8 = select i1 %.not5.i, i32 %7, i32 %5
-  %.not49 = icmp eq i32 %8, 0
+  %4 = and i64 %.pr, 4294967295
+  %.not4950 = icmp eq i64 %4, 1
+  %.not49 = select i1 %.not5.i, i1 %.not4950, i1 false
   br i1 %.not49, label %_ZNK2c415basic_substringIKcE15begins_with_anyES2_.exit23, label %.lr.ph.i20
 
 bb.d:                                             ; preds = %_ZNK2c415basic_substringIKcE15begins_with_anyES2_.exit.thread

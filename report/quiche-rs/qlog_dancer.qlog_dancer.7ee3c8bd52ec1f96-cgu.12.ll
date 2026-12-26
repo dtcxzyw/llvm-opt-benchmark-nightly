@@ -205,31 +205,20 @@ bb.e:                                             ; preds = %bb.c
     #dbg_value(ptr %i.e, !24849, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24852)
     #dbg_value(i64 %i.f, !24849, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24852)
   %i.g = icmp samesign ult i64 %1, 9, !dbg !24949
-    #dbg_value(ptr %i.e, !24809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24845)
-    #dbg_value(ptr %i.e, !24809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24845)
-    #dbg_value(ptr %i.e, !24805, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24844)
-    #dbg_value(ptr %i.e, !24805, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24844)
-    #dbg_value(i64 %i.f, !24809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24845)
-    #dbg_value(i64 %i.f, !24809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24845)
-    #dbg_value(i64 %i.f, !24805, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24844)
-    #dbg_value(i64 %i.f, !24805, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24844)
-    #dbg_value(i32 0, !24903, !DIExpression(), !24907)
-    #dbg_value(i32 0, !24903, !DIExpression(), !24907)
-    #dbg_value(i32 0, !24895, !DIExpression(), !24902)
-    #dbg_value(i32 0, !24895, !DIExpression(), !24902)
-    #dbg_value(i32 0, !24884, !DIExpression(), !24888)
-    #dbg_value(i32 0, !24884, !DIExpression(), !24888)
-    #dbg_value(i32 0, !24877, !DIExpression(), !24883)
-    #dbg_value(i32 0, !24877, !DIExpression(), !24883)
-    #dbg_value(i32 0, !24867, !DIExpression(), !24876)
-    #dbg_value(i32 0, !24867, !DIExpression(), !24876)
-    #dbg_value(i32 0, !24855, !DIExpression(), !24866)
-    #dbg_value(i32 0, !24855, !DIExpression(), !24866)
-    #dbg_value(i32 0, !24813, !DIExpression(), !24853)
-    #dbg_value(i32 0, !24813, !DIExpression(), !24853)
   br i1 %i.g, label %.preheader150, label %.lr.ph.a, !dbg !24851
 
 .preheader150:                                    ; preds = %bb.e
+    #dbg_value(ptr %i.e, !24809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24845)
+    #dbg_value(ptr %i.e, !24805, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !24844)
+    #dbg_value(i64 %i.f, !24809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24845)
+    #dbg_value(i64 %i.f, !24805, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !24844)
+    #dbg_value(i32 0, !24903, !DIExpression(), !24907)
+    #dbg_value(i32 0, !24895, !DIExpression(), !24902)
+    #dbg_value(i32 0, !24884, !DIExpression(), !24888)
+    #dbg_value(i32 0, !24877, !DIExpression(), !24883)
+    #dbg_value(i32 0, !24867, !DIExpression(), !24876)
+    #dbg_value(i32 0, !24855, !DIExpression(), !24866)
+    #dbg_value(i32 0, !24813, !DIExpression(), !24853)
   %.not137171 = icmp eq i64 %i.f, 0, !dbg !24950
   br i1 %.not137171, label %.loopexit, label %.lr.ph175, !dbg !24950
 

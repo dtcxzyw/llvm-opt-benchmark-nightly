@@ -52,7 +52,7 @@ bb.a:
 .preheader201.us.preheader.i:                     ; preds = %bb.a
   %i.e = zext nneg i32 %1 to i64                  ; 17 uses
   %i.f = shl nuw nsw i64 %i.e, 3                  ; 9 uses
-  %i.g = add nsw i64 %i.e, -1                     ; 2 uses
+  %i.g = add nsw i64 %i.e, -1
   %xtraiter = and i64 %i.e, 7                     ; 3 uses
   %i.h = icmp ult i32 %1, 8
   br i1 %i.h, label %.preheader201.us.i.epil.preheader, label %.preheader201.us.preheader.i.new
@@ -193,7 +193,6 @@ bb.a:
   %i.aw = add nsw i64 %i.e, -2
   %i.ax = add nsw i32 %1, -3
   %xtraiter95 = and i64 %i.e, 1
-  %6 = icmp eq i64 %i.g, 0
   %unroll_iter99 = and i64 %i.e, 2147483646
   %lcmp.mod97.not = icmp eq i64 %xtraiter95, 0
   %lcmp.mod98 = trunc i32 %1 to i1
@@ -596,9 +595,9 @@ scalar.ph48.prol.loopexit:                        ; preds = %scalar.ph48.prol, %
   %exitcond272.not.i.1 = icmp eq i64 %indvars.iv.next269.i.1, %indvars.iv286.i
   br i1 %exitcond272.not.i.1, label %.preheader194.i, label %.lr.ph218.i.new, !llvm.loop !46
 
-.preheader.i:                                     ; preds = %scalar.ph48.prol.loopexit, %scalar.ph48, %middle.block67, %.preheader194.i..preheader.i_crit_edge
+.preheader.i:                                     ; preds = %.preheader194.i..preheader.i_crit_edge, %middle.block67, %scalar.ph48, %scalar.ph48.prol.loopexit
   %.pre-phi = phi double [ %.pre8, %.preheader194.i..preheader.i_crit_edge ], [ %i.iy, %middle.block67 ], [ %i.iy, %scalar.ph48 ], [ %i.iy, %scalar.ph48.prol.loopexit ] ; 3 uses
-  br i1 %6, label %.epil.preheader94, label %.preheader.i.new
+  br label %.preheader.i.new
 
 scalar.ph48:                                      ; preds = %scalar.ph48.prol.loopexit, %scalar.ph48
   %indvars.iv277.i = phi i64 [ %indvars.iv.next278.i.3, %scalar.ph48 ], [ %indvars.iv277.i.unr, %scalar.ph48.prol.loopexit ] ; 6 uses
@@ -654,9 +653,9 @@ scalar.ph48:                                      ; preds = %scalar.ph48.prol.lo
   %exitcond.3 = icmp eq i32 %1, %lftr.wideiv.3
   br i1 %exitcond.3, label %.preheader.i, label %scalar.ph48, !llvm.loop !47
 
-.preheader.i.new:                                 ; preds = %.preheader.i, %.preheader.i.new
-  %indvars.iv281.i = phi i64 [ %indvars.iv.next282.i.1, %.preheader.i.new ], [ 0, %.preheader.i ] ; 3 uses
-  %niter100 = phi i64 [ %niter100.next.1, %.preheader.i.new ], [ 0, %.preheader.i ]
+.preheader.i.new:                                 ; preds = %.preheader.i.new, %.preheader.i
+  %indvars.iv281.i = phi i64 [ 0, %.preheader.i ], [ %indvars.iv.next282.i.1, %.preheader.i.new ] ; 3 uses
+  %niter100 = phi i64 [ 0, %.preheader.i ], [ %niter100.next.1, %.preheader.i.new ]
   %i.mz = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv281.i
   %i.na = load ptr, ptr %i.mz, align 8, !tbaa !11 ; 2 uses
   %i.nb = getelementptr inbounds nuw [8 x i8], ptr %i.na, i64 %indvars.iv292.i ; 2 uses
@@ -692,10 +691,9 @@ scalar.ph48:                                      ; preds = %scalar.ph48.prol.lo
 ._crit_edge224.i.loopexit.unr-lcssa:              ; preds = %.preheader.i.new
   br i1 %lcmp.mod97.not, label %._crit_edge224.i.loopexit, label %.epil.preheader94
 
-.epil.preheader94:                                ; preds = %._crit_edge224.i.loopexit.unr-lcssa, %.preheader.i
-  %indvars.iv281.i.epil.init = phi i64 [ 0, %.preheader.i ], [ %indvars.iv.next282.i.1, %._crit_edge224.i.loopexit.unr-lcssa ]
+.epil.preheader94:                                ; preds = %._crit_edge224.i.loopexit.unr-lcssa
   tail call void @llvm.assume(i1 %lcmp.mod98)
-  %i.nw = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv281.i.epil.init
+  %i.nw = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv.next282.i.1
   %i.nx = load ptr, ptr %i.nw, align 8, !tbaa !11 ; 2 uses
   %i.ny = getelementptr inbounds nuw [8 x i8], ptr %i.nx, i64 %indvars.iv292.i ; 2 uses
   %i.nz = load double, ptr %i.ny, align 8, !tbaa !13 ; 3 uses

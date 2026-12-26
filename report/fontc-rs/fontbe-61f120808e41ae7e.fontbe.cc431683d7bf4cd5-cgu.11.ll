@@ -205,9 +205,9 @@ bb.i:                                             ; preds = %bb.h
   %i.aj = add i64 %i.ah, -9223372036854775807
   %i.ak = select i1 %i.ai, i64 %i.aj, i64 0       ; 2 uses
   %i.al = load i64, ptr %i.af, align 8, !range !21, !alias.scope !6402, !noundef !5 ; 2 uses
-  %2 = icmp slt i64 %i.al, 0
+  %2 = icmp sgt i64 %i.al, -1                     ; 2 uses
   %i.am = add i64 %i.al, -9223372036854775807
-  %i.an = select i1 %2, i64 %i.am, i64 0
+  %i.an = select i1 %2, i64 0, i64 %i.am
   %i.ao = icmp eq i64 %i.ak, %i.an
   br i1 %i.ao, label %bb.j, label %_RNvXsbF_NtNtCs6WnK4nVnpEz_11write_fonts6tables6layoutNtB6_22DeviceOrVariationIndexNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit
 
@@ -222,6 +222,7 @@ bb.k:                                             ; preds = %bb.j
   unreachable
 
 bb.l:                                             ; preds = %bb.j
+  tail call void @llvm.assume(i1 %2)
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ae, i64 26
   %i.aq = load i16, ptr %i.ap, align 2, !alias.scope !6401, !noundef !5
   %i.ar = getelementptr inbounds nuw i8, ptr %i.af, i64 26

@@ -205,7 +205,7 @@ bb.ao:                                            ; preds = %bb.am, %bb.an
   %i.ec = phi i32 [ %i.eb, %bb.an ], [ %spec.select, %bb.am ] ; 3 uses
   %i.ed = add nuw nsw i32 %i.ec, 2                ; 2 uses
   %.not521 = icmp sgt i8 %4, -1                   ; 6 uses
-  %i.ee = add nuw nsw i32 %i.ec, 3                ; 7 uses
+  %i.ee = add nuw nsw i32 %i.ec, 3                ; 5 uses
   %spec.select563 = select i1 %.not521, i32 %i.ee, i32 %i.ed ; 7 uses
   %i.ef = icmp samesign ugt i32 %spec.select563, 72
   br i1 %i.ef, label %bb.ap, label %bb.ar
@@ -342,7 +342,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   br i1 %.not530, label %._crit_edge688, label %.lr.ph687, !llvm.loop !75
 
 ._crit_edge688:                                   ; preds = %.lr.ph687, %.preheader661
-  %.1427.lcssa = phi i32 [ %.0426.lcssa, %.preheader661 ], [ %i.gb, %.lr.ph687 ] ; 7 uses
+  %.1427.lcssa = phi i32 [ %.0426.lcssa, %.preheader661 ], [ %i.gb, %.lr.ph687 ] ; 6 uses
   br i1 %.not521, label %bb.ax, label %bb.bf
 
 bb.ax:                                            ; preds = %._crit_edge688
@@ -356,29 +356,21 @@ bb.ay:                                            ; preds = %bb.ax
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.ax, %bb.ay
-  %i.gi = phi i32 [ %i.gh, %bb.ay ], [ %i.em, %bb.ax ] ; 3 uses
+  %i.gi = phi i32 [ %i.gh, %bb.ay ], [ %i.em, %bb.ax ] ; 2 uses
   %i.gj = icmp slt i32 %.1427.lcssa, 0
   %i.gk = sub nsw i32 0, %.1427.lcssa             ; 2 uses
-  %.0413 = select i1 %i.gj, i32 %i.gk, i32 1      ; 13 uses
-  %i.gl = icmp eq i32 %.0413, 0
-  br i1 %i.gl, label %_ZL15decShiftToLeastPhii.exit.thread764, label %7
+  %.0413 = select i1 %i.gj, i32 %i.gk, i32 1      ; 12 uses
+  %i.gl = icmp eq i32 %.0413, %i.ee
+  br i1 %i.gl, label %_ZL15decShiftToLeastPhii.exit.thread, label %bb.ba
 
-_ZL15decShiftToLeastPhii.exit.thread764:          ; preds = %bb.az
-  %6 = sub nsw i32 %i.ee, %i.gi
-  br label %.loopexit659
-
-7:                                                ; preds = %bb.az
-  %8 = icmp eq i32 %.0413, %i.ee
-  br i1 %8, label %_ZL15decShiftToLeastPhii.exit.thread, label %bb.ba
-
-_ZL15decShiftToLeastPhii.exit.thread:             ; preds = %7
+_ZL15decShiftToLeastPhii.exit.thread:             ; preds = %bb.az
   store i8 0, ptr %.0459, align 1, !tbaa !19
   %i.gm = add nsw i32 %.0413, %.1427.lcssa
   %i.gn = add nuw i32 %.0413, %i.gi
   %i.go = sub i32 %i.ee, %i.gn
   br label %.lr.ph692.preheader
 
-bb.ba:                                            ; preds = %7
+bb.ba:                                            ; preds = %bb.az
   %i.gp = icmp slt i32 %.0413, 50
   br i1 %i.gp, label %bb.bb, label %.thread71.i
 
@@ -568,11 +560,11 @@ bb.bg:                                            ; preds = %bb.bf
   %i.jw = add nsw i32 %.1427.lcssa, -1
   br label %.loopexit659
 
-.loopexit659:                                     ; preds = %_ZL15decShiftToLeastPhii.exit.thread764, %.lr.ph692.preheader, %_ZL15decShiftToLeastPhii.exit, %bb.bf, %bb.bg
-  %.0443 = phi i32 [ %i.jv, %bb.bg ], [ %i.ed, %bb.bf ], [ %spec.select563, %_ZL15decShiftToLeastPhii.exit ], [ %spec.select563, %.lr.ph692.preheader ], [ %i.ee, %_ZL15decShiftToLeastPhii.exit.thread764 ]
-  %.0442 = phi i32 [ 0, %bb.bg ], [ 0, %bb.bf ], [ %i.jj, %_ZL15decShiftToLeastPhii.exit ], [ %i.jl, %.lr.ph692.preheader ], [ %6, %_ZL15decShiftToLeastPhii.exit.thread764 ] ; 2 uses
-  %.2428 = phi i32 [ %i.jw, %bb.bg ], [ %.1427.lcssa, %bb.bf ], [ %i.jh, %_ZL15decShiftToLeastPhii.exit ], [ %i.jm, %.lr.ph692.preheader ], [ %.1427.lcssa, %_ZL15decShiftToLeastPhii.exit.thread764 ]
-  %.0425 = phi i32 [ %i.jt, %bb.bg ], [ %i.jt, %bb.bf ], [ 0, %_ZL15decShiftToLeastPhii.exit ], [ 0, %.lr.ph692.preheader ], [ 0, %_ZL15decShiftToLeastPhii.exit.thread764 ]
+.loopexit659:                                     ; preds = %.lr.ph692.preheader, %_ZL15decShiftToLeastPhii.exit, %bb.bf, %bb.bg
+  %.0443 = phi i32 [ %i.jv, %bb.bg ], [ %i.ed, %bb.bf ], [ %spec.select563, %_ZL15decShiftToLeastPhii.exit ], [ %spec.select563, %.lr.ph692.preheader ]
+  %.0442 = phi i32 [ 0, %bb.bg ], [ 0, %bb.bf ], [ %i.jj, %_ZL15decShiftToLeastPhii.exit ], [ %i.jl, %.lr.ph692.preheader ] ; 2 uses
+  %.2428 = phi i32 [ %i.jw, %bb.bg ], [ %.1427.lcssa, %bb.bf ], [ %i.jh, %_ZL15decShiftToLeastPhii.exit ], [ %i.jm, %.lr.ph692.preheader ]
+  %.0425 = phi i32 [ %i.jt, %bb.bg ], [ %i.jt, %bb.bf ], [ 0, %_ZL15decShiftToLeastPhii.exit ], [ 0, %.lr.ph692.preheader ]
   %i.jx = getelementptr inbounds nuw i8, ptr %.0478, i64 %i.du
   %i.jy = getelementptr inbounds i8, ptr %i.jx, i64 -1
   %i.jz = and i32 %i.cu, 80

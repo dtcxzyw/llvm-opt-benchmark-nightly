@@ -206,33 +206,23 @@ bb.bf:                                            ; preds = %bb.be
   br i1 %or.cond.i28, label %sub_0.i, label %handle_df.exit.thread.i
 
 sub_0.i:                                          ; preds = %bb.bf
-  %i.lc = load i8, ptr %i.di, align 1             ; 2 uses
-  %5 = zext i8 %i.lc to i32
-  %6 = sub nsw i32 100, %5
+  %i.lc = load i8, ptr %i.di, align 1
   %.not124.i = icmp eq i8 %i.lc, 100
-  br i1 %.not124.i, label %sub_1.i, label %.tail.i
+  br i1 %.not124.i, label %sub_1.i, label %bb.bm
 
 sub_1.i:                                          ; preds = %sub_0.i
   %i.ld = getelementptr inbounds nuw i8, ptr %i.di, i64 1
-  %i.le = load i8, ptr %i.ld, align 1             ; 2 uses
-  %7 = zext i8 %i.le to i32
-  %8 = sub nsw i32 70, %7
+  %i.le = load i8, ptr %i.ld, align 1
   %.not125.i = icmp eq i8 %i.le, 70
-  br i1 %.not125.i, label %sub_2.i, label %.tail.i
+  br i1 %.not125.i, label %sub_2.i, label %bb.bm
 
 sub_2.i:                                          ; preds = %sub_1.i
   %i.lf = getelementptr inbounds nuw i8, ptr %i.di, i64 2
   %i.lg = load i8, ptr %i.lf, align 1
-  %9 = zext i8 %i.lg to i32
-  %10 = sub nsw i32 0, %9
-  br label %.tail.i
+  %5 = icmp eq i8 %i.lg, 0
+  br i1 %5, label %bb.bg, label %bb.bm
 
-.tail.i:                                          ; preds = %sub_2.i, %sub_1.i, %sub_0.i
-  %11 = phi i32 [ %6, %sub_0.i ], [ %8, %sub_1.i ], [ %10, %sub_2.i ]
-  %.not80.i = icmp eq i32 %11, 0
-  br i1 %.not80.i, label %bb.bg, label %bb.bm
-
-bb.bg:                                            ; preds = %.tail.i
+bb.bg:                                            ; preds = %sub_2.i
   %i.lh = getelementptr i8, ptr %i.dd, i64 24
   %i.li = load i32, ptr %i.lh, align 8, !tbaa !24
   %i.lj = icmp eq i32 %i.li, 12
@@ -358,7 +348,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   store i8 -1, ptr %i.ck, align 8
   br label %handle_df.exit.i
 
-bb.bm:                                            ; preds = %bb.bg, %.tail.i
+bb.bm:                                            ; preds = %bb.bg, %sub_2.i, %sub_1.i, %sub_0.i
   %i.mi = call i32 @strcmp(ptr noundef nonnull dereferenceable(5) @.str.16, ptr noundef nonnull dereferenceable(1) %i.di) #21
   %.not81.i = icmp eq i32 %i.mi, 0
   br i1 %.not81.i, label %bb.bn, label %handle_df.exit.thread.i

@@ -204,30 +204,22 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.d, label %sub_0.i.i
 
 sub_0.i.i:                                        ; preds = %bb.b
-  %i.e = load i8, ptr %i.c, align 1               ; 2 uses
-  %0 = zext i8 %i.e to i32
-  %1 = sub nsw i32 67, %0
+  %i.e = load i8, ptr %i.c, align 1
   %.not.i.i = icmp eq i8 %i.e, 67
-  br i1 %.not.i.i, label %sub_1.i.i, label %.tail.i.i
+  br i1 %.not.i.i, label %sub_1.i.i, label %bb.c
 
 sub_1.i.i:                                        ; preds = %sub_0.i.i
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 1
   %i.g = load i8, ptr %i.f, align 1
-  %2 = zext i8 %i.g to i32
-  %3 = sub nsw i32 0, %2
-  br label %.tail.i.i
+  %0 = icmp eq i8 %i.g, 0
+  br i1 %0, label %bb.d, label %bb.c
 
-.tail.i.i:                                        ; preds = %sub_1.i.i, %sub_0.i.i
-  %4 = phi i32 [ %1, %sub_0.i.i ], [ %3, %sub_1.i.i ]
-  %5 = icmp eq i32 %4, 0
-  br i1 %5, label %bb.d, label %bb.c
-
-bb.c:                                             ; preds = %.tail.i.i
+bb.c:                                             ; preds = %sub_1.i.i, %sub_0.i.i
   %i.h = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(6) @.str.7, ptr noundef nonnull dereferenceable(1) %i.c) #26
   %i.i = icmp eq i32 %i.h, 0
   br i1 %i.i, label %bb.d, label %sub_018.i.i
 
-bb.d:                                             ; preds = %bb.c, %.tail.i.i, %bb.b
+bb.d:                                             ; preds = %bb.c, %sub_1.i.i, %bb.b
   %i.j = tail call ptr @getenv(ptr noundef nonnull @.str.179) #25 ; 2 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.e, label %sub_018.i.i
@@ -244,30 +236,22 @@ bb.f:                                             ; preds = %bb.e
 
 sub_018.i.i:                                      ; preds = %bb.f, %bb.e, %bb.d, %bb.c
   %.017.i.i = phi ptr [ %i.n, %bb.f ], [ %i.c, %bb.c ], [ %i.j, %bb.d ], [ %i.l, %bb.e ] ; 4 uses
-  %i.p = load i8, ptr %.017.i.i, align 1          ; 2 uses
-  %6 = zext i8 %i.p to i32
-  %7 = sub nsw i32 67, %6
+  %i.p = load i8, ptr %.017.i.i, align 1
   %.not21.i.i = icmp eq i8 %i.p, 67
-  br i1 %.not21.i.i, label %sub_119.i.i, label %.thread.tail.i.i
+  br i1 %.not21.i.i, label %sub_119.i.i, label %bb.g
 
 sub_119.i.i:                                      ; preds = %sub_018.i.i
   %i.q = getelementptr inbounds nuw i8, ptr %.017.i.i, i64 1
   %i.r = load i8, ptr %i.q, align 1
-  %8 = zext i8 %i.r to i32
-  %9 = sub nsw i32 0, %8
-  br label %.thread.tail.i.i
+  %1 = icmp eq i8 %i.r, 0
+  br i1 %1, label %bb.h, label %bb.g
 
-.thread.tail.i.i:                                 ; preds = %sub_119.i.i, %sub_018.i.i
-  %10 = phi i32 [ %7, %sub_018.i.i ], [ %9, %sub_119.i.i ]
-  %11 = icmp eq i32 %10, 0
-  br i1 %11, label %bb.h, label %bb.g
-
-bb.g:                                             ; preds = %.thread.tail.i.i
+bb.g:                                             ; preds = %sub_119.i.i, %sub_018.i.i
   %i.s = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(6) @.str.7, ptr noundef nonnull dereferenceable(1) %.017.i.i) #26
   %i.t = icmp eq i32 %i.s, 0
   br i1 %i.t, label %bb.h, label %_ZL26uprv_getPOSIXIDForCategoryi.exit.i
 
-bb.h:                                             ; preds = %bb.g, %.thread.tail.i.i, %bb.f
+bb.h:                                             ; preds = %bb.g, %sub_119.i.i, %bb.f
   br label %_ZL26uprv_getPOSIXIDForCategoryi.exit.i
 
 _ZL26uprv_getPOSIXIDForCategoryi.exit.i:          ; preds = %bb.h, %bb.g
@@ -308,30 +292,22 @@ bb.m:                                             ; preds = %bb.l
   br label %sub_0
 
 sub_0:                                            ; preds = %bb.l, %bb.m
-  %i.ad = load i8, ptr %i.y, align 1              ; 2 uses
-  %12 = zext i8 %i.ad to i32
-  %13 = sub nsw i32 67, %12
+  %i.ad = load i8, ptr %i.y, align 1
   %.not50 = icmp eq i8 %i.ad, 67
-  br i1 %.not50, label %sub_1, label %.tail
+  br i1 %.not50, label %sub_1, label %bb.n
 
 sub_1:                                            ; preds = %sub_0
   %i.ae = getelementptr inbounds nuw i8, ptr %i.y, i64 1
   %i.af = load i8, ptr %i.ae, align 1
-  %14 = zext i8 %i.af to i32
-  %15 = sub nsw i32 0, %14
-  br label %.tail
+  %2 = icmp eq i8 %i.af, 0
+  br i1 %2, label %bb.o, label %bb.n
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %16 = phi i32 [ %13, %sub_0 ], [ %15, %sub_1 ]
-  %17 = icmp eq i32 %16, 0
-  br i1 %17, label %bb.o, label %bb.n
-
-bb.n:                                             ; preds = %.tail
+bb.n:                                             ; preds = %sub_0, %sub_1
   %i.ag = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(6) @.str.7, ptr noundef nonnull dereferenceable(1) %i.y) #26
   %i.ah = icmp eq i32 %i.ag, 0
   br i1 %i.ah, label %bb.o, label %bb.p
 
-bb.o:                                             ; preds = %bb.n, %.tail
+bb.o:                                             ; preds = %bb.n, %sub_1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.y, ptr noundef nonnull align 1 dereferenceable(12) @.str.8, i64 12, i1 false) #25
   br label %bb.p
 

@@ -205,7 +205,7 @@ bb.am:                                            ; preds = %.noexc219
   call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.dd, i8 0, i64 %i.db, i1 false)
   br label %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i
 
-_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i: ; preds = %bb.am, %.noexc219
+_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i: ; preds = %.noexc219, %bb.am
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16777216) %i.cz, ptr noundef nonnull align 8 dereferenceable(16777216) %i.ak, i64 16777216, i1 false)
   call void @_ZdlPvm(ptr noundef nonnull %i.ak, i64 noundef 16777216) #35
   %i.de = getelementptr i8, ptr %i.cz, i64 %i.cu
@@ -213,10 +213,10 @@ _ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i: ; preds = %bb.am, %.noe
   br label %_ZNSt6vectorIcSaIcEE6resizeEm.exit
 
 _ZNSt6vectorIcSaIcEE6resizeEm.exit:               ; preds = %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i, %bb.aj
-  %.sroa.56.0 = phi ptr [ %i.al, %bb.aj ], [ %i.df, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ] ; 13 uses
-  %.sroa.35.0 = phi ptr [ %i.al, %bb.aj ], [ %i.de, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ] ; 9 uses
-  %.sroa.0280.0 = phi ptr [ %i.ak, %bb.aj ], [ %i.cz, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ] ; 21 uses
-  %.093 = phi i64 [ 16777216, %bb.aj ], [ %i.cu, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ] ; 2 uses
+  %.sroa.56.0 = phi ptr [ %i.df, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ], [ %i.al, %bb.aj ] ; 13 uses
+  %.sroa.35.0 = phi ptr [ %i.de, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ], [ %i.al, %bb.aj ] ; 9 uses
+  %.sroa.0280.0 = phi ptr [ %i.cz, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ], [ %i.ak, %bb.aj ] ; 21 uses
+  %.093 = phi i64 [ %i.cu, %_ZNSt12_Vector_baseIcSaIcEE13_M_deallocateEPcm.exit34.i ], [ 16777216, %bb.aj ] ; 2 uses
   %i.dg = load ptr, ptr %8, align 8, !tbaa !143   ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !136
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 24

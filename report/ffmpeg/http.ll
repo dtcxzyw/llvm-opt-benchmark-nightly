@@ -202,32 +202,22 @@ sub_0:                                            ; preds = %bb.i
   %i.ad = and i64 %i.aa, 2147483647
   %i.ae = getelementptr inbounds nuw i8, ptr %i.z, i64 %i.ad ; 3 uses
   %i.af = getelementptr inbounds i8, ptr %i.ae, i64 -2
-  %i.ag = load i8, ptr %i.af, align 1             ; 2 uses
-  %4 = zext i8 %i.ag to i32
-  %5 = sub nsw i32 13, %4
+  %i.ag = load i8, ptr %i.af, align 1
   %.not70 = icmp eq i8 %i.ag, 13
-  br i1 %.not70, label %sub_1, label %.tail
+  br i1 %.not70, label %sub_1, label %bb.j
 
 sub_1:                                            ; preds = %sub_0
   %i.ah = getelementptr inbounds i8, ptr %i.ae, i64 -1
-  %i.ai = load i8, ptr %i.ah, align 1             ; 2 uses
-  %6 = zext i8 %i.ai to i32
-  %7 = sub nsw i32 10, %6
+  %i.ai = load i8, ptr %i.ah, align 1
   %.not71 = icmp eq i8 %i.ai, 10
-  br i1 %.not71, label %sub_2, label %.tail
+  br i1 %.not71, label %.tail, label %bb.j
 
-sub_2:                                            ; preds = %sub_1
-  %8 = load i8, ptr %i.ae, align 1
-  %9 = zext i8 %8 to i32
-  %10 = sub nsw i32 0, %9
-  br label %.tail
-
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %11 = phi i32 [ %5, %sub_0 ], [ %7, %sub_1 ], [ %10, %sub_2 ]
-  %.not58 = icmp eq i32 %11, 0
+.tail:                                            ; preds = %sub_1
+  %4 = load i8, ptr %i.ae, align 1
+  %.not58 = icmp eq i8 %4, 0
   br i1 %.not58, label %.thread64, label %bb.j
 
-bb.j:                                             ; preds = %.tail, %bb.i
+bb.j:                                             ; preds = %sub_1, %sub_0, %.tail, %bb.i
   tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 24, ptr noundef nonnull @.str.123) #14
   %i.aj = shl i64 %i.aa, 32                       ; 4 uses
   %sext = add i64 %i.aj, 12884901888

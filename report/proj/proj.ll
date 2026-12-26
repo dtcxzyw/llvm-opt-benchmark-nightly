@@ -202,26 +202,20 @@ sub_0365:                                         ; preds = %bb.ap
   store i1 true, ptr @_ZL9postscale, align 4
   %i.dm = getelementptr inbounds nuw i8, ptr %.1207, i64 8 ; 4 uses
   %i.dn = load ptr, ptr %i.dm, align 8, !tbaa !13 ; 5 uses
-  %i.do = load i8, ptr %i.dn, align 1             ; 2 uses
+  %i.do = load i8, ptr %i.dn, align 1
   %.not441 = icmp eq i8 %i.do, 49
-  br i1 %.not441, label %.tail364, label %.tail368
+  br i1 %.not441, label %.tail364, label %bb.as
 
 .tail364:                                         ; preds = %sub_0365
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dn, i64 1
   %i.dq = load i8, ptr %i.dp, align 1
   %.not290 = icmp eq i8 %i.dq, 47
-  br i1 %.not290, label %bb.aq, label %sub_1370
+  br i1 %.not290, label %bb.aq, label %.tail368
 
-sub_1370:                                         ; preds = %.tail364
+.tail368:                                         ; preds = %.tail364
   %10 = getelementptr inbounds nuw i8, ptr %i.dn, i64 1
   %11 = load i8, ptr %10, align 1
-  br label %.tail368
-
-.tail368:                                         ; preds = %sub_0365, %sub_1370
-  %.sink599 = phi i8 [ %11, %sub_1370 ], [ %i.do, %sub_0365 ]
-  %.sink597 = phi i32 [ 58, %sub_1370 ], [ 49, %sub_0365 ]
-  %12 = zext i8 %.sink599 to i32
-  %.not291 = icmp eq i32 %.sink597, %12
+  %.not291 = icmp eq i8 %11, 58
   br i1 %.not291, label %bb.aq, label %bb.as
 
 bb.aq:                                            ; preds = %.tail368, %.tail364
@@ -236,7 +230,7 @@ bb.ar:                                            ; preds = %bb.aq
   store double %i.du, ptr @_ZL6fscale, align 8, !tbaa !56
   br label %.preheader383.backedge
 
-bb.as:                                            ; preds = %.tail368
+bb.as:                                            ; preds = %sub_0365, %.tail368
   %i.dv = tail call double @strtod(ptr noundef nonnull captures(none) %i.dn, ptr noundef null) #19, !inline_history !28 ; 2 uses
   store double %i.dv, ptr @_ZL6fscale, align 8, !tbaa !56
   %i.dw = fcmp oeq double %i.dv, 0.000000e+00

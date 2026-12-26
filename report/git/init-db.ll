@@ -204,25 +204,17 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ac
   br i1 %i.ga, label %bb.ar, label %bb.ax
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.gb = load i8, ptr %.2, align 1               ; 2 uses
-  %7 = zext i8 %i.gb to i32
-  %8 = sub nsw i32 46, %7
+  %i.gb = load i8, ptr %.2, align 1
   %.not14.i = icmp eq i8 %i.gb, 46
-  br i1 %.not14.i, label %sub_1.i, label %.tail.i
+  br i1 %.not14.i, label %sub_1.i, label %bb.as
 
 sub_1.i:                                          ; preds = %bb.ar
   %i.gc = getelementptr inbounds nuw i8, ptr %.2, i64 1
   %i.gd = load i8, ptr %i.gc, align 1
-  %9 = zext i8 %i.gd to i32
-  %10 = sub nsw i32 0, %9
-  br label %.tail.i
+  %7 = icmp eq i8 %i.gd, 0
+  br i1 %7, label %guess_repository_type.exit, label %bb.as
 
-.tail.i:                                          ; preds = %sub_1.i, %bb.ar
-  %11 = phi i32 [ %8, %bb.ar ], [ %10, %sub_1.i ]
-  %.not.i86 = icmp eq i32 %11, 0
-  br i1 %.not.i86, label %guess_repository_type.exit, label %bb.as
-
-bb.as:                                            ; preds = %.tail.i
+bb.as:                                            ; preds = %sub_1.i, %bb.ar
   %i.ge = call ptr @xgetcwd() #14                 ; 2 uses
   %i.gf = call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %.2, ptr noundef nonnull dereferenceable(1) %i.ge) #17
   %.not10.i = icmp eq i32 %i.gf, 0
@@ -247,8 +239,8 @@ bb.av:                                            ; preds = %bb.au
 bb.aw:                                            ; preds = %bb.av, %bb.au
   br label %guess_repository_type.exit
 
-guess_repository_type.exit:                       ; preds = %.tail.i, %bb.as, %bb.at, %bb.av, %bb.aw
-  %.0.i87 = phi i32 [ 1, %.tail.i ], [ 1, %bb.aw ], [ 0, %bb.at ], [ 1, %bb.as ], [ 0, %bb.av ] ; 2 uses
+guess_repository_type.exit:                       ; preds = %sub_1.i, %bb.as, %bb.at, %bb.av, %bb.aw
+  %.0.i87 = phi i32 [ 1, %sub_1.i ], [ 1, %bb.aw ], [ 0, %bb.at ], [ 1, %bb.as ], [ 0, %bb.av ] ; 2 uses
   store i32 %.0.i87, ptr @is_bare_repository_cfg, align 4, !tbaa !14
   br label %bb.ax
 

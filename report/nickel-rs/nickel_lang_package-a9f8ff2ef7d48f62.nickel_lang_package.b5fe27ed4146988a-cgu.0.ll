@@ -206,9 +206,9 @@ bb.a:
   %i.g = add i64 %i.e, -9223372036854775807
   %i.h = select i1 %i.f, i64 %i.g, i64 0          ; 2 uses
   %i.i = load i64, ptr %1, align 8, !range !74, !alias.scope !49135, !noundef !52 ; 2 uses
-  %2 = icmp slt i64 %i.i, 0
+  %2 = icmp sgt i64 %i.i, -1                      ; 2 uses
   %i.j = add i64 %i.i, -9223372036854775807
-  %i.k = select i1 %2, i64 %i.j, i64 0            ; 4 uses
+  %i.k = select i1 %2, i64 0, i64 %i.j            ; 3 uses
   switch i64 %i.h, label %bb.b [
     i64 0, label %bb.c
     i64 1, label %bb.d
@@ -219,8 +219,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %3 = icmp eq i64 %i.k, 0
-  br i1 %3, label %bb.f, label %bb.ac
+  br i1 %2, label %bb.f, label %bb.ac
 
 bb.d:                                             ; preds = %bb.a
   %i.l = icmp eq i64 %i.k, 1
@@ -623,9 +622,9 @@ bb.b:                                             ; preds = %bb.a
   %i.f = add i64 %i.d, -9223372036854775807
   %i.g = select i1 %i.e, i64 %i.f, i64 0          ; 2 uses
   %i.h = load i64, ptr %1, align 8, !range !74, !alias.scope !78025, !noundef !52 ; 2 uses
-  %2 = icmp slt i64 %i.h, 0
+  %2 = icmp sgt i64 %i.h, -1                      ; 2 uses
   %i.i = add i64 %i.h, -9223372036854775807
-  %i.j = select i1 %2, i64 %i.i, i64 0
+  %i.j = select i1 %2, i64 0, i64 %i.i
   %i.k = icmp eq i64 %i.g, %i.j
   br i1 %i.k, label %bb.c, label %"_ZN4core5tuple68_$LT$impl$u20$core..cmp..PartialEq$u20$for$u20$$LP$V$C$U$C$T$RP$$GT$2eq17h061b1f08a714b9d1E.exit"
 
@@ -640,6 +639,7 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 .split.i:                                         ; preds = %bb.c
+  tail call void @llvm.assume(i1 %2)
   %i.l = tail call fastcc noundef zeroext i1 @"_ZN75_$LT$nickel_lang_package..GitDependency$u20$as$u20$core..cmp..PartialEq$GT$2eq17h49e60e2e89118a0aE"(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(368) %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(368) %1)
   br i1 %i.l, label %bb.t, label %"_ZN4core5tuple68_$LT$impl$u20$core..cmp..PartialEq$u20$for$u20$$LP$V$C$U$C$T$RP$$GT$2eq17h061b1f08a714b9d1E.exit"
 
@@ -1042,9 +1042,9 @@ bb.a:
   %i.c = add i64 %i.a, -9223372036854775807
   %i.d = select i1 %i.b, i64 %i.c, i64 0          ; 2 uses
   %i.e = load i64, ptr %1, align 8, !range !74, !noundef !52 ; 2 uses
-  %2 = icmp slt i64 %i.e, 0
+  %2 = icmp sgt i64 %i.e, -1                      ; 2 uses
   %i.f = add i64 %i.e, -9223372036854775807
-  %i.g = select i1 %2, i64 %i.f, i64 0
+  %i.g = select i1 %2, i64 0, i64 %i.f
   %i.h = icmp eq i64 %i.d, %i.g
   br i1 %i.h, label %bb.b, label %"_ZN77_$LT$nickel_lang_package..PreciseIndexPkg$u20$as$u20$core..cmp..PartialEq$GT$2eq17h989a21b6baa23626E.exit"
 
@@ -1063,6 +1063,7 @@ bb.c:                                             ; preds = %bb.b
   unreachable
 
 bb.d:                                             ; preds = %bb.b
+  tail call void @llvm.assume(i1 %2)
   %i.i = tail call fastcc noundef zeroext i1 @"_ZN53_$LT$gix_url..Url$u20$as$u20$core..cmp..PartialEq$GT$2eq17h201540621ac83ceeE"(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(128) %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(128) %1)
   br i1 %i.i, label %bb.n, label %"_ZN77_$LT$nickel_lang_package..PreciseIndexPkg$u20$as$u20$core..cmp..PartialEq$GT$2eq17h989a21b6baa23626E.exit"
 

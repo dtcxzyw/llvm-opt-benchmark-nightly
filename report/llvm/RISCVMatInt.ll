@@ -204,24 +204,25 @@ _ZL17extractRotateInfol.exit.thread288:           ; preds = %bb.fn
   br label %"_ZN4llvm15SmallVectorImplINS_11RISCVMatInt4InstEE12emplace_backIJNS_5RISCV3$_0ERjEEERS2_DpOT_.exit258"
 
 bb.fo:                                            ; preds = %bb.fn
-  %i.qe = lshr i64 %1, 32                         ; 2 uses
+  %i.qe = lshr i64 %1, 32
   %i.qf = trunc nuw i64 %i.qe to i32
   %i.qg = xor i32 %i.qf, -1
   %i.qh = call noundef range(i32 0, 33) i32 @llvm.cttz.i32(i32 %i.qg, i1 false) ; 3 uses
   %i.qi = trunc i64 %1 to i32
   %i.qj = xor i32 %i.qi, -1
   %i.qk = call noundef range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.qj, i1 false)
-  %11 = icmp samesign ugt i32 %i.qh, 31
-  %12 = add nuw nsw i32 %i.qh, %i.qk
-  %i.ql = icmp samesign ult i32 %12, 53
-  %or.cond20.i.not309 = or i1 %11, %i.ql
-  %13 = sub nuw nsw i32 32, %i.qh
-  %.not95 = icmp eq i64 %i.qe, 4294967295
-  %or.cond298 = or i1 %.not95, %or.cond20.i.not309
-  br i1 %or.cond298, label %_ZL17extractRotateInfol.exit.thread, label %"_ZN4llvm15SmallVectorImplINS_11RISCVMatInt4InstEE12emplace_backIJNS_5RISCV3$_0ERjEEERS2_DpOT_.exit258"
+  %i.ql = icmp samesign ult i32 %i.qh, 32
+  %11 = add nuw nsw i32 %i.qh, %i.qk
+  %12 = icmp samesign ugt i32 %11, 52
+  %or.cond20.i = and i1 %i.ql, %12
+  br i1 %or.cond20.i, label %_ZL17extractRotateInfol.exit, label %_ZL17extractRotateInfol.exit.thread
 
-"_ZN4llvm15SmallVectorImplINS_11RISCVMatInt4InstEE12emplace_backIJNS_5RISCV3$_0ERjEEERS2_DpOT_.exit258": ; preds = %bb.fo, %_ZL17extractRotateInfol.exit.thread288
-  %.1.i291 = phi i32 [ %i.qd, %_ZL17extractRotateInfol.exit.thread288 ], [ %13, %bb.fo ] ; 2 uses
+_ZL17extractRotateInfol.exit:                     ; preds = %bb.fo
+  %13 = sub nuw nsw i32 32, %i.qh
+  br label %"_ZN4llvm15SmallVectorImplINS_11RISCVMatInt4InstEE12emplace_backIJNS_5RISCV3$_0ERjEEERS2_DpOT_.exit258"
+
+"_ZN4llvm15SmallVectorImplINS_11RISCVMatInt4InstEE12emplace_backIJNS_5RISCV3$_0ERjEEERS2_DpOT_.exit258": ; preds = %_ZL17extractRotateInfol.exit, %_ZL17extractRotateInfol.exit.thread288
+  %.1.i291 = phi i32 [ %i.qd, %_ZL17extractRotateInfol.exit.thread288 ], [ %13, %_ZL17extractRotateInfol.exit ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #12
   %i.qm = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 4 uses
   store ptr %i.qm, ptr %10, align 8, !tbaa !10

@@ -202,33 +202,23 @@ bb.a:
   br i1 %or.cond.i, label %bb.ak, label %sub_0
 
 sub_0:                                            ; preds = %bb.a
-  %i.e = load i8, ptr %i.a, align 1               ; 2 uses
-  %1 = zext i8 %i.e to i32
-  %2 = sub nsw i32 114, %1
+  %i.e = load i8, ptr %i.a, align 1
   %.not = icmp eq i8 %i.e, 114
-  br i1 %.not, label %sub_1, label %.tail
+  br i1 %.not, label %sub_1, label %bb.g
 
 sub_1:                                            ; preds = %sub_0
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  %i.g = load i8, ptr %i.f, align 1               ; 2 uses
-  %3 = zext i8 %i.g to i32
-  %4 = sub nsw i32 101, %3
+  %i.g = load i8, ptr %i.f, align 1
   %.not106 = icmp eq i8 %i.g, 101
-  br i1 %.not106, label %sub_2, label %.tail
+  br i1 %.not106, label %sub_2, label %bb.g
 
 sub_2:                                            ; preds = %sub_1
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 2
   %i.i = load i8, ptr %i.h, align 1
-  %5 = zext i8 %i.i to i32
-  %6 = sub nsw i32 100, %5
-  br label %.tail
+  %1 = icmp eq i8 %i.i, 100
+  br i1 %1, label %bb.b, label %bb.g
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %7 = phi i32 [ %2, %sub_0 ], [ %4, %sub_1 ], [ %6, %sub_2 ]
-  %.not.i.i = icmp eq i32 %7, 0
-  br i1 %.not.i.i, label %bb.b, label %bb.g
-
-bb.b:                                             ; preds = %.tail
+bb.b:                                             ; preds = %sub_2
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 3 ; 2 uses
   %i.k = load i8, ptr %i.j, align 1               ; 2 uses
   switch i8 %i.k, label %bb.g [
@@ -282,7 +272,7 @@ _ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i.i.i:    ; preds = %_ZSt4moveIN9__gnu_c
   store ptr %i.y, ptr %i.b, align 8
   br label %_ZN6Assimp3PLY3DOM10TokenMatchERSt6vectorIcSaIcEEPKcj.exit
 
-bb.g:                                             ; preds = %.tail, %bb.b
+bb.g:                                             ; preds = %sub_1, %sub_0, %sub_2, %bb.b
   %i.z = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(6) @.str.25, ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 5) #26
   %.not.i.i42 = icmp eq i32 %i.z, 0
   br i1 %.not.i.i42, label %bb.h, label %bb.m

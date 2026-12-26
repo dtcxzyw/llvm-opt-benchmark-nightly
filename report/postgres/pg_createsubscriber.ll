@@ -202,24 +202,20 @@ bb.b:                                             ; preds = %bb.a
 
 sub_0:                                            ; preds = %bb.a
   %i.d = tail call ptr @PQgetvalue(ptr noundef %i.a, i32 noundef 0, i32 noundef 0) #10 ; 2 uses
-  %i.e = load i8, ptr %i.d, align 1               ; 2 uses
-  %1 = zext i8 %i.e to i32
-  %2 = sub nsw i32 116, %1
+  %i.e = load i8, ptr %i.d, align 1
   %.not6 = icmp eq i8 %i.e, 116
   br i1 %.not6, label %sub_1, label %.tail
 
 sub_1:                                            ; preds = %sub_0
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 1
   %i.g = load i8, ptr %i.f, align 1
-  %3 = zext i8 %i.g to i32
-  %4 = sub nsw i32 0, %3
+  %1 = icmp eq i8 %i.g, 0
   br label %.tail
 
 .tail:                                            ; preds = %sub_0, %sub_1
-  %5 = phi i32 [ %2, %sub_0 ], [ %4, %sub_1 ]
+  %2 = phi i1 [ false, %sub_0 ], [ %1, %sub_1 ]
   tail call void @PQclear(ptr noundef %i.a) #10
-  %6 = icmp eq i32 %5, 0
-  ret i1 %6
+  ret i1 %2
 }
 
 declare void @pg_prng_seed(ptr noundef, i64 noundef) local_unnamed_addr #3

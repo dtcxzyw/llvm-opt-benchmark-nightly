@@ -206,7 +206,7 @@ bb.a:
   %102 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 11 uses
   %103 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 9 uses
   %104 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 8 uses
-  %105 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 8 uses
+  %105 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 9 uses
   %106 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 10 uses
   %107 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 11 uses
   %108 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 11 uses
@@ -579,11 +579,11 @@ _ZN5boost14static_stringseqILm20EcSt11char_traitsIcEEEbRKNS0_19basic_static_stri
   call void @llvm.lifetime.start.p0(ptr nonnull %105) #32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(22) %105, i8 0, i64 22, i1 false), !tbaa !25
   %i.ek = call noundef nonnull align 1 dereferenceable(22) ptr @_ZN5boost14static_strings19basic_static_stringILm20EcSt11char_traitsIcEE6assignIPKcEENSt9enable_ifIXsr6detail17is_input_iteratorIT_EE5valueERS4_E4typeES9_S9_(ptr noundef nonnull align 1 dereferenceable(22) %105, ptr noundef nonnull @.str.3951, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str.3951, i64 10)) ; 0 uses
-  %i.el = getelementptr inbounds nuw i8, ptr %105, i64 1 ; 7 uses
+  %i.el = getelementptr inbounds nuw i8, ptr %105, i64 1 ; 6 uses
   %.ptr1964 = getelementptr inbounds nuw i8, ptr %105, i64 6 ; 4 uses
   %i.em = load i8, ptr %105, align 1, !tbaa !86   ; 3 uses
   %i.en = zext i8 %i.em to i64                    ; 2 uses
-  %.sroa.speculated.i.i64 = call noundef i64 @llvm.umin.i64(i64 %i.en, i64 5) ; 5 uses
+  %.sroa.speculated.i.i64 = call noundef i64 @llvm.umin.i64(i64 %i.en, i64 5) ; 4 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %i.el, i64 %.sroa.speculated.i.i64 ; 2 uses
   %i.ep = sub nuw nsw i64 %i.en, %.sroa.speculated.i.i64 ; 3 uses
   %.not.i1755 = icmp samesign ult i64 %i.ep, 15
@@ -617,9 +617,7 @@ _ZNSt11char_traitsIcE4moveEPcPKcm.exit77.i1771.thread: ; preds = %_ZNSt11char_tr
 
 _ZNSt11char_traitsIcE4moveEPcPKcm.exit77.i1771:   ; preds = %_ZNSt11char_traitsIcE4moveEPcPKcm.exit76.i1770
   %i.ev = sub nuw nsw i64 5, %.sroa.speculated.i1769
-  %142 = sub nuw nsw i64 5, %.sroa.speculated.i.i64
-  %143 = getelementptr i8, ptr %i.el, i64 %142
-  %i.ew = getelementptr i8, ptr %143, i64 5
+  %i.ew = getelementptr inbounds nuw i8, ptr %105, i64 6
   %i.ex = getelementptr i8, ptr %i.ew, i64 %.sroa.speculated.i1769
   %i.ey = getelementptr i8, ptr %i.el, i64 %.sroa.speculated.i1769
   call void @llvm.memmove.p0.p0.i64(ptr align 1 %i.ey, ptr align 1 %i.ex, i64 %i.ev, i1 false)

@@ -205,27 +205,30 @@ bb.a:
   %i.c = add i64 %i.a, -9223372036854775807
   %i.d = select i1 %i.b, i64 %i.c, i64 0          ; 2 uses
   %i.e = load i64, ptr %1, align 8, !range !11, !noundef !4 ; 2 uses
-  %2 = icmp slt i64 %i.e, 0
+  %2 = icmp sgt i64 %i.e, -1                      ; 2 uses
   %i.f = add i64 %i.e, -9223372036854775807
-  %i.g = select i1 %2, i64 %i.f, i64 0
+  %i.g = select i1 %2, i64 0, i64 %i.f
   %i.h = icmp eq i64 %i.d, %i.g
   br i1 %i.h, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   switch i64 %i.d, label %bb.d [
-    i64 0, label %bb.e
+    i64 0, label %3
     i64 1, label %bb.j
     i64 2, label %bb.c
   ]
 
-bb.c:                                             ; preds = %bb.j, %bb.h, %bb.g, %bb.e, %bb.f, %bb.b, %bb.a, %bb.k, %bb.i
-  %.sroa.0.0.shrunk = phi i1 [ %i.ah, %bb.i ], [ false, %bb.g ], [ true, %bb.b ], [ false, %bb.a ], [ %i.ar, %bb.k ], [ false, %bb.h ], [ false, %bb.j ], [ false, %bb.e ], [ false, %bb.f ]
+bb.c:                                             ; preds = %bb.j, %bb.h, %bb.g, %bb.e, %bb.f, %bb.b, %3, %bb.a, %bb.k, %bb.i
+  %.sroa.0.0.shrunk = phi i1 [ %i.ah, %bb.i ], [ false, %bb.g ], [ true, %bb.b ], [ false, %bb.a ], [ %i.ar, %bb.k ], [ false, %bb.h ], [ false, %bb.j ], [ true, %3 ], [ false, %bb.f ], [ false, %bb.e ]
   ret i1 %.sroa.0.0.shrunk
 
 bb.d:                                             ; preds = %bb.b
   unreachable
 
-bb.e:                                             ; preds = %bb.b
+3:                                                ; preds = %bb.b
+  br i1 %2, label %bb.e, label %bb.c
+
+bb.e:                                             ; preds = %3
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 26
   %i.j = load i16, ptr %i.i, align 2, !noundef !4
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 26
@@ -628,15 +631,15 @@ bb.e:                                             ; preds = %bb.d
   %i.i = icmp slt i64 %i.a, 0
   %i.j = add i64 %i.a, -9223372036854775807
   %i.k = select i1 %i.i, i64 %i.j, i64 0          ; 2 uses
-  %2 = icmp slt i64 %i.b, 0
+  %2 = icmp sgt i64 %i.b, -1                      ; 2 uses
   %i.l = add i64 %i.b, -9223372036854775807
-  %i.m = select i1 %2, i64 %i.l, i64 0
+  %i.m = select i1 %2, i64 0, i64 %i.l
   %i.n = icmp eq i64 %i.k, %i.m
   br i1 %i.n, label %bb.f, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
 bb.f:                                             ; preds = %bb.e
   switch i64 %i.k, label %bb.g [
-    i64 0, label %bb.h
+    i64 0, label %3
     i64 1, label %bb.l
     i64 2, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread15
   ]
@@ -644,7 +647,10 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   unreachable
 
-bb.h:                                             ; preds = %bb.f
+3:                                                ; preds = %bb.f
+  br i1 %2, label %bb.h, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread15
+
+bb.h:                                             ; preds = %3
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 26
   %i.p = load i16, ptr %i.o, align 2, !alias.scope !3720, !noundef !4
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 26
@@ -702,7 +708,7 @@ _RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrD
   %i.ax = tail call noundef zeroext i1 @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsEINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe(ptr noundef nonnull %i.aw, ptr noundef nonnull %i.au, i64 noundef %i.ap), !noalias !3722
   br i1 %i.ax, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread15, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
-_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread15: ; preds = %bb.f, %.split, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit, %bb.c
+_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread15: ; preds = %3, %bb.f, %.split, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit, %bb.c
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.az = load i64, ptr %i.ay, align 8, !range !8, !noundef !4 ; 3 uses
   %.not5 = icmp eq i64 %i.az, -1
@@ -731,15 +737,15 @@ bb.p:                                             ; preds = %bb.o
   %i.bi = icmp slt i64 %i.az, 0
   %i.bj = add i64 %i.az, -9223372036854775807
   %i.bk = select i1 %i.bi, i64 %i.bj, i64 0       ; 2 uses
-  %3 = icmp slt i64 %i.bb, 0
+  %4 = icmp sgt i64 %i.bb, -1                     ; 2 uses
   %i.bl = add i64 %i.bb, -9223372036854775807
-  %i.bm = select i1 %3, i64 %i.bl, i64 0
+  %i.bm = select i1 %4, i64 0, i64 %i.bl
   %i.bn = icmp eq i64 %i.bk, %i.bm
   br i1 %i.bn, label %bb.q, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
 bb.q:                                             ; preds = %bb.p
   switch i64 %i.bk, label %bb.r [
-    i64 0, label %bb.s
+    i64 0, label %5
     i64 1, label %bb.w
     i64 2, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13.thread18
   ]
@@ -747,7 +753,10 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q
   unreachable
 
-bb.s:                                             ; preds = %bb.q
+5:                                                ; preds = %bb.q
+  br i1 %4, label %bb.s, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13.thread18
+
+bb.s:                                             ; preds = %5
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 66
   %i.bp = load i16, ptr %i.bo, align 2, !alias.scope !3723, !noundef !4
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 66
@@ -805,7 +814,7 @@ _RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrD
   %i.cx = tail call noundef zeroext i1 @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsEINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe(ptr noundef nonnull %i.cw, ptr noundef nonnull %i.cu, i64 noundef %i.cp), !noalias !3725
   br i1 %i.cx, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13.thread18, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
-_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13.thread18: ; preds = %bb.q, %.split20, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13, %bb.n
+_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13.thread18: ; preds = %5, %bb.q, %.split20, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13, %bb.n
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   %i.cz = load i64, ptr %i.cy, align 8, !range !8, !noundef !4
   %.not7 = icmp eq i64 %i.cz, -1
@@ -844,8 +853,8 @@ bb.aa:                                            ; preds = %.split21, %bb.y
   %.mux = icmp eq i64 %i.do, -1
   br i1 %brmerge, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread, label %bb.ab
 
-_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread: ; preds = %bb.aa, %bb.t, %bb.s, %bb.w, %bb.v, %bb.p, %bb.u, %bb.i, %bb.h, %bb.l, %bb.k, %bb.e, %bb.j, %.split21, %.split20, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13, %.split, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit, %bb.ab, %bb.c, %bb.n, %bb.y, %bb.b, %bb.d, %bb.m, %bb.o, %bb.x, %bb.z, %bb.ac
-  %.sroa.0.0.shrunk = phi i1 [ %i.du, %bb.ac ], [ %.mux, %bb.aa ], [ false, %bb.c ], [ false, %bb.t ], [ false, %bb.z ], [ false, %bb.x ], [ false, %bb.o ], [ false, %bb.m ], [ false, %bb.d ], [ false, %bb.b ], [ false, %bb.y ], [ false, %bb.n ], [ false, %bb.ab ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit ], [ false, %.split21 ], [ false, %.split ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13 ], [ false, %bb.i ], [ false, %.split20 ], [ false, %bb.j ], [ false, %bb.e ], [ false, %bb.k ], [ false, %bb.l ], [ false, %bb.h ], [ false, %bb.u ], [ false, %bb.p ], [ false, %bb.v ], [ false, %bb.w ], [ false, %bb.s ]
+_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread: ; preds = %bb.aa, %bb.s, %bb.t, %bb.w, %bb.v, %bb.p, %bb.u, %bb.h, %bb.i, %bb.l, %bb.k, %bb.e, %bb.j, %.split21, %.split20, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13, %.split, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit, %bb.ab, %bb.c, %bb.n, %bb.y, %bb.b, %bb.d, %bb.m, %bb.o, %bb.x, %bb.z, %bb.ac
+  %.sroa.0.0.shrunk = phi i1 [ %i.du, %bb.ac ], [ %.mux, %bb.aa ], [ false, %bb.c ], [ false, %bb.s ], [ false, %bb.z ], [ false, %bb.x ], [ false, %bb.o ], [ false, %bb.m ], [ false, %bb.d ], [ false, %bb.b ], [ false, %bb.y ], [ false, %bb.n ], [ false, %bb.ab ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit ], [ false, %.split21 ], [ false, %.split ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit13 ], [ false, %bb.h ], [ false, %.split20 ], [ false, %bb.j ], [ false, %bb.e ], [ false, %bb.k ], [ false, %bb.l ], [ false, %bb.i ], [ false, %bb.u ], [ false, %bb.p ], [ false, %bb.v ], [ false, %bb.w ], [ false, %bb.t ]
   ret i1 %.sroa.0.0.shrunk
 
 bb.ab:                                            ; preds = %bb.aa
@@ -1016,15 +1025,15 @@ bb.b:                                             ; preds = %bb.a
   %i.h = add i64 %i.f, -9223372036854775807
   %i.i = select i1 %i.g, i64 %i.h, i64 0          ; 2 uses
   %i.j = load i64, ptr %1, align 8, !range !11, !alias.scope !3743, !noundef !4 ; 2 uses
-  %2 = icmp slt i64 %i.j, 0
+  %2 = icmp sgt i64 %i.j, -1                      ; 2 uses
   %i.k = add i64 %i.j, -9223372036854775807
-  %i.l = select i1 %2, i64 %i.k, i64 0
+  %i.l = select i1 %2, i64 0, i64 %i.k
   %i.m = icmp eq i64 %i.i, %i.l
   br i1 %i.m, label %bb.c, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
 bb.c:                                             ; preds = %bb.b
   switch i64 %i.i, label %bb.d [
-    i64 0, label %bb.e
+    i64 0, label %3
     i64 1, label %bb.i
     i64 2, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5
   ]
@@ -1032,7 +1041,10 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   unreachable
 
-bb.e:                                             ; preds = %bb.c
+3:                                                ; preds = %bb.c
+  br i1 %2, label %bb.e, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5
+
+bb.e:                                             ; preds = %3
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 26
   %i.o = load i16, ptr %i.n, align 2, !alias.scope !3742, !noundef !4
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 26
@@ -1090,7 +1102,7 @@ _RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrD
   %i.aw = tail call noundef zeroext i1 @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsEINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe(ptr noundef nonnull %i.av, ptr noundef nonnull %i.at, i64 noundef %i.ao), !noalias !3744
   br i1 %i.aw, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
-_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5: ; preds = %bb.c, %.split, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit
+_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5: ; preds = %3, %bb.c, %.split, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.ay = load i16, ptr %i.ax, align 8, !noundef !4
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 72
@@ -1108,15 +1120,15 @@ bb.j:                                             ; preds = %_RNvXsD_NtNtNtCs6Wn
   %i.bg = add i64 %i.be, -9223372036854775807
   %i.bh = select i1 %i.bf, i64 %i.bg, i64 0       ; 2 uses
   %i.bi = load i64, ptr %i.bc, align 8, !range !11, !alias.scope !3746, !noundef !4 ; 2 uses
-  %3 = icmp slt i64 %i.bi, 0
+  %4 = icmp sgt i64 %i.bi, -1                     ; 2 uses
   %i.bj = add i64 %i.bi, -9223372036854775807
-  %i.bk = select i1 %3, i64 %i.bj, i64 0
+  %i.bk = select i1 %4, i64 0, i64 %i.bj
   %i.bl = icmp eq i64 %i.bh, %i.bk
   br i1 %i.bl, label %bb.k, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
 bb.k:                                             ; preds = %bb.j
   switch i64 %i.bh, label %bb.l [
-    i64 0, label %bb.m
+    i64 0, label %5
     i64 1, label %bb.q
     i64 2, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3.thread8
   ]
@@ -1124,7 +1136,10 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   unreachable
 
-bb.m:                                             ; preds = %bb.k
+5:                                                ; preds = %bb.k
+  br i1 %4, label %bb.m, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3.thread8
+
+bb.m:                                             ; preds = %5
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 66
   %i.bn = load i16, ptr %i.bm, align 2, !alias.scope !3745, !noundef !4
   %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 66
@@ -1182,7 +1197,7 @@ _RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrD
   %i.cv = tail call noundef zeroext i1 @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsEINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe(ptr noundef nonnull %i.cu, ptr noundef nonnull %i.cs, i64 noundef %i.cn), !noalias !3747
   br i1 %i.cv, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3.thread8, label %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread
 
-_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3.thread8: ; preds = %bb.k, %.split10, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3
+_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3.thread8: ; preds = %5, %bb.k, %.split10, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3
   %i.cw = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.cx = load i16, ptr %i.cw, align 8, !range !17, !noundef !4
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 82
@@ -1192,8 +1207,8 @@ _RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrD
   %i.dc = trunc nuw i16 %i.db to i1               ; 2 uses
   br i1 %i.cz, label %bb.r, label %bb.s
 
-_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread: ; preds = %bb.n, %bb.m, %bb.q, %bb.p, %bb.j, %bb.o, %bb.f, %bb.e, %bb.i, %bb.h, %bb.b, %bb.g, %.split10, %.split, %bb.r, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3, %bb.a, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5, %bb.s, %bb.t
-  %.sroa.0.0 = phi i1 [ %i.dh, %bb.t ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit ], [ %i.dd, %bb.s ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5 ], [ false, %bb.a ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3 ], [ false, %bb.r ], [ false, %.split10 ], [ false, %.split ], [ false, %bb.f ], [ false, %bb.g ], [ false, %bb.b ], [ false, %bb.h ], [ false, %bb.i ], [ false, %bb.e ], [ false, %bb.o ], [ false, %bb.j ], [ false, %bb.p ], [ false, %bb.q ], [ false, %bb.m ], [ false, %bb.n ]
+_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread: ; preds = %bb.m, %bb.n, %bb.q, %bb.p, %bb.j, %bb.o, %bb.e, %bb.f, %bb.i, %bb.h, %bb.b, %bb.g, %.split10, %.split, %bb.r, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3, %bb.a, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5, %bb.s, %bb.t
+  %.sroa.0.0 = phi i1 [ %i.dh, %bb.t ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit ], [ %i.dd, %bb.s ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit.thread5 ], [ false, %bb.a ], [ false, %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3 ], [ false, %bb.r ], [ false, %.split10 ], [ false, %.split ], [ false, %bb.e ], [ false, %bb.g ], [ false, %bb.b ], [ false, %bb.h ], [ false, %bb.i ], [ false, %bb.f ], [ false, %bb.o ], [ false, %bb.j ], [ false, %bb.p ], [ false, %bb.q ], [ false, %bb.n ], [ false, %bb.m ]
   ret i1 %.sroa.0.0
 
 bb.r:                                             ; preds = %_RNvXsD_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq.exit3.thread8

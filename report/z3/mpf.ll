@@ -205,10 +205,10 @@ _ZN11mpz_managerILb0EE3setER3mpzRKS1_.exit:       ; preds = %._ZN11mpz_managerIL
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.j
-  %.028.in72 = phi i1 [ %.028.in, %bb.j ], [ %.028.in67, %.lr.ph.preheader ] ; 5 uses
-  %.02671 = phi i1 [ %i.bj, %bb.j ], [ false, %.lr.ph.preheader ]
-  %.02770 = phi i1 [ %.028.in72, %bb.j ], [ false, %.lr.ph.preheader ]
-  %.02969 = phi i64 [ %i.bk, %bb.j ], [ %i.aw, %.lr.ph.preheader ]
+  %.028.in72 = phi i1 [ %.028.in67, %.lr.ph.preheader ], [ %.028.in, %bb.j ] ; 5 uses
+  %.02671 = phi i1 [ false, %.lr.ph.preheader ], [ %i.bj, %bb.j ]
+  %.02770 = phi i1 [ false, %.lr.ph.preheader ], [ %.028.in72, %bb.j ]
+  %.02969 = phi i64 [ %i.aw, %.lr.ph.preheader ], [ %i.bk, %bb.j ]
   %i.bd = load ptr, ptr %i.e, align 8, !tbaa !49, !nonnull !50, !align !51
   invoke void @_ZN11mpz_managerILb0EE13machine_div2kER3mpzj(ptr noundef nonnull align 8 dereferenceable(600) %i.bd, ptr noundef nonnull align 8 dereferenceable(16) %i.g, i32 noundef 1)
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

@@ -202,24 +202,22 @@ bb.r:                                             ; preds = %.thread
 
 sub_0:                                            ; preds = %.thread68, %bb.r
   %i.ag = getelementptr inbounds nuw i8, ptr %i.c, i64 96
-  %i.ah = load i8, ptr %i.ac, align 1             ; 2 uses
-  %1 = zext i8 %i.ah to i32
-  %2 = sub nsw i32 45, %1
+  %i.ah = load i8, ptr %i.ac, align 1
   %.not59 = icmp eq i8 %i.ah, 45
-  br i1 %.not59, label %sub_1, label %.tail
+  br i1 %.not59, label %sub_1, label %.tail.thread
 
 sub_1:                                            ; preds = %sub_0
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ac, i64 1
   %i.aj = load i8, ptr %i.ai, align 1
-  %3 = zext i8 %i.aj to i32
-  %4 = sub nsw i32 0, %3
+  %1 = icmp eq i8 %i.aj, 0
+  br i1 %1, label %.tail, label %.tail.thread
+
+.tail.thread:                                     ; preds = %sub_0, %sub_1
   br label %.tail
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %5 = phi i32 [ %2, %sub_0 ], [ %4, %sub_1 ]
-  %.not55 = icmp eq i32 %5, 0
-  %.str.50. = select i1 %.not55, ptr @.str.50, ptr %i.ac
-  %i.ak = tail call i32 @avio_open(ptr noundef nonnull %i.ad, ptr noundef nonnull %.str.50., i32 noundef 2) #12 ; 3 uses
+.tail:                                            ; preds = %sub_1, %.tail.thread
+  %.sink = phi ptr [ %i.ac, %.tail.thread ], [ @.str.50, %sub_1 ]
+  %i.ak = tail call i32 @avio_open(ptr noundef nonnull %i.ad, ptr noundef nonnull %.sink, i32 noundef 2) #12 ; 3 uses
   %i.al = icmp slt i32 %i.ak, 0
   br i1 %i.al, label %bb.s, label %bb.t
 

@@ -205,7 +205,7 @@ _ZSt4sortIPhEvT_S1_.exit.us87:                    ; preds = %.noexc66.us86
 .preheader74.us95.preheader:                      ; preds = %.lr.ph84.split.split
   %wide.trip.count129 = zext nneg i32 %i.ae to i64 ; 2 uses
   %i.di = getelementptr i8, ptr %i.u, i64 %i.aa   ; 3 uses
-  %i.dj = add nsw i64 %wide.trip.count159, -1     ; 2 uses
+  %i.dj = add nsw i64 %wide.trip.count159, -1
   %min.iters.check = icmp ugt i32 %.061.fr, 3
   %min.iters.check207 = icmp ult i32 %.061.fr, 32
   %i.dk = and i64 %wide.trip.count159, 28
@@ -223,7 +223,6 @@ _ZSt4sortIPhEvT_S1_.exit.us87:                    ; preds = %.noexc66.us86
   %lcmp.mod261.not = icmp eq i64 %xtraiter260, 0
   %lcmp.mod262 = trunc i32 %i.ae to i1
   %xtraiter263 = and i64 %wide.trip.count159, 1
-  %4 = icmp eq i64 %i.dj, 0
   %unroll_iter266 = and i64 %wide.trip.count159, 2147483646
   %lcmp.mod264.not = icmp eq i64 %xtraiter263, 0
   %lcmp.mod265 = trunc i32 %.061.fr to i1
@@ -378,7 +377,7 @@ _ZSt4sortIPhEvT_S1_.exit.us102:                   ; preds = %_ZSt4sortIPhEvT_S1_
   br i1 %niter.ncmp.1, label %..loopexit73_crit_edge.us105.unr-lcssa, label %_ZSt4sortIPhEvT_S1_.exit.us102, !llvm.loop !267
 
 ..loopexit73_crit_edge.us105.unr-lcssa:           ; preds = %_ZSt4sortIPhEvT_S1_.exit.us102
-  br i1 %lcmp.mod261.not, label %..loopexit73_crit_edge.us105, label %_ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader
+  br i1 %lcmp.mod261.not, label %.lr.ph81.us107.preheader, label %_ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader
 
 _ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_edge.us105.unr-lcssa, %_ZSt4sortIPhEvT_S1_.exit.us102.preheader
   %indvars.iv126.epil.init = phi i64 [ 0, %_ZSt4sortIPhEvT_S1_.exit.us102.preheader ], [ %indvars.iv.next127.1, %..loopexit73_crit_edge.us105.unr-lcssa ] ; 2 uses
@@ -390,13 +389,10 @@ _ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_e
   %i.fd = load i8, ptr %i.fb, align 1, !tbaa !43
   store i8 %i.fd, ptr %i.ez, align 1, !tbaa !43
   store i8 %i.fc, ptr %i.fb, align 1, !tbaa !43
-  br label %..loopexit73_crit_edge.us105
+  br label %.lr.ph81.us107.preheader
 
-..loopexit73_crit_edge.us105:                     ; preds = %..loopexit73_crit_edge.us105.unr-lcssa, %_ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader
-  br i1 %i.x, label %.lr.ph81.us107.preheader, label %.loopexit.us110
-
-.lr.ph81.us107.preheader:                         ; preds = %..loopexit73_crit_edge.us105
-  br i1 %4, label %.lr.ph81.us107.epil.preheader, label %.lr.ph81.us107
+.lr.ph81.us107.preheader:                         ; preds = %..loopexit73_crit_edge.us105.unr-lcssa, %_ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader
+  br i1 %i.x, label %.lr.ph81.us107, label %.loopexit.us110
 
 .lr.ph81.us107:                                   ; preds = %.lr.ph81.us107.preheader, %.lr.ph81.us107
   %indvars.iv131 = phi i64 [ %indvars.iv.next132.1, %.lr.ph81.us107 ], [ 0, %.lr.ph81.us107.preheader ] ; 4 uses
@@ -418,7 +414,7 @@ _ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_e
   %i.fq = getelementptr inbounds nuw i8, ptr %i.fn, i64 %i.fp
   %i.fr = getelementptr inbounds nuw i8, ptr %i.fq, i64 %indvars.iv136
   store i8 %i.fm, ptr %i.fr, align 1, !tbaa !43
-  %indvars.iv.next132.1 = add nuw nsw i64 %indvars.iv131, 2 ; 2 uses
+  %indvars.iv.next132.1 = add nuw nsw i64 %indvars.iv131, 2 ; 3 uses
   %niter267.next.1 = add i64 %niter267, 2         ; 2 uses
   %niter267.ncmp.1 = icmp eq i64 %niter267.next.1, %unroll_iter266
   br i1 %niter267.ncmp.1, label %.loopexit.us110.loopexit.unr-lcssa, label %.lr.ph81.us107, !llvm.loop !273
@@ -426,20 +422,19 @@ _ZSt4sortIPhEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_e
 .loopexit.us110.loopexit.unr-lcssa:               ; preds = %.lr.ph81.us107
   br i1 %lcmp.mod264.not, label %.loopexit.us110, label %.lr.ph81.us107.epil.preheader
 
-.lr.ph81.us107.epil.preheader:                    ; preds = %.loopexit.us110.loopexit.unr-lcssa, %.lr.ph81.us107.preheader
-  %indvars.iv131.epil.init = phi i64 [ 0, %.lr.ph81.us107.preheader ], [ %indvars.iv.next132.1, %.loopexit.us110.loopexit.unr-lcssa ] ; 2 uses
+.lr.ph81.us107.epil.preheader:                    ; preds = %.loopexit.us110.loopexit.unr-lcssa
   call void @llvm.assume(i1 %lcmp.mod265)
-  %i.fs = getelementptr inbounds nuw i8, ptr %i.u, i64 %indvars.iv131.epil.init
+  %i.fs = getelementptr inbounds nuw i8, ptr %i.u, i64 %indvars.iv.next132.1
   %i.ft = load i8, ptr %i.fs, align 1, !tbaa !43
   %i.fu = load ptr, ptr %i.g, align 8, !tbaa !79
   %i.fv = load i64, ptr %i.z, align 8, !tbaa !69
-  %i.fw = mul i64 %i.fv, %indvars.iv131.epil.init
+  %i.fw = mul i64 %i.fv, %indvars.iv.next132.1
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fu, i64 %i.fw
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 %indvars.iv136
   store i8 %i.ft, ptr %i.fy, align 1, !tbaa !43
   br label %.loopexit.us110
 
-.loopexit.us110:                                  ; preds = %.lr.ph81.us107.epil.preheader, %.loopexit.us110.loopexit.unr-lcssa, %..loopexit73_crit_edge.us105
+.loopexit.us110:                                  ; preds = %.lr.ph81.us107.epil.preheader, %.loopexit.us110.loopexit.unr-lcssa, %.lr.ph81.us107.preheader
   %indvars.iv.next137 = add nuw nsw i64 %indvars.iv136, 1 ; 2 uses
   %exitcond140.not = icmp eq i64 %indvars.iv.next137, %wide.trip.count169
   br i1 %exitcond140.not, label %._crit_edge, label %.preheader74.us95, !llvm.loop !268
@@ -842,7 +837,7 @@ _ZSt4sortIPaEvT_S1_.exit.us87:                    ; preds = %.noexc66.us86
 .preheader74.us95.preheader:                      ; preds = %.lr.ph84.split.split
   %wide.trip.count129 = zext nneg i32 %i.ae to i64 ; 2 uses
   %i.di = getelementptr i8, ptr %i.u, i64 %i.aa   ; 3 uses
-  %i.dj = add nsw i64 %wide.trip.count159, -1     ; 2 uses
+  %i.dj = add nsw i64 %wide.trip.count159, -1
   %min.iters.check = icmp ugt i32 %.061.fr, 3
   %min.iters.check207 = icmp ult i32 %.061.fr, 32
   %i.dk = and i64 %wide.trip.count159, 28
@@ -860,7 +855,6 @@ _ZSt4sortIPaEvT_S1_.exit.us87:                    ; preds = %.noexc66.us86
   %lcmp.mod261.not = icmp eq i64 %xtraiter260, 0
   %lcmp.mod262 = trunc i32 %i.ae to i1
   %xtraiter263 = and i64 %wide.trip.count159, 1
-  %4 = icmp eq i64 %i.dj, 0
   %unroll_iter266 = and i64 %wide.trip.count159, 2147483646
   %lcmp.mod264.not = icmp eq i64 %xtraiter263, 0
   %lcmp.mod265 = trunc i32 %.061.fr to i1
@@ -1015,7 +1009,7 @@ _ZSt4sortIPaEvT_S1_.exit.us102:                   ; preds = %_ZSt4sortIPaEvT_S1_
   br i1 %niter.ncmp.1, label %..loopexit73_crit_edge.us105.unr-lcssa, label %_ZSt4sortIPaEvT_S1_.exit.us102, !llvm.loop !278
 
 ..loopexit73_crit_edge.us105.unr-lcssa:           ; preds = %_ZSt4sortIPaEvT_S1_.exit.us102
-  br i1 %lcmp.mod261.not, label %..loopexit73_crit_edge.us105, label %_ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader
+  br i1 %lcmp.mod261.not, label %.lr.ph81.us107.preheader, label %_ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader
 
 _ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_edge.us105.unr-lcssa, %_ZSt4sortIPaEvT_S1_.exit.us102.preheader
   %indvars.iv126.epil.init = phi i64 [ 0, %_ZSt4sortIPaEvT_S1_.exit.us102.preheader ], [ %indvars.iv.next127.1, %..loopexit73_crit_edge.us105.unr-lcssa ] ; 2 uses
@@ -1027,13 +1021,10 @@ _ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_e
   %i.fd = load i8, ptr %i.fb, align 1, !tbaa !43
   store i8 %i.fd, ptr %i.ez, align 1, !tbaa !43
   store i8 %i.fc, ptr %i.fb, align 1, !tbaa !43
-  br label %..loopexit73_crit_edge.us105
+  br label %.lr.ph81.us107.preheader
 
-..loopexit73_crit_edge.us105:                     ; preds = %..loopexit73_crit_edge.us105.unr-lcssa, %_ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader
-  br i1 %i.x, label %.lr.ph81.us107.preheader, label %.loopexit.us110
-
-.lr.ph81.us107.preheader:                         ; preds = %..loopexit73_crit_edge.us105
-  br i1 %4, label %.lr.ph81.us107.epil.preheader, label %.lr.ph81.us107
+.lr.ph81.us107.preheader:                         ; preds = %..loopexit73_crit_edge.us105.unr-lcssa, %_ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader
+  br i1 %i.x, label %.lr.ph81.us107, label %.loopexit.us110
 
 .lr.ph81.us107:                                   ; preds = %.lr.ph81.us107.preheader, %.lr.ph81.us107
   %indvars.iv131 = phi i64 [ %indvars.iv.next132.1, %.lr.ph81.us107 ], [ 0, %.lr.ph81.us107.preheader ] ; 4 uses
@@ -1055,7 +1046,7 @@ _ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_e
   %i.fq = getelementptr inbounds nuw i8, ptr %i.fn, i64 %i.fp
   %i.fr = getelementptr inbounds nuw i8, ptr %i.fq, i64 %indvars.iv136
   store i8 %i.fm, ptr %i.fr, align 1, !tbaa !43
-  %indvars.iv.next132.1 = add nuw nsw i64 %indvars.iv131, 2 ; 2 uses
+  %indvars.iv.next132.1 = add nuw nsw i64 %indvars.iv131, 2 ; 3 uses
   %niter267.next.1 = add i64 %niter267, 2         ; 2 uses
   %niter267.ncmp.1 = icmp eq i64 %niter267.next.1, %unroll_iter266
   br i1 %niter267.ncmp.1, label %.loopexit.us110.loopexit.unr-lcssa, label %.lr.ph81.us107, !llvm.loop !284
@@ -1063,20 +1054,19 @@ _ZSt4sortIPaEvT_S1_.exit.us102.epil.preheader:    ; preds = %..loopexit73_crit_e
 .loopexit.us110.loopexit.unr-lcssa:               ; preds = %.lr.ph81.us107
   br i1 %lcmp.mod264.not, label %.loopexit.us110, label %.lr.ph81.us107.epil.preheader
 
-.lr.ph81.us107.epil.preheader:                    ; preds = %.loopexit.us110.loopexit.unr-lcssa, %.lr.ph81.us107.preheader
-  %indvars.iv131.epil.init = phi i64 [ 0, %.lr.ph81.us107.preheader ], [ %indvars.iv.next132.1, %.loopexit.us110.loopexit.unr-lcssa ] ; 2 uses
+.lr.ph81.us107.epil.preheader:                    ; preds = %.loopexit.us110.loopexit.unr-lcssa
   call void @llvm.assume(i1 %lcmp.mod265)
-  %i.fs = getelementptr inbounds nuw i8, ptr %i.u, i64 %indvars.iv131.epil.init
+  %i.fs = getelementptr inbounds nuw i8, ptr %i.u, i64 %indvars.iv.next132.1
   %i.ft = load i8, ptr %i.fs, align 1, !tbaa !43
   %i.fu = load ptr, ptr %i.g, align 8, !tbaa !79
   %i.fv = load i64, ptr %i.z, align 8, !tbaa !69
-  %i.fw = mul i64 %i.fv, %indvars.iv131.epil.init
+  %i.fw = mul i64 %i.fv, %indvars.iv.next132.1
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fu, i64 %i.fw
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 %indvars.iv136
   store i8 %i.ft, ptr %i.fy, align 1, !tbaa !43
   br label %.loopexit.us110
 
-.loopexit.us110:                                  ; preds = %.lr.ph81.us107.epil.preheader, %.loopexit.us110.loopexit.unr-lcssa, %..loopexit73_crit_edge.us105
+.loopexit.us110:                                  ; preds = %.lr.ph81.us107.epil.preheader, %.loopexit.us110.loopexit.unr-lcssa, %.lr.ph81.us107.preheader
   %indvars.iv.next137 = add nuw nsw i64 %indvars.iv136, 1 ; 2 uses
   %exitcond140.not = icmp eq i64 %indvars.iv.next137, %wide.trip.count169
   br i1 %exitcond140.not, label %._crit_edge, label %.preheader74.us95, !llvm.loop !279

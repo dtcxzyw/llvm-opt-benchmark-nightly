@@ -204,33 +204,23 @@ bb.du:                                            ; preds = %bb.ds
   br label %.thread550.i
 
 sub_0.i:                                          ; preds = %bb.dr
-  %i.hg = load i8, ptr %i.gj, align 1             ; 2 uses
-  %3 = zext i8 %i.hg to i32
-  %4 = sub nsw i32 114, %3
+  %i.hg = load i8, ptr %i.gj, align 1
   %.not.i = icmp eq i8 %i.hg, 114
-  br i1 %.not.i, label %sub_1.i, label %.tail.i
+  br i1 %.not.i, label %sub_1.i, label %bb.dy
 
 sub_1.i:                                          ; preds = %sub_0.i
   %i.hh = getelementptr inbounds nuw i8, ptr %i.ax, i64 3
-  %i.hi = load i8, ptr %i.hh, align 1             ; 2 uses
-  %5 = zext i8 %i.hi to i32
-  %6 = sub nsw i32 109, %5
+  %i.hi = load i8, ptr %i.hh, align 1
   %.not1227.i = icmp eq i8 %i.hi, 109
-  br i1 %.not1227.i, label %sub_2.i, label %.tail.i
+  br i1 %.not1227.i, label %sub_2.i, label %bb.dy
 
 sub_2.i:                                          ; preds = %sub_1.i
   %i.hj = getelementptr inbounds nuw i8, ptr %i.ax, i64 4
   %i.hk = load i8, ptr %i.hj, align 1
-  %7 = zext i8 %i.hk to i32
-  %8 = sub nsw i32 0, %7
-  br label %.tail.i
+  %3 = icmp eq i8 %i.hk, 0
+  br i1 %3, label %bb.dv, label %bb.dy
 
-.tail.i:                                          ; preds = %sub_2.i, %sub_1.i, %sub_0.i
-  %9 = phi i32 [ %4, %sub_0.i ], [ %6, %sub_1.i ], [ %8, %sub_2.i ]
-  %10 = icmp eq i32 %9, 0
-  br i1 %10, label %bb.dv, label %bb.dy
-
-bb.dv:                                            ; preds = %.tail.i
+bb.dv:                                            ; preds = %sub_2.i
   %.not439.i = icmp eq i32 %.03221214.i, 0
   br i1 %.not439.i, label %bb.dx, label %bb.dw
 
@@ -243,7 +233,7 @@ bb.dx:                                            ; preds = %bb.dv
   store i32 1, ptr %i.g, align 8, !tbaa !56
   br label %.thread550.i
 
-bb.dy:                                            ; preds = %.tail.i
+bb.dy:                                            ; preds = %sub_2.i, %sub_1.i, %sub_0.i
   %i.hm = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.35, ptr noundef nonnull dereferenceable(1) %i.gj) #21
   %i.hn = icmp eq i32 %i.hm, 0
   br i1 %i.hn, label %bb.dz, label %bb.ec

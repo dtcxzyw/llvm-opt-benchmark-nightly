@@ -202,40 +202,30 @@ get_xml_attr.exit.thread.thread:                  ; preds = %bb.e
 .lr.ph.i:                                         ; preds = %bb.e, %bb.f
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.f ], [ 0, %bb.e ] ; 2 uses
   %i.l = phi ptr [ %i.s, %bb.f ], [ %i.k, %bb.e ] ; 3 uses
-  %i.m = load i8, ptr %i.l, align 1               ; 2 uses
-  %3 = zext i8 %i.m to i32
-  %4 = sub nsw i32 105, %3
+  %i.m = load i8, ptr %i.l, align 1
   %.not152 = icmp eq i8 %i.m, 105
-  br i1 %.not152, label %sub_1, label %.lr.ph.i.tail
+  br i1 %.not152, label %sub_1, label %bb.f
 
 sub_1:                                            ; preds = %.lr.ph.i
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 1
-  %i.o = load i8, ptr %i.n, align 1               ; 2 uses
-  %5 = zext i8 %i.o to i32
-  %6 = sub nsw i32 100, %5
+  %i.o = load i8, ptr %i.n, align 1
   %.not153 = icmp eq i8 %i.o, 100
-  br i1 %.not153, label %sub_2, label %.lr.ph.i.tail
+  br i1 %.not153, label %sub_2, label %bb.f
 
 sub_2:                                            ; preds = %sub_1
   %i.p = getelementptr inbounds nuw i8, ptr %i.l, i64 2
   %i.q = load i8, ptr %i.p, align 1
-  %7 = zext i8 %i.q to i32
-  %8 = sub nsw i32 0, %7
-  br label %.lr.ph.i.tail
+  %3 = icmp eq i8 %i.q, 0
+  br i1 %3, label %get_xml_attr.exit, label %bb.f
 
-.lr.ph.i.tail:                                    ; preds = %.lr.ph.i, %sub_1, %sub_2
-  %9 = phi i32 [ %4, %.lr.ph.i ], [ %6, %sub_1 ], [ %8, %sub_2 ]
-  %10 = icmp eq i32 %9, 0
-  br i1 %10, label %get_xml_attr.exit, label %bb.f
-
-bb.f:                                             ; preds = %.lr.ph.i.tail
+bb.f:                                             ; preds = %sub_1, %.lr.ph.i, %sub_2
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %i.r = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv.next.i
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !11   ; 2 uses
   %.not.i = icmp eq ptr %i.s, null
   br i1 %.not.i, label %get_xml_attr.exit.thread, label %.lr.ph.i, !llvm.loop !55
 
-get_xml_attr.exit:                                ; preds = %.lr.ph.i.tail
+get_xml_attr.exit:                                ; preds = %sub_2
   %i.t = and i64 %indvars.iv.i, 4294967294
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.t
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8
@@ -413,40 +403,30 @@ bb.q:                                             ; preds = %bb.p
 .lr.ph.i88:                                       ; preds = %bb.q, %bb.r
   %indvars.iv.i89 = phi i64 [ %indvars.iv.next.i90, %bb.r ], [ 0, %bb.q ] ; 2 uses
   %i.cm = phi ptr [ %i.ct, %bb.r ], [ %i.cl, %bb.q ] ; 3 uses
-  %i.cn = load i8, ptr %i.cm, align 1             ; 2 uses
-  %11 = zext i8 %i.cn to i32
-  %12 = sub nsw i32 105, %11
+  %i.cn = load i8, ptr %i.cm, align 1
   %.not150 = icmp eq i8 %i.cn, 105
-  br i1 %.not150, label %sub_1134, label %.lr.ph.i88.tail
+  br i1 %.not150, label %sub_1134, label %bb.r
 
 sub_1134:                                         ; preds = %.lr.ph.i88
   %i.co = getelementptr inbounds nuw i8, ptr %i.cm, i64 1
-  %i.cp = load i8, ptr %i.co, align 1             ; 2 uses
-  %13 = zext i8 %i.cp to i32
-  %14 = sub nsw i32 100, %13
+  %i.cp = load i8, ptr %i.co, align 1
   %.not151 = icmp eq i8 %i.cp, 100
-  br i1 %.not151, label %sub_2135, label %.lr.ph.i88.tail
+  br i1 %.not151, label %sub_2135, label %bb.r
 
 sub_2135:                                         ; preds = %sub_1134
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cm, i64 2
   %i.cr = load i8, ptr %i.cq, align 1
-  %15 = zext i8 %i.cr to i32
-  %16 = sub nsw i32 0, %15
-  br label %.lr.ph.i88.tail
+  %4 = icmp eq i8 %i.cr, 0
+  br i1 %4, label %get_xml_attr.exit93, label %bb.r
 
-.lr.ph.i88.tail:                                  ; preds = %.lr.ph.i88, %sub_1134, %sub_2135
-  %17 = phi i32 [ %12, %.lr.ph.i88 ], [ %14, %sub_1134 ], [ %16, %sub_2135 ]
-  %18 = icmp eq i32 %17, 0
-  br i1 %18, label %get_xml_attr.exit93, label %bb.r
-
-bb.r:                                             ; preds = %.lr.ph.i88.tail
+bb.r:                                             ; preds = %sub_1134, %.lr.ph.i88, %sub_2135
   %indvars.iv.next.i90 = add nuw nsw i64 %indvars.iv.i89, 2 ; 2 uses
   %i.cs = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv.next.i90
   %i.ct = load ptr, ptr %i.cs, align 8, !tbaa !11 ; 2 uses
   %.not.i91 = icmp eq ptr %i.ct, null
   br i1 %.not.i91, label %get_xml_attr.exit93.thread, label %.lr.ph.i88, !llvm.loop !55
 
-get_xml_attr.exit93:                              ; preds = %.lr.ph.i88.tail
+get_xml_attr.exit93:                              ; preds = %sub_2135
   %i.cu = and i64 %indvars.iv.i89, 4294967294
   %i.cv = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.cu
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 8
@@ -593,40 +573,30 @@ bb.ad:                                            ; preds = %.sink.split, %bb.ac
 .lr.ph.i110:                                      ; preds = %bb.ad, %bb.ae
   %indvars.iv.i111 = phi i64 [ %indvars.iv.next.i112, %bb.ae ], [ 0, %bb.ad ] ; 2 uses
   %i.fg = phi ptr [ %i.fn, %bb.ae ], [ %i.ff, %bb.ad ] ; 3 uses
-  %i.fh = load i8, ptr %i.fg, align 1             ; 2 uses
-  %19 = zext i8 %i.fh to i32
-  %20 = sub nsw i32 105, %19
+  %i.fh = load i8, ptr %i.fg, align 1
   %.not148 = icmp eq i8 %i.fh, 105
-  br i1 %.not148, label %sub_1138, label %.lr.ph.i110.tail
+  br i1 %.not148, label %sub_1138, label %bb.ae
 
 sub_1138:                                         ; preds = %.lr.ph.i110
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fg, i64 1
-  %i.fj = load i8, ptr %i.fi, align 1             ; 2 uses
-  %21 = zext i8 %i.fj to i32
-  %22 = sub nsw i32 100, %21
+  %i.fj = load i8, ptr %i.fi, align 1
   %.not149 = icmp eq i8 %i.fj, 100
-  br i1 %.not149, label %sub_2139, label %.lr.ph.i110.tail
+  br i1 %.not149, label %sub_2139, label %bb.ae
 
 sub_2139:                                         ; preds = %sub_1138
   %i.fk = getelementptr inbounds nuw i8, ptr %i.fg, i64 2
   %i.fl = load i8, ptr %i.fk, align 1
-  %23 = zext i8 %i.fl to i32
-  %24 = sub nsw i32 0, %23
-  br label %.lr.ph.i110.tail
+  %5 = icmp eq i8 %i.fl, 0
+  br i1 %5, label %get_xml_attr.exit115, label %bb.ae
 
-.lr.ph.i110.tail:                                 ; preds = %.lr.ph.i110, %sub_1138, %sub_2139
-  %25 = phi i32 [ %20, %.lr.ph.i110 ], [ %22, %sub_1138 ], [ %24, %sub_2139 ]
-  %26 = icmp eq i32 %25, 0
-  br i1 %26, label %get_xml_attr.exit115, label %bb.ae
-
-bb.ae:                                            ; preds = %.lr.ph.i110.tail
+bb.ae:                                            ; preds = %sub_1138, %.lr.ph.i110, %sub_2139
   %indvars.iv.next.i112 = add nuw nsw i64 %indvars.iv.i111, 2 ; 2 uses
   %i.fm = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv.next.i112
   %i.fn = load ptr, ptr %i.fm, align 8, !tbaa !11 ; 2 uses
   %.not.i113 = icmp eq ptr %i.fn, null
   br i1 %.not.i113, label %get_xml_attr.exit93.thread, label %.lr.ph.i110, !llvm.loop !55
 
-get_xml_attr.exit115:                             ; preds = %.lr.ph.i110.tail
+get_xml_attr.exit115:                             ; preds = %sub_2139
   %i.fo = load ptr, ptr @E, align 8, !tbaa !36
   %i.fp = and i64 %indvars.iv.i111, 4294967294
   %i.fq = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.fp

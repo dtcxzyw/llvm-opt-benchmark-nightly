@@ -202,30 +202,22 @@ bb.o:                                             ; preds = %.lr.ph84
 sub_0:                                            ; preds = %bb.o, %.lr.ph84
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !163 ; 2 uses
-  %i.al = load i8, ptr %i.ak, align 1             ; 2 uses
-  %2 = zext i8 %i.al to i32
-  %3 = sub nsw i32 61, %2
+  %i.al = load i8, ptr %i.ak, align 1
   %.not86 = icmp eq i8 %i.al, 61
-  br i1 %.not86, label %sub_1, label %.tail
+  br i1 %.not86, label %sub_1, label %bb.p
 
 sub_1:                                            ; preds = %sub_0
   %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 1
   %i.an = load i8, ptr %i.am, align 1
-  %4 = zext i8 %i.an to i32
-  %5 = sub nsw i32 0, %4
-  br label %.tail
+  %2 = icmp eq i8 %i.an, 0
+  br i1 %2, label %bb.q, label %bb.p
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %6 = phi i32 [ %3, %sub_0 ], [ %5, %sub_1 ]
-  %.not = icmp eq i32 %6, 0
-  br i1 %.not, label %bb.q, label %bb.p
-
-bb.p:                                             ; preds = %.tail
+bb.p:                                             ; preds = %sub_0, %sub_1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(78) @errortext, ptr noundef nonnull align 1 dereferenceable(78) @.str.2, i64 78, i1 false)
   call void @error(ptr noundef nonnull @errortext, i32 noundef 300) #13
   br label %bb.q
 
-bb.q:                                             ; preds = %bb.p, %.tail
+bb.q:                                             ; preds = %bb.p, %sub_1
   %i.ao = load i32, ptr %i.c, align 4, !tbaa !7
   %.not72 = icmp eq i32 %i.ao, 0                  ; 3 uses
   %i.ap = sext i32 %i.ag to i64                   ; 3 uses

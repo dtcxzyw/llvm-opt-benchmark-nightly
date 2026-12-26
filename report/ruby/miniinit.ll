@@ -172,65 +172,44 @@ bb.a:
   ]
 
 sub_0:                                            ; preds = %bb.a
-  %i.b = load i8, ptr %0, align 1                 ; 3 uses
-  %3 = zext i8 %i.b to i32                        ; 2 uses
-  %4 = sub nsw i32 97, %3
-  %.not198 = icmp eq i8 %i.b, 97
-  br i1 %.not198, label %sub_1, label %.tail
+  %i.b = load i8, ptr %0, align 1
+  switch i8 %i.b, label %.critedge125 [
+    i8 97, label %sub_1
+    i8 100, label %sub_1186
+  ]
 
 sub_1:                                            ; preds = %sub_0
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.d = load i8, ptr %i.c, align 1               ; 2 uses
-  %5 = zext i8 %i.d to i32
-  %6 = sub nsw i32 115, %5
+  %i.d = load i8, ptr %i.c, align 1
   %.not199 = icmp eq i8 %i.d, 115
-  br i1 %.not199, label %sub_2, label %.tail
+  br i1 %.not199, label %sub_2, label %.critedge125
 
 sub_2:                                            ; preds = %sub_1
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.f = load i8, ptr %i.e, align 1
-  %7 = zext i8 %i.f to i32
-  %8 = sub nsw i32 116, %7
-  br label %.tail
+  %3 = icmp eq i8 %i.f, 116
+  br i1 %3, label %bb.b, label %.critedge125
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %9 = phi i32 [ %4, %sub_0 ], [ %6, %sub_1 ], [ %8, %sub_2 ]
-  %10 = icmp eq i32 %9, 0
-  br i1 %10, label %bb.b, label %sub_0185
-
-bb.b:                                             ; preds = %.tail
+bb.b:                                             ; preds = %sub_2
   %i.g = tail call i64 @rb_usascii_str_new_static(ptr noundef nonnull @prelude_name0, i64 noundef 14) #8
   store i64 %i.g, ptr %1, align 8, !tbaa !72
   store i32 19, ptr %2, align 4, !tbaa !10
   %i.h = tail call i64 @rb_utf8_str_new_static(ptr noundef nonnull @prelude_code0, i64 noundef 2666) #8
   br label %.critedge125
 
-sub_0185:                                         ; preds = %.tail
-  %11 = sub nsw i32 100, %3
-  %.not200 = icmp eq i8 %i.b, 100
-  br i1 %.not200, label %sub_1186, label %.tail184
-
-sub_1186:                                         ; preds = %sub_0185
+sub_1186:                                         ; preds = %sub_0
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.j = load i8, ptr %i.i, align 1               ; 2 uses
-  %12 = zext i8 %i.j to i32
-  %13 = sub nsw i32 105, %12
+  %i.j = load i8, ptr %i.i, align 1
   %.not201 = icmp eq i8 %i.j, 105
-  br i1 %.not201, label %sub_2187, label %.tail184
+  br i1 %.not201, label %sub_2187, label %.critedge125
 
 sub_2187:                                         ; preds = %sub_1186
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.l = load i8, ptr %i.k, align 1
-  %14 = zext i8 %i.l to i32
-  %15 = sub nsw i32 114, %14
-  br label %.tail184
+  %4 = icmp eq i8 %i.l, 114
+  br i1 %4, label %bb.c, label %.critedge125
 
-.tail184:                                         ; preds = %sub_0185, %sub_1186, %sub_2187
-  %16 = phi i32 [ %11, %sub_0185 ], [ %13, %sub_1186 ], [ %15, %sub_2187 ]
-  %17 = icmp eq i32 %16, 0
-  br i1 %17, label %bb.c, label %.critedge125
-
-bb.c:                                             ; preds = %.tail184
+bb.c:                                             ; preds = %sub_2187
   %i.m = tail call i64 @rb_usascii_str_new_static(ptr noundef nonnull @prelude_name1, i64 noundef 14) #8
   store i64 %i.m, ptr %1, align 8, !tbaa !72
   store i32 158, ptr %2, align 4, !tbaa !10
@@ -238,9 +217,11 @@ bb.c:                                             ; preds = %.tail184
   br label %.critedge125
 
 sub_0190:                                         ; preds = %bb.a
-  %i.o = load i8, ptr %0, align 1                 ; 3 uses
-  %.not = icmp eq i8 %i.o, 103
-  br i1 %.not, label %.tail189.thread, label %sub_0194
+  %i.o = load i8, ptr %0, align 1
+  switch i8 %i.o, label %.critedge125 [
+    i8 103, label %.tail189.thread
+    i8 105, label %sub_1195
+  ]
 
 .tail189.thread:                                  ; preds = %sub_0190
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 1
@@ -267,25 +248,13 @@ bb.f:                                             ; preds = %bb.e
   %i.x = tail call i64 @rb_utf8_str_new_static(ptr noundef nonnull @prelude_code3, i64 noundef 2741) #8
   br label %.critedge125
 
-sub_0194:                                         ; preds = %sub_0190
-  %18 = zext i8 %i.o to i32
-  %19 = sub nsw i32 105, %18
-  %.not197 = icmp eq i8 %i.o, 105
-  br i1 %.not197, label %sub_1195, label %.tail193
-
-sub_1195:                                         ; preds = %sub_0194
+sub_1195:                                         ; preds = %sub_0190
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.z = load i8, ptr %i.y, align 1
-  %20 = zext i8 %i.z to i32
-  %21 = sub nsw i32 111, %20
-  br label %.tail193
+  %5 = icmp eq i8 %i.z, 111
+  br i1 %5, label %bb.g, label %.critedge125
 
-.tail193:                                         ; preds = %sub_0194, %sub_1195
-  %22 = phi i32 [ %19, %sub_0194 ], [ %21, %sub_1195 ]
-  %23 = icmp eq i32 %22, 0
-  br i1 %23, label %bb.g, label %.critedge125
-
-bb.g:                                             ; preds = %.tail193
+bb.g:                                             ; preds = %sub_1195
   %i.aa = tail call i64 @rb_usascii_str_new_static(ptr noundef nonnull @prelude_name4, i64 noundef 13) #8
   store i64 %i.aa, ptr %1, align 8, !tbaa !72
   store i32 1, ptr %2, align 4, !tbaa !10
@@ -535,8 +504,8 @@ bb.ap:                                            ; preds = %bb.ao
   %i.dc = tail call i64 @rb_utf8_str_new_static(ptr noundef nonnull @prelude_code23, i64 noundef 9299) #8
   br label %.critedge125
 
-.critedge125:                                     ; preds = %.thread241, %bb.al, %bb.aj, %bb.x, %bb.t, %.thread151.thread214, %.tail189.thread, %.tail193, %.tail184, %bb.ao, %bb.ap, %bb.an, %bb.am, %bb.ak, %bb.ah, %bb.ae, %bb.ac, %bb.aa, %bb.z, %bb.y, %bb.w, %bb.u, %bb.s, %bb.q, %bb.p, %bb.n, %bb.l, %bb.j, %bb.h, %bb.g, %bb.f, %bb.d, %bb.c, %bb.b
-  %.0 = phi i64 [ %i.h, %bb.b ], [ %i.n, %bb.c ], [ %i.t, %bb.d ], [ %i.x, %bb.f ], [ %i.ab, %bb.g ], [ %i.af, %bb.h ], [ %i.aj, %bb.j ], [ %i.an, %bb.l ], [ %i.ar, %bb.n ], [ %i.av, %bb.p ], [ %i.az, %bb.q ], [ %i.bd, %bb.s ], [ %i.bh, %bb.u ], [ %i.bl, %bb.w ], [ %i.bp, %bb.y ], [ %i.bt, %bb.z ], [ %i.bx, %bb.aa ], [ %i.cd, %bb.ac ], [ %i.ch, %bb.ae ], [ %i.cl, %bb.ah ], [ %i.cp, %bb.ak ], [ %i.cu, %bb.am ], [ %i.cy, %bb.an ], [ %i.dc, %bb.ap ], [ 4, %bb.aj ], [ 4, %bb.ao ], [ 4, %.tail184 ], [ 4, %.tail193 ], [ 4, %.tail189.thread ], [ 4, %.thread151.thread214 ], [ 4, %bb.t ], [ 4, %bb.x ], [ 4, %bb.al ], [ 4, %.thread241 ]
+.critedge125:                                     ; preds = %.thread241, %bb.al, %bb.aj, %sub_0190, %sub_0, %bb.x, %bb.t, %.thread151.thread214, %.tail189.thread, %sub_2, %sub_1, %sub_1186, %sub_1195, %sub_2187, %bb.ao, %bb.ap, %bb.an, %bb.am, %bb.ak, %bb.ah, %bb.ae, %bb.ac, %bb.aa, %bb.z, %bb.y, %bb.w, %bb.u, %bb.s, %bb.q, %bb.p, %bb.n, %bb.l, %bb.j, %bb.h, %bb.g, %bb.f, %bb.d, %bb.c, %bb.b
+  %.0 = phi i64 [ %i.h, %bb.b ], [ %i.n, %bb.c ], [ %i.t, %bb.d ], [ %i.x, %bb.f ], [ %i.ab, %bb.g ], [ %i.af, %bb.h ], [ %i.aj, %bb.j ], [ %i.an, %bb.l ], [ %i.ar, %bb.n ], [ %i.av, %bb.p ], [ %i.az, %bb.q ], [ %i.bd, %bb.s ], [ %i.bh, %bb.u ], [ %i.bl, %bb.w ], [ %i.bp, %bb.y ], [ %i.bt, %bb.z ], [ %i.bx, %bb.aa ], [ %i.cd, %bb.ac ], [ %i.ch, %bb.ae ], [ %i.cl, %bb.ah ], [ %i.cp, %bb.ak ], [ %i.cu, %bb.am ], [ %i.cy, %bb.an ], [ %i.dc, %bb.ap ], [ 4, %bb.aj ], [ 4, %bb.ao ], [ 4, %sub_2187 ], [ 4, %sub_1195 ], [ 4, %.tail189.thread ], [ 4, %sub_2 ], [ 4, %sub_0 ], [ 4, %sub_1186 ], [ 4, %sub_1 ], [ 4, %sub_0190 ], [ 4, %.thread151.thread214 ], [ 4, %bb.t ], [ 4, %bb.x ], [ 4, %bb.al ], [ 4, %.thread241 ]
   ret i64 %.0
 }
 

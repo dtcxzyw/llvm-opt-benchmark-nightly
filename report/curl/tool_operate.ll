@@ -204,26 +204,18 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not96, label %bb.d, label %sub_0
 
 sub_0:                                            ; preds = %bb.c
-  %i.q = load i8, ptr %i.p, align 1               ; 2 uses
-  %7 = zext i8 %i.q to i32
-  %8 = sub nsw i32 45, %7
+  %i.q = load i8, ptr %i.p, align 1
   %.not128 = icmp eq i8 %i.q, 45
-  br i1 %.not128, label %sub_1, label %.tail
+  br i1 %.not128, label %sub_1, label %.thread142
 
 sub_1:                                            ; preds = %sub_0
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 1
   %i.s = load i8, ptr %i.r, align 1
-  %9 = zext i8 %i.s to i32
-  %10 = sub nsw i32 0, %9
-  br label %.tail
+  %7 = icmp eq i8 %i.s, 0
+  br i1 %7, label %bb.d, label %.thread142
 
-.tail:                                            ; preds = %sub_0, %sub_1
-  %11 = phi i32 [ %8, %sub_0 ], [ %10, %sub_1 ]
-  %.not97 = icmp eq i32 %11, 0
-  br i1 %.not97, label %bb.d, label %.thread142
-
-bb.d:                                             ; preds = %._crit_edge133, %.tail, %bb.c
-  %i.t = phi ptr [ %.pre135, %._crit_edge133 ], [ %i.p, %.tail ], [ null, %bb.c ]
+bb.d:                                             ; preds = %._crit_edge133, %sub_1, %bb.c
+  %i.t = phi ptr [ %.pre135, %._crit_edge133 ], [ %i.p, %sub_1 ], [ null, %bb.c ]
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 368
   store ptr %i.t, ptr %i.v, align 8, !tbaa !60
@@ -270,7 +262,7 @@ bb.k:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   br label %bb.x
 
-.thread142:                                       ; preds = %.tail, %bb.e
+.thread142:                                       ; preds = %sub_0, %sub_1, %bb.e
   %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.c, i64 88 ; 3 uses
   %i.ad = tail call zeroext i1 @glob_inuse(ptr noundef nonnull %i.ac) #15

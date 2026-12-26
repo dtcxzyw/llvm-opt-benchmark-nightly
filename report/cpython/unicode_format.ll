@@ -94,7 +94,7 @@ switch.lookup:                                    ; preds = %bb.a
   %switch.gep251 = getelementptr inbounds nuw i8, ptr @switch.table._PyUnicode_FormatLong.11, i64 %i.e
   %switch.load252 = load i8, ptr %switch.gep251, align 1, !range !103
   %switch.ext253 = zext nneg i8 %switch.load252 to i32 ; 2 uses
-  %i.f = tail call ptr @PyNumber_ToBase(ptr noundef %0, i32 noundef %switch.ext) #7 ; 15 uses
+  %i.f = tail call ptr @PyNumber_ToBase(ptr noundef %0, i32 noundef %switch.ext) #7 ; 14 uses
   store ptr %i.f, ptr %i.a, align 8, !tbaa !57
   %.not = icmp eq ptr %i.f, null
   br i1 %.not, label %Py_DECREF.exit109.thread, label %bb.c
@@ -109,16 +109,11 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i112, label %bb.e, label %Py_DECREF.exit113
 
 bb.e:                                             ; preds = %bb.d
-  %i.g = add nsw i32 %.val, -1                    ; 2 uses
+  %i.g = add nsw i32 %.val, -1
   store i32 %i.g, ptr %i.f, align 8, !tbaa !59
-  %4 = icmp eq i32 %i.g, 0
-  br i1 %4, label %5, label %Py_DECREF.exit113
-
-5:                                                ; preds = %bb.e
-  tail call void @_Py_Dealloc(ptr noundef nonnull %i.f) #7
   br label %Py_DECREF.exit113
 
-Py_DECREF.exit113:                                ; preds = %bb.d, %bb.e, %5
+Py_DECREF.exit113:                                ; preds = %bb.e, %bb.d
   tail call void @_PyErr_BadInternalCall(ptr noundef nonnull @.str.1, i32 noundef 237) #7
   br label %Py_DECREF.exit109.thread
 

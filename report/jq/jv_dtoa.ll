@@ -205,7 +205,7 @@ Balloc.exit.i:                                    ; preds = %bb.cs, %bb.cr
   %.111267 = phi i32 [ %.111269, %bb.cr ], [ %.111268, %bb.cs ]
   %.24541264 = phi i32 [ %.24541266, %bb.cr ], [ %.24541265, %bb.cs ] ; 3 uses
   %.64611261 = phi i32 [ %.64611263, %bb.cr ], [ %.64611262, %bb.cs ] ; 4 uses
-  %.24811258 = phi i32 [ %.24811260, %bb.cr ], [ %.24811259, %bb.cs ] ; 3 uses
+  %.24811258 = phi i32 [ %.24811260, %bb.cr ], [ %.24811259, %bb.cs ] ; 4 uses
   %.0.i.i = phi ptr [ %i.pd, %bb.cr ], [ %i.pk, %bb.cs ] ; 5 uses
   %i.pn = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 20
   %i.po = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 16
@@ -270,12 +270,10 @@ s2b.exit:                                         ; preds = %.lr.ph45.i, %bb.cx
   %i.ql = getelementptr inbounds nuw i8, ptr %.231.lcssa.i, i64 16
   %i.qm = getelementptr inbounds nuw i8, ptr %.231.lcssa.i, i64 20
   %i.qn = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
-  %i.qo = icmp sgt i32 %.24811258, -1             ; 2 uses
+  %i.qo = icmp sgt i32 %.24811258, -1             ; 3 uses
   %i.qp = sub nsw i32 0, %.24811258
-  %.0494 = select i1 %i.qo, i32 0, i32 %i.qp      ; 3 uses
   %.0490 = select i1 %i.qo, i32 %.24811258, i32 0 ; 3 uses
   %.1492 = add i32 %.0490, %.sroa.47706.1
-  %.not552 = icmp eq i32 %.0494, 0
   %i.qq = icmp sgt i32 %.0490, 0
   %i.qr = icmp sgt i32 %i.lm, %.64611261          ; 6 uses
   %i.qs = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 14 uses
@@ -283,6 +281,7 @@ s2b.exit:                                         ; preds = %.lr.ph45.i, %bb.cx
   %i.qu = icmp eq i32 %i.lm, %.64611261
   %.not1129 = xor i1 %i.qt, true
   %or.cond44.not774 = and i1 %i.qu, %.not1129
+  %4 = select i1 %i.qo, i32 0, i32 %.24811258
   br label %Bfree.exit662
 
 Bfree.exit662:                                    ; preds = %Bfree.exit662.backedge, %s2b.exit
@@ -355,7 +354,7 @@ i2b.exit:                                         ; preds = %bb.db, %bb.dc
   %i.ry = load i32, ptr %i.e, align 4, !tbaa !27  ; 4 uses
   %i.rz = icmp sgt i32 %i.ry, -1                  ; 2 uses
   %i.sa = select i1 %i.rz, i32 %i.ry, i32 0
-  %.1496 = add nuw nsw i32 %i.sa, %.0494          ; 3 uses
+  %.14961396 = sub i32 %i.sa, %4                  ; 3 uses
   %i.sb = select i1 %i.rz, i32 0, i32 %i.ry
   %i.sc = sub nsw i32 %i.ry, %.sroa.47706.1
   %i.sd = load i32, ptr %i.f, align 4, !tbaa !27  ; 2 uses
@@ -387,19 +386,19 @@ bb.dh:                                            ; preds = %bb.df, %bb.de, %bb.
   %.6468 = phi i32 [ %i.si, %bb.de ], [ %i.si, %bb.dg ], [ %i.sf, %i2b.exit ], [ %i.si, %bb.df ] ; 2 uses
   %.0388 = phi i32 [ %i.sk, %bb.de ], [ 1, %bb.dg ], [ 1, %i2b.exit ], [ 1, %bb.df ]
   %.0387 = phi i32 [ 0, %bb.de ], [ %i.sn, %bb.dg ], [ 0, %i2b.exit ], [ 2146435072, %bb.df ] ; 2 uses
-  %i.so = add nsw i32 %.6468, %.1496              ; 2 uses
+  %i.so = add nsw i32 %.6468, %.14961396          ; 2 uses
   %i.sp = sub i32 %.1492, %i.sb
   %i.sq = add i32 %i.sp, %.6468                   ; 2 uses
   %i.sr = tail call i32 @llvm.smin.i32(i32 %i.so, i32 %i.sq)
-  %spec.select580 = tail call i32 @llvm.smin.i32(i32 %i.sr, i32 %.1496)
+  %spec.select580 = tail call i32 @llvm.smin.i32(i32 %i.sr, i32 %.14961396)
   %i.ss = tail call i32 @llvm.smax.i32(i32 %spec.select580, i32 0) ; 3 uses
   %.2497 = sub nsw i32 %i.so, %i.ss               ; 2 uses
   %.2493 = sub nsw i32 %i.sq, %i.ss               ; 2 uses
-  %.0489 = sub nsw i32 %.1496, %i.ss              ; 2 uses
-  br i1 %.not552, label %Bfree.exit624, label %bb.di
+  %.0489 = sub nsw i32 %.14961396, %i.ss          ; 2 uses
+  br i1 %i.qo, label %Bfree.exit624, label %bb.di
 
 bb.di:                                            ; preds = %bb.dh
-  %i.st = tail call fastcc ptr @pow5mult(ptr noundef nonnull %0, ptr noundef nonnull %.0.i.i622, i32 noundef %.0494) ; 4 uses
+  %i.st = tail call fastcc ptr @pow5mult(ptr noundef nonnull %0, ptr noundef nonnull %.0.i.i622, i32 noundef %i.qp) ; 4 uses
   %i.su = tail call fastcc ptr @mult(ptr noundef nonnull %0, ptr noundef %i.st, ptr noundef %i.rp) ; 3 uses
   %.not.i623 = icmp eq ptr %i.rp, null
   br i1 %.not.i623, label %Bfree.exit624, label %bb.dj

@@ -205,25 +205,17 @@ sub_1112.i:                                       ; preds = %sub_0111.i
   %i.ey = load i64, ptr %i.b, align 8, !tbaa !131
   call void @set_commit_buffer(ptr noundef nonnull %i.ce, ptr noundef nonnull %i.cm, ptr noundef %i.ex, i64 noundef %i.ey) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #20
-  %i.ez = load i8, ptr %i.cd, align 1             ; 2 uses
-  %11 = zext i8 %i.ez to i32
-  %12 = sub nsw i32 45, %11
+  %i.ez = load i8, ptr %i.cd, align 1
   %.not118.i = icmp eq i8 %i.ez, 45
-  br i1 %.not118.i, label %sub_1.i, label %.tail.i
+  br i1 %.not118.i, label %sub_1.i, label %bb.ax
 
 sub_1.i:                                          ; preds = %.tail110.i
   %i.fa = getelementptr inbounds nuw i8, ptr %i.cd, i64 1
   %i.fb = load i8, ptr %i.fa, align 1
-  %13 = zext i8 %i.fb to i32
-  %14 = sub nsw i32 0, %13
-  br label %.tail.i
+  %11 = icmp eq i8 %i.fb, 0
+  br i1 %11, label %bb.bi, label %bb.ax
 
-.tail.i:                                          ; preds = %sub_1.i, %.tail110.i
-  %15 = phi i32 [ %12, %.tail110.i ], [ %14, %sub_1.i ]
-  %.not87.i = icmp eq i32 %15, 0
-  br i1 %.not87.i, label %bb.bi, label %bb.ax
-
-bb.ax:                                            ; preds = %.tail.i
+bb.ax:                                            ; preds = %sub_1.i, %.tail110.i
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #20
@@ -322,7 +314,7 @@ bb.bh:                                            ; preds = %canon_mode.exit.thr
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #20
   br label %bb.bk
 
-bb.bi:                                            ; preds = %.tail.i
+bb.bi:                                            ; preds = %sub_1.i
   %i.ge = call i64 @strbuf_read(ptr noundef nonnull %6, i32 noundef 0, i64 noundef 0) #20
   %i.gf = icmp slt i64 %i.ge, 0
   br i1 %i.gf, label %bb.bj, label %bb.bk

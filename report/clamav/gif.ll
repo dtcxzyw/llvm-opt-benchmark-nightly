@@ -83,37 +83,27 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.am
 
 sub_0:                                            ; preds = %bb.c
-  %i.i = load i8, ptr %i.g, align 1               ; 2 uses
-  %3 = zext i8 %i.i to i32
-  %4 = sub nsw i32 71, %3
+  %i.i = load i8, ptr %i.g, align 1
   %.not298 = icmp eq i8 %i.i, 71
-  br i1 %.not298, label %sub_1, label %.tail
+  br i1 %.not298, label %sub_1, label %bb.e
 
 sub_1:                                            ; preds = %sub_0
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 1
-  %i.k = load i8, ptr %i.j, align 1               ; 2 uses
-  %5 = zext i8 %i.k to i32
-  %6 = sub nsw i32 73, %5
+  %i.k = load i8, ptr %i.j, align 1
   %.not299 = icmp eq i8 %i.k, 73
-  br i1 %.not299, label %sub_2, label %.tail
+  br i1 %.not299, label %sub_2, label %bb.e
 
 sub_2:                                            ; preds = %sub_1
   %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 2
   %i.m = load i8, ptr %i.l, align 1
-  %7 = zext i8 %i.m to i32
-  %8 = sub nsw i32 70, %7
-  br label %.tail
+  %3 = icmp eq i8 %i.m, 70
+  br i1 %3, label %bb.f, label %bb.e
 
-.tail:                                            ; preds = %sub_0, %sub_1, %sub_2
-  %9 = phi i32 [ %4, %sub_0 ], [ %6, %sub_1 ], [ %8, %sub_2 ]
-  %.not = icmp eq i32 %9, 0
-  br i1 %.not, label %bb.f, label %bb.e
-
-bb.e:                                             ; preds = %.tail
+bb.e:                                             ; preds = %sub_1, %sub_0, %sub_2
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.4) #4
   br label %bb.am
 
-bb.f:                                             ; preds = %.tail
+bb.f:                                             ; preds = %sub_2
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 88 ; 13 uses
   %i.o = load i64, ptr %i.n, align 8, !tbaa !29   ; 2 uses
   %or.cond = icmp ult i64 %i.o, 4
