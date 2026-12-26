@@ -205,7 +205,7 @@ bb.ag:                                            ; preds = %.lr.ph143
 bb.ah:                                            ; preds = %._crit_edge144
   %i.nw = add nsw i64 %i.ma, -1
   %i.nx = mul i64 %i.nw, %i.ma
-  %i.ny = lshr i64 %i.nx, 1
+  %i.ny = lshr exact i64 %i.nx, 1
   %.not55 = icmp eq i64 %.046.lcssa, %i.ny
   br i1 %.not55, label %bb.ai, label %.loopexit123
 

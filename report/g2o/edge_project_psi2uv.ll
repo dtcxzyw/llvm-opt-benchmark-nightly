@@ -205,7 +205,7 @@ bb.a:
   %i.a = zext i1 %4 to i8
   %i.b = add nsw i32 %3, -1
   %i.c = mul nsw i32 %i.b, %3
-  %5 = sdiv i32 %i.c, 2
+  %5 = ashr exact i32 %i.c, 1
   %i.d = add nsw i32 %5, %2                       ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 240
   %i.f = sext i32 %i.d to i64

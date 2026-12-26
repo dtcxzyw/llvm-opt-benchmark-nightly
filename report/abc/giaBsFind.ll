@@ -204,8 +204,8 @@ declare noundef i32 @printf(ptr noundef readonly captures(none), ...) local_unna
 define i32 @genetic_subset_selection(i32 noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, ptr nofree noundef readonly captures(none) %5, ptr nofree noundef writeonly captures(address_is_null) %6, ptr nofree noundef writeonly captures(address_is_null) %7, ptr noundef %8) local_unnamed_addr #4 {
 bb.a:
   %i.a = add nsw i32 %2, -1
-  %i.b = mul nsw i32 %i.a, %2                     ; 2 uses
-  %9 = sdiv i32 %i.b, 2                           ; 3 uses
+  %i.b = mul nsw i32 %i.a, %2
+  %9 = ashr exact i32 %i.b, 1                     ; 4 uses
   %i.c = add nsw i32 %1, 2                        ; 6 uses
   %i.d = mul nsw i32 %9, %i.c
   %i.e = sext i32 %i.d to i64
@@ -224,7 +224,7 @@ bb.a:
   %i.r = sext i32 %i.q to i64
   %i.s = shl nsw i64 %i.r, 2
   %i.t = tail call noalias ptr @malloc(i64 noundef %i.s) #23 ; 4 uses
-  %i.u = icmp sgt i32 %i.b, 1
+  %i.u = icmp sgt i32 %9, 0
   br i1 %i.u, label %.lr.ph, label %.._crit_edge_crit_edge
 
 .._crit_edge_crit_edge:                           ; preds = %bb.a
@@ -627,7 +627,7 @@ Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
   %i.m = add nsw i32 %3, -1
   %i.n = mul i32 %i.m, %3
   %i.o = mul i32 %i.n, %i.l
-  %8 = sdiv i32 %i.o, 2
+  %8 = ashr exact i32 %i.o, 1
   %i.p = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.10, i32 noundef %i.k, i32 noundef %8, i32 noundef %i.l) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #22
   %i.q = call i32 @clock_gettime(i32 noundef 1, ptr noundef nonnull %6) #22

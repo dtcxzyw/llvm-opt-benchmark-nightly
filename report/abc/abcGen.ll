@@ -205,8 +205,8 @@ Abc_Base10Log.exit:                               ; preds = %.lr.ph.i, %bb.a
   %fputc = tail call i32 @fputc(i32 10, ptr %i.a) ; 0 uses
   %fwrite48 = tail call i64 @fwrite(ptr nonnull @.str.31, i64 8, i64 1, ptr %i.a) ; 0 uses
   %i.l = add nsw i32 %1, -1                       ; 2 uses
-  %i.m = mul nsw i32 %i.l, %1                     ; 2 uses
-  %2 = sdiv i32 %i.m, 2                           ; 4 uses
+  %i.m = mul nsw i32 %i.l, %1
+  %2 = ashr exact i32 %i.m, 1                     ; 5 uses
   %i.n = icmp ult i32 %2, 2
   br i1 %i.n, label %Abc_Base10Log.exit61, label %.lr.ph.preheader.i55
 
@@ -224,7 +224,7 @@ Abc_Base10Log.exit:                               ; preds = %.lr.ph.i, %bb.a
 
 Abc_Base10Log.exit61:                             ; preds = %.lr.ph.i56, %._crit_edge
   %.09.i60 = phi i32 [ %2, %._crit_edge ], [ %i.q, %.lr.ph.i56 ] ; 2 uses
-  %i.r = icmp sgt i32 %i.m, 1
+  %i.r = icmp sgt i32 %2, 0
   br i1 %i.r, label %.lr.ph65, label %._crit_edge66
 
 .lr.ph65:                                         ; preds = %Abc_Base10Log.exit61, %.lr.ph65
@@ -627,9 +627,9 @@ bb.a:
   %i.a = alloca [10 x [10 x i8]], align 16        ; 12 uses
   %i.b = alloca [100 x [2 x i8]], align 16        ; 10 uses
   %i.c = add nsw i32 %1, -1
-  %i.d = mul nsw i32 %i.c, %1                     ; 2 uses
-  %2 = lshr i32 %i.d, 1
-  %i.e = icmp slt i32 %i.d, 12
+  %i.d = mul nsw i32 %i.c, %1
+  %2 = ashr exact i32 %i.d, 1                     ; 2 uses
+  %i.e = icmp slt i32 %2, 6
   %i.f = add nsw i32 %2, -5
   %i.g = shl nuw i32 1, %i.f
   %i.h = select i1 %i.e, i32 1, i32 %i.g
