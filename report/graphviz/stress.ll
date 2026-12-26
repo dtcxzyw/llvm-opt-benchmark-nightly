@@ -205,11 +205,10 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define hidden noalias noundef ptr @circuitModel(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = add nsw i32 %1, 1
-  %i.b = mul nsw i32 %i.a, %1                     ; 3 uses
-  %2 = sdiv i32 %i.b, 2
+  %i.b = mul nsw i32 %i.a, %1                     ; 2 uses
+  %2 = ashr exact i32 %i.b, 1                     ; 2 uses
   %i.c = sext i32 %2 to i64                       ; 3 uses
-  %.off = add i32 %i.b, 1
-  %.not.i = icmp ult i32 %.off, 3
+  %.not.i = icmp eq i32 %i.b, 0
   br i1 %.not.i, label %.thread.i, label %bb.b
 
 .thread.i:                                        ; preds = %bb.a
@@ -217,7 +216,7 @@ bb.a:
   br label %gv_calloc.exit
 
 bb.b:                                             ; preds = %bb.a
-  %mul.ov.i = icmp slt i32 %i.b, -1
+  %mul.ov.i = icmp slt i32 %2, 0
   br i1 %mul.ov.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -590,11 +589,10 @@ bb.g:                                             ; preds = %._crit_edge49, %bb.
 define internal fastcc noalias noundef ptr @compute_weighted_apsp_packed(ptr noundef %0, i32 noundef %1) unnamed_addr #0 {
 bb.a:
   %i.a = add nsw i32 %1, 1
-  %i.b = mul nsw i32 %i.a, %1                     ; 3 uses
-  %2 = sdiv i32 %i.b, 2
+  %i.b = mul nsw i32 %i.a, %1                     ; 2 uses
+  %2 = ashr exact i32 %i.b, 1                     ; 2 uses
   %i.c = sext i32 %2 to i64                       ; 3 uses
-  %.off = add i32 %i.b, 1
-  %.not.i = icmp ult i32 %.off, 3
+  %.not.i = icmp eq i32 %i.b, 0
   br i1 %.not.i, label %.thread.i, label %bb.b
 
 .thread.i:                                        ; preds = %bb.a
@@ -602,7 +600,7 @@ bb.a:
   br label %gv_calloc.exit
 
 bb.b:                                             ; preds = %bb.a
-  %mul.ov.i = icmp slt i32 %i.b, -1
+  %mul.ov.i = icmp slt i32 %2, 0
   br i1 %mul.ov.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -700,11 +698,10 @@ declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly ca
 define hidden noalias noundef ptr @compute_apsp_packed(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = add nsw i32 %1, 1
-  %i.b = mul nsw i32 %i.a, %1                     ; 3 uses
-  %2 = sdiv i32 %i.b, 2
+  %i.b = mul nsw i32 %i.a, %1                     ; 2 uses
+  %2 = ashr exact i32 %i.b, 1                     ; 2 uses
   %i.c = sext i32 %2 to i64                       ; 3 uses
-  %.off = add i32 %i.b, 1
-  %.not.i = icmp ult i32 %.off, 3
+  %.not.i = icmp eq i32 %i.b, 0
   br i1 %.not.i, label %.thread.i, label %bb.b
 
 .thread.i:                                        ; preds = %bb.a
@@ -712,7 +709,7 @@ bb.a:
   br label %gv_calloc.exit
 
 bb.b:                                             ; preds = %bb.a
-  %mul.ov.i = icmp slt i32 %i.b, -1
+  %mul.ov.i = icmp slt i32 %2, 0
   br i1 %mul.ov.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -1115,8 +1112,8 @@ scalar.ph890:                                     ; preds = %scalar.ph890.prehea
   %i.acu = fmul nnan float %i.acr, %i.act
   %i.acv = fmul nnan float %i.acu, 5.000000e-01
   %i.acw = add nsw i32 %1, 1
-  %i.acx = mul nsw i32 %i.acw, %1                 ; 3 uses
-  %8 = sdiv i32 %i.acx, 2                         ; 4 uses
+  %i.acx = mul nsw i32 %i.acw, %1                 ; 2 uses
+  %8 = ashr exact i32 %i.acx, 1                   ; 5 uses
   %i.acy = icmp eq i32 %i.e, 2                    ; 3 uses
   br i1 %i.acy, label %bb.df, label %bb.dg
 
@@ -1477,8 +1474,7 @@ gv_calloc.exit467:                                ; preds = %.thread.i466, %gv_c
   %i.ahh = phi ptr [ %i.aha, %.thread.i466 ], [ %i.agv, %gv_calloc.exit462 ] ; 11 uses
   %i.ahi = phi ptr [ %i.ahb, %.thread.i466 ], [ %i.ahc, %gv_calloc.exit462 ] ; 30 uses
   %i.ahj = sext i32 %8 to i64                     ; 3 uses
-  %.off = add i32 %i.acx, 1
-  %.not.i468 = icmp ult i32 %.off, 3
+  %.not.i468 = icmp eq i32 %i.acx, 0
   br i1 %.not.i468, label %.thread.i471, label %bb.dy
 
 .thread.i471:                                     ; preds = %gv_calloc.exit467
@@ -1486,7 +1482,7 @@ gv_calloc.exit467:                                ; preds = %.thread.i466, %gv_c
   br label %gv_calloc.exit472
 
 bb.dy:                                            ; preds = %gv_calloc.exit467
-  %mul.ov.i470 = icmp slt i32 %i.acx, -1
+  %mul.ov.i470 = icmp slt i32 %8, 0
   br i1 %mul.ov.i470, label %bb.dz, label %bb.ea
 
 bb.dz:                                            ; preds = %bb.dy

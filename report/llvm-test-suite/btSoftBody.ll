@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.q
 ; Function Attrs: uwtable
 define dso_local void @_ZN10btSoftBody6refineEPNS_10ImplicitFnEfb(ptr noundef nonnull align 8 dereferenceable(1496) %0, ptr noundef %1, float noundef %2, i1 noundef zeroext %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !672 {
 bb.a:
-  %.sroa.7.i418 = alloca <{ [2 x ptr], float, i8, [3 x i8], float, float, float, %class.btVector3, [4 x i8] }>, align 8 ; 4 uses
+  %.sroa.7.i417 = alloca <{ [2 x ptr], float, i8, [3 x i8], float, float, float, %class.btVector3, [4 x i8] }>, align 8 ; 4 uses
   %4 = alloca %"struct.btSoftBody::Link", align 8 ; 4 uses
   %.sroa.7.i = alloca { [3 x ptr], %class.btVector3, float, ptr }, align 8 ; 5 uses
   %5 = alloca %class.btVector3, align 8           ; 5 uses
@@ -221,21 +221,20 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 820 ; 5 uses
   %i.d = load i32, ptr %i.c, align 4, !tbaa !180  ; 13 uses
   %i.e = add nsw i32 %i.d, 1
-  %i.f = mul nsw i32 %i.e, %i.d                   ; 3 uses
-  %i.g = icmp sgt i32 %i.f, 1
+  %i.f = mul nsw i32 %i.e, %i.d
+  %9 = ashr exact i32 %i.f, 1                     ; 3 uses
+  %i.g = icmp sgt i32 %9, 0
   br i1 %i.g, label %.lr.ph.i.i.i.a, label %_ZN11btSymMatrixIiEC2EiRKi.exit
 
 .lr.ph.i.i.i.a:                                   ; preds = %bb.a
-  %9 = lshr i32 %i.f, 1                           ; 2 uses
-  %10 = shl nuw i32 %9, 2
-  %i.h = zext i32 %10 to i64
-  %11 = tail call noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %i.h, i32 noundef 16) ; 4 uses
-  %wide.trip.count.i.i.i = zext nneg i32 %9 to i64 ; 3 uses
-  %min.iters.check = icmp ult i32 %i.f, 16
+  %i.h = zext nneg i32 %9 to i64                  ; 4 uses
+  %10 = shl nuw nsw i64 %i.h, 2
+  %11 = tail call noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %10, i32 noundef 16) ; 4 uses
+  %min.iters.check = icmp ult i32 %9, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.a
-  %n.vec = and i64 %wide.trip.count.i.i.i, 1073741816 ; 3 uses
+  %n.vec = and i64 %i.h, 2147483640               ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -249,7 +248,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.k, label %middle.block, label %vector.body, !llvm.loop !669
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i.i.i
+  %cmp.n = icmp eq i64 %n.vec, %i.h
   br i1 %cmp.n, label %_ZN11btSymMatrixIiEC2EiRKi.exit, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph.i.i.i.a, %middle.block
@@ -261,7 +260,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.l = getelementptr inbounds nuw [4 x i8], ptr %11, i64 %indvars.iv.i.i.i
   store i32 -2, ptr %i.l, align 4, !tbaa !7
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
+  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %i.h
   br i1 %exitcond.not.i.i.i, label %_ZN11btSymMatrixIiEC2EiRKi.exit, label %scalar.ph, !llvm.loop !670
 
 common.resume:                                    ; preds = %_ZN20btAlignedObjectArrayIiED2Ev.exit409.thread764, %_ZN20btAlignedObjectArrayIiED2Ev.exit409
@@ -380,7 +379,7 @@ bb.h:                                             ; preds = %.lr.ph556, %bb.h
   %spec.select5.i.i = tail call i32 @llvm.smax.i32(i32 %i.bm, i32 %i.bs) ; 2 uses
   %i.bt = add nsw i32 %spec.select5.i.i, 1
   %i.bu = mul nsw i32 %i.bt, %spec.select5.i.i
-  %12 = sdiv i32 %i.bu, 2
+  %12 = ashr exact i32 %i.bu, 1
   %i.bv = add nsw i32 %12, %spec.select.i.i
   %i.bw = sext i32 %i.bv to i64
   %i.bx = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.bw
@@ -422,7 +421,7 @@ bb.i:                                             ; preds = %.lr.ph558, %bb.i
   %spec.select5.i.i330 = tail call i32 @llvm.smax.i32(i32 %i.cm, i32 %i.cs) ; 2 uses
   %i.ct = add nsw i32 %spec.select5.i.i330, 1
   %i.cu = mul nsw i32 %i.ct, %spec.select5.i.i330
-  %13 = sdiv i32 %i.cu, 2
+  %13 = ashr exact i32 %i.cu, 1
   %i.cv = add nsw i32 %13, %spec.select.i.i329
   %i.cw = sext i32 %i.cv to i64
   %i.cx = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.cw
@@ -437,7 +436,7 @@ bb.i:                                             ; preds = %.lr.ph558, %bb.i
   %spec.select5.i.i332 = tail call i32 @llvm.smax.i32(i32 %i.cs, i32 %i.dd) ; 2 uses
   %i.de = add nsw i32 %spec.select5.i.i332, 1
   %i.df = mul nsw i32 %i.de, %spec.select5.i.i332
-  %14 = sdiv i32 %i.df, 2
+  %14 = ashr exact i32 %i.df, 1
   %i.dg = add nsw i32 %14, %spec.select.i.i331
   %i.dh = sext i32 %i.dg to i64
   %i.di = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.dh
@@ -446,7 +445,7 @@ bb.i:                                             ; preds = %.lr.ph558, %bb.i
   %spec.select5.i.i334 = tail call i32 @llvm.smax.i32(i32 %i.dd, i32 %i.cm) ; 2 uses
   %i.dj = add nsw i32 %spec.select5.i.i334, 1
   %i.dk = mul nsw i32 %i.dj, %spec.select5.i.i334
-  %15 = sdiv i32 %i.dk, 2
+  %15 = ashr exact i32 %i.dk, 1
   %i.dl = add nsw i32 %15, %spec.select.i.i333
   %i.dm = sext i32 %i.dl to i64
   %i.dn = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.dm
@@ -478,7 +477,7 @@ bb.k:                                             ; preds = %.lr.ph561, %_ZL13Im
   %indvars.iv.next624 = add nuw nsw i64 %indvars.iv623, 1 ; 2 uses
   %i.ds = add nuw i64 %indvars.iv623, 1
   %i.dt = mul i64 %i.ds, %indvars.iv623
-  %i.du = lshr i64 %i.dt, 1
+  %i.du = lshr exact i64 %i.dt, 1
   %i.dv = and i64 %i.du, 2147483647
   %gep = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %i.dv ; 2 uses
   %i.dw = load i32, ptr %gep, align 4, !tbaa !7
@@ -750,7 +749,7 @@ bb.ad:                                            ; preds = %bb.ac
   %spec.select5.i.i349 = call i32 @llvm.smax.i32(i32 %i.ir, i32 %i.ix) ; 2 uses
   %i.ja = add nsw i32 %spec.select5.i.i349, 1
   %i.jb = mul nsw i32 %i.ja, %spec.select5.i.i349
-  %16 = sdiv i32 %i.jb, 2
+  %16 = ashr exact i32 %i.jb, 1
   %i.jc = add nsw i32 %16, %spec.select.i.i348
   %i.jd = sext i32 %i.jc to i64
   %i.je = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.jd
@@ -838,7 +837,7 @@ bb.ai:                                            ; preds = %bb.ah
   %spec.select5.i.i351 = call i32 @llvm.smax.i32(i32 %i.ky, i32 %i.km) ; 2 uses
   %i.lb = add nsw i32 %spec.select5.i.i351, 1
   %i.lc = mul nsw i32 %i.lb, %spec.select5.i.i351
-  %17 = sdiv i32 %i.lc, 2
+  %17 = ashr exact i32 %i.lc, 1
   %i.ld = add nsw i32 %17, %spec.select.i.i350
   %i.le = sext i32 %i.ld to i64
   %i.lf = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.le
@@ -1037,7 +1036,7 @@ bb.av:                                            ; preds = %_ZN20btAlignedObjec
   %i.oe = load ptr, ptr %i.a, align 8, !tbaa !179 ; 2 uses
   %i.of = getelementptr inbounds nuw [120 x i8], ptr %i.oe, i64 %i.no ; 4 uses
   %i.og = getelementptr inbounds [120 x i8], ptr %i.oe, i64 %i.nf ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.i418)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.i417)
   %i.oh = load atomic i8, ptr @_ZGVZL14ZeroInitializeIN10btSoftBody4LinkEEvRT_E9zerodummy acquire, align 8
   %i.oi = icmp eq i8 %i.oh, 0
   br i1 %i.oi, label %bb.aw, label %_ZL14ZeroInitializeIN10btSoftBody4LinkEEvRT_.exit.i, !prof !261
@@ -1055,7 +1054,7 @@ bb.ax:                                            ; preds = %bb.aw
 
 _ZL14ZeroInitializeIN10btSoftBody4LinkEEvRT_.exit.i: ; preds = %bb.ax, %bb.aw, %bb.av
   %.sroa.0.0.copyload6.i = load ptr, ptr @_ZZL14ZeroInitializeIN10btSoftBody4LinkEEvRT_E9zerodummy, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(52) %.sroa.7.i418, ptr noundef nonnull align 8 dereferenceable(52) getelementptr inbounds nuw (i8, ptr @_ZZL14ZeroInitializeIN10btSoftBody4LinkEEvRT_E9zerodummy, i64 16), i64 52, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(52) %.sroa.7.i417, ptr noundef nonnull align 8 dereferenceable(52) getelementptr inbounds nuw (i8, ptr @_ZZL14ZeroInitializeIN10btSoftBody4LinkEEvRT_E9zerodummy, i64 16), i64 52, i1 false)
   %.not.i = icmp eq ptr %i.od, null
   br i1 %.not.i, label %bb.ay, label %bb.az
 
@@ -1177,11 +1176,11 @@ bb.bg:                                            ; preds = %_ZN20btAlignedObjec
   %.sroa.6.0..sroa_idx.i421 = getelementptr inbounds nuw i8, ptr %i.pp, i64 8
   store ptr %.sroa.6.0.i419, ptr %.sroa.6.0..sroa_idx.i421, align 8
   %.sroa.7.0..sroa_idx.i422 = getelementptr inbounds nuw i8, ptr %i.pp, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.7.0..sroa_idx.i422, ptr noundef nonnull align 8 dereferenceable(56) %.sroa.7.i418, i64 56, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.7.0..sroa_idx.i422, ptr noundef nonnull align 8 dereferenceable(56) %.sroa.7.i417, i64 56, i1 false)
   %i.pq = load i32, ptr %i.m, align 4, !tbaa !184
   %i.pr = add nsw i32 %i.pq, 1                    ; 2 uses
   store i32 %i.pr, ptr %i.m, align 4, !tbaa !184
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7.i418)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7.i417)
   %i.ps = load ptr, ptr %i.ih, align 8, !tbaa !183
   %i.pt = sext i32 %i.pr to i64
   %i.pu = getelementptr [72 x i8], ptr %i.ps, i64 %i.pt ; 3 uses
@@ -1225,7 +1224,7 @@ bb.bh:                                            ; preds = %.thread
   %spec.select5.i.i351.1 = call i32 @llvm.smax.i32(i32 %i.km, i32 %i.ks) ; 2 uses
   %i.qs = add nsw i32 %spec.select5.i.i351.1, 1
   %i.qt = mul nsw i32 %i.qs, %spec.select5.i.i351.1
-  %18 = sdiv i32 %i.qt, 2
+  %18 = ashr exact i32 %i.qt, 1
   %i.qu = add nsw i32 %18, %spec.select.i.i350.1
   %i.qv = sext i32 %i.qu to i64
   %i.qw = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.qv
@@ -1243,7 +1242,7 @@ bb.bi:                                            ; preds = %.thread.1
   %spec.select5.i.i351.2 = call i32 @llvm.smax.i32(i32 %i.ks, i32 %i.ky) ; 2 uses
   %i.ra = add nsw i32 %spec.select5.i.i351.2, 1
   %i.rb = mul nsw i32 %i.ra, %spec.select5.i.i351.2
-  %19 = sdiv i32 %i.rb, 2
+  %19 = ashr exact i32 %i.rb, 1
   %i.rc = add nsw i32 %19, %spec.select.i.i350.2
   %i.rd = sext i32 %i.rc to i64
   %i.re = getelementptr inbounds [4 x i8], ptr %.sroa.8481.0, i64 %i.rd

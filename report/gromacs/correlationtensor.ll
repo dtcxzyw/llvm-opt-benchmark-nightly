@@ -204,7 +204,7 @@ bb.a:
 
 _ZNSt6vectorIN3gmx20CorrelationBlockData9CoordDataESaIS2_EE17_S_check_init_lenEmRKS3_.exit.i: ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false), !tbaa !46
-  %.not.i.i.i.i = icmp eq i32 %1, 0
+  %.not.i.i.i.i = icmp eq i32 %1, 0               ; 2 uses
   br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIN3gmx20CorrelationBlockData9CoordDataESaIS2_EEC2EmRKS3_.exit.thread.i, label %.lr.ph.preheader.i.i.i.i.i
 
 _ZNSt12_Vector_baseIN3gmx20CorrelationBlockData9CoordDataESaIS2_EEC2EmRKS3_.exit.thread.i: ; preds = %_ZNSt6vectorIN3gmx20CorrelationBlockData9CoordDataESaIS2_EE17_S_check_init_lenEmRKS3_.exit.i
@@ -230,11 +230,10 @@ _ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %.lr.ph.prehead
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.l = add nuw nsw i32 %1, 1
   %i.m = mul nuw nsw i32 %i.l, %1
-  %i.n = lshr i32 %i.m, 1                         ; 2 uses
+  %i.n = lshr exact i32 %i.m, 1
   %i.o = zext nneg i32 %i.n to i64                ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !54
-  %.not.i.i.i.i9 = icmp eq i32 %i.n, 0
-  br i1 %.not.i.i.i.i9, label %_ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_.exit.thread.i, label %bb.b
+  br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_.exit.thread.i, label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i
   %i.p = shl nuw nsw i64 %i.o, 3
