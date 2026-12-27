@@ -205,42 +205,46 @@ begin_hunk_0_@_ZN30btCompoundCompoundLeafCallback7ProcessEPK10btDbvtNodeS2_:bb.a
   %i.fe = load <2 x float>, ptr %i.dq, align 4, !tbaa !57
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
   call void @llvm.experimental.noalias.scope.decl(metadata !160)
-  %12 = load float, ptr %i.ds, align 4, !tbaa !81, !noalias !161 ; 2 uses
-  %13 = load float, ptr %i.dt, align 4, !tbaa !81, !noalias !161 ; 2 uses
-  %14 = load float, ptr %i.dv, align 4, !tbaa !81, !noalias !161 ; 2 uses
-  %i.ff = load float, ptr %i.dw, align 4, !tbaa !81, !noalias !161 ; 2 uses
-  %i.fg = load <2 x float>, ptr %i.du, align 4, !tbaa !81, !noalias !161 ; 3 uses
-  %i.fh = load float, ptr %i.dy, align 4, !tbaa !81, !noalias !161 ; 2 uses
-  %15 = load float, ptr %i.dz, align 4, !tbaa !81, !noalias !161 ; 2 uses
-  %i.fi = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %13, i64 0
-  %16 = insertelement <4 x float> %i.fi, float %i.ff, i64 1
-  %17 = insertelement <4 x float> %16, float %15, i64 2 ; 2 uses
-  %i.fj = fmul <4 x float> %i.ek, %17
-  %i.fk = insertelement <4 x float> <float poison, float poison, float poison, float 0.000000e+00>, float %12, i64 0
-  %18 = insertelement <4 x float> %i.fk, float %14, i64 1
-  %19 = insertelement <4 x float> %18, float %i.fh, i64 2 ; 2 uses
-  %i.fl = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %19, <4 x float> %i.em, <4 x float> %i.fj)
+  %12 = load <2 x float>, ptr %i.ds, align 4, !tbaa !81, !noalias !161 ; 3 uses
+  %13 = load <2 x float>, ptr %i.dt, align 4, !tbaa !81, !noalias !161 ; 3 uses
+  %14 = load <2 x float>, ptr %i.du, align 4, !tbaa !81, !noalias !161 ; 3 uses
+  %15 = load <2 x float>, ptr %i.dv, align 4, !tbaa !81, !noalias !161 ; 3 uses
+  %i.ff = load float, ptr %i.dy, align 4, !tbaa !81, !noalias !161
+  %i.fg = load <2 x float>, ptr %i.dw, align 4, !tbaa !81, !noalias !161 ; 3 uses
+  %i.fh = load float, ptr %i.dz, align 4, !tbaa !81, !noalias !161
+  %16 = shufflevector <2 x float> %13, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.fi = insertelement <4 x float> %16, float 1.000000e+00, i64 3
+  %17 = shufflevector <2 x float> %i.fg, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
+  %18 = shufflevector <4 x float> %i.fi, <4 x float> %17, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
+  %i.fj = fmul <4 x float> %i.ek, %18
+  %19 = shufflevector <2 x float> %12, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.fk = insertelement <4 x float> %19, float 0.000000e+00, i64 3
+  %20 = shufflevector <2 x float> %15, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
+  %21 = shufflevector <4 x float> %i.fk, <4 x float> %20, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
+  %i.fl = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %21, <4 x float> %i.em, <4 x float> %i.fj)
   %i.fm = load <2 x float>, ptr %i.dx, align 4, !tbaa !81, !noalias !161 ; 4 uses
-  %i.fn = shufflevector <2 x float> %i.fg, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.fn = shufflevector <2 x float> %14, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.fo = insertelement <4 x float> %i.fn, float 0.000000e+00, i64 3
   %i.fp = shufflevector <2 x float> %i.fm, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.fq = shufflevector <4 x float> %i.fo, <4 x float> %i.fp, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
   %i.fr = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.fq, <4 x float> %i.en, <4 x float> %i.fl)
-  %20 = fmul <4 x float> %i.eq, %17
-  %21 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %19, <4 x float> %i.es, <4 x float> %20)
-  %i.fs = shufflevector <2 x float> %i.fg, <2 x float> %i.fm, <4 x i32> <i32 0, i32 2, i32 3, i32 poison>
+  %22 = shufflevector <2 x float> %13, <2 x float> %i.fg, <4 x i32> <i32 0, i32 2, i32 3, i32 poison>
+  %23 = insertelement <4 x float> %22, float 1.000000e+00, i64 3
+  %24 = fmul <4 x float> %i.eq, %23
+  %i.fs = shufflevector <2 x float> %12, <2 x float> %15, <4 x i32> <i32 0, i32 2, i32 3, i32 poison>
   %i.ft = insertelement <4 x float> %i.fs, float 0.000000e+00, i64 3
-  %i.fu = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ft, <4 x float> %i.et, <4 x float> %21)
-  %22 = insertelement <2 x float> poison, float %13, i64 0
-  %23 = insertelement <2 x float> %22, float %i.ff, i64 1
-  %24 = fmul <2 x float> %i.fa, %23
-  %25 = insertelement <2 x float> poison, float %12, i64 0
-  %26 = insertelement <2 x float> %25, float %14, i64 1
-  %i.fv = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %26, <2 x float> %i.fb, <2 x float> %24)
-  %i.fw = shufflevector <2 x float> %i.fg, <2 x float> %i.fm, <2 x i32> <i32 0, i32 2>
+  %i.fu = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ft, <4 x float> %i.es, <4 x float> %24)
+  %25 = shufflevector <2 x float> %14, <2 x float> %i.fm, <4 x i32> <i32 0, i32 2, i32 3, i32 poison>
+  %26 = insertelement <4 x float> %25, float 0.000000e+00, i64 3
+  %27 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %26, <4 x float> %i.et, <4 x float> %i.fu)
+  %28 = shufflevector <2 x float> %13, <2 x float> %i.fg, <2 x i32> <i32 0, i32 2>
+  %29 = fmul <2 x float> %i.fa, %28
+  %30 = shufflevector <2 x float> %12, <2 x float> %15, <2 x i32> <i32 0, i32 2>
+  %i.fv = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %30, <2 x float> %i.fb, <2 x float> %29)
+  %i.fw = shufflevector <2 x float> %14, <2 x float> %i.fm, <2 x i32> <i32 0, i32 2>
   %i.fx = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.fw, <2 x float> %i.fd, <2 x float> %i.fv)
-  %i.fy = fmul float %.sroa.13.32.copyload, %15
-  %i.fz = call float @llvm.fmuladd.f32(float %i.fh, float %i.ef, float %i.fy)
+  %i.fy = fmul float %.sroa.13.32.copyload, %i.fh
+  %i.fz = call float @llvm.fmuladd.f32(float %i.ff, float %i.ef, float %i.fy)
   %i.ga = load <2 x float>, ptr %i.ea, align 4, !tbaa !81, !noalias !160 ; 2 uses
   %i.gb = load float, ptr %i.eb, align 4, !tbaa !81, !noalias !160 ; 2 uses
   %i.gc = insertelement <4 x float> %i.eg, float %i.fz, i64 0
@@ -262,7 +266,7 @@ begin_hunk_0_@_ZN30btCompoundCompoundLeafCallback7ProcessEPK10btDbvtNodeS2_:bb.a
   %i.gs = fadd float %.sroa.18.48.copyload, %i.gq
   %.sroa.3.12.vec.insert.i4.i.i65 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.gs, i64 0
   store <4 x float> %i.fr, ptr %5, align 16, !tbaa !57, !alias.scope !160
-  store <4 x float> %i.fu, ptr %i.eo, align 16, !tbaa !57, !alias.scope !160
+  store <4 x float> %27, ptr %i.eo, align 16, !tbaa !57, !alias.scope !160
   store <2 x float> %i.fx, ptr %i.eu, align 16, !tbaa !57, !alias.scope !160
   %.sroa.15.32..sroa_idx.i73 = getelementptr inbounds nuw i8, ptr %5, i64 40
   %i.gt = extractelement <4 x float> %i.gi, i64 0
