@@ -205,46 +205,41 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #4
 define hidden noundef zeroext i1 @_ZNK2cv10OctreeNode14isPointInBoundERKNS_7Point3_IfEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(360) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(12) %1) local_unnamed_addr #6 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 156
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 160
+  %2 = load float, ptr %i.a, align 8, !tbaa !53   ; 2 uses
+  %3 = tail call noundef float @llvm.fabs.f32(float %2) ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 4
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 156
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.e = load double, ptr %i.d, align 8, !tbaa !46
-  %4 = load <2 x float>, ptr %1, align 4, !tbaa !47 ; 3 uses
-  %5 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %4) ; 2 uses
-  %6 = load <2 x float>, ptr %i.a, align 8, !tbaa !47 ; 3 uses
-  %7 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %6) ; 2 uses
-  %8 = fcmp olt <2 x float> %5, %7
-  %9 = select <2 x i1> %8, <2 x float> %7, <2 x float> %5
-  %10 = shufflevector <2 x float> %9, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %11 = shufflevector <2 x float> %6, <2 x float> %4, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
-  %12 = fptrunc double %i.e to float
-  %13 = insertelement <4 x float> poison, float %12, i64 0
-  %14 = shufflevector <2 x float> %4, <2 x float> %6, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
-  %i.f = load <2 x float>, ptr %2, align 4, !tbaa !47 ; 2 uses
-  %15 = load float, ptr %i.b, align 4, !tbaa !53
-  %16 = tail call noundef float @llvm.fabs.f32(float %15) ; 2 uses
-  %17 = load <2 x float>, ptr %3, align 4, !tbaa !47 ; 2 uses
-  %18 = load float, ptr %i.c, align 8, !tbaa !54
-  %19 = tail call noundef float @llvm.fabs.f32(float %18) ; 2 uses
-  %20 = fcmp olt float %16, %19
-  %.sroa.speculated = select i1 %20, float %19, float %16
-  %21 = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %.sroa.speculated, i64 2
-  %22 = shufflevector <4 x float> %10, <4 x float> %21, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %23 = fmul <4 x float> %22, <float f0x34000000, float f0x34000000, float f0x34000000, float -0.000000e+00> ; 3 uses
-  %24 = shufflevector <4 x float> %23, <4 x float> poison, <2 x i32> <i32 1, i32 2>
-  %25 = fadd <2 x float> %i.f, %24
-  %26 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %27 = shufflevector <4 x float> %11, <4 x float> %26, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
-  %i.g = fadd <4 x float> %27, %23
-  %28 = shufflevector <4 x float> %13, <4 x float> %23, <4 x i32> <i32 0, i32 0, i32 0, i32 4>
-  %29 = fadd <4 x float> %i.g, %28
-  %30 = shufflevector <2 x float> %i.f, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %31 = shufflevector <4 x float> %14, <4 x float> %30, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
-  %32 = fcmp ole <4 x float> %31, %29
-  %i.h = fcmp oge <2 x float> %25, %17            ; 2 uses
-  %i.i = freeze <4 x i1> %32
+  %4 = load float, ptr %1, align 4, !tbaa !54     ; 2 uses
+  %5 = tail call noundef float @llvm.fabs.f32(float %4) ; 2 uses
+  %6 = fcmp olt float %5, %3
+  %.sroa.speculated36 = select i1 %6, float %3, float %5
+  %7 = load <2 x float>, ptr %i.b, align 4, !tbaa !47 ; 3 uses
+  %8 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %7) ; 2 uses
+  %i.f = load <2 x float>, ptr %i.c, align 4, !tbaa !47 ; 3 uses
+  %9 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.f) ; 2 uses
+  %10 = fcmp olt <2 x float> %8, %9
+  %11 = select <2 x i1> %10, <2 x float> %9, <2 x float> %8
+  %12 = insertelement <4 x float> <float poison, float poison, float 1.000000e+00, float poison>, float %.sroa.speculated36, i64 3
+  %13 = shufflevector <2 x float> %11, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %14 = shufflevector <4 x float> %13, <4 x float> %12, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %15 = fmul <4 x float> %14, <float f0x34000000, float f0x34000000, float -0.000000e+00, float f0x34000000> ; 3 uses
+  %16 = shufflevector <2 x float> %i.f, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %17 = insertelement <4 x float> %16, float %4, i64 2
+  %18 = insertelement <4 x float> %17, float %2, i64 3 ; 2 uses
+  %19 = fadd <4 x float> %18, %15
+  %20 = fptrunc double %i.e to float
+  %21 = insertelement <4 x float> poison, float %20, i64 0
+  %22 = shufflevector <4 x float> %21, <4 x float> %15, <4 x i32> <i32 0, i32 0, i32 7, i32 0>
+  %i.g = fadd <4 x float> %19, %22
+  %23 = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %24 = shufflevector <4 x float> %23, <4 x float> %18, <4 x i32> <i32 0, i32 1, i32 7, i32 6>
+  %25 = fcmp ole <4 x float> %24, %i.g
+  %26 = shufflevector <4 x float> %15, <4 x float> poison, <2 x i32> <i32 0, i32 1>
+  %27 = fadd <2 x float> %7, %26
+  %i.h = fcmp oge <2 x float> %27, %i.f           ; 2 uses
+  %i.i = freeze <4 x i1> %25
   %i.j = bitcast <4 x i1> %i.i to i4
   %i.k = icmp eq i4 %i.j, -1
   %i.l = extractelement <2 x i1> %i.h, i64 0
@@ -647,7 +642,7 @@ _ZN2cv3Mat2atINS_7Point3_IfEEEERT_i.exit100:      ; preds = %bb.cq, %bb.cs, %bb.
 
 bb.cw:                                            ; preds = %_ZN2cv3Mat2atINS_7Point3_IfEEEERT_i.exit
   store <2 x float> zeroinitializer, ptr %21, align 8, !tbaa !47
-  store float 0.000000e+00, ptr %i.gx, align 8, !tbaa !53
+  store float 0.000000e+00, ptr %i.gx, align 8, !tbaa !88
   br label %bb.cx
 
 bb.cx:                                            ; preds = %bb.cw, %_ZN2cv3Mat2atINS_7Point3_IfEEEERT_i.exit100
@@ -1050,7 +1045,7 @@ _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2IPN2cv10OctreeNodeEEET_.ex
   store i32 1, ptr %i.aa, align 4, !tbaa !40
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt15_Sp_counted_ptrIPN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.s, align 8, !tbaa !42
   %i.ab = getelementptr inbounds nuw i8, ptr %i.s, i64 16
-  store ptr %i.h, ptr %i.ab, align 8, !tbaa !89
+  store ptr %i.h, ptr %i.ab, align 8, !tbaa !90
   store ptr %i.h, ptr %0, align 8, !tbaa !52
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !37 ; 2 uses
@@ -1169,52 +1164,58 @@ bb.t:                                             ; preds = %_ZN9__gnu_cxx27__ex
 _ZNSt12__shared_ptrIN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.t, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.p, %bb.a
   %i.bj = load ptr, ptr %0, align 8, !tbaa !52    ; 8 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 152
+  %4 = load float, ptr %i.bk, align 8, !tbaa !53  ; 3 uses
+  %5 = tail call noundef float @llvm.fabs.f32(float %4) ; 2 uses
   %i.bl = load <2 x float>, ptr %1, align 4, !tbaa !47 ; 5 uses
-  %i.bm = extractelement <2 x float> %i.bl, i64 1
-  %4 = getelementptr inbounds nuw i8, ptr %i.bj, i64 156
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %6 = load float, ptr %5, align 4, !tbaa !53     ; 4 uses
-  %7 = tail call noundef float @llvm.fabs.f32(float %6) ; 2 uses
-  %i.bn = getelementptr inbounds nuw i8, ptr %i.bj, i64 160
-  %i.bo = load float, ptr %i.bn, align 8, !tbaa !54 ; 3 uses
-  %8 = tail call noundef float @llvm.fabs.f32(float %i.bo) ; 2 uses
-  %9 = fcmp olt float %7, %8
-  %.sroa.speculated.i = select i1 %9, float %8, float %7
+  %i.bm = extractelement <2 x float> %i.bl, i64 0 ; 2 uses
+  %6 = tail call noundef float @llvm.fabs.f32(float %i.bm) ; 2 uses
+  %7 = fcmp olt float %6, %5
+  %.sroa.speculated36.i = select i1 %7, float %5, float %6
+  %8 = getelementptr inbounds nuw i8, ptr %i.bj, i64 156
+  %i.bn = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.bo = load float, ptr %i.bn, align 4, !tbaa !88 ; 4 uses
+  %9 = getelementptr inbounds nuw i8, ptr %i.bj, i64 160
+  %10 = fmul float %.sroa.speculated36.i, f0x34000000 ; 2 uses
+  %11 = fadd float %4, %10
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bj, i64 144
   %i.bq = load double, ptr %i.bp, align 8, !tbaa !46
-  %i.br = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bl) ; 2 uses
-  %i.bs = load float, ptr %4, align 4, !tbaa !236
-  %i.bt = load <2 x float>, ptr %i.bk, align 8, !tbaa !47 ; 3 uses
+  %12 = shufflevector <2 x float> %i.bl, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %13 = insertelement <2 x float> %12, float %i.bo, i64 1
+  %i.br = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %13) ; 2 uses
+  %i.bs = load float, ptr %9, align 8, !tbaa !236
+  %i.bt = load <2 x float>, ptr %8, align 4, !tbaa !47 ; 3 uses
   %i.bu = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bt) ; 2 uses
   %i.bv = fcmp olt <2 x float> %i.br, %i.bu
   %i.bw = select <2 x i1> %i.bv, <2 x float> %i.bu, <2 x float> %i.br
-  %10 = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %.sroa.speculated.i, i64 2
-  %11 = shufflevector <2 x float> %i.bw, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %12 = shufflevector <4 x float> %11, <4 x float> %10, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %13 = fmul <4 x float> %12, <float f0x34000000, float f0x34000000, float f0x34000000, float -0.000000e+00> ; 4 uses
-  %14 = extractelement <4 x float> %13, i64 1
-  %i.bx = fadd float %i.bm, %14
-  %15 = extractelement <4 x float> %13, i64 2
-  %16 = fadd float %6, %15
-  %17 = shufflevector <2 x float> %i.bl, <2 x float> %i.bt, <4 x i32> <i32 2, i32 3, i32 poison, i32 0>
-  %18 = insertelement <4 x float> %17, float %i.bo, i64 2
-  %19 = fadd <4 x float> %18, %13
-  %20 = fptrunc double %i.bq to float
-  %i.by = insertelement <4 x float> poison, float %20, i64 0
-  %21 = shufflevector <4 x float> %i.by, <4 x float> %13, <4 x i32> <i32 0, i32 0, i32 0, i32 4>
-  %i.bz = fadd <4 x float> %19, %21
-  %22 = fcmp oge float %i.bx, %i.bs
-  %23 = shufflevector <2 x float> %i.bl, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %i.ca = insertelement <4 x float> %23, float %6, i64 2
+  %14 = fmul <2 x float> %i.bw, splat (float f0x34000000) ; 3 uses
+  %15 = extractelement <2 x float> %14, i64 1
+  %16 = fadd float %i.bo, %15
+  %17 = fadd <2 x float> %i.bt, %14
+  %18 = fptrunc double %i.bq to float             ; 2 uses
+  %i.bx = fadd float %11, %18
+  %19 = insertelement <4 x float> poison, float %10, i64 2
+  %20 = shufflevector <2 x float> %14, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %21 = shufflevector <4 x float> %19, <4 x float> %20, <4 x i32> <i32 poison, i32 poison, i32 2, i32 4>
+  %22 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %23 = shufflevector <4 x float> %22, <4 x float> %21, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %24 = shufflevector <2 x float> %i.bl, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.by = insertelement <4 x float> poison, float %18, i64 0
+  %25 = shufflevector <4 x float> %i.by, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 poison, i32 poison>
+  %26 = shufflevector <4 x float> %24, <4 x float> %25, <4 x i32> <i32 4, i32 5, i32 0, i32 1>
+  %i.bz = fadd <4 x float> %23, %26
+  %27 = shufflevector <2 x float> %i.bl, <2 x float> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
+  %28 = insertelement <4 x float> %27, float %i.bo, i64 1
+  %i.ca = insertelement <4 x float> %28, float %4, i64 2
   %i.cb = shufflevector <2 x float> %i.bt, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
   %i.cc = shufflevector <4 x float> %i.ca, <4 x float> %i.cb, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
   %i.cd = fcmp ole <4 x float> %i.cc, %i.bz
-  %i.ce = fcmp oge float %16, %i.bo
+  %i.ce = fcmp oge float %16, %i.bs
+  %29 = fcmp ole float %i.bm, %i.bx
   %i.cf = freeze <4 x i1> %i.cd
   %i.cg = bitcast <4 x i1> %i.cf to i4
   %i.ch = icmp eq i4 %i.cg, -1
-  %op.rdx = select i1 %i.ch, i1 %22, i1 false
-  %op.rdx153 = select i1 %op.rdx, i1 %i.ce, i1 false
+  %op.rdx = select i1 %i.ch, i1 %i.ce, i1 false
+  %op.rdx153 = select i1 %op.rdx, i1 %29, i1 false
   %i.ci = getelementptr inbounds nuw i8, ptr %i.bj, i64 136
   %i.cj = load i32, ptr %i.ci, align 8, !tbaa !31
   %i.ck = icmp ne i32 %i.cj, 0
@@ -1238,8 +1239,8 @@ bb.u:                                             ; preds = %_ZNSt12__shared_ptr
   %i.cy = tail call double @llvm.floor.f64(double %i.cx)
   %i.cz = fptoui double %i.cy to i64
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.db = load float, ptr %i.da, align 8, !tbaa !90
-  %i.dc = fsub float %6, %i.db
+  %i.db = load float, ptr %i.da, align 8, !tbaa !91
+  %i.dc = fsub float %i.bo, %i.db
   %i.dd = fpext float %i.dc to double
   %i.de = fdiv double %i.dd, %i.cn
   %i.df = tail call double @llvm.floor.f64(double %i.de)
@@ -1312,7 +1313,7 @@ _ZN2cv3PtrINS_10OctreeNodeEEC2ERKS2_.exit:        ; preds = %bb.u, %bb.w, %bb.x
   %i.eu = load <2 x float>, ptr %i.eo, align 8, !tbaa !47
   %i.ev = fadd <2 x float> %i.eu, %i.et
   %i.ew = getelementptr inbounds nuw i8, ptr %i.dt, i64 160
-  %i.ex = load float, ptr %i.ew, align 8, !tbaa !53
+  %i.ex = load float, ptr %i.ew, align 8, !tbaa !88
   %i.ey = fadd float %i.ex, %i.en
   %i.ez = getelementptr inbounds nuw [16 x i8], ptr %i.dt, i64 %i.eg ; 5 uses
   %i.fa = load ptr, ptr %i.ez, align 8, !tbaa !52 ; 2 uses
@@ -1381,7 +1382,7 @@ bb.ae:                                            ; preds = %bb.z
   store i32 1, ptr %i.fv, align 4, !tbaa !40
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt15_Sp_counted_ptrIPN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.fn, align 8, !tbaa !42
   %i.fw = getelementptr inbounds nuw i8, ptr %i.fn, i64 16
-  store ptr %i.fb, ptr %i.fw, align 8, !tbaa !89
+  store ptr %i.fb, ptr %i.fw, align 8, !tbaa !90
   store ptr %i.fb, ptr %i.ez, align 8, !tbaa !52
   %i.fx = getelementptr inbounds nuw i8, ptr %i.ez, i64 8 ; 3 uses
   %i.fy = load ptr, ptr %i.fx, align 8, !tbaa !37 ; 2 uses
@@ -1501,7 +1502,7 @@ _ZNSt12__shared_ptrIN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit65: 
   %i.he = load ptr, ptr %3, align 8, !tbaa !52
   %i.hf = load ptr, ptr %i.ez, align 8, !tbaa !52 ; 2 uses
   %i.hg = getelementptr inbounds nuw i8, ptr %i.hf, i64 128
-  store ptr %i.he, ptr %i.hg, align 8, !tbaa !91
+  store ptr %i.he, ptr %i.hg, align 8, !tbaa !92
   br label %bb.at
 
 bb.at:                                            ; preds = %_ZNSt12__shared_ptrIN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit65, %.lr.ph
@@ -1603,21 +1604,21 @@ _ZN2cv3PtrINS_10OctreeNodeEEaSERKS2_.exit76:      ; preds = %bb.at, %_ZNSt16_Sp_
   store i8 1, ptr %i.im, align 4, !tbaa !33
   %i.in = getelementptr inbounds nuw i8, ptr %i.il, i64 312 ; 2 uses
   %i.io = getelementptr inbounds nuw i8, ptr %i.il, i64 320 ; 4 uses
-  %i.ip = load ptr, ptr %i.io, align 8, !tbaa !92 ; 5 uses
+  %i.ip = load ptr, ptr %i.io, align 8, !tbaa !93 ; 5 uses
   %i.iq = getelementptr inbounds nuw i8, ptr %i.il, i64 328 ; 3 uses
-  %i.ir = load ptr, ptr %i.iq, align 8, !tbaa !93
+  %i.ir = load ptr, ptr %i.iq, align 8, !tbaa !94
   %.not.i77 = icmp eq ptr %i.ip, %i.ir
   br i1 %.not.i77, label %bb.bf, label %bb.be
 
 bb.be:                                            ; preds = %._crit_edge
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.ip, ptr noundef nonnull align 4 dereferenceable(12) %1, i64 12, i1 false), !tbaa.struct !48
-  %i.is = load ptr, ptr %i.io, align 8, !tbaa !92
+  %i.is = load ptr, ptr %i.io, align 8, !tbaa !93
   %i.it = getelementptr inbounds nuw i8, ptr %i.is, i64 12
-  store ptr %i.it, ptr %i.io, align 8, !tbaa !92
+  store ptr %i.it, ptr %i.io, align 8, !tbaa !93
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit
 
 bb.bf:                                            ; preds = %._crit_edge
-  %i.iu = load ptr, ptr %i.in, align 8, !tbaa !94 ; 5 uses
+  %i.iu = load ptr, ptr %i.in, align 8, !tbaa !95 ; 5 uses
   %i.iv = ptrtoint ptr %i.ip to i64
   %i.iw = ptrtoint ptr %i.iu to i64               ; 2 uses
   %i.ix = sub i64 %i.iv, %i.iw                    ; 3 uses
@@ -1659,37 +1660,37 @@ _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i: ; 
   br i1 %.not.i23.i.i, label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i, label %bb.bg
 
 bb.bg:                                            ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i
-  %i.jk = load ptr, ptr %i.iq, align 8, !tbaa !93
+  %i.jk = load ptr, ptr %i.iq, align 8, !tbaa !94
   %i.jl = ptrtoint ptr %i.jk to i64
   %i.jm = sub i64 %i.jl, %i.iw
   tail call void @_ZdlPvm(ptr noundef nonnull %i.iu, i64 noundef %i.jm) #32
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i
 
 _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i: ; preds = %bb.bg, %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i
-  store ptr %i.jf, ptr %i.in, align 8, !tbaa !94
-  store ptr %i.jj, ptr %i.io, align 8, !tbaa !92
+  store ptr %i.jf, ptr %i.in, align 8, !tbaa !95
+  store ptr %i.jj, ptr %i.io, align 8, !tbaa !93
   %i.jn = getelementptr inbounds nuw [12 x i8], ptr %i.jf, i64 %i.jd
-  store ptr %i.jn, ptr %i.iq, align 8, !tbaa !93
+  store ptr %i.jn, ptr %i.iq, align 8, !tbaa !94
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit
 
 _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit: ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i, %bb.be
   %i.jo = getelementptr inbounds nuw i8, ptr %i.il, i64 336 ; 2 uses
   %i.jp = getelementptr inbounds nuw i8, ptr %i.il, i64 344 ; 4 uses
-  %i.jq = load ptr, ptr %i.jp, align 8, !tbaa !92 ; 5 uses
+  %i.jq = load ptr, ptr %i.jp, align 8, !tbaa !93 ; 5 uses
   %i.jr = getelementptr inbounds nuw i8, ptr %i.il, i64 352 ; 3 uses
-  %i.js = load ptr, ptr %i.jr, align 8, !tbaa !93
+  %i.js = load ptr, ptr %i.jr, align 8, !tbaa !94
   %.not.i81 = icmp eq ptr %i.jq, %i.js
   br i1 %.not.i81, label %bb.bi, label %bb.bh
 
 bb.bh:                                            ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.jq, ptr noundef nonnull align 4 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !48
-  %i.jt = load ptr, ptr %i.jp, align 8, !tbaa !92
+  %i.jt = load ptr, ptr %i.jp, align 8, !tbaa !93
   %i.ju = getelementptr inbounds nuw i8, ptr %i.jt, i64 12
-  store ptr %i.ju, ptr %i.jp, align 8, !tbaa !92
+  store ptr %i.ju, ptr %i.jp, align 8, !tbaa !93
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit96
 
 bb.bi:                                            ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit
-  %i.jv = load ptr, ptr %i.jo, align 8, !tbaa !94 ; 5 uses
+  %i.jv = load ptr, ptr %i.jo, align 8, !tbaa !95 ; 5 uses
   %i.jw = ptrtoint ptr %i.jq to i64
   %i.jx = ptrtoint ptr %i.jv to i64               ; 2 uses
   %i.jy = sub i64 %i.jw, %i.jx                    ; 3 uses
@@ -1738,17 +1739,17 @@ _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i90: 
   br i1 %.not.i23.i.i92, label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i93, label %bb.bj
 
 bb.bj:                                            ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i90
-  %i.kl = load ptr, ptr %i.jr, align 8, !tbaa !93
+  %i.kl = load ptr, ptr %i.jr, align 8, !tbaa !94
   %i.km = ptrtoint ptr %i.kl to i64
   %i.kn = sub i64 %i.km, %i.jx
   tail call void @_ZdlPvm(ptr noundef nonnull %i.jv, i64 noundef %i.kn) #32
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i93
 
 _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i93: ; preds = %bb.bj, %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i90
-  store ptr %i.kg, ptr %i.jo, align 8, !tbaa !94
-  store ptr %i.kk, ptr %i.jp, align 8, !tbaa !92
+  store ptr %i.kg, ptr %i.jo, align 8, !tbaa !95
+  store ptr %i.kk, ptr %i.jp, align 8, !tbaa !93
   %i.ko = getelementptr inbounds nuw [12 x i8], ptr %i.kg, i64 %i.ke
-  store ptr %i.ko, ptr %i.jr, align 8, !tbaa !93
+  store ptr %i.ko, ptr %i.jr, align 8, !tbaa !94
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit96
 
 _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE9push_backERKS2_.exit96: ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i93, %bb.bh
@@ -2022,48 +2023,43 @@ bb.a:
 define noundef zeroext i1 @_ZNK2cv6Octree14isPointInBoundERKNS_7Point3_IfEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(12) %1) local_unnamed_addr #18 align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !62
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !52   ; 4 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !52   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 152
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 156
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 160
+  %2 = load float, ptr %i.c, align 8, !tbaa !53   ; 2 uses
+  %3 = tail call noundef float @llvm.fabs.f32(float %2) ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 4
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 156
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 144
   %i.g = load double, ptr %i.f, align 8, !tbaa !46
-  %4 = load <2 x float>, ptr %1, align 4, !tbaa !47 ; 3 uses
-  %5 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %4) ; 2 uses
-  %6 = load <2 x float>, ptr %i.c, align 8, !tbaa !47 ; 3 uses
-  %7 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %6) ; 2 uses
-  %8 = fcmp olt <2 x float> %5, %7
-  %9 = select <2 x i1> %8, <2 x float> %7, <2 x float> %5
-  %10 = shufflevector <2 x float> %9, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %11 = shufflevector <2 x float> %6, <2 x float> %4, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
-  %12 = fptrunc double %i.g to float
-  %13 = insertelement <4 x float> poison, float %12, i64 0
-  %14 = shufflevector <2 x float> %4, <2 x float> %6, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
-  %i.h = load <2 x float>, ptr %2, align 4, !tbaa !47 ; 2 uses
-  %15 = load float, ptr %i.d, align 4, !tbaa !53
-  %16 = tail call noundef float @llvm.fabs.f32(float %15) ; 2 uses
-  %17 = load <2 x float>, ptr %3, align 4, !tbaa !47 ; 2 uses
-  %18 = load float, ptr %i.e, align 8, !tbaa !54
-  %19 = tail call noundef float @llvm.fabs.f32(float %18) ; 2 uses
-  %20 = fcmp olt float %16, %19
-  %.sroa.speculated.i = select i1 %20, float %19, float %16
-  %21 = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %.sroa.speculated.i, i64 2
-  %22 = shufflevector <4 x float> %10, <4 x float> %21, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %23 = fmul <4 x float> %22, <float f0x34000000, float f0x34000000, float f0x34000000, float -0.000000e+00> ; 3 uses
-  %24 = shufflevector <4 x float> %23, <4 x float> poison, <2 x i32> <i32 1, i32 2>
-  %25 = fadd <2 x float> %i.h, %24
-  %26 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %27 = shufflevector <4 x float> %11, <4 x float> %26, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
-  %i.i = fadd <4 x float> %27, %23
-  %28 = shufflevector <4 x float> %13, <4 x float> %23, <4 x i32> <i32 0, i32 0, i32 0, i32 4>
-  %29 = fadd <4 x float> %i.i, %28
-  %30 = shufflevector <2 x float> %i.h, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %31 = shufflevector <4 x float> %14, <4 x float> %30, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
-  %32 = fcmp ole <4 x float> %31, %29
-  %i.j = fcmp oge <2 x float> %25, %17            ; 2 uses
-  %i.k = freeze <4 x i1> %32
+  %4 = load float, ptr %1, align 4, !tbaa !54     ; 2 uses
+  %5 = tail call noundef float @llvm.fabs.f32(float %4) ; 2 uses
+  %6 = fcmp olt float %5, %3
+  %.sroa.speculated36.i = select i1 %6, float %3, float %5
+  %7 = load <2 x float>, ptr %i.d, align 4, !tbaa !47 ; 3 uses
+  %8 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %7) ; 2 uses
+  %i.h = load <2 x float>, ptr %i.e, align 4, !tbaa !47 ; 3 uses
+  %9 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.h) ; 2 uses
+  %10 = fcmp olt <2 x float> %8, %9
+  %11 = select <2 x i1> %10, <2 x float> %9, <2 x float> %8
+  %12 = insertelement <4 x float> <float poison, float poison, float 1.000000e+00, float poison>, float %.sroa.speculated36.i, i64 3
+  %13 = shufflevector <2 x float> %11, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %14 = shufflevector <4 x float> %13, <4 x float> %12, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %15 = fmul <4 x float> %14, <float f0x34000000, float f0x34000000, float -0.000000e+00, float f0x34000000> ; 3 uses
+  %16 = shufflevector <2 x float> %i.h, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %17 = insertelement <4 x float> %16, float %4, i64 2
+  %18 = insertelement <4 x float> %17, float %2, i64 3 ; 2 uses
+  %19 = fadd <4 x float> %18, %15
+  %20 = fptrunc double %i.g to float
+  %21 = insertelement <4 x float> poison, float %20, i64 0
+  %22 = shufflevector <4 x float> %21, <4 x float> %15, <4 x i32> <i32 0, i32 0, i32 7, i32 0>
+  %i.i = fadd <4 x float> %19, %22
+  %23 = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %24 = shufflevector <4 x float> %23, <4 x float> %18, <4 x i32> <i32 0, i32 1, i32 7, i32 6>
+  %25 = fcmp ole <4 x float> %24, %i.i
+  %26 = shufflevector <4 x float> %15, <4 x float> poison, <2 x i32> <i32 0, i32 1>
+  %27 = fadd <2 x float> %7, %26
+  %i.j = fcmp oge <2 x float> %27, %i.h           ; 2 uses
+  %i.k = freeze <4 x i1> %25
   %i.l = bitcast <4 x i1> %i.k to i4
   %i.m = icmp eq i4 %i.l, -1
   %i.n = extractelement <2 x i1> %i.j, i64 0
@@ -2095,9 +2091,9 @@ bb.a:
   %i.q = tail call double @llvm.floor.f64(double %i.p)
   %i.r = fptoui double %i.q to i64
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.t = load float, ptr %i.s, align 4, !tbaa !53
+  %i.t = load float, ptr %i.s, align 4, !tbaa !88
   %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  %i.v = load float, ptr %i.u, align 8, !tbaa !90
+  %i.v = load float, ptr %i.u, align 8, !tbaa !91
   %i.w = fsub float %i.t, %i.v
   %i.x = fpext float %i.w to double
   %i.y = fdiv double %i.x, %i.d
@@ -2250,7 +2246,7 @@ bb.k:                                             ; preds = %.split
 bb.l:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit18.thread.i.i.i.i.i", %.lr.ph.i.i.i.i.i
   %.081.i.i.i.i.i = phi i64 [ %i.cr, %.lr.ph.i.i.i.i.i ], [ %i.fc, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit18.thread.i.i.i.i.i" ] ; 2 uses
   %.sroa.061.080.i.i.i.i.i = phi ptr [ %i.au, %.lr.ph.i.i.i.i.i ], [ %i.fb, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit18.thread.i.i.i.i.i" ] ; 17 uses
-  %i.cu = load float, ptr %.sroa.061.080.i.i.i.i.i, align 4, !tbaa !95
+  %i.cu = load float, ptr %.sroa.061.080.i.i.i.i.i, align 4, !tbaa !54
   %i.cv = fsub float %.sroa.0.0.vec.extract.i.i.i.i.i, %i.cu
   %i.cw = tail call noundef float @llvm.fabs.f32(float %i.cv)
   %i.cx = fcmp olt float %i.cw, f0x3089705F
@@ -2266,7 +2262,7 @@ bb.m:                                             ; preds = %bb.l
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit.i.i.i.i.i": ; preds = %bb.m
   %i.dd = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 8
-  %i.de = load float, ptr %i.dd, align 4, !tbaa !53
+  %i.de = load float, ptr %i.dd, align 4, !tbaa !88
   %i.df = fsub float %.sroa.2.0.copyload, %i.de
   %i.dg = tail call noundef float @llvm.fabs.f32(float %i.df)
   %i.dh = fcmp olt float %i.dg, f0x3089705F
@@ -2274,7 +2270,7 @@ bb.m:                                             ; preds = %bb.l
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit.thread.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit.i.i.i.i.i", %bb.m, %bb.l
   %i.di = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 12
-  %i.dj = load float, ptr %i.di, align 4, !tbaa !95
+  %i.dj = load float, ptr %i.di, align 4, !tbaa !54
   %i.dk = fsub float %.sroa.0.0.vec.extract.i.i.i.i.i, %i.dj
   %i.dl = tail call noundef float @llvm.fabs.f32(float %i.dk)
   %i.dm = fcmp olt float %i.dl, f0x3089705F
@@ -2290,7 +2286,7 @@ bb.n:                                             ; preds = %"_ZN9__gnu_cxx5__op
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit16.i.i.i.i.i": ; preds = %bb.n
   %i.ds = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 20
-  %i.dt = load float, ptr %i.ds, align 4, !tbaa !53
+  %i.dt = load float, ptr %i.ds, align 4, !tbaa !88
   %i.du = fsub float %.sroa.2.0.copyload, %i.dt
   %i.dv = tail call noundef float @llvm.fabs.f32(float %i.du)
   %i.dw = fcmp olt float %i.dv, f0x3089705F
@@ -2298,7 +2294,7 @@ bb.n:                                             ; preds = %"_ZN9__gnu_cxx5__op
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit16.thread.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit16.i.i.i.i.i", %bb.n, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit.thread.i.i.i.i.i"
   %i.dx = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 24
-  %i.dy = load float, ptr %i.dx, align 4, !tbaa !95
+  %i.dy = load float, ptr %i.dx, align 4, !tbaa !54
   %i.dz = fsub float %.sroa.0.0.vec.extract.i.i.i.i.i, %i.dy
   %i.ea = tail call noundef float @llvm.fabs.f32(float %i.dz)
   %i.eb = fcmp olt float %i.ea, f0x3089705F
@@ -2314,7 +2310,7 @@ bb.o:                                             ; preds = %"_ZN9__gnu_cxx5__op
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit17.i.i.i.i.i": ; preds = %bb.o
   %i.eh = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 32
-  %i.ei = load float, ptr %i.eh, align 4, !tbaa !53
+  %i.ei = load float, ptr %i.eh, align 4, !tbaa !88
   %i.ej = fsub float %.sroa.2.0.copyload, %i.ei
   %i.ek = tail call noundef float @llvm.fabs.f32(float %i.ej)
   %i.el = fcmp olt float %i.ek, f0x3089705F
@@ -2322,7 +2318,7 @@ bb.o:                                             ; preds = %"_ZN9__gnu_cxx5__op
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit17.thread.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit17.i.i.i.i.i", %bb.o, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit16.thread.i.i.i.i.i"
   %i.em = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 36
-  %i.en = load float, ptr %i.em, align 4, !tbaa !95
+  %i.en = load float, ptr %i.em, align 4, !tbaa !54
   %i.eo = fsub float %.sroa.0.0.vec.extract.i.i.i.i.i, %i.en
   %i.ep = tail call noundef float @llvm.fabs.f32(float %i.eo)
   %i.eq = fcmp olt float %i.ep, f0x3089705F
@@ -2338,7 +2334,7 @@ bb.p:                                             ; preds = %"_ZN9__gnu_cxx5__op
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit18.i.i.i.i.i": ; preds = %bb.p
   %i.ew = getelementptr inbounds nuw i8, ptr %.sroa.061.080.i.i.i.i.i, i64 44
-  %i.ex = load float, ptr %i.ew, align 4, !tbaa !53
+  %i.ex = load float, ptr %i.ew, align 4, !tbaa !88
   %i.ey = fsub float %.sroa.2.0.copyload, %i.ex
   %i.ez = tail call noundef float @llvm.fabs.f32(float %i.ey)
   %i.fa = fcmp olt float %i.ez, f0x3089705F
@@ -2375,7 +2371,7 @@ bb.p:                                             ; preds = %"_ZN9__gnu_cxx5__op
 
 bb.q:                                             ; preds = %._crit_edge.i.i.i.i.i
   %.sroa.0.0.vec.extract29.i.i.i.i.i = extractelement <2 x float> %.sroa.015.0.copyload, i64 0 ; 2 uses
-  %i.ff = load float, ptr %.sroa.061.0.lcssa.i.i.i.i.i, align 4, !tbaa !95
+  %i.ff = load float, ptr %.sroa.061.0.lcssa.i.i.i.i.i, align 4, !tbaa !54
   %i.fg = fsub float %.sroa.0.0.vec.extract29.i.i.i.i.i, %i.ff
   %i.fh = tail call noundef float @llvm.fabs.f32(float %i.fg)
   %i.fi = fcmp olt float %i.fh, f0x3089705F
@@ -2392,7 +2388,7 @@ bb.r:                                             ; preds = %bb.q
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit19.i.i.i.i.i": ; preds = %bb.r
   %i.fo = getelementptr inbounds nuw i8, ptr %.sroa.061.0.lcssa.i.i.i.i.i, i64 8
-  %i.fp = load float, ptr %i.fo, align 4, !tbaa !53
+  %i.fp = load float, ptr %i.fo, align 4, !tbaa !88
   %i.fq = fsub float %.sroa.2.0.copyload, %i.fp
   %i.fr = tail call noundef float @llvm.fabs.f32(float %i.fq)
   %i.fs = fcmp olt float %i.fr, f0x3089705F
@@ -2405,7 +2401,7 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit19.thread.i.i.i.i.i", %._crit_edge._crit_edge88.i.i.i.i.i
   %.sroa.0.0.vec.extract31.pre-phi.i.i.i.i.i = phi float [ %.pre89.i.i.i.i.i, %._crit_edge._crit_edge88.i.i.i.i.i ], [ %.sroa.0.0.vec.extract29.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit19.thread.i.i.i.i.i" ] ; 2 uses
   %.sroa.061.1.i.i.i.i.i = phi ptr [ %.sroa.061.0.lcssa.i.i.i.i.i, %._crit_edge._crit_edge88.i.i.i.i.i ], [ %i.ft, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit19.thread.i.i.i.i.i" ] ; 5 uses
-  %i.fu = load float, ptr %.sroa.061.1.i.i.i.i.i, align 4, !tbaa !95
+  %i.fu = load float, ptr %.sroa.061.1.i.i.i.i.i, align 4, !tbaa !54
   %i.fv = fsub float %.sroa.0.0.vec.extract31.pre-phi.i.i.i.i.i, %i.fu
   %i.fw = tail call noundef float @llvm.fabs.f32(float %i.fv)
   %i.fx = fcmp olt float %i.fw, f0x3089705F
@@ -2422,7 +2418,7 @@ bb.t:                                             ; preds = %bb.s
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit20.i.i.i.i.i": ; preds = %bb.t
   %i.gd = getelementptr inbounds nuw i8, ptr %.sroa.061.1.i.i.i.i.i, i64 8
-  %i.ge = load float, ptr %i.gd, align 4, !tbaa !53
+  %i.ge = load float, ptr %i.gd, align 4, !tbaa !88
   %i.gf = fsub float %.sroa.2.0.copyload, %i.ge
   %i.gg = tail call noundef float @llvm.fabs.f32(float %i.gf)
   %i.gh = fcmp olt float %i.gg, f0x3089705F
@@ -2435,7 +2431,7 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit20.thread.i.i.i.i.i", %._crit_edge._crit_edge.i.i.i.i.i
   %.sroa.0.0.vec.extract33.pre-phi.i.i.i.i.i = phi float [ %.pre90.i.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i.i ], [ %.sroa.0.0.vec.extract31.pre-phi.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit20.thread.i.i.i.i.i" ]
   %.sroa.061.2.i.i.i.i.i = phi ptr [ %.sroa.061.0.lcssa.i.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i.i ], [ %i.gi, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit20.thread.i.i.i.i.i" ] ; 4 uses
-  %i.gj = load float, ptr %.sroa.061.2.i.i.i.i.i, align 4, !tbaa !95
+  %i.gj = load float, ptr %.sroa.061.2.i.i.i.i.i, align 4, !tbaa !54
   %i.gk = fsub float %.sroa.0.0.vec.extract33.pre-phi.i.i.i.i.i, %i.gj
   %i.gl = tail call noundef float @llvm.fabs.f32(float %i.gk)
   %i.gm = fcmp olt float %i.gl, f0x3089705F
@@ -2452,7 +2448,7 @@ bb.v:                                             ; preds = %bb.u
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZN2cv6Octree11deletePointERKNS2_7Point3_IfEEE3$_0EclINS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbT_.exit21.i.i.i.i.i": ; preds = %bb.v
   %i.gs = getelementptr inbounds nuw i8, ptr %.sroa.061.2.i.i.i.i.i, i64 8
-  %i.gt = load float, ptr %i.gs, align 4, !tbaa !53
+  %i.gt = load float, ptr %i.gs, align 4, !tbaa !88
   %i.gu = fsub float %.sroa.2.0.copyload, %i.gt
   %i.gv = tail call noundef float @llvm.fabs.f32(float %i.gu)
   %i.gw = fcmp olt float %i.gv, f0x3089705F
@@ -2636,9 +2632,9 @@ _ZNSt12__shared_ptrIN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; 
   br i1 %i.jj, label %bb.an, label %.critedge
 
 bb.an:                                            ; preds = %.lr.ph121
-  %i.jk = load float, ptr %1, align 4, !tbaa !95
+  %i.jk = load float, ptr %1, align 4, !tbaa !54
   %i.jl = getelementptr inbounds nuw [12 x i8], ptr %i.je, i64 %.037120 ; 6 uses
-  %i.jm = load float, ptr %i.jl, align 4, !tbaa !95
+  %i.jm = load float, ptr %i.jl, align 4, !tbaa !54
   %i.jn = fsub float %i.jk, %i.jm
   %i.jo = tail call noundef float @llvm.fabs.f32(float %i.jn)
   %i.jp = fcmp olt float %i.jo, f0x3089705F
@@ -2654,9 +2650,9 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %i.jv, label %bb.ap, label %bb.aw
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.jw = load float, ptr %i.s, align 4, !tbaa !53
+  %i.jw = load float, ptr %i.s, align 4, !tbaa !88
   %i.jx = getelementptr inbounds nuw i8, ptr %i.jl, i64 8
-  %i.jy = load float, ptr %i.jx, align 4, !tbaa !53
+  %i.jy = load float, ptr %i.jx, align 4, !tbaa !88
   %i.jz = fsub float %i.jw, %i.jy
   %i.ka = tail call noundef float @llvm.fabs.f32(float %i.jz)
   %i.kb = fcmp olt float %i.ka, f0x3089705F
@@ -2686,9 +2682,9 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.au, %bb.at, %bb.as, %bb.aq
-  %i.kh = load ptr, ptr %i.iz, align 8, !tbaa !92
+  %i.kh = load ptr, ptr %i.iz, align 8, !tbaa !93
   %i.ki = getelementptr inbounds i8, ptr %i.kh, i64 -12 ; 2 uses
-  store ptr %i.ki, ptr %i.iz, align 8, !tbaa !92
+  store ptr %i.ki, ptr %i.iz, align 8, !tbaa !93
   %.pre = load ptr, ptr %i.iy, align 8, !tbaa !34
   br label %bb.ax
 
@@ -2705,7 +2701,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av
 
 ._crit_edge:                                      ; preds = %bb.ax, %.preheader
   %i.kn = getelementptr inbounds nuw i8, ptr %i.ao, i64 128
-  %i.ko = load ptr, ptr %i.kn, align 8, !tbaa !91 ; 2 uses
+  %i.ko = load ptr, ptr %i.kn, align 8, !tbaa !92 ; 2 uses
   %.not124 = icmp eq ptr %i.ko, null
   br i1 %.not124, label %.critedge, label %.lr.ph128
 
@@ -2816,7 +2812,7 @@ bb.bk:                                            ; preds = %bb.bj
 
 .loopexit:                                        ; preds = %bb.bk
   %i.mf = getelementptr inbounds nuw i8, ptr %.034125, i64 128
-  %i.mg = load ptr, ptr %i.mf, align 8, !tbaa !91 ; 2 uses
+  %i.mg = load ptr, ptr %i.mf, align 8, !tbaa !92 ; 2 uses
   %.not = icmp eq ptr %i.mg, null
   br i1 %.not, label %.critedge, label %.lr.ph128, !llvm.loop !251
 
@@ -3168,7 +3164,7 @@ bb.x:                                             ; preds = %_ZN2cv3PtrINS_10Oct
   %i.dp = fptrunc double %i.do to float
   %i.dq = fadd float %i.bt, %i.dp
   %i.dr = getelementptr inbounds nuw i8, ptr %i.df, i64 40
-  %i.ds = load float, ptr %i.dr, align 8, !tbaa !90
+  %i.ds = load float, ptr %i.dr, align 8, !tbaa !91
   %i.dt = fadd float %i.dq, %i.ds                 ; 2 uses
   %.not.i = icmp eq ptr %.sroa.10147.0251, %.sroa.15150.0252
   br i1 %.not.i, label %bb.z, label %bb.y
@@ -3176,7 +3172,7 @@ bb.x:                                             ; preds = %_ZN2cv3PtrINS_10Oct
 bb.y:                                             ; preds = %bb.x
   store <2 x float> %i.dm, ptr %.sroa.10147.0251, align 4, !tbaa !47
   %i.du = getelementptr inbounds nuw i8, ptr %.sroa.10147.0251, i64 8
-  store float %i.dt, ptr %i.du, align 4, !tbaa !53
+  store float %i.dt, ptr %i.du, align 4, !tbaa !88
   br label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE12emplace_backIJfffEEERS2_DpOT_.exit
 
 bb.z:                                             ; preds = %bb.x
@@ -3210,7 +3206,7 @@ _ZNKSt6vectorIN2cv7Point3_IfEESaIS2_EE12_M_check_lenEmPKc.exit.i.i: ; preds = %b
   %i.eg = getelementptr inbounds nuw i8, ptr %i.ef, i64 %i.dx ; 2 uses
   store <2 x float> %i.dm, ptr %i.eg, align 4, !tbaa !47
   %i.eh = getelementptr inbounds nuw i8, ptr %i.eg, i64 8
-  store float %i.dt, ptr %i.eh, align 4, !tbaa !53
+  store float %i.dt, ptr %i.eh, align 4, !tbaa !88
   %.not10.i.i.i.i.i = icmp eq ptr %.sroa.0142.0250, %.sroa.15150.0252
   br i1 %.not10.i.i.i.i.i, label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit34.i.i, label %.lr.ph.i.i.i.i.i
 
@@ -3375,7 +3371,7 @@ bb.ah:                                            ; preds = %bb.bn, %._crit_edge
   %i.ga = load <2 x float>, ptr %.sroa.0110.0247, align 4, !tbaa !47
   %i.gb = fadd <2 x float> %i.fz, %i.ga           ; 2 uses
   %i.gc = getelementptr inbounds nuw i8, ptr %.sroa.0110.0247, i64 8
-  %i.gd = load float, ptr %i.gc, align 4, !tbaa !53
+  %i.gd = load float, ptr %i.gc, align 4, !tbaa !88
   %i.ge = fadd float %.sroa.15.0244, %i.gd        ; 2 uses
   %i.gf = getelementptr inbounds nuw i8, ptr %.sroa.0110.0247, i64 12 ; 2 uses
   %.not = icmp eq ptr %i.gf, %i.et
@@ -3778,21 +3774,21 @@ bb.a:
   %i.c = fmul double %i.b, 5.000000e-01
   %i.d = fptrunc double %i.c to float             ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %i.f = load float, ptr %i.e, align 8, !tbaa !95
+  %i.f = load float, ptr %i.e, align 8, !tbaa !54
   %i.g = fadd float %i.f, %i.d
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 156
   %i.i = load float, ptr %i.h, align 4, !tbaa !96
   %i.j = fadd float %i.i, %i.d
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 160
-  %i.l = load float, ptr %i.k, align 8, !tbaa !53
+  %i.l = load float, ptr %i.k, align 8, !tbaa !88
   %i.m = fadd float %i.l, %i.d
-  %i.n = load float, ptr %1, align 4, !tbaa !95
+  %i.n = load float, ptr %1, align 4, !tbaa !54
   %i.o = fsub float %i.g, %i.n                    ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.q = load float, ptr %i.p, align 4, !tbaa !96
   %i.r = fsub float %i.j, %i.q                    ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.t = load float, ptr %i.s, align 4, !tbaa !53
+  %i.t = load float, ptr %i.s, align 4, !tbaa !88
   %i.u = fsub float %i.m, %i.t                    ; 2 uses
   %i.v = fmul float %i.r, %i.r
   %i.w = fptrunc double %i.b to float             ; 2 uses
@@ -4093,15 +4089,15 @@ bb.x:                                             ; preds = %_ZN2cv3PtrINS_10Oct
   %i.cn = shufflevector <2 x float> %i.cm, <2 x float> poison, <2 x i32> zeroinitializer
   %i.co = fadd <2 x float> %i.cl, %i.cn           ; 2 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %i.cf, i64 160
-  %i.cq = load float, ptr %i.cp, align 8, !tbaa !53
+  %i.cq = load float, ptr %i.cp, align 8, !tbaa !88
   %i.cr = fadd float %i.cq, %i.cj
-  %i.cs = load float, ptr %1, align 4, !tbaa !95
+  %i.cs = load float, ptr %1, align 4, !tbaa !54
   %i.ct = extractelement <2 x float> %i.co, i64 0
   %i.cu = fsub float %i.ct, %i.cs                 ; 2 uses
   %i.cv = load float, ptr %i.ac, align 4, !tbaa !96
   %i.cw = extractelement <2 x float> %i.co, i64 1
   %i.cx = fsub float %i.cw, %i.cv                 ; 2 uses
-  %i.cy = load float, ptr %i.ad, align 4, !tbaa !53
+  %i.cy = load float, ptr %i.ad, align 4, !tbaa !88
   %i.cz = fsub float %i.cr, %i.cy                 ; 2 uses
   %i.da = fmul float %i.cx, %i.cx
   %i.db = fptrunc double %i.ch to float           ; 2 uses
@@ -4130,8 +4126,8 @@ bb.y:                                             ; preds = %bb.x
 .preheader266:                                    ; preds = %bb.y
   %i.ds = getelementptr inbounds nuw i8, ptr %i.cf, i64 312
   %i.dt = getelementptr inbounds nuw i8, ptr %i.cf, i64 320
-  %i.du = load ptr, ptr %i.dt, align 8, !tbaa !92
-  %i.dv = load ptr, ptr %i.ds, align 8, !tbaa !94 ; 2 uses
+  %i.du = load ptr, ptr %i.dt, align 8, !tbaa !93
+  %i.dv = load ptr, ptr %i.ds, align 8, !tbaa !95 ; 2 uses
   %.not383 = icmp eq ptr %i.du, %i.dv
   br i1 %.not383, label %_ZNSt5stackIN2cv3PtrINS0_10OctreeNodeEEESt5dequeIS3_SaIS3_EEE4pushERKS3_.exit58, label %.lr.ph
 
@@ -4168,13 +4164,13 @@ bb.aa:                                            ; preds = %.lr.ph
 bb.ab:                                            ; preds = %.lr.ph, %bb.aa
   %.sroa.8121.0 = phi float [ 0.000000e+00, %.lr.ph ], [ %.sroa.8121.0.copyload, %bb.aa ] ; 2 uses
   %i.ei = phi <2 x float> [ zeroinitializer, %.lr.ph ], [ %i.eh, %bb.aa ] ; 2 uses
-  %i.ej = load float, ptr %1, align 4, !tbaa !95
+  %i.ej = load float, ptr %1, align 4, !tbaa !54
   %i.ek = extractelement <2 x float> %i.ea, i64 0
   %i.el = fsub float %i.ek, %i.ej                 ; 2 uses
   %i.em = load float, ptr %i.ac, align 4, !tbaa !96
   %i.en = extractelement <2 x float> %i.ea, i64 1
   %i.eo = fsub float %i.en, %i.em                 ; 2 uses
-  %i.ep = load float, ptr %i.ad, align 4, !tbaa !53
+  %i.ep = load float, ptr %i.ad, align 4, !tbaa !88
   %i.eq = fsub float %.sroa.8134.0.copyload, %i.ep ; 2 uses
   %i.er = fmul float %i.eo, %i.eo
   %i.es = call float @llvm.fmuladd.f32(float %i.el, float %i.el, float %i.er)
@@ -4287,8 +4283,8 @@ _ZNSt6vectorISt5tupleIJfN2cv7Point3_IfEES3_EESaIS4_EE12emplace_backIJRfRS3_S9_EE
   %i.fx = add nuw i64 %.024348, 1                 ; 2 uses
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fw, i64 312
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fw, i64 320
-  %i.ga = load ptr, ptr %i.fz, align 8, !tbaa !92
-  %i.gb = load ptr, ptr %i.fy, align 8, !tbaa !94 ; 2 uses
+  %i.ga = load ptr, ptr %i.fz, align 8, !tbaa !93
+  %i.gb = load ptr, ptr %i.fy, align 8, !tbaa !95 ; 2 uses
   %i.gc = ptrtoint ptr %i.ga to i64
   %i.gd = ptrtoint ptr %i.gb to i64
   %i.ge = sub i64 %i.gc, %i.gd
@@ -4691,15 +4687,15 @@ bb.q:                                             ; preds = %_ZN2cv3PtrINS_10Oct
   %i.dz = shufflevector <2 x float> %i.dy, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ea = fadd <2 x float> %i.dx, %i.dz           ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dr, i64 160
-  %i.ec = load float, ptr %i.eb, align 8, !tbaa !53
+  %i.ec = load float, ptr %i.eb, align 8, !tbaa !88
   %i.ed = fadd float %i.ec, %i.dv
-  %i.ee = load float, ptr %1, align 4, !tbaa !95
+  %i.ee = load float, ptr %1, align 4, !tbaa !54
   %i.ef = extractelement <2 x float> %i.ea, i64 0
   %i.eg = fsub float %i.ee, %i.ef                 ; 2 uses
   %i.eh = load float, ptr %i.c, align 4, !tbaa !96
   %i.ei = extractelement <2 x float> %i.ea, i64 1
   %i.ej = fsub float %i.eh, %i.ei                 ; 2 uses
-  %i.ek = load float, ptr %i.d, align 4, !tbaa !53
+  %i.ek = load float, ptr %i.d, align 4, !tbaa !88
   %i.el = fsub float %i.ek, %i.ed                 ; 2 uses
   %i.em = fmul float %i.ej, %i.ej
   %i.en = tail call float @llvm.fmuladd.f32(float %i.eg, float %i.eg, float %i.em)
@@ -4946,15 +4942,15 @@ _ZN2cv3PtrINS_10OctreeNodeEEaSERKS2_.exit:        ; preds = %_ZN2cv3PtrINS_10Oct
   %i.hn = shufflevector <2 x float> %i.hm, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ho = fadd <2 x float> %i.hl, %i.hn           ; 2 uses
   %i.hp = getelementptr inbounds nuw i8, ptr %i.hf, i64 160
-  %i.hq = load float, ptr %i.hp, align 8, !tbaa !53
+  %i.hq = load float, ptr %i.hp, align 8, !tbaa !88
   %i.hr = fadd float %i.hq, %i.hj
-  %i.hs = load float, ptr %1, align 4, !tbaa !95
+  %i.hs = load float, ptr %1, align 4, !tbaa !54
   %i.ht = extractelement <2 x float> %i.ho, i64 0
   %i.hu = fsub float %i.ht, %i.hs                 ; 2 uses
   %i.hv = load float, ptr %i.c, align 4, !tbaa !96
   %i.hw = extractelement <2 x float> %i.ho, i64 1
   %i.hx = fsub float %i.hw, %i.hv                 ; 2 uses
-  %i.hy = load float, ptr %i.d, align 4, !tbaa !53
+  %i.hy = load float, ptr %i.d, align 4, !tbaa !88
   %i.hz = fsub float %i.hr, %i.hy                 ; 2 uses
   %i.ia = fmul float %i.hx, %i.hx
   %i.ib = fptrunc double %i.hh to float           ; 2 uses
@@ -4984,8 +4980,8 @@ bb.ae:                                            ; preds = %_ZN2cv3PtrINS_10Oct
 .preheader:                                       ; preds = %bb.ae
   %i.iu = getelementptr inbounds nuw i8, ptr %i.hf, i64 312 ; 2 uses
   %i.iv = getelementptr inbounds nuw i8, ptr %i.hf, i64 320 ; 2 uses
-  %i.iw = load ptr, ptr %i.iv, align 8, !tbaa !92 ; 2 uses
-  %i.ix = load ptr, ptr %i.iu, align 8, !tbaa !94 ; 2 uses
+  %i.iw = load ptr, ptr %i.iv, align 8, !tbaa !93 ; 2 uses
+  %i.ix = load ptr, ptr %i.iu, align 8, !tbaa !95 ; 2 uses
   %.not128 = icmp eq ptr %i.iw, %i.ix
   br i1 %.not128, label %._crit_edge, label %.lr.ph
 
@@ -5294,16 +5290,16 @@ bb.ap:                                            ; preds = %.lr.ph, %bb.aw
   %.036123 = phi i64 [ 0, %.lr.ph ], [ %i.nz, %bb.aw ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
   %i.mu = getelementptr inbounds nuw [12 x i8], ptr %i.ms, i64 %.036123 ; 4 uses
-  %i.mv = load float, ptr %i.mu, align 4, !tbaa !95
-  %i.mw = load float, ptr %1, align 4, !tbaa !95
+  %i.mv = load float, ptr %i.mu, align 4, !tbaa !54
+  %i.mw = load float, ptr %1, align 4, !tbaa !54
   %i.mx = fsub float %i.mv, %i.mw                 ; 2 uses
   %i.my = getelementptr inbounds nuw i8, ptr %i.mu, i64 4
   %i.mz = load float, ptr %i.my, align 4, !tbaa !96
   %i.na = load float, ptr %i.c, align 4, !tbaa !96
   %i.nb = fsub float %i.mz, %i.na                 ; 2 uses
   %i.nc = getelementptr inbounds nuw i8, ptr %i.mu, i64 8
-  %i.nd = load float, ptr %i.nc, align 4, !tbaa !53
-  %i.ne = load float, ptr %i.d, align 4, !tbaa !53
+  %i.nd = load float, ptr %i.nc, align 4, !tbaa !88
+  %i.ne = load float, ptr %i.d, align 4, !tbaa !88
   %i.nf = fsub float %i.nd, %i.ne                 ; 2 uses
   %i.ng = fmul float %i.nb, %i.nb
   %i.nh = call float @llvm.fmuladd.f32(float %i.mx, float %i.mx, float %i.ng)
@@ -5319,7 +5315,7 @@ bb.aq:                                            ; preds = %bb.ap
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %9, ptr noundef nonnull align 4 dereferenceable(12) %i.mu, i64 12, i1 false), !tbaa.struct !48
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #29
   store <2 x float> zeroinitializer, ptr %10, align 8, !tbaa !47
-  store float 0.000000e+00, ptr %i.hb, align 8, !tbaa !53
+  store float 0.000000e+00, ptr %i.hb, align 8, !tbaa !88
   %i.nm = load ptr, ptr %i.iy, align 8, !tbaa !34 ; 2 uses
   %i.nn = load ptr, ptr %i.iz, align 8, !tbaa !34
   %i.no = icmp eq ptr %i.nm, %i.nn
@@ -5362,8 +5358,8 @@ bb.av:                                            ; preds = %bb.at
 _ZNSt6vectorISt5tupleIJfN2cv7Point3_IfEES3_EESaIS4_EE12emplace_backIJRfRS3_S9_EEERS4_DpOT_.exit: ; preds = %bb.av, %bb.au
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #29
-  %.pre137 = load ptr, ptr %i.iv, align 8, !tbaa !92
-  %.pre138 = load ptr, ptr %i.iu, align 8, !tbaa !94
+  %.pre137 = load ptr, ptr %i.iv, align 8, !tbaa !93
+  %.pre138 = load ptr, ptr %i.iu, align 8, !tbaa !95
   br label %bb.aw
 
 bb.aw:                                            ; preds = %_ZNSt6vectorISt5tupleIJfN2cv7Point3_IfEES3_EESaIS4_EE12emplace_backIJRfRS3_S9_EEERS4_DpOT_.exit, %bb.ap
@@ -5766,13 +5762,13 @@ _ZNKSt9type_infoeqERKS_.exit.thread8:             ; preds = %bb.c, %_ZNKSt9type_
 define linkonce_odr hidden void @_ZN2cv10OctreeNodeD2Ev(ptr noundef nonnull align 8 dead_on_return(360) dereferenceable(360) %0) unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 336
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !94   ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !95   ; 3 uses
   %.not.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 352
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !93
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !94
   %i.e = ptrtoint ptr %i.d to i64
   %i.f = ptrtoint ptr %i.b to i64
   %i.g = sub i64 %i.e, %i.f
@@ -5781,13 +5777,13 @@ bb.b:                                             ; preds = %bb.a
 
 _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit:   ; preds = %bb.a, %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 312
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !94   ; 3 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !95   ; 3 uses
   %.not.i.i.i1 = icmp eq ptr %i.i, null
   br i1 %.not.i.i.i1, label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit2, label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 328
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !93
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !94
   %i.l = ptrtoint ptr %i.k to i64
   %i.m = ptrtoint ptr %i.i to i64
   %i.n = sub i64 %i.l, %i.m
@@ -5822,19 +5818,19 @@ bb.a:
 define linkonce_odr hidden void @_ZNSt15_Sp_counted_ptrIPN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #9 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !89   ; 8 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !90   ; 8 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 336
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !94   ; 3 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !95   ; 3 uses
   %.not.i.i.i.i = icmp eq ptr %i.e, null
   br i1 %.not.i.i.i.i, label %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 352
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !93
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !94
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.e to i64
   %i.j = sub i64 %i.h, %i.i
@@ -5843,13 +5839,13 @@ bb.c:                                             ; preds = %bb.b
 
 _ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit.i: ; preds = %bb.c, %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 312
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !94   ; 3 uses
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !95   ; 3 uses
   %.not.i.i.i1.i = icmp eq ptr %i.l, null
   br i1 %.not.i.i.i1.i, label %_ZN2cv10OctreeNodeD2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt6vectorIN2cv7Point3_IfEESaIS2_EED2Ev.exit.i
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 328
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !93
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !94
   %i.o = ptrtoint ptr %i.n to i64
   %i.p = ptrtoint ptr %i.l to i64
   %i.q = sub i64 %i.o, %i.p
@@ -6252,8 +6248,8 @@ attributes #33 = { noreturn nounwind }
 !50 = !{}
 !51 = !{!"_ZTSSt12__shared_ptrIN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EE", !20, i64 0, !36, i64 8}
 !52 = !{!51, !20, i64 0}
-!53 = !{!23, !22, i64 8}
-!54 = !{!30, !22, i64 160}
+!53 = !{!30, !22, i64 152}
+!54 = !{!23, !22, i64 0}
 !55 = !{!"_ZTSSt10shared_ptrIN2cv10OctreeNodeEE", !51, i64 0}
 !56 = !{!"_ZTSN2cv3PtrINS_10OctreeNodeEEE", !55, i64 0}
 !57 = !{!"_ZTSN2cv6Octree4ImplE", !56, i64 0, !15, i64 16, !21, i64 24, !23, i64 32, !21, i64 48, !24, i64 56}
@@ -6287,14 +6283,14 @@ attributes #33 = { noreturn nounwind }
 !85 = !{!82, !15, i64 0}
 !86 = !{!82, !15, i64 12}
 !87 = !{!"llvm.loop.mustprogress"}
-!88 = !{!"_ZTSSt15_Sp_counted_ptrIPN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EE", !38, i64 0, !20, i64 16}
-!89 = !{!88, !20, i64 16}
-!90 = !{!57, !22, i64 40}
-!91 = !{!30, !20, i64 128}
-!92 = !{!26, !25, i64 8}
-!93 = !{!26, !25, i64 16}
-!94 = !{!26, !25, i64 0}
-!95 = !{!23, !22, i64 0}
+!88 = !{!23, !22, i64 8}
+!89 = !{!"_ZTSSt15_Sp_counted_ptrIPN2cv10OctreeNodeELN9__gnu_cxx12_Lock_policyE2EE", !38, i64 0, !20, i64 16}
+!90 = !{!89, !20, i64 16}
+!91 = !{!57, !22, i64 40}
+!92 = !{!30, !20, i64 128}
+!93 = !{!26, !25, i64 8}
+!94 = !{!26, !25, i64 16}
+!95 = !{!26, !25, i64 0}
 !96 = !{!23, !22, i64 4}
 !97 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 !98 = !{!"any p2 pointer", !19, i64 0}
@@ -6435,7 +6431,7 @@ attributes #33 = { noreturn nounwind }
 !233 = distinct !{!233, i1 true, !"_ZSt19__relocate_object_aIN2cv7Point3_IfEES2_SaIS2_EEvPT_PT0_RT1_"}
 !234 = distinct !{!234, !233, !"_ZSt19__relocate_object_aIN2cv7Point3_IfEES2_SaIS2_EEvPT_PT0_RT1_: argument 1"}
 !235 = distinct !{!235, !233, !"_ZSt19__relocate_object_aIN2cv7Point3_IfEES2_SaIS2_EEvPT_PT0_RT1_: argument 0"}
-!236 = !{!30, !22, i64 156}
+!236 = !{!30, !22, i64 160}
 !237 = !{!232, !231}
 !238 = !{!235, !234}
 !239 = distinct !{!239, i1 true, !"_ZN2cvL7makePtrINS_6Octree4ImplEJEEENS_3PtrIT_EEDpRKT0_"}

@@ -200,9 +200,7 @@ define internal noundef i32 @par_for___local_laplacian_f72.s0.v4.v4(ptr nofree r
   %f72.s0.v3.min.s = load i32, ptr %i.e, align 4  ; 3 uses
   %i.f = sext i32 %f72.s0.v3.min.s to i64
   %i.g = getelementptr inbounds nuw i8, ptr %closure, i64 20
-  %f72.s0.v4.max = load i32, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %closure, i64 24
-  %f72.s0.v4.min.s = load i32, ptr %i.h, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %closure, i64 28
   %f72.v3.extent_realized.s = load i32, ptr %i.i, align 4
   %i.j = sext i32 %f72.v3.extent_realized.s to i64 ; 2 uses
@@ -216,22 +214,24 @@ define internal noundef i32 @par_for___local_laplacian_f72.s0.v4.v4(ptr nofree r
   %f2.host = load ptr, ptr %i.o, align 8          ; 8 uses
   %i.p = getelementptr inbounds nuw i8, ptr %closure, i64 56
   %f72.host = load ptr, ptr %i.p, align 8         ; 2 uses
-  %0 = shl nsw i32 %f72.s0.v4.v4, 5
-  %1 = add i32 %0, -1
-  %a467 = add i32 %1, %f72.s0.v4.min.s
-  %b469 = add nsw i32 %f72.s0.v4.max, -31
-  %2 = add nsw i64 %i.j, 1                        ; 2 uses
-  %3 = xor i64 %i.l, -1
-  %4 = shl nsw i64 %i.j, 2
-  %i.q = shl i32 %f72.s0.v3.min.s, 1
+  %0 = add nsw i64 %i.j, 1                        ; 2 uses
+  %1 = xor i64 %i.l, -1
+  %2 = shl nsw i64 %i.j, 2
+  %3 = shl i32 %f72.s0.v3.min.s, 1
   %f2.v3.extent_realized.s = load i32, ptr %closure, align 8 ; 2 uses
+  %f72.s0.v4.max = load i32, ptr %i.g, align 4
+  %f72.s0.v4.min.s = load i32, ptr %i.h, align 8
+  %i.q = shl nsw i32 %f72.s0.v4.v4, 5
+  %4 = add i32 %i.q, -1
+  %a467 = add i32 %4, %f72.s0.v4.min.s
+  %b469 = add nsw i32 %f72.s0.v4.max, -31
   %f72.s0.v4.v286.base = tail call i32 @llvm.smin.i32(i32 %b469, i32 %a467) ; 2 uses
   %i.r = sext i32 %f72.s0.v4.v286.base to i64     ; 2 uses
   %i.s = sub nsw i64 %i.r, %i.n                   ; 2 uses
-  %i.t = mul nsw i64 %i.s, %2
+  %i.t = mul nsw i64 %i.s, %0
   %i.u = getelementptr [4 x i8], ptr %f72.host, i64 %i.t
   %i.v = getelementptr [4 x i8], ptr %i.u, i64 %i.f
-  %scevgep = getelementptr [4 x i8], ptr %i.v, i64 %3
+  %scevgep = getelementptr [4 x i8], ptr %i.v, i64 %1
   %i.w = shl i32 %f72.s0.v4.v286.base, 1          ; 2 uses
   %reass.sub = sub i32 %i.w, %f2.v4.min_realized  ; 3 uses
   %i.x = add i32 %reass.sub, 2
@@ -273,7 +273,7 @@ define internal noundef i32 @par_for___local_laplacian_f72.s0.v4.v4(ptr nofree r
   %invariant.gep20 = getelementptr [4 x i8], ptr %f2.host, i64 %i.bb
   %i.bc = insertelement <4 x i32> poison, i32 %i.ab, i64 0
   %i.bd = shufflevector <4 x i32> %i.bc, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.be = insertelement <4 x i32> poison, i32 %i.q, i64 0
+  %i.be = insertelement <4 x i32> poison, i32 %3, i64 0
   %i.bf = shufflevector <4 x i32> %i.be, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %"for f72.s0.v4.v286"
 
@@ -448,7 +448,7 @@ define internal noundef i32 @par_for___local_laplacian_f72.s0.v4.v4(ptr nofree r
   %i.gw = fadd <8 x float> %i.fb, %i.gv
   %i.gx = fmul <8 x float> %i.gw, splat (float 1.250000e-01)
   %i.gy = add nsw i64 %i.s, %indvars.iv
-  %i.gz = mul nsw i64 %i.gy, %2
+  %i.gz = mul nsw i64 %i.gy, %0
   %i.ha = getelementptr [4 x i8], ptr %i.ay, i64 %i.gz
   %i.hb = getelementptr i8, ptr %i.ha, i64 -28
   store <8 x float> %i.gx, ptr %i.hb, align 4, !tbaa !67
@@ -456,7 +456,7 @@ define internal noundef i32 @par_for___local_laplacian_f72.s0.v4.v4(ptr nofree r
 
 "end for f72.s0.v3.v32":                          ; preds = %"for f72.s0.v3.v31.preheader", %"end for f72.s0.v3.v3"
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.hc = getelementptr i8, ptr %lsr.iv4, i64 %4
+  %i.hc = getelementptr i8, ptr %lsr.iv4, i64 %2
   %scevgep6 = getelementptr i8, ptr %i.hc, i64 4
   %i.hd = add <4 x i32> %i.bg, %i.bd
   %.not5 = icmp eq i64 %indvars.iv.next, 32
@@ -807,9 +807,7 @@ define internal noundef i32 @par_for___local_laplacian_f73.s0.v4.v4(ptr nofree r
   %f73.s0.v3.min = load i32, ptr %i.e, align 4    ; 3 uses
   %i.f = sext i32 %f73.s0.v3.min to i64
   %i.g = getelementptr inbounds nuw i8, ptr %closure, i64 20
-  %f73.s0.v4.max = load i32, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %closure, i64 24
-  %f73.s0.v4.min = load i32, ptr %i.h, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %closure, i64 28
   %f73.v3.extent_realized.s = load i32, ptr %i.i, align 4
   %i.j = sext i32 %f73.v3.extent_realized.s to i64 ; 2 uses
@@ -823,20 +821,22 @@ define internal noundef i32 @par_for___local_laplacian_f73.s0.v4.v4(ptr nofree r
   %f72.host = load ptr, ptr %i.o, align 8         ; 8 uses
   %i.p = getelementptr inbounds nuw i8, ptr %closure, i64 56
   %f73.host = load ptr, ptr %i.p, align 8         ; 2 uses
-  %0 = shl nsw i32 %f73.s0.v4.v4, 5
-  %a558 = add nsw i32 %f73.s0.v4.min, %0
-  %b560 = add nsw i32 %f73.s0.v4.max, -31
-  %1 = add nsw i64 %i.j, 1                        ; 2 uses
-  %2 = sub nsw i64 %i.f, %i.l
-  %3 = getelementptr [4 x i8], ptr %f73.host, i64 %2
-  %4 = shl nsw i64 %i.j, 2
-  %i.q = shl i32 %f73.s0.v3.min, 1
+  %0 = add nsw i64 %i.j, 1                        ; 2 uses
+  %1 = sub nsw i64 %i.f, %i.l
+  %2 = getelementptr [4 x i8], ptr %f73.host, i64 %1
+  %3 = shl nsw i64 %i.j, 2
+  %4 = shl i32 %f73.s0.v3.min, 1
   %f72.v3.extent_realized.s = load i32, ptr %closure, align 8 ; 2 uses
+  %f73.s0.v4.max = load i32, ptr %i.g, align 4
+  %f73.s0.v4.min = load i32, ptr %i.h, align 8
+  %i.q = shl nsw i32 %f73.s0.v4.v4, 5
+  %a558 = add nsw i32 %f73.s0.v4.min, %i.q
+  %b560 = add nsw i32 %f73.s0.v4.max, -31
   %f73.s0.v4.v306.base = tail call i32 @llvm.smin.i32(i32 %b560, i32 %a558) ; 2 uses
   %i.r = sext i32 %f73.s0.v4.v306.base to i64     ; 2 uses
   %i.s = sub nsw i64 %i.r, %i.n                   ; 2 uses
-  %i.t = mul nsw i64 %i.s, %1
-  %scevgep = getelementptr [4 x i8], ptr %3, i64 %i.t
+  %i.t = mul nsw i64 %i.s, %0
+  %scevgep = getelementptr [4 x i8], ptr %2, i64 %i.t
   %i.u = shl i32 %f73.s0.v4.v306.base, 1          ; 2 uses
   %reass.sub = sub i32 %i.u, %f72.v4.min_realized ; 3 uses
   %i.v = add i32 %reass.sub, 2
@@ -877,7 +877,7 @@ define internal noundef i32 @par_for___local_laplacian_f73.s0.v4.v4(ptr nofree r
   %invariant.gep23 = getelementptr [4 x i8], ptr %f72.host, i64 %i.ax
   %i.ay = insertelement <4 x i32> poison, i32 %i.z, i64 0
   %i.az = shufflevector <4 x i32> %i.ay, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.ba = insertelement <4 x i32> poison, i32 %i.q, i64 0
+  %i.ba = insertelement <4 x i32> poison, i32 %4, i64 0
   %i.bb = shufflevector <4 x i32> %i.ba, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %"for f73.s0.v4.v306"
 
@@ -1052,7 +1052,7 @@ define internal noundef i32 @par_for___local_laplacian_f73.s0.v4.v4(ptr nofree r
   %i.gs = fadd <8 x float> %i.ex, %i.gr
   %i.gt = fmul <8 x float> %i.gs, splat (float 1.250000e-01)
   %i.gu = add nsw i64 %i.s, %indvars.iv
-  %i.gv = mul nsw i64 %i.gu, %1
+  %i.gv = mul nsw i64 %i.gu, %0
   %i.gw = getelementptr [4 x i8], ptr %i.au, i64 %i.gv
   %i.gx = getelementptr i8, ptr %i.gw, i64 -28
   store <8 x float> %i.gt, ptr %i.gx, align 4, !tbaa !71
@@ -1060,7 +1060,7 @@ define internal noundef i32 @par_for___local_laplacian_f73.s0.v4.v4(ptr nofree r
 
 "end for f73.s0.v3.v32":                          ; preds = %"for f73.s0.v3.v31.preheader", %"end for f73.s0.v3.v3"
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.gy = getelementptr i8, ptr %lsr.iv4, i64 %4
+  %i.gy = getelementptr i8, ptr %lsr.iv4, i64 %3
   %scevgep6 = getelementptr i8, ptr %i.gy, i64 4
   %i.gz = add <4 x i32> %i.bc, %i.az
   %.not6 = icmp eq i64 %indvars.iv.next, 32
@@ -1411,9 +1411,7 @@ define internal noundef i32 @par_for___local_laplacian_f74.s0.v4.v4(ptr nofree r
   %f74.s0.v3.min = load i32, ptr %i.e, align 4    ; 3 uses
   %i.f = sext i32 %f74.s0.v3.min to i64
   %i.g = getelementptr inbounds nuw i8, ptr %closure, i64 20
-  %f74.s0.v4.max = load i32, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %closure, i64 24
-  %f74.s0.v4.min = load i32, ptr %i.h, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %closure, i64 28
   %f74.v3.extent_realized.s = load i32, ptr %i.i, align 4
   %i.j = sext i32 %f74.v3.extent_realized.s to i64 ; 2 uses
@@ -1427,20 +1425,22 @@ define internal noundef i32 @par_for___local_laplacian_f74.s0.v4.v4(ptr nofree r
   %f73.host = load ptr, ptr %i.o, align 8         ; 8 uses
   %i.p = getelementptr inbounds nuw i8, ptr %closure, i64 56
   %f74.host = load ptr, ptr %i.p, align 8         ; 2 uses
-  %0 = shl nsw i32 %f74.s0.v4.v4, 5
-  %a643 = add nsw i32 %f74.s0.v4.min, %0
-  %b645 = add nsw i32 %f74.s0.v4.max, -31
-  %1 = add nsw i64 %i.j, 1                        ; 2 uses
-  %2 = sub nsw i64 %i.f, %i.l
-  %3 = getelementptr [4 x i8], ptr %f74.host, i64 %2
-  %4 = shl nsw i64 %i.j, 2
-  %i.q = shl i32 %f74.s0.v3.min, 1
+  %0 = add nsw i64 %i.j, 1                        ; 2 uses
+  %1 = sub nsw i64 %i.f, %i.l
+  %2 = getelementptr [4 x i8], ptr %f74.host, i64 %1
+  %3 = shl nsw i64 %i.j, 2
+  %4 = shl i32 %f74.s0.v3.min, 1
   %f73.v3.extent_realized.s = load i32, ptr %closure, align 8 ; 2 uses
+  %f74.s0.v4.max = load i32, ptr %i.g, align 4
+  %f74.s0.v4.min = load i32, ptr %i.h, align 8
+  %i.q = shl nsw i32 %f74.s0.v4.v4, 5
+  %a643 = add nsw i32 %f74.s0.v4.min, %i.q
+  %b645 = add nsw i32 %f74.s0.v4.max, -31
   %f74.s0.v4.v326.base = tail call i32 @llvm.smin.i32(i32 %b645, i32 %a643) ; 2 uses
   %i.r = sext i32 %f74.s0.v4.v326.base to i64     ; 2 uses
   %i.s = sub nsw i64 %i.r, %i.n                   ; 2 uses
-  %i.t = mul nsw i64 %i.s, %1
-  %scevgep = getelementptr [4 x i8], ptr %3, i64 %i.t
+  %i.t = mul nsw i64 %i.s, %0
+  %scevgep = getelementptr [4 x i8], ptr %2, i64 %i.t
   %i.u = shl i32 %f74.s0.v4.v326.base, 1          ; 2 uses
   %reass.sub = sub i32 %i.u, %f73.v4.min_realized ; 3 uses
   %i.v = add i32 %reass.sub, 2
@@ -1481,7 +1481,7 @@ define internal noundef i32 @par_for___local_laplacian_f74.s0.v4.v4(ptr nofree r
   %invariant.gep23 = getelementptr [4 x i8], ptr %f73.host, i64 %i.ax
   %i.ay = insertelement <4 x i32> poison, i32 %i.z, i64 0
   %i.az = shufflevector <4 x i32> %i.ay, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.ba = insertelement <4 x i32> poison, i32 %i.q, i64 0
+  %i.ba = insertelement <4 x i32> poison, i32 %4, i64 0
   %i.bb = shufflevector <4 x i32> %i.ba, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %"for f74.s0.v4.v326"
 
@@ -1656,7 +1656,7 @@ define internal noundef i32 @par_for___local_laplacian_f74.s0.v4.v4(ptr nofree r
   %i.gs = fadd <8 x float> %i.ex, %i.gr
   %i.gt = fmul <8 x float> %i.gs, splat (float 1.250000e-01)
   %i.gu = add nsw i64 %i.s, %indvars.iv
-  %i.gv = mul nsw i64 %i.gu, %1
+  %i.gv = mul nsw i64 %i.gu, %0
   %i.gw = getelementptr [4 x i8], ptr %i.au, i64 %i.gv
   %i.gx = getelementptr i8, ptr %i.gw, i64 -28
   store <8 x float> %i.gt, ptr %i.gx, align 4, !tbaa !75
@@ -1664,7 +1664,7 @@ define internal noundef i32 @par_for___local_laplacian_f74.s0.v4.v4(ptr nofree r
 
 "end for f74.s0.v3.v32":                          ; preds = %"for f74.s0.v3.v31.preheader", %"end for f74.s0.v3.v3"
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.gy = getelementptr i8, ptr %lsr.iv4, i64 %4
+  %i.gy = getelementptr i8, ptr %lsr.iv4, i64 %3
   %scevgep6 = getelementptr i8, ptr %i.gy, i64 4
   %i.gz = add <4 x i32> %i.bc, %i.az
   %.not6 = icmp eq i64 %indvars.iv.next, 32
@@ -2027,9 +2027,7 @@ define internal noundef i32 @par_for___local_laplacian_f75.s0.v4.v4(ptr nofree r
   %f75.s0.v3.min = load i32, ptr %i.e, align 4    ; 3 uses
   %i.f = sext i32 %f75.s0.v3.min to i64
   %i.g = getelementptr inbounds nuw i8, ptr %closure, i64 20
-  %f75.s0.v4.max = load i32, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %closure, i64 24
-  %f75.s0.v4.min = load i32, ptr %i.h, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %closure, i64 28
   %f75.v3.extent_realized.s = load i32, ptr %i.i, align 4
   %i.j = sext i32 %f75.v3.extent_realized.s to i64 ; 2 uses
@@ -2043,20 +2041,22 @@ define internal noundef i32 @par_for___local_laplacian_f75.s0.v4.v4(ptr nofree r
   %f74.host = load ptr, ptr %i.o, align 8         ; 8 uses
   %i.p = getelementptr inbounds nuw i8, ptr %closure, i64 56
   %f75.host = load ptr, ptr %i.p, align 8         ; 2 uses
-  %0 = shl nsw i32 %f75.s0.v4.v4, 5
-  %a710 = add nsw i32 %f75.s0.v4.min, %0
-  %b712 = add nsw i32 %f75.s0.v4.max, -31
-  %1 = add nsw i64 %i.j, 1                        ; 2 uses
-  %2 = sub nsw i64 %i.f, %i.l
-  %3 = getelementptr [4 x i8], ptr %f75.host, i64 %2
-  %4 = shl nsw i64 %i.j, 2
-  %i.q = shl i32 %f75.s0.v3.min, 1
+  %0 = add nsw i64 %i.j, 1                        ; 2 uses
+  %1 = sub nsw i64 %i.f, %i.l
+  %2 = getelementptr [4 x i8], ptr %f75.host, i64 %1
+  %3 = shl nsw i64 %i.j, 2
+  %4 = shl i32 %f75.s0.v3.min, 1
   %f74.v3.extent_realized.s = load i32, ptr %closure, align 8 ; 2 uses
+  %f75.s0.v4.max = load i32, ptr %i.g, align 4
+  %f75.s0.v4.min = load i32, ptr %i.h, align 8
+  %i.q = shl nsw i32 %f75.s0.v4.v4, 5
+  %a710 = add nsw i32 %f75.s0.v4.min, %i.q
+  %b712 = add nsw i32 %f75.s0.v4.max, -31
   %f75.s0.v4.v346.base = tail call i32 @llvm.smin.i32(i32 %b712, i32 %a710) ; 2 uses
   %i.r = sext i32 %f75.s0.v4.v346.base to i64     ; 2 uses
   %i.s = sub nsw i64 %i.r, %i.n                   ; 2 uses
-  %i.t = mul nsw i64 %i.s, %1
-  %scevgep = getelementptr [4 x i8], ptr %3, i64 %i.t
+  %i.t = mul nsw i64 %i.s, %0
+  %scevgep = getelementptr [4 x i8], ptr %2, i64 %i.t
   %i.u = shl i32 %f75.s0.v4.v346.base, 1          ; 2 uses
   %reass.sub = sub i32 %i.u, %f74.v4.min_realized ; 3 uses
   %i.v = add i32 %reass.sub, 2
@@ -2097,7 +2097,7 @@ define internal noundef i32 @par_for___local_laplacian_f75.s0.v4.v4(ptr nofree r
   %invariant.gep23 = getelementptr [4 x i8], ptr %f74.host, i64 %i.ax
   %i.ay = insertelement <4 x i32> poison, i32 %i.z, i64 0
   %i.az = shufflevector <4 x i32> %i.ay, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.ba = insertelement <4 x i32> poison, i32 %i.q, i64 0
+  %i.ba = insertelement <4 x i32> poison, i32 %4, i64 0
   %i.bb = shufflevector <4 x i32> %i.ba, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %"for f75.s0.v4.v346"
 
@@ -2272,7 +2272,7 @@ define internal noundef i32 @par_for___local_laplacian_f75.s0.v4.v4(ptr nofree r
   %i.gs = fadd <8 x float> %i.ex, %i.gr
   %i.gt = fmul <8 x float> %i.gs, splat (float 1.250000e-01)
   %i.gu = add nsw i64 %i.s, %indvars.iv
-  %i.gv = mul nsw i64 %i.gu, %1
+  %i.gv = mul nsw i64 %i.gu, %0
   %i.gw = getelementptr [4 x i8], ptr %i.au, i64 %i.gv
   %i.gx = getelementptr i8, ptr %i.gw, i64 -28
   store <8 x float> %i.gt, ptr %i.gx, align 4, !tbaa !49
@@ -2280,7 +2280,7 @@ define internal noundef i32 @par_for___local_laplacian_f75.s0.v4.v4(ptr nofree r
 
 "end for f75.s0.v3.v32":                          ; preds = %"for f75.s0.v3.v31.preheader", %"end for f75.s0.v3.v3"
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.gy = getelementptr i8, ptr %lsr.iv4, i64 %4
+  %i.gy = getelementptr i8, ptr %lsr.iv4, i64 %3
   %scevgep6 = getelementptr i8, ptr %i.gy, i64 4
   %i.gz = add <4 x i32> %i.bc, %i.az
   %.not6 = icmp eq i64 %indvars.iv.next, 32
