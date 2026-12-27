@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 1 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 2 ; 6 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 3 ; 5 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 3 ; 4 uses
   store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %5, align 8, !tbaa !76
   %i.n = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false), !tbaa.struct !438
@@ -227,23 +227,20 @@ bb.e:                                             ; preds = %thread-pre-split, %
   br i1 %i.t, label %.lr.ph.i, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit
 
 .lr.ph.i:                                         ; preds = %bb.e
-  %.promoted4.i = load i8, ptr %5, align 8        ; 2 uses
-  %.phi.trans.insert.i = zext i8 %.promoted4.i to i64
-  %.phi.trans.insert6.i = getelementptr inbounds nuw i8, ptr %i.m, i64 %.phi.trans.insert.i
-  %.pre.i = load i8, ptr %.phi.trans.insert6.i, align 1, !tbaa !76
+  %.pre.i = load i8, ptr %5, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %.lr.ph.i
-  %i.u = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.as, %bb.g ]
-  %i.v = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.au, %bb.g ] ; 3 uses
-  %6 = phi i8 [ %.promoted4.i, %.lr.ph.i ], [ %i.ag, %bb.g ] ; 2 uses
-  %7 = zext i8 %6 to i64                          ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.m, i64 %7 ; 2 uses
-  %i.w = icmp ult i8 %i.u, %i.s
+  %i.u = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.au, %bb.g ] ; 3 uses
+  %i.v = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.ag, %bb.g ] ; 2 uses
+  %6 = zext i8 %i.v to i64                        ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.m, i64 %6 ; 3 uses
+  %8 = load i8, ptr %7, align 1, !tbaa !76
+  %i.w = icmp ult i8 %8, %i.s
   br i1 %i.w, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit
 
 _ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i: ; preds = %bb.f
-  %i.x = getelementptr inbounds nuw [24 x i8], ptr %i.n, i64 %7 ; 5 uses
+  %i.x = getelementptr inbounds nuw [24 x i8], ptr %i.n, i64 %6 ; 5 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 16 ; 2 uses
   %i.z = load i64, ptr %i.y, align 8, !tbaa !432
   %i.aa = load i64, ptr %i.x, align 8, !tbaa !429
@@ -254,7 +251,7 @@ _ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exi
   br i1 %i.ae, label %bb.g, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit
 
 bb.g:                                             ; preds = %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i
-  %i.af = add nuw i8 %6, 1
+  %i.af = add nuw i8 %i.v, 1
   %i.ag = and i8 %i.af, 7                         ; 3 uses
   store i8 %i.ag, ptr %5, align 8, !tbaa !472
   %i.ah = zext nneg i8 %i.ag to i64               ; 2 uses
@@ -272,18 +269,18 @@ bb.g:                                             ; preds = %_ZN3tbb6detail2d112
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
   %i.aq = load i64, ptr %i.ap, align 8, !tbaa !432
   store i64 %i.aq, ptr %i.y, align 8, !tbaa !432
-  %i.ar = load i8, ptr %8, align 1, !tbaa !76
-  %i.as = add i8 %i.ar, 1                         ; 3 uses
-  store i8 %i.as, ptr %8, align 1, !tbaa !76
+  %i.ar = load i8, ptr %7, align 1, !tbaa !76
+  %i.as = add i8 %i.ar, 1                         ; 2 uses
+  store i8 %i.as, ptr %7, align 1, !tbaa !76
   %i.at = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.ah
   store i8 %i.as, ptr %i.at, align 1, !tbaa !76
-  %i.au = add nuw nsw i8 %i.v, 1                  ; 3 uses
+  %i.au = add nuw nsw i8 %i.u, 1                  ; 3 uses
   store i8 %i.au, ptr %i.l, align 2, !tbaa !471
   %exitcond.not.i = icmp eq i8 %i.au, 8
   br i1 %exitcond.not.i, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit.thread, label %bb.f, !llvm.loop !30
 
 _ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit: ; preds = %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i, %bb.f, %bb.e
-  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.v, %bb.f ], [ %i.v, %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i ] ; 2 uses
+  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.u, %bb.f ], [ %i.u, %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i ] ; 2 uses
   %i.av = load ptr, ptr %i.o, align 8, !tbaa !447
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 24
   %i.ax = load atomic i8, ptr %i.aw monotonic, align 1, !range !78, !noundef !79
@@ -686,7 +683,7 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 1 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 2 ; 6 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %4, i64 3 ; 5 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %4, i64 3 ; 4 uses
   store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %4, align 8, !tbaa !76
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %2, i64 32, i1 false), !tbaa.struct !474
@@ -706,23 +703,20 @@ bb.e:                                             ; preds = %thread-pre-split, %
   br i1 %i.s, label %.lr.ph.i, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit
 
 .lr.ph.i:                                         ; preds = %bb.e
-  %.promoted4.i = load i8, ptr %4, align 8        ; 2 uses
-  %.phi.trans.insert.i = zext i8 %.promoted4.i to i64
-  %.phi.trans.insert6.i = getelementptr inbounds nuw i8, ptr %i.n, i64 %.phi.trans.insert.i
-  %.pre.i = load i8, ptr %.phi.trans.insert6.i, align 1, !tbaa !76
+  %.pre.i = load i8, ptr %4, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %.lr.ph.i
-  %i.t = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.au, %bb.g ]
-  %i.u = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.aw, %bb.g ] ; 3 uses
-  %5 = phi i8 [ %.promoted4.i, %.lr.ph.i ], [ %i.af, %bb.g ] ; 2 uses
-  %6 = zext i8 %5 to i64                          ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.n, i64 %6 ; 2 uses
-  %i.v = icmp ult i8 %i.t, %i.r
+  %i.t = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.aw, %bb.g ] ; 3 uses
+  %i.u = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.af, %bb.g ] ; 2 uses
+  %5 = zext i8 %i.u to i64                        ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.n, i64 %5 ; 3 uses
+  %7 = load i8, ptr %6, align 1, !tbaa !76
+  %i.v = icmp ult i8 %7, %i.r
   br i1 %i.v, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit
 
 _ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i: ; preds = %bb.f
-  %i.w = getelementptr inbounds nuw [32 x i8], ptr %i.o, i64 %6 ; 6 uses
+  %i.w = getelementptr inbounds nuw [32 x i8], ptr %i.o, i64 %5 ; 6 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 16 ; 2 uses
   %i.y = load i64, ptr %i.x, align 8, !tbaa !140
   %i.z = load i64, ptr %i.w, align 8, !tbaa !138
@@ -733,7 +727,7 @@ _ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_
   br i1 %i.ad, label %bb.g, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit
 
 bb.g:                                             ; preds = %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i
-  %i.ae = add nuw i8 %5, 1
+  %i.ae = add nuw i8 %i.u, 1
   %i.af = and i8 %i.ae, 7                         ; 3 uses
   store i8 %i.af, ptr %4, align 8, !tbaa !920
   %i.ag = zext nneg i8 %i.af to i64               ; 2 uses
@@ -755,18 +749,18 @@ bb.g:                                             ; preds = %_ZN3tbb6detail2d112
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ah, i64 24
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !201, !nonnull !79, !align !202
   store ptr %i.as, ptr %i.aq, align 8, !tbaa !141
-  %i.at = load i8, ptr %7, align 1, !tbaa !76
-  %i.au = add i8 %i.at, 1                         ; 3 uses
-  store i8 %i.au, ptr %7, align 1, !tbaa !76
+  %i.at = load i8, ptr %6, align 1, !tbaa !76
+  %i.au = add i8 %i.at, 1                         ; 2 uses
+  store i8 %i.au, ptr %6, align 1, !tbaa !76
   %i.av = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.ag
   store i8 %i.au, ptr %i.av, align 1, !tbaa !76
-  %i.aw = add nuw nsw i8 %i.u, 1                  ; 3 uses
+  %i.aw = add nuw nsw i8 %i.t, 1                  ; 3 uses
   store i8 %i.aw, ptr %i.m, align 2, !tbaa !919
   %exitcond.not.i = icmp eq i8 %i.aw, 8
   br i1 %exitcond.not.i, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit.thread, label %bb.f, !llvm.loop !914
 
 _ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit: ; preds = %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i, %bb.f, %bb.e
-  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.u, %bb.f ], [ %i.u, %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i ] ; 2 uses
+  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.t, %bb.f ], [ %i.t, %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i ] ; 2 uses
   %i.ax = load ptr, ptr %i.p, align 16, !tbaa !476
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 24
   %i.az = load atomic i8, ptr %i.ay monotonic, align 1, !range !78, !noundef !79
@@ -1169,7 +1163,7 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 1 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 2 ; 6 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 3 ; 5 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 3 ; 4 uses
   store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %5, align 8, !tbaa !76
   %i.n = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false), !tbaa.struct !438
@@ -1191,23 +1185,20 @@ bb.e:                                             ; preds = %thread-pre-split, %
   br i1 %i.t, label %.lr.ph.i, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit
 
 .lr.ph.i:                                         ; preds = %bb.e
-  %.promoted4.i = load i8, ptr %5, align 8        ; 2 uses
-  %.phi.trans.insert.i = zext i8 %.promoted4.i to i64
-  %.phi.trans.insert6.i = getelementptr inbounds nuw i8, ptr %i.m, i64 %.phi.trans.insert.i
-  %.pre.i = load i8, ptr %.phi.trans.insert6.i, align 1, !tbaa !76
+  %.pre.i = load i8, ptr %5, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %.lr.ph.i
-  %i.u = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.as, %bb.g ]
-  %i.v = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.au, %bb.g ] ; 3 uses
-  %6 = phi i8 [ %.promoted4.i, %.lr.ph.i ], [ %i.ag, %bb.g ] ; 2 uses
-  %7 = zext i8 %6 to i64                          ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.m, i64 %7 ; 2 uses
-  %i.w = icmp ult i8 %i.u, %i.s
+  %i.u = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.au, %bb.g ] ; 3 uses
+  %i.v = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.ag, %bb.g ] ; 2 uses
+  %6 = zext i8 %i.v to i64                        ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.m, i64 %6 ; 3 uses
+  %8 = load i8, ptr %7, align 1, !tbaa !76
+  %i.w = icmp ult i8 %8, %i.s
   br i1 %i.w, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit
 
 _ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i: ; preds = %bb.f
-  %i.x = getelementptr inbounds nuw [24 x i8], ptr %i.n, i64 %7 ; 5 uses
+  %i.x = getelementptr inbounds nuw [24 x i8], ptr %i.n, i64 %6 ; 5 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 16 ; 2 uses
   %i.z = load i64, ptr %i.y, align 8, !tbaa !432
   %i.aa = load i64, ptr %i.x, align 8, !tbaa !429
@@ -1218,7 +1209,7 @@ _ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exi
   br i1 %i.ae, label %bb.g, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit
 
 bb.g:                                             ; preds = %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i
-  %i.af = add nuw i8 %6, 1
+  %i.af = add nuw i8 %i.v, 1
   %i.ag = and i8 %i.af, 7                         ; 3 uses
   store i8 %i.ag, ptr %5, align 8, !tbaa !472
   %i.ah = zext nneg i8 %i.ag to i64               ; 2 uses
@@ -1236,18 +1227,18 @@ bb.g:                                             ; preds = %_ZN3tbb6detail2d112
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
   %i.aq = load i64, ptr %i.ap, align 8, !tbaa !432
   store i64 %i.aq, ptr %i.y, align 8, !tbaa !432
-  %i.ar = load i8, ptr %8, align 1, !tbaa !76
-  %i.as = add i8 %i.ar, 1                         ; 3 uses
-  store i8 %i.as, ptr %8, align 1, !tbaa !76
+  %i.ar = load i8, ptr %7, align 1, !tbaa !76
+  %i.as = add i8 %i.ar, 1                         ; 2 uses
+  store i8 %i.as, ptr %7, align 1, !tbaa !76
   %i.at = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.ah
   store i8 %i.as, ptr %i.at, align 1, !tbaa !76
-  %i.au = add nuw nsw i8 %i.v, 1                  ; 3 uses
+  %i.au = add nuw nsw i8 %i.u, 1                  ; 3 uses
   store i8 %i.au, ptr %i.l, align 2, !tbaa !471
   %exitcond.not.i = icmp eq i8 %i.au, 8
   br i1 %exitcond.not.i, label %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit.thread, label %bb.f, !llvm.loop !30
 
 _ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE13split_to_fillEh.exit: ; preds = %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i, %bb.f, %bb.e
-  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.v, %bb.f ], [ %i.v, %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i ] ; 2 uses
+  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.u, %bb.f ], [ %i.u, %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeImEELh8EE12is_divisibleEh.exit.i ] ; 2 uses
   %i.av = load ptr, ptr %i.o, align 8, !tbaa !521
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 24
   %i.ax = load atomic i8, ptr %i.aw monotonic, align 1, !range !78, !noundef !79
@@ -1650,7 +1641,7 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 1 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 2 ; 6 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %4, i64 3 ; 5 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %4, i64 3 ; 4 uses
   store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %4, align 8, !tbaa !76
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %2, i64 32, i1 false), !tbaa.struct !522
@@ -1670,23 +1661,20 @@ bb.e:                                             ; preds = %thread-pre-split, %
   br i1 %i.s, label %.lr.ph.i, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit
 
 .lr.ph.i:                                         ; preds = %bb.e
-  %.promoted4.i = load i8, ptr %4, align 8        ; 2 uses
-  %.phi.trans.insert.i = zext i8 %.promoted4.i to i64
-  %.phi.trans.insert6.i = getelementptr inbounds nuw i8, ptr %i.n, i64 %.phi.trans.insert.i
-  %.pre.i = load i8, ptr %.phi.trans.insert6.i, align 1, !tbaa !76
+  %.pre.i = load i8, ptr %4, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %.lr.ph.i
-  %i.t = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.au, %bb.g ]
-  %i.u = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.aw, %bb.g ] ; 3 uses
-  %5 = phi i8 [ %.promoted4.i, %.lr.ph.i ], [ %i.af, %bb.g ] ; 2 uses
-  %6 = zext i8 %5 to i64                          ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.n, i64 %6 ; 2 uses
-  %i.v = icmp ult i8 %i.t, %i.r
+  %i.t = phi i8 [ %.promoted.i, %.lr.ph.i ], [ %i.aw, %bb.g ] ; 3 uses
+  %i.u = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.af, %bb.g ] ; 2 uses
+  %5 = zext i8 %i.u to i64                        ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.n, i64 %5 ; 3 uses
+  %7 = load i8, ptr %6, align 1, !tbaa !76
+  %i.v = icmp ult i8 %7, %i.r
   br i1 %i.v, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit
 
 _ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i: ; preds = %bb.f
-  %i.w = getelementptr inbounds nuw [32 x i8], ptr %i.o, i64 %6 ; 6 uses
+  %i.w = getelementptr inbounds nuw [32 x i8], ptr %i.o, i64 %5 ; 6 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 16 ; 2 uses
   %i.y = load i64, ptr %i.x, align 8, !tbaa !327
   %i.z = load i64, ptr %i.w, align 8, !tbaa !325
@@ -1697,7 +1685,7 @@ _ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_
   br i1 %i.ad, label %bb.g, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit
 
 bb.g:                                             ; preds = %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i
-  %i.ae = add nuw i8 %5, 1
+  %i.ae = add nuw i8 %i.u, 1
   %i.af = and i8 %i.ae, 7                         ; 3 uses
   store i8 %i.af, ptr %4, align 8, !tbaa !1026
   %i.ag = zext nneg i8 %i.af to i64               ; 2 uses
@@ -1719,18 +1707,18 @@ bb.g:                                             ; preds = %_ZN3tbb6detail2d112
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ah, i64 24
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !357, !nonnull !79, !align !202
   store ptr %i.as, ptr %i.aq, align 8, !tbaa !328
-  %i.at = load i8, ptr %7, align 1, !tbaa !76
-  %i.au = add i8 %i.at, 1                         ; 3 uses
-  store i8 %i.au, ptr %7, align 1, !tbaa !76
+  %i.at = load i8, ptr %6, align 1, !tbaa !76
+  %i.au = add i8 %i.at, 1                         ; 2 uses
+  store i8 %i.au, ptr %6, align 1, !tbaa !76
   %i.av = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.ag
   store i8 %i.au, ptr %i.av, align 1, !tbaa !76
-  %i.aw = add nuw nsw i8 %i.u, 1                  ; 3 uses
+  %i.aw = add nuw nsw i8 %i.t, 1                  ; 3 uses
   store i8 %i.aw, ptr %i.m, align 2, !tbaa !1025
   %exitcond.not.i = icmp eq i8 %i.aw, 8
   br i1 %exitcond.not.i, label %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit.thread, label %bb.f, !llvm.loop !1020
 
 _ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE13split_to_fillEh.exit: ; preds = %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i, %bb.f, %bb.e
-  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.u, %bb.f ], [ %i.u, %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i ] ; 2 uses
+  %.pr = phi i8 [ %.promoted.i, %bb.e ], [ %i.t, %bb.f ], [ %i.t, %_ZN3tbb6detail2d112range_vectorIN7openvdb5v13_04tree11LeafManagerINS5_4TreeINS5_8RootNodeINS5_12InternalNodeINS9_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE9LeafRangeELh8EE12is_divisibleEh.exit.i ] ; 2 uses
   %i.ax = load ptr, ptr %i.p, align 16, !tbaa !524
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 24
   %i.az = load atomic i8, ptr %i.ay monotonic, align 1, !range !78, !noundef !79
