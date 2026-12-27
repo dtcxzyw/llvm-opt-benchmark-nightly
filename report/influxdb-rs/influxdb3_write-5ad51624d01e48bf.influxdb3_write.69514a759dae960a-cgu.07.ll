@@ -204,12 +204,12 @@ bb.au:                                            ; preds = %_RNvXs1_NtCs4NRVxsY
   br label %bb.ay
 
 .body38.i.i:                                      ; preds = %.body42.i.i, %bb.bu, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i, %bb.bt, %bb.bn, %.body.i.i, %bb.at
-  %i.ff = phi ptr [ %i.gi, %.body.i.i ], [ %i.es, %bb.at ], [ %i.ly, %.body42.i.i ], [ %i.hd, %bb.bn ], [ %7, %bb.bu ], [ %i.hd, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hd, %bb.bt ]
-  %i.fg = phi ptr [ %i.gj, %.body.i.i ], [ %i.et, %bb.at ], [ %i.lz, %.body42.i.i ], [ %i.he, %bb.bn ], [ %i.ib, %bb.bu ], [ %i.he, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.he, %bb.bt ]
-  %i.fh = phi ptr [ %i.gk, %.body.i.i ], [ %i.eu, %bb.at ], [ %i.ma, %.body42.i.i ], [ %i.hf, %bb.bn ], [ %i.ic, %bb.bu ], [ %i.hf, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hf, %bb.bt ]
-  %i.fi = phi ptr [ %i.gl, %.body.i.i ], [ %i.ev, %bb.at ], [ %i.mb, %.body42.i.i ], [ %i.hg, %bb.bn ], [ %i.id, %bb.bu ], [ %i.hg, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hg, %bb.bt ]
+  %i.ff = phi ptr [ %i.gi, %.body.i.i ], [ %i.es, %bb.at ], [ %i.ly, %.body42.i.i ], [ %i.hd, %bb.bn ], [ %i.ib, %bb.bu ], [ %i.hd, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hd, %bb.bt ]
+  %i.fg = phi ptr [ %i.gj, %.body.i.i ], [ %i.et, %bb.at ], [ %i.lz, %.body42.i.i ], [ %i.he, %bb.bn ], [ %i.ic, %bb.bu ], [ %i.he, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.he, %bb.bt ]
+  %i.fh = phi ptr [ %i.gk, %.body.i.i ], [ %i.eu, %bb.at ], [ %i.ma, %.body42.i.i ], [ %i.hf, %bb.bn ], [ %i.id, %bb.bu ], [ %i.hf, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hf, %bb.bt ]
+  %i.fi = phi ptr [ %i.gl, %.body.i.i ], [ %i.ev, %bb.at ], [ %i.mb, %.body42.i.i ], [ %i.hg, %bb.bn ], [ %.sroa.0.0136.i, %bb.bu ], [ %i.hg, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hg, %bb.bt ]
   %.pn22.pn.i.i = phi { ptr, i32 } [ %eh.lpad-body.i.i, %.body.i.i ], [ %i.fb, %bb.at ], [ %.pn19.pn.i.i, %.body42.i.i ], [ %i.hj, %bb.bn ], [ %i.ie, %bb.bu ], [ %i.hv, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hv, %bb.bt ]
-  %i.fj = phi <2 x ptr> [ %i.gm, %.body.i.i ], [ %i.ew, %bb.at ], [ %i.mc, %.body42.i.i ], [ %i.hh, %bb.bn ], [ %9, %bb.bu ], [ %i.hh, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hh, %bb.bt ]
+  %i.fj = phi <2 x ptr> [ %i.gm, %.body.i.i ], [ %i.ew, %bb.at ], [ %i.mc, %.body42.i.i ], [ %i.hh, %bb.bn ], [ %.merged, %bb.bu ], [ %i.hh, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i ], [ %i.hh, %bb.bt ]
   %i.fk = getelementptr inbounds nuw i8, ptr %1, i64 344
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store6upload14WriteMultipartECs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef align 8 dereferenceable(104) %i.fk) #34
           to label %bb.dh unwind label %bb.bl, !noalias !2848
@@ -286,7 +286,7 @@ bb.bb:                                            ; preds = %bb.ay, %bb.ax
   %i.gb = phi ptr [ %i.fp, %bb.ay ], [ %i.er, %bb.ax ] ; 4 uses
   %i.gc = phi ptr [ %i.fs, %bb.ay ], [ %.phi.trans.insert.i.i, %bb.ax ] ; 2 uses
   %i.gd = phi ptr [ %i.ft, %bb.ay ], [ %i.fl, %bb.ax ]
-  %i.ge = phi <2 x ptr> [ %i.fu, %bb.ay ], [ undef, %bb.ax ] ; 5 uses
+  %i.ge = phi <2 x ptr> [ %i.fu, %bb.ay ], [ undef, %bb.ax ] ; 4 uses
   %i.gf = getelementptr inbounds nuw i8, ptr %1, i64 624
   invoke void @_RNvXs0_NtNtCs5SRHcsv2kA9_12futures_util6future7poll_fnINtB5_6PollFnNCNCNvMNtCs1LivM9IBWqb_12object_store6uploadNtB1a_14WriteMultipart17wait_for_capacity00ENtNtNtCs4NRVxsYgnAr_4core6future6future6Future4pollCs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %i.e, ptr noalias noundef nonnull align 8 dereferenceable(16) %i.gf, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.be unwind label %bb.bc, !noalias !2848
@@ -334,8 +334,6 @@ bb.bg:                                            ; preds = %bb.be
 
 bb.bh:                                            ; preds = %bb.bg
   %i.gq = getelementptr inbounds nuw i8, ptr %1, i64 408
-  %3 = extractelement <2 x ptr> %i.ge, i64 0
-  %4 = extractelement <2 x ptr> %i.ge, i64 1
   %i.gr = invoke { ptr, ptr } @_RNvXs_NtCs1LivM9IBWqb_12object_store6uploadINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_15MultipartUploadEL_EB1e_8completeCs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.gq)
           to label %bb.bi unwind label %bb.bu, !noalias !2848 ; 2 uses
 
@@ -358,10 +356,8 @@ bb.bk:                                            ; preds = %bb.dj, %bb.bj
   %i.gy = phi ptr [ %i.mh, %bb.dj ], [ %i.gb, %bb.bj ] ; 2 uses
   %.sroa.078.0.i.i = phi i64 [ %i.mm, %bb.dj ], [ %i.gn, %bb.bj ]
   %i.gz = phi <2 x ptr> [ %i.mo, %bb.dj ], [ %i.gp, %bb.bj ]
-  %i.ha = phi <2 x ptr> [ %i.mi, %bb.dj ], [ %i.ge, %bb.bj ] ; 3 uses
+  %i.ha = phi <2 x ptr> [ %i.mi, %bb.dj ], [ %i.ge, %bb.bj ] ; 2 uses
   %i.hb = getelementptr inbounds nuw i8, ptr %1, i64 344
-  %5 = extractelement <2 x ptr> %i.ha, i64 0
-  %6 = extractelement <2 x ptr> %i.ha, i64 1
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store6upload14WriteMultipartECs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef align 8 dereferenceable(104) %i.hb)
           to label %.thread73.i unwind label %bb.di, !noalias !2848
 
@@ -453,16 +449,13 @@ _RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allo
   br label %.body38.i.i
 
 bb.bu:                                            ; preds = %bb.dj, %bb.bh
-  %7 = phi ptr [ %i.me, %bb.dj ], [ %i.fy, %bb.bh ]
-  %i.ib = phi ptr [ %i.mf, %bb.dj ], [ %i.fz, %bb.bh ]
-  %i.ic = phi ptr [ %i.mg, %bb.dj ], [ %i.ga, %bb.bh ]
-  %i.id = phi ptr [ %i.mh, %bb.dj ], [ %i.gb, %bb.bh ]
-  %.sroa.0.0136.i = phi ptr [ %14, %bb.dj ], [ %3, %bb.bh ]
-  %.sroa.10.0112.i = phi ptr [ %15, %bb.dj ], [ %4, %bb.bh ]
+  %i.ib = phi ptr [ %i.me, %bb.dj ], [ %i.fy, %bb.bh ]
+  %i.ic = phi ptr [ %i.mf, %bb.dj ], [ %i.fz, %bb.bh ]
+  %i.id = phi ptr [ %i.mg, %bb.dj ], [ %i.ga, %bb.bh ]
+  %.sroa.0.0136.i = phi ptr [ %i.mh, %bb.dj ], [ %i.gb, %bb.bh ]
+  %.merged = phi <2 x ptr> [ %i.mi, %bb.dj ], [ %i.ge, %bb.bh ]
   %i.ie = landingpad { ptr, i32 }
           cleanup
-  %8 = insertelement <2 x ptr> poison, ptr %.sroa.0.0136.i, i64 0
-  %9 = insertelement <2 x ptr> %8, ptr %.sroa.10.0112.i, i64 1
   br label %.body38.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultNtCs1LivM9IBWqb_12object_store9PutResultNtB2q_5ErrorENtNtB4_6marker4SendEL_EEECs92BnbMq7p8c_15influxdb3_write.exit.i.i: ; preds = %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i, %bb.bs
@@ -484,10 +477,8 @@ bb.bw:                                            ; preds = %bb.dg, %bb.bv
   %i.il = phi ptr [ %i.hg, %bb.bv ], [ %i.mh, %bb.dg ] ; 2 uses
   %.sroa.078.1.i.i = phi i64 [ -1, %bb.bv ], [ %.sroa.082.0.copyload.i.i, %bb.dg ] ; 2 uses
   %i.im = phi <2 x ptr> [ %i.ih, %bb.bv ], [ %i.nk, %bb.dg ]
-  %i.in = phi <2 x ptr> [ %i.hh, %bb.bv ], [ %i.mi, %bb.dg ] ; 3 uses
+  %i.in = phi <2 x ptr> [ %i.hh, %bb.bv ], [ %i.mi, %bb.dg ] ; 2 uses
   %i.io = getelementptr inbounds nuw i8, ptr %1, i64 344
-  %10 = extractelement <2 x ptr> %i.in, i64 0
-  %11 = extractelement <2 x ptr> %i.in, i64 1
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store6upload14WriteMultipartECs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef align 8 dereferenceable(104) %i.io)
           to label %bb.dk unwind label %bb.di, !noalias !2848
 
@@ -787,7 +778,7 @@ bb.cx:                                            ; preds = %bb.cw, %bb.aq
   %i.mf = phi ptr [ %i.x, %bb.aq ], [ %i.jt, %bb.cw ] ; 6 uses
   %i.mg = phi ptr [ %.phi.trans.insert.i, %bb.aq ], [ %i.ju, %bb.cw ] ; 7 uses
   %i.mh = phi ptr [ %i.er, %bb.aq ], [ %i.jv, %bb.cw ] ; 6 uses
-  %i.mi = phi <2 x ptr> [ undef, %bb.aq ], [ %i.jz, %bb.cw ] ; 7 uses
+  %i.mi = phi <2 x ptr> [ undef, %bb.aq ], [ %i.jz, %bb.cw ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2846
   %i.mj = getelementptr inbounds nuw i8, ptr %1, i64 600 ; 3 uses
   invoke void @_RNvXs_NtNtCs4NRVxsYgnAr_4core6future6futureINtNtB8_3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Futurep6OutputINtNtB8_6result6ResultuNtCs1LivM9IBWqb_12object_store5ErrorENtNtB8_6marker4SendEL_EEB1u_4pollCs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(16) %i.mj, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
@@ -889,7 +880,7 @@ bb.dh:                                            ; preds = %bb.di, %.body38.i.i
   %i.nn = phi ptr [ %i.ns, %bb.di ], [ %i.fh, %.body38.i.i ]
   %i.no = phi ptr [ %i.nt, %bb.di ], [ %i.fi, %.body38.i.i ]
   %.pn25.i.i = phi { ptr, i32 } [ %i.nu, %bb.di ], [ %.pn22.pn.i.i, %.body38.i.i ]
-  %i.np = phi <2 x ptr> [ %13, %bb.di ], [ %i.fj, %.body38.i.i ]
+  %i.np = phi <2 x ptr> [ %.merged37, %bb.di ], [ %i.fj, %.body38.i.i ]
   store i8 2, ptr %i.nn, align 8, !noalias !2846
   br label %.body30.i
 
@@ -898,19 +889,14 @@ bb.di:                                            ; preds = %bb.bw, %bb.bk
   %i.nr = phi ptr [ %i.ij, %bb.bw ], [ %i.gw, %bb.bk ]
   %i.ns = phi ptr [ %i.ik, %bb.bw ], [ %i.gx, %bb.bk ]
   %i.nt = phi ptr [ %i.il, %bb.bw ], [ %i.gy, %bb.bk ]
-  %.sroa.0.0137.i = phi ptr [ %10, %bb.bw ], [ %5, %bb.bk ]
-  %.sroa.10.0113.i = phi ptr [ %11, %bb.bw ], [ %6, %bb.bk ]
+  %.merged37 = phi <2 x ptr> [ %i.in, %bb.bw ], [ %i.ha, %bb.bk ]
   %i.nu = landingpad { ptr, i32 }
           cleanup
-  %12 = insertelement <2 x ptr> poison, ptr %.sroa.0.0137.i, i64 0
-  %13 = insertelement <2 x ptr> %12, ptr %.sroa.10.0113.i, i64 1
   br label %bb.dh
 
 bb.dj:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultuNtCs1LivM9IBWqb_12object_store5ErrorENtNtB4_6marker4SendEL_EEECs92BnbMq7p8c_15influxdb3_write.exit.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.580.i.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.375.i.sroa.5.i, i64 48, i1 false), !noalias !2846
   %i.nv = getelementptr inbounds nuw i8, ptr %1, i64 520
-  %14 = extractelement <2 x ptr> %i.mi, i64 0
-  %15 = extractelement <2 x ptr> %i.mi, i64 1
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCs1LivM9IBWqb_12object_store5ErrorECs92BnbMq7p8c_15influxdb3_write(ptr noalias noundef align 8 dereferenceable(72) %i.nv)
           to label %bb.bk unwind label %bb.bu, !noalias !2848
 

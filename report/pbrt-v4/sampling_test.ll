@@ -205,12 +205,11 @@ _ZN4pbrt11SobolSampleINS_12NoRandomizerEEEfliT_.exit62: ; preds = %_ZN4pbrt20Sob
   %i.cp = fptosi float %i.co to i32               ; 2 uses
   %i.cq = sitofp i32 %i.cp to float               ; 2 uses
   %i.cr = fmul nnan float %.sroa.speculated.i61, %i.cn
-  %i.cs = fptosi float %i.cr to i32
-  %i.ct = uitofp nneg i32 %i.cs to float          ; 3 uses
+  %i.cs = fptosi float %i.cr to i32               ; 2 uses
+  %i.ct = uitofp nneg i32 %i.cs to float          ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
-  %7 = fptosi float %i.ct to i32
   %i.cu = icmp eq i32 %i.ax, %i.cp                ; 2 uses
-  %i.cv = icmp eq i32 %i.ay, %7                   ; 2 uses
+  %i.cv = icmp eq i32 %i.ay, %i.cs                ; 2 uses
   %i.cw = select i1 %i.cu, i1 %i.cv, i1 false
   br i1 %i.cw, label %_ZN7testing15AssertionResultD2Ev.exit, label %bb.o
 

@@ -205,10 +205,9 @@ bb.j:                                             ; preds = %bb.i
   %.165.2 = select i1 %i.ad, float %i.w, float %i.ah
   %i.ai = fmul float %.165.2, 1.000000e+01
   %i.aj = fdiv float %i.ai, %i.b
-  %4 = uitofp nneg i32 %.161.2 to double
-  %5 = fdiv double 1.000000e+00, %4
-  %6 = fptrunc double %5 to float
-  %i.ak = tail call noundef float @powf(float noundef %i.aj, float noundef %6) #35
+  %4 = uitofp nneg i32 %.161.2 to float
+  %5 = fdiv float 1.000000e+00, %4
+  %i.ak = tail call noundef float @powf(float noundef %i.aj, float noundef %5) #35
   br label %bb.b
 
 .preheader:                                       ; preds = %bb.i
