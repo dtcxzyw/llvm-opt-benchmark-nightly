@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %bb.w
   br label %.critedge.i234
 
 .critedge.i234:                                   ; preds = %..critedge.i234_crit_edge, %bb.w
-  %i.mj = phi ptr [ %.pre935, %..critedge.i234_crit_edge ], [ %i.ca, %bb.w ] ; 6 uses
+  %i.mj = phi ptr [ %.pre935, %..critedge.i234_crit_edge ], [ %i.ca, %bb.w ] ; 4 uses
   %i.mk = load i32, ptr %i.v, align 8, !tbaa !517
   %i.ml = urem i32 %.0.lcssa.i.i.i245, %i.mk      ; 2 uses
   %i.mm = zext nneg i32 %i.ml to i64              ; 3 uses
@@ -214,12 +214,7 @@ bb.x:                                             ; preds = %bb.w
   %i.mp = load i32, ptr %i.mo, align 8            ; 2 uses
   %i.mq = and i32 %i.mp, 2
   %.not46.i = icmp eq i32 %i.mq, 0
-  br i1 %.not46.i, label %.loopexit.thread.i.thread, label %.lr.ph.i.preheader
-
-.loopexit.thread.i.thread:                        ; preds = %.critedge.i234
-  %3 = getelementptr inbounds nuw [16 x i8], ptr %i.mj, i64 %i.mm ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  br label %bb.ag
+  br i1 %.not46.i, label %.loopexit.thread.i, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %.critedge.i234
   %i.mr = getelementptr inbounds nuw i8, ptr %.0116768, i64 20
@@ -491,50 +486,50 @@ _ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit
   %.not.i235 = icmp eq i32 %i.qn, 0
   br i1 %.not.i235, label %.loopexit.thread.i.a, label %.lr.ph.i, !llvm.loop !26
 
-.loopexit.thread.i.a:                             ; preds = %._crit_edge.i, %bb.z, %_ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit.i.us.i.i.i.i.i518, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.i555", %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.us.i584"
+.loopexit.thread.i.a:                             ; preds = %bb.z, %._crit_edge.i, %_ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit.i.us.i.i.i.i.i518, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.i555", %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.us.i584"
   %.03245.i = phi i32 [ %.03247.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.i555" ], [ %.03247.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.us.i584" ], [ %.03247.i, %_ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit.i.us.i.i.i.i.i518 ], [ %.03247.i, %bb.z ], [ %spec.select.i, %._crit_edge.i ]
   %.03143.i = phi i32 [ %.03148.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.i555" ], [ %.03148.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.us.i584" ], [ %.03148.i, %_ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit.i.us.i.i.i.i.i518 ], [ %.03148.i, %bb.z ], [ %i.qi, %._crit_edge.i ]
-  %.03041.i = phi i32 [ %.050.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.i555" ], [ %.050.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.us.i584" ], [ %.050.i, %_ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit.i.us.i.i.i.i.i518 ], [ %.050.i, %bb.z ], [ %i.qg, %._crit_edge.i ] ; 2 uses
+  %.03041.i = phi i32 [ %.050.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.i555" ], [ %.050.i, %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEEMS6_KFbvERK3$_8LPv0EEMS6_KF9hb_pair_tIjS4_EvEL24hb_function_sortedness_t0ELSD_0EESG_EppEv.exit.us.i584" ], [ %.050.i, %_ZNR9hb_iter_tI10hb_array_tIN12hb_hashmap_tIj6TripleLb0EE6item_tEERS4_EppEv.exit.i.us.i.i.i.i.i518 ], [ %.050.i, %bb.z ], [ %i.qg, %._crit_edge.i ]
   %.03245.fr.i = freeze i32 %.03245.i             ; 2 uses
   %i.qo = icmp eq i32 %.03245.fr.i, -1
   %spec.select71.i = select i1 %i.qo, i32 %.03143.i, i32 %.03245.fr.i
-  %.phi.trans.insert936 = zext i32 %spec.select71.i to i64 ; 2 uses
-  %.phi.trans.insert937 = getelementptr inbounds nuw [16 x i8], ptr %i.mj, i64 %.phi.trans.insert936
-  %.phi.trans.insert938 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert937, i64 8
-  %.pre939 = load i32, ptr %.phi.trans.insert938, align 8
-  %.pre943 = and i32 %.pre939, 2
-  %5 = icmp eq i32 %.pre943, 0
-  %6 = getelementptr inbounds nuw [16 x i8], ptr %i.mj, i64 %.phi.trans.insert936 ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
-  br i1 %5, label %bb.ag, label %bb.af
+  %.phi.trans.insert936 = zext i32 %spec.select71.i to i64
+  br label %.loopexit.thread.i
 
-bb.af:                                            ; preds = %.loopexit.thread.i.a
+.loopexit.thread.i:                               ; preds = %.loopexit.thread.i.a, %.critedge.i234
+  %.pre-phi939 = phi i64 [ %.phi.trans.insert936, %.loopexit.thread.i.a ], [ %i.mm, %.critedge.i234 ]
+  %.0304164.i = phi i32 [ %.03041.i, %.loopexit.thread.i.a ], [ 0, %.critedge.i234 ]
+  %3 = getelementptr inbounds nuw [16 x i8], ptr %i.mj, i64 %.pre-phi939 ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  %5 = load i32, ptr %4, align 8
+  %6 = and i32 %5, 2
+  %.not38.i = icmp eq i32 %6, 0
+  br i1 %.not38.i, label %bb.ag, label %bb.af
+
+bb.af:                                            ; preds = %.loopexit.thread.i
   %i.qp = load i32, ptr %i.aa, align 8, !tbaa !525
   %i.qq = add i32 %i.qp, -1
   store i32 %i.qq, ptr %i.aa, align 8, !tbaa !525
-  %i.qr = load i32, ptr %7, align 8
+  %i.qr = load i32, ptr %4, align 8
   %i.qs = and i32 %i.qr, 1
   %i.qt = load i32, ptr %i.ab, align 4, !tbaa !527
   %i.qu = sub i32 %i.qt, %i.qs
   store i32 %i.qu, ptr %i.ab, align 4, !tbaa !527
   br label %bb.ag
 
-bb.ag:                                            ; preds = %.loopexit.thread.i.thread, %bb.af, %.loopexit.thread.i.a
-  %8 = phi ptr [ %4, %.loopexit.thread.i.thread ], [ %7, %bb.af ], [ %7, %.loopexit.thread.i.a ]
-  %9 = phi ptr [ %3, %.loopexit.thread.i.thread ], [ %6, %bb.af ], [ %6, %.loopexit.thread.i.a ] ; 2 uses
-  %.0304164.i1028 = phi i32 [ 0, %.loopexit.thread.i.thread ], [ %.03041.i, %bb.af ], [ %.03041.i, %.loopexit.thread.i.a ]
-  store ptr %.0116768, ptr %9, align 8, !tbaa !519
-  %i.qv = getelementptr inbounds nuw i8, ptr %9, i64 12
+bb.ag:                                            ; preds = %bb.af, %.loopexit.thread.i
+  store ptr %.0116768, ptr %3, align 8, !tbaa !519
+  %i.qv = getelementptr inbounds nuw i8, ptr %3, i64 12
   store i32 -1, ptr %i.qv, align 4, !tbaa !528
   %i.qw = shl nuw i32 %.0.lcssa.i.i.i245, 2
   %i.qx = or disjoint i32 %i.qw, 3
-  store i32 %i.qx, ptr %8, align 8
+  store i32 %i.qx, ptr %4, align 8
   %i.qy = load <2 x i32>, ptr %i.ab, align 4, !tbaa !101
   %i.qz = add <2 x i32> %i.qy, splat (i32 1)      ; 2 uses
   store <2 x i32> %i.qz, ptr %i.ab, align 4, !tbaa !101
   %i.ra = load i16, ptr %i.r, align 2, !tbaa !529
   %i.rb = zext i16 %i.ra to i32
-  %i.rc = icmp ugt i32 %.0304164.i1028, %i.rb
+  %i.rc = icmp ugt i32 %.0304164.i, %i.rb
   br i1 %i.rc, label %bb.ah, label %.critedge146, !prof !99
 
 bb.ah:                                            ; preds = %bb.ag

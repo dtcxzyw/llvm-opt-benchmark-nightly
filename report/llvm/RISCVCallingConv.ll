@@ -204,7 +204,7 @@ bb.cx:                                            ; preds = %bb.cw
   br i1 %spec.select.i442, label %.thread613.thread, label %bb.cy
 
 bb.cy:                                            ; preds = %bb.cx
-  %i.oi = zext nneg i16 %2 to i64                 ; 2 uses
+  %i.oi = zext nneg i16 %2 to i64                 ; 3 uses
   %i.oj = getelementptr [16 x i8], ptr @_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable, i64 %i.oi ; 2 uses
   %.sroa.2.0..sroa_idx.i.i = getelementptr i8, ptr %i.oj, i64 -8
   %.sroa.2.0.copyload.i.i = load i8, ptr %.sroa.2.0..sroa_idx.i.i, align 8
@@ -217,7 +217,7 @@ bb.cz:                                            ; preds = %bb.cy
 
 _ZNK4llvm8TypeSizecvmEv.exit445:                  ; preds = %bb.cy
   %i.ol = getelementptr i8, ptr %i.oj, i64 -16
-  %.sroa.0.0.copyload.i.i = load i64, ptr %i.ol, align 16 ; 2 uses
+  %.sroa.0.0.copyload.i.i = load i64, ptr %i.ol, align 16
   %i.om = add i64 %.sroa.0.0.copyload.i.i, 7
   %i.on = lshr i64 %i.om, 3
   %i.oo = trunc i64 %i.on to i32
@@ -228,14 +228,14 @@ bb.da:                                            ; preds = %_ZNK4llvm8TypeSizec
   %i.oq = getelementptr i8, ptr %i.op, i64 -2
   %i.or = load i16, ptr %i.oq, align 2, !tbaa !56
   %.phi.trans.insert = zext i16 %i.or to i64
-  %.phi.trans.insert665 = getelementptr [16 x i8], ptr @_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable, i64 %.phi.trans.insert
-  %.phi.trans.insert666 = getelementptr i8, ptr %.phi.trans.insert665, i64 -16
-  %.sroa.0.0.copyload.i.i446.pre = load i64, ptr %.phi.trans.insert666, align 16
   br label %_ZNK4llvm3MVT19getScalarSizeInBitsEv.exit
 
 _ZNK4llvm3MVT19getScalarSizeInBitsEv.exit:        ; preds = %_ZNK4llvm8TypeSizecvmEv.exit445, %bb.da
-  %.sroa.0.0.copyload.i.i446.a = phi i64 [ %.sroa.0.0.copyload.i.i446.pre, %bb.da ], [ %.sroa.0.0.copyload.i.i, %_ZNK4llvm8TypeSizecvmEv.exit445 ]
-  %i.os = lshr i64 %.sroa.0.0.copyload.i.i446.a, 3 ; 2 uses
+  %.sroa.0.0.copyload.i.i446.a = phi i64 [ %i.oi, %_ZNK4llvm8TypeSizecvmEv.exit445 ], [ %.phi.trans.insert, %bb.da ]
+  %29 = getelementptr [16 x i8], ptr @_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable, i64 %.sroa.0.0.copyload.i.i446.a
+  %30 = getelementptr i8, ptr %29, i64 -16
+  %.sroa.0.0.copyload.i.i446 = load i64, ptr %30, align 16
+  %i.os = lshr i64 %.sroa.0.0.copyload.i.i446, 3  ; 2 uses
   %.not.i447.not = icmp eq i64 %i.os, 0
   %i.ot = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.os, i1 true)
   %i.ou = trunc nuw nsw i64 %i.ot to i8

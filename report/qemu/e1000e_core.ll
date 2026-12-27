@@ -204,18 +204,18 @@ bb.cl:                                            ; preds = %bb.ck
   %i.of = zext nneg i8 %i.nn to i32
   call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.20, i32 noundef %i.of, i64 noundef %i.oa, i32 noundef %i.nu, ptr noundef %.041.i.i, i32 noundef %i.ny) #12
   %.phi.trans.insert.i.i.a = zext i8 %.pre42.i.i to i64 ; 2 uses
-  %.phi.trans.insert43.i.i = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %.phi.trans.insert.i.i.a
-  %.pre44.i.i = load i64, ptr %.phi.trans.insert43.i.i, align 8
-  %.phi.trans.insert45.i.i = getelementptr inbounds nuw [2 x i8], ptr %5, i64 %.phi.trans.insert.i.i.a
-  %.pre46.i.i = load i16, ptr %.phi.trans.insert45.i.i, align 2
+  %.phi.trans.insert.i.i = getelementptr inbounds nuw [2 x i8], ptr %5, i64 %.phi.trans.insert.i.i.a
+  %.pre44.i.i = load i16, ptr %.phi.trans.insert.i.i, align 2
+  %.phi.trans.insert45.i.i = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %.phi.trans.insert.i.i.a
+  %.pre46.i.i = load i64, ptr %.phi.trans.insert45.i.i, align 8
   br label %trace_e1000e_rx_desc_buff_write.exit.i.i
 
 trace_e1000e_rx_desc_buff_write.exit.i.i:         ; preds = %bb.cl, %bb.ck, %bb.cj, %bb.ci
-  %8 = phi i16 [ %i.nt, %bb.ci ], [ %i.nt, %bb.cj ], [ %i.nt, %bb.ck ], [ %.pre46.i.i, %bb.cl ]
-  %9 = phi i64 [ %i.oa, %bb.ci ], [ %i.oa, %bb.cj ], [ %i.oa, %bb.ck ], [ %.pre44.i.i, %bb.cl ]
+  %8 = phi i64 [ %i.oa, %bb.ci ], [ %i.oa, %bb.cj ], [ %i.oa, %bb.ck ], [ %.pre46.i.i, %bb.cl ]
+  %9 = phi i16 [ %i.nt, %bb.ci ], [ %i.nt, %bb.cj ], [ %i.nt, %bb.ck ], [ %.pre44.i.i, %bb.cl ]
   %i.og = load ptr, ptr %i.gv, align 8
-  %i.oh = zext i16 %8 to i64
-  %i.oi = add i64 %9, %i.oh
+  %i.oh = zext i16 %9 to i64
+  %i.oi = add i64 %8, %i.oh
   %i.oj = getelementptr inbounds nuw i8, ptr %i.og, i64 576
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !14
   fence seq_cst
@@ -332,18 +332,18 @@ bb.ct:                                            ; preds = %bb.cs
   %i.qd = zext nneg i8 %i.pl to i32
   call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.20, i32 noundef %i.qd, i64 noundef %i.py, i32 noundef %i.ps, ptr noundef %.041.i176.i, i32 noundef %i.pw) #12
   %.phi.trans.insert.i182.i = zext i8 %.pre42.i181.i to i64 ; 2 uses
-  %.phi.trans.insert43.i183.i = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %.phi.trans.insert.i182.i
-  %.pre44.i184.i = load i64, ptr %.phi.trans.insert43.i183.i, align 8
-  %.phi.trans.insert45.i185.i = getelementptr inbounds nuw [2 x i8], ptr %5, i64 %.phi.trans.insert.i182.i
-  %.pre46.i186.i = load i16, ptr %.phi.trans.insert45.i185.i, align 2
+  %.phi.trans.insert.i183.i = getelementptr inbounds nuw [2 x i8], ptr %5, i64 %.phi.trans.insert.i182.i
+  %.pre44.i184.i = load i16, ptr %.phi.trans.insert.i183.i, align 2
+  %.phi.trans.insert45.i185.i = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %.phi.trans.insert.i182.i
+  %.pre46.i186.i = load i64, ptr %.phi.trans.insert45.i185.i, align 8
   br label %trace_e1000e_rx_desc_buff_write.exit.i187.i
 
 trace_e1000e_rx_desc_buff_write.exit.i187.i:      ; preds = %bb.ct, %bb.cs, %bb.cr, %bb.cq
-  %10 = phi i16 [ %i.pr, %bb.cq ], [ %i.pr, %bb.cr ], [ %i.pr, %bb.cs ], [ %.pre46.i186.i, %bb.ct ]
-  %11 = phi i64 [ %i.py, %bb.cq ], [ %i.py, %bb.cr ], [ %i.py, %bb.cs ], [ %.pre44.i184.i, %bb.ct ]
+  %10 = phi i64 [ %i.py, %bb.cq ], [ %i.py, %bb.cr ], [ %i.py, %bb.cs ], [ %.pre46.i186.i, %bb.ct ]
+  %11 = phi i16 [ %i.pr, %bb.cq ], [ %i.pr, %bb.cr ], [ %i.pr, %bb.cs ], [ %.pre44.i184.i, %bb.ct ]
   %i.qe = load ptr, ptr %i.gv, align 8
-  %i.qf = zext i16 %10 to i64
-  %i.qg = add i64 %11, %i.qf
+  %i.qf = zext i16 %11 to i64
+  %i.qg = add i64 %10, %i.qf
   %i.qh = getelementptr inbounds nuw i8, ptr %i.qe, i64 576
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !14
   fence seq_cst

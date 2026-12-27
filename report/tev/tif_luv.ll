@@ -205,29 +205,26 @@ bb.c:                                             ; preds = %bb.b, %.preheader
   br i1 %i.l, label %.preheader, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.c
-  %.phi.trans.insert = zext nneg i32 %.1 to i64   ; 2 uses
-  %.phi.trans.insert29 = getelementptr inbounds nuw [8 x i8], ptr @uv_row, i64 %.phi.trans.insert
-  %.phi.trans.insert30 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert29, i64 6
-  %.pre = load i16, ptr %.phi.trans.insert30, align 2, !tbaa !17
-  %.pre32 = sext i16 %.pre to i32
-  %.pre34 = sub nsw i32 %2, %.pre32
-  %3 = sitofp i32 %.pre34 to double
-  %4 = fadd double %3, 5.000000e-01
+  %.phi.trans.insert = zext nneg i32 %.1 to i64
   br label %split
 
 split:                                            ; preds = %bb.b, %._crit_edge
-  %.pre-phi35 = phi double [ %4, %._crit_edge ], [ 5.000000e-01, %bb.b ]
   %.pre-phi = phi i64 [ %.phi.trans.insert, %._crit_edge ], [ %i.c, %bb.b ]
   %.2 = phi i32 [ %.1, %._crit_edge ], [ %i.b, %bb.b ]
-  %i.m = getelementptr inbounds nuw [8 x i8], ptr @uv_row, i64 %.pre-phi
+  %i.m = getelementptr inbounds nuw [8 x i8], ptr @uv_row, i64 %.pre-phi ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.m, i64 6
+  %4 = load i16, ptr %3, align 2, !tbaa !17
+  %5 = sext i16 %4 to i32
+  %6 = sub nsw i32 %2, %5
   %i.n = load float, ptr %i.m, align 8, !tbaa !15
   %i.o = fpext float %i.n to double
+  %7 = sitofp i32 %6 to double
   %i.p = uitofp i32 %.2 to double
-  %5 = fadd double %i.p, 5.000000e-01
-  %i.q = insertelement <2 x double> poison, double %.pre-phi35, i64 0
-  %6 = insertelement <2 x double> %i.q, double %5, i64 1
+  %8 = insertelement <2 x double> poison, double %7, i64 0
+  %i.q = insertelement <2 x double> %8, double %i.p, i64 1
+  %9 = fadd <2 x double> %i.q, splat (double 5.000000e-01)
   %i.r = insertelement <2 x double> <double poison, double f0x3F9158B820000000>, double %i.o, i64 0
-  %i.s = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %6, <2 x double> splat (double f0x3F6CAC0840000000), <2 x double> %i.r) ; 2 uses
+  %i.s = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %9, <2 x double> splat (double f0x3F6CAC0840000000), <2 x double> %i.r) ; 2 uses
   %i.t = extractelement <2 x double> %i.s, i64 0
   store double %i.t, ptr %0, align 8, !tbaa !19
   %i.u = extractelement <2 x double> %i.s, i64 1

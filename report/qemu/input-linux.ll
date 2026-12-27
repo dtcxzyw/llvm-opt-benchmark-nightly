@@ -202,8 +202,8 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
-  %.pre-phi.i = phi i64 [ %.phi.trans.insert.i.a, %bb.m ], [ %i.bh, %bb.l ]
   %1 = phi i8 [ %.pre36.i, %bb.m ], [ %i.bj, %bb.l ]
+  %.pre-phi.i = phi i64 [ %.phi.trans.insert.i.a, %bb.m ], [ %i.bh, %bb.l ]
   %i.bn = getelementptr inbounds nuw i8, ptr %i.q, i64 %.pre-phi.i
   %i.bo = trunc nuw i8 %1 to i1
   br i1 %i.bo, label %bb.o, label %bb.q

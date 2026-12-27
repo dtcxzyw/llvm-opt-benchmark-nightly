@@ -202,9 +202,9 @@ intel_uc_fw_type_repr.exit.i:                     ; preds = %bb.g, %bb.f
 bb.h:                                             ; preds = %bb.e
   %i.p = zext nneg i32 %1 to i64
   %i.q = getelementptr [16 x i8], ptr @blobs_all, i64 %i.p ; 2 uses
-  %i.r = load ptr, ptr %i.q, align 16             ; 6 uses
+  %i.r = load ptr, ptr %i.q, align 16             ; 5 uses
   %i.s = getelementptr i8, ptr %i.q, i64 8
-  %i.t = load i32, ptr %i.s, align 8              ; 5 uses
+  %i.t = load i32, ptr %i.s, align 8              ; 4 uses
   %.not.i = icmp eq i32 %1, 2
   br i1 %.not.i, label %.loopexit, label %.lr.ph157.i
 
@@ -479,18 +479,11 @@ validate_fw_table_type.exit:                      ; preds = %__drm_to_dev.exit14
 
 .loopexit.loopexit:                               ; preds = %bb.ab
   %.pre = load ptr, ptr %i.g, align 8
-  %.pre43 = load i32, ptr %0, align 8             ; 2 uses
-  %.phi.trans.insert = zext i32 %.pre43 to i64
-  %.phi.trans.insert44 = getelementptr [16 x i8], ptr @blobs_all, i64 %.phi.trans.insert ; 2 uses
-  %.pre45 = load ptr, ptr %.phi.trans.insert44, align 16
-  %.phi.trans.insert46 = getelementptr i8, ptr %.phi.trans.insert44, i64 8
-  %.pre47 = load i32, ptr %.phi.trans.insert46, align 8
+  %.pre43 = load i32, ptr %0, align 8
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.h, %.loopexit.loopexit
-  %3 = phi i32 [ %.pre47, %.loopexit.loopexit ], [ %i.t, %bb.h ]
-  %4 = phi ptr [ %.pre45, %.loopexit.loopexit ], [ %i.r, %bb.h ]
-  %i.fv = phi i32 [ %.pre43, %.loopexit.loopexit ], [ 2, %bb.h ]
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.h
+  %i.fv = phi i32 [ %.pre43, %.loopexit.loopexit ], [ 2, %bb.h ] ; 2 uses
   %i.fw = phi ptr [ %.pre, %.loopexit.loopexit ], [ %i.h, %bb.h ]
   %i.fx = load i32, ptr %i.fw, align 8
   %i.fy = getelementptr i8, ptr %i.e, i64 8
@@ -504,14 +497,19 @@ validate_fw_table_type.exit:                      ; preds = %__drm_to_dev.exit14
   %i.gg = and i32 %i.ge, %i.gf
   %i.gh = icmp slt i32 %i.gg, 0
   %spec.select.i21 = select i1 %i.gh, i32 34, i32 %i.fx ; 2 uses
+  %3 = zext i32 %i.fv to i64
+  %4 = getelementptr [16 x i8], ptr @blobs_all, i64 %3 ; 2 uses
+  %5 = load ptr, ptr %4, align 16
+  %6 = getelementptr i8, ptr %4, i64 8
+  %7 = load i32, ptr %6, align 8
   %i.gi = getelementptr i8, ptr %0, i64 32        ; 6 uses
-  %umax.i22 = tail call i32 @llvm.umax.i32(i32 %3, i32 1)
+  %umax.i22 = tail call i32 @llvm.umax.i32(i32 %7, i32 1)
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ai, %.loopexit
   %.04154.i = phi i32 [ 0, %.loopexit ], [ %i.hk, %bb.ai ] ; 2 uses
   %i.gj = sext i32 %.04154.i to i64
-  %i.gk = getelementptr [18 x i8], ptr %4, i64 %i.gj ; 7 uses
+  %i.gk = getelementptr [18 x i8], ptr %5, i64 %i.gj ; 7 uses
   %i.gl = load i32, ptr %i.gk, align 1            ; 2 uses
   %.not.i23 = icmp ugt i32 %spec.select.i21, %i.gl
   br i1 %.not.i23, label %.critedge.i, label %bb.ad

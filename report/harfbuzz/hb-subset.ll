@@ -205,19 +205,14 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit158:        ; preds = %bb.n
   %i.dr = load i32, ptr %i.dq, align 8, !tbaa !381
   %i.ds = urem i32 %i.dp, %i.dr                   ; 2 uses
   %i.dt = getelementptr inbounds nuw i8, ptr %.0.i, i64 136
-  %i.du = load ptr, ptr %i.dt, align 8, !tbaa !358 ; 5 uses
+  %i.du = load ptr, ptr %i.dt, align 8, !tbaa !358 ; 3 uses
   %i.dv = zext nneg i32 %i.ds to i64              ; 2 uses
   %i.dw = getelementptr inbounds nuw [12 x i8], ptr %i.du, i64 %i.dv ; 2 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dw, i64 4
   %i.dy = load i32, ptr %i.dx, align 4            ; 2 uses
   %i.dz = and i32 %i.dy, 2
   %.not44.i59 = icmp eq i32 %i.dz, 0
-  br i1 %.not44.i59, label %.loopexit.thread.i73.thread, label %.lr.ph.i60
-
-.loopexit.thread.i73.thread:                      ; preds = %.critedge.i58
-  %1 = getelementptr inbounds nuw [12 x i8], ptr %i.du, i64 %i.dv ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  br label %bb.w
+  br i1 %.not44.i59, label %.loopexit.thread.i73, label %.lr.ph.i60
 
 .lr.ph.i60:                                       ; preds = %.critedge.i58
   %i.ea = load i32, ptr %i.cb, align 4, !tbaa !128
@@ -231,7 +226,7 @@ bb.t:                                             ; preds = %bb.u, %.lr.ph.i60
   %.03045.i63 = phi i32 [ -1, %.lr.ph.i60 ], [ %spec.select.i65, %bb.u ] ; 3 uses
   %i.ed = load i32, ptr %i.ec, align 4, !tbaa !128
   %i.ee = icmp eq i32 %i.ed, %i.ea
-  br i1 %i.ee, label %.loopexit.thread.i73, label %bb.u
+  br i1 %i.ee, label %.loopexit.i67, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
   %i.ef = trunc i32 %i.eb to i1
@@ -248,30 +243,33 @@ bb.u:                                             ; preds = %bb.t
   %i.eo = load i32, ptr %i.en, align 4            ; 2 uses
   %i.ep = and i32 %i.eo, 2
   %.not.i66 = icmp eq i32 %i.ep, 0
-  br i1 %.not.i66, label %.loopexit.thread.i73, label %bb.t, !llvm.loop !18
+  br i1 %.not.i66, label %.loopexit.i67, label %bb.t, !llvm.loop !18
 
-.loopexit.thread.i73:                             ; preds = %bb.u, %bb.t
+.loopexit.i67:                                    ; preds = %bb.t, %bb.u
   %.03043.i68 = phi i32 [ %spec.select.i65, %bb.u ], [ %.03045.i63, %bb.t ]
   %.02941.i69 = phi i32 [ %i.ek, %bb.u ], [ %.02946.i62, %bb.t ]
-  %.02839.i70.a = phi i32 [ %i.eh, %bb.u ], [ %.048.i61, %bb.t ] ; 2 uses
+  %.02839.i70 = phi i32 [ %i.eh, %bb.u ], [ %.048.i61, %bb.t ]
   %.03043.fr.i71 = freeze i32 %.03043.i68         ; 2 uses
-  %3 = icmp eq i32 %.03043.fr.i71, -1
-  %spec.select67.i72 = select i1 %3, i32 %.02941.i69, i32 %.03043.fr.i71
-  %.phi.trans.insert = zext i32 %spec.select67.i72 to i64 ; 2 uses
-  %.phi.trans.insert323 = getelementptr inbounds nuw [12 x i8], ptr %i.du, i64 %.phi.trans.insert
-  %.phi.trans.insert324 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert323, i64 4
+  %1 = icmp eq i32 %.03043.fr.i71, -1
+  %spec.select67.i72 = select i1 %1, i32 %.02941.i69, i32 %.03043.fr.i71
+  %.pre331 = zext i32 %spec.select67.i72 to i64
+  br label %.loopexit.thread.i73
+
+.loopexit.thread.i73:                             ; preds = %.loopexit.i67, %.critedge.i58
+  %.pre-phi332 = phi i64 [ %.pre331, %.loopexit.i67 ], [ %i.dv, %.critedge.i58 ]
+  %.02839.i70.a = phi i32 [ %.02839.i70, %.loopexit.i67 ], [ 0, %.critedge.i58 ]
+  %.phi.trans.insert323 = getelementptr inbounds nuw [12 x i8], ptr %i.du, i64 %.pre-phi332 ; 3 uses
+  %.phi.trans.insert324 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert323, i64 4 ; 3 uses
   %.pre325.a = load i32, ptr %.phi.trans.insert324, align 4
   %.pre350 = and i32 %.pre325.a, 2
   %i.eq = icmp eq i32 %.pre350, 0
-  %4 = getelementptr inbounds nuw [12 x i8], ptr %i.du, i64 %.phi.trans.insert ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 3 uses
   br i1 %i.eq, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %.loopexit.thread.i73
   %i.er = load i32, ptr %i.ci, align 8, !tbaa !380
   %i.es = add i32 %i.er, -1
   store i32 %i.es, ptr %i.ci, align 8, !tbaa !380
-  %i.et = load i32, ptr %5, align 4
+  %i.et = load i32, ptr %.phi.trans.insert324, align 4
   %i.eu = and i32 %i.et, 1
   %i.ev = getelementptr inbounds nuw i8, ptr %.0.i, i64 116 ; 2 uses
   %i.ew = load i32, ptr %i.ev, align 4, !tbaa !360
@@ -279,17 +277,14 @@ bb.v:                                             ; preds = %.loopexit.thread.i7
   store i32 %i.ex, ptr %i.ev, align 4, !tbaa !360
   br label %bb.w
 
-bb.w:                                             ; preds = %.loopexit.thread.i73.thread, %bb.v, %.loopexit.thread.i73
-  %6 = phi ptr [ %2, %.loopexit.thread.i73.thread ], [ %5, %bb.v ], [ %5, %.loopexit.thread.i73 ]
-  %7 = phi ptr [ %1, %.loopexit.thread.i73.thread ], [ %4, %bb.v ], [ %4, %.loopexit.thread.i73 ] ; 2 uses
-  %.0283961.i74406 = phi i32 [ 0, %.loopexit.thread.i73.thread ], [ %.02839.i70.a, %bb.v ], [ %.02839.i70.a, %.loopexit.thread.i73 ]
+bb.w:                                             ; preds = %bb.v, %.loopexit.thread.i73
   %i.ey = load i32, ptr %i.cb, align 4, !tbaa !128
-  store i32 %i.ey, ptr %7, align 4, !tbaa !384
-  %i.ez = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i32 %i.ey, ptr %.phi.trans.insert323, align 4, !tbaa !384
+  %i.ez = getelementptr inbounds nuw i8, ptr %.phi.trans.insert323, i64 8
   store i32 1, ptr %i.ez, align 4, !tbaa !385
   %i.fa = shl nuw i32 %i.dp, 2
   %i.fb = or disjoint i32 %i.fa, 3
-  store i32 %i.fb, ptr %6, align 4
+  store i32 %i.fb, ptr %.phi.trans.insert324, align 4
   %i.fc = getelementptr inbounds nuw i8, ptr %.0.i, i64 116 ; 2 uses
   %i.fd = load <2 x i32>, ptr %i.fc, align 4, !tbaa !128
   %i.fe = add <2 x i32> %i.fd, splat (i32 1)      ; 2 uses
@@ -297,7 +292,7 @@ bb.w:                                             ; preds = %.loopexit.thread.i7
   %i.ff = getelementptr inbounds nuw i8, ptr %.0.i, i64 114
   %i.fg = load i16, ptr %i.ff, align 2, !tbaa !382
   %i.fh = zext i16 %i.fg to i32
-  %i.fi = icmp ugt i32 %.0283961.i74406, %i.fh
+  %i.fi = icmp ugt i32 %.02839.i70.a, %i.fh
   br i1 %i.fi, label %bb.x, label %bb.z, !prof !148
 
 bb.x:                                             ; preds = %bb.w
@@ -481,7 +476,7 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit:           ; preds = %bb.af
   br label %_ZN5graph7graph_t8vertex_t10add_parentEjb.exit
 
 .critedge.i:                                      ; preds = %_ZN12hb_hashmap_tIjjLb0EE5allocEj.exit.thread, %bb.ae
-  %i.ih = phi ptr [ %.pre326.a, %_ZN12hb_hashmap_tIjjLb0EE5allocEj.exit.thread ], [ %i.fr, %bb.ae ] ; 5 uses
+  %i.ih = phi ptr [ %.pre326.a, %_ZN12hb_hashmap_tIjjLb0EE5allocEj.exit.thread ], [ %i.fr, %bb.ae ] ; 3 uses
   %i.ii = getelementptr inbounds nuw i8, ptr %.0.i, i64 128
   %i.ij = load i32, ptr %i.ii, align 8, !tbaa !381
   %i.ik = urem i32 %i.aw, %i.ij                   ; 2 uses
@@ -491,12 +486,7 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit:           ; preds = %bb.af
   %i.io = load i32, ptr %i.in, align 4            ; 2 uses
   %i.ip = and i32 %i.io, 2
   %.not44.i = icmp eq i32 %i.ip, 0
-  br i1 %.not44.i, label %.loopexit.thread.i.thread, label %.lr.ph.i
-
-.loopexit.thread.i.thread:                        ; preds = %.critedge.i
-  %8 = getelementptr inbounds nuw [12 x i8], ptr %i.ih, i64 %i.il ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 4
-  br label %bb.an
+  br i1 %.not44.i, label %.loopexit.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.critedge.i, %bb.al
   %i.iq = phi i32 [ %i.je, %bb.al ], [ %i.io, %.critedge.i ]
@@ -507,7 +497,7 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit:           ; preds = %bb.af
   %i.is = load i32, ptr %i.ir, align 4, !tbaa !128
   %i.it = zext i32 %i.is to i64
   %i.iu = icmp eq i64 %indvars.iv313, %i.it
-  br i1 %i.iu, label %.loopexit.thread.i, label %bb.al
+  br i1 %i.iu, label %.loopexit.i55, label %bb.al
 
 bb.al:                                            ; preds = %.lr.ph.i
   %i.iv = trunc i32 %i.iq to i1
@@ -524,30 +514,33 @@ bb.al:                                            ; preds = %.lr.ph.i
   %i.je = load i32, ptr %i.jd, align 4            ; 2 uses
   %i.jf = and i32 %i.je, 2
   %.not.i54 = icmp eq i32 %i.jf, 0
-  br i1 %.not.i54, label %.loopexit.thread.i, label %.lr.ph.i, !llvm.loop !18
+  br i1 %.not.i54, label %.loopexit.i55, label %.lr.ph.i, !llvm.loop !18
 
-.loopexit.thread.i:                               ; preds = %bb.al, %.lr.ph.i
+.loopexit.i55:                                    ; preds = %.lr.ph.i, %bb.al
   %.03043.i = phi i32 [ %spec.select.i, %bb.al ], [ %.03045.i, %.lr.ph.i ]
   %.02941.i = phi i32 [ %i.ja, %bb.al ], [ %.02946.i, %.lr.ph.i ]
-  %.02839.i.a = phi i32 [ %i.ix, %bb.al ], [ %.048.i, %.lr.ph.i ] ; 2 uses
+  %.02839.i = phi i32 [ %i.ix, %bb.al ], [ %.048.i, %.lr.ph.i ]
   %.03043.fr.i = freeze i32 %.03043.i             ; 2 uses
-  %10 = icmp eq i32 %.03043.fr.i, -1
-  %spec.select67.i = select i1 %10, i32 %.02941.i, i32 %.03043.fr.i
-  %.phi.trans.insert327 = zext i32 %spec.select67.i to i64 ; 2 uses
-  %.phi.trans.insert328 = getelementptr inbounds nuw [12 x i8], ptr %i.ih, i64 %.phi.trans.insert327
-  %.phi.trans.insert329 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert328, i64 4
+  %2 = icmp eq i32 %.03043.fr.i, -1
+  %spec.select67.i = select i1 %2, i32 %.02941.i, i32 %.03043.fr.i
+  %.pre329 = zext i32 %spec.select67.i to i64
+  br label %.loopexit.thread.i
+
+.loopexit.thread.i:                               ; preds = %.loopexit.i55, %.critedge.i
+  %.pre-phi330 = phi i64 [ %.pre329, %.loopexit.i55 ], [ %i.il, %.critedge.i ]
+  %.02839.i.a = phi i32 [ %.02839.i, %.loopexit.i55 ], [ 0, %.critedge.i ]
+  %.phi.trans.insert328 = getelementptr inbounds nuw [12 x i8], ptr %i.ih, i64 %.pre-phi330 ; 3 uses
+  %.phi.trans.insert329 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert328, i64 4 ; 3 uses
   %.pre330 = load i32, ptr %.phi.trans.insert329, align 4
   %.pre347 = and i32 %.pre330, 2
   %i.jg = icmp eq i32 %.pre347, 0
-  %11 = getelementptr inbounds nuw [12 x i8], ptr %i.ih, i64 %.phi.trans.insert327 ; 3 uses
-  %12 = getelementptr inbounds nuw i8, ptr %11, i64 4 ; 3 uses
   br i1 %i.jg, label %bb.an, label %bb.am
 
 bb.am:                                            ; preds = %.loopexit.thread.i
   %i.jh = load i32, ptr %i.hb, align 8, !tbaa !380
   %i.ji = add i32 %i.jh, -1
   store i32 %i.ji, ptr %i.hb, align 8, !tbaa !380
-  %i.jj = load i32, ptr %12, align 4
+  %i.jj = load i32, ptr %.phi.trans.insert329, align 4
   %i.jk = and i32 %i.jj, 1
   %i.jl = getelementptr inbounds nuw i8, ptr %.0.i, i64 116 ; 2 uses
   %i.jm = load i32, ptr %i.jl, align 4, !tbaa !360
@@ -555,14 +548,11 @@ bb.am:                                            ; preds = %.loopexit.thread.i
   store i32 %i.jn, ptr %i.jl, align 4, !tbaa !360
   br label %bb.an
 
-bb.an:                                            ; preds = %.loopexit.thread.i.thread, %bb.am, %.loopexit.thread.i
-  %13 = phi ptr [ %9, %.loopexit.thread.i.thread ], [ %12, %bb.am ], [ %12, %.loopexit.thread.i ]
-  %14 = phi ptr [ %8, %.loopexit.thread.i.thread ], [ %11, %bb.am ], [ %11, %.loopexit.thread.i ] ; 2 uses
-  %.0283961.i410 = phi i32 [ 0, %.loopexit.thread.i.thread ], [ %.02839.i.a, %bb.am ], [ %.02839.i.a, %.loopexit.thread.i ]
-  store i32 %i.au, ptr %14, align 4, !tbaa !384
-  %i.jo = getelementptr inbounds nuw i8, ptr %14, i64 8
+bb.an:                                            ; preds = %bb.am, %.loopexit.thread.i
+  store i32 %i.au, ptr %.phi.trans.insert328, align 4, !tbaa !384
+  %i.jo = getelementptr inbounds nuw i8, ptr %.phi.trans.insert328, i64 8
   store i32 1, ptr %i.jo, align 4, !tbaa !385
-  store i32 %i.ay, ptr %13, align 4
+  store i32 %i.ay, ptr %.phi.trans.insert329, align 4
   %i.jp = getelementptr inbounds nuw i8, ptr %.0.i, i64 116 ; 2 uses
   %i.jq = load <2 x i32>, ptr %i.jp, align 4, !tbaa !128
   %i.jr = add <2 x i32> %i.jq, splat (i32 1)      ; 2 uses
@@ -570,7 +560,7 @@ bb.an:                                            ; preds = %.loopexit.thread.i.
   %i.js = getelementptr inbounds nuw i8, ptr %.0.i, i64 114
   %i.jt = load i16, ptr %i.js, align 2, !tbaa !382
   %i.ju = zext i16 %i.jt to i32
-  %i.jv = icmp ugt i32 %.0283961.i410, %i.ju
+  %i.jv = icmp ugt i32 %.02839.i.a, %i.ju
   br i1 %i.jv, label %bb.ao, label %bb.aq, !prof !148
 
 bb.ao:                                            ; preds = %bb.an
@@ -973,19 +963,14 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit198:        ; preds = %bb.ch
   %i.ti = load i32, ptr %i.th, align 8, !tbaa !381
   %i.tj = urem i32 %i.tg, %i.ti                   ; 2 uses
   %i.tk = getelementptr inbounds nuw i8, ptr %.0.i37, i64 136
-  %i.tl = load ptr, ptr %i.tk, align 8, !tbaa !358 ; 5 uses
+  %i.tl = load ptr, ptr %i.tk, align 8, !tbaa !358 ; 3 uses
   %i.tm = zext nneg i32 %i.tj to i64              ; 2 uses
   %i.tn = getelementptr inbounds nuw [12 x i8], ptr %i.tl, i64 %i.tm ; 2 uses
   %i.to = getelementptr inbounds nuw i8, ptr %i.tn, i64 4
   %i.tp = load i32, ptr %i.to, align 4            ; 2 uses
   %i.tq = and i32 %i.tp, 2
   %.not44.i101 = icmp eq i32 %i.tq, 0
-  br i1 %.not44.i101, label %.loopexit.thread.i115.thread, label %.lr.ph.i102
-
-.loopexit.thread.i115.thread:                     ; preds = %.critedge.i100
-  %15 = getelementptr inbounds nuw [12 x i8], ptr %i.tl, i64 %i.tm ; 2 uses
-  %16 = getelementptr inbounds nuw i8, ptr %15, i64 4
-  br label %bb.cq
+  br i1 %.not44.i101, label %.loopexit.thread.i115, label %.lr.ph.i102
 
 .lr.ph.i102:                                      ; preds = %.critedge.i100
   %i.tr = load i32, ptr %i.rs, align 4, !tbaa !128
@@ -999,7 +984,7 @@ bb.cn:                                            ; preds = %bb.co, %.lr.ph.i102
   %.03045.i105 = phi i32 [ -1, %.lr.ph.i102 ], [ %spec.select.i107, %bb.co ] ; 3 uses
   %i.tu = load i32, ptr %i.tt, align 4, !tbaa !128
   %i.tv = icmp eq i32 %i.tu, %i.tr
-  br i1 %i.tv, label %.loopexit.thread.i115, label %bb.co
+  br i1 %i.tv, label %.loopexit.i109, label %bb.co
 
 bb.co:                                            ; preds = %bb.cn
   %i.tw = trunc i32 %i.ts to i1
@@ -1016,30 +1001,33 @@ bb.co:                                            ; preds = %bb.cn
   %i.uf = load i32, ptr %i.ue, align 4            ; 2 uses
   %i.ug = and i32 %i.uf, 2
   %.not.i108 = icmp eq i32 %i.ug, 0
-  br i1 %.not.i108, label %.loopexit.thread.i115, label %bb.cn, !llvm.loop !18
+  br i1 %.not.i108, label %.loopexit.i109, label %bb.cn, !llvm.loop !18
 
-.loopexit.thread.i115:                            ; preds = %bb.co, %bb.cn
+.loopexit.i109:                                   ; preds = %bb.cn, %bb.co
   %.03043.i110 = phi i32 [ %spec.select.i107, %bb.co ], [ %.03045.i105, %bb.cn ]
   %.02941.i111 = phi i32 [ %i.ub, %bb.co ], [ %.02946.i104, %bb.cn ]
-  %.02839.i112.a = phi i32 [ %i.ty, %bb.co ], [ %.048.i103, %bb.cn ] ; 2 uses
+  %.02839.i112 = phi i32 [ %i.ty, %bb.co ], [ %.048.i103, %bb.cn ]
   %.03043.fr.i113 = freeze i32 %.03043.i110       ; 2 uses
-  %17 = icmp eq i32 %.03043.fr.i113, -1
-  %spec.select67.i114 = select i1 %17, i32 %.02941.i111, i32 %.03043.fr.i113
-  %.phi.trans.insert332 = zext i32 %spec.select67.i114 to i64 ; 2 uses
-  %.phi.trans.insert333 = getelementptr inbounds nuw [12 x i8], ptr %i.tl, i64 %.phi.trans.insert332
-  %.phi.trans.insert334 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert333, i64 4
+  %3 = icmp eq i32 %.03043.fr.i113, -1
+  %spec.select67.i114 = select i1 %3, i32 %.02941.i111, i32 %.03043.fr.i113
+  %.pre327 = zext i32 %spec.select67.i114 to i64
+  br label %.loopexit.thread.i115
+
+.loopexit.thread.i115:                            ; preds = %.loopexit.i109, %.critedge.i100
+  %.pre-phi328 = phi i64 [ %.pre327, %.loopexit.i109 ], [ %i.tm, %.critedge.i100 ]
+  %.02839.i112.a = phi i32 [ %.02839.i112, %.loopexit.i109 ], [ 0, %.critedge.i100 ]
+  %.phi.trans.insert333 = getelementptr inbounds nuw [12 x i8], ptr %i.tl, i64 %.pre-phi328 ; 3 uses
+  %.phi.trans.insert334 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert333, i64 4 ; 3 uses
   %.pre335 = load i32, ptr %.phi.trans.insert334, align 4
   %.pre344 = and i32 %.pre335, 2
   %i.uh = icmp eq i32 %.pre344, 0
-  %18 = getelementptr inbounds nuw [12 x i8], ptr %i.tl, i64 %.phi.trans.insert332 ; 3 uses
-  %19 = getelementptr inbounds nuw i8, ptr %18, i64 4 ; 3 uses
   br i1 %i.uh, label %bb.cq, label %bb.cp
 
 bb.cp:                                            ; preds = %.loopexit.thread.i115
   %i.ui = load i32, ptr %i.rz, align 8, !tbaa !380
   %i.uj = add i32 %i.ui, -1
   store i32 %i.uj, ptr %i.rz, align 8, !tbaa !380
-  %i.uk = load i32, ptr %19, align 4
+  %i.uk = load i32, ptr %.phi.trans.insert334, align 4
   %i.ul = and i32 %i.uk, 1
   %i.um = getelementptr inbounds nuw i8, ptr %.0.i37, i64 116 ; 2 uses
   %i.un = load i32, ptr %i.um, align 4, !tbaa !360
@@ -1047,17 +1035,14 @@ bb.cp:                                            ; preds = %.loopexit.thread.i1
   store i32 %i.uo, ptr %i.um, align 4, !tbaa !360
   br label %bb.cq
 
-bb.cq:                                            ; preds = %.loopexit.thread.i115.thread, %bb.cp, %.loopexit.thread.i115
-  %20 = phi ptr [ %16, %.loopexit.thread.i115.thread ], [ %19, %bb.cp ], [ %19, %.loopexit.thread.i115 ]
-  %21 = phi ptr [ %15, %.loopexit.thread.i115.thread ], [ %18, %bb.cp ], [ %18, %.loopexit.thread.i115 ] ; 2 uses
-  %.0283961.i116425 = phi i32 [ 0, %.loopexit.thread.i115.thread ], [ %.02839.i112.a, %bb.cp ], [ %.02839.i112.a, %.loopexit.thread.i115 ]
+bb.cq:                                            ; preds = %bb.cp, %.loopexit.thread.i115
   %i.up = load i32, ptr %i.rs, align 4, !tbaa !128
-  store i32 %i.up, ptr %21, align 4, !tbaa !384
-  %i.uq = getelementptr inbounds nuw i8, ptr %21, i64 8
+  store i32 %i.up, ptr %.phi.trans.insert333, align 4, !tbaa !384
+  %i.uq = getelementptr inbounds nuw i8, ptr %.phi.trans.insert333, i64 8
   store i32 1, ptr %i.uq, align 4, !tbaa !385
   %i.ur = shl nuw i32 %i.tg, 2
   %i.us = or disjoint i32 %i.ur, 3
-  store i32 %i.us, ptr %20, align 4
+  store i32 %i.us, ptr %.phi.trans.insert334, align 4
   %i.ut = getelementptr inbounds nuw i8, ptr %.0.i37, i64 116 ; 2 uses
   %i.uu = load <2 x i32>, ptr %i.ut, align 4, !tbaa !128
   %i.uv = add <2 x i32> %i.uu, splat (i32 1)      ; 2 uses
@@ -1065,7 +1050,7 @@ bb.cq:                                            ; preds = %.loopexit.thread.i1
   %i.uw = getelementptr inbounds nuw i8, ptr %.0.i37, i64 114
   %i.ux = load i16, ptr %i.uw, align 2, !tbaa !382
   %i.uy = zext i16 %i.ux to i32
-  %i.uz = icmp ugt i32 %.0283961.i116425, %i.uy
+  %i.uz = icmp ugt i32 %.02839.i112.a, %i.uy
   br i1 %i.uz, label %bb.cr, label %bb.ct, !prof !148
 
 bb.cr:                                            ; preds = %bb.cq
@@ -1249,7 +1234,7 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit178:        ; preds = %bb.cz
   br label %_ZN5graph7graph_t8vertex_t10add_parentEjb.exit52
 
 .critedge.i79:                                    ; preds = %_ZN12hb_hashmap_tIjjLb0EE5allocEj.exit178.thread, %bb.cy
-  %i.xy = phi ptr [ %.pre336, %_ZN12hb_hashmap_tIjjLb0EE5allocEj.exit178.thread ], [ %i.vi, %bb.cy ] ; 5 uses
+  %i.xy = phi ptr [ %.pre336, %_ZN12hb_hashmap_tIjjLb0EE5allocEj.exit178.thread ], [ %i.vi, %bb.cy ] ; 3 uses
   %i.xz = getelementptr inbounds nuw i8, ptr %.0.i37, i64 128
   %i.ya = load i32, ptr %i.xz, align 8, !tbaa !381
   %i.yb = urem i32 %i.bp, %i.ya                   ; 2 uses
@@ -1259,12 +1244,7 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit178:        ; preds = %bb.cz
   %i.yf = load i32, ptr %i.ye, align 4            ; 2 uses
   %i.yg = and i32 %i.yf, 2
   %.not44.i80 = icmp eq i32 %i.yg, 0
-  br i1 %.not44.i80, label %.loopexit.thread.i94.thread, label %.lr.ph.i81
-
-.loopexit.thread.i94.thread:                      ; preds = %.critedge.i79
-  %22 = getelementptr inbounds nuw [12 x i8], ptr %i.xy, i64 %i.yc ; 2 uses
-  %23 = getelementptr inbounds nuw i8, ptr %22, i64 4
-  br label %bb.dh
+  br i1 %.not44.i80, label %.loopexit.thread.i94, label %.lr.ph.i81
 
 .lr.ph.i81:                                       ; preds = %.critedge.i79, %bb.df
   %i.yh = phi i32 [ %i.yv, %bb.df ], [ %i.yf, %.critedge.i79 ]
@@ -1275,7 +1255,7 @@ _ZN12hb_hashmap_tIjjLb0EE5allocEj.exit178:        ; preds = %bb.cz
   %i.yj = load i32, ptr %i.yi, align 4, !tbaa !128
   %i.yk = zext i32 %i.yj to i64
   %i.yl = icmp eq i64 %indvars.iv313, %i.yk
-  br i1 %i.yl, label %.loopexit.thread.i94, label %bb.df
+  br i1 %i.yl, label %.loopexit.i88, label %bb.df
 
 bb.df:                                            ; preds = %.lr.ph.i81
   %i.ym = trunc i32 %i.yh to i1
@@ -1292,30 +1272,33 @@ bb.df:                                            ; preds = %.lr.ph.i81
   %i.yv = load i32, ptr %i.yu, align 4            ; 2 uses
   %i.yw = and i32 %i.yv, 2
   %.not.i87 = icmp eq i32 %i.yw, 0
-  br i1 %.not.i87, label %.loopexit.thread.i94, label %.lr.ph.i81, !llvm.loop !18
+  br i1 %.not.i87, label %.loopexit.i88, label %.lr.ph.i81, !llvm.loop !18
 
-.loopexit.thread.i94:                             ; preds = %bb.df, %.lr.ph.i81
+.loopexit.i88:                                    ; preds = %.lr.ph.i81, %bb.df
   %.03043.i89 = phi i32 [ %spec.select.i86, %bb.df ], [ %.03045.i84, %.lr.ph.i81 ]
   %.02941.i90 = phi i32 [ %i.yr, %bb.df ], [ %.02946.i83, %.lr.ph.i81 ]
-  %.02839.i91.a = phi i32 [ %i.yo, %bb.df ], [ %.048.i82, %.lr.ph.i81 ] ; 2 uses
+  %.02839.i91 = phi i32 [ %i.yo, %bb.df ], [ %.048.i82, %.lr.ph.i81 ]
   %.03043.fr.i92 = freeze i32 %.03043.i89         ; 2 uses
-  %24 = icmp eq i32 %.03043.fr.i92, -1
-  %spec.select67.i93 = select i1 %24, i32 %.02941.i90, i32 %.03043.fr.i92
-  %.phi.trans.insert337 = zext i32 %spec.select67.i93 to i64 ; 2 uses
-  %.phi.trans.insert338 = getelementptr inbounds nuw [12 x i8], ptr %i.xy, i64 %.phi.trans.insert337
-  %.phi.trans.insert339 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert338, i64 4
+  %4 = icmp eq i32 %.03043.fr.i92, -1
+  %spec.select67.i93 = select i1 %4, i32 %.02941.i90, i32 %.03043.fr.i92
+  %.pre326 = zext i32 %spec.select67.i93 to i64
+  br label %.loopexit.thread.i94
+
+.loopexit.thread.i94:                             ; preds = %.loopexit.i88, %.critedge.i79
+  %.pre-phi = phi i64 [ %.pre326, %.loopexit.i88 ], [ %i.yc, %.critedge.i79 ]
+  %.02839.i91.a = phi i32 [ %.02839.i91, %.loopexit.i88 ], [ 0, %.critedge.i79 ]
+  %.phi.trans.insert338 = getelementptr inbounds nuw [12 x i8], ptr %i.xy, i64 %.pre-phi ; 3 uses
+  %.phi.trans.insert339 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert338, i64 4 ; 3 uses
   %.pre340 = load i32, ptr %.phi.trans.insert339, align 4
   %.pre341 = and i32 %.pre340, 2
   %i.yx = icmp eq i32 %.pre341, 0
-  %25 = getelementptr inbounds nuw [12 x i8], ptr %i.xy, i64 %.phi.trans.insert337 ; 3 uses
-  %26 = getelementptr inbounds nuw i8, ptr %25, i64 4 ; 3 uses
   br i1 %i.yx, label %bb.dh, label %bb.dg
 
 bb.dg:                                            ; preds = %.loopexit.thread.i94
   %i.yy = load i32, ptr %i.ws, align 8, !tbaa !380
   %i.yz = add i32 %i.yy, -1
   store i32 %i.yz, ptr %i.ws, align 8, !tbaa !380
-  %i.za = load i32, ptr %26, align 4
+  %i.za = load i32, ptr %.phi.trans.insert339, align 4
   %i.zb = and i32 %i.za, 1
   %i.zc = getelementptr inbounds nuw i8, ptr %.0.i37, i64 116 ; 2 uses
   %i.zd = load i32, ptr %i.zc, align 4, !tbaa !360
@@ -1323,14 +1306,11 @@ bb.dg:                                            ; preds = %.loopexit.thread.i9
   store i32 %i.ze, ptr %i.zc, align 4, !tbaa !360
   br label %bb.dh
 
-bb.dh:                                            ; preds = %.loopexit.thread.i94.thread, %bb.dg, %.loopexit.thread.i94
-  %27 = phi ptr [ %23, %.loopexit.thread.i94.thread ], [ %26, %bb.dg ], [ %26, %.loopexit.thread.i94 ]
-  %28 = phi ptr [ %22, %.loopexit.thread.i94.thread ], [ %25, %bb.dg ], [ %25, %.loopexit.thread.i94 ] ; 2 uses
-  %.0283961.i95429 = phi i32 [ 0, %.loopexit.thread.i94.thread ], [ %.02839.i91.a, %bb.dg ], [ %.02839.i91.a, %.loopexit.thread.i94 ]
-  store i32 %i.bh, ptr %28, align 4, !tbaa !384
-  %i.zf = getelementptr inbounds nuw i8, ptr %28, i64 8
+bb.dh:                                            ; preds = %bb.dg, %.loopexit.thread.i94
+  store i32 %i.bh, ptr %.phi.trans.insert338, align 4, !tbaa !384
+  %i.zf = getelementptr inbounds nuw i8, ptr %.phi.trans.insert338, i64 8
   store i32 1, ptr %i.zf, align 4, !tbaa !385
-  store i32 %i.br, ptr %27, align 4
+  store i32 %i.br, ptr %.phi.trans.insert339, align 4
   %i.zg = getelementptr inbounds nuw i8, ptr %.0.i37, i64 116 ; 2 uses
   %i.zh = load <2 x i32>, ptr %i.zg, align 4, !tbaa !128
   %i.zi = add <2 x i32> %i.zh, splat (i32 1)      ; 2 uses
@@ -1338,7 +1318,7 @@ bb.dh:                                            ; preds = %.loopexit.thread.i9
   %i.zj = getelementptr inbounds nuw i8, ptr %.0.i37, i64 114
   %i.zk = load i16, ptr %i.zj, align 2, !tbaa !382
   %i.zl = zext i16 %i.zk to i32
-  %i.zm = icmp ugt i32 %.0283961.i95429, %i.zl
+  %i.zm = icmp ugt i32 %.02839.i91.a, %i.zl
   br i1 %i.zm, label %bb.di, label %bb.dk, !prof !148
 
 bb.di:                                            ; preds = %bb.dh
@@ -1741,7 +1721,7 @@ _ZNK5graph7graph_t8vertex_t17modified_distanceEj.exit71: ; preds = %bb.ah, %bb.a
   %i.fx = select i1 %i.fv, i64 0, i64 %i.fw
   %i.fy = and i32 %.1, 262143
   %i.fz = zext nneg i32 %i.fy to i64
-  %i.ga = or disjoint i64 %i.fx, %i.fz            ; 4 uses
+  %i.ga = or disjoint i64 %i.fx, %i.fz            ; 2 uses
   %.not.i72 = icmp slt i32 %.sroa.22.1, %.sroa.0208.1
   %i.gb = add i32 %.sroa.22.1, 1                  ; 5 uses
   br i1 %.not.i72, label %_ZN11hb_vector_tI9hb_pair_tIljELb0EE4pushIJS1_EEEPS1_DpOT_.exit77, label %bb.al
@@ -1841,19 +1821,20 @@ bb.as:                                            ; preds = %_ZN11hb_vector_tI9h
   %.08.i26431 = phi i32 [ %i.ha, %bb.at ], [ %.sroa.22.1, %bb.as ] ; 2 uses
   %i.gz = add i32 %.08.i26431, -1
   %i.ha = lshr i32 %i.gz, 1                       ; 3 uses
-  %i.hb = zext nneg i32 %i.ha to i64
+  %1 = zext nneg i32 %i.ha to i64
+  %2 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.42.9391, i64 %1 ; 3 uses
+  %3 = load i64, ptr %2, align 8, !tbaa !390      ; 2 uses
+  %i.hb = zext i32 %.08.i26431 to i64
   %i.hc = getelementptr inbounds nuw [16 x i8], ptr %.sroa.42.9391, i64 %i.hb ; 3 uses
   %i.hd = load i64, ptr %i.hc, align 8, !tbaa !390 ; 2 uses
-  %.not.i27 = icmp sgt i64 %i.hd, %i.ga
+  %.not.i27 = icmp sgt i64 %3, %i.hd
   br i1 %.not.i27, label %bb.at, label %_ZN19hb_priority_queue_tIlE6insertElj.exit
 
 bb.at:                                            ; preds = %.lr.ph432
-  %1 = zext i32 %.08.i26431 to i64
-  %2 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.42.9391, i64 %1 ; 2 uses
+  store i64 %3, ptr %i.hc, align 8, !tbaa !308
   store i64 %i.hd, ptr %2, align 8, !tbaa !308
-  store i64 %i.ga, ptr %i.hc, align 8, !tbaa !308
-  %i.he = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.hf = getelementptr inbounds nuw i8, ptr %i.hc, i64 8 ; 2 uses
+  %i.he = getelementptr inbounds nuw i8, ptr %i.hc, i64 8 ; 2 uses
+  %i.hf = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.hg = load i32, ptr %i.he, align 8, !tbaa !128
   %i.hh = load i32, ptr %i.hf, align 8, !tbaa !128
   store i32 %i.hh, ptr %i.he, align 8, !tbaa !128
@@ -2256,7 +2237,7 @@ bb.y:                                             ; preds = %_ZN11hb_vector_tIbL
   %i.ex = shl nuw nsw i64 %i.ew, %i.en
   %i.ey = add i64 %i.do, %i.er
   %i.ez = sub i64 %i.ey, %i.es
-  %i.fa = add i64 %i.ez, %i.ex                    ; 6 uses
+  %i.fa = add i64 %i.ez, %i.ex                    ; 4 uses
   %i.fb = getelementptr inbounds nuw i8, ptr %i.ej, i64 56 ; 2 uses
   %i.fc = load i64, ptr %i.fb, align 8, !tbaa !387
   %i.fd = icmp slt i64 %i.fa, %i.fc
@@ -2363,19 +2344,20 @@ bb.ah:                                            ; preds = %_ZN11hb_vector_tI9h
   %.08.i34356 = phi i32 [ %i.gd, %bb.ai ], [ %.sroa.22.1, %bb.ah ] ; 2 uses
   %i.gc = add i32 %.08.i34356, -1
   %i.gd = lshr i32 %i.gc, 1                       ; 3 uses
-  %i.ge = zext nneg i32 %i.gd to i64
+  %1 = zext nneg i32 %i.gd to i64
+  %2 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.43.7328, i64 %1 ; 3 uses
+  %3 = load i64, ptr %2, align 8, !tbaa !390      ; 2 uses
+  %i.ge = zext i32 %.08.i34356 to i64
   %i.gf = getelementptr inbounds nuw [16 x i8], ptr %.sroa.43.7328, i64 %i.ge ; 3 uses
   %i.gg = load i64, ptr %i.gf, align 8, !tbaa !390 ; 2 uses
-  %.not.i35 = icmp sgt i64 %i.gg, %i.fa
+  %.not.i35 = icmp sgt i64 %3, %i.gg
   br i1 %.not.i35, label %bb.ai, label %_ZN19hb_priority_queue_tIlE6insertElj.exit
 
 bb.ai:                                            ; preds = %.lr.ph358
-  %1 = zext i32 %.08.i34356 to i64
-  %2 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.43.7328, i64 %1 ; 2 uses
+  store i64 %3, ptr %i.gf, align 8, !tbaa !308
   store i64 %i.gg, ptr %2, align 8, !tbaa !308
-  store i64 %i.fa, ptr %i.gf, align 8, !tbaa !308
-  %i.gh = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.gi = getelementptr inbounds nuw i8, ptr %i.gf, i64 8 ; 2 uses
+  %i.gh = getelementptr inbounds nuw i8, ptr %i.gf, i64 8 ; 2 uses
+  %i.gi = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.gj = load i32, ptr %i.gh, align 8, !tbaa !128
   %i.gk = load i32, ptr %i.gi, align 8, !tbaa !128
   store i32 %i.gk, ptr %i.gh, align 8, !tbaa !128
@@ -2778,19 +2760,14 @@ bb.bm:                                            ; preds = %bb.bl
   %i.mv = load i32, ptr %i.mu, align 8, !tbaa !381
   %i.mw = urem i32 %i.mt, %i.mv                   ; 2 uses
   %i.mx = getelementptr inbounds nuw i8, ptr %.0.i103, i64 136
-  %i.my = load ptr, ptr %i.mx, align 8, !tbaa !358 ; 5 uses
+  %i.my = load ptr, ptr %i.mx, align 8, !tbaa !358 ; 3 uses
   %i.mz = zext nneg i32 %i.mw to i64              ; 2 uses
   %i.na = getelementptr inbounds nuw [12 x i8], ptr %i.my, i64 %i.mz ; 2 uses
   %i.nb = getelementptr inbounds nuw i8, ptr %i.na, i64 4
   %i.nc = load i32, ptr %i.nb, align 4            ; 2 uses
   %i.nd = and i32 %i.nc, 2
   %.not44.i151 = icmp eq i32 %i.nd, 0
-  br i1 %.not44.i151, label %.loopexit.thread.i165.thread, label %.lr.ph.i152
-
-.loopexit.thread.i165.thread:                     ; preds = %.critedge.i150
-  %5 = getelementptr inbounds nuw [12 x i8], ptr %i.my, i64 %i.mz ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  br label %bb.bq
+  br i1 %.not44.i151, label %.loopexit.thread.i165, label %.lr.ph.i152
 
 .lr.ph.i152:                                      ; preds = %.critedge.i150
   %i.ne = load i32, ptr %i.mf, align 4, !tbaa !128
@@ -2804,7 +2781,7 @@ bb.bn:                                            ; preds = %bb.bo, %.lr.ph.i152
   %.03045.i155 = phi i32 [ -1, %.lr.ph.i152 ], [ %spec.select.i157, %bb.bo ] ; 3 uses
   %i.nh = load i32, ptr %i.ng, align 4, !tbaa !128
   %i.ni = icmp eq i32 %i.nh, %i.ne
-  br i1 %i.ni, label %.loopexit.thread.i165, label %bb.bo
+  br i1 %i.ni, label %.loopexit.i159, label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn
   %i.nj = trunc i32 %i.nf to i1
@@ -2821,30 +2798,33 @@ bb.bo:                                            ; preds = %bb.bn
   %i.ns = load i32, ptr %i.nr, align 4            ; 2 uses
   %i.nt = and i32 %i.ns, 2
   %.not.i158 = icmp eq i32 %i.nt, 0
-  br i1 %.not.i158, label %.loopexit.thread.i165, label %bb.bn, !llvm.loop !18
+  br i1 %.not.i158, label %.loopexit.i159, label %bb.bn, !llvm.loop !18
 
-.loopexit.thread.i165:                            ; preds = %bb.bo, %bb.bn
+.loopexit.i159:                                   ; preds = %bb.bn, %bb.bo
   %.03043.i160 = phi i32 [ %spec.select.i157, %bb.bo ], [ %.03045.i155, %bb.bn ]
   %.02941.i161 = phi i32 [ %i.no, %bb.bo ], [ %.02946.i154, %bb.bn ]
-  %.02839.i162.a = phi i32 [ %i.nl, %bb.bo ], [ %.048.i153, %bb.bn ] ; 2 uses
+  %.02839.i162 = phi i32 [ %i.nl, %bb.bo ], [ %.048.i153, %bb.bn ]
   %.03043.fr.i163 = freeze i32 %.03043.i160       ; 2 uses
-  %7 = icmp eq i32 %.03043.fr.i163, -1
-  %spec.select67.i164 = select i1 %7, i32 %.02941.i161, i32 %.03043.fr.i163
-  %.phi.trans.insert234 = zext i32 %spec.select67.i164 to i64 ; 2 uses
-  %.phi.trans.insert235 = getelementptr inbounds nuw [12 x i8], ptr %i.my, i64 %.phi.trans.insert234
-  %.phi.trans.insert236 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert235, i64 4
+  %5 = icmp eq i32 %.03043.fr.i163, -1
+  %spec.select67.i164 = select i1 %5, i32 %.02941.i161, i32 %.03043.fr.i163
+  %.pre237 = zext i32 %spec.select67.i164 to i64
+  br label %.loopexit.thread.i165
+
+.loopexit.thread.i165:                            ; preds = %.loopexit.i159, %.critedge.i150
+  %.pre-phi238 = phi i64 [ %.pre237, %.loopexit.i159 ], [ %i.mz, %.critedge.i150 ]
+  %.02839.i162.a = phi i32 [ %.02839.i162, %.loopexit.i159 ], [ 0, %.critedge.i150 ]
+  %.phi.trans.insert235 = getelementptr inbounds nuw [12 x i8], ptr %i.my, i64 %.pre-phi238 ; 3 uses
+  %.phi.trans.insert236 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert235, i64 4 ; 3 uses
   %.pre237.a = load i32, ptr %.phi.trans.insert236, align 4
   %.pre247 = and i32 %.pre237.a, 2
   %i.nu = icmp eq i32 %.pre247, 0
-  %8 = getelementptr inbounds nuw [12 x i8], ptr %i.my, i64 %.phi.trans.insert234 ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 4 ; 3 uses
   br i1 %i.nu, label %bb.bq, label %bb.bp
 
 bb.bp:                                            ; preds = %.loopexit.thread.i165
   %i.nv = load i32, ptr %i.mm, align 8, !tbaa !380
   %i.nw = add i32 %i.nv, -1
   store i32 %i.nw, ptr %i.mm, align 8, !tbaa !380
-  %i.nx = load i32, ptr %9, align 4
+  %i.nx = load i32, ptr %.phi.trans.insert236, align 4
   %i.ny = and i32 %i.nx, 1
   %i.nz = getelementptr inbounds nuw i8, ptr %.0.i103, i64 116 ; 2 uses
   %i.oa = load i32, ptr %i.nz, align 4, !tbaa !360
@@ -2852,17 +2832,14 @@ bb.bp:                                            ; preds = %.loopexit.thread.i1
   store i32 %i.ob, ptr %i.nz, align 4, !tbaa !360
   br label %bb.bq
 
-bb.bq:                                            ; preds = %.loopexit.thread.i165.thread, %bb.bp, %.loopexit.thread.i165
-  %10 = phi ptr [ %6, %.loopexit.thread.i165.thread ], [ %9, %bb.bp ], [ %9, %.loopexit.thread.i165 ]
-  %11 = phi ptr [ %5, %.loopexit.thread.i165.thread ], [ %8, %bb.bp ], [ %8, %.loopexit.thread.i165 ] ; 2 uses
-  %.0283961.i166304 = phi i32 [ 0, %.loopexit.thread.i165.thread ], [ %.02839.i162.a, %bb.bp ], [ %.02839.i162.a, %.loopexit.thread.i165 ]
+bb.bq:                                            ; preds = %bb.bp, %.loopexit.thread.i165
   %i.oc = load i32, ptr %i.mf, align 4, !tbaa !128
-  store i32 %i.oc, ptr %11, align 4, !tbaa !384
-  %i.od = getelementptr inbounds nuw i8, ptr %11, i64 8
+  store i32 %i.oc, ptr %.phi.trans.insert235, align 4, !tbaa !384
+  %i.od = getelementptr inbounds nuw i8, ptr %.phi.trans.insert235, i64 8
   store i32 1, ptr %i.od, align 4, !tbaa !385
   %i.oe = shl nuw i32 %i.mt, 2
   %i.of = or disjoint i32 %i.oe, 3
-  store i32 %i.of, ptr %10, align 4
+  store i32 %i.of, ptr %.phi.trans.insert236, align 4
   %i.og = getelementptr inbounds nuw i8, ptr %.0.i103, i64 116 ; 2 uses
   %i.oh = load <2 x i32>, ptr %i.og, align 4, !tbaa !128
   %i.oi = add <2 x i32> %i.oh, splat (i32 1)      ; 2 uses
@@ -2870,7 +2847,7 @@ bb.bq:                                            ; preds = %.loopexit.thread.i1
   %i.oj = getelementptr inbounds nuw i8, ptr %.0.i103, i64 114
   %i.ok = load i16, ptr %i.oj, align 2, !tbaa !382
   %i.ol = zext i16 %i.ok to i32
-  %i.om = icmp ugt i32 %.0283961.i166304, %i.ol
+  %i.om = icmp ugt i32 %.02839.i162.a, %i.ol
   br i1 %i.om, label %bb.br, label %bb.bt, !prof !148
 
 bb.br:                                            ; preds = %bb.bq
@@ -2977,7 +2954,7 @@ bb.bz:                                            ; preds = %bb.by
   br label %.critedge.i145
 
 .critedge.i145:                                   ; preds = %..critedge.i145_crit_edge, %bb.by
-  %i.ql = phi ptr [ %.pre238, %..critedge.i145_crit_edge ], [ %i.ov, %bb.by ] ; 5 uses
+  %i.ql = phi ptr [ %.pre238, %..critedge.i145_crit_edge ], [ %i.ov, %bb.by ] ; 3 uses
   %i.qm = and i32 %.pre249, 1073741823            ; 2 uses
   %i.qn = getelementptr inbounds nuw i8, ptr %.0.i103, i64 128
   %i.qo = load i32, ptr %i.qn, align 8, !tbaa !381
@@ -2988,12 +2965,7 @@ bb.bz:                                            ; preds = %bb.by
   %i.qt = load i32, ptr %i.qs, align 4            ; 2 uses
   %i.qu = and i32 %i.qt, 2
   %.not44.i = icmp eq i32 %i.qu, 0
-  br i1 %.not44.i, label %.loopexit.thread.i.thread, label %.lr.ph.i
-
-.loopexit.thread.i.thread:                        ; preds = %.critedge.i145
-  %12 = getelementptr inbounds nuw [12 x i8], ptr %i.ql, i64 %i.qq ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %12, i64 4
-  br label %bb.cc
+  br i1 %.not44.i, label %.loopexit.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.critedge.i145, %bb.ca
   %i.qv = phi i32 [ %i.ri, %bb.ca ], [ %i.qt, %.critedge.i145 ]
@@ -3003,7 +2975,7 @@ bb.bz:                                            ; preds = %bb.by
   %.03045.i = phi i32 [ %spec.select.i, %bb.ca ], [ -1, %.critedge.i145 ] ; 3 uses
   %i.qx = load i32, ptr %i.qw, align 4, !tbaa !128
   %i.qy = icmp eq i32 %i.qx, %i.mb
-  br i1 %i.qy, label %.loopexit.thread.i, label %bb.ca
+  br i1 %i.qy, label %.loopexit.i147, label %bb.ca
 
 bb.ca:                                            ; preds = %.lr.ph.i
   %i.qz = trunc i32 %i.qv to i1
@@ -3020,30 +2992,33 @@ bb.ca:                                            ; preds = %.lr.ph.i
   %i.ri = load i32, ptr %i.rh, align 4            ; 2 uses
   %i.rj = and i32 %i.ri, 2
   %.not.i146 = icmp eq i32 %i.rj, 0
-  br i1 %.not.i146, label %.loopexit.thread.i, label %.lr.ph.i, !llvm.loop !18
+  br i1 %.not.i146, label %.loopexit.i147, label %.lr.ph.i, !llvm.loop !18
 
-.loopexit.thread.i:                               ; preds = %bb.ca, %.lr.ph.i
+.loopexit.i147:                                   ; preds = %.lr.ph.i, %bb.ca
   %.03043.i = phi i32 [ %spec.select.i, %bb.ca ], [ %.03045.i, %.lr.ph.i ]
   %.02941.i = phi i32 [ %i.re, %bb.ca ], [ %.02946.i, %.lr.ph.i ]
-  %.02839.i.a = phi i32 [ %i.rb, %bb.ca ], [ %.048.i, %.lr.ph.i ] ; 2 uses
+  %.02839.i = phi i32 [ %i.rb, %bb.ca ], [ %.048.i, %.lr.ph.i ]
   %.03043.fr.i = freeze i32 %.03043.i             ; 2 uses
-  %14 = icmp eq i32 %.03043.fr.i, -1
-  %spec.select67.i = select i1 %14, i32 %.02941.i, i32 %.03043.fr.i
-  %.phi.trans.insert239 = zext i32 %spec.select67.i to i64 ; 2 uses
-  %.phi.trans.insert240 = getelementptr inbounds nuw [12 x i8], ptr %i.ql, i64 %.phi.trans.insert239
-  %.phi.trans.insert241 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert240, i64 4
+  %6 = icmp eq i32 %.03043.fr.i, -1
+  %spec.select67.i = select i1 %6, i32 %.02941.i, i32 %.03043.fr.i
+  %.pre236 = zext i32 %spec.select67.i to i64
+  br label %.loopexit.thread.i
+
+.loopexit.thread.i:                               ; preds = %.loopexit.i147, %.critedge.i145
+  %.pre-phi = phi i64 [ %.pre236, %.loopexit.i147 ], [ %i.qq, %.critedge.i145 ]
+  %.02839.i.a = phi i32 [ %.02839.i, %.loopexit.i147 ], [ 0, %.critedge.i145 ]
+  %.phi.trans.insert240 = getelementptr inbounds nuw [12 x i8], ptr %i.ql, i64 %.pre-phi ; 3 uses
+  %.phi.trans.insert241 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert240, i64 4 ; 3 uses
   %.pre242 = load i32, ptr %.phi.trans.insert241, align 4
   %.pre244 = and i32 %.pre242, 2
   %i.rk = icmp eq i32 %.pre244, 0
-  %15 = getelementptr inbounds nuw [12 x i8], ptr %i.ql, i64 %.phi.trans.insert239 ; 3 uses
-  %16 = getelementptr inbounds nuw i8, ptr %15, i64 4 ; 3 uses
   br i1 %i.rk, label %bb.cc, label %bb.cb
 
 bb.cb:                                            ; preds = %.loopexit.thread.i
   %i.rl = load i32, ptr %i.qe, align 8, !tbaa !380
   %i.rm = add i32 %i.rl, -1
   store i32 %i.rm, ptr %i.qe, align 8, !tbaa !380
-  %i.rn = load i32, ptr %16, align 4
+  %i.rn = load i32, ptr %.phi.trans.insert241, align 4
   %i.ro = and i32 %i.rn, 1
   %i.rp = getelementptr inbounds nuw i8, ptr %.0.i103, i64 116 ; 2 uses
   %i.rq = load i32, ptr %i.rp, align 4, !tbaa !360
@@ -3051,16 +3026,13 @@ bb.cb:                                            ; preds = %.loopexit.thread.i
   store i32 %i.rr, ptr %i.rp, align 4, !tbaa !360
   br label %bb.cc
 
-bb.cc:                                            ; preds = %.loopexit.thread.i.thread, %bb.cb, %.loopexit.thread.i
-  %17 = phi ptr [ %13, %.loopexit.thread.i.thread ], [ %16, %bb.cb ], [ %16, %.loopexit.thread.i ]
-  %18 = phi ptr [ %12, %.loopexit.thread.i.thread ], [ %15, %bb.cb ], [ %15, %.loopexit.thread.i ] ; 2 uses
-  %.0283961.i308 = phi i32 [ 0, %.loopexit.thread.i.thread ], [ %.02839.i.a, %bb.cb ], [ %.02839.i.a, %.loopexit.thread.i ]
-  store i32 %i.mb, ptr %18, align 4, !tbaa !384
-  %i.rs = getelementptr inbounds nuw i8, ptr %18, i64 8
+bb.cc:                                            ; preds = %bb.cb, %.loopexit.thread.i
+  store i32 %i.mb, ptr %.phi.trans.insert240, align 4, !tbaa !384
+  %i.rs = getelementptr inbounds nuw i8, ptr %.phi.trans.insert240, i64 8
   store i32 1, ptr %i.rs, align 4, !tbaa !385
   %i.rt = shl nuw i32 %i.qm, 2
   %i.ru = or disjoint i32 %i.rt, 3
-  store i32 %i.ru, ptr %17, align 4
+  store i32 %i.ru, ptr %.phi.trans.insert241, align 4
   %i.rv = getelementptr inbounds nuw i8, ptr %.0.i103, i64 116 ; 2 uses
   %i.rw = load <2 x i32>, ptr %i.rv, align 4, !tbaa !128
   %i.rx = add <2 x i32> %i.rw, splat (i32 1)      ; 2 uses
@@ -3068,7 +3040,7 @@ bb.cc:                                            ; preds = %.loopexit.thread.i.
   %i.ry = getelementptr inbounds nuw i8, ptr %.0.i103, i64 114
   %i.rz = load i16, ptr %i.ry, align 2, !tbaa !382
   %i.sa = zext i16 %i.rz to i32
-  %i.sb = icmp ugt i32 %.0283961.i308, %i.sa
+  %i.sb = icmp ugt i32 %.02839.i.a, %i.sa
   br i1 %i.sb, label %bb.cd, label %bb.cf, !prof !148
 
 bb.cd:                                            ; preds = %bb.cc
@@ -3471,7 +3443,7 @@ bb.be:                                            ; preds = %.lr.ph.i45.i
   %.not.i51.i = icmp eq i32 %i.ml, 0
   br i1 %.not.i51.i, label %.loopexit.thread.i58.i, label %.lr.ph.i45.i, !llvm.loop !18
 
-.loopexit.thread.i58.i:                           ; preds = %bb.be, %.lr.ph.i45.i
+.loopexit.thread.i58.i:                           ; preds = %.lr.ph.i45.i, %bb.be
   %.03043.i53.i = phi i32 [ %spec.select.i50.i, %bb.be ], [ %.03045.i48.i, %.lr.ph.i45.i ]
   %.02941.i54.i = phi i32 [ %i.mg, %bb.be ], [ %.02946.i47.i, %.lr.ph.i45.i ]
   %.02839.i55.i = phi i32 [ %i.md, %bb.be ], [ %.048.i46.i, %.lr.ph.i45.i ] ; 2 uses
@@ -3659,7 +3631,7 @@ bb.bp:                                            ; preds = %.lr.ph.i.i
   %.not.i39.i = icmp eq i32 %i.qb, 0
   br i1 %.not.i39.i, label %.loopexit.thread.i.i, label %.lr.ph.i.i, !llvm.loop !18
 
-.loopexit.thread.i.i:                             ; preds = %bb.bp, %.lr.ph.i.i
+.loopexit.thread.i.i:                             ; preds = %.lr.ph.i.i, %bb.bp
   %.03043.i.i = phi i32 [ %spec.select.i.i, %bb.bp ], [ %.03045.i.i, %.lr.ph.i.i ]
   %.02941.i.i = phi i32 [ %i.pw, %bb.bp ], [ %.02946.i.i, %.lr.ph.i.i ]
   %.02839.i.i = phi i32 [ %i.pt, %bb.bp ], [ %.048.i.i, %.lr.ph.i.i ] ; 2 uses
@@ -4062,7 +4034,7 @@ _ZN12hb_hashmap_tIjjLb1EE5allocEj.exit:           ; preds = %bb.ad
   br label %bb.ao
 
 .critedge.i:                                      ; preds = %_ZN12hb_hashmap_tIjjLb1EE5allocEj.exit.thread, %bb.ac
-  %i.fd = phi ptr [ %.pre165, %_ZN12hb_hashmap_tIjjLb1EE5allocEj.exit.thread ], [ %i.cu, %bb.ac ] ; 5 uses
+  %i.fd = phi ptr [ %.pre165, %_ZN12hb_hashmap_tIjjLb1EE5allocEj.exit.thread ], [ %i.cu, %bb.ac ] ; 3 uses
   %i.fe = and i32 %.pre174, 1073741823            ; 2 uses
   %i.ff = getelementptr inbounds nuw i8, ptr %i.cs, i64 32
   %i.fg = load i32, ptr %i.ff, align 8, !tbaa !133
@@ -4073,12 +4045,7 @@ _ZN12hb_hashmap_tIjjLb1EE5allocEj.exit:           ; preds = %bb.ad
   %i.fl = load i32, ptr %i.fk, align 4            ; 2 uses
   %i.fm = and i32 %i.fl, 2
   %.not44.i = icmp eq i32 %i.fm, 0
-  br i1 %.not44.i, label %.loopexit.thread.i.thread, label %.lr.ph.i
-
-.loopexit.thread.i.thread:                        ; preds = %.critedge.i
-  %3 = getelementptr inbounds nuw [12 x i8], ptr %i.fd, i64 %i.fi ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  br label %bb.al
+  br i1 %.not44.i, label %.loopexit.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.critedge.i, %bb.aj
   %i.fn = phi i32 [ %i.ga, %bb.aj ], [ %i.fl, %.critedge.i ]
@@ -4088,7 +4055,7 @@ _ZN12hb_hashmap_tIjjLb1EE5allocEj.exit:           ; preds = %bb.ad
   %.03045.i = phi i32 [ %spec.select.i, %bb.aj ], [ -1, %.critedge.i ] ; 3 uses
   %i.fp = load i32, ptr %i.fo, align 4, !tbaa !128
   %i.fq = icmp eq i32 %i.fp, %i.cr
-  br i1 %i.fq, label %.loopexit.thread.i, label %bb.aj
+  br i1 %i.fq, label %.loopexit.i81, label %bb.aj
 
 bb.aj:                                            ; preds = %.lr.ph.i
   %i.fr = trunc i32 %i.fn to i1
@@ -4105,30 +4072,33 @@ bb.aj:                                            ; preds = %.lr.ph.i
   %i.ga = load i32, ptr %i.fz, align 4            ; 2 uses
   %i.gb = and i32 %i.ga, 2
   %.not.i80 = icmp eq i32 %i.gb, 0
-  br i1 %.not.i80, label %.loopexit.thread.i, label %.lr.ph.i, !llvm.loop !2217
+  br i1 %.not.i80, label %.loopexit.i81, label %.lr.ph.i, !llvm.loop !2217
 
-.loopexit.thread.i:                               ; preds = %bb.aj, %.lr.ph.i
+.loopexit.i81:                                    ; preds = %.lr.ph.i, %bb.aj
   %.03043.i = phi i32 [ %spec.select.i, %bb.aj ], [ %.03045.i, %.lr.ph.i ]
   %.02941.i = phi i32 [ %i.fw, %bb.aj ], [ %.02946.i, %.lr.ph.i ]
-  %.02839.i.a = phi i32 [ %i.ft, %bb.aj ], [ %.048.i, %.lr.ph.i ] ; 2 uses
+  %.02839.i = phi i32 [ %i.ft, %bb.aj ], [ %.048.i, %.lr.ph.i ]
   %.03043.fr.i = freeze i32 %.03043.i             ; 2 uses
-  %5 = icmp eq i32 %.03043.fr.i, -1
-  %spec.select67.i = select i1 %5, i32 %.02941.i, i32 %.03043.fr.i
-  %.phi.trans.insert = zext i32 %spec.select67.i to i64 ; 2 uses
-  %.phi.trans.insert166 = getelementptr inbounds nuw [12 x i8], ptr %i.fd, i64 %.phi.trans.insert
-  %.phi.trans.insert167 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert166, i64 4
+  %3 = icmp eq i32 %.03043.fr.i, -1
+  %spec.select67.i = select i1 %3, i32 %.02941.i, i32 %.03043.fr.i
+  %.pre169 = zext i32 %spec.select67.i to i64
+  br label %.loopexit.thread.i
+
+.loopexit.thread.i:                               ; preds = %.loopexit.i81, %.critedge.i
+  %.pre-phi = phi i64 [ %.pre169, %.loopexit.i81 ], [ %i.fi, %.critedge.i ]
+  %.02839.i.a = phi i32 [ %.02839.i, %.loopexit.i81 ], [ 0, %.critedge.i ]
+  %.phi.trans.insert166 = getelementptr inbounds nuw [12 x i8], ptr %i.fd, i64 %.pre-phi ; 3 uses
+  %.phi.trans.insert167 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert166, i64 4 ; 3 uses
   %.pre168 = load i32, ptr %.phi.trans.insert167, align 4
   %.pre172 = and i32 %.pre168, 2
   %i.gc = icmp eq i32 %.pre172, 0
-  %6 = getelementptr inbounds nuw [12 x i8], ptr %i.fd, i64 %.phi.trans.insert ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 4 ; 3 uses
   br i1 %i.gc, label %bb.al, label %bb.ak
 
 bb.ak:                                            ; preds = %.loopexit.thread.i
   %i.gd = load i32, ptr %i.dx, align 8, !tbaa !196
   %i.ge = add i32 %i.gd, -1
   store i32 %i.ge, ptr %i.dx, align 8, !tbaa !196
-  %i.gf = load i32, ptr %7, align 4
+  %i.gf = load i32, ptr %.phi.trans.insert167, align 4
   %i.gg = and i32 %i.gf, 1
   %i.gh = getelementptr inbounds nuw i8, ptr %i.cs, i64 20 ; 2 uses
   %i.gi = load i32, ptr %i.gh, align 4, !tbaa !195
@@ -4136,16 +4106,13 @@ bb.ak:                                            ; preds = %.loopexit.thread.i
   store i32 %i.gj, ptr %i.gh, align 4, !tbaa !195
   br label %bb.al
 
-bb.al:                                            ; preds = %.loopexit.thread.i.thread, %bb.ak, %.loopexit.thread.i
-  %8 = phi ptr [ %4, %.loopexit.thread.i.thread ], [ %7, %bb.ak ], [ %7, %.loopexit.thread.i ]
-  %9 = phi ptr [ %3, %.loopexit.thread.i.thread ], [ %6, %bb.ak ], [ %6, %.loopexit.thread.i ] ; 2 uses
-  %.0283961.i194 = phi i32 [ 0, %.loopexit.thread.i.thread ], [ %.02839.i.a, %bb.ak ], [ %.02839.i.a, %.loopexit.thread.i ]
-  store i32 %i.cr, ptr %9, align 4, !tbaa !532
-  %i.gk = getelementptr inbounds nuw i8, ptr %9, i64 8
+bb.al:                                            ; preds = %bb.ak, %.loopexit.thread.i
+  store i32 %i.cr, ptr %.phi.trans.insert166, align 4, !tbaa !532
+  %i.gk = getelementptr inbounds nuw i8, ptr %.phi.trans.insert166, i64 8
   store i32 1, ptr %i.gk, align 4, !tbaa !533
   %i.gl = shl nuw i32 %i.fe, 2
   %i.gm = or disjoint i32 %i.gl, 3
-  store i32 %i.gm, ptr %8, align 4
+  store i32 %i.gm, ptr %.phi.trans.insert167, align 4
   %i.gn = getelementptr inbounds nuw i8, ptr %i.cs, i64 20 ; 2 uses
   %i.go = load <2 x i32>, ptr %i.gn, align 4, !tbaa !128
   %i.gp = add <2 x i32> %i.go, splat (i32 1)      ; 2 uses
@@ -4153,7 +4120,7 @@ bb.al:                                            ; preds = %.loopexit.thread.i.
   %i.gq = getelementptr inbounds nuw i8, ptr %i.cs, i64 18
   %i.gr = load i16, ptr %i.gq, align 2, !tbaa !197
   %i.gs = zext i16 %i.gr to i32
-  %i.gt = icmp ugt i32 %.0283961.i194, %i.gs
+  %i.gt = icmp ugt i32 %.02839.i.a, %i.gs
   br i1 %i.gt, label %bb.am, label %bb.ao, !prof !148
 
 bb.am:                                            ; preds = %bb.al
@@ -4556,19 +4523,14 @@ _ZN12hb_hashmap_tIjjLb1EE5allocEj.exit:           ; preds = %bb.x
   %i.fs = load i32, ptr %i.fr, align 8, !tbaa !133
   %i.ft = urem i32 %i.fq, %i.fs                   ; 2 uses
   %i.fu = getelementptr inbounds nuw i8, ptr %i.ee, i64 40
-  %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !119 ; 5 uses
+  %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !119 ; 3 uses
   %i.fw = zext nneg i32 %i.ft to i64              ; 2 uses
   %i.fx = getelementptr inbounds nuw [12 x i8], ptr %i.fv, i64 %i.fw ; 2 uses
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 4
   %i.fz = load i32, ptr %i.fy, align 4            ; 2 uses
   %i.ga = and i32 %i.fz, 2
   %.not44.i = icmp eq i32 %i.ga, 0
-  br i1 %.not44.i, label %.loopexit.thread.i.thread, label %.lr.ph.i
-
-.loopexit.thread.i.thread:                        ; preds = %.critedge.i
-  %3 = getelementptr inbounds nuw [12 x i8], ptr %i.fv, i64 %i.fw ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  br label %bb.af
+  br i1 %.not44.i, label %.loopexit.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.critedge.i, %bb.ad
   %i.gb = phi i32 [ %i.go, %bb.ad ], [ %i.fz, %.critedge.i ]
@@ -4578,7 +4540,7 @@ _ZN12hb_hashmap_tIjjLb1EE5allocEj.exit:           ; preds = %bb.x
   %.03045.i = phi i32 [ %spec.select.i, %bb.ad ], [ -1, %.critedge.i ] ; 3 uses
   %i.gd = load i32, ptr %i.gc, align 4, !tbaa !128
   %i.ge = icmp eq i32 %i.gd, %i.cv
-  br i1 %i.ge, label %.loopexit.thread.i, label %bb.ad
+  br i1 %i.ge, label %.loopexit.i, label %bb.ad
 
 bb.ad:                                            ; preds = %.lr.ph.i
   %i.gf = trunc i32 %i.gb to i1
@@ -4595,30 +4557,33 @@ bb.ad:                                            ; preds = %.lr.ph.i
   %i.go = load i32, ptr %i.gn, align 4            ; 2 uses
   %i.gp = and i32 %i.go, 2
   %.not.i95 = icmp eq i32 %i.gp, 0
-  br i1 %.not.i95, label %.loopexit.thread.i, label %.lr.ph.i, !llvm.loop !40
+  br i1 %.not.i95, label %.loopexit.i, label %.lr.ph.i, !llvm.loop !40
 
-.loopexit.thread.i:                               ; preds = %bb.ad, %.lr.ph.i
+.loopexit.i:                                      ; preds = %.lr.ph.i, %bb.ad
   %.03043.i = phi i32 [ %spec.select.i, %bb.ad ], [ %.03045.i, %.lr.ph.i ]
   %.02941.i = phi i32 [ %i.gk, %bb.ad ], [ %.02946.i, %.lr.ph.i ]
-  %.02839.i.a = phi i32 [ %i.gh, %bb.ad ], [ %.048.i, %.lr.ph.i ] ; 2 uses
+  %.02839.i = phi i32 [ %i.gh, %bb.ad ], [ %.048.i, %.lr.ph.i ]
   %.03043.fr.i = freeze i32 %.03043.i             ; 2 uses
-  %5 = icmp eq i32 %.03043.fr.i, -1
-  %spec.select67.i = select i1 %5, i32 %.02941.i, i32 %.03043.fr.i
-  %.phi.trans.insert = zext i32 %spec.select67.i to i64 ; 2 uses
-  %.phi.trans.insert150 = getelementptr inbounds nuw [12 x i8], ptr %i.fv, i64 %.phi.trans.insert
-  %.phi.trans.insert151 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert150, i64 4
+  %3 = icmp eq i32 %.03043.fr.i, -1
+  %spec.select67.i = select i1 %3, i32 %.02941.i, i32 %.03043.fr.i
+  %.pre151 = zext i32 %spec.select67.i to i64
+  br label %.loopexit.thread.i
+
+.loopexit.thread.i:                               ; preds = %.loopexit.i, %.critedge.i
+  %.pre-phi = phi i64 [ %.pre151, %.loopexit.i ], [ %i.fw, %.critedge.i ]
+  %.02839.i.a = phi i32 [ %.02839.i, %.loopexit.i ], [ 0, %.critedge.i ]
+  %.phi.trans.insert150 = getelementptr inbounds nuw [12 x i8], ptr %i.fv, i64 %.pre-phi ; 3 uses
+  %.phi.trans.insert151 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert150, i64 4 ; 3 uses
   %.pre152 = load i32, ptr %.phi.trans.insert151, align 4
   %.pre154 = and i32 %.pre152, 2
   %i.gq = icmp eq i32 %.pre154, 0
-  %6 = getelementptr inbounds nuw [12 x i8], ptr %i.fv, i64 %.phi.trans.insert ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 4 ; 3 uses
   br i1 %i.gq, label %bb.af, label %bb.ae
 
 bb.ae:                                            ; preds = %.loopexit.thread.i
   %i.gr = load i32, ptr %i.ej, align 8, !tbaa !196
   %i.gs = add i32 %i.gr, -1
   store i32 %i.gs, ptr %i.ej, align 8, !tbaa !196
-  %i.gt = load i32, ptr %7, align 4
+  %i.gt = load i32, ptr %.phi.trans.insert151, align 4
   %i.gu = and i32 %i.gt, 1
   %i.gv = getelementptr inbounds nuw i8, ptr %i.ee, i64 20 ; 2 uses
   %i.gw = load i32, ptr %i.gv, align 4, !tbaa !195
@@ -4626,16 +4591,13 @@ bb.ae:                                            ; preds = %.loopexit.thread.i
   store i32 %i.gx, ptr %i.gv, align 4, !tbaa !195
   br label %bb.af
 
-bb.af:                                            ; preds = %.loopexit.thread.i.thread, %bb.ae, %.loopexit.thread.i
-  %8 = phi ptr [ %4, %.loopexit.thread.i.thread ], [ %7, %bb.ae ], [ %7, %.loopexit.thread.i ]
-  %9 = phi ptr [ %3, %.loopexit.thread.i.thread ], [ %6, %bb.ae ], [ %6, %.loopexit.thread.i ] ; 2 uses
-  %.0283961.i173 = phi i32 [ 0, %.loopexit.thread.i.thread ], [ %.02839.i.a, %bb.ae ], [ %.02839.i.a, %.loopexit.thread.i ]
-  store i32 %i.cv, ptr %9, align 4, !tbaa !532
-  %i.gy = getelementptr inbounds nuw i8, ptr %9, i64 8
+bb.af:                                            ; preds = %bb.ae, %.loopexit.thread.i
+  store i32 %i.cv, ptr %.phi.trans.insert150, align 4, !tbaa !532
+  %i.gy = getelementptr inbounds nuw i8, ptr %.phi.trans.insert150, i64 8
   store i32 %i.dz, ptr %i.gy, align 4, !tbaa !533
   %i.gz = shl nuw i32 %i.fq, 2
   %i.ha = or disjoint i32 %i.gz, 3
-  store i32 %i.ha, ptr %8, align 4
+  store i32 %i.ha, ptr %.phi.trans.insert151, align 4
   %i.hb = getelementptr inbounds nuw i8, ptr %i.ee, i64 20 ; 2 uses
   %i.hc = load <2 x i32>, ptr %i.hb, align 4, !tbaa !128
   %i.hd = add <2 x i32> %i.hc, splat (i32 1)      ; 2 uses
@@ -4643,7 +4605,7 @@ bb.af:                                            ; preds = %.loopexit.thread.i.
   %i.he = getelementptr inbounds nuw i8, ptr %i.ee, i64 18
   %i.hf = load i16, ptr %i.he, align 2, !tbaa !197
   %i.hg = zext i16 %i.hf to i32
-  %i.hh = icmp ugt i32 %.0283961.i173, %i.hg
+  %i.hh = icmp ugt i32 %.02839.i.a, %i.hg
   br i1 %i.hh, label %bb.ag, label %bb.ai, !prof !148
 
 bb.ag:                                            ; preds = %bb.af
