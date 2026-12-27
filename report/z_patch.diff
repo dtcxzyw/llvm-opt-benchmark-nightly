@@ -1,0 +1,1263 @@
+diff --git a/llvm/include/llvm/ADT/DenseMap.h b/llvm/include/llvm/ADT/DenseMap.h
+index 4d0c08ceda4a9..bd3da6d8916c3 100644
+--- a/llvm/include/llvm/ADT/DenseMap.h
++++ b/llvm/include/llvm/ADT/DenseMap.h
+@@ -560,18 +560,17 @@ class DenseMapIterator : DebugEpochBase::HandleBase {
+     // When the map is empty, avoid the overhead of advancing/retreating past
+     // empty buckets.
+     if (IsEmpty)
+-      return makeEnd(Buckets, Used, NumBuckets, Epoch);
++      return makeEnd(Epoch);
+     auto R = maybeReverse(llvm::make_range(Buckets, Buckets + NumBuckets));
+     DenseMapIterator Iter(R.begin(), R.end(), Buckets, Used, Epoch);
+     Iter.AdvancePastEmptyBuckets();
+     return Iter;
+   }
+ 
+-  static DenseMapIterator makeEnd(pointer Buckets, const UsedT *Used,
+-                                  unsigned NumBuckets,
+-                                  const DebugEpochBase &Epoch) {
+-    auto R = maybeReverse(llvm::make_range(Buckets, Buckets + NumBuckets));
+-    return DenseMapIterator(R.end(), R.end(), Buckets, Used, Epoch);
++  // Use a null position, so comparing with end() does not need to compute the
++  // end of the bucket array.
++  static DenseMapIterator makeEnd(const DebugEpochBase &Epoch) {
++    return DenseMapIterator({}, {}, nullptr, nullptr, Epoch);
+   }
+ 
+   static DenseMapIterator makeIterator(pointer P, pointer Buckets,
+@@ -595,7 +594,7 @@ class DenseMapIterator : DebugEpochBase::HandleBase {
+ 
+   [[nodiscard]] reference operator*() const {
+     assert(isHandleInSync() && "invalid iterator access!");
+-    assert(Ptr != End && "dereferencing end() iterator");
++    assert(Ptr != BucketItTy() && "dereferencing end() iterator");
+     return *Ptr;
+   }
+   [[nodiscard]] pointer operator->() const { return &operator*(); }
+@@ -613,7 +612,7 @@ class DenseMapIterator : DebugEpochBase::HandleBase {
+ 
+   inline DenseMapIterator &operator++() { // Preincrement
+     assert(isHandleInSync() && "invalid iterator access!");
+-    assert(Ptr != End && "incrementing end() iterator");
++    assert(Ptr != BucketItTy() && "incrementing end() iterator");
+     ++Ptr;
+     AdvancePastEmptyBuckets();
+     return *this;
+@@ -630,13 +629,15 @@ class DenseMapIterator : DebugEpochBase::HandleBase {
+     if constexpr (shouldReverseIterate<KeyT>()) {
+       while (Ptr != End && !llvm::densemap::detail::used(Used, &*Ptr - Buckets))
+         ++Ptr;
++      if (Ptr == End)
++        Ptr = BucketItTy();
+     } else {
+       // Forward iteration skips empty buckets a used-word (32 buckets) at a
+       // time: scan from the current index for the next set occupancy bit.
+       const size_t N = End - Buckets;
+       size_t I = Ptr - Buckets;
+       if (I >= N) {
+-        Ptr = End;
++        Ptr = nullptr;
+         return;
+       }
+       const size_t NW = llvm::densemap::detail::usedWords(N);
+@@ -644,7 +645,7 @@ class DenseMapIterator : DebugEpochBase::HandleBase {
+       UsedT Bits = Used[W] & (~UsedT(0) << (I & 31));
+       while (Bits == 0) {
+         if (++W == NW) {
+-          Ptr = End;
++          Ptr = nullptr;
+           return;
+         }
+         Bits = Used[W];
+@@ -683,16 +684,13 @@ class DenseMapBase : public DebugEpochBase {
+     return iterator::makeBegin(getBuckets(), getUsed(), getNumBuckets(),
+                                empty(), *this);
+   }
+-  [[nodiscard]] inline iterator end() {
+-    return iterator::makeEnd(getBuckets(), getUsed(), getNumBuckets(), *this);
+-  }
++  [[nodiscard]] inline iterator end() { return iterator::makeEnd(*this); }
+   [[nodiscard]] inline const_iterator begin() const {
+     return const_iterator::makeBegin(getBuckets(), getUsed(), getNumBuckets(),
+                                      empty(), *this);
+   }
+   [[nodiscard]] inline const_iterator end() const {
+-    return const_iterator::makeEnd(getBuckets(), getUsed(), getNumBuckets(),
+-                                   *this);
++    return const_iterator::makeEnd(*this);
+   }
+ 
+   // Return an iterator to iterate over keys in the map.
+diff --git a/llvm/include/llvm/Analysis/ScalarEvolution.h b/llvm/include/llvm/Analysis/ScalarEvolution.h
+index 07e1bb44ec948..f3a2e1d85e9a5 100644
+--- a/llvm/include/llvm/Analysis/ScalarEvolution.h
++++ b/llvm/include/llvm/Analysis/ScalarEvolution.h
+@@ -292,12 +292,6 @@ struct CastInfo<SCEVUseT<ToSCEVPtrT>, const SCEVUse,
+ /// opaque objects that the client is not allowed to do much with directly.
+ ///
+ class SCEV : public FoldingSetNode {
+-  friend struct FoldingSetTrait<SCEV>;
+-
+-  /// A reference to an Interned FoldingSetNodeID for this node.  The
+-  /// ScalarEvolution's BumpPtrAllocator holds the data.
+-  FoldingSetNodeIDRef FastID;
+-
+   // The SCEV baseclass this node corresponds to
+   const SCEVTypes SCEVType;
+ 
+@@ -324,9 +318,8 @@ class SCEV : public FoldingSetNode {
+   static constexpr auto FlagsNoWrapMask = SCEVFlags::FlagsNoWrapMask;
+   static constexpr auto FlagsMask = SCEVFlags::FlagsMask;
+ 
+-  explicit SCEV(const FoldingSetNodeIDRef ID, SCEVTypes SCEVTy,
+-                unsigned short ExpressionSize, Type *Ty)
+-      : FastID(ID), SCEVType(SCEVTy), ExpressionSize(ExpressionSize), Ty(Ty) {}
++  explicit SCEV(SCEVTypes SCEVTy, unsigned short ExpressionSize, Type *Ty)
++      : SCEVType(SCEVTy), ExpressionSize(ExpressionSize), Ty(Ty) {}
+   SCEV(const SCEV &) = delete;
+   SCEV &operator=(const SCEV &) = delete;
+ 
+@@ -381,16 +374,6 @@ class SCEV : public FoldingSetNode {
+   }
+ };
+ 
+-// Specialize FoldingSetTrait for SCEV to avoid needing to compute
+-// temporary FoldingSetNodeID values.
+-template <> struct FoldingSetTrait<SCEV> : DefaultFoldingSetTrait<SCEV> {
+-  static void Profile(const SCEV &X, FoldingSetNodeID &ID) { ID = X.FastID; }
+-
+-  static bool Equals(const SCEV &X, const FoldingSetNodeID &ID) {
+-    return ID == X.FastID;
+-  }
+-};
+-
+ inline raw_ostream &operator<<(raw_ostream &OS, const SCEV &S) {
+   S.print(OS);
+   return OS;
+@@ -2623,7 +2606,16 @@ class ScalarEvolution {
+   SCEVUse getWithOperands(const SCEV *S, SmallVectorImpl<SCEVUse> &NewOps,
+                           bool KeepFlagsAsUseFlags);
+ 
+-  FoldingSet<SCEV> UniqueSCEVs;
++  /// The key SCEVs are uniqued by.
++  struct SCEVKey;
++  struct SCEVKeyInfo {
++    using KeyTy = SCEVKey;
++    static SCEVKey getKey(const SCEV &S);
++    static unsigned getHashValue(const SCEVKey &Key);
++    static bool isEqual(const SCEVKey &Key, const SCEV &S);
++  };
++
++  UniquingSet<SCEV, SCEVKeyInfo> UniqueSCEVs;
+   FoldingSet<SCEVPredicate> UniquePreds;
+   BumpPtrAllocator SCEVAllocator;
+ 
+diff --git a/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h b/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h
+index ed7a709c5f9d0..6e6a58bf19faa 100644
+--- a/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h
++++ b/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h
+@@ -63,8 +63,8 @@ class SCEVConstant : public SCEV {
+ 
+   ConstantInt *V;
+ 
+-  SCEVConstant(const FoldingSetNodeIDRef ID, ConstantInt *v)
+-      : SCEV(ID, scConstant, 1, v->getType()), V(v) {}
++  explicit SCEVConstant(ConstantInt *v)
++      : SCEV(scConstant, 1, v->getType()), V(v) {}
+ 
+ public:
+   ConstantInt *getValue() const { return V; }
+@@ -79,8 +79,7 @@ class SCEVConstant : public SCEV {
+ class SCEVVScale : public SCEV {
+   friend class ScalarEvolution;
+ 
+-  SCEVVScale(const FoldingSetNodeIDRef ID, Type *ty)
+-      : SCEV(ID, scVScale, 0, ty) {}
++  explicit SCEVVScale(Type *ty) : SCEV(scVScale, 0, ty) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -99,8 +98,7 @@ class SCEVCastExpr : public SCEV {
+ protected:
+   SCEVUse Op;
+ 
+-  LLVM_ABI SCEVCastExpr(const FoldingSetNodeIDRef ID, SCEVTypes SCEVTy,
+-                        SCEVUse op, Type *ty);
++  LLVM_ABI SCEVCastExpr(SCEVTypes SCEVTy, SCEVUse op, Type *ty);
+ 
+ public:
+   SCEVUse getOperand() const { return Op; }
+@@ -123,7 +121,7 @@ class SCEVCastExpr : public SCEV {
+ class SCEVPtrToAddrExpr : public SCEVCastExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVPtrToAddrExpr(const FoldingSetNodeIDRef ID, const SCEV *Op, Type *ITy);
++  SCEVPtrToAddrExpr(const SCEV *Op, Type *ITy);
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -133,8 +131,7 @@ class SCEVPtrToAddrExpr : public SCEVCastExpr {
+ /// This is the base class for unary integral cast operator classes.
+ class SCEVIntegralCastExpr : public SCEVCastExpr {
+ protected:
+-  LLVM_ABI SCEVIntegralCastExpr(const FoldingSetNodeIDRef ID, SCEVTypes SCEVTy,
+-                                SCEVUse op, Type *ty);
++  LLVM_ABI SCEVIntegralCastExpr(SCEVTypes SCEVTy, SCEVUse op, Type *ty);
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -149,7 +146,7 @@ class SCEVIntegralCastExpr : public SCEVCastExpr {
+ class SCEVTruncateExpr : public SCEVIntegralCastExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVTruncateExpr(const FoldingSetNodeIDRef ID, SCEVUse op, Type *ty);
++  SCEVTruncateExpr(SCEVUse op, Type *ty);
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -161,7 +158,7 @@ class SCEVTruncateExpr : public SCEVIntegralCastExpr {
+ class SCEVZeroExtendExpr : public SCEVIntegralCastExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVZeroExtendExpr(const FoldingSetNodeIDRef ID, SCEVUse op, Type *ty);
++  SCEVZeroExtendExpr(SCEVUse op, Type *ty);
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -175,7 +172,7 @@ class SCEVZeroExtendExpr : public SCEVIntegralCastExpr {
+ class SCEVSignExtendExpr : public SCEVIntegralCastExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVSignExtendExpr(const FoldingSetNodeIDRef ID, SCEVUse op, Type *ty);
++  SCEVSignExtendExpr(SCEVUse op, Type *ty);
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -195,9 +192,8 @@ class SCEVNAryExpr : public SCEV {
+   const SCEVUse *Operands;
+   size_t NumOperands;
+ 
+-  SCEVNAryExpr(const FoldingSetNodeIDRef ID, enum SCEVTypes T, const SCEVUse *O,
+-               size_t N, Type *Ty)
+-      : SCEV(ID, T, computeExpressionSize(ArrayRef(O, N)), Ty), Operands(O),
++  SCEVNAryExpr(enum SCEVTypes T, const SCEVUse *O, size_t N, Type *Ty)
++      : SCEV(T, computeExpressionSize(ArrayRef(O, N)), Ty), Operands(O),
+         NumOperands(N) {}
+ 
+ public:
+@@ -233,9 +229,8 @@ class SCEVNAryExpr : public SCEV {
+ /// This node is the base class for n'ary commutative operators.
+ class SCEVCommutativeExpr : public SCEVNAryExpr {
+ protected:
+-  SCEVCommutativeExpr(const FoldingSetNodeIDRef ID, enum SCEVTypes T,
+-                      const SCEVUse *O, size_t N, Type *Ty)
+-      : SCEVNAryExpr(ID, T, O, N, Ty) {}
++  SCEVCommutativeExpr(enum SCEVTypes T, const SCEVUse *O, size_t N, Type *Ty)
++      : SCEVNAryExpr(T, O, N, Ty) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -269,8 +264,8 @@ class SCEVAddExpr : public SCEVCommutativeExpr {
+     return Ops[0]->getType();
+   }
+ 
+-  SCEVAddExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N)
+-      : SCEVCommutativeExpr(ID, scAddExpr, O, N, computeType(O, N)) {}
++  SCEVAddExpr(const SCEVUse *O, size_t N)
++      : SCEVCommutativeExpr(scAddExpr, O, N, computeType(O, N)) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -281,8 +276,8 @@ class SCEVAddExpr : public SCEVCommutativeExpr {
+ class SCEVMulExpr : public SCEVCommutativeExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVMulExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N)
+-      : SCEVCommutativeExpr(ID, scMulExpr, O, N, O[0]->getType()) {}
++  SCEVMulExpr(const SCEVUse *O, size_t N)
++      : SCEVCommutativeExpr(scMulExpr, O, N, O[0]->getType()) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -295,9 +290,8 @@ class SCEVUDivExpr : public SCEV {
+ 
+   std::array<SCEVUse, 2> Operands;
+ 
+-  SCEVUDivExpr(const FoldingSetNodeIDRef ID, SCEVUse lhs, SCEVUse rhs)
+-      : SCEV(ID, scUDivExpr, computeExpressionSize({lhs, rhs}),
+-             lhs->getType()) {
++  SCEVUDivExpr(SCEVUse lhs, SCEVUse rhs)
++      : SCEV(scUDivExpr, computeExpressionSize({lhs, rhs}), lhs->getType()) {
+     Operands[0] = lhs;
+     Operands[1] = rhs;
+   }
+@@ -330,9 +324,8 @@ class SCEVAddRecExpr : public SCEVNAryExpr {
+ 
+   const Loop *L;
+ 
+-  SCEVAddRecExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N,
+-                 const Loop *l)
+-      : SCEVNAryExpr(ID, scAddRecExpr, O, N, O[0]->getType()), L(l) {}
++  SCEVAddRecExpr(const SCEVUse *O, size_t N, const Loop *l)
++      : SCEVNAryExpr(scAddRecExpr, O, N, O[0]->getType()), L(l) {}
+ 
+ public:
+   SCEVUse getStart() const { return Operands[0]; }
+@@ -419,9 +412,8 @@ class SCEVMinMaxExpr : public SCEVCommutativeExpr {
+ 
+ protected:
+   /// Note: Constructing subclasses via this constructor is allowed
+-  SCEVMinMaxExpr(const FoldingSetNodeIDRef ID, enum SCEVTypes T,
+-                 const SCEVUse *O, size_t N)
+-      : SCEVCommutativeExpr(ID, T, O, N, O[0]->getType()) {
++  SCEVMinMaxExpr(enum SCEVTypes T, const SCEVUse *O, size_t N)
++      : SCEVCommutativeExpr(T, O, N, O[0]->getType()) {
+     assert(isMinMaxType(T));
+     // Min and max never overflow
+     setNoWrapFlags(FlagNUW | FlagNSW);
+@@ -450,8 +442,7 @@ class SCEVMinMaxExpr : public SCEVCommutativeExpr {
+ class SCEVSMaxExpr : public SCEVMinMaxExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVSMaxExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N)
+-      : SCEVMinMaxExpr(ID, scSMaxExpr, O, N) {}
++  SCEVSMaxExpr(const SCEVUse *O, size_t N) : SCEVMinMaxExpr(scSMaxExpr, O, N) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -462,8 +453,7 @@ class SCEVSMaxExpr : public SCEVMinMaxExpr {
+ class SCEVUMaxExpr : public SCEVMinMaxExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVUMaxExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N)
+-      : SCEVMinMaxExpr(ID, scUMaxExpr, O, N) {}
++  SCEVUMaxExpr(const SCEVUse *O, size_t N) : SCEVMinMaxExpr(scUMaxExpr, O, N) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -474,8 +464,7 @@ class SCEVUMaxExpr : public SCEVMinMaxExpr {
+ class SCEVSMinExpr : public SCEVMinMaxExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVSMinExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N)
+-      : SCEVMinMaxExpr(ID, scSMinExpr, O, N) {}
++  SCEVSMinExpr(const SCEVUse *O, size_t N) : SCEVMinMaxExpr(scSMinExpr, O, N) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -486,8 +475,7 @@ class SCEVSMinExpr : public SCEVMinMaxExpr {
+ class SCEVUMinExpr : public SCEVMinMaxExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVUMinExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O, size_t N)
+-      : SCEVMinMaxExpr(ID, scUMinExpr, O, N) {}
++  SCEVUMinExpr(const SCEVUse *O, size_t N) : SCEVMinMaxExpr(scUMinExpr, O, N) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -517,9 +505,8 @@ class SCEVSequentialMinMaxExpr : public SCEVNAryExpr {
+ 
+ protected:
+   /// Note: Constructing subclasses via this constructor is allowed
+-  SCEVSequentialMinMaxExpr(const FoldingSetNodeIDRef ID, enum SCEVTypes T,
+-                           const SCEVUse *O, size_t N)
+-      : SCEVNAryExpr(ID, T, O, N, O[0]->getType()) {
++  SCEVSequentialMinMaxExpr(enum SCEVTypes T, const SCEVUse *O, size_t N)
++      : SCEVNAryExpr(T, O, N, O[0]->getType()) {
+     assert(isSequentialMinMaxType(T));
+     // Min and max never overflow
+     setNoWrapFlags(FlagNUW | FlagNSW);
+@@ -545,9 +532,8 @@ class SCEVSequentialMinMaxExpr : public SCEVNAryExpr {
+ class SCEVSequentialUMinExpr : public SCEVSequentialMinMaxExpr {
+   friend class ScalarEvolution;
+ 
+-  SCEVSequentialUMinExpr(const FoldingSetNodeIDRef ID, const SCEVUse *O,
+-                         size_t N)
+-      : SCEVSequentialMinMaxExpr(ID, scSequentialUMinExpr, O, N) {}
++  SCEVSequentialUMinExpr(const SCEVUse *O, size_t N)
++      : SCEVSequentialMinMaxExpr(scSequentialUMinExpr, O, N) {}
+ 
+ public:
+   /// Methods for support type inquiry through isa, cast, and dyn_cast:
+@@ -574,9 +560,9 @@ class LLVM_ABI SCEVUnknown final : public SCEV, private CallbackVH {
+   /// Deterministic ID used for ordering SCEVUnknowns by their creation time.
+   unsigned OrderID;
+ 
+-  SCEVUnknown(const FoldingSetNodeIDRef ID, Value *V, ScalarEvolution *se,
+-              SCEVUnknown *next, unsigned OrderID)
+-      : SCEV(ID, scUnknown, 1, V->getType()), CallbackVH(V), SE(se), Next(next),
++  SCEVUnknown(Value *V, ScalarEvolution *se, SCEVUnknown *next,
++              unsigned OrderID)
++      : SCEV(scUnknown, 1, V->getType()), CallbackVH(V), SE(se), Next(next),
+         OrderID(OrderID) {}
+ 
+   // Implement CallbackVH.
+diff --git a/llvm/lib/Analysis/BasicAliasAnalysis.cpp b/llvm/lib/Analysis/BasicAliasAnalysis.cpp
+index 10e7fb0170107..2fc07d040d4ac 100644
+--- a/llvm/lib/Analysis/BasicAliasAnalysis.cpp
++++ b/llvm/lib/Analysis/BasicAliasAnalysis.cpp
+@@ -1700,11 +1700,18 @@ AliasResult BasicAAResult::aliasCheck(const Value *V1, LocationSize V1Size,
+     }
+   }
+ 
+-  // aliasCheckRecursive() only looks through GEPs, phis and selects, and
+-  // otherwise only refines accesses to the same underlying object. All other
+-  // pairs are MayAlias without further queries, so don't cache them.
+-  if (O1 != O2 && !isa<GEPOperator, PHINode, SelectInst>(V1) &&
+-      !isa<GEPOperator, PHINode, SelectInst>(V2))
++  // Accesses to different underlying objects can only be refined if one of the
++  // objects can be looked through (a GEP if the lookup stopped at its limit),
++  // or if a pointer is derived from its object. Then the dereferenceable size
++  // of the object or an inbounds offset may help if the other object is
++  // identified, and a different address space may help target AAs. Return
++  // MayAlias for all other pairs, without querying or caching them.
++  auto CanRefine = [](const Value *V, const Value *O, const Value *OtherO) {
++    return isa<GEPOperator, PHINode, SelectInst>(O) ||
++           V->getType() != O->getType() ||
++           (V != O && isIdentifiedObject(OtherO));
++  };
++  if (O1 != O2 && !CanRefine(V1, O1, O2) && !CanRefine(V2, O2, O1))
+     return AliasResult::MayAlias;
+ 
+   // If one the accesses may be before the accessed pointer, canonicalize this
+diff --git a/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp b/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
+index 3926a63118b57..fac6ff9da1d83 100644
+--- a/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
++++ b/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
+@@ -38,6 +38,7 @@
+ #include "llvm/IR/LLVMContext.h"
+ #include "llvm/IR/Metadata.h"
+ #include "llvm/IR/Module.h"
++#include "llvm/IR/Operator.h"
+ #include "llvm/IR/PredIteratorCache.h"
+ #include "llvm/IR/Type.h"
+ #include "llvm/IR/Use.h"
+@@ -390,6 +391,8 @@ MemDepResult MemoryDependenceResults::getSimplePointerDependencyFrom(
+     return I->mayReadOrWriteMemory();
+   };
+ 
++  const Value *MemLocObj = getUnderlyingObject(MemLoc.Ptr);
++
+   // Walk backwards through the basic block, looking for dependencies.
+   while (ScanIt != BB->begin()) {
+     Instruction *Inst = &*--ScanIt;
+@@ -462,6 +465,17 @@ MemDepResult MemoryDependenceResults::getSimplePointerDependencyFrom(
+           return MemDepResult::getClobber(LI);
+       }
+ 
++      // Loads only depend on loads that must or partially alias. This is not
++      // known for different underlying objects, unless one can be looked
++      // through. A GEP is only returned if the lookup stopped at its limit.
++      if (isLoad) {
++        const Value *LoadObj = getUnderlyingObject(LI->getPointerOperand());
++        if (LoadObj != MemLocObj &&
++            !isa<GEPOperator, PHINode, SelectInst>(LoadObj) &&
++            !isa<GEPOperator, PHINode, SelectInst>(MemLocObj))
++          continue;
++      }
++
+       MemoryLocation LoadLoc = MemoryLocation::get(LI);
+ 
+       // If we found a pointer, check if it could be the same as our pointer.
+@@ -554,8 +568,7 @@ MemDepResult MemoryDependenceResults::getSimplePointerDependencyFrom(
+     // looking for a clobber in many cases; that's an alias property and is
+     // handled by BasicAA.
+     if (isa<AllocaInst>(Inst) || isNoAliasCall(Inst)) {
+-      const Value *AccessPtr = getUnderlyingObject(MemLoc.Ptr);
+-      if (AccessPtr == Inst || BatchAA.isMustAlias(Inst, AccessPtr))
++      if (MemLocObj == Inst || BatchAA.isMustAlias(Inst, MemLocObj))
+         return MemDepResult::getDef(Inst);
+     }
+ 
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index 3dc2b2579a481..b6be60770cd7d 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -334,6 +334,61 @@ ArrayRef<SCEVUse> SCEV::operands() const {
+   llvm_unreachable("Unknown SCEV kind!");
+ }
+ 
++struct ScalarEvolution::SCEVKey {
++  SCEVTypes SCEVType;
++  /// Aliases storage of the caller or of the node.
++  ArrayRef<SCEVUse> Ops;
++  /// The value of constants and unknowns, the type of casts and vscale, and the
++  /// loop of AddRecs.
++  const void *Data = nullptr;
++};
++
++ScalarEvolution::SCEVKey ScalarEvolution::SCEVKeyInfo::getKey(const SCEV &S) {
++  switch (S.getSCEVType()) {
++  case scConstant:
++    return {scConstant, {}, cast<SCEVConstant>(S).getValue()};
++  case scUnknown:
++    return {scUnknown, {}, cast<SCEVUnknown>(S).getValue()};
++  case scVScale:
++  case scPtrToAddr:
++  case scTruncate:
++  case scZeroExtend:
++  case scSignExtend:
++    return {S.getSCEVType(), S.operands(), S.getType()};
++  case scAddRecExpr:
++    return {scAddRecExpr, S.operands(), cast<SCEVAddRecExpr>(S).getLoop()};
++  case scAddExpr:
++  case scMulExpr:
++  case scUDivExpr:
++  case scSMaxExpr:
++  case scUMaxExpr:
++  case scSMinExpr:
++  case scUMinExpr:
++  case scSequentialUMinExpr:
++    return {S.getSCEVType(), S.operands()};
++  case scCouldNotCompute:
++    llvm_unreachable("Attempt to use a SCEVCouldNotCompute object!");
++  }
++  llvm_unreachable("Unknown SCEV kind!");
++}
++
++unsigned ScalarEvolution::SCEVKeyInfo::getHashValue(const SCEVKey &Key) {
++  // Do not use detail::combineHashValue: it drops a bit of the previous hash on
++  // each call, so long operand lists with a common tail would collide.
++  uint64_t H = densemap::detail::mix(Key.SCEVType ^
++                                     reinterpret_cast<uintptr_t>(Key.Data));
++  for (SCEVUse Op : Key.Ops)
++    H = densemap::detail::mix(H ^
++                              reinterpret_cast<uintptr_t>(Op.getOpaqueValue()));
++  return H;
++}
++
++bool ScalarEvolution::SCEVKeyInfo::isEqual(const SCEVKey &Key, const SCEV &S) {
++  SCEVKey Other = getKey(S);
++  return Key.SCEVType == Other.SCEVType && Key.Data == Other.Data &&
++         Key.Ops == Other.Ops;
++}
++
+ bool SCEV::isZero() const { return match(this, m_scev_Zero()); }
+ 
+ bool SCEV::isOne() const { return match(this, m_scev_One()); }
+@@ -353,7 +408,7 @@ bool SCEV::isNonConstantNegative() const {
+ }
+ 
+ SCEVCouldNotCompute::SCEVCouldNotCompute()
+-    : SCEV(FoldingSetNodeIDRef(), scCouldNotCompute, 0, nullptr) {}
++    : SCEV(scCouldNotCompute, 0, nullptr) {}
+ 
+ bool SCEVCouldNotCompute::classof(const SCEV *S) {
+   return S->getSCEVType() == scCouldNotCompute;
+@@ -364,15 +419,12 @@ const SCEV *ScalarEvolution::getConstant(ConstantInt *V) {
+   if (Entry)
+     return Entry;
+ 
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scConstant);
+-  ID.AddPointer(V);
++  SCEVKey Key{scConstant, {}, V};
+   FoldingSetInsertToken Token;
+   if (SCEVConstant *S =
+-          static_cast<SCEVConstant *>(UniqueSCEVs.lookup(ID, Token)))
++          static_cast<SCEVConstant *>(UniqueSCEVs.lookup(Key, Token)))
+     return Entry = S;
+-  SCEVConstant *S =
+-      new (SCEVAllocator) SCEVConstant(ID.Intern(SCEVAllocator), V);
++  SCEVConstant *S = new (SCEVAllocator) SCEVConstant(V);
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+   return Entry = S;
+@@ -392,13 +444,11 @@ ScalarEvolution::getConstant(Type *Ty, uint64_t V, bool isSigned) {
+ }
+ 
+ const SCEV *ScalarEvolution::getVScale(Type *Ty) {
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scVScale);
+-  ID.AddPointer(Ty);
++  SCEVKey Key{scVScale, {}, Ty};
+   FoldingSetInsertToken Token;
+-  if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++  if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+-  SCEV *S = new (SCEVAllocator) SCEVVScale(ID.Intern(SCEVAllocator), Ty);
++  SCEV *S = new (SCEVAllocator) SCEVVScale(Ty);
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+   return S;
+@@ -412,39 +462,33 @@ const SCEV *ScalarEvolution::getElementCount(Type *Ty, ElementCount EC,
+   return Res;
+ }
+ 
+-SCEVCastExpr::SCEVCastExpr(const FoldingSetNodeIDRef ID, SCEVTypes SCEVTy,
+-                           SCEVUse op, Type *ty)
+-    : SCEV(ID, SCEVTy, computeExpressionSize(op), ty), Op(op) {}
++SCEVCastExpr::SCEVCastExpr(SCEVTypes SCEVTy, SCEVUse op, Type *ty)
++    : SCEV(SCEVTy, computeExpressionSize(op), ty), Op(op) {}
+ 
+-SCEVPtrToAddrExpr::SCEVPtrToAddrExpr(const FoldingSetNodeIDRef ID,
+-                                     const SCEV *Op, Type *ITy)
+-    : SCEVCastExpr(ID, scPtrToAddr, Op, ITy) {
++SCEVPtrToAddrExpr::SCEVPtrToAddrExpr(const SCEV *Op, Type *ITy)
++    : SCEVCastExpr(scPtrToAddr, Op, ITy) {
+   assert(getOperand()->getType()->isPointerTy() && getType()->isIntegerTy() &&
+          "Must be a non-bit-width-changing pointer-to-integer cast!");
+ }
+ 
+-SCEVIntegralCastExpr::SCEVIntegralCastExpr(const FoldingSetNodeIDRef ID,
+-                                           SCEVTypes SCEVTy, SCEVUse op,
++SCEVIntegralCastExpr::SCEVIntegralCastExpr(SCEVTypes SCEVTy, SCEVUse op,
+                                            Type *ty)
+-    : SCEVCastExpr(ID, SCEVTy, op, ty) {}
++    : SCEVCastExpr(SCEVTy, op, ty) {}
+ 
+-SCEVTruncateExpr::SCEVTruncateExpr(const FoldingSetNodeIDRef ID, SCEVUse op,
+-                                   Type *ty)
+-    : SCEVIntegralCastExpr(ID, scTruncate, op, ty) {
++SCEVTruncateExpr::SCEVTruncateExpr(SCEVUse op, Type *ty)
++    : SCEVIntegralCastExpr(scTruncate, op, ty) {
+   assert(getOperand()->getType()->isIntOrPtrTy() && getType()->isIntOrPtrTy() &&
+          "Cannot truncate non-integer value!");
+ }
+ 
+-SCEVZeroExtendExpr::SCEVZeroExtendExpr(const FoldingSetNodeIDRef ID, SCEVUse op,
+-                                       Type *ty)
+-    : SCEVIntegralCastExpr(ID, scZeroExtend, op, ty) {
++SCEVZeroExtendExpr::SCEVZeroExtendExpr(SCEVUse op, Type *ty)
++    : SCEVIntegralCastExpr(scZeroExtend, op, ty) {
+   assert(getOperand()->getType()->isIntOrPtrTy() && getType()->isIntOrPtrTy() &&
+          "Cannot zero extend non-integer value!");
+ }
+ 
+-SCEVSignExtendExpr::SCEVSignExtendExpr(const FoldingSetNodeIDRef ID, SCEVUse op,
+-                                       Type *ty)
+-    : SCEVIntegralCastExpr(ID, scSignExtend, op, ty) {
++SCEVSignExtendExpr::SCEVSignExtendExpr(SCEVUse op, Type *ty)
++    : SCEVIntegralCastExpr(scSignExtend, op, ty) {
+   assert(getOperand()->getType()->isIntOrPtrTy() && getType()->isIntOrPtrTy() &&
+          "Cannot sign extend non-integer value!");
+ }
+@@ -973,15 +1017,11 @@ const SCEV *ScalarEvolution::getPtrToAddrExpr(const SCEV *Op) {
+   // The rewriter handles null pointer constant folding.
+   const SCEV *IntOp = SCEVCastSinkingRewriter::rewrite(
+       Op, *this, Ty, [this, Ty](const SCEVUnknown *U) {
+-        FoldingSetNodeID ID;
+-        ID.AddInteger(scPtrToAddr);
+-        ID.AddPointer(U);
+-        ID.AddPointer(Ty);
+         FoldingSetInsertToken Token;
+-        if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++        if (const SCEV *S =
++                UniqueSCEVs.lookup({scPtrToAddr, SCEVUse(U), Ty}, Token))
+           return S;
+-        SCEV *S = new (SCEVAllocator)
+-            SCEVPtrToAddrExpr(ID.Intern(SCEVAllocator), U, Ty);
++        SCEV *S = new (SCEVAllocator) SCEVPtrToAddrExpr(U, Ty);
+         UniqueSCEVs.insert(S, Token);
+         S->computeAndSetCanonical(*this);
+         registerUser(S, {U});
+@@ -1002,12 +1042,9 @@ const SCEV *ScalarEvolution::getTruncateExpr(SCEVUse Op, Type *Ty,
+   assert(!Op->getType()->isPointerTy() && "Can't truncate pointer!");
+   Ty = getEffectiveSCEVType(Ty);
+ 
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scTruncate);
+-  ID.AddPointer(Op.getOpaqueValue());
+-  ID.AddPointer(Ty);
++  SCEVKey Key{scTruncate, Op, Ty};
+   FoldingSetInsertToken Token;
+-  if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++  if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+ 
+   // Fold if the operand is constant.
+@@ -1028,8 +1065,7 @@ const SCEV *ScalarEvolution::getTruncateExpr(SCEVUse Op, Type *Ty,
+     return getTruncateOrZeroExtend(SZ->getOperand(), Ty, Depth + 1);
+ 
+   if (Depth > Opts.scalar_evolution_max_cast_depth) {
+-    SCEV *S =
+-        new (SCEVAllocator) SCEVTruncateExpr(ID.Intern(SCEVAllocator), Op, Ty);
++    SCEV *S = new (SCEVAllocator) SCEVTruncateExpr(Op, Ty);
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     registerUser(S, Op);
+@@ -1059,10 +1095,10 @@ const SCEV *ScalarEvolution::getTruncateExpr(SCEVUse Op, Type *Ty,
+         return getMulExpr(Operands);
+       llvm_unreachable("Unexpected SCEV type for Op.");
+     }
+-    // Although we checked in the beginning that ID is not in the cache, it is
+-    // possible that during recursion and different modification ID was inserted
+-    // into the cache. So if we find it, just return it.
+-    if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++    // Although we checked in the beginning that Key is not in the cache, it is
++    // possible that during recursion and different modification Key was
++    // inserted into the cache. So if we find it, just return it.
++    if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+       return S;
+   }
+ 
+@@ -1082,8 +1118,7 @@ const SCEV *ScalarEvolution::getTruncateExpr(SCEVUse Op, Type *Ty,
+   // The cast wasn't folded; create an explicit cast node. We can reuse
+   // the existing insert position since if we get here, we won't have
+   // made any changes which would invalidate it.
+-  SCEV *S = new (SCEVAllocator) SCEVTruncateExpr(ID.Intern(SCEVAllocator),
+-                                                 Op, Ty);
++  SCEV *S = new (SCEVAllocator) SCEVTruncateExpr(Op, Ty);
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+   registerUser(S, Op);
+@@ -1454,16 +1489,12 @@ SCEVUse ScalarEvolution::getZeroExtendExprImpl(SCEVUse Op, Type *Ty,
+ 
+   // Before doing any expensive analysis, check to see if we've already
+   // computed a SCEV for this Op and Ty.
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scZeroExtend);
+-  ID.AddPointer(Op.getOpaqueValue());
+-  ID.AddPointer(Ty);
++  SCEVKey Key{scZeroExtend, Op, Ty};
+   FoldingSetInsertToken Token;
+-  if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++  if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+   if (Depth > Opts.scalar_evolution_max_cast_depth) {
+-    SCEV *S = new (SCEVAllocator) SCEVZeroExtendExpr(ID.Intern(SCEVAllocator),
+-                                                     Op, Ty);
++    SCEV *S = new (SCEVAllocator) SCEVZeroExtendExpr(Op, Ty);
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     registerUser(S, Op);
+@@ -1746,10 +1777,9 @@ SCEVUse ScalarEvolution::getZeroExtendExprImpl(SCEVUse Op, Type *Ty,
+ 
+   // The cast wasn't folded; create an explicit cast node.
+   // Recompute the insert position, as it may have been invalidated.
+-  if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++  if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+-  SCEV *S = new (SCEVAllocator) SCEVZeroExtendExpr(ID.Intern(SCEVAllocator),
+-                                                   Op, Ty);
++  SCEV *S = new (SCEVAllocator) SCEVZeroExtendExpr(Op, Ty);
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+   registerUser(S, Op);
+@@ -1812,17 +1842,13 @@ SCEVUse ScalarEvolution::getSignExtendExprImpl(SCEVUse Op, Type *Ty,
+ 
+   // Before doing any expensive analysis, check to see if we've already
+   // computed a SCEV for this Op and Ty.
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scSignExtend);
+-  ID.AddPointer(Op.getOpaqueValue());
+-  ID.AddPointer(Ty);
++  SCEVKey Key{scSignExtend, Op, Ty};
+   FoldingSetInsertToken Token;
+-  if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++  if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+   // Limit recursion depth.
+   if (Depth > Opts.scalar_evolution_max_cast_depth) {
+-    SCEV *S = new (SCEVAllocator) SCEVSignExtendExpr(ID.Intern(SCEVAllocator),
+-                                                     Op, Ty);
++    SCEV *S = new (SCEVAllocator) SCEVSignExtendExpr(Op, Ty);
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     registerUser(S, Op);
+@@ -2012,10 +2038,9 @@ SCEVUse ScalarEvolution::getSignExtendExprImpl(SCEVUse Op, Type *Ty,
+ 
+   // The cast wasn't folded; create an explicit cast node.
+   // Recompute the insert position, as it may have been invalidated.
+-  if (const SCEV *S = UniqueSCEVs.lookup(ID, Token))
++  if (const SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+-  SCEV *S = new (SCEVAllocator) SCEVSignExtendExpr(ID.Intern(SCEVAllocator),
+-                                                   Op, Ty);
++  SCEV *S = new (SCEVAllocator) SCEVSignExtendExpr(Op, Ty);
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+   registerUser(S, Op);
+@@ -2888,17 +2913,13 @@ SCEVUse ScalarEvolution::getAddExpr(SmallVectorImpl<SCEVUse> &Ops,
+ 
+ const SCEV *ScalarEvolution::getOrCreateAddExpr(ArrayRef<SCEVUse> Ops,
+                                                 SCEVFlags Flags) {
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scAddExpr);
+-  for (SCEVUse Op : Ops)
+-    ID.AddPointer(Op.getOpaqueValue());
++  SCEVKey Key{scAddExpr, Ops};
+   FoldingSetInsertToken Token;
+-  SCEVAddExpr *S = static_cast<SCEVAddExpr *>(UniqueSCEVs.lookup(ID, Token));
++  SCEVAddExpr *S = static_cast<SCEVAddExpr *>(UniqueSCEVs.lookup(Key, Token));
+   if (!S) {
+     SCEVUse *O = SCEVAllocator.Allocate<SCEVUse>(Ops.size());
+     llvm::uninitialized_copy(Ops, O);
+-    S = new (SCEVAllocator)
+-        SCEVAddExpr(ID.Intern(SCEVAllocator), O, Ops.size());
++    S = new (SCEVAllocator) SCEVAddExpr(O, Ops.size());
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     registerUser(S, Ops);
+@@ -2910,19 +2931,14 @@ const SCEV *ScalarEvolution::getOrCreateAddExpr(ArrayRef<SCEVUse> Ops,
+ const SCEV *ScalarEvolution::getOrCreateAddRecExpr(ArrayRef<SCEVUse> Ops,
+                                                    const Loop *L,
+                                                    SCEVFlags Flags) {
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scAddRecExpr);
+-  for (SCEVUse Op : Ops)
+-    ID.AddPointer(Op.getOpaqueValue());
+-  ID.AddPointer(L);
++  SCEVKey Key{scAddRecExpr, Ops, L};
+   FoldingSetInsertToken Token;
+   SCEVAddRecExpr *S =
+-      static_cast<SCEVAddRecExpr *>(UniqueSCEVs.lookup(ID, Token));
++      static_cast<SCEVAddRecExpr *>(UniqueSCEVs.lookup(Key, Token));
+   if (!S) {
+     SCEVUse *O = SCEVAllocator.Allocate<SCEVUse>(Ops.size());
+     llvm::uninitialized_copy(Ops, O);
+-    S = new (SCEVAllocator)
+-        SCEVAddRecExpr(ID.Intern(SCEVAllocator), O, Ops.size(), L);
++    S = new (SCEVAllocator) SCEVAddRecExpr(O, Ops.size(), L);
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     LoopUsers[L].push_back(S);
+@@ -2934,17 +2950,13 @@ const SCEV *ScalarEvolution::getOrCreateAddRecExpr(ArrayRef<SCEVUse> Ops,
+ 
+ const SCEV *ScalarEvolution::getOrCreateMulExpr(ArrayRef<SCEVUse> Ops,
+                                                 SCEVFlags Flags) {
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scMulExpr);
+-  for (SCEVUse Op : Ops)
+-    ID.AddPointer(Op.getOpaqueValue());
++  SCEVKey Key{scMulExpr, Ops};
+   FoldingSetInsertToken Token;
+-  SCEVMulExpr *S = static_cast<SCEVMulExpr *>(UniqueSCEVs.lookup(ID, Token));
++  SCEVMulExpr *S = static_cast<SCEVMulExpr *>(UniqueSCEVs.lookup(Key, Token));
+   if (!S) {
+     SCEVUse *O = SCEVAllocator.Allocate<SCEVUse>(Ops.size());
+     llvm::uninitialized_copy(Ops, O);
+-    S = new (SCEVAllocator) SCEVMulExpr(ID.Intern(SCEVAllocator),
+-                                        O, Ops.size());
++    S = new (SCEVAllocator) SCEVMulExpr(O, Ops.size());
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     registerUser(S, Ops);
+@@ -2954,14 +2966,10 @@ const SCEV *ScalarEvolution::getOrCreateMulExpr(ArrayRef<SCEVUse> Ops,
+ }
+ 
+ const SCEV *ScalarEvolution::getOrCreateUDivExpr(SCEVUse LHS, SCEVUse RHS) {
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scUDivExpr);
+-  ID.AddPointer(LHS.getOpaqueValue());
+-  ID.AddPointer(RHS.getOpaqueValue());
+   FoldingSetInsertToken Token;
+-  SCEV *S = UniqueSCEVs.lookup(ID, Token);
++  SCEV *S = UniqueSCEVs.lookup({scUDivExpr, {LHS, RHS}}, Token);
+   if (!S) {
+-    S = new (SCEVAllocator) SCEVUDivExpr(ID.Intern(SCEVAllocator), LHS, RHS);
++    S = new (SCEVAllocator) SCEVUDivExpr(LHS, RHS);
+     UniqueSCEVs.insert(S, Token);
+     S->computeAndSetCanonical(*this);
+     registerUser(S, {LHS, RHS});
+@@ -3751,14 +3759,8 @@ SCEV *ScalarEvolution::findExistingSCEVInCache(SCEVTypes SCEVType,
+                                                const Loop *L) {
+   assert((SCEVType != scAddRecExpr || L) &&
+          "L must be passed to find existing AddRecs");
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(SCEVType);
+-  for (SCEVUse Op : Ops)
+-    ID.AddPointer(Op.getOpaqueValue());
+-  if (L)
+-    ID.AddPointer(L);
+   FoldingSetInsertToken Token;
+-  return UniqueSCEVs.lookup(ID, Token);
++  return UniqueSCEVs.lookup({SCEVType, Ops, L}, Token);
+ }
+ 
+ const SCEV *ScalarEvolution::getAbsExpr(const SCEV *Op, bool IsNSW) {
+@@ -3877,18 +3879,14 @@ const SCEV *ScalarEvolution::getMinMaxExpr(SCEVTypes Kind,
+ 
+   // Okay, it looks like we really DO need an expr.  Check to see if we
+   // already have one, otherwise create a new one.
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(Kind);
+-  for (SCEVUse Op : Ops)
+-    ID.AddPointer(Op.getOpaqueValue());
++  SCEVKey Key{Kind, Ops};
+   FoldingSetInsertToken Token;
+-  const SCEV *ExistingSCEV = UniqueSCEVs.lookup(ID, Token);
++  const SCEV *ExistingSCEV = UniqueSCEVs.lookup(Key, Token);
+   if (ExistingSCEV)
+     return ExistingSCEV;
+   SCEVUse *O = SCEVAllocator.Allocate<SCEVUse>(Ops.size());
+   llvm::uninitialized_copy(Ops, O);
+-  SCEV *S = new (SCEVAllocator)
+-      SCEVMinMaxExpr(ID.Intern(SCEVAllocator), Kind, O, Ops.size());
++  SCEV *S = new (SCEVAllocator) SCEVMinMaxExpr(Kind, O, Ops.size());
+ 
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+@@ -4223,19 +4221,15 @@ ScalarEvolution::getSequentialMinMaxExpr(SCEVTypes Kind,
+ 
+   // Okay, it looks like we really DO need an expr.  Check to see if we
+   // already have one, otherwise create a new one.
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(Kind);
+-  for (SCEVUse Op : Ops)
+-    ID.AddPointer(Op.getOpaqueValue());
++  SCEVKey Key{Kind, Ops};
+   FoldingSetInsertToken Token;
+-  const SCEV *ExistingSCEV = UniqueSCEVs.lookup(ID, Token);
++  const SCEV *ExistingSCEV = UniqueSCEVs.lookup(Key, Token);
+   if (ExistingSCEV)
+     return ExistingSCEV;
+ 
+   SCEVUse *O = SCEVAllocator.Allocate<SCEVUse>(Ops.size());
+   llvm::uninitialized_copy(Ops, O);
+-  SCEV *S = new (SCEVAllocator)
+-      SCEVSequentialMinMaxExpr(ID.Intern(SCEVAllocator), Kind, O, Ops.size());
++  SCEV *S = new (SCEVAllocator) SCEVSequentialMinMaxExpr(Kind, O, Ops.size());
+ 
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+@@ -4316,17 +4310,12 @@ const SCEV *ScalarEvolution::getUnknown(Value *V) {
+   // interesting possibilities, and any other code that calls getUnknown
+   // is doing so in order to hide a value from SCEV canonicalization.
+ 
+-  FoldingSetNodeID ID;
+-  ID.AddInteger(scUnknown);
+-  ID.AddPointer(V);
++  SCEVKey Key{scUnknown, {}, V};
+   FoldingSetInsertToken Token;
+-  if (SCEV *S = UniqueSCEVs.lookup(ID, Token)) {
+-    assert(cast<SCEVUnknown>(S)->getValue() == V &&
+-           "Stale SCEVUnknown in uniquing map!");
++  if (SCEV *S = UniqueSCEVs.lookup(Key, Token))
+     return S;
+-  }
+-  SCEV *S = new (SCEVAllocator) SCEVUnknown(ID.Intern(SCEVAllocator), V, this,
+-                                            FirstUnknown, NextUnknownOrderID++);
++  SCEV *S = new (SCEVAllocator)
++      SCEVUnknown(V, this, FirstUnknown, NextUnknownOrderID++);
+   FirstUnknown = cast<SCEVUnknown>(S);
+   UniqueSCEVs.insert(S, Token);
+   S->computeAndSetCanonical(*this);
+diff --git a/llvm/lib/CodeGen/MachineScheduler.cpp b/llvm/lib/CodeGen/MachineScheduler.cpp
+index 354b76ddd5a04..4c26f4a4f1254 100644
+--- a/llvm/lib/CodeGen/MachineScheduler.cpp
++++ b/llvm/lib/CodeGen/MachineScheduler.cpp
+@@ -68,6 +68,7 @@
+ #include <iterator>
+ #include <limits>
+ #include <memory>
++#include <optional>
+ #include <string>
+ #include <tuple>
+ #include <utility>
+@@ -2248,8 +2249,11 @@ class BaseMemOpClusterMutation : public ScheduleDAGMutation {
+   void apply(ScheduleDAGInstrs *DAGInstrs) override;
+ 
+ private:
++  /// Compute the relationship of \p SUa and \p SUb. \p Indirect caches the
++  /// nodes connected to \p SUa through other nodes, once they are needed.
+   MemOpRelationship computeRelationship(ScheduleDAGInstrs *DAG, SUnit *SUa,
+-                                        SUnit *SUb);
++                                        SUnit *SUb,
++                                        std::optional<BitVector> &Indirect);
+ 
+ protected:
+   void clusterNeighboringMemOps(ArrayRef<MemOpInfo> MemOps, bool FastCluster,
+@@ -2286,43 +2290,61 @@ llvm::createStoreClusterDAGMutation(const TargetInstrInfo *TII,
+   return std::make_unique<StoreClusterMutation>(TII, ReorderWhileClustering);
+ }
+ 
+-BaseMemOpClusterMutation::MemOpRelationship
+-BaseMemOpClusterMutation::computeRelationship(ScheduleDAGInstrs *DAG,
+-                                              SUnit *SUa, SUnit *SUb) {
+-  bool AReachesB = DAG->IsReachable(SUb, SUa);
+-  bool BReachesA = DAG->IsReachable(SUa, SUb);
+-
+-  if (!BReachesA && !AReachesB)
+-    return MemOpRelationship::Unrelated;
+-
+-  // We have a path. Determine whether all paths are safe and which order they
+-  // run.
+-
+-  // If the path runs from B -> A, normalise so that it runs from A -> B for
+-  // the search.
+-  bool Reverse = false;
+-  if (BReachesA) {
+-    assert(!AReachesB && "Cycle detected");
+-    std::swap(SUa, SUb);
+-    Reverse = true;
++/// Return all nodes connected to \p SU by a path through at least one other
++/// node, in a DAG with \p NumNodes nodes.
++static BitVector collectIndirectlyConnected(const SUnit *SU,
++                                            unsigned NumNodes) {
++  BitVector Indirect(NumNodes);
++  for (auto Edges : {&SUnit::Preds, &SUnit::Succs}) {
++    SmallVector<const SUnit *> Worklist;
++    for (const SDep &Dep : SU->*Edges)
++      Worklist.push_back(Dep.getSUnit());
++    while (!Worklist.empty()) {
++      const SUnit *N = Worklist.pop_back_val();
++      for (const SDep &Dep : N->*Edges) {
++        const SUnit *Next = Dep.getSUnit();
++        if (Next->isBoundaryNode() || Indirect.test(Next->NodeNum))
++          continue;
++        Indirect.set(Next->NodeNum);
++        Worklist.push_back(Next);
++      }
++    }
+   }
++  return Indirect;
++}
+ 
+-  // Check each successor of A for reachability against B. For edges from A to
+-  // B, check that they are all memory or barrier edges.
++BaseMemOpClusterMutation::MemOpRelationship
++BaseMemOpClusterMutation::computeRelationship(
++    ScheduleDAGInstrs *DAG, SUnit *SUa, SUnit *SUb,
++    std::optional<BitVector> &Indirect) {
++  if (!Indirect) {
++    // Avoid the walk for unrelated memops, IsReachable is cheaper.
++    if (!DAG->IsReachable(SUb, SUa) && !DAG->IsReachable(SUa, SUb))
++      return MemOpRelationship::Unrelated;
++    Indirect = collectIndirectlyConnected(SUa, DAG->SUnits.size());
++  }
++
++  if (Indirect->test(SUb->NodeNum))
++    return MemOpRelationship::UnsafePath;
++
++  // All paths are single edges. Check that they are all memory or barrier
++  // edges.
++  MemOpRelationship Relationship = MemOpRelationship::Unrelated;
+   for (const SDep &Succ : SUa->Succs) {
+-    if (Succ.getSUnit() == &DAG->ExitSU)
++    if (Succ.getSUnit() != SUb)
+       continue;
+-    if (Succ.getSUnit() == SUb) {
+-      if (!Succ.isNormalMemoryOrBarrier())
+-        return MemOpRelationship::UnsafePath;
++    if (!Succ.isNormalMemoryOrBarrier())
++      return MemOpRelationship::UnsafePath;
++    Relationship = MemOpRelationship::DirectOrd;
++  }
++  for (const SDep &Pred : SUa->Preds) {
++    if (Pred.getSUnit() != SUb)
+       continue;
+-    }
+-
+-    if (DAG->IsReachable(SUb, Succ.getSUnit()))
++    if (!Pred.isNormalMemoryOrBarrier())
+       return MemOpRelationship::UnsafePath;
++    Relationship = MemOpRelationship::ReverseOrd;
+   }
+-
+-  return Reverse ? MemOpRelationship::ReverseOrd : MemOpRelationship::DirectOrd;
++  return Relationship;
+ }
+ 
+ // Sorting all the loads/stores first, then for each load/store, checking the
+@@ -2343,6 +2365,7 @@ void BaseMemOpClusterMutation::clusterNeighboringMemOps(
+     // Decision to cluster mem ops is taken based on target dependent logic
+     auto MemOpa = MemOpRecords[Idx];
+     MemOpRelationship Relationship = MemOpRelationship::UnsafePath;
++    std::optional<BitVector> Indirect;
+ 
+     // Seek for the next load/store to do the cluster.
+     unsigned NextIdx = Idx + 1;
+@@ -2358,8 +2381,8 @@ void BaseMemOpClusterMutation::clusterNeighboringMemOps(
+         break;
+       }
+ 
+-      Relationship =
+-          computeRelationship(DAG, MemOpa.SU, MemOpRecords[NextIdx].SU);
++      Relationship = computeRelationship(DAG, MemOpa.SU,
++                                         MemOpRecords[NextIdx].SU, Indirect);
+       if (Relationship != MemOpRelationship::UnsafePath)
+         break;
+     }
+diff --git a/llvm/test/Analysis/BasicAA/dereferenceable.ll b/llvm/test/Analysis/BasicAA/dereferenceable.ll
+index c486063e0bef1..d6c81abfc9c61 100644
+--- a/llvm/test/Analysis/BasicAA/dereferenceable.ll
++++ b/llvm/test/Analysis/BasicAA/dereferenceable.ll
+@@ -148,6 +148,29 @@ bb:
+   ret i32 %tmp
+ }
+ 
++; Only the dereferenceable bytes of the underlying object are known.
++
++define void @byval_and_gep_of_deref_ret(ptr byval(i32) %obj) {
++; CHECK:     Function: byval_and_gep_of_deref_ret: 2 pointers, 2 call sites
++; CHECK-NEXT:  NoAlias:	i8* %gep, i32* %obj
++  call void @unknown(ptr %obj)
++  %ret = call dereferenceable(8) ptr @get_i64_deref8()
++  %gep = getelementptr i8, ptr %ret, i64 2
++  store i32 1, ptr %obj
++  store i8 0, ptr %gep
++  ret void
++}
++
++define void @gep_of_global_and_tagged_deref_arg(ptr dereferenceable(8) %arg, ptr %tag, i64 %i) {
++; CHECK:     Function: gep_of_global_and_tagged_deref_arg: 2 pointers, 1 call sites
++; CHECK-NEXT:  NoAlias:	i8* %gep, i8* %tagged
++  %gep = getelementptr i8, ptr @G, i64 %i
++  %tagged = call ptr @llvm.aarch64.tagp.p0(ptr %arg, ptr %tag, i64 1)
++  store i8 1, ptr %gep
++  store i8 0, ptr %tagged
++  ret void
++}
++
+ ; dereferenceable_or_null(N) implies N dereferenceable bytes only where null is
+ ; not a valid address: in address space 0, unless the function has
+ ; null_pointer_is_valid. Elsewhere the pointer may be null and still point to an
+diff --git a/llvm/test/CodeGen/AMDGPU/amdgpu-alias-analysis-addrspacecast.ll b/llvm/test/CodeGen/AMDGPU/amdgpu-alias-analysis-addrspacecast.ll
+new file mode 100644
+index 0000000000000..943a2097b0623
+--- /dev/null
++++ b/llvm/test/CodeGen/AMDGPU/amdgpu-alias-analysis-addrspacecast.ll
+@@ -0,0 +1,12 @@
++; RUN: opt -mtriple=amdgpu-- -passes=aa-eval -aa-pipeline=basic-aa,amdgpu-aa -print-all-alias-modref-info -disable-output < %s 2>&1 | FileCheck %s
++
++; Only the address space of %p1 shows that %gep cannot alias %p.
++; CHECK-LABEL: Function: test_gep_of_global_vs_local
++; CHECK: NoAlias:	i8* %gep, i8 addrspace(3)* %p
++define void @test_gep_of_global_vs_local(ptr addrspace(3) %p, ptr addrspace(1) %p1, i64 %i) {
++  %cast = addrspacecast ptr addrspace(1) %p1 to ptr
++  %gep = getelementptr i8, ptr %cast, i64 %i
++  load i8, ptr addrspace(3) %p
++  load i8, ptr %gep
++  ret void
++}
+diff --git a/llvm/test/Transforms/GVN/load-different-underlying-objects.ll b/llvm/test/Transforms/GVN/load-different-underlying-objects.ll
+new file mode 100644
+index 0000000000000..af98baf3c3c25
+--- /dev/null
++++ b/llvm/test/Transforms/GVN/load-different-underlying-objects.ll
+@@ -0,0 +1,112 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -passes=gvn -S %s | FileCheck %s
++
++declare ptr @llvm.launder.invariant.group.p0(ptr)
++
++; In all tests, both loads access the same address, but their underlying objects
++; differ. The second load must be removed.
++
++; The lookups of the underlying objects reach their limit at %gep.a.1 and
++; %gep.b.1.
++define i8 @lookup_limit(ptr %p) {
++; CHECK-LABEL: define i8 @lookup_limit(
++; CHECK-SAME: ptr [[P:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[LAUNDER:%.*]] = call ptr @llvm.launder.invariant.group.p0(ptr [[P]])
++; CHECK-NEXT:    [[GEP_A_1:%.*]] = getelementptr i8, ptr [[P]], i64 1
++; CHECK-NEXT:    [[GEP_A_2:%.*]] = getelementptr i8, ptr [[GEP_A_1]], i64 1
++; CHECK-NEXT:    [[GEP_A_3:%.*]] = getelementptr i8, ptr [[GEP_A_2]], i64 1
++; CHECK-NEXT:    [[GEP_A_4:%.*]] = getelementptr i8, ptr [[GEP_A_3]], i64 1
++; CHECK-NEXT:    [[GEP_A_5:%.*]] = getelementptr i8, ptr [[GEP_A_4]], i64 1
++; CHECK-NEXT:    [[GEP_A_6:%.*]] = getelementptr i8, ptr [[GEP_A_5]], i64 1
++; CHECK-NEXT:    [[GEP_A_7:%.*]] = getelementptr i8, ptr [[GEP_A_6]], i64 1
++; CHECK-NEXT:    [[GEP_A_8:%.*]] = getelementptr i8, ptr [[GEP_A_7]], i64 1
++; CHECK-NEXT:    [[GEP_A_9:%.*]] = getelementptr i8, ptr [[GEP_A_8]], i64 1
++; CHECK-NEXT:    [[GEP_A_10:%.*]] = getelementptr i8, ptr [[GEP_A_9]], i64 1
++; CHECK-NEXT:    [[GEP_A_11:%.*]] = getelementptr i8, ptr [[GEP_A_10]], i64 1
++; CHECK-NEXT:    [[GEP_B_1:%.*]] = getelementptr i8, ptr [[LAUNDER]], i64 1
++; CHECK-NEXT:    [[GEP_B_2:%.*]] = getelementptr i8, ptr [[GEP_B_1]], i64 1
++; CHECK-NEXT:    [[GEP_B_3:%.*]] = getelementptr i8, ptr [[GEP_B_2]], i64 1
++; CHECK-NEXT:    [[GEP_B_4:%.*]] = getelementptr i8, ptr [[GEP_B_3]], i64 1
++; CHECK-NEXT:    [[GEP_B_5:%.*]] = getelementptr i8, ptr [[GEP_B_4]], i64 1
++; CHECK-NEXT:    [[GEP_B_6:%.*]] = getelementptr i8, ptr [[GEP_B_5]], i64 1
++; CHECK-NEXT:    [[GEP_B_7:%.*]] = getelementptr i8, ptr [[GEP_B_6]], i64 1
++; CHECK-NEXT:    [[GEP_B_8:%.*]] = getelementptr i8, ptr [[GEP_B_7]], i64 1
++; CHECK-NEXT:    [[GEP_B_9:%.*]] = getelementptr i8, ptr [[GEP_B_8]], i64 1
++; CHECK-NEXT:    [[GEP_B_10:%.*]] = getelementptr i8, ptr [[GEP_B_9]], i64 1
++; CHECK-NEXT:    [[GEP_B_11:%.*]] = getelementptr i8, ptr [[GEP_B_10]], i64 1
++; CHECK-NEXT:    ret i8 0
++;
++entry:
++  %launder = call ptr @llvm.launder.invariant.group.p0(ptr %p)
++  %gep.a.1 = getelementptr i8, ptr %p, i64 1
++  %gep.a.2 = getelementptr i8, ptr %gep.a.1, i64 1
++  %gep.a.3 = getelementptr i8, ptr %gep.a.2, i64 1
++  %gep.a.4 = getelementptr i8, ptr %gep.a.3, i64 1
++  %gep.a.5 = getelementptr i8, ptr %gep.a.4, i64 1
++  %gep.a.6 = getelementptr i8, ptr %gep.a.5, i64 1
++  %gep.a.7 = getelementptr i8, ptr %gep.a.6, i64 1
++  %gep.a.8 = getelementptr i8, ptr %gep.a.7, i64 1
++  %gep.a.9 = getelementptr i8, ptr %gep.a.8, i64 1
++  %gep.a.10 = getelementptr i8, ptr %gep.a.9, i64 1
++  %gep.a.11 = getelementptr i8, ptr %gep.a.10, i64 1
++  %gep.b.1 = getelementptr i8, ptr %launder, i64 1
++  %gep.b.2 = getelementptr i8, ptr %gep.b.1, i64 1
++  %gep.b.3 = getelementptr i8, ptr %gep.b.2, i64 1
++  %gep.b.4 = getelementptr i8, ptr %gep.b.3, i64 1
++  %gep.b.5 = getelementptr i8, ptr %gep.b.4, i64 1
++  %gep.b.6 = getelementptr i8, ptr %gep.b.5, i64 1
++  %gep.b.7 = getelementptr i8, ptr %gep.b.6, i64 1
++  %gep.b.8 = getelementptr i8, ptr %gep.b.7, i64 1
++  %gep.b.9 = getelementptr i8, ptr %gep.b.8, i64 1
++  %gep.b.10 = getelementptr i8, ptr %gep.b.9, i64 1
++  %gep.b.11 = getelementptr i8, ptr %gep.b.10, i64 1
++  %l.a = load i8, ptr %gep.a.11
++  %l.b = load i8, ptr %gep.b.11
++  %sub = sub i8 %l.a, %l.b
++  ret i8 %sub
++}
++
++define i32 @load_select_after_object(ptr %a, i1 %c) {
++; CHECK-LABEL: define i32 @load_select_after_object(
++; CHECK-SAME: ptr [[A:%.*]], i1 [[C:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[LAUNDER:%.*]] = call ptr @llvm.launder.invariant.group.p0(ptr [[A]])
++; CHECK-NEXT:    [[SEL:%.*]] = select i1 [[C]], ptr [[A]], ptr [[LAUNDER]]
++; CHECK-NEXT:    ret i32 0
++;
++entry:
++  %launder = call ptr @llvm.launder.invariant.group.p0(ptr %a)
++  %sel = select i1 %c, ptr %a, ptr %launder
++  %l.a = load i32, ptr %a
++  %l.sel = load i32, ptr %sel
++  %sub = sub i32 %l.a, %l.sel
++  ret i32 %sub
++}
++
++define i32 @load_object_after_phi(ptr %a, i1 %c) {
++; CHECK-LABEL: define i32 @load_object_after_phi(
++; CHECK-SAME: ptr [[A:%.*]], i1 [[C:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[LAUNDER:%.*]] = call ptr @llvm.launder.invariant.group.p0(ptr [[A]])
++; CHECK-NEXT:    br i1 [[C]], label %[[THEN:.*]], label %[[EXIT:.*]]
++; CHECK:       [[THEN]]:
++; CHECK-NEXT:    br label %[[EXIT]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    [[PHI:%.*]] = phi ptr [ [[A]], %[[ENTRY]] ], [ [[LAUNDER]], %[[THEN]] ]
++; CHECK-NEXT:    ret i32 0
++;
++entry:
++  %launder = call ptr @llvm.launder.invariant.group.p0(ptr %a)
++  br i1 %c, label %then, label %exit
++
++then:
++  br label %exit
++
++exit:
++  %phi = phi ptr [ %a, %entry ], [ %launder, %then ]
++  %l.phi = load i32, ptr %phi
++  %l.a = load i32, ptr %a
++  %sub = sub i32 %l.a, %l.phi
++  ret i32 %sub
++}
+diff --git a/llvm/unittests/ADT/DenseMapTest.cpp b/llvm/unittests/ADT/DenseMapTest.cpp
+index 9ebc0f0e6c407..f0df3391876c4 100644
+--- a/llvm/unittests/ADT/DenseMapTest.cpp
++++ b/llvm/unittests/ADT/DenseMapTest.cpp
+@@ -1264,6 +1264,16 @@ TEST(DenseMapCustomTest, EraseInvalidatesIterators) {
+   EXPECT_DEATH((void)It->second, "invalid iterator access");
+ }
+ 
++TEST(DenseMapCustomTest, EndIteratorAccess) {
++  DenseMap<int, int> M;
++  M.try_emplace(1, 10);
++  auto It = M.begin();
++  ++It;
++  EXPECT_EQ(It, M.end());
++  EXPECT_DEATH((void)It->second, "dereferencing end");
++  EXPECT_DEATH((void)++It, "incrementing end");
++}
++
+ TEST(DenseMapCustomTest, IteratorComparability) {
+   DenseMap<int, int>::iterator I1, I2;
+   EXPECT_EQ(I1, I2);
