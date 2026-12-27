@@ -205,9 +205,9 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %.pre-phi108.i = phi i64 [ %.phi.trans.insert.i.a, %bb.e ], [ %i.ak, %bb.d ] ; 3 uses
   %i.as = phi i32 [ %.pre106.i, %bb.e ], [ %i.ao, %bb.d ]
   %i.at = phi ptr [ %.pre104.i, %bb.e ], [ %i.am, %bb.d ] ; 4 uses
+  %.pre-phi105.i = phi i64 [ %.phi.trans.insert.i.a, %bb.e ], [ %i.ak, %bb.d ] ; 3 uses
   %i.au = phi i32 [ %.pre.i, %bb.e ], [ %storemerge99.i, %bb.d ] ; 3 uses
   switch i32 %i.as, label %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.i [
     i32 38, label %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.i
@@ -286,7 +286,7 @@ _ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.sink.sp
 
 _ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.i: ; preds = %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.sink.split.i, %_ZNK4llvm16ConstantFPSDNode5isOneEv.exit.i, %bb.h, %bb.f
   %i.bt = phi ptr [ %i.at, %bb.h ], [ %i.at, %bb.f ], [ %i.at, %_ZNK4llvm16ConstantFPSDNode5isOneEv.exit.i ], [ %.fca.0.extract22.i, %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.sink.split.i ] ; 3 uses
-  %.pre-phi.i = phi i64 [ %.pre-phi108.i, %bb.h ], [ %.pre-phi108.i, %bb.f ], [ %.pre-phi108.i, %_ZNK4llvm16ConstantFPSDNode5isOneEv.exit.i ], [ %i.br, %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.sink.split.i ] ; 2 uses
+  %.pre-phi.i = phi i64 [ %.pre-phi105.i, %bb.h ], [ %.pre-phi105.i, %bb.f ], [ %.pre-phi105.i, %_ZNK4llvm16ConstantFPSDNode5isOneEv.exit.i ], [ %i.br, %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.sink.split.i ] ; 2 uses
   %i.bu = phi i32 [ %i.au, %bb.h ], [ %i.au, %bb.f ], [ %i.au, %_ZNK4llvm16ConstantFPSDNode5isOneEv.exit.i ], [ %i.bq, %_ZN4llvm8dyn_castINS_16ConstantFPSDNodeENS_7SDValueEEEDcRT0_.exit.thread.sink.split.i ] ; 3 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bt, i64 24
   %i.bw = load i32, ptr %i.bv, align 8, !tbaa !324

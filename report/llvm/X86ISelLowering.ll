@@ -205,10 +205,10 @@ bb.k:                                             ; preds = %._crit_edge, %bb.i
   br i1 %i.bq, label %bb.l, label %.critedge230
 
 bb.l:                                             ; preds = %bb.k
-  %i.br = zext nneg i16 %.sroa.0.0.copyload.i.i.i to i64 ; 2 uses
+  %i.br = zext nneg i16 %.sroa.0.0.copyload.i.i.i to i64 ; 3 uses
   %i.bs = getelementptr [16 x i8], ptr @_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable, i64 %i.br
   %i.bt = getelementptr i8, ptr %i.bs, i64 -16
-  %.sroa.0.0.copyload.i.i.i235 = load i64, ptr %i.bt, align 16 ; 2 uses
+  %.sroa.0.0.copyload.i.i.i235 = load i64, ptr %i.bt, align 16
   %i.bu = icmp ugt i64 %.sroa.0.0.copyload.i.i.i235, 31
   br i1 %i.bu, label %bb.m, label %bb.n
 
@@ -280,14 +280,14 @@ bb.o:                                             ; preds = %bb.n
   %i.ck = getelementptr i8, ptr %i.cj, i64 -2
   %i.cl = load i16, ptr %i.ck, align 2, !tbaa !346
   %.phi.trans.insert329 = zext i16 %i.cl to i64
-  %.phi.trans.insert330 = getelementptr [16 x i8], ptr @_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable, i64 %.phi.trans.insert329
-  %.phi.trans.insert331 = getelementptr i8, ptr %.phi.trans.insert330, i64 -16
-  %.sroa.0.0.copyload.i.i.pre = load i64, ptr %.phi.trans.insert331, align 16
   br label %_ZNK4llvm3MVT19getScalarSizeInBitsEv.exit
 
 _ZNK4llvm3MVT19getScalarSizeInBitsEv.exit:        ; preds = %bb.n, %bb.o
-  %.sroa.0.0.copyload.i.i.a = phi i64 [ %.sroa.0.0.copyload.i.i.pre, %bb.o ], [ %.sroa.0.0.copyload.i.i.i235, %bb.n ]
-  %.tr = trunc i64 %.sroa.0.0.copyload.i.i.a to i32
+  %.sroa.0.0.copyload.i.i.a = phi i64 [ %i.br, %bb.n ], [ %.phi.trans.insert329, %bb.o ]
+  %28 = getelementptr [16 x i8], ptr @_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable, i64 %.sroa.0.0.copyload.i.i.a
+  %29 = getelementptr i8, ptr %28, i64 -16
+  %.sroa.0.0.copyload.i.i = load i64, ptr %29, align 16
+  %.tr = trunc i64 %.sroa.0.0.copyload.i.i to i32
   %i.cm = shl i32 %.tr, 1
   %.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %i.cm, i32 32) ; 2 uses
   %i.cn = tail call range(i32 1, 32) i32 @llvm.ctpop.i32(i32 %.sroa.speculated)

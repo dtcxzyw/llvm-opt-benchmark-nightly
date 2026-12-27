@@ -205,10 +205,10 @@ bb.ab:                                            ; preds = %bb.s, %.thread, %bb
 
 bb.ac:                                            ; preds = %.thread
   %i.dy = getelementptr inbounds nuw i8, ptr %i.bk, i64 26 ; 2 uses
-  %i.dz = zext nneg i8 %i.bh to i64
+  %i.dz = zext nneg i8 %i.bh to i64               ; 2 uses
   %i.ea = getelementptr i8, ptr %i.dy, i64 %i.dz
   %i.eb = getelementptr i8, ptr %i.ea, i64 -1
-  %i.ec = load i8, ptr %i.eb, align 1             ; 2 uses
+  %i.ec = load i8, ptr %i.eb, align 1
   %i.ed = zext i8 %i.ec to i16
   %i.ee = icmp ugt i16 %i.dv, %i.ed
   br i1 %i.ee, label %bb.ad, label %bb.ah
@@ -232,16 +232,16 @@ bb.ad:                                            ; preds = %bb.ac
   store i64 0, ptr %i.eh, align 8
   %.pre = load i8, ptr %2, align 1
   %.phi.trans.insert.a = zext i8 %.pre to i64
-  %.phi.trans.insert338 = getelementptr i8, ptr %i.dy, i64 %.phi.trans.insert.a
-  %.phi.trans.insert339 = getelementptr i8, ptr %.phi.trans.insert338, i64 -1
-  %.pre340 = load i8, ptr %.phi.trans.insert339, align 1
   br label %bb.ae
 
 bb.ae:                                            ; preds = %.preheader.preheader, %bb.ad
-  %3 = phi i8 [ %.pre340, %.preheader.preheader ], [ %i.ec, %bb.ad ]
+  %.pre-phi = phi i64 [ %.phi.trans.insert.a, %.preheader.preheader ], [ %i.dz, %bb.ad ]
   %i.ei = getelementptr inbounds nuw i8, ptr %i.bk, i64 264
   %i.ej = load ptr, ptr %i.ei, align 8
-  %i.ek = zext i8 %3 to i64
+  %3 = getelementptr i8, ptr %i.dy, i64 %.pre-phi
+  %4 = getelementptr i8, ptr %3, i64 -1
+  %5 = load i8, ptr %4, align 1
+  %i.ek = zext i8 %5 to i64
   %i.el = getelementptr inbounds nuw [80 x i8], ptr %i.ej, i64 %i.ek ; 3 uses
   %i.em = getelementptr inbounds nuw i8, ptr %1, i64 16
   store ptr %i.el, ptr %i.em, align 8

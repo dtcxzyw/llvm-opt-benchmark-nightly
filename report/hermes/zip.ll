@@ -205,7 +205,7 @@ bb.bo:                                            ; preds = %.sink.split2184, %b
   %i.gr = icmp ult i32 %i.gm, %i.gq
   br i1 %i.gr, label %bb.bl, label %bb.bp, !llvm.loop !286
 
-bb.bp:                                            ; preds = %bb.bo, %bb.bk
+bb.bp:                                            ; preds = %bb.bk, %bb.bo
   %.pre-phi2100 = phi i32 [ %i.gq, %bb.bo ], [ %i.gd, %bb.bk ] ; 2 uses
   %i.gs = phi i8 [ %i.gp, %bb.bo ], [ %i.gc, %bb.bk ]
   %.pre-phi = phi i64 [ %i.gn, %bb.bo ], [ %i.ga, %bb.bk ] ; 2 uses
