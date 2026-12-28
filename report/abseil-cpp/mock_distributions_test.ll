@@ -205,7 +205,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ab, %i.ac
   %i.ad = add nsw i64 %reass.sub, 4602678819172646912
   %i.ae = bitcast i64 %i.ad to double             ; 2 uses
-  %3 = fadd double %i.ae, 0.000000e+00
   %i.af = fcmp uge double %i.ae, 1.000000e+00
   br i1 %i.af, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_13MockingBitGenEEEdRT_.exit
 
@@ -213,7 +212,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_13MockingBitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_13MockingBitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_13MockingBitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ae, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_13MockingBitGenEEEmRT_.exit.i.i ]
   %i.ag = load double, ptr %i.h, align 8, !tbaa !585
   %i.ah = load double, ptr %i.i, align 8, !tbaa !586
   %i.ai = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ah, double %i.ag) ; 3 uses

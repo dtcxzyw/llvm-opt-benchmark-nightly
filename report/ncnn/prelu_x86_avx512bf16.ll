@@ -16,29 +16,26 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define hidden void @_ZN4ncnn26prelu_bf16s_sse_avx512bf16EPtPKfii(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = icmp eq i32 %3, 4
-  br i1 %4, label %.thread69.i, label %5
+  switch i32 %3, label %bb.b [
+    i32 4, label %.thread69.i
+    i32 8, label %.thread68.i
+  ]
 
 .thread69.i:                                      ; preds = %bb.a
-  %i.a = load <4 x float>, ptr %1, align 1        ; 3 uses
+  %i.a = load <4 x float>, ptr %1, align 1        ; 2 uses
   %i.b = shufflevector <4 x float> %i.a, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.c = extractelement <4 x float> %i.a, i64 0
   br label %bb.d
 
-5:                                                ; preds = %bb.a
-  %6 = load float, ptr %1, align 4, !tbaa !10     ; 2 uses
-  %7 = insertelement <4 x float> poison, float %6, i64 0 ; 2 uses
-  %8 = shufflevector <4 x float> %7, <4 x float> poison, <4 x i32> zeroinitializer ; 3 uses
-  %9 = icmp eq i32 %3, 8
-  br i1 %9, label %.thread68.i, label %bb.b
-
-.thread68.i:                                      ; preds = %5
-  %i.d = load <8 x float>, ptr %1, align 4        ; 2 uses
+.thread68.i:                                      ; preds = %bb.a
+  %i.d = load <8 x float>, ptr %1, align 1        ; 2 uses
   %i.e = extractelement <8 x float> %i.d, i64 0
   br label %bb.d
 
-bb.b:                                             ; preds = %5
-  %i.f = shufflevector <4 x float> %7, <4 x float> poison, <8 x i32> zeroinitializer ; 2 uses
+bb.b:                                             ; preds = %bb.a
+  %4 = load float, ptr %1, align 4, !tbaa !10     ; 2 uses
+  %5 = insertelement <4 x float> poison, float %4, i64 0
+  %i.f = shufflevector <4 x float> %5, <4 x float> poison, <8 x i32> zeroinitializer ; 2 uses
   %i.g = icmp eq i32 %3, 16
   br i1 %i.g, label %bb.c, label %bb.d
 
@@ -48,16 +45,14 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b, %.thread68.i, %.thread69.i
-  %i.j = phi float [ %i.e, %.thread68.i ], [ %6, %bb.b ], [ %i.c, %.thread69.i ]
+  %i.j = phi float [ %i.e, %.thread68.i ], [ %4, %bb.b ], [ %i.c, %.thread69.i ]
   %i.k = phi <8 x float> [ %i.d, %.thread68.i ], [ %i.f, %bb.b ], [ %i.b, %.thread69.i ] ; 2 uses
-  %10 = phi <4 x float> [ %8, %.thread68.i ], [ %8, %bb.b ], [ %i.a, %.thread69.i ]
   %i.l = shufflevector <8 x float> %i.k, <8 x float> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.m = phi float [ %i.i, %bb.c ], [ %i.j, %bb.d ] ; 3 uses
   %i.n = phi <8 x float> [ %i.f, %bb.c ], [ %i.k, %bb.d ]
-  %11 = phi <4 x float> [ %8, %bb.c ], [ %10, %bb.d ]
   %i.o = phi fast <16 x float> [ %i.h, %bb.c ], [ %i.l, %bb.d ] ; 3 uses
   %i.p = icmp sgt i32 %2, 15
   br i1 %i.p, label %.lr.ph.i.preheader, label %.preheader71.i
@@ -288,11 +283,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.du = insertelement <2 x i64> poison, i64 %i.dt, i64 0
   %i.dv = bitcast <2 x i64> %i.du to <8 x i16>
   %i.dw = shufflevector <8 x i16> %i.dv, <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <8 x i32> <i32 8, i32 0, i32 9, i32 1, i32 10, i32 2, i32 11, i32 3>
-  %i.dx = bitcast <8 x i16> %i.dw to <4 x float>  ; 3 uses
-  %12 = fmul fast <4 x float> %11, %i.dx
-  %13 = fcmp fast olt <4 x float> %i.dx, zeroinitializer
-  %14 = select <4 x i1> %13, <4 x float> %12, <4 x float> %i.dx
-  %i.dy = shufflevector <4 x float> %14, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %i.dx = bitcast <8 x i16> %i.dw to <4 x float>
+  %i.dy = shufflevector <4 x float> %i.dx, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.dz = tail call fast <8 x bfloat> @llvm.x86.vcvtneps2bf16256(<8 x float> %i.dy)
   %i.ea = bitcast <8 x bfloat> %i.dz to <2 x i64>
   %i.eb = extractelement <2 x i64> %i.ea, i64 0
@@ -541,7 +533,7 @@ bb.c:                                             ; preds = %._crit_edge, %bb.a
 }
 
 ; Function Attrs: alwaysinline norecurse nounwind uwtable
-define internal void @_ZN4ncnnL27prelu_bf16s_per_element_sseEPtPKfii.omp_outlined.2(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree readnone captures(none) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %3, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %4, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %5) #6 personality ptr @__gxx_personality_v0 {
+define internal void @_ZN4ncnnL27prelu_bf16s_per_element_sseEPtPKfii.omp_outlined.2(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree readnone captures(none) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %3, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %4, ptr nofree nonnull readonly align 8 captures(none) %5) #6 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 6 uses
@@ -576,20 +568,14 @@ bb.b:                                             ; preds = %bb.a
   %i.m = shl nsw i32 %.028, 2
   %i.n = add nsw i32 %i.l, %i.m
   %i.o = load ptr, ptr %4, align 8, !tbaa !18
-  %i.p = sext i32 %i.n to i64                     ; 2 uses
+  %i.p = sext i32 %i.n to i64
   %i.q = getelementptr inbounds [2 x i8], ptr %i.o, i64 %i.p ; 2 uses
   %i.r = load i64, ptr %i.q, align 1, !tbaa !11
   %i.s = insertelement <2 x i64> poison, i64 %i.r, i64 0
   %i.t = bitcast <2 x i64> %i.s to <8 x i16>
   %i.u = shufflevector <8 x i16> %i.t, <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <8 x i32> <i32 8, i32 0, i32 9, i32 1, i32 10, i32 2, i32 11, i32 3>
-  %i.v = bitcast <8 x i16> %i.u to <4 x float>    ; 3 uses
-  %6 = load ptr, ptr %5, align 8, !tbaa !20
-  %7 = getelementptr inbounds [4 x i8], ptr %6, i64 %i.p
-  %8 = load <4 x float>, ptr %7, align 1, !tbaa !11
-  %9 = fmul fast <4 x float> %8, %i.v
-  %10 = fcmp fast olt <4 x float> %i.v, zeroinitializer
-  %11 = select <4 x i1> %10, <4 x float> %9, <4 x float> %i.v
-  %i.w = shufflevector <4 x float> %11, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %i.v = bitcast <8 x i16> %i.u to <4 x float>
+  %i.w = shufflevector <4 x float> %i.v, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.x = call fast <8 x bfloat> @llvm.x86.vcvtneps2bf16256(<8 x float> %i.w)
   %i.y = bitcast <8 x bfloat> %i.x to <2 x i64>
   %i.z = extractelement <2 x i64> %i.y, i64 0
@@ -877,7 +863,7 @@ bb.c:                                             ; preds = %._crit_edge, %bb.a
 }
 
 ; Function Attrs: alwaysinline norecurse nounwind uwtable
-define internal void @_ZN4ncnnL28prelu_bf16s_single_slope_sseEPtfii.omp_outlined.5(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree readnone captures(none) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %3, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %4, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %5) #6 personality ptr @__gxx_personality_v0 {
+define internal void @_ZN4ncnnL28prelu_bf16s_single_slope_sseEPtfii.omp_outlined.5(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree readnone captures(none) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %3, ptr nofree nonnull readonly align 4 captures(none) %4, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %5) #6 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 6 uses
@@ -911,9 +897,6 @@ bb.b:                                             ; preds = %bb.a
   %i.l = load i32, ptr %3, align 4, !tbaa !21
   %i.m = shl nsw i32 %.026, 2
   %i.n = add nsw i32 %i.l, %i.m
-  %6 = load float, ptr %4, align 4, !tbaa !10
-  %7 = insertelement <4 x float> poison, float %6, i64 0
-  %8 = shufflevector <4 x float> %7, <4 x float> poison, <4 x i32> zeroinitializer
   %i.o = load ptr, ptr %5, align 8, !tbaa !18
   %i.p = sext i32 %i.n to i64
   %i.q = getelementptr inbounds [2 x i8], ptr %i.o, i64 %i.p ; 2 uses
@@ -921,11 +904,8 @@ bb.b:                                             ; preds = %bb.a
   %i.s = insertelement <2 x i64> poison, i64 %i.r, i64 0
   %i.t = bitcast <2 x i64> %i.s to <8 x i16>
   %i.u = shufflevector <8 x i16> %i.t, <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <8 x i32> <i32 8, i32 0, i32 9, i32 1, i32 10, i32 2, i32 11, i32 3>
-  %i.v = bitcast <8 x i16> %i.u to <4 x float>    ; 3 uses
-  %9 = fmul fast <4 x float> %8, %i.v
-  %10 = fcmp fast olt <4 x float> %i.v, zeroinitializer
-  %11 = select <4 x i1> %10, <4 x float> %9, <4 x float> %i.v
-  %i.w = shufflevector <4 x float> %11, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %i.v = bitcast <8 x i16> %i.u to <4 x float>
+  %i.w = shufflevector <4 x float> %i.v, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.x = call fast <8 x bfloat> @llvm.x86.vcvtneps2bf16256(<8 x float> %i.w)
   %i.y = bitcast <8 x bfloat> %i.x to <2 x i64>
   %i.z = extractelement <2 x i64> %i.y, i64 0

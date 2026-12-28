@@ -202,74 +202,21 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph196:                                        ; preds = %.preheader190, %.lr.ph196
   %.1195 = phi i32 [ %i.dk, %.lr.ph196 ], [ %.0.lcssa, %.preheader190 ]
   %.130194 = phi ptr [ %i.dj, %.lr.ph196 ], [ %.029.lcssa, %.preheader190 ] ; 3 uses
-  %i.cv = load <4 x float>, ptr %.130194, align 1, !tbaa !26 ; 6 uses
-  %5 = bitcast <4 x float> %i.cv to <4 x i32>
-  %6 = call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.cv) ; 8 uses
-  %7 = fmul fast <4 x float> %i.cv, %i.cv         ; 6 uses
-  %8 = fcmp fast ule <4 x float> %6, splat (float f0x3F6D8000)
-  %9 = fmul fast <4 x float> %6, splat (float f0x37910000)
-  %10 = fsub fast <4 x float> splat (float f0x39C8E7D9), %9
-  %11 = fmul fast <4 x float> %6, splat (float f0xBB7E8A1C)
-  %12 = fadd fast <4 x float> %11, splat (float f0x3CC6B1A1)
-  %13 = fmul fast <4 x float> %10, %7
-  %14 = fadd fast <4 x float> %12, %13
-  %15 = fmul fast <4 x float> %14, %6
-  %16 = fadd fast <4 x float> %15, splat (float f0xBDDAAE5C)
-  %17 = fmul fast <4 x float> %16, %6
-  %18 = fadd fast <4 x float> %17, splat (float f0xBF228550)
-  %19 = fmul fast <4 x float> %18, %6
-  %20 = fadd fast <4 x float> %19, splat (float f0xBE03CE86)
-  %21 = fmul fast <4 x float> %20, %6
-  %22 = fsub fast <4 x float> %21, %6
-  %23 = call fast noundef nofpclass(nan inf) <4 x float> @llvm.x86.sse.min.ps(<4 x float> nofpclass(nan inf) %22, <4 x float> splat (float f0x42B0C0A5))
-  %24 = call fast noundef nofpclass(nan inf) <4 x float> @llvm.x86.sse.max.ps(<4 x float> nofpclass(nan inf) %23, <4 x float> splat (float f0xC2B0C0A5)) ; 2 uses
-  %25 = fmul fast <4 x float> %24, splat (float f0x3FB8AA3B)
-  %26 = fadd fast <4 x float> %25, splat (float 5.000000e-01) ; 2 uses
-  %27 = call <4 x i32> @llvm.x86.sse2.cvttps2dq(<4 x float> nofpclass(nan inf) %26)
-  %28 = sitofp fast <4 x i32> %27 to <4 x float>  ; 2 uses
-  %29 = fcmp fast olt <4 x float> %26, %28
-  %30 = select <4 x i1> %29, <4 x float> splat (float 1.000000e+00), <4 x float> zeroinitializer
-  %31 = fsub fast <4 x float> %28, %30            ; 2 uses
-  %32 = fmul fast <4 x float> %31, splat (float f0x3F317218)
-  %33 = fsub fast <4 x float> %24, %32            ; 8 uses
-  %34 = fmul fast <4 x float> %33, %33
-  %35 = fmul fast <4 x float> %33, splat (float f0x39506967)
-  %36 = fadd fast <4 x float> %35, splat (float f0x3AB743CE)
-  %37 = fmul fast <4 x float> %36, %33
-  %38 = fadd fast <4 x float> %37, splat (float f0x3C088908)
-  %39 = fmul fast <4 x float> %38, %33
-  %40 = fadd fast <4 x float> %39, splat (float f0x3D2AA9C1)
-  %41 = fmul fast <4 x float> %40, %33
-  %42 = fadd fast <4 x float> %41, splat (float f0x3E2AAAAA)
-  %43 = fmul fast <4 x float> %42, %33
-  %44 = fadd fast <4 x float> %43, splat (float 5.000000e-01)
-  %45 = fmul fast <4 x float> %34, %44
-  %46 = fadd fast <4 x float> %33, splat (float 1.000000e+00)
-  %47 = fadd fast <4 x float> %46, %45
-  %48 = call <4 x i32> @llvm.x86.sse2.cvttps2dq(<4 x float> nofpclass(nan inf) %31)
-  %49 = shl <4 x i32> %48, splat (i32 23)
-  %50 = add <4 x i32> %49, splat (i32 1065353216)
-  %51 = bitcast <4 x i32> %50 to <4 x float>
-  %i.cw = fmul fast <4 x float> %47, %51
-  %52 = fsub fast <4 x float> splat (float 1.000000e+00), %i.cw
-  %53 = and <4 x i32> %5, splat (i32 -2147483648)
-  %54 = bitcast <4 x float> %52 to <4 x i32>
-  %55 = xor <4 x i32> %53, %54
-  %i.cx = fmul fast <4 x float> %7, splat (float f0x3A1C7000)
+  %i.cv = load <4 x float>, ptr %.130194, align 1, !tbaa !26 ; 4 uses
+  %i.cw = fmul fast <4 x float> %i.cv, %i.cv      ; 5 uses
+  %i.cx = fmul fast <4 x float> %i.cw, splat (float f0x3A1C7000)
   %i.cy = fsub fast <4 x float> splat (float f0x3BA38D2C), %i.cx
-  %i.cz = fmul fast <4 x float> %i.cy, %7
+  %i.cz = fmul fast <4 x float> %i.cy, %i.cw
   %i.da = fadd fast <4 x float> %i.cz, splat (float f0xBCDB48D9)
-  %i.db = fmul fast <4 x float> %i.da, %7
+  %i.db = fmul fast <4 x float> %i.da, %i.cw
   %i.dc = fadd fast <4 x float> %i.db, splat (float f0x3DE70E22)
-  %i.dd = fmul fast <4 x float> %i.dc, %7
+  %i.dd = fmul fast <4 x float> %i.dc, %i.cw
   %i.de = fadd fast <4 x float> %i.dd, splat (float f0xBEC09380)
-  %i.df = fmul fast <4 x float> %i.de, %7
+  %i.df = fmul fast <4 x float> %i.de, %i.cw
   %i.dg = fadd fast <4 x float> %i.df, splat (float f0x3E0375D4)
   %i.dh = fmul fast <4 x float> %i.dg, %i.cv
   %i.di = fadd fast <4 x float> %i.dh, %i.cv
-  %56 = bitcast <4 x i32> %55 to <4 x float>
-  %57 = select <4 x i1> %8, <4 x float> %i.di, <4 x float> %56
-  store <4 x float> %57, ptr %.130194, align 1, !tbaa !26
+  store <4 x float> %i.di, ptr %.130194, align 1, !tbaa !26
   %i.dj = getelementptr inbounds nuw i8, ptr %.130194, i64 16 ; 2 uses
   %i.dk = add nuw nsw i32 %.1195, 4               ; 3 uses
   %i.dl = or disjoint i32 %i.dk, 3
@@ -340,15 +287,6 @@ declare <8 x float> @llvm.x86.avx.max.ps.256(<8 x float>, <8 x float>) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
 declare <8 x i32> @llvm.x86.avx.cvtt.ps2dq.256(<8 x float>) #9
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare <4 x float> @llvm.x86.sse.min.ps(<4 x float>, <4 x float>) #9
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare <4 x float> @llvm.x86.sse.max.ps(<4 x float>, <4 x float>) #9
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare <4 x i32> @llvm.x86.sse2.cvttps2dq(<4 x float>) #9
 
 ; Function Attrs: alwaysinline norecurse nounwind uwtable
 define internal void @_ZN4ncnnL9erf_bf16sERNS_3MatERKNS_6OptionE.omp_outlined(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree readnone captures(none) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(72) %3, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %4) #6 personality ptr @__gxx_personality_v0 {
@@ -509,77 +447,23 @@ bb.b:                                             ; preds = %bb.a
   %i.dg = load i64, ptr %.133202, align 1, !tbaa !26
   %i.dh = insertelement <2 x i64> poison, i64 %i.dg, i64 0
   %i.di = bitcast <2 x i64> %i.dh to <8 x i16>
-  %i.dj = shufflevector <8 x i16> %i.di, <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <8 x i32> <i32 8, i32 0, i32 9, i32 1, i32 10, i32 2, i32 11, i32 3> ; 3 uses
-  %5 = bitcast <8 x i16> %i.dj to <4 x float>     ; 4 uses
-  %6 = bitcast <8 x i16> %i.dj to <4 x i32>
-  %7 = and <4 x i32> %6, splat (i32 2147418112)
-  %8 = bitcast <4 x i32> %7 to <4 x float>        ; 8 uses
-  %9 = fmul fast <4 x float> %5, %5               ; 6 uses
-  %10 = fcmp fast ule <4 x float> %8, splat (float f0x3F6D8000)
-  %11 = fmul fast <4 x float> %8, splat (float f0x37910000)
-  %12 = fsub fast <4 x float> splat (float f0x39C8E7D9), %11
-  %13 = fmul fast <4 x float> %8, splat (float f0xBB7E8A1C)
-  %14 = fadd fast <4 x float> %13, splat (float f0x3CC6B1A1)
-  %15 = fmul fast <4 x float> %12, %9
-  %16 = fadd fast <4 x float> %14, %15
-  %17 = fmul fast <4 x float> %16, %8
-  %18 = fadd fast <4 x float> %17, splat (float f0xBDDAAE5C)
-  %19 = fmul fast <4 x float> %18, %8
-  %20 = fadd fast <4 x float> %19, splat (float f0xBF228550)
-  %21 = fmul fast <4 x float> %20, %8
-  %22 = fadd fast <4 x float> %21, splat (float f0xBE03CE86)
-  %23 = fmul fast <4 x float> %22, %8
-  %24 = fsub fast <4 x float> %23, %8
-  %25 = call fast noundef nofpclass(nan inf) <4 x float> @llvm.x86.sse.min.ps(<4 x float> nofpclass(nan inf) %24, <4 x float> splat (float f0x42B0C0A5))
-  %26 = call fast noundef nofpclass(nan inf) <4 x float> @llvm.x86.sse.max.ps(<4 x float> nofpclass(nan inf) %25, <4 x float> splat (float f0xC2B0C0A5)) ; 2 uses
-  %27 = fmul fast <4 x float> %26, splat (float f0x3FB8AA3B)
-  %28 = fadd fast <4 x float> %27, splat (float 5.000000e-01) ; 2 uses
-  %29 = call <4 x i32> @llvm.x86.sse2.cvttps2dq(<4 x float> nofpclass(nan inf) %28)
-  %30 = sitofp fast <4 x i32> %29 to <4 x float>  ; 2 uses
-  %31 = fcmp fast olt <4 x float> %28, %30
-  %32 = select <4 x i1> %31, <4 x float> splat (float 1.000000e+00), <4 x float> zeroinitializer
-  %33 = fsub fast <4 x float> %30, %32            ; 2 uses
-  %34 = fmul fast <4 x float> %33, splat (float f0x3F317218)
-  %35 = fsub fast <4 x float> %26, %34            ; 8 uses
-  %36 = fmul fast <4 x float> %35, %35
-  %37 = fmul fast <4 x float> %35, splat (float f0x39506967)
-  %38 = fadd fast <4 x float> %37, splat (float f0x3AB743CE)
-  %39 = fmul fast <4 x float> %38, %35
-  %40 = fadd fast <4 x float> %39, splat (float f0x3C088908)
-  %41 = fmul fast <4 x float> %40, %35
-  %42 = fadd fast <4 x float> %41, splat (float f0x3D2AA9C1)
-  %43 = fmul fast <4 x float> %42, %35
-  %44 = fadd fast <4 x float> %43, splat (float f0x3E2AAAAA)
-  %45 = fmul fast <4 x float> %44, %35
-  %46 = fadd fast <4 x float> %45, splat (float 5.000000e-01)
-  %47 = fmul fast <4 x float> %36, %46
-  %48 = fadd fast <4 x float> %35, splat (float 1.000000e+00)
-  %49 = fadd fast <4 x float> %48, %47
-  %50 = call <4 x i32> @llvm.x86.sse2.cvttps2dq(<4 x float> nofpclass(nan inf) %33)
-  %51 = shl <4 x i32> %50, splat (i32 23)
-  %52 = add <4 x i32> %51, splat (i32 1065353216)
-  %i.dk = bitcast <4 x i32> %52 to <4 x float>
-  %i.dl = fmul fast <4 x float> %49, %i.dk
-  %53 = fsub fast <4 x float> splat (float 1.000000e+00), %i.dl
-  %54 = bitcast <8 x i16> %i.dj to <4 x i32>
-  %55 = and <4 x i32> %54, splat (i32 -2147483648)
-  %56 = bitcast <4 x float> %53 to <4 x i32>
-  %57 = xor <4 x i32> %55, %56
-  %i.dm = fmul fast <4 x float> %9, splat (float f0x3A1C7000)
+  %i.dj = shufflevector <8 x i16> %i.di, <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <8 x i32> <i32 8, i32 0, i32 9, i32 1, i32 10, i32 2, i32 11, i32 3>
+  %i.dk = bitcast <8 x i16> %i.dj to <4 x float>  ; 4 uses
+  %i.dl = fmul fast <4 x float> %i.dk, %i.dk      ; 5 uses
+  %i.dm = fmul fast <4 x float> %i.dl, splat (float f0x3A1C7000)
   %i.dn = fsub fast <4 x float> splat (float f0x3BA38D2C), %i.dm
-  %i.do = fmul fast <4 x float> %i.dn, %9
+  %i.do = fmul fast <4 x float> %i.dn, %i.dl
   %i.dp = fadd fast <4 x float> %i.do, splat (float f0xBCDB48D9)
-  %i.dq = fmul fast <4 x float> %i.dp, %9
+  %i.dq = fmul fast <4 x float> %i.dp, %i.dl
   %i.dr = fadd fast <4 x float> %i.dq, splat (float f0x3DE70E22)
-  %i.ds = fmul fast <4 x float> %i.dr, %9
+  %i.ds = fmul fast <4 x float> %i.dr, %i.dl
   %i.dt = fadd fast <4 x float> %i.ds, splat (float f0xBEC09380)
-  %i.du = fmul fast <4 x float> %i.dt, %9
+  %i.du = fmul fast <4 x float> %i.dt, %i.dl
   %i.dv = fadd fast <4 x float> %i.du, splat (float f0x3E0375D4)
-  %i.dw = fmul fast <4 x float> %i.dv, %5
-  %i.dx = fadd fast <4 x float> %i.dw, %5
+  %i.dw = fmul fast <4 x float> %i.dv, %i.dk
+  %i.dx = fadd fast <4 x float> %i.dw, %i.dk
   %i.dy = bitcast <4 x float> %i.dx to <4 x i32>
-  %58 = select <4 x i1> %10, <4 x i32> %i.dy, <4 x i32> %57
-  %i.dz = lshr <4 x i32> %58, splat (i32 16)
+  %i.dz = lshr <4 x i32> %i.dy, splat (i32 16)
   %i.ea = call <8 x i16> @llvm.x86.sse41.packusdw(<4 x i32> %i.dz, <4 x i32> poison)
   %i.eb = bitcast <8 x i16> %i.ea to <2 x i64>
   %i.ec = extractelement <2 x i64> %i.eb, i64 0
@@ -634,9 +518,6 @@ declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #11
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x float> @llvm.fabs.v8f32(<8 x float>) #11
