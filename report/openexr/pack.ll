@@ -204,29 +204,11 @@ bb.v:                                             ; preds = %.lr.ph237, %uint_to
 
 bb.w:                                             ; preds = %bb.v
   %i.eb = uitofp nneg i32 %i.dz to float
-  %i.ec = bitcast float %i.eb to i32              ; 10 uses
+  %i.ec = bitcast float %i.eb to i32              ; 7 uses
   %i.ed = icmp samesign ugt i32 %i.ec, 947912703
-  br i1 %i.ed, label %1, label %bb.z
+  br i1 %i.ed, label %bb.x, label %bb.z
 
-1:                                                ; preds = %bb.w
-  %2 = icmp samesign ugt i32 %i.ec, 2139095039
-  br i1 %2, label %3, label %bb.x, !prof !50
-
-3:                                                ; preds = %1
-  %4 = icmp eq i32 %i.ec, 2139095040
-  br i1 %4, label %uint_to_half.exit, label %5
-
-5:                                                ; preds = %3
-  %6 = lshr i32 %i.ec, 13
-  %7 = and i32 %6, 1023                           ; 2 uses
-  %8 = icmp eq i32 %7, 0
-  %9 = zext i1 %8 to i16
-  %10 = trunc nuw nsw i32 %7 to i16
-  %11 = or i16 %10, %9
-  %12 = or disjoint i16 %11, 31744
-  br label %uint_to_half.exit
-
-bb.x:                                             ; preds = %1
+bb.x:                                             ; preds = %bb.w
   %i.ee = icmp samesign ugt i32 %i.ec, 1199566847
   br i1 %i.ee, label %uint_to_half.exit, label %bb.y, !prof !50
 
@@ -266,8 +248,8 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa
   %i.ex = add nuw nsw i16 %i.et, 1
   br label %uint_to_half.exit
 
-uint_to_half.exit:                                ; preds = %bb.v, %3, %5, %bb.x, %bb.y, %bb.z, %bb.ab, %bb.ac
-  %.0.i = phi i16 [ 31744, %bb.v ], [ 0, %bb.z ], [ %12, %5 ], [ %i.et, %bb.ab ], [ %i.ek, %bb.y ], [ 31744, %3 ], [ %i.ex, %bb.ac ], [ 31744, %bb.x ]
+uint_to_half.exit:                                ; preds = %bb.v, %bb.x, %bb.y, %bb.z, %bb.ab, %bb.ac
+  %.0.i = phi i16 [ 31744, %bb.v ], [ 0, %bb.z ], [ %i.ex, %bb.ac ], [ %i.et, %bb.ab ], [ %i.ek, %bb.y ], [ 31744, %bb.x ]
   store i16 %.0.i, ptr %.0155234, align 1
   %i.ey = getelementptr inbounds nuw i8, ptr %.0155234, i64 2
   %i.ez = getelementptr inbounds i8, ptr %.3145236, i64 %i.ba
