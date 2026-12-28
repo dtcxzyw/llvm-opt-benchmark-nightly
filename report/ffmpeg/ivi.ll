@@ -205,6 +205,7 @@ bb.g:                                             ; preds = %bb.f
   %i.bb = zext i16 %i.ba to i32
   %i.bc = add nuw nsw i32 %i.bb, 1
   %i.bd = lshr i32 %i.bc, 1                       ; 2 uses
+  %4 = zext i8 %i.an to i64
   %.not81 = icmp eq i64 %indvars.iv90, 0          ; 2 uses
   %.neg = select i1 %.not81, i32 -16, i32 -8      ; 2 uses
   %i.be = select i1 %.not81, i32 15, i32 7        ; 2 uses
@@ -219,13 +220,13 @@ bb.g:                                             ; preds = %bb.f
   %.neg99 = phi i32 [ %.neg97, %.thread ], [ %.neg, %bb.g ]
   %i.bj = phi i32 [ %i.at, %.thread ], [ %i.bd, %bb.g ]
   %i.bk = phi i32 [ %i.aq, %.thread ], [ %i.ay, %bb.g ] ; 2 uses
+  %.pre-phi101 = phi i64 [ 1, %.thread ], [ %4, %bb.g ]
   %i.bl = add nuw nsw i32 %i.bi, %i.bk
   %i.bm = and i32 %i.bl, %.neg99                  ; 2 uses
   %i.bn = mul i32 %i.bh, %i.bm
   %i.bo = zext nneg i32 %i.bm to i64
   %i.bp = and i32 %i.bn, 2147483584
   %i.bq = getelementptr inbounds nuw i8, ptr %i.al, i64 176
-  %wide.trip.count = zext i8 %i.an to i64
   %i.br = trunc nuw nsw i64 %indvars.iv90 to i32
   br label %bb.h
 
@@ -277,7 +278,7 @@ bb.m:                                             ; preds = %bb.k
   store i32 %i.bp, ptr %i.ch, align 4, !tbaa !62
   store i32 0, ptr %i.bq, align 8, !tbaa !106
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %.pre-phi101
   br i1 %exitcond.not, label %._crit_edge, label %bb.h, !llvm.loop !99
 
 ._crit_edge:                                      ; preds = %bb.m, %bb.g
@@ -680,12 +681,12 @@ bb.bd:                                            ; preds = %bb.bc, %bb.bb
   %i.km = getelementptr inbounds nuw i8, ptr %.1160208.us.i.i, i64 12
   store i8 %i.kk, ptr %i.km, align 4, !tbaa !172
   %.not195.us.i.i = icmp ne i8 %.sink231.i.i, 0
+  %.pre.i.i = sext i8 %.sink231.i.i to i32        ; 2 uses
   %i.kn = icmp ne i8 %i.kk, 0
   %narrow.i.i = select i1 %.not195.us.i.i, i1 true, i1 %i.kn
   %i.ko = zext i1 %narrow.i.i to i32
   %i.kp = or i32 %.1170206.us.i.i, %i.ko
-  %5 = sext i8 %.sink231.i.i to i32               ; 2 uses
-  %i.kq = ashr i32 %5, %i.hz
+  %i.kq = ashr i32 %.pre.i.i, %i.hz
   %i.kr = sext i8 %i.kk to i32                    ; 2 uses
   %i.ks = ashr i32 %i.kr, %i.hz
   %i.kt = and i32 %i.hz, %i.kr
@@ -696,7 +697,7 @@ bb.bd:                                            ; preds = %bb.bc, %bb.bb
   br i1 %i.kw, label %.critedge.i.i, label %bb.be
 
 bb.be:                                            ; preds = %bb.bd
-  %i.kx = and i32 %i.hz, %5
+  %i.kx = and i32 %i.hz, %.pre.i.i
   %i.ky = add i32 %i.kx, %i.gv
   %i.kz = add i32 %i.ky, %i.kv
   %i.la = icmp sgt i32 %i.kz, %i.ib

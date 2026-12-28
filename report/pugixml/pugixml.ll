@@ -205,19 +205,21 @@ bb.eb:                                            ; preds = %.thread123.i.i.i, %
   store i8 0, ptr %.086.ptr.i.i.i.le, align 1, !tbaa !90, !noalias !376
   %i.xo = getelementptr inbounds nuw i8, ptr %.086.ptr.i.i.i.le, i64 1 ; 5 uses
   %i.xp = icmp eq i8 %i.xn, 63
-  br i1 %i.xp, label %bb.ec, label %bb.ee
+  br i1 %i.xp, label %11, label %bb.ee
 
-bb.ec:                                            ; preds = %bb.eb
-  %11 = load i8, ptr %i.xo, align 1, !tbaa !90, !noalias !376 ; 2 uses
-  %12 = icmp eq i8 %11, 62                        ; 2 uses
-  %i.xq = icmp eq i8 %11, 0
+11:                                               ; preds = %bb.eb
+  %12 = load i8, ptr %i.xo, align 1, !tbaa !90, !noalias !376 ; 2 uses
+  %13 = icmp eq i8 %12, 62
+  br i1 %13, label %bb.ed, label %bb.ec
+
+bb.ec:                                            ; preds = %11
+  %i.xq = icmp eq i8 %12, 0
   %or.cond.i.i.i58 = and i1 %.not280.i.i, %i.xq
-  %or.cond725.i.i = or i1 %12, %or.cond.i.i.i58
-  br i1 %or.cond725.i.i, label %bb.ed, label %_ZN4pugi4impl12_GLOBAL__N_110xml_parser10parse_treeEPcPNS_15xml_node_structEjc.exit.i
+  br i1 %or.cond.i.i.i58, label %bb.ed, label %_ZN4pugi4impl12_GLOBAL__N_110xml_parser10parse_treeEPcPNS_15xml_node_structEjc.exit.i
 
-bb.ed:                                            ; preds = %bb.ec
-  %13 = zext i1 %12 to i64
-  %i.xr = getelementptr inbounds nuw i8, ptr %i.xo, i64 %13
+bb.ed:                                            ; preds = %bb.ec, %11
+  %.pre-phi.i.i.i = phi i64 [ 0, %bb.ec ], [ 1, %11 ]
+  %i.xr = getelementptr inbounds nuw i8, ptr %i.xo, i64 %.pre-phi.i.i.i
   %i.xs = getelementptr inbounds nuw i8, ptr %.082.i.i.i, i64 24
   %i.xt = load ptr, ptr %i.xs, align 8, !tbaa !126, !noalias !376
   br label %_ZN4pugi4impl12_GLOBAL__N_110xml_parser14parse_questionEPcRPNS_15xml_node_structEjc.exit.i.i

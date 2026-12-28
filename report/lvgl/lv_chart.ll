@@ -204,7 +204,12 @@ bb.d:                                             ; preds = %bb.c
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.d, %bb.c
   %i.k = icmp eq i32 %1, 5
-  br i1 %i.k, label %bb.e, label %lv_chart_refresh.exit
+  br i1 %i.k, label %bb.e, label %.loopexit.lv_chart_refresh.exit_crit_edge
+
+.loopexit.lv_chart_refresh.exit_crit_edge:        ; preds = %.loopexit
+  %.pre = trunc i32 %1 to i8
+  %2 = and i8 %.pre, 15
+  br label %lv_chart_refresh.exit
 
 bb.e:                                             ; preds = %.loopexit
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
@@ -234,12 +239,11 @@ bb.g:                                             ; preds = %bb.f
   %.not29 = icmp eq ptr %i.s, null
   br i1 %.not29, label %lv_chart_refresh.exit, label %bb.f, !llvm.loop !85
 
-lv_chart_refresh.exit:                            ; preds = %bb.g, %bb.e, %.loopexit
-  %2 = trunc i32 %1 to i8
+lv_chart_refresh.exit:                            ; preds = %bb.g, %.loopexit.lv_chart_refresh.exit_crit_edge, %bb.e
+  %.pre-phi = phi i8 [ %2, %.loopexit.lv_chart_refresh.exit_crit_edge ], [ 5, %bb.e ], [ 5, %bb.g ]
   %i.t = load i8, ptr %i.a, align 8
-  %3 = and i8 %2, 15
   %i.u = and i8 %i.t, -16
-  %i.v = or disjoint i8 %i.u, %3
+  %i.v = or disjoint i8 %i.u, %.pre-phi
   store i8 %i.v, ptr %i.a, align 8
   %i.w = tail call i32 @lv_obj_invalidate(ptr noundef nonnull %0) #8 ; 0 uses
   br label %bb.h

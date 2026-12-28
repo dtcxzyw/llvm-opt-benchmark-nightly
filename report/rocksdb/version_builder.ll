@@ -205,7 +205,11 @@ bb.a:
   %i.f = trunc nuw i8 %i.e to i1
   %i.g = icmp eq i32 %2, 0
   %or.cond = and i1 %i.g, %i.f
-  br i1 %or.cond, label %bb.b, label %.critedge
+  br i1 %or.cond, label %bb.b, label %..critedge_crit_edge
+
+..critedge_crit_edge:                             ; preds = %bb.a
+  %.pre = sext i32 %2 to i64
+  br label %.critedge
 
 bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 432
@@ -267,11 +271,11 @@ bb.i:                                             ; preds = %.lr.ph.i.i.i.i
 ..loopexit_crit_edge21.i.i.i.i:                   ; preds = %bb.i
   br label %.critedge, !llvm.loop !3
 
-.critedge:                                        ; preds = %.lr.ph.i.i.i.i, %bb.d, %bb.f, %..loopexit_crit_edge21.i.i.i.i, %bb.a
+.critedge:                                        ; preds = %.lr.ph.i.i.i.i, %bb.d, %..critedge_crit_edge, %bb.f, %..loopexit_crit_edge21.i.i.i.i
+  %.pre-phi = phi i64 [ %.pre, %..critedge_crit_edge ], [ 0, %bb.d ], [ 0, %..loopexit_crit_edge21.i.i.i.i ], [ 0, %bb.f ], [ 0, %.lr.ph.i.i.i.i ]
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !224
-  %4 = sext i32 %2 to i64
-  %i.ag = getelementptr inbounds [112 x i8], ptr %i.af, i64 %4 ; 8 uses
+  %i.ag = getelementptr inbounds [112 x i8], ptr %i.af, i64 %.pre-phi ; 8 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 24
   %i.ai = load i64, ptr %i.ah, align 8, !tbaa !292
   %.not.not.i.i20 = icmp eq i64 %i.ai, 0

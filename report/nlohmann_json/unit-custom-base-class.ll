@@ -204,7 +204,7 @@ bb.a:
 
 _ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit: ; preds = %.thread.peel, %.thread
   %.078163 = phi i64 [ %i.dx, %.thread ], [ %i.du, %.thread.peel ] ; 7 uses
-  %.0123158 = phi i32 [ %i.n, %.thread ], [ %8, %.thread.peel ]
+  %.0123158 = phi i32 [ %i.n, %.thread ], [ %9, %.thread.peel ]
   %i.f = getelementptr inbounds nuw i8, ptr %i.da, i64 %.078163
   %i.g = load i8, ptr %i.f, align 1, !tbaa !37    ; 5 uses
   %i.h = zext i8 %i.g to i64
@@ -223,7 +223,7 @@ _ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vect
   ]
 
 .loopexit272:                                     ; preds = %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel
-  %.lcssa262 = phi i32 [ %8, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.n, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ] ; 9 uses
+  %.lcssa262 = phi i32 [ %9, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.n, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ] ; 9 uses
   %.078163.lcssa252 = phi i64 [ %.078163.ph, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %.078163, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ] ; 2 uses
   %.lcssa248 = phi i8 [ %i.dc, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.g, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ]
   switch i32 %.lcssa262, label %bb.i [
@@ -443,7 +443,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109: ; preds = %_Z
 
 .loopexit274:                                     ; preds = %bb.p, %bb.p, %bb.af, %bb.af
   %.lcssa267 = phi i32 [ %i.dt, %bb.af ], [ %i.dt, %bb.af ], [ %i.bg, %bb.p ], [ %i.bg, %bb.p ]
-  %.lcssa264 = phi i32 [ %8, %bb.af ], [ %8, %bb.af ], [ %i.n, %bb.p ], [ %i.n, %bb.p ] ; 3 uses
+  %.lcssa264 = phi i32 [ %9, %bb.af ], [ %9, %bb.af ], [ %i.n, %bb.p ], [ %i.n, %bb.p ] ; 3 uses
   %.078163.lcssa254 = phi i64 [ %.078163.ph, %bb.af ], [ %.078163.ph, %bb.af ], [ %.078163, %bb.p ], [ %.078163, %bb.p ]
   %.not97 = icmp ne i64 %.081162.ph, 0
   %i.cg = sext i1 %.not97 to i64
@@ -487,7 +487,7 @@ bb.z:                                             ; preds = %bb.y
   br label %bb.ac
 
 .loopexit:                                        ; preds = %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel
-  %.lcssa261 = phi i32 [ %8, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.n, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ]
+  %.lcssa261 = phi i32 [ %9, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.n, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ]
   %.lcssa256 = phi i8 [ %i.ds, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.q, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ]
   %.078163.lcssa = phi i64 [ %.078163.ph, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %.078163, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ]
   %.lcssa = phi i8 [ %i.dc, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel ], [ %i.g, %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit ]
@@ -537,6 +537,8 @@ bb.ad:                                            ; preds = %.outer
   %i.dh = zext nneg i8 %i.dg to i32
   %i.di = shl i32 %.0123158.ph, 6
   %i.dj = or disjoint i32 %i.di, %i.dh
+  %.pre.peel = zext i8 %.0121159.ph to i64
+  %8 = shl nuw nsw i64 %.pre.peel, 4
   br label %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel
 
 bb.ae:                                            ; preds = %.outer
@@ -547,11 +549,10 @@ bb.ae:                                            ; preds = %.outer
   br label %_ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel
 
 _ZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjh.exit.peel: ; preds = %bb.ae, %bb.ad
-  %8 = phi i32 [ %i.dj, %bb.ad ], [ %i.dn, %bb.ae ] ; 5 uses
-  %9 = zext i8 %.0121159.ph to i64
-  %10 = shl nuw nsw i64 %9, 4
+  %.pre-phi.peel = phi i64 [ %8, %bb.ad ], [ 0, %bb.ae ]
+  %9 = phi i32 [ %i.dj, %bb.ad ], [ %i.dn, %bb.ae ] ; 5 uses
   %i.do = zext i8 %i.df to i64
-  %i.dp = getelementptr inbounds nuw i8, ptr @_ZZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjhE5utf8d, i64 %10
+  %i.dp = getelementptr inbounds nuw i8, ptr @_ZZN8nlohmann16json_abi_v3_12_06detail10serializerINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEE15visitor_adaptorEEE6decodeERhRjhE5utf8d, i64 %.pre-phi.peel
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dp, i64 256
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dq, i64 %i.do
   %i.ds = load i8, ptr %i.dr, align 1, !tbaa !37  ; 2 uses

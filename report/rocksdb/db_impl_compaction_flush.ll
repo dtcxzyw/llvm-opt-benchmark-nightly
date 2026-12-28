@@ -205,7 +205,11 @@ bb.ci:                                            ; preds = %_ZN7rocksdb6StatusD
   %i.sq = add i32 %.sroa.2.0.copyload.i11.i, 1
   store i32 %i.sq, ptr %i.rp, align 8, !tbaa !992
   %i.sr = icmp eq i32 %.sroa.2.0.copyload.i11.i, 63
-  br i1 %i.sr, label %bb.cj, label %_ZNSt13_Bit_iteratorppEi.exit.i
+  br i1 %i.sr, label %bb.cj, label %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+
+._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i:       ; preds = %bb.ci
+  %.pre.i518 = zext nneg i32 %.sroa.2.0.copyload.i11.i to i64
+  br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
 bb.cj:                                            ; preds = %bb.ci
   store i32 0, ptr %i.rp, align 8, !tbaa !992
@@ -213,9 +217,9 @@ bb.cj:                                            ; preds = %bb.ci
   store ptr %i.ss, ptr %i.ro, align 8, !tbaa !991
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.cj, %bb.ci
-  %72 = zext nneg i32 %.sroa.2.0.copyload.i11.i to i64
-  %i.st = shl nuw i64 1, %72
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.cj, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre.i518, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i ], [ 63, %bb.cj ]
+  %i.st = shl nuw i64 1, %.pre-phi.i
   %i.su = xor i64 %i.st, -1
   %i.sv = load i64, ptr %i.so, align 8, !tbaa !709
   %i.sw = and i64 %i.sv, %i.su

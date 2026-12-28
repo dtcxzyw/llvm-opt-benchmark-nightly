@@ -204,7 +204,11 @@ bb.f:                                             ; preds = %bb.e
   %i.v = load i64, ptr %i.u, align 8
   %i.w = call i64 @sendfile(i32 noundef %1, i32 noundef %i.r, ptr noundef nonnull %i.a, i64 noundef %i.v) #16 ; 2 uses
   %i.x = icmp eq i64 %i.w, -1
-  br i1 %i.x, label %bb.g, label %bb.h
+  br i1 %i.x, label %bb.g, label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %bb.f
+  %.pre.i = trunc i64 %i.w to i32
+  br label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.y = tail call ptr @__errno_location() #18
@@ -214,12 +218,12 @@ bb.g:                                             ; preds = %bb.f
     i32 11, label %evbuffer_write_sendfile.exit
   ]
 
-bb.h:                                             ; preds = %bb.g, %bb.f
-  %4 = trunc i64 %i.w to i32
+bb.h:                                             ; preds = %bb.g, %._crit_edge.i
+  %.pre-phi.i = phi i32 [ %.pre.i, %._crit_edge.i ], [ -1, %bb.g ]
   br label %evbuffer_write_sendfile.exit
 
 evbuffer_write_sendfile.exit:                     ; preds = %bb.g, %bb.g, %bb.h
-  %.0.i = phi i32 [ %4, %bb.h ], [ 0, %bb.g ], [ 0, %bb.g ]
+  %.0.i = phi i32 [ %.pre-phi.i, %bb.h ], [ 0, %bb.g ], [ 0, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   br label %bb.m
 

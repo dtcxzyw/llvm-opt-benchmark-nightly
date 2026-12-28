@@ -205,12 +205,13 @@ bb.cr:                                            ; preds = %bb.cp
   %i.axp = load i8, ptr %i.axo, align 1, !tbaa !81
   %i.axq = zext i8 %i.axp to i32
   %i.axr = add nuw nsw i32 %i.axh, %i.axq
+  %.pre = trunc nuw nsw i64 %indvars.iv744.i to i32
   br label %get_pure_rep_price.exit.i92
 
 get_pure_rep_price.exit.i92:                      ; preds = %bb.cr, %bb.cq, %bb.co
-  %.0.i573.i.a = phi i32 [ %i.awo, %bb.co ], [ %i.axb, %bb.cq ], [ %i.axr, %bb.cr ]
-  %5 = add i32 %.0.i573.i.a, %i.apc               ; 2 uses
-  %6 = trunc nuw nsw i64 %indvars.iv744.i to i32  ; 2 uses
+  %.0.i573.i.a = phi i32 [ %.pre, %bb.cr ], [ 1, %bb.cq ], [ 0, %bb.co ] ; 2 uses
+  %.0.i573.i = phi i32 [ %i.axr, %bb.cr ], [ %i.axb, %bb.cq ], [ %i.awo, %bb.co ]
+  %5 = add i32 %.0.i573.i, %i.apc                 ; 2 uses
   br label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cu, %get_pure_rep_price.exit.i92
@@ -233,7 +234,7 @@ bb.ct:                                            ; preds = %bb.cs
   %i.ayd = getelementptr inbounds nuw i8, ptr %i.axz, i64 20
   store i32 %i.ahl, ptr %i.ayd, align 4, !tbaa !64
   %i.aye = getelementptr inbounds nuw i8, ptr %i.axz, i64 24
-  store i32 %6, ptr %i.aye, align 4, !tbaa !66
+  store i32 %.0.i573.i.a, ptr %i.aye, align 4, !tbaa !66
   %i.ayf = getelementptr inbounds nuw i8, ptr %i.axz, i64 4
   store i8 0, ptr %i.ayf, align 4, !tbaa !100
   br label %bb.cu
@@ -480,7 +481,7 @@ bb.cz:                                            ; preds = %._crit_edge677.i
   %i.bec = getelementptr inbounds nuw i8, ptr %i.bdu, i64 8
   store i32 %i.ahl, ptr %i.bec, align 4, !tbaa !106
   %i.bed = getelementptr inbounds nuw i8, ptr %i.bdu, i64 12
-  store i32 %6, ptr %i.bed, align 4, !tbaa !107
+  store i32 %.0.i573.i.a, ptr %i.bed, align 4, !tbaa !107
   br label %bb.da
 
 bb.da:                                            ; preds = %bb.cz, %._crit_edge677.i, %lzma_memcmplen.exit548.i, %bb.cm

@@ -205,7 +205,11 @@ bb.k:                                             ; preds = %bb.j
   %i.ae = getelementptr i8, ptr %i.ad, i64 -1
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !20
   %.not38.i.i = icmp eq i8 %i.af, 47
-  br i1 %.not38.i.i, label %._crit_edge40.i.i, label %bb.l
+  br i1 %.not38.i.i, label %._crit_edge43.i.i, label %bb.l
+
+._crit_edge43.i.i:                                ; preds = %bb.k
+  %.pre44.i.i = trunc i64 %i.ac to i32
+  br label %._crit_edge40.i.i
 
 bb.l:                                             ; preds = %bb.k
   %i.ag = load i64, ptr %10, align 8, !tbaa !27   ; 2 uses
@@ -268,9 +272,9 @@ bb.q:                                             ; preds = %bb.p
   call void @__assert_fail(ptr noundef nonnull @.str.33, ptr noundef nonnull @.str.31, i32 noundef 172, ptr noundef nonnull @__PRETTY_FUNCTION__.strbuf_setlen) #26
   unreachable
 
-._crit_edge40.i.i:                                ; preds = %bb.k, %bb.j
-  %11 = trunc i64 %i.ac to i32
-  call fastcc void @prep_exclude(ptr noundef nonnull %0, ptr noundef %1, ptr noundef %.pre42.i.i, i32 noundef %11)
+._crit_edge40.i.i:                                ; preds = %._crit_edge43.i.i, %bb.j
+  %.pre-phi.i.i = phi i32 [ %.pre44.i.i, %._crit_edge43.i.i ], [ 0, %bb.j ]
+  call fastcc void @prep_exclude(ptr noundef nonnull %0, ptr noundef %1, ptr noundef %.pre42.i.i, i32 noundef %.pre-phi.i.i)
   br label %valid_cached_dir.exit.i
 
 valid_cached_dir.exit.thread.i:                   ; preds = %bb.i, %bb.h, %bb.e, %bb.a

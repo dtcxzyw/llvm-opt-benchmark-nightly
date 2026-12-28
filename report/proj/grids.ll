@@ -205,24 +205,30 @@ bb.ap:                                            ; preds = %bb.ao
 bb.aq:                                            ; preds = %bb.ao
   %i.cs = getelementptr inbounds nuw i8, ptr %i.co, i64 2
   %i.ct = load i16, ptr %i.cs, align 2, !tbaa !229 ; 2 uses
-  %.not115 = icmp ne i16 %i.ct, 1
+  %.not115 = icmp eq i16 %i.ct, 1
   %i.cu = getelementptr inbounds nuw i8, ptr %i.co, i64 4
   %i.cv = load i16, ptr %i.cu, align 2, !tbaa !229 ; 2 uses
-  %4 = icmp ugt i16 %i.cv, 1
-  %or.cond190 = select i1 %.not115, i1 true, i1 %4
-  br i1 %or.cond190, label %._crit_edge.a, label %bb.ar
+  br i1 %.not115, label %4, label %._crit_edge
 
-._crit_edge.a:                                    ; preds = %bb.aq
+._crit_edge:                                      ; preds = %bb.aq
+  %.pre182 = zext i16 %i.ct to i32
+  br label %._crit_edge.a
+
+4:                                                ; preds = %bb.aq
+  %5 = icmp ugt i16 %i.cv, 1
+  br i1 %5, label %._crit_edge.a, label %bb.ar
+
+._crit_edge.a:                                    ; preds = %._crit_edge, %4
+  %.pre-phi = phi i32 [ %.pre182, %._crit_edge ], [ 1, %4 ]
   %i.cw = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !239
-  %5 = zext i16 %i.ct to i32
   %i.cy = zext i16 %i.cv to i32
-  call void (ptr, i32, ptr, ...) @_Z6pj_logP6pj_ctxiPKcz(ptr noundef %i.cx, i32 noundef 3, ptr noundef nonnull @.str.27, i32 noundef %5, i32 noundef %i.cy)
+  call void (ptr, i32, ptr, ...) @_Z6pj_logP6pj_ctxiPKcz(ptr noundef %i.cx, i32 noundef 3, ptr noundef nonnull @.str.27, i32 noundef %.pre-phi, i32 noundef %i.cy)
   %.pre181 = load i16, ptr %i.i, align 2, !tbaa !229
   br label %bb.ar
 
-bb.ar:                                            ; preds = %bb.aq, %._crit_edge.a
-  %i.cz = phi i16 [ %.pre181, %._crit_edge.a ], [ %i.cj, %bb.aq ] ; 2 uses
+bb.ar:                                            ; preds = %._crit_edge.a, %4
+  %i.cz = phi i16 [ %.pre181, %._crit_edge.a ], [ %i.cj, %4 ] ; 2 uses
   %.not117171 = icmp ugt i16 %i.cz, 7
   br i1 %.not117171, label %.lr.ph, label %.loopexit
 

@@ -205,6 +205,7 @@ bb.a:
   %.pre = sext i32 %4 to i64
   %.pre32 = sext i32 %5 to i64
   %.pre34 = sext i32 %6 to i64
+  %.pre36 = sext i32 %13 to i64
   br label %bb.k
 
 bb.b:                                             ; preds = %bb.a
@@ -364,6 +365,7 @@ _ZNSt14_Function_baseD2Ev.exit30:                 ; preds = %bb.h, %bb.i
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !232
 
 bb.k:                                             ; preds = %._crit_edge, %bb.c
+  %.pre-phi37 = phi i64 [ %.pre36, %._crit_edge ], [ 1, %bb.c ]
   %.pre-phi35 = phi i64 [ %.pre34, %._crit_edge ], [ %i.ab, %bb.c ]
   %.pre-phi33 = phi i64 [ %.pre32, %._crit_edge ], [ %i.z, %bb.c ]
   %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ %i.y, %bb.c ]
@@ -373,9 +375,8 @@ bb.k:                                             ; preds = %._crit_edge, %bb.c
   %i.ca = sext i32 %9 to i64
   %i.cb = sext i32 %10 to i64
   %i.cc = sext i32 %12 to i64
-  %20 = sext i32 %13 to i64
   %i.cd = sext i32 %16 to i64
-  tail call void @_ZN2cv3dnn12cpu_baseline19fastGemmBatchKernelEmPKmS3_S3_mmmfPKcmmS5_mmfPcmm(i64 noundef %0, ptr noundef %i.bx, ptr noundef %i.by, ptr noundef %i.bz, i64 noundef %.pre-phi, i64 noundef %.pre-phi33, i64 noundef %.pre-phi35, float noundef %7, ptr noundef %i.n, i64 noundef %i.ca, i64 noundef %i.cb, ptr noundef %i.p, i64 noundef %i.cc, i64 noundef %20, float noundef %14, ptr noundef %i.r, i64 noundef %i.cd, i64 noundef 4)
+  tail call void @_ZN2cv3dnn12cpu_baseline19fastGemmBatchKernelEmPKmS3_S3_mmmfPKcmmS5_mmfPcmm(i64 noundef %0, ptr noundef %i.bx, ptr noundef %i.by, ptr noundef %i.bz, i64 noundef %.pre-phi, i64 noundef %.pre-phi33, i64 noundef %.pre-phi35, float noundef %7, ptr noundef %i.n, i64 noundef %i.ca, i64 noundef %i.cb, ptr noundef %i.p, i64 noundef %i.cc, i64 noundef %.pre-phi37, float noundef %14, ptr noundef %i.r, i64 noundef %i.cd, i64 noundef 4)
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph, %.preheader, %_ZNSt14_Function_baseD2Ev.exit, %bb.k

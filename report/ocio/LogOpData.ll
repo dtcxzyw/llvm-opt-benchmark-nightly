@@ -202,10 +202,14 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN16OpenColorIO_v2_59LogOpData8setValueENS_18LogAffineParameterERA3_Kd(ptr noundef nonnull align 8 dereferenceable(252) %0, i32 noundef %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  switch i32 %1, label %_ZNSt6vectorIdSaIdEE6resizeEm.exit18 [
+  switch i32 %1, label %._ZNSt6vectorIdSaIdEE6resizeEm.exit18_crit_edge [
     i32 4, label %bb.b
     i32 5, label %bb.i
   ]
+
+._ZNSt6vectorIdSaIdEE6resizeEm.exit18_crit_edge:  ; preds = %bb.a
+  %.pre = zext i32 %1 to i64
+  br label %_ZNSt6vectorIdSaIdEE6resizeEm.exit18
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
@@ -371,24 +375,24 @@ _ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i26:      ; preds = %bb.r
   store ptr %i.bl, ptr %i.bc, align 8, !tbaa !45
   br label %_ZNSt6vectorIdSaIdEE6resizeEm.exit18
 
-_ZNSt6vectorIdSaIdEE6resizeEm.exit18:             ; preds = %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i26, %bb.r, %bb.q, %bb.p, %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i17, %bb.h, %bb.g, %bb.f, %bb.i, %bb.a, %bb.b
+_ZNSt6vectorIdSaIdEE6resizeEm.exit18:             ; preds = %._ZNSt6vectorIdSaIdEE6resizeEm.exit18_crit_edge, %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i26, %bb.r, %bb.q, %bb.p, %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i17, %bb.h, %bb.g, %bb.f, %bb.i, %bb.b
+  %.pre-phi = phi i64 [ %.pre, %._ZNSt6vectorIdSaIdEE6resizeEm.exit18_crit_edge ], [ 5, %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i26 ], [ 5, %bb.r ], [ 5, %bb.q ], [ 5, %bb.p ], [ 4, %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i17 ], [ 4, %bb.h ], [ 4, %bb.g ], [ 4, %bb.f ], [ 5, %bb.i ], [ 4, %bb.b ] ; 3 uses
   %i.bm = load double, ptr %2, align 8, !tbaa !46
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 168
-  %3 = zext i32 %1 to i64                         ; 3 uses
   %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !43
-  %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.bo, i64 %3
+  %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.bo, i64 %.pre-phi
   store double %i.bm, ptr %i.bp, align 8, !tbaa !46
   %i.bq = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.br = load double, ptr %i.bq, align 8, !tbaa !46
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !43
-  %i.bu = getelementptr inbounds nuw [8 x i8], ptr %i.bt, i64 %3
+  %i.bu = getelementptr inbounds nuw [8 x i8], ptr %i.bt, i64 %.pre-phi
   store double %i.br, ptr %i.bu, align 8, !tbaa !46
   %i.bv = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.bw = load double, ptr %i.bv, align 8, !tbaa !46
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 216
   %i.by = load ptr, ptr %i.bx, align 8, !tbaa !43
-  %i.bz = getelementptr inbounds nuw [8 x i8], ptr %i.by, i64 %3
+  %i.bz = getelementptr inbounds nuw [8 x i8], ptr %i.by, i64 %.pre-phi
   store double %i.bw, ptr %i.bz, align 8, !tbaa !46
   ret void
 }

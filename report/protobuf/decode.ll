@@ -202,12 +202,16 @@ upb_WireReader_ReadVarint.exit:                   ; preds = %upb_EpsCopyInputStr
   %.0.i19 = phi ptr [ %i.by, %bb.o ], [ %i.ca, %upb_EpsCopyInputStream_HasErrorHandler.exit.i31 ] ; 5 uses
   %i.cd = getelementptr i8, ptr %.0.i27, i64 10
   %.val = load i8, ptr %i.cd, align 2, !tbaa !44  ; 2 uses
-  switch i8 %.val, label %_upb_Decoder_Munge.exit [
+  switch i8 %.val, label %upb_WireReader_ReadVarint.exit._upb_Decoder_Munge.exit_crit_edge [
     i8 14, label %bb.p
     i8 8, label %bb.u
     i8 17, label %bb.v
     i8 18, label %bb.w
   ]
+
+upb_WireReader_ReadVarint.exit._upb_Decoder_Munge.exit_crit_edge: ; preds = %upb_WireReader_ReadVarint.exit
+  %.pre302 = zext i8 %.val to i64
+  br label %_upb_Decoder_Munge.exit
 
 bb.p:                                             ; preds = %upb_WireReader_ReadVarint.exit
   %i.ce = getelementptr inbounds nuw i8, ptr %.0.i27, i64 8
@@ -297,10 +301,10 @@ bb.w:                                             ; preds = %upb_WireReader_Read
   %i.dy = trunc i64 %i.dx to i8
   br label %_upb_Decoder_Munge.exit
 
-_upb_Decoder_Munge.exit:                          ; preds = %.lr.ph.i, %.split, %upb_WireReader_ReadVarint.exit, %bb.w, %bb.v, %bb.u, %bb.t
-  %.sroa.0.0..sroa.0.0..sroa.0.0.180295 = phi i8 [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %.split ], [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %upb_WireReader_ReadVarint.exit ], [ %i.dy, %bb.w ], [ %i.dt, %bb.v ], [ %i.dn, %bb.u ], [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %bb.t ], [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %.lr.ph.i ]
-  %5 = zext i8 %.val to i64
-  %i.dz = getelementptr inbounds nuw i8, ptr @_upb_Decoder_GetVarintOp.kVarintOps, i64 %5
+_upb_Decoder_Munge.exit:                          ; preds = %.lr.ph.i, %.split, %upb_WireReader_ReadVarint.exit._upb_Decoder_Munge.exit_crit_edge, %bb.w, %bb.v, %bb.u, %bb.t
+  %.pre-phi = phi i64 [ %.pre302, %upb_WireReader_ReadVarint.exit._upb_Decoder_Munge.exit_crit_edge ], [ 14, %.split ], [ 18, %bb.w ], [ 17, %bb.v ], [ 8, %bb.u ], [ 14, %bb.t ], [ 14, %.lr.ph.i ]
+  %.sroa.0.0..sroa.0.0..sroa.0.0.180295 = phi i8 [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %upb_WireReader_ReadVarint.exit._upb_Decoder_Munge.exit_crit_edge ], [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %.split ], [ %i.dy, %bb.w ], [ %i.dt, %bb.v ], [ %i.dn, %bb.u ], [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %bb.t ], [ %.sroa.0.0..sroa.0.0..sroa.0.0.180296, %.lr.ph.i ]
+  %i.dz = getelementptr inbounds nuw i8, ptr @_upb_Decoder_GetVarintOp.kVarintOps, i64 %.pre-phi
   %i.ea = load i8, ptr %i.dz, align 1, !tbaa !37
   br label %_upb_Decoder_DecodeWireValue.exit
 

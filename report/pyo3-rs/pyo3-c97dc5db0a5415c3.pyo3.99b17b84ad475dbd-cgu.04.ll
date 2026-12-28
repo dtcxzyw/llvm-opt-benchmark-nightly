@@ -202,12 +202,16 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.n = icmp sgt i64 %i.g, 127
-  br i1 %i.n, label %bb.g, label %bb.f
+  br i1 %i.n, label %bb.g, label %._crit_edge
 
-bb.f:                                             ; preds = %.thread19, %bb.e
-  %2 = trunc nsw i64 %i.g to i8
+._crit_edge:                                      ; preds = %bb.e
+  %.pre = trunc nsw i64 %i.g to i8
+  br label %bb.f
+
+bb.f:                                             ; preds = %._crit_edge, %.thread19
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ -1, %.thread19 ]
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %2, ptr %i.o, align 1
+  store i8 %.pre-phi, ptr %i.o, align 1
   br label %bb.o
 
 bb.g:                                             ; preds = %bb.e, %bb.d
@@ -420,12 +424,16 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.n = icmp sgt i64 %i.g, 32767
-  br i1 %i.n, label %bb.g, label %bb.f
+  br i1 %i.n, label %bb.g, label %._crit_edge
 
-bb.f:                                             ; preds = %.thread18, %bb.e
-  %2 = trunc nsw i64 %i.g to i16
+._crit_edge:                                      ; preds = %bb.e
+  %.pre = trunc nsw i64 %i.g to i16
+  br label %bb.f
+
+bb.f:                                             ; preds = %._crit_edge, %.thread18
+  %.pre-phi = phi i16 [ %.pre, %._crit_edge ], [ -1, %.thread18 ]
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i16 %2, ptr %i.o, align 2
+  store i16 %.pre-phi, ptr %i.o, align 2
   br label %bb.o
 
 bb.g:                                             ; preds = %bb.e, %bb.d
@@ -828,12 +836,16 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.n = icmp sgt i64 %i.g, 2147483647
-  br i1 %i.n, label %bb.g, label %bb.f
+  br i1 %i.n, label %bb.g, label %._crit_edge
 
-bb.f:                                             ; preds = %.thread19, %bb.e
-  %2 = trunc nsw i64 %i.g to i32
+._crit_edge:                                      ; preds = %bb.e
+  %.pre = trunc nsw i64 %i.g to i32
+  br label %bb.f
+
+bb.f:                                             ; preds = %._crit_edge, %.thread19
+  %.pre-phi = phi i32 [ %.pre, %._crit_edge ], [ -1, %.thread19 ]
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %2, ptr %i.o, align 4
+  store i32 %.pre-phi, ptr %i.o, align 4
   br label %bb.o
 
 bb.g:                                             ; preds = %bb.e, %bb.d

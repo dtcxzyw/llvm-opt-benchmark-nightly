@@ -36,7 +36,11 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 32
   %i.i = load i32, ptr %i.h, align 4, !tbaa !67   ; 2 uses
   %i.j = icmp eq i32 %i.i, 2
-  br i1 %i.j, label %bb.b, label %bb.d
+  br i1 %i.j, label %bb.b, label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %bb.a
+  %.pre.i = sext i32 %i.i to i64
+  br label %bb.d
 
 bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %i.g, i64 36
@@ -50,11 +54,11 @@ bb.c:                                             ; preds = %bb.b
   %i.o = getelementptr i8, ptr %i.n, i64 376
   br label %b2GetContactSim.exit
 
-bb.d:                                             ; preds = %bb.b, %bb.a
+bb.d:                                             ; preds = %bb.b, %._crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre.i, %._crit_edge.i ], [ 2, %bb.b ]
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 1960
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !69
-  %3 = sext i32 %i.i to i64
-  %i.r = getelementptr inbounds [88 x i8], ptr %i.q, i64 %3
+  %i.r = getelementptr inbounds [88 x i8], ptr %i.q, i64 %.pre-phi.i
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 48
   br label %b2GetContactSim.exit
 
@@ -119,7 +123,11 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.b = load i32, ptr %i.a, align 4, !tbaa !67   ; 2 uses
   %i.c = icmp eq i32 %i.b, 2
-  br i1 %i.c, label %bb.b, label %bb.d
+  br i1 %i.c, label %bb.b, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.a
+  %.pre = sext i32 %i.b to i64
+  br label %bb.d
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 36
@@ -133,11 +141,11 @@ bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr i8, ptr %i.g, i64 376
   br label %bb.e
 
-bb.d:                                             ; preds = %bb.b, %bb.a
+bb.d:                                             ; preds = %._crit_edge, %bb.b
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ 2, %bb.b ]
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 1960
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !69
-  %2 = sext i32 %i.b to i64
-  %i.k = getelementptr inbounds [88 x i8], ptr %i.j, i64 %2
+  %i.k = getelementptr inbounds [88 x i8], ptr %i.j, i64 %.pre-phi
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 48
   br label %bb.e
 

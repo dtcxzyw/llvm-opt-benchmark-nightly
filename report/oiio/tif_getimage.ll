@@ -205,7 +205,11 @@ bb.ad:                                            ; preds = %bb.j
   %i.bk = icmp ne i32 %i.u, 3
   %or.cond3 = select i1 %i.bj, i1 true, i1 %i.bk
   %.pre = load i16, ptr %i.e, align 4, !tbaa !134 ; 2 uses
-  br i1 %or.cond3, label %bb.af, label %bb.ae
+  br i1 %or.cond3, label %._crit_edge, label %bb.ae
+
+._crit_edge:                                      ; preds = %bb.ad
+  %.pre75 = zext i16 %i.bi to i32
+  br label %bb.af
 
 bb.ae:                                            ; preds = %bb.ad
   switch i16 %.pre, label %bb.af [
@@ -213,10 +217,10 @@ bb.ae:                                            ; preds = %bb.ad
     i16 16, label %.thread74
   ]
 
-bb.af:                                            ; preds = %bb.ae, %bb.ad
-  %2 = zext i16 %i.bi to i32
+bb.af:                                            ; preds = %._crit_edge, %bb.ae
+  %.pre-phi = phi i32 [ %.pre75, %._crit_edge ], [ 3, %bb.ae ]
   %i.bl = zext i16 %.pre to i32
-  %i.bm = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %1, i64 noundef 1024, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.5, i32 noundef %2, ptr noundef nonnull @.str.17, i32 noundef %i.u, ptr noundef nonnull @.str.19, i32 noundef %i.bl) #11 ; 0 uses
+  %i.bm = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %1, i64 noundef 1024, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.5, i32 noundef %.pre-phi, ptr noundef nonnull @.str.17, i32 noundef %i.u, ptr noundef nonnull @.str.19, i32 noundef %i.bl) #11 ; 0 uses
   br label %.thread74
 
 bb.ag:                                            ; preds = %bb.j

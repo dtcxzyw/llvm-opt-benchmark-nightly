@@ -201,7 +201,11 @@ bb.e:                                             ; preds = %strip_quotes.exit
   %i.p = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.q = icmp ne ptr %i.p, null
   %or.cond = select i1 %i.o, i1 %i.q, i1 false
-  br i1 %or.cond, label %bb.f, label %bb.h
+  br i1 %or.cond, label %bb.f, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.e
+  %.pre = trunc i64 %i.n to i32
+  br label %bb.h
 
 bb.f:                                             ; preds = %bb.e
   %i.r = load i8, ptr %i.p, align 1
@@ -213,11 +217,11 @@ bb.g:                                             ; preds = %bb.f
   call void @slurm_xfree(ptr noundef nonnull %i.b) #10
   br label %bb.i
 
-bb.h:                                             ; preds = %bb.f, %bb.e
+bb.h:                                             ; preds = %._crit_edge, %bb.f
+  %.pre-phi = phi i32 [ %.pre, %._crit_edge ], [ 0, %bb.f ]
   call void @slurm_xfree(ptr noundef nonnull %i.b) #10
   %i.t = icmp slt i64 %i.n, 0
-  %3 = trunc i64 %i.n to i32
-  %storemerge = select i1 %i.t, i32 -1, i32 %3
+  %storemerge = select i1 %i.t, i32 -1, i32 %.pre-phi
   store i32 %storemerge, ptr %1, align 4
   br label %bb.i
 

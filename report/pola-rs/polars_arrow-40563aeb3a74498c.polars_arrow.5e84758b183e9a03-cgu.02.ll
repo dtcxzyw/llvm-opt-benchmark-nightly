@@ -205,10 +205,14 @@ _RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12po
   store i64 %i.h, ptr %i.b, align 8, !dbg !29221, !alias.scope !29191
   tail call void @llvm.experimental.noalias.scope.decl(metadata !29193), !dbg !29222
   %i.i = icmp ult i64 %3, 2147483648, !dbg !29223
-  br i1 %i.i, label %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i, label %bb.l, !dbg !29224
+  br i1 %i.i, label %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i, label %bb.l, !dbg !29224
 
-_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i: ; preds = %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.i, %bb.b
-  %4 = trunc nuw nsw i64 %3 to i32, !dbg !29223
+_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i: ; preds = %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.i
+  %.pre.i = trunc nuw nsw i64 %3 to i32, !dbg !29223
+  br label %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i, !dbg !29224
+
+_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i: ; preds = %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i, %bb.b
+  %.pre-phi.i = phi i32 [ %.pre.i, %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i ], [ 0, %bb.b ], !dbg !29223
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !29225 ; 2 uses
   %i.k = load i64, ptr %i.j, align 8, !dbg !29225, !alias.scope !29194, !noundef !904 ; 5 uses
   %.not.i3.i = icmp ne i64 %i.k, 0, !dbg !29226
@@ -219,7 +223,7 @@ _RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12po
   %i.o = getelementptr i8, ptr %i.n, i64 -4, !dbg !29228 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.o) ], !dbg !29229
   %.sroa.035.0.val.i.i = load i32, ptr %i.o, align 4, !dbg !29230, !noalias !29195, !noundef !904
-  %i.p = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.sroa.035.0.val.i.i, i32 %4), !dbg !29231 ; 2 uses
+  %i.p = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.sroa.035.0.val.i.i, i32 %.pre-phi.i), !dbg !29231 ; 2 uses
   %i.q = extractvalue { i32, i1 } %i.p, 1, !dbg !29231
   %i.r = extractvalue { i32, i1 } %i.p, 0, !dbg !29231
   br i1 %i.q, label %bb.l, label %bb.c, !dbg !29232
@@ -422,10 +426,14 @@ _RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12po
   store i64 %i.j, ptr %i.d, align 8, !dbg !29563, !alias.scope !29529
   tail call void @llvm.experimental.noalias.scope.decl(metadata !29531), !dbg !29564
   %i.k = icmp samesign ult i64 %3, 2147483648, !dbg !29565
-  br i1 %i.k, label %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i, label %bb.s, !dbg !29566
+  br i1 %i.k, label %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i, label %bb.s, !dbg !29566
 
-_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i: ; preds = %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.i, %bb.b
-  %4 = trunc nuw nsw i64 %3 to i32, !dbg !29565
+_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i: ; preds = %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.i
+  %.pre.i = trunc nuw nsw i64 %3 to i32, !dbg !29565
+  br label %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i, !dbg !29566
+
+_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit.thread.i: ; preds = %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i, %bb.b
+  %.pre-phi.i = phi i32 [ %.pre.i, %_RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12polars_arrow.exit._crit_edge.i ], [ 0, %bb.b ], !dbg !29565
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !29567 ; 2 uses
   %i.m = load i64, ptr %i.l, align 8, !dbg !29567, !alias.scope !29532, !noundef !904 ; 5 uses
   %.not.i3.i = icmp ne i64 %i.m, 0, !dbg !29568
@@ -436,7 +444,7 @@ _RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VechE15append_elementsCs8774dFTUdNv_12po
   %i.q = getelementptr i8, ptr %i.p, i64 -4, !dbg !29570 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.q) ], !dbg !29571
   %.sroa.035.0.val.i.i = load i32, ptr %i.q, align 4, !dbg !29572, !noalias !29533, !noundef !904
-  %i.r = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.sroa.035.0.val.i.i, i32 %4), !dbg !29573 ; 2 uses
+  %i.r = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.sroa.035.0.val.i.i, i32 %.pre-phi.i), !dbg !29573 ; 2 uses
   %i.s = extractvalue { i32, i1 } %i.r, 1, !dbg !29573
   %i.t = extractvalue { i32, i1 } %i.r, 0, !dbg !29573
   br i1 %i.s, label %bb.s, label %bb.c, !dbg !29574

@@ -202,24 +202,27 @@ bb.hd:                                            ; preds = %bb.hc
 
 .noexc321.i:                                      ; preds = %bb.hd
   %i.pn = load i64, ptr %i.h, align 8, !range !531, !noalias !475, !noundef !6
-  %.not.i.i.i = icmp eq i64 %i.pn, -1             ; 2 uses
+  %.not.i.i.i = icmp eq i64 %i.pn, -1
+  br i1 %.not.i.i.i, label %._crit_edge.i.i.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i
+
+._crit_edge.i.i.i:                                ; preds = %.noexc321.i
   %4 = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %5 = load i64, ptr %4, align 8, !noalias !475
-  br i1 %.not.i.i.i, label %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i
+  br label %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i: ; preds = %.noexc321.i
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCsk3XirTAC5q0_8sys_info5ErrorECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.h)
           to label %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i unwind label %bb.gt, !noalias !493
 
-_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i, %.noexc321.i
-  %.sroa.5.0.i.i.i.a = phi i64 [ %5, %.noexc321.i ], [ undef, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i ]
+_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i, %._crit_edge.i.i.i
+  %.sroa.5.0.i.i.i.a = phi i64 [ 1, %._crit_edge.i.i.i ], [ 0, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i ]
+  %.sroa.5.0.i.i.i = phi i64 [ %5, %._crit_edge.i.i.i ], [ undef, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsk3XirTAC5q0_8sys_info8DiskInfoNtBZ_5ErrorEECsl8OoimOLbh_6qdrant.exit.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !475
-  %..i.i.i = zext i1 %.not.i.i.i to i64
   br label %bb.he
 
 bb.he:                                            ; preds = %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i, %bb.hc
-  %.pn.i.i = phi i64 [ %..i.i.i, %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i ], [ 1, %bb.hc ]
-  %.pn2.i.i = phi i64 [ %.sroa.5.0.i.i.i.a, %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i ], [ %i.pm, %bb.hc ]
+  %.pn.i.i = phi i64 [ %.sroa.5.0.i.i.i.a, %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i ], [ 1, %bb.hc ]
+  %.pn2.i.i = phi i64 [ %.sroa.5.0.i.i.i, %_RNCNvNtNtNtCsl8OoimOLbh_6qdrant6common13telemetry_ops13app_telemetry15get_system_datas_0B9_.exit.i.i ], [ %i.pm, %bb.hc ]
   %i.po = load ptr, ptr %i.kv, align 8, !noalias !475, !nonnull !6, !noundef !6
   %i.pp = load i64, ptr %i.kw, align 8, !noalias !475, !noundef !6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !475

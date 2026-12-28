@@ -204,13 +204,14 @@ bb.r:                                             ; preds = %bb.q
   br label %bb.t
 
 bb.s:                                             ; preds = %bb.q
-  %i.aw = zext i16 %i.as to i64
+  %i.aw = zext i16 %i.as to i64                   ; 2 uses
   %.not36 = icmp eq i64 %i.au, %i.aw
   br i1 %.not36, label %bb.t, label %psa_crypto_local_input_alloc.exit.thread63
 
 bb.t:                                             ; preds = %bb.s, %bb.r
   %i.ax = phi i16 [ %i.as, %bb.s ], [ %i.av, %bb.r ]
-  %i.ay = icmp ugt i64 %i.au, 65528
+  %4 = phi i64 [ %i.aw, %bb.s ], [ %i.au, %bb.r ]
+  %i.ay = icmp ugt i64 %4, 65528
   br i1 %i.ay, label %psa_crypto_local_input_alloc.exit.thread63, label %bb.u
 
 bb.u:                                             ; preds = %bb.t

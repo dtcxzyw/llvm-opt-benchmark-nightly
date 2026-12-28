@@ -205,7 +205,11 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t
   %i.by = icmp eq i8 %i.bw, 0
-  br i1 %i.by, label %bb.v, label %bb.w
+  br i1 %i.by, label %bb.v, label %._crit_edge.i.i.i
+
+._crit_edge.i.i.i:                                ; preds = %bb.u
+  %.pre.i.i.i = zext nneg i8 %i.bw to i64
+  br label %bb.w
 
 bb.v:                                             ; preds = %bb.u
   %i.bz = getelementptr inbounds nuw i8, ptr %i.bq, i64 20
@@ -213,9 +217,9 @@ bb.v:                                             ; preds = %bb.u
   %i.cb = icmp sgt i32 %i.ca, 1
   br i1 %i.cb, label %map_position_value.exit.i.i, label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %bb.u
-  %8 = zext nneg i8 %i.bw to i64
-  %i.cc = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %8
+bb.w:                                             ; preds = %bb.v, %._crit_edge.i.i.i
+  %.pre-phi.i.i.i = phi i64 [ %.pre.i.i.i, %._crit_edge.i.i.i ], [ 0, %bb.v ]
+  %i.cc = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %.pre-phi.i.i.i
   %i.cd = load i16, ptr %i.cc, align 2, !tbaa !64
   %i.ce = sext i16 %i.cd to i32
   br label %map_position_value.exit.i.i
@@ -229,7 +233,11 @@ map_position_value.exit.i.i:                      ; preds = %bb.w, %bb.v, %bb.t
 
 bb.x:                                             ; preds = %map_position_value.exit.i.i
   %i.ci = icmp eq i8 %i.cg, 0
-  br i1 %i.ci, label %bb.y, label %bb.z
+  br i1 %i.ci, label %bb.y, label %._crit_edge.i29.i.i
+
+._crit_edge.i29.i.i:                              ; preds = %bb.x
+  %.pre.i30.i.i = zext nneg i8 %i.cg to i64
+  br label %bb.z
 
 bb.y:                                             ; preds = %bb.x
   %i.cj = getelementptr inbounds nuw i8, ptr %i.bq, i64 20
@@ -237,9 +245,9 @@ bb.y:                                             ; preds = %bb.x
   %i.cl = icmp sgt i32 %i.ck, 1
   br i1 %i.cl, label %map_position_value.exit29.i.i, label %bb.z
 
-bb.z:                                             ; preds = %bb.y, %bb.x
-  %9 = zext nneg i8 %i.cg to i64
-  %i.cm = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %9
+bb.z:                                             ; preds = %bb.y, %._crit_edge.i29.i.i
+  %.pre-phi.i31.i.i = phi i64 [ %.pre.i30.i.i, %._crit_edge.i29.i.i ], [ 0, %bb.y ]
+  %i.cm = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %.pre-phi.i31.i.i
   %i.cn = load i16, ptr %i.cm, align 2, !tbaa !64
   %i.co = sext i16 %i.cn to i32
   br label %map_position_value.exit29.i.i
@@ -642,7 +650,11 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.l = icmp eq i8 %i.j, 0
-  br i1 %i.l, label %bb.f, label %bb.g
+  br i1 %i.l, label %bb.f, label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %bb.e
+  %.pre.i = zext nneg i8 %i.j to i64
+  br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 20
@@ -650,9 +662,9 @@ bb.f:                                             ; preds = %bb.e
   %i.o = icmp sgt i32 %i.n, 1
   br i1 %i.o, label %map_position_value.exit, label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %bb.e
-  %3 = zext nneg i8 %i.j to i64
-  %i.p = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %3
+bb.g:                                             ; preds = %bb.f, %._crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre.i, %._crit_edge.i ], [ 0, %bb.f ]
+  %i.p = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %.pre-phi.i
   %i.q = load i16, ptr %i.p, align 2, !tbaa !64
   %i.r = sext i16 %i.q to i32
   br label %map_position_value.exit
@@ -666,7 +678,11 @@ map_position_value.exit:                          ; preds = %bb.d, %bb.f, %bb.g
 
 bb.h:                                             ; preds = %map_position_value.exit
   %i.v = icmp eq i8 %i.t, 0
-  br i1 %i.v, label %bb.i, label %bb.j
+  br i1 %i.v, label %bb.i, label %._crit_edge.i29
+
+._crit_edge.i29:                                  ; preds = %bb.h
+  %.pre.i30 = zext nneg i8 %i.t to i64
+  br label %bb.j
 
 bb.i:                                             ; preds = %bb.h
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 20
@@ -674,9 +690,9 @@ bb.i:                                             ; preds = %bb.h
   %i.y = icmp sgt i32 %i.x, 1
   br i1 %i.y, label %map_position_value.exit29, label %bb.j
 
-bb.j:                                             ; preds = %bb.i, %bb.h
-  %4 = zext nneg i8 %i.t to i64
-  %i.z = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %4
+bb.j:                                             ; preds = %bb.i, %._crit_edge.i29
+  %.pre-phi.i31 = phi i64 [ %.pre.i30, %._crit_edge.i29 ], [ 0, %bb.i ]
+  %i.z = getelementptr inbounds nuw [2 x i8], ptr @map_position_value.Vals, i64 %.pre-phi.i31
   %i.aa = load i16, ptr %i.z, align 2, !tbaa !64
   %i.ab = sext i16 %i.aa to i32
   br label %map_position_value.exit29

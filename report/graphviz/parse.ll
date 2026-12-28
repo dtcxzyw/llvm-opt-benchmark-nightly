@@ -204,7 +204,11 @@ bb.h:                                             ; preds = %bb.g, %.lr.ph.i
 
 bb.i:                                             ; preds = %bb.h
   %i.r = icmp eq i32 %.0.i, 10
-  br i1 %i.r, label %bb.j, label %bb.k
+  br i1 %i.r, label %bb.j, label %._crit_edge20.i
+
+._crit_edge20.i:                                  ; preds = %bb.i
+  %.pre.i = trunc i32 %.0.i to i8
+  br label %bb.k
 
 bb.j:                                             ; preds = %bb.i
   %i.s = load i32, ptr @lineno, align 4, !tbaa !8
@@ -212,9 +216,9 @@ bb.j:                                             ; preds = %bb.i
   store i32 %i.t, ptr @lineno, align 4, !tbaa !8
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.j, %bb.i
-  %4 = trunc i32 %.0.i to i8
-  tail call fastcc void @agxbputc(ptr noundef nonnull %1, i8 noundef signext %4)
+bb.k:                                             ; preds = %bb.j, %._crit_edge20.i
+  %.pre-phi.i = phi i8 [ %.pre.i, %._crit_edge20.i ], [ 10, %bb.j ]
+  tail call fastcc void @agxbputc(ptr noundef nonnull %1, i8 noundef signext %.pre-phi.i)
   %i.u = tail call i32 @getc(ptr noundef nonnull %0) ; 2 uses
   %.not.i = icmp eq i32 %i.u, %i.f
   br i1 %.not.i, label %.sink.split, label %.lr.ph.i, !llvm.loop !45

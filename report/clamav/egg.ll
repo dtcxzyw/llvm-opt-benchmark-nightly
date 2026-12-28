@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %._crit_edge
 
 bb.k:                                             ; preds = %bb.j, %._crit_edge
   %i.aj = phi i32 [ %.pre108, %bb.j ], [ %i.ag, %._crit_edge ]
-  %i.ak = zext i32 %i.ai to i64
+  %i.ak = zext i32 %i.ai to i64                   ; 2 uses
   %i.al = zext i32 %i.aj to i64
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.55, i64 noundef %i.ak, i64 noundef %1, i64 noundef %i.al) #13
   br label %.thread74.thread90
@@ -224,16 +224,20 @@ bb.n:                                             ; preds = %bb.l
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   %i.ap = icmp eq i32 %i.ai, 0
-  br i1 %i.ap, label %bb.p, label %.thread74.thread90
+  br i1 %i.ap, label %bb.p, label %..thread74.thread90_crit_edge
+
+..thread74.thread90_crit_edge:                    ; preds = %bb.o
+  %.pre109 = zext i32 %i.ai to i64
+  br label %.thread74.thread90
 
 bb.p:                                             ; preds = %bb.o
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.58) #13
   br label %.thread74.thread90
 
-.thread74.thread90:                               ; preds = %bb.k, %bb.p, %bb.o
+.thread74.thread90:                               ; preds = %..thread74.thread90_crit_edge, %bb.k, %bb.p
+  %.pre-phi = phi i64 [ %.pre109, %..thread74.thread90_crit_edge ], [ %i.ak, %bb.k ], [ 0, %bb.p ]
   store ptr %.050.lcssa, ptr %2, align 8, !tbaa !31
-  %5 = zext i32 %i.ai to i64
-  store i64 %5, ptr %3, align 8, !tbaa !32
+  store i64 %.pre-phi, ptr %3, align 8, !tbaa !32
   %i.aq = call i32 @inflateEnd(ptr noundef nonnull %4) #13 ; 0 uses
   br label %.thread74.thread
 

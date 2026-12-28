@@ -205,12 +205,16 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #7
   %i.fq = icmp sgt i32 %.087.i, 0
-  br i1 %i.fq, label %.lr.ph236.i, label %._crit_edge.i
+  br i1 %i.fq, label %..lr.ph236.i_crit_edge, label %._crit_edge.i
 
-.lr.ph236.i:                                      ; preds = %bb.g, %.thread.i
+..lr.ph236.i_crit_edge:                           ; preds = %bb.g
+  %.pre1773 = zext nneg i32 %.087.i to i64
+  br label %.lr.ph236.i
+
+.lr.ph236.i:                                      ; preds = %..lr.ph236.i_crit_edge, %.thread.i
+  %wide.trip.count.i.pre-phi = phi i64 [ %.pre1773, %..lr.ph236.i_crit_edge ], [ 256, %.thread.i ]
   %i.fr = getelementptr inbounds nuw i8, ptr %2, i64 160
   %i.fs = load i32, ptr %i.fr, align 8, !tbaa !113 ; 3 uses
-  %wide.trip.count.i = zext nneg i32 %.087.i to i64
   br label %bb.h
 
 ._crit_edge.i:                                    ; preds = %.critedge.i, %bb.g
@@ -261,7 +265,7 @@ bb.l:                                             ; preds = %bb.k
 .critedge.i:                                      ; preds = %bb.j, %bb.l, %bb.k, %bb.h
   %.1232.i = phi i32 [ %i.gg, %bb.l ], [ %i.gg, %bb.k ], [ %.088235.i, %bb.h ], [ %i.fs, %bb.j ]
   %indvars.iv.next244.i = add nuw nsw i64 %indvars.iv243.i, 1 ; 2 uses
-  %exitcond246.not.i = icmp eq i64 %indvars.iv.next244.i, %wide.trip.count.i
+  %exitcond246.not.i = icmp eq i64 %indvars.iv.next244.i, %wide.trip.count.i.pre-phi
   br i1 %exitcond246.not.i, label %._crit_edge.i, label %bb.h, !llvm.loop !16
 
 bb.m:                                             ; preds = %._crit_edge.i

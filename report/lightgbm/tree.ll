@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   %.022 = phi i64 [ %i.n, %bb.c ], [ %2, %bb.b ], [ %2, %bb.a ] ; 6 uses
   %i.o = load i64, ptr %3, align 8, !tbaa !299
   %i.p = and i64 %i.o, 7
-  %i.q = icmp eq i64 %i.p, 1                      ; 2 uses
+  %i.q = icmp eq i64 %i.p, 1
   br i1 %i.q, label %.thread, label %bb.e
 
 .thread:                                          ; preds = %bb.d
@@ -429,11 +429,11 @@ _ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit: ; preds = %b
   br label %bb.k
 
 bb.k:                                             ; preds = %.thread, %bb.e, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit
-  %.133 = phi i64 [ %.022, %bb.e ], [ %.022, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ], [ %i.z, %.thread ] ; 2 uses
-  %.0.a = phi i64 [ 0, %bb.e ], [ %i.ci, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ], [ %.mux32, %.thread ]
-  %8 = zext i1 %i.q to i8
+  %.pre-phi = phi i8 [ 1, %.thread ], [ 0, %bb.e ], [ 0, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ]
+  %.0.a = phi i64 [ %i.z, %.thread ], [ %.022, %bb.e ], [ %.022, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ] ; 2 uses
+  %.0 = phi i64 [ %.mux32, %.thread ], [ 0, %bb.e ], [ %i.ci, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #12
-  store i8 %8, ptr %7, align 8, !tbaa !415
+  store i8 %.pre-phi, ptr %7, align 8, !tbaa !415
   %i.cj = getelementptr inbounds nuw i8, ptr %7, i64 8
   store ptr %1, ptr %i.cj, align 8, !tbaa !280
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
@@ -441,8 +441,8 @@ bb.k:                                             ; preds = %.thread, %bb.e, %_Z
   %i.ck = getelementptr inbounds nuw i8, ptr %7, i64 24
   store ptr %1, ptr %i.ck, align 8, !tbaa !416
   %i.cl = getelementptr inbounds nuw i8, ptr %7, i64 32
-  store i64 %.133, ptr %i.cl, align 8, !tbaa !417
-  %i.cm = call ptr @_ZN3fmt3v116detail12write_paddedIcLNS0_5alignE1ENS0_14basic_appenderIcEEZNS1_5writeIcS5_EET0_S7_NS0_17basic_string_viewIT_EERKNS0_12format_specsEEUlS5_E_EET1_SF_SD_mmOT2_(ptr %0, ptr noundef nonnull align 8 dereferenceable(20) %3, i64 noundef %.133, i64 noundef %.0.a, ptr noundef nonnull align 8 dereferenceable(40) %7)
+  store i64 %.0.a, ptr %i.cl, align 8, !tbaa !417
+  %i.cm = call ptr @_ZN3fmt3v116detail12write_paddedIcLNS0_5alignE1ENS0_14basic_appenderIcEEZNS1_5writeIcS5_EET0_S7_NS0_17basic_string_viewIT_EERKNS0_12format_specsEEUlS5_E_EET1_SF_SD_mmOT2_(ptr %0, ptr noundef nonnull align 8 dereferenceable(20) %3, i64 noundef %.0.a, i64 noundef %.0, ptr noundef nonnull align 8 dereferenceable(40) %7)
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #12
   ret ptr %i.cm
 }
@@ -845,6 +845,7 @@ bb.b:                                             ; preds = %tailrecurse
 bb.c:                                             ; preds = %bb.b
   %.idx = shl nuw nsw i64 %i.m, 5
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.n, ptr align 8 %.tr99, i64 %.idx, i1 false)
+  %.pre122 = zext nneg i32 %.tr98 to i64
   br label %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -852,6 +853,7 @@ bb.d:                                             ; preds = %bb.b
   br label %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit
 
 _ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit: ; preds = %bb.d, %bb.c
+  %.pre-phi = phi i64 [ 1, %bb.d ], [ %.pre122, %bb.c ]
   %i.p = getelementptr inbounds nuw [32 x i8], ptr %i.n, i64 %i.m ; 4 uses
   store i32 %.tr102, ptr %i.p, align 8, !tbaa !442
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8
@@ -862,14 +864,13 @@ _ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit: ; preds = %bb.d, %
   store double 0.000000e+00, ptr %i.s, align 8, !tbaa !445
   %i.t = add nuw nsw i32 %.tr98, 1
   %i.u = uitofp nneg i32 %i.t to double
-  %9 = zext nneg i32 %.tr98 to i64
   %i.v = insertelement <2 x double> poison, double %i.u, i64 0
   %i.w = shufflevector <2 x double> %i.v, <2 x double> poison, <2 x i32> zeroinitializer
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.e, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit
   %i.x = phi double [ 0.000000e+00, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit ], [ %i.ar, %bb.e ]
-  %indvars.iv.i = phi i64 [ %9, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit ], [ %indvars.iv.next.i, %bb.e ] ; 4 uses
+  %indvars.iv.i = phi i64 [ %.pre-phi, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit ], [ %indvars.iv.next.i, %bb.e ] ; 4 uses
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 3 uses
   %i.y = getelementptr inbounds nuw [32 x i8], ptr %i.n, i64 %indvars.iv.next.i
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 24 ; 2 uses
@@ -1272,6 +1273,7 @@ bb.b:                                             ; preds = %tailrecurse
 bb.c:                                             ; preds = %bb.b
   %.idx = shl nuw nsw i64 %i.p, 5
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.q, ptr align 8 %.tr125, i64 %.idx, i1 false)
+  %.pre203 = zext nneg i32 %.tr124 to i64
   br label %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -1279,6 +1281,7 @@ bb.d:                                             ; preds = %bb.b
   br label %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit
 
 _ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit: ; preds = %bb.d, %bb.c
+  %.pre-phi = phi i64 [ 1, %bb.d ], [ %.pre203, %bb.c ]
   %i.s = getelementptr inbounds nuw [32 x i8], ptr %i.q, i64 %i.p ; 4 uses
   store i32 %.tr128, ptr %i.s, align 8, !tbaa !442
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 8
@@ -1289,14 +1292,13 @@ _ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit: ; preds = %bb.d, %
   store double 0.000000e+00, ptr %i.v, align 8, !tbaa !445
   %i.w = add nuw nsw i32 %.tr124, 1
   %i.x = uitofp nneg i32 %i.w to double
-  %9 = zext nneg i32 %.tr124 to i64
   %i.y = insertelement <2 x double> poison, double %i.x, i64 0
   %i.z = shufflevector <2 x double> %i.y, <2 x double> poison, <2 x i32> zeroinitializer
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.e, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit
   %i.aa = phi double [ 0.000000e+00, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit ], [ %i.au, %bb.e ]
-  %indvars.iv.i = phi i64 [ %9, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit ], [ %indvars.iv.next.i, %bb.e ] ; 4 uses
+  %indvars.iv.i = phi i64 [ %.pre-phi, %_ZSt4copyIPN8LightGBM4Tree11PathElementES3_ET0_T_S5_S4_.exit ], [ %indvars.iv.next.i, %bb.e ] ; 4 uses
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 3 uses
   %i.ab = getelementptr inbounds nuw [32 x i8], ptr %i.q, i64 %indvars.iv.next.i
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 24 ; 2 uses
@@ -1699,7 +1701,11 @@ _ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.e
 
 _ZNSt6vectorIiSaIiEE6resizeEm.exit:               ; preds = %tailrecurse
   %i.s = icmp slt i32 %.tr8, 0
-  br i1 %i.s, label %bb.f, label %_ZNSt6vectorIiSaIiEE6resizeEm.exit.thread
+  br i1 %i.s, label %bb.f, label %_ZNSt6vectorIiSaIiEE6resizeEm.exit._ZNSt6vectorIiSaIiEE6resizeEm.exit.thread_crit_edge
+
+_ZNSt6vectorIiSaIiEE6resizeEm.exit._ZNSt6vectorIiSaIiEE6resizeEm.exit.thread_crit_edge: ; preds = %_ZNSt6vectorIiSaIiEE6resizeEm.exit
+  %.pre = zext nneg i32 %.tr8 to i64
+  br label %_ZNSt6vectorIiSaIiEE6resizeEm.exit.thread
 
 bb.f:                                             ; preds = %_ZNSt6vectorIiSaIiEE6resizeEm.exit
   %i.t = xor i32 %.tr8, -1
@@ -1709,15 +1715,15 @@ bb.f:                                             ; preds = %_ZNSt6vectorIiSaIiE
   store i32 %.tr9, ptr %i.w, align 4, !tbaa !90
   ret void
 
-_ZNSt6vectorIiSaIiEE6resizeEm.exit.thread:        ; preds = %bb.c, %bb.d, %bb.e, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i, %_ZNSt6vectorIiSaIiEE6resizeEm.exit
-  %3 = zext nneg i32 %.tr8 to i64                 ; 2 uses
+_ZNSt6vectorIiSaIiEE6resizeEm.exit.thread:        ; preds = %_ZNSt6vectorIiSaIiEE6resizeEm.exit._ZNSt6vectorIiSaIiEE6resizeEm.exit.thread_crit_edge, %bb.c, %bb.d, %bb.e, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i
+  %.pre-phi = phi i64 [ %.pre, %_ZNSt6vectorIiSaIiEE6resizeEm.exit._ZNSt6vectorIiSaIiEE6resizeEm.exit.thread_crit_edge ], [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.e ], [ 0, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 2 uses
   %i.x = load ptr, ptr %i.d, align 8, !tbaa !64
-  %i.y = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %3
+  %i.y = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %.pre-phi
   %i.z = load i32, ptr %i.y, align 4, !tbaa !90
   %i.aa = add nsw i32 %.tr9, 1                    ; 2 uses
   tail call void @_ZN8LightGBM4Tree19RecomputeLeafDepthsEii(ptr noundef nonnull align 8 dereferenceable(648) %0, i32 noundef %i.z, i32 noundef %i.aa)
   %i.ab = load ptr, ptr %i.e, align 8, !tbaa !64
-  %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.ab, i64 %3
+  %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.ab, i64 %.pre-phi
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !90
   br label %tailrecurse
 }

@@ -204,15 +204,19 @@ bb.as:                                            ; preds = %bb.ar
 bb.at:                                            ; preds = %bb.ap
   %i.ey = icmp eq i8 %i.en, 35
   %or.cond = select i1 %i.ey, i1 %.067368, i1 false
-  br i1 %or.cond, label %.loopexit337, label %.thread
+  br i1 %or.cond, label %.loopexit337, label %._crit_edge415
+
+._crit_edge415:                                   ; preds = %bb.at
+  %.pre416 = sext i8 %i.en to i32
+  br label %.thread
 
 bb.au:                                            ; preds = %bb.aq
   invoke fastcc void @"_ZZN9V3Options13parseOptsFileEP8FileLineRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbENK3$_0clEPKc"(ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull %.065369)
           to label %bb.ax unwind label %.loopexit.split-lp340.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-.thread:                                          ; preds = %bb.aq, %bb.ar, %bb.at
-  %18 = sext i8 %i.en to i32
-  %i.ez = call i32 @isspace(i32 noundef %18) #35
+.thread:                                          ; preds = %bb.aq, %bb.ar, %._crit_edge415
+  %.pre-phi = phi i32 [ %.pre416, %._crit_edge415 ], [ 47, %bb.aq ], [ 47, %bb.ar ]
+  %i.ez = call i32 @isspace(i32 noundef %.pre-phi) #35
   %.not115 = icmp ne i32 %i.ez, 0
   %spec.select127 = select i1 %.not115, i1 %.067368, i1 false ; 2 uses
   %i.fa = load i8, ptr %i.d, align 1, !tbaa !35, !range !86, !noundef !87
@@ -615,7 +619,7 @@ bb.d:                                             ; preds = %bb.a
 define internal void @"_ZNSt17_Function_handlerIFvbEZN9V3Options13parseOptsListEP8FileLineRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiPPcE4$_41E9_M_invokeERKSt9_Any_dataOb"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 1 captures(none) dereferenceable(1) %1) #29 align 2 {
 bb.a:
   %.val = load ptr, ptr %0, align 8, !tbaa !1096  ; 3 uses
-  %.val2 = load i8, ptr %1, align 1, !tbaa !35, !range !86, !noundef !87 ; 2 uses
+  %.val2 = load i8, ptr %1, align 1, !tbaa !35, !range !86, !noundef !87
   %i.a = trunc nuw i8 %.val2 to i1
   br i1 %i.a, label %bb.b, label %"_ZSt10__invoke_rIvRZN9V3Options13parseOptsListEP8FileLineRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiPPcE4$_41JbEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESG_E4typeEOSH_DpOSI_.exit"
 
@@ -627,8 +631,9 @@ bb.b:                                             ; preds = %bb.a
   br label %"_ZSt10__invoke_rIvRZN9V3Options13parseOptsListEP8FileLineRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiPPcE4$_41JbEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESG_E4typeEOSH_DpOSI_.exit"
 
 "_ZSt10__invoke_rIvRZN9V3Options13parseOptsListEP8FileLineRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiPPcE4$_41JbEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESG_E4typeEOSH_DpOSI_.exit": ; preds = %bb.a, %bb.b
+  %.pre-phi.i.i.i = phi i8 [ 1, %bb.b ], [ 0, %bb.a ]
   %i.d = getelementptr inbounds nuw i8, ptr %.val, i64 752
-  store i8 %.val2, ptr %i.d, align 8, !tbaa !192
+  store i8 %.pre-phi.i.i.i, ptr %i.d, align 8, !tbaa !192
   ret void
 }
 

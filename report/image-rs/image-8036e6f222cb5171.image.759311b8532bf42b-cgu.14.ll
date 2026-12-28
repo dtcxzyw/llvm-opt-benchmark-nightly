@@ -205,10 +205,14 @@ bb.as:                                            ; preds = %bb.ap
   br label %bb.an
 
 bb.at:                                            ; preds = %bb.aq
-  switch i8 %i.dz, label %bb.aw [
+  switch i8 %i.dz, label %._crit_edge498 [
     i8 1, label %bb.au
     i8 4, label %bb.av
   ]
+
+._crit_edge498:                                   ; preds = %bb.at
+  %.pre = zext i8 %i.dz to i64
+  br label %bb.aw
 
 .split:                                           ; preds = %bb.aq
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.473)
@@ -241,13 +245,13 @@ bb.av:                                            ; preds = %bb.at
   %i.eq = icmp eq i32 %i.ep, 2
   br i1 %i.eq, label %bb.ax, label %bb.aw
 
-bb.aw:                                            ; preds = %bb.au, %bb.av, %bb.at, %bb.ax
+bb.aw:                                            ; preds = %._crit_edge498, %bb.au, %bb.av, %bb.ax
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge498 ], [ 1, %bb.au ], [ 4, %bb.av ], [ 4, %bb.ax ] ; 2 uses
   %i.er = getelementptr inbounds nuw i8, ptr %2, i64 218
   store i8 %i.dz, ptr %i.er, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
-  %3 = zext i8 %i.dz to i64                       ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  call void @_RNvMs5_NtCs4wP2HXfJTCR_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef %3, i1 noundef zeroext false, i64 noundef 8, i64 noundef 496)
+  call void @_RNvMs5_NtCs4wP2HXfJTCR_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef %.pre-phi, i1 noundef zeroext false, i64 noundef 8, i64 noundef 496)
   %i.es = load i64, ptr %i.d, align 8, !range !8, !noundef !4
   %i.et = trunc nuw i64 %i.es to i1
   %i.eu = getelementptr inbounds nuw i8, ptr %i.d, i64 8
@@ -266,7 +270,7 @@ bb.ay:                                            ; preds = %bb.aw
 
 bb.az:                                            ; preds = %bb.aw
   %i.ey = load ptr, ptr %i.ew, align 8, !nonnull !4, !noundef !4
-  %i.ez = icmp samesign uge i64 %i.ev, %3
+  %i.ez = icmp samesign uge i64 %i.ev, %.pre-phi
   call void @llvm.assume(i1 %i.ez)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   store i64 %i.ev, ptr %i.m, align 8
@@ -669,10 +673,14 @@ bb.as:                                            ; preds = %bb.ap
   br label %bb.an
 
 bb.at:                                            ; preds = %bb.aq
-  switch i8 %i.dz, label %bb.aw [
+  switch i8 %i.dz, label %._crit_edge498 [
     i8 1, label %bb.au
     i8 4, label %bb.av
   ]
+
+._crit_edge498:                                   ; preds = %bb.at
+  %.pre = zext i8 %i.dz to i64
+  br label %bb.aw
 
 .split:                                           ; preds = %bb.aq
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.473)
@@ -705,13 +713,13 @@ bb.av:                                            ; preds = %bb.at
   %i.eq = icmp eq i32 %i.ep, 2
   br i1 %i.eq, label %bb.ax, label %bb.aw
 
-bb.aw:                                            ; preds = %bb.au, %bb.av, %bb.at, %bb.ax
+bb.aw:                                            ; preds = %._crit_edge498, %bb.au, %bb.av, %bb.ax
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge498 ], [ 1, %bb.au ], [ 4, %bb.av ], [ 4, %bb.ax ] ; 2 uses
   %i.er = getelementptr inbounds nuw i8, ptr %2, i64 218
   store i8 %i.dz, ptr %i.er, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
-  %3 = zext i8 %i.dz to i64                       ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  call void @_RNvMs5_NtCs4wP2HXfJTCR_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef %3, i1 noundef zeroext false, i64 noundef 8, i64 noundef 496)
+  call void @_RNvMs5_NtCs4wP2HXfJTCR_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef %.pre-phi, i1 noundef zeroext false, i64 noundef 8, i64 noundef 496)
   %i.es = load i64, ptr %i.d, align 8, !range !8, !noundef !4
   %i.et = trunc nuw i64 %i.es to i1
   %i.eu = getelementptr inbounds nuw i8, ptr %i.d, i64 8
@@ -730,7 +738,7 @@ bb.ay:                                            ; preds = %bb.aw
 
 bb.az:                                            ; preds = %bb.aw
   %i.ey = load ptr, ptr %i.ew, align 8, !nonnull !4, !noundef !4
-  %i.ez = icmp samesign uge i64 %i.ev, %3
+  %i.ez = icmp samesign uge i64 %i.ev, %.pre-phi
   call void @llvm.assume(i1 %i.ez)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   store i64 %i.ev, ptr %i.m, align 8
@@ -1133,10 +1141,14 @@ bb.as:                                            ; preds = %bb.ap
   br label %bb.an
 
 bb.at:                                            ; preds = %bb.aq
-  switch i8 %i.dz, label %bb.aw [
+  switch i8 %i.dz, label %._crit_edge498 [
     i8 1, label %bb.au
     i8 4, label %bb.av
   ]
+
+._crit_edge498:                                   ; preds = %bb.at
+  %.pre = zext i8 %i.dz to i64
+  br label %bb.aw
 
 .split:                                           ; preds = %bb.aq
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.473)
@@ -1169,13 +1181,13 @@ bb.av:                                            ; preds = %bb.at
   %i.eq = icmp eq i32 %i.ep, 2
   br i1 %i.eq, label %bb.ax, label %bb.aw
 
-bb.aw:                                            ; preds = %bb.au, %bb.av, %bb.at, %bb.ax
+bb.aw:                                            ; preds = %._crit_edge498, %bb.au, %bb.av, %bb.ax
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge498 ], [ 1, %bb.au ], [ 4, %bb.av ], [ 4, %bb.ax ] ; 2 uses
   %i.er = getelementptr inbounds nuw i8, ptr %2, i64 218
   store i8 %i.dz, ptr %i.er, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
-  %3 = zext i8 %i.dz to i64                       ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  call void @_RNvMs5_NtCs4wP2HXfJTCR_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef %3, i1 noundef zeroext false, i64 noundef 8, i64 noundef 496)
+  call void @_RNvMs5_NtCs4wP2HXfJTCR_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef %.pre-phi, i1 noundef zeroext false, i64 noundef 8, i64 noundef 496)
   %i.es = load i64, ptr %i.d, align 8, !range !8, !noundef !4
   %i.et = trunc nuw i64 %i.es to i1
   %i.eu = getelementptr inbounds nuw i8, ptr %i.d, i64 8
@@ -1194,7 +1206,7 @@ bb.ay:                                            ; preds = %bb.aw
 
 bb.az:                                            ; preds = %bb.aw
   %i.ey = load ptr, ptr %i.ew, align 8, !nonnull !4, !noundef !4
-  %i.ez = icmp samesign uge i64 %i.ev, %3
+  %i.ez = icmp samesign uge i64 %i.ev, %.pre-phi
   call void @llvm.assume(i1 %i.ez)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   store i64 %i.ev, ptr %i.m, align 8

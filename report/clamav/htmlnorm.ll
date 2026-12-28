@@ -204,19 +204,20 @@ bb.di:                                            ; preds = %html_output_c.exit1
 
 ._crit_edge2618:                                  ; preds = %bb.di
   %.pre2619 = load i8, ptr %.211192397, align 1, !tbaa !19
+  %.pre2623 = sext i32 %.110282434 to i64
   br label %bb.dj
 
 bb.dj:                                            ; preds = %._crit_edge2618, %.thread1843
-  %i.ky = phi i8 [ %i.kw, %.thread1843 ], [ %.pre2619, %._crit_edge2618 ]
-  %.210841846 = phi i32 [ %spec.select1461, %.thread1843 ], [ 8, %._crit_edge2618 ]
+  %.pre-phi2624 = phi i64 [ %.pre2623, %._crit_edge2618 ], [ 0, %.thread1843 ]
+  %i.ky = phi i8 [ %.pre2619, %._crit_edge2618 ], [ %i.kw, %.thread1843 ]
+  %.210841846 = phi i32 [ 8, %._crit_edge2618 ], [ %spec.select1461, %.thread1843 ]
   %i.kz = load ptr, ptr %i.kj, align 8, !tbaa !39
   %i.la = zext i8 %i.ky to i64
   %i.lb = getelementptr inbounds nuw [4 x i8], ptr %i.kz, i64 %i.la
   %i.lc = load i32, ptr %i.lb, align 4, !tbaa !40
   %i.ld = trunc i32 %i.lc to i8
   %i.le = add nsw i32 %.110282434, 1
-  %11 = sext i32 %.110282434 to i64
-  %i.lf = getelementptr inbounds i8, ptr %i.b, i64 %11
+  %i.lf = getelementptr inbounds i8, ptr %i.b, i64 %.pre-phi2624
   store i8 %i.ld, ptr %i.lf, align 1, !tbaa !19
   br label %bb.dk
 

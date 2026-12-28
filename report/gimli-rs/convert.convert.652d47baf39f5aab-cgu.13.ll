@@ -204,10 +204,15 @@ bb.r:                                             ; preds = %bb.q
   br i1 %i.bf, label %.noexc19.i.i, label %.loopexit.i.i.i
 
 bb.s:                                             ; preds = %bb.q
-  switch i16 %i.be, label %bb.aa [
+  switch i16 %i.be, label %._crit_edge.i.i.i [
     i16 0, label %.loopexit.i.i.i
     i16 33, label %bb.t
   ]
+
+._crit_edge.i.i.i:                                ; preds = %bb.s
+  %.pre.i.i.i = zext i16 %i.be to i64
+  %4 = shl nuw nsw i64 %.pre.i.i.i, 16
+  br label %bb.aa
 
 bb.t:                                             ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !79
@@ -281,14 +286,13 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtNtC
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtNtCsi68uqYEhoRA_5gimli4read6abbrev22AttributeSpecificationENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs8GyQQEoxZtT_7convert(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.aj)
           to label %.noexc19.thread.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !82
 
-bb.aa:                                            ; preds = %bb.v, %bb.s
-  %.sroa.082.0.i.i.i.i.a = phi i64 [ %i.bh, %bb.v ], [ 0, %bb.s ]
-  %.sroa.27.16.insert.ext.i.i.i = zext i16 %i.bc to i64
-  %.sroa.27.18.insert.ext.i.i.i = zext i16 %i.be to i64
-  %.sroa.27.18.insert.shift.i.i.i = shl nuw nsw i64 %.sroa.27.18.insert.ext.i.i.i, 16
-  %.sroa.27.18.insert.insert.i.i.i = or disjoint i64 %.sroa.27.18.insert.shift.i.i.i, %.sroa.27.16.insert.ext.i.i.i
+bb.aa:                                            ; preds = %bb.v, %._crit_edge.i.i.i
+  %.sroa.082.0.i.i.i.i.a = phi i64 [ %4, %._crit_edge.i.i.i ], [ 2162688, %bb.v ]
+  %.sroa.082.0.i.i.i.i = phi i64 [ 0, %._crit_edge.i.i.i ], [ %i.bh, %bb.v ]
+  %.sroa.27.18.insert.ext.i.i.i = zext i16 %i.bc to i64
+  %.sroa.27.18.insert.insert.i.i.i = or disjoint i64 %.sroa.082.0.i.i.i.i.a, %.sroa.27.18.insert.ext.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !78
-  store i64 %.sroa.082.0.i.i.i.i.a, ptr %i.d, align 8, !noalias !78
+  store i64 %.sroa.082.0.i.i.i.i, ptr %i.d, align 8, !noalias !78
   store i64 %.sroa.27.18.insert.insert.i.i.i, ptr %.sroa.2.sroa.2.0..sroa_idx.i.i.i, align 8, !noalias !78
   invoke void @_RNvMs6_NtNtCsi68uqYEhoRA_5gimli4read6abbrevNtB5_10Attributes4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.e, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(16) %i.d)
           to label %bb.ab unwind label %bb.w, !noalias !82

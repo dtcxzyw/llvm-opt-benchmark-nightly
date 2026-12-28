@@ -204,21 +204,22 @@ bb.d:                                             ; preds = %bb.b
   %i.em = sub nsw i32 %i.ei, %i.el
   %i.en = ashr i32 %i.em, 2
   %i.eo = add nsw i32 %i.en, %i.dh
+  %.pre = zext nneg i32 %i.bd to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %.085 = phi i32 [ %i.bi, %bb.c ], [ %i.dc, %bb.d ]
-  %.084 = phi i32 [ %i.db, %bb.c ], [ %i.eo, %bb.d ]
+  %.pre-phi = phi i64 [ %.pre, %bb.d ], [ 1, %bb.c ] ; 2 uses
+  %.085 = phi i32 [ %i.dc, %bb.d ], [ %i.bi, %bb.c ]
+  %.084 = phi i32 [ %i.eo, %bb.d ], [ %i.db, %bb.c ]
   %i.ep = tail call i32 @llvm.smax.i32(i32 %.084, i32 0)
   %i.eq = tail call i32 @llvm.umin.i32(i32 %i.ep, i32 65535)
   %i.er = trunc nuw i32 %i.eq to i16
   %i.es = sext i32 %.085 to i64
   %i.et = getelementptr inbounds [2 x i8], ptr %i.ax, i64 %i.es
   store i16 %i.er, ptr %i.et, align 2, !tbaa !77
-  %5 = zext nneg i32 %i.bd to i64                 ; 2 uses
-  %i.eu = getelementptr inbounds nuw [2 x i8], ptr %i.au, i64 %5
+  %i.eu = getelementptr inbounds nuw [2 x i8], ptr %i.au, i64 %.pre-phi
   %i.ev = load i16, ptr %i.eu, align 2, !tbaa !77
-  %i.ew = getelementptr inbounds nuw [2 x i8], ptr %i.ax, i64 %5
+  %i.ew = getelementptr inbounds nuw [2 x i8], ptr %i.ax, i64 %.pre-phi
   store i16 %i.ev, ptr %i.ew, align 2, !tbaa !77
   br i1 %i.x, label %.lr.ph.i, label %_ZN6LibRaw6cielabEPtPs.exit
 

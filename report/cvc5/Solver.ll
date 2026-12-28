@@ -205,6 +205,7 @@ bb.ac:                                            ; preds = %_ZN4cvc58internal7M
 
 .sink.split.i:                                    ; preds = %.critedge.i, %bb.ac
   %.sink10.i = phi i64 [ 1, %bb.ac ], [ -1, %.critedge.i ]
+  %.pre-phi8.ph.i = phi i8 [ 1, %bb.ac ], [ 0, %.critedge.i ]
   %i.hi = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 2 uses
   %i.hj = load i64, ptr %i.hi, align 8, !tbaa !121
   %i.hk = add nsw i64 %i.hj, %.sink10.i
@@ -212,8 +213,8 @@ bb.ac:                                            ; preds = %_ZN4cvc58internal7M
   br label %bb.ad
 
 bb.ad:                                            ; preds = %.sink.split.i, %.critedge.i, %bb.ac
-  %4 = zext i1 %2 to i8
-  store i8 %4, ptr %i.hg, align 1, !tbaa !73
+  %.pre-phi8.i = phi i8 [ 1, %bb.ac ], [ 0, %.critedge.i ], [ %.pre-phi8.ph.i, %.sink.split.i ]
+  store i8 %.pre-phi8.i, ptr %i.hg, align 1, !tbaa !73
   %i.hl = getelementptr inbounds nuw i8, ptr %0, i64 648
   %i.hm = getelementptr inbounds nuw i8, ptr %0, i64 680
   %i.hn = load i32, ptr %i.hm, align 8, !tbaa !100

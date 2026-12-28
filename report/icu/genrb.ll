@@ -204,7 +204,12 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 
 bb.l:                                             ; preds = %bb.j
   %i.ai = icmp eq i8 %i.ad, 49
-  br i1 %i.ai, label %bb.m, label %bb.o
+  br i1 %i.ai, label %bb.m, label %._crit_edge353
+
+._crit_edge353:                                   ; preds = %bb.l
+  %.pre354 = zext nneg i8 %i.ad to i32
+  %10 = add nsw i32 %.pre354, -48
+  br label %bb.o
 
 bb.m:                                             ; preds = %bb.l
   %i.aj = load i8, ptr getelementptr inbounds nuw (i8, ptr @options, i64 794), align 2, !tbaa !27
@@ -220,10 +225,9 @@ bb.n:                                             ; preds = %bb.m
   %i.ap = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.an, ptr noundef nonnull @.str.31, ptr noundef %i.ao) #26 ; 0 uses
   br label %bb.p
 
-bb.o:                                             ; preds = %bb.m, %bb.l
-  %10 = zext nneg i8 %i.ad to i32
-  %11 = add nsw i32 %10, -48
-  tail call void @setFormatVersion(i32 noundef %11)
+bb.o:                                             ; preds = %._crit_edge353, %bb.m
+  %.pre-phi = phi i32 [ %10, %._crit_edge353 ], [ 1, %bb.m ]
+  tail call void @setFormatVersion(i32 noundef %.pre-phi)
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.k, %bb.o, %bb.n, %bb.h

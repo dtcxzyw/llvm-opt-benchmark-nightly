@@ -204,7 +204,11 @@ bb.i:                                             ; preds = %bb.f
 bb.j:                                             ; preds = %bb.i
   %i.ah = load i32, ptr %i.b, align 4, !tbaa !33  ; 2 uses
   %i.ai = icmp eq i32 %i.ah, 6
-  br i1 %i.ai, label %bb.k, label %bb.m
+  br i1 %i.ai, label %bb.k, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.j
+  %.pre = sext i32 %i.ah to i64
+  br label %bb.m
 
 bb.k:                                             ; preds = %bb.j
   %i.aj = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %i.g, ptr noundef nonnull dereferenceable(7) @.str.111, i64 noundef 6) #13
@@ -218,11 +222,11 @@ bb.l:                                             ; preds = %bb.k
   store ptr null, ptr %i.al, align 8, !tbaa !130
   br label %.thread
 
-bb.m:                                             ; preds = %bb.k, %bb.j
-  %2 = sext i32 %i.ah to i64
+bb.m:                                             ; preds = %._crit_edge, %bb.k
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ 6, %bb.k ]
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 400
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !48
-  %i.ap = call ptr @item_get(ptr noundef nonnull %i.g, i64 noundef %2, ptr noundef %i.ao, i1 noundef zeroext false) #12 ; 3 uses
+  %i.ap = call ptr @item_get(ptr noundef nonnull %i.g, i64 noundef %.pre-phi, ptr noundef %i.ao, i1 noundef zeroext false) #12 ; 3 uses
   %.not = icmp eq ptr %i.ap, null
   br i1 %.not, label %.thread, label %bb.n
 

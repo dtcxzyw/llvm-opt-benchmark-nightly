@@ -205,14 +205,15 @@ bb.fy:                                            ; preds = %bb.fx
 bb.fz:                                            ; preds = %bb.fy
   %i.ui = getelementptr inbounds nuw i8, ptr %i.ua, i64 2
   %i.uj = load i8, ptr %i.ui, align 1, !tbaa !54
+  %.pre764.i = sext i32 %i.ug to i64
   br label %bb.ga
 
 bb.ga:                                            ; preds = %bb.fz, %bb.fy
+  %.pre-phi765.i = phi i64 [ %.pre764.i, %bb.fz ], [ 1, %bb.fy ]
   %.sink.i = phi i8 [ %i.uj, %bb.fz ], [ 0, %bb.fy ]
   %i.uk = getelementptr inbounds nuw i8, ptr %i.uf, i64 1
   store i8 %.sink.i, ptr %i.uk, align 1, !tbaa !62
-  %43 = sext i32 %i.ug to i64
-  %i.ul = getelementptr inbounds i8, ptr %i.ub, i64 %43 ; 5 uses
+  %i.ul = getelementptr inbounds i8, ptr %i.ub, i64 %.pre-phi765.i ; 5 uses
   %i.um = call noundef ptr @strchr(ptr noundef nonnull dereferenceable(1) %i.ul, i32 noundef 35) #34 ; 2 uses
   %.not152.i = icmp eq ptr %i.um, null
   br i1 %.not152.i, label %bb.go, label %bb.gb
@@ -615,7 +616,7 @@ bb.q:                                             ; preds = %bb.n
   br label %_ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEvENKUlvE_clEv.exit
 
 _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEvENKUlvE_clEv.exit: ; preds = %bb.k, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.j
-  %i.ab = phi i1 [ false, %bb.j ], [ true, %bb.q ], [ true, %bb.p ], [ true, %bb.o ], [ true, %bb.n ], [ true, %bb.m ], [ false, %bb.k ]
+  %i.ab = phi i1 [ false, %bb.j ], [ true, %bb.q ], [ true, %bb.m ], [ true, %bb.n ], [ true, %bb.o ], [ true, %bb.p ], [ false, %bb.k ]
   %i.ac = load ptr, ptr %i.p, align 8, !tbaa !193, !noalias !647 ; 4 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 2 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !194, !noalias !647 ; 2 uses
@@ -786,7 +787,7 @@ bb.ak:                                            ; preds = %bb.ah
   br label %_ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEvENKUlvE_clEv.exit28
 
 _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEvENKUlvE_clEv.exit28: ; preds = %bb.ae, %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.ad
-  %i.cd = phi i1 [ false, %bb.ad ], [ true, %bb.ak ], [ true, %bb.aj ], [ true, %bb.ai ], [ true, %bb.ah ], [ true, %bb.ag ], [ false, %bb.ae ]
+  %i.cd = phi i1 [ false, %bb.ad ], [ true, %bb.ak ], [ true, %bb.ag ], [ true, %bb.ah ], [ true, %bb.ai ], [ true, %bb.aj ], [ false, %bb.ae ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #29
   %i.ce = load ptr, ptr %i.br, align 8, !tbaa !193, !noalias !649 ; 2 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 2 uses
@@ -947,7 +948,7 @@ bb.be:                                            ; preds = %bb.bb
   br label %_ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEvENKUlvE_clEv.exit36
 
 _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEvENKUlvE_clEv.exit36: ; preds = %bb.ay, %bb.ba, %bb.bb, %bb.bc, %bb.bd, %bb.be, %bb.ax
-  %i.ei = phi i1 [ false, %bb.ax ], [ true, %bb.be ], [ true, %bb.bd ], [ true, %bb.bc ], [ true, %bb.bb ], [ true, %bb.ba ], [ false, %bb.ay ]
+  %i.ei = phi i1 [ false, %bb.ax ], [ true, %bb.be ], [ true, %bb.ba ], [ true, %bb.bb ], [ true, %bb.bc ], [ true, %bb.bd ], [ false, %bb.ay ]
   %i.ej = load ptr, ptr %i.dw, align 8, !tbaa !193, !noalias !651 ; 4 uses
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 2 uses
   %i.el = load ptr, ptr %i.ek, align 8, !tbaa !194, !noalias !651 ; 2 uses

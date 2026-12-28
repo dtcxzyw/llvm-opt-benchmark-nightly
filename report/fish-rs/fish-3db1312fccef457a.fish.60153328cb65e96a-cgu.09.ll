@@ -206,12 +206,12 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not, label %.invoke, label %bb.d, !prof !15
 
 bb.d:                                             ; preds = %bb.c, %bb.b
+  %.pre-phi = phi i8 [ 1, %bb.c ], [ 0, %bb.b ]
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 184
-  %5 = zext i1 %3 to i8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
-  store i8 %5, ptr %i.b, align 8
+  store i8 %.pre-phi, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 185
   %i.d = zext i1 %4 to i8
   store i8 %i.d, ptr %i.c, align 1
@@ -614,7 +614,11 @@ _RNvXsc_CsdcxgzuWc7wi_10fish_colorNtB5_5ColorNtNtCs3oUPovFnLWP_4core3cmp9Partial
 
 bb.o:                                             ; preds = %bb.n
   %i.ay = icmp ult i8 %.sroa.0.0239, 3
-  br i1 %i.ay, label %.thread253, label %bb.q, !prof !2490
+  br i1 %i.ay, label %..thread253_crit_edge, label %bb.q, !prof !2490
+
+..thread253_crit_edge:                            ; preds = %bb.o
+  %.pre291 = zext nneg i8 %.sroa.0.0239 to i32
+  br label %.thread253
 
 bb.p:                                             ; preds = %bb.n
   %i.az = invoke fastcc noundef zeroext i1 @_RNvMs4_NtCs8frGy5WneL6_4fish8terminalNtB5_20OutputterStyleWriter13write_command(ptr noalias nofree noundef align 8 dereferenceable(16) %i.b, i32 16)
@@ -632,7 +636,8 @@ bb.p:                                             ; preds = %bb.n
   %.pre300 = or disjoint i32 %.pre298, 3
   br label %bb.r
 
-.thread253:                                       ; preds = %bb.l, %bb.m, %_RNvXsc_CsdcxgzuWc7wi_10fish_colorNtB5_5ColorNtNtCs3oUPovFnLWP_4core3cmp9PartialEq2eq.exit149, %.split248, %bb.o
+.thread253:                                       ; preds = %..thread253_crit_edge, %bb.l, %bb.m, %_RNvXsc_CsdcxgzuWc7wi_10fish_colorNtB5_5ColorNtNtCs3oUPovFnLWP_4core3cmp9PartialEq2eq.exit149, %.split248
+  %.sroa.0.0.insert.ext.pre-phi = phi i32 [ %.pre291, %..thread253_crit_edge ], [ 2, %bb.l ], [ 2, %bb.m ], [ 1, %_RNvXsc_CsdcxgzuWc7wi_10fish_colorNtB5_5ColorNtNtCs3oUPovFnLWP_4core3cmp9PartialEq2eq.exit149 ], [ 2, %.split248 ]
   %.sroa.17.0.insert.ext = zext i8 %.sroa.17.0236 to i32
   %.sroa.17.0.insert.shift = shl nuw i32 %.sroa.17.0.insert.ext, 24
   %.sroa.15.0.insert.ext = zext i8 %.sroa.15.0237 to i32
@@ -641,8 +646,7 @@ bb.p:                                             ; preds = %bb.n
   %.sroa.11.0.insert.ext = zext i8 %.sroa.11.0238 to i32
   %.sroa.11.0.insert.shift = shl nuw nsw i32 %.sroa.11.0.insert.ext, 8
   %.sroa.11.0.insert.insert = or disjoint i32 %.sroa.15.0.insert.insert, %.sroa.11.0.insert.shift
-  %.sroa.0.0.insert.ext = zext nneg i8 %.sroa.0.0239 to i32
-  %.sroa.0.0.insert.insert = or disjoint i32 %.sroa.11.0.insert.insert, %.sroa.0.0.insert.ext ; 2 uses
+  %.sroa.0.0.insert.insert = or disjoint i32 %.sroa.11.0.insert.insert, %.sroa.0.0.insert.ext.pre-phi ; 2 uses
   invoke fastcc void @_RNvMs4_NtCs8frGy5WneL6_4fish8terminalNtB5_20OutputterStyleWriter11write_color(ptr noalias nofree noundef align 8 dereferenceable(16) %i.b, i8 noundef 0, i32 %.sroa.0.0.insert.insert)
           to label %bb.r unwind label %bb.d
 

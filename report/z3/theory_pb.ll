@@ -205,6 +205,7 @@ bb.k:                                             ; preds = %bb.j
   %i.be = lshr i32 %.sroa.0.0.copyload.i49.us, 1
   %i.bf = zext nneg i32 %i.be to i64
   %i.bg = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %1, i64 noundef %i.bf) ; 0 uses
+  %.pre = zext i32 %.sroa.0.0.copyload.i49.us to i64
   br label %_ZN3satlsERSoNS_7literalE.exit51.us
 
 bb.l:                                             ; preds = %bb.j
@@ -212,19 +213,19 @@ bb.l:                                             ; preds = %bb.j
   br label %_ZN3satlsERSoNS_7literalE.exit51.us
 
 _ZN3satlsERSoNS_7literalE.exit51.us:              ; preds = %bb.l, %bb.k
+  %.pre-phi = phi i64 [ 4294967294, %bb.l ], [ %.pre, %bb.k ] ; 2 uses
   %i.bi = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull @.str.6, i64 noundef 2) ; 0 uses
   %i.bj = load ptr, ptr %i.as, align 8, !tbaa !648, !nonnull !90, !align !91
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 8944
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !59
-  %4 = zext i32 %.sroa.0.0.copyload.i49.us to i64 ; 2 uses
-  %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 %4
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 %.pre-phi
   %i.bn = load i8, ptr %i.bm, align 1, !tbaa !57
   %i.bo = sext i8 %i.bn to i32
   %i.bp = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZlsRSo5lbool(ptr noundef nonnull align 8 dereferenceable(8) %1, i32 noundef %i.bo) ; 0 uses
   %i.bq = load ptr, ptr %i.as, align 8, !tbaa !648, !nonnull !90, !align !91
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 8944
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !59
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 %4
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 %.pre-phi
   %i.bu = load i8, ptr %i.bt, align 1, !tbaa !57
   %.not43.us = icmp eq i8 %i.bu, 0
   br i1 %.not43.us, label %bb.n, label %bb.m

@@ -205,12 +205,16 @@ bb.md:                                            ; preds = %bb.mc
   %i.cgl = fadd float %i.cgf, %i.cgk
   %i.cgm = fadd float %i.cgi, -1.000000e+00       ; 3 uses
   %i.cgn = fadd float %i.cgl, -1.000000e+00       ; 4 uses
-  switch i8 %spec.select.i.i, label %_ZL29RenderWindowOuterSingleBorderP11ImGuiWindowijf.exit.i.i [
+  switch i8 %spec.select.i.i, label %._ZL19GetResizeBorderRectP11ImGuiWindowiff.exit_crit_edge.i.i.i [
     i8 0, label %bb.me
     i8 1, label %bb.mf
     i8 2, label %bb.mg
     i8 3, label %bb.mh
   ]
+
+._ZL19GetResizeBorderRectP11ImGuiWindowiff.exit_crit_edge.i.i.i: ; preds = %.critedge._crit_edge.i.i
+  %.pre.i.i.i = sext i8 %spec.select.i.i to i64
+  br label %_ZL29RenderWindowOuterSingleBorderP11ImGuiWindowijf.exit.i.i
 
 bb.me:                                            ; preds = %.critedge._crit_edge.i.i
   %i.cgo = fadd float %i.cgb, %i.cgf
@@ -249,18 +253,18 @@ bb.mh:                                            ; preds = %.critedge._crit_edg
   %.sroa.10.12.vec.insert70.i.i62.i.i = insertelement <2 x float> %.sroa.10.8.vec.insert64.i.i61.i.i, float %i.cgn, i64 1
   br label %_ZL29RenderWindowOuterSingleBorderP11ImGuiWindowijf.exit.i.i
 
-_ZL29RenderWindowOuterSingleBorderP11ImGuiWindowijf.exit.i.i: ; preds = %bb.mh, %bb.mg, %bb.mf, %bb.me, %.critedge._crit_edge.i.i
-  %.sroa.044.0.i.i.i.i = phi <2 x float> [ %.sroa.044.4.vec.insert57.i.i60.i.i, %bb.mh ], [ %.sroa.044.4.vec.insert.i.i.i.i, %bb.me ], [ %.sroa.044.4.vec.insert53.i.i68.i.i, %bb.mf ], [ %.sroa.044.4.vec.insert55.i.i.i.i, %bb.mg ], [ zeroinitializer, %.critedge._crit_edge.i.i ] ; 3 uses
-  %.sroa.10.0.i.i.i.i.a = phi <2 x float> [ %.sroa.10.12.vec.insert70.i.i62.i.i, %bb.mh ], [ %.sroa.10.12.vec.insert.i.i.i.i, %bb.me ], [ %.sroa.10.12.vec.insert66.i.i69.i.i, %bb.mf ], [ %i.cgx, %bb.mg ], [ zeroinitializer, %.critedge._crit_edge.i.i ]
-  %31 = sext i8 %spec.select.i.i to i64
-  %i.cha = getelementptr inbounds [28 x i8], ptr @_ZL17resize_border_def, i64 %31 ; 4 uses
+_ZL29RenderWindowOuterSingleBorderP11ImGuiWindowijf.exit.i.i: ; preds = %bb.mh, %bb.mg, %bb.mf, %bb.me, %._ZL19GetResizeBorderRectP11ImGuiWindowiff.exit_crit_edge.i.i.i
+  %.pre-phi.i.i.i = phi i64 [ %.pre.i.i.i, %._ZL19GetResizeBorderRectP11ImGuiWindowiff.exit_crit_edge.i.i.i ], [ 0, %bb.me ], [ 1, %bb.mf ], [ 2, %bb.mg ], [ 3, %bb.mh ]
+  %.sroa.10.0.i.i.i.i.a = phi <2 x float> [ zeroinitializer, %._ZL19GetResizeBorderRectP11ImGuiWindowiff.exit_crit_edge.i.i.i ], [ %.sroa.044.4.vec.insert.i.i.i.i, %bb.me ], [ %.sroa.044.4.vec.insert53.i.i68.i.i, %bb.mf ], [ %.sroa.044.4.vec.insert55.i.i.i.i, %bb.mg ], [ %.sroa.044.4.vec.insert57.i.i60.i.i, %bb.mh ] ; 3 uses
+  %.sroa.10.0.i.i.i.i = phi <2 x float> [ zeroinitializer, %._ZL19GetResizeBorderRectP11ImGuiWindowiff.exit_crit_edge.i.i.i ], [ %.sroa.10.12.vec.insert.i.i.i.i, %bb.me ], [ %.sroa.10.12.vec.insert66.i.i69.i.i, %bb.mf ], [ %i.cgx, %bb.mg ], [ %.sroa.10.12.vec.insert70.i.i62.i.i, %bb.mh ]
+  %i.cha = getelementptr inbounds [28 x i8], ptr @_ZL17resize_border_def, i64 %.pre-phi.i.i.i ; 4 uses
   %i.chb = getelementptr inbounds nuw i8, ptr %i.bqb, i64 712 ; 3 uses
   %i.chc = load ptr, ptr %i.chb, align 8, !tbaa !412
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #40
   %i.chd = getelementptr inbounds nuw i8, ptr %i.cha, i64 8
-  %i.che = fsub <2 x float> %.sroa.10.0.i.i.i.i.a, %.sroa.044.0.i.i.i.i ; 2 uses
+  %i.che = fsub <2 x float> %.sroa.10.0.i.i.i.i, %.sroa.10.0.i.i.i.i.a ; 2 uses
   %i.chf = load <2 x float>, ptr %i.chd, align 4, !tbaa !79
-  %i.chg = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.che, <2 x float> %i.chf, <2 x float> %.sroa.044.0.i.i.i.i)
+  %i.chg = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.che, <2 x float> %i.chf, <2 x float> %.sroa.10.0.i.i.i.i.a)
   %i.chh = fadd <2 x float> %i.chg, splat (float 5.000000e-01)
   %i.chi = load <2 x float>, ptr %i.cha, align 4, !tbaa !79
   %i.chj = insertelement <2 x float> poison, float %i.cgb, i64 0
@@ -277,7 +281,7 @@ _ZL29RenderWindowOuterSingleBorderP11ImGuiWindowijf.exit.i.i: ; preds = %bb.mh, 
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #40
   %i.chr = getelementptr inbounds nuw i8, ptr %i.cha, i64 16
   %i.chs = load <2 x float>, ptr %i.chr, align 4, !tbaa !79
-  %i.cht = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.che, <2 x float> %i.chs, <2 x float> %.sroa.044.0.i.i.i.i)
+  %i.cht = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.che, <2 x float> %i.chs, <2 x float> %.sroa.10.0.i.i.i.i.a)
   %i.chu = fadd <2 x float> %i.cht, splat (float 5.000000e-01)
   %i.chv = fadd <2 x float> %i.chl, %i.chu
   store <2 x float> %i.chv, ptr %9, align 8
@@ -680,7 +684,7 @@ _ZN8ImVectorIhE6resizeEi.exit:                    ; preds = %bb.c, %bb.d
   br i1 %i.n, label %bb.e, label %bb.h
 
 bb.e:                                             ; preds = %_ZN8ImVectorIhE6resizeEi.exit
-  %i.o = trunc i64 %2 to i32                      ; 3 uses
+  %i.o = trunc i64 %2 to i32                      ; 4 uses
   %i.p = load i32, ptr %i.k, align 4, !tbaa !899  ; 4 uses
   %i.q = icmp slt i32 %i.p, %i.o
   br i1 %i.q, label %bb.f, label %_ZN8ImVectorIhE6resizeEi.exit32
@@ -719,6 +723,7 @@ bb.i:                                             ; preds = %bb.h
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.y, i8 0, i64 16, i1 false)
   store ptr %i.y, ptr %i.b, align 8, !tbaa !1631
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.y, ptr align 1 %1, i64 %2, i1 false)
+  %.pre = trunc nuw nsw i64 %2 to i32
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.h
@@ -726,9 +731,9 @@ bb.j:                                             ; preds = %bb.h
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.i, %bb.j, %_ZN8ImVectorIhE6resizeEi.exit32
-  %4 = trunc i64 %2 to i32
+  %.pre-phi = phi i32 [ %.pre, %bb.i ], [ 0, %bb.j ], [ %i.o, %_ZN8ImVectorIhE6resizeEi.exit32 ]
   %i.z = getelementptr inbounds nuw i8, ptr %i.a, i64 8800
-  store i32 %4, ptr %i.z, align 8, !tbaa !1632
+  store i32 %.pre-phi, ptr %i.z, align 8, !tbaa !1632
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.b
@@ -1131,7 +1136,11 @@ define internal fastcc void @_ZN5ImGuiL15NavRestoreLayerE13ImGuiNavLayer(i32 nou
 bb.a:
   %i.a = load ptr, ptr @GImGui, align 8, !tbaa !231 ; 5 uses
   %i.b = icmp eq i32 %0, 0
-  br i1 %i.b, label %bb.b, label %bb.g
+  br i1 %i.b, label %bb.b, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.a
+  %.pre = zext i32 %0 to i64
+  br label %bb.g
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8224 ; 2 uses
@@ -1169,19 +1178,19 @@ bb.f:                                             ; preds = %bb.e
   tail call void (ptr, ...) @_ZN5ImGui8DebugLogEPKcz(ptr noundef nonnull @.str.758, ptr noundef %i.o, ptr noundef %i.q)
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %bb.e, %bb.a
+bb.g:                                             ; preds = %._crit_edge, %bb.f, %bb.e
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ 0, %bb.f ], [ 0, %bb.e ] ; 4 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 8224
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !374  ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 1008
-  %1 = zext i32 %0 to i64                         ; 4 uses
-  %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %1
+  %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %.pre-phi
   %i.v = load i32, ptr %i.u, align 4, !tbaa !241  ; 3 uses
   %.not21 = icmp eq i32 %i.v, 0
   br i1 %.not21, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.w = getelementptr inbounds nuw i8, ptr %i.s, i64 1016
-  %i.x = getelementptr inbounds nuw [16 x i8], ptr %i.w, i64 %1
+  %i.x = getelementptr inbounds nuw [16 x i8], ptr %i.w, i64 %.pre-phi
   %i.y = load ptr, ptr @GImGui, align 8, !tbaa !231 ; 5 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 8220
   store i32 %i.v, ptr %i.z, align 4, !tbaa !383
@@ -1194,10 +1203,10 @@ bb.h:                                             ; preds = %bb.g
   %i.ad = getelementptr inbounds nuw i8, ptr %i.y, i64 8224
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !374 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 1008
-  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %1
+  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %.pre-phi
   store i32 %i.v, ptr %i.ag, align 4, !tbaa !241
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ae, i64 1016
-  %i.ai = getelementptr inbounds nuw [16 x i8], ptr %i.ah, i64 %1
+  %i.ai = getelementptr inbounds nuw [16 x i8], ptr %i.ah, i64 %.pre-phi
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ai, ptr noundef nonnull readonly align 4 dereferenceable(16) %i.x, i64 16, i1 false), !tbaa.struct !390
   %i.aj = load ptr, ptr @GImGui, align 8, !tbaa !231 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 8224

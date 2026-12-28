@@ -201,10 +201,14 @@ bb.j:                                             ; preds = %bb.i
   br i1 %or.cond216, label %bb.k, label %switch.early.test
 
 switch.early.test:                                ; preds = %bb.j
-  switch i8 %i.ai, label %bb.m [
+  switch i8 %i.ai, label %switch.early.test._crit_edge [
     i8 95, label %bb.k
     i8 36, label %bb.k
   ]
+
+switch.early.test._crit_edge:                     ; preds = %switch.early.test
+  %.pre = zext nneg i8 %i.ai to i64
+  br label %bb.m
 
 bb.k:                                             ; preds = %switch.early.test, %switch.early.test, %bb.j, %bb.i
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -282,10 +286,10 @@ bb.l:                                             ; preds = %switch.early.test29
   store ptr %i.bi, ptr %i.g, align 8, !tbaa !16
   br label %stb__clex_parse_string.exit
 
-bb.m:                                             ; preds = %switch.early.test, %bb.be, %bb.ax, %bb.ab, %bb.x, %bb.s, %bb.o, %bb.bd, %bb.aw, %bb.at, %bb.au, %bb.aq, %bb.ar, %bb.an, %bb.ao, %bb.ak, %bb.al, %bb.ah, %bb.ai, %bb.ae, %bb.af, %bb.aa, %bb.w, %bb.r, %bb.n
-  %1 = zext nneg i8 %i.ai to i64
+bb.m:                                             ; preds = %switch.early.test._crit_edge, %bb.be, %bb.ax, %bb.ab, %bb.x, %bb.s, %bb.o, %bb.bd, %bb.aw, %bb.at, %bb.au, %bb.aq, %bb.ar, %bb.an, %bb.ao, %bb.ak, %bb.al, %bb.ah, %bb.ai, %bb.ae, %bb.af, %bb.aa, %bb.w, %bb.r, %bb.n
+  %.pre-phi = phi i64 [ %.pre, %switch.early.test._crit_edge ], [ 62, %bb.be ], [ 60, %bb.ax ], [ 124, %bb.ab ], [ 38, %bb.x ], [ 45, %bb.s ], [ 43, %bb.o ], [ 62, %bb.bd ], [ 60, %bb.aw ], [ 47, %bb.at ], [ 47, %bb.au ], [ 42, %bb.aq ], [ 42, %bb.ar ], [ 37, %bb.an ], [ 37, %bb.ao ], [ 94, %bb.ak ], [ 94, %bb.al ], [ 33, %bb.ah ], [ 33, %bb.ai ], [ 61, %bb.ae ], [ 61, %bb.af ], [ 124, %bb.aa ], [ 38, %bb.w ], [ 45, %bb.r ], [ 43, %bb.n ]
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 %1, ptr %i.br, align 8, !tbaa !21
+  store i64 %.pre-phi, ptr %i.br, align 8, !tbaa !21
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %i.m, ptr %i.bs, align 8, !tbaa !22
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 48

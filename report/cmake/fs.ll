@@ -202,6 +202,7 @@ bb.cu:                                            ; preds = %bb.b
 
 ._crit_edge.i:                                    ; preds = %bb.cu
   %.pre.i = load ptr, ptr %i.c, align 8, !tbaa !96
+  %.pre8.i = sext i32 %i.nh to i64
   br label %bb.cw
 
 bb.cv:                                            ; preds = %bb.cu
@@ -210,13 +211,13 @@ bb.cv:                                            ; preds = %bb.cu
   br label %bb.cw
 
 bb.cw:                                            ; preds = %bb.cv, %._crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre8.i, %._crit_edge.i ], [ 0, %bb.cv ]
   %i.nj = phi ptr [ %.pre.i, %._crit_edge.i ], [ null, %bb.cv ]
   store ptr %i.nj, ptr %i.v, align 8, !tbaa !48
-  %18 = sext i32 %i.nh to i64
   br label %uv__fs_scandir.exit
 
 uv__fs_scandir.exit:                              ; preds = %bb.cu, %bb.cw
-  %.0.i103 = phi i64 [ %18, %bb.cw ], [ -1, %bb.cu ]
+  %.0.i103 = phi i64 [ %.pre-phi.i, %bb.cw ], [ -1, %bb.cu ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #15
   br label %uv__fs_readlink.exit
 

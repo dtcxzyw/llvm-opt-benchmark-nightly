@@ -205,7 +205,13 @@ bb.h:                                             ; preds = %.preheader62.i
 bb.i:                                             ; preds = %.preheader62.i
   %i.bu = and i32 %i.br, 3                        ; 2 uses
   %i.bv = icmp eq i32 %i.bu, 0
-  br i1 %i.bv, label %bb.j, label %bb.o
+  br i1 %i.bv, label %bb.j, label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %bb.i
+  %.pre13.i.i = zext nneg i32 %i.bu to i64
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.l, i64 %.pre13.i.i
+  %.pre85.i = load i8, ptr %.phi.trans.insert.i, align 1, !tbaa !10
+  br label %bb.o
 
 bb.j:                                             ; preds = %bb.i
   %i.bw = sext i32 %i.bp to i64
@@ -266,25 +272,24 @@ bb.n:                                             ; preds = %bb.m, %bb.j
   %i.df = mul nuw nsw i32 %i.de, 85
   %i.dg = add nuw nsw i32 %i.df, %i.cu
   %i.dh = mul nuw nsw i32 %i.dg, 85
-  %i.di = add nuw nsw i32 %i.dh, %i.cn
+  %i.di = add nuw nsw i32 %i.dh, %i.cn            ; 2 uses
   store i32 %i.di, ptr %i.l, align 4
   %i.dj = add nsw i32 %i.ci, 5                    ; 3 uses
   store i32 %i.dj, ptr %i.d, align 4, !tbaa !19
+  %2 = trunc i32 %i.di to i8
   br label %bb.o
 
-bb.o:                                             ; preds = %bb.n, %bb.i
-  %.promoted1445.i = phi i32 [ %.promoted1446.i, %bb.n ], [ %.promoted1447.i, %bb.i ]
-  %.promoted1338.i = phi i32 [ %i.dj, %bb.n ], [ %.promoted1339.i, %bb.i ]
-  %.promoted1230.i = phi ptr [ %.promoted1231.i, %bb.n ], [ %.promoted1232.i, %bb.i ]
-  %i.dk = phi i32 [ %i.cf, %bb.n ], [ %i.bo, %bb.i ]
-  %i.dl = phi i32 [ %i.dj, %bb.n ], [ %i.bp, %bb.i ]
-  %i.dm = phi ptr [ %i.cg, %bb.n ], [ %i.bq, %bb.i ]
-  %2 = zext nneg i32 %i.bu to i64
-  %3 = getelementptr inbounds nuw i8, ptr %i.l, i64 %2
-  %4 = load i8, ptr %3, align 1, !tbaa !10
+bb.o:                                             ; preds = %bb.n, %._crit_edge.i.i
+  %3 = phi i8 [ %.pre85.i, %._crit_edge.i.i ], [ %2, %bb.n ]
+  %.promoted1445.i = phi i32 [ %.promoted1447.i, %._crit_edge.i.i ], [ %.promoted1446.i, %bb.n ]
+  %.promoted1338.i = phi i32 [ %.promoted1339.i, %._crit_edge.i.i ], [ %i.dj, %bb.n ]
+  %.promoted1230.i = phi ptr [ %.promoted1232.i, %._crit_edge.i.i ], [ %.promoted1231.i, %bb.n ]
+  %i.dk = phi i32 [ %i.bo, %._crit_edge.i.i ], [ %i.cf, %bb.n ]
+  %i.dl = phi i32 [ %i.bp, %._crit_edge.i.i ], [ %i.dj, %bb.n ]
+  %i.dm = phi ptr [ %i.bq, %._crit_edge.i.i ], [ %i.cg, %bb.n ]
   %i.dn = add nsw i32 %i.br, 1                    ; 3 uses
   store i32 %i.dn, ptr %i.e, align 8, !tbaa !20
-  %i.do = zext i8 %4 to i32
+  %i.do = zext i8 %3 to i32
   br label %_ZL5zget8P4zbuf.exit.i.i
 
 _ZL5zget8P4zbuf.exit.i.i:                         ; preds = %bb.o, %bb.l
@@ -687,7 +692,11 @@ bb.d:                                             ; preds = %bb.b
   %i.j = load i32, ptr %i.c, align 8, !tbaa !20   ; 2 uses
   %i.k = and i32 %i.j, 3                          ; 2 uses
   %i.l = icmp eq i32 %i.k, 0
-  br i1 %i.l, label %bb.e, label %bb.j
+  br i1 %i.l, label %bb.e, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.d
+  %.pre13 = zext nneg i32 %i.k to i64
+  br label %bb.j
 
 bb.e:                                             ; preds = %bb.d
   %i.m = load ptr, ptr %0, align 8, !tbaa !17     ; 2 uses
@@ -754,9 +763,9 @@ bb.i:                                             ; preds = %bb.h, %bb.e
   store i32 %i.bb, ptr %i.d, align 4, !tbaa !19
   br label %bb.j
 
-bb.j:                                             ; preds = %bb.i, %bb.d
-  %1 = zext nneg i32 %i.k to i64
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.f, i64 %1
+bb.j:                                             ; preds = %._crit_edge, %bb.i
+  %.pre-phi = phi i64 [ %.pre13, %._crit_edge ], [ 0, %bb.i ]
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.f, i64 %.pre-phi
   %i.bd = load i8, ptr %i.bc, align 1, !tbaa !10
   %i.be = add nsw i32 %i.j, 1
   store i32 %i.be, ptr %i.c, align 8, !tbaa !20

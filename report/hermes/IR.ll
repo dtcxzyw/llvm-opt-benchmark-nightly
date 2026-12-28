@@ -205,7 +205,11 @@ bb.c:                                             ; preds = %bb.a, %_ZN4llvh11ra
   %.010 = phi i1 [ true, %bb.a ], [ %.1, %_ZN4llvh11raw_ostreamlsENS_9StringRefE.exit ] ; 4 uses
   %i.c = icmp eq i64 %indvars.iv, 7
   %.pre = load i16, ptr %0, align 2, !tbaa !242   ; 2 uses
-  br i1 %i.c, label %bb.d, label %bb.e
+  br i1 %i.c, label %bb.d, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.c
+  %.pre13 = trunc nuw nsw i64 %indvars.iv to i32
+  br label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   switch i16 %.pre, label %bb.e [
@@ -213,10 +217,10 @@ bb.d:                                             ; preds = %bb.c
     i16 512, label %_ZN4llvh11raw_ostreamlsENS_9StringRefE.exit
   ]
 
-bb.e:                                             ; preds = %bb.d, %bb.c
+bb.e:                                             ; preds = %._crit_edge, %bb.d
+  %.pre-phi = phi i32 [ %.pre13, %._crit_edge ], [ 7, %bb.d ]
   %2 = zext i16 %.pre to i32
-  %3 = trunc nuw nsw i64 %indvars.iv to i32
-  %i.d = shl nuw nsw i32 1, %3
+  %i.d = shl nuw nsw i32 1, %.pre-phi
   %i.e = and i32 %i.d, %2
   %.not = icmp eq i32 %i.e, 0
   br i1 %.not, label %_ZN4llvh11raw_ostreamlsENS_9StringRefE.exit, label %bb.f

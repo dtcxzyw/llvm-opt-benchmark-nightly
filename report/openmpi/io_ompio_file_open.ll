@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %.not = icmp ne i32 %1, 0                       ; 2 uses
-  %spec.store.select = zext i1 %.not to i32       ; 3 uses
+  %spec.store.select = zext i1 %.not to i32       ; 2 uses
   store i32 %spec.store.select, ptr %i.a, align 4, !tbaa !69
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 48
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !46   ; 2 uses
@@ -234,8 +234,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.x, label %.sink.split, label %bb.g
 
 .sink.split:                                      ; preds = %bb.e, %bb.f
+  %.sink = phi i32 [ 1, %bb.f ], [ 0, %bb.e ]
   %i.y = getelementptr inbounds nuw i8, ptr %i.c, i64 124
-  store i32 %spec.store.select, ptr %i.y, align 4, !tbaa !75
+  store i32 %.sink, ptr %i.y, align 4, !tbaa !75
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split, %bb.f

@@ -205,11 +205,11 @@ bb.g:                                             ; preds = %._crit_edge222.i, %
   %i.bz = load i8, ptr %i.bg, align 8, !tbaa !631, !range !27, !noundef !28
   %i.ca = trunc nuw i8 %i.bz to i1
   %i.cb = getelementptr inbounds nuw [4 x i8], ptr %i.bi, i64 %indvars.iv.next279.i
-  %i.cc = load i32, ptr %i.cb, align 4, !tbaa !15 ; 2 uses
-  %6 = sext i32 %i.cc to i64                      ; 2 uses
+  %i.cc = load i32, ptr %i.cb, align 4, !tbaa !15 ; 3 uses
   br i1 %i.ca, label %bb.h, label %._crit_edge281.i
 
 bb.h:                                             ; preds = %bb.g
+  %6 = sext i32 %i.cc to i64
   %i.cd = getelementptr inbounds nuw [4 x i8], ptr %i.bh, i64 %6
   %i.ce = load i32, ptr %i.cd, align 4, !tbaa !15
   %i.cf = icmp eq i32 %i.ce, 0
@@ -223,7 +223,8 @@ bb.h:                                             ; preds = %bb.g
   %i.ck = and i1 %i.cj, %i.ci                     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, i8 0, i64 12, i1 false)
-  %i.cl = getelementptr inbounds [4 x i8], ptr %i.a, i64 %6
+  %7 = sext i32 %i.cc to i64
+  %i.cl = getelementptr inbounds [4 x i8], ptr %i.a, i64 %7
   store i32 1, ptr %i.cl, align 4, !tbaa !15
   %i.cm = getelementptr inbounds nuw [32 x i8], ptr %i.bm, i64 %indvars.iv.next279.i ; 4 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 8

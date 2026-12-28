@@ -205,11 +205,12 @@ bb.l:                                             ; preds = %bb.a
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 0, ptr %i.v, align 8, !tbaa !54, !alias.scope !892
   store i8 0, ptr %i.a, align 8, !tbaa !53, !alias.scope !892
+  %.pre = sext i32 %1 to i64
   br label %_ZN6casadi9to_stringB5cxx11ENS_8CategoryE.exit
 
 _ZN6casadi9to_stringB5cxx11ENS_8CategoryE.exit:   ; preds = %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l
+  %.pre-phi = phi i64 [ 0, %bb.b ], [ 2, %bb.c ], [ 5, %bb.d ], [ 6, %bb.e ], [ 7, %bb.f ], [ 8, %bb.g ], [ 1, %bb.h ], [ 3, %bb.i ], [ 4, %bb.j ], [ 9, %bb.k ], [ %.pre, %bb.l ] ; 3 uses
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 808
-  %5 = sext i32 %1 to i64                         ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 816
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !232
   %i.y = load ptr, ptr %4, align 8, !tbaa !233    ; 2 uses
@@ -217,18 +218,18 @@ _ZN6casadi9to_stringB5cxx11ENS_8CategoryE.exit:   ; preds = %bb.b, %bb.c, %bb.d,
   %i.aa = ptrtoint ptr %i.y to i64
   %i.ab = sub i64 %i.z, %i.aa
   %i.ac = sdiv exact i64 %i.ab, 24                ; 2 uses
-  %.not.i.i.i = icmp ugt i64 %i.ac, %5
+  %.not.i.i.i = icmp ugt i64 %i.ac, %.pre-phi
   br i1 %.not.i.i.i, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %_ZN6casadi9to_stringB5cxx11ENS_8CategoryE.exit
-  invoke void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.714, i64 noundef %5, i64 noundef %i.ac) #29
+  invoke void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.714, i64 noundef %.pre-phi, i64 noundef %i.ac) #29
           to label %.noexc unwind label %bb.p
 
 .noexc:                                           ; preds = %bb.m
   unreachable
 
 bb.n:                                             ; preds = %_ZN6casadi9to_stringB5cxx11ENS_8CategoryE.exit
-  %i.ad = getelementptr inbounds nuw [24 x i8], ptr %i.y, i64 %5
+  %i.ad = getelementptr inbounds nuw [24 x i8], ptr %i.y, i64 %.pre-phi
   invoke void @_ZNK6casadi18DaeBuilderInternal7reorderERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorImSaImEERKSB_(ptr noundef nonnull align 8 dereferenceable(1017) %0, ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(24) %i.ad, ptr noundef nonnull align 8 dereferenceable(24) %2)
           to label %bb.o unwind label %bb.p
 

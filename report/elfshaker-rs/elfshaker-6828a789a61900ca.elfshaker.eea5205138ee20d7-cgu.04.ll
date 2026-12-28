@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %_RNvMNtNtNtCsfwHX9X
   br i1 %i.ag, label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %.noexc6.peel.i
-  %i.ah = icmp eq ptr %i.af, null                 ; 2 uses
+  %i.ah = icmp eq ptr %i.af, null
   br i1 %i.ah, label %.peel.next.i.preheader, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
@@ -213,11 +213,11 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.ak, label %.loopexit.i, label %.peel.next.i.preheader
 
 .peel.next.i.preheader:                           ; preds = %bb.d, %bb.c
+  %storemerge.i.ph = phi i8 [ 0, %bb.d ], [ 1, %bb.c ]
   br label %.peel.next.i
 
 .peel.next.i:                                     ; preds = %.peel.next.i.backedge, %.peel.next.i.preheader
-  %storemerge.in.i = phi i1 [ %i.ah, %.peel.next.i.preheader ], [ %i.bb, %.peel.next.i.backedge ] ; 2 uses
-  %storemerge.i = zext i1 %storemerge.in.i to i8
+  %storemerge.i = phi i8 [ %storemerge.i.ph, %.peel.next.i.preheader ], [ %storemerge.i.be, %.peel.next.i.backedge ] ; 2 uses
   store i8 %storemerge.i, ptr %i.i, align 8, !alias.scope !740
   call void @llvm.experimental.noalias.scope.decl(metadata !742)
   %i.al = load i64, ptr %i.f, align 8, !alias.scope !733, !noundef !5 ; 6 uses
@@ -246,13 +246,14 @@ bb.d:                                             ; preds = %bb.c
   store i64 %i.au, ptr %i.ao, align 8, !alias.scope !737, !noalias !744
   store i64 %i.al, ptr %i.e, align 8, !alias.scope !733
   %.pre.i = load i8, ptr %i.i, align 8, !range !14, !alias.scope !740
-  %1 = trunc nuw i8 %.pre.i to i1
-  br i1 %1, label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.thread.i, label %bb.e
+  br label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i
 
-_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i: ; preds = %.peel.next.i
-  br i1 %storemerge.in.i, label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.thread.i, label %bb.e
+_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i: ; preds = %.noexc.i, %.peel.next.i
+  %1 = phi i8 [ %.pre.i, %.noexc.i ], [ %storemerge.i, %.peel.next.i ]
+  %2 = trunc nuw i8 %1 to i1
+  br i1 %2, label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.thread.i, label %bb.e
 
-bb.e:                                             ; preds = %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i, %.noexc.i
+bb.e:                                             ; preds = %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i
   %i.av = load i8, ptr %i.j, align 1, !range !14, !alias.scope !740, !noundef !5
   %i.aw = trunc nuw i8 %i.av to i1
   store i64 0, ptr %i.f, align 8, !alias.scope !740
@@ -271,7 +272,7 @@ bb.e:                                             ; preds = %_RNvMNtNtNtCsfwHX9X
   br i1 %i.ba, label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.i, label %bb.f
 
 bb.f:                                             ; preds = %.noexc6.i
-  %i.bb = icmp eq ptr %i.az, null                 ; 2 uses
+  %i.bb = icmp eq ptr %i.az, null
   br i1 %i.bb, label %.peel.next.i.backedge, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -282,6 +283,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.be, label %.loopexit.i, label %.peel.next.i.backedge
 
 .peel.next.i.backedge:                            ; preds = %bb.g, %bb.f
+  %storemerge.i.be = phi i8 [ 0, %bb.g ], [ 1, %bb.f ]
   br label %.peel.next.i, !llvm.loop !729
 
 .loopexit.i:                                      ; preds = %bb.g, %bb.d
@@ -293,7 +295,7 @@ _RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj
   %.not.i = icmp eq ptr %.lcssa.i, null
   br i1 %.not.i, label %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.thread.i, label %_RNvMs5_NtNtCsfwHX9XeyMnn_4zstd6stream5writeINtB5_7EncoderQINtNtCs1xwejQucwHj_5alloc3vec3VechEE10try_finishCskuiImRAV2ip_9elfshaker.exit
 
-_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.thread.i: ; preds = %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i, %.noexc.i, %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.i, %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.peel.i
+_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.thread.i: ; preds = %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.i, %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE6finishCskuiImRAV2ip_9elfshaker.exit.i, %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17write_from_offsetCskuiImRAV2ip_9elfshaker.exit.i.peel.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !746
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !746
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.b, ptr noundef nonnull align 8 dereferenceable(64) %0, i64 64, i1 false), !noalias !730

@@ -205,8 +205,12 @@ bb.h:                                             ; preds = %_ZN3fmt3v116detail2
   %i.ae = load i32, ptr %3, align 4, !tbaa !822
   %.not = icmp eq i32 %i.ae, 0                    ; 2 uses
   %brmerge = or i1 %i.q, %.not
+  br i1 %brmerge, label %._crit_edge, label %bb.i
+
+._crit_edge:                                      ; preds = %bb.h
   %.mux = select i1 %.not, i64 0, i64 %.1
-  br i1 %brmerge, label %bb.n, label %bb.i
+  %.pre = zext i1 %i.q to i8
+  br label %bb.n
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #27
@@ -400,11 +404,11 @@ _ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit: ; preds = %b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #27
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.h, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit
-  %.021 = phi i64 [ %.mux, %bb.h ], [ %i.ck, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ]
-  %8 = zext i1 %i.q to i8
+bb.n:                                             ; preds = %._crit_edge, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 0, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ]
+  %.021 = phi i64 [ %.mux, %._crit_edge ], [ %i.ck, %_ZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEE.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #27
-  store i8 %8, ptr %7, align 8, !tbaa !826
+  store i8 %.pre-phi, ptr %7, align 8, !tbaa !826
   %i.cl = getelementptr inbounds nuw i8, ptr %7, i64 8
   store ptr %1, ptr %i.cl, align 8, !tbaa !164
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16

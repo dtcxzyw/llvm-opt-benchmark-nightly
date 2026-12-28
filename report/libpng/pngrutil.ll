@@ -205,6 +205,8 @@ bb.o:                                             ; preds = %bb.n
 ._crit_edge55:                                    ; preds = %bb.o
   %.phi.trans.insert56 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
   %.pre57 = load i8, ptr %.phi.trans.insert56, align 1, !tbaa !8
+  %.pre58 = zext i8 %.pre54 to i16
+  %4 = shl nuw i16 %.pre58, 8
   br label %bb.s
 
 bb.p:                                             ; preds = %bb.o
@@ -224,12 +226,11 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   br label %bb.y
 
 bb.s:                                             ; preds = %._crit_edge55, %bb.q
+  %.pre-phi = phi i16 [ %4, %._crit_edge55 ], [ 0, %bb.q ]
   %i.as = phi i8 [ %.pre57, %._crit_edge55 ], [ %i.aq, %bb.q ]
   store i8 0, ptr %3, align 2, !tbaa !185
-  %4 = zext i8 %.pre54 to i16
-  %5 = shl nuw i16 %4, 8
   %i.at = zext i8 %i.as to i16
-  %i.au = or disjoint i16 %5, %i.at               ; 4 uses
+  %i.au = or disjoint i16 %.pre-phi, %i.at        ; 4 uses
   %i.av = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i16 %i.au, ptr %i.av, align 2, !tbaa !191
   %i.aw = getelementptr inbounds nuw i8, ptr %3, i64 6

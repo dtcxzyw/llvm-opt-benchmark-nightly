@@ -205,7 +205,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 ..loopexit_crit_edge.us:                          ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %.preheader55.split.us
   %i.cp = add nuw i64 %.04365.us, 1               ; 2 uses
   %exitcond92.not = icmp eq i64 %i.cp, %i.an
-  br i1 %exitcond92.not, label %.split.us, label %.preheader55.split.us, !llvm.loop !214
+  br i1 %exitcond92.not, label %.split.us.loopexit86, label %.preheader55.split.us, !llvm.loop !214
 
 .preheader.us:                                    ; preds = %.preheader55.split.us
   %i.cq = load ptr, ptr %6, align 8, !tbaa !119, !llvm.access.group !208
@@ -302,13 +302,17 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   %exitcond.not.3 = icmp eq i64 %i.ek, %.fr84
   br i1 %exitcond.not.3, label %.preheader55.split.us.preheader, label %.lr.ph, !llvm.loop !220
 
-.split.us:                                        ; preds = %..loopexit_crit_edge.us, %.lr.ph68
+.split.us.loopexit86:                             ; preds = %..loopexit_crit_edge.us
+  %.pre93 = trunc i64 %.fr84 to i32
+  br label %.split.us
+
+.split.us:                                        ; preds = %.lr.ph68, %.split.us.loopexit86
+  %.pre-phi = phi i32 [ %.pre93, %.split.us.loopexit86 ], [ 0, %.lr.ph68 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #16, !llvm.access.group !208
   store float +inf, ptr %i.e, align 4, !tbaa !95, !llvm.access.group !208
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #16, !llvm.access.group !208
   store i32 0, ptr %i.f, align 4, !tbaa !91, !llvm.access.group !208
-  %8 = trunc i64 %.fr84 to i32
-  invoke void @_ZN5faiss31HeapWithBucketsGenericCMaxFloatILj16ELj1EE7bs_addnEjjPKfjPfPi(i32 noundef 1, i32 noundef %8, ptr noundef %.sroa.051.0, i32 noundef 1, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f)
+  invoke void @_ZN5faiss31HeapWithBucketsGenericCMaxFloatILj16ELj1EE7bs_addnEjjPKfjPfPi(i32 noundef 1, i32 noundef %.pre-phi, ptr noundef %.sroa.051.0, i32 noundef 1, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f)
           to label %_ZN5faiss24HeapWithBucketsCMaxFloatILj16ELj1ELNS_9SIMDLevelE0EE4addnEjPKfjPfPi.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.access.group !208
 
 _ZN5faiss24HeapWithBucketsCMaxFloatILj16ELj1ELNS_9SIMDLevelE0EE4addnEjPKfjPfPi.exit: ; preds = %.split.us

@@ -202,13 +202,14 @@ bb.j:                                             ; preds = %_ZN4i18n12phonenumb
 bb.k:                                             ; preds = %bb.j, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i
   %.pre = phi ptr [ %.pre.pre, %bb.j ], [ %.pre.pre3, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i ]
   store i32 %2, ptr %i.s, align 8, !tbaa !23
+  %.pre6 = sext i32 %2 to i64
   br label %_ZN4i18n12phonenumbers11UnicodeText4Repr6resizeEi.exit
 
 _ZN4i18n12phonenumbers11UnicodeText4Repr6resizeEi.exit: ; preds = %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i, %bb.k
+  %.pre-phi = phi i64 [ 0, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i ], [ %.pre6, %bb.k ]
   %i.z = phi ptr [ null, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i ], [ %.pre, %bb.k ]
   store i8 1, ptr %i.b, align 8, !tbaa !24
-  %3 = sext i32 %2 to i64
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr align 1 %1, i64 %3, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr align 1 %1, i64 %.pre-phi, i1 false)
   ret void
 }
 
@@ -611,13 +612,14 @@ bb.j:                                             ; preds = %_ZN4i18n12phonenumb
 bb.k:                                             ; preds = %bb.j, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i
   %.pre.i = phi ptr [ %.pre.pre.i, %bb.j ], [ %.pre.pre3.i, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i ]
   store i32 %i.c, ptr %i.v, align 8, !tbaa !23
+  %.pre6.i = sext i32 %i.c to i64
   br label %_ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit
 
 _ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit: ; preds = %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i, %bb.k
+  %.pre-phi.i = phi i64 [ 0, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i ], [ %.pre6.i, %bb.k ]
   %i.ac = phi ptr [ null, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i ], [ %.pre.i, %bb.k ]
   store i8 1, ptr %i.e, align 8, !tbaa !24
-  %2 = sext i32 %i.c to i64
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ac, ptr readonly align 1 %i.a, i64 %2, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ac, ptr readonly align 1 %i.a, i64 %.pre-phi.i, i1 false)
   ret ptr %0
 }
 
@@ -820,13 +822,14 @@ bb.j:                                             ; preds = %_ZN4i18n12phonenumb
 bb.k:                                             ; preds = %bb.j, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i
   %.pre.i = phi ptr [ %.pre.pre.i, %bb.j ], [ %.pre.pre3.i, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i ]
   store i32 %2, ptr %i.v, align 8, !tbaa !23
+  %.pre6.i = sext i32 %2 to i64
   br label %_ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit
 
 _ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit: ; preds = %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i, %bb.k
+  %.pre-phi.i = phi i64 [ 0, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i ], [ %.pre6.i, %bb.k ]
   %i.ac = phi ptr [ null, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i ], [ %.pre.i, %bb.k ]
   store i8 1, ptr %i.e, align 8, !tbaa !24
-  %6 = sext i32 %2 to i64                         ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ac, ptr readonly align 1 %1, i64 %6, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ac, ptr readonly align 1 %1, i64 %.pre-phi.i, i1 false)
   %i.ad = tail call noundef i32 @_ZN4i18n12phonenumbers6UniLib20SpanInterchangeValidEPKci(ptr noundef %1, i32 noundef %2)
   %i.ae = icmp eq i32 %2, %i.ad                   ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 17
@@ -943,6 +946,7 @@ bb.p:                                             ; preds = %_ZNKSt7__cxx1112bas
 _ZN4i18n12phonenumbers13LoggerHandlerD2Ev.exit:   ; preds = %bb.l, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i9
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
   %i.br = load ptr, ptr %0, align 8, !tbaa !49    ; 5 uses
+  %6 = sext i32 %2 to i64
   %i.bs = getelementptr inbounds i8, ptr %i.br, i64 %6 ; 3 uses
   %i.bt = icmp sgt i32 %2, 0
   br i1 %i.bt, label %.lr.ph.i, label %_ZN4i18n12phonenumbersL25ConvertToInterchangeValidEPci.exit
@@ -1157,13 +1161,14 @@ bb.j:                                             ; preds = %_ZN4i18n12phonenumb
 bb.k:                                             ; preds = %bb.j, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i
   %.pre.i = phi ptr [ %.pre.pre.i, %bb.j ], [ %.pre.pre3.i, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i ]
   store i32 %2, ptr %i.s, align 8, !tbaa !23
+  %.pre6.i = sext i32 %2 to i64
   br label %_ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit
 
 _ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit: ; preds = %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i, %bb.k
+  %.pre-phi.i = phi i64 [ 0, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i ], [ %.pre6.i, %bb.k ]
   %i.z = phi ptr [ null, %_ZN4i18n12phonenumbers11UnicodeText4Repr5clearEv.exit.i.i ], [ %.pre.i, %bb.k ]
   store i8 1, ptr %i.b, align 8, !tbaa !24
-  %3 = sext i32 %2 to i64
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr readonly align 1 %1, i64 %3, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr readonly align 1 %1, i64 %.pre-phi.i, i1 false)
   ret ptr %0
 }
 
@@ -1566,11 +1571,11 @@ bb.r:                                             ; preds = %_ZN4i18n12phonenumb
 _ZN4i18n12phonenumbers11UnicodeText4Repr4CopyEPKci.exit: ; preds = %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i, %bb.r
   %.pre.i = phi ptr [ %.pre.pre.i, %bb.r ], [ %.pre.pre3.i, %_ZN4i18n12phonenumbers11UnicodeText4Repr7reserveEi.exit.i.i ]
   store i32 %2, ptr %i.bp, align 8, !tbaa !23
+  %.pre6.i = sext i32 %2 to i64                   ; 2 uses
   store i8 1, ptr %i.ay, align 8, !tbaa !24
-  %6 = sext i32 %2 to i64                         ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.pre.i, ptr readonly align 1 %1, i64 %6, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.pre.i, ptr readonly align 1 %1, i64 %.pre6.i, i1 false)
   %i.bw = load ptr, ptr %0, align 8, !tbaa !49    ; 7 uses
-  %i.bx = getelementptr inbounds i8, ptr %i.bw, i64 %6 ; 3 uses
+  %i.bx = getelementptr inbounds i8, ptr %i.bw, i64 %.pre6.i ; 3 uses
   %i.by = icmp sgt i32 %2, 0
   br i1 %i.by, label %.lr.ph.i, label %_ZN4i18n12phonenumbersL25ConvertToInterchangeValidEPci.exit
 

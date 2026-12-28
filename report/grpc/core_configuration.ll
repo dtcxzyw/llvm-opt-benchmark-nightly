@@ -204,7 +204,11 @@ bb.f:                                             ; preds = %_ZN4absl12lts_20250
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #25
   store i32 2, ptr %i.c, align 4, !tbaa !78
   %.not.i = icmp eq i32 %0, 2
-  br i1 %.not.i, label %bb.g, label %bb.i, !prof !136
+  br i1 %.not.i, label %bb.g, label %.critedge43._crit_edge, !prof !136
+
+.critedge43._crit_edge:                           ; preds = %.critedge43
+  %.pre = sext i32 %0 to i64
+  br label %bb.i
 
 bb.g:                                             ; preds = %.critedge43
   %i.k = call noundef nonnull ptr @_ZN4absl12lts_2025051212log_internal17MakeCheckOpStringINS1_21detect_specialization24StringifyToStreamWrapperIN9grpc_core17CoreConfiguration12BuilderScopeEEES8_EEPKcT_T0_SA_(ptr nonnull align 4 dereferenceable(4) %i.b, ptr nonnull align 4 dereferenceable(4) %i.c, ptr noundef nonnull @.str.5)
@@ -224,10 +228,10 @@ bb.h:                                             ; preds = %bb.g
   call void @_ZN4absl12lts_2025051212log_internal15LogMessageFatalD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %6) #27
   unreachable
 
-bb.i:                                             ; preds = %.critedge43.thread, %.critedge43
+bb.i:                                             ; preds = %.critedge43._crit_edge, %.critedge43.thread
+  %.pre-phi = phi i64 [ %.pre, %.critedge43._crit_edge ], [ 0, %.critedge43.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #25
-  %9 = sext i32 %0 to i64
-  %i.m = getelementptr inbounds nuw [8 x i8], ptr @_ZN9grpc_core17CoreConfiguration9builders_E, i64 %9 ; 3 uses
+  %i.m = getelementptr inbounds nuw [8 x i8], ptr @_ZN9grpc_core17CoreConfiguration9builders_E, i64 %.pre-phi ; 3 uses
   %i.n = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #28 ; 9 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.n, i8 0, i64 64, i1 false)
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 3 uses

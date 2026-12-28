@@ -203,7 +203,11 @@ bb.o:                                             ; preds = %bb.n
   %i.bc = load ptr, ptr %i.p, align 8, !tbaa !34
   %i.bd = tail call double @SUNLinSolResNorm(ptr noundef %i.bc) #12 ; 0 uses
   %i.be = icmp eq i32 %i.bb, 0
-  br i1 %i.be, label %bb.p, label %bb.r
+  br i1 %i.be, label %bb.p, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.o
+  %.pre92 = sext i32 %i.bb to i64
+  br label %bb.r
 
 bb.p:                                             ; preds = %bb.o
   %i.bf = load ptr, ptr %i.p, align 8, !tbaa !34
@@ -216,17 +220,18 @@ bb.q:                                             ; preds = %bb.p
   %i.bi = tail call ptr @SUNLinSolResid(ptr noundef %i.bh) #12
   br label %bb.s
 
-bb.r:                                             ; preds = %bb.p, %bb.o
+bb.r:                                             ; preds = %._crit_edge, %bb.p
+  %.pre.pre-phi = phi i64 [ %.pre92, %._crit_edge ], [ 0, %bb.p ]
   %i.bj = load ptr, ptr %i.ac, align 8, !tbaa !57
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %bb.q
   %.sink = phi ptr [ %i.bj, %bb.r ], [ %i.bi, %bb.q ]
+  %.pre-phi = phi i64 [ %.pre.pre-phi, %bb.r ], [ 0, %bb.q ]
   tail call void @N_VScale(double noundef 1.000000e+00, ptr noundef %.sink, ptr noundef %1) #12
-  %6 = sext i32 %i.bb to i64
   %i.bk = getelementptr inbounds nuw i8, ptr %i.b, i64 144 ; 2 uses
   %i.bl = load i64, ptr %i.bk, align 8, !tbaa !72
-  %i.bm = add nsw i64 %i.bl, %6
+  %i.bm = add nsw i64 %i.bl, %.pre-phi
   store i64 %i.bm, ptr %i.bk, align 8, !tbaa !72
   br label %bb.u
 

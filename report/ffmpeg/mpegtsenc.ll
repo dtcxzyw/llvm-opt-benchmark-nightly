@@ -205,7 +205,11 @@ bb.co:                                            ; preds = %bb.cm
 
 bb.cp:                                            ; preds = %bb.cl
   %.not475.i = icmp eq i32 %i.qe, 0
-  br i1 %.not475.i, label %bb.cq, label %bb.cr
+  br i1 %.not475.i, label %bb.cq, label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %bb.cp
+  %.pre689.i = sext i32 %i.qe to i64
+  br label %bb.cr
 
 bb.cq:                                            ; preds = %bb.cp
   %i.qp = getelementptr inbounds nuw i8, ptr %i.u, i64 24
@@ -218,11 +222,11 @@ bb.cq:                                            ; preds = %bb.cp
   store i32 %i.qs, ptr %i.qt, align 8, !tbaa !75
   br label %bb.cr
 
-bb.cr:                                            ; preds = %bb.cq, %bb.cp
+bb.cr:                                            ; preds = %bb.cq, %._crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre689.i, %._crit_edge.i ], [ 0, %bb.cq ]
   %i.qu = getelementptr inbounds nuw i8, ptr %i.u, i64 48
   %i.qv = load ptr, ptr %i.qu, align 8, !tbaa !73
-  %2 = sext i32 %i.qe to i64
-  %i.qw = getelementptr inbounds i8, ptr %i.qv, i64 %2
+  %i.qw = getelementptr inbounds i8, ptr %i.qv, i64 %.pre-phi.i
   %i.qx = sext i32 %.7.i to i64
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.qw, ptr align 1 %.10394.i, i64 %i.qx, i1 false)
   %i.qy = load i32, ptr %i.ph, align 4, !tbaa !69

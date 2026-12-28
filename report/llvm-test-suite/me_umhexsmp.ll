@@ -204,7 +204,11 @@ bb.v:                                             ; preds = %._crit_edge
   %.3172253 = phi i32 [ %.3172.ph, %bb.v ], [ %.3172.ph, %._crit_edge ], [ %12, %bb.r ] ; 3 uses
   %i.gc = phi i16 [ %.pre234, %bb.v ], [ %.pre235.pre, %._crit_edge ], [ %i.de, %bb.r ] ; 2 uses
   %i.gd = icmp eq i16 %i.gc, 0
-  br i1 %i.gd, label %bb.w, label %bb.y
+  br i1 %i.gd, label %bb.w, label %._crit_edge243
+
+._crit_edge243:                                   ; preds = %._crit_edge.thread
+  %.pre244 = sext i16 %i.gc to i32
+  br label %bb.y
 
 bb.w:                                             ; preds = %._crit_edge.thread
   %i.ge = load i16, ptr %9, align 2, !tbaa !122
@@ -223,12 +227,12 @@ bb.x:                                             ; preds = %bb.w
   %i.gn = icmp slt i32 %.3172253, %i.gm
   br i1 %i.gn, label %._crit_edge216.thread, label %bb.y
 
-bb.y:                                             ; preds = %bb.x, %bb.w, %._crit_edge.thread
+bb.y:                                             ; preds = %._crit_edge243, %bb.x, %bb.w
+  %.pre-phi = phi i32 [ %.pre244, %._crit_edge243 ], [ 0, %bb.x ], [ 0, %bb.w ]
   %i.go = load i32, ptr @start_me_refinement_qp, align 4, !tbaa !7 ; 3 uses
   %.not191 = icmp eq i32 %i.go, 0
   %spec.select = select i1 %.not191, i32 2147483647, i32 %.3172253 ; 2 uses
-  %14 = sext i16 %i.gc to i32
-  %i.gp = add nsw i32 %i.u, %14                   ; 2 uses
+  %i.gp = add nsw i32 %i.u, %.pre-phi             ; 2 uses
   %i.gq = icmp sgt i32 %i.gp, 0
   %i.gr = icmp slt i32 %i.gp, %i.bg
   %or.cond199 = select i1 %i.gq, i1 %i.gr, i1 false

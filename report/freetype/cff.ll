@@ -205,11 +205,12 @@ bb.aa:                                            ; preds = %bb.x
 
 bb.ab:                                            ; preds = %bb.x
   store i64 %i.ce, ptr %.0135228, align 8, !tbaa !116
+  %.pre = zext i8 %i.cf to i64
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.y, %bb.z, %bb.aa, %bb.ab
-  %3 = zext i8 %i.cf to i64
-  %i.cj = getelementptr inbounds nuw i8, ptr %.0135228, i64 %3
+  %.pre-phi = phi i64 [ 1, %bb.y ], [ 2, %bb.z ], [ 4, %bb.aa ], [ %.pre, %bb.ab ]
+  %i.cj = getelementptr inbounds nuw i8, ptr %.0135228, i64 %.pre-phi
   %i.ck = add i32 %.1142226, -1                   ; 2 uses
   %.not171 = icmp eq i32 %i.ck, 0
   br i1 %.not171, label %.loopexit, label %bb.x, !llvm.loop !510

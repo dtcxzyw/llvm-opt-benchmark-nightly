@@ -204,7 +204,12 @@ bb.a:
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6632), align 8, !tbaa !617
   store i32 %2, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6640), align 8, !tbaa !616
   %i.c = icmp eq i32 %2, 1
-  br i1 %i.c, label %bb.b, label %bb.h
+  br i1 %i.c, label %bb.b, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.a
+  %.pre29 = sext i32 %2 to i64
+  %4 = shl nsw i64 %.pre29, 3
+  br label %bb.h
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %1, align 8, !tbaa !499    ; 5 uses
@@ -252,10 +257,9 @@ sdslen.exit:                                      ; preds = %bb.c, %bb.d, %bb.e,
   %i.t = icmp eq i64 %.0.i, 0
   br i1 %i.t, label %.thread25.sink.split, label %bb.h
 
-bb.h:                                             ; preds = %bb.a, %sdslen.exit
-  %4 = sext i32 %2 to i64
-  %5 = shl nsw i64 %4, 3
-  %i.u = tail call noalias ptr @zmalloc(i64 noundef %5) #28
+bb.h:                                             ; preds = %sdslen.exit, %._crit_edge
+  %.pre-phi = phi i64 [ %4, %._crit_edge ], [ 8, %sdslen.exit ]
+  %i.u = tail call noalias ptr @zmalloc(i64 noundef %.pre-phi) #28
   store ptr %i.u, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6632), align 8, !tbaa !617
   %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6640), align 8, !tbaa !616
   %i.v = icmp sgt i32 %.pre, 0

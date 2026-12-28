@@ -205,6 +205,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 ._crit_edge:                                      ; preds = %bb.c
   %.pre = load i32, ptr %i.l, align 4
   %.pre240 = load i32, ptr %i.m, align 8
+  %.pre241 = zext i32 %i.d to i64
   %i.n = zext i32 %.pre to i64
   %i.o = zext i32 %.pre240 to i64
   br label %bb.e
@@ -217,17 +218,17 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %._crit_edge, %bb.d
+  %.pre-phi = phi i64 [ %.pre241, %._crit_edge ], [ 0, %bb.d ]
   %i.q = phi i64 [ %i.o, %._crit_edge ], [ 100, %bb.d ]
   %i.r = phi i64 [ %i.n, %._crit_edge ], [ 60000, %bb.d ]
   %i.s = getelementptr i8, ptr %0, i64 92         ; 2 uses
   %i.t = getelementptr i8, ptr %0, i64 96         ; 2 uses
   %i.u = icmp eq i32 %.0121, 0
-  %1 = zext i32 %i.d to i64
   %invariant.op = sub i32 -10, %i.b
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.aq, %bb.e
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.aq ], [ %1, %bb.e ] ; 4 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.aq ], [ %.pre-phi, %bb.e ] ; 4 uses
   %.0129 = phi i64 [ %.1130.lcssa, %bb.aq ], [ %i.q, %bb.e ] ; 2 uses
   %.0124 = phi i64 [ %.1125.lcssa, %bb.aq ], [ %i.r, %bb.e ] ; 3 uses
   %.0122 = phi i32 [ %.1123.lcssa, %bb.aq ], [ 0, %bb.e ] ; 2 uses

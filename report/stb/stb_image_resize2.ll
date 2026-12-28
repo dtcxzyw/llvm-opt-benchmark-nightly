@@ -205,6 +205,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 ._crit_edge:                                      ; preds = %bb.e
   %.pre118 = zext i32 %.096 to i64
+  %.pre119 = sext i32 %i.l to i64
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
@@ -220,14 +221,14 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge, %bb.f
+  %.pre-phi120 = phi i64 [ %.pre119, %._crit_edge ], [ 0, %bb.f ]
   %.pre-phi = phi i64 [ %.pre118, %._crit_edge ], [ %i.am, %bb.f ]
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !148
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 488
   %i.au = load i32, ptr %i.at, align 8, !tbaa !137
-  %2 = sext i32 %i.au to i64
-  %i.av = sext i32 %i.l to i64
-  %i.aw = mul nsw i64 %2, %i.av
+  %i.av = sext i32 %i.au to i64
+  %i.aw = mul nsw i64 %.pre-phi120, %i.av
   %i.ax = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.aw
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 484
   %i.az = load i32, ptr %i.ay, align 4, !tbaa !136

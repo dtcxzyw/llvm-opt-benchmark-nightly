@@ -205,7 +205,11 @@ bb.dt:                                            ; preds = %bb.ds
 bb.du:                                            ; preds = %bb.dt
   %i.oj = tail call i32 @serverPubsubSubscriptionCount() #30
   %i.ok = icmp sgt i32 %i.oj, 0
-  br i1 %i.ok, label %bb.dx, label %.critedge
+  br i1 %i.ok, label %._crit_edge, label %.critedge
+
+._crit_edge:                                      ; preds = %bb.du
+  %.pre564 = zext i1 %i.oi to i32
+  br label %bb.dx
 
 bb.dv:                                            ; preds = %bb.dt
   br i1 %i.oi, label %bb.dw, label %.critedge
@@ -215,7 +219,8 @@ bb.dw:                                            ; preds = %bb.dv
   %i.om = icmp sgt i32 %i.ol, 0
   br i1 %i.om, label %bb.dx, label %.critedge
 
-bb.dx:                                            ; preds = %bb.dw, %bb.du
+bb.dx:                                            ; preds = %._crit_edge, %bb.dw
+  %.pre-phi = phi i32 [ %.pre564, %._crit_edge ], [ 1, %bb.dw ]
   %i.on = getelementptr inbounds nuw i8, ptr %i.d, i64 2256
   %i.oo = load i32, ptr %i.on, align 8, !tbaa !407
   %i.op = tail call noundef i32 @llvm.bswap.i32(i32 %i.oo)
@@ -228,8 +233,7 @@ bb.dx:                                            ; preds = %bb.dw, %bb.du
   %i.ow = getelementptr inbounds nuw i8, ptr %i.ot, i64 %i.ou
   %i.ox = zext i32 %i.os to i64
   %i.oy = tail call ptr @createStringObject(ptr noundef nonnull %i.ow, i64 noundef %i.ox) #30 ; 2 uses
-  %1 = zext i1 %i.oi to i32
-  %i.oz = tail call i32 @pubsubPublishMessage(ptr noundef %i.ov, ptr noundef %i.oy, i32 noundef %1) #30 ; 0 uses
+  %i.oz = tail call i32 @pubsubPublishMessage(ptr noundef %i.ov, ptr noundef %i.oy, i32 noundef %.pre-phi) #30 ; 0 uses
   tail call void @decrRefCount(ptr noundef %i.ov) #30
   tail call void @decrRefCount(ptr noundef %i.oy) #30
   br label %.critedge

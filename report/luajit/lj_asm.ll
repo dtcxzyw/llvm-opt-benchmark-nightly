@@ -205,7 +205,12 @@ bb.ae:                                            ; preds = %bb.ad
   %i.ea = getelementptr inbounds i8, ptr %i.df, i64 -5 ; 2 uses
   store i8 4, ptr %i.ea, align 1, !tbaa !25
   %i.eb = icmp eq i32 %i.dz, 4
-  br i1 %i.eb, label %bb.af, label %bb.ah
+  br i1 %i.eb, label %bb.af, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.ae
+  %.pre = trunc nuw nsw i32 %i.dz to i8
+  %5 = or disjoint i8 %.pre, 64
+  br label %bb.ah
 
 bb.af:                                            ; preds = %bb.ae
   %i.ec = getelementptr inbounds i8, ptr %i.df, i64 -6 ; 2 uses
@@ -228,12 +233,11 @@ bb.ag:                                            ; preds = %bb.ac
   store i8 -57, ptr %i.eg, align 1, !tbaa !25
   br label %emit_rmro.exit75
 
-bb.ah:                                            ; preds = %bb.af, %bb.ae
-  %.130.i.i = phi ptr [ %i.ea, %bb.ae ], [ %i.ec, %bb.af ] ; 3 uses
-  %5 = trunc nuw nsw i32 %i.dz to i8
-  %6 = or disjoint i8 %5, 64
+bb.ah:                                            ; preds = %._crit_edge, %bb.af
+  %.pre-phi = phi i8 [ %5, %._crit_edge ], [ 68, %bb.af ]
+  %.130.i.i = phi ptr [ %i.ea, %._crit_edge ], [ %i.ec, %bb.af ] ; 3 uses
   %i.eh = getelementptr inbounds i8, ptr %.130.i.i, i64 -1
-  store i8 %6, ptr %i.eh, align 1, !tbaa !25
+  store i8 %.pre-phi, ptr %i.eh, align 1, !tbaa !25
   %i.ei = getelementptr i8, ptr %.130.i.i, i64 -2 ; 2 uses
   store i8 -57, ptr %i.ei, align 1, !tbaa !25
   %i.ej = and i32 %1, 8

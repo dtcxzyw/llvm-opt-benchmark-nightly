@@ -202,7 +202,7 @@ _RNvMs_Cseo6ZV82fEK1_3urlNtB4_3Url16cannot_be_a_base.exit: ; preds = %_RINvMs_Cs
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXs4_NtNtNtCskQDtHcQtBkN_5tokio7runtime4task4joinINtB5_10JoinHandleTjINtNtCsbvkFyIu7lgC_4core6result6ResultINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtCs1N9T06jgEdt_11arrow_array12record_batch11RecordBatchENtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEEENtNtNtB1c_6future6future6Future4pollCsdJxlLsGgtXr_16delta_benchmarks(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !5155 {
 bb.a:
-  %i.a = alloca [3 x i8], align 4                 ; 4 uses
+  %i.a = alloca [3 x i8], align 4                 ; 6 uses
   %i.b = alloca [2 x i8], align 1                 ; 8 uses
   %i.c = alloca [48 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
@@ -215,8 +215,12 @@ bb.a:
   switch i8 %i.g, label %default.unreachable [
     i8 0, label %bb.b
     i8 1, label %bb.c
-    i8 2, label %.thread31.a
+    i8 2, label %.thread36
   ], !prof !19
+
+.thread36:                                        ; preds = %bb.a
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
+  br label %.thread31
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
@@ -231,7 +235,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.noexc, %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 68
-  %i.i = load i8, ptr %i.h, align 4, !range !15, !noalias !5157, !noundef !10 ; 2 uses
+  %i.i = load i8, ptr %i.h, align 4, !range !15, !noalias !5157, !noundef !10
   %i.j = trunc nuw i8 %i.i to i1
   %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 69 ; 2 uses
   %i.l = load i8, ptr %i.k, align 1, !noalias !5157 ; 4 uses
@@ -250,27 +254,48 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.c
+  %.pre.pre-phi.i.i.i = phi i24 [ 256, %bb.f ], [ 0, %bb.c ]
   %.sroa.33.0.i.i.i = phi i8 [ %i.m, %bb.f ], [ %i.l, %bb.c ]
   store i8 %.sroa.33.0.i.i.i, ptr %i.k, align 1, !noalias !5157
   br label %bb.h
 
-.thread28:                                        ; preds = %bb.h, %bb.e, %bb.b
+.thread28:                                        ; preds = %4, %bb.e, %bb.b
   %lpad.thr_comm = landingpad { ptr, i32 }
           cleanup
   br label %.thread
 
-bb.h:                                             ; preds = %bb.e, %bb.g
-  %.sroa.4.0.i.i.i.a = phi i8 [ %i.l, %bb.g ], [ 0, %bb.e ]
-  %.sroa.0.0.i.i9.i = phi i1 [ false, %bb.g ], [ true, %bb.e ]
+bb.h:                                             ; preds = %bb.g, %bb.e
+  %.sroa.3.0.insert.ext.pre-phi.i.i.i = phi i24 [ %.pre.pre-phi.i.i.i, %bb.g ], [ 256, %bb.e ]
+  %.sroa.4.0.i.i.i = phi i8 [ %i.l, %bb.g ], [ undef, %bb.e ]
+  %.sroa.4.0.i.i.i.a = phi i8 [ 0, %bb.g ], [ 1, %bb.e ]
+  %.sroa.4.0.insert.ext.i.i.i = zext i8 %.sroa.4.0.i.i.i to i24
+  %.sroa.4.0.insert.shift.i.i.i = shl nuw i24 %.sroa.4.0.insert.ext.i.i.i, 16
+  %.sroa.3.0.insert.insert.i.i.i = add nuw nsw i24 %.sroa.4.0.insert.shift.i.i.i, %.sroa.3.0.insert.ext.pre-phi.i.i.i
+  %.sroa.0.0.insert.ext.i.i.i = zext nneg i8 %.sroa.4.0.i.i.i.a to i24
+  %.sroa.0.0.insert.insert.i.i.i = add nuw nsw i24 %.sroa.3.0.insert.insert.i.i.i, %.sroa.0.0.insert.ext.i.i.i ; 4 uses
+  %.sroa.08.0.extract.trunc.i = trunc i24 %.sroa.0.0.insert.insert.i.i.i to i8
+  %.sroa.08.1.extract.shift.i = lshr i24 %.sroa.0.0.insert.insert.i.i.i, 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i24 0, ptr %i.a, align 4
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  invoke void @_RNvXs4_NtNtCskQDtHcQtBkN_5tokio4task4coopNtB5_16RestoreOnPendingNtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4drop(ptr noalias noundef nonnull dereferenceable(2) %3)
+  %3 = icmp eq i8 %.sroa.08.0.extract.trunc.i, 2
+  br i1 %3, label %.thread31, label %4
+
+.thread31:                                        ; preds = %.thread36, %bb.h
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
+  br label %.thread31.a
+
+4:                                                ; preds = %bb.h
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  invoke void @_RNvXs4_NtNtCskQDtHcQtBkN_5tokio4task4coopNtB5_16RestoreOnPendingNtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4drop(ptr noalias noundef nonnull dereferenceable(2) %5)
           to label %bb.i unwind label %.thread28
 
-bb.i:                                             ; preds = %bb.h
+bb.i:                                             ; preds = %4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  br i1 %.sroa.0.0.i.i9.i, label %bb.j, label %.thread31.a
+  %6 = trunc i24 %.sroa.0.0.insert.insert.i.i.i to i1
+  %extract.t = trunc i24 %.sroa.08.1.extract.shift.i to i8
+  %sum.shift = lshr i24 %.sroa.0.0.insert.insert.i.i.i, 16
+  %extract.t35 = trunc nuw i24 %sum.shift to i8
+  br i1 %6, label %bb.j, label %.thread31.a
 
 bb.j:                                             ; preds = %bb.i
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -284,9 +309,9 @@ bb.k:                                             ; preds = %bb.j
   call fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6result6ResultTjIBH_INtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtCs1N9T06jgEdt_11arrow_array12record_batch11RecordBatchENtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEENtNtNtNtCskQDtHcQtBkN_5tokio7runtime4task5error9JoinErrorEECsdJxlLsGgtXr_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.c)
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultTjIB16_INtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtCs1N9T06jgEdt_11arrow_array12record_batch11RecordBatchENtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEENtNtNtNtCskQDtHcQtBkN_5tokio7runtime4task5error9JoinErrorEEECsdJxlLsGgtXr_16delta_benchmarks.exit
 
-.thread31.a:                                      ; preds = %bb.a, %bb.i
-  %.sroa.03.011.i33.off8 = phi i8 [ %i.i, %bb.i ], [ 0, %bb.a ]
-  %.sroa.03.011.i33.off16 = phi i8 [ %.sroa.4.0.i.i.i.a, %bb.i ], [ 0, %bb.a ]
+.thread31.a:                                      ; preds = %.thread31, %bb.i
+  %.sroa.03.011.i33.off8 = phi i8 [ 0, %.thread31 ], [ %extract.t, %bb.i ]
+  %.sroa.03.011.i33.off16 = phi i8 [ 0, %.thread31 ], [ %extract.t35, %bb.i ]
   store i8 %.sroa.03.011.i33.off8, ptr %i.b, align 1
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   store i8 %.sroa.03.011.i33.off16, ptr %i.p, align 1

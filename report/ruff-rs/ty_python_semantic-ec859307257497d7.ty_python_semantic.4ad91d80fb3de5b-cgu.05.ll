@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.j
 bb.o:                                             ; preds = %_RNvYNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types7display10TypeWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write10write_charB8_.exit.thread, %_RNvYNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types7display10TypeWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write10write_charB8_.exit, %bb.n
   %.sroa.022.1 = phi ptr [ %.34, %_RNvYNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types7display10TypeWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write10write_charB8_.exit ], [ %., %bb.n ], [ %.34, %_RNvYNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types7display10TypeWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write10write_charB8_.exit.thread ] ; 2 uses
   %.sroa.5.1.in = phi i1 [ %.not31, %_RNvYNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types7display10TypeWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write10write_charB8_.exit ], [ %.not30, %bb.n ], [ %.not31, %_RNvYNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types7display10TypeWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write10write_charB8_.exit.thread ] ; 2 uses
-  %.sroa.5.1 = zext i1 %.sroa.5.1.in to i64       ; 4 uses
+  %.sroa.5.1 = zext i1 %.sroa.5.1.in to i64       ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !13364)
@@ -582,7 +582,8 @@ bb.av:                                            ; preds = %bb.au
   %i.fm = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.fn = load ptr, ptr %i.fm, align 8, !alias.scope !13397, !nonnull !49, !noundef !49
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fn, i64 %i.fk
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.fo, ptr nonnull readonly align 1 %.sroa.022.1, i64 %.sroa.5.1, i1 false)
+  %2 = load i8, ptr %.sroa.022.1, align 1
+  store i8 %2, ptr %i.fo, align 1
   %.pre.i.i.i47 = load i64, ptr %i.fj, align 8, !alias.scope !13397
   br label %_RNvXs4_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7displayNtB5_17TypeDetailsWriterNtNtCs4NRVxsYgnAr_4core3fmt5Write9write_str.exit.i
 

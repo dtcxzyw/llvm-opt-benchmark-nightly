@@ -204,8 +204,12 @@ bb.t:                                             ; preds = %bb.o
   %i.dc = call noundef zeroext i1 @_RNvMNtNtNtCsgNwXemyrBWj_12clap_builder6parser7matches11arg_matchesNtB2_10ArgMatches8get_flag(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %6, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @17, i64 noundef 11) #23 ; 3 uses
   %i.dd = call noundef zeroext i1 @_RNvMNtNtNtCsgNwXemyrBWj_12clap_builder6parser7matches11arg_matchesNtB2_10ArgMatches8get_flag(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %6, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @18, i64 noundef 13) #23 ; 2 uses
   %brmerge119 = or i1 %i.dc, %i.dd
+  br i1 %brmerge119, label %._crit_edge338, label %bb.u
+
+._crit_edge338:                                   ; preds = %bb.t
   %not. = xor i1 %i.dd, true
-  br i1 %brmerge119, label %bb.ao, label %bb.u
+  %.pre = zext i1 %i.dc to i8
+  br label %bb.ao
 
 bb.u:                                             ; preds = %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !noalias !352
@@ -425,8 +429,9 @@ bb.an:                                            ; preds = %bb.am, %bb.al
   call void @llvm.lifetime.end.p0(ptr nonnull %i.an)
   br label %bb.ao
 
-bb.ao:                                            ; preds = %bb.t, %bb.an, %_RINvNtNtCsh036I4OHgIr_6uucore8features2fs24paths_refer_to_same_fileRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrECsezjqemSh5Uq_7uu_comm.exit
-  %.sroa.012.0 = phi i1 [ false, %_RINvNtNtCsh036I4OHgIr_6uucore8features2fs24paths_refer_to_same_fileRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrECsezjqemSh5Uq_7uu_comm.exit ], [ %not., %bb.t ], [ %.sroa.016.0, %bb.an ] ; 4 uses
+bb.ao:                                            ; preds = %._crit_edge338, %bb.an, %_RINvNtNtCsh036I4OHgIr_6uucore8features2fs24paths_refer_to_same_fileRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrECsezjqemSh5Uq_7uu_comm.exit
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge338 ], [ 0, %bb.an ], [ 0, %_RINvNtNtCsh036I4OHgIr_6uucore8features2fs24paths_refer_to_same_fileRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrECsezjqemSh5Uq_7uu_comm.exit ] ; 2 uses
+  %.sroa.012.0 = phi i1 [ %not., %._crit_edge338 ], [ %.sroa.016.0, %bb.an ], [ false, %_RINvNtNtCsh036I4OHgIr_6uucore8features2fs24paths_refer_to_same_fileRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrECsezjqemSh5Uq_7uu_comm.exit ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am)
   store i64 0, ptr %i.am, align 8
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.am, i64 8 ; 3 uses
@@ -436,8 +441,7 @@ bb.ao:                                            ; preds = %bb.t, %bb.an, %_RIN
   %i.fg = getelementptr inbounds nuw i8, ptr %i.am, i64 24
   store i8 0, ptr %i.fg, align 8
   %i.fh = getelementptr inbounds nuw i8, ptr %i.am, i64 25
-  %7 = zext i1 %i.dc to i8                        ; 2 uses
-  store i8 %7, ptr %i.fh, align 1
+  store i8 %.pre-phi, ptr %i.fh, align 1
   %i.fi = getelementptr inbounds nuw i8, ptr %i.am, i64 26 ; 3 uses
   store i8 0, ptr %i.fi, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al)
@@ -449,7 +453,7 @@ bb.ao:                                            ; preds = %bb.t, %bb.an, %_RIN
   %i.fj = getelementptr inbounds nuw i8, ptr %i.al, i64 24
   store i8 1, ptr %i.fj, align 8
   %i.fk = getelementptr inbounds nuw i8, ptr %i.al, i64 25
-  store i8 %7, ptr %i.fk, align 1
+  store i8 %.pre-phi, ptr %i.fk, align 1
   %i.fl = getelementptr inbounds nuw i8, ptr %i.al, i64 26 ; 3 uses
   store i8 0, ptr %i.fl, align 2
   %i.fm = icmp eq ptr %i.cc, null                 ; 2 uses

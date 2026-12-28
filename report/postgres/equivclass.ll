@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %list_length.exit
 
 list_length.exit.i:                               ; preds = %bb.b
   %i.w = icmp eq i32 %i.r, 2
-  br i1 %i.w, label %bb.c, label %.lr.ph88.i
+  br i1 %i.w, label %bb.c, label %.lr.ph.i..lr.ph88.i_crit_edge
 
 bb.c:                                             ; preds = %list_length.exit.i
   %i.x = getelementptr inbounds nuw i8, ptr %i.n, i64 40
@@ -223,10 +223,14 @@ bb.d:                                             ; preds = %list_length.exit68.
   call void @distribute_restrictinfo_to_rels(ptr noundef %0, ptr noundef %i.ad) #10
   br label %generate_base_implied_equalities_const.exit
 
-.lr.ph88.i:                                       ; preds = %list_length.exit.i, %list_length.exit68.i, %bb.c
+.lr.ph.i..lr.ph88.i_crit_edge:                    ; preds = %list_length.exit.i
+  %.pre = zext nneg i32 %i.r to i64
+  br label %.lr.ph88.i
+
+.lr.ph88.i:                                       ; preds = %.lr.ph.i..lr.ph88.i_crit_edge, %list_length.exit68.i, %bb.c
+  %wide.trip.count.i.pre-phi = phi i64 [ %.pre, %.lr.ph.i..lr.ph88.i_crit_edge ], [ 2, %list_length.exit68.i ], [ 2, %bb.c ]
   %i.ae = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %i.af = load ptr, ptr %i.ae, align 8
-  %wide.trip.count.i = zext nneg i32 %i.r to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %.thread.i, %.lr.ph88.i
@@ -249,7 +253,7 @@ bb.f:                                             ; preds = %bb.e
 .thread.i:                                        ; preds = %bb.f, %bb.e
   %.273.i = phi ptr [ %i.ah, %bb.f ], [ %.0507887.i, %bb.e ] ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i.pre-phi
   br i1 %exitcond.not.i, label %.lr.ph63.preheader, label %bb.e
 
 .lr.ph63.preheader:                               ; preds = %.thread.i, %bb.f

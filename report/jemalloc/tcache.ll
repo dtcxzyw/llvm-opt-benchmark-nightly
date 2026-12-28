@@ -204,7 +204,11 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %or.cond4 = or i1 %1, %.not
-  br i1 %or.cond4, label %bb.d, label %je_tcache_cleanup.exit
+  br i1 %or.cond4, label %._crit_edge, label %je_tcache_cleanup.exit
+
+._crit_edge:                                      ; preds = %bb.c
+  %.pre = zext i1 %1 to i8
+  br label %bb.d
 
 je_tcache_cleanup.exit:                           ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 960
@@ -213,9 +217,9 @@ je_tcache_cleanup.exit:                           ; preds = %bb.c
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(984) %i.e, i8 0, i64 984, i1 false)
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %je_tcache_cleanup.exit, %bb.b
-  %2 = zext i1 %1 to i8
-  store i8 %2, ptr %0, align 1, !tbaa !27
+bb.d:                                             ; preds = %._crit_edge, %je_tcache_cleanup.exit, %bb.b
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 0, %je_tcache_cleanup.exit ], [ 1, %bb.b ]
+  store i8 %.pre-phi, ptr %0, align 1, !tbaa !27
   tail call void @je_tsd_slow_update(ptr noundef nonnull %0) #13
   br label %bb.e
 

@@ -204,19 +204,20 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.o
   store i32 %storemerge, ptr %5, align 8, !tbaa !49
   %i.ap = icmp eq i32 %i.y, 4
-  br i1 %i.ap, label %bb.q, label %bb.r
+  br i1 %i.ap, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %6 = load i8, ptr %0, align 8, !tbaa !23
-  %7 = icmp eq i8 %6, 4
-  br i1 %7, label %bb.s, label %bb.r
-
-bb.r:                                             ; preds = %bb.q, %bb.p
-  %8 = trunc i32 %i.y to i8
+  %.pre189 = trunc i32 %i.y to i8
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.q, %bb.r
-  %.sink.a = phi i8 [ %8, %bb.r ], [ 0, %bb.q ]
+bb.r:                                             ; preds = %bb.p
+  %6 = load i8, ptr %0, align 8, !tbaa !23
+  %7 = icmp eq i8 %6, 4
+  %spec.select = select i1 %7, i8 0, i8 4
+  br label %bb.s
+
+bb.s:                                             ; preds = %bb.r, %bb.q
+  %.sink.a = phi i8 [ %spec.select, %bb.r ], [ %.pre189, %bb.q ]
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 22
   store i8 %.sink.a, ptr %i.aq, align 2, !tbaa !50
   %i.ar = getelementptr inbounds nuw i8, ptr %i.l, i64 176
@@ -346,19 +347,20 @@ bb.ae:                                            ; preds = %bb.ac, %bb.ad, %bb.
   store i32 %i.df, ptr %5, align 8, !tbaa !49
   %i.dg = load i32, ptr %i.x, align 4, !tbaa !42  ; 2 uses
   %i.dh = icmp eq i32 %i.dg, 4
-  br i1 %i.dh, label %bb.af, label %bb.ag
+  br i1 %i.dh, label %bb.ag, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
-  %9 = load i8, ptr %0, align 8, !tbaa !23
-  %10 = icmp eq i8 %9, 4
-  br i1 %10, label %bb.ah, label %bb.ag
-
-bb.ag:                                            ; preds = %bb.af, %bb.ae
-  %11 = trunc i32 %i.dg to i8
+  %.pre190 = trunc i32 %i.dg to i8
   br label %bb.ah
 
-bb.ah:                                            ; preds = %bb.af, %bb.ag
-  %.sink207 = phi i8 [ %11, %bb.ag ], [ 1, %bb.af ]
+bb.ag:                                            ; preds = %bb.ae
+  %8 = load i8, ptr %0, align 8, !tbaa !23
+  %9 = icmp eq i8 %8, 4
+  %spec.select213 = select i1 %9, i8 1, i8 4
+  br label %bb.ah
+
+bb.ah:                                            ; preds = %bb.ag, %bb.af
+  %.sink207 = phi i8 [ %spec.select213, %bb.ag ], [ %.pre190, %bb.af ]
   %i.di = getelementptr inbounds nuw i8, ptr %5, i64 22
   store i8 %.sink207, ptr %i.di, align 2, !tbaa !50
   %i.dj = getelementptr inbounds nuw i8, ptr %i.l, i64 176

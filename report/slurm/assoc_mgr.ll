@@ -202,7 +202,11 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.bm = load ptr, ptr @assoc_mgr_qos_list, align 8
   %i.bn = icmp ne ptr %i.bm, null
   %or.cond5 = select i1 %or.cond3, i1 %i.bn, i1 false
-  br i1 %or.cond5, label %bb.m, label %bb.ad
+  br i1 %or.cond5, label %bb.m, label %._crit_edge235
+
+._crit_edge235:                                   ; preds = %bb.l
+  %.pre = zext i1 %or.cond to i32
+  br label %bb.ad
 
 bb.m:                                             ; preds = %bb.l
   %i.bo = zext i32 %i.a to i64                    ; 5 uses
@@ -446,9 +450,9 @@ bb.ac:                                            ; preds = %bb.aa, %bb.ab
   call void @llvm.stackrestore.p0(ptr %i.bp)
   br label %bb.ad
 
-bb.ad:                                            ; preds = %bb.l, %._crit_edge216
-  %1 = zext i1 %or.cond to i32
-  ret i32 %1
+bb.ad:                                            ; preds = %._crit_edge235, %._crit_edge216
+  %.pre-phi = phi i32 [ %.pre, %._crit_edge235 ], [ 1, %._crit_edge216 ]
+  ret i32 %.pre-phi
 }
 
 declare i32 @list_count(ptr noundef) local_unnamed_addr #2

@@ -202,13 +202,17 @@ bb.k:                                             ; preds = %.critedge245.i
   %i.ay = zext nneg i32 %i.ax to i64              ; 6 uses
   %i.az = tail call i32 @xstrncasecmp(ptr noundef %i.aw, ptr noundef nonnull @.str.21, i64 noundef %i.ay) #12
   %.not214.i = icmp eq i32 %i.az, 0
-  br i1 %.not214.i, label %.critedge246.i, label %bb.l
+  br i1 %.not214.i, label %.critedge247..critedge246_crit_edge.i, label %bb.l
 
-.critedge246.i:                                   ; preds = %.critedge247.i, %.critedge245.i
+.critedge247..critedge246_crit_edge.i:            ; preds = %.critedge247.i
+  %.pre.i = sext i32 %i.ag to i64
+  br label %.critedge246.i
+
+.critedge246.i:                                   ; preds = %.critedge247..critedge246_crit_edge.i, %.critedge245.i
+  %.pre-phi.i = phi i64 [ %.pre.i, %.critedge247..critedge246_crit_edge.i ], [ 0, %.critedge245.i ]
   %i.ba = load ptr, ptr %i.o, align 8
   %i.bb = load ptr, ptr %i.ae, align 8
-  %5 = sext i32 %i.ag to i64
-  %i.bc = getelementptr inbounds i8, ptr %i.bb, i64 %5
+  %i.bc = getelementptr inbounds i8, ptr %i.bb, i64 %.pre-phi.i
   %i.bd = tail call i32 @slurm_addto_char_list(ptr noundef %i.ba, ptr noundef %i.bc) #12 ; 0 uses
   br label %.loopexit.i
 

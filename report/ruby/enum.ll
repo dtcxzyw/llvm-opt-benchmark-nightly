@@ -204,7 +204,13 @@ bb.i:                                             ; preds = %bb.g
   store i64 %i.q, ptr %i.r, align 8, !tbaa !127
   %i.s = getelementptr inbounds nuw i8, ptr %5, i64 32
   store i64 36, ptr %i.s, align 8, !tbaa !128
-  br i1 %.not, label %bb.k, label %bb.j
+  br i1 %.not, label %._crit_edge, label %bb.j
+
+._crit_edge:                                      ; preds = %bb.i
+  %.pre = trunc i32 %2 to i8
+  %6 = shl i8 %.pre, 1
+  %7 = and i8 %6, 2
+  br label %bb.k
 
 bb.j:                                             ; preds = %bb.i
   %i.t = tail call i32 @rb_block_given_p() #13
@@ -212,17 +218,15 @@ bb.j:                                             ; preds = %bb.i
   %i.u = select i1 %.not41, ptr @nmin_cmp, ptr @nmin_block_cmp
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.i, %bb.j
-  %i.v = phi ptr [ %i.u, %bb.j ], [ @nmin_cmp, %bb.i ]
+bb.k:                                             ; preds = %._crit_edge, %bb.j
+  %.pre-phi = phi i8 [ %7, %._crit_edge ], [ 0, %bb.j ]
+  %i.v = phi ptr [ @nmin_cmp, %._crit_edge ], [ %i.u, %bb.j ]
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 3 uses
   store ptr %i.v, ptr %i.w, align 8, !tbaa !129
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.y = trunc i32 %3 to i8
-  %6 = and i8 %i.y, 1
-  %7 = trunc i32 %2 to i8
-  %8 = shl i8 %7, 1
-  %i.z = and i8 %8, 2
-  %i.aa = or disjoint i8 %i.z, %6
+  %i.z = and i8 %i.y, 1
+  %i.aa = or disjoint i8 %.pre-phi, %i.z
   store i8 %i.aa, ptr %i.x, align 8
   %.not42 = icmp eq i32 %4, 0
   br i1 %.not42, label %bb.n, label %.preheader
@@ -625,7 +629,7 @@ bb.b:                                             ; preds = %bb.a
   br label %rb_enum_values_pack.exit.thread
 
 rb_enum_values_pack.exit:                         ; preds = %bb.a
-  %i.b = sext i32 %2 to i64
+  %i.b = sext i32 %2 to i64                       ; 2 uses
   %i.c = tail call i64 @rb_ary_new_from_values(i64 noundef %i.b, ptr noundef %3) #13 ; 3 uses
   %i.d = icmp sgt i32 %2, 1
   br i1 %i.d, label %.thread, label %rb_enum_values_pack.exit.thread
@@ -635,16 +639,16 @@ rb_enum_values_pack.exit:                         ; preds = %bb.a
   %i.f = tail call i64 @rb_yield_force_blockarg(i64 noundef %i.c) #13 ; 0 uses
   br label %enum_yield.exit
 
-rb_enum_values_pack.exit.thread:                  ; preds = %bb.b, %bb.a, %rb_enum_values_pack.exit
-  %.0.i10.a = phi i64 [ %i.c, %rb_enum_values_pack.exit ], [ 4, %bb.a ], [ %i.a, %bb.b ]
-  %5 = sext i32 %2 to i64
-  %i.g = tail call i64 @rb_ary_new_from_values(i64 noundef %5, ptr noundef %3) #13
+rb_enum_values_pack.exit.thread:                  ; preds = %bb.a, %bb.b, %rb_enum_values_pack.exit
+  %.0.i10.a = phi i64 [ %i.b, %rb_enum_values_pack.exit ], [ 1, %bb.b ], [ 0, %bb.a ]
+  %.0.i10 = phi i64 [ %i.c, %rb_enum_values_pack.exit ], [ %i.a, %bb.b ], [ 4, %bb.a ]
+  %i.g = tail call i64 @rb_ary_new_from_values(i64 noundef %.0.i10.a, ptr noundef %3) #13
   %i.h = tail call i64 @rb_ary_push(i64 noundef %1, i64 noundef %i.g) #13 ; 0 uses
   %i.i = icmp eq i32 %2, 1
   br i1 %i.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %rb_enum_values_pack.exit.thread
-  %i.j = tail call i64 @rb_yield(i64 noundef %.0.i10.a) #13 ; 0 uses
+  %i.j = tail call i64 @rb_yield(i64 noundef %.0.i10) #13 ; 0 uses
   br label %enum_yield.exit
 
 bb.d:                                             ; preds = %rb_enum_values_pack.exit.thread

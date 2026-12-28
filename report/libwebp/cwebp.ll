@@ -204,7 +204,7 @@ bb.ej:                                            ; preds = %bb.ei
   %i.nq = ptrtoint ptr %spec.select to i64
   %i.nr = ptrtoint ptr %.0492.ph1350 to i64
   %i.ns = sub i64 %i.nq, %i.nr                    ; 2 uses
-  switch i64 %i.ns, label %.thread1870 [
+  switch i64 %i.ns, label %._crit_edge1785 [
     i64 3, label %bb.ek
     i64 4, label %bb.em
   ]
@@ -229,22 +229,26 @@ bb.em:                                            ; preds = %.lr.ph
 bb.en:                                            ; preds = %bb.em
   %i.ny = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %.0492.ph1350, ptr noundef nonnull dereferenceable(5) @.str.74, i64 noundef 4) #13
   %.not691.2 = icmp eq i32 %i.ny, 0
-  br i1 %.not691.2, label %bb.el, label %.thread1870
+  br i1 %.not691.2, label %bb.el, label %._crit_edge1785
 
 bb.eo:                                            ; preds = %bb.ek
   %i.nz = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %.0492.ph1350, ptr noundef nonnull dereferenceable(4) @.str.75, i64 noundef 3) #13
   %.not691.3 = icmp eq i32 %i.nz, 0
   br i1 %.not691.3, label %bb.el, label %bb.ep
 
+._crit_edge1785:                                  ; preds = %.lr.ph, %bb.en
+  %.pre1786 = trunc i64 %i.ns to i32
+  br label %.thread1870
+
 bb.ep:                                            ; preds = %bb.eo
   %i.oa = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %.0492.ph1350, ptr noundef nonnull dereferenceable(4) @.str.76, i64 noundef 3) #13
   %.not691.4 = icmp eq i32 %i.oa, 0
   br i1 %.not691.4, label %bb.el, label %.thread1870
 
-.thread1870:                                      ; preds = %.lr.ph, %bb.en, %bb.ep
+.thread1870:                                      ; preds = %bb.ep, %._crit_edge1785
+  %.pre-phi = phi i32 [ %.pre1786, %._crit_edge1785 ], [ 3, %bb.ep ]
   %11 = load ptr, ptr @stderr, align 8, !tbaa !11
-  %12 = trunc i64 %i.ns to i32
-  %i.ob = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %11, ptr noundef nonnull @.str.77, i32 noundef %12, ptr noundef nonnull %.0492.ph1350) #14 ; 0 uses
+  %i.ob = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %11, ptr noundef nonnull @.str.77, i32 noundef %.pre-phi, ptr noundef nonnull %.0492.ph1350) #14 ; 0 uses
   br label %.thread831
 
 .thread815:                                       ; preds = %bb.em, %bb.el

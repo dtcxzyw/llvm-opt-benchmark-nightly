@@ -204,15 +204,16 @@ bb.i:                                             ; preds = %bb.g
   %i.al = ashr i8 %i.af, 3
   %i.am = xor i8 %i.al, %i.af
   %i.an = or i8 %i.am, 30
+  %.pre.i = zext i8 %i.af to i32
+  %2 = shl nuw nsw i32 %.pre.i, 16
   br label %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i
 
 _RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i: ; preds = %bb.i, %bb.h
+  %.sroa.426.0.insert.ext.pre-phi.i = phi i32 [ 131072, %bb.h ], [ %2, %bb.i ]
   %.sroa.0.0.i.i = phi i8 [ %spec.select.i.i, %bb.h ], [ %i.an, %bb.i ]
-  %.sroa.527.0.insert.ext.i = zext i8 %.sroa.0.0.i.i to i32
-  %.sroa.527.0.insert.shift.i = shl nuw i32 %.sroa.527.0.insert.ext.i, 24
-  %.sroa.426.0.insert.ext.i = zext i8 %i.af to i32
-  %.sroa.426.0.insert.shift.i = shl nuw nsw i32 %.sroa.426.0.insert.ext.i, 16
-  %.sroa.426.0.insert.insert.i = or disjoint i32 %.sroa.527.0.insert.shift.i, %.sroa.426.0.insert.shift.i
+  %.sroa.426.0.insert.ext.i = zext i8 %.sroa.0.0.i.i to i32
+  %.sroa.426.0.insert.shift.i = shl nuw i32 %.sroa.426.0.insert.ext.i, 24
+  %.sroa.426.0.insert.insert.i = add nuw nsw i32 %.sroa.426.0.insert.shift.i, %.sroa.426.0.insert.ext.pre-phi.i
   %.sroa.025.0.insert.ext.i = and i32 %0, 65535
   %.sroa.025.0.insert.insert.i = or disjoint i32 %.sroa.426.0.insert.insert.i, %.sroa.025.0.insert.ext.i
   br label %_RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit

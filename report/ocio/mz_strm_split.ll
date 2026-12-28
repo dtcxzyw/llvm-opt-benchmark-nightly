@@ -185,7 +185,11 @@ bb.b:                                             ; preds = %.lr.ph, %bb.g
 
 bb.c:                                             ; preds = %bb.b
   %i.k = icmp eq i32 %i.i, 0
-  br i1 %i.k, label %bb.d, label %bb.g
+  br i1 %i.k, label %bb.d, label %._crit_edge47
+
+._crit_edge47:                                    ; preds = %bb.c
+  %.pre = zext nneg i32 %i.i to i64
+  br label %bb.g
 
 bb.d:                                             ; preds = %bb.c
   %i.l = load i32, ptr %i.f, align 8, !tbaa !20   ; 2 uses
@@ -206,12 +210,12 @@ bb.f:                                             ; preds = %bb.e
   store i32 -1, ptr %i.f, align 8, !tbaa !20
   br label %.loopexit
 
-bb.g:                                             ; preds = %bb.e, %bb.c
+bb.g:                                             ; preds = %._crit_edge47, %bb.e
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge47 ], [ 0, %bb.e ] ; 2 uses
   %3 = sub nsw i32 %.03343, %i.i                  ; 3 uses
-  %4 = zext nneg i32 %i.i to i64                  ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.044, i64 %4
+  %i.p = getelementptr inbounds nuw i8, ptr %.044, i64 %.pre-phi
   %i.q = load <2 x i64>, ptr %i.g, align 8, !tbaa !25
-  %i.r = insertelement <2 x i64> poison, i64 %4, i64 0
+  %i.r = insertelement <2 x i64> poison, i64 %.pre-phi, i64 0
   %i.s = shufflevector <2 x i64> %i.r, <2 x i64> poison, <2 x i32> zeroinitializer
   %i.t = add nsw <2 x i64> %i.q, %i.s
   store <2 x i64> %i.t, ptr %i.g, align 8, !tbaa !25

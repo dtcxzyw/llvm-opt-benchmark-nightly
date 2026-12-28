@@ -205,7 +205,9 @@ bb.x:                                             ; preds = %bb.u
 bb.y:                                             ; preds = %bb.q, %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, i8 0, i64 24, i1 false)
-  br i1 %10, label %bb.ac, label %bb.ae
+  %.not557.old = icmp ne i64 %9, 0
+  %or.cond597.not = and i1 %.not557.old, %10
+  br i1 %or.cond597.not, label %bb.af, label %bb.ae
 
 bb.z:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
@@ -231,15 +233,16 @@ bb.aa:                                            ; preds = %bb.q
 bb.ab:                                            ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, i8 0, i64 24, i1 false)
-  br i1 %10, label %bb.ac, label %bb.ae
+  %.not557 = icmp ne i64 %9, 0
+  %or.cond595.not = and i1 %.not557, %10
+  br i1 %or.cond595.not, label %bb.af, label %bb.ae
 
-bb.ac:                                            ; preds = %bb.ab, %bb.ad, %bb.y
-  %.sroa.012.1 = phi i8 [ 0, %bb.y ], [ %i.dm, %bb.ad ], [ 0, %bb.ab ] ; 2 uses
+bb.ac:                                            ; preds = %bb.ad
   %.not557.a = icmp eq i64 %9, 0
   br i1 %.not557.a, label %bb.ae, label %bb.af
 
 bb.ad:                                            ; preds = %bb.aa
-  %i.dm = zext i1 %i.dl to i8                     ; 2 uses
+  %i.dm = zext i1 %i.dl to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
   %.not = xor i1 %10, true
   %or.cond = or i1 %i.dl, %.not
@@ -248,7 +251,7 @@ bb.ad:                                            ; preds = %bb.aa
 
 bb.ae:                                            ; preds = %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit, %bb.y, %bb.ab, %bb.ad, %bb.z, %bb.ac
   %.sroa.017.0.shrunk = phi i1 [ false, %bb.ac ], [ true, %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit ], [ false, %bb.z ], [ false, %bb.ad ], [ false, %bb.ab ], [ false, %bb.y ]
-  %.sroa.012.2 = phi i8 [ %.sroa.012.1, %bb.ac ], [ %.sroa.012.1, %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit ], [ 1, %bb.z ], [ %i.dm, %bb.ad ], [ 0, %bb.ab ], [ 0, %bb.y ]
+  %.sroa.012.2 = phi i8 [ 0, %bb.ac ], [ 0, %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit ], [ 1, %bb.z ], [ %i.dm, %bb.ad ], [ 0, %bb.ab ], [ 0, %bb.y ]
   %i.dn = load i8, ptr %i.cd, align 8, !range !73, !noundef !64 ; 3 uses
   switch i8 %i.dn, label %default.unreachable591 [
     i8 0, label %.split
@@ -258,7 +261,7 @@ bb.ae:                                            ; preds = %_ZN4rhai4func4call9
     i8 4, label %bb.ao
   ]
 
-bb.af:                                            ; preds = %bb.ac
+bb.af:                                            ; preds = %bb.y, %bb.ab, %bb.ac
   call void @llvm.experimental.noalias.scope.decl(metadata !35135)
   call void @llvm.experimental.noalias.scope.decl(metadata !35136)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !35137

@@ -202,9 +202,11 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.h
   tail call void @col_append_str(ptr noundef %i.ax, i32 noundef 25, ptr noundef @.str.368)
+  %.pre.i = zext nneg i16 %i.av to i32
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
+  %.pre-phi.i = phi i32 [ %.pre.i, %bb.j ], [ 0, %bb.i ]
   %i.ba = load i32, ptr @ett_ecat_mailbox_eoe, align 4
   %i.bb = tail call ptr @proto_item_add_subtree(ptr noundef %.0175.i, i32 noundef %i.ba) ; 5 uses
   %i.bc = load i32, ptr @hf_ecat_mailbox_eoe_fraghead, align 4
@@ -212,8 +214,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %i.be = load i32, ptr @ett_ecat_mailbox_fraghead, align 4
   %i.bf = tail call ptr @proto_item_add_subtree(ptr noundef %i.bd, i32 noundef %i.be) ; 10 uses
   %i.bg = load i32, ptr @hf_ecat_mailbox_eoe_type, align 4
-  %4 = zext nneg i16 %i.av to i32
-  %i.bh = tail call ptr @proto_tree_add_uint(ptr noundef %i.bf, i32 noundef %i.bg, ptr noundef %i.al, i32 noundef 0, i32 noundef 4, i32 noundef %4) ; 0 uses
+  %i.bh = tail call ptr @proto_tree_add_uint(ptr noundef %i.bf, i32 noundef %i.bg, ptr noundef %i.al, i32 noundef 0, i32 noundef 4, i32 noundef %.pre-phi.i) ; 0 uses
   switch i16 %i.av, label %.loopexit.i [
     i16 0, label %bb.l
     i16 1, label %bb.w

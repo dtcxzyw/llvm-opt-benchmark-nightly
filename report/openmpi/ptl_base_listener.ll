@@ -202,7 +202,7 @@ bb.ci:                                            ; preds = %bb.ch
 
 bb.cj:                                            ; preds = %bb.ch
   %i.ge = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_ptl_base, i64 880), align 8, !tbaa !102 ; 3 uses
-  %i.gf = load i16, ptr %i.ge, align 8, !tbaa !101 ; 2 uses
+  %i.gf = load i16, ptr %i.ge, align 8, !tbaa !101
   switch i16 %i.gf, label %bb.ft [
     i16 2, label %bb.ck
     i16 10, label %bb.cl
@@ -229,16 +229,17 @@ bb.cl:                                            ; preds = %bb.cj
   br i1 %.not287, label %bb.cm, label %.sink.split
 
 .sink.split:                                      ; preds = %bb.cl, %bb.ck
+  %.pre-phi.ph = phi i32 [ 2, %bb.ck ], [ 10, %bb.cl ]
   store i32 1, ptr %i.a, align 4, !tbaa !46
   br label %bb.cm
 
 bb.cm:                                            ; preds = %.sink.split, %bb.cl, %bb.ck
+  %.pre-phi = phi i32 [ 2, %bb.ck ], [ 10, %bb.cl ], [ %.pre-phi.ph, %.sink.split ]
   %i.gm = call noalias dereferenceable_or_null(87) ptr @strdup(ptr noundef nonnull @.str.34) #16
   store ptr %i.gm, ptr getelementptr inbounds nuw (i8, ptr @pmix_ptl_base, i64 832), align 8, !tbaa !109
   store i16 2, ptr getelementptr inbounds nuw (i8, ptr @pmix_ptl_base, i64 826), align 2, !tbaa !61
   store ptr @pmix_ptl_base_connection_handler, ptr getelementptr inbounds nuw (i8, ptr @pmix_ptl_base, i64 872), align 8, !tbaa !64
-  %3 = zext nneg i16 %i.gf to i32
-  %i.gn = call i32 @socket(i32 noundef %3, i32 noundef 1, i32 noundef 0) #16 ; 3 uses
+  %i.gn = call i32 @socket(i32 noundef %.pre-phi, i32 noundef 1, i32 noundef 0) #16 ; 3 uses
   store i32 %i.gn, ptr getelementptr inbounds nuw (i8, ptr @pmix_ptl_base, i64 828), align 4, !tbaa !67
   %i.go = icmp slt i32 %i.gn, 0
   br i1 %i.go, label %bb.cn, label %bb.co

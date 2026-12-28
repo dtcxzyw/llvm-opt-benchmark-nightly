@@ -204,7 +204,7 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
 bb.ak:                                            ; preds = %.lr.ph.i252.i
   %i.ka = add nuw nsw i64 %.023.i.i, 1            ; 2 uses
   %exitcond.not.i253.i = icmp eq i64 %i.ka, %.02124.i.i
-  br i1 %exitcond.not.i253.i, label %.critedge.i.i, label %.lr.ph.i252.i, !llvm.loop !56
+  br i1 %exitcond.not.i253.i, label %.critedge.loopexit.i.i, label %.lr.ph.i252.i, !llvm.loop !56
 
 .lr.ph.i252.i:                                    ; preds = %.preheader.i250.i, %bb.ak
   %.023.i.i = phi i64 [ %i.ka, %bb.ak ], [ 0, %.preheader.i250.i ] ; 2 uses
@@ -213,12 +213,16 @@ bb.ak:                                            ; preds = %.lr.ph.i252.i
   %i.kd = icmp eq i32 %.pre.i251.i, %i.kc
   br i1 %i.kd, label %.loopexit.i.i, label %bb.ak
 
-.critedge.i.i:                                    ; preds = %bb.ak, %.preheader.i250.i
+.critedge.loopexit.i.i:                           ; preds = %bb.ak
+  %.pre27.i.i = trunc i64 %.02124.i.i to i8
+  br label %.critedge.i.i
+
+.critedge.i.i:                                    ; preds = %.critedge.loopexit.i.i, %.preheader.i250.i
+  %.pre-phi.i.i = phi i8 [ %.pre27.i.i, %.critedge.loopexit.i.i ], [ 0, %.preheader.i250.i ]
   %i.ke = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %.02124.i.i
   store i32 %.pre.i251.i, ptr %i.ke, align 4, !tbaa !34
-  %4 = trunc i64 %.02124.i.i to i8
   %i.kf = getelementptr inbounds nuw i8, ptr %i.c, i64 %.02025.i.i
-  store i8 %4, ptr %i.kf, align 1, !tbaa !75
+  store i8 %.pre-phi.i.i, ptr %i.kf, align 1, !tbaa !75
   %i.kg = add nuw nsw i64 %.02124.i.i, 1
   br label %.loopexit.i.i
 

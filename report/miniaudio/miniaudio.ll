@@ -205,7 +205,7 @@ bb.ab:                                            ; preds = %ma_dr_wav_get_bytes
 .preheader.i44:                                   ; preds = %bb.ab
   %i.iw = udiv i32 4096, %.0.i.i39
   %i.ix = zext nneg i32 %i.iw to i64              ; 3 uses
-  %i.iy = zext nneg i32 %.fr.i to i64             ; 3 uses
+  %i.iy = zext nneg i32 %.fr.i to i64
   switch i32 %.fr.i, label %.preheader.split.i [
     i32 4, label %.preheader.split.us.i
     i32 8, label %.preheader.split.us56.i
@@ -224,7 +224,7 @@ bb.ac:                                            ; preds = %.preheader.split.us
   %i.jb = load i16, ptr %i.j, align 8, !tbaa !695
   %i.jc = zext i16 %i.jb to i64
   %i.jd = mul i64 %i.iz, %i.jc                    ; 8 uses
-  %3 = mul i64 %i.jd, %i.iy
+  %3 = shl i64 %i.jd, 2
   %i.je = icmp ugt i64 %3, 4096
   br i1 %i.je, label %ma_dr_wav_read_pcm_frames_f32__ieee.exit, label %.preheader.i.us.i
 
@@ -306,7 +306,7 @@ bb.ad:                                            ; preds = %.preheader.split.us
   %i.kb = load i16, ptr %i.j, align 8, !tbaa !695
   %i.kc = zext i16 %i.kb to i64
   %i.kd = mul i64 %i.jz, %i.kc                    ; 7 uses
-  %4 = mul i64 %i.kd, %i.iy
+  %4 = shl i64 %i.kd, 3
   %i.ke = icmp ugt i64 %4, 4096
   br i1 %i.ke, label %ma_dr_wav_read_pcm_frames_f32__ieee.exit, label %bb.ae
 
@@ -709,7 +709,7 @@ bb.w:                                             ; preds = %ma_dr_wav_get_bytes
 .preheader.i43:                                   ; preds = %bb.w
   %i.gc = udiv i32 4096, %.0.i.i38
   %i.gd = zext nneg i32 %i.gc to i64              ; 3 uses
-  %i.ge = zext nneg i32 %.fr.i to i64             ; 3 uses
+  %i.ge = zext nneg i32 %.fr.i to i64
   switch i32 %.fr.i, label %.preheader.split.i [
     i32 4, label %.preheader.split.us.i
     i32 8, label %.preheader.split.us54.i
@@ -728,7 +728,7 @@ bb.x:                                             ; preds = %.preheader.split.us
   %i.gh = load i16, ptr %i.i, align 8, !tbaa !695
   %i.gi = zext i16 %i.gh to i64
   %i.gj = mul i64 %i.gf, %i.gi                    ; 7 uses
-  %3 = mul i64 %i.gj, %i.ge
+  %3 = shl i64 %i.gj, 2
   %i.gk = icmp ugt i64 %3, 4096
   br i1 %i.gk, label %ma_dr_wav_read_pcm_frames_s16__ieee.exit, label %bb.y
 
@@ -816,7 +816,7 @@ bb.ab:                                            ; preds = %.preheader.split.us
   %i.ho = load i16, ptr %i.i, align 8, !tbaa !695
   %i.hp = zext i16 %i.ho to i64
   %i.hq = mul i64 %i.hm, %i.hp                    ; 4 uses
-  %4 = mul i64 %i.hq, %i.ge
+  %4 = shl i64 %i.hq, 3
   %i.hr = icmp ugt i64 %4, 4096
   br i1 %i.hr, label %ma_dr_wav_read_pcm_frames_s16__ieee.exit, label %bb.ac
 
@@ -1219,7 +1219,7 @@ bb.aa:                                            ; preds = %ma_dr_wav_get_bytes
 .preheader.i44:                                   ; preds = %bb.aa
   %i.ir = udiv i32 4096, %.0.i.i39
   %i.is = zext nneg i32 %i.ir to i64              ; 3 uses
-  %i.it = zext nneg i32 %.fr.i to i64             ; 3 uses
+  %i.it = zext nneg i32 %.fr.i to i64
   switch i32 %.fr.i, label %.preheader.split.i [
     i32 4, label %.preheader.split.us.i
     i32 8, label %.preheader.split.us51.i
@@ -1238,7 +1238,7 @@ bb.ab:                                            ; preds = %.preheader.split.us
   %i.iw = load i16, ptr %i.j, align 8, !tbaa !695
   %i.ix = zext i16 %i.iw to i64
   %i.iy = mul i64 %i.iu, %i.ix                    ; 7 uses
-  %3 = mul i64 %i.iy, %i.it
+  %3 = shl i64 %i.iy, 2
   %i.iz = icmp ugt i64 %3, 4096
   br i1 %i.iz, label %ma_dr_wav_read_pcm_frames_s32__ieee.exit, label %bb.ac
 
@@ -1317,7 +1317,7 @@ bb.ad:                                            ; preds = %.preheader.split.us
   %i.jw = load i16, ptr %i.j, align 8, !tbaa !695
   %i.jx = zext i16 %i.jw to i64
   %i.jy = mul i64 %i.ju, %i.jx                    ; 7 uses
-  %4 = mul i64 %i.jy, %i.it
+  %4 = shl i64 %i.jy, 3
   %i.jz = icmp ugt i64 %4, 4096
   br i1 %i.jz, label %ma_dr_wav_read_pcm_frames_s32__ieee.exit, label %bb.ae
 
@@ -1720,7 +1720,7 @@ bb.c:                                             ; preds = %ma_dr_flac__init_cp
   %i.u = getelementptr inbounds nuw i8, ptr %9, i64 128
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.u, i8 0, i64 16, i1 false), !tbaa !119
   %i.v = icmp ne i32 %4, 2                        ; 2 uses
-  %i.w = zext i1 %i.v to i32                      ; 2 uses
+  %i.w = zext i1 %i.v to i32
   %i.x = call i64 %0(ptr noundef %5, ptr noundef nonnull %i.b, i64 noundef 4) #55, !inline_history !2959
   %.not123.i = icmp eq i64 %i.x, 4
   br i1 %.not123.i, label %.lr.ph.i, label %ma_dr_flac__init_private.exit.thread
@@ -1820,7 +1820,7 @@ bb.m:                                             ; preds = %bb.l
   ]
 
 bb.n:                                             ; preds = %bb.m
-  %i.bn = call fastcc i32 @ma_dr_flac__init_private__native(ptr noundef nonnull %9, ptr noundef %0, ptr noundef %3, ptr noundef %5, ptr noundef %6, i32 noundef %i.w)
+  %i.bn = call fastcc i32 @ma_dr_flac__init_private__native(ptr noundef nonnull %9, ptr noundef %0, ptr noundef %3, ptr noundef %5, ptr noundef %6, i32 noundef 1)
   br label %ma_dr_flac__init_private.exit
 
 bb.o:                                             ; preds = %bb.m
@@ -2223,13 +2223,16 @@ ma_dr_flac_ogg__get_page_body_size.exit.thread:   ; preds = %.preheader, %ma_dr_
   %.06.i.lcssa142 = phi i32 [ %.lcssa, %ma_dr_flac_ogg__get_page_body_size.exit ], [ 0, %.preheader ] ; 2 uses
   %i.cd = call i32 %2(ptr noundef %4, i32 noundef %.06.i.lcssa142, i32 noundef 1) #55
   %.not91 = icmp eq i32 %i.cd, 0
-  br i1 %.not91, label %.thread127, label %bb.t
+  br i1 %.not91, label %.thread127, label %._crit_edge
 
-bb.t:                                             ; preds = %bb.s, %ma_dr_flac_ogg__get_page_body_size.exit.thread
-  %.06.i.lcssa141 = phi i32 [ 51, %bb.s ], [ %.06.i.lcssa142, %ma_dr_flac_ogg__get_page_body_size.exit.thread ]
-  %9 = sext i32 %.06.i.lcssa141 to i64
+._crit_edge:                                      ; preds = %ma_dr_flac_ogg__get_page_body_size.exit.thread
+  %.pre = sext i32 %.06.i.lcssa142 to i64
+  br label %bb.t
+
+bb.t:                                             ; preds = %._crit_edge, %bb.s
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ 51, %bb.s ]
   %i.ce = load i64, ptr %i.m, align 8, !tbaa !1101
-  %i.cf = add i64 %i.ce, %9
+  %i.cf = add i64 %i.ce, %.pre-phi
   store i64 %i.cf, ptr %i.m, align 8, !tbaa !1101
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #55
   %i.cg = call i64 %1(ptr noundef %4, ptr noundef nonnull %i.a, i64 noundef 4) #55, !inline_history !109

@@ -205,16 +205,20 @@ bb.m:                                             ; preds = %bb.k
   %i.aw = select i1 %i.an, i1 %i.ar, i1 false
   %i.ax = and i1 %i.aw, %i.at
   %or.cond468 = select i1 %or.cond4, i1 true, i1 %i.ax
-  br i1 %or.cond468, label %.critedge, label %.thread413
+  br i1 %or.cond468, label %.critedge, label %..thread413_crit_edge
+
+..thread413_crit_edge:                            ; preds = %bb.m
+  %.pre = zext i32 %i.ac to i64
+  br label %.thread413
 
 bb.n:                                             ; preds = %bb.c, %bb.b, %bb.a
   %i.ay = landingpad { ptr, i32 }
           cleanup
   br label %bb.en
 
-.thread413:                                       ; preds = %bb.m, %bb.l
-  %.sroa.0409.0.insert.ext = zext i32 %i.ac to i64
-  %.sroa.0409.0.insert.insert = or disjoint i64 %.sroa.2.0.insert.shift.i, %.sroa.0409.0.insert.ext
+.thread413:                                       ; preds = %..thread413_crit_edge, %bb.l
+  %.sroa.0409.0.insert.ext.pre-phi = phi i64 [ %.pre, %..thread413_crit_edge ], [ 3, %bb.l ]
+  %.sroa.0409.0.insert.insert = or disjoint i64 %.sroa.2.0.insert.shift.i, %.sroa.0409.0.insert.ext.pre-phi
   invoke void @_ZN2cv6detail17check_failed_autoENS_5Size_IiEERKNS0_12CheckContextE(i64 %.sroa.0409.0.insert.insert, ptr noundef nonnull align 8 dereferenceable(48) @_ZZN2cv9RodriguesERKNS_11_InputArrayERKNS_12_OutputArrayES5_E15__cv_check__132) #21
           to label %bb.o unwind label %bb.y
 

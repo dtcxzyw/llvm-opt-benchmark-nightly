@@ -205,15 +205,19 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.j = xor i1 %i.h, true
   %.b6 = load i1, ptr @GC_debugging_started, align 4
   %or.cond = select i1 %i.j, i1 %.b6, i1 false
-  br i1 %or.cond, label %bb.k, label %bb.l
+  br i1 %or.cond, label %bb.k, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.j
+  %.pre = zext i1 %i.h to i32
+  br label %bb.l
 
 bb.k:                                             ; preds = %bb.j
   tail call fastcc void @GC_print_all_smashed_proc(), !callees !52
   br label %bb.l
 
-bb.l:                                             ; preds = %bb.k, %bb.j
-  %0 = zext i1 %i.h to i32
-  ret i32 %0
+bb.l:                                             ; preds = %._crit_edge, %bb.k
+  %.pre-phi = phi i32 [ %.pre, %._crit_edge ], [ 0, %bb.k ]
+  ret i32 %.pre-phi
 }
 
 ; Function Attrs: nounwind uwtable

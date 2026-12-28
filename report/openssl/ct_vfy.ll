@@ -154,10 +154,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 88 ; 2 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !15   ; 3 uses
-  switch i32 %i.c, label %bb.c [
+  switch i32 %i.c, label %._crit_edge [
     i32 -1, label %bb.m
     i32 1, label %bb.b
   ]
+
+._crit_edge:                                      ; preds = %bb.a
+  %.pre = trunc i32 %i.c to i8
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -165,7 +169,8 @@ bb.b:                                             ; preds = %bb.a
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.m, label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
+bb.c:                                             ; preds = %._crit_edge, %bb.b
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 1, %bb.b ]
   %i.g = load i32, ptr %2, align 8, !tbaa !17
   %i.h = trunc i32 %i.g to i8
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1 ; 3 uses
@@ -180,9 +185,8 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.o = lshr i32 %i.c, 8
   %i.p = trunc i32 %i.o to i8
   store i8 %i.p, ptr %i.m, align 1, !tbaa !29
-  %3 = trunc i32 %i.c to i8
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 11
-  store i8 %3, ptr %i.q, align 1, !tbaa !29
+  store i8 %.pre-phi, ptr %i.q, align 1, !tbaa !29
   %i.r = call i32 @EVP_DigestUpdate(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i64 noundef 12) #5
   %.not = icmp eq i32 %i.r, 0
   br i1 %.not, label %bb.m, label %bb.d

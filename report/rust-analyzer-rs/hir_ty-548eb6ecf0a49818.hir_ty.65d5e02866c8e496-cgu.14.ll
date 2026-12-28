@@ -206,12 +206,12 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.i, label %_RNvMsb_NtCs8K4cjrcxBsw_6hir_ty5inferNtB5_11Expectation9to_option.exit.thread, label %bb.e
 
 bb.d:                                             ; preds = %_RNvMs1_NtNtCs8K4cjrcxBsw_6hir_ty5infer6coerceNtB5_10CoerceMany8complete.exit, %bb.b
-  %.sroa.0.0 = phi ptr [ %i.h, %bb.b ], [ %.sroa.0.0.i21, %_RNvMs1_NtNtCs8K4cjrcxBsw_6hir_ty5infer6coerceNtB5_10CoerceMany8complete.exit ]
-  %5 = zext nneg i64 %2 to i128
+  %.pre-phi = phi i128 [ %.pre, %_RNvMs1_NtNtCs8K4cjrcxBsw_6hir_ty5infer6coerceNtB5_10CoerceMany8complete.exit ], [ 0, %bb.b ]
+  %.sroa.0.0 = phi ptr [ %.sroa.0.0.i21, %_RNvMs1_NtNtCs8K4cjrcxBsw_6hir_ty5infer6coerceNtB5_10CoerceMany8complete.exit ], [ %i.h, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 72
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull readonly align 8 dereferenceable(32) %i.j, i64 32, i1 false)
-  %i.k = call noundef nonnull ptr @_RNvMNtNtCs8K4cjrcxBsw_6hir_ty11next_solver2tyNtB2_2Ty9new_array(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noundef nonnull %.sroa.0.0, i128 noundef %5)
+  %i.k = call noundef nonnull ptr @_RNvMNtNtCs8K4cjrcxBsw_6hir_ty11next_solver2tyNtB2_2Ty9new_array(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noundef nonnull %.sroa.0.0, i128 noundef %.pre-phi)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret ptr %i.k
 
@@ -359,6 +359,7 @@ _RNvMs1_NtNtCs8K4cjrcxBsw_6hir_ty5infer6coerceNtB5_10CoerceMany6coerce.exit: ; p
 _RNvMs1_NtNtCs8K4cjrcxBsw_6hir_ty5infer6coerceNtB5_10CoerceMany8complete.exit: ; preds = %bb.i, %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
+  %.pre = zext nneg i64 %2 to i128
   br label %bb.d
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtCs8K4cjrcxBsw_6hir_ty5infer6coerce10CoerceManyEBH_.exit: ; preds = %bb.m, %bb.l, %bb.r, %bb.s

@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.r, %bb.p, %bb.n, %bb.d
   %i.aa = phi i1 [ false, %bb.d ], [ false, %bb.n ], [ false, %bb.p ], [ true, %bb.r ]
-  %.01535.lcssa42.wide.i = phi i64 [ 0, %bb.d ], [ 1, %bb.n ], [ 2, %bb.p ], [ 3, %bb.r ] ; 9 uses
+  %.01535.lcssa42.wide.i = phi i64 [ 0, %bb.d ], [ 1, %bb.n ], [ 2, %bb.p ], [ 3, %bb.r ] ; 8 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.016.i, i64 24 ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.0.i, i64 4 ; 4 uses
   %i.ad = load i32, ptr %i.ac, align 4
@@ -238,10 +238,11 @@ qht_entry_is_last.exit.i.i:                       ; preds = %bb.f
   br i1 %i.ao, label %qht_entry_is_last.exit.thread.i.i, label %.lr.ph.i.preheader
 
 qht_entry_is_last.exit.thread.i.i:                ; preds = %qht_entry_is_last.exit.i.i, %.split.i.i, %bb.f
+  %.pre-phi.i.i = phi i64 [ 3, %bb.f ], [ %.01535.lcssa42.wide.i, %.split.i.i ], [ 3, %qht_entry_is_last.exit.i.i ] ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.016.i, i64 8
-  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.ap, i64 %.01535.lcssa42.wide.i
+  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.ap, i64 %.pre-phi.i.i
   store atomic i32 0, ptr %i.aq monotonic, align 4
-  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %.01535.lcssa42.wide.i
+  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %.pre-phi.i.i
   store atomic ptr null, ptr %i.ar monotonic, align 8
   br label %qht_bucket_remove_entry.exit.i
 

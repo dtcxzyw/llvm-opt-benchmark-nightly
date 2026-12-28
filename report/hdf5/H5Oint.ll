@@ -204,14 +204,15 @@ bb.h:                                             ; preds = %bb.e
   %i.bo = load i64, ptr %i.bn, align 8, !tbaa !57
   %i.bp = add i64 %i.ay, %i.bo                    ; 2 uses
   store i64 %i.bp, ptr %i.an, align 8, !tbaa !148
+  %.pre = zext nneg i32 %i.bd to i64
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
+  %.pre-phi = phi i64 [ 16, %bb.g ], [ %.pre, %bb.h ], [ 0, %bb.f ]
   %i.bq = phi i64 [ %i.ay, %bb.g ], [ %i.bp, %bb.h ], [ %i.ay, %bb.f ]
   %i.br = phi i64 [ %i.az, %bb.g ], [ %i.az, %bb.h ], [ %i.bh, %bb.f ] ; 2 uses
   %i.bs = phi i64 [ %i.bl, %bb.g ], [ %i.bm, %bb.h ], [ %i.ba, %bb.f ]
-  %2 = zext nneg i32 %i.bd to i64
-  %i.bt = shl nuw i64 1, %2                       ; 2 uses
+  %i.bt = shl nuw i64 1, %.pre-phi                ; 2 uses
   %i.bu = or i64 %i.bb, %i.bt                     ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %.05559, i64 9
   %i.bw = load i8, ptr %i.bv, align 1, !tbaa !78

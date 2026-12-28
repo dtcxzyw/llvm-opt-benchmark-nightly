@@ -114,6 +114,7 @@ bb.g:                                             ; preds = %.preheader, %bb.j
 ._crit_edge:                                      ; preds = %bb.g
   %.pre = load ptr, ptr %i.n, align 8, !tbaa !36
   %.pre91 = load ptr, ptr %i.p, align 8, !tbaa !20
+  %.pre92 = zext i32 %i.r to i64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.g
@@ -122,10 +123,10 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.i
 
 bb.i:                                             ; preds = %._crit_edge, %bb.h
+  %.pre-phi = phi i64 [ %.pre92, %._crit_edge ], [ 0, %bb.h ]
   %i.u = phi ptr [ %.pre91, %._crit_edge ], [ %i.t, %bb.h ] ; 2 uses
   %i.v = phi ptr [ %.pre, %._crit_edge ], [ %i.t, %bb.h ]
-  %3 = zext i32 %i.r to i64
-  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 %3
+  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 %.pre-phi
   %i.x = ptrtoint ptr %i.w to i64
   %i.y = ptrtoint ptr %i.u to i64
   %i.z = sub i64 %i.x, %i.y                       ; 2 uses
@@ -314,6 +315,7 @@ bb.h:                                             ; preds = %bb.g
   %.pre = load ptr, ptr %i.c, align 8, !tbaa !24
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 48
   %.pre34 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !20
+  %.pre35 = zext i32 %i.q to i64
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.h
@@ -323,10 +325,10 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge, %bb.i
+  %.pre-phi = phi i64 [ %.pre35, %._crit_edge ], [ 0, %bb.i ]
   %i.u = phi ptr [ %.pre34, %._crit_edge ], [ %i.t, %bb.i ] ; 2 uses
   %i.v = phi ptr [ %.pre, %._crit_edge ], [ %i.t, %bb.i ]
-  %2 = zext i32 %i.q to i64
-  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 %2
+  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 %.pre-phi
   %i.x = ptrtoint ptr %i.w to i64
   %i.y = ptrtoint ptr %i.u to i64
   %i.z = sub i64 %i.x, %i.y                       ; 2 uses
@@ -629,6 +631,7 @@ bb.t:                                             ; preds = %._crit_edge, %gz_va
 
 ._crit_edge63:                                    ; preds = %bb.t
   %.pre64 = load ptr, ptr %i.b, align 8, !tbaa !24
+  %.pre67 = zext i32 %i.au to i64
   br label %bb.v
 
 bb.u:                                             ; preds = %bb.t
@@ -636,13 +639,13 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.v
 
 bb.v:                                             ; preds = %._crit_edge63, %bb.u
+  %.pre-phi = phi i64 [ %.pre67, %._crit_edge63 ], [ 0, %bb.u ]
   %i.aw = phi ptr [ %.pre64, %._crit_edge63 ], [ %.pre62, %bb.u ]
   %i.ax = ptrtoint ptr %i.aw to i64
   %i.ay = ptrtoint ptr %.pre62 to i64
   %i.az = sub i64 %i.ax, %i.ay
   %i.ba = getelementptr inbounds i8, ptr %.pre62, i64 %i.az
-  %3 = zext i32 %i.au to i64
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 %3 ; 3 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 %.pre-phi ; 3 uses
   %i.bc = load i32, ptr %i.i, align 8, !tbaa !18
   %i.bd = add i32 %i.bc, -1
   %i.be = zext i32 %i.bd to i64

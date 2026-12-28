@@ -205,13 +205,13 @@ bb.c:                                             ; preds = %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 448
   %.val.i = load ptr, ptr %i.t, align 8, !alias.scope !2259, !nonnull !14, !noundef !14 ; 7 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 456
-  %.val1.i = load i64, ptr %i.u, align 8, !alias.scope !2259, !noundef !14 ; 5 uses
-  %i.v = zext i32 %i.s to i64                     ; 12 uses
+  %.val1.i = load i64, ptr %i.u, align 8, !alias.scope !2259, !noundef !14 ; 6 uses
+  %i.v = zext i32 %i.s to i64                     ; 4 uses
   %i.w = icmp eq i32 %i.s, 0
   br i1 %i.w, label %_RNvXs7_NtNtCskKLDkoKarTP_4core3cmp5implsReNtB7_9PartialEq2eqCsiAynQAjgDuT_10xet_client.exit.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %.not.i.i.i.i.i = icmp ugt i64 %.val1.i, %i.v   ; 2 uses
+  %.not.i.i.i.i.i = icmp ugt i64 %.val1.i, %i.v
   br i1 %.not.i.i.i.i.i, label %bb.e, label %.split.i.i.i.i.i
 
 .split.i.i.i.i.i:                                 ; preds = %bb.d
@@ -255,20 +255,21 @@ _RNvXs7_NtNtCskKLDkoKarTP_4core3cmp5implsReNtB7_9PartialEq2eqCsiAynQAjgDuT_10xet
 
 bb.i:                                             ; preds = %_RNvXs7_NtNtCskKLDkoKarTP_4core3cmp5implsReNtB7_9PartialEq2eqCsiAynQAjgDuT_10xet_client.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
-  br i1 %.not.i.i.i.i.i, label %bb.j, label %.split.i.i.i.i.i28
+  %.not.i.i.i.i.i27 = icmp ugt i64 %.val1.i, 5
+  br i1 %.not.i.i.i.i.i27, label %bb.j, label %.split.i.i.i.i.i28
 
 .split.i.i.i.i.i28:                               ; preds = %bb.i
-  %i.an = icmp eq i64 %.val1.i, %i.v
+  %i.an = icmp eq i64 %.val1.i, 5
   br i1 %i.an, label %bb.l, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %i.ao = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.v
+  %i.ao = getelementptr inbounds nuw i8, ptr %.val.i, i64 5
   %i.ap = load i8, ptr %i.ao, align 1, !alias.scope !2261, !noalias !2262, !noundef !14
   %i.aq = icmp sgt i8 %i.ap, -65
   br i1 %i.aq, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %.split.i.i.i.i.i28
-  invoke void @_RNvNtCskKLDkoKarTP_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val1.i, i64 noundef 0, i64 noundef range(i64 0, 4294967296) %i.v, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @212) #43
+  invoke void @_RNvNtCskKLDkoKarTP_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val1.i, i64 noundef 0, i64 noundef range(i64 0, 4294967296) 5, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @212) #43
           to label %.noexc29 unwind label %bb.aa, !noalias !2262
 
 .noexc29:                                         ; preds = %bb.k
@@ -287,24 +288,24 @@ bb.l:                                             ; preds = %.split.i.i.i.i.i28,
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2263)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2264)
   tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !2265
-  %i.au = tail call noundef ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) %i.v, i64 noundef range(i64 1, -9223372036854775807) 1) #45, !noalias !2265 ; 3 uses
+  %i.au = tail call noundef dereferenceable_or_null(5) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) 5, i64 noundef range(i64 1, -9223372036854775807) 1) #45, !noalias !2265 ; 3 uses
   %i.av = icmp eq ptr %i.au, null
   br i1 %i.av, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  invoke void @_RNvNtCsexYYUdYSQU6_5alloc7raw_vec12handle_error(i64 noundef 1, i64 range(i64 0, -9223372036854775808) %i.v) #40
+  invoke void @_RNvNtCsexYYUdYSQU6_5alloc7raw_vec12handle_error(i64 noundef 1, i64 range(i64 0, -9223372036854775808) 5) #40
           to label %.noexc31 unwind label %bb.aa, !noalias !2266
 
 .noexc31:                                         ; preds = %bb.m
   unreachable
 
 bb.n:                                             ; preds = %bb.l
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.au, ptr nonnull readonly align 1 %.val.i, i64 range(i64 0, -9223372036854775808) %i.v, i1 false), !noalias !2267
-  store i64 %i.v, ptr %i.h, align 8, !alias.scope !2268
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.au, ptr noundef nonnull readonly align 1 dereferenceable(5) %.val.i, i64 range(i64 0, -9223372036854775808) 5, i1 false), !noalias !2267
+  store i64 5, ptr %i.h, align 8, !alias.scope !2268
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 3 uses
   store ptr %i.au, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !alias.scope !2268
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  store i64 %i.v, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !alias.scope !2268
+  store i64 5, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !alias.scope !2268
   %i.aw = load ptr, ptr %i.p, align 8, !nonnull !14, !align !15, !noundef !14
   %i.ax = invoke noundef zeroext i1 @_RNvMs_Csbc8Eb5TzBdy_3urlNtB4_3Url10set_scheme(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.aw, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @65, i64 noundef 4)
           to label %.noexc unwind label %bb.r     ; 0 uses
