@@ -59,7 +59,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define range(i16 0, -32768) i16 @_ZN7Imf_3_410uintToHalfEj(i32 noundef %0) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
+define range(i16 0, 31745) i16 @_ZN7Imf_3_410uintToHalfEj(i32 noundef %0) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = uitofp i32 %0 to float                   ; 2 uses
   %i.b = load ptr, ptr @imath_half_to_float_table, align 8, !tbaa !10
@@ -69,29 +69,11 @@ bb.a:
   br i1 %i.e, label %_ZN9Imath_3_24halfC2Ef.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = bitcast float %i.a to i32                ; 10 uses
+  %i.f = bitcast float %i.a to i32                ; 7 uses
   %i.g = icmp samesign ugt i32 %i.f, 947912703
-  br i1 %i.g, label %1, label %bb.e
+  br i1 %i.g, label %bb.c, label %bb.e
 
-1:                                                ; preds = %bb.b
-  %2 = icmp samesign ugt i32 %i.f, 2139095039
-  br i1 %2, label %3, label %bb.c, !prof !12
-
-3:                                                ; preds = %1
-  %4 = icmp eq i32 %i.f, 2139095040
-  br i1 %4, label %_ZN9Imath_3_24halfC2Ef.exit, label %5
-
-5:                                                ; preds = %3
-  %6 = lshr i32 %i.f, 13
-  %7 = and i32 %6, 1023                           ; 2 uses
-  %8 = icmp eq i32 %7, 0
-  %9 = zext i1 %8 to i16
-  %10 = trunc nuw nsw i32 %7 to i16
-  %11 = or i16 %10, %9
-  %12 = or disjoint i16 %11, 31744
-  br label %_ZN9Imath_3_24halfC2Ef.exit
-
-bb.c:                                             ; preds = %1
+bb.c:                                             ; preds = %bb.b
   %i.h = icmp samesign ugt i32 %i.f, 1199566847
   br i1 %i.h, label %_ZN9Imath_3_24halfC2Ef.exit, label %bb.d, !prof !12
 
@@ -131,8 +113,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.aa = add nuw nsw i16 %i.w, 1
   br label %_ZN9Imath_3_24halfC2Ef.exit
 
-_ZN9Imath_3_24halfC2Ef.exit:                      ; preds = %bb.c, %bb.h, %bb.g, %bb.e, %bb.d, %5, %3, %bb.a
-  %.sroa.02.0 = phi i16 [ 31744, %bb.a ], [ 0, %bb.e ], [ %12, %5 ], [ %i.w, %bb.g ], [ %i.n, %bb.d ], [ 31744, %3 ], [ %i.aa, %bb.h ], [ 31744, %bb.c ]
+_ZN9Imath_3_24halfC2Ef.exit:                      ; preds = %bb.c, %bb.h, %bb.g, %bb.e, %bb.d, %bb.a
+  %.sroa.02.0 = phi i16 [ 31744, %bb.a ], [ 0, %bb.e ], [ %i.aa, %bb.h ], [ %i.w, %bb.g ], [ %i.n, %bb.d ], [ 31744, %bb.c ]
   ret i16 %.sroa.02.0
 }
 

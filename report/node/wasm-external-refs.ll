@@ -204,7 +204,7 @@ bb.a:
   %i.a = uitofp i16 %0 to float                   ; 2 uses
   %i.b = fmul nnan float %i.a, f0x77800000
   %i.c = fmul nnan float %i.b, f0x08800000
-  %i.d = bitcast float %i.a to i32                ; 2 uses
+  %i.d = bitcast float %i.a to i32
   %i.e = shl nuw i32 %i.d, 1
   %i.f = tail call i32 @llvm.umax.i32(i32 %i.e, i32 1895825408)
   %spec.store.select.i.i = lshr exact i32 %i.f, 1
@@ -217,10 +217,8 @@ bb.a:
   %i.m = and i32 %i.l, 31744
   %i.n = and i32 %i.k, 4095
   %i.o = add nuw nsw i32 %i.m, %i.n
-  %1 = icmp samesign ugt i32 %i.d, 2139095040
   %i.p = trunc nuw i32 %i.o to i16
-  %2 = select i1 %1, i16 32256, i16 %i.p
-  ret i16 %2
+  ret i16 %i.p
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -238,7 +236,7 @@ bb.a:
   %i.b = uitofp i16 %.0.copyload.i to float       ; 2 uses
   %i.c = fmul nnan float %i.b, f0x77800000
   %i.d = fmul nnan float %i.c, f0x08800000
-  %i.e = bitcast float %i.b to i32                ; 2 uses
+  %i.e = bitcast float %i.b to i32
   %i.f = shl nuw i32 %i.e, 1
   %i.g = tail call i32 @llvm.umax.i32(i32 %i.f, i32 1895825408)
   %spec.store.select.i.i.i = lshr exact i32 %i.g, 1
@@ -251,17 +249,15 @@ bb.a:
   %i.n = and i32 %i.m, 31744
   %i.o = and i32 %i.l, 4095
   %i.p = add nuw nsw i32 %i.n, %i.o
-  %1 = icmp samesign ugt i32 %i.e, 2139095040
   %i.q = trunc nuw i32 %i.p to i16
-  %2 = select i1 %1, i16 32256, i16 %i.q
-  store i16 %2, ptr %i.a, align 1
+  store i16 %i.q, ptr %i.a, align 1
   %i.r = add i64 %0, 2
   %i.s = inttoptr i64 %i.r to ptr                 ; 2 uses
   %.0.copyload.i.1 = load i16, ptr %i.s, align 1
   %i.t = uitofp i16 %.0.copyload.i.1 to float     ; 2 uses
   %i.u = fmul nnan float %i.t, f0x77800000
   %i.v = fmul nnan float %i.u, f0x08800000
-  %i.w = bitcast float %i.t to i32                ; 2 uses
+  %i.w = bitcast float %i.t to i32
   %i.x = shl nuw i32 %i.w, 1
   %i.y = tail call i32 @llvm.umax.i32(i32 %i.x, i32 1895825408)
   %spec.store.select.i.i.i.1 = lshr exact i32 %i.y, 1
@@ -274,17 +270,15 @@ bb.a:
   %i.af = and i32 %i.ae, 31744
   %i.ag = and i32 %i.ad, 4095
   %i.ah = add nuw nsw i32 %i.af, %i.ag
-  %3 = icmp samesign ugt i32 %i.w, 2139095040
   %i.ai = trunc nuw i32 %i.ah to i16
-  %4 = select i1 %3, i16 32256, i16 %i.ai
-  store i16 %4, ptr %i.s, align 1
+  store i16 %i.ai, ptr %i.s, align 1
   %i.aj = add i64 %0, 4
   %i.ak = inttoptr i64 %i.aj to ptr               ; 2 uses
   %.0.copyload.i.2 = load i16, ptr %i.ak, align 1
   %i.al = uitofp i16 %.0.copyload.i.2 to float    ; 2 uses
   %i.am = fmul nnan float %i.al, f0x77800000
   %i.an = fmul nnan float %i.am, f0x08800000
-  %i.ao = bitcast float %i.al to i32              ; 2 uses
+  %i.ao = bitcast float %i.al to i32
   %i.ap = shl nuw i32 %i.ao, 1
   %i.aq = tail call i32 @llvm.umax.i32(i32 %i.ap, i32 1895825408)
   %spec.store.select.i.i.i.2 = lshr exact i32 %i.aq, 1
@@ -297,17 +291,15 @@ bb.a:
   %i.ax = and i32 %i.aw, 31744
   %i.ay = and i32 %i.av, 4095
   %i.az = add nuw nsw i32 %i.ax, %i.ay
-  %5 = icmp samesign ugt i32 %i.ao, 2139095040
   %i.ba = trunc nuw i32 %i.az to i16
-  %6 = select i1 %5, i16 32256, i16 %i.ba
-  store i16 %6, ptr %i.ak, align 1
+  store i16 %i.ba, ptr %i.ak, align 1
   %i.bb = add i64 %0, 6
   %i.bc = inttoptr i64 %i.bb to ptr               ; 2 uses
   %.0.copyload.i.3 = load i16, ptr %i.bc, align 1
   %i.bd = uitofp i16 %.0.copyload.i.3 to float    ; 2 uses
   %i.be = fmul nnan float %i.bd, f0x77800000
   %i.bf = fmul nnan float %i.be, f0x08800000
-  %i.bg = bitcast float %i.bd to i32              ; 2 uses
+  %i.bg = bitcast float %i.bd to i32
   %i.bh = shl nuw i32 %i.bg, 1
   %i.bi = tail call i32 @llvm.umax.i32(i32 %i.bh, i32 1895825408)
   %spec.store.select.i.i.i.3 = lshr exact i32 %i.bi, 1
@@ -320,17 +312,15 @@ bb.a:
   %i.bp = and i32 %i.bo, 31744
   %i.bq = and i32 %i.bn, 4095
   %i.br = add nuw nsw i32 %i.bp, %i.bq
-  %7 = icmp samesign ugt i32 %i.bg, 2139095040
   %i.bs = trunc nuw i32 %i.br to i16
-  %8 = select i1 %7, i16 32256, i16 %i.bs
-  store i16 %8, ptr %i.bc, align 1
+  store i16 %i.bs, ptr %i.bc, align 1
   %i.bt = add i64 %0, 8
   %i.bu = inttoptr i64 %i.bt to ptr               ; 2 uses
   %.0.copyload.i.4 = load i16, ptr %i.bu, align 1
   %i.bv = uitofp i16 %.0.copyload.i.4 to float    ; 2 uses
   %i.bw = fmul nnan float %i.bv, f0x77800000
   %i.bx = fmul nnan float %i.bw, f0x08800000
-  %i.by = bitcast float %i.bv to i32              ; 2 uses
+  %i.by = bitcast float %i.bv to i32
   %i.bz = shl nuw i32 %i.by, 1
   %i.ca = tail call i32 @llvm.umax.i32(i32 %i.bz, i32 1895825408)
   %spec.store.select.i.i.i.4 = lshr exact i32 %i.ca, 1
@@ -343,17 +333,15 @@ bb.a:
   %i.ch = and i32 %i.cg, 31744
   %i.ci = and i32 %i.cf, 4095
   %i.cj = add nuw nsw i32 %i.ch, %i.ci
-  %9 = icmp samesign ugt i32 %i.by, 2139095040
   %i.ck = trunc nuw i32 %i.cj to i16
-  %10 = select i1 %9, i16 32256, i16 %i.ck
-  store i16 %10, ptr %i.bu, align 1
+  store i16 %i.ck, ptr %i.bu, align 1
   %i.cl = add i64 %0, 10
   %i.cm = inttoptr i64 %i.cl to ptr               ; 2 uses
   %.0.copyload.i.5 = load i16, ptr %i.cm, align 1
   %i.cn = uitofp i16 %.0.copyload.i.5 to float    ; 2 uses
   %i.co = fmul nnan float %i.cn, f0x77800000
   %i.cp = fmul nnan float %i.co, f0x08800000
-  %i.cq = bitcast float %i.cn to i32              ; 2 uses
+  %i.cq = bitcast float %i.cn to i32
   %i.cr = shl nuw i32 %i.cq, 1
   %i.cs = tail call i32 @llvm.umax.i32(i32 %i.cr, i32 1895825408)
   %spec.store.select.i.i.i.5 = lshr exact i32 %i.cs, 1
@@ -366,17 +354,15 @@ bb.a:
   %i.cz = and i32 %i.cy, 31744
   %i.da = and i32 %i.cx, 4095
   %i.db = add nuw nsw i32 %i.cz, %i.da
-  %11 = icmp samesign ugt i32 %i.cq, 2139095040
   %i.dc = trunc nuw i32 %i.db to i16
-  %12 = select i1 %11, i16 32256, i16 %i.dc
-  store i16 %12, ptr %i.cm, align 1
+  store i16 %i.dc, ptr %i.cm, align 1
   %i.dd = add i64 %0, 12
   %i.de = inttoptr i64 %i.dd to ptr               ; 2 uses
   %.0.copyload.i.6 = load i16, ptr %i.de, align 1
   %i.df = uitofp i16 %.0.copyload.i.6 to float    ; 2 uses
   %i.dg = fmul nnan float %i.df, f0x77800000
   %i.dh = fmul nnan float %i.dg, f0x08800000
-  %i.di = bitcast float %i.df to i32              ; 2 uses
+  %i.di = bitcast float %i.df to i32
   %i.dj = shl nuw i32 %i.di, 1
   %i.dk = tail call i32 @llvm.umax.i32(i32 %i.dj, i32 1895825408)
   %spec.store.select.i.i.i.6 = lshr exact i32 %i.dk, 1
@@ -389,17 +375,15 @@ bb.a:
   %i.dr = and i32 %i.dq, 31744
   %i.ds = and i32 %i.dp, 4095
   %i.dt = add nuw nsw i32 %i.dr, %i.ds
-  %13 = icmp samesign ugt i32 %i.di, 2139095040
   %i.du = trunc nuw i32 %i.dt to i16
-  %14 = select i1 %13, i16 32256, i16 %i.du
-  store i16 %14, ptr %i.de, align 1
+  store i16 %i.du, ptr %i.de, align 1
   %i.dv = add i64 %0, 14
   %i.dw = inttoptr i64 %i.dv to ptr               ; 2 uses
   %.0.copyload.i.7 = load i16, ptr %i.dw, align 1
   %i.dx = uitofp i16 %.0.copyload.i.7 to float    ; 2 uses
   %i.dy = fmul nnan float %i.dx, f0x77800000
   %i.dz = fmul nnan float %i.dy, f0x08800000
-  %i.ea = bitcast float %i.dx to i32              ; 2 uses
+  %i.ea = bitcast float %i.dx to i32
   %i.eb = shl nuw i32 %i.ea, 1
   %i.ec = tail call i32 @llvm.umax.i32(i32 %i.eb, i32 1895825408)
   %spec.store.select.i.i.i.7 = lshr exact i32 %i.ec, 1
@@ -412,10 +396,8 @@ bb.a:
   %i.ej = and i32 %i.ei, 31744
   %i.ek = and i32 %i.eh, 4095
   %i.el = add nuw nsw i32 %i.ej, %i.ek
-  %15 = icmp samesign ugt i32 %i.ea, 2139095040
   %i.em = trunc nuw i32 %i.el to i16
-  %16 = select i1 %15, i16 32256, i16 %i.em
-  store i16 %16, ptr %i.dw, align 1
+  store i16 %i.em, ptr %i.dw, align 1
   ret void
 }
 

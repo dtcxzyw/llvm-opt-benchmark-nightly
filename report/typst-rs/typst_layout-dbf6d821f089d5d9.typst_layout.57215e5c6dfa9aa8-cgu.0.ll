@@ -205,15 +205,12 @@ _RNvMs6_NtNtNtCsdaEETE4DqmE_13typst_library11foundations7content5fieldINtB5_8Set
 
 bb.x:                                             ; preds = %.noexc107
   %i.fa = load <2 x double>, ptr %i.az, align 8, !alias.scope !38672
-  %i.fb = fadd <2 x double> %i.ey, %i.fa          ; 4 uses
+  %i.fb = fadd <2 x double> %i.ey, %i.fa          ; 2 uses
   %i.fc = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.fd = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %i.fe = shufflevector <4 x double> %i.fc, <4 x double> %i.fd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
+  %i.fe = shufflevector <4 x double> %i.fc, <4 x double> %i.fd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7> ; 2 uses
   %i.ff = fcmp ord <8 x double> %i.fe, zeroinitializer
-  %7 = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %8 = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %9 = shufflevector <4 x double> %7, <4 x double> %8, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %i.fg = select <8 x i1> %i.ff, <8 x double> %9, <8 x double> zeroinitializer
+  %i.fg = select <8 x i1> %i.ff, <8 x double> %i.fe, <8 x double> zeroinitializer
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %.noexc107

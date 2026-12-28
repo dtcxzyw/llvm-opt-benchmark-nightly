@@ -204,7 +204,7 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp
   br i1 %.not3034, label %.loopexit3613, label %bb.bs
 
 bb.bs:                                            ; preds = %bb.br
-  %i.oz = uitofp nneg i32 %i.os to double         ; 5 uses
+  %i.oz = uitofp nneg i32 %i.os to double         ; 4 uses
   %i.pa = zext i32 %.02935 to i64
   %i.pb = add nuw nsw i64 %i.e, 136               ; 2 uses
   %i.pc = add i32 %i.b, -420
@@ -215,8 +215,6 @@ bb.bs:                                            ; preds = %bb.br
   %i.ph = add i32 %i.b, -424
   %i.pi = add i32 %i.b, -328
   %i.pj = icmp eq i32 %i.os, 0
-  %5 = bitcast double %i.oz to i64
-  %6 = icmp samesign ugt i64 %5, 9218868437227405312
   %i.pk = add nuw nsw i64 %i.h, 1372              ; 2 uses
   %i.pl = add nuw nsw i64 %i.e, 76                ; 5 uses
   %i.pm = zext i32 %.12922 to i64
@@ -527,7 +525,7 @@ bb.ci:                                            ; preds = %bb.ch
   %.val3416 = load ptr, ptr %i.d, align 8, !tbaa !18
   %i.ty = getelementptr inbounds nuw i8, ptr %.val3416, i64 %i.e
   %i.tz = getelementptr inbounds nuw i8, ptr %i.ty, i64 128
-  %.0.copyload.i3527 = load double, ptr %i.tz, align 1 ; 9 uses
+  %.0.copyload.i3527 = load double, ptr %i.tz, align 1 ; 8 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(double %.0.copyload.i3527) #8, !srcloc !37
   %i.ua = fcmp uno double %.0.copyload.i3527, 0.000000e+00
   br i1 %i.ua, label %bb.cm, label %bb.cj, !prof !31
@@ -550,11 +548,10 @@ bb.cl:                                            ; preds = %bb.cj
 
 bb.cm:                                            ; preds = %bb.cl, %bb.ck, %bb.ci
   %i.ui = phi double [ +qnan, %bb.ci ], [ %i.uh, %bb.cl ], [ %i.uf, %bb.ck ]
-  %7 = select i1 %6, double %.0.copyload.i3527, double %i.ui
   %i.uj = tail call double @llvm.fabs.f64(double %.0.copyload.i3527)
   %i.uk = bitcast double %i.uj to i64
   %i.ul = icmp samesign ult i64 %i.uk, 9218868437227405313
-  %i.um = select i1 %i.ul, double %7, double %i.oz ; 7 uses
+  %i.um = select i1 %i.ul, double %i.ui, double %i.oz ; 7 uses
   %i.un = fcmp uno double %i.um, 0.000000e+00
   br i1 %i.un, label %bb.cq, label %bb.cn, !prof !31
 

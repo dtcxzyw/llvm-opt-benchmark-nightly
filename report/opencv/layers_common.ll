@@ -205,14 +205,9 @@ bb.br:                                            ; preds = %bb.bp
 bb.bs:                                            ; preds = %bb.bm
   %i.gq = sitofp i64 %.0 to float                 ; 4 uses
   %i.gr = tail call float @llvm.fabs.f32(float %i.gq) ; 2 uses
-  %i.gs = bitcast float %i.gr to i32              ; 5 uses
+  %i.gs = bitcast float %i.gr to i32              ; 4 uses
   %i.gt = icmp samesign ugt i32 %i.gs, 1199570943
-  br i1 %i.gt, label %10, label %bb.bt
-
-10:                                               ; preds = %bb.bs
-  %11 = icmp samesign ugt i32 %i.gs, 2139095040
-  %12 = select i1 %11, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_d.exit
+  br i1 %i.gt, label %_ZN2cvL13saturate_castINS_6hfloatEEET_d.exit, label %bb.bt
 
 bb.bt:                                            ; preds = %bb.bs
   %i.gu = icmp samesign ult i32 %i.gs, 947912704
@@ -233,9 +228,9 @@ bb.bv:                                            ; preds = %bb.bt
   %i.hd = trunc i32 %i.hc to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_d.exit
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_d.exit:     ; preds = %bb.bv, %bb.bu, %10, %bb.br, %bb.bq, %bb.bo
-  %.sink162 = phi float [ %i.ga, %bb.br ], [ %i.ga, %bb.bo ], [ %i.ga, %bb.bq ], [ %i.gq, %10 ], [ %i.gq, %bb.bu ], [ %i.gq, %bb.bv ]
-  %.sink = phi i16 [ %i.gp, %bb.br ], [ %i.gf, %bb.bo ], [ %i.gj, %bb.bq ], [ %12, %10 ], [ %i.gx, %bb.bu ], [ %i.hd, %bb.bv ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_d.exit:     ; preds = %bb.bv, %bb.bu, %bb.bs, %bb.br, %bb.bq, %bb.bo
+  %.sink162 = phi float [ %i.ga, %bb.br ], [ %i.ga, %bb.bo ], [ %i.ga, %bb.bq ], [ %i.gq, %bb.bs ], [ %i.gq, %bb.bu ], [ %i.gq, %bb.bv ]
+  %.sink = phi i16 [ %i.gp, %bb.br ], [ %i.gf, %bb.bo ], [ %i.gj, %bb.bq ], [ 31744, %bb.bs ], [ %i.gx, %bb.bu ], [ %i.hd, %bb.bv ]
   %i.he = bitcast float %.sink162 to i32
   %i.hf = lshr i32 %i.he, 16
   %i.hg = trunc nuw i32 %i.hf to i16

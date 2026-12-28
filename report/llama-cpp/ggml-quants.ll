@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.b
   %i.kj = fdiv float %.1114, 1.500000e+01         ; 2 uses
   %i.kk = fmul nnan float %i.kj, f0x77800000
   %i.kl = fmul nnan float %i.kk, f0x08800000
-  %i.km = bitcast float %i.kj to i32              ; 2 uses
+  %i.km = bitcast float %i.kj to i32
   %i.kn = shl nuw i32 %i.km, 1
   %i.ko = tail call i32 @llvm.umax.i32(i32 %i.kn, i32 1895825408)
   %spec.store.select.i119 = lshr exact i32 %i.ko, 1
@@ -218,13 +218,11 @@ bb.h:                                             ; preds = %bb.b
   %i.kv = and i32 %i.ku, 31744
   %i.kw = and i32 %i.kt, 4095
   %i.kx = add nuw nsw i32 %i.kv, %i.kw
-  %3 = icmp ugt i32 %i.km, 2139095040
   %i.ky = trunc nuw i32 %i.kx to i16
-  %4 = select i1 %3, i16 32256, i16 %i.ky
   br label %bb.i
 
 bb.i:                                             ; preds = %.preheader125, %bb.h
-  %.sink = phi i16 [ 0, %.preheader125 ], [ %4, %bb.h ] ; 2 uses
+  %.sink = phi i16 [ 0, %.preheader125 ], [ %i.ky, %bb.h ] ; 2 uses
   %i.kz = getelementptr inbounds nuw [84 x i8], ptr %1, i64 %indvars.iv180
   %i.la = getelementptr inbounds nuw i8, ptr %i.kz, i64 80
   store i16 %.sink, ptr %i.la, align 4, !tbaa !34
@@ -248,7 +246,7 @@ bb.j:                                             ; preds = %bb.i
   %i.lo = fdiv float %.1, 1.500000e+01            ; 2 uses
   %i.lp = fmul nnan float %i.lo, f0x77800000
   %i.lq = fmul nnan float %i.lp, f0x08800000
-  %i.lr = bitcast float %i.lo to i32              ; 2 uses
+  %i.lr = bitcast float %i.lo to i32
   %i.ls = shl nuw i32 %i.lr, 1
   %i.lt = tail call i32 @llvm.umax.i32(i32 %i.ls, i32 1895825408)
   %spec.store.select.i120 = lshr exact i32 %i.lt, 1
@@ -261,11 +259,9 @@ bb.j:                                             ; preds = %bb.i
   %i.ma = and i32 %i.lz, 31744
   %i.mb = and i32 %i.ly, 4095
   %i.mc = add nuw nsw i32 %i.ma, %i.mb
-  %5 = icmp ugt i32 %i.lr, 2139095040
   %i.md = trunc nuw i32 %i.mc to i16
-  %6 = select i1 %5, i16 32256, i16 %i.md
   %i.me = getelementptr inbounds nuw i8, ptr %i.ld, i64 82
-  store i16 %6, ptr %i.me, align 2, !tbaa !34
+  store i16 %i.md, ptr %i.me, align 2, !tbaa !34
   %.phi.trans.insert184 = getelementptr inbounds nuw i8, ptr %i.ld, i64 80
   %.pre = load i16, ptr %.phi.trans.insert184, align 4, !tbaa !34
   br label %bb.l
