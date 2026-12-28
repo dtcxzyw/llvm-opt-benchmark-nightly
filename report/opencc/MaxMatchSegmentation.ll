@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.p, %.outer.i
   %.03061.i = phi ptr [ %i.ce, %bb.p ], [ %.03061.ph.i, %.outer.i ] ; 13 uses
   %.060.i = phi i64 [ %i.cd, %bb.p ], [ 0, %.outer.i ] ; 3 uses
   %i.l = ptrtoint ptr %.03061.i to i64
-  %i.m = sub i64 %i.h, %i.l                       ; 5 uses
+  %i.m = sub i64 %i.h, %i.l                       ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21, !noalias !62
   %i.n = load ptr, ptr %i.c, align 8, !tbaa !29, !noalias !62
   invoke void @_ZNK6opencc11PrefixMatch15MatchPrefixViewEPKcm(ptr dead_on_unwind nonnull writable sret(%"struct.opencc::PrefixMatchView") align 8 %4, ptr noundef nonnull align 8 dereferenceable(32) %i.n, ptr noundef %.03061.i, i64 noundef %i.m)
@@ -221,7 +221,7 @@ bb.e:                                             ; preds = %bb.d
   %i.r = zext i8 %i.q to i32                      ; 7 uses
   %i.s = and i32 %i.r, 240
   %i.t = icmp eq i32 %i.s, 224
-  br i1 %i.t, label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i, label %bb.f
+  br i1 %i.t, label %bb.j, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.u = icmp sgt i8 %i.q, -1
@@ -230,41 +230,43 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.v = and i32 %i.r, 224
   %i.w = icmp eq i32 %i.v, 192
-  br i1 %i.w, label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i, label %bb.h
+  br i1 %i.w, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.x = and i32 %i.r, 248
   %i.y = icmp eq i32 %i.x, 240
-  br i1 %i.y, label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i, label %bb.i
+  br i1 %i.y, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.z = and i32 %i.r, 252
   %i.aa = icmp eq i32 %i.z, 248
-  br i1 %i.aa, label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i, label %bb.j
+  br i1 %i.aa, label %bb.j, label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i
 
-bb.j:                                             ; preds = %bb.i
-  %5 = and i32 %i.r, 254
-  %6 = icmp eq i32 %5, 252
-  %..i.i.i = select i1 %6, i64 6, i64 0
-  br label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i
+bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g, %bb.e
+  %.0.i.ph.i.i = phi i64 [ 4, %bb.h ], [ 2, %bb.g ], [ 5, %bb.i ], [ 3, %bb.e ] ; 2 uses
+  %5 = icmp ugt i64 %.0.i.ph.i.i, %i.m
+  br i1 %5, label %_ZN6opencc8UTF8Util40NextIdeographicDescriptionSequenceLengthEPKcm.exit.thread.i, label %bb.k
 
-_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i: ; preds = %bb.j, %bb.i, %bb.h, %bb.g, %bb.e
-  %.0.i.i.i = phi i64 [ 5, %bb.i ], [ 3, %bb.e ], [ %..i.i.i, %bb.j ], [ 2, %bb.g ], [ 4, %bb.h ] ; 3 uses
-  %7 = add nsw i64 %.0.i.i.i, -1                  ; 3 uses
-  %or.cond.not.i.i = icmp ult i64 %7, %i.m
-  br i1 %or.cond.not.i.i, label %bb.k, label %_ZN6opencc8UTF8Util40NextIdeographicDescriptionSequenceLengthEPKcm.exit.thread.i
+_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i: ; preds = %bb.i
+  %6 = and i32 %i.r, 254
+  %7 = icmp ne i32 %6, 252
+  %or.cond.not.i.i = icmp ult i64 %i.m, 6
+  %or.cond.i.i = or i1 %or.cond.not.i.i, %7
+  br i1 %or.cond.i.i, label %_ZN6opencc8UTF8Util40NextIdeographicDescriptionSequenceLengthEPKcm.exit.thread.i, label %bb.k
 
-bb.k:                                             ; preds = %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i
-  %i.ab = trunc nuw nsw i64 %.0.i.i.i to i32
+bb.k:                                             ; preds = %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i, %bb.j
+  %.0.i1315.i.i = phi i64 [ 6, %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i ], [ %.0.i.ph.i.i, %bb.j ] ; 3 uses
+  %i.ab = trunc nuw nsw i64 %.0.i1315.i.i to i32
   %i.ac = lshr i32 127, %i.ab
   %i.ad = and i32 %i.ac, %i.r                     ; 2 uses
-  %i.ae = add nsw i64 %.0.i.i.i, -2
-  %xtraiter = and i64 %7, 3                       ; 3 uses
+  %8 = add nsw i64 %.0.i1315.i.i, -1              ; 2 uses
+  %i.ae = add nsw i64 %.0.i1315.i.i, -2
+  %xtraiter = and i64 %8, 3                       ; 3 uses
   %i.af = icmp ult i64 %i.ae, 3
   br i1 %i.af, label %.lr.ph.i.i.i.epil.preheader, label %.new
 
 .new:                                             ; preds = %bb.k
-  %unroll_iter = and i64 %7, -4
+  %unroll_iter = and i64 %8, -4
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i, %.new
@@ -352,7 +354,7 @@ bb.l:                                             ; preds = %_ZN6opencc8UTF8Util
   %or.cond.i = select i1 %i.br, i1 true, i1 %i.bt
   br i1 %or.cond.i, label %_ZN6opencc8UTF8Util40NextIdeographicDescriptionSequenceLengthEPKcm.exit.thread.i, label %bb.m
 
-_ZN6opencc8UTF8Util40NextIdeographicDescriptionSequenceLengthEPKcm.exit.thread.i: ; preds = %.noexc37.i, %_ZN6opencc8UTF8Util20CodePointNoExceptionEPKcm.exit.i.i, %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i
+_ZN6opencc8UTF8Util40NextIdeographicDescriptionSequenceLengthEPKcm.exit.thread.i: ; preds = %.noexc37.i, %_ZN6opencc8UTF8Util20CodePointNoExceptionEPKcm.exit.i.i, %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit.i.i, %bb.j
   %i.bu = invoke noundef i64 @_ZN6opencc8UTF8Util14NextCharLengthEPKc(ptr noundef nonnull %.03061.i)
           to label %bb.m unwind label %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

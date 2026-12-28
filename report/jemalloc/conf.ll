@@ -204,7 +204,13 @@ bb.cn:                                            ; preds = %bb.cf
 
 bb.co:                                            ; preds = %.preheader2458
   %i.ix = call zeroext i1 @je_extent_dss_prec_set(i32 noundef 0) #10
-  br i1 %i.ix, label %bb.cp, label %conf_error.exit1057
+  br i1 %i.ix, label %bb.cp, label %.conf_error.exit1057_crit_edge
+
+.conf_error.exit1057_crit_edge:                   ; preds = %bb.co
+  store ptr %i.iu, ptr @je_opt_dss, align 8, !tbaa !30
+  %5 = load i8, ptr @je_opt_confirm_conf, align 1, !range !17
+  %6 = trunc nuw i8 %5 to i1
+  br i1 %6, label %bb.cy, label %conf_error.exit.thread
 
 bb.cp:                                            ; preds = %bb.co
   call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.96, ptr noundef nonnull @.str.21, i32 noundef %i.is, ptr noundef nonnull %.020482481, i32 noundef %i.it, ptr noundef nonnull %i.bx) #10
@@ -287,16 +293,16 @@ bb.cx:                                            ; preds = %conf_error.exit1055
   store i8 1, ptr @je_had_conf_error, align 1, !tbaa !16
   br label %conf_error.exit.thread
 
-conf_error.exit1057:                              ; preds = %bb.cu, %bb.cr, %bb.co
-  %.102477.lcssa = phi i1 [ true, %bb.co ], [ %i.iw, %bb.cr ], [ %.11.1, %bb.cu ]
-  %.lcssa = phi ptr [ %i.iu, %bb.co ], [ %i.jc, %bb.cr ], [ %i.jk, %bb.cu ]
+conf_error.exit1057:                              ; preds = %bb.cu, %bb.cr
+  %.102477.lcssa = phi i1 [ %.11.1, %bb.cu ], [ %i.iw, %bb.cr ]
+  %.lcssa = phi ptr [ %i.jk, %bb.cu ], [ %i.jc, %bb.cr ]
   store ptr %.lcssa, ptr @je_opt_dss, align 8, !tbaa !30
   %i.jw = load i8, ptr @je_opt_confirm_conf, align 1, !range !17
   %i.jx = trunc nuw i8 %i.jw to i1
   %or.cond56 = and i1 %.102477.lcssa, %i.jx
   br i1 %or.cond56, label %bb.cy, label %conf_error.exit.thread
 
-bb.cy:                                            ; preds = %conf_error.exit1057
+bb.cy:                                            ; preds = %.conf_error.exit1057_crit_edge, %conf_error.exit1057
   call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.10, i32 noundef %i.is, ptr noundef nonnull %.020482481, i32 noundef %i.it, ptr noundef nonnull %i.bx) #10
   br label %conf_error.exit.thread
 
@@ -699,7 +705,7 @@ bb.sr:                                            ; preds = %bb.sm, %bb.sn
   call fastcc void @conf_error(ptr noundef nonnull @.str.89, ptr noundef nonnull %.020482481, i64 noundef %i.cb, ptr noundef nonnull %i.bx, i64 noundef %.42037)
   br label %conf_error.exit.thread
 
-conf_error.exit.thread:                           ; preds = %conf_error.exit.thread2533, %.critedge.i1120, %bb.if, %bb.ie, %.critedge.i1115, %bb.hy, %bb.hx, %.critedge.i1110, %bb.hr, %bb.hq, %.critedge.i1105, %bb.hk, %bb.hj, %.critedge.i1100, %bb.hd, %.thread2218, %.critedge.i1083, %bb.fw, %bb.fv, %bb.ef, %bb.eg, %.critedge.i1064, %.critedge.i1056, %bb.cx, %conf_error.exit1055.2, %.critedge.i1052, %bb.cl, %bb.ck, %.critedge1000, %bb.cd, %.critedge.i1047, %.critedge.i1045, %bb.cb, %bb.ca, %.critedge.i1040, %bb.bu, %bb.bt, %.critedge.i1035, %bb.bn, %bb.bm, %.critedge.i1030, %bb.bg, %bb.bf, %.critedge.i1025, %bb.az, %bb.ay, %.critedge.i1020, %bb.as, %bb.ar, %.critedge.i1015, %bb.al, %bb.ak, %.critedge.i, %bb.ac, %bb.ab, %conf_handle_bool.exit, %.thread2431, %.thread2418, %.thread2411, %.thread2379, %.thread2354, %.thread2333, %.thread2325, %.thread2322, %.thread2072, %bb.sp, %bb.sq, %bb.ry, %bb.rz, %bb.rq, %bb.rr, %bb.rh, %bb.ri, %bb.pv, %bb.pw, %bb.pq, %bb.pr, %bb.oc, %bb.od, %bb.mw, %bb.mx, %bb.mj, %bb.mk, %bb.me, %bb.mf, %conf_error.exit1121, %bb.ig, %conf_error.exit1116, %bb.hz, %conf_error.exit1111, %bb.hs, %conf_error.exit1106, %bb.hl, %conf_error.exit1101, %bb.he, %init_opt_stats_opts.exit1099, %bb.gs, %init_opt_stats_opts.exit, %bb.gd, %conf_error.exit1084, %bb.fx, %conf_error.exit1065, %bb.eh, %bb.dd, %bb.de, %conf_error.exit1057, %bb.cy, %conf_error.exit1053, %bb.cm, %conf_error.exit1048, %bb.ce, %conf_error.exit1046, %bb.cc, %conf_error.exit1041, %bb.bv, %conf_error.exit1036, %bb.bo, %conf_error.exit1031, %bb.bh, %conf_error.exit1026, %bb.ba, %conf_error.exit1021, %bb.at, %conf_error.exit1016, %bb.am, %bb.ae, %conf_error.exit, %bb.ad, %bb.sr, %bb.sl, %bb.sf, %bb.ro, %bb.rc, %bb.qv, %bb.qp, %bb.qi, %bb.qb, %bb.po, %bb.ph, %bb.pa, %.thread2363, %bb.ok, %bb.ny, %bb.ns, %bb.nl, %bb.ne, %bb.mt, %.thread2318, %.thread2313, %.thread2308, %bb.lc, %bb.kv, %bb.kp, %bb.kj, %bb.kc, %bb.jv, %bb.jp, %conf_error.exit1129.thread, %conf_error.exit1127.thread, %conf_error.exit1125.thread, %conf_error.exit1123.thread, %conf_error.exit1088.thread, %conf_error.exit1079.thread, %conf_error.exit1075.thread, %conf_error.exit1071.thread, %conf_error.exit1067.thread, %bb.eb, %conf_error.exit1061.thread, %conf_error.exit1059.thread
+conf_error.exit.thread:                           ; preds = %.conf_error.exit1057_crit_edge, %conf_error.exit.thread2533, %.critedge.i1120, %bb.if, %bb.ie, %.critedge.i1115, %bb.hy, %bb.hx, %.critedge.i1110, %bb.hr, %bb.hq, %.critedge.i1105, %bb.hk, %bb.hj, %.critedge.i1100, %bb.hd, %.thread2218, %.critedge.i1083, %bb.fw, %bb.fv, %bb.ef, %bb.eg, %.critedge.i1064, %.critedge.i1056, %bb.cx, %conf_error.exit1055.2, %.critedge.i1052, %bb.cl, %bb.ck, %.critedge1000, %bb.cd, %.critedge.i1047, %.critedge.i1045, %bb.cb, %bb.ca, %.critedge.i1040, %bb.bu, %bb.bt, %.critedge.i1035, %bb.bn, %bb.bm, %.critedge.i1030, %bb.bg, %bb.bf, %.critedge.i1025, %bb.az, %bb.ay, %.critedge.i1020, %bb.as, %bb.ar, %.critedge.i1015, %bb.al, %bb.ak, %.critedge.i, %bb.ac, %bb.ab, %conf_handle_bool.exit, %.thread2431, %.thread2418, %.thread2411, %.thread2379, %.thread2354, %.thread2333, %.thread2325, %.thread2322, %.thread2072, %bb.sp, %bb.sq, %bb.ry, %bb.rz, %bb.rq, %bb.rr, %bb.rh, %bb.ri, %bb.pv, %bb.pw, %bb.pq, %bb.pr, %bb.oc, %bb.od, %bb.mw, %bb.mx, %bb.mj, %bb.mk, %bb.me, %bb.mf, %conf_error.exit1121, %bb.ig, %conf_error.exit1116, %bb.hz, %conf_error.exit1111, %bb.hs, %conf_error.exit1106, %bb.hl, %conf_error.exit1101, %bb.he, %init_opt_stats_opts.exit1099, %bb.gs, %init_opt_stats_opts.exit, %bb.gd, %conf_error.exit1084, %bb.fx, %conf_error.exit1065, %bb.eh, %bb.dd, %bb.de, %conf_error.exit1057, %bb.cy, %conf_error.exit1053, %bb.cm, %conf_error.exit1048, %bb.ce, %conf_error.exit1046, %bb.cc, %conf_error.exit1041, %bb.bv, %conf_error.exit1036, %bb.bo, %conf_error.exit1031, %bb.bh, %conf_error.exit1026, %bb.ba, %conf_error.exit1021, %bb.at, %conf_error.exit1016, %bb.am, %bb.ae, %conf_error.exit, %bb.ad, %bb.sr, %bb.sl, %bb.sf, %bb.ro, %bb.rc, %bb.qv, %bb.qp, %bb.qi, %bb.qb, %bb.po, %bb.ph, %bb.pa, %.thread2363, %bb.ok, %bb.ny, %bb.ns, %bb.nl, %bb.ne, %bb.mt, %.thread2318, %.thread2313, %.thread2308, %bb.lc, %bb.kv, %bb.kp, %bb.kj, %bb.kc, %bb.jv, %bb.jp, %conf_error.exit1129.thread, %conf_error.exit1127.thread, %conf_error.exit1125.thread, %conf_error.exit1123.thread, %conf_error.exit1088.thread, %conf_error.exit1079.thread, %conf_error.exit1075.thread, %conf_error.exit1071.thread, %conf_error.exit1067.thread, %bb.eb, %conf_error.exit1061.thread, %conf_error.exit1059.thread
   %i.aqo = load i8, ptr %.12049, align 1, !tbaa !31 ; 2 uses
   %.not925 = icmp eq i8 %i.aqo, 0
   br i1 %.not925, label %.critedge, label %.preheader2462

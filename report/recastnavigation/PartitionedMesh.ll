@@ -205,10 +205,10 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.s, label %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread, label %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit
 
 _ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread: ; preds = %bb.d, %bb.c, %bb.b
-  %i.t = getelementptr inbounds nuw i8, ptr %i.j, i64 16 ; 2 uses
-  %i.u = load i32, ptr %i.t, align 4, !tbaa !46
+  %i.t = getelementptr inbounds nuw i8, ptr %i.j, i64 16
+  %i.u = load i32, ptr %i.t, align 4, !tbaa !46   ; 2 uses
   %i.v = icmp sgt i32 %i.u, -1
-  br label %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit
+  br i1 %i.v, label %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread, label %bb.k
 
 _ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit: ; preds = %bb.d
   %i.w = load float, ptr %i.e, align 4, !tbaa !43
@@ -279,20 +279,21 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRiEEEvN9__gnu_cxx17__normal_iteratorIPi
   store ptr %i.at, ptr %i.g, align 8, !tbaa !47
   br label %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread
 
-_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit: ; preds = %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit
-  %4 = phi i1 [ %i.v, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread ], [ %i.aa, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit ]
-  %5 = phi ptr [ %i.t, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread ], [ %i.y, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit ]
-  %6 = phi i1 [ false, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread ], [ %i.x, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit ]
-  %or.cond3 = or i1 %4, %6
-  br i1 %or.cond3, label %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread, label %bb.k
+_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit: ; preds = %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit
+  %or.cond3 = or i1 %i.x, %i.aa
+  br i1 %or.cond3, label %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread, label %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit._crit_edge
 
-_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread: ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.f, %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit
+_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit._crit_edge: ; preds = %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit
+  %.pre = load i32, ptr %i.y, align 4, !tbaa !46
+  br label %bb.k
+
+_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread: ; preds = %bb.f, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread, %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit
   %i.au = add nsw i32 %storemerge1423, 1
   br label %bb.l
 
-bb.k:                                             ; preds = %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit
-  %7 = load i32, ptr %5, align 4, !tbaa !46
-  %i.av = sub nsw i32 %storemerge1423, %7
+bb.k:                                             ; preds = %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit._crit_edge, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread
+  %4 = phi i32 [ %i.u, %_ZN12_GLOBAL__N_116checkOverlapRectEPKfS1_S1_S1_.exit.thread ], [ %.pre, %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit._crit_edge ]
+  %i.av = sub nsw i32 %storemerge1423, %4
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %_ZNSt6vectorIiSaIiEE12emplace_backIJRiEEES3_DpOT_.exit.thread

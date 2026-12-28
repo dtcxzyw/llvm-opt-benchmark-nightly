@@ -203,7 +203,7 @@ bb.aq:                                            ; preds = %bb.ap, %.thread1081
   %.07041076 = phi double [ %i.pl, %bb.ap ], [ %.070410751087, %.thread1081 ], [ %i.pl, %bb.an ] ; 5 uses
   %.2739 = phi i32 [ %.1738795, %bb.ap ], [ %.173879410741088, %.thread1081 ], [ %i.qt, %bb.an ] ; 10 uses
   %.3718 = phi i32 [ %.2717797, %bb.ap ], [ %.271779610731089, %.thread1081 ], [ %i.qr, %bb.an ] ; 7 uses
-  %.not770 = phi i1 [ false, %bb.ap ], [ true, %.thread1081 ], [ false, %bb.an ] ; 5 uses
+  %.not770 = phi i1 [ false, %bb.ap ], [ true, %.thread1081 ], [ false, %bb.an ] ; 6 uses
   %.2707 = phi i32 [ 1, %bb.ap ], [ 0, %.thread1081 ], [ 1, %bb.an ]
   store double %.sink1109, ptr %i.k, align 8, !tbaa !67
   %i.rb = fneg double %.sink
@@ -356,9 +356,9 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf, %bb.
   %i.tu = load i32, ptr %i.n, align 4, !tbaa !65  ; 9 uses
   %.not773.not858 = icmp sgt i32 %i.tu, 1
   %i.tv = load double, ptr %i.q, align 8, !tbaa !67 ; 2 uses
-  %i.tw = fmul double %i.tv, 6.400000e+01
+  %i.tw = fmul double %i.tv, 6.400000e+01         ; 2 uses
   %i.tx = shl nuw i32 %i.tu, 1
-  %.not774867 = icmp slt i32 %i.tu, 1
+  %.not774867 = icmp slt i32 %i.tu, 1             ; 2 uses
   %i.ty = fneg double %.0711804
   %i.tz = fcmp oeq double %.0711804, 1.000000e+00
   %i.ua = load double, ptr %i.p, align 8
@@ -368,20 +368,20 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf, %bb.
   %i.ue = fmul double %i.ub, %i.dk
   %i.uf = sext i32 %i.tx to i64
   %i.ug = zext nneg i32 %i.tu to i64
-  %i.uh = add i32 %i.tu, 1                        ; 3 uses
+  %i.uh = add i32 %i.tu, 1
   %wide.trip.count977 = zext i32 %i.tu to i64
   %invariant.gep = getelementptr [8 x i8], ptr %i.y, i64 %i.uf ; 3 uses
   %invariant.gep1099 = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %i.ug ; 3 uses
   %wide.trip.count982 = zext i32 %i.uh to i64     ; 2 uses
-  %i.ui = add nsw i64 %wide.trip.count982, -1     ; 5 uses
+  %i.ui = add nsw i64 %wide.trip.count982, -1     ; 7 uses
   %i.uj = add nsw i64 %wide.trip.count977, -1     ; 3 uses
   %xtraiter1528 = and i64 %i.uj, 1
   %i.uk = icmp eq i32 %i.tu, 2
   %unroll_iter = and i64 %i.uj, -2
   %lcmp.mod1530.not = icmp eq i64 %xtraiter1528, 0
   %lcmp.mod1533 = trunc i64 %i.uj to i1
-  %min.iters.check1384 = icmp ult i32 %i.uh, 5
-  %min.iters.check1386 = icmp ult i32 %i.uh, 17
+  %min.iters.check1384 = icmp ult i64 %i.ui, 4
+  %min.iters.check1386 = icmp ult i64 %i.ui, 16
   %i.ul = and i64 %i.ui, 12
   %n.vec1388 = and i64 %i.ui, -16                 ; 4 uses
   %i.um = or disjoint i64 %n.vec1388, 1
@@ -503,16 +503,18 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bp
   %.lcssa1506 = phi double [ %i.vn, %._crit_edge864.unr-lcssa ], [ %i.we, %.lr.ph863.epil.preheader ]
   %.lcssa1505 = phi double [ %i.wa, %._crit_edge864.unr-lcssa ], [ %i.wq, %.lr.ph863.epil.preheader ]
   store double %.lcssa1506, ptr %i.t, align 8, !tbaa !67
-  br label %bb.bj
+  %25 = fcmp ogt double %.lcssa1505, %i.tw        ; 2 uses
+  %or.cond151090 = or i1 %.not770, %25            ; 2 uses
+  %brmerge1091 = or i1 %or.cond151090, %.not774867
+  br i1 %brmerge1091, label %.loopexit, label %iter.check1405
 
-bb.bj:                                            ; preds = %._crit_edge864, %bb.bi
-  %.0743.lcssa = phi double [ %.lcssa1505, %._crit_edge864 ], [ %i.us, %bb.bi ]
-  %i.wr = fcmp ogt double %.0743.lcssa, %i.tw     ; 2 uses
+bb.bj:                                            ; preds = %bb.bi
+  %i.wr = fcmp ogt double %i.us, %i.tw            ; 2 uses
   %or.cond15 = or i1 %.not770, %i.wr              ; 2 uses
   %brmerge = or i1 %or.cond15, %.not774867
   br i1 %brmerge, label %.loopexit, label %iter.check1405
 
-iter.check1405:                                   ; preds = %bb.bj
+iter.check1405:                                   ; preds = %._crit_edge864, %bb.bj
   br i1 %min.iters.check1384, label %.lr.ph871.preheader, label %vector.main.loop.iter.check1385
 
 vector.main.loop.iter.check1385:                  ; preds = %iter.check1405
@@ -613,8 +615,10 @@ vec.epilog.middle.block1421:                      ; preds = %vec.epilog.vector.b
   %i.xw = icmp eq i32 %spec.select789.lcssa, 0
   br i1 %i.xw, label %.split.loop.exit, label %bb.bk
 
-.loopexit:                                        ; preds = %bb.bj
-  br i1 %i.wr, label %bb.bk, label %.split.loop.exit1101
+.loopexit:                                        ; preds = %._crit_edge864, %bb.bj
+  %.pn.in = phi i1 [ %or.cond15, %bb.bj ], [ %or.cond151090, %._crit_edge864 ]
+  %.3722.in = phi i1 [ %i.wr, %bb.bj ], [ %25, %._crit_edge864 ]
+  br i1 %.3722.in, label %bb.bk, label %.split.loop.exit1101
 
 bb.bk:                                            ; preds = %..loopexit_crit_edge, %.loopexit
   %i.xx = icmp eq i32 %.0736876, 5
@@ -654,7 +658,7 @@ bb.bq:                                            ; preds = %bb.bp
   br label %.loopexit821
 
 .split.loop.exit1101:                             ; preds = %.loopexit
-  %i.yj = sext i1 %or.cond15 to i32
+  %i.yj = sext i1 %.pn.in to i32
   %.mux.le = add nsw i32 %i.tu, %i.yj
   br label %.split.loop.exit
 

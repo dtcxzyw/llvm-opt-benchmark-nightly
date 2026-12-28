@@ -205,13 +205,13 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 2760
   %i.n = tail call noundef ptr @_ZN4cvc58internal6theory5arith6linear20LinearEqualityModule13rowLacksBoundEjbj(ptr noundef nonnull align 8 dereferenceable(456) %i.m, i32 noundef %i.e, i1 noundef zeroext true, i32 noundef %1)
   %i.o = icmp eq ptr %i.n, null
-  br i1 %i.o, label %.split, label %.thread17
+  br i1 %i.o, label %.thread.a, label %.thread17
 
 bb.c:                                             ; preds = %bb.b
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 2760
   %i.q = tail call noundef ptr @_ZN4cvc58internal6theory5arith6linear20LinearEqualityModule13rowLacksBoundEjbj(ptr noundef nonnull align 8 dereferenceable(456) %i.p, i32 noundef %i.e, i1 noundef zeroext true, i32 noundef %1)
   %i.r = icmp eq ptr %i.q, null                   ; 2 uses
-  br i1 %i.j, label %bb.d, label %.thread.a
+  br i1 %i.j, label %bb.d, label %.thread
 
 .thread19:                                        ; preds = %bb.b
   br i1 %i.j, label %.thread20, label %.thread17
@@ -224,24 +224,27 @@ bb.d:                                             ; preds = %bb.c
   %i.t = tail call noundef zeroext i1 @_ZN4cvc58internal6theory5arith6linear18TheoryArithPrivate23propagateCandidateBoundEjb(ptr noundef nonnull align 8 dereferenceable(9440) %0, i32 noundef %1, i1 noundef zeroext false) ; 2 uses
   br i1 %i.r, label %.split, label %bb.e
 
-.thread.a:                                        ; preds = %bb.c
-  br i1 %i.r, label %.split, label %.thread17
+.thread:                                          ; preds = %bb.c
+  br i1 %i.r, label %.thread.a, label %.thread17
 
-.split:                                           ; preds = %.thread22, %.thread.a, %bb.d
-  %.015 = phi i1 [ false, %.thread.a ], [ %i.t, %bb.d ], [ false, %.thread22 ]
+.thread.a:                                        ; preds = %.thread22, %.thread
+  %2 = tail call noundef zeroext i1 @_ZN4cvc58internal6theory5arith6linear18TheoryArithPrivate23propagateCandidateBoundEjb(ptr noundef nonnull align 8 dereferenceable(9440) %0, i32 noundef %1, i1 noundef zeroext true)
+  br i1 %2, label %bb.f, label %.thread17
+
+.split:                                           ; preds = %bb.d
   %i.u = tail call noundef zeroext i1 @_ZN4cvc58internal6theory5arith6linear18TheoryArithPrivate23propagateCandidateBoundEjb(ptr noundef nonnull align 8 dereferenceable(9440) %0, i32 noundef %1, i1 noundef zeroext true)
-  %i.v = or i1 %.015, %i.u
+  %i.v = or i1 %i.t, %i.u
   br i1 %i.v, label %bb.f, label %.thread17
 
 bb.e:                                             ; preds = %bb.d
   br i1 %i.t, label %bb.f, label %.thread17
 
-bb.f:                                             ; preds = %.thread20, %.split, %bb.e
+bb.f:                                             ; preds = %.thread20, %.thread.a, %.split, %bb.e
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8992
   %i.x = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZN4cvc58internal7IntStatppEv(ptr noundef nonnull align 8 dereferenceable(8) %i.w) ; 0 uses
   br label %.thread17
 
-.thread17:                                        ; preds = %.thread22, %.thread21, %.thread19, %.thread20, %.thread.a, %.split, %bb.f, %bb.e
+.thread17:                                        ; preds = %.thread22, %.thread21, %.thread19, %.thread20, %.thread.a, %.thread, %.split, %bb.f, %bb.e
   ret void
 }
 

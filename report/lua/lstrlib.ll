@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = tail call fastcc i32 @getoption(ptr noundef %0, ptr noundef %2, ptr noundef %3) ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
-  %i.c = load i64, ptr %3, align 8, !tbaa !11     ; 2 uses
+  %i.c = load i64, ptr %3, align 8, !tbaa !11     ; 3 uses
   %i.d = icmp eq i32 %i.b, 9
   br i1 %i.d, label %bb.b, label %bb.e
 
@@ -221,30 +221,35 @@ bb.c:                                             ; preds = %bb.b
   %i.j = load i64, ptr %i.a, align 8              ; 3 uses
   %i.k = icmp eq i64 %i.j, 0
   %or.cond = select i1 %i.i, i1 true, i1 %i.k
-  br i1 %or.cond, label %bb.d, label %bb.e
+  br i1 %or.cond, label %bb.d, label %.thr_comm
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.l = phi i64 [ %i.j, %bb.c ], [ %i.c, %bb.b ]
   %i.m = load ptr, ptr %0, align 8, !tbaa !48
   %i.n = tail call i32 @luaL_argerror(ptr noundef %i.m, i32 noundef 1, ptr noundef nonnull @.str.64) #12 ; 0 uses
-  br label %bb.e
+  br label %.thr_comm
 
-bb.e:                                             ; preds = %bb.d, %bb.c, %bb.a
-  %5 = phi i64 [ %i.l, %bb.d ], [ %i.j, %bb.c ], [ %i.c, %bb.a ] ; 2 uses
-  %i.o = icmp ult i64 %5, 2
+.thr_comm:                                        ; preds = %bb.c, %bb.d
+  %.ph = phi i64 [ %i.j, %bb.c ], [ %i.l, %bb.d ] ; 2 uses
+  %5 = icmp ult i64 %.ph, 2
+  br i1 %5, label %bb.f, label %bb.g
+
+bb.e:                                             ; preds = %bb.a
+  %i.o = icmp ult i64 %i.c, 2
   %i.p = icmp eq i32 %i.b, 5
   %or.cond3 = or i1 %i.p, %i.o
   br i1 %or.cond3, label %bb.f, label %bb.g
 
-bb.f:                                             ; preds = %bb.e
+bb.f:                                             ; preds = %.thr_comm, %bb.e
   store i32 0, ptr %4, align 4, !tbaa !45
   br label %bb.j
 
-bb.g:                                             ; preds = %bb.e
+bb.g:                                             ; preds = %.thr_comm, %bb.e
+  %6 = phi i64 [ %.ph, %.thr_comm ], [ %i.c, %bb.e ]
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.r = load i32, ptr %i.q, align 4, !tbaa !50
   %i.s = zext i32 %i.r to i64
-  %spec.select = tail call i64 @llvm.umin.i64(i64 %5, i64 %i.s) ; 3 uses
+  %spec.select = tail call i64 @llvm.umin.i64(i64 %6, i64 %i.s) ; 3 uses
   %i.t = tail call range(i64 0, 33) i64 @llvm.ctpop.i64(i64 %spec.select)
   %i.u = icmp samesign ugt i64 %i.t, 1
   br i1 %i.u, label %bb.h, label %bb.i, !prof !12

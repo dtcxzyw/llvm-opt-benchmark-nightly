@@ -205,7 +205,7 @@ bb.a:
   %i.aa = alloca [8 x i8], align 8                ; 4 uses
   %i.ab = alloca [24 x i8], align 8               ; 4 uses
   %i.ac = alloca [128 x i8], align 8              ; 6 uses
-  %i.ad = alloca [32 x i8], align 8               ; 9 uses
+  %i.ad = alloca [32 x i8], align 8               ; 10 uses
   %i.ae = alloca [24 x i8], align 8               ; 13 uses
   %i.af = alloca [96 x i8], align 8               ; 6 uses
   %i.ag = alloca [8 x i8], align 8                ; 10 uses
@@ -511,7 +511,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterINtNtBI_4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEEECshxhuDJfZv4T_6fontbe.exit167 unwind label %bb.ad
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterINtNtBI_4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEEECshxhuDJfZv4T_6fontbe.exit: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEECshxhuDJfZv4T_6fontbe.exit, %.thread, %bb.ah, %bb.ad
-  %.pn146 = phi { ptr, i32 } [ %i.dk, %bb.ad ], [ %.pn138.pn.pn, %bb.ah ], [ %.pn138.pn.pn.pn220, %.thread ], [ %.pn144, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEECshxhuDJfZv4T_6fontbe.exit ]
+  %.pn146 = phi { ptr, i32 } [ %i.dk, %bb.ad ], [ %.pn138.pn.pn323, %bb.ah ], [ %.pn138.pn.pn.pn220, %.thread ], [ %.pn144, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEECshxhuDJfZv4T_6fontbe.exit ]
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshxhuDJfZv4T_6fontbe17metric_variations13AdvanceDeltasEBF_(ptr noalias nofree noundef align 8 dereferenceable(248) %i.ai) #42
           to label %bb.z unwind label %bb.cl
 
@@ -549,7 +549,9 @@ bb.ag:                                            ; preds = %_RINvNtCsf3Ta7LF998
           to label %bb.aw unwind label %bb.ax
 
 bb.ah:                                            ; preds = %bb.db, %.thread233
-  br i1 %.sroa.073.1, label %.thread, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterINtNtBI_4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEEECshxhuDJfZv4T_6fontbe.exit
+  %.pn138.pn.pn323 = phi { ptr, i32 } [ %.pn138.pn.pn, %.thread233 ], [ %.pn138.pn.pn324, %bb.db ] ; 2 uses
+  %.sroa.073.1321 = phi i1 [ false, %.thread233 ], [ %.sroa.073.1322, %bb.db ]
+  br i1 %.sroa.073.1321, label %.thread, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterINtNtBI_4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEEECshxhuDJfZv4T_6fontbe.exit
 
 bb.ai:                                            ; preds = %bb.af
   %i.dq = getelementptr inbounds nuw i8, ptr %i.ai, i64 80
@@ -697,10 +699,15 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tab
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac)
   br label %bb.ag
 
-.thread233:                                       ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178, %bb.cz, %bb.ax, %bb.da
-  %.sroa.071.1 = phi i1 [ true, %bb.da ], [ true, %bb.ax ], [ %.sroa.071.3, %bb.cz ], [ %.not125, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread ], [ %.sroa.071.3, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178 ]
-  %.sroa.073.1 = phi i1 [ true, %bb.da ], [ true, %bb.ax ], [ false, %bb.cz ], [ false, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread ], [ false, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178 ]
-  %.pn138.pn.pn = phi { ptr, i32 } [ %lpad.thr_comm239, %bb.da ], [ %lpad.thr_comm.split-lp241, %bb.ax ], [ %.pn136, %bb.cz ], [ %i.gt, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread ], [ %.pn136, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178 ] ; 2 uses
+.thread233.thr_comm:                              ; preds = %bb.ax, %bb.da
+  %.pn138.pn.pn.ph = phi { ptr, i32 } [ %lpad.thr_comm.split-lp241, %bb.ax ], [ %lpad.thr_comm239, %bb.da ] ; 2 uses
+  %3 = load i64, ptr %i.ad, align 8, !range !10, !noundef !5
+  %.not328 = icmp eq i64 %3, -1
+  br i1 %.not328, label %.thread, label %bb.db
+
+.thread233:                                       ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178, %bb.cz
+  %.sroa.071.1 = phi i1 [ %.not125, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread ], [ %.sroa.071.3, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178 ], [ %.sroa.071.3, %bb.cz ]
+  %.pn138.pn.pn = phi { ptr, i32 } [ %i.gt, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178.thread ], [ %.pn136, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations14common_builder17VarStoreRemappingNtNtBI_6layout14VariationIndexEECshxhuDJfZv4T_6fontbe.exit178 ], [ %.pn136, %bb.cz ] ; 2 uses
   %i.ev = load i64, ptr %i.ad, align 8, !range !10, !noundef !5
   %i.ew = icmp ne i64 %i.ev, -1
   %or.cond = and i1 %.sroa.071.1, %i.ew
@@ -733,7 +740,7 @@ bb.aw:                                            ; preds = %bb.ag
 bb.ax:                                            ; preds = %bb.ag, %._crit_edge306
   %lpad.thr_comm.split-lp241 = landingpad { ptr, i32 }
           cleanup
-  br label %.thread233
+  br label %.thread233.thr_comm
 
 bb.ay:                                            ; preds = %.lr.ph305
   %i.fd = invoke noundef i32 @_RINvMNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations11ivs_builderNtB3_21VariationStoreBuilder10add_deltassECshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(128) %i.u, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.t)
@@ -1136,14 +1143,16 @@ bb.da:                                            ; preds = %.lr.ph305, %bb.ay, 
   %lpad.thr_comm239 = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations11ivs_builder21VariationStoreBuilderECshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef align 8 dereferenceable(128) %i.u) #42
-          to label %.thread233 unwind label %bb.cl
+          to label %.thread233.thr_comm unwind label %bb.cl
 
-bb.db:                                            ; preds = %.thread233
+bb.db:                                            ; preds = %.thread233.thr_comm, %.thread233
+  %.pn138.pn.pn324 = phi { ptr, i32 } [ %.pn138.pn.pn.ph, %.thread233.thr_comm ], [ %.pn138.pn.pn, %.thread233 ]
+  %.sroa.073.1322 = phi i1 [ true, %.thread233.thr_comm ], [ false, %.thread233 ]
   invoke void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations18ItemVariationStoreECshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.ad) #42
           to label %bb.ah unwind label %bb.cl
 
-.thread:                                          ; preds = %bb.aj, %.thread228.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.ah
-  %.pn138.pn.pn.pn220 = phi { ptr, i32 } [ %.pn138.pn.pn, %bb.ah ], [ %lpad.loopexit.split-lp, %.thread228.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %lpad.thr_comm.split-lp227, %bb.aj ]
+.thread:                                          ; preds = %.thread233.thr_comm, %bb.aj, %.thread228.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.ah
+  %.pn138.pn.pn.pn220 = phi { ptr, i32 } [ %.pn138.pn.pn323, %bb.ah ], [ %lpad.loopexit.split-lp, %.thread228.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %lpad.thr_comm.split-lp227, %bb.aj ], [ %.pn138.pn.pn.ph, %.thread233.thr_comm ]
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VecmEECshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ae) #42
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterINtNtBI_4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir5GlyphEEECshxhuDJfZv4T_6fontbe.exit unwind label %bb.cl
 

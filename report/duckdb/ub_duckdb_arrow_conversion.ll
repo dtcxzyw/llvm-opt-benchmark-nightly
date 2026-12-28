@@ -204,7 +204,7 @@ bb.aj:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.ak:                                            ; preds = %bb.aj
   %i.eh = invoke noundef i64 @_ZNSt7__cxx116stoullERKNS_12basic_stringIcSt11char_traitsIcESaIcEEEPmi(ptr noundef nonnull align 8 dereferenceable(32) %i.eg, ptr noundef null, i32 noundef 10)
-          to label %bb.al unwind label %bb.ar     ; 4 uses
+          to label %bb.al unwind label %bb.ar     ; 5 uses
 
 bb.al:                                            ; preds = %bb.ak
   %i.ei = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN6duckdb6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb1ESaIS6_EEixEm(ptr noundef nonnull align 8 dereferenceable(24) %10, i64 noundef 1)
@@ -223,38 +223,38 @@ bb.an:                                            ; preds = %bb.am
   %i.en = ptrtoint ptr %i.el to i64
   %i.eo = sub i64 %i.em, %i.en
   %i.ep = icmp eq i64 %i.eo, 96
-  br i1 %i.ep, label %bb.ao, label %bb.at
+  br i1 %i.ep, label %bb.ap, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  %52 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN6duckdb6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb1ESaIS6_EEixEm(ptr noundef nonnull align 8 dereferenceable(24) %10, i64 noundef 2)
-          to label %bb.ap unwind label %bb.as
+  %52 = icmp ugt i64 %i.eh, 38
+  br i1 %52, label %bb.au, label %bb.az
 
-bb.ap:                                            ; preds = %bb.ao
-  %53 = invoke noundef i64 @_ZNSt7__cxx116stoullERKNS_12basic_stringIcSt11char_traitsIcESaIcEEEPmi(ptr noundef nonnull align 8 dereferenceable(32) %52, ptr noundef null, i32 noundef 10)
-          to label %bb.aq unwind label %bb.as     ; 2 uses
+bb.ap:                                            ; preds = %bb.an
+  %53 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN6duckdb6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb1ESaIS6_EEixEm(ptr noundef nonnull align 8 dereferenceable(24) %10, i64 noundef 2)
+          to label %bb.aq unwind label %bb.as
 
 bb.aq:                                            ; preds = %bb.ap
-  store i64 %53, ptr %i.a, align 8, !tbaa !161
-  br label %bb.at
+  %54 = invoke noundef i64 @_ZNSt7__cxx116stoullERKNS_12basic_stringIcSt11char_traitsIcESaIcEEEPmi(ptr noundef nonnull align 8 dereferenceable(32) %53, ptr noundef null, i32 noundef 10)
+          to label %bb.at unwind label %bb.as     ; 3 uses
 
 bb.ar:                                            ; preds = %bb.aj, %bb.ak, %bb.am, %bb.al
   %i.eq = landingpad { ptr, i32 }
           cleanup
   br label %bb.cf
 
-bb.as:                                            ; preds = %bb.ap, %bb.ao
+bb.as:                                            ; preds = %bb.aq, %bb.ap
   %i.er = landingpad { ptr, i32 }
           cleanup
   br label %bb.ce
 
-bb.at:                                            ; preds = %bb.aq, %bb.an
-  %54 = phi i64 [ %53, %bb.aq ], [ 128, %bb.an ]  ; 3 uses
+bb.at:                                            ; preds = %bb.aq
+  store i64 %54, ptr %i.a, align 8, !tbaa !161
   %i.es = icmp ugt i64 %i.eh, 38
   %i.et = icmp ugt i64 %54, 128
   %or.cond = or i1 %i.es, %i.et
   br i1 %or.cond, label %bb.au, label %bb.az
 
-bb.au:                                            ; preds = %bb.at
+bb.au:                                            ; preds = %bb.ao, %bb.at
   %i.eu = call ptr @__cxa_allocate_exception(i64 16) #25 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #25
@@ -301,13 +301,14 @@ bb.ay:                                            ; preds = %_ZNKSt7__cxx1112bas
   call void @__cxa_free_exception(ptr %i.eu) #25
   br label %bb.ce
 
-bb.az:                                            ; preds = %bb.at
-  %i.fa = call range(i64 0, 9) i64 @llvm.ctpop.i64(i64 %54)
+bb.az:                                            ; preds = %bb.ao, %bb.at
+  %55 = phi i64 [ 128, %bb.ao ], [ %54, %bb.at ]  ; 2 uses
+  %i.fa = call range(i64 0, 9) i64 @llvm.ctpop.i64(i64 %55)
   %i.fb = icmp eq i64 %i.fa, 1
   br i1 %i.fb, label %.split, label %bb.by
 
 .split:                                           ; preds = %bb.az
-  %i.fc = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %54, i1 true)
+  %i.fc = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %55, i1 true)
   switch i64 %i.fc, label %bb.by [
     i64 5, label %bb.ba
     i64 6, label %bb.bi

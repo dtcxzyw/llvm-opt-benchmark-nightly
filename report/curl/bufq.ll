@@ -202,7 +202,12 @@ bb.b:                                             ; preds = %bb.g, %.lr.ph.i
   %i.m = load i64, ptr %i.l, align 8, !tbaa !38   ; 2 uses
   store i64 0, ptr %i.a, align 8, !tbaa !39
   %.not.i.i.i = icmp eq i64 %i.m, %i.k
-  br i1 %.not.i.i.i, label %.loopexit.i, label %bb.c
+  br i1 %.not.i.i.i, label %._crit_edge.i, label %bb.c
+
+._crit_edge.i:                                    ; preds = %bb.b
+  %4 = load i64, ptr %3, align 8, !tbaa !39
+  %5 = icmp eq i64 %4, 0
+  br i1 %5, label %bufq_slurpn.exit, label %.loopexit43.i
 
 bb.c:                                             ; preds = %bb.b
   %i.n = sub i64 %i.m, %i.k
@@ -212,8 +217,8 @@ bb.c:                                             ; preds = %bb.b
   %.not23.i.i.i = icmp eq i32 %i.q, 0
   br i1 %.not23.i.i.i, label %bb.d, label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %bb.c, %bb.b, %._crit_edge.i.a
-  %.0.i.ph.i = phi i32 [ %..i.i, %._crit_edge.i.a ], [ %i.q, %bb.c ], [ 81, %bb.b ] ; 2 uses
+.loopexit.i:                                      ; preds = %bb.c, %._crit_edge.i.a
+  %.0.i.ph.i = phi i32 [ %..i.i, %._crit_edge.i.a ], [ %i.q, %bb.c ] ; 2 uses
   %i.r = load i64, ptr %3, align 8, !tbaa !39
   %i.s = icmp eq i64 %i.r, 0
   %i.t = icmp ne i32 %.0.i.ph.i, 81
@@ -252,11 +257,11 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.not.i.i = icmp eq ptr %i.ad, null
   br i1 %.not.i.i, label %._crit_edge.i.a, label %bb.b
 
-.loopexit43.i:                                    ; preds = %bb.f, %bb.d, %.loopexit.i
+.loopexit43.i:                                    ; preds = %bb.f, %bb.d, %.loopexit.i, %._crit_edge.i
   br label %bufq_slurpn.exit
 
-bufq_slurpn.exit:                                 ; preds = %.loopexit.i, %.loopexit43.i
-  %.2.i = phi i32 [ 0, %.loopexit43.i ], [ %.0.i.ph.i, %.loopexit.i ]
+bufq_slurpn.exit:                                 ; preds = %._crit_edge.i, %.loopexit.i, %.loopexit43.i
+  %.2.i = phi i32 [ 0, %.loopexit43.i ], [ 81, %._crit_edge.i ], [ %.0.i.ph.i, %.loopexit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
   ret i32 %.2.i
 }

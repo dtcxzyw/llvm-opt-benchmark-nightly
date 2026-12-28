@@ -204,7 +204,7 @@ bb.s:                                             ; preds = %bb.q
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.p, %bb.o, %bb.s, %bb.r, %bb.i, %bb.h, %bb.l, %bb.k
-  %.1151 = phi ptr [ %i.v, %bb.h ], [ %i.w, %bb.i ], [ %i.x, %bb.k ], [ %i.y, %bb.l ], [ %i.aa, %bb.o ], [ %i.ab, %bb.p ], [ %i.ac, %bb.r ], [ %i.ad, %bb.s ] ; 12 uses
+  %.1151 = phi ptr [ %i.v, %bb.h ], [ %i.w, %bb.i ], [ %i.x, %bb.k ], [ %i.y, %bb.l ], [ %i.aa, %bb.o ], [ %i.ab, %bb.p ], [ %i.ac, %bb.r ], [ %i.ad, %bb.s ] ; 13 uses
   %.0143 = phi i32 [ 573, %bb.h ], [ 577, %bb.i ], [ 582, %bb.k ], [ 586, %bb.l ], [ 31415926, %bb.o ], [ 31415926, %bb.p ], [ 31415926, %bb.r ], [ 31415926, %bb.s ] ; 2 uses
   %i.ae = icmp eq i32 %spec.select, 16
   br i1 %i.ae, label %.split153, label %.split
@@ -245,7 +245,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.f, label %.preheader, label %.preheader178
 
 .preheader178:                                    ; preds = %bb.w
-  br i1 %.not193, label %.loopexit, label %.lr.ph.preheader
+  br i1 %.not193, label %.loopexit.thr_comm202, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.preheader178
   %xtraiter = and i64 %., 3                       ; 3 uses
@@ -257,7 +257,7 @@ bb.w:                                             ; preds = %bb.v
   br label %.lr.ph
 
 .preheader:                                       ; preds = %bb.w
-  br i1 %.not193, label %.loopexit, label %.lr.ph184
+  br i1 %.not193, label %.loopexit.thr_comm202, label %.lr.ph184
 
 .lr.ph184:                                        ; preds = %.preheader, %bb.aa
   %.0183 = phi i64 [ %.1, %bb.aa ], [ 0, %.preheader ] ; 3 uses
@@ -331,14 +331,19 @@ bb.ab:                                            ; preds = %._crit_edge
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %.loopexit.thread.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !31
 
-.loopexit:                                        ; preds = %.preheader, %.preheader178, %.thread174, %bb.v
-  %.4 = phi i32 [ 1, %bb.v ], [ 1, %.preheader178 ], [ 0, %.thread174 ], [ 1, %.preheader ] ; 2 uses
+.loopexit.thr_comm202:                            ; preds = %.preheader, %.preheader178
+  %4 = icmp eq ptr %.1151, null
+  br i1 %4, label %bb.ac, label %.loopexit.thread
+
+.loopexit:                                        ; preds = %.thread174, %bb.v
+  %.4 = phi i32 [ 1, %bb.v ], [ 0, %.thread174 ]  ; 2 uses
   %i.bv = icmp eq ptr %.1151, null
   %i.bw = icmp ne i32 %spec.select, 1
   %or.cond14 = and i1 %i.bw, %i.bv
   br i1 %or.cond14, label %bb.ac, label %.loopexit.thread
 
-bb.ac:                                            ; preds = %.loopexit
+bb.ac:                                            ; preds = %.loopexit.thr_comm202, %.loopexit
+  %.4204 = phi i32 [ 1, %.loopexit.thr_comm202 ], [ %.4, %.loopexit ]
   tail call void @CRYPTO_free(ptr noundef %.0149186, ptr noundef nonnull @.str, i32 noundef 653) #11
   br label %.loopexit.thread
 
@@ -365,8 +370,8 @@ bb.ac:                                            ; preds = %.loopexit
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
   br i1 %epil.iter.cmp.not, label %.loopexit.thread, label %.lr.ph.epil, !llvm.loop !32
 
-.loopexit.thread:                                 ; preds = %.loopexit.thread.loopexit.unr-lcssa, %.lr.ph.epil, %._crit_edge, %bb.ab, %bb.ac, %.loopexit
-  %.4201 = phi i32 [ %.4, %.loopexit ], [ %.4, %bb.ac ], [ %.2, %bb.ab ], [ %.2, %._crit_edge ], [ 1, %.lr.ph.epil ], [ 1, %.loopexit.thread.loopexit.unr-lcssa ]
+.loopexit.thread:                                 ; preds = %.loopexit.thread.loopexit.unr-lcssa, %.lr.ph.epil, %._crit_edge, %bb.ab, %.loopexit.thr_comm202, %bb.ac, %.loopexit
+  %.4201 = phi i32 [ 1, %.loopexit.thr_comm202 ], [ %.4204, %bb.ac ], [ %.4, %.loopexit ], [ %.2, %bb.ab ], [ %.2, %._crit_edge ], [ 1, %.lr.ph.epil ], [ 1, %.loopexit.thread.loopexit.unr-lcssa ]
   br i1 %i.f, label %bb.ad, label %bb.b, !llvm.loop !33
 
 bb.ad:                                            ; preds = %.loopexit.thread

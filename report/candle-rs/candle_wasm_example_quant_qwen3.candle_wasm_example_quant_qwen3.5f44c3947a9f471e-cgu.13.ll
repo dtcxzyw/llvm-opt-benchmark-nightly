@@ -204,9 +204,15 @@ bb.a:
   invoke void @_RNvMs_NtCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen38profilerNtB4_12ProfileGuard3new(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.l, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @60, i64 noundef 30)
           to label %bb.c unwind label %bb.b
 
-.body54:                                          ; preds = %bb.ar, %bb.at, %bb.al, %bb.an, %bb.b, %.body
-  %.sroa.024.0 = phi i1 [ %.sroa.024.2, %.body ], [ %.not, %bb.al ], [ %.sroa.024.1, %bb.b ], [ %.not, %bb.an ], [ true, %bb.at ], [ true, %bb.ar ]
-  %.pn43 = phi { ptr, i32 } [ %.pn41, %.body ], [ %i.bo, %bb.al ], [ %i.o, %bb.b ], [ %i.bp, %bb.an ], [ %i.bw, %bb.at ], [ %i.bv, %bb.ar ] ; 2 uses
+.body54.thr_comm:                                 ; preds = %bb.ar, %bb.at
+  %.pn43.ph = phi { ptr, i32 } [ %i.bv, %bb.ar ], [ %i.bw, %bb.at ] ; 2 uses
+  %5 = load i64, ptr %3, align 8, !range !5, !noundef !6
+  %.not76 = icmp eq i64 %5, -1
+  br i1 %.not76, label %common.resume, label %bb.az
+
+.body54:                                          ; preds = %bb.al, %bb.an, %bb.b, %.body
+  %.sroa.024.0 = phi i1 [ %.sroa.024.2, %.body ], [ %.not, %bb.al ], [ %.sroa.024.1, %bb.b ], [ %.not, %bb.an ]
+  %.pn43 = phi { ptr, i32 } [ %.pn41, %.body ], [ %i.bo, %bb.al ], [ %i.o, %bb.b ], [ %i.bp, %bb.an ] ; 2 uses
   %i.m = load i64, ptr %3, align 8, !range !5, !noundef !6
   %i.n = icmp ne i64 %i.m, -1
   %or.cond = and i1 %.sroa.024.0, %i.n
@@ -602,7 +608,7 @@ bb.ar:                                            ; preds = %_RNCNvMsf_NtCs8b6YJ
   %i.bv = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.l) #24
-          to label %.body54 unwind label %bb.av
+          to label %.body54.thr_comm unwind label %bb.av
 
 bb.as:                                            ; preds = %_RNCNvMsf_NtCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen31mNtB7_5Model30start_conversation_from_config0B9_.exit
   invoke void @_RNvXsp_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VechENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.l)
@@ -612,7 +618,7 @@ bb.at:                                            ; preds = %bb.as
   %i.bw = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXs1_NtCsgCecv3eZDcN_5alloc7raw_vecINtB5_6RawVechENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.l)
-          to label %.body54 unwind label %bb.au
+          to label %.body54.thr_comm unwind label %bb.au
 
 bb.au:                                            ; preds = %bb.at
   %i.bx = landingpad { ptr, i32 }
@@ -652,15 +658,16 @@ bb.ay:                                            ; preds = %bb.ax
   call void @_RNvNtCsf3Ta7LF998c_4core9panicking16panic_in_cleanup() #23
   unreachable
 
-common.resume:                                    ; preds = %.body54, %bb.az, %bb.ax
-  %common.resume.op = phi { ptr, i32 } [ %i.cb, %bb.ax ], [ %.pn43, %bb.az ], [ %.pn43, %.body54 ]
+common.resume:                                    ; preds = %.body54, %bb.az, %.body54.thr_comm, %bb.ax
+  %common.resume.op = phi { ptr, i32 } [ %i.cb, %bb.ax ], [ %.pn43.ph, %.body54.thr_comm ], [ %.pn4375, %bb.az ], [ %.pn43, %.body54 ]
   resume { ptr, i32 } %common.resume.op
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit.i65: ; preds = %bb.aw
   call void @_RNvXs1_NtCsgCecv3eZDcN_5alloc7raw_vecINtB5_6RawVechENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %3)
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit
 
-bb.az:                                            ; preds = %.body54
+bb.az:                                            ; preds = %.body54.thr_comm, %.body54
+  %.pn4375 = phi { ptr, i32 } [ %.pn43.ph, %.body54.thr_comm ], [ %.pn43, %.body54 ]
   invoke void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %3) #24
           to label %common.resume unwind label %bb.aq
 }

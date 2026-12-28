@@ -204,7 +204,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ae
   br label %bb.aj
 
 bb.aj:                                            ; preds = %.lr.ph179, %.critedge
-  %indvars.iv189 = phi i64 [ 0, %.lr.ph179 ], [ %indvars.iv.next190, %.critedge ] ; 5 uses
+  %indvars.iv189 = phi i64 [ 0, %.lr.ph179 ], [ %indvars.iv.next190, %.critedge ] ; 6 uses
   %i.ev = load ptr, ptr %i.z, align 8, !tbaa !73  ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #23
   %i.ew = getelementptr inbounds nuw [4 x i8], ptr %i.w, i64 %indvars.iv189
@@ -394,7 +394,11 @@ _ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit: ;
   %i.il = load ptr, ptr %i.ay, align 8, !tbaa !57 ; 4 uses
   %i.im = load i32, ptr %i.az, align 8, !tbaa !59 ; 3 uses
   %i.in = icmp sgt i32 %i.im, 1
-  br i1 %i.in, label %.lr.ph.preheader.i, label %_ZNK6icu_787Array1D8maxIndexEv.exit
+  br i1 %i.in, label %.lr.ph.preheader.i, label %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit._ZNK6icu_787Array1D8maxIndexEv.exit_crit_edge
+
+_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit._ZNK6icu_787Array1D8maxIndexEv.exit_crit_edge: ; preds = %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit
+  %.not = icmp eq i64 %indvars.iv189, 0
+  br i1 %.not, label %.critedge, label %bb.am
 
 .lr.ph.preheader.i:                               ; preds = %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit
   %i.io = load float, ptr %i.il, align 4, !tbaa !58 ; 2 uses
@@ -448,16 +452,16 @@ _ZNK6icu_787Array1D8maxIndexEv.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i160
   %.19.i.epil = select i1 %i.jb, i32 %i.jc, i32 %.0811.i.epil.init
   br label %_ZNK6icu_787Array1D8maxIndexEv.exit
 
-_ZNK6icu_787Array1D8maxIndexEv.exit:              ; preds = %.lr.ph.i160.epil.preheader, %_ZNK6icu_787Array1D8maxIndexEv.exit.loopexit.unr-lcssa, %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit
-  %.08.lcssa.i = phi i32 [ 0, %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit ], [ %.19.i.1, %_ZNK6icu_787Array1D8maxIndexEv.exit.loopexit.unr-lcssa ], [ %.19.i.epil, %.lr.ph.i160.epil.preheader ] ; 2 uses
-  %i.jd = icmp eq i32 %.08.lcssa.i, 0
-  %i.je = icmp eq i32 %.08.lcssa.i, 3
+_ZNK6icu_787Array1D8maxIndexEv.exit:              ; preds = %_ZNK6icu_787Array1D8maxIndexEv.exit.loopexit.unr-lcssa, %.lr.ph.i160.epil.preheader
+  %.19.i.lcssa = phi i32 [ %.19.i.1, %_ZNK6icu_787Array1D8maxIndexEv.exit.loopexit.unr-lcssa ], [ %.19.i.epil, %.lr.ph.i160.epil.preheader ] ; 2 uses
+  %i.jd = icmp eq i32 %.19.i.lcssa, 0
+  %i.je = icmp eq i32 %.19.i.lcssa, 3
   %or.cond = or i1 %i.jd, %i.je
   %i.jf = icmp ne i64 %indvars.iv189, 0
   %or.cond4 = and i1 %i.jf, %or.cond
   br i1 %or.cond4, label %bb.am, label %.critedge
 
-bb.am:                                            ; preds = %_ZNK6icu_787Array1D8maxIndexEv.exit
+bb.am:                                            ; preds = %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit._ZNK6icu_787Array1D8maxIndexEv.exit_crit_edge, %_ZNK6icu_787Array1D8maxIndexEv.exit
   %i.jg = getelementptr inbounds nuw [4 x i8], ptr %i.u, i64 %indvars.iv189
   %i.jh = load i32, ptr %i.jg, align 4, !tbaa !41
   %i.ji = load i32, ptr %i.c, align 8, !tbaa !49  ; 4 uses
@@ -515,7 +519,7 @@ bb.an:                                            ; preds = %bb.aj
           cleanup
   br label %.loopexit.split-lp
 
-.critedge:                                        ; preds = %_ZN6icu_789UVector3210addElementEiR10UErrorCode.exit, %_ZNK6icu_787Array1D8maxIndexEv.exit
+.critedge:                                        ; preds = %_ZN6icu_787Array1D13addDotProductERKNS_11ReadArray1DERKNS_11ReadArray2DE.exit._ZNK6icu_787Array1D8maxIndexEv.exit_crit_edge, %_ZN6icu_789UVector3210addElementEiR10UErrorCode.exit, %_ZNK6icu_787Array1D8maxIndexEv.exit
   %indvars.iv.next190 = add nuw nsw i64 %indvars.iv189, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next190, %wide.trip.count
   br i1 %exitcond.not, label %.critedge125, label %bb.aj, !llvm.loop !145

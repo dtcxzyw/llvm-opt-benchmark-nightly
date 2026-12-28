@@ -202,7 +202,7 @@ bb.w:                                             ; preds = %bb.v
   %i.cm = load i64, ptr @H5E_BTREE_g, align 8, !tbaa !14
   %i.cn = load i64, ptr @H5E_CANTUNPIN_g, align 8, !tbaa !14
   %i.co = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str.2, ptr noundef nonnull @__func__.H5B2__get_node_info_test, i32 noundef 546, i64 noundef %i.cm, i64 noundef %i.cn, ptr noundef nonnull @.str.5) #6 ; 0 uses
-  br label %.thread97
+  br label %bb.ad
 
 bb.x:                                             ; preds = %bb.v, %bb.u
   %i.cp = getelementptr inbounds nuw i8, ptr %i.k, i64 424
@@ -255,16 +255,18 @@ bb.ac:                                            ; preds = %bb.ab
   store i16 %i.do, ptr %i.dp, align 2, !tbaa !59
   br label %.thread97.thread
 
-.thread97:                                        ; preds = %bb.w, %bb.t, %.thread91, %bb.c
-  %.7 = phi ptr [ %spec.select, %bb.c ], [ %.475.ph, %.thread91 ], [ %.172.lcssa, %bb.t ], [ %.172.lcssa, %bb.w ] ; 3 uses
-  %.3 = phi i32 [ -1, %bb.c ], [ %.168.ph, %.thread91 ], [ -1, %bb.t ], [ -1, %bb.w ] ; 2 uses
+.thread97:                                        ; preds = %bb.t, %.thread91, %bb.c
+  %.7 = phi ptr [ %spec.select, %bb.c ], [ %.475.ph, %.thread91 ], [ %.172.lcssa, %bb.t ] ; 3 uses
+  %.3 = phi i32 [ -1, %bb.c ], [ %.168.ph, %.thread91 ], [ -1, %bb.t ] ; 2 uses
   %.not84 = icmp eq ptr %.7, null
   %.not85 = icmp eq ptr %.7, %i.k
   %or.cond = or i1 %.not84, %.not85
   br i1 %or.cond, label %.thread97.thread, label %bb.ad
 
-bb.ad:                                            ; preds = %.thread97
-  %i.dq = call i32 @H5AC_unpin_entry(ptr noundef nonnull %.7) #6
+bb.ad:                                            ; preds = %bb.w, %.thread97
+  %.3116 = phi i32 [ -1, %bb.w ], [ %.3, %.thread97 ]
+  %.7115 = phi ptr [ %.172.lcssa, %bb.w ], [ %.7, %.thread97 ]
+  %i.dq = call i32 @H5AC_unpin_entry(ptr noundef nonnull %.7115) #6
   %i.dr = icmp slt i32 %i.dq, 0
   br i1 %i.dr, label %bb.ae, label %.thread97.thread
 
@@ -275,7 +277,7 @@ bb.ae:                                            ; preds = %bb.ad
   br label %.thread97.thread
 
 .thread97.thread:                                 ; preds = %bb.y, %bb.aa, %bb.ac, %.thread101, %bb.a, %bb.ad, %bb.ae, %.thread97
-  %.4 = phi i32 [ -1, %bb.ae ], [ %.3, %bb.ad ], [ 0, %bb.a ], [ %.3, %.thread97 ], [ 0, %.thread101 ], [ -1, %bb.ac ], [ -1, %bb.aa ], [ -1, %bb.y ]
+  %.4 = phi i32 [ -1, %bb.ae ], [ %.3116, %bb.ad ], [ 0, %bb.a ], [ %.3, %.thread97 ], [ 0, %.thread101 ], [ -1, %bb.y ], [ -1, %bb.ac ], [ -1, %bb.aa ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #6

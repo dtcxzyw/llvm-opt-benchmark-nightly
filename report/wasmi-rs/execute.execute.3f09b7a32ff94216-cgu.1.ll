@@ -202,13 +202,13 @@ bb.l:                                             ; preds = %bb.f, %bb.c, %bb.a
 
 bb.m:                                             ; preds = %bb.k, %bb.h, %bb.b
   %i.al = phi i8 [ %i.aj, %bb.k ], [ %.sink.i, %bb.h ], [ %.sroa.056.1.extract.trunc.i.i, %bb.b ]
-  %i.am = phi i64 [ %i.aa, %bb.k ], [ -1, %bb.h ], [ -1, %bb.b ] ; 3 uses
+  %i.am = phi i64 [ %i.aa, %bb.k ], [ -1, %bb.h ], [ -1, %bb.b ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   %i.an = invoke noundef nonnull align 8 ptr @_RNvCsaaeZZ3CSYWN_13libfuzzer_sys25rust_libfuzzer_debug_path()
           to label %bb.o unwind label %bb.n       ; 2 uses
 
-.body20:                                          ; preds = %bb.t, %bb.n, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs5py4yDLWIja_7execute9FuzzInputEBD_.exit
-  %.sroa.07.0 = phi i1 [ %i.ba, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs5py4yDLWIja_7execute9FuzzInputEBD_.exit ], [ %.sroa.07.1, %bb.n ], [ true, %bb.t ]
+.body20:                                          ; preds = %bb.n, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs5py4yDLWIja_7execute9FuzzInputEBD_.exit
+  %.sroa.07.0 = phi i1 [ %i.ba, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs5py4yDLWIja_7execute9FuzzInputEBD_.exit ], [ %.sroa.07.1, %bb.n ]
   %i.ao = icmp ne i64 %i.am, -1
   %or.cond = and i1 %.sroa.07.0, %i.ao
   br i1 %or.cond, label %bb.an, label %bb.am
@@ -252,7 +252,11 @@ bb.t:                                             ; preds = %bb.s
   %i.aw = landingpad { ptr, i32 }
           cleanup                                 ; 0 uses
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs5py4yDLWIja_7execute(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.b) #22
-          to label %.body20 unwind label %bb.v, !noalias !692
+          to label %..body20_crit_edge unwind label %bb.v, !noalias !692
+
+..body20_crit_edge:                               ; preds = %bb.t
+  %.not28 = icmp eq i64 %i.am, -1
+  br i1 %.not28, label %bb.am, label %bb.an
 
 bb.u:                                             ; preds = %bb.s
   unreachable
@@ -370,11 +374,11 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   ret i32 %.sroa.05.1
 
-bb.am:                                            ; preds = %bb.an, %.body20
+bb.am:                                            ; preds = %..body20_crit_edge, %bb.an, %.body20
   call void @_RNvNtCskKLDkoKarTP_4core9panicking19panic_cannot_unwind() #26
   unreachable
 
-bb.an:                                            ; preds = %.body20
+bb.an:                                            ; preds = %..body20_crit_edge, %.body20
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs5py4yDLWIja_7execute9FuzzInputEBD_(ptr noalias nofree noundef align 16 dereferenceable(1072) %i.n) #22
           to label %bb.am unwind label %bb.ah
 }

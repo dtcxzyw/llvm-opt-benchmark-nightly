@@ -204,12 +204,13 @@ bb.af:                                            ; preds = %bb.ae
   %i.eb = icmp eq i8 %i.dz, 125
   %i.ec = sext i1 %i.eb to i32
   %.151.v = select i1 %i.ea, i32 1, i32 %i.ec
-  %.151 = add nsw i32 %.151.v, %.050484           ; 3 uses
-  %.not251 = icmp ne i32 %.151, 0                 ; 2 uses
+  %.151 = add nsw i32 %.151.v, %.050484           ; 4 uses
+  %.not251 = icmp ne i32 %.151, 0
   %i.ed = zext i1 %.not251 to i64
   %spec.select102 = add nuw i64 %.0485, %i.ed     ; 5 uses
   %i.ee = icmp ult i64 %spec.select102, %i.df
-  %i.ef = and i1 %.not251, %i.ee
+  %24 = icmp ne i32 %.151, 0
+  %i.ef = and i1 %24, %i.ee
   br i1 %i.ef, label %.lr.ph486, label %._crit_edge, !llvm.loop !752
 
 bb.ag:                                            ; preds = %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_S5_EEEixERSB_.exit, %.critedge4.thread240

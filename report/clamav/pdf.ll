@@ -205,13 +205,13 @@ bb.ak:                                            ; preds = %bb.ai
   store ptr %i.r, ptr %2, align 8, !tbaa !22
   br label %.thread167
 
-.thread:                                          ; preds = %bb.h, %bb.j, %bb.m, %bb.o, %bb.q, %bb.aj, %bb.y, %bb.aa, %bb.ac, %bb.ae
-  %.3 = phi i32 [ 20, %bb.aj ], [ 27, %bb.h ], [ 27, %bb.j ], [ 27, %bb.m ], [ 27, %bb.o ], [ 27, %bb.q ], [ 27, %bb.y ], [ 27, %bb.aa ], [ 27, %bb.ac ], [ 27, %bb.ae ]
+.thread:                                          ; preds = %bb.m, %bb.o, %bb.q, %bb.y, %bb.aa, %bb.ac, %bb.ae, %bb.aj, %bb.h, %bb.j
+  %.3 = phi i32 [ 20, %bb.aj ], [ 27, %bb.j ], [ 27, %bb.h ], [ 27, %bb.ae ], [ 27, %bb.ac ], [ 27, %bb.aa ], [ 27, %bb.y ], [ 27, %bb.q ], [ 27, %bb.o ], [ 27, %bb.m ]
   call void @free(ptr noundef nonnull %i.r) #19
   br label %.thread167
 
 .thread167:                                       ; preds = %bb.f, %bb.d, %bb.ak, %.thread, %bb.b
-  %.0123 = phi i32 [ 3, %bb.b ], [ %.3, %.thread ], [ 22, %bb.d ], [ 20, %bb.f ], [ 0, %bb.ak ]
+  %.0123 = phi i32 [ 3, %bb.b ], [ %.3, %.thread ], [ 0, %bb.ak ], [ 22, %bb.d ], [ 20, %bb.f ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret i32 %.0123
 }
@@ -614,7 +614,7 @@ pdf_find_and_extract_objs.exit:                   ; preds = %bb.as, %bb.ax, %bb.
   %i.fz = icmp eq i32 %.7.i, 0
   %i.ga = icmp ne i32 %.3.i, 0
   %or.cond.i = select i1 %i.fz, i1 %i.ga, i1 false
-  %spec.store.select.i = select i1 %or.cond.i, i32 26, i32 %.7.i ; 3 uses
+  %spec.store.select.i = select i1 %or.cond.i, i32 26, i32 %.7.i ; 5 uses
   %i.gb = icmp eq i32 %spec.store.select.i, 20
   br i1 %i.gb, label %bb.ay, label %bb.az
 
@@ -638,7 +638,7 @@ bb.bb:                                            ; preds = %bb.az
 
 bb.bc:                                            ; preds = %bb.ba, %bb.bb
   %i.ge = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 3 uses
-  %i.gf = load i32, ptr %i.ge, align 4, !tbaa !20 ; 3 uses
+  %i.gf = load i32, ptr %i.ge, align 4, !tbaa !20 ; 4 uses
   %i.gg = and i32 %i.gf, 131072
   %.not213 = icmp eq i32 %i.gg, 0
   br i1 %.not213, label %bb.be, label %bb.bd
@@ -646,17 +646,18 @@ bb.bc:                                            ; preds = %bb.ba, %bb.bb
 bb.bd:                                            ; preds = %bb.bc
   %i.gh = and i32 %i.gf, -449                     ; 2 uses
   store i32 %i.gh, ptr %i.ge, align 4, !tbaa !20
-  br label %bb.be
+  %4 = icmp eq i32 %spec.store.select.i, 0
+  br i1 %4, label %bb.bf, label %bb.bk
 
-bb.be:                                            ; preds = %bb.bd, %bb.bc
-  %4 = phi i32 [ %i.gh, %bb.bd ], [ %i.gf, %bb.bc ] ; 2 uses
-  %i.gi = icmp ne i32 %4, 0
+bb.be:                                            ; preds = %bb.bc
+  %i.gi = icmp ne i32 %i.gf, 0
   %i.gj = icmp eq i32 %spec.store.select.i, 0
   %or.cond6 = and i1 %i.gj, %i.gi
   br i1 %or.cond6, label %bb.bf, label %bb.bk
 
-bb.bf:                                            ; preds = %bb.be
-  call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.192, i32 noundef %4) #19
+bb.bf:                                            ; preds = %bb.bd, %bb.be
+  %5 = phi i32 [ %i.gh, %bb.bd ], [ %i.gf, %bb.be ]
+  call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.192, i32 noundef %5) #19
   %i.gk = call fastcc i32 @run_pdf_hooks(ptr noundef nonnull %3, i32 noundef 3, i32 noundef -1, ptr noundef null) ; 2 uses
   %i.gl = icmp eq i32 %i.gk, 0
   br i1 %i.gl, label %bb.bg, label %bb.bk
@@ -688,8 +689,8 @@ bb.bj:                                            ; preds = %bb.bi
   %i.gx = call i32 @cli_append_potentially_unwanted(ptr noundef nonnull %1, ptr noundef nonnull @.str.193) #19
   br label %bb.bk
 
-bb.bk:                                            ; preds = %bb.g, %bb.be, %bb.bi, %bb.bj, %bb.bh, %bb.bg, %bb.bf, %bb.ai, %bb.ag, %bb.s, %bb.f, %bb.b
-  %.0167 = phi i32 [ 19, %bb.b ], [ %i.ec, %bb.ai ], [ %i.gx, %bb.bj ], [ 0, %bb.bi ], [ 0, %bb.bh ], [ 0, %bb.bg ], [ %i.gk, %bb.bf ], [ %spec.store.select.i, %bb.be ], [ 19, %bb.ag ], [ 19, %bb.s ], [ 0, %bb.f ], [ 26, %bb.g ] ; 2 uses
+bb.bk:                                            ; preds = %bb.bd, %bb.g, %bb.be, %bb.bi, %bb.bj, %bb.bh, %bb.bg, %bb.bf, %bb.ai, %bb.ag, %bb.s, %bb.f, %bb.b
+  %.0167 = phi i32 [ 19, %bb.b ], [ %i.ec, %bb.ai ], [ %i.gx, %bb.bj ], [ 0, %bb.bi ], [ 0, %bb.bh ], [ 0, %bb.bg ], [ %i.gk, %bb.bf ], [ %spec.store.select.i, %bb.be ], [ 19, %bb.ag ], [ 19, %bb.s ], [ 0, %bb.f ], [ 26, %bb.g ], [ %spec.store.select.i, %bb.bd ] ; 2 uses
   %i.gy = icmp eq i32 %.0167, 0
   %i.gz = getelementptr inbounds nuw i8, ptr %3, i64 136
   %i.ha = load i32, ptr %i.gz, align 8

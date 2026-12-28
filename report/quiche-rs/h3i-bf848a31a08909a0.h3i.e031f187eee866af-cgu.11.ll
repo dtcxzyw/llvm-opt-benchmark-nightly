@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %_RNvXs2K_NtNtCskKLD
 
 bb.j:                                             ; preds = %bb.h, %bb.g
   %.sroa.2.3.ph.i.i.i = phi ptr [ %.sroa.2.1.i.i.i, %bb.h ], [ %i.af, %bb.g ] ; 2 uses
-  %spec.select.i.ph.i.i.i = phi i32 [ %i.ay, %bb.h ], [ %i.ao, %bb.g ] ; 80 uses
+  %spec.select.i.ph.i.i.i = phi i32 [ %i.ay, %bb.h ], [ %i.ao, %bb.g ] ; 81 uses
     #dbg_value(ptr %.sroa.2.3.ph.i.i.i, !10438, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9904)
     #dbg_value(i32 %spec.select.i.ph.i.i.i, !10441, !DIExpression(), !9979)
     #dbg_value(ptr poison, !10452, !DIExpression(), !9984)
@@ -608,10 +608,10 @@ bb.bl:                                            ; preds = %bb.bi
 
 bb.bm:                                            ; preds = %bb.bf, %.thread123.i.i.i.i.i
   %.sroa.059.0.i.i.i.i.i = phi i8 [ %i.dq, %.thread123.i.i.i.i.i ], [ %i.du, %bb.bf ], !dbg !10864 ; 2 uses
-  switch i16 %.sroa.0.1.i.i.i.i.i, label %.thread132.i.i.i.i.i [
+  switch i16 %.sroa.0.1.i.i.i.i.i, label %.thread132.thr_comm.i.i.i.i.i [
     i16 3, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
     i16 4, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
-    i16 4102, label %bb.br
+    i16 4102, label %.thr_comm138.i.i.i.i.i
   ], !dbg !10858
 
 .thread136.i.i.i.i.i:                             ; preds = %bb.bp, %bb.bc
@@ -621,20 +621,25 @@ bb.bm:                                            ; preds = %bb.bf, %.thread123.
 
 bb.bn:                                            ; preds = %bb.bp, %.thread130.i.i.i.i.i
   %.sroa.059.2.i.i.i.i.i = phi i8 [ %i.dq, %bb.bp ], [ %i.ee, %.thread130.i.i.i.i.i ], !dbg !10864 ; 2 uses
-  switch i16 %.sroa.0.1.i.i.i.i.i, label %.thread132.i.i.i.i.i [
+  switch i16 %.sroa.0.1.i.i.i.i.i, label %.thread132.thr_comm.i.i.i.i.i [
     i16 5, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
     i16 4, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
     i16 10, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
     i16 11, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
     i16 2, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
-    i16 4102, label %bb.br
+    i16 4102, label %.thr_comm138.i.i.i.i.i
   ], !dbg !10858
 
 bb.bo:                                            ; preds = %bb.bg
   %i.ef = icmp samesign ugt i32 %spec.select.i.ph.i.i.i, 127461, !dbg !10864
-  %i.eg = zext i1 %i.ef to i8, !dbg !10864
-  %cond.i.i.i.i.i = icmp eq i32 %spec.select.i.ph.i.i.i, 8205
-  br i1 %cond.i.i.i.i.i, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %.thread132.i.i.i.i.i, !dbg !10864
+  %i.eg = zext i1 %i.ef to i8, !dbg !10864        ; 2 uses
+  %4 = add nsw i32 %spec.select.i.ph.i.i.i, -127462, !dbg !10864
+  %or.cond108.i.i.i.i.i = icmp ult i32 %4, 26, !dbg !10864
+  br i1 %or.cond108.i.i.i.i.i, label %.thread132.thr_comm.i.i.i.i.i, label %5, !dbg !10864
+
+5:                                                ; preds = %bb.bo
+  %cond.i.i.i.i.i = icmp eq i32 %spec.select.i.ph.i.i.i, 8205, !dbg !10858
+  br i1 %cond.i.i.i.i.i, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %.thread132.i.i.i.i.i, !dbg !10858
 
 bb.bp:                                            ; preds = %.thread123.i.i.i.i.i
   switch i32 %spec.select.i.ph.i.i.i, label %.thread136.i.i.i.i.i [
@@ -644,23 +649,32 @@ bb.bp:                                            ; preds = %.thread123.i.i.i.i.
 
 bb.bq:                                            ; preds = %bb.bp
   %cond144.i.i.i.i.i = icmp eq i16 %.sroa.0.1.i.i.i.i.i, 4102, !dbg !10858
-  br i1 %cond144.i.i.i.i.i, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %.thread132.i.i.i.i.i, !dbg !10858
+  br i1 %cond144.i.i.i.i.i, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %.thread132.thr_comm.i.i.i.i.i, !dbg !10858
 
-.thread132.i.i.i.i.i:                             ; preds = %bb.bq, %bb.bo, %bb.bn, %.thread136.i.i.i.i.i, %bb.bm, %.thread130.i.i.i.i.i
-  %.sroa.059.3.i.i.i.i.i = phi i8 [ %.sroa.059.0.i.i.i.i.i, %bb.bm ], [ %i.eg, %bb.bo ], [ %i.dq, %bb.bq ], [ %.sroa.059.1.i.i.i.i.i, %.thread136.i.i.i.i.i ], [ %.sroa.059.2.i.i.i.i.i, %bb.bn ], [ %i.ee, %.thread130.i.i.i.i.i ], !dbg !10864
+.thread132.thr_comm.i.i.i.i.i:                    ; preds = %bb.bq, %bb.bo, %bb.bn, %bb.bm
+  %.sroa.059.3.ph.i.i.i.i.i = phi i8 [ %i.eg, %bb.bo ], [ %.sroa.059.2.i.i.i.i.i, %bb.bn ], [ %i.dq, %bb.bq ], [ %.sroa.059.0.i.i.i.i.i, %bb.bm ]
+  %6 = trunc nuw i8 %.sroa.059.3.ph.i.i.i.i.i to i1, !dbg !10869
+  br i1 %6, label %bb.bs, label %.thread132.thread.i.i.i.i.i, !dbg !10869
+
+.thread132.i.i.i.i.i:                             ; preds = %5, %.thread136.i.i.i.i.i, %.thread130.i.i.i.i.i
+  %.sroa.059.3.i.i.i.i.i = phi i8 [ %.sroa.059.1.i.i.i.i.i, %.thread136.i.i.i.i.i ], [ %i.eg, %5 ], [ %i.ee, %.thread130.i.i.i.i.i ], !dbg !10864
   %i.eh = trunc nuw i8 %.sroa.059.3.i.i.i.i.i to i1, !dbg !10869
   %i.ei = icmp samesign ult i32 %spec.select.i.ph.i.i.i, 127488, !dbg !10869
   %or.cond10.i.i.i.i.i = and i1 %i.ei, %i.eh, !dbg !10869
   br i1 %or.cond10.i.i.i.i.i, label %bb.bs, label %.thread132.thread.i.i.i.i.i, !dbg !10869
 
-bb.br:                                            ; preds = %bb.bn, %.thread136.i.i.i.i.i, %bb.bm
-  %.sroa.059.6.i.i.i.i.i = phi i8 [ %.sroa.059.0.i.i.i.i.i, %bb.bm ], [ %.sroa.059.1.i.i.i.i.i, %.thread136.i.i.i.i.i ], [ %.sroa.059.2.i.i.i.i.i, %bb.bn ], !dbg !10864
-  %i.ej = trunc nuw i8 %.sroa.059.6.i.i.i.i.i to i1, !dbg !10870
+.thr_comm138.i.i.i.i.i:                           ; preds = %bb.bn, %bb.bm
+  %.sroa.059.6.ph.i.i.i.i.i = phi i8 [ %.sroa.059.2.i.i.i.i.i, %bb.bn ], [ %.sroa.059.0.i.i.i.i.i, %bb.bm ]
+  %7 = trunc nuw i8 %.sroa.059.6.ph.i.i.i.i.i to i1, !dbg !10870
+  br i1 %7, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %bb.cm, !dbg !10870
+
+bb.br:                                            ; preds = %.thread136.i.i.i.i.i
+  %i.ej = trunc nuw i8 %.sroa.059.1.i.i.i.i.i to i1, !dbg !10870
   %i.ek = icmp samesign ult i32 %spec.select.i.ph.i.i.i, 127488, !dbg !10870
   %or.cond29.i.i.i.i.i = and i1 %i.ek, %i.ej, !dbg !10870
   br i1 %or.cond29.i.i.i.i.i, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %.thread137.i.i.i.i.i, !dbg !10870
 
-.thread132.thread.i.i.i.i.i:                      ; preds = %.thread132.i.i.i.i.i
+.thread132.thread.i.i.i.i.i:                      ; preds = %.thread132.i.i.i.i.i, %.thread132.thr_comm.i.i.i.i.i
   switch i16 %.sroa.0.1.i.i.i.i.i, label %bb.bt [
     i16 4102, label %.thread137.i.i.i.i.i
     i16 16, label %bb.bu
@@ -671,7 +685,7 @@ bb.br:                                            ; preds = %bb.bn, %.thread136.
     i16 29, label %bb.bz
   ], !dbg !10858
 
-bb.bs:                                            ; preds = %.thread132.i.i.i.i.i
+bb.bs:                                            ; preds = %.thread132.i.i.i.i.i, %.thread132.thr_comm.i.i.i.i.i
   switch i16 %.sroa.0.1.i.i.i.i.i, label %.thread139.i.i.i.i.i [
     i16 9, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
     i16 11, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i
@@ -796,7 +810,7 @@ bb.cl:                                            ; preds = %bb.cc
     i16 4102, label %bb.cm
   ], !dbg !10858
 
-bb.cm:                                            ; preds = %bb.cl, %bb.ck, %.thread155.i.i.i.i.i, %bb.bs
+bb.cm:                                            ; preds = %bb.cl, %bb.ck, %.thread155.i.i.i.i.i, %bb.bs, %.thr_comm138.i.i.i.i.i
   %i.fd = call fastcc { i8, i16 } @_RNvNtCs5Tjqocmbzhi_13unicode_width6tables12lookup_width(i32 noundef range(i32 0, 1114112) %spec.select.i.ph.i.i.i) #18, !dbg !10879, !noalias !10353
   %i.fe = extractvalue { i8, i16 } %i.fd, 1, !dbg !10879
     #dbg_value(ptr poison, !10469, !DIExpression(), !10123)
@@ -849,9 +863,9 @@ switch.lookup50:                                  ; preds = %bb.cn
   %switch.masked = trunc i56 %switch.downshift to i8, !dbg !10858
   br label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, !dbg !10858
 
-_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i: ; preds = %bb.an, %switch.lookup50, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %bb.cp, %bb.co, %bb.cm, %bb.cl, %bb.cl, %bb.cl, %bb.cl, %bb.cl, %bb.ck, %bb.ck, %bb.ck, %bb.ck, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %bb.bw, %bb.bv, %bb.bu, %.thread137.i.i.i.i.i, %bb.bs, %bb.bs, %bb.br, %bb.bq, %bb.bo, %bb.bn, %bb.bn, %bb.bn, %bb.bn, %bb.bn, %bb.bm, %bb.bm, %bb.bl, %bb.bk, %bb.bj, %bb.bg, %bb.be, %bb.bc, %bb.bc, %bb.bb, %bb.ba, %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.av, %bb.av, %bb.av, %bb.at, %bb.as, %bb.aq, %bb.aq, %._crit_edge.i.i.i.i.i.i.i, %bb.aa, %bb.z, %bb.y, %.thread139.i.i.i.i.i, %bb.w, %bb.s
-  %.sroa.51.1.i.i.i.i.i = phi i16 [ 5, %bb.s ], [ 0, %bb.cr ], [ 5, %bb.ci ], [ %i.dh, %bb.as ], [ 0, %bb.cu ], [ 30, %bb.bz ], [ 11, %bb.cq ], [ 10, %bb.bs ], [ 5, %bb.cm ], [ %i.cf, %.thread139.i.i.i.i.i ], [ 10, %bb.bs ], [ %switch.ext, %switch.lookup50 ], [ 1, %bb.cs ], [ 25, %bb.bu ], [ 18, %bb.co ], [ 19, %bb.cp ], [ 28, %bb.bx ], [ 9, %bb.br ], [ 2, %.thread137.i.i.i.i.i ], [ 16, %bb.ca ], [ 17, %bb.cd ], [ 26, %bb.bv ], [ 27, %bb.bw ], [ 5, %bb.cg ], [ 29, %bb.by ], [ 4103, %bb.bq ], [ 4, %bb.bm ], [ %.sroa.052.0.i.i.i.i.i, %bb.aa ], [ 0, %._crit_edge.i.i.i.i.i.i.i ], [ 5, %bb.bg ], [ 4102, %bb.bo ], [ 0, %bb.az ], [ 0, %bb.bj ], [ 0, %bb.bk ], [ 0, %bb.bl ], [ 15364, %bb.bc ], [ 0, %bb.be ], [ %.sroa.0.1.i.i.i.i.i, %bb.aq ], [ 0, %bb.av ], [ 12543, %bb.bb ], [ 0, %bb.aw ], [ 0, %bb.ax ], [ 15362, %bb.ay ], [ %.sroa.051.0.i.i.i.i.i, %bb.z ], [ %.sroa.050.0.i.i.i.i.i, %bb.y ], [ %.sroa.0.1.i.i.i.i.i, %bb.aq ], [ %.sroa.0.1.i.i.i.i.i, %bb.at ], [ 0, %bb.w ], [ 0, %bb.ba ], [ 0, %bb.av ], [ 0, %bb.av ], [ 0, %bb.av ], [ 15364, %bb.bc ], [ 0, %bb.ct ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4, %bb.bm ], [ 17, %bb.cb ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ch ], [ 17, %bb.cf ], [ 17, %bb.ce ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cj ], [ 0, %bb.an ], !dbg !10852
-  %.sroa.046.1.i.i.i.i.i = phi i8 [ %..i.i.i.i.i, %bb.s ], [ 0, %bb.cr ], [ 0, %bb.ci ], [ 0, %bb.as ], [ 1, %bb.cu ], [ 0, %bb.bz ], [ 3, %bb.cq ], [ -1, %bb.bs ], [ 0, %bb.cm ], [ %i.ce, %.thread139.i.i.i.i.i ], [ -1, %bb.bs ], [ %switch.masked, %switch.lookup50 ], [ 1, %bb.cs ], [ 0, %bb.bu ], [ 0, %bb.co ], [ 0, %bb.cp ], [ 0, %bb.bx ], [ 1, %bb.br ], [ 0, %.thread137.i.i.i.i.i ], [ 0, %bb.ca ], [ 0, %bb.cd ], [ 0, %bb.bv ], [ 0, %bb.bw ], [ 0, %bb.cg ], [ 0, %bb.by ], [ 0, %bb.bq ], [ 1, %bb.bm ], [ 0, %bb.aa ], [ 1, %._crit_edge.i.i.i.i.i.i.i ], [ 0, %bb.bg ], [ 0, %bb.bo ], [ 0, %bb.az ], [ 0, %bb.bj ], [ 0, %bb.bk ], [ -1, %bb.bl ], [ 1, %bb.bc ], [ 0, %bb.be ], [ 0, %bb.aq ], [ 0, %bb.av ], [ 0, %bb.bb ], [ 0, %bb.aw ], [ -1, %bb.ax ], [ 0, %bb.ay ], [ 0, %bb.z ], [ 0, %bb.y ], [ 0, %bb.aq ], [ 0, %bb.at ], [ 1, %bb.w ], [ 0, %bb.ba ], [ 0, %bb.av ], [ 0, %bb.av ], [ 0, %bb.av ], [ 1, %bb.bc ], [ %spec.select.i.i.i.i.i, %bb.ct ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 1, %bb.bm ], [ 0, %bb.cb ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ch ], [ 0, %bb.cf ], [ 0, %bb.ce ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cj ], [ 2, %bb.an ], !dbg !10852
+_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i: ; preds = %bb.an, %switch.lookup50, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %bb.cp, %bb.co, %bb.cm, %bb.cl, %bb.cl, %bb.cl, %bb.cl, %bb.cl, %bb.ck, %bb.ck, %bb.ck, %bb.ck, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %bb.bw, %bb.bv, %bb.bu, %.thread137.i.i.i.i.i, %bb.bs, %bb.bs, %bb.br, %.thr_comm138.i.i.i.i.i, %bb.bq, %5, %bb.bn, %bb.bn, %bb.bn, %bb.bn, %bb.bn, %bb.bm, %bb.bm, %bb.bl, %bb.bk, %bb.bj, %bb.bg, %bb.be, %bb.bc, %bb.bc, %bb.bb, %bb.ba, %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.av, %bb.av, %bb.av, %bb.at, %bb.as, %bb.aq, %bb.aq, %._crit_edge.i.i.i.i.i.i.i, %bb.aa, %bb.z, %bb.y, %.thread139.i.i.i.i.i, %bb.w, %bb.s
+  %.sroa.51.1.i.i.i.i.i = phi i16 [ 5, %bb.s ], [ 0, %bb.cr ], [ 10, %bb.bs ], [ %i.dh, %bb.as ], [ 9, %.thr_comm138.i.i.i.i.i ], [ 30, %bb.bz ], [ 11, %bb.cq ], [ 10, %bb.bs ], [ 5, %bb.cm ], [ 1, %bb.cs ], [ %i.cf, %.thread139.i.i.i.i.i ], [ %switch.ext, %switch.lookup50 ], [ 0, %bb.w ], [ 25, %bb.bu ], [ 18, %bb.co ], [ 19, %bb.cp ], [ 28, %bb.bx ], [ 9, %bb.br ], [ 2, %.thread137.i.i.i.i.i ], [ 16, %bb.ca ], [ 17, %bb.cd ], [ 26, %bb.bv ], [ 27, %bb.bw ], [ 5, %bb.cg ], [ 29, %bb.by ], [ 4103, %bb.bq ], [ 4, %bb.bm ], [ %.sroa.052.0.i.i.i.i.i, %bb.aa ], [ 0, %._crit_edge.i.i.i.i.i.i.i ], [ 5, %bb.bg ], [ 4102, %5 ], [ 0, %bb.az ], [ 0, %bb.bj ], [ 0, %bb.bk ], [ 0, %bb.bl ], [ 15364, %bb.bc ], [ 0, %bb.be ], [ %.sroa.0.1.i.i.i.i.i, %bb.aq ], [ 0, %bb.av ], [ 12543, %bb.bb ], [ 0, %bb.aw ], [ 0, %bb.ax ], [ 15362, %bb.ay ], [ %.sroa.051.0.i.i.i.i.i, %bb.z ], [ %.sroa.050.0.i.i.i.i.i, %bb.y ], [ %.sroa.0.1.i.i.i.i.i, %bb.aq ], [ %.sroa.0.1.i.i.i.i.i, %bb.at ], [ 0, %bb.cu ], [ 0, %bb.ba ], [ 0, %bb.av ], [ 0, %bb.av ], [ 0, %bb.av ], [ 15364, %bb.bc ], [ 0, %bb.ct ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4102, %bb.bn ], [ 4, %bb.bm ], [ 17, %bb.cb ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ck ], [ 17, %bb.ch ], [ 17, %bb.cf ], [ 17, %bb.ce ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cl ], [ 5, %bb.cj ], [ 5, %bb.ci ], [ 0, %bb.an ], !dbg !10852
+  %.sroa.046.1.i.i.i.i.i = phi i8 [ %..i.i.i.i.i, %bb.s ], [ 0, %bb.cr ], [ -1, %bb.bs ], [ 0, %bb.as ], [ 1, %.thr_comm138.i.i.i.i.i ], [ 0, %bb.bz ], [ 3, %bb.cq ], [ -1, %bb.bs ], [ 0, %bb.cm ], [ 1, %bb.cs ], [ %i.ce, %.thread139.i.i.i.i.i ], [ %switch.masked, %switch.lookup50 ], [ 1, %bb.w ], [ 0, %bb.bu ], [ 0, %bb.co ], [ 0, %bb.cp ], [ 0, %bb.bx ], [ 1, %bb.br ], [ 0, %.thread137.i.i.i.i.i ], [ 0, %bb.ca ], [ 0, %bb.cd ], [ 0, %bb.bv ], [ 0, %bb.bw ], [ 0, %bb.cg ], [ 0, %bb.by ], [ 0, %bb.bq ], [ 1, %bb.bm ], [ 0, %bb.aa ], [ 1, %._crit_edge.i.i.i.i.i.i.i ], [ 0, %bb.bg ], [ 0, %5 ], [ 0, %bb.az ], [ 0, %bb.bj ], [ 0, %bb.bk ], [ -1, %bb.bl ], [ 1, %bb.bc ], [ 0, %bb.be ], [ 0, %bb.aq ], [ 0, %bb.av ], [ 0, %bb.bb ], [ 0, %bb.aw ], [ -1, %bb.ax ], [ 0, %bb.ay ], [ 0, %bb.z ], [ 0, %bb.y ], [ 0, %bb.aq ], [ 0, %bb.at ], [ 1, %bb.cu ], [ 0, %bb.ba ], [ 0, %bb.av ], [ 0, %bb.av ], [ 0, %bb.av ], [ 1, %bb.bc ], [ %spec.select.i.i.i.i.i, %bb.ct ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 0, %bb.bn ], [ 1, %bb.bm ], [ 0, %bb.cb ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ck ], [ 0, %bb.ch ], [ 0, %bb.cf ], [ 0, %bb.ce ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cl ], [ 0, %bb.cj ], [ 0, %bb.ci ], [ 2, %bb.an ], !dbg !10852
     #dbg_value(i8 %.sroa.046.1.i.i.i.i.i, !10458, !DIExpression(), !10124)
     #dbg_value(i8 %.sroa.046.1.i.i.i.i.i, !10600, !DIExpression(), !10127)
     #dbg_value(i16 %.sroa.51.1.i.i.i.i.i, !10459, !DIExpression(), !10124)

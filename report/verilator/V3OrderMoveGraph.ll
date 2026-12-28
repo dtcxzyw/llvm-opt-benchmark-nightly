@@ -204,7 +204,12 @@ bb.a:
   %i.f = load i64, ptr %i.e, align 8              ; 2 uses
   %.not10 = icmp eq i64 %i.f, 0
   %.not = select i1 %i.d, i1 true, i1 %.not10
-  br i1 %.not, label %bb.b, label %2
+  br i1 %.not, label %bb.b, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.a
+  %2 = inttoptr i64 %i.f to ptr                   ; 2 uses
+  %3 = icmp eq ptr %1, %2
+  br i1 %3, label %_ZN7AstNode2asI10AstSenItemS_EEPT_PT0_.exit, label %bb.k
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -289,25 +294,21 @@ _ZNKSt13unordered_mapIPK10AstSenTreeS2_St4hashIS2_ESt8equal_toIS2_ESaISt4pairIKS
   %spec.select.i = select i1 %.not2.i, ptr %i.am, ptr null
   br label %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit
 
-_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit: ; preds = %.lr.ph.i.i.i.i.i, %bb.e, %bb.b, %bb.g, %..loopexit_crit_edge21.i.i.i.i.i, %_ZNKSt13unordered_mapIPK10AstSenTreeS2_St4hashIS2_ESt8equal_toIS2_ESaISt4pairIKS2_S2_EEE4findERS8_.exit.i
+_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit: ; preds = %.lr.ph.i.i.i.i.i, %bb.e, %_ZNKSt13unordered_mapIPK10AstSenTreeS2_St4hashIS2_ESt8equal_toIS2_ESaISt4pairIKS2_S2_EEE4findERS8_.exit.i, %..loopexit_crit_edge21.i.i.i.i.i, %bb.g, %bb.b
   %.1.i = phi ptr [ null, %bb.b ], [ null, %bb.e ], [ %spec.select.i, %_ZNKSt13unordered_mapIPK10AstSenTreeS2_St4hashIS2_ESt8equal_toIS2_ESaISt4pairIKS2_S2_EEE4findERS8_.exit.i ], [ null, %..loopexit_crit_edge21.i.i.i.i.i ], [ null, %bb.g ], [ null, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %.not3 = icmp eq ptr %.1.i, null
-  %i.ap = select i1 %.not3, ptr %1, ptr %.1.i
-  %i.aq = ptrtoint ptr %i.ap to i64               ; 2 uses
+  %i.ap = select i1 %.not3, ptr %1, ptr %.1.i     ; 4 uses
+  %i.aq = ptrtoint ptr %i.ap to i64
   store i64 %i.aq, ptr %i.e, align 8, !tbaa !32
   store i32 %i.c, ptr %i.a, align 8, !tbaa !168
-  br label %2
-
-2:                                                ; preds = %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit, %bb.a
-  %3 = phi i64 [ %i.aq, %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit ], [ %i.f, %bb.a ] ; 2 uses
-  %4 = inttoptr i64 %3 to ptr                     ; 4 uses
-  %5 = icmp eq ptr %1, %4
-  %.not.i6 = icmp eq i64 %3, 0
-  %or.cond = or i1 %5, %.not.i6
+  %4 = icmp eq ptr %1, %i.ap
+  %.not.i6 = icmp eq ptr %i.ap, null
+  %or.cond = or i1 %4, %.not.i6
   br i1 %or.cond, label %_ZN7AstNode2asI10AstSenItemS_EEPT_PT0_.exit, label %bb.k
 
-bb.k:                                             ; preds = %2
-  %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 64 ; 2 uses
+bb.k:                                             ; preds = %._crit_edge, %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit
+  %5 = phi ptr [ %2, %._crit_edge ], [ %i.ap, %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit ] ; 3 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %5, i64 64 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load i16, ptr %i.ar, align 8, !tbaa !167
   %.not6.i = icmp eq i16 %.sroa.0.0.copyload.i.i.i, 55
   br i1 %.not6.i, label %_ZN7AstNode2asI10AstSenItemS_EEPT_PT0_.exit, label %bb.l, !prof !63
@@ -322,11 +323,11 @@ bb.l:                                             ; preds = %bb.k
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !170
   %i.ay = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %i.au, ptr noundef %i.ax)
   %i.az = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %i.ay, ptr noundef nonnull @.str.22)
-  tail call void @_ZNK7AstNode15v3errorEndFatalERKNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(152) %4, ptr noundef nonnull align 8 dereferenceable(112) %i.az) #25
+  tail call void @_ZNK7AstNode15v3errorEndFatalERKNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(152) %5, ptr noundef nonnull align 8 dereferenceable(112) %i.az) #25
   unreachable
 
-_ZN7AstNode2asI10AstSenItemS_EEPT_PT0_.exit:      ; preds = %bb.k, %2
-  %6 = phi ptr [ null, %2 ], [ %4, %bb.k ]
+_ZN7AstNode2asI10AstSenItemS_EEPT_PT0_.exit:      ; preds = %._crit_edge, %bb.k, %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit
+  %6 = phi ptr [ null, %_ZZN21OrderMoveGraphBuilder14getOrigSenItemEP10AstSenTreeENKUlvE_clEv.exit ], [ %5, %bb.k ], [ null, %._crit_edge ]
   ret ptr %6
 }
 

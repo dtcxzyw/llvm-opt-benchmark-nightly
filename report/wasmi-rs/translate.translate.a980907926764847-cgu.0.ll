@@ -202,13 +202,13 @@ bb.h:                                             ; preds = %bb.e, %bb.c, %bb.a
 
 _RNvXCseyfT3fcb9T7_9translateNtB2_9FuzzInputNtCshzEO1ckREsP_9arbitrary9Arbitrary9arbitrary.exit: ; preds = %bb.g, %bb.f, %bb.d, %bb.b
   %i.af = phi i8 [ %i.ac, %bb.g ], [ %i.ac, %bb.f ], [ %i.x, %bb.d ], [ %.sroa.051.1.extract.trunc.i, %bb.b ]
-  %i.ag = phi i64 [ %i.aa, %bb.g ], [ -1, %bb.f ], [ -1, %bb.d ], [ -1, %bb.b ] ; 3 uses
+  %i.ag = phi i64 [ %i.aa, %bb.g ], [ -1, %bb.f ], [ -1, %bb.d ], [ -1, %bb.b ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   %i.ah = invoke noundef nonnull align 8 ptr @_RNvCsaaeZZ3CSYWN_13libfuzzer_sys25rust_libfuzzer_debug_path()
           to label %bb.j unwind label %bb.i       ; 3 uses
 
-.body:                                            ; preds = %bb.o, %bb.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCseyfT3fcb9T7_9translate9FuzzInputEBD_.exit
-  %.sroa.07.0 = phi i1 [ %i.aw, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCseyfT3fcb9T7_9translate9FuzzInputEBD_.exit ], [ %.sroa.07.1, %bb.i ], [ true, %bb.o ]
+.body:                                            ; preds = %bb.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCseyfT3fcb9T7_9translate9FuzzInputEBD_.exit
+  %.sroa.07.0 = phi i1 [ %i.aw, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCseyfT3fcb9T7_9translate9FuzzInputEBD_.exit ], [ %.sroa.07.1, %bb.i ]
   %i.ai = icmp ne i64 %i.ag, -1
   %or.cond = and i1 %.sroa.07.0, %i.ai
   br i1 %or.cond, label %bb.ai, label %bb.ah
@@ -260,7 +260,11 @@ bb.o:                                             ; preds = %bb.n
   %i.as = landingpad { ptr, i32 }
           cleanup                                 ; 0 uses
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECseyfT3fcb9T7_9translate(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.b) #14
-          to label %.body unwind label %bb.q, !noalias !874
+          to label %..body_crit_edge unwind label %bb.q, !noalias !874
+
+..body_crit_edge:                                 ; preds = %bb.o
+  %.not27 = icmp eq i64 %i.ag, -1
+  br i1 %.not27, label %bb.ah, label %bb.ai
 
 bb.p:                                             ; preds = %bb.n
   unreachable
@@ -376,11 +380,11 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   ret i32 %.sroa.05.1
 
-bb.ah:                                            ; preds = %bb.ai, %.body
+bb.ah:                                            ; preds = %..body_crit_edge, %bb.ai, %.body
   call void @_RNvNtCskKLDkoKarTP_4core9panicking19panic_cannot_unwind() #17
   unreachable
 
-bb.ai:                                            ; preds = %.body
+bb.ai:                                            ; preds = %..body_crit_edge, %.body
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCseyfT3fcb9T7_9translate9FuzzInputEBD_(ptr noalias nofree noundef align 16 dereferenceable(1056) %i.n) #14
           to label %bb.ah unwind label %bb.ac
 }

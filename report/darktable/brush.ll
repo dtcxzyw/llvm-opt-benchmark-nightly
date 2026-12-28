@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %dt_masks_get_image_
   %i.ax = getelementptr inbounds nuw i8, ptr %7, i64 172 ; 2 uses
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !18 ; 2 uses
   %i.az = icmp ne i32 %i.ay, 0
-  %i.ba = icmp eq i32 %3, 1                       ; 2 uses
+  %i.ba = icmp eq i32 %3, 1                       ; 3 uses
   %or.cond = and i1 %i.ba, %i.az
   br i1 %or.cond, label %bb.k, label %bb.m
 
@@ -227,15 +227,16 @@ bb.l:                                             ; preds = %bb.k
 
 ._crit_edge428:                                   ; preds = %bb.l
   %.pre = load i32, ptr %i.ax, align 4, !tbaa !18
-  br label %bb.m
+  %9 = icmp ne i32 %.pre, 0
+  %or.cond5463 = and i1 %i.ba, %9
+  br i1 %or.cond5463, label %bb.n, label %bb.bz
 
-bb.m:                                             ; preds = %._crit_edge428, %bb.j
-  %9 = phi i32 [ %.pre, %._crit_edge428 ], [ %i.ay, %bb.j ]
-  %i.bj = icmp ne i32 %9, 0
+bb.m:                                             ; preds = %bb.j
+  %i.bj = icmp ne i32 %i.ay, 0
   %or.cond5 = and i1 %i.ba, %i.bj
   br i1 %or.cond5, label %bb.n, label %bb.bz
 
-bb.n:                                             ; preds = %bb.m
+bb.n:                                             ; preds = %._crit_edge428, %bb.m
   %i.bk = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 5 uses
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !155 ; 11 uses
   %.not301 = icmp eq ptr %i.bl, null
@@ -638,7 +639,7 @@ dt_masks_dynbuf_free.exit367:                     ; preds = %dt_masks_dynbuf_fre
   tail call void @dt_control_queue_redraw_center() #18
   br label %.critedge
 
-bb.bz:                                            ; preds = %bb.m
+bb.bz:                                            ; preds = %._crit_edge428, %bb.m
   %i.kc = getelementptr inbounds nuw i8, ptr %7, i64 112 ; 2 uses
   %i.kd = load i32, ptr %i.kc, align 8, !tbaa !164
   %.not298 = icmp eq i32 %i.kd, 0

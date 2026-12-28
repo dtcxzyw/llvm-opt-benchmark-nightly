@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
   %i.q = load i32, ptr @hf_nan_attr_pairing_bootstrapping_reason_code, align 4
   %i.r = tail call ptr @proto_tree_add_item(ptr noundef %0, i32 noundef %i.q, ptr noundef %1, i32 noundef %i.m, i32 noundef 1, i32 noundef -2147483648) ; 0 uses
   %.not65 = icmp eq i16 %3, 5
-  br i1 %.not65, label %bb.g, label %bb.e
+  br i1 %.not65, label %bb.h, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.s = load i32, ptr @hf_nan_attr_reserved, align 4
@@ -240,15 +240,16 @@ bb.f:                                             ; preds = %bb.e
   %i.ag = add i32 %i.ac, %i.ae
   br label %bb.g
 
-bb.g:                                             ; preds = %.thread, %bb.e, %bb.f, %.critedge
-  %.2 = phi i32 [ %i.p, %.critedge ], [ %i.ag, %bb.f ], [ %i.ac, %bb.e ], [ %i.p, %.thread ] ; 2 uses
+bb.g:                                             ; preds = %bb.e, %bb.f, %.critedge
+  %.2 = phi i32 [ %i.p, %.critedge ], [ %i.ag, %bb.f ], [ %i.ac, %bb.e ] ; 2 uses
   %i.ah = icmp ne i8 %i.i, 0
   %or.cond5 = and i1 %i.n, %i.ah
   br i1 %or.cond5, label %bb.h, label %bb.i
 
-bb.h:                                             ; preds = %bb.g
+bb.h:                                             ; preds = %.thread, %bb.g
+  %.271 = phi i32 [ %.2, %bb.g ], [ %i.p, %.thread ]
   %i.ai = load i32, ptr @hf_nan_attr_reserved, align 4
-  %i.aj = tail call ptr @proto_tree_add_item(ptr noundef %0, i32 noundef %i.ai, ptr noundef %1, i32 noundef %.2, i32 noundef 2, i32 noundef 0) ; 0 uses
+  %i.aj = tail call ptr @proto_tree_add_item(ptr noundef %0, i32 noundef %i.ai, ptr noundef %1, i32 noundef %.271, i32 noundef 2, i32 noundef 0) ; 0 uses
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g

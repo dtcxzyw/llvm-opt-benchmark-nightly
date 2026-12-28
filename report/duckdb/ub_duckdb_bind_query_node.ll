@@ -202,7 +202,7 @@ bb.cy:                                            ; preds = %bb.cx
           to label %bb.cz unwind label %bb.dv
 
 bb.cz:                                            ; preds = %bb.cy, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit216
-  %i.oy = phi i1 [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit216 ], [ %i.ox, %bb.cy ] ; 2 uses
+  %i.oy = phi i1 [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit216 ], [ %i.ox, %bb.cy ] ; 3 uses
   %i.oz = zext i1 %i.oy to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #23
   %i.pa = invoke noundef ptr @_ZNK6duckdb10shared_ptrINS_6BinderELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(16) %9)
@@ -306,7 +306,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233: ; preds = %_Z
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #23
   %i.qb = load ptr, ptr %35, align 8, !tbaa !689
   %.not346 = icmp eq ptr %i.qb, null
-  br i1 %.not346, label %bb.di, label %bb.dg
+  br i1 %.not346, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233._crit_edge, label %bb.dg
+
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233._crit_edge: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233
+  br i1 %i.oy, label %bb.eb, label %bb.dj
 
 bb.dg:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233
   invoke void @_ZNK6duckdb12optional_ptrINS_10CTEBindingELb1EE10CheckValidEv(ptr noundef nonnull align 8 dereferenceable(8) %35)
@@ -317,12 +320,11 @@ bb.dh:                                            ; preds = %bb.dg
   %i.qd = invoke noundef zeroext i1 @_ZNK6duckdb10CTEBinding12IsReferencedEv(ptr noundef nonnull align 8 dereferenceable(256) %i.qc)
           to label %bb.di unwind label %bb.ea
 
-bb.di:                                            ; preds = %bb.dh, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233
-  %39 = phi i1 [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233 ], [ %i.qd, %bb.dh ]
-  %or.cond = or i1 %i.oy, %39
+bb.di:                                            ; preds = %bb.dh
+  %or.cond = or i1 %i.oy, %i.qd
   br i1 %or.cond, label %bb.eb, label %bb.dj
 
-bb.dj:                                            ; preds = %bb.di
+bb.dj:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233._crit_edge, %bb.di
   %i.qe = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.qf = load ptr, ptr %i.qe, align 8, !tbaa !389
   %i.qg = load ptr, ptr %i.bm, align 8, !tbaa !390
@@ -544,7 +546,7 @@ bb.ea:                                            ; preds = %bb.dh, %bb.cz, %bb.
           cleanup
   br label %.body
 
-bb.eb:                                            ; preds = %bb.di
+bb.eb:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233._crit_edge, %bb.di
   call void @llvm.lifetime.start.p0(ptr nonnull %38) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #23
   %i.sm = getelementptr inbounds nuw i8, ptr %0, i64 16

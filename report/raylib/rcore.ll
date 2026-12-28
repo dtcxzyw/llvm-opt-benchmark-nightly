@@ -205,7 +205,7 @@ declare double @llvm.floor.f64(double) #5
 ; Function Attrs: nounwind uwtable
 define noundef ptr @rlReadTexturePixels(i32 noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca i32, align 4                      ; 4 uses
+  %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 4 uses
   %i.c = alloca i32, align 4                      ; 4 uses
   %i.d = load ptr, ptr @glad_glBindTexture, align 8
@@ -276,26 +276,28 @@ bb.i:                                             ; preds = %bb.a
   %i.i = sitofp i32 %2 to double
   %i.j = fmul double %i.h, %i.i
   %i.k = fptosi double %i.j to i32
-  %4 = zext i32 %i.k to i64
-  br label %rlGetPixelDataSize.exit
+  %4 = load i32, ptr %i.a, align 4
+  %.not = icmp eq i32 %4, 0
+  br i1 %.not, label %rlGetPixelDataSize.exit.thread, label %bb.j
 
-rlGetPixelDataSize.exit:                          ; preds = %bb.i, %.thread.i
-  %.1.i = phi i64 [ %4, %.thread.i ], [ 0, %bb.i ]
+rlGetPixelDataSize.exit:                          ; preds = %bb.i
   %i.l = load i32, ptr %i.a, align 4
   %i.m = icmp ne i32 %i.l, 0
   %i.n = icmp slt i32 %3, 14
   %or.cond = and i1 %i.n, %i.m
   br i1 %or.cond, label %bb.j, label %rlGetPixelDataSize.exit.thread
 
-bb.j:                                             ; preds = %rlGetPixelDataSize.exit
-  %i.o = tail call noalias ptr @calloc(i64 noundef %.1.i, i64 noundef 1) #60 ; 2 uses
+bb.j:                                             ; preds = %.thread.i, %rlGetPixelDataSize.exit
+  %.1.i14 = phi i32 [ %i.k, %.thread.i ], [ 0, %rlGetPixelDataSize.exit ]
+  %5 = zext i32 %.1.i14 to i64
+  %i.o = tail call noalias ptr @calloc(i64 noundef %5, i64 noundef 1) #60 ; 2 uses
   %i.p = load ptr, ptr @glad_glGetTexImage, align 8
   %i.q = load i32, ptr %i.b, align 4
   %i.r = load i32, ptr %i.c, align 4
   tail call void %i.p(i32 noundef 3553, i32 noundef 0, i32 noundef %i.q, i32 noundef %i.r, ptr noundef %i.o) #56
   br label %bb.k
 
-rlGetPixelDataSize.exit.thread:                   ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %rlGetPixelDataSize.exit
+rlGetPixelDataSize.exit.thread:                   ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %.thread.i, %rlGetPixelDataSize.exit
   tail call void (i32, ptr, ...) @TraceLog(i32 noundef 4, ptr noundef nonnull @.str.61, i32 noundef %0, i32 noundef %3)
   br label %bb.k
 

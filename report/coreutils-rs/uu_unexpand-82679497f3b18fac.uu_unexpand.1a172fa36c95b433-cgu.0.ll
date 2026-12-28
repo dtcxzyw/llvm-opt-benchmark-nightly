@@ -205,7 +205,10 @@ bb.c:                                             ; preds = %thread-pre-split.i,
 
 .preheader.i:                                     ; preds = %bb.c
   %.not5366.i = icmp eq i64 %.sroa.15.0.i, 0
-  br i1 %.not5366.i, label %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit, label %.lr.ph.i
+  br i1 %.not5366.i, label %.preheader.i._RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit_crit_edge, label %.lr.ph.i
+
+.preheader.i._RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit_crit_edge: ; preds = %.preheader.i
+  br i1 %3, label %bb.h, label %bb.i
 
 .preheader56.i:                                   ; preds = %bb.f
   %.not52.i = icmp eq i64 %i.f, 0
@@ -259,19 +262,20 @@ bb.g:                                             ; preds = %.lr.ph.i
   %.not53.i = icmp eq i64 %i.x, 0
   br i1 %.not53.i, label %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit, label %.lr.ph.i
 
-_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit: ; preds = %.preheader56.i, %bb.g, %.preheader.i
-  %.sroa.1112.0 = phi i64 [ %i.aa, %bb.g ], [ 0, %.preheader.i ], [ %i.q, %.preheader56.i ] ; 2 uses
+_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit: ; preds = %.preheader56.i, %bb.g
+  %.sroa.1112.0 = phi i64 [ %i.aa, %bb.g ], [ %i.q, %.preheader56.i ] ; 2 uses
   %i.ab = icmp ne i64 %.sroa.1112.0, 0
   %brmerge = or i1 %3, %i.ab
   br i1 %brmerge, label %bb.h, label %bb.i
 
-bb.h:                                             ; preds = %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit
+bb.h:                                             ; preds = %.preheader.i._RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit_crit_edge, %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit
+  %.sroa.1112.021 = phi i64 [ 0, %.preheader.i._RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit_crit_edge ], [ %.sroa.1112.0, %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit ]
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.1112.0, ptr %i.ac, align 8
+  store i64 %.sroa.1112.021, ptr %i.ac, align 8
   store i64 -1, ptr %0, align 8
   br label %bb.j
 
-bb.i:                                             ; preds = %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit
+bb.i:                                             ; preds = %.preheader.i._RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit_crit_edge, %_RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit
   store i64 -9223372036854775808, ptr %0, align 8
   br label %bb.j
 

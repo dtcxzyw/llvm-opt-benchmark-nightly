@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !155
   %i.ad = tail call i32 %i.aa(ptr noundef %i.ac, i32 noundef %1, ptr noundef nonnull %2) #16 ; 2 uses
   %.not = icmp eq i32 %i.ad, 0
-  br i1 %.not, label %bb.c, label %.thread68.a
+  br i1 %.not, label %bb.c, label %bb.k
 
 bb.c:                                             ; preds = %.thread, %bb.b
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 134
@@ -262,8 +262,8 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.d, %bb.g
-  %.2 = phi i32 [ %.1, %bb.g ], [ %i.al, %bb.d ]  ; 2 uses
-  %i.bj = icmp eq i32 %.2, 0
+  %.2 = phi i32 [ %.1, %bb.g ], [ %i.al, %bb.d ]  ; 3 uses
+  %i.bj = icmp eq i32 %.2, 0                      ; 2 uses
   %or.cond = and i1 %i.o, %i.bj
   br i1 %or.cond, label %bb.i, label %.thread68.a
 
@@ -300,7 +300,7 @@ bb.j:                                             ; preds = %bb.i
   %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !489
   %i.cf = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !155
-  %i.ch = call i32 %i.ce(ptr noundef %i.cg, i32 noundef %1, i8 noundef zeroext 0, ptr noundef nonnull %6) #16
+  %i.ch = call i32 %i.ce(ptr noundef %i.cg, i32 noundef %1, i8 noundef zeroext 0, ptr noundef nonnull %6) #16 ; 2 uses
   %i.ci = load i64, ptr %6, align 8, !tbaa !491
   %i.cj = shl nsw i64 %i.ci, 16
   store i64 %i.cj, ptr %i.bn, align 8, !tbaa !198
@@ -308,15 +308,16 @@ bb.j:                                             ; preds = %bb.i
   %i.cl = shl nsw <2 x i64> %i.ck, splat (i64 16)
   store <2 x i64> %i.cl, ptr %i.bs, align 8, !tbaa !81
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #16
-  br label %.thread68.a
+  %.not77 = icmp eq i32 %i.ch, 0
+  br i1 %.not77, label %.thread71, label %bb.k
 
-.thread68.a:                                      ; preds = %bb.b, %bb.j, %bb.h
-  %.3 = phi i32 [ %i.ch, %bb.j ], [ %.2, %bb.h ], [ %i.ad, %bb.b ] ; 3 uses
-  %7 = icmp ne i32 %.3, 0
-  %or.cond3 = and i1 %i.o, %7
+.thread68.a:                                      ; preds = %bb.h
+  %.not78 = xor i1 %i.bj, true
+  %or.cond3 = and i1 %i.o, %.not78
   br i1 %or.cond3, label %bb.k, label %.thread71
 
-bb.k:                                             ; preds = %.thread68.a
+bb.k:                                             ; preds = %bb.b, %bb.j, %.thread68.a
+  %.375 = phi i32 [ %i.ch, %bb.j ], [ %.2, %.thread68.a ], [ %i.ad, %bb.b ]
   %i.cm = load ptr, ptr %i.j, align 8, !tbaa !152
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 8
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !154
@@ -325,8 +326,8 @@ bb.k:                                             ; preds = %.thread68.a
   call void %i.co(ptr noundef %i.cq, ptr noundef nonnull %2) #16
   br label %.thread71
 
-.thread71:                                        ; preds = %bb.i, %bb.k, %.thread68.a
-  %.374 = phi i32 [ %.3, %.thread68.a ], [ %.3, %bb.k ], [ 0, %bb.i ]
+.thread71:                                        ; preds = %bb.i, %bb.j, %bb.k, %.thread68.a
+  %.374 = phi i32 [ 0, %bb.j ], [ %.375, %bb.k ], [ %.2, %.thread68.a ], [ 0, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #16
   ret i32 %.374
 }

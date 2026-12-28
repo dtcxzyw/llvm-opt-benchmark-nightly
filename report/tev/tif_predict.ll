@@ -203,7 +203,7 @@ bb.a:
   %i.g = lshr i16 %i.f, 3                         ; 6 uses
   %i.h = zext nneg i16 %i.g to i64                ; 3 uses
   %i.i = zext nneg i16 %i.g to i64                ; 5 uses
-  %i.j = sdiv i64 %2, %i.i                        ; 10 uses
+  %i.j = sdiv i64 %2, %i.i                        ; 11 uses
   %i.k = mul nsw i64 %i.d, %i.i
   %i.l = srem i64 %2, %i.k
   %.not = icmp eq i64 %i.l, 0
@@ -518,19 +518,23 @@ bb.j:                                             ; preds = %.lr.ph206, %bb.j
   store <8 x i16> %i.dm, ptr %i.dr, align 1, !tbaa !51
   %i.ds = getelementptr inbounds nuw i8, ptr %i.dp, i64 48
   store <8 x i16> %i.dn, ptr %i.ds, align 1, !tbaa !51
-  %i.dt = add nuw nsw i64 %.3205, 16              ; 3 uses
+  %i.dt = add nuw nsw i64 %.3205, 16              ; 4 uses
   %i.du = or disjoint i64 %i.dt, 15
   %i.dv = icmp slt i64 %i.du, %i.j
-  br i1 %i.dv, label %bb.j, label %.loopexit
+  br i1 %i.dv, label %bb.j, label %..loopexit_crit_edge
 
-.loopexit:                                        ; preds = %bb.j, %.loopexit187
-  %.4 = phi i64 [ 0, %.loopexit187 ], [ %i.dt, %bb.j ] ; 2 uses
-  %3 = icmp slt i64 %.4, %i.j
+..loopexit_crit_edge:                             ; preds = %bb.j
+  %3 = icmp samesign ult i64 %i.dt, %i.j
+  br i1 %3, label %.preheader.preheader, label %._crit_edge211.split
+
+.loopexit:                                        ; preds = %.loopexit187
+  %4 = icmp sgt i64 %i.j, 0
   %i.dw = icmp ne i16 %i.g, 0
-  %or.cond212 = and i1 %3, %i.dw
+  %or.cond212 = and i1 %4, %i.dw
   br i1 %or.cond212, label %.preheader.preheader, label %._crit_edge211.split
 
-.preheader.preheader:                             ; preds = %.loopexit
+.preheader.preheader:                             ; preds = %..loopexit_crit_edge, %.loopexit
+  %.4227 = phi i64 [ %i.dt, %..loopexit_crit_edge ], [ 0, %.loopexit ]
   %xtraiter250 = and i64 %i.i, 1
   %i.dx = icmp eq i16 %i.g, 1
   %unroll_iter = and i64 %i.i, 8190
@@ -539,7 +543,7 @@ bb.j:                                             ; preds = %.lr.ph206, %bb.j
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
-  %.5210 = phi i64 [ %i.et, %._crit_edge ], [ %.4, %.preheader.preheader ] ; 3 uses
+  %.5210 = phi i64 [ %i.et, %._crit_edge ], [ %.4227, %.preheader.preheader ] ; 3 uses
   %invariant.gep = getelementptr i8, ptr %i.m, i64 %.5210 ; 3 uses
   %i.dy = mul nuw nsw i64 %.5210, %i.i
   %i.dz = getelementptr inbounds nuw i8, ptr %1, i64 %i.dy ; 3 uses
@@ -591,7 +595,7 @@ bb.j:                                             ; preds = %.lr.ph206, %bb.j
   %exitcond218.not = icmp eq i64 %i.et, %i.j
   br i1 %exitcond218.not, label %._crit_edge211.split, label %.preheader
 
-._crit_edge211.split:                             ; preds = %._crit_edge, %.loopexit
+._crit_edge211.split:                             ; preds = %._crit_edge, %..loopexit_crit_edge, %.loopexit
   tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef nonnull %i.m) #10
   br label %bb.k
 

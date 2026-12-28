@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr i8, ptr %.val, i64 264     ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8              ; 3 uses
   %.not.i = icmp eq ptr %i.d, null
-  br i1 %.not.i, label %__dev_pm_qos_hide_latency_limit.exit, label %bb.c
+  br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   store ptr null, ptr %i.c, align 8
@@ -211,15 +211,16 @@ bb.c:                                             ; preds = %bb.b
   %.val106.pre = load ptr, ptr %i.a, align 8
   br label %__dev_pm_qos_hide_latency_limit.exit
 
-__dev_pm_qos_hide_latency_limit.exit:             ; preds = %bb.a, %bb.b, %bb.c
-  %.val106 = phi ptr [ %.val, %bb.a ], [ %.val, %bb.b ], [ %.val106.pre, %bb.c ] ; 5 uses
+__dev_pm_qos_hide_latency_limit.exit:             ; preds = %bb.a, %bb.c
+  %.val106 = phi ptr [ %.val, %bb.a ], [ %.val106.pre, %bb.c ] ; 4 uses
   %.not.i.i107 = icmp eq ptr %.val106, null
   %i.f = icmp ugt ptr %.val106, inttoptr (i64 -4096 to ptr)
   %spec.select.i.i108 = or i1 %.not.i.i107, %i.f
   br i1 %spec.select.i.i108, label %__dev_pm_qos_hide_flags.exit, label %bb.d
 
-bb.d:                                             ; preds = %__dev_pm_qos_hide_latency_limit.exit
-  %i.g = getelementptr i8, ptr %.val106, i64 280  ; 2 uses
+bb.d:                                             ; preds = %bb.b, %__dev_pm_qos_hide_latency_limit.exit
+  %.val106151 = phi ptr [ %.val106, %__dev_pm_qos_hide_latency_limit.exit ], [ %.val, %bb.b ] ; 2 uses
+  %i.g = getelementptr i8, ptr %.val106151, i64 280 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8              ; 3 uses
   %.not.i109 = icmp eq ptr %i.h, null
   br i1 %.not.i109, label %__dev_pm_qos_hide_flags.exit.thread, label %bb.e
@@ -232,12 +233,12 @@ bb.e:                                             ; preds = %bb.d
   br label %__dev_pm_qos_hide_flags.exit
 
 __dev_pm_qos_hide_flags.exit:                     ; preds = %bb.e, %__dev_pm_qos_hide_latency_limit.exit
-  %i.j = phi ptr [ %.val106, %__dev_pm_qos_hide_latency_limit.exit ], [ %.pr.pre, %bb.e ] ; 2 uses
+  %i.j = phi ptr [ %.pr.pre, %bb.e ], [ %.val106, %__dev_pm_qos_hide_latency_limit.exit ] ; 2 uses
   %.not = icmp eq ptr %i.j, null
   br i1 %.not, label %bb.f, label %__dev_pm_qos_hide_flags.exit.thread
 
 __dev_pm_qos_hide_flags.exit.thread:              ; preds = %bb.d, %__dev_pm_qos_hide_flags.exit
-  %i.k = phi ptr [ %i.j, %__dev_pm_qos_hide_flags.exit ], [ %.val106, %bb.d ] ; 9 uses
+  %i.k = phi ptr [ %i.j, %__dev_pm_qos_hide_flags.exit ], [ %.val106151, %bb.d ] ; 9 uses
   %i.l = load ptr, ptr %i.k, align 8              ; 2 uses
   %.not110115 = icmp eq ptr %i.l, %i.k
   br i1 %.not110115, label %._crit_edge, label %.lr.ph

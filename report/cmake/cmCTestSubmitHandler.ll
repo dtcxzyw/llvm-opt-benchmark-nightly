@@ -205,7 +205,7 @@ bb.al:                                            ; preds = %bb.aj
 bb.am:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit, %bb.y
   %i.fk = getelementptr inbounds nuw i8, ptr %0, i64 225
   %i.fl = load i8, ptr %i.fk, align 1, !tbaa !55, !range !84, !noundef !85
-  %i.fm = trunc nuw i8 %i.fl to i1                ; 5 uses
+  %i.fm = trunc nuw i8 %i.fl to i1                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #26
   %i.fn = getelementptr inbounds nuw i8, ptr %0, i64 328
   %i.fo = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 7 uses
@@ -608,7 +608,10 @@ bb.fb:                                            ; preds = %_ZNSt7__cxx1119basi
 bb.fc:                                            ; preds = %bb.gg
   %i.acf = load i64, ptr %i.e, align 8, !tbaa !87
   %i.acg = icmp ult i64 %i.aei, %i.acf
-  br i1 %i.acg, label %bb.fi, label %.loopexit1183, !llvm.loop !361
+  br i1 %i.acg, label %bb.fi, label %..loopexit1183_crit_edge, !llvm.loop !361
+
+..loopexit1183_crit_edge:                         ; preds = %bb.fc
+  br i1 %i.fm, label %.thread1158, label %bb.gh
 
 bb.fd:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_.exit.i, %bb.ev
   %i.ach = landingpad { ptr, i32 }
@@ -1000,12 +1003,11 @@ bb.gf:                                            ; preds = %.body687, %bb.gd
 bb.gg:                                            ; preds = %_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev.exit695
   br i1 %i.agd, label %.thread1158, label %bb.fc, !llvm.loop !361
 
-.loopexit1183:                                    ; preds = %bb.fc, %bb.fb
-  %.255 = phi i1 [ %i.abh, %bb.fb ], [ false, %bb.fc ]
-  %or.cond5 = or i1 %.255, %i.fm
+.loopexit1183:                                    ; preds = %bb.fb
+  %or.cond5 = or i1 %i.abh, %i.fm
   br i1 %or.cond5, label %.thread1158, label %bb.gh
 
-bb.gh:                                            ; preds = %.loopexit1183
+bb.gh:                                            ; preds = %..loopexit1183_crit_edge, %.loopexit1183
   call void @llvm.lifetime.start.p0(ptr nonnull %47) #26
   invoke void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %47)
           to label %bb.gi unwind label %bb.gn
@@ -1143,7 +1145,7 @@ bb.gq:                                            ; preds = %.body710, %bb.gn
   call void @llvm.lifetime.end.p0(ptr nonnull %47) #26
   br label %.loopexit.split-lp1180.loopexit.split-lp
 
-.thread1158:                                      ; preds = %bb.gg, %.loopexit1183
+.thread1158:                                      ; preds = %bb.gg, %..loopexit1183_crit_edge, %.loopexit1183
   call void @llvm.lifetime.start.p0(ptr nonnull %49) #26
   invoke void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %49)
           to label %bb.gr unwind label %bb.hh

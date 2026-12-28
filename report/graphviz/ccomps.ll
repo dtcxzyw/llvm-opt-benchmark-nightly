@@ -202,7 +202,7 @@ bb.a:
   br i1 %.not14, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.b = icmp ne i32 %2, 0                        ; 2 uses
+  %i.b = icmp ne i32 %2, 0                        ; 3 uses
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %projectG.exit.thread, %bb.a
@@ -220,11 +220,13 @@ bb.b:                                             ; preds = %.lr.ph, %projectG.e
 bb.c:                                             ; preds = %bb.b
   %i.h = tail call ptr @agfstnode(ptr noundef nonnull %.015) #21 ; 2 uses
   %.not25.i = icmp eq ptr %i.h, null
-  br i1 %.not25.i, label %._crit_edge.i, label %.lr.ph.i
+  br i1 %.not25.i, label %.._crit_edge_crit_edge.i, label %.lr.ph.i
 
-._crit_edge.i:                                    ; preds = %bb.g, %bb.c
-  %.021.lcssa.i = phi ptr [ null, %bb.c ], [ %.2.i, %bb.g ] ; 2 uses
-  %i.i = icmp eq ptr %.021.lcssa.i, null
+.._crit_edge_crit_edge.i:                         ; preds = %bb.c
+  br i1 %i.b, label %bb.h, label %projectG.exit.thread
+
+._crit_edge.i:                                    ; preds = %bb.g
+  %i.i = icmp eq ptr %.2.i, null
   %or.cond.i = and i1 %i.b, %i.i
   br i1 %or.cond.i, label %bb.h, label %bb.i
 
@@ -251,18 +253,18 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %.lr.ph.i
-  %.2.i = phi ptr [ %.1.i, %bb.f ], [ %.02126.i, %.lr.ph.i ] ; 2 uses
+  %.2.i = phi ptr [ %.1.i, %bb.f ], [ %.02126.i, %.lr.ph.i ] ; 3 uses
   %i.p = tail call ptr @agnxtnode(ptr noundef nonnull %.015, ptr noundef nonnull %.027.i) #21 ; 2 uses
   %.not.i = icmp eq ptr %i.p, null
   br i1 %.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !81
 
-bb.h:                                             ; preds = %._crit_edge.i
+bb.h:                                             ; preds = %._crit_edge.i, %.._crit_edge_crit_edge.i
   %i.q = tail call ptr @agnameof(ptr noundef nonnull %.015) #21
   %i.r = tail call ptr @agsubg(ptr noundef %1, ptr noundef %i.q, i32 noundef 1) #21
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %._crit_edge.i
-  %.3.i = phi ptr [ %i.r, %bb.h ], [ %.021.lcssa.i, %._crit_edge.i ] ; 4 uses
+  %.3.i = phi ptr [ %i.r, %bb.h ], [ %.2.i, %._crit_edge.i ] ; 4 uses
   %.not23.i = icmp eq ptr %.3.i, null
   br i1 %.not23.i, label %projectG.exit.thread, label %bb.j
 
@@ -292,7 +294,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n, %bb.l
   tail call fastcc void @subgInduce(ptr noundef %.015, ptr noundef nonnull %.3.i, i32 noundef %i.w)
   br label %projectG.exit.thread
 
-projectG.exit.thread:                             ; preds = %bb.i, %bb.o, %bb.b
+projectG.exit.thread:                             ; preds = %.._crit_edge_crit_edge.i, %bb.i, %bb.o, %bb.b
   %i.x = tail call ptr @agnxtsubg(ptr noundef nonnull %.015) #21 ; 2 uses
   %.not = icmp eq ptr %i.x, null
   br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !82

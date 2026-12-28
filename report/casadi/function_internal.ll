@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 970
   %i.l = load i8, ptr %i.k, align 2, !tbaa !143, !range !174, !noundef !175
   %i.m = trunc nuw i8 %i.l to i1
-  br i1 %i.m, label %.thread355, label %.thread.a
+  br i1 %i.m, label %.thread355, label %bb.f
 
 .thread355:                                       ; preds = %bb.b, %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 1240 ; 2 uses
@@ -222,8 +222,8 @@ bb.d:                                             ; preds = %bb.a
   tail call void @_ZNK6casadi16FunctionInternal7dump_inExPPKd(ptr noundef nonnull align 8 dereferenceable(1312) %0, i64 noundef %i.r, ptr noundef %1)
   br label %.thread.a
 
-.thread.a:                                        ; preds = %bb.c, %.thread355, %bb.d
-  %56 = phi i64 [ %i.o, %.thread355 ], [ %i.r, %bb.d ], [ 0, %bb.c ] ; 2 uses
+.thread.a:                                        ; preds = %.thread355, %bb.d
+  %56 = phi i64 [ %i.o, %.thread355 ], [ %i.r, %bb.d ] ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 970
   %i.u = load i8, ptr %i.t, align 2, !tbaa !143, !range !174, !noundef !175
   %i.v = trunc nuw i8 %i.u to i1
@@ -235,7 +235,8 @@ bb.e:                                             ; preds = %.thread.a
   tail call void @_ZNK6casadi16FunctionInternal4dumpEv(ptr noundef nonnull align 8 dereferenceable(1312) %0)
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.e, %.thread.a
+bb.f:                                             ; preds = %bb.c, %bb.e, %.thread.a
+  %57 = phi i64 [ %56, %.thread.a ], [ 0, %bb.e ], [ 0, %bb.c ]
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 952
   %i.y = load i8, ptr %i.x, align 8, !tbaa !137, !range !174, !noundef !175
   %i.z = trunc nuw i8 %i.y to i1
@@ -638,7 +639,7 @@ bb.cr:                                            ; preds = %bb.cq, %bb.cp
   br i1 %i.lk, label %bb.cs, label %bb.ct
 
 bb.cs:                                            ; preds = %bb.cr
-  tail call void @_ZNK6casadi16FunctionInternal8dump_outExPPd(ptr noundef nonnull align 8 dereferenceable(1312) %0, i64 noundef %56, ptr noundef %2)
+  tail call void @_ZNK6casadi16FunctionInternal8dump_outExPPd(ptr noundef nonnull align 8 dereferenceable(1312) %0, i64 noundef %57, ptr noundef %2)
   br label %bb.ct
 
 bb.ct:                                            ; preds = %bb.cs, %bb.cr

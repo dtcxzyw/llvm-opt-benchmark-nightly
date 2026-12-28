@@ -204,7 +204,7 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.ch, label %.lr.ph.i, label %.loopexit.i, !llvm.loop !13
 
 .loopexit.i:                                      ; preds = %.lr.ph.i, %bb.p, %bb.o
-  %.2.i = phi i32 [ 16, %bb.o ], [ 18, %bb.p ], [ %i.cg, %.lr.ph.i ] ; 3 uses
+  %.2.i = phi i32 [ 16, %bb.o ], [ 18, %bb.p ], [ %i.cg, %.lr.ph.i ] ; 4 uses
   %i.ci = tail call ptr @tvb_new_subset_remaining(ptr noundef %0, i32 noundef %.2.i) ; 2 uses
   %i.cj = icmp ne ptr %.2.i.i, null               ; 2 uses
   %i.ck = load ptr, ptr %i.a, align 8             ; 2 uses
@@ -266,23 +266,25 @@ bb.x:                                             ; preds = %bb.w
   %i.de = getelementptr i8, ptr %.4.i.i, i64 8
   %i.df = load ptr, ptr %i.de, align 8
   tail call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.da, ptr noundef @.str.594, ptr noundef %i.df)
-  br label %bb.y
+  %4 = tail call i32 @tvb_reported_length_remaining(ptr noundef %0, i32 noundef %.2.i)
+  %.not147.i = icmp eq i32 %4, 0
+  br i1 %.not147.i, label %dissect_aim_newconn.exit, label %bb.z
 
-bb.y:                                             ; preds = %bb.x, %bb.v
-  %.0.i57 = phi ptr [ null, %bb.v ], [ %i.dc, %bb.x ]
+bb.y:                                             ; preds = %bb.v
   %i.dg = tail call i32 @tvb_reported_length_remaining(ptr noundef %0, i32 noundef %.2.i)
   %i.dh = icmp ne i32 %i.dg, 0
   %or.cond7.i = and i1 %i.be, %i.dh
   br i1 %or.cond7.i, label %bb.z, label %dissect_aim_newconn.exit
 
-bb.z:                                             ; preds = %bb.y
+bb.z:                                             ; preds = %bb.y, %bb.x
+  %.0143.i = phi ptr [ %i.dc, %bb.x ], [ null, %bb.y ]
   %i.di = getelementptr i8, ptr %.4.i.i, i64 16
   %i.dj = load ptr, ptr %i.di, align 8            ; 2 uses
   %.not124.i = icmp eq ptr %i.dj, null
   br i1 %.not124.i, label %dissect_aim_newconn.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
-  %i.dk = tail call i32 %i.dj(ptr noundef %i.ci, ptr noundef %1, ptr noundef %.0.i57), !inline_history !14 ; 0 uses
+  %i.dk = tail call i32 %i.dj(ptr noundef %i.ci, ptr noundef %1, ptr noundef %.0143.i), !inline_history !14 ; 0 uses
   br label %dissect_aim_newconn.exit
 
 bb.ab:                                            ; preds = %bb.c
@@ -335,7 +337,7 @@ bb.ah:                                            ; preds = %bb.ag
   %i.dx = tail call ptr @proto_tree_add_item(ptr noundef %.0, i32 noundef %i.dw, ptr noundef %0, i32 noundef 6, i32 noundef -1, i32 noundef 0) ; 0 uses
   br label %dissect_aim_newconn.exit
 
-dissect_aim_newconn.exit:                         ; preds = %.lr.ph.i.i61, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %.thread129.i, %bb.f, %dissect_aim_tlv_sequence.exit.i
+dissect_aim_newconn.exit:                         ; preds = %.lr.ph.i.i61, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %.thread129.i, %bb.f, %dissect_aim_tlv_sequence.exit.i
   %i.dy = tail call i32 @tvb_reported_length(ptr noundef %0)
   ret i32 %i.dy
 }

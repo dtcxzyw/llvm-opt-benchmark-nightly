@@ -204,7 +204,7 @@ bb.a:
   %i.d = alloca [32 x i8], align 8                ; 4 uses
   %.sroa.514 = alloca [31 x i8], align 1          ; 5 uses
   %.sroa.5 = alloca [31 x i8], align 1            ; 4 uses
-  %i.e = alloca [64 x i8], align 8                ; 11 uses
+  %i.e = alloca [64 x i8], align 8                ; 12 uses
   %i.f = alloca [48 x i8], align 8                ; 7 uses
   %.sroa.66 = alloca [24 x i8], align 8           ; 7 uses
   %.sroa.6 = alloca [24 x i8], align 8            ; 7 uses
@@ -380,8 +380,8 @@ bb.r:                                             ; preds = %bb.p
   call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #20
   unreachable
 
-.body:                                            ; preds = %bb.w, %bb.s, %bb.n
-  %.pn = phi { ptr, i32 } [ %i.ad, %bb.n ], [ %i.am, %bb.w ], [ %i.ai, %bb.s ] ; 2 uses
+.body:                                            ; preds = %bb.s, %bb.n
+  %.pn = phi { ptr, i32 } [ %i.ad, %bb.n ], [ %i.ai, %bb.s ] ; 2 uses
   %i.ag = load i8, ptr %i.e, align 8, !range !651, !noundef !7
   %i.ah = icmp ne i8 %i.ag, -1
   %or.cond = and i1 %or.cond38.not, %i.ah
@@ -421,9 +421,14 @@ bb.v:                                             ; preds = %bb.l
 
 bb.w:                                             ; preds = %bb.v
   %i.am = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtNtNtCsl6EuCK7xub1_5insta7content4yaml8vendored4yaml4YamlENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBV_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g)
-          to label %.body unwind label %bb.y
+          to label %..body_crit_edge unwind label %bb.y
+
+..body_crit_edge:                                 ; preds = %bb.w
+  %5 = load i8, ptr %i.e, align 8, !range !651, !noundef !7
+  %.not56 = icmp eq i8 %5, -1
+  br i1 %.not56, label %.body.thread, label %bb.af
 
 bb.x:                                             ; preds = %bb.v
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtNtNtCsl6EuCK7xub1_5insta7content4yaml8vendored4yaml4YamlENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBV_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g)
@@ -465,8 +470,8 @@ bb.ac:                                            ; preds = %bb.ae, %bb.ab, %bb.
 bb.ad:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtNtCsl6EuCK7xub1_5insta7content4yaml8vendored4yaml4YamlEEB17_.exit, %_RNCNvNtNtCsl6EuCK7xub1_5insta7content4yaml9parse_str0B7_.exit
   ret void
 
-.body.thread:                                     ; preds = %bb.p, %bb.af, %.body
-  %.pn53 = phi { ptr, i32 } [ %.pn, %.body ], [ %.pn, %bb.af ], [ %i.ae, %bb.p ] ; 2 uses
+.body.thread:                                     ; preds = %bb.p, %..body_crit_edge, %bb.af, %.body
+  %.pn53 = phi { ptr, i32 } [ %i.am, %..body_crit_edge ], [ %.pn55, %bb.af ], [ %.pn, %.body ], [ %i.ae, %bb.p ] ; 2 uses
   %i.at = load i8, ptr %i.ac, align 8, !range !651, !alias.scope !654, !noundef !7
   %i.au = icmp eq i8 %i.at, -1
   br i1 %i.au, label %common.resume, label %bb.ae
@@ -475,7 +480,8 @@ bb.ae:                                            ; preds = %.body.thread
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtNtCsl6EuCK7xub1_5insta7content4yaml8vendored4yaml4YamlEBL_(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.ac)
           to label %common.resume unwind label %bb.ac
 
-bb.af:                                            ; preds = %.body
+bb.af:                                            ; preds = %..body_crit_edge, %.body
+  %.pn55 = phi { ptr, i32 } [ %i.am, %..body_crit_edge ], [ %.pn, %.body ]
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtNtCsl6EuCK7xub1_5insta7content4yaml8vendored4yaml4YamlEBL_(ptr noalias noundef align 8 dereferenceable(32) %i.e) #23
           to label %.body.thread unwind label %bb.ac
 }

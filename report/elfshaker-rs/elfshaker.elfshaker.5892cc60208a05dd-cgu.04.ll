@@ -205,9 +205,13 @@ bb.i:                                             ; preds = %.lr.ph.i
   %i.ca = zext i1 %i.bz to i8
   br label %.preheader80.1.i
 
-._crit_edge.i:                                    ; preds = %bb.j, %.preheader.i
-  %.sroa.014.3.lcssa.i = phi i8 [ %.sroa.014.0.lcssa.i, %.preheader.i ], [ %.sroa.014.4.i, %bb.j ] ; 2 uses
-  %.lcssa.i = phi i1 [ %i.ad, %.preheader.i ], [ %4, %bb.j ]
+._crit_edge.i.loopexit.split.loop.exit3:          ; preds = %bb.j
+  %3 = zext i1 %5 to i8
+  br label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %.lr.ph88._crit_edge.i, %._crit_edge.i.loopexit.split.loop.exit3, %.preheader.i
+  %.sroa.014.3.lcssa.i = phi i8 [ %.sroa.014.0.lcssa.i, %.preheader.i ], [ %3, %._crit_edge.i.loopexit.split.loop.exit3 ], [ 0, %.lr.ph88._crit_edge.i ] ; 2 uses
+  %.lcssa.i = phi i1 [ %i.ad, %.preheader.i ], [ %5, %._crit_edge.i.loopexit.split.loop.exit3 ], [ false, %.lr.ph88._crit_edge.i ]
   %i.cb = add i64 %2, -17                         ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %1, i64 %i.cb ; 2 uses
   %.sroa.0.0.copyload.i56.i = load <16 x i8>, ptr %i.cc, align 1, !alias.scope !421, !noalias !424
@@ -220,8 +224,8 @@ bb.i:                                             ; preds = %.lr.ph.i
   %i.ci = icmp eq i16 %i.ch, 0
   br i1 %i.ci, label %bb.l, label %bb.m
 
-.lr.ph88.i:                                       ; preds = %.preheader.i, %bb.j
-  %.sroa.06.187.i = phi i64 [ %3, %bb.j ], [ %.sroa.06.0.lcssa.i, %.preheader.i ] ; 4 uses
+.lr.ph88.i:                                       ; preds = %.preheader.i, %bb.k
+  %.sroa.06.187.i = phi i64 [ %.sroa.06.187.be.i, %bb.k ], [ %.sroa.06.0.lcssa.i, %.preheader.i ] ; 5 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.06.187.i ; 2 uses
   %.sroa.0.0.copyload.i58.i = load <16 x i8>, ptr %i.cj, align 1, !alias.scope !421, !noalias !425
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 1
@@ -231,21 +235,23 @@ bb.i:                                             ; preds = %.lr.ph.i
   %i.cn = and <16 x i1> %i.cl, %i.cm
   %i.co = bitcast <16 x i1> %i.cn to i16          ; 2 uses
   %i.cp = icmp eq i16 %i.co, 0
-  br i1 %i.cp, label %bb.j, label %bb.k
+  br i1 %i.cp, label %.lr.ph88._crit_edge.i, label %bb.j
 
-bb.j:                                             ; preds = %bb.k, %.lr.ph88.i
-  %.sroa.014.4.i = phi i8 [ 0, %.lr.ph88.i ], [ %6, %bb.k ] ; 2 uses
-  %3 = add i64 %.sroa.06.187.i, 16
+.lr.ph88._crit_edge.i:                            ; preds = %.lr.ph88.i
+  %4 = add i64 %.sroa.06.187.i, 33
+  %.not.i = icmp ult i64 %4, %2
+  br i1 %.not.i, label %bb.k, label %._crit_edge.i
+
+bb.j:                                             ; preds = %.lr.ph88.i
+  %5 = call fastcc noundef zeroext i1 @_RNCNvNtNtCs3oUPovFnLWP_4core3str7pattern13simd_containss0_0Cs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, i64 noundef %.sroa.06.187.i, i16 noundef %i.co, i1 noundef zeroext false) #30 ; 3 uses
   %i.cq = add i64 %.sroa.06.187.i, 33
   %i.cr = icmp uge i64 %i.cq, %2
-  %4 = trunc nuw i8 %.sroa.014.4.i to i1          ; 2 uses
-  %or.cond3.i = or i1 %i.cr, %4
-  br i1 %or.cond3.i, label %._crit_edge.i, label %.lr.ph88.i
+  %or.cond3.i = or i1 %i.cr, %5
+  br i1 %or.cond3.i, label %._crit_edge.i.loopexit.split.loop.exit3, label %bb.k
 
-bb.k:                                             ; preds = %.lr.ph88.i
-  %5 = call fastcc noundef zeroext i1 @_RNCNvNtNtCs3oUPovFnLWP_4core3str7pattern13simd_containss0_0Cs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, i64 noundef %.sroa.06.187.i, i16 noundef %i.co, i1 noundef zeroext false) #30
-  %6 = zext i1 %5 to i8
-  br label %bb.j
+bb.k:                                             ; preds = %bb.j, %.lr.ph88._crit_edge.i
+  %.sroa.06.187.be.i = add i64 %.sroa.06.187.i, 16
+  br label %.lr.ph88.i
 
 bb.l:                                             ; preds = %bb.m, %._crit_edge.i
   %.sroa.014.5.i = phi i8 [ %.sroa.014.3.lcssa.i, %._crit_edge.i ], [ %i.cv, %bb.m ]

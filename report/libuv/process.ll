@@ -204,7 +204,7 @@ bb.an:                                            ; preds = %bb.aj, %.lr.ph
   br i1 %exitcond.not, label %.lr.ph143, label %.lr.ph, !llvm.loop !12
 
 .lr.ph143:                                        ; preds = %bb.an, %bb.bd
-  %.1142 = phi i32 [ %i.cy, %bb.bd ], [ 0, %bb.an ] ; 12 uses
+  %.1142 = phi i32 [ %i.cy, %bb.bd ], [ 0, %bb.an ] ; 14 uses
   %i.bl = sext i32 %.1142 to i64
   %i.bm = getelementptr inbounds [8 x i8], ptr %2, i64 %i.bl
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 4
@@ -257,7 +257,11 @@ bb.at:                                            ; preds = %bb.ap
 bb.au:                                            ; preds = %.thread
   %i.cf = tail call i32 @uv__cloexec(i32 noundef %.1142, i32 noundef 0) #12 ; 2 uses
   %.not90 = icmp eq i32 %i.cf, 0
-  br i1 %.not90, label %.thread121, label %bb.av
+  br i1 %.not90, label %..thread121_crit_edge, label %bb.av
+
+..thread121_crit_edge:                            ; preds = %bb.au
+  %5 = icmp samesign ult i32 %.1142, 3
+  br i1 %5, label %bb.bc, label %.thread121.thread
 
 bb.av:                                            ; preds = %bb.au
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
@@ -280,9 +284,9 @@ bb.ax:                                            ; preds = %bb.aw
   unreachable
 
 bb.ay:                                            ; preds = %.thread, %bb.at
-  %.0115 = phi i32 [ -1, %.thread ], [ %i.bu, %bb.at ]
+  %.0115 = phi i32 [ -1, %.thread ], [ %i.bu, %bb.at ] ; 2 uses
   %.071111 = phi i32 [ %i.bo, %.thread ], [ %i.bu, %bb.at ]
-  %i.cl = tail call i32 @dup2(i32 noundef %.071111, i32 noundef %.1142) #12 ; 2 uses
+  %i.cl = tail call i32 @dup2(i32 noundef %.071111, i32 noundef %.1142) #12 ; 4 uses
   %i.cm = icmp eq i32 %i.cl, -1
   br i1 %i.cm, label %bb.az, label %.thread121
 
@@ -308,21 +312,20 @@ bb.bb:                                            ; preds = %bb.ba
   tail call void @_exit(i32 noundef 127) #14
   unreachable
 
-.thread121:                                       ; preds = %bb.au, %bb.ay
-  %.2124 = phi i32 [ %i.cl, %bb.ay ], [ %.1142, %bb.au ] ; 4 uses
-  %.0113 = phi i32 [ %.0115, %bb.ay ], [ -1, %bb.au ] ; 2 uses
-  %i.cu = icmp slt i32 %.2124, 3
-  %i.cv = icmp eq i32 %.0113, -1
-  %or.cond3 = and i1 %i.cu, %i.cv
+.thread121:                                       ; preds = %bb.ay
+  %i.cu = icmp slt i32 %i.cl, 3
+  %i.cv = icmp eq i32 %.0115, -1
+  %or.cond3 = and i1 %i.cv, %i.cu
   br i1 %or.cond3, label %bb.bc, label %.thread121.thread
 
-bb.bc:                                            ; preds = %.thread121
-  %i.cw = tail call i32 @uv__nonblock_fcntl(i32 noundef %.2124, i32 noundef 0) #12 ; 0 uses
+bb.bc:                                            ; preds = %..thread121_crit_edge, %.thread121
+  %.2124140 = phi i32 [ %.1142, %..thread121_crit_edge ], [ %i.cl, %.thread121 ] ; 2 uses
+  %i.cw = tail call i32 @uv__nonblock_fcntl(i32 noundef %.2124140, i32 noundef 0) #12 ; 0 uses
   br label %.thread121.thread
 
-.thread121.thread:                                ; preds = %bb.at, %bb.bc, %.thread121
-  %.0113130 = phi i32 [ %.0113, %.thread121 ], [ -1, %bb.bc ], [ %.1142, %bb.at ] ; 2 uses
-  %.2124129 = phi i32 [ %.2124, %.thread121 ], [ %.2124, %bb.bc ], [ %.1142, %bb.at ] ; 2 uses
+.thread121.thread:                                ; preds = %bb.at, %..thread121_crit_edge, %bb.bc, %.thread121
+  %.0113130 = phi i32 [ %.0115, %.thread121 ], [ -1, %bb.bc ], [ -1, %..thread121_crit_edge ], [ %.1142, %bb.at ] ; 2 uses
+  %.2124129 = phi i32 [ %i.cl, %.thread121 ], [ %.2124140, %bb.bc ], [ %.1142, %..thread121_crit_edge ], [ %.1142, %bb.at ] ; 2 uses
   %.not91 = icmp slt i32 %.0113130, %1
   br i1 %.not91, label %bb.bd, label %.thread131
 

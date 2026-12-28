@@ -204,13 +204,17 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.g = and i64 %i.a, 4294967295
   %i.h = zext nneg i32 %i.d to i64
+  br label %.outer
+
+.outer:                                           ; preds = %bb.c, %.lr.ph
+  %indvars.iv.ph = phi i64 [ %indvars.iv.next, %bb.c ], [ %i.h, %.lr.ph ]
+  %.01419.ph = phi i32 [ %i.u, %bb.c ], [ 0, %.lr.ph ] ; 2 uses
+  %2 = load ptr, ptr %i.f, align 8, !tbaa !19
   br label %bb.b
 
-bb.b:                                             ; preds = %.lr.ph, %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread
-  %indvars.iv = phi i64 [ %i.h, %.lr.ph ], [ %indvars.iv.next, %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread ] ; 4 uses
-  %.01419 = phi i32 [ 0, %.lr.ph ], [ %.1, %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread ] ; 3 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 3 uses
-  %2 = load ptr, ptr %i.f, align 8, !tbaa !19
+bb.b:                                             ; preds = %.outer, %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm
+  %indvars.iv = phi i64 [ %indvars.iv.next, %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm ], [ %indvars.iv.ph, %.outer ] ; 5 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 4 uses
   %i.i = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %indvars.iv.next ; 2 uses
   %i.j = load i32, ptr %i.i, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 8
@@ -224,15 +228,19 @@ bb.b:                                             ; preds = %.lr.ph, %FLAC__meta
   %i.r = trunc i64 %i.q to i32
   %i.s = icmp eq i32 %i.b, %i.r
   %or.cond.i = and i1 %.not.i, %i.s
-  br i1 %or.cond.i, label %FLAC__metadata_object_vorbiscomment_entry_matches.exit, label %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread
+  br i1 %or.cond.i, label %FLAC__metadata_object_vorbiscomment_entry_matches.exit, label %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm
 
 FLAC__metadata_object_vorbiscomment_entry_matches.exit: ; preds = %bb.b
   %i.t = tail call i32 @strncasecmp(ptr noundef nonnull readonly %1, ptr noundef %i.l, i64 noundef %i.g) #29
   %.not = icmp eq i32 %i.t, 0
-  br i1 %.not, label %bb.c, label %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread
+  br i1 %.not, label %bb.c, label %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm
+
+FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm: ; preds = %bb.b, %FLAC__metadata_object_vorbiscomment_entry_matches.exit
+  %3 = icmp samesign ugt i64 %indvars.iv, 1
+  br i1 %3, label %bb.b, label %._crit_edge, !llvm.loop !111
 
 bb.c:                                             ; preds = %FLAC__metadata_object_vorbiscomment_entry_matches.exit
-  %i.u = add i32 %.01419, 1
+  %i.u = add i32 %.01419.ph, 1                    ; 2 uses
   tail call void @free(ptr noundef %i.l) #31
   %i.v = load ptr, ptr %i.f, align 8, !tbaa !37   ; 2 uses
   %i.w = getelementptr inbounds nuw [16 x i8], ptr %i.v, i64 %indvars.iv.next
@@ -252,22 +260,18 @@ bb.c:                                             ; preds = %FLAC__metadata_obje
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   store ptr null, ptr %i.ai, align 8, !tbaa !22
   %i.aj = tail call range(i32 0, 2) i32 @FLAC__metadata_object_vorbiscomment_resize_comments(ptr noundef nonnull %0, i32 noundef %i.af)
-  %i.ak = icmp ne i32 %i.aj, 0
-  br label %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread
+  %.fr = freeze i32 %i.aj
+  %i.ak = icmp ne i32 %.fr, 0                     ; 2 uses
+  %4 = icmp samesign ugt i64 %indvars.iv, 1
+  %5 = and i1 %i.ak, %4
+  br i1 %5, label %.outer, label %._crit_edge.loopexit, !llvm.loop !111
 
-FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread: ; preds = %bb.b, %FLAC__metadata_object_vorbiscomment_entry_matches.exit, %bb.c
-  %.116 = phi i1 [ %i.ak, %bb.c ], [ true, %FLAC__metadata_object_vorbiscomment_entry_matches.exit ], [ true, %bb.b ] ; 2 uses
-  %.1 = phi i32 [ %i.u, %bb.c ], [ %.01419, %FLAC__metadata_object_vorbiscomment_entry_matches.exit ], [ %.01419, %bb.b ] ; 2 uses
-  %3 = icmp samesign ugt i64 %indvars.iv, 1
-  %4 = and i1 %.116, %3
-  br i1 %4, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !111
-
-._crit_edge.loopexit:                             ; preds = %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread
-  %i.al = select i1 %.116, i32 %.1, i32 -1
+._crit_edge.loopexit:                             ; preds = %bb.c
+  %i.al = select i1 %i.ak, i32 %i.u, i32 -1
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
-  %.lcssa = phi i32 [ 0, %bb.a ], [ %i.al, %._crit_edge.loopexit ]
+._crit_edge:                                      ; preds = %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm, %._crit_edge.loopexit, %bb.a
+  %.lcssa = phi i32 [ 0, %bb.a ], [ %i.al, %._crit_edge.loopexit ], [ %.01419.ph, %FLAC__metadata_object_vorbiscomment_entry_matches.exit.thread.thr_comm ]
   ret i32 %.lcssa
 }
 

@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p
   br label %.body
 
 .body:                                            ; preds = %.thread301, %bb.fp, %bb.fo, %bb.fq, %bb.q, %bb.p, %bb.fr, %bb.fn, %bb.h
-  %.pn90.pn.pn = phi { ptr, i32 } [ %i.at, %bb.p ], [ %.pn90.pn307, %bb.fn ], [ %.pn90.pn, %bb.fr ], [ %.pn90.pn307, %bb.fp ], [ %.pn90.pn307, %bb.fo ], [ %i.ag, %bb.h ], [ %.pn90, %.thread301 ], [ %i.at, %bb.q ], [ %.pn90.pn307, %bb.fq ]
+  %.pn90.pn.pn = phi { ptr, i32 } [ %i.at, %bb.p ], [ %.pn90.pn, %bb.fn ], [ %.pn90.pn, %bb.fr ], [ %.pn90.pn307313, %bb.fp ], [ %.pn90, %.thread301 ], [ %i.ag, %bb.h ], [ %.pn90.pn307313, %bb.fo ], [ %i.at, %bb.q ], [ %.pn90.pn307313, %bb.fq ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
   br label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5XgW7KoffLW_12opendal_core3raw3oio5entry5EntryEBJ_.exit217
 
@@ -215,7 +215,7 @@ _RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNCNvXs1_NtNtNtNtCs5XgW7KoffLW_12opendal_
   br i1 %.not76, label %bb.r, label %bb.ap
 
 bb.r:                                             ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNCNvXs1_NtNtNtNtCs5XgW7KoffLW_12opendal_core3raw3oio4list3apiINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtBJ_7ListDynEL_ENtBJ_4List4next0EBR_.exit
-  %i.ba = getelementptr inbounds nuw i8, ptr %i.h, i64 8
+  %i.ba = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 2 uses
   %i.bb = load i64, ptr %i.ba, align 8, !range !19, !noundef !13
   %i.bc = trunc nuw i64 %i.bb to i1               ; 2 uses
   br i1 %i.bc, label %bb.y, label %bb.s
@@ -275,8 +275,7 @@ _RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_6option6OptionTIBC_NtNtNtNtCs5Xg
   br label %bb.bc
 
 bb.x:                                             ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5XgW7KoffLW_12opendal_core3raw3oio5entry5EntryEBJ_.exit180, %bb.w
-  %.pn90.pn = phi { ptr, i32 } [ %i.bt, %bb.w ], [ %.pn83.pn, %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5XgW7KoffLW_12opendal_core3raw3oio5entry5EntryEBJ_.exit180 ] ; 2 uses
-  %.sroa.025.0 = xor i1 %i.bc, true
+  %.pn90.pn = phi { ptr, i32 } [ %i.bt, %bb.w ], [ %.pn83.pn, %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5XgW7KoffLW_12opendal_core3raw3oio5entry5EntryEBJ_.exit180 ] ; 3 uses
   %i.bu = load i64, ptr %i.h, align 8, !range !18, !noundef !13
   %i.bv = icmp eq i64 %i.bu, -1
   br i1 %i.bv, label %bb.fn, label %bb.fr
@@ -286,7 +285,11 @@ bb.x:                                             ; preds = %_RINvNtCsgxBkk5gSRh
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   %i.bw = load i64, ptr %i.h, align 8, !range !18, !noundef !13
   %i.bx = icmp eq i64 %i.bw, -1
-  br i1 %i.bx, label %bb.fn, label %.body
+  %3 = getelementptr inbounds nuw i8, ptr %i.h, i64 8
+  %4 = load i64, ptr %3, align 8, !range !19
+  %5 = icmp ne i64 %4, 0
+  %or.cond = select i1 %i.bx, i1 %5, i1 false
+  br i1 %or.cond, label %bb.fo, label %.body
 
 bb.y:                                             ; preds = %bb.r
   %i.by = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
@@ -689,16 +692,14 @@ bb.fm:                                            ; preds = %bb.ax, %bb.au
   invoke fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs5XgW7KoffLW_12opendal_core5types5error5ErrorEBH_(ptr noalias nofree noundef align 8 dereferenceable(88) %i.f) #24
           to label %.thread301 unwind label %bb.ao
 
-bb.fn:                                            ; preds = %.thread301, %bb.x
-  %.pn90.pn307 = phi { ptr, i32 } [ %.pn90, %.thread301 ], [ %.pn90.pn, %bb.x ] ; 4 uses
-  %.sroa.025.0306 = phi i1 [ true, %.thread301 ], [ %.sroa.025.0, %bb.x ]
-  %3 = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %i.mw = load i64, ptr %3, align 8, !range !19, !noundef !13
-  %4 = icmp ne i64 %i.mw, 0
-  %or.cond5 = and i1 %.sroa.025.0306, %4
-  br i1 %or.cond5, label %bb.fo, label %.body
+bb.fn:                                            ; preds = %bb.x
+  %i.mw = load i64, ptr %i.ba, align 8, !range !19, !noundef !13
+  %6 = icmp eq i64 %i.mw, 0
+  %or.cond5.not = or i1 %6, %i.bc
+  br i1 %or.cond5.not, label %.body, label %bb.fo
 
-bb.fo:                                            ; preds = %bb.fn
+bb.fo:                                            ; preds = %.thread301, %bb.fn
+  %.pn90.pn307313 = phi { ptr, i32 } [ %.pn90, %.thread301 ], [ %.pn90.pn, %bb.fn ] ; 3 uses
   %i.mx = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1447)
   call void @llvm.experimental.noalias.scope.decl(metadata !1448)

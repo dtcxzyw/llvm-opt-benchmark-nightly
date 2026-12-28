@@ -204,7 +204,7 @@ bb.p:                                             ; preds = %_ZNSt12__shared_ptr
   %i.aq = add nuw nsw i64 %i.e, 1                 ; 3 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !86 ; 4 uses
-  %i.at = load ptr, ptr %4, align 8, !tbaa !84    ; 5 uses
+  %i.at = load ptr, ptr %4, align 8, !tbaa !84    ; 6 uses
   %i.au = ptrtoint ptr %i.as to i64
   %i.av = ptrtoint ptr %i.at to i64
   %i.aw = sub i64 %i.au, %i.av
@@ -233,26 +233,29 @@ bb.s:                                             ; preds = %bb.r
 
 _ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.s
   store ptr %i.ba, ptr %i.ar, align 8, !tbaa !86
-  br label %_ZNSt6vectorIlSaIlEE6resizeEm.exit
+  %.not125 = icmp eq ptr %i.at, null
+  br i1 %.not125, label %bb.t, label %_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55, !prof !50
 
-_ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i, %bb.s, %bb.r
-  %12 = phi ptr [ %.pre117, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.ba, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %i.as, %bb.s ], [ %i.as, %bb.r ] ; 2 uses
-  %13 = phi ptr [ %.pre, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.at, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %i.at, %bb.s ], [ %i.at, %bb.r ] ; 3 uses
+_ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge, %bb.s, %bb.r
+  %12 = phi ptr [ %.pre117, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.as, %bb.r ], [ %i.as, %bb.s ] ; 2 uses
+  %13 = phi ptr [ %.pre, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.at, %bb.r ], [ %i.at, %bb.s ] ; 2 uses
   %i.bb = icmp ne ptr %13, null
   %i.bc = icmp eq ptr %12, null
   %i.bd = or i1 %i.bb, %i.bc
   br i1 %i.bd, label %_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55, label %bb.t, !prof !51
 
-bb.t:                                             ; preds = %_ZNSt6vectorIlSaIlEE6resizeEm.exit
+bb.t:                                             ; preds = %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i, %_ZNSt6vectorIlSaIlEE6resizeEm.exit
   call void @_ZSt9terminatev() #27
   unreachable
 
-_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55: ; preds = %_ZNSt6vectorIlSaIlEE6resizeEm.exit
-  %i.be = ptrtoint ptr %13 to i64
-  %i.bf = ptrtoint ptr %12 to i64
+_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55: ; preds = %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i, %_ZNSt6vectorIlSaIlEE6resizeEm.exit
+  %14 = phi ptr [ %i.at, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %13, %_ZNSt6vectorIlSaIlEE6resizeEm.exit ] ; 2 uses
+  %15 = phi ptr [ %i.ba, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %12, %_ZNSt6vectorIlSaIlEE6resizeEm.exit ]
+  %i.be = ptrtoint ptr %14 to i64
+  %i.bf = ptrtoint ptr %15 to i64
   %i.bg = sub i64 %i.bf, %i.be
   %i.bh = ashr exact i64 %i.bg, 3
-  invoke void @_ZN7xgboost10collective6detail16AllgatherVOffsetENS_6common4SpanIKlLm18446744073709551615EEENS3_IlLm18446744073709551615EEE(i64 %i.e, ptr nonnull %i.g, i64 %i.bh, ptr %13)
+  invoke void @_ZN7xgboost10collective6detail16AllgatherVOffsetENS_6common4SpanIKlLm18446744073709551615EEENS3_IlLm18446744073709551615EEE(i64 %i.e, ptr nonnull %i.g, i64 %i.bh, ptr %14)
           to label %.lr.ph.i.preheader unwind label %bb.am
 
 .lr.ph.i.preheader:                               ; preds = %_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55
@@ -646,7 +649,7 @@ bb.p:                                             ; preds = %_ZNSt12__shared_ptr
   %i.ap = add nuw nsw i64 %i.e, 1                 ; 3 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !86 ; 4 uses
-  %i.as = load ptr, ptr %4, align 8, !tbaa !84    ; 5 uses
+  %i.as = load ptr, ptr %4, align 8, !tbaa !84    ; 6 uses
   %i.at = ptrtoint ptr %i.ar to i64
   %i.au = ptrtoint ptr %i.as to i64
   %i.av = sub i64 %i.at, %i.au
@@ -675,26 +678,29 @@ bb.s:                                             ; preds = %bb.r
 
 _ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.s
   store ptr %i.az, ptr %i.aq, align 8, !tbaa !86
-  br label %_ZNSt6vectorIlSaIlEE6resizeEm.exit
+  %.not124 = icmp eq ptr %i.as, null
+  br i1 %.not124, label %bb.t, label %_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55, !prof !50
 
-_ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i, %bb.s, %bb.r
-  %12 = phi ptr [ %.pre116, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.az, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %i.ar, %bb.s ], [ %i.ar, %bb.r ] ; 2 uses
-  %13 = phi ptr [ %.pre, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.as, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %i.as, %bb.s ], [ %i.as, %bb.r ] ; 3 uses
+_ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge, %bb.s, %bb.r
+  %12 = phi ptr [ %.pre116, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.ar, %bb.r ], [ %i.ar, %bb.s ] ; 2 uses
+  %13 = phi ptr [ %.pre, %._ZNSt6vectorIlSaIlEE6resizeEm.exit_crit_edge ], [ %i.as, %bb.r ], [ %i.as, %bb.s ] ; 2 uses
   %i.ba = icmp ne ptr %13, null
   %i.bb = icmp eq ptr %12, null
   %i.bc = or i1 %i.ba, %i.bb
   br i1 %i.bc, label %_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55, label %bb.t, !prof !51
 
-bb.t:                                             ; preds = %_ZNSt6vectorIlSaIlEE6resizeEm.exit
+bb.t:                                             ; preds = %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i, %_ZNSt6vectorIlSaIlEE6resizeEm.exit
   call void @_ZSt9terminatev() #27
   unreachable
 
-_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55: ; preds = %_ZNSt6vectorIlSaIlEE6resizeEm.exit
-  %i.bd = ptrtoint ptr %13 to i64
-  %i.be = ptrtoint ptr %12 to i64
+_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55: ; preds = %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i, %_ZNSt6vectorIlSaIlEE6resizeEm.exit
+  %14 = phi ptr [ %i.as, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %13, %_ZNSt6vectorIlSaIlEE6resizeEm.exit ] ; 2 uses
+  %15 = phi ptr [ %i.az, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ], [ %12, %_ZNSt6vectorIlSaIlEE6resizeEm.exit ]
+  %i.bd = ptrtoint ptr %14 to i64
+  %i.be = ptrtoint ptr %15 to i64
   %i.bf = sub i64 %i.be, %i.bd
   %i.bg = ashr exact i64 %i.bf, 3
-  invoke void @_ZN7xgboost10collective6detail16AllgatherVOffsetENS_6common4SpanIKlLm18446744073709551615EEENS3_IlLm18446744073709551615EEE(i64 %i.e, ptr nonnull %i.g, i64 %i.bg, ptr %13)
+  invoke void @_ZN7xgboost10collective6detail16AllgatherVOffsetENS_6common4SpanIKlLm18446744073709551615EEENS3_IlLm18446744073709551615EEE(i64 %i.e, ptr nonnull %i.g, i64 %i.bg, ptr %14)
           to label %.lr.ph.i.preheader unwind label %bb.am
 
 .lr.ph.i.preheader:                               ; preds = %_ZN7xgboost6common4SpanIlLm18446744073709551615EEC2EPlm.exit55

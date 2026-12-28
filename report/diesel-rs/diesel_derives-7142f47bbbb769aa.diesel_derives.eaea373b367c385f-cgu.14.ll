@@ -202,9 +202,9 @@ bb.a:
   invoke void @_RNvMNtCskarGseaywcB_14diesel_derives5fieldNtB2_5Field11column_name(ptr nonnull sret([32 x i8]) align 8 %i.r, ptr align 8 %1)
           to label %bb.d unwind label %bb.c
 
-bb.b:                                             ; preds = %bb.m, %bb.h, %bb.c
-  %.pn14 = phi { ptr, i32 } [ %i.ab, %bb.c ], [ %i.af, %bb.h ], [ %.pn9.pn.pn.pn, %bb.m ]
-  %.sroa.04.0 = phi i1 [ %.sroa.04.1, %bb.c ], [ true, %bb.h ], [ %.sroa.04.2, %bb.m ]
+bb.b:                                             ; preds = %bb.m, %bb.c
+  %.pn14 = phi { ptr, i32 } [ %i.ab, %bb.c ], [ %.pn9.pn.pn.pn, %bb.m ] ; 2 uses
+  %.sroa.04.0 = phi i1 [ %.sroa.04.1, %bb.c ], [ %.sroa.04.2, %bb.m ]
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.z = load i8, ptr %i.y, align 8
   %i.aa = icmp ne i8 %i.z, -1
@@ -239,9 +239,15 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.k, %bb.i, %bb.g
   %i.af = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCskarGseaywcB_14diesel_derives5attrs13SqlIdentifierEBF_(ptr nonnull align 8 %i.t) #19
-          to label %bb.b unwind label %bb.an
+          to label %._crit_edge unwind label %bb.an
+
+._crit_edge:                                      ; preds = %bb.h
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %8 = load i8, ptr %7, align 8
+  %.not61 = icmp eq i8 %8, -1
+  br i1 %.not61, label %bb.bz, label %bb.ca
 
 bb.i:                                             ; preds = %bb.g
   invoke void @_RNvXsp_NtCscI6d9CVNmLh_4core6resultINtB5_6ResultNtCsf5uYjtxkodL_11proc_macro25IdentNtNtCshMFl0SviwmK_3syn5error5ErrorENtNtNtB7_3ops9try_trait3Try6branchB1n_(ptr nonnull sret([32 x i8]) align 8 %i.v, ptr nonnull align 8 %i.u)
@@ -576,10 +582,12 @@ bb.by:                                            ; preds = %bb.f, %bb.bx
   call void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCshMFl0SviwmK_3syn8lifetime8LifetimeEEB11_(ptr nonnull align 8 %5)
   br label %bb.bu
 
-bb.bz:                                            ; preds = %bb.ca, %bb.b
-  resume { ptr, i32 } %.pn14
+bb.bz:                                            ; preds = %._crit_edge, %bb.ca, %bb.b
+  %.pn1417 = phi { ptr, i32 } [ %i.af, %._crit_edge ], [ %.pn1418, %bb.ca ], [ %.pn14, %bb.b ]
+  resume { ptr, i32 } %.pn1417
 
-bb.ca:                                            ; preds = %bb.b
+bb.ca:                                            ; preds = %._crit_edge, %bb.b
+  %.pn1418 = phi { ptr, i32 } [ %i.af, %._crit_edge ], [ %.pn14, %bb.b ]
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn8lifetime8LifetimeEBF_(ptr nonnull align 8 %5) #19
           to label %bb.bz unwind label %bb.an
 }

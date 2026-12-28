@@ -204,11 +204,11 @@ bb.c:                                             ; preds = %.preheader.i.i.i
           cleanup
   store i64 %.val10.i.i.i.i.i.i, ptr %i.y, align 8, !alias.scope !694, !noalias !695
   call fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCsfVrisfeHJNS_9tiny_skia6pixmap6PixmapEECs4xylOWI7Ys4_12typst_render(ptr noalias nofree noundef align 8 dereferenceable(24) %i.c) #28, !noalias !687
-  br label %.body.a
+  br label %.body
 
-.body.a:                                          ; preds = %bb.al, %bb.d, %.body.i, %bb.h
-  %.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn.pn.pn43, %bb.al ], [ %.pn.pn, %bb.h ], [ %i.ag, %bb.d ], [ %i.ad, %.body.i ]
-  %.sroa.09.0 = phi i1 [ %.sroa.09.144, %bb.al ], [ %.not11, %bb.h ], [ true, %bb.d ], [ true, %.body.i ]
+.body.a:                                          ; preds = %bb.al, %bb.h
+  %.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn.pn.pn43, %bb.al ], [ %.pn.pn, %bb.h ] ; 2 uses
+  %.sroa.09.0 = phi i1 [ %.sroa.09.144, %bb.al ], [ %.not11, %bb.h ]
   %i.ae = load i32, ptr %4, align 8, !range !696, !noundef !5 ; 2 uses
   %i.af = icmp ne i32 %i.ae, 2
   %or.cond = and i1 %.sroa.09.0, %i.af
@@ -217,7 +217,13 @@ bb.c:                                             ; preds = %.preheader.i.i.i
 bb.d:                                             ; preds = %bb.b
   %i.ag = landingpad { ptr, i32 }
           cleanup
-  br label %.body.a
+  br label %.body
+
+.body:                                            ; preds = %.body.i, %bb.d
+  %eh.lpad-body = phi { ptr, i32 } [ %i.ag, %bb.d ], [ %i.ad, %.body.i ] ; 2 uses
+  %5 = load i32, ptr %4, align 8, !range !696, !noundef !5 ; 2 uses
+  %.not60 = icmp eq i32 %5, 2
+  br i1 %.not60, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library9visualize5color5ColorECs4xylOWI7Ys4_12typst_render.exit33, label %bb.am
 
 .loopexit57:                                      ; preds = %bb.c, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VecNtNtCsfVrisfeHJNS_9tiny_skia6pixmap6PixmapE7reserveCs4xylOWI7Ys4_12typst_render.exit.i.i.thread.i
   %i.ah = phi ptr [ %i.u, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VecNtNtCsfVrisfeHJNS_9tiny_skia6pixmap6PixmapE7reserveCs4xylOWI7Ys4_12typst_render.exit.i.i.thread.i ], [ %i.y, %bb.c ]
@@ -620,12 +626,15 @@ bb.al:                                            ; preds = %.thread, %bb.h
   call fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCsfVrisfeHJNS_9tiny_skia6pixmap6PixmapEECs4xylOWI7Ys4_12typst_render(ptr noalias nofree noundef align 8 dereferenceable(24) %i.m) #28
   br label %.body.a
 
-_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library9visualize5color5ColorECs4xylOWI7Ys4_12typst_render.exit33: ; preds = %bb.an, %bb.am, %bb.ao, %.body.a
-  resume { ptr, i32 } %.pn.pn.pn.pn
+_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library9visualize5color5ColorECs4xylOWI7Ys4_12typst_render.exit33: ; preds = %bb.an, %bb.am, %bb.ao, %.body, %.body.a
+  %.pn.pn.pn.pn41 = phi { ptr, i32 } [ %eh.lpad-body, %.body ], [ %.pn.pn.pn.pn, %.body.a ], [ %.pn.pn.pn.pn42, %bb.ao ], [ %.pn.pn.pn.pn42, %bb.am ], [ %.pn.pn.pn.pn42, %bb.an ]
+  resume { ptr, i32 } %.pn.pn.pn.pn41
 
-bb.am:                                            ; preds = %.body.a
+bb.am:                                            ; preds = %.body, %.body.a
+  %6 = phi i32 [ %5, %.body ], [ %i.ae, %.body.a ]
+  %.pn.pn.pn.pn42 = phi { ptr, i32 } [ %eh.lpad-body, %.body ], [ %.pn.pn.pn.pn, %.body.a ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !718)
-  %i.fm = icmp eq i32 %i.ae, 0
+  %i.fm = icmp eq i32 %6, 0
   br i1 %i.fm, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library9visualize5color5ColorECs4xylOWI7Ys4_12typst_render.exit33, label %bb.an
 
 bb.an:                                            ; preds = %bb.am

@@ -202,7 +202,7 @@ bb.a:
   %i.x = alloca [24 x i8], align 8                ; 4 uses
   %i.y = alloca [16 x i8], align 8                ; 6 uses
   %i.z = alloca [4 x i8], align 4                 ; 4 uses
-  %i.aa = alloca [24 x i8], align 8               ; 7 uses
+  %i.aa = alloca [24 x i8], align 8               ; 8 uses
   %i.ab = alloca [24 x i8], align 8               ; 5 uses
   %i.ac = alloca [24 x i8], align 8               ; 5 uses
   %i.ad = alloca [24 x i8], align 8               ; 5 uses
@@ -225,8 +225,8 @@ bb.a:
     i64 72, label %bb.d
   ]
 
-.body57:                                          ; preds = %.body37.a, %bb.cn, %bb.ct, %bb.h, %bb.b, %bb.cr, %bb.co
-  %.pn28.pn.pn = phi { ptr, i32 } [ %i.gv, %bb.co ], [ %i.gz, %bb.ct ], [ %i.gy, %bb.cr ], [ %i.aq, %bb.h ], [ %i.ao, %bb.b ], [ %.pn28, %bb.cn ], [ %.pn28, %.body37.a ]
+.body57:                                          ; preds = %.body37, %.body37.a, %bb.cn, %bb.ct, %bb.h, %bb.b, %bb.cr, %bb.co
+  %.pn28.pn.pn = phi { ptr, i32 } [ %i.gv, %bb.co ], [ %i.gz, %bb.ct ], [ %i.gy, %bb.cr ], [ %i.aq, %bb.h ], [ %i.ao, %bb.b ], [ %eh.lpad-body38, %.body37 ], [ %.pn28, %.body37.a ], [ %.pn2894, %bb.cn ]
   invoke void @_RNvXse_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.ai)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsG258MDvU3F_3std3env4ArgsECsaN7cMqnSAH7_6simple.exit unwind label %bb.ce
 
@@ -304,9 +304,10 @@ bb.l:                                             ; preds = %bb.k
   invoke void @_RINvMs2_NtCsG258MDvU3F_3std2fsNtB6_4File4openNtNtCsexYYUdYSQU6_5alloc6string6StringECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.y, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.x)
           to label %bb.n unwind label %bb.m
 
-.body37.a:                                        ; preds = %bb.p, %bb.m, %.body32
-  %.pn28 = phi { ptr, i32 } [ %.pn26, %.body32 ], [ %i.av, %bb.m ], [ %i.ba, %bb.p ] ; 2 uses
-  %.sroa.09.0 = phi i1 [ %.sroa.09.2, %.body32 ], [ true, %bb.m ], [ true, %bb.p ]
+.body37.a:                                        ; preds = %bb.aa, %bb.w, %bb.t
+  %.pn28 = phi { ptr, i32 } [ %i.bo, %bb.w ], [ %i.bj, %bb.t ], [ %.pn24, %bb.aa ] ; 2 uses
+  %.sroa.09.0 = phi i1 [ true, %bb.w ], [ %.sroa.09.3, %bb.t ], [ %.sroa.09.4, %bb.aa ]
+  %0 = call noundef i32 @close(i32 noundef %i.bd) #21 ; 0 uses
   %i.at = load i64, ptr %i.aa, align 8, !range !8, !noundef !6
   %i.au = icmp ne i64 %i.at, -1
   %or.cond = and i1 %.sroa.09.0, %i.au
@@ -315,7 +316,13 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l
   %i.av = landingpad { ptr, i32 }
           cleanup
-  br label %.body37.a
+  br label %.body37
+
+.body37:                                          ; preds = %bb.p, %bb.m
+  %eh.lpad-body38 = phi { ptr, i32 } [ %i.av, %bb.m ], [ %i.ba, %bb.p ] ; 2 uses
+  %1 = load i64, ptr %i.aa, align 8, !range !8, !noundef !6
+  %.not95 = icmp eq i64 %1, -1
+  br i1 %.not95, label %.body57, label %bb.cn
 
 bb.n:                                             ; preds = %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
@@ -336,7 +343,7 @@ bb.p:                                             ; preds = %bb.o
   %i.ba = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.e) #20
-          to label %.body37.a unwind label %bb.r, !noalias !356
+          to label %.body37 unwind label %bb.r, !noalias !356
 
 bb.q:                                             ; preds = %bb.o
   unreachable
@@ -368,17 +375,11 @@ bb.s:                                             ; preds = %bb.n
   invoke void @_RINvMs0_CsgQ7e0lqRvgo_7memmap2NtB6_11MmapOptions3mapRNtNtCsG258MDvU3F_3std2fs4FileECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.v, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.j, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(4) %i.z)
           to label %bb.u unwind label %bb.t
 
-.body32:                                          ; preds = %bb.aa, %bb.w, %bb.t
-  %.pn26 = phi { ptr, i32 } [ %i.bo, %bb.w ], [ %i.bj, %bb.t ], [ %.pn24, %bb.aa ]
-  %.sroa.09.2 = phi i1 [ true, %bb.w ], [ %.sroa.09.3, %bb.t ], [ %.sroa.09.4, %bb.aa ]
-  %0 = call noundef i32 @close(i32 noundef %i.bd) #21 ; 0 uses
-  br label %.body37.a
-
 bb.t:                                             ; preds = %bb.ck, %bb.s
   %.sroa.09.3 = phi i1 [ %.not18, %bb.ck ], [ true, %bb.s ]
   %i.bj = landingpad { ptr, i32 }
           cleanup
-  br label %.body32
+  br label %.body37.a
 
 bb.u:                                             ; preds = %bb.s
   call void @llvm.experimental.noalias.scope.decl(metadata !360)
@@ -398,7 +399,7 @@ bb.w:                                             ; preds = %bb.v
   %i.bo = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.g) #20
-          to label %.body32 unwind label %bb.y, !noalias !360
+          to label %.body37.a unwind label %bb.y, !noalias !360
 
 bb.x:                                             ; preds = %bb.v
   unreachable
@@ -427,7 +428,7 @@ bb.aa:                                            ; preds = %.body35, %bb.ab
   %.pn24 = phi { ptr, i32 } [ %i.bv, %bb.ab ], [ %.pn22, %.body35 ]
   %.sroa.09.4 = phi i1 [ %.sroa.09.5, %bb.ab ], [ %.not18, %.body35 ]
   invoke void @_RNvXs_NtCsgQ7e0lqRvgo_7memmap22osNtB4_9MmapInnerNtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.w)
-          to label %.body32 unwind label %bb.ce
+          to label %.body37.a unwind label %bb.ce
 
 bb.ab:                                            ; preds = %bb.ad, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultuINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EE6unwrapCsaN7cMqnSAH7_6simple.exit, %bb.z
   %.sroa.09.5 = phi i1 [ %.not18, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultuINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EE6unwrapCsaN7cMqnSAH7_6simple.exit ], [ true, %bb.ad ], [ true, %bb.z ]
@@ -830,7 +831,8 @@ bb.cm:                                            ; preds = %_RINvNtCskKLDkoKarT
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai)
   ret void
 
-bb.cn:                                            ; preds = %.body37.a
+bb.cn:                                            ; preds = %.body37, %.body37.a
+  %.pn2894 = phi { ptr, i32 } [ %eh.lpad-body38, %.body37 ], [ %.pn28, %.body37.a ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef align 8 dereferenceable(24) %i.aa) #20
           to label %.body57 unwind label %bb.ce
 

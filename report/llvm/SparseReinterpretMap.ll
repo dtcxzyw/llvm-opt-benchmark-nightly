@@ -205,14 +205,14 @@ bb.a:
   %.0.copyload.i.i.i.i.i = load i64, ptr %i.i, align 8
   %i.j = and i64 %.0.copyload.i.i.i.i.i, -8
   %i.k = inttoptr i64 %i.j to ptr
-  %i.l = call ptr @_ZN4mlir13sparse_tensor23getSparseTensorEncodingENS_4TypeE(ptr %i.k) #16
+  %i.l = call ptr @_ZN4mlir13sparse_tensor23getSparseTensorEncodingENS_4TypeE(ptr %i.k) #16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #16
   %i.m = call ptr @_ZN4mlir6linalg8LinalgOp22getMatchingIndexingMapEPNS_9OpOperandE(ptr noundef nonnull align 8 dereferenceable(16) %13, ptr noundef %i.g) #16
   store ptr %i.m, ptr %16, align 8
   %i.n = call { ptr, i64 } @_ZNK4mlir9AffineMap10getResultsEv(ptr noundef nonnull align 8 dereferenceable(8) %16) #16 ; 2 uses
   %i.o = extractvalue { ptr, i64 } %i.n, 0        ; 3 uses
   %i.p = extractvalue { ptr, i64 } %i.n, 1        ; 3 uses
-  %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.o, i64 %i.p ; 3 uses
+  %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.o, i64 %i.p ; 2 uses
   %i.r = ptrtoint ptr %i.q to i64
   %i.s = lshr i64 %i.p, 2                         ; 2 uses
   %.not.i = icmp eq i64 %i.s, 0
@@ -318,7 +318,8 @@ bb.j:                                             ; preds = %bb.i, %._crit_edge.
   br i1 %.not34.i.i.i.i.i.i, label %bb.k, label %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit
 
 bb.k:                                             ; preds = %bb.j, %._crit_edge.i.i.i.i.i.i
-  br label %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit
+  %23 = icmp eq ptr %i.l, null
+  br i1 %23, label %bb.aa, label %bb.l
 
 _ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit: ; preds = %bb.b
   %i.aj = getelementptr inbounds nuw i8, ptr %.02949.i.i.i.i.i.i, i64 8
@@ -332,14 +333,14 @@ _ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpSch
   %i.al = getelementptr inbounds nuw i8, ptr %.02949.i.i.i.i.i.i, i64 24
   br label %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit
 
-_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit: ; preds = %.lr.ph.i.i.i.i.i.i, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit127, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit129, %bb.f, %bb.h, %bb.j, %bb.k
-  %.028.i.i.i.i.i.i = phi ptr [ %.1.i.i.i.i.i.i, %bb.h ], [ %i.q, %bb.k ], [ %.2.i.i.i.i.i.i, %bb.j ], [ %.029.lcssa.i.i.i.i.i.i, %bb.f ], [ %i.al, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit129 ], [ %i.aj, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit ], [ %i.ak, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit127 ], [ %.02949.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i ]
+_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit: ; preds = %.lr.ph.i.i.i.i.i.i, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit127, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit129, %bb.f, %bb.h, %bb.j
+  %.028.i.i.i.i.i.i = phi ptr [ %.1.i.i.i.i.i.i, %bb.h ], [ %.029.lcssa.i.i.i.i.i.i, %bb.f ], [ %.2.i.i.i.i.i.i, %bb.j ], [ %i.al, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit129 ], [ %i.ak, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit127 ], [ %i.aj, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit.loopexit.split.loop.exit ], [ %.02949.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i ]
   %i.am = icmp ne ptr %i.q, %.028.i.i.i.i.i.i
   %i.an = icmp eq ptr %i.l, null
   %or.cond = or i1 %i.an, %i.am
   br i1 %or.cond, label %bb.aa, label %bb.l
 
-bb.l:                                             ; preds = %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit
+bb.l:                                             ; preds = %bb.k, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit
   %i.ao = call ptr @_ZN4mlir13sparse_tensor20IterationGraphSorter4sortENS0_8SortMaskENS_5ValueE(ptr noundef nonnull align 8 dereferenceable(260) %0, i32 noundef 0, ptr %.sroa.0.0.copyload.i) #16 ; 2 uses
   %.not71 = icmp eq ptr %i.ao, null
   br i1 %.not71, label %bb.aa, label %bb.m
@@ -735,7 +736,7 @@ bb.z:                                             ; preds = %bb.w, %_ZN4llvm11Sm
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #16
   br label %.loopexit
 
-bb.aa:                                            ; preds = %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit, %bb.l
+bb.aa:                                            ; preds = %bb.k, %_ZN4llvm6any_ofINS_8ArrayRefIN4mlir10AffineExprEEEZN12_GLOBAL__N_118GenericOpScheduler12resolveCycleERNS2_13sparse_tensor20IterationGraphSorterENS2_6linalg8LinalgOpERNS2_15PatternRewriterEEUlS3_E_EEbOT_T0_.exit, %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #16
   %i.gp = getelementptr inbounds nuw i8, ptr %.086, i64 8 ; 2 uses

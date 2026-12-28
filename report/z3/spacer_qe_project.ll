@@ -205,11 +205,17 @@ _ZN7obj_refI4expr11ast_managerED2Ev.exit:         ; preds = %bb.m, %bb.n, %bb.o
   %i.bt = icmp eq ptr %i.bs, null
   br i1 %i.bt, label %.critedge106, label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit, !llvm.loop !410
 
-.preheader107.a:                                  ; preds = %.thread100
-  %.not182 = icmp eq i32 %i.r, 1
-  br i1 %.not182, label %.preheader, label %.lr.ph120
+.preheader107:                                    ; preds = %.thread100
+  %.not183 = icmp eq i32 %i.r, 1
+  br i1 %.not183, label %.preheader107.a, label %.lr.ph120
 
-.lr.ph120:                                        ; preds = %.preheader107.a
+.preheader107.a:                                  ; preds = %.preheader107
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
+  %7 = load ptr, ptr %6, align 8, !tbaa !25
+  %.not182 = icmp eq ptr %7, null
+  br i1 %.not182, label %.lr.ph122, label %._crit_edge.thread178
+
+.lr.ph120:                                        ; preds = %.preheader107
   %wide.trip.count136 = zext i32 %i.r to i64
   br label %bb.y
 
@@ -305,15 +311,16 @@ bb.x:                                             ; preds = %_ZNK17array_recogni
   store i32 %.1, ptr %i.dg, align 4, !tbaa !53
   %indvars.iv.next127 = add nuw nsw i64 %indvars.iv126, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next127, %wide.trip.count
-  br i1 %exitcond.not, label %.preheader107.a, label %bb.r, !llvm.loop !412
+  br i1 %exitcond.not, label %.preheader107, label %bb.r, !llvm.loop !412
 
-.preheader:                                       ; preds = %_ZN7obj_refI3app11ast_managerED2Ev.exit, %.preheader107.a
+.preheader:                                       ; preds = %_ZN7obj_refI3app11ast_managerED2Ev.exit
   %i.dh = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   %i.di = load ptr, ptr %i.dh, align 8, !tbaa !25
   %i.dj = icmp eq ptr %i.di, null
   br i1 %i.dj, label %.lr.ph122, label %._crit_edge.thread178
 
-.lr.ph122:                                        ; preds = %.preheader
+.lr.ph122:                                        ; preds = %.preheader107.a, %.preheader
+  %8 = phi ptr [ %6, %.preheader107.a ], [ %i.dh, %.preheader ]
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.dl = zext i32 %i.r to i64
   br label %bb.an
@@ -403,7 +410,7 @@ _ZN7obj_refI3app11ast_managerED2Ev.exit:          ; preds = %bb.ac, %bb.ad, %bb.
   %.not.i.i91 = icmp eq ptr %i.y, null
   br i1 %.not.i.i91, label %_ZN6vectorIjLb1EjED2Ev.exit, label %._crit_edge.thread178
 
-._crit_edge.thread178:                            ; preds = %.preheader, %._crit_edge
+._crit_edge.thread178:                            ; preds = %.preheader, %.preheader107.a, %._crit_edge
   invoke void @_ZN6memory10deallocateEPv(ptr noundef nonnull %i.w)
           to label %_ZN6vectorIjLb1EjED2Ev.exit unwind label %bb.ag
 
@@ -517,7 +524,7 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.ao
   %indvars.iv.next139 = add nuw nsw i64 %indvars.iv138, 1 ; 2 uses
-  %i.fu = load ptr, ptr %i.dh, align 8, !tbaa !25
+  %i.fu = load ptr, ptr %8, align 8, !tbaa !25
   %i.fv = icmp eq ptr %i.fu, null
   %i.fw = icmp samesign ult i64 %indvars.iv.next139, %i.dl
   %i.fx = select i1 %i.fv, i1 %i.fw, i1 false

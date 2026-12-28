@@ -202,13 +202,17 @@ SDL_GetIOStatus_REAL.exit.us:                     ; preds = %bb.g, %SDL_WriteIO_
   %.lcssa = phi i64 [ %i.o, %SDL_WriteIO_REAL.exit.us.peel ], [ %i.x, %SDL_WriteIO_REAL.exit.us ] ; 2 uses
   %i.ac = add i64 %.lcssa, %.021.ph46             ; 2 uses
   %i.ad = icmp ult i64 %i.ac, %2
-  br i1 %i.ad, label %.lr.ph.split.us.preheader, label %.loopexit, !llvm.loop !18
+  br i1 %i.ad, label %.lr.ph.split.us.preheader, label %.outer._crit_edge, !llvm.loop !18
 
-.loopexit:                                        ; preds = %.outer, %SDL_GetIOStatus_REAL.exit.us.peel, %SDL_GetIOStatus_REAL.exit.us, %bb.d, %bb.c
-  %.0 = phi i1 [ true, %bb.c ], [ true, %bb.d ], [ false, %SDL_GetIOStatus_REAL.exit.us ], [ false, %SDL_GetIOStatus_REAL.exit.us.peel ], [ true, %.outer ] ; 2 uses
+.loopexit:                                        ; preds = %SDL_GetIOStatus_REAL.exit.us.peel, %SDL_GetIOStatus_REAL.exit.us, %bb.c, %bb.d
+  %.0.ph = phi i1 [ true, %bb.d ], [ true, %bb.c ], [ false, %SDL_GetIOStatus_REAL.exit.us ], [ false, %SDL_GetIOStatus_REAL.exit.us.peel ] ; 2 uses
   br i1 %3, label %bb.h, label %bb.j
 
-bb.h:                                             ; preds = %.loopexit
+.outer._crit_edge:                                ; preds = %.outer
+  br i1 %3, label %bb.h, label %bb.j
+
+bb.h:                                             ; preds = %.outer._crit_edge, %.loopexit
+  %.036 = phi i1 [ %.0.ph, %.loopexit ], [ true, %.outer._crit_edge ]
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.af = load ptr, ptr %i.ae, align 8            ; 2 uses
   %.not8.i = icmp eq ptr %i.af, null
@@ -227,8 +231,8 @@ SDL_CloseIO_REAL.exit:                            ; preds = %bb.h, %bb.i
   tail call void @SDL_free_REAL(ptr noundef nonnull %0) #16
   br label %bb.j
 
-bb.j:                                             ; preds = %.thread, %SDL_CloseIO_REAL.exit, %.loopexit
-  %.034 = phi i1 [ true, %.thread ], [ %.0, %SDL_CloseIO_REAL.exit ], [ %.0, %.loopexit ]
+bb.j:                                             ; preds = %.loopexit, %.thread, %SDL_CloseIO_REAL.exit, %.outer._crit_edge
+  %.034 = phi i1 [ true, %.thread ], [ %.036, %SDL_CloseIO_REAL.exit ], [ true, %.outer._crit_edge ], [ %.0.ph, %.loopexit ]
   ret i1 %.034
 }
 

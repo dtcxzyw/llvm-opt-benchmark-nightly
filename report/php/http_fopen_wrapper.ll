@@ -202,13 +202,21 @@ bb.c:                                             ; preds = %bb.b
   br label %.critedge.i
 
 .critedge.i:                                      ; preds = %.lr.ph.i, %.critedgethread-pre-split.i
-  %.pn35.i = phi ptr [ %.pn.lcssa.i, %.critedgethread-pre-split.i ], [ %.pn38.i, %.lr.ph.i ]
+  %.pn35.i = phi ptr [ %.pn.lcssa.i, %.critedgethread-pre-split.i ], [ %.pn38.i, %.lr.ph.i ] ; 2 uses
   %.033.i = phi ptr [ %.0.lcssa.i, %.critedgethread-pre-split.i ], [ %.039.i, %.lr.ph.i ] ; 3 uses
   %i.l = phi i8 [ %.pr.i, %.critedgethread-pre-split.i ], [ %i.k, %.lr.ph.i ] ; 2 uses
-  switch i8 %i.l, label %php_stream_http_response_header_trim.exit [
+  switch i8 %i.l, label %.critedge.i.php_stream_http_response_header_trim.exit_crit_edge [
     i8 32, label %.critedge6.preheader.i
     i8 9, label %.critedge6.preheader.i
   ]
+
+.critedge.i.php_stream_http_response_header_trim.exit_crit_edge: ; preds = %.critedge.i
+  store i8 0, ptr %.pn35.i, align 1, !tbaa !13
+  %11 = ptrtoint ptr %.pn35.i to i64
+  %12 = ptrtoint ptr %5 to i64
+  %13 = sub i64 %11, %12                          ; 2 uses
+  store i64 %13, ptr %6, align 8, !tbaa !37
+  br label %bb.e
 
 .critedge6.preheader.i:                           ; preds = %.critedge.i, %.critedge.i
   %i.m = getelementptr inbounds i8, ptr %.033.i, i64 -1 ; 2 uses
@@ -229,12 +237,12 @@ bb.c:                                             ; preds = %bb.b
   %.not31.i = icmp ult ptr %i.p, %5
   br i1 %.not31.i, label %php_stream_http_response_header_trim.exit, label %.lr.ph43.i
 
-php_stream_http_response_header_trim.exit:        ; preds = %.lr.ph43.i, %.critedge6.backedge.i, %.critedge.i, %.critedge6.preheader.i
-  %11 = phi ptr [ %.pn35.i, %.critedge.i ], [ %.033.i, %.critedge6.preheader.i ], [ %.142.i, %.lr.ph43.i ], [ %i.n, %.critedge6.backedge.i ] ; 2 uses
-  store i8 0, ptr %11, align 1, !tbaa !13
-  %i.q = ptrtoint ptr %11 to i64
+php_stream_http_response_header_trim.exit:        ; preds = %.lr.ph43.i, %.critedge6.backedge.i, %.critedge6.preheader.i
+  %14 = phi ptr [ %.033.i, %.critedge6.preheader.i ], [ %i.n, %.critedge6.backedge.i ], [ %.142.i, %.lr.ph43.i ] ; 2 uses
+  store i8 0, ptr %14, align 1, !tbaa !13
+  %i.q = ptrtoint ptr %14 to i64
   %i.r = ptrtoint ptr %5 to i64
-  %i.s = sub i64 %i.q, %i.r                       ; 3 uses
+  %i.s = sub i64 %i.q, %i.r                       ; 4 uses
   store i64 %i.s, ptr %6, align 8, !tbaa !37
   switch i8 %i.l, label %bb.e [
     i8 32, label %bb.d
@@ -245,7 +253,8 @@ bb.d:                                             ; preds = %php_stream_http_res
   %i.t = icmp eq i64 %i.s, 0
   br i1 %i.t, label %bb.aq, label %bb.e
 
-bb.e:                                             ; preds = %php_stream_http_response_header_trim.exit, %bb.d
+bb.e:                                             ; preds = %.critedge.i.php_stream_http_response_header_trim.exit_crit_edge, %php_stream_http_response_header_trim.exit, %bb.d
+  %15 = phi i64 [ %13, %.critedge.i.php_stream_http_response_header_trim.exit_crit_edge ], [ %i.s, %php_stream_http_response_header_trim.exit ], [ %i.s, %bb.d ]
   %i.u = load i8, ptr %5, align 1, !tbaa !13      ; 2 uses
   switch i8 %i.u, label %bb.h [
     i8 32, label %.preheader253
@@ -258,7 +267,7 @@ bb.e:                                             ; preds = %php_stream_http_res
 bb.f:                                             ; preds = %.preheader253, %.critedge
   %i.v = phi i8 [ %.pre, %.critedge ], [ %i.u, %.preheader253 ]
   %.0170 = phi ptr [ %i.w, %.critedge ], [ %5, %.preheader253 ] ; 2 uses
-  %.0169 = phi i64 [ %i.x, %.critedge ], [ %i.s, %.preheader253 ] ; 3 uses
+  %.0169 = phi i64 [ %i.x, %.critedge ], [ %15, %.preheader253 ] ; 3 uses
   switch i8 %i.v, label %bb.g [
     i8 32, label %.critedge
     i8 9, label %.critedge

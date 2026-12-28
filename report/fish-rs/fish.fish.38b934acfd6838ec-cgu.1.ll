@@ -206,7 +206,7 @@ bb.a:
   %i.bd = alloca [24 x i8], align 8               ; 9 uses
   %i.be = alloca [24 x i8], align 8               ; 10 uses
   %i.bf = alloca [24 x i8], align 8               ; 4 uses
-  %i.bg = alloca [24 x i8], align 8               ; 7 uses
+  %i.bg = alloca [24 x i8], align 8               ; 8 uses
   %i.bh = alloca [24 x i8], align 8               ; 5 uses
   %i.bi = alloca [88 x i8], align 8               ; 5 uses
   %i.bj = alloca [88 x i8], align 8               ; 7 uses
@@ -609,8 +609,8 @@ bb.lo:                                            ; preds = %.noexc355
 .noexc356:                                        ; preds = %bb.lo
   unreachable
 
-.thread.i:                                        ; preds = %bb.ng, %bb.ne, %bb.mq, %.body37.i, %.body31.i, %bb.lz, %bb.lp
-  %.pn27.pn.i = phi { ptr, i32 } [ %eh.lpad-body.i, %bb.ng ], [ %i.adf, %bb.lp ], [ %i.adw, %bb.lz ], [ %.pn25.i, %.body31.i ], [ %.pn25.i, %bb.ne ], [ %.pn23.i, %.body37.i ], [ %i.aer, %bb.mq ]
+.thread.i:                                        ; preds = %bb.ng, %bb.ne, %bb.mq, %.body37.i, %.body31.i, %..body31_crit_edge.i, %bb.lz, %bb.lp
+  %.pn27.pn.i = phi { ptr, i32 } [ %eh.lpad-body.i, %bb.ng ], [ %i.adf, %bb.lp ], [ %i.adw, %bb.lz ], [ %.pn25.i, %.body31.i ], [ %.pn2564.i, %bb.ne ], [ %.pn23.i, %.body37.i ], [ %i.adx, %..body31_crit_edge.i ], [ %i.aer, %bb.mq ]
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtCs9DVVTwq977Y_16rust_embed_utils12EmbeddedFileECs4RW8js5ES7g_4fish(ptr noalias nofree noundef align 8 dereferenceable(88) %i.bj) #19
           to label %.body357 unwind label %bb.ms
 
@@ -712,9 +712,14 @@ bb.ma:                                            ; preds = %bb.ly
 
 bb.mb:                                            ; preds = %bb.ma
   %i.adx = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVecINtNtB7_4sync3ArcDNtNtCs8frGy5WneL6_4fish2io6IoDataEL_EENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs4RW8js5ES7g_4fish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.be)
-          to label %.body31.i unwind label %bb.mc, !noalias !910
+          to label %..body31_crit_edge.i unwind label %bb.mc, !noalias !910
+
+..body31_crit_edge.i:                             ; preds = %bb.mb
+  %0 = load i64, ptr %i.bg, align 8, !range !9, !noalias !908, !noundef !8
+  %.not65.i = icmp eq i64 %0, -1
+  br i1 %.not65.i, label %.thread.i, label %bb.ne
 
 bb.mc:                                            ; preds = %bb.mb
   %i.ady = landingpad { ptr, i32 }
@@ -726,11 +731,11 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecINtNtBG
   invoke void @_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVecINtNtB7_4sync3ArcDNtNtCs8frGy5WneL6_4fish2io6IoDataEL_EENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs4RW8js5ES7g_4fish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.be)
           to label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs8frGy5WneL6_4fish2io7IoChainECs4RW8js5ES7g_4fish.exit.i unwind label %bb.md, !noalias !910
 
-.body31.i:                                        ; preds = %bb.mw, %bb.mu, %bb.md, %bb.mb
-  %.sroa.03.0.i = phi i1 [ %.not21.i, %bb.mu ], [ true, %bb.mb ], [ %.not21.i, %bb.mw ], [ %.sroa.03.1.i, %bb.md ]
-  %.pn25.i = phi { ptr, i32 } [ %i.aey, %bb.mu ], [ %i.adx, %bb.mb ], [ %i.aez, %bb.mw ], [ %i.aea, %bb.md ] ; 2 uses
-  %0 = load i64, ptr %i.bg, align 8, !range !9, !noalias !908, !noundef !8
-  %i.adz = icmp ne i64 %0, -1
+.body31.i:                                        ; preds = %bb.mw, %bb.mu, %bb.md
+  %1 = phi i64 [ %i.aeb, %bb.mu ], [ %.pre.i348, %bb.md ], [ %i.aeb, %bb.mw ]
+  %.sroa.03.0.i = phi i1 [ %.not21.i, %bb.mu ], [ %.sroa.03.1.i, %bb.md ], [ %.not21.i, %bb.mw ]
+  %.pn25.i = phi { ptr, i32 } [ %i.aey, %bb.mu ], [ %i.aea, %bb.md ], [ %i.aez, %bb.mw ] ; 2 uses
+  %i.adz = icmp ne i64 %1, -1
   %or.cond.i348 = and i1 %.sroa.03.0.i, %i.adz
   br i1 %or.cond.i348, label %bb.ne, label %.thread.i
 
@@ -738,12 +743,13 @@ bb.md:                                            ; preds = %bb.nd, %_RINvNtCs3o
   %.sroa.03.1.i = phi i1 [ %.not21.i, %bb.nd ], [ %.not21.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs4RW8js5ES7g_4fish.exit53.i ], [ %.not21.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecmEECs4RW8js5ES7g_4fish.exit.i48.i ], [ %.not21.i, %bb.mf ], [ false, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecmEECs4RW8js5ES7g_4fish.exit.i41.i ], [ true, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecINtNtBG_4sync3ArcDNtNtCs8frGy5WneL6_4fish2io6IoDataEL_EEECs4RW8js5ES7g_4fish.exit.i.i ]
   %i.aea = landingpad { ptr, i32 }
           cleanup
+  %.pre.i348 = load i64, ptr %i.bg, align 8, !range !9, !noalias !908
   br label %.body31.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs8frGy5WneL6_4fish2io7IoChainECs4RW8js5ES7g_4fish.exit.i: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecINtNtBG_4sync3ArcDNtNtCs8frGy5WneL6_4fish2io6IoDataEL_EEECs4RW8js5ES7g_4fish.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.be), !noalias !908
   store i8 0, ptr %i.adg, align 4, !alias.scope !907
-  %i.aeb = load i64, ptr %i.bg, align 8, !range !9, !noalias !908, !noundef !8
+  %i.aeb = load i64, ptr %i.bg, align 8, !range !9, !noalias !908, !noundef !8 ; 3 uses
   %.not21.i = icmp eq i64 %i.aeb, -1              ; 7 uses
   br i1 %.not21.i, label %bb.mf, label %bb.me
 
@@ -969,7 +975,8 @@ bb.nd:                                            ; preds = %bb.my
   invoke fastcc void @_RNvCs4RW8js5ES7g_4fish26source_config_in_directory(ptr noalias nofree noundef nonnull align 8 dereferenceable(432) %i.fx, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %i.afb, i64 noundef %i.afd)
           to label %bb.mz unwind label %bb.md
 
-bb.ne:                                            ; preds = %.body31.i
+bb.ne:                                            ; preds = %.body31.i, %..body31_crit_edge.i
+  %.pn2564.i = phi { ptr, i32 } [ %i.adx, %..body31_crit_edge.i ], [ %.pn25.i, %.body31.i ]
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringECs4RW8js5ES7g_4fish(ptr noalias nofree noundef align 8 dereferenceable(24) %i.bg) #19
           to label %.thread.i unwind label %bb.ms
 

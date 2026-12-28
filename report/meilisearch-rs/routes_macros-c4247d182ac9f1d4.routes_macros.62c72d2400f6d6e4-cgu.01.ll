@@ -202,7 +202,7 @@ bb.a:
   %i.at = alloca [80 x i8], align 8               ; 2 uses
   %i.au = alloca [176 x i8], align 8              ; 7 uses
   %i.av = alloca [32 x i8], align 8               ; 3 uses
-  %i.aw = alloca [176 x i8], align 8              ; 6 uses
+  %i.aw = alloca [176 x i8], align 8              ; 8 uses
   %i.ax = alloca [224 x i8], align 8              ; 2 uses
   %i.ay = alloca [80 x i8], align 8               ; 2 uses
   %i.az = alloca [648 x i8], align 8              ; 2 uses
@@ -427,7 +427,7 @@ bb.ae:                                            ; preds = %bb.aa
 bb.af:                                            ; preds = %.loopexit.split-lp110.loopexit.split-lp, %bb.ai
   %.pn45 = phi { ptr, i32 } [ %i.dg, %bb.ai ], [ %lpad.loopexit.split-lp449.a, %.loopexit.split-lp110.loopexit.split-lp ]
   invoke void @"_ZN4core3ptr36drop_in_place$LT$syn..expr..Expr$GT$17h590620eb110dea20E"(ptr nonnull align 8 %i.au) #7
-          to label %bb.am unwind label %bb.ao
+          to label %.thr_comm75 unwind label %bb.ao
 
 .loopexit.split-lp110.loopexit.split-lp:          ; preds = %bb.ag, %bb.ap, %_ZN13routes_macros7request4Uses17needs_deserialize17hd81d8932cdddfc9cE.exit.thread
   %lpad.loopexit.split-lp449.a = landingpad { ptr, i32 }
@@ -470,9 +470,15 @@ bb.al:                                            ; preds = %bb.ak
   invoke void @"_ZN4core3ptr36drop_in_place$LT$syn..expr..Expr$GT$17h590620eb110dea20E"(ptr nonnull align 8 %i.au)
           to label %bb.an unwind label %.loopexit113
 
-bb.am:                                            ; preds = %.loopexit113, %.loopexit.split-lp115, %bb.bw, %bb.bo, %bb.aw, %bb.af
-  %.sroa.023.0 = phi i1 [ true, %bb.bo ], [ true, %bb.af ], [ %.not31, %bb.bw ], [ true, %bb.aw ], [ %.sroa.023.1.ph, %.loopexit113 ], [ true, %.loopexit.split-lp115 ]
-  %.pn47 = phi { ptr, i32 } [ %i.do, %bb.bo ], [ %.pn45, %bb.af ], [ %i.dp, %bb.bw ], [ %i.dk, %bb.aw ], [ %lpad.loopexit114, %.loopexit113 ], [ %lpad.loopexit.split-lp116, %.loopexit.split-lp115 ] ; 2 uses
+.thr_comm75:                                      ; preds = %bb.bo, %bb.aw, %bb.af
+  %.pn47.ph = phi { ptr, i32 } [ %i.do, %bb.bo ], [ %i.dk, %bb.aw ], [ %.pn45, %bb.af ] ; 2 uses
+  %3 = load i64, ptr %i.aw, align 8
+  %.not81 = icmp eq i64 %3, 40
+  br i1 %.not81, label %.thread71, label %bb.bz
+
+bb.am:                                            ; preds = %.loopexit113, %bb.bw
+  %.sroa.023.0 = phi i1 [ %.not31, %bb.bw ], [ %.sroa.023.1.ph, %.loopexit113 ]
+  %.pn47 = phi { ptr, i32 } [ %i.dp, %bb.bw ], [ %lpad.loopexit114, %.loopexit113 ] ; 2 uses
   %i.dh = load i64, ptr %i.aw, align 8
   %i.di = icmp ne i64 %i.dh, 40
   %or.cond = and i1 %.sroa.023.0, %i.di
@@ -486,8 +492,10 @@ bb.am:                                            ; preds = %.loopexit113, %.loo
 
 .loopexit.split-lp115:                            ; preds = %bb.aq
   %lpad.loopexit.split-lp116 = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.am
+          cleanup                                 ; 2 uses
+  %4 = load i64, ptr %i.aw, align 8
+  %.not396 = icmp eq i64 %4, 40
+  br i1 %.not396, label %.thread71, label %bb.bz
 
 bb.an:                                            ; preds = %bb.ax, %bb.al
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aq, ptr noundef nonnull align 8 dereferenceable(32) %i.av, i64 32, i1 false)
@@ -553,7 +561,7 @@ bb.aw:                                            ; preds = %bb.av
   %i.dk = landingpad { ptr, i32 }
           cleanup
   invoke void @"_ZN4core3ptr45drop_in_place$LT$proc_macro2..TokenStream$GT$17hc254bf997e176bedE"(ptr nonnull align 8 %i.ar) #7
-          to label %bb.am unwind label %bb.ao
+          to label %.thr_comm75 unwind label %bb.ao
 
 bb.ax:                                            ; preds = %bb.av
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.av, ptr noundef nonnull align 8 dereferenceable(32) %i.ar, i64 32, i1 false)
@@ -635,7 +643,7 @@ bb.bo:                                            ; preds = %bb.bs, %bb.br, %bb.
   %i.do = landingpad { ptr, i32 }
           cleanup
   invoke void @"_ZN4core3ptr45drop_in_place$LT$proc_macro2..TokenStream$GT$17hc254bf997e176bedE"(ptr nonnull align 8 %i.am) #7
-          to label %bb.am unwind label %bb.ao
+          to label %.thr_comm75 unwind label %bb.ao
 
 bb.bp:                                            ; preds = %bb.bn
   invoke void @_ZN5quote9__private7push_eq17h711713bccc35594dE(ptr nonnull align 8 %i.am)
@@ -681,7 +689,8 @@ bb.by:                                            ; preds = %.invoke, %bb.bx
   %i.dq = invoke zeroext i1 @"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8is_empty17h113a4dcf3caf8f0dE"(ptr nonnull align 8 %i.bi)
           to label %bb.cq unwind label %.loopexit103
 
-bb.bz:                                            ; preds = %bb.am
+bb.bz:                                            ; preds = %.loopexit.split-lp115, %.thr_comm75, %bb.am
+  %.pn4777 = phi { ptr, i32 } [ %.pn47.ph, %.thr_comm75 ], [ %.pn47, %bb.am ], [ %lpad.loopexit.split-lp116, %.loopexit.split-lp115 ]
   invoke void @"_ZN4core3ptr36drop_in_place$LT$syn..expr..Expr$GT$17h590620eb110dea20E"(ptr nonnull align 8 %i.aw) #7
           to label %.thread71 unwind label %bb.ao
 
@@ -1084,9 +1093,9 @@ bb.fd:                                            ; preds = %bb.fc
   invoke void @"_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$proc_macro2..TokenStream$GT$$GT$17ha04ccdda687da560E"(ptr nonnull align 8 %i.bj)
           to label %bb.e unwind label %.loopexit.split-lp97.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-.thread71:                                        ; preds = %bb.am, %bb.bz, %bb.cb, %bb.cg, %bb.ck, %bb.co, %bb.cu, %bb.dq, %bb.el, %bb.bb, %.loopexit.split-lp105, %.loopexit103
-  %.sroa.026.0 = phi i8 [ 0, %bb.bb ], [ 0, %bb.bz ], [ 0, %bb.am ], [ %.sroa.026.2, %bb.el ], [ %.sroa.026.2, %bb.dq ], [ %.sroa.026.2, %bb.cu ], [ 1, %bb.cb ], [ 1, %bb.co ], [ 1, %bb.ck ], [ 1, %bb.cg ], [ %.sroa.026.1.ph, %.loopexit103 ], [ 0, %.loopexit.split-lp105 ]
-  %.pn49 = phi { ptr, i32 } [ %.pn, %bb.bb ], [ %.pn47, %bb.bz ], [ %.pn47, %bb.am ], [ %.pn42.pn, %bb.el ], [ %.pn38.pn, %bb.dq ], [ %.pn34.pn, %bb.cu ], [ %i.dr, %bb.cb ], [ %i.dx, %bb.co ], [ %i.dw, %bb.ck ], [ %i.dv, %bb.cg ], [ %lpad.loopexit104, %.loopexit103 ], [ %lpad.loopexit.split-lp106, %.loopexit.split-lp105 ]
+.thread71:                                        ; preds = %bb.am, %bb.bz, %bb.cb, %bb.cg, %bb.ck, %bb.co, %bb.cu, %bb.dq, %bb.el, %.thr_comm75, %bb.bb, %.loopexit.split-lp105, %.loopexit103, %.loopexit.split-lp115
+  %.sroa.026.0 = phi i8 [ 0, %bb.bb ], [ 0, %bb.bz ], [ 0, %bb.am ], [ %.sroa.026.2, %bb.el ], [ %.sroa.026.2, %bb.dq ], [ %.sroa.026.2, %bb.cu ], [ 1, %bb.cb ], [ 1, %bb.co ], [ 1, %bb.ck ], [ 1, %bb.cg ], [ 0, %.thr_comm75 ], [ %.sroa.026.1.ph, %.loopexit103 ], [ 0, %.loopexit.split-lp105 ], [ 0, %.loopexit.split-lp115 ]
+  %.pn49 = phi { ptr, i32 } [ %.pn, %bb.bb ], [ %.pn4777, %bb.bz ], [ %.pn47, %bb.am ], [ %.pn42.pn, %bb.el ], [ %.pn38.pn, %bb.dq ], [ %.pn34.pn, %bb.cu ], [ %i.dr, %bb.cb ], [ %i.dx, %bb.co ], [ %i.dw, %bb.ck ], [ %i.dv, %bb.cg ], [ %.pn47.ph, %.thr_comm75 ], [ %lpad.loopexit104, %.loopexit103 ], [ %lpad.loopexit.split-lp106, %.loopexit.split-lp105 ], [ %lpad.loopexit.split-lp116, %.loopexit.split-lp115 ]
   %i.fj = load i64, ptr %i.bg, align 8
   %i.fk = icmp ugt i64 %i.fj, 40
   %cond = icmp eq i8 %.sroa.026.0, 0

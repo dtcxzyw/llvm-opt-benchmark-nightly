@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.c, %._crit_edge.loopexit.split.loop.exit, %bb.a
-  %.0130 = phi i32 [ -1, %bb.a ], [ %i.k, %._crit_edge.loopexit.split.loop.exit ], [ -1, %bb.c ] ; 4 uses
+  %.0130 = phi i32 [ -1, %bb.a ], [ %i.k, %._crit_edge.loopexit.split.loop.exit ], [ -1, %bb.c ] ; 5 uses
   %i.l = add nsw i32 %i.d, -1                     ; 2 uses
   %i.m = icmp slt i32 %.0130, %i.l
   br i1 %i.m, label %.lr.ph16.preheader, label %._crit_edge.._crit_edge17_crit_edge
@@ -466,8 +466,13 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSERKS3_.exi
   %i.du = getelementptr inbounds [8 x i8], ptr %i.dn, i64 %i.dt
   store double 0.000000e+00, ptr %i.du, align 8, !tbaa !35
   %i.dv = icmp sgt i32 %i.ds, 0
-  %i.dw = add nsw i32 %i.ds, -1                   ; 7 uses
-  br i1 %i.dv, label %.lr.ph22, label %._crit_edge23
+  %i.dw = add nsw i32 %i.ds, -1                   ; 9 uses
+  br i1 %i.dv, label %.lr.ph22, label %._crit_edge17.._crit_edge23_crit_edge
+
+._crit_edge17.._crit_edge23_crit_edge:            ; preds = %._crit_edge17
+  store i32 %i.dw, ptr %5, align 4, !tbaa !40
+  %7 = icmp slt i32 %.0130, %i.dw
+  br i1 %7, label %.lr.ph30, label %.loopexit9
 
 .lr.ph22:                                         ; preds = %._crit_edge17
   %i.dx = zext nneg i32 %i.dw to i64
@@ -478,16 +483,13 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSERKS3_.exi
   %i.eb = zext nneg i32 %i.ds to i64
   %i.ec = shl nuw nsw i64 %i.eb, 3
   tail call void @llvm.memset.p0.i64(ptr align 8 %invariant.gep, i8 0, i64 %i.ec, i1 false), !tbaa !35
-  br label %._crit_edge23
-
-._crit_edge23:                                    ; preds = %._crit_edge17, %.lr.ph22
   store i32 %i.dw, ptr %5, align 4, !tbaa !40
-  %7 = icmp ne i32 %i.dw, 0
-  %8 = icmp slt i32 %.0130, %i.dw
-  %or.cond = and i1 %7, %8
+  %8 = icmp ne i32 %i.dw, 0
+  %9 = icmp slt i32 %.0130, %i.dw
+  %or.cond = and i1 %8, %9
   br i1 %or.cond, label %.lr.ph30, label %.loopexit9
 
-.lr.ph30:                                         ; preds = %._crit_edge23
+.lr.ph30:                                         ; preds = %._crit_edge17.._crit_edge23_crit_edge, %.lr.ph22
   %i.ed = load ptr, ptr %0, align 8, !tbaa !23    ; 3 uses
   %i.ee = load i64, ptr %i.a, align 8, !tbaa !18  ; 4 uses
   %i.ef = icmp sgt i32 %i.c, 0
@@ -703,7 +705,7 @@ scalar.ph101:                                     ; preds = %scalar.ph101.prehea
   %indvar.next = add i64 %indvar, 1
   br i1 %exitcond57.not, label %.loopexit9, label %bb.e, !llvm.loop !321
 
-.loopexit9:                                       ; preds = %.loopexit, %._crit_edge23
+.loopexit9:                                       ; preds = %.loopexit, %._crit_edge17.._crit_edge23_crit_edge, %.lr.ph22
   ret void
 }
 

@@ -205,7 +205,7 @@ bb.am:                                            ; preds = %bb.al, %._crit_edge
 bb.an:                                            ; preds = %bb.ag
   %i.lu = ashr exact i64 %sext.i, 32              ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #24
-  %scevgep.i704.i = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 4 uses
+  %scevgep.i704.i = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1152) %scevgep.i704.i, i8 0, i64 1152, i1 false), !tbaa !29
   store ptr %scevgep.i704.i, ptr %15, align 8, !tbaa !88
   %i.lv = getelementptr inbounds nuw i8, ptr %15, i64 8
@@ -226,9 +226,13 @@ bb.ao:                                            ; preds = %bb.an
   br label %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.i
 
 _ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.i: ; preds = %.noexc706.i, %bb.an
-  %.pre.i = phi ptr [ %i.lz, %.noexc706.i ], [ %scevgep.i704.i, %bb.an ] ; 11 uses
+  %.pre.i = phi ptr [ %i.lz, %.noexc706.i ], [ %scevgep.i704.i, %bb.an ] ; 12 uses
   %i.ma = icmp sgt i32 %.sroa.8.0.extract.trunc.i, 0
-  br i1 %i.ma, label %.lr.ph923.i, label %._crit_edge924.i
+  br i1 %i.ma, label %.lr.ph923.i, label %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.._crit_edge924_crit_edge.i
+
+_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.._crit_edge924_crit_edge.i: ; preds = %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.i
+  %.not.i.i7171129.i = icmp eq ptr %.pre.i, %scevgep.i704.i
+  br i1 %.not.i.i7171129.i, label %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EED2Ev.exit720.i, label %bb.ar
 
 .lr.ph923.i:                                      ; preds = %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.i
   %.not419.i = icmp eq ptr %.0365861.i, null      ; 2 uses
@@ -503,15 +507,15 @@ middle.block:                                     ; preds = %vector.body
   %exitcond1060.not.i = icmp eq i32 %i.pp, %.sroa.8.0.extract.trunc.i
   br i1 %exitcond1060.not.i, label %._crit_edge924.i, label %bb.ap, !llvm.loop !1066
 
-._crit_edge924.i:                                 ; preds = %.loopexit871.i, %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.i
+._crit_edge924.i:                                 ; preds = %.loopexit871.i
   %.not.i.i717.i = icmp eq ptr %.pre.i, %scevgep.i704.i
   br i1 %.not.i.i717.i, label %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EED2Ev.exit720.i, label %bb.ar
 
-bb.ar:                                            ; preds = %._crit_edge924.i
+bb.ar:                                            ; preds = %._crit_edge924.i, %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.._crit_edge924_crit_edge.i
   call void @_ZdaPv(ptr noundef nonnull %.pre.i) #27
   br label %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EED2Ev.exit720.i
 
-_ZN2cv10AutoBufferINS_7ComplexIdEELm72EED2Ev.exit720.i: ; preds = %bb.ar, %._crit_edge924.i
+_ZN2cv10AutoBufferINS_7ComplexIdEELm72EED2Ev.exit720.i: ; preds = %bb.ar, %._crit_edge924.i, %_ZN2cv10AutoBufferINS_7ComplexIdEELm72EEC2Em.exit.._crit_edge924_crit_edge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #24
   br label %.loopexit869.i
 

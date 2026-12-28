@@ -202,31 +202,32 @@ bb.eq:                                            ; preds = %bb.ep
   br label %bb.er
 
 bb.er:                                            ; preds = %bb.eq, %bb.ep
-  %.435.i.i = phi i8 [ %i.nl, %bb.eq ], [ %.334.i.i, %bb.ep ] ; 3 uses
-  %.4.i.i = phi i32 [ 44, %bb.eq ], [ %.3.i.i, %bb.ep ] ; 2 uses
+  %.435.i.i = phi i8 [ %i.nl, %bb.eq ], [ %.334.i.i, %bb.ep ] ; 4 uses
+  %.4.i.i = phi i32 [ 44, %bb.eq ], [ %.3.i.i, %bb.ep ] ; 3 uses
   %i.nn = and i8 %.435.i.i, 32
   %.not41.i.i = icmp eq i8 %i.nn, 0
   br i1 %.not41.i.i, label %bb.et, label %bb.es
 
 bb.es:                                            ; preds = %bb.er
-  %i.no = and i8 %.435.i.i, -33
+  %i.no = and i8 %.435.i.i, -33                   ; 2 uses
   %i.np = call i64 (i64, ptr, ...) @rb_str_catf(i64 noundef %i.aj, ptr noundef nonnull @.str.89, i32 noundef %.4.i.i, ptr noundef nonnull @.str.95) #5 ; 0 uses
-  br label %bb.et
+  %.not44.i.i = icmp eq i8 %i.no, 0
+  br i1 %.not44.i.i, label %inspect_tcpi_options.exit.i, label %bb.eu
 
-bb.et:                                            ; preds = %bb.es, %bb.er
-  %.536.i.i = phi i8 [ %i.no, %bb.es ], [ %.435.i.i, %bb.er ] ; 2 uses
-  %.5.i.i = phi i32 [ 44, %bb.es ], [ %.4.i.i, %bb.er ] ; 2 uses
-  %i.nq = icmp ne i8 %.536.i.i, 0
-  %i.nr = icmp eq i32 %.5.i.i, 61
+bb.et:                                            ; preds = %bb.er
+  %i.nq = icmp ne i8 %.435.i.i, 0
+  %i.nr = icmp eq i32 %.4.i.i, 61
   %or.cond.i.i = or i1 %i.nq, %i.nr
   br i1 %or.cond.i.i, label %bb.eu, label %inspect_tcpi_options.exit.i
 
-bb.eu:                                            ; preds = %bb.et
-  %i.ns = zext i8 %.536.i.i to i32
-  %i.nt = call i64 (i64, ptr, ...) @rb_str_catf(i64 noundef %i.aj, ptr noundef nonnull @.str.96, i32 noundef %.5.i.i, i32 noundef %i.ns) #5 ; 0 uses
+bb.eu:                                            ; preds = %bb.et, %bb.es
+  %.543.i.i = phi i32 [ 44, %bb.es ], [ %.4.i.i, %bb.et ]
+  %.53642.i.i = phi i8 [ %i.no, %bb.es ], [ %.435.i.i, %bb.et ]
+  %i.ns = zext i8 %.53642.i.i to i32
+  %i.nt = call i64 (i64, ptr, ...) @rb_str_catf(i64 noundef %i.aj, ptr noundef nonnull @.str.96, i32 noundef %.543.i.i, i32 noundef %i.ns) #5 ; 0 uses
   br label %inspect_tcpi_options.exit.i
 
-inspect_tcpi_options.exit.i:                      ; preds = %bb.eu, %bb.et
+inspect_tcpi_options.exit.i:                      ; preds = %bb.eu, %bb.et, %bb.es
   %i.nu = udiv i32 %.sroa.955.0.copyload.i, 1000000
   %i.nv = urem i32 %.sroa.955.0.copyload.i, 1000000
   %i.nw = call i64 (i64, ptr, ...) @rb_str_catf(i64 noundef %i.aj, ptr noundef nonnull @.str.97, ptr noundef nonnull @.str.63, i32 noundef %i.nu, i32 noundef %i.nv) #5 ; 0 uses

@@ -204,7 +204,7 @@ bb.a:
   %wide.trip.count = zext nneg i32 %3 to i64
   br label %bb.c
 
-bb.b:                                             ; preds = %parse_one_reloption.exit
+bb.b:                                             ; preds = %.parse_one_reloption.exit_crit_edge, %parse_one_reloption.exit
   %indvars.iv.next132 = add nuw nsw i64 %indvars.iv131, 1 ; 2 uses
   %i.i = load i32, ptr %i.c, align 4
   %i.j = sext i32 %i.i to i64
@@ -517,15 +517,18 @@ bb.ai:                                            ; preds = %.lr.ph.i
 bb.aj:                                            ; preds = %.lr.ph, %bb.e, %bb.d
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %parse_one_reloption.exit, label %.lr.ph, !llvm.loop !45
+  br i1 %exitcond.not, label %.parse_one_reloption.exit_crit_edge, label %.lr.ph, !llvm.loop !45
 
-parse_one_reloption.exit:                         ; preds = %bb.aj, %bb.c, %.thread128.i, %.thread122.i
-  %.03645 = phi i32 [ %i.ae, %.thread122.i ], [ %i.ae, %.thread128.i ], [ 0, %bb.c ], [ %3, %bb.aj ]
+.parse_one_reloption.exit_crit_edge:              ; preds = %bb.aj
+  br i1 %1, label %bb.ak, label %bb.b
+
+parse_one_reloption.exit:                         ; preds = %bb.c, %.thread128.i, %.thread122.i
+  %.03645 = phi i32 [ %i.ae, %.thread122.i ], [ %i.ae, %.thread128.i ], [ 0, %bb.c ]
   %i.es = icmp sge i32 %.03645, %3
   %or.cond = and i1 %1, %i.es
   br i1 %or.cond, label %bb.ak, label %bb.b
 
-bb.ak:                                            ; preds = %parse_one_reloption.exit
+bb.ak:                                            ; preds = %.parse_one_reloption.exit_crit_edge, %parse_one_reloption.exit
   %i.et = load ptr, ptr %i.b, align 8
   %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.et, i64 %indvars.iv131
   %i.ev = load i64, ptr %i.eu, align 8

@@ -202,7 +202,7 @@ bb.cz:                                            ; preds = %.body152
 define hidden void @_RNvMNtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB2_8AutoHelp10write_help(ptr noalias noundef align 8 dereferenceable(48) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !229 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !nonnull !5, !align !10, !noundef !5 ; 4 uses
+  %i.b = load ptr, ptr %i.a, align 8, !nonnull !5, !align !10, !noundef !5 ; 5 uses
   %i.c = getelementptr i8, ptr %i.b, i64 328
   %.val = load ptr, ptr %i.c, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.d = getelementptr i8, ptr %i.b, i64 336
@@ -211,7 +211,11 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %.val, i64 %.idx ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !230)
   %.not27.i = icmp eq i64 %.val4, 0
-  br i1 %.not27.i, label %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit, label %.lr.ph.i
+  br i1 %.not27.i, label %._RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit_crit_edge, label %.lr.ph.i
+
+._RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit_crit_edge: ; preds = %bb.a
+  %1 = tail call noundef zeroext i1 @_RNvMs5_NtNtCsdjW2DEjcQy2_12clap_builder7builder7commandNtB5_7Command23has_visible_subcommands(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(776) %i.b)
+  br i1 %1, label %.split3, label %.split
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 41
@@ -273,7 +277,7 @@ bb.c:                                             ; preds = %.lr.ph.split.i
   br i1 %.not30.i, label %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs2_NtBN_7commandNtB41_7Command15get_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5e_8AutoHelp10write_help0E0E0B3c_EBP_.exit, label %.lr.ph.split.i
 
 _RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs2_NtBN_7commandNtB41_7Command15get_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5e_8AutoHelp10write_help0E0E0B3c_EBP_.exit: ; preds = %bb.c, %.backedge.i, %bb.b, %.backedge.us.i
-  %.lcssa.i = phi i1 [ true, %bb.b ], [ false, %.backedge.us.i ], [ false, %.backedge.i ], [ true, %bb.c ] ; 2 uses
+  %.lcssa.i = phi i1 [ true, %bb.b ], [ false, %.backedge.us.i ], [ false, %.backedge.i ], [ true, %bb.c ]
   br i1 %i.h, label %.lr.ph.split.us.i25, label %.lr.ph.split.i13
 
 .lr.ph.split.us.i25:                              ; preds = %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs2_NtBN_7commandNtB41_7Command15get_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5e_8AutoHelp10write_help0E0E0B3c_EBP_.exit, %.backedge.us.i29
@@ -332,17 +336,16 @@ _RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_build
   %i.aw = tail call noundef zeroext i1 @_RNvMs5_NtNtCsdjW2DEjcQy2_12clap_builder7builder7commandNtB5_7Command23has_visible_subcommands(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(776) %i.b) ; 0 uses
   br label %.split3
 
-_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit: ; preds = %.backedge.i17, %.backedge.us.i29, %bb.a
-  %.lcssa.i39 = phi i1 [ %.lcssa.i, %.backedge.us.i29 ], [ false, %bb.a ], [ %.lcssa.i, %.backedge.i17 ]
+_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit: ; preds = %.backedge.i17, %.backedge.us.i29
   %i.ax = tail call noundef zeroext i1 @_RNvMs5_NtNtCsdjW2DEjcQy2_12clap_builder7builder7commandNtB5_7Command23has_visible_subcommands(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(776) %i.b)
-  %brmerge1 = or i1 %.lcssa.i39, %i.ax
+  %brmerge1 = or i1 %.lcssa.i, %i.ax
   br i1 %brmerge1, label %.split3, label %.split
 
-.split3:                                          ; preds = %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit.thread, %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit
+.split3:                                          ; preds = %._RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit_crit_edge, %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit.thread, %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit
   tail call void @_RNvMs_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB4_12HelpTemplate20write_templated_help(ptr noalias noundef nonnull align 8 dereferenceable(48) %0, ptr noalias noundef nonnull readonly captures(address, read_provenance) @6, i64 noundef 81)
   br label %bb.d
 
-.split:                                           ; preds = %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit
+.split:                                           ; preds = %._RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit_crit_edge, %_RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3arg3ArgENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1E_8adapters6filter15filter_try_foldRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs5_NtBN_7commandNtB41_7Command19get_non_positionals0NCINvNvB1y_3any5checkB37_NCNvMNtNtBP_6output13help_templateNtB5i_8AutoHelp10write_helps_0E0E0B3c_EBP_.exit
   tail call void @_RNvMs_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB4_12HelpTemplate20write_templated_help(ptr noalias noundef nonnull align 8 dereferenceable(48) %0, ptr noalias noundef nonnull readonly captures(address, read_provenance) @5, i64 noundef 69)
   br label %bb.d
 

@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.ad = getelementptr inbounds nuw i8, ptr %17, i64 8
   %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 4
   %i.af = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 7 uses
-  %.sroa.2112.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %.sroa.2112.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
   %.sroa.24.0..sroa_idx.i323 = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 8 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
@@ -607,7 +607,7 @@ bb.bm:                                            ; preds = %bb.bh
 
 bb.bn:                                            ; preds = %bb.bm
   %.sroa.22.0.copyload.i349 = load ptr, ptr %.sroa.10.0..sroa_idx568, align 8, !tbaa !136 ; 5 uses
-  %i.lz = icmp ugt i64 %.sroa.01.0.copyload.i355.pr, 6 ; 4 uses
+  %i.lz = icmp ugt i64 %.sroa.01.0.copyload.i355.pr, 6 ; 3 uses
   br i1 %i.lz, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350, label %thread-pre-split598
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350: ; preds = %bb.bn
@@ -636,7 +636,7 @@ thread-pre-split598:                              ; preds = %bb.bn, %_ZN4absl12l
   br i1 %i.ml, label %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358: ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350, %thread-pre-split598
-  %.0.i6.i3521389 = phi i1 [ %i.lz, %thread-pre-split598 ], [ false, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350 ] ; 3 uses
+  %.0.i6.i3521389 = phi i1 [ %i.lz, %thread-pre-split598 ], [ false, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350 ] ; 2 uses
   %.sroa.01.0.copyload.i3551388 = phi i64 [ %.sroa.01.0.copyload.i355, %thread-pre-split598 ], [ %.sroa.01.0.copyload.i355.pr, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350 ] ; 2 uses
   %.sroa.22.0.copyload.i3571387 = phi ptr [ %.sroa.22.0.copyload.i357, %thread-pre-split598 ], [ %.sroa.22.0.copyload.i349, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i350 ] ; 4 uses
   %i.mm = load i32, ptr %.sroa.22.0.copyload.i3571387, align 1
@@ -652,24 +652,28 @@ _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_
   br i1 %i.mv, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361, label %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361: ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358
-  %i.mw = getelementptr inbounds nuw i8, ptr %.sroa.22.0.copyload.i3571387, i64 5 ; 2 uses
+  %i.mw = getelementptr inbounds nuw i8, ptr %.sroa.22.0.copyload.i3571387, i64 5 ; 3 uses
   store ptr %i.mw, ptr %.sroa.10.0..sroa_idx568, align 8, !tbaa !454
-  %i.mx = add i64 %.sroa.01.0.copyload.i3551388, -5 ; 2 uses
+  %i.mx = add i64 %.sroa.01.0.copyload.i3551388, -5 ; 3 uses
   store i64 %i.mx, ptr %22, align 8, !tbaa !153
-  br label %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362
+  %37 = load i8, ptr %.sroa.2112.0..sroa_idx, align 8, !tbaa !460, !range !80, !noundef !81
+  %38 = trunc nuw i8 %37 to i1
+  br i1 %38, label %bb.bo, label %bb.co
 
-_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362: ; preds = %thread-pre-split598, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361
-  %.0.i6.i3521390 = phi i1 [ %.0.i6.i3521389, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ], [ %.0.i6.i3521389, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %i.lz, %thread-pre-split598 ]
-  %.sroa.079.0.copyload = phi i64 [ %.sroa.01.0.copyload.i3551388, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ], [ %i.mx, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.sroa.01.0.copyload.i355, %thread-pre-split598 ] ; 5 uses
-  %.sroa.280.0.copyload = phi ptr [ %.sroa.22.0.copyload.i3571387, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ], [ %i.mw, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.sroa.22.0.copyload.i357, %thread-pre-split598 ] ; 3 uses
-  %.0.i6.i360 = phi i1 [ %.0.i6.i3521389, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ], [ true, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %i.lz, %thread-pre-split598 ]
+_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362: ; preds = %thread-pre-split598, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358
+  %.0.i6.i3521397 = phi i1 [ %i.lz, %thread-pre-split598 ], [ %.0.i6.i3521389, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ] ; 2 uses
+  %.sroa.01.0.copyload.i3551394 = phi i64 [ %.sroa.01.0.copyload.i355, %thread-pre-split598 ], [ %.sroa.01.0.copyload.i3551388, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ] ; 2 uses
+  %.sroa.22.0.copyload.i3571392 = phi ptr [ %.sroa.22.0.copyload.i357, %thread-pre-split598 ], [ %.sroa.22.0.copyload.i3571387, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i358 ] ; 2 uses
   %i.my = load i8, ptr %.sroa.2112.0..sroa_idx, align 8, !tbaa !460, !range !80, !noundef !81
   %i.mz = trunc nuw i8 %i.my to i1                ; 2 uses
-  %or.cond282 = and i1 %.0.i6.i360, %i.mz
+  %or.cond282 = and i1 %.0.i6.i3521397, %i.mz
   br i1 %or.cond282, label %bb.bo, label %bb.co
 
-bb.bo:                                            ; preds = %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362
-  br i1 %.0.i6.i3521390, label %bb.bp, label %bb.bw
+bb.bo:                                            ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362
+  %.0.i6.i3521395 = phi i1 [ %.0.i6.i3521389, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.0.i6.i3521397, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362 ]
+  %.sroa.280.0.copyload = phi ptr [ %i.mw, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.sroa.22.0.copyload.i3571392, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362 ]
+  %.sroa.079.0.copyload = phi i64 [ %i.mx, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.sroa.01.0.copyload.i3551394, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362 ] ; 3 uses
+  br i1 %.0.i6.i3521395, label %bb.bp, label %bb.bw
 
 bb.bp:                                            ; preds = %bb.bo
   %i.na = load i8, ptr %i.aa, align 16, !tbaa !134, !range !80, !noundef !81
@@ -1019,7 +1023,10 @@ bb.cn:                                            ; preds = %.loopexit.split-lp6
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #28
   br label %.loopexit.split-lp
 
-bb.co:                                            ; preds = %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362
+bb.co:                                            ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362
+  %39 = phi i64 [ %i.mx, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.sroa.01.0.copyload.i3551394, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362 ] ; 2 uses
+  %.sroa.254.0.copyload = phi ptr [ %i.mw, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %.sroa.22.0.copyload.i3571392, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362 ] ; 2 uses
+  %40 = phi i1 [ false, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread.i361 ], [ %i.mz, %_ZN4absl12lts_2025051213ConsumePrefixEPSt17basic_string_viewIcSt11char_traitsIcEES4_.exit362 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %27) #28
   store i8 0, ptr %i.an, align 8, !tbaa !172
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #28
@@ -1029,13 +1036,13 @@ bb.co:                                            ; preds = %_ZN4absl12lts_20250
   br i1 %.not1382, label %bb.cv, label %bb.cp
 
 bb.cp:                                            ; preds = %bb.co
-  %i.qg = load i8, ptr %.sroa.280.0.copyload, align 1, !tbaa !73
+  %i.qg = load i8, ptr %.sroa.254.0.copyload, align 1, !tbaa !73
   %i.qh = add i8 %i.qg, -48
   %i.qi = icmp ult i8 %i.qh, 10
   br i1 %i.qi, label %bb.cq, label %bb.cv
 
 bb.cq:                                            ; preds = %bb.cp
-  %i.qj = icmp eq i64 %.sroa.079.0.copyload, 1    ; 2 uses
+  %i.qj = icmp eq i64 %39, 1                      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #28
   store i64 30, ptr %11, align 8, !tbaa !135
   store ptr @.str.16, ptr %.sroa.24.0..sroa_idx.i391, align 8, !tbaa !136
@@ -1089,8 +1096,8 @@ bb.cw:                                            ; preds = %.lr.ph1903, %_ZNSt1
   %i.ra = add i64 %.0.i3961902, -1                ; 3 uses
   %i.rb = getelementptr inbounds nuw [32 x i8], ptr %i.qu, i64 %i.ra ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10), !noalias !465
-  store i64 %.sroa.079.0.copyload, ptr %10, align 8, !noalias !466
-  store ptr %.sroa.280.0.copyload, ptr %i.ar, align 8, !noalias !466
+  store i64 %39, ptr %10, align 8, !noalias !466
+  store ptr %.sroa.254.0.copyload, ptr %i.ar, align 8, !noalias !466
   %i.rc = getelementptr inbounds nuw i8, ptr %i.rb, i64 16
   %i.rd = load ptr, ptr %i.rc, align 8, !tbaa !168, !noalias !466
   %.not.i.i.i398 = icmp eq ptr %i.rd, null
@@ -1160,7 +1167,7 @@ bb.db:                                            ; preds = %bb.da
 
 _ZNSt14_Optional_baseIN6google8protobuf2io7Printer9ValueImplILb0EEELb0ELb0EED2Ev.exit: ; preds = %_ZN6google8protobuf2io12_GLOBAL__N_118LookupInFrameStackINS1_7Printer9ValueImplILb0EEEEESt8optionalIT_ESt17basic_string_viewIcSt11char_traitsIcEEN4absl12lts_202505124SpanISt8functionIFS9_SD_EEEE.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i402, %bb.cz, %bb.da
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #28
-  br i1 %i.mz, label %bb.dc, label %.thread604
+  br i1 %40, label %bb.dc, label %.thread604
 
 bb.dc:                                            ; preds = %_ZNSt14_Optional_baseIN6google8protobuf2io7Printer9ValueImplILb0EEELb0ELb0EED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #28

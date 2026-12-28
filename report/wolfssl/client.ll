@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %bb.f
   unreachable
 
 bb.i:                                             ; preds = %bb.g, %bb.e
-  %.3 = phi i32 [ %i.g, %bb.g ], [ %.1, %bb.e ]   ; 3 uses
+  %.3 = phi i32 [ %i.g, %bb.g ], [ %.1, %bb.e ]   ; 4 uses
   %i.j = icmp eq i32 %1, 3
   %or.cond5 = or i1 %i.b, %i.j
   %i.k = icmp ne i32 %2, 0
@@ -238,21 +238,22 @@ bb.n:                                             ; preds = %bb.m
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.t
   store i32 %.0, ptr %i.u, align 4, !tbaa !9
   %i.v = add nuw nsw i32 %.3, 1
-  br label %bb.p
+  %.not49 = icmp eq i32 %4, 0
+  br i1 %.not49, label %bb.s, label %bb.q
 
 bb.o:                                             ; preds = %bb.m
   tail call fastcc void @err_sys(ptr noundef nonnull @.str.210) #26
   unreachable
 
-bb.p:                                             ; preds = %bb.i, %bb.n
-  %.5 = phi i32 [ %i.v, %bb.n ], [ %.3, %bb.i ]   ; 2 uses
+bb.p:                                             ; preds = %bb.i
   %i.w = icmp ne i32 %4, 0
-  %i.x = icmp ne i32 %.5, 0
+  %i.x = icmp ne i32 %.3, 0
   %or.cond7 = and i1 %i.w, %i.x
   br i1 %or.cond7, label %bb.q, label %bb.s
 
-bb.q:                                             ; preds = %bb.p
-  %i.y = call i32 @wolfSSL_set_groups(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i32 noundef %.5) #21
+bb.q:                                             ; preds = %bb.n, %bb.p
+  %.548 = phi i32 [ %i.v, %bb.n ], [ %.3, %bb.p ]
+  %i.y = call i32 @wolfSSL_set_groups(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i32 noundef %.548) #21
   %.not = icmp eq i32 %i.y, 1
   br i1 %.not, label %bb.s, label %bb.r
 
@@ -260,7 +261,7 @@ bb.r:                                             ; preds = %bb.q
   call fastcc void @err_sys(ptr noundef nonnull @.str.212) #26
   unreachable
 
-bb.s:                                             ; preds = %bb.p, %bb.q
+bb.s:                                             ; preds = %bb.n, %bb.p, %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #21
   ret void
 }

@@ -205,7 +205,7 @@ bb.dc:                                            ; preds = %bb.db
   br label %bb.dd
 
 bb.dd:                                            ; preds = %bb.db, %bb.dc, %bb.da
-  %.0169 = phi i16 [ 0, %bb.da ], [ %i.va, %bb.dc ], [ 32767, %bb.db ] ; 2 uses
+  %.0169 = phi i16 [ 0, %bb.da ], [ %i.va, %bb.dc ], [ 32767, %bb.db ] ; 3 uses
   %i.vb = call fastcc ptr @bdf_get_font_property(ptr noundef nonnull %.1287, ptr noundef nonnull @.str.11) ; 2 uses
   %.not225 = icmp eq ptr %i.vb, null
   %i.vc = getelementptr inbounds nuw i8, ptr %i.vb, i64 16
@@ -224,9 +224,9 @@ bb.df:                                            ; preds = %bb.de
   %i.vf = trunc nsw i64 %.1 to i16
   %i.vg = call i16 @llvm.abs.i16(i16 %i.vf, i1 true) ; 2 uses
   %i.vh = getelementptr inbounds nuw i8, ptr %i.sc, i64 24 ; 3 uses
-  %i.vi = load i64, ptr %i.vh, align 8, !tbaa !81 ; 2 uses
+  %i.vi = load i64, ptr %i.vh, align 8, !tbaa !81 ; 3 uses
   %i.vj = icmp eq i64 %i.vi, 0
-  br i1 %i.vj, label %bb.dg, label %bb.di
+  br i1 %i.vj, label %bb.dg, label %8
 
 .thread380:                                       ; preds = %bb.dd
   %i.vk = getelementptr inbounds nuw i8, ptr %i.sc, i64 24 ; 2 uses
@@ -267,22 +267,28 @@ bb.dh:                                            ; preds = %bb.dg, %.thread297
   store i64 %i.vz, ptr %i.vx, align 8, !tbaa !81
   br label %bb.di
 
-bb.di:                                            ; preds = %.thread, %bb.dh, %bb.df
-  %7 = phi i64 [ %i.vq, %.thread ], [ %i.vi, %bb.df ], [ %i.vz, %bb.dh ] ; 2 uses
-  %.0168296 = phi i16 [ 32767, %.thread ], [ %i.vg, %bb.df ], [ %.0168295300, %bb.dh ]
+bb.di:                                            ; preds = %bb.dh, %.thread
+  %7 = phi i64 [ %i.vz, %bb.dh ], [ %i.vq, %.thread ] ; 2 uses
+  %.0168296.ph = phi i16 [ %.0168295300, %bb.dh ], [ 32767, %.thread ]
   %.not406 = icmp eq i16 %.0169, 0
   br i1 %.not406, label %.thread301, label %bb.dj
 
-bb.dj:                                            ; preds = %bb.di
+8:                                                ; preds = %bb.df
+  %.not410 = icmp eq i16 %.0169, 0
+  br i1 %.not410, label %.thread301, label %bb.dj
+
+bb.dj:                                            ; preds = %bb.di, %8
+  %9 = phi i64 [ %7, %bb.di ], [ %i.vi, %8 ]
+  %.0168296304 = phi i16 [ %.0168296.ph, %bb.di ], [ %i.vg, %8 ]
   %i.wa = zext nneg i16 %.0169 to i64
-  %i.wb = zext nneg i16 %.0168296 to i64
-  %i.wc = call i64 @FT_MulDiv(i64 noundef %7, i64 noundef %i.wa, i64 noundef %i.wb) #17
+  %i.wb = zext nneg i16 %.0168296304 to i64
+  %i.wc = call i64 @FT_MulDiv(i64 noundef %9, i64 noundef %i.wa, i64 noundef %i.wb) #17
   br label %.thread301
 
-.thread301:                                       ; preds = %bb.di, %.thread383, %.thread380, %bb.dj
-  %.sink404 = phi i64 [ %i.wc, %bb.dj ], [ %7, %bb.di ], [ %i.vl, %.thread380 ], [ %i.vo, %.thread383 ]
+.thread301:                                       ; preds = %8, %bb.di, %.thread383, %.thread380, %bb.dj
+  %.sink408 = phi i64 [ %i.wc, %bb.dj ], [ %7, %bb.di ], [ %i.vi, %8 ], [ %i.vl, %.thread380 ], [ %i.vo, %.thread383 ]
   %i.wd = getelementptr inbounds nuw i8, ptr %i.sc, i64 16
-  store i64 %.sink404, ptr %i.wd, align 8, !tbaa !151
+  store i64 %.sink408, ptr %i.wd, align 8, !tbaa !151
   %i.we = call fastcc ptr @bdf_get_font_property(ptr noundef nonnull %.1287, ptr noundef nonnull @.str.12) ; 2 uses
   %.not228 = icmp eq ptr %i.we, null
   br i1 %.not228, label %bb.dl, label %bb.dk

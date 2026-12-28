@@ -205,7 +205,7 @@ bb.a:
   %i.ba = alloca [48 x i8], align 8               ; 8 uses
   %i.bb = alloca [24 x i8], align 8               ; 11 uses
   %i.bc = alloca [40 x i8], align 8               ; 11 uses
-  %i.bd = alloca [8 x i8], align 8                ; 11 uses
+  %i.bd = alloca [8 x i8], align 8                ; 12 uses
   %i.be = alloca [64 x i8], align 8               ; 11 uses
   %i.bf = alloca [16 x i8], align 8               ; 7 uses
   %i.bg = alloca [8 x i8], align 8                ; 4 uses
@@ -608,16 +608,18 @@ bb.bx:                                            ; preds = %.body.i.i.i.i.i.i.i
   call void @_ZN4core9panicking16panic_in_cleanup17h5eff40bcc4481d72E() #37, !noalias !1302
   unreachable
 
-.body.i.i.i.i:                                    ; preds = %bb.by, %.body.i.i.i.i.i.i.i.i.i, %bb.bs
-  %.pn.i.i.i.i = phi { ptr, i32 } [ %i.mu, %bb.by ], [ %eh.lpad-body.i.i.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i ], [ %i.mf, %bb.bs ] ; 2 uses
+.body.i.i.i.i:                                    ; preds = %.body.i.i.i.i.i.i.i.i.i, %bb.bs
+  %eh.lpad-body.ph.i.i.i.i = phi { ptr, i32 } [ %i.mf, %bb.bs ], [ %eh.lpad-body.i.i.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %i.mt = load ptr, ptr %i.bd, align 8, !noalias !1293, !noundef !87
   %.not.i.i.i.i.a = icmp eq ptr %i.mt, null
   br i1 %.not.i.i.i.i.a, label %.body92.i, label %bb.cg
 
 bb.by:                                            ; preds = %bb.br
   %i.mu = landingpad { ptr, i32 }
-          cleanup
-  br label %.body.i.i.i.i
+          cleanup                                 ; 2 uses
+  %2 = load ptr, ptr %i.bd, align 8, !noalias !1293, !noundef !87
+  %.not.i.i.i.i = icmp eq ptr %2, null
+  br i1 %.not.i.i.i.i, label %.body92.i, label %bb.cg
 
 bb.bz:                                            ; preds = %.noexc6.i.i.i.i.i.i.i.i.i
   %.sroa.0.0.copyload16.pre.i.i.i.i = load i64, ptr %i.bb, align 8, !noalias !1311 ; 3 uses
@@ -714,13 +716,14 @@ bb.cf:                                            ; preds = %bb.cg
   call void @_ZN4core9panicking16panic_in_cleanup17h5eff40bcc4481d72E() #37, !noalias !1314
   unreachable
 
-bb.cg:                                            ; preds = %.body.i.i.i.i
+bb.cg:                                            ; preds = %bb.by, %.body.i.i.i.i
+  %.pn13.i.i.i.i = phi { ptr, i32 } [ %eh.lpad-body.ph.i.i.i.i, %.body.i.i.i.i ], [ %i.mu, %bb.by ]
   invoke void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hecc4569abb82fe73E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(8) %i.bd)
           to label %.body92.i unwind label %bb.cf, !noalias !1314
 
-.body92.i:                                        ; preds = %.critedge.i, %.body.i95.i, %bb.ci, %bb.cg, %bb.cd, %.body.i.i.i.i.i, %.body.i.i.i.i
-  %.sroa.044.2.i = phi i8 [ 0, %.critedge.i ], [ 1, %.body.i.i.i.i ], [ 1, %bb.cg ], [ 1, %bb.cd ], [ 1, %.body.i.i.i.i.i ], [ 0, %bb.ci ], [ 1, %.body.i95.i ] ; 2 uses
-  %.pn77.i = phi { ptr, i32 } [ %.pn.pn.i, %.critedge.i ], [ %.pn.i.i.i.i, %.body.i.i.i.i ], [ %.pn.i.i.i.i, %bb.cg ], [ %i.nf, %bb.cd ], [ %i.nf, %.body.i.i.i.i.i ], [ %i.nr, %bb.ci ], [ %eh.lpad-body.i.i, %.body.i95.i ] ; 2 uses
+.body92.i:                                        ; preds = %.critedge.i, %.body.i95.i, %bb.ci, %bb.cg, %bb.cd, %.body.i.i.i.i.i, %bb.by, %.body.i.i.i.i
+  %.sroa.044.2.i = phi i8 [ 0, %.critedge.i ], [ 1, %.body.i.i.i.i ], [ 1, %bb.cg ], [ 1, %bb.cd ], [ 1, %.body.i.i.i.i.i ], [ 1, %bb.by ], [ 0, %bb.ci ], [ 1, %.body.i95.i ] ; 2 uses
+  %.pn77.i = phi { ptr, i32 } [ %.pn.pn.i, %.critedge.i ], [ %eh.lpad-body.ph.i.i.i.i, %.body.i.i.i.i ], [ %.pn13.i.i.i.i, %bb.cg ], [ %i.nf, %bb.cd ], [ %i.nf, %.body.i.i.i.i.i ], [ %i.mu, %bb.by ], [ %i.nr, %bb.ci ], [ %eh.lpad-body.i.i, %.body.i95.i ] ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1315)
   call void @llvm.experimental.noalias.scope.decl(metadata !1316)
   call void @llvm.experimental.noalias.scope.decl(metadata !1317)
@@ -1123,7 +1126,7 @@ bb.dp:                                            ; preds = %bb.do
   br label %.body.i.i.i.i100.i
 
 .body.i.i.i.i100.i:                               ; preds = %bb.dp, %.body.i.i.i.i.i.i.i.i.i.i.i.i, %.body6.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.pn.i.i.i.i.i = phi { ptr, i32 } [ %.pn.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ry, %bb.dp ], [ %.pn.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.body6.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
+  %.pn.i.i.i.i.i = phi { ptr, i32 } [ %.pn.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.body6.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ry, %bb.dp ], [ %.pn.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %i.rz = load ptr, ptr %i.as, align 8, !noalias !1344, !noundef !87
   %.not.i.i.i.i.i166 = icmp eq ptr %i.rz, null
   br i1 %.not.i.i.i.i.i166, label %.body.i101.i, label %bb.dt

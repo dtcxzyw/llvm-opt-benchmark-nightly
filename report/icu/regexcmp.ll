@@ -204,7 +204,7 @@ bb.a:
   %26 = alloca %"class.icu_78::ConstChar16Ptr", align 8 ; 4 uses
   %27 = alloca %"class.icu_78::ConstChar16Ptr", align 8 ; 4 uses
   %28 = alloca %"class.icu_78::UnicodeSet", align 8 ; 7 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !27
   %i.e = load i32, ptr %i.d, align 4, !tbaa !51
   %i.f = icmp slt i32 %i.e, 1
@@ -607,7 +607,7 @@ _ZN6icu_7812LocalPointerINS_10UnicodeSetEE29adoptInsteadAndCheckErrorCodeEPS1_R1
   %.2 = phi i8 [ %.148, %_ZN6icu_7812LocalPointerINS_10UnicodeSetEE29adoptInsteadAndCheckErrorCodeEPS1_R10UErrorCode.exit96.thread ], [ %2, %_ZN6icu_7812LocalPointerINS_10UnicodeSetEE29adoptInsteadAndCheckErrorCodeEPS1_R10UErrorCode.exit ], [ %2, %bb.v ], [ %2, %bb.s ], [ %2, %bb.t ], [ %2, %bb.u ], [ %2, %bb.af ], [ %2, %bb.ad ], [ %2, %bb.ae ], [ %2, %.thread134 ]
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %4) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
-  %i.ki = load i32, ptr %i.b, align 4, !tbaa !51  ; 3 uses
+  %i.ki = load i32, ptr %i.b, align 4, !tbaa !51  ; 4 uses
   %i.kj = icmp sgt i32 %i.ki, 0
   br i1 %i.kj, label %bb.fy, label %bb.fr
 
@@ -657,19 +657,23 @@ bb.fy:                                            ; preds = %_ZN6icu_7812LocalPo
 
 bb.fz:                                            ; preds = %bb.fy
   store i32 66308, ptr %i.b, align 4, !tbaa !51
-  br label %bb.ga
+  %29 = load ptr, ptr %i.c, align 8, !tbaa !27    ; 2 uses
+  %30 = load i32, ptr %29, align 4, !tbaa !51
+  %31 = icmp slt i32 %30, 1
+  br i1 %31, label %bb.gb, label %_ZN6icu_7812RegexCompile5errorE10UErrorCode.exit
 
-bb.ga:                                            ; preds = %bb.fz, %bb.fy
-  %29 = phi i32 [ 66308, %bb.fz ], [ %i.ki, %bb.fy ] ; 2 uses
+bb.ga:                                            ; preds = %bb.fy
   %i.kr = load ptr, ptr %i.c, align 8, !tbaa !27  ; 2 uses
   %i.ks = load i32, ptr %i.kr, align 4, !tbaa !51
   %i.kt = icmp slt i32 %i.ks, 1
-  %i.ku = icmp eq i32 %29, 7
+  %i.ku = icmp eq i32 %i.ki, 7
   %or.cond.i = or i1 %i.ku, %i.kt
   br i1 %or.cond.i, label %bb.gb, label %_ZN6icu_7812RegexCompile5errorE10UErrorCode.exit
 
-bb.gb:                                            ; preds = %bb.ga
-  store i32 %29, ptr %i.kr, align 4, !tbaa !51
+bb.gb:                                            ; preds = %bb.fz, %bb.ga
+  %32 = phi ptr [ %29, %bb.fz ], [ %i.kr, %bb.ga ]
+  %33 = phi i32 [ 66308, %bb.fz ], [ %i.ki, %bb.ga ]
+  store i32 %33, ptr %32, align 4, !tbaa !51
   %i.kv = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.kw = load i64, ptr %i.kv, align 8, !tbaa !32 ; 2 uses
   %i.kx = icmp sgt i64 %i.kw, 2147483647
@@ -733,7 +737,7 @@ bb.ge:                                            ; preds = %bb.gd, %bb.gc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
   br label %_ZN6icu_7812RegexCompile5errorE10UErrorCode.exit
 
-_ZN6icu_7812RegexCompile5errorE10UErrorCode.exit: ; preds = %.noexc103, %bb.ga
+_ZN6icu_7812RegexCompile5errorE10UErrorCode.exit: ; preds = %bb.fz, %.noexc103, %bb.ga
   %.pr = load ptr, ptr %3, align 8, !tbaa !95     ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
   %i.me = icmp eq ptr %.pr, null

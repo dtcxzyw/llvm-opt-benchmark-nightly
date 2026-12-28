@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %_ZN6embree12rtcore_
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN6embree8Geometry10pointQueryEPNS_11PointQueryKILi1EEEPNS_17PointQueryContextE(ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(88) %0, ptr nofree noundef writeonly captures(none) %1, ptr nofree noundef captures(none) %2) local_unnamed_addr #12 align 2 {
 bb.a:
-  %3 = alloca %struct.RTCPointQueryFunctionArguments, align 16 ; 9 uses
+  %3 = alloca %struct.RTCPointQueryFunctionArguments, align 16 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 16
@@ -241,19 +241,21 @@ bb.b:                                             ; preds = %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.u = load ptr, ptr %i.t, align 16             ; 2 uses
   %.not20228 = icmp eq ptr %i.u, null
-  br i1 %.not20228, label %_ZN6embree17PointQueryContext10updateAABBEv.exit, label %.split
+  br i1 %.not20228, label %_ZN6embree17PointQueryContext10updateAABBEv.exit, label %.thread..split_crit_edge
 
-.split:                                           ; preds = %.thread, %bb.b
-  %4 = phi ptr [ %i.u, %.thread ], [ %i.s, %bb.b ]
-  %.0229 = phi i1 [ false, %.thread ], [ %i.q, %bb.b ]
-  %i.v = call noundef zeroext i1 %4(ptr noundef nonnull %3)
-  %i.w = or i1 %.0229, %i.v
+.thread..split_crit_edge:                         ; preds = %.thread
+  %4 = call noundef zeroext i1 %i.u(ptr noundef nonnull %3)
+  br i1 %4, label %bb.d, label %_ZN6embree17PointQueryContext10updateAABBEv.exit
+
+.split:                                           ; preds = %bb.b
+  %i.v = call noundef zeroext i1 %i.s(ptr noundef nonnull %3)
+  %i.w = or i1 %i.q, %i.v
   br i1 %i.w, label %bb.d, label %_ZN6embree17PointQueryContext10updateAABBEv.exit
 
 bb.c:                                             ; preds = %bb.b
   br i1 %i.q, label %bb.d, label %_ZN6embree17PointQueryContext10updateAABBEv.exit
 
-bb.d:                                             ; preds = %.split, %bb.c
+bb.d:                                             ; preds = %.thread..split_crit_edge, %.split, %bb.c
   %i.x = load ptr, ptr %i.i, align 8              ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 136
   %i.z = load i32, ptr %i.y, align 8              ; 2 uses
@@ -343,8 +345,8 @@ bb.h:                                             ; preds = %bb.e
   store float %i.cl, ptr %i.cm, align 16
   br label %_ZN6embree17PointQueryContext10updateAABBEv.exit
 
-_ZN6embree17PointQueryContext10updateAABBEv.exit: ; preds = %.thread, %bb.g, %.critedge.i, %.split, %bb.h, %bb.d, %bb.c
-  %.1221 = phi i1 [ false, %.split ], [ false, %bb.c ], [ true, %bb.h ], [ true, %bb.d ], [ true, %.critedge.i ], [ true, %bb.g ], [ false, %.thread ]
+_ZN6embree17PointQueryContext10updateAABBEv.exit: ; preds = %.thread..split_crit_edge, %.thread, %bb.g, %.critedge.i, %.split, %bb.h, %bb.d, %bb.c
+  %.1221 = phi i1 [ false, %.split ], [ false, %bb.c ], [ true, %bb.h ], [ true, %bb.d ], [ true, %.critedge.i ], [ true, %bb.g ], [ false, %.thread ], [ false, %.thread..split_crit_edge ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   ret i1 %.1221
 }

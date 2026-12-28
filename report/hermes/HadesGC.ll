@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %_ZN4llvh9BitVector4
 _ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit: ; preds = %._ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit_crit_edge, %bb.f, %_ZN4llvh9BitVector4growEj.exit
   %i.ak = phi i64 [ %i.c, %._ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit_crit_edge ], [ %.sroa.speculated.i, %bb.f ], [ %.sroa.speculated.i, %_ZN4llvh9BitVector4growEj.exit ] ; 2 uses
   %i.al = phi i32 [ %.pre, %._ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit_crit_edge ], [ %i.o, %bb.f ], [ %i.o, %_ZN4llvh9BitVector4growEj.exit ] ; 4 uses
-  %i.am = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
+  %i.am = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   %i.an = icmp ugt i32 %1, %i.al
   br i1 %i.an, label %bb.g, label %_ZN4llvh9BitVector15set_unused_bitsEb.exit
 
@@ -257,16 +257,18 @@ bb.j:                                             ; preds = %bb.i
   %i.bm = load i64, ptr %i.bl, align 8, !tbaa !94
   %i.bn = and i64 %i.bm, %i.bh
   store i64 %i.bn, ptr %i.bl, align 8, !tbaa !94
-  br label %_ZN4llvh9BitVector15set_unused_bitsEb.exit
-
-_ZN4llvh9BitVector15set_unused_bitsEb.exit:       ; preds = %bb.j, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit.i, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit
-  %3 = phi i32 [ %i.ax, %bb.j ], [ %i.ax, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit.i ], [ %i.al, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit ]
   store i32 %1, ptr %i.am, align 8, !tbaa !342
-  %i.bo = icmp ult i32 %1, %3
+  %3 = icmp ult i32 %1, %i.ax
+  br i1 %3, label %bb.k, label %_ZN4llvh9BitVector17clear_unused_bitsEv.exit
+
+_ZN4llvh9BitVector15set_unused_bitsEb.exit:       ; preds = %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit.i, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit
+  %4 = phi i32 [ %i.al, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit ], [ %i.ax, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit.i ]
+  store i32 %1, ptr %i.am, align 8, !tbaa !342
+  %i.bo = icmp ult i32 %1, %4
   %or.cond = or i1 %2, %i.bo
   br i1 %or.cond, label %bb.k, label %_ZN4llvh9BitVector17clear_unused_bitsEv.exit
 
-bb.k:                                             ; preds = %_ZN4llvh9BitVector15set_unused_bitsEb.exit.thread, %_ZN4llvh9BitVector15set_unused_bitsEb.exit
+bb.k:                                             ; preds = %bb.j, %_ZN4llvh9BitVector15set_unused_bitsEb.exit.thread, %_ZN4llvh9BitVector15set_unused_bitsEb.exit
   %i.bp = add i32 %1, 63
   %i.bq = lshr i32 %i.bp, 6                       ; 2 uses
   %i.br = load i64, ptr %i.b, align 8, !tbaa !892 ; 2 uses
@@ -302,7 +304,7 @@ bb.m:                                             ; preds = %_ZN4llvh9BitVector1
   store i64 %i.ci, ptr %i.cg, align 8, !tbaa !94
   br label %_ZN4llvh9BitVector17clear_unused_bitsEv.exit
 
-_ZN4llvh9BitVector17clear_unused_bitsEv.exit:     ; preds = %bb.m, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit.i.i, %_ZN4llvh9BitVector15set_unused_bitsEb.exit
+_ZN4llvh9BitVector17clear_unused_bitsEv.exit:     ; preds = %bb.j, %bb.m, %_ZN4llvh9BitVector10init_wordsENS_15MutableArrayRefImEEb.exit.i.i, %_ZN4llvh9BitVector15set_unused_bitsEb.exit
   ret void
 }
 

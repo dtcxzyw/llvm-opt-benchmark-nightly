@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = tail call fastcc i32 @getoption(ptr noundef %0, ptr noundef %2, ptr noundef %3) ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
-  %i.c = load i32, ptr %3, align 4, !tbaa !19     ; 2 uses
+  %i.c = load i32, ptr %3, align 4, !tbaa !19     ; 3 uses
   %i.d = icmp eq i32 %i.b, 9
   br i1 %i.d, label %bb.b, label %bb.e
 
@@ -221,25 +221,30 @@ bb.c:                                             ; preds = %bb.b
   %i.j = load i32, ptr %i.a, align 4              ; 3 uses
   %i.k = icmp eq i32 %i.j, 0
   %or.cond = select i1 %i.i, i1 true, i1 %i.k
-  br i1 %or.cond, label %bb.d, label %bb.e
+  br i1 %or.cond, label %bb.d, label %.thr_comm
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.l = phi i32 [ %i.j, %bb.c ], [ %i.c, %bb.b ]
   %i.m = load ptr, ptr %0, align 8, !tbaa !15
   %i.n = tail call i32 @luaL_argerror(ptr noundef %i.m, i32 noundef 1, ptr noundef nonnull @.str.9) #7 ; 0 uses
-  br label %bb.e
+  br label %.thr_comm
 
-bb.e:                                             ; preds = %bb.d, %bb.c, %bb.a
-  %5 = phi i32 [ %i.l, %bb.d ], [ %i.j, %bb.c ], [ %i.c, %bb.a ] ; 2 uses
-  %i.o = icmp slt i32 %5, 2
+.thr_comm:                                        ; preds = %bb.c, %bb.d
+  %.ph = phi i32 [ %i.j, %bb.c ], [ %i.l, %bb.d ] ; 2 uses
+  %5 = icmp slt i32 %.ph, 2
+  br i1 %5, label %bb.i, label %bb.f
+
+bb.e:                                             ; preds = %bb.a
+  %i.o = icmp slt i32 %i.c, 2
   %i.p = icmp eq i32 %i.b, 5
   %or.cond3 = or i1 %i.p, %i.o
   br i1 %or.cond3, label %bb.i, label %bb.f
 
-bb.f:                                             ; preds = %bb.e
+bb.f:                                             ; preds = %.thr_comm, %bb.e
+  %6 = phi i32 [ %.ph, %.thr_comm ], [ %i.c, %bb.e ]
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.r = load i32, ptr %i.q, align 4, !tbaa !17
-  %spec.select = tail call i32 @llvm.smin.i32(i32 %5, i32 %i.r) ; 3 uses
+  %spec.select = tail call i32 @llvm.smin.i32(i32 %6, i32 %i.r) ; 3 uses
   %i.s = tail call range(i32 0, 33) i32 @llvm.ctpop.i32(i32 %spec.select)
   %.not = icmp samesign ult i32 %i.s, 2
   br i1 %.not, label %bb.h, label %bb.g
@@ -257,8 +262,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.z = and i32 %i.y, %i.v
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.e, %bb.h
-  %storemerge = phi i32 [ %i.z, %bb.h ], [ 0, %bb.e ]
+bb.i:                                             ; preds = %.thr_comm, %bb.e, %bb.h
+  %storemerge = phi i32 [ %i.z, %bb.h ], [ 0, %bb.e ], [ 0, %.thr_comm ]
   store i32 %storemerge, ptr %4, align 4, !tbaa !19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret i32 %i.b

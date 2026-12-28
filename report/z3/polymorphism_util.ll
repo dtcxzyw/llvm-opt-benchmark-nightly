@@ -205,16 +205,19 @@ bb.l:                                             ; preds = %_ZNK15ref_vector_co
   %i.aq = getelementptr inbounds nuw i8, ptr %8, i64 40 ; 3 uses
   store ptr null, ptr %i.aq, align 8, !tbaa !33
   %.not64 = icmp eq i32 %2, 0
-  br i1 %.not64, label %._crit_edge, label %.lr.ph.preheader
+  br i1 %.not64, label %.._crit_edge_crit_edge, label %.lr.ph.preheader
+
+.._crit_edge_crit_edge:                           ; preds = %bb.l
+  %.not82 = icmp eq ptr %4, null
+  br i1 %.not82, label %bb.aa, label %bb.n
 
 .lr.ph.preheader:                                 ; preds = %bb.l
   %i.ar = zext i32 %2 to i64
   br label %.lr.ph
 
-._crit_edge:                                      ; preds = %bb.m, %bb.l
-  %.lcssa = phi i1 [ true, %bb.l ], [ %i.ay, %bb.m ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.m
   %i.as = icmp ne ptr %4, null
-  %or.cond = and i1 %i.as, %.lcssa
+  %or.cond = and i1 %i.as, %i.ay
   br i1 %or.cond, label %bb.n, label %bb.o
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.m
@@ -225,7 +228,7 @@ bb.l:                                             ; preds = %_ZNK15ref_vector_co
   %i.aw = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !36
   %i.ay = invoke noundef zeroext i1 @_ZN12polymorphism12substitution5matchEP4sortS2_(ptr noundef nonnull align 8 dereferenceable(48) %8, ptr noundef %i.av, ptr noundef %i.ax)
-          to label %bb.m unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
+          to label %bb.m unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
 
 bb.m:                                             ; preds = %.lr.ph
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -233,7 +236,7 @@ bb.m:                                             ; preds = %.lr.ph
   %i.ba = select i1 %i.ay, i1 %i.az, i1 false
   br i1 %i.ba, label %.lr.ph, label %._crit_edge, !llvm.loop !206
 
-bb.n:                                             ; preds = %._crit_edge
+bb.n:                                             ; preds = %.._crit_edge_crit_edge, %._crit_edge
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !38
   %i.bd = invoke noundef zeroext i1 @_ZN12polymorphism12substitution5matchEP4sortS2_(ptr noundef nonnull align 8 dereferenceable(48) %8, ptr noundef %i.bc, ptr noundef nonnull %4)
@@ -245,7 +248,7 @@ bb.n:                                             ; preds = %._crit_edge
   br label %.loopexit.split-lp
 
 bb.o:                                             ; preds = %bb.n, %._crit_edge
-  %.127 = phi i1 [ %.lcssa, %._crit_edge ], [ %i.bd, %bb.n ]
+  %.127 = phi i1 [ %i.bd, %bb.n ], [ %i.ay, %._crit_edge ]
   br i1 %.127, label %bb.aa, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
@@ -323,7 +326,7 @@ bb.z:                                             ; preds = %bb.y, %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #18
   br label %.loopexit.split-lp
 
-bb.aa:                                            ; preds = %bb.o
+bb.aa:                                            ; preds = %.._crit_edge_crit_edge, %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #18
   %i.br = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !38

@@ -204,7 +204,9 @@ bb.aj:                                            ; preds = %bb.ai
 _ZNK5boost6system10error_codecvbEv.exit.thread46.thread: ; preds = %bb.aj
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
-  br label %bb.am
+  %13 = load i32, ptr %1, align 8
+  %.not69 = icmp eq i32 %13, 0
+  br i1 %.not69, label %_ZNK5boost6system10error_codecvbEv.exit24.thread51, label %_ZNK5boost6system10error_codecvbEv.exit24.thread
 
 _ZNK5boost6system10error_codecvbEv.exit.thread:   ; preds = %bb.aj
   %i.eo = load ptr, ptr %0, align 8, !tbaa !397   ; 2 uses
@@ -260,19 +262,18 @@ _ZNK5boost6system10error_codecvbEv.exit.thread46.thread64: ; preds = %bb.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   br label %_ZNK5boost6system10error_codecvbEv.exit24.thread
 
-bb.am:                                            ; preds = %_ZNK5boost6system10error_codecvbEv.exit.thread46.thread, %_ZNK5boost6system10error_codecvbEv.exit.thread46
-  %13 = phi i64 [ 1, %_ZNK5boost6system10error_codecvbEv.exit.thread46.thread ], [ %i.fa, %_ZNK5boost6system10error_codecvbEv.exit.thread46 ]
-  %i.fc = icmp ne i64 %13, 1
+bb.am:                                            ; preds = %_ZNK5boost6system10error_codecvbEv.exit.thread46
+  %i.fc = icmp ne i64 %i.fa, 1
   %i.fd = load i32, ptr %1, align 8
   %i.fe = icmp ne i32 %i.fd, 0
   %or.cond55 = select i1 %i.fc, i1 true, i1 %i.fe
   br i1 %or.cond55, label %_ZNK5boost6system10error_codecvbEv.exit24.thread, label %_ZNK5boost6system10error_codecvbEv.exit24.thread51
 
-_ZNK5boost6system10error_codecvbEv.exit24.thread: ; preds = %_ZNK5boost6system10error_codecvbEv.exit.thread46.thread64, %bb.am
+_ZNK5boost6system10error_codecvbEv.exit24.thread: ; preds = %_ZNK5boost6system10error_codecvbEv.exit.thread46.thread64, %_ZNK5boost6system10error_codecvbEv.exit.thread46.thread, %bb.am
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %.sroa.0, i8 0, i64 128, i1 false)
   br label %bb.an
 
-_ZNK5boost6system10error_codecvbEv.exit24.thread51: ; preds = %_ZNK5boost6system10error_codecvbEv.exit.thread46, %bb.am
+_ZNK5boost6system10error_codecvbEv.exit24.thread51: ; preds = %_ZNK5boost6system10error_codecvbEv.exit.thread46, %_ZNK5boost6system10error_codecvbEv.exit.thread46.thread, %bb.am
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %.sroa.0, ptr noundef nonnull align 8 dereferenceable(128) %.sroa.029.1, i64 128, i1 false), !tbaa.struct !381
   %i.ff = getelementptr inbounds nuw i8, ptr %.sroa.029.1, i64 128
   %i.fg = load i64, ptr %i.ff, align 8, !tbaa !151

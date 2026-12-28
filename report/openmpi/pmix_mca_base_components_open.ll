@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %.not.i, label %bb.d, label %open_components.exit
 
 bb.d:                                             ; preds = %bb.c
-  %or.cond.i = icmp ult i32 %i.e, 64              ; 5 uses
+  %or.cond.i = icmp ult i32 %i.e, 64              ; 6 uses
   br i1 %or.cond.i, label %bb.e, label %bb.g
 
 bb.e:                                             ; preds = %bb.d
@@ -282,9 +282,12 @@ bb.p:                                             ; preds = %bb.l
   %i.ag = getelementptr inbounds nuw i8, ptr %i.v, i64 84 ; 3 uses
   %i.ah = load i32, ptr @show_load_errors, align 4, !tbaa !22 ; 2 uses
   switch i32 %i.ah, label %bb.q [
-    i32 0, label %pmix_mca_base_show_load_errors.exit.i
+    i32 0, label %.pmix_mca_base_show_load_errors.exit_crit_edge.i
     i32 3, label %pmix_mca_base_show_load_errors.exit.thread.i
   ]
+
+.pmix_mca_base_show_load_errors.exit_crit_edge.i: ; preds = %bb.p
+  br i1 %or.cond.i, label %bb.t, label %.thread.thread.i
 
 bb.q:                                             ; preds = %bb.p
   %i.ai = icmp eq i32 %i.ah, 1                    ; 3 uses
@@ -320,12 +323,12 @@ bb.s:                                             ; preds = %bb.r, %.lr.ph.split
   %i.au = xor i1 %i.ai, true
   br label %pmix_mca_base_show_load_errors.exit.i
 
-pmix_mca_base_show_load_errors.exit.i:            ; preds = %bb.r, %._crit_edge.i.i, %bb.p
-  %.1.i.i = phi i1 [ true, %bb.p ], [ %i.au, %._crit_edge.i.i ], [ %i.ai, %bb.r ]
+pmix_mca_base_show_load_errors.exit.i:            ; preds = %bb.r, %._crit_edge.i.i
+  %.1.i.i = phi i1 [ %i.au, %._crit_edge.i.i ], [ %i.ai, %bb.r ]
   %brmerge.not.i = and i1 %or.cond.i, %.1.i.i
   br i1 %brmerge.not.i, label %bb.t, label %pmix_mca_base_show_load_errors.exit.thread.i
 
-bb.t:                                             ; preds = %pmix_mca_base_show_load_errors.exit.i
+bb.t:                                             ; preds = %pmix_mca_base_show_load_errors.exit.i, %.pmix_mca_base_show_load_errors.exit_crit_edge.i
   %i.av = load i32, ptr %i.s, align 4, !tbaa !52
   %i.aw = icmp sgt i32 %i.av, -1
   br i1 %i.aw, label %bb.u, label %.thread.thread.i
@@ -346,7 +349,7 @@ bb.v:                                             ; preds = %.thread.i
   tail call void (i32, ptr, ...) @pmix_output(i32 noundef %i.e, ptr noundef nonnull @.str.17, ptr noundef nonnull %i.ag) #15
   br label %.thread.thread.i
 
-.thread.thread.i:                                 ; preds = %bb.v, %.thread.i, %pmix_mca_base_show_load_errors.exit.thread.i, %bb.t, %bb.l
+.thread.thread.i:                                 ; preds = %bb.v, %.thread.i, %pmix_mca_base_show_load_errors.exit.thread.i, %bb.t, %.pmix_mca_base_show_load_errors.exit_crit_edge.i, %bb.l
   tail call void @pmix_mca_base_component_close(ptr noundef nonnull %i.v, i32 noundef %i.e) #15
   %i.ay = load ptr, ptr %.0.in87.i, align 8, !tbaa !30 ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %.06486.i, i64 128

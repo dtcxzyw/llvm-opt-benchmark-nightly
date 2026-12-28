@@ -205,13 +205,13 @@ bb.ly:                                            ; preds = %bb.lx
   unreachable
 
 bb.lz:                                            ; preds = %bb.ly
-  %i.dor = zext nneg i32 %.051.i to i64           ; 2 uses
+  %i.dor = zext nneg i32 %.051.i to i64
   %i.dos = load i32, ptr %i.l, align 4, !tbaa !36, !noalias !772
-  %i.dot = sext i32 %i.dos to i64                 ; 2 uses
+  %i.dot = sext i32 %i.dos to i64
   %i.dou = mul nsw i64 %i.dot, %i.dor
   %i.dov = load i32, ptr %i.m, align 4, !tbaa !36, !noalias !772 ; 3 uses
-  %i.dow = sext i32 %i.dov to i64                 ; 2 uses
-  %i.dox = mul i64 %i.dou, %i.dow                 ; 22 uses
+  %i.dow = sext i32 %i.dov to i64
+  %i.dox = mul i64 %i.dou, %i.dow                 ; 21 uses
   %i.doy = getelementptr inbounds nuw i8, ptr %29, i64 24
   %.not256.i = icmp ne i64 %i.dox, 0              ; 3 uses
   br i1 %.not256.i, label %bb.ma, label %bb.mc
@@ -275,7 +275,7 @@ bb.md:                                            ; preds = %.lr.ph
   br i1 %or.cond.i208, label %iter.check1695, label %.loopexit202.i
 
 iter.check1695:                                   ; preds = %._crit_edge
-  %i.dpw = load ptr, ptr %i.dkv, align 8, !tbaa !84, !noalias !772 ; 3 uses
+  %i.dpw = load ptr, ptr %i.dkv, align 8, !tbaa !84, !noalias !772 ; 4 uses
   %min.iters.check1681 = icmp ult i64 %i.dox, 4
   br i1 %min.iters.check1681, label %vec.epilog.scalar.ph1697.preheader, label %vector.scevcheck
 
@@ -362,17 +362,23 @@ vec.epilog.scalar.ph1697:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit202.loopexit.i:                          ; preds = %vec.epilog.scalar.ph1697, %vec.epilog.middle.block1706, %middle.block1693
   %.pre212.i = load float, ptr %i.n, align 4, !tbaa !79, !noalias !772
-  br label %.loopexit202.i
+  %109 = call noundef float @llvm.fabs.f32(float %.pre212.i)
+  %110 = fcmp une float %109, 1.000000e+00
+  br i1 %110, label %iter.check1727, label %.loopexit.i209
 
-.loopexit202.i:                                   ; preds = %.loopexit202.loopexit.i, %._crit_edge
-  %109 = phi float [ %.pre212.i, %.loopexit202.loopexit.i ], [ %i.dpu, %._crit_edge ]
-  %i.dqt = call noundef float @llvm.fabs.f32(float %109)
+.loopexit202.i:                                   ; preds = %._crit_edge
+  %i.dqt = call noundef float @llvm.fabs.f32(float %i.dpu)
   %i.dqu = fcmp une float %i.dqt, 1.000000e+00
   %or.cond206.i = and i1 %.not256.i, %i.dqu
-  br i1 %or.cond206.i, label %iter.check1727, label %.loopexit.i209
+  br i1 %or.cond206.i, label %.loopexit202.i..lr.ph205.i_crit_edge, label %.loopexit.i209
 
-iter.check1727:                                   ; preds = %.loopexit202.i
-  %110 = load ptr, ptr %i.dkv, align 8, !tbaa !84, !noalias !772 ; 5 uses
+.loopexit202.i..lr.ph205.i_crit_edge:             ; preds = %.loopexit202.i
+  %.pre1091 = load ptr, ptr %i.dkv, align 8, !tbaa !84, !noalias !772
+  br label %iter.check1727
+
+iter.check1727:                                   ; preds = %.loopexit202.i..lr.ph205.i_crit_edge, %.loopexit202.loopexit.i
+  %111 = phi ptr [ %.pre1091, %.loopexit202.i..lr.ph205.i_crit_edge ], [ %i.dpw, %.loopexit202.loopexit.i ] ; 5 uses
+  %umax = call i64 @llvm.umax.i64(i64 %i.dox, i64 1) ; 3 uses
   %min.iters.check1712 = icmp ult i64 %i.dox, 4
   br i1 %min.iters.check1712, label %vec.epilog.scalar.ph1729.preheader, label %vector.scevcheck1709
 
@@ -385,12 +391,10 @@ vector.scevcheck1709:                             ; preds = %iter.check1727
   br i1 %i.dqz, label %vec.epilog.scalar.ph1729.preheader, label %vector.memcheck1713
 
 vector.memcheck1713:                              ; preds = %vector.scevcheck1709
-  %111 = mul nsw i64 %i.dot, %i.dow
-  %112 = mul i64 %111, %i.dor
-  %i.dra = shl i64 %112, 2
-  %i.drb = getelementptr i8, ptr %110, i64 %i.dra
+  %i.dra = shl nuw nsw i64 %i.dox, 2
+  %i.drb = getelementptr i8, ptr %111, i64 %i.dra
   %i.drc = getelementptr inbounds nuw i8, ptr %i.n, i64 4
-  %bound0 = icmp ult ptr %110, %i.drc
+  %bound0 = icmp ult ptr %111, %i.drc
   %bound1 = icmp ult ptr %i.n, %i.drb
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %vec.epilog.scalar.ph1729.preheader, label %vector.main.loop.iter.check1714
@@ -400,8 +404,8 @@ vector.main.loop.iter.check1714:                  ; preds = %vector.memcheck1713
   br i1 %min.iters.check1715, label %vec.epilog.ph1731, label %vector.ph1716
 
 vector.ph1716:                                    ; preds = %vector.main.loop.iter.check1714
-  %i.drd = and i64 %i.dox, 28
-  %n.vec1717 = and i64 %i.dox, 8589934560         ; 4 uses
+  %i.drd = and i64 %umax, 28
+  %n.vec1717 = and i64 %umax, 8589934560          ; 4 uses
   %i.dre = load float, ptr %i.n, align 4, !tbaa !79, !alias.scope !773, !noalias !772
   %.scalar = call float @llvm.fabs.f32(float %i.dre)
   %i.drf = insertelement <8 x float> poison, float %.scalar, i64 0
@@ -410,7 +414,7 @@ vector.ph1716:                                    ; preds = %vector.main.loop.it
 
 vector.body1718:                                  ; preds = %vector.ph1716, %vector.body1718
   %index1719 = phi i64 [ 0, %vector.ph1716 ], [ %index.next1724, %vector.body1718 ] ; 2 uses
-  %i.drh = getelementptr inbounds nuw [4 x i8], ptr %110, i64 %index1719 ; 5 uses
+  %i.drh = getelementptr inbounds nuw [4 x i8], ptr %111, i64 %index1719 ; 5 uses
   %i.dri = getelementptr inbounds nuw i8, ptr %i.drh, i64 32 ; 2 uses
   %i.drj = getelementptr inbounds nuw i8, ptr %i.drh, i64 64 ; 2 uses
   %i.drk = getelementptr inbounds nuw i8, ptr %i.drh, i64 96 ; 2 uses
@@ -440,7 +444,7 @@ vec.epilog.iter.check1728:                        ; preds = %middle.block1725
 
 vec.epilog.ph1731:                                ; preds = %vector.main.loop.iter.check1714, %vec.epilog.iter.check1728
   %vec.epilog.resume.val1732 = phi i64 [ %n.vec1717, %vec.epilog.iter.check1728 ], [ 0, %vector.main.loop.iter.check1714 ]
-  %n.vec1733 = and i64 %i.dox, 8589934588         ; 3 uses
+  %n.vec1733 = and i64 %umax, 8589934588          ; 3 uses
   %i.drq = load float, ptr %i.n, align 4, !tbaa !79, !alias.scope !773, !noalias !772
   %.scalar2618 = call float @llvm.fabs.f32(float %i.drq)
   %i.drr = insertelement <4 x float> poison, float %.scalar2618, i64 0
@@ -449,7 +453,7 @@ vec.epilog.ph1731:                                ; preds = %vector.main.loop.it
 
 vec.epilog.vector.body1736:                       ; preds = %vec.epilog.vector.body1736, %vec.epilog.ph1731
   %index1737 = phi i64 [ %vec.epilog.resume.val1732, %vec.epilog.ph1731 ], [ %index.next1739, %vec.epilog.vector.body1736 ] ; 2 uses
-  %i.drt = getelementptr inbounds nuw [4 x i8], ptr %110, i64 %index1737 ; 2 uses
+  %i.drt = getelementptr inbounds nuw [4 x i8], ptr %111, i64 %index1737 ; 2 uses
   %wide.load1738 = load <4 x float>, ptr %i.drt, align 4, !tbaa !79, !alias.scope !774, !noalias !773
   %i.dru = fmul <4 x float> %i.drs, %wide.load1738
   store <4 x float> %i.dru, ptr %i.drt, align 4, !tbaa !79, !alias.scope !774, !noalias !773
@@ -469,7 +473,7 @@ vec.epilog.scalar.ph1729:                         ; preds = %vec.epilog.scalar.p
   %indvars.iv208.i = phi i64 [ %indvars.iv.next209.i, %vec.epilog.scalar.ph1729 ], [ %indvars.iv208.i.ph, %vec.epilog.scalar.ph1729.preheader ] ; 2 uses
   %i.drw = load float, ptr %i.n, align 4, !tbaa !79, !noalias !772
   %i.drx = call noundef float @llvm.fabs.f32(float %i.drw)
-  %i.dry = getelementptr inbounds nuw [4 x i8], ptr %110, i64 %indvars.iv208.i ; 2 uses
+  %i.dry = getelementptr inbounds nuw [4 x i8], ptr %111, i64 %indvars.iv208.i ; 2 uses
   %i.drz = load float, ptr %i.dry, align 4, !tbaa !79
   %i.dsa = fmul float %i.drx, %i.drz
   store float %i.dsa, ptr %i.dry, align 4, !tbaa !79
@@ -478,7 +482,7 @@ vec.epilog.scalar.ph1729:                         ; preds = %vec.epilog.scalar.p
   %i.dsc = icmp ugt i64 %i.dox, %i.dsb
   br i1 %i.dsc, label %vec.epilog.scalar.ph1729, label %.loopexit.i209, !llvm.loop !719
 
-.loopexit.i209:                                   ; preds = %vec.epilog.scalar.ph1729, %middle.block1725, %vec.epilog.middle.block1740, %.loopexit202.i
+.loopexit.i209:                                   ; preds = %vec.epilog.scalar.ph1729, %middle.block1725, %vec.epilog.middle.block1740, %.loopexit202.i, %.loopexit202.loopexit.i
   %i.dsd = call i32 @fclose(ptr noundef nonnull %i.dma) ; 0 uses
   %i.dse = load i32, ptr @_ZN4pbrt7logging8logLevelE, align 4, !tbaa !167, !noalias !772
   %i.dsf = icmp slt i32 %i.dse, 1

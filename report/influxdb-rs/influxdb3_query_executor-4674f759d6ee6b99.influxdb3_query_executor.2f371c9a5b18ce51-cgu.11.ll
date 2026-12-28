@@ -204,25 +204,25 @@ bb.ad:                                            ; preds = %bb.ac
   %i.bw = load i64, ptr %i.bj, align 8, !alias.scope !217, !noundef !31 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.by = load i64, ptr %i.bx, align 8, !alias.scope !218, !noundef !31 ; 2 uses
-  %6 = call i8 @llvm.ucmp.i8.i64(i64 %i.bw, i64 %i.by)
-  %7 = icmp eq i64 %i.bw, %i.by
-  br i1 %7, label %bb.ae, label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
+  %6 = icmp eq i64 %i.bw, %i.by
+  %7 = icmp ult i64 %i.bw, %i.by
+  br i1 %6, label %bb.ae, label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit.thr_comm
 
 bb.ae:                                            ; preds = %bb.ad
   %i.bz = load i64, ptr %i.bk, align 8, !alias.scope !217, !noundef !31 ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.cb = load i64, ptr %i.ca, align 8, !alias.scope !218, !noundef !31 ; 2 uses
-  %8 = call i8 @llvm.ucmp.i8.i64(i64 %i.bz, i64 %i.cb)
-  %9 = icmp eq i64 %i.bz, %i.cb
-  br i1 %9, label %bb.af, label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
+  %8 = icmp eq i64 %i.bz, %i.cb
+  %9 = icmp ult i64 %i.bz, %i.cb
+  br i1 %8, label %bb.af, label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit.thr_comm
 
 bb.af:                                            ; preds = %bb.ae
   %i.cc = load i64, ptr %i.bm, align 8, !alias.scope !217, !noundef !31 ; 2 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %i.h, i64 32
   %i.ce = load i64, ptr %i.cd, align 8, !alias.scope !218, !noundef !31 ; 2 uses
-  %10 = call i8 @llvm.ucmp.i8.i64(i64 %i.cc, i64 %i.ce)
-  %11 = icmp eq i64 %i.cc, %i.ce
-  br i1 %11, label %bb.ag, label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
+  %10 = icmp eq i64 %i.cc, %i.ce
+  %11 = icmp ult i64 %i.cc, %i.ce
+  br i1 %10, label %bb.ag, label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit.thr_comm
 
 bb.ag:                                            ; preds = %bb.af
   %i.cf = invoke noundef i8 @_RNvXs3_NtCs2h8Clr6KpBM_6semver5implsNtB7_10PrereleaseNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.j, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.h)
@@ -236,14 +236,18 @@ bb.ah:                                            ; preds = %.noexc32
   %i.ch = invoke noundef i8 @_RNvXs4_NtCs2h8Clr6KpBM_6semver5implsNtB7_13BuildMetadataNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bp, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %.sroa.75.8..sroa_idx)
           to label %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit unwind label %bb.au
 
-_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit: ; preds = %.noexc32, %bb.af, %bb.ae, %bb.ad, %bb.ah
-  %.sroa.0.0.i = phi i8 [ %6, %bb.ad ], [ %i.cf, %.noexc32 ], [ %10, %bb.af ], [ %8, %bb.ae ], [ %i.ch, %bb.ah ] ; 2 uses
+_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit.thr_comm: ; preds = %bb.ae, %bb.af, %bb.ad
+  %.sroa.0.0.i.ph = phi i1 [ %9, %bb.ae ], [ %11, %bb.af ], [ %7, %bb.ad ]
+  br i1 %.sroa.0.0.i.ph, label %bb.al, label %bb.ai
+
+_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit: ; preds = %.noexc32, %bb.ah
+  %.sroa.0.0.i = phi i8 [ %i.ch, %bb.ah ], [ %i.cf, %.noexc32 ] ; 2 uses
   %.not20 = icmp ne i8 %.sroa.0.0.i, -2
   %i.ci = icmp slt i8 %.sroa.0.0.i, 0
   %or.cond = and i1 %.not20, %i.ci
   br i1 %or.cond, label %bb.al, label %bb.ai
 
-bb.ai:                                            ; preds = %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
+bb.ai:                                            ; preds = %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit.thr_comm, %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
   invoke void @_RNvXs0_NtCs2h8Clr6KpBM_6semver10identifierNtB5_10IdentifierNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCs2h8Clr6KpBM_6semver10PrereleaseECs43kcu4yvms7_24influxdb3_query_executor.exit.i34 unwind label %bb.aj
 
@@ -263,7 +267,7 @@ bb.ak:                                            ; preds = %bb.aj
   call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #45
   unreachable
 
-bb.al:                                            ; preds = %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
+bb.al:                                            ; preds = %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit.thr_comm, %_RNvXs9_Cs2h8Clr6KpBM_6semverNtB5_7VersionNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd11partial_cmp.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   %i.cl = getelementptr inbounds nuw i8, ptr %i.f, i64 8
@@ -665,9 +669,6 @@ declare hidden { ptr, ptr } @_RNvYNtCs4lw9sX6UwIr_8executor8JobErrorNtNtCs4NRVxs
 
 ; Function Attrs: nonlazybind uwtable
 declare void @_RNvMNtCs4BfJs7E7SEE_12tracing_core5eventNtB2_5Event8dispatch(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(120), ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32)) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i8 -1, 2) i8 @llvm.ucmp.i8.i64(i64, i64) #35
 
 ; Function Attrs: nonlazybind uwtable
 declare { ptr, ptr } @_RNvCsbKm4k1ctY99_3log6logger() unnamed_addr #0

@@ -202,7 +202,7 @@ declare i32 @error(ptr noundef, ...) local_unnamed_addr #6
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 -1, 1) i32 @switch_g_stepinfo_unpack(ptr nofree noundef writeonly captures(none) %0, ptr noundef %1, i16 noundef zeroext %2) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca ptr, align 8                      ; 5 uses
+  %i.a = alloca ptr, align 8                      ; 7 uses
   %i.b = alloca i32, align 4                      ; 9 uses
   %i.c = alloca i32, align 4                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
@@ -251,7 +251,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.t, label %.thread35, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.u = call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 16, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.2, i32 noundef 450, ptr noundef nonnull @__func__.switch_g_stepinfo_unpack) #9 ; 8 uses
+  %i.u = call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 16, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.2, i32 noundef 450, ptr noundef nonnull @__func__.switch_g_stepinfo_unpack) #9 ; 9 uses
   store ptr %i.u, ptr %0, align 8
   %i.v = call i32 @unpack32(ptr noundef nonnull %i.c, ptr noundef nonnull %1) #9
   %.not30 = icmp eq i32 %i.v, 0
@@ -299,7 +299,14 @@ bb.l:                                             ; preds = %bb.i
   %i.ak = load ptr, ptr %i.aj, align 8
   %i.al = call i32 %i.ak(ptr noundef %i.u, ptr noundef nonnull %1, i16 noundef zeroext %2) #9
   %.not32 = icmp eq i32 %i.al, 0
-  br i1 %.not32, label %bb.m, label %bb.t
+  br i1 %.not32, label %bb.m, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.l
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
+  store ptr %i.u, ptr %i.a, align 8
+  %3 = load i32, ptr @switch_context_cnt, align 4
+  %.not42 = icmp eq i32 %3, 0
+  br i1 %.not42, label %switch_g_stepinfo_free.exit, label %bb.u
 
 bb.m:                                             ; preds = %bb.l
   %i.am = load i32, ptr %i.ai, align 8
@@ -347,7 +354,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   br label %switch_g_stepinfo_free.exit
 
-bb.t:                                             ; preds = %bb.l, %bb.h
+bb.t:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr %i.u, ptr %i.a, align 8
   %i.aw = load i32, ptr @switch_context_cnt, align 4
@@ -356,7 +363,7 @@ bb.t:                                             ; preds = %bb.l, %bb.h
   %or.cond.i = and i1 %i.ay, %i.ax
   br i1 %or.cond.i, label %bb.u, label %switch_g_stepinfo_free.exit
 
-bb.u:                                             ; preds = %bb.t
+bb.u:                                             ; preds = %._crit_edge, %bb.t
   %i.az = load ptr, ptr %i.u, align 8             ; 2 uses
   %.not.i = icmp eq ptr %i.az, null
   br i1 %.not.i, label %bb.w, label %bb.v
@@ -376,7 +383,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   call void @slurm_xfree(ptr noundef nonnull %i.a) #9
   br label %switch_g_stepinfo_free.exit
 
-switch_g_stepinfo_free.exit:                      ; preds = %.thread37, %bb.t, %bb.w
+switch_g_stepinfo_free.exit:                      ; preds = %._crit_edge, %.thread37, %bb.t, %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   store ptr null, ptr %0, align 8
   %i.bh = call i32 (ptr, ...) @error(ptr noundef nonnull @.str.10, ptr noundef nonnull @__func__.switch_g_stepinfo_unpack) #9 ; 0 uses

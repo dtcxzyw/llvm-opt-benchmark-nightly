@@ -202,7 +202,7 @@ bb.a:
   %i.e = alloca [24 x i8], align 8                ; 9 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !6091
   %.val11 = load i64, ptr %i.f, align 8, !dbg !6091, !noundef !533 ; 4 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !6091 ; 3 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !6091 ; 4 uses
   %.val12 = load ptr, ptr %i.g, align 8, !dbg !6091, !align !535, !noundef !533
   %i.h = icmp ult i64 %.val11, 38430716820228233, !dbg !6092
   tail call void @llvm.assume(i1 %i.h), !dbg !6093
@@ -392,30 +392,36 @@ bb.p:                                             ; preds = %._crit_edge, %bb.e
   br i1 %i.aw, label %_RNvXs4_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtB5_8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4nextCs7fhJ7v7hOxk_18foundations_macros.exit.thread, label %_RNvXs4_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtB5_8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4nextCs7fhJ7v7hOxk_18foundations_macros.exit, !dbg !6111
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEEECs7fhJ7v7hOxk_18foundations_macros.exit24: ; preds = %.body, %bb.c, %.body15
-  %.pn.pn = phi { ptr, i32 } [ %i.aj, %.body15 ], [ %i.p, %bb.c ], [ %i.ad, %.body ]
+  %.pn.pn = phi { ptr, i32 } [ %i.aj, %.body15 ], [ %i.p, %bb.c ], [ %i.ad, %.body ] ; 2 uses
   %.sroa.02.1 = phi i1 [ false, %.body15 ], [ true, %bb.c ], [ true, %.body ], !dbg !6154
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaEECs7fhJ7v7hOxk_18foundations_macros(ptr noalias nofree noundef align 8 dereferenceable(24) %i.e) #25
           to label %.thread unwind label %bb.n, !dbg !6155
 
-.thread:                                          ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEEECs7fhJ7v7hOxk_18foundations_macros.exit24, %bb.q
-  %.sroa.02.046 = phi i1 [ true, %bb.q ], [ %.sroa.02.1, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEEECs7fhJ7v7hOxk_18foundations_macros.exit24 ]
-  %.pn.pn.pn45 = phi { ptr, i32 } [ %i.az, %bb.q ], [ %.pn.pn, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEEECs7fhJ7v7hOxk_18foundations_macros.exit24 ]
+.thread:                                          ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEEECs7fhJ7v7hOxk_18foundations_macros.exit24
   %i.ax = load ptr, ptr %i.g, align 8, !dbg !6155, !align !535, !noundef !533 ; 2 uses
   %i.ay = icmp ne ptr %i.ax, null, !dbg !6155
-  %or.cond = and i1 %.sroa.02.046, %i.ay, !dbg !6155
+  %or.cond = and i1 %.sroa.02.1, %i.ay, !dbg !6155
   br i1 %or.cond, label %bb.s, label %bb.r, !dbg !6155
 
 bb.q:                                             ; preds = %bb.b, %bb.a
   %i.az = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecTNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaNtNtCs6bAnw1I7Lci_3syn5token5CommaEEECs7fhJ7v7hOxk_18foundations_macros(ptr noalias nofree noundef align 8 dereferenceable(24) %1) #25
-          to label %.thread unwind label %bb.n, !dbg !6155
+          to label %..thread_crit_edge unwind label %bb.n, !dbg !6155
 
-bb.r:                                             ; preds = %bb.s, %.thread
-  resume { ptr, i32 } %.pn.pn.pn45, !dbg !6143
+..thread_crit_edge:                               ; preds = %bb.q
+  %2 = load ptr, ptr %i.g, align 8, !dbg !6155, !align !535, !noundef !533 ; 2 uses
+  %.not52 = icmp eq ptr %2, null, !dbg !6155
+  br i1 %.not52, label %bb.r, label %bb.s, !dbg !6155
 
-bb.s:                                             ; preds = %.thread
-  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc5boxed3BoxNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaEECs7fhJ7v7hOxk_18foundations_macros(ptr nonnull %i.ax) #25
+bb.r:                                             ; preds = %..thread_crit_edge, %bb.s, %.thread
+  %.pn.pn.pn4550 = phi { ptr, i32 } [ %i.az, %..thread_crit_edge ], [ %.pn.pn.pn4551, %bb.s ], [ %.pn.pn, %.thread ]
+  resume { ptr, i32 } %.pn.pn.pn4550, !dbg !6143
+
+bb.s:                                             ; preds = %..thread_crit_edge, %.thread
+  %3 = phi ptr [ %2, %..thread_crit_edge ], [ %i.ax, %.thread ]
+  %.pn.pn.pn4551 = phi { ptr, i32 } [ %i.az, %..thread_crit_edge ], [ %.pn.pn, %.thread ]
+  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc5boxed3BoxNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaEECs7fhJ7v7hOxk_18foundations_macros(ptr nonnull %3) #25
           to label %bb.r unwind label %bb.n, !dbg !6155
 }
 

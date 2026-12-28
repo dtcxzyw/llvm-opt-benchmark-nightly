@@ -204,19 +204,19 @@ bb.b:                                             ; preds = %.noexc13
 .noexc14:                                         ; preds = %bb.b
   unreachable
 
-.thread54:                                        ; preds = %bb.cd, %bb.cg, %.thread, %bb.j, %bb.c
-  %4 = phi i8 [ %i.gd, %.thread ], [ %i.aw, %bb.j ], [ %.pre, %bb.c ], [ %i.aw, %bb.cg ], [ %i.aw, %bb.cd ]
-  %.pn.pn = phi { ptr, i32 } [ %.pn52, %.thread ], [ %eh.lpad-body, %bb.j ], [ %i.ap, %bb.c ], [ %i.gc, %bb.cg ], [ %i.ga, %bb.cd ]
-  %.sroa.03.0 = phi i1 [ %.not, %.thread ], [ %.not, %bb.j ], [ true, %bb.c ], [ %.not, %bb.cg ], [ %.not, %bb.cd ]
+.thread54:                                        ; preds = %bb.cd, %bb.cg, %.thread, %bb.j
+  %4 = phi i8 [ %i.gd, %.thread ], [ %i.aw, %bb.j ], [ %i.aw, %bb.cg ], [ %i.aw, %bb.cd ]
+  %.pn.pn = phi { ptr, i32 } [ %.pn52, %.thread ], [ %eh.lpad-body, %bb.j ], [ %i.gc, %bb.cg ], [ %i.ga, %bb.cd ] ; 2 uses
   %i.ao = icmp ne i8 %4, -127
-  %or.cond = and i1 %.sroa.03.0, %i.ao
+  %or.cond = and i1 %.not, %i.ao
   br i1 %or.cond, label %bb.ch, label %"_ZN4core3ptr57drop_in_place$LT$unic_langid_impl..LanguageIdentifier$GT$17h4953d03e9c7e02bbE.exit23"
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.ap = landingpad { ptr, i32 }
-          cleanup
-  %.pre = load i8, ptr %3, align 8, !range !133
-  br label %.thread54
+          cleanup                                 ; 2 uses
+  %.pre = load i8, ptr %3, align 8, !range !133, !noundef !5
+  %.not61 = icmp eq i8 %.pre, -127
+  br i1 %.not61, label %"_ZN4core3ptr57drop_in_place$LT$unic_langid_impl..LanguageIdentifier$GT$17h4953d03e9c7e02bbE.exit23", label %bb.ch
 
 bb.d:                                             ; preds = %.noexc13
   %i.aq = load ptr, ptr %i.am, align 8, !noalias !132, !nonnull !5, !noundef !5
@@ -228,7 +228,7 @@ bb.d:                                             ; preds = %.noexc13
   store i64 0, ptr %.sroa.548.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ag)
   %i.ar = load i8, ptr %3, align 8, !range !133, !noundef !5
-  %.not = icmp eq i8 %i.ar, -127                  ; 5 uses
+  %.not = icmp eq i8 %i.ar, -127                  ; 2 uses
   br i1 %.not, label %bb.h, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -631,10 +631,12 @@ bb.cg:                                            ; preds = %bb.ce
   invoke fastcc void @"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h045b21096a401833E"(ptr noalias noundef align 8 dereferenceable(24) %i.ah) #13
           to label %.thread54 unwind label %bb.m
 
-"_ZN4core3ptr57drop_in_place$LT$unic_langid_impl..LanguageIdentifier$GT$17h4953d03e9c7e02bbE.exit23": ; preds = %bb.ci, %bb.ch, %.thread54
-  resume { ptr, i32 } %.pn.pn
+"_ZN4core3ptr57drop_in_place$LT$unic_langid_impl..LanguageIdentifier$GT$17h4953d03e9c7e02bbE.exit23": ; preds = %bb.ci, %bb.ch, %bb.c, %.thread54
+  %.pn.pn50 = phi { ptr, i32 } [ %i.ap, %bb.c ], [ %.pn.pn, %.thread54 ], [ %.pn.pn51, %bb.ch ], [ %.pn.pn51, %bb.ci ]
+  resume { ptr, i32 } %.pn.pn50
 
-bb.ch:                                            ; preds = %.thread54
+bb.ch:                                            ; preds = %bb.c, %.thread54
+  %.pn.pn51 = phi { ptr, i32 } [ %i.ap, %bb.c ], [ %.pn.pn, %.thread54 ] ; 2 uses
   %i.ge = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.val = load ptr, ptr %i.ge, align 8, !align !6, !noundef !5 ; 3 uses
   %i.gf = getelementptr inbounds nuw i8, ptr %3, i64 16

@@ -204,7 +204,7 @@ define hidden i64 @_ZNK4ojph5local9param_siz22get_recon_downsamplingEj(ptr nofre
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.b = load i32, ptr %i.a, align 8, !tbaa !167  ; 3 uses
-  %i.c = shl nuw i32 1, %i.b                      ; 6 uses
+  %i.c = shl nuw i32 1, %i.b                      ; 8 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !168  ; 3 uses
   %i.f = load i8, ptr %i.e, align 8, !tbaa !62
@@ -221,7 +221,13 @@ bb.a:
   %i.k = load i16, ptr %i.j, align 8, !tbaa !63
   %i.l = zext i16 %i.k to i32
   %.not8.i = icmp eq i32 %1, %i.l
-  br i1 %.not8.i, label %_ZNK4ojph5local9param_cod7get_cocEj.exit, label %bb.b
+  br i1 %.not8.i, label %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge, label %bb.b
+
+.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge: ; preds = %.lr.ph.i
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 80
+  %3 = load ptr, ptr %2, align 8, !tbaa !169      ; 2 uses
+  %.not13 = icmp eq ptr %3, null
+  br i1 %.not13, label %_ZNK4ojph5local9param_cod7get_cocEj.exit.thread, label %bb.c
 
 bb.b:                                             ; preds = %.lr.ph.i
   %i.m = getelementptr inbounds nuw i8, ptr %.110.i, i64 56
@@ -229,15 +235,16 @@ bb.b:                                             ; preds = %.lr.ph.i
   %.not.i = icmp eq ptr %i.n, null
   br i1 %.not.i, label %_ZNK4ojph5local9param_cod7get_cocEj.exit, label %.lr.ph.i, !llvm.loop !0
 
-_ZNK4ojph5local9param_cod7get_cocEj.exit:         ; preds = %.lr.ph.i, %bb.b
-  %2 = phi ptr [ %.110.i, %.lr.ph.i ], [ %.0.i, %bb.b ]
+_ZNK4ojph5local9param_cod7get_cocEj.exit:         ; preds = %bb.b
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !169  ; 2 uses
   %.not = icmp eq ptr %i.p, null
   br i1 %.not, label %_ZNK4ojph5local9param_cod7get_cocEj.exit.thread, label %bb.c
 
-bb.c:                                             ; preds = %_ZNK4ojph5local9param_cod7get_cocEj.exit
-  %i.q = getelementptr inbounds nuw i8, ptr %2, i64 12
+bb.c:                                             ; preds = %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge, %_ZNK4ojph5local9param_cod7get_cocEj.exit
+  %4 = phi ptr [ %3, %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge ], [ %i.p, %_ZNK4ojph5local9param_cod7get_cocEj.exit ]
+  %5 = phi ptr [ %.110.i, %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge ], [ %.0.i, %_ZNK4ojph5local9param_cod7get_cocEj.exit ]
+  %i.q = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.r = load i8, ptr %i.q, align 4, !tbaa !51    ; 2 uses
   %i.s = icmp slt i8 %i.r, 0
   br i1 %i.s, label %bb.d, label %_ZNK4ojph5local9param_cod7get_cocEj.exit.thread
@@ -248,7 +255,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.f, %bb.d
-  %.06.i = phi ptr [ %i.p, %bb.d ], [ %i.y, %bb.f ] ; 3 uses
+  %.06.i = phi ptr [ %4, %bb.d ], [ %i.y, %bb.f ] ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.06.i, i64 2
   %i.w = load i16, ptr %i.v, align 2, !tbaa !125
   %.not5.i = icmp eq i16 %i.w, %i.u
@@ -335,9 +342,9 @@ _ZNK4ojph5local9param_dfs16get_res_downsampEj.exit: ; preds = %_ZNK4ojph5local9p
   %.sroa.5.0.extract.trunc = trunc nuw i64 %.sroa.5.0.extract.shift to i32
   br label %_ZNK4ojph5local9param_cod7get_cocEj.exit.thread
 
-_ZNK4ojph5local9param_cod7get_cocEj.exit.thread:  ; preds = %bb.a, %_ZNK4ojph5local9param_dfs16get_res_downsampEj.exit, %bb.c, %_ZNK4ojph5local9param_cod7get_cocEj.exit
-  %.sroa.5.0 = phi i32 [ %.sroa.5.0.extract.trunc, %_ZNK4ojph5local9param_dfs16get_res_downsampEj.exit ], [ %i.c, %bb.c ], [ %i.c, %_ZNK4ojph5local9param_cod7get_cocEj.exit ], [ %i.c, %bb.a ]
-  %.sroa.0.0 = phi i32 [ %.sroa.0.0.extract.trunc, %_ZNK4ojph5local9param_dfs16get_res_downsampEj.exit ], [ %i.c, %bb.c ], [ %i.c, %_ZNK4ojph5local9param_cod7get_cocEj.exit ], [ %i.c, %bb.a ]
+_ZNK4ojph5local9param_cod7get_cocEj.exit.thread:  ; preds = %bb.a, %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge, %_ZNK4ojph5local9param_dfs16get_res_downsampEj.exit, %bb.c, %_ZNK4ojph5local9param_cod7get_cocEj.exit
+  %.sroa.5.0 = phi i32 [ %.sroa.5.0.extract.trunc, %_ZNK4ojph5local9param_dfs16get_res_downsampEj.exit ], [ %i.c, %bb.c ], [ %i.c, %_ZNK4ojph5local9param_cod7get_cocEj.exit ], [ %i.c, %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge ], [ %i.c, %bb.a ]
+  %.sroa.0.0 = phi i32 [ %.sroa.0.0.extract.trunc, %_ZNK4ojph5local9param_dfs16get_res_downsampEj.exit ], [ %i.c, %bb.c ], [ %i.c, %_ZNK4ojph5local9param_cod7get_cocEj.exit ], [ %i.c, %.lr.ph.i._ZNK4ojph5local9param_cod7get_cocEj.exit_crit_edge ], [ %i.c, %bb.a ]
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !33
   %i.ba = zext i32 %1 to i64

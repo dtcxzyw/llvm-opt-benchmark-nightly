@@ -72,12 +72,12 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZL10u_posrelatim.exit
 
 _ZL10u_posrelatim.exit:                           ; preds = %bb.a, %bb.c
-  %.0.i = phi i32 [ %i.q, %bb.c ], [ %i.i, %bb.a ] ; 4 uses
+  %.0.i = phi i32 [ %i.q, %bb.c ], [ %i.i, %bb.a ] ; 5 uses
   %i.r = icmp sgt i32 %.0.i, 0
   br i1 %i.r, label %bb.d, label %_ZL10u_posrelatim.exit.thread
 
 bb.d:                                             ; preds = %_ZL10u_posrelatim.exit
-  %i.s = add nsw i32 %.0.i, -1                    ; 7 uses
+  %i.s = add nsw i32 %.0.i, -1                    ; 6 uses
   %i.t = trunc i64 %i.j to i32                    ; 3 uses
   %.not = icmp sgt i32 %i.s, %i.t
   br i1 %.not, label %_ZL10u_posrelatim.exit.thread, label %bb.e
@@ -134,11 +134,11 @@ bb.i:                                             ; preds = %bb.g
   br label %.preheader47
 
 .preheader45:                                     ; preds = %bb.i
-  %.not63 = icmp eq i32 %i.s, 0
+  %.not63 = icmp eq i32 %.0.i, 1
   br i1 %.not63, label %.critedge.thread83, label %.preheader44
 
 .preheader44:                                     ; preds = %.preheader45, %.critedge2
-  %.156 = phi i32 [ %indvars.le, %.critedge2 ], [ %i.s, %.preheader45 ] ; 2 uses
+  %.156 = phi i32 [ %indvars.le, %.critedge2 ], [ %i.s, %.preheader45 ] ; 3 uses
   %.03655 = phi i32 [ %i.as, %.critedge2 ], [ %i.c, %.preheader45 ] ; 3 uses
   %i.ak = icmp ugt i32 %.156, 1
   br i1 %i.ak, label %.lr.ph93, label %.critedge2.thread
@@ -152,11 +152,13 @@ bb.j:                                             ; preds = %bb.k
   br i1 %i.am, label %bb.k, label %.critedge2.thread, !llvm.loop !16
 
 .critedge2.thread:                                ; preds = %.preheader44, %bb.j
+  %.not93 = icmp eq i32 %.156, 0
+  %1 = sext i1 %.not93 to i32
   %i.an = add nsw i32 %.03655, 1
   br label %.critedge
 
 bb.k:                                             ; preds = %.lr.ph93, %bb.j
-  %indvars.iv7092 = phi i64 [ %i.al, %.lr.ph93 ], [ %indvars.iv.next71, %bb.j ] ; 2 uses
+  %indvars.iv7092 = phi i64 [ %i.al, %.lr.ph93 ], [ %indvars.iv.next71, %bb.j ] ; 3 uses
   %indvars.iv.next71 = add nsw i64 %indvars.iv7092, -1 ; 3 uses
   %i.ao = and i64 %indvars.iv.next71, 4294967295
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ao
@@ -165,11 +167,12 @@ bb.k:                                             ; preds = %.lr.ph93, %bb.j
   br i1 %i.ar, label %bb.j, label %.critedge2, !llvm.loop !16
 
 .critedge2:                                       ; preds = %bb.k
-  %indvars.le = trunc i64 %indvars.iv.next71 to i32 ; 3 uses
+  %2 = trunc nuw i64 %indvars.iv7092 to i32
+  %indvars.le = trunc i64 %indvars.iv.next71 to i32 ; 2 uses
   %i.as = add nsw i32 %.03655, 1                  ; 2 uses
   %i.at = icmp slt i32 %.03655, -1
-  %1 = icmp ne i32 %indvars.le, 0
-  %i.au = and i1 %i.at, %1
+  %3 = icmp sgt i32 %2, 1
+  %i.au = and i1 %i.at, %3
   br i1 %i.au, label %.preheader44, label %.critedge, !llvm.loop !17
 
 .preheader47:                                     ; preds = %.preheader47.preheader, %bb.m
@@ -195,7 +198,7 @@ bb.m:                                             ; preds = %bb.l
 
 .critedge:                                        ; preds = %bb.m, %.critedge2, %.critedge2.thread, %.preheader48
   %.238 = phi i32 [ %i.an, %.critedge2.thread ], [ %i.as, %.critedge2 ], [ %.13751, %.preheader48 ], [ %.137, %bb.m ]
-  %.5 = phi i32 [ 0, %.critedge2.thread ], [ %indvars.le, %.critedge2 ], [ %i.s, %.preheader48 ], [ %i.ay, %bb.m ]
+  %.5 = phi i32 [ %1, %.critedge2.thread ], [ %indvars.le, %.critedge2 ], [ %i.s, %.preheader48 ], [ %i.ay, %bb.m ]
   %i.bc = icmp eq i32 %.238, 0
   br i1 %i.bc, label %.critedge.thread, label %.critedge.thread83
 

@@ -202,7 +202,7 @@ bb.a:
   %i.m = alloca [48 x i8], align 8                ; 7 uses
   %.sroa.630 = alloca [24 x i8], align 8          ; 6 uses
   %i.n = alloca [24 x i8], align 8                ; 7 uses
-  %i.o = alloca [56 x i8], align 8                ; 11 uses
+  %i.o = alloca [56 x i8], align 8                ; 12 uses
   %i.p = alloca [248 x i8], align 8               ; 7 uses
   %.sroa.611 = alloca [24 x i8], align 8          ; 6 uses
   %i.q = alloca [248 x i8], align 8               ; 9 uses
@@ -296,7 +296,9 @@ bb.i:                                             ; preds = %bb.g
           to label %bb.j unwind label %.thread
 
 .thread222.thread:                                ; preds = %bb.bc, %.thread222
-  br i1 %.sroa.0134.1, label %.thread222.thread.thread, label %bb.be
+  %.sroa.0134.0 = phi i1 [ %.sroa.0134.1, %.thread222 ], [ %.sroa.0134.1215, %bb.bc ]
+  %.pn207 = phi { ptr, i32 } [ %.pn205, %.thread222 ], [ %.pn205216, %bb.bc ] ; 2 uses
+  br i1 %.sroa.0134.0, label %.thread222.thread.thread, label %bb.be
 
 .thread:                                          ; preds = %bb.i, %bb.k, %bb.o, %bb.bb
   %i.af = landingpad { ptr, i32 }
@@ -371,10 +373,10 @@ bb.r:                                             ; preds = %bb.p
   store i32 %i.ai, ptr %i.o, align 8
   br label %bb.l
 
-.thread222:                                       ; preds = %.body, %bb.az, %bb.s
-  %.sroa.0133.1 = phi i1 [ true, %bb.s ], [ %.sroa.0133.2219, %bb.az ], [ %.not202, %.body ]
-  %.sroa.0134.1 = phi i1 [ true, %bb.s ], [ true, %bb.az ], [ false, %.body ]
-  %.pn205 = phi { ptr, i32 } [ %i.ar, %bb.s ], [ %.pn221, %bb.az ], [ %i.bh, %.body ] ; 2 uses
+.thread222:                                       ; preds = %.body, %bb.az
+  %.sroa.0133.1 = phi i1 [ %.not202, %.body ], [ %.sroa.0133.2219, %bb.az ]
+  %.sroa.0134.1 = phi i1 [ false, %.body ], [ true, %bb.az ] ; 2 uses
+  %.pn205 = phi { ptr, i32 } [ %i.bh, %.body ], [ %.pn221, %bb.az ] ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.o, i64 8 ; 2 uses
   %i.ap = load i64, ptr %i.ao, align 8, !range !9, !noundef !6
   %i.aq = icmp ne i64 %i.ap, -1
@@ -383,8 +385,11 @@ bb.r:                                             ; preds = %bb.p
 
 bb.s:                                             ; preds = %bb.ax, %bb.v, %bb.l
   %i.ar = landingpad { ptr, i32 }
-          cleanup
-  br label %.thread222
+          cleanup                                 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.o, i64 8 ; 2 uses
+  %4 = load i64, ptr %3, align 8, !range !9, !noundef !6
+  %.not239 = icmp eq i64 %4, -1
+  br i1 %.not239, label %.thread222.thread.thread, label %bb.bc
 
 bb.t:                                             ; preds = %bb.l
   %i.as = load i64, ptr %i.l, align 8, !range !9, !noundef !6 ; 2 uses
@@ -672,8 +677,11 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtB4_6option6OptionTNtNtCsgbWeKYPjk8w
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsgbWeKYPjk8w_3syn2ty4TypeEBF_(ptr noalias nofree noundef align 8 dereferenceable(248) %i.q)
   br label %bb.bd
 
-bb.bc:                                            ; preds = %.thread222
-  invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsgbWeKYPjk8w_3syn4path4PathEBF_(ptr noalias nofree noundef align 8 dereferenceable(48) %i.ao) #18
+bb.bc:                                            ; preds = %bb.s, %.thread222
+  %5 = phi ptr [ %3, %bb.s ], [ %i.ao, %.thread222 ]
+  %.pn205216 = phi { ptr, i32 } [ %i.ar, %bb.s ], [ %.pn205, %.thread222 ]
+  %.sroa.0134.1215 = phi i1 [ true, %bb.s ], [ %.sroa.0134.1, %.thread222 ]
+  invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsgbWeKYPjk8w_3syn4path4PathEBF_(ptr noalias nofree noundef align 8 dereferenceable(48) %5) #18
           to label %.thread222.thread unwind label %bb.at
 
 bb.bd:                                            ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtB4_6option6OptionTNtNtCsgbWeKYPjk8w_3syn5token2AsNtNtB12_4path4PathEEEB12_.exit, %bb.h
@@ -681,11 +689,11 @@ bb.bd:                                            ; preds = %_RINvNtCsj6eKBz9Db1
   br label %bb.as
 
 bb.be:                                            ; preds = %.thread222.thread.thread, %.thread222.thread
-  %.pn207212 = phi { ptr, i32 } [ %.pn207213, %.thread222.thread.thread ], [ %.pn205, %.thread222.thread ]
+  %.pn207212 = phi { ptr, i32 } [ %.pn207213, %.thread222.thread.thread ], [ %.pn207, %.thread222.thread ]
   resume { ptr, i32 } %.pn207212
 
-.thread222.thread.thread:                         ; preds = %bb.aa, %.thread, %.thread222.thread
-  %.pn207213 = phi { ptr, i32 } [ %i.af, %.thread ], [ %.pn205, %.thread222.thread ], [ %i.bj, %bb.aa ]
+.thread222.thread.thread:                         ; preds = %bb.aa, %bb.s, %.thread, %.thread222.thread
+  %.pn207213 = phi { ptr, i32 } [ %i.af, %.thread ], [ %.pn207, %.thread222.thread ], [ %i.ar, %bb.s ], [ %i.bj, %bb.aa ]
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsgbWeKYPjk8w_3syn2ty4TypeEBF_(ptr noalias nofree noundef align 8 dereferenceable(248) %i.q) #18
           to label %bb.be unwind label %bb.at
 }

@@ -38,7 +38,7 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %bb.c
   %.03954 = phi i64 [ %i.y, %bb.c ], [ 0, %bb.a ] ; 3 uses
-  %.04053 = phi ptr [ %i.f, %bb.c ], [ %2, %bb.a ] ; 2 uses
+  %.04053 = phi ptr [ %i.f, %bb.c ], [ %2, %bb.a ] ; 3 uses
   %i.c = call ptr @OPENSSL_sk_value(ptr noundef %1, i64 noundef %.03954) #5 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !12
@@ -60,7 +60,11 @@ bb.b:                                             ; preds = %.lr.ph
   %i.q = ashr exact i64 %sext, 32                 ; 4 uses
   %i.r = call ptr @OPENSSL_malloc(i64 noundef %i.q) #5 ; 5 uses
   %i.s = icmp eq ptr %i.r, null
-  br i1 %i.s, label %bb.e, label %bb.c
+  br i1 %i.s, label %._crit_edge60, label %bb.c
+
+._crit_edge60:                                    ; preds = %bb.b
+  %3 = icmp eq ptr %2, null
+  br i1 %3, label %bb.f, label %._crit_edge.thread
 
 bb.c:                                             ; preds = %bb.b
   %i.t = call i64 @OPENSSL_strlcpy(ptr noundef nonnull %i.r, ptr noundef nonnull %i.a, i64 noundef %i.q) #5 ; 0 uses
@@ -83,19 +87,19 @@ bb.d:                                             ; preds = %._crit_edge
   %i.ac = tail call ptr @OPENSSL_sk_new_null() #5
   br label %._crit_edge.thread
 
-bb.e:                                             ; preds = %bb.b, %.lr.ph
-  %.141.ph = phi ptr [ %i.f, %bb.b ], [ %.04053, %.lr.ph ] ; 2 uses
+bb.e:                                             ; preds = %.lr.ph
   %i.ad = icmp eq ptr %2, null
-  %i.ae = icmp ne ptr %.141.ph, null
+  %i.ae = icmp ne ptr %.04053, null
   %or.cond3 = and i1 %i.ad, %i.ae
   br i1 %or.cond3, label %bb.f, label %._crit_edge.thread
 
-bb.f:                                             ; preds = %bb.e
-  call void @OPENSSL_sk_pop_free_ex(ptr noundef nonnull %.141.ph, ptr noundef nonnull @sk_CONF_VALUE_call_free_func, ptr noundef nonnull @X509V3_conf_free) #5
+bb.f:                                             ; preds = %._crit_edge60, %bb.e
+  %.141.ph61 = phi ptr [ %i.f, %._crit_edge60 ], [ %.04053, %bb.e ]
+  call void @OPENSSL_sk_pop_free_ex(ptr noundef nonnull %.141.ph61, ptr noundef nonnull @sk_CONF_VALUE_call_free_func, ptr noundef nonnull @X509V3_conf_free) #5
   br label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %bb.c, %bb.e, %bb.f, %._crit_edge, %bb.d
-  %.042 = phi ptr [ null, %bb.e ], [ %i.ac, %bb.d ], [ %2, %._crit_edge ], [ null, %bb.f ], [ %i.f, %bb.c ]
+._crit_edge.thread:                               ; preds = %bb.c, %._crit_edge60, %bb.e, %bb.f, %._crit_edge, %bb.d
+  %.042 = phi ptr [ null, %bb.e ], [ %i.ac, %bb.d ], [ %2, %._crit_edge ], [ null, %bb.f ], [ null, %._crit_edge60 ], [ %i.f, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   ret ptr %.042
 }

@@ -202,8 +202,8 @@ bb.h:                                             ; preds = %bb.ai, %bb.bu, %bb.
           cleanup
   br label %.body
 
-.body:                                            ; preds = %bb.ag, %bb.br, %bb.h
-  %eh.lpad-body = phi { ptr, i32 } [ %i.at, %bb.h ], [ %.pn16.pn.pn.i, %bb.br ], [ %.pn16.pn.pn.i, %bb.ag ]
+.body:                                            ; preds = %bb.ag, %bb.ah, %bb.br, %bb.h
+  %eh.lpad-body = phi { ptr, i32 } [ %i.at, %bb.h ], [ %i.bt, %bb.ah ], [ %.pn16.pn.pn39.i, %bb.br ], [ %.pn16.pn.i, %bb.ag ]
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtNtCsje5z0uo7eGy_12darling_core3ast4data11nested_meta10NestedMetaEEB1g_(ptr nonnull align 8 %i.al) #19
           to label %common.resume unwind label %bb.by
 
@@ -242,7 +242,7 @@ bb.i:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ab)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac)
   store i8 0, ptr %i.ac, align 8, !noalias !67
-  %i.ay = getelementptr inbounds nuw i8, ptr %i.ac, i64 8 ; 7 uses
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.ac, i64 8 ; 8 uses
   store i64 -1, ptr %i.ay, align 8, !noalias !67
   store i8 0, ptr %i.ab, align 8, !noalias !67
   %i.az = getelementptr inbounds nuw i8, ptr %i.ab, i64 8 ; 7 uses
@@ -251,7 +251,7 @@ bb.i:                                             ; preds = %bb.b
           to label %bb.j unwind label %bb.k, !noalias !67
 
 .thread31.i:                                      ; preds = %.thread.i, %bb.ad, %bb.w, %bb.k
-  %.sroa.010.0.i = phi i1 [ true, %.thread.i ], [ true, %bb.k ], [ %.not13.i, %bb.ad ], [ true, %bb.w ] ; 2 uses
+  %.sroa.010.0.i = phi i1 [ true, %.thread.i ], [ true, %bb.k ], [ %.not13.i, %bb.ad ], [ true, %bb.w ]
   %.pn16.pn.i = phi { ptr, i32 } [ %.pn1626.i, %.thread.i ], [ %lpad.thr_comm.split-lp.i, %bb.k ], [ %i.bp, %bb.ad ], [ %i.bl, %bb.w ] ; 2 uses
   %i.ba = load i64, ptr %i.az, align 8, !noalias !67
   %.not19.i = icmp eq i64 %i.ba, -2
@@ -394,18 +394,18 @@ bb.af:                                            ; preds = %bb.r
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueTbINtNtB4_6option6OptionIBE_NtNtCs1xwejQucwHj_5alloc6string6StringEEEECsaC8UfsfJL0H_18foundations_macros(ptr nonnull align 8 %i.ab)
           to label %bb.ai unwind label %bb.ah
 
-bb.ag:                                            ; preds = %bb.bq, %bb.ah, %.thread31.i
-  %.sroa.010.5.i = phi i1 [ %.sroa.010.0.i, %bb.bq ], [ %.sroa.010.0.i, %.thread31.i ], [ true, %bb.ah ]
-  %.pn16.pn.pn.i = phi { ptr, i32 } [ %.pn16.pn.i, %bb.bq ], [ %.pn16.pn.i, %.thread31.i ], [ %i.bt, %bb.ah ] ; 2 uses
+bb.ag:                                            ; preds = %bb.bq, %.thread31.i
   %i.br = load i64, ptr %i.ay, align 8, !noalias !67
   %i.bs = icmp ne i64 %i.br, -1
-  %or.cond3.i = and i1 %.sroa.010.5.i, %i.bs
+  %or.cond3.i = and i1 %.sroa.010.0.i, %i.bs
   br i1 %or.cond3.i, label %bb.br, label %.body
 
 bb.ah:                                            ; preds = %bb.af
   %i.bt = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.ag
+          cleanup                                 ; 2 uses
+  %2 = load i64, ptr %i.ay, align 8, !noalias !67
+  %.not40.i = icmp eq i64 %2, -1
+  br i1 %.not40.i, label %.body, label %bb.br
 
 bb.ai:                                            ; preds = %bb.af
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueTbINtNtB4_6option6OptionNtNtCs6bAnw1I7Lci_3syn4path4PathEEECsaC8UfsfJL0H_18foundations_macros(ptr nonnull align 8 %i.ac)
@@ -577,7 +577,8 @@ bb.bq:                                            ; preds = %.thread31.i
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs1xwejQucwHj_5alloc6string6StringEECs6bAnw1I7Lci_3syn(ptr nonnull align 8 %i.az) #19
           to label %bb.ag unwind label %bb.ae
 
-bb.br:                                            ; preds = %bb.ag
+bb.br:                                            ; preds = %bb.ah, %bb.ag
+  %.pn16.pn.pn39.i = phi { ptr, i32 } [ %i.bt, %bb.ah ], [ %.pn16.pn.i, %bb.ag ]
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs6bAnw1I7Lci_3syn4path4PathEBF_(ptr nonnull align 8 %i.ay) #19
           to label %.body unwind label %bb.ae
 

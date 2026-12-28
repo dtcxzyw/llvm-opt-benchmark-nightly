@@ -204,13 +204,13 @@ bb.hk:                                            ; preds = %allow_empty.exit.th
   %.0.i387 = phi ptr [ %i.zl, %bb.hk ], [ @.str.348, %allow_empty.exit.thread.thread491 ]
   %i.zm = call ptr @oid_to_hex(ptr noundef nonnull %i.dx) #21
   %i.zn = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.zj, ptr noundef %.0.i387, ptr noundef %i.zm, ptr noundef %i.ed) #25 ; 0 uses
-  br label %bb.hq
+  br label %.thr_comm487
 
 allow_empty.exit.thread.thread:                   ; preds = %bb.hj, %is_index_unchanged.exit.i, %allow_empty.exit.thread, %allow_empty.exit.thread.thread489
   %.4250 = phi i32 [ %i.zc, %allow_empty.exit.thread.thread489 ], [ %.3249, %allow_empty.exit.thread ], [ %.3249, %is_index_unchanged.exit.i ], [ %.3249, %bb.hj ] ; 4 uses
   %i.zo = load i32, ptr %i.at, align 4, !tbaa !179
   %.not505 = icmp eq i32 %i.zo, 0
-  br i1 %.not505, label %bb.hl, label %bb.hq
+  br i1 %.not505, label %bb.hl, label %.thr_comm487
 
 bb.hl:                                            ; preds = %allow_empty.exit.thread.thread
   %i.zp = icmp ne ptr %.1233444, null
@@ -252,15 +252,20 @@ bb.hp:                                            ; preds = %bb.av, %bb.ho
   store i32 1, ptr %4, align 4, !tbaa !32
   br label %bb.hq
 
-bb.hq:                                            ; preds = %.thread476, %bb.ho, %bb.hp, %allow_empty.exit.thread.thread
-  %.3235 = phi ptr [ %.1233444, %allow_empty.exit.thread.thread ], [ %.2234, %bb.hp ], [ %.1233444, %bb.ho ], [ %.1233444, %.thread476 ] ; 2 uses
-  %.5 = phi i32 [ 0, %allow_empty.exit.thread.thread ], [ %i.zy, %bb.hp ], [ %i.zv, %bb.ho ], [ 0, %.thread476 ] ; 2 uses
+.thr_comm487:                                     ; preds = %.thread476, %allow_empty.exit.thread.thread
+  %.not508 = icmp eq i32 %3, 0
+  br i1 %.not508, label %allow_empty.exit.thread474, label %bb.hr
+
+bb.hq:                                            ; preds = %bb.ho, %bb.hp
+  %.3235 = phi ptr [ %.1233444, %bb.ho ], [ %.2234, %bb.hp ] ; 2 uses
+  %.5 = phi i32 [ %i.zv, %bb.ho ], [ %i.zy, %bb.hp ] ; 2 uses
   %i.zz = icmp eq i32 %.5, 0
   %i.aaa = icmp ne i32 %3, 0
   %or.cond25 = and i1 %i.aaa, %i.zz
   br i1 %or.cond25, label %bb.hr, label %allow_empty.exit.thread474
 
-bb.hr:                                            ; preds = %bb.hq
+bb.hr:                                            ; preds = %.thr_comm487, %bb.hq
+  %.3235488 = phi ptr [ %.1233444, %.thr_comm487 ], [ %.3235, %bb.hq ]
   %i.aab = load ptr, ptr @rebase_path_fixup_msg.ret, align 8, !tbaa !19 ; 2 uses
   %.not.i392 = icmp eq ptr %i.aab, null
   br i1 %.not.i392, label %bb.hs, label %rebase_path_fixup_msg.exit393
@@ -306,9 +311,9 @@ rebase_path_current_fixups.exit:                  ; preds = %rebase_path_squash_
   store i32 0, ptr %i.aar, align 8, !tbaa !169
   br label %allow_empty.exit.thread474
 
-allow_empty.exit.thread474:                       ; preds = %bb.hg, %is_index_unchanged.exit.thread.i, %.thread483, %do_recursive_merge.exit.thread, %bb.et, %update_squash_messages.exit.thread, %allow_empty.exit, %update_squash_messages.exit, %bb.hq, %rebase_path_current_fixups.exit, %bb.av, %print_advice.exit
-  %.4236 = phi ptr [ %.1233444, %print_advice.exit ], [ null, %update_squash_messages.exit ], [ %.3235, %rebase_path_current_fixups.exit ], [ %.3235, %bb.hq ], [ %.1233444, %do_recursive_merge.exit.thread ], [ null, %bb.av ], [ null, %bb.et ], [ %.1233444, %allow_empty.exit ], [ null, %update_squash_messages.exit.thread ], [ null, %.thread483 ], [ %.1233444, %is_index_unchanged.exit.thread.i ], [ %.1233444, %bb.hg ]
-  %.6 = phi i32 [ %.3462465, %print_advice.exit ], [ -1, %update_squash_messages.exit ], [ 0, %rebase_path_current_fixups.exit ], [ %.5, %bb.hq ], [ %.039.i.ph, %do_recursive_merge.exit.thread ], [ %i.ew, %bb.av ], [ -1, %bb.et ], [ %i.za, %allow_empty.exit ], [ -1, %update_squash_messages.exit.thread ], [ -1, %.thread483 ], [ -1, %is_index_unchanged.exit.thread.i ], [ -1, %bb.hg ]
+allow_empty.exit.thread474:                       ; preds = %bb.hg, %is_index_unchanged.exit.thread.i, %.thr_comm487, %.thread483, %do_recursive_merge.exit.thread, %bb.et, %update_squash_messages.exit.thread, %allow_empty.exit, %update_squash_messages.exit, %bb.hq, %rebase_path_current_fixups.exit, %bb.av, %print_advice.exit
+  %.4236 = phi ptr [ %.1233444, %print_advice.exit ], [ null, %update_squash_messages.exit ], [ %.3235488, %rebase_path_current_fixups.exit ], [ %.3235, %bb.hq ], [ %.1233444, %do_recursive_merge.exit.thread ], [ null, %bb.av ], [ null, %bb.et ], [ %.1233444, %allow_empty.exit ], [ null, %update_squash_messages.exit.thread ], [ %.1233444, %.thr_comm487 ], [ null, %.thread483 ], [ %.1233444, %is_index_unchanged.exit.thread.i ], [ %.1233444, %bb.hg ]
+  %.6 = phi i32 [ %.3462465, %print_advice.exit ], [ -1, %update_squash_messages.exit ], [ 0, %rebase_path_current_fixups.exit ], [ %.5, %bb.hq ], [ %.039.i.ph, %do_recursive_merge.exit.thread ], [ %i.ew, %bb.av ], [ -1, %bb.et ], [ %i.za, %allow_empty.exit ], [ -1, %update_squash_messages.exit.thread ], [ 0, %.thr_comm487 ], [ -1, %.thread483 ], [ -1, %is_index_unchanged.exit.thread.i ], [ -1, %bb.hg ]
   call void @free(ptr noundef %i.ef) #21
   call void @free(ptr noundef %i.ee) #21
   call void @free(ptr noundef %i.ed) #21

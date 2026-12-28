@@ -204,7 +204,7 @@ declare { i32, i64 } @ZL_Data_setIntMetadata(ptr noundef, i32 noundef, i32 nound
 define { i32, i64 } @CCTX_runSuccessor(ptr noundef %0, i32 %1, ptr noundef %2, ptr noundef %3, i64 noundef %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
   %6 = alloca %struct.ZL_ErrorContext, align 8    ; 5 uses
-  %7 = alloca %struct.ZL_ErrorContext, align 8    ; 7 uses
+  %7 = alloca %struct.ZL_ErrorContext, align 8    ; 8 uses
   %8 = alloca %struct.ZL_ErrorContext, align 8    ; 5 uses
   %9 = alloca %struct.ZL_ErrorContext, align 8    ; 8 uses
   %10 = alloca %struct.ZL_ErrorContext, align 8   ; 6 uses
@@ -263,14 +263,14 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e, %bb.d
-  %i.z = phi i1 [ false, %bb.g ], [ false, %bb.f ], [ false, %bb.e ], [ false, %bb.d ], [ %i.y, %bb.h ] ; 2 uses
+  %i.z = phi i1 [ false, %bb.g ], [ false, %bb.f ], [ false, %bb.e ], [ false, %bb.d ], [ %i.y, %bb.h ] ; 3 uses
   %i.aa = load ptr, ptr %0, align 8, !tbaa !57
   %i.ab = tail call i32 @CGRAPH_graphType(ptr noundef %i.aa, i32 %1) #15
   %i.ac = icmp eq i32 %i.ab, 3
   br i1 %i.ac, label %bb.j, label %.preheader66
 
 .preheader66:                                     ; preds = %bb.i
-  %.not71 = icmp eq i64 %4, 0                     ; 2 uses
+  %.not71 = icmp eq i64 %4, 0                     ; 3 uses
   br i1 %.not71, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader66
@@ -511,9 +511,11 @@ bb.ad:                                            ; preds = %bb.ac
   %i.ee = getelementptr inbounds nuw i8, ptr %0, i64 392
   %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !39
   tail call void @ALLOC_Arena_freeAll(ptr noundef %i.ef) #15, !inline_history !115
-  %i.eg = extractvalue { i32, i64 } %i.ed, 0
-  %i.eh = extractvalue { i32, i64 } %i.ed, 1
-  br label %CCTX_runSuccessor_internal.exit
+  %i.eg = extractvalue { i32, i64 } %i.ed, 0      ; 2 uses
+  %i.eh = extractvalue { i32, i64 } %i.ed, 1      ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
+  %or.cond.not86 = or i1 %.not71, %i.z
+  br i1 %or.cond.not86, label %.loopexit, label %.lr.ph69
 
 .thread:                                          ; preds = %bb.ac, %bb.ab, %._crit_edge
   %i.ei = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -605,14 +607,16 @@ CCTX_triggerBackupMode.exit:                      ; preds = %bb.aj, %bb.ak, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #15
   br label %CCTX_runSuccessor_internal.exit
 
-CCTX_runSuccessor_internal.exit:                  ; preds = %bb.ad, %.thread, %bb.ae, %bb.af, %bb.ah, %CCTX_triggerBackupMode.exit
-  %.sroa.072.5.i = phi i32 [ %i.eg, %bb.ad ], [ 0, %.thread ], [ %.sroa.012.1.i, %CCTX_triggerBackupMode.exit ], [ %i.ex, %bb.ah ], [ %i.en, %bb.af ], [ %i.en, %bb.ae ] ; 2 uses
-  %.sroa.13.5.i = phi i64 [ %i.eh, %bb.ad ], [ %i.eo, %.thread ], [ %.sroa.514.1.i, %CCTX_triggerBackupMode.exit ], [ %i.ez, %bb.ah ], [ %i.eo, %bb.af ], [ %i.eo, %bb.ae ] ; 2 uses
+CCTX_runSuccessor_internal.exit:                  ; preds = %.thread, %bb.ae, %bb.af, %bb.ah, %CCTX_triggerBackupMode.exit
+  %.sroa.072.5.i = phi i32 [ %i.en, %bb.ae ], [ 0, %.thread ], [ %.sroa.012.1.i, %CCTX_triggerBackupMode.exit ], [ %i.ex, %bb.ah ], [ %i.en, %bb.af ] ; 2 uses
+  %.sroa.13.5.i = phi i64 [ %i.eo, %bb.ae ], [ %i.eo, %.thread ], [ %.sroa.514.1.i, %CCTX_triggerBackupMode.exit ], [ %i.ez, %bb.ah ], [ %i.eo, %bb.af ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
   %or.cond.not = or i1 %.not71, %i.z
   br i1 %or.cond.not, label %.loopexit, label %.lr.ph69
 
-.lr.ph69:                                         ; preds = %CCTX_runSuccessor_internal.exit
+.lr.ph69:                                         ; preds = %bb.ad, %CCTX_runSuccessor_internal.exit
+  %.sroa.13.5.i88 = phi i64 [ %i.eh, %bb.ad ], [ %.sroa.13.5.i, %CCTX_runSuccessor_internal.exit ]
+  %.sroa.072.5.i87 = phi i32 [ %i.eg, %bb.ad ], [ %.sroa.072.5.i, %CCTX_runSuccessor_internal.exit ]
   %i.fr = getelementptr inbounds nuw i8, ptr %0, i64 16
   br label %bb.an
 
@@ -634,9 +638,9 @@ bb.an:                                            ; preds = %.lr.ph69, %bb.an
   %exitcond73.not = icmp eq i64 %i.fx, %4
   br i1 %exitcond73.not, label %.loopexit, label %bb.an, !llvm.loop !119
 
-.loopexit:                                        ; preds = %bb.an, %CCTX_runSegmenter.exit, %bb.aa, %CCTX_runSuccessor_internal.exit, %bb.c
-  %.sroa.043.1 = phi i32 [ %i.h, %bb.c ], [ %i.dl, %CCTX_runSegmenter.exit ], [ %i.do, %bb.aa ], [ %.sroa.072.5.i, %CCTX_runSuccessor_internal.exit ], [ %.sroa.072.5.i, %bb.an ]
-  %.sroa.7.1 = phi i64 [ %i.j, %bb.c ], [ %i.dm, %CCTX_runSegmenter.exit ], [ %i.dq, %bb.aa ], [ %.sroa.13.5.i, %CCTX_runSuccessor_internal.exit ], [ %.sroa.13.5.i, %bb.an ]
+.loopexit:                                        ; preds = %bb.an, %bb.ad, %CCTX_runSegmenter.exit, %bb.aa, %CCTX_runSuccessor_internal.exit, %bb.c
+  %.sroa.043.1 = phi i32 [ %i.h, %bb.c ], [ %i.dl, %CCTX_runSegmenter.exit ], [ %i.do, %bb.aa ], [ %.sroa.072.5.i, %CCTX_runSuccessor_internal.exit ], [ %i.eg, %bb.ad ], [ %.sroa.072.5.i87, %bb.an ]
+  %.sroa.7.1 = phi i64 [ %i.j, %bb.c ], [ %i.dm, %CCTX_runSegmenter.exit ], [ %i.dq, %bb.aa ], [ %.sroa.13.5.i, %CCTX_runSuccessor_internal.exit ], [ %i.eh, %bb.ad ], [ %.sroa.13.5.i88, %bb.an ]
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #15
   %.fca.0.insert = insertvalue { i32, i64 } poison, i32 %.sroa.043.1, 0
   %.fca.1.insert = insertvalue { i32, i64 } %.fca.0.insert, i64 %.sroa.7.1, 1

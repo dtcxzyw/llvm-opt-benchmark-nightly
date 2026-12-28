@@ -204,7 +204,7 @@ bb.t:                                             ; preds = %bb.as, %bb.s
   %.0295 = phi i32 [ 0, %bb.s ], [ %.2297, %bb.as ] ; 3 uses
   %.0287 = phi i32 [ %2, %bb.s ], [ %.1288, %bb.as ] ; 3 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.dn = load i32, ptr %i.dm, align 8, !tbaa !119 ; 3 uses
+  %i.dn = load i32, ptr %i.dm, align 8, !tbaa !119 ; 4 uses
   %.not319 = icmp eq i32 %i.dn, 125
   br i1 %.not319, label %bb.at, label %bb.u
 
@@ -212,7 +212,11 @@ bb.u:                                             ; preds = %bb.t
   %i.do = load ptr, ptr %0, align 8, !tbaa !109   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #29
   %i.dp = icmp eq i32 %i.dn, 130
-  br i1 %i.dp, label %bb.v, label %.thread56.i
+  br i1 %i.dp, label %bb.v, label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %bb.u
+  %4 = icmp sgt i32 %i.dn, 160
+  br i1 %4, label %.sink.split.i, label %bb.x
 
 bb.v:                                             ; preds = %bb.u
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -233,9 +237,9 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.ea, label %.thread.i, label %.sink.split.i
 
 .thread.i:                                        ; preds = %bb.w, %bb.v
-  %.04155.i = phi i32 [ 2, %bb.w ], [ 1, %bb.v ]
+  %.04155.i = phi i32 [ 2, %bb.w ], [ 1, %bb.v ]  ; 2 uses
   call fastcc void @next_token(ptr noundef nonnull %0) #28
-  %i.eb = load i32, ptr %i.dm, align 8, !tbaa !119 ; 3 uses
+  %i.eb = load i32, ptr %i.dm, align 8, !tbaa !119 ; 5 uses
   switch i32 %i.eb, label %.thread56.i [
     i32 58, label %.thread60.i
     i32 44, label %.thread60.i
@@ -251,16 +255,16 @@ bb.w:                                             ; preds = %bb.v
   %i.ef = add i64 %i.ee, 1
   br label %bb.ae
 
-.thread56.i:                                      ; preds = %.thread.i, %bb.u
-  %4 = phi i32 [ %i.dn, %bb.u ], [ %i.eb, %.thread.i ] ; 3 uses
-  %.2.i = phi i32 [ 0, %bb.u ], [ %.04155.i, %.thread.i ] ; 3 uses
-  %i.eg = icmp eq i32 %4, 130
-  %i.eh = icmp sgt i32 %4, 160
+.thread56.i:                                      ; preds = %.thread.i
+  %i.eg = icmp eq i32 %i.eb, 130
+  %i.eh = icmp sgt i32 %i.eb, 160
   %or.cond.i = or i1 %i.eg, %i.eh
   br i1 %or.cond.i, label %.sink.split.i, label %bb.x
 
-bb.x:                                             ; preds = %.thread56.i
-  switch i32 %4, label %bb.aa [
+bb.x:                                             ; preds = %.thread56.i, %._crit_edge.i
+  %.268.i = phi i32 [ 0, %._crit_edge.i ], [ %.04155.i, %.thread56.i ] ; 2 uses
+  %5 = phi i32 [ %i.dn, %._crit_edge.i ], [ %i.eb, %.thread56.i ]
+  switch i32 %5, label %bb.aa [
     i32 129, label %.sink.split.i
     i32 128, label %bb.y
   ]
@@ -281,14 +285,14 @@ bb.aa:                                            ; preds = %bb.x
   call void (ptr, ptr, ...) @js_parse_error(ptr noundef nonnull %0, ptr noundef nonnull @.str.180) #34
   unreachable
 
-.sink.split.i:                                    ; preds = %bb.x, %.thread56.i, %bb.w
-  %.273.ph.i = phi i32 [ 0, %bb.w ], [ %.2.i, %.thread56.i ], [ %.2.i, %bb.x ]
+.sink.split.i:                                    ; preds = %bb.x, %.thread56.i, %bb.w, %._crit_edge.i
+  %.267.ph.i = phi i32 [ 0, %bb.w ], [ 0, %._crit_edge.i ], [ %.04155.i, %.thread56.i ], [ %.268.i, %bb.x ]
   %i.em = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.en = load i64, ptr %i.em, align 8, !tbaa !117
   br label %bb.ab
 
 bb.ab:                                            ; preds = %.sink.split.i, %bb.y
-  %.273.i = phi i32 [ %.2.i, %bb.y ], [ %.273.ph.i, %.sink.split.i ] ; 2 uses
+  %.273.i = phi i32 [ %.268.i, %bb.y ], [ %.267.ph.i, %.sink.split.i ] ; 2 uses
   %.144.i = phi i64 [ %i.el, %bb.y ], [ %i.en, %.sink.split.i ]
   %i.eo = load ptr, ptr %0, align 8, !tbaa !109
   %i.ep = call fastcc i64 @JS_ToPropertyKey(ptr noundef %i.eo, i64 noundef %.144.i) #28 ; 2 uses

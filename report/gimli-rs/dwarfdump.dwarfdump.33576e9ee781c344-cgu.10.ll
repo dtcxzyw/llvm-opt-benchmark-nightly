@@ -188,7 +188,7 @@ bb.a:
   %i.x = alloca [24 x i8], align 8                ; 4 uses
   %i.y = alloca [24 x i8], align 8                ; 5 uses
   %i.z = alloca [24 x i8], align 8                ; 32 uses
-  %i.aa = alloca [24 x i8], align 8               ; 24 uses
+  %i.aa = alloca [24 x i8], align 8               ; 25 uses
   %i.ab = alloca [56 x i8], align 8               ; 4 uses
   %i.ac = alloca [56 x i8], align 8               ; 4 uses
   %i.ad = alloca [24 x i8], align 8               ; 5 uses
@@ -591,9 +591,14 @@ bb.aq:                                            ; preds = %_RINvNtCskKLDkoKarT
 
 bb.ar:                                            ; preds = %bb.aq
   %i.ft = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.z)
-          to label %.body285 unwind label %bb.as
+          to label %..body285_crit_edge unwind label %bb.as
+
+..body285_crit_edge:                              ; preds = %bb.ar
+  %3 = load i64, ptr %i.aa, align 8, !range !13, !noundef !7
+  %.not598 = icmp eq i64 %3, -2
+  br i1 %.not598, label %.thread531, label %bb.fx
 
 bb.as:                                            ; preds = %bb.ar
   %i.fu = landingpad { ptr, i32 }
@@ -605,9 +610,9 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringEC
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.z)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEECs4phXRVW1pDQ_9dwarfdump.exit unwind label %.loopexit.split-lp631
 
-.body285:                                         ; preds = %.loopexit629, %.loopexit.split-lp631, %bb.dh, %bb.ar, %.body281
-  %.sroa.0103.6 = phi i1 [ %.sroa.0103.0, %.body281 ], [ true, %bb.ar ], [ %.not246, %bb.dh ], [ %.not246, %.loopexit629 ], [ %.sroa.0103.7.ph, %.loopexit.split-lp631 ]
-  %.pn260.pn = phi { ptr, i32 } [ %.pn260, %.body281 ], [ %i.ft, %bb.ar ], [ %i.kf, %bb.dh ], [ %lpad.loopexit630, %.loopexit629 ], [ %lpad.loopexit.split-lp632, %.loopexit.split-lp631 ] ; 2 uses
+.body285:                                         ; preds = %.loopexit629, %.loopexit.split-lp631, %bb.dh, %.body281
+  %.sroa.0103.6 = phi i1 [ %.sroa.0103.0, %.body281 ], [ %.not246, %bb.dh ], [ %.not246, %.loopexit629 ], [ %.sroa.0103.7.ph, %.loopexit.split-lp631 ]
+  %.pn260.pn = phi { ptr, i32 } [ %.pn260, %.body281 ], [ %i.kf, %bb.dh ], [ %lpad.loopexit630, %.loopexit629 ], [ %lpad.loopexit.split-lp632, %.loopexit.split-lp631 ] ; 2 uses
   %i.fv = load i64, ptr %i.aa, align 8, !range !13, !noundef !7
   %i.fw = icmp ne i64 %i.fv, -2
   %or.cond6 = and i1 %.sroa.0103.6, %i.fw
@@ -1010,7 +1015,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs4p
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ae)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs4phXRVW1pDQ_9dwarfdump.exit436 unwind label %.body288.thread1180
 
-bb.fx:                                            ; preds = %.body285
+bb.fx:                                            ; preds = %..body285_crit_edge, %.body285
+  %.pn260.pn597 = phi { ptr, i32 } [ %i.ft, %..body285_crit_edge ], [ %.pn260.pn, %.body285 ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCsfcxKEGBgCs2_7getopts4NameECs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef align 8 dereferenceable(24) %i.aa) #26
           to label %.thread531 unwind label %bb.cb
 
@@ -1019,9 +1025,9 @@ bb.fy:                                            ; preds = %bb.w
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ae)
           to label %bb.u unwind label %.loopexit.split-lp636
 
-.thread531:                                       ; preds = %.body285, %bb.fx, %bb.aw, %.thread539
-  %.pn263526 = phi { ptr, i32 } [ %i.ga, %bb.aw ], [ %lpad.thr_comm536, %.thread539 ], [ %.pn260.pn, %bb.fx ], [ %.pn260.pn, %.body285 ]
-  %.sroa.0100.3525 = phi i8 [ 1, %bb.aw ], [ %.sroa.0100.4.ph, %.thread539 ], [ 1, %bb.fx ], [ 1, %.body285 ]
+.thread531:                                       ; preds = %..body285_crit_edge, %.body285, %bb.fx, %bb.aw, %.thread539
+  %.pn263526 = phi { ptr, i32 } [ %i.ga, %bb.aw ], [ %lpad.thr_comm536, %.thread539 ], [ %.pn260.pn597, %bb.fx ], [ %.pn260.pn, %.body285 ], [ %i.ft, %..body285_crit_edge ]
+  %.sroa.0100.3525 = phi i8 [ 1, %bb.aw ], [ %.sroa.0100.4.ph, %.thread539 ], [ 1, %bb.fx ], [ 1, %.body285 ], [ 1, %..body285_crit_edge ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ae) #26
           to label %.body288 unwind label %bb.cb
 

@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #10
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.b, i8 0, i64 32, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(288) %1, i8 0, i64 288, i1 false)
-  %i.j = icmp ne i32 %0, 0                        ; 19 uses
+  %i.j = icmp ne i32 %0, 0                        ; 20 uses
   br i1 %i.j, label %.sink.split, label %.backedge445.preheader
 
 .sink.split:                                      ; preds = %bb.a
@@ -608,18 +608,19 @@ bb.bm:                                            ; preds = %bb.bl
 
 bb.bn:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #10
-  br label %mbedtls_aes_crypt_cfb128.exit
-
-mbedtls_aes_crypt_cfb128.exit:                    ; preds = %.split323.us, %bb.g, %mbedtls_aes_crypt_ecb.exit, %mbedtls_aes_crypt_ecb.exit.us, %.split328.us, %bb.r, %mbedtls_aes_crypt_ecb.exit61.i, %.loopexit.i, %bb.y, %mbedtls_aes_crypt_ecb.exit53.i, %mbedtls_aes_crypt_ecb.exit.i247, %bb.as, %bb.am, %mbedtls_aes_crypt_ecb.exit.i259, %bb.az, %bb.ay, %bb.ax, %bb.bn, %.thread289, %mbedtls_aes_crypt_cbc.exit244
-  %.16 = phi i32 [ %i.aa, %mbedtls_aes_crypt_ecb.exit.us ], [ %i.ek, %mbedtls_aes_crypt_ecb.exit.i259 ], [ %i.de, %mbedtls_aes_crypt_ecb.exit53.i ], [ %.14.ph, %.thread289 ], [ %i.bd, %mbedtls_aes_crypt_cbc.exit244 ], [ %i.fd, %bb.ax ], [ %i.ci, %bb.y ], [ 1, %bb.bn ], [ %i.bo, %mbedtls_aes_crypt_ecb.exit61.i ], [ %i.cr, %mbedtls_aes_crypt_ecb.exit.i247 ], [ 1, %.split328.us ], [ %i.af, %mbedtls_aes_crypt_ecb.exit ], [ %i.ea, %bb.am ], [ 1, %bb.az ], [ %i.fj, %bb.ay ], [ 1, %bb.as ], [ 1, %.loopexit.i ], [ %.5167, %bb.r ], [ %.1163, %bb.g ], [ 1, %.split323.us ] ; 2 uses
   br i1 %i.j, label %bb.bo, label %mbedtls_aes_crypt_cfb128.exit.thread293
 
-bb.bo:                                            ; preds = %mbedtls_aes_crypt_cfb128.exit
+mbedtls_aes_crypt_cfb128.exit:                    ; preds = %.split323.us, %bb.g, %mbedtls_aes_crypt_ecb.exit, %mbedtls_aes_crypt_ecb.exit.us, %.split328.us, %bb.r, %mbedtls_aes_crypt_ecb.exit61.i, %.loopexit.i, %bb.y, %mbedtls_aes_crypt_ecb.exit53.i, %mbedtls_aes_crypt_ecb.exit.i247, %bb.as, %bb.am, %mbedtls_aes_crypt_ecb.exit.i259, %bb.az, %bb.ay, %bb.ax, %.thread289, %mbedtls_aes_crypt_cbc.exit244
+  %.16.ph = phi i32 [ %.14.ph, %.thread289 ], [ %i.aa, %mbedtls_aes_crypt_ecb.exit.us ], [ %i.de, %mbedtls_aes_crypt_ecb.exit53.i ], [ %i.af, %mbedtls_aes_crypt_ecb.exit ], [ %i.ek, %mbedtls_aes_crypt_ecb.exit.i259 ], [ 1, %bb.az ], [ %i.bd, %mbedtls_aes_crypt_cbc.exit244 ], [ 1, %.split328.us ], [ %i.ci, %bb.y ], [ %i.bo, %mbedtls_aes_crypt_ecb.exit61.i ], [ %i.cr, %mbedtls_aes_crypt_ecb.exit.i247 ], [ 1, %bb.as ], [ %i.fd, %bb.ax ], [ %i.fj, %bb.ay ], [ %i.ea, %bb.am ], [ 1, %.loopexit.i ], [ %.5167, %bb.r ], [ 1, %.split323.us ], [ %.1163, %bb.g ] ; 2 uses
+  br i1 %i.j, label %bb.bo, label %mbedtls_aes_crypt_cfb128.exit.thread293
+
+bb.bo:                                            ; preds = %mbedtls_aes_crypt_cfb128.exit, %bb.bn
+  %.16299 = phi i32 [ %.16.ph, %mbedtls_aes_crypt_cfb128.exit ], [ 1, %bb.bn ]
   %puts238 = call i32 @puts(ptr nonnull dereferenceable(1) @str.12) ; 0 uses
   br label %mbedtls_aes_crypt_cfb128.exit.thread293
 
-mbedtls_aes_crypt_cfb128.exit.thread293:          ; preds = %.thread285, %bb.bo, %mbedtls_aes_crypt_cfb128.exit
-  %.16296 = phi i32 [ %.16, %mbedtls_aes_crypt_cfb128.exit ], [ %.16, %bb.bo ], [ 0, %.thread285 ]
+mbedtls_aes_crypt_cfb128.exit.thread293:          ; preds = %.thread285, %mbedtls_aes_crypt_cfb128.exit, %bb.bo, %bb.bn
+  %.16296 = phi i32 [ %.16.ph, %mbedtls_aes_crypt_cfb128.exit ], [ %.16299, %bb.bo ], [ 1, %bb.bn ], [ 0, %.thread285 ]
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %1, i64 noundef 288) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #10

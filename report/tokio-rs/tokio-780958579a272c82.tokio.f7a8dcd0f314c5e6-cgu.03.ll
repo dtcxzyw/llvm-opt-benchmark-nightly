@@ -202,7 +202,7 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6result6ResultuINtNtCs1xwejQucwH
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtB4_4task4wake5WakerEECslghKHtsL3a4_5tokio.exit72.i: ; preds = %.thread225.i, %bb.i
   %i.as = phi ptr [ %i.t, %bb.i ], [ %i.w, %.thread225.i ] ; 2 uses
-  %.sroa.12.0161237.i = phi ptr [ undef, %bb.i ], [ %i.q, %.thread225.i ] ; 4 uses
+  %.sroa.12.0161237.i = phi ptr [ undef, %bb.i ], [ %i.q, %.thread225.i ] ; 3 uses
   %.sroa.0.0163235.i = phi ptr [ null, %bb.i ], [ %i.p, %.thread225.i ] ; 5 uses
   %.sroa.096.0.i = phi ptr [ %i.s, %bb.i ], [ null, %.thread225.i ] ; 4 uses
   %.sroa.15.4.i = phi ptr [ %i.l, %bb.i ], [ %i.w, %.thread225.i ] ; 3 uses
@@ -279,7 +279,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
   %.not.i = icmp eq ptr %.sroa.096.0.i, null
-  br i1 %.not.i, label %.thread139.i, label %bb.af
+  br i1 %.not.i, label %.thread.thread.i, label %bb.af
 
 .thread267.i:                                     ; preds = %bb.ad
   %i.bo = landingpad { ptr, i32 }
@@ -309,23 +309,23 @@ bb.af:                                            ; preds = %bb.ac
   %i.br = getelementptr inbounds nuw i8, ptr %.sroa.096.0.i, i64 24
   %i.bs = load ptr, ptr %i.br, align 8, !nonnull !6, !noundef !6
   invoke void %i.bs(ptr noundef %i.as)
-          to label %.thread139.i unwind label %bb.h, !inline_history !858
+          to label %.thread.thread.i unwind label %bb.h, !inline_history !858
 
-.thread139.i:                                     ; preds = %bb.ag, %.thread.i, %bb.af, %bb.ac
-  %.sroa.020.1136.i = phi i1 [ %.sroa.020.1137.i, %.thread.i ], [ %.sroa.020.1137.i, %bb.ag ], [ true, %bb.af ], [ true, %bb.ac ]
-  %.pn37134.i = phi { ptr, i32 } [ %.pn37135.i, %.thread.i ], [ %.pn37135.i, %bb.ag ], [ %i.bi, %bb.af ], [ %i.bi, %bb.ac ] ; 2 uses
-  %.sroa.0.1132.i = phi ptr [ %.sroa.0.1133.i, %.thread.i ], [ %.sroa.0.1133.i, %bb.ag ], [ %.sroa.0.0163235.i, %bb.af ], [ %.sroa.0.0163235.i, %bb.ac ] ; 2 uses
-  %.sroa.12.1130.i = phi ptr [ %.sroa.12.1131.i, %.thread.i ], [ %.sroa.12.1131.i, %bb.ag ], [ %.sroa.12.0161237.i, %bb.af ], [ %.sroa.12.0161237.i, %bb.ac ]
-  %i.bt = icmp ne ptr %.sroa.0.1132.i, null
-  %or.cond5.i = and i1 %.sroa.020.1136.i, %i.bt
+.thread139.i:                                     ; preds = %bb.ag, %.thread.i
+  %i.bt = icmp ne ptr %.sroa.0.1133.i, null
+  %or.cond5.i = and i1 %.sroa.020.1137.i, %i.bt
   br i1 %or.cond5.i, label %bb.ah, label %.thread139.thread.i
+
+.thread.thread.i:                                 ; preds = %bb.af, %bb.ac
+  %.not345.i = icmp eq ptr %.sroa.0.0163235.i, null
+  br i1 %.not345.i, label %.thread139.thread.i, label %bb.ah
 
 .thread.i:                                        ; preds = %.thread267.i, %bb.g
   %.sroa.019.2138.i = phi i1 [ %.sroa.019.4350.i, %bb.g ], [ %.not32.i, %.thread267.i ]
-  %.sroa.020.1137.i = phi i1 [ false, %bb.g ], [ true, %.thread267.i ] ; 2 uses
+  %.sroa.020.1137.i = phi i1 [ false, %bb.g ], [ true, %.thread267.i ]
   %.pn37135.i = phi { ptr, i32 } [ %i.n, %bb.g ], [ %i.bo, %.thread267.i ] ; 2 uses
   %.sroa.0.1133.i = phi ptr [ %.sroa.0.0164346.i, %bb.g ], [ %.sroa.0.0163235.i, %.thread267.i ] ; 2 uses
-  %.sroa.12.1131.i = phi ptr [ %.sroa.12.0159347.i, %bb.g ], [ %.sroa.12.0161237.i, %.thread267.i ] ; 2 uses
+  %.sroa.12.1131.i = phi ptr [ %.sroa.12.0159347.i, %bb.g ], [ %.sroa.12.0161237.i, %.thread267.i ]
   %.sroa.089.2129.i = phi ptr [ %.sroa.089.3349.i, %bb.g ], [ %.sroa.089.4.i, %.thread267.i ] ; 2 uses
   %.sroa.15.2128.i = phi ptr [ %.sroa.15.3348.i, %bb.g ], [ %.sroa.15.4.i, %.thread267.i ]
   %i.bu = icmp ne ptr %.sroa.089.2129.i, null
@@ -338,12 +338,15 @@ bb.ag:                                            ; preds = %.thread.i
   invoke void %i.bw(ptr noundef %.sroa.15.2128.i)
           to label %.thread139.i unwind label %bb.h, !inline_history !858
 
-bb.ah:                                            ; preds = %.thread139.i
-  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EECslghKHtsL3a4_5tokio(ptr nonnull %.sroa.0.1132.i, ptr %.sroa.12.1130.i) #29
+bb.ah:                                            ; preds = %.thread.thread.i, %.thread139.i
+  %.sroa.12.1130340.i = phi ptr [ %.sroa.12.0161237.i, %.thread.thread.i ], [ %.sroa.12.1131.i, %.thread139.i ]
+  %.sroa.0.1132339.i = phi ptr [ %.sroa.0.0163235.i, %.thread.thread.i ], [ %.sroa.0.1133.i, %.thread139.i ]
+  %.pn37134338.i = phi { ptr, i32 } [ %i.bi, %.thread.thread.i ], [ %.pn37135.i, %.thread139.i ]
+  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EECslghKHtsL3a4_5tokio(ptr nonnull %.sroa.0.1132339.i, ptr %.sroa.12.1130340.i) #29
           to label %.thread139.thread.i unwind label %bb.h
 
-.thread139.thread.i:                              ; preds = %bb.ah, %.thread139.i, %bb.s, %bb.r, %bb.g
-  %.pn37134277.i = phi { ptr, i32 } [ %.pn37134.i, %.thread139.i ], [ %.pn37134.i, %bb.ah ], [ %i.am, %bb.s ], [ %i.am, %bb.r ], [ %i.n, %bb.g ]
+.thread139.thread.i:                              ; preds = %bb.ah, %.thread.thread.i, %.thread139.i, %bb.s, %bb.r, %bb.g
+  %.pn37134277.i = phi { ptr, i32 } [ %.pn37135.i, %.thread139.i ], [ %.pn37134338.i, %bb.ah ], [ %i.am, %bb.s ], [ %i.am, %bb.r ], [ %i.n, %bb.g ], [ %i.bi, %.thread.thread.i ]
   resume { ptr, i32 } %.pn37134277.i
 
 _RINvMs0_NtNtNtCslghKHtsL3a4_5tokio4sync4task12atomic_wakerNtB6_11AtomicWaker11do_registerRNtNtNtCs3oUPovFnLWP_4core4task4wake5WakerEBc_.exit: ; preds = %bb.a, %bb.e, %bb.j, %bb.k, %bb.p, %bb.q, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6result6ResultuINtNtCs1xwejQucwHj_5alloc5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EEECslghKHtsL3a4_5tokio.exit.i
@@ -746,7 +749,7 @@ bb.u:                                             ; preds = %.invoke, %bb.ca, %b
   unreachable
 
 .thread:                                          ; preds = %.invoke, %.thread413, %.thread178, %.body64, %.body, %bb.cm, %bb.cj, %bb.ci, %bb.ch, %bb.v
-  %.pn49.pn.pn = phi { ptr, i32 } [ %.pn49.pn152, %bb.cm ], [ %.pn49.pn152, %bb.ch ], [ %.pn49.pn152, %.invoke ], [ %.pn49.pn152, %bb.ci ], [ %eh.lpad-body86, %.thread413 ], [ %.pn49.pn152, %bb.cj ], [ %i.bi, %bb.v ], [ %eh.lpad-body, %.body ], [ %eh.lpad-body65, %.body64 ], [ %eh.lpad-body72, %.thread178 ]
+  %.pn49.pn.pn = phi { ptr, i32 } [ %.pn49.pn152, %bb.cm ], [ %.pn49.pn152, %bb.ch ], [ %.pn49.pn152, %.invoke ], [ %.pn49.pn152, %bb.ci ], [ %eh.lpad-body72, %.thread178 ], [ %.pn49.pn152, %bb.cj ], [ %i.bi, %bb.v ], [ %eh.lpad-body, %.body ], [ %eh.lpad-body65, %.body64 ], [ %eh.lpad-body86, %.thread413 ]
   resume { ptr, i32 } %.pn49.pn.pn
 
 bb.v:                                             ; preds = %bb.f
@@ -1012,7 +1015,7 @@ bb.be:                                            ; preds = %bb.bd, %_RINvNtCs3o
           cleanup
   br label %.thread413
 
-.thread413:                                       ; preds = %bb.bb, %bb.be
+.thread413:                                       ; preds = %bb.be, %bb.bb
   %eh.lpad-body86 = phi { ptr, i32 } [ %i.cn, %bb.be ], [ %i.cl, %bb.bb ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, ptr noundef nonnull align 8 dereferenceable(32) %i.g, i64 32, i1 false)
   br label %.thread

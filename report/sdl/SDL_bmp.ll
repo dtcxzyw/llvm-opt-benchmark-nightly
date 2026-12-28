@@ -204,7 +204,7 @@ bb.bb:                                            ; preds = %.sink.split273, %bb
   %i.cx = call i32 @SDL_GetPixelFormatForMasks_REAL(i32 noundef %i.cs, i32 noundef %i.ct, i32 noundef %i.cu, i32 noundef %i.cv, i32 noundef %i.cw) #3
   %i.cy = load i32, ptr %i.h, align 4
   %i.cz = load i32, ptr %i.i, align 4
-  %i.da = call ptr @SDL_CreateSurface_REAL(i32 noundef %i.cy, i32 noundef %i.cz, i32 noundef %i.cx) #3 ; 30 uses
+  %i.da = call ptr @SDL_CreateSurface_REAL(i32 noundef %i.cy, i32 noundef %i.cz, i32 noundef %i.cx) #3 ; 31 uses
   %.not174 = icmp eq ptr %i.da, null
   br i1 %.not174, label %.thread207, label %bb.bc
 
@@ -397,7 +397,10 @@ bb.ca:                                            ; preds = %bb.bz
   %i.gb = icmp eq i32 %i.fz, 1
   %i.gc = zext i1 %i.gb to i32
   %i.gd = call fastcc zeroext i1 @readRlePixels(ptr noundef %i.da, ptr noundef %0, i32 noundef %i.gc)
-  br i1 %i.gd, label %CorrectAlphaChannel.exit, label %bb.cb
+  br i1 %i.gd, label %.CorrectAlphaChannel.exit_crit_edge, label %bb.cb
+
+.CorrectAlphaChannel.exit_crit_edge:              ; preds = %bb.ca
+  br i1 %1, label %bb.co, label %bb.cp
 
 bb.cb:                                            ; preds = %bb.ca
   %i.ge = call zeroext i1 (ptr, ...) @SDL_SetError_REAL(ptr noundef nonnull @.str.9) #3 ; 0 uses
@@ -559,16 +562,18 @@ bb.cn:                                            ; preds = %.thread213, %.threa
   call void @SDL_DestroySurface_REAL(ptr noundef %.0147.ph211) #3
   br label %CorrectAlphaChannel.exit
 
-CorrectAlphaChannel.exit:                         ; preds = %.lr.ph.i, %.critedge.i, %bb.ca, %._crit_edge, %bb.cl, %bb.cn
-  %.1148 = phi ptr [ null, %bb.cn ], [ %i.da, %._crit_edge ], [ %i.da, %bb.cl ], [ %i.da, %.critedge.i ], [ %i.da, %bb.ca ], [ %i.da, %.lr.ph.i ]
+CorrectAlphaChannel.exit:                         ; preds = %.lr.ph.i, %.critedge.i, %._crit_edge, %bb.cl, %bb.cn
+  %.1148 = phi ptr [ null, %bb.cn ], [ %i.da, %._crit_edge ], [ %i.da, %bb.cl ], [ %i.da, %.critedge.i ], [ %i.da, %.lr.ph.i ] ; 2 uses
   %or.cond5 = and i1 %1, %i.p
   br i1 %or.cond5, label %bb.co, label %bb.cp
 
-bb.co:                                            ; preds = %CorrectAlphaChannel.exit
+bb.co:                                            ; preds = %.CorrectAlphaChannel.exit_crit_edge, %CorrectAlphaChannel.exit
+  %.1148218 = phi ptr [ %i.da, %.CorrectAlphaChannel.exit_crit_edge ], [ %.1148, %CorrectAlphaChannel.exit ]
   %i.ik = call zeroext i1 @SDL_CloseIO_REAL(ptr noundef nonnull %0) #3 ; 0 uses
   br label %bb.cp
 
-bb.cp:                                            ; preds = %CorrectAlphaChannel.exit, %bb.co
+bb.cp:                                            ; preds = %.CorrectAlphaChannel.exit_crit_edge, %CorrectAlphaChannel.exit, %bb.co
+  %.1148217 = phi ptr [ %i.da, %.CorrectAlphaChannel.exit_crit_edge ], [ %.1148, %CorrectAlphaChannel.exit ], [ %.1148218, %bb.co ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #3
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #3
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #3
@@ -580,7 +585,7 @@ bb.cp:                                            ; preds = %CorrectAlphaChannel
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #3
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #3
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
-  ret ptr %.1148
+  ret ptr %.1148217
 }
 
 declare zeroext i1 @SDL_SetError_REAL(ptr noundef, ...) local_unnamed_addr #2

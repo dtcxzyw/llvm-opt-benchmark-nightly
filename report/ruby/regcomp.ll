@@ -205,7 +205,7 @@ bb.at:                                            ; preds = %bb.a
 bb.au:                                            ; preds = %bb.a
   %i.fw = getelementptr i8, ptr %0, i64 20        ; 2 uses
   %i.fx = load i32, ptr %i.fw, align 4, !tbaa !121
-  %i.fy = icmp eq i32 %i.fx, -1                   ; 4 uses
+  %i.fy = icmp eq i32 %i.fx, -1                   ; 3 uses
   %i.fz = getelementptr i8, ptr %0, i64 28
   %i.ga = load i32, ptr %i.fz, align 4, !tbaa !144
   %i.gb = getelementptr i8, ptr %0, i64 8         ; 2 uses
@@ -309,11 +309,16 @@ bb.bk:                                            ; preds = %bb.bi, %bb.bh
   %.phi.trans.insert = getelementptr i8, ptr %0, i64 24
   %.pre98 = load i32, ptr %.phi.trans.insert, align 8, !tbaa !120
   %i.hp = icmp eq i32 %.pre98, 0                  ; 2 uses
-  %brmerge = select i1 %i.fy, i1 true, i1 %i.hp
-  %i.hq = icmp eq i32 %i.hk, 1                    ; 2 uses
-  br i1 %brmerge, label %._crit_edge97, label %bb.bl
+  %i.hq = icmp eq i32 %i.hk, 1                    ; 3 uses
+  br i1 %i.fy, label %._crit_edge97, label %2
 
-bb.bl:                                            ; preds = %bb.bk
+2:                                                ; preds = %bb.bk
+  br i1 %i.hp, label %._crit_edge152, label %bb.bl
+
+._crit_edge152:                                   ; preds = %2
+  br i1 %i.hq, label %bb.bm, label %.thread
+
+bb.bl:                                            ; preds = %2
   %.pre100 = add nuw i32 %i.gd, 5                 ; 2 uses
   %i.hr = mul i32 %i.hk, %.pre100
   %i.hs = icmp slt i32 %i.hr, 51
@@ -330,12 +335,10 @@ bb.bl:                                            ; preds = %bb.bk
   br label %common.ret181
 
 ._crit_edge97:                                    ; preds = %bb.bk
-  %not. = xor i1 %i.fy, true
-  %.mux = select i1 %not., i1 true, i1 %i.hp
-  %or.cond = and i1 %i.hq, %.mux
+  %or.cond = and i1 %i.hq, %i.hp
   br i1 %or.cond, label %bb.bm, label %.thread
 
-bb.bm:                                            ; preds = %._crit_edge97
+bb.bm:                                            ; preds = %._crit_edge152, %._crit_edge97
   %i.hz = getelementptr i8, ptr %0, i64 16
   %i.ia = load i32, ptr %i.hz, align 8, !tbaa !123
   %i.ib = icmp eq i32 %i.ia, 0
@@ -345,7 +348,7 @@ bb.bn:                                            ; preds = %bb.bm
   %i.ic = add nuw i32 %i.gd, 10
   br label %common.ret181
 
-.thread:                                          ; preds = %bb.bl, %bb.bm, %._crit_edge97
+.thread:                                          ; preds = %bb.bl, %._crit_edge152, %bb.bm, %._crit_edge97
   %i.id = add nuw i32 %.0.i70, 10
   br label %common.ret181
 

@@ -203,7 +203,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.h = tail call ptr @PyList_New(i64 noundef 0) #12 ; 23 uses
+  %i.h = tail call ptr @PyList_New(i64 noundef 0) #12 ; 24 uses
   %.not161.i = icmp eq ptr %i.h, null
   br i1 %.not161.i, label %bb.d, label %bb.h
 
@@ -246,7 +246,13 @@ bb.h:                                             ; preds = %bb.c
   %i.u = getelementptr i8, ptr %0, i64 33744
   %i.v = load i64, ptr %i.u, align 8, !tbaa !351  ; 2 uses
   %.not165403.i = icmp eq i64 %i.v, 0
-  br i1 %.not165403.i, label %.loopexit.i, label %.lr.ph406.i
+  br i1 %.not165403.i, label %..loopexit_crit_edge.i, label %.lr.ph406.i
+
+..loopexit_crit_edge.i:                           ; preds = %bb.h
+  %2 = getelementptr i8, ptr %0, i64 33804
+  %3 = load i32, ptr %2, align 4, !tbaa !342
+  %.not532.i = icmp eq i32 %3, 0
+  br i1 %.not532.i, label %bb.de, label %bb.dc
 
 .lr.ph406.i:                                      ; preds = %bb.h
   %i.w = getelementptr i8, ptr %0, i64 16         ; 4 uses
@@ -649,8 +655,8 @@ Py_DECREF.exit246.i:                              ; preds = %Py_DECREF.exit242.i
   %.not165.i = icmp eq i64 %i.kx, 0
   br i1 %.not165.i, label %.loopexit.i, label %bb.i
 
-.loopexit.i:                                      ; preds = %Py_DECREF.exit246.i, %Py_DECREF.exit246.thread343.i, %bb.h
-  %.16.i = phi ptr [ %.13.ph.i, %Py_DECREF.exit246.thread343.i ], [ %i.h, %bb.h ], [ %i.h, %Py_DECREF.exit246.i ] ; 5 uses
+.loopexit.i:                                      ; preds = %Py_DECREF.exit246.i, %Py_DECREF.exit246.thread343.i
+  %.16.i = phi ptr [ %.13.ph.i, %Py_DECREF.exit246.thread343.i ], [ %i.h, %Py_DECREF.exit246.i ] ; 3 uses
   %i.ky = getelementptr i8, ptr %0, i64 33804
   %i.kz = load i32, ptr %i.ky, align 4, !tbaa !342
   %i.la = icmp ne i32 %i.kz, 0
@@ -658,7 +664,8 @@ Py_DECREF.exit246.i:                              ; preds = %Py_DECREF.exit242.i
   %or.cond.i = and i1 %i.lb, %i.la
   br i1 %or.cond.i, label %bb.dc, label %bb.de
 
-bb.dc:                                            ; preds = %.loopexit.i
+bb.dc:                                            ; preds = %.loopexit.i, %..loopexit_crit_edge.i
+  %.16486.i = phi ptr [ %i.h, %..loopexit_crit_edge.i ], [ %.16.i, %.loopexit.i ] ; 3 uses
   %i.lc = getelementptr i8, ptr %0, i64 33812     ; 3 uses
   %i.ld = load i32, ptr %i.lc, align 4, !tbaa !344
   %i.le = add i32 %i.ld, 1                        ; 2 uses
@@ -668,11 +675,11 @@ bb.dc:                                            ; preds = %.loopexit.i
 
 bb.dd:                                            ; preds = %bb.dc
   store i32 0, ptr %i.lc, align 4, !tbaa !344
-  call void @frame_cache_invalidate_stale(ptr noundef %0, ptr noundef nonnull %.16.i) #12
+  call void @frame_cache_invalidate_stale(ptr noundef %0, ptr noundef nonnull %.16486.i) #12
   br label %bb.de
 
-bb.de:                                            ; preds = %bb.dd, %bb.dc, %.loopexit.i, %.thread347.i
-  %.16350.i = phi ptr [ null, %.thread347.i ], [ %.16.i, %bb.dc ], [ %.16.i, %bb.dd ], [ %.16.i, %.loopexit.i ]
+bb.de:                                            ; preds = %bb.dd, %bb.dc, %.loopexit.i, %.thread347.i, %..loopexit_crit_edge.i
+  %.16350.i = phi ptr [ null, %.thread347.i ], [ %.16486.i, %bb.dc ], [ %.16486.i, %bb.dd ], [ %.16.i, %.loopexit.i ], [ %i.h, %..loopexit_crit_edge.i ]
   br label %bb.df
 
 bb.df:                                            ; preds = %bb.df, %bb.de

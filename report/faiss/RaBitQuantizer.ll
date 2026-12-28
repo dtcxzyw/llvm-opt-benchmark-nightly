@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.us.i
   %i.w = trunc nuw nsw i64 %indvars.iv.i to i32
   %i.x = shl i32 %i.v, %i.w
   %i.y = sext i32 %i.x to i64
-  %i.z = add i64 %.144.us.i, %i.y                 ; 3 uses
+  %i.z = add i64 %.144.us.i, %i.y                 ; 4 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %i.n
   br i1 %exitcond.not.i, label %..loopexit_crit_edge.us.i, label %bb.c, !llvm.loop !188
@@ -215,20 +215,24 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.us.i
   br i1 %.not.us.i, label %.preheader.i.loopexit, label %.lr.ph.us.i, !llvm.loop !189
 
 .preheader.i.loopexit:                            ; preds = %..loopexit_crit_edge.us.i
-  %i.ab = and i64 %3, 2305843009213693944
-  br label %.preheader.i
+  %i.ab = and i64 %3, 2305843009213693944         ; 2 uses
+  %.not.not = icmp eq i64 %i.ab, %3
+  br i1 %.not.not, label %_ZN5faiss6rabitq23bitwise_xor_dot_productILNS_9SIMDLevelE0EEEmPKhS4_mm.exit, label %.lr.ph.us61.i.preheader
 
-.preheader.i:                                     ; preds = %.preheader.i.loopexit, %bb.b
-  %.035.lcssa.i = phi i64 [ 0, %bb.b ], [ %i.ab, %.preheader.i.loopexit ] ; 2 uses
-  %.0.lcssa.i = phi i64 [ 0, %bb.b ], [ %i.z, %.preheader.i.loopexit ] ; 2 uses
-  %4 = icmp samesign uge i64 %.035.lcssa.i, %3
+.preheader.i:                                     ; preds = %bb.b
+  %4 = icmp eq i64 %3, 0
   %.not65.i = icmp eq i8 %i.e, 0
-  %or.cond.i = or i1 %.not65.i, %4
-  br i1 %or.cond.i, label %_ZN5faiss6rabitq23bitwise_xor_dot_productILNS_9SIMDLevelE0EEEmPKhS4_mm.exit, label %.lr.ph.us61.i
+  %or.cond.i = or i1 %4, %.not65.i
+  br i1 %or.cond.i, label %_ZN5faiss6rabitq23bitwise_xor_dot_productILNS_9SIMDLevelE0EEEmPKhS4_mm.exit, label %.lr.ph.us61.i.preheader
 
-.lr.ph.us61.i:                                    ; preds = %.preheader.i, %._crit_edge.us.i
-  %.255.us.i = phi i64 [ %i.am, %._crit_edge.us.i ], [ %.0.lcssa.i, %.preheader.i ]
-  %.13654.us.i = phi i64 [ %i.an, %._crit_edge.us.i ], [ %.035.lcssa.i, %.preheader.i ] ; 3 uses
+.lr.ph.us61.i.preheader:                          ; preds = %.preheader.i, %.preheader.i.loopexit
+  %.255.us.i.ph = phi i64 [ 0, %.preheader.i ], [ %i.z, %.preheader.i.loopexit ]
+  %.13654.us.i.ph = phi i64 [ 0, %.preheader.i ], [ %i.ab, %.preheader.i.loopexit ]
+  br label %.lr.ph.us61.i
+
+.lr.ph.us61.i:                                    ; preds = %.lr.ph.us61.i.preheader, %._crit_edge.us.i
+  %.255.us.i = phi i64 [ %i.am, %._crit_edge.us.i ], [ %.255.us.i.ph, %.lr.ph.us61.i.preheader ]
+  %.13654.us.i = phi i64 [ %i.an, %._crit_edge.us.i ], [ %.13654.us.i.ph, %.lr.ph.us61.i.preheader ] ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 %.13654.us.i
   %i.ad = load i8, ptr %i.ac, align 1, !tbaa !29
   %invariant.gep.us59.i = getelementptr i8, ptr %i.m, i64 %.13654.us.i
@@ -252,12 +256,12 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.us61.
   br i1 %exitcond75.not.i, label %._crit_edge.us.i, label %bb.d, !llvm.loop !190
 
 ._crit_edge.us.i:                                 ; preds = %bb.d
-  %i.an = add nuw nsw i64 %.13654.us.i, 1         ; 2 uses
+  %i.an = add nuw i64 %.13654.us.i, 1             ; 2 uses
   %exitcond76.not.i = icmp eq i64 %i.an, %3
   br i1 %exitcond76.not.i, label %_ZN5faiss6rabitq23bitwise_xor_dot_productILNS_9SIMDLevelE0EEEmPKhS4_mm.exit, label %.lr.ph.us61.i, !llvm.loop !191
 
-_ZN5faiss6rabitq23bitwise_xor_dot_productILNS_9SIMDLevelE0EEEmPKhS4_mm.exit: ; preds = %._crit_edge.us.i, %.lr.ph48.i, %.preheader.i
-  %.2.lcssa.i = phi i64 [ %.0.lcssa.i, %.preheader.i ], [ 0, %.lr.ph48.i ], [ %i.am, %._crit_edge.us.i ]
+_ZN5faiss6rabitq23bitwise_xor_dot_productILNS_9SIMDLevelE0EEEmPKhS4_mm.exit: ; preds = %._crit_edge.us.i, %.lr.ph48.i, %.preheader.i.loopexit, %.preheader.i
+  %.2.lcssa.i = phi i64 [ 0, %.preheader.i ], [ 0, %.lr.ph48.i ], [ %i.z, %.preheader.i.loopexit ], [ %i.am, %._crit_edge.us.i ]
   %i.ao = shl i64 %.2.lcssa.i, 1
   %i.ap = sub i64 %i.k, %i.ao
   %i.aq = sitofp i64 %i.ap to float

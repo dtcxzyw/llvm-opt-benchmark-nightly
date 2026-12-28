@@ -204,7 +204,11 @@ bb.a:
   %i.e = load i32, ptr %i.d, align 4, !tbaa !14
   %i.f = add i32 %i.e, %1                         ; 2 uses
   %i.g = icmp slt i32 %i.a, %i.f
-  br i1 %i.g, label %.lr.ph.i, label %Ndr_ObjReadArray.exit
+  br i1 %i.g, label %.lr.ph.i, label %.Ndr_ObjReadArray.exit_crit_edge
+
+.Ndr_ObjReadArray.exit_crit_edge:                 ; preds = %bb.a
+  %.not = icmp eq i32 %3, 0
+  br i1 %.not, label %bb.p, label %bb.r
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.h = getelementptr i8, ptr %0, i64 8
@@ -255,9 +259,9 @@ Ndr_DataSize.exit.i:                              ; preds = %bb.c, %bb.d, %bb.g,
   %i.y = icmp slt i32 %i.x, %i.f
   br i1 %i.y, label %bb.b, label %Ndr_ObjReadArray.exit, !llvm.loop !3
 
-Ndr_ObjReadArray.exit:                            ; preds = %bb.e, %Ndr_DataSize.exit.i, %bb.a
-  %.2 = phi ptr [ null, %bb.a ], [ %.0, %bb.e ], [ %.130, %Ndr_DataSize.exit.i ] ; 3 uses
-  %.0.lcssa.i = phi i32 [ 0, %bb.a ], [ %.024.i, %bb.e ], [ %.1.i31, %Ndr_DataSize.exit.i ] ; 3 uses
+Ndr_ObjReadArray.exit:                            ; preds = %bb.e, %Ndr_DataSize.exit.i
+  %.2 = phi ptr [ %.130, %Ndr_DataSize.exit.i ], [ %.0, %bb.e ] ; 3 uses
+  %.0.lcssa.i = phi i32 [ %.1.i31, %Ndr_DataSize.exit.i ], [ %.024.i, %bb.e ] ; 3 uses
   %or.cond = icmp ult i32 %.0.lcssa.i, 2
   %i.z = icmp ne i32 %3, 0                        ; 4 uses
   %or.cond3 = and i1 %i.z, %or.cond
@@ -297,7 +301,7 @@ bb.o:                                             ; preds = %bb.n
   %i.ae = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %2, ptr noundef nonnull @.str.79, i32 noundef 0, i32 noundef 0) #22 ; 0 uses
   br label %bb.r
 
-bb.p:                                             ; preds = %bb.n
+bb.p:                                             ; preds = %.Ndr_ObjReadArray.exit_crit_edge, %bb.n
   %i.af = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %2, ptr noundef nonnull @.str.80, i32 noundef 0) #22 ; 0 uses
   br label %bb.r
 
@@ -308,7 +312,7 @@ bb.q:                                             ; preds = %bb.j
   %i.aj = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %2, ptr noundef nonnull @.str.79, i32 noundef %i.ag, i32 noundef %i.ai) #22 ; 0 uses
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.i, %bb.q, %bb.p, %bb.o, %bb.l, %bb.m, %Ndr_ObjReadArray.exit
+bb.r:                                             ; preds = %.Ndr_ObjReadArray.exit_crit_edge, %bb.i, %bb.q, %bb.p, %bb.o, %bb.l, %bb.m, %Ndr_ObjReadArray.exit
   ret void
 }
 

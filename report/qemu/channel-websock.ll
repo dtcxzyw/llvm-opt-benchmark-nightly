@@ -204,7 +204,12 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 160 ; 2 uses
   %i.f = load i64, ptr %i.e, align 8              ; 2 uses
   %.not26.i = icmp eq i64 %i.f, 0
-  br i1 %.not26.i, label %qio_channel_websock_write_wire.exit, label %.lr.ph.i
+  br i1 %.not26.i, label %.qio_channel_websock_write_wire.exit_crit_edge, label %.lr.ph.i
+
+.qio_channel_websock_write_wire.exit_crit_edge:   ; preds = %bb.b
+  %3 = and i32 %1, 1
+  %.not810 = icmp eq i32 %3, 0
+  br i1 %.not810, label %bb.h, label %bb.g
 
 .lr.ph.i:                                         ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 96
@@ -238,8 +243,8 @@ bb.e:                                             ; preds = %bb.c
   %.not.i = icmp eq i64 %i.s, 0
   br i1 %.not.i, label %qio_channel_websock_write_wire.exit, label %bb.c, !llvm.loop !0
 
-qio_channel_websock_write_wire.exit:              ; preds = %bb.e, %bb.b, %bb.d
-  %.021.i = phi i64 [ %.0..i, %bb.d ], [ 0, %bb.b ], [ %i.q, %bb.e ]
+qio_channel_websock_write_wire.exit:              ; preds = %bb.e, %bb.d
+  %.021.i = phi i64 [ %.0..i, %bb.d ], [ %i.q, %bb.e ]
   %i.t = icmp slt i64 %.021.i, 0
   %i.u = and i32 %1, 1
   %.not8 = icmp eq i32 %i.u, 0
@@ -251,12 +256,12 @@ bb.f:                                             ; preds = %bb.a
   %.not8.old = icmp eq i32 %.old, 0
   br i1 %.not8.old, label %bb.h, label %bb.g
 
-bb.g:                                             ; preds = %qio_channel_websock_write_wire.exit, %bb.f
+bb.g:                                             ; preds = %.qio_channel_websock_write_wire.exit_crit_edge, %qio_channel_websock_write_wire.exit, %bb.f
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 256
   %i.w = tail call fastcc i64 @qio_channel_websock_read_wire(ptr noundef %i.a, ptr noundef nonnull %i.v) ; 0 uses
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.g, %bb.f, %qio_channel_websock_write_wire.exit
+bb.h:                                             ; preds = %.qio_channel_websock_write_wire.exit_crit_edge, %bb.g, %bb.f, %qio_channel_websock_write_wire.exit
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 248 ; 3 uses
   %i.y = load i32, ptr %i.x, align 4              ; 2 uses
   %.not.i.i = icmp eq i32 %i.y, 0

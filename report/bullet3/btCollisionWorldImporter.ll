@@ -205,7 +205,7 @@ _ZN20btAlignedObjectArrayIPhE9push_backERKS0_.exit: ; preds = %bb.t, %bb.u, %_ZN
 .loopexit212:                                     ; preds = %scalar.ph395.prol.loopexit, %scalar.ph395, %.lr.ph222, %middle.block406, %_ZN20btAlignedObjectArrayIPiE9push_backERKS0_.exit, %_ZN20btAlignedObjectArrayIPhE9push_backERKS0_.exit, %.loopexit213
   %.sroa.31.2 = phi i32 [ %.sroa.31.1, %.loopexit213 ], [ 5, %_ZN20btAlignedObjectArrayIPhE9push_backERKS0_.exit ], [ 2, %_ZN20btAlignedObjectArrayIPiE9push_backERKS0_.exit ], [ 2, %middle.block406 ], [ 5, %.lr.ph222 ], [ 2, %scalar.ph395 ], [ 2, %scalar.ph395.prol.loopexit ] ; 2 uses
   %.sroa.17.2 = phi i32 [ 6, %.loopexit213 ], [ 3, %_ZN20btAlignedObjectArrayIPhE9push_backERKS0_.exit ], [ 12, %_ZN20btAlignedObjectArrayIPiE9push_backERKS0_.exit ], [ 12, %middle.block406 ], [ 3, %.lr.ph222 ], [ 12, %scalar.ph395 ], [ 12, %scalar.ph395.prol.loopexit ]
-  %.sroa.12207.2 = phi ptr [ %.sroa.12207.1, %.loopexit213 ], [ %i.kd, %_ZN20btAlignedObjectArrayIPhE9push_backERKS0_.exit ], [ %i.ap, %_ZN20btAlignedObjectArrayIPiE9push_backERKS0_.exit ], [ %i.ap, %middle.block406 ], [ %i.kd, %.lr.ph222 ], [ %i.ap, %scalar.ph395 ], [ %i.ap, %scalar.ph395.prol.loopexit ] ; 2 uses
+  %.sroa.12207.2 = phi ptr [ %.sroa.12207.1, %.loopexit213 ], [ %i.kd, %_ZN20btAlignedObjectArrayIPhE9push_backERKS0_.exit ], [ %i.ap, %_ZN20btAlignedObjectArrayIPiE9push_backERKS0_.exit ], [ %i.ap, %middle.block406 ], [ %i.kd, %.lr.ph222 ], [ %i.ap, %scalar.ph395 ], [ %i.ap, %scalar.ph395.prol.loopexit ] ; 3 uses
   %i.mu = load ptr, ptr %1, align 8, !tbaa !209
   %i.mv = getelementptr inbounds nuw [56 x i8], ptr %i.mu, i64 %indvars.iv258
   %i.mw = load ptr, ptr %i.mv, align 8, !tbaa !215
@@ -608,7 +608,7 @@ bb.aj:                                            ; preds = %bb.aj, %.lr.ph226.n
 
 .loopexit.loopexit.unr-lcssa:                     ; preds = %bb.aj
   %lcmp.mod469.not = icmp eq i64 %xtraiter468, 0
-  br i1 %lcmp.mod469.not, label %.loopexit, label %.epil.preheader467
+  br i1 %lcmp.mod469.not, label %.loopexit.thr_comm, label %.epil.preheader467
 
 .epil.preheader467:                               ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph226
   %indvars.iv253.epil.init = phi i64 [ 0, %.lr.ph226 ], [ %indvars.iv.next254.1, %.loopexit.loopexit.unr-lcssa ] ; 2 uses
@@ -630,11 +630,11 @@ bb.aj:                                            ; preds = %bb.aj, %.lr.ph226.n
   %i.tb = load double, ptr %i.ta, align 8, !tbaa !167
   %i.tc = getelementptr inbounds nuw i8, ptr %i.st, i64 24
   store double %i.tb, ptr %i.tc, align 8, !tbaa !167
-  br label %.loopexit
+  br label %.loopexit.thr_comm
 
 .loopexit.loopexit435.unr-lcssa:                  ; preds = %bb.ad
   %lcmp.mod460.not = icmp eq i64 %xtraiter459, 0
-  br i1 %lcmp.mod460.not, label %.loopexit, label %.epil.preheader458
+  br i1 %lcmp.mod460.not, label %.loopexit.thr_comm, label %.epil.preheader458
 
 .epil.preheader458:                               ; preds = %.loopexit.loopexit435.unr-lcssa, %.lr.ph224
   %indvars.iv248.epil.init = phi i64 [ 0, %.lr.ph224 ], [ %indvars.iv.next249.1, %.loopexit.loopexit435.unr-lcssa ] ; 2 uses
@@ -656,18 +656,28 @@ bb.aj:                                            ; preds = %bb.aj, %.lr.ph226.n
   %i.tn = load float, ptr %i.tm, align 4, !tbaa !169
   %i.to = getelementptr inbounds nuw i8, ptr %i.tf, i64 12
   store float %i.tn, ptr %i.to, align 4, !tbaa !169
-  br label %.loopexit
+  br label %.loopexit.thr_comm
 
-.loopexit:                                        ; preds = %.epil.preheader458, %.loopexit.loopexit435.unr-lcssa, %.epil.preheader467, %.loopexit.loopexit.unr-lcssa, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit
-  %.sroa.37.0 = phi i32 [ 1, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit ], [ 0, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit ], [ 1, %.epil.preheader467 ], [ 1, %.loopexit.loopexit.unr-lcssa ], [ 0, %.loopexit.loopexit435.unr-lcssa ], [ 0, %.epil.preheader458 ]
-  %.sroa.29.0 = phi i32 [ 32, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit ], [ 16, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit ], [ 32, %.epil.preheader467 ], [ 32, %.loopexit.loopexit.unr-lcssa ], [ 16, %.loopexit.loopexit435.unr-lcssa ], [ 16, %.epil.preheader458 ]
-  %.sroa.26.0 = phi ptr [ %i.pv, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit ], [ %i.mz, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit ], [ %i.pv, %.epil.preheader467 ], [ %i.pv, %.loopexit.loopexit.unr-lcssa ], [ %i.mz, %.loopexit.loopexit435.unr-lcssa ], [ %i.mz, %.epil.preheader458 ] ; 2 uses
+.loopexit.thr_comm:                               ; preds = %.epil.preheader458, %.loopexit.loopexit435.unr-lcssa, %.epil.preheader467, %.loopexit.loopexit.unr-lcssa
+  %.sroa.37.0.ph = phi i32 [ 1, %.epil.preheader467 ], [ 1, %.loopexit.loopexit.unr-lcssa ], [ 0, %.loopexit.loopexit435.unr-lcssa ], [ 0, %.epil.preheader458 ]
+  %.sroa.29.0.ph = phi i32 [ 32, %.epil.preheader467 ], [ 32, %.loopexit.loopexit.unr-lcssa ], [ 16, %.loopexit.loopexit435.unr-lcssa ], [ 16, %.epil.preheader458 ]
+  %.sroa.26.0.ph = phi ptr [ %i.pv, %.epil.preheader467 ], [ %i.pv, %.loopexit.loopexit.unr-lcssa ], [ %i.mz, %.loopexit.loopexit435.unr-lcssa ], [ %i.mz, %.epil.preheader458 ]
+  %.not305 = icmp eq ptr %.sroa.12207.2, null
+  br i1 %.not305, label %bb.ar, label %bb.ak
+
+.loopexit:                                        ; preds = %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit
+  %.sroa.37.0 = phi i32 [ 1, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit ], [ 0, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit ]
+  %.sroa.29.0 = phi i32 [ 32, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit ], [ 16, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit ]
+  %.sroa.26.0 = phi ptr [ %i.pv, %_ZN20btAlignedObjectArrayIP19btVector3DoubleDataE9push_backERKS1_.exit ], [ %i.mz, %_ZN20btAlignedObjectArrayIP18btVector3FloatDataE9push_backERKS1_.exit ] ; 2 uses
   %i.tp = icmp ne ptr %.sroa.12207.2, null
   %i.tq = icmp ne ptr %.sroa.26.0, null
   %or.cond = and i1 %i.tp, %i.tq
   br i1 %or.cond, label %bb.ak, label %bb.ar
 
-bb.ak:                                            ; preds = %.loopexit
+bb.ak:                                            ; preds = %.loopexit.thr_comm, %.loopexit
+  %.sroa.26.0302 = phi ptr [ %.sroa.26.0.ph, %.loopexit.thr_comm ], [ %.sroa.26.0, %.loopexit ]
+  %.sroa.29.0301 = phi i32 [ %.sroa.29.0.ph, %.loopexit.thr_comm ], [ %.sroa.29.0, %.loopexit ]
+  %.sroa.37.0300 = phi i32 [ %.sroa.37.0.ph, %.loopexit.thr_comm ], [ %.sroa.37.0, %.loopexit ]
   %i.tr = load i32, ptr %i.ab, align 4, !tbaa !267 ; 7 uses
   %i.ts = load i32, ptr %i.ac, align 8, !tbaa !268
   %i.tt = icmp eq i32 %i.tr, %i.ts
@@ -772,13 +782,13 @@ _ZN26btTriangleIndexVertexArray14addIndexedMeshERK13btIndexedMesh14PHY_ScalarTyp
   %.sroa.21.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.us, i64 20
   store i32 %i.ak, ptr %.sroa.21.0..sroa_idx, align 4, !tbaa !166
   %.sroa.26.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.us, i64 24
-  store ptr %.sroa.26.0, ptr %.sroa.26.0..sroa_idx, align 8, !tbaa !159
+  store ptr %.sroa.26.0302, ptr %.sroa.26.0..sroa_idx, align 8, !tbaa !159
   %.sroa.29.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.us, i64 32
-  store i32 %.sroa.29.0, ptr %.sroa.29.0..sroa_idx, align 8, !tbaa !166
+  store i32 %.sroa.29.0301, ptr %.sroa.29.0..sroa_idx, align 8, !tbaa !166
   %.sroa.31.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.us, i64 36
   store i32 %.sroa.31.2, ptr %.sroa.31.0..sroa_idx, align 4, !tbaa !470
   %.sroa.37.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.us, i64 40
-  store i32 %.sroa.37.0, ptr %.sroa.37.0..sroa_idx, align 8, !tbaa !470
+  store i32 %.sroa.37.0300, ptr %.sroa.37.0..sroa_idx, align 8, !tbaa !470
   %i.ut = load i32, ptr %i.ab, align 4, !tbaa !267 ; 2 uses
   %i.uu = add nsw i32 %i.ut, 1
   store i32 %i.uu, ptr %i.ab, align 4, !tbaa !267
@@ -788,7 +798,7 @@ _ZN26btTriangleIndexVertexArray14addIndexedMeshERK13btIndexedMesh14PHY_ScalarTyp
   store i32 %.sroa.31.2, ptr %i.ux, align 4, !tbaa !473
   br label %bb.ar
 
-bb.ar:                                            ; preds = %_ZN26btTriangleIndexVertexArray14addIndexedMeshERK13btIndexedMesh14PHY_ScalarType.exit, %.loopexit
+bb.ar:                                            ; preds = %.loopexit.thr_comm, %_ZN26btTriangleIndexVertexArray14addIndexedMeshERK13btIndexedMesh14PHY_ScalarType.exit, %.loopexit
   %indvars.iv.next259 = add nuw nsw i64 %indvars.iv258, 1 ; 2 uses
   %i.uy = load i32, ptr %i.e, align 8, !tbaa !208
   %i.uz = sext i32 %i.uy to i64

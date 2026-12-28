@@ -205,7 +205,7 @@ bb.ak:                                            ; preds = %PyObject_TypeCheck.
 PyObject_TypeCheck.exit218:                       ; preds = %bb.ak
   %i.dg = call i32 @PyType_IsSubtype(ptr noundef %.val201, ptr noundef nonnull @PyByteArray_Type) #12
   %.not241 = icmp eq i32 %i.dg, 0
-  %.pre260.a = load ptr, ptr %i.b, align 8, !tbaa !205 ; 7 uses
+  %.pre260.a = load ptr, ptr %i.b, align 8, !tbaa !205 ; 8 uses
   br i1 %.not241, label %bb.al, label %PyObject_TypeCheck.exit218.thread
 
 bb.al:                                            ; preds = %PyObject_TypeCheck.exit218
@@ -353,19 +353,23 @@ Py_DECREF.exit155:                                ; preds = %bb.bc
 bb.bg:                                            ; preds = %bb.at
   %i.ep = load ptr, ptr %.val, align 8, !tbaa !201 ; 2 uses
   %.not.i219 = icmp eq ptr %.val182, %i.ep
-  br i1 %.not.i219, label %PyObject_TypeCheck.exit220, label %.split
+  br i1 %.not.i219, label %.PyObject_TypeCheck.exit220_crit_edge, label %.split
+
+.PyObject_TypeCheck.exit220_crit_edge:            ; preds = %bb.bg
+  br i1 %i.cc, label %bb.bh, label %.critedge149
 
 .split:                                           ; preds = %bb.bg
   %i.eq = call i32 @PyType_IsSubtype(ptr noundef %.val182, ptr noundef %i.ep) #12
   %i.er = icmp ne i32 %i.eq, 0
   %i.es = and i1 %i.cc, %i.er
-  br i1 %i.es, label %bb.bh, label %.critedge149
+  br i1 %i.es, label %PyObject_TypeCheck.exit220, label %.critedge149
 
-PyObject_TypeCheck.exit220:                       ; preds = %bb.bg
-  br i1 %i.cc, label %bb.bh, label %.critedge149
+PyObject_TypeCheck.exit220:                       ; preds = %.split
+  %.pre260 = load ptr, ptr %i.b, align 8, !tbaa !205
+  br label %bb.bh
 
-bb.bh:                                            ; preds = %.split, %PyObject_TypeCheck.exit220
-  %3 = load ptr, ptr %i.b, align 8, !tbaa !205    ; 2 uses
+bb.bh:                                            ; preds = %PyObject_TypeCheck.exit220, %.PyObject_TypeCheck.exit220_crit_edge
+  %3 = phi ptr [ %.pre260, %PyObject_TypeCheck.exit220 ], [ %.pre260.a, %.PyObject_TypeCheck.exit220_crit_edge ] ; 2 uses
   %i.et = getelementptr i8, ptr %i.ca, i64 24
   %i.eu = load ptr, ptr %i.et, align 8, !tbaa !230
   %i.ev = getelementptr i8, ptr %3, i64 24
@@ -379,7 +383,7 @@ bb.bh:                                            ; preds = %.split, %PyObject_T
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.eu, ptr align 1 %i.ew, i64 %i.fc, i1 false)
   br label %.critedge149
 
-.critedge149:                                     ; preds = %Py_DECREF.exit163, %.split, %PyObject_TypeCheck.exit216.thread, %bb.as, %Py_DECREF.exit155, %Py_DECREF.exit157, %bb.ap, %bb.aq, %bb.ar, %PyObject_TypeCheck.exit220, %bb.bh
+.critedge149:                                     ; preds = %Py_DECREF.exit163, %PyObject_TypeCheck.exit216.thread, %bb.as, %.PyObject_TypeCheck.exit220_crit_edge, %Py_DECREF.exit155, %Py_DECREF.exit157, %bb.ap, %bb.aq, %bb.ar, %.split, %bb.bh
   %.not146 = icmp eq ptr %.095, null
   br i1 %.not146, label %.critedge148, label %bb.bi
 

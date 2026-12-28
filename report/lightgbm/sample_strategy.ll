@@ -204,27 +204,31 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 328
   %i.k = load double, ptr %i.j, align 8, !tbaa !169 ; 3 uses
   %i.l = fcmp olt double %i.k, 1.000000e+00
-  br i1 %i.l, label %bb.e, label %bb.d
+  br i1 %i.l, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 336
   %i.n = load double, ptr %i.m, align 8, !tbaa !170
   %i.o = fcmp olt double %i.n, 1.000000e+00
-  br i1 %i.o, label %bb.e, label %bb.f
+  br i1 %i.o, label %bb.f, label %bb.e
 
-bb.e:                                             ; preds = %bb.d, %bb.c
-  %4 = icmp sgt i32 %.028, 0
-  br label %bb.f
+bb.e:                                             ; preds = %bb.d
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 320
+  %5 = load double, ptr %4, align 8, !tbaa !138   ; 2 uses
+  %6 = fcmp olt double %5, 1.000000e+00
+  br i1 %6, label %bb.g, label %bb.bc
 
-bb.f:                                             ; preds = %bb.e, %bb.d
-  %5 = phi i1 [ false, %bb.d ], [ %4, %bb.e ]     ; 2 uses
+bb.f:                                             ; preds = %bb.c, %bb.d
+  %7 = icmp sgt i32 %.028, 0                      ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 320
-  %i.q = load double, ptr %i.p, align 8, !tbaa !138 ; 3 uses
+  %i.q = load double, ptr %i.p, align 8, !tbaa !138 ; 2 uses
   %i.r = fcmp olt double %i.q, 1.000000e+00
-  %or.cond = or i1 %5, %i.r
+  %or.cond = or i1 %7, %i.r
   br i1 %or.cond, label %bb.g, label %bb.bc
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %bb.e, %bb.f
+  %8 = phi double [ %5, %bb.e ], [ %i.q, %bb.f ]  ; 2 uses
+  %9 = phi i1 [ false, %bb.e ], [ %7, %bb.f ]
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 344
   %i.t = load i32, ptr %i.s, align 8, !tbaa !137  ; 2 uses
   %i.u = icmp sgt i32 %i.t, 0
@@ -244,7 +248,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 320
   %i.z = load double, ptr %i.y, align 8, !tbaa !138
-  %i.aa = fcmp oeq double %i.z, %i.q
+  %i.aa = fcmp oeq double %i.z, %8
   br i1 %i.aa, label %bb.k, label %bb.o
 
 bb.k:                                             ; preds = %bb.j
@@ -274,7 +278,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   store ptr %1, ptr %i.am, align 8, !tbaa !57
-  br i1 %5, label %bb.p, label %bb.q
+  br i1 %9, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 81
@@ -297,7 +301,7 @@ bb.q:                                             ; preds = %bb.o
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 60
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !100 ; 2 uses
   %i.bc = sitofp i32 %i.bb to double
-  %i.bd = fmul double %i.q, %i.bc
+  %i.bd = fmul double %8, %i.bc
   %i.be = fptosi double %i.bd to i32
   br label %bb.r
 
@@ -700,7 +704,7 @@ bb.bb:                                            ; preds = %bb.aw
   call void @_ZdlPvm(ptr noundef nonnull %i.in, i64 noundef 864) #29
   resume { ptr, i32 } %i.iw
 
-bb.bc:                                            ; preds = %bb.f, %bb.g
+bb.bc:                                            ; preds = %bb.e, %bb.f, %bb.g
   %i.ix = getelementptr inbounds nuw i8, ptr %0, i64 60
   %i.iy = load i32, ptr %i.ix, align 4, !tbaa !100
   %i.iz = getelementptr inbounds nuw i8, ptr %0, i64 56

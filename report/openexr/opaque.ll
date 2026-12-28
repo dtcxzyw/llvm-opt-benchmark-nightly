@@ -116,7 +116,7 @@ bb.f:                                             ; preds = %bb.d
 bb.g:                                             ; preds = %bb.f
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !29
-  %i.j = tail call ptr %i.i(i64 noundef %2) #3, !inline_history !35 ; 2 uses
+  %i.j = tail call ptr %i.i(i64 noundef %2) #3, !inline_history !35 ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16
   store ptr %i.j, ptr %i.k, align 8, !tbaa !31
   %.not25.i = icmp eq ptr %i.j, null
@@ -129,14 +129,16 @@ bb.h:                                             ; preds = %bb.g
   br label %exr_attr_opaquedata_init.exit
 
 bb.i:                                             ; preds = %bb.g, %bb.f
+  %4 = phi ptr [ %i.j, %bb.g ], [ null, %bb.f ]
   %i.o = trunc nuw nsw i64 %2 to i32              ; 2 uses
   store i32 %i.o, ptr %1, align 8, !tbaa !33
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i32 %i.o, ptr %i.p, align 8, !tbaa !34
-  br label %exr_attr_opaquedata_init.exit
+  %.not15 = icmp eq ptr %3, null
+  br i1 %.not15, label %exr_attr_opaquedata_init.exit.thread, label %5
 
-exr_attr_opaquedata_init.exit:                    ; preds = %bb.c, %bb.e, %bb.h, %bb.i
-  %.0.i = phi i32 [ %i.g, %bb.e ], [ 0, %bb.i ], [ %i.n, %bb.h ], [ %i.c, %bb.c ] ; 2 uses
+exr_attr_opaquedata_init.exit:                    ; preds = %bb.c, %bb.e, %bb.h
+  %.0.i = phi i32 [ %i.g, %bb.e ], [ %i.c, %bb.c ], [ %i.n, %bb.h ] ; 2 uses
   %i.q = icmp eq i32 %.0.i, 0
   %i.r = icmp ne ptr %3, null
   %or.cond = and i1 %i.r, %i.q
@@ -144,16 +146,20 @@ exr_attr_opaquedata_init.exit:                    ; preds = %bb.c, %bb.e, %bb.h,
 
 bb.j:                                             ; preds = %exr_attr_opaquedata_init.exit
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !31   ; 2 uses
-  %.not = icmp eq ptr %i.t, null
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !31
+  br label %5
+
+5:                                                ; preds = %bb.j, %bb.i
+  %6 = phi ptr [ %i.t, %bb.j ], [ %4, %bb.i ]     ; 2 uses
+  %.not = icmp eq ptr %6, null
   br i1 %.not, label %exr_attr_opaquedata_init.exit.thread, label %bb.k
 
-bb.k:                                             ; preds = %bb.j
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.t, ptr nonnull align 1 %3, i64 %2, i1 false)
+bb.k:                                             ; preds = %5
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %6, ptr nonnull align 1 %3, i64 %2, i1 false)
   br label %exr_attr_opaquedata_init.exit.thread
 
-exr_attr_opaquedata_init.exit.thread:             ; preds = %bb.a, %bb.j, %bb.k, %exr_attr_opaquedata_init.exit
-  %.0.i13 = phi i32 [ %.0.i, %exr_attr_opaquedata_init.exit ], [ 0, %bb.j ], [ 0, %bb.k ], [ 2, %bb.a ]
+exr_attr_opaquedata_init.exit.thread:             ; preds = %bb.a, %bb.i, %5, %bb.k, %exr_attr_opaquedata_init.exit
+  %.0.i13 = phi i32 [ 0, %bb.i ], [ 0, %5 ], [ 0, %bb.k ], [ %.0.i, %exr_attr_opaquedata_init.exit ], [ 2, %bb.a ]
   ret i32 %.0.i13
 }
 
@@ -270,8 +276,8 @@ bb.j:                                             ; preds = %bb.i
   %i.r = tail call i32 %i.q(ptr noundef nonnull %0, i32 noundef 1) #3, !inline_history !40
   br label %exr_attr_opaquedata_init.exit.i
 
-exr_attr_opaquedata_init.exit.i.thread:           ; preds = %bb.h, %bb.i
-  %i.s = phi ptr [ null, %bb.h ], [ %i.n, %bb.i ]
+exr_attr_opaquedata_init.exit.i.thread:           ; preds = %bb.i, %bb.h
+  %i.s = phi ptr [ %i.n, %bb.i ], [ null, %bb.h ]
   store i32 %i.c, ptr %1, align 8, !tbaa !33
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i32 %i.c, ptr %i.t, align 8, !tbaa !34
@@ -287,7 +293,7 @@ exr_attr_opaquedata_init.exit.i._crit_edge:       ; preds = %exr_attr_opaquedata
   %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !31
   br label %bb.k
 
-bb.k:                                             ; preds = %exr_attr_opaquedata_init.exit.i._crit_edge, %exr_attr_opaquedata_init.exit.i.thread
+bb.k:                                             ; preds = %exr_attr_opaquedata_init.exit.i.thread, %exr_attr_opaquedata_init.exit.i._crit_edge
   %i.v = phi ptr [ %.pre, %exr_attr_opaquedata_init.exit.i._crit_edge ], [ %i.s, %exr_attr_opaquedata_init.exit.i.thread ] ; 2 uses
   %.not.i = icmp eq ptr %i.v, null
   br i1 %.not.i, label %exr_attr_opaquedata_create.exit, label %bb.l
@@ -340,7 +346,7 @@ bb.r:                                             ; preds = %bb.p
   br label %exr_attr_opaquedata_create.exit
 
 exr_attr_opaquedata_create.exit:                  ; preds = %bb.r, %bb.m, %bb.q, %bb.o, %bb.l, %bb.k, %exr_attr_opaquedata_init.exit.i, %bb.c, %exr_attr_opaquedata_init.exit, %bb.a
-  %.014 = phi i32 [ %i.y, %exr_attr_opaquedata_init.exit ], [ 3, %bb.a ], [ 2, %bb.m ], [ %.0.i.i, %exr_attr_opaquedata_init.exit.i ], [ 0, %bb.k ], [ 0, %bb.l ], [ 2, %bb.c ], [ %i.ai, %bb.q ], [ 0, %bb.r ], [ %i.ac, %bb.o ]
+  %.014 = phi i32 [ %i.y, %exr_attr_opaquedata_init.exit ], [ 3, %bb.a ], [ 2, %bb.m ], [ 2, %bb.c ], [ 0, %bb.k ], [ 0, %bb.l ], [ %.0.i.i, %exr_attr_opaquedata_init.exit.i ], [ %i.ai, %bb.q ], [ 0, %bb.r ], [ %i.ac, %bb.o ]
   ret i32 %.014
 }
 

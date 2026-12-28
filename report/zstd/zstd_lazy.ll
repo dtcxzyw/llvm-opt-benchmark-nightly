@@ -205,12 +205,18 @@ ZSTD_insertDUBT1.exit:                            ; preds = %bb.w, %bb.y, %bb.aa
   %i.fa = zext i32 %i.ez to i64
   %i.fb = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %i.fa ; 3 uses
   %i.fc = getelementptr inbounds nuw i8, ptr %i.fb, i64 4 ; 2 uses
-  %i.fd = add i32 %i.z, 9                         ; 2 uses
+  %i.fd = add i32 %i.z, 9                         ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.fe = load i32, ptr %i.t, align 4, !tbaa !42  ; 2 uses
   store i32 %i.z, ptr %i.t, align 4, !tbaa !42
   %i.ff = icmp ugt i32 %i.fe, %i.ai
-  br i1 %i.ff, label %.lr.ph292, label %.thread
+  br i1 %i.ff, label %.lr.ph292, label %._crit_edge..thread_crit_edge
+
+._crit_edge..thread_crit_edge:                    ; preds = %._crit_edge
+  store i32 0, ptr %i.fc, align 4, !tbaa !42
+  store i32 0, ptr %i.fb, align 4, !tbaa !42
+  %6 = icmp eq i32 %5, 2
+  br i1 %6, label %bb.az, label %ZSTD_DUBT_findBetterDictMatch.exit
 
 .lr.ph292:                                        ; preds = %._crit_edge
   %.not220 = icmp eq i32 %5, 1
@@ -434,12 +440,12 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   %i.ii = select i1 %i.ig, i1 %i.ih, i1 false
   br i1 %i.ii, label %bb.ac, label %.thread, !llvm.loop !212
 
-.thread:                                          ; preds = %bb.ay, %bb.av, %bb.ax, %._crit_edge, %bb.at
-  %.3210 = phi i32 [ %spec.select227, %bb.at ], [ %i.at, %._crit_edge ], [ %i.if, %bb.ay ], [ %.0207284, %bb.av ], [ %.0207284, %bb.ax ] ; 2 uses
-  %.3197 = phi ptr [ %.0194287, %bb.at ], [ %i.fb, %._crit_edge ], [ %.1195, %bb.ay ], [ %i.b, %bb.av ], [ %.0194287, %bb.ax ]
-  %.3193 = phi ptr [ %.0190288, %bb.at ], [ %i.fc, %._crit_edge ], [ %.1191, %bb.ay ], [ %.0190288, %bb.av ], [ %i.b, %bb.ax ]
-  %.4189 = phi i32 [ %.1186, %bb.at ], [ %i.fd, %._crit_edge ], [ %.2187, %bb.ax ], [ %.2187, %bb.av ], [ %.2187, %bb.ay ]
-  %.4 = phi i64 [ %.1, %bb.at ], [ 0, %._crit_edge ], [ %.2, %bb.ax ], [ %.2, %bb.av ], [ %.2, %bb.ay ] ; 3 uses
+.thread:                                          ; preds = %bb.ay, %bb.av, %bb.ax, %bb.at
+  %.3210 = phi i32 [ %spec.select227, %bb.at ], [ %.0207284, %bb.av ], [ %.0207284, %bb.ax ], [ %i.if, %bb.ay ] ; 2 uses
+  %.3197 = phi ptr [ %.0194287, %bb.at ], [ %i.b, %bb.av ], [ %.0194287, %bb.ax ], [ %.1195, %bb.ay ]
+  %.3193 = phi ptr [ %.0190288, %bb.at ], [ %.0190288, %bb.av ], [ %i.b, %bb.ax ], [ %.1191, %bb.ay ]
+  %.4189 = phi i32 [ %.1186, %bb.at ], [ %.2187, %bb.ax ], [ %.2187, %bb.av ], [ %.2187, %bb.ay ] ; 2 uses
+  %.4 = phi i64 [ %.1, %bb.at ], [ %.2, %bb.ax ], [ %.2, %bb.av ], [ %.2, %bb.ay ] ; 2 uses
   store i32 0, ptr %.3193, align 4, !tbaa !42
   store i32 0, ptr %.3197, align 4, !tbaa !42
   %i.ij = icmp eq i32 %5, 2
@@ -447,7 +453,10 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   %or.cond = and i1 %i.ij, %i.ik
   br i1 %or.cond, label %bb.az, label %ZSTD_DUBT_findBetterDictMatch.exit
 
-bb.az:                                            ; preds = %.thread
+bb.az:                                            ; preds = %._crit_edge..thread_crit_edge, %.thread
+  %.4357 = phi i64 [ 0, %._crit_edge..thread_crit_edge ], [ %.4, %.thread ] ; 2 uses
+  %.4189356 = phi i32 [ %i.fd, %._crit_edge..thread_crit_edge ], [ %.4189, %.thread ] ; 5 uses
+  %.3210354 = phi i32 [ %i.at, %._crit_edge..thread_crit_edge ], [ %.3210, %.thread ]
   %i.il = getelementptr inbounds nuw i8, ptr %0, i64 248
   %i.im = load ptr, ptr %i.il, align 8, !tbaa !75 ; 7 uses
   %i.in = getelementptr inbounds nuw i8, ptr %i.im, i64 112
@@ -523,10 +532,10 @@ ZSTD_hashPtr.exit.i:                              ; preds = %bb.bc, %bb.bb, %bb.
 
 bb.bd:                                            ; preds = %.thread117.i, %.lr.ph.i241
   %.099133.i = phi i32 [ %.099128.i, %.lr.ph.i241 ], [ %.099.i, %.thread117.i ] ; 4 uses
-  %.0132.i = phi i64 [ %.4, %.lr.ph.i241 ], [ %.2.i, %.thread117.i ] ; 4 uses
+  %.0132.i = phi i64 [ %.4357, %.lr.ph.i241 ], [ %.2.i, %.thread117.i ] ; 4 uses
   %.093131.i = phi i64 [ 0, %.lr.ph.i241 ], [ %.194.i, %.thread117.i ] ; 2 uses
   %.096130.i = phi i64 [ 0, %.lr.ph.i241 ], [ %.197.i, %.thread117.i ] ; 2 uses
-  %.0102129.i = phi i32 [ %.3210, %.lr.ph.i241 ], [ %i.lp, %.thread117.i ]
+  %.0102129.i = phi i32 [ %.3210354, %.lr.ph.i241 ], [ %i.lp, %.thread117.i ]
   %i.ke = and i32 %.099133.i, %i.jv
   %i.kf = shl nuw i32 %i.ke, 1
   %i.kg = zext i32 %i.kf to i64
@@ -606,9 +615,10 @@ bb.bk:                                            ; preds = %bb.bh
   %i.ls = select i1 %i.lq, i1 %i.lr, i1 false
   br i1 %i.ls, label %bb.bd, label %ZSTD_DUBT_findBetterDictMatch.exit, !llvm.loop !213
 
-ZSTD_DUBT_findBetterDictMatch.exit:               ; preds = %.thread117.i, %bb.bk, %bb.bi, %bb.bg, %ZSTD_hashPtr.exit.i, %.thread
-  %.5 = phi i64 [ %.4, %.thread ], [ %.4, %ZSTD_hashPtr.exit.i ], [ %.2.i, %.thread117.i ], [ %.2.i, %bb.bk ], [ %.2.i, %bb.bi ], [ %.1.i242, %bb.bg ]
-  %i.lt = add i32 %.4189, -8
+ZSTD_DUBT_findBetterDictMatch.exit:               ; preds = %.thread117.i, %bb.bk, %bb.bi, %bb.bg, %._crit_edge..thread_crit_edge, %ZSTD_hashPtr.exit.i, %.thread
+  %.4189355 = phi i32 [ %.4189, %.thread ], [ %.4189356, %ZSTD_hashPtr.exit.i ], [ %i.fd, %._crit_edge..thread_crit_edge ], [ %.4189356, %bb.bg ], [ %.4189356, %bb.bi ], [ %.4189356, %bb.bk ], [ %.4189356, %.thread117.i ]
+  %.5 = phi i64 [ %.4, %.thread ], [ %.4357, %ZSTD_hashPtr.exit.i ], [ 0, %._crit_edge..thread_crit_edge ], [ %.2.i, %.thread117.i ], [ %.2.i, %bb.bk ], [ %.2.i, %bb.bi ], [ %.1.i242, %bb.bg ]
+  %i.lt = add i32 %.4189355, -8
   %i.lu = getelementptr inbounds nuw i8, ptr %0, i64 44
   store i32 %i.lt, ptr %i.lu, align 4, !tbaa !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
