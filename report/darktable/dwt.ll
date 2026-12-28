@@ -205,9 +205,9 @@ dwt_decompose_vert.exit.i.i:                      ; preds = %bb.q
   %i.gn = sub nsw i64 %i.cc, %i.gi                ; 3 uses
   %min.iters.check173 = icmp ult i64 %i.gn, 8
   %n.vec175 = and i64 %i.gn, -8                   ; 3 uses
-  %3 = add nsw i64 %i.gi, %n.vec175
-  %4 = sub i64 %i.gh, %i.gg
-  %i.go = trunc i64 %4 to i32
+  %3 = sub i64 %i.gh, %i.gg
+  %4 = add nsw i64 %i.gi, %n.vec175
+  %i.go = trunc i64 %3 to i32
   %broadcast.splatinsert176 = insertelement <8 x i32> poison, i32 %i.go, i64 0
   %broadcast.splat177 = shufflevector <8 x i32> %broadcast.splatinsert176, <8 x i32> poison, <8 x i32> zeroinitializer
   %induction178 = add <8 x i32> %broadcast.splat177, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
@@ -226,9 +226,9 @@ dwt_decompose_vert.exit.i.i:                      ; preds = %bb.q
   %i.gr = sub nsw i64 %i.cc, %i.gi                ; 3 uses
   %min.iters.check96 = icmp ult i64 %i.gr, 8
   %n.vec98 = and i64 %i.gr, -8                    ; 3 uses
-  %5 = add nsw i64 %i.gi, %n.vec98
-  %6 = sub i64 %i.gh, %i.gg
-  %i.gs = trunc i64 %6 to i32
+  %5 = sub i64 %i.gh, %i.gg
+  %6 = add nsw i64 %i.gi, %n.vec98
+  %i.gs = trunc i64 %5 to i32
   %broadcast.splatinsert99 = insertelement <8 x i32> poison, i32 %i.gs, i64 0
   %broadcast.splat100 = shufflevector <8 x i32> %broadcast.splatinsert99, <8 x i32> poison, <8 x i32> zeroinitializer
   %induction = add <8 x i32> %broadcast.splat100, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
@@ -427,7 +427,7 @@ middle.block129:                                  ; preds = %vector.body101
   br i1 %cmp.n130, label %._crit_edge93.us.us.i.i.i, label %._crit_edge.us.us.i15.i.i.preheader308
 
 ._crit_edge.us.us.i15.i.i.preheader308:           ; preds = %._crit_edge.us.us.i15.i.i.preheader, %middle.block129
-  %indvars.iv133.i.i.i.ph = phi i64 [ %i.gi, %._crit_edge.us.us.i15.i.i.preheader ], [ %5, %middle.block129 ]
+  %indvars.iv133.i.i.i.ph = phi i64 [ %i.gi, %._crit_edge.us.us.i15.i.i.preheader ], [ %6, %middle.block129 ]
   br label %._crit_edge.us.us.i15.i.i
 
 ._crit_edge.us.us.i15.i.i:                        ; preds = %._crit_edge.us.us.i15.i.i.preheader308, %._crit_edge.us.us.i15.i.i
@@ -550,7 +550,7 @@ middle.block213:                                  ; preds = %vector.body179
   br i1 %cmp.n214, label %._crit_edge93.us.i.i.i, label %scalar.ph172.preheader
 
 scalar.ph172.preheader:                           ; preds = %.lr.ph92.us.i.i.i, %middle.block213
-  %indvars.iv120.i.i.i.ph = phi i64 [ %i.gi, %.lr.ph92.us.i.i.i ], [ %3, %middle.block213 ]
+  %indvars.iv120.i.i.i.ph = phi i64 [ %i.gi, %.lr.ph92.us.i.i.i ], [ %4, %middle.block213 ]
   br label %scalar.ph172
 
 scalar.ph172:                                     ; preds = %scalar.ph172.preheader, %scalar.ph172

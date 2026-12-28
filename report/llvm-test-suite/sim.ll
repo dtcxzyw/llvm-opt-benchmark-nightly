@@ -204,13 +204,13 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph
   %n.vec = and i64 %i.s, -8                       ; 3 uses
-  %4 = add nsw i64 %n.vec, %i.k
-  %5 = add i32 %i.a, 1
+  %4 = add i32 %i.a, 1
+  %5 = add nsw i64 %n.vec, %i.k
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.g, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert276 = insertelement <4 x i32> poison, i32 %.pre, i64 0
   %broadcast.splat277 = shufflevector <4 x i32> %broadcast.splatinsert276, <4 x i32> poison, <4 x i32> zeroinitializer ; 4 uses
-  %broadcast.splatinsert278 = insertelement <4 x i32> poison, i32 %5, i64 0
+  %broadcast.splatinsert278 = insertelement <4 x i32> poison, i32 %4, i64 0
   %broadcast.splat279 = shufflevector <4 x i32> %broadcast.splatinsert278, <4 x i32> poison, <4 x i32> zeroinitializer
   %induction = add <4 x i32> %broadcast.splat279, <i32 0, i32 1, i32 2, i32 3>
   %invariant.op = add i64 %i.k, 1
@@ -251,7 +251,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.block
-  %indvars.iv.ph = phi i64 [ %i.k, %.lr.ph ], [ %4, %middle.block ]
+  %indvars.iv.ph = phi i64 [ %i.k, %.lr.ph ], [ %5, %middle.block ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph

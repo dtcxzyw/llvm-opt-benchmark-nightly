@@ -204,14 +204,14 @@ middle.block:                                     ; preds = %vector.body
 
 vector.ph44:                                      ; preds = %.lr.ph89.i.i.i.i.preheader
   %n.vec45 = and i64 %i.cb, -8                    ; 3 uses
-  %5 = add i64 %i.ao, %n.vec45
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.075.lcssa.i.i.i.i, i64 0
+  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.075.lcssa.i.i.i.i, i64 0
+  %6 = add i64 %i.ao, %n.vec45
   %i.cc = getelementptr [4 x i8], ptr %i.q, i64 %i.ao
   br label %vector.body46
 
 vector.body46:                                    ; preds = %vector.body46, %vector.ph44
   %index47 = phi i64 [ 0, %vector.ph44 ], [ %index.next52, %vector.body46 ] ; 2 uses
-  %vec.phi48 = phi <4 x i32> [ %6, %vector.ph44 ], [ %i.cf, %vector.body46 ]
+  %vec.phi48 = phi <4 x i32> [ %5, %vector.ph44 ], [ %i.cf, %vector.body46 ]
   %vec.phi49 = phi <4 x i32> [ zeroinitializer, %vector.ph44 ], [ %i.cg, %vector.body46 ]
   %i.cd = getelementptr [4 x i8], ptr %i.cc, i64 %index47 ; 2 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 16
@@ -230,7 +230,7 @@ middle.block53:                                   ; preds = %vector.body46
   br i1 %cmp.n55, label %_ZNK5Eigen9DenseBaseINS_3MapIKNS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEEE3sumEv.exit.i, label %.lr.ph89.i.i.i.i.preheader78
 
 .lr.ph89.i.i.i.i.preheader78:                     ; preds = %.lr.ph89.i.i.i.i.preheader, %middle.block53
-  %.05588.i.i.i.i.ph = phi i64 [ %i.ao, %.lr.ph89.i.i.i.i.preheader ], [ %5, %middle.block53 ]
+  %.05588.i.i.i.i.ph = phi i64 [ %i.ao, %.lr.ph89.i.i.i.i.preheader ], [ %6, %middle.block53 ]
   %.187.i.i.i.i.ph = phi i32 [ %.075.lcssa.i.i.i.i, %.lr.ph89.i.i.i.i.preheader ], [ %i.ci, %middle.block53 ]
   br label %.lr.ph89.i.i.i.i
 
@@ -266,13 +266,13 @@ bb.n:                                             ; preds = %_ZN5Eigen8internalL
 
 vector.ph60:                                      ; preds = %.lr.ph94.i.i.i.i.preheader
   %n.vec61 = and i64 %i.cu, -8                    ; 3 uses
-  %7 = or disjoint i64 %n.vec61, 1
-  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.cs, i64 0
+  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.cs, i64 0
+  %8 = or disjoint i64 %n.vec61, 1
   br label %vector.body62
 
 vector.body62:                                    ; preds = %vector.body62, %vector.ph60
   %index63 = phi i64 [ 0, %vector.ph60 ], [ %index.next68, %vector.body62 ] ; 2 uses
-  %vec.phi64 = phi <4 x i32> [ %8, %vector.ph60 ], [ %i.cy, %vector.body62 ]
+  %vec.phi64 = phi <4 x i32> [ %7, %vector.ph60 ], [ %i.cy, %vector.body62 ]
   %vec.phi65 = phi <4 x i32> [ zeroinitializer, %vector.ph60 ], [ %i.cz, %vector.body62 ]
   %i.cv = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %index63 ; 2 uses
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 4
@@ -292,7 +292,7 @@ middle.block69:                                   ; preds = %vector.body62
   br i1 %cmp.n71, label %_ZNK5Eigen9DenseBaseINS_3MapIKNS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEEE3sumEv.exit.i, label %.lr.ph94.i.i.i.i.preheader75
 
 .lr.ph94.i.i.i.i.preheader75:                     ; preds = %.lr.ph94.i.i.i.i.preheader, %middle.block69
-  %.092.i.i.i.i.ph = phi i64 [ 1, %.lr.ph94.i.i.i.i.preheader ], [ %7, %middle.block69 ]
+  %.092.i.i.i.i.ph = phi i64 [ 1, %.lr.ph94.i.i.i.i.preheader ], [ %8, %middle.block69 ]
   %.291.i.i.i.i.ph = phi i32 [ %i.cs, %.lr.ph94.i.i.i.i.preheader ], [ %i.db, %middle.block69 ]
   br label %.lr.ph94.i.i.i.i
 

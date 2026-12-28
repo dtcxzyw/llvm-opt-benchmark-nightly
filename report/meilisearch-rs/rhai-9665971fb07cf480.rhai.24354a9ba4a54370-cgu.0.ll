@@ -205,14 +205,14 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.at = icmp eq i64 %i.as, 0
   %i.au = select i1 %i.at, i64 4, i64 %i.as
   %n.vec = sub i64 %i.ap, %i.au                   ; 3 uses
-  %4 = getelementptr i8, ptr %i.al, i64 %n.vec
-  %i.av = getelementptr i8, ptr %.sroa.532.0.copyload, i64 %n.vec
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted, i64 0
+  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted, i64 0
+  %i.av = getelementptr i8, ptr %i.al, i64 %n.vec
+  %5 = getelementptr i8, ptr %.sroa.532.0.copyload, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
-  %vec.phi = phi <2 x i64> [ %5, %vector.ph ], [ %i.ay, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.ay, %vector.body ]
   %vec.phi131 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.az, %vector.body ]
   %next.gep = getelementptr i8, ptr %i.al, i64 %index ; 2 uses
   %next.gep132 = getelementptr i8, ptr %.sroa.532.0.copyload, i64 %index ; 2 uses
@@ -235,8 +235,8 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph:                                        ; preds = %vector.memcheck, %.lr.ph.preheader, %middle.block
   %bc.merge.rdx = phi i64 [ %i.bb, %middle.block ], [ %.promoted, %.lr.ph.preheader ], [ %.promoted, %vector.memcheck ]
-  %bc.resume.val = phi ptr [ %4, %middle.block ], [ %i.al, %.lr.ph.preheader ], [ %i.al, %vector.memcheck ] ; 2 uses
-  %bc.resume.val134 = phi ptr [ %i.av, %middle.block ], [ %.sroa.532.0.copyload, %.lr.ph.preheader ], [ %.sroa.532.0.copyload, %vector.memcheck ] ; 2 uses
+  %bc.resume.val = phi ptr [ %i.av, %middle.block ], [ %i.al, %.lr.ph.preheader ], [ %i.al, %vector.memcheck ] ; 2 uses
+  %bc.resume.val134 = phi ptr [ %5, %middle.block ], [ %.sroa.532.0.copyload, %.lr.ph.preheader ], [ %.sroa.532.0.copyload, %vector.memcheck ] ; 2 uses
   %bc.resume.val138 = ptrtoaddr ptr %bc.resume.val to i64
   %bc.resume.val134139 = ptrtoaddr ptr %bc.resume.val134 to i64 ; 4 uses
   br label %.lr.ph
@@ -635,14 +635,14 @@ vector.ph144:                                     ; preds = %vector.memcheck142
   %i.gp = icmp eq i64 %i.go, 0
   %i.gq = select i1 %i.gp, i64 4, i64 %i.go
   %n.vec145 = sub i64 %i.gi, %i.gq                ; 3 uses
-  %6 = getelementptr i8, ptr %i.fm, i64 %n.vec145
-  %i.gr = getelementptr i8, ptr %i.dc, i64 %n.vec145
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted59, i64 0
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted59, i64 0
+  %i.gr = getelementptr i8, ptr %i.fm, i64 %n.vec145
+  %7 = getelementptr i8, ptr %i.dc, i64 %n.vec145
   br label %vector.body146
 
 vector.body146:                                   ; preds = %vector.body146, %vector.ph144
   %index147 = phi i64 [ 0, %vector.ph144 ], [ %index.next154, %vector.body146 ] ; 3 uses
-  %vec.phi148 = phi <2 x i64> [ %7, %vector.ph144 ], [ %i.gu, %vector.body146 ]
+  %vec.phi148 = phi <2 x i64> [ %6, %vector.ph144 ], [ %i.gu, %vector.body146 ]
   %vec.phi149 = phi <2 x i64> [ zeroinitializer, %vector.ph144 ], [ %i.gv, %vector.body146 ]
   %next.gep150 = getelementptr i8, ptr %i.fm, i64 %index147 ; 2 uses
   %next.gep151 = getelementptr i8, ptr %i.dc, i64 %index147 ; 2 uses
@@ -665,8 +665,8 @@ middle.block155:                                  ; preds = %vector.body146
 
 scalar.ph140.preheader:                           ; preds = %vector.memcheck142, %.lr.ph57, %middle.block155
   %.ph229 = phi i64 [ %.promoted59, %vector.memcheck142 ], [ %.promoted59, %.lr.ph57 ], [ %i.gx, %middle.block155 ]
-  %.sroa.0.08.i23.i.i56.ph = phi ptr [ %i.fm, %vector.memcheck142 ], [ %i.fm, %.lr.ph57 ], [ %6, %middle.block155 ]
-  %.ph230 = phi ptr [ %i.dc, %vector.memcheck142 ], [ %i.dc, %.lr.ph57 ], [ %i.gr, %middle.block155 ]
+  %.sroa.0.08.i23.i.i56.ph = phi ptr [ %i.fm, %vector.memcheck142 ], [ %i.fm, %.lr.ph57 ], [ %i.gr, %middle.block155 ]
+  %.ph230 = phi ptr [ %i.dc, %vector.memcheck142 ], [ %i.dc, %.lr.ph57 ], [ %7, %middle.block155 ]
   br label %scalar.ph140
 
 "_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h3190358d40a833cfE.exit.i22.i.i": ; preds = %scalar.ph140

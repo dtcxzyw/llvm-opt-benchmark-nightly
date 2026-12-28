@@ -25,9 +25,9 @@ bb.a:
   %i.d = zext nneg i32 %1 to i64
   %min.iters.check = icmp ult i32 %4, 4
   %n.vec = and i64 %i.b, 2147483644               ; 2 uses
-  %5 = and i64 %i.b, 3
-  %6 = add nsw i32 %4, -1
-  %broadcast.splatinsert93 = insertelement <4 x i32> poison, i32 %6, i64 0
+  %5 = add nsw i32 %4, -1
+  %6 = and i64 %i.b, 3
+  %broadcast.splatinsert93 = insertelement <4 x i32> poison, i32 %5, i64 0
   %broadcast.splat94 = shufflevector <4 x i32> %broadcast.splatinsert93, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.e = add <4 x i32> %broadcast.splat94, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %3, i64 %i.b
@@ -103,7 +103,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us, %middle.block
-  %indvars.iv.ph = phi i64 [ %i.b, %.preheader.us ], [ %5, %middle.block ]
+  %indvars.iv.ph = phi i64 [ %i.b, %.preheader.us ], [ %6, %middle.block ]
   %.04962.us.ph = phi i1 [ false, %.preheader.us ], [ %i.z, %middle.block ]
   %.15361.us.ph = phi i32 [ %.052.us85, %.preheader.us ], [ %i.aa, %middle.block ]
   %.15560.us.ph = phi i32 [ %.054.us84, %.preheader.us ], [ %rdx.select, %middle.block ]
@@ -290,9 +290,9 @@ bb.a:
   %i.d = zext nneg i32 %1 to i64
   %min.iters.check = icmp ult i32 %4, 4
   %n.vec = and i64 %i.c, 2147483644               ; 2 uses
-  %5 = and i64 %i.c, 3
-  %6 = add nsw i32 %4, -1
-  %broadcast.splatinsert75 = insertelement <4 x i32> poison, i32 %6, i64 0
+  %5 = add nsw i32 %4, -1
+  %6 = and i64 %i.c, 3
+  %broadcast.splatinsert75 = insertelement <4 x i32> poison, i32 %5, i64 0
   %broadcast.splat76 = shufflevector <4 x i32> %broadcast.splatinsert75, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.e = add <4 x i32> %broadcast.splat76, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %3, i64 %i.c
@@ -350,7 +350,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us, %middle.block
-  %indvars.iv.ph = phi i64 [ %i.c, %.preheader.us ], [ %5, %middle.block ]
+  %indvars.iv.ph = phi i64 [ %i.c, %.preheader.us ], [ %6, %middle.block ]
   %.03245.us.ph = phi i1 [ false, %.preheader.us ], [ %i.u, %middle.block ]
   %.13644.us.ph = phi i32 [ %.03550.us, %.preheader.us ], [ %i.v, %middle.block ]
   %.13843.us.ph = phi i32 [ %.03749.us, %.preheader.us ], [ %rdx.select, %middle.block ]
@@ -435,9 +435,9 @@ bb.a:
   %i.f = zext nneg i32 %1 to i64
   %min.iters.check = icmp ult i32 %4, 4
   %n.vec = and i64 %i.d, 2147483644               ; 2 uses
-  %5 = and i64 %i.d, 3
-  %6 = add nsw i32 %4, -1
-  %broadcast.splatinsert91 = insertelement <4 x i32> poison, i32 %6, i64 0
+  %5 = add nsw i32 %4, -1
+  %6 = and i64 %i.d, 3
+  %broadcast.splatinsert91 = insertelement <4 x i32> poison, i32 %5, i64 0
   %broadcast.splat92 = shufflevector <4 x i32> %broadcast.splatinsert91, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.g = add <4 x i32> %broadcast.splat92, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %3, i64 %i.d
@@ -513,7 +513,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us, %middle.block
-  %indvars.iv.ph = phi i64 [ %i.d, %.preheader.us ], [ %5, %middle.block ]
+  %indvars.iv.ph = phi i64 [ %i.d, %.preheader.us ], [ %6, %middle.block ]
   %.04661.us.ph = phi i1 [ false, %.preheader.us ], [ %i.ab, %middle.block ]
   %.15060.us.ph = phi i32 [ %.049.us83, %.preheader.us ], [ %i.ac, %middle.block ]
   %.15259.us.ph = phi i32 [ %.051.us82, %.preheader.us ], [ %rdx.select, %middle.block ]
@@ -884,9 +884,9 @@ bb.b:                                             ; preds = %bb.a
   %i.az = zext nneg i32 %i.au to i64
   %min.iters.check = icmp ult i32 %i.an, 4
   %n.vec = and i64 %i.ax, 2147483644              ; 2 uses
-  %5 = and i64 %i.ax, 3
-  %6 = add nsw i32 %i.an, -1
-  %broadcast.splatinsert22 = insertelement <4 x i32> poison, i32 %6, i64 0
+  %5 = add nsw i32 %i.an, -1
+  %6 = and i64 %i.ax, 3
+  %broadcast.splatinsert22 = insertelement <4 x i32> poison, i32 %5, i64 0
   %broadcast.splat23 = shufflevector <4 x i32> %broadcast.splatinsert22, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.ba = add <4 x i32> %broadcast.splat23, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %i.b, i64 %i.ax
@@ -962,7 +962,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us.i, %middle.block
-  %indvars.iv.i.ph = phi i64 [ %i.ax, %.preheader.us.i ], [ %5, %middle.block ]
+  %indvars.iv.i.ph = phi i64 [ %i.ax, %.preheader.us.i ], [ %6, %middle.block ]
   %.04661.us.i.ph = phi i1 [ false, %.preheader.us.i ], [ %i.bv, %middle.block ]
   %.15060.us.i.ph = phi i32 [ %.049.us.i14, %.preheader.us.i ], [ %i.bw, %middle.block ]
   %.15259.us.i.ph = phi i32 [ %.051.us.i13, %.preheader.us.i ], [ %rdx.select, %middle.block ]
@@ -1155,9 +1155,9 @@ bb.b:                                             ; preds = %bb.a
   %i.ae = zext nneg i32 %i.z to i64
   %min.iters.check = icmp ult i32 %i.v, 4
   %n.vec = and i64 %i.ac, 2147483644              ; 2 uses
-  %3 = and i64 %i.ac, 3
-  %4 = add nsw i32 %i.v, -1
-  %broadcast.splatinsert20 = insertelement <4 x i32> poison, i32 %4, i64 0
+  %3 = add nsw i32 %i.v, -1
+  %4 = and i64 %i.ac, 3
+  %broadcast.splatinsert20 = insertelement <4 x i32> poison, i32 %3, i64 0
   %broadcast.splat21 = shufflevector <4 x i32> %broadcast.splatinsert20, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.af = add <4 x i32> %broadcast.splat21, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %i.a, i64 %i.ac
@@ -1233,7 +1233,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us.i, %middle.block
-  %indvars.iv.i.ph = phi i64 [ %i.ac, %.preheader.us.i ], [ %3, %middle.block ]
+  %indvars.iv.i.ph = phi i64 [ %i.ac, %.preheader.us.i ], [ %4, %middle.block ]
   %.04661.us.i.ph = phi i1 [ false, %.preheader.us.i ], [ %i.ba, %middle.block ]
   %.15060.us.i.ph = phi i32 [ %.049.us.i12, %.preheader.us.i ], [ %i.bb, %middle.block ]
   %.15259.us.i.ph = phi i32 [ %.051.us.i11, %.preheader.us.i ], [ %rdx.select, %middle.block ]
@@ -1511,9 +1511,9 @@ bb.b:                                             ; preds = %bb.a
   %i.t = zext nneg i32 %i.m to i64
   %min.iters.check = icmp ult i32 %i.p, 4
   %n.vec = and i64 %i.r, 2147483644               ; 2 uses
-  %4 = and i64 %i.r, 3
-  %5 = add nsw i32 %i.p, -1
-  %broadcast.splatinsert18 = insertelement <4 x i32> poison, i32 %5, i64 0
+  %4 = add nsw i32 %i.p, -1
+  %5 = and i64 %i.r, 3
+  %broadcast.splatinsert18 = insertelement <4 x i32> poison, i32 %4, i64 0
   %broadcast.splat19 = shufflevector <4 x i32> %broadcast.splatinsert18, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.u = add <4 x i32> %broadcast.splat19, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %i.b, i64 %i.r
@@ -1589,7 +1589,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us.i, %middle.block
-  %indvars.iv.i.ph = phi i64 [ %i.r, %.preheader.us.i ], [ %4, %middle.block ]
+  %indvars.iv.i.ph = phi i64 [ %i.r, %.preheader.us.i ], [ %5, %middle.block ]
   %.04962.us.i.ph = phi i1 [ false, %.preheader.us.i ], [ %i.ap, %middle.block ]
   %.15361.us.i.ph = phi i32 [ %.052.us.i10, %.preheader.us.i ], [ %i.aq, %middle.block ]
   %.15560.us.i.ph = phi i32 [ %.054.us.i9, %.preheader.us.i ], [ %rdx.select, %middle.block ]
@@ -1822,9 +1822,9 @@ bb.b:                                             ; preds = %bb.a
   %i.x = zext nneg i32 %i.q to i64
   %min.iters.check = icmp ult i32 %i.t, 4
   %n.vec = and i64 %i.w, 2147483644               ; 2 uses
-  %4 = and i64 %i.w, 3
-  %5 = add nsw i32 %i.t, -1
-  %broadcast.splatinsert9 = insertelement <4 x i32> poison, i32 %5, i64 0
+  %4 = add nsw i32 %i.t, -1
+  %5 = and i64 %i.w, 3
+  %broadcast.splatinsert9 = insertelement <4 x i32> poison, i32 %4, i64 0
   %broadcast.splat10 = shufflevector <4 x i32> %broadcast.splatinsert9, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.y = add <4 x i32> %broadcast.splat10, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %i.b, i64 %i.w
@@ -1882,7 +1882,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.us.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.us.i, %middle.block
-  %indvars.iv.i.ph = phi i64 [ %i.w, %.preheader.us.i ], [ %4, %middle.block ]
+  %indvars.iv.i.ph = phi i64 [ %i.w, %.preheader.us.i ], [ %5, %middle.block ]
   %.03245.us.i.ph = phi i1 [ false, %.preheader.us.i ], [ %i.ao, %middle.block ]
   %.13644.us.i.ph = phi i32 [ %.03550.us.i, %.preheader.us.i ], [ %i.ap, %middle.block ]
   %.13843.us.i.ph = phi i32 [ %.03749.us.i, %.preheader.us.i ], [ %rdx.select, %middle.block ]

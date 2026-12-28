@@ -205,15 +205,15 @@ _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAlloca
 
 vector.ph:                                        ; preds = %.lr.ph.split.i.i
   %n.vec = and i64 %i.ba, 9223372036854775804     ; 3 uses
-  %3 = shl i64 %n.vec, 2                          ; 2 uses
-  %4 = getelementptr i8, ptr %i.u, i64 %3         ; 2 uses
-  %i.bc = getelementptr i8, ptr %i.ac, i64 %3
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i, i64 0
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i, i64 0
+  %4 = shl i64 %n.vec, 2                          ; 2 uses
+  %i.bc = getelementptr i8, ptr %i.u, i64 %4      ; 2 uses
+  %5 = getelementptr i8, ptr %i.ac, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %5, %vector.ph ], [ %i.bg, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %3, %vector.ph ], [ %i.bg, %vector.body ]
   %vec.phi32 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.bh, %vector.body ]
   %i.bd = shl i64 %index, 2                       ; 2 uses
   %next.gep = getelementptr i8, ptr %i.u, i64 %i.bd ; 2 uses
@@ -238,8 +238,8 @@ middle.block:                                     ; preds = %vector.body
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader: ; preds = %.lr.ph.split.i.i, %middle.block
   %.ph = phi i64 [ %.promoted.i.i, %.lr.ph.split.i.i ], [ %i.bj, %middle.block ]
-  %.014.i.i.ph = phi ptr [ %i.u, %.lr.ph.split.i.i ], [ %4, %middle.block ]
-  %.sroa.010.013.i.i.ph = phi ptr [ %i.ac, %.lr.ph.split.i.i ], [ %i.bc, %middle.block ]
+  %.014.i.i.ph = phi ptr [ %i.u, %.lr.ph.split.i.i ], [ %i.bc, %middle.block ]
+  %.sroa.010.013.i.i.ph = phi ptr [ %i.ac, %.lr.ph.split.i.i ], [ %5, %middle.block ]
   br label %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i: ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i
@@ -256,7 +256,7 @@ _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAlloca
 
 ._crit_edge.split.i.i:                            ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i, %middle.block
   %.lcssa31 = phi i64 [ %i.bj, %middle.block ], [ %i.bm, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i ]
-  %.lcssa30 = phi ptr [ %4, %middle.block ], [ %i.bo, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i ]
+  %.lcssa30 = phi ptr [ %i.bc, %middle.block ], [ %i.bo, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i ]
   store i64 %.lcssa31, ptr %i.ah, align 8, !tbaa !199
   br label %_ZSt22__uninitialized_move_aIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiN4absl12lts_2026052618container_internal17CountingAllocatorIiEEEEES2_S8_ET0_T_SC_SB_RT1_.exit
 
@@ -435,15 +435,15 @@ _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAlloca
 
 vector.ph:                                        ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader
   %n.vec = and i64 %i.an, 9223372036854775804     ; 3 uses
-  %2 = shl i64 %n.vec, 2                          ; 2 uses
-  %3 = getelementptr i8, ptr %i.q, i64 %2         ; 2 uses
-  %i.ao = getelementptr i8, ptr %i.d, i64 %2
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.aj, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.aj, i64 0
+  %3 = shl i64 %n.vec, 2                          ; 2 uses
+  %i.ao = getelementptr i8, ptr %i.q, i64 %3      ; 2 uses
+  %4 = getelementptr i8, ptr %i.d, i64 %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.as, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.as, %vector.body ]
   %vec.phi102 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.at, %vector.body ]
   %i.ap = shl i64 %index, 2                       ; 2 uses
   %next.gep = getelementptr i8, ptr %i.q, i64 %i.ap ; 2 uses
@@ -468,8 +468,8 @@ middle.block:                                     ; preds = %vector.body
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader168: ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader, %middle.block
   %.ph169 = phi i64 [ %i.aj, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader ], [ %i.av, %middle.block ]
-  %.015.i.i.ph = phi ptr [ %i.q, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader ], [ %3, %middle.block ]
-  %.sroa.010.014.i.i.ph = phi ptr [ %i.d, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader ], [ %i.ao, %middle.block ]
+  %.015.i.i.ph = phi ptr [ %i.q, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader ], [ %i.ao, %middle.block ]
+  %.sroa.010.014.i.i.ph = phi ptr [ %i.d, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i.preheader ], [ %4, %middle.block ]
   br label %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.us.i.i: ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.us.i.i.preheader166, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.us.i.i
@@ -496,7 +496,7 @@ _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAlloca
 
 ._crit_edge.split.i.i:                            ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i, %middle.block
   %.lcssa101 = phi i64 [ %i.av, %middle.block ], [ %i.bb, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i ]
-  %.lcssa100 = phi ptr [ %3, %middle.block ], [ %i.bd, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i ]
+  %.lcssa100 = phi ptr [ %i.ao, %middle.block ], [ %i.bd, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i ]
   store i64 %.lcssa101, ptr %i.w, align 8, !tbaa !199
   br label %_ZSt34__uninitialized_move_if_noexcept_aIPiS0_N4absl12lts_2026052618container_internal17CountingAllocatorIiEEET0_T_S7_S6_RT1_.exit
 
@@ -582,15 +582,15 @@ vector.memcheck:                                  ; preds = %.lr.ph.split.i.i31
 
 vector.ph125:                                     ; preds = %vector.memcheck
   %n.vec126 = and i64 %i.by, 9223372036854775804  ; 3 uses
-  %5 = shl i64 %n.vec126, 2                       ; 2 uses
-  %6 = getelementptr i8, ptr %i.be, i64 %5        ; 2 uses
-  %i.cb = getelementptr i8, ptr %1, i64 %5
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i32, i64 0
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i32, i64 0
+  %6 = shl i64 %n.vec126, 2                       ; 2 uses
+  %i.cb = getelementptr i8, ptr %i.be, i64 %6     ; 2 uses
+  %7 = getelementptr i8, ptr %1, i64 %6
   br label %vector.body127
 
 vector.body127:                                   ; preds = %vector.body127, %vector.ph125
   %index128 = phi i64 [ 0, %vector.ph125 ], [ %index.next135, %vector.body127 ] ; 2 uses
-  %vec.phi129 = phi <2 x i64> [ %7, %vector.ph125 ], [ %i.cf, %vector.body127 ]
+  %vec.phi129 = phi <2 x i64> [ %5, %vector.ph125 ], [ %i.cf, %vector.body127 ]
   %vec.phi130 = phi <2 x i64> [ zeroinitializer, %vector.ph125 ], [ %i.cg, %vector.body127 ]
   %i.cc = shl i64 %index128, 2                    ; 2 uses
   %next.gep131 = getelementptr i8, ptr %i.be, i64 %i.cc ; 2 uses
@@ -615,8 +615,8 @@ middle.block136:                                  ; preds = %vector.body127
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33.preheader: ; preds = %vector.memcheck, %.lr.ph.split.i.i31, %middle.block136
   %.ph = phi i64 [ %.promoted.i.i32, %vector.memcheck ], [ %.promoted.i.i32, %.lr.ph.split.i.i31 ], [ %i.ci, %middle.block136 ]
-  %.015.i.i34.ph = phi ptr [ %i.be, %vector.memcheck ], [ %i.be, %.lr.ph.split.i.i31 ], [ %6, %middle.block136 ]
-  %.sroa.010.014.i.i35.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.split.i.i31 ], [ %i.cb, %middle.block136 ]
+  %.015.i.i34.ph = phi ptr [ %i.be, %vector.memcheck ], [ %i.be, %.lr.ph.split.i.i31 ], [ %i.cb, %middle.block136 ]
+  %.sroa.010.014.i.i35.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.split.i.i31 ], [ %7, %middle.block136 ]
   br label %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33: ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33.preheader, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33
@@ -642,7 +642,7 @@ _ZSt34__uninitialized_move_if_noexcept_aIPiS0_N4absl12lts_2026052618container_in
 
 _ZSt34__uninitialized_move_if_noexcept_aIPiS0_N4absl12lts_2026052618container_internal17CountingAllocatorIiEEET0_T_S7_S6_RT1_.exit43.thread: ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33, %middle.block136
   %.lcssa98 = phi i64 [ %i.ci, %middle.block136 ], [ %i.cl, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33 ] ; 2 uses
-  %.lcssa97 = phi ptr [ %6, %middle.block136 ], [ %i.cn, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33 ] ; 2 uses
+  %.lcssa97 = phi ptr [ %i.cb, %middle.block136 ], [ %i.cn, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE9constructIiJiEEEDTcl12_S_constructfp_fp0_spclsr3stdE7forwardIT0_Efp1_EEERS4_PT_DpOS7_.exit.i.i33 ] ; 2 uses
   store i64 %.lcssa98, ptr %i.w, align 8, !tbaa !199
   %.not5.i61 = icmp eq ptr %i.d, %i.c
   br i1 %.not5.i61, label %_ZSt8_DestroyIPiN4absl12lts_2026052618container_internal17CountingAllocatorIiEEEvT_S6_RT0_.exit, label %.lr.ph.split.i

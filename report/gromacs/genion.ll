@@ -205,14 +205,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.iq = and i32 %i.ip, 28
   %n.vec = and i32 %i.ip, -32                     ; 4 uses
-  %19 = mul i32 %n.vec, %i.hj
-  %20 = add i32 %.054255, %19                     ; 2 uses
-  %21 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa240251253, i64 0
+  %19 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa240251253, i64 0
+  %20 = mul i32 %n.vec, %i.hj
+  %21 = add i32 %.054255, %20                     ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <8 x i32> [ %21, %vector.ph ], [ %i.ir, %vector.body ]
+  %vec.phi = phi <8 x i32> [ %19, %vector.ph ], [ %i.ir, %vector.body ]
   %vec.phi426 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.is, %vector.body ]
   %vec.phi427 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.it, %vector.body ]
   %vec.phi428 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.iu, %vector.body ]
@@ -240,14 +240,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i32 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.iw, %vec.epilog.iter.check ], [ %.lcssa240251253, %vector.main.loop.iter.check ]
   %n.vec431 = and i32 %i.ip, -4                   ; 3 uses
-  %22 = mul i32 %n.vec431, %i.hj
-  %23 = add i32 %.054255, %22                     ; 2 uses
-  %24 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %22 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %23 = mul i32 %n.vec431, %i.hj
+  %24 = add i32 %.054255, %23                     ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index432 = phi i32 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next434, %vec.epilog.vector.body ]
-  %vec.phi433 = phi <4 x i32> [ %24, %vec.epilog.ph ], [ %i.ix, %vec.epilog.vector.body ]
+  %vec.phi433 = phi <4 x i32> [ %22, %vec.epilog.ph ], [ %i.ix, %vec.epilog.vector.body ]
   %i.ix = add <4 x i32> %vec.phi433, splat (i32 1) ; 2 uses
   %index.next434 = add nuw i32 %index432, 4       ; 2 uses
   %i.iy = icmp eq i32 %index.next434, %n.vec431
@@ -259,13 +259,13 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n435, label %.preheader216, label %.lr.ph238.preheader
 
 .lr.ph238.preheader:                              ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.1237.ph = phi i32 [ %.054255, %iter.check ], [ %20, %vec.epilog.iter.check ], [ %23, %vec.epilog.middle.block ]
+  %.1237.ph = phi i32 [ %.054255, %iter.check ], [ %21, %vec.epilog.iter.check ], [ %24, %vec.epilog.middle.block ]
   %.ph = phi i32 [ %.lcssa240251253, %iter.check ], [ %i.iw, %vec.epilog.iter.check ], [ %i.iz, %vec.epilog.middle.block ]
   br label %.lr.ph238
 
 .preheader216:                                    ; preds = %.lr.ph238, %vec.epilog.middle.block, %middle.block
   %.lcssa421 = phi i32 [ %i.iz, %vec.epilog.middle.block ], [ %i.iw, %middle.block ], [ %i.jb, %.lr.ph238 ] ; 2 uses
-  %.lcssa420 = phi i32 [ %23, %vec.epilog.middle.block ], [ %20, %middle.block ], [ %i.jc, %.lr.ph238 ] ; 2 uses
+  %.lcssa420 = phi i32 [ %24, %vec.epilog.middle.block ], [ %21, %middle.block ], [ %i.jc, %.lr.ph238 ] ; 2 uses
   store i32 %.lcssa421, ptr %i.d, align 4, !tbaa !12
   %.not407 = icmp eq i32 %.lcssa420, 0
   br i1 %.not407, label %.loopexit220, label %.lr.ph243.preheader

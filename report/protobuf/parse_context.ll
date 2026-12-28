@@ -204,14 +204,14 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %i.j, 4611686018427387900      ; 3 uses
-  %2 = shl i64 %n.vec, 3
-  %3 = getelementptr i8, ptr %0, i64 %2           ; 2 uses
-  %4 = insertelement <2 x i32> <i32 poison, i32 0>, i32 %i.d, i64 0
+  %2 = insertelement <2 x i32> <i32 poison, i32 0>, i32 %i.d, i64 0
+  %3 = shl i64 %n.vec, 3
+  %4 = getelementptr i8, ptr %0, i64 %3           ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i32> [ %4, %vector.ph ], [ %i.s, %vector.body ]
+  %vec.phi = phi <2 x i32> [ %2, %vector.ph ], [ %i.s, %vector.body ]
   %vec.phi22 = phi <2 x i32> [ zeroinitializer, %vector.ph ], [ %i.t, %vector.body ]
   %i.k = shl i64 %index, 3
   %next.gep = getelementptr i8, ptr %0, i64 %i.k  ; 2 uses
@@ -238,7 +238,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.preheader24:                               ; preds = %.lr.ph.preheader, %middle.block
   %.015.ph = phi i32 [ %i.d, %.lr.ph.preheader ], [ %i.v, %middle.block ]
-  %.01114.ph = phi ptr [ %0, %.lr.ph.preheader ], [ %3, %middle.block ]
+  %.01114.ph = phi ptr [ %0, %.lr.ph.preheader ], [ %4, %middle.block ]
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader24, %.lr.ph
@@ -255,7 +255,7 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph, %middle.block
   %.lcssa21 = phi i32 [ %i.v, %middle.block ], [ %i.z, %.lr.ph ]
-  %.lcssa = phi ptr [ %3, %middle.block ], [ %i.aa, %.lr.ph ]
+  %.lcssa = phi ptr [ %4, %middle.block ], [ %i.aa, %.lr.ph ]
   %.pre = ptrtoint ptr %.lcssa to i64
   br label %._crit_edge
 

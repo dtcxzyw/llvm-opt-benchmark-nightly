@@ -205,14 +205,14 @@ _ZN5boost7movelib10unique_ptrIA_cNS0_14default_deleteIS2_EEED2Ev.exit.loopexit: 
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
   %n.vec = and i64 %i.gb, 9223372036854775800     ; 3 uses
-  %2 = shl i64 %n.vec, 2
-  %3 = getelementptr i8, ptr %i.bo, i64 %2
-  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted195, i64 0
+  %2 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted195, i64 0
+  %3 = shl i64 %n.vec, 2
+  %4 = getelementptr i8, ptr %i.bo, i64 %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.ge, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %2, %vector.ph ], [ %i.ge, %vector.body ]
   %vec.phi254 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.gf, %vector.body ]
   %i.gc = shl i64 %index, 2
   %next.gep = getelementptr i8, ptr %i.bo, i64 %i.gc ; 2 uses
@@ -233,7 +233,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i.i.i.preheader297:                        ; preds = %.lr.ph.i.i.i.preheader, %middle.block
   %.ph = phi i32 [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted195, %.lr.ph.i.i.i.preheader ], [ %i.gh, %middle.block ]
-  %.05.i.i.i.ph = phi ptr [ %i.bo, %.lr.ph.i.i.i.preheader ], [ %3, %middle.block ]
+  %.05.i.i.i.ph = phi ptr [ %i.bo, %.lr.ph.i.i.i.preheader ], [ %4, %middle.block ]
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader297, %.lr.ph.i.i.i
@@ -636,15 +636,15 @@ vector.memcheck181:                               ; preds = %.lr.ph.i.i.i.i.i66.
 
 vector.ph185:                                     ; preds = %vector.memcheck181
   %n.vec186 = and i64 %i.de, 9223372036854775800  ; 3 uses
-  %4 = shl i64 %n.vec186, 2                       ; 2 uses
-  %5 = getelementptr i8, ptr %i.da, i64 %4        ; 2 uses
-  %i.di = getelementptr i8, ptr %i.co, i64 %4
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted, i64 0
+  %5 = shl i64 %n.vec186, 2                       ; 2 uses
+  %i.di = getelementptr i8, ptr %i.da, i64 %5     ; 2 uses
+  %6 = getelementptr i8, ptr %i.co, i64 %5
   br label %vector.body187
 
 vector.body187:                                   ; preds = %vector.body187, %vector.ph185
   %index188 = phi i64 [ 0, %vector.ph185 ], [ %index.next194, %vector.body187 ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %6, %vector.ph185 ], [ %i.dm, %vector.body187 ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph185 ], [ %i.dm, %vector.body187 ]
   %vec.phi189 = phi <4 x i32> [ zeroinitializer, %vector.ph185 ], [ %i.dn, %vector.body187 ]
   %i.dj = shl i64 %index188, 2                    ; 2 uses
   %next.gep190 = getelementptr i8, ptr %i.da, i64 %i.dj ; 2 uses
@@ -670,8 +670,8 @@ middle.block195:                                  ; preds = %vector.body187
 
 .lr.ph.i.i.i.i.i66.preheader201:                  ; preds = %vector.memcheck181, %.lr.ph.i.i.i.i.i66.preheader, %middle.block195
   %.ph = phi i32 [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted, %vector.memcheck181 ], [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted, %.lr.ph.i.i.i.i.i66.preheader ], [ %i.dp, %middle.block195 ]
-  %.015.i.i.i.i.i.ph = phi ptr [ %i.da, %vector.memcheck181 ], [ %i.da, %.lr.ph.i.i.i.i.i66.preheader ], [ %5, %middle.block195 ]
-  %.01214.i.i.i.i.i.ph = phi ptr [ %i.co, %vector.memcheck181 ], [ %i.co, %.lr.ph.i.i.i.i.i66.preheader ], [ %i.di, %middle.block195 ]
+  %.015.i.i.i.i.i.ph = phi ptr [ %i.da, %vector.memcheck181 ], [ %i.da, %.lr.ph.i.i.i.i.i66.preheader ], [ %i.di, %middle.block195 ]
+  %.01214.i.i.i.i.i.ph = phi ptr [ %i.co, %vector.memcheck181 ], [ %i.co, %.lr.ph.i.i.i.i.i66.preheader ], [ %6, %middle.block195 ]
   br label %.lr.ph.i.i.i.i.i66
 
 .lr.ph.i.i.i.i.i66:                               ; preds = %.lr.ph.i.i.i.i.i66.preheader201, %.lr.ph.i.i.i.i.i66
@@ -688,7 +688,7 @@ middle.block195:                                  ; preds = %vector.body187
   br i1 %.not.i.i.i.i.i67, label %.lr.ph.i.i.i.i70.preheader, label %.lr.ph.i.i.i.i.i66, !llvm.loop !182
 
 .lr.ph.i.i.i.i70.preheader:                       ; preds = %.lr.ph.i.i.i.i.i66, %middle.block195, %_ZNSt12_Vector_baseIN5boost9container4test24movable_and_copyable_intESaIS3_EE11_M_allocateEm.exit
-  %.013.i.i.i.i71.ph = phi ptr [ %i.da, %_ZNSt12_Vector_baseIN5boost9container4test24movable_and_copyable_intESaIS3_EE11_M_allocateEm.exit ], [ %5, %middle.block195 ], [ %i.du, %.lr.ph.i.i.i.i.i66 ]
+  %.013.i.i.i.i71.ph = phi ptr [ %i.da, %_ZNSt12_Vector_baseIN5boost9container4test24movable_and_copyable_intESaIS3_EE11_M_allocateEm.exit ], [ %i.di, %middle.block195 ], [ %i.du, %.lr.ph.i.i.i.i.i66 ]
   br label %.lr.ph.i.i.i.i70
 
 .lr.ph.i.i.i.i70:                                 ; preds = %.lr.ph.i.i.i.i70.preheader, %.lr.ph.i.i.i.i70

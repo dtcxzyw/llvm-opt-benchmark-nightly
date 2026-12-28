@@ -205,9 +205,9 @@ vector.main.loop.iter.check2026:                  ; preds = %iter.check2056
 vector.ph2028:                                    ; preds = %vector.main.loop.iter.check2026
   %i.phf = and i64 %i.phe, 24
   %n.vec2029 = and i64 %i.phe, -32                ; 4 uses
-  %6 = add i64 %n.vec2029, %i.pha
   %i.phg = insertelement <8 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %.lcssa.lcssa.i.i, i64 0
   %i.phh = insertelement <8 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %.lcssa117.lcssa.i.i, i64 0
+  %6 = add i64 %n.vec2029, %i.pha
   br label %vector.body2030
 
 vector.body2030:                                  ; preds = %vector.ph2028, %vector.body2030
@@ -286,15 +286,15 @@ vec.epilog.ph2060:                                ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi float [ %i.piq, %vec.epilog.iter.check2057 ], [ %.lcssa.lcssa.i.i, %vector.main.loop.iter.check2026 ]
   %bc.merge.rdx2062 = phi float [ %i.pir, %vec.epilog.iter.check2057 ], [ %.lcssa117.lcssa.i.i, %vector.main.loop.iter.check2026 ]
   %n.vec2063 = and i64 %i.phe, -8                 ; 3 uses
-  %7 = add i64 %n.vec2063, %i.pha
-  %i.pis = insertelement <8 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx, i64 0
-  %8 = insertelement <8 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx2062, i64 0
+  %7 = insertelement <8 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx, i64 0
+  %i.pis = insertelement <8 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx2062, i64 0
+  %8 = add i64 %n.vec2063, %i.pha
   br label %vec.epilog.vector.body2064
 
 vec.epilog.vector.body2064:                       ; preds = %vec.epilog.vector.body2064, %vec.epilog.ph2060
   %index2065 = phi i64 [ %vec.epilog.resume.val2061, %vec.epilog.ph2060 ], [ %index.next2070, %vec.epilog.vector.body2064 ] ; 2 uses
-  %vec.phi2066 = phi <8 x float> [ %i.pis, %vec.epilog.ph2060 ], [ %i.pjb, %vec.epilog.vector.body2064 ]
-  %vec.phi2067 = phi <8 x float> [ %8, %vec.epilog.ph2060 ], [ %i.piz, %vec.epilog.vector.body2064 ]
+  %vec.phi2066 = phi <8 x float> [ %7, %vec.epilog.ph2060 ], [ %i.pjb, %vec.epilog.vector.body2064 ]
+  %vec.phi2067 = phi <8 x float> [ %i.pis, %vec.epilog.ph2060 ], [ %i.piz, %vec.epilog.vector.body2064 ]
   %i.pit = add i64 %index2065, %i.pha             ; 2 uses
   %i.piu = getelementptr [4 x i8], ptr %i.pgd, i64 %i.pit
   %wide.load2068 = load <8 x float>, ptr %i.piu, align 4, !tbaa !12 ; 3 uses
@@ -317,7 +317,7 @@ vec.epilog.middle.block2071:                      ; preds = %vec.epilog.vector.b
   br i1 %cmp.n2072, label %.loopexit4860, label %vec.epilog.scalar.ph2058.preheader
 
 vec.epilog.scalar.ph2058.preheader:               ; preds = %iter.check2056, %vec.epilog.iter.check2057, %vec.epilog.middle.block2071
-  %indvars.iv.i.i606.ph = phi i64 [ %i.pha, %iter.check2056 ], [ %6, %vec.epilog.iter.check2057 ], [ %7, %vec.epilog.middle.block2071 ]
+  %indvars.iv.i.i606.ph = phi i64 [ %i.pha, %iter.check2056 ], [ %6, %vec.epilog.iter.check2057 ], [ %8, %vec.epilog.middle.block2071 ]
   %.2110.i.i.ph = phi float [ %.lcssa.lcssa.i.i, %iter.check2056 ], [ %i.piq, %vec.epilog.iter.check2057 ], [ %i.pjd, %vec.epilog.middle.block2071 ]
   %.294109.i.i.ph = phi float [ %.lcssa117.lcssa.i.i, %iter.check2056 ], [ %i.pir, %vec.epilog.iter.check2057 ], [ %i.pje, %vec.epilog.middle.block2071 ]
   br label %vec.epilog.scalar.ph2058

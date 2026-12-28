@@ -205,17 +205,17 @@ bb.f:                                             ; preds = %bb.e
 
 vector.ph:                                        ; preds = %.lr.ph151.preheader
   %n.vec = and i32 %i.ay, -8                      ; 3 uses
-  %4 = mul i32 %n.vec, %i.ae
-  %5 = add i32 %i.as, %4                          ; 2 uses
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.080158, i64 0
-  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.086157, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.080158, i64 0
+  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.086157, i64 0
+  %6 = mul i32 %n.vec, %i.ae
+  %7 = add i32 %i.as, %6                          ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.bb, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.bb, %vector.body ]
   %vec.phi7 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.bc, %vector.body ]
-  %vec.phi8 = phi <4 x i32> [ %7, %vector.ph ], [ %i.az, %vector.body ]
+  %vec.phi8 = phi <4 x i32> [ %5, %vector.ph ], [ %i.az, %vector.body ]
   %vec.phi9 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.ba, %vector.body ]
   %i.az = add <4 x i32> %vec.phi8, %broadcast.splat ; 2 uses
   %i.ba = add <4 x i32> %vec.phi9, %broadcast.splat ; 2 uses
@@ -234,7 +234,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit, label %.lr.ph151.preheader13
 
 .lr.ph151.preheader13:                            ; preds = %.lr.ph151.preheader, %middle.block
-  %.2149.ph = phi i32 [ %i.as, %.lr.ph151.preheader ], [ %5, %middle.block ]
+  %.2149.ph = phi i32 [ %i.as, %.lr.ph151.preheader ], [ %7, %middle.block ]
   %.383148.ph = phi i32 [ %.080158, %.lr.ph151.preheader ], [ %i.be, %middle.block ]
   %.389147.ph = phi i32 [ %.086157, %.lr.ph151.preheader ], [ %i.bf, %middle.block ]
   br label %.lr.ph151
@@ -252,7 +252,7 @@ middle.block:                                     ; preds = %vector.body
 .loopexit:                                        ; preds = %.lr.ph151, %middle.block, %bb.f, %._crit_edge
   %.490 = phi i32 [ %.187.lcssa, %._crit_edge ], [ %.086157, %bb.f ], [ %i.bf, %middle.block ], [ %i.bg, %.lr.ph151 ] ; 2 uses
   %.4 = phi i32 [ %.181.lcssa, %._crit_edge ], [ %.080158, %bb.f ], [ %i.be, %middle.block ], [ %i.bh, %.lr.ph151 ] ; 3 uses
-  %.3 = phi i32 [ %i.aq, %._crit_edge ], [ %i.as, %bb.f ], [ %5, %middle.block ], [ %.reass.reass, %.lr.ph151 ] ; 3 uses
+  %.3 = phi i32 [ %i.aq, %._crit_edge ], [ %i.as, %bb.f ], [ %7, %middle.block ], [ %.reass.reass, %.lr.ph151 ] ; 3 uses
   %i.bi = load i32, ptr %i.r, align 8, !tbaa !41
   %.not105 = icmp slt i32 %.490, %i.bi
   br i1 %.not105, label %bb.g, label %.critedge

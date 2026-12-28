@@ -205,14 +205,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.cw = and i64 %i.cv, 12
   %n.vec = and i64 %i.cv, 288230376151711728      ; 4 uses
-  %9 = mul i64 %n.vec, 152
-  %10 = getelementptr i8, ptr %i.co, i64 %9       ; 2 uses
-  %11 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.promoted.i, i64 0
+  %9 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.promoted.i, i64 0
+  %10 = mul i64 %n.vec, 152
+  %11 = getelementptr i8, ptr %i.co, i64 %10      ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i64> [ %11, %vector.ph ], [ %i.dn, %vector.body ]
+  %vec.phi = phi <4 x i64> [ %9, %vector.ph ], [ %i.dn, %vector.body ]
   %vec.phi23 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.do, %vector.body ]
   %vec.phi24 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.dp, %vector.body ]
   %vec.phi25 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.dq, %vector.body ]
@@ -282,16 +282,16 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i64 [ %i.ds, %vec.epilog.iter.check ], [ %.promoted.i, %vector.main.loop.iter.check ]
-  %bc.resume.val = phi ptr [ %10, %vec.epilog.iter.check ], [ %i.co, %vector.main.loop.iter.check ]
+  %bc.resume.val = phi ptr [ %11, %vec.epilog.iter.check ], [ %i.co, %vector.main.loop.iter.check ]
   %n.vec50 = and i64 %i.cv, 288230376151711740    ; 3 uses
-  %12 = mul i64 %n.vec50, 152
-  %13 = getelementptr i8, ptr %i.co, i64 %12
-  %14 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %12 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %13 = mul i64 %n.vec50, 152
+  %14 = getelementptr i8, ptr %i.co, i64 %13
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index51 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next61, %vec.epilog.vector.body ]
-  %vec.phi52 = phi <4 x i64> [ %14, %vec.epilog.ph ], [ %i.dx, %vec.epilog.vector.body ]
+  %vec.phi52 = phi <4 x i64> [ %12, %vec.epilog.ph ], [ %i.dx, %vec.epilog.vector.body ]
   %pointer.phi53 = phi ptr [ %bc.resume.val, %vec.epilog.ph ], [ %ptr.ind62, %vec.epilog.vector.body ] ; 2 uses
   %vector.gep54 = getelementptr i8, ptr %pointer.phi53, <4 x i64> <i64 0, i64 152, i64 304, i64 456> ; 3 uses
   %wide.gep55 = getelementptr inbounds nuw i8, <4 x ptr> %vector.gep54, i64 80
@@ -317,7 +317,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.ph = phi i64 [ %.promoted.i, %iter.check ], [ %i.ds, %vec.epilog.iter.check ], [ %i.dz, %vec.epilog.middle.block ]
-  %.05.i.ph = phi ptr [ %i.co, %iter.check ], [ %10, %vec.epilog.iter.check ], [ %13, %vec.epilog.middle.block ]
+  %.05.i.ph = phi ptr [ %i.co, %iter.check ], [ %11, %vec.epilog.iter.check ], [ %14, %vec.epilog.middle.block ]
   br label %vec.epilog.scalar.ph
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.preheader, %vec.epilog.scalar.ph

@@ -205,13 +205,13 @@ _ZN5boost9container12basic_stringIcSt11char_traitsIcEvvEC2EPKc.exit13: ; preds =
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.i.preheader
   %n.vec = and i64 %i.bv, 4611686018427387902     ; 5 uses
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.br, i64 0
   %i.bw = shl i64 %n.vec, 3
   %i.bx = getelementptr i8, ptr %i.bl, i64 %i.bw  ; 2 uses
   %i.by = shl i64 %n.vec, 3
   %i.bz = sub i64 %i.bq, %i.by                    ; 2 uses
   %i.ca = mul i64 %n.vec, -7046029254386353131    ; 2 uses
   %i.cb = add i64 %i.ca, -1606050821391897906
-  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.br, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -351,13 +351,13 @@ bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n
 
 vector.ph150:                                     ; preds = %.lr.ph.i.i.i.i.i21.preheader
   %n.vec151 = and i64 %i.ex, 4611686018427387902  ; 5 uses
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.et, i64 0
   %i.ey = shl i64 %n.vec151, 3
   %i.ez = getelementptr i8, ptr %i.ep, i64 %i.ey  ; 2 uses
   %i.fa = shl i64 %n.vec151, 3
   %i.fb = sub i64 %i.es, %i.fa                    ; 2 uses
   %i.fc = mul i64 %n.vec151, -7046029254386353131 ; 2 uses
   %i.fd = add i64 %i.fc, -1606050821391897906
-  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.et, i64 0
   br label %vector.body152
 
 vector.body152:                                   ; preds = %vector.body152, %vector.ph150
@@ -506,13 +506,13 @@ bb.v:                                             ; preds = %bb.u
 
 vector.ph169:                                     ; preds = %.lr.ph.i.i.i.i.i34.preheader
   %n.vec170 = and i64 %i.if, 4611686018427387902  ; 5 uses
+  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ib, i64 0
   %i.ig = shl i64 %n.vec170, 3
   %i.ih = getelementptr i8, ptr %i.hv, i64 %i.ig  ; 2 uses
   %i.ii = shl i64 %n.vec170, 3
   %i.ij = sub i64 %i.ia, %i.ii                    ; 2 uses
   %i.ik = mul i64 %n.vec170, -7046029254386353131 ; 2 uses
   %i.il = add i64 %i.ik, -1606050821391897906
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ib, i64 0
   br label %vector.body171
 
 vector.body171:                                   ; preds = %vector.body171, %vector.ph169
@@ -652,13 +652,13 @@ bb.z:                                             ; preds = %bb.y, %bb.x, %bb.w
 
 vector.ph188:                                     ; preds = %.lr.ph.i.i.i.i.i53.preheader
   %n.vec189 = and i64 %i.lh, 4611686018427387902  ; 5 uses
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ld, i64 0
   %i.li = shl i64 %n.vec189, 3
   %i.lj = getelementptr i8, ptr %i.kz, i64 %i.li  ; 2 uses
   %i.lk = shl i64 %n.vec189, 3
   %i.ll = sub i64 %i.lc, %i.lk                    ; 2 uses
   %i.lm = mul i64 %n.vec189, -7046029254386353131 ; 2 uses
   %i.ln = add i64 %i.lm, -1606050821391897906
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ld, i64 0
   br label %vector.body190
 
 vector.body190:                                   ; preds = %vector.body190, %vector.ph188
@@ -1061,13 +1061,13 @@ _ZN5boost9container12basic_stringIcSt11char_traitsIcEvvEC2EPKc.exit13: ; preds =
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.i.preheader
   %n.vec = and i64 %i.bv, 4611686018427387902     ; 5 uses
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.br, i64 0
   %i.bw = shl i64 %n.vec, 3
   %i.bx = getelementptr i8, ptr %i.bl, i64 %i.bw  ; 2 uses
   %i.by = shl i64 %n.vec, 3
   %i.bz = sub i64 %i.bq, %i.by                    ; 2 uses
   %i.ca = mul i64 %n.vec, -7046029254386353131    ; 2 uses
   %i.cb = add i64 %i.ca, -1606050821391897906
-  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.br, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1207,13 +1207,13 @@ bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n
 
 vector.ph147:                                     ; preds = %.lr.ph.i.i.i.i.i21.preheader
   %n.vec148 = and i64 %i.ex, 4611686018427387902  ; 5 uses
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.et, i64 0
   %i.ey = shl i64 %n.vec148, 3
   %i.ez = getelementptr i8, ptr %i.ep, i64 %i.ey  ; 2 uses
   %i.fa = shl i64 %n.vec148, 3
   %i.fb = sub i64 %i.es, %i.fa                    ; 2 uses
   %i.fc = mul i64 %n.vec148, -7046029254386353131 ; 2 uses
   %i.fd = add i64 %i.fc, -1606050821391897906
-  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.et, i64 0
   br label %vector.body149
 
 vector.body149:                                   ; preds = %vector.body149, %vector.ph147
@@ -1362,13 +1362,13 @@ bb.v:                                             ; preds = %bb.u
 
 vector.ph166:                                     ; preds = %.lr.ph.i.i.i.i.i34.preheader
   %n.vec167 = and i64 %i.if, 4611686018427387902  ; 5 uses
+  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ib, i64 0
   %i.ig = shl i64 %n.vec167, 3
   %i.ih = getelementptr i8, ptr %i.hv, i64 %i.ig  ; 2 uses
   %i.ii = shl i64 %n.vec167, 3
   %i.ij = sub i64 %i.ia, %i.ii                    ; 2 uses
   %i.ik = mul i64 %n.vec167, -7046029254386353131 ; 2 uses
   %i.il = add i64 %i.ik, -1606050821391897906
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ib, i64 0
   br label %vector.body168
 
 vector.body168:                                   ; preds = %vector.body168, %vector.ph166
@@ -1508,13 +1508,13 @@ bb.z:                                             ; preds = %bb.y, %bb.x, %bb.w
 
 vector.ph185:                                     ; preds = %.lr.ph.i.i.i.i.i50.preheader
   %n.vec186 = and i64 %i.lh, 4611686018427387902  ; 5 uses
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ld, i64 0
   %i.li = shl i64 %n.vec186, 3
   %i.lj = getelementptr i8, ptr %i.kz, i64 %i.li  ; 2 uses
   %i.lk = shl i64 %n.vec186, 3
   %i.ll = sub i64 %i.lc, %i.lk                    ; 2 uses
   %i.lm = mul i64 %n.vec186, -7046029254386353131 ; 2 uses
   %i.ln = add i64 %i.lm, -1606050821391897906
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ld, i64 0
   br label %vector.body187
 
 vector.body187:                                   ; preds = %vector.body187, %vector.ph185

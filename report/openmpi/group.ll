@@ -204,14 +204,14 @@ bb.a:
 
 vector.ph:                                        ; preds = %.preheader101.preheader
   %n.vec = and i32 %i.u, -8                       ; 3 uses
-  %4 = mul i32 %n.vec, %i.i
-  %5 = add i32 %i.d, %4
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.0113, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.0113, i64 0
+  %5 = mul i32 %n.vec, %i.i
+  %6 = add i32 %i.d, %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.v, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.v, %vector.body ]
   %vec.phi167 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.w, %vector.body ]
   %i.v = add <4 x i32> %vec.phi, splat (i32 1)    ; 2 uses
   %i.w = add <4 x i32> %vec.phi167, splat (i32 1) ; 2 uses
@@ -227,7 +227,7 @@ middle.block:                                     ; preds = %vector.body
 
 .preheader101.preheader183:                       ; preds = %.preheader101.preheader, %middle.block
   %.1110.ph = phi i32 [ %.0113, %.preheader101.preheader ], [ %i.y, %middle.block ]
-  %.074109.ph = phi i32 [ %i.d, %.preheader101.preheader ], [ %5, %middle.block ]
+  %.074109.ph = phi i32 [ %i.d, %.preheader101.preheader ], [ %6, %middle.block ]
   br label %.preheader101
 
 .preheader101:                                    ; preds = %.preheader101.preheader183, %.preheader101
@@ -440,14 +440,14 @@ bb.a:
 
 vector.ph:                                        ; preds = %.preheader127.preheader
   %n.vec = and i32 %i.t, -8                       ; 3 uses
-  %4 = mul i32 %n.vec, %i.h
-  %5 = add i32 %i.c, %4
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.0136, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.0136, i64 0
+  %5 = mul i32 %n.vec, %i.h
+  %6 = add i32 %i.c, %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.u, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.u, %vector.body ]
   %vec.phi226 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.v, %vector.body ]
   %i.u = add <4 x i32> %vec.phi, splat (i32 1)    ; 2 uses
   %i.v = add <4 x i32> %vec.phi226, splat (i32 1) ; 2 uses
@@ -463,7 +463,7 @@ middle.block:                                     ; preds = %vector.body
 
 .preheader127.preheader257:                       ; preds = %.preheader127.preheader, %middle.block
   %.1134.ph = phi i32 [ %.0136, %.preheader127.preheader ], [ %i.x, %middle.block ]
-  %.092133.ph = phi i32 [ %i.c, %.preheader127.preheader ], [ %5, %middle.block ]
+  %.092133.ph = phi i32 [ %i.c, %.preheader127.preheader ], [ %6, %middle.block ]
   br label %.preheader127
 
 .preheader127:                                    ; preds = %.preheader127.preheader257, %.preheader127

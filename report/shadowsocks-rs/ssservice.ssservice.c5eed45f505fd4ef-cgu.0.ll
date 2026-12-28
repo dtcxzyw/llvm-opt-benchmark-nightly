@@ -205,13 +205,13 @@ vec.epilog.ph561:                                 ; preds = %vector.main.loop.it
   %vec.epilog.resume.val562 = phi i64 [ %n.vec545, %vec.epilog.iter.check558 ], [ 0, %vector.main.loop.iter.check542 ]
   %bc.merge.rdx563 = phi i1 [ %i.fm, %vec.epilog.iter.check558 ], [ false, %vector.main.loop.iter.check542 ]
   %n.vec564 = and i64 %.val92, -8                 ; 3 uses
-  %3 = getelementptr i8, ptr %.val91, i64 %n.vec564
-  %4 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx563, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx563, i64 0
+  %4 = getelementptr i8, ptr %.val91, i64 %n.vec564
   br label %vec.epilog.vector.body565
 
 vec.epilog.vector.body565:                        ; preds = %vec.epilog.vector.body565, %vec.epilog.ph561
   %index566 = phi i64 [ %vec.epilog.resume.val562, %vec.epilog.ph561 ], [ %index.next570, %vec.epilog.vector.body565 ] ; 2 uses
-  %vec.phi567 = phi <8 x i1> [ %4, %vec.epilog.ph561 ], [ %i.fs, %vec.epilog.vector.body565 ]
+  %vec.phi567 = phi <8 x i1> [ %3, %vec.epilog.ph561 ], [ %i.fs, %vec.epilog.vector.body565 ]
   %next.gep568 = getelementptr i8, ptr %.val91, i64 %index566
   %wide.load569 = load <8 x i8>, ptr %next.gep568, align 1, !alias.scope !65665 ; 3 uses
   %i.fn = icmp ult <8 x i8> %wide.load569, splat (i8 32)
@@ -232,7 +232,7 @@ vec.epilog.middle.block571:                       ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.preheader:                             ; preds = %iter.check557, %vec.epilog.iter.check558, %vec.epilog.middle.block571
   %.sroa.0.08.i.i.ph = phi i1 [ false, %iter.check557 ], [ %i.fm, %vec.epilog.iter.check558 ], [ %i.fv, %vec.epilog.middle.block571 ]
-  %.sroa.02.07.i.i.ph = phi ptr [ %.val91, %iter.check557 ], [ %i.ew, %vec.epilog.iter.check558 ], [ %3, %vec.epilog.middle.block571 ]
+  %.sroa.02.07.i.i.ph = phi ptr [ %.val91, %iter.check557 ], [ %i.ew, %vec.epilog.iter.check558 ], [ %4, %vec.epilog.middle.block571 ]
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader, %bb.l
@@ -374,13 +374,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i1 [ %i.hm, %vec.epilog.iter.check ], [ false, %vector.main.loop.iter.check ]
   %n.vec533 = and i64 %i.gs, -8                   ; 3 uses
-  %5 = getelementptr i8, ptr %i.gr, i64 %n.vec533
-  %6 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %5 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %6 = getelementptr i8, ptr %i.gr, i64 %n.vec533
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index534 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next538, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi535 = phi <8 x i1> [ %6, %vec.epilog.ph ], [ %i.hs, %vec.epilog.vector.body ]
+  %vec.phi535 = phi <8 x i1> [ %5, %vec.epilog.ph ], [ %i.hs, %vec.epilog.vector.body ]
   %next.gep536 = getelementptr i8, ptr %i.gr, i64 %index534
   %wide.load537 = load <8 x i8>, ptr %next.gep536, align 1, !alias.scope !65676 ; 3 uses
   %i.hn = icmp ult <8 x i8> %wide.load537, splat (i8 32)
@@ -401,7 +401,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i110.preheader:                          ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.sroa.0.08.i.i111.ph = phi i1 [ false, %iter.check ], [ %i.hm, %vec.epilog.iter.check ], [ %i.hv, %vec.epilog.middle.block ]
-  %.sroa.02.07.i.i112.ph = phi ptr [ %i.gr, %iter.check ], [ %i.gw, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ]
+  %.sroa.02.07.i.i112.ph = phi ptr [ %i.gr, %iter.check ], [ %i.gw, %vec.epilog.iter.check ], [ %6, %vec.epilog.middle.block ]
   br label %.lr.ph.i.i110
 
 .lr.ph.i.i110:                                    ; preds = %.lr.ph.i.i110.preheader, %bb.s
@@ -804,13 +804,13 @@ vec.epilog.ph489:                                 ; preds = %vector.main.loop.it
   %vec.epilog.resume.val490 = phi i64 [ %n.vec473, %vec.epilog.iter.check486 ], [ 0, %vector.main.loop.iter.check470 ]
   %bc.merge.rdx491 = phi i1 [ %i.fo, %vec.epilog.iter.check486 ], [ false, %vector.main.loop.iter.check470 ]
   %n.vec492 = and i64 %.val92, -8                 ; 3 uses
-  %3 = getelementptr i8, ptr %.val91, i64 %n.vec492
-  %4 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx491, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx491, i64 0
+  %4 = getelementptr i8, ptr %.val91, i64 %n.vec492
   br label %vec.epilog.vector.body493
 
 vec.epilog.vector.body493:                        ; preds = %vec.epilog.vector.body493, %vec.epilog.ph489
   %index494 = phi i64 [ %vec.epilog.resume.val490, %vec.epilog.ph489 ], [ %index.next498, %vec.epilog.vector.body493 ] ; 2 uses
-  %vec.phi495 = phi <8 x i1> [ %4, %vec.epilog.ph489 ], [ %i.fu, %vec.epilog.vector.body493 ]
+  %vec.phi495 = phi <8 x i1> [ %3, %vec.epilog.ph489 ], [ %i.fu, %vec.epilog.vector.body493 ]
   %next.gep496 = getelementptr i8, ptr %.val91, i64 %index494
   %wide.load497 = load <8 x i8>, ptr %next.gep496, align 1, !alias.scope !66673 ; 3 uses
   %i.fp = icmp ult <8 x i8> %wide.load497, splat (i8 32)
@@ -831,7 +831,7 @@ vec.epilog.middle.block499:                       ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.preheader:                             ; preds = %iter.check485, %vec.epilog.iter.check486, %vec.epilog.middle.block499
   %.sroa.0.08.i.i.ph = phi i1 [ false, %iter.check485 ], [ %i.fo, %vec.epilog.iter.check486 ], [ %i.fx, %vec.epilog.middle.block499 ]
-  %.sroa.02.07.i.i.ph = phi ptr [ %.val91, %iter.check485 ], [ %i.ey, %vec.epilog.iter.check486 ], [ %3, %vec.epilog.middle.block499 ]
+  %.sroa.02.07.i.i.ph = phi ptr [ %.val91, %iter.check485 ], [ %i.ey, %vec.epilog.iter.check486 ], [ %4, %vec.epilog.middle.block499 ]
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader, %bb.m
@@ -973,13 +973,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i1 [ %i.ho, %vec.epilog.iter.check ], [ false, %vector.main.loop.iter.check ]
   %n.vec461 = and i64 %i.gu, -8                   ; 3 uses
-  %5 = getelementptr i8, ptr %i.gt, i64 %n.vec461
-  %6 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %5 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %6 = getelementptr i8, ptr %i.gt, i64 %n.vec461
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index462 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next466, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi463 = phi <8 x i1> [ %6, %vec.epilog.ph ], [ %i.hu, %vec.epilog.vector.body ]
+  %vec.phi463 = phi <8 x i1> [ %5, %vec.epilog.ph ], [ %i.hu, %vec.epilog.vector.body ]
   %next.gep464 = getelementptr i8, ptr %i.gt, i64 %index462
   %wide.load465 = load <8 x i8>, ptr %next.gep464, align 1, !alias.scope !66684 ; 3 uses
   %i.hp = icmp ult <8 x i8> %wide.load465, splat (i8 32)
@@ -1000,7 +1000,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i110.preheader:                          ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.sroa.0.08.i.i111.ph = phi i1 [ false, %iter.check ], [ %i.ho, %vec.epilog.iter.check ], [ %i.hx, %vec.epilog.middle.block ]
-  %.sroa.02.07.i.i112.ph = phi ptr [ %i.gt, %iter.check ], [ %i.gy, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ]
+  %.sroa.02.07.i.i112.ph = phi ptr [ %i.gt, %iter.check ], [ %i.gy, %vec.epilog.iter.check ], [ %6, %vec.epilog.middle.block ]
   br label %.lr.ph.i.i110
 
 .lr.ph.i.i110:                                    ; preds = %.lr.ph.i.i110.preheader, %bb.t
@@ -1403,13 +1403,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i1 [ %i.hi, %vec.epilog.iter.check ], [ false, %vector.main.loop.iter.check ]
   %n.vec78 = and i64 %.val116.i.i, -8             ; 3 uses
-  %2 = getelementptr i8, ptr %.val115.i.i, i64 %n.vec78
-  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %2 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %3 = getelementptr i8, ptr %.val115.i.i, i64 %n.vec78
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index79 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next84, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi80 = phi <8 x i1> [ %3, %vec.epilog.ph ], [ %predphi83, %vec.epilog.vector.body ]
+  %vec.phi80 = phi <8 x i1> [ %2, %vec.epilog.ph ], [ %predphi83, %vec.epilog.vector.body ]
   %next.gep81 = getelementptr i8, ptr %.val115.i.i, i64 %index79
   %wide.load82 = load <8 x i8>, ptr %next.gep81, align 1 ; 2 uses
   %i.hj = add <8 x i8> %wide.load82, splat (i8 -127)
@@ -1429,7 +1429,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.i.preheader:                           ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.sroa.01.02.i.i.i.ph = phi i1 [ false, %iter.check ], [ %i.hi, %vec.epilog.iter.check ], [ %i.hp, %vec.epilog.middle.block ]
-  %.sroa.03.01.i.i.i.ph = phi ptr [ %.val115.i.i, %iter.check ], [ %i.gw, %vec.epilog.iter.check ], [ %2, %vec.epilog.middle.block ]
+  %.sroa.03.01.i.i.i.ph = phi ptr [ %.val115.i.i, %iter.check ], [ %i.gw, %vec.epilog.iter.check ], [ %3, %vec.epilog.middle.block ]
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader, %bb.ag
@@ -1832,13 +1832,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i1 [ %i.gp, %vec.epilog.iter.check ], [ false, %vector.main.loop.iter.check ]
   %n.vec173 = and i64 %.val35.i.i.i.i, -8         ; 3 uses
-  %3 = getelementptr i8, ptr %.val.i.i.i.i4, i64 %n.vec173
-  %4 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %4 = getelementptr i8, ptr %.val.i.i.i.i4, i64 %n.vec173
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index174 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next178, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi175 = phi <8 x i1> [ %4, %vec.epilog.ph ], [ %i.gv, %vec.epilog.vector.body ]
+  %vec.phi175 = phi <8 x i1> [ %3, %vec.epilog.ph ], [ %i.gv, %vec.epilog.vector.body ]
   %next.gep176 = getelementptr i8, ptr %.val.i.i.i.i4, i64 %index174
   %wide.load177 = load <8 x i8>, ptr %next.gep176, align 1, !alias.scope !76236, !noalias !76237 ; 3 uses
   %i.gq = icmp ult <8 x i8> %wide.load177, splat (i8 32)
@@ -1859,7 +1859,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.i.i.i.i.i.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.sroa.0.08.i.i.i.i.i.i.i.ph = phi i1 [ false, %iter.check ], [ %i.gp, %vec.epilog.iter.check ], [ %i.gy, %vec.epilog.middle.block ]
-  %.sroa.02.07.i.i.i.i.i.i.i.ph = phi ptr [ %.val.i.i.i.i4, %iter.check ], [ %i.fz, %vec.epilog.iter.check ], [ %3, %vec.epilog.middle.block ]
+  %.sroa.02.07.i.i.i.i.i.i.i.ph = phi ptr [ %.val.i.i.i.i4, %iter.check ], [ %i.fz, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ]
   br label %.lr.ph.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader, %bb.aj
@@ -2250,13 +2250,13 @@ vec.epilog.ph201:                                 ; preds = %vector.main.loop.it
   %vec.epilog.resume.val202 = phi i64 [ %n.vec185, %vec.epilog.iter.check198 ], [ 0, %vector.main.loop.iter.check182 ]
   %bc.merge.rdx203 = phi i1 [ %i.ja, %vec.epilog.iter.check198 ], [ false, %vector.main.loop.iter.check182 ]
   %n.vec204 = and i64 %.sroa.9201.0.copyload.i, -8 ; 3 uses
-  %5 = getelementptr i8, ptr %.sroa.6200.0.copyload.i, i64 %n.vec204
-  %6 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx203, i64 0
+  %5 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx203, i64 0
+  %6 = getelementptr i8, ptr %.sroa.6200.0.copyload.i, i64 %n.vec204
   br label %vec.epilog.vector.body205
 
 vec.epilog.vector.body205:                        ; preds = %vec.epilog.vector.body205, %vec.epilog.ph201
   %index206 = phi i64 [ %vec.epilog.resume.val202, %vec.epilog.ph201 ], [ %index.next210, %vec.epilog.vector.body205 ] ; 2 uses
-  %vec.phi207 = phi <8 x i1> [ %6, %vec.epilog.ph201 ], [ %i.jg, %vec.epilog.vector.body205 ]
+  %vec.phi207 = phi <8 x i1> [ %5, %vec.epilog.ph201 ], [ %i.jg, %vec.epilog.vector.body205 ]
   %next.gep208 = getelementptr i8, ptr %.sroa.6200.0.copyload.i, i64 %index206
   %wide.load209 = load <8 x i8>, ptr %next.gep208, align 1, !alias.scope !76261, !noalias !76195 ; 3 uses
   %i.jb = icmp ult <8 x i8> %wide.load209, splat (i8 32)
@@ -2277,7 +2277,7 @@ vec.epilog.middle.block211:                       ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.i.preheader:                           ; preds = %iter.check197, %vec.epilog.iter.check198, %vec.epilog.middle.block211
   %.sroa.0.08.i.i.i.ph = phi i1 [ false, %iter.check197 ], [ %i.ja, %vec.epilog.iter.check198 ], [ %i.jj, %vec.epilog.middle.block211 ]
-  %.sroa.02.07.i.i.i.ph = phi ptr [ %.sroa.6200.0.copyload.i, %iter.check197 ], [ %i.ik, %vec.epilog.iter.check198 ], [ %5, %vec.epilog.middle.block211 ]
+  %.sroa.02.07.i.i.i.ph = phi ptr [ %.sroa.6200.0.copyload.i, %iter.check197 ], [ %i.ik, %vec.epilog.iter.check198 ], [ %6, %vec.epilog.middle.block211 ]
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader, %bb.ay
@@ -2680,13 +2680,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i1 [ %i.kc, %vec.epilog.iter.check ], [ false, %vector.main.loop.iter.check ]
   %n.vec649 = and i64 %.val134.i.i, -8            ; 3 uses
-  %2 = getelementptr i8, ptr %.val133.i.i, i64 %n.vec649
-  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %2 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %3 = getelementptr i8, ptr %.val133.i.i, i64 %n.vec649
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index650 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next655, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi651 = phi <8 x i1> [ %3, %vec.epilog.ph ], [ %predphi654, %vec.epilog.vector.body ]
+  %vec.phi651 = phi <8 x i1> [ %2, %vec.epilog.ph ], [ %predphi654, %vec.epilog.vector.body ]
   %next.gep652 = getelementptr i8, ptr %.val133.i.i, i64 %index650
   %wide.load653 = load <8 x i8>, ptr %next.gep652, align 1, !noalias !83710 ; 2 uses
   %i.kd = add <8 x i8> %wide.load653, splat (i8 -127)
@@ -2706,7 +2706,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.i.preheader:                           ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.sroa.01.02.i.i.i.ph = phi i1 [ false, %iter.check ], [ %i.kc, %vec.epilog.iter.check ], [ %i.kj, %vec.epilog.middle.block ]
-  %.sroa.03.01.i.i.i.ph = phi ptr [ %.val133.i.i, %iter.check ], [ %i.jq, %vec.epilog.iter.check ], [ %2, %vec.epilog.middle.block ]
+  %.sroa.03.01.i.i.i.ph = phi ptr [ %.val133.i.i, %iter.check ], [ %i.jq, %vec.epilog.iter.check ], [ %3, %vec.epilog.middle.block ]
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader, %bb.r

@@ -205,23 +205,23 @@ _RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceEr
 
 vector.ph:                                        ; preds = %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph
   %n.vec = and i64 %i.y, 576460752303423484       ; 4 uses
-  %5 = shl nuw nsw i64 %n.vec, 3                  ; 2 uses
-  %6 = add i64 %.promoted78, %5                   ; 2 uses
-  %7 = getelementptr i8, ptr %i.e, i64 %5         ; 2 uses
-  %i.z = shl i64 %n.vec, 6
-  %8 = sub i64 %.sroa.023.0, %i.z                 ; 2 uses
-  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted80, i64 0
-  %10 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.d, i64 0
-  %11 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted71, i64 0
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted80, i64 0
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.d, i64 0
+  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted71, i64 0
+  %i.z = shl nuw nsw i64 %n.vec, 3                ; 2 uses
+  %8 = add i64 %.promoted78, %i.z                 ; 2 uses
+  %9 = getelementptr i8, ptr %i.e, i64 %i.z       ; 2 uses
+  %10 = shl i64 %n.vec, 6
+  %11 = sub i64 %.sroa.023.0, %10                 ; 2 uses
   br label %vector.body, !dbg !9604
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %9, %vector.ph ], [ %i.ae, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %5, %vector.ph ], [ %i.ae, %vector.body ]
   %vec.phi123 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.af, %vector.body ]
-  %vec.phi124 = phi <2 x i64> [ %10, %vector.ph ], [ %i.ai, %vector.body ]
+  %vec.phi124 = phi <2 x i64> [ %6, %vector.ph ], [ %i.ai, %vector.body ]
   %vec.phi125 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.aj, %vector.body ]
-  %vec.phi126 = phi <2 x i64> [ %11, %vector.ph ], [ %i.ag, %vector.body ]
+  %vec.phi126 = phi <2 x i64> [ %7, %vector.ph ], [ %i.ag, %vector.body ]
   %vec.phi127 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.ah, %vector.body ]
   %i.aa = shl i64 %index, 3
   %next.gep = getelementptr i8, ptr %i.e, i64 %i.aa ; 2 uses
@@ -252,10 +252,10 @@ middle.block:                                     ; preds = %vector.body
 
 _RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.preheader: ; preds = %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph, %middle.block
   %.ph = phi i64 [ %.promoted80, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %i.al, %middle.block ]
-  %.ph135 = phi i64 [ %.promoted78, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %6, %middle.block ]
-  %.sroa.0.074.ph = phi ptr [ %i.e, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %7, %middle.block ]
+  %.ph135 = phi i64 [ %.promoted78, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %8, %middle.block ]
+  %.sroa.0.074.ph = phi ptr [ %i.e, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %9, %middle.block ]
   %.sroa.14.073.ph = phi i64 [ %i.d, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %i.am, %middle.block ]
-  %.sroa.023.172.ph = phi i64 [ %.sroa.023.0, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %8, %middle.block ]
+  %.sroa.023.172.ph = phi i64 [ %.sroa.023.0, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %11, %middle.block ]
   %.ph136 = phi i64 [ %.promoted71, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50.lr.ph ], [ %i.an, %middle.block ]
   br label %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50, !dbg !9604
 
@@ -335,12 +335,12 @@ _RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceEr
   br i1 %i.ci, label %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50, label %..loopexit_crit_edge, !dbg !9604, !llvm.loop !9504
 
 ..loopexit_crit_edge:                             ; preds = %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50, %middle.block
-  %.lcssa115 = phi i64 [ %6, %middle.block ], [ %i.cb, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9644
+  %.lcssa115 = phi i64 [ %8, %middle.block ], [ %i.cb, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9644
   %.lcssa114 = phi i64 [ %i.al, %middle.block ], [ %i.cd, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9608
   %.lcssa113 = phi i64 [ %i.an, %middle.block ], [ %i.ce, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9609
-  %.lcssa112 = phi i64 [ %8, %middle.block ], [ %i.cf, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9645
+  %.lcssa112 = phi i64 [ %11, %middle.block ], [ %i.cf, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9645
   %.lcssa111 = phi i64 [ %i.am, %middle.block ], [ %i.cg, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9610
-  %.lcssa = phi ptr [ %7, %middle.block ], [ %i.ch, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9646
+  %.lcssa = phi ptr [ %9, %middle.block ], [ %i.ch, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCs8774dFTUdNv_12polars_arrow.exit50 ], !dbg !9646
   store i64 %.lcssa115, ptr %i.p, align 8, !dbg !9647
   store i64 %.lcssa114, ptr %i.s, align 8, !dbg !9608
   br label %.loopexit.sink.split, !dbg !9604

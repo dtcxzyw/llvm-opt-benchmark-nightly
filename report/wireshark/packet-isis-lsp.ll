@@ -204,14 +204,14 @@ vector.ph:                                        ; preds = %vector.scevcheck
   %i.m = icmp eq i32 %i.l, 0
   %i.n = select i1 %i.m, i32 8, i32 %i.l
   %n.vec = sub nsw i32 %i.i, %i.n                 ; 2 uses
-  %6 = mul i32 %n.vec, -12
-  %7 = add i32 %5, %6
-  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %3, i64 0
+  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %3, i64 0
+  %7 = mul i32 %n.vec, -12
+  %8 = add i32 %5, %7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %8, %vector.ph ], [ %i.o, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.o, %vector.body ]
   %vec.phi159 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.p, %vector.body ]
   %i.o = add <4 x i32> %vec.phi, splat (i32 12)   ; 2 uses
   %i.p = add <4 x i32> %vec.phi159, splat (i32 12) ; 2 uses
@@ -226,7 +226,7 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %vector.scevcheck, %.lr.ph156, %middle.block
   %.07889.us155.ph = phi i32 [ %3, %vector.scevcheck ], [ %3, %.lr.ph156 ], [ %i.r, %middle.block ]
-  %.07792.us154.ph = phi i32 [ %5, %vector.scevcheck ], [ %5, %.lr.ph156 ], [ %7, %middle.block ]
+  %.07792.us154.ph = phi i32 [ %5, %vector.scevcheck ], [ %5, %.lr.ph156 ], [ %8, %middle.block ]
   br label %scalar.ph
 
 .lr.ph.split.us:                                  ; preds = %scalar.ph

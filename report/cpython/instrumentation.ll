@@ -205,10 +205,10 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %i.p, 4294967288               ; 4 uses
+  %2 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.m, i64 0
   %i.q = getelementptr i8, ptr %i.k, i64 %n.vec
   %i.r = trunc nuw i64 %n.vec to i32
   %i.s = or disjoint i32 %i.r, 2
-  %2 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.m, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -319,10 +319,10 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.preheader
   %n.vec = and i64 %i.aa, 4294967288              ; 4 uses
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.x, i64 0
   %i.ab = getelementptr i8, ptr %i.v, i64 %n.vec
   %i.ac = trunc nuw i64 %n.vec to i32
   %i.ad = or disjoint i32 %i.ac, 2
-  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.x, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -411,10 +411,10 @@ _Py_Instrumentation_GetLine.exit:                 ; preds = %get_line_delta.exit
 
 vector.ph139:                                     ; preds = %.lr.ph.i.i105.preheader
   %n.vec140 = and i64 %i.bp, 4294967288           ; 4 uses
+  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.bn, i64 0
   %i.bq = getelementptr i8, ptr %i.bl, i64 %n.vec140
   %i.br = trunc nuw i64 %n.vec140 to i32
   %i.bs = or disjoint i32 %i.br, 2
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.bn, i64 0
   br label %vector.body141
 
 vector.body141:                                   ; preds = %vector.body141, %vector.ph139
@@ -817,10 +817,10 @@ bb.co:                                            ; preds = %bb.cn, %bb.cm, %bb.
 
 vector.ph:                                        ; preds = %.lr.ph.i150.i.i.preheader
   %n.vec = and i64 %i.xa, 4294967288              ; 4 uses
+  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.wx, i64 0
   %i.xb = getelementptr i8, ptr %i.wv, i64 %n.vec
   %i.xc = trunc nuw i64 %n.vec to i32
   %i.xd = or disjoint i32 %i.xc, 2
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.wx, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1137,10 +1137,10 @@ _Py_GetBaseCodeUnit.exit201.i.i:                  ; preds = %_Py_GetBaseCodeUnit
 
 vector.ph506:                                     ; preds = %.lr.ph.i203.i.i.preheader
   %n.vec507 = and i64 %i.acq, 4294967288          ; 4 uses
+  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.acn, i64 0
   %i.acr = getelementptr i8, ptr %i.acl, i64 %n.vec507
   %i.acs = trunc nuw i64 %n.vec507 to i32
   %i.act = or disjoint i32 %i.acs, 2
-  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.acn, i64 0
   br label %vector.body508
 
 vector.body508:                                   ; preds = %vector.body508, %vector.ph506

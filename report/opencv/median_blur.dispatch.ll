@@ -205,7 +205,6 @@ vector.memcheck1781:                              ; preds = %.preheader446.prehe
   br i1 %i.kdz, label %.preheader446.i.preheader, label %vector.ph1785
 
 vector.ph1785:                                    ; preds = %vector.memcheck1781
-  %31 = getelementptr i8, ptr %i.ksl, i64 %i.kco
   %i.kso = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 7, i32 poison, i32 poison, i32 poison>
   %i.ksp = shufflevector <4 x i16> %i.kso, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
   %i.ksq = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 6, i32 poison, i32 poison, i32 poison>
@@ -232,6 +231,7 @@ vector.ph1785:                                    ; preds = %vector.memcheck1781
   %i.ktl = shufflevector <8 x i16> %i.ksm, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 1, i32 9, i32 10, i32 11>
   %i.ktm = shufflevector <8 x i16> %i.ksm, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
   %i.ktn = shufflevector <4 x i16> %i.ktm, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %31 = getelementptr i8, ptr %i.ksl, i64 %i.kco
   br label %vector.body1787
 
 vector.body1787:                                  ; preds = %vector.body1787, %vector.ph1785

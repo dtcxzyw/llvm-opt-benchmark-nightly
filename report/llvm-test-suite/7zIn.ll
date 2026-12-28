@@ -205,9 +205,9 @@ vector.memcheck:                                  ; preds = %vector.scevcheck
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i32 %i.dd, 2147483644              ; 3 uses
-  %16 = add i32 %.053118, %n.vec
   %i.dt = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted, i64 0
   %i.du = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.050119, i64 0
+  %16 = add i32 %.053118, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

@@ -205,16 +205,16 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i1 [ %i.ek, %vec.epilog.iter.check ], [ true, %vector.main.loop.iter.check ]
   %bc.merge.rdx211 = phi i1 [ %i.em, %vec.epilog.iter.check ], [ true, %vector.main.loop.iter.check ]
   %n.vec212 = and i64 %i.ae, 1152921504606846968  ; 3 uses
-  %3 = shl i64 %n.vec212, 5
-  %4 = getelementptr i8, ptr %1, i64 %3
-  %5 = insertelement <8 x i1> <i1 poison, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true>, i1 %bc.merge.rdx, i64 0
-  %6 = insertelement <8 x i1> <i1 poison, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true>, i1 %bc.merge.rdx211, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true>, i1 %bc.merge.rdx, i64 0
+  %4 = insertelement <8 x i1> <i1 poison, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true>, i1 %bc.merge.rdx211, i64 0
+  %5 = shl i64 %n.vec212, 5
+  %6 = getelementptr i8, ptr %1, i64 %5
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index213 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next224, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi214 = phi <8 x i1> [ %5, %vec.epilog.ph ], [ %i.fm, %vec.epilog.vector.body ]
-  %vec.phi215 = phi <8 x i1> [ %6, %vec.epilog.ph ], [ %i.fo, %vec.epilog.vector.body ]
+  %vec.phi214 = phi <8 x i1> [ %3, %vec.epilog.ph ], [ %i.fm, %vec.epilog.vector.body ]
+  %vec.phi215 = phi <8 x i1> [ %4, %vec.epilog.ph ], [ %i.fo, %vec.epilog.vector.body ]
   %i.en = shl i64 %index213, 5                    ; 8 uses
   %next.gep216 = getelementptr i8, ptr %1, i64 %i.en
   %i.eo = getelementptr i8, ptr %1, i64 %i.en
@@ -266,7 +266,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 .lr.ph.preheader:                                 ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.sroa.0.0148.ph = phi i1 [ true, %iter.check ], [ %i.ek, %vec.epilog.iter.check ], [ %i.fr, %vec.epilog.middle.block ]
   %.sroa.02.0147.ph = phi i1 [ true, %iter.check ], [ %i.em, %vec.epilog.iter.check ], [ %i.ft, %vec.epilog.middle.block ]
-  %.sroa.015.0146.ph = phi ptr [ %1, %iter.check ], [ %i.ah, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ]
+  %.sroa.015.0146.ph = phi ptr [ %1, %iter.check ], [ %i.ah, %vec.epilog.iter.check ], [ %6, %vec.epilog.middle.block ]
   br label %.lr.ph, !dbg !24826
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph

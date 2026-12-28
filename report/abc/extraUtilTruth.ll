@@ -205,9 +205,6 @@ bb.g:                                             ; preds = %bb.f
 
 vector.ph:                                        ; preds = %.lr.ph96
   %n.vec = and i64 %i.am, 8589934588              ; 4 uses
-  %3 = trunc i64 %n.vec to i32
-  %4 = shl nuw nsw i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %0, i64 %4
   %i.an = insertelement <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, i16 %.promoted113, i64 0
   %i.ao = insertelement <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, i16 %.promoted111, i64 0
   %i.ap = shufflevector <8 x i16> %i.aj, <8 x i16> poison, <4 x i32> <i32 7, i32 poison, i32 poison, i32 poison>
@@ -223,6 +220,9 @@ vector.ph:                                        ; preds = %.lr.ph96
   %i.az = shufflevector <8 x i16> %i.aj, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 1, i32 9, i32 10, i32 11>
   %i.ba = shufflevector <8 x i16> %i.aj, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
   %i.bb = shufflevector <4 x i16> %i.ba, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %3 = trunc i64 %n.vec to i32
+  %4 = shl nuw nsw i64 %n.vec, 3
+  %5 = getelementptr i8, ptr %0, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

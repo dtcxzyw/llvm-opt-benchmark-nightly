@@ -206,14 +206,14 @@ bb.lc:                                            ; preds = %.lr.ph1436
 
 vector.ph:                                        ; preds = %.lr.ph1448.preheader
   %n.vec = and i64 %i.arc, 2147483640             ; 2 uses
-  %4 = and i64 %i.arc, 7
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.7780, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.7780, i64 0
+  %5 = and i64 %i.arc, 7
   %invariant.gep = getelementptr i8, ptr %.29, i64 %i.arc
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %5, %vector.ph ], [ %i.ark, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.ark, %vector.body ]
   %vec.phi2151 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.arl, %vector.body ]
   %i.ard = xor i64 %index, -1
   %gep = getelementptr i8, ptr %invariant.gep, i64 %i.ard ; 2 uses
@@ -240,7 +240,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %sqlite3RecordErrorOffsetOfExpr.exit, label %.lr.ph1448.preheader2175
 
 .lr.ph1448.preheader2175:                         ; preds = %.lr.ph1448.preheader, %middle.block
-  %indvars.iv1527.ph = phi i64 [ %i.arc, %.lr.ph1448.preheader ], [ %4, %middle.block ]
+  %indvars.iv1527.ph = phi i64 [ %i.arc, %.lr.ph1448.preheader ], [ %5, %middle.block ]
   %.87811446.ph = phi i32 [ %.7780, %.lr.ph1448.preheader ], [ %i.arn, %middle.block ]
   br label %.lr.ph1448
 
@@ -643,13 +643,13 @@ bb.by:                                            ; preds = %bb.bx
 
 vector.ph:                                        ; preds = %.lr.ph804
   %n.vec = and i64 %i.ny, 32760                   ; 2 uses
-  %8 = and i64 %i.ny, 7
-  %9 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.ns, i64 0
+  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.ns, i64 0
+  %9 = and i64 %i.ny, 7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %9, %vector.ph ], [ %i.pm, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %8, %vector.ph ], [ %i.pm, %vector.body ]
   %vec.phi1013 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.pn, %vector.body ]
   %i.nz = sub i64 %i.ny, %index                   ; 8 uses
   %i.oa = getelementptr [16 x i8], ptr %i.nx, i64 %i.nz
@@ -703,7 +703,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit785, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph804, %middle.block
-  %indvars.iv831.ph = phi i64 [ %i.ny, %.lr.ph804 ], [ %8, %middle.block ]
+  %indvars.iv831.ph = phi i64 [ %i.ny, %.lr.ph804 ], [ %9, %middle.block ]
   %.4562802.ph = phi i32 [ %i.ns, %.lr.ph804 ], [ %i.pp, %middle.block ]
   br label %scalar.ph
 

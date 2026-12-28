@@ -202,18 +202,18 @@ vector.ph:                                        ; preds = %.lr.ph.preheader
   %i.q = icmp eq i64 %i.p, 0
   %i.r = select i1 %i.q, i64 8, i64 %i.p
   %n.vec = sub nsw i64 %i.m, %i.r                 ; 3 uses
-  %2 = trunc nsw i64 %n.vec to i32
-  %3 = mul nsw i64 %n.vec, 24
-  %4 = getelementptr i8, ptr %.val31, i64 %3
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.039, i64 0
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.01938, i64 0
+  %2 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.039, i64 0
+  %3 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.01938, i64 0
+  %4 = trunc nsw i64 %n.vec to i32
+  %5 = mul nsw i64 %n.vec, 24
+  %6 = getelementptr i8, ptr %.val31, i64 %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %5, %vector.ph ], [ %i.bk, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %2, %vector.ph ], [ %i.bk, %vector.body ]
   %vec.phi47 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.bl, %vector.body ]
-  %vec.phi48 = phi <4 x i32> [ %6, %vector.ph ], [ %i.bc, %vector.body ]
+  %vec.phi48 = phi <4 x i32> [ %3, %vector.ph ], [ %i.bc, %vector.body ]
   %vec.phi49 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.bd, %vector.body ]
   %i.s = mul i64 %index, 24                       ; 8 uses
   %next.gep = getelementptr i8, ptr %.val31, i64 %i.s
@@ -276,8 +276,8 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph.preheader60:                               ; preds = %.lr.ph.preheader, %middle.block
   %.135.ph = phi i32 [ %.039, %.lr.ph.preheader ], [ %i.bn, %middle.block ]
   %.12034.ph = phi i32 [ %.01938, %.lr.ph.preheader ], [ %i.bo, %middle.block ]
-  %.02333.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %2, %middle.block ]
-  %.02532.ph = phi ptr [ %.val31, %.lr.ph.preheader ], [ %4, %middle.block ]
+  %.02333.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %4, %middle.block ]
+  %.02532.ph = phi ptr [ %.val31, %.lr.ph.preheader ], [ %6, %middle.block ]
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader60, %.lr.ph
@@ -476,18 +476,18 @@ vector.ph:                                        ; preds = %.lr.ph.preheader.i
   %i.bi = icmp eq i64 %i.bh, 0
   %i.bj = select i1 %i.bi, i64 8, i64 %i.bh
   %n.vec = sub nsw i64 %i.be, %i.bj               ; 3 uses
-  %7 = trunc nsw i64 %n.vec to i32
-  %8 = mul nsw i64 %n.vec, 24
-  %9 = getelementptr i8, ptr %.val31.i, i64 %8
-  %10 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.039.i, i64 0
-  %11 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.01938.i, i64 0
+  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.039.i, i64 0
+  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.01938.i, i64 0
+  %9 = trunc nsw i64 %n.vec to i32
+  %10 = mul nsw i64 %n.vec, 24
+  %11 = getelementptr i8, ptr %.val31.i, i64 %10
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %10, %vector.ph ], [ %i.dc, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %7, %vector.ph ], [ %i.dc, %vector.body ]
   %vec.phi68 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.dd, %vector.body ]
-  %vec.phi69 = phi <4 x i32> [ %11, %vector.ph ], [ %i.cu, %vector.body ]
+  %vec.phi69 = phi <4 x i32> [ %8, %vector.ph ], [ %i.cu, %vector.body ]
   %vec.phi70 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.cv, %vector.body ]
   %i.bk = mul i64 %index, 24                      ; 8 uses
   %next.gep = getelementptr i8, ptr %.val31.i, i64 %i.bk
@@ -550,8 +550,8 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i, %middle.block
   %.135.i.ph = phi i32 [ %.039.i, %.lr.ph.preheader.i ], [ %i.df, %middle.block ]
   %.12034.i.ph = phi i32 [ %.01938.i, %.lr.ph.preheader.i ], [ %i.dg, %middle.block ]
-  %.02333.i.ph = phi i32 [ 0, %.lr.ph.preheader.i ], [ %7, %middle.block ]
-  %.02532.i.ph = phi ptr [ %.val31.i, %.lr.ph.preheader.i ], [ %9, %middle.block ]
+  %.02333.i.ph = phi i32 [ 0, %.lr.ph.preheader.i ], [ %9, %middle.block ]
+  %.02532.i.ph = phi ptr [ %.val31.i, %.lr.ph.preheader.i ], [ %11, %middle.block ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i

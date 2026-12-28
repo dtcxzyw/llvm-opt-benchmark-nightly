@@ -205,13 +205,13 @@ bb.p:                                             ; preds = %bb.o
 
 vector.ph:                                        ; preds = %.lr.ph60.i.preheader
   %n.vec = and i64 %i.bs, -4                      ; 3 uses
-  %6 = getelementptr i8, ptr %.3.i, i64 %n.vec
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.232.i, i64 0
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.232.i, i64 0
+  %7 = getelementptr i8, ptr %.3.i, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %7, %vector.ph ], [ %i.ci, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %6, %vector.ph ], [ %i.ci, %vector.body ]
   %vec.phi114 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.cj, %vector.body ]
   %next.gep = getelementptr i8, ptr %.3.i, i64 %index ; 2 uses
   %i.bt = getelementptr i8, ptr %next.gep, i64 2
@@ -244,7 +244,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %utf8_count_codepoints.exit, label %.lr.ph60.i.preheader116
 
 .lr.ph60.i.preheader116:                          ; preds = %.lr.ph60.i.preheader, %middle.block
-  %.458.i.ph = phi ptr [ %.3.i, %.lr.ph60.i.preheader ], [ %6, %middle.block ]
+  %.458.i.ph = phi ptr [ %.3.i, %.lr.ph60.i.preheader ], [ %7, %middle.block ]
   %.33357.i.ph = phi i64 [ %.232.i, %.lr.ph60.i.preheader ], [ %i.cl, %middle.block ]
   br label %.lr.ph60.i
 
@@ -647,8 +647,8 @@ bb.ar:                                            ; preds = %bb.y
 
 vector.ph149:                                     ; preds = %bb.ar
   %n.vec150 = and i64 %i.eo, -4                   ; 2 uses
-  %6 = and i64 %i.eo, 3
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.es, i64 0
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.es, i64 0
+  %7 = and i64 %i.eo, 3
   %broadcast.splatinsert151 = insertelement <2 x i16> poison, i16 %i.ep, i64 0
   %broadcast.splat152 = shufflevector <2 x i16> %broadcast.splatinsert151, <2 x i16> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert153 = insertelement <2 x i64> poison, i64 %i.eo, i64 0
@@ -663,7 +663,7 @@ vector.body155:                                   ; preds = %vector.body155, %ve
   %vec.phi159 = phi <2 x i1> [ zeroinitializer, %vector.ph149 ], [ %i.fk, %vector.body155 ]
   %vec.phi160 = phi <2 x i1> [ zeroinitializer, %vector.ph149 ], [ %i.fl, %vector.body155 ]
   %vec.ind161 = phi <2 x i64> [ %i.et, %vector.ph149 ], [ %vec.ind.next168, %vector.body155 ] ; 3 uses
-  %vec.phi162 = phi <2 x i64> [ %7, %vector.ph149 ], [ %i.fe, %vector.body155 ]
+  %vec.phi162 = phi <2 x i64> [ %6, %vector.ph149 ], [ %i.fe, %vector.body155 ]
   %vec.phi163 = phi <2 x i64> [ zeroinitializer, %vector.ph149 ], [ %i.ff, %vector.body155 ]
   %step.add = add nsw <2 x i64> %vec.ind161, splat (i64 -2)
   %i.eu = sub i64 %i.eo, %index156
@@ -709,7 +709,7 @@ middle.block169:                                  ; preds = %vector.body155
 
 .lr.ph.i71.preheader:                             ; preds = %bb.ar, %middle.block169
   %.060.i.ph = phi i64 [ %i.eo, %bb.ar ], [ %rdx.select, %middle.block169 ]
-  %.04759.i.ph = phi i64 [ %i.eo, %bb.ar ], [ %6, %middle.block169 ]
+  %.04759.i.ph = phi i64 [ %i.eo, %bb.ar ], [ %7, %middle.block169 ]
   %.04958.i.ph = phi i64 [ %i.es, %bb.ar ], [ %i.fq, %middle.block169 ]
   br label %.lr.ph.i71
 

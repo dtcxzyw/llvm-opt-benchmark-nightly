@@ -205,14 +205,14 @@ bb.q:                                             ; preds = %bb.p
 
 vector.ph:                                        ; preds = %.peel.next243
   %n.vec = and i32 %i.bz, 2147483644              ; 3 uses
-  %2 = mul i32 %n.vec, 3
-  %3 = or disjoint i32 %spec.select126, %2
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.05.0.lcssa.i.i144.peel, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.05.0.lcssa.i.i144.peel, i64 0
+  %3 = mul i32 %n.vec, 3
+  %4 = or disjoint i32 %spec.select126, %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.ca, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.ca, %vector.body ]
   %vec.phi260 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.cb, %vector.body ]
   %i.ca = add <2 x i64> %vec.phi, splat (i64 4)   ; 2 uses
   %i.cb = add <2 x i64> %vec.phi260, splat (i64 4) ; 2 uses
@@ -227,7 +227,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.peel.next243, %middle.block
-  %.0104235.ph = phi i32 [ %spec.select126, %.peel.next243 ], [ %3, %middle.block ]
+  %.0104235.ph = phi i32 [ %spec.select126, %.peel.next243 ], [ %4, %middle.block ]
   %.sroa.0186.8234.ph = phi i64 [ %.sroa.05.0.lcssa.i.i144.peel, %.peel.next243 ], [ %i.cd, %middle.block ]
   br label %scalar.ph
 
@@ -630,14 +630,14 @@ bb.q:                                             ; preds = %bb.p
 
 vector.ph:                                        ; preds = %.peel.next236
   %n.vec = and i32 %i.cc, 2147483644              ; 3 uses
-  %2 = mul i32 %n.vec, 3
-  %3 = or disjoint i32 %spec.select126, %2
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.06.0.lcssa.i.i.i.i.i.i141.peel, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.06.0.lcssa.i.i.i.i.i.i141.peel, i64 0
+  %3 = mul i32 %n.vec, 3
+  %4 = or disjoint i32 %spec.select126, %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.cd, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.cd, %vector.body ]
   %vec.phi253 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.ce, %vector.body ]
   %i.cd = add <2 x i64> %vec.phi, splat (i64 4)   ; 2 uses
   %i.ce = add <2 x i64> %vec.phi253, splat (i64 4) ; 2 uses
@@ -652,7 +652,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.peel.next236, %middle.block
-  %.0104228.ph = phi i32 [ %spec.select126, %.peel.next236 ], [ %3, %middle.block ]
+  %.0104228.ph = phi i32 [ %spec.select126, %.peel.next236 ], [ %4, %middle.block ]
   %.sroa.0179.8227.ph = phi i64 [ %.sroa.06.0.lcssa.i.i.i.i.i.i141.peel, %.peel.next236 ], [ %i.cg, %middle.block ]
   br label %scalar.ph
 

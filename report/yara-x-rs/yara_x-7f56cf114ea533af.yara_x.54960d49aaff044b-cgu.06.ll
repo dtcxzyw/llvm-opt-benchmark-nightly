@@ -205,13 +205,13 @@ bb.kg:                                            ; preds = %bb.kf
 
 vector.ph:                                        ; preds = %.lr.ph.i113.preheader
   %n.vec = and i64 %i.any, 65532                  ; 3 uses
-  %2 = getelementptr i8, ptr %.val, i64 %n.vec
-  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.any, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.any, i64 0
+  %3 = getelementptr i8, ptr %.val, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %3, %vector.ph ], [ %i.aog, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.aog, %vector.body ]
   %vec.phi1456 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.aoh, %vector.body ]
   %next.gep = getelementptr i8, ptr %.val, i64 %index ; 2 uses
   %i.aob = getelementptr i8, ptr %next.gep, i64 2
@@ -235,7 +235,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i113.preheader1463:                        ; preds = %.lr.ph.i113.preheader, %middle.block
   %.sroa.0.05.i.ph = phi i64 [ %i.any, %.lr.ph.i113.preheader ], [ %i.aoj, %middle.block ]
-  %.sroa.02.04.i.ph = phi ptr [ %.val, %.lr.ph.i113.preheader ], [ %2, %middle.block ]
+  %.sroa.02.04.i.ph = phi ptr [ %.val, %.lr.ph.i113.preheader ], [ %3, %middle.block ]
   br label %.lr.ph.i113
 
 .lr.ph.i113:                                      ; preds = %.lr.ph.i113.preheader1463, %.lr.ph.i113

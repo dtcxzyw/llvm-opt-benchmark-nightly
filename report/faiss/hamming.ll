@@ -205,10 +205,10 @@ bb.b:                                             ; preds = %.split
 
 vector.ph166:                                     ; preds = %.lr.ph.i
   %n.vec167 = and i64 %i.i, -4                    ; 4 uses
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i, i64 0
   %i.j = shl i64 %n.vec167, 3
   %i.k = getelementptr i8, ptr %i.d, i64 %i.j
   %i.l = add i64 %i.e, %n.vec167
-  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i, i64 0
   %broadcast.splatinsert168 = insertelement <2 x i64> poison, i64 %i.g, i64 0
   %broadcast.splat169 = shufflevector <2 x i64> %broadcast.splatinsert168, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body172
@@ -298,10 +298,10 @@ bb.c:                                             ; preds = %.split
 
 vector.ph139:                                     ; preds = %.lr.ph.i35
   %n.vec140 = and i64 %i.ao, -4                   ; 4 uses
+  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i29, i64 0
   %i.ap = shl i64 %n.vec140, 4
   %i.aq = getelementptr i8, ptr %i.aj, i64 %i.ap
   %i.ar = add i64 %i.ak, %n.vec140
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i29, i64 0
   %broadcast.splat142 = shufflevector <2 x i64> %i.am, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splat144 = shufflevector <2 x i64> %i.am, <2 x i64> poison, <2 x i32> <i32 1, i32 1> ; 2 uses
   br label %vector.body147
@@ -405,10 +405,10 @@ bb.d:                                             ; preds = %.split
 
 vector.ph110:                                     ; preds = %.lr.ph.i51
   %n.vec111 = and i64 %i.cd, -4                   ; 4 uses
+  %8 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i45, i64 0
   %i.ce = shl i64 %n.vec111, 5
   %i.cf = getelementptr i8, ptr %i.bw, i64 %i.ce
   %i.cg = add i64 %i.bx, %n.vec111
-  %8 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i45, i64 0
   %broadcast.splat113 = shufflevector <2 x i64> %i.bz, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splat115 = shufflevector <2 x i64> %i.bz, <2 x i64> poison, <2 x i32> <i32 1, i32 1> ; 2 uses
   %broadcast.splat117 = shufflevector <2 x i64> %i.cb, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
@@ -584,10 +584,10 @@ bb.e:                                             ; preds = %.split
 
 vector.ph:                                        ; preds = %.lr.ph.i67
   %n.vec = and i64 %i.go, -4                      ; 4 uses
+  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i61, i64 0
   %i.gp = shl i64 %n.vec, 6
   %i.gq = getelementptr i8, ptr %i.gf, i64 %i.gp
   %i.gr = add i64 %i.gg, %n.vec
-  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.01725.i61, i64 0
   %broadcast.splat = shufflevector <2 x i64> %i.gi, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splat88 = shufflevector <2 x i64> %i.gi, <2 x i64> poison, <2 x i32> <i32 1, i32 1> ; 2 uses
   %broadcast.splat90 = shufflevector <4 x i64> %i.gk, <4 x i64> poison, <2 x i32> zeroinitializer ; 2 uses

@@ -205,13 +205,13 @@ vector.main.loop.iter.check47:                    ; preds = %iter.check66
 vector.ph49:                                      ; preds = %vector.main.loop.iter.check47
   %i.ff = and i64 %i.fe, 12
   %n.vec50 = and i64 %i.fe, -16                   ; 4 uses
-  %2 = or disjoint i64 %n.vec50, 1
-  %3 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.0128.lcssa.i, i64 0
+  %2 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.0128.lcssa.i, i64 0
+  %3 = or disjoint i64 %n.vec50, 1
   br label %vector.body51
 
 vector.body51:                                    ; preds = %vector.ph49, %vector.body51
   %index52 = phi i64 [ 0, %vector.ph49 ], [ %index.next60, %vector.body51 ] ; 2 uses
-  %vec.phi53 = phi <4 x i64> [ %3, %vector.ph49 ], [ %i.fl, %vector.body51 ]
+  %vec.phi53 = phi <4 x i64> [ %2, %vector.ph49 ], [ %i.fl, %vector.body51 ]
   %vec.phi54 = phi <4 x i64> [ zeroinitializer, %vector.ph49 ], [ %i.fm, %vector.body51 ]
   %vec.phi55 = phi <4 x i64> [ zeroinitializer, %vector.ph49 ], [ %i.fn, %vector.body51 ]
   %vec.phi56 = phi <4 x i64> [ zeroinitializer, %vector.ph49 ], [ %i.fo, %vector.body51 ]
@@ -248,13 +248,13 @@ vec.epilog.ph70:                                  ; preds = %vector.main.loop.it
   %vec.epilog.resume.val71 = phi i64 [ %n.vec50, %vec.epilog.iter.check67 ], [ 0, %vector.main.loop.iter.check47 ]
   %bc.merge.rdx72 = phi i64 [ %i.fq, %vec.epilog.iter.check67 ], [ %.0128.lcssa.i, %vector.main.loop.iter.check47 ]
   %n.vec73 = and i64 %i.fe, -4                    ; 3 uses
-  %4 = or disjoint i64 %n.vec73, 1
-  %5 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx72, i64 0
+  %4 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx72, i64 0
+  %5 = or disjoint i64 %n.vec73, 1
   br label %vec.epilog.vector.body74
 
 vec.epilog.vector.body74:                         ; preds = %vec.epilog.vector.body74, %vec.epilog.ph70
   %index75 = phi i64 [ %vec.epilog.resume.val71, %vec.epilog.ph70 ], [ %index.next78, %vec.epilog.vector.body74 ] ; 2 uses
-  %vec.phi76 = phi <4 x i64> [ %5, %vec.epilog.ph70 ], [ %i.ft, %vec.epilog.vector.body74 ]
+  %vec.phi76 = phi <4 x i64> [ %4, %vec.epilog.ph70 ], [ %i.ft, %vec.epilog.vector.body74 ]
   %i.fr = getelementptr inbounds nuw [8 x i8], ptr %i.as, i64 %index75
   %i.fs = getelementptr inbounds nuw i8, ptr %i.fr, i64 8
   %wide.load77 = load <4 x i64>, ptr %i.fs, align 8, !tbaa !31
@@ -269,7 +269,7 @@ vec.epilog.middle.block79:                        ; preds = %vec.epilog.vector.b
   br i1 %cmp.n80, label %._crit_edge.i, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %iter.check66, %vec.epilog.iter.check67, %vec.epilog.middle.block79
-  %indvars.iv.i.ph = phi i64 [ 1, %iter.check66 ], [ %2, %vec.epilog.iter.check67 ], [ %4, %vec.epilog.middle.block79 ]
+  %indvars.iv.i.ph = phi i64 [ 1, %iter.check66 ], [ %3, %vec.epilog.iter.check67 ], [ %5, %vec.epilog.middle.block79 ]
   %.2168.i.ph = phi i64 [ %.0128.lcssa.i, %iter.check66 ], [ %i.fq, %vec.epilog.iter.check67 ], [ %i.fv, %vec.epilog.middle.block79 ]
   br label %.lr.ph.i
 

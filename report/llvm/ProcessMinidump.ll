@@ -204,8 +204,6 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.ep = and i64 %i.dr, 14
   %n.vec = and i64 %i.dr, 2305843009213693936     ; 4 uses
-  %13 = shl i64 %n.vec, 4
-  %14 = getelementptr i8, ptr %i.cs, i64 %13
   %i.eq = insertelement <16 x i8> <i8 poison, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, i8 %i.ca, i64 0 ; 16 uses
   %i.er = shufflevector <16 x i8> %i.dn, <16 x i8> <i8 poison, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, <16 x i32> <i32 15, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
   %i.es = shufflevector <16 x i8> %i.dn, <16 x i8> <i8 poison, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, <16 x i32> <i32 14, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
@@ -223,6 +221,8 @@ vector.ph:                                        ; preds = %vector.main.loop.it
   %i.fe = shufflevector <16 x i8> %i.dn, <16 x i8> <i8 poison, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, <16 x i32> <i32 2, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
   %i.ff = shufflevector <16 x i8> %i.dn, <16 x i8> <i8 poison, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, <16 x i32> <i32 1, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
   %i.fg = shufflevector <16 x i8> %i.dn, <16 x i8> <i8 poison, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, <16 x i32> <i32 0, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
+  %13 = shl i64 %n.vec, 4
+  %14 = getelementptr i8, ptr %i.cs, i64 %13
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -625,8 +625,6 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx272 = phi i8 [ %i.alg, %vec.epilog.iter.check ], [ %i.ca, %vector.main.loop.iter.check ]
   %i.aly = phi <16 x i8> [ %i.alx, %vec.epilog.iter.check ], [ %i.dn, %vector.main.loop.iter.check ] ; 16 uses
   %n.vec274 = and i64 %i.dr, 2305843009213693950  ; 3 uses
-  %15 = shl i64 %n.vec274, 4
-  %16 = getelementptr i8, ptr %i.cs, i64 %15
   %i.alz = insertelement <2 x i8> <i8 poison, i8 0>, i8 %bc.merge.rdx, i64 0
   %i.ama = insertelement <2 x i8> <i8 poison, i8 0>, i8 %bc.merge.rdx244, i64 0
   %i.amb = insertelement <2 x i8> <i8 poison, i8 0>, i8 %bc.merge.rdx246, i64 0
@@ -674,6 +672,8 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %i.anr = shufflevector <16 x i8> %i.aly, <16 x i8> <i8 poison, i8 0, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison>, <2 x i32> <i32 1, i32 17>
   %i.ans = shufflevector <16 x i8> %i.aly, <16 x i8> poison, <2 x i32> <i32 0, i32 poison>
   %i.ant = insertelement <2 x i8> %i.ans, i8 0, i64 1
+  %15 = shl i64 %n.vec274, 4
+  %16 = getelementptr i8, ptr %i.cs, i64 %15
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph

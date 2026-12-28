@@ -205,10 +205,10 @@ vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.preh
   %i.aj = icmp eq i64 %i.ai, 0
   %i.ak = select i1 %i.aj, i64 4, i64 %i.ai
   %n.vec = sub nsw i64 %i.ah, %i.ak               ; 3 uses
+  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.01.0.i.i.i.i.i.i, i64 0
   %i.al = shl i64 %n.vec, 3
   %i.am = getelementptr i8, ptr %i.o, i64 %i.al
   %i.an = sub i64 %.promoted55.i.i.i.i, %n.vec
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.01.0.i.i.i.i.i.i, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

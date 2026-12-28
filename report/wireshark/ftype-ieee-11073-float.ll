@@ -202,14 +202,14 @@ bb.i:                                             ; preds = %bb.h
 
 vector.ph56:                                      ; preds = %.lr.ph11.i.preheader
   %n.vec57 = and i32 %i.bi, 504                   ; 3 uses
-  %3 = trunc i32 %n.vec57 to i8
-  %4 = sub i8 %i.be, %3
-  %5 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %.041.i, i64 0
+  %3 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %.041.i, i64 0
+  %4 = trunc i32 %n.vec57 to i8
+  %5 = sub i8 %i.be, %4
   br label %vector.body58
 
 vector.body58:                                    ; preds = %vector.body58, %vector.ph56
   %index59 = phi i32 [ 0, %vector.ph56 ], [ %index.next62, %vector.body58 ]
-  %vec.phi60 = phi <4 x i32> [ %5, %vector.ph56 ], [ %i.bj, %vector.body58 ]
+  %vec.phi60 = phi <4 x i32> [ %3, %vector.ph56 ], [ %i.bj, %vector.body58 ]
   %vec.phi61 = phi <4 x i32> [ splat (i32 1), %vector.ph56 ], [ %i.bk, %vector.body58 ]
   %i.bj = mul <4 x i32> %vec.phi60, splat (i32 10) ; 2 uses
   %i.bk = mul <4 x i32> %vec.phi61, splat (i32 10) ; 2 uses
@@ -224,7 +224,7 @@ middle.block63:                                   ; preds = %vector.body58
   br i1 %cmp.n65, label %float_ieee_11073_cmp_lt.exit, label %.lr.ph11.i.preheader69
 
 .lr.ph11.i.preheader69:                           ; preds = %.lr.ph11.i.preheader, %middle.block63
-  %.03910.i.ph = phi i8 [ %i.be, %.lr.ph11.i.preheader ], [ %4, %middle.block63 ]
+  %.03910.i.ph = phi i8 [ %i.be, %.lr.ph11.i.preheader ], [ %5, %middle.block63 ]
   %.1429.i.ph = phi i32 [ %.041.i, %.lr.ph11.i.preheader ], [ %i.bm, %middle.block63 ]
   br label %.lr.ph11.i
 
@@ -257,14 +257,14 @@ bb.j:                                             ; preds = %bb.h
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i32 %i.bw, 504                     ; 3 uses
-  %6 = trunc i32 %n.vec to i8
-  %7 = sub i8 %i.bs, %6
-  %8 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %spec.select.i, i64 0
+  %6 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %spec.select.i, i64 0
+  %7 = trunc i32 %n.vec to i8
+  %8 = sub i8 %i.bs, %7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %8, %vector.ph ], [ %i.bx, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.bx, %vector.body ]
   %vec.phi53 = phi <4 x i32> [ splat (i32 1), %vector.ph ], [ %i.by, %vector.body ]
   %i.bx = mul <4 x i32> %vec.phi, splat (i32 10)  ; 2 uses
   %i.by = mul <4 x i32> %vec.phi53, splat (i32 10) ; 2 uses
@@ -279,7 +279,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %float_ieee_11073_cmp_lt.exit, label %.lr.ph.i.preheader73
 
 .lr.ph.i.preheader73:                             ; preds = %.lr.ph.i.preheader, %middle.block
-  %.07.i.ph = phi i8 [ %i.bs, %.lr.ph.i.preheader ], [ %7, %middle.block ]
+  %.07.i.ph = phi i8 [ %i.bs, %.lr.ph.i.preheader ], [ %8, %middle.block ]
   %.1446.i.ph = phi i32 [ %spec.select.i, %.lr.ph.i.preheader ], [ %i.ca, %middle.block ]
   br label %.lr.ph.i
 

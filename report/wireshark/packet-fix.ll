@@ -202,14 +202,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i8 [ %i.dv, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec240 = and i64 %i.dn, 4294967292           ; 4 uses
-  %4 = trunc nuw i64 %n.vec240 to i32
-  %5 = getelementptr i8, ptr %i.dm, i64 %n.vec240
-  %6 = insertelement <4 x i8> <i8 poison, i8 0, i8 0, i8 0>, i8 %bc.merge.rdx, i64 0
+  %4 = insertelement <4 x i8> <i8 poison, i8 0, i8 0, i8 0>, i8 %bc.merge.rdx, i64 0
+  %5 = trunc nuw i64 %n.vec240 to i32
+  %6 = getelementptr i8, ptr %i.dm, i64 %n.vec240
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index241 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next245, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi242 = phi <4 x i8> [ %6, %vec.epilog.ph ], [ %i.dw, %vec.epilog.vector.body ]
+  %vec.phi242 = phi <4 x i8> [ %4, %vec.epilog.ph ], [ %i.dw, %vec.epilog.vector.body ]
   %next.gep243 = getelementptr i8, ptr %i.dm, i64 %index241
   %wide.load244 = load <4 x i8>, ptr %next.gep243, align 1
   %i.dw = add <4 x i8> %wide.load244, %vec.phi242 ; 2 uses
@@ -223,8 +223,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n246, label %._crit_edge.loopexit, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.0173209.ph = phi i32 [ 0, %iter.check ], [ %i.dp, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ]
-  %.0174208.ph = phi ptr [ %i.dm, %iter.check ], [ %i.dq, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ]
+  %.0173209.ph = phi i32 [ 0, %iter.check ], [ %i.dp, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ]
+  %.0174208.ph = phi ptr [ %i.dm, %iter.check ], [ %i.dq, %vec.epilog.iter.check ], [ %6, %vec.epilog.middle.block ]
   %.0175207.ph = phi i8 [ 0, %iter.check ], [ %i.dv, %vec.epilog.iter.check ], [ %i.dy, %vec.epilog.middle.block ]
   br label %.lr.ph
 

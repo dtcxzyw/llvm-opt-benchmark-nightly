@@ -116,15 +116,15 @@ bb.h:                                             ; preds = %bb.g
 
 vector.ph81:                                      ; preds = %.lr.ph.i.i37.preheader
   %n.vec82 = and i32 %.07.lcssa.i, 2147483644     ; 3 uses
-  %7 = or disjoint i32 %n.vec82, 1
-  %8 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %2, i64 0
+  %7 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %2, i64 0
+  %8 = or disjoint i32 %n.vec82, 1
   %broadcast.splatinsert83 = insertelement <4 x i32> poison, i32 %2, i64 0
   %broadcast.splat84 = shufflevector <4 x i32> %broadcast.splatinsert83, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vector.body85
 
 vector.body85:                                    ; preds = %vector.body85, %vector.ph81
   %index86 = phi i32 [ 0, %vector.ph81 ], [ %index.next88, %vector.body85 ]
-  %vec.phi87 = phi <4 x i32> [ %8, %vector.ph81 ], [ %i.q, %vector.body85 ]
+  %vec.phi87 = phi <4 x i32> [ %7, %vector.ph81 ], [ %i.q, %vector.body85 ]
   %i.q = mul <4 x i32> %vec.phi87, %broadcast.splat84 ; 2 uses
   %index.next88 = add nuw i32 %index86, 4         ; 2 uses
   %i.r = icmp eq i32 %index.next88, %n.vec82
@@ -136,7 +136,7 @@ middle.block89:                                   ; preds = %vector.body85
   br i1 %cmp.n90, label %geometric_series.exit, label %.lr.ph.i.i37.preheader125
 
 .lr.ph.i.i37.preheader125:                        ; preds = %.lr.ph.i.i37.preheader, %middle.block89
-  %.013.i.i38.ph = phi i32 [ 1, %.lr.ph.i.i37.preheader ], [ %7, %middle.block89 ]
+  %.013.i.i38.ph = phi i32 [ 1, %.lr.ph.i.i37.preheader ], [ %8, %middle.block89 ]
   %.01012.i.i39.ph = phi i32 [ %2, %.lr.ph.i.i37.preheader ], [ %i.s, %middle.block89 ]
   br label %.lr.ph.i.i37
 
@@ -382,15 +382,15 @@ bb.e:                                             ; preds = %bb.c
 
 vector.ph49:                                      ; preds = %.lr.ph.i.i30.preheader
   %n.vec50 = and i32 %i.p, 2147483644             ; 3 uses
-  %5 = or disjoint i32 %n.vec50, 1
-  %6 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %2, i64 0
+  %5 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %2, i64 0
+  %6 = or disjoint i32 %n.vec50, 1
   %broadcast.splatinsert51 = insertelement <4 x i32> poison, i32 %2, i64 0
   %broadcast.splat52 = shufflevector <4 x i32> %broadcast.splatinsert51, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vector.body53
 
 vector.body53:                                    ; preds = %vector.body53, %vector.ph49
   %index54 = phi i32 [ 0, %vector.ph49 ], [ %index.next56, %vector.body53 ]
-  %vec.phi55 = phi <4 x i32> [ %6, %vector.ph49 ], [ %i.t, %vector.body53 ]
+  %vec.phi55 = phi <4 x i32> [ %5, %vector.ph49 ], [ %i.t, %vector.body53 ]
   %i.t = mul <4 x i32> %vec.phi55, %broadcast.splat52 ; 2 uses
   %index.next56 = add nuw i32 %index54, 4         ; 2 uses
   %i.u = icmp eq i32 %index.next56, %n.vec50
@@ -402,7 +402,7 @@ middle.block57:                                   ; preds = %vector.body53
   br i1 %cmp.n58, label %int_pow.exit.i28, label %.lr.ph.i.i30.preheader61
 
 .lr.ph.i.i30.preheader61:                         ; preds = %.lr.ph.i.i30.preheader, %middle.block57
-  %.013.i.i31.ph = phi i32 [ 1, %.lr.ph.i.i30.preheader ], [ %5, %middle.block57 ]
+  %.013.i.i31.ph = phi i32 [ 1, %.lr.ph.i.i30.preheader ], [ %6, %middle.block57 ]
   %.01012.i.i32.ph = phi i32 [ %2, %.lr.ph.i.i30.preheader ], [ %i.v, %middle.block57 ]
   br label %.lr.ph.i.i30
 

@@ -204,9 +204,9 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i32 %i.ak, 134217724               ; 4 uses
-  %2 = mul i32 %n.vec, 100
-  %3 = add i32 %.035.i, %2                        ; 2 uses
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.0.i4, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.0.i4, i64 0
+  %3 = mul i32 %n.vec, 100
+  %4 = add i32 %.035.i, %3                        ; 2 uses
   %broadcast.splatinsert = insertelement <2 x i32> poison, i32 %.035.i, i64 0
   %broadcast.splat = shufflevector <2 x i32> %broadcast.splatinsert, <2 x i32> poison, <2 x i32> zeroinitializer
   %induction = add nuw nsw <2 x i32> %broadcast.splat, <i32 0, i32 100>
@@ -214,7 +214,7 @@ vector.ph:                                        ; preds = %.lr.ph.i.preheader
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.at, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.at, %vector.body ]
   %vec.phi38 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.au, %vector.body ]
   %vec.ind = phi <2 x i32> [ %induction, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
   %step.add = add nuw nsw <2 x i32> %vec.ind, splat (i32 200)
@@ -244,12 +244,12 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i.preheader96:                             ; preds = %.lr.ph.i.preheader, %middle.block
   %.150.i.ph = phi i64 [ %.0.i4, %.lr.ph.i.preheader ], [ %i.aw, %middle.block ]
-  %.13649.i.ph = phi i32 [ %.035.i, %.lr.ph.i.preheader ], [ %3, %middle.block ]
+  %.13649.i.ph = phi i32 [ %.035.i, %.lr.ph.i.preheader ], [ %4, %middle.block ]
   br label %.lr.ph.i
 
 .preheader48.i:                                   ; preds = %.lr.ph.i, %middle.block, %bb.i
   %.pre-phi.i = phi i32 [ %i.af, %bb.i ], [ %i.az, %middle.block ], [ %i.cc, %.lr.ph.i ]
-  %.136.lcssa.i = phi i32 [ %.035.i, %bb.i ], [ %3, %middle.block ], [ %i.cb, %.lr.ph.i ] ; 6 uses
+  %.136.lcssa.i = phi i32 [ %.035.i, %bb.i ], [ %4, %middle.block ], [ %i.cb, %.lr.ph.i ] ; 6 uses
   %.1.lcssa.i = phi i64 [ %.0.i4, %bb.i ], [ %i.aw, %middle.block ], [ %i.ca, %.lr.ph.i ] ; 3 uses
   %i.ba = icmp sgt i32 %.pre-phi.i, 3
   br i1 %i.ba, label %.lr.ph55.i.preheader, label %.preheader.i
@@ -267,9 +267,9 @@ middle.block:                                     ; preds = %vector.body
 
 vector.ph41:                                      ; preds = %.lr.ph55.i.preheader
   %n.vec42 = and i32 %i.bf, 2147483644            ; 3 uses
-  %5 = shl i32 %n.vec42, 2
-  %6 = add i32 %.136.lcssa.i, %5                  ; 2 uses
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.1.lcssa.i, i64 0
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.1.lcssa.i, i64 0
+  %6 = shl i32 %n.vec42, 2
+  %7 = add i32 %.136.lcssa.i, %6                  ; 2 uses
   %broadcast.splatinsert43 = insertelement <2 x i32> poison, i32 %.136.lcssa.i, i64 0
   %broadcast.splat44 = shufflevector <2 x i32> %broadcast.splatinsert43, <2 x i32> poison, <2 x i32> zeroinitializer
   %induction45 = add nuw nsw <2 x i32> %broadcast.splat44, <i32 0, i32 4>
@@ -277,7 +277,7 @@ vector.ph41:                                      ; preds = %.lr.ph55.i.preheade
 
 vector.body46:                                    ; preds = %vector.body46, %vector.ph41
   %index47 = phi i32 [ 0, %vector.ph41 ], [ %index.next53, %vector.body46 ]
-  %vec.phi48 = phi <2 x i64> [ %7, %vector.ph41 ], [ %i.bu, %vector.body46 ]
+  %vec.phi48 = phi <2 x i64> [ %5, %vector.ph41 ], [ %i.bu, %vector.body46 ]
   %vec.phi49 = phi <2 x i64> [ zeroinitializer, %vector.ph41 ], [ %i.bv, %vector.body46 ]
   %vec.ind50 = phi <2 x i32> [ %induction45, %vector.ph41 ], [ %vec.ind.next54, %vector.body46 ] ; 4 uses
   %step.add51 = add nuw nsw <2 x i32> %vec.ind50, splat (i32 8) ; 2 uses
@@ -312,7 +312,7 @@ middle.block55:                                   ; preds = %vector.body46
 
 .lr.ph55.i.preheader91:                           ; preds = %.lr.ph55.i.preheader, %middle.block55
   %.254.i.ph = phi i64 [ %.1.lcssa.i, %.lr.ph55.i.preheader ], [ %i.bx, %middle.block55 ]
-  %.23752.i.ph = phi i32 [ %.136.lcssa.i, %.lr.ph55.i.preheader ], [ %6, %middle.block55 ]
+  %.23752.i.ph = phi i32 [ %.136.lcssa.i, %.lr.ph55.i.preheader ], [ %7, %middle.block55 ]
   br label %.lr.ph55.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader96, %.lr.ph.i
@@ -329,7 +329,7 @@ middle.block55:                                   ; preds = %vector.body46
   br i1 %i.cd, label %.lr.ph.i, label %.preheader48.i, !llvm.loop !35
 
 .preheader.i:                                     ; preds = %_ZN6google8protobuf8internal12_GLOBAL__N_116SecondsPer4YearsEi.exit.i, %middle.block55, %.preheader48.i
-  %.237.lcssa.i = phi i32 [ %.136.lcssa.i, %.preheader48.i ], [ %6, %middle.block55 ], [ %i.dd, %_ZN6google8protobuf8internal12_GLOBAL__N_116SecondsPer4YearsEi.exit.i ] ; 6 uses
+  %.237.lcssa.i = phi i32 [ %.136.lcssa.i, %.preheader48.i ], [ %7, %middle.block55 ], [ %i.dd, %_ZN6google8protobuf8internal12_GLOBAL__N_116SecondsPer4YearsEi.exit.i ] ; 6 uses
   %.2.lcssa.i = phi i64 [ %.1.lcssa.i, %.preheader48.i ], [ %i.bx, %middle.block55 ], [ %i.dc, %_ZN6google8protobuf8internal12_GLOBAL__N_116SecondsPer4YearsEi.exit.i ] ; 3 uses
   %i.ce = icmp sgt i32 %.fr47.i, %.237.lcssa.i
   br i1 %i.ce, label %.lr.ph61.i.preheader, label %._crit_edge.i
@@ -341,8 +341,8 @@ middle.block55:                                   ; preds = %vector.body46
 
 vector.ph62:                                      ; preds = %.lr.ph61.i.preheader
   %n.vec63 = and i32 %i.cf, -4                    ; 3 uses
-  %8 = add i32 %.237.lcssa.i, %n.vec63
-  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.2.lcssa.i, i64 0
+  %8 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.2.lcssa.i, i64 0
+  %9 = add i32 %.237.lcssa.i, %n.vec63
   %broadcast.splatinsert64 = insertelement <2 x i32> poison, i32 %.237.lcssa.i, i64 0
   %broadcast.splat65 = shufflevector <2 x i32> %broadcast.splatinsert64, <2 x i32> poison, <2 x i32> zeroinitializer
   %induction66 = add nuw nsw <2 x i32> %broadcast.splat65, <i32 0, i32 1>
@@ -350,7 +350,7 @@ vector.ph62:                                      ; preds = %.lr.ph61.i.preheade
 
 vector.body67:                                    ; preds = %vector.body67, %vector.ph62
   %index68 = phi i32 [ 0, %vector.ph62 ], [ %index.next75, %vector.body67 ]
-  %vec.phi69 = phi <2 x i64> [ %9, %vector.ph62 ], [ %i.cu, %vector.body67 ]
+  %vec.phi69 = phi <2 x i64> [ %8, %vector.ph62 ], [ %i.cu, %vector.body67 ]
   %vec.phi70 = phi <2 x i64> [ zeroinitializer, %vector.ph62 ], [ %i.cv, %vector.body67 ]
   %vec.ind71 = phi <2 x i32> [ %induction66, %vector.ph62 ], [ %vec.ind.next76, %vector.body67 ] ; 5 uses
   %step.add72 = add nuw nsw <2 x i32> %vec.ind71, splat (i32 2) ; 3 uses
@@ -387,7 +387,7 @@ middle.block77:                                   ; preds = %vector.body67
 
 .lr.ph61.i.preheader88:                           ; preds = %.lr.ph61.i.preheader, %middle.block77
   %.360.i.ph = phi i64 [ %.2.lcssa.i, %.lr.ph61.i.preheader ], [ %i.cx, %middle.block77 ]
-  %.33858.i.ph = phi i32 [ %.237.lcssa.i, %.lr.ph61.i.preheader ], [ %8, %middle.block77 ]
+  %.33858.i.ph = phi i32 [ %.237.lcssa.i, %.lr.ph61.i.preheader ], [ %9, %middle.block77 ]
   br label %.lr.ph61.i
 
 .lr.ph55.i:                                       ; preds = %.lr.ph55.i.preheader91, %_ZN6google8protobuf8internal12_GLOBAL__N_116SecondsPer4YearsEi.exit.i

@@ -205,8 +205,8 @@ bb.t:                                             ; preds = %bb.s
   %i.wz = add nuw nsw i64 %i.wy, 1                ; 2 uses
   %min.iters.check298 = icmp eq i64 %i.wy, 0
   %n.vec300 = and i64 %i.wz, 2305843009213693950  ; 3 uses
-  %7 = shl i64 %n.vec300, 4
-  %8 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.wr, i64 0 ; 2 uses
+  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.wr, i64 0 ; 2 uses
+  %8 = shl i64 %n.vec300, 4
   %cmp.n308 = icmp eq i64 %i.wz, %n.vec300
   br label %bb.u
 
@@ -441,8 +441,8 @@ _ZN7meshoptL19estimateControlZeroEPKhm.exit.i.i:  ; preds = %.lr.ph.i.i71.i
 
 vector.body301:                                   ; preds = %.preheader.i110.preheader, %vector.body301
   %index302 = phi i64 [ %index.next306, %vector.body301 ], [ 0, %.preheader.i110.preheader ] ; 2 uses
-  %vec.phi303 = phi <2 x i64> [ %i.aho, %vector.body301 ], [ %8, %.preheader.i110.preheader ]
-  %vec.phi304 = phi <2 x i64> [ %i.ahq, %vector.body301 ], [ %8, %.preheader.i110.preheader ]
+  %vec.phi303 = phi <2 x i64> [ %i.aho, %vector.body301 ], [ %7, %.preheader.i110.preheader ]
+  %vec.phi304 = phi <2 x i64> [ %i.ahq, %vector.body301 ], [ %7, %.preheader.i110.preheader ]
   %i.aav = shl nuw i64 %index302, 4
   %i.aaw = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.aav
   %wide.vec = load <4 x i64>, ptr %i.aaw, align 16 ; 2 uses
@@ -636,7 +636,7 @@ middle.block307:                                  ; preds = %vector.body301
 .preheader.i110.preheader336:                     ; preds = %.preheader.i110.preheader, %middle.block307
   %.04351.i.i.ph = phi i64 [ %i.wr, %.preheader.i110.preheader ], [ %i.ahs, %middle.block307 ]
   %.04450.i.i.ph = phi i64 [ %i.wr, %.preheader.i110.preheader ], [ %i.aht, %middle.block307 ]
-  %.04549.i.i.ph = phi i64 [ 0, %.preheader.i110.preheader ], [ %7, %middle.block307 ]
+  %.04549.i.i.ph = phi i64 [ 0, %.preheader.i110.preheader ], [ %8, %middle.block307 ]
   br label %.preheader.i110
 
 .thread85.i:                                      ; preds = %_ZN7meshoptL19estimateControlZeroEPKhm.exit.i.i

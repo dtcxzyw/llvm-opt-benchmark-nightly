@@ -204,7 +204,6 @@ bb.c:                                             ; preds = %bb.a
 
 vector.ph458:                                     ; preds = %.preheader150.preheader
   %n.vec459 = and i64 %i.fn, -2                   ; 3 uses
-  %4 = add nsw i64 %n.vec459, 8
   %i.fo = shufflevector <2 x double> %i.fl, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
   %i.fp = insertelement <2 x double> %i.fl, double 0.000000e+00, i64 1
   %i.fq = shufflevector <2 x double> %i.ff, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
@@ -213,6 +212,7 @@ vector.ph458:                                     ; preds = %.preheader150.prehe
   %i.ft = insertelement <2 x double> %i.ez, double 0.000000e+00, i64 1
   %i.fu = insertelement <2 x double> %i.en, double 0.000000e+00, i64 1
   %i.fv = shufflevector <2 x double> %i.en, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
+  %4 = add nsw i64 %n.vec459, 8
   br label %vector.body460
 
 vector.body460:                                   ; preds = %vector.body460, %vector.ph458
@@ -615,7 +615,6 @@ begin_hunk_1_@FLAC__lpc_compute_autocorrelation:bb.a
 
 vector.ph412:                                     ; preds = %.preheader156.preheader
   %n.vec413 = and i64 %i.xa, -2                   ; 3 uses
-  %5 = add nsw i64 %n.vec413, 12
   %i.xb = shufflevector <2 x double> %i.wy, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
   %i.xc = insertelement <2 x double> %i.wy, double 0.000000e+00, i64 1
   %i.xd = shufflevector <2 x double> %i.wu, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
@@ -628,6 +627,7 @@ vector.ph412:                                     ; preds = %.preheader156.prehe
   %i.xk = insertelement <2 x double> %i.wf, double 0.000000e+00, i64 1
   %i.xl = insertelement <2 x double> %i.wd, double 0.000000e+00, i64 1
   %i.xm = shufflevector <2 x double> %i.wd, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
+  %5 = add nsw i64 %n.vec413, 12
   br label %vector.body414
 
 vector.body414:                                   ; preds = %vector.body414, %vector.ph412
@@ -792,7 +792,6 @@ middle.block441:                                  ; preds = %vector.body414
 
 vector.ph:                                        ; preds = %.preheader162.preheader
   %n.vec = and i64 %i.abo, -2                     ; 3 uses
-  %6 = add nsw i64 %n.vec, 16
   %i.abp = shufflevector <2 x double> %i.abn, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
   %i.abq = insertelement <2 x double> %i.abn, double 0.000000e+00, i64 1
   %i.abr = shufflevector <2 x double> %i.abm, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
@@ -809,6 +808,7 @@ vector.ph:                                        ; preds = %.preheader162.prehe
   %i.acc = insertelement <2 x double> %i.rg, double 0.000000e+00, i64 1
   %i.acd = insertelement <2 x double> %i.re, double 0.000000e+00, i64 1
   %i.ace = shufflevector <2 x double> %i.re, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
+  %6 = add nsw i64 %n.vec, 16
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

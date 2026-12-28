@@ -204,13 +204,13 @@ bb.cs:                                            ; preds = %.lr.ph1259, %bb.ct
 
 vector.ph1724:                                    ; preds = %.lr.ph1254
   %n.vec1725 = and i64 %i.rn, -8                  ; 3 uses
-  %11 = or disjoint i64 %n.vec1725, 1
-  %12 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %.promoted1256, i64 0
+  %11 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %.promoted1256, i64 0
+  %12 = or disjoint i64 %n.vec1725, 1
   br label %vector.body1726
 
 vector.body1726:                                  ; preds = %vector.body1726, %vector.ph1724
   %index1727 = phi i64 [ 0, %vector.ph1724 ], [ %index.next1732, %vector.body1726 ] ; 2 uses
-  %vec.phi1728 = phi <4 x i32> [ %12, %vector.ph1724 ], [ %i.rr, %vector.body1726 ]
+  %vec.phi1728 = phi <4 x i32> [ %11, %vector.ph1724 ], [ %i.rr, %vector.body1726 ]
   %vec.phi1729 = phi <4 x i32> [ splat (i32 1), %vector.ph1724 ], [ %i.rs, %vector.body1726 ]
   %i.ro = getelementptr inbounds nuw [4 x i8], ptr %i.rm, i64 %index1727 ; 2 uses
   %i.rp = getelementptr inbounds nuw i8, ptr %i.ro, i64 4
@@ -230,7 +230,7 @@ middle.block1733:                                 ; preds = %vector.body1726
   br i1 %cmp.n1735, label %._crit_edge1255, label %scalar.ph1722.preheader
 
 scalar.ph1722.preheader:                          ; preds = %.lr.ph1254, %middle.block1733
-  %indvars.iv1495.ph = phi i64 [ 1, %.lr.ph1254 ], [ %11, %middle.block1733 ]
+  %indvars.iv1495.ph = phi i64 [ 1, %.lr.ph1254 ], [ %12, %middle.block1733 ]
   %.ph = phi i32 [ %.promoted1256, %.lr.ph1254 ], [ %i.ru, %middle.block1733 ]
   br label %scalar.ph1722
 
@@ -633,8 +633,8 @@ bb.fh:                                            ; preds = %.lr.ph1205, %.loope
 
 vector.ph1693:                                    ; preds = %.lr.ph1198.preheader
   %n.vec1694 = and i64 %i.atd, -8                 ; 3 uses
-  %13 = add nsw i64 %n.vec1694, %i.atc
-  %14 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.07931203, i64 0
+  %13 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.07931203, i64 0
+  %14 = add nsw i64 %n.vec1694, %i.atc
   %broadcast.splatinsert1695 = insertelement <4 x i32> poison, i32 %i.asz, i64 0
   %broadcast.splat1696 = shufflevector <4 x i32> %broadcast.splatinsert1695, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %invariant.gep1936 = getelementptr [4 x i8], ptr %i.ai, i64 %i.atc
@@ -642,7 +642,7 @@ vector.ph1693:                                    ; preds = %.lr.ph1198.preheade
 
 vector.body1697:                                  ; preds = %vector.body1697, %vector.ph1693
   %index1698 = phi i64 [ 0, %vector.ph1693 ], [ %index.next1702, %vector.body1697 ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %14, %vector.ph1693 ], [ %i.atj, %vector.body1697 ]
+  %vec.phi = phi <4 x i32> [ %13, %vector.ph1693 ], [ %i.atj, %vector.body1697 ]
   %vec.phi1699 = phi <4 x i32> [ zeroinitializer, %vector.ph1693 ], [ %i.atk, %vector.body1697 ]
   %gep1937 = getelementptr [4 x i8], ptr %invariant.gep1936, i64 %index1698 ; 2 uses
   %i.ate = getelementptr inbounds nuw i8, ptr %gep1937, i64 16
@@ -665,7 +665,7 @@ middle.block1703:                                 ; preds = %vector.body1697
   br i1 %cmp.n1704, label %._crit_edge1199, label %.lr.ph1198.preheader1780
 
 .lr.ph1198.preheader1780:                         ; preds = %.lr.ph1198.preheader, %middle.block1703
-  %indvars.iv1432.ph = phi i64 [ %i.atc, %.lr.ph1198.preheader ], [ %13, %middle.block1703 ]
+  %indvars.iv1432.ph = phi i64 [ %i.atc, %.lr.ph1198.preheader ], [ %14, %middle.block1703 ]
   %.17941197.ph = phi i32 [ %.07931203, %.lr.ph1198.preheader ], [ %i.atm, %middle.block1703 ]
   br label %.lr.ph1198
 

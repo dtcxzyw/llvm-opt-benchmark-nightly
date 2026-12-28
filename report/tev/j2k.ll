@@ -205,13 +205,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond7, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader.us.us.us
-  %7 = add i32 %.27397.us.us.us, %n.vec
-  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.199.us.us.us, i64 0
+  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.199.us.us.us, i64 0
+  %8 = add i32 %.27397.us.us.us, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %8, %vector.ph ], [ %i.s, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %7, %vector.ph ], [ %i.s, %vector.body ]
   %vec.phi3 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.t, %vector.body ]
   %i.k = add i32 %.27397.us.us.us, %index
   %i.l = zext i32 %i.k to i64
@@ -237,7 +237,7 @@ middle.block:                                     ; preds = %vector.body
 scalar.ph.preheader:                              ; preds = %.preheader.us.us.us, %middle.block
   %.293.us.us.us.ph = phi i32 [ %.199.us.us.us, %.preheader.us.us.us ], [ %i.v, %middle.block ] ; 2 uses
   %.16892.us.us.us.ph = phi i32 [ 0, %.preheader.us.us.us ], [ %n.vec, %middle.block ] ; 3 uses
-  %.391.us.us.us.ph = phi i32 [ %.27397.us.us.us, %.preheader.us.us.us ], [ %7, %middle.block ] ; 2 uses
+  %.391.us.us.us.ph = phi i32 [ %.27397.us.us.us, %.preheader.us.us.us ], [ %8, %middle.block ] ; 2 uses
   br i1 %lcmp.mod.not, label %scalar.ph.prol.loopexit, label %scalar.ph.prol
 
 scalar.ph.prol:                                   ; preds = %scalar.ph.preheader, %scalar.ph.prol
@@ -640,10 +640,10 @@ bb.d:                                             ; preds = %bb.c
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %i.x, 4294967288               ; 4 uses
+  %3 = insertelement <4 x i32> <i32 poison, i32 -1, i32 -1, i32 -1>, i32 %i.r, i64 0
   %i.y = mul nuw nsw i64 %n.vec, 1080
   %i.z = getelementptr i8, ptr %i.w, i64 %i.y
   %i.aa = trunc nuw i64 %n.vec to i32
-  %3 = insertelement <4 x i32> <i32 poison, i32 -1, i32 -1, i32 -1>, i32 %i.r, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

@@ -204,9 +204,9 @@ bb.c:                                             ; preds = %.preheader.i
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %i.d, 2147483640               ; 2 uses
-  %3 = and i64 %i.d, 7
-  %4 = add nsw i32 %1, -1
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %4, i64 0
+  %3 = add nsw i32 %1, -1
+  %4 = and i64 %i.d, 7
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %3, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.i = add <4 x i32> %broadcast.splat, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %2, i64 %i.d
@@ -234,7 +234,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %_ZL14prepareReorderPKhiPiPhS2_.exit, label %.lr.ph.i.preheader131
 
 .lr.ph.i.preheader131:                            ; preds = %.lr.ph.i.preheader, %middle.block
-  %indvars.iv40.i.ph = phi i64 [ %i.d, %.lr.ph.i.preheader ], [ %3, %middle.block ]
+  %indvars.iv40.i.ph = phi i64 [ %i.d, %.lr.ph.i.preheader ], [ %4, %middle.block ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader131, %.lr.ph.i
@@ -418,9 +418,9 @@ bb.c:                                             ; preds = %.preheader.i
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %i.d, 2147483640               ; 2 uses
-  %3 = and i64 %i.d, 7
-  %4 = add nsw i32 %1, -1
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %4, i64 0
+  %3 = add nsw i32 %1, -1
+  %4 = and i64 %i.d, 7
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %3, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.i = add <4 x i32> %broadcast.splat, <i32 0, i32 -1, i32 -2, i32 -3>
   %invariant.gep = getelementptr [4 x i8], ptr %2, i64 %i.d
@@ -448,7 +448,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %_ZL14prepareReorderPKhiPiPhS2_.exit, label %.lr.ph.i.preheader121
 
 .lr.ph.i.preheader121:                            ; preds = %.lr.ph.i.preheader, %middle.block
-  %indvars.iv40.i.ph = phi i64 [ %i.d, %.lr.ph.i.preheader ], [ %3, %middle.block ]
+  %indvars.iv40.i.ph = phi i64 [ %i.d, %.lr.ph.i.preheader ], [ %4, %middle.block ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader121, %.lr.ph.i
@@ -796,14 +796,14 @@ bb.x:                                             ; preds = %._crit_edge
 
 vector.ph:                                        ; preds = %.lr.ph174.preheader
   %n.vec = and i64 %i.co, -8                      ; 3 uses
-  %3 = add nsw i64 %n.vec, %i.cn
-  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.0.lcssa, i64 0
+  %3 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.0.lcssa, i64 0
+  %4 = add nsw i64 %n.vec, %i.cn
   %invariant.gep = getelementptr [2 x i8], ptr %i.bl, i64 %i.cn
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.di, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %3, %vector.ph ], [ %i.di, %vector.body ]
   %vec.phi243 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.dj, %vector.body ]
   %gep = getelementptr [2 x i8], ptr %invariant.gep, i64 %index ; 2 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %gep, i64 8
@@ -840,7 +840,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge175, label %.lr.ph174.preheader246
 
 .lr.ph174.preheader246:                           ; preds = %.lr.ph174.preheader, %middle.block
-  %indvars.iv201.ph = phi i64 [ %i.cn, %.lr.ph174.preheader ], [ %3, %middle.block ]
+  %indvars.iv201.ph = phi i64 [ %i.cn, %.lr.ph174.preheader ], [ %4, %middle.block ]
   %.1172.ph = phi i32 [ %.0.lcssa, %.lr.ph174.preheader ], [ %i.dl, %middle.block ]
   br label %.lr.ph174
 

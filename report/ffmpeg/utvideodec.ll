@@ -205,9 +205,9 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check476, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.ko = add i32 %.0165370.us, %i.iv             ; 3 uses
-  %i.kp = add i32 %.0165370.us, %i.il
-  %i.kq = trunc i32 %i.kp to i8
+  %i.ko = add i32 %.0165370.us, %i.il
+  %i.kp = add i32 %.0165370.us, %i.iv             ; 3 uses
+  %i.kq = trunc i32 %i.ko to i8
   %broadcast.splatinsert477 = insertelement <16 x i8> poison, i8 %i.kq, i64 0
   %broadcast.splat478 = shufflevector <16 x i8> %broadcast.splatinsert477, <16 x i8> poison, <16 x i32> zeroinitializer
   %induction = add <16 x i8> %broadcast.splat478, %i.ja
@@ -234,7 +234,7 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %bc.resume.val = phi i32 [ %i.ko, %vec.epilog.iter.check ], [ %.0165370.us, %vector.main.loop.iter.check ]
+  %bc.resume.val = phi i32 [ %i.kp, %vec.epilog.iter.check ], [ %.0165370.us, %vector.main.loop.iter.check ]
   %i.ku = add i32 %.0165370.us, %i.jc             ; 2 uses
   %i.kv = add i32 %bc.resume.val, %i.il
   %i.kw = trunc i32 %i.kv to i8
@@ -258,7 +258,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %indvars.iv404.ph = phi i64 [ 0, %iter.check ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec481, %vec.epilog.middle.block ]
-  %.1166365.us.ph = phi i32 [ %.0165370.us, %iter.check ], [ %i.ko, %vec.epilog.iter.check ], [ %i.ku, %vec.epilog.middle.block ]
+  %.1166365.us.ph = phi i32 [ %.0165370.us, %iter.check ], [ %i.kp, %vec.epilog.iter.check ], [ %i.ku, %vec.epilog.middle.block ]
   br label %vec.epilog.scalar.ph
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.preheader, %vec.epilog.scalar.ph
@@ -273,7 +273,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   br i1 %exitcond408.not, label %._crit_edge367.split.us, label %vec.epilog.scalar.ph, !llvm.loop !105
 
 ._crit_edge367.split.us:                          ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
-  %.lcssa = phi i32 [ %i.ku, %vec.epilog.middle.block ], [ %i.ko, %middle.block ], [ %i.kz, %vec.epilog.scalar.ph ]
+  %.lcssa = phi i32 [ %i.ku, %vec.epilog.middle.block ], [ %i.kp, %middle.block ], [ %i.kz, %vec.epilog.scalar.ph ]
   %i.lc = getelementptr inbounds i8, ptr %.0161371.us380, i64 %3
   %i.ld = add nsw i32 %.0177369.us381, 1          ; 2 uses
   %exitcond409.not = icmp eq i32 %i.ld, %i.kj

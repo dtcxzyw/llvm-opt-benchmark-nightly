@@ -205,9 +205,9 @@ bb.i:                                             ; preds = %bb.g
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader.i35
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.07792.i, i64 0
   %i.gb = add nuw nsw i32 %.07194.i, %i.fy        ; 2 uses
   %i.gc = add i64 %.07493.i, %n.vec               ; 2 uses
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.07792.i, i64 0
   %broadcast.splatinsert76 = insertelement <2 x i32> poison, i32 %.07194.i, i64 0
   %broadcast.splat77 = shufflevector <2 x i32> %broadcast.splatinsert76, <2 x i32> poison, <2 x i32> zeroinitializer
   %induction = add nuw nsw <2 x i32> %broadcast.splat77, %i.ga
@@ -610,9 +610,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %min.iters.check, label %.lr.ph104.i.preheader119, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph104.i.preheader
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0108.i, i64 0
   %i.id = add i64 %.034111.i, %n.vec
   %i.ie = add i64 %.sroa.24.0110.i, %i.hy         ; 2 uses
-  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0108.i, i64 0
   %broadcast.splatinsert48 = insertelement <2 x i64> poison, i64 %.sroa.24.0110.i, i64 0
   %broadcast.splat49 = shufflevector <2 x i64> %broadcast.splatinsert48, <2 x i64> poison, <2 x i32> zeroinitializer
   %induction = add <2 x i64> %broadcast.splat49, %i.ia
@@ -670,10 +670,10 @@ vector.ph55:                                      ; preds = %.lr.ph119.i
   %n.vec56 = and i64 %i.is, -4                    ; 4 uses
   %broadcast.splatinsert57 = insertelement <2 x i64> poison, i64 %i.hp, i64 0
   %broadcast.splat58 = shufflevector <2 x i64> %broadcast.splatinsert57, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
+  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0.lcssa.i, i64 0
   %i.it = add i64 %.034.lcssa.i, %n.vec56
   %i.iu = mul i64 %n.vec56, %i.hp
   %i.iv = add i64 %.sroa.24.0.lcssa.i, %i.iu      ; 2 uses
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0.lcssa.i, i64 0
   %i.iw = shl nuw nsw <2 x i64> %broadcast.splat58, splat (i64 1) ; 3 uses
   %broadcast.splatinsert59 = insertelement <2 x i64> poison, i64 %i.ir, i64 0
   %broadcast.splat60 = shufflevector <2 x i64> %broadcast.splatinsert59, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
