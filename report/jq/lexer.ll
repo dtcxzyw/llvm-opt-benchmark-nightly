@@ -204,10 +204,10 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a
   %i.f = icmp sgt i32 %1, 0
+  %3 = sext i32 %1 to i64                         ; 8 uses
   br i1 %i.f, label %iter.check, label %._crit_edge
 
 iter.check:                                       ; preds = %.preheader
-  %wide.trip.count = zext nneg i32 %1 to i64      ; 8 uses
   %min.iters.check = icmp ult i32 %1, 4
   %i.g = sub i64 %i.a, %i.e
   %diff.check = icmp ugt i64 %i.g, -32
@@ -219,8 +219,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check34, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %wide.trip.count, 28
-  %n.vec = and i64 %wide.trip.count, 2147483616   ; 4 uses
+  %n.vec = and i64 %3, 2147483616                 ; 4 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -238,16 +237,17 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.l, label %middle.block, label %vector.body, !llvm.loop !85
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  %cmp.n = icmp eq i64 %n.vec, %3
   br i1 %cmp.n, label %._crit_edge.thread, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
-  %min.epilog.iters.check = icmp eq i64 %3, 0
+  %4 = and i32 %1, 28
+  %min.epilog.iters.check = icmp eq i32 %4, 0
   br i1 %min.epilog.iters.check, label %.lr.ph.preheader, label %vec.epilog.ph, !prof !51
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec36 = and i64 %wide.trip.count, 2147483644 ; 3 uses
+  %n.vec36 = and i64 %3, 2147483644               ; 3 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -261,13 +261,14 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.o, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !86
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n40 = icmp eq i64 %n.vec36, %wide.trip.count
+  %cmp.n40 = icmp eq i64 %n.vec36, %3
   br i1 %cmp.n40, label %._crit_edge.thread, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %indvars.iv.ph = phi i64 [ 0, %iter.check ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec36, %vec.epilog.middle.block ] ; 3 uses
-  %xtraiter = and i64 %wide.trip.count, 3         ; 2 uses
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %xtraiter = and i64 %3, 3
+  %5 = and i32 %1, 3
+  %lcmp.mod.not = icmp eq i32 %5, 0
   br i1 %lcmp.mod.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol
 
 .lr.ph.prol:                                      ; preds = %.lr.ph.preheader, %.lr.ph.prol
@@ -284,7 +285,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader
   %indvars.iv.unr = phi i64 [ %indvars.iv.ph, %.lr.ph.preheader ], [ %indvars.iv.next.prol, %.lr.ph.prol ]
-  %i.s = sub nsw i64 %indvars.iv.ph, %wide.trip.count
+  %i.s = sub nsw i64 %indvars.iv.ph, %3
   %i.t = icmp ugt i64 %i.s, -4
   br i1 %i.t, label %._crit_edge.thread, label %.lr.ph
 
@@ -314,7 +315,7 @@ bb.b:                                             ; preds = %bb.a
   %i.af = getelementptr inbounds nuw i8, ptr %i.d, i64 %indvars.iv.next.2
   store i8 %i.ae, ptr %i.af, align 1, !tbaa !42
   %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
-  %exitcond.not.3 = icmp eq i64 %indvars.iv.next.3, %wide.trip.count
+  %exitcond.not.3 = icmp eq i64 %indvars.iv.next.3, %3
   br i1 %exitcond.not.3, label %._crit_edge.thread, label %.lr.ph, !llvm.loop !88
 
 ._crit_edge.thread:                               ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %vec.epilog.middle.block, %middle.block
@@ -326,8 +327,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 ._crit_edge:                                      ; preds = %.preheader
-  %4 = sext i32 %1 to i64
-  %i.aj = getelementptr i8, ptr %i.d, i64 %4      ; 2 uses
+  %i.aj = getelementptr i8, ptr %i.d, i64 %3      ; 2 uses
   %i.ak = getelementptr i8, ptr %i.aj, i64 1
   store i8 0, ptr %i.ak, align 1, !tbaa !42
   store i8 0, ptr %i.aj, align 1, !tbaa !42

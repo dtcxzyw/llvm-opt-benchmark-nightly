@@ -205,10 +205,10 @@ _ZNK2cv8MatShapeclEv.exit.i186:                   ; preds = %bb.ev, %bb.eu
   %i.aai = ashr exact i64 %sext288.i, 30          ; 7 uses
   %sext289.i = shl i64 %i.za, 32                  ; 2 uses
   %i.aaj = ashr exact i64 %sext289.i, 30          ; 2 uses
+  %43 = sext i32 %i.zr to i64                     ; 6 uses
   br i1 %i.aac, label %.preheader2.us.preheader.i, label %.preheader2.preheader.i
 
 .preheader2.preheader.i:                          ; preds = %.preheader2.lr.ph.i
-  %43 = sext i32 %i.zr to i64                     ; 5 uses
   %xtraiter420 = and i32 %i.zw, 3                 ; 3 uses
   %i.aak = icmp ult i32 %i.zw, 4
   br i1 %i.aak, label %.preheader2.i.epil.preheader, label %.preheader2.preheader.i.new
@@ -218,10 +218,10 @@ _ZNK2cv8MatShapeclEv.exit.i186:                   ; preds = %bb.ev, %bb.eu
   br label %.preheader2.i
 
 .preheader2.us.preheader.i:                       ; preds = %.preheader2.lr.ph.i
-  %44 = zext nneg i32 %i.zr to i64                ; 2 uses
   %i.aal = sext i32 %i.aad to i64
   %i.aam = ashr exact i64 %sext288.i, 32          ; 2 uses
   %i.aan = ashr exact i64 %sext289.i, 32          ; 5 uses
+  %wide.trip.count.i191 = zext nneg i32 %i.zr to i64
   br label %.preheader2.us.i
 
 .preheader2.us.i:                                 ; preds = %._crit_edge.us.i196, %.preheader2.us.preheader.i
@@ -229,7 +229,7 @@ _ZNK2cv8MatShapeclEv.exit.i186:                   ; preds = %bb.ev, %bb.eu
   %.02597.us.i = phi ptr [ %i.adl, %._crit_edge.us.i196 ], [ %i.aaa, %.preheader2.us.preheader.i ] ; 9 uses
   %.02616.us.i = phi ptr [ %i.adk, %._crit_edge.us.i196 ], [ %i.yh, %.preheader2.us.preheader.i ] ; 2 uses
   %.02655.us.i = phi i32 [ %i.adn, %._crit_edge.us.i196 ], [ 0, %.preheader2.us.preheader.i ]
-  %i.aao = getelementptr inbounds nuw [4 x i8], ptr %.02597.us.i, i64 %44 ; 2 uses
+  %i.aao = getelementptr inbounds nuw [4 x i8], ptr %.02597.us.i, i64 %43 ; 2 uses
   store i32 %i.yf, ptr %i.aao, align 4, !tbaa !28
   %i.aap = getelementptr inbounds i8, ptr %.02597.us.i, i64 -4
   store i32 %i.yf, ptr %i.aap, align 4, !tbaa !28
@@ -388,7 +388,7 @@ bb.fn:                                            ; preds = %bb.fm, %.preheader1
   %i.adj = getelementptr inbounds nuw [4 x i8], ptr %.02597.us.sink.i, i64 %indvars.iv.i192
   store i32 %.sink.i194, ptr %i.adj, align 4, !tbaa !28
   %indvars.iv.next.i195 = add nuw nsw i64 %indvars.iv.i192, 1 ; 2 uses
-  %exitcond28.not.i = icmp eq i64 %indvars.iv.next.i195, %44
+  %exitcond28.not.i = icmp eq i64 %indvars.iv.next.i195, %wide.trip.count.i191
   br i1 %exitcond28.not.i, label %._crit_edge.us.i196, label %.preheader1.us.i, !llvm.loop !92
 
 ._crit_edge.us.i196:                              ; preds = %bb.fn

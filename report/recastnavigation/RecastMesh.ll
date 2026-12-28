@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.k
   %i.bp = zext nneg i32 %.0350.lcssa1114 to i64   ; 3 uses
   %i.bq = shl nuw nsw i64 %i.bp, 1                ; 3 uses
-  %i.br = sext i32 %2 to i64                      ; 5 uses
+  %i.br = sext i32 %2 to i64                      ; 7 uses
   %i.bs = shl nsw i64 %i.br, 1                    ; 3 uses
   %i.bt = mul i64 %i.bs, %i.bq                    ; 2 uses
   %i.bu = tail call noundef ptr @_Z7rcAllocm11rcAllocHint(i64 noundef %i.bt, i32 noundef 0) #8 ; 2 uses
@@ -324,7 +324,7 @@ bb.ab:                                            ; preds = %bb.z
 .lr.ph801:                                        ; preds = %bb.ab
   %i.dc = shl nsw i64 %i.cz, 1
   %i.dd = icmp sgt i32 %2, 3
-  %wide.trip.count.i.i = zext i32 %2 to i64       ; 14 uses
+  %wide.trip.count.i.i = zext i32 %2 to i64       ; 12 uses
   %i.de = shl i32 %2, 1                           ; 2 uses
   %i.df = zext i32 %i.de to i64                   ; 2 uses
   %i.dg = icmp sgt i32 %2, 0
@@ -727,8 +727,8 @@ bb.ax:                                            ; preds = %bb.aw, %_ZL17getPol
   %i.ms = getelementptr inbounds [2 x i8], ptr %i.cw, i64 %i.mr ; 5 uses
   br label %.lr.ph.i.i414
 
-.lr.ph.i.i414:                                    ; preds = %bb.ay, %.lr.ph.preheader.i.i412
-  %indvars.iv.i.i415 = phi i64 [ 0, %.lr.ph.preheader.i.i412 ], [ %indvars.iv.next.i.i416, %bb.ay ] ; 3 uses
+.lr.ph.i.i414:                                    ; preds = %.lr.ph.preheader.i.i412, %bb.ay
+  %indvars.iv.i.i415 = phi i64 [ %indvars.iv.next.i.i416, %bb.ay ], [ 0, %.lr.ph.preheader.i.i412 ] ; 3 uses
   %i.mt = getelementptr inbounds nuw [2 x i8], ptr %i.mp, i64 %indvars.iv.i.i415
   %i.mu = load i16, ptr %i.mt, align 2, !tbaa !77
   %i.mv = icmp eq i16 %i.mu, -1
@@ -736,7 +736,7 @@ bb.ax:                                            ; preds = %bb.aw, %_ZL17getPol
 
 bb.ay:                                            ; preds = %.lr.ph.i.i414
   %indvars.iv.next.i.i416 = add nuw nsw i64 %indvars.iv.i.i415, 1 ; 2 uses
-  %exitcond.not.i.i417 = icmp eq i64 %indvars.iv.next.i.i416, %wide.trip.count.i.i
+  %exitcond.not.i.i417 = icmp eq i64 %indvars.iv.next.i.i416, %i.br
   br i1 %exitcond.not.i.i417, label %.lr.ph.preheader.i28.i, label %.lr.ph.i.i414
 
 ._crit_edge.loopexit.split.loop.exit15.i.i423:    ; preds = %.lr.ph.i.i414
@@ -756,7 +756,7 @@ bb.ay:                                            ; preds = %.lr.ph.i.i414
 
 bb.az:                                            ; preds = %.lr.ph.i30.i
   %indvars.iv.next.i32.i = add nuw nsw i64 %indvars.iv.i31.i, 1 ; 2 uses
-  %exitcond.not.i33.i = icmp eq i64 %indvars.iv.next.i32.i, %wide.trip.count.i.i
+  %exitcond.not.i33.i = icmp eq i64 %indvars.iv.next.i32.i, %i.br
   br i1 %exitcond.not.i33.i, label %_ZL14countPolyVertsPKti.exit35.i, label %.lr.ph.i30.i
 
 ._crit_edge.loopexit.split.loop.exit15.i34.i:     ; preds = %.lr.ph.i30.i
@@ -1159,7 +1159,7 @@ bb.bn:                                            ; preds = %_ZL15canRemoveVerte
   %.0371.lcssa.i = phi i32 [ 0, %bb.bn ], [ %.1372.lcssa.i, %._crit_edge.i454 ] ; 5 uses
   %i.wy = sext i32 %.0371.lcssa.i to i64
   %i.wz = shl nsw i64 %i.wy, 2
-  %i.xa = sext i32 %i.ws to i64                   ; 9 uses
+  %i.xa = sext i32 %i.ws to i64                   ; 11 uses
   %i.xb = mul i64 %i.wz, %i.xa                    ; 4 uses
   %i.xc = shl i64 %i.xb, 2
   %i.xd = tail call noundef ptr @_Z7rcAllocm11rcAllocHint(i64 noundef %i.xc, i32 noundef 1) #8 ; 20 uses
@@ -1562,10 +1562,10 @@ bb.dc:                                            ; preds = %._crit_edge657.i
   br i1 %i.aoj, label %.preheader.i448, label %.thread.i446
 
 .preheader.i448:                                  ; preds = %bb.dc
-  %wide.trip.count.i.i.i = zext nneg i32 %i.ws to i64 ; 6 uses
   %i.aok = shl nuw i32 %i.ws, 1
   %i.aol = zext i32 %i.aok to i64                 ; 2 uses
   %i.aom = shl nuw nsw i64 %i.xa, 1
+  %4 = zext nneg i32 %i.ws to i64                 ; 4 uses
   %i.aon = icmp sgt i32 %.1333.i, 1
   br i1 %i.aon, label %.lr.ph679.preheader.i.preheader, label %.thread.i446
 
@@ -1601,7 +1601,7 @@ bb.dc:                                            ; preds = %._crit_edge657.i
   %.0322674.i = phi i32 [ 0, %.lr.ph679.preheader.i ], [ %.2324.i, %.loopexit581.i ]
   %.0325673.i = phi i32 [ 0, %.lr.ph679.preheader.i ], [ %.2327.i, %.loopexit581.i ]
   %.0328672.i = phi i32 [ 0, %.lr.ph679.preheader.i ], [ %.2330.i, %.loopexit581.i ]
-  %i.aot = mul nuw nsw i64 %indvars.iv754.i, %wide.trip.count.i.i.i
+  %i.aot = mul nuw nsw i64 %indvars.iv754.i, %4
   %i.aou = getelementptr inbounds nuw [2 x i8], ptr %i.amn, i64 %i.aot ; 7 uses
   %i.aov = trunc nuw nsw i64 %indvars.iv754.i to i32
   br label %bb.dd
@@ -1613,7 +1613,7 @@ bb.dd:                                            ; preds = %bb.dm, %.lr.ph666.i
   %.1323661.i = phi i32 [ %.0322674.i, %.lr.ph666.i ], [ %.2324.i, %bb.dm ]
   %.1326660.i = phi i32 [ %.0325673.i, %.lr.ph666.i ], [ %.2327.i, %bb.dm ]
   %.1329659.i = phi i32 [ %.0328672.i, %.lr.ph666.i ], [ %.2330.i, %bb.dm ] ; 2 uses
-  %i.aow = mul nuw nsw i64 %indvars.iv749.i, %wide.trip.count.i.i.i
+  %i.aow = mul nuw nsw i64 %indvars.iv749.i, %4
   %i.aox = getelementptr inbounds nuw [2 x i8], ptr %i.amn, i64 %i.aow ; 6 uses
   br label %.lr.ph.i.i502
 
@@ -1626,7 +1626,7 @@ bb.dd:                                            ; preds = %bb.dm, %.lr.ph666.i
 
 bb.de:                                            ; preds = %.lr.ph.i.i502
   %indvars.iv.next.i.i504 = add nuw nsw i64 %indvars.iv.i.i503, 1 ; 2 uses
-  %exitcond.not.i.i505 = icmp eq i64 %indvars.iv.next.i.i504, %wide.trip.count.i.i.i
+  %exitcond.not.i.i505 = icmp eq i64 %indvars.iv.next.i.i504, %4
   br i1 %exitcond.not.i.i505, label %.lr.ph.preheader.i92.i506, label %.lr.ph.i.i502
 
 ._crit_edge.loopexit.split.loop.exit15.i.i512:    ; preds = %.lr.ph.i.i502
@@ -1646,7 +1646,7 @@ bb.de:                                            ; preds = %.lr.ph.i.i502
 
 bb.df:                                            ; preds = %.lr.ph.i94.i507
   %indvars.iv.next.i96.i509 = add nuw nsw i64 %indvars.iv.i95.i508, 1 ; 2 uses
-  %exitcond.not.i97.i510 = icmp eq i64 %indvars.iv.next.i96.i509, %wide.trip.count.i.i.i
+  %exitcond.not.i97.i510 = icmp eq i64 %indvars.iv.next.i96.i509, %4
   br i1 %exitcond.not.i97.i510, label %_ZL14countPolyVertsPKti.exit99.i467, label %.lr.ph.i94.i507
 
 ._crit_edge.loopexit.split.loop.exit15.i98.i511:  ; preds = %.lr.ph.i94.i507
@@ -1875,7 +1875,7 @@ bb.dm:                                            ; preds = %bb.dl, %_ZL17getPol
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.dn, %.lr.ph.preheader.i.i.i
-  %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.dn ] ; 3 uses
+  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %bb.dn ], [ 0, %.lr.ph.preheader.i.i.i ] ; 3 uses
   %i.auk = getelementptr inbounds nuw [2 x i8], ptr %i.aug, i64 %indvars.iv.i.i.i
   %i.aul = load i16, ptr %i.auk, align 2, !tbaa !77
   %i.aum = icmp eq i16 %i.aul, -1
@@ -1883,7 +1883,7 @@ bb.dm:                                            ; preds = %bb.dl, %_ZL17getPol
 
 bb.dn:                                            ; preds = %.lr.ph.i.i.i
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
+  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %i.xa
   br i1 %exitcond.not.i.i.i, label %.lr.ph.preheader.i28.i.i, label %.lr.ph.i.i.i
 
 ._crit_edge.loopexit.split.loop.exit15.i.i.i:     ; preds = %.lr.ph.i.i.i
@@ -1903,7 +1903,7 @@ bb.dn:                                            ; preds = %.lr.ph.i.i.i
 
 bb.do:                                            ; preds = %.lr.ph.i30.i.i
   %indvars.iv.next.i32.i.i = add nuw nsw i64 %indvars.iv.i31.i.i, 1 ; 2 uses
-  %exitcond.not.i33.i.i = icmp eq i64 %indvars.iv.next.i32.i.i, %wide.trip.count.i.i.i
+  %exitcond.not.i33.i.i = icmp eq i64 %indvars.iv.next.i32.i.i, %i.xa
   br i1 %exitcond.not.i33.i.i, label %_ZL14countPolyVertsPKti.exit35.i.i, label %.lr.ph.i30.i.i
 
 ._crit_edge.loopexit.split.loop.exit15.i34.i.i:   ; preds = %.lr.ph.i30.i.i
