@@ -205,20 +205,20 @@ _ZNKSt8_Rb_treeIN4llvm11logicalview15LVAttributeKindES2_St9_IdentityIS2_ESt4less
   br i1 %i.ar, label %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit.thr_comm, label %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit
 
 _ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit.thr_comm: ; preds = %_ZNKSt8_Rb_treeIN4llvm11logicalview15LVAttributeKindES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE14_M_lower_boundEPKSt13_Rb_tree_nodeIS2_EPKSt18_Rb_tree_node_baseRKS2_.exit.i.i.i30, %_ZNK4llvm11logicalview9LVOptions18getAttributeGlobalEv.exit
-  br i1 %.sroa.0.0.i.i.i20, label %bb.g, label %bb.m
+  br i1 %.sroa.0.0.i.i.i20, label %bb.h, label %bb.m
 
 _ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit: ; preds = %_ZNKSt8_Rb_treeIN4llvm11logicalview15LVAttributeKindES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE14_M_lower_boundEPKSt13_Rb_tree_nodeIS2_EPKSt18_Rb_tree_node_baseRKS2_.exit.i.i.i30
   %i.as = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i25, i64 32
   %i.at = load i32, ptr %i.as, align 4, !tbaa !394
-  %i.au = icmp slt i32 %i.at, 20                  ; 2 uses
+  %i.au = icmp slt i32 %i.at, 20                  ; 3 uses
   %or.cond10 = xor i1 %.sroa.0.0.i.i.i20, %i.au
   br i1 %or.cond10, label %bb.g, label %bb.m
 
-bb.g:                                             ; preds = %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit.thr_comm, %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit
-  %.sroa.0.0.i.i.i3158 = phi i1 [ false, %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit.thr_comm ], [ %i.au, %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit ]
+bb.g:                                             ; preds = %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit
   br i1 %.sroa.0.0.i.i.i20, label %bb.h, label %bb.j
 
-bb.h:                                             ; preds = %bb.g
+bb.h:                                             ; preds = %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit.thr_comm, %bb.g
+  %.sroa.0.0.i.i.i314864 = phi i1 [ %i.au, %bb.g ], [ false, %_ZNK4llvm11logicalview9LVOptions17getAttributeLocalEv.exit.thr_comm ] ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 84
   %i.aw = load i32, ptr %i.av, align 4, !tbaa !190
   %i.ax = and i32 %i.aw, 8
@@ -233,7 +233,8 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not49, label %_ZNK4llvm11logicalview9LVOptions21getAttributeGeneratedEv.exit.thread, label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
-  br i1 %.sroa.0.0.i.i.i3158, label %bb.k, label %bb.m
+  %.sroa.0.0.i.i.i314863 = phi i1 [ %.sroa.0.0.i.i.i314864, %bb.i ], [ %.sroa.0.0.i.i.i314864, %bb.h ], [ %i.au, %bb.g ]
+  br i1 %.sroa.0.0.i.i.i314863, label %bb.k, label %bb.m
 
 bb.k:                                             ; preds = %bb.j
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 84

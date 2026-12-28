@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %mbedtls_mpi_get_bit
 bb.r:                                             ; preds = %.lr.ph.i.i87
   %i.bl = add nsw i64 %.03545.i.i88, -1           ; 2 uses
   %.not.i.i94 = icmp eq i64 %i.bl, 0
-  br i1 %.not.i.i94, label %mbedtls_mpi_cmp_int.exit95, label %.lr.ph.i.i87, !llvm.loop !1
+  br i1 %.not.i.i94, label %mbedtls_mpi_cmp_int.exit95.thr_comm, label %.lr.ph.i.i87, !llvm.loop !1
 
 .lr.ph51.i.i90:                                   ; preds = %.lr.ph.i.i87
   %i.bm = icmp ugt i64 %.03545.i.i88, 1
@@ -219,7 +219,7 @@ bb.s:                                             ; preds = %.lr.ph51.i.i90
 
 bb.t:                                             ; preds = %.lr.ph51.i.i90
   %or.cond172 = icmp slt i16 %i.bo, 0
-  br i1 %or.cond172, label %mbedtls_mpi_cmp_int.exit95, label %.preheader.preheader.i.i
+  br i1 %or.cond172, label %mbedtls_mpi_cmp_int.exit95.thr_comm, label %.preheader.preheader.i.i
 
 .preheader.preheader.i.i:                         ; preds = %bb.t
   %i.bq = icmp ugt i64 %i.bg, 1
@@ -238,8 +238,12 @@ bb.w:                                             ; preds = %bb.v
   %i.bu = sub nsw i32 0, %i.bt
   br label %mbedtls_mpi_cmp_int.exit95
 
-mbedtls_mpi_cmp_int.exit95:                       ; preds = %bb.r, %bb.t, %bb.s, %bb.u, %bb.w
-  %.036.i.i93 = phi i32 [ -1, %bb.t ], [ %i.bp, %bb.s ], [ %i.bu, %bb.w ], [ %i.br, %bb.u ], [ -1, %bb.r ]
+mbedtls_mpi_cmp_int.exit95.thr_comm:              ; preds = %bb.r, %bb.t
+  %4 = icmp eq ptr %2, %3
+  br i1 %4, label %mbedtls_mpi_cmp_mpi.exit.thread133, label %.thread170
+
+mbedtls_mpi_cmp_int.exit95:                       ; preds = %bb.s, %bb.u, %bb.w
+  %.036.i.i93 = phi i32 [ %i.br, %bb.u ], [ %i.bp, %bb.s ], [ %i.bu, %bb.w ]
   %i.bv = icmp eq i32 %.036.i.i93, 0
   %i.bw = icmp eq ptr %2, %3
   %or.cond84 = or i1 %i.bw, %i.bv
@@ -249,7 +253,7 @@ bb.x:                                             ; preds = %bb.q
   %.old = icmp eq ptr %2, %3
   br i1 %.old, label %mbedtls_mpi_cmp_mpi.exit.thread133, label %.thread142
 
-.thread170:                                       ; preds = %mbedtls_mpi_cmp_int.exit95
+.thread170:                                       ; preds = %mbedtls_mpi_cmp_int.exit95, %mbedtls_mpi_cmp_int.exit95.thr_comm
   %i.bx = icmp eq ptr %1, %3
   %i.by = icmp eq ptr %0, %3
   %or.cond = or i1 %i.bx, %i.by
@@ -431,8 +435,8 @@ mbedtls_mpi_free.exit:                            ; preds = %bb.z, %.thread142, 
   call void @free(ptr noundef %.058165) #17
   br label %mbedtls_mpi_cmp_mpi.exit.thread133
 
-mbedtls_mpi_cmp_mpi.exit.thread133:               ; preds = %bb.v, %mbedtls_mpi_cmp_mpi.exit.thread, %bb.l, %bb.x, %.thread170, %mbedtls_mpi_cmp_int.exit, %mbedtls_mpi_cmp_mpi.exit, %mbedtls_mpi_get_bit.exit, %mbedtls_mpi_cmp_int.exit95, %mbedtls_mpi_free.exit
-  %.0 = phi i32 [ %.1166, %mbedtls_mpi_free.exit ], [ -135, %mbedtls_mpi_cmp_int.exit ], [ -135, %mbedtls_mpi_cmp_int.exit95 ], [ -135, %mbedtls_mpi_get_bit.exit ], [ -135, %mbedtls_mpi_cmp_mpi.exit ], [ -135, %.thread170 ], [ -135, %bb.x ], [ -135, %mbedtls_mpi_cmp_mpi.exit.thread ], [ -135, %bb.l ], [ -135, %bb.v ]
+mbedtls_mpi_cmp_mpi.exit.thread133:               ; preds = %bb.v, %mbedtls_mpi_cmp_mpi.exit.thread, %bb.l, %mbedtls_mpi_cmp_int.exit95.thr_comm, %bb.x, %.thread170, %mbedtls_mpi_cmp_int.exit, %mbedtls_mpi_cmp_mpi.exit, %mbedtls_mpi_get_bit.exit, %mbedtls_mpi_cmp_int.exit95, %mbedtls_mpi_free.exit
+  %.0 = phi i32 [ %.1166, %mbedtls_mpi_free.exit ], [ -135, %mbedtls_mpi_cmp_int.exit ], [ -135, %mbedtls_mpi_cmp_int.exit95 ], [ -135, %mbedtls_mpi_get_bit.exit ], [ -135, %mbedtls_mpi_cmp_mpi.exit ], [ -135, %.thread170 ], [ -135, %bb.x ], [ -135, %mbedtls_mpi_cmp_int.exit95.thr_comm ], [ -135, %bb.l ], [ -135, %mbedtls_mpi_cmp_mpi.exit.thread ], [ -135, %bb.v ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   ret i32 %.0
 }
@@ -835,12 +839,12 @@ bb.au:                                            ; preds = %bb.at
   br label %.thread97
 
 .loopexit:                                        ; preds = %bb.ah, %bb.ag, %.critedge, %bb.al, %bb.am, %bb.an, %bb.ap, %bb.aq, %bb.ar, %bb.ab, %bb.aa, %bb.v, %bb.u, %bb.l, %bb.k, %bb.j, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.1 = phi i32 [ %i.o, %bb.a ], [ %i.p, %bb.b ], [ %i.q, %bb.c ], [ %i.r, %bb.d ], [ %i.s, %bb.e ], [ %i.at, %bb.am ], [ %i.w, %bb.j ], [ %i.x, %bb.k ], [ %i.y, %bb.l ], [ %i.au, %bb.an ], [ %i.ac, %bb.u ], [ %i.ad, %bb.v ], [ %i.aw, %bb.ap ], [ %i.ah, %bb.aa ], [ %i.ai, %bb.ab ], [ %i.ao, %bb.ag ], [ %i.ap, %bb.ah ], [ %i.ax, %bb.aq ], [ %i.ay, %bb.ar ], [ %i.as, %bb.al ], [ %i.an, %.critedge ] ; 2 uses
+  %.1 = phi i32 [ %i.o, %bb.a ], [ %i.p, %bb.b ], [ %i.q, %bb.c ], [ %i.r, %bb.d ], [ %i.s, %bb.e ], [ %i.aw, %bb.ap ], [ %i.w, %bb.j ], [ %i.x, %bb.k ], [ %i.y, %bb.l ], [ %i.ax, %bb.aq ], [ %i.ac, %bb.u ], [ %i.ad, %bb.v ], [ %i.ay, %bb.ar ], [ %i.ah, %bb.aa ], [ %i.ai, %bb.ab ], [ %i.ap, %bb.ah ], [ %i.an, %.critedge ], [ %i.ao, %bb.ag ], [ %i.as, %bb.al ], [ %i.at, %bb.am ], [ %i.au, %bb.an ] ; 2 uses
   %.not101 = icmp eq i32 %0, 0
   br i1 %.not101, label %.thread97, label %.loopexit.thread
 
-.loopexit.thread:                                 ; preds = %bb.h, %bb.r, %bb.y, %bb.ae, %bb.ak, %.loopexit
-  %.1139 = phi i32 [ %.1, %.loopexit ], [ 1, %bb.ak ], [ 1, %bb.ae ], [ 1, %bb.y ], [ 1, %bb.r ], [ 1, %bb.h ] ; 2 uses
+.loopexit.thread:                                 ; preds = %bb.ak, %bb.ae, %bb.y, %bb.r, %bb.h, %.loopexit
+  %.1139 = phi i32 [ %.1, %.loopexit ], [ 1, %bb.h ], [ 1, %bb.r ], [ 1, %bb.y ], [ 1, %bb.ae ], [ 1, %bb.ak ] ; 2 uses
   %i.ba = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.19, i32 noundef %.1139) ; 0 uses
   br label %.thread97
 

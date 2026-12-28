@@ -204,14 +204,18 @@ define internal fastcc ptr @var_access(ptr nofree readonly captures(none) %.0.va
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %.0.val, i64 56 ; 2 uses
   %i.b = icmp sgt i64 %0, 1017
-  br i1 %i.b, label %.lr.ph, label %.critedge
+  br i1 %i.b, label %.lr.ph, label %..critedge_crit_edge
+
+..critedge_crit_edge:                             ; preds = %bb.a
+  %1 = icmp sgt i64 %0, -1
+  br i1 %1, label %bb.c, label %bb.e
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
   %.03 = phi ptr [ %i.f, %bb.b ], [ %i.a, %bb.a ] ; 3 uses
-  %.0132 = phi i64 [ %i.g, %bb.b ], [ %0, %bb.a ] ; 3 uses
+  %.0132 = phi i64 [ %i.g, %bb.b ], [ %0, %bb.a ] ; 4 uses
   %i.c = load i64, ptr %.03, align 8, !tbaa !52
   %i.d = icmp eq i64 %i.c, 1018
-  br i1 %i.d, label %bb.b, label %.critedge
+  br i1 %i.d, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %.lr.ph
   %i.e = getelementptr inbounds nuw i8, ptr %.03, i64 8
@@ -222,27 +226,26 @@ bb.b:                                             ; preds = %.lr.ph
   %or.cond = select i1 %i.h, i1 %i.i, i1 false
   br i1 %or.cond, label %.lr.ph, label %.critedge, !llvm.loop !165
 
-.critedge:                                        ; preds = %.lr.ph, %bb.b, %bb.a
-  %.013.lcssa = phi i64 [ %0, %bb.a ], [ %i.g, %bb.b ], [ %.0132, %.lr.ph ] ; 3 uses
-  %.0.lcssa = phi ptr [ %i.a, %bb.a ], [ %i.f, %bb.b ], [ %.03, %.lr.ph ] ; 2 uses
-  %.lcssa = phi i1 [ true, %bb.a ], [ %i.i, %bb.b ], [ true, %.lr.ph ]
-  %i.j = icmp sgt i64 %.013.lcssa, -1
-  %or.cond16.not = and i1 %i.j, %.lcssa
+.critedge:                                        ; preds = %bb.b
+  %i.j = icmp sgt i64 %.0132, 1017
+  %or.cond16.not = and i1 %i.j, %i.i
   br i1 %or.cond16.not, label %bb.c, label %bb.e
 
-bb.c:                                             ; preds = %.critedge
-  %i.k = load i64, ptr %.0.lcssa, align 8, !tbaa !52
-  %.not = icmp slt i64 %.013.lcssa, %i.k
+bb.c:                                             ; preds = %.lr.ph, %..critedge_crit_edge, %.critedge
+  %.0.lcssa13 = phi ptr [ %i.a, %..critedge_crit_edge ], [ %i.f, %.critedge ], [ %.03, %.lr.ph ] ; 2 uses
+  %.013.lcssa12 = phi i64 [ %0, %..critedge_crit_edge ], [ %i.g, %.critedge ], [ %.0132, %.lr.ph ] ; 2 uses
+  %i.k = load i64, ptr %.0.lcssa13, align 8, !tbaa !52
+  %.not = icmp slt i64 %.013.lcssa12, %i.k
   br i1 %.not, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.l = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 16
-  %i.m = getelementptr inbounds nuw [8 x i8], ptr %i.l, i64 %.013.lcssa
+  %i.l = getelementptr inbounds nuw i8, ptr %.0.lcssa13, i64 16
+  %i.m = getelementptr inbounds nuw [8 x i8], ptr %i.l, i64 %.013.lcssa12
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !101
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.c, %.critedge, %bb.d
-  %.014 = phi ptr [ null, %.critedge ], [ %i.n, %bb.d ], [ null, %bb.c ]
+bb.e:                                             ; preds = %..critedge_crit_edge, %bb.c, %.critedge, %bb.d
+  %.014 = phi ptr [ null, %.critedge ], [ %i.n, %bb.d ], [ null, %bb.c ], [ null, %..critedge_crit_edge ]
   ret ptr %.014
 }
 

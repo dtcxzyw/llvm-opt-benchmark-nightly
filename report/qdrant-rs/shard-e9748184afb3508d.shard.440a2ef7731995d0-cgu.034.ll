@@ -202,7 +202,7 @@ bb.a:
   %i.h = alloca [192 x i8], align 8               ; 5 uses
   %i.i = alloca [56 x i8], align 8                ; 4 uses
   %i.j = alloca [96 x i8], align 8                ; 9 uses
-  %i.k = alloca [72 x i8], align 8                ; 8 uses
+  %i.k = alloca [72 x i8], align 8                ; 9 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 128
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 56
@@ -211,18 +211,22 @@ bb.a:
   invoke void @_RNvXsn_NtNtCs5QaNqjAn6vc_5shard10operations9point_opsNtNtNtCs607s0NAIaWN_7segment10data_types7vectors20VectorStructInternalINtNtCskKLDkoKarTP_4core7convert7TryFromNtB5_21VectorStructPersistedE8try_from(ptr noalias nofree noundef nonnull sret([96 x i8]) align 8 captures(none) dereferenceable(96) %i.j, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(56) %1)
           to label %bb.c unwind label %bb.b
 
-.body.a:                                          ; preds = %bb.e, %bb.b, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueEECs5QaNqjAn6vc_5shard.exit
-  %.pn25 = phi { ptr, i32 } [ %.pn, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueEECs5QaNqjAn6vc_5shard.exit ], [ %i.p, %bb.b ], [ %i.r, %bb.e ]
-  %.sroa.013.0 = phi i1 [ %.not23, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueEECs5QaNqjAn6vc_5shard.exit ], [ true, %bb.b ], [ true, %bb.e ]
+.body.a:                                          ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueEECs5QaNqjAn6vc_5shard.exit
   %i.n = load i64, ptr %i.k, align 8, !range !5, !noundef !6
   %i.o = icmp ne i64 %i.n, -1
-  %or.cond = and i1 %.sroa.013.0, %i.o
+  %or.cond = and i1 %.not23, %i.o
   br i1 %or.cond, label %bb.v, label %bb.u
 
 bb.b:                                             ; preds = %bb.f, %bb.h, %bb.a
   %i.p = landingpad { ptr, i32 }
           cleanup
-  br label %.body.a
+  br label %.body
+
+.body:                                            ; preds = %bb.e, %bb.b
+  %eh.lpad-body = phi { ptr, i32 } [ %i.p, %bb.b ], [ %i.r, %bb.e ] ; 2 uses
+  %2 = load i64, ptr %i.k, align 8, !range !5, !noundef !6
+  %.not30 = icmp eq i64 %2, -1
+  br i1 %.not30, label %bb.u, label %bb.v
 
 bb.c:                                             ; preds = %bb.a
   %i.q = load i64, ptr %i.j, align 8, !range !450, !noundef !6
@@ -244,7 +248,7 @@ bb.e:                                             ; preds = %_RINvMNtCskKLDkoKar
   %i.r = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs607s0NAIaWN_7segment6common15operation_error14OperationErrorECs5QaNqjAn6vc_5shard(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.c) #14
-          to label %.body.a unwind label %bb.g
+          to label %.body unwind label %bb.g
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsexYYUdYSQU6_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECs5QaNqjAn6vc_5shard.exit.i: ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !451
@@ -294,7 +298,7 @@ bb.k:                                             ; preds = %bb.i
           to label %bb.m unwind label %bb.l       ; 2 uses
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueEECs5QaNqjAn6vc_5shard.exit: ; preds = %bb.p, %bb.l
-  %.pn = phi { ptr, i32 } [ %i.x, %bb.l ], [ %i.aa, %bb.p ]
+  %.pn = phi { ptr, i32 } [ %i.x, %bb.l ], [ %i.aa, %bb.p ] ; 2 uses
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant7VectorsECs5QaNqjAn6vc_5shard(ptr noalias nofree noundef align 8 dereferenceable(192) %i.h) #14
           to label %.body.a unwind label %bb.s
 
@@ -362,10 +366,12 @@ bb.t:                                             ; preds = %bb.f
   call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs607s0NAIaWN_7segment5types7PayloadEECs5QaNqjAn6vc_5shard(ptr noalias nofree noundef align 8 dereferenceable(72) %i.k)
   br label %bb.r
 
-bb.u:                                             ; preds = %bb.v, %.body.a
-  resume { ptr, i32 } %.pn25
+bb.u:                                             ; preds = %.body, %bb.v, %.body.a
+  %.pn2528 = phi { ptr, i32 } [ %eh.lpad-body, %.body ], [ %.pn2529, %bb.v ], [ %.pn, %.body.a ]
+  resume { ptr, i32 } %.pn2528
 
-bb.v:                                             ; preds = %.body.a
+bb.v:                                             ; preds = %.body, %.body.a
+  %.pn2529 = phi { ptr, i32 } [ %eh.lpad-body, %.body ], [ %.pn, %.body.a ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types7PayloadECs5QaNqjAn6vc_5shard(ptr noalias nofree noundef align 8 dereferenceable(72) %i.k) #14
           to label %bb.u unwind label %bb.s
 }

@@ -205,8 +205,8 @@ bb.j:                                             ; preds = %bb.i
   %i.ax = trunc i24 %i.aw to i1
   br i1 %i.ax, label %bb.l, label %bb.o
 
-bb.k:                                             ; preds = %bb.as, %bb.f, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit, %bb.e, %bb.o, %bb.i, %bb.c, %bb.a, %bb.h, %bb.x, %.loopexit, %_RNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x2re4fast8compilerNtB4_15PatternSplitter14finish_literal.exit40.thread, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechE8push_mutCs7gfv9tzbXmh_6yara_x.exit30, %bb.r, %bb.d
-  %.sroa.0.0 = phi i8 [ 2, %bb.f ], [ -1, %bb.a ], [ -1, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechE8push_mutCs7gfv9tzbXmh_6yara_x.exit30 ], [ 2, %bb.i ], [ 2, %bb.r ], [ -1, %bb.c ], [ 2, %bb.d ], [ 2, %bb.o ], [ 2, %bb.e ], [ 2, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit ], [ -1, %_RNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x2re4fast8compilerNtB4_15PatternSplitter14finish_literal.exit40.thread ], [ -1, %.loopexit ], [ -1, %bb.x ], [ -1, %bb.h ], [ 1, %bb.as ]
+bb.k:                                             ; preds = %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm, %bb.as, %bb.f, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit, %bb.e, %bb.o, %bb.i, %bb.c, %bb.a, %bb.h, %bb.x, %.loopexit, %_RNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x2re4fast8compilerNtB4_15PatternSplitter14finish_literal.exit40.thread, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechE8push_mutCs7gfv9tzbXmh_6yara_x.exit30, %bb.r, %bb.d
+  %.sroa.0.0 = phi i8 [ 2, %bb.f ], [ -1, %bb.a ], [ -1, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechE8push_mutCs7gfv9tzbXmh_6yara_x.exit30 ], [ 2, %bb.i ], [ 2, %bb.r ], [ -1, %bb.c ], [ 2, %bb.d ], [ 2, %bb.o ], [ 2, %bb.e ], [ 2, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit ], [ -1, %_RNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x2re4fast8compilerNtB4_15PatternSplitter14finish_literal.exit40.thread ], [ -1, %.loopexit ], [ -1, %bb.x ], [ -1, %bb.h ], [ 1, %bb.as ], [ 2, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm ]
   ret i8 %.sroa.0.0
 
 bb.l:                                             ; preds = %bb.j
@@ -334,13 +334,13 @@ common.resume:                                    ; preds = %bb.ay, %bb.s
 
 bb.z:                                             ; preds = %bb.e
   %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.cf = load ptr, ptr %i.ce, align 8, !nonnull !5, !noundef !5 ; 4 uses
+  %i.cf = load ptr, ptr %i.ce, align 8, !nonnull !5, !noundef !5 ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5773)
   %i.cg = load i64, ptr %i.cf, align 8, !range !37, !alias.scope !5773, !noundef !5 ; 3 uses
   %i.ch = icmp ne i64 %i.cg, 4
   tail call void @llvm.assume(i1 %i.ch)
   %.inv.i = icmp samesign ult i64 %i.cg, 2
-  br i1 %.inv.i, label %bb.aa, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit
+  br i1 %.inv.i, label %bb.aa, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm
 
 bb.aa:                                            ; preds = %bb.z
   %i.ci = trunc nuw i64 %i.cg to i1
@@ -352,15 +352,15 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.ci, label %bb.ab, label %bb.ac
 
 bb.ab:                                            ; preds = %bb.aa
-  br i1 %.not3.i, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit, label %bb.af
+  br i1 %.not3.i, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm, label %bb.af
 
 bb.ac:                                            ; preds = %bb.aa
-  br i1 %.not3.i, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit, label %bb.ad
+  br i1 %.not3.i, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.cn = load i32, ptr %i.ck, align 4, !range !26, !noalias !5773, !noundef !5
   %i.co = icmp eq i32 %i.cn, 0
-  br i1 %i.co, label %bb.ae, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit
+  br i1 %i.co, label %bb.ae, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm
 
 bb.ae:                                            ; preds = %bb.ad
   %i.cp = getelementptr inbounds nuw i8, ptr %i.ck, i64 4
@@ -371,7 +371,7 @@ bb.ae:                                            ; preds = %bb.ad
 bb.af:                                            ; preds = %bb.ab
   %i.cs = load i8, ptr %i.ck, align 1, !noalias !5773, !noundef !5
   %i.ct = icmp eq i8 %i.cs, 0
-  br i1 %i.ct, label %bb.ag, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit
+  br i1 %i.ct, label %bb.ag, label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm
 
 bb.ag:                                            ; preds = %bb.af
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ck, i64 1
@@ -379,15 +379,20 @@ bb.ag:                                            ; preds = %bb.af
   %i.cw = icmp eq i8 %i.cv, -1
   br label %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit
 
-_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit: ; preds = %bb.z, %bb.ab, %bb.ac, %bb.ad, %bb.ae, %bb.af, %bb.ag
-  %.sroa.0.0.i = phi i1 [ false, %bb.ab ], [ false, %bb.ad ], [ false, %bb.ac ], [ false, %bb.z ], [ %i.cr, %bb.ae ], [ %i.cw, %bb.ag ], [ false, %bb.af ]
-  %i.cx = tail call noundef zeroext i1 @_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir23any_byte_except_newline(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.cf) ; 3 uses
+_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm: ; preds = %bb.af, %bb.z, %bb.ac, %bb.ad, %bb.ab
+  %2 = tail call noundef zeroext i1 @_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir23any_byte_except_newline(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.cf)
+  br i1 %2, label %bb.ah, label %bb.k
+
+_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit: ; preds = %bb.ae, %bb.ag
+  %.sroa.0.0.i = phi i1 [ %i.cr, %bb.ae ], [ %i.cw, %bb.ag ]
+  %i.cx = tail call noundef zeroext i1 @_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir23any_byte_except_newline(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.cf) ; 2 uses
   %brmerge = or i1 %.sroa.0.0.i, %i.cx
   br i1 %brmerge, label %bb.ah, label %bb.k
 
-bb.ah:                                            ; preds = %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit
+bb.ah:                                            ; preds = %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit
+  %3 = phi i1 [ true, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit.thr_comm ], [ %i.cx, %_RNvNtNtCs7gfv9tzbXmh_6yara_x2re3hir8any_byte.exit ] ; 2 uses
   %i.cy = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.cz = xor i1 %i.cx, true                      ; 2 uses
+  %i.cz = xor i1 %3, true                         ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.db = load i32, ptr %i.da, align 8, !noundef !5 ; 5 uses
   %i.dc = load i32, ptr %i.cy, align 8, !range !33, !noundef !5 ; 2 uses
@@ -398,7 +403,7 @@ bb.ah:                                            ; preds = %_RNvNtNtCs7gfv9tzbX
   %or.cond28 = select i1 %i.df, i1 %i.dg, i1 false ; 2 uses
   %or.cond28.not = xor i1 %or.cond28, true
   %i.dh = icmp ugt i32 %i.de, 8
-  %brmerge4 = or i1 %i.cx, %i.dh
+  %brmerge4 = or i1 %3, %i.dh
   %or.cond29 = select i1 %or.cond28.not, i1 true, i1 %brmerge4
   br i1 %or.cond29, label %bb.ai, label %.preheader
 

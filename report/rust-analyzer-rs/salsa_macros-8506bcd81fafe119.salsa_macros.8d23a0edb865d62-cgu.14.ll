@@ -202,7 +202,7 @@ bb.a:
   %i.aj = alloca [208 x i8], align 8              ; 2 uses
   %i.ak = alloca [208 x i8], align 8              ; 2 uses
   %i.al = alloca [208 x i8], align 8              ; 4 uses
-  %i.am = alloca [208 x i8], align 8              ; 7 uses
+  %i.am = alloca [208 x i8], align 8              ; 8 uses
   %i.an = alloca [24 x i8], align 8               ; 5 uses
   %i.ao = alloca [8 x i8], align 8                ; 8 uses
   %i.ap = alloca [24 x i8], align 8               ; 2 uses
@@ -605,8 +605,8 @@ bb.cg:                                            ; preds = %bb.cf
   invoke void @_RINvMNtCshzWfHUSfYae_4core6optionINtB3_6OptionRNtNtCsgFSQ9XOTBNe_3syn4attr9AttributeE3mapINtNtB5_6result6ResultNtNtCsKXd8SJXguA_12salsa_macros6update15UpdateFieldArgsNtNtBN_5error5ErrorENCNCNvB1N_13update_derives_0s3_0EB1P_(ptr nonnull sret([208 x i8]) align 8 %i.aj, ptr align 8 %i.dt)
           to label %bb.ch unwind label %.thread170.loopexit.split-lp.loopexit.split-lp
 
-.thread:                                          ; preds = %bb.dz, %bb.dn, %bb.ft, %bb.gi, %bb.gs, %.thread170.loopexit.split-lp.loopexit.split-lp, %bb.ed, %bb.dj, %bb.hz, %bb.ia, %bb.cm
-  %.pn47 = phi { ptr, i32 } [ %.pn30.pn, %bb.ed ], [ %.pn45, %bb.ia ], [ %.pn45, %bb.cm ], [ %i.eq, %bb.hz ], [ %i.eq, %bb.dj ], [ %i.ft, %bb.gs ], [ %i.fq, %bb.gi ], [ %lpad.loopexit.split-lp, %.thread170.loopexit.split-lp.loopexit.split-lp ], [ %i.ev, %bb.dz ], [ %i.et, %bb.dn ], [ %i.fn, %bb.ft ]
+.thread:                                          ; preds = %bb.dz, %bb.dn, %bb.ft, %bb.gi, %bb.gs, %.thread170.loopexit.split-lp.loopexit.split-lp, %bb.ed, %bb.dj, %bb.hz, %.thr_comm60, %bb.ia, %bb.cm
+  %.pn47 = phi { ptr, i32 } [ %.pn30.pn, %bb.ed ], [ %.pn4562, %bb.ia ], [ %.pn45, %bb.cm ], [ %.pn45.ph, %.thr_comm60 ], [ %i.eq, %bb.hz ], [ %i.eq, %bb.dj ], [ %i.ft, %bb.gs ], [ %i.fq, %bb.gi ], [ %lpad.loopexit.split-lp, %.thread170.loopexit.split-lp.loopexit.split-lp ], [ %i.ev, %bb.dz ], [ %i.et, %bb.dn ], [ %i.fn, %bb.ft ]
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs1K5DUQUZc67_11proc_macro27LiteralEBD_(ptr nonnull align 8 %i.an) #18
           to label %.loopexit.split-lp unwind label %bb.bs
 
@@ -634,9 +634,15 @@ bb.cl:                                            ; preds = %bb.cj
   %i.ed = invoke align 8 ptr @_RNvMNtCshzWfHUSfYae_4core6optionINtB2_6OptionNtNtCsKXd8SJXguA_12salsa_macros6update15UpdateFieldArgsE6as_refBL_(ptr nonnull align 8 %i.am)
           to label %bb.co unwind label %bb.cn
 
-bb.cm:                                            ; preds = %bb.gu, %bb.dg, %bb.cu, %bb.cn
-  %.sroa.015.0 = phi i1 [ %.sroa.015.1, %bb.cn ], [ %.not24, %bb.gu ], [ true, %bb.dg ], [ true, %bb.cu ]
-  %.pn45 = phi { ptr, i32 } [ %i.eg, %bb.cn ], [ %.pn43, %bb.gu ], [ %i.eo, %bb.dg ], [ %i.em, %bb.cu ] ; 2 uses
+.thr_comm60:                                      ; preds = %bb.cu, %bb.dg
+  %.pn45.ph = phi { ptr, i32 } [ %i.em, %bb.cu ], [ %i.eo, %bb.dg ] ; 2 uses
+  %3 = load i64, ptr %i.am, align 8
+  %.not69 = icmp eq i64 %3, -3
+  br i1 %.not69, label %.thread, label %bb.ia
+
+bb.cm:                                            ; preds = %bb.gu, %bb.cn
+  %.sroa.015.0 = phi i1 [ %.sroa.015.1, %bb.cn ], [ %.not24, %bb.gu ]
+  %.pn45 = phi { ptr, i32 } [ %i.eg, %bb.cn ], [ %.pn43, %bb.gu ] ; 2 uses
   %i.ee = load i64, ptr %i.am, align 8
   %i.ef = icmp ne i64 %i.ee, -3
   %or.cond5 = and i1 %.sroa.015.0, %i.ef
@@ -685,7 +691,7 @@ bb.cu:                                            ; preds = %bb.de, %bb.dd, %bb.
   %i.em = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs1K5DUQUZc67_11proc_macro211TokenStreamECslCbDOIcU2Dw_5quote(ptr nonnull align 8 %i.m) #18
-          to label %bb.cm unwind label %bb.bs
+          to label %.thr_comm60 unwind label %bb.bs
 
 bb.cv:                                            ; preds = %bb.ct
   invoke void @_RNvNtCslCbDOIcU2Dw_5quote9___private11push_colon2(ptr nonnull align 8 %i.m)
@@ -736,7 +742,7 @@ bb.dg:                                            ; preds = %bb.dh, %bb.df
   %i.eo = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs1K5DUQUZc67_11proc_macro211TokenStreamECslCbDOIcU2Dw_5quote(ptr nonnull align 8 %i.n) #18
-          to label %bb.cm unwind label %bb.bs
+          to label %.thr_comm60 unwind label %bb.bs
 
 bb.dh:                                            ; preds = %bb.df
   %i.ep = invoke i32 @_RINvNtCsgFSQ9XOTBNe_3syn5token6UnsafeNtCs1K5DUQUZc67_11proc_macro24SpanECsKXd8SJXguA_12salsa_macros(i32 %i.en)
@@ -1139,7 +1145,8 @@ bb.hz:                                            ; preds = %bb.dj
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsKXd8SJXguA_12salsa_macros6update10UpdateWithEBF_(ptr nonnull align 8 %i.ag) #18
           to label %.thread unwind label %bb.bs
 
-bb.ia:                                            ; preds = %bb.cm
+bb.ia:                                            ; preds = %.thr_comm60, %bb.cm
+  %.pn4562 = phi { ptr, i32 } [ %.pn45.ph, %.thr_comm60 ], [ %.pn45, %bb.cm ]
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsKXd8SJXguA_12salsa_macros6update15UpdateFieldArgsEBF_(ptr nonnull align 8 %i.am) #18
           to label %.thread unwind label %bb.bs
 

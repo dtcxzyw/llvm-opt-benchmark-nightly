@@ -203,7 +203,7 @@ declare double @llvm.fmuladd.f64(double, double, double) #7
 define range(i32 -21, -22) i32 @arkStep_Predict(ptr noundef %0, i32 noundef %1, ptr noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !24   ; 15 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !24   ; 16 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.b, label %bb.c
 
@@ -453,7 +453,7 @@ bb.p:                                             ; preds = %bb.h
   %i.cn = getelementptr inbounds nuw i8, ptr %i.b, i64 28
   %i.co = load i32, ptr %i.cn, align 4, !tbaa !74
   %.not139 = icmp ne i32 %i.co, 0
-  %i.cp = icmp sgt i32 %1, 0                      ; 2 uses
+  %i.cp = icmp sgt i32 %1, 0                      ; 3 uses
   %or.cond168 = and i1 %.not139, %i.cp
   br i1 %or.cond168, label %.lr.ph, label %.loopexit152
 
@@ -523,7 +523,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
-  br i1 %cmp.n, label %.loopexit152, label %scalar.ph.preheader
+  br i1 %cmp.n, label %..loopexit152_crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %.lr.ph, %middle.block
   %indvars.iv.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph ], [ %n.vec, %middle.block ] ; 7 uses
@@ -549,7 +549,7 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   %indvars.iv.unr = phi i64 [ %indvars.iv.ph, %scalar.ph.preheader ], [ %indvars.iv.next.prol, %scalar.ph.prol ]
   %i.dy = add nsw i64 %wide.trip.count, -1
   %i.dz = icmp eq i64 %indvars.iv.ph, %i.dy
-  br i1 %i.dz, label %.loopexit152, label %scalar.ph
+  br i1 %i.dz, label %..loopexit152_crit_edge, label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.prol.loopexit, %scalar.ph
   %indvars.iv = phi i64 [ %indvars.iv.next.1, %scalar.ph ], [ %indvars.iv.unr, %scalar.ph.prol.loopexit ] ; 6 uses
@@ -576,37 +576,44 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   store ptr %i.eo, ptr %i.ep, align 8, !tbaa !98
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %exitcond.not.1 = icmp eq i64 %indvars.iv.next.1, %wide.trip.count
-  br i1 %exitcond.not.1, label %.loopexit152, label %scalar.ph, !llvm.loop !264
+  br i1 %exitcond.not.1, label %..loopexit152_crit_edge, label %scalar.ph, !llvm.loop !264
 
-.loopexit152:                                     ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %bb.p
-  %.3 = phi i32 [ 0, %bb.p ], [ %1, %middle.block ], [ %1, %scalar.ph ], [ %1, %scalar.ph.prol.loopexit ] ; 2 uses
+..loopexit152_crit_edge:                          ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  %4 = load i32, ptr %3, align 8, !tbaa !36
+  %.not140204 = icmp ne i32 %4, 0
+  %or.cond169205 = and i1 %.not140204, %i.cp
+  br i1 %or.cond169205, label %.lr.ph157, label %.loopexit
+
+.loopexit152:                                     ; preds = %bb.p
   %i.eq = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %i.er = load i32, ptr %i.eq, align 8, !tbaa !36
   %.not140 = icmp ne i32 %i.er, 0
   %or.cond169 = and i1 %.not140, %i.cp
   br i1 %or.cond169, label %.lr.ph157, label %.loopexit
 
-.lr.ph157:                                        ; preds = %.loopexit152
+.lr.ph157:                                        ; preds = %..loopexit152_crit_edge, %.loopexit152
+  %.3206 = phi i32 [ %1, %..loopexit152_crit_edge ], [ 0, %.loopexit152 ]
   %i.es = getelementptr inbounds nuw i8, ptr %i.s, i64 16
   %i.et = load ptr, ptr %i.es, align 8, !tbaa !113
   %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.et, i64 %i.v
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !114 ; 6 uses
   %i.ew = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   %i.ex = load ptr, ptr %i.ew, align 8, !tbaa !97 ; 6 uses
-  %i.ey = zext nneg i32 %.3 to i64                ; 5 uses
-  %wide.trip.count182 = zext nneg i32 %1 to i64   ; 6 uses
+  %i.ey = zext nneg i32 %.3206 to i64             ; 5 uses
+  %wide.trip.count182 = zext i32 %1 to i64        ; 6 uses
   %min.iters.check244 = icmp ult i32 %1, 14
   br i1 %min.iters.check244, label %scalar.ph243.preheader, label %vector.memcheck245
 
 vector.memcheck245:                               ; preds = %.lr.ph157
   %i.ez = shl nuw nsw i64 %i.ey, 3                ; 3 uses
-  %i.fa = getelementptr i8, ptr %i.k, i64 %i.ez   ; 2 uses
+  %i.fa = getelementptr nuw i8, ptr %i.k, i64 %i.ez ; 2 uses
   %i.fb = shl nuw nsw i64 %wide.trip.count182, 3  ; 3 uses
   %i.fc = add nuw nsw i64 %i.ez, %i.fb            ; 2 uses
   %i.fd = getelementptr i8, ptr %i.k, i64 %i.fc   ; 2 uses
   %i.fe = getelementptr i8, ptr %0, i64 744
   %i.ff = getelementptr i8, ptr %i.ev, i64 %i.fb
-  %i.fg = getelementptr i8, ptr %i.m, i64 %i.ez
+  %i.fg = getelementptr nuw i8, ptr %i.m, i64 %i.ez
   %i.fh = getelementptr i8, ptr %i.m, i64 %i.fc
   %i.fi = getelementptr i8, ptr %i.ex, i64 %i.fb
   %bound0246 = icmp ult ptr %i.fa, %i.fe
@@ -724,8 +731,8 @@ scalar.ph243:                                     ; preds = %scalar.ph243.prol.l
   %i.gx = trunc nuw i64 %indvars.iv.next176.lcssa to i32
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.loopexit.loopexit, %.loopexit152
-  %.5 = phi i32 [ %.3, %.loopexit152 ], [ %i.gx, %.loopexit.loopexit ] ; 2 uses
+.loopexit:                                        ; preds = %..loopexit152_crit_edge, %.loopexit.loopexit, %.loopexit152
+  %.5 = phi i32 [ 0, %.loopexit152 ], [ %i.gx, %.loopexit.loopexit ], [ %1, %..loopexit152_crit_edge ] ; 2 uses
   %i.gy = sext i32 %.5 to i64                     ; 2 uses
   %i.gz = getelementptr inbounds [8 x i8], ptr %i.k, i64 %i.gy
   store double 1.000000e+00, ptr %i.gz, align 8, !tbaa !59

@@ -205,7 +205,7 @@ _ZN7rocksdb8MemTable25NewRangeTombstoneIteratorERKNS_11ReadOptionsEmb.exit.threa
   store ptr %i.bz, ptr %17, align 8
   %i.ci = getelementptr inbounds nuw i8, ptr %17, i64 8
   store i64 %i.ch, ptr %i.ci, align 8
-  %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 10384 ; 3 uses
+  %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 10384 ; 4 uses
   %i.ck = load ptr, ptr %i.cj, align 16, !tbaa !349 ; 4 uses
   %.not159 = icmp eq ptr %i.ck, null
   br i1 %.not159, label %bb.af, label %bb.p
@@ -260,7 +260,7 @@ bb.q:                                             ; preds = %bb.p
   %.01830.i.i.i = phi i64 [ %i.cw, %.lr.ph.preheader.i.i.i ], [ %i.dl, %bb.r ] ; 2 uses
   %i.dk = and i64 %i.dj, %i.di
   %.not21.i.i.i = icmp eq i64 %i.dk, %i.dj
-  br i1 %.not21.i.i.i, label %bb.r, label %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit
+  br i1 %.not21.i.i.i, label %bb.r, label %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit.thr_comm141
 
 bb.r:                                             ; preds = %.lr.ph.i.i.i
   %i.dl = call i64 @llvm.fshl.i64(i64 %.01830.i.i.i, i64 %.01830.i.i.i, i64 52) ; 3 uses
@@ -352,7 +352,7 @@ bb.v:                                             ; preds = %bb.u
   %.01830.i.i.i89 = phi i64 [ %i.es, %.lr.ph.preheader.i.i.i85 ], [ %i.fh, %bb.w ] ; 2 uses
   %i.fg = and i64 %i.ff, %i.fe
   %.not21.i.i.i90 = icmp eq i64 %i.fg, %i.ff
-  br i1 %.not21.i.i.i90, label %bb.w, label %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit
+  br i1 %.not21.i.i.i90, label %bb.w, label %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit.thr_comm141
 
 bb.w:                                             ; preds = %.lr.ph.i.i.i87
   %i.fh = call i64 @llvm.fshl.i64(i64 %.01830.i.i.i89, i64 %.01830.i.i.i89, i64 52) ; 3 uses
@@ -369,14 +369,19 @@ bb.w:                                             ; preds = %.lr.ph.i.i.i87
   %exitcond.not.i.i.i92 = icmp eq i64 %indvars.iv.next.i.i.i91, %wide.trip.count.i.i.i86
   br i1 %exitcond.not.i.i.i92, label %._crit_edge.i.i.i81, label %.lr.ph.i.i.i87, !llvm.loop !22
 
-_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit: ; preds = %.lr.ph.i.i.i87, %.lr.ph.i.i.i, %._crit_edge.i.i.i81, %._crit_edge.i.i.i
-  %.036.shrunk = phi i1 [ %i.fd, %._crit_edge.i.i.i81 ], [ %i.dh, %._crit_edge.i.i.i ], [ false, %.lr.ph.i.i.i ], [ false, %.lr.ph.i.i.i87 ]
+_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit.thr_comm141: ; preds = %.lr.ph.i.i.i87, %.lr.ph.i.i.i
+  %18 = load ptr, ptr %i.cj, align 16, !tbaa !349
+  %.not164 = icmp eq ptr %18, null
+  br i1 %.not164, label %bb.ab, label %bb.x
+
+_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit: ; preds = %._crit_edge.i.i.i81, %._crit_edge.i.i.i
+  %.036.shrunk = phi i1 [ %i.fd, %._crit_edge.i.i.i81 ], [ %i.dh, %._crit_edge.i.i.i ]
   %i.fr = load ptr, ptr %i.cj, align 16, !tbaa !349
   %.not160 = icmp eq ptr %i.fr, null
   %or.cond = or i1 %.036.shrunk, %.not160
   br i1 %or.cond, label %bb.ab, label %bb.x
 
-bb.x:                                             ; preds = %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit
+bb.x:                                             ; preds = %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit.thr_comm141, %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit
   br i1 %.not.i.i, label %_ZTWN7rocksdb10perf_levelE.exit, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
@@ -402,7 +407,7 @@ _ZTWN7rocksdb12perf_contextE.exit97:              ; preds = %bb.z, %bb.aa
   store i64 %i.fw, ptr %i.fu, align 8, !tbaa !491
   br label %bb.ag
 
-bb.ab:                                            ; preds = %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit
+bb.ab:                                            ; preds = %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit, %_ZNK7rocksdb12DynamicBloom10MayContainERKNS_5SliceE.exit.thr_comm141
   br i1 %.not.i.i, label %_ZTWN7rocksdb10perf_levelE.exit99, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab

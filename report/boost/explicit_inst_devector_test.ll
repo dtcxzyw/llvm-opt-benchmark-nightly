@@ -204,21 +204,22 @@ _ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5empt
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.be, ptr nonnull align 1 %i.y, i64 %i.c, i1 false)
   %i.bf = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.c ; 3 uses
   %.not72 = icmp eq ptr %i.bf, %1
-  br i1 %.not72, label %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i, label %bb.x, !prof !41
+  br i1 %.not72, label %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i._ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i_crit_edge, label %bb.x, !prof !41
+
+_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i._ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i_crit_edge: ; preds = %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i
+  %.not74 = icmp eq ptr %2, null
+  br i1 %.not74, label %_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit, label %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i
 
 bb.x:                                             ; preds = %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i
   %i.bg = ptrtoint ptr %i.bf to i64
   %i.bh = sub i64 %i.ag, %i.bg                    ; 2 uses
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.y, ptr nonnull align 1 %i.bf, i64 %i.bh, i1 false)
   %i.bi = getelementptr inbounds i8, ptr %i.y, i64 %i.bh
-  br label %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i
+  %.not75 = icmp eq ptr %2, null
+  br i1 %.not75, label %_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit, label %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i
 
-_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i: ; preds = %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i, %bb.x
-  %.0.i.i36.i = phi ptr [ %i.bi, %bb.x ], [ %i.y, %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i ]
-  %.not73 = icmp eq ptr %2, null
-  br i1 %.not73, label %_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit, label %4
-
-4:                                                ; preds = %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i
+_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i: ; preds = %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i._ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i_crit_edge, %bb.x
+  %.0.i.i36.i = phi ptr [ %i.y, %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i._ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i_crit_edge ], [ %i.bi, %bb.x ]
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %.0.i.i36.i, ptr nonnull align 1 %2, i64 %i.c, i1 false)
   br label %_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit
 
@@ -247,7 +248,7 @@ bb.z:                                             ; preds = %_ZN5boost9container
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.y, ptr nonnull align 1 %i.bm, i64 %i.ai, i1 false)
   br label %_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit
 
-_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit: ; preds = %bb.w, %_ZN5boost9container3dtl18insert_range_proxyINS0_13new_allocatorI5emptyEEPKS4_E31uninitialized_copy_n_and_updateIPS4_EEvRS5_T_m.exit.i.thread, %_ZN5boost9container24uninitialized_move_allocINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit.i57.thread, %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i, %4, %_ZN5boost9container24uninitialized_move_allocINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit.i57, %bb.z
+_ZN5boost9container48expand_backward_and_insert_nonempty_middle_allocINS0_13new_allocatorI5emptyEEPS3_NS0_3dtl18insert_range_proxyIS4_PKS3_EEEENS_11move_detail12disable_if_cIXsr3dtl21is_single_value_proxyIT1_EE5valueEvE4typeERT_T0_SI_mSD_.exit: ; preds = %bb.w, %_ZN5boost9container3dtl18insert_range_proxyINS0_13new_allocatorI5emptyEEPKS4_E31uninitialized_copy_n_and_updateIPS4_EEvRS5_T_m.exit.i.thread, %_ZN5boost9container24uninitialized_move_allocINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit.i57.thread, %_ZN5boost9container33uninitialized_move_alloc_n_sourceINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S8_E4typeERT_S8_mS9_.exit.i._ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i_crit_edge, %bb.x, %_ZN5boost9container4moveIP5emptyS3_EENS0_3dtl37enable_if_memtransfer_copy_assignableIT_T0_S7_E4typeES6_S6_S7_.exit.i, %_ZN5boost9container24uninitialized_move_allocINS0_13new_allocatorI5emptyEEPS3_S5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit.i57, %bb.z
   %i.bn = load i64, ptr %i.w, align 8, !tbaa !34
   %i.bo = sub i64 %i.bn, %i.c
   store i64 %i.bo, ptr %i.w, align 8, !tbaa !48

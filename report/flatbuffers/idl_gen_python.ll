@@ -202,6 +202,7 @@ bb.e:                                             ; preds = %bb.a
     i32 14, label %bb.j
     i32 17, label %bb.o
     i32 16, label %bb.t
+    i32 18, label %bb.v
   ]
 
 bb.f:                                             ; preds = %bb.e
@@ -280,24 +281,24 @@ bb.t:                                             ; preds = %bb.e
   tail call void @_ZNK11flatbuffers6python15PythonGenerator13GetUnionFieldERKNS_9StructDefERKNS_8FieldDefEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt3setISt4pairISD_SD_ESt4lessISH_ESaISH_EE(ptr noundef nonnull align 8 dereferenceable(632) %0, ptr noundef nonnull align 8 dereferenceable(336) %1, ptr noundef nonnull align 8 dereferenceable(312) %2, ptr noundef %3, ptr noundef nonnull align 8 dereferenceable(48) %4)
   br label %thread-pre-split
 
-thread-pre-split:                                 ; preds = %bb.d, %bb.c, %bb.g, %bb.h, %bb.t, %bb.i, %bb.n, %bb.k, %bb.s, %bb.p
-  %.pr = load i32, ptr %i.c, align 8, !tbaa !238
-  br label %bb.u
-
-bb.u:                                             ; preds = %thread-pre-split, %bb.e
-  %i.ac = phi i32 [ %.pr, %thread-pre-split ], [ %i.d, %bb.e ]
-  switch i32 %i.ac, label %bb.w [
+thread-pre-split:                                 ; preds = %bb.p, %bb.s, %bb.k, %bb.n, %bb.i, %bb.t, %bb.h, %bb.g, %bb.c, %bb.d
+  %.pr = load i32, ptr %i.c, align 8, !tbaa !238  ; 2 uses
+  switch i32 %.pr, label %bb.u [
     i32 18, label %bb.v
     i32 14, label %bb.v
-    i32 17, label %bb.v
   ]
 
-bb.v:                                             ; preds = %bb.u, %bb.u, %bb.u
+bb.u:                                             ; preds = %bb.e, %thread-pre-split
+  %i.ac = phi i32 [ %i.d, %bb.e ], [ %.pr, %thread-pre-split ]
+  %5 = icmp eq i32 %i.ac, 17
+  br i1 %5, label %bb.v, label %bb.w
+
+bb.v:                                             ; preds = %bb.e, %thread-pre-split, %thread-pre-split, %bb.u
   tail call void @_ZNK11flatbuffers6python15PythonGenerator12GetVectorLenERKNS_9StructDefERKNS_8FieldDefEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(632) %0, ptr noundef nonnull align 8 dereferenceable(336) %1, ptr noundef nonnull align 8 dereferenceable(312) %2, ptr noundef %3)
   tail call void @_ZNK11flatbuffers6python15PythonGenerator15GetVectorIsNoneERKNS_9StructDefERKNS_8FieldDefEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(632) %0, ptr noundef nonnull align 8 dereferenceable(336) %1, ptr noundef nonnull align 8 dereferenceable(312) %2, ptr noundef %3)
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.u, %bb.v
+bb.w:                                             ; preds = %bb.v, %bb.u
   ret void
 }
 

@@ -202,7 +202,7 @@ bb.cx:                                            ; preds = %_RINvNtCsgxBkk5gSRh
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al), !noalias !103
   %i.iy = getelementptr inbounds nuw i8, ptr %i.ax, i64 16 ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %i.iy, align 8, !noalias !104 ; 2 uses
-  %i.iz = getelementptr inbounds nuw i8, ptr %i.ax, i64 24 ; 4 uses
+  %i.iz = getelementptr inbounds nuw i8, ptr %i.ax, i64 24 ; 5 uses
   %i.ja = invoke zeroext i1 @_RNvMNtCsgxBkk5gSRhY_4core6optionINtB2_6OptionINtNtCs6i54tJFfzR_5alloc5boxed3BoxNtNtCsaW2qW6gcVQ1_3syn4data7VariantEE7is_someB1j_(ptr nonnull align 8 %i.iz) #19
           to label %.noexc.i.i.i.i.i.i.i.i.i.i.i.i unwind label %bb.dp, !noalias !105
 
@@ -399,32 +399,36 @@ bb.do:                                            ; preds = %bb.dq, %bb.dp, %.bo
           to label %.body11.i.i.i.i.i.i.i.i.i.i.i.i unwind label %bb.do, !noalias !105
 
 .body11.i.i.i.i.i.i.i.i.i.i.i.i:                  ; preds = %.body.i.i.i.i.i.i.i.i.i.i.i.i, %.body14.i.i.i.i.i.i.i.i.i.i.i.i, %bb.dh, %bb.cz
-  %.pn.pn.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.jr, %.body.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.kk, %.body14.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.je, %bb.cz ], [ %i.kc, %bb.dh ]
+  %.pn.pn.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.jr, %.body.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.kk, %.body14.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.je, %bb.cz ], [ %i.kc, %bb.dh ] ; 2 uses
   %.sroa.02.1.i.i.i.i.i.i.i.i.i.i.i.i = phi i1 [ true, %.body.i.i.i.i.i.i.i.i.i.i.i.i ], [ false, %.body14.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.02.2.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cz ], [ true, %bb.dh ]
   invoke fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc3vec3VecNtNtCsaW2qW6gcVQ1_3syn4data7VariantEECs87lmcIEqiMc_31libsignal_message_backup_macros(ptr align 8 %i.al) #15
           to label %.thread.i.i.i4.i.i.i.i.i.i.i.i.i unwind label %bb.do, !noalias !105
 
-.thread.i.i.i4.i.i.i.i.i.i.i.i.i:                 ; preds = %bb.dp, %.body11.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.02.042.i.i.i.i.i.i.i.i.i.i.i.i = phi i1 [ true, %bb.dp ], [ %.sroa.02.1.i.i.i.i.i.i.i.i.i.i.i.i, %.body11.i.i.i.i.i.i.i.i.i.i.i.i ]
-  %.pn.pn.pn41.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.ks, %bb.dp ], [ %.pn.pn.i.i.i.i.i.i.i.i.i.i.i.i, %.body11.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
+.thread.i.i.i4.i.i.i.i.i.i.i.i.i:                 ; preds = %.body11.i.i.i.i.i.i.i.i.i.i.i.i
   %i.kq = load ptr, ptr %i.iz, align 8, !noalias !104
   %i.kr = icmp ne ptr %i.kq, null
-  %or.cond.i.i.i.i.i.i.i.i.i.i.i.i = and i1 %.sroa.02.042.i.i.i.i.i.i.i.i.i.i.i.i, %i.kr
+  %or.cond.i.i.i.i.i.i.i.i.i.i.i.i = and i1 %.sroa.02.1.i.i.i.i.i.i.i.i.i.i.i.i, %i.kr
   br i1 %or.cond.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.dq, label %.body.i.i.i.i.i.i.i.i.i.i.i
 
 bb.dp:                                            ; preds = %_RNvMNtCsaW2qW6gcVQ1_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data7VariantNtNtB4_5token5CommaE3lenCs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cy, %bb.cx
   %i.ks = landingpad { ptr, i32 }
           cleanup
-          catch ptr null
+          catch ptr null                          ; 2 uses
   invoke void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc3vec3VecTNtNtCsaW2qW6gcVQ1_3syn4data7VariantNtNtB1c_5token5CommaEEEB1c_(ptr nonnull align 8 %i.ax) #15
-          to label %.thread.i.i.i4.i.i.i.i.i.i.i.i.i unwind label %bb.do, !noalias !105
+          to label %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i unwind label %bb.do, !noalias !105
 
-bb.dq:                                            ; preds = %.thread.i.i.i4.i.i.i.i.i.i.i.i.i
+._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i:              ; preds = %bb.dp
+  %2 = load ptr, ptr %i.iz, align 8, !noalias !104
+  %.not48.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %2, null
+  br i1 %.not48.i.i.i.i.i.i.i.i.i.i.i.i, label %.body.i.i.i.i.i.i.i.i.i.i.i, label %bb.dq
+
+bb.dq:                                            ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i, %.thread.i.i.i4.i.i.i.i.i.i.i.i.i
+  %.pn.pn.pn4147.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.ks, %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.pn.pn.i.i.i.i.i.i.i.i.i.i.i.i, %.thread.i.i.i4.i.i.i.i.i.i.i.i.i ]
   invoke void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc5boxed3BoxNtNtCsaW2qW6gcVQ1_3syn4data7VariantEEB1d_(ptr nonnull align 8 %i.iz) #15
           to label %.body.i.i.i.i.i.i.i.i.i.i.i unwind label %bb.do, !noalias !105
 
-.body.i.i.i.i.i.i.i.i.i.i.i:                      ; preds = %bb.hx, %bb.ds, %bb.dq, %.thread.i.i.i4.i.i.i.i.i.i.i.i.i
-  %.pn.pn.pn.pn.pn.pn.pn.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %.pn.pn.pn.pn.pn.pn29.i.i.i.i.i.i.i.i.i.i.i, %bb.hx ], [ %.pn.pn.pn.pn.pn.i.i.i.i.i.i.i.i.i.i.i, %bb.ds ], [ %.pn.pn.pn41.i.i.i.i.i.i.i.i.i.i.i.i, %.thread.i.i.i4.i.i.i.i.i.i.i.i.i ], [ %.pn.pn.pn41.i.i.i.i.i.i.i.i.i.i.i.i, %bb.dq ]
+.body.i.i.i.i.i.i.i.i.i.i.i:                      ; preds = %bb.hx, %bb.ds, %bb.dq, %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i, %.thread.i.i.i4.i.i.i.i.i.i.i.i.i
+  %.pn.pn.pn.pn.pn.pn.pn.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %.pn.pn.pn.pn.pn.pn29.i.i.i.i.i.i.i.i.i.i.i, %bb.hx ], [ %.pn.pn.pn.pn.pn.i.i.i.i.i.i.i.i.i.i.i, %bb.ds ], [ %.pn.pn.i.i.i.i.i.i.i.i.i.i.i.i, %.thread.i.i.i4.i.i.i.i.i.i.i.i.i ], [ %i.ks, %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.pn.pn.pn4147.i.i.i.i.i.i.i.i.i.i.i.i, %bb.dq ]
   invoke void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtCs7T8VmuLB4gT_11proc_macro25IdentEBD_(ptr nonnull align 8 %i.bq) #15
           to label %.body.i.i.i.i.i.i.i.i.i.i unwind label %bb.hw, !noalias !108
 

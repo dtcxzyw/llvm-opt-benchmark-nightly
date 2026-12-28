@@ -204,7 +204,7 @@ bb.a:
   %i.b = and i64 %i.a, 1
   %.not.i.i349 = icmp eq i64 %i.b, 0
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.d = icmp eq i8 %0, 0                         ; 2 uses
+  %i.d = icmp eq i8 %0, 0                         ; 4 uses
   br label %bb.c
 
 ._crit_edge:                                      ; preds = %lean_dec.exit, %bb.a
@@ -607,7 +607,7 @@ lean_obj_tag.exit280:                             ; preds = %lean_dec_ref_known.
 lean_obj_tag.exit280.thread:                      ; preds = %lean_dec_ref_known.exit276
   %i.db = and i64 %i.ce, 8589934590
   %i.dc = icmp eq i64 %i.db, 2
-  br i1 %i.dc, label %bb.br, label %lean_dec_ref_known.exit309
+  br i1 %i.dc, label %bb.br, label %lean_dec_ref_known.exit309.thr_comm
 
 bb.br:                                            ; preds = %lean_obj_tag.exit280.thread, %lean_obj_tag.exit280
   %i.dd = getelementptr inbounds nuw i8, ptr %i.cd, i64 8 ; 2 uses
@@ -743,10 +743,11 @@ bb.ck:                                            ; preds = %lean_dec_ref_known.
 bb.cl:                                            ; preds = %bb.ck
   %i.ek = tail call zeroext i1 @lean_string_eq_cold(ptr noundef nonnull %i.dn, ptr noundef nonnull @l_Lean_Compiler_LCNF_toMonoType___closed__1_value) #5
   %not. = xor i1 %i.ek, true
+  %7 = and i1 %i.d, %not.
   br label %lean_string_dec_eq.exit
 
 lean_string_dec_eq.exit:                          ; preds = %lean_dec_ref_known.exit298, %bb.ck, %bb.cl
-  %. = phi i1 [ false, %lean_dec_ref_known.exit298 ], [ true, %bb.ck ], [ %not., %bb.cl ] ; 3 uses
+  %. = phi i1 [ false, %lean_dec_ref_known.exit298 ], [ %i.d, %bb.ck ], [ %7, %bb.cl ]
   %i.el = load i32, ptr %i.dn, align 4, !tbaa !14 ; 3 uses
   %i.em = icmp sgt i32 %i.el, 1
   br i1 %i.em, label %bb.cm, label %bb.cn, !prof !15
@@ -818,7 +819,7 @@ bb.cx:                                            ; preds = %bb.cu
 
 lean_dec.exit.i305.1:                             ; preds = %bb.cx, %bb.cw, %bb.cv, %lean_dec.exit.i305
   tail call void @lean_free_object(ptr noundef nonnull %i.cd) #5
-  br label %lean_dec_ref_known.exit309
+  br label %lean_dec_ref_known.exit309.thr_comm
 
 bb.cy:                                            ; preds = %bb.cp
   %i.ez = icmp sgt i32 %.val.i299, 1
@@ -827,15 +828,15 @@ bb.cy:                                            ; preds = %bb.cp
 bb.cz:                                            ; preds = %bb.cy
   %i.fa = add nsw i32 %.val.i299, -1
   store i32 %i.fa, ptr %i.cd, align 8, !tbaa !14
-  br label %lean_dec_ref_known.exit309
+  br label %lean_dec_ref_known.exit309.thr_comm
 
 bb.da:                                            ; preds = %bb.cy
   %.not.i.i300 = icmp eq i32 %.val.i299, 0
-  br i1 %.not.i.i300, label %lean_dec_ref_known.exit309, label %bb.db
+  br i1 %.not.i.i300, label %lean_dec_ref_known.exit309.thr_comm, label %bb.db
 
 bb.db:                                            ; preds = %bb.da
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.cd) #5
-  br label %lean_dec_ref_known.exit309
+  br label %lean_dec_ref_known.exit309.thr_comm
 
 bb.dc:                                            ; preds = %lean_obj_tag.exit280
   %i.fb = load i32, ptr %i.cd, align 4, !tbaa !14 ; 3 uses
@@ -845,20 +846,21 @@ bb.dc:                                            ; preds = %lean_obj_tag.exit28
 bb.dd:                                            ; preds = %bb.dc
   %i.fd = add nsw i32 %i.fb, -1
   store i32 %i.fd, ptr %i.cd, align 4, !tbaa !14
-  br label %lean_dec_ref_known.exit309
+  br label %lean_dec_ref_known.exit309.thr_comm
 
 bb.de:                                            ; preds = %bb.dc
   %.not.i.i227 = icmp eq i32 %i.fb, 0
-  br i1 %.not.i.i227, label %lean_dec_ref_known.exit309, label %bb.df
+  br i1 %.not.i.i227, label %lean_dec_ref_known.exit309.thr_comm, label %bb.df
 
 bb.df:                                            ; preds = %bb.de
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.cd) #5
-  br label %lean_dec_ref_known.exit309
+  br label %lean_dec_ref_known.exit309.thr_comm
 
-lean_dec_ref_known.exit309:                       ; preds = %lean_obj_tag.exit280.thread, %bb.co, %bb.cn, %bb.cm, %bb.df, %bb.de, %bb.dd, %bb.db, %bb.da, %bb.cz, %lean_dec.exit.i305.1
-  %.2163 = phi i1 [ true, %bb.db ], [ true, %lean_obj_tag.exit280.thread ], [ true, %lean_dec.exit.i305.1 ], [ true, %bb.cz ], [ true, %bb.da ], [ true, %bb.dd ], [ true, %bb.de ], [ true, %bb.df ], [ %., %bb.cm ], [ %., %bb.cn ], [ %., %bb.co ]
-  %or.cond = and i1 %i.d, %.2163
-  br i1 %or.cond, label %bb.fr, label %lean_dec_ref_known.exit320
+lean_dec_ref_known.exit309.thr_comm:              ; preds = %lean_obj_tag.exit280.thread, %bb.df, %bb.de, %bb.dd, %bb.da, %bb.cz, %lean_dec.exit.i305.1, %bb.db
+  br i1 %i.d, label %bb.fr, label %lean_dec_ref_known.exit320
+
+lean_dec_ref_known.exit309:                       ; preds = %bb.co, %bb.cn, %bb.cm
+  br i1 %., label %bb.fr, label %lean_dec_ref_known.exit320
 
 bb.dg:                                            ; preds = %lean_inc.exit189
   %.val.i310 = load i32, ptr %i.am, align 4, !tbaa !14 ; 4 uses
@@ -1002,7 +1004,7 @@ lean_alloc_ctor.exit321:                          ; preds = %bb.ea
   store ptr %i.fs, ptr %i.gf, align 8, !tbaa !12
   br label %lean_dec.exit
 
-lean_dec_ref_known.exit320:                       ; preds = %bb.do, %bb.dn, %bb.dm, %lean_dec.exit.i316, %lean_dec_ref_known.exit309, %lean_dec_ref.exit206
+lean_dec_ref_known.exit320:                       ; preds = %bb.do, %bb.dn, %bb.dm, %lean_dec.exit.i316, %lean_dec_ref_known.exit309.thr_comm, %lean_dec_ref_known.exit309, %lean_dec_ref.exit206
   %.val.i.i322 = load i32, ptr %i.bz, align 4, !tbaa !14 ; 3 uses
   %i.gg = icmp sgt i32 %.val.i.i322, 0
   br i1 %i.gg, label %bb.ec, label %bb.ed, !prof !15
@@ -1252,7 +1254,7 @@ bb.fq:                                            ; preds = %bb.fp
   tail call void @lean_internal_panic_out_of_memory() #6
   unreachable
 
-bb.fr:                                            ; preds = %lean_dec_ref_known.exit309, %lean_dec_ref.exit206
+bb.fr:                                            ; preds = %lean_dec_ref_known.exit309.thr_comm, %lean_dec_ref_known.exit309, %lean_dec_ref.exit206
   %i.ih = load ptr, ptr @l_Lean_Compiler_LCNF_anyExpr, align 8, !tbaa !12
   br label %lean_dec.exit221.thread380
 

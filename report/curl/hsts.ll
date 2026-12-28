@@ -202,30 +202,34 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %.not54 = icmp eq ptr %2, null
-  br i1 %.not54, label %bb.c, label %bb.d
+  br i1 %.not54, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %7 = load ptr, ptr %i.c, align 8, !tbaa !17
-  br label %bb.d
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %7 = load i32, ptr %i.c, align 8, !tbaa !92
+  %8 = and i32 %7, 2
+  %9 = icmp eq i32 %8, 0
+  br i1 %9, label %bb.e, label %bb.p
 
-bb.d:                                             ; preds = %bb.c, %bb.b
-  %.044 = phi ptr [ %2, %bb.b ], [ %7, %bb.c ]    ; 4 uses
+bb.d:                                             ; preds = %bb.b
+  %10 = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %11 = load ptr, ptr %10, align 8, !tbaa !17     ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.e = load i32, ptr %i.d, align 8, !tbaa !92
   %i.f = and i32 %i.e, 2
   %i.g = icmp eq i32 %i.f, 0
-  %i.h = icmp ne ptr %.044, null
+  %i.h = icmp ne ptr %11, null
   %or.cond = and i1 %i.h, %i.g
   br i1 %or.cond, label %bb.e, label %bb.p
 
-bb.e:                                             ; preds = %bb.d
-  %i.i = load i8, ptr %.044, align 1, !tbaa !24
+bb.e:                                             ; preds = %bb.c, %bb.d
+  %.04465 = phi ptr [ %2, %bb.c ], [ %11, %bb.d ] ; 3 uses
+  %i.i = load i8, ptr %.04465, align 1, !tbaa !24
   %.not56 = icmp eq i8 %i.i, 0
   br i1 %.not56, label %bb.p, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.j = call i32 @Curl_fopen(ptr noundef %0, ptr noundef nonnull %.044, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #9 ; 2 uses
+  %i.j = call i32 @Curl_fopen(ptr noundef %0, ptr noundef nonnull %.04465, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #9 ; 2 uses
   %.not57 = icmp eq i32 %i.j, 0
   br i1 %.not57, label %bb.g, label %bb.o
 
@@ -308,7 +312,7 @@ hsts_out.exit:                                    ; preds = %bb.j, %bb.k
   br i1 %or.cond3, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %.loopexit
-  %i.aw = call i32 @rename(ptr noundef nonnull %i.au, ptr noundef nonnull %.044) #9
+  %i.aw = call i32 @rename(ptr noundef nonnull %i.au, ptr noundef nonnull %.04465) #9
   %.not60 = icmp eq i32 %i.aw, 0
   %spec.select63 = select i1 %.not60, i32 0, i32 23
   %.pre = load ptr, ptr %i.b, align 8
@@ -333,8 +337,8 @@ bb.o:                                             ; preds = %bb.m, %bb.n, %bb.f
   call void %i.bb(ptr noundef %i.bc) #9
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.d, %bb.e, %bb.o
-  %.4 = phi i32 [ %.3, %bb.o ], [ 0, %bb.e ], [ 0, %bb.d ] ; 2 uses
+bb.p:                                             ; preds = %bb.c, %bb.d, %bb.e, %bb.o
+  %.4 = phi i32 [ %.3, %bb.o ], [ 0, %bb.e ], [ 0, %bb.d ], [ 0, %bb.c ] ; 2 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 656 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !101
   %.not61 = icmp eq ptr %i.be, null

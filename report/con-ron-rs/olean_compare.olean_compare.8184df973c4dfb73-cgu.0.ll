@@ -205,7 +205,7 @@ bb.a:
   %i.h = alloca [88 x i8], align 8                ; 8 uses
   %i.i = alloca [32 x i8], align 8                ; 10 uses
   %i.j = alloca [120 x i8], align 8               ; 10 uses
-  %i.k = alloca [88 x i8], align 8                ; 8 uses
+  %i.k = alloca [88 x i8], align 8                ; 9 uses
   %i.l = alloca [24 x i8], align 8                ; 8 uses
   %i.m = alloca [24 x i8], align 8                ; 4 uses
   %i.n = alloca [24 x i8], align 8                ; 8 uses
@@ -263,7 +263,7 @@ bb.f:                                             ; preds = %bb.d
 bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !2205
   call fastcc void @_RINvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach7stmt_atNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsECsb7qsANtpkGd_13olean_compare(ptr noalias nofree noundef align 8 captures(address) dereferenceable(120) %i.j, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(44) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1776) %2, ptr noalias nofree noundef nonnull align 8 dereferenceable(5008) %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %4, ptr noalias nofree noundef nonnull align 8 dereferenceable(416) %6, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %9), !noalias !2201
-  %i.aj = load i64, ptr %i.j, align 8, !range !26, !noalias !2205, !noundef !16 ; 8 uses
+  %i.aj = load i64, ptr %i.j, align 8, !range !26, !noalias !2205, !noundef !16 ; 9 uses
   %i.ak = icmp eq i64 %i.aj, -1
   %i.al = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
   br i1 %i.ak, label %bb.i, label %bb.j
@@ -297,18 +297,18 @@ bb.j:                                             ; preds = %bb.g
   invoke fastcc void @_RINvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach7stmt_atNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsECsb7qsANtpkGd_13olean_compare(ptr noalias nofree noundef align 8 captures(address) dereferenceable(120) %i.g, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(44) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1776) %2, ptr noalias nofree noundef nonnull align 8 dereferenceable(5008) %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %4, ptr noalias nofree noundef nonnull align 8 dereferenceable(416) %6, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.w)
           to label %bb.l unwind label %bb.k, !noalias !2201
 
-_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i: ; preds = %bb.ah, %bb.q, %bb.k
-  %.pn12.i = phi { ptr, i32 } [ %i.ap, %bb.k ], [ %i.be, %bb.q ], [ %i.be, %bb.ah ] ; 2 uses
-  %.sroa.0.0.i = phi i1 [ true, %bb.k ], [ %.sroa.0.3.i, %bb.q ], [ %.sroa.0.3.i, %bb.ah ]
+_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i: ; preds = %bb.ah, %bb.q
   call fastcc void @_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec6CKindFNtNtNtBK_5arena6handle4NIdxuEECsb7qsANtpkGd_13olean_compare(ptr noalias nofree noundef align 8 dereferenceable(88) %i.k) #32, !noalias !2206
   %i.ao = icmp ne i64 %i.aj, 0
-  %or.cond65.not.i = and i1 %i.ao, %.sroa.0.0.i
+  %or.cond65.not.i = and i1 %i.ao, %.sroa.0.3.i
   br i1 %or.cond65.not.i, label %bb.ao, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit101.i
 
 bb.k:                                             ; preds = %bb.j
   %i.ap = landingpad { ptr, i32 }
-          cleanup
-  br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i
+          cleanup                                 ; 2 uses
+  call fastcc void @_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec6CKindFNtNtNtBK_5arena6handle4NIdxuEECsb7qsANtpkGd_13olean_compare(ptr noalias nofree noundef align 8 dereferenceable(88) %i.k) #32, !noalias !2206
+  %.not74.i = icmp eq i64 %i.aj, 0
+  br i1 %.not74.i, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit101.i, label %bb.ao
 
 bb.l:                                             ; preds = %bb.j
   %i.aq = load i64, ptr %i.g, align 8, !range !26, !noalias !2205, !noundef !16
@@ -362,7 +362,7 @@ bb.p:                                             ; preds = %bb.o, %.lr.ph.i.i
   br i1 %i.bd, label %bb.o, label %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean6module12nidx_list_eq.exit.i
 
 bb.q:                                             ; preds = %bb.af, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach9status_is.exit.thread.i, %bb.ae, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach9status_is.exit90.i, %_RINvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach12proof_statusNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsECsb7qsANtpkGd_13olean_compare.exit.thread.i, %bb.v, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean6module12nidx_list_eq.exit.i
-  %.sroa.0.3.i = phi i1 [ true, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach9status_is.exit.thread.i ], [ false, %bb.af ], [ true, %bb.ae ], [ true, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean6module12nidx_list_eq.exit.i ], [ true, %_RINvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach12proof_statusNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsECsb7qsANtpkGd_13olean_compare.exit.thread.i ], [ true, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach9status_is.exit90.i ], [ true, %bb.v ] ; 2 uses
+  %.sroa.0.3.i = phi i1 [ true, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach9status_is.exit.thread.i ], [ false, %bb.af ], [ true, %bb.ae ], [ true, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean6module12nidx_list_eq.exit.i ], [ true, %_RINvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach12proof_statusNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsECsb7qsANtpkGd_13olean_compare.exit.thread.i ], [ true, %_RNvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach9status_is.exit90.i ], [ true, %bb.v ]
   %i.be = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   call fastcc void @_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec6CKindFNtNtNtBK_5arena6handle4NIdxuEECsb7qsANtpkGd_13olean_compare(ptr noalias nofree noundef align 8 dereferenceable(88) %i.h) #32, !noalias !2206
@@ -605,11 +605,12 @@ bb.an:                                            ; preds = %bb.am
   call void @_RNvCs7Pmzcgb9ET7_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.2.0.copyload.i, i64 noundef %i.cn, i64 noundef range(i64 1, -9223372036854775807) 4) #30, !noalias !2206
   br label %_RINvNtNtNtCs14oev6PcGN6_12con_ron_core8frontend7modular5reach11agree_checkNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsECsb7qsANtpkGd_13olean_compare.exit
 
-_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit101.i: ; preds = %bb.bv, %bb.bu, %bb.bs, %bb.br, %bb.bo, %bb.bn, %bb.bl, %bb.bk, %bb.bh, %bb.bg, %bb.be, %bb.bd, %bb.ba, %bb.az, %bb.ax, %bb.aw, %bb.at, %bb.as, %bb.aq, %bb.ap, %bb.ao, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i
-  %.pn16.pn.pn.pn.pn.i = phi { ptr, i32 } [ %i.ct, %bb.at ], [ %i.dx, %bb.bn ], [ %i.cp, %bb.aq ], [ %.pn12.i, %bb.ao ], [ %.pn12.i, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i ], [ %i.du, %bb.bl ], [ %i.cp, %bb.ap ], [ %i.ct, %bb.as ], [ %i.du, %bb.bk ], [ %i.dd, %bb.ba ], [ %i.da, %bb.ax ], [ %i.eh, %bb.bv ], [ %i.da, %bb.aw ], [ %i.dd, %bb.az ], [ %i.ee, %bb.bs ], [ %i.dn, %bb.bh ], [ %i.dk, %bb.be ], [ %i.ee, %bb.br ], [ %i.dk, %bb.bd ], [ %i.dn, %bb.bg ], [ %i.eh, %bb.bu ], [ %i.dx, %bb.bo ]
+_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit101.i: ; preds = %bb.bv, %bb.bu, %bb.bs, %bb.br, %bb.bo, %bb.bn, %bb.bl, %bb.bk, %bb.bh, %bb.bg, %bb.be, %bb.bd, %bb.ba, %bb.az, %bb.ax, %bb.aw, %bb.at, %bb.as, %bb.aq, %bb.ap, %bb.ao, %bb.k, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i
+  %.pn16.pn.pn.pn.pn.i = phi { ptr, i32 } [ %i.ct, %bb.at ], [ %i.dx, %bb.bn ], [ %i.cp, %bb.aq ], [ %.pn1273.i, %bb.ao ], [ %i.be, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i ], [ %i.du, %bb.bl ], [ %i.cp, %bb.ap ], [ %i.ct, %bb.as ], [ %i.du, %bb.bk ], [ %i.dd, %bb.ba ], [ %i.da, %bb.ax ], [ %i.eh, %bb.bv ], [ %i.da, %bb.aw ], [ %i.dd, %bb.az ], [ %i.ee, %bb.bs ], [ %i.dn, %bb.bh ], [ %i.dk, %bb.be ], [ %i.ee, %bb.br ], [ %i.dk, %bb.bd ], [ %i.dn, %bb.bg ], [ %i.eh, %bb.bu ], [ %i.dx, %bb.bo ], [ %i.ap, %bb.k ]
   resume { ptr, i32 } %.pn16.pn.pn.pn.pn.i
 
-bb.ao:                                            ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i
+bb.ao:                                            ; preds = %bb.k, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i
+  %.pn1273.i = phi { ptr, i32 } [ %i.ap, %bb.k ], [ %i.be, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtNtCs14oev6PcGN6_12con_ron_core8frontend5olean4spec7StmtRecECsb7qsANtpkGd_13olean_compare.exit.i ]
   %i.co = shl nuw i64 %i.aj, 2
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.2.0.copyload.i) ]
   call void @_RNvCs7Pmzcgb9ET7_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.2.0.copyload.i, i64 noundef %i.co, i64 noundef range(i64 1, -9223372036854775807) 4) #30, !noalias !2206

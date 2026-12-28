@@ -202,21 +202,19 @@ bb.a:
   br i1 %.not, label %.thread21, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = load i64, ptr %1, align 8, !tbaa !56
+  %i.b = load i64, ptr %1, align 8, !tbaa !56     ; 2 uses
   %i.c = icmp ne i64 %i.b, 0                      ; 2 uses
   %.not16 = icmp eq ptr %2, null
-  br i1 %.not16, label %.thread, label %bb.c
+  br i1 %.not16, label %.thread, label %4
 
 .thread21:                                        ; preds = %bb.a
   %.not1622 = icmp eq ptr %2, null
   br i1 %.not1622, label %.thread.thread, label %bb.c
 
-bb.c:                                             ; preds = %.thread21, %bb.b
-  %4 = phi i1 [ false, %.thread21 ], [ %i.c, %bb.b ] ; 3 uses
+bb.c:                                             ; preds = %.thread21
   %i.d = load i64, ptr %2, align 8, !tbaa !56
-  %5 = icmp ne i64 %i.d, 0                        ; 2 uses
-  %or.cond = or i1 %4, %5
-  br i1 %or.cond, label %bb.d, label %.thread.thread
+  %.not27 = icmp eq i64 %i.d, 0
+  br i1 %.not27, label %.thread.thread, label %bb.d
 
 .thread:                                          ; preds = %bb.b
   br i1 %i.c, label %.thread24, label %.thread.thread
@@ -230,11 +228,20 @@ bb.c:                                             ; preds = %.thread21, %bb.b
   store i64 1073741823, ptr %i.f, align 8, !tbaa !58
   br label %bb.f
 
-bb.d:                                             ; preds = %bb.c
+4:                                                ; preds = %bb.b
+  %5 = load i64, ptr %2, align 8, !tbaa !56       ; 2 uses
+  %6 = icmp ne i64 %5, 0
+  %7 = or i64 %i.b, %5
+  %or.cond.not = icmp eq i64 %7, 0
+  br i1 %or.cond.not, label %.thread.thread, label %bb.d
+
+bb.d:                                             ; preds = %bb.c, %4
+  %8 = phi i1 [ true, %bb.c ], [ %6, %4 ]
+  %9 = phi i1 [ false, %bb.c ], [ %i.c, %4 ]      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.g = call noundef zeroext i1 @_Z10WideToCharPKwPcm(ptr noundef %0, ptr noundef nonnull %i.a, i64 noundef 2048) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  br i1 %5, label %.split, label %bb.e
+  br i1 %8, label %.split, label %bb.e
 
 .split:                                           ; preds = %bb.d
   %i.h = call noundef i64 @_ZN7RarTime7GetUnixEv(ptr noundef nonnull align 8 dereferenceable(8) %2)
@@ -243,13 +250,13 @@ bb.d:                                             ; preds = %bb.c
   %i.j = urem i64 %i.i, 1000000000
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 %i.j, ptr %i.k, align 8, !tbaa !58
-  br i1 %4, label %bb.f, label %.critedge18
+  br i1 %9, label %bb.f, label %.critedge18
 
 bb.e:                                             ; preds = %bb.d
   store i64 0, ptr %3, align 16, !tbaa !57
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 1073741823, ptr %i.l, align 8, !tbaa !58
-  br i1 %4, label %bb.f, label %.critedge18
+  br i1 %9, label %bb.f, label %.critedge18
 
 bb.f:                                             ; preds = %.thread24, %.split, %bb.e
   %i.m = call noundef i64 @_ZN7RarTime7GetUnixEv(ptr noundef nonnull align 8 dereferenceable(8) %1)
@@ -273,7 +280,7 @@ bb.g:                                             ; preds = %.critedge18, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   br label %.thread.thread
 
-.thread.thread:                                   ; preds = %.thread21, %.thread, %bb.c, %bb.g
+.thread.thread:                                   ; preds = %.thread21, %bb.c, %.thread, %4, %bb.g
   ret void
 }
 

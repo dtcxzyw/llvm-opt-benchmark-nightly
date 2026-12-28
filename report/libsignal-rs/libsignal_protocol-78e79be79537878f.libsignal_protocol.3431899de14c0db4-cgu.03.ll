@@ -204,20 +204,22 @@ bb.e:                                             ; preds = %_RNvXs8_Cs7yXBOrgAd
 bb.f:                                             ; preds = %bb.e, %bb.w, %bb.v
   ret void
 
-.body:                                            ; preds = %.loopexit109, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.m
-  %.pn48 = phi { ptr, i32 } [ %i.at, %bb.m ], [ %lpad.loopexit110, %.loopexit109 ], [ %lpad.loopexit.split-lp197, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.body:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.m
+  %.pn115 = phi { ptr, i32 } [ %i.at, %bb.m ], [ %lpad.loopexit.split-lp197, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %i.aa = load i64, ptr %i.ab, align 8, !range !5, !noundef !6
   %.not182 = icmp eq i64 %i.aa, -1
   br i1 %.not182, label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5state7session12SessionStateEBH_.exit89, label %bb.aa
 
 .loopexit109:                                     ; preds = %bb.h, %bb.i, %bb.o
   %lpad.loopexit110 = landingpad { ptr, i32 }
-          cleanup
-  br label %.body
+          cleanup                                 ; 2 uses
+  %5 = load i64, ptr %i.ab, align 8, !range !5, !noundef !6
+  %.not118 = icmp eq i64 %5, -1
+  br i1 %.not118, label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5state7session12SessionStateEBH_.exit89, label %bb.aa
 
 bb.g:                                             ; preds = %bb.a, %_RNvXs8_Cs7yXBOrgAdI3_6subtleShNtB5_14ConstantTimeEq5ct_eqCs4tP8yUXWbFU_18libsignal_protocol.exit, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 11 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 12 uses
   store i64 -1, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.val52 = load ptr, ptr %i.ac, align 8, !nonnull !6, !noundef !6 ; 2 uses
@@ -441,10 +443,12 @@ bb.z:                                             ; preds = %bb.x
   call fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storage16SessionStructureEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(344) %i.ab)
   br label %bb.w
 
-_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5state7session12SessionStateEBH_.exit89: ; preds = %bb.aa, %.body
-  resume { ptr, i32 } %.pn48
+_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5state7session12SessionStateEBH_.exit89: ; preds = %bb.aa, %.body, %.loopexit109
+  %.pn4899 = phi { ptr, i32 } [ %.pn115, %.body ], [ %.pn48100, %bb.aa ], [ %lpad.loopexit110, %.loopexit109 ]
+  resume { ptr, i32 } %.pn4899
 
-bb.aa:                                            ; preds = %.body
+bb.aa:                                            ; preds = %.body, %.loopexit109
+  %.pn48100 = phi { ptr, i32 } [ %.pn115, %.body ], [ %lpad.loopexit110, %.loopexit109 ]
   invoke fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storage16SessionStructureEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(344) %i.ab)
           to label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5state7session12SessionStateEBH_.exit89 unwind label %bb.y
 }

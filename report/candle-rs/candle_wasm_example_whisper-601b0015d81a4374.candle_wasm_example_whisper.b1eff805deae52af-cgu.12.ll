@@ -205,7 +205,7 @@ bb.a:
   %i.p = alloca [24 x i8], align 8                ; 6 uses
   %i.q = alloca [8 x i8], align 8                 ; 4 uses
   %i.r = alloca [24 x i8], align 8                ; 8 uses
-  %i.s = alloca [32 x i8], align 8                ; 11 uses
+  %i.s = alloca [32 x i8], align 8                ; 12 uses
   %i.t = alloca [16 x i8], align 8                ; 5 uses
   %i.u = alloca [24 x i8], align 8                ; 3 uses
   %i.v = alloca [16 x i8], align 8                ; 6 uses
@@ -388,8 +388,8 @@ bb.q:                                             ; preds = %.lr.ph
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEBF_(ptr noalias nofree noundef align 8 dereferenceable(96) %i.bu) #27
           to label %bb.p unwind label %bb.r
 
-common.resume:                                    ; preds = %bb.p, %bb.q, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc7raw_vec6RawVecNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEEB1j_.exit.i, %bb.ce, %bb.cq, %bb.cl, %.body94, %.body99, %.body, %.thread157, %.body141.thread, %bb.cs, %bb.ct, %bb.cu, %bb.af, %bb.ag, %bb.aj
-  %common.resume.op = phi { ptr, i32 } [ %lpad.thr_comm.split-lp.i, %bb.aj ], [ %i.fg, %bb.cu ], [ %i.dd, %bb.ag ], [ %i.dd, %bb.af ], [ %eh.lpad-body100, %.body99 ], [ %eh.lpad-body95, %.body94 ], [ %eh.lpad-body, %.body ], [ %.pn80156, %.thread157 ], [ %i.fg, %bb.cs ], [ %.pn78177, %bb.ct ], [ %.pn78177, %.body141.thread ], [ %.pn.ph, %bb.ce ], [ %.pn76, %bb.cl ], [ %i.hd, %bb.cq ], [ %eh.lpad-body126, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc7raw_vec6RawVecNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEEB1j_.exit.i ], [ %i.bs, %bb.q ], [ %i.bs, %bb.p ]
+common.resume:                                    ; preds = %bb.p, %bb.q, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc7raw_vec6RawVecNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEEB1j_.exit.i, %bb.ce, %bb.cq, %bb.cl, %.body141._crit_edge, %.body94, %.body99, %.body, %.thread157, %.body141.thread, %bb.cs, %bb.ct, %bb.cu, %bb.af, %bb.ag, %bb.aj
+  %common.resume.op = phi { ptr, i32 } [ %lpad.thr_comm.split-lp.i, %bb.aj ], [ %i.fg, %bb.cu ], [ %i.dd, %bb.ag ], [ %i.dd, %bb.af ], [ %eh.lpad-body100, %.body99 ], [ %eh.lpad-body95, %.body94 ], [ %eh.lpad-body, %.body ], [ %.pn80156, %.thread157 ], [ %i.fg, %bb.cs ], [ %.pn78177188, %bb.ct ], [ %.pn78177, %.body141.thread ], [ %.pn.ph, %bb.ce ], [ %i.fg, %.body141._crit_edge ], [ %i.hd, %bb.cq ], [ %.pn76, %bb.cl ], [ %eh.lpad-body126, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc7raw_vec6RawVecNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEEB1j_.exit.i ], [ %i.bs, %bb.q ], [ %i.bs, %bb.p ]
   resume { ptr, i32 } %common.resume.op
 
 bb.r:                                             ; preds = %.lr.ph195
@@ -792,10 +792,16 @@ bb.bi:                                            ; preds = %bb.bg
 .body141:                                         ; preds = %bb.bi, %bb.bn, %bb.cg, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i140
   %.sroa.010.1 = phi i1 [ false, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i140 ], [ true, %bb.cg ], [ true, %bb.bn ], [ true, %bb.bi ]
   %i.fg = landingpad { ptr, i32 }
-          cleanup                                 ; 3 uses
+          cleanup                                 ; 4 uses
   %.pre = load i64, ptr %i.s, align 8, !range !9
   %i.fh = icmp eq i64 %.pre, 0
-  br i1 %i.fh, label %.body141.thread, label %bb.cs
+  br i1 %i.fh, label %.body141._crit_edge, label %bb.cs
+
+.body141._crit_edge:                              ; preds = %.body141
+  %3 = getelementptr inbounds nuw i8, ptr %i.s, i64 8 ; 2 uses
+  %4 = load i64, ptr %3, align 8, !range !7, !noundef !5
+  %.not196 = icmp eq i64 %4, -1
+  br i1 %.not196, label %common.resume, label %bb.ct
 
 bb.bj:                                            ; preds = %bb.bi
   %i.fi = extractvalue { i64, double } %i.ff, 0
@@ -997,7 +1003,7 @@ bb.ci:                                            ; preds = %bb.ch
   %i.gv = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXs1_NtCsgCecv3eZDcN_5alloc7raw_vecINtB5_6RawVechENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.gu)
-          to label %.body129 unwind label %bb.cj
+          to label %.body141.thread unwind label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
   %i.gw = landingpad { ptr, i32 }
@@ -1012,15 +1018,6 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsfh
 bb.ck:                                            ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i128
   %i.gx = landingpad { ptr, i32 }
           cleanup
-  br label %.body129
-
-.body129:                                         ; preds = %bb.ci, %bb.ck
-  %eh.lpad-body130 = phi { ptr, i32 } [ %i.gx, %bb.ck ], [ %i.gv, %bb.ci ]
-  store i64 %i.gp, ptr %i.gu, align 8
-  %.sroa.555.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.gs, ptr %.sroa.555.0..sroa_idx, align 8
-  %.sroa.658.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 15, ptr %.sroa.658.0..sroa_idx, align 8
   br label %.body141.thread
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECsfh9HxMbthk9_27candle_wasm_example_whisper.exit132: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i128
@@ -1098,8 +1095,13 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringEC
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   br label %bb.cd
 
-.body141.thread:                                  ; preds = %.body129, %.body141
-  %.pn78177 = phi { ptr, i32 } [ %i.fg, %.body141 ], [ %eh.lpad-body130, %.body129 ] ; 2 uses
+.body141.thread:                                  ; preds = %bb.ck, %bb.ci
+  %.pn78177 = phi { ptr, i32 } [ %i.gx, %bb.ck ], [ %i.gv, %bb.ci ] ; 2 uses
+  store i64 %i.gp, ptr %i.gu, align 8
+  %.sroa.555.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %i.gs, ptr %.sroa.555.0..sroa_idx, align 8
+  %.sroa.658.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i64 15, ptr %.sroa.658.0..sroa_idx, align 8
   %i.hf = getelementptr inbounds nuw i8, ptr %i.s, i64 8 ; 2 uses
   %i.hg = load i64, ptr %i.hf, align 8, !range !7, !noundef !5
   %.not192 = icmp eq i64 %i.hg, -1
@@ -1108,8 +1110,10 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringEC
 bb.cs:                                            ; preds = %.body141
   br i1 %.sroa.010.1, label %bb.cu, label %common.resume
 
-bb.ct:                                            ; preds = %.body141.thread
-  invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEEB1c_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.hf) #27
+bb.ct:                                            ; preds = %.body141._crit_edge, %.body141.thread
+  %5 = phi ptr [ %3, %.body141._crit_edge ], [ %i.hf, %.body141.thread ]
+  %.pn78177188 = phi { ptr, i32 } [ %i.fg, %.body141._crit_edge ], [ %.pn78177, %.body141.thread ]
+  invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker7SegmentEEB1c_(ptr noalias nofree noundef align 8 dereferenceable(24) %5) #27
           to label %common.resume unwind label %bb.be
 
 bb.cu:                                            ; preds = %bb.cs

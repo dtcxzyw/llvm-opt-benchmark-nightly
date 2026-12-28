@@ -46,20 +46,20 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.i = call i8 asm sideeffect "movb %gs:(${1:c}), $0", "=qr,i,~{dirflag},~{fpsr},~{flags}"(i64 6) #7, !srcloc !7
   %i.j = trunc i8 %i.i to i1
-  br i1 %i.j, label %bb.k, label %bb.f
+  br i1 %i.j, label %.thr_comm, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.k = call ptr @__errno() #5
   store i32 34, ptr %i.k, align 4
-  br label %bb.k
+  br label %.thr_comm
 
 bb.g:                                             ; preds = %bb.d
   %i.l = sub i64 0, %i.f
-  br label %bb.k
+  br label %.thr_comm
 
 bb.h:                                             ; preds = %.thread, %bb.c
-  %i.m = phi i64 [ %i.d, %.thread ], [ %i.f, %bb.c ] ; 2 uses
-  %.023 = phi i8 [ 0, %.thread ], [ %i.c, %bb.c ]
+  %i.m = phi i64 [ %i.d, %.thread ], [ %i.f, %bb.c ] ; 3 uses
+  %.023 = phi i8 [ 0, %.thread ], [ %i.c, %bb.c ] ; 2 uses
   %i.n = icmp slt i64 %i.m, 0
   br i1 %i.n, label %bb.i, label %bb.k
 
@@ -73,27 +73,32 @@ bb.j:                                             ; preds = %bb.i
   store i32 34, ptr %i.q, align 4
   br label %.thread24
 
-bb.k:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e
-  %.116 = phi i64 [ %i.m, %bb.h ], [ -9223372036854775808, %bb.e ], [ %i.l, %bb.g ], [ -9223372036854775808, %bb.f ] ; 3 uses
-  %.1 = phi i8 [ %.023, %bb.h ], [ 45, %bb.e ], [ 45, %bb.g ], [ 45, %bb.f ] ; 2 uses
+.thr_comm:                                        ; preds = %bb.f, %bb.e, %bb.g
+  %.116.ph = phi i64 [ -9223372036854775808, %bb.f ], [ %i.l, %bb.g ], [ -9223372036854775808, %bb.e ] ; 2 uses
+  %.not31 = icmp eq ptr %1, null
+  br i1 %.not31, label %.thread24, label %bb.l
+
+bb.k:                                             ; preds = %bb.h
   %i.r = icmp ne ptr %1, null
-  %i.s = icmp ne i8 %.1, 0
+  %i.s = icmp ne i8 %.023, 0
   %or.cond = and i1 %i.r, %i.s
   br i1 %or.cond, label %bb.l, label %.thread24
 
-bb.l:                                             ; preds = %bb.k
+bb.l:                                             ; preds = %.thr_comm, %bb.k
+  %.130 = phi i8 [ 45, %.thr_comm ], [ %.023, %bb.k ]
+  %.11629 = phi i64 [ %.116.ph, %.thr_comm ], [ %i.m, %bb.k ] ; 2 uses
   %i.t = load ptr, ptr %1, align 8
   %i.u = getelementptr inbounds i8, ptr %i.t, i64 -1 ; 2 uses
   %i.v = load i8, ptr %i.u, align 1
-  %i.w = icmp eq i8 %i.v, %.1
+  %i.w = icmp eq i8 %i.v, %.130
   br i1 %i.w, label %bb.m, label %.thread24
 
 bb.m:                                             ; preds = %bb.l
   store ptr %i.u, ptr %1, align 8
   br label %.thread24
 
-.thread24:                                        ; preds = %bb.a, %bb.k, %bb.l, %bb.m, %bb.i, %bb.j
-  %.017 = phi i64 [ 9223372036854775807, %bb.i ], [ 9223372036854775807, %bb.j ], [ %.116, %bb.m ], [ %.116, %bb.l ], [ %.116, %bb.k ], [ 0, %bb.a ]
+.thread24:                                        ; preds = %bb.a, %.thr_comm, %bb.k, %bb.l, %bb.m, %bb.i, %bb.j
+  %.017 = phi i64 [ 9223372036854775807, %bb.i ], [ 9223372036854775807, %bb.j ], [ %.11629, %bb.m ], [ %.11629, %bb.l ], [ %i.m, %bb.k ], [ %.116.ph, %.thr_comm ], [ 0, %bb.a ]
   ret i64 %.017
 }
 

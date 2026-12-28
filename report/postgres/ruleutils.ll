@@ -202,7 +202,8 @@ bb.t:                                             ; preds = %bb.s
   ]
 
 bb.u:                                             ; preds = %bb.t, %bb.t
-  br label %bb.w
+  %.not51 = icmp eq i32 %2, 0
+  br i1 %.not51, label %bb.x, label %.thread
 
 bb.v:                                             ; preds = %bb.t
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -211,20 +212,20 @@ bb.v:                                             ; preds = %bb.t
   %i.au = or i1 %.0, %i.at
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t
-  %.1 = phi i1 [ %i.au, %bb.v ], [ false, %bb.u ], [ %.0, %bb.t ]
+bb.w:                                             ; preds = %bb.v, %bb.t
+  %.1 = phi i1 [ %i.au, %bb.v ], [ %.0, %bb.t ]
   %i.av = icmp ne i32 %2, 0
   %or.cond = or i1 %i.av, %.1
   br i1 %or.cond, label %.thread, label %bb.x
 
-.thread:                                          ; preds = %bb.t, %bb.w
+.thread:                                          ; preds = %bb.t, %bb.u, %bb.w
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ax = load i32, ptr %i.aw, align 8
   %i.ay = call ptr @format_type_with_typemod(i32 noundef %i.aq, i32 noundef %i.ax) #11
   call void (ptr, ptr, ...) @appendStringInfo(ptr noundef %i.c, ptr noundef nonnull @.str.81, ptr noundef %i.ay) #11
   br label %bb.x
 
-bb.x:                                             ; preds = %bb.w, %.thread
+bb.x:                                             ; preds = %bb.u, %bb.w, %.thread
   %.val = load ptr, ptr %1, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   %i.ba = load i32, ptr %i.az, align 4

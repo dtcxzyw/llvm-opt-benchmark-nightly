@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.experimental.noalias.scope.decl(metadata !271)
   call void @llvm.experimental.noalias.scope.decl(metadata !272)
   %i.r = add i64 %.val17.i, -1                    ; 4 uses
-  %.val.i.i.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !271, !noalias !273, !nonnull !8, !noundef !8 ; 5 uses
+  %.val.i.i.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !271, !noalias !273, !nonnull !8, !noundef !8 ; 6 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !274)
   %i.s = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 80
   %i.t = load i64, ptr %i.s, align 8, !alias.scope !274, !noalias !275, !noundef !8
@@ -220,36 +220,41 @@ bb.e:                                             ; preds = %bb.d
   %i.x = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 64
   %i.y = load ptr, ptr %i.x, align 8, !alias.scope !274, !noalias !275, !nonnull !8, !noundef !8
   %i.z = getelementptr [8 x i8], ptr %i.y, i64 %i.r ; 2 uses
-  %i.aa = load i64, ptr %i.z, align 8, !noalias !276, !noundef !8 ; 4 uses
+  %i.aa = load i64, ptr %i.z, align 8, !noalias !276, !noundef !8 ; 5 uses
   %i.ab = icmp eq i64 %i.r, 0
-  br i1 %i.ab, label %bb.g, label %bb.f
+  br i1 %i.ab, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.ac = getelementptr i8, ptr %i.z, i64 -8
-  %i.ad = load i64, ptr %i.ac, align 8, !noalias !276, !noundef !8
-  br label %bb.g
+  %i.ac = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 48
+  %i.ad = load i64, ptr %i.ac, align 8, !noalias !275, !noundef !8 ; 2 uses
+  %.not6.i.i.i.i.i.i = icmp ugt i64 %i.aa, %i.ad
+  br i1 %.not6.i.i.i.i.i.i, label %bb.h, label %bb.i, !prof !20
 
-bb.g:                                             ; preds = %bb.f, %bb.e
-  %.sroa.4.0.ph.i.i.i.i.i.i = phi i64 [ 0, %bb.e ], [ %i.ad, %bb.f ] ; 4 uses
+bb.g:                                             ; preds = %bb.e
+  %2 = getelementptr i8, ptr %i.z, i64 -8
+  %3 = load i64, ptr %2, align 8, !noalias !276, !noundef !8 ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 48
   %i.af = load i64, ptr %i.ae, align 8, !noalias !275, !noundef !8 ; 2 uses
-  %i.ag = icmp ult i64 %i.aa, %.sroa.4.0.ph.i.i.i.i.i.i
+  %i.ag = icmp ult i64 %i.aa, %3
   %.not.i.i.i.i.i.i = icmp ugt i64 %i.aa, %i.af
   %or.cond.i.i.i.i.i.i = or i1 %i.ag, %.not.i.i.i.i.i.i
   br i1 %or.cond.i.i.i.i.i.i, label %bb.h, label %bb.i, !prof !20
 
-bb.h:                                             ; preds = %bb.g
-  invoke void @_ZN4core5slice5index16slice_index_fail17h69cf93148e2c0fa9E(i64 noundef %.sroa.4.0.ph.i.i.i.i.i.i, i64 noundef %i.aa, i64 noundef %i.af, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @49) #47
+bb.h:                                             ; preds = %bb.g, %bb.f
+  %4 = phi i64 [ %i.ad, %bb.f ], [ %i.af, %bb.g ]
+  %.sroa.4.0.ph9.i.i.i.i.i.i = phi i64 [ 0, %bb.f ], [ %3, %bb.g ]
+  invoke void @_ZN4core5slice5index16slice_index_fail17h69cf93148e2c0fa9E(i64 noundef %.sroa.4.0.ph9.i.i.i.i.i.i, i64 noundef %i.aa, i64 noundef %4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @49) #47
           to label %.noexc.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !275
 
 .noexc.i:                                         ; preds = %bb.h
   unreachable
 
-bb.i:                                             ; preds = %bb.g
+bb.i:                                             ; preds = %bb.g, %bb.f
+  %.sroa.4.0.ph8.i.i.i.i.i.i = phi i64 [ 0, %bb.f ], [ %3, %bb.g ] ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 40
   %i.ai = load ptr, ptr %i.ah, align 8, !noalias !275, !nonnull !8, !noundef !8
-  %i.aj = sub nuw i64 %i.aa, %.sroa.4.0.ph.i.i.i.i.i.i
-  %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.sroa.4.0.ph.i.i.i.i.i.i
+  %i.aj = sub nuw i64 %i.aa, %.sroa.4.0.ph8.i.i.i.i.i.i
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.sroa.4.0.ph8.i.i.i.i.i.i
   %i.al = getelementptr inbounds nuw i8, ptr %i.p, i64 136
   %i.am = load ptr, ptr %i.al, align 8, !alias.scope !272, !noalias !273, !nonnull !8, !noundef !8
   invoke void %i.am(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.a, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.ak, i64 noundef %i.aj)

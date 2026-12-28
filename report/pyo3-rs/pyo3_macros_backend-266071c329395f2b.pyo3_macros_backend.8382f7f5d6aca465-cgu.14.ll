@@ -202,7 +202,7 @@ bb.a:
   %i.bd = alloca [32 x i8], align 8               ; 5 uses
   %i.be = alloca [32 x i8], align 8               ; 2 uses
   %i.bf = alloca [32 x i8], align 8               ; 2 uses
-  %i.bg = alloca [32 x i8], align 8               ; 9 uses
+  %i.bg = alloca [32 x i8], align 8               ; 10 uses
   %i.bh = alloca [24 x i8], align 8               ; 7 uses
   %i.bi = alloca [32 x i8], align 8               ; 8 uses
   %i.bj = alloca [32 x i8], align 8               ; 2 uses
@@ -381,8 +381,8 @@ bb.al:                                            ; preds = %bb.ai
   %i.ca = invoke align 8 ptr @_RNvMNtCskKLDkoKarTP_4core6optionINtB2_6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtCs1QQTzni0HOp_3syn4expr4ExprEE6as_refB1k_(ptr nonnull align 8 %i.bz)
           to label %bb.am unwind label %bb.ao
 
-.thread.thread:                                   ; preds = %bb.gf, %bb.ao, %bb.kv, %.thread
-  %.pn57.pn = phi { ptr, i32 } [ %.pn5771, %bb.kv ], [ %.pn5771, %.thread ], [ %lpad.thr_comm.split-lp, %bb.ao ], [ %.pn30, %bb.gf ]
+.thread.thread:                                   ; preds = %bb.gf, %.thread.thr_comm, %bb.ao, %bb.kv, %.thread
+  %.pn57.pn = phi { ptr, i32 } [ %.pn577182, %bb.kv ], [ %.pn5771, %.thread ], [ %lpad.thr_comm.split-lp, %bb.ao ], [ %.pn30, %bb.gf ], [ %.pn5771.ph, %.thread.thr_comm ]
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs3FigHW6Y7TR_11proc_macro2(ptr nonnull align 8 %i.bh) #15
           to label %bb.aj unwind label %bb.eb
 
@@ -452,7 +452,7 @@ bb.ay:                                            ; preds = %bb.ax
 bb.az:                                            ; preds = %bb.bc, %bb.ba
   %.pn34 = phi { ptr, i32 } [ %i.cj, %bb.ba ], [ %.pn32, %bb.bc ]
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs3FigHW6Y7TR_11proc_macro211TokenStreamECs4yLFsuhaAhE_5quote(ptr nonnull align 8 %i.bc) #15
-          to label %.thread unwind label %bb.eb
+          to label %.thread.thr_comm unwind label %bb.eb
 
 bb.ba:                                            ; preds = %bb.br, %bb.ay
   %i.cj = landingpad { ptr, i32 }
@@ -855,7 +855,7 @@ bb.in:                                            ; preds = %bb.im
 bb.io:                                            ; preds = %bb.jj, %bb.ir, %bb.ip
   %.pn19 = phi { ptr, i32 } [ %i.ec, %bb.ip ], [ %.pn16.pn, %bb.jj ], [ %.pn12, %bb.ir ]
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs3FigHW6Y7TR_11proc_macro25IdentEBD_(ptr nonnull align 8 %i.l) #15
-          to label %.thread unwind label %bb.eb
+          to label %.thread.thr_comm unwind label %bb.eb
 
 bb.ip:                                            ; preds = %bb.kn, %bb.in
   %i.ec = landingpad { ptr, i32 }
@@ -1113,15 +1113,22 @@ bb.ku:                                            ; preds = %bb.kr
   call void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs3FigHW6Y7TR_11proc_macro25IdentEBD_(ptr align 8 %2)
   ret void
 
-.thread:                                          ; preds = %bb.io, %bb.az, %bb.dy, %.thread74
-  %.sroa.04.072 = phi i1 [ %.sroa.04.1.ph, %.thread74 ], [ true, %bb.io ], [ %.not36, %bb.dy ], [ true, %bb.az ]
-  %.pn5771 = phi { ptr, i32 } [ %lpad.thr_comm, %.thread74 ], [ %.pn19, %bb.io ], [ %.pn55, %bb.dy ], [ %.pn34, %bb.az ] ; 2 uses
+.thread.thr_comm:                                 ; preds = %bb.az, %bb.io
+  %.pn5771.ph = phi { ptr, i32 } [ %.pn34, %bb.az ], [ %.pn19, %bb.io ] ; 2 uses
+  %6 = load i64, ptr %i.bg, align 8
+  %.not83 = icmp eq i64 %6, -2
+  br i1 %.not83, label %.thread.thread, label %bb.kv
+
+.thread:                                          ; preds = %bb.dy, %.thread74
+  %.sroa.04.072 = phi i1 [ %.sroa.04.1.ph, %.thread74 ], [ %.not36, %bb.dy ]
+  %.pn5771 = phi { ptr, i32 } [ %lpad.thr_comm, %.thread74 ], [ %.pn55, %bb.dy ] ; 2 uses
   %i.ep = load i64, ptr %i.bg, align 8
   %i.eq = icmp ne i64 %i.ep, -2
   %or.cond = and i1 %.sroa.04.072, %i.eq
   br i1 %or.cond, label %bb.kv, label %.thread.thread
 
-bb.kv:                                            ; preds = %.thread
+bb.kv:                                            ; preds = %.thread.thr_comm, %.thread
+  %.pn577182 = phi { ptr, i32 } [ %.pn5771.ph, %.thread.thr_comm ], [ %.pn5771, %.thread ]
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCs3FigHW6Y7TR_11proc_macro211TokenStreamECs4yLFsuhaAhE_5quote(ptr nonnull align 8 %i.bg) #15
           to label %.thread.thread unwind label %bb.eb
 

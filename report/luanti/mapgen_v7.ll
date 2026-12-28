@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %bb.l
   %i.gn = fmul nsz float %i.gm, %i.gk
   %i.go = tail call nsz float @llvm.fmuladd.f32(float %i.gf, float %.0.i.i, float %i.gn)
   %.0.i = select nsz i1 %i.gl, float %i.gk, float %i.go
-  %i.gp = fptosi float %.0.i to i16               ; 2 uses
+  %i.gp = fptosi float %.0.i to i16               ; 3 uses
   %spec.select97 = tail call i16 @llvm.smax.i16(i16 %.169170, i16 %i.gp) ; 2 uses
   %i.gq = load i16, ptr %i.eq, align 2, !tbaa !97
   %i.gr = add i16 %i.gq, -1                       ; 2 uses
@@ -261,7 +261,7 @@ bb.m:                                             ; preds = %bb.l
 
 .lr.ph168:                                        ; preds = %.lr.ph168.preheader, %bb.ad
   %i.ie = phi i32 [ %i.le, %bb.ad ], [ %i.gs, %.lr.ph168.preheader ] ; 3 uses
-  %.0166 = phi i16 [ %i.ky, %bb.ad ], [ %i.gr, %.lr.ph168.preheader ] ; 6 uses
+  %.0166 = phi i16 [ %i.ky, %bb.ad ], [ %i.gr, %.lr.ph168.preheader ] ; 7 uses
   %.064164 = phi i32 [ %i.la, %bb.ad ], [ %i.he, %.lr.ph168.preheader ] ; 4 uses
   %.3163 = phi i16 [ %.5, %bb.ad ], [ %spec.select97, %.lr.ph168.preheader ] ; 7 uses
   %.173161 = phi i8 [ %i.ld, %bb.ad ], [ 0, %.lr.ph168.preheader ] ; 2 uses
@@ -276,7 +276,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not92, label %bb.n, label %bb.ad
 
 bb.n:                                             ; preds = %.lr.ph168
-  br i1 %i.ei, label %bb.o, label %_ZN8MapgenV722getRiverChannelFromMapEiis.exit
+  br i1 %i.ei, label %bb.o, label %_ZN8MapgenV722getRiverChannelFromMapEiis.exit.thr_comm
 
 bb.o:                                             ; preds = %bb.n
   %i.il = load ptr, ptr %i.et, align 8, !tbaa !70
@@ -287,7 +287,11 @@ bb.o:                                             ; preds = %bb.n
   %i.iq = tail call nsz noundef float @llvm.fabs.f32(float %i.ip)
   %i.ir = fmul nsz float %i.iq, 2.000000e+00      ; 2 uses
   %i.is = fcmp nsz ogt float %i.ir, 2.000000e-01
-  br i1 %i.is, label %_ZN8MapgenV722getRiverChannelFromMapEiis.exit, label %bb.p
+  br i1 %i.is, label %_ZN8MapgenV722getRiverChannelFromMapEiis.exit.thr_comm, label %bb.p
+
+_ZN8MapgenV722getRiverChannelFromMapEiis.exit.thr_comm: ; preds = %bb.o, %bb.n
+  %1 = icmp sgt i16 %.0166, %i.gp
+  br i1 %1, label %bb.r, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
   %i.it = load i32, ptr %i.eu, align 4, !tbaa !90
@@ -309,20 +313,17 @@ bb.p:                                             ; preds = %bb.o
   %i.jj = extractelement <2 x float> %i.ji, i64 0
   %i.jk = extractelement <2 x float> %i.ji, i64 1
   %i.jl = tail call nsz float @llvm.fmuladd.f32(float %i.iw, float %i.jj, float %i.jk)
-  %i.jm = fcmp nsz oge float %i.jl, 6.000000e-01
-  br label %_ZN8MapgenV722getRiverChannelFromMapEiis.exit
-
-_ZN8MapgenV722getRiverChannelFromMapEiis.exit:    ; preds = %bb.p, %bb.o, %bb.n
-  %1 = phi i1 [ false, %bb.n ], [ %i.jm, %bb.p ], [ false, %bb.o ] ; 2 uses
+  %i.jm = fcmp nsz oge float %i.jl, 6.000000e-01  ; 2 uses
   %2 = icmp sgt i16 %.0166, %i.gp
-  %or.cond = or i1 %2, %1
+  %or.cond = or i1 %2, %i.jm
   br i1 %or.cond, label %bb.r, label %bb.q
 
-bb.q:                                             ; preds = %_ZN8MapgenV722getRiverChannelFromMapEiis.exit
+bb.q:                                             ; preds = %_ZN8MapgenV722getRiverChannelFromMapEiis.exit.thr_comm, %bb.p
   store i32 %.sroa.0123.0.insert.ext, ptr %i.ij, align 4
   br label %bb.ad
 
-bb.r:                                             ; preds = %_ZN8MapgenV722getRiverChannelFromMapEiis.exit
+bb.r:                                             ; preds = %_ZN8MapgenV722getRiverChannelFromMapEiis.exit.thr_comm, %bb.p
+  %3 = phi i1 [ false, %_ZN8MapgenV722getRiverChannelFromMapEiis.exit.thr_comm ], [ %i.jm, %bb.p ]
   %i.jn = load i32, ptr %i.al, align 4, !tbaa !47
   %i.jo = and i32 %i.jn, 1
   %.not93 = icmp eq i32 %i.jo, 0
@@ -348,7 +349,7 @@ bb.s:                                             ; preds = %bb.r
   %i.kf = fdiv nsz float %i.jy, %i.ju
   %i.kg = fsub nsz float %i.ke, %i.kf
   %i.kh = fcmp nsz ult float %i.kg, 0.000000e+00
-  %or.cond3 = or i1 %1, %i.kh
+  %or.cond3 = or i1 %3, %i.kh
   br i1 %or.cond3, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s

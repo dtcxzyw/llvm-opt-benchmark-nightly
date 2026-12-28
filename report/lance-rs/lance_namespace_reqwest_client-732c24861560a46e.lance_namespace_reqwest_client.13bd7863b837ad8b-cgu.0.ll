@@ -205,9 +205,13 @@ bb.h:                                             ; preds = %.lr.ph.i.i
   %i.ci = zext i1 %i.ch to i8
   br label %.preheader30.1.i.i
 
-._crit_edge.i.i:                                  ; preds = %bb.i, %.preheader.i.i
-  %.sroa.014.3.lcssa.i.i = phi i8 [ %.sroa.014.0.lcssa.i.i, %.preheader.i.i ], [ %.sroa.014.4.i.i, %bb.i ] ; 2 uses
-  %.lcssa.i.i = phi i1 [ %i.al, %.preheader.i.i ], [ %4, %bb.i ]
+._crit_edge.i.loopexit.split.loop.exit2.i:        ; preds = %bb.i
+  %3 = zext i1 %5 to i8
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %.lr.ph38._crit_edge.i.i, %._crit_edge.i.loopexit.split.loop.exit2.i, %.preheader.i.i
+  %.sroa.014.3.lcssa.i.i = phi i8 [ %.sroa.014.0.lcssa.i.i, %.preheader.i.i ], [ %3, %._crit_edge.i.loopexit.split.loop.exit2.i ], [ 0, %.lr.ph38._crit_edge.i.i ] ; 2 uses
+  %.lcssa.i.i = phi i1 [ %i.al, %.preheader.i.i ], [ %5, %._crit_edge.i.loopexit.split.loop.exit2.i ], [ false, %.lr.ph38._crit_edge.i.i ]
   %i.cj = add nsw i64 %2, -19                     ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %1, i64 %i.cj ; 2 uses
   %.sroa.0.0.copyload.i58.i.i = load <16 x i8>, ptr %i.ck, align 1, !alias.scope !1150, !noalias !1152
@@ -220,8 +224,8 @@ bb.h:                                             ; preds = %.lr.ph.i.i
   %i.cq = icmp eq i16 %i.cp, 0
   br i1 %i.cq, label %_RNvXst_NtNtCscI6d9CVNmLh_4core3str7patternReNtB5_7Pattern15is_contained_in.exit, label %bb.k
 
-.lr.ph38.i.i:                                     ; preds = %.preheader.i.i, %bb.i
-  %.sroa.06.137.i.i = phi i64 [ %3, %bb.i ], [ %.sroa.06.0.lcssa.i.i, %.preheader.i.i ] ; 4 uses
+.lr.ph38.i.i:                                     ; preds = %.preheader.i.i, %bb.j
+  %.sroa.06.137.i.i = phi i64 [ %.sroa.06.137.be.i.i, %bb.j ], [ %.sroa.06.0.lcssa.i.i, %.preheader.i.i ] ; 5 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.06.137.i.i ; 2 uses
   %.sroa.0.0.copyload.i60.i.i = load <16 x i8>, ptr %i.cr, align 1, !alias.scope !1150, !noalias !1153
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 3
@@ -231,21 +235,23 @@ bb.h:                                             ; preds = %.lr.ph.i.i
   %i.cv = and <16 x i1> %i.ct, %i.cu
   %i.cw = bitcast <16 x i1> %i.cv to i16          ; 2 uses
   %i.cx = icmp eq i16 %i.cw, 0
-  br i1 %i.cx, label %bb.i, label %bb.j
+  br i1 %i.cx, label %.lr.ph38._crit_edge.i.i, label %bb.i
 
-bb.i:                                             ; preds = %bb.j, %.lr.ph38.i.i
-  %.sroa.014.4.i.i = phi i8 [ 0, %.lr.ph38.i.i ], [ %6, %bb.j ] ; 2 uses
-  %3 = add i64 %.sroa.06.137.i.i, 16
+.lr.ph38._crit_edge.i.i:                          ; preds = %.lr.ph38.i.i
+  %4 = add i64 %.sroa.06.137.i.i, 35
+  %.not.i.i = icmp ult i64 %4, %2
+  br i1 %.not.i.i, label %bb.j, label %._crit_edge.i.i
+
+bb.i:                                             ; preds = %.lr.ph38.i.i
+  %5 = call fastcc noundef zeroext i1 @_RNCNvNtNtCscI6d9CVNmLh_4core3str7pattern13simd_containss0_0Cs1H4IRjoHvx7_30lance_namespace_reqwest_client(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, i64 noundef %.sroa.06.137.i.i, i16 noundef %i.cw, i1 noundef zeroext false) ; 3 uses
   %i.cy = add i64 %.sroa.06.137.i.i, 35
   %i.cz = icmp uge i64 %i.cy, %2
-  %4 = trunc nuw i8 %.sroa.014.4.i.i to i1        ; 2 uses
-  %or.cond3.i.i = or i1 %i.cz, %4
-  br i1 %or.cond3.i.i, label %._crit_edge.i.i, label %.lr.ph38.i.i
+  %or.cond3.i.i = or i1 %i.cz, %5
+  br i1 %or.cond3.i.i, label %._crit_edge.i.loopexit.split.loop.exit2.i, label %bb.j
 
-bb.j:                                             ; preds = %.lr.ph38.i.i
-  %5 = call fastcc noundef zeroext i1 @_RNCNvNtNtCscI6d9CVNmLh_4core3str7pattern13simd_containss0_0Cs1H4IRjoHvx7_30lance_namespace_reqwest_client(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, i64 noundef %.sroa.06.137.i.i, i16 noundef %i.cw, i1 noundef zeroext false)
-  %6 = zext i1 %5 to i8
-  br label %bb.i
+bb.j:                                             ; preds = %bb.i, %.lr.ph38._crit_edge.i.i
+  %.sroa.06.137.be.i.i = add i64 %.sroa.06.137.i.i, 16
+  br label %.lr.ph38.i.i
 
 bb.k:                                             ; preds = %._crit_edge.i.i
   %i.da = call fastcc noundef zeroext i1 @_RNCNvNtNtCscI6d9CVNmLh_4core3str7pattern13simd_containss0_0Cs1H4IRjoHvx7_30lance_namespace_reqwest_client(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, i64 noundef %i.cj, i16 noundef %i.cp, i1 noundef zeroext %.lcssa.i.i)

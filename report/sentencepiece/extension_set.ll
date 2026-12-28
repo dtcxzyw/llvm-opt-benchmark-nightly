@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %_ZSt11lower_boundIP
   br label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit
 
 _ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit: ; preds = %bb.c, %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i, %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i, %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i, %bb.e
-  %.1.i = phi ptr [ %spec.select.i, %bb.e ], [ null, %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i ], [ null, %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i ], [ %spec.select.i.i, %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i ], [ null, %bb.c ] ; 7 uses
+  %.1.i = phi ptr [ %spec.select.i, %bb.e ], [ null, %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i ], [ null, %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i ], [ %spec.select.i.i, %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i ], [ null, %bb.c ] ; 8 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.aj = load i16, ptr %i.ai, align 8, !tbaa !65
   %i.ak = icmp ugt i16 %i.aj, 256
@@ -218,7 +218,7 @@ bb.f:                                             ; preds = %_ZN6google8protobuf
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !72 ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.am, i64 8 ; 2 uses
   %.not10.i.i.i.i.i70 = icmp eq ptr %i.ao, null
-  br i1 %.not10.i.i.i.i.i70, label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82, label %.lr.ph.i.i.i.i.i71
+  br i1 %.not10.i.i.i.i.i70, label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82.thr_comm, label %.lr.ph.i.i.i.i.i71
 
 .lr.ph.i.i.i.i.i71:                               ; preds = %bb.f, %.lr.ph.i.i.i.i.i71
   %.012.i.i.i.i.i72 = phi ptr [ %.1.i.i.i.i.i77, %.lr.ph.i.i.i.i.i71 ], [ %i.ao, %bb.f ] ; 3 uses
@@ -235,7 +235,7 @@ bb.f:                                             ; preds = %_ZN6google8protobuf
 
 _ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i79: ; preds = %.lr.ph.i.i.i.i.i71
   %i.at = icmp eq ptr %.19.i.i.i.i.i74, %i.ap
-  br i1 %i.at, label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82, label %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80
+  br i1 %i.at, label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82.thr_comm, label %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80
 
 _ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80: ; preds = %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i79
   %i.au = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i.i74, i64 32
@@ -271,7 +271,7 @@ _ZSt9__advanceIPN6google8protobuf8internal12ExtensionSet8KeyValueElEvRT_T0_St26r
 _ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i65: ; preds = %_ZSt9__advanceIPN6google8protobuf8internal12ExtensionSet8KeyValueElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i58, %bb.g
   %.011.lcssa.i.i.i66 = phi ptr [ %i.am, %bb.g ], [ %.112.i.i.i63, %_ZSt9__advanceIPN6google8protobuf8internal12ExtensionSet8KeyValueElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i58 ] ; 3 uses
   %.not.i67 = icmp eq ptr %.011.lcssa.i.i.i66, %i.bb
-  br i1 %.not.i67, label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82, label %bb.h
+  br i1 %.not.i67, label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82.thr_comm, label %bb.h
 
 bb.h:                                             ; preds = %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i65
   %i.bk = load i32, ptr %.011.lcssa.i.i.i66, align 8, !tbaa !77
@@ -280,8 +280,12 @@ bb.h:                                             ; preds = %_ZSt11lower_boundIP
   %spec.select.i68 = select i1 %i.bl, ptr %i.bm, ptr null
   br label %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82
 
-_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82: ; preds = %bb.f, %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i79, %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80, %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i65, %bb.h
-  %.1.i69 = phi ptr [ %spec.select.i68, %bb.h ], [ null, %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i65 ], [ null, %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i79 ], [ %spec.select.i.i81, %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80 ], [ null, %bb.f ] ; 7 uses
+_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82.thr_comm: ; preds = %bb.f, %_ZNSt8_Rb_treeIiSt4pairIKiN6google8protobuf8internal12ExtensionSet9ExtensionEESt10_Select1stIS7_ESt4lessIiESaIS7_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS7_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i.i79, %_ZSt11lower_boundIPN6google8protobuf8internal12ExtensionSet8KeyValueEiNS4_15FirstComparatorEET_S7_S7_RKT0_T1_.exit.i65
+  %5 = icmp eq ptr %.1.i, null
+  br i1 %5, label %bb.as, label %bb.ah
+
+_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82: ; preds = %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80, %bb.h
+  %.1.i69 = phi ptr [ %spec.select.i68, %bb.h ], [ %spec.select.i.i81, %_ZNSt3mapIiN6google8protobuf8internal12ExtensionSet9ExtensionESt4lessIiESaISt4pairIKiS4_EEE4findERS8_.exit.i.i80 ] ; 7 uses
   %i.bn = icmp eq ptr %.1.i, null                 ; 3 uses
   %i.bo = icmp eq ptr %.1.i69, null               ; 3 uses
   %or.cond = and i1 %i.bn, %i.bo
@@ -505,7 +509,7 @@ _ZN6google8protobuf8internal12ExtensionSet5EraseEi.exit: ; preds = %bb.z, %_ZSt1
 bb.ag:                                            ; preds = %bb.u
   br i1 %i.bo, label %bb.ah, label %bb.as
 
-bb.ah:                                            ; preds = %bb.ag
+bb.ah:                                            ; preds = %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82.thr_comm, %bb.ag
   %i.dv = load ptr, ptr %0, align 8, !tbaa !64
   %i.dw = load ptr, ptr %1, align 8, !tbaa !64
   %i.dx = icmp eq ptr %i.dv, %i.dw
@@ -596,7 +600,7 @@ _ZN6google8protobuf8internal12ExtensionSet5EraseEi.exit131: ; preds = %bb.al, %_
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.as
 
-bb.as:                                            ; preds = %_ZN6google8protobuf8internal12ExtensionSet5EraseEi.exit, %_ZN6google8protobuf8internal12ExtensionSet5EraseEi.exit131, %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82, %bb.s, %bb.k, %bb.ag, %bb.a
+bb.as:                                            ; preds = %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82.thr_comm, %_ZN6google8protobuf8internal12ExtensionSet5EraseEi.exit, %_ZN6google8protobuf8internal12ExtensionSet5EraseEi.exit131, %_ZN6google8protobuf8internal12ExtensionSet10FindOrNullEi.exit82, %bb.s, %bb.k, %bb.ag, %bb.a
   ret void
 }
 

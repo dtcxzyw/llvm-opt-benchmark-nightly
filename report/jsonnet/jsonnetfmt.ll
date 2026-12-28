@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   store i8 0, ptr %i.i, align 8, !tbaa !38
   %i.k = getelementptr inbounds nuw i8, ptr %10, i64 56 ; 7 uses
   store i8 0, ptr %i.k, align 8, !tbaa !60
-  %i.l = getelementptr inbounds nuw i8, ptr %10, i64 57 ; 6 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %10, i64 57 ; 7 uses
   store i8 0, ptr %i.l, align 1, !tbaa !61
   %i.m = getelementptr inbounds nuw i8, ptr %10, i64 58 ; 5 uses
   store i8 0, ptr %i.m, align 2, !tbaa !62
@@ -605,26 +605,27 @@ bb.cv:                                            ; preds = %bb.cr
   %i.xw = load i64, ptr %i.vr, align 8, !tbaa !45 ; 3 uses
   %i.xx = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.xk) #20
   %i.xy = icmp eq i64 %i.xw, %i.xx
-  br i1 %i.xy, label %bb.cw, label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
+  br i1 %i.xy, label %bb.cx, label %bb.cw
 
 bb.cw:                                            ; preds = %bb.cv
-  %14 = icmp eq i64 %i.xw, 0
-  br i1 %14, label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread, label %bb.cx
+  %14 = load i8, ptr %i.l, align 1, !tbaa !61, !range !64, !noundef !65
+  %15 = trunc nuw i8 %14 to i1
+  br i1 %15, label %bb.cy, label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread
 
-bb.cx:                                            ; preds = %bb.cw
-  %15 = load ptr, ptr %12, align 8, !tbaa !49
-  %bcmp.i.i142 = call i32 @bcmp(ptr %15, ptr nonnull %i.xk, i64 %i.xw)
-  %16 = icmp ne i32 %bcmp.i.i142, 0
-  br label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
+bb.cx:                                            ; preds = %bb.cv
+  %16 = icmp eq i64 %i.xw, 0
+  br i1 %16, label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread, label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
 
-_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit: ; preds = %bb.cx, %bb.cv
-  %17 = phi i1 [ true, %bb.cv ], [ %16, %bb.cx ]  ; 2 uses
+_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit: ; preds = %bb.cx
+  %17 = load ptr, ptr %12, align 8, !tbaa !49
+  %bcmp.i.i142 = call i32 @bcmp(ptr %17, ptr nonnull %i.xk, i64 %i.xw)
+  %18 = icmp ne i32 %bcmp.i.i142, 0               ; 2 uses
   %i.xz = load i8, ptr %i.l, align 1, !tbaa !61, !range !64, !noundef !65
   %i.ya = trunc nuw i8 %i.xz to i1
-  %or.cond9 = and i1 %17, %i.ya
+  %or.cond9 = and i1 %18, %i.ya
   br i1 %or.cond9, label %bb.cy, label %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread
 
-bb.cy:                                            ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
+bb.cy:                                            ; preds = %bb.cw, %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
   %i.yb = invoke noundef zeroext i1 @_Z17write_output_filePKcRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull %i.xk, ptr noundef nonnull align 8 dereferenceable(32) %11)
           to label %bb.cz unwind label %.loopexit274.loopexit.split-lp.loopexit.split-lp
 
@@ -658,13 +659,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %.loop
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #20
   br label %.loopexit.split-lp
 
-_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread: ; preds = %bb.cw, %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
-  %18 = phi i1 [ %17, %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit ], [ false, %bb.cw ]
+_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread: ; preds = %bb.cx, %bb.cw, %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit
+  %19 = phi i1 [ true, %bb.cw ], [ %18, %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit ], [ false, %bb.cx ]
   %i.yh = invoke ptr @jsonnet_realloc(ptr noundef %i.g, ptr noundef nonnull %i.xk, i64 noundef 0)
           to label %bb.db unwind label %.loopexit274.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.db:                                            ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread
-  br i1 %18, label %.thread, label %_ZNSolsEPFRSoS_E.exit145
+  br i1 %19, label %.thread, label %_ZNSolsEPFRSoS_E.exit145
 
 .thread:                                          ; preds = %bb.da, %bb.db
   %i.yi = load i8, ptr %i.k, align 8, !range !64

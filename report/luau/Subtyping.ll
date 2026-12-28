@@ -205,13 +205,21 @@ bb.c:                                             ; preds = %.lr.ph
 
 .thread:                                          ; preds = %bb.b, %bb.a, %._crit_edge.a
   %i.g = tail call noundef zeroext i1 @_ZNK4Luau7TypeIds5emptyEv(ptr noundef nonnull align 8 dereferenceable(72) %4)
-  br i1 %i.g, label %.loopexit, label %bb.d
+  br i1 %i.g, label %._crit_edge, label %bb.d
+
+._crit_edge:                                      ; preds = %.thread
+  %.not2539 = icmp eq ptr %0, %1
+  br i1 %.not2539, label %.thread35, label %bb.g
 
 bb.d:                                             ; preds = %.thread
   %i.h = tail call ptr @_ZNK4Luau7TypeIds5beginEv(ptr noundef nonnull align 8 dereferenceable(72) %4) ; 2 uses
   %i.i = tail call ptr @_ZNK4Luau7TypeIds3endEv(ptr noundef nonnull align 8 dereferenceable(72) %4) ; 2 uses
   %.not4044 = icmp eq ptr %i.h, %i.i
-  br i1 %.not4044, label %.loopexit, label %.lr.ph48
+  br i1 %.not4044, label %.._crit_edge53_crit_edge, label %.lr.ph48
+
+.._crit_edge53_crit_edge:                         ; preds = %bb.d
+  %.not2567 = icmp eq ptr %0, %1
+  br i1 %.not2567, label %.thread35, label %bb.g
 
 .lr.ph48:                                         ; preds = %bb.d, %bb.f
   %.346 = phi i1 [ %.4, %bb.f ], [ false, %bb.d ]
@@ -230,17 +238,16 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph48
   %.not40 = icmp eq ptr %i.k, %i.i
   br i1 %.not40, label %.loopexit, label %.lr.ph48
 
-.loopexit:                                        ; preds = %bb.f, %bb.d, %.thread
-  %.5 = phi i1 [ false, %.thread ], [ false, %bb.d ], [ %.4, %bb.f ]
+.loopexit:                                        ; preds = %bb.f
   %.not25 = icmp eq ptr %0, %1
-  %or.cond = or i1 %.not25, %.5
+  %or.cond = or i1 %.not25, %.4
   br i1 %or.cond, label %.thread35, label %bb.g
 
-bb.g:                                             ; preds = %.loopexit
+bb.g:                                             ; preds = %.._crit_edge53_crit_edge, %._crit_edge, %.loopexit
   tail call void @_ZN4Luau7TypeIds6insertEPKNS_4TypeE(ptr noundef nonnull align 8 dereferenceable(72) %2, ptr noundef %1)
   br label %.thread35
 
-.thread35:                                        ; preds = %.thread58, %._crit_edge.a, %bb.g, %.loopexit
+.thread35:                                        ; preds = %.thread58, %.._crit_edge53_crit_edge, %._crit_edge.a, %._crit_edge, %bb.g, %.loopexit
   ret void
 }
 

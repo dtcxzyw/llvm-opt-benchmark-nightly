@@ -202,7 +202,7 @@ bb.a:
   %i.d = alloca [8 x i8], align 8                 ; 5 uses
   %i.e = alloca [16 x i8], align 8                ; 7 uses
   %.sroa.1126 = alloca [32 x i8], align 8         ; 2 uses
-  %.sroa.01.0.extract.trunc.i.i = trunc i48 %2 to i8 ; 5 uses
+  %.sroa.01.0.extract.trunc.i.i = trunc i48 %2 to i8 ; 6 uses
   %i.f = icmp ult i8 %.sroa.01.0.extract.trunc.i.i, 10
   tail call void @llvm.assume(i1 %i.f)
   %.sroa.011.0.extract.trunc.i = trunc i32 %1 to i16 ; 6 uses
@@ -353,11 +353,15 @@ _RNvMNtNtCsb09rMIQFAXO_9jiff_core5civil4dateNtB2_4Date5since.exit.i: ; preds = %
   %i.bw = icmp eq i8 %.sroa.01.0.extract.trunc.i.i, 7
   br i1 %i.bw, label %bb.aq, label %.thread496.i
 
-bb.m:                                             ; preds = %bb.ad, %switch.lookup563.i
-  %.sroa.035.0.i = phi i16 [ %4, %bb.ad ], [ %.sroa.035.1.i, %switch.lookup563.i ] ; 4 uses
-  %.sroa.079.0.i = phi i32 [ %5, %bb.ad ], [ %i.dr, %switch.lookup563.i ] ; 3 uses
+bb.m:                                             ; preds = %switch.lookup563.i
+  %narrow.i = mul nsw i8 %.sroa.044.0.i, 12
+  %3 = sext i8 %narrow.i to i32
+  %.neg.i = sext i8 %switch.offset.i to i16
+  %.neg535.i = sub i16 %.neg.i, %.sroa.011.0.extract.trunc.i
+  %4 = add i16 %.sroa.052.0.i, %.neg535.i         ; 3 uses
+  %5 = add nsw i32 %i.dr, %3                      ; 2 uses
   %i.bx = icmp ne i8 %.sroa.01.0.extract.trunc.i.i, 8
-  %i.by = icmp eq i16 %.sroa.035.0.i, 0
+  %i.by = icmp eq i16 %4, 0
   %or.cond3.i = or i1 %i.bx, %i.by
   br i1 %or.cond3.i, label %bb.ae, label %bb.ao
 
@@ -416,7 +420,7 @@ switch.lookup.i:                                  ; preds = %_RNvNtCsb09rMIQFAXO
   br i1 %i.cm, label %bb.v, label %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultTsaENtNtCsa9sSWSfjDbm_4jiff5error5ErrorE6unwrapBP_.exit.i, !prof !6
 
 bb.u:                                             ; preds = %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i
-  %.sroa.035.1.i = phi i16 [ %i.de, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i ], [ %i.n, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i ] ; 2 uses
+  %.sroa.035.1.i = phi i16 [ %i.de, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i ], [ %i.n, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i ] ; 3 uses
   %.sroa.052.0.i = phi i16 [ %i.db, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i ], [ %.sroa.1324.32.extract.trunc, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i ]
   %.sroa.058.0.i = phi i8 [ %i.dd, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i ], [ %.sroa.1324.34.extract.trunc, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i ] ; 2 uses
   %.sroa.065.0.i = phi i8 [ %.sroa.0.0.i124.i, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i ], [ %.sroa.0.0.i.i, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i ]
@@ -506,25 +510,22 @@ _RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit127.i: ; preds = %bb.ac,
 
 switch.lookup563.i:                               ; preds = %bb.u
   %i.dq = sub i8 %.sroa.058.0.i, %.sroa.4.0.extract.trunc.i ; 2 uses
-  %i.dr = sext i8 %i.dq to i32                    ; 2 uses
+  %i.dr = sext i8 %i.dq to i32                    ; 3 uses
   %i.ds = icmp eq i8 %.sroa.058.0.i, %.sroa.4.0.extract.trunc.i
   %.inv519.i = icmp slt i8 %i.dq, 1
   %.121.i = select i1 %.inv519.i, i8 -1, i8 1
   %.sroa.069.0.i = select i1 %i.ds, i8 0, i8 %.121.i
   %i.dt = icmp eq i8 %.sroa.069.0.i, %switch.offset.i
-  br i1 %i.dt, label %bb.ad, label %bb.m
+  br i1 %i.dt, label %bb.m, label %bb.ad
 
 bb.ad:                                            ; preds = %switch.lookup563.i
-  %narrow.i = mul nsw i8 %.sroa.044.0.i, 12
-  %3 = sext i8 %narrow.i to i32
-  %.neg.i = sext i8 %switch.offset.i to i16
-  %.neg530.i = sub i16 %.neg.i, %.sroa.011.0.extract.trunc.i
-  %4 = add i16 %.neg530.i, %.sroa.052.0.i
-  %5 = add nsw i32 %i.dr, %3
-  br label %bb.m
+  %.not524.i = icmp eq i8 %.sroa.01.0.extract.trunc.i.i, 8
+  br i1 %.not524.i, label %bb.ao, label %bb.ae
 
-bb.ae:                                            ; preds = %bb.m
-  %i.du = add i16 %.sroa.035.0.i, -19999
+bb.ae:                                            ; preds = %bb.ad, %bb.m
+  %.sroa.035.2.i = phi i16 [ %4, %bb.m ], [ %.sroa.035.1.i, %bb.ad ] ; 2 uses
+  %.sroa.079.2.i = phi i32 [ %5, %bb.m ], [ %i.dr, %bb.ad ] ; 2 uses
+  %i.du = add i16 %.sroa.035.2.i, -19999
   %or.cond.i.i = icmp ult i16 %i.du, 25539
   br i1 %or.cond.i.i, label %bb.af, label %.thread433.i
 
@@ -536,15 +537,15 @@ bb.af:                                            ; preds = %bb.ae
   br label %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b9SpanYearsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i
 
 .thread433.i:                                     ; preds = %bb.ao, %bb.ae, %bb.u, %bb.e
-  %.sroa.079.2442.i = phi i32 [ %.sroa.079.0.i, %bb.ae ], [ 0, %bb.e ], [ %.sroa.079.1.i, %bb.u ], [ %i.ev, %bb.ao ]
-  %.sroa.035.2440.i = phi i16 [ %.sroa.035.0.i, %bb.ae ], [ 0, %bb.e ], [ 0, %bb.u ], [ 0, %bb.ao ]
+  %.sroa.079.2442.i = phi i32 [ %.sroa.079.2.i, %bb.ae ], [ 0, %bb.e ], [ %.sroa.079.1.i, %bb.u ], [ %i.ev, %bb.ao ]
+  %.sroa.035.2440.i = phi i16 [ %.sroa.035.2.i, %bb.ae ], [ 0, %bb.e ], [ 0, %bb.u ], [ 0, %bb.ao ]
   %.sroa.042.0431439.i = phi i32 [ %i.cq, %bb.ae ], [ %i.q, %bb.e ], [ %i.cq, %bb.u ], [ %i.cq, %bb.ao ]
   %i.dz = zext i16 %.sroa.035.2440.i to i32
   %i.ea = shl nuw i32 %i.dz, 16
   br label %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b9SpanYearsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i
 
 _RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b9SpanYearsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i: ; preds = %.thread433.i, %bb.af
-  %.sroa.079.2441.i = phi i32 [ %.sroa.079.2442.i, %.thread433.i ], [ %.sroa.079.0.i, %bb.af ] ; 5 uses
+  %.sroa.079.2441.i = phi i32 [ %.sroa.079.2442.i, %.thread433.i ], [ %.sroa.079.2.i, %bb.af ] ; 5 uses
   %.sroa.042.0431438.i = phi i32 [ %.sroa.042.0431439.i, %.thread433.i ], [ %i.cq, %bb.af ] ; 4 uses
   %.sroa.3.0.insert.insert.i.i128.i = phi i32 [ %i.ea, %.thread433.i ], [ %i.dy, %bb.af ] ; 4 uses
   %i.eb = trunc i32 %.sroa.3.0.insert.insert.i.i128.i to i1
@@ -636,10 +637,12 @@ bb.an:                                            ; preds = %_RINvYNtNtNtCsa9sSW
   %spec.select529.i = select i1 %.sroa.027.0.in.i.i165.i, i8 %spec.select.i.i166.i, i8 %.sroa.26395.0460.i
   br label %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtCsa9sSWSfjDbm_4jiff4span4SpanNtNtBL_5error5ErrorE6expectBL_.exit173.i
 
-bb.ao:                                            ; preds = %bb.m
-  %i.et = sext i16 %.sroa.035.0.i to i32
+bb.ao:                                            ; preds = %bb.ad, %bb.m
+  %.sroa.079.0435.i = phi i32 [ %i.dr, %bb.ad ], [ %5, %bb.m ]
+  %.sroa.035.0433.i = phi i16 [ %.sroa.035.1.i, %bb.ad ], [ %4, %bb.m ]
+  %i.et = sext i16 %.sroa.035.0433.i to i32
   %i.eu = mul nsw i32 %i.et, 12
-  %i.ev = add nsw i32 %i.eu, %.sroa.079.0.i       ; 2 uses
+  %i.ev = add nsw i32 %i.eu, %.sroa.079.0435.i    ; 2 uses
   %i.ew = add nsw i32 %i.ev, -239977
   %or.cond525.i = icmp ult i32 %i.ew, -479953
   br i1 %or.cond525.i, label %bb.ap, label %.thread433.i

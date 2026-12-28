@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %bb.v, %bb.w
 bb.y:                                             ; preds = %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #31
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #31
-  %i.by = fcmp une float %i.bs, 1.000000e+00      ; 2 uses
+  %i.by = fcmp une float %i.bs, 1.000000e+00      ; 3 uses
   br i1 %i.by, label %bb.z, label %bb.ad
 
 bb.z:                                             ; preds = %bb.y
@@ -608,7 +608,10 @@ bb.ef:                                            ; preds = %bb.ee
   %i.vx = getelementptr inbounds nuw i8, ptr %25, i64 8
   %i.vy = load ptr, ptr %i.vx, align 8, !tbaa !98
   %i.vz = icmp eq ptr %i.vw, %i.vy
-  br i1 %i.vz, label %bb.en, label %bb.eg
+  br i1 %i.vz, label %._crit_edge696, label %bb.eg
+
+._crit_edge696:                                   ; preds = %bb.ef
+  br i1 %i.by, label %bb.eo, label %.loopexit
 
 bb.eg:                                            ; preds = %bb.ef
   call void @llvm.lifetime.start.p0(ptr nonnull %39) #31
@@ -676,13 +679,13 @@ _ZNSt14_Function_baseD2Ev.exit291:                ; preds = %bb.ek, %bb.el
   call void @llvm.lifetime.end.p0(ptr nonnull %39) #31
   br label %bb.fz
 
-bb.en:                                            ; preds = %bb.ef, %_ZNSt14_Function_baseD2Ev.exit, %bb.ee
-  %44 = phi i32 [ 2, %bb.ef ], [ %.pre552, %_ZNSt14_Function_baseD2Ev.exit ], [ %i.vu, %bb.ee ]
+bb.en:                                            ; preds = %_ZNSt14_Function_baseD2Ev.exit, %bb.ee
+  %44 = phi i32 [ %i.vu, %bb.ee ], [ %.pre552, %_ZNSt14_Function_baseD2Ev.exit ]
   %i.wu = icmp ne i32 %44, 1
   %or.cond = and i1 %i.by, %i.wu
   br i1 %or.cond, label %bb.eo, label %.loopexit
 
-bb.eo:                                            ; preds = %bb.en
+bb.eo:                                            ; preds = %._crit_edge696, %bb.en
   %i.wv = load ptr, ptr %23, align 8, !tbaa !94   ; 2 uses
   %i.ww = getelementptr inbounds nuw i8, ptr %23, i64 8
   %i.wx = load ptr, ptr %i.ww, align 8, !tbaa !94 ; 2 uses
@@ -754,7 +757,7 @@ middle.block776:                                  ; preds = %vector.body771
   %.not417 = icmp eq ptr %i.xs, %i.xe
   br i1 %.not417, label %._crit_edge498, label %.lr.ph497, !llvm.loop !319
 
-.loopexit:                                        ; preds = %._crit_edge498, %bb.eo, %bb.en
+.loopexit:                                        ; preds = %._crit_edge498, %._crit_edge696, %bb.eo, %bb.en
   invoke void @_ZN2cv5aruco18_copyVector2OutputERSt6vectorIS1_INS_6Point_IfEESaIS3_EESaIS5_EERKNS_12_OutputArrayEf(ptr noundef nonnull align 8 dereferenceable(24) %23, ptr noundef nonnull align 8 dereferenceable(24) %2, float noundef 1.000000e+00)
           to label %bb.eq unwind label %bb.ba
 

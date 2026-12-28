@@ -205,7 +205,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br label %bb.bv
 
 .thread289:                                       ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread, %bb.ah
-  %.ph244249.ph258262.ph274279.ph288292.ph = phi i1 [ false, %bb.ah ], [ true, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ] ; 23 uses
+  %.ph244249.ph258262.ph274279.ph288292.ph = phi i1 [ false, %bb.ah ], [ true, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ] ; 24 uses
   switch i64 %i.g, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread [
     i64 7, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit213
     i64 6, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit215
@@ -411,7 +411,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.iq = icmp ne i64 %i.ip, 0
   %i.ir = zext i1 %i.iq to i32
   %i.is = icmp eq i32 %i.ir, 0
-  br i1 %i.is, label %.thread403, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread
+  br i1 %i.is, label %.thread403, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thr_comm479
 
 .thread403:                                       ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225.thread401
   %i.it = tail call ptr @__dynamic_cast(ptr nonnull %1, ptr nonnull @_ZTIN5faiss5IndexE, ptr nonnull @_ZTIN5faiss9IndexHNSWE, i64 0) #17 ; 2 uses
@@ -458,7 +458,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.jh = icmp ne i64 %i.jg, 7521981565276218981
   %i.ji = zext i1 %i.jh to i32
   %i.jj = icmp eq i32 %i.ji, 0
-  br i1 %i.jj, label %.thread409, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread
+  br i1 %i.jj, label %.thread409, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thr_comm479
 
 .thread409:                                       ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread407
   %i.jk = tail call ptr @__dynamic_cast(ptr nonnull %1, ptr nonnull @_ZTIN5faiss5IndexE, ptr nonnull @_ZTIN5faiss9IndexHNSWE, i64 0) #17 ; 2 uses
@@ -497,14 +497,20 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.ju = tail call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.28, i64 noundef 0) #17 ; 0 uses
   br label %.thread399
 
-_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225, %.thread289, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit221, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit217, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit215, %bb.bi, %bb.bh, %bb.bj, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread407, %bb.ax, %bb.be, %bb.bd, %bb.bf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225.thread401, %bb.ak, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit213, %bb.aq
-  %.ph244249.ph258262.ph274279.ph288292.ph475 = phi i1 [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227 ], [ %.ph244249.ph258262.ph274279.ph288292.ph476, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit213 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.aq ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %.thread289 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit221 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit217 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit215 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bi ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bh ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bj ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread407 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.ax ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.be ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bd ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bf ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225.thread401 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.ak ]
+_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thr_comm479: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225.thread401, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread407
+  %9 = tail call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.28, i64 noundef 0) #17
+  %10 = icmp ne i64 %9, 0
+  %brmerge423480 = or i1 %.ph244249.ph258262.ph274279.ph288292.ph, %10
+  br i1 %brmerge423480, label %.thread399, label %bb.bk
+
+_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225, %.thread289, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit221, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit217, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit215, %bb.bi, %bb.bh, %bb.bj, %bb.ax, %bb.be, %bb.bd, %bb.bf, %bb.ak, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit213, %bb.aq
+  %.ph244249.ph258262.ph274279.ph288292.ph475 = phi i1 [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227 ], [ %.ph244249.ph258262.ph274279.ph288292.ph476, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit213 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit225 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.aq ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %.thread289 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit221 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit217 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit215 ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bi ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bh ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bj ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.ak ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.ax ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.be ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bd ], [ %.ph244249.ph258262.ph274279.ph288292.ph, %bb.bf ]
   %i.jv = tail call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.28, i64 noundef 0) #17
   %i.jw = icmp ne i64 %i.jv, 0
   %brmerge423 = or i1 %.ph244249.ph258262.ph274279.ph288292.ph475, %i.jw
   br i1 %brmerge423, label %.thread399, label %bb.bk
 
-bb.bk:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread
+bb.bk:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thr_comm479, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread
   %i.jx = tail call ptr @__dynamic_cast(ptr nonnull %1, ptr nonnull @_ZTIN5faiss5IndexE, ptr nonnull @_ZTIN5faiss8IndexIVFE, i64 0) #17 ; 2 uses
   %.not190.not = icmp eq ptr %i.jx, null
   br i1 %.not190.not, label %.thread399, label %bb.bl
@@ -554,7 +560,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #17
   br label %bb.bv
 
-.thread399:                                       ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thread, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread, %bb.bk
+.thread399:                                       ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thr_comm479, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread.thread, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit227.thread, %bb.bk
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #17
   %i.ko = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 4 uses
   store ptr %i.ko, ptr %8, align 8, !tbaa !43

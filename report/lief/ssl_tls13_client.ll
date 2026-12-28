@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
   %i.p = load i64, ptr %i.j, align 8, !tbaa !9    ; 4 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.p
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !19   ; 3 uses
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !19   ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #11
   %i.t = icmp ugt i64 %i.p, 34
@@ -246,27 +246,29 @@ bb.h:                                             ; preds = %bb.g
   %i.aj = icmp ne i32 %i.ai, 0
   %i.ak = zext i1 %i.aj to i32
   %i.al = icmp eq i32 %i.ak, 0
-  br i1 %i.al, label %bb.i, label %bb.j
+  br i1 %i.al, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.am = getelementptr inbounds nuw i8, ptr %i.o, i64 33
-  %1 = load i8, ptr %i.am, align 1, !tbaa !50
-  %2 = icmp ult i8 %1, 2
-  br label %bb.j
+  %i.am = getelementptr inbounds nuw i8, ptr %i.s, i64 8
+  %1 = load i32, ptr %i.am, align 8, !tbaa !54
+  %2 = icmp ugt i32 %1, 771
+  br i1 %2, label %bb.k, label %bb.l
 
-bb.j:                                             ; preds = %bb.i, %bb.h
-  %.0.i54.ph.i.i = phi i1 [ false, %bb.h ], [ %2, %bb.i ]
+bb.j:                                             ; preds = %bb.h
+  %3 = getelementptr inbounds nuw i8, ptr %i.o, i64 33
+  %4 = load i8, ptr %3, align 1, !tbaa !50
+  %5 = icmp ult i8 %4, 2
   %i.an = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %i.ao = load i32, ptr %i.an, align 8, !tbaa !54
   %i.ap = icmp ugt i32 %i.ao, 771
-  %or.cond.i.i = or i1 %.0.i54.ph.i.i, %i.ap
+  %or.cond.i.i = or i1 %5, %i.ap
   br i1 %or.cond.i.i, label %bb.k, label %bb.l
 
-bb.k:                                             ; preds = %bb.j
+bb.k:                                             ; preds = %bb.j, %bb.i
   call void @mbedtls_ssl_pend_fatal_alert(ptr noundef nonnull %0, i8 noundef zeroext 47, i32 noundef -26112) #11
   br label %ssl_tls13_process_server_hello.exit
 
-bb.l:                                             ; preds = %bb.j
+bb.l:                                             ; preds = %bb.j, %bb.i
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 324
   store i32 1, ptr %i.aq, align 4, !tbaa !78
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 24

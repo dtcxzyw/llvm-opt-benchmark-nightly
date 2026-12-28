@@ -205,7 +205,7 @@ bb.a:
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 15 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !84
-  %i.c = icmp ne ptr %i.b, null                   ; 4 uses
+  %i.c = icmp ne ptr %i.b, null                   ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #21
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
@@ -608,7 +608,7 @@ bb.v:                                             ; preds = %_ZN7testing25String
   %i.ef = lshr exact i64 %i.ee, 3
   %i.eg = add nuw i64 %storemerge209, %i.ef
   %i.eh = add i64 %i.eg, 1
-  %.038.lcssa = select i1 %.not63212, i64 %storemerge209, i64 %i.eh ; 2 uses
+  %.038.lcssa = select i1 %.not63212, i64 %storemerge209, i64 %i.eh ; 3 uses
   %i.ei = load ptr, ptr %i.e, align 8, !tbaa !130 ; 2 uses
   %i.ej = load ptr, ptr %i.d, align 8, !tbaa !129 ; 2 uses
   %i.ek = ptrtoint ptr %i.ei to i64
@@ -625,15 +625,18 @@ bb.v:                                             ; preds = %_ZN7testing25String
   %i.er = ptrtoint ptr %i.ep to i64
   %i.es = sub i64 %i.eq, %i.er
   %.not64281 = icmp eq i64 %i.es, 96
-  br i1 %.not64281, label %.thread, label %bb.w
+  br i1 %.not64281, label %.thread, label %._crit_edge.thread._crit_edge
 
-bb.w:                                             ; preds = %._crit_edge.thread, %.critedge
-  %.038.lcssa284 = phi i64 [ 4, %._crit_edge.thread ], [ %.038.lcssa, %.critedge ] ; 3 uses
-  %i.et = icmp ne i64 %.038.lcssa284, 0
+._crit_edge.thread._crit_edge:                    ; preds = %._crit_edge.thread
+  br i1 %i.c, label %bb.x, label %_ZN7testing8internal11NativeArrayImED2Ev.exit
+
+bb.w:                                             ; preds = %.critedge
+  %i.et = icmp ne i64 %.038.lcssa, 0
   %or.cond = and i1 %i.c, %i.et
   br i1 %or.cond, label %bb.x, label %_ZN7testing8internal11NativeArrayImED2Ev.exit
 
-bb.x:                                             ; preds = %bb.w
+bb.x:                                             ; preds = %._crit_edge.thread._crit_edge, %bb.w
+  %.038.lcssa284287 = phi i64 [ 4, %._crit_edge.thread._crit_edge ], [ %.038.lcssa, %bb.w ] ; 2 uses
   %i.eu = load ptr, ptr %i.a, align 8, !tbaa !84  ; 2 uses
   %.not.i90 = icmp eq ptr %i.eu, null
   br i1 %.not.i90, label %_ZN7testing19MatchResultListenerlsIA11_cEERS0_RKT_.exit, label %bb.y
@@ -651,11 +654,11 @@ _ZN7testing19MatchResultListenerlsIA11_cEERS0_RKT_.exit: ; preds = %bb.x, %bb.y
 .noexc94:                                         ; preds = %_ZN7testing19MatchResultListenerlsIA11_cEERS0_RKT_.exit
   %i.ew = load ptr, ptr %5, align 8, !tbaa !62, !noalias !589
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ew, i64 16
-  %i.ey = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %i.ex, i64 noundef %.038.lcssa284)
+  %i.ey = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %i.ex, i64 noundef %.038.lcssa284287)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i.i92 unwind label %bb.aa, !noalias !589 ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i.i92: ; preds = %.noexc94
-  %i.ez = icmp eq i64 %.038.lcssa284, 1           ; 2 uses
+  %i.ez = icmp eq i64 %.038.lcssa284287, 1        ; 2 uses
   %i.fa = select i1 %i.ez, ptr @.str.90, ptr @.str.91
   %i.fb = load ptr, ptr %5, align 8, !tbaa !62, !noalias !589
   %i.fc = getelementptr inbounds nuw i8, ptr %i.fb, i64 16
@@ -1044,8 +1047,8 @@ _ZN7testing19MatchResultListenerlsINSt7__cxx1112basic_stringIcSt11char_traitsIcE
   %.not66 = icmp eq i64 %i.iw, %i.jc
   br i1 %.not66, label %_ZN7testing8internal11NativeArrayImED2Ev.exit, label %bb.au, !llvm.loop !582
 
-_ZN7testing8internal11NativeArrayImED2Ev.exit:    ; preds = %_ZN7testing19MatchResultListenerlsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS0_RKT_.exit142, %_ZN7testing7MessageD2Ev.exit, %bb.w, %bb.ah, %.thread, %.noexc124, %_ZNK7testing8internal11MatcherBaseIRKmE18DescribeNegationToEPSo.exit
-  %.058 = phi i1 [ false, %bb.ah ], [ false, %bb.w ], [ false, %_ZN7testing7MessageD2Ev.exit ], [ true, %.thread ], [ false, %_ZNK7testing8internal11MatcherBaseIRKmE18DescribeNegationToEPSo.exit ], [ false, %.noexc124 ], [ true, %_ZN7testing19MatchResultListenerlsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS0_RKT_.exit142 ]
+_ZN7testing8internal11NativeArrayImED2Ev.exit:    ; preds = %_ZN7testing19MatchResultListenerlsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS0_RKT_.exit142, %._crit_edge.thread._crit_edge, %_ZN7testing7MessageD2Ev.exit, %bb.w, %bb.ah, %.thread, %.noexc124, %_ZNK7testing8internal11MatcherBaseIRKmE18DescribeNegationToEPSo.exit
+  %.058 = phi i1 [ false, %bb.ah ], [ false, %bb.w ], [ false, %_ZN7testing7MessageD2Ev.exit ], [ true, %.thread ], [ false, %_ZNK7testing8internal11MatcherBaseIRKmE18DescribeNegationToEPSo.exit ], [ false, %.noexc124 ], [ false, %._crit_edge.thread._crit_edge ], [ true, %_ZN7testing19MatchResultListenerlsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS0_RKT_.exit142 ]
   %i.jd = load ptr, ptr %9, align 8, !tbaa !143   ; 5 uses
   %i.je = load ptr, ptr %i.ai, align 8, !tbaa !145 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.jd, %i.je

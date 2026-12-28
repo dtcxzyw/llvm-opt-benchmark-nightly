@@ -202,7 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
   %i.am = ptrtoint ptr %i.ak to i64
   %i.an = ptrtoint ptr %i.al to i64
   %i.ao = sub i64 %i.am, %i.an
-  %i.ap = ashr exact i64 %i.ao, 5                 ; 2 uses
+  %i.ap = ashr exact i64 %i.ao, 5                 ; 3 uses
   %i.aq = icmp eq ptr %i.ak, %i.al
   br i1 %i.aq, label %._crit_edge, label %.lr.ph
 
@@ -223,32 +223,37 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
   %.not20.us = or i1 %i.aw, %i.ay
   br i1 %.not20.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !37
 
-._crit_edge:                                      ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28, %.lr.ph.split.us, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
-  %.018.lcssa = phi i1 [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ %i.aw, %.lr.ph.split.us ], [ %4, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28 ]
+._crit_edge:                                      ; preds = %.lr.ph.split._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28_crit_edge, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, %.lr.ph.split.us, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
+  %.018.lcssa = phi i1 [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ %i.aw, %.lr.ph.split.us ], [ %i.bf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ], [ false, %.lr.ph.split._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28_crit_edge ]
   br i1 %.017, label %bb.n, label %bb.o
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28
-  %.030 = phi i64 [ %5, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28 ], [ 0, %.lr.ph ] ; 2 uses
+  %.030 = phi i64 [ %.030.be, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28 ], [ 0, %.lr.ph ] ; 3 uses
   %i.az = getelementptr inbounds nuw [32 x i8], ptr %i.al, i64 %.030 ; 2 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 8
   %i.bb = load i64, ptr %i.ba, align 8
   %i.bc = icmp eq i64 %.fr32, %i.bb
-  br i1 %i.bc, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28
+  br i1 %i.bc, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, label %.lr.ph.split._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28_crit_edge
+
+.lr.ph.split._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28_crit_edge: ; preds = %.lr.ph.split
+  %4 = add nuw i64 %.030, 1                       ; 2 uses
+  %.not = icmp ult i64 %4, %i.ap
+  br i1 %.not, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28, label %._crit_edge
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit: ; preds = %.lr.ph.split
   %i.bd = load ptr, ptr %i.az, align 8
   %i.be = load ptr, ptr %0, align 8
   %bcmp.i = call i32 @bcmp(ptr %i.be, ptr %i.bd, i64 %.fr32)
   %bcmp.i.fr = freeze i32 %bcmp.i
-  %i.bf = icmp eq i32 %bcmp.i.fr, 0
-  br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28
-
-_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, %.lr.ph.split
-  %4 = phi i1 [ false, %.lr.ph.split ], [ %i.bf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ] ; 2 uses
+  %i.bf = icmp eq i32 %bcmp.i.fr, 0               ; 2 uses
   %5 = add nuw i64 %.030, 1                       ; 2 uses
   %6 = icmp uge i64 %5, %i.ap
-  %.not20 = or i1 %4, %6
-  br i1 %.not20, label %._crit_edge, label %.lr.ph.split, !llvm.loop !37
+  %.not20 = or i1 %i.bf, %6
+  br i1 %.not20, label %._crit_edge, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28
+
+_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, %.lr.ph.split._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28_crit_edge
+  %.030.be = phi i64 [ %4, %.lr.ph.split._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread28_crit_edge ], [ %5, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ]
+  br label %.lr.ph.split, !llvm.loop !37
 
 bb.n:                                             ; preds = %._crit_edge
   %i.bg = load i64, ptr %i.f, align 8

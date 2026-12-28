@@ -204,9 +204,9 @@ bb.a:
   invoke void @_RNvNtCsG258MDvU3F_3std3env11current_dir(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.j)
           to label %bb.c unwind label %bb.b
 
-.body:                                            ; preds = %bb.x, %bb.o, %.body45, %bb.b
-  %.sroa.021.0 = phi i1 [ true, %bb.b ], [ %.sroa.021.1, %.body45 ], [ %.sroa.021.1, %bb.x ], [ %.sroa.021.3, %bb.o ]
-  %.pn42 = phi { ptr, i32 } [ %i.m, %bb.b ], [ %.pn, %.body45 ], [ %i.ar, %bb.x ], [ %i.y, %bb.o ] ; 2 uses
+.body:                                            ; preds = %bb.x, %bb.o, %.body45
+  %.sroa.021.0 = phi i1 [ %.sroa.021.1, %.body45 ], [ %.sroa.021.1, %bb.x ], [ %.sroa.021.3, %bb.o ]
+  %.pn42 = phi { ptr, i32 } [ %.pn, %.body45 ], [ %i.ar, %bb.x ], [ %i.y, %bb.o ] ; 2 uses
   %i.k = load i64, ptr %1, align 8, !range !283, !noundef !7
   %i.l = icmp sgt i64 %i.k, -9223372036854775807
   %or.cond = and i1 %.sroa.021.0, %i.l
@@ -214,8 +214,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.m = landingpad { ptr, i32 }
-          cleanup
-  br label %.body
+          cleanup                                 ; 2 uses
+  %2 = load i64, ptr %1, align 8, !range !283, !noundef !7
+  %3 = icmp sgt i64 %2, -9223372036854775807
+  br i1 %3, label %bb.aa, label %common.resume
 
 bb.c:                                             ; preds = %bb.a
   %i.n = load i64, ptr %i.j, align 8, !range !12, !noundef !7 ; 5 uses
@@ -252,8 +254,8 @@ bb.g:                                             ; preds = %bb.f
   call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #22
   unreachable
 
-common.resume:                                    ; preds = %.body, %bb.aa, %bb.m, %bb.f
-  %common.resume.op = phi { ptr, i32 } [ %i.s, %bb.f ], [ %.pn42, %.body ], [ %.pn42, %bb.aa ], [ %i.w, %bb.m ]
+common.resume:                                    ; preds = %.body, %bb.aa, %bb.b, %bb.m, %bb.f
+  %common.resume.op = phi { ptr, i32 } [ %i.s, %bb.f ], [ %i.m, %bb.b ], [ %.pn4263, %bb.aa ], [ %.pn42, %.body ], [ %i.w, %bb.m ]
   resume { ptr, i32 } %common.resume.op
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsG258MDvU3F_3std4path7PathBufECs1YANDSn9Kib_7git_xet.exit.i.i: ; preds = %bb.e
@@ -467,7 +469,8 @@ bb.z:                                             ; preds = %bb.aa, %bb.q, %.bod
   call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #22
   unreachable
 
-bb.aa:                                            ; preds = %.body
+bb.aa:                                            ; preds = %bb.b, %.body
+  %.pn4263 = phi { ptr, i32 } [ %i.m, %bb.b ], [ %.pn42, %.body ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsG258MDvU3F_3std4path7PathBufEECs1YANDSn9Kib_7git_xet(ptr noalias nofree noundef align 8 dereferenceable(24) %1) #21
           to label %common.resume unwind label %bb.z
 }

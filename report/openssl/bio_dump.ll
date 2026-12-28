@@ -201,7 +201,7 @@ bb.b:                                             ; preds = %.preheader
   %.pre = load i8, ptr %3, align 1, !tbaa !11
   %i.c = zext i8 %.pre to i32
   %i.d = tail call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %0, ptr noundef nonnull @.str.6, i32 noundef %i.c) #6 ; 0 uses
-  %.not.peel = icmp sgt i32 %2, 1
+  %.not.peel = icmp sgt i32 %2, 1                 ; 2 uses
   br i1 %.not.peel, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -209,9 +209,12 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.1.peel = phi i32 [ 0, %bb.c ], [ 1, %bb.b ]   ; 2 uses
+  %.1.peel = phi i32 [ 0, %bb.c ], [ 1, %bb.b ]
   %exitcond.peel.not = icmp eq i32 %i.b, 1
-  br i1 %exitcond.peel.not, label %._crit_edge, label %.lr.ph
+  br i1 %exitcond.peel.not, label %.._crit_edge_crit_edge, label %.lr.ph
+
+.._crit_edge_crit_edge:                           ; preds = %bb.d
+  br i1 %.not.peel, label %._crit_edge.thread, label %bb.i
 
 .lr.ph:                                           ; preds = %bb.d, %bb.h
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.h ], [ 1, %bb.d ] ; 2 uses
@@ -242,16 +245,15 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !13
 
-._crit_edge:                                      ; preds = %bb.h, %bb.d
-  %.1.lcssa = phi i32 [ %.1.peel, %bb.d ], [ %.1, %bb.h ]
-  %.not41 = icmp eq i32 %.1.lcssa, 0
+._crit_edge:                                      ; preds = %bb.h
+  %.not41 = icmp eq i32 %.1, 0
   br i1 %.not41, label %bb.i, label %._crit_edge.thread
 
-bb.i:                                             ; preds = %._crit_edge
+bb.i:                                             ; preds = %.._crit_edge_crit_edge, %._crit_edge
   %i.m = tail call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %0, ptr noundef nonnull @.str.5, i32 noundef %1, ptr noundef nonnull @.str.1) #6 ; 0 uses
   br label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %.preheader, %bb.i, %._crit_edge
+._crit_edge.thread:                               ; preds = %.preheader, %.._crit_edge_crit_edge, %bb.i, %._crit_edge
   %i.n = zext nneg i32 %i.b to i64
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 %i.n
   %i.p = load i8, ptr %i.o, align 1, !tbaa !11

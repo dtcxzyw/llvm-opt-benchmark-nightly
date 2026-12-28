@@ -204,7 +204,7 @@ bb.do:                                            ; preds = %bb.dm
 .preheader:                                       ; preds = %bb.ak, %bb.am, %bb.bw, %bb.by, %bb.da, %bb.dc, %bb.dl, %bb.dn, %bb.do, %bb.c, %bb.ai, %bb.bu, %bb.cy, %bb.dj
   %.ph = phi i1 [ true, %bb.c ], [ true, %bb.ai ], [ true, %bb.bu ], [ true, %bb.cy ], [ true, %bb.dj ], [ false, %bb.do ], [ true, %bb.dn ], [ true, %bb.dl ], [ true, %bb.dc ], [ true, %bb.da ], [ true, %bb.by ], [ true, %bb.bw ], [ true, %bb.am ], [ true, %bb.ak ]
   %.5.ph = phi i32 [ -1, %bb.c ], [ -1, %bb.ai ], [ -1, %bb.bu ], [ -1, %bb.cy ], [ -1, %bb.dj ], [ 0, %bb.do ], [ -1, %bb.dn ], [ -1, %bb.dl ], [ -1, %bb.dc ], [ -1, %bb.da ], [ -1, %bb.by ], [ -1, %bb.bw ], [ -1, %bb.am ], [ -1, %bb.ak ]
-  %.0186.ph = phi ptr [ null, %bb.c ], [ null, %bb.ai ], [ %i.gt, %bb.bu ], [ %i.pu, %bb.cy ], [ %i.xs, %bb.dj ], [ %i.abp, %bb.do ], [ %i.abp, %bb.dn ], [ null, %bb.dl ], [ %i.xs, %bb.dc ], [ null, %bb.da ], [ %i.pu, %bb.by ], [ null, %bb.bw ], [ %i.gt, %bb.am ], [ null, %bb.ak ] ; 3 uses
+  %.0186.ph = phi ptr [ null, %bb.c ], [ null, %bb.ai ], [ %i.gt, %bb.bu ], [ %i.pu, %bb.cy ], [ %i.xs, %bb.dj ], [ %i.abp, %bb.do ], [ %i.abp, %bb.dn ], [ null, %bb.dl ], [ %i.xs, %bb.dc ], [ null, %bb.da ], [ %i.pu, %bb.by ], [ null, %bb.bw ], [ %i.gt, %bb.am ], [ null, %bb.ak ] ; 4 uses
   %i.ady = call i32 @feclearexcept(i32 noundef 1) #8
   %.not240.peel = icmp eq i32 %i.ady, 0
   br i1 %.not240.peel, label %bb.dq, label %bb.dp
@@ -255,7 +255,11 @@ bb.ds:                                            ; preds = %.backedge.peel
 bb.dt:                                            ; preds = %.backedge.peel
   %i.aet = call i32 @feupdateenv(ptr noundef nonnull %0) #8
   %.not241 = icmp eq i32 %i.aet, 0
-  br i1 %.not241, label %.loopexit426, label %bb.du
+  br i1 %.not241, label %..loopexit426_crit_edge, label %bb.du
+
+..loopexit426_crit_edge:                          ; preds = %bb.dt
+  %.not759 = icmp eq ptr %.0186.ph, null
+  br i1 %.not759, label %bb.dw, label %bb.dv
 
 bb.du:                                            ; preds = %bb.dt
   %i.aeu = tail call ptr @__errno_location() #9
@@ -266,14 +270,12 @@ bb.du:                                            ; preds = %bb.dt
   %i.aez = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5T__init_native_float_types, i32 noundef 621, i64 noundef %i.aew, i64 noundef %i.aex, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.10, i32 noundef %i.aev, ptr noundef %i.aey) #8 ; 0 uses
   br label %.backedge.peel.backedge
 
-.loopexit426:                                     ; preds = %bb.dt, %bb.dq
-  %.lcssa = phi i1 [ %.ph, %bb.dq ], [ true, %bb.dt ]
-  %.5.lcssa = phi i32 [ %.5.ph, %bb.dq ], [ -1, %bb.dt ]
+.loopexit426:                                     ; preds = %bb.dq
   %i.afa = icmp ne ptr %.0186.ph, null
-  %or.cond = and i1 %.lcssa, %i.afa
+  %or.cond = and i1 %.ph, %i.afa
   br i1 %or.cond, label %bb.dv, label %bb.dw
 
-bb.dv:                                            ; preds = %.loopexit426
+bb.dv:                                            ; preds = %..loopexit426_crit_edge, %.loopexit426
   %i.afb = getelementptr inbounds nuw i8, ptr %.0186.ph, i64 40 ; 2 uses
   %i.afc = load ptr, ptr %i.afb, align 8, !tbaa !49
   %i.afd = call ptr @H5FL_reg_free(ptr noundef nonnull @H5_H5T_shared_t_reg_free_list, ptr noundef %i.afc) #8
@@ -281,8 +283,8 @@ bb.dv:                                            ; preds = %.loopexit426
   %i.afe = call ptr @H5FL_reg_free(ptr noundef nonnull @H5_H5T_t_reg_free_list, ptr noundef nonnull %.0186.ph) #8 ; 0 uses
   br label %bb.dw
 
-bb.dw:                                            ; preds = %bb.a, %bb.dv, %.loopexit426
-  %.8 = phi i32 [ -1, %bb.dv ], [ %.5.lcssa, %.loopexit426 ], [ 0, %bb.a ]
+bb.dw:                                            ; preds = %..loopexit426_crit_edge, %bb.a, %bb.dv, %.loopexit426
+  %.8 = phi i32 [ -1, %bb.dv ], [ %.5.ph, %.loopexit426 ], [ 0, %bb.a ], [ -1, %..loopexit426_crit_edge ]
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #8
   ret i32 %.8

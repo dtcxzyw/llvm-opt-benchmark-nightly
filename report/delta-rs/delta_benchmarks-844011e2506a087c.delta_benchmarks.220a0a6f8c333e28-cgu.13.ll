@@ -204,7 +204,7 @@ bb.a:
   %i.ah = alloca [328 x i8], align 8              ; 11 uses
   %i.ai = alloca [112 x i8], align 16             ; 14 uses
   %i.aj = alloca [112 x i8], align 16             ; 13 uses
-  %i.ak = alloca [328 x i8], align 8              ; 11 uses
+  %i.ak = alloca [328 x i8], align 8              ; 13 uses
   %i.al = alloca [328 x i8], align 8              ; 10 uses
   %i.am = alloca [112 x i8], align 16             ; 13 uses
   %i.an = alloca [328 x i8], align 8              ; 8 uses
@@ -607,10 +607,10 @@ bb.be:                                            ; preds = %.noexc247.i.i
 .noexc248.i.i:                                    ; preds = %bb.be
   unreachable
 
-.body279.i.i:                                     ; preds = %bb.de, %.body273.i.i, %.thread327.i.i, %bb.cd, %bb.bt, %bb.bm, %bb.bf
-  %.sroa.087.0.i.i = phi i8 [ 1, %.body273.i.i ], [ %.sroa.087.2332.i.i, %.thread327.i.i ], [ 0, %bb.bm ], [ %.sroa.087.1.i.i, %bb.bf ], [ 1, %bb.de ], [ 0, %bb.bt ], [ 0, %bb.cd ] ; 2 uses
-  %.sroa.086.0.i.i = phi i1 [ true, %.body273.i.i ], [ %.sroa.086.2333.i.i, %.thread327.i.i ], [ %.not183.i.i, %bb.bm ], [ %.sroa.086.1.i.i, %bb.bf ], [ true, %bb.de ], [ %.not183.i.i, %bb.bt ], [ %.not183.i.i, %bb.cd ]
-  %.pn190.i.i = phi { ptr, i32 } [ %.pn178.i.i, %.body273.i.i ], [ %.pn188334.i.i, %.thread327.i.i ], [ %.pn184.pn.pn340.i.i, %bb.bm ], [ %i.fs, %bb.bf ], [ %i.ij, %bb.de ], [ %.pn184.pn349.i.i, %bb.bt ], [ %.pn184.i.i, %bb.cd ] ; 2 uses
+.body279.i.i:                                     ; preds = %.thread327.i.i, %bb.cd, %bb.bt, %bb.bm, %bb.bf
+  %.sroa.087.0.i.i = phi i8 [ 0, %bb.bm ], [ %.sroa.087.2332.i.i, %.thread327.i.i ], [ %.sroa.087.1.i.i, %bb.bf ], [ 0, %bb.bt ], [ 0, %bb.cd ] ; 2 uses
+  %.sroa.086.0.i.i = phi i1 [ %.not183.i.i, %bb.bm ], [ %.sroa.086.2333.i.i, %.thread327.i.i ], [ %.sroa.086.1.i.i, %bb.bf ], [ %.not183.i.i, %bb.bt ], [ %.not183.i.i, %bb.cd ]
+  %.pn190.i.i = phi { ptr, i32 } [ %.pn184.pn.pn340.i.i, %bb.bm ], [ %.pn188334.i.i, %.thread327.i.i ], [ %i.fs, %bb.bf ], [ %.pn184.pn349.i.i, %bb.bt ], [ %.pn184.i.i, %bb.cd ] ; 2 uses
   %i.fq = load i64, ptr %i.ak, align 8, !range !45, !noalias !3246, !noundef !24
   %i.fr = icmp ne i64 %i.fq, 69
   %or.cond3.i.i = and i1 %.sroa.086.0.i.i, %i.fr
@@ -1013,9 +1013,14 @@ bb.cw:                                            ; preds = %.noexc247.i.i
           to label %bb.cy unwind label %bb.cx, !noalias !3246
 
 .body273.i.i:                                     ; preds = %bb.dc, %bb.db, %bb.cx
-  %.pn178.i.i = phi { ptr, i32 } [ %i.ig, %bb.db ], [ %i.hx, %bb.cx ], [ %i.ih, %bb.dc ]
+  %.pn178.i.i = phi { ptr, i32 } [ %i.ig, %bb.db ], [ %i.hx, %bb.cx ], [ %i.ih, %bb.dc ] ; 2 uses
   invoke void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.af) #30
-          to label %.body279.i.i unwind label %bb.t, !noalias !3246
+          to label %._crit_edge.i.i unwind label %bb.t, !noalias !3246
+
+._crit_edge.i.i:                                  ; preds = %.body273.i.i
+  %3 = load i64, ptr %i.ak, align 8, !range !45, !noalias !3246, !noundef !24
+  %.not368.i.i = icmp eq i64 %3, 69
+  br i1 %.not368.i.i, label %bb.dh, label %bb.dl
 
 bb.cx:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VechEECs2VbMhdeEr66_16delta_benchmarks.exit.i272.i.i, %bb.cz, %bb.cw
   %i.hx = landingpad { ptr, i32 }
@@ -1088,9 +1093,14 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6Str
 
 bb.de:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs2VbMhdeEr66_16delta_benchmarks.exit276.i.i
   %i.ij = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RNvXs1_NtCs6Po7BT7Nknu_5alloc7raw_vecINtB5_6RawVechENtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4dropCs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.af)
-          to label %.body279.i.i unwind label %bb.df, !noalias !3246
+          to label %..body279_crit_edge.i.i unwind label %bb.df, !noalias !3246
+
+..body279_crit_edge.i.i:                          ; preds = %bb.de
+  %4 = load i64, ptr %i.ak, align 8, !range !45, !noalias !3246, !noundef !24
+  %.not367.i.i = icmp eq i64 %4, 69
+  br i1 %.not367.i.i, label %bb.dh, label %bb.dl
 
 bb.df:                                            ; preds = %bb.de
   %i.ik = landingpad { ptr, i32 }
@@ -1112,9 +1122,9 @@ bb.dg:                                            ; preds = %bb.cv
   invoke void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs4lawaffTVVK_9sqlparser3ast4ExprECs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(328) %i.ak)
           to label %bb.cc unwind label %bb.di, !noalias !3246
 
-bb.dh:                                            ; preds = %bb.dl, %bb.di, %.body279.i.i
-  %.sroa.087.7.i.i = phi i8 [ %.sroa.087.6.i.i, %bb.di ], [ %.sroa.087.0.i.i, %bb.dl ], [ %.sroa.087.0.i.i, %.body279.i.i ]
-  %.pn193.i.i = phi { ptr, i32 } [ %i.io, %bb.di ], [ %.pn190.i.i, %bb.dl ], [ %.pn190.i.i, %.body279.i.i ] ; 2 uses
+bb.dh:                                            ; preds = %bb.dl, %bb.di, %..body279_crit_edge.i.i, %._crit_edge.i.i, %.body279.i.i
+  %.sroa.087.7.i.i = phi i8 [ %.sroa.087.6.i.i, %bb.di ], [ %.sroa.087.0327.i.i, %bb.dl ], [ %.sroa.087.0.i.i, %.body279.i.i ], [ 1, %._crit_edge.i.i ], [ 1, %..body279_crit_edge.i.i ]
+  %.pn193.i.i = phi { ptr, i32 } [ %i.io, %bb.di ], [ %.pn190328.i.i, %bb.dl ], [ %.pn190.i.i, %.body279.i.i ], [ %.pn178.i.i, %._crit_edge.i.i ], [ %i.ij, %..body279_crit_edge.i.i ] ; 2 uses
   %i.il = load i64, ptr %i.al, align 8, !range !45, !noalias !3246, !noundef !24
   %i.im = icmp ne i64 %i.il, 69
   %i.in = trunc nuw i8 %.sroa.087.7.i.i to i1
@@ -1139,7 +1149,9 @@ bb.dk:                                            ; preds = %bb.cc
   call void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs4lawaffTVVK_9sqlparser3ast4ExprECs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(328) %i.al), !noalias !3246
   br label %bb.dj
 
-bb.dl:                                            ; preds = %.body279.i.i
+bb.dl:                                            ; preds = %..body279_crit_edge.i.i, %._crit_edge.i.i, %.body279.i.i
+  %.pn190328.i.i = phi { ptr, i32 } [ %.pn178.i.i, %._crit_edge.i.i ], [ %.pn190.i.i, %.body279.i.i ], [ %i.ij, %..body279_crit_edge.i.i ]
+  %.sroa.087.0327.i.i = phi i8 [ 1, %._crit_edge.i.i ], [ %.sroa.087.0.i.i, %.body279.i.i ], [ 1, %..body279_crit_edge.i.i ]
   invoke void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs4lawaffTVVK_9sqlparser3ast4ExprECs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(328) %i.ak) #30
           to label %bb.dh unwind label %bb.t, !noalias !3246
 

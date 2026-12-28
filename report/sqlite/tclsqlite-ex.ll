@@ -206,7 +206,7 @@ sqlite3_qrf_wcwidth.exit._crit_edge.thread:       ; preds = %.preheader159, %sql
   br label %bb.am
 
 .thread:                                          ; preds = %bb.z, %sqlite3_qrf_wcwidth.exit._crit_edge
-  %.0115170 = phi i32 [ %.0115.lcssa, %sqlite3_qrf_wcwidth.exit._crit_edge ], [ %.0115172, %bb.z ] ; 10 uses
+  %.0115170 = phi i32 [ %.0115.lcssa, %sqlite3_qrf_wcwidth.exit._crit_edge ], [ %.0115172, %bb.z ] ; 11 uses
   %.0110167 = phi i32 [ %.0110.lcssa, %sqlite3_qrf_wcwidth.exit._crit_edge ], [ %.0110173, %bb.z ] ; 5 uses
   %.not129 = icmp eq i32 %2, 0
   %.pre = sext i32 %.0115170 to i64               ; 8 uses
@@ -241,16 +241,20 @@ bb.ag:                                            ; preds = %bb.af
   %i.dz = sdiv i32 %.0115170, 2                   ; 4 uses
   %i.ea = sext i32 %i.dz to i64                   ; 2 uses
   %smin = tail call i32 @llvm.smin.i32(i32 %.0115170, i32 %i.dz)
-  %i.eb = add i32 %smin, -1                       ; 3 uses
+  %i.eb = add i32 %smin, -1                       ; 2 uses
   %.not132.not254 = icmp sgt i32 %.0115170, 0
-  br i1 %.not132.not254, label %.lr.ph256, label %.split.loop.exit237
+  br i1 %.not132.not254, label %.lr.ph256, label %bb.ah
 
-bb.ah:                                            ; preds = %.lr.ph256
-  %.not132.not.a = icmp sgt i64 %indvars.iv.next, %i.ea
-  br i1 %.not132.not.a, label %.lr.ph256, label %.split.loop.exit237, !llvm.loop !331
+6:                                                ; preds = %.lr.ph256
+  %.not132.not = icmp sgt i64 %indvars.iv.next, %i.ea
+  br i1 %.not132.not, label %.lr.ph256, label %bb.ah, !llvm.loop !331
 
-.lr.ph256:                                        ; preds = %.preheader158, %bb.ah
-  %indvars.iv255 = phi i64 [ %indvars.iv.next, %bb.ah ], [ %.pre, %.preheader158 ] ; 2 uses
+bb.ah:                                            ; preds = %6, %.preheader158
+  %.not132.not.a = icmp sgt i32 %.0115170, 1
+  br i1 %.not132.not.a, label %.split.loop.exit237, label %.loopexit
+
+.lr.ph256:                                        ; preds = %.preheader158, %6
+  %indvars.iv255 = phi i64 [ %indvars.iv.next, %6 ], [ %.pre, %.preheader158 ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv255, -1 ; 4 uses
   %i.ec = getelementptr inbounds i8, ptr %0, i64 %indvars.iv.next
   %i.ed = load i8, ptr %i.ec, align 1, !tbaa !29
@@ -259,20 +263,18 @@ bb.ah:                                            ; preds = %.lr.ph256
   %i.eg = load i8, ptr %i.ef, align 1, !tbaa !29
   %i.eh = and i8 %i.eg, 1
   %.not133 = icmp eq i8 %i.eh, 0
-  br i1 %.not133, label %bb.ah, label %.split.loop.exit, !llvm.loop !331
+  br i1 %.not133, label %6, label %.split.loop.exit, !llvm.loop !331
 
 .split.loop.exit:                                 ; preds = %.lr.ph256
   %i.ei = trunc nsw i64 %indvars.iv255 to i32
   %i.ej = trunc nsw i64 %indvars.iv.next to i32
   %i.ek = icmp sge i32 %i.dz, %i.ei
-  br label %.split.loop.exit237
+  %7 = icmp ne i32 %.0115170, 1
+  %or.cond = and i1 %7, %i.ek
+  br i1 %or.cond, label %.split.loop.exit237, label %.loopexit
 
-.split.loop.exit237:                              ; preds = %bb.ah, %.preheader158, %.split.loop.exit
-  %.0112.in.lcssa = phi i1 [ %i.ek, %.split.loop.exit ], [ true, %.preheader158 ], [ true, %bb.ah ]
-  %.0112.lcssa = phi i32 [ %i.ej, %.split.loop.exit ], [ %i.eb, %.preheader158 ], [ %i.eb, %bb.ah ]
-  %6 = icmp sgt i32 %.0115170, 1
-  %or.cond = and i1 %6, %.0112.in.lcssa
-  br i1 %or.cond, label %.lr.ph196, label %.loopexit
+.split.loop.exit237:                              ; preds = %.split.loop.exit, %bb.ah
+  br label %.lr.ph196
 
 .lr.ph196:                                        ; preds = %.split.loop.exit237, %bb.ai
   %indvars.iv211 = phi i64 [ %indvars.iv.next212, %bb.ai ], [ %.pre, %.split.loop.exit237 ] ; 4 uses
@@ -304,8 +306,8 @@ bb.ai:                                            ; preds = %.lr.ph196
   %i.ez = trunc nsw i64 %indvars.iv211 to i32
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.ai, %.loopexit.loopexit.split.loop.exit, %.split.loop.exit237
-  %.2114 = phi i32 [ %.0112.lcssa, %.split.loop.exit237 ], [ %i.ez, %.loopexit.loopexit.split.loop.exit ], [ %i.eb, %bb.ai ] ; 3 uses
+.loopexit:                                        ; preds = %bb.ai, %.loopexit.loopexit.split.loop.exit, %bb.ah, %.split.loop.exit
+  %.2114 = phi i32 [ %i.ej, %.split.loop.exit ], [ %i.eb, %bb.ah ], [ %i.ez, %.loopexit.loopexit.split.loop.exit ], [ %i.eb, %bb.ai ] ; 3 uses
   %.not138 = icmp slt i32 %.2114, %i.dz
   br i1 %.not138, label %.thread._crit_edge, label %bb.aj
 

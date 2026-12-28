@@ -202,7 +202,7 @@ bb.a:
   %4 = alloca %"class.absl::lts_20250512::log_internal::LogMessage", align 8 ; 9 uses
   %i.a = alloca ptr, align 8                      ; 11 uses
   %i.b = alloca ptr, align 8                      ; 9 uses
-  %i.c = alloca i32, align 4                      ; 14 uses
+  %i.c = alloca i32, align 4                      ; 15 uses
   %5 = alloca %struct.grpc_slice, align 8         ; 9 uses
   %i.d = alloca i64, align 8                      ; 8 uses
   %i.e = alloca i64, align 8                      ; 8 uses
@@ -309,7 +309,12 @@ bb.k:                                             ; preds = %_ZN17grpc_event_eng
   %i.ai = sext i32 %2 to i64                      ; 3 uses
   %i.aj = load i64, ptr %i.ah, align 8, !tbaa !177 ; 2 uses
   %i.ak = icmp ugt i64 %i.aj, %i.ai
-  br i1 %i.ak, label %.lr.ph, label %._crit_edge
+  br i1 %i.ak, label %.lr.ph, label %.preheader146.._crit_edge_crit_edge
+
+.preheader146.._crit_edge_crit_edge:              ; preds = %.preheader146
+  store i32 0, ptr %i.c, align 4
+  %.not79208.not = icmp eq i64 %i.aj, 0
+  br i1 %.not79208.not, label %bb.u, label %bb.s
 
 .lr.ph:                                           ; preds = %.preheader146
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 488 ; 2 uses
@@ -337,7 +342,7 @@ bb.l:                                             ; preds = %.lr.ph, %bb.n
 bb.m:                                             ; preds = %bb.l
   %i.au = load ptr, ptr %i.af, align 8, !tbaa !176
   %i.av = invoke noundef i32 @_Z36tsi_zero_copy_grpc_protector_protectP28tsi_zero_copy_grpc_protectorP17grpc_slice_bufferS2_(ptr noundef %i.au, ptr noundef nonnull %i.al, ptr noundef nonnull %i.ae)
-          to label %bb.n unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
+          to label %bb.n unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
 
 bb.n:                                             ; preds = %bb.m
   %i.aw = load i64, ptr %i.ah, align 8, !tbaa !177 ; 2 uses
@@ -372,16 +377,13 @@ bb.r:                                             ; preds = %bb.j, %_ZN17grpc_ev
           cleanup
   br label %bb.bs
 
-._crit_edge:                                      ; preds = %bb.n, %.preheader146
-  %.lcssa151 = phi i32 [ 0, %.preheader146 ], [ %i.av, %bb.n ] ; 2 uses
-  %.lcssa149 = phi i64 [ %i.aj, %.preheader146 ], [ %i.aw, %bb.n ]
-  %.lcssa = phi i1 [ true, %.preheader146 ], [ %i.ay, %bb.n ]
-  store i32 %.lcssa151, ptr %i.c, align 4
-  %.not79 = icmp ne i64 %.lcssa149, 0
-  %or.cond.not = and i1 %.not79, %.lcssa
+._crit_edge:                                      ; preds = %bb.n
+  store i32 %i.av, ptr %i.c, align 4
+  %.not79 = icmp ne i64 %i.aw, 0
+  %or.cond.not = and i1 %.not79, %i.ay
   br i1 %or.cond.not, label %bb.s, label %bb.u
 
-bb.s:                                             ; preds = %._crit_edge
+bb.s:                                             ; preds = %.preheader146.._crit_edge_crit_edge, %._crit_edge
   %i.bd = load ptr, ptr %i.af, align 8, !tbaa !176
   %i.be = invoke noundef i32 @_Z36tsi_zero_copy_grpc_protector_protectP28tsi_zero_copy_grpc_protectorP17grpc_slice_bufferS2_(ptr noundef %i.bd, ptr noundef nonnull %1, ptr noundef nonnull %i.ae)
           to label %bb.t unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
@@ -390,8 +392,8 @@ bb.t:                                             ; preds = %bb.s
   store i32 %i.be, ptr %i.c, align 4, !tbaa !216
   br label %bb.u
 
-bb.u:                                             ; preds = %bb.t, %._crit_edge
-  %.pr140198 = phi i32 [ %i.be, %bb.t ], [ %.lcssa151, %._crit_edge ]
+bb.u:                                             ; preds = %.preheader146.._crit_edge_crit_edge, %bb.t, %._crit_edge
+  %.pr140198 = phi i32 [ %i.be, %bb.t ], [ %i.av, %._crit_edge ], [ 0, %.preheader146.._crit_edge_crit_edge ]
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 488
   invoke void @grpc_slice_buffer_reset_and_unref(ptr noundef nonnull align 8 dereferenceable(136) %i.bf)
           to label %_ZN9grpc_core11SliceBuffer5ClearEv.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

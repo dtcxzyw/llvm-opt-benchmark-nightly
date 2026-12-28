@@ -204,10 +204,10 @@ bb.bd:                                            ; preds = %bb.bc, %._crit_edge
 
 .loopexit4.i:                                     ; preds = %.lr.ph.i.i.i.i.i, %.loopexit4.i.loopexit.split.loop.exit, %.loopexit4.i.loopexit.split.loop.exit205, %.loopexit4.i.loopexit.split.loop.exit207, %bb.bd, %bb.bb, %bb.az, %._crit_edge.i.i.i.i.i
   %.sroa.08.0.in.sroa.speculated.i.i.i.i.i = phi ptr [ %.sroa.025.1.i.i.i.i.i, %bb.bb ], [ %spec.select.i.i.i.i.i, %bb.bd ], [ %i.eq, %._crit_edge.i.i.i.i.i ], [ %.sroa.025.0.lcssa.i.i.i.i.i, %bb.az ], [ %i.fp, %.loopexit4.i.loopexit.split.loop.exit207 ], [ %i.fn, %.loopexit4.i.loopexit.split.loop.exit ], [ %i.fo, %.loopexit4.i.loopexit.split.loop.exit205 ], [ %.sroa.025.050.i.i.i.i.i, %.lr.ph.i.i.i.i.i ]
-  %i.fq = icmp eq ptr %i.eq, %.sroa.08.0.in.sroa.speculated.i.i.i.i.i
+  %i.fq = icmp eq ptr %i.eq, %.sroa.08.0.in.sroa.speculated.i.i.i.i.i ; 2 uses
   %i.fr = load ptr, ptr %5, align 8, !tbaa !42    ; 6 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.ft = load ptr, ptr %i.fs, align 8, !tbaa !42 ; 4 uses
+  %i.ft = load ptr, ptr %i.fs, align 8, !tbaa !42 ; 3 uses
   %i.fu = ptrtoint ptr %i.ft to i64               ; 2 uses
   %i.fv = ptrtoint ptr %i.fr to i64               ; 2 uses
   %i.fw = sub i64 %i.fu, %i.fv                    ; 3 uses
@@ -260,11 +260,14 @@ bb.bh:                                            ; preds = %bb.bg
   %.pre-phi57.i.i.i.i14.i = phi i64 [ %.pre56.i.i.i.i34.i, %._crit_edge.loopexit.i.i.i.i32.i ], [ %i.fw, %.loopexit4.i ]
   %.sroa.025.0.lcssa.i.i.i.i15.i = phi ptr [ %scevgep.i.i.i.i24.i, %._crit_edge.loopexit.i.i.i.i32.i ], [ %i.fr, %.loopexit4.i ] ; 5 uses
   %i.gk = ashr exact i64 %.pre-phi57.i.i.i.i14.i, 2
-  switch i64 %i.gk, label %.loopexit.i [
+  switch i64 %i.gk, label %._crit_edge.i.i.i.i13._crit_edge.i [
     i64 3, label %bb.bi
     i64 2, label %bb.bk
     i64 1, label %bb.bm
   ]
+
+._crit_edge.i.i.i.i13._crit_edge.i:               ; preds = %._crit_edge.i.i.i.i13.i
+  br i1 %i.fq, label %bb.bs, label %bb.bn
 
 bb.bi:                                            ; preds = %._crit_edge.i.i.i.i13.i
   %i.gl = load i32, ptr %.sroa.025.0.lcssa.i.i.i.i15.i, align 4, !tbaa !43
@@ -304,13 +307,13 @@ bb.bm:                                            ; preds = %bb.bl, %._crit_edge
   %i.gs = getelementptr inbounds nuw i8, ptr %.sroa.025.050.i.i.i.i27.i, i64 4
   br label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %.lr.ph.i.i.i.i25.i, %.loopexit.i.loopexit.split.loop.exit, %.loopexit.i.loopexit.split.loop.exit213, %.loopexit.i.loopexit.split.loop.exit215, %bb.bm, %bb.bk, %bb.bi, %._crit_edge.i.i.i.i13.i
-  %.sroa.08.0.in.sroa.speculated.i.i.i.i19.i = phi ptr [ %.sroa.025.1.i.i.i.i20.i, %bb.bk ], [ %spec.select.i.i.i.i18.i, %bb.bm ], [ %i.ft, %._crit_edge.i.i.i.i13.i ], [ %.sroa.025.0.lcssa.i.i.i.i15.i, %bb.bi ], [ %i.gs, %.loopexit.i.loopexit.split.loop.exit215 ], [ %i.gq, %.loopexit.i.loopexit.split.loop.exit ], [ %i.gr, %.loopexit.i.loopexit.split.loop.exit213 ], [ %.sroa.025.050.i.i.i.i27.i, %.lr.ph.i.i.i.i25.i ]
+.loopexit.i:                                      ; preds = %.lr.ph.i.i.i.i25.i, %.loopexit.i.loopexit.split.loop.exit, %.loopexit.i.loopexit.split.loop.exit213, %.loopexit.i.loopexit.split.loop.exit215, %bb.bm, %bb.bk, %bb.bi
+  %.sroa.08.0.in.sroa.speculated.i.i.i.i19.i = phi ptr [ %.sroa.025.1.i.i.i.i20.i, %bb.bk ], [ %spec.select.i.i.i.i18.i, %bb.bm ], [ %.sroa.025.0.lcssa.i.i.i.i15.i, %bb.bi ], [ %i.gs, %.loopexit.i.loopexit.split.loop.exit215 ], [ %i.gq, %.loopexit.i.loopexit.split.loop.exit ], [ %i.gr, %.loopexit.i.loopexit.split.loop.exit213 ], [ %.sroa.025.050.i.i.i.i27.i, %.lr.ph.i.i.i.i25.i ]
   %i.gt = icmp eq ptr %i.ft, %.sroa.08.0.in.sroa.speculated.i.i.i.i19.i
   %or.cond.i = and i1 %i.fq, %i.gt
   br i1 %or.cond.i, label %bb.bs, label %bb.bn
 
-bb.bn:                                            ; preds = %.loopexit.i
+bb.bn:                                            ; preds = %.loopexit.i, %._crit_edge.i.i.i.i13._crit_edge.i
   invoke void (ptr, ...) @_ZN8rawspeed14ThrowExceptionINS_19RawDecoderExceptionEEEvPKcz(ptr noundef nonnull @.str.35, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN8rawspeed12_GLOBAL__N_116populateGammaLUTERKNS0_20DecompressorV8ParamsERKNS_7TiffIFDE) #20
           to label %bb.bo unwind label %bb.bp
 
@@ -352,7 +355,7 @@ _ZNSt6vectorItSaItEED2Ev.exit.i33:                ; preds = %bb.br, %_ZNSt6vecto
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
   br label %.body
 
-bb.bs:                                            ; preds = %.loopexit.i
+bb.bs:                                            ; preds = %.loopexit.i, %._crit_edge.i.i.i.i13._crit_edge.i
   %.not.i.i.i38.i = icmp eq ptr %i.fr, null
   br i1 %.not.i.i.i38.i, label %_ZNSt6vectorIjSaIjEED2Ev.exit39.i, label %bb.bt
 

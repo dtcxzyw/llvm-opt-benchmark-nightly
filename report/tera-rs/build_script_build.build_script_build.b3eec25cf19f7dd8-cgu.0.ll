@@ -205,7 +205,7 @@ bb.ct:                                            ; preds = %.lr.ph.i.i.i.i.7
   br label %.loopexit.i.i.i.i
 
 .loopexit.i61:                                    ; preds = %bb.cl, %bb.cj, %.lr.ph.i.i.i.i, %.lr.ph.i.i.i.i.1, %.lr.ph.i.i.i.i.2, %.lr.ph.i.i.i.i.3, %.lr.ph.i.i.i.i.4, %.lr.ph.i.i.i.i.5, %.lr.ph.i.i.i.i.6, %.lr.ph.i.i.i.i.7, %bb.ck, %.loopexit.i.i.i.i, %bb.ch, %bb.ch, %bb.cg
-  %.sroa.8.0.insert.insert.i.i.i.i = phi i64 [ 257, %bb.ch ], [ %i.il, %.loopexit.i.i.i.i ], [ %spec.select.i.i.i.i, %bb.ck ], [ 257, %bb.ch ], [ 257, %.lr.ph.i.i.i.i ], [ 1, %bb.cg ], [ 257, %.lr.ph.i.i.i.i.7 ], [ 257, %.lr.ph.i.i.i.i.6 ], [ 257, %.lr.ph.i.i.i.i.5 ], [ 257, %.lr.ph.i.i.i.i.4 ], [ 257, %.lr.ph.i.i.i.i.3 ], [ 257, %.lr.ph.i.i.i.i.2 ], [ 257, %.lr.ph.i.i.i.i.1 ], [ 257, %bb.cj ], [ 513, %bb.cl ] ; 10 uses
+  %.sroa.8.0.insert.insert.i.i.i.i = phi i64 [ 257, %bb.ch ], [ %i.il, %.loopexit.i.i.i.i ], [ %spec.select.i.i.i.i, %bb.ck ], [ 257, %bb.ch ], [ 257, %.lr.ph.i.i.i.i ], [ 1, %bb.cg ], [ 257, %.lr.ph.i.i.i.i.7 ], [ 257, %.lr.ph.i.i.i.i.6 ], [ 257, %.lr.ph.i.i.i.i.5 ], [ 257, %.lr.ph.i.i.i.i.4 ], [ 257, %.lr.ph.i.i.i.i.3 ], [ 257, %.lr.ph.i.i.i.i.2 ], [ 257, %.lr.ph.i.i.i.i.1 ], [ 257, %bb.cj ], [ 513, %bb.cl ] ; 11 uses
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5Xr050g3D4S_3std7process6OutputECsfrMbUeuvm3s_18build_script_build(ptr align 8 %i.h)
           to label %bb.cw unwind label %.thread125
 
@@ -427,7 +427,7 @@ bb.dx:                                            ; preds = %bb.dw
           to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit unwind label %bb.dt
 
 _RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit: ; preds = %bb.dx
-  br i1 %i.mk, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, label %bb.dy
+  br i1 %i.mk, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, label %bb.dy
 
 bb.dy:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit
   %.val31 = load ptr, ptr %i.lm, align 8
@@ -436,7 +436,7 @@ bb.dy:                                            ; preds = %_RINvMNtCsf3Ta7LF99
           to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit82 unwind label %bb.dt
 
 _RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit82: ; preds = %bb.dy
-  br i1 %i.ml, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, label %bb.dz
+  br i1 %i.ml, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, label %bb.dz
 
 bb.dz:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit82
   %.val29 = load ptr, ptr %i.lm, align 8
@@ -445,7 +445,7 @@ bb.dz:                                            ; preds = %_RINvMNtCsf3Ta7LF99
           to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit84 unwind label %bb.dt
 
 _RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit84: ; preds = %bb.dz
-  br i1 %i.mm, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, label %bb.ea
+  br i1 %i.mm, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, label %bb.ea
 
 bb.ea:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit84
   %.val27 = load ptr, ptr %i.lm, align 8
@@ -454,7 +454,7 @@ bb.ea:                                            ; preds = %_RINvMNtCsf3Ta7LF99
           to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit86 unwind label %bb.dt
 
 _RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit86: ; preds = %bb.ea
-  br i1 %i.mn, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, label %bb.eb
+  br i1 %i.mn, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, label %bb.eb
 
 bb.eb:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit86
   %.val25 = load ptr, ptr %i.lm, align 8
@@ -463,7 +463,7 @@ bb.eb:                                            ; preds = %_RINvMNtCsf3Ta7LF99
           to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit88 unwind label %bb.dt
 
 _RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit88: ; preds = %bb.eb
-  br i1 %i.mo, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, label %bb.ec
+  br i1 %i.mo, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, label %bb.ec
 
 bb.ec:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit88
   %.val23 = load ptr, ptr %i.lm, align 8
@@ -472,26 +472,33 @@ bb.ec:                                            ; preds = %_RINvMNtCsf3Ta7LF99
           to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit90 unwind label %bb.dt
 
 _RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit90: ; preds = %bb.ec
-  br i1 %i.mp, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, label %bb.ed
+  br i1 %i.mp, label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, label %bb.ed
 
 bb.ed:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit90
   %.val = load ptr, ptr %i.lm, align 8
   %.val22 = load i64, ptr %i.ln, align 8
   %i.mq = invoke zeroext i1 @_RNvMNtCsf3Ta7LF998c_4core5sliceSh11starts_withCs3TflR1YWh2n_9addr2line(ptr %.val, i64 %.val22, ptr nonnull @43, i64 range(i64 4, 10) 7)
-          to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92 unwind label %bb.dt
+          to label %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92 unwind label %bb.dt ; 2 uses
 
-_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92: ; preds = %bb.ed, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit82, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit84, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit86, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit88, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit90
-  %.sroa.06.0 = phi i1 [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit ], [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit90 ], [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit88 ], [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit86 ], [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit84 ], [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit82 ], [ %i.mq, %bb.ed ] ; 2 uses
-  %..sroa.05.0 = select i1 %.sroa.06.0, i1 true, i1 %.sroa.05.0
+_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm: ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit82, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit84, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit86, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit88, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit90, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit
+  %0 = icmp samesign ugt i64 %.sroa.8.0.insert.insert.i.i.i.i, 146028888063
+  br i1 %0, label %bb.ee, label %bb.ef
+
+_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92: ; preds = %bb.ed
+  %..sroa.05.0 = select i1 %i.mq, i1 true, i1 %.sroa.05.0 ; 2 uses
   %i.mr = icmp samesign ugt i64 %.sroa.8.0.insert.insert.i.i.i.i, 146028888063 ; 2 uses
-  %or.cond = and i1 %i.mr, %.sroa.06.0
+  %or.cond = and i1 %i.mr, %i.mq
   br i1 %or.cond, label %bb.ee, label %bb.ef
 
-bb.ee:                                            ; preds = %bb.ef, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92
-  %or.cond3 = select i1 %i.mr, i1 %..sroa.05.0, i1 false
+bb.ee:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm, %bb.ef, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92
+  %1 = phi i1 [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm ], [ %2, %bb.ef ], [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92 ]
+  %..sroa.05.0139 = phi i1 [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm ], [ %..sroa.05.0138, %bb.ef ], [ %..sroa.05.0, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92 ]
+  %or.cond3 = select i1 %1, i1 %..sroa.05.0139, i1 false
   br i1 %or.cond3, label %.thread135, label %bb.eg
 
-bb.ef:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92
+bb.ef:                                            ; preds = %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm
+  %2 = phi i1 [ false, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm ], [ %i.mr, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92 ]
+  %..sroa.05.0138 = phi i1 [ true, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92.thr_comm ], [ %..sroa.05.0, %_RINvMNtCsf3Ta7LF998c_4core3stre11starts_withReECsfrMbUeuvm3s_18build_script_build.exit92 ]
   invoke void @_RNvNtNtCs5Xr050g3D4S_3std2io5stdio6__print(ptr nonnull @44, ptr nonnull inttoptr (i64 65 to ptr))
           to label %bb.ee unwind label %bb.dt
 

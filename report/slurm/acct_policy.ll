@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %i.d = load ptr, ptr %i.c, align 8              ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8              ; 3 uses
   %.not10 = icmp eq ptr %i.d, null
   br i1 %.not10, label %bb.e, label %bb.g
 
@@ -243,13 +243,13 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.p, label %acct_policy_set_qos_order.exit.thread, label %bb.m
 
 bb.k:                                             ; preds = %bb.g
-  br i1 %.not27.i, label %_get_prio_thresh.exit14, label %bb.l
+  br i1 %.not27.i, label %acct_policy_set_qos_order.exit.thread33, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.q = getelementptr inbounds nuw i8, ptr %i.j, i64 288
   %i.r = load ptr, ptr %i.q, align 8              ; 2 uses
   %.not28.i = icmp eq ptr %i.r, null
-  br i1 %.not28.i, label %_get_prio_thresh.exit14, label %acct_policy_set_qos_order.exit.thread
+  br i1 %.not28.i, label %acct_policy_set_qos_order.exit.thread33, label %acct_policy_set_qos_order.exit.thread
 
 acct_policy_set_qos_order.exit.thread:            ; preds = %bb.h, %bb.i, %bb.l, %bb.j
   %.125.ph.ph = phi ptr [ %i.h, %bb.h ], [ %i.r, %bb.l ], [ %i.h, %bb.i ], [ %spec.select, %bb.j ]
@@ -258,6 +258,12 @@ acct_policy_set_qos_order.exit.thread:            ; preds = %bb.h, %bb.i, %bb.l,
   %i.u = icmp eq i32 %i.t, -1
   %spec.select3849 = select i1 %i.u, i32 0, i32 %i.t
   br label %_get_prio_thresh.exit14
+
+acct_policy_set_qos_order.exit.thread33:          ; preds = %bb.l, %bb.k
+  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 244
+  %4 = load i32, ptr %3, align 4                  ; 2 uses
+  %5 = icmp eq i32 %4, -1
+  br i1 %5, label %_get_prio_thresh.exit16, label %6
 
 bb.m:                                             ; preds = %bb.j
   %i.v = select i1 %.not31.i, ptr %i.h, ptr %i.l
@@ -273,18 +279,21 @@ bb.m:                                             ; preds = %bb.j
   %spec.select39 = select i1 %or.cond.i13, i32 %spec.select38, i32 %i.aa
   br label %_get_prio_thresh.exit14
 
-_get_prio_thresh.exit14:                          ; preds = %acct_policy_set_qos_order.exit.thread, %bb.m, %bb.k, %bb.l
-  %.1 = phi i32 [ %spec.select3849, %acct_policy_set_qos_order.exit.thread ], [ 0, %bb.k ], [ %spec.select39, %bb.m ], [ 0, %bb.l ] ; 2 uses
+_get_prio_thresh.exit14:                          ; preds = %acct_policy_set_qos_order.exit.thread, %bb.m
+  %.1 = phi i32 [ %spec.select3849, %acct_policy_set_qos_order.exit.thread ], [ %spec.select39, %bb.m ] ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.d, i64 244
   %i.ae = load i32, ptr %i.ad, align 4            ; 2 uses
   %i.af = icmp ne i32 %.1, 0
   %i.ag = icmp eq i32 %i.ae, -1
   %or.cond.i15 = or i1 %i.af, %i.ag
-  %spec.select40 = select i1 %or.cond.i15, i32 %.1, i32 %i.ae
+  br i1 %or.cond.i15, label %_get_prio_thresh.exit16, label %6
+
+6:                                                ; preds = %acct_policy_set_qos_order.exit.thread33, %_get_prio_thresh.exit14
+  %7 = phi i32 [ %4, %acct_policy_set_qos_order.exit.thread33 ], [ %i.ae, %_get_prio_thresh.exit14 ]
   br label %_get_prio_thresh.exit16
 
-_get_prio_thresh.exit16:                          ; preds = %_get_prio_thresh.exit14, %bb.e, %bb.f
-  %.2 = phi i32 [ 0, %bb.f ], [ 0, %bb.e ], [ %spec.select40, %_get_prio_thresh.exit14 ] ; 2 uses
+_get_prio_thresh.exit16:                          ; preds = %6, %_get_prio_thresh.exit14, %acct_policy_set_qos_order.exit.thread33, %bb.e, %bb.f
+  %.2 = phi i32 [ 0, %bb.f ], [ 0, %bb.e ], [ %.1, %_get_prio_thresh.exit14 ], [ %7, %6 ], [ 0, %acct_policy_set_qos_order.exit.thread33 ] ; 2 uses
   br i1 %1, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %_get_prio_thresh.exit16

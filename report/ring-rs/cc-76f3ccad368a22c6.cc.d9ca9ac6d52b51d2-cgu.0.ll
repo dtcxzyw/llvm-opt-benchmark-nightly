@@ -202,7 +202,7 @@ bb.a:
   %i.bt = alloca [152 x i8], align 8              ; 2 uses
   %i.bu = alloca [152 x i8], align 8              ; 2 uses
   %i.bv = alloca [152 x i8], align 8              ; 3 uses
-  %i.bw = alloca [152 x i8], align 8              ; 8 uses
+  %i.bw = alloca [152 x i8], align 8              ; 9 uses
   %i.bx = alloca [24 x i8], align 8               ; 2 uses
   %i.by = alloca [24 x i8], align 8               ; 2 uses
   %i.bz = alloca [24 x i8], align 8               ; 2 uses
@@ -429,7 +429,7 @@ bb.z:                                             ; preds = %bb.x, %bb.y
           to label %bb.aa unwind label %bb.al     ; 2 uses
 
 .thread81:                                        ; preds = %bb.av, %bb.hk, %bb.al, %.thread84
-  %.pn49.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %eh.lpad-body87, %.thread84 ], [ %lpad.thr_comm.split-lp, %bb.al ], [ %.pn49.pn.pn.pn.pn98, %bb.hk ], [ %.pn49.pn.pn.pn, %bb.av ]
+  %.pn49.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %eh.lpad-body87, %.thread84 ], [ %lpad.thr_comm.split-lp, %bb.al ], [ %.pn49.pn.pn.pn.pn98, %bb.hk ], [ %.pn49.pn.pn.pn.pn, %bb.av ]
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc6borrow3CoweEECsiHivYpkJ4Hu_2cc(ptr nonnull align 8 %i.cg) #17
           to label %bb.d unwind label %bb.n
 
@@ -577,8 +577,10 @@ bb.au:                                            ; preds = %bb.at
   invoke void @_RNvMNtCs3oUPovFnLWP_4core6optionINtB2_6OptionINtNtCs1xwejQucwHj_5alloc6borrow3CowNtNtCsaL1QbXo9JQH_3std4path4PathEE9unwrap_orCsiHivYpkJ4Hu_2cc(ptr nonnull sret([24 x i8]) align 8 %i.ca, ptr nonnull align 8 %i.bz, ptr nonnull align 8 %i.bx)
           to label %bb.ap unwind label %bb.al
 
-bb.av:                                            ; preds = %bb.hj, %bb.ax
-  %i.fo = trunc nuw i8 %.sroa.015.2 to i1
+bb.av:                                            ; preds = %.thr_comm99, %bb.hj, %bb.ax
+  %.sroa.015.1 = phi i8 [ %.sroa.015.2101, %bb.hj ], [ %.sroa.015.2, %bb.ax ], [ %.sroa.015.2.ph, %.thr_comm99 ]
+  %.pn49.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn49.pn.pn.pn102, %bb.hj ], [ %.pn49.pn.pn.pn, %bb.ax ], [ %.pn49.pn.pn.pn.ph, %.thr_comm99 ] ; 2 uses
+  %i.fo = trunc nuw i8 %.sroa.015.1 to i1
   br i1 %i.fo, label %bb.hk, label %.thread81
 
 .thread94:                                        ; preds = %bb.df, %bb.ap, %bb.aq, %.noexc72
@@ -593,10 +595,17 @@ bb.aw:                                            ; preds = %bb.ar, %.noexc72
   invoke fastcc void @_RNvMs4_CsiHivYpkJ4Hu_2ccNtB5_5Build8env_tool(ptr noalias align 8 %i.bs, ptr align 8 %i.fq, ptr nonnull %.sroa.02.0, i64 %.sroa.33.0)
           to label %bb.az unwind label %bb.ay
 
-bb.ax:                                            ; preds = %bb.du, %.thread102, %bb.el, %bb.ei, %bb.dx, %bb.cy, %bb.ay
-  %.sroa.015.2 = phi i8 [ %.sroa.015.5, %.thread102 ], [ %.sroa.015.5, %bb.el ], [ %.sroa.015.3, %bb.ay ], [ %.sroa.015.4, %bb.dx ], [ %.sroa.015.4, %bb.ei ], [ %.sroa.015.4, %bb.du ], [ 1, %bb.cy ]
-  %.sroa.024.0 = phi i1 [ %.sroa.024.2106, %.thread102 ], [ %.sroa.024.3, %bb.el ], [ %.sroa.024.1, %bb.ay ], [ true, %bb.dx ], [ true, %bb.ei ], [ true, %bb.du ], [ true, %bb.cy ]
-  %.pn49.pn.pn.pn = phi { ptr, i32 } [ %.pn49.pn.pn107, %.thread102 ], [ %.pn49.pn, %bb.el ], [ %i.ft, %bb.ay ], [ %.pn33, %bb.dx ], [ %i.jo, %bb.ei ], [ %i.iw, %bb.du ], [ %i.hs, %bb.cy ] ; 2 uses
+.thr_comm99:                                      ; preds = %bb.du, %bb.cy, %bb.ei, %bb.dx
+  %.sroa.015.2.ph = phi i8 [ 1, %bb.cy ], [ %.sroa.015.4, %bb.du ], [ %.sroa.015.4, %bb.ei ], [ %.sroa.015.4, %bb.dx ] ; 2 uses
+  %.pn49.pn.pn.pn.ph = phi { ptr, i32 } [ %i.hs, %bb.cy ], [ %i.iw, %bb.du ], [ %i.jo, %bb.ei ], [ %.pn33, %bb.dx ] ; 2 uses
+  %2 = load i64, ptr %i.bw, align 8
+  %.not126 = icmp eq i64 %2, -1
+  br i1 %.not126, label %bb.av, label %bb.hj
+
+bb.ax:                                            ; preds = %.thread102, %bb.el, %bb.ay
+  %.sroa.015.2 = phi i8 [ %.sroa.015.5, %.thread102 ], [ %.sroa.015.5, %bb.el ], [ %.sroa.015.3, %bb.ay ] ; 2 uses
+  %.sroa.024.0 = phi i1 [ %.sroa.024.2106, %.thread102 ], [ %.sroa.024.3, %bb.el ], [ %.sroa.024.1, %bb.ay ]
+  %.pn49.pn.pn.pn = phi { ptr, i32 } [ %.pn49.pn.pn107, %.thread102 ], [ %.pn49.pn, %bb.el ], [ %i.ft, %bb.ay ] ; 2 uses
   %i.fr = load i64, ptr %i.bw, align 8
   %i.fs = icmp ne i64 %i.fr, -1
   %or.cond = and i1 %.sroa.024.0, %i.fs
@@ -849,7 +858,7 @@ bb.cy:                                            ; preds = %bb.dd, %bb.dc, %bb.
   %i.hs = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc6borrow3CoweEECsiHivYpkJ4Hu_2cc(ptr nonnull align 8 %i.aw) #17
-          to label %bb.ax unwind label %bb.n
+          to label %.thr_comm99 unwind label %bb.n
 
 bb.cz:                                            ; preds = %bb.cx
   %i.ht = load ptr, ptr %i.cd, align 8
@@ -988,7 +997,7 @@ bb.dt:                                            ; preds = %bb.bo
 bb.du:                                            ; preds = %bb.dv
   %i.iw = landingpad { ptr, i32 }
           cleanup
-  br label %bb.ax
+  br label %.thr_comm99
 
 bb.dv:                                            ; preds = %bb.cu
   %i.ix = getelementptr inbounds nuw i8, ptr %i.hk, i64 128
@@ -1006,7 +1015,7 @@ bb.dw:                                            ; preds = %bb.dv
 bb.dx:                                            ; preds = %bb.eb, %bb.dy
   %.pn33 = phi { ptr, i32 } [ %i.jc, %bb.dy ], [ %.pn, %bb.eb ]
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsiHivYpkJ4Hu_2cc4tool4ToolEBF_(ptr nonnull align 8 %i.an) #17
-          to label %bb.ax unwind label %bb.n
+          to label %.thr_comm99 unwind label %bb.n
 
 bb.dy:                                            ; preds = %bb.dw, %bb.eg
   %i.jc = landingpad { ptr, i32 }
@@ -1070,7 +1079,7 @@ bb.ei:                                            ; preds = %bb.cu
   %i.jo = landingpad { ptr, i32 }
           cleanup
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECs3U9i7nQCKwt_15find_msvc_tools(ptr nonnull align 8 %i.am) #17
-          to label %bb.ax unwind label %bb.n
+          to label %.thr_comm99 unwind label %bb.n
 
 bb.ej:                                            ; preds = %bb.eh
   %i.jp = getelementptr inbounds nuw i8, ptr %i.bq, i64 48
@@ -1473,12 +1482,14 @@ bb.hi:                                            ; preds = %bb.ew
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsiHivYpkJ4Hu_2cc4tool4ToolEBF_(ptr nonnull align 8 %i.bq) #17
           to label %bb.ax unwind label %bb.n
 
-bb.hj:                                            ; preds = %bb.ax
+bb.hj:                                            ; preds = %.thr_comm99, %bb.ax
+  %.pn49.pn.pn.pn102 = phi { ptr, i32 } [ %.pn49.pn.pn.pn.ph, %.thr_comm99 ], [ %.pn49.pn.pn.pn, %bb.ax ]
+  %.sroa.015.2101 = phi i8 [ %.sroa.015.2.ph, %.thr_comm99 ], [ %.sroa.015.2, %bb.ax ]
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsiHivYpkJ4Hu_2cc4tool4ToolEBF_(ptr nonnull align 8 %i.bw) #17
           to label %bb.av unwind label %bb.n
 
 bb.hk:                                            ; preds = %.thread94, %bb.av
-  %.pn49.pn.pn.pn.pn98 = phi { ptr, i32 } [ %i.fp, %.thread94 ], [ %.pn49.pn.pn.pn, %bb.av ]
+  %.pn49.pn.pn.pn.pn98 = phi { ptr, i32 } [ %i.fp, %.thread94 ], [ %.pn49.pn.pn.pn.pn, %bb.av ]
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc6borrow3CowNtNtCsaL1QbXo9JQH_3std4path4PathEECsiHivYpkJ4Hu_2cc(ptr nonnull align 8 %i.ca) #17
           to label %.thread81 unwind label %bb.n
 

@@ -29,7 +29,9 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.d = and i8 %3, -5
   %or.cond12 = icmp eq i8 %i.d, 2
-  br i1 %or.cond12, label %bb.l, label %bb.i
+  %5 = icmp ne i64 %1, 0
+  %or.cond = or i1 %5, %or.cond12
+  br i1 %or.cond, label %bb.l, label %.thread
 
 bb.f:                                             ; preds = %bb.c
   %i.e = icmp eq i8 %3, 3
@@ -49,14 +51,14 @@ bb.h:                                             ; preds = %bb.g
   %spec.select = select i1 %or.cond7, i64 %i.i, i64 %i.g
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.e, %bb.b
-  %.036 = phi i64 [ %1, %bb.e ], [ %spec.select, %bb.h ], [ %1, %bb.b ] ; 2 uses
+bb.i:                                             ; preds = %bb.h, %bb.b
+  %.036 = phi i64 [ %1, %bb.b ], [ %spec.select, %bb.h ] ; 2 uses
   %i.j = icmp ne i64 %.036, 0
   %or.cond9 = and i1 %0, %i.j
   br i1 %or.cond9, label %bb.l, label %.thread
 
-.thread:                                          ; preds = %bb.f, %bb.i
-  %.03644 = phi i64 [ %.036, %bb.i ], [ %1, %bb.f ] ; 2 uses
+.thread:                                          ; preds = %bb.e, %bb.f, %bb.i
+  %.03644 = phi i64 [ 0, %bb.e ], [ %.036, %bb.i ], [ %1, %bb.f ] ; 2 uses
   %.not40 = icmp eq i64 %2, 0
   br i1 %.not40, label %bb.m, label %bb.j
 

@@ -205,7 +205,7 @@ bb.bl:                                            ; preds = %bb.bf
 
 vorbis_encode_ctl.exit.i:                         ; preds = %bb.bl, %vorbis_encode_ctl.exit113.i, %bb.be, %bb.bd, %bb.ay, %bb.ax, %bb.au, %bb.at, %bb.aq, %bb.ap, %bb.am, %bb.al, %bb.ai, %bb.ah, %bb.ae, %bb.ad, %bb.aa, %bb.z
   %.sroa.18.1.i = phi double [ %i.ep, %bb.aa ], [ %.sroa.18.0126.i, %bb.z ], [ %.sroa.18.0126.i, %bb.ae ], [ %.sroa.18.0126.i, %bb.ad ], [ %.sroa.18.0126.i, %bb.ai ], [ %.sroa.18.0126.i, %bb.ah ], [ %.sroa.18.0126.i, %bb.am ], [ %.sroa.18.0126.i, %bb.al ], [ %.sroa.18.0126.i, %bb.aq ], [ %.sroa.18.0126.i, %bb.ap ], [ %.sroa.18.0126.i, %bb.au ], [ %.sroa.18.0126.i, %bb.at ], [ %.sroa.18.0126.i, %bb.ay ], [ %.sroa.18.0126.i, %bb.ax ], [ %.sroa.18.0126.i, %bb.bl ], [ %.sroa.18.0126.i, %vorbis_encode_ctl.exit113.i ], [ %.sroa.18.0126.i, %bb.bd ], [ %.sroa.18.0126.i, %bb.be ] ; 4 uses
-  %.sroa.15.1.i = phi i64 [ %.sroa.15.0127.i, %bb.aa ], [ %.sroa.15.0127.i, %bb.z ], [ %.sroa.15.0127.i, %bb.ae ], [ %.sroa.15.0127.i, %bb.ad ], [ %.sroa.15.0127.i, %bb.ai ], [ %.sroa.15.0127.i, %bb.ah ], [ %i.fn, %bb.am ], [ %.sroa.15.0127.i, %bb.al ], [ %.sroa.15.0127.i, %bb.aq ], [ %.sroa.15.0127.i, %bb.ap ], [ %.sroa.15.0127.i, %bb.au ], [ %.sroa.15.0127.i, %bb.at ], [ %.sroa.15.0127.i, %bb.ay ], [ %.sroa.15.0127.i, %bb.ax ], [ %.sroa.15.0127.i, %bb.bl ], [ %.sroa.15.0127.i, %vorbis_encode_ctl.exit113.i ], [ %.sroa.15.0127.i, %bb.bd ], [ %.sroa.15.0127.i, %bb.be ] ; 3 uses
+  %.sroa.15.1.i = phi i64 [ %.sroa.15.0127.i, %bb.aa ], [ %.sroa.15.0127.i, %bb.z ], [ %.sroa.15.0127.i, %bb.ae ], [ %.sroa.15.0127.i, %bb.ad ], [ %.sroa.15.0127.i, %bb.ai ], [ %.sroa.15.0127.i, %bb.ah ], [ %i.fn, %bb.am ], [ %.sroa.15.0127.i, %bb.al ], [ %.sroa.15.0127.i, %bb.aq ], [ %.sroa.15.0127.i, %bb.ap ], [ %.sroa.15.0127.i, %bb.au ], [ %.sroa.15.0127.i, %bb.at ], [ %.sroa.15.0127.i, %bb.ay ], [ %.sroa.15.0127.i, %bb.ax ], [ %.sroa.15.0127.i, %bb.bl ], [ %.sroa.15.0127.i, %vorbis_encode_ctl.exit113.i ], [ %.sroa.15.0127.i, %bb.bd ], [ %.sroa.15.0127.i, %bb.be ] ; 4 uses
   %.sroa.12.1.i = phi i64 [ %.sroa.12.0128.i, %bb.aa ], [ %.sroa.12.0128.i, %bb.z ], [ %.sroa.12.0128.i, %bb.ae ], [ %.sroa.12.0128.i, %bb.ad ], [ %i.ff, %bb.ai ], [ %.sroa.12.0128.i, %bb.ah ], [ %.sroa.12.0128.i, %bb.am ], [ %.sroa.12.0128.i, %bb.al ], [ %.sroa.12.0128.i, %bb.aq ], [ %.sroa.12.0128.i, %bb.ap ], [ %.sroa.12.0128.i, %bb.au ], [ %.sroa.12.0128.i, %bb.at ], [ %.sroa.12.0128.i, %bb.ay ], [ %.sroa.12.0128.i, %bb.ax ], [ %.sroa.12.0128.i, %bb.bl ], [ %.sroa.12.0128.i, %vorbis_encode_ctl.exit113.i ], [ %.sroa.12.0128.i, %bb.bd ], [ %.sroa.12.0128.i, %bb.be ] ; 3 uses
   %.sroa.9.1.i = phi double [ %.sroa.9.0129.i, %bb.aa ], [ %.sroa.9.0129.i, %bb.z ], [ %.sroa.9.0129.i, %bb.ae ], [ %.sroa.9.0129.i, %bb.ad ], [ %.sroa.9.0129.i, %bb.ai ], [ %.sroa.9.0129.i, %bb.ah ], [ %.sroa.9.0129.i, %bb.am ], [ %.sroa.9.0129.i, %bb.al ], [ %.sroa.9.0129.i, %bb.aq ], [ %.sroa.9.0129.i, %bb.ap ], [ %.sroa.9.0129.i, %bb.au ], [ %.sroa.9.0129.i, %bb.at ], [ %i.gl, %bb.ay ], [ %.sroa.9.0129.i, %bb.ax ], [ %.sroa.9.0129.i, %bb.bl ], [ %.sroa.9.0129.i, %vorbis_encode_ctl.exit113.i ], [ %.sroa.9.0129.i, %bb.bd ], [ %.sroa.9.0129.i, %bb.be ] ; 5 uses
   %.sroa.6.1.i = phi i64 [ %.sroa.6.0130.i, %bb.aa ], [ %.sroa.6.0130.i, %bb.z ], [ %.sroa.6.0130.i, %bb.ae ], [ %.sroa.6.0130.i, %bb.ad ], [ %.sroa.6.0130.i, %bb.ai ], [ %.sroa.6.0130.i, %bb.ah ], [ %.sroa.6.0130.i, %bb.am ], [ %.sroa.6.0130.i, %bb.al ], [ %.sroa.6.0130.i, %bb.aq ], [ %.sroa.6.0130.i, %bb.ap ], [ %i.gd, %bb.au ], [ %.sroa.6.0130.i, %bb.at ], [ %.sroa.6.0130.i, %bb.ay ], [ %.sroa.6.0130.i, %bb.ax ], [ %.sroa.6.0130.i, %bb.bl ], [ %.sroa.6.0130.i, %vorbis_encode_ctl.exit113.i ], [ %.sroa.6.0130.i, %bb.bd ], [ %.sroa.6.0130.i, %bb.be ] ; 3 uses
@@ -298,7 +298,7 @@ bb.bt:                                            ; preds = %vorbis_encode_ctl.e
   store double %.sroa.21.1.i, ptr %i.io, align 8
   %i.ip = getelementptr inbounds nuw i8, ptr %i.im, i64 5576
   store i64 %.sroa.12.1.i, ptr %i.ip, align 8
-  %i.iq = icmp slt i64 %.sroa.12.1.i, 1
+  %i.iq = icmp slt i64 %.sroa.12.1.i, 1           ; 2 uses
   %i.ir = getelementptr inbounds nuw i8, ptr %i.im, i64 5584
   store i64 %.sroa.15.1.i, ptr %i.ir, align 8
   %i.is = fcmp olt double %.sroa.18.1.i, 2.500000e-01
@@ -317,22 +317,23 @@ bb.bv:                                            ; preds = %.sink.split164.i, %
   %i.iu = fcmp olt double %.sroa.21.1.i, 0.000000e+00
   %i.iv = fcmp ogt double %.sroa.21.1.i, 1.000000e+00 ; 3 uses
   %i.iw = or i1 %i.iu, %i.iv
-  br i1 %i.iw, label %bb.bw, label %bb.bx
+  br i1 %i.iw, label %bb.bx, label %bb.bw
 
 bb.bw:                                            ; preds = %bb.bv
+  %11 = icmp slt i64 %.sroa.15.1.i, 1
+  %or.cond134.i126.i = select i1 %i.iq, i1 %11, i1 false
+  br i1 %or.cond134.i126.i, label %bb.by, label %set_advanced_encoder_options.exit
+
+bb.bx:                                            ; preds = %bb.bv
   %simplifycfg.merge118.i.i = select i1 %i.iv, double 1.000000e+00, double 0.000000e+00
   store double %simplifycfg.merge118.i.i, ptr %i.in, align 8
-  %11 = xor i1 %i.iv, true
-  br label %bb.bx
-
-bb.bx:                                            ; preds = %bb.bw, %bb.bv
-  %.not135.i.i = phi i1 [ false, %bb.bv ], [ %11, %bb.bw ]
+  %12 = xor i1 %i.iv, true
   %i.ix = icmp slt i64 %.sroa.15.1.i, 1
   %or.cond134.i.i = select i1 %i.iq, i1 %i.ix, i1 false
-  %brmerge136.i.i = or i1 %or.cond134.i.i, %.not135.i.i
+  %brmerge136.i.i = or i1 %or.cond134.i.i, %12
   br i1 %brmerge136.i.i, label %bb.by, label %set_advanced_encoder_options.exit
 
-bb.by:                                            ; preds = %bb.bx
+bb.by:                                            ; preds = %bb.bx, %bb.bw
   %i.iy = getelementptr inbounds nuw i8, ptr %i.im, i64 5568
   %i.iz = load i64, ptr %i.iy, align 8
   %i.ja = icmp slt i64 %i.iz, 1
@@ -355,7 +356,7 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz
   store i32 0, ptr %i.jh, align 8
   br label %set_advanced_encoder_options.exit
 
-set_advanced_encoder_options.exit:                ; preds = %vorbis_encode_ctl.exit, %.split.i, %vorbis_encode_ctl.exit116.i, %bb.bt, %bb.bx, %bb.ca, %bb.cb
+set_advanced_encoder_options.exit:                ; preds = %vorbis_encode_ctl.exit, %.split.i, %vorbis_encode_ctl.exit116.i, %bb.bt, %bb.bw, %bb.bx, %bb.ca, %bb.cb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #62
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #62
   %i.ji = call i32 @vorbis_encode_setup_init(ptr noundef nonnull %6) ; 0 uses

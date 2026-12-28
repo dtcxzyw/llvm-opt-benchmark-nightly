@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.p
 bb.s:                                             ; preds = %bb.r, %bb.o
   %i.ay = phi i32 [ %i.aj, %bb.o ], [ %i.as, %bb.r ] ; 3 uses
   %.not219231 = phi i1 [ false, %bb.o ], [ true, %bb.r ] ; 2 uses
-  %.0.i229 = phi i32 [ %.0.i.ph234, %bb.o ], [ %.0.i.ph, %bb.r ]
+  %.0.i229 = phi i32 [ %.0.i.ph234, %bb.o ], [ %.0.i.ph, %bb.r ] ; 3 uses
   %.0206 = phi i32 [ %i.ap, %bb.o ], [ 0, %bb.r ]
   %.0189 = phi i32 [ %i.ar, %bb.o ], [ %.neg, %bb.r ] ; 3 uses
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 36
@@ -298,7 +298,11 @@ bb.x:                                             ; preds = %.lr.ph.us
 bb.y:                                             ; preds = %bb.x
   %i.cn = load i32, ptr %i.br, align 8, !tbaa !34
   %.not221.us.peel = icmp eq i32 %i.cn, 0
-  br i1 %.not221.us.peel, label %bb.z, label %._crit_edge315
+  br i1 %.not221.us.peel, label %bb.z, label %.._crit_edge315_crit_edge
+
+.._crit_edge315_crit_edge:                        ; preds = %bb.y
+  %.not220354 = icmp samesign ugt i32 %.0.i229, 1
+  br i1 %.not220354, label %.lr.ph325, label %.loopexit
 
 bb.z:                                             ; preds = %bb.y, %bb.x
   br i1 %i.bc, label %.critedge.us.peel, label %bb.ae
@@ -567,7 +571,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax, %.cr
   %i.gt = select i1 %i.gr, i32 %i.gs, i32 %i.gp
   %i.gu = add i32 %i.gt, %.0208307.us318          ; 2 uses
   %i.gv = icmp ult i32 %i.gu, %3
-  br i1 %i.gv, label %.lr.ph314.split.split.us, label %._crit_edge315
+  br i1 %i.gv, label %.lr.ph314.split.split.us, label %._crit_edge315.thr_comm
 
 .lr.ph314.split.split:                            ; preds = %.lr.ph314.split, %.lr.ph314.split.split
   %.0208307 = phi i32 [ %i.hd, %.lr.ph314.split.split ], [ 0, %.lr.ph314.split ] ; 4 uses
@@ -580,14 +584,19 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax, %.cr
   %i.hc = select i1 %i.ha, i32 %i.hb, i32 %i.gy
   %i.hd = add i32 %i.hc, %.0208307                ; 2 uses
   %i.he = icmp ult i32 %i.hd, %3
-  br i1 %i.he, label %.lr.ph314.split.split, label %._crit_edge315
+  br i1 %i.he, label %.lr.ph314.split.split, label %._crit_edge315.thr_comm
 
-._crit_edge315:                                   ; preds = %bb.aj, %bb.ah, %bb.af, %bb.ac, %bb.ab, %bb.y, %._crit_edge.us, %bb.ar, %bb.au, %bb.aw, %bb.ay, %bb.an, %bb.aq, %.lr.ph314.split.split, %.lr.ph314.split.split.us
-  %.0187.lcssa = phi i32 [ 1, %.lr.ph314.split.split.us ], [ 1, %.lr.ph314.split.split ], [ 0, %bb.ar ], [ 0, %bb.aq ], [ 0, %bb.an ], [ 0, %bb.ay ], [ 0, %bb.aw ], [ 0, %bb.au ], [ 0, %bb.aj ], [ 0, %bb.ah ], [ 0, %bb.af ], [ 0, %bb.ac ], [ 0, %bb.ab ], [ 1, %._crit_edge.us ], [ 0, %bb.y ] ; 4 uses
+._crit_edge315.thr_comm:                          ; preds = %.lr.ph314.split.split, %.lr.ph314.split.split.us
+  %.not220351 = icmp samesign ugt i32 %.0.i229, 1
+  br i1 %.not220351, label %.lr.ph325, label %.loopexit
+
+._crit_edge315:                                   ; preds = %bb.aj, %bb.ah, %bb.af, %bb.ac, %bb.ab, %._crit_edge.us, %bb.ar, %bb.au, %bb.aw, %bb.ay, %bb.an, %bb.aq
+  %.0187.lcssa = phi i32 [ 0, %bb.ar ], [ 0, %bb.aq ], [ 0, %bb.an ], [ 0, %bb.ay ], [ 0, %bb.aw ], [ 0, %bb.au ], [ 0, %bb.ah ], [ 0, %bb.af ], [ 0, %bb.ac ], [ 0, %bb.ab ], [ 0, %bb.aj ], [ 1, %._crit_edge.us ] ; 2 uses
   %.not220 = icmp samesign ugt i32 %.0.i229, 1
   br i1 %.not220, label %.lr.ph325, label %.loopexit
 
-.lr.ph325:                                        ; preds = %._crit_edge315
+.lr.ph325:                                        ; preds = %.._crit_edge315_crit_edge, %._crit_edge315.thr_comm, %._crit_edge315
+  %.0187.lcssa353 = phi i32 [ 1, %._crit_edge315.thr_comm ], [ %.0187.lcssa, %._crit_edge315 ], [ 0, %.._crit_edge315_crit_edge ] ; 3 uses
   %i.hf = zext i32 %. to i64
   %wide.trip.count = zext i32 %3 to i64           ; 2 uses
   %i.hg = icmp ugt i32 %., 1                      ; 3 uses
@@ -688,8 +697,8 @@ bb.ba:                                            ; preds = %._crit_edge.1, %.lr
   %i.ij = icmp ult ptr %i.ii, %.0178.epil
   br i1 %i.ij, label %.lr.ph.epil, label %.loopexit
 
-.loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph.epil, %.epil.preheader, %bb.w, %._crit_edge315
-  %.0187.lcssa350 = phi i32 [ 1, %bb.w ], [ %.0187.lcssa, %._crit_edge315 ], [ %.0187.lcssa, %.epil.preheader ], [ %.0187.lcssa, %.lr.ph.epil ], [ %.0187.lcssa, %.loopexit.loopexit.unr-lcssa ]
+.loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph.epil, %.epil.preheader, %.._crit_edge315_crit_edge, %bb.w, %._crit_edge315.thr_comm, %._crit_edge315
+  %.0187.lcssa350 = phi i32 [ 0, %.._crit_edge315_crit_edge ], [ 1, %._crit_edge315.thr_comm ], [ %.0187.lcssa, %._crit_edge315 ], [ 1, %bb.w ], [ %.0187.lcssa353, %.epil.preheader ], [ %.0187.lcssa353, %.lr.ph.epil ], [ %.0187.lcssa353, %.loopexit.loopexit.unr-lcssa ]
   %i.ik = load ptr, ptr %0, align 8, !tbaa !21
   %i.il = load ptr, ptr %i.c, align 8, !tbaa !49
   call void @_TIFFfreeExt(ptr noundef %i.ik, ptr noundef %i.il) #11

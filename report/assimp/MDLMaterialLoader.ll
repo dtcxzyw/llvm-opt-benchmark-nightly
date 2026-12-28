@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
   %i.gw = load i32, ptr %i.gq, align 4
   %i.gx = mul i32 %i.gw, %i.gv
   %.not217 = icmp eq i32 %i.gx, 0
-  %.pre = load ptr, ptr %i.a, align 8             ; 4 uses
+  %.pre = load ptr, ptr %i.a, align 8             ; 5 uses
   br i1 %.not217, label %._crit_edge, label %.lr.ph209
 
 .lr.ph209:                                        ; preds = %bb.v, %.lr.ph209
@@ -244,21 +244,23 @@ bb.v:                                             ; preds = %bb.u
   br i1 %i.hx, label %.lr.ph209, label %._crit_edge.loopexit, !llvm.loop !44
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph209
-  %i.hy = trunc nuw i64 %indvars.iv.next231 to i32
-  br label %._crit_edge
+  %i.hy = trunc nuw i64 %indvars.iv.next231 to i32 ; 2 uses
+  %.not.i237 = icmp eq ptr %.pre, @_ZL21g_aclrDefaultColorMap
+  br i1 %.not.i237, label %_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit, label %bb.w
 
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.v
-  %.0181.lcssa = phi i32 [ 0, %bb.v ], [ %i.hy, %._crit_edge.loopexit ]
+._crit_edge:                                      ; preds = %bb.v
   %.not.i = icmp eq ptr %.pre, @_ZL21g_aclrDefaultColorMap
   %i.hz = icmp eq ptr %.pre, null
   %or.cond.i = or i1 %.not.i, %i.hz
   br i1 %or.cond.i, label %_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit, label %bb.w
 
-bb.w:                                             ; preds = %._crit_edge
+bb.w:                                             ; preds = %._crit_edge.loopexit, %._crit_edge
+  %.0181.lcssa239 = phi i32 [ %i.hy, %._crit_edge.loopexit ], [ 0, %._crit_edge ]
   tail call void @_ZdaPv(ptr noundef nonnull %.pre) #21
   br label %_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit
 
-_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit:    ; preds = %._crit_edge, %bb.w
+_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit:    ; preds = %._crit_edge.loopexit, %._crit_edge, %bb.w
+  %.0181.lcssa240 = phi i32 [ %i.hy, %._crit_edge.loopexit ], [ 0, %._crit_edge ], [ %.0181.lcssa239, %bb.w ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
   br label %bb.y
 
@@ -269,7 +271,7 @@ bb.x:                                             ; preds = %bb.u
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit
-  %.1 = phi i32 [ %.0181.lcssa, %_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit ], [ %i.ic, %bb.x ]
+  %.1 = phi i32 [ %.0181.lcssa240, %_ZN6Assimp11MDLImporter11FreePaletteEPKh.exit ], [ %i.ic, %bb.x ]
   store i32 %.1, ptr %3, align 4
   br label %bb.z
 

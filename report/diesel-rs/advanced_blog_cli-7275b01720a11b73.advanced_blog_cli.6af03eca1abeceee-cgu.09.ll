@@ -202,7 +202,7 @@ bb.a:
   %.sroa.02.i = alloca [101 x i8], align 8        ; 8 uses
   %i.cm = alloca [104 x i8], align 8              ; 26 uses
   %i.cn = alloca [32 x i8], align 8               ; 4 uses
-  %i.co = alloca [32 x i8], align 8               ; 21 uses
+  %i.co = alloca [32 x i8], align 8               ; 22 uses
   %i.cp = alloca [32 x i8], align 8               ; 6 uses
   %i.cq = alloca [24 x i8], align 8               ; 9 uses
   %i.cr = alloca [32 x i8], align 8               ; 5 uses
@@ -268,9 +268,9 @@ bb.g:                                             ; preds = %bb.b
   invoke void @_RNvXs1_NtNtCsjRvGck33osM_6diesel2pg10connectionNtB5_12PgConnectionNtNtB9_10connection10Connection9establish(ptr noalias noundef nonnull sret([104 x i8]) align 8 captures(none) dereferenceable(104) %i.cl, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.cy, i64 noundef %i.da)
           to label %bb.i unwind label %bb.h, !noalias !156
 
-.body.i:                                          ; preds = %.body381.i, %bb.l, %bb.h
-  %.sroa.0214.0.i = phi i1 [ %.sroa.0214.3.i, %.body381.i ], [ %.sroa.0214.1.i, %bb.h ], [ true, %bb.l ]
-  %.pn365.i = phi { ptr, i32 } [ %.pn363.i, %.body381.i ], [ %i.dd, %bb.h ], [ %i.dj, %bb.l ] ; 2 uses
+.body.i:                                          ; preds = %.body381.i, %bb.h
+  %.sroa.0214.0.i = phi i1 [ %.sroa.0214.3.i, %.body381.i ], [ %.sroa.0214.1.i, %bb.h ]
+  %.pn365.i = phi { ptr, i32 } [ %.pn363.i, %.body381.i ], [ %i.dd, %bb.h ] ; 2 uses
   %i.db = load i8, ptr %i.co, align 8, !range !9, !alias.scope !156, !noundef !6
   %i.dc = icmp eq i8 %i.db, 0
   %or.cond.i = and i1 %.sroa.0214.0.i, %i.dc
@@ -307,9 +307,14 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   %i.dj = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsjRvGck33osM_6diesel6result15ConnectionErrorECs9bejAFUsR8E_17advanced_blog_cli(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.u) #23
-          to label %.body.i unwind label %bb.m, !noalias !156
+          to label %..body_crit_edge.i unwind label %bb.m, !noalias !156
+
+..body_crit_edge.i:                               ; preds = %bb.l
+  %0 = load i8, ptr %i.co, align 8, !range !9, !alias.scope !156, !noundef !6
+  %1 = icmp eq i8 %0, 0
+  br i1 %1, label %bb.io, label %.body4
 
 bb.m:                                             ; preds = %bb.l
   %i.dk = landingpad { ptr, i32 }
@@ -712,7 +717,8 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringEC
   invoke void @_RNvXs1_NtCs40k4W9msRzi_5alloc7raw_vecINtB5_6RawVechENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCs9bejAFUsR8E_17advanced_blog_cli(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.or)
           to label %.thread56 unwind label %bb.ip
 
-bb.io:                                            ; preds = %.body.i
+bb.io:                                            ; preds = %..body_crit_edge.i, %.body.i
+  %.pn365641.i = phi { ptr, i32 } [ %i.dj, %..body_crit_edge.i ], [ %.pn365.i, %.body.i ]
   %i.ou = getelementptr inbounds nuw i8, ptr %i.co, i64 8
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECs9bejAFUsR8E_17advanced_blog_cli(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.ou) #23
           to label %.body4 unwind label %bb.bu
@@ -722,8 +728,8 @@ bb.ip:                                            ; preds = %_RINvNtCscI6d9CVNmL
           cleanup
   br label %.body4
 
-.body4:                                           ; preds = %bb.ir, %bb.ip, %.body.i, %bb.im, %bb.io
-  %eh.lpad-body5 = phi { ptr, i32 } [ %.pn365.i, %.body.i ], [ %i.os, %bb.im ], [ %.pn365.i, %bb.io ], [ %i.ov, %bb.ip ], [ %i.ow, %bb.ir ]
+.body4:                                           ; preds = %bb.ir, %bb.ip, %.body.i, %..body_crit_edge.i, %bb.im, %bb.io
+  %eh.lpad-body5 = phi { ptr, i32 } [ %.pn365.i, %.body.i ], [ %i.os, %bb.im ], [ %i.dj, %..body_crit_edge.i ], [ %.pn365641.i, %bb.io ], [ %i.ov, %bb.ip ], [ %i.ow, %bb.ir ]
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECs9bejAFUsR8E_17advanced_blog_cli(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.cq) #23
           to label %.thread unwind label %bb.iw
 

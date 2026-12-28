@@ -204,7 +204,7 @@ bb.a:
   %i.f = icmp eq i8 %3, 0
   %i.g = or i1 %i.e, %i.f
   %or.cond175 = or i1 %i.d, %i.g
-  %i.h = icmp eq i8 %1, 0
+  %i.h = icmp eq i8 %1, 0                         ; 2 uses
   %or.cond = or i1 %i.d, %i.h
   br label %bb.c
 
@@ -428,10 +428,10 @@ bb.ah:                                            ; preds = %bb.ag
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.ao) #9
   br label %lean_dec_ref_known.exit206.thread
 
-lean_dec_ref_known.exit242.thread.a:              ; preds = %lean_dec.exit.i237, %bb.bl, %bb.bm, %bb.bn, %.thread
+lean_dec_ref_known.exit242.thread.a:              ; preds = %lean_dec.exit.i237, %.thread
   br i1 %or.cond, label %lean_dec_ref_known.exit224, label %bb.ai
 
-bb.ai:                                            ; preds = %lean_dec_ref_known.exit242.thread.a
+bb.ai:                                            ; preds = %lean_dec_ref_known.exit242.thread, %lean_dec_ref_known.exit242.thread.a
   br i1 %.not.i184, label %bb.aj, label %lean_inc.exit181
 
 bb.aj:                                            ; preds = %bb.ai
@@ -616,15 +616,18 @@ bb.bk:                                            ; preds = %bb.bf
 bb.bl:                                            ; preds = %bb.bk
   %i.cv = add nsw i32 %.val.i232, -1
   store i32 %i.cv, ptr %i.ce, align 4, !tbaa !14
-  br label %lean_dec_ref_known.exit242.thread.a
+  br label %lean_dec_ref_known.exit242.thread
 
 bb.bm:                                            ; preds = %bb.bk
   %.not.i8.i233 = icmp eq i32 %.val.i232, 0
-  br i1 %.not.i8.i233, label %lean_dec_ref_known.exit242.thread.a, label %bb.bn
+  br i1 %.not.i8.i233, label %lean_dec_ref_known.exit242.thread, label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.ce) #9
-  br label %lean_dec_ref_known.exit242.thread.a
+  br label %lean_dec_ref_known.exit242.thread
+
+lean_dec_ref_known.exit242.thread:                ; preds = %bb.bn, %bb.bm, %bb.bl
+  br i1 %i.h, label %lean_dec_ref_known.exit224, label %bb.ai
 
 .thread310:                                       ; preds = %lean_dec.exit.i273, %bb.cs, %bb.cr, %bb.cq
   br i1 %.not.i184, label %bb.bo, label %lean_inc.exit177
@@ -821,7 +824,7 @@ bb.cs:                                            ; preds = %bb.cr
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.du) #9
   br label %.thread310
 
-lean_dec_ref_known.exit224:                       ; preds = %lean_dec_ref_known.exit242.thread.a, %lean_dec.exit.i219, %bb.av, %bb.aw, %bb.ax
+lean_dec_ref_known.exit224:                       ; preds = %lean_dec_ref_known.exit242.thread, %lean_dec_ref_known.exit242.thread.a, %lean_dec.exit.i219, %bb.av, %bb.aw, %bb.ax
   %i.em = add i64 %.0127319, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.em, %7
   br i1 %exitcond.not, label %._crit_edge, label %bb.c
@@ -1224,12 +1227,12 @@ bb.ai:                                            ; preds = %bb.ah
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.ai) #9
   br label %lean_dec_ref_known.exit213
 
-bb.aj:                                            ; preds = %.thread, %.thread265
+bb.aj:                                            ; preds = %.thread265
   %i.ba = icmp eq i8 %1, 0
   %or.cond = or i1 %i.bm, %i.ba
   br i1 %or.cond, label %.critedge, label %bb.ak
 
-bb.ak:                                            ; preds = %bb.aj
+bb.ak:                                            ; preds = %.thread, %bb.aj
   br i1 %.not.i191, label %bb.al, label %lean_inc.exit188
 
 bb.al:                                            ; preds = %bb.ak
@@ -1331,7 +1334,8 @@ lean_obj_tag.exit227:                             ; preds = %bb.ax, %bb.ay
 
 .thread:                                          ; preds = %lean_obj_tag.exit227
   tail call fastcc void @lean_dec_ref_known(ptr noundef %i.bt, i32 noundef 1)
-  br label %bb.aj
+  %16 = icmp eq i8 %1, 0
+  br i1 %16, label %.critedge, label %bb.ak
 
 .thread277:                                       ; preds = %lean_dec.exit.i258, %bb.cd, %bb.cc, %bb.cb
   br i1 %.not.i191, label %bb.az, label %lean_inc.exit184
@@ -1529,13 +1533,13 @@ bb.cd:                                            ; preds = %bb.cc
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.da) #9
   br label %.thread277
 
-.critedge:                                        ; preds = %bb.ar, %bb.aj
+.critedge:                                        ; preds = %bb.ar, %bb.aj, %.thread
   %i.ds = add nuw i64 %8, 1
   %i.dt = tail call ptr @l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00__private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00__private_Lean_Elab_MutualInductive_0__Lean_Elab_Command_mkAuxConstructions_spec__0_spec__0___redArg(i8 noundef zeroext %0, i8 noundef zeroext %1, i8 noundef zeroext %3, i8 noundef zeroext %2, i8 noundef zeroext %4, i8 noundef zeroext %5, ptr noundef nonnull %6, i64 noundef %7, i64 noundef %i.ds, ptr noundef nonnull inttoptr (i64 1 to ptr), ptr noundef %12, ptr noundef %13, ptr noundef %14, ptr noundef %15)
   br label %.critedge.thread
 
 .critedge.thread:                                 ; preds = %lean_obj_tag.exit234, %lean_obj_tag.exit252, %lean_obj_tag.exit227, %lean_obj_tag.exit, %lean_obj_tag.exit220, %lean_obj_tag.exit202, %.critedge, %lean_alloc_ctor.exit
-  %.11 = phi ptr [ %i.a, %lean_alloc_ctor.exit ], [ %i.dt, %.critedge ], [ %i.da, %lean_obj_tag.exit252 ], [ %i.ai, %lean_obj_tag.exit202 ], [ %i.bt, %lean_obj_tag.exit227 ], [ %i.be, %lean_obj_tag.exit220 ], [ %i.ce, %lean_obj_tag.exit234 ], [ %i.m, %lean_obj_tag.exit ]
+  %.11 = phi ptr [ %i.a, %lean_alloc_ctor.exit ], [ %i.dt, %.critedge ], [ %i.da, %lean_obj_tag.exit252 ], [ %i.ai, %lean_obj_tag.exit202 ], [ %i.bt, %lean_obj_tag.exit227 ], [ %i.m, %lean_obj_tag.exit ], [ %i.be, %lean_obj_tag.exit220 ], [ %i.ce, %lean_obj_tag.exit234 ]
   ret ptr %.11
 }
 

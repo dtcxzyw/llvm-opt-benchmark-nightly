@@ -204,7 +204,7 @@ _ZN7msdfgen13BitmapSectionIhLi1EE8reorientENS_16YAxisOrientationE.exit: ; preds 
   br label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader
-  %i.bm = icmp ne i32 %.0110225, 0                ; 3 uses
+  %i.bm = icmp ne i32 %.0110225, 0                ; 4 uses
   %i.bn = add nsw i32 %.0110225, -1               ; 3 uses
   %i.bo = add nuw nsw i32 %.0110225, 1            ; 4 uses
   br label %bb.c
@@ -224,7 +224,7 @@ _ZN7msdfgen13BitmapSectionIhLi1EE8reorientENS_16YAxisOrientationE.exit: ; preds 
   br i1 %i.br, label %.preheader, label %._crit_edge226, !llvm.loop !135
 
 bb.c:                                             ; preds = %.lr.ph, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread ] ; 14 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread ] ; 15 uses
   %i.bs = phi i32 [ %i.bk, %.lr.ph ], [ %i.aai, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread ]
   %i.bt = load ptr, ptr %1, align 8, !tbaa !25    ; 4 uses
   %i.bu = load i32, ptr %i.bb, align 8, !tbaa !26 ; 4 uses
@@ -627,15 +627,16 @@ bb.au:                                            ; preds = %_ZN7msdfgenL17hasLi
   %.pre = load i32, ptr %i.ba, align 8, !tbaa !24
   %.pre231 = add nsw i32 %.pre, -1
   %.pre232 = sext i32 %.pre231 to i64
-  br label %bb.av
+  %9 = icmp slt i64 %indvars.iv, %.pre232
+  %or.cond3260 = and i1 %i.bm, %9
+  br i1 %or.cond3260, label %bb.aw, label %bb.ax
 
-bb.av:                                            ; preds = %._crit_edge229, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit122.thread217
-  %.pre-phi233 = phi i64 [ %.pre232, %._crit_edge229 ], [ %i.qz, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit122.thread217 ]
-  %i.ym = icmp slt i64 %indvars.iv, %.pre-phi233
+bb.av:                                            ; preds = %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit122.thread217
+  %i.ym = icmp slt i64 %indvars.iv, %i.qz
   %or.cond3 = and i1 %i.bm, %i.ym
   br i1 %or.cond3, label %bb.aw, label %bb.ax
 
-bb.aw:                                            ; preds = %bb.av
+bb.aw:                                            ; preds = %._crit_edge229, %bb.av
   %.lobit221 = lshr exact i8 %i.cu, 1
   store double %i.aw, ptr %6, align 8, !tbaa !45
   store i8 %.lobit221, ptr %i.be, align 8, !tbaa !46
@@ -651,7 +652,7 @@ bb.aw:                                            ; preds = %bb.av
   %i.yv = call fastcc noundef zeroext i1 @_ZN7msdfgenL19hasDiagonalArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_S6_S6_(ptr noundef nonnull align 8 dereferenceable(9) %6, float noundef %i.cm, ptr noundef nonnull %i.bz, ptr noundef %.0106, ptr noundef %.0107, ptr noundef nonnull %i.yu)
   br i1 %i.yv, label %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread, label %bb.ax
 
-bb.ax:                                            ; preds = %bb.aw, %bb.av
+bb.ax:                                            ; preds = %._crit_edge229, %bb.aw, %bb.av
   br i1 %i.cv, label %bb.ay, label %bb.ba
 
 bb.ay:                                            ; preds = %bb.ax
@@ -962,7 +963,7 @@ _ZN7msdfgen13BitmapSectionIhLi1EE8reorientENS_16YAxisOrientationE.exit: ; preds 
   br label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader
-  %i.bm = icmp ne i32 %.0110225, 0                ; 3 uses
+  %i.bm = icmp ne i32 %.0110225, 0                ; 4 uses
   %i.bn = add nsw i32 %.0110225, -1               ; 3 uses
   %i.bo = add nuw nsw i32 %.0110225, 1            ; 4 uses
   br label %bb.c
@@ -982,7 +983,7 @@ _ZN7msdfgen13BitmapSectionIhLi1EE8reorientENS_16YAxisOrientationE.exit: ; preds 
   br i1 %i.br, label %.preheader, label %._crit_edge226, !llvm.loop !137
 
 bb.c:                                             ; preds = %.lr.ph, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread ] ; 11 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread ] ; 12 uses
   %i.bs = phi i32 [ %i.bk, %.lr.ph ], [ %i.aaf, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread ]
   %i.bt = load ptr, ptr %1, align 8, !tbaa !36    ; 4 uses
   %i.bu = load i32, ptr %i.bb, align 8, !tbaa !37 ; 4 uses
@@ -1385,15 +1386,16 @@ bb.au:                                            ; preds = %_ZN7msdfgenL17hasLi
   %.pre = load i32, ptr %i.ba, align 8, !tbaa !35
   %.pre231 = add nsw i32 %.pre, -1
   %.pre232 = sext i32 %.pre231 to i64
-  br label %bb.av
+  %9 = icmp slt i64 %indvars.iv, %.pre232
+  %or.cond3257 = and i1 %i.bm, %9
+  br i1 %or.cond3257, label %bb.aw, label %bb.ax
 
-bb.av:                                            ; preds = %._crit_edge229, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit122.thread217
-  %.pre-phi233 = phi i64 [ %.pre232, %._crit_edge229 ], [ %i.qy, %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit122.thread217 ]
-  %i.yk = icmp slt i64 %indvars.iv, %.pre-phi233
+bb.av:                                            ; preds = %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit122.thread217
+  %i.yk = icmp slt i64 %indvars.iv, %i.qy
   %or.cond3 = and i1 %i.bm, %i.yk
   br i1 %or.cond3, label %bb.aw, label %bb.ax
 
-bb.aw:                                            ; preds = %bb.av
+bb.aw:                                            ; preds = %._crit_edge229, %bb.av
   %.lobit221 = lshr exact i8 %i.cu, 1
   store double %i.aw, ptr %6, align 8, !tbaa !45
   store i8 %.lobit221, ptr %i.be, align 8, !tbaa !46
@@ -1409,7 +1411,7 @@ bb.aw:                                            ; preds = %bb.av
   %i.yt = call fastcc noundef zeroext i1 @_ZN7msdfgenL19hasDiagonalArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_S6_S6_(ptr noundef nonnull align 8 dereferenceable(9) %6, float noundef %i.cm, ptr noundef nonnull %i.bz, ptr noundef %.0106, ptr noundef %.0107, ptr noundef nonnull %i.ys)
   br i1 %i.yt, label %_ZN7msdfgenL17hasLinearArtifactINS_22BaseArtifactClassifierEEEbRKT_fPKfS6_.exit.thread, label %bb.ax
 
-bb.ax:                                            ; preds = %bb.aw, %bb.av
+bb.ax:                                            ; preds = %._crit_edge229, %bb.aw, %bb.av
   br i1 %i.cv, label %bb.ay, label %bb.ba
 
 bb.ay:                                            ; preds = %bb.ax

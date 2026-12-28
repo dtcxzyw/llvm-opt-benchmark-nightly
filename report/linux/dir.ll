@@ -202,8 +202,8 @@ _kmalloc_noprof.exit.i:                           ; preds = %bb.b
   %i.ae = lshr i64 %i.ad, 12                      ; 4 uses
   %i.af = icmp ne i64 %i.ae, 0                    ; 2 uses
   %i.ag = shl nuw nsw i64 %i.ae, 3
-  %i.ah = tail call noalias align 8 ptr @__kmalloc_noprof(i64 noundef range(i64 0, 125829121) %i.ag, i32 noundef 3264) #21 ; 8 uses
-  %.not.i = icmp ne ptr %i.ah, null               ; 2 uses
+  %i.ah = tail call noalias align 8 ptr @__kmalloc_noprof(i64 noundef range(i64 0, 125829121) %i.ag, i32 noundef 3264) #21 ; 9 uses
+  %.not.i = icmp ne ptr %i.ah, null
   %brmerge.not.i = and i1 %i.af, %.not.i
   br i1 %brmerge.not.i, label %.lr.ph.i, label %nfs_readdir_alloc_pages.exit
 
@@ -266,7 +266,8 @@ nfs_readdir_alloc_pages.exit.thread:              ; preds = %put_page.exit.i.i, 
   br label %bb.av
 
 nfs_readdir_alloc_pages.exit:                     ; preds = %bb.c, %_kmalloc_noprof.exit.i
-  br i1 %.not.i, label %bb.g, label %bb.av
+  %.not52 = icmp eq ptr %i.ah, null
+  br i1 %.not52, label %bb.av, label %bb.g
 
 bb.g:                                             ; preds = %nfs_readdir_alloc_pages.exit
   %i.bc = getelementptr i8, ptr %.val55, i64 296

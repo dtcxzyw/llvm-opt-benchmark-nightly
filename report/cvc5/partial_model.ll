@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.c
   br label %_ZNK4cvc58internal13DeltaRational3cmpERKS1_.exit
 
 _ZNK4cvc58internal13DeltaRational3cmpERKS1_.exit: ; preds = %bb.d, %bb.c, %_ZN4cvc58internal13DeltaRationalaSERKS1_.exit
-  %i.n = phi i32 [ -1, %_ZN4cvc58internal13DeltaRationalaSERKS1_.exit ], [ %i.m, %bb.d ], [ %i.i, %bb.c ] ; 4 uses
+  %i.n = phi i32 [ -1, %_ZN4cvc58internal13DeltaRationalaSERKS1_.exit ], [ %i.m, %bb.d ], [ %i.i, %bb.c ] ; 5 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !145  ; 3 uses
   %i.q = icmp ne ptr %i.p, null                   ; 2 uses
@@ -231,33 +231,36 @@ bb.g:                                             ; preds = %_ZNK4cvc58internal1
   %i.aa = icmp eq i32 %i.x, 0
   %i.ab = icmp eq i32 %i.z, 0
   %spec.select = or i1 %i.aa, %i.ab               ; 2 uses
-  %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 4 uses
-  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !147 ; 3 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 5 uses
+  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !147 ; 4 uses
   %.not18 = icmp eq i32 %i.n, %i.ad
   br i1 %.not18, label %bb.i, label %bb.h
 
 .thread35:                                        ; preds = %_ZNK4cvc58internal13DeltaRational3cmpERKS1_.exit20
-  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 3 uses
-  %i.af = load i32, ptr %i.ae, align 4, !tbaa !147 ; 2 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 4 uses
+  %i.af = load i32, ptr %i.ae, align 4, !tbaa !147 ; 3 uses
   %.not1836 = icmp eq i32 %i.n, %i.af
-  br i1 %.not1836, label %.thread37, label %bb.h
+  br i1 %.not1836, label %.thread37, label %.thread35._crit_edge
 
-bb.h:                                             ; preds = %.thread35, %bb.g
-  %3 = phi i32 [ %i.af, %.thread35 ], [ %i.ad, %bb.g ] ; 2 uses
-  %4 = phi ptr [ %i.ae, %.thread35 ], [ %i.ac, %bb.g ] ; 2 uses
-  %5 = phi i1 [ false, %.thread35 ], [ %spec.select, %bb.g ]
+.thread35._crit_edge:                             ; preds = %.thread35
+  %3 = icmp eq i32 %i.n, 0
+  %4 = icmp eq i32 %i.af, 0
+  %5 = or i1 %3, %4
+  br i1 %5, label %.thread, label %.thread37
+
+bb.h:                                             ; preds = %bb.g
   %i.ag = icmp eq i32 %i.n, 0
-  %i.ah = icmp eq i32 %3, 0
+  %i.ah = icmp eq i32 %i.ad, 0
   %i.ai = or i1 %i.ag, %i.ah
-  %or.cond = or i1 %5, %i.ai
+  %or.cond = or i1 %spec.select, %i.ai
   br i1 %or.cond, label %.thread, label %.thread37
 
 bb.i:                                             ; preds = %bb.g
   br i1 %spec.select, label %.thread, label %.thread37
 
-.thread:                                          ; preds = %bb.h, %bb.i
-  %6 = phi i32 [ %3, %bb.h ], [ %i.ad, %bb.i ]
-  %7 = phi ptr [ %4, %bb.h ], [ %i.ac, %bb.i ]
+.thread:                                          ; preds = %.thread35._crit_edge, %bb.h, %bb.i
+  %6 = phi i32 [ %i.ad, %bb.h ], [ %i.ad, %bb.i ], [ %i.af, %.thread35._crit_edge ]
+  %7 = phi ptr [ %i.ac, %bb.h ], [ %i.ac, %bb.i ], [ %i.ae, %.thread35._crit_edge ]
   %i.aj = icmp eq i32 %i.z, 0
   %i.ak = icmp eq i32 %6, 0
   %.sroa.2.0.insert.shift.i.i = select i1 %i.ak, i64 4294967296, i64 0
@@ -271,9 +274,9 @@ bb.i:                                             ; preds = %bb.g
   store i64 %.sroa.0.0.insert.insert.i4.i, ptr %.sroa.4.0..sroa_idx, align 4, !tbaa !116
   br label %.thread37
 
-.thread37:                                        ; preds = %.thread35, %bb.h, %bb.i, %.thread
-  %8 = phi ptr [ %i.ac, %bb.i ], [ %7, %.thread ], [ %4, %bb.h ], [ %i.ae, %.thread35 ]
-  %or.cond22 = phi i1 [ false, %bb.i ], [ true, %.thread ], [ false, %bb.h ], [ false, %.thread35 ]
+.thread37:                                        ; preds = %.thread35._crit_edge, %.thread35, %bb.h, %bb.i, %.thread
+  %8 = phi ptr [ %i.ac, %bb.i ], [ %7, %.thread ], [ %i.ac, %bb.h ], [ %i.ae, %.thread35 ], [ %i.ae, %.thread35._crit_edge ]
+  %or.cond22 = phi i1 [ false, %bb.i ], [ true, %.thread ], [ false, %bb.h ], [ false, %.thread35 ], [ false, %.thread35._crit_edge ]
   store i32 %i.n, ptr %8, align 4, !tbaa !147
   store i32 %i.x, ptr %i.y, align 8, !tbaa !146
   ret i1 %or.cond22

@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca [512 x i8], align 16              ; 23 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %.not = icmp eq i32 %6, 0
-  br i1 %.not, label %._crit_edge358.thread, label %bb.b
+  br i1 %.not, label %._crit_edge369.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call i32 @llvm.usub.sat.i32(i32 %6, i32 800)
@@ -392,6 +392,10 @@ bb.r:                                             ; preds = %bb.p
   %i.bo = icmp ugt i32 %i.bn, 800
   br i1 %i.bo, label %.preheader334, label %.thread, !llvm.loop !22
 
+._crit_edge369.thread:                            ; preds = %bb.a
+  store i8 0, ptr %i.a, align 16, !tbaa !9
+  br label %bb.u
+
 .loopexit336:                                     ; preds = %.lr.ph349.preheader, %.preheader335
   %.4235 = phi i32 [ %i.bd, %.lr.ph349.preheader ], [ %.1232, %.preheader335 ] ; 2 uses
   %.4226 = phi i32 [ %i.bf, %.lr.ph349.preheader ], [ %.0222, %.preheader335 ] ; 2 uses
@@ -401,10 +405,6 @@ bb.r:                                             ; preds = %bb.p
   %i.bq = icmp eq i32 %.4235, 0
   %or.cond = and i1 %i.bq, %i.bp
   br i1 %or.cond, label %bb.s, label %.thread
-
-._crit_edge358.thread:                            ; preds = %bb.a
-  store i8 0, ptr %i.a, align 16, !tbaa !9
-  br label %bb.u
 
 bb.s:                                             ; preds = %.loopexit336
   %i.br = load i8, ptr %i.a, align 16, !tbaa !9   ; 2 uses
@@ -438,9 +438,9 @@ bb.t:                                             ; preds = %._crit_edge358
   %or.cond4 = select i1 %i.ca, i1 true, i1 %i.cb
   br i1 %or.cond4, label %.thread, label %bb.u
 
-bb.u:                                             ; preds = %._crit_edge358.thread, %bb.t, %._crit_edge358
-  %.0211.lcssa464 = phi i64 [ 0, %._crit_edge358.thread ], [ %.0211.lcssa, %bb.t ], [ %.0211.lcssa, %._crit_edge358 ] ; 8 uses
-  %.5221.ptr453458463 = phi ptr [ %i.a, %._crit_edge358.thread ], [ %.5221.ptr, %bb.t ], [ %.5221.ptr, %._crit_edge358 ]
+bb.u:                                             ; preds = %._crit_edge369.thread, %bb.t, %._crit_edge358
+  %.0211.lcssa464 = phi i64 [ 0, %._crit_edge369.thread ], [ %.0211.lcssa, %bb.t ], [ %.0211.lcssa, %._crit_edge358 ] ; 8 uses
+  %.5221.ptr453458463 = phi ptr [ %i.a, %._crit_edge369.thread ], [ %.5221.ptr, %bb.t ], [ %.5221.ptr, %._crit_edge358 ]
   switch i32 %2, label %bb.ab [
     i32 3, label %bb.v
     i32 4, label %bb.y
@@ -738,7 +738,7 @@ bb.aq:                                            ; preds = %.lr.ph386
 ._crit_edge393:                                   ; preds = %.loopexit332, %bb.an, %.lr.ph373, %.critedge
   %.2204.lcssa = phi i32 [ 0, %.critedge ], [ %.1203, %bb.an ], [ %.0202369, %.lr.ph373 ], [ %.4206, %.loopexit332 ] ; 2 uses
   %.6201.lcssa = phi i32 [ %i.cy, %.critedge ], [ %.5200, %bb.an ], [ %.0195370, %.lr.ph373 ], [ %.7339, %.loopexit332 ] ; 4 uses
-  %.1193.lcssa = phi i32 [ 0, %.critedge ], [ %i.di, %bb.an ], [ %.0192371, %.lr.ph373 ], [ %i.fy, %.loopexit332 ] ; 4 uses
+  %.1193.lcssa = phi i32 [ 0, %.critedge ], [ %i.di, %bb.an ], [ %.0192371, %.lr.ph373 ], [ %i.fy, %.loopexit332 ] ; 5 uses
   %.2191.lcssa = phi i32 [ 9, %.critedge ], [ 9, %bb.an ], [ %.0189372, %.lr.ph373 ], [ %.4, %.loopexit332 ] ; 2 uses
   %i.gp = zext i32 %.2204.lcssa to i64
   %i.gq = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.gp
@@ -813,7 +813,7 @@ bb.aq:                                            ; preds = %.lr.ph386
 
 bb.ar:                                            ; preds = %._crit_edge404
   %i.hq = shl i64 %.0182.lcssa, 1                 ; 2 uses
-  %i.hr = add nsw i32 %.1193.lcssa, -1            ; 2 uses
+  %i.hr = add nsw i32 %.1193.lcssa, -1            ; 3 uses
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.au, %bb.ar
@@ -822,11 +822,19 @@ bb.as:                                            ; preds = %bb.au, %bb.ar
   %i.ht = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.hs
   %i.hu = load i8, ptr %i.ht, align 1, !tbaa !9
   %.not281 = icmp eq i8 %i.hu, 0
-  br i1 %.not281, label %bb.au, label %bb.at
+  br i1 %.not281, label %bb.au, label %.split
 
-bb.at:                                            ; preds = %bb.as
-  %7 = or disjoint i64 %i.hq, 1
-  br label %.loopexit
+.split:                                           ; preds = %bb.as
+  %7 = or disjoint i64 %i.hq, 1                   ; 2 uses
+  %8 = icmp slt i32 %.1193.lcssa, -1073
+  br i1 %8, label %bb.av, label %bb.at, !prof !10
+
+bb.at:                                            ; preds = %.split
+  %9 = sitofp i64 %7 to double                    ; 2 uses
+  %.not34.i334 = icmp eq i32 %5, 0
+  %10 = fneg double %9
+  %.0.i335 = select i1 %.not34.i334, double %9, double %10
+  br label %bb.ba
 
 bb.au:                                            ; preds = %bb.as
   %i.hv = add nuw nsw i32 %.1, 1
@@ -834,28 +842,30 @@ bb.au:                                            ; preds = %bb.as
   %.not282 = icmp eq i32 %i.hw, %.6201.lcssa
   br i1 %.not282, label %.loopexit, label %bb.as, !llvm.loop !31
 
-.loopexit:                                        ; preds = %bb.au, %.lr.ph410.prol.loopexit, %.lr.ph410, %.preheader, %bb.at
-  %.2194 = phi i32 [ %.1193.lcssa, %.preheader ], [ %i.hr, %bb.at ], [ %.1193.lcssa, %.lr.ph410.prol.loopexit ], [ %.1193.lcssa, %.lr.ph410 ], [ %i.hr, %bb.au ] ; 5 uses
-  %.2 = phi i64 [ %.0182.lcssa, %.preheader ], [ %7, %bb.at ], [ %i.ho, %.lr.ph410 ], [ %.lcssa498.unr, %.lr.ph410.prol.loopexit ], [ %i.hq, %bb.au ] ; 8 uses
+.loopexit:                                        ; preds = %bb.au, %.lr.ph410.prol.loopexit, %.lr.ph410, %.preheader
+  %.2194 = phi i32 [ %.1193.lcssa, %.preheader ], [ %.1193.lcssa, %.lr.ph410.prol.loopexit ], [ %.1193.lcssa, %.lr.ph410 ], [ %i.hr, %bb.au ] ; 4 uses
+  %.2 = phi i64 [ %.0182.lcssa, %.preheader ], [ %i.ho, %.lr.ph410 ], [ %.lcssa498.unr, %.lr.ph410.prol.loopexit ], [ %i.hq, %bb.au ] ; 3 uses
   %i.hx = icmp slt i32 %.2194, -1074
   %i.hy = icmp ne i64 %.2, 0
   %i.hz = and i1 %i.hx, %i.hy
   br i1 %i.hz, label %bb.av, label %bb.az, !prof !10
 
-bb.av:                                            ; preds = %.loopexit
-  %i.ia = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.2, i1 true)
+bb.av:                                            ; preds = %.split, %.loopexit
+  %.2330 = phi i64 [ %7, %.split ], [ %.2, %.loopexit ] ; 6 uses
+  %.2194328 = phi i32 [ %i.hr, %.split ], [ %.2194, %.loopexit ] ; 3 uses
+  %i.ia = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.2330, i1 true)
   %i.ib = trunc nuw nsw i64 %i.ia to i32
   %i.ic = xor i32 %i.ib, 63
-  %i.id = add nsw i32 %.2194, 1075
+  %i.id = add nsw i32 %.2194328, 1075
   %i.ie = add nsw i32 %i.id, %i.ic
   %or.cond.i = icmp ult i32 %i.ie, 53
   br i1 %or.cond.i, label %bb.aw, label %.thread.i
 
 bb.aw:                                            ; preds = %bb.av
-  %i.if = sub nuw nsw i32 -1075, %.2194
+  %i.if = sub nuw nsw i32 -1075, %.2194328
   %i.ig = zext nneg i32 %i.if to i64              ; 3 uses
   %i.ih = shl nuw i64 1, %i.ig                    ; 2 uses
-  %i.ii = and i64 %i.ih, %.2
+  %i.ii = and i64 %i.ih, %.2330
   %.not.i = icmp eq i64 %i.ii, 0
   br i1 %.not.i, label %bb.ay, label %bb.ax
 
@@ -863,20 +873,20 @@ bb.ax:                                            ; preds = %bb.aw
   %i.ij = shl i64 2, %i.ig                        ; 2 uses
   %i.ik = add i64 %i.ih, -1
   %i.il = add i64 %i.ik, %i.ij
-  %i.im = and i64 %i.il, %.2
+  %i.im = and i64 %i.il, %.2330
   %.not33.i = icmp eq i64 %i.im, 0
   %i.in = select i1 %.not33.i, i64 0, i64 %i.ij
-  %spec.select.i = add i64 %i.in, %.2
+  %spec.select.i = add i64 %i.in, %.2330
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax, %bb.aw
-  %.027.i = phi i64 [ %.2, %bb.aw ], [ %spec.select.i, %bb.ax ]
+  %.027.i = phi i64 [ %.2330, %bb.aw ], [ %spec.select.i, %bb.ax ]
   %.neg.i = shl i64 -2, %i.ig
   %i.io = and i64 %.027.i, %.neg.i
   br label %.thread.i
 
 .thread.i:                                        ; preds = %bb.ay, %bb.av
-  %.2.ph.i = phi i64 [ %.2, %bb.av ], [ %i.io, %bb.ay ]
+  %.2.ph.i = phi i64 [ %.2330, %bb.av ], [ %i.io, %bb.ay ]
   %i.ip = sitofp i64 %.2.ph.i to double           ; 2 uses
   %.not3437.i = icmp eq i32 %5, 0
   %i.iq = fneg double %i.ip
@@ -891,9 +901,10 @@ bb.az:                                            ; preds = %.loopexit
   %.not35.i = icmp eq i32 %.2194, 0
   br i1 %.not35.i, label %bb.bb, label %bb.ba
 
-bb.ba:                                            ; preds = %bb.az, %.thread.i
-  %.040.i = phi double [ %.038.i, %.thread.i ], [ %.0.i, %bb.az ]
-  %i.it = call double @ldexp(double noundef %.040.i, i32 noundef %.2194) #12
+bb.ba:                                            ; preds = %bb.at, %bb.az, %.thread.i
+  %.2194327 = phi i32 [ %.2194328, %.thread.i ], [ %.2194, %bb.az ], [ %i.hr, %bb.at ]
+  %.040.i = phi double [ %.038.i, %.thread.i ], [ %.0.i, %bb.az ], [ %.0.i335, %bb.at ]
+  %i.it = call double @ldexp(double noundef %.040.i, i32 noundef %.2194327) #12
   br label %bb.bb
 
 bb.bb:                                            ; preds = %bb.az, %bb.ba

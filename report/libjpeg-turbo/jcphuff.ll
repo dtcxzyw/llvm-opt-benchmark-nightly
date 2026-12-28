@@ -202,8 +202,8 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
   %i.av = getelementptr inbounds nuw i8, ptr %i.d, i64 56 ; 12 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.d, i64 184 ; 3 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.d, i64 152 ; 3 uses
-  %i.ay = getelementptr inbounds nuw i8, ptr %i.d, i64 88 ; 12 uses
-  %i.az = getelementptr inbounds nuw i8, ptr %i.d, i64 80 ; 12 uses
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.d, i64 88 ; 13 uses
+  %i.az = getelementptr inbounds nuw i8, ptr %i.d, i64 80 ; 13 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph191, %.backedge
@@ -225,9 +225,9 @@ bb.e:                                             ; preds = %.lr.ph191, %.backed
   br i1 %i.bi, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.e, %emit_buffered_bits.exit
-  %.1180 = phi i32 [ 0, %emit_buffered_bits.exit ], [ %.080187, %bb.e ] ; 2 uses
+  %.1180 = phi i32 [ 0, %emit_buffered_bits.exit ], [ %.080187, %bb.e ] ; 3 uses
   %.182179 = phi ptr [ %i.om, %emit_buffered_bits.exit ], [ %.081186, %bb.e ]
-  %.184178 = phi i32 [ %3, %emit_buffered_bits.exit ], [ %i.bd, %bb.e ] ; 2 uses
+  %.184178 = phi i32 [ %7, %emit_buffered_bits.exit ], [ %i.bd, %bb.e ] ; 4 uses
   %i.bj = load i32, ptr %i.as, align 4, !tbaa !60 ; 2 uses
   %.not.i = icmp eq i32 %i.bj, 0
   br i1 %.not.i, label %emit_eobrun.exit, label %bb.f
@@ -630,7 +630,7 @@ bb.aj:                                            ; preds = %emit_eobrun.exit
   %i.jo = load i64, ptr %i.jn, align 8, !tbaa !79
   %i.jp = add nsw i64 %i.jo, 1
   store i64 %i.jp, ptr %i.jn, align 8, !tbaa !79
-  br label %emit_buffered_bits.exit
+  br label %._crit_edge.i128.loopexit
 
 bb.ak:                                            ; preds = %emit_eobrun.exit
   %i.jq = getelementptr inbounds [8 x i8], ptr %i.ax, i64 %i.jk
@@ -654,7 +654,7 @@ bb.al:                                            ; preds = %bb.ak
   call void %i.kd(ptr noundef nonnull %i.ka) #7, !inline_history !81
   %.pre218 = load i32, ptr %i.av, align 8, !tbaa !40
   %i.ke = icmp eq i32 %.pre218, 0
-  br i1 %i.ke, label %.thread247, label %emit_buffered_bits.exit
+  br i1 %i.ke, label %.thread247, label %._crit_edge.i128.loopexit
 
 .thread247:                                       ; preds = %bb.ak, %bb.al
   %i.kf = zext nneg i32 %i.jw to i64
@@ -668,7 +668,14 @@ bb.al:                                            ; preds = %bb.ak
   %i.km = load i64, ptr %i.az, align 8, !tbaa !62
   %i.kn = or i64 %i.km, %i.kl                     ; 2 uses
   %i.ko = icmp sgt i32 %i.ki, 7
-  br i1 %i.ko, label %.lr.ph.i131, label %emit_symbol.exit
+  br i1 %i.ko, label %.lr.ph.i131, label %.emit_symbol.exit_crit_edge
+
+.emit_symbol.exit_crit_edge:                      ; preds = %.thread247
+  store i64 %i.kn, ptr %i.az, align 8, !tbaa !62
+  store i32 %i.ki, ptr %i.ay, align 8, !tbaa !63
+  %2 = add nsw i32 %.184178, -16                  ; 2 uses
+  %.not265 = icmp eq i32 %.1180, 0
+  br i1 %.not265, label %emit_buffered_bits.exit, label %.preheader.i.preheader196
 
 .lr.ph.i131:                                      ; preds = %.thread247, %bb.as
   %.034.i132 = phi i32 [ %i.me, %bb.as ], [ %i.ki, %.thread247 ] ; 2 uses
@@ -759,26 +766,29 @@ bb.as:                                            ; preds = %dump_buffer.exit32.
   %i.md = shl i64 %.03033.i133, 8                 ; 2 uses
   %i.me = add nsw i32 %.034.i132, -8              ; 2 uses
   %i.mf = icmp sgt i32 %.034.i132, 15
-  br i1 %i.mf, label %.lr.ph.i131, label %._crit_edge.i128.loopexit, !llvm.loop !1
+  br i1 %i.mf, label %.lr.ph.i131, label %emit_symbol.exit, !llvm.loop !1
 
-._crit_edge.i128.loopexit:                        ; preds = %bb.as
+._crit_edge.i128.loopexit:                        ; preds = %bb.al, %bb.aj
+  %3 = add nsw i32 %.184178, -16
+  br label %emit_buffered_bits.exit
+
+emit_symbol.exit:                                 ; preds = %bb.as
   %.pre219.pre = load i32, ptr %i.av, align 8, !tbaa !40
-  %2 = icmp eq i32 %.pre219.pre, 0
-  br label %emit_symbol.exit
-
-emit_symbol.exit:                                 ; preds = %.thread247, %._crit_edge.i128.loopexit
-  %.pre219 = phi i1 [ true, %.thread247 ], [ %2, %._crit_edge.i128.loopexit ]
-  %.030.lcssa.i129 = phi i64 [ %i.kn, %.thread247 ], [ %i.md, %._crit_edge.i128.loopexit ]
-  %.0.lcssa.i130 = phi i32 [ %i.ki, %.thread247 ], [ %i.me, %._crit_edge.i128.loopexit ]
-  store i64 %.030.lcssa.i129, ptr %i.az, align 8, !tbaa !62
-  store i32 %.0.lcssa.i130, ptr %i.ay, align 8, !tbaa !63
+  %4 = icmp eq i32 %.pre219.pre, 0
+  store i64 %i.md, ptr %i.az, align 8, !tbaa !62
+  store i32 %i.me, ptr %i.ay, align 8, !tbaa !63
+  %5 = add nsw i32 %.184178, -16                  ; 2 uses
   %i.mg = icmp ne i32 %.1180, 0
-  %or.cond.i = and i1 %i.mg, %.pre219
-  br i1 %or.cond.i, label %.preheader.i, label %emit_buffered_bits.exit
+  %or.cond.i = and i1 %i.mg, %4
+  br i1 %or.cond.i, label %.preheader.i.preheader196, label %emit_buffered_bits.exit
 
-.preheader.i:                                     ; preds = %emit_symbol.exit, %emit_bits.exit150
-  %.07.i = phi ptr [ %i.ok, %emit_bits.exit150 ], [ %.182179, %emit_symbol.exit ] ; 2 uses
-  %.0.i = phi i32 [ %i.ol, %emit_bits.exit150 ], [ %.1180, %emit_symbol.exit ]
+.preheader.i.preheader196:                        ; preds = %emit_symbol.exit, %.emit_symbol.exit_crit_edge
+  %6 = phi i32 [ %2, %.emit_symbol.exit_crit_edge ], [ %5, %emit_symbol.exit ]
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %.preheader.i.preheader196, %emit_bits.exit150
+  %.07.i = phi ptr [ %i.ok, %emit_bits.exit150 ], [ %.182179, %.preheader.i.preheader196 ] ; 2 uses
+  %.0.i = phi i32 [ %i.ol, %emit_bits.exit150 ], [ %.1180, %.preheader.i.preheader196 ]
   %i.mh = load i32, ptr %i.av, align 8, !tbaa !40
   %.not.i139 = icmp eq i32 %i.mh, 0
   br i1 %.not.i139, label %bb.at, label %emit_bits.exit150
@@ -901,14 +911,14 @@ emit_bits.exit150:                                ; preds = %.preheader.i, %._cr
   %.old1.not.i = icmp eq i32 %i.ol, 0
   br i1 %.old1.not.i, label %emit_buffered_bits.exit, label %.preheader.i, !llvm.loop !95
 
-emit_buffered_bits.exit:                          ; preds = %emit_bits.exit150, %bb.aj, %bb.al, %emit_symbol.exit
-  %3 = add nsw i32 %.184178, -16                  ; 2 uses
+emit_buffered_bits.exit:                          ; preds = %emit_bits.exit150, %.emit_symbol.exit_crit_edge, %._crit_edge.i128.loopexit, %emit_symbol.exit
+  %7 = phi i32 [ %3, %._crit_edge.i128.loopexit ], [ %2, %.emit_symbol.exit_crit_edge ], [ %5, %emit_symbol.exit ], [ %6, %emit_bits.exit150 ] ; 2 uses
   %i.om = load ptr, ptr %i.aj, align 8, !tbaa !37 ; 2 uses
   %i.on = icmp sgt i32 %.184178, 31
   br i1 %i.on, label %.lr.ph, label %._crit_edge, !llvm.loop !96
 
 ._crit_edge:                                      ; preds = %emit_buffered_bits.exit, %bb.e
-  %.184.lcssa = phi i32 [ %i.bd, %bb.e ], [ %3, %emit_buffered_bits.exit ] ; 2 uses
+  %.184.lcssa = phi i32 [ %i.bd, %bb.e ], [ %7, %emit_buffered_bits.exit ] ; 2 uses
   %.182.lcssa = phi ptr [ %.081186, %bb.e ], [ %i.om, %emit_buffered_bits.exit ] ; 3 uses
   %.1.lcssa = phi i32 [ %.080187, %bb.e ], [ 0, %emit_buffered_bits.exit ] ; 4 uses
   %i.oo = getelementptr inbounds nuw i8, ptr %i.be, i64 2 ; 2 uses

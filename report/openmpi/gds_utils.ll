@@ -67,10 +67,13 @@ define ptr @pmix_gds_hash_get_tracker(ptr nofree noundef readonly captures(none)
 bb.a:
   %.03352 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_mca_gds_hash_component, i64 736), align 8, !tbaa !24 ; 2 uses
   %.not53 = icmp eq ptr %.03352, getelementptr inbounds nuw (i8, ptr @pmix_mca_gds_hash_component, i64 616)
-  br i1 %.not53, label %._crit_edge.a, label %.lr.ph
+  br i1 %.not53, label %._crit_edge, label %.lr.ph
+
+._crit_edge:                                      ; preds = %bb.b, %bb.a
+  br i1 %1, label %bb.c, label %bb.r
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
-  %.03354 = phi ptr [ %.033, %bb.b ], [ %.03352, %bb.a ] ; 3 uses
+  %.03354 = phi ptr [ %.033, %bb.b ], [ %.03352, %bb.a ] ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %.03354, i64 144
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !33
   %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %0, ptr noundef nonnull dereferenceable(1) %i.b) #15
@@ -81,15 +84,14 @@ bb.b:                                             ; preds = %.lr.ph
   %i.e = getelementptr inbounds nuw i8, ptr %.03354, i64 120
   %.033 = load ptr, ptr %i.e, align 8, !tbaa !24  ; 2 uses
   %.not = icmp eq ptr %.033, getelementptr inbounds nuw (i8, ptr @pmix_mca_gds_hash_component, i64 616)
-  br i1 %.not, label %._crit_edge.a, label %.lr.ph, !llvm.loop !65
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !65
 
-._crit_edge.a:                                    ; preds = %bb.b, %.lr.ph, %bb.a
-  %.034 = phi ptr [ null, %bb.a ], [ %.03354, %.lr.ph ], [ null, %bb.b ] ; 2 uses
-  %i.f = icmp eq ptr %.034, null
+._crit_edge.a:                                    ; preds = %.lr.ph
+  %i.f = icmp eq ptr %.03354, null
   %or.cond = and i1 %1, %i.f
   br i1 %or.cond, label %bb.c, label %bb.r
 
-bb.c:                                             ; preds = %._crit_edge.a
+bb.c:                                             ; preds = %._crit_edge, %._crit_edge.a
   %i.g = load i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_job_t_class, i64 56), align 8, !tbaa !36
   %i.h = tail call noalias noundef ptr @malloc(i64 noundef %i.g) #16 ; 23 uses
   %i.i = load i32, ptr @pmix_class_init_epoch, align 4, !tbaa !37
@@ -300,8 +302,8 @@ pmix_obj_update.exit:                             ; preds = %bb.p
   store volatile i64 %i.ce, ptr getelementptr inbounds nuw (i8, ptr @pmix_mca_gds_hash_component, i64 760), align 8, !tbaa !51
   br label %bb.r
 
-bb.r:                                             ; preds = %._crit_edge.a, %pmix_obj_update.exit, %pmix_obj_update.exit40, %bb.o, %bb.n
-  %.036 = phi ptr [ null, %pmix_obj_update.exit40 ], [ null, %bb.n ], [ null, %bb.o ], [ %i.h, %pmix_obj_update.exit ], [ %.034, %._crit_edge.a ]
+bb.r:                                             ; preds = %._crit_edge, %._crit_edge.a, %pmix_obj_update.exit, %pmix_obj_update.exit40, %bb.o, %bb.n
+  %.036 = phi ptr [ null, %pmix_obj_update.exit40 ], [ null, %bb.n ], [ null, %bb.o ], [ %i.h, %pmix_obj_update.exit ], [ %.03354, %._crit_edge.a ], [ null, %._crit_edge ]
   ret ptr %.036
 }
 

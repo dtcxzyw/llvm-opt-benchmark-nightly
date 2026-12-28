@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %bb.h
   %i.aj = sext i32 %i.y to i64                    ; 2 uses
   %i.ak = getelementptr inbounds i8, ptr %i.aa, i64 %i.aj ; 2 uses
   %i.al = icmp sgt i32 %i.v, 2
-  br i1 %i.al, label %.lr.ph, label %._crit_edge.a
+  br i1 %i.al, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.i
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 44
@@ -235,24 +235,26 @@ bb.j:                                             ; preds = %.lr.ph, %bb.j
   %i.bc = add nuw nsw i32 %.086101, 2
   %i.bd = add nuw nsw i32 %.086101, 3
   %i.be = icmp slt i32 %i.bd, %i.v
-  br i1 %i.be, label %bb.j, label %._crit_edge.a, !llvm.loop !35
+  br i1 %i.be, label %bb.j, label %.._crit_edge_crit_edge, !llvm.loop !35
 
-._crit_edge.a:                                    ; preds = %bb.j, %bb.i
-  %.090.lcssa = phi ptr [ %i.ak, %bb.i ], [ %i.bb, %bb.j ]
-  %.089.lcssa = phi ptr [ %i.ab, %bb.i ], [ %i.as, %bb.j ] ; 2 uses
-  %.088.lcssa = phi ptr [ %i.ac, %bb.i ], [ %i.at, %bb.j ] ; 2 uses
-  %.087.lcssa = phi ptr [ %i.ai, %bb.i ], [ %i.ba, %bb.j ]
-  %1 = icmp sgt i32 %i.v, 1
-  %2 = and i32 %i.v, 1
-  %.not95 = icmp eq i32 %2, 0
-  %or.cond = and i1 %1, %.not95
-  br i1 %or.cond, label %3, label %bb.k
+.._crit_edge_crit_edge:                           ; preds = %bb.j
+  %1 = and i32 %i.v, 1
+  %.not95120 = icmp eq i32 %1, 0
+  br i1 %.not95120, label %._crit_edge.a, label %bb.k
 
-3:                                                ; preds = %._crit_edge.a
-  tail call void %i.ae(ptr noundef %.087.lcssa, ptr noundef null, ptr noundef %.089.lcssa, ptr noundef %.088.lcssa, ptr noundef %.089.lcssa, ptr noundef %.088.lcssa, ptr noundef %.090.lcssa, ptr noundef null, i32 noundef %i.t) #6
+._crit_edge:                                      ; preds = %bb.i
+  %2 = icmp eq i32 %i.v, 2
+  br i1 %2, label %._crit_edge.a, label %bb.k
+
+._crit_edge.a:                                    ; preds = %.._crit_edge_crit_edge, %._crit_edge
+  %.090.lcssa = phi ptr [ %i.ba, %.._crit_edge_crit_edge ], [ %i.ai, %._crit_edge ]
+  %.089.lcssa = phi ptr [ %i.at, %.._crit_edge_crit_edge ], [ %i.ac, %._crit_edge ] ; 2 uses
+  %.088.lcssa = phi ptr [ %i.as, %.._crit_edge_crit_edge ], [ %i.ab, %._crit_edge ] ; 2 uses
+  %.087.lcssa = phi ptr [ %i.bb, %.._crit_edge_crit_edge ], [ %i.ak, %._crit_edge ]
+  tail call void %i.ae(ptr noundef %.090.lcssa, ptr noundef null, ptr noundef %.088.lcssa, ptr noundef %.089.lcssa, ptr noundef %.088.lcssa, ptr noundef %.089.lcssa, ptr noundef %.087.lcssa, ptr noundef null, i32 noundef %i.t) #6
   br label %bb.k
 
-bb.k:                                             ; preds = %3, %._crit_edge.a
+bb.k:                                             ; preds = %.._crit_edge_crit_edge, %._crit_edge.a, %._crit_edge
   %i.bf = load i32, ptr %i.k, align 4, !tbaa !26
   %i.bg = and i32 %i.bf, 4
   %.not96 = icmp ne i32 %i.bg, 0

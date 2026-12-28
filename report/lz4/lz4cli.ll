@@ -202,7 +202,7 @@ bb.fq:                                            ; preds = %UTIL_createFileList
   %.0552 = phi ptr [ null, %bb.fc ], [ null, %UTIL_createFileList.exit.thread ], [ %i.ol, %.split.us ], [ null, %bb.fb ] ; 8 uses
   %.3294 = phi ptr [ %i.nj, %bb.fc ], [ %i.nj, %UTIL_createFileList.exit.thread ], [ %i.nj, %.split.us ], [ %.0291.lcssa, %bb.fb ] ; 2 uses
   %.1274 = phi ptr [ %i.am, %bb.fc ], [ %i.am, %UTIL_createFileList.exit.thread ], [ %i.oq, %.split.us ], [ %i.am, %bb.fb ] ; 14 uses
-  %.3271 = phi i32 [ %.0268.lcssa, %bb.fc ], [ %.0268.lcssa, %UTIL_createFileList.exit.thread ], [ %.245.i, %.split.us ], [ %.0268.lcssa, %bb.fb ] ; 8 uses
+  %.3271 = phi i32 [ %.0268.lcssa, %bb.fc ], [ %.0268.lcssa, %UTIL_createFileList.exit.thread ], [ %.245.i, %.split.us ], [ %.0268.lcssa, %bb.fb ] ; 9 uses
   %.not368 = icmp eq ptr %.0279.lcssa, null
   br i1 %.not368, label %bb.fx, label %bb.fr
 
@@ -254,7 +254,7 @@ bb.ga:                                            ; preds = %bb.fz
   br label %bb.gb
 
 bb.gb:                                            ; preds = %bb.ga, %bb.fz
-  %.6301 = phi i32 [ 2, %bb.ga ], [ %.2297.lcssa, %bb.fz ] ; 3 uses
+  %.6301 = phi i32 [ 2, %bb.ga ], [ %.2297.lcssa, %bb.fz ] ; 4 uses
   %.6290 = phi ptr [ @.str.48, %bb.ga ], [ %.1285.lcssa, %bb.fz ] ; 4 uses
   %.not373 = icmp eq ptr %.3294, null
   %spec.store.select5 = select i1 %.not373, ptr @.str.1, ptr %.3294 ; 15 uses
@@ -307,10 +307,11 @@ bb.gj:                                            ; preds = %bb.gg
   br i1 %or.cond8.not, label %.thread664, label %bb.gk
 
 bb.gk:                                            ; preds = %bb.gj
-  switch i32 %.6301, label %.thread664 [
+  switch i32 %.6301, label %.thread683 [
     i32 0, label %bb.gl
     i32 1, label %.thread667
     i32 2, label %.thread677
+    i32 5, label %bb.gw
   ]
 
 bb.gl:                                            ; preds = %bb.gk
@@ -420,24 +421,25 @@ bb.gv:                                            ; preds = %bb.gu
   %i.rm = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.rl, ptr noundef nonnull @.str.63, ptr noundef nonnull %i.qt) #22 ; 0 uses
   br label %.thread683
 
-.thread664:                                       ; preds = %bb.gk, %bb.gh, %bb.gi, %bb.gj
-  %.9 = phi ptr [ %.6290, %bb.gj ], [ null, %bb.gk ], [ %spec.store.select6, %bb.gi ], [ %spec.store.select6, %bb.gh ] ; 2 uses
+.thread664:                                       ; preds = %bb.gh, %bb.gi, %bb.gj
+  %.9 = phi ptr [ %.6290, %bb.gj ], [ %spec.store.select6, %bb.gi ], [ %spec.store.select6, %bb.gh ] ; 2 uses
   %i.rn = icmp ne i32 %.6301, 5
   %brmerge = or i1 %i.ni, %i.rn
   br i1 %brmerge, label %.thread683, label %bb.gw
 
-bb.gw:                                            ; preds = %.thread664
+bb.gw:                                            ; preds = %bb.gk, %.thread664
+  %.9695 = phi ptr [ null, %bb.gk ], [ %.9, %.thread664 ]
   %i.ro = add i32 %.3271, 1
   %i.rp = zext i32 %.3271 to i64
   %i.rq = getelementptr inbounds nuw [8 x i8], ptr %.1274, i64 %i.rp
   store ptr %spec.store.select5, ptr %i.rq, align 8, !tbaa !17
   br label %.thread683
 
-.thread683:                                       ; preds = %bb.gn, %bb.go, %bb.gu, %bb.gv, %.thread664, %bb.gw
-  %.1277691 = phi ptr [ null, %.thread664 ], [ null, %bb.gw ], [ %i.qt, %bb.gv ], [ %i.qt, %bb.gu ], [ %i.qk, %bb.go ], [ %i.qk, %bb.gn ] ; 7 uses
-  %.9690 = phi ptr [ %.9, %.thread664 ], [ %.9, %bb.gw ], [ %i.qt, %bb.gv ], [ %i.qt, %bb.gu ], [ %i.qk, %bb.go ], [ %i.qk, %bb.gn ] ; 2 uses
-  %.8303689 = phi i32 [ %.6301, %.thread664 ], [ 5, %bb.gw ], [ 2, %bb.gv ], [ 2, %bb.gu ], [ 1, %bb.go ], [ 1, %bb.gn ] ; 3 uses
-  %.4272 = phi i32 [ %.3271, %.thread664 ], [ %i.ro, %bb.gw ], [ %.3271, %bb.gv ], [ %.3271, %bb.gu ], [ %.3271, %bb.go ], [ %.3271, %bb.gn ] ; 6 uses
+.thread683:                                       ; preds = %bb.gk, %bb.gn, %bb.go, %bb.gu, %bb.gv, %.thread664, %bb.gw
+  %.1277691 = phi ptr [ null, %.thread664 ], [ null, %bb.gw ], [ null, %bb.gk ], [ %i.qt, %bb.gv ], [ %i.qt, %bb.gu ], [ %i.qk, %bb.go ], [ %i.qk, %bb.gn ] ; 7 uses
+  %.9690 = phi ptr [ %.9, %.thread664 ], [ %.9695, %bb.gw ], [ null, %bb.gk ], [ %i.qt, %bb.gv ], [ %i.qt, %bb.gu ], [ %i.qk, %bb.go ], [ %i.qk, %bb.gn ] ; 2 uses
+  %.8303689 = phi i32 [ %.6301, %.thread664 ], [ 5, %bb.gw ], [ %.6301, %bb.gk ], [ 2, %bb.gv ], [ 2, %bb.gu ], [ 1, %bb.go ], [ 1, %bb.gn ] ; 3 uses
+  %.4272 = phi i32 [ %.3271, %.thread664 ], [ %i.ro, %bb.gw ], [ %.3271, %bb.gk ], [ %.3271, %bb.gv ], [ %.3271, %bb.gu ], [ %.3271, %bb.go ], [ %.3271, %bb.gn ] ; 6 uses
   %.not385 = icmp eq ptr %.9690, null
   %spec.store.select9 = select i1 %.not385, ptr @.str.64, ptr %.9690 ; 9 uses
   %i.rr = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %spec.store.select9, ptr noundef nonnull dereferenceable(7) @.str.3) #24

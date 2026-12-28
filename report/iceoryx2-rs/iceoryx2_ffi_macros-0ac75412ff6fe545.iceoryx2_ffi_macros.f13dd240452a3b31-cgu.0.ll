@@ -202,7 +202,7 @@ bb.a:
   %i.d = alloca [24 x i8], align 8                ; 9 uses
   %i.e = getelementptr i8, ptr %1, i64 16         ; 2 uses
   %.val10 = load i64, ptr %i.e, align 8
-  %i.f = getelementptr i8, ptr %1, i64 24         ; 4 uses
+  %i.f = getelementptr i8, ptr %1, i64 24         ; 5 uses
   %.val11 = load ptr, ptr %i.f, align 8
   %.not.i = icmp ne ptr %.val11, null
   %..i = zext i1 %.not.i to i64
@@ -362,29 +362,34 @@ bb.o:                                             ; preds = %bb.h, %bb.m
           to label %bb.p unwind label %bb.n
 
 bb.p:                                             ; preds = %bb.b, %.body, %.body12
-  %.pn.pn = phi { ptr, i32 } [ %i.v, %.body ], [ %i.i, %bb.b ], [ %i.ag, %.body12 ]
+  %.pn.pn = phi { ptr, i32 } [ %i.v, %.body ], [ %i.i, %bb.b ], [ %i.ag, %.body12 ] ; 2 uses
   %.sroa.02.1 = phi i1 [ true, %.body ], [ true, %bb.b ], [ false, %.body12 ]
   invoke fastcc void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc3vec3VecNtNtCs2TChw36tfyQ_3syn4attr4MetaEECskI7BZH7s0SH_19iceoryx2_ffi_macros(ptr align 8 %i.d) #22
           to label %.thread unwind label %bb.n
 
-.thread:                                          ; preds = %bb.p, %bb.q
-  %.sroa.02.041 = phi i1 [ true, %bb.q ], [ %.sroa.02.1, %bb.p ]
-  %.pn.pn.pn40 = phi { ptr, i32 } [ %i.ap, %bb.q ], [ %.pn.pn, %bb.p ]
+.thread:                                          ; preds = %bb.p
   %i.an = load ptr, ptr %i.f, align 8
   %i.ao = icmp ne ptr %i.an, null
-  %or.cond = and i1 %.sroa.02.041, %i.ao
+  %or.cond = and i1 %.sroa.02.1, %i.ao
   br i1 %or.cond, label %bb.s, label %bb.r
 
 bb.q:                                             ; preds = %bb.a
   %i.ap = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke fastcc void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc3vec3VecTNtNtCs2TChw36tfyQ_3syn4attr4MetaNtNtB1d_5token5CommaEEECskI7BZH7s0SH_19iceoryx2_ffi_macros(ptr align 8 %1) #22
-          to label %.thread unwind label %bb.n
+          to label %..thread_crit_edge unwind label %bb.n
 
-bb.r:                                             ; preds = %bb.s, %.thread
-  resume { ptr, i32 } %.pn.pn.pn40
+..thread_crit_edge:                               ; preds = %bb.q
+  %2 = load ptr, ptr %i.f, align 8
+  %.not47 = icmp eq ptr %2, null
+  br i1 %.not47, label %bb.r, label %bb.s
 
-bb.s:                                             ; preds = %.thread
+bb.r:                                             ; preds = %..thread_crit_edge, %bb.s, %.thread
+  %.pn.pn.pn4045 = phi { ptr, i32 } [ %i.ap, %..thread_crit_edge ], [ %.pn.pn.pn4046, %bb.s ], [ %.pn.pn, %.thread ]
+  resume { ptr, i32 } %.pn.pn.pn4045
+
+bb.s:                                             ; preds = %..thread_crit_edge, %.thread
+  %.pn.pn.pn4046 = phi { ptr, i32 } [ %i.ap, %..thread_crit_edge ], [ %.pn.pn, %.thread ]
   invoke fastcc void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc5boxed3BoxNtNtCs2TChw36tfyQ_3syn4attr4MetaEECskI7BZH7s0SH_19iceoryx2_ffi_macros(ptr nonnull align 8 %i.f) #22
           to label %bb.r unwind label %bb.n
 }

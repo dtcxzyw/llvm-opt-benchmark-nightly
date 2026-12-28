@@ -205,13 +205,13 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %6, i8 0, i64 56, i1 false)
   %.idx.i = shl nsw i64 %i.c, 4                   ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 3 uses
   %i.f = icmp ne i64 %i.c, 3
   %i.g = icmp ne i64 %.0, 0
   %or.cond21.i = and i1 %i.g, %i.f
   br i1 %or.cond21.i, label %.lr.ph.preheader.i, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7prepareEm.exit
 
 .lr.ph.preheader.i:                               ; preds = %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.i = load i64, ptr %i.h, align 8, !tbaa !3115, !noalias !7759 ; 2 uses
   %.017.ptr.peel.i = getelementptr inbounds i8, ptr %i.e, i64 %.idx.i ; 2 uses
@@ -320,7 +320,7 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   %i.as = load i64, ptr %i.ar, align 8, !tbaa !3113 ; 5 uses
   %.idx.i10 = shl nsw i64 %i.as, 4                ; 2 uses
   %i.at = icmp ne i64 %i.as, 3
-  %i.au = icmp ne i64 %3, 0                       ; 2 uses
+  %i.au = icmp ne i64 %3, 0
   %i.av = and i1 %i.au, %i.at
   br i1 %i.av, label %.lr.ph.i14, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
 
@@ -381,7 +381,8 @@ bb.h:                                             ; preds = %.peel.next
 _ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit: ; preds = %bb.h, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12, %.thread.i
   %i.bo = phi i64 [ %i.bh, %.thread.i ], [ %i.as, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12 ], [ %i.bk, %bb.h ]
   %i.bp = icmp ne i32 %1, 0                       ; 2 uses
-  %or.cond.not = or i1 %i.bp, %i.au
+  %8 = icmp ne i64 %3, 0
+  %or.cond.not = or i1 %i.bp, %8
   br i1 %or.cond.not, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit.thread, %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
@@ -784,13 +785,13 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %6, i8 0, i64 56, i1 false)
   %.idx.i = shl nsw i64 %i.c, 4                   ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 3 uses
   %i.f = icmp ne i64 %i.c, 3
   %i.g = icmp ne i64 %.0, 0
   %or.cond21.i = and i1 %i.g, %i.f
   br i1 %or.cond21.i, label %.lr.ph.preheader.i, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7prepareEm.exit
 
 .lr.ph.preheader.i:                               ; preds = %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.i = load i64, ptr %i.h, align 8, !tbaa !3115, !noalias !7852 ; 2 uses
   %.017.ptr.peel.i = getelementptr inbounds i8, ptr %i.e, i64 %.idx.i ; 2 uses
@@ -898,7 +899,7 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   %i.ar = load i64, ptr %i.aq, align 8, !tbaa !3113 ; 5 uses
   %.idx.i10 = shl nsw i64 %i.ar, 4                ; 2 uses
   %i.as = icmp ne i64 %i.ar, 3
-  %i.at = icmp ne i64 %3, 0                       ; 2 uses
+  %i.at = icmp ne i64 %3, 0
   %i.au = and i1 %i.at, %i.as
   br i1 %i.au, label %.lr.ph.i14, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
 
@@ -959,7 +960,8 @@ bb.h:                                             ; preds = %.peel.next
 _ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit: ; preds = %bb.h, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12, %.thread.i
   %i.bn = phi i64 [ %i.bg, %.thread.i ], [ %i.ar, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12 ], [ %i.bj, %bb.h ]
   %i.bo = icmp ne i32 %1, 0                       ; 2 uses
-  %or.cond.not = or i1 %i.bo, %i.at
+  %8 = icmp ne i64 %3, 0
+  %or.cond.not = or i1 %i.bo, %8
   br i1 %or.cond.not, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit.thread, %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
@@ -1362,13 +1364,13 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7946)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %5, i8 0, i64 56, i1 false), !tbaa !380, !alias.scope !7946
   %.idx.i = shl nsw i64 %i.c, 4                   ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 3 uses
   %i.f = icmp ne i64 %i.c, 3
   %i.g = icmp ne i64 %.0, 0
   %or.cond21.i = and i1 %i.g, %i.f
   br i1 %or.cond21.i, label %.lr.ph.preheader.i, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7prepareEm.exit
 
 .lr.ph.preheader.i:                               ; preds = %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.i = load i64, ptr %i.h, align 8, !tbaa !3115, !noalias !7946 ; 2 uses
   %.017.ptr.peel.i = getelementptr inbounds i8, ptr %i.e, i64 %.idx.i ; 2 uses
@@ -1452,7 +1454,7 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   %i.ag = load i64, ptr %i.af, align 8, !tbaa !3113 ; 5 uses
   %.idx.i10 = shl nsw i64 %i.ag, 4                ; 2 uses
   %i.ah = icmp ne i64 %i.ag, 3
-  %i.ai = icmp ne i64 %3, 0                       ; 2 uses
+  %i.ai = icmp ne i64 %3, 0
   %i.aj = and i1 %i.ai, %i.ah
   br i1 %i.aj, label %.lr.ph.i14, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
 
@@ -1513,7 +1515,8 @@ bb.h:                                             ; preds = %.peel.next
 _ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit: ; preds = %bb.h, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12, %.thread.i
   %i.bc = phi i64 [ %i.av, %.thread.i ], [ %i.ag, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12 ], [ %i.ay, %bb.h ]
   %i.bd = icmp ne i32 %1, 0                       ; 2 uses
-  %or.cond.not = or i1 %i.bd, %i.ai
+  %7 = icmp ne i64 %3, 0
+  %or.cond.not = or i1 %i.bd, %7
   br i1 %or.cond.not, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit.thread, %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
@@ -1916,13 +1919,13 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8001)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %5, i8 0, i64 56, i1 false), !tbaa !380, !alias.scope !8001
   %.idx.i = shl nsw i64 %i.c, 4                   ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 3 uses
   %i.f = icmp ne i64 %i.c, 3
   %i.g = icmp ne i64 %.0, 0
   %or.cond21.i = and i1 %i.g, %i.f
   br i1 %or.cond21.i, label %.lr.ph.preheader.i, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7prepareEm.exit
 
 .lr.ph.preheader.i:                               ; preds = %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.i = load i64, ptr %i.h, align 8, !tbaa !3115, !noalias !8001 ; 2 uses
   %.017.ptr.peel.i = getelementptr inbounds i8, ptr %i.e, i64 %.idx.i ; 2 uses
@@ -2006,7 +2009,7 @@ _ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.ex
   %i.ag = load i64, ptr %i.af, align 8, !tbaa !3113 ; 5 uses
   %.idx.i10 = shl nsw i64 %i.ag, 4                ; 2 uses
   %i.ah = icmp ne i64 %i.ag, 3
-  %i.ai = icmp ne i64 %3, 0                       ; 2 uses
+  %i.ai = icmp ne i64 %3, 0
   %i.aj = and i1 %i.ai, %i.ah
   br i1 %i.aj, label %.lr.ph.i14, label %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit
 
@@ -2067,7 +2070,8 @@ bb.h:                                             ; preds = %.peel.next
 _ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit: ; preds = %bb.h, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12, %.thread.i
   %i.bc = phi i64 [ %i.av, %.thread.i ], [ %i.ag, %_ZSt9__advanceIPKN4asio12const_bufferElEvRT_T0_St26random_access_iterator_tag.exit.i12 ], [ %i.ay, %bb.h ]
   %i.bd = icmp ne i32 %1, 0                       ; 2 uses
-  %or.cond.not = or i1 %i.bd, %i.ai
+  %7 = icmp ne i64 %3, 0
+  %or.cond.not = or i1 %i.bd, %7
   br i1 %or.cond.not, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit.thread, %_ZN4asio6detail17consuming_buffersINS_12const_bufferESt5arrayIS2_Lm3EEPKS2_E7consumeEm.exit

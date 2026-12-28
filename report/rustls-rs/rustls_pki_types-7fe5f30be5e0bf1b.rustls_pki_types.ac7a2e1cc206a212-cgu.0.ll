@@ -204,7 +204,7 @@ bb.a:
   br i1 %or.cond, label %.loopexit, label %.outer
 
 .outer:                                           ; preds = %bb.a, %bb.l
-  %.sroa.032.0.ph = phi i64 [ %i.af, %bb.l ], [ 0, %bb.a ] ; 6 uses
+  %.sroa.032.0.ph = phi i64 [ %i.af, %bb.l ], [ 0, %bb.a ] ; 8 uses
   %i.b = icmp samesign ult i64 %.sroa.032.0.ph, %1
   br i1 %i.b, label %.lr.ph.preheader, label %.loopexit
 
@@ -231,19 +231,28 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.h = add nuw nsw i64 %.sroa.032.0.ph, 1       ; 2 uses
   %exitcond.peel.not.jt2 = icmp eq i64 %i.h, %1
-  br i1 %exitcond.peel.not.jt2, label %._crit_edge, label %.lr.ph.jt2
+  br i1 %exitcond.peel.not.jt2, label %._crit_edge.thr_comm67, label %.lr.ph.jt2
 
 bb.e:                                             ; preds = %.lr.ph.preheader, %bb.b
   %i.i = add nuw nsw i64 %.sroa.032.0.ph, 1       ; 2 uses
   %exitcond.peel.not.jt3 = icmp eq i64 %i.i, %1
-  br i1 %exitcond.peel.not.jt3, label %._crit_edge, label %.lr.ph.jt3
+  br i1 %exitcond.peel.not.jt3, label %._crit_edge.thr_comm67, label %.lr.ph.jt3
 
 .._crit_edge.loopexit_crit_edge:                  ; preds = %.backedge
-  br label %._crit_edge, !llvm.loop !213
+  br label %._crit_edge.thr_comm67, !llvm.loop !213
 
-._crit_edge:                                      ; preds = %bb.g, %bb.n, %bb.f, %.preheader, %.._crit_edge.loopexit_crit_edge, %bb.e, %bb.d, %bb.h, %.loopexit67
-  %.sroa.029.0.lcssa = phi i8 [ %.sroa.029.043.jt3, %bb.h ], [ %.sroa.029.1.jt3, %.loopexit67 ], [ 1, %.preheader ], [ 2, %bb.d ], [ 1, %bb.e ], [ 1, %bb.f ], [ 1, %.._crit_edge.loopexit_crit_edge ], [ 2, %bb.n ], [ 2, %bb.g ] ; 2 uses
-  %.sroa.014.0.lcssa = phi i64 [ %.sroa.014.044.jt3, %bb.h ], [ %1, %.loopexit67 ], [ %1, %.preheader ], [ %1, %bb.d ], [ %1, %bb.e ], [ %i.n, %bb.f ], [ %1, %.._crit_edge.loopexit_crit_edge ], [ %1, %bb.n ], [ %.sroa.014.044.jt2, %bb.g ] ; 3 uses
+._crit_edge.thr_comm67:                           ; preds = %bb.g, %bb.n, %bb.f, %.preheader, %.._crit_edge.loopexit_crit_edge, %bb.e, %bb.d
+  %.sroa.029.0.lcssa.ph = phi i8 [ 2, %bb.d ], [ 1, %.preheader ], [ 1, %bb.e ], [ 1, %bb.f ], [ 1, %.._crit_edge.loopexit_crit_edge ], [ 2, %bb.n ], [ 2, %bb.g ]
+  %.sroa.014.0.lcssa.ph = phi i64 [ %1, %bb.d ], [ %1, %.preheader ], [ %1, %bb.e ], [ %i.n, %bb.f ], [ %1, %.._crit_edge.loopexit_crit_edge ], [ %1, %bb.n ], [ %.sroa.014.044.jt2, %bb.g ] ; 3 uses
+  %2 = sub i64 %.sroa.014.0.lcssa.ph, %.sroa.032.0.ph
+  %3 = icmp eq i64 %.sroa.014.0.lcssa.ph, %.sroa.032.0.ph
+  %4 = icmp ugt i64 %2, 63
+  %or.cond768 = or i1 %3, %4
+  br i1 %or.cond768, label %.loopexit, label %bb.l
+
+._crit_edge:                                      ; preds = %bb.h, %.loopexit67
+  %.sroa.029.0.lcssa = phi i8 [ %.sroa.029.043.jt3, %bb.h ], [ %.sroa.029.1.jt3, %.loopexit67 ] ; 2 uses
+  %.sroa.014.0.lcssa = phi i64 [ %.sroa.014.044.jt3, %bb.h ], [ %1, %.loopexit67 ] ; 3 uses
   %i.j = sub i64 %.sroa.014.0.lcssa, %.sroa.032.0.ph
   %i.k = icmp eq i64 %.sroa.014.0.lcssa, %.sroa.032.0.ph
   %i.l = icmp ugt i64 %i.j, 63
@@ -289,7 +298,7 @@ bb.e:                                             ; preds = %.lr.ph.preheader, %
   %.sroa.014.04458.ph = phi i64 [ %.sroa.014.044.jt3, %.lr.ph.jt3 ], [ %.sroa.014.044.jt3, %bb.h ], [ %.sroa.014.044.jt2, %bb.g ], [ %.sroa.014.044.jt2, %.lr.ph.jt2 ]
   %i.ab = add nuw i64 %.sroa.014.04458.ph, 1      ; 2 uses
   %exitcond.not90 = icmp eq i64 %i.ab, %1
-  br i1 %exitcond.not90, label %._crit_edge, label %.lr.ph.lr.ph, !llvm.loop !213
+  br i1 %exitcond.not90, label %._crit_edge.thr_comm67, label %.lr.ph.lr.ph, !llvm.loop !213
 
 .lr.ph.lr.ph:                                     ; preds = %.preheader
   br label %.lr.ph, !llvm.loop !213
@@ -297,14 +306,14 @@ bb.e:                                             ; preds = %.lr.ph.preheader, %
 bb.f:                                             ; preds = %.lr.ph
   switch i8 %i.p, label %bb.i [
     i8 95, label %.backedge
-    i8 46, label %._crit_edge
+    i8 46, label %._crit_edge.thr_comm67
     i8 45, label %.loopexit67
   ]
 
 bb.g:                                             ; preds = %.lr.ph.jt2
   switch i8 %i.u, label %bb.j [
     i8 95, label %.preheader
-    i8 46, label %._crit_edge
+    i8 46, label %._crit_edge.thr_comm67
     i8 45, label %.loopexit67
   ]
 
@@ -330,23 +339,25 @@ bb.k:                                             ; preds = %bb.h
   %or.cond13.jt3 = icmp ult i8 %i.ae, 10
   br i1 %or.cond13.jt3, label %.loopexit67, label %.loopexit
 
-bb.l:                                             ; preds = %._crit_edge
-  %i.af = add i64 %.sroa.014.0.lcssa, 1           ; 2 uses
+bb.l:                                             ; preds = %._crit_edge.thr_comm67, %._crit_edge
+  %.sroa.014.0.lcssa71 = phi i64 [ %.sroa.014.0.lcssa.ph, %._crit_edge.thr_comm67 ], [ %.sroa.014.0.lcssa, %._crit_edge ]
+  %.sroa.029.0.lcssa70 = phi i8 [ %.sroa.029.0.lcssa.ph, %._crit_edge.thr_comm67 ], [ %.sroa.029.0.lcssa, %._crit_edge ]
+  %i.af = add i64 %.sroa.014.0.lcssa71, 1         ; 2 uses
   %.not = icmp ult i64 %i.af, %1
   br i1 %.not, label %.outer, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.ag = icmp eq i8 %.sroa.029.0.lcssa, 2
+  %i.ag = icmp eq i8 %.sroa.029.0.lcssa70, 2
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.b, %bb.b, %.outer, %._crit_edge, %bb.i, %bb.k, %bb.c, %bb.j, %bb.a, %bb.m
-  %.sroa.0.1 = phi i1 [ %i.ag, %bb.m ], [ true, %bb.a ], [ true, %bb.j ], [ true, %bb.c ], [ true, %bb.k ], [ true, %bb.i ], [ true, %._crit_edge ], [ true, %.outer ], [ true, %bb.b ], [ true, %bb.b ]
+.loopexit:                                        ; preds = %bb.b, %bb.b, %.outer, %._crit_edge, %._crit_edge.thr_comm67, %bb.i, %bb.k, %bb.c, %bb.j, %bb.a, %bb.m
+  %.sroa.0.1 = phi i1 [ %i.ag, %bb.m ], [ true, %bb.a ], [ true, %bb.j ], [ true, %bb.c ], [ true, %bb.k ], [ true, %bb.i ], [ true, %._crit_edge.thr_comm67 ], [ true, %._crit_edge ], [ true, %.outer ], [ true, %bb.b ], [ true, %bb.b ]
   ret i1 %.sroa.0.1
 
 bb.n:                                             ; preds = %bb.j
   %i.ah = add nuw i64 %.sroa.014.044.jt2, 1       ; 2 uses
   %exitcond.not.jt2 = icmp eq i64 %i.ah, %1
-  br i1 %exitcond.not.jt2, label %._crit_edge, label %.lr.ph.jt2, !llvm.loop !213
+  br i1 %exitcond.not.jt2, label %._crit_edge.thr_comm67, label %.lr.ph.jt2, !llvm.loop !213
 
 .loopexit67:                                      ; preds = %bb.g, %bb.f, %bb.i, %bb.k, %bb.h
   %.sroa.014.04462 = phi i64 [ %.sroa.014.044.jt3, %bb.k ], [ %i.n, %bb.f ], [ %.sroa.014.044.jt3, %bb.h ], [ %i.n, %bb.i ], [ %.sroa.014.044.jt2, %bb.g ]

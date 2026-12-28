@@ -204,7 +204,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit89: ; preds = %_ZN
 bb.ak:                                            ; preds = %.noexc91
   %i.ew = shl nsw i32 %i.ev, 3
   %i.ex = invoke noundef i32 @_Z13pure_rnd_uptojPK6FilterPKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(i32 noundef %i.ew, ptr noundef null, ptr noundef null)
-          to label %_ZN4Type19get_bitfield_lengthEi.exit unwind label %bb.ar ; 3 uses
+          to label %_ZN4Type19get_bitfield_lengthEi.exit unwind label %bb.ar ; 4 uses
 
 _ZN4Type19get_bitfield_lengthEi.exit:             ; preds = %bb.ak
   %i.ey = icmp eq i32 %5, 0
@@ -212,13 +212,17 @@ _ZN4Type19get_bitfield_lengthEi.exit:             ; preds = %bb.ak
 
 _ZN4Type19get_bitfield_lengthEi.exit.thread:      ; preds = %.noexc91
   %i.ez = icmp eq i32 %5, 0
-  br i1 %i.ez, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit, label %bb.al
+  br i1 %i.ez, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit, label %_ZN4Type19get_bitfield_lengthEi.exit.thread._crit_edge
 
-bb.al:                                            ; preds = %_ZN4Type19get_bitfield_lengthEi.exit.thread, %_ZN4Type19get_bitfield_lengthEi.exit
-  %.0.i90115 = phi i32 [ 0, %_ZN4Type19get_bitfield_lengthEi.exit.thread ], [ %i.ex, %_ZN4Type19get_bitfield_lengthEi.exit ] ; 2 uses
+_ZN4Type19get_bitfield_lengthEi.exit.thread._crit_edge: ; preds = %_ZN4Type19get_bitfield_lengthEi.exit.thread
+  %14 = load i8, ptr %6, align 1, !tbaa !109, !range !76, !noundef !77
+  %15 = trunc nuw i8 %14 to i1
+  br i1 %15, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit, label %bb.as
+
+bb.al:                                            ; preds = %_ZN4Type19get_bitfield_lengthEi.exit
   %i.fa = load i8, ptr %6, align 1, !tbaa !109, !range !76, !noundef !77
   %i.fb = trunc nuw i8 %i.fa to i1
-  %i.fc = icmp eq i32 %.0.i90115, 0
+  %i.fc = icmp eq i32 %i.ex, 0
   %or.cond = and i1 %i.fc, %i.fb
   br i1 %or.cond, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit, label %bb.as
 
@@ -281,8 +285,8 @@ bb.ar:                                            ; preds = %bb.ac, %bb.ad, %_ZN
           cleanup
   br label %bb.ay
 
-bb.as:                                            ; preds = %bb.am, %bb.al
-  %.0.i90117 = phi i32 [ %i.ex, %bb.am ], [ %.0.i90115, %bb.al ] ; 3 uses
+bb.as:                                            ; preds = %_ZN4Type19get_bitfield_lengthEi.exit.thread._crit_edge, %bb.am, %bb.al
+  %.0.i90117 = phi i32 [ %i.ex, %bb.am ], [ %i.ex, %bb.al ], [ 0, %_ZN4Type19get_bitfield_lengthEi.exit.thread._crit_edge ] ; 3 uses
   %i.fq = icmp eq i32 %.0.i90117, 0
   %i.fr = zext i1 %i.fq to i8
   store i8 %i.fr, ptr %6, align 1, !tbaa !109
@@ -353,8 +357,8 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
   store ptr %i.gm, ptr %i.fu, align 8, !tbaa !101
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
-_ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZN4Type19get_bitfield_lengthEi.exit.thread, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.at, %bb.am, %bb.al
-  %.032 = phi i1 [ false, %bb.am ], [ false, %bb.al ], [ true, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ true, %bb.at ], [ false, %_ZN4Type19get_bitfield_lengthEi.exit.thread ]
+_ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZN4Type19get_bitfield_lengthEi.exit.thread._crit_edge, %_ZN4Type19get_bitfield_lengthEi.exit.thread, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.at, %bb.am, %bb.al
+  %.032 = phi i1 [ false, %bb.am ], [ false, %bb.al ], [ true, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ true, %bb.at ], [ false, %_ZN4Type19get_bitfield_lengthEi.exit.thread ], [ false, %_ZN4Type19get_bitfield_lengthEi.exit.thread._crit_edge ]
   call void @_ZN12CVQualifiersD1Ev(ptr noundef nonnull align 8 dead_on_return(96) dereferenceable(96) %12) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #27
   %i.gn = load ptr, ptr @_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE, align 8 ; 4 uses

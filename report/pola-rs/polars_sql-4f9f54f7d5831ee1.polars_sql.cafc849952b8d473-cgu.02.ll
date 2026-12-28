@@ -202,19 +202,20 @@ bb.p:                                             ; preds = %bb.m
   %i.bs = getelementptr inbounds nuw i8, ptr %3, i64 16, !dbg !27112
   %i.bt = load i8, ptr %i.bs, align 8, !dbg !27112, !range !1460, !noundef !1417
   %i.bu = trunc nuw i8 %i.bt to i1, !dbg !27101
-  br i1 %i.bu, label %bb.r, label %.thread122, !dbg !27101
+  %6 = xor i1 %4, %i.bu, !dbg !27101
+  br i1 %6, label %bb.cn, label %bb.cm, !dbg !27101
 
 bb.q:                                             ; preds = %.split121, %bb.p
   %.sroa.05.0119 = phi i1 [ %i.bj, %.split121 ], [ %i.br, %bb.p ]
   br i1 %.sroa.05.0119, label %.thread122, label %.thread124, !dbg !27113
 
-bb.r:                                             ; preds = %.split121, %.split, %bb.p
-  %.sroa.05.0120 = phi i1 [ false, %.split ], [ %i.br, %bb.p ], [ %i.bj, %.split121 ]
+bb.r:                                             ; preds = %.split121, %bb.p
+  %.sroa.05.0120 = phi i1 [ %i.bj, %.split121 ], [ %i.br, %bb.p ]
   %.not = xor i1 %4, true, !dbg !27114
   %or.cond3 = or i1 %.sroa.05.0120, %.not, !dbg !27114
   br i1 %or.cond3, label %bb.cn, label %bb.cm, !dbg !27114
 
-.thread122:                                       ; preds = %.split, %bb.q
+.thread122:                                       ; preds = %bb.q
   br i1 %4, label %bb.cn, label %bb.cm, !dbg !27115
 
 bb.s:                                             ; preds = %bb.an
@@ -617,14 +618,14 @@ bb.cl:                                            ; preds = %bb.ay, %.thread144,
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecRNtNtCsaRr8xKSRVhT_9sqlparser3ast4ExprEECshquuC4dCYVj_10polars_sql(ptr noalias noundef align 8 dereferenceable(24) %i.x) #41
           to label %.body unwind label %bb.ce, !dbg !27267
 
-bb.cm:                                            ; preds = %bb.r, %.thread122
+bb.cm:                                            ; preds = %.split, %bb.r, %.thread122
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z), !dbg !27298
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !dbg !27298
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(384) %i.y, ptr noundef nonnull align 16 dereferenceable(384) %2, i64 384, i1 false), !dbg !27298
   invoke void @_RNvMs1_NtCs7Ga9Brpi21q_11polars_lazy5frameNtB5_9LazyFrame5clear(ptr noalias noundef nonnull sret([384 x i8]) align 16 captures(address) dereferenceable(384) %i.z, ptr noalias noundef nonnull align 16 captures(address) dereferenceable(384) %i.y)
           to label %bb.co unwind label %bb.o, !dbg !27299
 
-bb.cn:                                            ; preds = %.thread122, %bb.r
+bb.cn:                                            ; preds = %.split, %.thread122, %bb.r
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(384) %0, ptr noundef nonnull align 16 dereferenceable(384) %2, i64 384, i1 false), !dbg !27300
   br label %bb.cp, !dbg !27301
 

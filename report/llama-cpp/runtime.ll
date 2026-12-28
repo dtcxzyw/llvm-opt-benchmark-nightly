@@ -205,26 +205,29 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.y = tail call ptr @__dynamic_cast(ptr nonnull %i.w, ptr nonnull @_ZTIN5jinja7value_tE, ptr nonnull @_ZTIN5jinja14value_string_tE, i64 0) #31
   %i.z = icmp ne ptr %i.y, null
-  %i.aa = and i1 %i.v, %i.z
-  br label %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit
+  %i.aa = and i1 %i.v, %i.z                       ; 2 uses
+  %4 = load ptr, ptr %.8.val, align 8, !tbaa !80  ; 2 uses
+  %5 = icmp eq ptr %4, null
+  br i1 %5, label %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit._ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19_crit_edge, label %.split
 
-_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit: ; preds = %bb.e, %bb.f
-  %or.cond3 = phi i1 [ %i.aa, %bb.f ], [ false, %bb.e ] ; 2 uses
+_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit: ; preds = %bb.e
   %i.ab = load ptr, ptr %.8.val, align 8, !tbaa !80 ; 2 uses
   %i.ac = icmp eq ptr %i.ab, null
-  br i1 %i.ac, label %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19, label %.split
+  br i1 %i.ac, label %bb.ah, label %.split
 
-.split:                                           ; preds = %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit
-  %i.ad = tail call ptr @__dynamic_cast(ptr nonnull %i.ab, ptr nonnull @_ZTIN5jinja7value_tE, ptr nonnull @_ZTIN5jinja14value_string_tE, i64 0) #31
+_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit._ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19_crit_edge: ; preds = %bb.f
+  br i1 %i.aa, label %bb.g, label %bb.ah
+
+.split:                                           ; preds = %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit, %bb.f
+  %6 = phi ptr [ %i.ab, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit ], [ %4, %bb.f ]
+  %or.cond3329 = phi i1 [ false, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit ], [ %i.aa, %bb.f ]
+  %i.ad = tail call ptr @__dynamic_cast(ptr nonnull %6, ptr nonnull @_ZTIN5jinja7value_tE, ptr nonnull @_ZTIN5jinja14value_string_tE, i64 0) #31
   %i.ae = icmp ne ptr %i.ad, null
   %i.af = and i1 %i.k, %i.ae
-  %i.ag = or i1 %or.cond3, %i.af
+  %i.ag = or i1 %or.cond3329, %i.af
   br i1 %i.ag, label %bb.g, label %bb.ah
 
-_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19: ; preds = %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit
-  br i1 %or.cond3, label %bb.g, label %bb.ah
-
-bb.g:                                             ; preds = %.split, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19
+bb.g:                                             ; preds = %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit._ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19_crit_edge, %.split
   %i.ah = load i8, ptr @g_jinja_debug, align 1, !tbaa !44, !range !89, !noundef !90
   %i.ai = trunc nuw i8 %i.ah to i1
   br i1 %i.ai, label %bb.h, label %bb.i
@@ -581,9 +584,9 @@ bb.ag:                                            ; preds = %.body, %bb.ad
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #31
   resume { ptr, i32 } %.pn.pn
 
-bb.ah:                                            ; preds = %.split, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19, %_ZN5jinja6stringD2Ev.exit50
-  %or.cond25 = phi i1 [ false, %.split ], [ false, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19 ], [ true, %_ZN5jinja6stringD2Ev.exit50 ]
-  ret i1 %or.cond25
+bb.ah:                                            ; preds = %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit._ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19_crit_edge, %.split, %_ZN5jinja6stringD2Ev.exit50
+  %.015 = phi i1 [ true, %_ZN5jinja6stringD2Ev.exit50 ], [ false, %.split ], [ false, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit._ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit19_crit_edge ], [ false, %_ZN5jinja6is_valISt10shared_ptrINS_14value_string_tEEEEbRKS1_INS_7value_tEE.exit ]
+  ret i1 %.015
 }
 
 ; Function Attrs: inlinehint mustprogress uwtable

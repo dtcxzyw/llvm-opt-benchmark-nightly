@@ -205,8 +205,8 @@ bb.a:
   %.not = icmp eq i64 %i.p, -9223372036854775808, !dbg !262894 ; 2 uses
   br i1 %.not, label %bb.l, label %bb.c, !dbg !262895
 
-.body:                                            ; preds = %bb.r, %bb.n, %bb.b
-  %.pn = phi { ptr, i32 } [ %i.an, %bb.n ], [ %i.s, %bb.b ], [ %i.aq, %bb.r ] ; 2 uses
+.body:                                            ; preds = %bb.r, %bb.b
+  %.pn = phi { ptr, i32 } [ %i.s, %bb.b ], [ %i.aq, %bb.r ] ; 2 uses
   %i.q = load i64, ptr %2, align 8, !dbg !262896, !range !4570, !noundef !4357
   %i.r = icmp ne i64 %i.q, -9223372036854775808, !dbg !262896
   %or.cond = and i1 %.not, %i.r, !dbg !262896
@@ -334,9 +334,9 @@ bb.m:                                             ; preds = %.noexc
 
 bb.n:                                             ; preds = %_RINvMs6_NtCs7tGzs63DEEy_9hashbrown3rawINtB6_8RawTableTReuEE7reserveNCINvNtB8_3map11make_hasherBQ_uNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateE0ECseeLknQCOKOd_13polars_python.exit.i.i25, %bb.o
   %i.an = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RINvMsa_NtCs7tGzs63DEEy_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTReuENtNtNtNtCs1Fl50FUbMSA_14allocator_api26stable5alloc6global6GlobalECseeLknQCOKOd_13polars_python(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.a, ptr noalias noundef nonnull readonly captures(address, read_provenance) %.sroa.4.0..sroa_idx.i22, i64 noundef 16, i64 noundef 16)
-          to label %.body unwind label %bb.p, !dbg !262933, !noalias !262881
+          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCs7tGzs63DEEy_9hashbrown3set7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEECseeLknQCOKOd_13polars_python.exit.i unwind label %bb.p, !dbg !262933, !noalias !262881
 
 .noexc26:                                         ; preds = %bb.m, %.noexc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) @212, i64 32, i1 false), !dbg !262934, !noalias !262881
@@ -358,6 +358,11 @@ bb.p:                                             ; preds = %bb.n
           filter [0 x ptr] zeroinitializer        ; 0 uses
   call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #52, !dbg !262939, !noalias !262881
   unreachable, !dbg !262939
+
+_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCs7tGzs63DEEy_9hashbrown3set7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEECseeLknQCOKOd_13polars_python.exit.i: ; preds = %bb.n
+  %7 = load i64, ptr %2, align 8, !dbg !262896, !range !4570, !noundef !4357
+  %.not41 = icmp eq i64 %7, -9223372036854775808, !dbg !262896
+  br i1 %.not41, label %.body.thread, label %bb.w, !dbg !262896
 
 _RINvXs9_NtCs7tGzs63DEEy_9hashbrown3setINtB6_7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEINtNtNtNtCscgRAwXFJnXP_4core4iter6traits7collect12FromIteratorBO_E9from_iterINtNtNtB1K_8adapters3map3MapINtNtNtB1M_5slice4iter4IterNtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6ColumnENCNvYNtNtB3O_9dataframe9DataFrameNtNtCsePnBjWcsLF5_10polars_ops5frame12DataFrameOps11__to_dummies0EECseeLknQCOKOd_13polars_python.exit: ; preds = %_RINvMs6_NtCs7tGzs63DEEy_9hashbrown3rawINtB6_8RawTableTReuEE7reserveNCINvNtB8_3map11make_hasherBQ_uNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateE0ECseeLknQCOKOd_13polars_python.exit.i.i25
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.i, ptr noundef nonnull align 8 dereferenceable(40) %i.a, i64 40, i1 false), !dbg !262940
@@ -428,11 +433,12 @@ bb.v:                                             ; preds = %bb.r, %bb.w
   call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #52, !dbg !262960
   unreachable, !dbg !262960
 
-.body.thread:                                     ; preds = %bb.k, %.body.i, %bb.w, %.body
-  %.pn38 = phi { ptr, i32 } [ %.pn, %.body ], [ %.pn, %bb.w ], [ %i.ae, %bb.k ], [ %eh.lpad-body.i, %.body.i ]
+.body.thread:                                     ; preds = %bb.k, %.body.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCs7tGzs63DEEy_9hashbrown3set7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEECseeLknQCOKOd_13polars_python.exit.i, %bb.w, %.body
+  %.pn38 = phi { ptr, i32 } [ %i.an, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCs7tGzs63DEEy_9hashbrown3set7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEECseeLknQCOKOd_13polars_python.exit.i ], [ %.pn40, %bb.w ], [ %.pn, %.body ], [ %i.ae, %bb.k ], [ %eh.lpad-body.i, %.body.i ]
   resume { ptr, i32 } %.pn38, !dbg !262960
 
-bb.w:                                             ; preds = %.body
+bb.w:                                             ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCs7tGzs63DEEy_9hashbrown3set7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEECseeLknQCOKOd_13polars_python.exit.i, %.body
+  %.pn40 = phi { ptr, i32 } [ %i.an, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCs7tGzs63DEEy_9hashbrown3set7HashSetReNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEECseeLknQCOKOd_13polars_python.exit.i ], [ %.pn, %.body ]
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecReEECseeLknQCOKOd_13polars_python(ptr noalias noundef align 8 dereferenceable(24) %2) #50
           to label %.body.thread unwind label %bb.v, !dbg !262896
 }

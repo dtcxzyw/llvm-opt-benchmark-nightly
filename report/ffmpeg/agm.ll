@@ -205,7 +205,7 @@ bb.bf:                                            ; preds = %bb.be
   store i32 %i.ts, ptr %i.tr, align 4, !tbaa !44
   %i.tz = load ptr, ptr %i.x, align 16, !tbaa !46 ; 5 uses
   %i.ua = load ptr, ptr %i.n, align 8, !tbaa !49  ; 3 uses
-  %i.ub = ptrtoint ptr %i.tz to i64               ; 6 uses
+  %i.ub = ptrtoint ptr %i.tz to i64               ; 7 uses
   %i.uc = ptrtoint ptr %i.ua to i64
   %i.ud = sub i64 %i.ub, %i.uc
   %i.ue = icmp slt i64 %i.ud, 4
@@ -217,19 +217,23 @@ bytestream2_get_le32.exit191.thread:              ; preds = %bb.bf
   br label %.preheader
 
 bytestream2_get_le32.exit191:                     ; preds = %bb.bf
-  %i.ug = getelementptr inbounds nuw i8, ptr %i.ua, i64 4 ; 2 uses
+  %i.ug = getelementptr inbounds nuw i8, ptr %i.ua, i64 4 ; 3 uses
   store ptr %i.ug, ptr %i.n, align 8, !tbaa !47
   %i.uh = load i32, ptr %i.ua, align 1, !tbaa !48 ; 2 uses
   %i.ui = getelementptr inbounds nuw i8, ptr %i.l, i64 72
   store i32 %i.uh, ptr %i.ui, align 8, !tbaa !63
   %or.cond187 = icmp ugt i32 %i.uh, 100
-  br i1 %or.cond187, label %bb.cd, label %.preheader
+  br i1 %or.cond187, label %bb.cd, label %bytestream2_get_le32.exit191..preheader_crit_edge
 
-.preheader:                                       ; preds = %bytestream2_get_le32.exit191.thread, %bytestream2_get_le32.exit191
-  %.promoted252 = phi ptr [ %i.tz, %bytestream2_get_le32.exit191.thread ], [ %i.ug, %bytestream2_get_le32.exit191 ] ; 3 uses
+bytestream2_get_le32.exit191..preheader_crit_edge: ; preds = %bytestream2_get_le32.exit191
+  %.pre227 = ptrtoint ptr %i.ug to i64
+  br label %.preheader
+
+.preheader:                                       ; preds = %bytestream2_get_le32.exit191..preheader_crit_edge, %bytestream2_get_le32.exit191.thread
+  %.pre-phi228 = phi i64 [ %.pre227, %bytestream2_get_le32.exit191..preheader_crit_edge ], [ %i.ub, %bytestream2_get_le32.exit191.thread ]
+  %.promoted252 = phi ptr [ %i.ug, %bytestream2_get_le32.exit191..preheader_crit_edge ], [ %i.tz, %bytestream2_get_le32.exit191.thread ] ; 2 uses
   %i.uj = getelementptr inbounds nuw i8, ptr %i.l, i64 84
-  %5 = ptrtoint ptr %.promoted252 to i64
-  %i.uk = sub i64 %i.ub, %5
+  %i.uk = sub i64 %i.ub, %.pre-phi228
   %i.ul = icmp slt i64 %i.uk, 4
   br i1 %i.ul, label %bytestream2_get_le32.exit, label %bb.bg
 

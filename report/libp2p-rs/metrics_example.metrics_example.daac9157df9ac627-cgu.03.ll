@@ -205,7 +205,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax, %bb.
   %.sroa.549.sroa.3.1 = phi ptr [ %.sroa.549.sroa.3.2, %bb.bp ], [ null, %bb.ax ], [ %i.el, %bb.ay ]
   %.sroa.549.sroa.4.1 = phi i64 [ %.sroa.549.sroa.4.2, %bb.bp ], [ undef, %bb.ax ], [ %i.en, %bb.ay ]
   %i.eo = phi i64 [ %.sroa.037.0.copyload39, %bb.bp ], [ %.sroa.037.0, %bb.ax ], [ %.sroa.037.0, %bb.ay ] ; 2 uses
-  %i.ep = phi <2 x i64> [ %i.fp, %bb.bp ], [ <i64 -1, i64 1>, %bb.ax ], [ <i64 7, i64 1>, %bb.ay ] ; 3 uses
+  %i.ep = phi <2 x i64> [ %i.fp, %bb.bp ], [ <i64 -1, i64 1>, %bb.ax ], [ <i64 7, i64 1>, %bb.ay ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
   store <2 x i64> %i.ep, ptr %i.z, align 16
   %.sroa.549.sroa.3.0..sroa.549.0..sroa_idx50.sroa_idx = getelementptr inbounds nuw i8, ptr %i.z, i64 16
@@ -271,10 +271,10 @@ bb.bg:                                            ; preds = %bb.bj, %bb.bf
   %.not161 = icmp eq ptr %i.fb, null
   br i1 %.not161, label %bb.bp, label %bb.bk
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCskSsi02DWvps_13opentelemetry6common5ValueEECsiLZOIpitoQl_15metrics_example.exit: ; preds = %.body203, %bb.cp, %bb.cf, %bb.bq, %bb.br, %.body218, %bb.bi
-  %.pn171 = phi { ptr, i32 } [ %i.fe, %bb.bi ], [ %.pn169, %.body218 ], [ %i.fq, %bb.bq ], [ %i.fq, %bb.br ], [ %eh.lpad-body204, %.body203 ], [ %eh.lpad-body204, %bb.cp ], [ %i.gp, %bb.cf ] ; 2 uses
-  %.sroa.072.3 = phi i8 [ %.sroa.072.4, %bb.bi ], [ %.sroa.072.5, %.body218 ], [ 1, %bb.bq ], [ 1, %bb.br ], [ 1, %.body203 ], [ 1, %bb.cp ], [ 1, %bb.cf ] ; 2 uses
-  %.sroa.070.3 = phi i8 [ %.sroa.070.4, %bb.bi ], [ %.sroa.070.5, %.body218 ], [ 1, %bb.bq ], [ 1, %bb.br ], [ 1, %.body203 ], [ 1, %bb.cp ], [ 1, %bb.cf ] ; 2 uses
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCskSsi02DWvps_13opentelemetry6common5ValueEECsiLZOIpitoQl_15metrics_example.exit: ; preds = %.body203, %bb.cp, %bb.cf, %.split, %bb.bq, %bb.br, %.body218, %bb.bi
+  %.pn171 = phi { ptr, i32 } [ %i.fe, %bb.bi ], [ %.pn169, %.body218 ], [ %i.gc, %.split ], [ %i.fq, %bb.bq ], [ %i.fq, %bb.br ], [ %i.gp, %bb.cf ], [ %eh.lpad-body204313, %bb.cp ], [ %eh.lpad-body204, %.body203 ] ; 2 uses
+  %.sroa.072.3 = phi i8 [ %.sroa.072.4, %bb.bi ], [ %.sroa.072.5, %.body218 ], [ 1, %.split ], [ 1, %bb.bq ], [ 1, %bb.br ], [ 1, %bb.cf ], [ 1, %bb.cp ], [ 1, %.body203 ] ; 2 uses
+  %.sroa.070.3 = phi i8 [ %.sroa.070.4, %bb.bi ], [ %.sroa.070.5, %.body218 ], [ 1, %.split ], [ 1, %bb.bq ], [ 1, %bb.br ], [ 1, %bb.cf ], [ 1, %bb.cp ], [ 1, %.body203 ] ; 2 uses
   %i.fc = atomicrmw add ptr %storemerge, i64 -1 release, align 8, !noalias !4211
   %i.fd = icmp eq i64 %i.fc, 1
   br i1 %i.fd, label %bb.bh, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshEYSjulKtIJ_18tracing_subscriber8registry10extensions10ExtensionsECsiLZOIpitoQl_15metrics_example.exit
@@ -402,9 +402,9 @@ bb.bv:                                            ; preds = %bb.ci, %bb.cb, %bb.
           cleanup
   br label %.body203
 
-.body203:                                         ; preds = %bb.cm, %bb.by, %bb.bv
-  %.sroa.077.0.lpad-body = phi i1 [ %.sroa.077.0, %bb.bv ], [ true, %bb.by ], [ %.not163, %bb.cm ]
-  %eh.lpad-body204 = phi { ptr, i32 } [ %i.fv, %bb.bv ], [ %i.gc, %bb.by ], [ %i.hc, %bb.cm ] ; 2 uses
+.body203:                                         ; preds = %bb.cm, %bb.bv
+  %.sroa.077.0.lpad-body = phi i1 [ %.sroa.077.0, %bb.bv ], [ %.not163, %bb.cm ]
+  %eh.lpad-body204 = phi { ptr, i32 } [ %i.fv, %bb.bv ], [ %i.hc, %bb.cm ] ; 2 uses
   %i.fw = extractelement <2 x i64> %i.ep, i64 0
   %i.fx = icmp ne i64 %i.fw, -1
   %or.cond = and i1 %.sroa.077.0.lpad-body, %i.fx
@@ -423,15 +423,20 @@ bb.bx:                                            ; preds = %bb.bw
 
 bb.by:                                            ; preds = %bb.bx
   %i.gc = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCskSsi02DWvps_13opentelemetry6common8KeyValueECsiLZOIpitoQl_15metrics_example(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.w) #38
-          to label %.body203 unwind label %bb.bz
+          to label %.split unwind label %bb.bz
 
 bb.bz:                                            ; preds = %bb.by
   %i.gd = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
   call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #35
   unreachable
+
+.split:                                           ; preds = %bb.by
+  %4 = extractelement <2 x i64> %i.ep, i64 0
+  %.not330 = icmp eq i64 %4, -1
+  br i1 %.not330, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCskSsi02DWvps_13opentelemetry6common5ValueEECsiLZOIpitoQl_15metrics_example.exit, label %bb.cp
 
 bb.ca:                                            ; preds = %bb.bx, %bb.bw
   %i.ge = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
@@ -536,7 +541,8 @@ bb.co:                                            ; preds = %bb.cl, %bb.ck
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t)
   br label %bb.cj
 
-bb.cp:                                            ; preds = %.body203
+bb.cp:                                            ; preds = %.split, %.body203
+  %eh.lpad-body204313 = phi { ptr, i32 } [ %i.gc, %.split ], [ %eh.lpad-body204, %.body203 ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCskSsi02DWvps_13opentelemetry6common5ValueECsiLZOIpitoQl_15metrics_example(ptr noalias nofree noundef align 8 dereferenceable(32) %i.z) #38
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCskSsi02DWvps_13opentelemetry6common5ValueEECsiLZOIpitoQl_15metrics_example.exit unwind label %bb.cq
 

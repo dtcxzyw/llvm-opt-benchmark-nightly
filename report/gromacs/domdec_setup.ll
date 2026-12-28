@@ -205,7 +205,11 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = sub nsw i32 %0, %2                       ; 3 uses
   %i.c = icmp sgt i32 %2, %i.b
-  br i1 %i.c, label %bb.c, label %bb.f
+  br i1 %i.c, label %bb.c, label %._crit_edge._crit_edge
+
+._crit_edge._crit_edge:                           ; preds = %bb.b
+  %12 = tail call noundef zeroext i1 @_ZNK3gmx25SeparatePmeRanksPermitted22permitSeparatePmeRanksEv(ptr noundef nonnull align 8 dereferenceable(32) %3)
+  br i1 %12, label %bb.p, label %bb.k
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
@@ -223,8 +227,7 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #19
   br label %common.resume
 
-bb.f:                                             ; preds = %bb.b, %bb.a
-  %.040 = phi i32 [ %i.b, %bb.b ], [ %0, %bb.a ]  ; 5 uses
+bb.f:                                             ; preds = %bb.a
   %.not = xor i1 %1, true
   %or.cond3 = and i1 %i.a, %.not
   br i1 %or.cond3, label %bb.g, label %bb.j
@@ -251,7 +254,7 @@ bb.j:                                             ; preds = %bb.f
   %or.cond6 = and i1 %i.a, %.not4
   br i1 %or.cond6, label %bb.k, label %bb.p
 
-bb.k:                                             ; preds = %bb.j
+bb.k:                                             ; preds = %._crit_edge._crit_edge, %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
   call void @_ZNSt10filesystem7__cxx114pathC2IA68_cS1_EERKT_NS1_6formatE(ptr noundef nonnull align 8 dereferenceable(40) %9, ptr noundef nonnull align 1 dereferenceable(68) @.str, i8 noundef zeroext 2)
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
@@ -292,8 +295,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.o,
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
   br label %common.resume
 
-bb.p:                                             ; preds = %bb.j
-  %i.o = icmp sgt i32 %.040, 12
+bb.p:                                             ; preds = %._crit_edge._crit_edge, %bb.j
+  %.0405053 = phi i32 [ %i.b, %._crit_edge._crit_edge ], [ %0, %bb.j ] ; 5 uses
+  %i.o = icmp sgt i32 %.0405053, 12
   %or.cond8 = and i1 %4, %i.o
   br i1 %or.cond8, label %bb.q, label %bb.aa
 
@@ -302,7 +306,7 @@ bb.q:                                             ; preds = %bb.p
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !131
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !131
-  invoke fastcc void @_ZL9factorizeiPSt6vectorIiSaIiEES2_(i32 noundef range(i32 13, -2147483648) %.040, ptr noundef %5, ptr noundef %6)
+  invoke fastcc void @_ZL9factorizeiPSt6vectorIiSaIiEES2_(i32 noundef range(i32 13, -2147483648) %.0405053, ptr noundef %5, ptr noundef %6)
           to label %bb.r unwind label %bb.u
 
 bb.r:                                             ; preds = %bb.q
@@ -381,7 +385,7 @@ _ZL15largest_divisori.exit:                       ; preds = %_ZNSt6vectorIiSaIiE
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   %i.as = mul nsw i32 %i.s, %i.s
   %i.at = mul nsw i32 %i.as, %i.s
-  %i.au = mul nuw nsw i32 %.040, %.040
+  %i.au = mul nuw nsw i32 %.0405053, %.0405053
   %i.av = icmp sgt i32 %i.at, %i.au
   %i.aw = icmp sgt i32 %i.s, 7
   %or.cond10 = and i1 %i.aw, %i.av
@@ -390,7 +394,7 @@ _ZL15largest_divisori.exit:                       ; preds = %_ZNSt6vectorIiSaIiE
 bb.x:                                             ; preds = %_ZL15largest_divisori.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
   call void @_ZNSt10filesystem7__cxx114pathC2IA68_cS1_EERKT_NS1_6formatE(ptr noundef nonnull align 8 dereferenceable(40) %11, ptr noundef nonnull align 1 dereferenceable(68) @.str, i8 noundef zeroext 2)
-  invoke void (i32, ptr, i32, ptr, ...) @_Z9gmx_fataliRKNSt10filesystem7__cxx114pathEiPKcz(i32 noundef 0, ptr noundef nonnull align 8 dereferenceable(40) %11, i32 noundef 858, ptr noundef nonnull @.str.12, i32 noundef %.040, i32 noundef %i.s) #20
+  invoke void (i32, ptr, i32, ptr, ...) @_Z9gmx_fataliRKNSt10filesystem7__cxx114pathEiPKcz(i32 noundef 0, ptr noundef nonnull align 8 dereferenceable(40) %11, i32 noundef 858, ptr noundef nonnull @.str.12, i32 noundef %.0405053, i32 noundef %i.s) #20
           to label %bb.y unwind label %bb.z
 
 bb.y:                                             ; preds = %bb.x

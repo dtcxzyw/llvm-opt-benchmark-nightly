@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %.lr.ph60, %bb.r
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %18, i8 0, i64 40, i1 false)
   %i.fp = load ptr, ptr %i.fn, align 8, !tbaa !99
   %i.fq = call i32 @string_list_split_in_place_f(ptr noundef nonnull %18, ptr noundef %i.fp, ptr noundef nonnull @.str.32, i32 noundef -1, i32 noundef 1) #13 ; 0 uses
-  %i.fr = load i64, ptr %i.fo, align 8, !tbaa !32 ; 3 uses
+  %i.fr = load i64, ptr %i.fo, align 8, !tbaa !32 ; 4 uses
   %i.fs = icmp ult i64 %i.fr, 2
   br i1 %i.fs, label %bb.m, label %sub_0
 
@@ -220,19 +220,19 @@ sub_0:                                            ; preds = %bb.l
   %i.fx = load ptr, ptr %i.fw, align 8, !tbaa !35 ; 4 uses
   %i.fy = load i8, ptr %i.fx, align 1
   %.not63 = icmp eq i8 %i.fy, 45
-  br i1 %.not63, label %sub_1, label %.thread
+  br i1 %.not63, label %sub_1, label %.thread.thr_comm
 
 sub_1:                                            ; preds = %sub_0
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fx, i64 1
   %i.ga = load i8, ptr %i.fz, align 1
   %.not64 = icmp eq i8 %i.ga, 45
-  br i1 %.not64, label %.tail, label %.thread
+  br i1 %.not64, label %.tail, label %.thread.thr_comm
 
 .tail:                                            ; preds = %sub_1
   %i.gb = getelementptr inbounds nuw i8, ptr %i.fx, i64 2
   %i.gc = load i8, ptr %i.gb, align 1
   %i.gd = icmp eq i8 %i.gc, 0
-  br i1 %i.gd, label %bb.n, label %.thread
+  br i1 %i.gd, label %bb.n, label %.thread.thr_comm
 
 bb.n:                                             ; preds = %.tail
   %i.ge = load ptr, ptr %i.fv, align 8, !tbaa !35 ; 3 uses
@@ -249,19 +249,22 @@ bb.o:                                             ; preds = %bb.n
   %i.gl = call fastcc i32 @real_merge(ptr noundef %14, ptr noundef nonnull %i.ge, ptr noundef %i.gi, ptr noundef %i.gk, ptr noundef %2) ; 0 uses
   br label %bb.r
 
-.thread:                                          ; preds = %sub_1, %sub_0, %.tail, %bb.n
-  %.053 = phi ptr [ %i.ge, %bb.n ], [ null, %.tail ], [ null, %sub_0 ], [ null, %sub_1 ]
-  %i.gm = icmp eq ptr %.053, null
+.thread.thr_comm:                                 ; preds = %sub_1, %sub_0, %.tail
+  %19 = icmp eq i64 %i.fr, 2
+  br i1 %19, label %bb.p, label %bb.q
+
+.thread:                                          ; preds = %bb.n
+  %i.gm = icmp eq ptr %i.ge, null
   %i.gn = icmp eq i64 %i.fr, 2
   %or.cond11 = and i1 %i.gn, %i.gm
   br i1 %or.cond11, label %bb.p, label %bb.q
 
-bb.p:                                             ; preds = %.thread
+bb.p:                                             ; preds = %.thread.thr_comm, %.thread
   %i.go = load ptr, ptr %i.fv, align 8, !tbaa !35
   %i.gp = call fastcc i32 @real_merge(ptr noundef %14, ptr noundef null, ptr noundef %i.go, ptr noundef nonnull %i.fx, ptr noundef %2) ; 0 uses
   br label %bb.r
 
-bb.q:                                             ; preds = %.thread
+bb.q:                                             ; preds = %.thread.thr_comm, %.thread
   %i.gq = call fastcc ptr @_(ptr noundef nonnull @.str.33)
   %i.gr = load ptr, ptr %i.fn, align 8, !tbaa !99
   call void (ptr, ...) @die(ptr noundef %i.gq, ptr noundef %i.gr) #14

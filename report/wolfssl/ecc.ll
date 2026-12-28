@@ -204,9 +204,9 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.ad = load ptr, ptr %i.v, align 8, !tbaa !23
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 2080
-  %i.af = call i32 @sp_copy(ptr noundef nonnull %i.q, ptr noundef nonnull %i.ae) #15 ; 2 uses
+  %i.af = call i32 @sp_copy(ptr noundef nonnull %i.q, ptr noundef nonnull %i.ae) #15 ; 3 uses
   %i.ag = icmp eq i32 %i.af, 0
-  %i.ah = icmp ne ptr %7, null                    ; 2 uses
+  %i.ah = icmp ne ptr %7, null                    ; 3 uses
   %or.cond = and i1 %i.ah, %i.ag
   br i1 %or.cond, label %bb.h, label %bb.i
 
@@ -214,24 +214,25 @@ bb.h:                                             ; preds = %bb.g
   %i.ai = load ptr, ptr %3, align 8, !tbaa !23
   %i.aj = load ptr, ptr %i.e, align 8, !tbaa !23  ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 1040
-  %i.al = call fastcc i32 @wc_ecc_gen_z(ptr noundef %7, i32 noundef %i.d, ptr noundef %i.ai, ptr noundef %5, i64 noundef %6, ptr noundef %i.aj, ptr noundef nonnull %i.ak, ptr noundef %i.f)
-  br label %bb.i
+  %i.al = call fastcc i32 @wc_ecc_gen_z(ptr noundef %7, i32 noundef %i.d, ptr noundef %i.ai, ptr noundef %5, i64 noundef %6, ptr noundef %i.aj, ptr noundef nonnull %i.ak, ptr noundef %i.f) ; 2 uses
+  %9 = icmp eq i32 %i.al, 0
+  %or.cond3300 = and i1 %i.ah, %9
+  br i1 %or.cond3300, label %bb.j, label %bb.k
 
-bb.i:                                             ; preds = %bb.h, %bb.g
-  %.7 = phi i32 [ %i.al, %bb.h ], [ %i.af, %bb.g ] ; 2 uses
-  %i.am = icmp eq i32 %.7, 0
+bb.i:                                             ; preds = %bb.g
+  %i.am = icmp eq i32 %i.af, 0
   %or.cond3 = and i1 %i.ah, %i.am
   br i1 %or.cond3, label %bb.j, label %bb.k
 
-bb.j:                                             ; preds = %bb.i
+bb.j:                                             ; preds = %bb.h, %bb.i
   %i.an = load ptr, ptr %i.v, align 8, !tbaa !23
   %i.ao = load ptr, ptr %i.e, align 8, !tbaa !23  ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 1040
   %i.aq = call fastcc i32 @wc_ecc_gen_z(ptr noundef %7, i32 noundef %i.d, ptr noundef %i.an, ptr noundef %5, i64 noundef %6, ptr noundef %i.ao, ptr noundef nonnull %i.ap, ptr noundef %i.f)
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.j, %bb.i
-  %.8 = phi i32 [ %i.aq, %bb.j ], [ %.7, %bb.i ]  ; 2 uses
+bb.k:                                             ; preds = %bb.h, %bb.j, %bb.i
+  %.8 = phi i32 [ %i.aq, %bb.j ], [ %i.af, %bb.i ], [ %i.al, %bb.h ] ; 2 uses
   %i.ar = icmp eq i32 %.8, 0
   br i1 %i.ar, label %bb.l, label %.thread261
 

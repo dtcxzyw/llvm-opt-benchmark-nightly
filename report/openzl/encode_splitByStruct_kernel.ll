@@ -72,7 +72,7 @@ bb.c:                                             ; preds = %bb.b
 
 ._crit_edge:                                      ; preds = %.lr.ph, %middle.block
   %.lcssa61 = phi i32 [ %i.p, %middle.block ], [ %i.ac, %.lr.ph ]
-  %.lcssa60 = phi i64 [ %i.o, %middle.block ], [ %i.ad, %.lr.ph ] ; 2 uses
+  %.lcssa60 = phi i64 [ %i.o, %middle.block ], [ %i.ad, %.lr.ph ] ; 3 uses
   %i.r = udiv i64 %3, %.lcssa60                   ; 4 uses
   %.not = icmp eq i32 %.lcssa61, 0
   br i1 %.not, label %.lr.ph.i.preheader, label %bb.f
@@ -128,7 +128,7 @@ middle.block79:                                   ; preds = %vector.body72
   %spec.select.i.lcssa = phi i64 [ %i.x, %middle.block79 ], [ %spec.select.i, %.lr.ph.i ]
   %i.af = getelementptr [8 x i8], ptr @__const.ZS_dafss_nosmsgt8.nbSafeRounds_precalc, i64 %spec.select.i.lcssa
   %i.ag = getelementptr i8, ptr %i.af, i64 -8
-  %i.ah = load i64, ptr %i.ag, align 8, !tbaa !20 ; 3 uses
+  %i.ah = load i64, ptr %i.ag, align 8, !tbaa !20 ; 4 uses
   %i.ai = icmp ugt i64 %i.r, %i.ah
   br i1 %i.ai, label %.preheader.us.preheader.i, label %.loopexit.i
 
@@ -196,7 +196,11 @@ bb.d:                                             ; preds = %bb.d, %.preheader.u
   %.lcssa83 = phi ptr [ %i.ba, %._crit_edge53.us.i.unr-lcssa ], [ %i.bj, %.epil.preheader98 ] ; 2 uses
   %i.bk = add nuw i64 %.04155.us.i, 1             ; 2 uses
   %exitcond63.not.i = icmp eq i64 %i.bk, %i.aj
-  br i1 %exitcond63.not.i, label %.loopexit.i, label %.preheader.us.i, !llvm.loop !15
+  br i1 %exitcond63.not.i, label %._crit_edge53.us..loopexit_crit_edge.i, label %.preheader.us.i, !llvm.loop !15
+
+._crit_edge53.us..loopexit_crit_edge.i:           ; preds = %._crit_edge53.us.i
+  %.not75.i = icmp eq i64 %i.ah, 0
+  br i1 %.not75.i, label %ZS_dafss_nosmsgt8.exit, label %.preheader.i.i.preheader
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader84, %.lr.ph.i
   %.03849.i = phi i64 [ %spec.select.i, %.lr.ph.i ], [ %.03849.i.ph, %.lr.ph.i.preheader84 ]
@@ -208,21 +212,21 @@ bb.d:                                             ; preds = %bb.d, %.preheader.u
   %exitcond.not.i = icmp eq i64 %i.bn, %1
   br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !16
 
-.loopexit.i:                                      ; preds = %._crit_edge53.us.i, %._crit_edge.i
-  %.2.i = phi ptr [ %2, %._crit_edge.i ], [ %.lcssa83, %._crit_edge53.us.i ]
-  %5 = tail call i64 @llvm.umin.i64(i64 %i.r, i64 %i.ah) ; 2 uses
-  %.not.i = icmp eq i64 %5, 0
+.loopexit.i:                                      ; preds = %._crit_edge.i
+  %.not.i = icmp ugt i64 %.lcssa60, %3
   br i1 %.not.i, label %ZS_dafss_nosmsgt8.exit, label %.preheader.i.i.preheader
 
-.preheader.i.i.preheader:                         ; preds = %.loopexit.i
+.preheader.i.i.preheader:                         ; preds = %.loopexit.i, %._crit_edge53.us..loopexit_crit_edge.i
+  %5 = phi i64 [ %i.ah, %._crit_edge53.us..loopexit_crit_edge.i ], [ %i.r, %.loopexit.i ]
+  %.273.i = phi ptr [ %.lcssa83, %._crit_edge53.us..loopexit_crit_edge.i ], [ %2, %.loopexit.i ]
   %xtraiter106 = and i64 %1, 1
   %unroll_iter110 = and i64 %1, -2
   %lcmp.mod107.not = icmp eq i64 %xtraiter106, 0
   %lcmp.mod109 = trunc i64 %1 to i1
   br label %.preheader.i.i
 
-.preheader.i.i:                                   ; preds = %.preheader.i.i.preheader, %._crit_edge.i.i
-  %.023.i.i = phi ptr [ %.lcssa, %._crit_edge.i.i ], [ %.2.i, %.preheader.i.i.preheader ]
+.preheader.i.i:                                   ; preds = %._crit_edge.i.i, %.preheader.i.i.preheader
+  %.023.i.i = phi ptr [ %.lcssa, %._crit_edge.i.i ], [ %.273.i, %.preheader.i.i.preheader ]
   %.01922.i.i = phi i64 [ %i.bv, %._crit_edge.i.i ], [ 0, %.preheader.i.i.preheader ]
   br label %bb.e
 
@@ -342,7 +346,7 @@ bb.g:                                             ; preds = %bb.g, %.preheader.i
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %._crit_edge.i31.unr-lcssa, label %bb.g, !llvm.loop !18
 
-ZS_dafss_nosmsgt8.exit:                           ; preds = %._crit_edge.i31, %._crit_edge.i.i, %bb.f, %.loopexit.i, %bb.a, %bb.c
+ZS_dafss_nosmsgt8.exit:                           ; preds = %._crit_edge.i31, %._crit_edge.i.i, %bb.f, %.loopexit.i, %._crit_edge53.us..loopexit_crit_edge.i, %bb.a, %bb.c
   ret void
 }
 

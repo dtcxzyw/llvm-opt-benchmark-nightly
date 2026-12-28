@@ -68,9 +68,9 @@ bb.a:
   %4 = alloca %"class.folly::LogConfig", align 8  ; 11 uses
   %5 = alloca %"class.folly::LogConfig", align 8  ; 13 uses
   %6 = alloca %"class.folly::LogConfig", align 8  ; 11 uses
-  %i.a = tail call noundef ptr @_ZN5folly20getBaseLoggingConfigEv() ; 4 uses
+  %i.a = tail call noundef ptr @_ZN5folly20getBaseLoggingConfigEv() ; 5 uses
   %.idx66 = shl nuw nsw i64 %1, 4                 ; 2 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %.idx66 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %.idx66 ; 3 uses
   %i.c = lshr i64 %1, 2                           ; 2 uses
   %.not65 = icmp eq i64 %i.c, 0
   br i1 %.not65, label %._crit_edge.i.i.i.i.i, label %.lr.ph.preheader.i.i.i.i.i
@@ -164,7 +164,8 @@ bb.j:                                             ; preds = %bb.i, %._crit_edge.
   br i1 %.not41.i.i.i.i.i, label %bb.k, label %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit"
 
 bb.k:                                             ; preds = %bb.j, %._crit_edge.i.i.i.i.i
-  br label %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit"
+  %.not67 = icmp eq ptr %i.a, null
+  br i1 %.not67, label %bb.bd, label %bb.l
 
 "_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit": ; preds = %bb.b
   %i.u = getelementptr inbounds nuw i8, ptr %.02956.i.i.i.i.i, i64 16
@@ -178,14 +179,15 @@ bb.k:                                             ; preds = %bb.j, %._crit_edge.
   %i.w = getelementptr inbounds nuw i8, ptr %.02956.i.i.i.i.i, i64 48
   br label %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit"
 
-"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit": ; preds = %.lr.ph.i.i.i.i.i, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit", %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit103", %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit105", %bb.f, %bb.h, %bb.j, %bb.k
-  %.028.i.i.i.i.i = phi ptr [ %.1.i.i.i.i.i, %bb.h ], [ %i.b, %bb.k ], [ %.2.i.i.i.i.i, %bb.j ], [ %.029.lcssa.i.i.i.i.i, %bb.f ], [ %i.w, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit105" ], [ %i.v, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit103" ], [ %i.u, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit" ], [ %.02956.i.i.i.i.i, %.lr.ph.i.i.i.i.i ]
+"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit": ; preds = %.lr.ph.i.i.i.i.i, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit", %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit103", %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit105", %bb.f, %bb.h, %bb.j
+  %.028.i.i.i.i.i = phi ptr [ %.1.i.i.i.i.i, %bb.h ], [ %.029.lcssa.i.i.i.i.i, %bb.f ], [ %.2.i.i.i.i.i, %bb.j ], [ %i.w, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit105" ], [ %i.v, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit103" ], [ %i.u, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit.loopexit.split.loop.exit" ], [ %.02956.i.i.i.i.i, %.lr.ph.i.i.i.i.i ]
   %i.x = icmp ne ptr %i.b, %.028.i.i.i.i.i
   %i.y = icmp ne ptr %i.a, null                   ; 2 uses
   %or.cond = or i1 %i.y, %i.x
   br i1 %or.cond, label %bb.l, label %bb.bd
 
-bb.l:                                             ; preds = %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit"
+bb.l:                                             ; preds = %bb.k, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit"
+  %7 = phi i1 [ true, %bb.k ], [ %i.y, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit" ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 48
   store ptr %i.z, ptr %2, align 8, !tbaa !26
@@ -208,7 +210,7 @@ bb.l:                                             ; preds = %"_ZSt6any_ofIPKN5fo
   store float 1.000000e+00, ptr %i.ai, align 8, !tbaa !69
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 96
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aj, i8 0, i64 16, i1 false), !tbaa !28
-  br i1 %i.y, label %bb.m, label %.preheader
+  br i1 %7, label %bb.m, label %.preheader
 
 .preheader:                                       ; preds = %bb.l
   %.not76 = icmp eq i64 %1, 0
@@ -611,7 +613,7 @@ _ZN5folly9LogConfigD2Ev.exit52:                   ; preds = %_ZNSt10_HashtableIN
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
   br label %bb.bd
 
-bb.bd:                                            ; preds = %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit", %_ZN5folly9LogConfigD2Ev.exit52
+bb.bd:                                            ; preds = %bb.k, %"_ZSt6any_ofIPKN5folly5RangeIPKcEEZNS0_11initLoggingESt16initializer_listIS4_EE3$_0EbT_SA_T0_.exit", %_ZN5folly9LogConfigD2Ev.exit52
   ret void
 
 bb.be:                                            ; preds = %bb.az, %_ZN5folly8LoggerDB3getEv.exit

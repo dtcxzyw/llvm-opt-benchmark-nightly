@@ -205,21 +205,22 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.ai = tail call noundef i32 @_ZN4ncnn27cpu_support_x86_avx512_vnniEv()
   %.not17 = icmp eq i32 %i.ai, 0
-  br i1 %.not17, label %bb.d, label %bb.e
+  br i1 %.not17, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.aj = tail call noundef i32 @_ZN4ncnn24cpu_support_x86_avx_vnniEv()
-  %2 = icmp ne i32 %i.aj, 0
-  br label %bb.e
+  %i.aj = tail call noundef i32 @_ZN4ncnn29cpu_support_x86_avx_vnni_int8Ev()
+  %.not1854 = icmp eq i32 %i.aj, 0
+  br i1 %.not1854, label %bb.f, label %.critedge
 
-bb.e:                                             ; preds = %bb.d, %bb.c
-  %3 = phi i1 [ true, %bb.c ], [ %2, %bb.d ]
+bb.e:                                             ; preds = %bb.c
+  %2 = tail call noundef i32 @_ZN4ncnn24cpu_support_x86_avx_vnniEv()
+  %3 = icmp ne i32 %2, 0
   %i.ak = tail call noundef i32 @_ZN4ncnn29cpu_support_x86_avx_vnni_int8Ev()
   %.not18 = icmp eq i32 %i.ak, 0
   %spec.select = and i1 %3, %.not18
   br i1 %spec.select, label %bb.f, label %.critedge
 
-bb.f:                                             ; preds = %bb.e
+bb.f:                                             ; preds = %bb.d, %bb.e
   %i.al = icmp sgt i32 %i.ac, 15
   br i1 %i.al, label %bb.i, label %bb.g
 
@@ -252,7 +253,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f
   tail call void @_ZN4ncnn3Mat6createEiiimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %i.ar, i32 noundef %i.at, i32 noundef %i.bc, i32 noundef %i.bd, i64 noundef 1, ptr noundef null)
   br label %bb.j
 
-.critedge:                                        ; preds = %bb.b, %bb.e
+.critedge:                                        ; preds = %bb.d, %bb.b, %bb.e
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 584
   %i.bf = mul nsw i32 %i.ac, %i.ag
   %i.bg = load i32, ptr %i.b, align 4, !tbaa !27

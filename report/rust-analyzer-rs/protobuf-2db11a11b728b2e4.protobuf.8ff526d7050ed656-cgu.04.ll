@@ -204,7 +204,7 @@ bb.a:
   %i.i = alloca [48 x i8], align 8                ; 9 uses
   %i.j = alloca [48 x i8], align 8                ; 9 uses
   %i.k = alloca [32 x i8], align 8                ; 13 uses
-  %i.l = alloca [32 x i8], align 8                ; 13 uses
+  %i.l = alloca [32 x i8], align 8                ; 14 uses
   %i.m = alloca [48 x i8], align 8                ; 8 uses
   %i.n = alloca [48 x i8], align 8                ; 5 uses
   %i.o = alloca [48 x i8], align 8                ; 5 uses
@@ -380,7 +380,7 @@ bb.p:                                             ; preds = %bb.l
           to label %bb.q unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1194, !inline_history !973
 
 .body123:                                         ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.am, %bb.bc, %bb.aw, %bb.af
-  %.sroa.036.0.i = phi i1 [ true, %bb.af ], [ %.not71.i, %bb.bc ], [ true, %bb.aw ], [ true, %bb.am ], [ true, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.sroa.036.0.i = phi i1 [ true, %bb.af ], [ %.not71.i, %bb.bc ], [ true, %bb.aw ], [ true, %bb.am ], [ true, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %.pn75.i = phi { ptr, i32 } [ %.pn.i, %bb.af ], [ %.pn73.i, %bb.bc ], [ %i.da, %bb.aw ], [ %i.cs, %bb.am ], [ %lpad.loopexit.split-lp460, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %i.bb = load i64, ptr %i.k, align 8, !range !20, !noalias !1193, !noundef !10
   %.not77.i = icmp eq i64 %i.bb, -1
@@ -748,18 +748,18 @@ bb.bk:                                            ; preds = %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !1193
   br label %bb.ap
 
-bb.bl:                                            ; preds = %bb.bo, %bb.bm, %.body123
-  %.sroa.036.2.i = phi i1 [ true, %bb.bm ], [ %.sroa.036.0.i, %bb.bo ], [ %.sroa.036.0.i, %.body123 ]
-  %.pn78.i = phi { ptr, i32 } [ %i.dj, %bb.bm ], [ %.pn75.i, %bb.bo ], [ %.pn75.i, %.body123 ] ; 2 uses
+bb.bl:                                            ; preds = %bb.bo, %.body123
   %i.dh = load i64, ptr %i.l, align 8, !range !20, !noalias !1193, !noundef !10
   %i.di = icmp ne i64 %i.dh, -1
-  %or.cond.i = and i1 %.sroa.036.2.i, %i.di
+  %or.cond.i = and i1 %.sroa.036.0.i, %i.di
   br i1 %or.cond.i, label %bb.bp, label %.critedge
 
 bb.bm:                                            ; preds = %bb.aq
   %i.dj = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.bl
+          cleanup                                 ; 2 uses
+  %5 = load i64, ptr %i.l, align 8, !range !20, !noalias !1193, !noundef !10
+  %.not = icmp eq i64 %5, -1
+  br i1 %.not, label %.critedge, label %bb.bp
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCscmhy3HNZezq_8protobuf7reflect5value9value_box15ReflectValueBoxEEB15_.exit121: ; preds = %bb.ap, %bb.aq
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !1193
@@ -780,7 +780,8 @@ bb.bo:                                            ; preds = %.body123
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCscmhy3HNZezq_8protobuf7reflect5value9value_box15ReflectValueBoxEBJ_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.k) #27
           to label %bb.bl unwind label %bb.ao, !noalias !1195, !inline_history !973
 
-bb.bp:                                            ; preds = %bb.bl
+bb.bp:                                            ; preds = %bb.bm, %bb.bl
+  %.pn78.i316 = phi { ptr, i32 } [ %i.dj, %bb.bm ], [ %.pn75.i, %bb.bl ]
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCscmhy3HNZezq_8protobuf7reflect5value9value_box15ReflectValueBoxEBJ_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.l) #27
           to label %.critedge unwind label %bb.ao, !noalias !1195, !inline_history !973
 
@@ -1159,8 +1160,8 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtCscmhy3HNZezq_8protobuf7reflect16r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y)
   br label %bb.cg
 
-.critedge:                                        ; preds = %bb.dg, %bb.bp, %bb.bl, %bb.dx
-  %.pn = phi { ptr, i32 } [ %i.iy, %bb.dx ], [ %.pn78.i, %bb.bl ], [ %i.hn, %bb.dg ], [ %.pn78.i, %bb.bp ]
+.critedge:                                        ; preds = %bb.dg, %bb.bm, %bb.bp, %bb.bl, %bb.dx
+  %.pn = phi { ptr, i32 } [ %i.iy, %bb.dx ], [ %.pn75.i, %bb.bl ], [ %i.hn, %bb.dg ], [ %.pn78.i316, %bb.bp ], [ %i.dj, %bb.bm ]
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtCscmhy3HNZezq_8protobuf7reflect16runtime_type_box11RuntimeTypeEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.u) #27
           to label %bb.dn unwind label %bb.cj
 

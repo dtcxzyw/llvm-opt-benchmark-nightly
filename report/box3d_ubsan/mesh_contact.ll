@@ -205,10 +205,10 @@ begin_hunk_0
 define hidden noundef zeroext i1 @b3ComputeMeshManifolds(ptr noundef %0, i32 noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly byval(%struct.b3Transform) align 8 captures(none) %5, ptr noundef %6, ptr nofree noundef readonly byval(%struct.b3Transform) align 8 captures(none) %7, i1 noundef zeroext %8, ptr noundef byval(%struct.b3Arena) align 8 %9) local_unnamed_addr #0 !func_sanitize !57 {
 bb.a:
   %10 = alloca %struct.b3BlockAllocator, align 8  ; 4 uses
-  %11 = alloca [4 x %struct.b3Point2D], align 16  ; 17 uses
+  %11 = alloca [4 x %struct.b3Point2D], align 16  ; 18 uses
   %.sroa.014.i.i = alloca <2 x float>, align 8    ; 5 uses
   %.sroa.0.i.i = alloca <2 x float>, align 8      ; 5 uses
-  %12 = alloca [4 x %struct.b3LocalManifoldPoint], align 16 ; 11 uses
+  %12 = alloca [4 x %struct.b3LocalManifoldPoint], align 16 ; 12 uses
   %13 = alloca %struct.b3Arena, align 8           ; 4 uses
   %14 = alloca %struct.b3TriangleQueryContext, align 8 ; 6 uses
   %15 = alloca %struct.b3AABB, align 8            ; 7 uses
@@ -611,7 +611,7 @@ bb.jw:                                            ; preds = %bb.kd
   %.not223.i.i = icmp eq i32 %spec.select.i.i, 0
   %.pre13143 = and i64 %i.bdu, 3, !nosanitize !9
   %i.bfl = icmp eq i64 %.pre13143, 0              ; 2 uses
-  br i1 %.not223.i.i, label %._crit_edge13139, label %bb.ke
+  br i1 %.not223.i.i, label %25, label %bb.ke
 
 .preheader.split.i.i:                             ; preds = %bb.jq, %bb.kd
   %indvars.iv591.i.i = phi i64 [ %indvars.iv.next592.i.i, %bb.kd ], [ 1, %bb.jq ] ; 4 uses
@@ -1014,7 +1014,7 @@ bb.nl:                                            ; preds = %bb.nk
   br i1 %exitcond.not.i1103, label %.split466.preheader.i.i, label %.lr.ph.split.i, !llvm.loop !49
 
 bb.nm:                                            ; preds = %bb.ob, %bb.nx, %bb.nt, %bb.np
-  %narrow.i = mul nuw nsw i32 %.2.i.i, 24
+  %narrow.i = mul nuw nsw i32 %.2.i.i13287, 24
   %i.boo = zext nneg i32 %narrow.i to i64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.bcm, ptr noundef nonnull align 16 dereferenceable(1) %12, i64 %i.boo, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #9
@@ -1026,16 +1026,20 @@ bb.nm:                                            ; preds = %bb.ob, %bb.nx, %bb.
   call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @238, i64 %i.bdu, i64 %i.bop) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
-._crit_edge13139:                                 ; preds = %bb.jw, %bb.ni, %bb.mt, %bb.md, %bb.lp, %bb.lg, %bb.ki
-  %.pre-phi13144 = phi i1 [ true, %bb.ki ], [ true, %bb.ni ], [ true, %bb.mt ], [ true, %bb.md ], [ true, %bb.lp ], [ true, %bb.lg ], [ %i.bfl, %bb.jw ]
-  %exitcond432.1.not.i = phi i1 [ false, %bb.ki ], [ false, %bb.ni ], [ false, %bb.mt ], [ false, %bb.md ], [ true, %bb.lp ], [ true, %bb.lg ], [ false, %bb.jw ]
-  %exitcond432.2.not.i = phi i1 [ false, %bb.ki ], [ false, %bb.ni ], [ true, %bb.mt ], [ true, %bb.md ], [ false, %bb.lp ], [ false, %bb.lg ], [ false, %bb.jw ]
-  %.2.i.i = phi i32 [ 1, %bb.ki ], [ 4, %bb.ni ], [ 3, %bb.mt ], [ 3, %bb.md ], [ 2, %bb.lp ], [ 2, %bb.lg ], [ 1, %bb.jw ] ; 2 uses
+._crit_edge13139:                                 ; preds = %bb.ki, %bb.lg, %bb.lp, %bb.md, %bb.mt, %bb.ni
+  %exitcond432.1.not.i.ph = phi i1 [ false, %bb.ki ], [ true, %bb.lg ], [ true, %bb.lp ], [ false, %bb.md ], [ false, %bb.mt ], [ false, %bb.ni ]
+  %exitcond432.2.not.i.ph = phi i1 [ false, %bb.ki ], [ false, %bb.lg ], [ false, %bb.lp ], [ true, %bb.md ], [ true, %bb.mt ], [ false, %bb.ni ]
+  %.2.i.i.ph = phi i32 [ 1, %bb.ki ], [ 2, %bb.lg ], [ 2, %bb.lp ], [ 3, %bb.md ], [ 3, %bb.mt ], [ 4, %bb.ni ]
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #9
-  br i1 %.pre-phi13144, label %bb.nn, label %.split.loop.exit7939, !prof !10, !nosanitize !9
+  br label %bb.nn
 
-.split.loop.exit7939:                             ; preds = %._crit_edge13139
+25:                                               ; preds = %bb.jw
+  call void @llvm.lifetime.end.p0(ptr nonnull %11) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %12) #9
+  br i1 %i.bfl, label %bb.nn, label %.split.loop.exit7939, !prof !10, !nosanitize !9
+
+.split.loop.exit7939:                             ; preds = %25
   call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @239, i64 %i.bdu) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
@@ -1046,7 +1050,10 @@ bb.nm:                                            ; preds = %bb.ob, %bb.nx, %bb.
   call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @240, i64 %i.boq, i64 %i.bor) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
-bb.nn:                                            ; preds = %._crit_edge13139
+bb.nn:                                            ; preds = %25, %._crit_edge13139
+  %.2.i.i13287 = phi i32 [ %.2.i.i.ph, %._crit_edge13139 ], [ 1, %25 ] ; 2 uses
+  %exitcond432.2.not.i13286 = phi i1 [ %exitcond432.2.not.i.ph, %._crit_edge13139 ], [ false, %25 ]
+  %exitcond432.1.not.i13285 = phi i1 [ %exitcond432.1.not.i.ph, %._crit_edge13139 ], [ false, %25 ]
   %i.bos = getelementptr inbounds nuw i8, ptr %.fr257.i, i64 12
   %i.bot = load i32, ptr %i.bos, align 4, !tbaa !187 ; 2 uses
   %i.bou = sext i32 %i.bot to i64                 ; 2 uses
@@ -1092,7 +1099,7 @@ bb.ns:                                            ; preds = %bb.nr
 bb.nt:                                            ; preds = %bb.ns
   %i.bpn = getelementptr inbounds [24 x i8], ptr %i.bcm, i64 %i.bpf
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ayt, ptr noundef nonnull align 4 dereferenceable(24) %i.bpn, i64 24, i1 false), !tbaa.struct !188
-  br i1 %exitcond432.1.not.i, label %bb.nm, label %bb.nu
+  br i1 %exitcond432.1.not.i13285, label %bb.nm, label %bb.nu
 
 bb.nu:                                            ; preds = %bb.nt
   %.not267.2.i = icmp ugt ptr %.fr257.i, inttoptr (i64 -33 to ptr)
@@ -1117,7 +1124,7 @@ bb.nw:                                            ; preds = %bb.nv
 bb.nx:                                            ; preds = %bb.nw
   %i.bpy = getelementptr inbounds [24 x i8], ptr %i.bcm, i64 %i.bpq
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.ayu, ptr noundef nonnull align 4 dereferenceable(24) %i.bpy, i64 24, i1 false), !tbaa.struct !188
-  br i1 %exitcond432.2.not.i, label %bb.nm, label %bb.ny
+  br i1 %exitcond432.2.not.i13286, label %bb.nm, label %bb.ny
 
 bb.ny:                                            ; preds = %bb.nx
   %.not267.3.i = icmp ugt ptr %.fr257.i, inttoptr (i64 -49 to ptr)
@@ -1145,7 +1152,7 @@ bb.ob:                                            ; preds = %bb.oa
   br label %bb.nm
 
 b3ReduceCluster.exit:                             ; preds = %bb.jj, %bb.nm
-  %.070.i = phi i32 [ %.2.i.i, %bb.nm ], [ %i.bco, %bb.jj ]
+  %.070.i = phi i32 [ %.2.i.i13287, %bb.nm ], [ %i.bco, %bb.jj ]
   call void @llvm.lifetime.end.p0(ptr nonnull %13)
   store i32 %.070.i, ptr %i.bcn, align 4, !tbaa !178
   %indvars.iv.next13087 = add nuw nsw i64 %indvars.iv13086, 1 ; 2 uses

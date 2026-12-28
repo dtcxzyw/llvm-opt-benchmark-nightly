@@ -205,8 +205,8 @@ bb.l:                                             ; preds = %.body.i34, %bb.d
   call void @_RNvNtCscI6d9CVNmLh_4core9panicking16panic_in_cleanup() #38, !noalias !8459, !inline_history !8374
   unreachable
 
-.body30:                                          ; preds = %bb.d, %.body.i34, %bb.m
-  %.pn.i = phi { ptr, i32 } [ %eh.lpad-body.i, %.body.i34 ], [ %i.bs, %bb.m ], [ %i.al, %bb.d ] ; 2 uses
+.body30:                                          ; preds = %bb.m, %.body.i34, %bb.d
+  %.pn.i = phi { ptr, i32 } [ %i.bs, %bb.m ], [ %eh.lpad-body.i, %.body.i34 ], [ %i.al, %bb.d ] ; 2 uses
   %i.br = load i64, ptr %i.k, align 16, !range !36, !noalias !8443, !noundef !11
   %.not154 = icmp eq i64 %i.br, -1
   br i1 %.not154, label %.body, label %bb.w
@@ -313,8 +313,8 @@ bb.w:                                             ; preds = %.body30
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs8SUNSmrkv52_12arrow_schema5error10ArrowErrorECsc2V0exE7CWf_11lance_arrow(ptr noalias noundef nonnull readonly align 8 dereferenceable(32) %i.k)
           to label %.body unwind label %bb.v, !noalias !8443
 
-.body:                                            ; preds = %.body.i, %bb.t, %.thread146, %.body30, %bb.w, %.thread141
-  %.pn.pn = phi { ptr, i32 } [ %.pn144, %.thread141 ], [ %lpad.thr_comm, %.thread146 ], [ %i.cc, %.body.i ], [ %.pn.i, %.body30 ], [ %.pn.i, %bb.w ], [ %i.cc, %bb.t ]
+.body:                                            ; preds = %.thread146, %bb.t, %.body.i, %.body30, %bb.w, %.thread141
+  %.pn.pn = phi { ptr, i32 } [ %.pn144, %.thread141 ], [ %lpad.thr_comm, %.thread146 ], [ %i.cc, %.body.i ], [ %.pn.i, %bb.w ], [ %i.cc, %bb.t ], [ %.pn.i, %.body30 ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs56ggtDZRYpd_10arrow_data4data9ArrayDataECsc2V0exE7CWf_11lance_arrow(ptr noalias noundef align 8 dereferenceable(136) %1) #37
           to label %bb.al unwind label %bb.ak
 
@@ -717,7 +717,7 @@ bb.a:
   %i.e = alloca [136 x i8], align 8               ; 7 uses
   %i.f = alloca [24 x i8], align 8                ; 9 uses
   %i.g = alloca [32 x i8], align 8                ; 8 uses
-  %i.h = alloca [32 x i8], align 16               ; 11 uses
+  %i.h = alloca [32 x i8], align 16               ; 12 uses
   %i.i = alloca [104 x i8], align 8               ; 4 uses
   %i.j = alloca [136 x i8], align 8               ; 4 uses
   %i.k = alloca [184 x i8], align 8               ; 13 uses
@@ -884,16 +884,18 @@ bb.i:                                             ; preds = %.body.i.i.i.i.i, %b
   call void @_RNvNtCscI6d9CVNmLh_4core9panicking16panic_in_cleanup() #38, !noalias !8705
   unreachable
 
-.body.i:                                          ; preds = %bb.j, %.body.i.i.i.i.i, %bb.d
-  %.pn.i = phi { ptr, i32 } [ %i.aq, %bb.j ], [ %eh.lpad-body.i.i.i.i.i, %.body.i.i.i.i.i ], [ %i.ab, %bb.d ] ; 2 uses
+.body.i:                                          ; preds = %.body.i.i.i.i.i, %bb.d
+  %eh.lpad-body.ph.i = phi { ptr, i32 } [ %i.ab, %bb.d ], [ %eh.lpad-body.i.i.i.i.i, %.body.i.i.i.i.i ] ; 2 uses
   %i.ap = load i64, ptr %i.h, align 16, !range !36, !noalias !8700, !noundef !11
   %.not.i.a = icmp eq i64 %i.ap, -1
   br i1 %.not.i.a, label %bb.ag, label %bb.t
 
 bb.j:                                             ; preds = %bb.b
   %i.aq = landingpad { ptr, i32 }
-          cleanup
-  br label %.body.i
+          cleanup                                 ; 2 uses
+  %2 = load i64, ptr %i.h, align 16, !range !36, !noalias !8700, !noundef !11
+  %.not.i = icmp eq i64 %2, -1
+  br i1 %.not.i, label %bb.ag, label %bb.t
 
 bb.k:                                             ; preds = %.loopexit8.i.i.i.i.i, %bb.c
   %.sroa.9.0.i = phi i64 [ 0, %bb.c ], [ %.sroa.9.0.copyload20.i, %.loopexit8.i.i.i.i.i ] ; 5 uses
@@ -1019,7 +1021,8 @@ bb.s:                                             ; preds = %bb.t
   call void @_RNvNtCscI6d9CVNmLh_4core9panicking16panic_in_cleanup() #38, !noalias !8700
   unreachable
 
-bb.t:                                             ; preds = %.body.i
+bb.t:                                             ; preds = %bb.j, %.body.i
+  %.pn13.i = phi { ptr, i32 } [ %eh.lpad-body.ph.i, %.body.i ], [ %i.aq, %bb.j ]
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs8SUNSmrkv52_12arrow_schema5error10ArrowErrorECsc2V0exE7CWf_11lance_arrow(ptr noalias noundef nonnull readonly align 8 dereferenceable(32) %i.h)
           to label %bb.ag unwind label %bb.s, !noalias !8700
 
@@ -1134,8 +1137,8 @@ bb.af:                                            ; preds = %bb.x, %bb.w
   %.pn47 = phi { ptr, i32 } [ %i.ch, %bb.ab ], [ %eh.lpad-body.ph, %bb.ag ], [ %i.ch, %bb.aa ]
   resume { ptr, i32 } %.pn47
 
-bb.ag:                                            ; preds = %bb.t, %bb.q, %.body.i.i, %.body.i
-  %eh.lpad-body.ph = phi { ptr, i32 } [ %i.br, %.body.i.i ], [ %i.br, %bb.q ], [ %.pn.i, %bb.t ], [ %.pn.i, %.body.i ]
+bb.ag:                                            ; preds = %bb.t, %bb.q, %.body.i.i, %bb.j, %.body.i
+  %eh.lpad-body.ph = phi { ptr, i32 } [ %i.br, %.body.i.i ], [ %eh.lpad-body.ph.i, %.body.i ], [ %i.aq, %bb.j ], [ %i.br, %bb.q ], [ %.pn13.i, %bb.t ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs56ggtDZRYpd_10arrow_data4data9ArrayDataECsc2V0exE7CWf_11lance_arrow(ptr noalias noundef align 8 dereferenceable(136) %i.p) #37
           to label %.thread unwind label %bb.ae
 }

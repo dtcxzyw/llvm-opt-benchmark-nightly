@@ -206,7 +206,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 928
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !23   ; 5 uses
   %i.g = icmp eq ptr %i.f, null
-  br i1 %i.g, label %_Z9opt_givenP7OPTARGSPKc.exit, label %_ZL11opt_ordinalP7OPTARGSPKc.exit.thread142
+  br i1 %i.g, label %_Z9opt_givenP7OPTARGSPKc.exit.thr_comm, label %_ZL11opt_ordinalP7OPTARGSPKc.exit.thread142
 
 _ZL11opt_ordinalP7OPTARGSPKc.exit.thread142:      ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72 ; 2 uses
@@ -231,20 +231,24 @@ bb.d:                                             ; preds = %_ZL11opt_ordinalP7O
   %i.t = icmp ne ptr %i.s, %i.f
   br label %_Z9opt_givenP7OPTARGSPKc.exit
 
-_Z9opt_givenP7OPTARGSPKc.exit:                    ; preds = %bb.b, %bb.c, %bb.d
-  %.0.i = phi i1 [ %i.t, %bb.d ], [ %i.p, %bb.c ], [ false, %bb.b ]
+_Z9opt_givenP7OPTARGSPKc.exit.thr_comm:           ; preds = %bb.b
+  %2 = icmp eq i32 %0, 1
+  br i1 %2, label %bb.e, label %bb.f
+
+_Z9opt_givenP7OPTARGSPKc.exit:                    ; preds = %bb.c, %bb.d
+  %.0.i = phi i1 [ %i.t, %bb.d ], [ %i.p, %bb.c ]
   %i.u = icmp eq i32 %0, 1
   %or.cond = or i1 %i.u, %.0.i
   br i1 %or.cond, label %bb.e, label %bb.f
 
-bb.e:                                             ; preds = %_Z9opt_givenP7OPTARGSPKc.exit
+bb.e:                                             ; preds = %_Z9opt_givenP7OPTARGSPKc.exit.thr_comm, %_Z9opt_givenP7OPTARGSPKc.exit
   %i.v = getelementptr inbounds nuw i8, ptr %i.c, i64 64
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !33
   %i.x = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @_ZL5usage, ptr noundef %i.w) ; 0 uses
   call void @free(ptr noundef nonnull %i.c) #30
   br label %bb.aj
 
-bb.f:                                             ; preds = %_Z9opt_givenP7OPTARGSPKc.exit
+bb.f:                                             ; preds = %_Z9opt_givenP7OPTARGSPKc.exit.thr_comm, %_Z9opt_givenP7OPTARGSPKc.exit
   %i.y = call fastcc noundef i32 @_ZL11opt_ordinalP7OPTARGSPKc(ptr noundef nonnull %i.c, ptr noundef nonnull @.str.18) ; 2 uses
   %i.z = icmp eq i32 %i.y, 0
   br i1 %i.z, label %_Z9opt_givenP7OPTARGSPKc.exit61.thread, label %bb.g

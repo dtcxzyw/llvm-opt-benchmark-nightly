@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %.lr.ph265, %.backedge
   %i.n = phi i64 [ 0, %.lr.ph265 ], [ %i.au, %.backedge ]
-  %.0129264 = phi i64 [ %.0129.ph270, %.lr.ph265 ], [ %.1130, %.backedge ] ; 2 uses
+  %.0129264 = phi i64 [ %.0129.ph270, %.lr.ph265 ], [ %.1130, %.backedge ] ; 3 uses
   %i.o = phi i1 [ false, %.lr.ph265 ], [ %.not160331, %.backedge ]
   %.0139263 = phi i32 [ 0, %.lr.ph265 ], [ %.0139.be, %.backedge ] ; 2 uses
   %i.p = load ptr, ptr %i.k, align 8, !tbaa !23
@@ -212,14 +212,17 @@ bb.f:                                             ; preds = %.lr.ph265, %.backed
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 511
   store i8 0, ptr %i.s, align 1, !tbaa !24
   %i.t = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.q) #10 ; 2 uses
-  %i.u = trunc i64 %i.t to i32                    ; 4 uses
-  %i.v = icmp ne i32 %i.u, 0                      ; 2 uses
+  %i.u = trunc i64 %i.t to i32                    ; 5 uses
+  %i.v = icmp ne i32 %i.u, 0                      ; 3 uses
   %or.cond = or i1 %i.o, %i.v
   br i1 %or.cond, label %.preheader220, label %bb.bi
 
 .preheader220:                                    ; preds = %bb.f
   %i.w = icmp sgt i32 %i.u, 0
-  br i1 %i.w, label %.lr.ph.preheader, label %._crit_edge
+  br i1 %i.w, label %.lr.ph.preheader, label %.preheader220.._crit_edge_crit_edge
+
+.preheader220.._crit_edge_crit_edge:              ; preds = %.preheader220
+  br i1 %i.v, label %bb.i, label %bb.h
 
 .lr.ph.preheader:                                 ; preds = %.preheader220
   %i.x = and i64 %i.t, 2147483647
@@ -244,23 +247,26 @@ bb.g:                                             ; preds = %.lr.ph, %.lr.ph
   %i.ac = trunc nuw nsw i64 %indvars.iv to i32
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %bb.g, %._crit_edge.loopexit.split.loop.exit, %.preheader220
-  %.0138.lcssa = phi i32 [ %i.u, %.preheader220 ], [ %i.ac, %._crit_edge.loopexit.split.loop.exit ], [ 0, %bb.g ] ; 4 uses
+._crit_edge:                                      ; preds = %bb.g, %._crit_edge.loopexit.split.loop.exit
+  %.0138.lcssa = phi i32 [ %i.ac, %._crit_edge.loopexit.split.loop.exit ], [ 0, %bb.g ] ; 3 uses
   %i.ad = icmp eq i32 %.0138.lcssa, %i.u
-  %or.cond175 = and i1 %i.v, %i.ad                ; 2 uses
+  %or.cond175 = and i1 %i.v, %i.ad
   br i1 %or.cond175, label %bb.i, label %bb.h
 
-bb.h:                                             ; preds = %._crit_edge
-  %i.ae = sext i32 %.0138.lcssa to i64
+bb.h:                                             ; preds = %.preheader220.._crit_edge_crit_edge, %._crit_edge
+  %.0138.lcssa328 = phi i32 [ %i.u, %.preheader220.._crit_edge_crit_edge ], [ %.0138.lcssa, %._crit_edge ] ; 2 uses
+  %i.ae = sext i32 %.0138.lcssa328 to i64
   %i.af = getelementptr inbounds i8, ptr %i.q, i64 %i.ae
   store i8 0, ptr %i.af, align 1, !tbaa !24
   %i.ag = add nsw i64 %.0129264, 1
   br label %bb.i
 
-bb.i:                                             ; preds = %._crit_edge, %bb.h
-  %.1130 = phi i64 [ %i.ag, %bb.h ], [ %.0129264, %._crit_edge ] ; 16 uses
+bb.i:                                             ; preds = %.preheader220.._crit_edge_crit_edge, %._crit_edge, %bb.h
+  %.0138.lcssa329 = phi i32 [ %.0138.lcssa328, %bb.h ], [ %.0138.lcssa, %._crit_edge ], [ %i.u, %.preheader220.._crit_edge_crit_edge ] ; 2 uses
+  %.not160 = phi i1 [ false, %bb.h ], [ true, %._crit_edge ], [ true, %.preheader220.._crit_edge_crit_edge ]
+  %.1130 = phi i64 [ %i.ag, %bb.h ], [ %.0129264, %._crit_edge ], [ %.0129264, %.preheader220.._crit_edge_crit_edge ] ; 16 uses
   %i.ah = sub nsw i32 2147483647, %.0139263
-  %i.ai = icmp sgt i32 %.0138.lcssa, %i.ah
+  %i.ai = icmp sgt i32 %.0138.lcssa329, %i.ah
   br i1 %i.ai, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
@@ -268,7 +274,7 @@ bb.j:                                             ; preds = %bb.i
   br label %.thread212
 
 bb.k:                                             ; preds = %bb.i
-  %i.aj = add nsw i32 %.0138.lcssa, %.0139263     ; 5 uses
+  %i.aj = add nsw i32 %.0138.lcssa329, %.0139263  ; 5 uses
   %i.ak = icmp sgt i32 %i.aj, 0
   br i1 %i.ak, label %bb.l, label %bb.o
 
@@ -296,7 +302,7 @@ bb.n:                                             ; preds = %bb.m
   br label %.backedge
 
 bb.o:                                             ; preds = %bb.l, %bb.n, %bb.k
-  br i1 %or.cond175, label %.backedge, label %bb.p
+  br i1 %.not160, label %.backedge, label %bb.p
 
 .backedge:                                        ; preds = %.thread327, %value_free.exit.i, %bb.be, %bb.o, %eat_ws.exit
   %.not160331 = phi i1 [ false, %eat_ws.exit ], [ true, %bb.o ], [ false, %bb.be ], [ false, %value_free.exit.i ], [ true, %.thread327 ]

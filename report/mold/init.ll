@@ -202,21 +202,26 @@ mi_theap_is_initialized.exit.i:                   ; preds = %mi_theap_is_initial
 mi_theap_is_initialized.exit.thread.i:            ; preds = %mi_process_init.exit, %mi_theap_is_initialized.exit.i
   %i.g = load i64, ptr @mi_process_tld_main, align 64, !tbaa !34 ; 2 uses
   %i.h = icmp eq i64 %i.g, 0
-  br i1 %i.h, label %_mi_is_main_thread.exit.i, label %bb.b
+  br i1 %i.h, label %._mi_is_main_thread.exit_crit_edge.i, label %_mi_is_main_thread.exit.i
 
-bb.b:                                             ; preds = %mi_theap_is_initialized.exit.thread.i
+._mi_is_main_thread.exit_crit_edge.i:             ; preds = %mi_theap_is_initialized.exit.thread.i
+  %2 = icmp eq ptr %0, null
+  br i1 %2, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %._mi_is_main_thread.exit_crit_edge.i
   %i.i = tail call ptr @llvm.thread.pointer.p0()
   %i.j = ptrtoint ptr %i.i to i64
-  %2 = icmp eq i64 %i.g, %i.j
-  br label %_mi_is_main_thread.exit.i
+  br label %mi_heap_main.exit.i
 
-_mi_is_main_thread.exit.i:                        ; preds = %bb.b, %mi_theap_is_initialized.exit.thread.i
-  %3 = phi i1 [ true, %mi_theap_is_initialized.exit.thread.i ], [ %2, %bb.b ]
+_mi_is_main_thread.exit.i:                        ; preds = %mi_theap_is_initialized.exit.thread.i
+  %3 = tail call ptr @llvm.thread.pointer.p0()
+  %4 = ptrtoint ptr %3 to i64                     ; 5 uses
+  %5 = icmp eq i64 %i.g, %4
   %i.k = icmp eq ptr %0, null                     ; 2 uses
-  %or.cond.i = and i1 %i.k, %3
+  %or.cond.i = and i1 %i.k, %5
   br i1 %or.cond.i, label %bb.c, label %bb.f
 
-bb.c:                                             ; preds = %_mi_is_main_thread.exit.i
+bb.c:                                             ; preds = %_mi_is_main_thread.exit.i, %._mi_is_main_thread.exit_crit_edge.i
   %i.l = load ptr, ptr @mi_process_heap_main, align 64, !tbaa !31
   %i.m = icmp eq ptr %i.l, null
   br i1 %i.m, label %bb.d, label %mi_heap_main_init.exit.i, !prof !26
@@ -276,10 +281,9 @@ bb.k:                                             ; preds = %bb.j
   %i.y = load atomic ptr, ptr %i.v acquire, align 8
   br label %mi_heap_main.exit.i
 
-mi_heap_main.exit.i:                              ; preds = %bb.k, %bb.j, %_mi_subproc.exit.i.i, %bb.f
-  %.021.i = phi ptr [ %0, %bb.f ], [ %i.w, %_mi_subproc.exit.i.i ], [ %i.y, %bb.k ], [ @mi_process_heap_main, %bb.j ] ; 6 uses
-  %4 = tail call ptr @llvm.thread.pointer.p0()
-  %5 = ptrtoint ptr %4 to i64                     ; 2 uses
+mi_heap_main.exit.i:                              ; preds = %bb.k, %bb.j, %_mi_subproc.exit.i.i, %bb.f, %bb.b
+  %.pre-phi41.i = phi i64 [ %i.j, %bb.b ], [ %4, %bb.k ], [ %4, %bb.j ], [ %4, %_mi_subproc.exit.i.i ], [ %4, %bb.f ] ; 2 uses
+  %.021.i = phi ptr [ %0, %bb.b ], [ %i.y, %bb.k ], [ @mi_process_heap_main, %bb.j ], [ %i.w, %_mi_subproc.exit.i.i ], [ %0, %bb.f ] ; 6 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.021.i, i64 64 ; 3 uses
   %i.aa = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.z) #13 ; 3 uses
   %.not.i.i31.i = icmp eq i32 %i.aa, 0
@@ -299,7 +303,7 @@ mi_lock_acquire.exit.i.i:                         ; preds = %bb.l, %mi_heap_main
   %.013.i.i = phi ptr [ %.0.i.i, %bb.m ], [ %.011.i.i, %mi_lock_acquire.exit.i.i ] ; 3 uses
   %i.ac = load ptr, ptr %.013.i.i, align 8, !tbaa !21
   %i.ad = load i64, ptr %i.ac, align 8, !tbaa !34
-  %i.ae = icmp eq i64 %i.ad, %5
+  %i.ae = icmp eq i64 %i.ad, %.pre-phi41.i
   br i1 %i.ae, label %mi_heap_check_for_existing_theap.exit.i, label %bb.m
 
 bb.m:                                             ; preds = %.lr.ph.i.i
@@ -335,7 +339,7 @@ bb.n:                                             ; preds = %.loopexit.i
   %i.ao = call i32 @_mi_os_numa_node() #13
   %i.ap = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
   store i32 %i.ao, ptr %i.ap, align 8, !tbaa !59
-  store i64 %5, ptr %i.aj, align 8, !tbaa !34
+  store i64 %.pre-phi41.i, ptr %i.aj, align 8, !tbaa !34
   %i.aq = load ptr, ptr %i.an, align 8, !tbaa !25
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 1432
   %i.as = atomicrmw add ptr %i.ar, i64 1 monotonic, align 8

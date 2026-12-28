@@ -205,7 +205,12 @@ bb.q:                                             ; preds = %bb.p
   %i.ai = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1528), align 8
   %i.aj = icmp sgt i32 %i.ai, 1
   %or.cond.i41 = select i1 %.not.i, i1 %i.aj, i1 false
-  br i1 %or.cond.i41, label %bb.r, label %confAllowsExpireDel.exit
+  br i1 %or.cond.i41, label %bb.r, label %.confAllowsExpireDel.exit_crit_edge
+
+.confAllowsExpireDel.exit_crit_edge:              ; preds = %bb.q
+  %4 = and i32 %3, 2
+  %.not3444 = icmp eq i32 %4, 0
+  br i1 %.not3444, label %bb.t, label %keyIsExpired.exit.thread
 
 bb.r:                                             ; preds = %bb.q
   %i.ak = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1504), align 8, !tbaa !199
@@ -214,14 +219,10 @@ bb.r:                                             ; preds = %bb.q
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 112
   %i.ao = load i64, ptr %i.an, align 8, !tbaa !200
   %i.ap = and i64 %i.ao, 268435456
-  %i.aq = icmp eq i64 %i.ap, 0
-  br label %confAllowsExpireDel.exit
-
-confAllowsExpireDel.exit:                         ; preds = %bb.q, %bb.r
-  %.0.i = phi i1 [ true, %bb.q ], [ %i.aq, %bb.r ]
-  %4 = and i32 %3, 2
-  %.not34 = icmp eq i32 %4, 0
-  %or.cond40 = and i1 %.not34, %.0.i
+  %5 = icmp eq i64 %i.ap, 0
+  %6 = and i32 %3, 2
+  %i.aq = icmp eq i32 %6, 0
+  %or.cond40 = and i1 %i.aq, %5
   br i1 %or.cond40, label %bb.t, label %keyIsExpired.exit.thread
 
 bb.s:                                             ; preds = %bb.p
@@ -229,7 +230,7 @@ bb.s:                                             ; preds = %bb.p
   %.not34.old = icmp eq i32 %.old, 0
   br i1 %.not34.old, label %bb.t, label %keyIsExpired.exit.thread
 
-bb.t:                                             ; preds = %confAllowsExpireDel.exit, %bb.s
+bb.t:                                             ; preds = %.confAllowsExpireDel.exit_crit_edge, %bb.r, %bb.s
   %i.ar = tail call i32 @isPausedActionsWithUpdate(i32 noundef 4) #20
   %.not35 = icmp eq i32 %i.ar, 0
   br i1 %.not35, label %bb.u, label %keyIsExpired.exit.thread
@@ -249,8 +250,8 @@ bb.w:                                             ; preds = %bb.u
   tail call void @decrRefCount(ptr noundef %i.au) #20
   br label %keyIsExpired.exit.thread
 
-keyIsExpired.exit.thread:                         ; preds = %bb.k, %dbFindExpires.exit.i.i, %getExpire.exit.i, %bb.i, %bb.e, %bb.v, %bb.w, %bb.t, %bb.s, %confAllowsExpireDel.exit, %bb.o, %bb.n, %bb.f, %keyIsExpired.exit
-  %.0 = phi i32 [ 0, %bb.n ], [ 2, %bb.v ], [ %spec.select, %bb.e ], [ 0, %bb.f ], [ 1, %confAllowsExpireDel.exit ], [ 1, %bb.s ], [ 1, %bb.t ], [ 1, %bb.o ], [ 0, %keyIsExpired.exit ], [ 2, %bb.w ], [ 0, %bb.i ], [ 0, %getExpire.exit.i ], [ 0, %dbFindExpires.exit.i.i ], [ 0, %bb.k ]
+keyIsExpired.exit.thread:                         ; preds = %bb.k, %dbFindExpires.exit.i.i, %getExpire.exit.i, %bb.i, %.confAllowsExpireDel.exit_crit_edge, %bb.e, %bb.v, %bb.w, %bb.t, %bb.s, %bb.r, %bb.o, %bb.n, %bb.f, %keyIsExpired.exit
+  %.0 = phi i32 [ 0, %bb.n ], [ 2, %bb.v ], [ %spec.select, %bb.e ], [ 0, %bb.f ], [ 1, %bb.r ], [ 1, %bb.s ], [ 1, %bb.t ], [ 1, %bb.o ], [ 0, %keyIsExpired.exit ], [ 2, %bb.w ], [ 1, %.confAllowsExpireDel.exit_crit_edge ], [ 0, %bb.i ], [ 0, %getExpire.exit.i ], [ 0, %dbFindExpires.exit.i.i ], [ 0, %bb.k ]
   ret i32 %.0
 }
 

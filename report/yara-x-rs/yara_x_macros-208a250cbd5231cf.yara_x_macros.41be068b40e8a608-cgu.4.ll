@@ -202,7 +202,7 @@ bb.a:
           to label %.noexc unwind label %bb.r
 
 .noexc:                                           ; preds = %bb.a
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
   %i.m = invoke zeroext i1 @_RNvMNtCskKLDkoKarTP_4core6optionINtB2_6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtCsbiVIOMxcYgN_3syn4item5FnArgEE7is_someB1k_(ptr nonnull align 8 %i.l) #21
           to label %bb.b unwind label %bb.r
 
@@ -298,26 +298,34 @@ bb.q:                                             ; preds = %bb.f, %bb.h
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCsbiVIOMxcYgN_3syn4item5FnArgEECs5DWzffbHtVc_13yara_x_macros(ptr nonnull align 8 %i.j) #23
           to label %.thread unwind label %bb.o
 
-.thread:                                          ; preds = %bb.d, %.thread16, %bb.r
-  %.sroa.02.014 = phi i1 [ true, %bb.r ], [ %.not5, %bb.d ], [ %.sroa.02.123, %.thread16 ]
-  %.pn.pn.pn13 = phi { ptr, i32 } [ %i.v, %bb.r ], [ %lpad.thr_comm.split-lp, %bb.d ], [ %.pn.pn21, %.thread16 ]
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.t = load ptr, ptr %2, align 8
+.thread:                                          ; preds = %.thread16, %bb.d
+  %.sroa.02.122 = phi i1 [ %.not5, %bb.d ], [ %.sroa.02.123, %.thread16 ]
+  %.pn.pn20 = phi { ptr, i32 } [ %lpad.thr_comm.split-lp, %bb.d ], [ %.pn.pn21, %.thread16 ] ; 2 uses
+  %i.t = load ptr, ptr %i.l, align 8
   %i.u = icmp ne ptr %i.t, null
-  %or.cond = and i1 %.sroa.02.014, %i.u
+  %or.cond = and i1 %.sroa.02.122, %i.u
   br i1 %or.cond, label %bb.t, label %bb.s
 
 bb.r:                                             ; preds = %.noexc, %bb.a, %bb.b
   %i.v = landingpad { ptr, i32 }
-          cleanup
+          cleanup                                 ; 2 uses
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecTNtNtCsbiVIOMxcYgN_3syn4item5FnArgNtNtB1d_5token5CommaEEEB1d_(ptr align 8 %1) #23
-          to label %.thread unwind label %bb.o
+          to label %._crit_edge unwind label %bb.o
 
-bb.s:                                             ; preds = %bb.t, %.thread
-  resume { ptr, i32 } %.pn.pn.pn13
+._crit_edge:                                      ; preds = %bb.r
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %3 = load ptr, ptr %2, align 8
+  %.not32 = icmp eq ptr %3, null
+  br i1 %.not32, label %bb.s, label %bb.t
 
-bb.t:                                             ; preds = %.thread
-  invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtCsbiVIOMxcYgN_3syn4item5FnArgEEB1e_(ptr nonnull align 8 %2) #23
+bb.s:                                             ; preds = %._crit_edge, %bb.t, %.thread
+  %.pn.pn.pn1330 = phi { ptr, i32 } [ %i.v, %._crit_edge ], [ %.pn.pn.pn1331, %bb.t ], [ %.pn.pn20, %.thread ]
+  resume { ptr, i32 } %.pn.pn.pn1330
+
+bb.t:                                             ; preds = %._crit_edge, %.thread
+  %4 = phi ptr [ %2, %._crit_edge ], [ %i.l, %.thread ]
+  %.pn.pn.pn1331 = phi { ptr, i32 } [ %i.v, %._crit_edge ], [ %.pn.pn20, %.thread ]
+  invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtCsbiVIOMxcYgN_3syn4item5FnArgEEB1e_(ptr nonnull align 8 %4) #23
           to label %bb.s unwind label %bb.o
 }
 

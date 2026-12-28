@@ -202,7 +202,7 @@ bb.ap:                                            ; preds = %bb.ao
   br i1 %i.ec, label %_RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterINtNtCsf3Ta7LF998c_4core6result6ResultNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileNtNtCs5Xr050g3D4S_3std4path7PathBufEENtNtNtNtB11_4iter6traits8iterator8Iterator4nextB1C_.exit.thread, label %_RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterINtNtCsf3Ta7LF998c_4core6result6ResultNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileNtNtCs5Xr050g3D4S_3std4path7PathBufEENtNtNtNtB11_4iter6traits8iterator8Iterator4nextB1C_.exit
 
 .body:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.bd, %bb.bu, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit171, %bb.cq, %bb.au, %.body136
-  %.pn112 = phi { ptr, i32 } [ %.pn196, %.body136 ], [ %.pn196, %bb.cq ], [ %i.fx, %bb.bu ], [ %i.ep, %bb.au ], [ %eh.lpad-body142201, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit171 ], [ %i.ew, %bb.bd ], [ %lpad.loopexit.split-lp423, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn112 = phi { ptr, i32 } [ %.pn196, %.body136 ], [ %.pn196, %bb.cq ], [ %i.fx, %bb.bu ], [ %i.ep, %bb.au ], [ %eh.lpad-body142201, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit171 ], [ %lpad.loopexit.split-lp423, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.ew, %bb.bd ]
   invoke void @_RNvXse_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterINtNtCsf3Ta7LF998c_4core6result6ResultNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileNtNtCs5Xr050g3D4S_3std4path7PathBufEENtNtNtB11_3ops4drop4Drop4dropB1C_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.s)
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterINtNtB4_6result6ResultNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileNtNtCs5Xr050g3D4S_3std4path7PathBufEEEB1P_.exit unwind label %bb.cp
 
@@ -605,7 +605,7 @@ bb.cd:                                            ; preds = %bb.cb
   %.sroa.747.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 24 ; 2 uses
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bb, i64 8
   %i.ju = getelementptr inbounds nuw i8, ptr %i.bb, i64 96
-  %i.jv = getelementptr inbounds nuw i8, ptr %i.bb, i64 104 ; 4 uses
+  %i.jv = getelementptr inbounds nuw i8, ptr %i.bb, i64 104 ; 5 uses
   %i.jw = getelementptr inbounds nuw i8, ptr %i.bb, i64 136
   %i.jx = getelementptr inbounds nuw i8, ptr %i.bb, i64 137
   %i.jy = getelementptr inbounds nuw i8, ptr %i.at, i64 8
@@ -1008,8 +1008,8 @@ bb.fw:                                            ; preds = %bb.fv
   %i.pr = icmp eq i64 %i.po, 0
   br i1 %i.pr, label %_RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileENtNtNtNtCsf3Ta7LF998c_4core4iter6traits8iterator8Iterator4nextB10_.exit.thread, label %_RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileENtNtNtNtCsf3Ta7LF998c_4core4iter6traits8iterator8Iterator4nextB10_.exit
 
-_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit352: ; preds = %bb.gb, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit, %bb.hi, %.body331.a
-  %.pn254.pn.pn = phi { ptr, i32 } [ %.pn254.pn, %bb.hi ], [ %.pn254.pn, %.body331.a ], [ %lpad.thr_comm521, %bb.gb ], [ %eh.lpad-body335520, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit ]
+_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit352: ; preds = %bb.gb, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit, %bb.hi, %.body331, %.body331.a
+  %.pn254.pn.pn = phi { ptr, i32 } [ %eh.lpad-body332, %.body331 ], [ %.pn254515, %.body331.a ], [ %lpad.thr_comm521, %bb.gb ], [ %.pn254.pn536, %bb.hi ], [ %eh.lpad-body335520, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit ]
   invoke void @_RNvXse_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropB10_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.bc)
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterNtNtCsbzNSmZPCnTx_10tgrep_core7builder13ExtractedFileEEB1t_.exit unwind label %bb.as
 
@@ -1110,7 +1110,7 @@ bb.gg:                                            ; preds = %bb.gf
   %i.qj = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXs1_NtCsgCecv3eZDcN_5alloc7raw_vecINtB5_6RawVechENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCsbzNSmZPCnTx_10tgrep_core(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ba)
-          to label %.body331.a unwind label %bb.gh
+          to label %.body331 unwind label %bb.gh
 
 bb.gh:                                            ; preds = %bb.gg
   %i.qk = landingpad { ptr, i32 }
@@ -1334,16 +1334,14 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit: ; preds = %.body334.thread
   br i1 %.sroa.0129.1.lpad-body519, label %bb.hg, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit352
 
-.body331.a:                                       ; preds = %bb.hh, %bb.gg, %bb.hg
-  %.sroa.0130.1 = phi i1 [ %.sroa.0130.0514, %bb.hg ], [ true, %bb.gg ], [ true, %bb.hh ]
-  %.pn254.pn = phi { ptr, i32 } [ %.pn254515, %bb.hg ], [ %i.qj, %bb.gg ], [ %i.ri, %bb.hh ] ; 2 uses
+.body331.a:                                       ; preds = %bb.hg
   %i.rg = load ptr, ptr %i.jv, align 8, !noundef !5
   %i.rh = icmp ne ptr %i.rg, null
-  %or.cond = and i1 %.sroa.0130.1, %i.rh
+  %or.cond = and i1 %.sroa.0130.0514, %i.rh
   br i1 %or.cond, label %bb.hi, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit352
 
 bb.hg:                                            ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit, %.thread510
-  %.pn254515 = phi { ptr, i32 } [ %i.qc, %.thread510 ], [ %eh.lpad-body335520, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit ]
+  %.pn254515 = phi { ptr, i32 } [ %i.qc, %.thread510 ], [ %eh.lpad-body335520, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit ] ; 2 uses
   %.sroa.0130.0514 = phi i1 [ true, %.thread510 ], [ false, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit ]
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECsbzNSmZPCnTx_10tgrep_core(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ba) #22
           to label %.body331.a unwind label %bb.as
@@ -1351,9 +1349,16 @@ bb.hg:                                            ; preds = %_RINvNtCsf3Ta7LF998
 bb.hh:                                            ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsbzNSmZPCnTx_10tgrep_core.exit.i
   %i.ri = landingpad { ptr, i32 }
           cleanup
-  br label %.body331.a
+  br label %.body331
 
-bb.hi:                                            ; preds = %.body331.a
+.body331:                                         ; preds = %bb.gg, %bb.hh
+  %eh.lpad-body332 = phi { ptr, i32 } [ %i.ri, %bb.hh ], [ %i.qj, %bb.gg ] ; 2 uses
+  %7 = load ptr, ptr %i.jv, align 8, !noundef !5
+  %.not540 = icmp eq ptr %7, null
+  br i1 %.not540, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit352, label %bb.hi
+
+bb.hi:                                            ; preds = %.body331, %.body331.a
+  %.pn254.pn536 = phi { ptr, i32 } [ %eh.lpad-body332, %.body331 ], [ %.pn254515, %.body331.a ]
   invoke void @_RNvXsg_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksEENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropBU_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.jv)
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbzNSmZPCnTx_10tgrep_core7trigram12TrigramMasksINtNtB4_4hash18BuildHasherDefaultNtB1z_13TrigramHasherEEEB1B_.exit352 unwind label %bb.as
 

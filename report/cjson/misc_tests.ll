@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %.lr.ph51.i
   %.02030.i.i = phi ptr [ %i.ap, %bb.k ], [ %1, %.preheader.i.i ]
   %.02129.i.i = phi ptr [ %i.aq, %bb.k ], [ %i.z, %.preheader.i.i ]
   %i.ao = icmp eq i8 %i.an, 0
-  br i1 %i.ao, label %get_object_item.exit.a, label %bb.k
+  br i1 %i.ao, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph.i.i
   %i.ap = getelementptr inbounds nuw i8, ptr %.02030.i.i, i64 1 ; 2 uses
@@ -225,18 +225,19 @@ case_insensitive_strcmp.exit.thread30.i:          ; preds = %bb.k, %.preheader.i
   %.not23.i = icmp eq ptr %i.ba, null
   br i1 %.not23.i, label %cJSON_ReplaceItemViaPointer.exit, label %.lr.ph51.i
 
-get_object_item.exit.a:                           ; preds = %bb.h, %bb.j, %.lr.ph.i.i
-  %.019.i = phi ptr [ %.150.i, %.lr.ph.i.i ], [ %.150.i, %bb.j ], [ %.048.i, %bb.h ] ; 6 uses
+get_object_item.exit.a:                           ; preds = %bb.h, %bb.j
+  %.019.i.ph = phi ptr [ %.150.i, %bb.j ], [ %.048.i, %bb.h ]
   br i1 %.not2349.i, label %cJSON_ReplaceItemViaPointer.exit, label %bb.l
 
-bb.l:                                             ; preds = %get_object_item.exit.a
-  %i.bb = icmp eq ptr %2, %.019.i
+bb.l:                                             ; preds = %.lr.ph.i.i, %get_object_item.exit.a
+  %.019.i53 = phi ptr [ %.019.i.ph, %get_object_item.exit.a ], [ %.150.i, %.lr.ph.i.i ] ; 6 uses
+  %i.bb = icmp eq ptr %2, %.019.i53
   br i1 %i.bb, label %cJSON_ReplaceItemViaPointer.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.bd = load <2 x ptr>, ptr %.019.i, align 8, !tbaa !76
-  %i.be = load ptr, ptr %.019.i, align 8, !tbaa !43 ; 3 uses
+  %i.bd = load <2 x ptr>, ptr %.019.i53, align 8, !tbaa !76
+  %i.be = load ptr, ptr %.019.i53, align 8, !tbaa !43 ; 3 uses
   store <2 x ptr> %i.bd, ptr %2, align 8, !tbaa !76
   %.not.i20 = icmp eq ptr %i.be, null
   br i1 %.not.i20, label %bb.o, label %bb.n
@@ -247,7 +248,7 @@ bb.n:                                             ; preds = %bb.m
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m
-  %i.bg = icmp eq ptr %i.t, %.019.i
+  %i.bg = icmp eq ptr %i.t, %.019.i53
   br i1 %i.bg, label %bb.p, label %bb.s
 
 bb.p:                                             ; preds = %bb.o
@@ -285,12 +286,12 @@ bb.v:                                             ; preds = %bb.u
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u, %bb.r
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.019.i, i8 0, i64 16, i1 false), !tbaa !76
-  tail call void @cJSON_Delete(ptr noundef nonnull %.019.i)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.019.i53, i8 0, i64 16, i1 false), !tbaa !76
+  tail call void @cJSON_Delete(ptr noundef nonnull %.019.i53)
   br label %cJSON_ReplaceItemViaPointer.exit
 
-cJSON_ReplaceItemViaPointer.exit:                 ; preds = %bb.i, %.lr.ph.i, %case_insensitive_strcmp.exit.thread30.i, %.preheader41.i, %.preheader.i, %bb.f, %bb.w, %bb.l, %get_object_item.exit.a, %cJSON_strdup.exit.thread, %bb.a
-  %.0 = phi i32 [ 0, %cJSON_strdup.exit.thread ], [ 0, %bb.a ], [ 1, %bb.w ], [ 0, %.preheader41.i ], [ 0, %get_object_item.exit.a ], [ 1, %bb.l ], [ 0, %bb.f ], [ 0, %.preheader.i ], [ 0, %case_insensitive_strcmp.exit.thread30.i ], [ 0, %.lr.ph.i ], [ 0, %bb.i ]
+cJSON_ReplaceItemViaPointer.exit:                 ; preds = %bb.i, %.lr.ph.i, %case_insensitive_strcmp.exit.thread30.i, %get_object_item.exit.a, %.preheader41.i, %.preheader.i, %bb.f, %bb.w, %bb.l, %cJSON_strdup.exit.thread, %bb.a
+  %.0 = phi i32 [ 0, %cJSON_strdup.exit.thread ], [ 0, %bb.a ], [ 1, %bb.w ], [ 0, %.preheader41.i ], [ 0, %case_insensitive_strcmp.exit.thread30.i ], [ 1, %bb.l ], [ 0, %bb.f ], [ 0, %.preheader.i ], [ 0, %get_object_item.exit.a ], [ 0, %.lr.ph.i ], [ 0, %bb.i ]
   ret i32 %.0
 }
 

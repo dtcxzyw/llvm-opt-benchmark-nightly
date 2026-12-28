@@ -205,7 +205,7 @@ _ZNK9dtNavMesh14getPolyRefBaseEPK10dtMeshTile.exit: ; preds = %bb.a
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.i
-  %.099132 = phi i32 [ %.1100166, %bb.i ], [ 0, %.lr.ph.preheader ] ; 5 uses
+  %.099132 = phi i32 [ %.1100166, %bb.i ], [ 0, %.lr.ph.preheader ] ; 6 uses
   %.0101131 = phi ptr [ %.1102, %bb.i ], [ %i.b, %.lr.ph.preheader ] ; 10 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %.0101131, i64 6
   %i.ch = load i16, ptr %i.cg, align 2, !tbaa !69
@@ -239,10 +239,10 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.cv, label %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread, label %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit
 
 _Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread: ; preds = %bb.e
-  %i.cw = getelementptr inbounds nuw i8, ptr %.0101131, i64 12 ; 2 uses
-  %i.cx = load i32, ptr %i.cw, align 4, !tbaa !116
+  %i.cw = getelementptr inbounds nuw i8, ptr %.0101131, i64 12
+  %i.cx = load i32, ptr %i.cw, align 4, !tbaa !116 ; 2 uses
   %i.cy = icmp sgt i32 %i.cx, -1
-  br label %bb.f
+  br i1 %i.cy, label %bb.g, label %bb.h
 
 _Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit:        ; preds = %bb.e
   %i.cz = getelementptr inbounds nuw i8, ptr %.0101131, i64 4
@@ -265,27 +265,28 @@ _Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit:        ; preds = %bb.e
   store i32 %i.dg, ptr %i.dj, align 4, !tbaa !41
   br label %bb.g
 
-bb.f:                                             ; preds = %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit
-  %6 = phi i1 [ %i.cy, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread ], [ %i.de, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit ]
-  %7 = phi ptr [ %i.cw, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread ], [ %i.dc, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit ]
-  %8 = phi i1 [ false, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread ], [ %spec.select16.i, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit ]
-  %or.cond3 = or i1 %6, %8
-  br i1 %or.cond3, label %bb.g, label %bb.h
+bb.f:                                             ; preds = %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit
+  %or.cond3 = or i1 %spec.select16.i, %i.de
+  br i1 %or.cond3, label %bb.g, label %._crit_edge168
 
-bb.g:                                             ; preds = %.thread, %bb.f
-  %.1100167 = phi i32 [ %i.dh, %.thread ], [ %.099132, %bb.f ]
+._crit_edge168:                                   ; preds = %bb.f
+  %.pre = load i32, ptr %i.dc, align 4, !tbaa !116
+  br label %bb.h
+
+bb.g:                                             ; preds = %.thread, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread, %bb.f
+  %.1100134 = phi i32 [ %.099132, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread ], [ %.099132, %bb.f ], [ %i.dh, %.thread ]
   %i.dk = getelementptr inbounds nuw i8, ptr %.0101131, i64 16
   br label %bb.i
 
-bb.h:                                             ; preds = %bb.f
-  %9 = load i32, ptr %7, align 4, !tbaa !116
-  %i.dl = sub nsw i32 0, %9
+bb.h:                                             ; preds = %._crit_edge168, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread
+  %6 = phi i32 [ %i.cx, %_Z20dtOverlapQuantBoundsPKtS0_S0_S0_.exit.thread ], [ %.pre, %._crit_edge168 ]
+  %i.dl = sub nsw i32 0, %6
   %i.dm = sext i32 %i.dl to i64
   %i.dn = getelementptr inbounds [16 x i8], ptr %.0101131, i64 %i.dm
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  %.1100166 = phi i32 [ %.1100167, %bb.g ], [ %.099132, %bb.h ] ; 2 uses
+  %.1100166 = phi i32 [ %.1100134, %bb.g ], [ %.099132, %bb.h ] ; 2 uses
   %.1102 = phi ptr [ %i.dk, %bb.g ], [ %i.dn, %bb.h ] ; 2 uses
   %i.do = icmp ult ptr %.1102, %i.h
   br i1 %i.do, label %.lr.ph, label %.loopexit

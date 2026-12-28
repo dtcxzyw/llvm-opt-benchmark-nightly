@@ -202,9 +202,14 @@ bb.a:
   %.b.i = load i1, ptr @unix_mmap.mi_huge_pages_available, align 1
   %or.cond4.not.i = select i1 %i.e, i1 true, i1 %.b.i
   %spec.select = select i1 %or.cond4.not.i, i32 1409548322, i32 2013528098 ; 2 uses
-  %i.f = tail call fastcc ptr @unix_mmap_prim_aligned(ptr noundef %0, i64 noundef %1, i64 noundef 65536, i32 noundef 3, i32 noundef %spec.select) ; 2 uses
+  %i.f = tail call fastcc ptr @unix_mmap_prim_aligned(ptr noundef %0, i64 noundef %1, i64 noundef 65536, i32 noundef 3, i32 noundef %spec.select) ; 3 uses
   %i.g = icmp eq ptr %i.f, null
-  br i1 %i.g, label %bb.b, label %unix_mmap.exit
+  br i1 %i.g, label %bb.b, label %.unix_mmap.exit_crit_edge
+
+.unix_mmap.exit_crit_edge:                        ; preds = %bb.a
+  store ptr %i.f, ptr %4, align 8, !tbaa !25
+  %5 = icmp ult i32 %2, 64
+  br i1 %5, label %bb.d, label %bb.i
 
 bb.b:                                             ; preds = %bb.a
   %i.h = and i32 %spec.select, 2013265920
@@ -220,23 +225,20 @@ bb.c:                                             ; preds = %bb.b
   %i.j = tail call ptr @__errno_location() #12
   %i.k = load i32, ptr %i.j, align 4, !tbaa !6
   tail call void (ptr, ...) @_mi_warning_message(ptr noundef nonnull @.str.4, i32 noundef %i.k) #11
-  %i.l = tail call fastcc ptr @unix_mmap_prim_aligned(ptr noundef %0, i64 noundef %1, i64 noundef 65536, i32 noundef 3, i32 noundef 1409548322)
-  br label %unix_mmap.exit
-
-unix_mmap.exit:                                   ; preds = %bb.a, %bb.c
-  %.3.i = phi ptr [ %i.f, %bb.a ], [ %i.l, %bb.c ] ; 4 uses
-  store ptr %.3.i, ptr %4, align 8, !tbaa !25
-  %5 = icmp ne ptr %.3.i, null
-  %6 = icmp ult i32 %2, 64
-  %or.cond3 = and i1 %6, %5
+  %i.l = tail call fastcc ptr @unix_mmap_prim_aligned(ptr noundef %0, i64 noundef %1, i64 noundef 65536, i32 noundef 3, i32 noundef 1409548322) ; 4 uses
+  store ptr %i.l, ptr %4, align 8, !tbaa !25
+  %6 = icmp ne ptr %i.l, null
+  %7 = icmp ult i32 %2, 64
+  %or.cond3 = and i1 %7, %6
   br i1 %or.cond3, label %bb.d, label %bb.g
 
-bb.d:                                             ; preds = %unix_mmap.exit
+bb.d:                                             ; preds = %.unix_mmap.exit_crit_edge, %bb.c
+  %.3.i20 = phi ptr [ %i.f, %.unix_mmap.exit_crit_edge ], [ %i.l, %bb.c ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   %i.m = zext nneg i32 %2 to i64
   %i.n = shl nuw i64 1, %i.m
   store i64 %i.n, ptr %i.a, align 8, !tbaa !22
-  %i.o = call i64 (i64, ...) @syscall(i64 noundef 237, ptr noundef nonnull %.3.i, i64 noundef %1, i64 noundef 1, ptr noundef nonnull %i.a, i64 noundef 64, i32 noundef 0) #11
+  %i.o = call i64 (i64, ...) @syscall(i64 noundef 237, ptr noundef nonnull %.3.i20, i64 noundef %1, i64 noundef 1, ptr noundef nonnull %i.a, i64 noundef 64, i32 noundef 0) #11
   %.not = icmp eq i64 %i.o, 0
   br i1 %.not, label %bb.f, label %bb.e
 
@@ -252,8 +254,8 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %.pr = load ptr, ptr %4, align 8, !tbaa !25
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %unix_mmap.exit
-  %i.s = phi ptr [ %.3.i, %unix_mmap.exit ], [ %.pr, %bb.f ]
+bb.g:                                             ; preds = %bb.f, %bb.c
+  %i.s = phi ptr [ %.pr, %bb.f ], [ %i.l, %bb.c ]
   %.not17 = icmp eq ptr %i.s, null
   br i1 %.not17, label %bb.h, label %bb.i
 
@@ -262,9 +264,9 @@ bb.h:                                             ; preds = %.thread, %bb.g
   %i.u = load i32, ptr %i.t, align 4, !tbaa !6
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.g, %bb.h
-  %7 = phi i32 [ %i.u, %bb.h ], [ 0, %bb.g ]
-  ret i32 %7
+bb.i:                                             ; preds = %.unix_mmap.exit_crit_edge, %bb.g, %bb.h
+  %8 = phi i32 [ %i.u, %bb.h ], [ 0, %bb.g ], [ 0, %.unix_mmap.exit_crit_edge ]
+  ret i32 %8
 }
 
 declare void @_mi_warning_message(ptr noundef, ...) local_unnamed_addr #3

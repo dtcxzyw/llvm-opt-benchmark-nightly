@@ -204,17 +204,22 @@ bb.ap:                                            ; preds = %bb.ao, %_ZNSt7__cxx
   %i.kj = add nuw nsw i32 %.032285, 1             ; 3 uses
   %i.kk = load i32, ptr %i.cr, align 8, !tbaa !243
   %i.kl = icmp eq i32 %i.kj, %i.kk
-  %spec.select = and i1 %i.kl, %i.ki
   %i.km = load ptr, ptr %i.ag, align 8, !tbaa !137
   %i.kn = load ptr, ptr %i.af, align 8, !tbaa !136 ; 6 uses
   %i.ko = ptrtoint ptr %i.km to i64
   %i.kp = ptrtoint ptr %i.kn to i64
   %i.kq = sub i64 %i.ko, %i.kp                    ; 2 uses
-  %i.kr = icmp ugt i64 %i.kq, 32
-  %or.cond = or i1 %spec.select, %i.kr
+  %i.kr = icmp ugt i64 %i.kq, 32                  ; 2 uses
+  br i1 %i.kl, label %8, label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.a
+  br i1 %i.kr, label %bb.aq, label %bb.av
+
+8:                                                ; preds = %._crit_edge.a
+  %or.cond = or i1 %i.ki, %i.kr
   br i1 %or.cond, label %bb.aq, label %bb.av
 
-bb.aq:                                            ; preds = %._crit_edge.a
+bb.aq:                                            ; preds = %._crit_edge, %8
   %i.ks = load ptr, ptr %i.p, align 8, !tbaa !177 ; 10 uses
   %i.kt = load ptr, ptr %i.q, align 8, !tbaa !129
   %.not.i.i95 = icmp eq ptr %i.ks, %i.kt
@@ -285,7 +290,7 @@ bb.au:                                            ; preds = %bb.aq
           cleanup
   br label %.loopexit.split-lp
 
-bb.av:                                            ; preds = %._crit_edge.a
+bb.av:                                            ; preds = %._crit_edge, %8
   %i.lm = icmp eq i64 %i.kq, 32
   br i1 %i.lm, label %bb.aw, label %_ZNSt6vectorIN9EmitGroup27FileOrConcatenatedFilesListESaIS1_EE9push_backEOS1_.exit101
 

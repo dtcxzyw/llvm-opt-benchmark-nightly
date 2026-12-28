@@ -204,7 +204,7 @@ current_segment.exit.i:                           ; preds = %bb.ay, %bb.ax
 
 bb.az:                                            ; preds = %.backedge, %current_segment.exit.i
   %.1162 = phi i32 [ %i.hh, %current_segment.exit.i ], [ %i.jk, %.backedge ] ; 7 uses
-  %.087.i = phi i32 [ 0, %current_segment.exit.i ], [ %.087.i.be, %.backedge ] ; 8 uses
+  %.087.i = phi i32 [ 0, %current_segment.exit.i ], [ %.087.i.be, %.backedge ] ; 9 uses
   %.086.i = phi i32 [ 0, %current_segment.exit.i ], [ %.2.i, %.backedge ] ; 3 uses
   %i.hz = icmp slt i32 %.1162, 10
   %or.cond.i141 = and i1 %i.hv, %i.hz
@@ -245,11 +245,11 @@ bb.bd:                                            ; preds = %bb.bc
 
 read_from_url.exit.i144:                          ; preds = %bb.bc
   %i.ir = icmp slt i32 %.1162, 1
-  br i1 %i.ir, label %.thread.i, label %bb.be
+  br i1 %i.ir, label %.thread.i, label %thread-pre-split.i
 
-bb.be:                                            ; preds = %read_from_url.exit.i144, %bb.bd, %bb.az
-  %.2163 = phi i32 [ %i.iq, %bb.bd ], [ %.1162, %read_from_url.exit.i144 ], [ %.1162, %bb.az ] ; 7 uses
-  %.2.i = phi i32 [ %spec.select.i, %bb.bd ], [ %.086.i, %read_from_url.exit.i144 ], [ %.086.i, %bb.az ] ; 2 uses
+bb.be:                                            ; preds = %bb.bd, %bb.az
+  %.2163 = phi i32 [ %i.iq, %bb.bd ], [ %.1162, %bb.az ] ; 7 uses
+  %.2.i = phi i32 [ %spec.select.i, %bb.bd ], [ %.086.i, %bb.az ] ; 6 uses
   %i.is = icmp slt i32 %.2163, 10
   br i1 %i.is, label %thread-pre-split.i, label %bb.bf
 
@@ -341,10 +341,11 @@ bb.bo:                                            ; preds = %read_from_url.exit1
   %.087.i.be = phi i32 [ %i.jd, %bb.bo ], [ %i.jj, %bb.bj ]
   br label %bb.az
 
-thread-pre-split.i:                               ; preds = %read_from_url.exit112.i, %bb.bi, %bb.bf, %bb.be, %bb.bh
-  %.3 = phi i32 [ %.2163, %bb.bh ], [ %i.jk, %read_from_url.exit112.i ], [ %.2163, %bb.bi ], [ %.2163, %bb.bf ], [ %.2163, %bb.be ]
-  %.3.ph.i = phi i32 [ %.087.i, %bb.bh ], [ %i.jj, %read_from_url.exit112.i ], [ %.087.i, %bb.bi ], [ %.087.i, %bb.bf ], [ %.087.i, %bb.be ]
-  %i.kf = icmp ne i32 %.2.i, 0
+thread-pre-split.i:                               ; preds = %read_from_url.exit112.i, %bb.bi, %bb.bf, %bb.be, %read_from_url.exit.i144, %bb.bh
+  %.2.i173 = phi i32 [ %.2.i, %bb.bh ], [ %.086.i, %read_from_url.exit.i144 ], [ %.2.i, %bb.be ], [ %.2.i, %bb.bf ], [ %.2.i, %bb.bi ], [ %.2.i, %read_from_url.exit112.i ]
+  %.3 = phi i32 [ %.2163, %bb.bh ], [ %.1162, %read_from_url.exit.i144 ], [ %i.jk, %read_from_url.exit112.i ], [ %.2163, %bb.bi ], [ %.2163, %bb.bf ], [ %.2163, %bb.be ]
+  %.3.ph.i = phi i32 [ %.087.i, %bb.bh ], [ %.087.i, %read_from_url.exit.i144 ], [ %i.jj, %read_from_url.exit112.i ], [ %.087.i, %bb.bi ], [ %.087.i, %bb.bf ], [ %.087.i, %bb.be ]
+  %i.kf = icmp ne i32 %.2.i173, 0
   br label %.thread.i
 
 .thread.i:                                        ; preds = %read_from_url.exit.i144, %thread-pre-split.i

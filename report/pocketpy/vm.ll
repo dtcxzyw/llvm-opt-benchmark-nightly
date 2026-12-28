@@ -205,22 +205,28 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call i64 @py_toint(ptr noundef %0) #15
-  %i.c = trunc i64 %i.b to i32                    ; 2 uses
-  %5 = icmp slt i32 %i.c, 0
-  %6 = select i1 %5, i32 %1, i32 0
-  %spec.select86 = add nsw i32 %6, %i.c           ; 5 uses
-  %7 = icmp sgt i32 %spec.select86, -1
-  %.not.i = icmp slt i32 %spec.select86, %1
-  %or.cond.i = and i1 %7, %.not.i
-  br i1 %or.cond.i, label %pk__normalize_index.exit.thread, label %pk__normalize_index.exit
+  %i.c = trunc i64 %i.b to i32                    ; 5 uses
+  %.not.i = icmp slt i32 %i.c, 0
+  br i1 %.not.i, label %5, label %._crit_edge.i
 
-pk__normalize_index.exit:                         ; preds = %bb.b
-  %i.d = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 46, ptr noundef nonnull @.str.39, i32 noundef %spec.select86, i32 noundef %1) #15
+._crit_edge.i:                                    ; preds = %bb.b
+  %.not11.i = icmp sgt i32 %1, %i.c
+  br i1 %.not11.i, label %pk__normalize_index.exit.thread, label %pk__normalize_index.exit
+
+5:                                                ; preds = %bb.b
+  %6 = add nsw i32 %1, %i.c                       ; 3 uses
+  %7 = icmp sgt i32 %6, -1
+  br i1 %7, label %pk__normalize_index.exit.thread, label %pk__normalize_index.exit
+
+pk__normalize_index.exit:                         ; preds = %._crit_edge.i, %5
+  %.0 = phi i32 [ %6, %5 ], [ %i.c, %._crit_edge.i ] ; 2 uses
+  %i.d = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 46, ptr noundef nonnull @.str.39, i32 noundef %.0, i32 noundef %1) #15
   br i1 %i.d, label %pk__normalize_index.exit.thread, label %_clip_int.exit73
 
-pk__normalize_index.exit.thread:                  ; preds = %bb.b, %pk__normalize_index.exit
-  store i32 %spec.select86, ptr %2, align 4, !tbaa !47
-  %i.e = add nsw i32 %spec.select86, 1
+pk__normalize_index.exit.thread:                  ; preds = %._crit_edge.i, %5, %pk__normalize_index.exit
+  %.181 = phi i32 [ %.0, %pk__normalize_index.exit ], [ %i.c, %._crit_edge.i ], [ %6, %5 ] ; 2 uses
+  store i32 %.181, ptr %2, align 4, !tbaa !47
+  %i.e = add nsw i32 %.181, 1
   store i32 %i.e, ptr %3, align 4, !tbaa !47
   store i32 1, ptr %4, align 4, !tbaa !47
   br label %_clip_int.exit73
@@ -404,28 +410,27 @@ declare i64 @py_toint(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define zeroext i1 @pk__normalize_index(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load i32, ptr %0, align 4, !tbaa !47     ; 3 uses
+  %i.a = load i32, ptr %0, align 4, !tbaa !47     ; 4 uses
   %i.b = icmp slt i32 %i.a, 0
-  br i1 %i.b, label %bb.b, label %bb.c
+  br i1 %i.b, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %2 = add nsw i32 %i.a, %1                       ; 2 uses
+  %.not11 = icmp slt i32 %i.a, %1
+  br i1 %.not11, label %bb.e, label %bb.d
+
+bb.c:                                             ; preds = %bb.a
+  %2 = add nsw i32 %i.a, %1                       ; 3 uses
   store i32 %2, ptr %0, align 4, !tbaa !47
-  br label %bb.c
+  %3 = icmp sgt i32 %2, -1
+  br i1 %3, label %bb.e, label %bb.d
 
-bb.c:                                             ; preds = %bb.b, %bb.a
-  %3 = phi i32 [ %2, %bb.b ], [ %i.a, %bb.a ]     ; 3 uses
-  %4 = icmp sgt i32 %3, -1
-  %.not = icmp slt i32 %3, %1
-  %or.cond = and i1 %4, %.not
-  br i1 %or.cond, label %bb.e, label %bb.d
-
-bb.d:                                             ; preds = %bb.c
-  %i.c = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 46, ptr noundef nonnull @.str.39, i32 noundef %3, i32 noundef %1) #15
+bb.d:                                             ; preds = %bb.b, %bb.c
+  %4 = phi i32 [ %i.a, %bb.b ], [ %2, %bb.c ]
+  %i.c = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 46, ptr noundef nonnull @.str.39, i32 noundef %4, i32 noundef %1) #15
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.c, %bb.d
-  %.0 = phi i1 [ %i.c, %bb.d ], [ true, %bb.c ]
+bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d
+  %.0 = phi i1 [ %i.c, %bb.d ], [ true, %bb.c ], [ true, %bb.b ]
   ret i1 %.0
 }
 

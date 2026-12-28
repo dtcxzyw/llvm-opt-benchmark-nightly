@@ -205,7 +205,7 @@ bb.a:
   %.not = icmp eq i8 %i.a, 0
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !16   ; 6 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 8 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 9 uses
   br i1 %.not, label %bb.b, label %bb.j
 
 bb.b:                                             ; preds = %bb.a
@@ -226,26 +226,27 @@ bb.c:                                             ; preds = %bb.b
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 36
   %i.p = load i32, ptr %i.o, align 4, !tbaa !25
   %i.q = icmp ult i32 %2, %i.p
-  br i1 %i.q, label %bb.d, label %bb.e
+  br i1 %i.q, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %4 = add nuw i32 %2, 1
-  %5 = tail call fastcc i32 @CutOff(ptr noundef nonnull %0, ptr noundef %i.l, i32 noundef %4)
-  br label %bb.e
+  store i32 0, ptr %i.d, align 4
+  %4 = icmp ult i32 %2, 10
+  br i1 %4, label %bb.f, label %._crit_edge120
 
-bb.e:                                             ; preds = %bb.c, %bb.d
-  %.sink = phi i32 [ %5, %bb.d ], [ 0, %bb.c ]    ; 2 uses
-  store i32 %.sink, ptr %i.d, align 4
-  %i.r = icmp ne i32 %.sink, 0
+bb.e:                                             ; preds = %bb.c
+  %5 = add nuw i32 %2, 1
+  %6 = tail call fastcc i32 @CutOff(ptr noundef nonnull %0, ptr noundef %i.l, i32 noundef %5) ; 2 uses
+  store i32 %6, ptr %i.d, align 4
+  %i.r = icmp ne i32 %6, 0
   %i.s = icmp ult i32 %2, 10
   %or.cond = or i1 %i.s, %i.r
   br i1 %or.cond, label %bb.f, label %._crit_edge120
 
-._crit_edge120:                                   ; preds = %bb.e
+._crit_edge120:                                   ; preds = %bb.d, %bb.e
   %.pre121 = load ptr, ptr %i.m, align 8, !tbaa !28
   br label %bb.g
 
-bb.f:                                             ; preds = %bb.e
+bb.f:                                             ; preds = %bb.d, %bb.e
   %i.t = load ptr, ptr %i.b, align 8, !tbaa !16
   %i.u = ptrtoint ptr %1 to i64
   %i.v = ptrtoint ptr %i.t to i64

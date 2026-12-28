@@ -36,7 +36,13 @@ bb.c:                                             ; preds = %bb.a
   %i.c = zext i8 %i.b to i64                      ; 2 uses
   %i.d = and i64 %i.c, 192
   %i.e = icmp eq i64 %i.d, 128
-  br i1 %i.e, label %.lr.ph, label %._crit_edge
+  br i1 %i.e, label %.lr.ph, label %.preheader.._crit_edge_crit_edge
+
+.preheader.._crit_edge_crit_edge:                 ; preds = %.preheader
+  %3 = getelementptr inbounds nuw i8, ptr @utf8_coding_length, i64 %i.c
+  %4 = load i8, ptr %3, align 1, !tbaa !12        ; 2 uses
+  %5 = icmp eq i8 %4, 0
+  br i1 %5, label %bb.g, label %bb.d
 
 .lr.ph:                                           ; preds = %.preheader, %.lr.ph
   %.037 = phi i32 [ %i.g, %.lr.ph ], [ 1, %.preheader ]
@@ -51,20 +57,19 @@ bb.c:                                             ; preds = %bb.a
   %or.cond29.not = and i1 %i.l, %i.k
   br i1 %or.cond29.not, label %.lr.ph, label %._crit_edge, !llvm.loop !15
 
-._crit_edge:                                      ; preds = %.lr.ph, %.preheader
-  %.lcssa35 = phi i64 [ %i.c, %.preheader ], [ %i.i, %.lr.ph ]
-  %.021.lcssa = phi ptr [ %0, %.preheader ], [ %i.f, %.lr.ph ] ; 2 uses
-  %.0.lcssa = phi i32 [ 1, %.preheader ], [ %i.g, %.lr.ph ]
-  %.lcssa = phi i1 [ false, %.preheader ], [ %i.k, %.lr.ph ]
-  %i.m = getelementptr inbounds nuw i8, ptr @utf8_coding_length, i64 %.lcssa35
+._crit_edge:                                      ; preds = %.lr.ph
+  %i.m = getelementptr inbounds nuw i8, ptr @utf8_coding_length, i64 %i.i
   %i.n = load i8, ptr %i.m, align 1, !tbaa !12    ; 2 uses
   %i.o = icmp eq i8 %i.n, 0
-  %or.cond = or i1 %i.o, %.lcssa
+  %or.cond = or i1 %i.o, %i.k
   br i1 %or.cond, label %bb.g, label %bb.d
 
-bb.d:                                             ; preds = %._crit_edge
-  %i.p = zext i8 %i.n to i32
-  %i.q = sub nsw i32 %i.p, %.0.lcssa              ; 2 uses
+bb.d:                                             ; preds = %.preheader.._crit_edge_crit_edge, %._crit_edge
+  %6 = phi i8 [ %4, %.preheader.._crit_edge_crit_edge ], [ %i.n, %._crit_edge ]
+  %.0.lcssa51 = phi i32 [ 1, %.preheader.._crit_edge_crit_edge ], [ %i.g, %._crit_edge ]
+  %.021.lcssa50 = phi ptr [ %0, %.preheader.._crit_edge_crit_edge ], [ %i.f, %._crit_edge ] ; 2 uses
+  %i.p = zext i8 %6 to i32
+  %i.q = sub nsw i32 %i.p, %.0.lcssa51            ; 2 uses
   %i.r = icmp slt i32 %i.q, 0
   br i1 %i.r, label %bb.g, label %bb.e
 
@@ -76,8 +81,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 %i.q, ptr %2, align 4, !tbaa !14
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.d, %._crit_edge, %bb.f, %bb.e, %bb.c
-  %.1 = phi ptr [ %1, %bb.c ], [ null, %._crit_edge ], [ null, %bb.d ], [ %.021.lcssa, %bb.f ], [ %.021.lcssa, %bb.e ]
+bb.g:                                             ; preds = %.preheader.._crit_edge_crit_edge, %bb.d, %._crit_edge, %bb.f, %bb.e, %bb.c
+  %.1 = phi ptr [ %1, %bb.c ], [ null, %._crit_edge ], [ null, %bb.d ], [ %.021.lcssa50, %bb.f ], [ %.021.lcssa50, %bb.e ], [ null, %.preheader.._crit_edge_crit_edge ]
   ret ptr %.1
 }
 

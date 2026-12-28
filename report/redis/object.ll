@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr i8, ptr %i.d, i64 -1
   %.val.i = load i8, ptr %i.e, align 1, !tbaa !144 ; 2 uses
   %i.f = and i8 %.val.i, 7                        ; 2 uses
-  switch i8 %i.f, label %sdslen.exit [
+  switch i8 %i.f, label %sdslen.exit.thr_comm [
     i8 0, label %bb.c
     i8 1, label %bb.d
     i8 2, label %bb.e
@@ -212,14 +212,12 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.g = lshr i8 %.val.i, 3
-  %2 = zext nneg i8 %i.g to i64
-  br label %sdslen.exit
+  br label %sdslen.exit.thr_comm
 
 bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds i8, ptr %i.d, i64 -3
   %i.i = load i8, ptr %i.h, align 1, !tbaa !144
-  %3 = zext i8 %i.i to i64
-  br label %sdslen.exit
+  br label %sdslen.exit.thr_comm
 
 bb.e:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds i8, ptr %i.d, i64 -5
@@ -238,14 +236,21 @@ bb.g:                                             ; preds = %bb.b
   %i.q = load i64, ptr %i.p, align 1, !tbaa !148
   br label %sdslen.exit
 
-sdslen.exit:                                      ; preds = %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g
-  %.0.i = phi i64 [ %i.q, %bb.g ], [ %2, %bb.c ], [ %3, %bb.d ], [ %i.l, %bb.e ], [ %i.o, %bb.f ], [ 0, %bb.b ] ; 3 uses
+sdslen.exit.thr_comm:                             ; preds = %bb.b, %bb.d, %bb.c
+  %.0.i.ph.shrunk = phi i8 [ 0, %bb.b ], [ %i.i, %bb.d ], [ %i.g, %bb.c ]
+  %.0.i.ph = zext i8 %.0.i.ph.shrunk to i64       ; 2 uses
+  %.not18 = icmp eq i32 %1, 0
+  br i1 %.not18, label %bb.h, label %bb.j
+
+sdslen.exit:                                      ; preds = %bb.e, %bb.f, %bb.g
+  %.0.i = phi i64 [ %i.q, %bb.g ], [ %i.l, %bb.e ], [ %i.o, %bb.f ] ; 3 uses
   %i.r = icmp ugt i64 %.0.i, 32767
   %i.s = icmp ne i32 %1, 0
   %or.cond = or i1 %i.s, %i.r
   br i1 %or.cond, label %bb.j, label %bb.h
 
-bb.h:                                             ; preds = %sdslen.exit
+bb.h:                                             ; preds = %sdslen.exit.thr_comm, %sdslen.exit
+  %.0.i15 = phi i64 [ %.0.i.ph, %sdslen.exit.thr_comm ], [ %.0.i, %sdslen.exit ] ; 2 uses
   %i.t = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1504), align 8, !tbaa !350 ; 2 uses
   %.not12 = icmp eq ptr %i.t, null
   br i1 %.not12, label %sdsavail.exit.thread, label %bb.i
@@ -255,11 +260,12 @@ bb.i:                                             ; preds = %bb.h
   %i.v = load i64, ptr %i.u, align 8, !tbaa !351
   %i.w = and i64 %i.v, 256
   %i.x = icmp ne i64 %i.w, 0
-  %i.y = icmp samesign ult i64 %.0.i, 64
+  %i.y = icmp samesign ult i64 %.0.i15, 64
   %or.cond3 = and i1 %i.y, %i.x
   br i1 %or.cond3, label %bb.j, label %sdsavail.exit.thread
 
-bb.j:                                             ; preds = %bb.i, %sdslen.exit
+bb.j:                                             ; preds = %sdslen.exit.thr_comm, %bb.i, %sdslen.exit
+  %.0.i16 = phi i64 [ %.0.i.ph, %sdslen.exit.thr_comm ], [ %.0.i15, %bb.i ], [ %.0.i, %sdslen.exit ]
   switch i8 %i.f, label %sdsavail.exit.thread [
     i8 4, label %bb.n
     i8 1, label %bb.k
@@ -306,7 +312,7 @@ bb.n:                                             ; preds = %bb.j
 
 sdsavail.exit:                                    ; preds = %bb.k, %bb.l, %bb.m, %bb.n
   %.0.i14 = phi i64 [ %i.as, %bb.m ], [ %i.ax, %bb.n ], [ %i.af, %bb.k ], [ %i.am, %bb.l ]
-  %i.ay = udiv i64 %.0.i, 10
+  %i.ay = udiv i64 %.0.i16, 10
   %i.az = icmp ugt i64 %.0.i14, %i.ay
   br i1 %i.az, label %bb.o, label %sdsavail.exit.thread
 
