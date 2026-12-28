@@ -205,7 +205,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ag, %i.ah
   %i.ai = add nsw i64 %reass.sub, 4602678819172646912
   %i.aj = bitcast i64 %i.ai to double             ; 2 uses
-  %3 = fadd double %i.aj, 0.000000e+00
   %i.ak = fcmp uge double %i.aj, 1.000000e+00
   br i1 %i.ak, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_15random_internal10pcg_engineINS4_13pcg128_paramsILm2549297995355413924ELm4865540595714422341ELm6364136223846793005ELm1442695040888963407EEENS4_17pcg_xsl_rr_128_64EEEEEdRT_.exit
 
@@ -213,7 +212,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_15random_internal10pcg_engineINS4_13pcg128_paramsILm2549297995355413924ELm4865540595714422341ELm6364136223846793005ELm1442695040888963407EEENS4_17pcg_xsl_rr_128_64EEEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.aj, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   store i64 %i.y, ptr %1, align 16, !tbaa !49
   store i64 %.narrow.i.i.i.i.i.i.i, ptr %.sroa.22.0..sroa_idx.i.i.i.i.i, align 8, !tbaa !49
   %i.al = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
@@ -616,7 +615,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ak, %i.al
   %i.am = add nsw i64 %reass.sub, 4602678819172646912
   %i.an = bitcast i64 %i.am to double             ; 2 uses
-  %3 = fadd double %i.an, 0.000000e+00
   %i.ao = fcmp uge double %i.an, 1.000000e+00
   br i1 %i.ao, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_15random_internal13sequence_urbgEEEdRT_.exit
 
@@ -624,7 +622,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_15random_internal13sequence_urbgEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i30 = phi double [ %i.an, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.ap = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.l, double %i.j) ; 3 uses
   br i1 %i.q, label %bb.b, label %bb.c
 
@@ -1027,19 +1025,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.ug = add nsw i64 %reass.sub, 4602678819172646912
   %i.uh = bitcast i64 %i.ug to double             ; 2 uses
   %i.ui = fcmp uge double %i.uh, 1.000000e+00
-  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionIiE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionIiE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i444, %_ZNK4absl12lts_2026052617zipf_distributionIiE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i444, %_ZNK4absl12lts_2026052617zipf_distributionIiE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.uh, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i444 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tw, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i444 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tw, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.uh, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.uj = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.te, double %i.td) ; 3 uses
   br i1 %i.th, label %bb.hc, label %bb.hd
 
@@ -1442,19 +1436,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.ug = add nsw i64 %reass.sub, 4602678819172646912
   %i.uh = bitcast i64 %i.ug to double             ; 2 uses
   %i.ui = fcmp uge double %i.uh, 1.000000e+00
-  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionIaE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionIaE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionIaE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionIaE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.uh, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tw, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tw, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.uh, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.uj = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.te, double %i.td) ; 3 uses
   br i1 %i.th, label %bb.hc, label %bb.hd
 
@@ -1857,19 +1847,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.ug = add nsw i64 %reass.sub, 4602678819172646912
   %i.uh = bitcast i64 %i.ug to double             ; 2 uses
   %i.ui = fcmp uge double %i.uh, 1.000000e+00
-  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionIsE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionIsE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionIsE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionIsE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.uh, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tw, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tw, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.uh, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.uj = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.te, double %i.td) ; 3 uses
   br i1 %i.th, label %bb.hc, label %bb.hd
 
@@ -2272,19 +2258,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.ug = add nsw i64 %reass.sub, 4602678819172646912
   %i.uh = bitcast i64 %i.ug to double             ; 2 uses
   %i.ui = fcmp uge double %i.uh, 1.000000e+00
-  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.ui, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionIlE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionIlE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i444, %_ZNK4absl12lts_2026052617zipf_distributionIlE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i444, %_ZNK4absl12lts_2026052617zipf_distributionIlE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.uh, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i444 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tw, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i444 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tw, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.uh, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.uj = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.te, double %i.td) ; 3 uses
   br i1 %i.th, label %bb.hc, label %bb.hd
 
@@ -2687,19 +2669,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.uf = add nsw i64 %reass.sub, 4602678819172646912
   %i.ug = bitcast i64 %i.uf to double             ; 2 uses
   %i.uh = fcmp uge double %i.ug, 1.000000e+00
-  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionIhE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionIhE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionIhE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionIhE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.ug, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tv, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tv, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.ug, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.ui = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.td, double %i.tc) ; 3 uses
   br i1 %i.tg, label %bb.hc, label %bb.hd
 
@@ -3102,19 +3080,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.uf = add nsw i64 %reass.sub, 4602678819172646912
   %i.ug = bitcast i64 %i.uf to double             ; 2 uses
   %i.uh = fcmp uge double %i.ug, 1.000000e+00
-  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionItE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionItE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionItE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i442, %_ZNK4absl12lts_2026052617zipf_distributionItE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.ug, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tv, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i442 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tv, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.ug, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.ui = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.td, double %i.tc) ; 3 uses
   br i1 %i.tg, label %bb.hc, label %bb.hd
 
@@ -3517,19 +3491,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.uf = add nsw i64 %reass.sub, 4602678819172646912
   %i.ug = bitcast i64 %i.uf to double             ; 2 uses
   %i.uh = fcmp uge double %i.ug, 1.000000e+00
-  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionIjE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionIjE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i444, %_ZNK4absl12lts_2026052617zipf_distributionIjE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i444, %_ZNK4absl12lts_2026052617zipf_distributionIjE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.ug, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i444 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tv, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i444 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tv, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.ug, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.ui = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.td, double %i.tc) ; 3 uses
   br i1 %i.tg, label %bb.hc, label %bb.hd
 
@@ -3932,19 +3902,15 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %i.uf = add nsw i64 %reass.sub, 4602678819172646912
   %i.ug = bitcast i64 %i.uf to double             ; 2 uses
   %i.uh = fcmp uge double %i.ug, 1.000000e+00
-  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
+  br i1 %i.uh, label %.split.i.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
 
 .split.i.i.i.backedge:                            ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %_ZNK4absl12lts_2026052617zipf_distributionImE10param_type14pow_negative_qEd.exit.i, %_ZNK4absl12lts_2026052617zipf_distributionImE10param_type4hinvEd.exit.i
   %.narrow.i.i.i.i.i.i19.i.i.i.be = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %.narrow.i.i.i.i.i.i.i.i.i446, %_ZNK4absl12lts_2026052617zipf_distributionImE10param_type14pow_negative_qEd.exit.i ], [ %.narrow.i.i.i.i.i.i.i.i.i446, %_ZNK4absl12lts_2026052617zipf_distributionImE10param_type4hinvEd.exit.i ]
   br label %.split.i.i.i
 
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i
-  %59 = fadd double %i.ug, 0.000000e+00
-  br label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i
-
-_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %.split.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit
-  %.narrow.i.i.i.i.i.i.i.i.i446 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ %i.tv, %.split.i.i.i ] ; 4 uses
-  %.0.i.i.i32.i = phi double [ %59, %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i.split.loop.exit ], [ 0.000000e+00, %.split.i.i.i ]
+_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit.i: ; preds = %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i, %.split.i.i.i
+  %.narrow.i.i.i.i.i.i.i.i.i446 = phi i64 [ %.narrow.i.i.i.i.i.i.i.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ %i.tv, %.split.i.i.i ] ; 4 uses
+  %.0.i.i.i32.i = phi double [ %i.ug, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i.i ], [ 0.000000e+00, %.split.i.i.i ]
   %i.ui = call double @llvm.fmuladd.f64(double %.0.i.i.i32.i, double %i.td, double %i.tc) ; 3 uses
   br i1 %i.tg, label %bb.hd, label %bb.he
 

@@ -204,7 +204,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub213 = sub nsw i64 %i.jj, %i.jk
   %i.jl = add nsw i64 %reass.sub213, 4602678819172646912
   %i.jm = bitcast i64 %i.jl to double
-  %46 = call double @llvm.fmuladd.f64(double %i.jm, double f0x3FF0000000000001, double 0.000000e+00)
+  %46 = fmul double %i.jm, f0x3FF0000000000001
   %i.jn = fcmp uge double %46, f0x3FF0000000000001
   br i1 %i.jn, label %.split.i.i.i173.i.i, label %.split.i.i.i179.i.i.preheader
 
@@ -294,7 +294,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub216 = sub nsw i64 %i.kx, %i.ky
   %i.kz = add nsw i64 %reass.sub216, 4602678819172646912
   %i.la = bitcast i64 %i.kz to double
-  %47 = call double @llvm.fmuladd.f64(double %i.la, double f0x3FF0000000000001, double 0.000000e+00)
+  %47 = fmul double %i.la, f0x3FF0000000000001
   %i.lb = fcmp uge double %47, f0x3FF0000000000001
   br i1 %i.lb, label %.split.i.i.i202.i.i, label %_ZN4absl12lts_202605267UniformIdNS0_23IntervalClosedClosedTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit208.i.i
 
@@ -697,7 +697,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ct, %i.cu
   %i.cv = add nsw i64 %reass.sub, 4602678819172646912
   %i.cw = bitcast i64 %i.cv to double             ; 2 uses
-  %3 = fadd double %i.cw, 0.000000e+00
   %i.cx = fcmp uge double %i.cw, 1.000000e+00
   br i1 %i.cx, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -705,7 +704,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cw, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cy = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -931,7 +930,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ct, %i.cu
   %i.cv = add nsw i64 %reass.sub, 4602678819172646912
   %i.cw = bitcast i64 %i.cv to double             ; 2 uses
-  %3 = fadd double %i.cw, 0.000000e+00
   %i.cx = fcmp uge double %i.cw, 1.000000e+00
   br i1 %i.cx, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -939,7 +937,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cw, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cy = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -1162,7 +1160,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ct, %i.cu
   %i.cv = add nsw i64 %reass.sub, 4602678819172646912
   %i.cw = bitcast i64 %i.cv to double             ; 2 uses
-  %3 = fadd double %i.cw, 0.000000e+00
   %i.cx = fcmp uge double %i.cw, 1.000000e+00
   br i1 %i.cx, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -1170,7 +1167,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cw, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cy = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -1393,7 +1390,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ct, %i.cu
   %i.cv = add nsw i64 %reass.sub, 4602678819172646912
   %i.cw = bitcast i64 %i.cv to double             ; 2 uses
-  %3 = fadd double %i.cw, 0.000000e+00
   %i.cx = fcmp uge double %i.cw, 1.000000e+00
   br i1 %i.cx, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -1401,7 +1397,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cw, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cy = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -1624,7 +1620,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ct, %i.cu
   %i.cv = add nsw i64 %reass.sub, 4602678819172646912
   %i.cw = bitcast i64 %i.cv to double             ; 2 uses
-  %3 = fadd double %i.cw, 0.000000e+00
   %i.cx = fcmp uge double %i.cw, 1.000000e+00
   br i1 %i.cx, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -1632,7 +1627,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cw, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cy = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -1853,7 +1848,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.cr, %i.cs
   %i.ct = add nsw i64 %reass.sub, 4602678819172646912
   %i.cu = bitcast i64 %i.ct to double             ; 2 uses
-  %3 = fadd double %i.cu, 0.000000e+00
   %i.cv = fcmp uge double %i.cu, 1.000000e+00
   br i1 %i.cv, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -1861,7 +1855,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cu, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cw = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -2084,7 +2078,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.cr, %i.cs
   %i.ct = add nsw i64 %reass.sub, 4602678819172646912
   %i.cu = bitcast i64 %i.ct to double             ; 2 uses
-  %3 = fadd double %i.cu, 0.000000e+00
   %i.cv = fcmp uge double %i.cu, 1.000000e+00
   br i1 %i.cv, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -2092,7 +2085,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i31 = phi double [ %i.cu, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cw = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -2317,7 +2310,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.cs, %i.ct
   %i.cu = add nsw i64 %reass.sub, 4602678819172646912
   %i.cv = bitcast i64 %i.cu to double             ; 2 uses
-  %3 = fadd double %i.cv, 0.000000e+00
   %i.cw = fcmp uge double %i.cv, 1.000000e+00
   br i1 %i.cw, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -2325,7 +2317,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i32 = phi double [ %i.cv, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cx = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -2547,7 +2539,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.cr, %i.cs
   %i.ct = add nsw i64 %reass.sub, 4602678819172646912
   %i.cu = bitcast i64 %i.ct to double             ; 2 uses
-  %4 = fadd double %i.cu, 0.000000e+00
   %i.cv = fcmp uge double %i.cu, 1.000000e+00
   br i1 %i.cv, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit
 
@@ -2555,7 +2546,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %4, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
+  %.0.i.i.i32 = phi double [ %i.cu, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit ]
   %i.cw = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.g, double %i.e) ; 3 uses
   br i1 %i.l, label %bb.b, label %bb.c
 
@@ -2958,7 +2949,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -2966,7 +2956,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !159
   %i.ag = load double, ptr %i.h, align 8, !tbaa !61
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3106,7 +3096,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -3114,7 +3103,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !162
   %i.ag = load double, ptr %i.h, align 8, !tbaa !64
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3254,7 +3243,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -3262,7 +3250,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !165
   %i.ag = load double, ptr %i.h, align 8, !tbaa !68
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3402,7 +3390,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -3410,7 +3397,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !168
   %i.ag = load double, ptr %i.h, align 8, !tbaa !71
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3550,7 +3537,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -3558,7 +3544,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !171
   %i.ag = load double, ptr %i.h, align 8, !tbaa !74
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3698,7 +3684,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -3706,7 +3691,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !174
   %i.ag = load double, ptr %i.h, align 8, !tbaa !77
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3846,7 +3831,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -3854,7 +3838,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i30 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i30 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !177
   %i.ag = load double, ptr %i.h, align 8, !tbaa !80
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i30, double %i.ag, double %i.af) ; 3 uses
@@ -3994,7 +3978,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %3 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -4002,7 +3985,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i31 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !180
   %i.ag = load double, ptr %i.h, align 16, !tbaa !85
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.ag, double %i.af) ; 3 uses
@@ -4143,7 +4126,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.aa, %i.ab
   %i.ac = add nsw i64 %reass.sub, 4602678819172646912
   %i.ad = bitcast i64 %i.ac to double             ; 2 uses
-  %4 = fadd double %i.ad, 0.000000e+00
   %i.ae = fcmp uge double %i.ad, 1.000000e+00
   br i1 %i.ae, label %select.unfold.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit
 
@@ -4151,7 +4133,7 @@ select.unfold.backedge:                           ; preds = %_ZN4absl12lts_20260
   br label %select.unfold
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_6BitGenEEEdRT_.exit: ; preds = %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i31 = phi double [ %4, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
+  %.0.i.i.i31 = phi double [ %i.ad, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %_ZN4absl12lts_2026052615random_internal15FastUniformBitsImEclINS0_6BitGenEEEmRT_.exit.i.i ]
   %i.af = load double, ptr %i.g, align 8, !tbaa !183
   %i.ag = load double, ptr %i.h, align 16, !tbaa !88
   %i.ah = tail call double @llvm.fmuladd.f64(double %.0.i.i.i31, double %i.ag, double %i.af) ; 3 uses
@@ -4554,7 +4536,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub58 = sub nsw i64 %i.ui, %i.uj
   %i.uk = add nsw i64 %reass.sub58, 4602678819172646912
   %i.ul = bitcast i64 %i.uk to double
-  %44 = call double @llvm.fmuladd.f64(double %i.ul, double f0x3FF0000000000001, double 0.000000e+00)
+  %44 = fmul double %i.ul, f0x3FF0000000000001
   %i.um = fcmp uge double %44, f0x3FF0000000000001
   br i1 %i.um, label %.split.i.i.i.i288.i.i, label %.split.i.i.i.i.i299.i.i.preheader
 
@@ -4654,7 +4636,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub60 = sub nsw i64 %i.we, %i.wf
   %i.wg = add nsw i64 %reass.sub60, 4602678819172646912
   %i.wh = bitcast i64 %i.wg to double
-  %45 = call double @llvm.fmuladd.f64(double %i.wh, double f0x3FF0000000000001, double 0.000000e+00)
+  %45 = fmul double %i.wh, f0x3FF0000000000001
   %i.wi = fcmp uge double %45, f0x3FF0000000000001
   br i1 %i.wi, label %.split.i.i.i.i324.i.i, label %.critedge485.i.i
 
@@ -5057,7 +5039,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ai, %i.aj
   %i.ak = add nsw i64 %reass.sub, 4602678819172646912
   %i.al = bitcast i64 %i.ak to double             ; 2 uses
-  %3 = fadd double %i.al, 0.000000e+00
   %i.am = fcmp uge double %i.al, 1.000000e+00
   br i1 %i.am, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5065,7 +5046,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.al, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.an = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
@@ -5192,7 +5173,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ai, %i.aj
   %i.ak = add nsw i64 %reass.sub, 4602678819172646912
   %i.al = bitcast i64 %i.ak to double             ; 2 uses
-  %3 = fadd double %i.al, 0.000000e+00
   %i.am = fcmp uge double %i.al, 1.000000e+00
   br i1 %i.am, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5200,7 +5180,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.al, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.an = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
@@ -5327,7 +5307,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ai, %i.aj
   %i.ak = add nsw i64 %reass.sub, 4602678819172646912
   %i.al = bitcast i64 %i.ak to double             ; 2 uses
-  %3 = fadd double %i.al, 0.000000e+00
   %i.am = fcmp uge double %i.al, 1.000000e+00
   br i1 %i.am, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5335,7 +5314,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.al, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.an = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
@@ -5462,7 +5441,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ai, %i.aj
   %i.ak = add nsw i64 %reass.sub, 4602678819172646912
   %i.al = bitcast i64 %i.ak to double             ; 2 uses
-  %3 = fadd double %i.al, 0.000000e+00
   %i.am = fcmp uge double %i.al, 1.000000e+00
   br i1 %i.am, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5470,7 +5448,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.al, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.an = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
@@ -5597,7 +5575,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ai, %i.aj
   %i.ak = add nsw i64 %reass.sub, 4602678819172646912
   %i.al = bitcast i64 %i.ak to double             ; 2 uses
-  %3 = fadd double %i.al, 0.000000e+00
   %i.am = fcmp uge double %i.al, 1.000000e+00
   br i1 %i.am, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5605,7 +5582,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.al, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.an = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
@@ -5730,7 +5707,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ag, %i.ah
   %i.ai = add nsw i64 %reass.sub, 4602678819172646912
   %i.aj = bitcast i64 %i.ai to double             ; 2 uses
-  %3 = fadd double %i.aj, 0.000000e+00
   %i.ak = fcmp uge double %i.aj, 1.000000e+00
   br i1 %i.ak, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5738,7 +5714,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.aj, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   store i64 %i.y, ptr %1, align 16, !tbaa !34
   store i64 %.narrow.i.i.i.i.i.i.i.i, ptr %.sroa.22.0..sroa_idx.i.i.i.i.i.i, align 8, !tbaa !34
   %i.al = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
@@ -5865,7 +5841,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ag, %i.ah
   %i.ai = add nsw i64 %reass.sub, 4602678819172646912
   %i.aj = bitcast i64 %i.ai to double             ; 2 uses
-  %3 = fadd double %i.aj, 0.000000e+00
   %i.ak = fcmp uge double %i.aj, 1.000000e+00
   br i1 %i.ak, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -5873,7 +5848,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i32 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i32 = phi double [ %i.aj, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   store i64 %i.y, ptr %1, align 16, !tbaa !34
   store i64 %.narrow.i.i.i.i.i.i.i.i, ptr %.sroa.22.0..sroa_idx.i.i.i.i.i.i, align 8, !tbaa !34
   %i.al = tail call double @llvm.fmuladd.f64(double %.0.i.i.i32, double %i.d, double %i.b) ; 3 uses
@@ -6002,7 +5977,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ah, %i.ai
   %i.aj = add nsw i64 %reass.sub, 4602678819172646912
   %i.ak = bitcast i64 %i.aj to double             ; 2 uses
-  %3 = fadd double %i.ak, 0.000000e+00
   %i.al = fcmp uge double %i.ak, 1.000000e+00
   br i1 %i.al, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -6010,7 +5984,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i33 = phi double [ %3, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i33 = phi double [ %i.ak, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   %i.am = tail call double @llvm.fmuladd.f64(double %.0.i.i.i33, double %i.d, double %i.b) ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
@@ -6136,7 +6110,6 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   %reass.sub = sub nsw i64 %i.ag, %i.ah
   %i.ai = add nsw i64 %reass.sub, 4602678819172646912
   %i.aj = bitcast i64 %i.ai to double             ; 2 uses
-  %4 = fadd double %i.aj, 0.000000e+00
   %i.ak = fcmp uge double %i.aj, 1.000000e+00
   br i1 %i.ak, label %.split.i.i.backedge, label %_ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit
 
@@ -6144,7 +6117,7 @@ _ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePos
   br label %.split.i.i
 
 _ZN4absl12lts_2026052625uniform_real_distributionIdEclINS0_14InsecureBitGenEEEdRT_.exit: ; preds = %.split.i.i, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i
-  %.0.i.i.i33 = phi double [ %4, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
+  %.0.i.i.i33 = phi double [ %i.aj, %_ZN4absl12lts_2026052615random_internal20GenerateRealFromBitsIdNS1_19GeneratePositiveTagELb1EEET_mi.exit.i.i ], [ 0.000000e+00, %.split.i.i ]
   store i64 %i.y, ptr %1, align 16, !tbaa !34
   store i64 %.narrow.i.i.i.i.i.i.i.i, ptr %.sroa.22.0..sroa_idx.i.i.i.i.i.i, align 8, !tbaa !34
   %i.al = tail call double @llvm.fmuladd.f64(double %.0.i.i.i33, double %i.d, double %i.b) ; 3 uses
