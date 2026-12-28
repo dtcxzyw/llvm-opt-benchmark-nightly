@@ -205,7 +205,8 @@ bb.p:                                             ; preds = %_ZN9__gnu_cxx27__ex
 _ZNSt12__shared_ptrIN5arrow6BufferELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.p, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %bb.l, %bb.j
   %i.bd = load ptr, ptr %i.z, align 8, !tbaa !269
   %i.be = getelementptr inbounds nuw i8, ptr %i.bd, i64 72
-  %i.bf = load i32, ptr %i.be, align 8, !tbaa !295 ; 4 uses
+  %i.bf = load i32, ptr %i.be, align 8, !tbaa !295
+  %18 = freeze i32 %i.bf                          ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
   %i.bg = load i64, ptr %2, align 8, !tbaa !300
   %i.bh = shl i64 %i.bg, 2
@@ -320,10 +321,10 @@ _ZN5arrow9ArrayData16GetMutableValuesIiEEPT_i.exit: ; preds = %_ZNSt12__shared_p
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %i.cy, -8                      ; 4 uses
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.bf, i64 0
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %18, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %i.cz = trunc i64 %n.vec to i32
-  %i.da = mul i32 %i.bf, %i.cz
+  %i.da = mul i32 %18, %i.cz
   %i.db = shl <4 x i32> %broadcast.splat, splat (i32 2) ; 3 uses
   %i.dc = mul nsw <4 x i32> %broadcast.splat, <i32 0, i32 1, i32 2, i32 3>
   %invariant.op = add <4 x i32> %i.db, %i.db
@@ -368,7 +369,7 @@ bb.ab:                                            ; preds = %bb.r
   %.040140 = phi i32 [ %i.dk, %.lr.ph ], [ %.040140.ph, %.lr.ph.preheader172 ] ; 2 uses
   %i.dj = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i, i64 %.0141
   store i32 %.040140, ptr %i.dj, align 4, !tbaa !31
-  %i.dk = add nsw i32 %.040140, %i.bf
+  %i.dk = add nsw i32 %.040140, %18
   %i.dl = add nuw i64 %.0141, 1
   %exitcond.not = icmp eq i64 %.0141, %i.cx
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !919
@@ -382,7 +383,7 @@ bb.ac:                                            ; preds = %._crit_edge
 
 bb.ad:                                            ; preds = %bb.ac
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #20
-  %i.dp = sext i32 %i.bf to i64                   ; 2 uses
+  %i.dp = sext i32 %18 to i64                     ; 2 uses
   %i.dq = mul nsw i64 %i.dn, %i.dp
   %i.dr = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   %i.ds = load i64, ptr %i.dr, align 8, !tbaa !219

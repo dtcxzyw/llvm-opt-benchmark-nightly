@@ -1,9 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/Mesh?download=true
 inline.NumInlined: 767
 inline.NumDeleted: 290
-loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 8
-loop-unroll.NumUnrolled: 9
+loop-unroll.NumUnrolled: 8
 begin_hunk_0_@_ZN4Mesh4initEv:bb.a
   store ptr %i.bh, ptr %i.bf, align 8, !tbaa !69
   br label %_ZNSt6vectorIiSaIiEE6resizeEm.exit45
@@ -205,7 +204,7 @@ bb.j:                                             ; preds = %.lr.ph105, %._crit_
   %i.gh = sext i32 %i.gd to i64                   ; 6 uses
   %wide.trip.count = sext i32 %i.gf to i64        ; 5 uses
   %i.gi = sub nsw i64 %wide.trip.count, %i.gh     ; 3 uses
-  %min.iters.check = icmp ult i64 %i.gi, 8
+  %min.iters.check = icmp ult i64 %i.gi, 7
   br i1 %min.iters.check, label %.lr.ph.preheader180, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
@@ -608,7 +607,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 68
   %.in = select i1 %i.h, ptr %i.j, ptr %i.k
   %i.l = load i32, ptr %.in, align 4, !tbaa !14   ; 3 uses
-  %i.m = sext i32 %i.e to i64                     ; 6 uses
+  %i.m = sext i32 %i.e to i64                     ; 4 uses
   %i.n = sext i32 %i.l to i64                     ; 2 uses
   %.not5.i.i.i = icmp eq i32 %i.e, %i.l
   br i1 %.not5.i.i.i, label %_ZSt4fillIP7double2S0_EvT_S2_RKT0_.exit, label %.lr.ph.i.i.i.preheader
@@ -639,13 +638,12 @@ _ZSt4fillIP7double2S0_EvT_S2_RKT0_.exit:          ; preds = %.lr.ph.i.i.i.prehea
 
 .lr.ph49:                                         ; preds = %.preheader
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 232
-  %i.aa = load ptr, ptr %i.z, align 8, !tbaa !73  ; 2 uses
-  %i.ab = sub nsw i64 %i.n, %i.m                  ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ab, 2
-  br i1 %min.iters.check, label %scalar.ph, label %vector.body
+  %i.aa = load ptr, ptr %i.z, align 8, !tbaa !73
+  %i.ab = sub nsw i64 %i.n, %i.m
+  br label %vector.body
 
-vector.body:                                      ; preds = %.lr.ph49, %vector.body
-  %index = phi i64 [ %index.next, %vector.body ], [ 0, %.lr.ph49 ] ; 2 uses
+vector.body:                                      ; preds = %vector.body, %.lr.ph49
+  %index = phi i64 [ 0, %.lr.ph49 ], [ %index.next, %vector.body ] ; 2 uses
   %i.ac = add i64 %index, %i.m                    ; 2 uses
   %i.ad = getelementptr inbounds [4 x i8], ptr %i.aa, i64 %i.ac
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !14
@@ -691,20 +689,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.i
   br i1 %exitcond.not, label %.preheader, label %bb.b, !llvm.loop !219
 
-._crit_edge:                                      ; preds = %vector.body, %scalar.ph, %.preheader
+._crit_edge:                                      ; preds = %vector.body, %.preheader
   ret void
-
-scalar.ph:                                        ; preds = %.lr.ph49
-  %6 = getelementptr inbounds [4 x i8], ptr %i.aa, i64 %i.m
-  %7 = load i32, ptr %6, align 4, !tbaa !14
-  %8 = sitofp i32 %7 to double
-  %9 = getelementptr inbounds [16 x i8], ptr %3, i64 %i.m ; 2 uses
-  %10 = load <2 x double>, ptr %9, align 8, !tbaa !85
-  %11 = insertelement <2 x double> poison, double %8, i64 0
-  %12 = shufflevector <2 x double> %11, <2 x double> poison, <2 x i32> zeroinitializer
-  %13 = fdiv <2 x double> %10, %12
-  store <2 x double> %13, ptr %9, align 8, !tbaa !85
-  br label %._crit_edge
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable

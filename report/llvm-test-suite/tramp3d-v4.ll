@@ -205,7 +205,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #47
   %i.a = load i32, ptr %1, align 4, !tbaa !163    ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i32, ptr %i.b, align 4, !tbaa !163  ; 3 uses
+  %i.c = load i32, ptr %i.b, align 4, !tbaa !163
+  %3 = freeze i32 %i.c                            ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.e = load i32, ptr %i.d, align 4, !tbaa !163  ; 5 uses
   %i.f = sext i32 %i.e to i64                     ; 5 uses
@@ -258,10 +259,10 @@ _ZN12DataBlockPtrIiLb0EEC2Em.exit.i:              ; preds = %.loopexit.i.i.i.i.i
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %i.f, 2147483640               ; 4 uses
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.c, i64 0
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %3, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %i.z = trunc nuw nsw i64 %n.vec to i32
-  %i.aa = mul i32 %i.c, %i.z
+  %i.aa = mul i32 %3, %i.z
   %i.ab = add i32 %i.a, %i.aa
   %i.ac = shl <4 x i32> %broadcast.splat, splat (i32 2) ; 3 uses
   %broadcast.splatinsert5 = insertelement <4 x i32> poison, i32 %i.a, i64 0
@@ -298,7 +299,7 @@ middle.block:                                     ; preds = %vector.body
   %.01011.i = phi i32 [ %i.ai, %.lr.ph.i ], [ %.01011.i.ph, %.lr.ph.i.preheader8 ] ; 2 uses
   %i.ah = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %.012.i
   store i32 %.01011.i, ptr %i.ah, align 4, !tbaa !163
-  %i.ai = add nsw i32 %.01011.i, %i.c
+  %i.ai = add nsw i32 %.01011.i, %3
   %i.aj = add nuw nsw i64 %.012.i, 1              ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.aj, %i.f
   br i1 %exitcond.not.i, label %_ZN15IndirectionListIiEC2IiEERKT_S4_l.exit, label %.lr.ph.i, !llvm.loop !3643

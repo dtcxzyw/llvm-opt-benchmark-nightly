@@ -1,9 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/QCS?download=true
 inline.NumInlined: 264
 inline.NumDeleted: 54
-loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumUnrolled: 2
 begin_hunk_0_@_ZN3QCSC2EPK9InputFileP5Hydro:bb.a
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   store ptr %2, ptr %0, align 8, !tbaa !13
@@ -205,7 +204,7 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 376
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !48   ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.b, i64 232
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !80   ; 2 uses
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !80
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 104
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !49   ; 6 uses
   %i.s = sext i32 %6 to i64                       ; 9 uses
@@ -220,7 +219,7 @@ bb.a:
   %i.aa = sub nsw i32 %i.z, %i.u
   %i.ab = sext i32 %i.aa to i64
   %i.ac = shl nsw i64 %i.ab, 4                    ; 2 uses
-  %i.ad = tail call noalias noundef ptr @malloc(i64 noundef %i.ac) #13 ; 9 uses
+  %i.ad = tail call noalias noundef ptr @malloc(i64 noundef %i.ac) #13 ; 7 uses
   %.not5.i.i.i = icmp eq i32 %i.z, %i.u
   br i1 %.not5.i.i.i, label %_ZSt4fillIP7double2S0_EvT_S2_RKT0_.exit, label %.lr.ph.i.i.i.preheader
 
@@ -268,18 +267,14 @@ _ZSt4fillIP7double2S0_EvT_S2_RKT0_.exit:          ; preds = %.lr.ph.i.i.i.prehea
   br i1 %i.aw, label %.lr.ph362.preheader, label %.preheader
 
 .lr.ph362.preheader:                              ; preds = %.preheader359
-  %i.ax = sext i32 %i.u to i64                    ; 3 uses
+  %i.ax = sext i32 %i.u to i64                    ; 2 uses
   %wide.trip.count369 = sext i32 %i.z to i64
-  %i.ay = sub nsw i64 %wide.trip.count369, %i.ax  ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ay, 2
-  br i1 %min.iters.check, label %.lr.ph362, label %vector.body.preheader
-
-vector.body.preheader:                            ; preds = %.lr.ph362.preheader
+  %i.ay = sub nsw i64 %wide.trip.count369, %i.ax
   %invariant.gep = getelementptr [4 x i8], ptr %i.p, i64 %i.ax
   br label %vector.body
 
-vector.body:                                      ; preds = %vector.body.preheader, %vector.body
-  %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.body.preheader ] ; 3 uses
+vector.body:                                      ; preds = %vector.body, %.lr.ph362.preheader
+  %index = phi i64 [ 0, %.lr.ph362.preheader ], [ %index.next, %vector.body ] ; 3 uses
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %index
   %i.az = load i32, ptr %gep, align 4, !tbaa !7
   %broadcast.splatinsert = insertelement <2 x i32> poison, i32 %i.az, i64 0
@@ -326,7 +321,7 @@ vector.body:                                      ; preds = %vector.body.prehead
   %exitcond.not.1 = icmp eq i64 %indvars.iv.next.1, %i.w
   br i1 %exitcond.not.1, label %.preheader359, label %.lr.ph.new, !llvm.loop !71
 
-.preheader:                                       ; preds = %vector.body, %.lr.ph362, %.preheader359
+.preheader:                                       ; preds = %vector.body, %.preheader359
   br i1 %i.ae, label %.lr.ph364, label %._crit_edge
 
 .lr.ph364:                                        ; preds = %.preheader
@@ -339,17 +334,6 @@ vector.body:                                      ; preds = %vector.body.prehead
   %i.ci = getelementptr inbounds nuw i8, ptr %i.b, i64 112
   %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !57 ; 2 uses
   br label %bb.b
-
-.lr.ph362:                                        ; preds = %.lr.ph362.preheader
-  %8 = getelementptr inbounds [4 x i8], ptr %i.p, i64 %i.ax
-  %9 = load i32, ptr %8, align 4, !tbaa !7
-  %10 = sitofp i32 %9 to double
-  %11 = load <2 x double>, ptr %i.ad, align 8, !tbaa !50
-  %12 = insertelement <2 x double> poison, double %10, i64 0
-  %13 = shufflevector <2 x double> %12, <2 x double> poison, <2 x i32> zeroinitializer
-  %14 = fdiv <2 x double> %11, %13
-  store <2 x double> %14, ptr %i.ad, align 8, !tbaa !50
-  br label %.preheader
 
 ._crit_edge:                                      ; preds = %bb.d, %.preheader
   tail call void @free(ptr noundef %i.ad) #11

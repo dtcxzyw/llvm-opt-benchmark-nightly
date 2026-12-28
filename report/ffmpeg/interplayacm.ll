@@ -204,7 +204,8 @@ bb.k:                                             ; preds = %bb.j
   %i.cd = load i32, ptr %i.cc, align 1, !tbaa !34
   %i.ce = and i32 %i.bz, 7
   %i.cf = lshr i32 %i.cd, %i.ce
-  %i.cg = and i32 %i.cf, 65535                    ; 5 uses
+  %.fr = freeze i32 %i.cf
+  %i.cg = and i32 %.fr, 65535                     ; 5 uses
   %i.ch = add i32 %i.bz, 16
   %i.ci = tail call i32 @llvm.umin.i32(i32 %i.bn, i32 %i.ch)
   store i32 %i.ci, ptr %i.au, align 8, !tbaa !50

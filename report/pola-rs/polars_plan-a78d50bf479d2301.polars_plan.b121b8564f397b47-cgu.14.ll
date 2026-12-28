@@ -205,7 +205,8 @@ bb.a:
   %i.e = icmp ugt i64 %.sroa.5.0.copyload, 4294967294, !dbg !48343
   %i.f = trunc nuw i64 %.sroa.5.0.copyload to i32, !dbg !48343
   %i.g = add i32 %i.f, 1, !dbg !48343
-  %.sroa.0.0.i.i = select i1 %i.e, i32 -1, i32 %i.g, !dbg !48343 ; 5 uses
+  %.sroa.0.0.i.i = select i1 %i.e, i32 -1, i32 %i.g, !dbg !48343
+  %2 = freeze i32 %.sroa.0.0.i.i                  ; 5 uses
   %.not.i.i = icmp eq i32 %.sroa.4.0.copyload, 0, !dbg !48344
   br i1 %.not.i.i, label %_RINvXs_NtNtNtCscgRAwXFJnXP_4core4iter8adapters7step_byINtB5_6StepByINtNtNtBb_3ops5range5RangemEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldmmuNCINvNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops9int_range13new_int_rangeNtNtCs1LHh8CLbVkQ_11polars_core9datatypes10UInt32TypeE0NCINvNvB1w_8for_each4callmNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB5d_3VecmE14extend_trustedINtB2f_3MapBQ_B2A_EE0E0E0ECsfcROwRM8ZtH_11polars_plan.exit, label %.lr.ph.i.i.preheader, !dbg !48345
 
@@ -238,11 +239,11 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.preheade
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.i, 4294967288               ; 4 uses
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %.sroa.0.0.i.i, i64 0
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %2, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %i.t = add i64 %.sroa.42.0.copyload, %n.vec     ; 2 uses
   %i.u = trunc nuw i64 %n.vec to i32              ; 2 uses
-  %i.v = mul i32 %.sroa.0.0.i.i, %i.u
+  %i.v = mul i32 %2, %i.u
   %i.w = add i32 %.sroa.0.0.copyload, %i.v
   %i.x = load i32, ptr %i.a, align 4, !dbg !48346, !alias.scope !48325, !noalias !48326
   %broadcast.splatinsert15 = insertelement <4 x i32> poison, i32 %i.x, i64 0, !dbg !48347
@@ -299,7 +300,7 @@ middle.block:                                     ; preds = %vector.body
   store i32 %i.am, ptr %i.an, align 4, !dbg !48351, !noalias !48336
   %i.ao = add i64 %.ph, 1, !dbg !48352            ; 2 uses
   %i.ap = add nuw i32 %.sroa.04.014.i.i.ph, 1, !dbg !48353
-  %i.aq = add i32 %.sroa.02.015.i.i.ph, %.sroa.0.0.i.i, !dbg !48354
+  %i.aq = add i32 %.sroa.02.015.i.i.ph, %2, !dbg !48354
   br label %.lr.ph.i.i.prol.loopexit, !dbg !48345
 
 .lr.ph.i.i.prol.loopexit:                         ; preds = %.lr.ph.i.i.prol, %.lr.ph.i.i.preheader21
@@ -320,7 +321,7 @@ middle.block:                                     ; preds = %vector.body
   %i.av = add i32 %.neg.i.i.i.i, %i.au, !dbg !48349
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %.sroa.63.0.copyload, i64 %i.as, !dbg !48350
   store i32 %i.av, ptr %i.aw, align 4, !dbg !48351, !noalias !48336
-  %i.ax = add i32 %.sroa.02.015.i.i, %.sroa.0.0.i.i, !dbg !48354 ; 2 uses
+  %i.ax = add i32 %.sroa.02.015.i.i, %2, !dbg !48354 ; 2 uses
   %i.ay = load i32, ptr %i.a, align 4, !dbg !48346, !noalias !48326, !noundef !2317
   %i.az = load i32, ptr %i.c, align 4, !dbg !48347, !noalias !48326, !noundef !2317
   %.neg.i.i.i.i.1 = sub i32 %i.ay, %i.ax, !dbg !48348
@@ -330,7 +331,7 @@ middle.block:                                     ; preds = %vector.body
   store i32 %i.ba, ptr %i.bc, align 4, !dbg !48351, !noalias !48336
   %i.bd = add i64 %i.as, 2, !dbg !48352           ; 2 uses
   %i.be = add nuw i32 %.sroa.04.014.i.i, 2, !dbg !48353 ; 2 uses
-  %i.bf = add i32 %i.ax, %.sroa.0.0.i.i, !dbg !48354
+  %i.bf = add i32 %i.ax, %2, !dbg !48354
   %exitcond.not.i.i.1 = icmp eq i32 %i.be, %.sroa.4.0.copyload, !dbg !48344
   br i1 %exitcond.not.i.i.1, label %_RINvXs_NtNtNtCscgRAwXFJnXP_4core4iter8adapters7step_byINtB5_6StepByINtNtNtBb_3ops5range5RangemEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldmmuNCINvNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops9int_range13new_int_rangeNtNtCs1LHh8CLbVkQ_11polars_core9datatypes10UInt32TypeE0NCINvNvB1w_8for_each4callmNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB5d_3VecmE14extend_trustedINtB2f_3MapBQ_B2A_EE0E0E0ECsfcROwRM8ZtH_11polars_plan.exit, label %.lr.ph.i.i, !dbg !48345, !llvm.loop !48310
 

@@ -205,7 +205,8 @@ bb.a:
   %i.e = load i16, ptr %i.d, align 8, !tbaa !430
   %i.f = zext i16 %i.e to i32
   %i.g = mul i32 %i.c, %i.f
-  %i.h = add i32 %i.g, 7
+  %.fr = freeze i32 %i.g
+  %i.h = add i32 %.fr, 7
   %i.i = lshr i32 %i.h, 3                         ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #37
   %i.j = call noundef zeroext i1 @_ZN11OpenImageIO4v3_110ImageInput6ioreadEPvmm(ptr noundef nonnull align 8 dereferenceable(840) %0, ptr noundef nonnull %i.a, i64 noundef 2, i64 noundef 1)
@@ -608,7 +609,8 @@ _ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %bb.h, %bb.i, %bb.j,
   %i.au = load i16, ptr %i.at, align 8, !tbaa !430
   %i.av = zext i16 %i.au to i32
   %i.aw = mul i32 %.088, %i.av
-  %i.ax = add i32 %i.aw, 7
+  %.fr = freeze i32 %i.aw
+  %i.ax = add i32 %.fr, 7
   %i.ay = lshr i32 %i.ax, 3                       ; 3 uses
   store i32 %i.ay, ptr %2, align 8, !tbaa !450
   %i.az = load i16, ptr %i.g, align 8, !tbaa !445 ; 2 uses

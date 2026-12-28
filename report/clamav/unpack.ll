@@ -205,9 +205,10 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader208
   %i.c = getelementptr inbounds nuw [4 x i8], ptr @_ZZN6Unpack8Unpack29EbE16DBitLengthCounts, i64 %indvars.iv251
   %i.d = load i32, ptr %i.c, align 4, !tbaa !71
-  %indvars255 = trunc i64 %indvars.iv251 to i32   ; 2 uses
+  %indvars255 = trunc i64 %indvars.iv251 to i32
   %i.e = trunc i64 %indvars.iv251 to i8
-  %i.f = shl nuw i32 1, %indvars255               ; 2 uses
+  %i.f = shl nuw i32 1, %indvars255
+  %2 = freeze i32 %i.f                            ; 3 uses
   %i.g = sext i32 %.0117233 to i64                ; 4 uses
   %scevgep = getelementptr i8, ptr @_ZZN6Unpack8Unpack29EbE5DBits, i64 %i.g
   %smax = tail call i32 @llvm.smax.i32(i32 %i.d, i32 1) ; 2 uses
@@ -219,16 +220,16 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph
   %n.vec = and i64 %i.h, 2147483640               ; 4 uses
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.f, i64 0
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %2, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %i.j = add nsw i64 %n.vec, %i.g                 ; 2 uses
   %i.k = trunc nuw nsw i64 %n.vec to i32          ; 2 uses
-  %2 = shl i32 %i.k, %indvars255
-  %i.l = add i32 %.0120231, %2                    ; 2 uses
-  %i.m = shl nuw nsw <4 x i32> %broadcast.splat, splat (i32 2) ; 3 uses
+  %3 = mul i32 %2, %i.k
+  %i.l = add i32 %.0120231, %3                    ; 2 uses
+  %i.m = shl <4 x i32> %broadcast.splat, splat (i32 2) ; 3 uses
   %broadcast.splatinsert327 = insertelement <4 x i32> poison, i32 %.0120231, i64 0
   %broadcast.splat328 = shufflevector <4 x i32> %broadcast.splatinsert327, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.n = mul nuw nsw <4 x i32> %broadcast.splat, <i32 0, i32 1, i32 2, i32 3>
+  %i.n = mul nsw <4 x i32> %broadcast.splat, <i32 0, i32 1, i32 2, i32 3>
   %induction = add nsw <4 x i32> %broadcast.splat328, %i.n
   %invariant.gep = getelementptr [4 x i8], ptr @_ZZN6Unpack8Unpack29EbE7DDecode, i64 %i.g
   %invariant.op = add <4 x i32> %i.m, %i.m
@@ -278,7 +279,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store i32 %.1121227, ptr %i.r, align 4, !tbaa !71
   %i.s = add nuw nsw i32 %.0112229, 1             ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
-  %i.t = add nsw i32 %.1121227, %i.f              ; 2 uses
+  %i.t = add nsw i32 %.1121227, %2                ; 2 uses
   %exitcond.not = icmp eq i32 %i.s, %smax
   br i1 %exitcond.not, label %._crit_edge.loopexit, label %scalar.ph, !llvm.loop !267
 

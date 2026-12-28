@@ -204,7 +204,8 @@ bb.d:                                             ; preds = %._crit_edge.split.u
 .lr.ph.us:                                        ; preds = %.preheader.us
   %i.u = getelementptr i8, ptr %i.n, i64 2
   %i.v = load i16, ptr %i.u, align 2
-  %i.w = zext i16 %i.v to i32                     ; 3 uses
+  %.fr = freeze i16 %i.v
+  %i.w = zext i16 %.fr to i32                     ; 3 uses
   %min.iters.check = icmp ult i16 %i.s, 8
   br i1 %min.iters.check, label %._crit_edge77.preheader, label %vector.ph
 

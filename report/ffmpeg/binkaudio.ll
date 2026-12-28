@@ -205,8 +205,9 @@ bb.l:                                             ; preds = %bb.j, %bb.k, %bb.h
   %.not65 = icmp eq i32 %i.az, 86064              ; 3 uses
   %i.ba = load i32, ptr %i.o, align 8, !tbaa !40
   %i.bb = load i32, ptr %i.i, align 4, !tbaa !53  ; 3 uses
-  %i.bc = sub i32 %i.ba, %i.bb                    ; 3 uses
-  %spec.select = call i32 @llvm.smin.i32(i32 %i.bc, i32 2) ; 15 uses
+  %i.bc = sub i32 %i.ba, %i.bb
+  %.fr = freeze i32 %i.bc                         ; 3 uses
+  %spec.select = call i32 @llvm.smin.i32(i32 %.fr, i32 2) ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   br i1 %.not65, label %bb.m, label %bb.n
@@ -220,7 +221,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
-  %i.bh = icmp sgt i32 %i.bc, 0
+  %i.bh = icmp sgt i32 %.fr, 0
   br i1 %i.bh, label %.lr.ph220.i, label %.loopexit
 
 .lr.ph220.i:                                      ; preds = %bb.n
@@ -623,7 +624,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.nl = sext i32 %i.kw to i64
   %i.nm = shl nsw i64 %i.nl, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.ng, ptr align 4 %i.nk, i64 %i.nm, i1 false)
-  %exitcond256.not.i = icmp eq i32 %i.bc, 1
+  %exitcond256.not.i = icmp eq i32 %.fr, 1
   br i1 %exitcond256.not.i, label %.loopexit.loopexit, label %.preheader178.i.1
 
 .preheader178.i.1:                                ; preds = %.loopexit.i

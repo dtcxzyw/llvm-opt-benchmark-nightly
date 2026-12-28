@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/fftbench?download=true
 inline.NumInlined: 140
 inline.NumDeleted: 46
-loop-unroll.NumCompletelyUnrolled: 3
+loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 6
-loop-unroll.NumUnrolled: 9
+loop-unroll.NumUnrolled: 8
 begin_hunk_0_@_ZN10polynomialIdE3fftERKS0_:bb.a
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
@@ -205,7 +205,7 @@ bb.a:
   %i.i = icmp ugt i64 %i.f, 1152921504606846975
   %i.j = shl i64 %i.f, 4                          ; 2 uses
   %i.k = select i1 %i.i, i64 -1, i64 %i.j
-  %i.l = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.k) #15, !noalias !95 ; 8 uses
+  %i.l = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.k) #15, !noalias !95 ; 6 uses
   %i.m = icmp eq i64 %i.f, 0
   br i1 %i.m, label %_ZN10polynomialISt7complexIdEEC2Em.exit.i, label %.loopexit.loopexit.i.i.i
 
@@ -263,16 +263,12 @@ _ZN10polynomialIdE11bit_reverseERKS_ISt7complexIdEE.exit: ; preds = %_ZN10polyno
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.loopexit, %_ZN10polynomialIdE11bit_reverseERKS_ISt7complexIdEE.exit
-  %i.ac = phi i64 [ %.pre88, %.preheader.loopexit ], [ %i.n, %_ZN10polynomialIdE11bit_reverseERKS_ISt7complexIdEE.exit ] ; 4 uses
+  %i.ac = phi i64 [ %.pre88, %.preheader.loopexit ], [ %i.n, %_ZN10polynomialIdE11bit_reverseERKS_ISt7complexIdEE.exit ] ; 3 uses
   %.not86 = icmp eq i64 %i.ac, 0
-  br i1 %.not86, label %._crit_edge84, label %.lr.ph83
+  br i1 %.not86, label %._crit_edge84, label %vector.ph
 
-.lr.ph83:                                         ; preds = %.preheader
-  %2 = uitofp i64 %i.ac to double                 ; 2 uses
-  %min.iters.check = icmp eq i64 %i.ac, 1
-  br i1 %min.iters.check, label %scalar.ph, label %vector.ph
-
-vector.ph:                                        ; preds = %.lr.ph83
+vector.ph:                                        ; preds = %.preheader
+  %2 = uitofp i64 %i.ac to double
   %broadcast.splatinsert = insertelement <2 x double> poison, double %2, i64 0
   %broadcast.splat = shufflevector <2 x double> %broadcast.splatinsert, <2 x double> poison, <2 x i32> zeroinitializer
   br label %vector.body
@@ -397,15 +393,7 @@ bb.i:                                             ; preds = %_ZNSt7complexIdEmLI
   %exitcond.not = icmp eq i64 %i.cl, %i.c
   br i1 %exitcond.not, label %.preheader.loopexit, label %.lr.ph81, !llvm.loop !93
 
-scalar.ph:                                        ; preds = %.lr.ph83
-  %3 = load <2 x double>, ptr %i.l, align 8
-  %4 = insertelement <2 x double> poison, double %2, i64 0
-  %5 = shufflevector <2 x double> %4, <2 x double> poison, <2 x i32> zeroinitializer
-  %6 = fdiv <2 x double> %3, %5
-  store <2 x double> %6, ptr %i.l, align 8
-  br label %._crit_edge84
-
-._crit_edge84:                                    ; preds = %vector.body, %scalar.ph, %.preheader
+._crit_edge84:                                    ; preds = %vector.body, %.preheader
   ret void
 }
 

@@ -204,18 +204,17 @@ iter.check239:                                    ; preds = %scalar.ph222, %midd
   %i.hw = getelementptr inbounds nuw i8, ptr %0, i64 29144
   store <8 x i16> splat (i16 1024), ptr %i.hw, align 8, !tbaa !43
   %i.hx = getelementptr inbounds nuw i8, ptr %0, i64 29160 ; 2 uses
-  %i.hy = load i32, ptr %i.i, align 4, !tbaa !50  ; 2 uses
+  %i.hy = load i32, ptr %i.i, align 4, !tbaa !50
   %i.hz = shl nuw i32 1, %i.hy                    ; 3 uses
   %i.ia = getelementptr inbounds nuw i8, ptr %0, i64 2932 ; 2 uses
   %i.ib = load i8, ptr %i.ia, align 4, !tbaa !32, !range !18, !noundef !19
   store i16 1024, ptr %i.hx, align 8, !tbaa !55
   %i.ic = getelementptr inbounds nuw i8, ptr %0, i64 29162
   store i16 1024, ptr %i.ic, align 2, !tbaa !56
-  %i.id = zext i32 %i.hz to i64                   ; 3 uses
-  %i.ie = getelementptr inbounds nuw i8, ptr %0, i64 29164 ; 2 uses
-  %i.if = getelementptr inbounds nuw i8, ptr %0, i64 29420 ; 2 uses
-  %min.iters.check250 = icmp ult i32 %i.hy, 3
-  br i1 %min.iters.check250, label %.preheader30.i, label %vector.body252
+  %i.id = zext i32 %i.hz to i64                   ; 2 uses
+  %i.ie = getelementptr inbounds nuw i8, ptr %0, i64 29164
+  %i.if = getelementptr inbounds nuw i8, ptr %0, i64 29420
+  br label %.preheader30.i
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
   %.06486 = phi i64 [ %i.ii, %scalar.ph ], [ %.06486.ph, %scalar.ph.preheader ] ; 3 uses
@@ -227,27 +226,17 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %exitcond.not = icmp eq i64 %i.ii, %i.au
   br i1 %exitcond.not, label %.preheader84.1, label %scalar.ph, !llvm.loop !107
 
-vector.body252:                                   ; preds = %iter.check239, %vector.body252
-  %index253 = phi i64 [ %index.next254, %vector.body252 ], [ 0, %iter.check239 ] ; 3 uses
-  %2 = getelementptr inbounds nuw [16 x i8], ptr %i.ie, i64 %index253
-  store <8 x i16> splat (i16 1024), ptr %2, align 2, !tbaa !43
-  %3 = getelementptr inbounds nuw [16 x i8], ptr %i.if, i64 %index253
-  store <8 x i16> splat (i16 1024), ptr %3, align 2, !tbaa !43
-  %index.next254 = add nuw i64 %index253, 1       ; 2 uses
-  %4 = icmp eq i64 %index.next254, %i.id
-  br i1 %4, label %vector.body258, label %vector.body252, !llvm.loop !108
-
-.preheader30.i:                                   ; preds = %iter.check239, %.preheader30.i
-  %.02733.i = phi i64 [ %i.il, %.preheader30.i ], [ 0, %iter.check239 ] ; 3 uses
+.preheader30.i:                                   ; preds = %.preheader30.i, %iter.check239
+  %.02733.i = phi i64 [ 0, %iter.check239 ], [ %i.il, %.preheader30.i ] ; 3 uses
   %i.ij = getelementptr inbounds nuw [16 x i8], ptr %i.ie, i64 %.02733.i
   store <8 x i16> splat (i16 1024), ptr %i.ij, align 2, !tbaa !43
   %i.ik = getelementptr inbounds nuw [16 x i8], ptr %i.if, i64 %.02733.i
   store <8 x i16> splat (i16 1024), ptr %i.ik, align 2, !tbaa !43
-  %i.il = add nuw nsw i64 %.02733.i, 1            ; 2 uses
+  %i.il = add nuw i64 %.02733.i, 1                ; 2 uses
   %exitcond.not.i68 = icmp eq i64 %i.il, %i.id
-  br i1 %exitcond.not.i68, label %vector.body258, label %.preheader30.i, !llvm.loop !109
+  br i1 %exitcond.not.i68, label %vector.body258, label %.preheader30.i, !llvm.loop !108
 
-vector.body258:                                   ; preds = %.preheader30.i, %vector.body252
+vector.body258:                                   ; preds = %.preheader30.i
   %i.im = getelementptr inbounds nuw i8, ptr %0, i64 29676
   %i.in = getelementptr inbounds nuw i8, ptr %0, i64 29692
   store <8 x i16> splat (i16 1024), ptr %i.im, align 4, !tbaa !43
@@ -320,7 +309,7 @@ vector.body258:                                   ; preds = %.preheader30.i, %ve
   tail call fastcc void @length_update_prices(ptr noundef nonnull %i.hx, i32 noundef %.035.i)
   %i.jt = add nuw i32 %.035.i, 1                  ; 2 uses
   %exitcond42.not.i = icmp eq i32 %i.jt, %i.hz
-  br i1 %exitcond42.not.i, label %length_encoder_reset.exit.loopexit, label %.lr.ph.i69, !llvm.loop !110
+  br i1 %exitcond42.not.i, label %length_encoder_reset.exit.loopexit, label %.lr.ph.i69, !llvm.loop !109
 
 length_encoder_reset.exit.loopexit:               ; preds = %.lr.ph.i69
   %.pre = load i32, ptr %i.i, align 4, !tbaa !50
@@ -331,39 +320,28 @@ length_encoder_reset.exit.loopexit:               ; preds = %.lr.ph.i69
   br label %length_encoder_reset.exit
 
 length_encoder_reset.exit:                        ; preds = %length_encoder_reset.exit.loopexit, %vector.body258
-  %.pre-phi102 = phi i64 [ %.pre101, %length_encoder_reset.exit.loopexit ], [ %i.id, %vector.body258 ] ; 3 uses
+  %.pre-phi102 = phi i64 [ %.pre101, %length_encoder_reset.exit.loopexit ], [ %i.id, %vector.body258 ]
   %.pre-phi = phi i32 [ %.pre100, %length_encoder_reset.exit.loopexit ], [ %i.hz, %vector.body258 ]
   %i.jv = phi i1 [ %i.ju, %length_encoder_reset.exit.loopexit ], [ true, %vector.body258 ]
   %i.jw = getelementptr inbounds nuw i8, ptr %0, i64 47664 ; 2 uses
   store i16 1024, ptr %i.jw, align 8, !tbaa !55
   %i.jx = getelementptr inbounds nuw i8, ptr %0, i64 47666
   store i16 1024, ptr %i.jx, align 2, !tbaa !56
-  %i.jy = getelementptr inbounds nuw i8, ptr %0, i64 47668 ; 2 uses
-  %i.jz = getelementptr inbounds nuw i8, ptr %0, i64 47924 ; 2 uses
-  %min.iters.check263 = icmp samesign ult i64 %.pre-phi102, 8
-  br i1 %min.iters.check263, label %.preheader30.i70, label %vector.body265
+  %i.jy = getelementptr inbounds nuw i8, ptr %0, i64 47668
+  %i.jz = getelementptr inbounds nuw i8, ptr %0, i64 47924
+  br label %.preheader30.i70
 
-vector.body265:                                   ; preds = %length_encoder_reset.exit, %vector.body265
-  %index266 = phi i64 [ %index.next267, %vector.body265 ], [ 0, %length_encoder_reset.exit ] ; 3 uses
-  %5 = getelementptr inbounds nuw [16 x i8], ptr %i.jy, i64 %index266
-  store <8 x i16> splat (i16 1024), ptr %5, align 2, !tbaa !43
-  %6 = getelementptr inbounds nuw [16 x i8], ptr %i.jz, i64 %index266
-  store <8 x i16> splat (i16 1024), ptr %6, align 2, !tbaa !43
-  %index.next267 = add nuw i64 %index266, 1       ; 2 uses
-  %7 = icmp eq i64 %index.next267, %.pre-phi102
-  br i1 %7, label %vector.body271, label %vector.body265, !llvm.loop !111
-
-.preheader30.i70:                                 ; preds = %length_encoder_reset.exit, %.preheader30.i70
-  %.02733.i71 = phi i64 [ %i.kc, %.preheader30.i70 ], [ 0, %length_encoder_reset.exit ] ; 3 uses
+.preheader30.i70:                                 ; preds = %.preheader30.i70, %length_encoder_reset.exit
+  %.02733.i71 = phi i64 [ 0, %length_encoder_reset.exit ], [ %i.kc, %.preheader30.i70 ] ; 3 uses
   %i.ka = getelementptr inbounds nuw [16 x i8], ptr %i.jy, i64 %.02733.i71
   store <8 x i16> splat (i16 1024), ptr %i.ka, align 2, !tbaa !43
   %i.kb = getelementptr inbounds nuw [16 x i8], ptr %i.jz, i64 %.02733.i71
   store <8 x i16> splat (i16 1024), ptr %i.kb, align 2, !tbaa !43
-  %i.kc = add nuw nsw i64 %.02733.i71, 1          ; 2 uses
+  %i.kc = add nuw i64 %.02733.i71, 1              ; 2 uses
   %exitcond.not.i72 = icmp eq i64 %i.kc, %.pre-phi102
-  br i1 %exitcond.not.i72, label %vector.body271, label %.preheader30.i70, !llvm.loop !112
+  br i1 %exitcond.not.i72, label %vector.body271, label %.preheader30.i70, !llvm.loop !110
 
-vector.body271:                                   ; preds = %.preheader30.i70, %vector.body265
+vector.body271:                                   ; preds = %.preheader30.i70
   %i.kd = getelementptr inbounds nuw i8, ptr %0, i64 48180
   %i.ke = getelementptr inbounds nuw i8, ptr %0, i64 48196
   store <8 x i16> splat (i16 1024), ptr %i.kd, align 4, !tbaa !43
@@ -435,7 +413,7 @@ vector.body271:                                   ; preds = %.preheader30.i70, %
   tail call fastcc void @length_update_prices(ptr noundef nonnull %i.jw, i32 noundef %.035.i78)
   %i.lj = add nuw i32 %.035.i78, 1                ; 2 uses
   %exitcond42.not.i79 = icmp eq i32 %i.lj, %.pre-phi
-  br i1 %exitcond42.not.i79, label %length_encoder_reset.exit80, label %.lr.ph.i77, !llvm.loop !110
+  br i1 %exitcond42.not.i79, label %length_encoder_reset.exit80, label %.lr.ph.i77, !llvm.loop !109
 
 length_encoder_reset.exit80:                      ; preds = %.lr.ph.i77, %vector.body271
   %i.lk = getelementptr inbounds nuw i8, ptr %0, i64 69244
@@ -443,9 +421,9 @@ length_encoder_reset.exit80:                      ; preds = %.lr.ph.i77, %vector
   %i.ll = getelementptr inbounds nuw i8, ptr %0, i64 69312
   store i32 2147483647, ptr %i.ll, align 8, !tbaa !58
   %i.lm = getelementptr inbounds nuw i8, ptr %0, i64 69316
-  store i32 0, ptr %i.lm, align 4, !tbaa !113
+  store i32 0, ptr %i.lm, align 4, !tbaa !111
   %i.ln = getelementptr inbounds nuw i8, ptr %0, i64 69320
-  store i32 0, ptr %i.ln, align 8, !tbaa !114
+  store i32 0, ptr %i.ln, align 8, !tbaa !112
   br label %is_options_valid.exit.thread
 
 is_options_valid.exit.thread:                     ; preds = %bb.a, %bb.b, %is_lclppb_valid.exit.i, %bb.c, %is_options_valid.exit, %length_encoder_reset.exit80
@@ -456,13 +434,13 @@ is_options_valid.exit.thread:                     ; preds = %bb.a, %bb.b, %is_lc
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 0, 9) i32 @lzma_lzma_encoder_create(ptr nofree noundef captures(none) %0, ptr noundef %1, i64 noundef %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef writeonly captures(none) %4) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !116    ; 2 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !114    ; 2 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call ptr @lzma_alloc(i64 noundef 249552, ptr noundef %1) #11 ; 3 uses
-  store ptr %i.c, ptr %0, align 8, !tbaa !116
+  store ptr %i.c, ptr %0, align 8, !tbaa !114
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %bb.m, label %bb.c
 
@@ -492,12 +470,12 @@ bb.e:                                             ; preds = %bb.c
   %i.l = shl nuw i32 1, %.0
   %i.m = icmp ult i32 %i.l, %i.j
   %i.n = add i32 %.0, 1
-  br i1 %i.m, label %.preheader, label %bb.f, !llvm.loop !115
+  br i1 %i.m, label %.preheader, label %bb.f, !llvm.loop !113
 
 bb.f:                                             ; preds = %.preheader
   %i.o = shl i32 %.0, 1
   %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 69240
-  store i32 %i.o, ptr %i.p, align 8, !tbaa !117
+  store i32 %i.o, ptr %i.p, align 8, !tbaa !115
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.r = load i32, ptr %i.q, align 8, !tbaa !60
   %i.s = and i32 %i.r, 15
@@ -506,9 +484,9 @@ bb.f:                                             ; preds = %.preheader
   %spec.select = tail call i32 @llvm.umax.i32(i32 %i.s, i32 %i.u)
   %i.v = add i32 %spec.select, -1                 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.e, i64 47596
-  store i32 %i.v, ptr %i.w, align 4, !tbaa !118
+  store i32 %i.v, ptr %i.w, align 4, !tbaa !116
   %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 66100
-  store i32 %i.v, ptr %i.x, align 4, !tbaa !119
+  store i32 %i.v, ptr %i.x, align 4, !tbaa !117
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.d
@@ -541,7 +519,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 
 bb.j:                                             ; preds = %bb.i
   %i.am = getelementptr inbounds nuw i8, ptr %3, i64 48
-  %i.an = load i32, ptr %i.am, align 8, !tbaa !120 ; 2 uses
+  %i.an = load i32, ptr %i.am, align 8, !tbaa !118 ; 2 uses
   %.not41 = icmp ult i32 %i.an, 2
   br i1 %.not41, label %bb.k, label %bb.m
 
@@ -605,9 +583,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr @lzma_encode, ptr %i.b, align 8, !tbaa !122
+  store ptr @lzma_encode, ptr %i.b, align 8, !tbaa !120
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr @lzma_lzma_set_out_limit, ptr %i.c, align 8, !tbaa !123
+  store ptr @lzma_lzma_set_out_limit, ptr %i.c, align 8, !tbaa !121
   %i.d = tail call i32 @lzma_lzma_encoder_create(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef nonnull %3, ptr noundef %4)
   br label %bb.c
 
@@ -1010,7 +988,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nsw <4 x i32> %vec.ind, splat (i32 -4)
   %i.eu = icmp eq i64 %index.next, %n.vec
-  br i1 %i.eu, label %middle.block, label %vector.body, !llvm.loop !124
+  br i1 %i.eu, label %middle.block, label %vector.body, !llvm.loop !122
 
 middle.block:                                     ; preds = %vector.body
   %ind.escape = add i64 %i.ek, -1
@@ -1033,7 +1011,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.fb = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %i.ev
   store i32 %i.ez, ptr %i.fb, align 4, !tbaa !25
   %.not.i49 = icmp eq i32 %i.ew, 0
-  br i1 %.not.i49, label %rc_direct.exit, label %scalar.ph, !llvm.loop !125
+  br i1 %.not.i49, label %rc_direct.exit, label %scalar.ph, !llvm.loop !123
 
 rc_direct.exit:                                   ; preds = %scalar.ph, %middle.block
   %.lcssa65 = phi i64 [ %ind.escape, %middle.block ], [ %i.ev, %scalar.ph ] ; 4 uses
@@ -1292,7 +1270,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
 define internal fastcc void @length_update_prices(ptr nofree noundef captures(none) %0, i32 noundef %1) unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 18436
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !128  ; 14 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !126  ; 14 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 18440
   %i.d = zext i32 %1 to i64                       ; 4 uses
   %i.e = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %i.d
@@ -1363,7 +1341,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph
   %i.ay = zext i8 %i.ax to i32
   %i.az = add i32 %.09.i, %i.ay                   ; 2 uses
   %.not.i = icmp eq i32 %i.an, 1
-  br i1 %.not.i, label %rc_bittree_price.exit, label %bb.b, !llvm.loop !126
+  br i1 %.not.i, label %rc_bittree_price.exit, label %bb.b, !llvm.loop !124
 
 rc_bittree_price.exit:                            ; preds = %bb.b
   %i.ba = add i32 %i.az, %i.k
@@ -1389,7 +1367,7 @@ bb.c:                                             ; preds = %rc_bittree_price.ex
   %i.bn = zext i8 %i.bm to i32
   %i.bo = add i32 %.09.i.1, %i.bn                 ; 2 uses
   %.not.i.1 = icmp eq i32 %i.bc, 1
-  br i1 %.not.i.1, label %rc_bittree_price.exit.1, label %bb.c, !llvm.loop !126
+  br i1 %.not.i.1, label %rc_bittree_price.exit.1, label %bb.c, !llvm.loop !124
 
 rc_bittree_price.exit.1:                          ; preds = %bb.c
   %i.bp = add i32 %i.bo, %i.k
@@ -1416,7 +1394,7 @@ bb.d:                                             ; preds = %rc_bittree_price.ex
   %i.cd = zext i8 %i.cc to i32
   %i.ce = add i32 %.09.i.2, %i.cd                 ; 2 uses
   %.not.i.2 = icmp eq i32 %i.bs, 1
-  br i1 %.not.i.2, label %rc_bittree_price.exit.2, label %bb.d, !llvm.loop !126
+  br i1 %.not.i.2, label %rc_bittree_price.exit.2, label %bb.d, !llvm.loop !124
 
 rc_bittree_price.exit.2:                          ; preds = %bb.d
   %i.cf = add i32 %i.ce, %i.k
@@ -1443,7 +1421,7 @@ bb.e:                                             ; preds = %rc_bittree_price.ex
   %i.ct = zext i8 %i.cs to i32
   %i.cu = add i32 %.09.i.3, %i.ct                 ; 2 uses
   %.not.i.3 = icmp eq i32 %i.ci, 1
-  br i1 %.not.i.3, label %rc_bittree_price.exit.3, label %bb.e, !llvm.loop !126
+  br i1 %.not.i.3, label %rc_bittree_price.exit.3, label %bb.e, !llvm.loop !124
 
 rc_bittree_price.exit.3:                          ; preds = %bb.e
   %i.cv = add i32 %i.cu, %i.k
@@ -1470,7 +1448,7 @@ bb.f:                                             ; preds = %rc_bittree_price.ex
   %i.dj = zext i8 %i.di to i32
   %i.dk = add i32 %.09.i.4, %i.dj                 ; 2 uses
   %.not.i.4 = icmp eq i32 %i.cy, 1
-  br i1 %.not.i.4, label %rc_bittree_price.exit.4, label %bb.f, !llvm.loop !126
+  br i1 %.not.i.4, label %rc_bittree_price.exit.4, label %bb.f, !llvm.loop !124
 
 rc_bittree_price.exit.4:                          ; preds = %bb.f
   %i.dl = add i32 %i.dk, %i.k
@@ -1497,7 +1475,7 @@ bb.g:                                             ; preds = %rc_bittree_price.ex
   %i.dz = zext i8 %i.dy to i32
   %i.ea = add i32 %.09.i.5, %i.dz                 ; 2 uses
   %.not.i.5 = icmp eq i32 %i.do, 1
-  br i1 %.not.i.5, label %rc_bittree_price.exit.5, label %bb.g, !llvm.loop !126
+  br i1 %.not.i.5, label %rc_bittree_price.exit.5, label %bb.g, !llvm.loop !124
 
 rc_bittree_price.exit.5:                          ; preds = %bb.g
   %i.eb = add i32 %i.ea, %i.k
@@ -1524,7 +1502,7 @@ bb.h:                                             ; preds = %rc_bittree_price.ex
   %i.ep = zext i8 %i.eo to i32
   %i.eq = add i32 %.09.i.6, %i.ep                 ; 2 uses
   %.not.i.6 = icmp eq i32 %i.ee, 1
-  br i1 %.not.i.6, label %rc_bittree_price.exit.6, label %bb.h, !llvm.loop !126
+  br i1 %.not.i.6, label %rc_bittree_price.exit.6, label %bb.h, !llvm.loop !124
 
 rc_bittree_price.exit.6:                          ; preds = %bb.h
   %i.er = add i32 %i.eq, %i.k
@@ -1551,7 +1529,7 @@ bb.i:                                             ; preds = %rc_bittree_price.ex
   %i.ff = zext i8 %i.fe to i32
   %i.fg = add i32 %.09.i.7, %i.ff                 ; 2 uses
   %.not.i.7 = icmp eq i32 %i.eu, 1
-  br i1 %.not.i.7, label %rc_bittree_price.exit.7, label %bb.i, !llvm.loop !126
+  br i1 %.not.i.7, label %rc_bittree_price.exit.7, label %bb.i, !llvm.loop !124
 
 rc_bittree_price.exit.7:                          ; preds = %bb.i
   %i.fh = add i32 %i.fg, %i.k
@@ -1588,7 +1566,7 @@ bb.j:                                             ; preds = %bb.j, %.lr.ph54
   %i.fy = zext i8 %i.fx to i32
   %i.fz = add i32 %.09.i39, %i.fy                 ; 2 uses
   %.not.i41 = icmp eq i32 %i.fn, 1
-  br i1 %.not.i41, label %rc_bittree_price.exit42, label %bb.j, !llvm.loop !126
+  br i1 %.not.i41, label %rc_bittree_price.exit42, label %bb.j, !llvm.loop !124
 
 rc_bittree_price.exit42:                          ; preds = %bb.j
   %i.ga = add i32 %i.x, %i.fz
@@ -1620,7 +1598,7 @@ bb.l:                                             ; preds = %bb.l, %bb.k
   %i.gp = zext i8 %i.go to i32
   %i.gq = add i32 %.09.i39.1, %i.gp               ; 2 uses
   %.not.i41.1 = icmp eq i32 %i.ge, 1
-  br i1 %.not.i41.1, label %rc_bittree_price.exit42.1, label %bb.l, !llvm.loop !126
+  br i1 %.not.i41.1, label %rc_bittree_price.exit42.1, label %bb.l, !llvm.loop !124
 
 rc_bittree_price.exit42.1:                        ; preds = %bb.l
   %i.gr = add i32 %i.x, %i.gq
@@ -1652,7 +1630,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.hg = zext i8 %i.hf to i32
   %i.hh = add i32 %.09.i39.2, %i.hg               ; 2 uses
   %.not.i41.2 = icmp eq i32 %i.gv, 1
-  br i1 %.not.i41.2, label %rc_bittree_price.exit42.2, label %bb.n, !llvm.loop !126
+  br i1 %.not.i41.2, label %rc_bittree_price.exit42.2, label %bb.n, !llvm.loop !124
 
 rc_bittree_price.exit42.2:                        ; preds = %bb.n
   %i.hi = add i32 %i.x, %i.hh
@@ -1684,7 +1662,7 @@ bb.p:                                             ; preds = %bb.p, %bb.o
   %i.hx = zext i8 %i.hw to i32
   %i.hy = add i32 %.09.i39.3, %i.hx               ; 2 uses
   %.not.i41.3 = icmp eq i32 %i.hm, 1
-  br i1 %.not.i41.3, label %rc_bittree_price.exit42.3, label %bb.p, !llvm.loop !126
+  br i1 %.not.i41.3, label %rc_bittree_price.exit42.3, label %bb.p, !llvm.loop !124
 
 rc_bittree_price.exit42.3:                        ; preds = %bb.p
   %i.hz = add i32 %i.x, %i.hy
@@ -1716,7 +1694,7 @@ bb.r:                                             ; preds = %bb.r, %bb.q
   %i.io = zext i8 %i.in to i32
   %i.ip = add i32 %.09.i39.4, %i.io               ; 2 uses
   %.not.i41.4 = icmp eq i32 %i.id, 1
-  br i1 %.not.i41.4, label %rc_bittree_price.exit42.4, label %bb.r, !llvm.loop !126
+  br i1 %.not.i41.4, label %rc_bittree_price.exit42.4, label %bb.r, !llvm.loop !124
 
 rc_bittree_price.exit42.4:                        ; preds = %bb.r
   %i.iq = add i32 %i.x, %i.ip
@@ -1748,7 +1726,7 @@ bb.t:                                             ; preds = %bb.t, %bb.s
   %i.jf = zext i8 %i.je to i32
   %i.jg = add i32 %.09.i39.5, %i.jf               ; 2 uses
   %.not.i41.5 = icmp eq i32 %i.iu, 1
-  br i1 %.not.i41.5, label %rc_bittree_price.exit42.5, label %bb.t, !llvm.loop !126
+  br i1 %.not.i41.5, label %rc_bittree_price.exit42.5, label %bb.t, !llvm.loop !124
 
 rc_bittree_price.exit42.5:                        ; preds = %bb.t
   %i.jh = add i32 %i.x, %i.jg
@@ -1780,7 +1758,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %i.jw = zext i8 %i.jv to i32
   %i.jx = add i32 %.09.i39.6, %i.jw               ; 2 uses
   %.not.i41.6 = icmp eq i32 %i.jl, 1
-  br i1 %.not.i41.6, label %rc_bittree_price.exit42.6, label %bb.v, !llvm.loop !126
+  br i1 %.not.i41.6, label %rc_bittree_price.exit42.6, label %bb.v, !llvm.loop !124
 
 rc_bittree_price.exit42.6:                        ; preds = %bb.v
   %i.jy = add i32 %i.x, %i.jx
@@ -1812,7 +1790,7 @@ bb.x:                                             ; preds = %bb.x, %bb.w
   %i.kn = zext i8 %i.km to i32
   %i.ko = add i32 %.09.i39.7, %i.kn               ; 2 uses
   %.not.i41.7 = icmp eq i32 %i.kc, 1
-  br i1 %.not.i41.7, label %rc_bittree_price.exit42.7, label %bb.x, !llvm.loop !126
+  br i1 %.not.i41.7, label %rc_bittree_price.exit42.7, label %bb.x, !llvm.loop !124
 
 rc_bittree_price.exit42.7:                        ; preds = %bb.x
   %i.kp = add i32 %i.x, %i.ko
@@ -1844,7 +1822,7 @@ bb.z:                                             ; preds = %bb.z, %bb.y
   %i.lf = zext i8 %i.le to i32
   %i.lg = add i32 %.09.i43, %i.lf                 ; 2 uses
   %.not.i45 = icmp eq i32 %i.ku, 1
-  br i1 %.not.i45, label %rc_bittree_price.exit46, label %bb.z, !llvm.loop !126
+  br i1 %.not.i45, label %rc_bittree_price.exit46, label %bb.z, !llvm.loop !124
 
 rc_bittree_price.exit46:                          ; preds = %bb.z
   %i.lh = add i32 %i.ad, %i.lg
@@ -1852,7 +1830,7 @@ rc_bittree_price.exit46:                          ; preds = %bb.z
   store i32 %i.lh, ptr %i.li, align 4, !tbaa !25
   %indvars.iv.next69 = add nuw nsw i64 %indvars.iv68, 1 ; 2 uses
   %exitcond72.not = icmp eq i64 %indvars.iv.next69, %wide.trip.count71
-  br i1 %exitcond72.not, label %._crit_edge, label %bb.y, !llvm.loop !127
+  br i1 %exitcond72.not, label %._crit_edge, label %bb.y, !llvm.loop !125
 
 ._crit_edge:                                      ; preds = %rc_bittree_price.exit46, %.preheader
   ret void
@@ -1864,7 +1842,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 104
   %i.b = load i32, ptr %i.a, align 8, !tbaa !23
   %i.c = icmp eq i32 %i.b, 1
-  br i1 %i.c, label %bb.c, label %bb.b, !prof !129
+  br i1 %i.c, label %bb.c, label %bb.b, !prof !127
 
 bb.b:                                             ; preds = %bb.a
   %i.d = tail call i32 @lzma_lzma_encode(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %2, ptr noundef %3, i64 noundef %4, i32 noundef -1)
@@ -2033,25 +2011,23 @@ attributes #11 = { nounwind }
 !106 = distinct !{!106, !37, !54, !53}
 !107 = distinct !{!107, !37, !54, !53}
 !108 = distinct !{!108, !37, !53, !54}
-!109 = distinct !{!109, !37, !54, !53}
-!110 = distinct !{!110, !37}
-!111 = distinct !{!111, !37, !53, !54}
-!112 = distinct !{!112, !37, !54, !53}
-!113 = !{!16, !6, i64 69316}
-!114 = !{!16, !6, i64 69320}
-!115 = distinct !{!115, !37}
-!116 = !{!11, !11, i64 0}
-!117 = !{!16, !6, i64 69240}
-!118 = !{!16, !6, i64 47596}
-!119 = !{!16, !6, i64 66100}
-!120 = !{!47, !6, i64 48}
-!121 = !{!"", !11, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32}
-!122 = !{!121, !11, i64 8}
-!123 = !{!121, !11, i64 32}
-!124 = distinct !{!124, !37, !53, !54}
-!125 = distinct !{!125, !37, !54, !53}
-!126 = distinct !{!126, !37}
-!127 = distinct !{!127, !37}
-!128 = !{!15, !6, i64 18436}
-!129 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!109 = distinct !{!109, !37}
+!110 = distinct !{!110, !37, !53, !54}
+!111 = !{!16, !6, i64 69316}
+!112 = !{!16, !6, i64 69320}
+!113 = distinct !{!113, !37}
+!114 = !{!11, !11, i64 0}
+!115 = !{!16, !6, i64 69240}
+!116 = !{!16, !6, i64 47596}
+!117 = !{!16, !6, i64 66100}
+!118 = !{!47, !6, i64 48}
+!119 = !{!"", !11, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32}
+!120 = !{!119, !11, i64 8}
+!121 = !{!119, !11, i64 32}
+!122 = distinct !{!122, !37, !53, !54}
+!123 = distinct !{!123, !37, !54, !53}
+!124 = distinct !{!124, !37}
+!125 = distinct !{!125, !37}
+!126 = !{!15, !6, i64 18436}
+!127 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 end_hunk_1

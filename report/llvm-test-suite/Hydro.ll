@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZN5Hydro1
 .lr.ph.i.i.i.i.i.preheader:                       ; preds = %bb.b
   %i.ck = getelementptr [16 x i8], ptr %i.al, i64 %i.cg ; 6 uses
   %i.cl = getelementptr i8, ptr %i.g, i64 %.idx215 ; 6 uses
-  %min.iters.check398 = icmp ult i64 %i.ci, 8
+  %min.iters.check398 = icmp ult i64 %i.ci, 7
   br i1 %min.iters.check398, label %.lr.ph.i.i.i.i.i.preheader682, label %vector.memcheck399
 
 vector.memcheck399:                               ; preds = %.lr.ph.i.i.i.i.i.preheader
@@ -273,7 +273,7 @@ middle.block418:                                  ; preds = %vector.body409
 .lr.ph.i.i.i.i.i159.preheader:                    ; preds = %.lr.ph.i.i.i.i.i, %middle.block418
   %i.df = getelementptr [16 x i8], ptr %i.be, i64 %i.cg ; 6 uses
   %i.dg = getelementptr i8, ptr %i.bc, i64 %.idx215 ; 6 uses
-  %min.iters.check351 = icmp ult i64 %i.ci, 8
+  %min.iters.check351 = icmp ult i64 %i.ci, 7
   br i1 %min.iters.check351, label %.lr.ph.i.i.i.i.i159.preheader681, label %vector.memcheck352
 
 vector.memcheck352:                               ; preds = %.lr.ph.i.i.i.i.i159.preheader
@@ -344,7 +344,7 @@ _ZSt4copyIP7double2S1_ET0_T_S3_S2_.exit163:       ; preds = %.lr.ph.i.i.i.i.i159
   br i1 %i.ea, label %.lr.ph.i.preheader, label %_ZN5Hydro10advPosHalfEPK7double2S2_dPS0_ii.exit
 
 .lr.ph.i.preheader:                               ; preds = %_ZSt4copyIP7double2S1_ET0_T_S3_S2_.exit163
-  %min.iters.check = icmp ult i64 %i.ci, 6
+  %min.iters.check = icmp ult i64 %i.ci, 5
   br i1 %min.iters.check, label %.lr.ph.i.preheader680, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.preheader
