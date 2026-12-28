@@ -204,10 +204,6 @@ bb.m:                                             ; preds = %.epil.preheader
 
 vector.ph:                                        ; preds = %.lr.ph76
   %n.vec = and i64 %i.bv, 8589934590              ; 4 uses
-  %3 = trunc i64 %n.vec to i32
-  %4 = sub i32 %i.bp, %3
-  %5 = shl nuw nsw i64 %n.vec, 4
-  %6 = getelementptr i8, ptr %0, i64 %5
   %i.bw = shufflevector <2 x i32> %i.bs, <2 x i32> <i32 poison, i32 0>, <2 x i32> <i32 1, i32 3>
   %i.bx = insertelement <2 x i32> %i.bs, i32 0, i64 1
   %i.by = shufflevector <4 x i32> %i.br, <4 x i32> poison, <2 x i32> <i32 3, i32 poison>
@@ -217,6 +213,10 @@ vector.ph:                                        ; preds = %.lr.ph76
   %i.cc = shufflevector <4 x i32> %i.br, <4 x i32> <i32 poison, i32 0, i32 poison, i32 poison>, <2 x i32> <i32 1, i32 5>
   %i.cd = shufflevector <4 x i32> %i.br, <4 x i32> poison, <2 x i32> <i32 0, i32 poison>
   %i.ce = insertelement <2 x i32> %i.cd, i32 0, i64 1
+  %3 = trunc i64 %n.vec to i32
+  %4 = sub i32 %i.bp, %3
+  %5 = shl nuw nsw i64 %n.vec, 4
+  %6 = getelementptr i8, ptr %0, i64 %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

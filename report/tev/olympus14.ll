@@ -205,14 +205,14 @@ vector.memcheck727:                               ; preds = %.lr.ph.i269.us
 
 vector.ph731:                                     ; preds = %vector.memcheck727
   %n.vec732 = and i64 %wide.trip.count.i270.us, 4294967288 ; 4 uses
-  %i.oc = add nsw i64 %n.vec732, %i.nx
-  %i.od = add nsw i64 %i.nx, 1
+  %i.oc = add nsw i64 %i.nx, 1
+  %i.od = add nsw i64 %n.vec732, %i.nx
   %invariant.gep856 = getelementptr i8, ptr %i.nw, i64 %i.nx
   br label %vector.body733
 
 vector.body733:                                   ; preds = %vector.body733, %vector.ph731
   %index734 = phi i64 [ 0, %vector.ph731 ], [ %index.next737, %vector.body733 ] ; 4 uses
-  %i.oe = add i64 %i.od, %index734
+  %i.oe = add i64 %i.oc, %index734
   %i.of = trunc i64 %i.oe to i32
   %i.og = add i32 %i.of, 7
   %gep857 = getelementptr i8, ptr %invariant.gep856, i64 %index734 ; 2 uses
@@ -233,7 +233,7 @@ middle.block738:                                  ; preds = %vector.body733
   br i1 %cmp.n739, label %._crit_edge.i259.us, label %scalar.ph725.preheader
 
 scalar.ph725.preheader:                           ; preds = %vector.memcheck727, %.lr.ph.i269.us, %middle.block738
-  %indvars.iv15.i271.us.ph = phi i64 [ %i.nx, %vector.memcheck727 ], [ %i.nx, %.lr.ph.i269.us ], [ %i.oc, %middle.block738 ] ; 2 uses
+  %indvars.iv15.i271.us.ph = phi i64 [ %i.nx, %vector.memcheck727 ], [ %i.nx, %.lr.ph.i269.us ], [ %i.od, %middle.block738 ] ; 2 uses
   %indvars.iv.i272.us.ph = phi i64 [ 0, %vector.memcheck727 ], [ 0, %.lr.ph.i269.us ], [ %n.vec732, %middle.block738 ] ; 3 uses
   %xtraiter = and i64 %wide.trip.count.i270.us, 3 ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -636,14 +636,14 @@ vector.memcheck705:                               ; preds = %.lr.ph.i206.us
 
 vector.ph709:                                     ; preds = %vector.memcheck705
   %n.vec710 = and i64 %wide.trip.count.i207.us, 4294967288 ; 4 uses
-  %i.wa = add nsw i64 %n.vec710, %i.vv
-  %i.wb = add nsw i64 %i.vv, 1
+  %i.wa = add nsw i64 %i.vv, 1
+  %i.wb = add nsw i64 %n.vec710, %i.vv
   %invariant.gep859 = getelementptr i8, ptr %i.vu, i64 %i.vv
   br label %vector.body711
 
 vector.body711:                                   ; preds = %vector.body711, %vector.ph709
   %index712 = phi i64 [ 0, %vector.ph709 ], [ %index.next715, %vector.body711 ] ; 4 uses
-  %i.wc = add i64 %i.wb, %index712
+  %i.wc = add i64 %i.wa, %index712
   %i.wd = trunc i64 %i.wc to i32
   %i.we = add i32 %i.wd, 7
   %gep860 = getelementptr i8, ptr %invariant.gep859, i64 %index712 ; 2 uses
@@ -664,7 +664,7 @@ middle.block716:                                  ; preds = %vector.body711
   br i1 %cmp.n717, label %._crit_edge.i196.us, label %scalar.ph703.preheader
 
 scalar.ph703.preheader:                           ; preds = %vector.memcheck705, %.lr.ph.i206.us, %middle.block716
-  %indvars.iv15.i208.us.ph = phi i64 [ %i.vv, %vector.memcheck705 ], [ %i.vv, %.lr.ph.i206.us ], [ %i.wa, %middle.block716 ] ; 2 uses
+  %indvars.iv15.i208.us.ph = phi i64 [ %i.vv, %vector.memcheck705 ], [ %i.vv, %.lr.ph.i206.us ], [ %i.wb, %middle.block716 ] ; 2 uses
   %indvars.iv.i209.us.ph = phi i64 [ 0, %vector.memcheck705 ], [ 0, %.lr.ph.i206.us ], [ %n.vec710, %middle.block716 ] ; 3 uses
   %xtraiter804 = and i64 %wide.trip.count.i207.us, 3 ; 2 uses
   %lcmp.mod805.not = icmp eq i64 %xtraiter804, 0
@@ -986,14 +986,14 @@ vector.memcheck:                                  ; preds = %.lr.ph.i193.us
 
 vector.ph691:                                     ; preds = %vector.memcheck
   %n.vec = and i64 %wide.trip.count.i.us, 4294967288 ; 4 uses
-  %i.abo = add nsw i64 %n.vec, %i.abj
-  %i.abp = add nsw i64 %i.abj, 1
+  %i.abo = add nsw i64 %i.abj, 1
+  %i.abp = add nsw i64 %n.vec, %i.abj
   %invariant.gep862 = getelementptr i8, ptr %i.abi, i64 %i.abj
   br label %vector.body692
 
 vector.body692:                                   ; preds = %vector.body692, %vector.ph691
   %index693 = phi i64 [ 0, %vector.ph691 ], [ %index.next695, %vector.body692 ] ; 4 uses
-  %i.abq = add i64 %i.abp, %index693
+  %i.abq = add i64 %i.abo, %index693
   %i.abr = trunc i64 %i.abq to i32
   %i.abs = add i32 %i.abr, 7
   %gep863 = getelementptr i8, ptr %invariant.gep862, i64 %index693 ; 2 uses
@@ -1014,7 +1014,7 @@ middle.block696:                                  ; preds = %vector.body692
   br i1 %cmp.n, label %._crit_edge.i192.us, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %.lr.ph.i193.us, %middle.block696
-  %indvars.iv15.i.us.ph = phi i64 [ %i.abj, %vector.memcheck ], [ %i.abj, %.lr.ph.i193.us ], [ %i.abo, %middle.block696 ] ; 2 uses
+  %indvars.iv15.i.us.ph = phi i64 [ %i.abj, %vector.memcheck ], [ %i.abj, %.lr.ph.i193.us ], [ %i.abp, %middle.block696 ] ; 2 uses
   %indvars.iv.i.us.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph.i193.us ], [ %n.vec, %middle.block696 ] ; 3 uses
   %xtraiter807 = and i64 %wide.trip.count.i.us, 3 ; 2 uses
   %lcmp.mod808.not = icmp eq i64 %xtraiter807, 0

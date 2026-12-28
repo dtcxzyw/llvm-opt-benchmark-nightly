@@ -204,8 +204,8 @@ scalar.ph.preheader.loopexit:                     ; preds = %vector.body
   br label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %bb.a
-  %indvars.iv60.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.a ], [ %4, %scalar.ph.preheader.loopexit ]
-  %indvars.iv.ph = phi i64 [ %i.k, %vector.memcheck ], [ %i.k, %bb.a ], [ %5, %scalar.ph.preheader.loopexit ]
+  %indvars.iv60.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.a ], [ %5, %scalar.ph.preheader.loopexit ]
+  %indvars.iv.ph = phi i64 [ %i.k, %vector.memcheck ], [ %i.k, %bb.a ], [ %i.ab, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 vector.memcheck:                                  ; preds = %bb.a
@@ -226,9 +226,9 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.z = icmp eq i64 %i.y, 0
   %i.aa = select i1 %i.z, i64 16, i64 %i.y
   %n.vec = sub i64 %i.q, %i.aa                    ; 3 uses
-  %4 = shl i64 %n.vec, 1
-  %5 = add i64 %n.vec, %i.k
-  %i.ab = add nuw nsw i64 %i.k, 1
+  %4 = add nuw nsw i64 %i.k, 1
+  %5 = shl i64 %n.vec, 1
+  %i.ab = add i64 %n.vec, %i.k
   tail call void @llvm.assume(i1 %i.j)
   %invariant.gep = getelementptr i8, ptr %i.i, i64 %i.k
   br label %vector.body
@@ -236,7 +236,7 @@ vector.ph:                                        ; preds = %vector.memcheck
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 4 uses
   %i.ac = shl nuw i64 %index, 1                   ; 2 uses
-  %i.ad = add i64 %i.ab, %index
+  %i.ad = add i64 %4, %index
   %i.ae = trunc i64 %i.ad to i32
   %i.af = add i32 %i.ae, 15
   %gep = getelementptr i8, ptr %invariant.gep, i64 %index ; 2 uses

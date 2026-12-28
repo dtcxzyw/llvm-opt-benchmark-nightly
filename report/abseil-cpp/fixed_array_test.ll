@@ -205,14 +205,14 @@ _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAlloca
 
 vector.ph116:                                     ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.preheader.i
   %n.vec = and i64 %i.cj, 9223372036854775804     ; 3 uses
-  %12 = shl i64 %n.vec, 2
-  %13 = getelementptr i8, ptr %i.cc, i64 %12
-  %14 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.pre.i, i64 0
+  %12 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.pre.i, i64 0
+  %13 = shl i64 %n.vec, 2
+  %14 = getelementptr i8, ptr %i.cc, i64 %13
   br label %vector.body117
 
 vector.body117:                                   ; preds = %vector.body117, %vector.ph116
   %index118 = phi i64 [ 0, %vector.ph116 ], [ %index.next120, %vector.body117 ]
-  %vec.phi = phi <2 x i64> [ %14, %vector.ph116 ], [ %i.ck, %vector.body117 ]
+  %vec.phi = phi <2 x i64> [ %12, %vector.ph116 ], [ %i.ck, %vector.body117 ]
   %vec.phi119 = phi <2 x i64> [ zeroinitializer, %vector.ph116 ], [ %i.cl, %vector.body117 ]
   %i.ck = add <2 x i64> %vec.phi, splat (i64 -1)  ; 2 uses
   %i.cl = add <2 x i64> %vec.phi119, splat (i64 -1) ; 2 uses
@@ -228,7 +228,7 @@ middle.block121:                                  ; preds = %vector.body117
 
 _ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.i.preheader: ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.preheader.i, %middle.block121
   %.ph = phi i64 [ %.pre.i, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.preheader.i ], [ %i.cn, %middle.block121 ]
-  %.06.i.ph = phi ptr [ %i.cc, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.preheader.i ], [ %13, %middle.block121 ]
+  %.06.i.ph = phi ptr [ %i.cc, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.preheader.i ], [ %14, %middle.block121 ]
   br label %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.i
 
 ._crit_edge.i.loopexit:                           ; preds = %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal17CountingAllocatorIiEEE7destroyIiEEvRS4_PT_.exit.i, %middle.block121

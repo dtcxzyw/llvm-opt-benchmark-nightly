@@ -204,14 +204,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.as = and i64 %i.am, 12
   %n.vec = and i64 %i.am, -16                     ; 4 uses
-  %2 = add i64 %i.ap, %n.vec
-  %3 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.01519.i, i64 0
+  %2 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.01519.i, i64 0
+  %3 = add i64 %i.ap, %n.vec
   %i.at = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %i.ap
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i64> [ %3, %vector.ph ], [ %i.bc, %vector.body ]
+  %vec.phi = phi <4 x i64> [ %2, %vector.ph ], [ %i.bc, %vector.body ]
   %vec.phi66 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.bd, %vector.body ]
   %vec.phi67 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.be, %vector.body ]
   %vec.phi68 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.bf, %vector.body ]
@@ -252,14 +252,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i64 [ %i.bh, %vec.epilog.iter.check ], [ %.01519.i, %vector.main.loop.iter.check ]
   %i.bi = and i64 %umin, 3                        ; 2 uses
   %n.vec74 = sub i64 %i.am, %i.bi                 ; 2 uses
-  %4 = add i64 %i.ap, %n.vec74
-  %5 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %4 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %5 = add i64 %i.ap, %n.vec74
   %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %i.ap
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index75 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next78, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi76 = phi <4 x i64> [ %5, %vec.epilog.ph ], [ %i.bm, %vec.epilog.vector.body ]
+  %vec.phi76 = phi <4 x i64> [ %4, %vec.epilog.ph ], [ %i.bm, %vec.epilog.vector.body ]
   %i.bk = getelementptr inbounds nuw [8 x i8], ptr %i.bj, i64 %index75
   %wide.load77 = load <4 x i64>, ptr %i.bk, align 8, !tbaa !15
   %i.bl = tail call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %wide.load77)
@@ -274,7 +274,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n79, label %._crit_edge.i, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.018.i.ph = phi i64 [ %i.ap, %iter.check ], [ %2, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ]
+  %.018.i.ph = phi i64 [ %i.ap, %iter.check ], [ %3, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ]
   %.117.i.ph = phi i64 [ %.01519.i, %iter.check ], [ %i.bh, %vec.epilog.iter.check ], [ %i.bo, %vec.epilog.middle.block ]
   br label %.lr.ph.i
 
@@ -677,14 +677,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.p = and i64 %i.j, 12
   %n.vec = and i64 %i.j, -16                      ; 4 uses
-  %1 = add i64 %i.m, %n.vec
-  %2 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.01519, i64 0
+  %1 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.01519, i64 0
+  %2 = add i64 %i.m, %n.vec
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.m
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i64> [ %2, %vector.ph ], [ %i.z, %vector.body ]
+  %vec.phi = phi <4 x i64> [ %1, %vector.ph ], [ %i.z, %vector.body ]
   %vec.phi30 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.aa, %vector.body ]
   %vec.phi31 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.ab, %vector.body ]
   %vec.phi32 = phi <4 x i64> [ zeroinitializer, %vector.ph ], [ %i.ac, %vector.body ]
@@ -725,14 +725,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i64 [ %i.ae, %vec.epilog.iter.check ], [ %.01519, %vector.main.loop.iter.check ]
   %i.af = and i64 %umin28, 3                      ; 2 uses
   %n.vec38 = sub i64 %i.j, %i.af                  ; 2 uses
-  %3 = add i64 %i.m, %n.vec38
-  %4 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %3 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %4 = add i64 %i.m, %n.vec38
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.m
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index39 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next42, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi40 = phi <4 x i64> [ %4, %vec.epilog.ph ], [ %i.aj, %vec.epilog.vector.body ]
+  %vec.phi40 = phi <4 x i64> [ %3, %vec.epilog.ph ], [ %i.aj, %vec.epilog.vector.body ]
   %i.ah = getelementptr inbounds nuw [8 x i8], ptr %i.ag, i64 %index39
   %wide.load41 = load <4 x i64>, ptr %i.ah, align 8, !tbaa !15
   %i.ai = tail call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %wide.load41)
@@ -747,7 +747,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n43, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.018.ph = phi i64 [ %i.m, %iter.check ], [ %1, %vec.epilog.iter.check ], [ %3, %vec.epilog.middle.block ]
+  %.018.ph = phi i64 [ %i.m, %iter.check ], [ %2, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ]
   %.117.ph = phi i64 [ %.01519, %iter.check ], [ %i.ae, %vec.epilog.iter.check ], [ %i.al, %vec.epilog.middle.block ]
   br label %.lr.ph
 

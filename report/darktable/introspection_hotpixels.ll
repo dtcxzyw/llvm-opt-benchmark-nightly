@@ -205,9 +205,9 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check162, label %vec.epilog.ph, label %vector.ph163
 
 vector.ph163:                                     ; preds = %vector.main.loop.iter.check
+  %6 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.085110.us.us.i, i64 0
   %i.vx = getelementptr i8, ptr %i.vw, i64 %i.vo
   %i.vy = getelementptr i8, ptr %i.vu, i64 %i.vo
-  %6 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.085110.us.us.i, i64 0
   br label %vector.body170
 
 vector.body170:                                   ; preds = %vector.ph163, %vector.body170
@@ -312,9 +312,9 @@ vec.epilog.iter.check:                            ; preds = %middle.block182
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.yp, %vec.epilog.iter.check ], [ %.085110.us.us.i, %vector.main.loop.iter.check ]
+  %7 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
   %i.yq = getelementptr i8, ptr %i.vw, i64 %i.vr
   %i.yr = getelementptr i8, ptr %i.vu, i64 %i.vr
-  %7 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph

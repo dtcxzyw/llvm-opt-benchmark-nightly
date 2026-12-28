@@ -205,15 +205,15 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.i.i.
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.ar, 9223372036854775800     ; 3 uses
-  %14 = shl i64 %n.vec, 2                         ; 2 uses
-  %15 = getelementptr i8, ptr %i.ak, i64 %14      ; 2 uses
-  %i.aw = getelementptr i8, ptr %i.u, i64 %14
-  %16 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.an, i64 0
+  %14 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.an, i64 0
+  %15 = shl i64 %n.vec, 2                         ; 2 uses
+  %i.aw = getelementptr i8, ptr %i.ak, i64 %15    ; 2 uses
+  %16 = getelementptr i8, ptr %i.u, i64 %15
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %16, %vector.ph ], [ %i.ba, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %14, %vector.ph ], [ %i.ba, %vector.body ]
   %vec.phi330 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.bb, %vector.body ]
   %i.ax = shl i64 %index, 2                       ; 2 uses
   %next.gep = getelementptr i8, ptr %i.ak, i64 %i.ax ; 2 uses
@@ -234,14 +234,14 @@ middle.block:                                     ; preds = %vector.body
   %bin.rdx = add <4 x i32> %i.bb, %i.ba
   %i.bd = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx) ; 3 uses
   store i32 %i.bd, ptr @_ZN12_GLOBAL__N_16MyType17constructor_callsE, align 4, !tbaa !131, !alias.scope !1198, !noalias !1195
-  %ind.escape = getelementptr i8, ptr %15, i64 -4
+  %ind.escape = getelementptr i8, ptr %i.aw, i64 -4
   %cmp.n = icmp eq i64 %i.ar, %n.vec
   br i1 %cmp.n, label %.lr.ph.preheader.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.preheader334
 
 .lr.ph.i.i.i.i.i.i.i.i.preheader334:              ; preds = %vector.memcheck, %.lr.ph.i.i.i.i.i.i.i.i.preheader, %middle.block
   %.ph = phi i32 [ %i.an, %vector.memcheck ], [ %i.an, %.lr.ph.i.i.i.i.i.i.i.i.preheader ], [ %i.bd, %middle.block ]
-  %.015.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.ak, %vector.memcheck ], [ %i.ak, %.lr.ph.i.i.i.i.i.i.i.i.preheader ], [ %15, %middle.block ]
-  %.01214.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.u, %vector.memcheck ], [ %i.u, %.lr.ph.i.i.i.i.i.i.i.i.preheader ], [ %i.aw, %middle.block ]
+  %.015.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.ak, %vector.memcheck ], [ %i.ak, %.lr.ph.i.i.i.i.i.i.i.i.preheader ], [ %i.aw, %middle.block ]
+  %.01214.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.u, %vector.memcheck ], [ %i.u, %.lr.ph.i.i.i.i.i.i.i.i.preheader ], [ %16, %middle.block ]
   br label %.lr.ph.i.i.i.i.i.i.i.i
 
 _ZSt34__uninitialized_move_if_noexcept_aIPN12_GLOBAL__N_16MyTypeES2_SaIS1_EET0_T_S5_S4_RT1_.exit40.i.thread.i.i: ; preds = %.noexc44

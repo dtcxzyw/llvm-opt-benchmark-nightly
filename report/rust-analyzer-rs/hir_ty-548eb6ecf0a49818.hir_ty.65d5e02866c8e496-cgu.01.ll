@@ -205,14 +205,14 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.preheader
   %n.vec = and i64 %i.n, 2305843009213693948      ; 3 uses
-  %2 = shl i64 %n.vec, 4
-  %3 = getelementptr i8, ptr %.promoted.i.i.i.i.i, i64 %2 ; 2 uses
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i.i.i, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i.i.i, i64 0
+  %3 = shl i64 %n.vec, 4
+  %4 = getelementptr i8, ptr %.promoted.i.i.i.i.i, i64 %3 ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.o, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.o, %vector.body ]
   %vec.phi34 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.p, %vector.body ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8505)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8506)
@@ -230,7 +230,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._RINvYINtNtNtCshzWfHUSfYae_4core5slice4iter4IterNtNtNtCsileJQcQObtj_7hir_def3hir8generics17LifetimeParamDataENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNvXs_NtNtB1O_8adapters9enumerateINtB2H_9EnumeratepEB1I_8try_fold9enumerateRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowjENCINvNtB2J_3map12map_try_foldTjB3O_ETINtCsbq3eHDLgq0Z_8la_arena3IdxBJ_EB3O_EuB3T_NCNvMsm_B5e_INtB5e_5ArenaBJ_E4iter0NCINvNtB2J_6filter15filter_try_foldB5a_uB3T_NCNvMs3_BL_NtBL_13GenericParams18iter_late_bound_lt0NCINvNtB2J_10filter_map19filter_map_try_foldB5a_TNtBP_15LifetimeParamIdB3O_EuB3T_NCNvMNtCs8K4cjrcxBsw_6hir_ty8genericsNtB9o_14SingleGenerics25iter_late_bound_lifetimes0NCIB4D_B8M_TNtBP_14GenericParamIdNtBL_19GenericParamDataRefEuB3T_NCNvB9n_4iter0NCIB4D_BaT_BaU_uB3T_NCNvB9n_7iter_id0NCINvNvB1I_8position5checkBaU_NCNvMs_B9o_NtB9o_8Generics19opaque_lifetime_idx0E0E0E0E0E0E0E0B3T_EB9q_.exit.loopexit_crit_edge.i.i.i.sink.split.i, label %.lr.ph.i.i.i.i.preheader57
 
 .lr.ph.i.i.i.i.preheader57:                       ; preds = %.lr.ph.i.i.i.i.preheader, %middle.block
-  %.ph58 = phi ptr [ %.promoted.i.i.i.i.i, %.lr.ph.i.i.i.i.preheader ], [ %3, %middle.block ]
+  %.ph58 = phi ptr [ %.promoted.i.i.i.i.i, %.lr.ph.i.i.i.i.preheader ], [ %4, %middle.block ]
   %.ph59 = phi i64 [ %.promoted.i.i.i.i, %.lr.ph.i.i.i.i.preheader ], [ %i.r, %middle.block ]
   br label %.lr.ph.i.i.i.i
 
@@ -248,14 +248,14 @@ middle.block:                                     ; preds = %vector.body
 
 vector.ph37:                                      ; preds = %.lr.ph.i.i.i.us.us.i.preheader
   %n.vec38 = and i64 %i.v, 2305843009213693948    ; 3 uses
-  %5 = shl i64 %n.vec38, 4
-  %6 = getelementptr i8, ptr %.promoted.i.i.i.i.i, i64 %5 ; 2 uses
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i.i.i, i64 0
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i.i.i.i, i64 0
+  %6 = shl i64 %n.vec38, 4
+  %7 = getelementptr i8, ptr %.promoted.i.i.i.i.i, i64 %6 ; 2 uses
   br label %vector.body39
 
 vector.body39:                                    ; preds = %vector.body39, %vector.ph37
   %index40 = phi i64 [ 0, %vector.ph37 ], [ %index.next43, %vector.body39 ]
-  %vec.phi41 = phi <2 x i64> [ %7, %vector.ph37 ], [ %i.w, %vector.body39 ]
+  %vec.phi41 = phi <2 x i64> [ %5, %vector.ph37 ], [ %i.w, %vector.body39 ]
   %vec.phi42 = phi <2 x i64> [ zeroinitializer, %vector.ph37 ], [ %i.x, %vector.body39 ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8505)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8506)
@@ -273,7 +273,7 @@ middle.block44:                                   ; preds = %vector.body39
   br i1 %cmp.n46, label %._RINvYINtNtNtCshzWfHUSfYae_4core5slice4iter4IterNtNtNtCsileJQcQObtj_7hir_def3hir8generics17LifetimeParamDataENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNvXs_NtNtB1O_8adapters9enumerateINtB2H_9EnumeratepEB1I_8try_fold9enumerateRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowjENCINvNtB2J_3map12map_try_foldTjB3O_ETINtCsbq3eHDLgq0Z_8la_arena3IdxBJ_EB3O_EuB3T_NCNvMsm_B5e_INtB5e_5ArenaBJ_E4iter0NCINvNtB2J_6filter15filter_try_foldB5a_uB3T_NCNvMs3_BL_NtBL_13GenericParams18iter_late_bound_lt0NCINvNtB2J_10filter_map19filter_map_try_foldB5a_TNtBP_15LifetimeParamIdB3O_EuB3T_NCNvMNtCs8K4cjrcxBsw_6hir_ty8genericsNtB9o_14SingleGenerics25iter_late_bound_lifetimes0NCIB4D_B8M_TNtBP_14GenericParamIdNtBL_19GenericParamDataRefEuB3T_NCNvB9n_4iter0NCIB4D_BaT_BaU_uB3T_NCNvB9n_7iter_id0NCINvNvB1I_8position5checkBaU_NCNvMs_B9o_NtB9o_8Generics19opaque_lifetime_idx0E0E0E0E0E0E0E0B3T_EB9q_.exit.loopexit_crit_edge.i.i.i.sink.split.i, label %.lr.ph.i.i.i.us.us.i.preheader49
 
 .lr.ph.i.i.i.us.us.i.preheader49:                 ; preds = %.lr.ph.i.i.i.us.us.i.preheader, %middle.block44
-  %.ph = phi ptr [ %.promoted.i.i.i.i.i, %.lr.ph.i.i.i.us.us.i.preheader ], [ %6, %middle.block44 ]
+  %.ph = phi ptr [ %.promoted.i.i.i.i.i, %.lr.ph.i.i.i.us.us.i.preheader ], [ %7, %middle.block44 ]
   %.ph50 = phi i64 [ %.promoted.i.i.i.i, %.lr.ph.i.i.i.us.us.i.preheader ], [ %i.z, %middle.block44 ]
   br label %.lr.ph.i.i.i.us.us.i
 
@@ -345,7 +345,7 @@ _RNCINvNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters9enumerateINtB9_9EnumeratepEN
 
 ._RINvYINtNtNtCshzWfHUSfYae_4core5slice4iter4IterNtNtNtCsileJQcQObtj_7hir_def3hir8generics17LifetimeParamDataENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNvXs_NtNtB1O_8adapters9enumerateINtB2H_9EnumeratepEB1I_8try_fold9enumerateRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowjENCINvNtB2J_3map12map_try_foldTjB3O_ETINtCsbq3eHDLgq0Z_8la_arena3IdxBJ_EB3O_EuB3T_NCNvMsm_B5e_INtB5e_5ArenaBJ_E4iter0NCINvNtB2J_6filter15filter_try_foldB5a_uB3T_NCNvMs3_BL_NtBL_13GenericParams18iter_late_bound_lt0NCINvNtB2J_10filter_map19filter_map_try_foldB5a_TNtBP_15LifetimeParamIdB3O_EuB3T_NCNvMNtCs8K4cjrcxBsw_6hir_ty8genericsNtB9o_14SingleGenerics25iter_late_bound_lifetimes0NCIB4D_B8M_TNtBP_14GenericParamIdNtBL_19GenericParamDataRefEuB3T_NCNvB9n_4iter0NCIB4D_BaT_BaU_uB3T_NCNvB9n_7iter_id0NCINvNvB1I_8position5checkBaU_NCNvMs_B9o_NtB9o_8Generics19opaque_lifetime_idx0E0E0E0E0E0E0E0B3T_EB9q_.exit.loopexit_crit_edge.i.i.i.sink.split.i: ; preds = %.lr.ph.i.i.i.i, %.lr.ph.i.i.i.us.us.i, %middle.block, %middle.block44
   %.lcssa18.sink.i = phi i64 [ %i.ad, %.lr.ph.i.i.i.us.us.i ], [ %i.z, %middle.block44 ], [ %i.r, %middle.block ], [ %i.aw, %.lr.ph.i.i.i.i ]
-  %.us-phi4.ph.i = phi ptr [ %i.ac, %.lr.ph.i.i.i.us.us.i ], [ %6, %middle.block44 ], [ %3, %middle.block ], [ %i.av, %.lr.ph.i.i.i.i ]
+  %.us-phi4.ph.i = phi ptr [ %i.ac, %.lr.ph.i.i.i.us.us.i ], [ %7, %middle.block44 ], [ %4, %middle.block ], [ %i.av, %.lr.ph.i.i.i.i ]
   store i64 %.lcssa18.sink.i, ptr %i.c, align 8, !alias.scope !8504, !noalias !8513
   br label %._RINvYINtNtNtCshzWfHUSfYae_4core5slice4iter4IterNtNtNtCsileJQcQObtj_7hir_def3hir8generics17LifetimeParamDataENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNvXs_NtNtB1O_8adapters9enumerateINtB2H_9EnumeratepEB1I_8try_fold9enumerateRBJ_uINtNtNtBa_3ops12control_flow11ControlFlowjENCINvNtB2J_3map12map_try_foldTjB3O_ETINtCsbq3eHDLgq0Z_8la_arena3IdxBJ_EB3O_EuB3T_NCNvMsm_B5e_INtB5e_5ArenaBJ_E4iter0NCINvNtB2J_6filter15filter_try_foldB5a_uB3T_NCNvMs3_BL_NtBL_13GenericParams18iter_late_bound_lt0NCINvNtB2J_10filter_map19filter_map_try_foldB5a_TNtBP_15LifetimeParamIdB3O_EuB3T_NCNvMNtCs8K4cjrcxBsw_6hir_ty8genericsNtB9o_14SingleGenerics25iter_late_bound_lifetimes0NCIB4D_B8M_TNtBP_14GenericParamIdNtBL_19GenericParamDataRefEuB3T_NCNvB9n_4iter0NCIB4D_BaT_BaU_uB3T_NCNvB9n_7iter_id0NCINvNvB1I_8position5checkBaU_NCNvMs_B9o_NtB9o_8Generics19opaque_lifetime_idx0E0E0E0E0E0E0E0B3T_EB9q_.exit.loopexit_crit_edge.i.i.i.i
 

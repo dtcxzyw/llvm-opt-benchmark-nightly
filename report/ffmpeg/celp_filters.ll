@@ -202,8 +202,8 @@ middle.block128:                                  ; preds = %vector.body124
   %i.aw = zext nneg i32 %4 to i64                 ; 2 uses
   %min.iters.check = icmp ult i32 %4, 8
   %n.vec = and i64 %i.aw, 2147483640              ; 3 uses
-  %8 = or disjoint i64 %n.vec, 1
-  %9 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %7, i64 0
+  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %7, i64 0
+  %9 = or disjoint i64 %n.vec, 1
   %cmp.n = icmp eq i64 %n.vec, %i.aw
   br label %.preheader
 
@@ -211,8 +211,8 @@ middle.block128:                                  ; preds = %vector.body124
   %i.ax = zext nneg i32 %4 to i64                 ; 2 uses
   %min.iters.check99 = icmp ult i32 %4, 8
   %n.vec101 = and i64 %i.ax, 2147483640           ; 3 uses
-  %10 = or disjoint i64 %n.vec101, 1
-  %11 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %7, i64 0
+  %10 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %7, i64 0
+  %11 = or disjoint i64 %n.vec101, 1
   %cmp.n115 = icmp eq i64 %n.vec101, %i.ax
   br label %.preheader.us40
 
@@ -222,7 +222,7 @@ middle.block128:                                  ; preds = %vector.body124
 
 vector.body102:                                   ; preds = %.preheader.us40, %vector.body102
   %index103 = phi i64 [ %index.next112, %vector.body102 ], [ 0, %.preheader.us40 ] ; 2 uses
-  %vec.phi104 = phi <4 x i32> [ %i.bm, %vector.body102 ], [ %11, %.preheader.us40 ]
+  %vec.phi104 = phi <4 x i32> [ %i.bm, %vector.body102 ], [ %10, %.preheader.us40 ]
   %vec.phi105 = phi <4 x i32> [ %i.bn, %vector.body102 ], [ zeroinitializer, %.preheader.us40 ]
   %i.ay = or disjoint i64 %index103, 1            ; 2 uses
   %i.az = getelementptr [2 x i8], ptr %1, i64 %i.ay ; 2 uses
@@ -256,7 +256,7 @@ middle.block113:                                  ; preds = %vector.body102
   br i1 %cmp.n115, label %._crit_edge.us, label %scalar.ph98.preheader
 
 scalar.ph98.preheader:                            ; preds = %.preheader.us40, %middle.block113
-  %indvars.iv60.ph = phi i64 [ 1, %.preheader.us40 ], [ %10, %middle.block113 ]
+  %indvars.iv60.ph = phi i64 [ 1, %.preheader.us40 ], [ %11, %middle.block113 ]
   %.02533.us.ph = phi i32 [ %7, %.preheader.us40 ], [ %i.bp, %middle.block113 ]
   br label %scalar.ph98
 
@@ -300,7 +300,7 @@ scalar.ph98:                                      ; preds = %scalar.ph98.prehead
 
 vector.body:                                      ; preds = %.preheader, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %.preheader ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %i.cx, %vector.body ], [ %9, %.preheader ]
+  %vec.phi = phi <4 x i32> [ %i.cx, %vector.body ], [ %8, %.preheader ]
   %vec.phi93 = phi <4 x i32> [ %i.cy, %vector.body ], [ zeroinitializer, %.preheader ]
   %i.cj = or disjoint i64 %index, 1               ; 2 uses
   %i.ck = getelementptr [2 x i8], ptr %1, i64 %i.cj ; 2 uses
@@ -334,7 +334,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader, %middle.block
-  %indvars.iv.ph = phi i64 [ 1, %.preheader ], [ %8, %middle.block ]
+  %indvars.iv.ph = phi i64 [ 1, %.preheader ], [ %9, %middle.block ]
   %.02533.ph = phi i32 [ %7, %.preheader ], [ %i.da, %middle.block ]
   br label %scalar.ph
 

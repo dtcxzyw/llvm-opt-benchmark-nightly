@@ -114,11 +114,11 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph118.preheader
   %n.vec = and i64 %i.y, 2305843009213693950      ; 4 uses
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.085.lcssa, i64 0
   %i.z = mul i64 %n.vec, -28
   %i.aa = add i64 %.084.lcssa, %i.z               ; 2 uses
   %i.ab = mul i64 %n.vec, 28
   %i.ac = getelementptr i8, ptr %.089.lcssa, i64 %i.ab ; 2 uses
-  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.085.lcssa, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -521,11 +521,11 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.af = and i64 %i.ae, 24
   %n.vec = and i64 %i.ae, 4611686018427387872     ; 5 uses
+  %2 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %.123.lcssa, i64 0
   %i.ag = shl i64 %n.vec, 3
   %i.ah = sub i64 %.1.lcssa, %i.ag                ; 2 uses
   %i.ai = shl i64 %n.vec, 3
   %i.aj = getelementptr i8, ptr %.127.lcssa, i64 %i.ai ; 2 uses
-  %2 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %.123.lcssa, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -571,11 +571,11 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i64 [ %i.ax, %vec.epilog.iter.check ], [ %.123.lcssa, %vector.main.loop.iter.check ]
   %n.vec95 = and i64 %i.ae, 4611686018427387896   ; 4 uses
+  %3 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
   %i.ay = shl i64 %n.vec95, 3
   %i.az = sub i64 %.1.lcssa, %i.ay                ; 2 uses
   %i.ba = shl i64 %n.vec95, 3
   %i.bb = getelementptr i8, ptr %.127.lcssa, i64 %i.ba ; 2 uses
-  %3 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -641,9 +641,9 @@ vector.main.loop.iter.check105:                   ; preds = %iter.check126
 vector.ph107:                                     ; preds = %vector.main.loop.iter.check105
   %i.bv = and i64 %.2.lcssa, 24
   %n.vec108 = and i64 %.2.lcssa, -32              ; 4 uses
+  %4 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %.224.lcssa, i64 0
   %i.bw = and i64 %.2.lcssa, 31
   %i.bx = getelementptr i8, ptr %.228.lcssa, i64 %n.vec108
-  %4 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %.224.lcssa, i64 0
   br label %vector.body109
 
 vector.body109:                                   ; preds = %vector.ph107, %vector.body109
@@ -692,9 +692,9 @@ vec.epilog.ph130:                                 ; preds = %vector.main.loop.it
   %vec.epilog.resume.val131 = phi i64 [ %n.vec108, %vec.epilog.iter.check127 ], [ 0, %vector.main.loop.iter.check105 ]
   %bc.merge.rdx132 = phi i64 [ %i.co, %vec.epilog.iter.check127 ], [ %.224.lcssa, %vector.main.loop.iter.check105 ]
   %n.vec133 = and i64 %.2.lcssa, -8               ; 3 uses
+  %5 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx132, i64 0
   %i.cp = and i64 %.2.lcssa, 7
   %i.cq = getelementptr i8, ptr %.228.lcssa, i64 %n.vec133
-  %5 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx132, i64 0
   br label %vec.epilog.vector.body134
 
 vec.epilog.vector.body134:                        ; preds = %vec.epilog.vector.body134, %vec.epilog.ph130
@@ -824,11 +824,11 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.af = and i64 %i.ae, 12
   %n.vec = and i64 %i.ae, 4611686018427387888     ; 5 uses
+  %2 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %op.rdx, i64 0
   %i.ag = shl i64 %n.vec, 3
   %i.ah = getelementptr i8, ptr %.1.lcssa, i64 %i.ag ; 2 uses
   %i.ai = shl i64 %n.vec, 3
   %i.aj = sub i64 %.134.lcssa, %i.ai              ; 2 uses
-  %2 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %op.rdx, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -874,11 +874,11 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i64 [ %i.ax, %vec.epilog.iter.check ], [ %op.rdx, %vector.main.loop.iter.check ]
   %n.vec116 = and i64 %i.ae, 4611686018427387900  ; 4 uses
+  %3 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
   %i.ay = shl i64 %n.vec116, 3
   %i.az = getelementptr i8, ptr %.1.lcssa, i64 %i.ay ; 2 uses
   %i.ba = shl i64 %n.vec116, 3
   %i.bb = sub i64 %.134.lcssa, %i.ba              ; 2 uses
-  %3 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -922,9 +922,9 @@ vector.main.loop.iter.check126:                   ; preds = %iter.check147
 vector.ph128:                                     ; preds = %vector.main.loop.iter.check126
   %i.bh = and i64 %.235.lcssa, 12
   %n.vec129 = and i64 %.235.lcssa, -16            ; 4 uses
+  %4 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.131.lcssa, i64 0
   %i.bi = getelementptr i8, ptr %.2.lcssa, i64 %n.vec129
   %i.bj = and i64 %.235.lcssa, 15
-  %4 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %.131.lcssa, i64 0
   br label %vector.body130
 
 vector.body130:                                   ; preds = %vector.ph128, %vector.body130
@@ -973,9 +973,9 @@ vec.epilog.ph151:                                 ; preds = %vector.main.loop.it
   %vec.epilog.resume.val152 = phi i64 [ %n.vec129, %vec.epilog.iter.check148 ], [ 0, %vector.main.loop.iter.check126 ]
   %bc.merge.rdx153 = phi i64 [ %i.ca, %vec.epilog.iter.check148 ], [ %.131.lcssa, %vector.main.loop.iter.check126 ]
   %n.vec154 = and i64 %.235.lcssa, -4             ; 3 uses
+  %5 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx153, i64 0
   %i.cb = getelementptr i8, ptr %.2.lcssa, i64 %n.vec154
   %i.cc = and i64 %.235.lcssa, 3
-  %5 = insertelement <4 x i64> <i64 poison, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx153, i64 0
   br label %vec.epilog.vector.body155
 
 vec.epilog.vector.body155:                        ; preds = %vec.epilog.vector.body155, %vec.epilog.ph151

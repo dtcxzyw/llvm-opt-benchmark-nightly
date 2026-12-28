@@ -205,7 +205,7 @@ middle.block1035:                                 ; preds = %vector.body1025
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 scalar.ph.preheader:                              ; preds = %middle.block, %.lr.ph69.i.i
-  %indvars.iv92.i.i.ph = phi i64 [ %i.ahj, %.lr.ph69.i.i ], [ %70, %middle.block ]
+  %indvars.iv92.i.i.ph = phi i64 [ %i.ahj, %.lr.ph69.i.i ], [ %71, %middle.block ]
   %.05467.i.i.ph = phi i32 [ 0, %.lr.ph69.i.i ], [ %i.aii, %middle.block ]
   %.266.i.i.ph = phi i32 [ %.174.i.i, %.lr.ph69.i.i ], [ %i.aij, %middle.block ]
   br label %scalar.ph
@@ -214,8 +214,8 @@ vector.ph:                                        ; preds = %.lr.ph69.i.i
   %i.ahl = shl nuw i32 %i.ahg, 1
   %i.ahm = and i32 %i.ahl, -8
   %n.vec = zext i32 %i.ahm to i64                 ; 2 uses
-  %70 = add nsw i64 %n.vec, %i.ahj
-  %71 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.174.i.i, i64 0
+  %70 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.174.i.i, i64 0
+  %71 = add nsw i64 %n.vec, %i.ahj
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.ahh, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
   %induction = add <4 x i32> %broadcast.splat, <i32 0, i32 1, i32 2, i32 3>
@@ -225,7 +225,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.ahz, %vector.body ]
   %vec.phi1010 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.aia, %vector.body ]
-  %vec.phi1011 = phi <4 x i32> [ %71, %vector.ph ], [ %i.aif, %vector.body ]
+  %vec.phi1011 = phi <4 x i32> [ %70, %vector.ph ], [ %i.aif, %vector.body ]
   %vec.phi1012 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.aig, %vector.body ]
   %vec.ind = phi <4 x i32> [ %induction, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
   %step.add = add <4 x i32> %vec.ind, splat (i32 4)

@@ -205,16 +205,16 @@ dav1d_memset_likely_pow2.exit245.us.us.us.1:      ; preds = %bb.ad, %bb.ac
 
 vector.ph374:                                     ; preds = %.split.us.split
   %n.vec375 = and i32 %i.ol, -8                   ; 3 uses
-  %3 = mul i32 %n.vec375, %i.nz
-  %4 = add i32 %i.dz, %3                          ; 2 uses
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.ob, i64 0
+  %3 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.ob, i64 0
+  %4 = mul i32 %n.vec375, %i.nz
+  %5 = add i32 %i.dz, %4                          ; 2 uses
   %broadcast.splatinsert376 = insertelement <4 x i32> poison, i32 %i.oa, i64 0
   %broadcast.splat377 = shufflevector <4 x i32> %broadcast.splatinsert376, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body378
 
 vector.body378:                                   ; preds = %vector.body378, %vector.ph374
   %index379 = phi i32 [ 0, %vector.ph374 ], [ %index.next382, %vector.body378 ]
-  %vec.phi380 = phi <4 x i32> [ %5, %vector.ph374 ], [ %i.om, %vector.body378 ]
+  %vec.phi380 = phi <4 x i32> [ %3, %vector.ph374 ], [ %i.om, %vector.body378 ]
   %vec.phi381 = phi <4 x i32> [ zeroinitializer, %vector.ph374 ], [ %i.on, %vector.body378 ]
   %i.om = add <4 x i32> %broadcast.splat377, %vec.phi380 ; 2 uses
   %i.on = add <4 x i32> %broadcast.splat377, %vec.phi381 ; 2 uses
@@ -230,7 +230,7 @@ middle.block383:                                  ; preds = %vector.body378
 
 scalar.ph372.preheader:                           ; preds = %.split.us.split, %middle.block383
   %.ph392 = phi i32 [ %i.ob, %.split.us.split ], [ %i.op, %middle.block383 ]
-  %.1227260.us277.ph = phi i32 [ %i.dz, %.split.us.split ], [ %4, %middle.block383 ]
+  %.1227260.us277.ph = phi i32 [ %i.dz, %.split.us.split ], [ %5, %middle.block383 ]
   br label %scalar.ph372
 
 scalar.ph372:                                     ; preds = %scalar.ph372.preheader, %scalar.ph372
@@ -242,7 +242,7 @@ scalar.ph372:                                     ; preds = %scalar.ph372.prehea
   br i1 %i.ot, label %scalar.ph372, label %._crit_edge263.split.us278, !llvm.loop !161
 
 ._crit_edge263.split.us278:                       ; preds = %scalar.ph372, %middle.block383
-  %.lcssa350 = phi i32 [ %4, %middle.block383 ], [ %i.or, %scalar.ph372 ]
+  %.lcssa350 = phi i32 [ %5, %middle.block383 ], [ %i.or, %scalar.ph372 ]
   %.lcssa349 = phi i32 [ %i.op, %middle.block383 ], [ %i.os, %scalar.ph372 ]
   %i.ou = shl nuw i32 %.lcssa350, %i.k
   %i.ov = sub nsw i32 %.lcssa349, %i.ou
@@ -264,16 +264,16 @@ scalar.ph372:                                     ; preds = %scalar.ph372.prehea
 
 vector.ph:                                        ; preds = %._crit_edge263.split.us278
   %n.vec = and i32 %i.pg, -8                      ; 3 uses
-  %6 = mul i32 %n.vec, %i.nz
-  %7 = add i32 %i.dz, %6                          ; 2 uses
-  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.ow, i64 0
+  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.ow, i64 0
+  %7 = mul i32 %n.vec, %i.nz
+  %8 = add i32 %i.dz, %7                          ; 2 uses
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.oa, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %8, %vector.ph ], [ %i.ph, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.ph, %vector.body ]
   %vec.phi369 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.pi, %vector.body ]
   %i.ph = add <4 x i32> %broadcast.splat, %vec.phi ; 2 uses
   %i.pi = add <4 x i32> %broadcast.splat, %vec.phi369 ; 2 uses
@@ -289,7 +289,7 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %._crit_edge263.split.us278, %middle.block
   %.ph390 = phi i32 [ %i.ow, %._crit_edge263.split.us278 ], [ %i.pk, %middle.block ]
-  %.1227260.us277.1.ph = phi i32 [ %i.dz, %._crit_edge263.split.us278 ], [ %7, %middle.block ]
+  %.1227260.us277.1.ph = phi i32 [ %i.dz, %._crit_edge263.split.us278 ], [ %8, %middle.block ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -301,7 +301,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %i.po, label %scalar.ph, label %.loopexit.sink.split, !llvm.loop !163
 
 .loopexit.sink.split:                             ; preds = %scalar.ph, %._crit_edge.us267.us.us.1, %middle.block
-  %.lcssa340.sink = phi i32 [ %i.nu, %._crit_edge.us267.us.us.1 ], [ %7, %middle.block ], [ %i.pm, %scalar.ph ]
+  %.lcssa340.sink = phi i32 [ %i.nu, %._crit_edge.us267.us.us.1 ], [ %8, %middle.block ], [ %i.pm, %scalar.ph ]
   %.lcssa339.sink = phi i32 [ %i.nw, %._crit_edge.us267.us.us.1 ], [ %i.pk, %middle.block ], [ %i.pn, %scalar.ph ]
   %.ph = phi i32 [ %i.nt, %._crit_edge.us267.us.us.1 ], [ %i.ha, %middle.block ], [ %i.ha, %scalar.ph ]
   %i.pp = shl nuw i32 %.lcssa340.sink, %i.k
@@ -704,16 +704,16 @@ bb.ay:                                            ; preds = %bb.aw, %bb.ax
 
 vector.ph:                                        ; preds = %.lr.ph685.split.us693
   %n.vec = and i32 %i.wu, -8                      ; 3 uses
-  %4 = mul i32 %n.vec, %i.wj
-  %5 = add i32 %i.ez, %4                          ; 2 uses
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.wc, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.wc, i64 0
+  %5 = mul i32 %n.vec, %i.wj
+  %6 = add i32 %i.ez, %5                          ; 2 uses
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.wk, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %6, %vector.ph ], [ %i.wv, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph ], [ %i.wv, %vector.body ]
   %vec.phi765 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.ww, %vector.body ]
   %i.wv = add <4 x i32> %broadcast.splat, %vec.phi ; 2 uses
   %i.ww = add <4 x i32> %broadcast.splat, %vec.phi765 ; 2 uses
@@ -729,7 +729,7 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %.lr.ph685.split.us693, %middle.block
   %.ph = phi i32 [ %i.wc, %.lr.ph685.split.us693 ], [ %i.wy, %middle.block ]
-  %.1585683.us694.ph = phi i32 [ %i.ez, %.lr.ph685.split.us693 ], [ %5, %middle.block ]
+  %.1585683.us694.ph = phi i32 [ %i.ez, %.lr.ph685.split.us693 ], [ %6, %middle.block ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -1071,7 +1071,7 @@ bb.bw:                                            ; preds = %bb.bv, %bb.bl, %bb.
 
 ._crit_edge686.us:                                ; preds = %scalar.ph, %._crit_edge679.us.us, %middle.block
   %.us-phi.us = phi i32 [ %i.aer, %._crit_edge679.us.us ], [ %i.wy, %middle.block ], [ %i.xb, %scalar.ph ]
-  %.us-phi689.us = phi i32 [ %i.aeo, %._crit_edge679.us.us ], [ %5, %middle.block ], [ %i.xa, %scalar.ph ]
+  %.us-phi689.us = phi i32 [ %i.aeo, %._crit_edge679.us.us ], [ %6, %middle.block ], [ %i.xa, %scalar.ph ]
   %i.aet = shl nuw i32 %.us-phi689.us, %i.w
   %i.aeu = sub nsw i32 %.us-phi.us, %i.aet        ; 3 uses
   store i32 %i.aeu, ptr %i.q, align 4, !tbaa !64
@@ -1474,16 +1474,16 @@ bb.ci:                                            ; preds = %.lr.ph991.split, %b
 
 vector.ph:                                        ; preds = %.lr.ph1005.split.us1019
   %n.vec = and i32 %i.amk, -8                     ; 3 uses
-  %3 = mul i32 %n.vec, %i.alz
-  %4 = add i32 %i.ajc, %3                         ; 2 uses
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.alr, i64 0
+  %3 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.alr, i64 0
+  %4 = mul i32 %n.vec, %i.alz
+  %5 = add i32 %i.ajc, %4                         ; 2 uses
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.ama, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %5, %vector.ph ], [ %i.aml, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %3, %vector.ph ], [ %i.aml, %vector.body ]
   %vec.phi1205 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.amm, %vector.body ]
   %i.aml = add <4 x i32> %vec.phi, %broadcast.splat ; 2 uses
   %i.amm = add <4 x i32> %vec.phi1205, %broadcast.splat ; 2 uses
@@ -1499,7 +1499,7 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %.lr.ph1005.split.us1019, %middle.block
   %.ph = phi i32 [ %i.alr, %.lr.ph1005.split.us1019 ], [ %i.amo, %middle.block ]
-  %.18391002.us1021.ph = phi i32 [ %i.ajc, %.lr.ph1005.split.us1019 ], [ %4, %middle.block ]
+  %.18391002.us1021.ph = phi i32 [ %i.ajc, %.lr.ph1005.split.us1019 ], [ %5, %middle.block ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -1697,7 +1697,7 @@ bb.cs:                                            ; preds = %bb.cr, %bb.cq
 ._crit_edge1006.us:                               ; preds = %scalar.ph, %._crit_edge.us1009.us, %middle.block
   %i.ard = phi i32 [ %i.ara, %._crit_edge.us1009.us ], [ %i.amo, %middle.block ], [ %i.amq, %scalar.ph ]
   %i.are = phi i64 [ %i.aqq, %._crit_edge.us1009.us ], [ %i.aln, %middle.block ], [ %i.aln, %scalar.ph ]
-  %.us-phi1011.us = phi i32 [ %i.arb, %._crit_edge.us1009.us ], [ %4, %middle.block ], [ %i.amr, %scalar.ph ]
+  %.us-phi1011.us = phi i32 [ %i.arb, %._crit_edge.us1009.us ], [ %5, %middle.block ], [ %i.amr, %scalar.ph ]
   %i.arf = shl nuw i32 %.us-phi1011.us, %i.u
   %i.arg = sub nsw i32 %i.ard, %i.arf             ; 3 uses
   store i32 %i.arg, ptr %i.o, align 4, !tbaa !64

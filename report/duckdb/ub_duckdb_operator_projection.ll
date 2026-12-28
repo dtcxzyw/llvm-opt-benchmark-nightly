@@ -204,10 +204,10 @@ vector.memcheck:                                  ; preds = %.lr.ph451.split.us
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.hh, -8                      ; 4 uses
-  %i.hp = add i64 %.promoted, %n.vec              ; 2 uses
-  %i.hq = add nsw i64 %i.fg, %n.vec
-  %i.hr = add nuw nsw i64 %i.fg, %.0154476
-  %i.hs = trunc nuw nsw i64 %i.hr to i32
+  %i.hp = add nuw nsw i64 %i.fg, %.0154476
+  %i.hq = add i64 %.promoted, %n.vec              ; 2 uses
+  %i.hr = add nsw i64 %i.fg, %n.vec
+  %i.hs = trunc nuw nsw i64 %i.hp to i32
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.hs, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
   %induction = add nuw nsw <4 x i32> %broadcast.splat, <i32 0, i32 1, i32 2, i32 3>
@@ -238,8 +238,8 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge452.split.us, label %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us.preheader
 
 _ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us.preheader: ; preds = %vector.memcheck, %.lr.ph451.split.us, %middle.block
-  %.ph = phi i64 [ %.promoted, %vector.memcheck ], [ %.promoted, %.lr.ph451.split.us ], [ %i.hp, %middle.block ] ; 3 uses
-  %.0152450.us.ph = phi i64 [ %i.fg, %vector.memcheck ], [ %i.fg, %.lr.ph451.split.us ], [ %i.hq, %middle.block ] ; 5 uses
+  %.ph = phi i64 [ %.promoted, %vector.memcheck ], [ %.promoted, %.lr.ph451.split.us ], [ %i.hq, %middle.block ] ; 3 uses
+  %.0152450.us.ph = phi i64 [ %i.fg, %vector.memcheck ], [ %i.fg, %.lr.ph451.split.us ], [ %i.hr, %middle.block ] ; 5 uses
   %i.hz = sub i64 %i.db, %.0152450.us.ph
   %.neg = add i64 %.0152450.us.ph, 1
   %xtraiter = and i64 %i.hz, 1
@@ -286,7 +286,7 @@ _ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us:     ; preds = %_ZN6duckdb6vectorIm
   br i1 %exitcond516.not.1, label %._crit_edge452.split.us, label %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us, !llvm.loop !572
 
 ._crit_edge452.split.us:                          ; preds = %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us.prol.loopexit, %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us, %middle.block
-  %.lcssa = phi i64 [ %i.hp, %middle.block ], [ %.lcssa650.unr, %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us.prol.loopexit ], [ %i.in, %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us ]
+  %.lcssa = phi i64 [ %i.hq, %middle.block ], [ %.lcssa650.unr, %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us.prol.loopexit ], [ %i.in, %_ZN6duckdb6vectorImLb1ESaImEEixEm.exit200.us ]
   store i64 %.lcssa, ptr %i.hf, align 8, !tbaa !174
   br label %bb.al
 

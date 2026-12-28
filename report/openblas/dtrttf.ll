@@ -202,14 +202,14 @@ vector.main.loop.iter.check1212:                  ; preds = %vector.memcheck1210
 vector.ph1214:                                    ; preds = %vector.main.loop.iter.check1212
   %i.ln = and i64 %indvars.iv748, 12
   %n.vec1215 = and i64 %indvars.iv748, 9223372036854775792 ; 5 uses
-  %7 = add i64 %n.vec1215, %i.lg                  ; 2 uses
-  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.6528, i64 0
+  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.6528, i64 0
+  %8 = add i64 %n.vec1215, %i.lg                  ; 2 uses
   %invariant.gep2057 = getelementptr [8 x i8], ptr %5, i64 %i.lg
   br label %vector.body1216
 
 vector.body1216:                                  ; preds = %vector.ph1214, %vector.body1216
   %index1217 = phi i64 [ 0, %vector.ph1214 ], [ %index.next1225, %vector.body1216 ] ; 3 uses
-  %vec.phi = phi <4 x i32> [ %8, %vector.ph1214 ], [ %i.lo, %vector.body1216 ]
+  %vec.phi = phi <4 x i32> [ %7, %vector.ph1214 ], [ %i.lo, %vector.body1216 ]
   %vec.phi1218 = phi <4 x i32> [ zeroinitializer, %vector.ph1214 ], [ %i.lp, %vector.body1216 ]
   %vec.phi1219 = phi <4 x i32> [ zeroinitializer, %vector.ph1214 ], [ %i.lq, %vector.body1216 ]
   %vec.phi1220 = phi <4 x i32> [ zeroinitializer, %vector.ph1214 ], [ %i.lr, %vector.body1216 ]
@@ -253,14 +253,14 @@ vec.epilog.ph1234:                                ; preds = %vector.main.loop.it
   %vec.epilog.resume.val1235 = phi i64 [ %n.vec1215, %vec.epilog.iter.check1231 ], [ 0, %vector.main.loop.iter.check1212 ]
   %bc.merge.rdx = phi i32 [ %i.ma, %vec.epilog.iter.check1231 ], [ %.6528, %vector.main.loop.iter.check1212 ]
   %n.vec1236 = and i64 %indvars.iv748, 9223372036854775804 ; 4 uses
-  %9 = add i64 %n.vec1236, %i.lg                  ; 2 uses
-  %10 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %9 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %10 = add i64 %n.vec1236, %i.lg                 ; 2 uses
   %invariant.gep2059 = getelementptr [8 x i8], ptr %5, i64 %i.lg
   br label %vec.epilog.vector.body1237
 
 vec.epilog.vector.body1237:                       ; preds = %vec.epilog.vector.body1237, %vec.epilog.ph1234
   %index1238 = phi i64 [ %vec.epilog.resume.val1235, %vec.epilog.ph1234 ], [ %index.next1241, %vec.epilog.vector.body1237 ] ; 3 uses
-  %vec.phi1239 = phi <4 x i32> [ %10, %vec.epilog.ph1234 ], [ %i.mb, %vec.epilog.vector.body1237 ]
+  %vec.phi1239 = phi <4 x i32> [ %9, %vec.epilog.ph1234 ], [ %i.mb, %vec.epilog.vector.body1237 ]
   %i.mb = add <4 x i32> %vec.phi1239, splat (i32 1) ; 2 uses
   %i.mc = getelementptr [8 x i8], ptr %invariant.gep1013, i64 %index1238
   %wide.load1240 = load <4 x double>, ptr %i.mc, align 8, !tbaa !108
@@ -278,7 +278,7 @@ vec.epilog.middle.block1242:                      ; preds = %vec.epilog.vector.b
 vec.epilog.scalar.ph1232.preheader:               ; preds = %iter.check1230, %vector.memcheck1210, %vec.epilog.iter.check1231, %vec.epilog.middle.block1242
   %indvars.iv735.in.ph = phi i32 [ %.6528, %iter.check1230 ], [ %.6528, %vector.memcheck1210 ], [ %i.ma, %vec.epilog.iter.check1231 ], [ %i.me, %vec.epilog.middle.block1242 ] ; 2 uses
   %indvars.iv725.ph = phi i64 [ 0, %iter.check1230 ], [ 0, %vector.memcheck1210 ], [ %n.vec1215, %vec.epilog.iter.check1231 ], [ %n.vec1236, %vec.epilog.middle.block1242 ] ; 3 uses
-  %indvars.iv723.ph = phi i64 [ %i.lg, %iter.check1230 ], [ %i.lg, %vector.memcheck1210 ], [ %7, %vec.epilog.iter.check1231 ], [ %9, %vec.epilog.middle.block1242 ] ; 2 uses
+  %indvars.iv723.ph = phi i64 [ %i.lg, %iter.check1230 ], [ %i.lg, %vector.memcheck1210 ], [ %8, %vec.epilog.iter.check1231 ], [ %10, %vec.epilog.middle.block1242 ] ; 2 uses
   %i.mf = sub nsw i64 %indvars.iv750, %indvars.iv725.ph
   %xtraiter1952 = and i64 %indvars.iv748, 3       ; 2 uses
   %lcmp.mod1953.not = icmp eq i64 %xtraiter1952, 0
@@ -348,7 +348,7 @@ vec.epilog.scalar.ph1232:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit1860:                                    ; preds = %vec.epilog.scalar.ph1232.prol.loopexit, %vec.epilog.scalar.ph1232, %vec.epilog.middle.block1242, %middle.block1226
   %indvars.iv735.lcssa = phi i32 [ %i.me, %vec.epilog.middle.block1242 ], [ %i.ma, %middle.block1226 ], [ %indvars.iv735.lcssa1936.unr, %vec.epilog.scalar.ph1232.prol.loopexit ], [ %indvars.iv735.3, %vec.epilog.scalar.ph1232 ]
-  %indvars.iv.next724.lcssa = phi i64 [ %9, %vec.epilog.middle.block1242 ], [ %7, %middle.block1226 ], [ %indvars.iv.next724.lcssa1935.unr, %vec.epilog.scalar.ph1232.prol.loopexit ], [ %indvars.iv.next724.3, %vec.epilog.scalar.ph1232 ]
+  %indvars.iv.next724.lcssa = phi i64 [ %10, %vec.epilog.middle.block1242 ], [ %8, %middle.block1226 ], [ %indvars.iv.next724.lcssa1935.unr, %vec.epilog.scalar.ph1232.prol.loopexit ], [ %indvars.iv.next724.3, %vec.epilog.scalar.ph1232 ]
   %i.mz = add nuw nsw i64 %indvars.iv750, %i.kt   ; 2 uses
   %.not445.not519 = icmp samesign ult i64 %i.mz, %i.ku
   br i1 %.not445.not519, label %iter.check1190, label %._crit_edge524
@@ -751,14 +751,14 @@ vector.main.loop.iter.check1361:                  ; preds = %vector.memcheck1359
 vector.ph1363:                                    ; preds = %vector.main.loop.iter.check1361
   %i.ux = and i64 %indvars.iv811, 12
   %n.vec1364 = and i64 %indvars.iv811, 9223372036854775792 ; 5 uses
-  %11 = add i64 %i.ur, %n.vec1364                 ; 2 uses
-  %12 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.13562, i64 0
+  %11 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.13562, i64 0
+  %12 = add i64 %i.ur, %n.vec1364                 ; 2 uses
   %i.uy = getelementptr [8 x i8], ptr %5, i64 %i.ur
   br label %vector.body1365
 
 vector.body1365:                                  ; preds = %vector.ph1363, %vector.body1365
   %index1366 = phi i64 [ 0, %vector.ph1363 ], [ %index.next1375, %vector.body1365 ] ; 3 uses
-  %vec.phi1367 = phi <4 x i32> [ %12, %vector.ph1363 ], [ %i.uz, %vector.body1365 ]
+  %vec.phi1367 = phi <4 x i32> [ %11, %vector.ph1363 ], [ %i.uz, %vector.body1365 ]
   %vec.phi1368 = phi <4 x i32> [ zeroinitializer, %vector.ph1363 ], [ %i.va, %vector.body1365 ]
   %vec.phi1369 = phi <4 x i32> [ zeroinitializer, %vector.ph1363 ], [ %i.vb, %vector.body1365 ]
   %vec.phi1370 = phi <4 x i32> [ zeroinitializer, %vector.ph1363 ], [ %i.vc, %vector.body1365 ]
@@ -802,14 +802,14 @@ vec.epilog.ph1385:                                ; preds = %vector.main.loop.it
   %vec.epilog.resume.val1386 = phi i64 [ %n.vec1364, %vec.epilog.iter.check1382 ], [ 0, %vector.main.loop.iter.check1361 ]
   %bc.merge.rdx1387 = phi i32 [ %i.vm, %vec.epilog.iter.check1382 ], [ %.13562, %vector.main.loop.iter.check1361 ]
   %n.vec1388 = and i64 %indvars.iv811, 9223372036854775804 ; 4 uses
-  %13 = add i64 %i.ur, %n.vec1388                 ; 2 uses
-  %14 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1387, i64 0
+  %13 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1387, i64 0
+  %14 = add i64 %i.ur, %n.vec1388                 ; 2 uses
   %i.vn = getelementptr [8 x i8], ptr %5, i64 %i.ur
   br label %vec.epilog.vector.body1389
 
 vec.epilog.vector.body1389:                       ; preds = %vec.epilog.vector.body1389, %vec.epilog.ph1385
   %index1390 = phi i64 [ %vec.epilog.resume.val1386, %vec.epilog.ph1385 ], [ %index.next1393, %vec.epilog.vector.body1389 ] ; 3 uses
-  %vec.phi1391 = phi <4 x i32> [ %14, %vec.epilog.ph1385 ], [ %i.vo, %vec.epilog.vector.body1389 ]
+  %vec.phi1391 = phi <4 x i32> [ %13, %vec.epilog.ph1385 ], [ %i.vo, %vec.epilog.vector.body1389 ]
   %i.vo = add <4 x i32> %vec.phi1391, splat (i32 1) ; 2 uses
   %i.vp = getelementptr [8 x i8], ptr %invariant.gep1021, i64 %index1390
   %wide.load1392 = load <4 x double>, ptr %i.vp, align 8, !tbaa !108
@@ -827,7 +827,7 @@ vec.epilog.middle.block1394:                      ; preds = %vec.epilog.vector.b
 vec.epilog.scalar.ph1383.preheader:               ; preds = %iter.check1381, %vector.memcheck1359, %vec.epilog.iter.check1382, %vec.epilog.middle.block1394
   %indvars.iv798.in.ph = phi i32 [ %.13562, %iter.check1381 ], [ %.13562, %vector.memcheck1359 ], [ %i.vm, %vec.epilog.iter.check1382 ], [ %i.vs, %vec.epilog.middle.block1394 ] ; 2 uses
   %indvars.iv789.ph = phi i64 [ 0, %iter.check1381 ], [ 0, %vector.memcheck1359 ], [ %n.vec1364, %vec.epilog.iter.check1382 ], [ %n.vec1388, %vec.epilog.middle.block1394 ] ; 4 uses
-  %indvars.iv787.ph = phi i64 [ %i.ur, %iter.check1381 ], [ %i.ur, %vector.memcheck1359 ], [ %11, %vec.epilog.iter.check1382 ], [ %13, %vec.epilog.middle.block1394 ] ; 2 uses
+  %indvars.iv787.ph = phi i64 [ %i.ur, %iter.check1381 ], [ %i.ur, %vector.memcheck1359 ], [ %12, %vec.epilog.iter.check1382 ], [ %14, %vec.epilog.middle.block1394 ] ; 2 uses
   %i.vt = sub nsw i64 %indvars.iv811, %indvars.iv789.ph
   %i.vu = sub nsw i64 %indvars.iv813, %indvars.iv789.ph
   %xtraiter1964 = and i64 %i.vt, 7                ; 2 uses
@@ -917,7 +917,7 @@ vec.epilog.scalar.ph1383:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit1859:                                    ; preds = %vec.epilog.scalar.ph1383.prol.loopexit, %vec.epilog.scalar.ph1383, %vec.epilog.middle.block1394, %middle.block1376
   %indvars.iv798.lcssa = phi i32 [ %i.vs, %vec.epilog.middle.block1394 ], [ %i.vm, %middle.block1376 ], [ %indvars.iv798.lcssa1926.unr, %vec.epilog.scalar.ph1383.prol.loopexit ], [ %indvars.iv798.7, %vec.epilog.scalar.ph1383 ]
-  %indvars.iv.next788.lcssa = phi i64 [ %13, %vec.epilog.middle.block1394 ], [ %11, %middle.block1376 ], [ %indvars.iv.next788.lcssa1925.unr, %vec.epilog.scalar.ph1383.prol.loopexit ], [ %indvars.iv.next788.7, %vec.epilog.scalar.ph1383 ]
+  %indvars.iv.next788.lcssa = phi i64 [ %14, %vec.epilog.middle.block1394 ], [ %12, %middle.block1376 ], [ %indvars.iv.next788.lcssa1925.unr, %vec.epilog.scalar.ph1383.prol.loopexit ], [ %indvars.iv.next788.7, %vec.epilog.scalar.ph1383 ]
   %i.xc = add nuw nsw i64 %indvars.iv813, %i.uf   ; 2 uses
   %.not439.not553 = icmp samesign ult i64 %i.xc, %i.ug
   br i1 %.not439.not553, label %iter.check1341, label %._crit_edge558
@@ -1161,16 +1161,16 @@ vector.main.loop.iter.check1439:                  ; preds = %vector.memcheck1437
 vector.ph1441:                                    ; preds = %vector.main.loop.iter.check1439
   %i.aad = and i64 %i.zu, 12
   %n.vec1442 = and i64 %i.zu, -16                 ; 5 uses
-  %15 = add i64 %i.zl, %n.vec1442
-  %i.aae = add i64 %n.vec1442, %i.zw              ; 2 uses
-  %16 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.16573, i64 0
+  %15 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.16573, i64 0
+  %i.aae = add i64 %i.zl, %n.vec1442
+  %16 = add i64 %n.vec1442, %i.zw                 ; 2 uses
   %i.aaf = getelementptr [8 x i8], ptr %gep1032, i64 %i.zl
   %invariant.gep2081 = getelementptr [8 x i8], ptr %5, i64 %i.zw
   br label %vector.body1443
 
 vector.body1443:                                  ; preds = %vector.ph1441, %vector.body1443
   %index1444 = phi i64 [ 0, %vector.ph1441 ], [ %index.next1453, %vector.body1443 ] ; 3 uses
-  %vec.phi1445 = phi <4 x i32> [ %16, %vector.ph1441 ], [ %i.aag, %vector.body1443 ]
+  %vec.phi1445 = phi <4 x i32> [ %15, %vector.ph1441 ], [ %i.aag, %vector.body1443 ]
   %vec.phi1446 = phi <4 x i32> [ zeroinitializer, %vector.ph1441 ], [ %i.aah, %vector.body1443 ]
   %vec.phi1447 = phi <4 x i32> [ zeroinitializer, %vector.ph1441 ], [ %i.aai, %vector.body1443 ]
   %vec.phi1448 = phi <4 x i32> [ zeroinitializer, %vector.ph1441 ], [ %i.aaj, %vector.body1443 ]
@@ -1214,16 +1214,16 @@ vec.epilog.ph1463:                                ; preds = %vector.main.loop.it
   %vec.epilog.resume.val1464 = phi i64 [ %n.vec1442, %vec.epilog.iter.check1460 ], [ 0, %vector.main.loop.iter.check1439 ]
   %bc.merge.rdx1465 = phi i32 [ %i.aas, %vec.epilog.iter.check1460 ], [ %.16573, %vector.main.loop.iter.check1439 ]
   %n.vec1466 = and i64 %i.zu, -4                  ; 4 uses
-  %17 = add i64 %i.zl, %n.vec1466
-  %i.aat = add i64 %n.vec1466, %i.zw              ; 2 uses
-  %18 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1465, i64 0
+  %17 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1465, i64 0
+  %i.aat = add i64 %i.zl, %n.vec1466
+  %18 = add i64 %n.vec1466, %i.zw                 ; 2 uses
   %i.aau = getelementptr [8 x i8], ptr %gep1032, i64 %i.zl
   %invariant.gep2083 = getelementptr [8 x i8], ptr %5, i64 %i.zw
   br label %vec.epilog.vector.body1467
 
 vec.epilog.vector.body1467:                       ; preds = %vec.epilog.vector.body1467, %vec.epilog.ph1463
   %index1468 = phi i64 [ %vec.epilog.resume.val1464, %vec.epilog.ph1463 ], [ %index.next1471, %vec.epilog.vector.body1467 ] ; 3 uses
-  %vec.phi1469 = phi <4 x i32> [ %18, %vec.epilog.ph1463 ], [ %i.aav, %vec.epilog.vector.body1467 ]
+  %vec.phi1469 = phi <4 x i32> [ %17, %vec.epilog.ph1463 ], [ %i.aav, %vec.epilog.vector.body1467 ]
   %i.aav = add <4 x i32> %vec.phi1469, splat (i32 1) ; 2 uses
   %i.aaw = getelementptr [8 x i8], ptr %i.aau, i64 %index1468
   %wide.load1470 = load <4 x double>, ptr %i.aaw, align 8, !tbaa !108
@@ -1240,8 +1240,8 @@ vec.epilog.middle.block1472:                      ; preds = %vec.epilog.vector.b
 
 vec.epilog.scalar.ph1461.preheader:               ; preds = %iter.check1459, %vector.memcheck1437, %vec.epilog.iter.check1460, %vec.epilog.middle.block1472
   %indvars.iv830.in.ph = phi i32 [ %.16573, %iter.check1459 ], [ %.16573, %vector.memcheck1437 ], [ %i.aas, %vec.epilog.iter.check1460 ], [ %i.aay, %vec.epilog.middle.block1472 ] ; 2 uses
-  %indvars.iv822.ph = phi i64 [ %i.zl, %iter.check1459 ], [ %i.zl, %vector.memcheck1437 ], [ %15, %vec.epilog.iter.check1460 ], [ %17, %vec.epilog.middle.block1472 ] ; 4 uses
-  %indvars.iv820.ph = phi i64 [ %i.zw, %iter.check1459 ], [ %i.zw, %vector.memcheck1437 ], [ %i.aae, %vec.epilog.iter.check1460 ], [ %i.aat, %vec.epilog.middle.block1472 ] ; 2 uses
+  %indvars.iv822.ph = phi i64 [ %i.zl, %iter.check1459 ], [ %i.zl, %vector.memcheck1437 ], [ %i.aae, %vec.epilog.iter.check1460 ], [ %i.aat, %vec.epilog.middle.block1472 ] ; 4 uses
+  %indvars.iv820.ph = phi i64 [ %i.zw, %iter.check1459 ], [ %i.zw, %vector.memcheck1437 ], [ %16, %vec.epilog.iter.check1460 ], [ %18, %vec.epilog.middle.block1472 ] ; 2 uses
   %i.aaz = sub i64 %i.zt, %indvars.iv822.ph
   %i.aba = sub i64 %indvars.iv843.in, %indvars.iv822.ph
   %xtraiter1970 = and i64 %i.aaz, 3               ; 2 uses
@@ -1276,7 +1276,7 @@ vec.epilog.scalar.ph1461.prol.loopexit:           ; preds = %vec.epilog.scalar.p
 
 .preheader474:                                    ; preds = %vec.epilog.scalar.ph1461.prol.loopexit, %vec.epilog.scalar.ph1461, %vec.epilog.middle.block1472, %middle.block1454
   %indvars.iv830.lcssa = phi i32 [ %i.aay, %vec.epilog.middle.block1472 ], [ %i.aas, %middle.block1454 ], [ %indvars.iv830.lcssa1918.unr, %vec.epilog.scalar.ph1461.prol.loopexit ], [ %indvars.iv830.3, %vec.epilog.scalar.ph1461 ]
-  %indvars.iv.next821.lcssa = phi i64 [ %i.aat, %vec.epilog.middle.block1472 ], [ %i.aae, %middle.block1454 ], [ %indvars.iv.next821.lcssa1917.unr, %vec.epilog.scalar.ph1461.prol.loopexit ], [ %indvars.iv.next821.3, %vec.epilog.scalar.ph1461 ]
+  %indvars.iv.next821.lcssa = phi i64 [ %18, %vec.epilog.middle.block1472 ], [ %16, %middle.block1454 ], [ %indvars.iv.next821.lcssa1917.unr, %vec.epilog.scalar.ph1461.prol.loopexit ], [ %indvars.iv.next821.3, %vec.epilog.scalar.ph1461 ]
   %.not435.not565 = icmp samesign ult i64 %indvars.iv834, %i.zn
   br i1 %.not435.not565, label %iter.check1417, label %._crit_edge569
 
@@ -1542,14 +1542,14 @@ vector.main.loop.iter.check1671:                  ; preds = %vector.memcheck1669
 vector.ph1673:                                    ; preds = %vector.main.loop.iter.check1671
   %i.afc = and i64 %indvars.iv926, 12
   %n.vec1674 = and i64 %indvars.iv926, 9223372036854775792 ; 5 uses
-  %19 = add i64 %n.vec1674, %i.aew                ; 2 uses
-  %20 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.19616, i64 0
+  %19 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.19616, i64 0
+  %20 = add i64 %n.vec1674, %i.aew                ; 2 uses
   %invariant.gep2101 = getelementptr [8 x i8], ptr %5, i64 %i.aew
   br label %vector.body1675
 
 vector.body1675:                                  ; preds = %vector.ph1673, %vector.body1675
   %index1676 = phi i64 [ 0, %vector.ph1673 ], [ %index.next1685, %vector.body1675 ] ; 3 uses
-  %vec.phi1677 = phi <4 x i32> [ %20, %vector.ph1673 ], [ %i.afd, %vector.body1675 ]
+  %vec.phi1677 = phi <4 x i32> [ %19, %vector.ph1673 ], [ %i.afd, %vector.body1675 ]
   %vec.phi1678 = phi <4 x i32> [ zeroinitializer, %vector.ph1673 ], [ %i.afe, %vector.body1675 ]
   %vec.phi1679 = phi <4 x i32> [ zeroinitializer, %vector.ph1673 ], [ %i.aff, %vector.body1675 ]
   %vec.phi1680 = phi <4 x i32> [ zeroinitializer, %vector.ph1673 ], [ %i.afg, %vector.body1675 ]
@@ -1593,14 +1593,14 @@ vec.epilog.ph1695:                                ; preds = %vector.main.loop.it
   %vec.epilog.resume.val1696 = phi i64 [ %n.vec1674, %vec.epilog.iter.check1692 ], [ 0, %vector.main.loop.iter.check1671 ]
   %bc.merge.rdx1697 = phi i32 [ %i.afp, %vec.epilog.iter.check1692 ], [ %.19616, %vector.main.loop.iter.check1671 ]
   %n.vec1698 = and i64 %indvars.iv926, 9223372036854775804 ; 4 uses
-  %21 = add i64 %n.vec1698, %i.aew                ; 2 uses
-  %22 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1697, i64 0
+  %21 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1697, i64 0
+  %22 = add i64 %n.vec1698, %i.aew                ; 2 uses
   %invariant.gep2103 = getelementptr [8 x i8], ptr %5, i64 %i.aew
   br label %vec.epilog.vector.body1699
 
 vec.epilog.vector.body1699:                       ; preds = %vec.epilog.vector.body1699, %vec.epilog.ph1695
   %index1700 = phi i64 [ %vec.epilog.resume.val1696, %vec.epilog.ph1695 ], [ %index.next1703, %vec.epilog.vector.body1699 ] ; 3 uses
-  %vec.phi1701 = phi <4 x i32> [ %22, %vec.epilog.ph1695 ], [ %i.afq, %vec.epilog.vector.body1699 ]
+  %vec.phi1701 = phi <4 x i32> [ %21, %vec.epilog.ph1695 ], [ %i.afq, %vec.epilog.vector.body1699 ]
   %i.afq = add <4 x i32> %vec.phi1701, splat (i32 1) ; 2 uses
   %i.afr = getelementptr [8 x i8], ptr %invariant.gep1041, i64 %index1700
   %wide.load1702 = load <4 x double>, ptr %i.afr, align 8, !tbaa !108
@@ -1618,7 +1618,7 @@ vec.epilog.middle.block1704:                      ; preds = %vec.epilog.vector.b
 vec.epilog.scalar.ph1693.preheader:               ; preds = %iter.check1691, %vector.memcheck1669, %vec.epilog.iter.check1692, %vec.epilog.middle.block1704
   %indvars.iv913.in.ph = phi i32 [ %.19616, %iter.check1691 ], [ %.19616, %vector.memcheck1669 ], [ %i.afp, %vec.epilog.iter.check1692 ], [ %i.aft, %vec.epilog.middle.block1704 ] ; 2 uses
   %indvars.iv906.ph = phi i64 [ 0, %iter.check1691 ], [ 0, %vector.memcheck1669 ], [ %n.vec1674, %vec.epilog.iter.check1692 ], [ %n.vec1698, %vec.epilog.middle.block1704 ] ; 4 uses
-  %indvars.iv904.ph = phi i64 [ %i.aew, %iter.check1691 ], [ %i.aew, %vector.memcheck1669 ], [ %19, %vec.epilog.iter.check1692 ], [ %21, %vec.epilog.middle.block1704 ] ; 2 uses
+  %indvars.iv904.ph = phi i64 [ %i.aew, %iter.check1691 ], [ %i.aew, %vector.memcheck1669 ], [ %20, %vec.epilog.iter.check1692 ], [ %22, %vec.epilog.middle.block1704 ] ; 2 uses
   %i.afu = sub nsw i64 %indvars.iv926, %indvars.iv906.ph
   %xtraiter1985 = and i64 %i.afu, 7               ; 2 uses
   %lcmp.mod1986.not = icmp eq i64 %xtraiter1985, 0
@@ -1709,7 +1709,7 @@ vec.epilog.scalar.ph1693:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit1857:                                    ; preds = %vec.epilog.scalar.ph1693.prol.loopexit, %vec.epilog.scalar.ph1693, %vec.epilog.middle.block1704, %middle.block1686
   %indvars.iv913.lcssa = phi i32 [ %i.aft, %vec.epilog.middle.block1704 ], [ %i.afp, %middle.block1686 ], [ %indvars.iv913.lcssa1900.unr, %vec.epilog.scalar.ph1693.prol.loopexit ], [ %indvars.iv913.7, %vec.epilog.scalar.ph1693 ]
-  %indvars.iv.next905.lcssa = phi i64 [ %21, %vec.epilog.middle.block1704 ], [ %19, %middle.block1686 ], [ %indvars.iv.next905.lcssa1899.unr, %vec.epilog.scalar.ph1693.prol.loopexit ], [ %indvars.iv.next905.7, %vec.epilog.scalar.ph1693 ]
+  %indvars.iv.next905.lcssa = phi i64 [ %22, %vec.epilog.middle.block1704 ], [ %20, %middle.block1686 ], [ %indvars.iv.next905.lcssa1899.unr, %vec.epilog.scalar.ph1693.prol.loopexit ], [ %indvars.iv.next905.7, %vec.epilog.scalar.ph1693 ]
   %i.ahe = sub nuw nsw i64 %indvars.iv.next927, %i.aei ; 2 uses
   %.not432.not606 = icmp slt i64 %i.ahe, %i.aei
   br i1 %.not432.not606, label %iter.check1651, label %._crit_edge611
@@ -2059,14 +2059,14 @@ vector.main.loop.iter.check1550:                  ; preds = %vector.memcheck1548
 vector.ph1552:                                    ; preds = %vector.main.loop.iter.check1550
   %i.alk = and i64 %indvars.iv880, 12
   %n.vec1553 = and i64 %indvars.iv880, 9223372036854775792 ; 5 uses
-  %23 = add i64 %i.ald, %n.vec1553                ; 2 uses
-  %24 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.23592, i64 0
+  %23 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.23592, i64 0
+  %24 = add i64 %i.ald, %n.vec1553                ; 2 uses
   %i.all = getelementptr [8 x i8], ptr %5, i64 %i.ald
   br label %vector.body1554
 
 vector.body1554:                                  ; preds = %vector.ph1552, %vector.body1554
   %index1555 = phi i64 [ 0, %vector.ph1552 ], [ %index.next1564, %vector.body1554 ] ; 3 uses
-  %vec.phi1556 = phi <4 x i32> [ %24, %vector.ph1552 ], [ %i.alm, %vector.body1554 ]
+  %vec.phi1556 = phi <4 x i32> [ %23, %vector.ph1552 ], [ %i.alm, %vector.body1554 ]
   %vec.phi1557 = phi <4 x i32> [ zeroinitializer, %vector.ph1552 ], [ %i.aln, %vector.body1554 ]
   %vec.phi1558 = phi <4 x i32> [ zeroinitializer, %vector.ph1552 ], [ %i.alo, %vector.body1554 ]
   %vec.phi1559 = phi <4 x i32> [ zeroinitializer, %vector.ph1552 ], [ %i.alp, %vector.body1554 ]
@@ -2110,14 +2110,14 @@ vec.epilog.ph1574:                                ; preds = %vector.main.loop.it
   %vec.epilog.resume.val1575 = phi i64 [ %n.vec1553, %vec.epilog.iter.check1571 ], [ 0, %vector.main.loop.iter.check1550 ]
   %bc.merge.rdx1576 = phi i32 [ %i.alz, %vec.epilog.iter.check1571 ], [ %.23592, %vector.main.loop.iter.check1550 ]
   %n.vec1577 = and i64 %indvars.iv880, 9223372036854775804 ; 4 uses
-  %25 = add i64 %i.ald, %n.vec1577                ; 2 uses
-  %26 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1576, i64 0
+  %25 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1576, i64 0
+  %26 = add i64 %i.ald, %n.vec1577                ; 2 uses
   %i.ama = getelementptr [8 x i8], ptr %5, i64 %i.ald
   br label %vec.epilog.vector.body1578
 
 vec.epilog.vector.body1578:                       ; preds = %vec.epilog.vector.body1578, %vec.epilog.ph1574
   %index1579 = phi i64 [ %vec.epilog.resume.val1575, %vec.epilog.ph1574 ], [ %index.next1582, %vec.epilog.vector.body1578 ] ; 3 uses
-  %vec.phi1580 = phi <4 x i32> [ %26, %vec.epilog.ph1574 ], [ %i.amb, %vec.epilog.vector.body1578 ]
+  %vec.phi1580 = phi <4 x i32> [ %25, %vec.epilog.ph1574 ], [ %i.amb, %vec.epilog.vector.body1578 ]
   %i.amb = add <4 x i32> %vec.phi1580, splat (i32 1) ; 2 uses
   %i.amc = getelementptr [8 x i8], ptr %invariant.gep1035, i64 %index1579
   %wide.load1581 = load <4 x double>, ptr %i.amc, align 8, !tbaa !108
@@ -2135,7 +2135,7 @@ vec.epilog.middle.block1583:                      ; preds = %vec.epilog.vector.b
 vec.epilog.scalar.ph1572.preheader:               ; preds = %iter.check1570, %vector.memcheck1548, %vec.epilog.iter.check1571, %vec.epilog.middle.block1583
   %indvars.iv867.in.ph = phi i32 [ %.23592, %iter.check1570 ], [ %.23592, %vector.memcheck1548 ], [ %i.alz, %vec.epilog.iter.check1571 ], [ %i.amf, %vec.epilog.middle.block1583 ] ; 2 uses
   %indvars.iv857.ph = phi i64 [ 0, %iter.check1570 ], [ 0, %vector.memcheck1548 ], [ %n.vec1553, %vec.epilog.iter.check1571 ], [ %n.vec1577, %vec.epilog.middle.block1583 ] ; 3 uses
-  %indvars.iv855.ph = phi i64 [ %i.ald, %iter.check1570 ], [ %i.ald, %vector.memcheck1548 ], [ %23, %vec.epilog.iter.check1571 ], [ %25, %vec.epilog.middle.block1583 ] ; 2 uses
+  %indvars.iv855.ph = phi i64 [ %i.ald, %iter.check1570 ], [ %i.ald, %vector.memcheck1548 ], [ %24, %vec.epilog.iter.check1571 ], [ %26, %vec.epilog.middle.block1583 ] ; 2 uses
   %i.amg = sub nsw i64 %indvars.iv882, %indvars.iv857.ph
   %xtraiter1976 = and i64 %indvars.iv880, 3       ; 2 uses
   %lcmp.mod1977.not = icmp eq i64 %xtraiter1976, 0
@@ -2205,7 +2205,7 @@ vec.epilog.scalar.ph1572:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit1858:                                    ; preds = %vec.epilog.scalar.ph1572.prol.loopexit, %vec.epilog.scalar.ph1572, %vec.epilog.middle.block1583, %middle.block1565
   %indvars.iv867.lcssa = phi i32 [ %i.amf, %vec.epilog.middle.block1583 ], [ %i.alz, %middle.block1565 ], [ %indvars.iv867.lcssa1909.unr, %vec.epilog.scalar.ph1572.prol.loopexit ], [ %indvars.iv867.3, %vec.epilog.scalar.ph1572 ]
-  %indvars.iv.next856.lcssa = phi i64 [ %25, %vec.epilog.middle.block1583 ], [ %23, %middle.block1565 ], [ %indvars.iv.next856.lcssa1908.unr, %vec.epilog.scalar.ph1572.prol.loopexit ], [ %indvars.iv.next856.3, %vec.epilog.scalar.ph1572 ]
+  %indvars.iv.next856.lcssa = phi i64 [ %26, %vec.epilog.middle.block1583 ], [ %24, %middle.block1565 ], [ %indvars.iv.next856.lcssa1908.unr, %vec.epilog.scalar.ph1572.prol.loopexit ], [ %indvars.iv.next856.3, %vec.epilog.scalar.ph1572 ]
   %i.ana = add nuw nsw i64 %indvars.iv882, %i.ako ; 2 uses
   %.not429.not583 = icmp samesign ult i64 %i.ana, %i.akp
   br i1 %.not429.not583, label %iter.check1528, label %._crit_edge588
@@ -2608,14 +2608,14 @@ vector.main.loop.iter.check1785:                  ; preds = %vector.memcheck1783
 vector.ph1787:                                    ; preds = %vector.main.loop.iter.check1785
   %i.aua = and i64 %indvars.iv964, 12
   %n.vec1788 = and i64 %indvars.iv964, 9223372036854775792 ; 5 uses
-  %27 = add i64 %i.atu, %n.vec1788                ; 2 uses
-  %28 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.30640, i64 0
+  %27 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.30640, i64 0
+  %28 = add i64 %i.atu, %n.vec1788                ; 2 uses
   %i.aub = getelementptr [8 x i8], ptr %5, i64 %i.atu
   br label %vector.body1789
 
 vector.body1789:                                  ; preds = %vector.ph1787, %vector.body1789
   %index1790 = phi i64 [ 0, %vector.ph1787 ], [ %index.next1799, %vector.body1789 ] ; 3 uses
-  %vec.phi1791 = phi <4 x i32> [ %28, %vector.ph1787 ], [ %i.auc, %vector.body1789 ]
+  %vec.phi1791 = phi <4 x i32> [ %27, %vector.ph1787 ], [ %i.auc, %vector.body1789 ]
   %vec.phi1792 = phi <4 x i32> [ zeroinitializer, %vector.ph1787 ], [ %i.aud, %vector.body1789 ]
   %vec.phi1793 = phi <4 x i32> [ zeroinitializer, %vector.ph1787 ], [ %i.aue, %vector.body1789 ]
   %vec.phi1794 = phi <4 x i32> [ zeroinitializer, %vector.ph1787 ], [ %i.auf, %vector.body1789 ]
@@ -2659,14 +2659,14 @@ vec.epilog.ph1809:                                ; preds = %vector.main.loop.it
   %vec.epilog.resume.val1810 = phi i64 [ %n.vec1788, %vec.epilog.iter.check1806 ], [ 0, %vector.main.loop.iter.check1785 ]
   %bc.merge.rdx1811 = phi i32 [ %i.aup, %vec.epilog.iter.check1806 ], [ %.30640, %vector.main.loop.iter.check1785 ]
   %n.vec1812 = and i64 %indvars.iv964, 9223372036854775804 ; 4 uses
-  %29 = add i64 %i.atu, %n.vec1812                ; 2 uses
-  %30 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1811, i64 0
+  %29 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx1811, i64 0
+  %30 = add i64 %i.atu, %n.vec1812                ; 2 uses
   %i.auq = getelementptr [8 x i8], ptr %5, i64 %i.atu
   br label %vec.epilog.vector.body1813
 
 vec.epilog.vector.body1813:                       ; preds = %vec.epilog.vector.body1813, %vec.epilog.ph1809
   %index1814 = phi i64 [ %vec.epilog.resume.val1810, %vec.epilog.ph1809 ], [ %index.next1817, %vec.epilog.vector.body1813 ] ; 3 uses
-  %vec.phi1815 = phi <4 x i32> [ %30, %vec.epilog.ph1809 ], [ %i.aur, %vec.epilog.vector.body1813 ]
+  %vec.phi1815 = phi <4 x i32> [ %29, %vec.epilog.ph1809 ], [ %i.aur, %vec.epilog.vector.body1813 ]
   %i.aur = add <4 x i32> %vec.phi1815, splat (i32 1) ; 2 uses
   %i.aus = getelementptr [8 x i8], ptr %invariant.gep1047, i64 %index1814
   %wide.load1816 = load <4 x double>, ptr %i.aus, align 8, !tbaa !108
@@ -2684,7 +2684,7 @@ vec.epilog.middle.block1818:                      ; preds = %vec.epilog.vector.b
 vec.epilog.scalar.ph1807.preheader:               ; preds = %iter.check1805, %vector.memcheck1783, %vec.epilog.iter.check1806, %vec.epilog.middle.block1818
   %indvars.iv951.in.ph = phi i32 [ %.30640, %iter.check1805 ], [ %.30640, %vector.memcheck1783 ], [ %i.aup, %vec.epilog.iter.check1806 ], [ %i.auv, %vec.epilog.middle.block1818 ] ; 2 uses
   %indvars.iv942.ph = phi i64 [ 0, %iter.check1805 ], [ 0, %vector.memcheck1783 ], [ %n.vec1788, %vec.epilog.iter.check1806 ], [ %n.vec1812, %vec.epilog.middle.block1818 ] ; 4 uses
-  %indvars.iv940.ph = phi i64 [ %i.atu, %iter.check1805 ], [ %i.atu, %vector.memcheck1783 ], [ %27, %vec.epilog.iter.check1806 ], [ %29, %vec.epilog.middle.block1818 ] ; 2 uses
+  %indvars.iv940.ph = phi i64 [ %i.atu, %iter.check1805 ], [ %i.atu, %vector.memcheck1783 ], [ %28, %vec.epilog.iter.check1806 ], [ %30, %vec.epilog.middle.block1818 ] ; 2 uses
   %i.auw = sub nsw i64 %indvars.iv964, %indvars.iv942.ph
   %i.aux = sub nsw i64 %indvars.iv966, %indvars.iv942.ph
   %xtraiter1991 = and i64 %i.auw, 7               ; 2 uses
@@ -2774,7 +2774,7 @@ vec.epilog.scalar.ph1807:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit1856:                                    ; preds = %vec.epilog.scalar.ph1807.prol.loopexit, %vec.epilog.scalar.ph1807, %vec.epilog.middle.block1818, %middle.block1800
   %indvars.iv951.lcssa = phi i32 [ %i.auv, %vec.epilog.middle.block1818 ], [ %i.aup, %middle.block1800 ], [ %indvars.iv951.lcssa1891.unr, %vec.epilog.scalar.ph1807.prol.loopexit ], [ %indvars.iv951.7, %vec.epilog.scalar.ph1807 ]
-  %indvars.iv.next941.lcssa = phi i64 [ %29, %vec.epilog.middle.block1818 ], [ %27, %middle.block1800 ], [ %indvars.iv.next941.lcssa1890.unr, %vec.epilog.scalar.ph1807.prol.loopexit ], [ %indvars.iv.next941.7, %vec.epilog.scalar.ph1807 ]
+  %indvars.iv.next941.lcssa = phi i64 [ %30, %vec.epilog.middle.block1818 ], [ %28, %middle.block1800 ], [ %indvars.iv.next941.lcssa1890.unr, %vec.epilog.scalar.ph1807.prol.loopexit ], [ %indvars.iv.next941.7, %vec.epilog.scalar.ph1807 ]
   %i.awf = add nuw nsw i64 %indvars.iv966, %i.atg ; 2 uses
   %.not422.not631 = icmp samesign ult i64 %i.awf, %i.ath
   br i1 %.not422.not631, label %iter.check1765, label %._crit_edge636

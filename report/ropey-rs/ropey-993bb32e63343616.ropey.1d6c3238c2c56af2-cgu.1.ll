@@ -205,13 +205,13 @@ middle.block727:                                  ; preds = %vector.body720
 
 vector.ph734:                                     ; preds = %.lr.ph574.preheader
   %n.vec735 = and i64 %i.eg, -4                   ; 3 uses
-  %3 = getelementptr i8, ptr %i.ee, i64 %n.vec735
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i4.lcssa, i64 0
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i4.lcssa, i64 0
+  %4 = getelementptr i8, ptr %i.ee, i64 %n.vec735
   br label %vector.body736
 
 vector.body736:                                   ; preds = %vector.body736, %vector.ph734
   %index737 = phi i64 [ 0, %vector.ph734 ], [ %index.next743, %vector.body736 ] ; 2 uses
-  %vec.phi738 = phi <2 x i64> [ %4, %vector.ph734 ], [ %i.fu, %vector.body736 ]
+  %vec.phi738 = phi <2 x i64> [ %3, %vector.ph734 ], [ %i.fu, %vector.body736 ]
   %vec.phi739 = phi <2 x i64> [ zeroinitializer, %vector.ph734 ], [ %i.fv, %vector.body736 ]
   %next.gep740 = getelementptr i8, ptr %i.ee, i64 %index737 ; 2 uses
   %i.fp = getelementptr i8, ptr %next.gep740, i64 2
@@ -235,7 +235,7 @@ middle.block744:                                  ; preds = %vector.body736
 
 .lr.ph574.preheader756:                           ; preds = %.lr.ph574.preheader, %middle.block744
   %.sroa.0.2.i572.ph = phi i64 [ %.sroa.0.1.i4.lcssa, %.lr.ph574.preheader ], [ %i.fx, %middle.block744 ]
-  %.sroa.012.0.i6571.ph = phi ptr [ %i.ee, %.lr.ph574.preheader ], [ %3, %middle.block744 ]
+  %.sroa.012.0.i6571.ph = phi ptr [ %i.ee, %.lr.ph574.preheader ], [ %4, %middle.block744 ]
   br label %.lr.ph574
 
 .lr.ph574:                                        ; preds = %.lr.ph574.preheader756, %.lr.ph574
@@ -638,13 +638,13 @@ middle.block2592:                                 ; preds = %vector.body2585
 
 vector.ph2599:                                    ; preds = %.lr.ph2006.preheader
   %n.vec2600 = and i64 %i.aaz, -4                 ; 3 uses
-  %2 = getelementptr i8, ptr %i.aax, i64 %n.vec2600
-  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i229.lcssa, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i229.lcssa, i64 0
+  %3 = getelementptr i8, ptr %i.aax, i64 %n.vec2600
   br label %vector.body2601
 
 vector.body2601:                                  ; preds = %vector.body2601, %vector.ph2599
   %index2602 = phi i64 [ 0, %vector.ph2599 ], [ %index.next2608, %vector.body2601 ] ; 2 uses
-  %vec.phi2603 = phi <2 x i64> [ %3, %vector.ph2599 ], [ %i.acn, %vector.body2601 ]
+  %vec.phi2603 = phi <2 x i64> [ %2, %vector.ph2599 ], [ %i.acn, %vector.body2601 ]
   %vec.phi2604 = phi <2 x i64> [ zeroinitializer, %vector.ph2599 ], [ %i.aco, %vector.body2601 ]
   %next.gep2605 = getelementptr i8, ptr %i.aax, i64 %index2602 ; 2 uses
   %i.aci = getelementptr i8, ptr %next.gep2605, i64 2
@@ -668,7 +668,7 @@ middle.block2609:                                 ; preds = %vector.body2601
 
 .lr.ph2006.preheader2725:                         ; preds = %.lr.ph2006.preheader, %middle.block2609
   %.sroa.0.2.i2332004.ph = phi i64 [ %.sroa.0.1.i229.lcssa, %.lr.ph2006.preheader ], [ %i.acq, %middle.block2609 ]
-  %.sroa.012.0.i2322003.ph = phi ptr [ %i.aax, %.lr.ph2006.preheader ], [ %2, %middle.block2609 ]
+  %.sroa.012.0.i2322003.ph = phi ptr [ %i.aax, %.lr.ph2006.preheader ], [ %3, %middle.block2609 ]
   br label %.lr.ph2006
 
 .lr.ph2006:                                       ; preds = %.lr.ph2006.preheader2725, %.lr.ph2006
@@ -1071,13 +1071,13 @@ middle.block2658:                                 ; preds = %vector.body2650
 
 vector.ph2665:                                    ; preds = %.lr.ph1884.preheader
   %n.vec2666 = and i64 %i.all, -4                 ; 3 uses
-  %4 = getelementptr i8, ptr %i.alj, i64 %n.vec2666
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i.lcssa, i64 0
+  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i.lcssa, i64 0
+  %5 = getelementptr i8, ptr %i.alj, i64 %n.vec2666
   br label %vector.body2667
 
 vector.body2667:                                  ; preds = %vector.body2667, %vector.ph2665
   %index2668 = phi i64 [ 0, %vector.ph2665 ], [ %index.next2674, %vector.body2667 ] ; 2 uses
-  %vec.phi2669 = phi <2 x i64> [ %5, %vector.ph2665 ], [ %i.amz, %vector.body2667 ]
+  %vec.phi2669 = phi <2 x i64> [ %4, %vector.ph2665 ], [ %i.amz, %vector.body2667 ]
   %vec.phi2670 = phi <2 x i64> [ zeroinitializer, %vector.ph2665 ], [ %i.ana, %vector.body2667 ]
   %next.gep2671 = getelementptr i8, ptr %i.alj, i64 %index2668 ; 2 uses
   %i.amu = getelementptr i8, ptr %next.gep2671, i64 2
@@ -1101,7 +1101,7 @@ middle.block2675:                                 ; preds = %vector.body2667
 
 .lr.ph1884.preheader2704:                         ; preds = %.lr.ph1884.preheader, %middle.block2675
   %.sroa.0.2.i1882.ph = phi i64 [ %.sroa.0.1.i.lcssa, %.lr.ph1884.preheader ], [ %i.anc, %middle.block2675 ]
-  %.sroa.012.0.i2241881.ph = phi ptr [ %i.alj, %.lr.ph1884.preheader ], [ %4, %middle.block2675 ]
+  %.sroa.012.0.i2241881.ph = phi ptr [ %i.alj, %.lr.ph1884.preheader ], [ %5, %middle.block2675 ]
   br label %.lr.ph1884
 
 .lr.ph1884:                                       ; preds = %.lr.ph1884.preheader2704, %.lr.ph1884
@@ -1504,13 +1504,13 @@ middle.block1819:                                 ; preds = %vector.body1812
 
 vector.ph1826:                                    ; preds = %.lr.ph1188.preheader
   %n.vec1827 = and i64 %i.hx, -4                  ; 3 uses
-  %2 = getelementptr i8, ptr %i.hv, i64 %n.vec1827
-  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i232.lcssa, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i232.lcssa, i64 0
+  %3 = getelementptr i8, ptr %i.hv, i64 %n.vec1827
   br label %vector.body1828
 
 vector.body1828:                                  ; preds = %vector.body1828, %vector.ph1826
   %index1829 = phi i64 [ 0, %vector.ph1826 ], [ %index.next1835, %vector.body1828 ] ; 2 uses
-  %vec.phi1830 = phi <2 x i64> [ %3, %vector.ph1826 ], [ %i.jl, %vector.body1828 ]
+  %vec.phi1830 = phi <2 x i64> [ %2, %vector.ph1826 ], [ %i.jl, %vector.body1828 ]
   %vec.phi1831 = phi <2 x i64> [ zeroinitializer, %vector.ph1826 ], [ %i.jm, %vector.body1828 ]
   %next.gep1832 = getelementptr i8, ptr %i.hv, i64 %index1829 ; 2 uses
   %i.jg = getelementptr i8, ptr %next.gep1832, i64 2
@@ -1534,7 +1534,7 @@ middle.block1836:                                 ; preds = %vector.body1828
 
 .lr.ph1188.preheader2086:                         ; preds = %.lr.ph1188.preheader, %middle.block1836
   %.sroa.0.2.i2361186.ph = phi i64 [ %.sroa.0.1.i232.lcssa, %.lr.ph1188.preheader ], [ %i.jo, %middle.block1836 ]
-  %.sroa.012.0.i2351185.ph = phi ptr [ %i.hv, %.lr.ph1188.preheader ], [ %2, %middle.block1836 ]
+  %.sroa.012.0.i2351185.ph = phi ptr [ %i.hv, %.lr.ph1188.preheader ], [ %3, %middle.block1836 ]
   br label %.lr.ph1188
 
 .lr.ph1188:                                       ; preds = %.lr.ph1188.preheader2086, %.lr.ph1188
@@ -1937,13 +1937,13 @@ middle.block1885:                                 ; preds = %vector.body1877
 
 vector.ph1892:                                    ; preds = %.lr.ph1285.preheader
   %n.vec1893 = and i64 %i.xl, -4                  ; 3 uses
-  %4 = getelementptr i8, ptr %i.xj, i64 %n.vec1893
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i221.lcssa, i64 0
+  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i221.lcssa, i64 0
+  %5 = getelementptr i8, ptr %i.xj, i64 %n.vec1893
   br label %vector.body1894
 
 vector.body1894:                                  ; preds = %vector.body1894, %vector.ph1892
   %index1895 = phi i64 [ 0, %vector.ph1892 ], [ %index.next1901, %vector.body1894 ] ; 2 uses
-  %vec.phi1896 = phi <2 x i64> [ %5, %vector.ph1892 ], [ %i.yz, %vector.body1894 ]
+  %vec.phi1896 = phi <2 x i64> [ %4, %vector.ph1892 ], [ %i.yz, %vector.body1894 ]
   %vec.phi1897 = phi <2 x i64> [ zeroinitializer, %vector.ph1892 ], [ %i.za, %vector.body1894 ]
   %next.gep1898 = getelementptr i8, ptr %i.xj, i64 %index1895 ; 2 uses
   %i.yu = getelementptr i8, ptr %next.gep1898, i64 2
@@ -1967,7 +1967,7 @@ middle.block1902:                                 ; preds = %vector.body1894
 
 .lr.ph1285.preheader1997:                         ; preds = %.lr.ph1285.preheader, %middle.block1902
   %.sroa.0.2.i2251283.ph = phi i64 [ %.sroa.0.1.i221.lcssa, %.lr.ph1285.preheader ], [ %i.zc, %middle.block1902 ]
-  %.sroa.012.0.i2241282.ph = phi ptr [ %i.xj, %.lr.ph1285.preheader ], [ %4, %middle.block1902 ]
+  %.sroa.012.0.i2241282.ph = phi ptr [ %i.xj, %.lr.ph1285.preheader ], [ %5, %middle.block1902 ]
   br label %.lr.ph1285
 
 .lr.ph1285:                                       ; preds = %.lr.ph1285.preheader1997, %.lr.ph1285
@@ -2370,13 +2370,13 @@ middle.block1951:                                 ; preds = %vector.body1943
 
 vector.ph1958:                                    ; preds = %.lr.ph1319.preheader
   %n.vec1959 = and i64 %i.ajg, -4                 ; 3 uses
-  %6 = getelementptr i8, ptr %i.aje, i64 %n.vec1959
-  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i.lcssa, i64 0
+  %6 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i.lcssa, i64 0
+  %7 = getelementptr i8, ptr %i.aje, i64 %n.vec1959
   br label %vector.body1960
 
 vector.body1960:                                  ; preds = %vector.body1960, %vector.ph1958
   %index1961 = phi i64 [ 0, %vector.ph1958 ], [ %index.next1967, %vector.body1960 ] ; 2 uses
-  %vec.phi1962 = phi <2 x i64> [ %7, %vector.ph1958 ], [ %i.aku, %vector.body1960 ]
+  %vec.phi1962 = phi <2 x i64> [ %6, %vector.ph1958 ], [ %i.aku, %vector.body1960 ]
   %vec.phi1963 = phi <2 x i64> [ zeroinitializer, %vector.ph1958 ], [ %i.akv, %vector.body1960 ]
   %next.gep1964 = getelementptr i8, ptr %i.aje, i64 %index1961 ; 2 uses
   %i.akp = getelementptr i8, ptr %next.gep1964, i64 2
@@ -2400,7 +2400,7 @@ middle.block1968:                                 ; preds = %vector.body1960
 
 .lr.ph1319.preheader1976:                         ; preds = %.lr.ph1319.preheader, %middle.block1968
   %.sroa.0.2.i1317.ph = phi i64 [ %.sroa.0.1.i.lcssa, %.lr.ph1319.preheader ], [ %i.akx, %middle.block1968 ]
-  %.sroa.012.0.i2161316.ph = phi ptr [ %i.aje, %.lr.ph1319.preheader ], [ %6, %middle.block1968 ]
+  %.sroa.012.0.i2161316.ph = phi ptr [ %i.aje, %.lr.ph1319.preheader ], [ %7, %middle.block1968 ]
   br label %.lr.ph1319
 
 .lr.ph1319:                                       ; preds = %.lr.ph1319.preheader1976, %.lr.ph1319
@@ -2803,13 +2803,13 @@ middle.block727:                                  ; preds = %vector.body720
 
 vector.ph734:                                     ; preds = %.lr.ph574.preheader
   %n.vec735 = and i64 %i.eg, -4                   ; 3 uses
-  %3 = getelementptr i8, ptr %i.ee, i64 %n.vec735
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i4.lcssa, i64 0
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i4.lcssa, i64 0
+  %4 = getelementptr i8, ptr %i.ee, i64 %n.vec735
   br label %vector.body736
 
 vector.body736:                                   ; preds = %vector.body736, %vector.ph734
   %index737 = phi i64 [ 0, %vector.ph734 ], [ %index.next743, %vector.body736 ] ; 2 uses
-  %vec.phi738 = phi <2 x i64> [ %4, %vector.ph734 ], [ %i.fu, %vector.body736 ]
+  %vec.phi738 = phi <2 x i64> [ %3, %vector.ph734 ], [ %i.fu, %vector.body736 ]
   %vec.phi739 = phi <2 x i64> [ zeroinitializer, %vector.ph734 ], [ %i.fv, %vector.body736 ]
   %next.gep740 = getelementptr i8, ptr %i.ee, i64 %index737 ; 2 uses
   %i.fp = getelementptr i8, ptr %next.gep740, i64 2
@@ -2833,7 +2833,7 @@ middle.block744:                                  ; preds = %vector.body736
 
 .lr.ph574.preheader756:                           ; preds = %.lr.ph574.preheader, %middle.block744
   %.sroa.0.2.i572.ph = phi i64 [ %.sroa.0.1.i4.lcssa, %.lr.ph574.preheader ], [ %i.fx, %middle.block744 ]
-  %.sroa.012.0.i6571.ph = phi ptr [ %i.ee, %.lr.ph574.preheader ], [ %3, %middle.block744 ]
+  %.sroa.012.0.i6571.ph = phi ptr [ %i.ee, %.lr.ph574.preheader ], [ %4, %middle.block744 ]
   br label %.lr.ph574
 
 .lr.ph574:                                        ; preds = %.lr.ph574.preheader756, %.lr.ph574

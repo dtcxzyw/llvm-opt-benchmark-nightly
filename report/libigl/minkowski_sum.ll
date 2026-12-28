@@ -205,13 +205,13 @@ bb.hp:                                            ; preds = %bb.ho
 
 vector.ph2089:                                    ; preds = %.lr.ph.i.i.i.i.preheader
   %n.vec2090 = and i64 %i.col, -4                 ; 3 uses
-  %88 = or disjoint i64 %n.vec2090, 1
-  %89 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.coj, i64 0
+  %88 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.coj, i64 0
+  %89 = or disjoint i64 %n.vec2090, 1
   br label %vector.body2091
 
 vector.body2091:                                  ; preds = %vector.body2091, %vector.ph2089
   %index2092 = phi i64 [ 0, %vector.ph2089 ], [ %index.next2096, %vector.body2091 ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %89, %vector.ph2089 ], [ %i.cov, %vector.body2091 ]
+  %vec.phi = phi <2 x i64> [ %88, %vector.ph2089 ], [ %i.cov, %vector.body2091 ]
   %vec.phi2093 = phi <2 x i64> [ zeroinitializer, %vector.ph2089 ], [ %i.cow, %vector.body2091 ]
   %i.com = getelementptr [4 x i8], ptr %i.cof, i64 %index2092 ; 2 uses
   %i.con = getelementptr i8, ptr %i.com, i64 4
@@ -237,7 +237,7 @@ middle.block2097:                                 ; preds = %vector.body2091
   br i1 %cmp.n2098, label %_ZNK5Eigen9DenseBaseINS_13CwiseBinaryOpINS_8internal13scalar_cmp_opIiiLNS2_14ComparisonNameE0EEEKNS_12CwiseUnaryOpINS2_13scalar_abs_opIiEEKNS_12ArrayWrapperINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEEEEEKNS_14CwiseNullaryOpINS2_18scalar_constant_opIiEENS_5ArrayIiLin1ELi1ELi0ELin1ELi1EEEEEEEE5countEv.exit, label %.lr.ph.i.i.i.i.preheader2406
 
 .lr.ph.i.i.i.i.preheader2406:                     ; preds = %.lr.ph.i.i.i.i.preheader, %middle.block2097
-  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i.preheader ], [ %88, %middle.block2097 ]
+  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i.preheader ], [ %89, %middle.block2097 ]
   %.02223.i.i.i.i.ph = phi i64 [ %i.coj, %.lr.ph.i.i.i.i.preheader ], [ %i.coy, %middle.block2097 ]
   br label %.lr.ph.i.i.i.i
 
@@ -640,13 +640,13 @@ bb.fd:                                            ; preds = %bb.fc
 
 vector.ph2154:                                    ; preds = %.lr.ph.i.i.i.i.preheader
   %n.vec2155 = and i64 %i.cdx, -4                 ; 3 uses
-  %84 = or disjoint i64 %n.vec2155, 1
-  %85 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cdv, i64 0
+  %84 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cdv, i64 0
+  %85 = or disjoint i64 %n.vec2155, 1
   br label %vector.body2156
 
 vector.body2156:                                  ; preds = %vector.body2156, %vector.ph2154
   %index2157 = phi i64 [ 0, %vector.ph2154 ], [ %index.next2161, %vector.body2156 ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %85, %vector.ph2154 ], [ %i.ceh, %vector.body2156 ]
+  %vec.phi = phi <2 x i64> [ %84, %vector.ph2154 ], [ %i.ceh, %vector.body2156 ]
   %vec.phi2158 = phi <2 x i64> [ zeroinitializer, %vector.ph2154 ], [ %i.cei, %vector.body2156 ]
   %i.cdy = getelementptr [4 x i8], ptr %i.cdr, i64 %index2157 ; 2 uses
   %i.cdz = getelementptr i8, ptr %i.cdy, i64 4
@@ -672,7 +672,7 @@ middle.block2162:                                 ; preds = %vector.body2156
   br i1 %cmp.n2163, label %_ZNK5Eigen9DenseBaseINS_13CwiseBinaryOpINS_8internal13scalar_cmp_opIiiLNS2_14ComparisonNameE0EEEKNS_12CwiseUnaryOpINS2_13scalar_abs_opIiEEKNS_12ArrayWrapperINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEEEEEKNS_14CwiseNullaryOpINS2_18scalar_constant_opIiEENS_5ArrayIiLin1ELi1ELi0ELin1ELi1EEEEEEEE5countEv.exit, label %.lr.ph.i.i.i.i.preheader2496
 
 .lr.ph.i.i.i.i.preheader2496:                     ; preds = %.lr.ph.i.i.i.i.preheader, %middle.block2162
-  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i.preheader ], [ %84, %middle.block2162 ]
+  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i.preheader ], [ %85, %middle.block2162 ]
   %.02223.i.i.i.i.ph = phi i64 [ %i.cdv, %.lr.ph.i.i.i.i.preheader ], [ %i.cek, %middle.block2162 ]
   br label %.lr.ph.i.i.i.i
 
@@ -1075,13 +1075,13 @@ bb.fd:                                            ; preds = %bb.fc
 
 vector.ph2154:                                    ; preds = %.lr.ph.i.i.i.i.preheader
   %n.vec2155 = and i64 %i.cdq, -4                 ; 3 uses
-  %84 = or disjoint i64 %n.vec2155, 1
-  %85 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cdo, i64 0
+  %84 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cdo, i64 0
+  %85 = or disjoint i64 %n.vec2155, 1
   br label %vector.body2156
 
 vector.body2156:                                  ; preds = %vector.body2156, %vector.ph2154
   %index2157 = phi i64 [ 0, %vector.ph2154 ], [ %index.next2161, %vector.body2156 ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %85, %vector.ph2154 ], [ %i.cea, %vector.body2156 ]
+  %vec.phi = phi <2 x i64> [ %84, %vector.ph2154 ], [ %i.cea, %vector.body2156 ]
   %vec.phi2158 = phi <2 x i64> [ zeroinitializer, %vector.ph2154 ], [ %i.ceb, %vector.body2156 ]
   %i.cdr = getelementptr [4 x i8], ptr %i.cdk, i64 %index2157 ; 2 uses
   %i.cds = getelementptr i8, ptr %i.cdr, i64 4
@@ -1107,7 +1107,7 @@ middle.block2162:                                 ; preds = %vector.body2156
   br i1 %cmp.n2163, label %_ZNK5Eigen9DenseBaseINS_13CwiseBinaryOpINS_8internal13scalar_cmp_opIiiLNS2_14ComparisonNameE0EEEKNS_12CwiseUnaryOpINS2_13scalar_abs_opIiEEKNS_12ArrayWrapperINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEEEEEEKNS_14CwiseNullaryOpINS2_18scalar_constant_opIiEENS_5ArrayIiLin1ELi1ELi0ELin1ELi1EEEEEEEE5countEv.exit, label %.lr.ph.i.i.i.i.preheader2496
 
 .lr.ph.i.i.i.i.preheader2496:                     ; preds = %.lr.ph.i.i.i.i.preheader, %middle.block2162
-  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i.preheader ], [ %84, %middle.block2162 ]
+  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i.preheader ], [ %85, %middle.block2162 ]
   %.02223.i.i.i.i.ph = phi i64 [ %i.cdo, %.lr.ph.i.i.i.i.preheader ], [ %i.ced, %middle.block2162 ]
   br label %.lr.ph.i.i.i.i
 

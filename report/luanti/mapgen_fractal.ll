@@ -202,16 +202,16 @@ vector.scevcheck:                                 ; preds = %.lr.ph64.split.us
 
 vector.ph:                                        ; preds = %vector.scevcheck
   %n.vec = and i32 %i.at, -8                      ; 3 uses
-  %1 = trunc i32 %n.vec to i16
-  %2 = add i16 %i.ae, %1
-  %3 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.03171, i64 0
+  %1 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.03171, i64 0
+  %2 = trunc i32 %n.vec to i16
+  %3 = add i16 %i.ae, %2
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.am, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %3, %vector.ph ], [ %i.bc, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %1, %vector.ph ], [ %i.bc, %vector.body ]
   %vec.phi108 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.bd, %vector.body ]
   %i.bc = sub <4 x i32> %vec.phi, %broadcast.splat ; 2 uses
   %i.bd = sub <4 x i32> %vec.phi108, %broadcast.splat ; 2 uses
@@ -226,7 +226,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge65, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %vector.scevcheck, %.lr.ph64.split.us, %middle.block
-  %.02962.us.ph = phi i16 [ %i.ae, %vector.scevcheck ], [ %i.ae, %.lr.ph64.split.us ], [ %2, %middle.block ]
+  %.02962.us.ph = phi i16 [ %i.ae, %vector.scevcheck ], [ %i.ae, %.lr.ph64.split.us ], [ %3, %middle.block ]
   %.161.us.ph = phi i32 [ %.03171, %vector.scevcheck ], [ %.03171, %.lr.ph64.split.us ], [ %i.bf, %middle.block ]
   br label %scalar.ph
 

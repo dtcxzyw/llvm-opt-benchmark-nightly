@@ -205,9 +205,9 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.an = icmp eq i64 %i.am, 0
   %i.ao = select i1 %i.an, i64 32, i64 %i.am
   %n.vec = sub i64 %i.ab, %i.ao                   ; 3 uses
-  %4 = shl i64 %n.vec, 1
-  %5 = add i64 %4, %i.w
-  %i.ap = add nuw nsw i64 %i.w, 2
+  %4 = add nuw nsw i64 %i.w, 2
+  %5 = shl i64 %n.vec, 1
+  %i.ap = add i64 %5, %i.w
   %invariant.gep = getelementptr i8, ptr %i.p, i64 %i.w
   br label %vector.body
 
@@ -239,7 +239,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.bc, label %middle.block, label %vector.body, !llvm.loop !3174
 
 middle.block:                                     ; preds = %vector.body
-  %i.bd = add i64 %i.ap, %i.aq
+  %i.bd = add i64 %4, %i.aq
   %i.be = trunc i64 %i.bd to i32
   %i.bf = add i32 %i.be, 62
   store i32 %i.bf, ptr %i.f, align 8, !tbaa !118, !alias.scope !3188, !noalias !3189
@@ -247,7 +247,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.split.preheader133:                        ; preds = %vector.memcheck, %.lr.ph.split.preheader, %middle.block
   %indvars.iv32.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph.split.preheader ], [ %n.vec, %middle.block ]
-  %indvars.iv.ph = phi i64 [ %i.w, %vector.memcheck ], [ %i.w, %.lr.ph.split.preheader ], [ %5, %middle.block ]
+  %indvars.iv.ph = phi i64 [ %i.w, %vector.memcheck ], [ %i.w, %.lr.ph.split.preheader ], [ %i.ap, %middle.block ]
   br label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
@@ -287,9 +287,9 @@ vector.ph103:                                     ; preds = %vector.memcheck91
   %i.bu = icmp eq i64 %i.bt, 0
   %i.bv = select i1 %i.bu, i64 32, i64 %i.bt
   %n.vec104 = sub i64 %i.bi, %i.bv                ; 3 uses
-  %6 = shl i64 %n.vec104, 1
-  %7 = add i64 %6, %i.w
-  %i.bw = add nuw nsw i64 %i.w, 2
+  %6 = add nuw nsw i64 %i.w, 2
+  %7 = shl i64 %n.vec104, 1
+  %i.bw = add i64 %7, %i.w
   %invariant.gep138 = getelementptr i8, ptr %i.p, i64 %i.w
   br label %vector.body105
 
@@ -317,7 +317,7 @@ vector.body105:                                   ; preds = %vector.body105, %ve
   br i1 %i.cf, label %middle.block112, label %vector.body105, !llvm.loop !3179
 
 middle.block112:                                  ; preds = %vector.body105
-  %i.cg = add i64 %i.bw, %i.bx
+  %i.cg = add i64 %6, %i.bx
   %i.ch = trunc i64 %i.cg to i32
   %i.ci = add i32 %i.ch, 62
   store i32 %i.ci, ptr %i.f, align 8, !tbaa !118, !alias.scope !3192, !noalias !3193
@@ -325,7 +325,7 @@ middle.block112:                                  ; preds = %vector.body105
 
 .lr.ph.split.us.preheader132:                     ; preds = %vector.memcheck91, %.lr.ph.split.us.preheader, %middle.block112
   %indvars.iv39.ph = phi i64 [ 0, %vector.memcheck91 ], [ 0, %.lr.ph.split.us.preheader ], [ %n.vec104, %middle.block112 ]
-  %indvars.iv37.ph = phi i64 [ %i.w, %vector.memcheck91 ], [ %i.w, %.lr.ph.split.us.preheader ], [ %7, %middle.block112 ]
+  %indvars.iv37.ph = phi i64 [ %i.w, %vector.memcheck91 ], [ %i.w, %.lr.ph.split.us.preheader ], [ %i.bw, %middle.block112 ]
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader132, %bb.c

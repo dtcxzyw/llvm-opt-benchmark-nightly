@@ -205,16 +205,16 @@ vector.ph926:                                     ; preds = %vector.memcheck924
   %i.adc = icmp eq i64 %i.adb, 0
   %i.add = select i1 %i.adc, i64 4, i64 %i.adb
   %n.vec927 = sub nsw i64 %i.acu, %i.add          ; 3 uses
-  %i.ade = add nsw i64 %n.vec927, %i.aco
-  %i.adf = add nsw i64 %n.vec927, %i.acn
-  %i.adg = add nsw i64 %i.aco, 1
+  %i.ade = add nsw i64 %i.aco, 1
+  %i.adf = add nsw i64 %n.vec927, %i.aco
+  %i.adg = add nsw i64 %n.vec927, %i.acn
   %invariant.gep963 = getelementptr [8 x i8], ptr %.0.i.i592, i64 %i.aco
   %invariant.gep965 = getelementptr [8 x i8], ptr %i.abq, i64 %i.acn
   br label %vector.body928
 
 vector.body928:                                   ; preds = %vector.body928, %vector.ph926
   %index929 = phi i64 [ 0, %vector.ph926 ], [ %index.next932, %vector.body928 ] ; 4 uses
-  %i.adh = add i64 %i.adg, %index929
+  %i.adh = add i64 %i.ade, %index929
   %i.adi = trunc i64 %i.adh to i32
   %i.adj = add i32 %i.adi, 3
   %gep964 = getelementptr [8 x i8], ptr %invariant.gep963, i64 %index929 ; 2 uses
@@ -234,8 +234,8 @@ vector.body928:                                   ; preds = %vector.body928, %ve
   br label %.lr.ph.i594.preheader
 
 .lr.ph.i594.preheader:                            ; preds = %.lr.ph.i594.preheader.loopexit, %vector.memcheck924, %.lr.ph.preheader.i591
-  %indvars.iv780.ph = phi i64 [ %i.aco, %vector.memcheck924 ], [ %i.aco, %.lr.ph.preheader.i591 ], [ %i.ade, %.lr.ph.i594.preheader.loopexit ]
-  %indvars.iv.i595.ph = phi i64 [ %i.acn, %vector.memcheck924 ], [ %i.acn, %.lr.ph.preheader.i591 ], [ %i.adf, %.lr.ph.i594.preheader.loopexit ]
+  %indvars.iv780.ph = phi i64 [ %i.aco, %vector.memcheck924 ], [ %i.aco, %.lr.ph.preheader.i591 ], [ %i.adf, %.lr.ph.i594.preheader.loopexit ]
+  %indvars.iv.i595.ph = phi i64 [ %i.acn, %vector.memcheck924 ], [ %i.acn, %.lr.ph.preheader.i591 ], [ %i.adg, %.lr.ph.i594.preheader.loopexit ]
   br label %.lr.ph.i594
 
 .lr.ph.i594:                                      ; preds = %.lr.ph.i594.preheader, %bb.fw

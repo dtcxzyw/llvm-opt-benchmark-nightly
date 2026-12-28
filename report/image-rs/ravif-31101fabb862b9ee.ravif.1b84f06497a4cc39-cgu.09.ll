@@ -205,13 +205,13 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph400:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us
   %n.vec401 = and i64 %i.ji, -8                   ; 3 uses
-  %4 = add i64 %.sroa.52.0.copyload.i.us, %n.vec401
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.sroa.026.0.lcssa.i.us, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.sroa.026.0.lcssa.i.us, i64 0
+  %5 = add i64 %.sroa.52.0.copyload.i.us, %n.vec401
   br label %vector.body402
 
 vector.body402:                                   ; preds = %vector.body402, %vector.ph400
   %index403 = phi i64 [ 0, %vector.ph400 ], [ %index.next410, %vector.body402 ] ; 2 uses
-  %vec.phi404 = phi <4 x i32> [ %5, %vector.ph400 ], [ %i.js, %vector.body402 ]
+  %vec.phi404 = phi <4 x i32> [ %4, %vector.ph400 ], [ %i.js, %vector.body402 ]
   %vec.phi405 = phi <4 x i32> [ zeroinitializer, %vector.ph400 ], [ %i.jt, %vector.body402 ]
   %i.jj = add nuw i64 %.sroa.52.0.copyload.i.us, %index403 ; 2 uses
   %i.jk = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.0.copyload.i.us, i64 %i.jj ; 2 uses
@@ -240,7 +240,7 @@ middle.block411:                                  ; preds = %vector.body402
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us.preheader: ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us, %middle.block411
   %.sroa.026.170.i.us.ph = phi i32 [ %.sroa.026.0.lcssa.i.us, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us ], [ %i.jv, %middle.block411 ]
-  %.sroa.52.069.i.us.ph = phi i64 [ %.sroa.52.0.copyload.i.us, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us ], [ %4, %middle.block411 ]
+  %.sroa.52.069.i.us.ph = phi i64 [ %.sroa.52.0.copyload.i.us, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us ], [ %5, %middle.block411 ]
   br label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us: ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us.preheader, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_hEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us
@@ -643,13 +643,13 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph400:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us
   %n.vec401 = and i64 %i.jl, -8                   ; 3 uses
-  %4 = add i64 %.sroa.52.0.copyload.i.us, %n.vec401
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.sroa.026.0.lcssa.i.us, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.sroa.026.0.lcssa.i.us, i64 0
+  %5 = add i64 %.sroa.52.0.copyload.i.us, %n.vec401
   br label %vector.body402
 
 vector.body402:                                   ; preds = %vector.body402, %vector.ph400
   %index403 = phi i64 [ 0, %vector.ph400 ], [ %index.next410, %vector.body402 ] ; 2 uses
-  %vec.phi404 = phi <4 x i32> [ %5, %vector.ph400 ], [ %i.jv, %vector.body402 ]
+  %vec.phi404 = phi <4 x i32> [ %4, %vector.ph400 ], [ %i.jv, %vector.body402 ]
   %vec.phi405 = phi <4 x i32> [ zeroinitializer, %vector.ph400 ], [ %i.jw, %vector.body402 ]
   %i.jm = add nuw i64 %.sroa.52.0.copyload.i.us, %index403 ; 2 uses
   %i.jn = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.0.copyload.i.us, i64 %i.jm ; 2 uses
@@ -678,7 +678,7 @@ middle.block411:                                  ; preds = %vector.body402
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us.preheader: ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us, %middle.block411
   %.sroa.026.170.i.us.ph = phi i32 [ %.sroa.026.0.lcssa.i.us, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us ], [ %i.jy, %middle.block411 ]
-  %.sroa.52.069.i.us.ph = phi i64 [ %.sroa.52.0.copyload.i.us, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us ], [ %4, %middle.block411 ]
+  %.sroa.52.069.i.us.ph = phi i64 [ %.sroa.52.0.copyload.i.us, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.lr.ph.i.us ], [ %5, %middle.block411 ]
   br label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us: ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us.preheader, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterlEIBX_tEEINtB5_7ZipImplBW_B1o_E4nextCs2mu2Cb9JdUH_5ravif.exit.i.us

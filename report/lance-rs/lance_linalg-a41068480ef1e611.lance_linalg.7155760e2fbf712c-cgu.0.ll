@@ -205,13 +205,13 @@ vector.ph:                                        ; preds = %.lr.ph112.preheader
   %i.k = icmp eq i64 %i.j, 0
   %i.l = select i1 %i.k, i64 32, i64 %i.j
   %n.vec = sub i64 %i.i, %i.l                     ; 2 uses
-  %4 = add i64 %.sroa.02.0.lcssa, %n.vec
-  %5 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.c, i64 0
+  %4 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.c, i64 0
+  %5 = add i64 %.sroa.02.0.lcssa, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <8 x i32> [ %5, %vector.ph ], [ %i.at, %vector.body ]
+  %vec.phi = phi <8 x i32> [ %4, %vector.ph ], [ %i.at, %vector.body ]
   %vec.phi122 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.au, %vector.body ]
   %vec.phi123 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.av, %vector.body ]
   %vec.phi124 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.aw, %vector.body ]
@@ -273,7 +273,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph112.preheader134:                           ; preds = %.lr.ph112.preheader, %middle.block
   %.sroa.0.0110.ph = phi i32 [ %i.c, %.lr.ph112.preheader ], [ %i.ay, %middle.block ]
-  %.sroa.02.1109.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph112.preheader ], [ %4, %middle.block ]
+  %.sroa.02.1109.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph112.preheader ], [ %5, %middle.block ]
   br label %.lr.ph112
 
 .lr.ph:                                           ; preds = %bb.a, %.lr.ph
@@ -399,13 +399,13 @@ vector.ph:                                        ; preds = %.lr.ph75.preheader
   %i.z = icmp eq i64 %i.y, 0
   %i.aa = select i1 %i.z, i64 64, i64 %i.y
   %n.vec = sub i64 %i.x, %i.aa                    ; 2 uses
-  %4 = add i64 %.sroa.02.0.lcssa, %n.vec
-  %5 = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa, i64 0
+  %4 = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa, i64 0
+  %5 = add i64 %.sroa.02.0.lcssa, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <16 x i32> [ %5, %vector.ph ], [ %i.bi, %vector.body ]
+  %vec.phi = phi <16 x i32> [ %4, %vector.ph ], [ %i.bi, %vector.body ]
   %vec.phi88 = phi <16 x i32> [ zeroinitializer, %vector.ph ], [ %i.bj, %vector.body ]
   %vec.phi89 = phi <16 x i32> [ zeroinitializer, %vector.ph ], [ %i.bk, %vector.body ]
   %vec.phi90 = phi <16 x i32> [ zeroinitializer, %vector.ph ], [ %i.bl, %vector.body ]
@@ -467,7 +467,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph75.preheader100:                            ; preds = %.lr.ph75.preheader, %middle.block
   %.sroa.0.073.ph = phi i32 [ %.lcssa, %.lr.ph75.preheader ], [ %i.bn, %middle.block ]
-  %.sroa.02.172.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph75.preheader ], [ %4, %middle.block ]
+  %.sroa.02.172.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph75.preheader ], [ %5, %middle.block ]
   br label %.lr.ph75
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
@@ -870,13 +870,13 @@ vector.ph:                                        ; preds = %.lr.ph107.preheader
   %i.ah = icmp eq i64 %i.ag, 0
   %i.ai = select i1 %i.ah, i64 32, i64 %i.ag
   %n.vec = sub i64 %i.af, %i.ai                   ; 2 uses
-  %4 = add i64 %.sroa.02.0.lcssa, %n.vec
-  %5 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.z, i64 0
+  %4 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.z, i64 0
+  %5 = add i64 %.sroa.02.0.lcssa, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <8 x i32> [ %5, %vector.ph ], [ %i.be, %vector.body ]
+  %vec.phi = phi <8 x i32> [ %4, %vector.ph ], [ %i.be, %vector.body ]
   %vec.phi117 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.bf, %vector.body ]
   %vec.phi118 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.bg, %vector.body ]
   %vec.phi119 = phi <8 x i32> [ zeroinitializer, %vector.ph ], [ %i.bh, %vector.body ]
@@ -926,7 +926,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph107.preheader129:                           ; preds = %.lr.ph107.preheader, %middle.block
   %.sroa.0.0105.ph = phi i32 [ %i.z, %.lr.ph107.preheader ], [ %i.bj, %middle.block ]
-  %.sroa.02.1104.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph107.preheader ], [ %4, %middle.block ]
+  %.sroa.02.1104.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph107.preheader ], [ %5, %middle.block ]
   br label %.lr.ph107
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
@@ -1078,13 +1078,13 @@ vector.ph:                                        ; preds = %.lr.ph61.preheader
   %i.z = icmp eq i64 %i.y, 0
   %i.aa = select i1 %i.z, i64 64, i64 %i.y
   %n.vec = sub i64 %i.x, %i.aa                    ; 2 uses
-  %4 = add i64 %.sroa.02.0.lcssa, %n.vec
-  %5 = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.r, i64 0
+  %4 = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.r, i64 0
+  %5 = add i64 %.sroa.02.0.lcssa, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <16 x i32> [ %5, %vector.ph ], [ %i.aw, %vector.body ]
+  %vec.phi = phi <16 x i32> [ %4, %vector.ph ], [ %i.aw, %vector.body ]
   %vec.phi75 = phi <16 x i32> [ zeroinitializer, %vector.ph ], [ %i.ax, %vector.body ]
   %vec.phi76 = phi <16 x i32> [ zeroinitializer, %vector.ph ], [ %i.ay, %vector.body ]
   %vec.phi77 = phi <16 x i32> [ zeroinitializer, %vector.ph ], [ %i.az, %vector.body ]
@@ -1134,7 +1134,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph61.preheader87:                             ; preds = %.lr.ph61.preheader, %middle.block
   %.sroa.0.059.ph = phi i32 [ %i.r, %.lr.ph61.preheader ], [ %i.bb, %middle.block ]
-  %.sroa.02.158.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph61.preheader ], [ %4, %middle.block ]
+  %.sroa.02.158.ph = phi i64 [ %.sroa.02.0.lcssa, %.lr.ph61.preheader ], [ %5, %middle.block ]
   br label %.lr.ph61
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
@@ -1537,10 +1537,10 @@ vector.ph:                                        ; preds = %.lr.ph234.preheader
   %i.o = icmp eq i64 %i.n, 0
   %i.p = select i1 %i.o, i64 16, i64 %i.n
   %n.vec = sub i64 %i.m, %i.p                     ; 2 uses
-  %5 = add i64 %.sroa.0.0.lcssa, %n.vec
   %i.q = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.g, i64 0
   %i.r = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.f, i64 0
   %i.s = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %i.e, i64 0
+  %5 = add i64 %.sroa.0.0.lcssa, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1711,10 +1711,10 @@ vector.ph:                                        ; preds = %.lr.ph122.preheader
   %i.l = icmp eq i64 %i.k, 0
   %i.m = select i1 %i.l, i64 64, i64 %i.k
   %n.vec = sub i64 %i.j, %i.m                     ; 2 uses
-  %5 = add i64 %.sroa.0.0.lcssa, %n.vec
   %i.n = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa, i64 0
   %i.o = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa110, i64 0
   %i.p = insertelement <16 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.lcssa111, i64 0
+  %5 = add i64 %.sroa.0.0.lcssa, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

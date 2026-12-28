@@ -205,15 +205,15 @@ bb.aj:                                            ; preds = %_ZN5folly5RangeIPKc
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i78.preheader
   %n.vec = and i64 %i.dd, 2305843009213693948     ; 3 uses
-  %3 = shl i64 %n.vec, 4                          ; 2 uses
-  %4 = getelementptr i8, ptr %i.cz, i64 %3
-  %i.de = getelementptr i8, ptr %.sroa.0.0, i64 %3
-  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cy, i64 0
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cy, i64 0
+  %4 = shl i64 %n.vec, 4                          ; 2 uses
+  %i.de = getelementptr i8, ptr %i.cz, i64 %4
+  %5 = getelementptr i8, ptr %.sroa.0.0, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %5, %vector.ph ], [ %i.dp, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %3, %vector.ph ], [ %i.dp, %vector.body ]
   %vec.phi215 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.dq, %vector.body ]
   %i.df = shl i64 %index, 4                       ; 2 uses
   %next.gep = getelementptr i8, ptr %i.cz, i64 %i.df
@@ -246,8 +246,8 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge.i.i.i79, label %.lr.ph.i.i.i78.preheader222
 
 .lr.ph.i.i.i78.preheader222:                      ; preds = %.lr.ph.i.i.i78.preheader, %middle.block
-  %.ph = phi ptr [ %i.cz, %.lr.ph.i.i.i78.preheader ], [ %4, %middle.block ]
-  %.024.i.i.i.ph = phi ptr [ %.sroa.0.0, %.lr.ph.i.i.i78.preheader ], [ %i.de, %middle.block ]
+  %.ph = phi ptr [ %i.cz, %.lr.ph.i.i.i78.preheader ], [ %i.de, %middle.block ]
+  %.024.i.i.i.ph = phi ptr [ %.sroa.0.0, %.lr.ph.i.i.i78.preheader ], [ %5, %middle.block ]
   %.01723.i.i.i.ph = phi i64 [ %i.cy, %.lr.ph.i.i.i78.preheader ], [ %i.ds, %middle.block ]
   br label %.lr.ph.i.i.i78
 

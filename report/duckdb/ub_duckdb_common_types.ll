@@ -205,14 +205,14 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 vector.ph217:                                     ; preds = %.lr.ph106.split.us.split.us.split.us
   %n.vec218 = and i32 %i.cn, -8                   ; 3 uses
-  %3 = mul i32 %n.vec218, %.pn.us.us.us
-  %4 = add i32 %.161.lcssa, %3                    ; 2 uses
-  %5 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %3 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %4 = mul i32 %n.vec218, %.pn.us.us.us
+  %5 = add i32 %.161.lcssa, %4                    ; 2 uses
   br label %vector.body219
 
 vector.body219:                                   ; preds = %vector.body219, %vector.ph217
   %index220 = phi i32 [ 0, %vector.ph217 ], [ %index.next223, %vector.body219 ]
-  %vec.phi221 = phi <4 x i32> [ %5, %vector.ph217 ], [ %i.co, %vector.body219 ]
+  %vec.phi221 = phi <4 x i32> [ %3, %vector.ph217 ], [ %i.co, %vector.body219 ]
   %vec.phi222 = phi <4 x i32> [ zeroinitializer, %vector.ph217 ], [ %i.cp, %vector.body219 ]
   %i.co = add <4 x i32> %vec.phi221, splat (i32 -1) ; 2 uses
   %i.cp = add <4 x i32> %vec.phi222, splat (i32 -1) ; 2 uses
@@ -227,7 +227,7 @@ middle.block224:                                  ; preds = %vector.body219
   br i1 %cmp.n226, label %.preheader, label %_ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us.preheader
 
 _ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us.preheader: ; preds = %.lr.ph106.split.us.split.us.split.us, %middle.block224
-  %.262105.us.us.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.us.split.us.split.us ], [ %4, %middle.block224 ]
+  %.262105.us.us.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.us.split.us.split.us ], [ %5, %middle.block224 ]
   %.165104.us.us.us.ph = phi i32 [ %i.br, %.lr.ph106.split.us.split.us.split.us ], [ %i.cr, %middle.block224 ]
   br label %_ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us
 
@@ -255,14 +255,14 @@ _ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us:      ; preds = %_ZN6duckdb4Date10Is
 
 vector.ph203:                                     ; preds = %.lr.ph106.split.us.split.us.split
   %n.vec204 = and i32 %i.da, -8                   ; 3 uses
-  %6 = mul i32 %n.vec204, %.pn.us.us
-  %7 = add i32 %.161.lcssa, %6                    ; 2 uses
-  %8 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %6 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %7 = mul i32 %n.vec204, %.pn.us.us
+  %8 = add i32 %.161.lcssa, %7                    ; 2 uses
   br label %vector.body205
 
 vector.body205:                                   ; preds = %vector.body205, %vector.ph203
   %index206 = phi i32 [ 0, %vector.ph203 ], [ %index.next209, %vector.body205 ]
-  %vec.phi207 = phi <4 x i32> [ %8, %vector.ph203 ], [ %i.db, %vector.body205 ]
+  %vec.phi207 = phi <4 x i32> [ %6, %vector.ph203 ], [ %i.db, %vector.body205 ]
   %vec.phi208 = phi <4 x i32> [ zeroinitializer, %vector.ph203 ], [ %i.dc, %vector.body205 ]
   %i.db = add <4 x i32> %vec.phi207, splat (i32 -1) ; 2 uses
   %i.dc = add <4 x i32> %vec.phi208, splat (i32 -1) ; 2 uses
@@ -277,7 +277,7 @@ middle.block210:                                  ; preds = %vector.body205
   br i1 %cmp.n212, label %.preheader, label %_ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us.preheader
 
 _ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us.preheader: ; preds = %.lr.ph106.split.us.split.us.split, %middle.block210
-  %.262105.us.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.us.split.us.split ], [ %7, %middle.block210 ]
+  %.262105.us.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.us.split.us.split ], [ %8, %middle.block210 ]
   %.165104.us.us.ph = phi i32 [ %i.br, %.lr.ph106.split.us.split.us.split ], [ %i.de, %middle.block210 ]
   br label %_ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us
 
@@ -305,14 +305,14 @@ _ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us:  ; preds = %_ZN6duckdb4Date10Is
 
 vector.ph189:                                     ; preds = %.lr.ph106.split.us.split
   %n.vec190 = and i32 %i.dn, -8                   ; 3 uses
-  %9 = mul i32 %n.vec190, %.pn.us
-  %10 = add i32 %.161.lcssa, %9                   ; 2 uses
-  %11 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %9 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %10 = mul i32 %n.vec190, %.pn.us
+  %11 = add i32 %.161.lcssa, %10                  ; 2 uses
   br label %vector.body191
 
 vector.body191:                                   ; preds = %vector.body191, %vector.ph189
   %index192 = phi i32 [ 0, %vector.ph189 ], [ %index.next195, %vector.body191 ]
-  %vec.phi193 = phi <4 x i32> [ %11, %vector.ph189 ], [ %i.do, %vector.body191 ]
+  %vec.phi193 = phi <4 x i32> [ %9, %vector.ph189 ], [ %i.do, %vector.body191 ]
   %vec.phi194 = phi <4 x i32> [ zeroinitializer, %vector.ph189 ], [ %i.dp, %vector.body191 ]
   %i.do = add <4 x i32> %vec.phi193, splat (i32 -1) ; 2 uses
   %i.dp = add <4 x i32> %vec.phi194, splat (i32 -1) ; 2 uses
@@ -327,7 +327,7 @@ middle.block196:                                  ; preds = %vector.body191
   br i1 %cmp.n198, label %.preheader, label %_ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us.preheader
 
 _ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us.preheader: ; preds = %.lr.ph106.split.us.split, %middle.block196
-  %.262105.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.us.split ], [ %10, %middle.block196 ]
+  %.262105.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.us.split ], [ %11, %middle.block196 ]
   %.165104.us.ph = phi i32 [ %i.br, %.lr.ph106.split.us.split ], [ %i.dr, %middle.block196 ]
   br label %_ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us
 
@@ -363,14 +363,14 @@ _ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us:   ; preds = %_ZN6duckdb4Date10Is
 
 vector.ph175:                                     ; preds = %.lr.ph106.split.split.us.split.us
   %n.vec176 = and i32 %i.ec, -8                   ; 3 uses
-  %12 = mul i32 %n.vec176, %.pn.us113.us
-  %13 = add i32 %.161.lcssa, %12                  ; 2 uses
-  %14 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %12 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %13 = mul i32 %n.vec176, %.pn.us113.us
+  %14 = add i32 %.161.lcssa, %13                  ; 2 uses
   br label %vector.body177
 
 vector.body177:                                   ; preds = %vector.body177, %vector.ph175
   %index178 = phi i32 [ 0, %vector.ph175 ], [ %index.next181, %vector.body177 ]
-  %vec.phi179 = phi <4 x i32> [ %14, %vector.ph175 ], [ %i.ed, %vector.body177 ]
+  %vec.phi179 = phi <4 x i32> [ %12, %vector.ph175 ], [ %i.ed, %vector.body177 ]
   %vec.phi180 = phi <4 x i32> [ zeroinitializer, %vector.ph175 ], [ %i.ee, %vector.body177 ]
   %i.ed = add <4 x i32> %vec.phi179, splat (i32 -1) ; 2 uses
   %i.ee = add <4 x i32> %vec.phi180, splat (i32 -1) ; 2 uses
@@ -385,7 +385,7 @@ middle.block182:                                  ; preds = %vector.body177
   br i1 %cmp.n184, label %.preheader, label %_ZN6duckdb4Date10IsLeapYearEi.exit71.us.us.preheader
 
 _ZN6duckdb4Date10IsLeapYearEi.exit71.us.us.preheader: ; preds = %.lr.ph106.split.split.us.split.us, %middle.block182
-  %.262105.us110.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.split.us.split.us ], [ %13, %middle.block182 ]
+  %.262105.us110.us.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.split.us.split.us ], [ %14, %middle.block182 ]
   %.165104.us111.us.ph = phi i32 [ %i.br, %.lr.ph106.split.split.us.split.us ], [ %i.eg, %middle.block182 ]
   br label %_ZN6duckdb4Date10IsLeapYearEi.exit71.us.us
 
@@ -413,14 +413,14 @@ _ZN6duckdb4Date10IsLeapYearEi.exit71.us.us:       ; preds = %_ZN6duckdb4Date10Is
 
 vector.ph161:                                     ; preds = %.lr.ph106.split.split.us.split
   %n.vec162 = and i32 %i.ep, -8                   ; 3 uses
-  %15 = mul i32 %n.vec162, %.pn.us113
-  %16 = add i32 %.161.lcssa, %15                  ; 2 uses
-  %17 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %15 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %16 = mul i32 %n.vec162, %.pn.us113
+  %17 = add i32 %.161.lcssa, %16                  ; 2 uses
   br label %vector.body163
 
 vector.body163:                                   ; preds = %vector.body163, %vector.ph161
   %index164 = phi i32 [ 0, %vector.ph161 ], [ %index.next167, %vector.body163 ]
-  %vec.phi165 = phi <4 x i32> [ %17, %vector.ph161 ], [ %i.eq, %vector.body163 ]
+  %vec.phi165 = phi <4 x i32> [ %15, %vector.ph161 ], [ %i.eq, %vector.body163 ]
   %vec.phi166 = phi <4 x i32> [ zeroinitializer, %vector.ph161 ], [ %i.er, %vector.body163 ]
   %i.eq = add <4 x i32> %vec.phi165, splat (i32 -1) ; 2 uses
   %i.er = add <4 x i32> %vec.phi166, splat (i32 -1) ; 2 uses
@@ -435,7 +435,7 @@ middle.block168:                                  ; preds = %vector.body163
   br i1 %cmp.n170, label %.preheader, label %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us.preheader
 
 _ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us.preheader: ; preds = %.lr.ph106.split.split.us.split, %middle.block168
-  %.262105.us110.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.split.us.split ], [ %16, %middle.block168 ]
+  %.262105.us110.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.split.us.split ], [ %17, %middle.block168 ]
   %.165104.us111.ph = phi i32 [ %i.br, %.lr.ph106.split.split.us.split ], [ %i.et, %middle.block168 ]
   br label %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us
 
@@ -463,14 +463,14 @@ _ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us:   ; preds = %_ZN6duckdb4Date10Is
 
 vector.ph:                                        ; preds = %.lr.ph106.split.split
   %n.vec = and i32 %i.fc, -8                      ; 3 uses
-  %18 = mul i32 %n.vec, %.pn
-  %19 = add i32 %.161.lcssa, %18                  ; 2 uses
-  %20 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %18 = shufflevector <4 x i32> %i.y, <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %19 = mul i32 %n.vec, %.pn
+  %20 = add i32 %.161.lcssa, %19                  ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <4 x i32> [ %20, %vector.ph ], [ %i.fd, %vector.body ]
+  %vec.phi = phi <4 x i32> [ %18, %vector.ph ], [ %i.fd, %vector.body ]
   %vec.phi158 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.fe, %vector.body ]
   %i.fd = add <4 x i32> %vec.phi, splat (i32 -1)  ; 2 uses
   %i.fe = add <4 x i32> %vec.phi158, splat (i32 -1) ; 2 uses
@@ -485,13 +485,13 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.preheader, label %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread77.preheader
 
 _ZN6duckdb4Date10IsLeapYearEi.exit71.thread77.preheader: ; preds = %.lr.ph106.split.split, %middle.block
-  %.262105.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.split ], [ %19, %middle.block ]
+  %.262105.ph = phi i32 [ %.161.lcssa, %.lr.ph106.split.split ], [ %20, %middle.block ]
   %.165104.ph = phi i32 [ %i.br, %.lr.ph106.split.split ], [ %i.fg, %middle.block ]
   br label %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread77
 
 .preheader:                                       ; preds = %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread77, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us, %_ZN6duckdb4Date10IsLeapYearEi.exit71.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us, %middle.block, %middle.block168, %middle.block182, %middle.block196, %middle.block210, %middle.block224, %.preheader82
   %.165.lcssa = phi i32 [ %i.br, %.preheader82 ], [ %.266.us115, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us ], [ %.266.us115.us, %_ZN6duckdb4Date10IsLeapYearEi.exit71.us.us ], [ %.266.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us ], [ %.266.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us ], [ %.266.us.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us ], [ %i.cr, %middle.block224 ], [ %i.de, %middle.block210 ], [ %i.dr, %middle.block196 ], [ %i.eg, %middle.block182 ], [ %i.et, %middle.block168 ], [ %i.fg, %middle.block ], [ %.266, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread77 ] ; 5 uses
-  %.262.lcssa = phi i32 [ %.161.lcssa, %.preheader82 ], [ %.363.us114, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us ], [ %.363.us114.us, %_ZN6duckdb4Date10IsLeapYearEi.exit71.us.us ], [ %.363.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us ], [ %.363.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us ], [ %.363.us.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us ], [ %4, %middle.block224 ], [ %7, %middle.block210 ], [ %10, %middle.block196 ], [ %13, %middle.block182 ], [ %16, %middle.block168 ], [ %19, %middle.block ], [ %.363, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread77 ] ; 2 uses
+  %.262.lcssa = phi i32 [ %.161.lcssa, %.preheader82 ], [ %.363.us114, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread.us ], [ %.363.us114.us, %_ZN6duckdb4Date10IsLeapYearEi.exit71.us.us ], [ %.363.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread73.us ], [ %.363.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.thread.us.us ], [ %.363.us.us.us, %_ZN6duckdb4Date10IsLeapYearEi.exit.us.us.us ], [ %5, %middle.block224 ], [ %8, %middle.block210 ], [ %11, %middle.block196 ], [ %14, %middle.block182 ], [ %17, %middle.block168 ], [ %20, %middle.block ], [ %.363, %_ZN6duckdb4Date10IsLeapYearEi.exit71.thread77 ] ; 2 uses
   %i.fh = icmp slt i32 %.165.lcssa, 0
   br i1 %i.fh, label %.lr.ph128.preheader, label %._crit_edge
 
@@ -894,14 +894,14 @@ bb.q:                                             ; preds = %bb.p
 
 vector.ph:                                        ; preds = %.peel.next243
   %n.vec = and i32 %i.bz, 2147483644              ; 3 uses
-  %2 = mul i32 %n.vec, 3
-  %3 = or disjoint i32 %spec.select126, %2
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.05.0.lcssa.i.i144.peel, i64 0
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.05.0.lcssa.i.i144.peel, i64 0
+  %3 = mul i32 %n.vec, 3
+  %4 = or disjoint i32 %spec.select126, %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.ca, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %2, %vector.ph ], [ %i.ca, %vector.body ]
   %vec.phi260 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.cb, %vector.body ]
   %i.ca = add <2 x i64> %vec.phi, splat (i64 4)   ; 2 uses
   %i.cb = add <2 x i64> %vec.phi260, splat (i64 4) ; 2 uses
@@ -916,7 +916,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.peel.next243, %middle.block
-  %.0104235.ph = phi i32 [ %spec.select126, %.peel.next243 ], [ %3, %middle.block ]
+  %.0104235.ph = phi i32 [ %spec.select126, %.peel.next243 ], [ %4, %middle.block ]
   %.sroa.0186.8234.ph = phi i64 [ %.sroa.05.0.lcssa.i.i144.peel, %.peel.next243 ], [ %i.cd, %middle.block ]
   br label %scalar.ph
 

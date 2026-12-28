@@ -205,7 +205,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader626: ; preds = %_ZN
 
 _ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader716: ; preds = %vector.body637, %_ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader626
   %.0224444.us.ph = phi i64 [ 0, %_ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader626 ], [ %n.vec634, %vector.body637 ]
-  %.1227443.us.ph = phi i64 [ %.0226455, %_ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader626 ], [ %23, %vector.body637 ]
+  %.1227443.us.ph = phi i64 [ %.0226455, %_ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader626 ], [ %24, %vector.body637 ]
   br label %_ZNK6duckdb15SelectionVector9get_indexEm.exit367.us
 
 vector.ph633:                                     ; preds = %_ZNK6duckdb15SelectionVector9get_indexEm.exit367.us.preheader626
@@ -213,9 +213,9 @@ vector.ph633:                                     ; preds = %_ZNK6duckdb15Select
   %i.acj = icmp eq i64 %i.aci, 0
   %i.ack = select i1 %i.acj, i64 8, i64 %i.aci
   %n.vec634 = sub i64 %i.ach, %i.ack              ; 3 uses
-  %23 = add i64 %.0226455, %n.vec634
-  %24 = sub i64 %.0226455, %i.abx
-  %i.acl = trunc i64 %24 to i32
+  %23 = sub i64 %.0226455, %i.abx
+  %24 = add i64 %.0226455, %n.vec634
+  %i.acl = trunc i64 %23 to i32
   %broadcast.splatinsert635 = insertelement <4 x i32> poison, i32 %i.acl, i64 0
   %broadcast.splat636 = shufflevector <4 x i32> %broadcast.splatinsert635, <4 x i32> poison, <4 x i32> zeroinitializer
   %induction = add <4 x i32> %broadcast.splat636, <i32 0, i32 1, i32 2, i32 3>

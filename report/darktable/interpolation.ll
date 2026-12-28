@@ -205,19 +205,19 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx306 = phi float [ %i.ic, %vec.epilog.iter.check ], [ 0.000000e+00, %vector.main.loop.iter.check ]
   %bc.merge.rdx307 = phi float [ %i.id, %vec.epilog.iter.check ], [ 0.000000e+00, %vector.main.loop.iter.check ]
   %bc.merge.rdx308 = phi float [ %i.ie, %vec.epilog.iter.check ], [ 0.000000e+00, %vector.main.loop.iter.check ]
-  %12 = add nsw i64 %n.vec309, %i.gz              ; 2 uses
-  %i.ij = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx, i64 0
-  %i.ik = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx306, i64 0
-  %i.il = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx307, i64 0
-  %13 = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx308, i64 0
+  %12 = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx, i64 0
+  %i.ij = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx306, i64 0
+  %i.ik = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx307, i64 0
+  %i.il = insertelement <4 x float> <float poison, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, float %bc.merge.rdx308, i64 0
+  %13 = add nsw i64 %n.vec309, %i.gz              ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index310 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next325, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi311 = phi <4 x float> [ %i.ij, %vec.epilog.ph ], [ %i.is, %vec.epilog.vector.body ]
-  %vec.phi312 = phi <4 x float> [ %i.ik, %vec.epilog.ph ], [ %i.iu, %vec.epilog.vector.body ]
-  %vec.phi313 = phi <4 x float> [ %i.il, %vec.epilog.ph ], [ %i.iw, %vec.epilog.vector.body ]
-  %vec.phi314 = phi <4 x float> [ %13, %vec.epilog.ph ], [ %i.iy, %vec.epilog.vector.body ]
+  %vec.phi311 = phi <4 x float> [ %12, %vec.epilog.ph ], [ %i.is, %vec.epilog.vector.body ]
+  %vec.phi312 = phi <4 x float> [ %i.ij, %vec.epilog.ph ], [ %i.iu, %vec.epilog.vector.body ]
+  %vec.phi313 = phi <4 x float> [ %i.ik, %vec.epilog.ph ], [ %i.iw, %vec.epilog.vector.body ]
+  %vec.phi314 = phi <4 x float> [ %i.il, %vec.epilog.ph ], [ %i.iy, %vec.epilog.vector.body ]
   %i.im = add i64 %index310, %i.gz                ; 2 uses
   %i.in = getelementptr inbounds [4 x i8], ptr %i.dx, i64 %i.im
   %wide.load315 = load <4 x i32>, ptr %i.in, align 4, !tbaa !89
@@ -257,7 +257,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n326, label %._crit_edge.us.us, label %vec.epilog.scalar.ph.preheader
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %indvars.iv.ph = phi i64 [ %i.gz, %iter.check ], [ %i.ha, %vec.epilog.iter.check ], [ %12, %vec.epilog.middle.block ]
+  %indvars.iv.ph = phi i64 [ %i.gz, %iter.check ], [ %i.ha, %vec.epilog.iter.check ], [ %13, %vec.epilog.middle.block ]
   %.0119152.us.us.ph = phi i64 [ 0, %iter.check ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec309, %vec.epilog.middle.block ]
   %.ph = phi <4 x float> [ zeroinitializer, %iter.check ], [ %i.ii, %vec.epilog.iter.check ], [ %i.jh, %vec.epilog.middle.block ]
   br label %vec.epilog.scalar.ph
@@ -284,7 +284,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   br i1 %exitcond.not, label %._crit_edge.us.us, label %vec.epilog.scalar.ph, !llvm.loop !116
 
 ._crit_edge.us.us:                                ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
-  %indvars.iv.next.lcssa = phi i64 [ %12, %vec.epilog.middle.block ], [ %i.ha, %middle.block ], [ %indvars.iv.next, %vec.epilog.scalar.ph ]
+  %indvars.iv.next.lcssa = phi i64 [ %13, %vec.epilog.middle.block ], [ %i.ha, %middle.block ], [ %indvars.iv.next, %vec.epilog.scalar.ph ]
   %i.jv = phi <4 x float> [ %i.jh, %vec.epilog.middle.block ], [ %i.ii, %middle.block ], [ %i.jt, %vec.epilog.scalar.ph ]
   %i.jw = getelementptr inbounds [4 x i8], ptr %i.dz, i64 %indvars.iv204
   %i.jx = load float, ptr %i.jw, align 4, !tbaa !19

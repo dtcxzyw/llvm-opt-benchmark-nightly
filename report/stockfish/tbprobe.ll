@@ -205,14 +205,14 @@ vector.main.loop.iter.check297:                   ; preds = %iter.check333
 vector.ph299:                                     ; preds = %vector.main.loop.iter.check297
   %i.bpu = and i64 %i.bpt, 24
   %n.vec300 = and i64 %i.bpt, -32                 ; 4 uses
-  %17 = or disjoint i64 %n.vec300, 1              ; 2 uses
-  %18 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %i.bpg, i64 0
+  %17 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %i.bpg, i64 0
+  %18 = or disjoint i64 %n.vec300, 1              ; 2 uses
   br label %vector.body301
 
 vector.body301:                                   ; preds = %vector.ph299, %vector.body301
   %index302 = phi i64 [ 0, %vector.ph299 ], [ %index.next328, %vector.body301 ] ; 2 uses
   %vec.ind = phi <8 x i64> [ <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, %vector.ph299 ], [ %vec.ind.next, %vector.body301 ] ; 5 uses
-  %vec.phi = phi <8 x i64> [ %18, %vector.ph299 ], [ %i.bqm, %vector.body301 ]
+  %vec.phi = phi <8 x i64> [ %17, %vector.ph299 ], [ %i.bqm, %vector.body301 ]
   %vec.phi303 = phi <8 x i64> [ zeroinitializer, %vector.ph299 ], [ %i.bqn, %vector.body301 ]
   %vec.phi304 = phi <8 x i64> [ zeroinitializer, %vector.ph299 ], [ %i.bqo, %vector.body301 ]
   %vec.phi305 = phi <8 x i64> [ zeroinitializer, %vector.ph299 ], [ %i.bqp, %vector.body301 ]
@@ -283,11 +283,11 @@ vec.epilog.iter.check334:                         ; preds = %middle.block329
 
 vec.epilog.ph337:                                 ; preds = %vector.main.loop.iter.check297, %vec.epilog.iter.check334
   %vec.epilog.resume.val338 = phi i64 [ %n.vec300, %vec.epilog.iter.check334 ], [ 0, %vector.main.loop.iter.check297 ]
-  %bc.resume.val339 = phi i64 [ %17, %vec.epilog.iter.check334 ], [ 1, %vector.main.loop.iter.check297 ]
+  %bc.resume.val339 = phi i64 [ %18, %vec.epilog.iter.check334 ], [ 1, %vector.main.loop.iter.check297 ]
   %bc.merge.rdx = phi i64 [ %i.bqr, %vec.epilog.iter.check334 ], [ %i.bpg, %vector.main.loop.iter.check297 ]
   %n.vec340 = and i64 %i.bpt, -8                  ; 3 uses
-  %19 = or disjoint i64 %n.vec340, 1
-  %20 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %19 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %20 = or disjoint i64 %n.vec340, 1
   %broadcast.splatinsert = insertelement <8 x i64> poison, i64 %bc.resume.val339, i64 0
   %broadcast.splat = shufflevector <8 x i64> %broadcast.splatinsert, <8 x i64> poison, <8 x i32> zeroinitializer
   %induction = add nuw nsw <8 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7>
@@ -296,7 +296,7 @@ vec.epilog.ph337:                                 ; preds = %vector.main.loop.it
 vec.epilog.vector.body341:                        ; preds = %vec.epilog.vector.body341, %vec.epilog.ph337
   %index342 = phi i64 [ %vec.epilog.resume.val338, %vec.epilog.ph337 ], [ %index.next351, %vec.epilog.vector.body341 ] ; 2 uses
   %vec.ind343 = phi <8 x i64> [ %induction, %vec.epilog.ph337 ], [ %vec.ind.next352, %vec.epilog.vector.body341 ] ; 2 uses
-  %vec.phi344 = phi <8 x i64> [ %20, %vec.epilog.ph337 ], [ %i.bqx, %vec.epilog.vector.body341 ]
+  %vec.phi344 = phi <8 x i64> [ %19, %vec.epilog.ph337 ], [ %i.bqx, %vec.epilog.vector.body341 ]
   %wide.gep345 = getelementptr inbounds nuw [256 x i8], ptr @_ZN9Stockfish12_GLOBAL__N_18BinomialE, <8 x i64> %vec.ind343
   %i.bqs = getelementptr inbounds nuw i8, ptr %i.a, i64 %index342
   %i.bqt = getelementptr inbounds nuw i8, ptr %i.bqs, i64 1
@@ -320,7 +320,7 @@ vec.epilog.middle.block353:                       ; preds = %vec.epilog.vector.b
   br i1 %cmp.n354, label %.loopexit.i.i, label %.lr.ph197.i.i.preheader
 
 .lr.ph197.i.i.preheader:                          ; preds = %iter.check333, %vec.epilog.iter.check334, %vec.epilog.middle.block353
-  %indvars.iv278.i.i.ph = phi i64 [ 1, %iter.check333 ], [ %17, %vec.epilog.iter.check334 ], [ %19, %vec.epilog.middle.block353 ]
+  %indvars.iv278.i.i.ph = phi i64 [ 1, %iter.check333 ], [ %18, %vec.epilog.iter.check334 ], [ %20, %vec.epilog.middle.block353 ]
   %.0116196.i.i.ph = phi i64 [ %i.bpg, %iter.check333 ], [ %i.bqr, %vec.epilog.iter.check334 ], [ %i.bqz, %vec.epilog.middle.block353 ]
   br label %.lr.ph197.i.i
 
@@ -723,14 +723,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph36:                                      ; preds = %vector.main.loop.iter.check
   %i.aml = and i64 %i.amk, 24
   %n.vec = and i64 %i.amk, -32                    ; 4 uses
-  %12 = or disjoint i64 %n.vec, 1                 ; 2 uses
-  %13 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %i.alx, i64 0
+  %12 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %i.alx, i64 0
+  %13 = or disjoint i64 %n.vec, 1                 ; 2 uses
   br label %vector.body37
 
 vector.body37:                                    ; preds = %vector.ph36, %vector.body37
   %index = phi i64 [ 0, %vector.ph36 ], [ %index.next, %vector.body37 ] ; 2 uses
   %vec.ind = phi <8 x i64> [ <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, %vector.ph36 ], [ %vec.ind.next, %vector.body37 ] ; 5 uses
-  %vec.phi = phi <8 x i64> [ %13, %vector.ph36 ], [ %i.and, %vector.body37 ]
+  %vec.phi = phi <8 x i64> [ %12, %vector.ph36 ], [ %i.and, %vector.body37 ]
   %vec.phi38 = phi <8 x i64> [ zeroinitializer, %vector.ph36 ], [ %i.ane, %vector.body37 ]
   %vec.phi39 = phi <8 x i64> [ zeroinitializer, %vector.ph36 ], [ %i.anf, %vector.body37 ]
   %vec.phi40 = phi <8 x i64> [ zeroinitializer, %vector.ph36 ], [ %i.ang, %vector.body37 ]
@@ -801,11 +801,11 @@ vec.epilog.iter.check:                            ; preds = %middle.block62
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %bc.resume.val = phi i64 [ %12, %vec.epilog.iter.check ], [ 1, %vector.main.loop.iter.check ]
+  %bc.resume.val = phi i64 [ %13, %vec.epilog.iter.check ], [ 1, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i64 [ %i.ani, %vec.epilog.iter.check ], [ %i.alx, %vector.main.loop.iter.check ]
   %n.vec65 = and i64 %i.amk, -8                   ; 3 uses
-  %14 = or disjoint i64 %n.vec65, 1
-  %15 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %14 = insertelement <8 x i64> <i64 poison, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0, i64 0>, i64 %bc.merge.rdx, i64 0
+  %15 = or disjoint i64 %n.vec65, 1
   %broadcast.splatinsert66 = insertelement <8 x i64> poison, i64 %bc.resume.val, i64 0
   %broadcast.splat67 = shufflevector <8 x i64> %broadcast.splatinsert66, <8 x i64> poison, <8 x i32> zeroinitializer
   %induction = add nuw nsw <8 x i64> %broadcast.splat67, <i64 0, i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7>
@@ -814,7 +814,7 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index68 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next77, %vec.epilog.vector.body ] ; 2 uses
   %vec.ind69 = phi <8 x i64> [ %induction, %vec.epilog.ph ], [ %vec.ind.next78, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi70 = phi <8 x i64> [ %15, %vec.epilog.ph ], [ %i.ano, %vec.epilog.vector.body ]
+  %vec.phi70 = phi <8 x i64> [ %14, %vec.epilog.ph ], [ %i.ano, %vec.epilog.vector.body ]
   %wide.gep71 = getelementptr inbounds nuw [256 x i8], ptr @_ZN9Stockfish12_GLOBAL__N_18BinomialE, <8 x i64> %vec.ind69
   %i.anj = getelementptr inbounds nuw i8, ptr %i.a, i64 %index68
   %i.ank = getelementptr inbounds nuw i8, ptr %i.anj, i64 1
@@ -838,7 +838,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n79, label %.loopexit.i, label %.lr.ph47.i.preheader
 
 .lr.ph47.i.preheader:                             ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %indvars.iv127.i.ph = phi i64 [ 1, %iter.check ], [ %12, %vec.epilog.iter.check ], [ %14, %vec.epilog.middle.block ]
+  %indvars.iv127.i.ph = phi i64 [ 1, %iter.check ], [ %13, %vec.epilog.iter.check ], [ %15, %vec.epilog.middle.block ]
   %.011646.i.ph = phi i64 [ %i.alx, %iter.check ], [ %i.ani, %vec.epilog.iter.check ], [ %i.anq, %vec.epilog.middle.block ]
   br label %.lr.ph47.i
 

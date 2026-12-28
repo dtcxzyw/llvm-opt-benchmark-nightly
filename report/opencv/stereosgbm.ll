@@ -205,9 +205,9 @@ vector.memcheck498:                               ; preds = %vector.scevcheck
 
 vector.ph502:                                     ; preds = %vector.memcheck498
   %n.vec503 = and i64 %.reass, -8                 ; 3 uses
-  %28 = or disjoint i64 %n.vec503, 1
-  %29 = mul i64 %i.mh, %28
-  %30 = insertelement <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, i16 %i.vq, i64 0
+  %28 = insertelement <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, i16 %i.vq, i64 0
+  %29 = or disjoint i64 %n.vec503, 1
+  %30 = mul i64 %i.mh, %29
   %invariant.gep = getelementptr [2 x i8], ptr %i.vo, i64 %i.mh
   %invariant.gep624 = getelementptr i8, ptr %i.vo, i64 %i.qd
   %invariant.gep626 = getelementptr i8, ptr %i.vo, i64 %i.qe
@@ -215,7 +215,7 @@ vector.ph502:                                     ; preds = %vector.memcheck498
 
 vector.body504:                                   ; preds = %vector.body504, %vector.ph502
   %index505 = phi i64 [ 0, %vector.ph502 ], [ %index.next507, %vector.body504 ] ; 6 uses
-  %vec.phi = phi <4 x i16> [ %30, %vector.ph502 ], [ %i.xv, %vector.body504 ]
+  %vec.phi = phi <4 x i16> [ %28, %vector.ph502 ], [ %i.xv, %vector.body504 ]
   %vec.phi506 = phi <4 x i16> [ zeroinitializer, %vector.ph502 ], [ %i.xw, %vector.body504 ]
   %i.wq = or disjoint i64 %index505, 1
   %i.wr = mul i64 %i.mh, %i.wq                    ; 4 uses
@@ -265,7 +265,7 @@ middle.block508:                                  ; preds = %vector.body504
   br i1 %cmp.n509, label %._crit_edge.i, label %.lr.ph989.i.preheader604
 
 .lr.ph989.i.preheader604:                         ; preds = %vector.memcheck498, %vector.scevcheck, %.lr.ph989.i.preheader, %middle.block508
-  %indvars.iv1076.i.ph = phi i64 [ %i.mh, %vector.memcheck498 ], [ %i.mh, %vector.scevcheck ], [ %i.mh, %.lr.ph989.i.preheader ], [ %29, %middle.block508 ]
+  %indvars.iv1076.i.ph = phi i64 [ %i.mh, %vector.memcheck498 ], [ %i.mh, %vector.scevcheck ], [ %i.mh, %.lr.ph989.i.preheader ], [ %30, %middle.block508 ]
   %.ph = phi i16 [ %i.vq, %vector.memcheck498 ], [ %i.vq, %vector.scevcheck ], [ %i.vq, %.lr.ph989.i.preheader ], [ %i.xy, %middle.block508 ]
   br label %.lr.ph989.i
 

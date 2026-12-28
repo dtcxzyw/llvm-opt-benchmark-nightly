@@ -205,8 +205,8 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %i.ex = icmp eq i64 %i.ew, 0
   %i.ey = select i1 %i.ex, i64 4, i64 %i.ew
   %n.vec477 = sub nsw i64 %i.br, %i.ey            ; 2 uses
-  %7 = shl i64 %n.vec477, 2
-  %8 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %7 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %8 = shl i64 %n.vec477, 2
   %broadcast.splatinsert478 = insertelement <4 x float> poison, float %i.bd, i64 0
   %broadcast.splat479 = shufflevector <4 x float> %broadcast.splatinsert478, <4 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert480 = insertelement <4 x float> poison, float %i.bf, i64 0
@@ -215,7 +215,7 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index482 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next488, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi483 = phi <4 x i32> [ %8, %vec.epilog.ph ], [ %i.fr, %vec.epilog.vector.body ]
+  %vec.phi483 = phi <4 x i32> [ %7, %vec.epilog.ph ], [ %i.fr, %vec.epilog.vector.body ]
   %i.ez = shl nuw i64 %index482, 2                ; 2 uses
   %i.fa = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %i.ez
   %wide.vec484 = load <16 x float>, ptr %i.fa, align 4, !tbaa !13, !alias.scope !315 ; 3 uses
@@ -250,7 +250,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.preheader:                               ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.022.i.ph = phi i32 [ 0, %iter.check ], [ %i.ev, %vec.epilog.iter.check ], [ %i.ft, %vec.epilog.middle.block ]
-  %.02021.i.ph = phi i64 [ 0, %iter.check ], [ %i.bv, %vec.epilog.iter.check ], [ %7, %vec.epilog.middle.block ]
+  %.02021.i.ph = phi i64 [ 0, %iter.check ], [ %i.bv, %vec.epilog.iter.check ], [ %8, %vec.epilog.middle.block ]
   br label %.lr.ph.i
 
 ._crit_edge.loopexit.i:                           ; preds = %.lr.ph.i

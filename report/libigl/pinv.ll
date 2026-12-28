@@ -205,13 +205,13 @@ bb.j:                                             ; preds = %bb.i
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i31.preheader
   %n.vec = and i64 %i.cg, -4                      ; 3 uses
-  %7 = or disjoint i64 %n.vec, 1
-  %8 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ce, i64 0
+  %7 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.ce, i64 0
+  %8 = or disjoint i64 %n.vec, 1
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %8, %vector.ph ], [ %i.co, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %7, %vector.ph ], [ %i.co, %vector.body ]
   %vec.phi151 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.cp, %vector.body ]
   %i.ch = getelementptr [8 x i8], ptr %.pre138, i64 %index ; 2 uses
   %i.ci = getelementptr i8, ptr %i.ch, i64 8
@@ -235,7 +235,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit, label %.lr.ph.i.i.i.i31.preheader153
 
 .lr.ph.i.i.i.i31.preheader153:                    ; preds = %.lr.ph.i.i.i.i31.preheader, %middle.block
-  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i31.preheader ], [ %7, %middle.block ]
+  %.01724.i.i.i.i.ph = phi i64 [ 1, %.lr.ph.i.i.i.i31.preheader ], [ %8, %middle.block ]
   %.02223.i.i.i.i.ph = phi i64 [ %i.ce, %.lr.ph.i.i.i.i31.preheader ], [ %i.cr, %middle.block ]
   br label %.lr.ph.i.i.i.i31
 

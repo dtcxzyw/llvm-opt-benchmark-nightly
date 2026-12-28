@@ -205,9 +205,6 @@ vector.memcheck:                                  ; preds = %.lr.ph96
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.bj, 8589934588              ; 4 uses
-  %3 = trunc i64 %n.vec to i32
-  %4 = shl nuw nsw i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %0, i64 %4
   %i.bo = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted105, i64 0
   %i.bp = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted104, i64 0
   %i.bq = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted103, i64 0
@@ -218,6 +215,9 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.bv = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted98, i64 0
   %i.bw = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted97, i64 0
   %i.bx = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted, i64 0
+  %3 = trunc i64 %n.vec to i32
+  %4 = shl nuw nsw i64 %n.vec, 3
+  %5 = getelementptr i8, ptr %0, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -620,14 +620,14 @@ vector.memcheck:                                  ; preds = %.lr.ph67
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.am, 8589934584              ; 4 uses
-  %3 = trunc i64 %n.vec to i32
-  %4 = shl nuw nsw i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %0, i64 %4
   %i.ar = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted71, i64 0
   %i.as = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted70, i64 0
   %i.at = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted69, i64 0
   %i.au = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted68, i64 0
   %i.av = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.promoted, i64 0
+  %3 = trunc i64 %n.vec to i32
+  %4 = shl nuw nsw i64 %n.vec, 3
+  %5 = getelementptr i8, ptr %0, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

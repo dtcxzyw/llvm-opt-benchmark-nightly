@@ -204,13 +204,13 @@ bb.y:                                             ; preds = %bb.y, %.epil.prehea
 
 vector.ph123:                                     ; preds = %.lr.ph68.split.i
   %n.vec124 = and i64 %i.ei, 2147483640           ; 3 uses
-  %3 = sub nsw i64 %i.eh, %n.vec124
-  %4 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %.promoted.i, i64 0
+  %3 = insertelement <4 x i32> <i32 poison, i32 1, i32 1, i32 1>, i32 %.promoted.i, i64 0
+  %4 = sub nsw i64 %i.eh, %n.vec124
   br label %vector.body125
 
 vector.body125:                                   ; preds = %vector.body125, %vector.ph123
   %index126 = phi i64 [ 0, %vector.ph123 ], [ %index.next130, %vector.body125 ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %4, %vector.ph123 ], [ %i.en, %vector.body125 ]
+  %vec.phi = phi <4 x i32> [ %3, %vector.ph123 ], [ %i.en, %vector.body125 ]
   %vec.phi127 = phi <4 x i32> [ splat (i32 1), %vector.ph123 ], [ %i.eo, %vector.body125 ]
   %i.ej = sub i64 %i.eh, %index126
   %i.ek = getelementptr inbounds nuw [4 x i8], ptr %.072, i64 %i.ej ; 2 uses
@@ -233,7 +233,7 @@ middle.block131:                                  ; preds = %vector.body125
   br i1 %cmp.n132, label %.preheader.thread.i, label %scalar.ph121.preheader
 
 scalar.ph121.preheader:                           ; preds = %.lr.ph68.split.i, %middle.block131
-  %indvars.iv78.i.ph = phi i64 [ %i.eh, %.lr.ph68.split.i ], [ %3, %middle.block131 ]
+  %indvars.iv78.i.ph = phi i64 [ %i.eh, %.lr.ph68.split.i ], [ %4, %middle.block131 ]
   %.ph = phi i32 [ %.promoted.i, %.lr.ph68.split.i ], [ %i.eq, %middle.block131 ]
   br label %scalar.ph121
 

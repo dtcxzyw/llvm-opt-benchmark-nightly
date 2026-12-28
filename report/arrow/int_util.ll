@@ -205,13 +205,13 @@ vec.epilog.ph78:                                  ; preds = %vector.main.loop.it
   %vec.epilog.resume.val79 = phi i64 [ %n.vec61, %vec.epilog.iter.check75 ], [ 0, %vector.main.loop.iter.check58 ]
   %bc.merge.rdx80 = phi i1 [ %i.ahm, %vec.epilog.iter.check75 ], [ false, %vector.main.loop.iter.check58 ]
   %n.vec81 = and i64 %smax189.i, 268435448        ; 4 uses
-  %3 = shl nuw nsw i64 %n.vec81, 3
-  %4 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %4 = shl nuw nsw i64 %n.vec81, 3
   br label %vec.epilog.vector.body86
 
 vec.epilog.vector.body86:                         ; preds = %vec.epilog.vector.body86, %vec.epilog.ph78
   %index87 = phi i64 [ %vec.epilog.resume.val79, %vec.epilog.ph78 ], [ %index.next89, %vec.epilog.vector.body86 ] ; 2 uses
-  %vec.phi88 = phi <8 x i1> [ %4, %vec.epilog.ph78 ], [ %i.aqk, %vec.epilog.vector.body86 ]
+  %vec.phi88 = phi <8 x i1> [ %3, %vec.epilog.ph78 ], [ %i.aqk, %vec.epilog.vector.body86 ]
   %i.ahn = shl nuw i64 %index87, 3                ; 8 uses
   %i.aho = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %i.ahn ; 8 uses
   %i.ahp = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %i.ahn ; 8 uses
@@ -456,7 +456,7 @@ vec.epilog.middle.block90:                        ; preds = %vec.epilog.vector.b
 
 .preheader.i.preheader:                           ; preds = %iter.check74, %vec.epilog.iter.check75, %vec.epilog.middle.block90
   %.081158.i.ph = phi i64 [ 0, %iter.check74 ], [ %n.vec61, %vec.epilog.iter.check75 ], [ %n.vec81, %vec.epilog.middle.block90 ]
-  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %3, %vec.epilog.middle.block90 ]
+  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %4, %vec.epilog.middle.block90 ]
   %.085156.i.ph = phi i1 [ false, %iter.check74 ], [ %i.ahm, %vec.epilog.iter.check75 ], [ %i.aqn, %vec.epilog.middle.block90 ]
   br label %.preheader.i
 
@@ -484,14 +484,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.aqs = and i64 %i.aqr, 24
   %n.vec = and i64 %i.aqr, -32                    ; 4 uses
-  %5 = add nsw i64 %.082.lcssa.i, %n.vec
-  %6 = insertelement <16 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %5 = insertelement <16 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %6 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.aqt = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <16 x i1> [ %6, %vector.ph ], [ %i.arc, %vector.body ]
+  %vec.phi = phi <16 x i1> [ %5, %vector.ph ], [ %i.arc, %vector.body ]
   %vec.phi44 = phi <16 x i1> [ zeroinitializer, %vector.ph ], [ %i.ard, %vector.body ]
   %i.aqu = getelementptr inbounds nuw i8, ptr %i.aqt, i64 %index ; 2 uses
   %i.aqv = getelementptr inbounds nuw i8, ptr %i.aqu, i64 16
@@ -525,14 +525,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i1 [ %i.arg, %vec.epilog.iter.check ], [ %.085.lcssa.i, %vector.main.loop.iter.check ]
   %i.arh = and i64 %i.aqp, 7
   %n.vec46 = sub nsw i64 %i.aqr, %i.arh           ; 2 uses
-  %7 = add nsw i64 %.082.lcssa.i, %n.vec46
-  %8 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %7 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %8 = add nsw i64 %.082.lcssa.i, %n.vec46
   %i.ari = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %.082.lcssa.i
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index51 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next54, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi52 = phi <8 x i1> [ %8, %vec.epilog.ph ], [ %i.arn, %vec.epilog.vector.body ]
+  %vec.phi52 = phi <8 x i1> [ %7, %vec.epilog.ph ], [ %i.arn, %vec.epilog.vector.body ]
   %i.arj = getelementptr inbounds nuw i8, ptr %i.ari, i64 %index51
   %wide.load53 = load <8 x i8>, ptr %i.arj, align 1, !tbaa !223, !noalias !786 ; 2 uses
   %i.ark = icmp slt <8 x i8> %wide.load53, %broadcast.splat48
@@ -551,7 +551,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n55, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_8Int8TypeEaEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlaE_clEa.exit119.i.preheader
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_8Int8TypeEaEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlaE_clEa.exit119.i.preheader: ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %5, %vec.epilog.iter.check ], [ %7, %vec.epilog.middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %6, %vec.epilog.iter.check ], [ %8, %vec.epilog.middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %iter.check ], [ %i.arg, %vec.epilog.iter.check ], [ %i.arq, %vec.epilog.middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_8Int8TypeEaEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlaE_clEa.exit119.i
 
@@ -954,13 +954,13 @@ vec.epilog.ph78:                                  ; preds = %vector.main.loop.it
   %vec.epilog.resume.val79 = phi i64 [ %n.vec61, %vec.epilog.iter.check75 ], [ 0, %vector.main.loop.iter.check58 ]
   %bc.merge.rdx80 = phi i1 [ %i.sc, %vec.epilog.iter.check75 ], [ false, %vector.main.loop.iter.check58 ]
   %n.vec81 = and i64 %smax189.i, 268435452        ; 4 uses
-  %3 = shl nuw nsw i64 %n.vec81, 3
-  %4 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %3 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %4 = shl nuw nsw i64 %n.vec81, 3
   br label %vec.epilog.vector.body86
 
 vec.epilog.vector.body86:                         ; preds = %vec.epilog.vector.body86, %vec.epilog.ph78
   %index87 = phi i64 [ %vec.epilog.resume.val79, %vec.epilog.ph78 ], [ %index.next89, %vec.epilog.vector.body86 ] ; 2 uses
-  %vec.phi88 = phi <4 x i1> [ %4, %vec.epilog.ph78 ], [ %i.xe, %vec.epilog.vector.body86 ]
+  %vec.phi88 = phi <4 x i1> [ %3, %vec.epilog.ph78 ], [ %i.xe, %vec.epilog.vector.body86 ]
   %i.sd = shl nuw i64 %index87, 3                 ; 4 uses
   %i.se = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %i.sd ; 8 uses
   %i.sf = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %i.sd ; 8 uses
@@ -1105,7 +1105,7 @@ vec.epilog.middle.block90:                        ; preds = %vec.epilog.vector.b
 
 .preheader.i.preheader:                           ; preds = %iter.check74, %vec.epilog.iter.check75, %vec.epilog.middle.block90
   %.081158.i.ph = phi i64 [ 0, %iter.check74 ], [ %n.vec61, %vec.epilog.iter.check75 ], [ %n.vec81, %vec.epilog.middle.block90 ]
-  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %3, %vec.epilog.middle.block90 ]
+  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %4, %vec.epilog.middle.block90 ]
   %.085156.i.ph = phi i1 [ false, %iter.check74 ], [ %i.sc, %vec.epilog.iter.check75 ], [ %i.xh, %vec.epilog.middle.block90 ]
   br label %.preheader.i
 
@@ -1133,14 +1133,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.xm = and i64 %i.xl, 12
   %n.vec = and i64 %i.xl, -16                     ; 4 uses
-  %5 = add nsw i64 %.082.lcssa.i, %n.vec
-  %6 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %5 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %6 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.xn = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <8 x i1> [ %6, %vector.ph ], [ %i.xw, %vector.body ]
+  %vec.phi = phi <8 x i1> [ %5, %vector.ph ], [ %i.xw, %vector.body ]
   %vec.phi44 = phi <8 x i1> [ zeroinitializer, %vector.ph ], [ %i.xx, %vector.body ]
   %i.xo = getelementptr inbounds nuw [2 x i8], ptr %i.xn, i64 %index ; 2 uses
   %i.xp = getelementptr inbounds nuw i8, ptr %i.xo, i64 16
@@ -1174,14 +1174,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i1 [ %i.ya, %vec.epilog.iter.check ], [ %.085.lcssa.i, %vector.main.loop.iter.check ]
   %i.yb = and i64 %i.xj, 3
   %n.vec46 = sub nsw i64 %i.xl, %i.yb             ; 2 uses
-  %7 = add nsw i64 %.082.lcssa.i, %n.vec46
-  %8 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %7 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %8 = add nsw i64 %.082.lcssa.i, %n.vec46
   %i.yc = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index51 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next54, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi52 = phi <4 x i1> [ %8, %vec.epilog.ph ], [ %i.yh, %vec.epilog.vector.body ]
+  %vec.phi52 = phi <4 x i1> [ %7, %vec.epilog.ph ], [ %i.yh, %vec.epilog.vector.body ]
   %i.yd = getelementptr inbounds nuw [2 x i8], ptr %i.yc, i64 %index51
   %wide.load53 = load <4 x i16>, ptr %i.yd, align 2, !tbaa !227, !noalias !807 ; 2 uses
   %i.ye = icmp slt <4 x i16> %wide.load53, %broadcast.splat48
@@ -1200,7 +1200,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n55, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int16TypeEsEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlsE_clEs.exit119.i.preheader
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int16TypeEsEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlsE_clEs.exit119.i.preheader: ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %5, %vec.epilog.iter.check ], [ %7, %vec.epilog.middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %6, %vec.epilog.iter.check ], [ %8, %vec.epilog.middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %iter.check ], [ %i.ya, %vec.epilog.iter.check ], [ %i.yk, %vec.epilog.middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int16TypeEsEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlsE_clEs.exit119.i
 
@@ -1603,14 +1603,14 @@ _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusER
 vector.ph:                                        ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader
   %i.ko = and i64 %i.kl, 7
   %n.vec = sub nuw nsw i64 %i.kn, %i.ko           ; 2 uses
-  %3 = add nsw i64 %.082.lcssa.i, %n.vec
-  %4 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %3 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %4 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.kp = getelementptr inbounds nuw [4 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i1> [ %4, %vector.ph ], [ %i.ky, %vector.body ]
+  %vec.phi = phi <4 x i1> [ %3, %vector.ph ], [ %i.ky, %vector.body ]
   %vec.phi43 = phi <4 x i1> [ zeroinitializer, %vector.ph ], [ %i.kz, %vector.body ]
   %i.kq = getelementptr inbounds nuw [4 x i8], ptr %i.kp, i64 %index ; 2 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %i.kq, i64 16
@@ -1637,7 +1637,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader66
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader66: ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader, %middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader ], [ %3, %middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader ], [ %4, %middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i.preheader ], [ %i.lc, %middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int32TypeEiEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUliE_clEi.exit119.i
 
@@ -2040,14 +2040,14 @@ _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusER
 vector.ph:                                        ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader
   %i.gs = and i64 %i.gp, 3
   %n.vec = sub nuw nsw i64 %i.gr, %i.gs           ; 2 uses
-  %3 = add nsw i64 %.082.lcssa.i, %n.vec
-  %4 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.085.lcssa.i, i64 0
+  %3 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.085.lcssa.i, i64 0
+  %4 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.gt = getelementptr inbounds nuw [8 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i1> [ %4, %vector.ph ], [ %i.hc, %vector.body ]
+  %vec.phi = phi <2 x i1> [ %3, %vector.ph ], [ %i.hc, %vector.body ]
   %vec.phi43 = phi <2 x i1> [ zeroinitializer, %vector.ph ], [ %i.hd, %vector.body ]
   %i.gu = getelementptr inbounds nuw [8 x i8], ptr %i.gt, i64 %index ; 2 uses
   %i.gv = getelementptr inbounds nuw i8, ptr %i.gu, i64 16
@@ -2074,7 +2074,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader66
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader66: ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader, %middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader ], [ %3, %middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader ], [ %4, %middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i.preheader ], [ %i.hg, %middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9Int64TypeElEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUllE_clEl.exit119.i
 
@@ -2477,13 +2477,13 @@ vec.epilog.ph78:                                  ; preds = %vector.main.loop.it
   %vec.epilog.resume.val79 = phi i64 [ %n.vec61, %vec.epilog.iter.check75 ], [ 0, %vector.main.loop.iter.check58 ]
   %bc.merge.rdx80 = phi i1 [ %i.ahm, %vec.epilog.iter.check75 ], [ false, %vector.main.loop.iter.check58 ]
   %n.vec81 = and i64 %smax189.i, 268435448        ; 4 uses
-  %3 = shl nuw nsw i64 %n.vec81, 3
-  %4 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %4 = shl nuw nsw i64 %n.vec81, 3
   br label %vec.epilog.vector.body86
 
 vec.epilog.vector.body86:                         ; preds = %vec.epilog.vector.body86, %vec.epilog.ph78
   %index87 = phi i64 [ %vec.epilog.resume.val79, %vec.epilog.ph78 ], [ %index.next89, %vec.epilog.vector.body86 ] ; 2 uses
-  %vec.phi88 = phi <8 x i1> [ %4, %vec.epilog.ph78 ], [ %i.aqk, %vec.epilog.vector.body86 ]
+  %vec.phi88 = phi <8 x i1> [ %3, %vec.epilog.ph78 ], [ %i.aqk, %vec.epilog.vector.body86 ]
   %i.ahn = shl nuw i64 %index87, 3                ; 8 uses
   %i.aho = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %i.ahn ; 8 uses
   %i.ahp = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %i.ahn ; 8 uses
@@ -2728,7 +2728,7 @@ vec.epilog.middle.block90:                        ; preds = %vec.epilog.vector.b
 
 .preheader.i.preheader:                           ; preds = %iter.check74, %vec.epilog.iter.check75, %vec.epilog.middle.block90
   %.081158.i.ph = phi i64 [ 0, %iter.check74 ], [ %n.vec61, %vec.epilog.iter.check75 ], [ %n.vec81, %vec.epilog.middle.block90 ]
-  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %3, %vec.epilog.middle.block90 ]
+  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %4, %vec.epilog.middle.block90 ]
   %.085156.i.ph = phi i1 [ false, %iter.check74 ], [ %i.ahm, %vec.epilog.iter.check75 ], [ %i.aqn, %vec.epilog.middle.block90 ]
   br label %.preheader.i
 
@@ -2756,14 +2756,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.aqs = and i64 %i.aqr, 24
   %n.vec = and i64 %i.aqr, -32                    ; 4 uses
-  %5 = add nsw i64 %.082.lcssa.i, %n.vec
-  %6 = insertelement <16 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %5 = insertelement <16 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %6 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.aqt = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <16 x i1> [ %6, %vector.ph ], [ %i.arc, %vector.body ]
+  %vec.phi = phi <16 x i1> [ %5, %vector.ph ], [ %i.arc, %vector.body ]
   %vec.phi44 = phi <16 x i1> [ zeroinitializer, %vector.ph ], [ %i.ard, %vector.body ]
   %i.aqu = getelementptr inbounds nuw i8, ptr %i.aqt, i64 %index ; 2 uses
   %i.aqv = getelementptr inbounds nuw i8, ptr %i.aqu, i64 16
@@ -2797,14 +2797,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i1 [ %i.arg, %vec.epilog.iter.check ], [ %.085.lcssa.i, %vector.main.loop.iter.check ]
   %i.arh = and i64 %i.aqp, 7
   %n.vec46 = sub nsw i64 %i.aqr, %i.arh           ; 2 uses
-  %7 = add nsw i64 %.082.lcssa.i, %n.vec46
-  %8 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %7 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %8 = add nsw i64 %.082.lcssa.i, %n.vec46
   %i.ari = getelementptr inbounds nuw i8, ptr %.092169.i, i64 %.082.lcssa.i
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index51 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next54, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi52 = phi <8 x i1> [ %8, %vec.epilog.ph ], [ %i.arn, %vec.epilog.vector.body ]
+  %vec.phi52 = phi <8 x i1> [ %7, %vec.epilog.ph ], [ %i.arn, %vec.epilog.vector.body ]
   %i.arj = getelementptr inbounds nuw i8, ptr %i.ari, i64 %index51
   %wide.load53 = load <8 x i8>, ptr %i.arj, align 1, !tbaa !223, !noalias !866 ; 2 uses
   %i.ark = icmp ult <8 x i8> %wide.load53, %broadcast.splat48
@@ -2823,7 +2823,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n55, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9UInt8TypeEhEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlhE_clEh.exit119.i.preheader
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9UInt8TypeEhEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlhE_clEh.exit119.i.preheader: ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %5, %vec.epilog.iter.check ], [ %7, %vec.epilog.middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %6, %vec.epilog.iter.check ], [ %8, %vec.epilog.middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %iter.check ], [ %i.arg, %vec.epilog.iter.check ], [ %i.arq, %vec.epilog.middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_9UInt8TypeEhEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlhE_clEh.exit119.i
 
@@ -3226,13 +3226,13 @@ vec.epilog.ph78:                                  ; preds = %vector.main.loop.it
   %vec.epilog.resume.val79 = phi i64 [ %n.vec61, %vec.epilog.iter.check75 ], [ 0, %vector.main.loop.iter.check58 ]
   %bc.merge.rdx80 = phi i1 [ %i.sc, %vec.epilog.iter.check75 ], [ false, %vector.main.loop.iter.check58 ]
   %n.vec81 = and i64 %smax189.i, 268435448        ; 4 uses
-  %3 = shl nuw nsw i64 %n.vec81, 3
-  %4 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %3 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx80, i64 0
+  %4 = shl nuw nsw i64 %n.vec81, 3
   br label %vec.epilog.vector.body86
 
 vec.epilog.vector.body86:                         ; preds = %vec.epilog.vector.body86, %vec.epilog.ph78
   %index87 = phi i64 [ %vec.epilog.resume.val79, %vec.epilog.ph78 ], [ %index.next89, %vec.epilog.vector.body86 ] ; 2 uses
-  %vec.phi88 = phi <8 x i1> [ %4, %vec.epilog.ph78 ], [ %i.aba, %vec.epilog.vector.body86 ]
+  %vec.phi88 = phi <8 x i1> [ %3, %vec.epilog.ph78 ], [ %i.aba, %vec.epilog.vector.body86 ]
   %i.sd = shl nuw i64 %index87, 3                 ; 8 uses
   %i.se = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %i.sd ; 8 uses
   %i.sf = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %i.sd ; 8 uses
@@ -3477,7 +3477,7 @@ vec.epilog.middle.block90:                        ; preds = %vec.epilog.vector.b
 
 .preheader.i.preheader:                           ; preds = %iter.check74, %vec.epilog.iter.check75, %vec.epilog.middle.block90
   %.081158.i.ph = phi i64 [ 0, %iter.check74 ], [ %n.vec61, %vec.epilog.iter.check75 ], [ %n.vec81, %vec.epilog.middle.block90 ]
-  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %3, %vec.epilog.middle.block90 ]
+  %.082157.i.ph = phi i64 [ 0, %iter.check74 ], [ %i.ad, %vec.epilog.iter.check75 ], [ %4, %vec.epilog.middle.block90 ]
   %.085156.i.ph = phi i1 [ false, %iter.check74 ], [ %i.sc, %vec.epilog.iter.check75 ], [ %i.abd, %vec.epilog.middle.block90 ]
   br label %.preheader.i
 
@@ -3505,14 +3505,14 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.abi = and i64 %i.abh, 12
   %n.vec = and i64 %i.abh, -16                    ; 4 uses
-  %5 = add nsw i64 %.082.lcssa.i, %n.vec
-  %6 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %5 = insertelement <8 x i1> <i1 poison, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %6 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.abj = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <8 x i1> [ %6, %vector.ph ], [ %i.abs, %vector.body ]
+  %vec.phi = phi <8 x i1> [ %5, %vector.ph ], [ %i.abs, %vector.body ]
   %vec.phi44 = phi <8 x i1> [ zeroinitializer, %vector.ph ], [ %i.abt, %vector.body ]
   %i.abk = getelementptr inbounds nuw [2 x i8], ptr %i.abj, i64 %index ; 2 uses
   %i.abl = getelementptr inbounds nuw i8, ptr %i.abk, i64 16
@@ -3546,14 +3546,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i1 [ %i.abw, %vec.epilog.iter.check ], [ %.085.lcssa.i, %vector.main.loop.iter.check ]
   %i.abx = and i64 %i.abf, 3
   %n.vec46 = sub nsw i64 %i.abh, %i.abx           ; 2 uses
-  %7 = add nsw i64 %.082.lcssa.i, %n.vec46
-  %8 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %7 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %bc.merge.rdx, i64 0
+  %8 = add nsw i64 %.082.lcssa.i, %n.vec46
   %i.aby = getelementptr inbounds nuw [2 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index51 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next54, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi52 = phi <4 x i1> [ %8, %vec.epilog.ph ], [ %i.acd, %vec.epilog.vector.body ]
+  %vec.phi52 = phi <4 x i1> [ %7, %vec.epilog.ph ], [ %i.acd, %vec.epilog.vector.body ]
   %i.abz = getelementptr inbounds nuw [2 x i8], ptr %i.aby, i64 %index51
   %wide.load53 = load <4 x i16>, ptr %i.abz, align 2, !tbaa !227, !noalias !887 ; 2 uses
   %i.aca = icmp ult <4 x i16> %wide.load53, %broadcast.splat48
@@ -3572,7 +3572,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n55, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt16TypeEtEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUltE_clEt.exit119.i.preheader
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt16TypeEtEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUltE_clEt.exit119.i.preheader: ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %5, %vec.epilog.iter.check ], [ %7, %vec.epilog.middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %iter.check ], [ %6, %vec.epilog.iter.check ], [ %8, %vec.epilog.middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %iter.check ], [ %i.abw, %vec.epilog.iter.check ], [ %i.acg, %vec.epilog.middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt16TypeEtEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUltE_clEt.exit119.i
 
@@ -3975,14 +3975,14 @@ _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6Status
 vector.ph:                                        ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader
   %i.ko = and i64 %i.kl, 7
   %n.vec = sub nuw nsw i64 %i.kn, %i.ko           ; 2 uses
-  %3 = add nsw i64 %.082.lcssa.i, %n.vec
-  %4 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %3 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %.085.lcssa.i, i64 0
+  %4 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.kp = getelementptr inbounds nuw [4 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <4 x i1> [ %4, %vector.ph ], [ %i.ky, %vector.body ]
+  %vec.phi = phi <4 x i1> [ %3, %vector.ph ], [ %i.ky, %vector.body ]
   %vec.phi43 = phi <4 x i1> [ zeroinitializer, %vector.ph ], [ %i.kz, %vector.body ]
   %i.kq = getelementptr inbounds nuw [4 x i8], ptr %i.kp, i64 %index ; 2 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %i.kq, i64 16
@@ -4009,7 +4009,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader66
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader66: ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader, %middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader ], [ %3, %middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader ], [ %4, %middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i.preheader ], [ %i.lc, %middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt32TypeEjEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUljE_clEj.exit119.i
 
@@ -4412,14 +4412,14 @@ _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6Status
 vector.ph:                                        ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader
   %i.ag = and i64 %i.ad, 3
   %n.vec = sub nuw nsw i64 %i.af, %i.ag           ; 2 uses
-  %3 = add nsw i64 %.082.lcssa.i, %n.vec
-  %4 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.085.lcssa.i, i64 0
+  %3 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.085.lcssa.i, i64 0
+  %4 = add nsw i64 %.082.lcssa.i, %n.vec
   %i.ah = getelementptr inbounds nuw [8 x i8], ptr %.092169.i, i64 %.082.lcssa.i
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i1> [ %4, %vector.ph ], [ %i.aq, %vector.body ]
+  %vec.phi = phi <2 x i1> [ %3, %vector.ph ], [ %i.aq, %vector.body ]
   %vec.phi43 = phi <2 x i1> [ zeroinitializer, %vector.ph ], [ %i.ar, %vector.body ]
   %i.ai = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %index ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
@@ -4446,7 +4446,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %.loopexit.i, label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader47
 
 _ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader47: ; preds = %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader, %middle.block
-  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader ], [ %3, %middle.block ]
+  %.284162.i.ph = phi i64 [ %.082.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader ], [ %4, %middle.block ]
   %.287161.i.ph = phi i1 [ %.085.lcssa.i, %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i.preheader ], [ %i.au, %middle.block ]
   br label %_ZZN5arrow8internal12_GLOBAL__N_115IntegersInRangeINS_10UInt64TypeEmEENS_6StatusERKNS_9ArraySpanET0_S8_ENKUlmE_clEm.exit119.i
 

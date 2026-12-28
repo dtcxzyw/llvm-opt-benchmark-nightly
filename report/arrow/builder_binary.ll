@@ -205,13 +205,13 @@ vector.ph:                                        ; preds = %"_ZZN5arrow17Binary
   %i.u = icmp eq i16 %i.t, 0
   %i.v = select i1 %i.u, i64 4, i64 %i.s
   %n.vec = sub nsw i64 %i.q, %i.v                 ; 3 uses
-  %8 = add i64 %.lcssa5962, %n.vec
-  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.0, i64 0
+  %8 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.0, i64 0
+  %9 = add i64 %.lcssa5962, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %9, %vector.ph ], [ %i.as, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %8, %vector.ph ], [ %i.as, %vector.body ]
   %vec.phi80 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.at, %vector.body ]
   %i.w = add i64 %.lcssa5962, %index              ; 4 uses
   %i.x = getelementptr inbounds [16 x i8], ptr %i.h, i64 %i.w
@@ -247,7 +247,7 @@ middle.block:                                     ; preds = %vector.body
   br label %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader82"
 
 "_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader82": ; preds = %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader", %middle.block
-  %.ph = phi i64 [ %.lcssa5962, %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader" ], [ %8, %middle.block ]
+  %.ph = phi i64 [ %.lcssa5962, %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader" ], [ %9, %middle.block ]
   %.5.ph = phi i64 [ %.0, %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader" ], [ %i.av, %middle.block ]
   %.02213.i.ph = phi i64 [ 0, %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i.preheader" ], [ %n.vec, %middle.block ]
   br label %"_ZZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanEllENK3$_0clEv.exit.i"

@@ -203,11 +203,11 @@ vector.main.loop.iter.check405:                   ; preds = %vector.memcheck393
 vector.ph407:                                     ; preds = %vector.main.loop.iter.check405
   %i.gr = and i64 %i.fa, 12
   %n.vec408 = and i64 %i.fa, -16                  ; 4 uses
-  %14 = add nsw i64 %n.vec408, %i.ez              ; 2 uses
-  %15 = add i32 %i.ak, 1
+  %14 = add i32 %i.ak, 1
+  %15 = add nsw i64 %n.vec408, %i.ez              ; 2 uses
   %broadcast.splatinsert409 = insertelement <4 x i32> poison, i32 %i.ey, i64 0
   %broadcast.splat410 = shufflevector <4 x i32> %broadcast.splatinsert409, <4 x i32> poison, <4 x i32> zeroinitializer ; 4 uses
-  %broadcast.splatinsert411 = insertelement <4 x i32> poison, i32 %15, i64 0
+  %broadcast.splatinsert411 = insertelement <4 x i32> poison, i32 %14, i64 0
   %broadcast.splat412 = shufflevector <4 x i32> %broadcast.splatinsert411, <4 x i32> poison, <4 x i32> zeroinitializer
   %induction413 = add <4 x i32> %broadcast.splat412, <i32 0, i32 1, i32 2, i32 3>
   br label %vector.body414
@@ -266,7 +266,7 @@ vec.epilog.iter.check433:                         ; preds = %middle.block430
 
 vec.epilog.ph436:                                 ; preds = %vector.main.loop.iter.check405, %vec.epilog.iter.check433
   %vec.epilog.resume.val437 = phi i64 [ %n.vec408, %vec.epilog.iter.check433 ], [ 0, %vector.main.loop.iter.check405 ]
-  %bc.resume.val438 = phi i64 [ %14, %vec.epilog.iter.check433 ], [ %i.ez, %vector.main.loop.iter.check405 ]
+  %bc.resume.val438 = phi i64 [ %15, %vec.epilog.iter.check433 ], [ %i.ez, %vector.main.loop.iter.check405 ]
   %n.vec439 = and i64 %i.fa, -4                   ; 3 uses
   %i.hk = add nsw i64 %n.vec439, %i.ez
   %broadcast.splatinsert440 = insertelement <4 x i32> poison, i32 %i.ey, i64 0
@@ -300,7 +300,7 @@ vec.epilog.middle.block452:                       ; preds = %vec.epilog.vector.b
   br i1 %cmp.n453, label %._crit_edge297, label %vec.epilog.scalar.ph434.preheader
 
 vec.epilog.scalar.ph434.preheader:                ; preds = %iter.check432, %vector.scevcheck370, %vector.memcheck393, %vec.epilog.iter.check433, %vec.epilog.middle.block452
-  %indvars.iv313.ph = phi i64 [ %i.ez, %iter.check432 ], [ %i.ez, %vector.scevcheck370 ], [ %i.ez, %vector.memcheck393 ], [ %14, %vec.epilog.iter.check433 ], [ %i.hk, %vec.epilog.middle.block452 ] ; 4 uses
+  %indvars.iv313.ph = phi i64 [ %i.ez, %iter.check432 ], [ %i.ez, %vector.scevcheck370 ], [ %i.ez, %vector.memcheck393 ], [ %15, %vec.epilog.iter.check433 ], [ %i.hk, %vec.epilog.middle.block452 ] ; 4 uses
   %i.ht = sub i64 %wide.trip.count316, %indvars.iv313.ph
   %xtraiter455 = and i64 %i.ht, 3                 ; 2 uses
   %lcmp.mod456.not = icmp eq i64 %xtraiter455, 0

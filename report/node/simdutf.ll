@@ -205,14 +205,14 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph59.preheader
   %n.vec = and i64 %i.k, -4                       ; 3 uses
-  %3 = add i64 %.138.lcssa, %n.vec
-  %4 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.1.lcssa, i64 0
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.1.lcssa, i64 0
+  %4 = add i64 %.138.lcssa, %n.vec
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 %.138.lcssa
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %4, %vector.ph ], [ %i.s, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %3, %vector.ph ], [ %i.s, %vector.body ]
   %vec.phi75 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.t, %vector.body ]
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 %index ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 2
@@ -236,7 +236,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph59.preheader77:                             ; preds = %.lr.ph59.preheader, %middle.block
   %.258.ph = phi i64 [ %.1.lcssa, %.lr.ph59.preheader ], [ %i.v, %middle.block ]
-  %.23957.ph = phi i64 [ %.138.lcssa, %.lr.ph59.preheader ], [ %3, %middle.block ]
+  %.23957.ph = phi i64 [ %.138.lcssa, %.lr.ph59.preheader ], [ %4, %middle.block ]
   br label %.lr.ph59
 
 .lr.ph53:                                         ; preds = %.preheader45, %.lr.ph53
@@ -639,13 +639,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.bc, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec59 = and i64 %i.aa, -8                    ; 4 uses
-  %4 = getelementptr i8, ptr %.043.lcssa.i32, i64 %n.vec59 ; 2 uses
-  %5 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %4 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %5 = getelementptr i8, ptr %.043.lcssa.i32, i64 %n.vec59 ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index60 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next64, %vec.epilog.vector.body ] ; 3 uses
-  %vec.phi61 = phi <8 x i32> [ %5, %vec.epilog.ph ], [ %i.bf, %vec.epilog.vector.body ]
+  %vec.phi61 = phi <8 x i32> [ %4, %vec.epilog.ph ], [ %i.bf, %vec.epilog.vector.body ]
   %next.gep62 = getelementptr i8, ptr %.043.lcssa.i32, i64 %index60
   %i.bd = getelementptr inbounds nuw [2 x i8], ptr %.sroa.031.2.i33, i64 %index60
   %wide.load63 = load <8 x i16>, ptr %i.bd, align 2, !alias.scope !1094 ; 2 uses
@@ -664,7 +664,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .preheader.i.preheader:                           ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.023.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.bc, %vec.epilog.iter.check ], [ %i.bi, %vec.epilog.middle.block ] ; 2 uses
-  %.01722.i.ph = phi ptr [ %.043.lcssa.i32, %iter.check ], [ %.043.lcssa.i32, %vector.memcheck ], [ %i.ah, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ] ; 2 uses
+  %.01722.i.ph = phi ptr [ %.043.lcssa.i32, %iter.check ], [ %.043.lcssa.i32, %vector.memcheck ], [ %i.ah, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ] ; 2 uses
   %.01821.i.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec59, %vec.epilog.middle.block ] ; 3 uses
   %i.bj = sub i64 %2, %i.z
   %xtraiter = and i64 %i.bj, 3                    ; 2 uses
@@ -740,7 +740,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .loopexit:                                        ; preds = %.preheader.i.prol.loopexit, %.preheader.i, %vec.epilog.middle.block, %middle.block
   %.lcssa46 = phi i32 [ %i.bi, %vec.epilog.middle.block ], [ %i.bc, %middle.block ], [ %.lcssa69.unr, %.preheader.i.prol.loopexit ], [ %i.cs, %.preheader.i ]
-  %.lcssa = phi ptr [ %4, %vec.epilog.middle.block ], [ %i.ah, %middle.block ], [ %.lcssa68.unr, %.preheader.i.prol.loopexit ], [ %i.cu, %.preheader.i ]
+  %.lcssa = phi ptr [ %5, %vec.epilog.middle.block ], [ %i.ah, %middle.block ], [ %.lcssa68.unr, %.preheader.i.prol.loopexit ], [ %i.cu, %.preheader.i ]
   %.not.i = icmp samesign ult i32 %.lcssa46, 256
   br i1 %.not.i, label %_ZN7simdutf6scalar12_GLOBAL__N_115utf16_to_latin17convertILNS_10endiannessE0EEEmPKDsmPc.exit, label %_ZN7simdutf7haswell12_GLOBAL__N_128avx2_convert_utf16_to_latin1ILNS_10endiannessE0EEESt4pairIPKDsPcES6_mS7_.exit.thread
 
@@ -894,13 +894,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.bj, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec59 = and i64 %i.ad, -8                    ; 4 uses
-  %4 = getelementptr i8, ptr %.043.lcssa.i32, i64 %n.vec59 ; 2 uses
-  %5 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %4 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %5 = getelementptr i8, ptr %.043.lcssa.i32, i64 %n.vec59 ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index60 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next64, %vec.epilog.vector.body ] ; 3 uses
-  %vec.phi61 = phi <8 x i32> [ %5, %vec.epilog.ph ], [ %i.bn, %vec.epilog.vector.body ]
+  %vec.phi61 = phi <8 x i32> [ %4, %vec.epilog.ph ], [ %i.bn, %vec.epilog.vector.body ]
   %next.gep62 = getelementptr i8, ptr %.043.lcssa.i32, i64 %index60
   %i.bk = getelementptr inbounds nuw [2 x i8], ptr %.sroa.031.2.i33, i64 %index60
   %wide.load63 = load <8 x i16>, ptr %i.bk, align 2, !alias.scope !1104
@@ -920,7 +920,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .preheader.i.preheader:                           ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.023.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.bj, %vec.epilog.iter.check ], [ %i.bq, %vec.epilog.middle.block ] ; 2 uses
-  %.01722.i.ph = phi ptr [ %.043.lcssa.i32, %iter.check ], [ %.043.lcssa.i32, %vector.memcheck ], [ %i.ak, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ] ; 2 uses
+  %.01722.i.ph = phi ptr [ %.043.lcssa.i32, %iter.check ], [ %.043.lcssa.i32, %vector.memcheck ], [ %i.ak, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ] ; 2 uses
   %.01821.i.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec59, %vec.epilog.middle.block ] ; 3 uses
   %i.br = sub i64 %2, %i.ac
   %xtraiter = and i64 %i.br, 3                    ; 2 uses
@@ -1001,7 +1001,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .loopexit:                                        ; preds = %.preheader.i.prol.loopexit, %.preheader.i, %vec.epilog.middle.block, %middle.block
   %.lcssa46 = phi i32 [ %i.bq, %vec.epilog.middle.block ], [ %i.bj, %middle.block ], [ %.lcssa69.unr, %.preheader.i.prol.loopexit ], [ %i.df, %.preheader.i ]
-  %.lcssa = phi ptr [ %4, %vec.epilog.middle.block ], [ %i.ak, %middle.block ], [ %.lcssa68.unr, %.preheader.i.prol.loopexit ], [ %i.dh, %.preheader.i ]
+  %.lcssa = phi ptr [ %5, %vec.epilog.middle.block ], [ %i.ak, %middle.block ], [ %.lcssa68.unr, %.preheader.i.prol.loopexit ], [ %i.dh, %.preheader.i ]
   %.not.i = icmp samesign ult i32 %.lcssa46, 256
   br i1 %.not.i, label %_ZN7simdutf6scalar12_GLOBAL__N_115utf16_to_latin17convertILNS_10endiannessE1EEEmPKDsmPc.exit, label %_ZN7simdutf7haswell12_GLOBAL__N_128avx2_convert_utf16_to_latin1ILNS_10endiannessE1EEESt4pairIPKDsPcES6_mS7_.exit.thread
 
@@ -1404,13 +1404,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.bj, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec25 = and i64 %i.ad, -8                    ; 4 uses
-  %4 = getelementptr i8, ptr %.043.lcssa.i32.i, i64 %n.vec25 ; 2 uses
-  %5 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %4 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %5 = getelementptr i8, ptr %.043.lcssa.i32.i, i64 %n.vec25 ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index26 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next30, %vec.epilog.vector.body ] ; 3 uses
-  %vec.phi27 = phi <8 x i32> [ %5, %vec.epilog.ph ], [ %i.bn, %vec.epilog.vector.body ]
+  %vec.phi27 = phi <8 x i32> [ %4, %vec.epilog.ph ], [ %i.bn, %vec.epilog.vector.body ]
   %next.gep28 = getelementptr i8, ptr %.043.lcssa.i32.i, i64 %index26
   %i.bk = getelementptr inbounds nuw [2 x i8], ptr %.sroa.031.2.i33.i, i64 %index26
   %wide.load29 = load <8 x i16>, ptr %i.bk, align 2, !alias.scope !1124
@@ -1430,7 +1430,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .preheader.i.i.preheader:                         ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.023.i.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.bj, %vec.epilog.iter.check ], [ %i.bq, %vec.epilog.middle.block ] ; 2 uses
-  %.01722.i.i.ph = phi ptr [ %.043.lcssa.i32.i, %iter.check ], [ %.043.lcssa.i32.i, %vector.memcheck ], [ %i.ak, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ] ; 2 uses
+  %.01722.i.i.ph = phi ptr [ %.043.lcssa.i32.i, %iter.check ], [ %.043.lcssa.i32.i, %vector.memcheck ], [ %i.ak, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ] ; 2 uses
   %.01821.i.i.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec25, %vec.epilog.middle.block ] ; 3 uses
   %i.br = sub i64 %2, %i.ac
   %xtraiter = and i64 %i.br, 3                    ; 2 uses
@@ -1511,7 +1511,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .loopexit:                                        ; preds = %.preheader.i.i.prol.loopexit, %.preheader.i.i, %vec.epilog.middle.block, %middle.block
   %.lcssa12 = phi i32 [ %i.bq, %vec.epilog.middle.block ], [ %i.bj, %middle.block ], [ %.lcssa35.unr, %.preheader.i.i.prol.loopexit ], [ %i.df, %.preheader.i.i ]
-  %.lcssa = phi ptr [ %4, %vec.epilog.middle.block ], [ %i.ak, %middle.block ], [ %.lcssa34.unr, %.preheader.i.i.prol.loopexit ], [ %i.dh, %.preheader.i.i ]
+  %.lcssa = phi ptr [ %5, %vec.epilog.middle.block ], [ %i.ak, %middle.block ], [ %.lcssa34.unr, %.preheader.i.i.prol.loopexit ], [ %i.dh, %.preheader.i.i ]
   %.not.i.i = icmp samesign ult i32 %.lcssa12, 256
   br i1 %.not.i.i, label %_ZN7simdutf6scalar12_GLOBAL__N_115utf16_to_latin17convertILNS_10endiannessE1EEEmPKDsmPc.exit.i, label %_ZNK7simdutf7haswell14implementation25convert_utf16be_to_latin1EPKDsmPc.exit
 
@@ -1658,13 +1658,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.bc, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec25 = and i64 %i.aa, -8                    ; 4 uses
-  %4 = getelementptr i8, ptr %.043.lcssa.i32.i, i64 %n.vec25 ; 2 uses
-  %5 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %4 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %5 = getelementptr i8, ptr %.043.lcssa.i32.i, i64 %n.vec25 ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index26 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next30, %vec.epilog.vector.body ] ; 3 uses
-  %vec.phi27 = phi <8 x i32> [ %5, %vec.epilog.ph ], [ %i.bf, %vec.epilog.vector.body ]
+  %vec.phi27 = phi <8 x i32> [ %4, %vec.epilog.ph ], [ %i.bf, %vec.epilog.vector.body ]
   %next.gep28 = getelementptr i8, ptr %.043.lcssa.i32.i, i64 %index26
   %i.bd = getelementptr inbounds nuw [2 x i8], ptr %.sroa.031.2.i33.i, i64 %index26
   %wide.load29 = load <8 x i16>, ptr %i.bd, align 2, !alias.scope !1134 ; 2 uses
@@ -1683,7 +1683,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .preheader.i.i.preheader:                         ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.023.i.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.bc, %vec.epilog.iter.check ], [ %i.bi, %vec.epilog.middle.block ] ; 2 uses
-  %.01722.i.i.ph = phi ptr [ %.043.lcssa.i32.i, %iter.check ], [ %.043.lcssa.i32.i, %vector.memcheck ], [ %i.ah, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ] ; 2 uses
+  %.01722.i.i.ph = phi ptr [ %.043.lcssa.i32.i, %iter.check ], [ %.043.lcssa.i32.i, %vector.memcheck ], [ %i.ah, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ] ; 2 uses
   %.01821.i.i.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec25, %vec.epilog.middle.block ] ; 3 uses
   %i.bj = sub i64 %2, %i.z
   %xtraiter = and i64 %i.bj, 3                    ; 2 uses
@@ -1759,7 +1759,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .loopexit:                                        ; preds = %.preheader.i.i.prol.loopexit, %.preheader.i.i, %vec.epilog.middle.block, %middle.block
   %.lcssa12 = phi i32 [ %i.bi, %vec.epilog.middle.block ], [ %i.bc, %middle.block ], [ %.lcssa35.unr, %.preheader.i.i.prol.loopexit ], [ %i.cs, %.preheader.i.i ]
-  %.lcssa = phi ptr [ %4, %vec.epilog.middle.block ], [ %i.ah, %middle.block ], [ %.lcssa34.unr, %.preheader.i.i.prol.loopexit ], [ %i.cu, %.preheader.i.i ]
+  %.lcssa = phi ptr [ %5, %vec.epilog.middle.block ], [ %i.ah, %middle.block ], [ %.lcssa34.unr, %.preheader.i.i.prol.loopexit ], [ %i.cu, %.preheader.i.i ]
   %.not.i.i = icmp samesign ult i32 %.lcssa12, 256
   br i1 %.not.i.i, label %_ZN7simdutf6scalar12_GLOBAL__N_115utf16_to_latin17convertILNS_10endiannessE0EEEmPKDsmPc.exit.i, label %_ZNK7simdutf7haswell14implementation25convert_utf16le_to_latin1EPKDsmPc.exit
 
@@ -2162,13 +2162,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.bn, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec61 = and i64 %i.am, -4                    ; 4 uses
-  %4 = getelementptr i8, ptr %.077.lcssa.i33, i64 %n.vec61 ; 2 uses
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %5 = getelementptr i8, ptr %.077.lcssa.i33, i64 %n.vec61 ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index62 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next66, %vec.epilog.vector.body ] ; 3 uses
-  %vec.phi63 = phi <4 x i32> [ %5, %vec.epilog.ph ], [ %i.bq, %vec.epilog.vector.body ]
+  %vec.phi63 = phi <4 x i32> [ %4, %vec.epilog.ph ], [ %i.bq, %vec.epilog.vector.body ]
   %next.gep64 = getelementptr i8, ptr %.077.lcssa.i33, i64 %index62
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr %.sroa.053.2.i34, i64 %index62
   %wide.load65 = load <4 x i32>, ptr %i.bo, align 4, !alias.scope !1162
@@ -2188,7 +2188,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 .lr.ph.i23.preheader:                             ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.019.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.bn, %vec.epilog.iter.check ], [ %i.bt, %vec.epilog.middle.block ] ; 2 uses
   %.01418.i.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec61, %vec.epilog.middle.block ] ; 3 uses
-  %.01517.i.ph = phi ptr [ %.077.lcssa.i33, %iter.check ], [ %.077.lcssa.i33, %vector.memcheck ], [ %i.as, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ] ; 2 uses
+  %.01517.i.ph = phi ptr [ %.077.lcssa.i33, %iter.check ], [ %.077.lcssa.i33, %vector.memcheck ], [ %i.as, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ] ; 2 uses
   %i.bu = sub i64 %2, %i.al
   %xtraiter = and i64 %i.bu, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -2263,7 +2263,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i23.prol.loopexit, %.lr.ph.i23, %vec.epilog.middle.block, %middle.block
   %.lcssa48 = phi i32 [ %i.bt, %vec.epilog.middle.block ], [ %i.bn, %middle.block ], [ %.lcssa71.unr, %.lr.ph.i23.prol.loopexit ], [ %i.cy, %.lr.ph.i23 ]
-  %.lcssa = phi ptr [ %4, %vec.epilog.middle.block ], [ %i.as, %middle.block ], [ %.lcssa70.unr, %.lr.ph.i23.prol.loopexit ], [ %i.da, %.lr.ph.i23 ]
+  %.lcssa = phi ptr [ %5, %vec.epilog.middle.block ], [ %i.as, %middle.block ], [ %.lcssa70.unr, %.lr.ph.i23.prol.loopexit ], [ %i.da, %.lr.ph.i23 ]
   %i.dc = icmp ult i32 %.lcssa48, 256
   br i1 %i.dc, label %_ZN7simdutf6scalar12_GLOBAL__N_115utf32_to_latin17convertEPKDimPc.exit, label %_ZN7simdutf7haswell12_GLOBAL__N_128avx2_convert_utf32_to_latin1EPKDimPc.exit.thread
 
@@ -2666,13 +2666,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i32 [ %i.bn, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec27 = and i64 %i.am, -4                    ; 4 uses
-  %4 = getelementptr i8, ptr %.077.lcssa.i33.i, i64 %n.vec27 ; 2 uses
-  %5 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %5 = getelementptr i8, ptr %.077.lcssa.i33.i, i64 %n.vec27 ; 2 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index28 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next32, %vec.epilog.vector.body ] ; 3 uses
-  %vec.phi29 = phi <4 x i32> [ %5, %vec.epilog.ph ], [ %i.bq, %vec.epilog.vector.body ]
+  %vec.phi29 = phi <4 x i32> [ %4, %vec.epilog.ph ], [ %i.bq, %vec.epilog.vector.body ]
   %next.gep30 = getelementptr i8, ptr %.077.lcssa.i33.i, i64 %index28
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr %.sroa.053.2.i34.i, i64 %index28
   %wide.load31 = load <4 x i32>, ptr %i.bo, align 4, !alias.scope !1177
@@ -2692,7 +2692,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 .lr.ph.i23.i.preheader:                           ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.019.i.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.bn, %vec.epilog.iter.check ], [ %i.bt, %vec.epilog.middle.block ] ; 2 uses
   %.01418.i.i.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec27, %vec.epilog.middle.block ] ; 3 uses
-  %.01517.i.i.ph = phi ptr [ %.077.lcssa.i33.i, %iter.check ], [ %.077.lcssa.i33.i, %vector.memcheck ], [ %i.as, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ] ; 2 uses
+  %.01517.i.i.ph = phi ptr [ %.077.lcssa.i33.i, %iter.check ], [ %.077.lcssa.i33.i, %vector.memcheck ], [ %i.as, %vec.epilog.iter.check ], [ %5, %vec.epilog.middle.block ] ; 2 uses
   %i.bu = sub i64 %2, %i.al
   %xtraiter = and i64 %i.bu, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -2767,7 +2767,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 ._crit_edge.i.i:                                  ; preds = %.lr.ph.i23.i.prol.loopexit, %.lr.ph.i23.i, %vec.epilog.middle.block, %middle.block
   %.lcssa14 = phi i32 [ %i.bt, %vec.epilog.middle.block ], [ %i.bn, %middle.block ], [ %.lcssa37.unr, %.lr.ph.i23.i.prol.loopexit ], [ %i.cy, %.lr.ph.i23.i ]
-  %.lcssa = phi ptr [ %4, %vec.epilog.middle.block ], [ %i.as, %middle.block ], [ %.lcssa36.unr, %.lr.ph.i23.i.prol.loopexit ], [ %i.da, %.lr.ph.i23.i ]
+  %.lcssa = phi ptr [ %5, %vec.epilog.middle.block ], [ %i.as, %middle.block ], [ %.lcssa36.unr, %.lr.ph.i23.i.prol.loopexit ], [ %i.da, %.lr.ph.i23.i ]
   %i.dc = icmp ult i32 %.lcssa14, 256
   br i1 %i.dc, label %_ZN7simdutf6scalar12_GLOBAL__N_115utf32_to_latin17convertEPKDimPc.exit.i, label %_ZNK7simdutf7haswell14implementation23convert_utf32_to_latin1EPKDimPc.exit
 

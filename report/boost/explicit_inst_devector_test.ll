@@ -204,15 +204,15 @@ vector.memcheck52:                                ; preds = %.lr.ph.i.preheader.
 
 vector.ph53:                                      ; preds = %vector.memcheck52
   %n.vec54 = and i64 %i.cs, 9223372036854775800   ; 3 uses
-  %2 = shl i64 %n.vec54, 2                        ; 2 uses
-  %3 = getelementptr i8, ptr %i.cn, i64 %2
-  %i.ct = getelementptr i8, ptr %i.co, i64 %2
-  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, i64 0
+  %2 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, i64 0
+  %3 = shl i64 %n.vec54, 2                        ; 2 uses
+  %i.ct = getelementptr i8, ptr %i.cn, i64 %3
+  %4 = getelementptr i8, ptr %i.co, i64 %3
   br label %vector.body55
 
 vector.body55:                                    ; preds = %vector.body55, %vector.ph53
   %index56 = phi i64 [ 0, %vector.ph53 ], [ %index.next62, %vector.body55 ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %4, %vector.ph53 ], [ %i.cx, %vector.body55 ]
+  %vec.phi = phi <4 x i32> [ %2, %vector.ph53 ], [ %i.cx, %vector.body55 ]
   %vec.phi57 = phi <4 x i32> [ zeroinitializer, %vector.ph53 ], [ %i.cy, %vector.body55 ]
   %i.cu = shl i64 %index56, 2                     ; 2 uses
   %next.gep58 = getelementptr i8, ptr %i.cn, i64 %i.cu ; 2 uses
@@ -238,8 +238,8 @@ middle.block63:                                   ; preds = %vector.body55
 
 .lr.ph.i.i10.preheader:                           ; preds = %vector.memcheck52, %.lr.ph.i.preheader.i, %middle.block63
   %.ph = phi i32 [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, %vector.memcheck52 ], [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, %.lr.ph.i.preheader.i ], [ %i.da, %middle.block63 ]
-  %.018.i.i.ph = phi ptr [ %i.cn, %vector.memcheck52 ], [ %i.cn, %.lr.ph.i.preheader.i ], [ %3, %middle.block63 ]
-  %.01517.i.i.ph = phi ptr [ %i.co, %vector.memcheck52 ], [ %i.co, %.lr.ph.i.preheader.i ], [ %i.ct, %middle.block63 ]
+  %.018.i.i.ph = phi ptr [ %i.cn, %vector.memcheck52 ], [ %i.cn, %.lr.ph.i.preheader.i ], [ %i.ct, %middle.block63 ]
+  %.01517.i.i.ph = phi ptr [ %i.co, %vector.memcheck52 ], [ %i.co, %.lr.ph.i.preheader.i ], [ %4, %middle.block63 ]
   br label %.lr.ph.i.i10
 
 .lr.ph.i.i10:                                     ; preds = %.lr.ph.i.i10.preheader, %.lr.ph.i.i10
@@ -642,15 +642,15 @@ vector.memcheck41:                                ; preds = %.lr.ph.i.preheader.
 
 vector.ph42:                                      ; preds = %vector.memcheck41
   %n.vec43 = and i64 %i.cf, 9223372036854775800   ; 3 uses
-  %4 = shl i64 %n.vec43, 2                        ; 2 uses
-  %5 = getelementptr i8, ptr %1, i64 %4
-  %i.cj = getelementptr i8, ptr %i.cb, i64 %4
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, i64 0
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, i64 0
+  %5 = shl i64 %n.vec43, 2                        ; 2 uses
+  %i.cj = getelementptr i8, ptr %1, i64 %5
+  %6 = getelementptr i8, ptr %i.cb, i64 %5
   br label %vector.body44
 
 vector.body44:                                    ; preds = %vector.body44, %vector.ph42
   %index45 = phi i64 [ 0, %vector.ph42 ], [ %index.next51, %vector.body44 ] ; 2 uses
-  %vec.phi = phi <4 x i32> [ %6, %vector.ph42 ], [ %i.cn, %vector.body44 ]
+  %vec.phi = phi <4 x i32> [ %4, %vector.ph42 ], [ %i.cn, %vector.body44 ]
   %vec.phi46 = phi <4 x i32> [ zeroinitializer, %vector.ph42 ], [ %i.co, %vector.body44 ]
   %i.ck = shl i64 %index45, 2                     ; 2 uses
   %next.gep47 = getelementptr i8, ptr %1, i64 %i.ck ; 2 uses
@@ -676,8 +676,8 @@ middle.block52:                                   ; preds = %vector.body44
 
 .lr.ph.i.i7.preheader:                            ; preds = %vector.memcheck41, %.lr.ph.i.preheader.i, %middle.block52
   %.ph = phi i32 [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, %vector.memcheck41 ], [ %_ZN5boost9container4test24movable_and_copyable_int5countE.promoted.i, %.lr.ph.i.preheader.i ], [ %i.cq, %middle.block52 ]
-  %.018.i.i.ph = phi ptr [ %1, %vector.memcheck41 ], [ %1, %.lr.ph.i.preheader.i ], [ %5, %middle.block52 ]
-  %.01517.i.i.ph = phi ptr [ %i.cb, %vector.memcheck41 ], [ %i.cb, %.lr.ph.i.preheader.i ], [ %i.cj, %middle.block52 ]
+  %.018.i.i.ph = phi ptr [ %1, %vector.memcheck41 ], [ %1, %.lr.ph.i.preheader.i ], [ %i.cj, %middle.block52 ]
+  %.01517.i.i.ph = phi ptr [ %i.cb, %vector.memcheck41 ], [ %i.cb, %.lr.ph.i.preheader.i ], [ %6, %middle.block52 ]
   br label %.lr.ph.i.i7
 
 .lr.ph.i.i7:                                      ; preds = %.lr.ph.i.i7.preheader, %.lr.ph.i.i7
@@ -954,10 +954,10 @@ vector.memcheck62:                                ; preds = %.lr.ph.i.preheader.
 
 vector.ph66:                                      ; preds = %vector.memcheck62
   %n.vec67 = and i64 %i.a, 65528                  ; 4 uses
+  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.pre.i18, i64 0
   %i.cc = shl nuw nsw i64 %n.vec67, 2
   %i.cd = getelementptr i8, ptr %i.ca, i64 %i.cc
   %i.ce = sub i64 %2, %n.vec67
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.pre.i18, i64 0
   %i.cf = load i32, ptr %1, align 4, !tbaa !66, !alias.scope !131
   %broadcast.splatinsert72 = insertelement <4 x i32> poison, i32 %i.cf, i64 0
   %broadcast.splat73 = shufflevector <4 x i32> %broadcast.splatinsert72, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -1360,10 +1360,10 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.prehea
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %2, -8                         ; 3 uses
+  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.pre68, i64 0
   %i.ba = and i64 %2, 7
   %i.bb = shl i64 %n.vec, 2
   %i.bc = getelementptr i8, ptr %.015.lcssa.i.i, i64 %i.bb
-  %6 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.pre68, i64 0
   %i.bd = load i32, ptr %3, align 4, !tbaa !66, !alias.scope !346
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.bd, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -1766,11 +1766,11 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.prehea
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %2, -8                         ; 3 uses
+  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.pre63, i64 0
   %i.ba = and i64 %2, 7
   %i.bb = shl i64 %n.vec, 2                       ; 2 uses
   %i.bc = getelementptr i8, ptr %3, i64 %i.bb
   %i.bd = getelementptr i8, ptr %.015.lcssa.i.i, i64 %i.bb
-  %4 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.pre63, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph

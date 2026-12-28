@@ -205,8 +205,8 @@ bb.h:                                             ; preds = %encrypt_block.exit.
   br i1 %i.bq, label %.lr.ph, label %.preheader68, !llvm.loop !15
 
 .loopexit67:                                      ; preds = %.preheader, %middle.block175
-  %.lcssa130 = phi ptr [ %i.cd, %middle.block175 ], [ %i.cs, %.preheader ]
-  %.lcssa129 = phi ptr [ %9, %middle.block175 ], [ %i.cv, %.preheader ] ; 2 uses
+  %.lcssa130 = phi ptr [ %10, %middle.block175 ], [ %i.cs, %.preheader ]
+  %.lcssa129 = phi ptr [ %i.cd, %middle.block175 ], [ %i.cv, %.preheader ] ; 2 uses
   %.lcssa = phi i32 [ %i.cp, %middle.block175 ], [ %i.cw, %.preheader ] ; 2 uses
   %.not57 = icmp eq i32 %.lcssa, 0
   br i1 %.not57, label %._crit_edge, label %bb.i, !llvm.loop !16
@@ -267,9 +267,9 @@ vector.memcheck160:                               ; preds = %.preheader.preheade
 
 vector.ph163:                                     ; preds = %vector.memcheck160
   %n.vec164 = and i64 %wide.trip.count, 24        ; 5 uses
-  %9 = getelementptr i8, ptr %.14288, i64 %n.vec164 ; 2 uses
-  %i.cd = getelementptr i8, ptr %.14787, i64 %n.vec164 ; 2 uses
-  %10 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.15286, i64 0 ; 2 uses
+  %9 = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %.15286, i64 0 ; 2 uses
+  %i.cd = getelementptr i8, ptr %.14288, i64 %n.vec164 ; 2 uses
+  %10 = getelementptr i8, ptr %.14787, i64 %n.vec164 ; 2 uses
   %wide.load170 = load <4 x i8>, ptr %i.f, align 16
   %wide.load171 = load <4 x i8>, ptr %i.be, align 4
   %i.ce = getelementptr i8, ptr %.14787, i64 4
@@ -280,7 +280,7 @@ vector.ph163:                                     ; preds = %vector.memcheck160
   %i.ch = getelementptr i8, ptr %.14288, i64 4
   store <4 x i8> %i.cf, ptr %.14288, align 1
   store <4 x i8> %i.cg, ptr %i.ch, align 1
-  %i.ci = add <4 x i32> %10, splat (i32 -1)
+  %i.ci = add <4 x i32> %9, splat (i32 -1)
   %i.cj = icmp eq i64 %n.vec164, 8
   br i1 %i.cj, label %middle.block175, label %vector.body165.1
 
@@ -297,7 +297,7 @@ vector.body165.1:                                 ; preds = %vector.ph163
   %i.cn = getelementptr i8, ptr %.14288, i64 12
   store <4 x i8> %i.cl, ptr %next.gep168.1, align 1
   store <4 x i8> %i.cm, ptr %i.cn, align 1
-  %i.co = add <4 x i32> %10, splat (i32 -2)
+  %i.co = add <4 x i32> %9, splat (i32 -2)
   br label %middle.block175
 
 middle.block175:                                  ; preds = %vector.body165.1, %vector.ph163
@@ -310,8 +310,8 @@ middle.block175:                                  ; preds = %vector.body165.1, %
 
 .preheader.preheader226:                          ; preds = %vector.memcheck160, %.preheader.preheader, %middle.block175
   %indvars.iv108.ph = phi i64 [ 0, %vector.memcheck160 ], [ 0, %.preheader.preheader ], [ %n.vec164, %middle.block175 ]
-  %.24383.ph = phi ptr [ %.14288, %vector.memcheck160 ], [ %.14288, %.preheader.preheader ], [ %9, %middle.block175 ]
-  %.24882.ph = phi ptr [ %.14787, %vector.memcheck160 ], [ %.14787, %.preheader.preheader ], [ %i.cd, %middle.block175 ]
+  %.24383.ph = phi ptr [ %.14288, %vector.memcheck160 ], [ %.14288, %.preheader.preheader ], [ %i.cd, %middle.block175 ]
+  %.24882.ph = phi ptr [ %.14787, %vector.memcheck160 ], [ %.14787, %.preheader.preheader ], [ %10, %middle.block175 ]
   %.25381.ph = phi i32 [ %.15286, %vector.memcheck160 ], [ %.15286, %.preheader.preheader ], [ %i.cp, %middle.block175 ]
   br label %.preheader
 

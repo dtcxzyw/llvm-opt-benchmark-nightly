@@ -205,13 +205,13 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i32 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i64 [ %i.br, %vec.epilog.iter.check ], [ 1, %vector.main.loop.iter.check ]
   %n.vec124 = and i32 %i.bm, -4                   ; 2 uses
-  %3 = and i32 %i.bm, 3
-  %4 = insertelement <4 x i64> <i64 poison, i64 1, i64 1, i64 1>, i64 %bc.merge.rdx, i64 0
+  %3 = insertelement <4 x i64> <i64 poison, i64 1, i64 1, i64 1>, i64 %bc.merge.rdx, i64 0
+  %4 = and i32 %i.bm, 3
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index125 = phi i32 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next127, %vec.epilog.vector.body ]
-  %vec.phi126 = phi <4 x i64> [ %4, %vec.epilog.ph ], [ %i.bs, %vec.epilog.vector.body ]
+  %vec.phi126 = phi <4 x i64> [ %3, %vec.epilog.ph ], [ %i.bs, %vec.epilog.vector.body ]
   %i.bs = mul <4 x i64> %vec.phi126, splat (i64 10) ; 2 uses
   %index.next127 = add nuw i32 %index125, 4       ; 2 uses
   %i.bt = icmp eq i32 %index.next127, %n.vec124
@@ -223,7 +223,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n128, label %_ZN3fmt3v116detail5pow10Ej.exit, label %tailrecurse.i.preheader
 
 tailrecurse.i.preheader:                          ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.tr3.i.ph = phi i32 [ %i.bm, %iter.check ], [ %i.bp, %vec.epilog.iter.check ], [ %3, %vec.epilog.middle.block ]
+  %.tr3.i.ph = phi i32 [ %i.bm, %iter.check ], [ %i.bp, %vec.epilog.iter.check ], [ %4, %vec.epilog.middle.block ]
   %accumulator.tr2.i.ph = phi i64 [ 1, %iter.check ], [ %i.br, %vec.epilog.iter.check ], [ %i.bu, %vec.epilog.middle.block ]
   br label %tailrecurse.i
 

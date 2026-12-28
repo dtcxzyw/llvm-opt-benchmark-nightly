@@ -205,14 +205,14 @@ bb.i:                                             ; preds = %bb.g
 
 vector.ph:                                        ; preds = %.lr.ph
   %n.vec = and i64 %i.x, 9223372036854775804      ; 3 uses
-  %9 = shl i64 %n.vec, 2
-  %10 = getelementptr i8, ptr %6, i64 %9
-  %11 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted, i64 0
+  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted, i64 0
+  %10 = shl i64 %n.vec, 2
+  %11 = getelementptr i8, ptr %6, i64 %10
   br label %vector.body, !dbg !164004
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %11, %vector.ph ], [ %i.ae, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %9, %vector.ph ], [ %i.ae, %vector.body ]
   %vec.phi4 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.af, %vector.body ]
   %i.y = shl i64 %index, 2
   %next.gep = getelementptr i8, ptr %6, i64 %i.y  ; 2 uses
@@ -237,7 +237,7 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.block
   %.ph = phi i64 [ %.promoted, %.lr.ph ], [ %i.ah, %middle.block ]
-  %.sroa.01.03.ph = phi ptr [ %6, %.lr.ph ], [ %10, %middle.block ]
+  %.sroa.01.03.ph = phi ptr [ %6, %.lr.ph ], [ %11, %middle.block ]
   br label %scalar.ph, !dbg !164004
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -640,14 +640,14 @@ bb.k:                                             ; preds = %bb.i
 
 vector.ph:                                        ; preds = %.lr.ph.i
   %n.vec = and i64 %i.y, 9223372036854775804      ; 3 uses
-  %9 = shl i64 %n.vec, 2
-  %10 = getelementptr i8, ptr %6, i64 %9
-  %11 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i, i64 0
+  %9 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.promoted.i, i64 0
+  %10 = shl i64 %n.vec, 2
+  %11 = getelementptr i8, ptr %6, i64 %10
   br label %vector.body, !dbg !176752
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %vec.phi = phi <2 x i64> [ %11, %vector.ph ], [ %i.af, %vector.body ]
+  %vec.phi = phi <2 x i64> [ %9, %vector.ph ], [ %i.af, %vector.body ]
   %vec.phi2 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.ag, %vector.body ]
   %i.z = shl i64 %index, 2
   %next.gep = getelementptr i8, ptr %6, i64 %i.z  ; 2 uses
@@ -672,7 +672,7 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %.lr.ph.i, %middle.block
   %.ph = phi i64 [ %.promoted.i, %.lr.ph.i ], [ %i.ai, %middle.block ]
-  %.sroa.01.03.i.ph = phi ptr [ %6, %.lr.ph.i ], [ %10, %middle.block ]
+  %.sroa.01.03.i.ph = phi ptr [ %6, %.lr.ph.i ], [ %11, %middle.block ]
   br label %scalar.ph, !dbg !176752
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph

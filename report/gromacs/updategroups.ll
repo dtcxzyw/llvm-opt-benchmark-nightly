@@ -205,19 +205,19 @@ vector.ph304:                                     ; preds = %vector.main.loop.it
   %i.oj = icmp eq i64 %i.oi, 0
   %i.ok = select i1 %i.oj, i64 32, i64 %i.oi      ; 2 uses
   %n.vec305 = sub i64 %i.oh, %i.ok                ; 3 uses
-  %6 = shl i64 %n.vec305, 1
-  %7 = add i64 %6, %i.nr
-  %8 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.6.1.i.i, i64 0
-  %9 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.0.1.i.i, i64 0
+  %6 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.6.1.i.i, i64 0
+  %7 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.0.1.i.i, i64 0
+  %8 = shl i64 %n.vec305, 1
+  %9 = add i64 %8, %i.nr
   br label %vector.body310
 
 vector.body310:                                   ; preds = %vector.ph304, %vector.body310
   %index311 = phi i64 [ 0, %vector.ph304 ], [ %index.next328, %vector.body310 ] ; 2 uses
-  %vec.phi312 = phi <8 x i32> [ %8, %vector.ph304 ], [ %i.po, %vector.body310 ]
+  %vec.phi312 = phi <8 x i32> [ %6, %vector.ph304 ], [ %i.po, %vector.body310 ]
   %vec.phi313 = phi <8 x i32> [ zeroinitializer, %vector.ph304 ], [ %i.pp, %vector.body310 ]
   %vec.phi314 = phi <8 x i32> [ zeroinitializer, %vector.ph304 ], [ %i.pq, %vector.body310 ]
   %vec.phi315 = phi <8 x i32> [ zeroinitializer, %vector.ph304 ], [ %i.pr, %vector.body310 ]
-  %vec.phi316 = phi <8 x i32> [ %9, %vector.ph304 ], [ %i.pc, %vector.body310 ]
+  %vec.phi316 = phi <8 x i32> [ %7, %vector.ph304 ], [ %i.pc, %vector.body310 ]
   %vec.phi317 = phi <8 x i32> [ zeroinitializer, %vector.ph304 ], [ %i.pd, %vector.body310 ]
   %vec.phi318 = phi <8 x i32> [ zeroinitializer, %vector.ph304 ], [ %i.pe, %vector.body310 ]
   %vec.phi319 = phi <8 x i32> [ zeroinitializer, %vector.ph304 ], [ %i.pf, %vector.body310 ]
@@ -286,17 +286,17 @@ vec.epilog.ph340:                                 ; preds = %vector.main.loop.it
   %i.pw = icmp eq i64 %i.pv, 0
   %i.px = select i1 %i.pw, i64 8, i64 %i.pv
   %n.vec344 = sub i64 %i.oh, %i.px                ; 2 uses
-  %10 = shl i64 %n.vec344, 1
-  %11 = add i64 %10, %i.nr
-  %12 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx342, i64 0
-  %13 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx343, i64 0
+  %10 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx342, i64 0
+  %11 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx343, i64 0
+  %12 = shl i64 %n.vec344, 1
+  %13 = add i64 %12, %i.nr
   %invariant.gep = getelementptr [4 x i8], ptr %i.fz, i64 %i.nr
   br label %vec.epilog.vector.body349
 
 vec.epilog.vector.body349:                        ; preds = %vec.epilog.vector.body349, %vec.epilog.ph340
   %index350 = phi i64 [ %vec.epilog.resume.val341, %vec.epilog.ph340 ], [ %index.next355, %vec.epilog.vector.body349 ] ; 2 uses
-  %vec.phi351 = phi <8 x i32> [ %12, %vec.epilog.ph340 ], [ %i.qd, %vec.epilog.vector.body349 ]
-  %vec.phi352 = phi <8 x i32> [ %13, %vec.epilog.ph340 ], [ %i.qa, %vec.epilog.vector.body349 ]
+  %vec.phi351 = phi <8 x i32> [ %10, %vec.epilog.ph340 ], [ %i.qd, %vec.epilog.vector.body349 ]
+  %vec.phi352 = phi <8 x i32> [ %11, %vec.epilog.ph340 ], [ %i.qa, %vec.epilog.vector.body349 ]
   %.idx = shl i64 %index350, 3
   %gep = getelementptr i8, ptr %invariant.gep, i64 %.idx
   %wide.vec353 = load <16 x i32>, ptr %gep, align 4, !tbaa !25
@@ -319,7 +319,7 @@ vec.epilog.middle.block356:                       ; preds = %vec.epilog.vector.b
 .preheader20.i.i.preheader:                       ; preds = %iter.check336, %vec.epilog.iter.check337, %vec.epilog.middle.block356
   %.sroa.6.2.i.i.ph = phi i32 [ %.sroa.6.1.i.i, %iter.check336 ], [ %i.pu, %vec.epilog.iter.check337 ], [ %i.qf, %vec.epilog.middle.block356 ]
   %.sroa.0.2.i.i.ph = phi i32 [ %.sroa.0.1.i.i, %iter.check336 ], [ %i.pt, %vec.epilog.iter.check337 ], [ %i.qg, %vec.epilog.middle.block356 ]
-  %indvars.iv.i.i.ph = phi i64 [ %i.nr, %iter.check336 ], [ %7, %vec.epilog.iter.check337 ], [ %11, %vec.epilog.middle.block356 ]
+  %indvars.iv.i.i.ph = phi i64 [ %i.nr, %iter.check336 ], [ %9, %vec.epilog.iter.check337 ], [ %13, %vec.epilog.middle.block356 ]
   br label %.preheader20.i.i
 
 .preheader20.i.i:                                 ; preds = %.preheader20.i.i.preheader, %.preheader20.i.i
@@ -620,11 +620,11 @@ vector.ph:                                        ; preds = %vector.main.loop.it
   %i.vz = icmp eq i64 %i.vy, 0
   %i.wa = select i1 %i.vz, i64 32, i64 %i.vy      ; 2 uses
   %n.vec = sub i64 %i.vx, %i.wa                   ; 3 uses
-  %14 = shl i64 %n.vec, 1
-  %15 = add i64 %14, %i.uy
   %i.wb = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.0.1.i163.i, i64 0
   %i.wc = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.6.1.i164.i, i64 0
   %i.wd = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %.sroa.9.1.i.i, i64 0
+  %14 = shl i64 %n.vec, 1
+  %15 = add i64 %14, %i.uy
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -723,19 +723,19 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %i.yc = icmp eq i64 %i.yb, 0
   %i.yd = select i1 %i.yc, i64 8, i64 %i.yb
   %n.vec284 = sub i64 %i.vx, %i.yd                ; 2 uses
-  %16 = shl i64 %n.vec284, 1
-  %17 = add i64 %16, %i.uy
-  %i.ye = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
-  %18 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx282, i64 0
-  %19 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx283, i64 0
+  %16 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx, i64 0
+  %17 = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx282, i64 0
+  %i.ye = insertelement <8 x i32> <i32 poison, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0>, i32 %bc.merge.rdx283, i64 0
+  %18 = shl i64 %n.vec284, 1
+  %19 = add i64 %18, %i.uy
   %invariant.gep485 = getelementptr [4 x i8], ptr %i.fz, i64 %i.uy
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index291 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next297, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi292 = phi <8 x i32> [ %i.ye, %vec.epilog.ph ], [ %i.yh, %vec.epilog.vector.body ]
-  %vec.phi293 = phi <8 x i32> [ %18, %vec.epilog.ph ], [ %i.yk, %vec.epilog.vector.body ]
-  %vec.phi294 = phi <8 x i32> [ %19, %vec.epilog.ph ], [ %i.yn, %vec.epilog.vector.body ]
+  %vec.phi292 = phi <8 x i32> [ %16, %vec.epilog.ph ], [ %i.yh, %vec.epilog.vector.body ]
+  %vec.phi293 = phi <8 x i32> [ %17, %vec.epilog.ph ], [ %i.yk, %vec.epilog.vector.body ]
+  %vec.phi294 = phi <8 x i32> [ %i.ye, %vec.epilog.ph ], [ %i.yn, %vec.epilog.vector.body ]
   %.idx360 = shl i64 %index291, 3
   %gep486 = getelementptr i8, ptr %invariant.gep485, i64 %.idx360
   %wide.vec295 = load <16 x i32>, ptr %gep486, align 4, !tbaa !25
@@ -763,7 +763,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %.sroa.0.2.i176.i.ph = phi i32 [ %.sroa.0.1.i163.i, %iter.check ], [ %i.ya, %vec.epilog.iter.check ], [ %i.yp, %vec.epilog.middle.block ]
   %.sroa.6.2.i177.i.ph = phi i32 [ %.sroa.6.1.i164.i, %iter.check ], [ %i.xz, %vec.epilog.iter.check ], [ %i.yq, %vec.epilog.middle.block ]
   %.sroa.9.2.i.i.ph = phi i32 [ %.sroa.9.1.i.i, %iter.check ], [ %i.xy, %vec.epilog.iter.check ], [ %i.yr, %vec.epilog.middle.block ]
-  %indvars.iv.i178.i.ph = phi i64 [ %i.uy, %iter.check ], [ %15, %vec.epilog.iter.check ], [ %17, %vec.epilog.middle.block ]
+  %indvars.iv.i178.i.ph = phi i64 [ %i.uy, %iter.check ], [ %15, %vec.epilog.iter.check ], [ %19, %vec.epilog.middle.block ]
   br label %.preheader20.i175.i
 
 .preheader20.i175.i:                              ; preds = %.preheader20.i175.i.preheader, %.preheader20.i175.i
