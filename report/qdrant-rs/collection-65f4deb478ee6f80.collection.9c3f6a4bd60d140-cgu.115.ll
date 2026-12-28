@@ -202,26 +202,27 @@ bb.c:                                             ; preds = %_RINvYINtNtNtCs1Faf
   %i.bm = fdiv double %i.bl, %i.bc
   %i.bn = fsub double %i.bm, %i.bk
   %i.bo = tail call nsz double @llvm.maximumnum.f64(double %i.bn, double 0.000000e+00)
-  %i.bp = bitcast double %i.bo to i64             ; 7 uses
+  %i.bp = bitcast double %i.bo to i64             ; 3 uses
   %i.bq = and i64 %i.bp, 4503599627370495
   %i.br = or disjoint i64 %i.bq, 4503599627370496 ; 3 uses
-  %i.bs = lshr i64 %i.bp, 52                      ; 4 uses
+  %i.bs = lshr i64 %i.bp, 52
   %i.bt = trunc nuw nsw i64 %i.bs to i16
-  %2 = add nsw i64 %i.bs, -1023
-  %i.bu = icmp samesign ult i64 %i.bp, 4467570830351532032
+  %2 = and i16 %i.bt, 2047                        ; 8 uses
+  %3 = add nsw i16 %2, -1023
+  %i.bu = icmp samesign ult i16 %2, 992
   br i1 %i.bu, label %_RNvMNtNtCsPYQCUnoTxQ_10collection6common14eta_calculatorNtB2_13EtaCalculator12estimate_raw.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.bv = icmp samesign ult i64 %i.bp, 4607182418800017408
+  %i.bv = icmp samesign ult i16 %2, 1023
   br i1 %i.bv, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.bw = icmp samesign ult i64 %i.bp, 4841369599423283200
+  %i.bw = icmp samesign ult i16 %2, 1075
   br i1 %i.bw, label %bb.h, label %bb.g
 
 bb.f:                                             ; preds = %bb.d
   %i.bx = zext nneg i64 %i.br to i128
-  %i.by = add nsw i16 %i.bt, -979
+  %i.by = add nsw i16 %2, -979
   %i.bz = zext nneg i16 %i.by to i128
   %i.ca = shl nuw nsw i128 %i.bx, %i.bz
   %i.cb = mul nuw nsw i128 %i.ca, 1000000000      ; 3 uses
@@ -232,13 +233,15 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.cf, label %bb.m, label %bb.l
 
 bb.g:                                             ; preds = %bb.e
-  %i.cg = icmp samesign ult i64 %i.bp, 4895412794951729152
+  %i.cg = icmp samesign ult i16 %2, 1087
   br i1 %i.cg, label %bb.i, label %_RNvMNtNtCsPYQCUnoTxQ_10collection6common14eta_calculatorNtB2_13EtaCalculator12estimate_raw.exit
 
 bb.h:                                             ; preds = %bb.e
-  %3 = sub nsw i64 1075, %i.bs
-  %i.ch = lshr i64 %i.br, %3
-  %i.ci = shl i64 %i.bp, %2
+  %4 = sub nuw nsw i16 1075, %2
+  %5 = zext nneg i16 %4 to i64
+  %i.ch = lshr i64 %i.br, %5
+  %6 = zext nneg i16 %3 to i64
+  %i.ci = shl i64 %i.bp, %6
   %i.cj = and i64 %i.ci, 4503599627370495
   %i.ck = zext nneg i64 %i.cj to i128
   %i.cl = mul nuw nsw i128 %i.ck, 1000000000      ; 3 uses
@@ -249,8 +252,9 @@ bb.h:                                             ; preds = %bb.e
   br i1 %i.cp, label %bb.k, label %bb.j
 
 bb.i:                                             ; preds = %bb.g
-  %4 = add nsw i64 %i.bs, -1075
-  %i.cq = shl nuw i64 %i.br, %4
+  %7 = add nsw i16 %2, -1075
+  %8 = zext nneg i16 %7 to i64
+  %i.cq = shl nuw i64 %i.br, %8
   br label %_RNvMNtNtCsPYQCUnoTxQ_10collection6common14eta_calculatorNtB2_13EtaCalculator12estimate_raw.exit
 
 bb.j:                                             ; preds = %bb.h
