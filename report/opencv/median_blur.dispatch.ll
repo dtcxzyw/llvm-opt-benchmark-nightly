@@ -1,0 +1,435 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/opencv/original/median_blur.dispatch?download=true
+inline.NumInlined: 1471
+inline.NumDeleted: 105
+loop-unroll.NumCompletelyUnrolled: 17
+loop-unroll.NumRuntimeUnrolled: 1
+loop-unroll.NumUnrolled: 18
+begin_hunk_0_@_ZN2cv12cpu_baseline10medianBlurERKNS_3MatERS1_i:bb.a
+
+.lr.ph468.i:                                      ; preds = %bb.op
+  %i.kmp = trunc i64 %indvars.iv560.i to i32
+  %i.kmq = mul i32 %i.kdc, %i.kmp
+  %i.kmr = trunc nuw nsw i64 %i.kmo to i32        ; 2 uses
+  br label %bb.oq
+
+bb.oq:                                            ; preds = %bb.oq, %.lr.ph468.i
+  %indvars.iv518.i = phi i64 [ 0, %.lr.ph468.i ], [ %indvars.iv.next519.i, %bb.oq ] ; 3 uses
+  %i.kms = trunc i64 %indvars.iv518.i to i32      ; 3 uses
+  %i.kmt = add i32 %i.kmq, %i.kms
+  %i.kmu = shl nsw i32 %i.kmt, 4                  ; 2 uses
+  %i.kmv = mul nuw nsw i64 %indvars.iv518.i, %i.kbx
+  %i.kmw = add nuw nsw i64 %i.kmv, %indvars.iv560.i ; 2 uses
+  %i.kmx = getelementptr inbounds nuw i8, ptr %i.kmg, i64 %i.kmw ; 2 uses
+  %i.kmy = load i8, ptr %i.kmx, align 1, !tbaa !27
+  %i.kmz = lshr i8 %i.kmy, 4
+  %i.kna = zext nneg i8 %i.kmz to i32
+  %i.knb = or disjoint i32 %i.kmu, %i.kna
+  %i.knc = zext nneg i32 %i.knb to i64
+  %i.knd = getelementptr inbounds nuw [2 x i8], ptr %i.kbc, i64 %i.knc ; 2 uses
+  %i.kne = load i16, ptr %i.knd, align 2, !tbaa !126
+  %i.knf = add i16 %i.kne, -1
+  store i16 %i.knf, ptr %i.knd, align 2, !tbaa !126
+  %i.kng = load i8, ptr %i.kmx, align 1, !tbaa !27
+  %i.knh = zext i8 %i.kng to i32                  ; 2 uses
+  %i.kni = lshr i32 %i.knh, 4
+  %i.knj = or disjoint i32 %i.kni, %i.kmr
+  %i.knk = mul nuw nsw i32 %i.knj, %i.kdc
+  %i.knl = add nuw nsw i32 %i.knk, %i.kms
+  %i.knm = shl nsw i32 %i.knl, 4
+  %i.knn = and i32 %i.knh, 15
+  %i.kno = or disjoint i32 %i.knm, %i.knn
+  %i.knp = zext nneg i32 %i.kno to i64
+  %i.knq = getelementptr inbounds nuw [2 x i8], ptr %i.kbg, i64 %i.knp ; 2 uses
+  %i.knr = load i16, ptr %i.knq, align 2, !tbaa !126
+  %i.kns = add i16 %i.knr, -1
+  store i16 %i.kns, ptr %i.knq, align 2, !tbaa !126
+  %i.knt = getelementptr inbounds nuw i8, ptr %i.kmk, i64 %i.kmw ; 2 uses
+  %i.knu = load i8, ptr %i.knt, align 1, !tbaa !27
+  %i.knv = lshr i8 %i.knu, 4
+  %i.knw = zext nneg i8 %i.knv to i32
+  %i.knx = or disjoint i32 %i.kmu, %i.knw
+  %i.kny = zext nneg i32 %i.knx to i64
+  %i.knz = getelementptr inbounds nuw [2 x i8], ptr %i.kbc, i64 %i.kny ; 2 uses
+  %i.koa = load i16, ptr %i.knz, align 2, !tbaa !126
+  %i.kob = add i16 %i.koa, 1
+  store i16 %i.kob, ptr %i.knz, align 2, !tbaa !126
+  %i.koc = load i8, ptr %i.knt, align 1, !tbaa !27
+  %i.kod = zext i8 %i.koc to i32                  ; 2 uses
+  %i.koe = lshr i32 %i.kod, 4
+  %i.kof = or disjoint i32 %i.koe, %i.kmr
+  %i.kog = mul nuw nsw i32 %i.kof, %i.kdc
+  %i.koh = add nuw nsw i32 %i.kog, %i.kms
+  %i.koi = shl nsw i32 %i.koh, 4
+  %i.koj = and i32 %i.kod, 15
+  %i.kok = or disjoint i32 %i.koi, %i.koj
+  %i.kol = zext nneg i32 %i.kok to i64
+  %i.kom = getelementptr inbounds nuw [2 x i8], ptr %i.kbg, i64 %i.kol ; 2 uses
+  %i.kon = load i16, ptr %i.kom, align 2, !tbaa !126
+  %i.koo = add i16 %i.kon, 1
+  store i16 %i.koo, ptr %i.kom, align 2, !tbaa !126
+  %indvars.iv.next519.i = add nuw nsw i64 %indvars.iv518.i, 1 ; 2 uses
+  %i.kop = icmp slt i64 %indvars.iv.next519.i, %i.kdp
+  br i1 %i.kop, label %bb.oq, label %.preheader447.i.preheader, !llvm.loop !105
+
+.preheader447.i.preheader:                        ; preds = %bb.oq, %bb.op
+  br label %.preheader447.i
+
+.preheader447.i:                                  ; preds = %.preheader447.i.preheader, %.preheader447.i
+  %indvars.iv525.i = phi i64 [ %indvars.iv.next526.i, %.preheader447.i ], [ 0, %.preheader447.i.preheader ] ; 3 uses
+  %i.koq = getelementptr inbounds nuw [32 x i8], ptr %i.kbr, i64 %indvars.iv525.i ; 17 uses
+  %i.kor = add nuw nsw i64 %indvars.iv525.i, %i.kmo
+  %i.kos = mul nsw i64 %i.kor, %i.kdw
+  %i.kot = load i16, ptr %i.koq, align 16, !tbaa !126
+  %i.kou = getelementptr inbounds [2 x i8], ptr %i.kbg, i64 %i.kos ; 16 uses
+  %i.kov = load i16, ptr %i.kou, align 16, !tbaa !126
+  %i.kow = mul i16 %i.kov, %i.kbt
+  %i.kox = add i16 %i.kow, %i.kot
+  store i16 %i.kox, ptr %i.koq, align 16, !tbaa !126
+  %i.koy = getelementptr inbounds nuw i8, ptr %i.koq, i64 2 ; 2 uses
+  %i.koz = load i16, ptr %i.koy, align 2, !tbaa !126
+  %i.kpa = getelementptr i8, ptr %i.kou, i64 2
+  %i.kpb = load i16, ptr %i.kpa, align 2, !tbaa !126
+  %i.kpc = mul i16 %i.kpb, %i.kbt
+  %i.kpd = add i16 %i.kpc, %i.koz
+  store i16 %i.kpd, ptr %i.koy, align 2, !tbaa !126
+  %i.kpe = getelementptr inbounds nuw i8, ptr %i.koq, i64 4 ; 2 uses
+  %i.kpf = load i16, ptr %i.kpe, align 4, !tbaa !126
+  %i.kpg = getelementptr i8, ptr %i.kou, i64 4
+  %i.kph = load i16, ptr %i.kpg, align 4, !tbaa !126
+  %i.kpi = mul i16 %i.kph, %i.kbt
+  %i.kpj = add i16 %i.kpi, %i.kpf
+  store i16 %i.kpj, ptr %i.kpe, align 4, !tbaa !126
+  %i.kpk = getelementptr inbounds nuw i8, ptr %i.koq, i64 6 ; 2 uses
+  %i.kpl = load i16, ptr %i.kpk, align 2, !tbaa !126
+  %i.kpm = getelementptr i8, ptr %i.kou, i64 6
+  %i.kpn = load i16, ptr %i.kpm, align 2, !tbaa !126
+  %i.kpo = mul i16 %i.kpn, %i.kbt
+  %i.kpp = add i16 %i.kpo, %i.kpl
+  store i16 %i.kpp, ptr %i.kpk, align 2, !tbaa !126
+  %i.kpq = getelementptr inbounds nuw i8, ptr %i.koq, i64 8 ; 2 uses
+  %i.kpr = load i16, ptr %i.kpq, align 8, !tbaa !126
+  %i.kps = getelementptr i8, ptr %i.kou, i64 8
+  %i.kpt = load i16, ptr %i.kps, align 8, !tbaa !126
+  %i.kpu = mul i16 %i.kpt, %i.kbt
+  %i.kpv = add i16 %i.kpu, %i.kpr
+  store i16 %i.kpv, ptr %i.kpq, align 8, !tbaa !126
+  %i.kpw = getelementptr inbounds nuw i8, ptr %i.koq, i64 10 ; 2 uses
+  %i.kpx = load i16, ptr %i.kpw, align 2, !tbaa !126
+  %i.kpy = getelementptr i8, ptr %i.kou, i64 10
+  %i.kpz = load i16, ptr %i.kpy, align 2, !tbaa !126
+  %i.kqa = mul i16 %i.kpz, %i.kbt
+  %i.kqb = add i16 %i.kqa, %i.kpx
+  store i16 %i.kqb, ptr %i.kpw, align 2, !tbaa !126
+  %i.kqc = getelementptr inbounds nuw i8, ptr %i.koq, i64 12 ; 2 uses
+  %i.kqd = load i16, ptr %i.kqc, align 4, !tbaa !126
+  %i.kqe = getelementptr i8, ptr %i.kou, i64 12
+  %i.kqf = load i16, ptr %i.kqe, align 4, !tbaa !126
+  %i.kqg = mul i16 %i.kqf, %i.kbt
+  %i.kqh = add i16 %i.kqg, %i.kqd
+  store i16 %i.kqh, ptr %i.kqc, align 4, !tbaa !126
+  %i.kqi = getelementptr inbounds nuw i8, ptr %i.koq, i64 14 ; 2 uses
+  %i.kqj = load i16, ptr %i.kqi, align 2, !tbaa !126
+  %i.kqk = getelementptr i8, ptr %i.kou, i64 14
+  %i.kql = load i16, ptr %i.kqk, align 2, !tbaa !126
+  %i.kqm = mul i16 %i.kql, %i.kbt
+  %i.kqn = add i16 %i.kqm, %i.kqj
+  store i16 %i.kqn, ptr %i.kqi, align 2, !tbaa !126
+  %i.kqo = getelementptr inbounds nuw i8, ptr %i.koq, i64 16 ; 2 uses
+  %i.kqp = load i16, ptr %i.kqo, align 16, !tbaa !126
+  %i.kqq = getelementptr i8, ptr %i.kou, i64 16
+  %i.kqr = load i16, ptr %i.kqq, align 16, !tbaa !126
+  %i.kqs = mul i16 %i.kqr, %i.kbt
+  %i.kqt = add i16 %i.kqs, %i.kqp
+  store i16 %i.kqt, ptr %i.kqo, align 16, !tbaa !126
+  %i.kqu = getelementptr inbounds nuw i8, ptr %i.koq, i64 18 ; 2 uses
+  %i.kqv = load i16, ptr %i.kqu, align 2, !tbaa !126
+  %i.kqw = getelementptr i8, ptr %i.kou, i64 18
+  %i.kqx = load i16, ptr %i.kqw, align 2, !tbaa !126
+  %i.kqy = mul i16 %i.kqx, %i.kbt
+  %i.kqz = add i16 %i.kqy, %i.kqv
+  store i16 %i.kqz, ptr %i.kqu, align 2, !tbaa !126
+  %i.kra = getelementptr inbounds nuw i8, ptr %i.koq, i64 20 ; 2 uses
+  %i.krb = load i16, ptr %i.kra, align 4, !tbaa !126
+  %i.krc = getelementptr i8, ptr %i.kou, i64 20
+  %i.krd = load i16, ptr %i.krc, align 4, !tbaa !126
+  %i.kre = mul i16 %i.krd, %i.kbt
+  %i.krf = add i16 %i.kre, %i.krb
+  store i16 %i.krf, ptr %i.kra, align 4, !tbaa !126
+  %i.krg = getelementptr inbounds nuw i8, ptr %i.koq, i64 22 ; 2 uses
+  %i.krh = load i16, ptr %i.krg, align 2, !tbaa !126
+  %i.kri = getelementptr i8, ptr %i.kou, i64 22
+  %i.krj = load i16, ptr %i.kri, align 2, !tbaa !126
+  %i.krk = mul i16 %i.krj, %i.kbt
+  %i.krl = add i16 %i.krk, %i.krh
+  store i16 %i.krl, ptr %i.krg, align 2, !tbaa !126
+  %i.krm = getelementptr inbounds nuw i8, ptr %i.koq, i64 24 ; 2 uses
+  %i.krn = load i16, ptr %i.krm, align 8, !tbaa !126
+  %i.kro = getelementptr i8, ptr %i.kou, i64 24
+  %i.krp = load i16, ptr %i.kro, align 8, !tbaa !126
+  %i.krq = mul i16 %i.krp, %i.kbt
+  %i.krr = add i16 %i.krq, %i.krn
+  store i16 %i.krr, ptr %i.krm, align 8, !tbaa !126
+  %i.krs = getelementptr inbounds nuw i8, ptr %i.koq, i64 26 ; 2 uses
+  %i.krt = load i16, ptr %i.krs, align 2, !tbaa !126
+  %i.kru = getelementptr i8, ptr %i.kou, i64 26
+  %i.krv = load i16, ptr %i.kru, align 2, !tbaa !126
+  %i.krw = mul i16 %i.krv, %i.kbt
+  %i.krx = add i16 %i.krw, %i.krt
+  store i16 %i.krx, ptr %i.krs, align 2, !tbaa !126
+  %i.kry = getelementptr inbounds nuw i8, ptr %i.koq, i64 28 ; 2 uses
+  %i.krz = load i16, ptr %i.kry, align 4, !tbaa !126
+  %i.ksa = getelementptr i8, ptr %i.kou, i64 28
+  %i.ksb = load i16, ptr %i.ksa, align 4, !tbaa !126
+  %i.ksc = mul i16 %i.ksb, %i.kbt
+  %i.ksd = add i16 %i.ksc, %i.krz
+  store i16 %i.ksd, ptr %i.kry, align 4, !tbaa !126
+  %i.kse = getelementptr inbounds nuw i8, ptr %i.koq, i64 30 ; 2 uses
+  %i.ksf = load i16, ptr %i.kse, align 2, !tbaa !126
+  %i.ksg = getelementptr i8, ptr %i.kou, i64 30
+  %i.ksh = load i16, ptr %i.ksg, align 2, !tbaa !126
+  %i.ksi = mul i16 %i.ksh, %i.kbt
+  %i.ksj = add i16 %i.ksi, %i.ksf
+  store i16 %i.ksj, ptr %i.kse, align 2, !tbaa !126
+  %indvars.iv.next526.i = add nuw nsw i64 %indvars.iv525.i, 1 ; 2 uses
+  %exitcond528.not.i = icmp eq i64 %indvars.iv.next526.i, 16
+  br i1 %exitcond528.not.i, label %.preheader446.preheader.i, label %.preheader447.i, !llvm.loop !106
+
+.preheader446.preheader.i:                        ; preds = %.preheader447.i
+  %i.ksk = mul nsw i64 %indvars.iv560.i, %i.kdw
+  %i.ksl = getelementptr inbounds [2 x i8], ptr %i.kbc, i64 %i.ksk ; 7 uses
+  %i.ksm = load <8 x i16>, ptr %6, align 16, !tbaa !126 ; 10 uses
+  %i.ksn = load <8 x i16>, ptr %.phi.trans.insert600.i, align 16, !tbaa !126 ; 10 uses
+  br i1 %min.iters.check1780, label %.preheader446.i.preheader, label %vector.memcheck1781
+
+vector.memcheck1781:                              ; preds = %.preheader446.preheader.i
+  br i1 %i.kdz, label %.preheader446.i.preheader, label %vector.ph1785
+
+vector.ph1785:                                    ; preds = %vector.memcheck1781
+  %31 = getelementptr i8, ptr %i.ksl, i64 %i.kco
+  %i.kso = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 7, i32 poison, i32 poison, i32 poison>
+  %i.ksp = shufflevector <4 x i16> %i.kso, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ksq = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 6, i32 poison, i32 poison, i32 poison>
+  %i.ksr = shufflevector <4 x i16> %i.ksq, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.kss = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 5, i32 poison, i32 poison, i32 poison>
+  %i.kst = shufflevector <4 x i16> %i.kss, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ksu = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 4, i32 poison, i32 poison, i32 poison>
+  %i.ksv = shufflevector <4 x i16> %i.ksu, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ksw = shufflevector <8 x i16> %i.ksn, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 3, i32 9, i32 10, i32 11>
+  %i.ksx = shufflevector <8 x i16> %i.ksn, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 2, i32 9, i32 10, i32 11>
+  %i.ksy = shufflevector <8 x i16> %i.ksn, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 1, i32 9, i32 10, i32 11>
+  %i.ksz = shufflevector <8 x i16> %i.ksn, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %i.kta = shufflevector <4 x i16> %i.ksz, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ktb = shufflevector <8 x i16> %i.ksm, <8 x i16> poison, <4 x i32> <i32 7, i32 poison, i32 poison, i32 poison>
+  %i.ktc = shufflevector <4 x i16> %i.ktb, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ktd = shufflevector <8 x i16> %i.ksm, <8 x i16> poison, <4 x i32> <i32 6, i32 poison, i32 poison, i32 poison>
+  %i.kte = shufflevector <4 x i16> %i.ktd, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ktf = shufflevector <8 x i16> %i.ksm, <8 x i16> poison, <4 x i32> <i32 5, i32 poison, i32 poison, i32 poison>
+  %i.ktg = shufflevector <4 x i16> %i.ktf, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.kth = shufflevector <8 x i16> %i.ksm, <8 x i16> poison, <4 x i32> <i32 4, i32 poison, i32 poison, i32 poison>
+  %i.kti = shufflevector <4 x i16> %i.kth, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  %i.ktj = shufflevector <8 x i16> %i.ksm, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 3, i32 9, i32 10, i32 11>
+  %i.ktk = shufflevector <8 x i16> %i.ksm, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 2, i32 9, i32 10, i32 11>
+  %i.ktl = shufflevector <8 x i16> %i.ksm, <8 x i16> <i16 poison, i16 0, i16 0, i16 0, i16 poison, i16 poison, i16 poison, i16 poison>, <4 x i32> <i32 1, i32 9, i32 10, i32 11>
+  %i.ktm = shufflevector <8 x i16> %i.ksm, <8 x i16> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %i.ktn = shufflevector <4 x i16> %i.ktm, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
+  br label %vector.body1787
+
+vector.body1787:                                  ; preds = %vector.body1787, %vector.ph1785
+  %index1788 = phi i64 [ 0, %vector.ph1785 ], [ %index.next1809, %vector.body1787 ] ; 2 uses
+  %vec.phi1789 = phi <4 x i16> [ %i.ksp, %vector.ph1785 ], [ %i.lbn, %vector.body1787 ]
+  %vec.phi1790 = phi <4 x i16> [ %i.ksr, %vector.ph1785 ], [ %i.lba, %vector.body1787 ]
+  %vec.phi1791 = phi <4 x i16> [ %i.kst, %vector.ph1785 ], [ %i.lan, %vector.body1787 ]
+  %vec.phi1792 = phi <4 x i16> [ %i.ksv, %vector.ph1785 ], [ %i.laa, %vector.body1787 ]
+  %vec.phi1793 = phi <4 x i16> [ %i.ksw, %vector.ph1785 ], [ %i.kzn, %vector.body1787 ]
+  %vec.phi1794 = phi <4 x i16> [ %i.ksx, %vector.ph1785 ], [ %i.kza, %vector.body1787 ]
+  %vec.phi1795 = phi <4 x i16> [ %i.ksy, %vector.ph1785 ], [ %i.kyn, %vector.body1787 ]
+  %vec.phi1796 = phi <4 x i16> [ %i.kta, %vector.ph1785 ], [ %i.kya, %vector.body1787 ]
+  %vec.phi1797 = phi <4 x i16> [ %i.ktc, %vector.ph1785 ], [ %i.kxn, %vector.body1787 ]
+  %vec.phi1798 = phi <4 x i16> [ %i.kte, %vector.ph1785 ], [ %i.kxa, %vector.body1787 ]
+  %vec.phi1799 = phi <4 x i16> [ %i.ktg, %vector.ph1785 ], [ %i.kwn, %vector.body1787 ]
+  %vec.phi1800 = phi <4 x i16> [ %i.kti, %vector.ph1785 ], [ %i.kwa, %vector.body1787 ]
+  %vec.phi1801 = phi <4 x i16> [ %i.ktj, %vector.ph1785 ], [ %i.kvn, %vector.body1787 ]
+  %vec.phi1802 = phi <4 x i16> [ %i.ktk, %vector.ph1785 ], [ %i.kva, %vector.body1787 ]
+  %vec.phi1803 = phi <4 x i16> [ %i.ktl, %vector.ph1785 ], [ %i.kun, %vector.body1787 ]
+  %vec.phi1804 = phi <4 x i16> [ %i.ktn, %vector.ph1785 ], [ %i.kua, %vector.body1787 ]
+  %i.kto = shl i64 %index1788, 5                  ; 4 uses
+  %next.gep1805 = getelementptr i8, ptr %i.ksl, i64 %i.kto ; 16 uses
+  %i.ktp = getelementptr i8, ptr %i.ksl, i64 %i.kto ; 16 uses
+  %next.gep1806 = getelementptr i8, ptr %i.ktp, i64 32
+  %i.ktq = getelementptr i8, ptr %i.ksl, i64 %i.kto ; 16 uses
+  %next.gep1807 = getelementptr i8, ptr %i.ktq, i64 64
+  %i.ktr = getelementptr i8, ptr %i.ksl, i64 %i.kto ; 16 uses
+  %next.gep1808 = getelementptr i8, ptr %i.ktr, i64 96
+  %i.kts = load i16, ptr %next.gep1805, align 16, !tbaa !126, !alias.scope !138
+  %i.ktt = load i16, ptr %next.gep1806, align 16, !tbaa !126, !alias.scope !138
+  %i.ktu = load i16, ptr %next.gep1807, align 16, !tbaa !126, !alias.scope !138
+  %i.ktv = load i16, ptr %next.gep1808, align 16, !tbaa !126, !alias.scope !138
+  %i.ktw = insertelement <4 x i16> poison, i16 %i.kts, i64 0
+  %i.ktx = insertelement <4 x i16> %i.ktw, i16 %i.ktt, i64 1
+  %i.kty = insertelement <4 x i16> %i.ktx, i16 %i.ktu, i64 2
+  %i.ktz = insertelement <4 x i16> %i.kty, i16 %i.ktv, i64 3
+  %i.kua = add <4 x i16> %i.ktz, %vec.phi1804     ; 2 uses
+  %i.kub = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 2
+  %i.kuc = getelementptr i8, ptr %i.ktp, i64 34
+  %i.kud = getelementptr i8, ptr %i.ktq, i64 66
+  %i.kue = getelementptr i8, ptr %i.ktr, i64 98
+  %i.kuf = load i16, ptr %i.kub, align 2, !tbaa !126, !alias.scope !138
+  %i.kug = load i16, ptr %i.kuc, align 2, !tbaa !126, !alias.scope !138
+  %i.kuh = load i16, ptr %i.kud, align 2, !tbaa !126, !alias.scope !138
+  %i.kui = load i16, ptr %i.kue, align 2, !tbaa !126, !alias.scope !138
+  %i.kuj = insertelement <4 x i16> poison, i16 %i.kuf, i64 0
+  %i.kuk = insertelement <4 x i16> %i.kuj, i16 %i.kug, i64 1
+  %i.kul = insertelement <4 x i16> %i.kuk, i16 %i.kuh, i64 2
+  %i.kum = insertelement <4 x i16> %i.kul, i16 %i.kui, i64 3
+  %i.kun = add <4 x i16> %i.kum, %vec.phi1803     ; 2 uses
+  %i.kuo = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 4
+  %i.kup = getelementptr i8, ptr %i.ktp, i64 36
+  %i.kuq = getelementptr i8, ptr %i.ktq, i64 68
+  %i.kur = getelementptr i8, ptr %i.ktr, i64 100
+  %i.kus = load i16, ptr %i.kuo, align 4, !tbaa !126, !alias.scope !138
+  %i.kut = load i16, ptr %i.kup, align 4, !tbaa !126, !alias.scope !138
+  %i.kuu = load i16, ptr %i.kuq, align 4, !tbaa !126, !alias.scope !138
+  %i.kuv = load i16, ptr %i.kur, align 4, !tbaa !126, !alias.scope !138
+  %i.kuw = insertelement <4 x i16> poison, i16 %i.kus, i64 0
+  %i.kux = insertelement <4 x i16> %i.kuw, i16 %i.kut, i64 1
+  %i.kuy = insertelement <4 x i16> %i.kux, i16 %i.kuu, i64 2
+  %i.kuz = insertelement <4 x i16> %i.kuy, i16 %i.kuv, i64 3
+  %i.kva = add <4 x i16> %i.kuz, %vec.phi1802     ; 2 uses
+  %i.kvb = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 6
+  %i.kvc = getelementptr i8, ptr %i.ktp, i64 38
+  %i.kvd = getelementptr i8, ptr %i.ktq, i64 70
+  %i.kve = getelementptr i8, ptr %i.ktr, i64 102
+  %i.kvf = load i16, ptr %i.kvb, align 2, !tbaa !126, !alias.scope !138
+  %i.kvg = load i16, ptr %i.kvc, align 2, !tbaa !126, !alias.scope !138
+  %i.kvh = load i16, ptr %i.kvd, align 2, !tbaa !126, !alias.scope !138
+  %i.kvi = load i16, ptr %i.kve, align 2, !tbaa !126, !alias.scope !138
+  %i.kvj = insertelement <4 x i16> poison, i16 %i.kvf, i64 0
+  %i.kvk = insertelement <4 x i16> %i.kvj, i16 %i.kvg, i64 1
+  %i.kvl = insertelement <4 x i16> %i.kvk, i16 %i.kvh, i64 2
+  %i.kvm = insertelement <4 x i16> %i.kvl, i16 %i.kvi, i64 3
+  %i.kvn = add <4 x i16> %i.kvm, %vec.phi1801     ; 2 uses
+  %i.kvo = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 8
+  %i.kvp = getelementptr i8, ptr %i.ktp, i64 40
+  %i.kvq = getelementptr i8, ptr %i.ktq, i64 72
+  %i.kvr = getelementptr i8, ptr %i.ktr, i64 104
+  %i.kvs = load i16, ptr %i.kvo, align 8, !tbaa !126, !alias.scope !138
+  %i.kvt = load i16, ptr %i.kvp, align 8, !tbaa !126, !alias.scope !138
+  %i.kvu = load i16, ptr %i.kvq, align 8, !tbaa !126, !alias.scope !138
+  %i.kvv = load i16, ptr %i.kvr, align 8, !tbaa !126, !alias.scope !138
+  %i.kvw = insertelement <4 x i16> poison, i16 %i.kvs, i64 0
+  %i.kvx = insertelement <4 x i16> %i.kvw, i16 %i.kvt, i64 1
+  %i.kvy = insertelement <4 x i16> %i.kvx, i16 %i.kvu, i64 2
+  %i.kvz = insertelement <4 x i16> %i.kvy, i16 %i.kvv, i64 3
+  %i.kwa = add <4 x i16> %i.kvz, %vec.phi1800     ; 2 uses
+  %i.kwb = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 10
+  %i.kwc = getelementptr i8, ptr %i.ktp, i64 42
+  %i.kwd = getelementptr i8, ptr %i.ktq, i64 74
+  %i.kwe = getelementptr i8, ptr %i.ktr, i64 106
+  %i.kwf = load i16, ptr %i.kwb, align 2, !tbaa !126, !alias.scope !138
+  %i.kwg = load i16, ptr %i.kwc, align 2, !tbaa !126, !alias.scope !138
+  %i.kwh = load i16, ptr %i.kwd, align 2, !tbaa !126, !alias.scope !138
+  %i.kwi = load i16, ptr %i.kwe, align 2, !tbaa !126, !alias.scope !138
+  %i.kwj = insertelement <4 x i16> poison, i16 %i.kwf, i64 0
+  %i.kwk = insertelement <4 x i16> %i.kwj, i16 %i.kwg, i64 1
+  %i.kwl = insertelement <4 x i16> %i.kwk, i16 %i.kwh, i64 2
+  %i.kwm = insertelement <4 x i16> %i.kwl, i16 %i.kwi, i64 3
+  %i.kwn = add <4 x i16> %i.kwm, %vec.phi1799     ; 2 uses
+  %i.kwo = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 12
+  %i.kwp = getelementptr i8, ptr %i.ktp, i64 44
+  %i.kwq = getelementptr i8, ptr %i.ktq, i64 76
+  %i.kwr = getelementptr i8, ptr %i.ktr, i64 108
+  %i.kws = load i16, ptr %i.kwo, align 4, !tbaa !126, !alias.scope !138
+  %i.kwt = load i16, ptr %i.kwp, align 4, !tbaa !126, !alias.scope !138
+  %i.kwu = load i16, ptr %i.kwq, align 4, !tbaa !126, !alias.scope !138
+  %i.kwv = load i16, ptr %i.kwr, align 4, !tbaa !126, !alias.scope !138
+  %i.kww = insertelement <4 x i16> poison, i16 %i.kws, i64 0
+  %i.kwx = insertelement <4 x i16> %i.kww, i16 %i.kwt, i64 1
+  %i.kwy = insertelement <4 x i16> %i.kwx, i16 %i.kwu, i64 2
+  %i.kwz = insertelement <4 x i16> %i.kwy, i16 %i.kwv, i64 3
+  %i.kxa = add <4 x i16> %i.kwz, %vec.phi1798     ; 2 uses
+  %i.kxb = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 14
+  %i.kxc = getelementptr i8, ptr %i.ktp, i64 46
+  %i.kxd = getelementptr i8, ptr %i.ktq, i64 78
+  %i.kxe = getelementptr i8, ptr %i.ktr, i64 110
+  %i.kxf = load i16, ptr %i.kxb, align 2, !tbaa !126, !alias.scope !138
+  %i.kxg = load i16, ptr %i.kxc, align 2, !tbaa !126, !alias.scope !138
+  %i.kxh = load i16, ptr %i.kxd, align 2, !tbaa !126, !alias.scope !138
+  %i.kxi = load i16, ptr %i.kxe, align 2, !tbaa !126, !alias.scope !138
+  %i.kxj = insertelement <4 x i16> poison, i16 %i.kxf, i64 0
+  %i.kxk = insertelement <4 x i16> %i.kxj, i16 %i.kxg, i64 1
+  %i.kxl = insertelement <4 x i16> %i.kxk, i16 %i.kxh, i64 2
+  %i.kxm = insertelement <4 x i16> %i.kxl, i16 %i.kxi, i64 3
+  %i.kxn = add <4 x i16> %i.kxm, %vec.phi1797     ; 2 uses
+  %i.kxo = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 16
+  %i.kxp = getelementptr i8, ptr %i.ktp, i64 48
+  %i.kxq = getelementptr i8, ptr %i.ktq, i64 80
+  %i.kxr = getelementptr i8, ptr %i.ktr, i64 112
+  %i.kxs = load i16, ptr %i.kxo, align 16, !tbaa !126, !alias.scope !138
+  %i.kxt = load i16, ptr %i.kxp, align 16, !tbaa !126, !alias.scope !138
+  %i.kxu = load i16, ptr %i.kxq, align 16, !tbaa !126, !alias.scope !138
+  %i.kxv = load i16, ptr %i.kxr, align 16, !tbaa !126, !alias.scope !138
+  %i.kxw = insertelement <4 x i16> poison, i16 %i.kxs, i64 0
+  %i.kxx = insertelement <4 x i16> %i.kxw, i16 %i.kxt, i64 1
+  %i.kxy = insertelement <4 x i16> %i.kxx, i16 %i.kxu, i64 2
+  %i.kxz = insertelement <4 x i16> %i.kxy, i16 %i.kxv, i64 3
+  %i.kya = add <4 x i16> %i.kxz, %vec.phi1796     ; 2 uses
+  %i.kyb = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 18
+  %i.kyc = getelementptr i8, ptr %i.ktp, i64 50
+  %i.kyd = getelementptr i8, ptr %i.ktq, i64 82
+  %i.kye = getelementptr i8, ptr %i.ktr, i64 114
+  %i.kyf = load i16, ptr %i.kyb, align 2, !tbaa !126, !alias.scope !138
+  %i.kyg = load i16, ptr %i.kyc, align 2, !tbaa !126, !alias.scope !138
+  %i.kyh = load i16, ptr %i.kyd, align 2, !tbaa !126, !alias.scope !138
+  %i.kyi = load i16, ptr %i.kye, align 2, !tbaa !126, !alias.scope !138
+  %i.kyj = insertelement <4 x i16> poison, i16 %i.kyf, i64 0
+  %i.kyk = insertelement <4 x i16> %i.kyj, i16 %i.kyg, i64 1
+  %i.kyl = insertelement <4 x i16> %i.kyk, i16 %i.kyh, i64 2
+  %i.kym = insertelement <4 x i16> %i.kyl, i16 %i.kyi, i64 3
+  %i.kyn = add <4 x i16> %i.kym, %vec.phi1795     ; 2 uses
+  %i.kyo = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 20
+  %i.kyp = getelementptr i8, ptr %i.ktp, i64 52
+  %i.kyq = getelementptr i8, ptr %i.ktq, i64 84
+  %i.kyr = getelementptr i8, ptr %i.ktr, i64 116
+  %i.kys = load i16, ptr %i.kyo, align 4, !tbaa !126, !alias.scope !138
+  %i.kyt = load i16, ptr %i.kyp, align 4, !tbaa !126, !alias.scope !138
+  %i.kyu = load i16, ptr %i.kyq, align 4, !tbaa !126, !alias.scope !138
+  %i.kyv = load i16, ptr %i.kyr, align 4, !tbaa !126, !alias.scope !138
+  %i.kyw = insertelement <4 x i16> poison, i16 %i.kys, i64 0
+  %i.kyx = insertelement <4 x i16> %i.kyw, i16 %i.kyt, i64 1
+  %i.kyy = insertelement <4 x i16> %i.kyx, i16 %i.kyu, i64 2
+  %i.kyz = insertelement <4 x i16> %i.kyy, i16 %i.kyv, i64 3
+  %i.kza = add <4 x i16> %i.kyz, %vec.phi1794     ; 2 uses
+  %i.kzb = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 22
+  %i.kzc = getelementptr i8, ptr %i.ktp, i64 54
+  %i.kzd = getelementptr i8, ptr %i.ktq, i64 86
+  %i.kze = getelementptr i8, ptr %i.ktr, i64 118
+  %i.kzf = load i16, ptr %i.kzb, align 2, !tbaa !126, !alias.scope !138
+  %i.kzg = load i16, ptr %i.kzc, align 2, !tbaa !126, !alias.scope !138
+  %i.kzh = load i16, ptr %i.kzd, align 2, !tbaa !126, !alias.scope !138
+  %i.kzi = load i16, ptr %i.kze, align 2, !tbaa !126, !alias.scope !138
+  %i.kzj = insertelement <4 x i16> poison, i16 %i.kzf, i64 0
+  %i.kzk = insertelement <4 x i16> %i.kzj, i16 %i.kzg, i64 1
+  %i.kzl = insertelement <4 x i16> %i.kzk, i16 %i.kzh, i64 2
+  %i.kzm = insertelement <4 x i16> %i.kzl, i16 %i.kzi, i64 3
+  %i.kzn = add <4 x i16> %i.kzm, %vec.phi1793     ; 2 uses
+  %i.kzo = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 24
+  %i.kzp = getelementptr i8, ptr %i.ktp, i64 56
+  %i.kzq = getelementptr i8, ptr %i.ktq, i64 88
+  %i.kzr = getelementptr i8, ptr %i.ktr, i64 120
+  %i.kzs = load i16, ptr %i.kzo, align 8, !tbaa !126, !alias.scope !138
+  %i.kzt = load i16, ptr %i.kzp, align 8, !tbaa !126, !alias.scope !138
+  %i.kzu = load i16, ptr %i.kzq, align 8, !tbaa !126, !alias.scope !138
+  %i.kzv = load i16, ptr %i.kzr, align 8, !tbaa !126, !alias.scope !138
+  %i.kzw = insertelement <4 x i16> poison, i16 %i.kzs, i64 0
+  %i.kzx = insertelement <4 x i16> %i.kzw, i16 %i.kzt, i64 1
+  %i.kzy = insertelement <4 x i16> %i.kzx, i16 %i.kzu, i64 2
+  %i.kzz = insertelement <4 x i16> %i.kzy, i16 %i.kzv, i64 3
+  %i.laa = add <4 x i16> %i.kzz, %vec.phi1792     ; 2 uses
+  %i.lab = getelementptr inbounds nuw i8, ptr %next.gep1805, i64 26
+  %i.lac = getelementptr i8, ptr %i.ktp, i64 58
+  %i.lad = getelementptr i8, ptr %i.ktq, i64 90
+  %i.lae = getelementptr i8, ptr %i.ktr, i64 122
+  %i.laf = load i16, ptr %i.lab, align 2, !tbaa !126, !alias.scope !138
+  %i.lag = load i16, ptr %i.lac, align 2, !tbaa !126, !alias.scope !138
+  %i.lah = load i16, ptr %i.lad, align 2, !tbaa !126, !alias.scope !138
+end_hunk_0
