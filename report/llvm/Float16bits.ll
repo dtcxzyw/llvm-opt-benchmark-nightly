@@ -77,8 +77,8 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.e = lshr i32 %i.b, 16
   %i.f = and i32 %i.e, 1
-  %i.g = add i32 %i.b, 32767
-  %i.h = add i32 %i.g, %i.f
+  %i.g = add nuw nsw i32 %i.b, 32767
+  %i.h = add nuw nsw i32 %i.g, %i.f
   %i.i = lshr i32 %i.h, 16
   %i.j = trunc nuw i32 %i.i to i16
   br label %_ZN12_GLOBAL__N_112float2bfloatEf.exit
@@ -172,8 +172,8 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.e = lshr i32 %i.b, 16
   %i.f = and i32 %i.e, 1
-  %i.g = add i32 %i.b, 32767
-  %i.h = add i32 %i.g, %i.f
+  %i.g = add nuw nsw i32 %i.b, 32767
+  %i.h = add nuw nsw i32 %i.g, %i.f
   %i.i = lshr i32 %i.h, 16
   br label %_ZN12_GLOBAL__N_112float2bfloatEf.exit
 

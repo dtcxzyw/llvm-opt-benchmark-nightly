@@ -204,12 +204,12 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.m, label %_ZNK2v84base6Double10NextDoubleEv.exit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.n = add i64 %i.j, -1
+  %i.n = add nsw i64 %i.j, -1
   %i.o = bitcast i64 %i.n to double
   br label %_ZNK2v84base6Double10NextDoubleEv.exit
 
 bb.i:                                             ; preds = %bb.f
-  %i.p = add nuw i64 %i.j, 1
+  %i.p = add nuw nsw i64 %i.j, 1
   %i.q = bitcast i64 %i.p to double
   br label %_ZNK2v84base6Double10NextDoubleEv.exit
 
