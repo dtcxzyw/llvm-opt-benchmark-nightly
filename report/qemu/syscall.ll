@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(64) %1, i8 noundef 0, i64 noundef 64, i1 noundef false) #29
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  %.val30.i = load i64, ptr %i.d, align 1         ; 3 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 3 uses
+  %.val30.i = load i64, ptr %i.d, align 1         ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   store i64 %.val30.i, ptr %i.e, align 8
   %.not.i = icmp eq i64 %.val30.i, 0
@@ -214,16 +214,17 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  %i.g = load i64, ptr %i.f, align 8
-  %i.h = tail call ptr @lock_user(i32 noundef 3, i64 noundef %i.g, i64 noundef %.val30.i, i1 noundef zeroext false) #29 ; 2 uses
+  %5 = load i64, ptr %i.f, align 8
+  %i.g = load i64, ptr %i.d, align 8
+  %i.h = tail call ptr @lock_user(i32 noundef 3, i64 noundef %5, i64 noundef %i.g, i1 noundef zeroext false) #29 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 24
   store ptr %i.h, ptr %i.i, align 8
   %.not24.i = icmp eq ptr %i.h, null
   br i1 %.not24.i, label %target_to_host_drmversion.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
-  %.val29.i = load i64, ptr %i.j, align 1         ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 3 uses
+  %.val29.i = load i64, ptr %i.j, align 1         ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   store i64 %.val29.i, ptr %i.k, align 8
   %.not25.i = icmp eq i64 %.val29.i, 0
@@ -231,16 +232,17 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 40
-  %i.m = load i64, ptr %i.l, align 8
-  %i.n = tail call ptr @lock_user(i32 noundef 3, i64 noundef %i.m, i64 noundef %.val29.i, i1 noundef zeroext false) #29 ; 2 uses
+  %6 = load i64, ptr %i.l, align 8
+  %i.m = load i64, ptr %i.j, align 8
+  %i.n = tail call ptr @lock_user(i32 noundef 3, i64 noundef %6, i64 noundef %i.m, i1 noundef zeroext false) #29 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40
   store ptr %i.n, ptr %i.o, align 8
   %.not26.i = icmp eq ptr %i.n, null
   br i1 %.not26.i, label %target_to_host_drmversion.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 48 ; 2 uses
-  %.val.i = load i64, ptr %i.p, align 1           ; 3 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 48 ; 3 uses
+  %.val.i = load i64, ptr %i.p, align 1           ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   store i64 %.val.i, ptr %i.q, align 8
   %.not27.i = icmp eq i64 %.val.i, 0
@@ -248,8 +250,9 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 bb.h:                                             ; preds = %bb.g
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 56
-  %i.s = load i64, ptr %i.r, align 8
-  %i.t = tail call ptr @lock_user(i32 noundef 3, i64 noundef %i.s, i64 noundef %.val.i, i1 noundef zeroext false) #29 ; 2 uses
+  %7 = load i64, ptr %i.r, align 8
+  %i.s = load i64, ptr %i.p, align 8
+  %i.t = tail call ptr @lock_user(i32 noundef 3, i64 noundef %7, i64 noundef %i.s, i1 noundef zeroext false) #29 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 56
   store ptr %i.t, ptr %i.u, align 8
   %.not28.i = icmp eq ptr %i.t, null
