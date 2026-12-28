@@ -206,7 +206,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.bh, label %bb.j, label %.preheader.i.i.i.i.i.i.preheader
 
 .preheader.i.i.i.i.i.i.preheader:                 ; preds = %bb.i
-  %min.iters.check = icmp ult i64 %.val34, 8
+  %min.iters.check = icmp ult i64 %.val34, 7
   br i1 %min.iters.check, label %.preheader.i.i.i.i.i.i.preheader355, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.preheader.i.i.i.i.i.i.preheader

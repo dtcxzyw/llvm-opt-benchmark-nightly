@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = ptrtoint ptr %0 to i64
   %i.d = sub nuw i64 %i.b, %i.c                   ; 4 uses
   %i.e = lshr i64 %i.d, 4                         ; 4 uses
-  %min.iters.check = icmp ult i64 %i.d, 160
+  %min.iters.check = icmp ult i64 %i.d, 144
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.b
@@ -310,7 +310,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = ptrtoint ptr %0 to i64
   %i.d = sub nuw i64 %i.b, %i.c                   ; 4 uses
   %i.e = lshr i64 %i.d, 4                         ; 4 uses
-  %min.iters.check = icmp ult i64 %i.d, 160
+  %min.iters.check = icmp ult i64 %i.d, 144
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.b

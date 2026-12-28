@@ -204,7 +204,7 @@ bb.a:
 
 .lr.ph.preheader:                                 ; preds = %bb.a
   %wide.trip.count = zext nneg i32 %2 to i64      ; 6 uses
-  %min.iters.check = icmp ult i32 %2, 8
+  %min.iters.check = icmp ult i32 %2, 7
   br i1 %min.iters.check, label %.lr.ph.preheader14, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
@@ -321,7 +321,7 @@ bb.a:
 
 .lr.ph.preheader:                                 ; preds = %bb.a
   %wide.trip.count = zext nneg i32 %3 to i64      ; 6 uses
-  %min.iters.check = icmp ult i32 %3, 8
+  %min.iters.check = icmp ult i32 %3, 7
   br i1 %min.iters.check, label %.lr.ph.preheader27, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
@@ -444,7 +444,7 @@ bb.a:
 
 .lr.ph.preheader:                                 ; preds = %bb.a
   %wide.trip.count = zext nneg i32 %3 to i64      ; 6 uses
-  %min.iters.check = icmp ult i32 %3, 8
+  %min.iters.check = icmp ult i32 %3, 7
   br i1 %min.iters.check, label %.lr.ph.preheader27, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
@@ -847,7 +847,7 @@ bb.a:
   %scevgep85 = getelementptr i8, ptr %4, i64 %i.h
   %scevgep86 = getelementptr i8, ptr %3, i64 %i.h
   %scevgep87 = getelementptr i8, ptr %5, i64 %i.h ; 2 uses
-  %min.iters.check89 = icmp ult i32 %i.a, 4
+  %min.iters.check89 = icmp ult i32 %i.a, 3
   %bound091 = icmp ult ptr %5, %scevgep86
   %bound192 = icmp ult ptr %3, %scevgep87
   %found.conflict93 = and i1 %bound091, %bound192
@@ -860,7 +860,7 @@ bb.a:
   %xtraiter = and i64 %wide.trip.count.i, 1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %i.i = add nsw i64 %wide.trip.count.i, -1
-  %min.iters.check = icmp ult i32 %i.a, 4
+  %min.iters.check = icmp ult i32 %i.a, 3
   %bound0 = icmp ult ptr %9, %scevgep66
   %bound1 = icmp ult ptr %7, %scevgep67
   %found.conflict = and i1 %bound0, %bound1
@@ -1131,7 +1131,7 @@ bb.a:
   %min.iters.check206 = icmp eq i32 %2, 1
   %n.vec208 = and i64 %wide.trip.count.i, 2147483646 ; 3 uses
   %cmp.n223 = icmp eq i64 %n.vec208, %wide.trip.count.i
-  %min.iters.check184 = icmp ult i32 %2, 4
+  %min.iters.check184 = icmp ult i32 %2, 3
   %bound0186 = icmp ult ptr %9, %scevgep181
   %bound1187 = icmp ult ptr %6, %scevgep182
   %found.conflict188 = and i1 %bound0186, %bound1187
@@ -1150,7 +1150,7 @@ bb.a:
   %min.iters.check135 = icmp eq i32 %2, 1
   %n.vec137 = and i64 %wide.trip.count.i, 2147483646 ; 3 uses
   %cmp.n147 = icmp eq i64 %n.vec137, %wide.trip.count.i
-  %min.iters.check = icmp ult i32 %2, 4
+  %min.iters.check = icmp ult i32 %2, 3
   %bound0 = icmp ult ptr %5, %scevgep126
   %bound1 = icmp ult ptr %3, %scevgep127
   %found.conflict = and i1 %bound0, %bound1

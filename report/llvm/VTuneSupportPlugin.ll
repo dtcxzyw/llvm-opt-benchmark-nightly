@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.s = load ptr, ptr %0, align 8, !tbaa !52     ; 7 uses
-  %min.iters.check = icmp ult i32 %i.n, 8
+  %min.iters.check = icmp ult i32 %i.n, 7
   br i1 %min.iters.check, label %.lr.ph.i.i.i.i.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.g
@@ -292,7 +292,7 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.j
   %i.ap = load ptr, ptr %0, align 8, !tbaa !52    ; 7 uses
-  %min.iters.check62 = icmp ult i32 %i.q, 8
+  %min.iters.check62 = icmp ult i32 %i.q, 7
   br i1 %min.iters.check62, label %.lr.ph.i.i.i.i.i35.preheader, label %vector.memcheck63
 
 vector.memcheck63:                                ; preds = %bb.k
@@ -695,7 +695,7 @@ _ZSt13move_backwardIPSt4pairImmES2_ET0_T_S4_S3_.exit: ; preds = %.lr.ph.i.i.i.i.
   br i1 %i.cl, label %.lr.ph.i.i.i.i.i49.preheader, label %_ZSt4copyIPSt4pairImmES2_ET0_T_S4_S3_.exit
 
 .lr.ph.i.i.i.i.i49.preheader:                     ; preds = %_ZSt13move_backwardIPSt4pairImmES2_ET0_T_S4_S3_.exit
-  %min.iters.check = icmp ult i64 %i.aa, 26
+  %min.iters.check = icmp ult i64 %i.aa, 25
   br i1 %min.iters.check, label %.lr.ph.i.i.i.i.i49.preheader130, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.i49.preheader
@@ -779,7 +779,7 @@ bb.i:                                             ; preds = %_ZN4llvm15SmallVect
   %i.do = sub nsw i64 0, %i.al
   %i.dp = getelementptr inbounds [16 x i8], ptr %i.dn, i64 %i.do
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dp, ptr align 8 %i.aj, i64 %gepdiff, i1 false)
-  %min.iters.check104 = icmp ult i64 %i.al, 26
+  %min.iters.check104 = icmp ult i64 %i.al, 25
   br i1 %min.iters.check104, label %.lr.ph.preheader129, label %vector.memcheck105
 
 vector.memcheck105:                               ; preds = %.lr.ph.preheader
