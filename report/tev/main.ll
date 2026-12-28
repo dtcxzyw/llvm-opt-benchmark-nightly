@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.c
 bb.g:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 144
-  %i.i = load i8, ptr %i.h, align 8, !tbaa !255, !range !98, !noundef !99 ; 2 uses
+  %i.i = load i8, ptr %i.h, align 8, !tbaa !255, !range !98, !noundef !99
   %i.j = trunc nuw i8 %i.i to i1
   call void @llvm.experimental.noalias.scope.decl(metadata !2270)
   call void @llvm.experimental.noalias.scope.decl(metadata !2271)
@@ -227,10 +227,11 @@ bb.i:                                             ; preds = %bb.g
   br label %_ZNSt3__18expectedINS_6vectorINS_10shared_ptrIN3tev5ImageEEENS_9allocatorIS5_EEEENS3_14ImageLoadErrorEEC2B8ne180100EOSA_Qaaaa23is_move_constructible_vIT_E23is_move_constructible_vIT0_Entaa33is_trivially_move_constructible_vISC_E33is_trivially_move_constructible_vISD_E.exit
 
 _ZNSt3__18expectedINS_6vectorINS_10shared_ptrIN3tev5ImageEEENS_9allocatorIS5_EEEENS3_14ImageLoadErrorEEC2B8ne180100EOSA_Qaaaa23is_move_constructible_vIT_E23is_move_constructible_vIT0_Entaa33is_trivially_move_constructible_vISC_E33is_trivially_move_constructible_vISD_E.exit: ; preds = %bb.h, %bb.i
+  %.pre-phi.i.i.i.i = phi i8 [ 1, %bb.h ], [ 0, %bb.i ]
   %.sink.i.i.i.i.i.i.i.i.i = phi ptr [ %i.l, %bb.h ], [ getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3tev14ImageLoadErrorE, i64 16), %bb.i ]
   store ptr %.sink.i.i.i.i.i.i.i.i.i, ptr %0, align 8, !alias.scope !2274
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 %i.i, ptr %i.o, align 8, !tbaa !699
+  store i8 %.pre-phi.i.i.i.i, ptr %i.o, align 8, !tbaa !699
   %i.p = load i8, ptr %i.b, align 8, !tbaa !2269, !range !98, !noundef !99
   %i.q = trunc nuw i8 %i.p to i1
   br i1 %i.q, label %bb.j, label %_ZNSt3__111unique_lockINS_5mutexEED2B8ne180100Ev.exit

@@ -204,7 +204,12 @@ bb.bo:                                            ; preds = %bb.bl
   %or.cond2.i.i = and i1 %i.ec, %i.ed
   %i.ee = icmp samesign ugt i8 %i.cx, 5
   %or.cond4.i.i = and i1 %or.cond2.i.i, %i.ee
-  br i1 %or.cond4.i.i, label %bb.bp, label %_RNvMs5_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_14DateTimeParser19parse_iso_week_date.exit, !prof !811
+  br i1 %or.cond4.i.i, label %bb.bp, label %..thread_crit_edge.i.i, !prof !811
+
+..thread_crit_edge.i.i:                           ; preds = %bb.bo
+  %4 = zext nneg i8 %narrow253 to i32
+  %5 = shl nuw nsw i32 %4, 16
+  br label %_RNvMs5_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_14DateTimeParser19parse_iso_week_date.exit
 
 bb.bp:                                            ; preds = %bb.bk, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil21is_long_iso_week_year.exit.i.i, %bb.bo
   %.sroa.6.0.i.ph.i = phi i32 [ 7679, %bb.bo ], [ 2303, %bb.bk ], [ 2047, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil21is_long_iso_week_year.exit.i.i ]
@@ -241,11 +246,10 @@ _RNCINvXsk_NtCsa9sSWSfjDbm_4jiff5errorINtNtCs3oUPovFnLWP_4core6result6ResultNtNt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !788
   br label %_RNvMs5_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_14DateTimeParser19parse_iso_week_date.exit.thread
 
-_RNvMs5_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_14DateTimeParser19parse_iso_week_date.exit: ; preds = %bb.bm, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil21is_long_iso_week_year.exit.i.i, %bb.bo
-  %4 = zext nneg i8 %narrow253 to i32
-  %.sroa.4.0.insert.shift.i.i = shl nuw nsw i32 %4, 16
+_RNvMs5_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_14DateTimeParser19parse_iso_week_date.exit: ; preds = %bb.bm, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil21is_long_iso_week_year.exit.i.i, %..thread_crit_edge.i.i
+  %.sroa.4.0.insert.ext.pre-phi.i.i = phi i32 [ %5, %..thread_crit_edge.i.i ], [ 3473408, %bb.bm ], [ 3473408, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil21is_long_iso_week_year.exit.i.i ]
   %.sroa.017.0.insert.ext.i.i = zext i16 %.sroa.534.0.copyload.i to i32
-  %.sroa.017.0.insert.insert.i.i = or disjoint i32 %.sroa.4.0.insert.shift.i.i, %.sroa.017.0.insert.ext.i.i
+  %.sroa.017.0.insert.insert.i.i = or disjoint i32 %.sroa.4.0.insert.ext.pre-phi.i.i, %.sroa.017.0.insert.ext.i.i
   %.sroa.15.8.extract.trunc = trunc nuw nsw i32 %.sroa.017.0.insert.insert.i.i to i24
   store ptr %i.cu, ptr %i.j, align 8
   %.sroa.75.0..sroa_idx6 = getelementptr inbounds nuw i8, ptr %i.j, i64 8

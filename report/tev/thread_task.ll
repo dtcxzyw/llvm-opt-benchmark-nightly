@@ -175,11 +175,11 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %.critedge82.i, %bb.j
   %.sink88.i = phi i64 [ 4084, %.critedge82.i ], [ 4080, %bb.j ]
+  %.pre-phi86.i = phi i64 [ 0, %.critedge82.i ], [ 1, %bb.j ]
   %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 %.sink88.i
   store atomic i32 0, ptr %i.cj seq_cst, align 4
   %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 4072
-  %3 = zext nneg i32 %i.bn to i64                 ; 2 uses
-  %i.cl = getelementptr inbounds nuw [4 x i8], ptr %i.ck, i64 %3
+  %i.cl = getelementptr inbounds nuw [4 x i8], ptr %i.ck, i64 %.pre-phi86.i
   store i32 0, ptr %i.cl, align 4, !tbaa !88
   %i.cm = getelementptr inbounds nuw i8, ptr %i.bq, i64 8
   store i32 0, ptr %i.cm, align 8, !tbaa !94
@@ -321,6 +321,7 @@ bb.x:                                             ; preds = %._crit_edge.thread,
   %i.eo = getelementptr inbounds nuw i8, ptr %.3, i64 24
   store ptr null, ptr %i.eo, align 8, !tbaa !100
   %i.ep = getelementptr inbounds nuw i8, ptr %0, i64 5268
+  %3 = zext nneg i32 %i.bn to i64
   %i.eq = getelementptr inbounds nuw [4 x i8], ptr %i.ep, i64 %3
   store atomic i32 0, ptr %i.eq seq_cst, align 4
   br i1 %.not78.i, label %bb.y, label %.critedge

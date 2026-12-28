@@ -204,9 +204,11 @@ bb.i:                                             ; preds = %bb.f
   %i.r = zext nneg i32 %3 to i64
   %i.s = mul nuw nsw i64 %i.r, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr align 1 %2, i64 %i.s, i1 false)
+  %.pre = trunc i32 %3 to i16
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.g, %bb.i
+  %.pre-phi = phi i16 [ 0, %bb.g ], [ %.pre, %bb.i ] ; 2 uses
   tail call void @png_free_data(ptr noundef nonnull %0, ptr noundef nonnull %1, i32 noundef 4096, i32 noundef 0) #11
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 600 ; 3 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !123
@@ -216,11 +218,10 @@ bb.j:                                             ; preds = %bb.g, %bb.i
   %i.w = tail call noalias ptr @png_calloc(ptr noundef nonnull %0, i64 noundef 768) #11 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 24
   store ptr %i.w, ptr %i.x, align 8, !tbaa !124
-  %5 = trunc i32 %3 to i16                        ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i16 %5, ptr %i.y, align 8, !tbaa !61
+  store i16 %.pre-phi, ptr %i.y, align 8, !tbaa !61
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 608
-  store i16 %5, ptr %i.z, align 8, !tbaa !125
+  store i16 %.pre-phi, ptr %i.z, align 8, !tbaa !125
   br i1 %i.l, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j

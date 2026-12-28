@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   ]
 
 iter.check718:                                    ; preds = %.preheader309, %bb.ac
-  %indvars.iv509 = phi i64 [ 0, %.preheader309 ], [ %indvars.iv.next510, %bb.ac ] ; 9 uses
+  %indvars.iv509 = phi i64 [ 0, %.preheader309 ], [ %indvars.iv.next510, %bb.ac ] ; 8 uses
   %i.me = getelementptr inbounds nuw [2 x i8], ptr %i.a, i64 %indvars.iv509 ; 2 uses
   %i.mf = load i16, ptr %i.me, align 2, !tbaa !79
   %i.mg = sext i16 %i.mf to i32
@@ -608,11 +608,13 @@ bb.ab:                                            ; preds = %bb.ab, %.lr.ph361.1
   br i1 %i.adk, label %bb.ab, label %.split367.us, !llvm.loop !117
 
 .split367.us:                                     ; preds = %bb.ab, %bb.j, %.preheader293.us.preheader, %.preheader293.preheader, %._crit_edge362.split, %._crit_edge362.split.us.us
-  %i.adl = phi i16 [ %i.pr, %.preheader293.us.preheader ], [ %i.pr, %.preheader293.preheader ], [ %i.qe, %._crit_edge362.split.us.us ], [ %i.qw, %bb.j ], [ %i.aco, %._crit_edge362.split ], [ %i.adh, %bb.ab ] ; 7 uses
+  %.pre-phi = phi i32 [ 0, %._crit_edge362.split.us.us ], [ 0, %.preheader293.us.preheader ], [ 1, %.preheader293.preheader ], [ 0, %bb.j ], [ 1, %._crit_edge362.split ], [ 1, %bb.ab ]
+  %i.adl = phi i16 [ %i.qe, %._crit_edge362.split.us.us ], [ %i.pr, %.preheader293.us.preheader ], [ %i.pr, %.preheader293.preheader ], [ %i.qw, %bb.j ], [ %i.aco, %._crit_edge362.split ], [ %i.adh, %bb.ab ] ; 7 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(770) %.sroa.sel.idx.sroa.sel.idx.sroa.sel, ptr noundef nonnull align 4 dereferenceable(770) %i.oy, i64 %i.pb, i1 false)
   %indvars.iv.next506 = add nuw nsw i64 %indvars.iv505, 1
-  %1 = or i64 %indvars.iv505, %indvars.iv509
-  %.not263.not = icmp eq i64 %1, 0
+  %1 = trunc nuw nsw i64 %indvars.iv505 to i32
+  %2 = or i32 %.pre-phi, %1
+  %.not263.not = icmp eq i32 %2, 0
   br i1 %.not263.not, label %bb.h, label %bb.ac, !llvm.loop !121
 
 bb.ac:                                            ; preds = %.split367.us

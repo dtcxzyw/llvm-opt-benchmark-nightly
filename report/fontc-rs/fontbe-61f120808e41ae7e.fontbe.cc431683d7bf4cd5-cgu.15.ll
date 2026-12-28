@@ -205,7 +205,12 @@ bb.d:                                             ; preds = %bb.c
   %or.cond18.i.i.i.i.i = and i1 %.not.i8.1.i.i.i.i.i, %.not.i8.2.i.i.i.i.i
   %.not.i8.3.i.i.i.i.i = icmp eq i32 %.sroa.8.0.extract.shift.i.i.i.i.i, 97
   %or.cond19.i.i.i.i.i = and i1 %.not.i8.3.i.i.i.i.i, %or.cond18.i.i.i.i.i
-  br i1 %or.cond19.i.i.i.i.i, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCs2sOuOmxaxiH_7tinystr9asciibyte9AsciiByteINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe.exit.thread.i.i.i.i.i, label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i
+  br i1 %or.cond19.i.i.i.i.i, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCs2sOuOmxaxiH_7tinystr9asciibyte9AsciiByteINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe.exit.thread.i.i.i.i.i, label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread25.i.i.i.i
+
+_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread25.i.i.i.i: ; preds = %.lr.ph.i4.1.i.i.i.i.i
+  %.sroa.4.0.insert.insert.i27.i.i.i.i = and i32 %i.j, -256
+  %.sroa.0.0.insert.insert.i28.i.i.i.i = or disjoint i32 %.sroa.4.0.insert.insert.i27.i.i.i.i, 75
+  br label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i
 
 _RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCs2sOuOmxaxiH_7tinystr9asciibyte9AsciiByteINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe.exit.thread.i.i.i.i.i: ; preds = %.lr.ph.i4.1.i.i.i.i.i, %.lr.ph.i.1.i.i.i.i.i
   %i.m = load i8, ptr %i.l, align 1, !range !13, !alias.scope !2458, !noalias !2459, !noundef !5
@@ -216,8 +221,8 @@ _RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0
   store i8 1, ptr %i.l, align 1, !alias.scope !2458, !noalias !2459
   br label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i
 
-_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i: ; preds = %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread21.i.i.i.i, %.lr.ph.i4.1.i.i.i.i.i, %.lr.ph.i.1.i.i.i.i.i, %bb.d
-  %.sroa.4.sroa.0.0.i24.i.i.i.i = phi i32 [ 1953198664, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread21.i.i.i.i ], [ %i.j, %.lr.ph.i4.1.i.i.i.i.i ], [ %i.j, %.lr.ph.i.1.i.i.i.i.i ], [ %i.j, %bb.d ] ; 2 uses
+_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i: ; preds = %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread21.i.i.i.i, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread25.i.i.i.i, %.lr.ph.i.1.i.i.i.i.i, %bb.d
+  %.sroa.4.sroa.0.0.i24.i.i.i.i = phi i32 [ 1953198664, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread21.i.i.i.i ], [ %.sroa.0.0.insert.insert.i28.i.i.i.i, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread25.i.i.i.i ], [ %i.j, %.lr.ph.i.1.i.i.i.i.i ], [ %i.j, %bb.d ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2460
   store i32 %.sroa.4.sroa.0.0.i24.i.i.i.i, ptr %i.a, align 4, !noalias !2461
   %i.o = call noundef zeroext i1 @_RNvXs1_NtNtNtCsf3Ta7LF998c_4core3ops8function5implsQNCNCINvNtNtCshxhuDJfZv4T_6fontbe8features10properties16scripts_by_glyphINtNtNtNtCs5Xr050g3D4S_3std11collections4hash3map7HashMapmNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16EE00INtB7_5FnMutTRINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_EEE8call_mutBZ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) dereferenceable(4) %i.a)
@@ -320,7 +325,12 @@ bb.b:                                             ; preds = %.lr.ph.i
   %or.cond18.i.i.i.i.i = and i1 %.not.i8.1.i.i.i.i.i, %.not.i8.2.i.i.i.i.i
   %.not.i8.3.i.i.i.i.i = icmp eq i32 %.sroa.8.0.extract.shift.i.i.i.i.i, 97
   %or.cond19.i.i.i.i.i = and i1 %.not.i8.3.i.i.i.i.i, %or.cond18.i.i.i.i.i
-  br i1 %or.cond19.i.i.i.i.i, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCs2sOuOmxaxiH_7tinystr9asciibyte9AsciiByteINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe.exit.thread.i.i.i.i.i, label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i
+  br i1 %or.cond19.i.i.i.i.i, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCs2sOuOmxaxiH_7tinystr9asciibyte9AsciiByteINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe.exit.thread.i.i.i.i.i, label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread7.i.i.i.i
+
+_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread7.i.i.i.i: ; preds = %.lr.ph.i4.1.i.i.i.i.i
+  %.sroa.4.0.insert.insert.i9.i.i.i.i = and i32 %i.g, -256
+  %.sroa.0.0.insert.insert.i10.i.i.i.i = or disjoint i32 %.sroa.4.0.insert.insert.i9.i.i.i.i, 75
+  br label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i
 
 _RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCs2sOuOmxaxiH_7tinystr9asciibyte9AsciiByteINtB5_14SlicePartialEqBC_E17equal_same_lengthCshxhuDJfZv4T_6fontbe.exit.thread.i.i.i.i.i: ; preds = %.lr.ph.i4.1.i.i.i.i.i, %.lr.ph.i.1.i.i.i.i.i
   %i.i = load i8, ptr %1, align 1, !range !13, !alias.scope !2472, !noalias !2473, !noundef !5
@@ -331,8 +341,8 @@ _RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0
   store i8 1, ptr %1, align 1, !alias.scope !2472, !noalias !2473
   br label %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i
 
-_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i: ; preds = %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread3.i.i.i.i, %.lr.ph.i4.1.i.i.i.i.i, %.lr.ph.i.1.i.i.i.i.i, %bb.b
-  %.sroa.4.sroa.0.0.i6.i.i.i.i = phi i32 [ 1953198664, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread3.i.i.i.i ], [ %i.g, %.lr.ph.i4.1.i.i.i.i.i ], [ %i.g, %.lr.ph.i.1.i.i.i.i.i ], [ %i.g, %bb.b ]
+_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.i.i.i.i: ; preds = %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread3.i.i.i.i, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread7.i.i.i.i, %.lr.ph.i.1.i.i.i.i.i, %bb.b
+  %.sroa.4.sroa.0.0.i6.i.i.i.i = phi i32 [ 1953198664, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread3.i.i.i.i ], [ %.sroa.0.0.insert.insert.i10.i.i.i.i, %_RNCNvNtNtCshxhuDJfZv4T_6fontbe8features10properties25unicode_script_extensions0B7_.exit.thread7.i.i.i.i ], [ %i.g, %.lr.ph.i.1.i.i.i.i.i ], [ %i.g, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2473
   store i32 %.sroa.4.sroa.0.0.i6.i.i.i.i, ptr %i.a, align 4, !noalias !2473
   %i.k = call noundef zeroext i1 @_RINvMs1_NtCsbDKHzkXHCUM_9hashbrown3mapINtB6_7HashMapINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_EuNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE12contains_keyBO_ECshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %2, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) dereferenceable(4) %i.a)

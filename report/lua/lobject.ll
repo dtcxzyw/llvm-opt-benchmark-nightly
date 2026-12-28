@@ -204,7 +204,11 @@ isneg.exit.i:                                     ; preds = %.sink.split.i.i, %b
   %.341.i = phi ptr [ %storemerge.i, %bb.c ], [ %i.j, %.sink.split.i.i ] ; 4 uses
   %.0.i.i = phi i32 [ 0, %bb.c ], [ %.0.ph.i.i, %.sink.split.i.i ] ; 2 uses
   %i.l = icmp eq i8 %i.k, 48
-  br i1 %i.l, label %bb.e, label %bb.g
+  br i1 %i.l, label %bb.e, label %isneg.exit._crit_edge.i
+
+isneg.exit._crit_edge.i:                          ; preds = %isneg.exit.i
+  %.pre65.i = zext i8 %i.k to i64
+  br label %bb.g
 
 bb.e:                                             ; preds = %isneg.exit.i
   %i.m = getelementptr inbounds nuw i8, ptr %.341.i, i64 1
@@ -252,9 +256,9 @@ bb.f:                                             ; preds = %bb.e, %bb.e
   %.not25.i = icmp eq i8 %i.an, 0
   br i1 %.not25.i, label %.loopexit.i, label %.lr.ph.i
 
-bb.g:                                             ; preds = %bb.e, %isneg.exit.i
-  %2 = zext i8 %i.k to i64
-  %i.ao = getelementptr inbounds nuw i8, ptr @luai_ctype_, i64 %2
+bb.g:                                             ; preds = %bb.e, %isneg.exit._crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre65.i, %isneg.exit._crit_edge.i ], [ 48, %bb.e ]
+  %i.ao = getelementptr inbounds nuw i8, ptr @luai_ctype_, i64 %.pre-phi.i
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 1
   %i.aq = load i8, ptr %i.ap, align 1, !tbaa !9
   %i.ar = and i8 %i.aq, 2

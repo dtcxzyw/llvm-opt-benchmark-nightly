@@ -205,7 +205,11 @@ bb.fa:                                            ; preds = %bb.ez, %bb.dy, %bb.
   %i.aeh = load i16, ptr %i.aeg, align 2, !tbaa !28 ; 2 uses
   %i.aei = icmp eq i16 %i.aeh, 1
   %or.cond.i126 = select i1 %i.ut, i1 %i.aei, i1 false
-  br i1 %or.cond.i126, label %bb.fb, label %.thread1122
+  br i1 %or.cond.i126, label %bb.fb, label %..thread1122_crit_edge
+
+..thread1122_crit_edge:                           ; preds = %bb.fa
+  %.pre2738 = zext i16 %i.aeh to i32
+  br label %.thread1122
 
 bb.fb:                                            ; preds = %bb.fa
   %i.aej = add i32 %.0381.i1790, -1               ; 7 uses
@@ -601,18 +605,18 @@ bb.gc:                                            ; preds = %bb.gb, %bb.fz
   %i.ajs = sub nuw i32 %i.ais, %i.ajq
   br i1 %i.ajr, label %.thread1166, label %bb.gd
 
-.thread1122:                                      ; preds = %bb.fc, %bb.fa, %bb.fh, %bb.fg, %bb.fi
-  %.3379.i.ph.a = phi i32 [ 2, %bb.fi ], [ %.1377.i, %bb.fg ], [ 2, %bb.fh ], [ %.0376.i1791, %bb.fa ], [ 1, %bb.fc ]
-  %.3374.i.ph = phi i64 [ %.1372.i, %bb.fi ], [ %.1372.i, %bb.fg ], [ %.1372.i, %bb.fh ], [ %.0371.i1792, %bb.fa ], [ %.0371.i1792, %bb.fc ]
-  %8 = zext i16 %i.aeh to i32
-  %i.ajt = sub i32 %.0381.i1790, %8
+.thread1122:                                      ; preds = %..thread1122_crit_edge, %bb.fc, %bb.fh, %bb.fg, %bb.fi
+  %.3379.i.ph.a = phi i32 [ %.pre2738, %..thread1122_crit_edge ], [ 1, %bb.fc ], [ 1, %bb.fh ], [ 1, %bb.fg ], [ 1, %bb.fi ]
+  %.3379.i.ph = phi i32 [ %.0376.i1791, %..thread1122_crit_edge ], [ 1, %bb.fc ], [ 2, %bb.fh ], [ %.1377.i, %bb.fg ], [ 2, %bb.fi ]
+  %.3374.i.ph = phi i64 [ %.0371.i1792, %..thread1122_crit_edge ], [ %.0371.i1792, %bb.fc ], [ %.1372.i, %bb.fh ], [ %.1372.i, %bb.fg ], [ %.1372.i, %bb.fi ]
+  %i.ajt = sub i32 %.0381.i1790, %.3379.i.ph.a
   br label %bb.gd
 
 bb.gd:                                            ; preds = %bb.gc, %bb.fy, %bb.fx, %.thread1122
   %.16.i1163 = phi i32 [ %.5.i125, %.thread1122 ], [ %.5.i125, %bb.fy ], [ %.5.i125, %bb.fx ], [ %.6.i128, %bb.gc ] ; 2 uses
   %.16364.i1161 = phi i32 [ %.5353.i, %.thread1122 ], [ %.5353.i, %bb.fy ], [ %.5353.i, %bb.fx ], [ %.6354.i, %bb.gc ] ; 2 uses
   %.3374.i1159 = phi i64 [ %.3374.i.ph, %.thread1122 ], [ %.1372.i, %bb.fy ], [ %.1372.i, %bb.fx ], [ %.1372.i, %bb.gc ]
-  %.3379.i1157 = phi i32 [ %.3379.i.ph.a, %.thread1122 ], [ 2, %bb.fy ], [ 2, %bb.fx ], [ 2, %bb.gc ]
+  %.3379.i1157 = phi i32 [ %.3379.i.ph, %.thread1122 ], [ 2, %bb.fy ], [ 2, %bb.fx ], [ 2, %bb.gc ]
   %.15396.i = phi i32 [ %i.ajt, %.thread1122 ], [ %i.vv, %bb.fy ], [ %..i, %bb.fx ], [ %i.ajs, %bb.gc ] ; 2 uses
   %i.aju = icmp uge i32 %.15396.i, %i.wu
   %i.ajv = icmp sgt i32 %.0403.i1789, 1
@@ -1015,7 +1019,11 @@ bb.iw:                                            ; preds = %LZ4HC_countBack.exi
   %i.axp = load i16, ptr %i.axo, align 2, !tbaa !28 ; 2 uses
   %i.axq = icmp eq i16 %i.axp, 1
   %or.cond.i417 = select i1 %i.ut, i1 %i.axq, i1 false
-  br i1 %or.cond.i417, label %bb.ix, label %.thread1211
+  br i1 %or.cond.i417, label %bb.ix, label %..thread1211_crit_edge
+
+..thread1211_crit_edge:                           ; preds = %bb.iw
+  %.pre2748 = zext i16 %i.axp to i32
+  br label %.thread1211
 
 bb.ix:                                            ; preds = %bb.iw
   %i.axr = add i32 %.0381.i3401875, -1            ; 7 uses
@@ -1414,18 +1422,18 @@ bb.jz:                                            ; preds = %bb.jy, %bb.jw
   %i.bda = sub nuw i32 %i.bca, %i.bcy
   br i1 %i.bcz, label %.thread1239.thread, label %.thread1239
 
-.thread1211:                                      ; preds = %bb.iy, %bb.iw, %bb.je, %bb.jd, %bb.jc
-  %.3379.i420.a = phi i32 [ %.0376.i3411876, %bb.iw ], [ 2, %bb.je ], [ 2, %bb.jd ], [ %.1377.i426, %bb.jc ], [ 1, %bb.iy ]
-  %.3374.i421 = phi i64 [ %.0371.i3421877, %bb.iw ], [ %.1372.i427, %bb.je ], [ %.1372.i427, %bb.jd ], [ %.1372.i427, %bb.jc ], [ %.0371.i3421877, %bb.iy ]
-  %9 = zext i16 %i.axp to i32
-  %i.bdb = sub i32 %.0381.i3401875, %9
+.thread1211:                                      ; preds = %..thread1211_crit_edge, %bb.iy, %bb.je, %bb.jd, %bb.jc
+  %.3379.i420.a = phi i32 [ %.pre2748, %..thread1211_crit_edge ], [ 1, %bb.iy ], [ 1, %bb.je ], [ 1, %bb.jd ], [ 1, %bb.jc ]
+  %.3379.i420 = phi i32 [ %.0376.i3411876, %..thread1211_crit_edge ], [ 1, %bb.iy ], [ 2, %bb.je ], [ 2, %bb.jd ], [ %.1377.i426, %bb.jc ]
+  %.3374.i421 = phi i64 [ %.0371.i3421877, %..thread1211_crit_edge ], [ %.0371.i3421877, %bb.iy ], [ %.1372.i427, %bb.je ], [ %.1372.i427, %bb.jd ], [ %.1372.i427, %bb.jc ]
+  %i.bdb = sub i32 %.0381.i3401875, %.3379.i420.a
   br label %.thread1239
 
 .thread1239:                                      ; preds = %bb.jz, %bb.ju, %bb.jv, %bb.jt, %.thread1211
   %.16.i4241250 = phi i32 [ %.5.i413, %.thread1211 ], [ %.5.i413, %bb.jt ], [ %.5.i413, %bb.ju ], [ %.5.i413, %bb.jv ], [ %.6.i464, %bb.jz ] ; 2 uses
   %.16364.i4221249 = phi i32 [ %.5353.i410, %.thread1211 ], [ %.5353.i410, %bb.jt ], [ %.5353.i410, %bb.ju ], [ %.5353.i410, %bb.jv ], [ %.6354.i463, %bb.jz ] ; 2 uses
   %.3374.i4211248 = phi i64 [ %.3374.i421, %.thread1211 ], [ %.1372.i427, %bb.jt ], [ %.1372.i427, %bb.ju ], [ %.1372.i427, %bb.jv ], [ %.1372.i427, %bb.jz ]
-  %.3379.i4201247 = phi i32 [ %.3379.i420.a, %.thread1211 ], [ 2, %bb.jt ], [ 2, %bb.ju ], [ 2, %bb.jv ], [ 2, %bb.jz ]
+  %.3379.i4201247 = phi i32 [ %.3379.i420, %.thread1211 ], [ 2, %bb.jt ], [ 2, %bb.ju ], [ 2, %bb.jv ], [ 2, %bb.jz ]
   %.15396.i415 = phi i32 [ %i.bdb, %.thread1211 ], [ %..i450, %bb.jt ], [ %i.anf, %bb.ju ], [ %i.bca, %bb.jv ], [ %i.bda, %bb.jz ] ; 2 uses
   %i.bdc = icmp uge i32 %.15396.i415, %i.anp
   %i.bdd = icmp sgt i32 %.0403.i3381874, 1
@@ -1828,7 +1836,11 @@ bb.nh:                                            ; preds = %LZ4HC_countBack.exi
   %i.bvj = load i16, ptr %i.bvi, align 2, !tbaa !28 ; 2 uses
   %i.bvk = icmp eq i16 %i.bvj, 1
   %or.cond.i204 = select i1 %i.ut, i1 %i.bvk, i1 false
-  br i1 %or.cond.i204, label %bb.ni, label %.thread1297
+  br i1 %or.cond.i204, label %bb.ni, label %..thread1297_crit_edge
+
+..thread1297_crit_edge:                           ; preds = %bb.nh
+  %.pre2740 = zext i16 %i.bvj to i32
+  br label %.thread1297
 
 bb.ni:                                            ; preds = %bb.nh
   %i.bvl = add i32 %.0381.i1371964, -1            ; 7 uses
@@ -2227,18 +2239,18 @@ bb.ok:                                            ; preds = %bb.oj, %bb.oh
   %i.cau = sub nuw i32 %i.bzu, %i.cas
   br i1 %i.cat, label %.thread1325.thread, label %.thread1325
 
-.thread1297:                                      ; preds = %bb.nj, %bb.nh, %bb.np, %bb.no, %bb.nn
-  %.3379.i207.a = phi i32 [ %.0376.i1381965, %bb.nh ], [ 2, %bb.np ], [ 2, %bb.no ], [ %.1377.i213, %bb.nn ], [ 1, %bb.nj ]
-  %.3374.i208 = phi i64 [ %.0371.i1391966, %bb.nh ], [ %.1372.i214, %bb.np ], [ %.1372.i214, %bb.no ], [ %.1372.i214, %bb.nn ], [ %.0371.i1391966, %bb.nj ]
-  %10 = zext i16 %i.bvj to i32
-  %i.cav = sub i32 %.0381.i1371964, %10
+.thread1297:                                      ; preds = %..thread1297_crit_edge, %bb.nj, %bb.np, %bb.no, %bb.nn
+  %.3379.i207.a = phi i32 [ %.pre2740, %..thread1297_crit_edge ], [ 1, %bb.nj ], [ 1, %bb.np ], [ 1, %bb.no ], [ 1, %bb.nn ]
+  %.3379.i207 = phi i32 [ %.0376.i1381965, %..thread1297_crit_edge ], [ 1, %bb.nj ], [ 2, %bb.np ], [ 2, %bb.no ], [ %.1377.i213, %bb.nn ]
+  %.3374.i208 = phi i64 [ %.0371.i1391966, %..thread1297_crit_edge ], [ %.0371.i1391966, %bb.nj ], [ %.1372.i214, %bb.np ], [ %.1372.i214, %bb.no ], [ %.1372.i214, %bb.nn ]
+  %i.cav = sub i32 %.0381.i1371964, %.3379.i207.a
   br label %.thread1325
 
 .thread1325:                                      ; preds = %bb.ok, %bb.of, %bb.og, %bb.oe, %.thread1297
   %.16.i2111336 = phi i32 [ %.5.i200, %.thread1297 ], [ %.5.i200, %bb.oe ], [ %.5.i200, %bb.of ], [ %.5.i200, %bb.og ], [ %.6.i251, %bb.ok ] ; 2 uses
   %.16364.i2091335 = phi i32 [ %.5353.i197, %.thread1297 ], [ %.5353.i197, %bb.oe ], [ %.5353.i197, %bb.of ], [ %.5353.i197, %bb.og ], [ %.6354.i250, %bb.ok ] ; 2 uses
   %.3374.i2081334 = phi i64 [ %.3374.i208, %.thread1297 ], [ %.1372.i214, %bb.oe ], [ %.1372.i214, %bb.of ], [ %.1372.i214, %bb.og ], [ %.1372.i214, %bb.ok ]
-  %.3379.i2071333 = phi i32 [ %.3379.i207.a, %.thread1297 ], [ 2, %bb.oe ], [ 2, %bb.of ], [ 2, %bb.og ], [ 2, %bb.ok ]
+  %.3379.i2071333 = phi i32 [ %.3379.i207, %.thread1297 ], [ 2, %bb.oe ], [ 2, %bb.of ], [ 2, %bb.og ], [ 2, %bb.ok ]
   %.15396.i202 = phi i32 [ %i.cav, %.thread1297 ], [ %..i237, %bb.oe ], [ %i.bkz, %bb.of ], [ %i.bzu, %bb.og ], [ %i.cau, %bb.ok ] ; 2 uses
   %i.caw = icmp uge i32 %.15396.i202, %i.blj
   %i.cax = icmp sgt i32 %.0403.i1351963, 1

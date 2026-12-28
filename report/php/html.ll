@@ -202,10 +202,14 @@ bb.ah:                                            ; preds = %.preheader, %bb.at
 
 bb.ai:                                            ; preds = %bb.ah
   %i.ed = trunc nuw nsw i64 %indvars.iv232 to i32
-  switch i32 %i.ed, label %.split144 [
+  switch i32 %i.ed, label %..split144_crit_edge [
     i32 39, label %bb.aj
     i32 34, label %bb.ao
   ]
+
+..split144_crit_edge:                             ; preds = %bb.ai
+  %.pre236 = trunc i64 %indvars.iv232 to i8
+  br label %.split144
 
 bb.aj:                                            ; preds = %bb.ai
   %i.ee = load i64, ptr %i.g, align 8, !tbaa !15
@@ -213,14 +217,14 @@ bb.aj:                                            ; preds = %bb.ai
   %.not153 = icmp eq i64 %i.ef, 0
   br i1 %.not153, label %bb.at, label %.split144
 
-.split144:                                        ; preds = %bb.aj, %bb.ai
+.split144:                                        ; preds = %..split144_crit_edge, %bb.aj
+  %.pre-phi = phi i8 [ %.pre236, %..split144_crit_edge ], [ 39, %bb.aj ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #18
   store i64 0, ptr %i.bv, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(33) %i.d, i8 0, i64 33, i1 false)
   store i8 38, ptr %i.d, align 16
-  %2 = trunc i64 %indvars.iv232 to i8
-  store i8 %2, ptr %i.c, align 1, !tbaa !17
+  store i8 %.pre-phi, ptr %i.c, align 1, !tbaa !17
   %i.eg = load i8, ptr %i.dz, align 8, !tbaa !66
   %.not.i168 = icmp eq i8 %i.eg, 0
   br i1 %.not.i168, label %bb.ak, label %bb.al

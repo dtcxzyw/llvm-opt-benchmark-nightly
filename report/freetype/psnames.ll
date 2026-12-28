@@ -42,7 +42,11 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.d = load i8, ptr %i.c, align 1, !tbaa !8     ; 3 uses
   %i.e = icmp eq i8 %i.d, 110
-  br i1 %i.e, label %bb.c, label %.thread
+  br i1 %i.e, label %bb.c, label %..thread_crit_edge151
+
+..thread_crit_edge151:                            ; preds = %bb.b
+  %.pre152 = zext i8 %i.d to i32
+  br label %.thread
 
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 2
@@ -124,14 +128,14 @@ bb.i:                                             ; preds = %bb.h
   %i.az = or disjoint i32 %i.ax, -2147483648
   br label %.thread85
 
-.thread:                                          ; preds = %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.c, %bb.b
+.thread:                                          ; preds = %bb.d, %bb.e, %bb.f, %bb.g, %..thread_crit_edge151, %bb.h, %bb.c
+  %.pre-phi = phi i32 [ %.pre152, %..thread_crit_edge151 ], [ 110, %bb.c ], [ 110, %bb.h ], [ 110, %bb.g ], [ 110, %bb.f ], [ 110, %bb.e ], [ 110, %bb.d ] ; 2 uses
   %scevgep150 = getelementptr i8, ptr %0, i64 7
-  %1 = zext i8 %i.d to i32                        ; 2 uses
-  %i.ba = add nsw i32 %1, -48                     ; 2 uses
+  %i.ba = add nsw i32 %.pre-phi, -48              ; 2 uses
   %i.bb = icmp ugt i32 %i.ba, 9
   %i.bc = add i8 %i.d, -71
   %i.bd = icmp ult i8 %i.bc, -6
-  %i.be = add nsw i32 %1, -55
+  %i.be = add nsw i32 %.pre-phi, -55
   %spec.select83 = select i1 %i.bd, i32 16, i32 %i.be
   %.056 = select i1 %i.bb, i32 %spec.select83, i32 %i.ba ; 2 uses
   %i.bf = icmp ugt i32 %.056, 15

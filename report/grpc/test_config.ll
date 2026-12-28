@@ -202,18 +202,22 @@ bb.f:                                             ; preds = %_Z13GetTestConfigPK
 
 bb.g:                                             ; preds = %_Z13GetTestConfigPK6ssl_st.exit
   %i.o = icmp ugt i64 %i.j, 4294967295
-  br i1 %i.o, label %bb.h, label %.thread
+  br i1 %i.o, label %bb.h, label %..thread_crit_edge
+
+..thread_crit_edge:                               ; preds = %bb.g
+  %.pre = trunc nuw i64 %i.j to i32
+  br label %.thread
 
 bb.h:                                             ; preds = %bb.g
   %i.p = load ptr, ptr @stderr, align 8, !tbaa !35
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.234, i64 21, i64 1, ptr %i.p) #35 ; 0 uses
   br label %bb.i
 
-.thread:                                          ; preds = %bb.f, %bb.g
+.thread:                                          ; preds = %..thread_crit_edge, %bb.f
+  %.pre-phi = phi i32 [ %.pre, %..thread_crit_edge ], [ 0, %bb.f ]
   %i.q = load ptr, ptr %i.h, align 8, !tbaa !56
   store ptr %i.q, ptr %1, align 8, !tbaa !23
-  %4 = trunc nuw i64 %i.j to i32
-  store i32 %4, ptr %2, align 4, !tbaa !50
+  store i32 %.pre-phi, ptr %2, align 4, !tbaa !50
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.f, %.thread, %bb.h

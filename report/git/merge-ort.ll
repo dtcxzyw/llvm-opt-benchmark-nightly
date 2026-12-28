@@ -204,7 +204,7 @@ strmap_get_size.exit.i.i:                         ; preds = %bb.p
 .backedge.i.i:                                    ; preds = %.backedge.i.i.backedge, %strmap_get_size.exit.i.i
   %i.cz = phi i1 [ true, %strmap_get_size.exit.i.i ], [ false, %.backedge.i.i.backedge ] ; 2 uses
   %exitcond.not.i.i = phi i1 [ false, %strmap_get_size.exit.i.i ], [ true, %.backedge.i.i.backedge ] ; 2 uses
-  %indvars.iv.i.i = phi i64 [ 1, %strmap_get_size.exit.i.i ], [ 2, %.backedge.i.i.backedge ] ; 7 uses
+  %indvars.iv.i.i = phi i64 [ 1, %strmap_get_size.exit.i.i ], [ 2, %.backedge.i.i.backedge ] ; 5 uses
   %.0125258.i.i = phi i32 [ 0, %strmap_get_size.exit.i.i ], [ %.0125258.i.i.be, %.backedge.i.i.backedge ]
   %.0128257.i.i = phi i32 [ 0, %strmap_get_size.exit.i.i ], [ %.1129.lcssa.i.i, %.backedge.i.i.backedge ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #21
@@ -362,8 +362,9 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   unreachable
 
 bb.aj:                                            ; preds = %bb.ah, %bb.ag
+  %.pre-phi.i.i.i = phi i64 [ 1, %bb.ag ], [ 2, %bb.ah ]
   %i.ez = getelementptr inbounds nuw i8, ptr %i.ej, i64 64
-  %i.fa = getelementptr inbounds nuw [40 x i8], ptr %i.ez, i64 %indvars.iv.i.i ; 5 uses
+  %i.fa = getelementptr inbounds nuw [40 x i8], ptr %i.ez, i64 %.pre-phi.i.i.i ; 5 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ej, ptr noundef nonnull readonly align 4 dereferenceable(32) %i.fa, i64 32, i1 false)
   %i.fb = getelementptr inbounds nuw i8, ptr %i.fa, i64 32
   %i.fc = load i32, ptr %i.fb, align 4, !tbaa !78
@@ -655,8 +656,9 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh
   unreachable
 
 bb.bk:                                            ; preds = %bb.bi, %bb.bh
+  %.pre-phi.i168.i.i = phi i64 [ 1, %bb.bh ], [ 2, %bb.bi ]
   %i.jf = getelementptr inbounds nuw i8, ptr %i.is, i64 64
-  %i.jg = getelementptr inbounds nuw [40 x i8], ptr %i.jf, i64 %indvars.iv.i.i ; 5 uses
+  %i.jg = getelementptr inbounds nuw [40 x i8], ptr %i.jf, i64 %.pre-phi.i168.i.i ; 5 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.is, ptr noundef nonnull readonly align 4 dereferenceable(32) %i.jg, i64 32, i1 false)
   %i.jh = getelementptr inbounds nuw i8, ptr %i.jg, i64 32
   %i.ji = load i32, ptr %i.jh, align 4, !tbaa !78

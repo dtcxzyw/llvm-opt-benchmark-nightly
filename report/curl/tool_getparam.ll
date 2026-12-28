@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %findshortopt.exit
 
 bb.aa:                                            ; preds = %._crit_edge, %bb.z
   %i.ib = phi i8 [ %.pre276, %._crit_edge ], [ %i.hz, %bb.z ] ; 5 uses
-  %.395 = phi i8 [ %.294, %._crit_edge ], [ %i.ia, %bb.z ] ; 11 uses
+  %.395 = phi i8 [ %.294, %._crit_edge ], [ %i.ia, %bb.z ] ; 10 uses
   %.3 = phi ptr [ %.2, %._crit_edge ], [ %i.hx, %bb.z ] ; 21 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %.3, i64 8 ; 2 uses
   %i.id = zext i8 %i.ib to i32                    ; 3 uses
@@ -608,7 +608,8 @@ bb.po:                                            ; preds = %bb.pn
   br label %bb.pp
 
 bb.pp:                                            ; preds = %bb.po, %bb.pn, %bb.pm
-  store i8 %.395, ptr %i.bv, align 2, !tbaa !118
+  %.pre-phi.i = phi i8 [ 1, %bb.pn ], [ 1, %bb.po ], [ 0, %bb.pm ]
+  store i8 %.pre-phi.i, ptr %i.bv, align 2, !tbaa !118
   br label %bb.sh
 
 bb.pq:                                            ; preds = %bb.me
@@ -1011,10 +1012,14 @@ bb.g:                                             ; preds = %bb.d, %bb.f, %bb.e
   %.040 = phi ptr [ %i.j, %bb.f ], [ %i.h, %bb.e ], [ %.04470, %bb.d ] ; 4 uses
   %.039 = phi i1 [ true, %bb.f ], [ false, %bb.e ], [ true, %bb.d ] ; 4 uses
   %.138 = phi i64 [ %i.k, %bb.f ], [ %i.i, %bb.e ], [ %.037, %bb.d ] ; 2 uses
-  switch i64 %.138, label %.critedge.thread [
+  switch i64 %.138, label %..critedge.thread_crit_edge [
     i64 3, label %bb.h
     i64 4, label %bb.k
   ]
+
+..critedge.thread_crit_edge:                      ; preds = %bb.g
+  %.pre = trunc i64 %.138 to i32
+  br label %.critedge.thread
 
 bb.h:                                             ; preds = %bb.g
   %i.l = call i32 @curl_strnequal(ptr noundef nonnull %.040, ptr noundef nonnull @.str.345, i64 noundef 3) #16
@@ -1044,11 +1049,11 @@ bb.k:                                             ; preds = %bb.g
   %.not53 = icmp eq i32 %i.u, 0
   br i1 %.not53, label %.critedge.thread, label %.sink.split
 
-.critedge.thread:                                 ; preds = %bb.g, %bb.j, %bb.k
+.critedge.thread:                                 ; preds = %..critedge.thread_crit_edge, %bb.j, %bb.k
+  %.pre-phi = phi i32 [ %.pre, %..critedge.thread_crit_edge ], [ 3, %bb.j ], [ 4, %bb.k ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   %i.v = select i1 %.039, i32 43, i32 45
-  %1 = trunc i64 %.138 to i32
-  %i.w = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.a, i64 noundef 64, ptr noundef nonnull @.str.349, i32 noundef %i.v, i32 noundef %1, ptr noundef nonnull %.040) #16 ; 0 uses
+  %i.w = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.a, i64 noundef 64, ptr noundef nonnull @.str.349, i32 noundef %i.v, i32 noundef %.pre-phi, ptr noundef nonnull %.040) #16 ; 0 uses
   %i.x = call i32 @curl_global_trace(ptr noundef nonnull %i.a) #16 ; 2 uses
   %.not54 = icmp eq i32 %i.x, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16

@@ -205,13 +205,17 @@ _ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.thread.i.i.i: ; preds = %.lr.ph
 _ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i.i.i: ; preds = %.lr.ph269.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.he, ptr nonnull readonly align 1 %i.hb, i64 %.sroa.0.0.i.i.i.i.i.i, i1 false), !alias.scope !2534, !noalias !2535
   %i.hh = icmp eq i64 %.sroa.0.0.i.i.i.i.i.i, 0
-  br i1 %i.hh, label %.loopexit.i.i, label %bb.ao
+  br i1 %i.hh, label %.loopexit.i.i, label %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i._crit_edge.i.i
 
-bb.ao:                                            ; preds = %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i.i.i, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.thread.i.i.i
+_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i._crit_edge.i.i: ; preds = %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i.i.i
+  %.pre93.i.i = trunc nuw nsw i64 %.sroa.0.0.i.i.i.i.i.i to i8
+  br label %bb.ao
+
+bb.ao:                                            ; preds = %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i._crit_edge.i.i, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.thread.i.i.i
+  %.pre-phi.i.i = phi i8 [ %.pre93.i.i, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.i._crit_edge.i.i ], [ 1, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit.thread.i.i.i ]
   %i.hi = sub nuw i64 %i.gz, %.sroa.0.0.i.i.i.i.i.i ; 2 uses
   %i.hj = getelementptr inbounds nuw i8, ptr %i.hb, i64 %.sroa.0.0.i.i.i.i.i.i ; 2 uses
-  %3 = trunc nuw nsw i64 %.sroa.0.0.i.i.i.i.i.i to i8
-  %i.hk = add nuw nsw i8 %i.ha, %3                ; 3 uses
+  %i.hk = add nuw nsw i8 %.pre-phi.i.i, %i.ha     ; 3 uses
   store i8 %i.hk, ptr %i.da, align 1, !alias.scope !2524
   %i.hl = icmp samesign ult i8 %i.hk, 10
   br i1 %i.hl, label %.lr.ph269.i.i.i, label %._crit_edge270.i.i.i
@@ -325,14 +329,18 @@ _ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.thread.i.i.i: ; preds = %.lr
 _ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i.i.i: ; preds = %.lr.ph246.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ip, ptr nonnull readonly align 1 %i.im, i64 %.sroa.0.0.i.i.i154.i.i.i, i1 false), !alias.scope !2547, !noalias !2548
   %i.is = icmp eq i64 %.sroa.0.0.i.i.i154.i.i.i, 0
-  br i1 %i.is, label %.loopexit.i.i, label %bb.aw
+  br i1 %i.is, label %.loopexit.i.i, label %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i._crit_edge.i.i
 
-bb.aw:                                            ; preds = %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i.i.i, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.thread.i.i.i
+_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i._crit_edge.i.i: ; preds = %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i.i.i
+  %.pre94.i.i = trunc i64 %.sroa.0.0.i.i.i154.i.i.i to i16
+  br label %bb.aw
+
+bb.aw:                                            ; preds = %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i._crit_edge.i.i, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.thread.i.i.i
+  %.pre-phi95.i.i = phi i16 [ %.pre94.i.i, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.i._crit_edge.i.i ], [ 1, %_ZN6flate22gz9read_into17hc098e2fb8380b923E.exit158.thread.i.i.i ]
   %i.it = sub nuw i64 %i.ij, %.sroa.0.0.i.i.i154.i.i.i ; 2 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %i.im, i64 %.sroa.0.0.i.i.i154.i.i.i ; 2 uses
-  %4 = trunc i64 %.sroa.0.0.i.i.i154.i.i.i to i16
   %i.iv = load i16, ptr %i.cy, align 2, !alias.scope !2524, !noundef !141
-  %i.iw = add i16 %i.iv, %4                       ; 2 uses
+  %i.iw = add i16 %i.iv, %.pre-phi95.i.i          ; 2 uses
   store i16 %i.iw, ptr %i.cy, align 2, !alias.scope !2524
   %i.ix = zext i16 %i.iw to i64                   ; 2 uses
   %i.iy = load i64, ptr %i.dg, align 8, !alias.scope !2524, !noundef !141 ; 4 uses
@@ -735,8 +743,7 @@ _ZN6brotli3enc19backward_references2hq24ComputeMinimumCopyLength17h93e903b52de1f
   %.val116 = load i64, ptr %i.ax, align 8         ; 4 uses
   %.val115 = load ptr, ptr %13, align 8, !nonnull !141, !align !148 ; 2 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %13, i64 32 ; 2 uses
-  %i.az = icmp ne i64 %10, 0                      ; 2 uses
-  %17 = zext i1 %i.az to i64
+  %i.az = icmp ne i64 %10, 0
   %i.ba = getelementptr inbounds nuw i8, ptr %7, i64 28
   %i.bb = load i32, ptr %i.ba, align 4
   %i.bc = zext i32 %i.bb to i64                   ; 2 uses
@@ -1139,7 +1146,7 @@ bb.as:                                            ; preds = %bb.aq
   br i1 %i.ih, label %bb.at, label %.backedge
 
 bb.at:                                            ; preds = %.lr.ph303, %.loopexit
-  %.sroa.054.1302 = phi i64 [ %17, %.lr.ph303 ], [ %.sroa.054.1, %.loopexit ] ; 3 uses
+  %.sroa.054.1302 = phi i64 [ 1, %.lr.ph303 ], [ %.sroa.054.1, %.loopexit ] ; 3 uses
   %.sroa.054.0301 = phi i64 [ 0, %.lr.ph303 ], [ %.sroa.054.1302, %.loopexit ] ; 3 uses
   %.sroa.07.4300 = phi i64 [ %.sroa.07.1.ph.lcssa187, %.lr.ph303 ], [ %.sroa.07.5.lcssa, %.loopexit ] ; 2 uses
   %.sroa.033.0299 = phi i64 [ %.sroa.02.0.i.lcssa, %.lr.ph303 ], [ %.sroa.033.1.lcssa, %.loopexit ] ; 2 uses

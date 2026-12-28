@@ -205,18 +205,19 @@ bb.d:                                             ; preds = %bb.b
   %i.l = shl nuw nsw i8 %i.k, 1
   %i.m = zext nneg i8 %i.l to i32
   %i.n = or disjoint i32 %i.i, %i.m
+  %.pre.i = zext i8 %i.e to i32
+  %3 = shl nuw i32 %.pre.i, 24
+  %4 = xor i32 %3, -1
   br label %_ZNK5Darts7Details8DawgNode4unitEv.exit.i
 
 _ZNK5Darts7Details8DawgNode4unitEv.exit.i:        ; preds = %bb.d, %bb.c
-  %.sink.i.i = phi i32 [ %i.n, %bb.d ], [ %i.h, %bb.c ]
+  %.pre-phi.i = phi i32 [ -1, %bb.c ], [ %4, %bb.d ]
+  %.sink.i.i = phi i32 [ %i.h, %bb.c ], [ %i.n, %bb.d ]
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 10
   %i.p = load i8, ptr %i.o, align 2, !tbaa !203, !range !36, !noundef !37
   %i.q = zext nneg i8 %i.p to i32
   %i.r = or disjoint i32 %.sink.i.i, %i.q         ; 2 uses
-  %3 = zext i8 %i.e to i32
-  %4 = shl nuw i32 %3, 24
-  %5 = xor i32 %4, %i.r
-  %i.s = xor i32 %5, -1
+  %i.s = xor i32 %.pre-phi.i, %i.r
   %i.t = shl i32 %i.r, 15
   %i.u = add i32 %i.t, %i.s                       ; 2 uses
   %i.v = lshr i32 %i.u, 12

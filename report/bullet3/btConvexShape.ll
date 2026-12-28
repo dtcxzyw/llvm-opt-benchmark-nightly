@@ -202,7 +202,6 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.q
 
 bb.d:                                             ; preds = %bb.a
-  %.0.sroa.gep = getelementptr inbounds nuw i8, ptr %2, i64 4
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %2, ptr noundef nonnull align 8 dereferenceable(16) %i.bg, i64 16, i1 false), !tbaa.struct !17
@@ -219,28 +218,30 @@ bb.d:                                             ; preds = %bb.a
   store float %i.bl, ptr %.sroa.20, align 4, !tbaa !15
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.bn = load i32, ptr %i.bm, align 8, !tbaa !30 ; 2 uses
-  switch i32 %i.bn, label %bb.g [
+  switch i32 %i.bn, label %bb.e [
     i32 2, label %bb.f
-    i32 1, label %bb.e
+    i32 1, label %bb.g
   ]
 
 bb.e:                                             ; preds = %bb.d
+  %.0.sroa.gep = getelementptr inbounds nuw i8, ptr %2, i64 4
+  %.pre = sext i32 %i.bn to i64
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.d, %bb.f, %bb.e
-  %i.bo = phi float [ %i.bl, %bb.d ], [ %i.bk, %bb.f ], [ %i.bl, %bb.e ] ; 3 uses
-  %.081.sroa.phi = phi ptr [ %.sroa.18, %bb.d ], [ %.sroa.10175, %bb.f ], [ %.sroa.18, %bb.e ]
-  %.080.sroa.phi = phi ptr [ %.sroa.0173, %bb.d ], [ %.sroa.18, %bb.f ], [ %.sroa.10175, %bb.e ] ; 2 uses
-  %.080.sroa.phi196 = phi ptr [ %.sroa.0207, %bb.d ], [ %.sroa.20, %bb.f ], [ %.sroa.11, %bb.e ] ; 2 uses
-  %.0.sroa.phi = phi ptr [ %.sroa.10175, %bb.d ], [ %.sroa.0173, %bb.f ], [ %.sroa.0173, %bb.e ] ; 2 uses
-  %.0.sroa.phi178 = phi ptr [ %.sroa.11, %bb.d ], [ %.sroa.0207, %bb.f ], [ %.sroa.0207, %bb.e ]
-  %.0.sroa.phi208 = phi ptr [ %.0.sroa.gep, %bb.d ], [ %2, %bb.f ], [ %2, %bb.e ]
+bb.g:                                             ; preds = %bb.d, %bb.e, %bb.f
+  %.pre-phi = phi i64 [ %.pre, %bb.e ], [ 2, %bb.f ], [ 1, %bb.d ]
+  %i.bo = phi float [ %i.bl, %bb.e ], [ %i.bk, %bb.f ], [ %i.bl, %bb.d ] ; 3 uses
+  %.081.sroa.phi = phi ptr [ %.sroa.18, %bb.e ], [ %.sroa.10175, %bb.f ], [ %.sroa.18, %bb.d ]
+  %.080.sroa.phi = phi ptr [ %.sroa.0173, %bb.e ], [ %.sroa.18, %bb.f ], [ %.sroa.10175, %bb.d ] ; 2 uses
+  %.080.sroa.phi196 = phi ptr [ %.sroa.0207, %bb.e ], [ %.sroa.20, %bb.f ], [ %.sroa.11, %bb.d ] ; 2 uses
+  %.0.sroa.phi = phi ptr [ %.sroa.10175, %bb.e ], [ %.sroa.0173, %bb.f ], [ %.sroa.0173, %bb.d ] ; 2 uses
+  %.0.sroa.phi178 = phi ptr [ %.sroa.11, %bb.e ], [ %.sroa.0207, %bb.f ], [ %.sroa.0207, %bb.d ]
+  %.0.sroa.phi208 = phi ptr [ %.0.sroa.gep, %bb.e ], [ %2, %bb.f ], [ %2, %bb.d ]
   %i.bp = load float, ptr %.0.sroa.phi208, align 4, !tbaa !15 ; 2 uses
-  %5 = sext i32 %i.bn to i64
-  %i.bq = getelementptr inbounds [4 x i8], ptr %2, i64 %5
+  %i.bq = getelementptr inbounds [4 x i8], ptr %2, i64 %.pre-phi
   %i.br = load float, ptr %i.bq, align 4, !tbaa !15 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0173)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.10175)

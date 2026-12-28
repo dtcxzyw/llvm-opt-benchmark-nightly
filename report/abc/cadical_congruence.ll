@@ -205,8 +205,8 @@ bb.dn:                                            ; preds = %bb.dk
   %i.pp = getelementptr inbounds i8, ptr %i.pn, i64 %i.po
   %i.pq = load i8, ptr %i.pp, align 1, !tbaa !126 ; 2 uses
   %i.pr = icmp slt i8 %i.pq, 1                    ; 2 uses
-  %.not465.not = icmp eq i8 %i.pq, 0              ; 3 uses
-  %i.ps = zext i1 %.not465.not to i64             ; 2 uses
+  %.not465.not = icmp eq i8 %i.pq, 0              ; 4 uses
+  %i.ps = zext i1 %.not465.not to i64
   %i.pt = getelementptr inbounds nuw [4 x i8], ptr %i.ol, i64 %i.ps
   store i32 %.pre505, ptr %i.pt, align 4, !tbaa !153
   %i.pu = sext i32 %.pre505 to i64
@@ -249,7 +249,8 @@ bb.dq:                                            ; preds = %bb.dp, %bb.do
 
 .split587:                                        ; preds = %.preheader
   %.1297 = zext i1 %.not465.not to i32            ; 2 uses
-  call void @_ZNSt6vectorIiSaIiEE6resizeEm(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i64 noundef %i.ps)
+  %20 = zext i1 %.not465.not to i64
+  call void @_ZNSt6vectorIiSaIiEE6resizeEm(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i64 noundef %20)
   br i1 %i.pr, label %bb.ds, label %bb.dt
 
 bb.dr:                                            ; preds = %.preheader

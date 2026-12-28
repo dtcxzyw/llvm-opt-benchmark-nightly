@@ -204,11 +204,12 @@ proto_item_set_generated.exit.i:                  ; preds = %bb.bj, %bb.bi, %bb.
 
 bb.bk:                                            ; preds = %bb.bg
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.mt, ptr noundef @.str.2781, i32 noundef %i.nu)
+  %.pre.i = zext i1 %i.nw to i32
   br label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk, %proto_item_set_generated.exit.i
-  %7 = zext i1 %i.nw to i32
-  %spec.select.i = add i32 %.0296.i, %7           ; 3 uses
+  %.pre-phi.i = phi i32 [ %.pre.i, %bb.bk ], [ 1, %proto_item_set_generated.exit.i ]
+  %spec.select.i = add i32 %.pre-phi.i, %.0296.i  ; 3 uses
   %i.og = add i32 %.0277294.i, 16                 ; 2 uses
   %i.oh = load i32, ptr @hf_s7comm_szl_xy78_xxxx_dis_cdiag_entry_echet, align 4
   %i.oi = call ptr @proto_tree_add_item_ret_uint16(ptr noundef %i.mv, i32 noundef %i.oh, ptr noundef %0, i32 noundef %i.og, i32 noundef 2, i32 noundef -2147483648, ptr noundef nonnull %i.e) ; 0 uses

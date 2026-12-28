@@ -205,13 +205,14 @@ bb.i:                                             ; preds = %bb.h
   %i.at = getelementptr inbounds [36 x i8], ptr %i.as, i64 %indvars.iv
   %i.au = load ptr, ptr %i.t, align 8, !tbaa !232
   %i.av = getelementptr inbounds i8, ptr %i.au, i64 %indvars.iv
+  %.pre = trunc nsw i64 %indvars.iv to i32
   br label %bb.j
 
 bb.j:                                             ; preds = %.thread, %bb.i
-  %15 = phi ptr [ %i.at, %bb.i ], [ %i.ar, %.thread ]
-  %i.aw = phi ptr [ %i.av, %bb.i ], [ %11, %.thread ]
-  %16 = trunc nsw i64 %indvars.iv to i32
-  invoke void @_ZN3gmx7csettleERKNS_10SettleDataEiiPK5t_pbcNS_19ArrayRefWithPaddingIKNS_11BasicVectorIfEEEENS6_IS8_EEfSB_bPA3_fPb(ptr noundef nonnull align 8 dereferenceable(281) %i.ae, i32 noundef %i.af, i32 noundef %16, ptr noundef %i.ag, ptr noundef nonnull align 8 dead_on_return %12, ptr noundef nonnull align 8 dead_on_return %13, float noundef %i.al, ptr noundef nonnull align 8 dead_on_return %14, i1 noundef zeroext %i.ap, ptr noundef %15, ptr noundef %i.aw)
+  %.pre-phi = phi i32 [ 0, %.thread ], [ %.pre, %bb.i ]
+  %i.aw = phi ptr [ %i.ar, %.thread ], [ %i.at, %bb.i ]
+  %15 = phi ptr [ %11, %.thread ], [ %i.av, %bb.i ]
+  invoke void @_ZN3gmx7csettleERKNS_10SettleDataEiiPK5t_pbcNS_19ArrayRefWithPaddingIKNS_11BasicVectorIfEEEENS6_IS8_EEfSB_bPA3_fPb(ptr noundef nonnull align 8 dereferenceable(281) %i.ae, i32 noundef %i.af, i32 noundef %.pre-phi, ptr noundef %i.ag, ptr noundef nonnull align 8 dead_on_return %12, ptr noundef nonnull align 8 dead_on_return %13, float noundef %i.al, ptr noundef nonnull align 8 dead_on_return %14, i1 noundef zeroext %i.ap, ptr noundef %i.aw, ptr noundef %15)
           to label %bb.k unwind label %bb.e
 
 bb.k:                                             ; preds = %bb.j

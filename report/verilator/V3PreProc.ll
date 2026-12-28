@@ -205,7 +205,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit686: ; preds = %_Z
   %i.ahb = trunc nuw i8 %.0128 to i1
   %i.ahc = trunc nuw i8 %.0126 to i1
   %or.cond6 = select i1 %i.ahb, i1 true, i1 %i.ahc
-  br i1 %or.cond6, label %.thread858, label %bb.gp
+  br i1 %or.cond6, label %.critedge..thread858_crit_edge, label %bb.gp
+
+.critedge..thread858_crit_edge:                   ; preds = %.critedge
+  %.pre1142 = sext i8 %i.agh to i32
+  br label %.thread858
 
 .critedge.thread:                                 ; preds = %bb.go
   %i.ahd = trunc nuw i8 %.0128 to i1
@@ -215,24 +219,28 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit686: ; preds = %_Z
 
 bb.gp:                                            ; preds = %.critedge
   %i.ahf = icmp eq i8 %i.agh, 92
-  br i1 %i.ahf, label %.thread851, label %.thread849
+  br i1 %i.ahf, label %.thread851, label %..thread849_crit_edge
 
-.thread858:                                       ; preds = %.critedge.thread, %.critedge
-  %57 = sext i8 %i.agh to i32
-  %i.ahg = call i32 @isspace(i32 noundef %57) #46
+..thread849_crit_edge:                            ; preds = %bb.gp
+  %.pre1143 = sext i8 %i.agh to i32
+  br label %.thread849
+
+.thread858:                                       ; preds = %.critedge..thread858_crit_edge, %.critedge.thread
+  %.pre-phi = phi i32 [ %.pre1142, %.critedge..thread858_crit_edge ], [ 0, %.critedge.thread ]
+  %i.ahg = call i32 @isspace(i32 noundef %.pre-phi) #46
   %.not294860 = icmp eq i32 %i.ahg, 0
   %spec.select322861 = select i1 %.not294860, i1 %.0124, i1 false
   br label %thread-pre-split
 
-.thread849:                                       ; preds = %.critedge.thread, %bb.gp
-  %58 = sext i8 %i.agh to i32                     ; 2 uses
-  %i.ahh = call i32 @isspace(i32 noundef %58) #46
+.thread849:                                       ; preds = %..thread849_crit_edge, %.critedge.thread
+  %.pre-phi1144 = phi i32 [ %.pre1143, %..thread849_crit_edge ], [ 0, %.critedge.thread ] ; 2 uses
+  %i.ahh = call i32 @isspace(i32 noundef %.pre-phi1144) #46
   %.not294 = icmp eq i32 %i.ahh, 0
   %spec.select322 = select i1 %.not294, i1 %.0124, i1 false
   br label %.thread851
 
 .thread851:                                       ; preds = %bb.gp, %.thread849
-  %.pre-phi.a = phi i32 [ %58, %.thread849 ], [ 92, %bb.gp ] ; 2 uses
+  %.pre-phi.a = phi i32 [ %.pre-phi1144, %.thread849 ], [ 92, %bb.gp ] ; 2 uses
   %.1125855 = phi i1 [ %spec.select322, %.thread849 ], [ true, %bb.gp ] ; 9 uses
   %i.ahi = call i32 @isalpha(i32 noundef %.pre-phi.a) #46
   %.fr = freeze i32 %i.ahi

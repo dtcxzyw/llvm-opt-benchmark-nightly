@@ -206,7 +206,11 @@ bb.mp:                                            ; preds = %bb.mn
   %i.ber = icmp eq i32 %i.beq, 0
   %i.bes = icmp eq i32 %2, 4
   %or.cond63 = and i1 %i.bes, %i.ber
-  br i1 %or.cond63, label %bb.mq, label %bb.ms
+  br i1 %or.cond63, label %bb.mq, label %._crit_edge1503
+
+._crit_edge1503:                                  ; preds = %bb.mp
+  %.pre1504 = zext nneg i32 %2 to i64
+  br label %bb.ms
 
 bb.mq:                                            ; preds = %bb.mp
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an) #20
@@ -228,10 +232,10 @@ bb.mr:                                            ; preds = %bb.mq
   call void @llvm.lifetime.end.p0(ptr nonnull %i.an) #20
   br label %bb.ms
 
-bb.ms:                                            ; preds = %bb.mr, %bb.mp
-  %.2909 = phi ptr [ %switch.select1217, %bb.mr ], [ @.str.288, %bb.mp ]
-  %6 = zext nneg i32 %2 to i64
-  %i.bfa = getelementptr [8 x i8], ptr %3, i64 %6
+bb.ms:                                            ; preds = %._crit_edge1503, %bb.mr
+  %.pre-phi = phi i64 [ %.pre1504, %._crit_edge1503 ], [ 4, %bb.mr ]
+  %.2909 = phi ptr [ @.str.288, %._crit_edge1503 ], [ %switch.select1217, %bb.mr ]
+  %i.bfa = getelementptr [8 x i8], ptr %3, i64 %.pre-phi
   %i.bfb = getelementptr i8, ptr %i.bfa, i64 -8
   %i.bfc = load ptr, ptr %i.bfb, align 8, !tbaa !105 ; 2 uses
   %i.bfd = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 4 uses

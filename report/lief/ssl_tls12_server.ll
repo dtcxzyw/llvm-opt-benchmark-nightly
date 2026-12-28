@@ -202,7 +202,11 @@ bb.cr:                                            ; preds = %bb.a
   %i.lr = getelementptr inbounds nuw i8, ptr %i.lq, i64 9
   %i.ls = load i8, ptr %i.lr, align 1, !tbaa !35  ; 2 uses
   %i.lt = icmp eq i8 %i.ls, 1
-  br i1 %i.lt, label %bb.cs, label %bb.cz
+  br i1 %i.lt, label %bb.cs, label %._crit_edge.i21
+
+._crit_edge.i21:                                  ; preds = %bb.cr
+  %.pre130.i = zext i8 %i.ls to i32
+  br label %bb.cz
 
 bb.cs:                                            ; preds = %bb.cr
   %i.lu = getelementptr inbounds nuw i8, ptr %0, i64 112
@@ -283,14 +287,14 @@ ssl_write_hello_verify_request.exit.i:            ; preds = %bb.cy, %bb.cx, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #10
   br label %ssl_write_server_hello.exit
 
-bb.cz:                                            ; preds = %bb.cs, %bb.cr
+bb.cz:                                            ; preds = %bb.cs, %._crit_edge.i21
+  %.pre-phi.i = phi i32 [ %.pre130.i, %._crit_edge.i21 ], [ 1, %bb.cs ]
   %i.nj = getelementptr inbounds nuw i8, ptr %0, i64 392 ; 3 uses
   %i.nk = load ptr, ptr %i.nj, align 8, !tbaa !121 ; 8 uses
   %i.nl = getelementptr inbounds nuw i8, ptr %i.nk, i64 4
-  %3 = zext i8 %i.ls to i32
   %i.nm = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.nn = load i32, ptr %i.nm, align 8, !tbaa !44
-  tail call void @mbedtls_ssl_write_version(ptr noundef nonnull %i.nl, i32 noundef %3, i32 noundef %i.nn) #10
+  tail call void @mbedtls_ssl_write_version(ptr noundef nonnull %i.nl, i32 noundef %.pre-phi.i, i32 noundef %i.nn) #10
   %i.no = getelementptr inbounds nuw i8, ptr %i.nk, i64 6 ; 2 uses
   %i.np = tail call i64 @time(ptr noundef null) #10
   %i.nq = trunc i64 %i.np to i32

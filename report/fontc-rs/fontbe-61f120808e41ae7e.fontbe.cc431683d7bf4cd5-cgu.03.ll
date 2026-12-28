@@ -204,6 +204,7 @@ bb.u:                                             ; preds = %bb.r
 
 bb.v:                                             ; preds = %bb.t
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, ptr noundef nonnull readonly align 8 dereferenceable(32) %i.k, i64 24, i1 false), !noalias !9339
+  %.pre.i = zext nneg i8 %i.ai to i64
   br label %.noexc6
 
 bb.w:                                             ; preds = %bb.t
@@ -211,11 +212,13 @@ bb.w:                                             ; preds = %bb.t
           to label %.noexc6 unwind label %bb.c
 
 .noexc6:                                          ; preds = %bb.w, %bb.v
+  %.pre-phi.i = phi i64 [ %.pre.i, %bb.v ], [ 25, %bb.w ] ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.al = load i32, ptr %i.ak, align 8, !alias.scope !9350, !noundef !4
   %i.am = icmp samesign ult i8 %i.ai, 24
-  %2 = zext nneg i8 %i.ai to i64
-  br i1 %i.am, label %bb.x, label %.sink.split
+  %2 = icmp eq i64 %.pre-phi.i, 23
+  %3 = select i1 %i.am, i1 true, i1 %2
+  br i1 %3, label %bb.x, label %.sink.split
 
 .sink.split:                                      ; preds = %.noexc6
   %i.an = getelementptr inbounds nuw i8, ptr %i.k, i64 16
@@ -223,7 +226,7 @@ bb.w:                                             ; preds = %bb.t
   br label %bb.x
 
 bb.x:                                             ; preds = %.noexc6, %.sink.split
-  %.sroa.0.0.i.i = phi i64 [ %2, %.noexc6 ], [ %i.ao, %.sink.split ]
+  %.sroa.0.0.i.i = phi i64 [ %.pre-phi.i, %.noexc6 ], [ %i.ao, %.sink.split ]
   %i.ap = zext i32 %i.al to i64                   ; 2 uses
   %i.aq = add i64 %.sroa.0.0.i.i, %i.ap
   invoke void @_RNvMs7_NtNtCscScJTt9VrQp_6fea_rs7compile7lookupsNtB5_10AllLookups11start_named(ptr noalias nofree noundef nonnull align 8 dereferenceable(2152) %0, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.b, i64 noundef %i.ap, i64 noundef %i.aq, i1 noundef zeroext %i.l)
@@ -626,6 +629,7 @@ bb.u:                                             ; preds = %bb.r
 
 bb.v:                                             ; preds = %bb.t
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, ptr noundef nonnull readonly align 8 dereferenceable(32) %i.k, i64 24, i1 false), !noalias !19112
+  %.pre.i = zext nneg i8 %i.ai to i64
   br label %.noexc6
 
 bb.w:                                             ; preds = %bb.t
@@ -633,11 +637,13 @@ bb.w:                                             ; preds = %bb.t
           to label %.noexc6 unwind label %bb.c
 
 .noexc6:                                          ; preds = %bb.w, %bb.v
+  %.pre-phi.i = phi i64 [ %.pre.i, %bb.v ], [ 25, %bb.w ] ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.al = load i32, ptr %i.ak, align 8, !alias.scope !19123, !noundef !4
   %i.am = icmp samesign ult i8 %i.ai, 24
-  %2 = zext nneg i8 %i.ai to i64
-  br i1 %i.am, label %bb.x, label %.sink.split
+  %2 = icmp eq i64 %.pre-phi.i, 23
+  %3 = select i1 %i.am, i1 true, i1 %2
+  br i1 %3, label %bb.x, label %.sink.split
 
 .sink.split:                                      ; preds = %.noexc6
   %i.an = getelementptr inbounds nuw i8, ptr %i.k, i64 16
@@ -645,7 +651,7 @@ bb.w:                                             ; preds = %bb.t
   br label %bb.x
 
 bb.x:                                             ; preds = %.noexc6, %.sink.split
-  %.sroa.0.0.i.i = phi i64 [ %2, %.noexc6 ], [ %i.ao, %.sink.split ]
+  %.sroa.0.0.i.i = phi i64 [ %.pre-phi.i, %.noexc6 ], [ %i.ao, %.sink.split ]
   %i.ap = zext i32 %i.al to i64                   ; 2 uses
   %i.aq = add i64 %.sroa.0.0.i.i, %i.ap
   invoke void @_RNvMs7_NtNtCscScJTt9VrQp_6fea_rs7compile7lookupsNtB5_10AllLookups11start_named(ptr noalias nofree noundef nonnull align 8 dereferenceable(2152) %0, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.b, i64 noundef %i.ap, i64 noundef %i.aq, i1 noundef zeroext %i.l)

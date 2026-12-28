@@ -202,8 +202,9 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.au, label %bb.f, label %.split36.us._crit_edge.i
 
 .split36.us._crit_edge.i:                         ; preds = %bb.e, %.split36.us.i
-  %i.av = phi i16 [ %i.at, %.split36.us.i ], [ %i.as, %bb.e ]
+  %i.av = phi i16 [ %i.at, %.split36.us.i ], [ %i.as, %bb.e ] ; 2 uses
   %.pre.i = load ptr, ptr %i.x, align 8
+  %.pre47.i = zext i16 %i.av to i64
   br label %bb.g
 
 bb.f:                                             ; preds = %.split36.us.i
@@ -211,11 +212,11 @@ bb.f:                                             ; preds = %.split36.us.i
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %.split36.us._crit_edge.i
-  %i.aw = phi i16 [ %i.av, %.split36.us._crit_edge.i ], [ 0, %bb.f ] ; 4 uses
+  %i.aw = phi i16 [ %i.av, %.split36.us._crit_edge.i ], [ 0, %bb.f ] ; 3 uses
+  %.pre-phi.i = phi i64 [ %.pre47.i, %.split36.us._crit_edge.i ], [ 0, %bb.f ]
   %i.ax = phi ptr [ %.pre.i, %.split36.us._crit_edge.i ], [ @rvi_opcode_data, %bb.f ] ; 6 uses
   %i.ay = load i64, ptr %i.z, align 8             ; 199 uses
-  %4 = zext i16 %i.aw to i64
-  %i.az = getelementptr inbounds nuw [40 x i8], ptr %i.ax, i64 %4 ; 7 uses
+  %i.az = getelementptr inbounds nuw [40 x i8], ptr %i.ax, i64 %.pre-phi.i ; 7 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 8
   %i.bb = load i32, ptr %i.ba, align 8
   %i.bc = trunc i32 %i.bb to i8                   ; 2 uses

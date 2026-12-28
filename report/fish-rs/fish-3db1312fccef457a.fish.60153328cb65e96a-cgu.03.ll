@@ -206,11 +206,15 @@ bb.h:                                             ; preds = %bb.g
   %i.ai = trunc nuw i8 %i.ah to i1
   %i.aj = icmp eq i64 %.us-phi36, 0               ; 2 uses
   %or.cond = and i1 %i.aj, %i.ai
-  br i1 %or.cond, label %bb.j, label %bb.i
+  br i1 %or.cond, label %bb.j, label %.split35.us._crit_edge
 
-bb.i:                                             ; preds = %bb.j, %.split35.us
-  %. = zext i1 %i.aj to i32
-  %i.ak = insertvalue { i32, i32 } poison, i32 %., 0
+.split35.us._crit_edge:                           ; preds = %.split35.us
+  %.pre = zext i1 %i.aj to i32
+  br label %bb.i
+
+bb.i:                                             ; preds = %.split35.us._crit_edge, %bb.j
+  %..pre-phi = phi i32 [ %.pre, %.split35.us._crit_edge ], [ 1, %bb.j ]
+  %i.ak = insertvalue { i32, i32 } poison, i32 %..pre-phi, 0
   %i.al = insertvalue { i32, i32 } %i.ak, i32 1, 1
   ret { i32, i32 } %i.al
 

@@ -139,7 +139,11 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.x = icmp eq i32 %1, 2
-  br i1 %i.x, label %bb.j, label %bb.l
+  br i1 %i.x, label %bb.j, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.i
+  %.pre = trunc i32 %1 to i8
+  br label %bb.l
 
 bb.j:                                             ; preds = %bb.i
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 2304
@@ -153,12 +157,12 @@ bb.k:                                             ; preds = %bb.j
   %i.ac = tail call i32 @SSL_CTX_remove_session(ptr noundef %i.ab, ptr noundef nonnull %i.z) #3 ; 0 uses
   br label %bb.l
 
-bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i
+bb.l:                                             ; preds = %._crit_edge, %bb.k, %bb.j
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 2, %bb.k ], [ 2, %bb.j ]
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 452
   store i32 1, ptr %i.ad, align 4, !tbaa !82
-  %3 = trunc i32 %1 to i8
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 456
-  store i8 %3, ptr %i.ae, align 8, !tbaa !83
+  store i8 %.pre-phi, ptr %i.ae, align 8, !tbaa !83
   %i.af = trunc i32 %.0 to i8
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 457
   store i8 %i.af, ptr %i.ag, align 1, !tbaa !83

@@ -204,10 +204,14 @@ bb.cg:                                            ; preds = %bb.cf
 
 interactive_getc.exit.i.i:                        ; preds = %bb.cg, %bb.cf, %bb.ce, %bb.cd
   store i32 %i.fl, ptr %i.fk, align 4
-  switch i32 %i.fj, label %bb.cp [
+  switch i32 %i.fj, label %interactive_getc.exit._crit_edge.i.i [
     i32 10, label %bb.ch
     i32 -1, label %bb.cq
   ]
+
+interactive_getc.exit._crit_edge.i.i:             ; preds = %interactive_getc.exit.i.i
+  %.pre.i.i = trunc i32 %i.fj to i8
+  br label %bb.cp
 
 bb.ch:                                            ; preds = %interactive_getc.exit.i.i
   %.b22.i.i = load i1, ptr @UseSemiNewlineNewline, align 1
@@ -258,9 +262,9 @@ bb.co:                                            ; preds = %bb.cm, %bb.cl
   call void @appendStringInfoChar(ptr noundef nonnull %11, i8 noundef signext 10) #19
   br label %.loopexit.i.i
 
-bb.cp:                                            ; preds = %bb.ck, %bb.cj, %bb.ci, %interactive_getc.exit.i.i
-  %12 = trunc i32 %i.fj to i8
-  call void @appendStringInfoChar(ptr noundef nonnull %11, i8 noundef signext %12) #19
+bb.cp:                                            ; preds = %bb.ck, %bb.cj, %bb.ci, %interactive_getc.exit._crit_edge.i.i
+  %.pre-phi.i.i = phi i8 [ %.pre.i.i, %interactive_getc.exit._crit_edge.i.i ], [ 10, %bb.ck ], [ 10, %bb.cj ], [ 10, %bb.ci ]
+  call void @appendStringInfoChar(ptr noundef nonnull %11, i8 noundef signext %.pre-phi.i.i) #19
   br label %.backedge.i.i.backedge
 
 .backedge.i.i.backedge:                           ; preds = %bb.cp, %bb.cn

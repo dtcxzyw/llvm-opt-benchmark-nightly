@@ -204,15 +204,19 @@ begin_hunk_0_@sha256_final:bb.a
   %.03137 = phi i32 [ %.031, %bb.c ], [ %.03135, %bb.a ]
   %i.fa = and i32 %.03137, 63                     ; 3 uses
   %i.fb = icmp eq i32 %i.fa, 0
-  br i1 %i.fb, label %bb.b, label %bb.c
+  br i1 %i.fb, label %bb.b, label %.lr.ph._crit_edge
+
+.lr.ph._crit_edge:                                ; preds = %.lr.ph
+  %.pre = zext nneg i32 %i.fa to i64
+  br label %bb.c
 
 bb.b:                                             ; preds = %.lr.ph
   tail call fastcc void @sha256_write_byte_block(ptr noundef nonnull %0)
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %.lr.ph
-  %2 = zext nneg i32 %i.fa to i64
-  %i.fc = getelementptr inbounds nuw i8, ptr %i.e, i64 %2
+bb.c:                                             ; preds = %.lr.ph._crit_edge, %bb.b
+  %.pre-phi = phi i64 [ %.pre, %.lr.ph._crit_edge ], [ 0, %bb.b ]
+  %i.fc = getelementptr inbounds nuw i8, ptr %i.e, i64 %.pre-phi
   store i8 0, ptr %i.fc, align 1, !tbaa !13
   %.031 = add nuw nsw i32 %i.fa, 1                ; 2 uses
   %.not = icmp eq i32 %.031, 56

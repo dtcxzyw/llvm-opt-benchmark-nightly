@@ -202,7 +202,11 @@ _strviewdup.exit263:                              ; preds = %bb.o, %_upb_DefBuil
 
 bb.s:                                             ; preds = %_strviewdup.exit263
   %i.cy = icmp eq i64 %.sroa.9.0.copyload16.i266, 8
-  br i1 %i.cy, label %streql_view.exit, label %streql_view.exit.thread
+  br i1 %i.cy, label %streql_view.exit, label %.streql_view.exit.thread_crit_edge
+
+.streql_view.exit.thread_crit_edge:               ; preds = %bb.s
+  %.pre408 = trunc i64 %.sroa.9.0.copyload16.i266 to i32
+  br label %streql_view.exit.thread
 
 streql_view.exit:                                 ; preds = %bb.s
   %i.cz = load i64, ptr %.sroa.013.0.copyload14.i264, align 1
@@ -211,9 +215,9 @@ streql_view.exit:                                 ; preds = %bb.s
   %i.dc = icmp eq i32 %i.db, 0
   br i1 %i.dc, label %bb.t, label %streql_view.exit.thread
 
-streql_view.exit.thread:                          ; preds = %bb.s, %streql_view.exit
-  %2 = trunc i64 %.sroa.9.0.copyload16.i266 to i32
-  tail call void (ptr, ptr, ...) @_upb_DefBuilder_Errf(ptr noundef nonnull %0, ptr noundef nonnull @.str.11, i32 noundef %2, ptr noundef %.sroa.013.0.copyload14.i264) #13
+streql_view.exit.thread:                          ; preds = %.streql_view.exit.thread_crit_edge, %streql_view.exit
+  %.pre-phi409 = phi i32 [ %.pre408, %.streql_view.exit.thread_crit_edge ], [ 8, %streql_view.exit ]
+  tail call void (ptr, ptr, ...) @_upb_DefBuilder_Errf(ptr noundef nonnull %0, ptr noundef nonnull @.str.11, i32 noundef %.pre-phi409, ptr noundef %.sroa.013.0.copyload14.i264) #13
   unreachable
 
 bb.t:                                             ; preds = %streql_view.exit
@@ -227,10 +231,14 @@ bb.u:                                             ; preds = %_strviewdup.exit263
   br i1 %.not354, label %bb.x, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  switch i64 %.sroa.9.0.copyload16.i266, label %streql_view.exit274.thread [
+  switch i64 %.sroa.9.0.copyload16.i266, label %.streql_view.exit274.thread_crit_edge [
     i64 6, label %streql_view.exit270
     i64 8, label %streql_view.exit274
   ]
+
+.streql_view.exit274.thread_crit_edge:            ; preds = %bb.v
+  %.pre407 = trunc i64 %.sroa.9.0.copyload16.i266 to i32
+  br label %streql_view.exit274.thread
 
 streql_view.exit270:                              ; preds = %bb.v
   %i.dg = load i32, ptr %.sroa.013.0.copyload14.i264, align 1
@@ -269,9 +277,9 @@ bb.w:                                             ; preds = %streql_view.exit274
   tail call void (ptr, ptr, ...) @_upb_DefBuilder_Errf(ptr noundef nonnull %0, ptr noundef nonnull @.str.14) #13
   unreachable
 
-streql_view.exit274.thread:                       ; preds = %bb.v, %streql_view.exit272, %streql_view.exit274
-  %3 = trunc i64 %.sroa.9.0.copyload16.i266 to i32
-  tail call void (ptr, ptr, ...) @_upb_DefBuilder_Errf(ptr noundef nonnull %0, ptr noundef nonnull @.str.15, i32 noundef %3, ptr noundef %.sroa.013.0.copyload14.i264) #13
+streql_view.exit274.thread:                       ; preds = %.streql_view.exit274.thread_crit_edge, %streql_view.exit272, %streql_view.exit274
+  %.pre-phi = phi i32 [ %.pre407, %.streql_view.exit274.thread_crit_edge ], [ 6, %streql_view.exit272 ], [ 8, %streql_view.exit274 ]
+  tail call void (ptr, ptr, ...) @_upb_DefBuilder_Errf(ptr noundef nonnull %0, ptr noundef nonnull @.str.15, i32 noundef %.pre-phi, ptr noundef %.sroa.013.0.copyload14.i264) #13
   unreachable
 
 bb.x:                                             ; preds = %bb.u, %streql_view.exit272, %streql_view.exit270, %bb.t

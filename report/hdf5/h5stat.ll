@@ -204,7 +204,11 @@ bb.bb:                                            ; preds = %bb.az
 
 bb.bc:                                            ; preds = %bb.ax
   %i.iq = icmp eq i32 %i.id, 0
-  br i1 %i.iq, label %bb.bd, label %bb.be
+  br i1 %i.iq, label %bb.bd, label %._crit_edge256.i
+
+._crit_edge256.i:                                 ; preds = %bb.bc
+  %.pre257.i = zext nneg i32 %i.id to i64
+  br label %bb.be
 
 bb.bd:                                            ; preds = %bb.bc
   %i.ir = load i64, ptr %i.fb, align 8, !tbaa !42
@@ -212,10 +216,10 @@ bb.bd:                                            ; preds = %bb.bc
   store i64 %i.is, ptr %i.fb, align 8, !tbaa !42
   br label %bb.be
 
-bb.be:                                            ; preds = %bb.bd, %bb.bc
+bb.be:                                            ; preds = %bb.bd, %._crit_edge256.i
+  %.pre-phi.i52 = phi i64 [ %.pre257.i, %._crit_edge256.i ], [ 0, %bb.bd ]
   %7 = getelementptr inbounds nuw i8, ptr %4, i64 424
-  %8 = zext nneg i32 %i.id to i64
-  %i.it = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %8 ; 2 uses
+  %i.it = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %.pre-phi.i52 ; 2 uses
   %i.iu = load i64, ptr %i.it, align 8, !tbaa !16
   %i.iv = add i64 %i.iu, 1
   store i64 %i.iv, ptr %i.it, align 8, !tbaa !16

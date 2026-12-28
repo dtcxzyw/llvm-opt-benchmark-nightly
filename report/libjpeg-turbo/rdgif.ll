@@ -204,7 +204,11 @@ bb.b:                                             ; preds = %bb.a, %bb.h
   %i.e = load ptr, ptr %i.a, align 8, !tbaa !48
   %i.f = tail call i32 @getc(ptr noundef %i.e)    ; 2 uses
   %i.g = icmp eq i32 %i.f, -1
-  br i1 %i.g, label %bb.c, label %ReadByte.exit
+  br i1 %i.g, label %bb.c, label %.ReadByte.exit_crit_edge
+
+.ReadByte.exit_crit_edge:                         ; preds = %bb.b
+  %.pre = trunc i32 %i.f to i8
+  br label %ReadByte.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.b, align 8, !tbaa !47   ; 2 uses
@@ -215,15 +219,19 @@ bb.c:                                             ; preds = %bb.b
   tail call void %i.k(ptr noundef nonnull %i.h) #4, !inline_history !1
   br label %ReadByte.exit
 
-ReadByte.exit:                                    ; preds = %bb.b, %bb.c
-  %3 = trunc i32 %i.f to i8
+ReadByte.exit:                                    ; preds = %.ReadByte.exit_crit_edge, %bb.c
+  %.pre-phi = phi i8 [ %.pre, %.ReadByte.exit_crit_edge ], [ -1, %bb.c ]
   %i.l = load ptr, ptr %2, align 8, !tbaa !71
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 %indvars.iv
-  store i8 %3, ptr %i.m, align 1, !tbaa !35
+  store i8 %.pre-phi, ptr %i.m, align 1, !tbaa !35
   %i.n = load ptr, ptr %i.a, align 8, !tbaa !48
   %i.o = tail call i32 @getc(ptr noundef %i.n)    ; 2 uses
   %i.p = icmp eq i32 %i.o, -1
-  br i1 %i.p, label %bb.d, label %ReadByte.exit27
+  br i1 %i.p, label %bb.d, label %ReadByte.exit.ReadByte.exit27_crit_edge
+
+ReadByte.exit.ReadByte.exit27_crit_edge:          ; preds = %ReadByte.exit
+  %.pre32 = trunc i32 %i.o to i8
+  br label %ReadByte.exit27
 
 bb.d:                                             ; preds = %ReadByte.exit
   %i.q = load ptr, ptr %i.b, align 8, !tbaa !47   ; 2 uses
@@ -234,15 +242,19 @@ bb.d:                                             ; preds = %ReadByte.exit
   tail call void %i.t(ptr noundef nonnull %i.q) #4, !inline_history !1
   br label %ReadByte.exit27
 
-ReadByte.exit27:                                  ; preds = %ReadByte.exit, %bb.d
-  %4 = trunc i32 %i.o to i8
+ReadByte.exit27:                                  ; preds = %ReadByte.exit.ReadByte.exit27_crit_edge, %bb.d
+  %.pre-phi33 = phi i8 [ %.pre32, %ReadByte.exit.ReadByte.exit27_crit_edge ], [ -1, %bb.d ]
   %i.u = load ptr, ptr %i.c, align 8, !tbaa !71
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 %indvars.iv
-  store i8 %4, ptr %i.v, align 1, !tbaa !35
+  store i8 %.pre-phi33, ptr %i.v, align 1, !tbaa !35
   %i.w = load ptr, ptr %i.a, align 8, !tbaa !48
   %i.x = tail call i32 @getc(ptr noundef %i.w)    ; 2 uses
   %i.y = icmp eq i32 %i.x, -1
-  br i1 %i.y, label %bb.e, label %ReadByte.exit28
+  br i1 %i.y, label %bb.e, label %ReadByte.exit27.ReadByte.exit28_crit_edge
+
+ReadByte.exit27.ReadByte.exit28_crit_edge:        ; preds = %ReadByte.exit27
+  %.pre34 = trunc i32 %i.x to i8
+  br label %ReadByte.exit28
 
 bb.e:                                             ; preds = %ReadByte.exit27
   %i.z = load ptr, ptr %i.b, align 8, !tbaa !47   ; 2 uses
@@ -253,11 +265,11 @@ bb.e:                                             ; preds = %ReadByte.exit27
   tail call void %i.ac(ptr noundef nonnull %i.z) #4, !inline_history !1
   br label %ReadByte.exit28
 
-ReadByte.exit28:                                  ; preds = %ReadByte.exit27, %bb.e
-  %5 = trunc i32 %i.x to i8
+ReadByte.exit28:                                  ; preds = %ReadByte.exit27.ReadByte.exit28_crit_edge, %bb.e
+  %.pre-phi35 = phi i8 [ %.pre34, %ReadByte.exit27.ReadByte.exit28_crit_edge ], [ -1, %bb.e ]
   %i.ad = load ptr, ptr %i.d, align 8, !tbaa !71
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 %indvars.iv
-  store i8 %5, ptr %i.ae, align 1, !tbaa !35
+  store i8 %.pre-phi35, ptr %i.ae, align 1, !tbaa !35
   %i.af = load ptr, ptr %2, align 8, !tbaa !71
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 %indvars.iv
   %i.ah = load i8, ptr %i.ag, align 1, !tbaa !35  ; 2 uses

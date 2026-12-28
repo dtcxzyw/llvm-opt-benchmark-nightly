@@ -205,6 +205,7 @@ bb.aa:                                            ; preds = %bb.ac, %bb.z
   br i1 %i.di, label %bb.ab, label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %bb.aa
+  %.pre69.i = zext i8 %i.dh to i16
   %.pre69.i.a = trunc nuw nsw i64 %indvars.iv.i to i32
   %.phi.trans.insert = getelementptr inbounds i8, ptr %i.cf, i64 %i.dk
   %.pre236 = load i8, ptr %.phi.trans.insert, align 1
@@ -220,10 +221,10 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab, %._crit_edge.i
   %i.dp = phi i8 [ %.pre236, %._crit_edge.i ], [ %i.dm, %bb.ab ]
   %.pre-phi70.i.a = phi i32 [ %.pre69.i.a, %._crit_edge.i ], [ %i.do, %bb.ab ]
+  %.pre-phi70.i = phi i16 [ %.pre69.i, %._crit_edge.i ], [ 0, %bb.ab ]
   %4 = zext i8 %i.dp to i16
   %5 = shl nuw i16 %4, 8
-  %6 = zext i8 %i.dh to i16
-  %i.dq = or disjoint i16 %5, %6
+  %i.dq = or disjoint i16 %5, %.pre-phi70.i
   %i.dr = add i32 %.pre-phi70.i.a, %i.dc
   %i.ds = sext i32 %i.dr to i64
   %i.dt = getelementptr inbounds [2 x i8], ptr %i.bj, i64 %i.ds

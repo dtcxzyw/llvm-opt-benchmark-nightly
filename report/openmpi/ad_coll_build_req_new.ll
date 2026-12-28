@@ -204,6 +204,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 ._crit_edge397:                                   ; preds = %bb.aj
   %.pre398 = load i64, ptr %6, align 8, !tbaa !17
+  %.pre399 = sext i32 %.1183308 to i64
   br label %bb.al
 
 bb.ak:                                            ; preds = %bb.aj
@@ -211,13 +212,13 @@ bb.ak:                                            ; preds = %bb.aj
   br label %bb.al
 
 bb.al:                                            ; preds = %._crit_edge397, %bb.ak
-  %i.ex = phi i64 [ %.pre398, %._crit_edge397 ], [ %i.br, %bb.ak ]
-  %9 = sub nsw i64 %i.br, %i.ex
-  %10 = sext i32 %.1183308 to i64                 ; 2 uses
-  %i.ey = getelementptr inbounds [8 x i8], ptr %.0197329, i64 %10
-  store i64 %9, ptr %i.ey, align 8, !tbaa !52
+  %i.ex = phi i64 [ %.pre399, %._crit_edge397 ], [ 0, %bb.ak ] ; 2 uses
+  %9 = phi i64 [ %.pre398, %._crit_edge397 ], [ %i.br, %bb.ak ]
+  %10 = sub nsw i64 %i.br, %9
+  %i.ey = getelementptr inbounds [8 x i8], ptr %.0197329, i64 %i.ex
+  store i64 %10, ptr %i.ey, align 8, !tbaa !52
   %i.ez = trunc i64 %.0.i to i32
-  %i.fa = getelementptr inbounds [4 x i8], ptr %.0193331, i64 %10
+  %i.fa = getelementptr inbounds [4 x i8], ptr %.0193331, i64 %i.ex
   store i32 %i.ez, ptr %i.fa, align 4, !tbaa !47
   %i.fb = add nsw i32 %.1183308, 1
   br label %bb.an

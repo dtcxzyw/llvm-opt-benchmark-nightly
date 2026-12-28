@@ -205,7 +205,13 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44: ; preds = %.lr.
   %i.az = add nsw i64 %.sroa.051.092, -8          ; 3 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.8.091, i64 8 ; 2 uses
   %i.bb = icmp eq i32 %.0.copyload.i40, 4
-  br i1 %i.bb, label %bb.h, label %bb.m
+  br i1 %i.bb, label %bb.h, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44._crit_edge
+
+_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44._crit_edge: ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44
+  %.pre = zext i32 %.0.copyload.i40 to i64
+  %4 = add nuw nsw i64 %.pre, 7
+  %5 = and i64 %4, 8589934584
+  br label %bb.m
 
 bb.h:                                             ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44
   %.0.copyload.i45 = load i32, ptr %i.ba, align 1
@@ -282,20 +288,18 @@ _ZNSt3mapIjjSt4lessIjESaISt4pairIKjjEEEixERS3_.exit: ; preds = %bb.i, %.thread.i
   store i32 %i.ca, ptr %i.by, align 4, !tbaa !500
   br label %bb.m
 
-bb.m:                                             ; preds = %_ZNSt3mapIjjSt4lessIjESaISt4pairIKjjEEEixERS3_.exit, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44
-  %4 = zext i32 %.0.copyload.i40 to i64
-  %5 = add nuw nsw i64 %4, 7
-  %6 = and i64 %5, 8589934584                     ; 4 uses
-  %i.cb = icmp ugt i64 %6, %i.az
+bb.m:                                             ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44._crit_edge, %_ZNSt3mapIjjSt4lessIjESaISt4pairIKjjEEEixERS3_.exit
+  %.pre-phi = phi i64 [ %5, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit44._crit_edge ], [ 8, %_ZNSt3mapIjjSt4lessIjESaISt4pairIKjjEEEixERS3_.exit ] ; 4 uses
+  %i.cb = icmp ugt i64 %.pre-phi, %i.az
   br i1 %i.cb, label %bb.n, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit49
 
 bb.n:                                             ; preds = %bb.m
-  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.74, ptr noundef nonnull @.str.73, i64 noundef %6, i64 noundef %i.az) #29
+  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.74, ptr noundef nonnull @.str.73, i64 noundef %.pre-phi, i64 noundef %i.az) #29
   unreachable
 
 _ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit49: ; preds = %bb.m
-  %i.cc = sub nuw nsw i64 %i.az, %6               ; 2 uses
-  %i.cd = getelementptr inbounds nuw i8, ptr %i.ba, i64 %6
+  %i.cc = sub nuw nsw i64 %i.az, %.pre-phi        ; 2 uses
+  %i.cd = getelementptr inbounds nuw i8, ptr %i.ba, i64 %.pre-phi
   %i.ce = icmp eq i64 %i.cc, 0
   br i1 %i.ce, label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit.thread, label %.lr.ph, !llvm.loop !968
 

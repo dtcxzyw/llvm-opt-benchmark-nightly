@@ -205,7 +205,7 @@ bb.a:
   %i.e = alloca [16 x i8], align 1                ; 4 uses
   %i.f = alloca [24 x i8], align 8                ; 4 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
-  %i.h = alloca [96 x i8], align 8                ; 15 uses
+  %i.h = alloca [96 x i8], align 8                ; 19 uses
   %i.i = alloca [24 x i8], align 8                ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   call void @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell7RefCellINtNtBY_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEEE4withNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe7imphash0IB1v_INtNtNtB2I_4wasm6string9LowercaseINtB3v_14FixedLenStringKj20_EEEEB2I_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.i, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @1489, ptr noundef nonnull align 8 %1)
@@ -310,6 +310,10 @@ bb.n:                                             ; preds = %bb.m
 
 .lr.ph:                                           ; preds = %bb.n
   %i.aj = getelementptr inbounds nuw i8, ptr %i.h, i64 88 ; 8 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.h, i64 87
+  %3 = getelementptr inbounds nuw i8, ptr %i.h, i64 87
+  %4 = getelementptr inbounds nuw i8, ptr %i.h, i64 87
+  %5 = getelementptr inbounds nuw i8, ptr %i.h, i64 87
   br label %bb.o
 
 .loopexit:                                        ; preds = %.peel.next, %.peel.next.preheader, %.loopexit54
@@ -486,11 +490,11 @@ bb.ad:                                            ; preds = %bb.ac
   call void @llvm.assume(i1 %i.dk)
   %i.dl = sub nuw nsw i64 64, %i.dj               ; 3 uses
   %.not51.peel = icmp eq i8 %i.di, 63
-  %2 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.dj ; 2 uses
   br i1 %.not51.peel, label %_RNvMNtCskKLDkoKarTP_4core5sliceSh8split_atCs7gfv9tzbXmh_6yara_x.exit.i.i.i.peel, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
-  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %2, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1491, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
+  %6 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.dj
+  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %6, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1491, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
           to label %.noexc35.peel unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8728
 
 .noexc35.peel:                                    ; preds = %bb.ae
@@ -529,11 +533,11 @@ bb.ah:                                            ; preds = %bb.ag
   call void @llvm.assume(i1 %i.ds)
   %i.dt = sub nuw nsw i64 64, %i.dr               ; 3 uses
   %.not52.peel = icmp eq i8 %i.dq, 63
-  %3 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.dr ; 2 uses
   br i1 %.not52.peel, label %_RNvMNtCskKLDkoKarTP_4core5sliceSh8split_atCs7gfv9tzbXmh_6yara_x.exit.i.i.i36.peel, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %3, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @49, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
+  %7 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.dr
+  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %7, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @49, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
           to label %.noexc45.peel unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8732
 
 .noexc45.peel:                                    ; preds = %bb.ai
@@ -593,7 +597,6 @@ bb.am:                                            ; preds = %.lr.ph129, %.peel.n
   call void @llvm.assume(i1 %i.eh)
   %i.ei = sub nuw nsw i64 64, %i.eg               ; 3 uses
   %.not51 = icmp eq i8 %i.ef, 63
-  %4 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.eg ; 2 uses
   br i1 %.not51, label %_RNvMNtCskKLDkoKarTP_4core5sliceSh8split_atCs7gfv9tzbXmh_6yara_x.exit.i.i.i, label %bb.ao
 
 _RNvMNtCskKLDkoKarTP_4core5sliceSh8split_atCs7gfv9tzbXmh_6yara_x.exit.i.i.i: ; preds = %bb.am
@@ -613,7 +616,8 @@ bb.an:                                            ; preds = %.noexc31
           to label %bb.ap unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8728
 
 bb.ao:                                            ; preds = %bb.am
-  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %4, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1491, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
+  %8 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.eg
+  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %8, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1491, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
           to label %.noexc35 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8728
 
 .noexc35:                                         ; preds = %bb.ao
@@ -633,7 +637,6 @@ bb.aq:                                            ; preds = %bb.ap
   call void @llvm.assume(i1 %i.ep)
   %i.eq = sub nuw nsw i64 64, %i.eo               ; 3 uses
   %.not52 = icmp eq i8 %i.en, 63
-  %5 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.eo ; 2 uses
   br i1 %.not52, label %_RNvMNtCskKLDkoKarTP_4core5sliceSh8split_atCs7gfv9tzbXmh_6yara_x.exit.i.i.i36, label %bb.as
 
 _RNvMNtCskKLDkoKarTP_4core5sliceSh8split_atCs7gfv9tzbXmh_6yara_x.exit.i.i.i36: ; preds = %bb.aq
@@ -653,7 +656,8 @@ bb.ar:                                            ; preds = %.noexc41
           to label %bb.at unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8732
 
 bb.as:                                            ; preds = %bb.aq
-  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %5, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @49, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
+  %9 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.eo
+  invoke void @_RINvNtCskKLDkoKarTP_4core5slice20copy_from_slice_implhECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull %9, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @49, i64 noundef range(i64 0, -9223372036854775808) 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @32)
           to label %.noexc45 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8732
 
 .noexc45:                                         ; preds = %bb.as

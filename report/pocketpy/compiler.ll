@@ -205,10 +205,14 @@ bb.c:                                             ; preds = %bb.y, %Ctx__s_push.
   %i.ay = sext i32 %i.aw to i64
   %i.az = getelementptr inbounds [48 x i8], ptr %i.ax, i64 %i.ay ; 3 uses
   %i.ba = load i32, ptr %i.az, align 8, !tbaa !191 ; 3 uses
-  switch i32 %i.ba, label %bb.n [
+  switch i32 %i.ba, label %._crit_edge178 [
     i32 40, label %.critedge98.thread
     i32 3, label %bb.d
   ]
+
+._crit_edge178:                                   ; preds = %bb.c
+  %.pre179 = zext i32 %i.ba to i64
+  br label %bb.n
 
 bb.d:                                             ; preds = %bb.c
   %i.bb = add nsw i32 %i.aw, 1                    ; 3 uses
@@ -356,9 +360,9 @@ bb.m:                                             ; preds = %EXPR.exit.thread116
   store i32 %i.dw, ptr %i.as, align 8, !tbaa !177
   br label %.thread127
 
-bb.n:                                             ; preds = %bb.c, %bb.d
-  %1 = zext i32 %i.ba to i64                      ; 2 uses
-  %i.dx = getelementptr inbounds nuw [24 x i8], ptr @rules, i64 %1
+bb.n:                                             ; preds = %._crit_edge178, %bb.d
+  %.pre-phi180 = phi i64 [ %.pre179, %._crit_edge178 ], [ 3, %bb.d ] ; 2 uses
+  %i.dx = getelementptr inbounds nuw [24 x i8], ptr @rules, i64 %.pre-phi180
   %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !210 ; 2 uses
   %.not.i.i100 = icmp ne ptr %i.dy, null
   %i.dz = icmp ne i32 %i.ba, 49
@@ -401,7 +405,7 @@ bb.p:                                             ; preds = %.critedge3.i.i111
   br i1 %.not41.i.i112, label %.preheader.i.i107, label %.thread, !llvm.loop !2
 
 EXPR.exit113:                                     ; preds = %.critedge3.i.i111, %bb.n
-  %.lcssa53.sink.i.i103 = phi i64 [ %1, %bb.n ], [ %i.eh, %.critedge3.i.i111 ]
+  %.lcssa53.sink.i.i103 = phi i64 [ %.pre-phi180, %bb.n ], [ %i.eh, %.critedge3.i.i111 ]
   %.str.7.sink.i.i104 = phi ptr [ @.str.6, %bb.n ], [ @.str.7, %.critedge3.i.i111 ]
   %i.eq = getelementptr inbounds nuw [8 x i8], ptr @TokenSymbols, i64 %.lcssa53.sink.i.i103
   %i.er = load ptr, ptr %i.eq, align 8, !tbaa !67

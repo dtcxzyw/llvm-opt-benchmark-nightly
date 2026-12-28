@@ -202,11 +202,12 @@ bb.q:                                             ; preds = %bb.n
   %..str.41 = select i1 %.not39, ptr @.str.4, ptr %i.br
   %i.bs = load ptr, ptr %i.a, align 8
   %i.bt = call i32 (ptr, ...) @_printk(ptr noundef @.str.5, ptr noundef %0, ptr noundef nonnull %..str.41, ptr noundef %i.bs) #17 ; 0 uses
+  %.pre = sext i32 %.0.i to i64
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o
-  %8 = sext i32 %.0.i to i64
-  %i.bu = inttoptr i64 %8 to ptr
+  %.pre-phi = phi i64 [ %.pre, %bb.q ], [ -28, %bb.p ], [ -2, %bb.o ]
+  %i.bu = inttoptr i64 %.pre-phi to ptr
   br label %thread-pre-split
 
 bb.s:                                             ; preds = %.tail

@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %.loopexit596, %bb.q
   %.0476 = phi ptr [ %i.yw, %bb.q ], [ %i.acy, %.loopexit596 ] ; 2 uses
   %i.zb = getelementptr inbounds nuw i8, ptr %.0476, i64 4
   %i.zc = load i32, ptr %i.zb, align 4, !tbaa !95 ; 2 uses
-  %i.zd = and i32 %i.zc, 511                      ; 3 uses
+  %i.zd = and i32 %i.zc, 511                      ; 2 uses
   %i.ze = lshr i32 %i.zc, 9                       ; 2 uses
   %i.zf = icmp eq i32 %i.zd, 1
   %i.zg = zext nneg i32 %i.ze to i64              ; 3 uses
@@ -304,7 +304,7 @@ bb.s:                                             ; preds = %bb.r
 bb.t:                                             ; preds = %bb.r
   %i.abb = getelementptr inbounds nuw i8, ptr %i.yy, i64 %i.zg
   %i.abc = load i8, ptr %i.abb, align 1, !tbaa !36
-  %i.abd = zext nneg i32 %i.zd to i64             ; 2 uses
+  %i.abd = zext nneg i32 %i.zd to i64             ; 5 uses
   %i.abe = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.abd
   %i.abf = load i32, ptr %i.abe, align 4, !tbaa !36
   %i.abg = zext i32 %i.abf to i64
@@ -359,6 +359,7 @@ bb.t:                                             ; preds = %bb.r
 .loopexit596.sink.split:                          ; preds = %bb.t, %bb.s
   %.sink887 = phi i64 [ %i.zm, %bb.s ], [ %i.acf, %bb.t ] ; 2 uses
   %.sink886 = phi i32 [ %i.zq, %bb.s ], [ %i.acj, %bb.t ] ; 3 uses
+  %.pre-phi.ph = phi i64 [ 1, %bb.s ], [ %i.abd, %bb.t ]
   store i64 %.sink887, ptr %.11515, align 1
   %i.acr = and i32 %.sink886, -8
   %i.acs = zext nneg i32 %i.acr to i64
@@ -370,11 +371,11 @@ bb.t:                                             ; preds = %bb.r
   br label %.loopexit596
 
 .loopexit596:                                     ; preds = %.lr.ph702, %.lr.ph709.prol.loopexit, %.lr.ph709, %.loopexit596.sink.split, %.preheader597, %.preheader595
-  %.15547 = phi i32 [ %i.acj, %.preheader597 ], [ %i.acx, %.loopexit596.sink.split ], [ %i.aaz, %.lr.ph709 ], [ %i.zq, %.preheader595 ], [ %.lcssa1006.unr, %.lr.ph709.prol.loopexit ], [ %i.aco, %.lr.ph702 ] ; 2 uses
-  %.15519 = phi ptr [ %.11515, %.preheader597 ], [ %i.acw, %.loopexit596.sink.split ], [ %i.aay, %.lr.ph709 ], [ %.11515, %.preheader595 ], [ %.lcssa1007.unr, %.lr.ph709.prol.loopexit ], [ %i.acn, %.lr.ph702 ] ; 2 uses
-  %.15 = phi i64 [ %i.acf, %.preheader597 ], [ %i.act, %.loopexit596.sink.split ], [ 0, %.lr.ph709 ], [ %i.zm, %.preheader595 ], [ %.lcssa1005.unr, %.lr.ph709.prol.loopexit ], [ %i.acp, %.lr.ph702 ] ; 2 uses
-  %6 = zext nneg i32 %i.zd to i64
-  %i.acy = getelementptr inbounds nuw [8 x i8], ptr %.0476, i64 %6 ; 2 uses
+  %.pre-phi = phi i64 [ %.pre-phi.ph, %.loopexit596.sink.split ], [ 1, %.lr.ph709.prol.loopexit ], [ %i.abd, %.preheader597 ], [ 1, %.preheader595 ], [ 1, %.lr.ph709 ], [ %i.abd, %.lr.ph702 ]
+  %.15547 = phi i32 [ %i.acx, %.loopexit596.sink.split ], [ %i.aaz, %.lr.ph709 ], [ %i.acj, %.preheader597 ], [ %i.zq, %.preheader595 ], [ %.lcssa1006.unr, %.lr.ph709.prol.loopexit ], [ %i.aco, %.lr.ph702 ] ; 2 uses
+  %.15519 = phi ptr [ %i.acw, %.loopexit596.sink.split ], [ %i.aay, %.lr.ph709 ], [ %.11515, %.preheader597 ], [ %.11515, %.preheader595 ], [ %.lcssa1007.unr, %.lr.ph709.prol.loopexit ], [ %i.acn, %.lr.ph702 ] ; 2 uses
+  %.15 = phi i64 [ %i.act, %.loopexit596.sink.split ], [ 0, %.lr.ph709 ], [ %i.acf, %.preheader597 ], [ %i.zm, %.preheader595 ], [ %.lcssa1005.unr, %.lr.ph709.prol.loopexit ], [ %i.acp, %.lr.ph702 ] ; 2 uses
+  %i.acy = getelementptr inbounds nuw [8 x i8], ptr %.0476, i64 %.pre-phi ; 2 uses
   %.not580 = icmp eq ptr %i.acy, %i.yx
   br i1 %.not580, label %.loopexit599, label %bb.r, !llvm.loop !190
 

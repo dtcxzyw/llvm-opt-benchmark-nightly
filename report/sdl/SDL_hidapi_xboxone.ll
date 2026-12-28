@@ -204,11 +204,15 @@ bb.x:                                             ; preds = %bb.w
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.ab ] ; 2 uses
   %i.dm = getelementptr inbounds nuw [4 x i8], ptr %.091.i, i64 %indvars.iv.i
   %i.dn = load i32, ptr %i.dm, align 4            ; 2 uses
-  switch i32 %i.dn, label %bb.aa [
+  switch i32 %i.dn, label %.lr.ph._crit_edge.i [
     i32 -1, label %bb.ab
     i32 4, label %bb.y
     i32 5, label %bb.z
   ]
+
+.lr.ph._crit_edge.i:                              ; preds = %.lr.ph.i
+  %.pre115.i = trunc i32 %i.dn to i8
+  br label %bb.aa
 
 bb.y:                                             ; preds = %.lr.ph.i
   %i.do = load i8, ptr %i.y, align 2, !range !4, !noundef !5
@@ -220,10 +224,10 @@ bb.z:                                             ; preds = %.lr.ph.i
   %i.dr = trunc nuw i8 %i.dq to i1
   br i1 %i.dr, label %bb.ab, label %bb.aa
 
-bb.aa:                                            ; preds = %bb.z, %bb.y, %.lr.ph.i
+bb.aa:                                            ; preds = %bb.z, %bb.y, %.lr.ph._crit_edge.i
+  %.pre-phi.i = phi i8 [ %.pre115.i, %.lr.ph._crit_edge.i ], [ 4, %bb.y ], [ 5, %bb.z ]
   %2 = trunc i32 %i.dl to i1
-  %3 = trunc i32 %i.dn to i8
-  call void @SDL_SendJoystickButton(i64 noundef %i.be, ptr noundef nonnull %i.n, i8 noundef zeroext %3, i1 noundef zeroext %2) #8
+  call void @SDL_SendJoystickButton(i64 noundef %i.be, ptr noundef nonnull %i.n, i8 noundef zeroext %.pre-phi.i, i1 noundef zeroext %2) #8
   %.pre113.i = load i32, ptr %i.d, align 4
   br label %bb.ab
 

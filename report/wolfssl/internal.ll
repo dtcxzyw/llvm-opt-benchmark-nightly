@@ -205,16 +205,22 @@ DecodeSigAlg.exit:                                ; preds = %bb.c, %bb.d
   br i1 %i.ae, label %SupportedHashSigAlgo.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %DecodeSigAlg.exit
+  %4 = zext i8 %.068 to i32
   %i.af = icmp eq i8 %i.x, 1
-  br i1 %i.af, label %bb.f, label %.split
+  br i1 %i.af, label %bb.f, label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %bb.e
+  %.pre.i = zext i8 %i.x to i32
+  br label %.split
 
 bb.f:                                             ; preds = %bb.e
   %i.ag = icmp eq i8 %.068, 8                     ; 2 uses
   %brmerge.i = or i1 %i.f, %i.ag
   br i1 %brmerge.i, label %MatchSigAlgo.exit, label %.split
 
-.split:                                           ; preds = %bb.f, %bb.e
-  %i.ah = icmp eq i8 %.068, %i.x
+.split:                                           ; preds = %bb.f, %._crit_edge.i
+  %.pre-phi.i = phi i32 [ %.pre.i, %._crit_edge.i ], [ 1, %bb.f ]
+  %i.ah = icmp eq i32 %.pre-phi.i, %4
   br i1 %i.ah, label %bb.g, label %SupportedHashSigAlgo.exit.thread
 
 MatchSigAlgo.exit:                                ; preds = %bb.f

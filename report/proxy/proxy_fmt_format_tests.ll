@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g, %_ZN3fmt3v121
     i32 10, label %bb.am
     i32 11, label %bb.an
     i32 12, label %bb.ao
-    i32 13, label %bb.ap
+    i32 13, label %18
   ]
 
 bb.i:                                             ; preds = %bb.h
@@ -538,18 +538,21 @@ bb.ao:                                            ; preds = %bb.h
   %i.fd = call ptr @_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_PKT_RKNS0_12format_specsENS0_10locale_refE(ptr %.sroa.0.0.copyload.i48, ptr noundef %.sroa.077.0..sroa.077.0..sroa.077.0.83, ptr noundef nonnull align 4 dereferenceable(16) %17, ptr %.sroa.0.0.copyload.i49) ; 0 uses
   br label %_ZNK3fmt3v1216basic_format_argINS0_15generic_contextINS0_14basic_appenderIwEEwEEE5visitINS0_6detail13arg_formatterIwEEEEDTclfp_Li0EEEOT_.exit
 
-bb.ap:                                            ; preds = %bb.h
-  %i.fe = load i32, ptr %i.as, align 4, !tbaa !124 ; 2 uses
-  %18 = zext nneg i32 %i.fe to i64
-  %spec.select.i.i = call i64 @llvm.umin.i64(i64 %.sroa.077.8..sroa.077.8..sroa.077.8.95, i64 %18)
-  %i.ff = icmp slt i32 %i.fe, 0
-  %.0.i.i = select i1 %i.ff, i64 %.sroa.077.8..sroa.077.8..sroa.077.8.95, i64 %spec.select.i.i
+18:                                               ; preds = %bb.h
   %19 = load i32, ptr %17, align 8, !tbaa !122
   %20 = and i32 %19, 7
-  %21 = icmp eq i32 %20, 1                        ; 2 uses
-  br i1 %21, label %bb.aq, label %_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit
+  %21 = icmp eq i32 %20, 1
+  br i1 %21, label %bb.aq, label %bb.ap
 
-bb.aq:                                            ; preds = %bb.ap
+bb.ap:                                            ; preds = %18
+  %i.fe = load i32, ptr %i.as, align 4, !tbaa !124 ; 2 uses
+  %i.ff = icmp slt i32 %i.fe, 0
+  %22 = zext nneg i32 %i.fe to i64
+  %spec.select.i.i = call i64 @llvm.umin.i64(i64 %.sroa.077.8..sroa.077.8..sroa.077.8.95, i64 %22)
+  %.0.i.i = select i1 %i.ff, i64 %.sroa.077.8..sroa.077.8..sroa.077.8.95, i64 %spec.select.i.i
+  br label %_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit
+
+bb.aq:                                            ; preds = %18
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
   %i.fg = getelementptr inbounds nuw i8, ptr %5, i64 32
   store ptr %i.fg, ptr %5, align 8, !tbaa !109
@@ -569,10 +572,10 @@ bb.aq:                                            ; preds = %bb.ap
   br label %_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit
 
 _ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit: ; preds = %bb.ap, %bb.aq
-  %.1.i.i = phi i64 [ %i.fo, %bb.aq ], [ %.0.i.i, %bb.ap ] ; 3 uses
-  %22 = zext i1 %21 to i8
+  %.pre-phi.i.i = phi i8 [ 0, %bb.ap ], [ 1, %bb.aq ]
+  %.1.i.i = phi i64 [ %.0.i.i, %bb.ap ], [ %i.fo, %bb.aq ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
-  store i8 %22, ptr %6, align 8, !tbaa !214
+  store i8 %.pre-phi.i.i, ptr %6, align 8, !tbaa !214
   %i.fp = getelementptr inbounds nuw i8, ptr %6, i64 8
   store ptr %.sroa.077.0..sroa.077.0..sroa.077.0.83, ptr %i.fp, align 8, !tbaa !111
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %6, i64 16
@@ -975,26 +978,29 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d
   %i.j = load i32, ptr %1, align 4, !tbaa !130
   %.not5.i = icmp eq i32 %i.j, 0
-  br i1 %.not5.i, label %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a, label %.lr.ph.preheader.i
+  br i1 %.not5.i, label %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.f
   %scevgep.i = getelementptr i8, ptr %1, i64 4
   %wcslen.i = tail call i64 @wcslen(ptr nonnull dereferenceable(4) %scevgep.i)
   %i.k = add i64 %wcslen.i, 1
-  br label %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a
+  br label %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit
 
-_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a:   ; preds = %bb.f, %.lr.ph.preheader.i
+_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit:     ; preds = %bb.f, %.lr.ph.preheader.i
   %.0.lcssa.i = phi i64 [ 0, %bb.f ], [ %i.k, %.lr.ph.preheader.i ] ; 4 uses
+  %7 = icmp eq i32 %i.b, 1
+  br i1 %7, label %bb.g, label %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a
+
+_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a:   ; preds = %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 12
   %i.m = load i32, ptr %i.l, align 4, !tbaa !124  ; 2 uses
-  %7 = zext nneg i32 %i.m to i64
-  %spec.select.i.i = tail call i64 @llvm.umin.i64(i64 %.0.lcssa.i, i64 %7)
   %8 = icmp slt i32 %i.m, 0
+  %9 = zext nneg i32 %i.m to i64
+  %spec.select.i.i = tail call i64 @llvm.umin.i64(i64 %.0.lcssa.i, i64 %9)
   %.0.i.i = select i1 %8, i64 %.0.lcssa.i, i64 %spec.select.i.i
-  %9 = icmp eq i32 %i.b, 1                        ; 2 uses
-  br i1 %9, label %bb.g, label %_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit
+  br label %_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit
 
-bb.g:                                             ; preds = %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a
+bb.g:                                             ; preds = %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %i.n, ptr %4, align 8, !tbaa !109
@@ -1014,10 +1020,10 @@ bb.g:                                             ; preds = %_ZN3fmt3v1217basic_
   br label %_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit
 
 _ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsENS0_10locale_refE.exit: ; preds = %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a, %bb.g
-  %.1.i.i = phi i64 [ %i.v, %bb.g ], [ %.0.i.i, %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a ] ; 3 uses
-  %10 = zext i1 %9 to i8
+  %.pre-phi.i.i = phi i8 [ 0, %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a ], [ 1, %bb.g ]
+  %.1.i.i = phi i64 [ %.0.i.i, %_ZN3fmt3v1217basic_string_viewIwEC2EPKw.exit.a ], [ %i.v, %bb.g ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
-  store i8 %10, ptr %5, align 8, !tbaa !214
+  store i8 %.pre-phi.i.i, ptr %5, align 8, !tbaa !214
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 8
   store ptr %1, ptr %i.w, align 8, !tbaa !111
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %5, i64 16

@@ -205,11 +205,15 @@ bb.ah:                                            ; preds = %.thread233
 
 b2Normalize.exit:                                 ; preds = %.thread233, %bb.ah
   %.sroa.012.0.i = phi <2 x float> [ %i.qh, %bb.ah ], [ zeroinitializer, %.thread233 ] ; 3 uses
-  switch i32 %i.qb, label %b2ComputeWitnessPoints.exit188 [
+  switch i32 %i.qb, label %b2Normalize.exit.b2ComputeWitnessPoints.exit188_crit_edge [
     i32 1, label %bb.ai
     i32 2, label %bb.aj
     i32 3, label %bb.ak
   ]
+
+b2Normalize.exit.b2ComputeWitnessPoints.exit188_crit_edge: ; preds = %b2Normalize.exit
+  %.pre289 = trunc i32 %i.qb to i16
+  br label %b2ComputeWitnessPoints.exit188
 
 bb.ai:                                            ; preds = %b2Normalize.exit
   %i.qi = load <2 x float>, ptr %9, align 8, !tbaa !10
@@ -253,9 +257,10 @@ bb.ak:                                            ; preds = %b2Normalize.exit
   %i.ro = fadd <2 x float> %i.rl, %i.rn           ; 2 uses
   br label %b2ComputeWitnessPoints.exit188
 
-b2ComputeWitnessPoints.exit188:                   ; preds = %b2Normalize.exit, %bb.ai, %bb.aj, %bb.ak
-  %i.rp = phi <2 x float> [ %i.ro, %bb.ak ], [ %i.qi, %bb.ai ], [ %i.qt, %bb.aj ], [ zeroinitializer, %b2Normalize.exit ] ; 3 uses
-  %i.rq = phi <2 x float> [ %i.ro, %bb.ak ], [ %i.qk, %bb.ai ], [ %i.ra, %bb.aj ], [ zeroinitializer, %b2Normalize.exit ] ; 3 uses
+b2ComputeWitnessPoints.exit188:                   ; preds = %b2Normalize.exit.b2ComputeWitnessPoints.exit188_crit_edge, %bb.ai, %bb.aj, %bb.ak
+  %.pre-phi = phi i16 [ %.pre289, %b2Normalize.exit.b2ComputeWitnessPoints.exit188_crit_edge ], [ 1, %bb.ai ], [ 2, %bb.aj ], [ 3, %bb.ak ]
+  %i.rp = phi <2 x float> [ zeroinitializer, %b2Normalize.exit.b2ComputeWitnessPoints.exit188_crit_edge ], [ %i.qi, %bb.ai ], [ %i.qt, %bb.aj ], [ %i.ro, %bb.ak ] ; 3 uses
+  %i.rq = phi <2 x float> [ zeroinitializer, %b2Normalize.exit.b2ComputeWitnessPoints.exit188_crit_edge ], [ %i.qk, %bb.ai ], [ %i.ra, %bb.aj ], [ %i.ro, %bb.ak ] ; 3 uses
   %i.rr = getelementptr inbounds nuw i8, ptr %0, i64 16
   store <2 x float> %.sroa.012.0.i, ptr %i.rr, align 4, !tbaa !10
   %i.rs = fsub <2 x float> %i.rq, %i.rp           ; 2 uses
@@ -275,8 +280,7 @@ b2ComputeWitnessPoints.exit188:                   ; preds = %b2Normalize.exit, %
   store i32 %.074, ptr %i.ry, align 4, !tbaa !58
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store i64 0, ptr %5, align 8
-  %10 = trunc i32 %i.qb to i16
-  store i16 %10, ptr %5, align 8, !tbaa !56
+  store i16 %.pre-phi, ptr %5, align 8, !tbaa !56
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   store ptr %9, ptr %i.a, align 16, !tbaa !45
   %i.rz = getelementptr inbounds nuw i8, ptr %i.a, i64 8

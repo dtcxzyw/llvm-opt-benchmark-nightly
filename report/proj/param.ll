@@ -95,7 +95,11 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %.lr.ph
   %i.s = icmp eq i8 %i.l, 61
-  br i1 %i.s, label %bb.g, label %bb.h
+  br i1 %i.s, label %bb.g, label %._crit_edge60
+
+._crit_edge60:                                    ; preds = %bb.f
+  %.pre = sext i8 %i.l to i64
+  br label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.t = getelementptr i8, ptr %i.m, i64 1
@@ -103,9 +107,9 @@ bb.g:                                             ; preds = %bb.f
   %i.v = icmp eq i8 %i.u, 34
   br i1 %i.v, label %bb.i, label %bb.h
 
-bb.h:                                             ; preds = %bb.g, %bb.f
-  %2 = sext i8 %i.l to i64
-  %i.w = getelementptr inbounds [2 x i8], ptr %i.c, i64 %2
+bb.h:                                             ; preds = %._crit_edge60, %bb.g
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge60 ], [ 61, %bb.g ]
+  %i.w = getelementptr inbounds [2 x i8], ptr %i.c, i64 %.pre-phi
   %i.x = load i16, ptr %i.w, align 2, !tbaa !19
   %i.y = and i16 %i.x, 8192
   %.not45 = icmp eq i16 %i.y, 0

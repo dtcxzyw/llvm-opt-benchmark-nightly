@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %drwav_get_bytes_per
 .preheader.i43:                                   ; preds = %bb.u
   %i.ga = udiv i32 4096, %.0.i.i38
   %i.gb = zext nneg i32 %i.ga to i64              ; 3 uses
-  %i.gc = zext nneg i32 %.fr.i to i64             ; 3 uses
+  %i.gc = zext nneg i32 %.fr.i to i64
   switch i32 %.fr.i, label %.preheader.split.i [
     i32 4, label %.preheader.split.us.i
     i32 8, label %.preheader.split.us54.i
@@ -224,7 +224,7 @@ bb.v:                                             ; preds = %.preheader.split.us
   %i.gf = load i16, ptr %i.fu, align 8
   %i.gg = zext i16 %i.gf to i64
   %i.gh = mul i64 %i.gd, %i.gg                    ; 7 uses
-  %3 = mul i64 %i.gh, %i.gc
+  %3 = shl i64 %i.gh, 2
   %i.gi = icmp ugt i64 %3, 4096
   br i1 %i.gi, label %drwav_read_pcm_frames_s16__ieee.exit, label %bb.w
 
@@ -312,7 +312,7 @@ bb.z:                                             ; preds = %.preheader.split.us
   %i.hm = load i16, ptr %i.fu, align 8
   %i.hn = zext i16 %i.hm to i64
   %i.ho = mul i64 %i.hk, %i.hn                    ; 4 uses
-  %4 = mul i64 %i.ho, %i.gc
+  %4 = shl i64 %i.ho, 3
   %i.hp = icmp ugt i64 %4, 4096
   br i1 %i.hp, label %drwav_read_pcm_frames_s16__ieee.exit, label %bb.aa
 
@@ -715,7 +715,7 @@ bb.z:                                             ; preds = %drwav_get_bytes_per
 .preheader.i44:                                   ; preds = %bb.z
   %i.iw = udiv i32 4096, %.0.i.i39
   %i.ix = zext nneg i32 %i.iw to i64              ; 3 uses
-  %i.iy = zext nneg i32 %.fr.i to i64             ; 3 uses
+  %i.iy = zext nneg i32 %.fr.i to i64
   switch i32 %.fr.i, label %.preheader.split.i [
     i32 4, label %.preheader.split.us.i
     i32 8, label %.preheader.split.us56.i
@@ -734,7 +734,7 @@ bb.aa:                                            ; preds = %.preheader.split.us
   %i.jb = load i16, ptr %i.iq, align 8
   %i.jc = zext i16 %i.jb to i64
   %i.jd = mul i64 %i.iz, %i.jc                    ; 8 uses
-  %3 = mul i64 %i.jd, %i.iy
+  %3 = shl i64 %i.jd, 2
   %i.je = icmp ugt i64 %3, 4096
   br i1 %i.je, label %drwav_read_pcm_frames_f32__ieee.exit, label %.preheader.i.us.i
 
@@ -819,7 +819,7 @@ bb.ab:                                            ; preds = %.preheader.split.us
   %i.ke = load i16, ptr %i.iq, align 8
   %i.kf = zext i16 %i.ke to i64
   %i.kg = mul i64 %i.kc, %i.kf                    ; 7 uses
-  %4 = mul i64 %i.kg, %i.iy
+  %4 = shl i64 %i.kg, 3
   %i.kh = icmp ugt i64 %4, 4096
   br i1 %i.kh, label %drwav_read_pcm_frames_f32__ieee.exit, label %bb.ac
 
@@ -1222,7 +1222,7 @@ bb.y:                                             ; preds = %drwav_get_bytes_per
 .preheader.i44:                                   ; preds = %bb.y
   %i.iu = udiv i32 4096, %.0.i.i39
   %i.iv = zext nneg i32 %i.iu to i64              ; 3 uses
-  %i.iw = zext nneg i32 %.fr.i to i64             ; 3 uses
+  %i.iw = zext nneg i32 %.fr.i to i64
   switch i32 %.fr.i, label %.preheader.split.i [
     i32 4, label %.preheader.split.us.i
     i32 8, label %.preheader.split.us51.i
@@ -1241,7 +1241,7 @@ bb.z:                                             ; preds = %.preheader.split.us
   %i.iz = load i16, ptr %i.io, align 8
   %i.ja = zext i16 %i.iz to i64
   %i.jb = mul i64 %i.ix, %i.ja                    ; 7 uses
-  %3 = mul i64 %i.jb, %i.iw
+  %3 = shl i64 %i.jb, 2
   %i.jc = icmp ugt i64 %3, 4096
   br i1 %i.jc, label %drwav_read_pcm_frames_s32__ieee.exit, label %bb.aa
 
@@ -1320,7 +1320,7 @@ bb.ab:                                            ; preds = %.preheader.split.us
   %i.jz = load i16, ptr %i.io, align 8
   %i.ka = zext i16 %i.jz to i64
   %i.kb = mul i64 %i.jx, %i.ka                    ; 7 uses
-  %4 = mul i64 %i.kb, %i.iw
+  %4 = shl i64 %i.kb, 3
   %i.kc = icmp ugt i64 %4, 4096
   br i1 %i.kc, label %drwav_read_pcm_frames_s32__ieee.exit, label %bb.ac
 
@@ -1723,11 +1723,15 @@ bb.bu:                                            ; preds = %bb.bj, %bb.bk, %bb.
   %.5 = phi i16 [ %i.kd, %bb.bj ], [ %.4, %bb.bk ], [ %i.lf, %bb.bt ] ; 2 uses
   %i.lg = add i16 %.0774975, 1
   %i.lh = icmp ult i16 %.5, %i.fs
-  br i1 %i.lh, label %.preheader970, label %.loopexit
+  br i1 %i.lh, label %.preheader970, label %.loopexit.loopexit
 
-.loopexit:                                        ; preds = %bb.bu, %bb.ak
-  %4 = zext i16 %i.fs to i64
-  %i.li = add i64 %i.hu, %4                       ; 2 uses
+.loopexit.loopexit:                               ; preds = %bb.bu
+  %.pre1070 = zext i16 %i.fs to i64
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.ak
+  %.pre-phi = phi i64 [ %.pre1070, %.loopexit.loopexit ], [ 0, %bb.ak ]
+  %i.li = add i64 %i.hu, %.pre-phi                ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.lj = load i16, ptr %i.cm, align 8
   %i.lk = zext i16 %i.lj to i64

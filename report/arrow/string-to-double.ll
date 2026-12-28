@@ -204,7 +204,7 @@ bb.a:
   %.promoted = load ptr, ptr %0, align 8, !tbaa !17 ; 4 uses
   %i.a = load i8, ptr %.promoted, align 1, !tbaa !23 ; 2 uses
   %i.b = icmp eq i8 %i.a, 48
-  %i.c = zext i16 %3 to i32                       ; 5 uses
+  %i.c = zext i16 %3 to i32                       ; 3 uses
   br i1 %i.b, label %.lr.ph, label %.preheader358
 
 .lr.ph:                                           ; preds = %bb.a
@@ -230,6 +230,7 @@ bb.a:
   br i1 %i.k, label %.split.us, label %.preheader358, !llvm.loop !71
 
 .preheader358:                                    ; preds = %.backedge360, %.backedge360.us, %bb.a
+  %.pre-phi = phi i32 [ 0, %.backedge360.us ], [ %i.c, %bb.a ], [ %i.c, %.backedge360 ] ; 4 uses
   %i.l = phi i8 [ %i.j, %.backedge360.us ], [ %i.a, %bb.a ], [ %i.r, %.backedge360 ]
   %.promoted385 = phi ptr [ %i.i, %.backedge360.us ], [ %.promoted, %bb.a ], [ %i.s, %.backedge360 ]
   %i.m = icmp eq i16 %3, 0                        ; 4 uses
@@ -461,7 +462,7 @@ bb.q:                                             ; preds = %_ZN14arrow_vendored
 bb.r:                                             ; preds = %bb.q
   %i.ca = load i8, ptr %i.bw, align 1, !tbaa !23
   %i.cb = sext i8 %i.ca to i32
-  %i.cc = icmp eq i32 %i.c, %i.cb
+  %i.cc = icmp eq i32 %.pre-phi, %i.cb
   br i1 %i.cc, label %bb.s, label %_ZN14arrow_vendored17double_conversionL7AdvanceIPKcEEbPT_tiRS4_.exit188.thread
 
 bb.s:                                             ; preds = %bb.r
@@ -644,7 +645,7 @@ bb.ac:                                            ; preds = %_ZN14arrow_vendored
 bb.ad:                                            ; preds = %bb.ac
   %i.dz = load i8, ptr %i.dv, align 1, !tbaa !23
   %i.ea = sext i8 %i.dz to i32
-  %i.eb = icmp eq i32 %i.c, %i.ea
+  %i.eb = icmp eq i32 %.pre-phi, %i.ea
   br i1 %i.eb, label %bb.ae, label %_ZN14arrow_vendored17double_conversionL7AdvanceIPKcEEbPT_tiRS4_.exit175
 
 bb.ae:                                            ; preds = %bb.ad
@@ -757,7 +758,7 @@ bb.ai:                                            ; preds = %_ZN14arrow_vendored
 bb.aj:                                            ; preds = %bb.ai
   %i.ev = load i8, ptr %i.er, align 1, !tbaa !23  ; 2 uses
   %i.ew = sext i8 %i.ev to i32
-  %i.ex = icmp eq i32 %i.c, %i.ew
+  %i.ex = icmp eq i32 %.pre-phi, %i.ew
   br i1 %i.ex, label %bb.ak, label %_ZN14arrow_vendored17double_conversionL7AdvanceIPKcEEbPT_tiRS4_.exit237
 
 bb.ak:                                            ; preds = %bb.aj
@@ -859,7 +860,7 @@ bb.am:                                            ; preds = %_ZN14arrow_vendored
 bb.an:                                            ; preds = %bb.am
   %i.fy = load i8, ptr %i.fq, align 1, !tbaa !23
   %i.fz = sext i8 %i.fy to i32
-  %i.ga = icmp eq i32 %i.c, %i.fz
+  %i.ga = icmp eq i32 %.pre-phi, %i.fz
   br i1 %i.ga, label %bb.ao, label %.backedge
 
 bb.ao:                                            ; preds = %bb.an

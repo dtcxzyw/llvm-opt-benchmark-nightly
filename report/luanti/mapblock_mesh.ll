@@ -205,7 +205,11 @@ _ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17: ; preds = %bb.k
   %i.cx = lshr i8 %.sroa.5.0.extract.trunc, 4
   %i.cy = tail call noundef i8 @llvm.umax.i8(i8 %i.cv, i8 %i.cx)
   %i.cz = icmp eq i8 %i.cw, 15
-  br i1 %i.cz, label %bb.l, label %bb.m
+  br i1 %i.cz, label %bb.l, label %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17._crit_edge
+
+_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17._crit_edge: ; preds = %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17
+  %.pre = zext nneg i8 %i.cw to i64
+  br label %bb.m
 
 bb.l:                                             ; preds = %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -213,10 +217,10 @@ bb.l:                                             ; preds = %_ZNK7MapNode8getLig
   store i8 1, ptr %i.db, align 1, !tbaa !59
   br label %bb.m
 
-bb.m:                                             ; preds = %bb.l, %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17
+bb.m:                                             ; preds = %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17._crit_edge, %bb.l
+  %.pre-phi = phi i64 [ %.pre, %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit17._crit_edge ], [ 15, %bb.l ]
   %3 = load ptr, ptr @light_decode_table, align 8, !tbaa !55 ; 2 uses
-  %4 = zext nneg i8 %i.cw to i64
-  %i.dc = getelementptr inbounds nuw i8, ptr %3, i64 %4
+  %i.dc = getelementptr inbounds nuw i8, ptr %3, i64 %.pre-phi
   %i.dd = load i8, ptr %i.dc, align 1, !tbaa !31
   %i.de = zext i8 %i.dd to i16
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 56

@@ -205,7 +205,7 @@ bb.ai:                                            ; preds = %bb.ad, %_RINvNtCsf3
   call fastcc void @_RINvNvNtNtCs8xUA7ZdjTE9_6base646engine6Engine6decode5innerNtNtB6_15general_purpose14GeneralPurposeECsat9HgdBb3qc_16shadowsocks_rust(ptr noalias nofree noundef align 8 captures(none) dereferenceable(24) %i.e, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.by, i64 noundef %i.ca) #30, !noalias !1253
   %i.cb = load i64, ptr %i.e, align 8, !range !24, !noalias !1253, !noundef !14 ; 3 uses
   %i.cc = icmp eq i64 %i.cb, -1
-  br i1 %i.cc, label %.split.us.i.a, label %bb.aj
+  br i1 %i.cc, label %.split.us.i, label %bb.aj
 
 bb.aj:                                            ; preds = %.lr.ph.split.us.i
   %.sroa.6138.0.copyload.us.i = load ptr, ptr %.sroa.6138.0..sroa_idx.i, align 8, !noalias !1253 ; 2 uses
@@ -328,12 +328,16 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsk
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !1253
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxShEECsat9HgdBb3qc_16shadowsocks_rust.exit121.i
 
-.split.us.i.a:                                    ; preds = %.lr.ph.split.i, %.lr.ph.split.us.i
-  %.sroa.533.i.sroa.3.6.copyload = load i64, ptr %.sroa.6138.0..sroa_idx.i, align 8, !noalias !1253
-  %.sroa.533.i.sroa.5.6.copyload = load i64, ptr %.sroa.7141.0..sroa_idx.i, align 8, !noalias !1253
+.split.us.i.a:                                    ; preds = %.lr.ph.split.i
   %.sroa.13.1.insert.ext67 = zext nneg i8 %3 to i64
   %.sroa.13.1.insert.shift68 = shl nuw nsw i64 %.sroa.13.1.insert.ext67, 8
   %.sroa.13.1.insert.insert70 = or disjoint i64 %.sroa.13.1.insert.shift68, 1
+  br label %.split.us.i
+
+.split.us.i:                                      ; preds = %.lr.ph.split.us.i, %.split.us.i.a
+  %.sroa.13.1.insert.ext67.pre-phi = phi i64 [ %.sroa.13.1.insert.insert70, %.split.us.i.a ], [ 9729, %.lr.ph.split.us.i ]
+  %.sroa.533.i.sroa.3.6.copyload = load i64, ptr %.sroa.6138.0..sroa_idx.i, align 8, !noalias !1253
+  %.sroa.533.i.sroa.5.6.copyload = load i64, ptr %.sroa.7141.0..sroa_idx.i, align 8, !noalias !1253
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsat9HgdBb3qc_16shadowsocks_rust.exit.i
 
 bb.aq:                                            ; preds = %.lr.ph.split.i
@@ -393,10 +397,10 @@ bb.at:                                            ; preds = %.split247.us.i
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.6138.0.copyload244.i, i64 noundef %i.dx, i64 noundef range(i64 1, -9223372036854775807) 1) #30, !noalias !1280
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsat9HgdBb3qc_16shadowsocks_rust.exit.i
 
-_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsat9HgdBb3qc_16shadowsocks_rust.exit.i: ; preds = %bb.at, %.split247.us.i, %.split.us.i.a
-  %.sroa.13.4.in = phi i64 [ %.sroa.13.1.insert.insert70, %.split.us.i.a ], [ %.sink293.i, %.split247.us.i ], [ %.sink293.i, %bb.at ]
-  %.sroa.29.4 = phi i64 [ %.sroa.533.i.sroa.5.6.copyload, %.split.us.i.a ], [ %.sroa.7141.0.copyload.lcssa.sink.i, %.split247.us.i ], [ %.sroa.7141.0.copyload.lcssa.sink.i, %bb.at ] ; 2 uses
-  %.sroa.25.4 = phi i64 [ %.sroa.533.i.sroa.3.6.copyload, %.split.us.i.a ], [ %.sink.i, %.split247.us.i ], [ %.sink.i, %bb.at ] ; 2 uses
+_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VechEECsat9HgdBb3qc_16shadowsocks_rust.exit.i: ; preds = %bb.at, %.split247.us.i, %.split.us.i
+  %.sroa.13.4.in = phi i64 [ %.sroa.13.1.insert.ext67.pre-phi, %.split.us.i ], [ %.sink293.i, %.split247.us.i ], [ %.sink293.i, %bb.at ]
+  %.sroa.29.4 = phi i64 [ %.sroa.533.i.sroa.5.6.copyload, %.split.us.i ], [ %.sroa.7141.0.copyload.lcssa.sink.i, %.split247.us.i ], [ %.sroa.7141.0.copyload.lcssa.sink.i, %bb.at ] ; 2 uses
+  %.sroa.25.4 = phi i64 [ %.sroa.533.i.sroa.3.6.copyload, %.split.us.i ], [ %.sink.i, %.split247.us.i ], [ %.sink.i, %bb.at ] ; 2 uses
   %.sroa.13.4 = inttoptr i64 %.sroa.13.4.in to ptr ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !1253
   br i1 %i.bj, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxShEECsat9HgdBb3qc_16shadowsocks_rust.exit.i, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxShEECsat9HgdBb3qc_16shadowsocks_rust.exit.sink.split.i

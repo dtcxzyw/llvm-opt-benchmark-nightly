@@ -204,7 +204,11 @@ bb.m:                                             ; preds = %.lr.ph241
   %i.fe = sext i8 %i.fd to i32                    ; 2 uses
   %i.ff = zext i32 %i.fa to i64
   %i.fg = icmp eq i8 %i.fd, 0
-  br i1 %i.fg, label %bb.n, label %bb.o
+  br i1 %i.fg, label %bb.n, label %._crit_edge267
+
+._crit_edge267:                                   ; preds = %._crit_edge
+  %.pre = zext nneg i32 %i.fe to i64
+  br label %bb.o
 
 bb.n:                                             ; preds = %._crit_edge
   %i.fh = load ptr, ptr %0, align 8, !tbaa !42    ; 2 uses
@@ -214,9 +218,9 @@ bb.n:                                             ; preds = %._crit_edge
   tail call void %i.fj(ptr noundef nonnull %0) #7, !inline_history !90
   br label %bb.o
 
-bb.o:                                             ; preds = %bb.n, %._crit_edge
-  %5 = zext nneg i32 %i.fe to i64
-  %notmask.i90 = shl nsw i64 -1, %5
+bb.o:                                             ; preds = %._crit_edge267, %bb.n
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge267 ], [ 0, %bb.n ]
+  %notmask.i90 = shl nsw i64 -1, %.pre-phi
   %i.fk = xor i64 %notmask.i90, -1
   %i.fl = and i64 %i.fk, %i.ff
   %i.fm = add nsw i32 %.sroa.61.2236, %i.fe       ; 4 uses

@@ -205,7 +205,11 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %.not14.i = icmp eq i64 %i.c, 1
-  br i1 %.not14.i, label %bb.f, label %is_valid_prefix.exit.thread15
+  br i1 %.not14.i, label %bb.f, label %.is_valid_prefix.exit.thread15_crit_edge
+
+.is_valid_prefix.exit.thread15_crit_edge:         ; preds = %bb.e
+  %.pre18 = trunc i64 %i.c to i32
+  br label %is_valid_prefix.exit.thread15
 
 bb.f:                                             ; preds = %bb.e
   switch i8 %i.e, label %is_valid_prefix.exit.thread15 [
@@ -218,14 +222,14 @@ is_valid_prefix.exit.thread:                      ; preds = %bb.f, %bb.f, %bb.b,
   %i.k = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.19, i32 noundef %i.j, ptr noundef %.pre) ; 0 uses
   br label %bb.g
 
-is_valid_prefix.exit.thread15:                    ; preds = %bb.f, %bb.e
+is_valid_prefix.exit.thread15:                    ; preds = %.is_valid_prefix.exit.thread15_crit_edge, %bb.f
+  %.pre-phi = phi i32 [ %.pre18, %.is_valid_prefix.exit.thread15_crit_edge ], [ 1, %bb.f ]
   %i.l = add nsw i32 %0, 1
   %i.m = load ptr, ptr %3, align 8, !tbaa !35
-  %4 = trunc i64 %i.c to i32
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !36
   %i.p = getelementptr inbounds nuw i8, ptr %.pre, i64 %i.c
-  %i.q = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.20, i32 noundef %i.l, ptr noundef %i.m, i32 noundef %4, ptr noundef nonnull %.pre, ptr noundef %i.o, ptr noundef nonnull %i.p) ; 0 uses
+  %i.q = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.20, i32 noundef %i.l, ptr noundef %i.m, i32 noundef %.pre-phi, ptr noundef nonnull %.pre, ptr noundef %i.o, ptr noundef nonnull %i.p) ; 0 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %is_valid_prefix.exit.thread15, %is_valid_prefix.exit.thread

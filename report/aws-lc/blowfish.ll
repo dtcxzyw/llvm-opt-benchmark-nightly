@@ -204,7 +204,11 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   %.0105112 = phi ptr [ %1, %.lr.ph ], [ %i.bg, %bb.d ] ; 2 uses
   %i.t = add i64 %.in, -1                         ; 2 uses
   %i.u = icmp eq i32 %.0100114, 0
-  br i1 %i.u, label %bb.c, label %bb.d
+  br i1 %i.u, label %bb.c, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.b
+  %.pre125 = zext nneg i32 %.0100114 to i64
+  br label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.v = load i8, ptr %4, align 1, !tbaa !9
@@ -246,11 +250,11 @@ bb.c:                                             ; preds = %bb.b
   store i32 %i.ba, ptr %i.g, align 1, !tbaa !9
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %bb.b
+bb.d:                                             ; preds = %._crit_edge, %bb.c
+  %.pre-phi126 = phi i64 [ %.pre125, %._crit_edge ], [ 0, %bb.c ]
   %i.bb = getelementptr inbounds nuw i8, ptr %.0103113, i64 1
   %i.bc = load i8, ptr %.0103113, align 1, !tbaa !9
-  %7 = zext nneg i32 %.0100114 to i64
-  %i.bd = getelementptr inbounds nuw i8, ptr %4, i64 %7 ; 2 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %4, i64 %.pre-phi126 ; 2 uses
   %i.be = load i8, ptr %i.bd, align 1, !tbaa !9
   %i.bf = xor i8 %i.be, %i.bc                     ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %.0105112, i64 1
@@ -268,7 +272,11 @@ bb.e:                                             ; preds = %.lr.ph119, %bb.g
   %.1106116 = phi ptr [ %1, %.lr.ph119 ], [ %i.cw, %bb.g ] ; 2 uses
   %i.bj = add i64 %.in121, -1                     ; 2 uses
   %i.bk = icmp eq i32 %.1101118, 0
-  br i1 %i.bk, label %bb.f, label %bb.g
+  br i1 %i.bk, label %bb.f, label %._crit_edge124
+
+._crit_edge124:                                   ; preds = %bb.e
+  %.pre = zext nneg i32 %.1101118 to i64
+  br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.bl = load i8, ptr %4, align 1, !tbaa !9
@@ -310,11 +318,11 @@ bb.f:                                             ; preds = %bb.e
   store i32 %i.cq, ptr %i.o, align 1, !tbaa !9
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %bb.e
+bb.g:                                             ; preds = %._crit_edge124, %bb.f
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge124 ], [ 0, %bb.f ]
   %i.cr = getelementptr inbounds nuw i8, ptr %.1104117, i64 1
   %i.cs = load i8, ptr %.1104117, align 1, !tbaa !9 ; 2 uses
-  %8 = zext nneg i32 %.1101118 to i64
-  %i.ct = getelementptr inbounds nuw i8, ptr %4, i64 %8 ; 2 uses
+  %i.ct = getelementptr inbounds nuw i8, ptr %4, i64 %.pre-phi ; 2 uses
   %i.cu = load i8, ptr %i.ct, align 1, !tbaa !9
   store i8 %i.cs, ptr %i.ct, align 1, !tbaa !9
   %i.cv = xor i8 %i.cu, %i.cs
@@ -421,7 +429,11 @@ bb.a:
   %i.az = phi i32 [ %i.bj, %bb.c ], [ 0, %bb.a ]
   %i.ba = add i64 %.in, -1                        ; 2 uses
   %i.bb = icmp eq i32 %.04756, 0
-  br i1 %i.bb, label %bb.b, label %bb.c
+  br i1 %i.bb, label %bb.b, label %.lr.ph._crit_edge
+
+.lr.ph._crit_edge:                                ; preds = %.lr.ph
+  %.pre = zext nneg i32 %.04756 to i64
+  br label %bb.c
 
 bb.b:                                             ; preds = %.lr.ph
   call void @BF_encrypt(ptr noundef nonnull %i.e, ptr noundef %3)
@@ -434,15 +446,15 @@ bb.b:                                             ; preds = %.lr.ph
   %i.bg = add nsw i32 %.055, 1
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %.lr.ph
-  %i.bh = phi i32 [ %i.be, %bb.b ], [ %i.ax, %.lr.ph ] ; 3 uses
-  %i.bi = phi i32 [ %i.bc, %bb.b ], [ %i.ay, %.lr.ph ] ; 3 uses
-  %i.bj = phi i32 [ %i.be, %bb.b ], [ %i.az, %.lr.ph ] ; 2 uses
-  %.1 = phi i32 [ %i.bg, %bb.b ], [ %.055, %.lr.ph ] ; 2 uses
+bb.c:                                             ; preds = %.lr.ph._crit_edge, %bb.b
+  %.pre-phi = phi i64 [ %.pre, %.lr.ph._crit_edge ], [ 0, %bb.b ]
+  %i.bh = phi i32 [ %i.ax, %.lr.ph._crit_edge ], [ %i.be, %bb.b ] ; 3 uses
+  %i.bi = phi i32 [ %i.ay, %.lr.ph._crit_edge ], [ %i.bc, %bb.b ] ; 3 uses
+  %i.bj = phi i32 [ %i.az, %.lr.ph._crit_edge ], [ %i.be, %bb.b ] ; 2 uses
+  %.1 = phi i32 [ %.055, %.lr.ph._crit_edge ], [ %i.bg, %bb.b ] ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %.04854, i64 1
   %i.bl = load i8, ptr %.04854, align 1, !tbaa !9
-  %6 = zext nneg i32 %.04756 to i64
-  %i.bm = getelementptr inbounds nuw i8, ptr %i.d, i64 %6
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.d, i64 %.pre-phi
   %i.bn = load i8, ptr %i.bm, align 1, !tbaa !9
   %i.bo = xor i8 %i.bn, %i.bl
   %i.bp = getelementptr inbounds nuw i8, ptr %.04953, i64 1

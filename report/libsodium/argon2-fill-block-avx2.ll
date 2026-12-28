@@ -35,6 +35,7 @@ bb.b:                                             ; preds = %bb.a
 .thread:                                          ; preds = %bb.b
   %i.i = getelementptr i8, ptr %0, i64 8
   %i.j = load ptr, ptr %i.i, align 8
+  %.pre96 = zext i32 %i.g to i64
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -51,6 +52,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.h
 
 bb.d:                                             ; preds = %.thread, %bb.c
+  %.pre-phi = phi i64 [ %.pre96, %.thread ], [ 2, %bb.c ]
   %i.o = phi ptr [ %i.j, %.thread ], [ %i.n, %bb.c ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #5
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #5
@@ -75,9 +77,8 @@ bb.d:                                             ; preds = %.thread, %bb.c
   %i.aa = zext i32 %i.z to i64
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 32
   store i64 %i.aa, ptr %i.ab, align 8
-  %6 = zext i32 %i.g to i64
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store i64 %6, ptr %i.ac, align 8
+  store i64 %.pre-phi, ptr %i.ac, align 8
   %i.ad = getelementptr i8, ptr %0, i64 28        ; 2 uses
   %i.ae = load i32, ptr %i.ad, align 4
   %.not.i = icmp eq i32 %i.ae, 0
@@ -109,7 +110,7 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %bb.e
+bb.g:                                             ; preds = %bb.e, %bb.f
   %i.ak = phi i64 [ %i.aj, %bb.f ], [ %i.ag, %bb.e ]
   %i.al = getelementptr [8 x i8], ptr %3, i64 %i.ah
   %i.am = load i64, ptr %i.al, align 8

@@ -204,12 +204,16 @@ bb.s:                                             ; preds = %bb.l, %bb.m, %bb.q,
 ; Function Attrs: nounwind optsize uwtable
 define internal fastcc void @emit_var(ptr noundef initializes((92, 104)) %0, i32 noundef range(i32 -2147483647, -2147483648) %1, i32 noundef %2, i32 noundef %3) unnamed_addr #4 {
 bb.a:
-  switch i32 %1, label %bb.n [
+  switch i32 %1, label %._crit_edge [
     i32 44, label %bb.b
     i32 45, label %bb.f
     i32 46, label %bb.j
     i32 47, label %bb.l
   ]
+
+._crit_edge:                                      ; preds = %bb.a
+  %.pre = trunc i32 %1 to i8
+  br label %bb.n
 
 bb.b:                                             ; preds = %bb.a
   %i.a = icmp slt i32 %2, 4
@@ -295,9 +299,9 @@ bb.m:                                             ; preds = %bb.l
   tail call fastcc void @emit_op_pos(ptr noundef %0, i8 noundef zeroext %i.aj, i32 noundef %3) #28
   br label %bb.o
 
-bb.n:                                             ; preds = %bb.l, %bb.j, %bb.h, %bb.d, %bb.a
-  %4 = trunc i32 %1 to i8
-  tail call fastcc void @emit_op_pos(ptr noundef %0, i8 noundef zeroext %4, i32 noundef %3) #28
+bb.n:                                             ; preds = %._crit_edge, %bb.l, %bb.j, %bb.h, %bb.d
+  %.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 47, %bb.l ], [ 46, %bb.j ], [ 45, %bb.h ], [ 44, %bb.d ]
+  tail call fastcc void @emit_op_pos(ptr noundef %0, i8 noundef zeroext %.pre-phi, i32 noundef %3) #28
   %i.ak = trunc i32 %2 to i16
   tail call fastcc void @emit_claim_size(ptr noundef %0, i32 noundef 2) #28
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 80

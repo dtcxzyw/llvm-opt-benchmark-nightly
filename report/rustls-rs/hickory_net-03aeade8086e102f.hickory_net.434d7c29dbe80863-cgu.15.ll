@@ -204,7 +204,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtB4_6result6Re
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXNtNtCsj6eKBz9Db1c_4core6future6futureQINtNtNtNtCskruEhpekJ3V_5tokio7runtime4task4join10JoinHandleuENtB2_6Future4pollCs5MfxasYgTEl_11hickory_net(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias nofree noundef align 8 dereferenceable(32) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [3 x i8], align 4                 ; 4 uses
+  %i.a = alloca [3 x i8], align 4                 ; 6 uses
   %i.b = alloca [2 x i8], align 1                 ; 7 uses
   %i.c = alloca [32 x i8], align 8                ; 7 uses
   %i.d = load ptr, ptr %1, align 8, !nonnull !4, !align !5, !noundef !4
@@ -226,12 +226,16 @@ _RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1
 
 .noexc.i:                                         ; preds = %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.i.i
   %i.j = icmp eq ptr %i.i, null
-  br i1 %i.j, label %.thread8.i.a, label %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.thread.i.i
+  br i1 %i.j, label %.thread19.i, label %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.thread.i.i
+
+.thread19.i:                                      ; preds = %.noexc.i
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !211
+  br label %.thread8.i
 
 _RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.thread.i.i: ; preds = %.noexc.i, %bb.a
   %.sroa.0.0.i.i2.i.i = phi ptr [ %i.i, %.noexc.i ], [ %i.e, %bb.a ] ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i2.i.i, i64 68
-  %i.l = load i8, ptr %i.k, align 1, !range !6, !noalias !214, !noundef !4 ; 2 uses
+  %i.l = load i8, ptr %i.k, align 1, !range !6, !noalias !214, !noundef !4
   %i.m = trunc nuw i8 %i.l to i1
   %i.n = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i2.i.i, i64 69 ; 2 uses
   %i.o = load i8, ptr %i.n, align 1, !noalias !214 ; 4 uses
@@ -250,27 +254,48 @@ bb.d:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.thread.i.i
+  %.pre.pre-phi.i.i.i.i = phi i24 [ 256, %bb.d ], [ 0, %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.thread.i.i ]
   %.sroa.33.0.i.i.i.i = phi i8 [ %i.p, %bb.d ], [ %i.o, %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.thread.i.i ]
   store i8 %.sroa.33.0.i.i.i.i, ptr %i.n, align 1, !noalias !214
   br label %bb.f
 
-.thread5.i:                                       ; preds = %bb.f, %bb.c, %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.i.i
+.thread5.i:                                       ; preds = %4, %bb.c, %_RNvYNCNKNvNtNtCskruEhpekJ3V_5tokio7runtime7context7CONTEXT00INtNtNtCsj6eKBz9Db1c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCs5MfxasYgTEl_11hickory_net.exit.i.i
   %lpad.thr_comm.i = landingpad { ptr, i32 }
           cleanup
   br label %.thread.i
 
 bb.f:                                             ; preds = %bb.e, %bb.c
-  %.sroa.4.0.i.i.i.i.a = phi i8 [ %i.o, %bb.e ], [ 0, %bb.c ]
-  %.sroa.0.0.i.i7.i.i = phi i1 [ false, %bb.e ], [ true, %bb.c ]
+  %.sroa.3.0.insert.ext.pre-phi.i.i.i.i = phi i24 [ %.pre.pre-phi.i.i.i.i, %bb.e ], [ 256, %bb.c ]
+  %.sroa.4.0.i.i.i.i = phi i8 [ %i.o, %bb.e ], [ undef, %bb.c ]
+  %.sroa.4.0.i.i.i.i.a = phi i8 [ 0, %bb.e ], [ 1, %bb.c ]
+  %.sroa.4.0.insert.ext.i.i.i.i = zext i8 %.sroa.4.0.i.i.i.i to i24
+  %.sroa.4.0.insert.shift.i.i.i.i = shl nuw i24 %.sroa.4.0.insert.ext.i.i.i.i, 16
+  %.sroa.3.0.insert.insert.i.i.i.i = add nuw nsw i24 %.sroa.4.0.insert.shift.i.i.i.i, %.sroa.3.0.insert.ext.pre-phi.i.i.i.i
+  %.sroa.0.0.insert.ext.i.i.i.i = zext nneg i8 %.sroa.4.0.i.i.i.i.a to i24
+  %.sroa.0.0.insert.insert.i.i.i.i = add nuw nsw i24 %.sroa.3.0.insert.insert.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i ; 4 uses
+  %.sroa.06.0.extract.trunc.i.i = trunc i24 %.sroa.0.0.insert.insert.i.i.i.i to i8
+  %.sroa.06.1.extract.shift.i.i = lshr i24 %.sroa.0.0.insert.insert.i.i.i.i, 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !211
   store i24 0, ptr %i.a, align 4, !noalias !211
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  invoke void @_RNvXs4_NtNtCskruEhpekJ3V_5tokio4task4coopNtB5_16RestoreOnPendingNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull dereferenceable(2) %3)
+  %3 = icmp eq i8 %.sroa.06.0.extract.trunc.i.i, 2
+  br i1 %3, label %.thread8.i, label %4
+
+.thread8.i:                                       ; preds = %bb.f, %.thread19.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !211
+  br label %.thread8.i.a
+
+4:                                                ; preds = %bb.f
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  invoke void @_RNvXs4_NtNtCskruEhpekJ3V_5tokio4task4coopNtB5_16RestoreOnPendingNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull dereferenceable(2) %5)
           to label %bb.g unwind label %.thread5.i, !noalias !209
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !211
-  br i1 %.sroa.0.0.i.i7.i.i, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultuNtNtNtNtCskruEhpekJ3V_5tokio7runtime4task5error9JoinErrorEEECs5MfxasYgTEl_11hickory_net.exit.i, label %.thread8.i.a
+  %6 = trunc i24 %.sroa.0.0.insert.insert.i.i.i.i to i1
+  %extract.t.i = trunc i24 %.sroa.06.1.extract.shift.i.i to i8
+  %sum.shift.i = lshr i24 %.sroa.0.0.insert.insert.i.i.i.i, 16
+  %extract.t12.i = trunc nuw i24 %sum.shift.i to i8
+  br i1 %6, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultuNtNtNtNtCskruEhpekJ3V_5tokio7runtime4task5error9JoinErrorEEECs5MfxasYgTEl_11hickory_net.exit.i, label %.thread8.i.a
 
 common.resume.i:                                  ; preds = %.thread.i
   resume { ptr, i32 } %.pn4.i
@@ -279,9 +304,9 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result
   store i64 1, ptr %0, align 8, !alias.scope !209
   br label %_RNvXs4_NtNtNtCskruEhpekJ3V_5tokio7runtime4task4joinINtB5_10JoinHandleuENtNtNtCsj6eKBz9Db1c_4core6future6future6Future4pollCs5MfxasYgTEl_11hickory_net.exit
 
-.thread8.i.a:                                     ; preds = %.noexc.i, %bb.g
-  %.sroa.03.011.i10.off8.i = phi i8 [ %i.l, %bb.g ], [ 0, %.noexc.i ]
-  %.sroa.03.011.i10.off16.i = phi i8 [ %.sroa.4.0.i.i.i.i.a, %bb.g ], [ 0, %.noexc.i ]
+.thread8.i.a:                                     ; preds = %bb.g, %.thread8.i
+  %.sroa.03.011.i10.off8.i = phi i8 [ 0, %.thread8.i ], [ %extract.t.i, %bb.g ]
+  %.sroa.03.011.i10.off16.i = phi i8 [ 0, %.thread8.i ], [ %extract.t12.i, %bb.g ]
   store i8 %.sroa.03.011.i10.off8.i, ptr %i.b, align 1, !noalias !211
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   store i8 %.sroa.03.011.i10.off16.i, ptr %i.q, align 1, !noalias !211

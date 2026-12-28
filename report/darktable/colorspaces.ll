@@ -205,12 +205,13 @@ bb.o:                                             ; preds = %.thread77
   %i.aq = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !159
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !165
   %i.as = call ptr @dt_ui_center(ptr noundef %i.ar) #26
+  %.pre108 = sext i32 %0 to i64
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n
-  %1 = phi ptr [ %i.ap, %bb.n ], [ %i.as, %bb.o ]
-  %2 = sext i32 %0 to i64
-  %i.at = inttoptr i64 %2 to ptr
+  %.pre-phi = phi i64 [ %.pre108, %bb.o ], [ 19, %bb.n ]
+  %1 = phi ptr [ %i.as, %bb.o ], [ %i.ap, %bb.n ]
+  %i.at = inttoptr i64 %.pre-phi to ptr
   call void @cd_window_get_profile(ptr noundef %i.am, ptr noundef %1, ptr noundef null, ptr noundef nonnull @_colorspaces_get_display_profile_colord_callback, ptr noundef %i.at) #26
   br label %bb.q
 

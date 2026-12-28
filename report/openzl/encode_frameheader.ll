@@ -205,9 +205,8 @@ thread-pre-split.i:                               ; preds = %bb.n, %.thread342.i
 
 thread-pre-split.thread.i:                        ; preds = %thread-pre-split.i, %bb.l
   %.sroa.8.1536.i = phi ptr [ %.sroa.8.1.i, %thread-pre-split.i ], [ %i.bh, %bb.l ] ; 5 uses
-  %i.cb = load i64, ptr %i.c, align 8, !tbaa !64  ; 4 uses
+  %i.cb = load i64, ptr %i.c, align 8, !tbaa !64  ; 5 uses
   %i.cc = icmp ult i64 %i.cb, 15
-  %11 = trunc i64 %i.cb to i8                     ; 2 uses
   br i1 %i.cc, label %bb.o, label %bb.r
 
 bb.o:                                             ; preds = %thread-pre-split.thread.i
@@ -217,6 +216,7 @@ bb.o:                                             ; preds = %thread-pre-split.th
 .lr.ph442.i:                                      ; preds = %bb.o
   %i.cd = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !69 ; 2 uses
+  %11 = trunc nuw nsw i64 %i.cb to i8
   %i.cf = load i32, ptr %i.ce, align 8, !tbaa !71 ; 2 uses
   %i.cg = tail call range(i32 0, 33) i32 @llvm.ctpop.i32(i32 %i.cf)
   %i.ch = icmp eq i32 %i.cg, 1
@@ -287,7 +287,8 @@ bb.q:                                             ; preds = %bb.q, %.lr.ph448.i
   br i1 %exitcond483.not.i, label %._crit_edge449.i, label %bb.q, !llvm.loop !54
 
 bb.r:                                             ; preds = %thread-pre-split.thread.i
-  %i.du = shl i8 %11, 4
+  %.tr278.i = trunc i64 %i.cb to i8
+  %i.du = shl i8 %.tr278.i, 4
   %i.dv = add i8 %i.du, 31
   %i.dw = getelementptr inbounds nuw i8, ptr %.sroa.8.1536.i, i64 1
   store i8 %i.dv, ptr %.sroa.8.1536.i, align 1, !tbaa !39

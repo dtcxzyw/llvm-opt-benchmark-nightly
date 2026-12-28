@@ -202,6 +202,7 @@ bb.j:                                             ; preds = %bb.i
 
 ._crit_edge113:                                   ; preds = %bb.j
   %.pre = load i16, ptr %2, align 8
+  %.pre114 = trunc i64 %i.ax to i8
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.j
@@ -211,10 +212,10 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.l
 
 bb.l:                                             ; preds = %._crit_edge113, %bb.k
+  %.pre-phi = phi i8 [ %.pre114, %._crit_edge113 ], [ 0, %bb.k ]
   %i.bb = phi i16 [ %.pre, %._crit_edge113 ], [ %i.ba, %bb.k ]
   store ptr %3, ptr %i.m, align 8, !tbaa !82
-  %5 = trunc i64 %i.ax to i8
-  store i8 %5, ptr %i.q, align 1, !tbaa !83
+  store i8 %.pre-phi, ptr %i.q, align 1, !tbaa !83
   %i.bc = or i16 %i.bb, 4096
   store i16 %i.bc, ptr %2, align 8
   br label %bb.aq

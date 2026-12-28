@@ -201,6 +201,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = tail call noalias dereferenceable_or_null(80) ptr @__zend_malloc(i64 noundef 80) #15
+  %.pre = zext i8 %2 to i32
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -208,15 +209,15 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %3 = phi ptr [ %i.a, %bb.b ], [ %i.b, %bb.c ]   ; 5 uses
-  %4 = zext i8 %2 to i32
+  %.pre-phi = phi i32 [ 0, %bb.c ], [ %.pre, %bb.b ]
+  %3 = phi ptr [ %i.b, %bb.c ], [ %i.a, %bb.b ]   ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.c, i8 0, i64 64, i1 false)
   store ptr %0, ptr %3, align 8, !tbaa !50
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   store ptr %1, ptr %i.d, align 8, !tbaa !24
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i32 %4, ptr %i.e, align 8, !tbaa !51
+  store i32 %.pre-phi, ptr %i.e, align 8, !tbaa !51
   ret ptr %3
 }
 

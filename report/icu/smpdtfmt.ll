@@ -204,7 +204,11 @@ bb.fp:                                            ; preds = %bb.fn
   %i.rh = icmp eq i32 %i.qy, 12
   %or.cond20 = and i1 %i.rh, %.0448
   %or.cond22 = and i1 %or.cond20, %.0447
-  br i1 %or.cond22, label %bb.fq, label %.thread522
+  br i1 %or.cond22, label %bb.fq, label %..thread522_crit_edge
+
+..thread522_crit_edge:                            ; preds = %bb.fp
+  %.pre = sext i32 %i.qy to i64
+  br label %.thread522
 
 bb.fq:                                            ; preds = %bb.fp
   %i.ri = getelementptr inbounds nuw i8, ptr %i.qu, i64 1
@@ -212,10 +216,10 @@ bb.fq:                                            ; preds = %bb.fp
   %.not485 = icmp eq i8 %i.rj, 0
   br i1 %.not485, label %.thread522, label %.thread525
 
-.thread522:                                       ; preds = %bb.fo, %bb.fp, %bb.fq
+.thread522:                                       ; preds = %..thread522_crit_edge, %bb.fo, %bb.fq
+  %.pre-phi = phi i64 [ %.pre, %..thread522_crit_edge ], [ 0, %bb.fo ], [ 12, %bb.fq ]
   %14 = getelementptr inbounds nuw i8, ptr %i.qu, i64 4
-  %15 = sext i32 %i.qy to i64
-  %i.rk = getelementptr inbounds [4 x i8], ptr %14, i64 %15
+  %i.rk = getelementptr inbounds [4 x i8], ptr %14, i64 %.pre-phi
   %i.rl = load i32, ptr %i.rk, align 4, !tbaa !172 ; 5 uses
   switch i32 %i.rl, label %.thread525 [
     i32 11, label %.thread532

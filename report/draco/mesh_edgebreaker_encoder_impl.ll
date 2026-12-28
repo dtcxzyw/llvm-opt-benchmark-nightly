@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   store ptr %i.ay, ptr %i.m, align 8, !tbaa !32
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.f, %bb.e
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.e, %bb.f
   %i.az = shl nuw i64 1, %i.as
   %i.ba = xor i64 %i.az, -1
   %i.bb = load i64, ptr %i.am, align 8, !tbaa !155
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %bb.e
   store ptr %i.ay, ptr %i.m, align 8, !tbaa !32
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.f, %bb.e
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.e, %bb.f
   %i.az = shl nuw i64 1, %i.as
   %i.ba = xor i64 %i.az, -1
   %i.bb = load i64, ptr %i.am, align 8, !tbaa !155
@@ -1011,7 +1011,11 @@ bb.aa:                                            ; preds = %.critedge
   %i.fh = add i32 %.sroa.2.0.copyload.i11.i, 1
   store i32 %i.fh, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !33
   %i.fi = icmp eq i32 %.sroa.2.0.copyload.i11.i, 63
-  br i1 %i.fi, label %bb.ab, label %_ZNSt13_Bit_iteratorppEi.exit.i
+  br i1 %i.fi, label %bb.ab, label %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+
+._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i:       ; preds = %bb.aa
+  %.pre.i = zext nneg i32 %.sroa.2.0.copyload.i11.i to i64
+  br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
 bb.ab:                                            ; preds = %bb.aa
   store i32 0, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !33
@@ -1019,9 +1023,9 @@ bb.ab:                                            ; preds = %bb.aa
   store ptr %i.fj, ptr %i.fd, align 8, !tbaa !32
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.ab, %bb.aa
-  %2 = zext nneg i32 %.sroa.2.0.copyload.i11.i to i64
-  %i.fk = shl nuw i64 1, %2
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.ab, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre.i, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i ], [ 63, %bb.ab ]
+  %i.fk = shl nuw i64 1, %.pre-phi.i
   %i.fl = load i64, ptr %i.fe, align 8, !tbaa !155
   %i.fm = or i64 %i.fl, %i.fk
   store i64 %i.fm, ptr %i.fe, align 8, !tbaa !155
@@ -1050,7 +1054,11 @@ bb.af:                                            ; preds = %bb.ae
   %i.fs = add i32 %.sroa.2.0.copyload.i11.i45, 1
   store i32 %i.fs, ptr %.sroa.2.0..sroa_idx.i.i44, align 8, !tbaa !33
   %i.ft = icmp eq i32 %.sroa.2.0.copyload.i11.i45, 63
-  br i1 %i.ft, label %bb.ag, label %_ZNSt13_Bit_iteratorppEi.exit.i46
+  br i1 %i.ft, label %bb.ag, label %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i46
+
+._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i46:     ; preds = %bb.af
+  %.pre.i47 = zext nneg i32 %.sroa.2.0.copyload.i11.i45 to i64
+  br label %_ZNSt13_Bit_iteratorppEi.exit.i46
 
 bb.ag:                                            ; preds = %bb.af
   store i32 0, ptr %.sroa.2.0..sroa_idx.i.i44, align 8, !tbaa !33
@@ -1058,9 +1066,9 @@ bb.ag:                                            ; preds = %bb.af
   store ptr %i.fu, ptr %i.fo, align 8, !tbaa !32
   br label %_ZNSt13_Bit_iteratorppEi.exit.i46
 
-_ZNSt13_Bit_iteratorppEi.exit.i46:                ; preds = %bb.ag, %bb.af
-  %3 = zext nneg i32 %.sroa.2.0.copyload.i11.i45 to i64
-  %i.fv = shl nuw i64 1, %3
+_ZNSt13_Bit_iteratorppEi.exit.i46:                ; preds = %bb.ag, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i46
+  %.pre-phi.i49 = phi i64 [ %.pre.i47, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i46 ], [ 63, %bb.ag ]
+  %i.fv = shl nuw i64 1, %.pre-phi.i49
   %i.fw = xor i64 %i.fv, -1
   %i.fx = load i64, ptr %i.fp, align 8, !tbaa !155
   %i.fy = and i64 %i.fx, %i.fw
@@ -1463,7 +1471,7 @@ bb.f:                                             ; preds = %bb.e
   store ptr %i.ay, ptr %i.m, align 8, !tbaa !32
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.f, %bb.e
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.e, %bb.f
   %i.az = shl nuw i64 1, %i.as
   %i.ba = xor i64 %i.az, -1
   %i.bb = load i64, ptr %i.am, align 8, !tbaa !155

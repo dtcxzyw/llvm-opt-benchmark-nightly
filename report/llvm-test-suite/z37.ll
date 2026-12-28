@@ -204,7 +204,11 @@ bb.hm:                                            ; preds = %bb.hk, %bb.hk
   %i.agq = zext nneg i8 %i.agp to i32
   %i.agr = call zeroext i8 @MapCharEncoding(ptr noundef nonnull %i.b, i32 noundef %i.agq) #13 ; 2 uses
   %i.ags = icmp eq i8 %i.agr, 0
-  br i1 %i.ags, label %bb.hn, label %bb.ho
+  br i1 %i.ags, label %bb.hn, label %.loopexit79._crit_edge.i.i
+
+.loopexit79._crit_edge.i.i:                       ; preds = %.loopexit79.i.i
+  %.pre99.i.i = zext i8 %i.agr to i64
+  br label %bb.ho
 
 bb.hn:                                            ; preds = %.loopexit79.i.i
   %i.agt = call ptr @FileName(i16 noundef zeroext %i.aez) #13
@@ -212,10 +216,10 @@ bb.hn:                                            ; preds = %.loopexit79.i.i
   %i.agv = call ptr (i32, i32, ptr, i32, ptr, ...) @Error(i32 noundef 37, i32 noundef 6, ptr noundef nonnull @.str.147, i32 noundef 1, ptr noundef nonnull %i.aey, ptr noundef %i.agt, i32 noundef %i.agu) #13 ; 0 uses
   br label %bb.ho
 
-bb.ho:                                            ; preds = %bb.hn, %.loopexit79.i.i
+bb.ho:                                            ; preds = %bb.hn, %.loopexit79._crit_edge.i.i
+  %.pre-phi.i.i = phi i64 [ %.pre99.i.i, %.loopexit79._crit_edge.i.i ], [ 0, %bb.hn ]
   %3 = trunc i32 %.3524.i to i16
-  %4 = zext i8 %i.agr to i64
-  %i.agw = getelementptr inbounds nuw [2 x i8], ptr %i.vt, i64 %4
+  %i.agw = getelementptr inbounds nuw [2 x i8], ptr %i.vt, i64 %.pre-phi.i.i
   store i16 %3, ptr %i.agw, align 2, !tbaa !172
   %i.agx = load i32, ptr %i.d, align 4, !tbaa !7
   %i.agy = icmp sgt i32 %i.agx, 0

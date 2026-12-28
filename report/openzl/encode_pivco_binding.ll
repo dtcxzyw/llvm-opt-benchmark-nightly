@@ -204,13 +204,17 @@ bb.p:                                             ; preds = %buildWeights.exit, 
   %.0.i.ph = phi i64 [ 0, %buildWeights.exit.thread111 ], [ %.sroa.16.10.i, %buildWeights.exit ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #5
   %i.bi = icmp ugt i64 %i.h, 127
-  br i1 %i.bi, label %.lr.ph.i.i, label %ZL_varintEncode.exit.thread.i
+  br i1 %i.bi, label %.lr.ph.i.i, label %.ZL_varintEncode.exit.thread.i_crit_edge
 
-ZL_varintEncode.exit.thread.i:                    ; preds = %.thread, %bb.p
-  %.0.i.ph130 = phi i64 [ 0, %.thread ], [ %.0.i.ph, %bb.p ]
-  %.1104.ph128.a = phi i64 [ 0, %.thread ], [ %.1104.ph, %bb.p ]
-  %8 = trunc nuw nsw i64 %i.h to i8
-  store i8 %8, ptr %i.c, align 16, !tbaa !30
+.ZL_varintEncode.exit.thread.i_crit_edge:         ; preds = %bb.p
+  %.pre = trunc nuw nsw i64 %i.h to i8
+  br label %ZL_varintEncode.exit.thread.i
+
+ZL_varintEncode.exit.thread.i:                    ; preds = %.ZL_varintEncode.exit.thread.i_crit_edge, %.thread
+  %.pre-phi = phi i8 [ %.pre, %.ZL_varintEncode.exit.thread.i_crit_edge ], [ 0, %.thread ]
+  %.1104.ph128.a = phi i64 [ %.0.i.ph, %.ZL_varintEncode.exit.thread.i_crit_edge ], [ 0, %.thread ]
+  %.1104.ph128 = phi i64 [ %.1104.ph, %.ZL_varintEncode.exit.thread.i_crit_edge ], [ 0, %.thread ]
+  store i8 %.pre-phi, ptr %i.c, align 16, !tbaa !30
   %i.bj = ptrtoint ptr %i.c to i64
   %i.bk = getelementptr inbounds nuw i8, ptr %i.c, i64 1
   br label %encodeHeader.exit
@@ -250,8 +254,8 @@ ZL_varintEncode.exit.i:                           ; preds = %.lr.ph.i.i
   br label %encodeHeader.exit
 
 encodeHeader.exit:                                ; preds = %ZL_varintEncode.exit.thread.i, %ZL_varintEncode.exit.i, %.lr.ph.i11.preheader.i
-  %.0.i.ph129 = phi i64 [ %.0.i.ph, %.lr.ph.i11.preheader.i ], [ %.0.i.ph, %ZL_varintEncode.exit.i ], [ %.0.i.ph130, %ZL_varintEncode.exit.thread.i ]
-  %.1104.ph127 = phi i64 [ %.1104.ph, %.lr.ph.i11.preheader.i ], [ %.1104.ph, %ZL_varintEncode.exit.i ], [ %.1104.ph128.a, %ZL_varintEncode.exit.thread.i ] ; 5 uses
+  %.0.i.ph129 = phi i64 [ %.0.i.ph, %.lr.ph.i11.preheader.i ], [ %.0.i.ph, %ZL_varintEncode.exit.i ], [ %.1104.ph128.a, %ZL_varintEncode.exit.thread.i ]
+  %.1104.ph127 = phi i64 [ %.1104.ph, %.lr.ph.i11.preheader.i ], [ %.1104.ph, %ZL_varintEncode.exit.i ], [ %.1104.ph128, %ZL_varintEncode.exit.thread.i ] ; 5 uses
   %i.cd = phi i64 [ %i.bt, %.lr.ph.i11.preheader.i ], [ %i.bt, %ZL_varintEncode.exit.i ], [ %i.bj, %ZL_varintEncode.exit.thread.i ]
   %.0.i93 = phi ptr [ %i.cc, %.lr.ph.i11.preheader.i ], [ %i.bv, %ZL_varintEncode.exit.i ], [ %i.bk, %ZL_varintEncode.exit.thread.i ]
   %i.ce = ptrtoint ptr %.0.i93 to i64

@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca [80 x i8], align 8                ; 8 uses
   %i.b = load i64, ptr %1, align 8, !range !29, !noundef !4 ; 2 uses
   %.val.pre = load i64, ptr %2, align 8, !range !29 ; 11 uses
-  switch i64 %i.b, label %._crit_edge.a [
+  switch i64 %i.b, label %._crit_edge [
     i64 0, label %bb.b
     i64 1, label %bb.c
     i64 2, label %bb.d
@@ -218,12 +218,16 @@ bb.a:
     i64 9, label %bb.k
   ]
 
-._crit_edge.a:                                    ; preds = %bb.a, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
+._crit_edge:                                      ; preds = %bb.a
+  %.pre = trunc nuw nsw i64 %i.b to i8
+  br label %._crit_edge.a
+
+._crit_edge.a:                                    ; preds = %._crit_edge, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
+  %switch.idx.cast.i.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 9, %bb.k ], [ 8, %bb.j ], [ 7, %bb.i ], [ 6, %bb.h ], [ 5, %bb.g ], [ 4, %bb.f ], [ 3, %bb.e ], [ 2, %bb.d ], [ 1, %bb.c ], [ 0, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %switch.idx.cast.i = trunc nuw nsw i64 %i.b to i8
   %switch.idx.cast.i20 = trunc nuw nsw i64 %.val.pre to i8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i8 %switch.idx.cast.i, ptr %i.c, align 8
+  store i8 %switch.idx.cast.i.pre-phi, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 25
   store i8 %switch.idx.cast.i20, ptr %i.d, align 1
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -445,7 +449,7 @@ bb.a:
   %i.a = alloca [80 x i8], align 8                ; 8 uses
   %i.b = load i64, ptr %1, align 8, !range !29, !noundef !4 ; 2 uses
   %.val.pre = load i64, ptr %2, align 8, !range !29 ; 11 uses
-  switch i64 %i.b, label %._crit_edge.a [
+  switch i64 %i.b, label %._crit_edge [
     i64 0, label %bb.b
     i64 1, label %bb.c
     i64 2, label %bb.d
@@ -458,12 +462,16 @@ bb.a:
     i64 9, label %bb.k
   ]
 
-._crit_edge.a:                                    ; preds = %bb.a, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
+._crit_edge:                                      ; preds = %bb.a
+  %.pre = trunc nuw nsw i64 %i.b to i8
+  br label %._crit_edge.a
+
+._crit_edge.a:                                    ; preds = %._crit_edge, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
+  %switch.idx.cast.i.pre-phi = phi i8 [ %.pre, %._crit_edge ], [ 9, %bb.k ], [ 8, %bb.j ], [ 7, %bb.i ], [ 6, %bb.h ], [ 5, %bb.g ], [ 4, %bb.f ], [ 3, %bb.e ], [ 2, %bb.d ], [ 1, %bb.c ], [ 0, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %switch.idx.cast.i = trunc nuw nsw i64 %i.b to i8
   %switch.idx.cast.i20 = trunc nuw nsw i64 %.val.pre to i8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i8 %switch.idx.cast.i, ptr %i.c, align 8
+  store i8 %switch.idx.cast.i.pre-phi, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 25
   store i8 %switch.idx.cast.i20, ptr %i.d, align 1
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8

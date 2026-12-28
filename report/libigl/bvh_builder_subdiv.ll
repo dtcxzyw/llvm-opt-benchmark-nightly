@@ -205,19 +205,20 @@ bb.c:                                             ; preds = %bb.a
   store i32 %i.j, ptr %i.n, align 4, !alias.scope !192
   %i.o = call noundef i64 @_ZN6embree4sse27GridSOA19getTemporalBVHBytesENS_5rangeIiEEm(ptr noundef nonnull align 4 dead_on_return %12, i64 noundef 256)
   %i.p = add i64 %i.o, %i.m
+  %.pre = zext i32 %1 to i64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.0 = phi i64 [ %i.i, %bb.b ], [ %i.p, %bb.c ]  ; 2 uses
+  %.pre-phi = phi i64 [ %.pre, %bb.c ], [ 1, %bb.b ]
+  %.0 = phi i64 [ %i.p, %bb.c ], [ %i.i, %bb.b ]  ; 2 uses
   %i.q = add i32 %i.d, 1
   %i.r = add i32 %i.c, 1
   %i.s = zext i32 %i.r to i64
   %i.t = zext i32 %i.q to i64
   %i.u = shl nuw nsw i64 %i.s, 4
   %i.v = mul i64 %i.u, %i.t                       ; 2 uses
-  %13 = zext i32 %1 to i64
   %reass.add = or disjoint i64 %i.v, 8
-  %reass.mul = mul i64 %reass.add, %13
+  %reass.mul = mul i64 %reass.add, %.pre-phi
   %i.w = add i64 %reass.mul, 48
   %i.x = add i64 %i.w, %.0
   %i.y = getelementptr inbounds nuw i8, ptr %7, i64 8
@@ -620,19 +621,20 @@ bb.c:                                             ; preds = %bb.a
   store i32 %i.j, ptr %i.n, align 4, !alias.scope !360
   %i.o = call noundef i64 @_ZN6embree4sse27GridSOA19getTemporalBVHBytesENS_5rangeIiEEm(ptr noundef nonnull align 4 dead_on_return %14, i64 noundef 256)
   %i.p = add i64 %i.o, %i.m
+  %.pre = zext i32 %1 to i64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.0 = phi i64 [ %i.i, %bb.b ], [ %i.p, %bb.c ]  ; 2 uses
+  %.pre-phi = phi i64 [ %.pre, %bb.c ], [ 1, %bb.b ]
+  %.0 = phi i64 [ %i.p, %bb.c ], [ %i.i, %bb.b ]  ; 2 uses
   %i.q = add i32 %i.d, 1
   %i.r = add i32 %i.c, 1
   %i.s = zext i32 %i.r to i64
   %i.t = zext i32 %i.q to i64
   %i.u = shl nuw nsw i64 %i.s, 4
   %i.v = mul i64 %i.u, %i.t                       ; 2 uses
-  %15 = zext i32 %1 to i64
   %reass.add = or disjoint i64 %i.v, 8
-  %reass.mul = mul i64 %reass.add, %15
+  %reass.mul = mul i64 %reass.add, %.pre-phi
   %i.w = add i64 %reass.mul, 48
   %i.x = add i64 %i.w, %.0
   %i.y = call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_ZN6embree13FastAllocator23thread_local_allocator2E) ; 2 uses

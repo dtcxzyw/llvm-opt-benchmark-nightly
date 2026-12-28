@@ -202,12 +202,16 @@ bb.b:                                             ; preds = %tok_next.exit, %.lr
   %.0112 = phi i32 [ 0, %.lr.ph ], [ %.1, %tok_next.exit ] ; 6 uses
   %.sroa.6.0110 = phi ptr [ %1, %.lr.ph ], [ %i.ai, %tok_next.exit ] ; 9 uses
   %.sroa.11.0108 = phi i64 [ %i.b, %.lr.ph ], [ %i.aj, %tok_next.exit ] ; 3 uses
-  switch i64 %.sroa.11.0108, label %strview_case_str_eq.exit47.thread [
+  switch i64 %.sroa.11.0108, label %.strview_case_str_eq.exit47.thread_crit_edge [
     i64 7, label %strview_case_str_eq.exit
     i64 6, label %strview_case_str_eq.exit27
     i64 5, label %strview_case_str_eq.exit31
     i64 9, label %strview_case_str_eq.exit35
   ]
+
+.strview_case_str_eq.exit47.thread_crit_edge:     ; preds = %bb.b
+  %.pre = trunc i64 %.sroa.11.0108 to i32
+  br label %strview_case_str_eq.exit47.thread
 
 strview_case_str_eq.exit:                         ; preds = %bb.b
   %i.d = tail call i32 @strncasecmp(ptr noundef nonnull readonly %.sroa.6.0110, ptr noundef nonnull readonly @.str.67, i64 noundef 7) #19
@@ -280,9 +284,9 @@ bb.h:                                             ; preds = %strview_case_str_eq
   store i8 %i.ac, ptr %i.c, align 2
   br label %bb.i
 
-strview_case_str_eq.exit47.thread:                ; preds = %bb.b, %strview_case_str_eq.exit35, %strview_case_str_eq.exit39, %strview_case_str_eq.exit, %strview_case_str_eq.exit47
-  %2 = trunc i64 %.sroa.11.0108 to i32
-  tail call void (ptr, ...) @agwarningf(ptr noundef nonnull @.str.74, i32 noundef %2, ptr noundef nonnull %.sroa.6.0110) #18
+strview_case_str_eq.exit47.thread:                ; preds = %.strview_case_str_eq.exit47.thread_crit_edge, %strview_case_str_eq.exit35, %strview_case_str_eq.exit39, %strview_case_str_eq.exit, %strview_case_str_eq.exit47
+  %.pre-phi = phi i32 [ %.pre, %.strview_case_str_eq.exit47.thread_crit_edge ], [ 9, %strview_case_str_eq.exit35 ], [ 5, %strview_case_str_eq.exit39 ], [ 7, %strview_case_str_eq.exit ], [ 6, %strview_case_str_eq.exit47 ]
+  tail call void (ptr, ...) @agwarningf(ptr noundef nonnull @.str.74, i32 noundef %.pre-phi, ptr noundef nonnull %.sroa.6.0110) #18
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.d, %bb.f, %bb.h, %strview_case_str_eq.exit47.thread, %bb.g, %bb.e, %bb.c

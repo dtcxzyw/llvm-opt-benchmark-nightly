@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %_ZNSt12_Vector_base
   br label %bb.n
 
 bb.n:                                             ; preds = %.lr.ph, %_ZNSt6vectorIjSaIjEE9push_backEOj.exit
-  %.028134 = phi i32 [ 0, %.lr.ph ], [ %.3, %_ZNSt6vectorIjSaIjEE9push_backEOj.exit ] ; 3 uses
+  %.028134 = phi i32 [ 0, %.lr.ph ], [ %.3, %_ZNSt6vectorIjSaIjEE9push_backEOj.exit ] ; 6 uses
   %.sroa.056.0133 = phi ptr [ %.sroa.078.0, %.lr.ph ], [ %i.ch, %_ZNSt6vectorIjSaIjEE9push_backEOj.exit ] ; 2 uses
   %.sroa.24.0131 = phi ptr [ %i.am, %.lr.ph ], [ %.sroa.24.1, %_ZNSt6vectorIjSaIjEE9push_backEOj.exit ] ; 9 uses
   %.sroa.14.0130 = phi ptr [ %i.al, %.lr.ph ], [ %.sroa.14.2, %_ZNSt6vectorIjSaIjEE9push_backEOj.exit ] ; 6 uses
@@ -222,25 +222,32 @@ bb.o:                                             ; preds = %bb.n
   %i.av = ashr exact i64 %i.au, 2                 ; 3 uses
   switch i64 %i.av, label %bb.r [
     i64 0, label %bb.ah
-    i64 1, label %bb.s
+    i64 1, label %4
     i64 2, label %bb.p
     i64 3, label %bb.q
   ]
 
+4:                                                ; preds = %bb.o
+  %5 = or i32 %.028134, 1
+  br label %bb.s
+
 bb.p:                                             ; preds = %bb.o
+  %6 = or i32 %.028134, 2
   br label %bb.s
 
 bb.q:                                             ; preds = %bb.o
+  %7 = or i32 %.028134, 4
   br label %bb.s
 
 bb.r:                                             ; preds = %bb.o
+  %8 = or i32 %.028134, 8
+  %.pre158 = trunc i64 %i.av to i32
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.o, %bb.r, %bb.q, %bb.p
-  %.sink = phi i32 [ 8, %bb.r ], [ 4, %bb.q ], [ 2, %bb.p ], [ 1, %bb.o ]
-  %4 = or i32 %.028134, %.sink
-  %5 = trunc i64 %i.av to i32
-  store i32 %5, ptr %3, align 8
+bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p, %4
+  %.sink = phi i32 [ %.pre158, %bb.r ], [ 3, %bb.q ], [ 2, %bb.p ], [ 1, %4 ]
+  %.129 = phi i32 [ %8, %bb.r ], [ %7, %bb.q ], [ %6, %bb.p ], [ %5, %4 ]
+  store i32 %.sink, ptr %3, align 8
   %i.aw = icmp ugt i64 %i.av, 4611686018427387903
   %i.ax = select i1 %i.aw, i64 -1, i64 %i.au
   %i.ay = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.ax) #23
@@ -387,7 +394,7 @@ _ZNSt6vectorIjSaIjEE9push_backEOj.exit:           ; preds = %bb.ad, %_ZNSt6vecto
   %.sroa.060.1 = phi ptr [ %.sroa.060.0128, %_ZN6aiFaceD2Ev.exit.thread ], [ %i.cc, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i.i ], [ %.sroa.060.0128, %bb.ad ] ; 2 uses
   %.sroa.14.2 = phi ptr [ %spec.select, %_ZN6aiFaceD2Ev.exit.thread ], [ %i.cf, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i.i ], [ %i.br, %bb.ad ]
   %.sroa.24.1 = phi ptr [ %.sroa.24.0131, %_ZN6aiFaceD2Ev.exit.thread ], [ %i.cg, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i.i ], [ %.sroa.24.0131, %bb.ad ] ; 2 uses
-  %.3 = phi i32 [ %4, %_ZN6aiFaceD2Ev.exit.thread ], [ %.028134, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i.i ], [ %.028134, %bb.ad ] ; 2 uses
+  %.3 = phi i32 [ %.129, %_ZN6aiFaceD2Ev.exit.thread ], [ %.028134, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i.i ], [ %.028134, %bb.ad ] ; 2 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %.sroa.056.0133, i64 4 ; 2 uses
   %.not107 = icmp eq ptr %i.ch, %.sroa.12.0
   br i1 %.not107, label %._crit_edge, label %bb.n, !llvm.loop !54

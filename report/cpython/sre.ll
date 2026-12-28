@@ -205,16 +205,20 @@ bb.b:                                             ; preds = %bb.a
   %.sink = phi i32 [ %i.a, %bb.a ], [ -1, %bb.b ]
   %i.d = tail call i32 @_PyUnicode_ToLowercase(i32 noundef %.sink) #13 ; 2 uses
   %i.e = icmp eq i32 %i.d, -1
-  br i1 %i.e, label %bb.c, label %bb.d
+  br i1 %i.e, label %bb.c, label %._crit_edge
+
+._crit_edge:                                      ; preds = %.split
+  %.pre = sext i32 %i.d to i64
+  br label %bb.d
 
 bb.c:                                             ; preds = %.split
   %i.f = tail call ptr @PyErr_Occurred() #13
   %.not8 = icmp eq ptr %i.f, null
   br i1 %.not8, label %bb.d, label %bb.e
 
-bb.d:                                             ; preds = %bb.c, %.split
-  %2 = sext i32 %i.d to i64
-  %i.g = tail call ptr @PyLong_FromLong(i64 noundef %2) #13
+bb.d:                                             ; preds = %._crit_edge, %bb.c
+  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ -1, %bb.c ]
+  %i.g = tail call ptr @PyLong_FromLong(i64 noundef %.pre-phi) #13
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.b, %bb.d

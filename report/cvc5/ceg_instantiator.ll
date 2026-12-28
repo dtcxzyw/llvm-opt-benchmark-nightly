@@ -205,7 +205,11 @@ bb.lk:                                            ; preds = %_ZNSt6vectorIN4cvc5
   %i.apu = add i32 %.sroa.2.0.copyload.i11.i, 1
   store i32 %i.apu, ptr %i.yb, align 8, !tbaa !464
   %i.apv = icmp eq i32 %.sroa.2.0.copyload.i11.i, 63
-  br i1 %i.apv, label %bb.ll, label %_ZNSt13_Bit_iteratorppEi.exit.i
+  br i1 %i.apv, label %bb.ll, label %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+
+._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i:       ; preds = %bb.lk
+  %.pre.i = zext nneg i32 %.sroa.2.0.copyload.i11.i to i64
+  br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
 bb.ll:                                            ; preds = %bb.lk
   store i32 0, ptr %i.yb, align 8, !tbaa !464
@@ -213,9 +217,9 @@ bb.ll:                                            ; preds = %bb.lk
   store ptr %i.apw, ptr %i.ya, align 8, !tbaa !463
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.ll, %bb.lk
-  %74 = zext nneg i32 %.sroa.2.0.copyload.i11.i to i64
-  %i.apx = shl nuw i64 1, %74                     ; 2 uses
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.ll, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+  %.pre-phi.i = phi i64 [ %.pre.i, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i ], [ 63, %bb.ll ]
+  %i.apx = shl nuw i64 1, %.pre-phi.i             ; 2 uses
   br i1 %i.aio, label %bb.lm, label %bb.ln
 
 bb.lm:                                            ; preds = %_ZNSt13_Bit_iteratorppEi.exit.i

@@ -202,16 +202,20 @@ bb.d:                                             ; preds = %._crit_edge, %bb.c
   %i.i = load ptr, ptr %i.b, align 8, !tbaa !429
   %i.j = call i32 @PyUnicode_CompareWithASCIIString(ptr noundef %i.h, ptr noundef %i.i) #4 ; 2 uses
   %i.k = icmp eq i32 %i.j, -1
-  br i1 %i.k, label %bb.e, label %bb.f
+  br i1 %i.k, label %bb.e, label %._crit_edge4
+
+._crit_edge4:                                     ; preds = %bb.d
+  %.pre5 = sext i32 %i.j to i64
+  br label %bb.f
 
 bb.e:                                             ; preds = %bb.d
   %i.l = call ptr @PyErr_Occurred() #4
   %.not3 = icmp eq ptr %i.l, null
   br i1 %.not3, label %bb.f, label %bb.g
 
-bb.f:                                             ; preds = %bb.e, %bb.d
-  %2 = sext i32 %i.j to i64
-  %i.m = call ptr @PyLong_FromLong(i64 noundef %2) #4
+bb.f:                                             ; preds = %._crit_edge4, %bb.e
+  %.pre-phi = phi i64 [ %.pre5, %._crit_edge4 ], [ -1, %bb.e ]
+  %i.m = call ptr @PyLong_FromLong(i64 noundef %.pre-phi) #4
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.a, %bb.f

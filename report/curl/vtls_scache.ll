@@ -202,18 +202,24 @@ ssl_peer_key_add_vrfy.exit.i:                     ; preds = %bb.o, %bb.n, %bb.m,
   %.not95.i = icmp eq i8 %i.ao, 0
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 160
   %i.aq = load i32, ptr %i.ap, align 8, !tbaa !148 ; 2 uses
-  %.not96.i = icmp eq i32 %i.aq, 0
-  %or.cond.i = select i1 %.not95.i, i1 %.not96.i, i1 false
-  br i1 %or.cond.i, label %bb.p, label %ssl_peer_key_add_vrfy.exit._crit_edge.i.a
+  br i1 %.not95.i, label %5, label %ssl_peer_key_add_vrfy.exit._crit_edge.i
 
-ssl_peer_key_add_vrfy.exit._crit_edge.i.a:        ; preds = %ssl_peer_key_add_vrfy.exit.i
-  %5 = zext i8 %i.ao to i32
+ssl_peer_key_add_vrfy.exit._crit_edge.i:          ; preds = %ssl_peer_key_add_vrfy.exit.i
+  %.pre135.i = zext i8 %i.ao to i32
+  br label %ssl_peer_key_add_vrfy.exit._crit_edge.i.a
+
+5:                                                ; preds = %ssl_peer_key_add_vrfy.exit.i
+  %.not96.i = icmp eq i32 %i.aq, 0
+  br i1 %.not96.i, label %bb.p, label %ssl_peer_key_add_vrfy.exit._crit_edge.i.a
+
+ssl_peer_key_add_vrfy.exit._crit_edge.i.a:        ; preds = %5, %ssl_peer_key_add_vrfy.exit._crit_edge.i
+  %.pre-phi.i = phi i32 [ %.pre135.i, %ssl_peer_key_add_vrfy.exit._crit_edge.i ], [ 0, %5 ]
   %i.ar = lshr i32 %i.aq, 16
-  %i.as = call i32 (ptr, ptr, ...) @curlx_dyn_addf(ptr noundef nonnull %4, ptr noundef nonnull @.str.9, i32 noundef %5, i32 noundef %i.ar) #8 ; 2 uses
+  %i.as = call i32 (ptr, ptr, ...) @curlx_dyn_addf(ptr noundef nonnull %4, ptr noundef nonnull @.str.9, i32 noundef %.pre-phi.i, i32 noundef %i.ar) #8 ; 2 uses
   %.not97.i = icmp eq i32 %i.as, 0
   br i1 %.not97.i, label %bb.p, label %ssl_peer_key_build.exit
 
-bb.p:                                             ; preds = %ssl_peer_key_add_vrfy.exit._crit_edge.i.a, %ssl_peer_key_add_vrfy.exit.i
+bb.p:                                             ; preds = %ssl_peer_key_add_vrfy.exit._crit_edge.i.a, %5
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 164
   %i.au = load i8, ptr %i.at, align 4, !tbaa !149 ; 2 uses
   %.not98.i = icmp eq i8 %i.au, 0

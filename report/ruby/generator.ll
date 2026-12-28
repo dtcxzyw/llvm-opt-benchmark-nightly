@@ -205,18 +205,22 @@ fbuffer_append_reserved.exit.i.i:                 ; preds = %bb.g, %bb.f
 
 search_ascii_only_escape.exit:                    ; preds = %.loopexit, %fbuffer_append_reserved.exit.i
   %i.cf = phi ptr [ %.lcssa82, %.loopexit ], [ %i.ar, %fbuffer_append_reserved.exit.i ] ; 6 uses
-  %i.cg = and i8 %.lcssa, 7                       ; 5 uses
+  %i.cg = and i8 %.lcssa, 7                       ; 4 uses
   %.not = icmp eq i8 %i.cg, 0
   br i1 %.not, label %search_ascii_only_escape.exit.thread, label %bb.h
 
 bb.h:                                             ; preds = %search_ascii_only_escape.exit
   %i.ch = load i8, ptr %i.cf, align 1, !tbaa !205 ; 5 uses
-  switch i8 %i.cg, label %.lr.ph.preheader.i3 [
+  switch i8 %i.cg, label %..lr.ph.preheader.i3_crit_edge [
     i8 1, label %bb.i
     i8 2, label %bb.ab
     i8 3, label %bb.ac
     i8 4, label %bb.ad
   ]
+
+..lr.ph.preheader.i3_crit_edge:                   ; preds = %bb.h
+  %2 = zext nneg i8 %i.cg to i64
+  br label %.lr.ph.preheader.i3
 
 bb.i:                                             ; preds = %bb.h
   switch i8 %i.ch, label %bb.z [
@@ -489,18 +493,18 @@ bb.ad:                                            ; preds = %bb.h
   %i.hg = and i8 %i.ch, 7
   br label %.lr.ph.preheader.i3
 
-.lr.ph.preheader.i3:                              ; preds = %bb.ad, %bb.ac, %bb.ab, %bb.h
-  %.058.shrunk.i = phi i8 [ 0, %bb.h ], [ %i.he, %bb.ab ], [ %i.hf, %bb.ac ], [ %i.hg, %bb.ad ]
+.lr.ph.preheader.i3:                              ; preds = %..lr.ph.preheader.i3_crit_edge, %bb.ad, %bb.ac, %bb.ab
+  %.pre-phi = phi i64 [ %2, %..lr.ph.preheader.i3_crit_edge ], [ 4, %bb.ad ], [ 3, %bb.ac ], [ 2, %bb.ab ] ; 2 uses
+  %.058.shrunk.i = phi i8 [ 0, %..lr.ph.preheader.i3_crit_edge ], [ %i.hg, %bb.ad ], [ %i.hf, %bb.ac ], [ %i.he, %bb.ab ]
   %.058.i = zext nneg i8 %.058.shrunk.i to i32    ; 2 uses
-  %wide.trip.count = zext nneg i8 %i.cg to i64
-  %i.hh = add nsw i64 %wide.trip.count, -1        ; 2 uses
-  %xtraiter99 = and i64 %i.hh, 3                  ; 3 uses
-  %2 = add nsw i8 %i.cg, -2
-  %i.hi = icmp ult i8 %2, 3
+  %3 = add nsw i64 %.pre-phi, -1                  ; 2 uses
+  %i.hh = add nsw i64 %.pre-phi, -2
+  %xtraiter99 = and i64 %3, 3                     ; 3 uses
+  %i.hi = icmp ult i64 %i.hh, 3
   br i1 %i.hi, label %.lr.ph.i4.epil.preheader, label %.lr.ph.preheader.i3.new
 
 .lr.ph.preheader.i3.new:                          ; preds = %.lr.ph.preheader.i3
-  %unroll_iter = and i64 %i.hh, -4
+  %unroll_iter = and i64 %3, -4
   br label %.lr.ph.i4
 
 ._crit_edge.i5.unr-lcssa:                         ; preds = %.lr.ph.i4
@@ -858,11 +862,15 @@ fbuffer_append_reserved.exit.i.i:                 ; preds = %bb.k, %bb.j
 search_script_safe_escape.exit:                   ; preds = %.thread.i, %fbuffer_append_reserved.exit.i
   %i.bk = phi ptr [ %i.g, %.thread.i ], [ %i.al, %fbuffer_append_reserved.exit.i ] ; 2 uses
   %i.bl = and i8 %i.k, 7                          ; 2 uses
-  switch i8 %i.bl, label %escape_UTF8_char.exit [
+  switch i8 %i.bl, label %._crit_edge.i4 [
     i8 0, label %search_script_safe_escape.exit.thread
     i8 1, label %bb.l
     i8 3, label %bb.ae
   ]
+
+._crit_edge.i4:                                   ; preds = %search_script_safe_escape.exit
+  %.pre.i = zext nneg i8 %i.bl to i64
+  br label %escape_UTF8_char.exit
 
 bb.l:                                             ; preds = %search_script_safe_escape.exit
   %i.bm = load i8, ptr %i.bk, align 1, !tbaa !205 ; 2 uses
@@ -1176,10 +1184,10 @@ fbuffer_append.exit40.i:                          ; preds = %bb.ai, %bb.ah
   store i64 %i.he, ptr %i.gp, align 8, !tbaa !206
   br label %escape_UTF8_char.exit
 
-escape_UTF8_char.exit:                            ; preds = %search_script_safe_escape.exit, %fbuffer_append.exit.i, %fbuffer_append.exit22.i, %fbuffer_append.exit24.i, %fbuffer_append.exit26.i, %fbuffer_append.exit28.i, %fbuffer_append.exit30.i, %fbuffer_append.exit32.i, %fbuffer_append.exit34.i, %fbuffer_append.exit36.i, %fbuffer_append.exit38.i, %fbuffer_append.exit40.i
+escape_UTF8_char.exit:                            ; preds = %._crit_edge.i4, %fbuffer_append.exit.i, %fbuffer_append.exit22.i, %fbuffer_append.exit24.i, %fbuffer_append.exit26.i, %fbuffer_append.exit28.i, %fbuffer_append.exit30.i, %fbuffer_append.exit32.i, %fbuffer_append.exit34.i, %fbuffer_append.exit36.i, %fbuffer_append.exit38.i, %fbuffer_append.exit40.i
+  %.pre-phi.i = phi i64 [ %.pre.i, %._crit_edge.i4 ], [ 3, %fbuffer_append.exit38.i ], [ 3, %fbuffer_append.exit40.i ], [ 1, %fbuffer_append.exit.i ], [ 1, %fbuffer_append.exit22.i ], [ 1, %fbuffer_append.exit24.i ], [ 1, %fbuffer_append.exit26.i ], [ 1, %fbuffer_append.exit28.i ], [ 1, %fbuffer_append.exit30.i ], [ 1, %fbuffer_append.exit32.i ], [ 1, %fbuffer_append.exit34.i ], [ 1, %fbuffer_append.exit36.i ]
   %1 = load ptr, ptr %0, align 8, !tbaa !202
-  %2 = zext nneg i8 %i.bl to i64
-  %i.hf = getelementptr inbounds nuw i8, ptr %1, i64 %2 ; 5 uses
+  %i.hf = getelementptr inbounds nuw i8, ptr %1, i64 %.pre-phi.i ; 5 uses
   store ptr %i.hf, ptr %0, align 8, !tbaa !202
   store ptr %i.hf, ptr %i.d, align 8, !tbaa !203
   %i.hg = load ptr, ptr %i.a, align 8, !tbaa !199 ; 2 uses

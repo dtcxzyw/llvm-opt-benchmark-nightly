@@ -202,15 +202,19 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.i = icmp sgt i64 %i.d, 32767
-  br i1 %i.i, label %bb.h, label %.thread39
+  br i1 %i.i, label %bb.h, label %..thread39_crit_edge
+
+..thread39_crit_edge:                             ; preds = %bb.g
+  %.pre = trunc nsw i64 %i.d to i16
+  br label %.thread39
 
 bb.h:                                             ; preds = %bb.g
   %i.j = load ptr, ptr @PyExc_OverflowError, align 8, !tbaa !651
   tail call void @PyErr_SetString(ptr noundef %i.j, ptr noundef nonnull @.str.92) #9
   br label %.thread40
 
-.thread39:                                        ; preds = %bb.d, %bb.g
-  %4 = trunc nsw i64 %i.d to i16
+.thread39:                                        ; preds = %..thread39_crit_edge, %bb.d
+  %.pre-phi = phi i16 [ %.pre, %..thread39_crit_edge ], [ -1, %bb.d ]
   %i.k = getelementptr i8, ptr %1, i64 8
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !651
   %i.m = tail call i32 @PyLong_AsInt(ptr noundef %i.l) #9 ; 2 uses
@@ -286,7 +290,7 @@ _PyCursesStatefulCheckFunction.exit.thread.i:     ; preds = %bb.s
   br label %_curses_ungetmouse_impl.exit
 
 _PyCursesStatefulCheckFunction.exit.i:            ; preds = %bb.s
-  store i16 %4, ptr %3, align 4, !tbaa !656
+  store i16 %.pre-phi, ptr %3, align 4, !tbaa !656
   %i.an = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i32 %i.m, ptr %i.an, align 4, !tbaa !657
   %i.ao = getelementptr inbounds nuw i8, ptr %3, i64 8

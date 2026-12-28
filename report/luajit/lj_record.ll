@@ -205,8 +205,8 @@ bb.a:
   %i.k = load i64, ptr %i.j, align 8, !tbaa !9
   %i.l = ashr i64 %i.k, 3
   %i.m = zext i8 %i.d to i64
-  %i.n = sub nsw i64 %i.l, %i.m                   ; 4 uses
-  %i.o = add nsw i64 %i.n, -2                     ; 10 uses
+  %i.n = sub nsw i64 %i.l, %i.m                   ; 5 uses
+  %i.o = add nsw i64 %i.n, -2                     ; 9 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 172 ; 6 uses
   %i.q = load i32, ptr %i.p, align 4, !tbaa !36
   %i.r = icmp ugt i32 %1, %i.q
@@ -495,16 +495,20 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 ._crit_edge:                                      ; preds = %scalar.ph, %middle.block, %.loopexit271
   %.not233 = icmp eq i64 %2, 1
-  br i1 %.not233, label %bb.v, label %bb.w
+  br i1 %.not233, label %bb.v, label %._crit_edge._crit_edge
+
+._crit_edge._crit_edge:                           ; preds = %._crit_edge
+  %.pre282 = trunc nuw i64 %2 to i32
+  br label %bb.w
 
 bb.v:                                             ; preds = %._crit_edge
   %i.ef = load i32, ptr %i.p, align 4, !tbaa !36
   %.not234 = icmp ult i32 %1, %i.ef
   br i1 %.not234, label %.loopexit, label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %._crit_edge
-  %3 = trunc nuw i64 %2 to i32
-  %i.eg = add i32 %1, %3
+bb.w:                                             ; preds = %._crit_edge._crit_edge, %bb.v
+  %.pre-phi283 = phi i32 [ %.pre282, %._crit_edge._crit_edge ], [ 1, %bb.v ]
+  %i.eg = add i32 %1, %.pre-phi283
   store i32 %i.eg, ptr %i.p, align 4, !tbaa !36
   br label %.loopexit
 
@@ -631,7 +635,7 @@ bb.ae:                                            ; preds = %bb.ac, %bb.ad
   %i.hi = load ptr, ptr %i.hh, align 8, !tbaa !46
   %i.hj = getelementptr inbounds nuw [8 x i8], ptr %i.hi, i64 %i.gg
   %i.hk = tail call i32 @lj_ffrecord_select_mode(ptr noundef nonnull %0, i32 noundef %i.hf, ptr noundef %i.hj) #8 ; 4 uses
-  %i.hl = sext i32 %i.hk to i64                   ; 4 uses
+  %i.hl = sext i32 %i.hk to i64                   ; 3 uses
   %i.hm = icmp slt i32 %i.hk, 0
   br i1 %i.hm, label %select_detect.exit.thread, label %bb.af
 
@@ -690,7 +694,7 @@ bb.al:                                            ; preds = %bb.ak
   br label %bb.as
 
 .thread:                                          ; preds = %bb.af
-  %.not228 = icmp slt i64 %i.o, %i.hl
+  %.not228 = icmp slt i64 %i.n, 2
   br i1 %.not228, label %bb.aq, label %bb.am
 
 .thread254:                                       ; preds = %bb.ak

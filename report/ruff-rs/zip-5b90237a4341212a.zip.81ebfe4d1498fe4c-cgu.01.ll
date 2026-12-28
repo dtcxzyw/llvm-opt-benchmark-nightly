@@ -204,15 +204,17 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.r
   %i.aa = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  %i.ab = load i16, ptr %i.aa, align 2, !noundef !4 ; 3 uses
+  %i.ab = load i16, ptr %i.aa, align 2, !noundef !4 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  switch i16 %i.ab, label %bb.x [
-    i16 0, label %bb.u
+  switch i16 %i.ab, label %bb.u [
+    i16 0, label %bb.x
     i16 8, label %bb.v
     i16 93, label %bb.w
   ]
 
 bb.u:                                             ; preds = %bb.t
+  %.pre = zext i16 %i.ab to i64
+  %5 = shl nuw i64 %.pre, 48
   br label %bb.x
 
 bb.v:                                             ; preds = %bb.t
@@ -221,13 +223,12 @@ bb.v:                                             ; preds = %bb.t
 bb.w:                                             ; preds = %bb.t
   br label %bb.x
 
-bb.x:                                             ; preds = %bb.t, %bb.w, %bb.v, %bb.u
-  %.sroa.051.0 = phi i16 [ 2, %bb.w ], [ 0, %bb.u ], [ 1, %bb.v ], [ 3, %bb.t ] ; 2 uses
-  %.sroa.665.0.insert.ext = zext i16 %i.ab to i64
-  %.sroa.665.0.insert.shift = shl nuw i64 %.sroa.665.0.insert.ext, 48
+bb.x:                                             ; preds = %bb.t, %bb.u, %bb.w, %bb.v
+  %.sroa.665.0.insert.ext.pre-phi = phi i64 [ %5, %bb.u ], [ 26177172834091008, %bb.w ], [ 2251799813685248, %bb.v ], [ 0, %bb.t ]
+  %.sroa.051.0 = phi i16 [ 3, %bb.u ], [ 2, %bb.w ], [ 1, %bb.v ], [ %i.ab, %bb.t ] ; 2 uses
   %.sroa.564.0.insert.ext = zext nneg i16 %.sroa.051.0 to i64
   %.sroa.564.0.insert.shift = shl nuw nsw i64 %.sroa.564.0.insert.ext, 32
-  %.sroa.564.0.insert.insert = or disjoint i64 %.sroa.564.0.insert.shift, %.sroa.665.0.insert.shift
+  %.sroa.564.0.insert.insert = or disjoint i64 %.sroa.564.0.insert.shift, %.sroa.665.0.insert.ext.pre-phi
   %.sroa.462.0.insert.shift = shl nuw nsw i64 %.sroa.646.8.insert.ext, 16
   %.sroa.462.0.insert.insert = or disjoint i64 %.sroa.564.0.insert.insert, %.sroa.462.0.insert.shift
   %.sroa.061.0.insert.insert = or disjoint i64 %.sroa.462.0.insert.insert, %.sroa.626.8.insert.ext

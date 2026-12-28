@@ -204,20 +204,21 @@ bb.b:                                             ; preds = %bb.a
   %i.c = and i32 %3, -49
   %spec.select = select i1 %.not, i32 %i.c, i32 %3
   %i.d = icmp eq i32 %2, 0
-  br i1 %i.d, label %bb.c, label %4
+  br i1 %i.d, label %bb.c, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.b
+  %.pre = trunc i32 %2 to i8
+  br label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 132
   %i.f = load i32, ptr %i.e, align 4
   %.not19 = icmp eq i32 %i.f, 0
-  br i1 %.not19, label %4, label %bb.d
-
-4:                                                ; preds = %bb.c, %bb.b
-  %5 = trunc i32 %2 to i8
+  %spec.select25 = select i1 %.not19, i8 0, i8 3
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %4
-  %.sink = phi i8 [ %5, %4 ], [ 3, %bb.c ]
+bb.d:                                             ; preds = %bb.c, %._crit_edge
+  %.sink = phi i8 [ %spec.select25, %bb.c ], [ %.pre, %._crit_edge ]
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.h = zext nneg i32 %1 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.h

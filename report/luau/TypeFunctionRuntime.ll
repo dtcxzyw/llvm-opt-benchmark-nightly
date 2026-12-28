@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.g = getelementptr inbounds i8, ptr %i.f, i64 -8
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !116
   %i.i = getelementptr inbounds nuw [48 x i8], ptr %i.h, i64 %i.d ; 12 uses
-  %i.j = load i32, ptr %1, align 8, !tbaa !120    ; 3 uses
+  %i.j = load i32, ptr %1, align 8, !tbaa !120    ; 2 uses
   store i32 %i.j, ptr %2, align 8, !tbaa !120
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
@@ -311,8 +311,8 @@ _ZN4Luau7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS
   br label %_ZN4Luau23TypeFunctionTypePackVarC2ENS_7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEEE.exit
 
 _ZN4Luau23TypeFunctionTypePackVarC2ENS_7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEEE.exit: ; preds = %call.0.i.i, %call.1.i.i, %_ZN4Luau7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEE6fnMoveIS3_EEvPvS6_.exit.i.i
-  %3 = zext nneg i32 %i.j to i64
-  %i.au = getelementptr inbounds nuw [8 x i8], ptr @_ZN4Luau7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEE9tableDtorE, i64 %3
+  %.pre-phi = phi i64 [ 0, %call.0.i.i ], [ 1, %call.1.i.i ], [ 2, %_ZN4Luau7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEE6fnMoveIS3_EEvPvS6_.exit.i.i ]
+  %i.au = getelementptr inbounds nuw [8 x i8], ptr @_ZN4Luau7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEE9tableDtorE, i64 %.pre-phi
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !47
   invoke void %i.av(ptr noundef nonnull %i.k)
           to label %_ZN4Luau7VariantIJNS_20TypeFunctionTypePackENS_28TypeFunctionVariadicTypePackENS_27TypeFunctionGenericTypePackEEED2Ev.exit unwind label %bb.f, !inline_history !7
@@ -715,13 +715,14 @@ _ZN4Luau7VariantIJNS_28TypeFunctionBooleanSingletonENS_27TypeFunctionStringSingl
   store ptr %i.o, ptr %i.l, align 8, !tbaa !134
   store i64 0, ptr %i.ad, align 8, !tbaa !196
   store i8 0, ptr %i.o, align 8, !tbaa !84
+  %.pre18 = sext i32 %i.k to i64
   br label %_ZN4Luau7VariantIJNS_25TypeFunctionPrimitiveTypeENS_19TypeFunctionAnyTypeENS_23TypeFunctionUnknownTypeENS_21TypeFunctionNeverTypeENS_25TypeFunctionSingletonTypeENS_21TypeFunctionUnionTypeENS_28TypeFunctionIntersectionTypeENS_24TypeFunctionNegationTypeENS_24TypeFunctionFunctionTypeENS_21TypeFunctionTableTypeENS_22TypeFunctionExternTypeENS_23TypeFunctionGenericTypeEEE6fnMoveIS5_EEvPvSF_.exit
 
 _ZN4Luau7VariantIJNS_25TypeFunctionPrimitiveTypeENS_19TypeFunctionAnyTypeENS_23TypeFunctionUnknownTypeENS_21TypeFunctionNeverTypeENS_25TypeFunctionSingletonTypeENS_21TypeFunctionUnionTypeENS_28TypeFunctionIntersectionTypeENS_24TypeFunctionNegationTypeENS_24TypeFunctionFunctionTypeENS_21TypeFunctionTableTypeENS_22TypeFunctionExternTypeENS_23TypeFunctionGenericTypeEEE6fnMoveIS5_EEvPvSF_.exit: ; preds = %call.0.i.i.i11, %_ZN4Luau7VariantIJNS_28TypeFunctionBooleanSingletonENS_27TypeFunctionStringSingletonEEE6fnMoveIS2_EEvPvS5_.exit.i.i.i10
+  %.pre-phi = phi i64 [ 0, %call.0.i.i.i11 ], [ %.pre18, %_ZN4Luau7VariantIJNS_28TypeFunctionBooleanSingletonENS_27TypeFunctionStringSingletonEEE6fnMoveIS2_EEvPvS5_.exit.i.i.i10 ]
   %i.am = getelementptr inbounds nuw i8, ptr %i.i, i64 144
   store i8 0, ptr %i.am, align 8, !tbaa !229
-  %3 = sext i32 %i.k to i64
-  %i.an = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7VariantIJNS_28TypeFunctionBooleanSingletonENS_27TypeFunctionStringSingletonEEE9tableDtorE, i64 %3
+  %i.an = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7VariantIJNS_28TypeFunctionBooleanSingletonENS_27TypeFunctionStringSingletonEEE9tableDtorE, i64 %.pre-phi
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !47
   invoke void %i.ao(ptr noundef nonnull %i.l)
           to label %_ZN4Luau7VariantIJNS_25TypeFunctionPrimitiveTypeENS_19TypeFunctionAnyTypeENS_23TypeFunctionUnknownTypeENS_21TypeFunctionNeverTypeENS_25TypeFunctionSingletonTypeENS_21TypeFunctionUnionTypeENS_28TypeFunctionIntersectionTypeENS_24TypeFunctionNegationTypeENS_24TypeFunctionFunctionTypeENS_21TypeFunctionTableTypeENS_22TypeFunctionExternTypeENS_23TypeFunctionGenericTypeEEE6fnDtorIS5_EEvPv.exit unwind label %bb.f, !inline_history !656

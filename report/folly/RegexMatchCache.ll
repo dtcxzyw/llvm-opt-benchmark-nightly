@@ -205,9 +205,9 @@ bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.h = load i32, ptr %i.g, align 8, !tbaa !20296 ; 3 uses
   %i.i = sext i32 %i.h to i64
-  %i.j = load ptr, ptr %i.d, align 8, !tbaa !20219 ; 4 uses
+  %i.j = load ptr, ptr %i.d, align 8, !tbaa !20219 ; 5 uses
   %i.k = icmp eq i32 %i.h, 0
-  %i.l = getelementptr [24 x i8], ptr %i.j, i64 %i.i ; 3 uses
+  %i.l = getelementptr [24 x i8], ptr %i.j, i64 %i.i ; 2 uses
   %i.m = getelementptr i8, ptr %i.l, i64 48
   store ptr %i.f, ptr %i.m, align 8, !tbaa !20272
   br i1 %i.k, label %bb.c, label %.thread.i
@@ -237,11 +237,12 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZN5boost13match_resultsIPKcSaINS_9sub_matchIS2_EEEE10set_secondES2_mbb.exit.sink.split
 
 _ZN5boost13match_resultsIPKcSaINS_9sub_matchIS2_EEEE10set_secondES2_mbb.exit.sink.split: ; preds = %bb.c, %.thread.i
+  %.sink16 = phi ptr [ %i.l, %.thread.i ], [ %i.j, %bb.c ] ; 2 uses
   %.sink13 = phi ptr [ %i.o, %.thread.i ], [ %i.z, %bb.c ]
   %.sink = phi i8 [ %i.q, %.thread.i ], [ %i.ab, %bb.c ]
-  %i.ac = getelementptr i8, ptr %i.l, i64 56
+  %i.ac = getelementptr i8, ptr %.sink16, i64 56
   store ptr %.sink13, ptr %i.ac, align 8, !tbaa !20273
-  %i.ad = getelementptr i8, ptr %i.l, i64 64
+  %i.ad = getelementptr i8, ptr %.sink16, i64 64
   store i8 %.sink, ptr %i.ad, align 8, !tbaa !20274
   br label %_ZN5boost13match_resultsIPKcSaINS_9sub_matchIS2_EEEE10set_secondES2_mbb.exit
 

@@ -202,11 +202,15 @@ bb.o:                                             ; preds = %bb.n
   %i.by = zext i32 %storemerge.i101.i to i64
   %i.bz = getelementptr inbounds nuw i8, ptr %i.bm, i64 24
   store i64 %i.by, ptr %i.bz, align 8
-  switch i8 %i.ay, label %bb.z [
+  switch i8 %i.ay, label %._crit_edge.i [
     i8 0, label %bb.p
     i8 1, label %bb.r
     i8 2, label %bb.v
   ]
+
+._crit_edge.i:                                    ; preds = %bb.o
+  %.pre293.i = zext i8 %i.ay to i32
+  br label %bb.z
 
 bb.p:                                             ; preds = %bb.o
   %i.ca = ptrtoint ptr %i.bw to i64
@@ -312,10 +316,10 @@ fetch_ushort.exit118.thread.i:                    ; preds = %bb.y
   store i16 %storemerge.i.i116.i, ptr %i.dz, align 2
   br label %bb.z
 
-bb.z:                                             ; preds = %fetch_ushort.exit118.thread.i, %bb.u, %bb.q, %bb.o
-  %.sroa.44.1.i = phi ptr [ %i.bw, %bb.o ], [ %i.ce, %bb.q ], [ %i.da, %bb.u ], [ %i.eb, %fetch_ushort.exit118.thread.i ]
-  %1 = zext i8 %i.ay to i32
-  store i32 %1, ptr %i.bn, align 8
+bb.z:                                             ; preds = %fetch_ushort.exit118.thread.i, %bb.u, %bb.q, %._crit_edge.i
+  %.pre-phi.i = phi i32 [ %.pre293.i, %._crit_edge.i ], [ 2, %fetch_ushort.exit118.thread.i ], [ 1, %bb.u ], [ 0, %bb.q ]
+  %.sroa.44.1.i = phi ptr [ %i.bw, %._crit_edge.i ], [ %i.eb, %fetch_ushort.exit118.thread.i ], [ %i.da, %bb.u ], [ %i.ce, %bb.q ]
+  store i32 %.pre-phi.i, ptr %i.bn, align 8
   %i.ed = call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #15 ; 7 uses
   %.not.i27 = icmp eq ptr %i.ed, null
   br i1 %.not.i27, label %fetch_card32.exit.thread273.i, label %bb.aa

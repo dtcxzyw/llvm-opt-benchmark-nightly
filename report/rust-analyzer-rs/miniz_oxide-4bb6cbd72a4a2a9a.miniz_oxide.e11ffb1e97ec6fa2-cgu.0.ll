@@ -205,12 +205,12 @@ bb.c:                                             ; preds = %._crit_edge9, %bb.d
 
 bb.d:                                             ; preds = %._crit_edge, %bb.i
   %.pre-phi.a = phi i64 [ %i.i, %._crit_edge ], [ %i.x, %bb.i ] ; 2 uses
-  %i.t = phi i32 [ %.pre, %._crit_edge ], [ %i.aa, %bb.i ]
-  %3 = trunc nuw i64 %..i to i32                  ; 2 uses
+  %i.t = phi i32 [ 0, %._crit_edge ], [ %.pre12, %bb.i ] ; 2 uses
+  %3 = phi i32 [ %.pre, %._crit_edge ], [ %i.aa, %bb.i ]
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 40
-  %i.v = add i32 %i.t, %3
+  %i.v = add i32 %3, %i.t
   store i32 %i.v, ptr %i.u, align 8
-  %i.w = sub nuw i32 %i.l, %3                     ; 2 uses
+  %i.w = sub nuw i32 %i.l, %i.t                   ; 2 uses
   store i32 %i.w, ptr %i.k, align 4
   store i64 %.pre-phi.a, ptr %i.h, align 8
   store i64 %.pre-phi.a, ptr %i.c, align 8
@@ -247,6 +247,7 @@ bb.i:                                             ; preds = %bb.f
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 %i.i
   %i.aj = getelementptr inbounds nuw i8, ptr %i.af, i64 %i.ab
   tail call void @_RINvNtCshzWfHUSfYae_4core5slice20copy_from_slice_implhECsjkkKzr5dxZe_11miniz_oxide(ptr noalias nofree noundef nonnull %i.ai, i64 noundef %..i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.aj, i64 noundef %..i, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @61)
+  %.pre12 = trunc nuw nsw i64 %..i to i32
   br label %bb.d
 
 bb.j:                                             ; preds = %bb.k, %bb.c

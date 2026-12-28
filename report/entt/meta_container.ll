@@ -205,7 +205,11 @@ bb.c:                                             ; preds = %bb.b
   %i.r = add i32 %.sroa.3.0, 1
   store i32 %i.r, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !374
   %i.s = icmp eq i32 %.sroa.3.0, 63
-  br i1 %i.s, label %bb.d, label %_ZNSt13_Bit_iteratorppEi.exit.i
+  br i1 %i.s, label %bb.d, label %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+
+._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i:       ; preds = %bb.c
+  %.pre59.i = zext i32 %.sroa.3.0 to i64
+  br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
 bb.d:                                             ; preds = %bb.c
   store i32 0, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !374
@@ -213,9 +217,9 @@ bb.d:                                             ; preds = %bb.c
   store ptr %i.t, ptr %i.i, align 8, !tbaa !212
   br label %_ZNSt13_Bit_iteratorppEi.exit.i
 
-_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.d, %bb.c
-  %6 = zext i32 %.sroa.3.0 to i64                 ; 3 uses
-  %i.u = shl nuw i64 1, %6                        ; 2 uses
+_ZNSt13_Bit_iteratorppEi.exit.i:                  ; preds = %bb.d, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i
+  %.pre-phi60.i = phi i64 [ %.pre59.i, %._ZNSt13_Bit_iteratorppEi.exit_crit_edge.i ], [ 63, %bb.d ] ; 3 uses
+  %i.u = shl nuw i64 1, %.pre-phi60.i             ; 2 uses
   br i1 %i.q, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %_ZNSt13_Bit_iteratorppEi.exit.i
@@ -240,7 +244,7 @@ bb.f:                                             ; preds = %_ZNSt13_Bit_iterato
   br label %_ZNSt6vectorIbSaIbEE6insertESt19_Bit_const_iteratorRKb.exit
 
 _ZNSt6vectorIbSaIbEE6insertESt19_Bit_const_iteratorRKb.exit: ; preds = %bb.e, %bb.f, %.critedge.i
-  %.pre-phi.i = phi i64 [ %6, %bb.f ], [ %6, %bb.e ], [ %.pre58.i, %.critedge.i ]
+  %.pre-phi.i = phi i64 [ %.pre-phi60.i, %bb.f ], [ %.pre-phi60.i, %bb.e ], [ %.pre58.i, %.critedge.i ]
   %i.ac = phi ptr [ %i.h, %bb.f ], [ %i.h, %bb.e ], [ %.pre.i, %.critedge.i ]
   %i.ad = ptrtoint ptr %.sroa.0.0 to i64
   %i.ae = ptrtoint ptr %i.h to i64

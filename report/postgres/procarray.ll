@@ -204,7 +204,11 @@ bb.b:                                             ; preds = %.lr.ph.split.us
   %i.n = getelementptr inbounds [4 x i8], ptr %i.m, i64 %indvars.iv31
   %i.o = load i32, ptr %i.n, align 4              ; 5 uses
   %i.p = icmp eq i32 %.01925.us, 0
-  br i1 %i.p, label %bb.c, label %.thread.us
+  br i1 %i.p, label %bb.c, label %..thread.us_crit_edge
+
+..thread.us_crit_edge:                            ; preds = %bb.b
+  %.pre38 = sext i32 %.01925.us to i64
+  br label %.thread.us
 
 bb.c:                                             ; preds = %bb.b
   %i.q = load i32, ptr %1, align 4                ; 3 uses
@@ -221,10 +225,10 @@ bb.d:                                             ; preds = %bb.c
   store i32 %i.o, ptr %1, align 4
   br label %.thread.us
 
-.thread.us:                                       ; preds = %bb.d, %bb.c, %bb.b
+.thread.us:                                       ; preds = %..thread.us_crit_edge, %bb.d, %bb.c
+  %.pre-phi = phi i64 [ %.pre38, %..thread.us_crit_edge ], [ 0, %bb.d ], [ 0, %bb.c ]
   %3 = add i32 %.01925.us, 1
-  %4 = sext i32 %.01925.us to i64
-  %i.w = getelementptr inbounds [4 x i8], ptr %0, i64 %4
+  %i.w = getelementptr inbounds [4 x i8], ptr %0, i64 %.pre-phi
   store i32 %i.o, ptr %i.w, align 4
   %.pre36 = load ptr, ptr @KnownAssignedXidsValid, align 8
   br label %bb.e

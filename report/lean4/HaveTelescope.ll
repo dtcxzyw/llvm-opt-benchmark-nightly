@@ -204,15 +204,13 @@ bb.a:
   br i1 %i.c, label %bb.o, label %bb.s
 
 lean_inc_ref.exit78:                              ; preds = %bb.r, %bb.q, %bb.p, %bb.s
-  %.067 = phi ptr [ %i.bn, %bb.s ], [ %2, %bb.p ], [ %2, %bb.q ], [ %2, %bb.r ]
+  %.pre-phi = phi i64 [ 1, %bb.r ], [ 1, %bb.q ], [ 1, %bb.p ], [ %26, %bb.s ]
+  %.067 = phi ptr [ %2, %bb.r ], [ %2, %bb.q ], [ %2, %bb.p ], [ %i.bn, %bb.s ]
   %i.d = zext i8 %3 to i64
   %i.e = shl nuw nsw i64 %i.d, 1
   %i.f = or disjoint i64 %i.e, 1
   %i.g = inttoptr i64 %i.f to ptr
-  %25 = zext i8 %. to i64
-  %26 = shl nuw nsw i64 %25, 1
-  %27 = or disjoint i64 %26, 1
-  %i.h = inttoptr i64 %27 to ptr
+  %i.h = inttoptr i64 %.pre-phi to ptr
   %i.i = tail call ptr @lean_alloc_object(i64 noundef 96) #7 ; 15 uses
   store i32 1, ptr %i.i, align 4, !tbaa !13
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 4 ; 2 uses
@@ -381,6 +379,9 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.a
   %i.bn = tail call ptr @lean_expr_abstract(ptr noundef %21, ptr noundef %10) #7
+  %.pre = zext i8 %. to i64
+  %25 = shl nuw nsw i64 %.pre, 1
+  %26 = or disjoint i64 %25, 1
   br label %lean_inc_ref.exit78
 }
 

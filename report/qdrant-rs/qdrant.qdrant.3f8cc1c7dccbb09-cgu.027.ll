@@ -202,8 +202,8 @@ bb.b:                                             ; preds = %bb.a
   %i.cs = load i16, ptr %i.cr, align 8, !noundef !28 ; 3 uses
   %i.ct = icmp eq i16 %i.cs, -1
   %i.cu = getelementptr inbounds nuw i8, ptr %1, i64 152
-  %i.cv = load ptr, ptr %i.cu, align 8, !noundef !28 ; 8 uses
-  br i1 %i.ct, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit, label %bb.c
+  %i.cv = load ptr, ptr %i.cu, align 8, !noundef !28 ; 9 uses
+  br i1 %i.ct, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.cw = zext i16 %i.cs to i64                   ; 5 uses
@@ -218,17 +218,29 @@ bb.d:                                             ; preds = %bb.c
   %i.cy = icmp ne i64 %i.cn, %i.cw
   %.not.i = icmp eq ptr %i.cv, null
   %or.cond.i = or i1 %.not.i, %i.cy
-  br i1 %or.cond.i, label %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread, !prof !7898
+  br i1 %or.cond.i, label %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit, !prof !7898
 
 bb.e:                                             ; preds = %bb.d
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cv, i64 %i.cw
   %i.da = load i8, ptr %i.cz, align 1, !alias.scope !7899, !noundef !28
   %i.db = icmp sgt i8 %i.da, -65
-  br i1 %i.db, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread, label %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i
+  br i1 %i.db, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit, label %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i
 
 _RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i: ; preds = %bb.c
   %.not.old.i = icmp eq ptr %i.cv, null
-  br i1 %.not.old.i, label %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i, label %.thread310, !prof !7900
+  br i1 %.not.old.i, label %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i, label %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit, !prof !7900
+
+_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread: ; preds = %bb.b
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.cv) ]
+  %spec.select.i = tail call i64 @llvm.umax.i64(i64 %i.cn, i64 1)
+  %spec.select25.i = select i1 %i.co, ptr @77, ptr %i.cv
+  br label %bb.f
+
+_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit: ; preds = %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i, %bb.e, %.split.i.i
+  %spec.select19.ph.i = phi i64 [ 1, %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i ], [ %i.cw, %bb.e ], [ %i.cn, %.split.i.i ]
+  %.ph.i = phi ptr [ @77, %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i ], [ %i.cv, %bb.e ], [ %i.cv, %.split.i.i ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.cv) ]
+  br label %bb.f
 
 _RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i: ; preds = %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i, %bb.e, %.split.i.i
   invoke void @_RNvNtCskKLDkoKarTP_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.cv, i64 noundef %i.cn, i64 noundef 0, i64 noundef %i.cw, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @76) #22
@@ -237,20 +249,10 @@ _RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB
 .noexc:                                           ; preds = %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.thread.i
   unreachable
 
-_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread: ; preds = %.split.i.i, %bb.e
-  %.sroa.5.0.i.ph = phi i64 [ %i.cw, %bb.e ], [ %i.cn, %.split.i.i ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.cv) ]
-  br label %bb.f
-
-_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit: ; preds = %bb.b
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.cv) ]
-  %spec.select.i = tail call i64 @llvm.umax.i64(i64 %i.cn, i64 1)
-  %spec.select = select i1 %i.co, ptr @77, ptr %i.cv
-  br label %bb.f
-
 bb.f:                                             ; preds = %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread
-  %spec.select.i215 = phi i64 [ %.sroa.5.0.i.ph, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread ], [ %spec.select.i, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit ]
-  %i.dc = phi ptr [ %i.cv, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread ], [ %spec.select, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit ] ; 59 uses
+  %spec.select.i215 = phi i64 [ %spec.select19.ph.i, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit ], [ %spec.select.i, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread ]
+  %i.dc = phi ptr [ %.ph.i, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit ], [ %spec.select25.i, %_RNvMNtNtCs577yCKf7gy3_4http3uri4pathNtB2_12PathAndQuery4path.exit.thread ] ; 60 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.dc) ]
   switch i64 %spec.select.i215, label %.thread310 [
     i64 21, label %bb.g
     i64 18, label %bb.k
@@ -653,7 +655,7 @@ bb.be:                                            ; preds = %bb.f
   %i.xk = icmp eq i32 %bcmp93, 0
   br i1 %i.xk, label %bb.bf, label %.thread310
 
-.thread310:                                       ; preds = %bb.f, %bb.ap, %bb.an, %bb.al, %bb.aj, %bb.ah, %bb.ar, %.critedge99, %.thread307.thread, %.critedge100.thread.thread.thread, %_RNvXs8_NtNtCskKLDkoKarTP_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i, %bb.a, %bb.k, %.critedge, %.thread307, %bb.bc, %bb.be
+.thread310:                                       ; preds = %bb.f, %bb.ap, %bb.an, %bb.al, %bb.aj, %bb.ah, %bb.ar, %.critedge99, %.thread307.thread, %.critedge100.thread.thread.thread, %bb.a, %bb.k, %.critedge, %.thread307, %bb.bc, %bb.be
   %i.xl = invoke fastcc noundef ptr @_RNvNtCsexYYUdYSQU6_5alloc5boxed14box_new_uninit(i64 noundef 1, i64 noundef 1)
           to label %bb.bg unwind label %.body     ; 2 uses
 

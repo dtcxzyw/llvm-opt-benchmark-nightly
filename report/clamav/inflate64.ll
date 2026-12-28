@@ -205,11 +205,13 @@ bb.ac:                                            ; preds = %bb.ab
   br label %.thread
 
 .thread:                                          ; preds = %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q
-  %.0211.lcssa.ph = phi i32 [ 12, %bb.aa ], [ 8, %bb.w ], [ 10, %bb.y ], [ 7, %bb.v ], [ 13, %bb.ab ], [ 6, %bb.u ], [ 11, %bb.z ], [ 5, %bb.t ], [ %spec.select363, %bb.ac ], [ 4, %bb.s ], [ 9, %bb.x ], [ 3, %bb.r ], [ 2, %bb.q ] ; 2 uses
+  %.0211.lcssa.ph = phi i32 [ 2, %bb.q ], [ 3, %bb.r ], [ 4, %bb.s ], [ 5, %bb.t ], [ 6, %bb.u ], [ 7, %bb.v ], [ 8, %bb.w ], [ 9, %bb.x ], [ 10, %bb.y ], [ 11, %bb.z ], [ 12, %bb.aa ], [ 13, %bb.ab ], [ %spec.select363, %bb.ac ] ; 2 uses
   %spec.select241341 = tail call i32 @llvm.umax.i32(i32 %spec.select, i32 %.0211.lcssa.ph)
   br label %bb.ae
 
 bb.ad:                                            ; preds = %bb.p
+  %.pre316 = zext i16 %i.bx to i32
+  %6 = sub nsw i32 2, %.pre316
   %spec.select241 = tail call i32 @llvm.umax.i32(i32 %spec.select, i32 1)
   %i.cy = icmp ugt i16 %i.bx, 2
   br i1 %i.cy, label %.loopexit, label %bb.ae
@@ -217,13 +219,12 @@ bb.ad:                                            ; preds = %bb.p
 bb.ae:                                            ; preds = %.thread, %bb.ad
   %spec.select241343 = phi i32 [ %spec.select241341, %.thread ], [ %spec.select241, %bb.ad ] ; 8 uses
   %.0211.lcssa342 = phi i32 [ %.0211.lcssa.ph, %.thread ], [ 1, %bb.ad ]
-  %6 = shl nuw nsw i16 %i.bx, 1
-  %7 = sub nuw nsw i16 4, %6
-  %8 = zext nneg i16 %7 to i32
+  %.pre-phi317347 = phi i32 [ 2, %.thread ], [ %6, %bb.ad ]
+  %7 = shl nuw nsw i32 %.pre-phi317347, 1
   %i.cz = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.da = load i16, ptr %i.cz, align 4, !tbaa !27 ; 2 uses
   %i.db = zext i16 %i.da to i32
-  %i.dc = sub nsw i32 %8, %i.db                   ; 2 uses
+  %i.dc = sub nsw i32 %7, %i.db                   ; 2 uses
   %i.dd = icmp slt i32 %i.dc, 0
   br i1 %i.dd, label %.loopexit, label %bb.af
 
