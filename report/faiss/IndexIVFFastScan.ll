@@ -205,12 +205,14 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN5faiss1
 
 bb.e:                                             ; preds = %bb.d
   %i.ae = zext i8 %i.ad to i64                    ; 3 uses
-  %i.af = load i64, ptr %i.v, align 8, !tbaa !107 ; 3 uses
+  %i.af = load i64, ptr %i.v, align 8, !tbaa !107 ; 2 uses
   %i.ag = trunc i64 %i.af to i32
   %i.ah = and i64 %.sroa.8.042, 7                 ; 3 uses
   %i.ai = trunc nuw nsw i64 %i.ah to i32
   %i.aj = sub nuw nsw i32 8, %i.ai                ; 2 uses
   %.not.i = icmp slt i32 %i.aj, %i.ag
+  %sext = shl i64 %i.af, 32
+  %4 = ashr exact i64 %sext, 32
   br i1 %.not.i, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -221,8 +223,6 @@ bb.f:                                             ; preds = %bb.e
   %i.ao = trunc i64 %i.ak to i8
   %i.ap = or i8 %i.an, %i.ao
   store i8 %i.ap, ptr %i.am, align 1, !tbaa !35
-  %sext = shl i64 %i.af, 32
-  %4 = ashr exact i64 %sext, 32
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.g:                                             ; preds = %bb.e
@@ -233,7 +233,6 @@ bb.g:                                             ; preds = %bb.e
   %i.au = trunc i64 %i.ar to i8
   %i.av = or i8 %i.at, %i.au
   store i8 %i.av, ptr %i.as, align 1, !tbaa !35
-  %5 = and i64 %i.af, 4294967295                  ; 2 uses
   %i.aw = zext nneg i32 %i.aj to i64
   %i.ax = lshr i64 %i.ae, %i.aw                   ; 2 uses
   %.not1617.i = icmp eq i64 %i.ax, 0
@@ -248,8 +247,7 @@ bb.g:                                             ; preds = %bb.e
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit, !llvm.loop !2
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i, %bb.f, %bb.g
-  %.pn = phi i64 [ %5, %bb.g ], [ %5, %.lr.ph.i ], [ %4, %bb.f ]
-  %.sroa.8.1 = add i64 %.pn, %.sroa.8.042
+  %.sroa.8.1 = add i64 %4, %.sroa.8.042
   %i.bc = add nuw i64 %.043, 1                    ; 2 uses
   %i.bd = load i64, ptr %i.r, align 8, !tbaa !81
   %i.be = icmp ult i64 %i.bc, %i.bd
@@ -652,12 +650,14 @@ _ZN5faiss13InvertedLists11ScopedCodesD2Ev.exit:   ; preds = %_ZN5faiss13Inverted
 
 bb.j:                                             ; preds = %.lr.ph
   %i.bo = zext i8 %i.bn to i64                    ; 3 uses
-  %i.bp = load i64, ptr %i.r, align 8, !tbaa !107 ; 3 uses
+  %i.bp = load i64, ptr %i.r, align 8, !tbaa !107 ; 2 uses
   %i.bq = trunc i64 %i.bp to i32
   %i.br = and i64 %.sroa.7.047, 7                 ; 3 uses
   %i.bs = trunc nuw nsw i64 %i.br to i32
   %i.bt = sub nuw nsw i32 8, %i.bs                ; 2 uses
   %.not.i = icmp slt i32 %i.bt, %i.bq
+  %sext = shl i64 %i.bp, 32
+  %3 = ashr exact i64 %sext, 32
   br i1 %.not.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -668,8 +668,6 @@ bb.k:                                             ; preds = %bb.j
   %i.by = trunc i64 %i.bu to i8
   %i.bz = or i8 %i.bx, %i.by
   store i8 %i.bz, ptr %i.bw, align 1, !tbaa !35
-  %sext = shl i64 %i.bp, 32
-  %3 = ashr exact i64 %sext, 32
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -680,7 +678,6 @@ bb.l:                                             ; preds = %bb.j
   %i.ce = trunc i64 %i.cb to i8
   %i.cf = or i8 %i.cd, %i.ce
   store i8 %i.cf, ptr %i.cc, align 1, !tbaa !35
-  %4 = and i64 %i.bp, 4294967295                  ; 2 uses
   %i.cg = zext nneg i32 %i.bt to i64
   %i.ch = lshr i64 %i.bo, %i.cg                   ; 2 uses
   %.not1617.i = icmp eq i64 %i.ch, 0
@@ -695,8 +692,7 @@ bb.l:                                             ; preds = %bb.j
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit, !llvm.loop !2
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i, %bb.k, %bb.l
-  %.pn = phi i64 [ %4, %bb.l ], [ %4, %.lr.ph.i ], [ %3, %bb.k ]
-  %.sroa.7.1 = add i64 %.pn, %.sroa.7.047
+  %.sroa.7.1 = add i64 %3, %.sroa.7.047
   %i.cm = add nuw i64 %.048, 1                    ; 2 uses
   %i.cn = load i64, ptr %i.o, align 8, !tbaa !81
   %i.co = icmp ult i64 %i.cm, %i.cn

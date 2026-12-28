@@ -205,11 +205,11 @@ bb.dn:                                            ; preds = %bb.dm
   %i.ajh = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ajg, ptr noundef nonnull @.str.67, i32 noundef %i.wc) #28 ; 0 uses
   %i.aji = load i8, ptr @_ZZ9gmx_covariPPcE4bRef, align 1, !tbaa !130, !range !131, !noundef !132
   %i.ajj = trunc nuw i8 %i.aji to i1
-  %.pre1067 = load i32, ptr %i.l, align 4, !tbaa !10 ; 3 uses
+  %.pre1067 = load i32, ptr %i.l, align 4, !tbaa !10 ; 2 uses
+  %42 = sext i32 %.pre1067 to i64                 ; 2 uses
   br i1 %i.ajj, label %bb.do, label %.loopexit861
 
 bb.do:                                            ; preds = %bb.dn
-  %42 = sext i32 %.pre1067 to i64
   %i.ajk = invoke noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.68, ptr noundef nonnull @.str.50, i32 noundef 435, i64 noundef range(i64 -2147483648, 2147483648) %42, i64 noundef 12)
           to label %_ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 8 uses
 
@@ -302,7 +302,6 @@ _ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582:    ; preds = %_ZL13gmx_snew_implI
   br i1 %niter1682.ncmp.3, label %.preheader860.preheader.loopexit.unr-lcssa, label %_ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582, !llvm.loop !69
 
 .loopexit861:                                     ; preds = %bb.dn
-  %.pre1069 = zext nneg i32 %.pre1067 to i64
   %i.alr = icmp sgt i32 %.pre1067, 0
   br i1 %i.alr, label %.preheader860.preheader, label %.preheader858
 
@@ -343,7 +342,7 @@ _ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582.epil: ; preds = %_ZL13gmx_snew_imp
 
 .preheader860.preheader:                          ; preds = %.preheader860.preheader.loopexit.unr-lcssa, %_ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582.epil, %.loopexit861
   %.01267 = phi ptr [ %i.ob, %.loopexit861 ], [ %i.ajk, %_ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582.epil ], [ %i.ajk, %.preheader860.preheader.loopexit.unr-lcssa ]
-  %.pre-phi10701265 = phi i64 [ %.pre1069, %.loopexit861 ], [ %i.ajm, %_ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582.epil ], [ %i.ajm, %.preheader860.preheader.loopexit.unr-lcssa ] ; 19 uses
+  %.pre-phi10701265 = phi i64 [ %42, %.loopexit861 ], [ %i.ajm, %_ZL13gmx_snew_implIA3_fEvPKcS2_iRPT_m.exit582.epil ], [ %i.ajm, %.preheader860.preheader.loopexit.unr-lcssa ] ; 19 uses
   %.pn1285 = uitofp nneg i32 %i.wc to double
   %.in = fdiv nnan double 1.000000e+00, %.pn1285
   %i.amh = fptrunc double %.in to float           ; 30 uses

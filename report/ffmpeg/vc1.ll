@@ -205,7 +205,7 @@ bb.en:                                            ; preds = %bb.eg
   %i.aqr = and i32 %i.aqj, 7
   %i.aqs = shl i32 %i.aqq, %i.aqr
   %i.aqt = sub nsw i32 30, %i.aql
-  %i.aqu = lshr i32 %i.aqs, %i.aqt                ; 3 uses
+  %i.aqu = lshr i32 %i.aqs, %i.aqt                ; 2 uses
   %i.aqv = add i32 %i.aqj, 2
   %i.aqw = add i32 %i.aqv, %i.aql
   %i.aqx = tail call i32 @llvm.umin.i32(i32 %i.apy, i32 %i.aqw) ; 4 uses
@@ -213,12 +213,10 @@ bb.en:                                            ; preds = %bb.eg
   %i.aqy = getelementptr inbounds nuw i8, ptr %0, i64 10028
   store i32 %i.aqu, ptr %i.aqy, align 4, !tbaa !252
   %.not855 = icmp eq i32 %i.aql, 0
-  %2 = zext nneg i32 %i.aqu to i64
-  %3 = getelementptr inbounds nuw [8 x i8], ptr @ff_vc1_1ref_mvdata_vlc, i64 %2
   %i.aqz = sext i32 %i.aqu to i64
-  %4 = getelementptr inbounds [8 x i8], ptr @ff_vc1_2ref_mvdata_vlc, i64 %i.aqz
-  %.sink1010.in = select i1 %.not855, ptr %3, ptr %4
-  %.sink1010 = load ptr, ptr %.sink1010.in, align 8, !tbaa !135
+  %ff_vc1_1ref_mvdata_vlc.ff_vc1_2ref_mvdata_vlc = select i1 %.not855, ptr @ff_vc1_1ref_mvdata_vlc, ptr @ff_vc1_2ref_mvdata_vlc
+  %2 = getelementptr inbounds [8 x i8], ptr %ff_vc1_1ref_mvdata_vlc.ff_vc1_2ref_mvdata_vlc, i64 %i.aqz
+  %.sink1010 = load ptr, ptr %2, align 8, !tbaa !135
   %i.ara = getelementptr inbounds nuw i8, ptr %0, i64 9776
   store ptr %.sink1010, ptr %i.ara, align 16, !tbaa !253
   %i.arb = lshr i32 %i.aqx, 3

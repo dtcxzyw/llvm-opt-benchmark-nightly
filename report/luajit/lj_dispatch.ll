@@ -205,12 +205,12 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.g
   %i.ak = icmp sgt i32 %1, 0
+  %3 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.ak, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !47
-  %3 = zext nneg i32 %1 to i64
   %i.an = getelementptr [8 x i8], ptr %i.am, i64 %3
   %i.ao = getelementptr i8, ptr %i.an, i64 -8
   br label %bb.o
@@ -218,8 +218,7 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.k
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !49
-  %4 = sext i32 %1 to i64
-  %i.ar = getelementptr inbounds [8 x i8], ptr %i.aq, i64 %4
+  %i.ar = getelementptr inbounds [8 x i8], ptr %i.aq, i64 %3
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.i, %bb.j
@@ -324,21 +323,20 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %bb.ad
   %i.bu = icmp sgt i32 %1, 0
+  %4 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.bu, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !47
-  %5 = zext nneg i32 %1 to i64
-  %i.bx = getelementptr [8 x i8], ptr %i.bw, i64 %5
+  %i.bx = getelementptr [8 x i8], ptr %i.bw, i64 %4
   %i.by = getelementptr i8, ptr %i.bx, i64 -8
   br label %bb.ah
 
 bb.ag:                                            ; preds = %bb.ae
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !49
-  %6 = sext i32 %1 to i64
-  %i.cb = getelementptr inbounds [8 x i8], ptr %i.ca, i64 %6
+  %i.cb = getelementptr inbounds [8 x i8], ptr %i.ca, i64 %4
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af

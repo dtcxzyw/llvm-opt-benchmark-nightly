@@ -205,15 +205,15 @@ _ZNK10reflection6Schema10root_tableEv.exit:       ; preds = %_ZNK11flatbuffers5T
           to label %bb.f unwind label %bb.i
 
 bb.f:                                             ; preds = %_ZNK10reflection6Schema10root_tableEv.exit
-  %i.ap = load i32, ptr %i.f, align 8, !tbaa !56  ; 4 uses
+  %i.ap = load i32, ptr %i.f, align 8, !tbaa !56  ; 3 uses
   %i.aq = icmp sgt i32 %i.ap, 0
   %i.ar = load ptr, ptr %i.g, align 8, !tbaa !58, !nonnull !59, !align !60 ; 3 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !23
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.d ; 6 uses
+  %6 = sext i32 %i.ap to i64                      ; 2 uses
   br i1 %i.aq, label %bb.g, label %bb.k
 
 bb.g:                                             ; preds = %bb.f
-  %6 = zext nneg i32 %i.ap to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #20
   store i8 0, ptr %i.a, align 1, !tbaa !11
   invoke void @_ZNSt6vectorIhSaIhEE14_M_fill_insertEN9__gnu_cxx17__normal_iteratorIPhS1_EEmRKh(ptr noundef nonnull align 8 dereferenceable(24) %i.ar, ptr %i.at, i64 noundef %6, ptr noundef nonnull align 1 dereferenceable(1) %i.a)
@@ -235,8 +235,7 @@ bb.j:                                             ; preds = %bb.g
   br label %bb.q
 
 bb.k:                                             ; preds = %bb.f
-  %7 = sext i32 %i.ap to i64
-  %i.aw = getelementptr inbounds i8, ptr %i.at, i64 %7 ; 3 uses
+  %i.aw = getelementptr inbounds i8, ptr %i.at, i64 %6 ; 3 uses
   %i.ax = ptrtoint ptr %i.at to i64               ; 2 uses
   %.not.i.i26 = icmp eq i32 %i.ap, 0
   br i1 %.not.i.i26, label %_ZNSt6vectorIhSaIhEE5eraseEN9__gnu_cxx17__normal_iteratorIPKhS1_EES6_.exit, label %bb.l

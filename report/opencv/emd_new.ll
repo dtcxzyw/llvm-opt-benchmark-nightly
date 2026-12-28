@@ -204,7 +204,7 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i: ; pre
   br i1 %epil.iter.cmp.not, label %._crit_edge.i55.i, label %.lr.ph.i66.i.epil, !llvm.loop !81
 
 ._crit_edge.i55.i:                                ; preds = %._crit_edge.i55.i.loopexit.unr-lcssa, %.lr.ph.i66.i.epil, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread.i
-  %i.wq = phi i32 [ %.pre, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread.i ], [ %i.vf, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i ], [ %i.vf, %.lr.ph.i66.i.epil ], [ %i.vf, %._crit_edge.i55.i.loopexit.unr-lcssa ] ; 7 uses
+  %i.wq = phi i32 [ %.pre, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread.i ], [ %i.vf, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i ], [ %i.vf, %.lr.ph.i66.i.epil ], [ %i.vf, %._crit_edge.i55.i.loopexit.unr-lcssa ] ; 9 uses
   %i.wr = phi i1 [ false, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread.i ], [ false, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i ], [ true, %.lr.ph.i66.i.epil ], [ true, %._crit_edge.i55.i.loopexit.unr-lcssa ] ; 2 uses
   %i.ws = phi ptr [ %i.ru, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread.i ], [ %i.vm, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i ], [ %i.vm, %.lr.ph.i66.i.epil ], [ %i.vm, %._crit_edge.i55.i.loopexit.unr-lcssa ] ; 2 uses
   %i.wt = phi ptr [ %i.rt, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread.i ], [ %i.vl, %_ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i ], [ %i.vl, %.lr.ph.i66.i.epil ], [ %i.vl, %._crit_edge.i55.i.loopexit.unr-lcssa ] ; 9 uses
@@ -218,16 +218,16 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i: ; pre
   %i.xa = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 3 uses
   store ptr %i.wz, ptr %i.xa, align 8, !tbaa !175
   %i.xb = icmp sgt i32 %i.wq, 0
+  %42 = sext i32 %i.wq to i64                     ; 3 uses
   br i1 %i.xb, label %.lr.ph184.preheader.i.i, label %._crit_edge185.thread.i.i
 
 .lr.ph184.preheader.i.i:                          ; preds = %._crit_edge.i55.i
-  %wide.trip.count273.i.i = zext nneg i32 %i.wq to i64 ; 14 uses
-  %xtraiter657 = and i64 %wide.trip.count273.i.i, 3 ; 3 uses
+  %xtraiter657 = and i64 %42, 3
   %i.xc = icmp ult i32 %i.wq, 4
   br i1 %i.xc, label %.lr.ph184.i.i.epil.preheader, label %.lr.ph184.preheader.i.i.new
 
 .lr.ph184.preheader.i.i.new:                      ; preds = %.lr.ph184.preheader.i.i
-  %unroll_iter661 = and i64 %wide.trip.count273.i.i, 2147483644
+  %unroll_iter661 = and i64 %42, 2147483644
   br label %.lr.ph184.i.i
 
 .lr.ph184.i.i:                                    ; preds = %.lr.ph184.i.i, %.lr.ph184.preheader.i.i.new
@@ -262,18 +262,20 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i: ; pre
   br i1 %niter662.ncmp.3, label %._crit_edge185.i.i.unr-lcssa, label %.lr.ph184.i.i, !llvm.loop !82
 
 ._crit_edge185.i.i.unr-lcssa:                     ; preds = %.lr.ph184.i.i
-  %lcmp.mod659.not = icmp eq i64 %xtraiter657, 0
+  %43 = and i32 %i.wq, 3
+  %lcmp.mod659.not = icmp eq i32 %43, 0
   br i1 %lcmp.mod659.not, label %._crit_edge185.i.i, label %.lr.ph184.i.i.epil.preheader
 
 .lr.ph184.i.i.epil.preheader:                     ; preds = %._crit_edge185.i.i.unr-lcssa, %.lr.ph184.preheader.i.i
   %indvars.iv270.i.i.epil.init = phi i64 [ 0, %.lr.ph184.preheader.i.i ], [ %indvars.iv.next271.i.i.3, %._crit_edge185.i.i.unr-lcssa ]
-  %lcmp.mod660 = icmp ne i64 %xtraiter657, 0
+  %44 = and i32 %i.wq, 3
+  %lcmp.mod660 = icmp ne i32 %44, 0
   call void @llvm.assume(i1 %lcmp.mod660)
   br label %.lr.ph184.i.i.epil
 
 .lr.ph184.i.i.epil:                               ; preds = %.lr.ph184.i.i.epil, %.lr.ph184.i.i.epil.preheader
-  %indvars.iv270.i.i.epil = phi i64 [ %indvars.iv270.i.i.epil.init, %.lr.ph184.i.i.epil.preheader ], [ %indvars.iv.next271.i.i.epil, %.lr.ph184.i.i.epil ] ; 2 uses
-  %epil.iter658 = phi i64 [ 0, %.lr.ph184.i.i.epil.preheader ], [ %epil.iter658.next, %.lr.ph184.i.i.epil ]
+  %indvars.iv270.i.i.epil = phi i64 [ %indvars.iv.next271.i.i.epil, %.lr.ph184.i.i.epil ], [ %indvars.iv270.i.i.epil.init, %.lr.ph184.i.i.epil.preheader ] ; 2 uses
+  %epil.iter658 = phi i64 [ %epil.iter658.next, %.lr.ph184.i.i.epil ], [ 0, %.lr.ph184.i.i.epil.preheader ]
   %i.xs = getelementptr inbounds nuw [16 x i8], ptr %i.wz, i64 %indvars.iv270.i.i.epil ; 3 uses
   store float -1.000000e+20, ptr %i.xs, align 8, !tbaa !180
   %i.xt = getelementptr inbounds nuw i8, ptr %i.xs, i64 16
@@ -285,13 +287,13 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i: ; pre
   br i1 %epil.iter658.cmp.not, label %._crit_edge185.i.i, label %.lr.ph184.i.i.epil, !llvm.loop !83
 
 ._crit_edge185.i.i:                               ; preds = %.lr.ph184.i.i.epil, %._crit_edge185.i.i.unr-lcssa
-  %i.xv = getelementptr [16 x i8], ptr %i.wz, i64 %wide.trip.count273.i.i
+  %45 = zext nneg i32 %i.wq to i64                ; 12 uses
+  %i.xv = getelementptr [16 x i8], ptr %i.wz, i64 %45
   %i.xw = getelementptr i8, ptr %i.xv, i64 -8
   store ptr null, ptr %i.xw, align 8, !tbaa !175
   br i1 %i.wr, label %.preheader178.lr.ph.i.i, label %.preheader176.i.i.preheader
 
 ._crit_edge185.thread.i.i:                        ; preds = %._crit_edge.i55.i
-  %42 = sext i32 %i.wq to i64
   %i.xx = getelementptr [16 x i8], ptr %i.wz, i64 %42
   %i.xy = getelementptr i8, ptr %i.xx, i64 -8
   store ptr null, ptr %i.xy, align 8, !tbaa !175
@@ -300,9 +302,9 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i: ; pre
 .preheader178.lr.ph.i.i:                          ; preds = %._crit_edge185.i.i
   %.val171.us.i.i = load ptr, ptr %i.qa, align 8, !tbaa !177 ; 4 uses
   %wide.trip.count288.i.i = zext i32 %i.wv to i64 ; 3 uses
-  %xtraiter663 = and i64 %wide.trip.count273.i.i, 1
+  %xtraiter663 = and i64 %45, 1
   %i.xz = icmp eq i32 %i.wq, 1
-  %unroll_iter668 = and i64 %wide.trip.count273.i.i, 2147483646
+  %unroll_iter668 = and i64 %45, 2147483646
   %lcmp.mod665.not = icmp eq i64 %xtraiter663, 0
   %lcmp.mod667 = trunc i32 %i.wq to i1
   br label %.preheader178.us.i.i
@@ -320,7 +322,7 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.i: ; pre
 
 .preheader178.us.i.i:                             ; preds = %._crit_edge190.us.i.i, %.preheader178.lr.ph.i.i
   %indvars.iv285.i.i = phi i64 [ %indvars.iv.next286.i.i, %._crit_edge190.us.i.i ], [ 0, %.preheader178.lr.ph.i.i ] ; 3 uses
-  %i.yc = mul nuw nsw i64 %indvars.iv285.i.i, %wide.trip.count273.i.i
+  %i.yc = mul nuw nsw i64 %indvars.iv285.i.i, %45
   %i.yd = getelementptr inbounds nuw [4 x i8], ptr %.val171.us.i.i, i64 %i.yc ; 3 uses
   br i1 %i.xz, label %.epil.preheader, label %.preheader178.us.i.i.new
 
@@ -411,10 +413,10 @@ bb.dt:                                            ; preds = %.epil.preheader
 
 .preheader177.i.i:                                ; preds = %._crit_edge190.us.i.i
   %i.ze = load ptr, ptr %i.pv, align 8, !tbaa !181 ; 4 uses
-  %i.zf = shl nuw nsw i64 %wide.trip.count273.i.i, 4
+  %i.zf = shl nuw nsw i64 %45, 4
   %i.zg = getelementptr i8, ptr %i.wz, i64 %i.zf
   %scevgep565 = getelementptr i8, ptr %i.zg, i64 -12
-  %i.zh = mul nuw nsw i64 %wide.trip.count273.i.i, %wide.trip.count288.i.i
+  %i.zh = mul nuw nsw i64 %45, %wide.trip.count288.i.i
   %i.zi = shl i64 %i.zh, 2                        ; 2 uses
   %scevgep566 = getelementptr i8, ptr %.val171.us.i.i, i64 %i.zi
   %scevgep567 = getelementptr i8, ptr %i.ze, i64 %i.zi ; 2 uses
@@ -426,18 +428,18 @@ bb.dt:                                            ; preds = %.epil.preheader
   %bound1575 = icmp ult ptr %i.wz, %scevgep567
   %found.conflict576 = and i1 %bound0574, %bound1575
   %conflict.rdx = or i1 %found.conflict573, %found.conflict576
-  %i.zj = and i64 %wide.trip.count273.i.i, 7      ; 2 uses
+  %i.zj = and i64 %45, 7                          ; 2 uses
   %i.zk = icmp eq i64 %i.zj, 0
   %i.zl = select i1 %i.zk, i64 8, i64 %i.zj
-  %n.vec578 = sub nsw i64 %wide.trip.count273.i.i, %i.zl ; 2 uses
-  %i.zm = add nsw i64 %wide.trip.count273.i.i, -1
+  %n.vec578 = sub nsw i64 %45, %i.zl              ; 2 uses
+  %i.zm = add nsw i64 %45, -1
   br label %.lr.ph195.i.i
 
 .lr.ph195.i.i:                                    ; preds = %._crit_edge196.i.i, %.preheader177.i.i
   %indvars.iv295.i.i = phi i64 [ 0, %.preheader177.i.i ], [ %indvars.iv.next296.i.i, %._crit_edge196.i.i ] ; 3 uses
   %i.zn = getelementptr inbounds nuw [16 x i8], ptr %i.wt, i64 %indvars.iv295.i.i
   %i.zo = load float, ptr %i.zn, align 8, !tbaa !180 ; 4 uses
-  %i.zp = mul nuw nsw i64 %indvars.iv295.i.i, %wide.trip.count273.i.i ; 2 uses
+  %i.zp = mul nuw nsw i64 %indvars.iv295.i.i, %45 ; 2 uses
   %i.zq = getelementptr inbounds nuw [4 x i8], ptr %i.ze, i64 %i.zp ; 4 uses
   %i.zr = getelementptr inbounds nuw [4 x i8], ptr %.val171.us.i.i, i64 %i.zp ; 4 uses
   %brmerge746 = select i1 %min.iters.check569, i1 true, i1 %conflict.rdx
@@ -499,7 +501,7 @@ vector.body581:                                   ; preds = %vector.body581, %ve
 
 scalar.ph568.preheader:                           ; preds = %vector.body581, %.lr.ph195.i.i
   %indvars.iv290.i.i.ph = phi i64 [ 0, %.lr.ph195.i.i ], [ %n.vec578, %vector.body581 ] ; 7 uses
-  %i.abg = sub nsw i64 %wide.trip.count273.i.i, %indvars.iv290.i.i.ph
+  %i.abg = sub nsw i64 %45, %indvars.iv290.i.i.ph
   %xtraiter670 = and i64 %i.abg, 1
   %lcmp.mod671.not = icmp eq i64 %xtraiter670, 0
   br i1 %lcmp.mod671.not, label %scalar.ph568.prol.loopexit, label %scalar.ph568.prol
@@ -541,7 +543,7 @@ scalar.ph568:                                     ; preds = %scalar.ph568.prol.l
   %i.acc = getelementptr inbounds nuw [4 x i8], ptr %i.zq, i64 %indvars.iv.next291.i.i
   store float %i.acb, ptr %i.acc, align 4, !tbaa !21
   %indvars.iv.next291.i.i.1 = add nuw nsw i64 %indvars.iv290.i.i, 2 ; 2 uses
-  %exitcond294.not.i.i.1 = icmp eq i64 %indvars.iv.next291.i.i.1, %wide.trip.count273.i.i
+  %exitcond294.not.i.i.1 = icmp eq i64 %indvars.iv.next291.i.i.1, %45
   br i1 %exitcond294.not.i.i.1, label %._crit_edge196.i.i, label %scalar.ph568, !llvm.loop !91
 
 ._crit_edge196.i.i:                               ; preds = %scalar.ph568, %scalar.ph568.prol.loopexit

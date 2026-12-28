@@ -205,15 +205,15 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.ce = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %i.cf = load i32, ptr %i.ce, align 8, !tbaa !93 ; 3 uses
+  %i.cf = load i32, ptr %i.ce, align 8, !tbaa !93 ; 2 uses
   %i.cg = icmp sgt i32 %i.cf, 50
+  %8 = sext i32 %i.cf to i64
+  %9 = shl nsw i64 %8, 3                          ; 3 uses
+  %10 = add nsw i64 %9, 5120                      ; 2 uses
   br i1 %i.cg, label %bb.h, label %bb.j
 
 bb.h:                                             ; preds = %bb.g
   store i32 0, ptr %i.j, align 4, !tbaa !35
-  %8 = zext nneg i32 %i.cf to i64
-  %9 = shl nuw nsw i64 %8, 3                      ; 2 uses
-  %10 = add nuw nsw i64 %9, 5120
   %i.ch = tail call noalias ptr @malloc(i64 noundef %10) #28 ; 4 uses
   store ptr %i.ch, ptr %i.k, align 8, !tbaa !103
   %i.ci = icmp eq ptr %i.ch, null
@@ -228,12 +228,9 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.g
   store i32 1, ptr %i.j, align 4, !tbaa !35
-  %11 = sext i32 %i.cf to i64
-  %12 = shl nsw i64 %11, 3                        ; 2 uses
-  %13 = add nsw i64 %12, 5120
-  %i.cl = alloca i8, i64 %13, align 16            ; 3 uses
+  %i.cl = alloca i8, i64 %10, align 16            ; 3 uses
   store ptr %i.cl, ptr %i.k, align 8, !tbaa !103
-  %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 %12 ; 4 uses
+  %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 %9 ; 4 uses
   store ptr %i.cm, ptr %i.l, align 8, !tbaa !104
   store ptr %i.cm, ptr %i.m, align 8, !tbaa !104
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 5120

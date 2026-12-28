@@ -204,20 +204,16 @@ bb.a:
   %i.b = alloca i32, align 4                      ; 4 uses
   %i.c = tail call i64 @rb_ary_new() #9           ; 3 uses
   %i.d = icmp sgt i32 %0, 0
-  br i1 %i.d, label %.lr.ph.preheader, label %._crit_edge.thread
+  %3 = sext i32 %0 to i64                         ; 2 uses
+  br i1 %i.d, label %.lr.ph, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.a
-  %3 = sext i32 %0 to i64
   %i.e = shl nsw i64 %3, 2
   %i.f = tail call i64 @rb_str_buf_new(i64 noundef %i.e) #9
   br label %._crit_edge27
 
-.lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %0 to i64
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.b
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.b ] ; 2 uses
+.lr.ph:                                           ; preds = %bb.a, %bb.b
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv
   %i.h = load i64, ptr %i.g, align 8, !tbaa !91   ; 4 uses
   %i.i = icmp eq i64 %i.h, 0
@@ -241,7 +237,7 @@ rbimpl_RB_TYPE_P_fastpath.exit.thread:            ; preds = %.lr.ph, %rbimpl_RB_
 bb.b:                                             ; preds = %rbimpl_RB_TYPE_P_fastpath.exit
   %i.r = tail call i64 @rb_ary_push(i64 noundef %i.c, i64 noundef %i.h) #9 ; 0 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %3
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !178
 
 ._crit_edge:                                      ; preds = %bb.b

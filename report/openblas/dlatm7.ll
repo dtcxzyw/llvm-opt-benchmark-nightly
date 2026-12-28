@@ -204,7 +204,7 @@ vec.epilog.middle.block338:                       ; preds = %vec.epilog.vector.b
   br label %.loopexit167
 
 bb.m:                                             ; preds = %bb.k
-  %i.ce = load i32, ptr %7, align 4, !tbaa !26    ; 8 uses
+  %i.ce = load i32, ptr %7, align 4, !tbaa !26    ; 7 uses
   %.not154.not180 = icmp sgt i32 %i.ce, 1
   br i1 %.not154.not180, label %iter.check298, label %._crit_edge184
 
@@ -278,14 +278,10 @@ vec.epilog.middle.block308:                       ; preds = %vec.epilog.vector.b
 
 ._crit_edge184:                                   ; preds = %.lr.ph183, %middle.block296, %vec.epilog.middle.block308, %bb.m
   %.not155.not185 = icmp slt i32 %i.ce, %i.c
-  br i1 %.not155.not185, label %.lr.ph188.preheader, label %._crit_edge184.._crit_edge189_crit_edge
-
-._crit_edge184.._crit_edge189_crit_edge:          ; preds = %._crit_edge184
-  %.pre = zext nneg i32 %i.ce to i64
-  br label %._crit_edge189
+  %9 = sext i32 %i.ce to i64                      ; 2 uses
+  br i1 %.not155.not185, label %.lr.ph188.preheader, label %._crit_edge189
 
 .lr.ph188.preheader:                              ; preds = %._crit_edge184
-  %9 = sext i32 %i.ce to i64                      ; 2 uses
   %i.cr = shl nsw i64 %9, 3
   %scevgep229 = getelementptr i8, ptr %5, i64 %i.cr
   %i.cs = xor i32 %i.ce, -1
@@ -296,11 +292,10 @@ vec.epilog.middle.block308:                       ; preds = %vec.epilog.vector.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %scevgep229, i8 0, i64 %i.cw, i1 false), !tbaa !28
   br label %._crit_edge189
 
-._crit_edge189:                                   ; preds = %._crit_edge184.._crit_edge189_crit_edge, %.lr.ph188.preheader
-  %.pre-phi = phi i64 [ %.pre, %._crit_edge184.._crit_edge189_crit_edge ], [ %9, %.lr.ph188.preheader ]
+._crit_edge189:                                   ; preds = %._crit_edge184, %.lr.ph188.preheader
   %i.cx = load double, ptr %1, align 8, !tbaa !28
   %i.cy = fdiv double 1.000000e+00, %i.cx
-  %i.cz = getelementptr inbounds [8 x i8], ptr %i.b, i64 %.pre-phi
+  %i.cz = getelementptr inbounds [8 x i8], ptr %i.b, i64 %9
   store double %i.cy, ptr %i.cz, align 8, !tbaa !28
   br label %.loopexit167
 

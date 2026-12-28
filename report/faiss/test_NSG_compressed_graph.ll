@@ -202,7 +202,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not90, label %.lr.ph._crit_edge, label %.lr.ph93
 
 .lr.ph:                                           ; preds = %_ZN5faiss15BitstringWriter5writeEmi.exit
-  %.sroa.10.1 = add i64 %.pn50, %.sroa.10.05492   ; 2 uses
+  %.sroa.10.1 = add i64 %.sroa.10.05492, %4       ; 2 uses
   %i.aw = load ptr, ptr %i.a, align 8, !tbaa !76
   %i.ax = mul i64 %.02156, %i.db
   %i.ay = getelementptr [4 x i8], ptr %i.aw, i64 %i.ax
@@ -264,11 +264,12 @@ bb.n:                                             ; preds = %.lr.ph._crit_edge
   %.sroa.10.05492 = phi i64 [ %.sroa.10.1, %.lr.ph ], [ 0, %.lr.ph.preheader ] ; 4 uses
   %.05591 = phi i64 [ %i.cz, %.lr.ph ], [ 0, %.lr.ph.preheader ]
   %i.cb = sext i32 %i.ca to i64                   ; 3 uses
-  %i.cc = load i32, ptr %i.k, align 4, !tbaa !83  ; 3 uses
+  %i.cc = load i32, ptr %i.k, align 4, !tbaa !83  ; 2 uses
   %i.cd = and i64 %.sroa.10.05492, 7              ; 3 uses
   %i.ce = trunc nuw nsw i64 %i.cd to i32
   %i.cf = sub nuw nsw i32 8, %i.ce                ; 2 uses
   %.not.i31 = icmp sgt i32 %i.cc, %i.cf
+  %4 = sext i32 %i.cc to i64
   br i1 %.not.i31, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph93
@@ -279,7 +280,6 @@ bb.o:                                             ; preds = %.lr.ph93
   %i.ck = trunc i64 %i.cg to i8
   %i.cl = or i8 %i.cj, %i.ck
   store i8 %i.cl, ptr %i.ci, align 1, !tbaa !44
-  %4 = sext i32 %i.cc to i64
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.p:                                             ; preds = %.lr.ph93
@@ -290,7 +290,6 @@ bb.p:                                             ; preds = %.lr.ph93
   %i.cq = trunc i64 %i.cn to i8
   %i.cr = or i8 %i.cp, %i.cq
   store i8 %i.cr, ptr %i.co, align 1, !tbaa !44
-  %5 = zext nneg i32 %i.cc to i64                 ; 2 uses
   %i.cs = zext nneg i32 %i.cf to i64
   %i.ct = lshr i64 %i.cb, %i.cs                   ; 2 uses
   %.not1617.i32 = icmp eq i64 %i.ct, 0
@@ -310,7 +309,6 @@ bb.p:                                             ; preds = %.lr.ph93
   br i1 %.not16.i37, label %_ZN5faiss15BitstringWriter5writeEmi.exit, label %.lr.ph.i33, !llvm.loop !147
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i33, %bb.o, %bb.p
-  %.pn50 = phi i64 [ %5, %bb.p ], [ %4, %bb.o ], [ %5, %.lr.ph.i33 ]
   %i.cz = add nuw i64 %.05591, 1                  ; 3 uses
   %i.da = load i32, ptr %i.h, align 8, !tbaa !77  ; 2 uses
   %i.db = sext i32 %i.da to i64                   ; 2 uses

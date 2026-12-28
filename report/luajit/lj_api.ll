@@ -204,12 +204,12 @@ bb.a:
 define dso_local void @lua_settop(ptr noundef %0, i32 noundef %1) local_unnamed_addr #1 {
 bb.a:
   %i.a = icmp sgt i32 %1, -1
+  %2 = sext i32 %1 to i64                         ; 3 uses
   br i1 %i.a, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !18   ; 2 uses
-  %2 = zext nneg i32 %1 to i64                    ; 2 uses
   %i.d = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %2 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 5 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !17   ; 3 uses
@@ -256,8 +256,7 @@ bb.f:                                             ; preds = %bb.b
 bb.g:                                             ; preds = %bb.a
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !17
-  %3 = sext i32 %1 to i64
-  %i.y = getelementptr [8 x i8], ptr %i.x, i64 %3
+  %i.y = getelementptr [8 x i8], ptr %i.x, i64 %2
   %i.z = getelementptr i8, ptr %i.y, i64 8
   store ptr %i.z, ptr %i.w, align 8, !tbaa !17
   br label %.loopexit
@@ -272,12 +271,12 @@ declare hidden void @lj_state_growstack(ptr noundef, i32 noundef) local_unnamed_
 define dso_local void @lua_remove(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #6 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
+  %2 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.a, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !18
-  %2 = zext nneg i32 %1 to i64
   %i.d = getelementptr [8 x i8], ptr %i.c, i64 %2
   %i.e = getelementptr i8, ptr %i.d, i64 -8       ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -295,8 +294,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !17   ; 2 uses
-  %3 = sext i32 %1 to i64
-  %i.o = getelementptr inbounds [8 x i8], ptr %i.n, i64 %3
+  %i.o = getelementptr inbounds [8 x i8], ptr %i.n, i64 %2
   br label %index2adr_stack.exit
 
 index2adr_stack.exit:                             ; preds = %bb.b, %bb.c, %bb.d
@@ -328,12 +326,12 @@ index2adr_stack.exit:                             ; preds = %bb.b, %bb.c, %bb.d
 define dso_local void @lua_insert(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #6 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
+  %2 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.a, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !18
-  %2 = zext nneg i32 %1 to i64
   %i.d = getelementptr [8 x i8], ptr %i.c, i64 %2
   %i.e = getelementptr i8, ptr %i.d, i64 -8       ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -351,8 +349,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !17   ; 2 uses
-  %3 = sext i32 %1 to i64
-  %i.o = getelementptr inbounds [8 x i8], ptr %i.n, i64 %3
+  %i.o = getelementptr inbounds [8 x i8], ptr %i.n, i64 %2
   br label %index2adr_stack.exit
 
 index2adr_stack.exit:                             ; preds = %bb.b, %bb.c, %bb.d
@@ -755,12 +752,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.h = icmp sgt i32 %3, 0
+  %4 = sext i32 %3 to i64                         ; 2 uses
   br i1 %i.h, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !18
-  %4 = zext nneg i32 %3 to i64
   %i.k = getelementptr [8 x i8], ptr %i.j, i64 %4
   %i.l = getelementptr i8, ptr %i.k, i64 -8       ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -773,8 +770,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !17   ; 2 uses
-  %5 = sext i32 %3 to i64
-  %i.s = getelementptr inbounds [8 x i8], ptr %i.r, i64 %5
+  %i.s = getelementptr inbounds [8 x i8], ptr %i.r, i64 %4
   br label %index2adr_stack.exit
 
 index2adr_stack.exit:                             ; preds = %bb.c, %bb.d
@@ -1177,10 +1173,10 @@ bb.c:                                             ; preds = %bb.b
   %i.g = icmp eq i8 %i.e, 0
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !17   ; 5 uses
+  %2 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.g, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %2 = zext nneg i32 %1 to i64
   %.neg.i = mul nsw i64 %2, -8
   %i.j = getelementptr inbounds i8, ptr %i.i, i64 %.neg.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 8
@@ -1203,8 +1199,7 @@ api_call_base.exit:                               ; preds = %.lr.ph.i, %bb.d
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  %3 = sext i32 %1 to i64
-  %i.q = sub nsw i64 0, %3
+  %i.q = sub nsw i64 0, %2
   %i.r = getelementptr inbounds [8 x i8], ptr %i.i, i64 %i.q
   br label %bb.f
 

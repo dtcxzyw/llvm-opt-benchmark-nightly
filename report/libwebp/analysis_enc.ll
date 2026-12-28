@@ -205,7 +205,7 @@ vector.ph116:                                     ; preds = %bb.h
   %i.dj = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 7 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dl = load i32, ptr %i.dk, align 8, !tbaa !57 ; 6 uses
-  %spec.select.i = call i32 @llvm.smin.i32(i32 %i.dl, i32 4) ; 7 uses
+  %spec.select.i = call i32 @llvm.smin.i32(i32 %i.dl, i32 4) ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
@@ -286,10 +286,10 @@ bb.i:                                             ; preds = %.lr.ph.i
   %.0103.lcssa197.i = phi i32 [ %i.eb, %vector.early.exit ], [ %i.eb, %.critedge2.loopexit.split.loop.exit210.i ], [ %i.eb, %bb.i ], [ 256, %vector.body.interim.3 ] ; 6 uses
   %.1104.lcssa.i = phi i32 [ 255, %vector.early.exit ], [ %i.eh, %.critedge2.loopexit.split.loop.exit210.i ], [ %i.eb, %bb.i ], [ 255, %vector.body.interim.3 ] ; 5 uses
   %i.ei = icmp sgt i32 %i.dl, 0
+  %3 = sext i32 %spec.select.i to i64             ; 4 uses
   br i1 %i.ei, label %vector.body129, label %.preheader124.i
 
 vector.body129:                                   ; preds = %.critedge2.i
-  %wide.trip.count.i = zext nneg i32 %spec.select.i to i64
   %broadcast.splatinsert127 = insertelement <4 x i32> poison, i32 %.0103.lcssa197.i, i64 0
   %broadcast.splat128 = shufflevector <4 x i32> %broadcast.splatinsert127, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.ej = sub nsw i32 %.1104.lcssa.i, %.0103.lcssa197.i
@@ -298,7 +298,7 @@ vector.body129:                                   ; preds = %.critedge2.i
   %i.ek = shl nuw nsw i32 %spec.select.i, 1
   %broadcast.splatinsert123 = insertelement <4 x i32> poison, i32 %i.ek, i64 0
   %broadcast.splat124 = shufflevector <4 x i32> %broadcast.splatinsert123, <4 x i32> poison, <4 x i32> zeroinitializer
-  %trip.count.minus.1 = add nsw i64 %wide.trip.count.i, -1
+  %trip.count.minus.1 = add nsw i64 %3, -1
   %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %trip.count.minus.1, i64 0
   %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer
   %i.el = icmp uge <4 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3> ; 5 uses
@@ -553,7 +553,6 @@ bb.q:                                             ; preds = %.lr.ph146.i.us.3
 
 .preheader124.i:                                  ; preds = %.critedge2.i
   %.not138.i = icmp sgt i32 %.0103.lcssa197.i, %.1104.lcssa.i
-  %3 = sext i32 %spec.select.i to i64             ; 3 uses
   %i.iw = add nuw nsw i32 %.1104.lcssa.i, 1
   %wide.trip.count179.i = zext i32 %i.iw to i64
   br i1 %.not138.i, label %._crit_edge.thread.i, label %.lr.ph141.i.preheader

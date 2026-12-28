@@ -205,6 +205,8 @@ bb.a:
   %17 = alloca %"struct.std::array.147", align 16 ; 12 uses
   %18 = alloca %"struct.std::array.177", align 8  ; 25 uses
   %19 = alloca %"struct.std::array.177", align 8  ; 21 uses
+  %20 = sext i32 %0 to i64                        ; 5 uses
+  %21 = getelementptr inbounds nuw [224 x i8], ptr %1, i64 %20 ; 13 uses
   switch i32 %0, label %bb.fi [
     i32 25, label %bb.b
     i32 24, label %bb.b
@@ -213,8 +215,6 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
-  %20 = zext nneg i32 %0 to i64                   ; 5 uses
-  %21 = getelementptr inbounds nuw [224 x i8], ptr %1, i64 %20 ; 11 uses
   %i.o = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 2 uses
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !164  ; 8 uses
   %i.q = load ptr, ptr %21, align 8, !tbaa !164   ; 5 uses
@@ -617,10 +617,8 @@ bb.fh:                                            ; preds = %bb.fg
   br i1 %i.agn, label %.lr.ph138, label %.loopexit, !llvm.loop !409
 
 bb.fi:                                            ; preds = %bb.a
-  %22 = sext i32 %0 to i64
-  %23 = getelementptr inbounds nuw [224 x i8], ptr %1, i64 %22 ; 2 uses
-  %i.ago = load ptr, ptr %23, align 8, !tbaa !164 ; 4 uses
-  %i.agp = getelementptr inbounds nuw i8, ptr %23, i64 8
+  %i.ago = load ptr, ptr %21, align 8, !tbaa !164 ; 4 uses
+  %i.agp = getelementptr inbounds nuw i8, ptr %21, i64 8
   %i.agq = load ptr, ptr %i.agp, align 8, !tbaa !164 ; 4 uses
   %i.agr = ptrtoint ptr %i.agq to i64             ; 2 uses
   %i.ags = ptrtoint ptr %i.ago to i64

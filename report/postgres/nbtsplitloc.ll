@@ -204,22 +204,19 @@ bb.as:                                            ; preds = %bb.ar
 
 bb.at:                                            ; preds = %bb.as, %bb.ar
   %.036.i.ph424 = phi i32 [ %i.os, %bb.ar ], [ %i.ox, %bb.as ]
-  br i1 %i.id, label %.lr.ph.split.us.i214.preheader, label %.._crit_edge_crit_edge.i210
+  %.pre.i211 = sext i32 %.sroa.117.2 to i64       ; 4 uses
+  br i1 %i.id, label %.lr.ph.split.us.i214.preheader, label %_bt_deltasortsplits.exit218
 
 .lr.ph.split.us.i214.preheader:                   ; preds = %bb.at
-  %6 = zext nneg i32 %.sroa.117.2 to i64          ; 4 uses
   %min.iters.check562 = icmp ult i32 %.sroa.117.2, 5
-  br i1 %min.iters.check562, label %.lr.ph.split.us.i214.preheader570, label %vector.ph563
-
-.lr.ph.split.us.i214.preheader570:                ; preds = %vector.body565, %.lr.ph.split.us.i214.preheader
-  %indvars.iv25.i215.ph = phi i64 [ 0, %.lr.ph.split.us.i214.preheader ], [ %n.vec564, %vector.body565 ]
-  br label %.lr.ph.split.us.i214
+  br i1 %min.iters.check562, label %.._crit_edge_crit_edge.i210, label %vector.ph563
 
 vector.ph563:                                     ; preds = %.lr.ph.split.us.i214.preheader
-  %i.oy = and i64 %6, 3                           ; 2 uses
-  %i.oz = icmp eq i64 %i.oy, 0
+  %i.oy = and i64 %.pre.i211, 3
+  %6 = and i32 %.sroa.117.2, 3
+  %i.oz = icmp eq i32 %6, 0
   %i.pa = select i1 %i.oz, i64 4, i64 %i.oy
-  %n.vec564 = sub nsw i64 %6, %i.pa               ; 2 uses
+  %n.vec564 = sub nsw i64 %.pre.i211, %i.pa       ; 2 uses
   br label %vector.body565
 
 vector.body565:                                   ; preds = %vector.body565, %vector.ph563
@@ -271,14 +268,14 @@ vector.body565:                                   ; preds = %vector.body565, %ve
   store i16 %i.qp, ptr %i.ph, align 2
   %index.next567 = add nuw i64 %index566, 4       ; 2 uses
   %i.qq = icmp eq i64 %index.next567, %n.vec564
-  br i1 %i.qq, label %.lr.ph.split.us.i214.preheader570, label %vector.body565, !llvm.loop !11
+  br i1 %i.qq, label %.._crit_edge_crit_edge.i210, label %vector.body565, !llvm.loop !11
 
-.._crit_edge_crit_edge.i210:                      ; preds = %bb.at
-  %.pre.i211 = sext i32 %.sroa.117.2 to i64
-  br label %_bt_deltasortsplits.exit218
+.._crit_edge_crit_edge.i210:                      ; preds = %vector.body565, %.lr.ph.split.us.i214.preheader
+  %indvars.iv25.i215.ph = phi i64 [ 0, %.lr.ph.split.us.i214.preheader ], [ %n.vec564, %vector.body565 ]
+  br label %.lr.ph.split.us.i214
 
-.lr.ph.split.us.i214:                             ; preds = %.lr.ph.split.us.i214.preheader570, %.lr.ph.split.us.i214
-  %indvars.iv25.i215 = phi i64 [ %indvars.iv.next26.i217, %.lr.ph.split.us.i214 ], [ %indvars.iv25.i215.ph, %.lr.ph.split.us.i214.preheader570 ] ; 2 uses
+.lr.ph.split.us.i214:                             ; preds = %.._crit_edge_crit_edge.i210, %.lr.ph.split.us.i214
+  %indvars.iv25.i215 = phi i64 [ %indvars.iv.next26.i217, %.lr.ph.split.us.i214 ], [ %indvars.iv25.i215.ph, %.._crit_edge_crit_edge.i210 ] ; 2 uses
   %i.qr = getelementptr inbounds nuw [10 x i8], ptr %i.am, i64 %indvars.iv25.i215 ; 2 uses
   %i.qs = getelementptr inbounds nuw i8, ptr %i.qr, i64 2
   %i.qt = load <2 x i16>, ptr %i.qs, align 2
@@ -291,12 +288,11 @@ vector.body565:                                   ; preds = %vector.body565, %ve
   %spec.select.us.i216 = tail call i16 @llvm.abs.i16(i16 %i.qz, i1 false)
   store i16 %spec.select.us.i216, ptr %i.qr, align 2
   %indvars.iv.next26.i217 = add nuw nsw i64 %indvars.iv25.i215, 1 ; 2 uses
-  %exitcond513.not = icmp eq i64 %indvars.iv.next26.i217, %6
+  %exitcond513.not = icmp eq i64 %indvars.iv.next26.i217, %.pre.i211
   br i1 %exitcond513.not, label %_bt_deltasortsplits.exit218, label %.lr.ph.split.us.i214, !llvm.loop !12
 
-_bt_deltasortsplits.exit218:                      ; preds = %.lr.ph.split.us.i214, %.._crit_edge_crit_edge.i210
-  %.pre-phi.i212 = phi i64 [ %.pre.i211, %.._crit_edge_crit_edge.i210 ], [ %6, %.lr.ph.split.us.i214 ]
-  tail call void @pg_qsort(ptr noundef nonnull %i.am, i64 noundef %.pre-phi.i212, i64 noundef 10, ptr noundef nonnull @_bt_splitcmp) #7
+_bt_deltasortsplits.exit218:                      ; preds = %.lr.ph.split.us.i214, %bb.at
+  tail call void @pg_qsort(ptr noundef nonnull %i.am, i64 noundef %.pre.i211, i64 noundef 10, ptr noundef nonnull @_bt_splitcmp) #7
   br label %_bt_strategy.exit
 
 _bt_strategy.exit:                                ; preds = %_bt_split_firstright.exit.i, %bb.as, %_bt_split_firstright.exit56.i, %_bt_deltasortsplits.exit218

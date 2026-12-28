@@ -205,13 +205,13 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.q
   store i8 %i.yk, ptr %i.yi, align 16, !tbaa !42
-  %i.yl = add i32 %3, -1                          ; 4 uses
+  %i.yl = add i32 %3, -1                          ; 3 uses
   %i.ym = icmp sgt i32 %3, 2
+  %6 = sext i32 %i.yl to i64                      ; 3 uses
   br i1 %i.ym, label %.lr.ph.preheader.i212, label %filter_bilin32.exit226
 
 .lr.ph.preheader.i212:                            ; preds = %bb.r
-  %wide.trip.count.i213 = zext nneg i32 %i.yl to i64
-  %i.yn = add nsw i64 %wide.trip.count.i213, -1   ; 3 uses
+  %i.yn = add nsw i64 %6, -1                      ; 3 uses
   %xtraiter966 = and i64 %i.yn, 1
   %i.yo = icmp eq i32 %i.yl, 2
   br i1 %i.yo, label %.lr.ph.i214.epil.preheader, label %.lr.ph.preheader.i212.new
@@ -462,7 +462,6 @@ filter_bilin32.exit226.thread:                    ; preds = %bb.q
   br label %.preheader.preheader
 
 filter_bilin32.exit226:                           ; preds = %bb.r
-  %6 = sext i32 %i.yl to i64                      ; 2 uses
   %i.afn = getelementptr inbounds i8, ptr %i.yj, i64 %6
   %i.afo = load i8, ptr %i.afn, align 1, !tbaa !42
   %i.afp = getelementptr inbounds i8, ptr %i.yi, i64 %6

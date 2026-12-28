@@ -202,20 +202,16 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.k, ptr noundef nonnull align 16 dereferenceable(24) @__const.node_distinct_coloring_internal2.center, i64 24, i1 false)
   call void @srand(i32 noundef %6) #14
-  %i.aq = mul nsw i32 %i.u, %4                    ; 5 uses
+  %i.aq = mul nsw i32 %i.u, %4                    ; 4 uses
   %i.ar = icmp sgt i32 %i.aq, 0
-  br i1 %i.ar, label %.lr.ph.preheader, label %._crit_edge
-
-.lr.ph.preheader:                                 ; preds = %bb.j
-  %wide.trip.count = zext nneg i32 %i.aq to i64
-  br label %.lr.ph
+  %13 = sext i32 %i.aq to i64                     ; 2 uses
+  br i1 %i.ar, label %.lr.ph, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.j
   %mul.ov.i = icmp slt i32 %i.aq, 0
   br i1 %mul.ov.i, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge
-  %13 = sext i32 %i.aq to i64
   %i.as = load ptr, ptr @stderr, align 8, !tbaa !13
   %i.at = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.as, ptr noundef nonnull @.str.8, i64 noundef range(i64 -2147483648, 2147483648) %13, i64 noundef 8) #16 ; 0 uses
   call fastcc void @graphviz_exit() #18
@@ -239,14 +235,14 @@ bb.m:                                             ; preds = %bb.l
 gv_calloc.exit:                                   ; preds = %bb.l
   br i1 %2, label %bb.n, label %gv_calloc.exit188
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 2 uses
+.lr.ph:                                           ; preds = %bb.j, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ 0, %bb.j ] ; 2 uses
   %i.bb = call double @drand() #14
   %i.bc = fmul double %i.bb, f0x3FE6666666666666
   %i.bd = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %indvars.iv
   store double %i.bc, ptr %i.bd, align 8, !tbaa !30
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %13
   br i1 %exitcond.not, label %._crit_edge.thread, label %.lr.ph, !llvm.loop !37
 
 ._crit_edge.thread:                               ; preds = %.lr.ph

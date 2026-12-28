@@ -205,22 +205,22 @@ bb.a:
 
 Abc_SclHashString.exit.i:                         ; preds = %.lr.ph.i.i, %bb.a
   %.0.lcssa.i.i = phi i32 [ 0, %bb.a ], [ %i.l, %.lr.ph.i.i ]
-  %i.q = urem i32 %.0.lcssa.i.i, %.fr12           ; 4 uses
+  %i.q = urem i32 %.0.lcssa.i.i, %.fr12           ; 3 uses
   %i.r = getelementptr i8, ptr %0, i64 112        ; 2 uses
   %i.s = icmp slt i32 %i.q, %.fr12
   br i1 %i.s, label %.lr.ph.i, label %Abc_SclHashLookup.exit.thread
 
 .lr.ph.i:                                         ; preds = %Abc_SclHashString.exit.i
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !32   ; 4 uses
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !32   ; 3 uses
   %i.v = icmp sgt i32 %.fr12, -1
+  %2 = sext i32 %i.q to i64                       ; 5 uses
+  %3 = getelementptr inbounds [4 x i8], ptr %i.u, i64 %2
+  %4 = load i32, ptr %3, align 4, !tbaa !30       ; 3 uses
+  %5 = icmp eq i32 %4, -1                         ; 2 uses
   br i1 %i.v, label %.lr.ph.i.split.us, label %.lr.ph.i.split, !llvm.loop !1
 
 .lr.ph.i.split.us:                                ; preds = %.lr.ph.i
-  %2 = zext nneg i32 %i.q to i64                  ; 3 uses
-  %3 = getelementptr inbounds nuw [4 x i8], ptr %i.u, i64 %2
-  %4 = load i32, ptr %3, align 4, !tbaa !30       ; 2 uses
-  %5 = icmp eq i32 %4, -1
   br i1 %5, label %Abc_SclHashLookup.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.i.split.us
@@ -253,15 +253,11 @@ bb.b:                                             ; preds = %.lr.ph19
   br i1 %i.al, label %Abc_SclHashLookup.exit, label %bb.b
 
 .lr.ph.i.split:                                   ; preds = %.lr.ph.i
-  %6 = sext i32 %i.q to i64                       ; 3 uses
-  %7 = getelementptr inbounds [4 x i8], ptr %i.u, i64 %6
-  %8 = load i32, ptr %7, align 4, !tbaa !30       ; 2 uses
-  %9 = icmp eq i32 %8, -1
-  br i1 %9, label %Abc_SclHashLookup.exit, label %bb.c
+  br i1 %5, label %Abc_SclHashLookup.exit, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph.i.split
   %.val.i = load ptr, ptr %i.r, align 8, !tbaa !33
-  %i.am = sext i32 %8 to i64
+  %i.am = sext i32 %4 to i64
   %i.an = getelementptr inbounds [8 x i8], ptr %.val.i, i64 %i.am
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !34
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !37
@@ -270,7 +266,7 @@ bb.c:                                             ; preds = %.lr.ph.i.split
   br i1 %.not.i, label %Abc_SclHashLookup.exit, label %Abc_SclHashLookup.exit.thread
 
 Abc_SclHashLookup.exit:                           ; preds = %.lr.ph19, %bb.b, %.lr.ph, %bb.c, %.lr.ph.i.split, %.lr.ph.i.split.us
-  %.us-phi = phi i64 [ %6, %.lr.ph.i.split ], [ %6, %bb.c ], [ %2, %.lr.ph.i.split.us ], [ %2, %.lr.ph ], [ %i.ai, %bb.b ], [ %i.ai, %.lr.ph19 ]
+  %.us-phi = phi i64 [ %2, %.lr.ph.i.split ], [ %2, %bb.c ], [ %2, %.lr.ph.i.split.us ], [ %2, %.lr.ph ], [ %i.ai, %bb.b ], [ %i.ai, %.lr.ph19 ]
   %i.ar = getelementptr inbounds [4 x i8], ptr %i.u, i64 %.us-phi
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !30
   br label %Abc_SclHashLookup.exit.thread

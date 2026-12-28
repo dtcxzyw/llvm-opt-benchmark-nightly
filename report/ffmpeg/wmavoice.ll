@@ -205,7 +205,11 @@ begin_hunk_0_@synth_superframe:bb.a
 bb.j:                                             ; preds = %._crit_edge.thread, %dequant_lsp10r.exit
   %i.wr = load i32, ptr %i.p, align 4, !tbaa !44  ; 5 uses
   %i.ws = icmp sgt i32 %i.wr, 0
-  br i1 %i.ws, label %.lr.ph203, label %._crit_edge.i.preheader
+  br i1 %i.ws, label %.lr.ph203, label %.preheader.thread
+
+.preheader.thread:                                ; preds = %bb.j
+  %5 = sext i32 %i.wr to i64
+  br label %._crit_edge.i.preheader
 
 .lr.ph203:                                        ; preds = %bb.j
   %i.wt = getelementptr inbounds nuw i8, ptr %i.h, i64 128 ; 2 uses
@@ -260,13 +264,13 @@ scalar.ph332.preheader:                           ; preds = %.lr.ph203, %middle.
   %.not317 = icmp eq i32 %i.wr, 1
   br i1 %.not317, label %._crit_edge.i.preheader, label %.lr.ph.preheader.i.us.preheader
 
-._crit_edge.i.preheader:                          ; preds = %bb.j, %.preheader
-  %5 = sext i32 %i.wr to i64                      ; 3 uses
+._crit_edge.i.preheader:                          ; preds = %.preheader.thread, %.preheader
+  %6 = phi i64 [ %5, %.preheader.thread ], [ 1, %.preheader ] ; 3 uses
   %i.xk = load double, ptr %i.h, align 16, !tbaa !46 ; 2 uses
   %i.xl = fcmp nsz ogt double %i.xk, f0x3F734D4C48E89552
   %i.xm = select nsz i1 %i.xl, double %i.xk, double f0x3F734D4C48E89552
   store double %i.xm, ptr %i.h, align 16, !tbaa !46
-  %i.xn = getelementptr [8 x i8], ptr %i.h, i64 %5
+  %i.xn = getelementptr [8 x i8], ptr %i.h, i64 %6
   %i.xo = getelementptr i8, ptr %i.xn, i64 -8     ; 2 uses
   %i.xp = load double, ptr %i.xo, align 8, !tbaa !46 ; 2 uses
   %i.xq = fcmp nsz ogt double %i.xp, f0x40091854AE1FB8CE
@@ -277,7 +281,7 @@ scalar.ph332.preheader:                           ; preds = %.lr.ph203, %middle.
   %i.xu = fcmp nsz ogt double %i.xt, f0x3F734D4C48E89552
   %i.xv = select nsz i1 %i.xu, double %i.xt, double f0x3F734D4C48E89552
   store double %i.xv, ptr %i.xs, align 16, !tbaa !46
-  %i.xw = getelementptr [8 x i8], ptr %i.xs, i64 %5
+  %i.xw = getelementptr [8 x i8], ptr %i.xs, i64 %6
   %i.xx = getelementptr i8, ptr %i.xw, i64 -8     ; 2 uses
   %i.xy = load double, ptr %i.xx, align 8, !tbaa !46 ; 2 uses
   %i.xz = fcmp nsz ogt double %i.xy, f0x40091854AE1FB8CE
@@ -288,7 +292,7 @@ scalar.ph332.preheader:                           ; preds = %.lr.ph203, %middle.
   %i.yd = fcmp nsz ogt double %i.yc, f0x3F734D4C48E89552
   %i.ye = select nsz i1 %i.yd, double %i.yc, double f0x3F734D4C48E89552
   store double %i.ye, ptr %i.yb, align 16, !tbaa !46
-  %i.yf = getelementptr [8 x i8], ptr %i.yb, i64 %5
+  %i.yf = getelementptr [8 x i8], ptr %i.yb, i64 %6
   %i.yg = getelementptr i8, ptr %i.yf, i64 -8     ; 2 uses
   %i.yh = load double, ptr %i.yg, align 8, !tbaa !46 ; 2 uses
   %i.yi = fcmp nsz ogt double %i.yh, f0x40091854AE1FB8CE
@@ -691,6 +695,7 @@ bb.ao:                                            ; preds = %bb.an, %bb.am
   %i.agg = fcmp nsz ogt double %i.agf, f0x3F734D4C48E89552
   %i.agh = select nsz i1 %i.agg, double %i.agf, double f0x3F734D4C48E89552
   store double %i.agh, ptr %i.age, align 16, !tbaa !46
+  %7 = sext i32 %i.agc to i64
   br label %._crit_edge.i132
 
 .lr.ph208:                                        ; preds = %bb.ao
@@ -750,7 +755,6 @@ scalar.ph442:                                     ; preds = %scalar.ph442.prehea
   br i1 %.not318, label %._crit_edge.i132, label %.lr.ph.preheader.i133
 
 .lr.ph.preheader.i133:                            ; preds = %._crit_edge209
-  %wide.trip.count.i134 = zext nneg i32 %i.agc to i64 ; 2 uses
   %load_initial = load double, ptr %i.agu, align 16 ; 2 uses
   %i.agy = add nsw i64 %wide.trip.count258, -1    ; 6 uses
   %i.agz = add nsw i64 %wide.trip.count258, -2    ; 2 uses
@@ -785,9 +789,9 @@ scalar.ph442:                                     ; preds = %scalar.ph442.prehea
   br i1 %niter514.ncmp.1, label %.lr.ph58.preheader.i140.unr-lcssa, label %.lr.ph.i135, !llvm.loop !92
 
 ._crit_edge.i132:                                 ; preds = %._crit_edge209.thread, %._crit_edge209
-  %6 = getelementptr inbounds nuw [128 x i8], ptr %i.h, i64 %indvars.iv260
-  %7 = sext i32 %i.agc to i64
-  %i.ahk = getelementptr [8 x i8], ptr %6, i64 %7
+  %8 = phi i64 [ %7, %._crit_edge209.thread ], [ 1, %._crit_edge209 ]
+  %9 = getelementptr inbounds nuw [128 x i8], ptr %i.h, i64 %indvars.iv260
+  %i.ahk = getelementptr [8 x i8], ptr %9, i64 %8
   %i.ahl = getelementptr i8, ptr %i.ahk, i64 -8   ; 2 uses
   %i.ahm = load double, ptr %i.ahl, align 8, !tbaa !46 ; 2 uses
   %i.ahn = fcmp nsz ogt double %i.ahm, f0x40091854AE1FB8CE
@@ -813,7 +817,8 @@ scalar.ph442:                                     ; preds = %scalar.ph442.prehea
   br label %.lr.ph58.preheader.i140
 
 .lr.ph58.preheader.i140:                          ; preds = %.lr.ph58.preheader.i140.unr-lcssa, %.lr.ph.i135.epil.preheader
-  %i.aht = getelementptr [8 x i8], ptr %i.agu, i64 %wide.trip.count.i134
+  %10 = zext nneg i32 %i.agc to i64               ; 2 uses
+  %i.aht = getelementptr [8 x i8], ptr %i.agu, i64 %10
   %i.ahu = getelementptr i8, ptr %i.aht, i64 -8   ; 2 uses
   %i.ahv = load double, ptr %i.ahu, align 8, !tbaa !46 ; 2 uses
   %i.ahw = fcmp nsz ogt double %i.ahv, f0x40091854AE1FB8CE
@@ -823,7 +828,7 @@ scalar.ph442:                                     ; preds = %scalar.ph442.prehea
 
 bb.ap:                                            ; preds = %.lr.ph58.i142
   %indvars.iv.next67.i144 = add nuw nsw i64 %indvars.iv66.i143, 1 ; 2 uses
-  %exitcond70.not.i145 = icmp eq i64 %indvars.iv.next67.i144, %wide.trip.count.i134
+  %exitcond70.not.i145 = icmp eq i64 %indvars.iv.next67.i144, %10
   br i1 %exitcond70.not.i145, label %stabilize_lsps.exit153, label %.lr.ph58.i142, !llvm.loop !93
 
 .lr.ph58.i142:                                    ; preds = %bb.ap, %.lr.ph58.preheader.i140

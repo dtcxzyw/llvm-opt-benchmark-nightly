@@ -202,24 +202,15 @@ bb.cy:                                            ; preds = %bb.cx, %bb.cw
   store ptr %i.wf, ptr %i.g, align 8
   %i.wg = load i32, ptr %i.wc, align 8            ; 4 uses
   %i.wh = icmp sgt i32 %i.wg, 0
+  %2 = sext i32 %i.wg to i64                      ; 4 uses
   br i1 %i.wh, label %.lr.ph.preheader.i65.i, label %_get_task_cnt_node.exit72.thread.i
 
-_get_task_cnt_node.exit72.thread.i:               ; preds = %.preheader.i61.i
-  %2 = sext i32 %i.wg to i64
-  %3 = getelementptr inbounds [4 x i8], ptr %i.uk, i64 %2
-  %4 = load i32, ptr %3, align 4                  ; 2 uses
-  %5 = sub i32 0, %4
-  %6 = zext i32 %5 to i64
-  %.not97.i = icmp eq i32 %4, 0
-  br i1 %.not97.i, label %.critedge.i231, label %bb.db
-
 .lr.ph.preheader.i65.i:                           ; preds = %.preheader.i61.i
-  %wide.trip.count.i66.i = zext nneg i32 %i.wg to i64 ; 4 uses
   %min.iters.check450 = icmp ult i32 %i.wg, 4
   br i1 %min.iters.check450, label %.lr.ph.i67.i.preheader, label %vector.ph451
 
 vector.ph451:                                     ; preds = %.lr.ph.preheader.i65.i
-  %n.vec452 = and i64 %wide.trip.count.i66.i, 2147483644 ; 3 uses
+  %n.vec452 = and i64 %2, 2147483644              ; 3 uses
   br label %vector.body453
 
 vector.body453:                                   ; preds = %vector.body453, %vector.ph451
@@ -234,13 +225,21 @@ vector.body453:                                   ; preds = %vector.body453, %ve
 
 middle.block458:                                  ; preds = %vector.body453
   %i.wl = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %i.wj) ; 2 uses
-  %cmp.n459 = icmp eq i64 %n.vec452, %wide.trip.count.i66.i
+  %cmp.n459 = icmp eq i64 %n.vec452, %2
   br i1 %cmp.n459, label %_get_task_cnt_node.exit72.i, label %.lr.ph.i67.i.preheader
 
 .lr.ph.i67.i.preheader:                           ; preds = %.lr.ph.preheader.i65.i, %middle.block458
   %indvars.iv.i68.i.ph = phi i64 [ 0, %.lr.ph.preheader.i65.i ], [ %n.vec452, %middle.block458 ]
   %.01115.i69.i.ph = phi i32 [ 0, %.lr.ph.preheader.i65.i ], [ %i.wl, %middle.block458 ]
   br label %.lr.ph.i67.i
+
+_get_task_cnt_node.exit72.thread.i:               ; preds = %.preheader.i61.i
+  %3 = getelementptr inbounds [4 x i8], ptr %i.uk, i64 %2
+  %4 = load i32, ptr %3, align 4                  ; 2 uses
+  %5 = sub i32 0, %4
+  %6 = zext i32 %5 to i64
+  %.not97.i = icmp eq i32 %4, 0
+  br i1 %.not97.i, label %.critedge.i231, label %bb.db
 
 .lr.ph.i67.i:                                     ; preds = %.lr.ph.i67.i.preheader, %.lr.ph.i67.i
   %indvars.iv.i68.i = phi i64 [ %indvars.iv.next.i70.i, %.lr.ph.i67.i ], [ %indvars.iv.i68.i.ph, %.lr.ph.i67.i.preheader ] ; 2 uses
@@ -249,12 +248,13 @@ middle.block458:                                  ; preds = %vector.body453
   %i.wn = load i32, ptr %i.wm, align 4
   %i.wo = add i32 %i.wn, %.01115.i69.i            ; 2 uses
   %indvars.iv.next.i70.i = add nuw nsw i64 %indvars.iv.i68.i, 1 ; 2 uses
-  %exitcond.not.i71.i = icmp eq i64 %indvars.iv.next.i70.i, %wide.trip.count.i66.i
+  %exitcond.not.i71.i = icmp eq i64 %indvars.iv.next.i70.i, %2
   br i1 %exitcond.not.i71.i, label %_get_task_cnt_node.exit72.i, label %.lr.ph.i67.i, !llvm.loop !45
 
 _get_task_cnt_node.exit72.i:                      ; preds = %.lr.ph.i67.i, %middle.block458
   %.lcssa406 = phi i32 [ %i.wl, %middle.block458 ], [ %i.wo, %.lr.ph.i67.i ] ; 2 uses
-  %i.wp = getelementptr inbounds nuw [4 x i8], ptr %i.uk, i64 %wide.trip.count.i66.i
+  %7 = zext nneg i32 %i.wg to i64
+  %i.wp = getelementptr inbounds nuw [4 x i8], ptr %i.uk, i64 %7
   %i.wq = load i32, ptr %i.wp, align 4            ; 2 uses
   %.not98.i = icmp eq i32 %.lcssa406, %i.wq
   br i1 %.not98.i, label %.critedge.i231, label %.lr.ph81.i

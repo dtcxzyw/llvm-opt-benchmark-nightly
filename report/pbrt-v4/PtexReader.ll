@@ -204,16 +204,15 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN4Ptex4v2_410PtexReader4seekEl.exit:            ; preds = %bb.b, %bb.c, %bb.d
   %i.n = icmp sgt i32 %4, 16384                   ; 2 uses
+  %6 = sext i32 %4 to i64                         ; 2 uses
   br i1 %i.n, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %_ZN4Ptex4v2_410PtexReader4seekEl.exit
-  %6 = zext nneg i32 %4 to i64
   %i.o = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %6) #23
   br label %bb.g
 
 bb.f:                                             ; preds = %_ZN4Ptex4v2_410PtexReader4seekEl.exit
-  %7 = sext i32 %4 to i64
-  %i.p = alloca i8, i64 %7, align 16
+  %i.p = alloca i8, i64 %6, align 16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -300,16 +299,15 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN4Ptex4v2_410PtexReader4seekEl.exit:            ; preds = %bb.b, %bb.c, %bb.d
   %i.n = icmp sgt i32 %4, 16384                   ; 2 uses
+  %6 = sext i32 %4 to i64                         ; 2 uses
   br i1 %i.n, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %_ZN4Ptex4v2_410PtexReader4seekEl.exit
-  %6 = zext nneg i32 %4 to i64
   %i.o = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %6) #23
   br label %bb.g
 
 bb.f:                                             ; preds = %_ZN4Ptex4v2_410PtexReader4seekEl.exit
-  %7 = sext i32 %4 to i64
-  %i.p = alloca i8, i64 %7, align 16
+  %i.p = alloca i8, i64 %6, align 16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e

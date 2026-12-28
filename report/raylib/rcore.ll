@@ -205,36 +205,23 @@ bb.b:                                             ; preds = %bb.a
   %i.h = trunc nuw i8 %i.g to i1
   %i.i = icmp slt i32 %1, 8
   %or.cond = and i1 %i.i, %i.h
-  br i1 %or.cond, label %2, label %bb.e
+  br i1 %or.cond, label %bb.c, label %bb.e
 
-2:                                                ; preds = %bb.b
-  %3 = getelementptr inbounds [32 x i8], ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2920), i64 %i.e ; 2 uses
-  br i1 %i.b, label %4, label %bb.c
-
-4:                                                ; preds = %2
-  %5 = zext nneg i32 %1 to i64
-  %6 = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %5
-  %7 = load float, ptr %6, align 4                ; 2 uses
-  br label %8
-
-bb.c:                                             ; preds = %2
+bb.c:                                             ; preds = %bb.b
+  %2 = getelementptr inbounds [32 x i8], ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2920), i64 %i.e
   %i.j = sext i32 %1 to i64
-  %i.k = getelementptr inbounds [4 x i8], ptr %3, i64 %i.j
-  %i.l = load float, ptr %i.k, align 4            ; 2 uses
+  %i.k = getelementptr inbounds [4 x i8], ptr %2, i64 %i.j
+  %i.l = load float, ptr %i.k, align 4            ; 3 uses
   %i.m = tail call float @llvm.fabs.f32(float %i.l)
-  br label %8
+  %3 = select i1 %i.b, float %i.l, float %i.m
+  %4 = fcmp ogt float %3, %i.c
+  br i1 %4, label %bb.d, label %bb.e
 
-8:                                                ; preds = %bb.c, %4
-  %9 = phi float [ %7, %4 ], [ %i.l, %bb.c ]
-  %10 = phi float [ %7, %4 ], [ %i.m, %bb.c ]
-  %11 = fcmp ogt float %10, %i.c
-  br i1 %11, label %bb.d, label %bb.e
-
-bb.d:                                             ; preds = %8
+bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
-bb.e:                                             ; preds = %8, %bb.d, %bb.b, %bb.a
-  %.1 = phi float [ %i.c, %bb.a ], [ %i.c, %bb.b ], [ %9, %bb.d ], [ %i.c, %8 ]
+bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b, %bb.a
+  %.1 = phi float [ %i.c, %bb.a ], [ %i.c, %bb.b ], [ %i.l, %bb.d ], [ %i.c, %bb.c ]
   ret float %.1
 }
 

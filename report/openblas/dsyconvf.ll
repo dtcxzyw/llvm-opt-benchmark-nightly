@@ -200,16 +200,12 @@ bb.ad:                                            ; preds = %bb.i
   br label %.lr.ph325
 
 .lr.ph325:                                        ; preds = %.lr.ph325.preheader, %bb.ah
-  %.8324 = phi i32 [ %i.dw, %bb.ah ], [ 1, %.lr.ph325.preheader ] ; 6 uses
+  %.8324 = phi i32 [ %i.dw, %bb.ah ], [ 1, %.lr.ph325.preheader ] ; 5 uses
   %i.di = icmp slt i32 %.8324, %i.k
-  br i1 %i.di, label %bb.ae, label %.lr.ph325._crit_edge
-
-.lr.ph325._crit_edge:                             ; preds = %.lr.ph325
-  %.pre342 = zext nneg i32 %.8324 to i64
-  br label %bb.ag
+  %8 = sext i32 %.8324 to i64                     ; 3 uses
+  br i1 %i.di, label %bb.ae, label %bb.ag
 
 bb.ae:                                            ; preds = %.lr.ph325
-  %8 = sext i32 %.8324 to i64                     ; 3 uses
   %i.dj = getelementptr inbounds [4 x i8], ptr %i.f, i64 %8
   %i.dk = load i32, ptr %i.dj, align 4, !tbaa !16
   %i.dl = icmp slt i32 %i.dk, 0
@@ -230,9 +226,8 @@ bb.af:                                            ; preds = %bb.ae
   store double 0.000000e+00, ptr %i.dq, align 8, !tbaa !18
   br label %bb.ah
 
-bb.ag:                                            ; preds = %.lr.ph325._crit_edge, %bb.ae
-  %.pre-phi343 = phi i64 [ %.pre342, %.lr.ph325._crit_edge ], [ %8, %bb.ae ]
-  %i.dv = getelementptr inbounds [8 x i8], ptr %i.e, i64 %.pre-phi343
+bb.ag:                                            ; preds = %.lr.ph325, %bb.ae
+  %i.dv = getelementptr inbounds [8 x i8], ptr %i.e, i64 %8
   store double 0.000000e+00, ptr %i.dv, align 8, !tbaa !18
   br label %bb.ah
 

@@ -204,17 +204,16 @@ prepareReplicasToWrite.exit:                      ; preds = %canFeedReplicaReplB
 
 bb.l:                                             ; preds = %prepareReplicasToWrite.exit
   %or.cond = icmp ult i32 %1, 10
+  %5 = sext i32 %1 to i64                         ; 2 uses
   br i1 %or.cond, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %5 = zext nneg i32 %1 to i64
   %i.al = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @shared, i64 816), i64 %5
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !467
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %6 = sext i32 %1 to i64
-  %i.an = call i32 @ll2string(ptr noundef nonnull %i.c, i64 noundef 21, i64 noundef %6) #19
+  %i.an = call i32 @ll2string(ptr noundef nonnull %i.c, i64 noundef 21, i64 noundef %5) #19
   %i.ao = call ptr @sdsempty() #19
   %i.ap = call ptr (ptr, ptr, ...) @sdscatprintf(ptr noundef %i.ao, ptr noundef nonnull @.str.19, i32 noundef %i.an, ptr noundef nonnull %i.c) #19
   %i.aq = call ptr @createObject(i32 noundef 0, ptr noundef %i.ap) #19

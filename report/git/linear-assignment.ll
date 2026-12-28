@@ -17,10 +17,10 @@ define dso_local void @compute_assignment(i32 noundef %0, i32 noundef %1, ptr no
 bb.a:
   %i.a = ptrtoaddr ptr %2 to i64                  ; 3 uses
   %i.b = icmp slt i32 %0, 2
+  %5 = sext i32 %0 to i64                         ; 11 uses
   br i1 %i.b, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %5 = sext i32 %0 to i64                         ; 2 uses
   %i.c = icmp slt i32 %0, 0
   br i1 %i.c, label %bb.c, label %st_mult.exit
 
@@ -45,8 +45,7 @@ st_mult.exit360:                                  ; preds = %st_mult.exit
   br label %bb.at
 
 bb.e:                                             ; preds = %bb.a
-  %6 = zext nneg i32 %0 to i64                    ; 7 uses
-  %i.h = shl nuw nsw i64 %6, 2                    ; 5 uses
+  %i.h = shl nuw nsw i64 %5, 2                    ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr align 4 %3, i8 -1, i64 %i.h, i1 false)
   %i.i = sext i32 %1 to i64                       ; 2 uses
   %i.j = shl nsw i64 %i.i, 2                      ; 2 uses
@@ -54,7 +53,7 @@ bb.e:                                             ; preds = %bb.a
   %i.k = tail call ptr @xmalloc(i64 noundef %i.h) #8 ; 25 uses
   %i.l = ptrtoaddr ptr %i.k to i64                ; 3 uses
   %i.m = icmp sgt i32 %1, 1
-  %i.n = zext nneg i32 %0 to i64                  ; 7 uses
+  %i.n = zext nneg i32 %0 to i64                  ; 4 uses
   %wide.trip.count = zext i32 %1 to i64
   %i.o = add nsw i64 %wide.trip.count, -1         ; 3 uses
   %xtraiter = and i64 %i.o, 1
@@ -178,7 +177,7 @@ st_mult.exit361:                                  ; preds = %bb.j
 
 .lr.ph410:                                        ; preds = %st_mult.exit361
   %wide.trip.count485 = zext nneg i32 %1 to i64
-  %i.bg = add nsw i64 %i.n, -1                    ; 3 uses
+  %i.bg = add nsw i64 %5, -1                      ; 3 uses
   %xtraiter619 = and i64 %i.bg, 1
   %i.bh = icmp eq i32 %0, 2
   %unroll_iter623 = and i64 %i.bg, -2
@@ -212,7 +211,7 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.t
 
 .lr.ph405.preheader:                              ; preds = %bb.n
-  %i.br = mul nuw nsw i64 %indvars.iv482, %6      ; 2 uses
+  %i.br = mul nuw nsw i64 %indvars.iv482, %5      ; 2 uses
   %i.bs = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %i.br
   %.not353 = icmp eq i32 %i.bj, 0                 ; 2 uses
   %i.bt = zext i1 %.not353 to i64
@@ -356,7 +355,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   %.1271.us.us = phi i32 [ %.0270..2333.us.us, %bb.v ], [ %.0270416.us.us, %bb.u ] ; 6 uses
   %.1268.us.us = phi i32 [ %.2333..0270.us.us, %bb.v ], [ %.0267417.us.us, %bb.u ] ; 3 uses
   %indvars.iv.next488 = add nuw nsw i64 %indvars.iv487, 1 ; 2 uses
-  %exitcond491.not = icmp eq i64 %indvars.iv.next488, %6
+  %exitcond491.not = icmp eq i64 %indvars.iv.next488, %5
   br i1 %exitcond491.not, label %._crit_edge420.us.us, label %bb.u, !llvm.loop !16
 
 ._crit_edge420.us.us:                             ; preds = %bb.w
@@ -462,7 +461,7 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa
   %.1271.us.us.1 = phi i32 [ %.0270..2333.us.us.1, %bb.ab ], [ %.0270416.us.us.1, %bb.aa ] ; 6 uses
   %.1268.us.us.1 = phi i32 [ %.2333..0270.us.us.1, %bb.ab ], [ %.0267417.us.us.1, %bb.aa ] ; 3 uses
   %indvars.iv.next488.1 = add nuw nsw i64 %indvars.iv487.1, 1 ; 2 uses
-  %exitcond491.1.not = icmp eq i64 %indvars.iv.next488.1, %6
+  %exitcond491.1.not = icmp eq i64 %indvars.iv.next488.1, %5
   br i1 %exitcond491.1.not, label %._crit_edge420.us.us.1, label %bb.aa, !llvm.loop !16
 
 ._crit_edge420.us.us.1:                           ; preds = %bb.ac
@@ -557,11 +556,11 @@ bb.ag:                                            ; preds = %._crit_edge411.thre
   %invariant.op644 = sub i64 %i.a, %i.fw
   %i.ge = sub i64 %i.l, %i.fw
   %diff.check603 = icmp ugt i64 %i.ge, -32
-  %n.vec = and i64 %6, 2147483640                 ; 3 uses
-  %cmp.n = icmp eq i64 %n.vec, %6
-  %xtraiter625 = and i64 %i.n, 1
-  %lcmp.mod626.not = icmp eq i64 %xtraiter625, 0
-  %i.gf = add nsw i64 %i.n, -1
+  %n.vec = and i64 %5, 2147483640                 ; 3 uses
+  %cmp.n = icmp eq i64 %n.vec, %5
+  %6 = and i32 %0, 1
+  %lcmp.mod626.not = icmp eq i32 %6, 0
+  %i.gf = add nsw i64 %5, -1
   br label %.lr.ph435
 
 .lr.ph435:                                        ; preds = %bb.as, %.lr.ph458
@@ -680,7 +679,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.hw = trunc nuw nsw i64 %indvars.iv.next493 to i32
   store i32 %i.hw, ptr %i.hv, align 4, !tbaa !27
   %indvars.iv.next493.1 = add nuw nsw i64 %indvars.iv492, 2 ; 2 uses
-  %exitcond496.not.1 = icmp eq i64 %indvars.iv.next493.1, %6
+  %exitcond496.not.1 = icmp eq i64 %indvars.iv.next493.1, %5
   br i1 %exitcond496.not.1, label %.preheader384.preheader, label %scalar.ph, !llvm.loop !19
 
 .preheader384.preheader:                          ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block

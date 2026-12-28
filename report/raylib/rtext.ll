@@ -205,16 +205,16 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 define hidden range(i32 0, 2) i32 @stbrp_pack_rects(ptr nofree noundef captures(address) %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #3 {
 bb.a:
   %i.a = icmp sgt i32 %2, 0
+  %3 = sext i32 %2 to i64                         ; 4 uses
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge61.thread
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 7         ; 3 uses
+  %xtraiter = and i64 %3, 7
   %i.b = icmp ult i32 %2, 8
   br i1 %i.b, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %wide.trip.count, 2147483640
+  %unroll_iter = and i64 %3, 2147483640
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
@@ -265,24 +265,25 @@ bb.a:
   br i1 %niter.ncmp.7, label %.lr.ph60.unr-lcssa, label %.lr.ph
 
 ._crit_edge61.thread:                             ; preds = %bb.a
-  %3 = sext i32 %2 to i64                         ; 2 uses
   tail call void @qsort(ptr noundef %1, i64 noundef %3, i64 noundef 24, ptr noundef nonnull @rect_height_compare) #38
   tail call void @qsort(ptr noundef %1, i64 noundef %3, i64 noundef 24, ptr noundef nonnull @rect_original_order) #38
   br label %._crit_edge66
 
 .lr.ph60.unr-lcssa:                               ; preds = %.lr.ph
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %4 = and i32 %2, 7
+  %lcmp.mod.not = icmp eq i32 %4, 0
   br i1 %lcmp.mod.not, label %.lr.ph60, label %.lr.ph.epil.preheader
 
 .lr.ph.epil.preheader:                            ; preds = %.lr.ph60.unr-lcssa, %.lr.ph.preheader
   %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next.7, %.lr.ph60.unr-lcssa ]
-  %lcmp.mod107 = icmp ne i64 %xtraiter, 0
+  %5 = and i32 %2, 7
+  %lcmp.mod107 = icmp ne i32 %5, 0
   tail call void @llvm.assume(i1 %lcmp.mod107)
   br label %.lr.ph.epil
 
 .lr.ph.epil:                                      ; preds = %.lr.ph.epil, %.lr.ph.epil.preheader
-  %indvars.iv.epil = phi i64 [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ], [ %indvars.iv.next.epil, %.lr.ph.epil ] ; 3 uses
-  %epil.iter = phi i64 [ 0, %.lr.ph.epil.preheader ], [ %epil.iter.next, %.lr.ph.epil ]
+  %indvars.iv.epil = phi i64 [ %indvars.iv.next.epil, %.lr.ph.epil ], [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ] ; 3 uses
+  %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.epil ], [ 0, %.lr.ph.epil.preheader ]
   %i.aa = getelementptr inbounds nuw [24 x i8], ptr %1, i64 %indvars.iv.epil
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 20
   %i.ac = trunc nuw nsw i64 %indvars.iv.epil to i32
@@ -685,15 +686,12 @@ bb.a:
   %i.i = trunc i32 %2 to i8                       ; 2 uses
   %i.j = trunc i32 %.sroa.7.0.extract.shift to i8 ; 2 uses
   %i.k = trunc i32 %.sroa.13.0.extract.shift to i8 ; 2 uses
+  %7 = sext i32 %i.g to i64                       ; 2 uses
   %wide.trip.count299 = zext nneg i32 %i.d to i64
-  br i1 %i.h, label %.preheader207.us.preheader, label %._crit_edge226.thread
+  br i1 %i.h, label %.preheader207.us, label %._crit_edge226.thread
 
-.preheader207.us.preheader:                       ; preds = %.preheader207.lr.ph
-  %7 = zext nneg i32 %i.g to i64                  ; 2 uses
-  br label %.preheader207.us
-
-.preheader207.us:                                 ; preds = %.preheader207.us.preheader, %bb.j
-  %indvars.iv296 = phi i64 [ 0, %.preheader207.us.preheader ], [ %indvars.iv.next297, %bb.j ] ; 6 uses
+.preheader207.us:                                 ; preds = %.preheader207.lr.ph, %bb.j
+  %indvars.iv296 = phi i64 [ %indvars.iv.next297, %bb.j ], [ 0, %.preheader207.lr.ph ] ; 6 uses
   %i.l = mul nuw nsw i64 %indvars.iv296, %7       ; 2 uses
   %i.m = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.l
   br label %bb.b

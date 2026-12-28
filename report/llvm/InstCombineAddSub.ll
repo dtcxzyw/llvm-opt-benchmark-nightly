@@ -205,12 +205,12 @@ bb.w:                                             ; preds = %bb.q
 bb.x:                                             ; preds = %bb.w
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bq, i64 16 ; 3 uses
   %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !61 ; 6 uses
-  %i.cd = load i16, ptr %i.av, align 2, !tbaa !303 ; 3 uses
+  %i.cd = load i16, ptr %i.av, align 2, !tbaa !303 ; 2 uses
   %i.ce = icmp sgt i16 %i.cd, 0
+  %12 = sext i16 %i.cd to i64                     ; 3 uses
   br i1 %i.ce, label %bb.y, label %bb.ab
 
 bb.y:                                             ; preds = %bb.x
-  %12 = zext nneg i16 %i.cd to i64                ; 2 uses
   %.not.i.i.i73 = icmp eq ptr %i.cc, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i.i73, label %bb.aa, label %bb.z
 
@@ -223,8 +223,7 @@ bb.aa:                                            ; preds = %bb.y
   br label %_ZN12_GLOBAL__N_111FAddendCoef15convertToFpTypeERKN4llvm12fltSemanticsE.exit
 
 bb.ab:                                            ; preds = %bb.x
-  %13 = sext i16 %i.cd to i64
-  %i.cf = sub nsw i64 0, %13                      ; 2 uses
+  %i.cf = sub nsw i64 0, %12                      ; 2 uses
   %.not.i.i6.i = icmp eq ptr %i.cc, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i6.i, label %bb.ad, label %bb.ac
 
@@ -627,12 +626,12 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %i.d = load i16, ptr %i.c, align 2, !tbaa !303  ; 3 uses
+  %i.d = load i16, ptr %i.c, align 2, !tbaa !303  ; 2 uses
   %i.e = icmp sgt i16 %i.d, 0
+  %2 = sext i16 %i.d to i64                       ; 3 uses
   br i1 %i.e, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %bb.b
-  %2 = zext nneg i16 %i.d to i64                  ; 2 uses
   %.not.i.i = icmp eq ptr %1, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i, label %bb.e, label %bb.d
 
@@ -645,8 +644,7 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZN4llvm7APFloatC2ERKNS_12fltSemanticsEm.exit
 
 bb.f:                                             ; preds = %bb.b
-  %3 = sext i16 %i.d to i64
-  %i.f = sub nsw i64 0, %3                        ; 2 uses
+  %i.f = sub nsw i64 0, %2                        ; 2 uses
   %.not.i.i6 = icmp eq ptr %1, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i6, label %bb.h, label %bb.g
 

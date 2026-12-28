@@ -204,13 +204,13 @@ bb.a:
   %switch115 = icmp ult i32 %.off114, 2
   %i.n = shl nuw nsw i32 %1, 1
   %i.o = mul nuw nsw i32 %1, 3
+  %5 = sext i32 %2 to i64                         ; 2 uses
   %i.p = zext nneg i32 %1 to i64                  ; 3 uses
   %i.q = zext nneg i32 %i.n to i64                ; 2 uses
   %i.r = zext nneg i32 %i.o to i64                ; 2 uses
   br i1 %switch115, label %.lr.ph.split.us.preheader, label %.lr.ph.split.preheader
 
 .lr.ph.split.preheader:                           ; preds = %.lr.ph
-  %5 = sext i32 %2 to i64
   %wide.trip.count = zext nneg i32 %1 to i64
   %invariant.gep = getelementptr inbounds nuw i8, ptr %3, i64 %i.p
   %invariant.gep200 = getelementptr inbounds nuw i8, ptr %3, i64 %i.q
@@ -218,7 +218,6 @@ bb.a:
   br label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
-  %6 = zext nneg i32 %2 to i64
   %invariant.gep204 = getelementptr inbounds nuw i8, ptr %3, i64 %i.p
   %invariant.gep206 = getelementptr inbounds nuw i8, ptr %3, i64 %i.q
   %invariant.gep208 = getelementptr inbounds nuw i8, ptr %3, i64 %i.r
@@ -226,7 +225,7 @@ bb.a:
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %stbiw__linear_to_rgbe.exit119.us
   %indvars.iv167 = phi i64 [ 0, %.lr.ph.split.us.preheader ], [ %indvars.iv.next168, %stbiw__linear_to_rgbe.exit119.us ] ; 6 uses
-  %i.s = mul nuw nsw i64 %indvars.iv167, %6
+  %i.s = mul nuw nsw i64 %indvars.iv167, %5
   %i.t = getelementptr [4 x i8], ptr %4, i64 %i.s ; 3 uses
   %i.u = getelementptr i8, ptr %i.t, i64 8
   %i.v = load float, ptr %i.u, align 4, !tbaa !23 ; 3 uses
@@ -629,7 +628,7 @@ bb.a:
   %spec.select = select i1 %i.c, i32 %i.d, i32 %1 ; 13 uses
   %i.e = icmp sgt i32 %i.b, 4
   %spec.store.select = select i1 %i.e, i32 -1, i32 %i.b ; 2 uses
-  %i.f = add nsw i32 %i.d, 1                      ; 4 uses
+  %i.f = add nsw i32 %i.d, 1                      ; 2 uses
   %i.g = mul nsw i32 %i.f, %3                     ; 2 uses
   %i.h = sext i32 %i.g to i64
   %i.i = tail call noalias ptr @malloc(i64 noundef %i.h) #26 ; 7 uses
@@ -648,12 +647,12 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %.preheader179
   %i.m = icmp sgt i32 %spec.store.select, -1
+  %6 = sext i32 %i.f to i64                       ; 3 uses
+  %wide.trip.count214 = zext nneg i32 %3 to i64   ; 3 uses
   br i1 %i.m, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph
   %i.n = trunc i32 %i.b to i8
-  %6 = sext i32 %i.f to i64
-  %wide.trip.count214 = zext nneg i32 %3 to i64
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %.lr.ph.split.us
@@ -671,15 +670,9 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   %i.s = icmp sgt i32 %i.d, 0
-  %wide.trip.count209 = zext nneg i32 %3 to i64   ; 2 uses
-  br i1 %i.s, label %.preheader.us.preheader, label %.preheader.preheader
-
-.preheader.preheader:                             ; preds = %.lr.ph.split
-  %7 = sext i32 %i.f to i64
-  br label %bb.e
+  br i1 %i.s, label %.preheader.us.preheader, label %bb.e
 
 .preheader.us.preheader:                          ; preds = %.lr.ph.split
-  %8 = zext nneg i32 %i.f to i64
   %wide.trip.count203 = zext nneg i32 %i.d to i64 ; 15 uses
   %min.iters.check287 = icmp ult i32 %i.d, 8
   %n.vec289 = and i64 %wide.trip.count203, 2147483640 ; 3 uses
@@ -939,21 +932,21 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %spec.select112.us.us.4 = select i1 %i.cu, i32 4, i32 %spec.select112.us.us.3 ; 2 uses
   tail call void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.t, i32 noundef %4, i32 noundef %spec.select112.us.us.4, ptr noundef nonnull %i.k)
   %i.cv = trunc nuw nsw i32 %spec.select112.us.us.4 to i8
-  %i.cw = mul nuw nsw i64 %indvars.iv206, %8
+  %i.cw = mul nuw nsw i64 %indvars.iv206, %6
   %i.cx = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.cw ; 2 uses
   store i8 %i.cv, ptr %i.cx, align 1, !tbaa !17
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.cy, ptr nonnull align 1 %i.k, i64 %i.j, i1 false)
   %indvars.iv.next207 = add nuw nsw i64 %indvars.iv206, 1 ; 2 uses
-  %exitcond210.not = icmp eq i64 %indvars.iv.next207, %wide.trip.count209
+  %exitcond210.not = icmp eq i64 %indvars.iv.next207, %wide.trip.count214
   br i1 %exitcond210.not, label %._crit_edge, label %.preheader.us, !llvm.loop !92
 
 bb.d:                                             ; preds = %bb.b
   tail call void @free(ptr noundef nonnull %i.i) #25
   br label %bb.g
 
-bb.e:                                             ; preds = %.preheader.preheader, %bb.e
-  %indvars.iv = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next, %bb.e ] ; 3 uses
+bb.e:                                             ; preds = %.lr.ph.split, %bb.e
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.e ], [ 0, %.lr.ph.split ] ; 3 uses
   %i.cz = trunc nuw nsw i64 %indvars.iv to i32    ; 6 uses
   tail call void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 0, ptr noundef nonnull %i.k)
   tail call void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 1, ptr noundef nonnull %i.k)
@@ -961,13 +954,13 @@ bb.e:                                             ; preds = %.preheader.preheade
   tail call void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 3, ptr noundef nonnull %i.k)
   tail call void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 4, ptr noundef nonnull %i.k)
   tail call void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 0, ptr noundef nonnull %i.k)
-  %i.da = mul nsw i64 %indvars.iv, %7
+  %i.da = mul nsw i64 %indvars.iv, %6
   %i.db = getelementptr inbounds i8, ptr %i.i, i64 %i.da ; 2 uses
   store i8 0, ptr %i.db, align 1, !tbaa !17
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dc, ptr nonnull align 1 %i.k, i64 %i.j, i1 false)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count209
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count214
   br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !92
 
 ._crit_edge:                                      ; preds = %bb.e, %.loopexit, %bb.c, %.preheader179

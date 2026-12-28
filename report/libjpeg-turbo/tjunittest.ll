@@ -205,13 +205,16 @@ setVal.exit.i.i:                                  ; preds = %setVal.exit.i.i.pre
   %i.gr = xor i32 %.1114162.us.i.i, -1
   %i.gs = add nsw i32 %1, %i.gr
   %.pn130.us.i.i = select i1 %.not.i, i32 %.1114162.us.i.i, i32 %i.gs
-  %.pn129.us.i.i = mul nsw i32 %.pn130.us.i.i, %0 ; 2 uses
+  %.pn129.us.i.i = mul nsw i32 %.pn130.us.i.i, %0
   %i.gt = lshr i32 %.1114162.us.i.i, 3            ; 6 uses
   %i.gu = icmp samesign ugt i32 %.1114162.us.i.i, 15
-  br i1 %i.gu, label %.preheader147.split.us.us.split.us.preheader.i.i, label %.preheader147.split.us.us.split.split.us.preheader.i.i
+  %7 = sext i32 %.pn129.us.i.i to i64             ; 6 uses
+  br i1 %i.gu, label %.preheader147.split.us.us.split.us.preheader.i.i, label %.preheader147.split.us.us.split.split.us.i.i.preheader
+
+.preheader147.split.us.us.split.split.us.i.i.preheader: ; preds = %.preheader147.us.i.i
+  br i1 %i.bh, label %.preheader147.split.us.us.split.split.us.i.i.epil.preheader, label %.preheader147.split.us.us.split.split.us.i.i
 
 .preheader147.split.us.us.split.us.preheader.i.i: ; preds = %.preheader147.us.i.i
-  %7 = sext i32 %.pn129.us.i.i to i64             ; 3 uses
   br i1 %i.bi, label %.preheader147.split.us.us.split.us.i.i.epil.preheader, label %.preheader147.split.us.us.split.us.i.i
 
 .preheader147.split.us.us.split.us.i.i:           ; preds = %.preheader147.split.us.us.split.us.preheader.i.i, %.preheader147.split.us.us.split.us.i.i
@@ -245,13 +248,9 @@ setVal.exit.i.i:                                  ; preds = %setVal.exit.i.i.pre
   %niter257.ncmp.1 = icmp eq i64 %niter257.next.1, %unroll_iter256
   br i1 %niter257.ncmp.1, label %.split.us.us.i.i.loopexit.unr-lcssa, label %.preheader147.split.us.us.split.us.i.i, !llvm.loop !35
 
-.preheader147.split.us.us.split.split.us.preheader.i.i: ; preds = %.preheader147.us.i.i
-  %8 = zext nneg i32 %.pn129.us.i.i to i64        ; 3 uses
-  br i1 %i.bh, label %.preheader147.split.us.us.split.split.us.i.i.epil.preheader, label %.preheader147.split.us.us.split.split.us.i.i
-
-.preheader147.split.us.us.split.split.us.i.i:     ; preds = %.preheader147.split.us.us.split.split.us.preheader.i.i, %setVal.exit136.us.us.us167.i.i.1
-  %indvars.iv249.i.i = phi i64 [ %indvars.iv.next250.i.i.1, %setVal.exit136.us.us.us167.i.i.1 ], [ 0, %.preheader147.split.us.us.split.split.us.preheader.i.i ] ; 5 uses
-  %niter252 = phi i64 [ %niter252.next.1, %setVal.exit136.us.us.us167.i.i.1 ], [ 0, %.preheader147.split.us.us.split.split.us.preheader.i.i ]
+.preheader147.split.us.us.split.split.us.i.i:     ; preds = %.preheader147.split.us.us.split.split.us.i.i.preheader, %setVal.exit136.us.us.us167.i.i.1
+  %indvars.iv249.i.i = phi i64 [ %indvars.iv.next250.i.i.1, %setVal.exit136.us.us.us167.i.i.1 ], [ 0, %.preheader147.split.us.us.split.split.us.i.i.preheader ] ; 5 uses
+  %niter252 = phi i64 [ %niter252.next.1, %setVal.exit136.us.us.us167.i.i.1 ], [ 0, %.preheader147.split.us.us.split.split.us.i.i.preheader ]
   %i.hn = trunc nuw nsw i64 %indvars.iv249.i.i to i32
   %i.ho = lshr i32 %i.hn, 3
   %i.hp = add nuw nsw i32 %i.ho, %i.gt
@@ -260,7 +259,7 @@ setVal.exit.i.i:                                  ; preds = %setVal.exit.i.i.pre
   br i1 %i.hr, label %setVal.exit136.us.us.us167.i.i, label %setVal.exit137.us.us.us166.i.i
 
 setVal.exit137.us.us.us166.i.i:                   ; preds = %.preheader147.split.us.us.split.split.us.i.i
-  %i.hs = add nuw nsw i64 %indvars.iv249.i.i, %8
+  %i.hs = add nuw nsw i64 %indvars.iv249.i.i, %7
   %i.ht = mul nsw i64 %i.hs, %i.gq
   %i.hu = getelementptr i8, ptr %i.cv, i64 %i.ht  ; 2 uses
   %i.hv = getelementptr i8, ptr %i.hu, i64 2
@@ -279,7 +278,7 @@ setVal.exit136.us.us.us167.i.i:                   ; preds = %setVal.exit137.us.u
 
 setVal.exit137.us.us.us166.i.i.1:                 ; preds = %setVal.exit136.us.us.us167.i.i
   %indvars.iv.next250.i.i = or disjoint i64 %indvars.iv249.i.i, 1
-  %i.ic = add nuw nsw i64 %indvars.iv.next250.i.i, %8
+  %i.ic = add nuw nsw i64 %indvars.iv.next250.i.i, %7
   %i.id = mul nsw i64 %i.ic, %i.gq
   %i.ie = getelementptr i8, ptr %i.cv, i64 %i.id  ; 2 uses
   %i.if = getelementptr i8, ptr %i.ie, i64 2
@@ -316,8 +315,8 @@ setVal.exit136.us.us.us167.i.i.1:                 ; preds = %setVal.exit137.us.u
 .split.us.us.i.i.loopexit236.unr-lcssa:           ; preds = %setVal.exit136.us.us.us167.i.i.1
   br i1 %lcmp.mod249.not, label %.split.us.us.i.i, label %.preheader147.split.us.us.split.split.us.i.i.epil.preheader
 
-.preheader147.split.us.us.split.split.us.i.i.epil.preheader: ; preds = %.split.us.us.i.i.loopexit236.unr-lcssa, %.preheader147.split.us.us.split.split.us.preheader.i.i
-  %indvars.iv249.i.i.epil.init = phi i64 [ 0, %.preheader147.split.us.us.split.split.us.preheader.i.i ], [ %indvars.iv.next250.i.i.1, %.split.us.us.i.i.loopexit236.unr-lcssa ] ; 2 uses
+.preheader147.split.us.us.split.split.us.i.i.epil.preheader: ; preds = %.split.us.us.i.i.loopexit236.unr-lcssa, %.preheader147.split.us.us.split.split.us.i.i.preheader
+  %indvars.iv249.i.i.epil.init = phi i64 [ 0, %.preheader147.split.us.us.split.split.us.i.i.preheader ], [ %indvars.iv.next250.i.i.1, %.split.us.us.i.i.loopexit236.unr-lcssa ] ; 2 uses
   call void @llvm.assume(i1 %lcmp.mod250)
   %i.iq = trunc nuw nsw i64 %indvars.iv249.i.i.epil.init to i32
   %i.ir = lshr i32 %i.iq, 3
@@ -327,7 +326,7 @@ setVal.exit136.us.us.us167.i.i.1:                 ; preds = %setVal.exit137.us.u
   br i1 %i.iu, label %.split.us.us.i.i, label %setVal.exit137.us.us.us166.i.i.epil
 
 setVal.exit137.us.us.us166.i.i.epil:              ; preds = %.preheader147.split.us.us.split.split.us.i.i.epil.preheader
-  %i.iv = add nuw nsw i64 %indvars.iv249.i.i.epil.init, %8
+  %i.iv = add nuw nsw i64 %indvars.iv249.i.i.epil.init, %7
   %i.iw = mul nsw i64 %i.iv, %i.gq
   %i.ix = getelementptr i8, ptr %i.cv, i64 %i.iw  ; 2 uses
   %i.iy = getelementptr i8, ptr %i.ix, i64 2
@@ -354,19 +353,22 @@ setVal.exit135.i.i:                               ; preds = %setVal.exit135.i.i.
   %i.jc = xor i32 %.1114162.i.i, -1
   %i.jd = add nsw i32 %1, %i.jc
   %.pn130.i.i = select i1 %.not.i, i32 %.1114162.i.i, i32 %i.jd
-  %.pn129.i.i = mul nsw i32 %.pn130.i.i, %0       ; 2 uses
+  %.pn129.i.i = mul nsw i32 %.pn130.i.i, %0
   %i.je = lshr i32 %.1114162.i.i, 3               ; 6 uses
   %i.jf = icmp samesign ugt i32 %.1114162.i.i, 15
-  br i1 %i.jf, label %.preheader147.split.split.us.preheader.i.i, label %.preheader147.split.split.split.us.preheader.i.i
+  %8 = sext i32 %.pn129.i.i to i64                ; 6 uses
+  br i1 %i.jf, label %.preheader147.split.split.us.preheader.i.i, label %.preheader147.split.split.split.us.i.i.preheader
+
+.preheader147.split.split.split.us.i.i.preheader: ; preds = %.preheader147.i.i
+  br i1 %i.bf, label %.preheader147.split.split.split.us.i.i.epil.preheader, label %.preheader147.split.split.split.us.i.i
 
 .preheader147.split.split.us.preheader.i.i:       ; preds = %.preheader147.i.i
-  %9 = sext i32 %.pn129.i.i to i64                ; 3 uses
   br i1 %i.bg, label %.preheader147.split.split.us.i.i.epil.preheader, label %.preheader147.split.split.us.i.i
 
 .preheader147.split.split.us.i.i:                 ; preds = %.preheader147.split.split.us.preheader.i.i, %.preheader147.split.split.us.i.i
   %indvars.iv236.i.i = phi i64 [ %indvars.iv.next237.i.i.1, %.preheader147.split.split.us.i.i ], [ 0, %.preheader147.split.split.us.preheader.i.i ] ; 5 uses
   %niter247 = phi i64 [ %niter247.next.1, %.preheader147.split.split.us.i.i ], [ 0, %.preheader147.split.split.us.preheader.i.i ]
-  %i.jg = add nsw i64 %indvars.iv236.i.i, %9
+  %i.jg = add nsw i64 %indvars.iv236.i.i, %8
   %i.jh = trunc nuw nsw i64 %indvars.iv236.i.i to i32
   %i.ji = lshr i32 %i.jh, 3
   %i.jj = add nuw nsw i32 %i.ji, %i.je
@@ -378,7 +380,7 @@ setVal.exit135.i.i:                               ; preds = %setVal.exit135.i.i.
   %i.jo = getelementptr i8, ptr %i.jn, i64 %.255.i
   store i16 0, ptr %i.jo, align 2, !tbaa !18
   %indvars.iv.next237.i.i = or disjoint i64 %indvars.iv236.i.i, 1
-  %i.jp = add nsw i64 %indvars.iv.next237.i.i, %9
+  %i.jp = add nsw i64 %indvars.iv.next237.i.i, %8
   %i.jq = trunc i64 %indvars.iv236.i.i to i32
   %i.jr = lshr i32 %i.jq, 3
   %i.js = add nuw nsw i32 %i.jr, %i.je
@@ -394,13 +396,9 @@ setVal.exit135.i.i:                               ; preds = %setVal.exit135.i.i.
   %niter247.ncmp.1 = icmp eq i64 %niter247.next.1, %unroll_iter246
   br i1 %niter247.ncmp.1, label %.split.i.i.loopexit.unr-lcssa, label %.preheader147.split.split.us.i.i, !llvm.loop !35
 
-.preheader147.split.split.split.us.preheader.i.i: ; preds = %.preheader147.i.i
-  %10 = zext nneg i32 %.pn129.i.i to i64          ; 3 uses
-  br i1 %i.bf, label %.preheader147.split.split.split.us.i.i.epil.preheader, label %.preheader147.split.split.split.us.i.i
-
-.preheader147.split.split.split.us.i.i:           ; preds = %.preheader147.split.split.split.us.preheader.i.i, %setVal.exit136.us160.i.i.1
-  %indvars.iv230.i.i = phi i64 [ %indvars.iv.next231.i.i.1, %setVal.exit136.us160.i.i.1 ], [ 0, %.preheader147.split.split.split.us.preheader.i.i ] ; 5 uses
-  %niter = phi i64 [ %niter.next.1, %setVal.exit136.us160.i.i.1 ], [ 0, %.preheader147.split.split.split.us.preheader.i.i ]
+.preheader147.split.split.split.us.i.i:           ; preds = %.preheader147.split.split.split.us.i.i.preheader, %setVal.exit136.us160.i.i.1
+  %indvars.iv230.i.i = phi i64 [ %indvars.iv.next231.i.i.1, %setVal.exit136.us160.i.i.1 ], [ 0, %.preheader147.split.split.split.us.i.i.preheader ] ; 5 uses
+  %niter = phi i64 [ %niter.next.1, %setVal.exit136.us160.i.i.1 ], [ 0, %.preheader147.split.split.split.us.i.i.preheader ]
   %i.jy = trunc nuw nsw i64 %indvars.iv230.i.i to i32
   %i.jz = lshr i32 %i.jy, 3
   %i.ka = add nuw nsw i32 %i.jz, %i.je
@@ -409,7 +407,7 @@ setVal.exit135.i.i:                               ; preds = %setVal.exit135.i.i.
   br i1 %i.kc, label %setVal.exit136.us160.i.i, label %setVal.exit137.thread.us159.i.i
 
 setVal.exit137.thread.us159.i.i:                  ; preds = %.preheader147.split.split.split.us.i.i
-  %i.kd = add nuw nsw i64 %indvars.iv230.i.i, %10
+  %i.kd = add nuw nsw i64 %indvars.iv230.i.i, %8
   %i.ke = mul nsw i64 %i.kd, %i.gp
   %i.kf = getelementptr [2 x i8], ptr %i.cv, i64 %i.ke ; 2 uses
   %i.kg = getelementptr i8, ptr %i.kf, i64 4
@@ -428,7 +426,7 @@ setVal.exit136.us160.i.i:                         ; preds = %setVal.exit137.thre
 
 setVal.exit137.thread.us159.i.i.1:                ; preds = %setVal.exit136.us160.i.i
   %indvars.iv.next231.i.i = or disjoint i64 %indvars.iv230.i.i, 1
-  %i.kn = add nuw nsw i64 %indvars.iv.next231.i.i, %10
+  %i.kn = add nuw nsw i64 %indvars.iv.next231.i.i, %8
   %i.ko = mul nsw i64 %i.kn, %i.gp
   %i.kp = getelementptr [2 x i8], ptr %i.cv, i64 %i.ko ; 2 uses
   %i.kq = getelementptr i8, ptr %i.kp, i64 4
@@ -449,7 +447,7 @@ setVal.exit136.us160.i.i.1:                       ; preds = %setVal.exit137.thre
 .preheader147.split.split.us.i.i.epil.preheader:  ; preds = %.split.i.i.loopexit.unr-lcssa, %.preheader147.split.split.us.preheader.i.i
   %indvars.iv236.i.i.epil.init = phi i64 [ 0, %.preheader147.split.split.us.preheader.i.i ], [ %indvars.iv.next237.i.i.1, %.split.i.i.loopexit.unr-lcssa ] ; 2 uses
   call void @llvm.assume(i1 %lcmp.mod245)
-  %i.ks = add nsw i64 %indvars.iv236.i.i.epil.init, %9
+  %i.ks = add nsw i64 %indvars.iv236.i.i.epil.init, %8
   %i.kt = trunc nuw nsw i64 %indvars.iv236.i.i.epil.init to i32
   %i.ku = lshr i32 %i.kt, 3
   %i.kv = add nuw nsw i32 %i.ku, %i.je
@@ -465,8 +463,8 @@ setVal.exit136.us160.i.i.1:                       ; preds = %setVal.exit137.thre
 .split.i.i.loopexit237.unr-lcssa:                 ; preds = %setVal.exit136.us160.i.i.1
   br i1 %lcmp.mod.not, label %.split.i.i, label %.preheader147.split.split.split.us.i.i.epil.preheader
 
-.preheader147.split.split.split.us.i.i.epil.preheader: ; preds = %.split.i.i.loopexit237.unr-lcssa, %.preheader147.split.split.split.us.preheader.i.i
-  %indvars.iv230.i.i.epil.init = phi i64 [ 0, %.preheader147.split.split.split.us.preheader.i.i ], [ %indvars.iv.next231.i.i.1, %.split.i.i.loopexit237.unr-lcssa ] ; 2 uses
+.preheader147.split.split.split.us.i.i.epil.preheader: ; preds = %.split.i.i.loopexit237.unr-lcssa, %.preheader147.split.split.split.us.i.i.preheader
+  %indvars.iv230.i.i.epil.init = phi i64 [ 0, %.preheader147.split.split.split.us.i.i.preheader ], [ %indvars.iv.next231.i.i.1, %.split.i.i.loopexit237.unr-lcssa ] ; 2 uses
   call void @llvm.assume(i1 %lcmp.mod242)
   %i.lb = trunc nuw nsw i64 %indvars.iv230.i.i.epil.init to i32
   %i.lc = lshr i32 %i.lb, 3
@@ -476,7 +474,7 @@ setVal.exit136.us160.i.i.1:                       ; preds = %setVal.exit137.thre
   br i1 %i.lf, label %.split.i.i, label %setVal.exit137.thread.us159.i.i.epil
 
 setVal.exit137.thread.us159.i.i.epil:             ; preds = %.preheader147.split.split.split.us.i.i.epil.preheader
-  %i.lg = add nuw nsw i64 %indvars.iv230.i.i.epil.init, %10
+  %i.lg = add nuw nsw i64 %indvars.iv230.i.i.epil.init, %8
   %i.lh = mul nsw i64 %i.lg, %i.gp
   %i.li = getelementptr [2 x i8], ptr %i.cv, i64 %i.lh ; 2 uses
   %i.lj = getelementptr i8, ptr %i.li, i64 4
@@ -521,18 +519,15 @@ bb.ag:                                            ; preds = %bb.ae
   %i.mb = xor i32 %.2115203.i.i, -1
   %i.mc = add nsw i32 %1, %i.mb
   %.pn127.i.i = select i1 %.not.i, i32 %.2115203.i.i, i32 %i.mc
-  %.pn.i.i = mul nsw i32 %.pn127.i.i, %0          ; 2 uses
+  %.pn.i.i = mul nsw i32 %.pn127.i.i, %0
   %i.md = lshr i32 %.2115203.i.i, 3               ; 7 uses
   %i.me = icmp samesign ult i32 %.2115203.i.i, 16
-  br i1 %i.me, label %.preheader.split.us.preheader.i.i, label %.preheader.split.i.i
+  %9 = sext i32 %.pn.i.i to i64                   ; 7 uses
+  br i1 %i.me, label %.preheader.split.us.i.i, label %.preheader.split.i.i
 
-.preheader.split.us.preheader.i.i:                ; preds = %.preheader.i.i
-  %11 = zext nneg i32 %.pn.i.i to i64
-  br label %.preheader.split.us.i.i
-
-.preheader.split.us.i.i:                          ; preds = %setVal.exit141.us.i.i, %.preheader.split.us.preheader.i.i
-  %indvars.iv307.i.i = phi i64 [ 0, %.preheader.split.us.preheader.i.i ], [ %indvars.iv.next308.i.i, %setVal.exit141.us.i.i ] ; 3 uses
-  %i.mf = add nuw nsw i64 %indvars.iv307.i.i, %11
+.preheader.split.us.i.i:                          ; preds = %.preheader.i.i, %setVal.exit141.us.i.i
+  %indvars.iv307.i.i = phi i64 [ %indvars.iv.next308.i.i, %setVal.exit141.us.i.i ], [ 0, %.preheader.i.i ] ; 3 uses
+  %i.mf = add nuw nsw i64 %indvars.iv307.i.i, %9
   %i.mg = trunc nuw nsw i64 %indvars.iv307.i.i to i32
   %i.mh = lshr i32 %i.mg, 3
   %i.mi = add nuw nsw i32 %i.mh, %i.md
@@ -582,7 +577,6 @@ setVal.exit141.us.i.i:                            ; preds = %bb.ak, %bb.aj, %set
   br i1 %exitcond312.not.i.i, label %.split191.us.i.i, label %.preheader.split.us.i.i, !llvm.loop !38
 
 .preheader.split.i.i:                             ; preds = %.preheader.i.i
-  %12 = sext i32 %.pn.i.i to i64                  ; 6 uses
   br i1 %i.lu, label %.preheader.split.split.us.i.i.preheader, label %.preheader.split.split.split.us.i.i.preheader
 
 .preheader.split.split.split.us.i.i.preheader:    ; preds = %.preheader.split.i.i
@@ -602,7 +596,7 @@ setVal.exit141.us.i.i:                            ; preds = %bb.ak, %bb.aj, %set
   br i1 %i.mv, label %setVal.exit141.us196.i.i, label %setVal.exit142.us195.i.i
 
 setVal.exit142.us195.i.i:                         ; preds = %.preheader.split.split.us.i.i
-  %i.mw = add nsw i64 %indvars.iv301.i.i, %12
+  %i.mw = add nsw i64 %indvars.iv301.i.i, %9
   %i.mx = mul nsw i64 %i.mw, %i.lx                ; 2 uses
   %gep341.i.i = getelementptr i8, ptr %invariant.gep340.i.i, i64 %i.mx
   store i8 %i.lw, ptr %gep341.i.i, align 1, !tbaa !16
@@ -620,7 +614,7 @@ setVal.exit141.us196.i.i:                         ; preds = %setVal.exit142.us19
 
 setVal.exit142.us195.i.i.1:                       ; preds = %setVal.exit141.us196.i.i
   %indvars.iv.next302.i.i = or disjoint i64 %indvars.iv301.i.i, 1
-  %i.nd = add nsw i64 %indvars.iv.next302.i.i, %12
+  %i.nd = add nsw i64 %indvars.iv.next302.i.i, %9
   %i.ne = mul nsw i64 %i.nd, %i.lx                ; 2 uses
   %gep341.i.i.1 = getelementptr i8, ptr %invariant.gep340.i.i, i64 %i.ne
   store i8 %i.lw, ptr %gep341.i.i.1, align 1, !tbaa !16
@@ -645,7 +639,7 @@ setVal.exit141.us196.i.i.1:                       ; preds = %setVal.exit142.us19
   br i1 %i.nj, label %setVal.exit141.us201.i.i, label %setVal.exit142.thread.us200.i.i
 
 setVal.exit142.thread.us200.i.i:                  ; preds = %.preheader.split.split.split.us.i.i
-  %i.nk = add nsw i64 %indvars.iv295.i.i, %12
+  %i.nk = add nsw i64 %indvars.iv295.i.i, %9
   %i.nl = mul nsw i64 %i.nk, %i.lx                ; 2 uses
   %gep337.i.i = getelementptr [2 x i8], ptr %invariant.gep336.i.i, i64 %i.nl
   store i16 %i.lv, ptr %gep337.i.i, align 2, !tbaa !18
@@ -663,7 +657,7 @@ setVal.exit141.us201.i.i:                         ; preds = %setVal.exit142.thre
 
 setVal.exit142.thread.us200.i.i.1:                ; preds = %setVal.exit141.us201.i.i
   %indvars.iv.next296.i.i = or disjoint i64 %indvars.iv295.i.i, 1
-  %i.nr = add nsw i64 %indvars.iv.next296.i.i, %12
+  %i.nr = add nsw i64 %indvars.iv.next296.i.i, %9
   %i.ns = mul nsw i64 %i.nr, %i.lx                ; 2 uses
   %gep337.i.i.1 = getelementptr [2 x i8], ptr %invariant.gep336.i.i, i64 %i.ns
   store i16 %i.lv, ptr %gep337.i.i.1, align 2, !tbaa !18
@@ -691,7 +685,7 @@ setVal.exit141.us201.i.i.1:                       ; preds = %setVal.exit142.thre
   br i1 %i.nx, label %.split191.us.i.i, label %setVal.exit142.us195.i.i.epil
 
 setVal.exit142.us195.i.i.epil:                    ; preds = %.preheader.split.split.us.i.i.epil.preheader
-  %i.ny = add nsw i64 %indvars.iv301.i.i.epil.init, %12
+  %i.ny = add nsw i64 %indvars.iv301.i.i.epil.init, %9
   %i.nz = mul nsw i64 %i.ny, %i.lx                ; 2 uses
   %gep341.i.i.epil = getelementptr i8, ptr %invariant.gep340.i.i, i64 %i.nz
   store i8 %i.lw, ptr %gep341.i.i.epil, align 1, !tbaa !16
@@ -713,7 +707,7 @@ setVal.exit142.us195.i.i.epil:                    ; preds = %.preheader.split.sp
   br i1 %i.oe, label %.split191.us.i.i, label %setVal.exit142.thread.us200.i.i.epil
 
 setVal.exit142.thread.us200.i.i.epil:             ; preds = %.preheader.split.split.split.us.i.i.epil.preheader
-  %i.of = add nsw i64 %indvars.iv295.i.i.epil.init, %12
+  %i.of = add nsw i64 %indvars.iv295.i.i.epil.init, %9
   %i.og = mul nsw i64 %i.of, %i.lx                ; 2 uses
   %gep337.i.i.epil = getelementptr [2 x i8], ptr %invariant.gep336.i.i, i64 %i.og
   store i16 %i.lv, ptr %gep337.i.i.epil, align 2, !tbaa !18

@@ -205,7 +205,7 @@ bb.a:
   %i.e = sub i64 %i.c, %i.d
   %i.f = lshr exact i64 %i.e, 4                   ; 2 uses
   %i.g = trunc i64 %i.f to i32                    ; 5 uses
-  %i.h = add nsw i32 %i.g, 1                      ; 8 uses
+  %i.h = add nsw i32 %i.g, 1                      ; 7 uses
   store i32 0, ptr %4, align 8, !tbaa !125
   %i.i = icmp ne ptr %1, null                     ; 4 uses
   br i1 %i.i, label %bb.j, label %bb.b
@@ -417,11 +417,11 @@ bb.u:                                             ; preds = %bb.t, %.thread
 
 bb.v:                                             ; preds = %bb.u
   %i.cu = icmp sgt i32 %i.g, -2
+  %5 = sext i32 %i.h to i64                       ; 2 uses
   br i1 %i.cu, label %.preheader.i, label %bb.w
 
 .preheader.i:                                     ; preds = %bb.v
   %i.cv = load ptr, ptr %i.b, align 8, !tbaa !117
-  %5 = zext nneg i32 %i.h to i64
   %i.cw = getelementptr inbounds nuw [16 x i8], ptr %i.cv, i64 %5 ; 4 uses
   %i.cx = load ptr, ptr %i.a, align 8, !tbaa !101 ; 2 uses
   %i.cy = icmp ult ptr %i.cx, %i.cw
@@ -437,8 +437,7 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %bb.v
   %i.dd = load ptr, ptr %i.a, align 8, !tbaa !101
-  %6 = sext i32 %i.h to i64
-  %i.de = getelementptr [16 x i8], ptr %i.dd, i64 %6
+  %i.de = getelementptr [16 x i8], ptr %i.dd, i64 %5
   %i.df = getelementptr i8, ptr %i.de, i64 16
   br label %lua_settop.exit
 
@@ -841,12 +840,12 @@ bb.p:                                             ; preds = %lua_next.exit, %.lo
 define internal fastcc void @lua_setmetatable(ptr nofree noundef captures(none) %0, i32 noundef range(i32 -2, 3) %1) unnamed_addr #8 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
+  %2 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !117
-  %2 = zext nneg i32 %1 to i64
   %i.d = getelementptr [16 x i8], ptr %i.c, i64 %2
   %i.e = getelementptr i8, ptr %i.d, i64 -16      ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -858,8 +857,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !101  ; 2 uses
-  %3 = sext i32 %1 to i64
-  %i.j = getelementptr inbounds [16 x i8], ptr %i.i, i64 %3
+  %i.j = getelementptr inbounds [16 x i8], ptr %i.i, i64 %2
   br label %index2adr.exit
 
 index2adr.exit:                                   ; preds = %bb.b, %bb.c

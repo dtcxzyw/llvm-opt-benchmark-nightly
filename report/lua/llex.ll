@@ -190,10 +190,10 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define hidden ptr @luaX_token2str(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = icmp slt i32 %1, 256
+  %2 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.a, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %2 = sext i32 %1 to i64
   %i.b = getelementptr i8, ptr @luai_ctype_, i64 %2
   %i.c = getelementptr i8, ptr %i.b, i64 1
   %i.d = load i8, ptr %i.c, align 1, !tbaa !14
@@ -212,8 +212,7 @@ bb.d:                                             ; preds = %bb.b
   br label %bb.g
 
 bb.e:                                             ; preds = %bb.a
-  %3 = zext nneg i32 %1 to i64
-  %i.j = getelementptr [8 x i8], ptr @luaX_tokens, i64 %3
+  %i.j = getelementptr [8 x i8], ptr @luaX_tokens, i64 %2
   %i.k = getelementptr i8, ptr %i.j, i64 -2048
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !25   ; 2 uses
   %i.m = icmp samesign ult i32 %1, 289
@@ -309,10 +308,10 @@ save.exit:                                        ; preds = %.save.exit_crit_edg
 
 bb.g:                                             ; preds = %bb.b
   %i.ac = icmp slt i32 %2, 256
+  %3 = sext i32 %2 to i64                         ; 2 uses
   br i1 %i.ac, label %bb.h, label %bb.k
 
 bb.h:                                             ; preds = %bb.g
-  %3 = sext i32 %2 to i64
   %i.ad = getelementptr i8, ptr @luai_ctype_, i64 %3
   %i.ae = getelementptr i8, ptr %i.ad, i64 1
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !14
@@ -329,8 +328,7 @@ bb.j:                                             ; preds = %bb.h
   br label %txtToken.exit
 
 bb.k:                                             ; preds = %bb.g
-  %4 = zext nneg i32 %2 to i64
-  %i.aj = getelementptr [8 x i8], ptr @luaX_tokens, i64 %4
+  %i.aj = getelementptr [8 x i8], ptr @luaX_tokens, i64 %3
   %i.ak = getelementptr i8, ptr %i.aj, i64 -2048
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !25 ; 2 uses
   %i.am = icmp samesign ult i32 %2, 289

@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %.lr.ph77.i.i.i.i
   %i.bo = phi i64 [ %i.cc, %bb.m ], [ %i.bm, %bb.j ] ; 2 uses
   %i.bp = phi ptr [ %i.cb, %bb.m ], [ %i.bl, %bb.j ] ; 3 uses
   %.05.i.i.i.i.i.i.i = phi i64 [ %i.ca, %bb.m ], [ 0, %bb.j ] ; 2 uses
-  %i.bq = load i8, ptr %i.bp, align 1, !tbaa !12  ; 4 uses
+  %i.bq = load i8, ptr %i.bp, align 1, !tbaa !12  ; 3 uses
   %i.br = sext i8 %i.bq to i32
   %i.bs = call i32 @isalpha(i32 noundef %i.br) #13, !inline_history !31
   %.not.i.i.i.i.i.i.i = icmp eq i32 %i.bs, 0
@@ -214,19 +214,18 @@ bb.k:                                             ; preds = %.preheader.i.i.i.i.
   %i.bu = mul nuw i64 %.05.i.i.i.i.i.i.i, 26      ; 2 uses
   %i.bv = add i8 %i.bq, -97
   %or.cond1.i.i.i.i.i.i.i = icmp ult i8 %i.bv, 26
+  %7 = sext i8 %i.bq to i64                       ; 2 uses
   br i1 %or.cond1.i.i.i.i.i.i.i, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %7 = zext nneg i8 %i.bq to i64
   %i.bw = add i64 %i.bu, -97
   %i.bx = add i64 %i.bw, %7                       ; 3 uses
   %i.by = icmp slt i64 %i.bx, 1
   br i1 %i.by, label %_ZN12_GLOBAL__N_19Demangler18parseSymbolBackrefEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.sink.split.i.i.i.i, label %bb.n
 
 bb.m:                                             ; preds = %bb.k
-  %8 = sext i8 %i.bq to i64
   %i.bz = add i64 %i.bu, -65
-  %i.ca = add i64 %i.bz, %8
+  %i.ca = add i64 %i.bz, %7
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bp, i64 1
   %i.cc = add i64 %i.bo, -1                       ; 2 uses
   %i.cd = icmp eq i64 %i.cc, 0
@@ -457,7 +456,7 @@ bb.y:                                             ; preds = %.critedge.thread19.
   %.pn.i.i.i.i = phi ptr [ %i.ff, %bb.ab ], [ %i.fa, %bb.y ]
   %.05.i.i.i.i.i = phi i64 [ %i.ft, %bb.ab ], [ 0, %bb.y ] ; 2 uses
   %i.ff = getelementptr inbounds nuw i8, ptr %.pn.i.i.i.i, i64 1 ; 2 uses
-  %i.fg = load i8, ptr %i.ff, align 1, !tbaa !12  ; 4 uses
+  %i.fg = load i8, ptr %i.ff, align 1, !tbaa !12  ; 3 uses
   %i.fh = sext i8 %i.fg to i32
   %i.fi = call i32 @isalpha(i32 noundef %i.fh) #13
   %.not.i.i16.i.i.i = icmp eq i32 %i.fi, 0
@@ -469,12 +468,12 @@ bb.z:                                             ; preds = %.preheader.i.i15.i.
   %i.fk = mul nuw i64 %.05.i.i.i.i.i, 26          ; 2 uses
   %i.fl = add i8 %i.fg, -97
   %or.cond1.i.i.i.i.i = icmp ult i8 %i.fl, 26
+  %8 = sext i8 %i.fg to i64                       ; 2 uses
   br i1 %or.cond1.i.i.i.i.i, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
-  %9 = zext nneg i8 %i.fg to i64
   %i.fm = add i64 %i.fk, -97
-  %i.fn = add i64 %i.fm, %9                       ; 3 uses
+  %i.fn = add i64 %i.fm, %8                       ; 3 uses
   %i.fo = icmp slt i64 %i.fn, 1
   %i.fp = ptrtoint ptr %i.fa to i64
   %i.fq = sub i64 %i.fp, %i.ai
@@ -483,9 +482,8 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %or.cond.i17.i.i.i, label %_ZN12_GLOBAL__N_19Demangler14parseQualifiedEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.i.thread.i, label %.split.i.i.i
 
 bb.ab:                                            ; preds = %bb.z
-  %10 = sext i8 %i.fg to i64
   %i.fs = add i64 %i.fk, -65
-  %i.ft = add i64 %i.fs, %10
+  %i.ft = add i64 %i.fs, %8
   %i.fu = add i64 %.sroa.0.0.i.i.i.i, -1          ; 2 uses
   %i.fv = icmp eq i64 %i.fu, 0
   br i1 %i.fv, label %_ZN12_GLOBAL__N_19Demangler14parseQualifiedEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.i.thread.i, label %.preheader.i.i15.i.i.i, !llvm.loop !0
@@ -888,7 +886,7 @@ bb.c:                                             ; preds = %bb.a
   %i.p = phi ptr [ %i.ac, %bb.f ], [ %i.l, %bb.c ] ; 3 uses
   %.05.i.i = phi i64 [ %i.ab, %bb.f ], [ 0, %bb.c ] ; 2 uses
   %i.q = phi i64 [ %i.ad, %bb.f ], [ %i.n, %bb.c ] ; 2 uses
-  %i.r = load i8, ptr %i.p, align 1, !tbaa !12    ; 4 uses
+  %i.r = load i8, ptr %i.p, align 1, !tbaa !12    ; 3 uses
   %i.s = sext i8 %i.r to i32
   %i.t = tail call i32 @isalpha(i32 noundef %i.s) #13
   %.not.i.i = icmp eq i32 %i.t, 0
@@ -900,19 +898,18 @@ bb.d:                                             ; preds = %.preheader.i.i
   %i.v = mul nuw i64 %.05.i.i, 26                 ; 2 uses
   %i.w = add i8 %i.r, -97
   %or.cond1.i.i = icmp ult i8 %i.w, 26
+  %4 = sext i8 %i.r to i64                        ; 2 uses
   br i1 %or.cond1.i.i, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %4 = zext nneg i8 %i.r to i64
   %i.x = add i64 %i.v, -97
   %i.y = add i64 %i.x, %4                         ; 3 uses
   %i.z = icmp slt i64 %i.y, 1
   br i1 %i.z, label %.sink.split, label %bb.g
 
 bb.f:                                             ; preds = %bb.d
-  %5 = sext i8 %i.r to i64
   %i.aa = add i64 %i.v, -65
-  %i.ab = add i64 %i.aa, %5
+  %i.ab = add i64 %i.aa, %4
   %i.ac = getelementptr inbounds nuw i8, ptr %i.p, i64 1 ; 2 uses
   store ptr %i.ac, ptr %i.a, align 8, !tbaa !27
   %i.ad = add i64 %i.q, -1                        ; 3 uses

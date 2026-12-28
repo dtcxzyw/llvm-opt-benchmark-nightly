@@ -204,12 +204,12 @@ front_combine.exit170.i:                          ; preds = %bb.ai, %bb.ah
   br label %can_combine_front.exit168.thread265.i
 
 overlap_front.exit.i:                             ; preds = %bb.u, %can_merge_front.exit.i
-  %i.ic = add nuw i32 %i.x, 1                     ; 6 uses
+  %i.ic = add nuw i32 %i.x, 1                     ; 5 uses
   %i.id = icmp slt i32 %i.ic, %.val138.i
-  br i1 %i.id, label %bb.aj, label %5
+  %4 = sext i32 %i.ic to i64                      ; 3 uses
+  br i1 %i.id, label %bb.aj, label %insert_at.exit175.i
 
 bb.aj:                                            ; preds = %overlap_front.exit.i
-  %4 = sext i32 %i.ic to i64                      ; 3 uses
   %i.ie = getelementptr [8 x i8], ptr %.val141.i, i64 %4 ; 3 uses
   %i.if = load i64, ptr %i.ie, align 8
   %i.ig = lshr i64 %i.if, 9
@@ -229,10 +229,6 @@ bb.ak:                                            ; preds = %bb.aj
   %i.iq = tail call i64 @llvm.umin.i64(i64 %.1.i, i64 %i.ip)
   br label %bb.al
 
-5:                                                ; preds = %overlap_front.exit.i
-  %.pre291.i = zext nneg i32 %i.ic to i64
-  br label %insert_at.exit175.i
-
 bb.al:                                            ; preds = %bb.ak, %bb.aj
   %.sroa.23.1.ph.i = phi i64 [ %i.iq, %bb.ak ], [ %.1.i, %bb.aj ]
   %i.ir = getelementptr i8, ptr %i.ie, i64 8
@@ -242,15 +238,14 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %i.ir, ptr align 8 %i.ie, i64 %i.iu, i1 false)
   br label %insert_at.exit175.i
 
-insert_at.exit175.i:                              ; preds = %bb.al, %5
-  %.sroa.23.1318.i = phi i64 [ %.1.i, %5 ], [ %.sroa.23.1.ph.i, %bb.al ]
-  %.pre-phi292317.i = phi i64 [ %.pre291.i, %5 ], [ %4, %bb.al ]
-  %i.iv = tail call i64 @llvm.umin.i64(i64 %.sroa.23.1318.i, i64 512) ; 2 uses
+insert_at.exit175.i:                              ; preds = %bb.al, %overlap_front.exit.i
+  %.pre-phi292317.i = phi i64 [ %.sroa.23.1.ph.i, %bb.al ], [ %.1.i, %overlap_front.exit.i ]
+  %i.iv = tail call i64 @llvm.umin.i64(i64 %.pre-phi292317.i, i64 512) ; 2 uses
   %i.iw = shl i64 %.0106.i, 9
   %i.ix = add nsw i64 %i.iv, -1
   %i.iy = or i64 %i.iw, %i.ix
   %i.iz = or i64 %i.iy, %i.m
-  %i.ja = getelementptr [8 x i8], ptr %.val141.i, i64 %.pre-phi292317.i
+  %i.ja = getelementptr [8 x i8], ptr %.val141.i, i64 %4
   store i64 %i.iz, ptr %i.ja, align 8
   %i.jb = load i32, ptr %i.l, align 8
   %i.jc = add i32 %i.jb, 1

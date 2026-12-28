@@ -205,7 +205,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !341  ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %i.h = load i32, ptr %i.g, align 8, !tbaa !115  ; 8 uses
+  %i.h = load i32, ptr %i.g, align 8, !tbaa !115  ; 7 uses
   %i.i = sext i32 %i.h to i64                     ; 3 uses
   %.not.i = icmp eq i32 %i.h, 0
   br i1 %.not.i, label %BN_is_zero.exit.thread, label %.lr.ph.i.i
@@ -265,14 +265,11 @@ BN_is_zero.exit.thread:                           ; preds = %bb.a, %BN_is_zero.e
 
 bb.b:                                             ; preds = %BN_is_zero.exit
   %i.u = icmp sgt i32 %i.h, 0                     ; 2 uses
-  br i1 %i.u, label %.lr.ph.i.i78, label %bn_minimal_width.exit.bn_minimal_width.exit.thread7_crit_edge.i
+  %7 = sext i32 %i.h to i64                       ; 2 uses
+  br i1 %i.u, label %bb.c, label %bn_minimal_width.exit.thread7.i
 
-.lr.ph.i.i78:                                     ; preds = %bb.b
-  %7 = zext nneg i32 %i.h to i64
-  br label %bb.c
-
-bb.c:                                             ; preds = %bb.d, %.lr.ph.i.i78
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ %7, %.lr.ph.i.i78 ] ; 4 uses
+bb.c:                                             ; preds = %bb.b, %bb.d
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ %7, %bb.b ] ; 4 uses
   %i.v = getelementptr [8 x i8], ptr %i.j, i64 %indvars.iv
   %i.w = getelementptr i8, ptr %i.v, i64 -8
   %i.x = load i64, ptr %i.w, align 8, !tbaa !98
@@ -284,12 +281,8 @@ bb.d:                                             ; preds = %bb.c
   %i.z = icmp sgt i64 %indvars.iv, 1
   br i1 %i.z, label %bb.c, label %BN_num_bits.exit, !llvm.loop !12
 
-bn_minimal_width.exit.bn_minimal_width.exit.thread7_crit_edge.i: ; preds = %bb.b
-  %8 = sext i32 %i.h to i64
-  br label %bn_minimal_width.exit.thread7.i
-
-bn_minimal_width.exit.thread7.i:                  ; preds = %bb.c, %bn_minimal_width.exit.bn_minimal_width.exit.thread7_crit_edge.i
-  %.0.lcssa.i9.i = phi i64 [ %8, %bn_minimal_width.exit.bn_minimal_width.exit.thread7_crit_edge.i ], [ %indvars.iv, %bb.c ]
+bn_minimal_width.exit.thread7.i:                  ; preds = %bb.c, %bb.b
+  %.0.lcssa.i9.i = phi i64 [ %7, %bb.b ], [ %indvars.iv, %bb.c ]
   %i.aa = getelementptr [8 x i8], ptr %i.j, i64 %.0.lcssa.i9.i
   %i.ab = getelementptr i8, ptr %i.aa, i64 -8
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !98 ; 3 uses

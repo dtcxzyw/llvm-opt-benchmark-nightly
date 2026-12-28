@@ -205,18 +205,17 @@ bb.a:
   %i.e = shl i32 %i.c, %.sroa.2.0.extract.trunc
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.g = load i32, ptr %i.f, align 8, !tbaa !80
-  %i.h = mul nsw i32 %i.g, %i.e                   ; 5 uses
+  %i.h = mul nsw i32 %i.g, %i.e                   ; 4 uses
   %i.i = icmp sgt i32 %i.h, 16384                 ; 2 uses
+  %6 = sext i32 %i.h to i64                       ; 2 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %6 = zext nneg i32 %i.h to i64
   %i.j = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %6) #27
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %7 = sext i32 %i.h to i64
-  %i.k = alloca i8, i64 %7, align 16
+  %i.k = alloca i8, i64 %6, align 16
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -524,19 +523,18 @@ bb.a:
   %i.g = shl i32 %i.d, %i.f
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 2 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !80   ; 2 uses
-  %i.j = mul nsw i32 %i.i, %i.g                   ; 4 uses
+  %i.j = mul nsw i32 %i.i, %i.g                   ; 3 uses
   %i.k = icmp sgt i32 %i.j, 16384                 ; 2 uses
+  %5 = sext i32 %i.j to i64                       ; 2 uses
   br i1 %i.k, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %5 = zext nneg i32 %i.j to i64
   %i.l = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %5) #27
   %.pre = load i32, ptr %i.h, align 8, !tbaa !80
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %6 = sext i32 %i.j to i64
-  %i.m = alloca i8, i64 %6, align 16
+  %i.m = alloca i8, i64 %5, align 16
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b

@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %_ZN4ncnnL27padding_
   %i.nd = load i32, ptr %i.aq, align 4, !tbaa !63 ; 2 uses
   %i.ne = load i32, ptr %i.ar, align 8, !tbaa !64 ; 9 uses
   %i.nf = load i32, ptr %i.as, align 4, !tbaa !65 ; 11 uses
-  %i.ng = shl i32 %i.cm, 2                        ; 6 uses
+  %i.ng = shl i32 %i.cm, 2                        ; 4 uses
   %i.nh = mul i32 %i.ng, %i.nc
   %i.ni = sext i32 %i.nh to i64                   ; 2 uses
   %i.nj = getelementptr inbounds [4 x i8], ptr %i.cv, i64 %i.ni ; 4 uses
@@ -446,11 +446,11 @@ bb.q:                                             ; preds = %bb.q, %.epil.prehea
   br i1 %i.nu, label %.epil.preheader433, label %.lr.ph20.us.i.new
 
 .preheader9.lr.ph.split.i:                        ; preds = %.preheader9.lr.ph.i
+  %10 = sext i32 %i.ng to i64                     ; 3 uses
   br i1 %i.nm, label %.preheader9.us28.preheader.i, label %.preheader9.lr.ph.split.split.i
 
 .preheader9.us28.preheader.i:                     ; preds = %.preheader9.lr.ph.split.i
   %wide.trip.count.i = zext nneg i32 %i.nf to i64 ; 2 uses
-  %10 = sext i32 %i.ng to i64
   %i.qk = sub nsw i64 0, %10
   %i.ql = icmp sgt i32 %i.cm, 0
   %i.qm = add i32 %i.cm, -1
@@ -609,8 +609,7 @@ bb.r:                                             ; preds = %bb.r, %.epil.prehea
   br i1 %i.sk, label %.preheader9.i.preheader, label %.preheader9.lr.ph.split.split.split.us.i
 
 .preheader9.i.preheader:                          ; preds = %.preheader9.lr.ph.split.split.i
-  %11 = zext nneg i32 %i.ng to i64
-  %i.sl = sub nsw i64 0, %11
+  %i.sl = sub nsw i64 0, %10
   %i.sm = add nsw i32 %i.cm, -1
   %xtraiter394 = and i32 %i.cm, 7                 ; 3 uses
   %i.sn = icmp ult i32 %i.sm, 7
@@ -620,12 +619,11 @@ bb.r:                                             ; preds = %bb.r, %.epil.prehea
   br label %.preheader9.i
 
 .preheader9.lr.ph.split.split.split.us.i:         ; preds = %.preheader9.lr.ph.split.split.i
-  %12 = sext i32 %i.ng to i64
   %i.so = add nsw i32 %i.nc, -1
   %i.sp = zext nneg i32 %i.so to i64
   %i.sq = shl nuw nsw i64 %i.sp, 2
   %i.sr = sub nuw nsw i64 -4, %i.sq
-  %i.ss = mul i64 %i.sr, %12
+  %i.ss = mul i64 %i.sr, %10
   %i.st = shl nsw i64 %i.ni, 2
   %i.su = getelementptr i8, ptr %i.cv, i64 %i.ss
   %scevgep.i = getelementptr i8, ptr %i.su, i64 %i.st

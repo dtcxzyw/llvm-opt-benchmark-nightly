@@ -202,17 +202,15 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.411.i)
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !341, !nonnull !52, !align !190
-  %i.y = load i32, ptr %i.x, align 4, !tbaa !146  ; 3 uses
-  %i.z = icmp slt i32 %i.y, 0                     ; 2 uses
+  %i.y = load i32, ptr %i.x, align 4, !tbaa !146  ; 2 uses
+  %i.z = icmp slt i32 %i.y, 0
   %i.aa = sext i32 %i.y to i64
-  %13 = zext nneg i32 %i.y to i64
   %.sink6.i.i.i.i.i.i.i = select i1 %i.z, i32 3, i32 2
-  %.sink.i.i.i.i.i.i.i = select i1 %i.z, i64 %i.aa, i64 %13
   %i.ab = load ptr, ptr %i.f, align 8, !tbaa !48  ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 72
   store i32 %.sink6.i.i.i.i.i.i.i, ptr %i.ac, align 8
   %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ab, i64 80
-  store i64 %.sink.i.i.i.i.i.i.i, ptr %.sroa.49.0..sroa_idx.i, align 8
+  store i64 %i.aa, ptr %.sroa.49.0..sroa_idx.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.410)
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !179, !nonnull !52

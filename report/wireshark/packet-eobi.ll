@@ -202,45 +202,43 @@ bb.l:                                             ; preds = %bb.k, %bb.dq
   %.0467610 = phi i32 [ 1, %bb.k ], [ %.1468, %bb.dq ] ; 16 uses
   %.0469609 = phi i32 [ 0, %bb.k ], [ %.1470, %bb.dq ] ; 16 uses
   %.0471608 = phi i32 [ 0, %bb.k ], [ %.1472, %bb.dq ] ; 17 uses
-  %.0473607 = phi i32 [ %i.ah, %bb.k ], [ %.1474, %bb.dq ] ; 28 uses
-  %.0475606 = phi i32 [ %i.y, %bb.k ], [ %.1476, %bb.dq ] ; 18 uses
+  %.0473607 = phi i32 [ %i.ah, %bb.k ], [ %.1474, %bb.dq ] ; 27 uses
+  %.0475606 = phi i32 [ %i.y, %bb.k ], [ %.1476, %bb.dq ] ; 17 uses
   %i.am = icmp sgt i32 %.0475606, -1
+  %4 = sext i32 %.0475606 to i64                  ; 3 uses
   br i1 %i.am, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %4 = sext i32 %.0475606 to i64
   call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.314, ptr noundef @.str.312, i32 noundef 3544, i64 noundef %4, i64 noundef 0) #8
   unreachable
 
 bb.n:                                             ; preds = %bb.l
-  %5 = zext nneg i32 %.0475606 to i64             ; 2 uses
   %i.an = icmp samesign ult i32 %.0475606, 279
   br i1 %i.an, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.315, ptr noundef @.str.312, i32 noundef 3545, i64 noundef %5, i64 noundef 279) #8
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.315, ptr noundef @.str.312, i32 noundef 3545, i64 noundef %4, i64 noundef 279) #8
   unreachable
 
 bb.p:                                             ; preds = %bb.n
   %i.ao = icmp sgt i32 %.0473607, -1
+  %5 = sext i32 %.0473607 to i64                  ; 12 uses
   br i1 %i.ao, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %6 = sext i32 %.0473607 to i64
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.311, ptr noundef @.str.312, i32 noundef 3546, i64 noundef %6, i64 noundef 0) #8
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.311, ptr noundef @.str.312, i32 noundef 3546, i64 noundef %5, i64 noundef 0) #8
   unreachable
 
 bb.r:                                             ; preds = %bb.p
-  %7 = zext nneg i32 %.0473607 to i64             ; 11 uses
   %i.ap = icmp samesign ult i32 %.0473607, 276
   br i1 %i.ap, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.313, ptr noundef @.str.312, i32 noundef 3547, i64 noundef %7, i64 noundef 276) #8
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.313, ptr noundef @.str.312, i32 noundef 3547, i64 noundef %5, i64 noundef 276) #8
   unreachable
 
 bb.t:                                             ; preds = %bb.r
-  %i.aq = getelementptr [8 x i8], ptr @dissect_eobi_message.fields, i64 %5 ; 42 uses
+  %i.aq = getelementptr [8 x i8], ptr @dissect_eobi_message.fields, i64 %4 ; 42 uses
   %i.ar = load i8, ptr %i.aq, align 8             ; 2 uses
   switch i8 %i.ar, label %bb.dq [
     i8 0, label %bb.u
@@ -390,7 +388,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 bb.ak:                                            ; preds = %bb.ai
   %i.dk = call ptr @proto_tree_add_string(ptr noundef %.0459614, i32 noundef %i.df, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.di, ptr noundef @.str.320)
-  %i.dl = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.dl = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.dm = load i8, ptr %i.dl, align 1
   %.not536 = icmp eq i8 %i.dm, 0
   br i1 %.not536, label %bb.al, label %bb.am
@@ -571,7 +569,7 @@ bb.bi:                                            ; preds = %bb.bh
   %i.gs = getelementptr [4 x i8], ptr @hf_eobi, i64 %i.gr
   %i.gt = load i32, ptr %i.gs, align 4
   %i.gu = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_uint_format_value(ptr noundef %.0459614, i32 noundef %i.gt, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.gj, i32 noundef 255, ptr noundef @.str.323)
-  %i.gv = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.gv = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.gw = load i8, ptr %i.gv, align 1
   %.not534 = icmp eq i8 %i.gw, 0
   br i1 %.not534, label %bb.bj, label %bb.cb
@@ -609,7 +607,7 @@ bb.bn:                                            ; preds = %bb.bm
   %i.hl = getelementptr [4 x i8], ptr @hf_eobi, i64 %i.hk
   %i.hm = load i32, ptr %i.hl, align 4
   %i.hn = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_uint_format_value(ptr noundef %.0459614, i32 noundef %i.hm, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.gj, i32 noundef 65535, ptr noundef @.str.326)
-  %i.ho = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.ho = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.hp = load i8, ptr %i.ho, align 1
   %.not533 = icmp eq i8 %i.hp, 0
   br i1 %.not533, label %bb.bo, label %bb.cb
@@ -647,7 +645,7 @@ bb.br:                                            ; preds = %.split
 
 bb.bs:                                            ; preds = %bb.br
   %i.ig = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_uint_format_value(ptr noundef %.0459614, i32 noundef %i.if, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.gj, i32 noundef -1, ptr noundef @.str.328)
-  %i.ih = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.ih = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.ii = load i8, ptr %i.ih, align 1
   %.not532 = icmp eq i8 %i.ii, 0
   br i1 %.not532, label %bb.bt, label %bb.cb
@@ -679,7 +677,7 @@ bb.bw:                                            ; preds = %.split
 
 bb.bx:                                            ; preds = %bb.bw
   %i.it = call ptr (ptr, i32, ptr, i32, i32, i64, ptr, ...) @proto_tree_add_uint64_format_value(ptr noundef %.0459614, i32 noundef %i.is, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.gj, i64 noundef -1, ptr noundef @.str.329)
-  %i.iu = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.iu = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.iv = load i8, ptr %i.iu, align 1
   %.not531 = icmp eq i8 %i.iv, 0
   br i1 %.not531, label %bb.by, label %bb.cb
@@ -734,7 +732,7 @@ bb.ce:                                            ; preds = %bb.cd
   %i.jn = getelementptr [4 x i8], ptr @hf_eobi, i64 %i.jm
   %i.jo = load i32, ptr %i.jn, align 4
   %i.jp = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_int_format_value(ptr noundef %.0459614, i32 noundef %i.jo, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.je, i32 noundef -128, ptr noundef @.str.331)
-  %i.jq = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.jq = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.jr = load i8, ptr %i.jq, align 1
   %.not530 = icmp eq i8 %i.jr, 0
   br i1 %.not530, label %bb.cf, label %bb.cx
@@ -772,7 +770,7 @@ bb.cj:                                            ; preds = %bb.ci
   %i.kg = getelementptr [4 x i8], ptr @hf_eobi, i64 %i.kf
   %i.kh = load i32, ptr %i.kg, align 4
   %i.ki = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_int_format_value(ptr noundef %.0459614, i32 noundef %i.kh, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.je, i32 noundef -32768, ptr noundef @.str.333)
-  %i.kj = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.kj = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.kk = load i8, ptr %i.kj, align 1
   %.not529 = icmp eq i8 %i.kk, 0
   br i1 %.not529, label %bb.ck, label %bb.cx
@@ -810,7 +808,7 @@ bb.cn:                                            ; preds = %.split3
 
 bb.co:                                            ; preds = %bb.cn
   %i.lb = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_int_format_value(ptr noundef %.0459614, i32 noundef %i.la, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.je, i32 noundef -2147483648, ptr noundef @.str.334)
-  %i.lc = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.lc = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.ld = load i8, ptr %i.lc, align 1
   %.not528 = icmp eq i8 %i.ld, 0
   br i1 %.not528, label %bb.cp, label %bb.cx
@@ -842,7 +840,7 @@ bb.cs:                                            ; preds = %.split3
 
 bb.ct:                                            ; preds = %bb.cs
   %i.lo = call ptr (ptr, i32, ptr, i32, i32, i64, ptr, ...) @proto_tree_add_int64_format_value(ptr noundef %.0459614, i32 noundef %i.ln, ptr noundef %0, i32 noundef %.0465611, i32 noundef %i.je, i64 noundef -9223372036854775808, ptr noundef @.str.335)
-  %i.lp = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.lp = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.lq = load i8, ptr %i.lp, align 1
   %.not527 = icmp eq i8 %i.lq, 0
   br i1 %.not527, label %bb.cu, label %bb.cx
@@ -916,7 +914,7 @@ bb.de:                                            ; preds = %bb.dd
   %i.mu = getelementptr [4 x i8], ptr @hf_eobi, i64 %i.mt
   %i.mv = load i32, ptr %i.mu, align 4
   %i.mw = call ptr (ptr, i32, ptr, i32, i32, i64, ptr, ...) @proto_tree_add_int64_format_value(ptr noundef %.0459614, i32 noundef %i.mv, ptr noundef %0, i32 noundef %.0465611, i32 noundef 8, i64 noundef -9223372036854775808, ptr noundef @.str.335)
-  %i.mx = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %7
+  %i.mx = getelementptr i8, ptr @dissect_eobi_message.usages, i64 %5
   %i.my = load i8, ptr %i.mx, align 1
   %.not526 = icmp eq i8 %i.my, 0
   br i1 %.not526, label %bb.df, label %bb.dj

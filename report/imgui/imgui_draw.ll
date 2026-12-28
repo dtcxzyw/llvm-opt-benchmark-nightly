@@ -205,7 +205,7 @@ _ZN8ImVectorI6ImVec2E6resizeEi.exit:              ; preds = %._ZN8ImVectorI6ImVe
   %i.ch = phi ptr [ %.pre, %._ZN8ImVectorI6ImVec2E6resizeEi.exit_crit_edge ], [ %i.ca, %bb.r ]
   store i32 %i.bq, ptr %i.bo, align 8, !tbaa !101
   %i.ci = sext i32 %i.bp to i64
-  %i.cj = getelementptr inbounds [8 x i8], ptr %i.ch, i64 %i.ci ; 3 uses
+  %i.cj = getelementptr inbounds [8 x i8], ptr %i.ch, i64 %i.ci ; 2 uses
   %or.cond = icmp ugt i32 %3, 47
   br i1 %or.cond, label %bb.s, label %bb.t
 
@@ -217,27 +217,23 @@ bb.s:                                             ; preds = %_ZN8ImVectorI6ImVec
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %_ZN8ImVectorI6ImVec2E6resizeEi.exit
-  %.090 = phi i32 [ %3, %_ZN8ImVectorI6ImVec2E6resizeEi.exit ], [ %spec.select, %bb.s ] ; 4 uses
+  %.090 = phi i32 [ %3, %_ZN8ImVectorI6ImVec2E6resizeEi.exit ], [ %spec.select, %bb.s ] ; 3 uses
   %.not = icmp slt i32 %4, %3
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !73 ; 2 uses
-  %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 112 ; 4 uses
-  %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  %6 = load float, ptr %1, align 4, !tbaa !238    ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.cj, i64 8 ; 4 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 112 ; 3 uses
+  %i.cq = getelementptr inbounds nuw i8, ptr %i.cj, i64 8 ; 4 uses
+  %6 = sext i32 %.090 to i64
+  %7 = getelementptr inbounds [8 x i8], ptr %i.cp, i64 %6
+  %8 = load <2 x float>, ptr %7, align 8, !tbaa !29
+  %9 = load <2 x float>, ptr %1, align 4, !tbaa !29
+  %10 = insertelement <2 x float> poison, float %2, i64 0
+  %11 = shufflevector <2 x float> %10, <2 x float> poison, <2 x i32> zeroinitializer ; 4 uses
+  %12 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %8, <2 x float> %11, <2 x float> %9)
+  store <2 x float> %12, ptr %i.cj, align 4, !tbaa !29
   br i1 %.not, label %.preheader, label %.preheader122
 
 .preheader122:                                    ; preds = %bb.t
-  %8 = sext i32 %.090 to i64
-  %9 = getelementptr inbounds [8 x i8], ptr %i.cp, i64 %8
-  %10 = load float, ptr %i.cq, align 4, !tbaa !239
-  %11 = load <2 x float>, ptr %9, align 8, !tbaa !29
-  %12 = insertelement <2 x float> poison, float %2, i64 0
-  %13 = shufflevector <2 x float> %12, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
-  %14 = insertelement <2 x float> poison, float %6, i64 0
-  %15 = insertelement <2 x float> %14, float %10, i64 1
-  %16 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %11, <2 x float> %13, <2 x float> %15)
-  store <2 x float> %16, ptr %i.cj, align 4, !tbaa !29
   %i.cr = add nsw i32 %.2, %3                     ; 2 uses
   %.not113.peel = icmp sgt i32 %i.cr, %4
   br i1 %.not113.peel, label %.loopexit, label %.peel.next
@@ -247,16 +243,6 @@ bb.t:                                             ; preds = %bb.s, %_ZN8ImVector
   br label %bb.u
 
 .preheader:                                       ; preds = %bb.t
-  %17 = zext nneg i32 %.090 to i64
-  %18 = getelementptr inbounds nuw [8 x i8], ptr %i.cp, i64 %17
-  %19 = load float, ptr %i.cq, align 4, !tbaa !239
-  %20 = load <2 x float>, ptr %18, align 8, !tbaa !29
-  %21 = insertelement <2 x float> poison, float %2, i64 0
-  %22 = shufflevector <2 x float> %21, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
-  %23 = insertelement <2 x float> poison, float %6, i64 0
-  %24 = insertelement <2 x float> %23, float %19, i64 1
-  %25 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %20, <2 x float> %22, <2 x float> %24)
-  store <2 x float> %25, ptr %i.cj, align 4, !tbaa !29
   %i.ct = sub nsw i32 %3, %.2                     ; 2 uses
   %.not112.peel = icmp slt i32 %i.ct, %4
   br i1 %.not112.peel, label %.loopexit, label %.peel.next137
@@ -268,7 +254,7 @@ bb.t:                                             ; preds = %bb.s, %_ZN8ImVector
 bb.u:                                             ; preds = %.peel.next, %bb.u
   %.089126 = phi i32 [ %i.cr, %.peel.next ], [ %i.dd, %bb.u ]
   %.191125 = phi i32 [ %i.cs, %.peel.next ], [ %i.de, %bb.u ] ; 3 uses
-  %.095124 = phi ptr [ %7, %.peel.next ], [ %i.dc, %bb.u ] ; 2 uses
+  %.095124 = phi ptr [ %i.cq, %.peel.next ], [ %i.dc, %bb.u ] ; 2 uses
   %i.cv = icmp sgt i32 %.191125, 47
   %i.cw = add nsw i32 %.191125, -48
   %spec.select114 = select i1 %i.cv, i32 %i.cw, i32 %.191125 ; 2 uses
@@ -276,7 +262,7 @@ bb.u:                                             ; preds = %.peel.next, %bb.u
   %i.cy = getelementptr inbounds [8 x i8], ptr %i.cp, i64 %i.cx
   %i.cz = load <2 x float>, ptr %i.cy, align 8, !tbaa !29
   %i.da = load <2 x float>, ptr %1, align 4, !tbaa !29
-  %i.db = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cz, <2 x float> %13, <2 x float> %i.da)
+  %i.db = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cz, <2 x float> %11, <2 x float> %i.da)
   store <2 x float> %i.db, ptr %.095124, align 4, !tbaa !29
   %i.dc = getelementptr inbounds nuw i8, ptr %.095124, i64 8 ; 2 uses
   %i.dd = add nsw i32 %i.bd, %.089126             ; 2 uses
@@ -287,7 +273,7 @@ bb.u:                                             ; preds = %.peel.next, %bb.u
 bb.v:                                             ; preds = %.peel.next137, %bb.v
   %.086130 = phi i32 [ %i.ct, %.peel.next137 ], [ %i.dn, %bb.v ]
   %.393129 = phi i32 [ %i.cu, %.peel.next137 ], [ %i.do, %bb.v ] ; 3 uses
-  %.196128 = phi ptr [ %7, %.peel.next137 ], [ %i.dm, %bb.v ] ; 2 uses
+  %.196128 = phi ptr [ %i.cq, %.peel.next137 ], [ %i.dm, %bb.v ] ; 2 uses
   %i.df = icmp slt i32 %.393129, 0
   %i.dg = add nsw i32 %.393129, 48
   %spec.select115 = select i1 %i.df, i32 %i.dg, i32 %.393129 ; 2 uses
@@ -295,7 +281,7 @@ bb.v:                                             ; preds = %.peel.next137, %bb.
   %i.di = getelementptr inbounds [8 x i8], ptr %i.cp, i64 %i.dh
   %i.dj = load <2 x float>, ptr %i.di, align 8, !tbaa !29
   %i.dk = load <2 x float>, ptr %1, align 4, !tbaa !29
-  %i.dl = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dj, <2 x float> %22, <2 x float> %i.dk)
+  %i.dl = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dj, <2 x float> %11, <2 x float> %i.dk)
   store <2 x float> %i.dl, ptr %.196128, align 4, !tbaa !29
   %i.dm = getelementptr inbounds nuw i8, ptr %.196128, i64 8 ; 2 uses
   %i.dn = sub nsw i32 %.086130, %i.bd             ; 2 uses
@@ -304,7 +290,7 @@ bb.v:                                             ; preds = %.peel.next137, %bb.
   br i1 %.not112, label %.loopexit, label %bb.v, !llvm.loop !580
 
 .loopexit:                                        ; preds = %bb.u, %bb.v, %.preheader122, %.preheader
-  %.297 = phi ptr [ %i.dm, %bb.v ], [ %7, %.preheader ], [ %7, %.preheader122 ], [ %i.dc, %bb.u ]
+  %.297 = phi ptr [ %i.dm, %bb.v ], [ %i.cq, %.preheader ], [ %i.cq, %.preheader122 ], [ %i.dc, %bb.u ]
   br i1 %.188, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %.loopexit
@@ -317,9 +303,7 @@ bb.w:                                             ; preds = %.loopexit
   %i.du = getelementptr inbounds nuw [8 x i8], ptr %i.ds, i64 %i.dt
   %i.dv = load <2 x float>, ptr %i.du, align 8, !tbaa !29
   %i.dw = load <2 x float>, ptr %1, align 4, !tbaa !29
-  %26 = insertelement <2 x float> poison, float %2, i64 0
-  %27 = shufflevector <2 x float> %26, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.dx = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dv, <2 x float> %27, <2 x float> %i.dw)
+  %i.dx = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dv, <2 x float> %11, <2 x float> %i.dw)
   store <2 x float> %i.dx, ptr %.297, align 4, !tbaa !29
   br label %bb.x
 

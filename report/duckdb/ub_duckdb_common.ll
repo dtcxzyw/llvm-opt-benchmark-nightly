@@ -205,12 +205,12 @@ bb.k:                                             ; preds = %bb.j
   %.021.i.i = phi i64 [ %i.cq, %bb.o ], [ 0, %bb.k ] ; 2 uses
   %.01520.i.i = phi i64 [ %i.cp, %bb.o ], [ 1, %bb.k ] ; 3 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %i.at, i64 %.021.i.i
-  %i.bg = load i8, ptr %i.bf, align 1, !tbaa !2956 ; 3 uses
+  %i.bg = load i8, ptr %i.bf, align 1, !tbaa !2956 ; 2 uses
   %i.bh = icmp sgt i8 %i.bg, -1
+  %8 = sext i8 %i.bg to i64                       ; 9 uses
   br i1 %i.bh, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %.lr.ph22.i.i
-  %8 = zext nneg i8 %i.bg to i64
   %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %8 ; 2 uses
   %i.bj = load i64, ptr %i.bi, align 8, !tbaa !2982
   %i.bk = or i64 %i.bj, %.01520.i.i
@@ -218,8 +218,7 @@ bb.l:                                             ; preds = %.lr.ph22.i.i
   br label %bb.o
 
 bb.m:                                             ; preds = %.lr.ph22.i.i
-  %9 = sext i8 %i.bg to i64                       ; 8 uses
-  %i.bl = and i64 %9, 127                         ; 3 uses
+  %i.bl = and i64 %8, 127                         ; 3 uses
   %i.bm = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.bl ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 8
   %i.bo = load i64, ptr %i.bn, align 8, !tbaa !4783 ; 2 uses
@@ -228,12 +227,12 @@ bb.m:                                             ; preds = %.lr.ph22.i.i
 
 bb.n:                                             ; preds = %bb.m
   %i.bp = load i64, ptr %i.bm, align 8, !tbaa !4784
-  %i.bq = icmp eq i64 %i.bp, %9
+  %i.bq = icmp eq i64 %i.bp, %8
   br i1 %i.bq, label %_ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.i.i, label %.preheader.i.i.i.i
 
 .preheader.i.i.i.i:                               ; preds = %bb.n
-  %i.br = mul nsw i64 %9, 5
-  %i.bs = add nsw i64 %9, 1
+  %i.br = mul nsw i64 %8, 5
+  %i.bs = add nsw i64 %8, 1
   %i.bt = add nsw i64 %i.bs, %i.br
   %i.bu = and i64 %i.bt, 127                      ; 4 uses
   %i.bv = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.bu ; 2 uses
@@ -244,11 +243,11 @@ bb.n:                                             ; preds = %bb.m
 
 .lr.ph.i.i.preheader.i.i:                         ; preds = %.preheader.i.i.i.i
   %i.by = load i64, ptr %i.bv, align 8, !tbaa !4784
-  %i.bz = icmp eq i64 %i.by, %9
+  %i.bz = icmp eq i64 %i.by, %8
   br i1 %i.bz, label %_ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.i.i, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader.i.i, %.lr.ph.i.i.i.i
-  %.019.i.i16.i.i = phi i64 [ %i.cb, %.lr.ph.i.i.i.i ], [ %9, %.lr.ph.i.i.preheader.i.i ]
+  %.019.i.i16.i.i = phi i64 [ %i.cb, %.lr.ph.i.i.i.i ], [ %8, %.lr.ph.i.i.preheader.i.i ]
   %i.ca = phi i64 [ %i.cf, %.lr.ph.i.i.i.i ], [ %i.bu, %.lr.ph.i.i.preheader.i.i ]
   %i.cb = lshr i64 %.019.i.i16.i.i, 5             ; 2 uses
   %i.cc = mul nuw nsw i64 %i.ca, 5
@@ -263,7 +262,7 @@ bb.n:                                             ; preds = %bb.m
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i
   %i.cj = load i64, ptr %i.cg, align 8, !tbaa !4784
-  %i.ck = icmp eq i64 %i.cj, %9
+  %i.ck = icmp eq i64 %i.cj, %8
   br i1 %i.ck, label %_ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.i.i, label %.lr.ph.i.i, !llvm.loop !190
 
 ._ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.loopexit_crit_edge.i.i: ; preds = %.lr.ph.i.i
@@ -273,7 +272,7 @@ _ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.i.i:
   %i.cl = phi i64 [ 0, %bb.m ], [ %i.bo, %bb.n ], [ 0, %.preheader.i.i.i.i ], [ %i.bx, %.lr.ph.i.i.preheader.i.i ], [ 0, %._ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.loopexit_crit_edge.i.i ], [ %i.ci, %.lr.ph.i.i.i.i ]
   %.015.i.i.i.i = phi i64 [ %i.bl, %bb.m ], [ %i.bl, %bb.n ], [ %i.bu, %.preheader.i.i.i.i ], [ %i.bu, %.lr.ph.i.i.preheader.i.i ], [ %i.cf, %._ZN19duckdb_jaro_winkler6common16BitvectorHashmap11insert_maskIcEEvT_m.exit.loopexit_crit_edge.i.i ], [ %i.cf, %.lr.ph.i.i.i.i ]
   %i.cm = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %.015.i.i.i.i ; 2 uses
-  store i64 %9, ptr %i.cm, align 8, !tbaa !4784
+  store i64 %8, ptr %i.cm, align 8, !tbaa !4784
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 8
   %i.co = or i64 %i.cl, %.01520.i.i
   store i64 %i.co, ptr %i.cn, align 8, !tbaa !4783
@@ -313,19 +312,18 @@ _ZN19duckdb_jaro_winkler6common18PatternMatchVectorC2IPKcEET_S5_.exit: ; preds =
   %.055.i = phi i64 [ %i.eq, %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i ], [ 0, %_ZN19duckdb_jaro_winkler6common18PatternMatchVectorC2IPKcEET_S5_.exit ] ; 3 uses
   %.03454.i = phi i64 [ %i.ep, %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i ], [ %.0.i.i, %_ZN19duckdb_jaro_winkler6common18PatternMatchVectorC2IPKcEET_S5_.exit ] ; 2 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %i.au, i64 %.055.i
-  %i.da = load i8, ptr %i.cz, align 1, !tbaa !2956 ; 3 uses
+  %i.da = load i8, ptr %i.cz, align 1, !tbaa !2956 ; 2 uses
   %i.db = icmp sgt i8 %i.da, -1
+  %9 = sext i8 %i.da to i64                       ; 8 uses
   br i1 %i.db, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %.lr.ph.i56
-  %10 = zext nneg i8 %i.da to i64
-  %i.dc = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %10
+  %i.dc = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %9
   %i.dd = load i64, ptr %i.dc, align 8, !tbaa !2982
   br label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i
 
 bb.q:                                             ; preds = %.lr.ph.i56
-  %11 = sext i8 %i.da to i64                      ; 7 uses
-  %i.de = and i64 %11, 127
+  %i.de = and i64 %9, 127
   %i.df = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.de ; 2 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.df, i64 8
   %i.dh = load i64, ptr %i.dg, align 8, !tbaa !4783 ; 2 uses
@@ -334,12 +332,12 @@ bb.q:                                             ; preds = %.lr.ph.i56
 
 bb.r:                                             ; preds = %bb.q
   %i.di = load i64, ptr %i.df, align 8, !tbaa !4784
-  %i.dj = icmp eq i64 %i.di, %11
+  %i.dj = icmp eq i64 %i.di, %9
   br i1 %i.dj, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i, label %.preheader.i.i.i.i58
 
 .preheader.i.i.i.i58:                             ; preds = %bb.r
-  %i.dk = mul nsw i64 %11, 5
-  %i.dl = add nsw i64 %11, 1
+  %i.dk = mul nsw i64 %9, 5
+  %i.dl = add nsw i64 %9, 1
   %i.dm = add nsw i64 %i.dl, %i.dk
   %i.dn = and i64 %i.dm, 127                      ; 2 uses
   %i.do = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.dn ; 2 uses
@@ -350,11 +348,11 @@ bb.r:                                             ; preds = %bb.q
 
 .lr.ph.i.i.preheader.i.i60:                       ; preds = %.preheader.i.i.i.i58
   %i.dr = load i64, ptr %i.do, align 8, !tbaa !4784
-  %i.ds = icmp eq i64 %i.dr, %11
+  %i.ds = icmp eq i64 %i.dr, %9
   br i1 %i.ds, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i, label %.lr.ph.i.i61
 
 .lr.ph.i.i61:                                     ; preds = %.lr.ph.i.i.preheader.i.i60, %.lr.ph.i.i.i.i63
-  %.019.i.i7.i.i = phi i64 [ %i.du, %.lr.ph.i.i.i.i63 ], [ %11, %.lr.ph.i.i.preheader.i.i60 ]
+  %.019.i.i7.i.i = phi i64 [ %i.du, %.lr.ph.i.i.i.i63 ], [ %9, %.lr.ph.i.i.preheader.i.i60 ]
   %i.dt = phi i64 [ %i.dy, %.lr.ph.i.i.i.i63 ], [ %i.dn, %.lr.ph.i.i.preheader.i.i60 ]
   %i.du = lshr i64 %.019.i.i7.i.i, 5              ; 2 uses
   %i.dv = mul nuw nsw i64 %i.dt, 5
@@ -369,7 +367,7 @@ bb.r:                                             ; preds = %bb.q
 
 .lr.ph.i.i.i.i63:                                 ; preds = %.lr.ph.i.i61
   %i.ec = load i64, ptr %i.dz, align 8, !tbaa !4784
-  %i.ed = icmp eq i64 %i.ec, %11
+  %i.ed = icmp eq i64 %i.ec, %9
   br i1 %i.ed, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i, label %.lr.ph.i.i61, !llvm.loop !190
 
 ._ZNK19duckdb_jaro_winkler6common16BitvectorHashmap3getIcEEmT_.exit.loopexit_crit_edge.i.i: ; preds = %.lr.ph.i.i61
@@ -399,19 +397,18 @@ _ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i: ; preds 
   %.162.i = phi i64 [ %i.gh, %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit47.i ], [ %.0.lcssa.i55, %.preheader.i ] ; 3 uses
   %.13561.i = phi i64 [ %i.gg, %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit47.i ], [ %.034.lcssa.i, %.preheader.i ] ; 2 uses
   %i.er = getelementptr inbounds nuw i8, ptr %i.au, i64 %.162.i
-  %i.es = load i8, ptr %i.er, align 1, !tbaa !2956 ; 3 uses
+  %i.es = load i8, ptr %i.er, align 1, !tbaa !2956 ; 2 uses
   %i.et = icmp sgt i8 %i.es, -1
+  %10 = sext i8 %i.es to i64                      ; 8 uses
   br i1 %i.et, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %.lr.ph65.i
-  %12 = zext nneg i8 %i.es to i64
-  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %12
+  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %10
   %i.ev = load i64, ptr %i.eu, align 8, !tbaa !2982
   br label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit47.i
 
 bb.t:                                             ; preds = %.lr.ph65.i
-  %13 = sext i8 %i.es to i64                      ; 7 uses
-  %i.ew = and i64 %13, 127
+  %i.ew = and i64 %10, 127
   %i.ex = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.ew ; 2 uses
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ex, i64 8
   %i.ez = load i64, ptr %i.ey, align 8, !tbaa !4783 ; 2 uses
@@ -420,12 +417,12 @@ bb.t:                                             ; preds = %.lr.ph65.i
 
 bb.u:                                             ; preds = %bb.t
   %i.fa = load i64, ptr %i.ex, align 8, !tbaa !4784
-  %i.fb = icmp eq i64 %i.fa, %13
+  %i.fb = icmp eq i64 %i.fa, %10
   br i1 %i.fb, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit47.i, label %.preheader.i.i.i38.i
 
 .preheader.i.i.i38.i:                             ; preds = %bb.u
-  %i.fc = mul nsw i64 %13, 5
-  %i.fd = add nsw i64 %13, 1
+  %i.fc = mul nsw i64 %10, 5
+  %i.fd = add nsw i64 %10, 1
   %i.fe = add nsw i64 %i.fd, %i.fc
   %i.ff = and i64 %i.fe, 127                      ; 2 uses
   %i.fg = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.ff ; 2 uses
@@ -436,11 +433,11 @@ bb.u:                                             ; preds = %bb.t
 
 .lr.ph.i.i.preheader.i40.i:                       ; preds = %.preheader.i.i.i38.i
   %i.fj = load i64, ptr %i.fg, align 8, !tbaa !4784
-  %i.fk = icmp eq i64 %i.fj, %13
+  %i.fk = icmp eq i64 %i.fj, %10
   br i1 %i.fk, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit47.i, label %.lr.ph.i41.i
 
 .lr.ph.i41.i:                                     ; preds = %.lr.ph.i.i.preheader.i40.i, %.lr.ph.i.i.i44.i
-  %.019.i.i7.i42.i = phi i64 [ %i.fm, %.lr.ph.i.i.i44.i ], [ %13, %.lr.ph.i.i.preheader.i40.i ]
+  %.019.i.i7.i42.i = phi i64 [ %i.fm, %.lr.ph.i.i.i44.i ], [ %10, %.lr.ph.i.i.preheader.i40.i ]
   %i.fl = phi i64 [ %i.fq, %.lr.ph.i.i.i44.i ], [ %i.ff, %.lr.ph.i.i.preheader.i40.i ]
   %i.fm = lshr i64 %.019.i.i7.i42.i, 5            ; 2 uses
   %i.fn = mul nuw nsw i64 %i.fl, 5
@@ -455,7 +452,7 @@ bb.u:                                             ; preds = %bb.t
 
 .lr.ph.i.i.i44.i:                                 ; preds = %.lr.ph.i41.i
   %i.fu = load i64, ptr %i.fr, align 8, !tbaa !4784
-  %i.fv = icmp eq i64 %i.fu, %13
+  %i.fv = icmp eq i64 %i.fu, %10
   br i1 %i.fv, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit47.i, label %.lr.ph.i41.i, !llvm.loop !190
 
 ._ZNK19duckdb_jaro_winkler6common16BitvectorHashmap3getIcEEmT_.exit.loopexit_crit_edge.i46.i: ; preds = %.lr.ph.i41.i
@@ -514,19 +511,18 @@ bb.v:                                             ; preds = %_ZN19duckdb_jaro_wi
   %i.gz = and i64 %.05.i, %i.gy                   ; 2 uses
   %i.ha = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %.0133.i, i1 true)
   %i.hb = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.ha
-  %i.hc = load i8, ptr %i.hb, align 1, !tbaa !2956 ; 3 uses
+  %i.hc = load i8, ptr %i.hb, align 1, !tbaa !2956 ; 2 uses
   %i.hd = icmp sgt i8 %i.hc, -1
+  %11 = sext i8 %i.hc to i64                      ; 8 uses
   br i1 %i.hd, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %.lr.ph.i67
-  %14 = zext nneg i8 %i.hc to i64
-  %i.he = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %14
+  %i.he = getelementptr inbounds nuw [8 x i8], ptr %i.bd, i64 %11
   %i.hf = load i64, ptr %i.he, align 8, !tbaa !2982
   br label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i76
 
 bb.x:                                             ; preds = %.lr.ph.i67
-  %15 = sext i8 %i.hc to i64                      ; 7 uses
-  %i.hg = and i64 %15, 127
+  %i.hg = and i64 %11, 127
   %i.hh = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.hg ; 2 uses
   %i.hi = getelementptr inbounds nuw i8, ptr %i.hh, i64 8
   %i.hj = load i64, ptr %i.hi, align 8, !tbaa !4783 ; 2 uses
@@ -535,12 +531,12 @@ bb.x:                                             ; preds = %.lr.ph.i67
 
 bb.y:                                             ; preds = %bb.x
   %i.hk = load i64, ptr %i.hh, align 8, !tbaa !4784
-  %i.hl = icmp eq i64 %i.hk, %15
+  %i.hl = icmp eq i64 %i.hk, %11
   br i1 %i.hl, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i76, label %.preheader.i.i.i.i69
 
 .preheader.i.i.i.i69:                             ; preds = %bb.y
-  %i.hm = mul nsw i64 %15, 5
-  %i.hn = add nsw i64 %15, 1
+  %i.hm = mul nsw i64 %11, 5
+  %i.hn = add nsw i64 %11, 1
   %i.ho = add nsw i64 %i.hn, %i.hm
   %i.hp = and i64 %i.ho, 127                      ; 2 uses
   %i.hq = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.hp ; 2 uses
@@ -551,11 +547,11 @@ bb.y:                                             ; preds = %bb.x
 
 .lr.ph.i.i.preheader.i.i71:                       ; preds = %.preheader.i.i.i.i69
   %i.ht = load i64, ptr %i.hq, align 8, !tbaa !4784
-  %i.hu = icmp eq i64 %i.ht, %15
+  %i.hu = icmp eq i64 %i.ht, %11
   br i1 %i.hu, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i76, label %.lr.ph.i.i72
 
 .lr.ph.i.i72:                                     ; preds = %.lr.ph.i.i.preheader.i.i71, %.lr.ph.i.i.i.i75
-  %.019.i.i7.i.i73 = phi i64 [ %i.hw, %.lr.ph.i.i.i.i75 ], [ %15, %.lr.ph.i.i.preheader.i.i71 ]
+  %.019.i.i7.i.i73 = phi i64 [ %i.hw, %.lr.ph.i.i.i.i75 ], [ %11, %.lr.ph.i.i.preheader.i.i71 ]
   %i.hv = phi i64 [ %i.ia, %.lr.ph.i.i.i.i75 ], [ %i.hp, %.lr.ph.i.i.preheader.i.i71 ]
   %i.hw = lshr i64 %.019.i.i7.i.i73, 5            ; 2 uses
   %i.hx = mul nuw nsw i64 %i.hv, 5
@@ -570,7 +566,7 @@ bb.y:                                             ; preds = %bb.x
 
 .lr.ph.i.i.i.i75:                                 ; preds = %.lr.ph.i.i72
   %i.ie = load i64, ptr %i.ib, align 8, !tbaa !4784
-  %i.if = icmp eq i64 %i.ie, %15
+  %i.if = icmp eq i64 %i.ie, %11
   br i1 %i.if, label %_ZNK19duckdb_jaro_winkler6common18PatternMatchVector3getIcEEmT_.exit.i76, label %.lr.ph.i.i72, !llvm.loop !190
 
 ._ZNK19duckdb_jaro_winkler6common16BitvectorHashmap3getIcEEmT_.exit.loopexit_crit_edge.i.i79: ; preds = %.lr.ph.i.i72

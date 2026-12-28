@@ -84,27 +84,27 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   store ptr %i.v, ptr %i.g, align 8, !tbaa !24
-  %i.w = load i32, ptr %i.f, align 8, !tbaa !23   ; 5 uses
+  %i.w = load i32, ptr %i.f, align 8, !tbaa !23   ; 4 uses
   %i.x = icmp sgt i32 %i.w, 0
+  %10 = sext i32 %i.w to i64                      ; 2 uses
+  %11 = shl nsw i64 %10, 2                        ; 2 uses
   br i1 %i.x, label %._crit_edge.thread, label %._crit_edge
 
 ._crit_edge.thread:                               ; preds = %bb.b
-  %i.y = zext nneg i32 %i.w to i64
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.v, ptr align 4 %3, i64 %11, i1 false), !tbaa !34
+  %i.y = zext nneg i32 %i.w to i64                ; 2 uses
   %i.z = shl nuw nsw i64 %i.y, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.v, ptr align 4 %3, i64 %i.z, i1 false), !tbaa !34
-  %10 = zext nneg i32 %i.w to i64
   br label %bb.c
 
 ._crit_edge:                                      ; preds = %bb.b
-  %11 = sext i32 %i.w to i64
   %.not.i.i = icmp eq i32 %i.w, 0
   br i1 %.not.i.i, label %_ZSt4sortIPiEvT_S1_.exit, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge.thread, %._crit_edge
-  %i.aa = phi i64 [ %10, %._crit_edge.thread ], [ %11, %._crit_edge ] ; 2 uses
-  %.idx88.pn = shl nsw i64 %i.aa, 2
-  %i.ab = getelementptr inbounds i8, ptr %i.v, i64 %.idx88.pn ; 2 uses
-  %i.ac = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.aa, i1 true)
+  %i.aa = phi i64 [ %i.z, %._crit_edge.thread ], [ %11, %._crit_edge ]
+  %12 = phi i64 [ %i.y, %._crit_edge.thread ], [ %10, %._crit_edge ]
+  %i.ab = getelementptr inbounds i8, ptr %i.v, i64 %i.aa ; 2 uses
+  %i.ac = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %12, i1 true)
   %i.ad = shl nuw nsw i64 %i.ac, 1
   %i.ae = xor i64 %i.ad, 126
   invoke void @_ZSt16__introsort_loopIPilN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef nonnull %i.v, ptr noundef nonnull %i.ab, i64 noundef %i.ae)
@@ -158,27 +158,27 @@ _ZSt4sortIPiEvT_S1_.exit:                         ; preds = %.noexc._ZSt4sortIPi
 
 bb.g:                                             ; preds = %_ZSt4sortIPiEvT_S1_.exit
   store ptr %i.ay, ptr %i.l, align 8, !tbaa !29
-  %i.az = load i32, ptr %i.k, align 8, !tbaa !28  ; 5 uses
+  %i.az = load i32, ptr %i.k, align 8, !tbaa !28  ; 4 uses
   %i.ba = icmp sgt i32 %i.az, 0
+  %13 = sext i32 %i.az to i64                     ; 2 uses
+  %14 = shl nsw i64 %13, 2                        ; 2 uses
   br i1 %i.ba, label %._crit_edge61.thread, label %._crit_edge61
 
 ._crit_edge61.thread:                             ; preds = %bb.g
-  %i.bb = zext nneg i32 %i.az to i64
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.ay, ptr align 4 %5, i64 %14, i1 false), !tbaa !34
+  %i.bb = zext nneg i32 %i.az to i64              ; 2 uses
   %i.bc = shl nuw nsw i64 %i.bb, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.ay, ptr align 4 %5, i64 %i.bc, i1 false), !tbaa !34
-  %12 = zext nneg i32 %i.az to i64
   br label %bb.h
 
 ._crit_edge61:                                    ; preds = %bb.g
-  %13 = sext i32 %i.az to i64
   %.not.i.i39 = icmp eq i32 %i.az, 0
   br i1 %.not.i.i39, label %_ZSt4sortIPiEvT_S1_.exit42, label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge61.thread, %._crit_edge61
-  %i.bd = phi i64 [ %12, %._crit_edge61.thread ], [ %13, %._crit_edge61 ] ; 2 uses
-  %.idx5190.pn = shl nsw i64 %i.bd, 2
-  %i.be = getelementptr inbounds i8, ptr %i.ay, i64 %.idx5190.pn ; 2 uses
-  %i.bf = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.bd, i1 true)
+  %i.bd = phi i64 [ %i.bc, %._crit_edge61.thread ], [ %14, %._crit_edge61 ]
+  %15 = phi i64 [ %i.bb, %._crit_edge61.thread ], [ %13, %._crit_edge61 ]
+  %i.be = getelementptr inbounds i8, ptr %i.ay, i64 %i.bd ; 2 uses
+  %i.bf = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %15, i1 true)
   %i.bg = shl nuw nsw i64 %i.bf, 1
   %i.bh = xor i64 %i.bg, 126
   invoke void @_ZSt16__introsort_loopIPilN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef nonnull %i.ay, ptr noundef nonnull %i.be, i64 noundef %i.bh)
@@ -210,27 +210,27 @@ _ZSt4sortIPiEvT_S1_.exit42:                       ; preds = %.noexc40._ZSt4sortI
 
 bb.i:                                             ; preds = %_ZSt4sortIPiEvT_S1_.exit42
   store ptr %i.bs, ptr %i.n, align 8, !tbaa !31
-  %i.bt = load i32, ptr %i.m, align 8, !tbaa !30  ; 5 uses
+  %i.bt = load i32, ptr %i.m, align 8, !tbaa !30  ; 4 uses
   %i.bu = icmp sgt i32 %i.bt, 0
+  %16 = sext i32 %i.bt to i64                     ; 2 uses
+  %17 = shl nsw i64 %16, 2                        ; 2 uses
   br i1 %i.bu, label %._crit_edge66.thread, label %._crit_edge66
 
 ._crit_edge66.thread:                             ; preds = %bb.i
-  %i.bv = zext nneg i32 %i.bt to i64
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.bs, ptr align 4 %7, i64 %17, i1 false), !tbaa !34
+  %i.bv = zext nneg i32 %i.bt to i64              ; 2 uses
   %i.bw = shl nuw nsw i64 %i.bv, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.bs, ptr align 4 %7, i64 %i.bw, i1 false), !tbaa !34
-  %14 = zext nneg i32 %i.bt to i64
   br label %bb.j
 
 ._crit_edge66:                                    ; preds = %bb.i
-  %15 = sext i32 %i.bt to i64
   %.not.i.i43 = icmp eq i32 %i.bt, 0
   br i1 %.not.i.i43, label %_ZSt4sortIPiEvT_S1_.exit46, label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge66.thread, %._crit_edge66
-  %i.bx = phi i64 [ %14, %._crit_edge66.thread ], [ %15, %._crit_edge66 ] ; 2 uses
-  %.idx5292.pn = shl nsw i64 %i.bx, 2
-  %i.by = getelementptr inbounds i8, ptr %i.bs, i64 %.idx5292.pn ; 2 uses
-  %i.bz = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.bx, i1 true)
+  %i.bx = phi i64 [ %i.bw, %._crit_edge66.thread ], [ %17, %._crit_edge66 ]
+  %18 = phi i64 [ %i.bv, %._crit_edge66.thread ], [ %16, %._crit_edge66 ]
+  %i.by = getelementptr inbounds i8, ptr %i.bs, i64 %i.bx ; 2 uses
+  %i.bz = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %18, i1 true)
   %i.ca = shl nuw nsw i64 %i.bz, 1
   %i.cb = xor i64 %i.ca, 126
   invoke void @_ZSt16__introsort_loopIPilN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef nonnull %i.bs, ptr noundef nonnull %i.by, i64 noundef %i.cb)
@@ -262,27 +262,27 @@ _ZSt4sortIPiEvT_S1_.exit46:                       ; preds = %.noexc44._ZSt4sortI
 
 bb.k:                                             ; preds = %_ZSt4sortIPiEvT_S1_.exit46
   store ptr %i.cm, ptr %i.p, align 8, !tbaa !33
-  %i.cn = load i32, ptr %i.o, align 8, !tbaa !32  ; 5 uses
+  %i.cn = load i32, ptr %i.o, align 8, !tbaa !32  ; 4 uses
   %i.co = icmp sgt i32 %i.cn, 0
+  %19 = sext i32 %i.cn to i64                     ; 2 uses
+  %20 = shl nsw i64 %19, 2                        ; 2 uses
   br i1 %i.co, label %._crit_edge71.thread, label %._crit_edge71
 
 ._crit_edge71.thread:                             ; preds = %bb.k
-  %i.cp = zext nneg i32 %i.cn to i64
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.cm, ptr align 4 %9, i64 %20, i1 false), !tbaa !34
+  %i.cp = zext nneg i32 %i.cn to i64              ; 2 uses
   %i.cq = shl nuw nsw i64 %i.cp, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.cm, ptr align 4 %9, i64 %i.cq, i1 false), !tbaa !34
-  %16 = zext nneg i32 %i.cn to i64
   br label %bb.l
 
 ._crit_edge71:                                    ; preds = %bb.k
-  %17 = sext i32 %i.cn to i64
   %.not.i.i47 = icmp eq i32 %i.cn, 0
   br i1 %.not.i.i47, label %_ZSt4sortIPiEvT_S1_.exit50, label %bb.l
 
 bb.l:                                             ; preds = %._crit_edge71.thread, %._crit_edge71
-  %i.cr = phi i64 [ %16, %._crit_edge71.thread ], [ %17, %._crit_edge71 ] ; 2 uses
-  %.idx5394.pn = shl nsw i64 %i.cr, 2
-  %i.cs = getelementptr inbounds i8, ptr %i.cm, i64 %.idx5394.pn ; 2 uses
-  %i.ct = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.cr, i1 true)
+  %i.cr = phi i64 [ %i.cq, %._crit_edge71.thread ], [ %20, %._crit_edge71 ]
+  %21 = phi i64 [ %i.cp, %._crit_edge71.thread ], [ %19, %._crit_edge71 ]
+  %i.cs = getelementptr inbounds i8, ptr %i.cm, i64 %i.cr ; 2 uses
+  %i.ct = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %21, i1 true)
   %i.cu = shl nuw nsw i64 %i.ct, 1
   %i.cv = xor i64 %i.cu, 126
   invoke void @_ZSt16__introsort_loopIPilN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef nonnull %i.cm, ptr noundef nonnull %i.cs, i64 noundef %i.cv)

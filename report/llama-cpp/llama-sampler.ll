@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k
 
 .split.loop.exit274:                              ; preds = %bb.l, %.split.loop.exit
   %i.bb = phi i32 [ %.lcssa299, %.split.loop.exit ], [ %i.az, %bb.l ]
-  %.045.lcssa = phi i32 [ %i.ba, %.split.loop.exit ], [ -1, %bb.l ] ; 7 uses
+  %.045.lcssa = phi i32 [ %i.ba, %.split.loop.exit ], [ -1, %bb.l ] ; 6 uses
   %i.bc = sext i32 %i.bb to i64                   ; 4 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !84 ; 2 uses
@@ -342,15 +342,8 @@ _ZNSt6vectorIP16llama_token_dataSaIS1_EE9push_backERKS1_.exit: ; preds = %_ZNSt6
 ._crit_edge:                                      ; preds = %bb.v, %.preheader
   %i.cr = load ptr, ptr %2, align 8, !tbaa !85    ; 2 uses
   %i.cs = icmp slt i32 %.045.lcssa, 127
-  br i1 %i.cs, label %.lr.ph210.preheader, label %._crit_edge.._crit_edge211_crit_edge
-
-._crit_edge.._crit_edge211_crit_edge:             ; preds = %._crit_edge
-  %.pre245 = zext nneg i32 %.045.lcssa to i64
-  br label %_ZNSt6vectorIiSaIiEED2Ev.exit
-
-.lr.ph210.preheader:                              ; preds = %._crit_edge
   %5 = sext i32 %.045.lcssa to i64                ; 2 uses
-  br label %.lr.ph210
+  br i1 %i.cs, label %.lr.ph210, label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
 .lr.ph205:                                        ; preds = %.preheader, %bb.v
   %i.ct = phi i64 [ %i.dd, %bb.v ], [ %i.bv, %.preheader ]
@@ -381,10 +374,10 @@ bb.v:                                             ; preds = %bb.u, %.lr.ph205
   %i.dg = icmp slt i64 %indvars.iv.next235, %i.df
   br i1 %i.dg, label %.lr.ph205, label %._crit_edge, !llvm.loop !740
 
-.lr.ph210:                                        ; preds = %.lr.ph210.preheader, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit"
-  %indvars.iv237 = phi i64 [ 127, %.lr.ph210.preheader ], [ %indvars.iv.next238, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit" ] ; 2 uses
-  %.042207 = phi i32 [ 0, %.lr.ph210.preheader ], [ %i.fa, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit" ]
-  %.1144206 = phi ptr [ %i.cr, %.lr.ph210.preheader ], [ %i.ez, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit" ] ; 18 uses
+.lr.ph210:                                        ; preds = %._crit_edge, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit"
+  %indvars.iv237 = phi i64 [ %indvars.iv.next238, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit" ], [ 127, %._crit_edge ] ; 2 uses
+  %.042207 = phi i32 [ %i.fa, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit" ], [ 0, %._crit_edge ]
+  %.1144206 = phi ptr [ %i.ez, %"_ZSt4sortIP16llama_token_dataZL35llama_token_data_array_partial_sortRK22llama_token_data_arrayiRSt6vectorIS0_SaIS0_EEE3$_0EvT_SA_T0_.exit" ], [ %i.cr, %._crit_edge ] ; 18 uses
   %i.dh = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv237 ; 2 uses
   %i.di = load i32, ptr %i.dh, align 4, !tbaa !86 ; 4 uses
   %i.dj = sext i32 %i.di to i64                   ; 2 uses
@@ -589,15 +582,14 @@ bb.ak:                                            ; preds = %"_ZSt25__unguarded_
   %i.fc = sext i32 %i.fa to i64
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
-_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge.._crit_edge211_crit_edge, %._crit_edge211.loopexit
-  %.pre-phi = phi i64 [ %.pre245, %._crit_edge.._crit_edge211_crit_edge ], [ %5, %._crit_edge211.loopexit ]
-  %.1144.lcssa = phi ptr [ %i.cr, %._crit_edge.._crit_edge211_crit_edge ], [ %i.ez, %._crit_edge211.loopexit ] ; 3 uses
-  %.042.lcssa = phi i64 [ 0, %._crit_edge.._crit_edge211_crit_edge ], [ %i.fc, %._crit_edge211.loopexit ]
+_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge, %._crit_edge211.loopexit
+  %.1144.lcssa = phi ptr [ %i.ez, %._crit_edge211.loopexit ], [ %i.cr, %._crit_edge ] ; 3 uses
+  %.042.lcssa = phi i64 [ %i.fc, %._crit_edge211.loopexit ], [ 0, %._crit_edge ]
   %i.fd = sext i32 %1 to i64
   %i.fe = getelementptr inbounds [12 x i8], ptr %.1144.lcssa, i64 %i.fd
   %i.ff = sub nsw i64 0, %.042.lcssa
   %i.fg = getelementptr inbounds [12 x i8], ptr %i.fe, i64 %i.ff
-  %i.fh = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.pre-phi
+  %i.fh = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %5
   %i.fi = load i32, ptr %i.fh, align 4, !tbaa !86
   %i.fj = sext i32 %i.fi to i64
   %i.fk = getelementptr inbounds [12 x i8], ptr %.1144.lcssa, i64 %i.fj

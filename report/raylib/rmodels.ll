@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m, %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #53
   %i.ht = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.hu = load ptr, ptr %i.ht, align 8            ; 3 uses
+  %i.hu = load ptr, ptr %i.ht, align 8            ; 2 uses
   store i32 0, ptr %i.c, align 4
   br label %bb.p
 
@@ -233,23 +233,20 @@ bb.p:                                             ; preds = %bb.n, %bb.u
 
 bb.q:                                             ; preds = %bb.p
   call void @rlActiveTextureSlot(i32 noundef %storemerge353) #53
-  %i.ic = load i32, ptr %i.c, align 4             ; 3 uses
+  %i.ic = load i32, ptr %i.c, align 4             ; 2 uses
   %i.id = add i32 %i.ic, -7
   %or.cond3 = icmp ult i32 %i.id, 3
+  %11 = sext i32 %i.ic to i64
+  %12 = getelementptr inbounds [28 x i8], ptr %i.hu, i64 %11
+  %13 = load i32, ptr %12, align 4                ; 2 uses
   br i1 %or.cond3, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
-  %11 = zext nneg i32 %i.ic to i64
-  %12 = getelementptr inbounds nuw [28 x i8], ptr %i.hu, i64 %11
-  %13 = load i32, ptr %12, align 4
   call void @rlEnableTextureCubemap(i32 noundef %13) #53
   br label %bb.t
 
 bb.s:                                             ; preds = %bb.q
-  %14 = sext i32 %i.ic to i64
-  %15 = getelementptr inbounds [28 x i8], ptr %i.hu, i64 %14
-  %16 = load i32, ptr %15, align 4
-  call void @rlEnableTexture(i32 noundef %16) #53
+  call void @rlEnableTexture(i32 noundef %13) #53
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r
@@ -652,7 +649,7 @@ bb.j:                                             ; preds = %.loopexit
 bb.k:                                             ; preds = %bb.j, %.loopexit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #53
   %i.dp = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.dq = load ptr, ptr %i.dp, align 8            ; 3 uses
+  %i.dq = load ptr, ptr %i.dp, align 8            ; 2 uses
   store i32 0, ptr %i.c, align 4
   br label %bb.m
 
@@ -678,23 +675,20 @@ bb.m:                                             ; preds = %bb.k, %bb.r
 
 bb.n:                                             ; preds = %bb.m
   call void @rlActiveTextureSlot(i32 noundef %storemerge383) #53
-  %i.dw = load i32, ptr %i.c, align 4             ; 3 uses
+  %i.dw = load i32, ptr %i.c, align 4             ; 2 uses
   %i.dx = add i32 %i.dw, -7
   %or.cond3 = icmp ult i32 %i.dx, 3
+  %11 = sext i32 %i.dw to i64
+  %12 = getelementptr inbounds [28 x i8], ptr %i.dq, i64 %11
+  %13 = load i32, ptr %12, align 4                ; 2 uses
   br i1 %or.cond3, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %11 = zext nneg i32 %i.dw to i64
-  %12 = getelementptr inbounds nuw [28 x i8], ptr %i.dq, i64 %11
-  %13 = load i32, ptr %12, align 4
   call void @rlEnableTextureCubemap(i32 noundef %13) #53
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.n
-  %14 = sext i32 %i.dw to i64
-  %15 = getelementptr inbounds [28 x i8], ptr %i.dq, i64 %14
-  %16 = load i32, ptr %15, align 4
-  call void @rlEnableTexture(i32 noundef %16) #53
+  call void @rlEnableTexture(i32 noundef %13) #53
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o

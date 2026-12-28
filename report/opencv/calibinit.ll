@@ -205,16 +205,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.l,
   resume { ptr, i32 } %i.av
 
 bb.m:                                             ; preds = %._crit_edge
-  %i.ba = add nsw i32 %i.h, -1                    ; 3 uses
+  %i.ba = add nsw i32 %i.h, -1                    ; 2 uses
   %.not = icmp eq i32 %spec.select, %i.ba
-  br i1 %.not, label %._crit_edge60, label %bb.n
-
-._crit_edge60:                                    ; preds = %bb.m
-  %.pre = zext nneg i32 %i.ba to i64
-  br label %bb.o
+  %4 = sext i32 %i.ba to i64                      ; 5 uses
+  br i1 %.not, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %4 = sext i32 %i.ba to i64                      ; 2 uses
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %4
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !169
   %i.bd = zext nneg i32 %spec.select to i64
@@ -222,22 +218,21 @@ bb.n:                                             ; preds = %bb.m
   store ptr %i.bc, ptr %i.be, align 8, !tbaa !169
   br label %bb.o
 
-bb.o:                                             ; preds = %._crit_edge60, %bb.n
-  %.pre-phi = phi i64 [ %.pre, %._crit_edge60 ], [ %4, %bb.n ] ; 4 uses
-  %i.bf = icmp ult i64 %i.g, %.pre-phi
+bb.o:                                             ; preds = %bb.m, %bb.n
+  %i.bf = icmp ult i64 %i.g, %4
   br i1 %i.bf, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  %i.bg = sub nuw nsw i64 %.pre-phi, %i.g
+  %i.bg = sub nuw nsw i64 %4, %i.g
   tail call void @_ZNSt6vectorIPN2cv14ChessBoardQuadESaIS2_EE17_M_default_appendEm(ptr noundef nonnull align 8 dereferenceable(24) %1, i64 noundef %i.bg)
   br label %_ZNSt6vectorIPN2cv14ChessBoardQuadESaIS2_EE6resizeEm.exit
 
 bb.q:                                             ; preds = %bb.o
-  %i.bh = icmp ugt i64 %i.g, %.pre-phi
+  %i.bh = icmp ugt i64 %i.g, %4
   br i1 %i.bh, label %bb.r, label %_ZNSt6vectorIPN2cv14ChessBoardQuadESaIS2_EE6resizeEm.exit
 
 bb.r:                                             ; preds = %bb.q
-  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %.pre-phi ; 2 uses
+  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %4 ; 2 uses
   %.not.i.i = icmp eq ptr %i.b, %i.bi
   br i1 %.not.i.i, label %_ZNSt6vectorIPN2cv14ChessBoardQuadESaIS2_EE6resizeEm.exit, label %_ZSt8_DestroyIPPN2cv14ChessBoardQuadES2_EvT_S4_RSaIT0_E.exit.i.i
 

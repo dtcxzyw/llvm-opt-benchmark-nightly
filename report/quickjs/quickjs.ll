@@ -205,16 +205,16 @@ bb.h:                                             ; preds = %bb.f
   %i.ac = add i32 %i.r, -3                        ; 6 uses
   %.neg.i.i = ashr i32 %i.aa, 31                  ; 6 uses
   %i.ad = icmp sgt i32 %i.ac, 0
+  %5 = zext i32 %i.ac to i64                      ; 3 uses
   br i1 %i.ad, label %.lr.ph.preheader.i.i, label %.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.h
-  %wide.trip.count.i.i = zext nneg i32 %i.ac to i64 ; 3 uses
-  %xtraiter = and i64 %wide.trip.count.i.i, 1
+  %xtraiter = and i64 %5, 1
   %i.ae = icmp eq i32 %i.ac, 1
   br i1 %i.ae, label %.lr.ph.i.i.epil.preheader, label %.lr.ph.preheader.i.i.new
 
 .lr.ph.preheader.i.i.new:                         ; preds = %.lr.ph.preheader.i.i
-  %unroll_iter = and i64 %wide.trip.count.i.i, 2147483646
+  %unroll_iter = and i64 %5, 2147483646
   br label %.lr.ph.i.i
 
 .preheader.thread.i.i.unr-lcssa:                  ; preds = %.lr.ph.i.i
@@ -273,7 +273,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %niter.ncmp.1, label %.preheader.thread.i.i.unr-lcssa, label %.lr.ph.i.i, !llvm.loop !123
 
 .thread.i.i:                                      ; preds = %.preheader.i.i, %.preheader.thread.i.i
-  %i.be = phi i64 [ %wide.trip.count.i.i, %.preheader.thread.i.i ], [ 0, %.preheader.i.i ] ; 2 uses
+  %i.be = phi i64 [ %5, %.preheader.thread.i.i ], [ 0, %.preheader.i.i ] ; 2 uses
   %.048.lcssa22.i.i = phi i64 [ %i.an, %.preheader.thread.i.i ], [ 0, %.preheader.i.i ]
   %.050.lcssa21.i.i = phi i32 [ %.lcssa55, %.preheader.thread.i.i ], [ %i.ab, %.preheader.i.i ] ; 2 uses
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %i.be
@@ -676,19 +676,19 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.k
   %i.ae = add nsw i32 %i.f, -1023                 ; 2 uses
-  %i.af = add i32 %i.i, -3                        ; 6 uses
+  %i.af = add i32 %i.i, -3                        ; 7 uses
   %.neg.i = ashr i32 %i.m, 31                     ; 6 uses
   %i.ag = icmp sgt i32 %i.af, 0
+  %2 = zext i32 %i.af to i64                      ; 2 uses
   br i1 %i.ag, label %.lr.ph.preheader.i, label %.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.m
-  %wide.trip.count.i = zext nneg i32 %i.af to i64 ; 3 uses
-  %xtraiter = and i64 %wide.trip.count.i, 1
+  %xtraiter = and i64 %2, 1
   %i.ah = icmp eq i32 %i.af, 1
   br i1 %i.ah, label %.lr.ph.i.epil.preheader, label %.lr.ph.preheader.i.new
 
 .lr.ph.preheader.i.new:                           ; preds = %.lr.ph.preheader.i
-  %unroll_iter = and i64 %wide.trip.count.i, 2147483646
+  %unroll_iter = and i64 %2, 2147483646
   br label %.lr.ph.i
 
 .preheader.thread.i.unr-lcssa:                    ; preds = %.lr.ph.i
@@ -714,7 +714,8 @@ bb.m:                                             ; preds = %bb.k
   %.lcssa14 = phi i32 [ %i.bf, %.preheader.thread.i.unr-lcssa ], [ %i.an, %.lr.ph.i.epil.preheader ]
   %.lcssa = phi i32 [ %i.bg, %.preheader.thread.i.unr-lcssa ], [ %i.ao, %.lr.ph.i.epil.preheader ]
   %i.ap = icmp ne i32 %.lcssa, 0
-  %i.aq = zext i1 %i.ap to i64
+  %3 = zext i1 %i.ap to i64
+  %i.aq = zext nneg i32 %i.af to i64
   br label %.thread.i
 
 .preheader.i:                                     ; preds = %bb.m
@@ -747,8 +748,8 @@ bb.m:                                             ; preds = %bb.k
   br i1 %niter.ncmp.1, label %.preheader.thread.i.unr-lcssa, label %.lr.ph.i, !llvm.loop !123
 
 .thread.i:                                        ; preds = %.preheader.i, %.preheader.thread.i
-  %i.bh = phi i64 [ %wide.trip.count.i, %.preheader.thread.i ], [ 0, %.preheader.i ] ; 2 uses
-  %.048.lcssa22.i = phi i64 [ %i.aq, %.preheader.thread.i ], [ 0, %.preheader.i ]
+  %i.bh = phi i64 [ %i.aq, %.preheader.thread.i ], [ 0, %.preheader.i ] ; 2 uses
+  %.048.lcssa22.i = phi i64 [ %3, %.preheader.thread.i ], [ 0, %.preheader.i ]
   %.050.lcssa21.i = phi i32 [ %.lcssa14, %.preheader.thread.i ], [ %i.c, %.preheader.i ] ; 2 uses
   %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.bh
   %i.bj = load i32, ptr %i.bi, align 4, !tbaa !191

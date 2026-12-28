@@ -204,17 +204,17 @@ bb.j:                                             ; preds = %bb.i
 
 _ZN2cv10AutoBufferIiLm264EEC2Em.exit:             ; preds = %bb.i, %.noexc
   %i.ac = phi ptr [ %i.w, %bb.i ], [ %i.ab, %.noexc ] ; 7 uses
-  %i.ad = phi i32 [ %i.m, %bb.i ], [ %.pre, %.noexc ] ; 6 uses
+  %i.ad = phi i32 [ %i.m, %bb.i ], [ %.pre, %.noexc ] ; 5 uses
   %i.ae = icmp sgt i32 %i.ad, 0
+  %.pre75 = sext i32 %i.ad to i64                 ; 5 uses
   br i1 %i.ae, label %.lr.ph.a, label %._crit_edge
 
 .lr.ph.a:                                         ; preds = %_ZN2cv10AutoBufferIiLm264EEC2Em.exit
-  %16 = zext nneg i32 %i.ad to i64                ; 5 uses
   %min.iters.check = icmp ult i32 %i.ad, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.a
-  %n.vec = and i64 %16, 2147483640                ; 3 uses
+  %n.vec = and i64 %.pre75, 2147483640            ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -231,7 +231,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ah, label %middle.block, label %vector.body, !llvm.loop !489
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %16
+  %cmp.n = icmp eq i64 %n.vec, %.pre75
   br i1 %cmp.n, label %._crit_edge.thread, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph.a, %middle.block
@@ -239,15 +239,13 @@ scalar.ph.preheader:                              ; preds = %.lr.ph.a, %middle.b
   br label %scalar.ph
 
 ._crit_edge:                                      ; preds = %_ZN2cv10AutoBufferIiLm264EEC2Em.exit
-  %.pre75 = sext i32 %i.ad to i64
   %.not.i.i44 = icmp eq i32 %i.ad, 0
   br i1 %.not.i.i44, label %"_ZSt4sortIPiZN4perf4sortERSt6vectorIN2cv8KeyPointESaIS4_EERKNS3_17_InputOutputArrayEE3$_0EvT_SC_T0_.exit", label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %scalar.ph, %middle.block, %._crit_edge
-  %.pre-phi101 = phi i64 [ %.pre75, %._crit_edge ], [ %16, %middle.block ], [ %16, %scalar.ph ] ; 2 uses
-  %.idx99.pn = shl nsw i64 %.pre-phi101, 2
+  %.idx99.pn = shl nsw i64 %.pre75, 2
   %i.ai = getelementptr inbounds i8, ptr %i.ac, i64 %.idx99.pn ; 3 uses
-  %i.aj = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.pre-phi101, i1 true)
+  %i.aj = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.pre75, i1 true)
   %i.ak = shl nuw nsw i64 %i.aj, 1
   %i.al = xor i64 %i.ak, 126
   call fastcc void @"_ZSt16__introsort_loopIPilN9__gnu_cxx5__ops15_Iter_comp_iterIZN4perf4sortERSt6vectorIN2cv8KeyPointESaIS7_EERKNS6_17_InputOutputArrayEE3$_0EEEvT_SG_T0_T1_"(ptr noundef nonnull %i.ac, ptr noundef nonnull %i.ai, i64 noundef %i.al, ptr nonnull readonly %0)
@@ -351,7 +349,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.bx = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.bx, ptr %i.bw, align 4, !tbaa !90
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.by = icmp samesign ult i64 %indvars.iv.next, %16
+  %i.by = icmp samesign ult i64 %indvars.iv.next, %.pre75
   br i1 %i.by, label %scalar.ph, label %._crit_edge.thread, !llvm.loop !491
 
 "_ZSt4sortIPiZN4perf4sortERSt6vectorIN2cv8KeyPointESaIS4_EERKNS3_17_InputOutputArrayEE3$_0EvT_SC_T0_.exit": ; preds = %"_ZSt25__unguarded_linear_insertIPiN9__gnu_cxx5__ops14_Val_comp_iterIZN4perf4sortERSt6vectorIN2cv8KeyPointESaIS7_EERKNS6_17_InputOutputArrayEE3$_0EEEvT_T0_.exit.i.i.i.i", %bb.t, %._crit_edge

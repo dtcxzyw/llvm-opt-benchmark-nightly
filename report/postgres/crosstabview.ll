@@ -204,19 +204,15 @@ bb.a:
   %i.b = sext i32 %i.a to i64
   %i.c = tail call ptr @pg_malloc_mul(i64 noundef 4, i64 noundef %i.b) #9 ; 9 uses
   %i.d = icmp sgt i32 %0, 0
-  br i1 %i.d, label %.lr.ph.preheader, label %._crit_edge.thread
+  %2 = sext i32 %0 to i64                         ; 2 uses
+  br i1 %i.d, label %.lr.ph, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.a
-  %2 = sext i32 %0 to i64
   tail call void @pg_qsort(ptr noundef %i.c, i64 noundef %2, i64 noundef 8, ptr noundef nonnull @rankCompare) #9
   br label %._crit_edge38
 
-.lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %0 to i64      ; 3 uses
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.f
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.f ] ; 4 uses
+.lr.ph:                                           ; preds = %bb.a, %bb.f
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.f ], [ 0, %bb.a ] ; 4 uses
   %i.e = getelementptr inbounds nuw [24 x i8], ptr %1, i64 %indvars.iv
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.g = load ptr, ptr %i.f, align 8              ; 6 uses
@@ -257,18 +253,19 @@ bb.f:                                             ; preds = %.lr.ph, %bb.d, %bb.
   %i.w = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.w, ptr %i.v, align 4
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %2
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !10
 
 ._crit_edge:                                      ; preds = %bb.f
   %i.x = zext nneg i32 %0 to i64
   tail call void @pg_qsort(ptr noundef nonnull %i.c, i64 noundef %i.x, i64 noundef 8, ptr noundef nonnull @rankCompare) #9
-  %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
+  %wide.trip.count43 = zext nneg i32 %0 to i64    ; 2 uses
+  %xtraiter = and i64 %wide.trip.count43, 3       ; 3 uses
   %i.y = icmp ult i32 %0, 4
   br i1 %i.y, label %.lr.ph37.epil.preheader, label %._crit_edge.new
 
 ._crit_edge.new:                                  ; preds = %._crit_edge
-  %unroll_iter = and i64 %wide.trip.count, 2147483644
+  %unroll_iter = and i64 %wide.trip.count43, 2147483644
   br label %.lr.ph37
 
 .lr.ph37:                                         ; preds = %.lr.ph37, %._crit_edge.new

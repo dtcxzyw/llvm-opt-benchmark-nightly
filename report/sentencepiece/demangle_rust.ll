@@ -202,7 +202,7 @@ _ZN4absl12lts_2026052618debugging_internal12_GLOBAL__N_116RustSymbolParser3EatEc
   %indvars.iv.next.i.i = add nsw i64 %indvars.iv.i.i, 1 ; 3 uses
   %i.s = trunc nsw i64 %indvars.iv.next.i.i to i32 ; 2 uses
   store i32 %i.s, ptr %i.c, align 8, !tbaa !18
-  %i.t = load i8, ptr %i.r, align 1, !tbaa !10    ; 5 uses
+  %i.t = load i8, ptr %i.r, align 1, !tbaa !10    ; 4 uses
   %.not.i5.i = icmp slt i32 %.01529.i.i, 34636833
   br i1 %.not.i5.i, label %bb.c, label %_ZN4absl12lts_2026052618debugging_internal12_GLOBAL__N_116RustSymbolParser3EatEc.exit.i.i
 
@@ -219,16 +219,15 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.y = add i8 %i.t, -97
   %i.z = icmp ult i8 %i.y, 26
+  %2 = sext i8 %i.t to i32                        ; 2 uses
   br i1 %i.z, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %2 = zext nneg i8 %i.t to i32
   %i.aa = add nsw i32 %2, -87
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
-  %3 = sext i8 %i.t to i32
-  %i.ab = add nsw i32 %3, -29
+  %i.ab = add nsw i32 %2, -29
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.d
@@ -631,7 +630,7 @@ bb.b:                                             ; preds = %bb.a
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1 ; 3 uses
   %i.o = trunc nsw i64 %indvars.iv.next.i to i32  ; 2 uses
   store i32 %i.o, ptr %i.a, align 8, !tbaa !18
-  %i.p = load i8, ptr %i.n, align 1, !tbaa !10    ; 5 uses
+  %i.p = load i8, ptr %i.n, align 1, !tbaa !10    ; 4 uses
   %.not.i = icmp slt i32 %.01529.i, 34636833
   br i1 %.not.i, label %bb.c, label %_ZN4absl12lts_2026052618debugging_internal12_GLOBAL__N_116RustSymbolParser3EatEc.exit.i
 
@@ -648,16 +647,15 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.u = add i8 %i.p, -97
   %i.v = icmp ult i8 %i.u, 26
+  %1 = sext i8 %i.p to i32                        ; 2 uses
   br i1 %i.v, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %1 = zext nneg i8 %i.p to i32
   %i.w = add nsw i32 %1, -87
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
-  %2 = sext i8 %i.p to i32
-  %i.x = add nsw i32 %2, -29
+  %i.x = add nsw i32 %1, -29
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.d

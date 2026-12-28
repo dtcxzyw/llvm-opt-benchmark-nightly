@@ -205,12 +205,14 @@ bb.c:                                             ; preds = %.lr.ph48, %_ZN5fais
   %i.ab = sext i32 %i.aa to i64                   ; 3 uses
   %i.ac = load ptr, ptr %i.n, align 8, !tbaa !76
   %i.ad = getelementptr inbounds nuw [8 x i8], ptr %i.ac, i64 %.044
-  %i.ae = load i64, ptr %i.ad, align 8, !tbaa !65 ; 3 uses
+  %i.ae = load i64, ptr %i.ad, align 8, !tbaa !65 ; 2 uses
   %i.af = trunc i64 %i.ae to i32
   %i.ag = and i64 %.sroa.10.043, 7                ; 3 uses
   %i.ah = trunc nuw nsw i64 %i.ag to i32
   %i.ai = sub nuw nsw i32 8, %i.ah                ; 2 uses
   %.not.i = icmp slt i32 %i.ai, %i.af
+  %sext = shl i64 %i.ae, 32
+  %8 = ashr exact i64 %sext, 32
   br i1 %.not.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph
@@ -221,8 +223,6 @@ bb.d:                                             ; preds = %.lr.ph
   %i.an = trunc i64 %i.aj to i8
   %i.ao = or i8 %i.am, %i.an
   store i8 %i.ao, ptr %i.al, align 1, !tbaa !63
-  %sext = shl i64 %i.ae, 32
-  %8 = ashr exact i64 %sext, 32
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.e:                                             ; preds = %.lr.ph
@@ -233,7 +233,6 @@ bb.e:                                             ; preds = %.lr.ph
   %i.at = trunc i64 %i.aq to i8
   %i.au = or i8 %i.as, %i.at
   store i8 %i.au, ptr %i.ar, align 1, !tbaa !63
-  %9 = and i64 %i.ae, 4294967295                  ; 2 uses
   %i.av = zext nneg i32 %i.ai to i64
   %i.aw = lshr i64 %i.ab, %i.av                   ; 2 uses
   %.not1617.i = icmp eq i64 %i.aw, 0
@@ -253,8 +252,7 @@ bb.e:                                             ; preds = %.lr.ph
   br i1 %.not16.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit, label %.lr.ph.i, !llvm.loop !139
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i, %bb.d, %bb.e
-  %.pn = phi i64 [ %9, %bb.e ], [ %8, %bb.d ], [ %9, %.lr.ph.i ]
-  %.sroa.10.1 = add i64 %.pn, %.sroa.10.043       ; 2 uses
+  %.sroa.10.1 = add i64 %8, %.sroa.10.043         ; 2 uses
   %i.bc = add nuw i64 %.044, 1                    ; 2 uses
   %i.bd = load i64, ptr %i.m, align 8, !tbaa !69
   %i.be = icmp ult i64 %i.bc, %i.bd

@@ -205,7 +205,7 @@ define range(i32 0, 2) i32 @If_CutPerformCheck75(ptr noundef %0, ptr nofree noun
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca i32, align 4                      ; 4 uses
-  %i.c = alloca [4 x i64], align 16               ; 22 uses
+  %i.c = alloca [4 x i64], align 16               ; 21 uses
   %i.d = ptrtoaddr ptr %i.c to i64                ; 3 uses
   %i.e = alloca [1000 x i8], align 16             ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
@@ -416,11 +416,9 @@ bb.g:                                             ; preds = %._crit_edge.i
   %i.bw = select i1 %i.p, i32 1, i32 %.fr.i.i     ; 4 uses
   %i.bx = sext i32 %i.bw to i64
   %.idx.i.i.i = shl nsw i64 %i.bx, 3              ; 2 uses
-  %i.by = getelementptr inbounds i8, ptr %i.c, i64 %.idx.i.i.i
+  %i.by = getelementptr inbounds i8, ptr %i.c, i64 %.idx.i.i.i ; 2 uses
   %i.bz = icmp sgt i32 %i.bw, 0
-  %i.ca = zext i32 %i.bw to i64                   ; 4 uses
-  %.idx65.i.i.i = shl nuw nsw i64 %i.ca, 3
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 %.idx65.i.i.i
+  %i.ca = zext i32 %i.bw to i64                   ; 3 uses
   br i1 %i.bz, label %.lr.ph61.split.us.split.us.preheader.i.i, label %Abc_TtMinimumBase.exit
 
 .lr.ph61.split.us.split.us.preheader.i.i:         ; preds = %.lr.ph61.i.i
@@ -585,7 +583,7 @@ scalar.ph75.epil.preheader:                       ; preds = %._crit_edge.us.i.us
   %i.dz = shufflevector <2 x i32> %i.dy, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   store <2 x i32> %i.dz, ptr %i.dx, align 4, !tbaa !13
   %i.ea = getelementptr inbounds nuw i8, ptr %.05462.i.us.us.us.us.i.i, i64 16 ; 2 uses
-  %i.eb = icmp ult ptr %i.ea, %5
+  %i.eb = icmp ult ptr %i.ea, %i.by
   br i1 %i.eb, label %.lr.ph.i.us.us.us.us.i.i, label %Abc_TtSwapAdjacent.exit.us.us.us.us.i.i, !llvm.loop !42
 
 .lr.ph64.i.us.us.us.us.i.i:                       ; preds = %.lr.ph.us.us.i.i

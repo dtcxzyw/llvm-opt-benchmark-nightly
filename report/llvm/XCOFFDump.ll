@@ -202,12 +202,12 @@ _ZN12_GLOBAL__N_111XCOFFDumper8printHexEN4llvm9StringRefEm.exit20.i: ; preds = %
   call void @llvm.lifetime.end.p0(ptr nonnull %46) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #16
   %i.dz = load ptr, ptr %i.p, align 8, !tbaa !110, !nonnull !26, !align !111
-  %i.ea = call noundef i32 @_ZNK4llvm6object15XCOFFObjectFile34getRawNumberOfSymbolTableEntries32Ev(ptr noundef nonnull align 8 dereferenceable(96) %i.dz) #16 ; 3 uses
+  %i.ea = call noundef i32 @_ZNK4llvm6object15XCOFFObjectFile34getRawNumberOfSymbolTableEntries32Ev(ptr noundef nonnull align 8 dereferenceable(96) %i.dz) #16 ; 2 uses
   %i.eb = icmp sgt i32 %i.ea, -1
+  %55 = sext i32 %i.ea to i64                     ; 2 uses
   br i1 %i.eb, label %bb.s, label %bb.v
 
 bb.s:                                             ; preds = %_ZN12_GLOBAL__N_111XCOFFDumper8printHexEN4llvm9StringRefEm.exit20.i
-  %55 = zext nneg i32 %i.ea to i64
   %i.ec = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #16
   call void @llvm.lifetime.start.p0(ptr nonnull %43) #16
   %.val.i21.i = load i32, ptr %i.c, align 8, !tbaa !109
@@ -250,8 +250,7 @@ _ZN12_GLOBAL__N_111XCOFFDumper11printNumberEN4llvm9StringRefEm.exit23.i: ; preds
   br label %bb.w
 
 bb.v:                                             ; preds = %_ZN12_GLOBAL__N_111XCOFFDumper8printHexEN4llvm9StringRefEm.exit20.i
-  %56 = sext i32 %i.ea to i64
-  call fastcc void @_ZN12_GLOBAL__N_111XCOFFDumper11printStrHexEN4llvm9StringRefES2_m(ptr noundef nonnull align 8 dereferenceable(92) %0, ptr nonnull @.str.77, i64 19, ptr nonnull @.str.75, i64 14, i64 noundef %56)
+  call fastcc void @_ZN12_GLOBAL__N_111XCOFFDumper11printStrHexEN4llvm9StringRefES2_m(ptr noundef nonnull align 8 dereferenceable(92) %0, ptr nonnull @.str.77, i64 19, ptr nonnull @.str.75, i64 14, i64 noundef %55)
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %_ZN12_GLOBAL__N_111XCOFFDumper11printNumberEN4llvm9StringRefEm.exit23.i, %_ZN12_GLOBAL__N_111XCOFFDumper11printNumberEN4llvm9StringRefEm.exit17.i

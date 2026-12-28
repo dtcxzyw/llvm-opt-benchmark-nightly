@@ -205,24 +205,19 @@ bb.v:                                             ; preds = %r2c.exit300.i.i
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %r2c.exit300.i.i
-  %i.aac = load i32, ptr %i.df, align 4, !tbaa !51 ; 4 uses
+  %i.aac = load i32, ptr %i.df, align 4, !tbaa !51 ; 3 uses
   %i.aad = sdiv i32 %i.aac, 2                     ; 2 uses
   %i.aae = icmp sgt i32 %i.aac, 3
-  br i1 %i.aae, label %.lr.ph.preheader.i302.i.i, label %.._crit_edge_crit_edge.i.i.i
-
-.._crit_edge_crit_edge.i.i.i:                     ; preds = %bb.w
-  %.pre.i.i.i = sext i32 %i.aac to i64
-  br label %._crit_edge.i301.i.i
+  %.pre.i.i.i = sext i32 %i.aac to i64            ; 2 uses
+  br i1 %i.aae, label %.lr.ph.preheader.i302.i.i, label %._crit_edge.i301.i.i
 
 .lr.ph.preheader.i302.i.i:                        ; preds = %bb.w
-  %4 = zext nneg i32 %i.aac to i64                ; 2 uses
   %smax.i.i.i = tail call i32 @llvm.smax.i32(i32 %i.aad, i32 2)
   %wide.trip.count.i303.i.i = zext nneg i32 %smax.i.i.i to i64
   br label %.lr.ph.i304.i.i
 
-._crit_edge.i301.i.i:                             ; preds = %bb.y, %.._crit_edge_crit_edge.i.i.i
-  %.pre-phi.i.i.i = phi i64 [ %.pre.i.i.i, %.._crit_edge_crit_edge.i.i.i ], [ %4, %bb.y ]
-  %i.aaf = getelementptr inbounds [4 x i8], ptr %i.cr, i64 %.pre-phi.i.i.i ; 2 uses
+._crit_edge.i301.i.i:                             ; preds = %bb.y, %bb.w
+  %i.aaf = getelementptr inbounds [4 x i8], ptr %i.cr, i64 %.pre.i.i.i ; 2 uses
   %i.aag = load float, ptr %i.aaf, align 4, !tbaa !50 ; 2 uses
   %i.aah = tail call nsz float @llvm.fabs.f32(float %i.aag)
   %i.aai = sext i32 %i.aad to i64
@@ -252,7 +247,7 @@ bb.x:                                             ; preds = %.lr.ph.i304.i.i
   %i.aay = shufflevector <2 x float> %i.aax, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.aaz = fdiv nsz <2 x float> %i.aao, %i.aay
   store <2 x float> %i.aaz, ptr %i.aan, align 4, !tbaa !50
-  %i.aba = sub nsw i64 %4, %indvars.iv.i305.i.i
+  %i.aba = sub nsw i64 %.pre.i.i.i, %indvars.iv.i305.i.i
   %.idx56.i.i.i = shl nsw i64 %i.aba, 3
   %i.abb = getelementptr inbounds i8, ptr %i.cr, i64 %.idx56.i.i.i ; 2 uses
   %i.abc = load <2 x float>, ptr %i.abb, align 4, !tbaa !50

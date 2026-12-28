@@ -204,7 +204,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit448: ; preds = %bb
 bb.hc:                                            ; preds = %.lr.ph, %_ZN5faissL27write_binary_multi_hash_mapERKSt13unordered_mapIlSt6vectorIlSaIlEESt4hashIlESt8equal_toIlESaISt4pairIKlS3_EEEimPNS_8IOWriterE.exit
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN5faissL27write_binary_multi_hash_mapERKSt13unordered_mapIlSt6vectorIlSaIlEESt4hashIlESt8equal_toIlESaISt4pairIKlS3_EEEimPNS_8IOWriterE.exit ] ; 2 uses
   %i.yw = load ptr, ptr %i.xw, align 8, !tbaa !292
-  %i.yx = load i32, ptr %i.vj, align 4, !tbaa !293 ; 4 uses
+  %i.yx = load i32, ptr %i.vj, align 4, !tbaa !293 ; 3 uses
   %i.yy = load i64, ptr %i.xx, align 8, !tbaa !294 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   br label %bb.hd
@@ -418,14 +418,12 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit.i:             ; preds = %bb.hy, %.noexc.i, %
 
 .lr.ph150.i:                                      ; preds = %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit.i
   %i.acd = sext i32 %i.yx to i64
-  %28 = zext nneg i32 %i.yx to i64                ; 2 uses
-  %i.ace = load i32, ptr %i.a, align 4, !tbaa !10 ; 4 uses
+  %i.ace = load i32, ptr %i.a, align 4, !tbaa !10 ; 3 uses
   %i.acf = sext i32 %i.ace to i64                 ; 2 uses
-  %29 = zext nneg i32 %i.ace to i64               ; 4 uses
   br label %bb.ia
 
 .loopexit.i:                                      ; preds = %_ZN5faiss15BitstringWriter5writeEmi.exit98.i, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i
-  %.sroa.14.1.lcssa.i = phi i64 [ %.sroa.14.3.i, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i ], [ %.sroa.14.4.i, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i ]
+  %.sroa.14.1.lcssa.i = phi i64 [ %.sroa.14.1142.i, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i ], [ %.sroa.14.4.i, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i ]
   %.sroa.0111.0.i = load ptr, ptr %.sroa.0111.0149.i, align 8, !tbaa !83 ; 2 uses
   %i.acg = icmp eq ptr %.sroa.0111.0.i, null
   br i1 %i.acg, label %._crit_edge.i, label %bb.ia, !llvm.loop !267
@@ -491,8 +489,7 @@ bb.ic:                                            ; preds = %bb.ia
   br i1 %.not16.i.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit.i, label %.lr.ph.i.i, !llvm.loop !0
 
 _ZN5faiss15BitstringWriter5writeEmi.exit.i:       ; preds = %.lr.ph.i.i, %bb.ic, %bb.ib
-  %.pn142.i = phi i64 [ %28, %bb.ic ], [ %i.acd, %bb.ib ], [ %28, %.lr.ph.i.i ]
-  %.sroa.14.2.i = add i64 %.pn142.i, %.sroa.14.0148.i ; 4 uses
+  %.sroa.14.2.i = add i64 %.sroa.14.0148.i, %i.acd ; 4 uses
   %i.adj = getelementptr inbounds nuw i8, ptr %.sroa.0111.0149.i, i64 16 ; 2 uses
   %i.adk = getelementptr inbounds nuw i8, ptr %.sroa.0111.0149.i, i64 24 ; 2 uses
   %i.adl = load ptr, ptr %i.adk, align 8, !tbaa !85
@@ -544,18 +541,17 @@ bb.ie:                                            ; preds = %_ZN5faiss15Bitstrin
   br i1 %.not16.i89.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit90.i, label %.lr.ph.i85.i, !llvm.loop !0
 
 _ZN5faiss15BitstringWriter5writeEmi.exit90.i:     ; preds = %.lr.ph.i85.i, %bb.ie, %bb.id
-  %.pn143.i = phi i64 [ %29, %bb.ie ], [ %i.acf, %bb.id ], [ %29, %.lr.ph.i85.i ]
-  %.sroa.14.3.i = add i64 %.pn143.i, %.sroa.14.2.i ; 2 uses
   %i.aen = load ptr, ptr %i.adj, align 8, !tbaa !121 ; 2 uses
   %i.aeo = load ptr, ptr %i.adk, align 8, !tbaa !121 ; 2 uses
+  %.sroa.14.1142.i = add i64 %.sroa.14.2.i, %i.acf ; 2 uses
   %i.aep = icmp eq ptr %i.aen, %i.aeo
   br i1 %i.aep, label %.loopexit.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %_ZN5faiss15BitstringWriter5writeEmi.exit90.i, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i
-  %.sroa.0107.0146.i = phi ptr [ %30, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i ], [ %i.aen, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i ] ; 2 uses
-  %.sroa.14.1145.i = phi i64 [ %.sroa.14.4.i, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i ], [ %.sroa.14.3.i, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i ] ; 4 uses
-  %i.aeq = load i64, ptr %.sroa.0107.0146.i, align 8, !tbaa !26 ; 3 uses
-  %i.aer = and i64 %.sroa.14.1145.i, 7            ; 3 uses
+  %.sroa.14.1144.i = phi i64 [ %.sroa.14.4.i, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i ], [ %.sroa.14.1142.i, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i ] ; 4 uses
+  %.sroa.0107.0143.i = phi ptr [ %28, %_ZN5faiss15BitstringWriter5writeEmi.exit98.i ], [ %i.aen, %_ZN5faiss15BitstringWriter5writeEmi.exit90.i ] ; 2 uses
+  %i.aeq = load i64, ptr %.sroa.0107.0143.i, align 8, !tbaa !26 ; 3 uses
+  %i.aer = and i64 %.sroa.14.1144.i, 7            ; 3 uses
   %i.aes = trunc nuw nsw i64 %i.aer to i32
   %i.aet = sub nuw nsw i32 8, %i.aes              ; 2 uses
   %.not.i91.i = icmp sgt i32 %i.ace, %i.aet
@@ -563,7 +559,7 @@ _ZN5faiss15BitstringWriter5writeEmi.exit90.i:     ; preds = %.lr.ph.i85.i, %bb.i
 
 bb.if:                                            ; preds = %.lr.ph.i
   %i.aeu = shl i64 %i.aeq, %i.aer
-  %i.aev = lshr i64 %.sroa.14.1145.i, 3
+  %i.aev = lshr i64 %.sroa.14.1144.i, 3
   %i.aew = getelementptr inbounds nuw i8, ptr %.sroa.0134.0.i, i64 %i.aev ; 2 uses
   %i.aex = load i8, ptr %i.aew, align 1, !tbaa !20
   %i.aey = trunc i64 %i.aeu to i8
@@ -572,7 +568,7 @@ bb.if:                                            ; preds = %.lr.ph.i
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit98.i
 
 bb.ig:                                            ; preds = %.lr.ph.i
-  %i.afa = lshr i64 %.sroa.14.1145.i, 3           ; 2 uses
+  %i.afa = lshr i64 %.sroa.14.1144.i, 3           ; 2 uses
   %i.afb = shl i64 %i.aeq, %i.aer
   %i.afc = getelementptr inbounds nuw i8, ptr %.sroa.0134.0.i, i64 %i.afa ; 2 uses
   %i.afd = load i8, ptr %i.afc, align 1, !tbaa !20
@@ -598,10 +594,9 @@ bb.ig:                                            ; preds = %.lr.ph.i
   br i1 %.not16.i97.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit98.i, label %.lr.ph.i93.i, !llvm.loop !0
 
 _ZN5faiss15BitstringWriter5writeEmi.exit98.i:     ; preds = %.lr.ph.i93.i, %bb.ig, %bb.if
-  %.pn144.i = phi i64 [ %29, %bb.ig ], [ %i.acf, %bb.if ], [ %29, %.lr.ph.i93.i ]
-  %.sroa.14.4.i = add i64 %.pn144.i, %.sroa.14.1145.i ; 2 uses
-  %30 = getelementptr inbounds nuw i8, ptr %.sroa.0107.0146.i, i64 8 ; 2 uses
-  %i.afn = icmp eq ptr %30, %i.aeo
+  %28 = getelementptr inbounds nuw i8, ptr %.sroa.0107.0143.i, i64 8 ; 2 uses
+  %.sroa.14.4.i = add i64 %.sroa.14.1144.i, %i.acf ; 2 uses
+  %i.afn = icmp eq ptr %28, %i.aeo
   br i1 %i.afn, label %.loopexit.i, label %.lr.ph.i
 
 bb.ih:                                            ; preds = %._crit_edge.i
@@ -1004,10 +999,8 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit:               ; preds = %bb.w, %.noexc, %bb.
 
 .lr.ph244:                                        ; preds = %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit
   %i.cn = sext i32 %1 to i64
-  %11 = zext nneg i32 %1 to i64                   ; 2 uses
-  %i.co = load i32, ptr %i.b, align 4, !tbaa !10  ; 3 uses
+  %i.co = load i32, ptr %i.b, align 4, !tbaa !10  ; 2 uses
   %i.cp = sext i32 %i.co to i64
-  %12 = zext nneg i32 %i.co to i64                ; 2 uses
   br label %bb.y
 
 ._crit_edge245:                                   ; preds = %_ZN5faiss15BitstringWriter5writeEmi.exit163, %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit
@@ -1071,8 +1064,7 @@ bb.aa:                                            ; preds = %bb.y
   br i1 %.not16.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit, label %.lr.ph.i, !llvm.loop !0
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i, %bb.z, %bb.aa
-  %.pn220 = phi i64 [ %11, %bb.aa ], [ %i.cn, %bb.z ], [ %11, %.lr.ph.i ]
-  %.sroa.11.1 = add i64 %.pn220, %.sroa.11.0242   ; 4 uses
+  %.sroa.11.1 = add i64 %.sroa.11.0242, %i.cn     ; 4 uses
   %i.ds = getelementptr inbounds nuw i8, ptr %.sroa.0191.0243, i64 16
   %i.dt = getelementptr inbounds nuw i8, ptr %.sroa.0191.0243, i64 24
   %i.du = load ptr, ptr %i.dt, align 8, !tbaa !85
@@ -1124,8 +1116,7 @@ bb.ac:                                            ; preds = %_ZN5faiss15Bitstrin
   br i1 %.not16.i162, label %_ZN5faiss15BitstringWriter5writeEmi.exit163, label %.lr.ph.i158, !llvm.loop !0
 
 _ZN5faiss15BitstringWriter5writeEmi.exit163:      ; preds = %.lr.ph.i158, %bb.ab, %bb.ac
-  %.pn221 = phi i64 [ %12, %bb.ac ], [ %i.cp, %bb.ab ], [ %12, %.lr.ph.i158 ]
-  %.sroa.11.2 = add i64 %.pn221, %.sroa.11.1
+  %.sroa.11.2 = add i64 %.sroa.11.1, %i.cp
   %.sroa.0191.0 = load ptr, ptr %.sroa.0191.0243, align 8, !tbaa !83 ; 2 uses
   %i.ew = icmp eq ptr %.sroa.0191.0, null
   br i1 %i.ew, label %._crit_edge245, label %bb.y, !llvm.loop !301

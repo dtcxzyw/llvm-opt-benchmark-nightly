@@ -204,7 +204,7 @@ bb.a:
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %.lr.ph.preheader
   %.01730.lcssa = phi i32 [ %1, %.lr.ph.preheader ], [ %i.ba, %.lr.ph ] ; 2 uses
-  %i.d = getelementptr inbounds i8, ptr %0, i64 -4 ; 7 uses
+  %i.d = getelementptr inbounds i8, ptr %0, i64 -4 ; 6 uses
   %wide.trip.count.i = zext i32 %.01730.lcssa to i64 ; 3 uses
   br label %bb.b
 
@@ -253,21 +253,15 @@ sift_up.exit.i:                                   ; preds = %bb.d, %bb.c
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader, %bb.g
-  %.021.i.i = phi i32 [ %i.ad, %bb.g ], [ 2, %.lr.ph.i.i.preheader ] ; 5 uses
+  %.021.i.i = phi i32 [ %i.ad, %bb.g ], [ 2, %.lr.ph.i.i.preheader ] ; 4 uses
   %.01720.i.i = phi i32 [ %.1.i.i, %bb.g ], [ 1, %.lr.ph.i.i.preheader ]
-  %i.p = sext i32 %.021.i.i to i64                ; 2 uses
+  %i.p = sext i32 %.021.i.i to i64                ; 3 uses
   %i.q = icmp sgt i64 %indvars.iv.next19.i35, %i.p
-  br i1 %i.q, label %bb.e, label %.lr.ph._crit_edge.i.i
-
-.lr.ph._crit_edge.i.i:                            ; preds = %.lr.ph.i.i
-  %.phi.trans.insert.i10.i = zext nneg i32 %.021.i.i to i64 ; 2 uses
-  %.phi.trans.insert23.i.i = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.phi.trans.insert.i10.i
-  %.pre.i11.i = load i32, ptr %.phi.trans.insert23.i.i, align 4, !tbaa !61
-  br label %bb.f
+  %3 = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.p
+  %4 = load i32, ptr %3, align 4, !tbaa !61       ; 3 uses
+  br i1 %i.q, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %.lr.ph.i.i
-  %3 = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.p
-  %4 = load i32, ptr %3, align 4, !tbaa !61       ; 2 uses
   %i.r = or disjoint i32 %.021.i.i, 1             ; 2 uses
   %i.s = sext i32 %i.r to i64
   %i.t = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.s
@@ -278,10 +272,10 @@ bb.e:                                             ; preds = %.lr.ph.i.i
   %.pre24.i.i = sext i32 %spec.select.i.i to i64
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.e, %.lr.ph._crit_edge.i.i
-  %.pre-phi.i.i = phi i64 [ %.phi.trans.insert.i10.i, %.lr.ph._crit_edge.i.i ], [ %.pre24.i.i, %bb.e ]
-  %i.x = phi i32 [ %.pre.i11.i, %.lr.ph._crit_edge.i.i ], [ %i.w, %bb.e ] ; 2 uses
-  %.1.i.i = phi i32 [ %.021.i.i, %.lr.ph._crit_edge.i.i ], [ %spec.select.i.i, %bb.e ] ; 2 uses
+bb.f:                                             ; preds = %bb.e, %.lr.ph.i.i
+  %.pre-phi.i.i = phi i64 [ %.pre24.i.i, %bb.e ], [ %i.p, %.lr.ph.i.i ]
+  %i.x = phi i32 [ %i.w, %bb.e ], [ %4, %.lr.ph.i.i ] ; 2 uses
+  %.1.i.i = phi i32 [ %spec.select.i.i, %bb.e ], [ %.021.i.i, %.lr.ph.i.i ] ; 2 uses
   %i.y = sext i32 %.01720.i.i to i64
   %i.z = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.y ; 2 uses
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !61  ; 2 uses

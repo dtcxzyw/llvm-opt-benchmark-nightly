@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.h
   %i.az = zext i32 %i.au to i64
   %i.ba = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.az
-  %i.bb = load i8, ptr %i.ba, align 1, !tbaa !79  ; 4 uses
+  %i.bb = load i8, ptr %i.ba, align 1, !tbaa !79  ; 3 uses
   switch i8 %i.bb, label %bb.o [
     i8 120, label %bb.k
     i8 88, label %bb.k
@@ -307,10 +307,10 @@ bb.n:                                             ; preds = %bb.k, %bb.l
 bb.o:                                             ; preds = %bb.j
   %i.co = and i8 %i.bb, -8
   %i.cp = icmp eq i8 %i.co, 48
+  %8 = sext i8 %i.bb to i32                       ; 2 uses
   br i1 %i.cp, label %bb.p, label %bb.w
 
 bb.p:                                             ; preds = %bb.o
-  %8 = zext nneg i8 %i.bb to i32
   %i.cq = add nsw i32 %8, -48                     ; 3 uses
   %i.cr = add i32 %.069185, 2                     ; 4 uses
   %.not82 = icmp eq i32 %i.cr, %i.t
@@ -396,8 +396,7 @@ bb.v:                                             ; preds = %bb.u, %_ZNKSt7__cxx
   br label %.sink.split
 
 bb.w:                                             ; preds = %bb.o
-  %9 = sext i8 %i.bb to i32
-  %i.ea = add nsw i32 %9, -34                     ; 2 uses
+  %i.ea = add nsw i32 %8, -34                     ; 2 uses
   %i.eb = call i32 @llvm.fshl.i32(i32 %i.ea, i32 %i.ea, i32 31)
   switch i32 %i.eb, label %bb.x [
     i32 32, label %bb.y

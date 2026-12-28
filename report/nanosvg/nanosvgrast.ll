@@ -205,22 +205,17 @@ bb.h:                                             ; preds = %.lr.ph52.i.i
   %i.as = ptrtoint ptr %.1.lcssa.i to i64
   %i.at = sub i64 %i.ar, %i.as
   %i.au = trunc i64 %i.at to i32                  ; 2 uses
-  %spec.store.select.i.i = call i32 @llvm.smin.i32(i32 %i.au, i32 511) ; 2 uses
+  %spec.store.select.i.i = call i32 @llvm.smin.i32(i32 %i.au, i32 511)
   %.not42.i.i = icmp eq i32 %i.au, 0
-  br i1 %.not42.i.i, label %.critedge2._crit_edge.i.i, label %bb.i
-
-.critedge2._crit_edge.i.i:                        ; preds = %.critedge2.i.i
-  %.pre65.i.i = zext nneg i32 %spec.store.select.i.i to i64
-  br label %bb.j
+  %2 = sext i32 %spec.store.select.i.i to i64     ; 2 uses
+  br i1 %.not42.i.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %.critedge2.i.i
-  %2 = sext i32 %spec.store.select.i.i to i64     ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 1 %.1.lcssa.i, i64 %2, i1 false)
   br label %bb.j
 
-bb.j:                                             ; preds = %bb.i, %.critedge2._crit_edge.i.i
-  %.pre-phi.i.i = phi i64 [ %.pre65.i.i, %.critedge2._crit_edge.i.i ], [ %2, %bb.i ]
-  %i.av = getelementptr inbounds i8, ptr %i.a, i64 %.pre-phi.i.i
+bb.j:                                             ; preds = %bb.i, %.critedge2.i.i
+  %i.av = getelementptr inbounds i8, ptr %i.a, i64 %2
   store i8 0, ptr %i.av, align 1, !tbaa !16
   %i.aw = icmp ult ptr %.040.lcssa76.i.i, %i.aa
   br i1 %i.aw, label %.lr.ph57.preheader.i.i, label %.critedge6.i.i
@@ -256,22 +251,17 @@ bb.k:                                             ; preds = %.lr.ph57.i.i
   %i.bf = ptrtoint ptr %.0.lcssa.i.i to i64
   %i.bg = sub i64 %i.be, %i.bf
   %i.bh = trunc i64 %i.bg to i32                  ; 2 uses
-  %spec.store.select9.i.i = call i32 @llvm.smin.i32(i32 %i.bh, i32 511) ; 2 uses
+  %spec.store.select9.i.i = call i32 @llvm.smin.i32(i32 %i.bh, i32 511)
   %.not44.i.i = icmp eq i32 %i.bh, 0
-  br i1 %.not44.i.i, label %.critedge6._crit_edge.i.i, label %bb.l
-
-.critedge6._crit_edge.i.i:                        ; preds = %.critedge6.i.i
-  %.pre66.i.i = zext nneg i32 %spec.store.select9.i.i to i64
-  br label %nsvg__parseNameValue.exit.i
+  %3 = sext i32 %spec.store.select9.i.i to i64    ; 2 uses
+  br i1 %.not44.i.i, label %nsvg__parseNameValue.exit.i, label %bb.l
 
 bb.l:                                             ; preds = %.critedge6.i.i
-  %3 = sext i32 %spec.store.select9.i.i to i64    ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr align 1 %.0.lcssa.i.i, i64 %3, i1 false)
   br label %nsvg__parseNameValue.exit.i
 
-nsvg__parseNameValue.exit.i:                      ; preds = %bb.l, %.critedge6._crit_edge.i.i
-  %.pre-phi67.i.i = phi i64 [ %.pre66.i.i, %.critedge6._crit_edge.i.i ], [ %3, %bb.l ]
-  %i.bi = getelementptr inbounds i8, ptr %i.b, i64 %.pre-phi67.i.i
+nsvg__parseNameValue.exit.i:                      ; preds = %bb.l, %.critedge6.i.i
+  %i.bi = getelementptr inbounds i8, ptr %i.b, i64 %3
   store i8 0, ptr %i.bi, align 1, !tbaa !16
   %i.bj = call fastcc range(i32 0, 2) i32 @nsvg__parseAttr(ptr noundef %0, ptr noundef %i.a, ptr noundef nonnull %i.b), !inline_history !263 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #30
@@ -674,22 +664,17 @@ bb.g:                                             ; preds = %.lr.ph140
   %i.aq = ptrtoint ptr %.1.i.lcssa to i64
   %i.ar = sub i64 %i.ap, %i.aq
   %i.as = trunc i64 %i.ar to i32                  ; 2 uses
-  %spec.store.select.i121 = call i32 @llvm.smin.i32(i32 %i.as, i32 511) ; 2 uses
+  %spec.store.select.i121 = call i32 @llvm.smin.i32(i32 %i.as, i32 511)
   %.not42.i = icmp eq i32 %i.as, 0
-  br i1 %.not42.i, label %.critedge2.i120._crit_edge, label %bb.h
-
-.critedge2.i120._crit_edge:                       ; preds = %.critedge2.i120
-  %.pre160 = zext nneg i32 %spec.store.select.i121 to i64
-  br label %bb.i
+  %3 = sext i32 %spec.store.select.i121 to i64    ; 2 uses
+  br i1 %.not42.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %.critedge2.i120
-  %3 = sext i32 %spec.store.select.i121 to i64    ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 1 %.1.i.lcssa, i64 %3, i1 false)
   br label %bb.i
 
-bb.i:                                             ; preds = %.critedge2.i120._crit_edge, %bb.h
-  %.pre-phi = phi i64 [ %.pre160, %.critedge2.i120._crit_edge ], [ %3, %bb.h ]
-  %i.at = getelementptr inbounds i8, ptr %i.a, i64 %.pre-phi
+bb.i:                                             ; preds = %.critedge2.i120, %bb.h
+  %i.at = getelementptr inbounds i8, ptr %i.a, i64 %3
   store i8 0, ptr %i.at, align 1, !tbaa !16
   %i.au = icmp ult ptr %.040.i.lcssa173, %i.aa
   br i1 %i.au, label %.lr.ph145.preheader, label %.critedge6.i123
@@ -725,22 +710,17 @@ bb.j:                                             ; preds = %.lr.ph145
   %i.bd = ptrtoint ptr %.0.i122.lcssa to i64
   %i.be = sub i64 %i.bc, %i.bd
   %i.bf = trunc i64 %i.be to i32                  ; 2 uses
-  %spec.store.select9.i = call i32 @llvm.smin.i32(i32 %i.bf, i32 511) ; 2 uses
+  %spec.store.select9.i = call i32 @llvm.smin.i32(i32 %i.bf, i32 511)
   %.not44.i = icmp eq i32 %i.bf, 0
-  br i1 %.not44.i, label %.critedge6.i123.nsvg__parseNameValue.exit_crit_edge, label %bb.k
-
-.critedge6.i123.nsvg__parseNameValue.exit_crit_edge: ; preds = %.critedge6.i123
-  %.pre161 = zext nneg i32 %spec.store.select9.i to i64
-  br label %nsvg__parseNameValue.exit
+  %4 = sext i32 %spec.store.select9.i to i64      ; 2 uses
+  br i1 %.not44.i, label %nsvg__parseNameValue.exit, label %bb.k
 
 bb.k:                                             ; preds = %.critedge6.i123
-  %4 = sext i32 %spec.store.select9.i to i64      ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr align 1 %.0.i122.lcssa, i64 %4, i1 false)
   br label %nsvg__parseNameValue.exit
 
-nsvg__parseNameValue.exit:                        ; preds = %.critedge6.i123.nsvg__parseNameValue.exit_crit_edge, %bb.k
-  %.pre-phi162 = phi i64 [ %.pre161, %.critedge6.i123.nsvg__parseNameValue.exit_crit_edge ], [ %4, %bb.k ]
-  %i.bg = getelementptr inbounds i8, ptr %i.b, i64 %.pre-phi162
+nsvg__parseNameValue.exit:                        ; preds = %.critedge6.i123, %bb.k
+  %i.bg = getelementptr inbounds i8, ptr %i.b, i64 %4
   store i8 0, ptr %i.bg, align 1, !tbaa !16
   %i.bh = call fastcc range(i32 0, 2) i32 @nsvg__parseAttr(ptr noundef %0, ptr noundef %i.a, ptr noundef nonnull %i.b), !inline_history !7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #30
@@ -1143,22 +1123,17 @@ bb.j:                                             ; preds = %.lr.ph70
   %i.bj = ptrtoint ptr %.1.i.lcssa to i64
   %i.bk = sub i64 %i.bi, %i.bj
   %i.bl = trunc i64 %i.bk to i32                  ; 2 uses
-  %spec.store.select.i = call i32 @llvm.smin.i32(i32 %i.bl, i32 511) ; 2 uses
+  %spec.store.select.i = call i32 @llvm.smin.i32(i32 %i.bl, i32 511)
   %.not42.i = icmp eq i32 %i.bl, 0
-  br i1 %.not42.i, label %.critedge2.i37._crit_edge, label %bb.k
-
-.critedge2.i37._crit_edge:                        ; preds = %.critedge2.i37
-  %.pre98 = zext nneg i32 %spec.store.select.i to i64
-  br label %bb.l
+  %2 = sext i32 %spec.store.select.i to i64       ; 2 uses
+  br i1 %.not42.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %.critedge2.i37
-  %2 = sext i32 %spec.store.select.i to i64       ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 1 %.1.i.lcssa, i64 %2, i1 false)
   br label %bb.l
 
-bb.l:                                             ; preds = %.critedge2.i37._crit_edge, %bb.k
-  %.pre-phi = phi i64 [ %.pre98, %.critedge2.i37._crit_edge ], [ %2, %bb.k ]
-  %i.bm = getelementptr inbounds i8, ptr %i.a, i64 %.pre-phi
+bb.l:                                             ; preds = %.critedge2.i37, %bb.k
+  %i.bm = getelementptr inbounds i8, ptr %i.a, i64 %2
   store i8 0, ptr %i.bm, align 1, !tbaa !16
   %i.bn = icmp ult ptr %.040.i.lcssa115, %i.at
   br i1 %i.bn, label %.lr.ph75.preheader, label %.critedge6.i39
@@ -1194,22 +1169,17 @@ bb.m:                                             ; preds = %.lr.ph75
   %i.bw = ptrtoint ptr %.0.i38.lcssa to i64
   %i.bx = sub i64 %i.bv, %i.bw
   %i.by = trunc i64 %i.bx to i32                  ; 2 uses
-  %spec.store.select9.i = call i32 @llvm.smin.i32(i32 %i.by, i32 511) ; 2 uses
+  %spec.store.select9.i = call i32 @llvm.smin.i32(i32 %i.by, i32 511)
   %.not44.i = icmp eq i32 %i.by, 0
-  br i1 %.not44.i, label %.critedge6.i39.nsvg__parseNameValue.exit_crit_edge, label %bb.n
-
-.critedge6.i39.nsvg__parseNameValue.exit_crit_edge: ; preds = %.critedge6.i39
-  %.pre99 = zext nneg i32 %spec.store.select9.i to i64
-  br label %nsvg__parseNameValue.exit
+  %3 = sext i32 %spec.store.select9.i to i64      ; 2 uses
+  br i1 %.not44.i, label %nsvg__parseNameValue.exit, label %bb.n
 
 bb.n:                                             ; preds = %.critedge6.i39
-  %3 = sext i32 %spec.store.select9.i to i64      ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr align 1 %.0.i38.lcssa, i64 %3, i1 false)
   br label %nsvg__parseNameValue.exit
 
-nsvg__parseNameValue.exit:                        ; preds = %.critedge6.i39.nsvg__parseNameValue.exit_crit_edge, %bb.n
-  %.pre-phi100 = phi i64 [ %.pre99, %.critedge6.i39.nsvg__parseNameValue.exit_crit_edge ], [ %3, %bb.n ]
-  %i.bz = getelementptr inbounds i8, ptr %i.b, i64 %.pre-phi100
+nsvg__parseNameValue.exit:                        ; preds = %.critedge6.i39, %bb.n
+  %i.bz = getelementptr inbounds i8, ptr %i.b, i64 %3
   store i8 0, ptr %i.bz, align 1, !tbaa !16
   %i.ca = call fastcc range(i32 0, 2) i32 @nsvg__parseAttr(ptr noundef %0, ptr noundef %i.a, ptr noundef nonnull %i.b), !inline_history !7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #30

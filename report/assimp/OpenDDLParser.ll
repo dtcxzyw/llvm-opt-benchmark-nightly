@@ -204,13 +204,13 @@ bb.d:                                             ; preds = %.lr.ph
   %.098 = phi i32 [ %i.ac, %select.unfold ], [ 0, %.critedge ]
   %.14697 = phi i32 [ %i.aa, %select.unfold ], [ %.045.lcssa, %.critedge ] ; 2 uses
   %.04796 = phi ptr [ %i.ad, %select.unfold ], [ %i.k, %.critedge ] ; 2 uses
-  %i.u = load i8, ptr %.04796, align 1            ; 3 uses
+  %i.u = load i8, ptr %.04796, align 1            ; 2 uses
   %i.v = add i8 %i.u, -48
   %.0.i.i = icmp ult i8 %i.v, 11
+  %3 = sext i8 %i.u to i32                        ; 3 uses
   br i1 %.0.i.i, label %bb.e, label %.preheader.i
 
 .preheader.i:                                     ; preds = %.lr.ph99
-  %3 = sext i8 %i.u to i32                        ; 2 uses
   %i.w = add nsw i32 %3, -65
   %i.x = add nsw i32 %3, -97
   %umin.i = tail call i32 @llvm.umin.i32(i32 %i.w, i32 %i.x) ; 2 uses
@@ -220,8 +220,7 @@ bb.d:                                             ; preds = %.lr.ph
   br label %select.unfold
 
 bb.e:                                             ; preds = %.lr.ph99
-  %4 = zext nneg i8 %i.u to i32
-  %i.z = add nsw i32 %4, -48
+  %i.z = add nsw i32 %3, -48
   br label %select.unfold
 
 select.unfold:                                    ; preds = %.preheader.i, %bb.e

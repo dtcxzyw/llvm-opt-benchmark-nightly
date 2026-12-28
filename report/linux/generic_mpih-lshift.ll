@@ -15,35 +15,31 @@ bb.a:
   %i.e = getelementptr [8 x i8], ptr %1, i64 %i.d
   %i.f = load i64, ptr %i.e, align 8              ; 4 uses
   %i.g = zext i32 %i.b to i64                     ; 4 uses
-  %i.h = add i32 %2, -2                           ; 4 uses
+  %i.h = add i32 %2, -2                           ; 3 uses
   %i.i = icmp sgt i32 %i.h, -1
   %i.j = zext nneg i32 %3 to i64                  ; 4 uses
-  br i1 %i.i, label %.lr.ph.a, label %.._crit_edge_crit_edge
-
-.._crit_edge_crit_edge:                           ; preds = %bb.a
-  %4 = sext i32 %i.h to i64
-  br label %._crit_edge
+  %4 = sext i32 %i.h to i64                       ; 5 uses
+  br i1 %i.i, label %.lr.ph.a, label %._crit_edge
 
 .lr.ph.a:                                         ; preds = %bb.a
-  %5 = zext nneg i32 %i.h to i64                  ; 5 uses
-  %6 = and i64 %5, 1
-  %lcmp.mod.not.not = icmp eq i64 %6, 0
+  %5 = and i32 %2, 1
+  %lcmp.mod.not.not = icmp eq i32 %5, 0
   br i1 %lcmp.mod.not.not, label %.prol.loopexit.unr-lcssa, label %.prol.loopexit
 
 .prol.loopexit.unr-lcssa:                         ; preds = %.lr.ph.a
-  %i.k = getelementptr [8 x i8], ptr %1, i64 %5
+  %i.k = getelementptr [8 x i8], ptr %1, i64 %4
   %i.l = load i64, ptr %i.k, align 8              ; 3 uses
   %i.m = shl i64 %i.f, %i.j
   %i.n = lshr i64 %i.l, %i.g
   %i.o = or i64 %i.n, %i.m
-  %i.p = getelementptr [8 x i8], ptr %i.a, i64 %5
+  %i.p = getelementptr [8 x i8], ptr %i.a, i64 %4
   store i64 %i.o, ptr %i.p, align 8
-  %indvars.iv.next.prol = add nsw i64 %5, -1
+  %indvars.iv.next.prol = add nsw i64 %4, -1
   br label %.prol.loopexit
 
 .prol.loopexit:                                   ; preds = %.prol.loopexit.unr-lcssa, %.lr.ph.a
   %.lcssa32.unr = phi i64 [ poison, %.lr.ph.a ], [ %i.l, %.prol.loopexit.unr-lcssa ]
-  %indvars.iv.unr = phi i64 [ %5, %.lr.ph.a ], [ %indvars.iv.next.prol, %.prol.loopexit.unr-lcssa ]
+  %indvars.iv.unr = phi i64 [ %4, %.lr.ph.a ], [ %indvars.iv.next.prol, %.prol.loopexit.unr-lcssa ]
   %.02325.unr = phi i64 [ %i.f, %.lr.ph.a ], [ %i.l, %.prol.loopexit.unr-lcssa ]
   %i.q = icmp eq i32 %i.h, 0
   br i1 %i.q, label %._crit_edge, label %.lr.ph.new
@@ -70,9 +66,9 @@ bb.a:
   %.not.1 = icmp eq i64 %indvars.iv.next, 0
   br i1 %.not.1, label %._crit_edge, label %.lr.ph.new, !llvm.loop !10
 
-._crit_edge:                                      ; preds = %.prol.loopexit, %.lr.ph.new, %.._crit_edge_crit_edge
-  %.023.lcssa = phi i64 [ %i.f, %.._crit_edge_crit_edge ], [ %.lcssa32.unr, %.prol.loopexit ], [ %i.y, %.lr.ph.new ]
-  %.lcssa = phi i64 [ %4, %.._crit_edge_crit_edge ], [ -1, %.lr.ph.new ], [ -1, %.prol.loopexit ]
+._crit_edge:                                      ; preds = %.prol.loopexit, %.lr.ph.new, %bb.a
+  %.023.lcssa = phi i64 [ %i.f, %bb.a ], [ %.lcssa32.unr, %.prol.loopexit ], [ %i.y, %.lr.ph.new ]
+  %.lcssa = phi i64 [ %4, %bb.a ], [ -1, %.lr.ph.new ], [ -1, %.prol.loopexit ]
   %i.ad = lshr i64 %i.f, %i.g
   %i.ae = shl i64 %.023.lcssa, %i.j
   %i.af = getelementptr [8 x i8], ptr %i.a, i64 %.lcssa

@@ -202,17 +202,15 @@ _ZN7msgpack2v14zone14allocate_alignEmm.exit:      ; preds = %bb.a, %_ZN7msgpack2
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i.i.i.i)
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !168, !nonnull !51, !align !169
-  %i.ap = load i32, ptr %i.ao, align 4, !tbaa !143 ; 3 uses
-  %i.aq = icmp slt i32 %i.ap, 0                   ; 2 uses
+  %i.ap = load i32, ptr %i.ao, align 4, !tbaa !143 ; 2 uses
+  %i.aq = icmp slt i32 %i.ap, 0
   %i.ar = sext i32 %i.ap to i64
-  %9 = zext nneg i32 %i.ap to i64
   %.sink6.i.i.i.i.i.i.i.i.i = select i1 %i.aq, i32 3, i32 2
-  %.sink.i.i.i.i.i.i.i.i.i = select i1 %i.aq, i64 %i.ar, i64 %9
   %i.as = load ptr, ptr %i.ag, align 8, !tbaa !47 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 24
   store i32 %.sink6.i.i.i.i.i.i.i.i.i, ptr %i.at, align 8
   %.sroa.46.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.as, i64 32
-  store i64 %.sink.i.i.i.i.i.i.i.i.i, ptr %.sroa.46.0..sroa_idx.i.i.i, align 8
+  store i64 %i.ar, ptr %.sroa.46.0..sroa_idx.i.i.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i.i)
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !171, !nonnull !51, !align !169
@@ -442,15 +440,13 @@ _ZN7msgpack2v14zone14allocate_alignEmm.exit:      ; preds = %bb.a, %_ZN7msgpack2
   store ptr %.0.i, ptr %i.ag, align 8, !tbaa !47
   store i32 1, ptr %i.af, align 8, !tbaa !47
   %i.ah = load ptr, ptr %0, align 8, !tbaa !288, !nonnull !51, !align !169
-  %i.ai = load i32, ptr %i.ah, align 4, !tbaa !143 ; 3 uses
-  %i.aj = icmp slt i32 %i.ai, 0                   ; 2 uses
+  %i.ai = load i32, ptr %i.ah, align 4, !tbaa !143 ; 2 uses
+  %i.aj = icmp slt i32 %i.ai, 0
   %i.ak = sext i32 %i.ai to i64
-  %3 = zext nneg i32 %i.ai to i64
   %.sink6.i.i.i.i.i.i.i = select i1 %i.aj, i32 3, i32 2
-  %.sink.i.i.i.i.i.i.i = select i1 %i.aj, i64 %i.ak, i64 %3
   store i32 %.sink6.i.i.i.i.i.i.i, ptr %.0.i, align 8
   %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.0.i, i64 8
-  store i64 %.sink.i.i.i.i.i.i.i, ptr %.sroa.43.0..sroa_idx.i, align 8
+  store i64 %i.ak, ptr %.sroa.43.0..sroa_idx.i, align 8
   ret void
 }
 

@@ -202,9 +202,9 @@ _ZN2v88internal8ZoneListINS0_12_GLOBAL__N_114NfaInterpreterIhE17InterpreterThrea
   br label %bb.ee
 
 bb.o:                                             ; preds = %_ZN2v88internal12_GLOBAL__N_114NfaInterpreterIhE15MarkPcProcessedEiNS3_17InterpreterThread17ConsumedCharacterE.exit.i
-  %.sroa.0.0.copyload.i = load ptr, ptr %i.af, align 8 ; 5 uses
+  %.sroa.0.0.copyload.i = load ptr, ptr %i.af, align 8 ; 4 uses
   %.sroa.2.0.copyload.i = load i64, ptr %.sroa.2.0..sroa_idx.i, align 8 ; 7 uses
-  %i.cj = load i32, ptr %i.i, align 8             ; 10 uses
+  %i.cj = load i32, ptr %i.i, align 8             ; 9 uses
   switch i32 %.sroa.4258.0.extract.trunc.i, label %bb.aa [
     i32 1, label %.split458.i
     i32 3, label %bb.p
@@ -280,7 +280,7 @@ _ZNK2v84base6VectorIKhE6lengthEv.exit17.i._ZN2v88internal12_GLOBAL__N_118Satisfi
 
 bb.w:                                             ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit17.i.i
   %i.cz = icmp eq i32 %i.cj, 0
-  br i1 %i.cz, label %bb.x, label %_ZNK2v84base6VectorIKhE6lengthEv.exit18.i.i
+  br i1 %i.cz, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
   %i.da = load i8, ptr %.sroa.0.0.copyload.i, align 1 ; 3 uses
@@ -294,13 +294,10 @@ bb.x:                                             ; preds = %bb.w
   %i.di = or i1 %i.dh, %i.dg
   br label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionIhEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i
 
-_ZNK2v84base6VectorIKhE6lengthEv.exit18.i.i:      ; preds = %bb.w
+bb.y:                                             ; preds = %bb.w
   %2 = icmp eq i32 %i.cj, %i.cx
-  br i1 %2, label %bb.y, label %bb.z
-
-bb.y:                                             ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit18.i.i
-  %3 = zext nneg i32 %i.cj to i64
-  %i.dj = getelementptr i8, ptr %.sroa.0.0.copyload.i, i64 %3
+  %3 = sext i32 %i.cj to i64
+  %i.dj = getelementptr i8, ptr %.sroa.0.0.copyload.i, i64 %3 ; 2 uses
   %i.dk = getelementptr i8, ptr %i.dj, i64 -1
   %i.dl = load i8, ptr %i.dk, align 1             ; 3 uses
   %i.dm = or i8 %i.dl, 32
@@ -310,25 +307,20 @@ bb.y:                                             ; preds = %_ZNK2v84base6Vector
   %i.dq = icmp ult i8 %i.dp, 10
   %i.dr = or i1 %i.dq, %i.do
   %i.ds = icmp eq i8 %i.dl, 95
-  %i.dt = or i1 %i.ds, %i.dr
-  br label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionIhEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i
+  %i.dt = or i1 %i.ds, %i.dr                      ; 2 uses
+  br i1 %2, label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionIhEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i, label %bb.z
 
-bb.z:                                             ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit18.i.i
-  %4 = sext i32 %i.cj to i64
-  %5 = getelementptr i8, ptr %.sroa.0.0.copyload.i, i64 %4
-  %6 = getelementptr i8, ptr %5, i64 -1
-  %7 = load <2 x i8>, ptr %6, align 1             ; 3 uses
-  %8 = or <2 x i8> %7, splat (i8 32)
-  %9 = add <2 x i8> %8, splat (i8 -97)
-  %10 = icmp ult <2 x i8> %9, splat (i8 26)
-  %11 = add <2 x i8> %7, splat (i8 -48)
-  %12 = icmp ult <2 x i8> %11, splat (i8 10)
-  %13 = or <2 x i1> %12, %10
-  %14 = icmp eq <2 x i8> %7, splat (i8 95)
-  %15 = or <2 x i1> %14, %13                      ; 2 uses
-  %shift = shufflevector <2 x i1> %15, <2 x i1> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop = xor <2 x i1> %15, %shift
-  %16 = extractelement <2 x i1> %foldExtExtBinop, i64 0
+bb.z:                                             ; preds = %bb.y
+  %4 = load i8, ptr %i.dj, align 1                ; 3 uses
+  %5 = or i8 %4, 32
+  %6 = add i8 %5, -97
+  %7 = icmp ult i8 %6, 26
+  %8 = add i8 %4, -48
+  %9 = icmp ult i8 %8, 10
+  %10 = or i1 %9, %7
+  %11 = icmp eq i8 %4, 95
+  %12 = or i1 %11, %10
+  %13 = xor i1 %i.dt, %12
   br label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionIhEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i
 
 bb.aa:                                            ; preds = %bb.o
@@ -344,7 +336,7 @@ _ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionIhEEbNS0_15RegExpAssertion4Type
   ]
 
 _ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionIhEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i: ; preds = %bb.z, %bb.y, %bb.x
-  %.0.i91.i = phi i1 [ %i.di, %bb.x ], [ %i.dt, %bb.y ], [ %16, %bb.z ]
+  %.0.i91.i = phi i1 [ %i.di, %bb.x ], [ %13, %bb.z ], [ %i.dt, %bb.y ]
   %accumulator.ret.tr.i.i = xor i1 %accumulator.tr.lcssa43.i.i, %.0.i91.i
   br i1 %accumulator.ret.tr.i.i, label %.critedge.i, label %bb.ab
 
@@ -747,9 +739,9 @@ _ZN2v88internal8ZoneListINS0_12_GLOBAL__N_114NfaInterpreterItE17InterpreterThrea
   br label %bb.ef
 
 bb.o:                                             ; preds = %_ZN2v88internal12_GLOBAL__N_114NfaInterpreterItE15MarkPcProcessedEiNS3_17InterpreterThread17ConsumedCharacterE.exit.i
-  %.sroa.0.0.copyload.i = load ptr, ptr %i.af, align 8 ; 5 uses
+  %.sroa.0.0.copyload.i = load ptr, ptr %i.af, align 8 ; 4 uses
   %.sroa.2.0.copyload.i = load i64, ptr %.sroa.2.0..sroa_idx.i, align 8 ; 7 uses
-  %i.cj = load i32, ptr %i.i, align 8             ; 9 uses
+  %i.cj = load i32, ptr %i.i, align 8             ; 8 uses
   switch i32 %.sroa.4258.0.extract.trunc.i, label %bb.ac [
     i32 1, label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.thr_comm.i
     i32 3, label %bb.p
@@ -833,7 +825,7 @@ _ZNK2v84base6VectorIKtE6lengthEv.exit17.i._ZN2v88internal12_GLOBAL__N_118Satisfi
 
 bb.y:                                             ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit17.i.i
   %i.da = icmp eq i32 %i.cj, 0
-  br i1 %i.da, label %bb.z, label %_ZNK2v84base6VectorIKtE6lengthEv.exit18.i.i
+  br i1 %i.da, label %bb.z, label %bb.aa
 
 bb.z:                                             ; preds = %bb.y
   %i.db = load i16, ptr %.sroa.0.0.copyload.i, align 2 ; 3 uses
@@ -847,13 +839,10 @@ bb.z:                                             ; preds = %bb.y
   %i.dj = or i1 %i.di, %i.dh
   br label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i
 
-_ZNK2v84base6VectorIKtE6lengthEv.exit18.i.i:      ; preds = %bb.y
+bb.aa:                                            ; preds = %bb.y
   %2 = icmp eq i32 %i.cj, %i.cy
-  br i1 %2, label %bb.aa, label %bb.ab
-
-bb.aa:                                            ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit18.i.i
-  %3 = zext nneg i32 %i.cj to i64
-  %i.dk = getelementptr [2 x i8], ptr %.sroa.0.0.copyload.i, i64 %3
+  %3 = sext i32 %i.cj to i64
+  %i.dk = getelementptr [2 x i8], ptr %.sroa.0.0.copyload.i, i64 %3 ; 2 uses
   %i.dl = getelementptr i8, ptr %i.dk, i64 -2
   %i.dm = load i16, ptr %i.dl, align 2            ; 3 uses
   %i.dn = or i16 %i.dm, 32
@@ -863,25 +852,20 @@ bb.aa:                                            ; preds = %_ZNK2v84base6Vector
   %i.dr = icmp ult i16 %i.dq, 10
   %i.ds = or i1 %i.dr, %i.dp
   %i.dt = icmp eq i16 %i.dm, 95
-  %i.du = or i1 %i.dt, %i.ds
-  br label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i
+  %i.du = or i1 %i.dt, %i.ds                      ; 2 uses
+  br i1 %2, label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i, label %bb.ab
 
-bb.ab:                                            ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit18.i.i
-  %4 = sext i32 %i.cj to i64
-  %5 = getelementptr [2 x i8], ptr %.sroa.0.0.copyload.i, i64 %4
-  %6 = getelementptr i8, ptr %5, i64 -2
-  %7 = load <2 x i16>, ptr %6, align 2            ; 3 uses
-  %8 = or <2 x i16> %7, splat (i16 32)
-  %9 = add <2 x i16> %8, splat (i16 -97)
-  %10 = icmp ult <2 x i16> %9, splat (i16 26)
-  %11 = add <2 x i16> %7, splat (i16 -48)
-  %12 = icmp ult <2 x i16> %11, splat (i16 10)
-  %13 = or <2 x i1> %12, %10
-  %14 = icmp eq <2 x i16> %7, splat (i16 95)
-  %15 = or <2 x i1> %14, %13                      ; 2 uses
-  %shift = shufflevector <2 x i1> %15, <2 x i1> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop = xor <2 x i1> %15, %shift
-  %16 = extractelement <2 x i1> %foldExtExtBinop, i64 0
+bb.ab:                                            ; preds = %bb.aa
+  %4 = load i16, ptr %i.dk, align 2               ; 3 uses
+  %5 = or i16 %4, 32
+  %6 = add i16 %5, -97
+  %7 = icmp ult i16 %6, 26
+  %8 = add i16 %4, -48
+  %9 = icmp ult i16 %8, 10
+  %10 = or i1 %9, %7
+  %11 = icmp eq i16 %4, 95
+  %12 = or i1 %11, %10
+  %13 = xor i1 %i.du, %12
   br label %_ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i
 
 bb.ac:                                            ; preds = %bb.o
@@ -893,7 +877,7 @@ _ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4Type
   br i1 %.0.i91.ph.i, label %.critedge.i, label %.critedge293.i
 
 _ZN2v88internal12_GLOBAL__N_118SatisfiesAssertionItEEbNS0_15RegExpAssertion4TypeENS_4base6VectorIKT_EEi.exit.i: ; preds = %bb.ab, %bb.aa, %bb.z
-  %.0.i91.i = phi i1 [ %i.dj, %bb.z ], [ %i.du, %bb.aa ], [ %16, %bb.ab ]
+  %.0.i91.i = phi i1 [ %i.dj, %bb.z ], [ %i.du, %bb.aa ], [ %13, %bb.ab ]
   %accumulator.ret.tr.i.i = xor i1 %accumulator.tr.lcssa40.i.i, %.0.i91.i
   br i1 %accumulator.ret.tr.i.i, label %.critedge.i, label %.critedge293.i
 

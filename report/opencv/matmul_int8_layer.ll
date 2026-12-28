@@ -205,28 +205,24 @@ _ZN2cv10AutoBufferIaLm1032EED2Ev.exit:            ; preds = %._crit_edge, %bb.e
   %i.fj = sub nsw i32 %i.h, %i.ei
   %i.fk = sub nuw i64 %i.ag, %.06498
   %i.fl = trunc i64 %i.fk to i32
-  %.sroa.speculated82 = call i32 @llvm.smin.i32(i32 %i.fj, i32 %i.fl) ; 4 uses
+  %.sroa.speculated82 = call i32 @llvm.smin.i32(i32 %i.fj, i32 %i.fl) ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr align 32 %i.ar, ptr align 1 %i.er, i64 %i.k, i1 false)
   %i.fm = icmp sgt i32 %.sroa.speculated82, 0
-  br i1 %i.fm, label %.lr.ph96.preheader, label %.lr.ph99.split.._crit_edge97.split_crit_edge
-
-.lr.ph99.split.._crit_edge97.split_crit_edge:     ; preds = %.lr.ph99.split
-  %.pre110 = sext i32 %.sroa.speculated82 to i64
-  br label %._crit_edge97.split
+  %.pre110 = sext i32 %.sroa.speculated82 to i64  ; 5 uses
+  br i1 %i.fm, label %.lr.ph96.preheader, label %._crit_edge97.split
 
 .lr.ph96.preheader:                               ; preds = %.lr.ph99.split
-  %3 = zext nneg i32 %.sroa.speculated82 to i64   ; 6 uses
   %min.iters.check = icmp ult i32 %.sroa.speculated82, 4
   br i1 %min.iters.check, label %.lr.ph96.preheader152, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph96.preheader
+  %3 = shl nuw nsw i64 %.pre110, 2                ; 2 uses
   %4 = ashr exact i64 %sext69, 30                 ; 2 uses
-  %5 = shl nuw nsw i64 %3, 2                      ; 2 uses
   %i.fn = getelementptr i8, ptr %i.eu, i64 %i.ex
-  %i.fo = getelementptr i8, ptr %i.fn, i64 %4
-  %i.fp = getelementptr i8, ptr %i.fo, i64 %5     ; 2 uses
-  %i.fq = getelementptr i8, ptr %i.fd, i64 %4
-  %i.fr = getelementptr i8, ptr %i.fq, i64 %5
+  %i.fo = getelementptr i8, ptr %i.fn, i64 %3
+  %i.fp = getelementptr i8, ptr %i.fo, i64 %4     ; 2 uses
+  %i.fq = getelementptr i8, ptr %i.fd, i64 %3
+  %i.fr = getelementptr i8, ptr %i.fq, i64 %4
   %bound0 = icmp ult ptr %i.fa, %i.fr
   %bound1 = icmp ult ptr %i.fe, %i.fp
   %found.conflict = and i1 %bound0, %bound1
@@ -237,7 +233,7 @@ vector.memcheck:                                  ; preds = %.lr.ph96.preheader
   br i1 %conflict.rdx, label %.lr.ph96.preheader152, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %3, 2147483644                 ; 3 uses
+  %n.vec = and i64 %.pre110, 2147483644           ; 3 uses
   %i.fs = load i32, ptr %i.bc, align 4, !tbaa !84, !alias.scope !150
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.fs, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
@@ -263,7 +259,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.gd, label %middle.block, label %vector.body, !llvm.loop !143
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %3
+  %cmp.n = icmp eq i64 %n.vec, %.pre110
   br i1 %cmp.n, label %._crit_edge97.split, label %.lr.ph96.preheader152
 
 .lr.ph96.preheader152:                            ; preds = %vector.memcheck, %.lr.ph96.preheader, %middle.block
@@ -287,12 +283,11 @@ middle.block:                                     ; preds = %vector.body
   %i.go = getelementptr inbounds nuw [4 x i8], ptr %i.fa, i64 %indvars.iv
   store i32 %.sroa.speculated, ptr %i.go, align 4, !tbaa !44
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.gp = icmp samesign ult i64 %indvars.iv.next, %3
+  %i.gp = icmp samesign ult i64 %indvars.iv.next, %.pre110
   br i1 %i.gp, label %.lr.ph96, label %._crit_edge97.split, !llvm.loop !144
 
-._crit_edge97.split:                              ; preds = %.lr.ph96, %middle.block, %.lr.ph99.split.._crit_edge97.split_crit_edge
-  %.pre-phi111 = phi i64 [ %.pre110, %.lr.ph99.split.._crit_edge97.split_crit_edge ], [ %3, %middle.block ], [ %3, %.lr.ph96 ]
-  %i.gq = add i64 %.06498, %.pre-phi111           ; 2 uses
+._crit_edge97.split:                              ; preds = %.lr.ph96, %middle.block, %.lr.ph99.split
+  %i.gq = add i64 %.06498, %.pre110               ; 2 uses
   %i.gr = icmp ult i64 %i.gq, %i.ag
   br i1 %i.gr, label %.lr.ph99.split, label %._crit_edge, !llvm.loop !138
 }

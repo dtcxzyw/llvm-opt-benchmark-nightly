@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %._crit_edge, %bb.c
   %i.w = load i8, ptr %i.v, align 8, !tbaa !33, !range !50, !noundef !51
   %i.x = trunc nuw i8 %i.w to i1                  ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 68
-  %i.z = load i32, ptr %i.y, align 4              ; 11 uses
+  %i.z = load i32, ptr %i.y, align 4              ; 10 uses
   %.pn.v.i = select i1 %i.x, i32 4, i32 6
   %.pn.i = shl i32 %i.z, %.pn.v.i
   %i.aa = shl i32 %i.t, 5
@@ -307,21 +307,17 @@ _ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit:
   store ptr %i.ad, ptr %i.ak, align 16, !tbaa !35
   store i32 %i.z, ptr %i.al, align 4, !tbaa !36
   store i32 %i.z, ptr %i.am, align 8, !tbaa !37
-  br i1 %or.cond, label %.lr.ph.preheader, label %.thread224
+  %3 = sext i32 %i.z to i64                       ; 2 uses
+  br i1 %or.cond, label %.lr.ph, label %.thread224
 
 .thread224:                                       ; preds = %_ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit
-  %3 = sext i32 %i.z to i64
   %i.bm = shl nsw i64 %3, 6
   %.0135228 = getelementptr inbounds nuw i8, ptr %i.ad, i64 %i.bm
   br label %_ZN20b3AlignedObjectArrayI16b3BvhSubtreeInfoE20initializeFromBufferEPvii.exit
 
-.lr.ph.preheader:                                 ; preds = %_ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit
-  %wide.trip.count = zext nneg i32 %i.z to i64
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %i.bn = phi ptr [ %i.ad, %.lr.ph.preheader ], [ %i.bw, %.lr.ph ]
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 4 uses
+.lr.ph:                                           ; preds = %_ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit, %.lr.ph
+  %i.bn = phi ptr [ %i.bw, %.lr.ph ], [ %i.ad, %_ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit ]
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ 0, %_ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit ] ; 4 uses
   %i.bo = getelementptr inbounds nuw [64 x i8], ptr %i.bn, i64 %indvars.iv ; 2 uses
   %i.bp = load <16 x i8>, ptr %i.bo, align 1, !tbaa !48
   %i.bq = shufflevector <16 x i8> %i.bp, <16 x i8> poison, <16 x i32> <i32 3, i32 2, i32 1, i32 0, i32 7, i32 6, i32 5, i32 4, i32 11, i32 10, i32 9, i32 8, i32 15, i32 14, i32 13, i32 12>
@@ -347,7 +343,7 @@ _ZN20b3AlignedObjectArrayI18b3OptimizedBvhNodeE20initializeFromBufferEPvii.exit:
   %i.cg = tail call noundef i32 @llvm.bswap.i32(i32 %i.cf)
   store i32 %i.cg, ptr %i.ce, align 8, !tbaa !70
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %3
   br i1 %exitcond.not, label %bb.f, label %.lr.ph, !llvm.loop !92
 
 bb.f:                                             ; preds = %.lr.ph

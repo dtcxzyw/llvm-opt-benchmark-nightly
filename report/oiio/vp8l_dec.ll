@@ -205,7 +205,7 @@ GetCopyLength.exit.i:                             ; preds = %bb.t, %bb.s
   %.val19.i155.i = phi i32 [ %.val19.i155.pre.i, %bb.t ], [ %i.cr, %bb.s ] ; 3 uses
   %.val18.i154.i = phi i64 [ %.val18.i154.pre.i, %bb.t ], [ %.val18.i.i, %bb.s ] ; 2 uses
   %.0.in.i.i.i = phi i32 [ %i.eq, %bb.t ], [ %i.ei, %bb.s ]
-  %.0.i.i153.i = add i32 %.0.in.i.i.i, 1          ; 11 uses
+  %.0.i.i153.i = add i32 %.0.in.i.i.i, 1          ; 12 uses
   %i.er = getelementptr inbounds nuw i8, ptr %.1104.i, i64 32
   %i.es = load ptr, ptr %i.er, align 8, !tbaa !34
   %i.et = and i32 %.val19.i155.i, 63
@@ -526,10 +526,10 @@ vec.epilog.middle.block120:                       ; preds = %vec.epilog.vector.b
 
 bb.ae:                                            ; preds = %bb.aa, %bb.z
   %.not.i.i = icmp slt i32 %.0.i162.i, %.0.i.i153.i
+  %2 = sext i32 %.0.i.i153.i to i64               ; 8 uses
   br i1 %.not.i.i, label %iter.check, label %bb.af
 
 iter.check:                                       ; preds = %bb.ae
-  %wide.trip.count.i.i = zext i32 %.0.i.i153.i to i64 ; 8 uses
   %min.iters.check = icmp ult i32 %.0.i.i153.i, 4
   %i.jc = add i32 %.0.i162.i, -1
   %diff.check = icmp ult i32 %i.jc, 31
@@ -541,8 +541,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check82, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %2 = and i64 %wide.trip.count.i.i, 28
-  %n.vec = and i64 %wide.trip.count.i.i, 2147483616 ; 4 uses
+  %n.vec = and i64 %2, -32                        ; 4 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -560,16 +559,17 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.jh, label %middle.block, label %vector.body, !llvm.loop !148
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i.i
+  %cmp.n = icmp eq i64 %n.vec, %2
   br i1 %cmp.n, label %CopyBlock8b.exit.i, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
-  %min.epilog.iters.check = icmp eq i64 %2, 0
+  %3 = and i32 %.0.i.i153.i, 28
+  %min.epilog.iters.check = icmp eq i32 %3, 0
   br i1 %min.epilog.iters.check, label %.lr.ph.i.i.preheader, label %vec.epilog.ph, !prof !155
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec84 = and i64 %wide.trip.count.i.i, 2147483644 ; 3 uses
+  %n.vec84 = and i64 %2, -4                       ; 3 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -583,13 +583,14 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.jk, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !149
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n88 = icmp eq i64 %n.vec84, %wide.trip.count.i.i
+  %cmp.n88 = icmp eq i64 %n.vec84, %2
   br i1 %cmp.n88, label %CopyBlock8b.exit.i, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %indvars.iv.i.i.ph = phi i64 [ 0, %iter.check ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec84, %vec.epilog.middle.block ] ; 3 uses
-  %xtraiter143 = and i64 %wide.trip.count.i.i, 3  ; 2 uses
-  %lcmp.mod144.not = icmp eq i64 %xtraiter143, 0
+  %xtraiter143 = and i64 %2, 3
+  %4 = and i32 %.0.i.i153.i, 3
+  %lcmp.mod144.not = icmp eq i32 %4, 0
   br i1 %lcmp.mod144.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
 
 .lr.ph.i.i.prol:                                  ; preds = %.lr.ph.i.i.preheader, %.lr.ph.i.i.prol
@@ -606,13 +607,12 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph.i.i.prol.loopexit:                         ; preds = %.lr.ph.i.i.prol, %.lr.ph.i.i.preheader
   %indvars.iv.i.i.unr = phi i64 [ %indvars.iv.i.i.ph, %.lr.ph.i.i.preheader ], [ %indvars.iv.next.i.i.prol, %.lr.ph.i.i.prol ]
-  %i.jo = sub nsw i64 %indvars.iv.i.i.ph, %wide.trip.count.i.i
+  %i.jo = sub nsw i64 %indvars.iv.i.i.ph, %2
   %i.jp = icmp ugt i64 %i.jo, -4
   br i1 %i.jp, label %CopyBlock8b.exit.i, label %.lr.ph.i.i
 
 bb.af:                                            ; preds = %bb.ae
-  %3 = sext i32 %.0.i.i153.i to i64
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gt, ptr align 1 %i.gw, i64 %3, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gt, ptr align 1 %i.gw, i64 %2, i1 false)
   br label %CopyBlock8b.exit.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i
@@ -637,7 +637,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.kb = getelementptr inbounds nuw i8, ptr %i.gt, i64 %indvars.iv.next.i.i.2
   store i8 %i.ka, ptr %i.kb, align 1, !tbaa !14
   %indvars.iv.next.i.i.3 = add nuw nsw i64 %indvars.iv.i.i, 4 ; 2 uses
-  %exitcond.not.i.i.3 = icmp eq i64 %indvars.iv.next.i.i.3, %wide.trip.count.i.i
+  %exitcond.not.i.i.3 = icmp eq i64 %indvars.iv.next.i.i.3, %2
   br i1 %exitcond.not.i.i.3, label %CopyBlock8b.exit.i, label %.lr.ph.i.i, !llvm.loop !151
 
 CopyBlock8b.exit.i:                               ; preds = %.lr.ph35.i.i.i.prol.loopexit, %.lr.ph35.i.i.i, %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i, %middle.block107, %vec.epilog.middle.block120, %middle.block, %vec.epilog.middle.block, %bb.af, %._crit_edge.i.i165.i

@@ -180,24 +180,20 @@ GifMakeMapObject.exit:                            ; preds = %bb.g
   %i.s = icmp sgt i32 %i.r, 0
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.pre = load ptr, ptr %i.t, align 8, !tbaa !14  ; 5 uses
-  br i1 %i.s, label %.lr.ph.a, label %GifMakeMapObject.exit..preheader102_crit_edge
-
-GifMakeMapObject.exit..preheader102_crit_edge:    ; preds = %GifMakeMapObject.exit
-  %.pre147 = sext i32 %i.r to i64
-  br label %.preheader102
+  %.pre147 = sext i32 %i.r to i64                 ; 3 uses
+  br i1 %i.s, label %.lr.ph.a, label %.preheader102
 
 .lr.ph.a:                                         ; preds = %GifMakeMapObject.exit
-  %3 = zext nneg i32 %i.r to i64                  ; 4 uses
-  %xtraiter = and i64 %3, 1
   %i.u = icmp eq i32 %i.r, 1
   br i1 %i.u, label %.epil.preheader, label %.lr.ph.new
 
 .lr.ph.new:                                       ; preds = %.lr.ph.a
-  %unroll_iter = and i64 %3, 2147483646
+  %unroll_iter = and i64 %.pre147, 2147483646
   br label %bb.h
 
 .preheader102.loopexit.unr-lcssa:                 ; preds = %bb.h
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %3 = and i32 %i.r, 1
+  %lcmp.mod.not = icmp eq i32 %3, 0
   br i1 %lcmp.mod.not, label %.preheader102, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %.preheader102.loopexit.unr-lcssa, %.lr.ph.a
@@ -209,10 +205,9 @@ GifMakeMapObject.exit..preheader102_crit_edge:    ; preds = %GifMakeMapObject.ex
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.v, ptr noundef nonnull align 1 dereferenceable(3) %i.w, i64 3, i1 false), !tbaa.struct !43
   br label %.preheader102
 
-.preheader102:                                    ; preds = %.epil.preheader, %.preheader102.loopexit.unr-lcssa, %GifMakeMapObject.exit..preheader102_crit_edge
-  %.pre-phi = phi i64 [ %.pre147, %GifMakeMapObject.exit..preheader102_crit_edge ], [ %3, %.preheader102.loopexit.unr-lcssa ], [ %3, %.epil.preheader ] ; 2 uses
+.preheader102:                                    ; preds = %.epil.preheader, %.preheader102.loopexit.unr-lcssa, %GifMakeMapObject.exit
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.y = getelementptr [3 x i8], ptr %.pre, i64 %.pre-phi ; 2 uses
+  %i.y = getelementptr [3 x i8], ptr %.pre, i64 %.pre147 ; 2 uses
   %i.z = getelementptr i8, ptr %i.y, i64 -3
   %i.aa = load i8, ptr %i.z, align 1, !tbaa !45
   %i.ab = icmp eq i8 %i.aa, 0
@@ -234,7 +229,7 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph.new
   br i1 %niter.ncmp.1.not, label %.preheader102.loopexit.unr-lcssa, label %bb.h, !llvm.loop !38
 
 .lr.ph109:                                        ; preds = %.preheader102, %bb.j
-  %indvars.iv129 = phi i64 [ %indvars.iv.next130, %bb.j ], [ %.pre-phi, %.preheader102 ] ; 3 uses
+  %indvars.iv129 = phi i64 [ %indvars.iv.next130, %bb.j ], [ %.pre147, %.preheader102 ] ; 3 uses
   %i.ag = phi ptr [ %i.an, %bb.j ], [ %i.y, %.preheader102 ] ; 2 uses
   %i.ah = getelementptr i8, ptr %i.ag, i64 -2
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !46

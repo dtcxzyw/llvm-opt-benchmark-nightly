@@ -205,23 +205,18 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.cd, label %bb.f, label %bb.j
 
 bb.f:                                             ; preds = %bb.e
-  %i.ce = shl nsw i32 %i.ak, 1                    ; 9 uses
+  %i.ce = shl nsw i32 %i.ak, 1                    ; 8 uses
   %i.cf = icmp sgt i32 %i.ce, %i.ak
-  br i1 %i.cf, label %5, label %.loopexit
+  br i1 %i.cf, label %..lr.ph.i_crit_edge, label %.loopexit
 
-5:                                                ; preds = %bb.f
-  %6 = icmp slt i32 %i.aj, %i.ce
-  br i1 %6, label %bb.g, label %..lr.ph.i_crit_edge
-
-..lr.ph.i_crit_edge:                              ; preds = %5
+..lr.ph.i_crit_edge:                              ; preds = %bb.f
+  %5 = icmp slt i32 %i.aj, %i.ce
   %.pre = sext i32 %i.ce to i64
-  %.pre133 = shl nsw i64 %.pre, 3
-  br label %.lr.ph.i
+  %.pre133 = shl nsw i64 %.pre, 3                 ; 2 uses
+  br i1 %5, label %bb.g, label %.lr.ph.i
 
-bb.g:                                             ; preds = %5
-  %7 = zext nneg i32 %i.ce to i64
-  %8 = shl nuw nsw i64 %7, 3                      ; 4 uses
-  %i.cg = invoke noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %8, i32 noundef 16)
+bb.g:                                             ; preds = %..lr.ph.i_crit_edge
+  %i.cg = invoke noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %.pre133, i32 noundef 16)
           to label %.noexc41 unwind label %bb.i   ; 10 uses
 
 .noexc41:                                         ; preds = %bb.g
@@ -321,14 +316,13 @@ bb.h:                                             ; preds = %_ZNK20btAlignedObje
           to label %.lr.ph.i unwind label %bb.i
 
 .lr.ph.i:                                         ; preds = %..lr.ph.i_crit_edge, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i, %bb.h
-  %.pre-phi = phi i64 [ %.pre133, %..lr.ph.i_crit_edge ], [ %8, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ %8, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ %8, %bb.h ]
-  %i.dh = phi i8 [ %i.ai, %..lr.ph.i_crit_edge ], [ 1, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ 1, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ 1, %bb.h ]
-  %i.di = phi i32 [ %i.aj, %..lr.ph.i_crit_edge ], [ %i.ce, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ %i.ce, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ %i.ce, %bb.h ]
-  %i.dj = phi ptr [ %i.al, %..lr.ph.i_crit_edge ], [ %i.cg, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ %i.cg, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ %i.cg, %bb.h ] ; 2 uses
+  %i.dh = phi i8 [ 1, %bb.h ], [ 1, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ 1, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ %i.ai, %..lr.ph.i_crit_edge ]
+  %i.di = phi i32 [ %i.ce, %bb.h ], [ %i.ce, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ %i.ce, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ %i.aj, %..lr.ph.i_crit_edge ]
+  %i.dj = phi ptr [ %i.cg, %bb.h ], [ %i.cg, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i ], [ %i.cg, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i ], [ %i.al, %..lr.ph.i_crit_edge ] ; 2 uses
   %i.dk = sext i32 %i.ak to i64
   %i.dl = shl nsw i64 %i.dk, 3                    ; 2 uses
   %scevgep = getelementptr i8, ptr %i.dj, i64 %i.dl
-  %i.dm = sub nsw i64 %.pre-phi, %i.dl
+  %i.dm = sub nsw i64 %.pre133, %i.dl
   call void @llvm.memset.p0.i64(ptr align 8 %scevgep, i8 0, i64 %i.dm, i1 false), !tbaa !443
   br label %.loopexit
 
