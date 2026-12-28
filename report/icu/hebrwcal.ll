@@ -144,17 +144,17 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.b
   %i.d = tail call noundef i32 @_ZNK6icu_788Calendar3getE19UCalendarDateFieldsR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(256) %0, i32 noundef 2, ptr noundef nonnull align 4 dereferenceable(4) %3) ; 3 uses
-  %i.e = sext i32 %i.d to i64                     ; 2 uses
+  %i.e = sext i32 %i.d to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.f = tail call noundef i32 @_ZNK6icu_788Calendar3getE19UCalendarDateFieldsR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(256) %0, i32 noundef 1, ptr noundef nonnull align 4 dereferenceable(4) %3) ; 5 uses
   store i32 %i.f, ptr %i.a, align 4, !tbaa !13
   %i.g = icmp sgt i32 %2, 0
+  %4 = sext i32 %2 to i64
+  %5 = add nsw i64 %i.e, %4                       ; 6 uses
   br i1 %i.g, label %bb.d, label %bb.k
 
 bb.d:                                             ; preds = %bb.c
   %i.h = icmp slt i32 %i.d, 5
-  %4 = zext nneg i32 %2 to i64
-  %5 = add nsw i64 %i.e, %4                       ; 3 uses
   %i.i = icmp sgt i64 %5, 234
   br i1 %i.i, label %bb.e, label %.peel.begin61
 
@@ -222,13 +222,11 @@ bb.j:                                             ; preds = %.peel.next62
 
 bb.k:                                             ; preds = %bb.c
   %i.ae = icmp sgt i32 %i.d, 5
-  %6 = sext i32 %2 to i64
-  %7 = add nsw i64 %i.e, %6                       ; 3 uses
-  %i.af = icmp slt i64 %7, -234
+  %i.af = icmp slt i64 %5, -234
   br i1 %i.af, label %bb.l, label %.peel.begin
 
 bb.l:                                             ; preds = %bb.k
-  %.nonneg = sub nsw i64 0, %7                    ; 2 uses
+  %.nonneg = sub nsw i64 0, %5                    ; 2 uses
   %i.ag = udiv i64 %.nonneg, 235
   %i.ah = urem i64 %.nonneg, 235
   %i.ai = trunc nuw nsw i64 %i.ag to i32
@@ -248,7 +246,7 @@ bb.n:                                             ; preds = %bb.l
 
 .peel.begin:                                      ; preds = %bb.n, %bb.k
   %.promoted = phi i32 [ %.promoted.pre, %bb.n ], [ %i.f, %bb.k ]
-  %.3 = phi i64 [ %.neg53, %bb.n ], [ %7, %bb.k ] ; 3 uses
+  %.3 = phi i64 [ %.neg53, %bb.n ], [ %5, %bb.k ] ; 3 uses
   %i.al = sext i32 %.promoted to i64              ; 2 uses
   %i.am = icmp slt i64 %.3, 6
   %or.cond3.peel = select i1 %i.ae, i1 %i.am, i1 false

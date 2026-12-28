@@ -205,17 +205,16 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa, %.th
   %i.bt = shl i32 %i.bs, 3
   %i.bu = add i32 %i.bt, %spec.select337          ; 13 uses
   %i.bv = icmp slt i32 %i.bu, 3072
-  %i.bw = add nsw i32 %i.bu, 64                   ; 2 uses
+  %i.bw = add nsw i32 %i.bu, 64
+  %8 = sext i32 %i.bw to i64                      ; 2 uses
   br i1 %i.bv, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ac
-  %8 = sext i32 %i.bw to i64
   %i.bx = alloca i8, i64 %8, align 16
   br label %bb.af
 
 bb.ae:                                            ; preds = %bb.ac
-  %9 = zext nneg i32 %i.bw to i64
-  %i.by = tail call noalias ptr @CRYPTO_malloc(i64 noundef %9, ptr noundef nonnull @.str, i32 noundef 729) #7 ; 3 uses
+  %i.by = tail call noalias ptr @CRYPTO_malloc(i64 noundef %8, ptr noundef nonnull @.str, i32 noundef 729) #7 ; 3 uses
   %i.bz = icmp eq ptr %i.by, null
   br i1 %i.bz, label %.thread, label %bb.af
 

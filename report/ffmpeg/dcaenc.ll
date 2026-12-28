@@ -205,14 +205,14 @@ bb.be:                                            ; preds = %.preheader153, %bb.
   %indvars.iv189 = phi i64 [ 0, %.preheader153 ], [ %indvars.iv.next190, %bb.bi ] ; 3 uses
   %.1167 = phi i32 [ %.0169, %.preheader153 ], [ %.2, %bb.bi ] ; 2 uses
   %i.zm = getelementptr inbounds nuw [4 x i8], ptr %i.zh, i64 %indvars.iv189
-  %i.zn = load i32, ptr %i.zm, align 4, !tbaa !29 ; 5 uses
+  %i.zn = load i32, ptr %i.zm, align 4, !tbaa !29 ; 4 uses
   %.not127 = icmp ne i32 %i.zn, 0
   %i.zo = icmp slt i32 %i.zn, 11
   %or.cond128 = and i1 %.not127, %i.zo
+  %3 = sext i32 %i.zn to i64                      ; 4 uses
   br i1 %or.cond128, label %bb.bf, label %bb.bh
 
 bb.bf:                                            ; preds = %bb.be
-  %3 = sext i32 %i.zn to i64                      ; 3 uses
   %i.zp = getelementptr [28 x i8], ptr %i.zj, i64 %3
   %i.zq = getelementptr i8, ptr %i.zp, i64 -28
   %i.zr = add nsw i32 %i.zn, 255
@@ -378,8 +378,7 @@ accumulate_huff_bit_consumption.exit:             ; preds = %bb.bg, %bb.bf
   br label %bb.bi
 
 bb.bh:                                            ; preds = %bb.be
-  %4 = zext nneg i32 %i.zn to i64
-  %i.aff = getelementptr inbounds nuw [4 x i8], ptr @bit_consumption, i64 %4
+  %i.aff = getelementptr inbounds nuw [4 x i8], ptr @bit_consumption, i64 %3
   %i.afg = load i32, ptr %i.aff, align 4, !tbaa !29
   %i.afh = add i32 %i.afg, %.1167
   br label %bb.bi

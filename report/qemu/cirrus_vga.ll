@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.r
   br i1 %i.dp, label %cirrus_bitblt_solidfill.exit, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.dq = load i32, ptr %i.v, align 4             ; 5 uses
+  %i.dq = load i32, ptr %i.v, align 4             ; 4 uses
   %i.dr = load i32, ptr %i.ai, align 4            ; 3 uses
   %.not.i.i.i = icmp eq i32 %i.dq, 0
   br i1 %.not.i.i.i, label %cirrus_bitblt_solidfill.exit, label %bb.v
@@ -214,13 +214,13 @@ bb.v:                                             ; preds = %bb.u
   %i.ds = icmp slt i32 %i.dq, 0
   %i.dt = sext i32 %i.dr to i64                   ; 2 uses
   %i.du = zext nneg i32 %i.dn to i64
-  %i.dv = add nsw i64 %i.du, -1                   ; 2 uses
+  %i.dv = add nsw i64 %i.du, -1
+  %1 = sext i32 %i.dq to i64
+  %2 = mul nsw i64 %i.dv, %1                      ; 2 uses
   %i.dw = zext nneg i32 %i.dl to i64              ; 2 uses
   br i1 %i.ds, label %bb.w, label %blit_is_unsafe.exit.i
 
 bb.w:                                             ; preds = %bb.v
-  %1 = sext i32 %i.dq to i64
-  %2 = mul nsw i64 %i.dv, %1
   %i.dx = sub nsw i64 %i.dt, %i.dw
   %i.dy = add nsw i64 %i.dx, %2
   %i.dz = icmp slt i64 %i.dy, -1
@@ -233,10 +233,8 @@ bb.w:                                             ; preds = %bb.v
   br i1 %.not20.i.i.not.i, label %bb.x, label %cirrus_bitblt_solidfill.exit
 
 blit_is_unsafe.exit.i:                            ; preds = %bb.v
-  %3 = zext nneg i32 %i.dq to i64
-  %4 = mul nuw nsw i64 %i.dv, %3
   %i.ec = add nsw i64 %i.dt, %i.dw
-  %i.ed = add nsw i64 %i.ec, %4
+  %i.ed = add nsw i64 %i.ec, %2
   %i.ee = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.ef = load i32, ptr %i.ee, align 16
   %i.eg = zext i32 %i.ef to i64
@@ -639,7 +637,7 @@ bb.bj:                                            ; preds = %bb.bh
   br i1 %i.mr, label %cirrus_bitblt_videotocpu.exit, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
-  %i.ms = load i32, ptr %i.v, align 4             ; 4 uses
+  %i.ms = load i32, ptr %i.v, align 4             ; 3 uses
   %i.mt = load i32, ptr %i.ai, align 4            ; 2 uses
   %.not.i.i.i127 = icmp eq i32 %i.ms, 0
   br i1 %.not.i.i.i127, label %cirrus_bitblt_videotocpu.exit, label %bb.bl
@@ -648,15 +646,15 @@ bb.bl:                                            ; preds = %bb.bk
   %i.mu = icmp slt i32 %i.ms, 0
   %i.mv = sext i32 %i.mt to i64                   ; 2 uses
   %i.mw = zext nneg i32 %i.mp to i64
-  %i.mx = add nsw i64 %i.mw, -1                   ; 2 uses
+  %i.mx = add nsw i64 %i.mw, -1
+  %3 = sext i32 %i.ms to i64
+  %4 = mul nsw i64 %i.mx, %3                      ; 2 uses
   %i.my = zext nneg i32 %i.mn to i64              ; 2 uses
   br i1 %i.mu, label %bb.bm, label %blit_is_unsafe.exit.i128
 
 bb.bm:                                            ; preds = %bb.bl
-  %5 = sext i32 %i.ms to i64
-  %6 = mul nsw i64 %i.mx, %5
   %i.mz = sub nsw i64 %i.mv, %i.my
-  %i.na = add nsw i64 %i.mz, %6
+  %i.na = add nsw i64 %i.mz, %4
   %i.nb = icmp slt i64 %i.na, -1
   br i1 %i.nb, label %cirrus_bitblt_videotocpu.exit, label %.split.i133
 
@@ -667,10 +665,8 @@ bb.bm:                                            ; preds = %bb.bl
   br i1 %.not20.i.i.not.i134, label %bb.bn, label %cirrus_bitblt_videotocpu.exit
 
 blit_is_unsafe.exit.i128:                         ; preds = %bb.bl
-  %7 = zext nneg i32 %i.ms to i64
-  %8 = mul nuw nsw i64 %i.mx, %7
   %i.ne = add nsw i64 %i.mv, %i.my
-  %i.nf = add nsw i64 %i.ne, %8
+  %i.nf = add nsw i64 %i.ne, %4
   %i.ng = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.nh = load i32, ptr %i.ng, align 16
   %i.ni = zext i32 %i.nh to i64
@@ -790,7 +786,7 @@ bb.cf:                                            ; preds = %bb.cd
   br i1 %i.om, label %cirrus_bitblt_videotocpu.exit, label %bb.cg
 
 bb.cg:                                            ; preds = %bb.cf
-  %i.on = load i32, ptr %i.v, align 4             ; 5 uses
+  %i.on = load i32, ptr %i.v, align 4             ; 4 uses
   %i.oo = load i32, ptr %i.ai, align 4            ; 4 uses
   %.not.i.i.i.i = icmp eq i32 %i.on, 0
   br i1 %.not.i.i.i.i, label %cirrus_bitblt_videotocpu.exit, label %bb.ch
@@ -799,15 +795,15 @@ bb.ch:                                            ; preds = %bb.cg
   %i.op = icmp slt i32 %i.on, 0
   %i.oq = sext i32 %i.oo to i64                   ; 2 uses
   %i.or = zext nneg i32 %i.ok to i64
-  %i.os = add nsw i64 %i.or, -1                   ; 4 uses
+  %i.os = add nsw i64 %i.or, -1                   ; 2 uses
+  %5 = sext i32 %i.on to i64
+  %6 = mul nsw i64 %i.os, %5                      ; 2 uses
   %i.ot = zext nneg i32 %i.oi to i64              ; 4 uses
   br i1 %i.op, label %bb.ci, label %bb.ck
 
 bb.ci:                                            ; preds = %bb.ch
-  %9 = sext i32 %i.on to i64
-  %10 = mul nsw i64 %i.os, %9
   %i.ou = sub nsw i64 %i.oq, %i.ot
-  %i.ov = add nsw i64 %i.ou, %10
+  %i.ov = add nsw i64 %i.ou, %6
   %i.ow = icmp slt i64 %i.ov, -1
   br i1 %i.ow, label %cirrus_bitblt_videotocpu.exit, label %bb.cj
 
@@ -818,10 +814,8 @@ bb.cj:                                            ; preds = %bb.ci
   br i1 %.not20.i.i.not.i.i, label %bb.cl, label %cirrus_bitblt_videotocpu.exit
 
 bb.ck:                                            ; preds = %bb.ch
-  %11 = zext nneg i32 %i.on to i64
-  %12 = mul nuw nsw i64 %i.os, %11
   %i.oz = add nsw i64 %i.oq, %i.ot
-  %i.pa = add nsw i64 %i.oz, %12
+  %i.pa = add nsw i64 %i.oz, %6
   %i.pb = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.pc = load i32, ptr %i.pb, align 16           ; 2 uses
   %i.pd = zext i32 %i.pc to i64
@@ -830,7 +824,7 @@ bb.ck:                                            ; preds = %bb.ch
 
 bb.cl:                                            ; preds = %bb.ck, %bb.cj
   %i.pe = phi i32 [ %i.pc, %bb.ck ], [ %i.oy, %bb.cj ] ; 2 uses
-  %i.pf = load i32, ptr %i.z, align 16            ; 5 uses
+  %i.pf = load i32, ptr %i.z, align 16            ; 4 uses
   %i.pg = load i32, ptr %i.ar, align 16           ; 4 uses
   %.not.i11.i.i.i = icmp eq i32 %i.pf, 0
   br i1 %.not.i11.i.i.i, label %cirrus_bitblt_videotocpu.exit, label %bb.cm
@@ -838,23 +832,21 @@ bb.cl:                                            ; preds = %bb.ck, %bb.cj
 bb.cm:                                            ; preds = %bb.cl
   %i.ph = icmp slt i32 %i.pf, 0
   %i.pi = sext i32 %i.pg to i64                   ; 2 uses
+  %7 = sext i32 %i.pf to i64
+  %8 = mul nsw i64 %i.os, %7                      ; 2 uses
   br i1 %i.ph, label %bb.cn, label %bb.co
 
 bb.cn:                                            ; preds = %bb.cm
-  %13 = sext i32 %i.pf to i64
-  %14 = mul nsw i64 %i.os, %13
   %i.pj = sub nsw i64 %i.pi, %i.ot
-  %i.pk = add nsw i64 %i.pj, %14
+  %i.pk = add nsw i64 %i.pj, %8
   %i.pl = icmp sgt i64 %i.pk, -2
   %.not20.i14.i.i.i = icmp ult i32 %i.pg, %i.pe
   %or.cond.i.i.i = select i1 %i.pl, i1 %.not20.i14.i.i.i, i1 false
   br i1 %or.cond.i.i.i, label %blit_is_unsafe.exit.i.i, label %cirrus_bitblt_videotocpu.exit
 
 bb.co:                                            ; preds = %bb.cm
-  %15 = zext nneg i32 %i.pf to i64
-  %16 = mul nuw nsw i64 %i.os, %15
   %i.pm = add nsw i64 %i.pi, %i.ot
-  %i.pn = add nsw i64 %i.pm, %16
+  %i.pn = add nsw i64 %i.pm, %8
   %i.po = zext i32 %i.pe to i64
   %.not22.i12.i.i.i = icmp sgt i64 %i.pn, %i.po
   br i1 %.not22.i12.i.i.i, label %cirrus_bitblt_videotocpu.exit, label %blit_is_unsafe.exit.i.i
@@ -1257,7 +1249,7 @@ bb.h:                                             ; preds = %bb.f
 
 bb.i:                                             ; preds = %bb.h
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 70684 ; 2 uses
-  %i.x = load i32, ptr %i.w, align 4              ; 5 uses
+  %i.x = load i32, ptr %i.w, align 4              ; 4 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 70700 ; 2 uses
   %i.z = load i32, ptr %i.y, align 4              ; 3 uses
   %.not.i.i = icmp eq i32 %i.x, 0
@@ -1267,13 +1259,13 @@ bb.j:                                             ; preds = %bb.i
   %i.aa = icmp slt i32 %i.x, 0
   %i.ab = sext i32 %i.z to i64                    ; 2 uses
   %i.ac = zext nneg i32 %i.t to i64
-  %i.ad = add nsw i64 %i.ac, -1                   ; 2 uses
+  %i.ad = add nsw i64 %i.ac, -1
+  %1 = sext i32 %i.x to i64
+  %2 = mul nsw i64 %i.ad, %1                      ; 2 uses
   %i.ae = zext nneg i32 %i.q to i64               ; 2 uses
   br i1 %i.aa, label %bb.k, label %blit_is_unsafe.exit
 
 bb.k:                                             ; preds = %bb.j
-  %1 = sext i32 %i.x to i64
-  %2 = mul nsw i64 %i.ad, %1
   %i.af = sub nsw i64 %i.ab, %i.ae
   %i.ag = add nsw i64 %i.af, %2
   %i.ah = icmp slt i64 %i.ag, -1
@@ -1286,10 +1278,8 @@ bb.k:                                             ; preds = %bb.j
   br i1 %.not20.i.i.not, label %bb.l, label %cirrus_invalidate_region.exit
 
 blit_is_unsafe.exit:                              ; preds = %bb.j
-  %3 = zext nneg i32 %i.x to i64
-  %4 = mul nuw nsw i64 %i.ad, %3
   %i.ak = add nsw i64 %i.ab, %i.ae
-  %i.al = add nsw i64 %i.ak, %4
+  %i.al = add nsw i64 %i.ak, %2
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.an = load i32, ptr %i.am, align 16
   %i.ao = zext i32 %i.an to i64

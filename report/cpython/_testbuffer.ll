@@ -205,10 +205,10 @@ bb.r:                                             ; preds = %bb.q
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !209
   %.not.i71 = icmp eq ptr %i.bp, null
   %i.bq = load i32, ptr %i.bb, align 4, !tbaa !193 ; 4 uses
+  %2 = sext i32 %i.bq to i64                      ; 5 uses
   br i1 %.not.i71, label %.thread52.i, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %2 = sext i32 %i.bq to i64
   %i.br = shl nsw i64 %2, 3
   %i.bs = tail call ptr @PyMem_Malloc(i64 noundef %i.br) #15 ; 10 uses
   %i.bt = ptrtoaddr ptr %i.bs to i64              ; 5 uses
@@ -226,7 +226,6 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.by, label %.lr.ph.split.i, label %.loopexit
 
 .thread52.i:                                      ; preds = %bb.r
-  %3 = zext i32 %i.bq to i64                      ; 5 uses
   %i.bz = icmp sgt i32 %i.bq, 0
   br i1 %i.bz, label %.lr.ph.split.us.preheader.i, label %.loopexit
 
@@ -258,7 +257,7 @@ vector.memcheck196:                               ; preds = %.lr.ph.split.us.pre
   br i1 %conflict.rdx205, label %.lr.ph.split.us.i.preheader, label %vector.ph206
 
 vector.ph206:                                     ; preds = %vector.memcheck196
-  %n.vec207 = and i64 %3, 2147483644              ; 3 uses
+  %n.vec207 = and i64 %2, 2147483644              ; 3 uses
   br label %vector.body208
 
 vector.body208:                                   ; preds = %vector.body208, %vector.ph206
@@ -284,13 +283,13 @@ vector.body208:                                   ; preds = %vector.body208, %ve
   br i1 %i.ct, label %middle.block215, label %vector.body208, !llvm.loop !256
 
 middle.block215:                                  ; preds = %vector.body208
-  %cmp.n216 = icmp eq i64 %n.vec207, %3
+  %cmp.n216 = icmp eq i64 %n.vec207, %2
   br i1 %cmp.n216, label %.loopexit, label %.lr.ph.split.us.i.preheader
 
 .lr.ph.split.us.i.preheader:                      ; preds = %vector.memcheck196, %.lr.ph.split.us.preheader.i, %middle.block215
   %.047.us.i.ph = phi i64 [ 0, %vector.memcheck196 ], [ 0, %.lr.ph.split.us.preheader.i ], [ %n.vec207, %middle.block215 ] ; 7 uses
-  %xtraiter246 = and i64 %3, 1
-  %lcmp.mod247.not = icmp eq i64 %xtraiter246, 0
+  %3 = and i32 %i.bq, 1
+  %lcmp.mod247.not = icmp eq i32 %3, 0
   br i1 %lcmp.mod247.not, label %.lr.ph.split.us.i.prol.loopexit, label %.lr.ph.split.us.i.prol
 
 .lr.ph.split.us.i.prol:                           ; preds = %.lr.ph.split.us.i.preheader
@@ -307,7 +306,7 @@ middle.block215:                                  ; preds = %vector.body208
 
 .lr.ph.split.us.i.prol.loopexit:                  ; preds = %.lr.ph.split.us.i.prol, %.lr.ph.split.us.i.preheader
   %.047.us.i.unr = phi i64 [ %.047.us.i.ph, %.lr.ph.split.us.i.preheader ], [ %i.da, %.lr.ph.split.us.i.prol ]
-  %i.db = add nsw i64 %3, -1
+  %i.db = add nsw i64 %2, -1
   %i.dc = icmp eq i64 %.047.us.i.ph, %i.db
   br i1 %i.dc, label %.loopexit, label %.lr.ph.split.us.i
 
@@ -331,7 +330,7 @@ middle.block215:                                  ; preds = %vector.body208
   %i.dp = getelementptr [8 x i8], ptr %i.bk, i64 %i.dj
   store i64 %i.do, ptr %i.dp, align 8, !tbaa !182
   %i.dq = add nuw nsw i64 %.047.us.i, 2           ; 2 uses
-  %exitcond49.not.i.1 = icmp eq i64 %i.dq, %3
+  %exitcond49.not.i.1 = icmp eq i64 %i.dq, %2
   br i1 %exitcond49.not.i.1, label %.loopexit, label %.lr.ph.split.us.i, !llvm.loop !257
 
 .lr.ph.split.i:                                   ; preds = %bb.t

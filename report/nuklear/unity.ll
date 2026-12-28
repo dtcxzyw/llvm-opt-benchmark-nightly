@@ -205,7 +205,7 @@ bb.a:
   %i.b = icmp eq i8 %i.a, 35
   %spec.select.idx = zext i1 %i.b to i64
   %spec.select = getelementptr inbounds nuw i8, ptr %0, i64 %spec.select.idx ; 6 uses
-  %i.c = load i8, ptr %spec.select, align 1, !tbaa !56 ; 5 uses
+  %i.c = load i8, ptr %spec.select, align 1, !tbaa !56 ; 4 uses
   %i.d = add i8 %i.c, -97
   %or.cond.i = icmp ult i8 %i.d, 6
   br i1 %or.cond.i, label %bb.b, label %bb.c
@@ -218,16 +218,15 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.g = add i8 %i.c, -65
   %or.cond24.i = icmp ult i8 %i.g, 6
+  %1 = sext i8 %i.c to i32                        ; 2 uses
   br i1 %or.cond24.i, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %1 = zext nneg i8 %i.c to i32
   %i.h = add nsw i32 %1, -55
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  %2 = sext i8 %i.c to i32
-  %i.i = add nsw i32 %2, -48
+  %i.i = add nsw i32 %1, -48
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.b
@@ -260,7 +259,7 @@ bb.j:                                             ; preds = %bb.f
 nk_parse_hex.exit:                                ; preds = %bb.h, %bb.i, %bb.j
   %.pn.1.i = phi i32 [ %i.r, %bb.j ], [ %i.p, %bb.i ], [ %i.o, %bb.h ]
   %i.s = getelementptr inbounds nuw i8, ptr %spec.select, i64 2
-  %i.t = load i8, ptr %i.s, align 1, !tbaa !56    ; 5 uses
+  %i.t = load i8, ptr %i.s, align 1, !tbaa !56    ; 4 uses
   %i.u = add i8 %i.t, -97
   %or.cond.i6 = icmp ult i8 %i.u, 6
   br i1 %or.cond.i6, label %bb.k, label %bb.l
@@ -273,22 +272,21 @@ bb.k:                                             ; preds = %nk_parse_hex.exit
 bb.l:                                             ; preds = %nk_parse_hex.exit
   %i.x = add i8 %i.t, -65
   %or.cond24.i7 = icmp ult i8 %i.x, 6
+  %2 = sext i8 %i.t to i32                        ; 2 uses
   br i1 %or.cond24.i7, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %3 = zext nneg i8 %i.t to i32
-  %i.y = add nsw i32 %3, -55
+  %i.y = add nsw i32 %2, -55
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %4 = sext i8 %i.t to i32
-  %i.z = add nsw i32 %4, -48
+  %i.z = add nsw i32 %2, -48
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m, %bb.k
   %.pn.i8 = phi i32 [ %i.w, %bb.k ], [ %i.y, %bb.m ], [ %i.z, %bb.n ]
   %i.aa = getelementptr inbounds nuw i8, ptr %spec.select, i64 3
-  %i.ab = load i8, ptr %i.aa, align 1, !tbaa !56  ; 5 uses
+  %i.ab = load i8, ptr %i.aa, align 1, !tbaa !56  ; 4 uses
   %i.ac = add i8 %i.ab, -97
   %or.cond.1.i9 = icmp ult i8 %i.ac, 6
   br i1 %or.cond.1.i9, label %bb.s, label %bb.p
@@ -296,16 +294,15 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %bb.k
 bb.p:                                             ; preds = %bb.o
   %i.ad = add i8 %i.ab, -65
   %or.cond24.1.i10 = icmp ult i8 %i.ad, 6
+  %3 = sext i8 %i.ab to i32                       ; 2 uses
   br i1 %or.cond24.1.i10, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %5 = sext i8 %i.ab to i32
-  %i.ae = add nsw i32 %5, -48
+  %i.ae = add nsw i32 %3, -48
   br label %nk_parse_hex.exit13
 
 bb.r:                                             ; preds = %bb.p
-  %6 = zext nneg i8 %i.ab to i32
-  %i.af = add nsw i32 %6, -55
+  %i.af = add nsw i32 %3, -55
   br label %nk_parse_hex.exit13
 
 bb.s:                                             ; preds = %bb.o
@@ -316,7 +313,7 @@ bb.s:                                             ; preds = %bb.o
 nk_parse_hex.exit13:                              ; preds = %bb.q, %bb.r, %bb.s
   %.pn.1.i11 = phi i32 [ %i.ah, %bb.s ], [ %i.af, %bb.r ], [ %i.ae, %bb.q ]
   %i.ai = getelementptr inbounds nuw i8, ptr %spec.select, i64 4
-  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !56  ; 5 uses
+  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !56  ; 4 uses
   %i.ak = add i8 %i.aj, -97
   %or.cond.i14 = icmp ult i8 %i.ak, 6
   br i1 %or.cond.i14, label %bb.t, label %bb.u
@@ -329,22 +326,21 @@ bb.t:                                             ; preds = %nk_parse_hex.exit13
 bb.u:                                             ; preds = %nk_parse_hex.exit13
   %i.an = add i8 %i.aj, -65
   %or.cond24.i15 = icmp ult i8 %i.an, 6
+  %4 = sext i8 %i.aj to i32                       ; 2 uses
   br i1 %or.cond24.i15, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  %7 = zext nneg i8 %i.aj to i32
-  %i.ao = add nsw i32 %7, -55
+  %i.ao = add nsw i32 %4, -55
   br label %bb.x
 
 bb.w:                                             ; preds = %bb.u
-  %8 = sext i8 %i.aj to i32
-  %i.ap = add nsw i32 %8, -48
+  %i.ap = add nsw i32 %4, -48
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v, %bb.t
   %.pn.i16 = phi i32 [ %i.am, %bb.t ], [ %i.ao, %bb.v ], [ %i.ap, %bb.w ]
   %i.aq = getelementptr inbounds nuw i8, ptr %spec.select, i64 5
-  %i.ar = load i8, ptr %i.aq, align 1, !tbaa !56  ; 5 uses
+  %i.ar = load i8, ptr %i.aq, align 1, !tbaa !56  ; 4 uses
   %i.as = add i8 %i.ar, -97
   %or.cond.1.i17 = icmp ult i8 %i.as, 6
   br i1 %or.cond.1.i17, label %bb.ab, label %bb.y
@@ -352,16 +348,15 @@ bb.x:                                             ; preds = %bb.w, %bb.v, %bb.t
 bb.y:                                             ; preds = %bb.x
   %i.at = add i8 %i.ar, -65
   %or.cond24.1.i18 = icmp ult i8 %i.at, 6
+  %5 = sext i8 %i.ar to i32                       ; 2 uses
   br i1 %or.cond24.1.i18, label %bb.aa, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  %9 = sext i8 %i.ar to i32
-  %i.au = add nsw i32 %9, -48
+  %i.au = add nsw i32 %5, -48
   br label %nk_parse_hex.exit21
 
 bb.aa:                                            ; preds = %bb.y
-  %10 = zext nneg i8 %i.ar to i32
-  %i.av = add nsw i32 %10, -55
+  %i.av = add nsw i32 %5, -55
   br label %nk_parse_hex.exit21
 
 bb.ab:                                            ; preds = %bb.x
@@ -394,7 +389,7 @@ bb.a:
   %i.b = icmp eq i8 %i.a, 35
   %spec.select.idx = zext i1 %i.b to i64
   %spec.select = getelementptr inbounds nuw i8, ptr %0, i64 %spec.select.idx ; 8 uses
-  %i.c = load i8, ptr %spec.select, align 1, !tbaa !56 ; 5 uses
+  %i.c = load i8, ptr %spec.select, align 1, !tbaa !56 ; 4 uses
   %i.d = add i8 %i.c, -97
   %or.cond.i = icmp ult i8 %i.d, 6
   br i1 %or.cond.i, label %bb.b, label %bb.c
@@ -407,16 +402,15 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.g = add i8 %i.c, -65
   %or.cond24.i = icmp ult i8 %i.g, 6
+  %1 = sext i8 %i.c to i32                        ; 2 uses
   br i1 %or.cond24.i, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %1 = zext nneg i8 %i.c to i32
   %i.h = add nsw i32 %1, -55
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  %2 = sext i8 %i.c to i32
-  %i.i = add nsw i32 %2, -48
+  %i.i = add nsw i32 %1, -48
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.b
@@ -449,7 +443,7 @@ bb.j:                                             ; preds = %bb.f
 nk_parse_hex.exit:                                ; preds = %bb.h, %bb.i, %bb.j
   %.pn.1.i = phi i32 [ %i.r, %bb.j ], [ %i.p, %bb.i ], [ %i.o, %bb.h ]
   %i.s = getelementptr inbounds nuw i8, ptr %spec.select, i64 2
-  %i.t = load i8, ptr %i.s, align 1, !tbaa !56    ; 5 uses
+  %i.t = load i8, ptr %i.s, align 1, !tbaa !56    ; 4 uses
   %i.u = add i8 %i.t, -97
   %or.cond.i7 = icmp ult i8 %i.u, 6
   br i1 %or.cond.i7, label %bb.k, label %bb.l
@@ -462,22 +456,21 @@ bb.k:                                             ; preds = %nk_parse_hex.exit
 bb.l:                                             ; preds = %nk_parse_hex.exit
   %i.x = add i8 %i.t, -65
   %or.cond24.i8 = icmp ult i8 %i.x, 6
+  %2 = sext i8 %i.t to i32                        ; 2 uses
   br i1 %or.cond24.i8, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %3 = zext nneg i8 %i.t to i32
-  %i.y = add nsw i32 %3, -55
+  %i.y = add nsw i32 %2, -55
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %4 = sext i8 %i.t to i32
-  %i.z = add nsw i32 %4, -48
+  %i.z = add nsw i32 %2, -48
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m, %bb.k
   %.pn.i9 = phi i32 [ %i.w, %bb.k ], [ %i.y, %bb.m ], [ %i.z, %bb.n ]
   %i.aa = getelementptr inbounds nuw i8, ptr %spec.select, i64 3
-  %i.ab = load i8, ptr %i.aa, align 1, !tbaa !56  ; 5 uses
+  %i.ab = load i8, ptr %i.aa, align 1, !tbaa !56  ; 4 uses
   %i.ac = add i8 %i.ab, -97
   %or.cond.1.i10 = icmp ult i8 %i.ac, 6
   br i1 %or.cond.1.i10, label %bb.s, label %bb.p
@@ -485,16 +478,15 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %bb.k
 bb.p:                                             ; preds = %bb.o
   %i.ad = add i8 %i.ab, -65
   %or.cond24.1.i11 = icmp ult i8 %i.ad, 6
+  %3 = sext i8 %i.ab to i32                       ; 2 uses
   br i1 %or.cond24.1.i11, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %5 = sext i8 %i.ab to i32
-  %i.ae = add nsw i32 %5, -48
+  %i.ae = add nsw i32 %3, -48
   br label %nk_parse_hex.exit14
 
 bb.r:                                             ; preds = %bb.p
-  %6 = zext nneg i8 %i.ab to i32
-  %i.af = add nsw i32 %6, -55
+  %i.af = add nsw i32 %3, -55
   br label %nk_parse_hex.exit14
 
 bb.s:                                             ; preds = %bb.o
@@ -505,7 +497,7 @@ bb.s:                                             ; preds = %bb.o
 nk_parse_hex.exit14:                              ; preds = %bb.q, %bb.r, %bb.s
   %.pn.1.i12 = phi i32 [ %i.ah, %bb.s ], [ %i.af, %bb.r ], [ %i.ae, %bb.q ]
   %i.ai = getelementptr inbounds nuw i8, ptr %spec.select, i64 4
-  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !56  ; 5 uses
+  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !56  ; 4 uses
   %i.ak = add i8 %i.aj, -97
   %or.cond.i15 = icmp ult i8 %i.ak, 6
   br i1 %or.cond.i15, label %bb.t, label %bb.u
@@ -518,22 +510,21 @@ bb.t:                                             ; preds = %nk_parse_hex.exit14
 bb.u:                                             ; preds = %nk_parse_hex.exit14
   %i.an = add i8 %i.aj, -65
   %or.cond24.i16 = icmp ult i8 %i.an, 6
+  %4 = sext i8 %i.aj to i32                       ; 2 uses
   br i1 %or.cond24.i16, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  %7 = zext nneg i8 %i.aj to i32
-  %i.ao = add nsw i32 %7, -55
+  %i.ao = add nsw i32 %4, -55
   br label %bb.x
 
 bb.w:                                             ; preds = %bb.u
-  %8 = sext i8 %i.aj to i32
-  %i.ap = add nsw i32 %8, -48
+  %i.ap = add nsw i32 %4, -48
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v, %bb.t
   %.pn.i17 = phi i32 [ %i.am, %bb.t ], [ %i.ao, %bb.v ], [ %i.ap, %bb.w ]
   %i.aq = getelementptr inbounds nuw i8, ptr %spec.select, i64 5
-  %i.ar = load i8, ptr %i.aq, align 1, !tbaa !56  ; 5 uses
+  %i.ar = load i8, ptr %i.aq, align 1, !tbaa !56  ; 4 uses
   %i.as = add i8 %i.ar, -97
   %or.cond.1.i18 = icmp ult i8 %i.as, 6
   br i1 %or.cond.1.i18, label %bb.ab, label %bb.y
@@ -541,16 +532,15 @@ bb.x:                                             ; preds = %bb.w, %bb.v, %bb.t
 bb.y:                                             ; preds = %bb.x
   %i.at = add i8 %i.ar, -65
   %or.cond24.1.i19 = icmp ult i8 %i.at, 6
+  %5 = sext i8 %i.ar to i32                       ; 2 uses
   br i1 %or.cond24.1.i19, label %bb.aa, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  %9 = sext i8 %i.ar to i32
-  %i.au = add nsw i32 %9, -48
+  %i.au = add nsw i32 %5, -48
   br label %nk_parse_hex.exit22
 
 bb.aa:                                            ; preds = %bb.y
-  %10 = zext nneg i8 %i.ar to i32
-  %i.av = add nsw i32 %10, -55
+  %i.av = add nsw i32 %5, -55
   br label %nk_parse_hex.exit22
 
 bb.ab:                                            ; preds = %bb.x
@@ -953,16 +943,16 @@ bb.a:
 define range(i32 0, 2) i32 @stbrp_pack_rects(ptr nofree noundef captures(address) %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #17 {
 bb.a:
   %i.a = icmp sgt i32 %2, 0
+  %3 = sext i32 %2 to i64                         ; 4 uses
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge59.thread
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 7         ; 3 uses
+  %xtraiter = and i64 %3, 7
   %i.b = icmp ult i32 %2, 8
   br i1 %i.b, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %wide.trip.count, 2147483640
+  %unroll_iter = and i64 %3, 2147483640
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
@@ -1013,24 +1003,25 @@ bb.a:
   br i1 %niter.ncmp.7, label %.lr.ph58.unr-lcssa, label %.lr.ph, !llvm.loop !792
 
 ._crit_edge59.thread:                             ; preds = %bb.a
-  %3 = sext i32 %2 to i64                         ; 2 uses
   tail call void @qsort(ptr noundef %1, i64 noundef %3, i64 noundef 24, ptr noundef nonnull @rect_height_compare) #49
   tail call void @qsort(ptr noundef %1, i64 noundef %3, i64 noundef 24, ptr noundef nonnull @rect_original_order) #49
   br label %._crit_edge64
 
 .lr.ph58.unr-lcssa:                               ; preds = %.lr.ph
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %4 = and i32 %2, 7
+  %lcmp.mod.not = icmp eq i32 %4, 0
   br i1 %lcmp.mod.not, label %.lr.ph58, label %.lr.ph.epil.preheader
 
 .lr.ph.epil.preheader:                            ; preds = %.lr.ph58.unr-lcssa, %.lr.ph.preheader
   %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next.7, %.lr.ph58.unr-lcssa ]
-  %lcmp.mod106 = icmp ne i64 %xtraiter, 0
+  %5 = and i32 %2, 7
+  %lcmp.mod106 = icmp ne i32 %5, 0
   tail call void @llvm.assume(i1 %lcmp.mod106)
   br label %.lr.ph.epil
 
 .lr.ph.epil:                                      ; preds = %.lr.ph.epil, %.lr.ph.epil.preheader
-  %indvars.iv.epil = phi i64 [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ], [ %indvars.iv.next.epil, %.lr.ph.epil ] ; 3 uses
-  %epil.iter = phi i64 [ 0, %.lr.ph.epil.preheader ], [ %epil.iter.next, %.lr.ph.epil ]
+  %indvars.iv.epil = phi i64 [ %indvars.iv.next.epil, %.lr.ph.epil ], [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ] ; 3 uses
+  %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.epil ], [ 0, %.lr.ph.epil.preheader ]
   %i.aa = getelementptr inbounds nuw [24 x i8], ptr %1, i64 %indvars.iv.epil
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 20
   %i.ac = trunc nuw nsw i64 %indvars.iv.epil to i32

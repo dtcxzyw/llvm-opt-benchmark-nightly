@@ -45,7 +45,7 @@ bb.c:                                             ; preds = %bb.a
   %.04592 = phi ptr [ %i.ca, %bb.x ], [ %i.g, %.preheader ] ; 2 uses
   %i.h = zext i32 %.093 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 %i.h
-  %i.j = load i8, ptr %i.i, align 1, !tbaa !15    ; 8 uses
+  %i.j = load i8, ptr %i.i, align 1, !tbaa !15    ; 7 uses
   %i.k = icmp eq i8 %i.j, 63
   %i.l = or disjoint i32 %.093, 1
   %i.m = zext i32 %i.l to i64                     ; 2 uses
@@ -60,6 +60,7 @@ bb.d:                                             ; preds = %.lr.ph
 bb.e:                                             ; preds = %.lr.ph
   %i.q = sext i8 %i.o to i32                      ; 3 uses
   %i.r = icmp eq i8 %i.o, 63
+  %1 = sext i8 %i.j to i32                        ; 3 uses
   br i1 %i.r, label %bb.f, label %bb.j
 
 .thread:                                          ; preds = %bb.d
@@ -70,7 +71,6 @@ bb.e:                                             ; preds = %.lr.ph
   br i1 %i.v, label %.thread102, label %.thread103
 
 bb.f:                                             ; preds = %bb.e
-  %1 = zext nneg i8 %i.j to i32
   %i.w = icmp sgt i8 %i.j, -1
   br i1 %i.w, label %.thread102, label %cli_hex2int.exit.thread
 
@@ -119,7 +119,6 @@ cli_hex2int.exit.thread:                          ; preds = %bb.f, %cli_hex2int.
   br label %.loopexit
 
 bb.j:                                             ; preds = %bb.e
-  %2 = sext i8 %i.j to i32                        ; 2 uses
   switch i8 %i.j, label %bb.o [
     i8 63, label %.thread103
     i8 40, label %bb.x
@@ -180,7 +179,7 @@ bb.o:                                             ; preds = %bb.j
 bb.p:                                             ; preds = %bb.o
   %i.bc = tail call ptr @__ctype_b_loc() #16
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !18 ; 2 uses
-  %i.be = zext nneg i32 %2 to i64                 ; 2 uses
+  %i.be = zext nneg i32 %1 to i64                 ; 2 uses
   %i.bf = getelementptr inbounds nuw [2 x i8], ptr %i.bd, i64 %i.be
   %i.bg = load i16, ptr %i.bf, align 2, !tbaa !20
   %i.bh = and i16 %i.bg, 2048
@@ -205,7 +204,7 @@ bb.r:                                             ; preds = %bb.q
   br label %cli_hex2int.exit68.thread
 
 cli_hex2int.exit68:                               ; preds = %bb.p
-  %i.bl = add nsw i32 %2, -48
+  %i.bl = add nsw i32 %1, -48
   %i.bm = icmp samesign ugt i8 %i.j, 47
   br i1 %i.bm, label %bb.s, label %cli_hex2int.exit68.thread
 

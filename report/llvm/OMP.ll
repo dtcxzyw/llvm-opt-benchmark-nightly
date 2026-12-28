@@ -204,33 +204,26 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define dso_local { ptr, i64 } @_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE(i32 noundef %0) local_unnamed_addr #4 {
-  %2 = icmp ugt i32 %0, 117
-  br i1 %2, label %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge, label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit
-
-._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge: ; preds = %1
+._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge:
+  %1 = icmp ugt i32 %0, 117
   %.phi.trans.insert = sext i32 %0 to i64
   %.phi.trans.insert9 = getelementptr inbounds nuw [4 x i8], ptr @_ZL26LeafConstructTableOrdering, i64 %.phi.trans.insert
   %.pre = load i32, ptr %.phi.trans.insert9, align 4, !tbaa !15
-  %.pre10 = sext i32 %.pre to i64
-  br label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread
+  %.pre10 = sext i32 %.pre to i64                 ; 3 uses
+  br i1 %1, label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread, label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit
 
-_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit: ; preds = %1
-  %3 = zext nneg i32 %0 to i64
-  %4 = getelementptr inbounds nuw [4 x i8], ptr @_ZL26LeafConstructTableOrdering, i64 %3
-  %5 = load i32, ptr %4, align 4, !tbaa !15
-  %6 = sext i32 %5 to i64                         ; 3 uses
-  %i.a = getelementptr inbounds [32 x i8], ptr @_ZL18LeafConstructTable, i64 %6 ; 2 uses
+_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit: ; preds = %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge
+  %i.a = getelementptr inbounds [32 x i8], ptr @_ZL18LeafConstructTable, i64 %.pre10 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.d = load i32, ptr %i.c, align 4, !tbaa !18
   %i.e = sext i32 %i.d to i64
-  %i.f = add nsw i64 %6, -115
+  %i.f = add nsw i64 %.pre10, -115
   %i.g = icmp ult i64 %i.f, -50
   br i1 %i.g, label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread, label %bb.a
 
-_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread: ; preds = %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit, %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge
-  %.pre-phi = phi i64 [ %.pre10, %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge ], [ %6, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit ]
-  %i.h = getelementptr inbounds [32 x i8], ptr @_ZL18LeafConstructTable, i64 %.pre-phi
+_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread: ; preds = %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit
+  %i.h = getelementptr inbounds [32 x i8], ptr @_ZL18LeafConstructTable, i64 %.pre10
   br label %bb.a
 
 bb.a:                                             ; preds = %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread
@@ -243,46 +236,28 @@ bb.a:                                             ; preds = %_ZN4llvm3omp17getLe
 
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local { ptr, i64 } @_ZN4llvm3omp28getLeafOrCompositeConstructsENS0_9DirectiveERNS_15SmallVectorImplIS1_EE(i32 noundef %0, ptr noundef nonnull align 8 dereferenceable(16) %1) local_unnamed_addr #2 {
-  %3 = icmp ugt i32 %0, 117
-  br i1 %3, label %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge.i, label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i
-
-._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge.i: ; preds = %2
+_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i:
   %.phi.trans.insert.i = sext i32 %0 to i64
-  %.phi.trans.insert9.i = getelementptr inbounds nuw [4 x i8], ptr @_ZL26LeafConstructTableOrdering, i64 %.phi.trans.insert.i
-  %.pre.i = load i32, ptr %.phi.trans.insert9.i, align 4, !tbaa !15
-  %.pre10.i = sext i32 %.pre.i to i64
-  br label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread.i
-
-_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i: ; preds = %2
-  %4 = zext nneg i32 %0 to i64
-  %i.a = getelementptr inbounds nuw [4 x i8], ptr @_ZL26LeafConstructTableOrdering, i64 %4
+  %i.a = getelementptr inbounds nuw [4 x i8], ptr @_ZL26LeafConstructTableOrdering, i64 %.phi.trans.insert.i
   %i.b = load i32, ptr %i.a, align 4, !tbaa !15
-  %i.c = sext i32 %i.b to i64                     ; 3 uses
+  %i.c = sext i32 %i.b to i64                     ; 2 uses
   %i.d = getelementptr inbounds [32 x i8], ptr @_ZL18LeafConstructTable, i64 %i.c ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 4
   %i.f = load i32, ptr %i.e, align 4, !tbaa !18
   %i.g = sext i32 %i.f to i64
   %i.h = add nsw i64 %i.c, -115
-  %i.i = icmp ult i64 %i.h, -50
-  br i1 %i.i, label %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread.i, label %_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit
-
-_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread.i: ; preds = %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i, %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge.i
-  %.pre-phi.i = phi i64 [ %.pre10.i, %._ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread_crit_edge.i ], [ %i.c, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i ]
-  %6 = getelementptr inbounds [32 x i8], ptr @_ZL18LeafConstructTable, i64 %.pre-phi.i
-  br label %_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit
-
-_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit: ; preds = %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread.i
-  %.sroa.3.0.i = phi i64 [ 1, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread.i ], [ %i.g, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i ]
-  %.sroa.0.0.i = phi ptr [ %6, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.thread.i ], [ %5, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i ] ; 2 uses
-  %7 = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.0.i, i64 %.sroa.3.0.i ; 18 uses
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 7 uses
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
+  %i.i = icmp ult i64 %i.h, -50                   ; 2 uses
+  %.sroa.3.0.i = select i1 %i.i, i64 1, i64 %i.g
+  %.sroa.0.0.i.idx = select i1 %i.i, i64 0, i64 8
+  %.sroa.0.0.i = getelementptr inbounds nuw i8, ptr %i.d, i64 %.sroa.0.0.i.idx ; 2 uses
+  %2 = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.0.i, i64 %.sroa.3.0.i ; 18 uses
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 7 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
   br label %bb.a
 
-bb.a:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14, %_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit
-  %.0 = phi ptr [ %.sroa.0.0.i, %_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit ], [ %.2, %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14 ] ; 5 uses
-  %.not3.i.i = icmp eq ptr %.0, %7
+bb.a:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i
+  %.0 = phi ptr [ %.sroa.0.0.i, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i ], [ %.2, %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14 ] ; 5 uses
+  %.not3.i.i = icmp eq ptr %.0, %2
   br i1 %.not3.i.i, label %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.a, %bb.b
@@ -294,13 +269,13 @@ bb.a:                                             ; preds = %_ZN4llvm23SmallVect
 
 bb.b:                                             ; preds = %.lr.ph.i.i
   %i.m = getelementptr inbounds nuw i8, ptr %.064.i.i, i64 4 ; 2 uses
-  %.not.i.i = icmp eq ptr %i.m, %7
+  %.not.i.i = icmp eq ptr %i.m, %2
   br i1 %.not.i.i, label %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, label %.lr.ph.i.i, !llvm.loop !0
 
 "_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit.i": ; preds = %.lr.ph.i.i
-  %i.n = icmp eq ptr %.064.i.i, %7
+  %i.n = icmp eq ptr %.064.i.i, %2
   %i.o = getelementptr inbounds nuw i8, ptr %.064.i.i, i64 4 ; 2 uses
-  %.not3.i18.i = icmp eq ptr %i.o, %7
+  %.not3.i18.i = icmp eq ptr %i.o, %2
   %or.cond.i = select i1 %i.n, i1 true, i1 %.not3.i18.i
   br i1 %or.cond.i, label %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, label %.lr.ph.i19.i
 
@@ -313,11 +288,11 @@ bb.b:                                             ; preds = %.lr.ph.i.i
 
 bb.c:                                             ; preds = %.lr.ph.i19.i
   %i.s = getelementptr inbounds nuw i8, ptr %.064.i20.i, i64 4 ; 2 uses
-  %.not.i21.i = icmp eq ptr %i.s, %7
+  %.not.i21.i = icmp eq ptr %i.s, %2
   br i1 %.not.i21.i, label %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, label %.lr.ph.i19.i, !llvm.loop !0
 
 "_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i": ; preds = %.lr.ph.i19.i
-  %i.t = icmp eq ptr %.064.i20.i, %7
+  %i.t = icmp eq ptr %.064.i20.i, %2
   br i1 %i.t, label %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, label %.preheader.i
 
 .preheader.i:                                     ; preds = %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i", %bb.d
@@ -329,20 +304,20 @@ bb.c:                                             ; preds = %.lr.ph.i19.i
 
 bb.d:                                             ; preds = %.preheader.i
   %i.w = getelementptr inbounds nuw i8, ptr %.044.i, i64 4 ; 3 uses
-  %.not.i = icmp eq ptr %i.w, %7
+  %.not.i = icmp eq ptr %i.w, %2
   br i1 %.not.i, label %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, label %.preheader.i, !llvm.loop !1
 
 _ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit: ; preds = %bb.b, %bb.c, %.preheader.i, %bb.d, %bb.a, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit.i", %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i"
-  %.pn39.i = phi ptr [ %7, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit.i" ], [ %7, %bb.c ], [ %7, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i" ], [ %.064.i.i, %.preheader.i ], [ %7, %bb.a ], [ %.064.i.i, %bb.d ], [ %7, %bb.b ] ; 5 uses
-  %.pn.i = phi ptr [ %7, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit.i" ], [ %7, %bb.c ], [ %7, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i" ], [ %.044.i, %.preheader.i ], [ %7, %bb.a ], [ %i.w, %bb.d ], [ %7, %bb.b ] ; 4 uses
+  %.pn39.i = phi ptr [ %2, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit.i" ], [ %2, %bb.c ], [ %2, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i" ], [ %.064.i.i, %.preheader.i ], [ %2, %bb.a ], [ %.064.i.i, %bb.d ], [ %2, %bb.b ] ; 5 uses
+  %.pn.i = phi ptr [ %2, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit.i" ], [ %2, %bb.c ], [ %2, %"_ZZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEEENK3$_0clES5_.exit23.i" ], [ %.044.i, %.preheader.i ], [ %2, %bb.a ], [ %i.w, %bb.d ], [ %2, %bb.b ] ; 4 uses
   %.not31 = icmp eq ptr %.0, %.pn39.i
   br i1 %.not31, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit
   %.132 = phi ptr [ %i.af, %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit ], [ %.0, %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit ] ; 2 uses
   %i.x = load i32, ptr %.132, align 4, !tbaa !18  ; 2 uses
-  %i.y = load i32, ptr %8, align 8, !tbaa !22     ; 2 uses
-  %i.z = load i32, ptr %9, align 4, !tbaa !23
+  %i.y = load i32, ptr %3, align 8, !tbaa !22     ; 2 uses
+  %i.z = load i32, ptr %4, align 4, !tbaa !23
   %.not.i12 = icmp ult i32 %i.y, %i.z
   br i1 %.not.i12, label %bb.f, label %bb.e, !prof !24
 
@@ -355,9 +330,9 @@ bb.f:                                             ; preds = %.lr.ph
   %i.ab = load ptr, ptr %1, align 8, !tbaa !25
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.ab, i64 %i.aa
   store i32 %i.x, ptr %i.ac, align 1
-  %i.ad = load i32, ptr %8, align 8, !tbaa !22
+  %i.ad = load i32, ptr %3, align 8, !tbaa !22
   %i.ae = add i32 %i.ad, 1
-  store i32 %i.ae, ptr %8, align 8, !tbaa !22
+  store i32 %i.ae, ptr %3, align 8, !tbaa !22
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit
 
 _ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit: ; preds = %bb.e, %bb.f
@@ -376,8 +351,8 @@ bb.g:                                             ; preds = %._crit_edge
   %i.aj = sub i64 %i.ah, %i.ai
   %i.ak = ashr exact i64 %i.aj, 2
   %i.al = tail call noundef i32 @_ZN4llvm3omp20getCompoundConstructENS_8ArrayRefINS0_9DirectiveEEE(ptr %.pn39.i, i64 %i.ak) ; 2 uses
-  %i.am = load i32, ptr %8, align 8, !tbaa !22    ; 2 uses
-  %i.an = load i32, ptr %9, align 4, !tbaa !23
+  %i.am = load i32, ptr %3, align 8, !tbaa !22    ; 2 uses
+  %i.an = load i32, ptr %4, align 4, !tbaa !23
   %.not.i13 = icmp ult i32 %i.am, %i.an
   br i1 %.not.i13, label %bb.i, label %bb.h, !prof !24
 
@@ -390,19 +365,19 @@ bb.i:                                             ; preds = %bb.g
   %i.ap = load ptr, ptr %1, align 8, !tbaa !25
   %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.ap, i64 %i.ao
   store i32 %i.al, ptr %i.aq, align 1
-  %i.ar = load i32, ptr %8, align 8, !tbaa !22
+  %i.ar = load i32, ptr %3, align 8, !tbaa !22
   %i.as = add i32 %i.ar, 1
-  store i32 %i.as, ptr %8, align 8, !tbaa !22
+  store i32 %i.as, ptr %3, align 8, !tbaa !22
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14
 
 _ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14: ; preds = %bb.i, %bb.h, %._crit_edge
   %.2 = phi ptr [ %.1.lcssa, %._crit_edge ], [ %.pn.i, %bb.h ], [ %.pn.i, %bb.i ] ; 2 uses
-  %.not9 = icmp eq ptr %.2, %7
+  %.not9 = icmp eq ptr %.2, %2
   br i1 %.not9, label %bb.j, label %bb.a, !llvm.loop !59
 
 bb.j:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_3omp9DirectiveELb1EE9push_backES2_.exit14
   %i.at = load ptr, ptr %1, align 8, !tbaa !25
-  %i.au = load i32, ptr %8, align 8, !tbaa !22
+  %i.au = load i32, ptr %3, align 8, !tbaa !22
   %i.av = zext i32 %i.au to i64
   %.fca.0.insert = insertvalue { ptr, i64 } poison, ptr %i.at, 0
   %.fca.1.insert = insertvalue { ptr, i64 } %.fca.0.insert, i64 %i.av, 1
@@ -780,8 +755,8 @@ _ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit: ;
   %spec.select = select i1 %i.z, i1 %.pn.i, i1 false
   br label %_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit.thread
 
-_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit.thread: ; preds = %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, %bb.a, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i
-  %.0 = phi i1 [ false, %bb.a ], [ false, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i ], [ %spec.select, %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit ]
+_ZN4llvm3omp23getLeafConstructsOrSelfENS0_9DirectiveE.exit.thread: ; preds = %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i, %bb.a
+  %.0 = phi i1 [ false, %_ZN4llvm3omp17getLeafConstructsENS0_9DirectiveE.exit.i ], [ false, %bb.a ], [ %spec.select, %_ZL22getFirstCompositeRangeN4llvm14iterator_rangeIPKNS_3omp9DirectiveEEE.exit ]
   ret i1 %.0
 }
 

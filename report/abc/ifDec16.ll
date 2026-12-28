@@ -205,21 +205,17 @@ middle.block:                                     ; preds = %vector.body
   br label %If_CluCopy.exit
 
 If_CluCopy.exit:                                  ; preds = %.lr.ph.preheader.i, %._crit_edge
-  %i.t = load i8, ptr %2, align 1, !tbaa !78      ; 3 uses
+  %i.t = load i8, ptr %2, align 1, !tbaa !78      ; 2 uses
   %i.u = icmp sgt i8 %i.t, 0
-  br i1 %i.u, label %.lr.ph.i24, label %If_CluCopy.exit.If_CluMoveGroupToMsb.exit_crit_edge
-
-If_CluCopy.exit.If_CluMoveGroupToMsb.exit_crit_edge: ; preds = %If_CluCopy.exit
-  %.pre30 = sext i8 %i.t to i32
-  br label %If_CluMoveGroupToMsb.exit
+  %.pre30 = sext i8 %i.t to i32                   ; 2 uses
+  br i1 %i.u, label %.lr.ph.i24, label %If_CluMoveGroupToMsb.exit
 
 .lr.ph.i24:                                       ; preds = %If_CluCopy.exit
-  %3 = zext nneg i8 %i.t to i32
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 2
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph.i24
-  %i.w = phi i32 [ %3, %.lr.ph.i24 ], [ %i.ag, %bb.b ]
+  %i.w = phi i32 [ %.pre30, %.lr.ph.i24 ], [ %i.ag, %bb.b ]
   %.012.i = phi i32 [ 0, %.lr.ph.i24 ], [ %i.ae, %bb.b ] ; 2 uses
   %i.x = xor i32 %.012.i, -1                      ; 2 uses
   %i.y = add nsw i32 %i.w, %i.x
@@ -235,8 +231,8 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.i24
   %i.ah = icmp slt i32 %i.ae, %i.ag
   br i1 %i.ah, label %bb.b, label %If_CluMoveGroupToMsb.exit, !llvm.loop !13
 
-If_CluMoveGroupToMsb.exit:                        ; preds = %bb.b, %If_CluCopy.exit.If_CluMoveGroupToMsb.exit_crit_edge
-  %.pre-phi31 = phi i32 [ %.pre30, %If_CluCopy.exit.If_CluMoveGroupToMsb.exit_crit_edge ], [ %i.ag, %bb.b ]
+If_CluMoveGroupToMsb.exit:                        ; preds = %bb.b, %If_CluCopy.exit
+  %.pre-phi31 = phi i32 [ %.pre30, %If_CluCopy.exit ], [ %i.ag, %bb.b ]
   %i.ai = call i32 @If_CluCountCofs(ptr noundef nonnull %i.a, i32 noundef %1, i32 noundef %.pre-phi31, i32 noundef 0, ptr noundef null) ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 1
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !79

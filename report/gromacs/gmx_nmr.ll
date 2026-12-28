@@ -205,19 +205,12 @@ bb.a:
   %fwrite25 = tail call i64 @fwrite(ptr nonnull @.str.63, i64 26, i64 1, ptr %i.d) #24 ; 0 uses
   %i.e = icmp sgt i32 %0, 0                       ; 2 uses
   %or.cond39 = and i1 %.not, %i.e
-  br i1 %or.cond39, label %.preheader.preheader, label %..loopexit_crit_edge
+  %.pre = sext i32 %0 to i64                      ; 3 uses
+  br i1 %or.cond39, label %.preheader, label %.loopexit
 
-..loopexit_crit_edge:                             ; preds = %bb.a
-  %.pre = sext i32 %0 to i64
-  br label %.loopexit
-
-.preheader.preheader:                             ; preds = %bb.a
-  %4 = zext nneg i32 %0 to i64                    ; 2 uses
-  br label %.preheader
-
-.preheader:                                       ; preds = %.preheader.backedge, %.preheader.preheader
-  %indvars.iv = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next, %.preheader.backedge ] ; 2 uses
-  %.02135 = phi i32 [ 0, %.preheader.preheader ], [ %.02135.be, %.preheader.backedge ] ; 2 uses
+.preheader:                                       ; preds = %bb.a, %.preheader.backedge
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.preheader.backedge ], [ 0, %bb.a ] ; 2 uses
+  %.02135 = phi i32 [ %.02135.be, %.preheader.backedge ], [ 0, %bb.a ] ; 2 uses
   %i.f = load ptr, ptr @stderr, align 8, !tbaa !36
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.g = getelementptr inbounds nuw [32 x i8], ptr %1, i64 %indvars.iv
@@ -226,8 +219,8 @@ bb.a:
   %i.j = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.f, ptr noundef nonnull @.str.121, i32 noundef %i.i, ptr noundef %i.h) #23 ; 0 uses
   %i.k = add nuw nsw i32 %.02135, 1
   %i.l = icmp samesign ult i32 %.02135, 3
-  %5 = icmp samesign ult i64 %indvars.iv.next, %4
-  %i.m = and i1 %i.l, %5
+  %4 = icmp slt i64 %indvars.iv.next, %.pre
+  %i.m = and i1 %i.l, %4
   br i1 %i.m, label %.preheader.backedge, label %bb.b
 
 .preheader.backedge:                              ; preds = %.preheader, %bb.b
@@ -240,9 +233,8 @@ bb.b:                                             ; preds = %.preheader
   %i.o = icmp sgt i32 %0, %i.i
   br i1 %i.o, label %.preheader.backedge, label %.loopexit
 
-.loopexit:                                        ; preds = %bb.b, %..loopexit_crit_edge
-  %.pre-phi = phi i64 [ %.pre, %..loopexit_crit_edge ], [ %4, %bb.b ] ; 2 uses
-  %i.p = tail call noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.122, ptr noundef nonnull @.str.57, i32 noundef 143, i64 noundef range(i64 -715827882, 715827883) %.pre-phi, i64 noundef 1) ; 7 uses
+.loopexit:                                        ; preds = %bb.b, %bb.a
+  %i.p = tail call noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.122, ptr noundef nonnull @.str.57, i32 noundef 143, i64 noundef range(i64 -715827882, 715827883) %.pre, i64 noundef 1) ; 7 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.i, %.loopexit
@@ -286,7 +278,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   br i1 %.not28, label %bb.j, label %bb.c, !llvm.loop !338
 
 bb.j:                                             ; preds = %bb.i
-  %i.x = call noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.123, ptr noundef nonnull @.str.57, i32 noundef 156, i64 noundef range(i64 -2147483648, 2147483648) %.pre-phi, i64 noundef 4) ; 6 uses
+  %i.x = call noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.123, ptr noundef nonnull @.str.57, i32 noundef 156, i64 noundef range(i64 -2147483648, 2147483648) %.pre, i64 noundef 4) ; 6 uses
   store i32 0, ptr %2, align 4, !tbaa !10
   br i1 %i.e, label %.lr.ph.preheader, label %._crit_edge
 

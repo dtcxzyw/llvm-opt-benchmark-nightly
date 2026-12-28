@@ -205,10 +205,10 @@ bb.e:                                             ; preds = %.lr.ph.epil.prehead
 
 .lr.ph80:                                         ; preds = %._crit_edge
   %.not6772 = icmp slt i32 %4, 0
+  %7 = sext i32 %4 to i64                         ; 3 uses
   br i1 %.not6772, label %.lr.ph80.split.us.preheader, label %.lr.ph80.split.preheader
 
 .lr.ph80.split.preheader:                         ; preds = %.lr.ph80
-  %7 = zext nneg i32 %4 to i64                    ; 2 uses
   %i.aa = add nuw i32 %4, 1
   %i.ab = zext nneg i32 %i.y to i64
   %wide.trip.count91 = zext i32 %i.aa to i64
@@ -216,8 +216,7 @@ bb.e:                                             ; preds = %.lr.ph.epil.prehead
   br label %.lr.ph80.split
 
 .lr.ph80.split.us.preheader:                      ; preds = %.lr.ph80
-  %8 = sext i32 %4 to i64
-  %invariant.gep109 = getelementptr [4 x i8], ptr %.val, i64 %8 ; 2 uses
+  %invariant.gep109 = getelementptr [4 x i8], ptr %.val, i64 %7 ; 2 uses
   %min.iters.check = icmp ult i32 %2, 8
   br i1 %min.iters.check, label %.lr.ph80.split.us.preheader113, label %vector.ph
 

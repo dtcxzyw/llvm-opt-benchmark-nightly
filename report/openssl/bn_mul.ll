@@ -200,17 +200,17 @@ bb.w:                                             ; preds = %bb.v
 ; Function Attrs: nounwind uwtable
 define void @bn_mul_low_recursive(ptr noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, ptr noundef %4) local_unnamed_addr #0 {
 bb.a:
-  %i.a = sdiv i32 %3, 2                           ; 11 uses
+  %i.a = sdiv i32 %3, 2                           ; 10 uses
   tail call void @bn_mul_recursive(ptr noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef %i.a, i32 noundef 0, i32 noundef 0, ptr noundef %4)
   %i.b = icmp sgt i32 %3, 63
+  %5 = sext i32 %i.a to i64                       ; 6 uses
+  %6 = getelementptr inbounds [8 x i8], ptr %2, i64 %5 ; 2 uses
   br i1 %i.b, label %bb.b, label %common.ret
 
 common.ret56:                                     ; preds = %bb.b, %common.ret
   ret void
 
 bb.b:                                             ; preds = %bb.a
-  %5 = zext nneg i32 %i.a to i64                  ; 3 uses
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %5
   %i.c = zext nneg i32 %3 to i64
   %i.d = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.c ; 2 uses
   tail call void @bn_mul_low_recursive(ptr noundef %4, ptr noundef %1, ptr noundef %6, i32 noundef %i.a, ptr noundef nonnull %i.d)
@@ -222,13 +222,11 @@ bb.b:                                             ; preds = %bb.a
   br label %common.ret56
 
 common.ret:                                       ; preds = %bb.a
-  %7 = sext i32 %i.a to i64                       ; 4 uses
-  %8 = getelementptr inbounds [8 x i8], ptr %2, i64 %7
-  tail call void @bn_mul_low_normal(ptr noundef %4, ptr noundef %1, ptr noundef %8, i32 noundef %i.a)
-  %i.i = getelementptr inbounds [8 x i8], ptr %4, i64 %7 ; 2 uses
-  %i.j = getelementptr inbounds [8 x i8], ptr %1, i64 %7
+  tail call void @bn_mul_low_normal(ptr noundef %4, ptr noundef %1, ptr noundef %6, i32 noundef %i.a)
+  %i.i = getelementptr inbounds [8 x i8], ptr %4, i64 %5 ; 2 uses
+  %i.j = getelementptr inbounds [8 x i8], ptr %1, i64 %5
   tail call void @bn_mul_low_normal(ptr noundef %i.i, ptr noundef %i.j, ptr noundef %2, i32 noundef %i.a)
-  %i.k = getelementptr inbounds [8 x i8], ptr %0, i64 %7 ; 4 uses
+  %i.k = getelementptr inbounds [8 x i8], ptr %0, i64 %5 ; 4 uses
   %i.l = tail call i64 @bn_add_words(ptr noundef %i.k, ptr noundef %i.k, ptr noundef %4, i32 noundef %i.a) #4 ; 0 uses
   %i.m = tail call i64 @bn_add_words(ptr noundef %i.k, ptr noundef %i.k, ptr noundef %i.i, i32 noundef %i.a) #4 ; 0 uses
   br label %common.ret56

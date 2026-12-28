@@ -205,22 +205,21 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c, %bb.d
-  %.036 = phi i32 [ 0, %bb.c ], [ %i.l, %bb.d ], [ %1, %bb.f ], [ 0, %bb.e ] ; 4 uses
+  %.036 = phi i32 [ 0, %bb.c ], [ %i.l, %bb.d ], [ %1, %bb.f ], [ 0, %bb.e ] ; 3 uses
   %i.o = tail call noundef zeroext i1 @_ZN6duckdb20DecimalCastOperation8FinalizeINS_15DecimalCastDataINS_9hugeint_tEEELb1EEEbRT_(ptr noundef nonnull align 8 dereferenceable(40) %0)
   br i1 %i.o, label %bb.h, label %.loopexit
 
 bb.h:                                             ; preds = %bb.g
   %i.p = icmp slt i32 %.036, 0
+  %8 = sext i32 %.036 to i64                      ; 2 uses
   br i1 %i.p, label %.preheader, label %.preheader45
 
 .preheader45:                                     ; preds = %bb.h
-  %8 = zext nneg i32 %.036 to i64
   %.not46 = icmp eq i32 %.036, 0
   br i1 %.not46, label %.loopexit, label %.lr.ph
 
 .preheader:                                       ; preds = %bb.h
-  %9 = sext i32 %.036 to i64
-  %i.q = sub nsw i64 0, %9
+  %i.q = sub nsw i64 0, %8
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
   br label %bb.i
 
@@ -623,22 +622,21 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c, %bb.d
-  %.036 = phi i32 [ 0, %bb.c ], [ %i.l, %bb.d ], [ %1, %bb.f ], [ 0, %bb.e ] ; 4 uses
+  %.036 = phi i32 [ 0, %bb.c ], [ %i.l, %bb.d ], [ %1, %bb.f ], [ 0, %bb.e ] ; 3 uses
   %i.o = tail call noundef zeroext i1 @_ZN6duckdb20DecimalCastOperation8FinalizeINS_15DecimalCastDataINS_9hugeint_tEEELb0EEEbRT_(ptr noundef nonnull align 8 dereferenceable(40) %0)
   br i1 %i.o, label %bb.h, label %.loopexit
 
 bb.h:                                             ; preds = %bb.g
   %i.p = icmp slt i32 %.036, 0
+  %8 = sext i32 %.036 to i64                      ; 2 uses
   br i1 %i.p, label %.preheader, label %.preheader45
 
 .preheader45:                                     ; preds = %bb.h
-  %8 = zext nneg i32 %.036 to i64
   %.not46 = icmp eq i32 %.036, 0
   br i1 %.not46, label %.loopexit, label %.lr.ph
 
 .preheader:                                       ; preds = %bb.h
-  %9 = sext i32 %.036 to i64
-  %i.q = sub nsw i64 0, %9
+  %i.q = sub nsw i64 0, %8
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
   br label %bb.i
 

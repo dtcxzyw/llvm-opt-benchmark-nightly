@@ -51,16 +51,16 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %.not = icmp slt i32 %4, %i.e
   %i.f = icmp slt i32 %3, 65547                   ; 2 uses
   %i.g = ptrtoint ptr %1 to i64                   ; 12 uses
+  %6 = sext i32 %3 to i64
+  %7 = getelementptr i8, ptr %1, i64 %6           ; 14 uses
+  %8 = getelementptr i8, ptr %7, i64 -12          ; 20 uses
+  %9 = getelementptr i8, ptr %7, i64 -5           ; 4 uses
   br i1 %.not, label %bb.bh, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   br i1 %i.f, label %bb.e, label %bb.ag
 
 bb.e:                                             ; preds = %bb.d
-  %6 = sext i32 %3 to i64
-  %7 = getelementptr i8, ptr %1, i64 %6           ; 5 uses
-  %8 = getelementptr i8, ptr %7, i64 -12          ; 4 uses
-  %9 = getelementptr i8, ptr %7, i64 -5
   br i1 %i.a, label %LZ4_compress_generic.exit224, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -451,10 +451,6 @@ bb.af:                                            ; preds = %bb.ae, %._crit_edge
   br label %LZ4_compress_generic.exit224
 
 bb.ag:                                            ; preds = %bb.d
-  %10 = zext nneg i32 %3 to i64
-  %11 = getelementptr i8, ptr %1, i64 %10         ; 5 uses
-  %12 = getelementptr i8, ptr %11, i64 -12        ; 6 uses
-  %13 = getelementptr i8, ptr %11, i64 -5
   br i1 %i.a, label %LZ4_compress_generic.exit224, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
@@ -467,12 +463,12 @@ bb.ah:                                            ; preds = %bb.ag
   %i.fg = or disjoint i32 %i.ff, 1
   %i.fh = and i32 %spec.store.select, 67108863
   %i.fi = getelementptr i8, ptr %1, i64 2         ; 2 uses
-  %.not.i110569603 = icmp ugt ptr %i.fi, %12
+  %.not.i110569603 = icmp ugt ptr %i.fi, %8
   br i1 %.not.i110569603, label %.thread410, label %.lr.ph.lr.ph, !prof !18
 
 .lr.ph.lr.ph:                                     ; preds = %bb.ah
-  %i.fj = getelementptr i8, ptr %11, i64 -8
-  %i.fk = getelementptr i8, ptr %11, i64 -6
+  %i.fj = getelementptr i8, ptr %7, i64 -8
+  %i.fk = getelementptr i8, ptr %7, i64 -6
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.lr.ph, %bb.bd
@@ -515,7 +511,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.fy = getelementptr i8, ptr %i.fo, i64 %i.fx  ; 2 uses
   %i.fz = add i32 %i.fn, 1
   %i.ga = lshr i32 %i.fn, 6
-  %.not.i110 = icmp ugt ptr %i.fy, %12
+  %.not.i110 = icmp ugt ptr %i.fy, %8
   br i1 %.not.i110, label %.thread410, label %bb.ai, !prof !19
 
 .preheader528:                                    ; preds = %bb.aj
@@ -627,7 +623,7 @@ LZ4_wildCopy.exit279:                             ; preds = %bb.ao, %bb.bc
   %i.hs = getelementptr i8, ptr %.4264.i145, i64 2 ; 3 uses
   %i.ht = getelementptr i8, ptr %.2283.i142, i64 4 ; 4 uses
   %i.hu = getelementptr i8, ptr %.3242.i147, i64 4 ; 2 uses
-  %i.hv = icmp ult ptr %i.ht, %12
+  %i.hv = icmp ult ptr %i.ht, %8
   br i1 %i.hv, label %.lr.ph590, label %._crit_edge591, !prof !15
 
 .lr.ph590:                                        ; preds = %LZ4_wildCopy.exit279, %bb.ap
@@ -649,7 +645,7 @@ LZ4_wildCopy.exit279:                             ; preds = %bb.ao, %bb.bc
 bb.ap:                                            ; preds = %.lr.ph590
   %i.ib = getelementptr i8, ptr %.036.i287588, i64 8 ; 3 uses
   %i.ic = getelementptr i8, ptr %.033.i288589, i64 8 ; 2 uses
-  %i.id = icmp ult ptr %i.ib, %12
+  %i.id = icmp ult ptr %i.ib, %8
   br i1 %i.id, label %.lr.ph590, label %._crit_edge591, !prof !17
 
 ._crit_edge591:                                   ; preds = %bb.ap, %LZ4_wildCopy.exit279
@@ -689,7 +685,7 @@ bb.au:                                            ; preds = %bb.at
 bb.av:                                            ; preds = %bb.au, %bb.at, %bb.as
   %.339.i292 = phi ptr [ %i.ik, %bb.au ], [ %.238.i290, %bb.at ], [ %.238.i290, %bb.as ] ; 4 uses
   %.3.i293 = phi ptr [ %i.il, %bb.au ], [ %.235.i291, %bb.at ], [ %.235.i291, %bb.as ]
-  %i.im = icmp ult ptr %.339.i292, %13
+  %i.im = icmp ult ptr %.339.i292, %9
   br i1 %i.im, label %bb.aw, label %LZ4_count.exit303
 
 bb.aw:                                            ; preds = %bb.av
@@ -755,7 +751,7 @@ bb.ay:                                            ; preds = %LZ4_count.exit303
 
 bb.az:                                            ; preds = %bb.ay, %._crit_edge598
   %.7267.i149 = phi ptr [ %i.hs, %bb.ay ], [ %i.jm, %._crit_edge598 ] ; 6 uses
-  %i.jp = icmp ugt ptr %i.iv, %12
+  %i.jp = icmp ugt ptr %i.iv, %8
   br i1 %i.jp, label %.thread410, label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az
@@ -796,13 +792,13 @@ bb.bc:                                            ; preds = %bb.bb
 
 bb.bd:                                            ; preds = %bb.ba, %bb.bb
   %i.ki = getelementptr i8, ptr %i.iv, i64 2      ; 2 uses
-  %.not.i110569 = icmp ugt ptr %i.ki, %12
+  %.not.i110569 = icmp ugt ptr %i.ki, %8
   br i1 %.not.i110569, label %.thread410, label %.lr.ph, !prof !20
 
 .thread410:                                       ; preds = %bb.bd, %.critedge.i159.backedge, %bb.az, %bb.ah
   %.2270.i121.ph = phi ptr [ %.0268.i99604, %.critedge.i159.backedge ], [ %i.iv, %bb.az ], [ %1, %bb.ah ], [ %i.iv, %bb.bd ] ; 2 uses
   %.8.i122.ph = phi ptr [ %.0260.i100605, %.critedge.i159.backedge ], [ %.7267.i149, %bb.az ], [ %2, %bb.ah ], [ %.7267.i149, %bb.bd ] ; 5 uses
-  %i.kj = ptrtoint ptr %11 to i64                 ; 2 uses
+  %i.kj = ptrtoint ptr %7 to i64                  ; 2 uses
   %i.kk = ptrtoint ptr %.2270.i121.ph to i64      ; 2 uses
   %i.kl = sub i64 %i.kj, %i.kk                    ; 5 uses
   %i.km = icmp ugt i64 %i.kl, 14
@@ -857,10 +853,6 @@ bb.bh:                                            ; preds = %bb.c
   br i1 %i.f, label %bb.bi, label %bb.cn
 
 bb.bi:                                            ; preds = %bb.bh
-  %14 = sext i32 %3 to i64
-  %15 = getelementptr i8, ptr %1, i64 %14         ; 5 uses
-  %16 = getelementptr i8, ptr %15, i64 -12        ; 4 uses
-  %17 = getelementptr i8, ptr %15, i64 -5
   br i1 %i.a, label %LZ4_compress_generic.exit224, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
@@ -875,8 +867,8 @@ bb.bk:                                            ; preds = %bb.bj
   %i.li = getelementptr [2 x i8], ptr %0, i64 %i.lh
   store i16 0, ptr %i.li, align 2
   %i.lj = shl i32 %spec.store.select, 6
-  %i.lk = getelementptr i8, ptr %15, i64 -8
-  %i.ll = getelementptr i8, ptr %15, i64 -6
+  %i.lk = getelementptr i8, ptr %7, i64 -8
+  %i.ll = getelementptr i8, ptr %7, i64 -6
   br label %bb.bl
 
 .loopexit:                                        ; preds = %bb.cg, %bb.ch
@@ -896,7 +888,7 @@ bb.bm:                                            ; preds = %bb.bn, %bb.bl
   %.0235.i45 = phi i32 [ %i.lj, %bb.bl ], [ %i.lp, %bb.bn ] ; 2 uses
   %i.lm = zext nneg i32 %.0236.i44 to i64
   %i.ln = getelementptr i8, ptr %.0237.i43, i64 %i.lm ; 3 uses
-  %.not.i46 = icmp ugt ptr %i.ln, %16
+  %.not.i46 = icmp ugt ptr %i.ln, %8
   br i1 %.not.i46, label %.thread459, label %bb.bn, !prof !13
 
 bb.bn:                                            ; preds = %bb.bm
@@ -1038,7 +1030,7 @@ LZ4_wildCopy.exit282:                             ; preds = %bb.bt, %bb.ci
   %i.nu = getelementptr i8, ptr %.4264.i81, i64 2 ; 3 uses
   %i.nv = getelementptr i8, ptr %.2283.i78, i64 4 ; 4 uses
   %i.nw = getelementptr i8, ptr %.3242.i83, i64 4 ; 2 uses
-  %i.nx = icmp ult ptr %i.nv, %16
+  %i.nx = icmp ult ptr %i.nv, %8
   br i1 %i.nx, label %.lr.ph727, label %._crit_edge728, !prof !15
 
 .lr.ph727:                                        ; preds = %LZ4_wildCopy.exit282, %bb.bu
@@ -1060,7 +1052,7 @@ LZ4_wildCopy.exit282:                             ; preds = %bb.bt, %bb.ci
 bb.bu:                                            ; preds = %.lr.ph727
   %i.od = getelementptr i8, ptr %.036.i304725, i64 8 ; 3 uses
   %i.oe = getelementptr i8, ptr %.033.i305726, i64 8 ; 2 uses
-  %i.of = icmp ult ptr %i.od, %16
+  %i.of = icmp ult ptr %i.od, %8
   br i1 %i.of, label %.lr.ph727, label %._crit_edge728, !prof !17
 
 ._crit_edge728:                                   ; preds = %bb.bu, %LZ4_wildCopy.exit282
@@ -1100,7 +1092,7 @@ bb.bz:                                            ; preds = %bb.by
 bb.ca:                                            ; preds = %bb.bz, %bb.by, %bb.bx
   %.339.i309 = phi ptr [ %i.om, %bb.bz ], [ %.238.i307, %bb.by ], [ %.238.i307, %bb.bx ] ; 4 uses
   %.3.i310 = phi ptr [ %i.on, %bb.bz ], [ %.235.i308, %bb.by ], [ %.235.i308, %bb.bx ]
-  %i.oo = icmp ult ptr %.339.i309, %17
+  %i.oo = icmp ult ptr %.339.i309, %9
   br i1 %i.oo, label %bb.cb, label %LZ4_count.exit320
 
 bb.cb:                                            ; preds = %bb.ca
@@ -1174,7 +1166,7 @@ bb.ce:                                            ; preds = %bb.cc
 
 bb.cf:                                            ; preds = %bb.ce, %._crit_edge735
   %.7267.i85.ph = phi ptr [ %i.nu, %bb.ce ], [ %i.pt, %._crit_edge735 ] ; 5 uses
-  %i.pw = icmp ugt ptr %i.ox, %16
+  %i.pw = icmp ugt ptr %i.ox, %8
   br i1 %i.pw, label %.thread459, label %bb.cg
 
 bb.cg:                                            ; preds = %bb.cf
@@ -1218,7 +1210,7 @@ bb.ci:                                            ; preds = %bb.ch
 .thread459:                                       ; preds = %bb.bm, %bb.cf, %bb.bj
   %.3271.i62 = phi ptr [ %1, %bb.bj ], [ %i.ox, %bb.cf ], [ %.0268.i35, %bb.bm ] ; 2 uses
   %.9.i63 = phi ptr [ %2, %bb.bj ], [ %.7267.i85.ph, %bb.cf ], [ %.0260.i36, %bb.bm ] ; 6 uses
-  %i.qr = ptrtoint ptr %15 to i64                 ; 2 uses
+  %i.qr = ptrtoint ptr %7 to i64                  ; 2 uses
   %i.qs = ptrtoint ptr %.3271.i62 to i64          ; 2 uses
   %i.qt = sub i64 %i.qr, %i.qs                    ; 7 uses
   %i.qu = ptrtoint ptr %.9.i63 to i64
@@ -1280,10 +1272,6 @@ bb.cm:                                            ; preds = %bb.cl, %._crit_edge
   br label %LZ4_compress_generic.exit224
 
 bb.cn:                                            ; preds = %bb.bh
-  %18 = zext nneg i32 %3 to i64
-  %19 = getelementptr i8, ptr %1, i64 %18         ; 5 uses
-  %20 = getelementptr i8, ptr %19, i64 -12        ; 6 uses
-  %21 = getelementptr i8, ptr %19, i64 -5
   br i1 %i.a, label %LZ4_compress_generic.exit224, label %bb.co
 
 bb.co:                                            ; preds = %bb.cn
@@ -1296,12 +1284,12 @@ bb.co:                                            ; preds = %bb.cn
   %i.rw = or disjoint i32 %i.rv, 1
   %i.rx = and i32 %spec.store.select, 67108863
   %i.ry = getelementptr i8, ptr %1, i64 2         ; 2 uses
-  %.not.i655694 = icmp ugt ptr %i.ry, %20
+  %.not.i655694 = icmp ugt ptr %i.ry, %8
   br i1 %.not.i655694, label %.thread471, label %.lr.ph659.lr.ph, !prof !18
 
 .lr.ph659.lr.ph:                                  ; preds = %bb.co
-  %i.rz = getelementptr i8, ptr %19, i64 -8
-  %i.sa = getelementptr i8, ptr %19, i64 -6
+  %i.rz = getelementptr i8, ptr %7, i64 -8
+  %i.sa = getelementptr i8, ptr %7, i64 -6
   br label %.lr.ph659
 
 .lr.ph659:                                        ; preds = %.lr.ph659.lr.ph, %bb.dm
@@ -1344,7 +1332,7 @@ bb.cq:                                            ; preds = %bb.cp
   %i.so = getelementptr i8, ptr %i.se, i64 %i.sn  ; 2 uses
   %i.sp = add i32 %i.sd, 1
   %i.sq = lshr i32 %i.sd, 6
-  %.not.i = icmp ugt ptr %i.so, %20
+  %.not.i = icmp ugt ptr %i.so, %8
   br i1 %.not.i, label %.thread471, label %bb.cp, !prof !19
 
 .preheader523:                                    ; preds = %bb.cq
@@ -1465,7 +1453,7 @@ LZ4_wildCopy.exit285:                             ; preds = %bb.cw, %bb.dl
   %i.uo = getelementptr i8, ptr %.4264.i, i64 2   ; 3 uses
   %i.up = getelementptr i8, ptr %.2283.i, i64 4   ; 4 uses
   %i.uq = getelementptr i8, ptr %.3242.i, i64 4   ; 2 uses
-  %i.ur = icmp ult ptr %i.up, %20
+  %i.ur = icmp ult ptr %i.up, %8
   br i1 %i.ur, label %.lr.ph681, label %._crit_edge682, !prof !15
 
 .lr.ph681:                                        ; preds = %LZ4_wildCopy.exit285, %bb.cx
@@ -1487,7 +1475,7 @@ LZ4_wildCopy.exit285:                             ; preds = %bb.cw, %bb.dl
 bb.cx:                                            ; preds = %.lr.ph681
   %i.ux = getelementptr i8, ptr %.036.i321679, i64 8 ; 3 uses
   %i.uy = getelementptr i8, ptr %.033.i322680, i64 8 ; 2 uses
-  %i.uz = icmp ult ptr %i.ux, %20
+  %i.uz = icmp ult ptr %i.ux, %8
   br i1 %i.uz, label %.lr.ph681, label %._crit_edge682, !prof !17
 
 ._crit_edge682:                                   ; preds = %bb.cx, %LZ4_wildCopy.exit285
@@ -1527,7 +1515,7 @@ bb.dc:                                            ; preds = %bb.db
 bb.dd:                                            ; preds = %bb.dc, %bb.db, %bb.da
   %.339.i326 = phi ptr [ %i.vg, %bb.dc ], [ %.238.i324, %bb.db ], [ %.238.i324, %bb.da ] ; 4 uses
   %.3.i327 = phi ptr [ %i.vh, %bb.dc ], [ %.235.i325, %bb.db ], [ %.235.i325, %bb.da ]
-  %i.vi = icmp ult ptr %.339.i326, %21
+  %i.vi = icmp ult ptr %.339.i326, %9
   br i1 %i.vi, label %bb.de, label %LZ4_count.exit337
 
 bb.de:                                            ; preds = %bb.dd
@@ -1601,7 +1589,7 @@ bb.dh:                                            ; preds = %bb.df
 
 bb.di:                                            ; preds = %bb.dh, %._crit_edge689
   %.7267.i.ph = phi ptr [ %i.uo, %bb.dh ], [ %i.wn, %._crit_edge689 ] ; 6 uses
-  %i.wq = icmp ugt ptr %i.vr, %20
+  %i.wq = icmp ugt ptr %i.vr, %8
   br i1 %i.wq, label %.thread471, label %bb.dj
 
 bb.dj:                                            ; preds = %bb.di
@@ -1642,13 +1630,13 @@ bb.dl:                                            ; preds = %bb.dk
 
 bb.dm:                                            ; preds = %bb.dj, %bb.dk
   %i.xj = getelementptr i8, ptr %i.vr, i64 2      ; 2 uses
-  %.not.i655 = icmp ugt ptr %i.xj, %20
+  %.not.i655 = icmp ugt ptr %i.xj, %8
   br i1 %.not.i655, label %.thread471, label %.lr.ph659, !prof !20
 
 .thread471:                                       ; preds = %bb.dm, %.critedge.i.backedge, %bb.di, %bb.co
   %.2270.i.ph = phi ptr [ %.0268.i695, %.critedge.i.backedge ], [ %i.vr, %bb.di ], [ %1, %bb.co ], [ %i.vr, %bb.dm ] ; 2 uses
   %.8.i.ph = phi ptr [ %.0260.i696, %.critedge.i.backedge ], [ %.7267.i.ph, %bb.di ], [ %2, %bb.co ], [ %.7267.i.ph, %bb.dm ] ; 6 uses
-  %i.xk = ptrtoint ptr %19 to i64                 ; 2 uses
+  %i.xk = ptrtoint ptr %7 to i64                  ; 2 uses
   %i.xl = ptrtoint ptr %.2270.i.ph to i64         ; 2 uses
   %i.xm = sub i64 %i.xk, %i.xl                    ; 7 uses
   %i.xn = ptrtoint ptr %.8.i.ph to i64

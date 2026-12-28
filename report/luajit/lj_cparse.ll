@@ -202,18 +202,17 @@ lj_buf_more.exit:                                 ; preds = %bb.f, %bb.g
 
 bb.h:                                             ; preds = %bb.b
   %i.ad = icmp sgt i32 %1, 255
+  %4 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.ad, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %4 = zext nneg i32 %1 to i64
   %i.ae = getelementptr [8 x i8], ptr @ctoknames, i64 %4
   %i.af = getelementptr i8, ptr %i.ae, i64 -2048
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !49
   br label %cp_tok2str.exit
 
 bb.j:                                             ; preds = %bb.h
-  %5 = sext i32 %1 to i64
-  %i.ah = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @lj_char_bits, i64 1), i64 %5
+  %i.ah = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @lj_char_bits, i64 1), i64 %4
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !17
   %i.aj = and i8 %i.ai, 1
   %.not.i = icmp eq i8 %i.aj, 0
@@ -271,18 +270,17 @@ declare hidden ptr @lj_buf_more2(ptr noundef, i32 noundef) local_unnamed_addr #3
 define internal fastcc ptr @cp_tok2str(ptr nofree noundef readonly captures(none) %0, i32 noundef range(i32 1, 0) %1) unnamed_addr #2 {
 bb.a:
   %i.a = icmp sgt i32 %1, 255
+  %2 = sext i32 %1 to i64                         ; 2 uses
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %2 = zext nneg i32 %1 to i64
   %i.b = getelementptr [8 x i8], ptr @ctoknames, i64 %2
   %i.c = getelementptr i8, ptr %i.b, i64 -2048
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !49
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.a
-  %3 = sext i32 %1 to i64
-  %i.e = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @lj_char_bits, i64 1), i64 %3
+  %i.e = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @lj_char_bits, i64 1), i64 %2
   %i.f = load i8, ptr %i.e, align 1, !tbaa !17
   %i.g = and i8 %i.f, 1
   %.not = icmp eq i8 %i.g, 0

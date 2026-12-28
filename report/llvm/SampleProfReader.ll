@@ -204,12 +204,12 @@ bb.h:                                             ; preds = %bb.g
 
 _ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvT_SA_.exit: ; preds = %.lr.ph.i.i, %bb.g
   %i.aa = load ptr, ptr %2, align 8, !tbaa !65    ; 4 uses
-  %i.ab = load i8, ptr %i.aa, align 1, !tbaa !67  ; 3 uses
+  %i.ab = load i8, ptr %i.aa, align 1, !tbaa !67  ; 2 uses
   %i.ac = icmp sgt i8 %i.ab, 64
+  %3 = sext i8 %i.ab to i32                       ; 2 uses
   br i1 %i.ac, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvT_SA_.exit
-  %3 = zext nneg i8 %i.ab to i32
   %i.ad = mul nuw nsw i32 %3, 100
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 1
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !67
@@ -224,8 +224,7 @@ bb.i:                                             ; preds = %_ZSt7reverseIN9__gn
   br label %bb.k
 
 bb.j:                                             ; preds = %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvT_SA_.exit
-  %4 = sext i8 %i.ab to i32
-  %i.ao = mul nsw i32 %4, 10
+  %i.ao = mul nsw i32 %3, 10
   %i.ap = add nsw i32 %i.ao, -480
   %i.aq = getelementptr inbounds nuw i8, ptr %i.aa, i64 2
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !67

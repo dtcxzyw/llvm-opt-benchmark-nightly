@@ -205,7 +205,7 @@ bb.a:
   %i.a = ptrtoaddr ptr %2 to i64                  ; 2 uses
   %i.b = ptrtoaddr ptr %1 to i64                  ; 2 uses
   %i.c = load i32, ptr %3, align 8                ; 4 uses
-  %spec.store.select = tail call i32 @llvm.smin.i32(i32 %i.c, i32 16) ; 23 uses
+  %spec.store.select = tail call i32 @llvm.smin.i32(i32 %i.c, i32 16) ; 21 uses
   %.not21 = icmp sgt i32 %i.c, 15
   br i1 %.not21, label %.preheader20.us.preheader, label %.split
 
@@ -219,10 +219,10 @@ bb.a:
 
 .split:                                           ; preds = %bb.a
   %i.h = icmp sgt i32 %i.c, 0
+  %4 = sext i32 %spec.store.select to i64         ; 7 uses
   br i1 %i.h, label %.preheader20.us28.preheader, label %iter.check
 
 iter.check:                                       ; preds = %.split
-  %4 = sext i32 %spec.store.select to i64         ; 5 uses
   %i.i = sub nsw i64 16, %4                       ; 12 uses
   %i.j = sub nsw i64 15, %4                       ; 2 uses
   %i.k = sub i32 15, %spec.store.select           ; 2 uses
@@ -312,11 +312,10 @@ vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vector
 
 .preheader20.us28.preheader:                      ; preds = %.split
   %i.as = zext nneg i32 %spec.store.select to i64 ; 2 uses
-  %narrow = sub nuw nsw i32 16, %spec.store.select ; 2 uses
-  %5 = zext nneg i32 %narrow to i64               ; 4 uses
+  %5 = sub nuw nsw i64 16, %4                     ; 5 uses
   %xtraiter = and i64 %5, 3                       ; 3 uses
-  %6 = add nsw i32 %spec.store.select, -13
-  %i.at = icmp ult i32 %6, 3
+  %6 = add nsw i64 %4, -13
+  %i.at = icmp ult i64 %6, 3
   br i1 %i.at, label %.epil.preheader, label %.preheader20.us28.preheader.new
 
 .preheader20.us28.preheader.new:                  ; preds = %.preheader20.us28.preheader
@@ -427,7 +426,7 @@ bb.d:                                             ; preds = %bb.d, %..preheader_
 
 .epil.preheader98:                                ; preds = %..preheader_crit_edge.us.preheader.1.unr-lcssa, %..preheader_crit_edge.us.preheader
   %indvars.iv39.1.epil.init = phi i64 [ 15, %..preheader_crit_edge.us.preheader ], [ %indvars.iv.next40.1.1, %..preheader_crit_edge.us.preheader.1.unr-lcssa ]
-  %lcmp.mod102 = trunc i32 %narrow to i1
+  %lcmp.mod102 = trunc i64 %5 to i1
   tail call void @llvm.assume(i1 %lcmp.mod102)
   %i.cn = add nuw nsw i64 %indvars.iv39.1.epil.init, 16 ; 2 uses
   %i.co = trunc nsw i64 %i.cn to i32

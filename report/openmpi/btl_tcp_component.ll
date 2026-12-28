@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.ah, label %.lr.ph104.i, label %._crit_edge105.i
 
 .lr.ph104.i:                                      ; preds = %bb.c, %bb.d
-  %.067102.i = phi i32 [ %.269.i, %bb.d ], [ 0, %bb.c ] ; 6 uses
+  %.067102.i = phi i32 [ %.269.i, %bb.d ], [ 0, %bb.c ] ; 5 uses
   %.070101.i = phi i32 [ %i.as, %bb.d ], [ %i.ag, %bb.c ] ; 2 uses
   %i.ai = tail call i32 @opal_ifindextokindex(i32 noundef %.070101.i) #15, !inline_history !109 ; 3 uses
   %i.aj = icmp sgt i32 %i.ai, 0
@@ -212,32 +212,24 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader.i:                                     ; preds = %.lr.ph104.i
   %i.ak = icmp sgt i32 %.067102.i, 0
-  br i1 %i.ak, label %.lr.ph.preheader.i, label %.preheader..critedge120_crit_edge.i
+  %.pre.i = sext i32 %.067102.i to i64            ; 2 uses
+  br i1 %i.ak, label %.lr.ph.i, label %.critedge120.i
 
-.preheader..critedge120_crit_edge.i:              ; preds = %.preheader.i
-  %.pre.i = sext i32 %.067102.i to i64
-  br label %.critedge120.i
-
-.lr.ph.preheader.i:                               ; preds = %.preheader.i
-  %5 = zext nneg i32 %.067102.i to i64            ; 2 uses
-  br label %.lr.ph.i
-
-.lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 2 uses
+.lr.ph.i:                                         ; preds = %.preheader.i, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i ], [ 0, %.preheader.i ] ; 2 uses
   %i.al = getelementptr inbounds nuw [4 x i8], ptr %calloc.i, i64 %indvars.iv.i
   %i.am = load i32, ptr %i.al, align 4, !tbaa !58
   %i.an = icmp ne i32 %i.am, %i.ai                ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %i.ao = icmp samesign ult i64 %indvars.iv.next.i, %5
+  %i.ao = icmp samesign ult i64 %indvars.iv.next.i, %.pre.i
   %i.ap = select i1 %i.an, i1 %i.ao, i1 false
   br i1 %i.ap, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !110
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i
   br i1 %i.an, label %.critedge120.i, label %bb.d
 
-.critedge120.i:                                   ; preds = %._crit_edge.i, %.preheader..critedge120_crit_edge.i
-  %.pre-phi.i = phi i64 [ %.pre.i, %.preheader..critedge120_crit_edge.i ], [ %5, %._crit_edge.i ]
-  %i.aq = getelementptr inbounds [4 x i8], ptr %calloc.i, i64 %.pre-phi.i
+.critedge120.i:                                   ; preds = %._crit_edge.i, %.preheader.i
+  %i.aq = getelementptr inbounds [4 x i8], ptr %calloc.i, i64 %.pre.i
   store i32 %i.ai, ptr %i.aq, align 4, !tbaa !58
   %i.ar = add nsw i32 %.067102.i, 1
   br label %bb.d

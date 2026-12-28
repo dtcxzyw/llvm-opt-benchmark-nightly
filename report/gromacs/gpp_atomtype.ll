@@ -204,7 +204,7 @@ bb.a:
 
 .lr.ph31:                                         ; preds = %bb.a
   %i.o = icmp sgt i32 %i.m, 0
-  %i.p = inttoptr i64 %.0.val1 to ptr             ; 5 uses
+  %i.p = inttoptr i64 %.0.val1 to ptr             ; 4 uses
   %i.q = mul nsw i32 %2, %i.m
   %i.r = icmp slt i32 %2, 0                       ; 3 uses
   %i.s = zext i32 %2 to i64                       ; 2 uses
@@ -237,21 +237,18 @@ bb.a:
   br i1 %i.ac, label %._crit_edge32.loopexit, label %.preheader.us.us
 
 .preheader.us.us:                                 ; preds = %.lr.ph31.split.us.split.us
-  %i.ad = mul nsw i32 %.fr114, %i.m               ; 2 uses
+  %i.ad = mul nsw i32 %.fr114, %i.m
   %i.ae = icmp sgt i32 %.fr114, -1
   %i.af = zext nneg i32 %.fr114 to i64            ; 2 uses
   %i.ag = icmp sgt i64 %i.l, %i.af
   %i.ah = getelementptr inbounds nuw [192 x i8], ptr %.0.val.0.val, i64 %i.af
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 188
-  br i1 %i.ae, label %.lr.ph14.split.us52.us.split.us.preheader, label %.lr.ph14.split.us52.us.split
+  %5 = sext i32 %i.ad to i64
+  %invariant.gep209 = getelementptr [112 x i8], ptr %i.p, i64 %5 ; 3 uses
+  br i1 %i.ae, label %.lr.ph.us.us.us.preheader, label %.lr.ph14.split.us52.us.split
 
-.lr.ph14.split.us52.us.split.us.preheader:        ; preds = %.preheader.us.us
-  %5 = zext nneg i32 %i.ad to i64
-  %invariant.gep209 = getelementptr inbounds nuw [112 x i8], ptr %i.p, i64 %5
-  br label %.lr.ph.us.us.us.preheader
-
-.lr.ph.us.us.us.preheader:                        ; preds = %bb.d, %.lr.ph14.split.us52.us.split.us.preheader
-  %indvars.iv155 = phi i64 [ 0, %.lr.ph14.split.us52.us.split.us.preheader ], [ %indvars.iv.next156, %bb.d ] ; 3 uses
+.lr.ph.us.us.us.preheader:                        ; preds = %.preheader.us.us, %bb.d
+  %indvars.iv155 = phi i64 [ %indvars.iv.next156, %bb.d ], [ 0, %.preheader.us.us ] ; 3 uses
   %gep210 = getelementptr inbounds nuw [112 x i8], ptr %invariant.gep209, i64 %indvars.iv155
   %i.aj = getelementptr inbounds nuw i8, ptr %gep210, i64 24
   %gep212 = getelementptr [112 x i8], ptr %invariant.gep211, i64 %indvars.iv155
@@ -297,13 +294,11 @@ bb.d:                                             ; preds = %bb.c, %_ZNK22Prepro
   br i1 %i.aw, label %.lr.ph.us.us.us.preheader, label %._crit_edge15.split.us56.us, !llvm.loop !186
 
 .lr.ph14.split.us52.us.split:                     ; preds = %.preheader.us.us
-  %6 = sext i32 %i.ad to i64
-  %invariant.gep205 = getelementptr [112 x i8], ptr %i.p, i64 %6 ; 2 uses
   br i1 %i.r, label %.lr.ph.us.us.preheader, label %.lr.ph.us.us.us93.preheader
 
 .lr.ph.us.us.us93.preheader:                      ; preds = %.lr.ph14.split.us52.us.split, %_ZNK22PreprocessingAtomTypes22atomNumberFromAtomTypeEi.exit57.us.us.us100
   %indvars.iv145 = phi i64 [ %indvars.iv.next146, %_ZNK22PreprocessingAtomTypes22atomNumberFromAtomTypeEi.exit57.us.us.us100 ], [ 0, %.lr.ph14.split.us52.us.split ] ; 3 uses
-  %gep = getelementptr [112 x i8], ptr %invariant.gep205, i64 %indvars.iv145
+  %gep = getelementptr [112 x i8], ptr %invariant.gep209, i64 %indvars.iv145
   %i.ax = getelementptr inbounds nuw i8, ptr %gep, i64 24
   %gep204 = getelementptr [112 x i8], ptr %invariant.gep203, i64 %indvars.iv145
   %i.ay = getelementptr inbounds nuw i8, ptr %gep204, i64 24
@@ -341,7 +336,7 @@ _ZNK22PreprocessingAtomTypes22atomNumberFromAtomTypeEi.exit57.us.us.us100: ; pre
 
 .lr.ph.us.us.preheader:                           ; preds = %.lr.ph14.split.us52.us.split, %._crit_edge.us.us
   %indvars.iv150 = phi i64 [ %indvars.iv.next151, %._crit_edge.us.us ], [ 0, %.lr.ph14.split.us52.us.split ] ; 3 uses
-  %gep206 = getelementptr [112 x i8], ptr %invariant.gep205, i64 %indvars.iv150
+  %gep206 = getelementptr [112 x i8], ptr %invariant.gep209, i64 %indvars.iv150
   %i.bl = getelementptr inbounds nuw i8, ptr %gep206, i64 24
   %gep208 = getelementptr [112 x i8], ptr %invariant.gep207, i64 %indvars.iv150
   %i.bm = getelementptr inbounds nuw i8, ptr %gep208, i64 24

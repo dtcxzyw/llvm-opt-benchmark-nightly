@@ -203,12 +203,12 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.y = load i32, ptr @mp_irq_entries, align 4   ; 6 uses
+  %i.y = load i32, ptr @mp_irq_entries, align 4   ; 5 uses
   %i.z = icmp sgt i32 %i.y, 0
-  br i1 %i.z, label %.lr.ph.preheader, label %._crit_edge.thread
+  %1 = sext i32 %i.y to i64                       ; 2 uses
+  br i1 %i.z, label %.lr.ph, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.c
-  %1 = sext i32 %i.y to i64
   %i.aa = getelementptr [8 x i8], ptr @mp_irqs, i64 %1
   %i.ab = load i64, ptr %0, align 2
   store i64 %i.ab, ptr %i.aa, align 8
@@ -216,17 +216,13 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store i32 %i.ac, ptr @mp_irq_entries, align 4
   br label %.loopexit
 
-.lr.ph.preheader:                                 ; preds = %bb.c
-  %wide.trip.count = zext nneg i32 %i.y to i64
-  br label %.lr.ph
-
 bb.d:                                             ; preds = %.lr.ph
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %1
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !33
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.d
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.d ] ; 2 uses
+.lr.ph:                                           ; preds = %bb.c, %bb.d
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ 0, %bb.c ] ; 2 uses
   %i.ad = getelementptr [8 x i8], ptr @mp_irqs, i64 %indvars.iv
   %i.ae = load i64, ptr %i.ad, align 1
   %i.af = load i64, ptr %0, align 1

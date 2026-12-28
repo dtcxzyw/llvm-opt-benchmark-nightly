@@ -205,15 +205,15 @@ begin_hunk_0
 define hidden ptr @ir_call_proto(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !22   ; 3 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !22   ; 2 uses
   %i.c = icmp slt i32 %i.b, 0
-  %i.d = load ptr, ptr %0, align 8, !tbaa !42     ; 2 uses
+  %i.d = load ptr, ptr %0, align 8, !tbaa !42
+  %2 = sext i32 %i.b to i64
+  %3 = getelementptr inbounds [16 x i8], ptr %i.d, i64 %2 ; 3 uses
+  %4 = load i8, ptr %3, align 8, !tbaa !22        ; 2 uses
   br i1 %i.c, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %2 = sext i32 %i.b to i64
-  %3 = getelementptr inbounds [16 x i8], ptr %i.d, i64 %2 ; 2 uses
-  %4 = load i8, ptr %3, align 8, !tbaa !22
   %.off = add i8 %4, -69
   %switch = icmp ult i8 %.off, 2
   br i1 %switch, label %bb.c, label %.thread
@@ -229,14 +229,11 @@ bb.d:                                             ; preds = %bb.c
   br label %.thread.sink.split
 
 bb.e:                                             ; preds = %bb.a
-  %5 = zext nneg i32 %i.b to i64
-  %6 = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %5 ; 2 uses
-  %7 = load i8, ptr %6, align 8, !tbaa !22
-  %i.h = icmp eq i8 %7, 40
+  %i.h = icmp eq i8 %4, 40
   br i1 %i.h, label %bb.f, label %.thread
 
 bb.f:                                             ; preds = %bb.e
-  %i.i = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.j = load i32, ptr %i.i, align 8, !tbaa !22
   br label %.thread.sink.split
 
@@ -639,12 +636,12 @@ bb.q:                                             ; preds = %bb.a, %bb.a
   %i.ba = load ptr, ptr %0, align 8, !tbaa !42    ; 2 uses
   %i.bb = getelementptr inbounds [16 x i8], ptr %i.ba, i64 %i.c ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 4 ; 2 uses
-  %i.bd = load i32, ptr %i.bc, align 4, !tbaa !22 ; 3 uses
+  %i.bd = load i32, ptr %i.bc, align 4, !tbaa !22 ; 2 uses
   %i.be = icmp slt i32 %i.bd, 0
+  %3 = sext i32 %i.bd to i64                      ; 2 uses
   br i1 %i.be, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
-  %3 = sext i32 %i.bd to i64
   %i.bf = getelementptr inbounds [16 x i8], ptr %i.ba, i64 %3
   %i.bg = getelementptr inbounds nuw i8, ptr %2, i64 3
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bf, i64 1
@@ -659,8 +656,7 @@ bb.r:                                             ; preds = %bb.q
   br label %bb.v
 
 bb.s:                                             ; preds = %bb.q
-  %4 = zext nneg i32 %i.bd to i64
-  %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %4
+  %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %3
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !63 ; 2 uses
   %i.bl = icmp eq i32 %i.bk, -536870836
   br i1 %i.bl, label %bb.t, label %bb.u
@@ -1063,15 +1059,15 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %.lr.ph.i
   %i.bu = getelementptr inbounds nuw i8, ptr %.032.i, i64 8
-  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !22 ; 3 uses
+  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !22 ; 2 uses
   %i.bw = icmp slt i32 %i.bv, 0
-  %i.bx = load ptr, ptr %0, align 8, !tbaa !42    ; 2 uses
+  %i.bx = load ptr, ptr %0, align 8, !tbaa !42
+  %1 = sext i32 %i.bv to i64
+  %2 = getelementptr inbounds [16 x i8], ptr %i.bx, i64 %1 ; 3 uses
+  %3 = load i8, ptr %2, align 8, !tbaa !22        ; 2 uses
   br i1 %i.bw, label %bb.o, label %bb.r
 
 bb.o:                                             ; preds = %bb.n
-  %1 = sext i32 %i.bv to i64
-  %2 = getelementptr inbounds [16 x i8], ptr %i.bx, i64 %1 ; 2 uses
-  %3 = load i8, ptr %2, align 8, !tbaa !22
   %.off.i.i = add i8 %3, -69
   %switch.i.i = icmp ult i8 %.off.i.i, 2
   br i1 %switch.i.i, label %bb.p, label %.thread.i
@@ -1087,14 +1083,11 @@ bb.q:                                             ; preds = %bb.p
   br label %ir_call_proto.exit.i
 
 bb.r:                                             ; preds = %bb.n
-  %4 = zext nneg i32 %i.bv to i64
-  %5 = getelementptr inbounds nuw [16 x i8], ptr %i.bx, i64 %4 ; 2 uses
-  %6 = load i8, ptr %5, align 8, !tbaa !22
-  %i.cb = icmp eq i8 %6, 40
+  %i.cb = icmp eq i8 %3, 40
   br i1 %i.cb, label %bb.s, label %.thread.i
 
 bb.s:                                             ; preds = %bb.r
-  %i.cc = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.cc = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.cd = load i32, ptr %i.cc, align 8, !tbaa !22
   br label %ir_call_proto.exit.i
 
@@ -1497,15 +1490,15 @@ bb.efe:                                           ; preds = %bb.efc, %bb.efb
 
 bb.eff:                                           ; preds = %bb.fg
   %i.inf = getelementptr inbounds nuw i8, ptr %.06812374, i64 8
-  %i.ing = load i32, ptr %i.inf, align 8, !tbaa !22 ; 3 uses
+  %i.ing = load i32, ptr %i.inf, align 8, !tbaa !22 ; 2 uses
   %i.inh = icmp slt i32 %i.ing, 0
-  %i.ini = load ptr, ptr %0, align 8, !tbaa !42   ; 2 uses
+  %i.ini = load ptr, ptr %0, align 8, !tbaa !42
+  %4 = sext i32 %i.ing to i64
+  %5 = getelementptr inbounds [16 x i8], ptr %i.ini, i64 %4 ; 3 uses
+  %6 = load i8, ptr %5, align 8, !tbaa !22        ; 2 uses
   br i1 %i.inh, label %bb.efg, label %bb.efj
 
 bb.efg:                                           ; preds = %bb.eff
-  %4 = sext i32 %i.ing to i64
-  %5 = getelementptr inbounds [16 x i8], ptr %i.ini, i64 %4 ; 2 uses
-  %6 = load i8, ptr %5, align 8, !tbaa !22
   %.off.i.i1701 = add i8 %6, -69
   %switch.i.i1702 = icmp ult i8 %.off.i.i1701, 2
   br i1 %switch.i.i1702, label %bb.efh, label %ir_emit_call.exit
@@ -1521,14 +1514,11 @@ bb.efi:                                           ; preds = %bb.efh
   br label %ir_call_proto.exit.i
 
 bb.efj:                                           ; preds = %bb.eff
-  %7 = zext nneg i32 %i.ing to i64
-  %8 = getelementptr inbounds nuw [16 x i8], ptr %i.ini, i64 %7 ; 2 uses
-  %9 = load i8, ptr %8, align 8, !tbaa !22
-  %i.inm = icmp eq i8 %9, 40
+  %i.inm = icmp eq i8 %6, 40
   br i1 %i.inm, label %bb.efk, label %ir_emit_call.exit
 
 bb.efk:                                           ; preds = %bb.efj
-  %i.inn = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %i.inn = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.ino = load i32, ptr %i.inn, align 8, !tbaa !22
   br label %ir_call_proto.exit.i
 
@@ -1564,21 +1554,21 @@ bb.efl:                                           ; preds = %bb.fg
   %i.inz = load ptr, ptr %i.q, align 8, !tbaa !22
   %i.ioa = getelementptr inbounds nuw i8, ptr %i.inz, i64 32 ; 19 uses
   %i.iob = getelementptr inbounds nuw i8, ptr %.06812374, i64 8 ; 2 uses
-  %i.ioc = load i32, ptr %i.iob, align 8, !tbaa !22 ; 3 uses
+  %i.ioc = load i32, ptr %i.iob, align 8, !tbaa !22 ; 2 uses
   %i.iod = icmp slt i32 %i.ioc, 0
-  %i.ioe = load ptr, ptr %0, align 8, !tbaa !42   ; 2 uses
+  %i.ioe = load ptr, ptr %0, align 8, !tbaa !42
+  %7 = sext i32 %i.ioc to i64
+  %8 = getelementptr inbounds [16 x i8], ptr %i.ioe, i64 %7 ; 3 uses
+  %9 = load i8, ptr %8, align 8, !tbaa !22        ; 2 uses
   br i1 %i.iod, label %bb.efm, label %bb.efp
 
 bb.efm:                                           ; preds = %bb.efl
-  %10 = sext i32 %i.ioc to i64
-  %11 = getelementptr inbounds [16 x i8], ptr %i.ioe, i64 %10 ; 2 uses
-  %12 = load i8, ptr %11, align 8, !tbaa !22
-  %.off.i.i1732 = add i8 %12, -69
+  %.off.i.i1732 = add i8 %9, -69
   %switch.i.i1733 = icmp ult i8 %.off.i.i1732, 2
   br i1 %switch.i.i1733, label %bb.efn, label %.thread262.i
 
 bb.efn:                                           ; preds = %bb.efm
-  %i.iof = getelementptr inbounds nuw i8, ptr %11, i64 2
+  %i.iof = getelementptr inbounds nuw i8, ptr %8, i64 2
   %i.iog = load i16, ptr %i.iof, align 2, !tbaa !22 ; 2 uses
   %.not.i.i1734 = icmp eq i16 %i.iog, 0
   br i1 %.not.i.i1734, label %.thread262.i, label %bb.efo
@@ -1588,14 +1578,11 @@ bb.efo:                                           ; preds = %bb.efn
   br label %ir_call_proto.exit.i1726
 
 bb.efp:                                           ; preds = %bb.efl
-  %13 = zext nneg i32 %i.ioc to i64
-  %14 = getelementptr inbounds nuw [16 x i8], ptr %i.ioe, i64 %13 ; 2 uses
-  %15 = load i8, ptr %14, align 8, !tbaa !22
-  %i.ioi = icmp eq i8 %15, 40
+  %i.ioi = icmp eq i8 %9, 40
   br i1 %i.ioi, label %bb.efq, label %.thread262.i
 
 bb.efq:                                           ; preds = %bb.efp
-  %i.ioj = getelementptr inbounds nuw i8, ptr %14, i64 8
+  %i.ioj = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.iok = load i32, ptr %i.ioj, align 8, !tbaa !22
   br label %ir_call_proto.exit.i1726
 
@@ -1998,7 +1985,7 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 4
   %i.k = load i32, ptr %i.j, align 4, !tbaa !22   ; 6 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %i.m = load i32, ptr %i.l, align 8, !tbaa !22   ; 9 uses
+  %i.m = load i32, ptr %i.l, align 8, !tbaa !22   ; 8 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 3 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !70
   %i.p = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.e
@@ -2102,11 +2089,11 @@ bb.o:                                             ; preds = %.split
 
 bb.p:                                             ; preds = %bb.g
   %i.av = icmp slt i32 %i.m, 0
+  %4 = sext i32 %i.m to i64                       ; 5 uses
   br i1 %i.av, label %bb.q, label %bb.al
 
 bb.q:                                             ; preds = %bb.p
   %i.aw = load ptr, ptr %0, align 8, !tbaa !42
-  %4 = sext i32 %i.m to i64
   %i.ax = getelementptr inbounds [16 x i8], ptr %i.aw, i64 %4 ; 3 uses
   %i.ay = load i8, ptr %i.ax, align 8, !tbaa !22
   %.off.i = add i8 %i.ay, -70
@@ -2245,8 +2232,7 @@ bb.ak:                                            ; preds = %.split19
 
 bb.al:                                            ; preds = %bb.p
   %i.cf = load ptr, ptr %i.n, align 8, !tbaa !70
-  %5 = zext nneg i32 %i.m to i64                  ; 4 uses
-  %i.cg = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %5
+  %i.cg = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %4
   %i.ch = load i32, ptr %i.cg, align 4, !tbaa !63 ; 2 uses
   %.not795 = icmp sgt i32 %i.ch, -1
   br i1 %.not795, label %bb.ap, label %bb.am
@@ -2266,21 +2252,21 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %bb.am
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 256
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !125
-  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.co, i64 %5
+  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.co, i64 %4
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cp, i64 2
   %i.cr = load i8, ptr %i.cq, align 1, !tbaa !22
   br label %ir_fuse_load.exit
 
 ir_fuse_load.exit:                                ; preds = %bb.an, %bb.ao
   %.0.i798 = phi i8 [ %i.cm, %bb.an ], [ %i.cr, %bb.ao ]
-  %i.cs = getelementptr inbounds nuw [16 x i8], ptr %i.ci, i64 %5
+  %i.cs = getelementptr inbounds nuw [16 x i8], ptr %i.ci, i64 %4
   %i.ct = tail call fastcc range(i64 0, 72057594037927936) i64 @ir_fuse_mem(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %i.cs, i8 noundef signext %.0.i798)
   br label %bb.av
 
 bb.ap:                                            ; preds = %bb.al
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !114
-  %i.cw = getelementptr inbounds nuw [4 x i8], ptr %i.cv, i64 %5
+  %i.cw = getelementptr inbounds nuw [4 x i8], ptr %i.cv, i64 %4
   %i.cx = load i32, ptr %i.cw, align 4, !tbaa !63
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.cz = load ptr, ptr %i.cy, align 8, !tbaa !115

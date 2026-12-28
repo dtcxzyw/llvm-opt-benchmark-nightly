@@ -205,25 +205,18 @@ bb.f:                                             ; preds = %bb.e
   %i.bj = load volatile ptr, ptr %3, align 8, !tbaa !118 ; 2 uses
   %i.bk = load volatile ptr, ptr %i.az, align 8, !tbaa !118 ; 2 uses
   %i.bl = load volatile i32, ptr %i.bf, align 8, !tbaa !119 ; 3 uses
-  %i.bm = and i32 %i.bl, -8                       ; 2 uses
+  %i.bm = and i32 %i.bl, -8
   %.not1617.i.i.i = icmp sgt i32 %i.bl, 7
-  br i1 %.not1617.i.i.i, label %.lr.ph.preheader.i.i.i, label %..critedge_crit_edge.i.i.i
-
-..critedge_crit_edge.i.i.i:                       ; preds = %bb.f
-  %.pre.i.i.i = sext i32 %i.bm to i64
-  br label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i
-
-.lr.ph.preheader.i.i.i:                           ; preds = %bb.f
-  %5 = zext nneg i32 %i.bm to i64                 ; 2 uses
-  br label %.lr.ph.i.i.i
+  %.pre.i.i.i = sext i32 %i.bm to i64             ; 3 uses
+  br i1 %.not1617.i.i.i, label %.lr.ph.i.i.i, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i
 
 bb.g:                                             ; preds = %.lr.ph.i.i.i
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 8 ; 2 uses
-  %.not16.i.i.i = icmp samesign ult i64 %indvars.iv.next.i.i.i, %5
+  %.not16.i.i.i = icmp samesign ult i64 %indvars.iv.next.i.i.i, %.pre.i.i.i
   br i1 %.not16.i.i.i, label %.lr.ph.i.i.i, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i, !llvm.loop !2
 
-.lr.ph.i.i.i:                                     ; preds = %bb.g, %.lr.ph.preheader.i.i.i
-  %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.g ] ; 3 uses
+.lr.ph.i.i.i:                                     ; preds = %bb.f, %bb.g
+  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %bb.g ], [ 0, %bb.f ] ; 3 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bj, i64 %indvars.iv.i.i.i
   %.sroa.0.0.copyload.i.i.i = load i64, ptr %i.bn, align 1
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bk, i64 %indvars.iv.i.i.i
@@ -231,10 +224,9 @@ bb.g:                                             ; preds = %.lr.ph.i.i.i
   %.not.i.i.i = icmp eq i64 %.sroa.0.0.copyload.i.i.i, %.sroa.4.8.copyload.i.i.i
   br i1 %.not.i.i.i, label %bb.g, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.thread.i
 
-_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i:    ; preds = %bb.g, %..critedge_crit_edge.i.i.i
-  %.pre-phi.i.i.i = phi i64 [ %.pre.i.i.i, %..critedge_crit_edge.i.i.i ], [ %5, %bb.g ] ; 2 uses
-  %i.bp = getelementptr inbounds i8, ptr %i.bj, i64 %.pre-phi.i.i.i
-  %i.bq = getelementptr inbounds i8, ptr %i.bk, i64 %.pre-phi.i.i.i
+_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i:    ; preds = %bb.g, %bb.f
+  %i.bp = getelementptr inbounds i8, ptr %i.bj, i64 %.pre.i.i.i
+  %i.bq = getelementptr inbounds i8, ptr %i.bk, i64 %.pre.i.i.i
   %i.br = and i32 %i.bl, 7
   %i.bs = zext nneg i32 %i.br to i64
   %bcmp.i.i.i = tail call i32 @bcmp(ptr %i.bp, ptr %i.bq, i64 %i.bs)
@@ -637,25 +629,18 @@ bb.i:                                             ; preds = %bb.h
   %i.az = load volatile ptr, ptr %1, align 8, !tbaa !118 ; 2 uses
   %i.ba = load volatile ptr, ptr %i.v, align 8, !tbaa !118 ; 2 uses
   %i.bb = load volatile i32, ptr %i.av, align 8, !tbaa !119 ; 3 uses
-  %i.bc = and i32 %i.bb, -8                       ; 2 uses
+  %i.bc = and i32 %i.bb, -8
   %.not1617.i.i = icmp sgt i32 %i.bb, 7
-  br i1 %.not1617.i.i, label %.lr.ph.preheader.i.i, label %..critedge_crit_edge.i.i
-
-..critedge_crit_edge.i.i:                         ; preds = %bb.i
-  %.pre.i.i = sext i32 %i.bc to i64
-  br label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit
-
-.lr.ph.preheader.i.i:                             ; preds = %bb.i
-  %4 = zext nneg i32 %i.bc to i64                 ; 2 uses
-  br label %.lr.ph.i.i
+  %.pre.i.i = sext i32 %i.bc to i64               ; 3 uses
+  br i1 %.not1617.i.i, label %.lr.ph.i.i, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit
 
 bb.j:                                             ; preds = %.lr.ph.i.i
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 8 ; 2 uses
-  %.not16.i.i = icmp samesign ult i64 %indvars.iv.next.i.i, %4
+  %.not16.i.i = icmp samesign ult i64 %indvars.iv.next.i.i, %.pre.i.i
   br i1 %.not16.i.i, label %.lr.ph.i.i, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit, !llvm.loop !2
 
-.lr.ph.i.i:                                       ; preds = %bb.j, %.lr.ph.preheader.i.i
-  %indvars.iv.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %indvars.iv.next.i.i, %bb.j ] ; 3 uses
+.lr.ph.i.i:                                       ; preds = %bb.i, %bb.j
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.j ], [ 0, %bb.i ] ; 3 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.az, i64 %indvars.iv.i.i
   %.sroa.0.0.copyload.i.i = load i64, ptr %i.bd, align 1
   %i.be = getelementptr inbounds nuw i8, ptr %i.ba, i64 %indvars.iv.i.i
@@ -663,10 +648,9 @@ bb.j:                                             ; preds = %.lr.ph.i.i
   %.not.i.i23 = icmp eq i64 %.sroa.0.0.copyload.i.i, %.sroa.4.8.copyload.i.i
   br i1 %.not.i.i23, label %bb.j, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.thread
 
-_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit:      ; preds = %bb.j, %..critedge_crit_edge.i.i
-  %.pre-phi.i.i = phi i64 [ %.pre.i.i, %..critedge_crit_edge.i.i ], [ %4, %bb.j ] ; 2 uses
-  %i.bf = getelementptr inbounds i8, ptr %i.az, i64 %.pre-phi.i.i
-  %i.bg = getelementptr inbounds i8, ptr %i.ba, i64 %.pre-phi.i.i
+_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit:      ; preds = %bb.j, %bb.i
+  %i.bf = getelementptr inbounds i8, ptr %i.az, i64 %.pre.i.i
+  %i.bg = getelementptr inbounds i8, ptr %i.ba, i64 %.pre.i.i
   %i.bh = and i32 %i.bb, 7
   %i.bi = zext nneg i32 %i.bh to i64
   %bcmp.i.i = tail call i32 @bcmp(ptr %i.bf, ptr %i.bg, i64 %i.bi)
@@ -1069,25 +1053,18 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.7 = load volatile ptr, ptr %.sroa.0, align 8, !tbaa !118 ; 2 uses
   %i.az = load volatile ptr, ptr %i.ar, align 8, !tbaa !118 ; 2 uses
   %i.ba = load volatile i32, ptr %i.av, align 8, !tbaa !119 ; 3 uses
-  %i.bb = and i32 %i.ba, -8                       ; 2 uses
+  %i.bb = and i32 %i.ba, -8
   %.not1617.i.i.i = icmp sgt i32 %i.ba, 7
-  br i1 %.not1617.i.i.i, label %.lr.ph.preheader.i.i.i, label %..critedge_crit_edge.i.i.i
-
-..critedge_crit_edge.i.i.i:                       ; preds = %bb.f
-  %.pre.i.i.i = sext i32 %i.bb to i64
-  br label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i
-
-.lr.ph.preheader.i.i.i:                           ; preds = %bb.f
-  %2 = zext nneg i32 %i.bb to i64                 ; 2 uses
-  br label %.lr.ph.i.i.i
+  %.pre.i.i.i = sext i32 %i.bb to i64             ; 3 uses
+  br i1 %.not1617.i.i.i, label %.lr.ph.i.i.i, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i
 
 bb.g:                                             ; preds = %.lr.ph.i.i.i
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 8 ; 2 uses
-  %.not16.i.i.i = icmp samesign ult i64 %indvars.iv.next.i.i.i, %2
+  %.not16.i.i.i = icmp samesign ult i64 %indvars.iv.next.i.i.i, %.pre.i.i.i
   br i1 %.not16.i.i.i, label %.lr.ph.i.i.i, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i, !llvm.loop !2
 
-.lr.ph.i.i.i:                                     ; preds = %bb.g, %.lr.ph.preheader.i.i.i
-  %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.g ] ; 3 uses
+.lr.ph.i.i.i:                                     ; preds = %bb.f, %bb.g
+  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %bb.g ], [ 0, %bb.f ] ; 3 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.7, i64 %indvars.iv.i.i.i
   %.sroa.0.0.copyload.i.i.i = load i64, ptr %i.bc, align 1
   %i.bd = getelementptr inbounds nuw i8, ptr %i.az, i64 %indvars.iv.i.i.i
@@ -1095,10 +1072,9 @@ bb.g:                                             ; preds = %.lr.ph.i.i.i
   %.not.i.i.i = icmp eq i64 %.sroa.0.0.copyload.i.i.i, %.sroa.4.8.copyload.i.i.i
   br i1 %.not.i.i.i, label %bb.g, label %_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.thread.i
 
-_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i:    ; preds = %bb.g, %..critedge_crit_edge.i.i.i
-  %.pre-phi.i.i.i = phi i64 [ %.pre.i.i.i, %..critedge_crit_edge.i.i.i ], [ %2, %bb.g ] ; 2 uses
-  %i.be = getelementptr inbounds i8, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.7, i64 %.pre-phi.i.i.i
-  %i.bf = getelementptr inbounds i8, ptr %i.az, i64 %.pre-phi.i.i.i
+_ZNV4Ptex4v2_49StringKey7matchesERKS1_.exit.i:    ; preds = %bb.g, %bb.f
+  %i.be = getelementptr inbounds i8, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.7, i64 %.pre.i.i.i
+  %i.bf = getelementptr inbounds i8, ptr %i.az, i64 %.pre.i.i.i
   %i.bg = and i32 %i.ba, 7
   %i.bh = zext nneg i32 %i.bg to i64
   %bcmp.i.i.i = tail call i32 @bcmp(ptr %i.be, ptr %i.bf, i64 %i.bh)

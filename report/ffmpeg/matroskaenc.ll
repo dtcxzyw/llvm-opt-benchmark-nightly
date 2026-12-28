@@ -205,18 +205,14 @@ ebml_writer_close_or_discard_master.exit.i.sink.split.i.i: ; preds = %bb.du, %bb
 
 ebml_writer_close_or_discard_master.exit.i.i.i:   ; preds = %ebml_writer_close_or_discard_master.exit.i.sink.split.i.i, %bb.do
   %.sroa.0.20.i.i = phi i32 [ %.sroa.0.16.i.i, %bb.do ], [ %.sroa.0.20.ph.i.i, %ebml_writer_close_or_discard_master.exit.i.sink.split.i.i ] ; 4 uses
-  %i.abu = phi i32 [ %.sroa.0.8.i.i, %bb.do ], [ %i.abt, %ebml_writer_close_or_discard_master.exit.i.sink.split.i.i ] ; 5 uses
+  %i.abu = phi i32 [ %.sroa.0.8.i.i, %bb.do ], [ %i.abt, %ebml_writer_close_or_discard_master.exit.i.sink.split.i.i ] ; 4 uses
   %i.abv = add nsw i32 %.sroa.0.20.i.i, -1
   %i.abw = icmp eq i32 %i.abu, %i.abv
-  br i1 %i.abw, label %4, label %bb.dv
-
-4:                                                ; preds = %ebml_writer_close_or_discard_master.exit.i.i.i
-  %5 = zext nneg i32 %i.abu to i64                ; 2 uses
-  br label %mkv_write_video_color.exit.i.i
+  %4 = sext i32 %i.abu to i64                     ; 3 uses
+  br i1 %i.abw, label %mkv_write_video_color.exit.i.i, label %bb.dv
 
 bb.dv:                                            ; preds = %ebml_writer_close_or_discard_master.exit.i.i.i
-  %6 = sext i32 %i.abu to i64                     ; 2 uses
-  %i.abx = getelementptr inbounds [32 x i8], ptr %2, i64 %6
+  %i.abx = getelementptr inbounds [32 x i8], ptr %2, i64 %4
   %i.aby = xor i32 %i.abu, -1
   %i.abz = add i32 %.sroa.0.20.i.i, %i.aby
   %i.aca = getelementptr inbounds nuw i8, ptr %i.abx, i64 24
@@ -224,11 +220,10 @@ bb.dv:                                            ; preds = %ebml_writer_close_o
   %.pre.i.i = zext nneg i32 %.sroa.0.20.i.i to i64
   br label %mkv_write_video_color.exit.i.i
 
-mkv_write_video_color.exit.i.i:                   ; preds = %bb.dv, %4
-  %.pre-phi.i.i = phi i64 [ %5, %4 ], [ %.pre.i.i, %bb.dv ]
-  %.sroa.0.21.i.i = phi i32 [ %i.abu, %4 ], [ %.sroa.0.20.i.i, %bb.dv ] ; 6 uses
-  %7 = phi i64 [ %5, %4 ], [ %6, %bb.dv ]
-  %i.acb = getelementptr inbounds [32 x i8], ptr %2, i64 %7
+mkv_write_video_color.exit.i.i:                   ; preds = %bb.dv, %ebml_writer_close_or_discard_master.exit.i.i.i
+  %.pre-phi.i.i = phi i64 [ %.pre.i.i, %bb.dv ], [ %4, %ebml_writer_close_or_discard_master.exit.i.i.i ]
+  %.sroa.0.21.i.i = phi i32 [ %.sroa.0.20.i.i, %bb.dv ], [ %i.abu, %ebml_writer_close_or_discard_master.exit.i.i.i ] ; 6 uses
+  %i.acb = getelementptr inbounds [32 x i8], ptr %2, i64 %4
   %.sink.i104.i.in.i.i = getelementptr inbounds nuw i8, ptr %i.acb, i64 28
   %.sink.i104.i.i.i = load i32, ptr %.sink.i104.i.in.i.i, align 4, !tbaa !56
   %i.acc = getelementptr inbounds nuw [32 x i8], ptr %2, i64 %.pre-phi.i.i ; 4 uses

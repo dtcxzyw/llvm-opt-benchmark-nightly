@@ -204,31 +204,26 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 ; Function Attrs: nounwind uwtable
 define internal void @ff_tx_dctII_int32_c(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr noundef %2, i64 %3) #3 {
 bb.a:
-  %i.a = load i32, ptr %0, align 8, !tbaa !21     ; 5 uses
+  %i.a = load i32, ptr %0, align 8, !tbaa !21     ; 4 uses
   %i.b = ashr i32 %i.a, 1                         ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !23   ; 4 uses
   %i.e = icmp sgt i32 %i.b, 0
-  br i1 %i.e, label %.lr.ph.preheader, label %.._crit_edge_crit_edge
-
-.._crit_edge_crit_edge:                           ; preds = %bb.a
-  %.pre = sext i32 %i.a to i64
-  br label %._crit_edge
+  %.pre = sext i32 %i.a to i64                    ; 4 uses
+  br i1 %i.e, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %4 = zext nneg i32 %i.a to i64                  ; 2 uses
   %wide.trip.count = zext nneg i32 %i.b to i64
-  %invariant.gep = getelementptr [4 x i8], ptr %i.d, i64 %4
+  %invariant.gep = getelementptr [4 x i8], ptr %i.d, i64 %.pre
   br label %.lr.ph
 
-._crit_edge:                                      ; preds = %.lr.ph, %.._crit_edge_crit_edge
-  %.pre-phi = phi i64 [ %.pre, %.._crit_edge_crit_edge ], [ %4, %.lr.ph ] ; 3 uses
+._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !10
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !29
   tail call void %i.g(ptr noundef %i.i, ptr noundef %1, ptr noundef %2, i64 noundef 8) #16
-  %i.j = getelementptr inbounds [4 x i8], ptr %1, i64 %.pre-phi
+  %i.j = getelementptr inbounds [4 x i8], ptr %1, i64 %.pre
   %i.k = load i32, ptr %i.j, align 4, !tbaa !12   ; 2 uses
   %i.l = icmp sgt i32 %i.a, 2
   br i1 %i.l, label %.lr.ph82, label %._crit_edge83
@@ -278,13 +273,13 @@ bb.a:
   ret void
 
 .lr.ph82:                                         ; preds = %._crit_edge, %.lr.ph82
-  %indvars.iv85 = phi i64 [ %indvars.iv.next86, %.lr.ph82 ], [ %.pre-phi, %._crit_edge ] ; 2 uses
+  %indvars.iv85 = phi i64 [ %indvars.iv.next86, %.lr.ph82 ], [ %.pre, %._crit_edge ] ; 2 uses
   %.07779 = phi i32 [ %i.bo, %.lr.ph82 ], [ %i.k, %._crit_edge ] ; 2 uses
   %indvars.iv.next86 = add nsw i64 %indvars.iv85, -2 ; 4 uses
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv.next86 ; 3 uses
   %i.aq = load i32, ptr %i.ap, align 4, !tbaa !12
   %i.ar = sext i32 %i.aq to i64                   ; 2 uses
-  %i.as = sub nsw i64 %.pre-phi, %indvars.iv.next86
+  %i.as = sub nsw i64 %.pre, %indvars.iv.next86
   %i.at = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.as
   %i.au = load i32, ptr %i.at, align 4, !tbaa !12
   %i.av = sext i32 %i.au to i64                   ; 2 uses

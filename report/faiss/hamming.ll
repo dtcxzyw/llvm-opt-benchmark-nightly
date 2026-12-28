@@ -205,11 +205,12 @@ bb.b:                                             ; preds = %bb.a
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %.028
   %i.y = load i32, ptr %i.x, align 4, !tbaa !15
   %i.z = sext i32 %i.y to i64                     ; 3 uses
-  %i.aa = load i32, ptr %7, align 4, !tbaa !15    ; 3 uses
+  %i.aa = load i32, ptr %7, align 4, !tbaa !15    ; 2 uses
   %i.ab = and i64 %.sroa.7.027, 7                 ; 3 uses
   %i.ac = trunc nuw nsw i64 %i.ab to i32
   %i.ad = sub nuw nsw i32 8, %i.ac                ; 2 uses
   %.not.i = icmp sgt i32 %i.aa, %i.ad
+  %8 = sext i32 %i.aa to i64
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph
@@ -220,7 +221,6 @@ bb.c:                                             ; preds = %.lr.ph
   %i.ai = trunc i64 %i.ae to i8
   %i.aj = or i8 %i.ah, %i.ai
   store i8 %i.aj, ptr %i.ag, align 1, !tbaa !41
-  %8 = sext i32 %i.aa to i64
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.d:                                             ; preds = %.lr.ph
@@ -231,7 +231,6 @@ bb.d:                                             ; preds = %.lr.ph
   %i.ao = trunc i64 %i.al to i8
   %i.ap = or i8 %i.an, %i.ao
   store i8 %i.ap, ptr %i.am, align 1, !tbaa !41
-  %9 = zext nneg i32 %i.aa to i64                 ; 2 uses
   %i.aq = zext nneg i32 %i.ad to i64
   %i.ar = lshr i64 %i.z, %i.aq                    ; 2 uses
   %.not1617.i = icmp eq i64 %i.ar, 0
@@ -251,8 +250,7 @@ bb.d:                                             ; preds = %.lr.ph
   br i1 %.not16.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit, label %.lr.ph.i, !llvm.loop !4
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i, %bb.c, %bb.d
-  %.pn = phi i64 [ %9, %bb.d ], [ %8, %bb.c ], [ %9, %.lr.ph.i ]
-  %.sroa.7.1 = add i64 %.pn, %.sroa.7.027
+  %.sroa.7.1 = add i64 %.sroa.7.027, %8
   %i.ax = add nuw i64 %.028, 1                    ; 2 uses
   %i.ay = load i64, ptr %4, align 8, !tbaa !30    ; 2 uses
   %i.az = icmp ult i64 %i.ax, %i.ay
@@ -488,11 +486,12 @@ bb.b:                                             ; preds = %bb.a
   %i.z = sext i32 %i.y to i64                     ; 3 uses
   %i.aa = load ptr, ptr %7, align 8, !tbaa !61
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %.029
-  %i.ac = load i32, ptr %i.ab, align 4, !tbaa !15 ; 3 uses
+  %i.ac = load i32, ptr %i.ab, align 4, !tbaa !15 ; 2 uses
   %i.ad = and i64 %.sroa.7.028, 7                 ; 3 uses
   %i.ae = trunc nuw nsw i64 %i.ad to i32
   %i.af = sub nuw nsw i32 8, %i.ae                ; 2 uses
   %.not.i = icmp sgt i32 %i.ac, %i.af
+  %8 = sext i32 %i.ac to i64
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph
@@ -503,7 +502,6 @@ bb.c:                                             ; preds = %.lr.ph
   %i.ak = trunc i64 %i.ag to i8
   %i.al = or i8 %i.aj, %i.ak
   store i8 %i.al, ptr %i.ai, align 1, !tbaa !41
-  %8 = sext i32 %i.ac to i64
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.d:                                             ; preds = %.lr.ph
@@ -514,7 +512,6 @@ bb.d:                                             ; preds = %.lr.ph
   %i.aq = trunc i64 %i.an to i8
   %i.ar = or i8 %i.ap, %i.aq
   store i8 %i.ar, ptr %i.ao, align 1, !tbaa !41
-  %9 = zext nneg i32 %i.ac to i64                 ; 2 uses
   %i.as = zext nneg i32 %i.af to i64
   %i.at = lshr i64 %i.z, %i.as                    ; 2 uses
   %.not1617.i = icmp eq i64 %i.at, 0
@@ -534,8 +531,7 @@ bb.d:                                             ; preds = %.lr.ph
   br i1 %.not16.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit, label %.lr.ph.i, !llvm.loop !4
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i, %bb.c, %bb.d
-  %.pn = phi i64 [ %9, %bb.d ], [ %8, %bb.c ], [ %9, %.lr.ph.i ]
-  %.sroa.7.1 = add i64 %.pn, %.sroa.7.028
+  %.sroa.7.1 = add i64 %.sroa.7.028, %8
   %i.az = add nuw i64 %.029, 1                    ; 2 uses
   %i.ba = load i64, ptr %4, align 8, !tbaa !30    ; 2 uses
   %i.bb = icmp ult i64 %i.az, %i.ba

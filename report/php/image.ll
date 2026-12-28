@@ -177,10 +177,10 @@ bb.a:
   %switch.shifted = lshr i32 2091007, %0
   %switch.lobit = trunc i32 %switch.shifted to i1
   %or.cond = select i1 %i.a, i1 %switch.lobit, i1 false
+  %1 = sext i32 %0 to i64                         ; 2 uses
   br i1 %or.cond, label %switch.lookup, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = sext i32 %0 to i64
   %i.b = tail call ptr @zend_hash_index_find(ptr noundef nonnull @php_image_handlers, i64 noundef %1) #11 ; 2 uses
   %.not.i = icmp eq ptr %i.b, null
   br i1 %.not.i, label %zend_hash_index_find_ptr.exit.thread12, label %zend_hash_index_find_ptr.exit
@@ -191,8 +191,7 @@ zend_hash_index_find_ptr.exit:                    ; preds = %bb.b
   br label %zend_hash_index_find_ptr.exit.thread12
 
 switch.lookup:                                    ; preds = %bb.a
-  %2 = zext nneg i32 %0 to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.php_getimagesize_from_any, i64 %2
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.php_getimagesize_from_any, i64 %1
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %zend_hash_index_find_ptr.exit.thread12
 

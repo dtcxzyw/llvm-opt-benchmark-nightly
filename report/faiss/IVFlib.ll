@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %.lr.ph, %_ZN5faiss1
   %.sroa.10.0109 = phi i64 [ 0, %.lr.ph ], [ %.sroa.10.1, %_ZN5faiss15BitstringWriter5writeEmi.exit ] ; 4 uses
   %.sroa.6.0108 = phi i64 [ %.sroa.6.1, %.lr.ph ], [ %.sroa.6.2, %_ZN5faiss15BitstringWriter5writeEmi.exit ] ; 3 uses
   %i.dg = getelementptr inbounds nuw [8 x i8], ptr %i.dd, i64 %.0110
-  %i.dh = load i64, ptr %i.dg, align 8, !tbaa !55 ; 5 uses
+  %i.dh = load i64, ptr %i.dg, align 8, !tbaa !55 ; 4 uses
   %i.di = trunc i64 %i.dh to i32                  ; 4 uses
   %i.dj = trunc i64 %.sroa.6.0108 to i32
   %i.dk = and i32 %i.dj, 7                        ; 2 uses
@@ -223,7 +223,7 @@ bb.k:                                             ; preds = %bb.j
   %i.ds = and i32 %i.dq, %i.dr
   %i.dt = zext nneg i32 %i.ds to i64
   %sext102 = shl i64 %i.dh, 32
-  %i.du = ashr exact i64 %sext102, 32
+  %i.du = ashr exact i64 %sext102, 32             ; 2 uses
   br label %_ZN5faiss15BitstringReader4readEi.exit64
 
 bb.l:                                             ; preds = %bb.j
@@ -273,11 +273,14 @@ bb.l:                                             ; preds = %bb.j
   %i.eo = zext nneg i32 %.025.lcssa.i52 to i64
   %i.ep = shl i64 %i.en, %i.eo
   %i.eq = or i64 %i.ep, %.026.lcssa.i51
+  %.pre122 = shl i64 %i.dh, 32
+  %.pre123 = ashr exact i64 %.pre122, 32
   br label %_ZN5faiss15BitstringReader4readEi.exit64
 
 _ZN5faiss15BitstringReader4readEi.exit64:         ; preds = %bb.k, %._crit_edge.i49
-  %.pn = phi i64 [ %i.dw, %._crit_edge.i49 ], [ %i.du, %bb.k ]
-  %.0.i47 = phi i64 [ %i.eq, %._crit_edge.i49 ], [ %i.dt, %bb.k ] ; 3 uses
+  %.pre-phi = phi i64 [ %i.du, %bb.k ], [ %.pre123, %._crit_edge.i49 ]
+  %.pn = phi i64 [ %i.du, %bb.k ], [ %i.dw, %._crit_edge.i49 ]
+  %.0.i47 = phi i64 [ %i.dt, %bb.k ], [ %i.eq, %._crit_edge.i49 ] ; 3 uses
   %.sroa.6.2 = add i64 %.pn, %.sroa.6.0108
   %i.er = and i64 %.sroa.10.0109, 7               ; 3 uses
   %i.es = trunc nuw nsw i64 %i.er to i32
@@ -293,8 +296,6 @@ bb.m:                                             ; preds = %_ZN5faiss15Bitstrin
   %i.ey = trunc i64 %i.eu to i8
   %i.ez = or i8 %i.ex, %i.ey
   store i8 %i.ez, ptr %i.ew, align 1, !tbaa !27
-  %sext103 = shl i64 %i.dh, 32
-  %9 = ashr exact i64 %sext103, 32
   br label %_ZN5faiss15BitstringWriter5writeEmi.exit
 
 bb.n:                                             ; preds = %_ZN5faiss15BitstringReader4readEi.exit64
@@ -305,7 +306,6 @@ bb.n:                                             ; preds = %_ZN5faiss15Bitstrin
   %i.fe = trunc i64 %i.fb to i8
   %i.ff = or i8 %i.fd, %i.fe
   store i8 %i.ff, ptr %i.fc, align 1, !tbaa !27
-  %10 = and i64 %i.dh, 4294967295                 ; 2 uses
   %i.fg = zext nneg i32 %i.et to i64
   %i.fh = lshr i64 %.0.i47, %i.fg                 ; 2 uses
   %.not1617.i = icmp eq i64 %i.fh, 0
@@ -325,8 +325,7 @@ bb.n:                                             ; preds = %_ZN5faiss15Bitstrin
   br i1 %.not16.i, label %_ZN5faiss15BitstringWriter5writeEmi.exit, label %.lr.ph.i66, !llvm.loop !248
 
 _ZN5faiss15BitstringWriter5writeEmi.exit:         ; preds = %.lr.ph.i66, %bb.m, %bb.n
-  %.pn104 = phi i64 [ %10, %bb.n ], [ %9, %bb.m ], [ %10, %.lr.ph.i66 ]
-  %.sroa.10.1 = add i64 %.pn104, %.sroa.10.0109   ; 2 uses
+  %.sroa.10.1 = add i64 %.pre-phi, %.sroa.10.0109 ; 2 uses
   %i.fn = add nuw i64 %.0110, 1                   ; 2 uses
   %exitcond121.not = icmp eq i64 %i.fn, %i.dc
   br i1 %exitcond121.not, label %._crit_edge, label %bb.j, !llvm.loop !249

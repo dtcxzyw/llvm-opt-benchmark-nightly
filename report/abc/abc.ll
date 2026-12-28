@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.m, %bb.m, %bb.m
   %.sroa.0.0140 = phi i32 [ %.sroa.0.1, %bb.w ], [ 0, %.preheader ] ; 4 uses
   %.085139 = phi i32 [ %.186, %bb.w ], [ 0, %.preheader ] ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.084, i64 %indvars.iv
-  %i.ad = load i8, ptr %i.ac, align 1, !tbaa !99  ; 6 uses
+  %i.ad = load i8, ptr %i.ac, align 1, !tbaa !99  ; 5 uses
   switch i8 %i.ad, label %bb.r [
     i8 40, label %bb.p
     i8 41, label %bb.q
@@ -233,17 +233,16 @@ bb.s:                                             ; preds = %bb.r
 bb.t:                                             ; preds = %bb.r
   %i.aj = add i8 %i.ad, -65
   %or.cond114 = icmp ult i8 %i.aj, 26
+  %3 = sext i8 %i.ad to i32                       ; 2 uses
   br i1 %or.cond114, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
-  %3 = zext nneg i8 %i.ad to i32
   %i.ak = add i32 %.085139, -55
   %i.al = add i32 %i.ak, %3
   br label %bb.w
 
 bb.v:                                             ; preds = %bb.t
-  %4 = sext i8 %i.ad to i32
-  tail call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.1979, i32 noundef %4)
+  tail call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.1979, i32 noundef %3)
   br label %.critedge
 
 bb.w:                                             ; preds = %bb.p, %bb.s, %bb.u, %bb.q

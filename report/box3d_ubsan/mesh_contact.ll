@@ -205,9 +205,9 @@ bb.ap:                                            ; preds = %bb.ao
 
 .lr.ph7140.split.split.us.split.us:               ; preds = %.lr.ph7140.split.split.us.split.us.preheader, %bb.cs
   %indvars.iv13042 = phi i64 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %indvars.iv.next13043, %bb.cs ] ; 3 uses
-  %.07737139.us7161.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.4777.ph.us.us, %bb.cs ] ; 16 uses
-  %.07787138.us7162.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.4782.ph.us.us, %bb.cs ] ; 15 uses
-  %.07847137.us7163.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.4788.ph.us.us, %bb.cs ] ; 13 uses
+  %.07737139.us7161.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.4777.ph.us.us, %bb.cs ] ; 13 uses
+  %.07787138.us7162.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.4782.ph.us.us, %bb.cs ] ; 13 uses
+  %.07847137.us7163.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.4788.ph.us.us, %bb.cs ] ; 11 uses
   %.07917136.us7164.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.2793.ph.us.us, %bb.cs ] ; 9 uses
   %.07947135.us7165.us = phi i32 [ 0, %.lr.ph7140.split.split.us.split.us.preheader ], [ %.2796.ph.us.us, %bb.cs ] ; 5 uses
   %i.pr = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07917136.us7164.us, i32 3), !nosanitize !9 ; 2 uses
@@ -610,10 +610,10 @@ bb.bs:                                            ; preds = %._crit_edge.us.us
   %i.wy = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07847137.us7163.us, i32 1), !nosanitize !9 ; 2 uses
   %i.wz = extractvalue { i32, i1 } %i.wy, 0, !nosanitize !9
   %i.xa = extractvalue { i32, i1 } %i.wy, 1, !nosanitize !9
+  %25 = sext i32 %.07847137.us7163.us to i64      ; 3 uses
   br i1 %i.xa, label %.split7301.us, label %bb.bt, !prof !19, !nosanitize !9
 
 bb.bt:                                            ; preds = %bb.bs
-  %25 = sext i32 %.07847137.us7163.us to i64      ; 2 uses
   %i.xb = getelementptr inbounds [8 x i8], ptr %.fr8344, i64 %25 ; 3 uses
   %i.xc = shl nsw i64 %25, 3
   %i.xd = add i64 %i.xc, %i.pf, !nosanitize !9    ; 3 uses
@@ -639,10 +639,10 @@ bb.bv:                                            ; preds = %bb.bu
   %i.xo = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07787138.us7162.us, i32 1), !nosanitize !9 ; 2 uses
   %i.xp = extractvalue { i32, i1 } %i.xo, 0, !nosanitize !9
   %i.xq = extractvalue { i32, i1 } %i.xo, 1, !nosanitize !9
+  %26 = sext i32 %.07787138.us7162.us to i64      ; 3 uses
   br i1 %i.xq, label %.split7311.us, label %bb.bw, !prof !19, !nosanitize !9
 
 bb.bw:                                            ; preds = %bb.bv
-  %26 = sext i32 %.07787138.us7162.us to i64      ; 2 uses
   %i.xr = getelementptr inbounds [8 x i8], ptr %.fr8341, i64 %26 ; 2 uses
   %i.xs = shl nsw i64 %26, 3
   %i.xt = add i64 %i.xs, %i.ph, !nosanitize !9    ; 3 uses
@@ -678,10 +678,10 @@ bb.bz:                                            ; preds = %._crit_edge.us.us
   %i.yn = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07737139.us7161.us, i32 1), !nosanitize !9 ; 2 uses
   %i.yo = extractvalue { i32, i1 } %i.yn, 0, !nosanitize !9
   %i.yp = extractvalue { i32, i1 } %i.yn, 1, !nosanitize !9
+  %27 = sext i32 %.07737139.us7161.us to i64      ; 3 uses
   br i1 %i.yp, label %.split7321.us, label %bb.ca, !prof !19, !nosanitize !9
 
 bb.ca:                                            ; preds = %bb.bz
-  %27 = sext i32 %.07737139.us7161.us to i64      ; 2 uses
   %i.yq = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %27 ; 2 uses
   %i.yr = shl nsw i64 %27, 3
   %i.ys = add i64 %i.yr, %i.pj, !nosanitize !9    ; 3 uses
@@ -717,10 +717,10 @@ bb.cd:                                            ; preds = %bb.bo
   %i.zm = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07737139.us7161.us, i32 1), !nosanitize !9 ; 2 uses
   %i.zn = extractvalue { i32, i1 } %i.zm, 0, !nosanitize !9
   %i.zo = extractvalue { i32, i1 } %i.zm, 1, !nosanitize !9
+  %28 = sext i32 %.07737139.us7161.us to i64      ; 3 uses
   br i1 %i.zo, label %.split7331.us, label %bb.ce, !prof !19, !nosanitize !9
 
 bb.ce:                                            ; preds = %bb.cd
-  %28 = sext i32 %.07737139.us7161.us to i64      ; 2 uses
   %i.zp = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %28 ; 2 uses
   %i.zq = shl nsw i64 %28, 3
   %i.zr = add i64 %i.zq, %i.pj, !nosanitize !9    ; 3 uses
@@ -756,10 +756,10 @@ bb.ch:                                            ; preds = %b3MakeNormalFromPoi
   %i.aal = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07737139.us7161.us, i32 1), !nosanitize !9 ; 2 uses
   %i.aam = extractvalue { i32, i1 } %i.aal, 0, !nosanitize !9
   %i.aan = extractvalue { i32, i1 } %i.aal, 1, !nosanitize !9
+  %29 = sext i32 %.07737139.us7161.us to i64      ; 3 uses
   br i1 %i.aan, label %.split7341.us, label %bb.ci, !prof !19, !nosanitize !9
 
 bb.ci:                                            ; preds = %bb.ch
-  %29 = sext i32 %.07737139.us7161.us to i64      ; 2 uses
   %i.aao = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %29 ; 2 uses
   %i.aap = shl nsw i64 %29, 3
   %i.aaq = add i64 %i.aap, %i.pj, !nosanitize !9  ; 3 uses
@@ -788,10 +788,10 @@ bb.cl:                                            ; preds = %b3MakeNormalFromPoi
   %i.abd = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07847137.us7163.us, i32 1), !nosanitize !9 ; 2 uses
   %i.abe = extractvalue { i32, i1 } %i.abd, 0, !nosanitize !9
   %i.abf = extractvalue { i32, i1 } %i.abd, 1, !nosanitize !9
+  %30 = sext i32 %.07847137.us7163.us to i64      ; 3 uses
   br i1 %i.abf, label %.split7354.us, label %bb.cm, !prof !19, !nosanitize !9
 
 bb.cm:                                            ; preds = %bb.cl
-  %30 = sext i32 %.07847137.us7163.us to i64      ; 2 uses
   %i.abg = getelementptr inbounds [8 x i8], ptr %.fr8344, i64 %30 ; 3 uses
   %i.abh = shl nsw i64 %30, 3
   %i.abi = add i64 %i.abh, %i.pf, !nosanitize !9  ; 3 uses
@@ -817,10 +817,10 @@ bb.co:                                            ; preds = %bb.cn
   %i.abt = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.07787138.us7162.us, i32 1), !nosanitize !9 ; 2 uses
   %i.abu = extractvalue { i32, i1 } %i.abt, 0, !nosanitize !9
   %i.abv = extractvalue { i32, i1 } %i.abt, 1, !nosanitize !9
+  %31 = sext i32 %.07787138.us7162.us to i64      ; 3 uses
   br i1 %i.abv, label %.split7364.us, label %bb.cp, !prof !19, !nosanitize !9
 
 bb.cp:                                            ; preds = %bb.co
-  %31 = sext i32 %.07787138.us7162.us to i64      ; 2 uses
   %i.abw = getelementptr inbounds [8 x i8], ptr %.fr8341, i64 %31 ; 2 uses
   %i.abx = shl nsw i64 %31, 3
   %i.aby = add i64 %i.abx, %i.ph, !nosanitize !9  ; 3 uses
@@ -928,8 +928,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7341.us:                                    ; preds = %bb.ch
-  %32 = zext nneg i32 %.07737139.us7161.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @25, i64 %32, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @25, i64 %29, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7344.us:                                    ; preds = %bb.ci
@@ -941,8 +940,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7331.us:                                    ; preds = %bb.cd
-  %33 = zext nneg i32 %.07737139.us7161.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @29, i64 %33, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @29, i64 %28, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7334.us:                                    ; preds = %bb.ce
@@ -963,8 +961,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7321.us:                                    ; preds = %bb.bz
-  %34 = zext nneg i32 %.07737139.us7161.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @35, i64 %34, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @35, i64 %27, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7324.us:                                    ; preds = %bb.ca
@@ -976,8 +973,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7301.us:                                    ; preds = %bb.bs
-  %35 = zext nneg i32 %.07847137.us7163.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @38, i64 %35, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @38, i64 %25, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7304.us:                                    ; preds = %bb.bt
@@ -989,8 +985,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7311.us:                                    ; preds = %bb.bv
-  %36 = zext nneg i32 %.07787138.us7162.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @42, i64 %36, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @42, i64 %26, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7314.us:                                    ; preds = %bb.bw
@@ -1002,8 +997,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7354.us:                                    ; preds = %bb.cl
-  %37 = zext nneg i32 %.07847137.us7163.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @45, i64 %37, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @45, i64 %30, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7357.us:                                    ; preds = %bb.cm
@@ -1015,8 +1009,7 @@ bb.cu:                                            ; preds = %bb.ct
   unreachable, !nosanitize !9
 
 .split7364.us:                                    ; preds = %bb.co
-  %38 = zext nneg i32 %.07787138.us7162.us to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @48, i64 %38, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @48, i64 %31, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split7367.us:                                    ; preds = %bb.cp
@@ -1419,7 +1412,7 @@ bb.fs:                                            ; preds = %.lr.ph7522.split.sp
 
 .lr.ph7522.split.split:                           ; preds = %.lr.ph7522.split.split.preheader, %.critedge1009
   %indvars.iv13058 = phi i64 [ 0, %.lr.ph7522.split.split.preheader ], [ %indvars.iv.next13059, %.critedge1009 ] ; 3 uses
-  %.67520 = phi i32 [ %.0773.lcssa, %.lr.ph7522.split.split.preheader ], [ %.7, %.critedge1009 ] ; 11 uses
+  %.67520 = phi i32 [ %.0773.lcssa, %.lr.ph7522.split.split.preheader ], [ %.7, %.critedge1009 ] ; 10 uses
   %i.ama = getelementptr inbounds nuw [8 x i8], ptr %.fr8344, i64 %indvars.iv13058 ; 2 uses
   %i.amb = shl nuw nsw i64 %indvars.iv13058, 3
   %i.amc = add i64 %i.amb, %i.aln, !nosanitize !9 ; 2 uses
@@ -1536,17 +1529,16 @@ bb.ga:                                            ; preds = %.split1307, %.split
   %i.anu = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.67520, i32 1), !nosanitize !9 ; 2 uses
   %i.anv = extractvalue { i32, i1 } %i.anu, 0, !nosanitize !9
   %i.anw = extractvalue { i32, i1 } %i.anu, 1, !nosanitize !9
+  %32 = sext i32 %.67520 to i64                   ; 3 uses
   br i1 %i.anw, label %bb.gb, label %bb.gc, !prof !19, !nosanitize !9
 
 bb.gb:                                            ; preds = %bb.ga
-  %39 = zext nneg i32 %.67520 to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @87, i64 %39, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @87, i64 %32, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.gc:                                            ; preds = %bb.ga
-  %40 = sext i32 %.67520 to i64                   ; 2 uses
-  %i.anx = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %40 ; 2 uses
-  %i.any = shl nsw i64 %40, 3
+  %i.anx = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %32 ; 2 uses
+  %i.any = shl nsw i64 %32, 3
   %i.anz = add i64 %i.any, %i.alp, !nosanitize !9 ; 3 uses
   %i.aoa = icmp eq i64 %i.anz, 0
   %i.aob = xor i1 %i.alq, %i.aoa
@@ -1583,7 +1575,7 @@ bb.gg:                                            ; preds = %bb.ge
 
 .lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %b3FindEdge.exit
   %indvars.iv13046 = phi i64 [ 0, %.lr.ph.split.preheader ], [ %indvars.iv.next13047, %b3FindEdge.exit ] ; 3 uses
-  %.87458 = phi i32 [ %.0773.lcssa, %.lr.ph.split.preheader ], [ %.9, %b3FindEdge.exit ] ; 11 uses
+  %.87458 = phi i32 [ %.0773.lcssa, %.lr.ph.split.preheader ], [ %.9, %b3FindEdge.exit ] ; 10 uses
   %i.aok = getelementptr inbounds nuw [8 x i8], ptr %.fr8341, i64 %indvars.iv13046 ; 2 uses
   %i.aol = shl nuw nsw i64 %indvars.iv13046, 3
   %i.aom = add i64 %i.aol, %i.acy, !nosanitize !9 ; 2 uses
@@ -1827,17 +1819,16 @@ b3FindEdge.exit1082.thread:                       ; preds = %bb.hd, %bb.hf, %bb.
   %i.aro = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.87458, i32 1), !nosanitize !9 ; 2 uses
   %i.arp = extractvalue { i32, i1 } %i.aro, 0, !nosanitize !9
   %i.arq = extractvalue { i32, i1 } %i.aro, 1, !nosanitize !9
+  %33 = sext i32 %.87458 to i64                   ; 3 uses
   br i1 %i.arq, label %bb.hk, label %bb.hl, !prof !19, !nosanitize !9
 
 bb.hk:                                            ; preds = %b3FindEdge.exit1082.thread
-  %41 = zext nneg i32 %.87458 to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @93, i64 %41, i64 1) #8, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @93, i64 %33, i64 1) #8, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.hl:                                            ; preds = %b3FindEdge.exit1082.thread
-  %42 = sext i32 %.87458 to i64                   ; 2 uses
-  %i.arr = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %42 ; 2 uses
-  %i.ars = shl nsw i64 %42, 3
+  %i.arr = getelementptr inbounds [8 x i8], ptr %.fr8353, i64 %33 ; 2 uses
+  %i.ars = shl nsw i64 %33, 3
   %i.art = add i64 %i.ars, %i.adb, !nosanitize !9 ; 3 uses
   %i.aru = icmp eq i64 %i.art, 0
   %i.arv = xor i1 %i.adc, %i.aru

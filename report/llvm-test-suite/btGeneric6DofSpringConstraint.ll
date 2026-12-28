@@ -114,11 +114,11 @@ define dso_local void @_ZN29btGeneric6DofSpringConstraint19setEquilibriumPointEi
 bb.a:
   tail call void @_ZN23btGeneric6DofConstraint19calculateTransformsEv(ptr noundef nonnull align 8 dereferenceable(1266) %0)
   %i.a = icmp slt i32 %1, 3
+  %2 = sext i32 %1 to i64                         ; 4 uses
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1232
-  %2 = sext i32 %1 to i64                         ; 2 uses
   %i.c = getelementptr inbounds [4 x i8], ptr %i.b, i64 %2
   %i.d = load float, ptr %i.c, align 4, !tbaa !12
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 1272
@@ -128,10 +128,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 1168
-  %3 = zext nneg i32 %1 to i64                    ; 2 uses
-  %i.h = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %3
+  %i.h = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %2
   %i.i = load float, ptr %i.h, align 4, !tbaa !12
-  %i.j = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %3
+  %i.j = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %2
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 1284
   store float %i.i, ptr %i.k, align 4, !tbaa !12
   br label %bb.d

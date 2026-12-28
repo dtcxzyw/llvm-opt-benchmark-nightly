@@ -73,10 +73,10 @@ define void @ff_g729_postfilter(ptr nofree noundef readonly captures(none) %0, p
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(20) %i.at, ptr noundef nonnull align 2 dereferenceable(20) %6, i64 20, i1 false)
   %i.au = getelementptr i8, ptr %5, i64 304       ; 6 uses
   %i.av = icmp sgt i32 %9, 0                      ; 4 uses
+  %10 = sext i32 %9 to i64                        ; 19 uses
   br i1 %i.av, label %.preheader.preheader.i, label %residual_filter.exit
 
 .preheader.preheader.i:                           ; preds = %.preheader.preheader
-  %10 = zext nneg i32 %9 to i64                   ; 9 uses
   %i.aw = load <6 x i16>, ptr %i.h, align 2, !tbaa !10
   %i.ax = sext <6 x i16> %i.aw to <6 x i32>       ; 7 uses
   %i.ay = shufflevector <8 x i32> %i.m, <8 x i32> poison, <2 x i32> <i32 6, i32 7>
@@ -249,8 +249,7 @@ residual_filter.exit.thread:                      ; preds = %.preheader.i, %midd
   br label %.lr.ph.preheader.i
 
 residual_filter.exit:                             ; preds = %.preheader.preheader
-  %11 = sext i32 %9 to i64                        ; 3 uses
-  %i.ek = getelementptr inbounds [2 x i8], ptr %8, i64 %11
+  %i.ek = getelementptr inbounds [2 x i8], ptr %8, i64 %10
   %i.el = getelementptr inbounds i8, ptr %i.ek, i64 -20
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(20) %6, ptr noundef nonnull align 2 dereferenceable(20) %i.el, i64 20, i1 false)
   %i.em = getelementptr inbounds nuw i8, ptr %i.d, i64 20 ; 2 uses
@@ -262,7 +261,6 @@ residual_filter.exit:                             ; preds = %.preheader.preheade
 
 .lr.ph.preheader.i:                               ; preds = %residual_filter.exit.thread, %residual_filter.exit
   %i.eo = phi ptr [ %i.ej, %residual_filter.exit.thread ], [ %i.em, %residual_filter.exit ] ; 6 uses
-  %12 = phi i64 [ %10, %residual_filter.exit.thread ], [ %11, %residual_filter.exit ] ; 6 uses
   %i.ep = add i32 %9, 152                         ; 6 uses
   %smax.i = tail call i32 @llvm.smax.i32(i32 %i.ep, i32 1)
   %wide.trip.count.i = zext nneg i32 %smax.i to i64 ; 15 uses
@@ -504,7 +502,6 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
 
 .loopexit340.i:                                   ; preds = %vec.epilog.scalar.ph, %.lr.ph349.i, %middle.block160, %vec.epilog.middle.block, %middle.block183, %vec.epilog.middle.block198, %residual_filter.exit
   %i.hk = phi ptr [ %i.eo, %middle.block183 ], [ %i.em, %residual_filter.exit ], [ %i.eo, %middle.block160 ], [ %i.eo, %vec.epilog.middle.block198 ], [ %i.eo, %.lr.ph349.i ], [ %i.eo, %vec.epilog.middle.block ], [ %i.eo, %vec.epilog.scalar.ph ] ; 10 uses
-  %13 = phi i64 [ %12, %middle.block183 ], [ %11, %residual_filter.exit ], [ %12, %middle.block160 ], [ %12, %vec.epilog.middle.block198 ], [ %12, %.lr.ph349.i ], [ %12, %vec.epilog.middle.block ], [ %12, %vec.epilog.scalar.ph ] ; 10 uses
   %i.hl = phi i1 [ true, %middle.block183 ], [ true, %residual_filter.exit ], [ false, %middle.block160 ], [ true, %vec.epilog.middle.block198 ], [ true, %.lr.ph349.i ], [ false, %vec.epilog.middle.block ], [ false, %vec.epilog.scalar.ph ]
   %.0258423.i = phi i32 [ %.0258422425.i, %middle.block183 ], [ 3, %residual_filter.exit ], [ %i.fl, %middle.block160 ], [ %.0258422425.i, %vec.epilog.middle.block198 ], [ %.0258422425.i, %.lr.ph349.i ], [ %i.fl, %vec.epilog.middle.block ], [ %i.fl, %vec.epilog.scalar.ph ] ; 4 uses
   %i.hm = load ptr, ptr %0, align 8, !tbaa !50
@@ -587,7 +584,7 @@ bb.d:                                             ; preds = %bb.c
   %i.jd = mul nsw i32 %i.jc, %i.jc
   %i.je = add nsw i32 %i.jd, %i.ja                ; 2 uses
   store i32 %i.je, ptr %i.c, align 16, !tbaa !51
-  %i.jf = getelementptr inbounds [2 x i8], ptr %i.b, i64 %13
+  %i.jf = getelementptr inbounds [2 x i8], ptr %i.b, i64 %10
   %i.jg = load i16, ptr %i.jf, align 2, !tbaa !10
   %i.jh = sext i16 %i.jg to i32                   ; 2 uses
   %i.ji = mul nsw i32 %i.jh, %i.jh
@@ -605,7 +602,7 @@ bb.d:                                             ; preds = %bb.c
   %i.jr = add nsw i32 %i.jq, %i.jn                ; 2 uses
   %i.js = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store i32 %i.jr, ptr %i.js, align 8, !tbaa !51
-  %i.jt = getelementptr inbounds [2 x i8], ptr %i.ir, i64 %13
+  %i.jt = getelementptr inbounds [2 x i8], ptr %i.ir, i64 %10
   %i.ju = load i16, ptr %i.jt, align 2, !tbaa !10
   %i.jv = sext i16 %i.ju to i32                   ; 2 uses
   %i.jw = mul nsw i32 %i.jv, %i.jv
@@ -623,7 +620,7 @@ bb.d:                                             ; preds = %bb.c
   %i.kf = add nsw i32 %i.ke, %i.kb                ; 2 uses
   %i.kg = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i32 %i.kf, ptr %i.kg, align 16, !tbaa !51
-  %i.kh = getelementptr inbounds [2 x i8], ptr %i.is, i64 %13
+  %i.kh = getelementptr inbounds [2 x i8], ptr %i.is, i64 %10
   %i.ki = load i16, ptr %i.kh, align 2, !tbaa !10
   %i.kj = sext i16 %i.ki to i32                   ; 2 uses
   %i.kk = mul nsw i32 %i.kj, %i.kj
@@ -641,7 +638,7 @@ bb.d:                                             ; preds = %bb.c
   %i.kt = add nsw i32 %i.ks, %i.kp                ; 2 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store i32 %i.kt, ptr %i.ku, align 8, !tbaa !51
-  %i.kv = getelementptr inbounds [2 x i8], ptr %i.it, i64 %13
+  %i.kv = getelementptr inbounds [2 x i8], ptr %i.it, i64 %10
   %i.kw = load i16, ptr %i.kv, align 2, !tbaa !10
   %i.kx = sext i16 %i.kw to i32                   ; 2 uses
   %i.ky = mul nsw i32 %i.kx, %i.kx
@@ -659,7 +656,7 @@ bb.d:                                             ; preds = %bb.c
   %i.lh = add nsw i32 %i.lg, %i.ld                ; 2 uses
   %i.li = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store i32 %i.lh, ptr %i.li, align 16, !tbaa !51
-  %i.lj = getelementptr inbounds [2 x i8], ptr %i.iu, i64 %13
+  %i.lj = getelementptr inbounds [2 x i8], ptr %i.iu, i64 %10
   %i.lk = load i16, ptr %i.lj, align 2, !tbaa !10
   %i.ll = sext i16 %i.lk to i32                   ; 2 uses
   %i.lm = mul nsw i32 %i.ll, %i.ll
@@ -677,7 +674,7 @@ bb.d:                                             ; preds = %bb.c
   %i.lv = add nsw i32 %i.lu, %i.lr                ; 2 uses
   %i.lw = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   store i32 %i.lv, ptr %i.lw, align 8, !tbaa !51
-  %i.lx = getelementptr inbounds [2 x i8], ptr %i.iv, i64 %13
+  %i.lx = getelementptr inbounds [2 x i8], ptr %i.iv, i64 %10
   %i.ly = load i16, ptr %i.lx, align 2, !tbaa !10
   %i.lz = sext i16 %i.ly to i32                   ; 2 uses
   %i.ma = mul nsw i32 %i.lz, %i.lz
@@ -695,7 +692,7 @@ bb.d:                                             ; preds = %bb.c
   %i.mj = add nsw i32 %i.mi, %i.mf                ; 2 uses
   %i.mk = getelementptr inbounds nuw i8, ptr %i.c, i64 48
   store i32 %i.mj, ptr %i.mk, align 16, !tbaa !51
-  %i.ml = getelementptr inbounds [2 x i8], ptr %i.iw, i64 %13
+  %i.ml = getelementptr inbounds [2 x i8], ptr %i.iw, i64 %10
   %i.mm = load i16, ptr %i.ml, align 2, !tbaa !10
   %i.mn = sext i16 %i.mm to i32                   ; 2 uses
   %i.mo = mul nsw i32 %i.mn, %i.mn
@@ -837,7 +834,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %or.cond.i, label %.thread.i, label %bb.k
 
 .thread.i:                                        ; preds = %bb.j, %.preheader338.i, %bb.d, %.loopexit340.i
-  %i.pr = shl nsw i64 %13, 1
+  %i.pr = shl nsw i64 %10, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 2 %i.hk, ptr nonnull align 2 %i.au, i64 %i.pr, i1 false)
   br label %long_term_filter.exit
 
@@ -1160,7 +1157,7 @@ long_term_filter.exit:                            ; preds = %.thread.i, %.loopex
   %i.ue = load i32, ptr %2, align 4, !tbaa !51
   %. = call i32 @llvm.smax.i32(i32 %i.ue, i32 %.0272.i)
   store i32 %., ptr %2, align 4, !tbaa !51
-  %i.uf = getelementptr inbounds [2 x i8], ptr %5, i64 %13
+  %i.uf = getelementptr inbounds [2 x i8], ptr %5, i64 %10
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(304) %5, ptr noundef nonnull align 2 dereferenceable(304) %i.uf, i64 304, i1 false)
   %i.ug = getelementptr inbounds nuw i8, ptr %i.e, i64 20 ; 5 uses
   store i16 4096, ptr %i.ug, align 4, !tbaa !10
@@ -1263,7 +1260,7 @@ get_tilt_comp.exit:                               ; preds = %long_term_filter.ex
   %.047.i = phi i32 [ %i.vv, %.loopexit.i57 ], [ 0, %long_term_filter.exit ] ; 3 uses
   %i.vw = getelementptr inbounds nuw i8, ptr %7, i64 20 ; 6 uses
   %i.vx = call i32 @ff_celp_lp_synthesis_filter(ptr noundef nonnull %i.vw, ptr noundef nonnull %i.ae, ptr noundef nonnull %i.hk, i32 noundef %9, i32 noundef 10, i32 noundef 0, i32 noundef 0, i32 noundef 2048) #7 ; 0 uses
-  %i.vy = getelementptr inbounds [2 x i8], ptr %7, i64 %13
+  %i.vy = getelementptr inbounds [2 x i8], ptr %7, i64 %10
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(20) %7, ptr noundef nonnull align 2 dereferenceable(20) %i.vy, i64 20, i1 false)
   %i.vz = load i16, ptr %1, align 2, !tbaa !10
   %i.wa = icmp sgt i32 %.047.i, 0

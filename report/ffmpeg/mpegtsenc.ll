@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.0313.v = select i1 %i.t, i32 6, i32 3
   %i.cv = getelementptr inbounds nuw i8, ptr %i.o, i64 584
   %i.cw = ptrtoint ptr %i.k to i64
-  %i.cx = getelementptr inbounds nuw i8, ptr %i.k, i64 188 ; 2 uses
+  %i.cx = getelementptr inbounds nuw i8, ptr %i.k, i64 188
   %i.cy = getelementptr inbounds nuw i8, ptr %i.k, i64 187
   br label %bb.h
 
@@ -608,7 +608,7 @@ bb.gp:                                            ; preds = %bb.go, %bb.gn, %bb.
   %i.aqe = sub i64 %i.aqd, %i.cw                  ; 3 uses
   %i.aqf = trunc i64 %i.aqe to i32
   %i.aqg = sub nsw i32 188, %i.aqf                ; 3 uses
-  %spec.select401 = call i32 @llvm.smin.i32(i32 %i.aqg, i32 %.3345) ; 6 uses
+  %spec.select401 = call i32 @llvm.smin.i32(i32 %i.aqg, i32 %.3345) ; 5 uses
   %i.aqh = sub nsw i32 %i.aqg, %spec.select401    ; 7 uses
   %i.aqi = icmp sgt i32 %i.aqh, 0
   br i1 %i.aqi, label %bb.gq, label %bb.gu
@@ -662,12 +662,12 @@ bb.gt:                                            ; preds = %bb.gs
 bb.gu:                                            ; preds = %bb.gr, %bb.gt, %bb.gs, %bb.gp
   %i.are = icmp sle i32 %.3345, %i.aqg
   %or.cond402 = and i1 %i.t, %i.are
+  %8 = sext i32 %spec.select401 to i64            ; 3 uses
+  %9 = sub nsw i64 0, %8
+  %10 = getelementptr inbounds i8, ptr %i.cx, i64 %9 ; 2 uses
   br i1 %or.cond402, label %bb.gv, label %bb.gw
 
 bb.gv:                                            ; preds = %bb.gu
-  %8 = zext nneg i32 %spec.select401 to i64
-  %9 = sub nsw i64 0, %8
-  %10 = getelementptr inbounds i8, ptr %i.cx, i64 %9
   %i.arf = add nsw i32 %spec.select401, -1
   %i.arg = zext nneg i32 %i.arf to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %10, ptr align 1 %.0332523, i64 %i.arg, i1 false)
@@ -676,14 +676,11 @@ bb.gv:                                            ; preds = %bb.gu
   br label %bb.gx
 
 bb.gw:                                            ; preds = %bb.gu
-  %11 = sext i32 %spec.select401 to i64           ; 3 uses
-  %12 = sub nsw i64 0, %11
-  %13 = getelementptr inbounds i8, ptr %i.cx, i64 %12
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %13, ptr align 1 %.0332523, i64 %11, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %10, ptr align 1 %.0332523, i64 %8, i1 false)
   br label %bb.gx
 
 bb.gx:                                            ; preds = %bb.gw, %bb.gv
-  %.pre-phi = phi i64 [ %11, %bb.gw ], [ %.pre566, %bb.gv ]
+  %.pre-phi = phi i64 [ %8, %bb.gw ], [ %.pre566, %bb.gv ]
   %i.arh = getelementptr inbounds i8, ptr %.0332523, i64 %.pre-phi
   %i.ari = sub nsw i32 %.3345, %spec.select401
   %i.arj = load ptr, ptr %i.n, align 8, !tbaa !39 ; 5 uses

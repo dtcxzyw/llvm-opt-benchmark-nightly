@@ -205,12 +205,12 @@ bb.b:                                             ; preds = %.lr.ph, %icount.exi
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %icount.exit ] ; 2 uses
   %.036 = phi i32 [ 0, %.lr.ph ], [ %i.ad, %icount.exit ]
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %indvars.iv ; 3 uses
-  %i.u = load i32, ptr %i.t, align 4              ; 3 uses
+  %i.u = load i32, ptr %i.t, align 4              ; 2 uses
   %i.v = icmp ugt i32 %i.u, 7
+  %2 = sext i32 %i.u to i64                       ; 2 uses
   br i1 %i.v, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %2 = sext i32 %i.u to i64
   tail call void @oggpack_write(ptr noundef %1, i64 noundef %2, i32 noundef 3)
   tail call void @oggpack_write(ptr noundef %1, i64 noundef 1, i32 noundef 1)
   %i.w = load i32, ptr %i.t, align 4
@@ -220,8 +220,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %3 = zext nneg i32 %i.u to i64
-  tail call void @oggpack_write(ptr noundef %1, i64 noundef %3, i32 noundef 4)
+  tail call void @oggpack_write(ptr noundef %1, i64 noundef %2, i32 noundef 4)
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c

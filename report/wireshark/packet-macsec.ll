@@ -204,7 +204,7 @@ proto_item_set_generated.exit:                    ; preds = %bb.au, %bb.av, %bb.
   %.1210285 = phi i32 [ %.1210, %bb.s ], [ %.1210291, %bb.as ], [ %.1210291, %proto_item_set_generated.exit ], [ %.1210291, %bb.at ], [ 0, %bb.l ]
   %i.jj = phi i1 [ false, %bb.s ], [ false, %bb.as ], [ true, %proto_item_set_generated.exit ], [ true, %bb.at ], [ false, %bb.l ] ; 3 uses
   %i.jk = phi i1 [ true, %bb.s ], [ true, %bb.as ], [ false, %proto_item_set_generated.exit ], [ false, %bb.at ], [ true, %bb.l ]
-  %.2 = phi i32 [ -1, %bb.s ], [ %.1207, %bb.as ], [ %.1207, %proto_item_set_generated.exit ], [ %.1207, %bb.at ], [ -1, %bb.l ] ; 5 uses
+  %.2 = phi i32 [ -1, %bb.s ], [ %.1207, %bb.as ], [ %.1207, %proto_item_set_generated.exit ], [ %.1207, %bb.at ], [ -1, %bb.l ] ; 4 uses
   %.1 = phi i1 [ false, %bb.s ], [ %or.cond, %bb.as ], [ %or.cond, %proto_item_set_generated.exit ], [ %or.cond, %bb.at ], [ false, %bb.l ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
   br i1 %or.cond246, label %bb.ay, label %bb.ax
@@ -298,20 +298,19 @@ proto_item_set_generated.exit261:                 ; preds = %proto_item_set_gene
 
 bb.bh:                                            ; preds = %proto_item_set_generated.exit261
   %i.la = icmp sgt i32 %.2, -1
+  %6 = sext i32 %.2 to i64                        ; 3 uses
   br i1 %i.la, label %bb.bj, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  %6 = sext i32 %.2 to i64
   call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.88, ptr noundef @.str.86, i32 noundef 920, i64 noundef %6, i64 noundef 0) #13
   unreachable
 
 bb.bj:                                            ; preds = %bb.bh
-  %7 = zext nneg i32 %.2 to i64                   ; 2 uses
   br i1 %.1, label %bb.bk, label %bb.bq
 
 bb.bk:                                            ; preds = %bb.bj
   %i.lb = call ptr @get_mka_ckn_table()
-  %i.lc = getelementptr [112 x i8], ptr %i.lb, i64 %7
+  %i.lc = getelementptr [112 x i8], ptr %i.lb, i64 %6
   %i.ld = getelementptr i8, ptr %i.lc, i64 32
   %i.le = load ptr, ptr %i.ld, align 8
   %i.lf = load i32, ptr @hf_macsec_sak, align 4
@@ -367,7 +366,7 @@ bb.bp:                                            ; preds = %proto_item_set_gene
 
 bb.bq:                                            ; preds = %bb.bj
   %i.lz = load ptr, ptr @psk_config_data, align 8
-  %i.ma = getelementptr [24 x i8], ptr %i.lz, i64 %7
+  %i.ma = getelementptr [24 x i8], ptr %i.lz, i64 %6
   %i.mb = getelementptr i8, ptr %i.ma, i64 16
   %i.mc = load ptr, ptr %i.mb, align 8
   %i.md = load i32, ptr @hf_macsec_psk, align 4

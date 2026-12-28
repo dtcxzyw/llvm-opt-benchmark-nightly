@@ -203,24 +203,20 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br label %mpihelp_add_1.exit160
 
 bb.f:                                             ; preds = %bb.a
-  %i.q = ashr exact i32 %2, 1                     ; 21 uses
+  %i.q = ashr exact i32 %2, 1                     ; 20 uses
   %i.r = icmp slt i32 %i.q, 16                    ; 3 uses
+  %4 = sext i32 %2 to i64
+  %5 = getelementptr [8 x i8], ptr %0, i64 %4     ; 2 uses
+  %6 = sext i32 %i.q to i64                       ; 2 uses
+  %7 = getelementptr [8 x i8], ptr %1, i64 %6     ; 2 uses
   br i1 %i.r, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %4 = sext i32 %2 to i64
-  %5 = getelementptr [8 x i8], ptr %0, i64 %4
-  %6 = sext i32 %i.q to i64                       ; 2 uses
-  %7 = getelementptr [8 x i8], ptr %1, i64 %6
   tail call void @mpih_sqr_n_basecase(ptr noundef %5, ptr noundef %7, i32 noundef %i.q) #7
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.f
-  %8 = zext nneg i32 %2 to i64
-  %9 = getelementptr [8 x i8], ptr %0, i64 %8
-  %10 = zext nneg i32 %i.q to i64
-  %11 = getelementptr [8 x i8], ptr %1, i64 %10
-  tail call void @mpih_sqr_n(ptr noundef %9, ptr noundef %11, i32 noundef %i.q, ptr noundef %3) #7
+  tail call void @mpih_sqr_n(ptr noundef %5, ptr noundef %7, i32 noundef %i.q, ptr noundef %3) #7
   %.pre = zext nneg i32 %i.q to i64
   br label %bb.i
 
@@ -623,7 +619,7 @@ define internal fastcc void @mul_n(ptr noundef %0, ptr noundef %1, ptr noundef %
 bb.a:
   %i.a = and i32 %3, 1
   %.not = icmp eq i32 %i.a, 0
-  br i1 %.not, label %5, label %bb.b
+  br i1 %.not, label %bb.f, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = add nsw i32 %3, -1                       ; 6 uses
@@ -657,76 +653,71 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   store i64 %i.n, ptr %i.q, align 8
   br label %mpihelp_add_1.exit201
 
-5:                                                ; preds = %bb.a
-  %6 = ashr exact i32 %3, 1                       ; 24 uses
-  %7 = icmp slt i32 %6, 16                        ; 3 uses
-  br i1 %7, label %bb.f, label %bb.g
-
-bb.f:                                             ; preds = %5
+bb.f:                                             ; preds = %bb.a
+  %5 = ashr exact i32 %3, 1                       ; 23 uses
+  %6 = icmp slt i32 %5, 16                        ; 3 uses
   %i.r = sext i32 %3 to i64
-  %i.s = getelementptr [8 x i8], ptr %0, i64 %i.r
-  %i.t = sext i32 %6 to i64                       ; 3 uses
-  %i.u = getelementptr [8 x i8], ptr %1, i64 %i.t
-  %i.v = getelementptr [8 x i8], ptr %2, i64 %i.t
-  tail call fastcc void @mul_n_basecase(ptr noundef %i.s, ptr noundef %i.u, ptr noundef %i.v, i32 noundef %6) #7
+  %i.s = getelementptr [8 x i8], ptr %0, i64 %i.r ; 2 uses
+  %i.t = sext i32 %5 to i64                       ; 3 uses
+  %i.u = getelementptr [8 x i8], ptr %1, i64 %i.t ; 2 uses
+  %i.v = getelementptr [8 x i8], ptr %2, i64 %i.t ; 2 uses
+  br i1 %6, label %7, label %bb.g
+
+7:                                                ; preds = %bb.f
+  tail call fastcc void @mul_n_basecase(ptr noundef %i.s, ptr noundef %i.u, ptr noundef %i.v, i32 noundef %5) #7
   br label %bb.h
 
-bb.g:                                             ; preds = %5
-  %8 = zext nneg i32 %3 to i64
-  %9 = getelementptr [8 x i8], ptr %0, i64 %8
-  %10 = zext nneg i32 %6 to i64                   ; 2 uses
-  %11 = getelementptr [8 x i8], ptr %1, i64 %10
-  %12 = getelementptr [8 x i8], ptr %2, i64 %10
-  tail call fastcc void @mul_n(ptr noundef %9, ptr noundef %11, ptr noundef %12, i32 noundef %6, ptr noundef %4) #7, !srcloc !36
-  %.pre = zext nneg i32 %6 to i64
+bb.g:                                             ; preds = %bb.f
+  tail call fastcc void @mul_n(ptr noundef %i.s, ptr noundef %i.u, ptr noundef %i.v, i32 noundef %5, ptr noundef %4) #7, !srcloc !36
+  %.pre = zext nneg i32 %5 to i64
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.g, %bb.f
-  %.pre-phi = phi i64 [ %.pre, %bb.g ], [ %i.t, %bb.f ] ; 9 uses
+bb.h:                                             ; preds = %bb.g, %7
+  %.pre-phi = phi i64 [ %.pre, %bb.g ], [ %i.t, %7 ] ; 9 uses
   %i.w = getelementptr [8 x i8], ptr %1, i64 %.pre-phi ; 3 uses
-  %i.x = tail call i32 @mpihelp_cmp(ptr noundef %i.w, ptr noundef %1, i32 noundef %6) #6
+  %i.x = tail call i32 @mpihelp_cmp(ptr noundef %i.w, ptr noundef %1, i32 noundef %5) #6
   %i.y = icmp sgt i32 %i.x, -1
   br i1 %i.y, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %i.z = tail call i64 @mpihelp_sub_n(ptr noundef %0, ptr noundef %i.w, ptr noundef %1, i32 noundef %6) #6 ; 0 uses
+  %i.z = tail call i64 @mpihelp_sub_n(ptr noundef %0, ptr noundef %i.w, ptr noundef %1, i32 noundef %5) #6 ; 0 uses
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.h
-  %i.aa = tail call i64 @mpihelp_sub_n(ptr noundef %0, ptr noundef %1, ptr noundef %i.w, i32 noundef %6) #6 ; 0 uses
+  %i.aa = tail call i64 @mpihelp_sub_n(ptr noundef %0, ptr noundef %1, ptr noundef %i.w, i32 noundef %5) #6 ; 0 uses
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %.0172 = phi i32 [ 0, %bb.i ], [ 1, %bb.j ]     ; 2 uses
   %i.ab = getelementptr [8 x i8], ptr %2, i64 %.pre-phi ; 3 uses
-  %i.ac = tail call i32 @mpihelp_cmp(ptr noundef %i.ab, ptr noundef %2, i32 noundef %6) #6
+  %i.ac = tail call i32 @mpihelp_cmp(ptr noundef %i.ab, ptr noundef %2, i32 noundef %5) #6
   %i.ad = icmp sgt i32 %i.ac, -1
   %i.ae = getelementptr [8 x i8], ptr %0, i64 %.pre-phi ; 2 uses
   br i1 %i.ad, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.af = tail call i64 @mpihelp_sub_n(ptr noundef %i.ae, ptr noundef %i.ab, ptr noundef %2, i32 noundef %6) #6 ; 0 uses
+  %i.af = tail call i64 @mpihelp_sub_n(ptr noundef %i.ae, ptr noundef %i.ab, ptr noundef %2, i32 noundef %5) #6 ; 0 uses
   %i.ag = xor i32 %.0172, 1
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.k
-  %i.ah = tail call i64 @mpihelp_sub_n(ptr noundef %i.ae, ptr noundef %2, ptr noundef %i.ab, i32 noundef %6) #6 ; 0 uses
+  %i.ah = tail call i64 @mpihelp_sub_n(ptr noundef %i.ae, ptr noundef %2, ptr noundef %i.ab, i32 noundef %5) #6 ; 0 uses
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.l, %bb.m
   %.1 = phi i32 [ %i.ag, %bb.l ], [ %.0172, %bb.m ]
   %i.ai = getelementptr [8 x i8], ptr %0, i64 %.pre-phi ; 2 uses
-  br i1 %7, label %bb.o, label %.thread
+  br i1 %6, label %bb.o, label %.thread
 
 .thread:                                          ; preds = %bb.n
   %i.aj = zext nneg i32 %3 to i64
   %i.ak = getelementptr [8 x i8], ptr %4, i64 %i.aj
-  tail call fastcc void @mul_n(ptr noundef %4, ptr noundef %0, ptr noundef %i.ai, i32 noundef %6, ptr noundef %i.ak) #7, !srcloc !37
+  tail call fastcc void @mul_n(ptr noundef %4, ptr noundef %0, ptr noundef %i.ai, i32 noundef %5, ptr noundef %i.ak) #7, !srcloc !37
   br label %.lr.ph
 
 bb.o:                                             ; preds = %bb.n
-  tail call fastcc void @mul_n_basecase(ptr noundef %4, ptr noundef %0, ptr noundef %i.ai, i32 noundef %6) #7
-  %i.al = icmp sgt i32 %6, 0
+  tail call fastcc void @mul_n_basecase(ptr noundef %4, ptr noundef %0, ptr noundef %i.ai, i32 noundef %5) #7
+  %i.al = icmp sgt i32 %5, 0
   br i1 %i.al, label %.lr.ph, label %.._crit_edge_crit_edge
 
 .._crit_edge_crit_edge:                           ; preds = %bb.o
@@ -737,9 +728,9 @@ bb.o:                                             ; preds = %bb.n
   %i.am = zext nneg i32 %3 to i64                 ; 3 uses
   %i.an = getelementptr [8 x i8], ptr %0, i64 %i.am ; 5 uses
   %i.ao = getelementptr [8 x i8], ptr %0, i64 %.pre-phi ; 5 uses
-  %wide.trip.count = zext nneg i32 %6 to i64      ; 2 uses
+  %wide.trip.count = zext nneg i32 %5 to i64      ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
-  %i.ap = add nsw i32 %6, -1
+  %i.ap = add nsw i32 %5, -1
   %i.aq = icmp ult i32 %i.ap, 3
   br i1 %i.aq, label %.epil.preheader, label %.lr.ph.new
 
@@ -801,7 +792,7 @@ bb.q:                                             ; preds = %bb.q, %.epil.prehea
   %.pre-phi243 = phi i64 [ %.pre242, %.._crit_edge_crit_edge ], [ %i.am, %bb.q ], [ %i.am, %._crit_edge.loopexit.unr-lcssa ] ; 3 uses
   %i.bh = getelementptr [8 x i8], ptr %0, i64 %.pre-phi243 ; 6 uses
   %i.bi = getelementptr [8 x i8], ptr %i.bh, i64 %.pre-phi
-  %i.bj = tail call i64 @mpihelp_add_n(ptr noundef %i.bh, ptr noundef %i.bh, ptr noundef %i.bi, i32 noundef %6) #6 ; 2 uses
+  %i.bj = tail call i64 @mpihelp_add_n(ptr noundef %i.bh, ptr noundef %i.bh, ptr noundef %i.bi, i32 noundef %5) #6 ; 2 uses
   %.not179 = icmp eq i32 %.1, 0
   %i.bk = getelementptr [8 x i8], ptr %0, i64 %.pre-phi ; 4 uses
   br i1 %.not179, label %bb.s, label %bb.r
@@ -818,15 +809,15 @@ bb.s:                                             ; preds = %._crit_edge
 
 bb.t:                                             ; preds = %bb.r, %bb.s
   %.0173 = phi i64 [ %i.bm, %bb.r ], [ %i.bo, %bb.s ]
-  br i1 %7, label %bb.u, label %bb.v
+  br i1 %6, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
-  tail call fastcc void @mul_n_basecase(ptr noundef %4, ptr noundef %1, ptr noundef %2, i32 noundef %6) #7
+  tail call fastcc void @mul_n_basecase(ptr noundef %4, ptr noundef %1, ptr noundef %2, i32 noundef %5) #7
   br label %bb.w
 
 bb.v:                                             ; preds = %bb.t
   %i.bp = getelementptr [8 x i8], ptr %4, i64 %.pre-phi243
-  tail call fastcc void @mul_n(ptr noundef %4, ptr noundef %1, ptr noundef %2, i32 noundef %6, ptr noundef %i.bp) #7, !srcloc !38
+  tail call fastcc void @mul_n(ptr noundef %4, ptr noundef %1, ptr noundef %2, i32 noundef %5, ptr noundef %i.bp) #7, !srcloc !38
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
@@ -842,7 +833,7 @@ bb.x:                                             ; preds = %bb.w
   %i.bv = add i64 %i.bu, %i.bs                    ; 2 uses
   store i64 %i.bv, ptr %i.bt, align 8
   %i.bw = icmp uge i64 %i.bv, %i.bu
-  %i.bx = add nsw i32 %6, -1                      ; 2 uses
+  %i.bx = add nsw i32 %5, -1                      ; 2 uses
   %.not.i248 = icmp eq i32 %i.bx, 0
   %or.cond = select i1 %i.bw, i1 true, i1 %.not.i248
   br i1 %or.cond, label %mpihelp_add_1.exit, label %.lr.ph250
@@ -869,9 +860,9 @@ mpihelp_add_1.exit:                               ; preds = %.preheader30.i, %.m
   br i1 %i.bg, label %.lr.ph223.preheader, label %._crit_edge224
 
 .lr.ph223.preheader:                              ; preds = %mpihelp_add_1.exit
-  %wide.trip.count240 = zext nneg i32 %6 to i64   ; 2 uses
+  %wide.trip.count240 = zext nneg i32 %5 to i64   ; 2 uses
   %xtraiter255 = and i64 %wide.trip.count240, 3   ; 3 uses
-  %i.cc = add nsw i32 %6, -1
+  %i.cc = add nsw i32 %5, -1
   %i.cd = icmp ult i32 %i.cc, 3
   br i1 %i.cd, label %.lr.ph223.epil.preheader, label %.lr.ph223.preheader.new
 
@@ -930,7 +921,7 @@ mpihelp_add_1.exit:                               ; preds = %.preheader30.i, %.m
 
 ._crit_edge224:                                   ; preds = %._crit_edge224.loopexit.unr-lcssa, %.lr.ph223.epil, %mpihelp_add_1.exit
   %i.ct = getelementptr [8 x i8], ptr %4, i64 %.pre-phi
-  %i.cu = tail call i64 @mpihelp_add_n(ptr noundef %i.bq, ptr noundef %i.bq, ptr noundef %i.ct, i32 noundef %6) #6
+  %i.cu = tail call i64 @mpihelp_add_n(ptr noundef %i.bq, ptr noundef %i.bq, ptr noundef %i.ct, i32 noundef %5) #6
   %.not181 = icmp eq i64 %i.cu, 0
   br i1 %.not181, label %mpihelp_add_1.exit201, label %bb.y
 

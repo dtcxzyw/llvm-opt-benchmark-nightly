@@ -205,13 +205,13 @@ bb.a:
   %switch115 = icmp ult i32 %.off114, 2
   %i.l = shl nuw nsw i32 %1, 1
   %i.m = mul nuw nsw i32 %1, 3
+  %5 = sext i32 %2 to i64                         ; 2 uses
   %i.n = zext nneg i32 %1 to i64                  ; 9 uses
   %i.o = zext nneg i32 %i.l to i64                ; 3 uses
   %i.p = zext nneg i32 %i.m to i64                ; 3 uses
   br i1 %switch115, label %.lr.ph.split.us.preheader, label %.lr.ph.split.preheader
 
 .lr.ph.split.preheader:                           ; preds = %.lr.ph
-  %5 = sext i32 %2 to i64
   %wide.trip.count = zext nneg i32 %1 to i64
   %invariant.gep = getelementptr inbounds nuw i8, ptr %3, i64 %i.n
   %invariant.gep200 = getelementptr inbounds nuw i8, ptr %3, i64 %i.o
@@ -219,7 +219,6 @@ bb.a:
   br label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
-  %6 = zext nneg i32 %2 to i64
   %invariant.gep204 = getelementptr i8, ptr %3, i64 %i.n ; 7 uses
   %invariant.gep206 = getelementptr i8, ptr %3, i64 %i.o ; 4 uses
   %invariant.gep208 = getelementptr i8, ptr %3, i64 %i.p ; 5 uses
@@ -321,7 +320,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader277, %_Z21stbiw__linear_to_rgbePhPf.exit119.us
   %indvars.iv167 = phi i64 [ %indvars.iv.next168, %_Z21stbiw__linear_to_rgbePhPf.exit119.us ], [ %indvars.iv167.ph, %.lr.ph.split.us.preheader277 ] ; 6 uses
-  %i.az = mul nuw nsw i64 %indvars.iv167, %6
+  %i.az = mul nuw nsw i64 %indvars.iv167, %5
   %i.ba = getelementptr [4 x i8], ptr %4, i64 %i.az ; 3 uses
   %i.bb = getelementptr i8, ptr %i.ba, i64 8
   %i.bc = load float, ptr %i.bb, align 4, !tbaa !62 ; 3 uses

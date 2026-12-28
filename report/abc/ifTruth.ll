@@ -23,11 +23,9 @@ bb.a:
   %i.b = icmp sgt i32 %1, 1
   %i.c = sext i32 %3 to i64
   %.idx.i = shl nsw i64 %i.c, 3                   ; 2 uses
-  %i.d = getelementptr inbounds i8, ptr %0, i64 %.idx.i
+  %i.d = getelementptr inbounds i8, ptr %0, i64 %.idx.i ; 2 uses
   %i.e = icmp sgt i32 %3, 0                       ; 3 uses
-  %i.f = zext i32 %3 to i64                       ; 4 uses
-  %.idx65.i = shl nuw nsw i64 %i.f, 3
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 %.idx65.i
+  %i.f = zext i32 %3 to i64                       ; 3 uses
   br i1 %i.b, label %.split.us, label %.split48.us
 
 .split.us:                                        ; preds = %bb.a
@@ -298,7 +296,7 @@ bb.i:                                             ; preds = %bb.g
   %i.ci = shufflevector <2 x i32> %i.ch, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   store <2 x i32> %i.ci, ptr %i.cg, align 4, !tbaa !14
   %i.cj = getelementptr inbounds nuw i8, ptr %.05462.i.us, i64 16 ; 2 uses
-  %i.ck = icmp ult ptr %i.cj, %6
+  %i.ck = icmp ult ptr %i.cj, %i.d
   br i1 %i.ck, label %.lr.ph.i.us, label %Abc_TtSwapAdjacent.exit.us43, !llvm.loop !79
 
 bb.j:                                             ; preds = %bb.f

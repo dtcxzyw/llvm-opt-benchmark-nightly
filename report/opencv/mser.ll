@@ -205,7 +205,7 @@ define linkonce_odr hidden void @_ZN2cv9MSER_Impl11preprocess1ERKNS_3MatEPi(ptr 
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %2, i8 0, i64 1024, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !71   ; 10 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !71   ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load i32, ptr %i.c, align 8, !tbaa !34   ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 4 uses
@@ -377,11 +377,11 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   %i.bm = add i32 %i.b, -1                        ; 3 uses
   %i.bn = sext i32 %i.bm to i64                   ; 7 uses
   %i.bo = icmp sgt i32 %i.b, 2
+  %3 = sext i32 %i.b to i64                       ; 6 uses
   %wide.trip.count64 = zext i32 %i.at to i64      ; 5 uses
   br i1 %i.bo, label %.lr.ph45.us.preheader, label %.lr.ph47.split.preheader
 
 .lr.ph47.split.preheader:                         ; preds = %.lr.ph47
-  %3 = sext i32 %i.b to i64                       ; 5 uses
   %i.bp = add nsw i64 %wide.trip.count64, -1      ; 3 uses
   %min.iters.check83 = icmp ugt i64 %i.bp, 7
   %ident.check.not = icmp eq i32 %i.b, 1
@@ -439,7 +439,6 @@ middle.block89:                                   ; preds = %vector.body86
   br i1 %i.cc, label %._crit_edge48, label %.lr.ph47.split
 
 .lr.ph45.us.preheader:                            ; preds = %.lr.ph47
-  %4 = zext nneg i32 %i.b to i64
   %wide.trip.count59 = zext i32 %i.bm to i64
   %i.cd = add nsw i64 %wide.trip.count59, -1      ; 3 uses
   %xtraiter98 = and i64 %i.cd, 1
@@ -453,7 +452,7 @@ middle.block89:                                   ; preds = %vector.body86
   %indvars.iv61 = phi i64 [ 1, %.lr.ph45.us.preheader ], [ %indvars.iv.next62, %._crit_edge.us ] ; 3 uses
   %i.cf = mul i64 %i.bk, %indvars.iv61
   %i.cg = getelementptr inbounds nuw i8, ptr %i.bi, i64 %i.cf ; 3 uses
-  %i.ch = mul nuw nsw i64 %indvars.iv61, %4
+  %i.ch = mul nuw nsw i64 %indvars.iv61, %3
   %i.ci = getelementptr inbounds nuw [4 x i8], ptr %i.bl, i64 %i.ch ; 5 uses
   %i.cj = getelementptr inbounds [4 x i8], ptr %i.ci, i64 %i.bn
   store i32 -1610612736, ptr %i.cj, align 4, !tbaa !42

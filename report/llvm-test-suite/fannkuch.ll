@@ -158,17 +158,13 @@ bb.c:                                             ; preds = %._crit_edge.i
 
 .preheader.i:                                     ; preds = %._crit_edge109.i, %.preheader95.preheader.i
   %.089.i = phi i64 [ %i.cd, %._crit_edge109.i ], [ 0, %.preheader95.preheader.i ]
-  %.081.i = phi i32 [ %i.cf, %._crit_edge109.i ], [ %i.bt, %.preheader95.preheader.i ] ; 4 uses
+  %.081.i = phi i32 [ %i.cf, %._crit_edge109.i ], [ %i.bt, %.preheader95.preheader.i ] ; 3 uses
   %i.bw = icmp sgt i32 %.081.i, 2
-  br i1 %i.bw, label %.lr.ph108.preheader.i, label %.preheader.._crit_edge109_crit_edge.i
-
-.preheader.._crit_edge109_crit_edge.i:            ; preds = %.preheader.i
-  %.pre.i = sext i32 %.081.i to i64
-  br label %._crit_edge109.i
+  %.pre.i = sext i32 %.081.i to i64               ; 2 uses
+  br i1 %i.bw, label %.lr.ph108.preheader.i, label %._crit_edge109.i
 
 .lr.ph108.preheader.i:                            ; preds = %.preheader.i
-  %2 = zext nneg i32 %.081.i to i64               ; 2 uses
-  %i.bx = add nsw i64 %2, -1
+  %i.bx = add nsw i64 %.pre.i, -1
   br label %.lr.ph108.i
 
 .lr.ph108.i:                                      ; preds = %.lr.ph108.i, %.lr.ph108.preheader.i
@@ -185,10 +181,9 @@ bb.c:                                             ; preds = %._crit_edge.i
   %i.cc = icmp slt i64 %indvars.iv.next123.i, %indvars.iv.next121.i
   br i1 %i.cc, label %.lr.ph108.i, label %._crit_edge109.i, !llvm.loop !12
 
-._crit_edge109.i:                                 ; preds = %.lr.ph108.i, %.preheader.._crit_edge109_crit_edge.i
-  %.pre-phi.i = phi i64 [ %.pre.i, %.preheader.._crit_edge109_crit_edge.i ], [ %2, %.lr.ph108.i ]
+._crit_edge109.i:                                 ; preds = %.lr.ph108.i, %.preheader.i
   %i.cd = add nuw nsw i64 %.089.i, 1              ; 2 uses
-  %i.ce = getelementptr inbounds [4 x i8], ptr %i.a, i64 %.pre-phi.i ; 2 uses
+  %i.ce = getelementptr inbounds [4 x i8], ptr %i.a, i64 %.pre.i ; 2 uses
   %i.cf = load i32, ptr %i.ce, align 4, !tbaa !7  ; 2 uses
   store i32 %.081.i, ptr %i.ce, align 4, !tbaa !7
   %.not93.i = icmp eq i32 %i.cf, 0

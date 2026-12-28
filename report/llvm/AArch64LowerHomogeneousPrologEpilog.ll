@@ -202,17 +202,10 @@ bb.ba:                                            ; preds = %.critedge37.i.i.i.i
   br i1 %.not152.i.i.i.i, label %.preheader.i.i.i.i, label %.thread147.i.i.i.i
 
 .preheader.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i, %.critedge37.i.i.i.i.i, %.lr.ph66.i.i.i.i.i, %.critedge39.i.i.i.i.i, %"_ZN4llvm12is_containedIRNS_15SmallVectorImplIjEENS_7AArch643$_0EEEbOT_RKT0_.exit.i90.i.i.i.i", %._crit_edge._crit_edge57.i.i.i.i.i86.i.i.i.i, %._crit_edge.i.i.i.i.i83.i.i.i.i
-  %i.nv = add nsw i32 %.pre.i13.i.i.i, -2         ; 3 uses
+  %i.nv = add nsw i32 %.pre.i13.i.i.i, -2         ; 2 uses
   %i.nw = icmp sgt i32 %.pre.i13.i.i.i, 2
-  br i1 %i.nw, label %.lr.ph180.i.i.i.i, label %.preheader..thread_crit_edge.i.i.i.i
-
-.preheader..thread_crit_edge.i.i.i.i:             ; preds = %.preheader.i.i.i.i
-  %.pre193.i.i.i.i = sext i32 %i.nv to i64
-  br label %.thread.i32.i.i.i
-
-.lr.ph180.i.i.i.i:                                ; preds = %.preheader.i.i.i.i
-  %14 = zext nneg i32 %i.nv to i64                ; 2 uses
-  br label %bb.bb
+  %.pre193.i.i.i.i = sext i32 %i.nv to i64        ; 2 uses
+  br i1 %i.nw, label %bb.bb, label %.thread.i32.i.i.i
 
 .thread147.i.i.i.i:                               ; preds = %.critedge39.i.i.i.i.i
   %i.nx = load ptr, ptr %i.a, align 8, !tbaa !32
@@ -256,11 +249,10 @@ bb.ba:                                            ; preds = %.critedge37.i.i.i.i
   call void @_ZN4llvm12MachineInstr15copyImplicitOpsERNS_15MachineFunctionERKS0_(ptr noundef nonnull align 8 dereferenceable(80) %i.of, ptr noundef nonnull align 8 dereferenceable(1065) %i.oe, ptr noundef nonnull align 8 dereferenceable(80) %.sroa.010.049.i.i) #19
   br label %bb.bc
 
-.thread.i32.i.i.i:                                ; preds = %bb.bb, %.preheader..thread_crit_edge.i.i.i.i
-  %.pre-phi.i.i.i.i = phi i64 [ %.pre193.i.i.i.i, %.preheader..thread_crit_edge.i.i.i.i ], [ %14, %bb.bb ]
+.thread.i32.i.i.i:                                ; preds = %bb.bb, %.preheader.i.i.i.i
   %i.os = load ptr, ptr %0, align 8, !tbaa !302
   %i.ot = load ptr, ptr %4, align 8, !tbaa !20    ; 2 uses
-  %i.ou = getelementptr inbounds nuw [4 x i8], ptr %i.ot, i64 %.pre-phi.i.i.i.i
+  %i.ou = getelementptr inbounds nuw [4 x i8], ptr %i.ot, i64 %.pre193.i.i.i.i
   %i.ov = load i32, ptr %i.ou, align 4, !tbaa !220
   %i.ow = shl nuw i64 %i.io, 32
   %sext.i33.i.i.i = add i64 %i.ow, -4294967296
@@ -270,8 +262,8 @@ bb.ba:                                            ; preds = %.critedge37.i.i.i.i
   call fastcc void @_ZL8emitLoadRN4llvm15MachineFunctionERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_15TargetInstrInfoEjjib(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.07.049.i, ptr nonnull %.sroa.010.049.i.i, ptr noundef nonnull align 8 dereferenceable(112) %i.os, i32 noundef %i.ov, i32 noundef %i.oz, i32 noundef %.pre.i13.i.i.i, i1 noundef zeroext true)
   br label %.loopexit.i.i.i.i
 
-bb.bb:                                            ; preds = %bb.bb, %.lr.ph180.i.i.i.i
-  %indvars.iv.i35.i.i.i = phi i64 [ 0, %.lr.ph180.i.i.i.i ], [ %indvars.iv.next.i36.i.i.i, %bb.bb ] ; 3 uses
+bb.bb:                                            ; preds = %.preheader.i.i.i.i, %bb.bb
+  %indvars.iv.i35.i.i.i = phi i64 [ %indvars.iv.next.i36.i.i.i, %bb.bb ], [ 0, %.preheader.i.i.i.i ] ; 3 uses
   %i.pa = load ptr, ptr %0, align 8, !tbaa !302
   %i.pb = load ptr, ptr %4, align 8, !tbaa !20
   %i.pc = getelementptr inbounds nuw [4 x i8], ptr %i.pb, i64 %indvars.iv.i35.i.i.i ; 2 uses
@@ -282,8 +274,8 @@ bb.bb:                                            ; preds = %bb.bb, %.lr.ph180.i
   %i.ph = sub nuw nsw i32 %i.nv, %i.pg
   call fastcc void @_ZL8emitLoadRN4llvm15MachineFunctionERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_15TargetInstrInfoEjjib(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.07.049.i, ptr nonnull %.sroa.010.049.i.i, ptr noundef nonnull align 8 dereferenceable(112) %i.pa, i32 noundef %i.pd, i32 noundef %i.pf, i32 noundef %i.ph, i1 noundef zeroext false)
   %indvars.iv.next.i36.i.i.i = add nuw nsw i64 %indvars.iv.i35.i.i.i, 2 ; 2 uses
-  %15 = icmp samesign ult i64 %indvars.iv.next.i36.i.i.i, %14
-  br i1 %15, label %bb.bb, label %.thread.i32.i.i.i, !llvm.loop !299
+  %14 = icmp slt i64 %indvars.iv.next.i36.i.i.i, %.pre193.i.i.i.i
+  br i1 %14, label %bb.bb, label %.thread.i32.i.i.i, !llvm.loop !299
 
 bb.bc:                                            ; preds = %.thread147.i.i.i.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i.i.i.i
   %.sroa.0.2.i.i = phi ptr [ %i.bt, %.thread147.i.i.i.i ], [ %i.ls, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i.i.i.i ] ; 2 uses

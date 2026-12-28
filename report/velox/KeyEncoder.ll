@@ -205,19 +205,14 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.o
   %i.fa = load ptr, ptr %i.d, align 8, !tbaa !1188 ; 6 uses
   %i.fb = invoke noundef ptr @_ZN8facebook5velox10ScratchPtrIPiLi64EE3getEi(ptr noundef nonnull align 8 dereferenceable(600) %7, i32 noundef %i.ez)
-          to label %.preheader167.i unwind label %bb.q ; 4 uses
+          to label %._crit_edge178.thread.i.a unwind label %bb.q ; 4 uses
 
-.preheader167.i:                                  ; preds = %bb.p
+._crit_edge178.thread.i.a:                        ; preds = %bb.p
   %10 = icmp sgt i32 %i.ez, 0
-  br i1 %10, label %iter.check273, label %._crit_edge178.thread.i.a
+  %11 = sext i32 %i.ez to i64                     ; 8 uses
+  br i1 %10, label %iter.check273, label %._crit_edge178.thread.i
 
-._crit_edge178.thread.i.a:                        ; preds = %.preheader167.i
-  %11 = sext i32 %i.ez to i64                     ; 2 uses
-  %12 = getelementptr inbounds nuw [4 x i8], ptr %i.dd, i64 %11
-  br label %.lr.ph.i.preheader.i
-
-iter.check273:                                    ; preds = %.preheader167.i
-  %wide.trip.count.i = zext nneg i32 %i.ez to i64 ; 8 uses
+iter.check273:                                    ; preds = %._crit_edge178.thread.i.a
   %min.iters.check256 = icmp ult i32 %i.ez, 4
   br i1 %min.iters.check256, label %.lr.ph177.i.preheader, label %vector.main.loop.iter.check257
 
@@ -226,8 +221,7 @@ vector.main.loop.iter.check257:                   ; preds = %iter.check273
   br i1 %min.iters.check258, label %vec.epilog.ph277, label %vector.ph259
 
 vector.ph259:                                     ; preds = %vector.main.loop.iter.check257
-  %13 = and i64 %wide.trip.count.i, 12
-  %n.vec260 = and i64 %wide.trip.count.i, 2147483632 ; 4 uses
+  %n.vec260 = and i64 %11, 2147483632             ; 4 uses
   br label %vector.body261
 
 vector.body261:                                   ; preds = %vector.ph259, %vector.body261
@@ -261,16 +255,17 @@ vector.body261:                                   ; preds = %vector.ph259, %vect
   br i1 %i.fo, label %middle.block271, label %vector.body261, !llvm.loop !2979
 
 middle.block271:                                  ; preds = %vector.body261
-  %cmp.n272 = icmp eq i64 %n.vec260, %wide.trip.count.i
+  %cmp.n272 = icmp eq i64 %n.vec260, %11
   br i1 %cmp.n272, label %._crit_edge178.i, label %vec.epilog.iter.check274
 
 vec.epilog.iter.check274:                         ; preds = %middle.block271
-  %min.epilog.iters.check276 = icmp eq i64 %13, 0
+  %12 = and i32 %i.ez, 12
+  %min.epilog.iters.check276 = icmp eq i32 %12, 0
   br i1 %min.epilog.iters.check276, label %.lr.ph177.i.preheader, label %vec.epilog.ph277, !prof !1379
 
 vec.epilog.ph277:                                 ; preds = %vector.main.loop.iter.check257, %vec.epilog.iter.check274
   %vec.epilog.resume.val278 = phi i64 [ %n.vec260, %vec.epilog.iter.check274 ], [ 0, %vector.main.loop.iter.check257 ]
-  %n.vec279 = and i64 %wide.trip.count.i, 2147483644 ; 3 uses
+  %n.vec279 = and i64 %11, 2147483644             ; 3 uses
   br label %vec.epilog.vector.body280
 
 vec.epilog.vector.body280:                        ; preds = %vec.epilog.vector.body280, %vec.epilog.ph277
@@ -286,21 +281,24 @@ vec.epilog.vector.body280:                        ; preds = %vec.epilog.vector.b
   br i1 %i.fs, label %vec.epilog.middle.block285, label %vec.epilog.vector.body280, !llvm.loop !2980
 
 vec.epilog.middle.block285:                       ; preds = %vec.epilog.vector.body280
-  %cmp.n286 = icmp eq i64 %n.vec279, %wide.trip.count.i
+  %cmp.n286 = icmp eq i64 %n.vec279, %11
   br i1 %cmp.n286, label %._crit_edge178.i, label %.lr.ph177.i.preheader
 
 .lr.ph177.i.preheader:                            ; preds = %iter.check273, %vec.epilog.iter.check274, %vec.epilog.middle.block285
   %indvars.iv204.i.ph = phi i64 [ 0, %iter.check273 ], [ %n.vec260, %vec.epilog.iter.check274 ], [ %n.vec279, %vec.epilog.middle.block285 ]
   br label %.lr.ph177.i
 
+._crit_edge178.thread.i:                          ; preds = %._crit_edge178.thread.i.a
+  %13 = getelementptr inbounds nuw [4 x i8], ptr %i.dd, i64 %11
+  br label %.lr.ph.i.preheader.i
+
 ._crit_edge178.i:                                 ; preds = %.lr.ph177.i, %vec.epilog.middle.block285, %middle.block271
-  %i.ft = getelementptr inbounds nuw [4 x i8], ptr %i.dd, i64 %wide.trip.count.i ; 2 uses
+  %i.ft = getelementptr inbounds nuw [4 x i8], ptr %i.dd, i64 %11 ; 2 uses
   %i.fu = icmp samesign ugt i32 %i.ez, 8
   br i1 %i.fu, label %.lr.ph.i.preheader.i, label %._crit_edge.i.thread.i
 
-.lr.ph.i.preheader.i:                             ; preds = %._crit_edge178.i, %._crit_edge178.thread.i.a
-  %i.fv = phi ptr [ %12, %._crit_edge178.thread.i.a ], [ %i.ft, %._crit_edge178.i ] ; 2 uses
-  %14 = phi i64 [ %11, %._crit_edge178.thread.i.a ], [ %wide.trip.count.i, %._crit_edge178.i ]
+.lr.ph.i.preheader.i:                             ; preds = %._crit_edge178.i, %._crit_edge178.thread.i
+  %i.fv = phi ptr [ %13, %._crit_edge178.thread.i ], [ %i.ft, %._crit_edge178.i ] ; 2 uses
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i, %.lr.ph.i.preheader.i
@@ -311,7 +309,7 @@ vec.epilog.middle.block285:                       ; preds = %vec.epilog.vector.b
   %i.fy = call <8 x i32> @llvm.x86.avx2.gather.d.d.256(<8 x i32> zeroinitializer, ptr %i.cg, <8 x i32> %i.fx, <8 x i32> splat (i32 -1), i8 4)
   store <8 x i32> %i.fy, ptr %i.fw, align 1, !tbaa !1110
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 8 ; 2 uses
-  %i.fz = icmp ult i64 %indvars.iv.next.i.i, %14
+  %i.fz = icmp ult i64 %indvars.iv.next.i.i, %11
   %indvars.iv.next37.i.i = add nuw nsw i64 %indvars.iv36.i.i, 8
   br i1 %i.fz, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !2981
 
@@ -352,7 +350,7 @@ bb.q:                                             ; preds = %bb.p, %bb.n
   %i.gr = getelementptr inbounds nuw [8 x i8], ptr %i.fb, i64 %indvars.iv204.i
   store ptr %i.gq, ptr %i.gr, align 8, !tbaa !1186
   %indvars.iv.next205.i = add nuw nsw i64 %indvars.iv204.i, 1 ; 2 uses
-  %exitcond207.not.i = icmp eq i64 %indvars.iv.next205.i, %wide.trip.count.i
+  %exitcond207.not.i = icmp eq i64 %indvars.iv.next205.i, %11
   br i1 %exitcond207.not.i, label %._crit_edge178.i, label %.lr.ph177.i, !llvm.loop !2982
 
 _ZN8facebook5velox4simd9transposeIiiN5xsimd4fma3INS3_4avx2EEEEEvPKT_N5folly5RangeIPKT0_EEPS7_.exit.i: ; preds = %._crit_edge.i.thread.i, %._crit_edge.i.i

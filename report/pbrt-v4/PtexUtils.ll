@@ -204,15 +204,15 @@ _ZN4Ptex4v2_49PtexUtils12_GLOBAL__N_18divalphaIhEEvPT_iiif.exit: ; preds = %..lo
 define hidden void @_ZN4Ptex4v2_49PtexUtils11genRfaceidsEPKNS0_8FaceInfoEiPjS5_(ptr noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) %2, ptr noundef %3) local_unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0                       ; 2 uses
+  %4 = sext i32 %1 to i64                         ; 4 uses
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %1 to i64      ; 3 uses
   %min.iters.check = icmp ult i32 %1, 8
   br i1 %min.iters.check, label %.lr.ph.preheader32, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
-  %n.vec = and i64 %wide.trip.count, 2147483640   ; 3 uses
+  %n.vec = and i64 %4, 2147483640                 ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -229,7 +229,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.d, label %middle.block, label %vector.body, !llvm.loop !261
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  %cmp.n = icmp eq i64 %n.vec, %4
   br i1 %cmp.n, label %.lr.ph.i.i.i.i.preheader, label %.lr.ph.preheader32
 
 .lr.ph.preheader32:                               ; preds = %.lr.ph.preheader, %middle.block
@@ -241,7 +241,6 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.e, label %._crit_edge21, label %bb.b
 
 bb.b:                                             ; preds = %._crit_edge
-  %4 = sext i32 %1 to i64
   %.lhs.trunc31 = add i32 %1, 1
   %i.f = sdiv i32 %.lhs.trunc31, 2
   %.sext = sext i32 %i.f to i64
@@ -322,7 +321,7 @@ _ZSt11stable_sortIPjN4Ptex4v2_49PtexUtils12_GLOBAL__N_115CompareRfaceIdsEEvT_S6_
   %i.x = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.x, ptr %i.w, align 4, !tbaa !25
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %4
   br i1 %exitcond.not, label %.lr.ph.i.i.i.i.preheader, label %.lr.ph, !llvm.loop !263
 
 ._crit_edge21.loopexit.unr-lcssa:                 ; preds = %.lr.ph20

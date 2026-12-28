@@ -204,12 +204,12 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br label %._crit_edge82
 
 .lr.ph76:                                         ; preds = %.preheader
-  %i.r = mul nsw i32 %3, 3                        ; 3 uses
+  %i.r = mul nsw i32 %3, 3
+  %8 = sext i32 %i.r to i64                       ; 7 uses
   br i1 %.not.not, label %.lr.ph76.split.us, label %.lr.ph76.split.preheader
 
 .lr.ph76.split.preheader:                         ; preds = %.lr.ph76
   %i.s = add nsw i32 %i.o, -1
-  %8 = sext i32 %i.r to i64
   %i.t = zext nneg i32 %i.s to i64
   %i.u = sext i32 %3 to i64
   %wide.trip.count89 = zext nneg i32 %i.o to i64
@@ -220,7 +220,6 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %i.v, label %.lr.ph.us.us.preheader, label %.lr.ph76.split.us.split.preheader
 
 .lr.ph76.split.us.split.preheader:                ; preds = %.lr.ph76.split.us
-  %9 = sext i32 %i.r to i64                       ; 5 uses
   %wide.trip.count94 = zext nneg i32 %i.o to i64  ; 2 uses
   %xtraiter132 = and i64 %wide.trip.count94, 3    ; 3 uses
   %i.w = icmp ult i32 %i.o, 4
@@ -232,7 +231,6 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 .lr.ph.us.us.preheader:                           ; preds = %.lr.ph76.split.us
   %i.x = add nsw i32 %3, -1                       ; 3 uses
-  %10 = zext nneg i32 %i.r to i64
   %i.y = zext nneg i32 %3 to i64
   %wide.trip.count104 = zext nneg i32 %i.o to i64
   %wide.trip.count99 = zext i32 %i.x to i64       ; 2 uses
@@ -245,7 +243,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 .lr.ph.us.us:                                     ; preds = %.lr.ph.us.us.preheader, %._crit_edge.us.us
   %indvars.iv101 = phi i64 [ 0, %.lr.ph.us.us.preheader ], [ %indvars.iv.next102, %._crit_edge.us.us ] ; 4 uses
-  %i.aa = mul nuw nsw i64 %indvars.iv101, %10     ; 2 uses
+  %i.aa = mul nuw nsw i64 %indvars.iv101, %8      ; 2 uses
   %i.ab = getelementptr [8 x i8], ptr %1, i64 %i.aa
   %i.ac = getelementptr i8, ptr %i.ab, i64 8
   %i.ad = load i64, ptr %i.ac, align 8, !tbaa !66 ; 3 uses
@@ -331,28 +329,28 @@ bb.h:                                             ; preds = %.epil.preheader137
 .lr.ph76.split.us.split:                          ; preds = %.lr.ph76.split.us.split, %.lr.ph76.split.us.split.preheader.new
   %indvars.iv91 = phi i64 [ 0, %.lr.ph76.split.us.split.preheader.new ], [ %indvars.iv.next92.3, %.lr.ph76.split.us.split ] ; 6 uses
   %niter136 = phi i64 [ 0, %.lr.ph76.split.us.split.preheader.new ], [ %niter136.next.3, %.lr.ph76.split.us.split ]
-  %i.bd = mul nsw i64 %indvars.iv91, %9
+  %i.bd = mul nsw i64 %indvars.iv91, %8
   %i.be = getelementptr [8 x i8], ptr %1, i64 %i.bd
   %i.bf = getelementptr i8, ptr %i.be, i64 8
   %i.bg = load i64, ptr %i.bf, align 8, !tbaa !66
   %i.bh = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %indvars.iv91
   store i64 %i.bg, ptr %i.bh, align 8, !tbaa !66
   %indvars.iv.next92 = or disjoint i64 %indvars.iv91, 1 ; 2 uses
-  %i.bi = mul nsw i64 %indvars.iv.next92, %9
+  %i.bi = mul nsw i64 %indvars.iv.next92, %8
   %i.bj = getelementptr [8 x i8], ptr %1, i64 %i.bi
   %i.bk = getelementptr i8, ptr %i.bj, i64 8
   %i.bl = load i64, ptr %i.bk, align 8, !tbaa !66
   %i.bm = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %indvars.iv.next92
   store i64 %i.bl, ptr %i.bm, align 8, !tbaa !66
   %indvars.iv.next92.1 = or disjoint i64 %indvars.iv91, 2 ; 2 uses
-  %i.bn = mul nsw i64 %indvars.iv.next92.1, %9
+  %i.bn = mul nsw i64 %indvars.iv.next92.1, %8
   %i.bo = getelementptr [8 x i8], ptr %1, i64 %i.bn
   %i.bp = getelementptr i8, ptr %i.bo, i64 8
   %i.bq = load i64, ptr %i.bp, align 8, !tbaa !66
   %i.br = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %indvars.iv.next92.1
   store i64 %i.bq, ptr %i.br, align 8, !tbaa !66
   %indvars.iv.next92.2 = or disjoint i64 %indvars.iv91, 3 ; 2 uses
-  %i.bs = mul nsw i64 %indvars.iv.next92.2, %9
+  %i.bs = mul nsw i64 %indvars.iv.next92.2, %8
   %i.bt = getelementptr [8 x i8], ptr %1, i64 %i.bs
   %i.bu = getelementptr i8, ptr %i.bt, i64 8
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !66
@@ -489,7 +487,7 @@ bb.q:                                             ; preds = %.epil.preheader
 .lr.ph76.split.us.split.epil:                     ; preds = %.lr.ph76.split.us.split.epil, %.lr.ph76.split.us.split.epil.preheader
   %indvars.iv91.epil = phi i64 [ %indvars.iv91.epil.init, %.lr.ph76.split.us.split.epil.preheader ], [ %indvars.iv.next92.epil, %.lr.ph76.split.us.split.epil ] ; 3 uses
   %epil.iter = phi i64 [ 0, %.lr.ph76.split.us.split.epil.preheader ], [ %epil.iter.next, %.lr.ph76.split.us.split.epil ]
-  %i.df = mul nsw i64 %indvars.iv91.epil, %9
+  %i.df = mul nsw i64 %indvars.iv91.epil, %8
   %i.dg = getelementptr [8 x i8], ptr %1, i64 %i.df
   %i.dh = getelementptr i8, ptr %i.dg, i64 8
   %i.di = load i64, ptr %i.dh, align 8, !tbaa !66

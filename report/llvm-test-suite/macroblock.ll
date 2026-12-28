@@ -205,9 +205,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 136
   %i.c = sext i32 %6 to i64                       ; 13 uses
   %i.d = getelementptr inbounds [8 x i8], ptr %i.b, i64 %i.c ; 2 uses
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !9    ; 7 uses
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !9    ; 5 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 4
-  %i.g = load i32, ptr %i.f, align 4, !tbaa !9    ; 4 uses
+  %i.g = load i32, ptr %i.f, align 4, !tbaa !9    ; 3 uses
   %i.h = load ptr, ptr @img, align 8, !tbaa !141  ; 6 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 14224
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !167
@@ -267,36 +267,30 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   %i.as = getelementptr inbounds [128 x i8], ptr %i.ar, i64 %i.ak ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 6 uses
   %i.au = getelementptr inbounds nuw i8, ptr %i.n, i64 36 ; 12 uses
-  br i1 %i.aj, label %.preheader70.lr.ph.split.us, label %._crit_edge86
+  br i1 %i.aj, label %.preheader70.us.preheader.a, label %._crit_edge86
 
-.preheader70.lr.ph.split.us:                      ; preds = %.preheader70.lr.ph
+.preheader70.us.preheader.a:                      ; preds = %.preheader70.lr.ph
   %8 = icmp sgt i32 %i.g, 0
   %9 = sext i32 %0 to i64                         ; 3 uses
-  br i1 %8, label %.preheader70.lr.ph.split.us.split.us.a, label %.preheader70.us.preheader.a
+  %i.av = sext i32 %i.e to i64                    ; 3 uses
+  %i.aw = sext i32 %2 to i64                      ; 3 uses
+  %i.ax = sext i32 %1 to i64                      ; 3 uses
+  %i.ay = sext i32 %i.g to i64                    ; 3 uses
+  %i.az = sext i32 %3 to i64                      ; 3 uses
+  br i1 %8, label %.preheader70.lr.ph.split.us.split.us, label %.preheader70.lr.ph.split.us.split.us.a
 
-.preheader70.us.preheader.a:                      ; preds = %.preheader70.lr.ph.split.us
-  %i.av = sext i32 %i.e to i64
-  %i.aw = sext i32 %2 to i64
-  %i.ax = sext i32 %1 to i64
-  %i.ay = sext i32 %i.g to i64
-  %i.az = sext i32 %3 to i64
+.preheader70.lr.ph.split.us.split.us.a:           ; preds = %.preheader70.us.preheader.a
   %10 = add i32 %5, 2
   br label %.preheader70.us
 
-.preheader70.lr.ph.split.us.split.us.a:           ; preds = %.preheader70.lr.ph.split.us
-  %11 = sext i32 %2 to i64                        ; 2 uses
-  %12 = sext i32 %1 to i64                        ; 2 uses
-  %13 = zext nneg i32 %i.g to i64                 ; 2 uses
-  %14 = sext i32 %3 to i64                        ; 2 uses
+.preheader70.lr.ph.split.us.split.us:             ; preds = %.preheader70.us.preheader.a
   br i1 %i.aq, label %.preheader70.us.us.us.preheader, label %.preheader70.us.us.preheader
 
-.preheader70.us.us.preheader:                     ; preds = %.preheader70.lr.ph.split.us.split.us.a
-  %15 = sext i32 %i.e to i64
+.preheader70.us.us.preheader:                     ; preds = %.preheader70.lr.ph.split.us.split.us
   %i.ba = add i32 %5, 2
   br label %.preheader70.us.us
 
-.preheader70.us.us.us.preheader:                  ; preds = %.preheader70.lr.ph.split.us.split.us.a
-  %16 = zext nneg i32 %i.e to i64
+.preheader70.us.us.us.preheader:                  ; preds = %.preheader70.lr.ph.split.us.split.us
   %wide.trip.count127 = zext nneg i32 %i.g to i64 ; 2 uses
   %wide.trip.count = zext nneg i32 %i.e to i64    ; 4 uses
   %invariant.gep74.us.us.us.us.us.us.us.1 = getelementptr i8, ptr %i.as, i64 4
@@ -314,7 +308,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   br label %.preheader70.us.us.us
 
 .preheader70.us.us.us:                            ; preds = %.preheader70.us.us.us.preheader, %._crit_edge.split.us.split.us.us.us.us
-  %indvars.iv135 = phi i64 [ %12, %.preheader70.us.us.us.preheader ], [ %indvars.iv.next136, %._crit_edge.split.us.split.us.us.us.us ] ; 6 uses
+  %indvars.iv135 = phi i64 [ %i.ax, %.preheader70.us.us.us.preheader ], [ %indvars.iv.next136, %._crit_edge.split.us.split.us.us.us.us ] ; 6 uses
   %.06285.us.us.us = phi i32 [ 0, %.preheader70.us.us.us.preheader ], [ %i.ep, %._crit_edge.split.us.split.us.us.us.us ]
   %i.be = getelementptr inbounds [8 x i8], ptr %.0, i64 %indvars.iv135 ; 2 uses
   %i.bf = getelementptr inbounds [8 x i8], ptr %i.y, i64 %indvars.iv135 ; 2 uses
@@ -539,17 +533,17 @@ bb.f:                                             ; preds = %bb.f, %.epil.prehea
   %i.eo = add nsw i32 %i.en, %i.em
   store i32 %i.eo, ptr %i.au, align 4, !tbaa !9
   %i.ep = add nsw i32 %i.em, %i.ed                ; 3 uses
-  %indvars.iv.next133 = add nsw i64 %indvars.iv132, %16 ; 2 uses
-  %i.eq = icmp slt i64 %indvars.iv.next133, %11
+  %indvars.iv.next133 = add nsw i64 %indvars.iv132, %i.av ; 2 uses
+  %i.eq = icmp slt i64 %indvars.iv.next133, %i.aw
   br i1 %i.eq, label %.preheader69.us.us.us.us.us, label %._crit_edge.split.us.split.us.us.us.us, !llvm.loop !490
 
 ._crit_edge.split.us.split.us.us.us.us:           ; preds = %._crit_edge73.us.us.us.us.us.us.us.1
-  %indvars.iv.next136 = add nsw i64 %indvars.iv135, %13 ; 2 uses
-  %i.er = icmp slt i64 %indvars.iv.next136, %14
+  %indvars.iv.next136 = add nsw i64 %indvars.iv135, %i.ay ; 2 uses
+  %i.er = icmp slt i64 %indvars.iv.next136, %i.az
   br i1 %i.er, label %.preheader70.us.us.us, label %._crit_edge86, !llvm.loop !491
 
 .preheader70.us.us:                               ; preds = %.preheader70.us.us.preheader, %._crit_edge.split.us.split.us98.us
-  %indvars.iv118 = phi i64 [ %12, %.preheader70.us.us.preheader ], [ %indvars.iv.next119, %._crit_edge.split.us.split.us98.us ] ; 4 uses
+  %indvars.iv118 = phi i64 [ %i.ax, %.preheader70.us.us.preheader ], [ %indvars.iv.next119, %._crit_edge.split.us.split.us98.us ] ; 4 uses
   %.06285.us.us = phi i32 [ 0, %.preheader70.us.us.preheader ], [ %i.hp, %._crit_edge.split.us.split.us98.us ]
   %i.es = getelementptr inbounds [8 x i8], ptr %.0, i64 %indvars.iv118 ; 2 uses
   %i.et = getelementptr inbounds [8 x i8], ptr %i.y, i64 %indvars.iv118 ; 2 uses
@@ -646,18 +640,18 @@ bb.f:                                             ; preds = %bb.f, %.epil.prehea
   %i.ho = add nsw i32 %i.hn, %i.hm
   store i32 %i.ho, ptr %i.au, align 4, !tbaa !9
   %i.hp = add nsw i32 %i.hm, %i.ge                ; 3 uses
-  %indvars.iv.next116 = add nsw i64 %indvars.iv115, %15 ; 2 uses
-  %i.hq = icmp slt i64 %indvars.iv.next116, %11
+  %indvars.iv.next116 = add nsw i64 %indvars.iv115, %i.av ; 2 uses
+  %i.hq = icmp slt i64 %indvars.iv.next116, %i.aw
   br i1 %i.hq, label %.preheader69.us.us95.us, label %._crit_edge.split.us.split.us98.us, !llvm.loop !490
 
 ._crit_edge.split.us.split.us98.us:               ; preds = %.preheader69.us.us95.us
-  %indvars.iv.next119 = add nsw i64 %indvars.iv118, %13 ; 2 uses
-  %i.hr = icmp slt i64 %indvars.iv.next119, %14
+  %indvars.iv.next119 = add nsw i64 %indvars.iv118, %i.ay ; 2 uses
+  %i.hr = icmp slt i64 %indvars.iv.next119, %i.az
   br i1 %i.hr, label %.preheader70.us.us, label %._crit_edge86, !llvm.loop !491
 
-.preheader70.us:                                  ; preds = %.preheader70.us.preheader.a, %._crit_edge.split.us92
-  %indvars.iv109 = phi i64 [ %i.ax, %.preheader70.us.preheader.a ], [ %indvars.iv.next110, %._crit_edge.split.us92 ] ; 4 uses
-  %.06285.us = phi i32 [ 0, %.preheader70.us.preheader.a ], [ %i.kp, %._crit_edge.split.us92 ]
+.preheader70.us:                                  ; preds = %.preheader70.lr.ph.split.us.split.us.a, %._crit_edge.split.us92
+  %indvars.iv109 = phi i64 [ %i.ax, %.preheader70.lr.ph.split.us.split.us.a ], [ %indvars.iv.next110, %._crit_edge.split.us92 ] ; 4 uses
+  %.06285.us = phi i32 [ 0, %.preheader70.lr.ph.split.us.split.us.a ], [ %i.kp, %._crit_edge.split.us92 ]
   %i.hs = getelementptr inbounds [8 x i8], ptr %.0, i64 %indvars.iv109 ; 2 uses
   %i.ht = getelementptr inbounds [8 x i8], ptr %i.y, i64 %indvars.iv109 ; 2 uses
   %i.hu = trunc nsw i64 %indvars.iv109 to i32     ; 2 uses

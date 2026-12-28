@@ -204,7 +204,7 @@ bb.ao:                                            ; preds = %bb.am
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.bf, %bb.ao
-  %.1 = phi i32 [ %.02041338, %bb.ao ], [ %.2, %bb.bf ] ; 6 uses
+  %.1 = phi i32 [ %.02041338, %bb.ao ], [ %.2, %bb.bf ] ; 5 uses
   %.0202 = phi ptr [ %i.eh, %bb.ao ], [ %i.fm, %bb.bf ] ; 6 uses
   %i.ei = icmp ne ptr %.0202, null, !nosanitize !12
   %i.ej = ptrtoint ptr %.0202 to i64, !nosanitize !12 ; 2 uses
@@ -228,24 +228,23 @@ bb.as:                                            ; preds = %bb.ar
   %i.eq = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.1, i32 1), !nosanitize !12 ; 2 uses
   %i.er = extractvalue { i32, i1 } %i.eq, 0, !nosanitize !12 ; 4 uses
   %i.es = extractvalue { i32, i1 } %i.eq, 1, !nosanitize !12
+  %4 = sext i32 %.1 to i64, !nosanitize !12       ; 4 uses
   br i1 %i.es, label %bb.at, label %bb.au, !prof !22, !nosanitize !12
 
 bb.at:                                            ; preds = %bb.as
-  %4 = zext nneg i32 %.1 to i64, !nosanitize !12
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @42, i64 %4, i64 1) #13, !nosanitize !12
   unreachable, !nosanitize !12
 
 bb.au:                                            ; preds = %bb.as
-  %5 = sext i32 %.1 to i64, !nosanitize !12       ; 3 uses
   %i.et = icmp ult i32 %.1, 256
   br i1 %i.et, label %bb.aw, label %bb.av, !prof !13, !nosanitize !12
 
 bb.av:                                            ; preds = %bb.au
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @44, i64 %5) #13, !nosanitize !12
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @44, i64 %4) #13, !nosanitize !12
   unreachable, !nosanitize !12
 
 bb.aw:                                            ; preds = %bb.au
-  %i.eu = shl nuw nsw i64 %5, 3
+  %i.eu = shl nuw nsw i64 %4, 3
   %i.ev = add i64 %i.eu, %i.dj, !nosanitize !12   ; 2 uses
   %.not276 = icmp ult i64 %i.ev, %i.dj, !nosanitize !12
   br i1 %.not276, label %bb.ax, label %bb.ay, !prof !22, !nosanitize !12
@@ -255,7 +254,7 @@ bb.ax:                                            ; preds = %bb.aw
   unreachable, !nosanitize !12
 
 bb.ay:                                            ; preds = %bb.aw
-  %i.ew = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %5
+  %i.ew = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %4
   store ptr %.0202, ptr %i.ew, align 8, !tbaa !64
   %i.ex = getelementptr inbounds nuw i8, ptr %.0202, i64 32
   %i.ey = load ptr, ptr %i.ex, align 8, !tbaa !65 ; 4 uses

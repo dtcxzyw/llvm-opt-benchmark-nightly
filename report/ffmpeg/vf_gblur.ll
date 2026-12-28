@@ -205,7 +205,7 @@ bb.a:
 
 .preheader67.lr.ph:                               ; preds = %bb.a
   %i.c = icmp sgt i32 %5, 0
-  %i.d = sub nsw i32 %i.a, %1                     ; 7 uses
+  %i.d = sub nsw i32 %i.a, %1                     ; 5 uses
   %i.e = icmp sgt i32 %i.d, 0                     ; 2 uses
   br i1 %i.c, label %.preheader67.lr.ph.split, label %._crit_edge.split
 
@@ -216,13 +216,13 @@ bb.a:
 .preheader67.lr.ph.split.split.us:                ; preds = %.preheader67.lr.ph.split
   %i.g = sext i32 %1 to i64                       ; 4 uses
   %i.h = sext i32 %i.a to i64                     ; 2 uses
+  %9 = zext nneg i32 %i.d to i64                  ; 2 uses
   %i.i = sext i32 %3 to i64                       ; 2 uses
   %i.j = zext nneg i32 %8 to i64                  ; 2 uses
   %i.k = sext i32 %4 to i64                       ; 2 uses
   br i1 %i.e, label %.preheader67.us.us.preheader, label %.preheader67.us.preheader
 
 .preheader67.us.preheader:                        ; preds = %.preheader67.lr.ph.split.split.us
-  %9 = sext i32 %i.d to i64
   %exitcond128.not = icmp eq i32 %8, 1
   %exitcond128.not.1 = icmp eq i32 %8, 2
   %exitcond128.not.2 = icmp eq i32 %8, 3
@@ -247,7 +247,6 @@ bb.a:
   br label %.preheader67.us
 
 .preheader67.us.us.preheader:                     ; preds = %.preheader67.lr.ph.split.split.us
-  %10 = zext nneg i32 %i.d to i64
   %exitcond150.not = icmp eq i32 %8, 1
   %exitcond150.not.1 = icmp eq i32 %8, 2
   %exitcond150.not.2 = icmp eq i32 %8, 3
@@ -279,9 +278,9 @@ bb.a:
   br label %.preheader67.us.us
 
 .preheader67.us.us:                               ; preds = %.preheader67.us.us.preheader, %._crit_edge76.split.us.us.split.us.us
-  %indvars.iv170 = phi i64 [ %i.i, %.preheader67.us.us.preheader ], [ %indvars.iv.next171, %._crit_edge76.split.us.us.split.us.us ] ; 2 uses
+  %indvars.iv170 = phi i64 [ %indvars.iv.next171, %._crit_edge76.split.us.us.split.us.us ], [ %i.i, %.preheader67.us.us.preheader ] ; 2 uses
   %i.l = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv170 ; 14 uses
-  %invariant.gep208 = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %10 ; 9 uses
+  %invariant.gep208 = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %9 ; 9 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 4 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.l, i64 12 ; 2 uses
@@ -573,7 +572,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w, %bb.v,
   br i1 %i.de, label %.preheader67.us.us, label %._crit_edge.split, !llvm.loop !109
 
 .preheader67.us:                                  ; preds = %.preheader67.us.preheader, %._crit_edge76.split.us.us.split
-  %indvars.iv143 = phi i64 [ %i.i, %.preheader67.us.preheader ], [ %indvars.iv.next144, %._crit_edge76.split.us.us.split ] ; 2 uses
+  %indvars.iv143 = phi i64 [ %indvars.iv.next144, %._crit_edge76.split.us.us.split ], [ %i.i, %.preheader67.us.preheader ] ; 2 uses
   %i.df = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv143 ; 12 uses
   %invariant.gep202 = getelementptr [4 x i8], ptr %i.df, i64 %9 ; 9 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.df, i64 4 ; 2 uses
@@ -784,13 +783,13 @@ bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.
   br i1 %i.fw, label %.preheader67.us, label %._crit_edge.split, !llvm.loop !109
 
 .preheader67.lr.ph.split.split:                   ; preds = %.preheader67.lr.ph.split
+  %10 = sext i32 %i.d to i64                      ; 2 uses
   %i.fx = sext i32 %3 to i64                      ; 2 uses
   %i.fy = zext nneg i32 %8 to i64                 ; 2 uses
   %i.fz = sext i32 %4 to i64                      ; 2 uses
   br i1 %i.e, label %.preheader67.us90.preheader, label %.preheader67.preheader
 
 .preheader67.preheader:                           ; preds = %.preheader67.lr.ph.split.split
-  %11 = sext i32 %i.d to i64
   %exitcond.not = icmp eq i32 %8, 1
   %exitcond.not.1 = icmp eq i32 %8, 2
   %exitcond.not.2 = icmp eq i32 %8, 3
@@ -808,7 +807,6 @@ bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.
   br label %.preheader67
 
 .preheader67.us90.preheader:                      ; preds = %.preheader67.lr.ph.split.split
-  %12 = zext nneg i32 %i.d to i64
   %exitcond109.not = icmp eq i32 %8, 1
   %exitcond109.not.1 = icmp eq i32 %8, 2
   %exitcond109.not.2 = icmp eq i32 %8, 3
@@ -833,9 +831,9 @@ bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.
   br label %.preheader67.us90
 
 .preheader67.us90:                                ; preds = %.preheader67.us90.preheader, %._crit_edge76.split.split.us.us
-  %indvars.iv121 = phi i64 [ %i.fx, %.preheader67.us90.preheader ], [ %indvars.iv.next122, %._crit_edge76.split.split.us.us ] ; 2 uses
+  %indvars.iv121 = phi i64 [ %indvars.iv.next122, %._crit_edge76.split.split.us.us ], [ %i.fx, %.preheader67.us90.preheader ] ; 2 uses
   %i.ga = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv121 ; 12 uses
-  %invariant.gep192 = getelementptr inbounds nuw [4 x i8], ptr %i.ga, i64 %12 ; 9 uses
+  %invariant.gep192 = getelementptr inbounds nuw [4 x i8], ptr %i.ga, i64 %10 ; 9 uses
   %i.gb = getelementptr inbounds nuw i8, ptr %i.ga, i64 4 ; 2 uses
   %i.gc = getelementptr inbounds nuw i8, ptr %i.ga, i64 8 ; 2 uses
   %i.gd = getelementptr inbounds nuw i8, ptr %i.ga, i64 12 ; 2 uses
@@ -1043,9 +1041,9 @@ bb.be:                                            ; preds = %bb.bd, %bb.bc, %bb.
   br i1 %i.ir, label %.preheader67.us90, label %._crit_edge.split, !llvm.loop !109
 
 .preheader67:                                     ; preds = %.preheader67.preheader, %._crit_edge76.split.split
-  %indvars.iv102 = phi i64 [ %i.fx, %.preheader67.preheader ], [ %indvars.iv.next103, %._crit_edge76.split.split ] ; 2 uses
+  %indvars.iv102 = phi i64 [ %indvars.iv.next103, %._crit_edge76.split.split ], [ %i.fx, %.preheader67.preheader ] ; 2 uses
   %i.is = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv102 ; 10 uses
-  %invariant.gep = getelementptr [4 x i8], ptr %i.is, i64 %11 ; 9 uses
+  %invariant.gep = getelementptr [4 x i8], ptr %i.is, i64 %10 ; 9 uses
   %i.it = getelementptr inbounds nuw i8, ptr %i.is, i64 4 ; 2 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %i.is, i64 8 ; 2 uses
   %i.iv = getelementptr inbounds nuw i8, ptr %i.is, i64 12 ; 2 uses

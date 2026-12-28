@@ -204,12 +204,13 @@ _ZNK4llvm16MCCFIInstruction9getOffsetEv.exit152.i: ; preds = %._ZNK4llvm16MCCFII
   %i.kv = getelementptr inbounds nuw i8, ptr %.02267, i64 16
   %i.kw = load i64, ptr %i.kv, align 8, !tbaa !634
   %i.kx = trunc i64 %i.kw to i32
-  %i.ky = sdiv i32 %i.kx, %.0.i.i                 ; 3 uses
+  %i.ky = sdiv i32 %i.kx, %.0.i.i                 ; 2 uses
   %i.kz = icmp slt i32 %i.ky, 0
   %i.la = load ptr, ptr %i.ku, align 8, !tbaa !228
   %i.lb = getelementptr inbounds nuw i8, ptr %i.la, i64 528
   %i.lc = load ptr, ptr %i.lb, align 8            ; 2 uses
   %i.ld = zext i32 %.0110467.i to i64             ; 2 uses
+  %12 = sext i32 %i.ky to i64                     ; 2 uses
   br i1 %i.kz, label %bb.bn, label %bb.bo
 
 bb.bn:                                            ; preds = %_ZNK4llvm16MCCFIInstruction9getOffsetEv.exit152.i
@@ -217,7 +218,6 @@ bb.bn:                                            ; preds = %_ZNK4llvm16MCCFIIns
   %i.le = load ptr, ptr %i.b, align 8, !tbaa !416, !nonnull !63, !align !64
   %i.lf = call noundef i32 @_ZN4llvm10MCStreamer19emitULEB128IntValueEmj(ptr noundef nonnull align 8 dereferenceable(304) %i.le, i64 noundef %i.ld, i32 noundef 0) #21 ; 0 uses
   %i.lg = load ptr, ptr %i.b, align 8, !tbaa !416, !nonnull !63, !align !64
-  %12 = sext i32 %i.ky to i64
   %i.lh = call noundef i32 @_ZN4llvm10MCStreamer19emitSLEB128IntValueEl(ptr noundef nonnull align 8 dereferenceable(304) %i.lg, i64 noundef %12) #21 ; 0 uses
   br label %_ZN12_GLOBAL__N_116FrameEmitterImpl18emitCFIInstructionERKN4llvm16MCCFIInstructionE.exit
 
@@ -226,8 +226,7 @@ bb.bo:                                            ; preds = %_ZNK4llvm16MCCFIIns
   %i.li = load ptr, ptr %i.b, align 8, !tbaa !416, !nonnull !63, !align !64
   %i.lj = call noundef i32 @_ZN4llvm10MCStreamer19emitULEB128IntValueEmj(ptr noundef nonnull align 8 dereferenceable(304) %i.li, i64 noundef %i.ld, i32 noundef 0) #21 ; 0 uses
   %i.lk = load ptr, ptr %i.b, align 8, !tbaa !416, !nonnull !63, !align !64
-  %13 = zext nneg i32 %i.ky to i64
-  %i.ll = call noundef i32 @_ZN4llvm10MCStreamer19emitULEB128IntValueEmj(ptr noundef nonnull align 8 dereferenceable(304) %i.lk, i64 noundef %13, i32 noundef 0) #21 ; 0 uses
+  %i.ll = call noundef i32 @_ZN4llvm10MCStreamer19emitULEB128IntValueEmj(ptr noundef nonnull align 8 dereferenceable(304) %i.lk, i64 noundef %12, i32 noundef 0) #21 ; 0 uses
   br label %_ZN12_GLOBAL__N_116FrameEmitterImpl18emitCFIInstructionERKN4llvm16MCCFIInstructionE.exit
 
 bb.bp:                                            ; preds = %.thread

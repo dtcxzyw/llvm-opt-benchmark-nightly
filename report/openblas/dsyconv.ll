@@ -202,16 +202,12 @@ bb.w:                                             ; preds = %bb.i
   br label %.lr.ph401
 
 .lr.ph394:                                        ; preds = %.lr.ph394.preheader, %bb.aa
-  %.8393 = phi i32 [ %i.jn, %bb.aa ], [ 1, %.lr.ph394.preheader ] ; 6 uses
+  %.8393 = phi i32 [ %i.jn, %bb.aa ], [ 1, %.lr.ph394.preheader ] ; 5 uses
   %i.iz = icmp slt i32 %.8393, %i.k
-  br i1 %i.iz, label %bb.x, label %.lr.ph394._crit_edge
-
-.lr.ph394._crit_edge:                             ; preds = %.lr.ph394
-  %.pre462 = zext nneg i32 %.8393 to i64
-  br label %bb.z
+  %8 = sext i32 %.8393 to i64                     ; 3 uses
+  br i1 %i.iz, label %bb.x, label %bb.z
 
 bb.x:                                             ; preds = %.lr.ph394
-  %8 = sext i32 %.8393 to i64                     ; 3 uses
   %i.ja = getelementptr inbounds [4 x i8], ptr %i.e, i64 %8
   %i.jb = load i32, ptr %i.ja, align 4, !tbaa !64
   %i.jc = icmp slt i32 %i.jb, 0
@@ -232,9 +228,8 @@ bb.y:                                             ; preds = %bb.x
   store double 0.000000e+00, ptr %i.jh, align 8, !tbaa !66
   br label %bb.aa
 
-bb.z:                                             ; preds = %.lr.ph394._crit_edge, %bb.x
-  %.pre-phi463 = phi i64 [ %.pre462, %.lr.ph394._crit_edge ], [ %8, %bb.x ]
-  %i.jm = getelementptr inbounds [8 x i8], ptr %i.f, i64 %.pre-phi463
+bb.z:                                             ; preds = %.lr.ph394, %bb.x
+  %i.jm = getelementptr inbounds [8 x i8], ptr %i.f, i64 %8
   store double 0.000000e+00, ptr %i.jm, align 8, !tbaa !66
   br label %bb.aa
 

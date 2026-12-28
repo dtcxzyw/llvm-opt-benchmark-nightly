@@ -204,7 +204,7 @@ bb.a:
   %i.a = add nsw i32 %2, -1
   %i.b = mul nsw i32 %i.a, %2                     ; 2 uses
   %i.c = sdiv i32 %i.b, 2                         ; 3 uses
-  %i.d = add nsw i32 %1, 2                        ; 6 uses
+  %i.d = add nsw i32 %1, 2                        ; 5 uses
   %i.e = mul nsw i32 %i.c, %i.d
   %i.f = sext i32 %i.e to i64
   %i.g = shl nsw i64 %i.f, 2                      ; 2 uses
@@ -233,20 +233,13 @@ bb.a:
   %i.w = icmp sgt i32 %1, 0
   %.not.i = icmp eq i32 %1, 1
   %i.x = sext i32 %1 to i64                       ; 4 uses
+  %9 = sext i32 %i.d to i64                       ; 2 uses
   %wide.trip.count240 = zext nneg i32 %i.c to i64 ; 2 uses
-  br i1 %i.w, label %.lr.ph.i.preheader.us.preheader, label %generate_random_subset.exit.preheader
+  br i1 %i.w, label %.lr.ph.i.preheader.us, label %generate_random_subset.exit
 
-generate_random_subset.exit.preheader:            ; preds = %.lr.ph
-  %9 = sext i32 %i.d to i64
-  br label %generate_random_subset.exit
-
-.lr.ph.i.preheader.us.preheader:                  ; preds = %.lr.ph
-  %10 = zext nneg i32 %i.d to i64
-  br label %.lr.ph.i.preheader.us
-
-.lr.ph.i.preheader.us:                            ; preds = %.lr.ph.i.preheader.us.preheader, %generate_random_subset.exit.us
-  %indvars.iv237 = phi i64 [ 0, %.lr.ph.i.preheader.us.preheader ], [ %indvars.iv.next238, %generate_random_subset.exit.us ] ; 2 uses
-  %i.y = mul nuw nsw i64 %indvars.iv237, %10
+.lr.ph.i.preheader.us:                            ; preds = %.lr.ph, %generate_random_subset.exit.us
+  %indvars.iv237 = phi i64 [ %indvars.iv.next238, %generate_random_subset.exit.us ], [ 0, %.lr.ph ] ; 2 uses
+  %i.y = mul nuw nsw i64 %indvars.iv237, %9
   %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.y ; 12 uses
   store i32 %1, ptr %i.z, align 4, !tbaa !19
   br label %.lr.ph.i.us
@@ -426,8 +419,8 @@ bb.f:                                             ; preds = %.lr.ph48.i.us.epil.
   %lcmp.mod343 = icmp ne i64 %xtraiter341, 0
   br label %.preheader
 
-generate_random_subset.exit:                      ; preds = %generate_random_subset.exit.preheader, %generate_random_subset.exit
-  %indvars.iv = phi i64 [ 0, %generate_random_subset.exit.preheader ], [ %indvars.iv.next, %generate_random_subset.exit ] ; 2 uses
+generate_random_subset.exit:                      ; preds = %.lr.ph, %generate_random_subset.exit
+  %indvars.iv = phi i64 [ %indvars.iv.next, %generate_random_subset.exit ], [ 0, %.lr.ph ] ; 2 uses
   %i.ca = mul nsw i64 %indvars.iv, %9
   %i.cb = getelementptr inbounds [4 x i8], ptr %i.h, i64 %i.ca ; 3 uses
   store i32 %1, ptr %i.cb, align 4, !tbaa !19

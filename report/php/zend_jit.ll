@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.a, %bb.m, %bb.t,
 define internal fastcc range(i32 0, 2) i32 @is_checked_guard(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i32 noundef %3) unnamed_addr #17 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !236  ; 13 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !236  ; 12 uses
   %i.c = zext i32 %3 to i64
   %i.d = getelementptr inbounds nuw [40 x i8], ptr %i.b, i64 %i.c
   %i.e = load i32, ptr %i.d, align 8, !tbaa !346
@@ -246,35 +246,26 @@ bb.e:                                             ; preds = %bb.d
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 28
   %i.ab = load i8, ptr %i.aa, align 4, !tbaa !113
   switch i8 %i.ab, label %bb.o [
-    i8 35, label %4
-    i8 34, label %4
-    i8 37, label %4
-    i8 36, label %4
+    i8 35, label %bb.f
+    i8 34, label %bb.f
+    i8 37, label %bb.f
+    i8 36, label %bb.f
     i8 26, label %bb.g
   ]
 
-4:                                                ; preds = %bb.e, %bb.e, %bb.e, %bb.e
-  %5 = load i32, ptr %i.u, align 4, !tbaa !341    ; 3 uses
-  %6 = icmp sgt i32 %5, -1
-  br i1 %6, label %bb.f, label %._crit_edge
-
-._crit_edge:                                      ; preds = %4
-  %.phi.trans.insert = sext i32 %5 to i64
-  %.phi.trans.insert164 = getelementptr inbounds [40 x i8], ptr %i.b, i64 %.phi.trans.insert
-  %.pre = load i32, ptr %.phi.trans.insert164, align 8, !tbaa !346
-  br label %._crit_edge166
-
-bb.f:                                             ; preds = %4
-  %7 = zext nneg i32 %5 to i64
-  %i.ac = getelementptr inbounds nuw [40 x i8], ptr %i.b, i64 %7
+bb.f:                                             ; preds = %bb.e, %bb.e, %bb.e, %bb.e
+  %4 = load i32, ptr %i.u, align 4, !tbaa !341    ; 2 uses
+  %5 = icmp slt i32 %4, 0
+  %.phi.trans.insert = sext i32 %4 to i64
+  %i.ac = getelementptr inbounds [40 x i8], ptr %i.b, i64 %.phi.trans.insert
   %i.ad = load i32, ptr %i.ac, align 8, !tbaa !346 ; 2 uses
   %i.ae = and i32 %i.ad, 64
   %.not125 = icmp eq i32 %i.ae, 0
-  br i1 %.not125, label %._crit_edge166, label %.thread
+  %or.cond = select i1 %5, i1 true, i1 %.not125
+  br i1 %or.cond, label %._crit_edge166, label %.thread
 
-._crit_edge166:                                   ; preds = %bb.f, %._crit_edge
-  %8 = phi i32 [ %.pre, %._crit_edge ], [ %i.ad, %bb.f ]
-  %i.af = and i32 %8, 48
+._crit_edge166:                                   ; preds = %bb.f
+  %i.af = and i32 %i.ad, 48
   %.not126 = icmp ne i32 %i.af, 0
   br label %.thread
 
@@ -480,7 +471,7 @@ bb.ad:                                            ; preds = %bb.ac, %bb.ab
   %.not129 = icmp ne i32 %i.dx, 0
   br label %.thread
 
-.thread:                                          ; preds = %bb.z, %bb.x, %bb.m, %bb.p, %bb.o, %bb.c, %bb.ac, %bb.aa, %bb.v, %bb.y, %.thread146, %bb.s, %bb.ad, %bb.k, %bb.j, %._crit_edge166, %bb.f, %bb.n, %bb.a, %bb.b
+.thread:                                          ; preds = %bb.f, %bb.z, %bb.x, %bb.m, %bb.p, %bb.o, %bb.c, %bb.ac, %bb.aa, %bb.v, %bb.y, %.thread146, %bb.s, %bb.ad, %bb.k, %bb.j, %._crit_edge166, %bb.n, %bb.a, %bb.b
   %.9.shrunk = phi i1 [ false, %bb.n ], [ false, %bb.a ], [ %.not129, %bb.ad ], [ false, %bb.b ], [ false, %bb.m ], [ false, %bb.k ], [ false, %bb.p ], [ false, %bb.j ], [ %.not126, %._crit_edge166 ], [ false, %bb.f ], [ false, %bb.z ], [ false, %bb.ac ], [ false, %bb.aa ], [ false, %bb.v ], [ false, %bb.y ], [ false, %bb.x ], [ true, %.thread146 ], [ false, %bb.s ], [ false, %bb.c ], [ false, %bb.o ]
   %.9 = zext i1 %.9.shrunk to i32
   ret i32 %.9

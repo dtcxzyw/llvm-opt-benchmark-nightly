@@ -204,39 +204,28 @@ bb.b:                                             ; preds = %bb.a
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !22
   %i.h = zext nneg i32 %1 to i64
   %i.i = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %i.h
-  br label %index2stack.exit
+  br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   %i.j = sext i32 %1 to i64
   %i.k = getelementptr inbounds [16 x i8], ptr %i.b, i64 %i.j
-  br label %index2stack.exit
+  br label %bb.d
 
-index2stack.exit:                                 ; preds = %bb.b, %bb.c
+bb.d:                                             ; preds = %bb.b, %bb.c
   %.0.i = phi ptr [ %i.i, %bb.b ], [ %i.k, %bb.c ] ; 5 uses
-  %3 = icmp sgt i32 %2, -1
-  br i1 %3, label %4, label %bb.d
-
-4:                                                ; preds = %index2stack.exit
-  %5 = zext nneg i32 %2 to i64
-  %6 = sub nsw i64 0, %5
-  %7 = getelementptr inbounds [16 x i8], ptr %i.c, i64 %6
-  br label %8
-
-bb.d:                                             ; preds = %index2stack.exit
   %i.l = sext i32 %2 to i64
-  %i.m = sub nsw i64 0, %i.l
+  %i.m = sub nsw i64 0, %i.l                      ; 2 uses
+  %3 = getelementptr inbounds [16 x i8], ptr %i.c, i64 %i.m
   %i.n = getelementptr inbounds nuw [16 x i8], ptr %.0.i, i64 %i.m
   %i.o = getelementptr inbounds i8, ptr %i.n, i64 -16
-  br label %8
+  %4 = icmp slt i32 %2, 0
+  %5 = select i1 %4, ptr %i.o, ptr %3             ; 3 uses
+  %6 = icmp ult ptr %.0.i, %5
+  br i1 %6, label %.lr.ph.i, label %reverse.exit
 
-8:                                                ; preds = %bb.d, %4
-  %9 = phi ptr [ %7, %4 ], [ %i.o, %bb.d ]        ; 3 uses
-  %10 = icmp ult ptr %.0.i, %9
-  br i1 %10, label %.lr.ph.i, label %reverse.exit
-
-.lr.ph.i:                                         ; preds = %8, %.lr.ph.i
-  %.02.i = phi ptr [ %i.u, %.lr.ph.i ], [ %.0.i, %8 ] ; 4 uses
-  %.0201.i = phi ptr [ %i.v, %.lr.ph.i ], [ %9, %8 ] ; 4 uses
+.lr.ph.i:                                         ; preds = %bb.d, %.lr.ph.i
+  %.02.i = phi ptr [ %i.u, %.lr.ph.i ], [ %.0.i, %bb.d ] ; 4 uses
+  %.0201.i = phi ptr [ %i.v, %.lr.ph.i ], [ %5, %bb.d ] ; 4 uses
   %.sroa.0.0.copyload21.i = load ptr, ptr %.02.i, align 8, !tbaa !22
   %i.p = getelementptr inbounds nuw i8, ptr %.02.i, i64 8 ; 2 uses
   %i.q = load i8, ptr %i.p, align 8, !tbaa !24
@@ -252,8 +241,8 @@ bb.d:                                             ; preds = %index2stack.exit
   %i.w = icmp ult ptr %i.u, %i.v
   br i1 %i.w, label %.lr.ph.i, label %reverse.exit
 
-reverse.exit:                                     ; preds = %.lr.ph.i, %8
-  %i.x = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
+reverse.exit:                                     ; preds = %.lr.ph.i, %bb.d
+  %i.x = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.y = icmp ult ptr %i.x, %i.c
   br i1 %i.y, label %.lr.ph.i16, label %reverse.exit20
 

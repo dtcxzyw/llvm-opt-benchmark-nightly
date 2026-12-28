@@ -205,37 +205,27 @@ _ZNK4Luau10JitInliner22RuntimeBytecodeBuilder23printableStringConstantEPKcm.exit
   tail call void (ptr, ptr, ...) @_ZN4Luau12formatAppendERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcz(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull @.str.18)
   %i.ae = load i32, ptr %i.v, align 4, !tbaa !815
   %.not67 = icmp eq i32 %i.ae, 0
-  br i1 %.not67, label %._crit_edge.thread, label %.lr.ph
+  br i1 %.not67, label %._crit_edge.thread, label %bb.j
 
 ._crit_edge:                                      ; preds = %bb.j
   %i.af = icmp ugt i32 %i.ah, 31
   br i1 %i.af, label %bb.k, label %._crit_edge.thread
 
-.lr.ph:                                           ; preds = %_ZNK4Luau10JitInliner22RuntimeBytecodeBuilder23printableStringConstantEPKcm.exit, %bb.j
+bb.j:                                             ; preds = %_ZNK4Luau10JitInliner22RuntimeBytecodeBuilder23printableStringConstantEPKcm.exit, %bb.j
   %.05566 = phi i64 [ %i.ag, %bb.j ], [ 0, %_ZNK4Luau10JitInliner22RuntimeBytecodeBuilder23printableStringConstantEPKcm.exit ] ; 3 uses
   %4 = getelementptr inbounds nuw i8, ptr %i.u, i64 %.05566
-  %5 = load i8, ptr %4, align 1, !tbaa !46        ; 3 uses
+  %5 = load i8, ptr %4, align 1, !tbaa !46        ; 2 uses
   %6 = icmp ult i8 %5, 32
-  br i1 %6, label %7, label %9
-
-7:                                                ; preds = %.lr.ph
-  %8 = zext nneg i8 %5 to i32
-  tail call void (ptr, ptr, ...) @_ZN4Luau12formatAppendERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcz(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull @.str.19, i32 noundef %8)
-  br label %bb.j
-
-9:                                                ; preds = %.lr.ph
-  %10 = sext i8 %5 to i32
-  tail call void (ptr, ptr, ...) @_ZN4Luau12formatAppendERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcz(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull @.str.20, i32 noundef %10)
-  br label %bb.j
-
-bb.j:                                             ; preds = %7, %9
+  %7 = sext i8 %5 to i32
+  %.str.19..str.20 = select i1 %6, ptr @.str.19, ptr @.str.20
+  tail call void (ptr, ptr, ...) @_ZN4Luau12formatAppendERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcz(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull %.str.19..str.20, i32 noundef %7)
   %i.ag = add nuw nsw i64 %.05566, 1              ; 2 uses
   %i.ah = load i32, ptr %i.v, align 4, !tbaa !815 ; 2 uses
   %i.ai = zext i32 %i.ah to i64
   %i.aj = icmp samesign ult i64 %i.ag, %i.ai
   %i.ak = icmp samesign ult i64 %.05566, 31
   %i.al = select i1 %i.aj, i1 %i.ak, i1 false
-  br i1 %i.al, label %.lr.ph, label %._crit_edge, !llvm.loop !812
+  br i1 %i.al, label %bb.j, label %._crit_edge, !llvm.loop !812
 
 bb.k:                                             ; preds = %._crit_edge
   tail call void (ptr, ptr, ...) @_ZN4Luau12formatAppendERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcz(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull @.str.21)

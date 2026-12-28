@@ -205,7 +205,7 @@ bb.db:                                            ; preds = %._crit_edge662
   %i.agw = load i32, ptr %i.en, align 8, !tbaa !732
   %i.agx = icmp eq i32 %i.agw, 0
   %i.agy = getelementptr inbounds nuw i8, ptr %0, i64 916
-  %i.agz = load ptr, ptr %31, align 8             ; 3 uses
+  %i.agz = load ptr, ptr %31, align 8             ; 2 uses
   %i.aha = load ptr, ptr %i.xb, align 8, !tbaa !195
   br label %bb.dc
 
@@ -224,7 +224,7 @@ bb.dc:                                            ; preds = %.lr.ph665, %_ZN3jxl
   %spec.select378 = add nsw i32 %spec.store.select, %i.ahj ; 3 uses
   %i.ahk = getelementptr inbounds nuw i8, ptr %i.ahc, i64 80
   %i.ahl = load i32, ptr %i.ahk, align 8, !tbaa !374
-  %i.ahm = add nsw i32 %i.agv, %i.ahl             ; 6 uses
+  %i.ahm = add nsw i32 %i.agv, %i.ahl             ; 5 uses
   %i.ahn = icmp slt i32 %i.ahm, 3
   %or.cond18 = select i1 %i.agx, i1 %i.ahn, i1 false
   br i1 %or.cond18, label %bb.dd, label %bb.df
@@ -255,13 +255,13 @@ bb.df:                                            ; preds = %bb.dc
   %i.aie = add i32 %i.ahm, -1
   %i.aif = icmp ult i32 %i.aie, 2
   %or.cond22 = select i1 %i.aid, i1 %i.aif, i1 false
+  %35 = sext i32 %i.ahm to i64
+  %36 = getelementptr inbounds nuw [4 x i8], ptr %i.agz, i64 %35
+  %37 = load float, ptr %36, align 4, !tbaa !147
+  %38 = fmul float %37, 3.500000e-01              ; 2 uses
   br i1 %or.cond22, label %bb.dg, label %bb.dh
 
 bb.dg:                                            ; preds = %bb.df
-  %35 = zext nneg i32 %i.ahm to i64
-  %36 = getelementptr inbounds nuw [4 x i8], ptr %i.agz, i64 %35
-  %37 = load float, ptr %36, align 4, !tbaa !147
-  %38 = fmul float %37, 3.500000e-01
   %i.aig = sext i32 %spec.select378 to i64
   %i.aih = getelementptr inbounds [4 x i8], ptr @_ZN3jxl12_GLOBAL__N_121squeeze_chroma_qtableE, i64 %i.aig
   %i.aii = load float, ptr %i.aih, align 4, !tbaa !147
@@ -270,11 +270,7 @@ bb.dg:                                            ; preds = %bb.df
   br label %bb.di
 
 bb.dh:                                            ; preds = %bb.df
-  %39 = sext i32 %i.ahm to i64
-  %40 = getelementptr inbounds nuw [4 x i8], ptr %i.agz, i64 %39
-  %41 = load float, ptr %40, align 4, !tbaa !147
-  %42 = fmul float %41, 3.500000e-01
-  %i.ail = fmul float %42, 1.100000e+00
+  %i.ail = fmul float %38, 1.100000e+00
   %i.aim = sext i32 %spec.select378 to i64
   %i.ain = getelementptr inbounds [4 x i8], ptr @_ZN3jxl12_GLOBAL__N_119squeeze_luma_qtableE, i64 %i.aim
   %i.aio = load float, ptr %i.ain, align 4, !tbaa !147

@@ -204,7 +204,7 @@ _mm_load_sd.exit.i103.lr.ph:                      ; preds = %b3GetMeshVertices.e
 
 _mm_load_sd.exit.i103:                            ; preds = %_mm_load_sd.exit.i103.lr.ph, %bb.ax
   %i.ck = phi i64 [ %i.bz, %_mm_load_sd.exit.i103.lr.ph ], [ %i.is, %bb.ax ] ; 7 uses
-  %.074669 = phi i32 [ 0, %_mm_load_sd.exit.i103.lr.ph ], [ %.175, %bb.ax ] ; 7 uses
+  %.074669 = phi i32 [ 0, %_mm_load_sd.exit.i103.lr.ph ], [ %.175, %bb.ax ] ; 6 uses
   %.076668 = phi ptr [ %.0.i.i, %_mm_load_sd.exit.i103.lr.ph ], [ %.177, %bb.ax ] ; 10 uses
   %i.cl = add i64 %i.ck, 8, !nosanitize !9        ; 2 uses
   %i.cm = icmp ne i64 %i.cl, 0
@@ -510,24 +510,23 @@ b3GetRightChild.exit:                             ; preds = %bb.ah
   %i.hu = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.074669, i32 1), !nosanitize !9 ; 2 uses
   %i.hv = extractvalue { i32, i1 } %i.hu, 0, !nosanitize !9
   %i.hw = extractvalue { i32, i1 } %i.hu, 1, !nosanitize !9
+  %11 = sext i32 %.074669 to i64, !nosanitize !9  ; 4 uses
   br i1 %i.hw, label %bb.aj, label %bb.ak, !prof !17, !nosanitize !9
 
 bb.aj:                                            ; preds = %b3GetRightChild.exit
-  %11 = zext nneg i32 %.074669 to i64, !nosanitize !9
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @205, i64 %11, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.ak:                                            ; preds = %b3GetRightChild.exit
-  %12 = sext i32 %.074669 to i64, !nosanitize !9  ; 3 uses
   %i.hx = icmp ult i32 %.074669, 256
   br i1 %i.hx, label %bb.am, label %bb.al, !prof !10, !nosanitize !9
 
 bb.al:                                            ; preds = %bb.ak
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @207, i64 %12) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @207, i64 %11) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.am:                                            ; preds = %bb.ak
-  %i.hy = shl nuw nsw i64 %12, 3
+  %i.hy = shl nuw nsw i64 %11, 3
   %i.hz = add i64 %i.hy, %i.cd, !nosanitize !9    ; 2 uses
   %.not = icmp ult i64 %i.hz, %i.cd, !nosanitize !9
   br i1 %.not, label %bb.an, label %bb.ao, !prof !17, !nosanitize !9
@@ -537,7 +536,7 @@ bb.an:                                            ; preds = %bb.am
   unreachable, !nosanitize !9
 
 bb.ao:                                            ; preds = %bb.am
-  %i.ia = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %12
+  %i.ia = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %11
   store ptr %i.ht, ptr %i.ia, align 8, !tbaa !80
   %i.ib = add i64 %i.ck, 32, !nosanitize !9       ; 2 uses
   %i.ic = icmp ne i64 %i.ib, 0, !nosanitize !9
@@ -940,7 +939,7 @@ _mm_load_sd.exit.i217:                            ; preds = %_mm_load_sd.exit.i2
   %i.dr = phi i64 [ %i.cz, %_mm_load_sd.exit.i217.lr.ph ], [ %i.nt, %bb.bu ] ; 12 uses
   %.01791289 = phi <4 x float> [ %i.bk, %_mm_load_sd.exit.i217.lr.ph ], [ %.4, %bb.bu ] ; 6 uses
   %.01801288 = phi <4 x float> [ %i.bl, %_mm_load_sd.exit.i217.lr.ph ], [ %.4184, %bb.bu ] ; 6 uses
-  %.01851287 = phi i32 [ 0, %_mm_load_sd.exit.i217.lr.ph ], [ %.2187, %bb.bu ] ; 11 uses
+  %.01851287 = phi i32 [ 0, %_mm_load_sd.exit.i217.lr.ph ], [ %.2187, %bb.bu ] ; 9 uses
   %.01881286 = phi ptr [ %.0.i.i, %_mm_load_sd.exit.i217.lr.ph ], [ %.2190, %bb.bu ] ; 13 uses
   %i.ds = add i64 %i.dr, 8, !nosanitize !9        ; 2 uses
   %i.dt = icmp ne i64 %i.ds, 0
@@ -1343,24 +1342,23 @@ b3GetRightChild.exit:                             ; preds = %bb.at
   %i.me = getelementptr inbounds nuw [32 x i8], ptr %.01881286, i64 %i.mb
   %i.mf = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.01851287, i32 1), !nosanitize !9 ; 2 uses
   %i.mg = extractvalue { i32, i1 } %i.mf, 1, !nosanitize !9
+  %5 = sext i32 %.01851287 to i64, !nosanitize !9 ; 4 uses
   br i1 %i.mg, label %bb.av, label %bb.aw, !prof !17, !nosanitize !9
 
 bb.av:                                            ; preds = %b3GetRightChild.exit
-  %5 = zext nneg i32 %.01851287 to i64, !nosanitize !9
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @228, i64 %5, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.aw:                                            ; preds = %b3GetRightChild.exit
-  %6 = sext i32 %.01851287 to i64, !nosanitize !9 ; 3 uses
   %i.mh = icmp ult i32 %.01851287, 256
   br i1 %i.mh, label %bb.ay, label %bb.ax, !prof !10, !nosanitize !9
 
 bb.ax:                                            ; preds = %bb.aw
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @229, i64 %6) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @229, i64 %5) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.ay:                                            ; preds = %bb.aw
-  %i.mi = shl nuw nsw i64 %6, 3
+  %i.mi = shl nuw nsw i64 %5, 3
   %i.mj = add i64 %i.mi, %i.dg, !nosanitize !9    ; 2 uses
   %.not205 = icmp ult i64 %i.mj, %i.dg, !nosanitize !9
   br i1 %.not205, label %bb.az, label %bb.ba, !prof !17, !nosanitize !9
@@ -1370,7 +1368,7 @@ bb.az:                                            ; preds = %bb.ay
   unreachable, !nosanitize !9
 
 bb.ba:                                            ; preds = %bb.ay
-  %i.mk = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %6
+  %i.mk = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %5
   store ptr %i.me, ptr %i.mk, align 8, !tbaa !80
   %i.ml = add i64 %i.dr, 32, !nosanitize !9       ; 2 uses
   %i.mm = icmp ne i64 %i.ml, 0, !nosanitize !9
@@ -1401,24 +1399,23 @@ b3GetLeftChild.exit304:                           ; preds = %bb.bc
   %i.mu = getelementptr inbounds nuw i8, ptr %.01881286, i64 32
   %i.mv = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.01851287, i32 1), !nosanitize !9 ; 2 uses
   %i.mw = extractvalue { i32, i1 } %i.mv, 1, !nosanitize !9
+  %6 = sext i32 %.01851287 to i64, !nosanitize !9 ; 4 uses
   br i1 %i.mw, label %bb.be, label %bb.bf, !prof !17, !nosanitize !9
 
 bb.be:                                            ; preds = %b3GetLeftChild.exit304
-  %7 = zext nneg i32 %.01851287 to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @231, i64 %7, i64 1) #12, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @231, i64 %6, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bf:                                            ; preds = %b3GetLeftChild.exit304
-  %8 = sext i32 %.01851287 to i64, !nosanitize !9 ; 3 uses
   %i.mx = icmp ult i32 %.01851287, 256
   br i1 %i.mx, label %bb.bh, label %bb.bg, !prof !10, !nosanitize !9
 
 bb.bg:                                            ; preds = %bb.bf
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @232, i64 %8) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @232, i64 %6) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bh:                                            ; preds = %bb.bf
-  %i.my = shl nuw nsw i64 %8, 3
+  %i.my = shl nuw nsw i64 %6, 3
   %i.mz = add i64 %i.my, %i.dg, !nosanitize !9    ; 2 uses
   %.not = icmp ult i64 %i.mz, %i.dg, !nosanitize !9
   br i1 %.not, label %bb.bi, label %bb.bj, !prof !17, !nosanitize !9
@@ -1428,7 +1425,7 @@ bb.bi:                                            ; preds = %bb.bh
   unreachable, !nosanitize !9
 
 bb.bj:                                            ; preds = %bb.bh
-  %i.na = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %8
+  %i.na = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %6
   store ptr %i.mu, ptr %i.na, align 8, !tbaa !80
   %i.nb = load i32, ptr %i.fr, align 4
   %i.nc = lshr i32 %i.nb, 2
@@ -1831,7 +1828,7 @@ _mm_load_sd.exit.i282:                            ; preds = %_mm_load_sd.exit.i2
   %.02041228 = phi <4 x float> [ %i.cf, %_mm_load_sd.exit.i282.lr.ph ], [ %.6210, %bb.cg ] ; 5 uses
   %.02111227 = phi <4 x float> [ %i.df, %_mm_load_sd.exit.i282.lr.ph ], [ %.6217, %bb.cg ] ; 6 uses
   %.02181226 = phi <4 x float> [ %i.dg, %_mm_load_sd.exit.i282.lr.ph ], [ %.6224, %bb.cg ] ; 6 uses
-  %.02251225 = phi i32 [ 0, %_mm_load_sd.exit.i282.lr.ph ], [ %.2227, %bb.cg ] ; 11 uses
+  %.02251225 = phi i32 [ 0, %_mm_load_sd.exit.i282.lr.ph ], [ %.2227, %bb.cg ] ; 9 uses
   %.02281224 = phi ptr [ %.0.i.i, %_mm_load_sd.exit.i282.lr.ph ], [ %.2230, %bb.cg ] ; 13 uses
   %i.fx = add i64 %i.fw, 8, !nosanitize !9        ; 2 uses
   %i.fy = icmp ne i64 %i.fx, 0
@@ -2234,24 +2231,23 @@ b3GetRightChild.exit:                             ; preds = %bb.bg
   %i.ow = getelementptr inbounds nuw [32 x i8], ptr %.02281224, i64 %i.ot
   %i.ox = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.02251225, i32 1), !nosanitize !9 ; 2 uses
   %i.oy = extractvalue { i32, i1 } %i.ox, 1, !nosanitize !9
+  %10 = sext i32 %.02251225 to i64, !nosanitize !9 ; 4 uses
   br i1 %i.oy, label %bb.bi, label %bb.bj, !prof !17, !nosanitize !9
 
 bb.bi:                                            ; preds = %b3GetRightChild.exit
-  %10 = zext nneg i32 %.02251225 to i64, !nosanitize !9
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @253, i64 %10, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bj:                                            ; preds = %b3GetRightChild.exit
-  %11 = sext i32 %.02251225 to i64, !nosanitize !9 ; 3 uses
   %i.oz = icmp ult i32 %.02251225, 256
   br i1 %i.oz, label %bb.bl, label %bb.bk, !prof !10, !nosanitize !9
 
 bb.bk:                                            ; preds = %bb.bj
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @254, i64 %11) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @254, i64 %10) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bl:                                            ; preds = %bb.bj
-  %i.pa = shl nuw nsw i64 %11, 3
+  %i.pa = shl nuw nsw i64 %10, 3
   %i.pb = add i64 %i.pa, %i.fc, !nosanitize !9    ; 2 uses
   %.not249 = icmp ult i64 %i.pb, %i.fc, !nosanitize !9
   br i1 %.not249, label %bb.bm, label %bb.bn, !prof !17, !nosanitize !9
@@ -2261,7 +2257,7 @@ bb.bm:                                            ; preds = %bb.bl
   unreachable, !nosanitize !9
 
 bb.bn:                                            ; preds = %bb.bl
-  %i.pc = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %11
+  %i.pc = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %10
   store ptr %i.ow, ptr %i.pc, align 8, !tbaa !80
   %i.pd = add i64 %i.fw, 32, !nosanitize !9       ; 2 uses
   %i.pe = icmp ne i64 %i.pd, 0, !nosanitize !9
@@ -2292,24 +2288,23 @@ b3GetLeftChild.exit367:                           ; preds = %bb.bp
   %i.pm = getelementptr inbounds nuw i8, ptr %.02281224, i64 32
   %i.pn = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.02251225, i32 1), !nosanitize !9 ; 2 uses
   %i.po = extractvalue { i32, i1 } %i.pn, 1, !nosanitize !9
+  %11 = sext i32 %.02251225 to i64, !nosanitize !9 ; 4 uses
   br i1 %i.po, label %bb.br, label %bb.bs, !prof !17, !nosanitize !9
 
 bb.br:                                            ; preds = %b3GetLeftChild.exit367
-  %12 = zext nneg i32 %.02251225 to i64, !nosanitize !9
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @256, i64 %12, i64 1) #12, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @256, i64 %11, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bs:                                            ; preds = %b3GetLeftChild.exit367
-  %13 = sext i32 %.02251225 to i64, !nosanitize !9 ; 3 uses
   %i.pp = icmp ult i32 %.02251225, 256
   br i1 %i.pp, label %bb.bu, label %bb.bt, !prof !10, !nosanitize !9
 
 bb.bt:                                            ; preds = %bb.bs
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @257, i64 %13) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @257, i64 %11) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bu:                                            ; preds = %bb.bs
-  %i.pq = shl nuw nsw i64 %13, 3
+  %i.pq = shl nuw nsw i64 %11, 3
   %i.pr = add i64 %i.pq, %i.fc, !nosanitize !9    ; 2 uses
   %.not = icmp ult i64 %i.pr, %i.fc, !nosanitize !9
   br i1 %.not, label %bb.bv, label %bb.bw, !prof !17, !nosanitize !9
@@ -2319,7 +2314,7 @@ bb.bv:                                            ; preds = %bb.bu
   unreachable, !nosanitize !9
 
 bb.bw:                                            ; preds = %bb.bu
-  %i.ps = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %13
+  %i.ps = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %11
   store ptr %i.pm, ptr %i.ps, align 8, !tbaa !80
   %i.pt = load i32, ptr %i.hy, align 4
   %i.pu = lshr i32 %i.pt, 2
@@ -2722,7 +2717,7 @@ b3GetMeshMaterialIndices.exit:                    ; preds = %b3GetMeshVertices.e
   br label %bb.v
 
 bb.v:                                             ; preds = %.lr.ph1078, %bb.bw
-  %.01251077 = phi i32 [ 0, %.lr.ph1078 ], [ %.1126, %bb.bw ] ; 7 uses
+  %.01251077 = phi i32 [ 0, %.lr.ph1078 ], [ %.1126, %bb.bw ] ; 6 uses
   %.01271076 = phi ptr [ %.0.i.i, %.lr.ph1078 ], [ %.1128, %bb.bw ] ; 12 uses
   %.01291075 = phi i32 [ 0, %.lr.ph1078 ], [ %.9138, %bb.bw ] ; 4 uses
   %i.dw = icmp ne ptr %.01271076, null, !nosanitize !9
@@ -3125,24 +3120,23 @@ b3GetRightChild.exit:                             ; preds = %bb.bg
   %i.lu = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.01251077, i32 1), !nosanitize !9 ; 2 uses
   %i.lv = extractvalue { i32, i1 } %i.lu, 0, !nosanitize !9
   %i.lw = extractvalue { i32, i1 } %i.lu, 1, !nosanitize !9
+  %9 = sext i32 %.01251077 to i64, !nosanitize !9 ; 4 uses
   br i1 %i.lw, label %bb.bi, label %bb.bj, !prof !17, !nosanitize !9
 
 bb.bi:                                            ; preds = %b3GetRightChild.exit
-  %9 = zext nneg i32 %.01251077 to i64, !nosanitize !9
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @297, i64 %9, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bj:                                            ; preds = %b3GetRightChild.exit
-  %10 = sext i32 %.01251077 to i64, !nosanitize !9 ; 3 uses
   %i.lx = icmp ult i32 %.01251077, 256
   br i1 %i.lx, label %bb.bl, label %bb.bk, !prof !10, !nosanitize !9
 
 bb.bk:                                            ; preds = %bb.bj
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @298, i64 %10) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @298, i64 %9) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.bl:                                            ; preds = %bb.bj
-  %i.ly = shl nuw nsw i64 %10, 3
+  %i.ly = shl nuw nsw i64 %9, 3
   %i.lz = add i64 %i.ly, %i.di, !nosanitize !9    ; 2 uses
   %.not = icmp ult i64 %i.lz, %i.di, !nosanitize !9
   br i1 %.not, label %bb.bm, label %bb.bn, !prof !17, !nosanitize !9
@@ -3152,7 +3146,7 @@ bb.bm:                                            ; preds = %bb.bl
   unreachable, !nosanitize !9
 
 bb.bn:                                            ; preds = %bb.bl
-  %i.ma = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %10
+  %i.ma = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %9
   store ptr %i.lt, ptr %i.ma, align 8, !tbaa !80
   %i.mb = add i64 %i.dx, 32, !nosanitize !9       ; 2 uses
   %i.mc = icmp ne i64 %i.mb, 0, !nosanitize !9
@@ -3417,7 +3411,7 @@ _mm_load_sd.exit.i139.lr.ph:                      ; preds = %b3GetMeshVertices.e
 
 _mm_load_sd.exit.i139:                            ; preds = %_mm_load_sd.exit.i139.lr.ph, %bb.bb
   %i.ch = phi i64 [ %i.by, %_mm_load_sd.exit.i139.lr.ph ], [ %i.io, %bb.bb ] ; 7 uses
-  %.0745 = phi i32 [ 0, %_mm_load_sd.exit.i139.lr.ph ], [ %.1, %bb.bb ] ; 7 uses
+  %.0745 = phi i32 [ 0, %_mm_load_sd.exit.i139.lr.ph ], [ %.1, %bb.bb ] ; 6 uses
   %.0111744 = phi ptr [ %.0.i.i, %_mm_load_sd.exit.i139.lr.ph ], [ %.1112, %bb.bb ] ; 10 uses
   %i.ci = add i64 %i.ch, 8, !nosanitize !9        ; 2 uses
   %i.cj = icmp ne i64 %i.ci, 0
@@ -3723,24 +3717,23 @@ b3GetRightChild.exit:                             ; preds = %bb.al
   %i.hq = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %.0745, i32 1), !nosanitize !9 ; 2 uses
   %i.hr = extractvalue { i32, i1 } %i.hq, 0, !nosanitize !9
   %i.hs = extractvalue { i32, i1 } %i.hq, 1, !nosanitize !9
+  %5 = sext i32 %.0745 to i64, !nosanitize !9     ; 4 uses
   br i1 %i.hs, label %bb.an, label %bb.ao, !prof !17, !nosanitize !9
 
 bb.an:                                            ; preds = %b3GetRightChild.exit
-  %5 = zext nneg i32 %.0745 to i64, !nosanitize !9
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @316, i64 %5, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.ao:                                            ; preds = %b3GetRightChild.exit
-  %6 = sext i32 %.0745 to i64, !nosanitize !9     ; 3 uses
   %i.ht = icmp ult i32 %.0745, 256
   br i1 %i.ht, label %bb.aq, label %bb.ap, !prof !10, !nosanitize !9
 
 bb.ap:                                            ; preds = %bb.ao
-  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @317, i64 %6) #12, !nosanitize !9
+  call void @__ubsan_handle_out_of_bounds_abort(ptr nonnull @317, i64 %5) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.aq:                                            ; preds = %bb.ao
-  %i.hu = shl nuw nsw i64 %6, 3
+  %i.hu = shl nuw nsw i64 %5, 3
   %i.hv = add i64 %i.hu, %i.cc, !nosanitize !9    ; 2 uses
   %.not = icmp ult i64 %i.hv, %i.cc, !nosanitize !9
   br i1 %.not, label %bb.ar, label %bb.as, !prof !17, !nosanitize !9
@@ -3750,7 +3743,7 @@ bb.ar:                                            ; preds = %bb.aq
   unreachable, !nosanitize !9
 
 bb.as:                                            ; preds = %bb.aq
-  %i.hw = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %6
+  %i.hw = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %5
   store ptr %i.hp, ptr %i.hw, align 8, !tbaa !80
   %i.hx = add i64 %i.ch, 32, !nosanitize !9       ; 2 uses
   %i.hy = icmp ne i64 %i.hx, 0, !nosanitize !9

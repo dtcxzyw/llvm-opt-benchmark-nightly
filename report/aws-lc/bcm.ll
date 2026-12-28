@@ -205,17 +205,17 @@ bn_sub_words.exit.i:                              ; preds = %.split, %ec_felem_n
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 320
   %i.de = load ptr, ptr %i.dd, align 8, !tbaa !318
   %i.df = call { i64, i64, i64 } asm sideeffect "\09subq\09$0,$0\09\09\0A\09jmp\091f\09\09\0A.p2align 4\09\09\09\0A1:\09movq\09($4,$2,8),$0\09\0A\09sbbq\09($5,$2,8),$0\09\0A\09movq\09$0,($3,$2,8)\09\0A\09lea\091($2),$2\09\0A\09dec\09$1\09\09\0A\09jnz\091b\09\09\0A\09sbbq\09$0,$0\09\09\0A", "=&r,=&{cx},=&r,r,r,r,1,2,~{cc},~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %5, ptr %i.de, ptr nonnull %i.cc, i64 %i.cb, i64 0) #46, !srcloc !99 ; 0 uses
-  %.pre.i = load i32, ptr %i.bz, align 8, !tbaa !279 ; 6 uses
+  %.pre.i = load i32, ptr %i.bz, align 8, !tbaa !279 ; 5 uses
   %i.dg = icmp sgt i32 %.pre.i, 0
+  %6 = sext i32 %.pre.i to i64                    ; 4 uses
   br i1 %i.dg, label %.lr.ph.preheader.i, label %ec_felem_neg.exit
 
 .lr.ph.preheader.i:                               ; preds = %bn_sub_words.exit.i
-  %wide.trip.count.i = zext nneg i32 %.pre.i to i64 ; 3 uses
   %min.iters.check159 = icmp ult i32 %.pre.i, 4
   br i1 %min.iters.check159, label %.lr.ph.i.preheader, label %vector.ph160
 
 vector.ph160:                                     ; preds = %.lr.ph.preheader.i
-  %n.vec161 = and i64 %wide.trip.count.i, 2147483644 ; 3 uses
+  %n.vec161 = and i64 %6, 2147483644              ; 3 uses
   %broadcast.splatinsert162 = insertelement <2 x i64> poison, i64 %.06.lcssa.i15.i, i64 0
   %broadcast.splat163 = shufflevector <2 x i64> %broadcast.splatinsert162, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body164
@@ -235,7 +235,7 @@ vector.body164:                                   ; preds = %vector.body164, %ve
   br i1 %i.dl, label %middle.block169, label %vector.body164, !llvm.loop !1993
 
 middle.block169:                                  ; preds = %vector.body164
-  %cmp.n170 = icmp eq i64 %n.vec161, %wide.trip.count.i
+  %cmp.n170 = icmp eq i64 %n.vec161, %6
   br i1 %cmp.n170, label %ec_felem_neg.exit.thread, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i, %middle.block169
@@ -249,7 +249,7 @@ middle.block169:                                  ; preds = %vector.body164
   %i.do = and i64 %i.dn, %.06.lcssa.i15.i
   store i64 %i.do, ptr %i.dm, align 8, !tbaa !82
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %6
   br i1 %exitcond.not.i, label %ec_felem_neg.exit.thread, label %.lr.ph.i, !llvm.loop !1994
 
 ec_felem_neg.exit.thread:                         ; preds = %.lr.ph.i, %middle.block169
@@ -257,7 +257,6 @@ ec_felem_neg.exit.thread:                         ; preds = %.lr.ph.i, %middle.b
   br label %.lr.ph.i.i59
 
 ec_felem_neg.exit:                                ; preds = %bn_sub_words.exit.i
-  %6 = sext i32 %.pre.i to i64
   %.not.i.i = icmp eq i32 %.pre.i, 0
   br i1 %.not.i.i, label %ec_felem_select.exit, label %.lr.ph.i.i59
 

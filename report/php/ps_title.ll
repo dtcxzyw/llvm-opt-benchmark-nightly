@@ -145,25 +145,21 @@ bb.e:                                             ; preds = %.lr.ph102
   br i1 %.not74, label %.thread, label %.preheader
 
 .preheader:                                       ; preds = %._crit_edge103
-  br i1 %i.a, label %.lr.ph107.preheader, label %._crit_edge108.thread
+  %2 = sext i32 %0 to i64                         ; 2 uses
+  br i1 %i.a, label %.lr.ph107, label %._crit_edge108.thread
 
 ._crit_edge108.thread:                            ; preds = %.preheader
-  %2 = sext i32 %0 to i64
   %i.as = getelementptr inbounds [8 x i8], ptr %i.ar, i64 %2
   store ptr null, ptr %i.as, align 8, !tbaa !17
   br label %.loopexit
 
-.lr.ph107.preheader:                              ; preds = %.preheader
-  %wide.trip.count = zext nneg i32 %0 to i64
-  br label %.lr.ph107
-
 bb.f:                                             ; preds = %.lr.ph107
   %indvars.iv.next124 = add nuw nsw i64 %indvars.iv123, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next124, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next124, %2
   br i1 %exitcond.not, label %._crit_edge108, label %.lr.ph107, !llvm.loop !24
 
-.lr.ph107:                                        ; preds = %.lr.ph107.preheader, %bb.f
-  %indvars.iv123 = phi i64 [ 0, %.lr.ph107.preheader ], [ %indvars.iv.next124, %bb.f ] ; 3 uses
+.lr.ph107:                                        ; preds = %.preheader, %bb.f
+  %indvars.iv123 = phi i64 [ %indvars.iv.next124, %bb.f ], [ 0, %.preheader ] ; 3 uses
   %i.at = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv123
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !17
   %i.av = tail call noalias ptr @strdup(ptr noundef %i.au) #13 ; 2 uses

@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n, %bb.l
 
 bb.p:                                             ; preds = %.lr.ph839, %.thread741
   %indvars.iv879 = phi i64 [ 0, %.lr.ph839 ], [ %indvars.iv.next880, %.thread741 ] ; 14 uses
-  %.0147835 = phi i32 [ 0, %.lr.ph839 ], [ %.2, %.thread741 ] ; 8 uses
+  %.0147835 = phi i32 [ 0, %.lr.ph839 ], [ %.2, %.thread741 ] ; 7 uses
   %.0148834 = phi i1 [ false, %.lr.ph839 ], [ %.5, %.thread741 ] ; 3 uses
   %.sroa.33.0833 = phi i32 [ -1, %.lr.ph839 ], [ %.sroa.33.2, %.thread741 ] ; 4 uses
   %.sroa.44.0832 = phi ptr [ null, %.lr.ph839 ], [ %.sroa.44.4, %.thread741 ] ; 7 uses
@@ -396,22 +396,18 @@ bb.z:                                             ; preds = %bb.q, %bb.p
 
 .lr.ph.preheader:                                 ; preds = %.preheader750
   %.not.i.i = icmp slt i32 %.0147835, 0
-  br i1 %.not.i.i, label %bb.aa, label %.lr.ph.preheader.split, !prof !111
+  %9 = sext i32 %.0147835 to i64                  ; 2 uses
+  br i1 %.not.i.i, label %bb.aa, label %.lr.ph, !prof !111
 
-.lr.ph.preheader.split:                           ; preds = %.lr.ph.preheader
-  %9 = zext nneg i32 %.0147835 to i64
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader.split, %bb.aj
-  %indvars.iv = phi i64 [ %9, %.lr.ph.preheader.split ], [ %indvars.iv.next, %bb.aj ] ; 5 uses
-  %.sroa.44.1824 = phi ptr [ %.sroa.44.0832, %.lr.ph.preheader.split ], [ %.sroa.44.7, %bb.aj ]
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.aj
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.aj ], [ %9, %.lr.ph.preheader ] ; 5 uses
+  %.sroa.44.1824 = phi ptr [ %.sroa.44.7, %bb.aj ], [ %.sroa.44.0832, %.lr.ph.preheader ]
   %i.cl = load ptr, ptr %0, align 8, !tbaa !131
   %i.cm = icmp eq ptr %i.cl, null
   br i1 %i.cm, label %.critedge198, label %bb.ae
 
 bb.aa:                                            ; preds = %.lr.ph.preheader
-  %10 = sext i32 %.0147835 to i64
-  %i.cn = invoke noundef nonnull ptr @_ZN4absl12lts_2025051212log_internal17MakeCheckOpStringIllEEPKcT_T0_S4_(i64 noundef 0, i64 noundef %10, ptr noundef nonnull @.str.22)
+  %i.cn = invoke noundef nonnull ptr @_ZN4absl12lts_2025051212log_internal17MakeCheckOpStringIllEEPKcT_T0_S4_(i64 noundef 0, i64 noundef %9, ptr noundef nonnull @.str.22)
           to label %_ZN4absl12lts_2025051212log_internal12Check_LEImplEiiPKc.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i221, %.noexc218, %bb.af, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit235, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit315, %bb.bp, %.noexc297, %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i301, %bb.g, %.thread, %bb.k, %bb.i, %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i321, %.noexc317, %bb.by, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit335, %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i281, %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i265, %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i249, %.noexc245, %bb.ao, %.noexc241, %bb.am, %.noexc237, %bb.ak, %_ZNKSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE12_M_check_lenEmPKc.exit.i.i, %.noexc, %bb.u, %_ZN6google8protobuf4util19AddSpecificNewIndexEPNS1_18MessageDifferencer13SpecificFieldERKNS0_7MessageEPKNS0_15FieldDescriptorEi.exit243, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit263, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit279, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit295, %_ZNSt6vectorIN6google8protobuf4util18MessageDifferencer13SpecificFieldESaIS4_EE9push_backERKS4_.exit, %.invoke, %bb.aa

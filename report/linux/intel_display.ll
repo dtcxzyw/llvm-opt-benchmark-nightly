@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
   %i.r = getelementptr i8, ptr %i.o, i64 16
   %i.s = load ptr, ptr %i.r, align 8
   %i.t = getelementptr i8, ptr %.pn, i64 16
-  %i.u = load i32, ptr %i.t, align 8              ; 3 uses
+  %i.u = load i32, ptr %i.t, align 8              ; 2 uses
   %i.v = getelementptr i8, ptr %i.q, i64 344
   %i.w = load i8, ptr %i.v, align 8, !range !34, !noundef !35
   %i.x = trunc nuw i8 %i.w to i1
@@ -219,10 +219,10 @@ bb.j:                                             ; preds = %bb.i
   %.val274 = load i8, ptr %i.y, align 2
   %i.z = and i8 %.val274, 14
   %.not337 = icmp eq i8 %i.z, 0
+  %2 = sext i32 %i.u to i64                       ; 2 uses
   br i1 %.not337, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %2 = sext i32 %i.u to i64
   %i.aa = getelementptr [4 x i8], ptr %1, i64 %2
   %i.ab = getelementptr i8, ptr %i.s, i64 3600
   %i.ac = load i32, ptr %i.ab, align 4
@@ -234,8 +234,7 @@ bb.k:                                             ; preds = %bb.j
   br label %.outer385, !llvm.loop !492
 
 bb.l:                                             ; preds = %bb.j
-  %3 = zext nneg i32 %i.u to i64
-  %i.ah = shl nuw i64 1, %3
+  %i.ah = shl nuw i64 1, %2
   %i.ai = trunc i64 %i.ah to i8
   %i.aj = or i8 %.0196.ph, %i.ai
   br label %.outer384, !llvm.loop !492

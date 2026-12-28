@@ -202,7 +202,7 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
   %i.dg = load i32, ptr %3, align 4, !tbaa !104   ; 48 uses
-  %i.dh = sdiv i32 %i.dg, 2                       ; 83 uses
+  %i.dh = sdiv i32 %i.dg, 2                       ; 82 uses
   store i32 %i.dh, ptr %i.e, align 4, !tbaa !104
   %.not946 = icmp eq i32 %spec.store.select, 0    ; 2 uses
   br i1 %.not, label %bb.v, label %bb.av
@@ -605,10 +605,10 @@ bb.bw:                                            ; preds = %bb.bm
   %i.ayv = select i1 %i.ayt, double %i.ayu, double %i.ays ; 3 uses
   %i.ayw = add nsw i32 %i.dh, -1                  ; 2 uses
   %.not901.not1375 = icmp sgt i32 %i.dg, 3
+  %6 = sext i32 %i.dh to i64                      ; 2 uses
   br i1 %.not901.not1375, label %.lr.ph1378.preheader, label %._crit_edge1379
 
 .lr.ph1378.preheader:                             ; preds = %._crit_edge1372
-  %6 = zext nneg i32 %i.dh to i64
   %smax1813 = tail call i32 @llvm.smax.i32(i32 %i.dh, i32 2)
   %wide.trip.count1814 = zext nneg i32 %smax1813 to i64
   %invariant.gep2209 = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %6 ; 5 uses
@@ -674,8 +674,7 @@ bb.bw:                                            ; preds = %bb.bm
   br i1 %niter2442.ncmp.3, label %.lr.ph1407.preheader.unr-lcssa, label %.lr.ph1378, !llvm.loop !72
 
 ._crit_edge1379:                                  ; preds = %._crit_edge1372
-  %7 = sext i32 %i.dh to i64
-  %i.bag = getelementptr inbounds [8 x i8], ptr %5, i64 %7 ; 2 uses
+  %i.bag = getelementptr inbounds [8 x i8], ptr %5, i64 %6 ; 2 uses
   %i.bah = load double, ptr %i.bag, align 8, !tbaa !106
   %i.bai = fadd double %i.ayv, %i.bah
   store double %i.bai, ptr %i.bag, align 8, !tbaa !106

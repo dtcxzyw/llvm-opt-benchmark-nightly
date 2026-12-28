@@ -204,20 +204,19 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #27
   %i.p = load ptr, ptr %1, align 8, !tbaa !54
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n
-  %i.r = load i8, ptr %i.q, align 1, !tbaa !42    ; 3 uses
+  %i.r = load i8, ptr %i.q, align 1, !tbaa !42    ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !198)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #27, !noalias !198
   %or.cond.i = icmp sgt i8 %i.r, 31
+  %8 = sext i8 %i.r to i32                        ; 3 uses
   br i1 %or.cond.i, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %8 = zext nneg i8 %i.r to i32                   ; 2 uses
   %i.s = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.47, i32 noundef %8, i32 noundef %8) #27, !noalias !198 ; 0 uses
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.f
-  %9 = sext i8 %i.r to i32
-  %i.t = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %9) #27, !noalias !198 ; 0 uses
+  %i.t = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %8) #27, !noalias !198 ; 0 uses
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -534,7 +533,7 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.ag = phi i8 [ %.pre.i, %bb.f ], [ %i.ae, %bb.e ] ; 5 uses
+  %i.ag = phi i8 [ %.pre.i, %bb.f ], [ %i.ae, %bb.e ] ; 4 uses
   %.promoted.i = phi i64 [ %i.aa, %bb.f ], [ %i.ab, %bb.e ] ; 2 uses
   %i.ah = icmp eq i8 %i.ag, 48
   br i1 %i.ah, label %bb.h, label %bb.i
@@ -601,16 +600,15 @@ bb.j:                                             ; preds = %bb.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !219)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #27, !noalias !220
   %or.cond.i.i = icmp sgt i8 %i.ag, 31
+  %32 = sext i8 %i.ag to i32                      ; 3 uses
   br i1 %or.cond.i.i, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %32 = zext nneg i8 %i.ag to i32                 ; 2 uses
   %i.bc = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.f, i64 noundef 12, ptr noundef nonnull @.str.47, i32 noundef %32, i32 noundef %32) #27, !noalias !220 ; 0 uses
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.j
-  %33 = sext i8 %i.ag to i32
-  %i.bd = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.f, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %33) #27, !noalias !220 ; 0 uses
+  %i.bd = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.f, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %32) #27, !noalias !220 ; 0 uses
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
@@ -1013,7 +1011,7 @@ bb.bd:                                            ; preds = %.lr.ph
 
 bb.be:                                            ; preds = %bb.bb
   %i.iv = invoke fastcc noundef signext i8 @_ZN24json11_internal_lightgbm12_GLOBAL__N_110JsonParser14get_next_tokenEv(ptr noundef nonnull align 8 dereferenceable(40) %1)
-          to label %bb.bf unwind label %bb.bp     ; 4 uses
+          to label %bb.bf unwind label %bb.bp     ; 3 uses
 
 bb.bf:                                            ; preds = %bb.be
   %.not69 = icmp eq i8 %i.iv, 58
@@ -1025,16 +1023,15 @@ bb.bg:                                            ; preds = %bb.bf
   call void @llvm.experimental.noalias.scope.decl(metadata !225)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #27, !noalias !225
   %or.cond.i = icmp sgt i8 %i.iv, 31
+  %33 = sext i8 %i.iv to i32                      ; 3 uses
   br i1 %or.cond.i, label %bb.bh, label %bb.bi
 
 bb.bh:                                            ; preds = %bb.bg
-  %34 = zext nneg i8 %i.iv to i32                 ; 2 uses
-  %i.iw = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.47, i32 noundef %34, i32 noundef %34) #27, !noalias !225 ; 0 uses
+  %i.iw = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.47, i32 noundef %33, i32 noundef %33) #27, !noalias !225 ; 0 uses
   br label %bb.bj
 
 bb.bi:                                            ; preds = %bb.bg
-  %35 = sext i8 %i.iv to i32
-  %i.ix = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %35) #27, !noalias !225 ; 0 uses
+  %i.ix = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %33) #27, !noalias !225 ; 0 uses
   br label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi, %bb.bh
@@ -1437,16 +1434,15 @@ bb.a:
   %i.b = alloca [12 x i8], align 1                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #27
   %or.cond = icmp sgt i8 %1, 31
+  %2 = sext i8 %1 to i32                          ; 3 uses
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %2 = zext nneg i8 %1 to i32                     ; 2 uses
   %i.c = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.47, i32 noundef %2, i32 noundef %2) #27 ; 0 uses
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %3 = sext i8 %1 to i32
-  %i.d = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %3) #27 ; 0 uses
+  %i.d = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %2) #27 ; 0 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -1849,7 +1845,7 @@ bb.az:                                            ; preds = %bb.ao
   %i.gx = add i64 %i.bi, 2                        ; 2 uses
   store i64 %i.gx, ptr %i.i, align 8, !tbaa !88
   %i.gy = getelementptr inbounds nuw i8, ptr %i.bj, i64 %i.bk
-  %i.gz = load i8, ptr %i.gy, align 1, !tbaa !42  ; 6 uses
+  %i.gz = load i8, ptr %i.gy, align 1, !tbaa !42  ; 5 uses
   %i.ha = icmp eq i8 %i.gz, 117
   br i1 %i.ha, label %bb.ba, label %bb.bu
 
@@ -2252,16 +2248,15 @@ bb.ci:                                            ; preds = %bb.bv
   call void @llvm.experimental.noalias.scope.decl(metadata !265)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #27, !noalias !265
   %or.cond.i254 = icmp sgt i8 %i.gz, 31
+  %12 = sext i8 %i.gz to i32                      ; 3 uses
   br i1 %or.cond.i254, label %bb.cj, label %bb.ck
 
 bb.cj:                                            ; preds = %bb.ci
-  %12 = zext nneg i8 %i.gz to i32                 ; 2 uses
   %i.mw = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.47, i32 noundef %12, i32 noundef %12) #27, !noalias !265 ; 0 uses
   br label %bb.cl
 
 bb.ck:                                            ; preds = %bb.ci
-  %13 = sext i8 %i.gz to i32
-  %i.mx = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %13) #27, !noalias !265 ; 0 uses
+  %i.mx = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 12, ptr noundef nonnull @.str.48, i32 noundef %12) #27, !noalias !265 ; 0 uses
   br label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck, %bb.cj

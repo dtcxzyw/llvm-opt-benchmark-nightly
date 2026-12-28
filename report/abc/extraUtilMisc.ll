@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br label %.loopexit
 
 bb.c:                                             ; preds = %bb.a
-  %i.d = sdiv i32 %1, %2                          ; 7 uses
+  %i.d = sdiv i32 %1, %2                          ; 6 uses
   %i.e = add nsw i32 %2, -1                       ; 3 uses
   %i.f = icmp sgt i32 %2, 0
   br i1 %i.f, label %.lr.ph48, label %.loopexit
@@ -214,16 +214,12 @@ bb.c:                                             ; preds = %bb.a
   %i.g = zext nneg i32 %i.e to i64                ; 8 uses
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 %i.g ; 7 uses
   %i.i = icmp sgt i32 %i.d, 0
+  %4 = sext i32 %i.d to i64                       ; 2 uses
   %wide.trip.count59 = zext nneg i32 %2 to i64    ; 2 uses
   %.pre61 = load i8, ptr %i.h, align 1, !tbaa !22 ; 2 uses
-  br i1 %i.i, label %.lr.ph.us.preheader, label %.lr.ph48.split.preheader
-
-.lr.ph48.split.preheader:                         ; preds = %.lr.ph48
-  %4 = sext i32 %i.d to i64
-  br label %.lr.ph48.split
+  br i1 %i.i, label %.lr.ph.us.preheader, label %.lr.ph48.split
 
 .lr.ph.us.preheader:                              ; preds = %.lr.ph48
-  %5 = zext nneg i32 %i.d to i64
   %wide.trip.count54 = zext nneg i32 %i.d to i64  ; 2 uses
   %xtraiter = and i64 %wide.trip.count54, 3       ; 3 uses
   %i.j = icmp ult i32 %i.d, 4
@@ -240,7 +236,7 @@ bb.c:                                             ; preds = %bb.a
   store i8 %i.k, ptr %i.l, align 1, !tbaa !22
   store i8 %i.m, ptr %i.h, align 1, !tbaa !22
   %i.n = sub nuw nsw i64 %i.g, %indvars.iv56
-  %i.o = mul nuw nsw i64 %i.n, %5
+  %i.o = mul nuw nsw i64 %i.n, %4
   %i.p = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.o ; 6 uses
   br i1 %i.j, label %.epil.preheader, label %.lr.ph.us.new
 
@@ -301,9 +297,9 @@ bb.d:                                             ; preds = %bb.d, %.epil.prehea
   %exitcond60.not = icmp eq i64 %indvars.iv.next57, %wide.trip.count59
   br i1 %exitcond60.not, label %.loopexit, label %.lr.ph.us, !llvm.loop !70
 
-.lr.ph48.split:                                   ; preds = %.lr.ph48.split.preheader, %.lr.ph48.split
-  %i.ak = phi i8 [ %.pre61, %.lr.ph48.split.preheader ], [ %i.aq, %.lr.ph48.split ]
-  %indvars.iv = phi i64 [ 0, %.lr.ph48.split.preheader ], [ %indvars.iv.next, %.lr.ph48.split ] ; 3 uses
+.lr.ph48.split:                                   ; preds = %.lr.ph48, %.lr.ph48.split
+  %i.ak = phi i8 [ %i.aq, %.lr.ph48.split ], [ %.pre61, %.lr.ph48 ]
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph48.split ], [ 0, %.lr.ph48 ] ; 3 uses
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 %indvars.iv ; 4 uses
   %i.am = load i8, ptr %i.al, align 1, !tbaa !22
   store i8 %i.ak, ptr %i.al, align 1, !tbaa !22

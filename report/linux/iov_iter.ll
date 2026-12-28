@@ -202,17 +202,13 @@ bb.i:                                             ; preds = %.thread, %bb.h
 want_pages_array.exit.thread:                     ; preds = %.thread, %bb.i
   %i.an = phi ptr [ %i.am, %bb.i ], [ %i.aj, %.thread ]
   %i.ao = and i64 %.2.i, -4096
-  %i.ap = tail call i32 @get_user_pages_fast(i64 noundef %i.ao, i32 noundef %spec.select.i88, i32 noundef %.173, ptr noundef nonnull %i.an) #13 ; 3 uses
+  %i.ap = tail call i32 @get_user_pages_fast(i64 noundef %i.ao, i32 noundef %spec.select.i88, i32 noundef %.173, ptr noundef nonnull %i.an) #13 ; 2 uses
   %i.aq = icmp slt i32 %i.ap, 1
-  br i1 %i.aq, label %5, label %bb.j, !prof !18
-
-5:                                                ; preds = %want_pages_array.exit.thread
-  %6 = sext i32 %i.ap to i64
-  br label %iov_iter_advance.exit
+  %5 = sext i32 %i.ap to i64                      ; 2 uses
+  br i1 %i.aq, label %iov_iter_advance.exit, label %bb.j, !prof !18
 
 bb.j:                                             ; preds = %want_pages_array.exit.thread
-  %7 = zext nneg i32 %i.ap to i64
-  %i.ar = shl nuw nsw i64 %7, 12
+  %i.ar = shl nuw nsw i64 %5, 12
   %i.as = load i64, ptr %4, align 8
   %i.at = sub i64 %i.ar, %i.as
   %i.au = tail call i64 @llvm.umin.i64(i64 %.2102, i64 %i.at) ; 8 uses
@@ -362,8 +358,8 @@ bb.y:                                             ; preds = %bb.q
   %i.dc = tail call fastcc i64 @iter_xarray_get_pages(ptr noundef %0, ptr noundef %1, i64 noundef %spec.select105, i32 noundef %3, ptr noundef %4) #16, !srcloc !147
   br label %iov_iter_advance.exit
 
-iov_iter_advance.exit:                            ; preds = %bb.h, %bb.q, %bb.i, %bb.s, %bb.w, %bb.p, %bb.o, %bb.n, %.critedge.i, %bb.m, %bb.l, %first_bvec_segment.exit, %5, %bb.a, %bb.y, %bb.x
-  %.2 = phi i64 [ 0, %bb.a ], [ -12, %bb.i ], [ %i.db, %bb.x ], [ %i.dc, %bb.y ], [ -12, %first_bvec_segment.exit ], [ %6, %5 ], [ %i.bx, %bb.s ], [ %i.au, %bb.p ], [ -14, %bb.q ], [ %i.au, %bb.l ], [ %i.au, %bb.m ], [ %i.au, %.critedge.i ], [ %i.au, %bb.n ], [ %i.au, %bb.o ], [ %i.bx, %bb.w ], [ -12, %bb.h ]
+iov_iter_advance.exit:                            ; preds = %want_pages_array.exit.thread, %bb.h, %bb.q, %bb.i, %bb.s, %bb.w, %bb.p, %bb.o, %bb.n, %.critedge.i, %bb.m, %bb.l, %first_bvec_segment.exit, %bb.a, %bb.y, %bb.x
+  %.2 = phi i64 [ 0, %bb.a ], [ -12, %bb.i ], [ %i.db, %bb.x ], [ %i.dc, %bb.y ], [ -12, %first_bvec_segment.exit ], [ -12, %bb.h ], [ %i.bx, %bb.s ], [ %i.au, %bb.p ], [ -14, %bb.q ], [ %i.au, %bb.l ], [ %i.au, %bb.m ], [ %i.au, %.critedge.i ], [ %i.au, %bb.n ], [ %i.au, %bb.o ], [ %i.bx, %bb.w ], [ %5, %want_pages_array.exit.thread ]
   ret i64 %.2
 }
 

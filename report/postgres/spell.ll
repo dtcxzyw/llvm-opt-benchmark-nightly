@@ -204,7 +204,7 @@ bb.x:                                             ; preds = %.tail105.thread
 
 .lr.ph.i:                                         ; preds = %bb.x, %bb.bd
   %.sink.i = phi ptr [ %i.hz, %bb.bd ], [ %i.y, %bb.x ] ; 5 uses
-  %i.dd = call i32 @pg_mblen_cstr(ptr noundef nonnull %.sink.i) #13 ; 4 uses
+  %i.dd = call i32 @pg_mblen_cstr(ptr noundef nonnull %.sink.i) #13 ; 3 uses
   %i.de = load i8, ptr %.sink.i, align 1          ; 2 uses
   %i.df = icmp eq i8 %i.de, 35
   br i1 %i.df, label %.critedge2.thread, label %bb.y
@@ -221,22 +221,17 @@ bb.y:                                             ; preds = %.lr.ph.i
 
 bb.z:                                             ; preds = %bb.y
   %i.dm = icmp slt i32 %i.dd, 8192
-  br i1 %i.dm, label %bb.aa, label %..preheader233.i_crit_edge
-
-..preheader233.i_crit_edge:                       ; preds = %bb.z
-  %.pre = zext nneg i32 %i.dd to i64
-  br label %.preheader233.i
+  %4 = sext i32 %i.dd to i64                      ; 3 uses
+  br i1 %i.dm, label %bb.aa, label %.preheader233.i
 
 bb.aa:                                            ; preds = %bb.z
-  %4 = sext i32 %i.dd to i64                      ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.h, ptr nonnull readonly align 1 %.sink.i, i64 %4, i1 false)
   %i.dn = getelementptr inbounds i8, ptr %i.h, i64 %4
   br label %.preheader233.i
 
-.preheader233.i:                                  ; preds = %..preheader233.i_crit_edge, %bb.aa
-  %.pre-phi = phi i64 [ %.pre, %..preheader233.i_crit_edge ], [ %4, %bb.aa ]
-  %.296.jt1.ph.i = phi ptr [ %i.h, %..preheader233.i_crit_edge ], [ %i.dn, %bb.aa ] ; 2 uses
-  %i.do = getelementptr inbounds i8, ptr %.sink.i, i64 %.pre-phi ; 2 uses
+.preheader233.i:                                  ; preds = %bb.z, %bb.aa
+  %.296.jt1.ph.i = phi ptr [ %i.dn, %bb.aa ], [ %i.h, %bb.z ] ; 2 uses
+  %i.do = getelementptr inbounds i8, ptr %.sink.i, i64 %4 ; 2 uses
   %i.dp = load i8, ptr %i.do, align 1
   %.not.jt1.i245249 = icmp eq i8 %i.dp, 0
   br i1 %.not.jt1.i245249, label %.thread.i, label %.lr.ph246

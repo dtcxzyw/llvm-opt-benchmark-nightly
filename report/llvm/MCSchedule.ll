@@ -168,23 +168,19 @@ bb.b:                                             ; preds = %.lr.ph, %bb.c
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 2 uses
   %.028 = phi i32 [ 0, %.lr.ph ], [ %.sroa.speculated, %bb.c ]
   %gep = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %indvars.iv
-  %i.i = load i16, ptr %gep, align 2, !tbaa !56   ; 3 uses
+  %i.i = load i16, ptr %gep, align 2, !tbaa !56   ; 2 uses
   %i.j = icmp sgt i16 %i.i, -1
-  br i1 %i.j, label %bb.c, label %2
-
-2:                                                ; preds = %bb.b
-  %3 = sext i16 %i.i to i32
-  br label %.loopexit
+  %2 = sext i16 %i.i to i32                       ; 2 uses
+  br i1 %i.j, label %bb.c, label %.loopexit
 
 bb.c:                                             ; preds = %bb.b
-  %4 = zext nneg i16 %i.i to i32
-  %.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %.028, i32 %4) ; 2 uses
+  %.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %.028, i32 %2) ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %.not = icmp eq i64 %indvars.iv.next, %i.h
   br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !0
 
-.loopexit:                                        ; preds = %bb.c, %bb.a, %2
-  %spec.select = phi i32 [ %3, %2 ], [ 0, %bb.a ], [ %.sroa.speculated, %bb.c ]
+.loopexit:                                        ; preds = %bb.c, %bb.b, %bb.a
+  %spec.select = phi i32 [ 0, %bb.a ], [ %.sroa.speculated, %bb.c ], [ %2, %bb.b ]
   ret i32 %spec.select
 }
 
@@ -222,23 +218,19 @@ bb.c:                                             ; preds = %bb.d, %.lr.ph.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.d ] ; 2 uses
   %.028.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.speculated.i, %bb.d ]
   %gep.i = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i
-  %i.p = load i16, ptr %gep.i, align 2, !tbaa !56 ; 3 uses
+  %i.p = load i16, ptr %gep.i, align 2, !tbaa !56 ; 2 uses
   %i.q = icmp sgt i16 %i.p, -1
-  br i1 %i.q, label %bb.d, label %3
-
-3:                                                ; preds = %bb.c
-  %4 = sext i16 %i.p to i32
-  br label %_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit
+  %3 = sext i16 %i.p to i32                       ; 2 uses
+  br i1 %i.q, label %bb.d, label %_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit
 
 bb.d:                                             ; preds = %bb.c
-  %5 = zext nneg i16 %i.p to i32
-  %.sroa.speculated.i = tail call i32 @llvm.umax.i32(i32 %.028.i, i32 %5) ; 2 uses
+  %.sroa.speculated.i = tail call i32 @llvm.umax.i32(i32 %.028.i, i32 %3) ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %.not.i = icmp eq i64 %indvars.iv.next.i, %i.o
   br i1 %.not.i, label %_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit, label %bb.c, !llvm.loop !0
 
-_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit: ; preds = %bb.d, %3, %bb.b, %bb.a
-  %.0 = phi i32 [ 0, %bb.a ], [ %4, %3 ], [ 0, %bb.b ], [ %.sroa.speculated.i, %bb.d ]
+_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit: ; preds = %bb.d, %bb.c, %bb.b, %bb.a
+  %.0 = phi i32 [ 0, %bb.a ], [ 0, %bb.b ], [ %.sroa.speculated.i, %bb.d ], [ %3, %bb.c ]
   ret i32 %.0
 }
 
@@ -422,23 +414,19 @@ bb.h:                                             ; preds = %bb.i, %.lr.ph.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.i ] ; 2 uses
   %.028.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.speculated.i, %bb.i ]
   %gep.i = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i
-  %i.bp = load i16, ptr %gep.i, align 2, !tbaa !56 ; 3 uses
+  %i.bp = load i16, ptr %gep.i, align 2, !tbaa !56 ; 2 uses
   %i.bq = icmp sgt i16 %i.bp, -1
-  br i1 %i.bq, label %bb.i, label %7
-
-7:                                                ; preds = %bb.h
-  %8 = sext i16 %i.bp to i32
-  br label %_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit
+  %7 = sext i16 %i.bp to i32                      ; 2 uses
+  br i1 %i.bq, label %bb.i, label %_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit
 
 bb.i:                                             ; preds = %bb.h
-  %9 = zext nneg i16 %i.bp to i32
-  %.sroa.speculated.i = tail call i32 @llvm.umax.i32(i32 %.028.i, i32 %9) ; 2 uses
+  %.sroa.speculated.i = tail call i32 @llvm.umax.i32(i32 %.028.i, i32 %7) ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %.not.i23 = icmp eq i64 %indvars.iv.next.i, %i.bo
   br i1 %.not.i23, label %_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit, label %bb.h, !llvm.loop !0
 
-_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit: ; preds = %bb.i, %7, %bb.g, %._crit_edge, %bb.b, %bb.f, %bb.e
-  %.2 = phi i32 [ -1, %bb.e ], [ -1, %bb.b ], [ -1, %bb.f ], [ %.030.lcssa, %._crit_edge ], [ %8, %7 ], [ 0, %bb.g ], [ %.sroa.speculated.i, %bb.i ]
+_ZN4llvm12MCSchedModel19computeInstrLatencyERKNS_15MCSubtargetInfoERKNS_16MCSchedClassDescE.exit: ; preds = %bb.i, %bb.h, %bb.g, %._crit_edge, %bb.b, %bb.f, %bb.e
+  %.2 = phi i32 [ -1, %bb.e ], [ -1, %bb.b ], [ -1, %bb.f ], [ %.030.lcssa, %._crit_edge ], [ 0, %bb.g ], [ %.sroa.speculated.i, %bb.i ], [ %7, %bb.h ]
   ret i32 %.2
 }
 

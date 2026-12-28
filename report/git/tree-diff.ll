@@ -67,22 +67,19 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = icmp slt i32 %3, 3                       ; 2 uses
+  %8 = sext i32 %3 to i64                         ; 2 uses
+  %9 = mul nsw i64 %8, 80                         ; 2 uses
+  %10 = shl nsw i64 %8, 3                         ; 2 uses
   br i1 %i.f, label %bb.d, label %.thread
 
 .thread:                                          ; preds = %bb.c
-  %8 = zext nneg i32 %3 to i64                    ; 2 uses
-  %9 = mul nuw nsw i64 %8, 80
   %i.g = tail call ptr @xmalloc(i64 noundef %9) #10
-  %10 = shl nuw nsw i64 %8, 3
   %i.h = tail call ptr @xmalloc(i64 noundef %10) #10
   br label %.lr.ph.preheader
 
 bb.d:                                             ; preds = %bb.c
-  %11 = sext i32 %3 to i64                        ; 2 uses
-  %12 = mul nsw i64 %11, 80
-  %i.i = alloca i8, i64 %12, align 16             ; 2 uses
-  %13 = shl nsw i64 %11, 3
-  %i.j = alloca i8, i64 %13, align 16             ; 2 uses
+  %i.i = alloca i8, i64 %9, align 16              ; 2 uses
+  %i.j = alloca i8, i64 %10, align 16             ; 2 uses
   %i.k = icmp sgt i32 %3, 0
   br i1 %i.k, label %.lr.ph.preheader, label %._crit_edge
 
@@ -485,18 +482,16 @@ bb.af:                                            ; preds = %.split, %strbuf_set
 
 bb.ag:                                            ; preds = %.split145, %.critedge, %bb.af
   %i.dq = icmp slt i32 %3, 3                      ; 2 uses
+  %8 = sext i32 %3 to i64
+  %9 = shl nsw i64 %8, 3                          ; 2 uses
   br i1 %i.dq, label %bb.ah, label %.thread198
 
 .thread198:                                       ; preds = %bb.ag
-  %8 = zext nneg i32 %3 to i64
-  %9 = shl nuw nsw i64 %8, 3
   %i.dr = tail call ptr @xmalloc(i64 noundef %9) #10
   br label %.lr.ph157
 
 bb.ah:                                            ; preds = %bb.ag
-  %10 = sext i32 %3 to i64
-  %11 = shl nsw i64 %10, 3
-  %i.ds = alloca i8, i64 %11, align 16            ; 2 uses
+  %i.ds = alloca i8, i64 %9, align 16             ; 2 uses
   %i.dt = icmp sgt i32 %3, 0
   br i1 %i.dt, label %.lr.ph157, label %._crit_edge158
 

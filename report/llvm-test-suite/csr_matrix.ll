@@ -203,7 +203,7 @@ declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly ca
 define dso_local noundef i32 @hypre_CSRMatrixCopy(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #6 !guid !57 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !22   ; 5 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !22   ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -213,16 +213,16 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !29
   %i.k = icmp sgt i32 %i.b, 0
+  %3 = sext i32 %i.b to i64                       ; 3 uses
   br i1 %i.k, label %.lr.ph50.preheader, label %._crit_edge.thread
 
 .lr.ph50.preheader:                               ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %i.b to i64
   %.pre = load i32, ptr %i.d, align 4, !tbaa !8
   br label %.lr.ph50
 
 .loopexit46:                                      ; preds = %.lr.ph, %.lr.ph50
   %i.l = phi i32 [ %i.r, %.lr.ph50 ], [ %i.x, %.lr.ph ]
-  %exitcond.not = icmp eq i64 %indvars.iv.next59, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next59, %3
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph50, !llvm.loop !51
 
 .lr.ph50:                                         ; preds = %.lr.ph50.preheader, %.loopexit46
@@ -264,7 +264,6 @@ bb.a:
   br i1 %.not, label %.loopexit45, label %.lr.ph56.preheader
 
 ._crit_edge.thread:                               ; preds = %bb.a
-  %3 = sext i32 %i.b to i64                       ; 2 uses
   %i.ae = getelementptr inbounds [4 x i8], ptr %i.d, i64 %3
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !8
   %i.ag = getelementptr inbounds [4 x i8], ptr %i.h, i64 %3

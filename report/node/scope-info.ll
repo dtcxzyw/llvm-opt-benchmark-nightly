@@ -202,7 +202,7 @@ bb.ad:                                            ; preds = %bb.ac
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %.sroa.0367.0 = phi ptr [ null, %bb.ac ], [ %i.du, %bb.ad ] ; 2 uses
   %i.dv = tail call ptr @_ZN2v88internal11FactoryBaseINS0_7FactoryEE12NewScopeInfoEiNS0_14AllocationTypeE(ptr noundef nonnull align 1 dereferenceable(1) %0, i32 noundef %i.dt, i8 noundef zeroext 1) #17 ; 2 uses
-  %i.dw = load i64, ptr %i.dv, align 8            ; 38 uses
+  %i.dw = load i64, ptr %i.dv, align 8            ; 37 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   %i.dx = and i64 %i.dw, -262144
   %i.dy = inttoptr i64 %i.dx to ptr               ; 9 uses
@@ -605,7 +605,10 @@ bb.bj:                                            ; preds = %.loopexit
   %i.pl = getelementptr inbounds nuw i8, ptr %i.pk, i64 136
   %i.pm = load ptr, ptr %i.pl, align 8            ; 2 uses
   %i.pn = shl nsw i32 %i.pj, 3
-  %i.po = or disjoint i32 %i.pn, 7                ; 2 uses
+  %i.po = or disjoint i32 %i.pn, 7
+  %6 = sext i32 %i.po to i64
+  %7 = add i64 %i.dw, %6                          ; 3 uses
+  %8 = inttoptr i64 %7 to ptr                     ; 2 uses
   br i1 %i.ad, label %bb.bk, label %bb.bl
 
 bb.bk:                                            ; preds = %bb.bj
@@ -613,9 +616,6 @@ bb.bk:                                            ; preds = %bb.bj
   %i.pq = load i32, ptr %i.pp, align 8
   %i.pr = sext i32 %i.pq to i64
   %i.ps = shl nsw i64 %i.pr, 32
-  %6 = sext i32 %i.po to i64
-  %7 = add i64 %i.dw, %6
-  %8 = inttoptr i64 %7 to ptr
   store atomic volatile i64 %i.ps, ptr %8 monotonic, align 8
   br label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259
 
@@ -624,10 +624,7 @@ bb.bl:                                            ; preds = %bb.bj
   %i.pu = load ptr, ptr %i.pt, align 8
   %.sroa.0.0.copyload.i.i251 = load ptr, ptr %i.pu, align 8
   %i.pv = load i64, ptr %.sroa.0.0.copyload.i.i251, align 8 ; 5 uses
-  %9 = zext nneg i32 %i.po to i64
-  %10 = add i64 %i.dw, %9                         ; 3 uses
-  %11 = inttoptr i64 %10 to ptr
-  store atomic volatile i64 %i.pv, ptr %11 monotonic, align 8
+  store atomic volatile i64 %i.pv, ptr %8 monotonic, align 8
   %i.pw = trunc i64 %i.pv to i1
   br i1 %i.pw, label %bb.bm, label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259
 
@@ -648,14 +645,14 @@ bb.bn:                                            ; preds = %bb.bm
   br i1 %.not38.i.i.i258, label %bb.bp, label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn
-  call void @_ZN2v88internal12WriteBarrier40CombinedGenerationalAndSharedBarrierSlowENS0_6TaggedINS0_10HeapObjectEEEmS4_(i64 %i.dw, i64 noundef %10, i64 %i.pv) #17
+  call void @_ZN2v88internal12WriteBarrier40CombinedGenerationalAndSharedBarrierSlowENS0_6TaggedINS0_10HeapObjectEEEmS4_(i64 %i.dw, i64 noundef %7, i64 %i.pv) #17
   br label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bo, %bb.bn, %bb.bm
   br i1 %.not.i.i.i255, label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259, label %bb.bq, !prof !13
 
 bb.bq:                                            ; preds = %bb.bp
-  call void @_ZN2v88internal12WriteBarrier11MarkingSlowENS0_6TaggedINS0_10HeapObjectEEENS0_18FullHeapObjectSlotES4_(i64 %i.dw, i64 %10, i64 %i.pv) #17
+  call void @_ZN2v88internal12WriteBarrier11MarkingSlowENS0_6TaggedINS0_10HeapObjectEEENS0_18FullHeapObjectSlotES4_(i64 %i.dw, i64 %7, i64 %i.pv) #17
   br label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259
 
 _ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259: ; preds = %bb.bq, %bb.bp, %bb.bl, %bb.bk
@@ -1058,7 +1055,7 @@ bb.ad:                                            ; preds = %bb.ac
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %.sroa.0368.0 = phi ptr [ null, %bb.ac ], [ %i.du, %bb.ad ] ; 2 uses
   %i.dv = tail call ptr @_ZN2v88internal11FactoryBaseINS0_12LocalFactoryEE12NewScopeInfoEiNS0_14AllocationTypeE(ptr noundef nonnull align 1 dereferenceable(1) %0, i32 noundef %i.dt, i8 noundef zeroext 1) #17 ; 2 uses
-  %i.dw = load i64, ptr %i.dv, align 8            ; 38 uses
+  %i.dw = load i64, ptr %i.dv, align 8            ; 37 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   %i.dx = and i64 %i.dw, -262144
   %i.dy = inttoptr i64 %i.dx to ptr               ; 9 uses
@@ -1461,7 +1458,10 @@ bb.bj:                                            ; preds = %.loopexit
   %i.pl = getelementptr inbounds nuw i8, ptr %i.pk, i64 136
   %i.pm = load ptr, ptr %i.pl, align 8            ; 2 uses
   %i.pn = shl nsw i32 %i.pj, 3
-  %i.po = or disjoint i32 %i.pn, 7                ; 2 uses
+  %i.po = or disjoint i32 %i.pn, 7
+  %6 = sext i32 %i.po to i64
+  %7 = add i64 %i.dw, %6                          ; 3 uses
+  %8 = inttoptr i64 %7 to ptr                     ; 2 uses
   br i1 %i.ad, label %bb.bk, label %bb.bl
 
 bb.bk:                                            ; preds = %bb.bj
@@ -1469,9 +1469,6 @@ bb.bk:                                            ; preds = %bb.bj
   %i.pq = load i32, ptr %i.pp, align 8
   %i.pr = sext i32 %i.pq to i64
   %i.ps = shl nsw i64 %i.pr, 32
-  %6 = sext i32 %i.po to i64
-  %7 = add i64 %i.dw, %6
-  %8 = inttoptr i64 %7 to ptr
   store atomic volatile i64 %i.ps, ptr %8 monotonic, align 8
   br label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259
 
@@ -1480,10 +1477,7 @@ bb.bl:                                            ; preds = %bb.bj
   %i.pu = load ptr, ptr %i.pt, align 8
   %.sroa.0.0.copyload.i.i251 = load ptr, ptr %i.pu, align 8
   %i.pv = load i64, ptr %.sroa.0.0.copyload.i.i251, align 8 ; 5 uses
-  %9 = zext nneg i32 %i.po to i64
-  %10 = add i64 %i.dw, %9                         ; 3 uses
-  %11 = inttoptr i64 %10 to ptr
-  store atomic volatile i64 %i.pv, ptr %11 monotonic, align 8
+  store atomic volatile i64 %i.pv, ptr %8 monotonic, align 8
   %i.pw = trunc i64 %i.pv to i1
   br i1 %i.pw, label %bb.bm, label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259
 
@@ -1504,14 +1498,14 @@ bb.bn:                                            ; preds = %bb.bm
   br i1 %.not38.i.i.i258, label %bb.bp, label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn
-  call void @_ZN2v88internal12WriteBarrier40CombinedGenerationalAndSharedBarrierSlowENS0_6TaggedINS0_10HeapObjectEEEmS4_(i64 %i.dw, i64 noundef %10, i64 %i.pv) #17
+  call void @_ZN2v88internal12WriteBarrier40CombinedGenerationalAndSharedBarrierSlowENS0_6TaggedINS0_10HeapObjectEEEmS4_(i64 %i.dw, i64 noundef %7, i64 %i.pv) #17
   br label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bo, %bb.bn, %bb.bm
   br i1 %.not.i.i.i255, label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259, label %bb.bq, !prof !13
 
 bb.bq:                                            ; preds = %bb.bp
-  call void @_ZN2v88internal12WriteBarrier11MarkingSlowENS0_6TaggedINS0_10HeapObjectEEENS0_18FullHeapObjectSlotES4_(i64 %i.dw, i64 %10, i64 %i.pv) #17
+  call void @_ZN2v88internal12WriteBarrier11MarkingSlowENS0_6TaggedINS0_10HeapObjectEEENS0_18FullHeapObjectSlotES4_(i64 %i.dw, i64 %7, i64 %i.pv) #17
   br label %_ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259
 
 _ZN2v88internal9ScopeInfo3setEiNS0_6TaggedINS0_6ObjectEEENS0_16WriteBarrierModeE.exit259: ; preds = %bb.bq, %bb.bp, %bb.bl, %bb.bk

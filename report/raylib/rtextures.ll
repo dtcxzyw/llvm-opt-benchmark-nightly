@@ -205,14 +205,13 @@ bb.b:                                             ; preds = %bb.a
   %switch.i = icmp ult i32 %.off.i, 2             ; 2 uses
   %i.x = shl nuw nsw i32 %0, 1
   %i.y = mul nuw nsw i32 %0, 3
-  %4 = zext nneg i32 %0 to i64                    ; 8 uses
-  %i.z = zext nneg i32 %i.x to i64
-  %i.aa = zext nneg i32 %i.y to i64
-  %5 = sext i32 %2 to i64                         ; 3 uses
-  %invariant.gep.i = getelementptr inbounds nuw i8, ptr %i.o, i64 %4 ; 2 uses
-  %invariant.gep200.i = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.z ; 2 uses
-  %invariant.gep202.i = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.aa ; 2 uses
-  %6 = zext nneg i32 %2 to i64
+  %4 = sext i32 %2 to i64                         ; 4 uses
+  %i.z = zext nneg i32 %0 to i64                  ; 8 uses
+  %i.aa = zext nneg i32 %i.x to i64
+  %5 = zext nneg i32 %i.y to i64
+  %invariant.gep.i = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.z ; 2 uses
+  %invariant.gep200.i = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.aa ; 2 uses
+  %invariant.gep202.i = getelementptr inbounds nuw i8, ptr %i.o, i64 %5 ; 2 uses
   %invariant.op.i = add nsw i32 %0, -2            ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.g, i64 3 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.g, i64 2 ; 2 uses
@@ -220,7 +219,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond.i, label %.split.us, label %.preheader131.i.preheader
 
 .preheader131.i.preheader:                        ; preds = %bb.b
-  %i.ae = add nsw i64 %4, -3
+  %i.ae = add nsw i64 %i.z, -3
   br label %.preheader131.i
 
 .split.us:                                        ; preds = %bb.b
@@ -242,7 +241,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %stbiw__linear_to_rgbe.exit.i.us.us.us, %.preheader.i.us.us
   %indvars.iv183.i.us.us.us = phi i64 [ 0, %.preheader.i.us.us ], [ %indvars.iv.next184.i.us.us.us, %stbiw__linear_to_rgbe.exit.i.us.us.us ] ; 2 uses
-  %i.am = mul nuw nsw i64 %indvars.iv183.i.us.us.us, %5
+  %i.am = mul nuw nsw i64 %indvars.iv183.i.us.us.us, %4
   %i.an = getelementptr [4 x i8], ptr %i.al, i64 %i.am ; 3 uses
   %i.ao = getelementptr i8, ptr %i.an, i64 8
   %i.ap = load float, ptr %i.ao, align 4          ; 3 uses
@@ -286,7 +285,7 @@ stbiw__linear_to_rgbe.exit.i.us.us.us:            ; preds = %bb.c, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #52
   call void %.0.val(ptr noundef %.8.val, ptr noundef nonnull %i.g, i32 noundef 4) #52, !inline_history !57
   %indvars.iv.next184.i.us.us.us = add nuw nsw i64 %indvars.iv183.i.us.us.us, 1 ; 2 uses
-  %exitcond187.not.i.us.us.us = icmp eq i64 %indvars.iv.next184.i.us.us.us, %4
+  %exitcond187.not.i.us.us.us = icmp eq i64 %indvars.iv.next184.i.us.us.us, %i.z
   br i1 %exitcond187.not.i.us.us.us, label %stbiw__write_hdr_scanline.exit.loopexit.us.split.us.us, label %bb.c
 
 stbiw__write_hdr_scanline.exit.loopexit.us.split.us.us: ; preds = %stbiw__linear_to_rgbe.exit.i.us.us.us
@@ -312,7 +311,7 @@ stbiw__write_hdr_scanline.exit.loopexit.us.split.us.us: ; preds = %stbiw__linear
 
 bb.e:                                             ; preds = %stbiw__linear_to_rgbe.exit.i.us, %.preheader.i.us
   %indvars.iv183.i.us = phi i64 [ 0, %.preheader.i.us ], [ %indvars.iv.next184.i.us, %stbiw__linear_to_rgbe.exit.i.us ] ; 2 uses
-  %i.bt = mul nsw i64 %indvars.iv183.i.us, %5
+  %i.bt = mul nsw i64 %indvars.iv183.i.us, %4
   %i.bu = getelementptr [4 x i8], ptr %i.bs, i64 %i.bt
   %i.bv = load float, ptr %i.bu, align 4          ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #52
@@ -342,7 +341,7 @@ stbiw__linear_to_rgbe.exit.i.us:                  ; preds = %bb.e, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #52
   call void %.0.val(ptr noundef %.8.val, ptr noundef nonnull %i.g, i32 noundef 4) #52, !inline_history !57
   %indvars.iv.next184.i.us = add nuw nsw i64 %indvars.iv183.i.us, 1 ; 2 uses
-  %exitcond187.not.i.us = icmp eq i64 %indvars.iv.next184.i.us, %4
+  %exitcond187.not.i.us = icmp eq i64 %indvars.iv.next184.i.us, %i.z
   br i1 %exitcond187.not.i.us, label %stbiw__write_hdr_scanline.exit.loopexit.us.split, label %bb.e
 
 stbiw__write_hdr_scanline.exit.loopexit.us.split: ; preds = %stbiw__linear_to_rgbe.exit.i.us
@@ -371,7 +370,7 @@ stbiw__write_hdr_scanline.exit.loopexit.us.split: ; preds = %stbiw__linear_to_rg
 
 .preheader131.split.us.i:                         ; preds = %.preheader131.i, %stbiw__linear_to_rgbe.exit119.us.i
   %indvars.iv163.i = phi i64 [ %indvars.iv.next164.i, %stbiw__linear_to_rgbe.exit119.us.i ], [ 0, %.preheader131.i ] ; 6 uses
-  %i.cp = mul nuw nsw i64 %indvars.iv163.i, %6
+  %i.cp = mul nuw nsw i64 %indvars.iv163.i, %4
   %i.cq = getelementptr [4 x i8], ptr %i.co, i64 %i.cp ; 3 uses
   %i.cr = getelementptr i8, ptr %i.cq, i64 8
   %i.cs = load float, ptr %i.cr, align 4          ; 3 uses
@@ -418,12 +417,12 @@ stbiw__linear_to_rgbe.exit119.us.i:               ; preds = %bb.g, %.preheader13
   %gep209.i = getelementptr inbounds nuw i8, ptr %invariant.gep202.i, i64 %indvars.iv163.i
   store i8 %.sink32.i117.us.i, ptr %gep209.i, align 1
   %indvars.iv.next164.i = add nuw nsw i64 %indvars.iv163.i, 1 ; 2 uses
-  %exitcond167.not.i = icmp eq i64 %indvars.iv.next164.i, %4
+  %exitcond167.not.i = icmp eq i64 %indvars.iv.next164.i, %i.z
   br i1 %exitcond167.not.i, label %.split.us.i, label %.preheader131.split.us.i
 
 .preheader131.split.i:                            ; preds = %.preheader131.i, %stbiw__linear_to_rgbe.exit119.i
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %stbiw__linear_to_rgbe.exit119.i ], [ 0, %.preheader131.i ] ; 6 uses
-  %i.dr = mul nsw i64 %indvars.iv.i, %5
+  %i.dr = mul nsw i64 %indvars.iv.i, %4
   %i.ds = getelementptr inbounds [4 x i8], ptr %i.co, i64 %i.dr
   %i.dt = load float, ptr %i.ds, align 4          ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #52
@@ -456,7 +455,7 @@ stbiw__linear_to_rgbe.exit119.i:                  ; preds = %bb.h, %.preheader13
   %gep203.i = getelementptr inbounds nuw i8, ptr %invariant.gep202.i, i64 %indvars.iv.i
   store i8 %.sink32.i117.i, ptr %gep203.i, align 1
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %4
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %i.z
   br i1 %exitcond.not.i, label %.split.us.i, label %.preheader131.split.i
 
 .split.us.i:                                      ; preds = %stbiw__linear_to_rgbe.exit119.i, %stbiw__linear_to_rgbe.exit119.us.i
@@ -465,7 +464,7 @@ stbiw__linear_to_rgbe.exit119.i:                  ; preds = %bb.h, %.preheader13
 
 bb.i:                                             ; preds = %bb.n, %.split.us.i
   %indvars.iv179.i = phi i64 [ 0, %.split.us.i ], [ %indvars.iv.next180.i, %bb.n ] ; 2 uses
-  %i.eh = mul nuw nsw i64 %indvars.iv179.i, %4
+  %i.eh = mul nuw nsw i64 %indvars.iv179.i, %i.z
   %i.ei = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.eh ; 7 uses
   br label %.preheader129.i
 
@@ -548,7 +547,7 @@ bb.l:                                             ; preds = %bb.m, %.preheader12
 
 bb.m:                                             ; preds = %bb.l
   %indvars.iv.next176.i = add nsw i64 %indvars.iv175.i, 1 ; 2 uses
-  %exitcond178.not.i = icmp eq i64 %indvars.iv.next176.i, %4
+  %exitcond178.not.i = icmp eq i64 %indvars.iv.next176.i, %i.z
   br i1 %exitcond178.not.i, label %.critedge.i, label %bb.l
 
 .critedge.split.loop.exit213.i:                   ; preds = %bb.l
@@ -951,7 +950,7 @@ bb.a:
   %spec.select = select i1 %i.c, i32 %i.d, i32 %1 ; 13 uses
   %i.e = icmp sgt i32 %i.b, 4
   %spec.store.select = select i1 %i.e, i32 -1, i32 %i.b ; 2 uses
-  %i.f = add nsw i32 %i.d, 1                      ; 4 uses
+  %i.f = add nsw i32 %i.d, 1                      ; 2 uses
   %i.g = mul nsw i32 %i.f, %3                     ; 2 uses
   %i.h = sext i32 %i.g to i64
   %i.i = tail call noalias ptr @malloc(i64 noundef %i.h) #53 ; 7 uses
@@ -970,12 +969,12 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %.preheader179
   %i.m = icmp sgt i32 %spec.store.select, -1
+  %6 = sext i32 %i.f to i64                       ; 3 uses
+  %wide.trip.count214 = zext nneg i32 %3 to i64   ; 3 uses
   br i1 %i.m, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph
   %i.n = trunc i32 %i.b to i8
-  %6 = sext i32 %i.f to i64
-  %wide.trip.count214 = zext nneg i32 %3 to i64
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %.lr.ph.split.us
@@ -993,15 +992,9 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   %i.s = icmp sgt i32 %i.d, 0
-  %wide.trip.count209 = zext nneg i32 %3 to i64   ; 2 uses
-  br i1 %i.s, label %.preheader.us.preheader, label %.preheader.preheader
-
-.preheader.preheader:                             ; preds = %.lr.ph.split
-  %7 = sext i32 %i.f to i64
-  br label %bb.e
+  br i1 %i.s, label %.preheader.us.preheader, label %bb.e
 
 .preheader.us.preheader:                          ; preds = %.lr.ph.split
-  %8 = zext nneg i32 %i.f to i64
   %wide.trip.count203 = zext nneg i32 %i.d to i64 ; 15 uses
   %min.iters.check287 = icmp ult i32 %i.d, 8
   %n.vec289 = and i64 %wide.trip.count203, 2147483640 ; 3 uses
@@ -1261,21 +1254,21 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %spec.select112.us.us.4 = select i1 %i.cu, i32 4, i32 %spec.select112.us.us.3 ; 2 uses
   tail call fastcc void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.t, i32 noundef %4, i32 noundef %spec.select112.us.us.4, ptr noundef %i.k)
   %i.cv = trunc nuw nsw i32 %spec.select112.us.us.4 to i8
-  %i.cw = mul nuw nsw i64 %indvars.iv206, %8
+  %i.cw = mul nuw nsw i64 %indvars.iv206, %6
   %i.cx = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.cw ; 2 uses
   store i8 %i.cv, ptr %i.cx, align 1
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.cy, ptr nonnull align 1 %i.k, i64 %i.j, i1 false)
   %indvars.iv.next207 = add nuw nsw i64 %indvars.iv206, 1 ; 2 uses
-  %exitcond210.not = icmp eq i64 %indvars.iv.next207, %wide.trip.count209
+  %exitcond210.not = icmp eq i64 %indvars.iv.next207, %wide.trip.count214
   br i1 %exitcond210.not, label %._crit_edge, label %.preheader.us
 
 bb.d:                                             ; preds = %bb.b
   tail call void @free(ptr noundef nonnull %i.i) #52
   br label %bb.g
 
-bb.e:                                             ; preds = %.preheader.preheader, %bb.e
-  %indvars.iv = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next, %bb.e ] ; 3 uses
+bb.e:                                             ; preds = %.lr.ph.split, %bb.e
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.e ], [ 0, %.lr.ph.split ] ; 3 uses
   %i.cz = trunc nuw nsw i64 %indvars.iv to i32    ; 6 uses
   tail call fastcc void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 0, ptr noundef %i.k)
   tail call fastcc void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 1, ptr noundef %i.k)
@@ -1283,13 +1276,13 @@ bb.e:                                             ; preds = %.preheader.preheade
   tail call fastcc void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 3, ptr noundef %i.k)
   tail call fastcc void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 4, ptr noundef %i.k)
   tail call fastcc void @stbiw__encode_png_line(ptr noundef %0, i32 noundef %spec.select, i32 noundef %2, i32 noundef %3, i32 noundef %i.cz, i32 noundef %4, i32 noundef 0, ptr noundef %i.k)
-  %i.da = mul nsw i64 %indvars.iv, %7
+  %i.da = mul nsw i64 %indvars.iv, %6
   %i.db = getelementptr inbounds i8, ptr %i.i, i64 %i.da ; 2 uses
   store i8 0, ptr %i.db, align 1
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dc, ptr nonnull align 1 %i.k, i64 %i.j, i1 false)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count209
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count214
   br i1 %exitcond.not, label %._crit_edge, label %bb.e
 
 ._crit_edge:                                      ; preds = %bb.e, %.loopexit, %bb.c, %.preheader179
