@@ -1,0 +1,216 @@
+diff --git a/llvm/include/llvm/Analysis/Loads.h b/llvm/include/llvm/Analysis/Loads.h
+index aed68952898bf..66a607af74beb 100644
+--- a/llvm/include/llvm/Analysis/Loads.h
++++ b/llvm/include/llvm/Analysis/Loads.h
+@@ -176,7 +176,6 @@ FindAvailableLoadedValue(LoadInst *Load, BatchAAResults &AA, bool *IsLoadCSE,
+ /// holds (loaded before the store and not modified in between).
+ LLVM_ABI bool isStorePreservingMemoryLocation(const StoreInst *SI,
+                                               const MemoryLocation &MemLoc,
+-                                              Align MemLocAlign,
+                                               BatchAAResults &AA,
+                                               unsigned ScanLimit);
+ 
+diff --git a/llvm/lib/Analysis/Loads.cpp b/llvm/lib/Analysis/Loads.cpp
+index f37c580a6cbde..8207104cbbf8f 100644
+--- a/llvm/lib/Analysis/Loads.cpp
++++ b/llvm/lib/Analysis/Loads.cpp
+@@ -855,7 +855,6 @@ Value *llvm::FindAvailableLoadedValue(LoadInst *Load, BatchAAResults &AA,
+ 
+ bool llvm::isStorePreservingMemoryLocation(const StoreInst *SI,
+                                            const MemoryLocation &MemLoc,
+-                                           Align MemLocAlign,
+                                            BatchAAResults &AA,
+                                            unsigned ScanLimit) {
+   // Ensure no partial overlap is possible, and that the stored value is the
+@@ -864,13 +863,13 @@ bool llvm::isStorePreservingMemoryLocation(const StoreInst *SI,
+     return false;
+   if (MemoryLocation::get(SI).Size != MemLoc.Size)
+     return false;
+-  if (std::min(MemLocAlign, SI->getAlign()).value() <
+-      MemLoc.Size.getValue().getFixedValue())
+-    return false;
+ 
+   auto *LI = dyn_cast<LoadInst>(SI->getValueOperand());
+   if (!LI || LI->getParent() != SI->getParent())
+     return false;
++  if (std::min(LI->getAlign(), SI->getAlign()).value() <
++      MemLoc.Size.getValue().getFixedValue())
++    return false;
+   if (AA.alias(MemoryLocation::get(LI), MemLoc) != AliasResult::MustAlias)
+     return false;
+ 
+diff --git a/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp b/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
+index 3926a63118b57..1b72e5f41048a 100644
+--- a/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
++++ b/llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
+@@ -334,8 +334,6 @@ MemDepResult MemoryDependenceResults::getSimplePointerDependencyFrom(
+     BasicBlock *BB, Instruction *QueryInst, unsigned *Limit,
+     BatchAAResults &BatchAA) {
+   bool isInvariantLoad = false;
+-  Align MemLocAlign =
+-      MemLoc.Ptr->getPointerAlignment(BB->getDataLayout());
+ 
+   unsigned DefaultLimit = getDefaultBlockScanLimit();
+   if (!Limit)
+@@ -373,11 +371,8 @@ MemDepResult MemoryDependenceResults::getSimplePointerDependencyFrom(
+   // do want to respect mustalias results since defs are useful for value
+   // forwarding, but any mayalias write can be assumed to be noalias.
+   // Arguably, this logic should be pushed inside AliasAnalysis itself.
+-  if (isLoad && QueryInst) {
++  if (isLoad && QueryInst)
+     isInvariantLoad = QueryInst->hasMetadata(LLVMContext::MD_invariant_load);
+-    if (LoadInst *LI = dyn_cast<LoadInst>(QueryInst))
+-      MemLocAlign = LI->getAlign();
+-  }
+ 
+   // True for volatile instruction.
+   // For Load/Store return true if atomic ordering is stronger than AO,
+@@ -541,8 +536,7 @@ MemDepResult MemoryDependenceResults::getSimplePointerDependencyFrom(
+         return MemDepResult::getDef(Inst);
+       if (isInvariantLoad)
+         continue;
+-      if (isStorePreservingMemoryLocation(SI, MemLoc, MemLocAlign, BatchAA,
+-                                          *Limit))
++      if (isStorePreservingMemoryLocation(SI, MemLoc, BatchAA, *Limit))
+         continue;
+       return MemDepResult::getClobber(Inst);
+     }
+diff --git a/llvm/lib/Transforms/Scalar/GVN.cpp b/llvm/lib/Transforms/Scalar/GVN.cpp
+index 9797185e41af4..79ffaac36f104 100644
+--- a/llvm/lib/Transforms/Scalar/GVN.cpp
++++ b/llvm/lib/Transforms/Scalar/GVN.cpp
+@@ -378,8 +378,8 @@ class llvm::GVNPassImpl {
+ 
+   std::optional<GVNPassImpl::ReachingMemVal>
+   accessMayModifyLocation(MemoryAccess *ClobberMA, const MemoryLocation &Loc,
+-                          Align LoadAlign, bool IsInvariantLoad, BasicBlock *BB,
+-                          MemorySSA &MSSA, BatchAAResults &AA);
++                          bool IsInvariantLoad, BasicBlock *BB, MemorySSA &MSSA,
++                          BatchAAResults &AA);
+ 
+   bool collectPredecessors(BasicBlock *BB, const PHITransAddr &Addr,
+                            MemoryAccess *ClobberMA, DependencyBlockSet &Blocks,
+@@ -2731,8 +2731,8 @@ std::optional<GVNPassImpl::ReachingMemVal> GVNPassImpl::scanMemoryAccessesUsers(
+ /// Check if a given MemoryAccess (usually a MemoryDef) actually modifies a
+ /// given location. Returns a ReachingMemVal describing the dependency.
+ std::optional<GVNPassImpl::ReachingMemVal> GVNPassImpl::accessMayModifyLocation(
+-    MemoryAccess *ClobberMA, const MemoryLocation &Loc, Align LoadAlign,
+-    bool IsInvariantLoad, BasicBlock *BB, MemorySSA &MSSA, BatchAAResults &AA) {
++    MemoryAccess *ClobberMA, const MemoryLocation &Loc, bool IsInvariantLoad,
++    BasicBlock *BB, MemorySSA &MSSA, BatchAAResults &AA) {
+   assert(ClobberMA->getBlock() == BB);
+ 
+   // If the clobbering access is the entry memory state, we cannot say anything
+@@ -2782,8 +2782,7 @@ std::optional<GVNPassImpl::ReachingMemVal> GVNPassImpl::accessMayModifyLocation(
+     // A store that writes back a value already at the memory location leaves
+     // the latter unchanged.
+     if (auto *SI = dyn_cast<StoreInst>(ClobberI))
+-      if (isStorePreservingMemoryLocation(SI, Loc, LoadAlign, AA,
+-                                          Opts->gvn_max_num_insns))
++      if (isStorePreservingMemoryLocation(SI, Loc, AA, Opts->gvn_max_num_insns))
+         return std::nullopt;
+ 
+     if (AR == AliasResult::MayAlias ||
+@@ -3039,9 +3038,8 @@ bool GVNPassImpl::findReachingValuesForLoad(
+       break;
+ 
+     // Check if the clobber actually aliases the load location.
+-    if (auto RMV =
+-            accessMayModifyLocation(ClobberMA, Loc, L->getAlign(),
+-                                    IsInvariantLoad, StartBlock, MSSA, AA)) {
++    if (auto RMV = accessMayModifyLocation(ClobberMA, Loc, IsInvariantLoad,
++                                           StartBlock, MSSA, AA)) {
+       // If the clobbering access is found above a select that computes the
+       // address (thus nothing between the select and the load modifies the
+       // location), report the select as a dependency instead.
+@@ -3119,9 +3117,8 @@ bool GVNPassImpl::findReachingValuesForLoad(
+     // worklist.
+     if (Info.ClobberMA->getBlock() == BB && !isa<MemoryPhi>(Info.ClobberMA)) {
+       const MemoryLocation BBLoc = Loc.getWithNewPtr(Info.Addr.getAddr());
+-      if (auto RMV =
+-              accessMayModifyLocation(Info.ClobberMA, BBLoc, L->getAlign(),
+-                                      IsInvariantLoad, BB, MSSA, AA)) {
++      if (auto RMV = accessMayModifyLocation(Info.ClobberMA, BBLoc,
++                                             IsInvariantLoad, BB, MSSA, AA)) {
+         // If the clobbering access is found above a select that computes the
+         // address (thus nothing between the select and the end of this block
+         // modifies the location), report the select as a dependency instead.
+diff --git a/llvm/test/Transforms/GVN/rle-clobbering-store.ll b/llvm/test/Transforms/GVN/rle-clobbering-store.ll
+index 3bfa09643e3ca..7c9e7e399ab5e 100644
+--- a/llvm/test/Transforms/GVN/rle-clobbering-store.ll
++++ b/llvm/test/Transforms/GVN/rle-clobbering-store.ll
+@@ -152,3 +152,74 @@ exit:
+   %reuse = load i32, ptr %a, align 4
+   ret i32 %reuse
+ }
++
++define i32 @test_nonlocal_align4_queried_first(i1 %c, ptr %a, ptr %b) {
++; CHECK-LABEL: define i32 @test_nonlocal_align4_queried_first(
++; CHECK-SAME: i1 [[C:%.*]], ptr [[A:%.*]], ptr [[B:%.*]]) {
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[VAL:%.*]] = load i32, ptr [[A]], align 1
++; CHECK-NEXT:    store i32 [[VAL]], ptr [[B]], align 4
++; CHECK-NEXT:    br i1 [[C]], label [[BB1:%.*]], label [[BB2:%.*]]
++; CHECK:       bb1:
++; CHECK-NEXT:    [[LOAD_ALIGN1:%.*]] = load i32, ptr [[A]], align 1
++; CHECK-NEXT:    ret i32 [[LOAD_ALIGN1]]
++; CHECK:       bb2:
++; CHECK-NEXT:    [[LOAD_ALIGN4:%.*]] = load i32, ptr [[A]], align 4
++; CHECK-NEXT:    ret i32 [[LOAD_ALIGN4]]
++;
++entry:
++  %val = load i32, ptr %a, align 1
++  store i32 %val, ptr %b, align 4
++  br i1 %c, label %bb1, label %bb2
++
++bb1:
++  %load.align1 = load i32, ptr %a, align 1
++  ret i32 %load.align1
++
++bb2:
++  %load.align4 = load i32, ptr %a, align 4
++  ret i32 %load.align4
++}
++
++define i32 @test_nonlocal_align1_queried_first(i1 %c, ptr %a, ptr %b) {
++; CHECK-LABEL: define i32 @test_nonlocal_align1_queried_first(
++; CHECK-SAME: i1 [[C:%.*]], ptr [[A:%.*]], ptr [[B:%.*]]) {
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[VAL:%.*]] = load i32, ptr [[A]], align 1
++; CHECK-NEXT:    store i32 [[VAL]], ptr [[B]], align 4
++; CHECK-NEXT:    br i1 [[C]], label [[BB1:%.*]], label [[BB2:%.*]]
++; CHECK:       bb1:
++; CHECK-NEXT:    [[LOAD_ALIGN4:%.*]] = load i32, ptr [[A]], align 4
++; CHECK-NEXT:    ret i32 [[LOAD_ALIGN4]]
++; CHECK:       bb2:
++; CHECK-NEXT:    [[LOAD_ALIGN1:%.*]] = load i32, ptr [[A]], align 1
++; CHECK-NEXT:    ret i32 [[LOAD_ALIGN1]]
++;
++entry:
++  %val = load i32, ptr %a, align 1
++  store i32 %val, ptr %b, align 4
++  br i1 %c, label %bb1, label %bb2
++
++bb1:
++  %load.align4 = load i32, ptr %a, align 4
++  ret i32 %load.align4
++
++bb2:
++  %load.align1 = load i32, ptr %a, align 1
++  ret i32 %load.align1
++}
++
++define i32 @test_aligned_load_then_unaligned_load(ptr %a, ptr %b) {
++; CHECK-LABEL: define i32 @test_aligned_load_then_unaligned_load(
++; CHECK-SAME: ptr [[A:%.*]], ptr [[B:%.*]]) {
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[VAL:%.*]] = load i32, ptr [[A]], align 4
++; CHECK-NEXT:    store i32 [[VAL]], ptr [[B]], align 4
++; CHECK-NEXT:    ret i32 [[VAL]]
++;
++entry:
++  %val = load i32, ptr %a, align 4
++  store i32 %val, ptr %b, align 4
++  %load.align1 = load i32, ptr %a, align 1
++  ret i32 %load.align1
++}

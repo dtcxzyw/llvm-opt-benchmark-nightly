@@ -205,7 +205,7 @@ video_duration_estimate.exit.i.i:                 ; preds = %bb.dk, %bb.dj, %bb.
   %.1.i.i.i = phi i64 [ %spec.select60.i.i.i, %bb.dk ], [ %i.qe, %bb.dj ], [ %i.pv, %bb.df ], [ %i.pe, %.thread.i.i.i ], [ %.mux.i.i.i, %bb.dg ], [ %i.pf, %bb.dc ], [ %i.pf, %bb.db ]
   store i64 %.1.i.i.i, ptr %i.ba, align 8, !tbaa !245
   store i64 %i.pd, ptr %i.az, align 8, !tbaa !43
-  %i.qh = load i64, ptr %i.kh, align 8, !tbaa !29
+  %i.qh = load i64, ptr %i.kh, align 8, !tbaa !29 ; 2 uses
   store i64 %i.qh, ptr %i.bc, align 8, !tbaa !29
   %i.qi = load i32, ptr @debug_ts, align 4, !tbaa !29
   %.not56.i.i = icmp eq i32 %i.qi, 0
@@ -222,12 +222,13 @@ bb.dm:                                            ; preds = %bb.dl
 bb.dn:                                            ; preds = %bb.dl
   %i.qj = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.c, i64 noundef 32, ptr noundef nonnull @.str.44, i64 noundef %i.pd) #13 ; 0 uses
   %.pre.i136.i = load i64, ptr %i.kd, align 8, !tbaa !210
+  %.val61.pre.i.i = load i64, ptr %i.kh, align 8
   br label %av_ts_make_string.exit.i.i
 
 av_ts_make_string.exit.i.i:                       ; preds = %bb.dn, %bb.dm
+  %.val61.i.i = phi i64 [ %i.qh, %bb.dm ], [ %.val61.pre.i.i, %bb.dn ]
   %i.qk = phi i64 [ -9223372036854775808, %bb.dm ], [ %.pre.i136.i, %bb.dn ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.d, i8 0, i64 32, i1 false)
-  %.val61.i.i = load i64, ptr %i.kh, align 8
   %i.ql = call ptr @av_ts_make_time_string2(ptr noundef nonnull %i.d, i64 noundef %i.qk, i64 %.val61.i.i) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.e, i8 0, i64 32, i1 false)
   %i.qm = load i64, ptr %i.km, align 8, !tbaa !253 ; 2 uses
