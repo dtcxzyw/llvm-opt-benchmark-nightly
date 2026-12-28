@@ -205,7 +205,8 @@ middle.block522:                                  ; preds = %vector.body517
 .lr.ph60.i:                                       ; preds = %._crit_edge61.i, %.lr.ph60.preheader.i
   %indvars.iv76.i = phi i64 [ 0, %.lr.ph60.preheader.i ], [ %indvars.iv.next77.i, %._crit_edge61.i ] ; 4 uses
   %i.bp = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv76.i
-  %i.bq = load i32, ptr %i.bp, align 4, !tbaa !41 ; 4 uses
+  %i.bq = load i32, ptr %i.bp, align 4, !tbaa !41
+  %6 = freeze i32 %i.bq                           ; 4 uses
   %i.br = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %indvars.iv76.i
   %i.bs = load i32, ptr %i.br, align 4, !tbaa !41
   %i.bt = add nsw i32 %i.bs, %3                   ; 3 uses
@@ -214,15 +215,15 @@ middle.block522:                                  ; preds = %vector.body517
   br i1 %min.iters.check526, label %scalar.ph525.preheader, label %vector.ph527
 
 vector.ph527:                                     ; preds = %.lr.ph60.i
-  %i.bv = mul i32 %i.bq, %i.be
+  %i.bv = mul i32 %6, %i.be
   %i.bw = add i32 %i.bt, %i.bv
-  %broadcast.splatinsert531 = insertelement <4 x i32> poison, i32 %i.bq, i64 0
+  %broadcast.splatinsert531 = insertelement <4 x i32> poison, i32 %6, i64 0
   %broadcast.splat532 = shufflevector <4 x i32> %broadcast.splatinsert531, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert533 = insertelement <4 x i32> poison, i32 %i.bt, i64 0
   %broadcast.splat534 = shufflevector <4 x i32> %broadcast.splatinsert533, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.bx = mul nsw <4 x i32> %broadcast.splat532, <i32 0, i32 1, i32 2, i32 3>
   %induction = add nsw <4 x i32> %broadcast.splat534, %i.bx
-  %i.by = shl nsw i32 %i.bq, 2
+  %i.by = shl nsw i32 %6, 2
   %broadcast.splatinsert535 = insertelement <4 x i32> poison, i32 %i.by, i64 0
   %broadcast.splat536 = shufflevector <4 x i32> %broadcast.splatinsert535, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vector.body537
@@ -268,7 +269,7 @@ scalar.ph525:                                     ; preds = %scalar.ph525.prehea
   %i.ck = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv71.i ; 2 uses
   %i.cl = load i32, ptr %i.ck, align 4, !tbaa !41
   %i.cm = add nsw i32 %i.cl, %i.cj                ; 2 uses
-  %i.cn = add nsw i32 %.04857.i, %i.bq            ; 2 uses
+  %i.cn = add nsw i32 %.04857.i, %6               ; 2 uses
   store i32 %i.cm, ptr %i.ck, align 4, !tbaa !41
   %i.co = add nsw i32 %i.cm, %i.cn
   %i.cp = ashr i32 %i.co, %i.ai
@@ -671,7 +672,8 @@ begin_hunk_1_@pred_angle:bb.a
   %i.tf = getelementptr inbounds nuw i8, ptr %0, i64 193
   %i.tg = load i8, ptr %i.tf, align 1, !tbaa !42
   %i.th = zext i8 %i.tg to i32
-  %i.ti = sub nsw i32 %i.th, %i.te                ; 6 uses
+  %i.ti = sub nsw i32 %i.th, %i.te
+  %7 = freeze i32 %i.ti                           ; 6 uses
   %i.tj = icmp sgt i32 %i.lr, 0
   br i1 %i.tj, label %iter.check798, label %.lr.ph47.split.us.split.us.preheader.i
 
@@ -689,10 +691,10 @@ vector.main.loop.iter.check781:                   ; preds = %iter.check798
 vector.ph783:                                     ; preds = %vector.main.loop.iter.check781
   %i.tm = and i64 %wide.trip.count.i198, 28
   %n.vec784 = and i64 %wide.trip.count.i198, 67108832 ; 5 uses
-  %broadcast.splatinsert785 = insertelement <16 x i32> poison, i32 %i.ti, i64 0
+  %broadcast.splatinsert785 = insertelement <16 x i32> poison, i32 %7, i64 0
   %broadcast.splat786 = shufflevector <16 x i32> %broadcast.splatinsert785, <16 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
   %i.tn = trunc nuw nsw i64 %n.vec784 to i32
-  %i.to = mul i32 %i.ti, %i.tn
+  %i.to = mul i32 %7, %i.tn
   %i.tp = add i32 %i.tl, %i.to                    ; 2 uses
   %i.tq = shl <16 x i32> %broadcast.splat786, splat (i32 4) ; 3 uses
   %broadcast.splatinsert787 = insertelement <16 x i32> poison, i32 %i.tl, i64 0
@@ -732,15 +734,15 @@ vec.epilog.ph802:                                 ; preds = %vector.main.loop.it
   %bc.resume.val804 = phi i32 [ %i.tp, %vec.epilog.iter.check799 ], [ %i.tl, %vector.main.loop.iter.check781 ]
   %n.vec805 = and i64 %wide.trip.count.i198, 67108860 ; 4 uses
   %i.tz = trunc nuw nsw i64 %n.vec805 to i32
-  %i.ua = mul i32 %i.ti, %i.tz
+  %i.ua = mul i32 %7, %i.tz
   %i.ub = add i32 %i.tl, %i.ua
   %broadcast.splatinsert806 = insertelement <4 x i32> poison, i32 %bc.resume.val804, i64 0
   %broadcast.splat807 = shufflevector <4 x i32> %broadcast.splatinsert806, <4 x i32> poison, <4 x i32> zeroinitializer
-  %broadcast.splatinsert808 = insertelement <4 x i32> poison, i32 %i.ti, i64 0
+  %broadcast.splatinsert808 = insertelement <4 x i32> poison, i32 %7, i64 0
   %broadcast.splat809 = shufflevector <4 x i32> %broadcast.splatinsert808, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.uc = mul nsw <4 x i32> %broadcast.splat809, <i32 0, i32 1, i32 2, i32 3>
   %induction810 = add nsw <4 x i32> %broadcast.splat807, %i.uc
-  %i.ud = shl nsw i32 %i.ti, 2
+  %i.ud = shl nsw i32 %7, 2
   %broadcast.splatinsert811 = insertelement <4 x i32> poison, i32 %i.ud, i64 0
   %broadcast.splat812 = shufflevector <4 x i32> %broadcast.splatinsert811, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body813
@@ -773,7 +775,7 @@ vec.epilog.middle.block818:                       ; preds = %vec.epilog.vector.b
   %i.uj = trunc i32 %i.ui to i8
   %i.uk = getelementptr inbounds nuw i8, ptr %i.tb, i64 %indvars.iv.i200
   store i8 %i.uj, ptr %i.uk, align 1, !tbaa !42
-  %i.ul = add nsw i32 %i.ti, %.01011.i201
+  %i.ul = add nsw i32 %7, %.01011.i201
   %indvars.iv.next.i202 = add nuw nsw i64 %indvars.iv.i200, 1 ; 2 uses
   %exitcond.not.i203 = icmp eq i64 %indvars.iv.next.i202, %wide.trip.count.i198
   br i1 %exitcond.not.i203, label %.lr.ph47.split.us.split.us.preheader.i, label %.lr.ph.i199, !llvm.loop !246
@@ -1176,7 +1178,8 @@ bb.ai:                                            ; preds = %bb.ah
   %i.cav = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.caw = load i8, ptr %i.cav, align 4, !tbaa !42
   %i.cax = zext i8 %i.caw to i32
-  %i.cay = sub nsw i32 %i.cax, %i.cau             ; 6 uses
+  %i.cay = sub nsw i32 %i.cax, %i.cau
+  %8 = freeze i32 %i.cay                          ; 6 uses
   %i.caz = icmp sgt i32 %i.bvk, 0
   br i1 %i.caz, label %iter.check564, label %filter_bilin32.exit316
 
@@ -1194,10 +1197,10 @@ vector.main.loop.iter.check548:                   ; preds = %iter.check564
 vector.ph550:                                     ; preds = %vector.main.loop.iter.check548
   %i.cbc = and i64 %wide.trip.count.i310, 28
   %n.vec551 = and i64 %wide.trip.count.i310, 67108832 ; 5 uses
-  %broadcast.splatinsert552 = insertelement <16 x i32> poison, i32 %i.cay, i64 0
+  %broadcast.splatinsert552 = insertelement <16 x i32> poison, i32 %8, i64 0
   %broadcast.splat553 = shufflevector <16 x i32> %broadcast.splatinsert552, <16 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
   %i.cbd = trunc nuw nsw i64 %n.vec551 to i32
-  %i.cbe = mul i32 %i.cay, %i.cbd
+  %i.cbe = mul i32 %8, %i.cbd
   %i.cbf = add i32 %i.cbb, %i.cbe                 ; 2 uses
   %i.cbg = shl <16 x i32> %broadcast.splat553, splat (i32 4) ; 3 uses
   %broadcast.splatinsert554 = insertelement <16 x i32> poison, i32 %i.cbb, i64 0
@@ -1237,15 +1240,15 @@ vec.epilog.ph568:                                 ; preds = %vector.main.loop.it
   %bc.resume.val570 = phi i32 [ %i.cbf, %vec.epilog.iter.check565 ], [ %i.cbb, %vector.main.loop.iter.check548 ]
   %n.vec571 = and i64 %wide.trip.count.i310, 67108860 ; 4 uses
   %i.cbp = trunc nuw nsw i64 %n.vec571 to i32
-  %i.cbq = mul i32 %i.cay, %i.cbp
+  %i.cbq = mul i32 %8, %i.cbp
   %i.cbr = add i32 %i.cbb, %i.cbq
   %broadcast.splatinsert572 = insertelement <4 x i32> poison, i32 %bc.resume.val570, i64 0
   %broadcast.splat573 = shufflevector <4 x i32> %broadcast.splatinsert572, <4 x i32> poison, <4 x i32> zeroinitializer
-  %broadcast.splatinsert574 = insertelement <4 x i32> poison, i32 %i.cay, i64 0
+  %broadcast.splatinsert574 = insertelement <4 x i32> poison, i32 %8, i64 0
   %broadcast.splat575 = shufflevector <4 x i32> %broadcast.splatinsert574, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.cbs = mul nsw <4 x i32> %broadcast.splat575, <i32 0, i32 1, i32 2, i32 3>
   %induction576 = add nsw <4 x i32> %broadcast.splat573, %i.cbs
-  %i.cbt = shl nsw i32 %i.cay, 2
+  %i.cbt = shl nsw i32 %8, 2
   %broadcast.splatinsert577 = insertelement <4 x i32> poison, i32 %i.cbt, i64 0
   %broadcast.splat578 = shufflevector <4 x i32> %broadcast.splatinsert577, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body579
@@ -1278,7 +1281,7 @@ vec.epilog.middle.block584:                       ; preds = %vec.epilog.vector.b
   %i.cbz = trunc i32 %i.cby to i8
   %i.cca = getelementptr inbounds nuw i8, ptr %i.car, i64 %indvars.iv.i312
   store i8 %i.cbz, ptr %i.cca, align 1, !tbaa !42
-  %i.ccb = add nsw i32 %i.cay, %.01011.i313
+  %i.ccb = add nsw i32 %8, %.01011.i313
   %indvars.iv.next.i314 = add nuw nsw i64 %indvars.iv.i312, 1 ; 2 uses
   %exitcond.not.i315 = icmp eq i64 %indvars.iv.next.i314, %wide.trip.count.i310
   br i1 %exitcond.not.i315, label %filter_bilin32.exit316, label %.lr.ph.i311, !llvm.loop !286

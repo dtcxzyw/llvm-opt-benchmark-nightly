@@ -205,6 +205,7 @@ bb.n:                                             ; preds = %bb.l
 ._crit_edge206.thread.i:                          ; preds = %bb.n
   %i.ge = getelementptr inbounds nuw [8 x i8], ptr %i.cy, i64 %i.fp
   %i.gf = load i64, ptr %i.ge, align 8, !tbaa !18
+  %7 = freeze i64 %i.gf
   br label %bb.p
 
 .lr.ph205.i:                                      ; preds = %bb.n, %bb.o
@@ -225,7 +226,8 @@ bb.o:                                             ; preds = %.lr.ph205.i
   %.pre-phi.i = phi i64 [ %i.fp, %bb.o ], [ %i.gg, %.lr.ph205.i ] ; 2 uses
   %.0164.i = phi i32 [ %i.fn, %bb.o ], [ %.0156203.i, %.lr.ph205.i ] ; 2 uses
   %i.gn = getelementptr inbounds nuw [8 x i8], ptr %i.cy, i64 %.pre-phi.i
-  %i.go = load i64, ptr %i.gn, align 8, !tbaa !18 ; 8 uses
+  %i.go = load i64, ptr %i.gn, align 8, !tbaa !18
+  %8 = freeze i64 %i.go                           ; 8 uses
   %i.gp = icmp eq i32 %.0164.i, 0
   br i1 %i.gp, label %.preheader192.i.preheader, label %bb.p
 
@@ -238,12 +240,12 @@ bb.o:                                             ; preds = %.lr.ph205.i
 
 vector.ph810:                                     ; preds = %.preheader192.i.preheader
   %n.vec811 = and i64 %i.fx, -4                   ; 4 uses
-  %broadcast.splatinsert812 = insertelement <2 x i64> poison, i64 %i.go, i64 0
+  %broadcast.splatinsert812 = insertelement <2 x i64> poison, i64 %8, i64 0
   %broadcast.splat813 = shufflevector <2 x i64> %broadcast.splatinsert812, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.gr = shl i64 %n.vec811, 3                    ; 2 uses
   %i.gs = getelementptr i8, ptr %.0126, i64 %i.gr ; 2 uses
   %i.gt = and i64 %i.fx, 3
-  %i.gu = mul i64 %n.vec811, %i.go
+  %i.gu = mul i64 %n.vec811, %8
   %i.gv = add i64 %.0166.lcssa.i, %i.gu           ; 2 uses
   %i.gw = getelementptr i8, ptr %.0125, i64 %i.gr ; 2 uses
   %i.gx = shl <2 x i64> %broadcast.splat813, splat (i64 1) ; 3 uses
@@ -298,7 +300,7 @@ middle.block827:                                  ; preds = %vector.body819
   store i64 %.1167230.i.prol, ptr %.0232.i.prol, align 8, !tbaa !18
   %i.hf = getelementptr inbounds nuw i8, ptr %.0174229.i.prol, i64 8 ; 3 uses
   store i64 %i.fy, ptr %.0174229.i.prol, align 8, !tbaa !18
-  %i.hg = add i64 %.1167230.i.prol, %i.go         ; 3 uses
+  %i.hg = add i64 %.1167230.i.prol, %8            ; 3 uses
   %i.hh = add i64 %.0157231.i.prol, -1            ; 2 uses
   %prol.iter975.next = add i64 %prol.iter975, 1   ; 2 uses
   %prol.iter975.cmp.not = icmp eq i64 %prol.iter975.next, %xtraiter973
@@ -324,22 +326,22 @@ middle.block827:                                  ; preds = %vector.body819
   store i64 %.1167230.i, ptr %.0232.i, align 8, !tbaa !18
   %i.hk = getelementptr inbounds nuw i8, ptr %.0174229.i, i64 8
   store i64 %i.fy, ptr %.0174229.i, align 8, !tbaa !18
-  %i.hl = add i64 %.1167230.i, %i.go              ; 2 uses
+  %i.hl = add i64 %.1167230.i, %8                 ; 2 uses
   %i.hm = getelementptr inbounds nuw i8, ptr %.0232.i, i64 16
   store i64 %i.hl, ptr %i.hj, align 8, !tbaa !18
   %i.hn = getelementptr inbounds nuw i8, ptr %.0174229.i, i64 16
   store i64 %i.fy, ptr %i.hk, align 8, !tbaa !18
-  %i.ho = add i64 %i.hl, %i.go                    ; 2 uses
+  %i.ho = add i64 %i.hl, %8                       ; 2 uses
   %i.hp = getelementptr inbounds nuw i8, ptr %.0232.i, i64 24
   store i64 %i.ho, ptr %i.hm, align 8, !tbaa !18
   %i.hq = getelementptr inbounds nuw i8, ptr %.0174229.i, i64 24
   store i64 %i.fy, ptr %i.hn, align 8, !tbaa !18
-  %i.hr = add i64 %i.ho, %i.go                    ; 2 uses
+  %i.hr = add i64 %i.ho, %8                       ; 2 uses
   %i.hs = getelementptr inbounds nuw i8, ptr %.0232.i, i64 32 ; 2 uses
   store i64 %i.hr, ptr %i.hp, align 8, !tbaa !18
   %i.ht = getelementptr inbounds nuw i8, ptr %.0174229.i, i64 32 ; 2 uses
   store i64 %i.fy, ptr %i.hq, align 8, !tbaa !18
-  %i.hu = add i64 %i.hr, %i.go                    ; 2 uses
+  %i.hu = add i64 %i.hr, %8                       ; 2 uses
   %i.hv = add i64 %.0157231.i, -4                 ; 2 uses
   %.not188.i.3 = icmp eq i64 %i.hv, 0
   br i1 %.not188.i.3, label %.loopexit, label %.preheader192.i, !llvm.loop !263
@@ -355,7 +357,7 @@ middle.block827:                                  ; preds = %vector.body819
   br label %bb.t
 
 bb.p:                                             ; preds = %._crit_edge206.i, %._crit_edge206.thread.i
-  %i.hz = phi i64 [ %i.gf, %._crit_edge206.thread.i ], [ %i.go, %._crit_edge206.i ] ; 8 uses
+  %i.hz = phi i64 [ %7, %._crit_edge206.thread.i ], [ %8, %._crit_edge206.i ] ; 8 uses
   %.0164310.i = phi i32 [ %i.fn, %._crit_edge206.thread.i ], [ %.0164.i, %._crit_edge206.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #14
@@ -758,7 +760,8 @@ middle.block649:                                  ; preds = %vector.body640
   %i.rs = load i64, ptr %i.rr, align 8, !tbaa !51 ; 3 uses
   %i.rt = getelementptr inbounds nuw [8 x i8], ptr %i.pj, i64 %i.rk
   %i.ru = load i64, ptr %i.rt, align 8, !tbaa !18
-  %i.rv = mul i64 %i.ru, %i.rs                    ; 18 uses
+  %i.rv = mul i64 %i.ru, %i.rs
+  %9 = freeze i64 %i.rv                           ; 18 uses
   %i.rw = getelementptr inbounds nuw [8 x i8], ptr %.0382538553562.i, i64 %i.rk
   %i.rx = load i64, ptr %i.rw, align 8, !tbaa !18
   %i.ry = add nsw i64 %i.rx, %i.rq
@@ -923,9 +926,9 @@ bb.aa:                                            ; preds = %._crit_edge421.i
 
 vector.ph660:                                     ; preds = %.lr.ph427.i.preheader
   %n.vec661 = and i64 %i.uz, -4                   ; 5 uses
-  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %i.rv, i64 0
+  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %9, i64 0
   %broadcast.splat = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.vb = mul i64 %n.vec661, %i.rv
+  %i.vb = mul i64 %n.vec661, %9
   %i.vc = add i64 %.0362.lcssa.i, %i.vb           ; 2 uses
   %i.vd = and i64 %i.uz, 3
   %i.ve = shl <2 x i64> %broadcast.splat, splat (i64 1) ; 3 uses
@@ -973,7 +976,7 @@ middle.block669:                                  ; preds = %vector.body666
   %i.vm = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.0354425.i.ph
   store i64 %i.rp, ptr %i.vm, align 8, !tbaa !18
   %i.vn = or disjoint i64 %.0354425.i.ph, 1       ; 2 uses
-  %i.vo = add i64 %.1363424.i.ph, %i.rv           ; 2 uses
+  %i.vo = add i64 %.1363424.i.ph, %9              ; 2 uses
   %i.vp = add nsw i64 %.0380423.i.ph, -1
   br label %.lr.ph427.i.prol.loopexit
 
@@ -995,13 +998,13 @@ middle.block669:                                  ; preds = %vector.body666
   %i.vs = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.0354425.i
   store i64 %i.rp, ptr %i.vs, align 8, !tbaa !18
   %i.vt = add nuw i64 %.0354425.i, 1              ; 2 uses
-  %i.vu = add i64 %.1363424.i, %i.rv              ; 2 uses
+  %i.vu = add i64 %.1363424.i, %9                 ; 2 uses
   %i.vv = getelementptr inbounds nuw [8 x i8], ptr %.0126, i64 %i.vt
   store i64 %i.vu, ptr %i.vv, align 8, !tbaa !18
   %i.vw = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %i.vt
   store i64 %i.rp, ptr %i.vw, align 8, !tbaa !18
   %i.vx = add nuw i64 %.0354425.i, 2              ; 2 uses
-  %i.vy = add i64 %i.vu, %i.rv                    ; 2 uses
+  %i.vy = add i64 %i.vu, %9                       ; 2 uses
   %i.vz = add i64 %.0380423.i, -2                 ; 2 uses
   %.not397.i.1 = icmp eq i64 %i.vz, 0
   br i1 %.not397.i.1, label %._crit_edge428.loopexit.i, label %.lr.ph427.i, !llvm.loop !283
@@ -1141,7 +1144,7 @@ bb.ag:                                            ; preds = %bb.an, %bb.af
   %i.yf = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.3357.i
   store i64 %i.rp, ptr %i.yf, align 8, !tbaa !18
   %i.yg = add i64 %.3357.i, 1
-  %i.yh = add i64 %.5367.i, %i.rv
+  %i.yh = add i64 %.5367.i, %9
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af
@@ -1153,7 +1156,7 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af
   %i.yj = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.4358.i
   store i64 %i.rp, ptr %i.yj, align 8, !tbaa !18
   %i.yk = add i64 %.4358.i, 1
-  %i.yl = add i64 %.6368.i, %i.rv
+  %i.yl = add i64 %.6368.i, %9
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah, %bb.af
@@ -1165,7 +1168,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.af
   %i.yn = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.5359.i
   store i64 %i.rp, ptr %i.yn, align 8, !tbaa !18
   %i.yo = add i64 %.5359.i, 1
-  %i.yp = add i64 %.7369.i, %i.rv
+  %i.yp = add i64 %.7369.i, %9
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.af
@@ -1177,7 +1180,7 @@ bb.aj:                                            ; preds = %bb.ai, %bb.af
   %i.yr = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.6360.i
   store i64 %i.rp, ptr %i.yr, align 8, !tbaa !18
   %i.ys = add i64 %.6360.i, 1
-  %i.yt = add i64 %.8370.i, %i.rv
+  %i.yt = add i64 %.8370.i, %9
   br label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj, %bb.af
@@ -1189,7 +1192,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.af
   %i.yv = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.7361.i
   store i64 %i.rp, ptr %i.yv, align 8, !tbaa !18
   %i.yw = add i64 %.7361.i, 1
-  %i.yx = add i64 %.9371.i, %i.rv
+  %i.yx = add i64 %.9371.i, %9
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.ak, %bb.af
@@ -1201,7 +1204,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.af
   %i.yz = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.8.i
   store i64 %i.rp, ptr %i.yz, align 8, !tbaa !18
   %i.za = add i64 %.8.i, 1
-  %i.zb = add i64 %.10372.i, %i.rv
+  %i.zb = add i64 %.10372.i, %9
   br label %bb.am
 
 bb.am:                                            ; preds = %bb.al, %bb.af
@@ -1213,7 +1216,7 @@ bb.am:                                            ; preds = %bb.al, %bb.af
   %i.zd = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.9.i
   store i64 %i.rp, ptr %i.zd, align 8, !tbaa !18
   %i.ze = add i64 %.9.i, 1
-  %i.zf = add i64 %.11373.i, %i.rv
+  %i.zf = add i64 %.11373.i, %9
   br label %bb.an
 
 bb.an:                                            ; preds = %bb.am, %bb.af
@@ -1225,7 +1228,7 @@ bb.an:                                            ; preds = %bb.am, %bb.af
   %i.zh = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.10.i
   store i64 %i.rp, ptr %i.zh, align 8, !tbaa !18
   %i.zi = add i64 %.10.i, 1                       ; 3 uses
-  %i.zj = add i64 %.12374.i, %i.rv                ; 2 uses
+  %i.zj = add i64 %.12374.i, %9                   ; 2 uses
   %i.zk = add i64 %.7.i, -1                       ; 2 uses
   %.not403.i = icmp eq i64 %i.zk, 0
   br i1 %.not403.i, label %bb.ao, label %bb.ag, !llvm.loop !285
@@ -1325,10 +1328,10 @@ bb.ar:                                            ; preds = %._crit_edge456.i
 
 vector.ph680:                                     ; preds = %.lr.ph463.i.preheader
   %n.vec681 = and i64 %i.aaz, -4                  ; 4 uses
-  %broadcast.splatinsert682 = insertelement <2 x i64> poison, i64 %i.rv, i64 0
+  %broadcast.splatinsert682 = insertelement <2 x i64> poison, i64 %9, i64 0
   %broadcast.splat683 = shufflevector <2 x i64> %broadcast.splatinsert682, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.abc = add i64 %.2356.lcssa.i, %n.vec681      ; 2 uses
-  %i.abd = mul i64 %n.vec681, %i.rv
+  %i.abd = mul i64 %n.vec681, %9
   %i.abe = add i64 %.4366.lcssa.i, %i.abd         ; 2 uses
   %i.abf = and i64 %i.aaz, 3
   %i.abg = shl <2 x i64> %broadcast.splat683, splat (i64 1) ; 3 uses
@@ -1377,7 +1380,7 @@ middle.block695:                                  ; preds = %vector.body689
   %i.abp = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.11462.i.ph
   store i64 %i.rp, ptr %i.abp, align 8, !tbaa !18
   %i.abq = add i64 %.11462.i.ph, 1                ; 2 uses
-  %i.abr = add i64 %.15461.i.ph, %i.rv            ; 2 uses
+  %i.abr = add i64 %.15461.i.ph, %9               ; 2 uses
   %i.abs = add nsw i64 %.1381460.i.ph, -1
   br label %.lr.ph463.i.prol.loopexit
 
@@ -1399,13 +1402,13 @@ middle.block695:                                  ; preds = %vector.body689
   %i.abv = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %.11462.i
   store i64 %i.rp, ptr %i.abv, align 8, !tbaa !18
   %i.abw = add i64 %.11462.i, 1                   ; 2 uses
-  %i.abx = add i64 %.15461.i, %i.rv               ; 2 uses
+  %i.abx = add i64 %.15461.i, %9                  ; 2 uses
   %i.aby = getelementptr inbounds nuw [8 x i8], ptr %.0126, i64 %i.abw
   store i64 %i.abx, ptr %i.aby, align 8, !tbaa !18
   %i.abz = getelementptr inbounds nuw [8 x i8], ptr %.0125, i64 %i.abw
   store i64 %i.rp, ptr %i.abz, align 8, !tbaa !18
   %i.aca = add i64 %.11462.i, 2                   ; 2 uses
-  %i.acb = add i64 %i.abx, %i.rv                  ; 2 uses
+  %i.acb = add i64 %i.abx, %9                     ; 2 uses
   %i.acc = add i64 %.1381460.i, -2                ; 2 uses
   %.not401.i.1 = icmp eq i64 %i.acc, 0
   br i1 %.not401.i.1, label %._crit_edge464.i, label %.lr.ph463.i, !llvm.loop !289

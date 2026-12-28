@@ -205,8 +205,9 @@ _ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.j
 _ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %bb.h, %bb.i, %bb.j, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i
   %i.ak = phi ptr [ %.pre22, %bb.h ], [ %i.aa, %bb.i ], [ %i.aa, %bb.j ], [ %i.aj, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ] ; 3 uses
   %i.al = phi ptr [ %.pre21, %bb.h ], [ %i.ab, %bb.i ], [ %i.ab, %bb.j ], [ %i.ab, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ] ; 5 uses
-  %i.am = phi i64 [ %.pre20, %bb.h ], [ %i.u, %bb.i ], [ %i.u, %bb.j ], [ %i.u, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ] ; 3 uses
+  %i.am = phi i64 [ %.pre20, %bb.h ], [ %i.u, %bb.i ], [ %i.u, %bb.j ], [ %i.u, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ]
   %i.an = phi i64 [ %.pre, %bb.h ], [ %i.h, %bb.i ], [ %i.h, %bb.j ], [ %i.h, %_ZSt8_DestroyIPllEvT_S1_RSaIT0_E.exit.i.i ] ; 3 uses
+  %3 = freeze i64 %i.am                           ; 3 uses
   %.not6.i = icmp eq ptr %i.al, %i.ak
   br i1 %.not6.i, label %_ZSt8generateIN9__gnu_cxx17__normal_iteratorIPlSt6vectorIlSaIlEEEEZN12_GLOBAL__N_120TransformSelectorFor8ValidateEmEUlvE_EvT_SA_T0_.exit, label %.lr.ph.i.preheader
 
@@ -222,9 +223,9 @@ _ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %bb.h, %bb.i, %bb.j,
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %i.at, 4611686018427387900     ; 4 uses
-  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %i.am, i64 0
+  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %3, i64 0
   %broadcast.splat = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.au = mul i64 %n.vec, %i.am
+  %i.au = mul i64 %n.vec, %3
   %i.av = add i64 %i.an, %i.au
   %i.aw = shl i64 %n.vec, 3
   %i.ax = getelementptr i8, ptr %i.al, i64 %i.aw
@@ -262,7 +263,7 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader35, %.lr.ph.i
   %.0 = phi i64 [ %i.bd, %.lr.ph.i ], [ %.0.ph, %.lr.ph.i.preheader35 ] ; 2 uses
   %.sroa.03.07.i = phi ptr [ %i.be, %.lr.ph.i ], [ %.sroa.03.07.i.ph, %.lr.ph.i.preheader35 ] ; 2 uses
-  %i.bd = add nsw i64 %.0, %i.am
+  %i.bd = add nsw i64 %.0, %3
   store i64 %.0, ptr %.sroa.03.07.i, align 8, !tbaa !28
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.03.07.i, i64 8 ; 2 uses
   %.not.i = icmp eq ptr %i.be, %i.ak

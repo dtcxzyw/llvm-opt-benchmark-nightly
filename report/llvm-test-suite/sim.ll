@@ -204,7 +204,8 @@ bb.y:                                             ; preds = %bb.x
   store i32 0, ptr %i.ec, align 4, !tbaa !11
   %i.ed = load i32, ptr @q, align 4, !tbaa !11    ; 11 uses
   %i.ee = sub nsw i32 0, %i.ed                    ; 4 uses
-  %i.ef = load i32, ptr @r, align 4, !tbaa !11    ; 3 uses
+  %i.ef = load i32, ptr @r, align 4, !tbaa !11
+  %.fr = freeze i32 %i.ef                         ; 3 uses
   %i.eg = load ptr, ptr @DD, align 8, !tbaa !92   ; 6 uses
   %i.eh = add nuw i32 %.tr314400, 1
   %wide.trip.count = zext i32 %i.eh to i64
@@ -213,7 +214,7 @@ bb.y:                                             ; preds = %bb.x
   br i1 %min.iters.check522, label %scalar.ph521.preheader, label %vector.ph523
 
 vector.ph523:                                     ; preds = %.lr.ph
-  %i.ej = sub i32 0, %i.ef                        ; 2 uses
+  %i.ej = sub i32 0, %.fr                         ; 2 uses
   %n.vec524 = and i64 %i.ei, 2147483640           ; 4 uses
   %broadcast.splatinsert525 = insertelement <4 x i32> poison, i32 %i.ej, i64 0
   %broadcast.splat526 = shufflevector <4 x i32> %broadcast.splatinsert525, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -224,7 +225,7 @@ vector.ph523:                                     ; preds = %.lr.ph
   %i.eo = shl <4 x i32> %broadcast.splat526, splat (i32 2) ; 3 uses
   %broadcast.splatinsert527 = insertelement <4 x i32> poison, i32 %i.ed, i64 0
   %broadcast.splat528 = shufflevector <4 x i32> %broadcast.splatinsert527, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
-  %broadcast.splatinsert529 = insertelement <4 x i32> poison, i32 %i.ef, i64 0
+  %broadcast.splatinsert529 = insertelement <4 x i32> poison, i32 %.fr, i64 0
   %broadcast.splat530 = shufflevector <4 x i32> %broadcast.splatinsert529, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert531 = insertelement <4 x i32> poison, i32 %i.ee, i64 0
   %broadcast.splat532 = shufflevector <4 x i32> %broadcast.splatinsert531, <4 x i32> poison, <4 x i32> zeroinitializer
@@ -267,7 +268,7 @@ scalar.ph521.preheader:                           ; preds = %.lr.ph, %middle.blo
 scalar.ph521:                                     ; preds = %scalar.ph521.preheader, %scalar.ph521
   %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph521 ], [ %indvars.iv.ph, %scalar.ph521.preheader ] ; 3 uses
   %.0206332 = phi i32 [ %i.fa, %scalar.ph521 ], [ %.0206332.ph, %scalar.ph521.preheader ]
-  %i.fa = sub nsw i32 %.0206332, %i.ef            ; 3 uses
+  %i.fa = sub nsw i32 %.0206332, %.fr             ; 3 uses
   %i.fb = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %indvars.iv
   store i32 %i.fa, ptr %i.fb, align 4, !tbaa !11
   %i.fc = sub nsw i32 %i.fa, %i.ed
@@ -376,7 +377,8 @@ bb.ac:                                            ; preds = %.thread298
   %i.gr = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.gq ; 4 uses
   store i32 0, ptr %i.gr, align 4, !tbaa !11
   %i.gs = add nsw i32 %.tr314400, -1              ; 3 uses
-  %i.gt = load i32, ptr @r, align 4, !tbaa !11    ; 3 uses
+  %i.gt = load i32, ptr @r, align 4, !tbaa !11
+  %.fr544 = freeze i32 %i.gt                      ; 3 uses
   %i.gu = load ptr, ptr @SS, align 8, !tbaa !92   ; 2 uses
   %i.gv = zext nneg i32 %i.gs to i64              ; 3 uses
   %i.gw = tail call i32 @llvm.smin.i32(i32 %i.gs, i32 0)
@@ -388,7 +390,7 @@ bb.ac:                                            ; preds = %.thread298
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph357
-  %i.hb = sub i32 0, %i.gt                        ; 2 uses
+  %i.hb = sub i32 0, %.fr544                      ; 2 uses
   %n.vec = and i64 %i.ha, 8589934584              ; 4 uses
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.hb, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -397,7 +399,7 @@ vector.ph:                                        ; preds = %.lr.ph357
   %i.he = mul i32 %i.hd, %i.hb
   %i.hf = sub i32 %i.he, %i.ed
   %i.hg = shl <4 x i32> %broadcast.splat, splat (i32 2) ; 3 uses
-  %broadcast.splatinsert511 = insertelement <4 x i32> poison, i32 %i.gt, i64 0
+  %broadcast.splatinsert511 = insertelement <4 x i32> poison, i32 %.fr544, i64 0
   %broadcast.splat512 = shufflevector <4 x i32> %broadcast.splatinsert511, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert513 = insertelement <4 x i32> poison, i32 %i.ed, i64 0
   %broadcast.splat514 = shufflevector <4 x i32> %broadcast.splatinsert513, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -448,7 +450,7 @@ scalar.ph.preheader:                              ; preds = %.lr.ph357, %middle.
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
   %indvars.iv446 = phi i64 [ %indvars.iv.next447, %scalar.ph ], [ %indvars.iv446.ph, %scalar.ph.preheader ] ; 4 uses
   %.2355 = phi i32 [ %i.hu, %scalar.ph ], [ %.2355.ph, %scalar.ph.preheader ]
-  %i.hu = sub nsw i32 %.2355, %i.gt               ; 3 uses
+  %i.hu = sub nsw i32 %.2355, %.fr544             ; 3 uses
   %i.hv = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %indvars.iv446
   store i32 %i.hu, ptr %i.hv, align 4, !tbaa !11
   %i.hw = sub nsw i32 %i.hu, %i.ed

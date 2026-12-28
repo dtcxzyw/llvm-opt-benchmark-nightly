@@ -205,7 +205,8 @@ bb.fz:                                            ; preds = %thread-pre-split, %
   %i.bsj = add nsw i32 %i.bsc, 15
   %i.bsk = sdiv i32 %i.bsj, 16
   %i.bsl = shl nsw i32 %i.bsk, 1                  ; 3 uses
-  %i.bsm = mul i32 %i.bsl, %i.bsg                 ; 20 uses
+  %i.bsm = mul i32 %i.bsl, %i.bsg
+  %5 = freeze i32 %i.bsm                          ; 20 uses
   %gepdiff1134 = sub nsw i64 %i.g, %i.dy          ; 4 uses
   %i.bsn = and i64 %gepdiff1134, 2147483648
   %i.bso = icmp eq i64 %i.bsn, 0
@@ -238,36 +239,36 @@ bytestream2_init_writer.exit.preheader.i:         ; preds = %bytestream2_init.ex
   %smax.i = tail call i32 @llvm.smax.i32(i32 %i.bsl, i32 1)
   %broadcast.splatinsert2046 = insertelement <16 x i32> poison, i32 %i.bsi, i64 0
   %broadcast.splat2047 = shufflevector <16 x i32> %broadcast.splatinsert2046, <16 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
-  %broadcast.splatinsert2050 = insertelement <16 x i32> poison, i32 %i.bsm, i64 0
+  %broadcast.splatinsert2050 = insertelement <16 x i32> poison, i32 %5, i64 0
   %broadcast.splat2051 = shufflevector <16 x i32> %broadcast.splatinsert2050, <16 x i32> poison, <16 x i32> zeroinitializer
   %i.bsw = mul <16 x i32> %broadcast.splat2051, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  %i.bsx = shl i32 %i.bsm, 4
+  %i.bsx = shl i32 %5, 4
   %broadcast.splatinsert2053 = insertelement <16 x i32> poison, i32 %i.bsx, i64 0
   %broadcast.splat2054 = shufflevector <16 x i32> %broadcast.splatinsert2053, <16 x i32> poison, <16 x i32> zeroinitializer
-  %i.bsy = insertelement <8 x i32> poison, i32 %i.bsm, i64 0
+  %i.bsy = insertelement <8 x i32> poison, i32 %5, i64 0
   %i.bsz = shufflevector <8 x i32> %i.bsy, <8 x i32> poison, <8 x i32> zeroinitializer
   %i.bta = insertelement <8 x i32> poison, i32 %i.bsi, i64 0
   %i.btb = shufflevector <8 x i32> %i.bta, <8 x i32> poison, <8 x i32> zeroinitializer
-  %i.btc = insertelement <4 x i32> poison, i32 %i.bsm, i64 0
+  %i.btc = insertelement <4 x i32> poison, i32 %5, i64 0
   %i.btd = shufflevector <4 x i32> %i.btc, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.bte = insertelement <4 x i32> poison, i32 %i.bsi, i64 0
   %i.btf = shufflevector <4 x i32> %i.bte, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
-  %i.btg = insertelement <4 x i32> poison, i32 %i.bsm, i64 0
-  %i.bth = shl i32 %i.bsm, 1
+  %i.btg = insertelement <4 x i32> poison, i32 %5, i64 0
+  %i.bth = shl i32 %5, 1
   %i.bti = insertelement <4 x i32> %i.btg, i32 %i.bth, i64 1
-  %i.btj = mul i32 %i.bsm, 3
+  %i.btj = mul i32 %5, 3
   %i.btk = mul <4 x i32> %i.btd, <i32 12, i32 13, i32 14, i32 15>
   %i.btl = mul <8 x i32> %i.bsz, <i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11>
   %broadcast.splatinsert2096 = insertelement <4 x i32> poison, i32 %i.bsi, i64 0
   %broadcast.splat2097 = shufflevector <4 x i32> %broadcast.splatinsert2096, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
-  %broadcast.splatinsert2100 = insertelement <4 x i32> poison, i32 %i.bsm, i64 0
+  %broadcast.splatinsert2100 = insertelement <4 x i32> poison, i32 %5, i64 0
   %broadcast.splat2101 = shufflevector <4 x i32> %broadcast.splatinsert2100, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.btm = mul <4 x i32> %broadcast.splat2101, <i32 0, i32 1, i32 2, i32 3>
-  %i.btn = shl i32 %i.bsm, 2
+  %i.btn = shl i32 %5, 2
   %broadcast.splatinsert2103 = insertelement <4 x i32> poison, i32 %i.btn, i64 0
   %broadcast.splat2104 = shufflevector <4 x i32> %broadcast.splatinsert2103, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.bto = shl i32 %i.bsm, 1
-  %i.btp = mul i32 %i.bsm, 3
+  %i.bto = shl i32 %5, 1
+  %i.btp = mul i32 %5, 3
   br label %.lr.ph177.split.us.i
 
 .lr.ph177.split.us.i:                             ; preds = %bytestream2_get_be32.exit.thread.us.i, %.lr.ph177.split.us.preheader.i
@@ -414,13 +415,13 @@ bytestream2_put_byte.exit89.us.sink.split.i:      ; preds = %bytestream2_get_byt
 
 bytestream2_put_byte.exit89.us.i:                 ; preds = %bytestream2_put_byte.exit89.us.sink.split.i, %bytestream2_get_byte.exit74.us.i, %bytestream2_get_byte.exit.us.i
   %.sroa.0118.3.us.i = phi ptr [ %.sroa.0118.5.us.i, %bytestream2_get_byte.exit.us.i ], [ %.sroa.0118.6.us.i, %bytestream2_get_byte.exit74.us.i ], [ %.sroa.0118.3.us.ph.i, %bytestream2_put_byte.exit89.us.sink.split.i ] ; 2 uses
-  %i.bvp = add i32 %.2160.us.i, %i.bsm            ; 2 uses
+  %i.bvp = add i32 %.2160.us.i, %5                ; 2 uses
   %i.bvq = add nsw i32 %.1161.us.i, -1            ; 2 uses
   %.not65.us.i = icmp eq i32 %i.bvq, 0
   br i1 %.not65.us.i, label %.loopexit157.us.i, label %bytestream2_seek_p.exit.us.i, !llvm.loop !121
 
 bb.gk:                                            ; preds = %bb.ge
-  %i.bvr = mul i32 %i.bsm, %i.bur
+  %i.bvr = mul i32 %5, %i.bur
   %i.bvs = add i32 %i.bvr, %.058168.us.i
   br label %.loopexit157.us.i
 
@@ -472,7 +473,7 @@ vector.ph2044:                                    ; preds = %vector.main.loop.it
   %i.bwc = and i32 %.0.i77.us.i, 12
   %n.vec2045 = and i32 %.0.i77.us.i, 240          ; 4 uses
   %i.bwd = and i32 %.0.i77.us.i, 15
-  %i.bwe = mul i32 %n.vec2045, %i.bsm
+  %i.bwe = mul i32 %n.vec2045, %5
   %i.bwf = add i32 %.058168.us.i, %i.bwe          ; 3 uses
   %broadcast.splatinsert2048 = insertelement <16 x i32> poison, i32 %.058168.us.i, i64 0
   %broadcast.splat2049 = shufflevector <16 x i32> %broadcast.splatinsert2048, <16 x i32> poison, <16 x i32> zeroinitializer
@@ -482,7 +483,7 @@ vector.ph2044:                                    ; preds = %vector.main.loop.it
 vector.body2055:                                  ; preds = %vector.ph2044, %pred.store.continue2089
   %index2056 = phi i32 [ 0, %vector.ph2044 ], [ %index.next2090, %pred.store.continue2089 ] ; 2 uses
   %vec.ind2057 = phi <16 x i32> [ %induction2052, %vector.ph2044 ], [ %vec.ind.next2091, %pred.store.continue2089 ] ; 2 uses
-  %i.bwg = mul i32 %index2056, %i.bsm
+  %i.bwg = mul i32 %index2056, %5
   %i.bwh = add i32 %.058168.us.i, %i.bwg          ; 4 uses
   %i.bwi = insertelement <2 x i32> poison, i32 %i.bwh, i64 0
   %i.bwj = add i32 %i.bwh, %i.btj
@@ -707,7 +708,7 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.resume.val2094 = phi i32 [ %i.bwf, %vec.epilog.iter.check ], [ %.058168.us.i, %vector.main.loop.iter.check ]
   %n.vec2095 = and i32 %.0.i77.us.i, 252          ; 3 uses
   %i.bzx = and i32 %.0.i77.us.i, 3
-  %i.bzy = mul i32 %n.vec2095, %i.bsm
+  %i.bzy = mul i32 %n.vec2095, %5
   %i.bzz = add i32 %.058168.us.i, %i.bzy          ; 2 uses
   %broadcast.splatinsert2098 = insertelement <4 x i32> poison, i32 %bc.resume.val2094, i64 0
   %broadcast.splat2099 = shufflevector <4 x i32> %broadcast.splatinsert2098, <4 x i32> poison, <4 x i32> zeroinitializer
@@ -717,9 +718,9 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
 vec.epilog.vector.body:                           ; preds = %pred.store.continue2114, %vec.epilog.ph
   %index2105 = phi i32 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next2115, %pred.store.continue2114 ] ; 2 uses
   %vec.ind2106 = phi <4 x i32> [ %induction2102, %vec.epilog.ph ], [ %vec.ind.next2116, %pred.store.continue2114 ] ; 2 uses
-  %i.caa = mul i32 %index2105, %i.bsm
+  %i.caa = mul i32 %index2105, %5
   %i.cab = add i32 %.058168.us.i, %i.caa          ; 5 uses
-  %i.cac = add i32 %i.cab, %i.bsm                 ; 2 uses
+  %i.cac = add i32 %i.cab, %5                     ; 2 uses
   %i.cad = add i32 %i.cab, %i.bto                 ; 2 uses
   %i.cae = add i32 %i.cab, %i.btp                 ; 2 uses
   %i.caf = icmp sge <4 x i32> %broadcast.splat2097, %vec.ind2106
@@ -813,7 +814,7 @@ bb.gn:                                            ; preds = %bytestream2_seek_p.
   br label %bytestream2_put_byte.exit93.us.us.i
 
 bytestream2_put_byte.exit93.us.us.i:              ; preds = %bb.gn, %bytestream2_seek_p.exit84.us.us.i
-  %i.cbp = add i32 %.159164.us.us.i, %i.bsm       ; 2 uses
+  %i.cbp = add i32 %.159164.us.us.i, %5           ; 2 uses
   %i.cbq = add nsw i32 %.057165.us.us.i, -1       ; 2 uses
   %.not67.us.us.i = icmp eq i32 %i.cbq, 0
   br i1 %.not67.us.us.i, label %.loopexit157.us.i, label %bytestream2_seek_p.exit84.us.us.i, !llvm.loop !124
@@ -852,7 +853,7 @@ bytestream2_put_byte.exit93.us185.sink.split.i:   ; preds = %bb.gq, %bb.go
   br label %bytestream2_put_byte.exit93.us185.i
 
 bytestream2_put_byte.exit93.us185.i:              ; preds = %bytestream2_put_byte.exit93.us185.sink.split.i, %bb.gp, %bb.go
-  %i.ccb = add i32 %.159164.us181.i, %i.bsm       ; 2 uses
+  %i.ccb = add i32 %.159164.us181.i, %5           ; 2 uses
   %i.ccc = add nsw i32 %.057165.us180.i, -1       ; 2 uses
   %.not67.us186.i = icmp eq i32 %i.ccc, 0
   br i1 %.not67.us186.i, label %.loopexit157.us.i, label %bytestream2_seek_p.exit84.us179.i, !llvm.loop !125
@@ -937,7 +938,8 @@ bb.gv:                                            ; preds = %bb.gu
   %i.cdc = add i32 %i.ccx, 15
   %i.cdd = ashr i32 %i.cdc, 4                     ; 4 uses
   %i.cde = shl i32 %i.ccz, 1
-  %i.cdf = mul i32 %i.cde, %i.cdd                 ; 11 uses
+  %i.cdf = mul i32 %i.cde, %i.cdd
+  %6 = freeze i32 %i.cdf                          ; 11 uses
   %gepdiff1129 = sub nsw i64 %i.g, %i.dy          ; 8 uses
   %i.cdg = icmp slt i64 %gepdiff1129, 65
   br i1 %i.cdg, label %decode_short_horizontal_delta.exit, label %bb.gw
@@ -986,18 +988,18 @@ bytestream2_init_writer.exit.i1007:               ; preds = %bytestream2_init.ex
   %broadcast.splat = shufflevector <8 x i32> %broadcast.splatinsert, <8 x i32> poison, <8 x i32> zeroinitializer
   %broadcast.splatinsert2018 = insertelement <8 x i64> poison, i64 %invariant.op.i, i64 0
   %broadcast.splat2019 = shufflevector <8 x i64> %broadcast.splatinsert2018, <8 x i64> poison, <8 x i32> zeroinitializer
-  %broadcast.splatinsert2022 = insertelement <8 x i32> poison, i32 %i.cdf, i64 0
+  %broadcast.splatinsert2022 = insertelement <8 x i32> poison, i32 %6, i64 0
   %broadcast.splat2023 = shufflevector <8 x i32> %broadcast.splatinsert2022, <8 x i32> poison, <8 x i32> zeroinitializer
   %i.cdw = mul <8 x i32> %broadcast.splat2023, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %i.cdx = shl i32 %i.cdf, 3
+  %i.cdx = shl i32 %6, 3
   %broadcast.splatinsert2024 = insertelement <8 x i32> poison, i32 %i.cdx, i64 0
   %broadcast.splat2025 = shufflevector <8 x i32> %broadcast.splatinsert2024, <8 x i32> poison, <8 x i32> zeroinitializer
-  %i.cdy = insertelement <4 x i32> poison, i32 %i.cdf, i64 0
+  %i.cdy = insertelement <4 x i32> poison, i32 %6, i64 0
   %i.cdz = shufflevector <4 x i32> %i.cdy, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.cea = insertelement <4 x i32> poison, i32 %i.cdb, i64 0
   %i.ceb = shufflevector <4 x i32> %i.cea, <4 x i32> poison, <4 x i32> zeroinitializer
-  %i.cec = mul i32 %i.cdf, 6
-  %i.ced = mul i32 %i.cdf, 7
+  %i.cec = mul i32 %6, 6
+  %i.ced = mul i32 %6, 7
   %i.cee = mul <4 x i32> %i.cdz, <i32 2, i32 3, i32 4, i32 5>
   br label %.lr.ph166.split.us.i
 
@@ -1153,13 +1155,13 @@ bb.hh:                                            ; preds = %bytestream2_get_be1
   br label %bytestream2_put_be16.exit.us.i
 
 bytestream2_put_be16.exit.us.i:                   ; preds = %bb.hh, %bytestream2_get_be16.exit.us.i
-  %i.cgj = add i32 %.2144.us.i, %i.cdf            ; 2 uses
+  %i.cgj = add i32 %.2144.us.i, %6                ; 2 uses
   %i.cgk = add nsw i32 %.1145.us.i, -1            ; 2 uses
   %.not70.us.i = icmp eq i32 %i.cgk, 0
   br i1 %.not70.us.i, label %.loopexit.us.i, label %bytestream2_seek_p.exit.us.i1021, !llvm.loop !129
 
 bb.hi:                                            ; preds = %bb.he
-  %i.cgl = mul i32 %i.cdf, %i.cfv
+  %i.cgl = mul i32 %6, %i.cfv
   %i.cgm = add i32 %i.cgl, %.060154.us.i
   br label %.loopexit.us.i
 
@@ -1202,7 +1204,7 @@ bytestream2_seek_p.exit89.us.i.preheader:         ; preds = %bytestream2_get_be1
 vector.ph:                                        ; preds = %bytestream2_seek_p.exit89.us.i.preheader
   %n.vec = and i32 %.0.i80.us.i, 248              ; 3 uses
   %i.cgx = and i32 %.0.i80.us.i, 7
-  %i.cgy = mul i32 %n.vec, %i.cdf
+  %i.cgy = mul i32 %n.vec, %6
   %i.cgz = add i32 %.060154.us.i, %i.cgy          ; 2 uses
   %broadcast.splatinsert2020 = insertelement <8 x i32> poison, i32 %.060154.us.i, i64 0
   %broadcast.splat2021 = shufflevector <8 x i32> %broadcast.splatinsert2020, <8 x i32> poison, <8 x i32> zeroinitializer
@@ -1212,9 +1214,9 @@ vector.ph:                                        ; preds = %bytestream2_seek_p.
 vector.body:                                      ; preds = %pred.store.continue2039, %vector.ph
   %index = phi i32 [ 0, %vector.ph ], [ %index.next, %pred.store.continue2039 ] ; 2 uses
   %vec.ind = phi <8 x i32> [ %induction, %vector.ph ], [ %vec.ind.next, %pred.store.continue2039 ] ; 2 uses
-  %i.cha = mul i32 %index, %i.cdf
+  %i.cha = mul i32 %index, %6
   %i.chb = add i32 %.060154.us.i, %i.cha          ; 6 uses
-  %i.chc = add i32 %i.chb, %i.cdf                 ; 2 uses
+  %i.chc = add i32 %i.chb, %6                     ; 2 uses
   %i.chd = add i32 %i.chb, %i.cec                 ; 2 uses
   %i.che = add i32 %i.chb, %i.ced                 ; 2 uses
   %i.chf = icmp sge <8 x i32> %broadcast.splat, %vec.ind
@@ -1361,7 +1363,7 @@ bb.hl:                                            ; preds = %bytestream2_seek_p.
   br label %bytestream2_put_be16.exit91.us.i
 
 bytestream2_put_be16.exit91.us.i:                 ; preds = %bb.hl, %bytestream2_seek_p.exit89.us.i
-  %i.cjp = add i32 %.161149.us.i, %i.cdf          ; 2 uses
+  %i.cjp = add i32 %.161149.us.i, %6              ; 2 uses
   %i.cjq = add nsw i32 %.059150.us.i, -1          ; 2 uses
   %.not71.us.i = icmp eq i32 %i.cjq, 0
   br i1 %.not71.us.i, label %.loopexit.us.i, label %bytestream2_seek_p.exit89.us.i, !llvm.loop !131
@@ -1764,7 +1766,7 @@ define internal fastcc void @decode_long_vertical_delta(ptr nofree noundef write
 bb.a:
   %i.a = add i32 %3, 31                           ; 2 uses
   %i.b = ashr i32 %i.a, 5                         ; 4 uses
-  %i.c = add nsw i32 %3, 15
+  %i.c = add i32 %3, 15
   %i.d = sdiv i32 %i.c, 16
   %i.e = shl nsw i32 %i.d, 1                      ; 2 uses
   %i.f = mul i32 %i.e, %4                         ; 21 uses

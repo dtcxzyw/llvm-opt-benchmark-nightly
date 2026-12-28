@@ -205,7 +205,8 @@ bb.ih:                                            ; preds = %bb.ig
   %i.acg = phi i32 [ 3, %bb.ie ], [ 3, %bb.hn ], [ 3, %bb.id ], [ 3, %bb.ig ], [ %.pre565, %bb.ia ], [ 3, %bb.ib ], [ 3, %bb.hp ], [ 3, %bb.hm ], [ %.pre562, %bb.gq ], [ %.pre563, %bb.hl ], [ 3, %bb.ic ], [ %.pre562, %bb.gr ], [ 3, %bb.gs ], [ 3, %bb.gt ], [ 3, %bb.gu ], [ 3, %bb.gv ], [ 2, %bb.hi ], [ 2, %bb.hh ], [ 2, %bb.hg ], [ 2, %bb.hf ], [ %.pre562, %bb.he ], [ 3, %bb.hr ], [ 3, %bb.ho ], [ %.pre564, %bb.hu ], [ 3, %bb.hy ], [ 3, %bb.hx ], [ 3, %bb.hw ], [ 3, %bb.hv ], [ %i.ua, %bb.fg ] ; 3 uses
   %i.ach = getelementptr inbounds nuw i8, ptr %0, i64 728 ; 4 uses
   %i.aci = getelementptr inbounds nuw i8, ptr %0, i64 424
-  %i.acj = load i32, ptr %i.lz, align 4, !tbaa !74 ; 7 uses
+  %i.acj = load i32, ptr %i.lz, align 4, !tbaa !74
+  %12 = freeze i32 %i.acj                         ; 7 uses
   %i.ack = load i32, ptr %i.ma, align 8, !tbaa !75
   %i.acl = load i32, ptr %i.mw, align 4, !tbaa !76
   %i.acm = load i32, ptr %i.mx, align 8, !tbaa !77
@@ -282,7 +283,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #12
   store ptr %.sroa.01425.0.i, ptr %i.g, align 8, !tbaa !110
   %i.adr = mul nsw i32 %i.acq, %i.ack
-  %i.ads = mul nsw i32 %i.acj, %i.ty
+  %i.ads = mul nsw i32 %12, %i.ty
   %i.adt = sub i32 %i.adr, %i.ads
   %i.adu = icmp sgt i32 %i.acg, 0
   %i.adv = icmp sgt i32 %i.ty, 0
@@ -295,10 +296,10 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   %min.iters.check1147 = icmp ult i32 %i.ty, 32
   %i.adx = and i64 %i.adw, 28
   %n.vec = and i64 %i.adw, 2147483616             ; 5 uses
-  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %i.acj, i64 0
+  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %12, i64 0
   %broadcast.splat = shufflevector <8 x i32> %broadcast.splatinsert, <8 x i32> poison, <8 x i32> zeroinitializer ; 2 uses
   %i.ady = trunc nuw nsw i64 %n.vec to i32
-  %i.adz = mul i32 %i.acj, %i.ady
+  %i.adz = mul i32 %12, %i.ady
   %i.aea = shl <8 x i32> %broadcast.splat, splat (i32 3) ; 5 uses
   %broadcast.splatinsert1148 = insertelement <8 x i32> poison, i32 %i.acr, i64 0
   %broadcast.splat1149 = shufflevector <8 x i32> %broadcast.splatinsert1148, <8 x i32> poison, <8 x i32> zeroinitializer ; 4 uses
@@ -310,13 +311,13 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   %min.epilog.iters.check = icmp eq i64 %i.adx, 0
   %n.vec1152 = and i64 %i.adw, 2147483644         ; 4 uses
   %i.aec = trunc nuw nsw i64 %n.vec1152 to i32
-  %i.aed = mul i32 %i.acj, %i.aec
+  %i.aed = mul i32 %12, %i.aec
   %broadcast.splatinsert1153 = insertelement <4 x i32> poison, i32 %i.acr, i64 0
   %broadcast.splat1154 = shufflevector <4 x i32> %broadcast.splatinsert1153, <4 x i32> poison, <4 x i32> zeroinitializer
-  %broadcast.splatinsert1157 = insertelement <4 x i32> poison, i32 %i.acj, i64 0
+  %broadcast.splatinsert1157 = insertelement <4 x i32> poison, i32 %12, i64 0
   %broadcast.splat1158 = shufflevector <4 x i32> %broadcast.splatinsert1157, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.aee = mul nsw <4 x i32> %broadcast.splat1158, <i32 0, i32 1, i32 2, i32 3>
-  %i.aef = shl nsw i32 %i.acj, 2
+  %i.aef = shl nsw i32 %12, 2
   %broadcast.splatinsert1160 = insertelement <4 x i32> poison, i32 %i.aef, i64 0
   %broadcast.splat1161 = shufflevector <4 x i32> %broadcast.splatinsert1160, <4 x i32> poison, <4 x i32> zeroinitializer
   %cmp.n1166 = icmp eq i64 %n.vec1152, %i.adw
@@ -449,7 +450,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.afq = getelementptr inbounds [4 x i8], ptr %.sroa.01425.0.i, i64 %indvars.iv.i
   store i32 %i.afp, ptr %i.afq, align 4, !tbaa !40
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %i.afr = add nsw i32 %.16401736.i, %i.acj       ; 2 uses
+  %i.afr = add nsw i32 %.16401736.i, %12          ; 2 uses
   %lftr.wideiv.i = trunc i64 %indvars.iv.next.i to i32
   %exitcond.not.i = icmp eq i32 %i.aeh, %lftr.wideiv.i
   br i1 %exitcond.not.i, label %._crit_edge.i, label %vec.epilog.scalar.ph, !llvm.loop !332
@@ -852,7 +853,8 @@ bb.av:                                            ; preds = %bb.aq, %bb.ap, %bb.
   %i.ia = call i32 @__kmpc_global_thread_num(ptr nonnull @2) ; 3 uses
   %i.ib = load i32, ptr %i.by, align 4, !tbaa !69 ; 11 uses
   %i.ic = load i32, ptr %i.ca, align 8, !tbaa !70 ; 7 uses
-  %i.id = load i32, ptr %i.bx, align 4, !tbaa !74 ; 10 uses
+  %i.id = load i32, ptr %i.bx, align 4, !tbaa !74
+  %13 = freeze i32 %i.id                          ; 10 uses
   %i.ie = load i32, ptr %i.bz, align 8, !tbaa !75 ; 4 uses
   %i.if = load i32, ptr %i.cb, align 4, !tbaa !76 ; 4 uses
   %i.ig = load i32, ptr %i.cc, align 8, !tbaa !77 ; 4 uses
@@ -868,7 +870,7 @@ bb.aw:                                            ; preds = %bb.av
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
   store i32 %i.ib, ptr %i.j, align 4, !tbaa !40
   store i32 %i.ic, ptr %i.k, align 4, !tbaa !40
-  store i32 %i.id, ptr %i.l, align 4, !tbaa !40
+  store i32 %13, ptr %i.l, align 4, !tbaa !40
   store i32 %i.ie, ptr %i.m, align 4, !tbaa !40
   store i32 %i.if, ptr %i.n, align 4, !tbaa !40
   store i32 %i.ig, ptr %i.o, align 4, !tbaa !40
@@ -1145,7 +1147,7 @@ bb.bs:                                            ; preds = %bb.av
   br i1 %.not.i211, label %bb.bu, label %bb.bt
 
 bb.bt:                                            ; preds = %.noexc212
-  invoke void @_ZN4ncnn28convolution_packed_int8_avx2ERKNS_3MatERS0_S2_iiiiiiRKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(72) %8, ptr noundef nonnull align 8 dereferenceable(72) %9, ptr noundef nonnull align 8 dereferenceable(72) %i.lm, i32 noundef %i.ib, i32 noundef %i.ic, i32 noundef %i.id, i32 noundef %i.ie, i32 noundef %i.if, i32 noundef %i.ig, ptr noundef nonnull align 8 dereferenceable(64) %3)
+  invoke void @_ZN4ncnn28convolution_packed_int8_avx2ERKNS_3MatERS0_S2_iiiiiiRKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(72) %8, ptr noundef nonnull align 8 dereferenceable(72) %9, ptr noundef nonnull align 8 dereferenceable(72) %i.lm, i32 noundef %i.ib, i32 noundef %i.ic, i32 noundef %13, i32 noundef %i.ie, i32 noundef %i.if, i32 noundef %i.ig, ptr noundef nonnull align 8 dereferenceable(64) %3)
           to label %.thread218 unwind label %bb.au
 
 bb.bu:                                            ; preds = %.noexc212
@@ -1157,7 +1159,7 @@ bb.bu:                                            ; preds = %.noexc212
   br i1 %.not1179.i, label %bb.bw, label %bb.bv
 
 bb.bv:                                            ; preds = %.noexc214
-  invoke void @_ZN4ncnn27convolution_packed_int8_xopERKNS_3MatERS0_S2_iiiiiiRKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(72) %8, ptr noundef nonnull align 8 dereferenceable(72) %9, ptr noundef nonnull align 8 dereferenceable(72) %i.lm, i32 noundef %i.ib, i32 noundef %i.ic, i32 noundef %i.id, i32 noundef %i.ie, i32 noundef %i.if, i32 noundef %i.ig, ptr noundef nonnull align 8 dereferenceable(64) %3)
+  invoke void @_ZN4ncnn27convolution_packed_int8_xopERKNS_3MatERS0_S2_iiiiiiRKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(72) %8, ptr noundef nonnull align 8 dereferenceable(72) %9, ptr noundef nonnull align 8 dereferenceable(72) %i.lm, i32 noundef %i.ib, i32 noundef %i.ic, i32 noundef %13, i32 noundef %i.ie, i32 noundef %i.if, i32 noundef %i.ig, ptr noundef nonnull align 8 dereferenceable(64) %3)
           to label %.thread218 unwind label %bb.au
 
 bb.bw:                                            ; preds = %.noexc214
@@ -1221,7 +1223,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #12
   store ptr %.sroa.02736.0.i, ptr %i.g, align 8, !tbaa !110
   %i.mk = mul nsw i32 %i.lp, %i.ie
-  %i.ml = mul nsw i32 %i.id, %i.ib
+  %i.ml = mul nsw i32 %13, %i.ib
   %i.mm = sub i32 %i.mk, %i.ml
   %i.mn = icmp sgt i32 %i.ic, 0
   %i.mo = icmp sgt i32 %i.ib, 0
@@ -1234,10 +1236,10 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   %min.iters.check752 = icmp ult i32 %i.ib, 32
   %i.mq = and i64 %i.mp, 28
   %n.vec = and i64 %i.mp, 2147483616              ; 5 uses
-  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %i.id, i64 0
+  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %13, i64 0
   %broadcast.splat = shufflevector <8 x i32> %broadcast.splatinsert, <8 x i32> poison, <8 x i32> zeroinitializer ; 2 uses
   %i.mr = trunc nuw nsw i64 %n.vec to i32
-  %i.ms = mul i32 %i.id, %i.mr
+  %i.ms = mul i32 %13, %i.mr
   %i.mt = shl <8 x i32> %broadcast.splat, splat (i32 3) ; 5 uses
   %broadcast.splatinsert753 = insertelement <8 x i32> poison, i32 %i.lq, i64 0
   %broadcast.splat754 = shufflevector <8 x i32> %broadcast.splatinsert753, <8 x i32> poison, <8 x i32> zeroinitializer ; 4 uses
@@ -1249,13 +1251,13 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   %min.epilog.iters.check = icmp eq i64 %i.mq, 0
   %n.vec757 = and i64 %i.mp, 2147483644           ; 4 uses
   %i.mv = trunc nuw nsw i64 %n.vec757 to i32
-  %i.mw = mul i32 %i.id, %i.mv
+  %i.mw = mul i32 %13, %i.mv
   %broadcast.splatinsert758 = insertelement <4 x i32> poison, i32 %i.lq, i64 0
   %broadcast.splat759 = shufflevector <4 x i32> %broadcast.splatinsert758, <4 x i32> poison, <4 x i32> zeroinitializer
-  %broadcast.splatinsert762 = insertelement <4 x i32> poison, i32 %i.id, i64 0
+  %broadcast.splatinsert762 = insertelement <4 x i32> poison, i32 %13, i64 0
   %broadcast.splat763 = shufflevector <4 x i32> %broadcast.splatinsert762, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.mx = mul nsw <4 x i32> %broadcast.splat763, <i32 0, i32 1, i32 2, i32 3>
-  %i.my = shl nsw i32 %i.id, 2
+  %i.my = shl nsw i32 %13, 2
   %broadcast.splatinsert765 = insertelement <4 x i32> poison, i32 %i.my, i64 0
   %broadcast.splat766 = shufflevector <4 x i32> %broadcast.splatinsert765, <4 x i32> poison, <4 x i32> zeroinitializer
   %cmp.n771 = icmp eq i64 %n.vec757, %i.mp
@@ -1381,7 +1383,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.oe = getelementptr inbounds [4 x i8], ptr %.sroa.02736.0.i, i64 %indvars.iv.i
   store i32 %i.od, ptr %i.oe, align 4, !tbaa !40
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %i.of = add nsw i32 %.110822861.i, %i.id        ; 2 uses
+  %i.of = add nsw i32 %.110822861.i, %13          ; 2 uses
   %lftr.wideiv.i = trunc i64 %indvars.iv.next.i to i32
   %exitcond.not.i = icmp eq i32 %i.na, %lftr.wideiv.i
   br i1 %exitcond.not.i, label %._crit_edge.i, label %vec.epilog.scalar.ph, !llvm.loop !801
@@ -1784,7 +1786,8 @@ bb.fk:                                            ; preds = %bb.fc, %bb.fb, %bb.
 bb.fl:                                            ; preds = %bb.ed
   %i.vp = getelementptr inbounds nuw i8, ptr %0, i64 728 ; 4 uses
   %i.vq = getelementptr inbounds nuw i8, ptr %0, i64 424
-  %i.vr = load i32, ptr %i.jq, align 4, !tbaa !74 ; 7 uses
+  %i.vr = load i32, ptr %i.jq, align 4, !tbaa !74
+  %11 = freeze i32 %i.vr                          ; 7 uses
   %i.vs = load i32, ptr %i.js, align 8, !tbaa !75
   %i.vt = load i32, ptr %i.kk, align 4, !tbaa !76
   %i.vu = load i32, ptr %i.kl, align 8, !tbaa !77
@@ -1861,7 +1864,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #12
   store ptr %.sroa.01495.0.i, ptr %i.g, align 8, !tbaa !110
   %i.wz = mul nsw i32 %i.vy, %i.vs
-  %i.xa = mul nsw i32 %i.vr, %i.qy
+  %i.xa = mul nsw i32 %11, %i.qy
   %i.xb = sub i32 %i.wz, %i.xa
   %i.xc = icmp sgt i32 %.pre402, 0
   %i.xd = icmp sgt i32 %i.qy, 0
@@ -1874,10 +1877,10 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   %min.iters.check644 = icmp ult i32 %i.qy, 32
   %i.xf = and i64 %i.xe, 28
   %n.vec = and i64 %i.xe, 2147483616              ; 5 uses
-  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %i.vr, i64 0
+  %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %11, i64 0
   %broadcast.splat = shufflevector <8 x i32> %broadcast.splatinsert, <8 x i32> poison, <8 x i32> zeroinitializer ; 2 uses
   %i.xg = trunc nuw nsw i64 %n.vec to i32
-  %i.xh = mul i32 %i.vr, %i.xg
+  %i.xh = mul i32 %11, %i.xg
   %i.xi = shl <8 x i32> %broadcast.splat, splat (i32 3) ; 5 uses
   %broadcast.splatinsert645 = insertelement <8 x i32> poison, i32 %i.vz, i64 0
   %broadcast.splat646 = shufflevector <8 x i32> %broadcast.splatinsert645, <8 x i32> poison, <8 x i32> zeroinitializer ; 4 uses
@@ -1889,13 +1892,13 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit.i:             ; preds = %_ZSt6fill_nIPimiET_
   %min.epilog.iters.check = icmp eq i64 %i.xf, 0
   %n.vec649 = and i64 %i.xe, 2147483644           ; 4 uses
   %i.xk = trunc nuw nsw i64 %n.vec649 to i32
-  %i.xl = mul i32 %i.vr, %i.xk
+  %i.xl = mul i32 %11, %i.xk
   %broadcast.splatinsert650 = insertelement <4 x i32> poison, i32 %i.vz, i64 0
   %broadcast.splat651 = shufflevector <4 x i32> %broadcast.splatinsert650, <4 x i32> poison, <4 x i32> zeroinitializer
-  %broadcast.splatinsert654 = insertelement <4 x i32> poison, i32 %i.vr, i64 0
+  %broadcast.splatinsert654 = insertelement <4 x i32> poison, i32 %11, i64 0
   %broadcast.splat655 = shufflevector <4 x i32> %broadcast.splatinsert654, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.xm = mul nsw <4 x i32> %broadcast.splat655, <i32 0, i32 1, i32 2, i32 3>
-  %i.xn = shl nsw i32 %i.vr, 2
+  %i.xn = shl nsw i32 %11, 2
   %broadcast.splatinsert657 = insertelement <4 x i32> poison, i32 %i.xn, i64 0
   %broadcast.splat658 = shufflevector <4 x i32> %broadcast.splatinsert657, <4 x i32> poison, <4 x i32> zeroinitializer
   %cmp.n663 = icmp eq i64 %n.vec649, %i.xe
@@ -2028,7 +2031,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.yy = getelementptr inbounds [4 x i8], ptr %.sroa.01495.0.i, i64 %indvars.iv.i
   store i32 %i.yx, ptr %i.yy, align 4, !tbaa !40
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %i.yz = add nsw i32 %.16401806.i, %i.vr         ; 2 uses
+  %i.yz = add nsw i32 %.16401806.i, %11           ; 2 uses
   %lftr.wideiv.i = trunc i64 %indvars.iv.next.i to i32
   %exitcond.not.i = icmp eq i32 %i.xp, %lftr.wideiv.i
   br i1 %exitcond.not.i, label %._crit_edge.i, label %vec.epilog.scalar.ph, !llvm.loop !927

@@ -205,7 +205,8 @@ _ZNSt6vectorISt4pairIiiESaIS1_EED2Ev.exit:        ; preds = %bb.ao, %_ZNSt6vecto
   %.pre389 = phi ptr [ %.pre389.pre, %bb.ao ], [ %.sroa.0336.0, %_ZNSt6vectorISt4pairIiiESaIS1_EEC2EmRKS2_.exit ] ; 4 uses
   %i.kd = load i32, ptr %i.aj, align 8, !tbaa !64 ; 2 uses
   %i.ke = load i32, ptr %i.ad, align 4, !tbaa !170 ; 4 uses
-  %i.kf = sdiv i32 %i.kd, %i.ke                   ; 3 uses
+  %i.kf = sdiv i32 %i.kd, %i.ke
+  %14 = freeze i32 %i.kf                          ; 3 uses
   %i.kg = add i32 %i.ke, -1                       ; 2 uses
   %i.kh = icmp sgt i32 %i.ke, 1
   br i1 %i.kh, label %.lr.ph368, label %._crit_edge369
@@ -217,10 +218,10 @@ _ZNSt6vectorISt4pairIiiESaIS1_EED2Ev.exit:        ; preds = %bb.ao, %_ZNSt6vecto
 
 vector.ph488:                                     ; preds = %.lr.ph368
   %n.vec489 = and i64 %wide.trip.count, 2147483644 ; 4 uses
-  %broadcast.splatinsert = insertelement <2 x i32> poison, i32 %i.kf, i64 0
+  %broadcast.splatinsert = insertelement <2 x i32> poison, i32 %14, i64 0
   %broadcast.splat = shufflevector <2 x i32> %broadcast.splatinsert, <2 x i32> poison, <2 x i32> zeroinitializer ; 4 uses
   %i.ki = trunc nuw nsw i64 %n.vec489 to i32
-  %i.kj = mul i32 %i.kf, %i.ki                    ; 2 uses
+  %i.kj = mul i32 %14, %i.ki                      ; 2 uses
   %i.kk = shl <2 x i32> %broadcast.splat, splat (i32 1) ; 2 uses
   %i.kl = mul nuw nsw <2 x i32> %broadcast.splat, <i32 0, i32 1>
   br label %vector.body490
@@ -255,7 +256,7 @@ scalar.ph486.preheader:                           ; preds = %.lr.ph368, %middle.
 scalar.ph486:                                     ; preds = %scalar.ph486.preheader, %scalar.ph486
   %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph486 ], [ %indvars.iv.ph, %scalar.ph486.preheader ] ; 2 uses
   %.0358366 = phi i32 [ %i.ks, %scalar.ph486 ], [ %.0358366.ph, %scalar.ph486.preheader ] ; 2 uses
-  %i.ks = add nsw i32 %.0358366, %i.kf            ; 3 uses
+  %i.ks = add nsw i32 %.0358366, %14              ; 3 uses
   %i.kt = getelementptr inbounds nuw [8 x i8], ptr %.pre389, i64 %indvars.iv ; 2 uses
   store i32 %.0358366, ptr %i.kt, align 4, !tbaa !80
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kt, i64 4

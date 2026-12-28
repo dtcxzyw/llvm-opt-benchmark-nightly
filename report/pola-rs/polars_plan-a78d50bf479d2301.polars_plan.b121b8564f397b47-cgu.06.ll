@@ -204,7 +204,8 @@ _RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VecmE7reserveCsfcROwRM8ZtH_11polars_plan
   %i.m = icmp ugt i64 %.sroa.55.0.copyload.i, 4294967294, !dbg !111830
   %i.n = trunc nuw i64 %.sroa.55.0.copyload.i to i32, !dbg !111830
   %i.o = add i32 %i.n, 1, !dbg !111830
-  %.sroa.0.0.i.i.i.i.i.i = select i1 %i.m, i32 -1, i32 %i.o, !dbg !111830 ; 3 uses
+  %.sroa.0.0.i.i.i.i.i.i = select i1 %i.m, i32 -1, i32 %i.o, !dbg !111830
+  %2 = freeze i32 %.sroa.0.0.i.i.i.i.i.i          ; 3 uses
   %.not.i.i.i.i.i.i = icmp eq i32 %.val.i, 0, !dbg !111831
   br i1 %.not.i.i.i.i.i.i, label %_RNvXs_NtNtCsgZ49sUHp3tW_5alloc3vec21spec_from_iter_nestedINtB6_3VecmEINtB4_18SpecFromIterNestedmINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters7step_by6StepByINtNtNtB1F_3ops5range5RangemEEE9from_iterCsfcROwRM8ZtH_11polars_plan.exit, label %.lr.ph.i.i.i.i.i.preheader.i, !dbg !111832
 
@@ -215,10 +216,10 @@ _RNvMs_NtCsgZ49sUHp3tW_5alloc3vecINtB4_3VecmE7reserveCsfcROwRM8ZtH_11polars_plan
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.i.preheader.i
   %n.vec = and i64 %i.c, 4294967288               ; 4 uses
-  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %.sroa.0.0.i.i.i.i.i.i, i64 0
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %2, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %i.p = trunc nuw i64 %n.vec to i32
-  %i.q = mul i32 %.sroa.0.0.i.i.i.i.i.i, %i.p
+  %i.q = mul i32 %2, %i.p
   %i.r = add i32 %.sroa.04.0.copyload.i, %i.q
   %i.s = shl <4 x i32> %broadcast.splat, splat (i32 2) ; 3 uses
   %broadcast.splatinsert1 = insertelement <4 x i32> poison, i32 %.sroa.04.0.copyload.i, i64 0
@@ -256,7 +257,7 @@ middle.block:                                     ; preds = %vector.body
   %i.y = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %i.x, !dbg !111834
   store i32 %.sroa.02.015.i.i.i.i.i.i, ptr %i.y, align 4, !dbg !111835, !noalias !111815
   %i.z = add nuw nsw i64 %i.x, 1, !dbg !111836    ; 2 uses
-  %i.aa = add i32 %.sroa.02.015.i.i.i.i.i.i, %.sroa.0.0.i.i.i.i.i.i, !dbg !111837
+  %i.aa = add i32 %.sroa.02.015.i.i.i.i.i.i, %2, !dbg !111837
   %exitcond.i = icmp eq i64 %i.z, %i.c, !dbg !111831
   br i1 %exitcond.i, label %_RNvXs_NtNtCsgZ49sUHp3tW_5alloc3vec21spec_from_iter_nestedINtB6_3VecmEINtB4_18SpecFromIterNestedmINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters7step_by6StepByINtNtNtB1F_3ops5range5RangemEEE9from_iterCsfcROwRM8ZtH_11polars_plan.exit, label %.lr.ph.i.i.i.i.i.i, !dbg !111832, !llvm.loop !111809
 

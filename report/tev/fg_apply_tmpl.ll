@@ -205,7 +205,8 @@ iter.check:                                       ; preds = %.lr.ph104.us.us.pre
   %i.bf = getelementptr inbounds i8, ptr %3, i64 %i.bc
   %i.bg = load i8, ptr %i.bf, align 1, !tbaa !36  ; 4 uses
   %i.bh = zext i8 %i.bg to i32
-  %i.bi = sub nsw i32 %i.be, %i.bh                ; 7 uses
+  %i.bi = sub nsw i32 %i.be, %i.bh
+  %4 = freeze i32 %i.bi                           ; 7 uses
   %invariant.gep = getelementptr i8, ptr %3, i64 %i.bc ; 3 uses
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
 
@@ -213,15 +214,15 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check140, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.bj = mul i32 %i.bi, %i.an
+  %i.bj = mul i32 %4, %i.an
   %i.bk = add i32 %i.ag, %i.bj                    ; 2 uses
   %broadcast.splatinsert = insertelement <16 x i8> poison, i8 %i.bg, i64 0
   %broadcast.splat = shufflevector <16 x i8> %broadcast.splatinsert, <16 x i8> poison, <16 x i32> zeroinitializer
-  %broadcast.splatinsert143 = insertelement <16 x i32> poison, i32 %i.bi, i64 0
+  %broadcast.splatinsert143 = insertelement <16 x i32> poison, i32 %4, i64 0
   %broadcast.splat144 = shufflevector <16 x i32> %broadcast.splatinsert143, <16 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
   %i.bl = mul nsw <16 x i32> %broadcast.splat144, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
   %induction = add nsw <16 x i32> %broadcast.splat146, %i.bl
-  %i.bm = shl nsw i32 %i.bi, 4
+  %i.bm = shl nsw i32 %4, 4
   %broadcast.splatinsert147 = insertelement <16 x i32> poison, i32 %i.bm, i64 0
   %broadcast.splat148 = shufflevector <16 x i32> %broadcast.splatinsert147, <16 x i32> poison, <16 x i32> zeroinitializer
   br label %vector.body
@@ -250,17 +251,17 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.resume.val = phi i32 [ %i.bk, %vec.epilog.iter.check ], [ %i.ag, %vector.main.loop.iter.check ]
-  %i.bu = mul i32 %i.bi, %i.ap
+  %i.bu = mul i32 %4, %i.ap
   %i.bv = add i32 %i.ag, %i.bu
   %broadcast.splatinsert150 = insertelement <4 x i8> poison, i8 %i.bg, i64 0
   %broadcast.splat151 = shufflevector <4 x i8> %broadcast.splatinsert150, <4 x i8> poison, <4 x i32> zeroinitializer
-  %broadcast.splatinsert152 = insertelement <4 x i32> poison, i32 %i.bi, i64 0
+  %broadcast.splatinsert152 = insertelement <4 x i32> poison, i32 %4, i64 0
   %broadcast.splat153 = shufflevector <4 x i32> %broadcast.splatinsert152, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert156 = insertelement <4 x i32> poison, i32 %bc.resume.val, i64 0
   %broadcast.splat157 = shufflevector <4 x i32> %broadcast.splatinsert156, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.bw = mul nsw <4 x i32> %broadcast.splat153, <i32 0, i32 1, i32 2, i32 3>
   %induction158 = add nsw <4 x i32> %broadcast.splat157, %i.bw
-  %i.bx = shl nsw i32 %i.bi, 2
+  %i.bx = shl nsw i32 %4, 2
   %broadcast.splatinsert159 = insertelement <4 x i32> poison, i32 %i.bx, i64 0
   %broadcast.splat160 = shufflevector <4 x i32> %broadcast.splatinsert159, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body
@@ -291,7 +292,7 @@ vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.ep
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.preheader, %vec.epilog.scalar.ph
   %indvars.iv121 = phi i64 [ %indvars.iv.next122, %vec.epilog.scalar.ph ], [ %indvars.iv121.ph, %vec.epilog.scalar.ph.preheader ] ; 2 uses
   %.0102.us.us = phi i32 [ %i.cf, %vec.epilog.scalar.ph ], [ %.0102.us.us.ph, %vec.epilog.scalar.ph.preheader ]
-  %i.cf = add nsw i32 %.0102.us.us, %i.bi         ; 2 uses
+  %i.cf = add nsw i32 %.0102.us.us, %4            ; 2 uses
   %i.cg = ashr i32 %i.cf, %i.b
   %i.ch = trunc i32 %i.cg to i8
   %i.ci = add i8 %i.bg, %i.ch
