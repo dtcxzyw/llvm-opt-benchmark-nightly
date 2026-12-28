@@ -181,9 +181,13 @@ initInterpolationObject.exit.i:                   ; preds = %.lr.ph.preheader.i.
   %i.ce = getelementptr i8, ptr %i.cb, i64 8
   store double %i.cd, ptr %i.ce, align 8, !tbaa !37
   store ptr %i.bm, ptr %i.ac, align 8, !tbaa !47
-  %i.cf = load i32, ptr %i.o, align 4, !tbaa !7   ; 2 uses
+  %i.cf = load i32, ptr %i.o, align 4, !tbaa !7   ; 3 uses
   %i.cg = icmp sgt i32 %i.cf, 0
-  br i1 %i.cg, label %.lr.ph65.i, label %._crit_edge66.i
+  br i1 %i.cg, label %.lr.ph65.i, label %initInterpolationObject.exit.i.._crit_edge66.i_crit_edge
+
+initInterpolationObject.exit.i.._crit_edge66.i_crit_edge: ; preds = %initInterpolationObject.exit.i
+  %.pre42 = sext i32 %i.cf to i64
+  br label %._crit_edge66.i
 
 .lr.ph.i:                                         ; preds = %bb.g, %.lr.ph.i
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i ], [ 0, %bb.g ] ; 2 uses
@@ -195,8 +199,9 @@ initInterpolationObject.exit.i:                   ; preds = %.lr.ph.preheader.i.
   %i.cl = icmp slt i64 %indvars.iv.next.i, %i.ck
   br i1 %i.cl, label %.lr.ph.i, label %._crit_edge.i
 
-._crit_edge66.i:                                  ; preds = %.lr.ph65.i, %initInterpolationObject.exit.i
-  %i.cm = phi i32 [ %i.cf, %initInterpolationObject.exit.i ], [ %i.dg, %.lr.ph65.i ] ; 5 uses
+._crit_edge66.i:                                  ; preds = %.lr.ph65.i, %initInterpolationObject.exit.i.._crit_edge66.i_crit_edge
+  %.pre-phi43 = phi i64 [ %.pre42, %initInterpolationObject.exit.i.._crit_edge66.i_crit_edge ], [ %i.dh, %.lr.ph65.i ]
+  %i.cm = phi i32 [ %i.cf, %initInterpolationObject.exit.i.._crit_edge66.i_crit_edge ], [ %i.dg, %.lr.ph65.i ] ; 5 uses
   %i.cn = load double, ptr %i.q, align 8, !tbaa !37 ; 2 uses
   %i.co = call noalias noundef dereferenceable_or_null(32) ptr @malloc(i64 noundef 32) #16 ; 6 uses
   %i.cp = add nsw i32 %i.cm, 3
@@ -220,11 +225,11 @@ initInterpolationObject.exit.i:                   ; preds = %.lr.ph.preheader.i.
   br label %._crit_edge73.i
 
 .lr.ph69.preheader.i:                             ; preds = %._crit_edge66.i
-  %4 = zext nneg i32 %i.cm to i64                 ; 2 uses
-  %i.cz = shl nuw nsw i64 %4, 3
+  %i.cz = shl nuw nsw i64 %.pre-phi43, 3
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.cu, ptr readonly align 8 %i.bj, i64 %i.cz, i1 false), !tbaa !37
   %.pre.i56.i = load double, ptr %i.cu, align 8, !tbaa !37
   store double %.pre.i56.i, ptr %i.cs, align 8, !tbaa !37
+  %4 = zext nneg i32 %i.cm to i64
   %i.da = getelementptr [8 x i8], ptr %i.cu, i64 %4 ; 3 uses
   %i.db = getelementptr i8, ptr %i.da, i64 -8
   %i.dc = load double, ptr %i.db, align 8, !tbaa !37 ; 2 uses
@@ -240,7 +245,7 @@ initInterpolationObject.exit.i:                   ; preds = %.lr.ph.preheader.i.
   %i.df = call i32 (ptr, ptr, ...) @__isoc99_fscanf(ptr noundef nonnull %i.ai, ptr noundef nonnull @.str.16, ptr noundef %i.de) #17 ; 0 uses
   %indvars.iv.next79.i = add nuw nsw i64 %indvars.iv78.i, 1 ; 2 uses
   %i.dg = load i32, ptr %i.o, align 4, !tbaa !7   ; 2 uses
-  %i.dh = sext i32 %i.dg to i64
+  %i.dh = sext i32 %i.dg to i64                   ; 2 uses
   %i.di = icmp slt i64 %indvars.iv.next79.i, %i.dh
   br i1 %i.di, label %.lr.ph65.i, label %._crit_edge66.i
 
@@ -463,12 +468,13 @@ initInterpolationObject.exit.i21:                 ; preds = %.lr.ph.preheader.i.
   %i.gz = getelementptr i8, ptr %i.gw, i64 8
   store double %i.gy, ptr %i.gz, align 8, !tbaa !37
   store ptr %i.gh, ptr %i.ac, align 8, !tbaa !47
-  %i.ha = load i32, ptr %i.h, align 4, !tbaa !7   ; 2 uses
+  %i.ha = load i32, ptr %i.h, align 4, !tbaa !7   ; 3 uses
   %i.hb = icmp sgt i32 %i.ha, 0
   br i1 %i.hb, label %.lr.ph67.i, label %.preheader.thread.i22
 
 .preheader.thread.i22:                            ; preds = %initInterpolationObject.exit.i21
   %.pre100.i = load double, ptr %i.j, align 8, !tbaa !37
+  %.pre = sext i32 %i.ha to i64
   br label %._crit_edge71.i
 
 .lr.ph.i29:                                       ; preds = %bb.k, %.lr.ph.i29
@@ -530,11 +536,12 @@ scalar.ph.preheader:                              ; preds = %.lr.ph70.i, %middle
   %i.ht = call i32 (ptr, ptr, ...) @__isoc99_fscanf(ptr noundef nonnull %i.ff, ptr noundef nonnull @.str.16, ptr noundef %i.hs) #17 ; 0 uses
   %indvars.iv.next81.i = add nuw nsw i64 %indvars.iv80.i, 1 ; 2 uses
   %i.hu = load i32, ptr %i.h, align 4, !tbaa !7   ; 7 uses
-  %i.hv = sext i32 %i.hu to i64
+  %i.hv = sext i32 %i.hu to i64                   ; 4 uses
   %i.hw = icmp slt i64 %indvars.iv.next81.i, %i.hv
   br i1 %i.hw, label %.lr.ph67.i, label %.preheader.i24
 
 ._crit_edge71.i:                                  ; preds = %scalar.ph, %middle.block, %.preheader.i24, %.preheader.thread.i22
+  %.pre-phi = phi i64 [ %.pre, %.preheader.thread.i22 ], [ %i.hv, %.preheader.i24 ], [ %i.hv, %middle.block ], [ %i.hv, %scalar.ph ]
   %.pre101.i = phi double [ %.pre100.i, %.preheader.thread.i22 ], [ %.pre.i, %.preheader.i24 ], [ %.pre.i, %middle.block ], [ %.pre.i, %scalar.ph ]
   %i.hx = phi i32 [ %i.ha, %.preheader.thread.i22 ], [ %i.hu, %.preheader.i24 ], [ %i.hu, %middle.block ], [ %i.hu, %scalar.ph ] ; 5 uses
   %i.hy = getelementptr inbounds nuw i8, ptr %i.ge, i64 8
@@ -566,11 +573,11 @@ initInterpolationObject.exit59.i:                 ; preds = %._crit_edge71.i
   br label %._crit_edge74.i
 
 .lr.ph73.preheader.i:                             ; preds = %._crit_edge71.i
-  %5 = zext nneg i32 %i.hx to i64                 ; 2 uses
-  %i.ip = shl nuw nsw i64 %5, 3
+  %i.ip = shl nuw nsw i64 %.pre-phi, 3
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.ik, ptr nonnull readonly align 8 %i.ge, i64 %i.ip, i1 false), !tbaa !37
   %.pre.i58.i = load double, ptr %i.ik, align 8, !tbaa !37
   store double %.pre.i58.i, ptr %i.ii, align 8, !tbaa !37
+  %5 = zext nneg i32 %i.hx to i64
   %i.iq = getelementptr [8 x i8], ptr %i.ik, i64 %5 ; 3 uses
   %i.ir = getelementptr i8, ptr %i.iq, i64 -8
   %i.is = load double, ptr %i.ir, align 8, !tbaa !37 ; 2 uses

@@ -204,15 +204,15 @@ _ZNSt6vectorIS_IiSaIiEESaIS1_EEC2EmRKS2_.exit.i.i: ; preds = %.noexc48.i.i, %_ZN
   %.0.lcssa.i.i.i.i.i.i.i = phi ptr [ %scevgep.i.i.i.i.i.i.i, %.noexc48.i.i ], [ null, %_ZNSt6vectorIS_IiSaIiEESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i.i ] ; 4 uses
   %i.gz = load i32, ptr %i.fd, align 8, !tbaa !172 ; 7 uses
   %i.ha = icmp sgt i32 %i.gz, 0
+  %11 = sext i32 %i.gz to i64                     ; 4 uses
   br i1 %i.ha, label %.lr.ph.preheader.i.i, label %._crit_edge.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %_ZNSt6vectorIS_IiSaIiEESaIS1_EEC2EmRKS2_.exit.i.i
-  %wide.trip.count.i.i = zext nneg i32 %i.gz to i64 ; 5 uses
   %min.iters.check551 = icmp ult i32 %i.gz, 8
   br i1 %min.iters.check551, label %.lr.ph.i.i.preheader, label %vector.ph552
 
 vector.ph552:                                     ; preds = %.lr.ph.preheader.i.i
-  %n.vec553 = and i64 %wide.trip.count.i.i, 2147483640 ; 3 uses
+  %n.vec553 = and i64 %11, 2147483640             ; 3 uses
   br label %vector.body554
 
 vector.body554:                                   ; preds = %vector.body554, %vector.ph552
@@ -229,20 +229,19 @@ vector.body554:                                   ; preds = %vector.body554, %ve
   br i1 %i.hd, label %middle.block557, label %vector.body554, !llvm.loop !146
 
 middle.block557:                                  ; preds = %vector.body554
-  %cmp.n558 = icmp eq i64 %n.vec553, %wide.trip.count.i.i
-  br i1 %cmp.n558, label %._crit_edge.thread.i.i.a, label %.lr.ph.i.i.preheader
+  %cmp.n558 = icmp eq i64 %n.vec553, %11
+  br i1 %cmp.n558, label %._crit_edge.thread.i.i, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %.lr.ph.preheader.i.i, %middle.block557
   %indvars.iv.i.i.ph = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %n.vec553, %middle.block557 ]
   br label %.lr.ph.i.i
 
 ._crit_edge.i.i:                                  ; preds = %_ZNSt6vectorIS_IiSaIiEESaIS1_EEC2EmRKS2_.exit.i.i
-  %11 = sext i32 %i.gz to i64
   %.not.i.i.i.i109 = icmp eq i32 %i.gz, 0
   br i1 %.not.i.i.i.i109, label %.preheader.i.i, label %._crit_edge.thread.i.i.a
 
-._crit_edge.thread.i.i.a:                         ; preds = %.lr.ph.i.i, %middle.block557, %._crit_edge.i.i
-  %12 = phi i64 [ %11, %._crit_edge.i.i ], [ %wide.trip.count.i.i, %middle.block557 ], [ %wide.trip.count.i.i, %.lr.ph.i.i ] ; 2 uses
+._crit_edge.thread.i.i.a:                         ; preds = %._crit_edge.thread.i.i, %._crit_edge.i.i
+  %12 = phi i64 [ %13, %._crit_edge.thread.i.i ], [ %11, %._crit_edge.i.i ] ; 2 uses
   %.idx195.pn.i.i = shl nsw i64 %12, 2
   %i.he = getelementptr inbounds i8, ptr %.sroa.079.0.i.i, i64 %.idx195.pn.i.i ; 3 uses
   %i.hf = ptrtoint ptr %.sroa.079.0.i.i to i64
@@ -455,8 +454,12 @@ bb.ad:                                            ; preds = %_ZSt25__unguarded_l
   %i.jo = trunc nuw nsw i64 %indvars.iv.i.i to i32
   store i32 %i.jo, ptr %i.jn, align 4, !tbaa !18
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
-  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
-  br i1 %exitcond.not.i.i, label %._crit_edge.thread.i.i.a, label %.lr.ph.i.i, !llvm.loop !150
+  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, %11
+  br i1 %exitcond.not.i.i, label %._crit_edge.thread.i.i, label %.lr.ph.i.i, !llvm.loop !150
+
+._crit_edge.thread.i.i:                           ; preds = %.lr.ph.i.i, %middle.block557
+  %13 = zext nneg i32 %i.gz to i64
+  br label %._crit_edge.thread.i.i.a
 
 _ZSt4sortIPiN5faiss12_GLOBAL__N_112IndirectSortEEvT_S4_T0_.exit.i.i: ; preds = %bb.ad, %_ZSt25__unguarded_linear_insertIPiN9__gnu_cxx5__ops14_Val_comp_iterIN5faiss12_GLOBAL__N_112IndirectSortEEEEvT_T0_.exit.i12.i.i.i.i.i, %.preheader.i.i.i.i.i.i
   %.pr.i = load i32, ptr %i.fd, align 8, !tbaa !172

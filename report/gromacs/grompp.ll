@@ -205,12 +205,12 @@ _ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i:       ; preds = %.noexc176.i, %_ZNSt
 .lr.ph400.i:                                      ; preds = %_ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i
   %i.cgj = lshr i32 %i.cfc, 1                     ; 3 uses
   %i.cgk = sub nuw nsw i32 %i.cfc, %i.cgj         ; 3 uses
-  %i.cgl = add i32 %i.cff, -1                     ; 2 uses
+  %i.cgl = add nsw i32 %i.cff, -1                 ; 2 uses
   %i.cgm = icmp samesign ugt i32 %i.cfc, 1        ; 3 uses
-  %i.cgn = sext i32 %i.cgl to i64                 ; 2 uses
-  %wide.trip.count.i.i735 = zext i32 %i.cgl to i64 ; 8 uses
+  %i.cgn = sext i32 %i.cgl to i64                 ; 5 uses
+  %wide.trip.count.i.i735 = zext nneg i32 %i.cgl to i64 ; 2 uses
   %i.cgo = add i32 %i.cff, -2                     ; 4 uses
-  %i.cgp = zext i32 %i.cgo to i64                 ; 4 uses
+  %i.cgp = zext i32 %i.cgo to i64                 ; 5 uses
   %i.cgq = add nuw nsw i32 %i.cgj, %i.cfc
   %i.cgr = fmul double %i.cge, %i.cge             ; 3 uses
   %i.cgs = fneg double %i.cge                     ; 2 uses
@@ -232,6 +232,7 @@ _ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i:       ; preds = %.noexc176.i, %_ZNSt
   %i.chb = or disjoint i64 %i.cha, 8              ; 2 uses
   %i.chc = shl nuw nsw i64 %i.cgv, 3
   %scevgep3277 = getelementptr i8, ptr %.sroa.0260.0302317.i, i64 %i.chb ; 2 uses
+  %144 = or disjoint i64 %i.cgp, 1                ; 3 uses
   %min.iters.check3064 = icmp slt i32 %i.cff, 4
   %n.vec3066 = and i64 %wide.trip.count409.i, 2147483644 ; 3 uses
   %broadcast.splatinsert3069 = insertelement <4 x i32> poison, i32 %i.cgk, i64 0
@@ -240,7 +241,7 @@ _ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i:       ; preds = %.noexc176.i, %_ZNSt
   %broadcast.splat3072 = shufflevector <4 x i32> %broadcast.splatinsert3071, <4 x i32> poison, <4 x i32> zeroinitializer
   %cmp.n3081 = icmp eq i64 %n.vec3066, %wide.trip.count409.i
   %i.chd = getelementptr i8, ptr %.sroa.0232.0333.i, i64 %i.chb
-  %xtraiter = and i64 %wide.trip.count.i.i735, 7
+  %xtraiter = and i64 %144, 7
   %i.che = icmp ult i32 %i.cgo, 7
   %i.chf = insertelement <2 x double> poison, double %i.cge, i64 0 ; 2 uses
   %i.chg = insertelement <2 x double> <double 6.000000e+00, double poison>, double %i.cge, i64 1 ; 2 uses
@@ -253,9 +254,9 @@ _ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i:       ; preds = %.noexc176.i, %_ZNSt
   %broadcast.splatinsert3043 = insertelement <4 x double> poison, double %i.cge, i64 0
   %broadcast.splat3044 = shufflevector <4 x double> %broadcast.splatinsert3043, <4 x double> poison, <4 x i32> zeroinitializer
   %cmp.n3061 = icmp eq i64 %n.vec3026, %wide.trip.count409.i
-  %xtraiter3504 = and i64 %wide.trip.count.i.i735, 7
+  %xtraiter3504 = and i64 %144, 7
   %i.chh = icmp ult i32 %i.cgo, 7
-  %xtraiter3507 = and i64 %wide.trip.count.i.i735, 7
+  %xtraiter3507 = and i64 %144, 7
   %i.chi = icmp ult i32 %i.cgo, 7
   br label %.lr.ph.i736.preheader
 
@@ -414,7 +415,7 @@ _ZNSt6vectorIdSaIdEED2Ev.exit.i:                  ; preds = %.noexc166.i
   %i.cjx = fdiv double %i.cjw, %i.cjh             ; 2 uses
   %i.cjy = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0270.0289296323.i, i64 %indvars.iv.next.i.i745
   store double %i.cjx, ptr %i.cjy, align 8, !tbaa !355
-  %exitcond.not.i.i746.1 = icmp eq i64 %indvars.iv.next.i.i745.1, %wide.trip.count.i.i735
+  %exitcond.not.i.i746.1 = icmp eq i64 %indvars.iv.next.i.i745.1, %i.cgn
   br i1 %exitcond.not.i.i746.1, label %.lr.ph40.preheader.i.i, label %.lr.ph.i.i743, !llvm.loop !450
 
 .lr.ph40.preheader.i.i:                           ; preds = %.lr.ph.i.i743, %.lr.ph385.i.a
@@ -754,7 +755,7 @@ scalar.ph3023:                                    ; preds = %scalar.ph3023.prehe
   %i.crx = fdiv double %i.crw, %i.crh             ; 2 uses
   %i.cry = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0270.0289296323.i, i64 %indvars.iv.next.i188.i
   store double %i.crx, ptr %i.cry, align 8, !tbaa !355
-  %exitcond.not.i189.i.1 = icmp eq i64 %indvars.iv.next.i188.i.1, %wide.trip.count.i.i735
+  %exitcond.not.i189.i.1 = icmp eq i64 %indvars.iv.next.i188.i.1, %i.cgn
   br i1 %exitcond.not.i189.i.1, label %._crit_edge.thread.i190.i, label %.lr.ph.i186.i, !llvm.loop !450
 
 ._crit_edge.thread.i190.i:                        ; preds = %.lr.ph.i186.i
@@ -913,7 +914,7 @@ _ZL8spline1ddPKdiPdS1_.exit191.loopexit.i:        ; preds = %.lr.ph40.i180.i, %.
   %i.cvi = fdiv double %i.cvh, %i.cus             ; 2 uses
   %i.cvj = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0270.0289296323.i, i64 %indvars.iv.next.i202.i
   store double %i.cvi, ptr %i.cvj, align 8, !tbaa !355
-  %exitcond.not.i203.i.1 = icmp eq i64 %indvars.iv.next.i202.i.1, %wide.trip.count.i.i735
+  %exitcond.not.i203.i.1 = icmp eq i64 %indvars.iv.next.i202.i.1, %i.cgn
   br i1 %exitcond.not.i203.i.1, label %._crit_edge.thread.i204.i, label %.lr.ph.i200.i, !llvm.loop !450
 
 ._crit_edge.thread.i204.i:                        ; preds = %.lr.ph.i200.i

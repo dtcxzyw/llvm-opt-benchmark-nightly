@@ -204,37 +204,38 @@ bb.a:
   %i.e = add nuw nsw i32 %2, 1
   %i.f = uitofp nneg i32 %i.e to double           ; 6 uses
   %i.g = icmp sgt i32 %1, 0
+  %12 = sext i32 %1 to i64                        ; 10 uses
   %wide.trip.count122 = zext nneg i32 %2 to i64   ; 5 uses
-  br i1 %i.g, label %.lr.ph.us.preheader, label %.lr.ph102.split.preheader.a
+  br i1 %i.g, label %.lr.ph102.split.preheader.a, label %.lr.ph102.split.preheader.new.a
 
 .lr.ph102.split.preheader.a:                      ; preds = %.lr.ph102
-  %12 = sext i32 %1 to i64                        ; 5 uses
-  %xtraiter.a = and i64 %wide.trip.count122, 3    ; 3 uses
-  %13 = icmp ult i32 %2, 4
-  br i1 %13, label %.lr.ph102.split.epil.preheader, label %.lr.ph102.split.preheader.new.a
-
-.lr.ph102.split.preheader.new.a:                  ; preds = %.lr.ph102.split.preheader.a
-  %unroll_iter.a = and i64 %wide.trip.count122, 2147483644
-  br label %.lr.ph102.split
-
-.lr.ph.us.preheader:                              ; preds = %.lr.ph102
-  %14 = zext nneg i32 %1 to i64                   ; 3 uses
-  %xtraiter168 = and i64 %14, 3                   ; 3 uses
-  %15 = icmp ult i32 %1, 4
-  %unroll_iter172 = and i64 %14, 2147483644
-  %lcmp.mod170.not = icmp eq i64 %xtraiter168, 0
-  %lcmp.mod171 = icmp ne i64 %xtraiter168, 0
+  %xtraiter168 = and i64 %12, 3
+  %13 = icmp ult i32 %1, 4
+  %xtraiter.a = and i64 %12, 2147483644
+  %14 = and i32 %1, 3
+  %lcmp.mod170.not = icmp eq i32 %14, 0
+  %15 = and i32 %1, 3
+  %lcmp.mod171 = icmp ne i32 %15, 0
   br label %.lr.ph.us
 
-.lr.ph.us:                                        ; preds = %.lr.ph.us.preheader, %._crit_edge.us
-  %indvars.iv119 = phi i64 [ 0, %.lr.ph.us.preheader ], [ %indvars.iv.next120, %._crit_edge.us ] ; 2 uses
+.lr.ph102.split.preheader.new.a:                  ; preds = %.lr.ph102
+  %unroll_iter.a = and i64 %wide.trip.count122, 3 ; 3 uses
+  %16 = icmp ult i32 %2, 4
+  br i1 %16, label %.lr.ph102.split.epil.preheader, label %.lr.ph.us.preheader
+
+.lr.ph.us.preheader:                              ; preds = %.lr.ph102.split.preheader.new.a
+  %unroll_iter172 = and i64 %wide.trip.count122, 2147483644
+  br label %.lr.ph102.split
+
+.lr.ph.us:                                        ; preds = %.lr.ph102.split.preheader.a, %._crit_edge.us
+  %indvars.iv119 = phi i64 [ %indvars.iv.next120, %._crit_edge.us ], [ 0, %.lr.ph102.split.preheader.a ] ; 2 uses
   %indvars.iv.next120 = add nuw nsw i64 %indvars.iv119, 1 ; 3 uses
   %i.h = trunc nuw nsw i64 %indvars.iv.next120 to i32
   %i.i = uitofp nneg i32 %i.h to double
   %i.j = fmul double %i.d, %i.i
   %i.k = fdiv double %i.j, %i.f                   ; 6 uses
-  %i.l = mul nuw nsw i64 %indvars.iv119, %14      ; 6 uses
-  br i1 %15, label %.epil.preheader, label %.lr.ph.us.new
+  %i.l = mul nuw nsw i64 %indvars.iv119, %12      ; 6 uses
+  br i1 %13, label %.epil.preheader, label %.lr.ph.us.new
 
 .lr.ph.us.new:                                    ; preds = %.lr.ph.us, %.lr.ph.us.new
   %indvars.iv114 = phi i64 [ %indvars.iv.next115.3, %.lr.ph.us.new ], [ 0, %.lr.ph.us ] ; 5 uses
@@ -272,7 +273,7 @@ bb.a:
   store double 0.000000e+00, ptr %i.ab, align 8, !tbaa !18
   %indvars.iv.next115.3 = add nuw nsw i64 %indvars.iv114, 4 ; 2 uses
   %niter173.next.3 = add i64 %niter173, 4         ; 2 uses
-  %niter173.ncmp.3 = icmp eq i64 %niter173.next.3, %unroll_iter172
+  %niter173.ncmp.3 = icmp eq i64 %niter173.next.3, %xtraiter.a
   br i1 %niter173.ncmp.3, label %._crit_edge.us.unr-lcssa, label %.lr.ph.us.new, !llvm.loop !103
 
 ._crit_edge.us.unr-lcssa:                         ; preds = %.lr.ph.us.new
@@ -306,9 +307,9 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   %exitcond123.not = icmp eq i64 %indvars.iv.next120, %wide.trip.count122
   br i1 %exitcond123.not, label %.lr.ph107, label %.lr.ph.us, !llvm.loop !105
 
-.lr.ph102.split:                                  ; preds = %.lr.ph102.split, %.lr.ph102.split.preheader.new.a
-  %indvars.iv = phi i64 [ 0, %.lr.ph102.split.preheader.new.a ], [ %indvars.iv.next.3, %.lr.ph102.split ] ; 5 uses
-  %niter = phi i64 [ 0, %.lr.ph102.split.preheader.new.a ], [ %niter.next.3, %.lr.ph102.split ]
+.lr.ph102.split:                                  ; preds = %.lr.ph102.split, %.lr.ph.us.preheader
+  %indvars.iv = phi i64 [ 0, %.lr.ph.us.preheader ], [ %indvars.iv.next.3, %.lr.ph102.split ] ; 5 uses
+  %niter = phi i64 [ 0, %.lr.ph.us.preheader ], [ %niter.next.3, %.lr.ph102.split ]
   %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 2 uses
   %i.ai = trunc nuw nsw i64 %indvars.iv.next to i32
   %i.aj = uitofp nneg i32 %i.ai to double
@@ -350,22 +351,22 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 8
   store double 0.000000e+00, ptr %i.bj, align 8, !tbaa !18
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
-  %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter.a
+  %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter172
   br i1 %niter.ncmp.3, label %.lr.ph107.loopexit166.unr-lcssa, label %.lr.ph102.split, !llvm.loop !106
 
 .lr.ph107.loopexit166.unr-lcssa:                  ; preds = %.lr.ph102.split
-  %lcmp.mod.not = icmp eq i64 %xtraiter.a, 0
+  %lcmp.mod.not = icmp eq i64 %unroll_iter.a, 0
   br i1 %lcmp.mod.not, label %.lr.ph107, label %.lr.ph102.split.epil.preheader
 
-.lr.ph102.split.epil.preheader:                   ; preds = %.lr.ph107.loopexit166.unr-lcssa, %.lr.ph102.split.preheader.a
-  %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph102.split.preheader.a ], [ %indvars.iv.next.3, %.lr.ph107.loopexit166.unr-lcssa ]
-  %lcmp.mod167 = icmp ne i64 %xtraiter.a, 0
+.lr.ph102.split.epil.preheader:                   ; preds = %.lr.ph107.loopexit166.unr-lcssa, %.lr.ph102.split.preheader.new.a
+  %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph102.split.preheader.new.a ], [ %indvars.iv.next.3, %.lr.ph107.loopexit166.unr-lcssa ]
+  %lcmp.mod167 = icmp ne i64 %unroll_iter.a, 0
   tail call void @llvm.assume(i1 %lcmp.mod167)
   br label %.lr.ph102.split.epil
 
 .lr.ph102.split.epil:                             ; preds = %.lr.ph102.split.epil, %.lr.ph102.split.epil.preheader
-  %indvars.iv.epil = phi i64 [ %indvars.iv.epil.init, %.lr.ph102.split.epil.preheader ], [ %indvars.iv.next.epil, %.lr.ph102.split.epil ] ; 2 uses
-  %epil.iter = phi i64 [ 0, %.lr.ph102.split.epil.preheader ], [ %epil.iter.next, %.lr.ph102.split.epil ]
+  %indvars.iv.epil = phi i64 [ %indvars.iv.next.epil, %.lr.ph102.split.epil ], [ %indvars.iv.epil.init, %.lr.ph102.split.epil.preheader ] ; 2 uses
+  %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph102.split.epil ], [ 0, %.lr.ph102.split.epil.preheader ]
   %indvars.iv.next.epil = add nuw nsw i64 %indvars.iv.epil, 1 ; 2 uses
   %i.bk = trunc nuw nsw i64 %indvars.iv.next.epil to i32
   %i.bl = uitofp nneg i32 %i.bk to double
@@ -377,7 +378,7 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
   store double 0.000000e+00, ptr %i.bq, align 8, !tbaa !18
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
-  %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter.a
+  %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %unroll_iter.a
   br i1 %epil.iter.cmp.not, label %.lr.ph107, label %.lr.ph102.split.epil, !llvm.loop !107
 
 .lr.ph107:                                        ; preds = %.lr.ph107.loopexit166.unr-lcssa, %.lr.ph102.split.epil, %._crit_edge.us
@@ -388,36 +389,37 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   %i.bv = tail call double @sqrt(double noundef %i.bu) #13
   %i.bw = fmul double %i.bv, %i.bt                ; 6 uses
   %i.bx = icmp sgt i32 %1, 0
+  %17 = sext i32 %1 to i64                        ; 6 uses
   %wide.trip.count137 = zext nneg i32 %2 to i64
-  br i1 %i.bx, label %.lr.ph.us109.preheader, label %.lr.ph107.split.preheader.a
+  br i1 %i.bx, label %.lr.ph107.split.preheader.a, label %.lr.ph107.split.preheader.new.a
 
 .lr.ph107.split.preheader.a:                      ; preds = %.lr.ph107
-  %16 = sext i32 %1 to i64                        ; 5 uses
-  %xtraiter174.a = and i64 %wide.trip.count122, 3 ; 3 uses
-  %17 = icmp ult i32 %2, 4
-  br i1 %17, label %.lr.ph107.split.epil.preheader, label %.lr.ph107.split.preheader.new.a
-
-.lr.ph107.split.preheader.new.a:                  ; preds = %.lr.ph107.split.preheader.a
-  %unroll_iter178.a = and i64 %wide.trip.count122, 2147483644
-  br label %.lr.ph107.split
-
-.lr.ph.us109.preheader:                           ; preds = %.lr.ph107
-  %18 = zext nneg i32 %1 to i64                   ; 3 uses
-  %xtraiter181 = and i64 %18, 3                   ; 3 uses
-  %19 = icmp ult i32 %1, 4
-  %unroll_iter185 = and i64 %18, 2147483644
-  %lcmp.mod183.not = icmp eq i64 %xtraiter181, 0
-  %lcmp.mod184 = icmp ne i64 %xtraiter181, 0
+  %xtraiter181 = and i64 %12, 3
+  %18 = icmp ult i32 %1, 4
+  %xtraiter174.a = and i64 %12, 2147483644
+  %19 = and i32 %1, 3
+  %lcmp.mod183.not = icmp eq i32 %19, 0
+  %20 = and i32 %1, 3
+  %lcmp.mod184 = icmp ne i32 %20, 0
   br label %.lr.ph.us109
 
-.lr.ph.us109:                                     ; preds = %.lr.ph.us109.preheader, %._crit_edge.us110
-  %indvars.iv134 = phi i64 [ 0, %.lr.ph.us109.preheader ], [ %indvars.iv.next135, %._crit_edge.us110 ] ; 2 uses
+.lr.ph107.split.preheader.new.a:                  ; preds = %.lr.ph107
+  %unroll_iter178.a = and i64 %wide.trip.count122, 3 ; 3 uses
+  %21 = icmp ult i32 %2, 4
+  br i1 %21, label %.lr.ph107.split.epil.preheader, label %.lr.ph.us109.preheader
+
+.lr.ph.us109.preheader:                           ; preds = %.lr.ph107.split.preheader.new.a
+  %unroll_iter185 = and i64 %wide.trip.count122, 2147483644
+  br label %.lr.ph107.split
+
+.lr.ph.us109:                                     ; preds = %.lr.ph107.split.preheader.a, %._crit_edge.us110
+  %indvars.iv134 = phi i64 [ %indvars.iv.next135, %._crit_edge.us110 ], [ 0, %.lr.ph107.split.preheader.a ] ; 2 uses
   %indvars.iv.next135 = add nuw nsw i64 %indvars.iv134, 1 ; 3 uses
   %i.by = trunc nuw nsw i64 %indvars.iv.next135 to i32
   %i.bz = uitofp nneg i32 %i.by to double
   %i.ca = fdiv double %i.bz, %i.bw                ; 6 uses
-  %i.cb = mul nuw nsw i64 %indvars.iv134, %18     ; 6 uses
-  br i1 %19, label %.epil.preheader180, label %.lr.ph.us109.new
+  %i.cb = mul nuw nsw i64 %indvars.iv134, %17     ; 6 uses
+  br i1 %18, label %.epil.preheader180, label %.lr.ph.us109.new
 
 .lr.ph.us109.new:                                 ; preds = %.lr.ph.us109, %.lr.ph.us109.new
   %indvars.iv129 = phi i64 [ %indvars.iv.next130.3, %.lr.ph.us109.new ], [ 0, %.lr.ph.us109 ] ; 5 uses
@@ -455,7 +457,7 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   %indvars.iv.next130.3 = add nuw nsw i64 %indvars.iv129, 4 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cr, i8 0, i64 16, i1 false), !tbaa !18
   %niter186.next.3 = add i64 %niter186, 4         ; 2 uses
-  %niter186.ncmp.3 = icmp eq i64 %niter186.next.3, %unroll_iter185
+  %niter186.ncmp.3 = icmp eq i64 %niter186.next.3, %xtraiter174.a
   br i1 %niter186.ncmp.3, label %._crit_edge.us110.unr-lcssa, label %.lr.ph.us109.new, !llvm.loop !108
 
 ._crit_edge.us110.unr-lcssa:                      ; preds = %.lr.ph.us109.new
@@ -490,15 +492,15 @@ bb.c:                                             ; preds = %bb.c, %.epil.prehea
   %exitcond138.not = icmp eq i64 %indvars.iv.next135, %wide.trip.count137
   br i1 %exitcond138.not, label %._crit_edge108, label %.lr.ph.us109, !llvm.loop !110
 
-.lr.ph107.split:                                  ; preds = %.lr.ph107.split, %.lr.ph107.split.preheader.new.a
-  %indvars.iv124 = phi i64 [ 0, %.lr.ph107.split.preheader.new.a ], [ %indvars.iv.next125.3, %.lr.ph107.split ] ; 5 uses
-  %niter179 = phi i64 [ 0, %.lr.ph107.split.preheader.new.a ], [ %niter179.next.3, %.lr.ph107.split ]
+.lr.ph107.split:                                  ; preds = %.lr.ph107.split, %.lr.ph.us109.preheader
+  %indvars.iv124 = phi i64 [ 0, %.lr.ph.us109.preheader ], [ %indvars.iv.next125.3, %.lr.ph107.split ] ; 5 uses
+  %niter179 = phi i64 [ 0, %.lr.ph.us109.preheader ], [ %niter179.next.3, %.lr.ph107.split ]
   %indvars.iv.next125 = or disjoint i64 %indvars.iv124, 1 ; 2 uses
   %i.cz = trunc nuw nsw i64 %indvars.iv.next125 to i32
   %i.da = uitofp nneg i32 %i.cz to double
   %i.db = fdiv double %i.da, %i.bw
   %i.dc = fmul double %i.db, %i.bu
-  %i.dd = mul nsw i64 %indvars.iv124, %16
+  %i.dd = mul nsw i64 %indvars.iv124, %17
   %i.de = getelementptr inbounds [16 x i8], ptr %6, i64 %i.dd ; 2 uses
   store double %i.dc, ptr %i.de, align 8, !tbaa !18
   %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 8
@@ -508,7 +510,7 @@ bb.c:                                             ; preds = %bb.c, %.epil.prehea
   %i.dh = uitofp nneg i32 %i.dg to double
   %i.di = fdiv double %i.dh, %i.bw
   %i.dj = fmul double %i.di, %i.bu
-  %i.dk = mul nsw i64 %indvars.iv.next125, %16
+  %i.dk = mul nsw i64 %indvars.iv.next125, %17
   %i.dl = getelementptr inbounds [16 x i8], ptr %6, i64 %i.dk ; 2 uses
   store double %i.dj, ptr %i.dl, align 8, !tbaa !18
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dl, i64 8
@@ -518,7 +520,7 @@ bb.c:                                             ; preds = %bb.c, %.epil.prehea
   %i.do = uitofp nneg i32 %i.dn to double
   %i.dp = fdiv double %i.do, %i.bw
   %i.dq = fmul double %i.dp, %i.bu
-  %i.dr = mul nsw i64 %indvars.iv.next125.1, %16
+  %i.dr = mul nsw i64 %indvars.iv.next125.1, %17
   %i.ds = getelementptr inbounds [16 x i8], ptr %6, i64 %i.dr ; 2 uses
   store double %i.dq, ptr %i.ds, align 8, !tbaa !18
   %i.dt = getelementptr inbounds nuw i8, ptr %i.ds, i64 8
@@ -528,40 +530,40 @@ bb.c:                                             ; preds = %bb.c, %.epil.prehea
   %i.dv = uitofp nneg i32 %i.du to double
   %i.dw = fdiv double %i.dv, %i.bw
   %i.dx = fmul double %i.dw, %i.bu
-  %i.dy = mul nsw i64 %indvars.iv.next125.2, %16
+  %i.dy = mul nsw i64 %indvars.iv.next125.2, %17
   %i.dz = getelementptr inbounds [16 x i8], ptr %6, i64 %i.dy ; 2 uses
   store double %i.dx, ptr %i.dz, align 8, !tbaa !18
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 8
   store double 0.000000e+00, ptr %i.ea, align 8, !tbaa !18
   %niter179.next.3 = add i64 %niter179, 4         ; 2 uses
-  %niter179.ncmp.3 = icmp eq i64 %niter179.next.3, %unroll_iter178.a
+  %niter179.ncmp.3 = icmp eq i64 %niter179.next.3, %unroll_iter185
   br i1 %niter179.ncmp.3, label %._crit_edge108.loopexit165.unr-lcssa, label %.lr.ph107.split, !llvm.loop !111
 
 ._crit_edge108.loopexit165.unr-lcssa:             ; preds = %.lr.ph107.split
-  %lcmp.mod176.not = icmp eq i64 %xtraiter174.a, 0
+  %lcmp.mod176.not = icmp eq i64 %unroll_iter178.a, 0
   br i1 %lcmp.mod176.not, label %._crit_edge108, label %.lr.ph107.split.epil.preheader
 
-.lr.ph107.split.epil.preheader:                   ; preds = %._crit_edge108.loopexit165.unr-lcssa, %.lr.ph107.split.preheader.a
-  %indvars.iv124.epil.init = phi i64 [ 0, %.lr.ph107.split.preheader.a ], [ %indvars.iv.next125.3, %._crit_edge108.loopexit165.unr-lcssa ]
-  %lcmp.mod177 = icmp ne i64 %xtraiter174.a, 0
+.lr.ph107.split.epil.preheader:                   ; preds = %._crit_edge108.loopexit165.unr-lcssa, %.lr.ph107.split.preheader.new.a
+  %indvars.iv124.epil.init = phi i64 [ 0, %.lr.ph107.split.preheader.new.a ], [ %indvars.iv.next125.3, %._crit_edge108.loopexit165.unr-lcssa ]
+  %lcmp.mod177 = icmp ne i64 %unroll_iter178.a, 0
   tail call void @llvm.assume(i1 %lcmp.mod177)
   br label %.lr.ph107.split.epil
 
 .lr.ph107.split.epil:                             ; preds = %.lr.ph107.split.epil, %.lr.ph107.split.epil.preheader
-  %indvars.iv124.epil = phi i64 [ %indvars.iv124.epil.init, %.lr.ph107.split.epil.preheader ], [ %indvars.iv.next125.epil, %.lr.ph107.split.epil ] ; 2 uses
-  %epil.iter175 = phi i64 [ 0, %.lr.ph107.split.epil.preheader ], [ %epil.iter175.next, %.lr.ph107.split.epil ]
+  %indvars.iv124.epil = phi i64 [ %indvars.iv.next125.epil, %.lr.ph107.split.epil ], [ %indvars.iv124.epil.init, %.lr.ph107.split.epil.preheader ] ; 2 uses
+  %epil.iter175 = phi i64 [ %epil.iter175.next, %.lr.ph107.split.epil ], [ 0, %.lr.ph107.split.epil.preheader ]
   %indvars.iv.next125.epil = add nuw nsw i64 %indvars.iv124.epil, 1 ; 2 uses
   %i.eb = trunc nuw nsw i64 %indvars.iv.next125.epil to i32
   %i.ec = uitofp nneg i32 %i.eb to double
   %i.ed = fdiv double %i.ec, %i.bw
   %i.ee = fmul double %i.ed, %i.bu
-  %i.ef = mul nsw i64 %indvars.iv124.epil, %16
+  %i.ef = mul nsw i64 %indvars.iv124.epil, %17
   %i.eg = getelementptr inbounds [16 x i8], ptr %6, i64 %i.ef ; 2 uses
   store double %i.ee, ptr %i.eg, align 8, !tbaa !18
   %i.eh = getelementptr inbounds nuw i8, ptr %i.eg, i64 8
   store double 0.000000e+00, ptr %i.eh, align 8, !tbaa !18
   %epil.iter175.next = add i64 %epil.iter175, 1   ; 2 uses
-  %epil.iter175.cmp.not = icmp eq i64 %epil.iter175.next, %xtraiter174.a
+  %epil.iter175.cmp.not = icmp eq i64 %epil.iter175.next, %unroll_iter178.a
   br i1 %epil.iter175.cmp.not, label %._crit_edge108, label %.lr.ph107.split.epil, !llvm.loop !112
 
 ._crit_edge108:                                   ; preds = %._crit_edge108.loopexit165.unr-lcssa, %.lr.ph107.split.epil, %._crit_edge.us110, %._crit_edge103.thread141

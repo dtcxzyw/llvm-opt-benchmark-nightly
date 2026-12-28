@@ -205,16 +205,16 @@ bb.r:                                             ; preds = %bb.q
   br i1 %i.gi, label %.preheader336.lr.ph, label %.preheader
 
 .preheader336.lr.ph:                              ; preds = %.preheader337
-  %i.gj = load ptr, ptr %i.g, align 8             ; 9 uses
+  %i.gj = load ptr, ptr %i.g, align 8             ; 8 uses
   %i.gk = icmp sgt i32 %5, 0
+  %10 = sext i32 %5 to i64                        ; 10 uses
   %i.gl = zext nneg i32 %4 to i64                 ; 9 uses
+  %invariant.gep477 = getelementptr [4 x i8], ptr %i.gj, i64 %10 ; 4 uses
   br i1 %i.gk, label %.preheader336.us.preheader, label %.preheader336.preheader
 
 .preheader336.preheader:                          ; preds = %.preheader336.lr.ph
   %i.gm = sext i32 %i.as to i64                   ; 3 uses
-  %10 = sext i32 %5 to i64
   %i.gn = sext i32 %i.ar to i64
-  %invariant.gep = getelementptr [4 x i8], ptr %i.gj, i64 %10 ; 3 uses
   %xtraiter498 = and i64 %i.gl, 1
   %i.go = icmp eq i32 %4, 1
   %unroll_iter502 = and i64 %i.gl, 2147483646
@@ -224,30 +224,29 @@ bb.r:                                             ; preds = %bb.q
 
 .preheader336.us.preheader:                       ; preds = %.preheader336.lr.ph
   %i.gp = zext i32 %i.as to i64                   ; 4 uses
-  %11 = zext nneg i32 %5 to i64                   ; 10 uses
   %i.gq = zext i32 %i.ar to i64                   ; 4 uses
-  %invariant.gep477 = getelementptr inbounds nuw [4 x i8], ptr %i.gj, i64 %11
   %i.gr = add nuw nsw i64 %i.gl, %i.gq
   %i.gs = shl nuw nsw i64 %i.gr, 2
   %i.gt = mul i64 %i.gs, %i.gp
-  %i.gu = shl nuw nsw i64 %11, 2
+  %i.gu = shl nuw nsw i64 %10, 2
   %i.gv = mul nuw i64 %i.gp, %i.gq
   %i.gw = shl i64 %i.gv, 2
   %i.gx = add nuw nsw i64 %i.gq, 1
   %i.gy = mul i64 %i.gx, %i.gp
   %i.gz = shl i64 %i.gy, 2
-  %i.ha = mul nuw nsw i64 %11, %i.gl
+  %i.ha = mul nuw nsw i64 %10, %i.gl
   %i.hb = shl nuw i64 %i.ha, 2
-  %i.hc = mul nuw nsw i64 %11, %i.gl
+  %i.hc = mul nuw nsw i64 %10, %i.gl
   %i.hd = shl nuw i64 %i.hc, 2
   %i.he = getelementptr i8, ptr %i.gj, i64 %i.gt
   %i.hf = getelementptr i8, ptr %i.he, i64 %i.gu
   %i.hg = getelementptr i8, ptr %i.gj, i64 %i.gz
   %min.iters.check = icmp ult i32 %5, 8
-  %n.vec = and i64 %11, 2147483640                ; 3 uses
-  %cmp.n = icmp eq i64 %n.vec, %11
-  %xtraiter504 = and i64 %11, 3                   ; 2 uses
-  %lcmp.mod505.not = icmp eq i64 %xtraiter504, 0
+  %n.vec = and i64 %10, 2147483640                ; 3 uses
+  %cmp.n = icmp eq i64 %n.vec, %10
+  %xtraiter504 = and i64 %10, 3
+  %11 = and i32 %5, 3
+  %lcmp.mod505.not = icmp eq i32 %11, 0
   br label %.preheader336.us
 
 .preheader336.us:                                 ; preds = %.preheader336.us.preheader, %._crit_edge364.split.us.us
@@ -273,14 +272,20 @@ bb.r:                                             ; preds = %bb.q
   %indvars.iv.next421 = add nuw nsw i64 %indvars.iv420, 1 ; 3 uses
   %i.hn = add nuw nsw i64 %indvars.iv.next421, %i.hj
   %i.ho = mul nuw nsw i64 %i.hn, %i.gp            ; 3 uses
-  %gep478 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep477, i64 %i.ho
-  %i.hp = getelementptr inbounds nuw [4 x i8], ptr %i.gj, i64 %i.ho ; 2 uses
-  %12 = load <2 x float>, ptr %gep478, align 4, !tbaa !30
-  %13 = load <2 x float>, ptr %i.hp, align 4, !tbaa !30
-  %14 = fadd <2 x float> %12, %13
-  store <2 x float> %14, ptr %i.hp, align 4, !tbaa !30
+  %gep478 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep477, i64 %i.ho ; 2 uses
+  %12 = load float, ptr %gep478, align 4, !tbaa !30
+  %i.hp = getelementptr inbounds nuw [4 x i8], ptr %i.gj, i64 %i.ho ; 3 uses
+  %13 = load float, ptr %i.hp, align 4, !tbaa !30
+  %14 = fadd float %12, %13
+  store float %14, ptr %i.hp, align 4, !tbaa !30
+  %15 = getelementptr i8, ptr %gep478, i64 4
+  %16 = load float, ptr %15, align 4, !tbaa !30
+  %17 = getelementptr i8, ptr %i.hp, i64 4        ; 2 uses
+  %18 = load float, ptr %17, align 4, !tbaa !30
+  %19 = fadd float %16, %18
+  store float %19, ptr %17, align 4, !tbaa !30
   %i.hq = add nuw nsw i64 %indvars.iv420, %i.hl
-  %i.hr = mul nuw nsw i64 %i.hq, %11
+  %i.hr = mul nuw nsw i64 %i.hq, %10
   %invariant.gep473 = getelementptr inbounds nuw [4 x i8], ptr %i.gj, i64 %i.ho ; 6 uses
   %invariant.gep475 = getelementptr inbounds nuw [4 x i8], ptr %i.hk, i64 %i.hr ; 6 uses
   %brmerge = select i1 %min.iters.check, i1 true, i1 %found.conflict
@@ -321,7 +326,7 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
 
 scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %scalar.ph.preheader
   %indvars.iv415.unr = phi i64 [ %indvars.iv415.ph, %scalar.ph.preheader ], [ %indvars.iv.next416.prol, %scalar.ph.prol ]
-  %i.hy = sub nsw i64 %indvars.iv415.ph, %11
+  %i.hy = sub nsw i64 %indvars.iv415.ph, %10
   %i.hz = icmp ugt i64 %i.hy, -4
   br i1 %i.hz, label %..loopexit335_crit_edge.us.us, label %scalar.ph
 
@@ -347,7 +352,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %gep476.3 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep475, i64 %indvars.iv.next416.2
   store float %i.id, ptr %gep476.3, align 4, !tbaa !30
   %indvars.iv.next416.3 = add nuw nsw i64 %indvars.iv415, 4 ; 2 uses
-  %exitcond419.not.3 = icmp eq i64 %indvars.iv.next416.3, %11
+  %exitcond419.not.3 = icmp eq i64 %indvars.iv.next416.3, %10
   br i1 %exitcond419.not.3, label %..loopexit335_crit_edge.us.us, label %scalar.ph, !llvm.loop !150
 
 ..loopexit335_crit_edge.us.us:                    ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block
@@ -490,7 +495,7 @@ bb.t:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %indvars.iv.next404 = or disjoint i64 %indvars.iv403, 1
   %i.li = add nuw nsw i64 %indvars.iv.next404, %i.le
   %i.lj = mul nsw i64 %i.li, %i.gm                ; 2 uses
-  %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.lj ; 2 uses
+  %gep = getelementptr [4 x i8], ptr %invariant.gep477, i64 %i.lj ; 2 uses
   %i.lk = load float, ptr %gep, align 4, !tbaa !30
   %i.ll = getelementptr inbounds [4 x i8], ptr %i.gj, i64 %i.lj ; 3 uses
   %i.lm = load float, ptr %i.ll, align 4, !tbaa !30
@@ -505,7 +510,7 @@ bb.t:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %indvars.iv.next404.1 = add nuw nsw i64 %indvars.iv403, 2 ; 3 uses
   %i.lt = add nuw nsw i64 %indvars.iv.next404.1, %i.le
   %i.lu = mul nsw i64 %i.lt, %i.gm                ; 2 uses
-  %gep.1 = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.lu ; 2 uses
+  %gep.1 = getelementptr [4 x i8], ptr %invariant.gep477, i64 %i.lu ; 2 uses
   %i.lv = load float, ptr %gep.1, align 4, !tbaa !30
   %i.lw = getelementptr inbounds [4 x i8], ptr %i.gj, i64 %i.lu ; 3 uses
   %i.lx = load float, ptr %i.lw, align 4, !tbaa !30
@@ -530,7 +535,7 @@ bb.t:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %indvars.iv.next404.epil = add nuw nsw i64 %indvars.iv403.epil.init, 1
   %i.me = add nuw nsw i64 %indvars.iv.next404.epil, %i.le
   %i.mf = mul nsw i64 %i.me, %i.gm                ; 2 uses
-  %gep.epil = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.mf ; 2 uses
+  %gep.epil = getelementptr [4 x i8], ptr %invariant.gep477, i64 %i.mf ; 2 uses
   %i.mg = load float, ptr %gep.epil, align 4, !tbaa !30
   %i.mh = getelementptr inbounds [4 x i8], ptr %i.gj, i64 %i.mf ; 3 uses
   %i.mi = load float, ptr %i.mh, align 4, !tbaa !30

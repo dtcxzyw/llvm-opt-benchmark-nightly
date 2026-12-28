@@ -204,38 +204,39 @@ bb.a:
   tail call void @_Z26validate_newPauliStrParamsPiS_iiPKc(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef 64, ptr noundef nonnull @__func__.getPauliStr)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %i.b = icmp sgt i32 %2, 0
+  %3 = sext i32 %2 to i64                         ; 3 uses
   br i1 %i.b, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
+  %xtraiter = and i64 %3, 3
   %i.c = icmp ult i32 %2, 4
   br i1 %i.c, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %wide.trip.count, 2147483644
+  %unroll_iter = and i64 %3, 2147483644
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.a
-  %3 = sext i32 %2 to i64
   %i.d = getelementptr inbounds i8, ptr %i.a, i64 %3
   store i8 0, ptr %i.d, align 1, !tbaa !21
   call void @_Z26validate_newPauliStrParamsPKcPiiiS0_(ptr noundef nonnull %i.a, ptr noundef %1, i32 noundef %2, i32 noundef 64, ptr noundef nonnull @__func__.getPauliStr)
   br label %getPauliStr.exit
 
 .lr.ph.preheader.i.unr-lcssa:                     ; preds = %.lr.ph
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %4 = and i32 %2, 3
+  %lcmp.mod.not = icmp eq i32 %4, 0
   br i1 %lcmp.mod.not, label %.lr.ph.preheader.i, label %.lr.ph.epil.preheader
 
 .lr.ph.epil.preheader:                            ; preds = %.lr.ph.preheader.i.unr-lcssa, %.lr.ph.preheader
   %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next.3, %.lr.ph.preheader.i.unr-lcssa ]
-  %lcmp.mod14 = icmp ne i64 %xtraiter, 0
+  %5 = and i32 %2, 3
+  %lcmp.mod14 = icmp ne i32 %5, 0
   tail call void @llvm.assume(i1 %lcmp.mod14)
   br label %.lr.ph.epil
 
 .lr.ph.epil:                                      ; preds = %.lr.ph.epil, %.lr.ph.epil.preheader
-  %indvars.iv.epil = phi i64 [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ], [ %indvars.iv.next.epil, %.lr.ph.epil ] ; 3 uses
-  %epil.iter = phi i64 [ 0, %.lr.ph.epil.preheader ], [ %epil.iter.next, %.lr.ph.epil ]
+  %indvars.iv.epil = phi i64 [ %indvars.iv.next.epil, %.lr.ph.epil ], [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ] ; 3 uses
+  %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.epil ], [ 0, %.lr.ph.epil.preheader ]
   %i.e = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv.epil
   %i.f = load i32, ptr %i.e, align 4, !tbaa !22
   %i.g = sext i32 %i.f to i64

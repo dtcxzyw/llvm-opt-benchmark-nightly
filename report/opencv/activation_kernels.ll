@@ -204,13 +204,13 @@ bb.c:                                             ; preds = %._crit_edge71.i.i.i
 
 bb.d:                                             ; preds = %.loopexit.i.i.i, %.lr.ph70.i.i.i
   %indvar = phi i64 [ %indvar.next, %.loopexit.i.i.i ], [ 0, %.lr.ph70.i.i.i ] ; 3 uses
-  %i.ag = phi i32 [ %i.gk, %.loopexit.i.i.i ], [ %.pre.i.i.i, %.lr.ph70.i.i.i ] ; 8 uses
+  %i.ag = phi i32 [ %i.gk, %.loopexit.i.i.i ], [ %.pre.i.i.i, %.lr.ph70.i.i.i ] ; 9 uses
   %.04469.i.i.i = phi i64 [ %i.gl, %.loopexit.i.i.i ], [ %i.p, %.lr.ph70.i.i.i ] ; 3 uses
   %i.ah = udiv i64 %.04469.i.i.i, %i.s            ; 3 uses
   %i.ai = urem i64 %.04469.i.i.i, %i.s
   %i.aj = mul i64 %i.ah, %i.v
   %i.ak = add i64 %i.aj, %i.ai                    ; 3 uses
-  %i.al = sext i32 %i.ag to i64                   ; 6 uses
+  %i.al = sext i32 %i.ag to i64                   ; 8 uses
   %.not.i.i.i = icmp eq i32 %i.ag, 0
   br i1 %.not.i.i.i, label %.loopexit.i.i.i, label %.lr.ph.i.i.i
 
@@ -295,13 +295,12 @@ scalar.ph39.prol.loopexit:                        ; preds = %scalar.ph39.prol, %
   br i1 %i.bp, label %.lr.ph57.preheader.i.i.i, label %.lr.ph68.i.i.i
 
 .lr.ph57.preheader.i.i.i:                         ; preds = %.preheader50.i.i.i
-  %wide.trip.count.i.i.i = zext nneg i32 %i.ag to i64 ; 2 uses
-  %xtraiter58 = and i64 %wide.trip.count.i.i.i, 3 ; 3 uses
+  %xtraiter58 = and i64 %i.al, 3
   %i.bq = icmp ult i32 %i.ag, 4
   br i1 %i.bq, label %.lr.ph57.i.i.i.epil.preheader, label %.lr.ph57.preheader.i.i.i.new
 
 .lr.ph57.preheader.i.i.i.new:                     ; preds = %.lr.ph57.preheader.i.i.i
-  %unroll_iter = and i64 %wide.trip.count.i.i.i, 2147483644
+  %unroll_iter = and i64 %i.al, 2147483644
   br label %.lr.ph57.i.i.i
 
 scalar.ph39:                                      ; preds = %scalar.ph39.prol.loopexit, %scalar.ph39
@@ -338,20 +337,22 @@ scalar.ph39:                                      ; preds = %scalar.ph39.prol.lo
   br i1 %exitcond.not.i.i.i.3, label %.preheader50.i.i.i, label %scalar.ph39, !llvm.loop !83
 
 .lr.ph61.i.i.i.unr-lcssa:                         ; preds = %.lr.ph57.i.i.i
-  %lcmp.mod59.not = icmp eq i64 %xtraiter58, 0
+  %3 = and i32 %i.ag, 3
+  %lcmp.mod59.not = icmp eq i32 %3, 0
   br i1 %lcmp.mod59.not, label %.lr.ph61.i.i.i, label %.lr.ph57.i.i.i.epil.preheader
 
 .lr.ph57.i.i.i.epil.preheader:                    ; preds = %.lr.ph61.i.i.i.unr-lcssa, %.lr.ph57.preheader.i.i.i
   %indvars.iv.i.i.i.epil.init = phi i64 [ 0, %.lr.ph57.preheader.i.i.i ], [ %indvars.iv.next.i.i.i.3, %.lr.ph61.i.i.i.unr-lcssa ]
   %.04755.i.i.i.epil.init = phi float [ f0xFF7FFFFF, %.lr.ph57.preheader.i.i.i ], [ %.sroa.speculated.i.i.i.3, %.lr.ph61.i.i.i.unr-lcssa ]
-  %lcmp.mod61 = icmp ne i64 %xtraiter58, 0
+  %4 = and i32 %i.ag, 3
+  %lcmp.mod61 = icmp ne i32 %4, 0
   call void @llvm.assume(i1 %lcmp.mod61)
   br label %.lr.ph57.i.i.i.epil
 
 .lr.ph57.i.i.i.epil:                              ; preds = %.lr.ph57.i.i.i.epil, %.lr.ph57.i.i.i.epil.preheader
-  %indvars.iv.i.i.i.epil = phi i64 [ %indvars.iv.i.i.i.epil.init, %.lr.ph57.i.i.i.epil.preheader ], [ %indvars.iv.next.i.i.i.epil, %.lr.ph57.i.i.i.epil ] ; 2 uses
-  %.04755.i.i.i.epil = phi float [ %.04755.i.i.i.epil.init, %.lr.ph57.i.i.i.epil.preheader ], [ %.sroa.speculated.i.i.i.epil, %.lr.ph57.i.i.i.epil ] ; 2 uses
-  %epil.iter = phi i64 [ 0, %.lr.ph57.i.i.i.epil.preheader ], [ %epil.iter.next, %.lr.ph57.i.i.i.epil ]
+  %indvars.iv.i.i.i.epil = phi i64 [ %indvars.iv.next.i.i.i.epil, %.lr.ph57.i.i.i.epil ], [ %indvars.iv.i.i.i.epil.init, %.lr.ph57.i.i.i.epil.preheader ] ; 2 uses
+  %.04755.i.i.i.epil = phi float [ %.sroa.speculated.i.i.i.epil, %.lr.ph57.i.i.i.epil ], [ %.04755.i.i.i.epil.init, %.lr.ph57.i.i.i.epil.preheader ] ; 2 uses
+  %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph57.i.i.i.epil ], [ 0, %.lr.ph57.i.i.i.epil.preheader ]
   %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %indvars.iv.i.i.i.epil
   %i.cq = load float, ptr %i.cp, align 4, !tbaa !10 ; 2 uses
   %i.cr = fcmp olt float %.04755.i.i.i.epil, %i.cq
