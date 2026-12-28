@@ -205,7 +205,7 @@ bb.bw:                                            ; preds = %isBE.exit2603
   br i1 %i.buk, label %.preheader2721.lr.ph, label %fillPlane16.exit
 
 .preheader2721.lr.ph:                             ; preds = %.preheader2774
-  %i.bul = add i32 %.024902630263526392642, -7    ; 2 uses
+  %i.bul = add i32 %.024902630263526392642, -7
   %i.bum = icmp sgt i32 %.024902630263526392642, 7
   %i.bun = load i32, ptr %i.an, align 4, !tbaa !16 ; 2 uses
   %i.buo = sdiv i32 %i.bun, 2
@@ -240,7 +240,6 @@ bb.bw:                                            ; preds = %isBE.exit2603
   %i.bvl = tail call i64 @llvm.umax.i64(i64 %i.buu, i64 8)
   %i.bvm = add nsw i64 %i.bvl, -1                 ; 2 uses
   %i.bvn = lshr i64 %i.bvm, 3
-  %min.iters.check3961 = icmp ult i32 %i.bul, 57
   %bound03963 = icmp ult ptr %i.ar, %scevgep3957
   %bound13964 = icmp ult ptr %i.al, %scevgep3959
   %found.conflict3965 = and i1 %bound03963, %bound13964
@@ -279,8 +278,7 @@ bb.bw:                                            ; preds = %isBE.exit2603
   br i1 %i.bum, label %.lr.ph2938.preheader, label %.preheader2720
 
 .lr.ph2938.preheader:                             ; preds = %.preheader2721
-  %brmerge = select i1 %min.iters.check3961, i1 true, i1 %i.bvp
-  br i1 %brmerge, label %.lr.ph2938, label %vector.body3979
+  br i1 %i.bvp, label %.lr.ph2938, label %vector.body3979
 
 vector.body3979:                                  ; preds = %.lr.ph2938.preheader, %vector.body3979
   %index3980 = phi i64 [ %index.next3982, %vector.body3979 ], [ 0, %.lr.ph2938.preheader ] ; 3 uses
@@ -497,7 +495,7 @@ bb.bx:                                            ; preds = %bb.bw
 .lr.ph2925:                                       ; preds = %.preheader2778
   %i.cba = zext i32 %i.bug to i64
   %i.cbb = getelementptr inbounds nuw [64 x i8], ptr @dithers, i64 %i.cba
-  %i.cbc = add i32 %.024902630263526392642, -7    ; 2 uses
+  %i.cbc = add i32 %.024902630263526392642, -7
   %i.cbd = icmp sgt i32 %.024902630263526392642, 7
   %i.cbe = load i32, ptr %i.an, align 4, !tbaa !16 ; 2 uses
   %i.cbf = sdiv i32 %i.cbe, 2
@@ -532,7 +530,6 @@ bb.bx:                                            ; preds = %bb.bw
   %i.ccc = tail call i64 @llvm.umax.i64(i64 %i.cbl, i64 8)
   %i.ccd = add nsw i64 %i.ccc, -1                 ; 2 uses
   %i.cce = lshr i64 %i.ccd, 3
-  %min.iters.check4093 = icmp ult i32 %i.cbc, 57
   %bound04095 = icmp ult ptr %i.ar, %scevgep4089
   %bound14096 = icmp ult ptr %i.al, %scevgep4091
   %found.conflict4097 = and i1 %bound04095, %bound14096
@@ -563,7 +560,7 @@ bb.bx:                                            ; preds = %bb.bw
 .lr.ph2936:                                       ; preds = %.preheader2776
   %i.ccj = zext i32 %i.bug to i64
   %i.cck = getelementptr inbounds nuw [64 x i8], ptr @dithers, i64 %i.ccj
-  %i.ccl = add i32 %.024902630263526392642, -7    ; 2 uses
+  %i.ccl = add i32 %.024902630263526392642, -7
   %i.ccm = icmp sgt i32 %.024902630263526392642, 7
   %i.ccn = load i32, ptr %i.an, align 4, !tbaa !16 ; 2 uses
   %i.cco = sdiv i32 %i.ccn, 2
@@ -598,7 +595,6 @@ bb.bx:                                            ; preds = %bb.bw
   %i.cdl = tail call i64 @llvm.umax.i64(i64 %i.ccu, i64 8)
   %i.cdm = add nsw i64 %i.cdl, -1                 ; 2 uses
   %i.cdn = lshr i64 %i.cdm, 3
-  %min.iters.check4029 = icmp ult i32 %i.ccl, 57
   %bound04031 = icmp ult ptr %i.ar, %scevgep4025.a
   %bound14032 = icmp ult ptr %i.al, %scevgep4027
   %found.conflict4033 = and i1 %bound04031, %bound14032
@@ -658,8 +654,7 @@ bb.by:                                            ; preds = %.lr.ph2936, %._crit
   %i.ceo = zext i8 %i.cef to i32
   %i.cep = zext i8 %i.cee to i32
   %i.ceq = zext i8 %i.cec to i32
-  %brmerge5243 = select i1 %min.iters.check4029, i1 true, i1 %i.cdp
-  br i1 %brmerge5243, label %scalar.ph4028.preheader, label %vector.ph4036
+  br i1 %i.cdp, label %scalar.ph4028.preheader, label %vector.ph4036
 
 scalar.ph4028.preheader:                          ; preds = %.lr.ph2928
   %i.cer = extractelement <8 x i8> %i.ced, i64 0
@@ -928,8 +923,7 @@ bb.bz:                                            ; preds = %.lr.ph2925, %._crit
   %i.cln = zext i8 %i.cle to i32
   %i.clo = zext i8 %i.cld to i32
   %i.clp = zext i8 %i.clb to i32
-  %brmerge5244 = select i1 %min.iters.check4093, i1 true, i1 %i.ccg
-  br i1 %brmerge5244, label %scalar.ph4092.preheader, label %vector.ph4100
+  br i1 %i.ccg, label %scalar.ph4092.preheader, label %vector.ph4100
 
 scalar.ph4092.preheader:                          ; preds = %.lr.ph2917
   %i.clq = extractelement <8 x i8> %i.clc, i64 0
