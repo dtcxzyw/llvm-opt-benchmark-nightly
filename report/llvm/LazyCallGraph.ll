@@ -204,13 +204,12 @@ bb.aq:                                            ; preds = %bb.ap
   br i1 %i.su, label %.lr.ph.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !562
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %bb.aq
-  %.idx244 = shl nuw nsw i64 %i.sb, 3
-  %.pre61.i.i.i.i = add nsw i64 %i.sf, %.idx244
-  %10 = ashr exact i64 %.pre61.i.i.i.i, 3
+  %10 = ashr exact i64 %i.sf, 3
+  %.pre61.i.i.i.i = add nsw i64 %10, %i.sb
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.am
-  %.pre-phi62.i.i.i.i = phi i64 [ %10, %._crit_edge.loopexit.i.i.i.i ], [ %i.sb, %bb.am ]
+  %.pre-phi62.i.i.i.i = phi i64 [ %.pre61.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.sb, %bb.am ]
   %i.sv = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.sc, %bb.am ] ; 4 uses
   switch i64 %.pre-phi62.i.i.i.i, label %"_ZN4llvm7find_ifINS_14iterator_rangeISt16reverse_iteratorIPPNS_13LazyCallGraph4NodeEEEEZNS3_6RefSCC23switchInternalEdgeToRefERS4_SA_E3$_0EEDaOT_T0_.exit" [
     i64 3, label %bb.ar
@@ -613,13 +612,12 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.ef, label %.lr.ph.i.i.i.i84.i, label %._crit_edge.loopexit.i.i.i.i.i, !llvm.loop !1044
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %bb.u
-  %.idx35.i = shl nuw nsw i64 %i.dm, 3
-  %.pre61.i.i.i.i.i = add nsw i64 %i.dq, %.idx35.i
-  %7 = ashr exact i64 %.pre61.i.i.i.i.i, 3
+  %7 = ashr exact i64 %i.dq, 3
+  %.pre61.i.i.i.i.i = add nsw i64 %7, %i.dm
   br label %._crit_edge.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %._crit_edge.loopexit.i.i.i.i.i, %bb.q
-  %.pre-phi62.i.i.i.i.i = phi i64 [ %7, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.dm, %bb.q ]
+  %.pre-phi62.i.i.i.i.i = phi i64 [ %.pre61.i.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.dm, %bb.q ]
   %i.eg = phi ptr [ %scevgep.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.dn, %bb.q ] ; 4 uses
   switch i64 %.pre-phi62.i.i.i.i.i, label %"_ZN4llvm7find_ifINS_14iterator_rangeISt16reverse_iteratorIPPNS_13LazyCallGraph4NodeEEEEZNS3_16buildGenericSCCsIRS8_ZNS3_9buildSCCsERNS3_6RefSCCES8_E3$_0ZNS3_9buildSCCsESC_S8_E3$_1ZNS3_9buildSCCsESC_S8_E3$_2ZNS3_9buildSCCsESC_S8_E3$_3EEvOT_OT0_OT1_OT2_OT3_EUlPKS4_E_EEDaSI_SJ_.exit.i" [
     i64 3, label %bb.v
@@ -1022,13 +1020,12 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.fa, label %.lr.ph.i.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i.i, !llvm.loop !1076
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %bb.w
-  %.idx27.i = shl nuw nsw i64 %i.ei, 3
-  %.pre61.i.i.i.i.i = add nsw i64 %i.el, %.idx27.i
-  %7 = ashr exact i64 %.pre61.i.i.i.i.i, 3
+  %7 = ashr exact i64 %i.el, 3
+  %.pre61.i.i.i.i.i = add nsw i64 %7, %i.ei
   br label %._crit_edge.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %._crit_edge.loopexit.i.i.i.i.i, %bb.s
-  %.pre-phi62.i.i.i.i.i = phi i64 [ %7, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.ei, %bb.s ]
+  %.pre-phi62.i.i.i.i.i = phi i64 [ %.pre61.i.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.ei, %bb.s ]
   %i.fb = phi ptr [ %scevgep.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.ej, %bb.s ] ; 4 uses
   switch i64 %.pre-phi62.i.i.i.i.i, label %"_ZN4llvm7find_ifINS_14iterator_rangeISt16reverse_iteratorIPPNS_13LazyCallGraph4NodeEEEEZNS3_16buildGenericSCCsIRNS_11SmallVectorIS5_Lj16EEEZNS3_12buildRefSCCsEvE3$_0ZNS3_12buildRefSCCsEvE3$_1ZNS3_12buildRefSCCsEvE3$_2ZNS3_12buildRefSCCsEvE3$_3EEvOT_OT0_OT1_OT2_OT3_EUlPKS4_E_EEDaSI_SJ_.exit.i" [
     i64 3, label %bb.x
@@ -1431,9 +1428,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -1582,22 +1579,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !162
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !33
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm13LazyCallGraph3SCCES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -2000,9 +1995,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -2151,22 +2146,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !143
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !33
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm13LazyCallGraph6RefSCCES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j

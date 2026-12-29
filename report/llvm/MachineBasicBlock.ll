@@ -204,13 +204,12 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.fj, label %bb.p, label %._crit_edge.loopexit.i.i.i.i.i, !llvm.loop !15
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %bb.t
-  %.idx5.i = shl nuw nsw i64 %i.eq, 3
-  %.pre51.i.i.i.i.i = add nsw i64 %i.eu, %.idx5.i
-  %3 = ashr exact i64 %.pre51.i.i.i.i.i, 3
+  %3 = ashr exact i64 %i.eu, 3
+  %.pre51.i.i.i.i.i = add nsw i64 %3, %i.eq
   br label %._crit_edge.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %._crit_edge.loopexit.i.i.i.i.i, %_ZN4llvm17MachineBasicBlock18normalizeSuccProbsEv.exit
-  %.pre-phi52.i.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.eq, %_ZN4llvm17MachineBasicBlock18normalizeSuccProbsEv.exit ]
+  %.pre-phi52.i.i.i.i.i = phi i64 [ %.pre51.i.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.eq, %_ZN4llvm17MachineBasicBlock18normalizeSuccProbsEv.exit ]
   %i.fk = phi ptr [ %scevgep.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.er, %_ZN4llvm17MachineBasicBlock18normalizeSuccProbsEv.exit ] ; 4 uses
   switch i64 %.pre-phi52.i.i.i.i.i, label %_ZN4llvm4findINS_14iterator_rangeISt16reverse_iteratorIPPNS_17MachineBasicBlockEEEES4_EEDaOT_RKT0_.exit.i [
     i64 3, label %bb.u
@@ -362,13 +361,12 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.x, label %bb.b, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !15
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %bb.f
-  %.idx5 = shl nuw nsw i64 %i.e, 3
-  %.pre51.i.i.i.i = add nsw i64 %i.i, %.idx5
-  %2 = ashr exact i64 %.pre51.i.i.i.i, 3
+  %2 = ashr exact i64 %i.i, 3
+  %.pre51.i.i.i.i = add nsw i64 %2, %i.e
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.a
-  %.pre-phi52.i.i.i.i = phi i64 [ %2, %._crit_edge.loopexit.i.i.i.i ], [ %i.e, %bb.a ]
+  %.pre-phi52.i.i.i.i = phi i64 [ %.pre51.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.e, %bb.a ]
   %i.y = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.f, %bb.a ] ; 4 uses
   switch i64 %.pre-phi52.i.i.i.i, label %_ZN4llvm4findINS_14iterator_rangeISt16reverse_iteratorIPPNS_17MachineBasicBlockEEEES4_EEDaOT_RKT0_.exit [
     i64 3, label %bb.g
@@ -538,13 +536,12 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.aj, label %bb.g, label %._crit_edge.loopexit.i.i.i.i.i, !llvm.loop !15
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %bb.k
-  %.idx5.i = shl nuw nsw i64 %i.q, 3
-  %.pre51.i.i.i.i.i = add nsw i64 %i.u, %.idx5.i
-  %3 = ashr exact i64 %.pre51.i.i.i.i.i, 3
+  %3 = ashr exact i64 %i.u, 3
+  %.pre51.i.i.i.i.i = add nsw i64 %3, %i.q
   br label %._crit_edge.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %._crit_edge.loopexit.i.i.i.i.i, %._crit_edge.thread
-  %.pre-phi52.i.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.q, %._crit_edge.thread ]
+  %.pre-phi52.i.i.i.i.i = phi i64 [ %.pre51.i.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.q, %._crit_edge.thread ]
   %i.ak = phi ptr [ %scevgep.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i ], [ %i.r, %._crit_edge.thread ] ; 4 uses
   switch i64 %.pre-phi52.i.i.i.i.i, label %_ZN4llvm4findINS_14iterator_rangeISt16reverse_iteratorIPPNS_17MachineBasicBlockEEEES4_EEDaOT_RKT0_.exit.i [
     i64 3, label %bb.l

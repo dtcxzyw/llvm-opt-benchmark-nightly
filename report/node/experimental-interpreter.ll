@@ -202,10 +202,8 @@ _ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.i: ; preds 
   %.03080.i = phi i32 [ undef, %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.lr.ph.i ], [ %.131121129.i, %bb.ai ]
   %.sroa.7.077.i = phi i32 [ undef, %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.lr.ph.i ], [ %.sroa.7.2.i, %bb.ai ]
   %.sroa.060.076.i = phi i32 [ undef, %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.lr.ph.i ], [ %.sroa.060.2.i, %bb.ai ]
-  %26 = shl nuw nsw i64 %i.dv, 32
-  %sext.i = add nsw i64 %26, -4294967296
-  %27 = ashr exact i64 %sext.i, 32
-  %i.dw = icmp slt i64 %indvars.iv.i, %27
+  %sext.i = add nsw i64 %i.dv, -1
+  %i.dw = icmp slt i64 %indvars.iv.i, %sext.i
   br i1 %i.dw, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.i
@@ -608,10 +606,8 @@ _ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.i35: ; pred
   %.03080.i38 = phi i32 [ undef, %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.lr.ph.i34 ], [ %.131121129.i69, %bb.id ]
   %.sroa.7.077.i39 = phi i32 [ undef, %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.lr.ph.i34 ], [ %.sroa.7.2.i72, %bb.id ]
   %.sroa.060.076.i40 = phi i32 [ undef, %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.lr.ph.i34 ], [ %.sroa.060.2.i71, %bb.id ]
-  %28 = shl nuw nsw i64 %i.ahz, 32
-  %sext.i41 = add nsw i64 %28, -4294967296
-  %29 = ashr exact i64 %sext.i41, 32
-  %i.aia = icmp slt i64 %indvars.iv.i36, %29
+  %sext.i41 = add nsw i64 %i.ahz, -1
+  %i.aia = icmp slt i64 %indvars.iv.i36, %sext.i41
   br i1 %i.aia, label %bb.hp, label %bb.ho
 
 bb.ho:                                            ; preds = %_ZNK2v84base6VectorIKNS_8internal17RegExpInstructionEE6lengthEv.exit.i35

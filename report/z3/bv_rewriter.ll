@@ -205,17 +205,16 @@ bb.dz:                                            ; preds = %bb.dy
   %i.agr = load ptr, ptr %14, align 8, !tbaa !121 ; 3 uses
   %i.ags = getelementptr inbounds nuw i8, ptr %i.agr, i64 8 ; 3 uses
   %i.agt = load i32, ptr %i.qz, align 8, !tbaa !123 ; 3 uses
-  %i.agu = zext i32 %i.agt to i64
-  %.idx = shl nuw nsw i64 %i.agu, 3               ; 2 uses
+  %i.agu = zext i32 %i.agt to i64                 ; 2 uses
+  %.idx = shl nuw nsw i64 %i.agu, 3
   %i.agv = getelementptr inbounds nuw i8, ptr %i.agr, i64 %.idx ; 3 uses
   %.sroa.0.0.copyload = load ptr, ptr %8, align 8, !tbaa !244 ; 4 uses
   %.not.i.i400 = icmp eq i32 %i.agt, 1
   br i1 %.not.i.i400, label %_ZSt4sortIPP4exprN13poly_rewriterI16bv_rewriter_coreE6mon_ltEEvT_S7_T0_.exit.thread, label %bb.ea
 
 bb.ea:                                            ; preds = %bb.dz
-  %gepdiff = add nsw i64 %.idx, -8
-  %16 = ashr exact i64 %gepdiff, 3
-  %i.agw = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %16, i1 true)
+  %gepdiff = add nsw i64 %i.agu, -1
+  %i.agw = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %gepdiff, i1 true)
   %i.agx = shl nuw nsw i64 %i.agw, 1
   %i.agy = xor i64 %i.agx, 126
   invoke void @_ZSt16__introsort_loopIPP4exprlN9__gnu_cxx5__ops15_Iter_comp_iterIN13poly_rewriterI16bv_rewriter_coreE6mon_ltEEEEvT_SB_T0_T1_(ptr noundef nonnull %i.ags, ptr noundef nonnull %i.agv, i64 noundef %i.agy, ptr %.sroa.0.0.copyload)
@@ -618,17 +617,16 @@ bb.ch:                                            ; preds = %bb.cc
           to label %bb.ci unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ci:                                            ; preds = %bb.ch
-  %i.vq = zext i32 %i.vp to i64
-  %.idx387 = shl nuw nsw i64 %i.vq, 3             ; 2 uses
+  %i.vq = zext i32 %i.vp to i64                   ; 2 uses
+  %.idx387 = shl nuw nsw i64 %i.vq, 3
   %i.vr = getelementptr inbounds nuw i8, ptr %i.uy, i64 %.idx387 ; 3 uses
   %i.vs = load ptr, ptr %13, align 8              ; 4 uses
   %.not.i.i262 = icmp eq i32 %i.vp, 1
   br i1 %.not.i.i262, label %bb.cl, label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
-  %gepdiff388 = add nsw i64 %.idx387, -8
-  %15 = ashr exact i64 %gepdiff388, 3
-  %i.vt = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %15, i1 true)
+  %gepdiff388 = add nsw i64 %i.vq, -1
+  %i.vt = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %gepdiff388, i1 true)
   %i.vu = shl nuw nsw i64 %i.vt, 1
   %i.vv = xor i64 %i.vu, 126
   invoke void @_ZSt16__introsort_loopIPP4exprlN9__gnu_cxx5__ops15_Iter_comp_iterIN13poly_rewriterI16bv_rewriter_coreE6mon_ltEEEEvT_SB_T0_T1_(ptr noundef nonnull %i.vo, ptr noundef nonnull %i.vr, i64 noundef %i.vv, ptr %i.vs)
@@ -1031,17 +1029,16 @@ bb.dx:                                            ; preds = %.noexc330
 
 bb.dy:                                            ; preds = %bb.du
   %i.acy = getelementptr inbounds nuw i8, ptr %i.aah, i64 8 ; 3 uses
-  %i.acz = zext i32 %i.aag to i64
-  %.idx = shl nuw nsw i64 %i.acz, 3               ; 2 uses
+  %i.acz = zext i32 %i.aag to i64                 ; 2 uses
+  %.idx = shl nuw nsw i64 %i.acz, 3
   %i.ada = getelementptr inbounds nuw i8, ptr %i.aah, i64 %.idx ; 3 uses
   %.sroa.0.0.copyload = load ptr, ptr %5, align 8, !tbaa !244 ; 4 uses
   %.not.i.i335 = icmp eq i32 %i.aag, 1
   br i1 %.not.i.i335, label %bb.eb, label %bb.dz
 
 bb.dz:                                            ; preds = %bb.dy
-  %gepdiff = add nsw i64 %.idx, -8
-  %16 = ashr exact i64 %gepdiff, 3
-  %i.adb = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %16, i1 true)
+  %gepdiff = add nsw i64 %i.acz, -1
+  %i.adb = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %gepdiff, i1 true)
   %i.adc = shl nuw nsw i64 %i.adb, 1
   %i.add = xor i64 %i.adc, 126
   invoke void @_ZSt16__introsort_loopIPP4exprlN9__gnu_cxx5__ops15_Iter_comp_iterIN13poly_rewriterI16bv_rewriter_coreE6mon_ltEEEEvT_SB_T0_T1_(ptr noundef nonnull %i.acy, ptr noundef nonnull %i.ada, i64 noundef %i.add, ptr %.sroa.0.0.copyload)

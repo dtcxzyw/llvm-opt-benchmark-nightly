@@ -205,9 +205,8 @@ bb.o:                                             ; preds = %bb.n
   %i.eh = load i32, ptr %i.eg, align 4, !tbaa !192
   %i.ei = getelementptr inbounds i8, ptr %i.ee, i64 -4
   store i32 %i.eh, ptr %i.ei, align 4, !tbaa !637
-  %i.ej = add nuw nsw i64 %i.ed, 1152921504606846975
-  %7 = and i64 %i.ej, 1152921504606846975
-  call void @_ZSt13__adjust_heapIPSt4pairIPN4llvm15DomTreeNodeBaseINS1_17MachineBasicBlockEEES0_IjjEElS7_N9__gnu_cxx5__ops15_Iter_comp_iterINS1_11less_secondEEEEvT_T0_SF_T1_T2_(ptr noundef nonnull %i.ec, i64 noundef 0, i64 noundef %7, ptr %.sroa.02.0.copyload.i.i.i, i64 %.sroa.4.0.copyload.i.i.i)
+  %i.ej = add nsw i64 %i.ed, -1
+  call void @_ZSt13__adjust_heapIPSt4pairIPN4llvm15DomTreeNodeBaseINS1_17MachineBasicBlockEEES0_IjjEElS7_N9__gnu_cxx5__ops15_Iter_comp_iterINS1_11less_secondEEEEvT_T0_SF_T1_T2_(ptr noundef nonnull %i.ec, i64 noundef 0, i64 noundef %i.ej, ptr %.sroa.02.0.copyload.i.i.i, i64 %.sroa.4.0.copyload.i.i.i)
   %.pre.i40 = load i32, ptr %i.c, align 8, !tbaa !110
   %i.ek = add i32 %.pre.i40, -1
   br label %_ZNSt14priority_queueISt4pairIPN4llvm15DomTreeNodeBaseINS1_17MachineBasicBlockEEES0_IjjEENS1_11SmallVectorIS7_Lj32EEENS1_11less_secondEE3popEv.exit

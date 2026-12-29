@@ -205,9 +205,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
   br i1 %.not461.i, label %.lr.ph._crit_edge.i, label %bb.ar
 
 .lr.ph._crit_edge.i:                              ; preds = %.lr.ph.i
-  %.pre575.i = shl nuw nsw i64 %.0391546.i, 32
-  %.pre576.i = add nsw i64 %.pre575.i, -21474836480
-  %.pre577.i = ashr exact i64 %.pre576.i, 32
+  %.pre576.i = add nsw i64 %.0391546.i, -5
   br label %bb.as
 
 bb.ar:                                            ; preds = %.lr.ph.i
@@ -217,15 +215,13 @@ bb.ar:                                            ; preds = %.lr.ph.i
   %i.hr = getelementptr inbounds nuw i8, ptr %.5547.i, i64 5
   store i8 1, ptr %i.hr, align 1, !tbaa !52
   %i.hs = getelementptr inbounds nuw i8, ptr %.5547.i, i64 6
-  %12 = shl nuw nsw i64 %.0391546.i, 32
-  %sext.i = add nsw i64 %12, -21474836480
-  %13 = ashr exact i64 %sext.i, 32                ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hs, ptr align 1 %.0393545.i, i64 %13, i1 false)
+  %sext.i = add nsw i64 %.0391546.i, -5           ; 2 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hs, ptr align 1 %.0393545.i, i64 %sext.i, i1 false)
   %i.ht = getelementptr inbounds nuw i8, ptr %.5547.i, i64 %.0391546.i
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %.lr.ph._crit_edge.i
-  %.pre-phi578.i = phi i64 [ %.pre577.i, %.lr.ph._crit_edge.i ], [ %13, %bb.ar ] ; 2 uses
+  %.pre-phi578.i = phi i64 [ %.pre576.i, %.lr.ph._crit_edge.i ], [ %sext.i, %bb.ar ] ; 2 uses
   %.6.i = phi ptr [ null, %.lr.ph._crit_edge.i ], [ %i.ht, %bb.ar ]
   %i.hu = sub i64 %.0394544.i, %.pre-phi578.i     ; 3 uses
   %i.hv = getelementptr inbounds i8, ptr %.0393545.i, i64 %.pre-phi578.i ; 2 uses

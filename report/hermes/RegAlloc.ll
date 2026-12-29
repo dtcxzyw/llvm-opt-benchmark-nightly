@@ -205,9 +205,8 @@ bb.z:                                             ; preds = %bb.y
   %i.ij = getelementptr inbounds i8, ptr %i.ii, i64 -4 ; 2 uses
   %i.ik = load i32, ptr %i.ij, align 4, !tbaa !22
   store i32 %i.ig, ptr %i.ij, align 4, !tbaa !22
-  %i.il = add nuw nsw i64 %i.ih, 4611686018427387903
-  %7 = and i64 %i.il, 4611686018427387903
-  call fastcc void @"_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes17RegisterAllocator8allocateEN4llvh8ArrayRefIPNS4_10BasicBlockEEEE3$_1EEEvT_T0_SE_T1_T2_"(ptr noundef nonnull %.val91, i64 noundef 0, i64 noundef %7, i32 noundef %i.ik, ptr readonly %.sroa.0.0.copyload.i110)
+  %i.il = add nsw i64 %i.ih, -1
+  call fastcc void @"_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes17RegisterAllocator8allocateEN4llvh8ArrayRefIPNS4_10BasicBlockEEEE3$_1EEEvT_T0_SE_T1_T2_"(ptr noundef nonnull %.val91, i64 noundef 0, i64 noundef %i.il, i32 noundef %i.ik, ptr readonly %.sroa.0.0.copyload.i110)
   %.pre.i111 = load i32, ptr %i.gu, align 8, !tbaa !54
   %i.im = add i32 %.pre.i111, -1
   br label %"_ZNSt14priority_queueIjN4llvh11SmallVectorIjLj32EEEZN6hermes17RegisterAllocator8allocateENS0_8ArrayRefIPNS3_10BasicBlockEEEE3$_1E3popEv.exit"
@@ -503,9 +502,8 @@ bb.ac:                                            ; preds = %_ZNK6hermes8Interva
   %i.na = getelementptr inbounds i8, ptr %i.mz, i64 -4 ; 2 uses
   %i.nb = load i32, ptr %i.na, align 4, !tbaa !22
   store i32 %i.ka, ptr %i.na, align 4, !tbaa !22
-  %i.nc = add nuw nsw i64 %i.my, 4611686018427387903
-  %8 = and i64 %i.nc, 4611686018427387903
-  call fastcc void @"_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes17RegisterAllocator8allocateEN4llvh8ArrayRefIPNS4_10BasicBlockEEEE3$_0EEEvT_T0_SE_T1_T2_"(ptr noundef nonnull %.val95, i64 noundef 0, i64 noundef %8, i32 noundef %i.nb, ptr readonly %.sroa.0.0.copyload.i126)
+  %i.nc = add nsw i64 %i.my, -1
+  call fastcc void @"_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes17RegisterAllocator8allocateEN4llvh8ArrayRefIPNS4_10BasicBlockEEEE3$_0EEEvT_T0_SE_T1_T2_"(ptr noundef nonnull %.val95, i64 noundef 0, i64 noundef %i.nc, i32 noundef %i.nb, ptr readonly %.sroa.0.0.copyload.i126)
   %.pre.i127 = load i32, ptr %i.hf, align 8, !tbaa !54
   %i.nd = add i32 %.pre.i127, -1
   br label %"_ZNSt14priority_queueIjN4llvh11SmallVectorIjLj32EEEZN6hermes17RegisterAllocator8allocateENS0_8ArrayRefIPNS3_10BasicBlockEEEE3$_0E3popEv.exit"
@@ -908,9 +906,8 @@ bb.bc:                                            ; preds = %bb.bb
   %i.zs = load i32, ptr %i.zr, align 4, !tbaa !22
   %i.zt = load i32, ptr %i.zp, align 4, !tbaa !22
   store i32 %i.zt, ptr %i.zr, align 4, !tbaa !22
-  %i.zu = add nuw nsw i64 %i.zo, 4611686018427387903
-  %9 = and i64 %i.zu, 4611686018427387903
-  call fastcc void @"_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes17RegisterAllocator8allocateEN4llvh8ArrayRefIPNS4_10BasicBlockEEEE3$_0EEEvT_T0_SE_T1_T2_"(ptr noundef nonnull %i.zp, i64 noundef 0, i64 noundef %9, i32 noundef %i.zs, ptr readonly %.sroa.0.0.copyload.i138)
+  %i.zu = add nsw i64 %i.zo, -1
+  call fastcc void @"_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_comp_iterIZN6hermes17RegisterAllocator8allocateEN4llvh8ArrayRefIPNS4_10BasicBlockEEEE3$_0EEEvT_T0_SE_T1_T2_"(ptr noundef nonnull %i.zp, i64 noundef 0, i64 noundef %i.zu, i32 noundef %i.zs, ptr readonly %.sroa.0.0.copyload.i138)
   %.pre.i139 = load i32, ptr %i.hf, align 8, !tbaa !54
   br label %"_ZNSt14priority_queueIjN4llvh11SmallVectorIjLj32EEEZN6hermes17RegisterAllocator8allocateENS0_8ArrayRefIPNS3_10BasicBlockEEEE3$_0E3popEv.exit140"
 

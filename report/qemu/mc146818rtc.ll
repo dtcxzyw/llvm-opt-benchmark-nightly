@@ -202,11 +202,9 @@ get_next_alarm.exit:                              ; preds = %bb.v, %bb.w, %bb.y,
   %i.ek = add nsw i32 %i.ei, 86400
   %i.el = select i1 %i.ej, i32 %i.ek, i32 %i.ei
   %i.em = sext i32 %i.el to i64
-  %2 = shl nsw i64 %i.em, 32
-  %sext = add nsw i64 %2, -4294967296
-  %3 = ashr exact i64 %sext, 32
-  %4 = mul nsw i64 %3, 1000000000
-  %i.en = add i64 %4, %i.u                        ; 2 uses
+  %2 = mul nsw i64 %i.em, 1000000000
+  %sext = add i64 %i.u, -1000000000
+  %i.en = add i64 %sext, %2                       ; 2 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 904
   store i64 %i.en, ptr %i.eo, align 8
   %i.ep = load i8, ptr %i.b, align 2

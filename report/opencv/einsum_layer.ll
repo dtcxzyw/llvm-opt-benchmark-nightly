@@ -205,14 +205,12 @@ bb.a:
   call void @_ZN2cv8MatShapeC1ERKS0_(ptr noundef nonnull align 4 dereferenceable(52) %11, ptr noundef nonnull align 4 dereferenceable(52) %i.a)
   %i.b = load i32, ptr %11, align 4, !tbaa !39
   %narrow.i = call i32 @llvm.smax.i32(i32 %i.b, i32 0)
-  %spec.select.i = zext nneg i32 %narrow.i to i64
-  %30 = shl nuw nsw i64 %spec.select.i, 32        ; 2 uses
-  %sext = add nsw i64 %30, -4294967296
-  %31 = ashr exact i64 %sext, 32                  ; 5 uses
+  %spec.select.i = zext nneg i32 %narrow.i to i64 ; 2 uses
+  %sext = add nsw i64 %spec.select.i, -1          ; 5 uses
   %i.c = load i32, ptr %i.a, align 8, !tbaa !39
   %narrow.i56 = call i32 @llvm.smax.i32(i32 %i.c, i32 1)
   %spec.select.i57 = zext nneg i32 %narrow.i56 to i64 ; 2 uses
-  %i.d = icmp ult i64 %31, %spec.select.i57
+  %i.d = icmp ult i64 %sext, %spec.select.i57
   br i1 %i.d, label %_ZNK2cv8MatShapeixEm.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -249,9 +247,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
   br label %common.resume
 
 _ZNK2cv8MatShapeixEm.exit:                        ; preds = %bb.a
-  %sext35 = add nsw i64 %30, -8589934592
-  %32 = ashr exact i64 %sext35, 32                ; 5 uses
-  %i.k = icmp ult i64 %32, %spec.select.i57
+  %sext35 = add nsw i64 %spec.select.i, -2        ; 5 uses
+  %i.k = icmp ult i64 %sext35, %spec.select.i57
   br i1 %i.k, label %_ZNK2cv8MatShapeixEm.exit63, label %bb.e
 
 bb.e:                                             ; preds = %_ZNK2cv8MatShapeixEm.exit
@@ -285,17 +282,17 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i61: ; preds = %b
 
 _ZNK2cv8MatShapeixEm.exit63:                      ; preds = %_ZNK2cv8MatShapeixEm.exit
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 84 ; 2 uses
-  %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.r, i64 %31
+  %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.r, i64 %sext
   %i.t = load i32, ptr %i.s, align 4, !tbaa !40
-  %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.r, i64 %32
+  %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.r, i64 %sext35
   %i.v = load i32, ptr %i.u, align 4, !tbaa !40
   %i.w = icmp eq i32 %i.t, %i.v
   br i1 %i.w, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK2cv8MatShapeixEm.exit63
-  %i.x = call noundef nonnull align 4 dereferenceable(4) ptr @_ZNK2cv8MatShapeixEm(ptr noundef nonnull align 4 dereferenceable(52) %i.a, i64 noundef %31)
+  %i.x = call noundef nonnull align 4 dereferenceable(4) ptr @_ZNK2cv8MatShapeixEm(ptr noundef nonnull align 4 dereferenceable(52) %i.a, i64 noundef %sext)
   %i.y = load i32, ptr %i.x, align 4, !tbaa !40
-  %i.z = call noundef nonnull align 4 dereferenceable(4) ptr @_ZNK2cv8MatShapeixEm(ptr noundef nonnull align 4 dereferenceable(52) %i.a, i64 noundef %32)
+  %i.z = call noundef nonnull align 4 dereferenceable(4) ptr @_ZNK2cv8MatShapeixEm(ptr noundef nonnull align 4 dereferenceable(52) %i.a, i64 noundef %sext35)
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !40
   call void @_ZN2cv6detail17check_failed_autoEiiRKNS0_12CheckContextE(i32 noundef %i.y, i32 noundef %i.aa, ptr noundef nonnull align 8 dereferenceable(48) @_ZZN2cv3dnn21DiagonalInnermostDimsERKNS_3MatEbE15__cv_check__162) #22
   unreachable
@@ -309,7 +306,7 @@ bb.i:                                             ; preds = %_ZNK2cv8MatShapeixE
   br i1 %2, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
-  %i.ac = icmp samesign ult i64 %32, %spec.select.i65
+  %i.ac = icmp samesign ult i64 %sext35, %spec.select.i65
   br i1 %i.ac, label %_ZN2cv8MatShapeixEm.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -342,7 +339,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i67: ; preds = %b
   br label %common.resume
 
 bb.n:                                             ; preds = %bb.i
-  %i.aj = icmp samesign ult i64 %31, %spec.select.i65
+  %i.aj = icmp samesign ult i64 %sext, %spec.select.i65
   br i1 %i.aj, label %_ZN2cv8MatShapeixEm.exit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -375,7 +372,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i72: ; preds = %b
   br label %common.resume
 
 _ZN2cv8MatShapeixEm.exit:                         ; preds = %bb.n, %bb.j
-  %.sink87 = phi i64 [ %32, %bb.j ], [ %31, %bb.n ]
+  %.sink87 = phi i64 [ %sext35, %bb.j ], [ %sext, %bb.n ]
   %i.aq = getelementptr inbounds nuw i8, ptr %12, i64 12
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %i.aq, i64 %.sink87
   store i32 1, ptr %i.ar, align 4, !tbaa !40

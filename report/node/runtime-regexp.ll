@@ -205,8 +205,7 @@ _ZNK2v84base6VectorIKhE6lengthEv.exit62:          ; preds = %_ZNK2v84base6Vector
 
 _ZNK2v84base6VectorIKhE6lengthEv.exit62.split.us.preheader: ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit62
   %i.r = sub nsw i32 0, %i.e
-  %i.s = add nuw nsw i64 %.sroa.5.0.copyload.fr, 4294967294
-  %4 = and i64 %i.s, 4294967295
+  %i.s = add nsw i64 %.sroa.5.0.copyload.fr, -2
   br label %_ZNK2v84base6VectorIKhE6lengthEv.exit62.split.us
 
 _ZNK2v84base6VectorIKhE6lengthEv.exit62.split.us: ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit62.split.us.preheader, %.critedge.us
@@ -242,7 +241,7 @@ bb.d:                                             ; preds = %.preheader.us
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph.us, %bb.f
-  %indvars.iv = phi i64 [ %4, %.lr.ph.us ], [ %indvars.iv.next, %bb.f ] ; 5 uses
+  %indvars.iv = phi i64 [ %i.s, %.lr.ph.us ], [ %indvars.iv.next, %bb.f ] ; 5 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload64, i64 %indvars.iv
   %i.af = load i8, ptr %i.ae, align 1
   %gep = getelementptr i8, ptr %invariant.gep, i64 %indvars.iv
@@ -645,8 +644,7 @@ _ZNK2v84base6VectorIKhE6lengthEv.exit:            ; preds = %_ZNK2v84base6Vector
 
 _ZNK2v84base6VectorIKhE6lengthEv.exit.split.us.preheader: ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit
   %i.s = sub nsw i32 0, %i.e
-  %i.t = add nuw nsw i64 %.sroa.5.0.copyload.fr, 4294967294
-  %4 = and i64 %i.t, 4294967295
+  %i.t = add nsw i64 %.sroa.5.0.copyload.fr, -2
   br label %_ZNK2v84base6VectorIKhE6lengthEv.exit.split.us
 
 _ZNK2v84base6VectorIKhE6lengthEv.exit.split.us:   ; preds = %_ZNK2v84base6VectorIKhE6lengthEv.exit.split.us.preheader, %.critedge.us
@@ -690,7 +688,7 @@ _ZN2v88internal12StringSearchIhtE14CharOccurrenceEPit.exit.us: ; preds = %bb.e, 
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph.us, %bb.g
-  %indvars.iv = phi i64 [ %4, %.lr.ph.us ], [ %indvars.iv.next, %bb.g ] ; 5 uses
+  %indvars.iv = phi i64 [ %i.t, %.lr.ph.us ], [ %indvars.iv.next, %bb.g ] ; 5 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload63, i64 %indvars.iv
   %i.ah = load i8, ptr %i.ag, align 1
   %gep = getelementptr [2 x i8], ptr %invariant.gep, i64 %indvars.iv
@@ -1093,8 +1091,7 @@ _ZNK2v84base6VectorIKtE6lengthEv.exit:            ; preds = %_ZNK2v84base6Vector
 
 _ZNK2v84base6VectorIKtE6lengthEv.exit.split.us.preheader: ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit
   %i.s = sub nsw i32 0, %i.e
-  %i.t = add nuw nsw i64 %.sroa.5.0.copyload.fr, 4294967294
-  %4 = and i64 %i.t, 4294967295
+  %i.t = add nsw i64 %.sroa.5.0.copyload.fr, -2
   br label %_ZNK2v84base6VectorIKtE6lengthEv.exit.split.us
 
 _ZNK2v84base6VectorIKtE6lengthEv.exit.split.us:   ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit.split.us.preheader, %.critedge.us
@@ -1131,7 +1128,7 @@ bb.d:                                             ; preds = %.preheader.us
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph.us, %bb.f
-  %indvars.iv = phi i64 [ %4, %.lr.ph.us ], [ %indvars.iv.next, %bb.f ] ; 5 uses
+  %indvars.iv = phi i64 [ %i.t, %.lr.ph.us ], [ %indvars.iv.next, %bb.f ] ; 5 uses
   %i.ag = getelementptr inbounds nuw [2 x i8], ptr %.sroa.0.0.copyload63, i64 %indvars.iv
   %i.ah = load i16, ptr %i.ag, align 2
   %gep = getelementptr i8, ptr %invariant.gep, i64 %indvars.iv
@@ -1534,8 +1531,7 @@ _ZNK2v84base6VectorIKtE6lengthEv.exit62:          ; preds = %_ZNK2v84base6Vector
 
 _ZNK2v84base6VectorIKtE6lengthEv.exit62.split.us.preheader: ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit62
   %i.s = sub nsw i32 0, %i.e
-  %i.t = add nuw nsw i64 %.sroa.5.0.copyload.fr, 4294967294
-  %4 = and i64 %i.t, 4294967295
+  %i.t = add nsw i64 %.sroa.5.0.copyload.fr, -2
   br label %_ZNK2v84base6VectorIKtE6lengthEv.exit62.split.us
 
 _ZNK2v84base6VectorIKtE6lengthEv.exit62.split.us: ; preds = %_ZNK2v84base6VectorIKtE6lengthEv.exit62.split.us.preheader, %.critedge.us
@@ -1572,7 +1568,7 @@ bb.d:                                             ; preds = %.preheader.us
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph.us, %bb.f
-  %indvars.iv = phi i64 [ %4, %.lr.ph.us ], [ %indvars.iv.next, %bb.f ] ; 5 uses
+  %indvars.iv = phi i64 [ %i.t, %.lr.ph.us ], [ %indvars.iv.next, %bb.f ] ; 5 uses
   %i.ag = getelementptr inbounds nuw [2 x i8], ptr %.sroa.0.0.copyload64, i64 %indvars.iv
   %i.ah = load i16, ptr %i.ag, align 2
   %gep = getelementptr [2 x i8], ptr %invariant.gep, i64 %indvars.iv

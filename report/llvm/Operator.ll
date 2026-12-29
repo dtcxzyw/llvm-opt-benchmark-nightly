@@ -204,21 +204,19 @@ bb.c:                                             ; preds = %bb.a
 
 _ZNK4llvm4User14operand_valuesEv.exit:            ; preds = %bb.b, %bb.c
   %i.j = phi ptr [ %i.e, %bb.b ], [ %i.i, %bb.c ] ; 2 uses
-  %.pre-phi2.i.i.i = phi i64 [ %.pre1.i.i.i, %bb.b ], [ %i.g, %bb.c ] ; 2 uses
-  %.idx = shl nuw nsw i64 %.pre-phi2.i.i.i, 5
+  %.pre-phi2.i.i.i = phi i64 [ %.pre1.i.i.i, %bb.b ], [ %i.g, %bb.c ] ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   store ptr %i.k, ptr %5, align 8, !tbaa !56
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   store i32 0, ptr %i.l, align 8, !tbaa !57
   %i.m = getelementptr inbounds nuw i8, ptr %5, i64 12
   store i32 6, ptr %i.m, align 4, !tbaa !58
-  %gepdiff = add nsw i64 %.idx, -32
-  %7 = ashr exact i64 %gepdiff, 5                 ; 7 uses
-  %i.n = icmp ugt i64 %7, 6
+  %gepdiff = add nsw i64 %.pre-phi2.i.i.i, -1     ; 6 uses
+  %i.n = icmp ugt i64 %gepdiff, 6
   br i1 %i.n, label %bb.d, label %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
 
 bb.d:                                             ; preds = %_ZNK4llvm4User14operand_valuesEv.exit
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %5, ptr noundef nonnull %i.k, i64 noundef %7, i64 noundef 8) #14
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %5, ptr noundef nonnull %i.k, i64 noundef %gepdiff, i64 noundef 8) #14
   %.pre.i.i = load i32, ptr %i.l, align 8, !tbaa !57 ; 2 uses
   %.pre11.i.i = zext i32 %.pre.i.i to i64
   br label %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
@@ -226,19 +224,19 @@ bb.d:                                             ; preds = %_ZNK4llvm4User14ope
 _ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.d, %_ZNK4llvm4User14operand_valuesEv.exit
   %.pre-phi.i.i = phi i64 [ 0, %_ZNK4llvm4User14operand_valuesEv.exit ], [ %.pre11.i.i, %bb.d ]
   %i.o = phi i32 [ 0, %_ZNK4llvm4User14operand_valuesEv.exit ], [ %.pre.i.i, %bb.d ]
-  %8 = icmp sgt i64 %7, 0
-  br i1 %8, label %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i, label %_ZN4llvm11SmallVectorIPKNS_5ValueELj6EEC2INS_4User23const_value_op_iteratorEEERKNS_14iterator_rangeIT_EE.exit
+  %7 = icmp samesign ugt i64 %.pre-phi2.i.i.i, 1
+  br i1 %7, label %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i, label %_ZN4llvm11SmallVectorIPKNS_5ValueELj6EEC2INS_4User23const_value_op_iteratorEEERKNS_14iterator_rangeIT_EE.exit
 
 .lr.ph.i.i.i.i.i.i.i.i.preheader.i.i:             ; preds = %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
   %i.p = load ptr, ptr %5, align 8, !tbaa !56
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %.pre-phi.i.i ; 2 uses
   %i.r = add nsw i64 %.pre-phi2.i.i.i, -2
-  %xtraiter = and i64 %7, 7                       ; 2 uses
+  %xtraiter = and i64 %gepdiff, 7                 ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.prol:                  ; preds = %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol
-  %.010.i.i.i.i.i.i.i.i.i.i.prol = phi i64 [ %i.u, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ], [ %7, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ]
+  %.010.i.i.i.i.i.i.i.i.i.i.prol = phi i64 [ %i.u, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ], [ %gepdiff, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ]
   %.049.i.i.i.i.i.i.i.i.i.i.prol = phi ptr [ %i.t, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ], [ %i.q, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ] ; 2 uses
   %.sroa.05.08.i.i.i.i.i.i.i.i.i.i.pn.prol = phi ptr [ %.sroa.05.08.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ], [ %i.j, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ]
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ]
@@ -252,7 +250,7 @@ _ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.d, %_Z
   br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol, !llvm.loop !91
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.prol.loopexit:         ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i
-  %.010.i.i.i.i.i.i.i.i.i.i.unr = phi i64 [ %7, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ], [ %i.u, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ]
+  %.010.i.i.i.i.i.i.i.i.i.i.unr = phi i64 [ %gepdiff, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ], [ %i.u, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ]
   %.049.i.i.i.i.i.i.i.i.i.i.unr = phi ptr [ %i.q, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ], [ %i.t, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ]
   %.sroa.05.08.i.i.i.i.i.i.i.i.i.i.pn.unr = phi ptr [ %i.j, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i ], [ %.sroa.05.08.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol ]
   %i.v = icmp ult i64 %i.r, 7
@@ -299,7 +297,7 @@ _ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.d, %_Z
   br i1 %i.an, label %.lr.ph.i.i.i.i.i.i.i.i.i.i, label %_ZN4llvm11SmallVectorIPKNS_5ValueELj6EEC2INS_4User23const_value_op_iteratorEEERKNS_14iterator_rangeIT_EE.exit, !llvm.loop !92
 
 _ZN4llvm11SmallVectorIPKNS_5ValueELj6EEC2INS_4User23const_value_op_iteratorEEERKNS_14iterator_rangeIT_EE.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i.i, %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
-  %i.ao = trunc nsw i64 %7 to i32
+  %i.ao = trunc nsw i64 %gepdiff to i32
   %i.ap = add i32 %i.o, %i.ao                     ; 2 uses
   store i32 %i.ap, ptr %i.l, align 8, !tbaa !57
   %i.aq = load i8, ptr %0, align 8, !tbaa !14

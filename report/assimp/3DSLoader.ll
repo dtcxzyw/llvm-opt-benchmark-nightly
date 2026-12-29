@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.sroa.040.0 = phi ptr [ %0, %bb.d ], [ %.sroa.040.0.be, %.backedge ] ; 15 uses
+  %.sroa.040.0 = phi ptr [ %0, %bb.d ], [ %.sroa.040.0.be, %.backedge ] ; 16 uses
   %.083 = phi i64 [ %i.i, %bb.d ], [ %.083.be, %.backedge ] ; 13 uses
-  %.0 = phi i64 [ %i.f, %bb.d ], [ %.0.be, %.backedge ] ; 8 uses
+  %.0 = phi i64 [ %i.f, %bb.d ], [ %.0.be, %.backedge ] ; 9 uses
   %i.p = sub nsw i64 %.0, %.083                   ; 9 uses
   %i.q = icmp slt i64 %.083, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -299,19 +299,17 @@ bb.i:                                             ; preds = %bb.e
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %i.ag = getelementptr inbounds [16 x i8], ptr %.sroa.040.0, i64 %.0 ; 2 uses
+  %i.ag = getelementptr inbounds [16 x i8], ptr %.sroa.040.0, i64 %.0
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -16 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, ptr noundef nonnull align 8 dereferenceable(16) %i.ah, i64 16, i1 false)
   %.idx = shl nuw nsw i64 %.0, 4
-  %i.ai = add nsw i64 %.idx, -16                  ; 3 uses
-  %8 = ashr exact i64 %i.ai, 4                    ; 2 uses
-  %i.aj = icmp sgt i64 %8, 1
+  %i.ai = add nsw i64 %.idx, -16                  ; 2 uses
+  %i.aj = icmp sgt i64 %.0, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !90
 
 bb.k:                                             ; preds = %bb.j
-  %9 = sub nsw i64 0, %8
-  %10 = getelementptr inbounds [16 x i8], ptr %i.ag, i64 %9
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %10, ptr nonnull align 8 %.sroa.040.0, i64 %i.ai, i1 false)
+  %8 = getelementptr inbounds nuw i8, ptr %.sroa.040.0, i64 16
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %8, ptr nonnull align 8 %.sroa.040.0, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPN6Assimp4D3DS10aiFloatKeyESt6vectorIS4_SaIS4_EEEES9_ET0_T_SB_SA_.exit
 
 bb.l:                                             ; preds = %bb.j

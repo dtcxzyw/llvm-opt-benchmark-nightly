@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %_ZN4llvm11makeSampl
   %i.af = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !244 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !248 ; 3 uses
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !248 ; 2 uses
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !173
   %i.ak = getelementptr i8, ptr %i.aj, i64 8
   %.val.i = load i32, ptr %i.ak, align 8
@@ -213,20 +213,19 @@ bb.f:                                             ; preds = %_ZN4llvm11makeSampl
   br i1 %spec.select.i.i, label %_ZN4llvm11makeSamplerISt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EERNS_11SmallVectorIPNS_8FunctionELj32EEES5_EENS_16ReservoirSamplerIT1_T_EERSA_OT0_.exit.thread, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 8 ; 3 uses
+  %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 8 ; 4 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.ag, i64 12
   %i.ao = load i32, ptr %i.an, align 4, !tbaa !450
   %i.ap = zext i32 %i.ao to i64
-  %.idx.i.i61 = shl nuw nsw i64 %i.ap, 3          ; 2 uses
-  %gepdiff.i.i = add nsw i64 %.idx.i.i61, -8      ; 2 uses
-  %14 = ashr exact i64 %gepdiff.i.i, 3            ; 3 uses
-  %i.aq = getelementptr i8, ptr %i.ai, i64 %.idx.i.i61
-  %i.ar = lshr i64 %14, 2                         ; 2 uses
+  %gepdiff.i.i = add nsw i64 %i.ap, -1            ; 4 uses
+  %.idx1.i.i = shl nuw nsw i64 %gepdiff.i.i, 3    ; 2 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.am, i64 %.idx1.i.i
+  %i.ar = lshr i64 %gepdiff.i.i, 2                ; 2 uses
   %.not.i.i62 = icmp eq i64 %i.ar, 0
   br i1 %.not.i.i62, label %._crit_edge.i.i.i.i.i.i.i, label %.lr.ph.preheader.i.i.i.i.i.i.i
 
 .lr.ph.preheader.i.i.i.i.i.i.i:                   ; preds = %bb.g
-  %i.as = and i64 %gepdiff.i.i, 9223372036854775776
+  %i.as = and i64 %.idx1.i.i, 9223372036854775776
   %scevgep.i.i.i.i.i.i.i = getelementptr i8, ptr %i.am, i64 %i.as
   br label %.lr.ph.i.i.i.i.i.i.i
 
@@ -274,11 +273,11 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.bg, label %.lr.ph.i.i.i.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i.i.i.i, !llvm.loop !441
 
 ._crit_edge.loopexit.i.i.i.i.i.i.i:               ; preds = %bb.k
-  %i.bh = and i64 %14, 3
+  %i.bh = and i64 %gepdiff.i.i, 3
   br label %._crit_edge.i.i.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i.i.i:                        ; preds = %._crit_edge.loopexit.i.i.i.i.i.i.i, %bb.g
-  %.pre-phi56.i.i.i.i.i.i.i = phi i64 [ %i.bh, %._crit_edge.loopexit.i.i.i.i.i.i.i ], [ %14, %bb.g ]
+  %.pre-phi56.i.i.i.i.i.i.i = phi i64 [ %i.bh, %._crit_edge.loopexit.i.i.i.i.i.i.i ], [ %gepdiff.i.i, %bb.g ]
   %.029.lcssa.i.i.i.i.i.i.i = phi ptr [ %scevgep.i.i.i.i.i.i.i, %._crit_edge.loopexit.i.i.i.i.i.i.i ], [ %i.am, %bb.g ] ; 5 uses
   switch i64 %.pre-phi56.i.i.i.i.i.i.i, label %"_ZN4llvm6any_ofINS_8ArrayRefIPNS_4TypeEEEZL21isUnsupportedFunctionPNS_8FunctionEE3$_0EEbOT_T0_.exit.thread.i" [
     i64 3, label %bb.l

@@ -205,10 +205,10 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ba, %bb.ar, %bb.
   %narrow = icmp ult i32 %i.fb, -2
   %i.fc = zext i1 %narrow to i32
   %i.fd = add nuw nsw i32 %i.bc, %i.fc            ; 4 uses
-  %i.fe = zext nneg i32 %i.fd to i64              ; 6 uses
+  %i.fe = zext nneg i32 %i.fd to i64              ; 5 uses
   %i.ff = shl nuw nsw i64 %i.fe, 2                ; 3 uses
   %i.fg = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ff) #17
-          to label %.noexc422 unwind label %.body268.thread470 ; 15 uses
+          to label %.noexc422 unwind label %.body268.thread470 ; 14 uses
 
 .body268.thread470:                               ; preds = %bb.m, %bb.a, %bb.as, %bb.aq, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i
   %i.fh = landingpad { ptr, i32 }
@@ -228,15 +228,12 @@ _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i: ; preds = %.noexc422
   br label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i, %.noexc422
-  %i.fl = getelementptr inbounds nuw [4 x i8], ptr %i.fg, i64 %i.fe
+  %i.fl = getelementptr [4 x i8], ptr %i.fg, i64 %i.fe ; 2 uses
   %wide.trip.count = zext nneg i32 %i.bc to i64
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.bf
-  %52 = shl nuw nsw i64 %i.fe, 32
-  %sext = add nsw i64 %52, -4294967296
-  %53 = lshr exact i64 %sext, 30
-  %i.fm = getelementptr inbounds nuw i8, ptr %i.fg, i64 %53
+  %i.fm = getelementptr i8, ptr %i.fl, i64 -4
   store i32 2, ptr %i.fm, align 4, !tbaa !58
   %i.fn = add nsw i32 %i.fd, -1
   %i.fo = icmp slt i32 %.0156, %i.fn

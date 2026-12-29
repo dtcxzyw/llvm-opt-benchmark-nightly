@@ -205,17 +205,16 @@ bb.x:                                             ; preds = %_ZL24kernelNeedsByV
   %i.gq = getelementptr inbounds nuw i8, ptr %i.gm, i64 12
   %i.gr = load i32, ptr %i.gq, align 4, !tbaa !305
   %i.gs = zext i32 %i.gr to i64
-  %.idx.i.i.i = shl nuw nsw i64 %i.gs, 3
-  %gepdiff.i.i.i = add nsw i64 %.idx.i.i.i, -8    ; 3 uses
-  %17 = ashr exact i64 %gepdiff.i.i.i, 3          ; 3 uses
+  %gepdiff.i.i.i = add nsw i64 %i.gs, -1          ; 5 uses
   store ptr %i.d, ptr %15, align 8, !tbaa !85
   store i32 0, ptr %i.e, align 8, !tbaa !86
   store i32 6, ptr %i.f, align 4, !tbaa !306
-  %i.gt = icmp ugt i64 %17, 6
+  %.idx.i.i.i = shl nuw nsw i64 %gepdiff.i.i.i, 3
+  %i.gt = icmp ugt i64 %gepdiff.i.i.i, 6
   br i1 %i.gt, label %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.thread.i.i.i, label %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.i.i.i
 
 _ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.thread.i.i.i: ; preds = %bb.x
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %15, ptr noundef nonnull %i.d, i64 noundef %17, i64 noundef 8) #14
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %15, ptr noundef nonnull %i.d, i64 noundef %gepdiff.i.i.i, i64 noundef 8) #14
   %.pre8.pre.i.i.i.i = load i32, ptr %i.e, align 8, !tbaa !86
   %i.gu = zext i32 %.pre8.pre.i.i.i.i to i64
   %.pre.i.i = load ptr, ptr %15, align 8, !tbaa !85
@@ -229,13 +228,13 @@ bb.y:                                             ; preds = %_ZN4llvm15SmallVect
   %i.gv = phi ptr [ %.pre.i.i, %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.thread.i.i.i ], [ %i.d, %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.i.i.i ]
   %.pre8.i5.i.i.i = phi i64 [ %i.gu, %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.thread.i.i.i ], [ 0, %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.i.i.i ]
   %i.gw = getelementptr inbounds nuw [8 x i8], ptr %i.gv, i64 %.pre8.i5.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gw, ptr nonnull align 8 %i.gp, i64 %gepdiff.i.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gw, ptr nonnull align 8 %i.gp, i64 %.idx.i.i.i, i1 false)
   %.pre.i.i.i.i = load i32, ptr %i.e, align 8, !tbaa !86
   br label %_ZN4llvm11SmallVectorIPNS_4TypeELj6EEC2IS2_vEENS_8ArrayRefIT_EE.exit.i.i
 
 _ZN4llvm11SmallVectorIPNS_4TypeELj6EEC2IS2_vEENS_8ArrayRefIT_EE.exit.i.i: ; preds = %bb.y, %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.i.i.i
   %i.gx = phi i32 [ 0, %_ZN4llvm15SmallVectorImplIPNS_4TypeEE7reserveEm.exit.i.i.i.i ], [ %.pre.i.i.i.i, %bb.y ]
-  %i.gy = trunc i64 %17 to i32
+  %i.gy = trunc i64 %gepdiff.i.i.i to i32
   %i.gz = add i32 %i.gx, %i.gy
   store i32 %i.gz, ptr %i.e, align 8, !tbaa !86
   %i.ha = load i16, ptr %i.cc, align 2, !tbaa !27 ; 2 uses
@@ -638,20 +637,19 @@ bb.ck:                                            ; preds = %bb.cc
   %i.qv = getelementptr inbounds nuw i8, ptr %i.qh, i64 4
   %i.qw = load i32, ptr %i.qv, align 4
   %i.qx = and i32 %i.qw, 268435455                ; 2 uses
-  %i.qy = zext nneg i32 %i.qx to i64
-  %i.qz = shl nuw nsw i64 %i.qy, 5                ; 3 uses
+  %i.qy = zext nneg i32 %i.qx to i64              ; 2 uses
+  %i.qz = shl nuw nsw i64 %i.qy, 5                ; 2 uses
   %i.ra = sub nsw i64 32, %i.qz
   %i.rb = getelementptr inbounds i8, ptr %i.qh, i64 %i.ra ; 2 uses
   store ptr %i.bd, ptr %2, align 8, !tbaa !85
   store i32 0, ptr %i.be, align 8, !tbaa !86
   store i32 4, ptr %i.bf, align 4, !tbaa !306
-  %gepdiff.i.i.i.i.i = add nsw i64 %i.qz, -32
-  %18 = ashr exact i64 %gepdiff.i.i.i.i.i, 5      ; 3 uses
-  %i.rc = icmp ugt i64 %18, 4
+  %gepdiff.i.i.i.i.i = add nsw i64 %i.qy, -1      ; 3 uses
+  %i.rc = icmp ugt i64 %gepdiff.i.i.i.i.i, 4
   br i1 %i.rc, label %bb.cl, label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i.i.i.i.i
 
 bb.cl:                                            ; preds = %bb.ck
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %i.bd, i64 noundef %18, i64 noundef 8) #14
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %i.bd, i64 noundef %gepdiff.i.i.i.i.i, i64 noundef 8) #14
   %.pre.i.i.i.i.i.i.i = load i32, ptr %i.be, align 8, !tbaa !86 ; 2 uses
   %.pre8.i.i.i.i.i.i.i = zext i32 %.pre.i.i.i.i.i.i.i to i64
   %.pre.pre.i.i.i.i.i = load ptr, ptr %2, align 8, !tbaa !85
@@ -730,7 +728,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i.i.i.i.i: ; preds = %
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.7, label %_ZN4llvm11SmallVectorIPNS_5ValueELj4EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, !llvm.loop !172
 
 _ZN4llvm11SmallVectorIPNS_5ValueELj4EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i.i.i.i.i
-  %i.sk = trunc nsw i64 %18 to i32
+  %i.sk = trunc nsw i64 %gepdiff.i.i.i.i.i to i32
   %i.sl = add i32 %i.rd, %i.sk                    ; 4 uses
   store i32 %i.sl, ptr %i.be, align 8, !tbaa !86
   %i.sm = getelementptr inbounds nuw i8, ptr %i.qh, i64 72

@@ -205,7 +205,7 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 21 uses
   %i.r = load i32, ptr %i.q, align 4
   %i.s = and i32 %i.r, 268435455                  ; 2 uses
-  %i.t = zext nneg i32 %i.s to i64                ; 2 uses
+  %i.t = zext nneg i32 %i.s to i64                ; 4 uses
   %.neg = mul nsw i64 %i.t, -32
   %i.u = getelementptr inbounds i8, ptr %1, i64 %.neg ; 2 uses
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !115  ; 15 uses
@@ -218,14 +218,12 @@ bb.a:
   %i.z = getelementptr inbounds nuw i8, ptr %12, i64 12
   store i32 8, ptr %i.z, align 4, !tbaa !145
   %i.aa = ptrtoint ptr %1 to i64
-  %.idx.neg = shl nuw nsw i64 %i.t, 5             ; 2 uses
-  %gepdiff = add nsw i64 %.idx.neg, -32
-  %62 = ashr exact i64 %gepdiff, 5                ; 3 uses
-  %i.ab = icmp ugt i64 %62, 8
+  %gepdiff = add nsw i64 %i.t, -1                 ; 3 uses
+  %i.ab = icmp ugt i64 %gepdiff, 8
   br i1 %i.ab, label %bb.b, label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
 
 bb.b:                                             ; preds = %bb.a
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(80) %12, ptr noundef nonnull %i.x, i64 noundef %62, i64 noundef 8) #24
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(80) %12, ptr noundef nonnull %i.x, i64 noundef %gepdiff, i64 noundef 8) #24
   %.pre.i.i = load i32, ptr %i.y, align 8, !tbaa !141 ; 2 uses
   %.pre8.i.i = zext i32 %.pre.i.i to i64
   %.pre.pre = load ptr, ptr %12, align 8, !tbaa !37
@@ -240,9 +238,9 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.b, %bb.
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
   %i.ad = getelementptr inbounds nuw [8 x i8], ptr %.pre, i64 %.pre-phi.i.i ; 2 uses
-  %i.ae = add nsw i64 %.idx.neg, -64              ; 2 uses
-  %63 = lshr exact i64 %i.ae, 5
-  %i.af = add nuw nsw i64 %63, 1
+  %i.ae = add nuw nsw i64 %i.t, 576460752303423486
+  %62 = and i64 %i.ae, 576460752303423487
+  %i.af = add nuw nsw i64 %i.t, 7
   %xtraiter = and i64 %i.af, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol
@@ -262,7 +260,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.b, %bb.
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.preheader.i.i
   %.011.i.i.i.i.i.i.unr = phi ptr [ %i.ad, %.lr.ph.i.i.i.i.preheader.i.i ], [ %i.ai, %.lr.ph.i.i.i.i.i.i.prol ]
   %.0810.i.i.i.i.i.i.unr = phi ptr [ %i.w, %.lr.ph.i.i.i.i.preheader.i.i ], [ %i.ah, %.lr.ph.i.i.i.i.i.i.prol ]
-  %i.aj = icmp ult i64 %i.ae, 224
+  %i.aj = icmp samesign ult i64 %62, 7
   br i1 %i.aj, label %_ZN4llvm11SmallVectorIPNS_5ValueELj8EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i
@@ -304,7 +302,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.b, %bb.
   br i1 %.not.i.i.i.i.i.i.7, label %_ZN4llvm11SmallVectorIPNS_5ValueELj8EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !3
 
 _ZN4llvm11SmallVectorIPNS_5ValueELj8EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit: ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i, %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
-  %i.bi = trunc nsw i64 %62 to i32
+  %i.bi = trunc nsw i64 %gepdiff to i32
   %i.bj = add i32 %i.ac, %i.bi                    ; 2 uses
   store i32 %i.bj, ptr %i.y, align 8, !tbaa !141
   %i.bk = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -707,14 +705,12 @@ bb.dr:                                            ; preds = %bb.dq
 bb.ds:                                            ; preds = %bb.dr
   %i.sy = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.sz = load ptr, ptr %i.bm, align 8, !tbaa !341
-  %.idx = shl nuw nsw i64 %i.sk, 3
-  %i.ta = add nsw i64 %.idx, -8
-  %64 = ashr exact i64 %i.ta, 3
+  %i.ta = add nsw i64 %i.sk, -1
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #24
   %i.tb = getelementptr inbounds nuw i8, ptr %23, i64 32
   store i16 257, ptr %i.tb, align 8
   %i.tc = call i32 @_ZNK4llvm17GetElementPtrInst14getNoWrapFlagsEv(ptr noundef nonnull align 8 dereferenceable(88) %1) #24
-  %i.td = call noundef ptr @_ZN4llvm13IRBuilderBase9CreateGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14GEPNoWrapFlagsE(ptr noundef nonnull align 8 dereferenceable(88) %i.sy, ptr noundef %i.sz, ptr noundef %i.v, ptr nonnull %i.si, i64 %64, ptr noundef nonnull align 8 dereferenceable(34) %23, i32 %i.tc)
+  %i.td = call noundef ptr @_ZN4llvm13IRBuilderBase9CreateGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14GEPNoWrapFlagsE(ptr noundef nonnull align 8 dereferenceable(88) %i.sy, ptr noundef %i.sz, ptr noundef %i.v, ptr nonnull %i.si, i64 %i.ta, ptr noundef nonnull align 8 dereferenceable(34) %23, i32 %i.tc)
   %i.te = call noundef ptr @_ZN4llvm12InstCombiner19replaceInstUsesWithERNS_11InstructionEPNS_5ValueE(ptr noundef nonnull align 8 dereferenceable(1240) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef %i.td)
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #24
   br label %bb.ib
@@ -786,14 +782,12 @@ bb.dx:                                            ; preds = %bb.dw
   %i.uo = getelementptr inbounds nuw i8, ptr %i.un, i64 8
   %i.up = load i32, ptr %i.y, align 8, !tbaa !141
   %i.uq = zext i32 %i.up to i64
-  %.idx817 = shl nuw nsw i64 %i.uq, 3
-  %gepdiff818 = add nsw i64 %.idx817, -8
-  %65 = ashr exact i64 %gepdiff818, 3
+  %gepdiff818 = add nsw i64 %i.uq, -1
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #24
   %i.ur = getelementptr inbounds nuw i8, ptr %25, i64 32
   store i16 257, ptr %i.ur, align 8
   %i.us = call i32 @_ZNK4llvm17GetElementPtrInst14getNoWrapFlagsEv(ptr noundef nonnull align 8 dereferenceable(88) %1) #24
-  %i.ut = call noundef ptr @_ZN4llvm13IRBuilderBase9CreateGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14GEPNoWrapFlagsE(ptr noundef nonnull align 8 dereferenceable(88) %i.uf, ptr noundef %i.ug, ptr noundef %i.um, ptr nonnull %i.uo, i64 %65, ptr noundef nonnull align 8 dereferenceable(34) %25, i32 %i.us)
+  %i.ut = call noundef ptr @_ZN4llvm13IRBuilderBase9CreateGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14GEPNoWrapFlagsE(ptr noundef nonnull align 8 dereferenceable(88) %i.uf, ptr noundef %i.ug, ptr noundef %i.um, ptr nonnull %i.uo, i64 %gepdiff818, ptr noundef nonnull align 8 dereferenceable(34) %25, i32 %i.us)
   %i.uu = call noundef ptr @_ZN4llvm12InstCombiner19replaceInstUsesWithERNS_11InstructionEPNS_5ValueE(ptr noundef nonnull align 8 dereferenceable(1240) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef %i.ut)
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #24
@@ -1196,7 +1190,7 @@ _ZN4llvm12PatternMatch5matchINS_5ValueENS_19PatternMatchHelpers10match_bindINS_1
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.c = load i32, ptr %i.b, align 4
   %i.d = and i32 %i.c, 268435455                  ; 2 uses
-  %i.e = zext nneg i32 %i.d to i64                ; 2 uses
+  %i.e = zext nneg i32 %i.d to i64                ; 4 uses
   %.neg = mul nsw i64 %i.e, -32
   %i.f = getelementptr inbounds i8, ptr %0, i64 %.neg ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !115  ; 9 uses
@@ -1278,14 +1272,12 @@ bb.d:                                             ; preds = %_ZNK4llvm4User10get
   store i32 0, ptr %i.ax, align 8, !tbaa !141
   %i.ay = getelementptr inbounds nuw i8, ptr %6, i64 12
   store i32 4, ptr %i.ay, align 4, !tbaa !145
-  %.idx.neg = shl nuw nsw i64 %i.e, 5             ; 2 uses
-  %gepdiff = add nsw i64 %.idx.neg, -32
-  %10 = ashr exact i64 %gepdiff, 5                ; 3 uses
-  %i.az = icmp ugt i64 %10, 4
+  %gepdiff = add nsw i64 %i.e, -1                 ; 3 uses
+  %i.az = icmp ugt i64 %gepdiff, 4
   br i1 %i.az, label %bb.e, label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
 
 bb.e:                                             ; preds = %bb.d
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %6, ptr noundef nonnull %i.aw, i64 noundef %10, i64 noundef 8) #24
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %6, ptr noundef nonnull %i.aw, i64 noundef %gepdiff, i64 noundef 8) #24
   %.pre.i.i = load i32, ptr %i.ax, align 8, !tbaa !141 ; 2 uses
   %.pre8.i.i = zext i32 %.pre.i.i to i64
   br label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
@@ -1299,9 +1291,9 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.e, %bb.
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
   %i.bb = load ptr, ptr %6, align 8, !tbaa !37
   %i.bc = getelementptr inbounds nuw [8 x i8], ptr %i.bb, i64 %.pre-phi.i.i ; 2 uses
-  %i.bd = add nsw i64 %.idx.neg, -64              ; 2 uses
-  %11 = lshr exact i64 %i.bd, 5
-  %i.be = add nuw nsw i64 %11, 1
+  %i.bd = add nuw nsw i64 %i.e, 576460752303423486
+  %10 = and i64 %i.bd, 576460752303423487
+  %i.be = add nuw nsw i64 %i.e, 7
   %xtraiter = and i64 %i.be, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol
@@ -1321,7 +1313,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.e, %bb.
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.preheader.i.i
   %.011.i.i.i.i.i.i.unr = phi ptr [ %i.bc, %.lr.ph.i.i.i.i.preheader.i.i ], [ %i.bh, %.lr.ph.i.i.i.i.i.i.prol ]
   %.0810.i.i.i.i.i.i.unr = phi ptr [ %i.av, %.lr.ph.i.i.i.i.preheader.i.i ], [ %i.bg, %.lr.ph.i.i.i.i.i.i.prol ]
-  %i.bi = icmp ult i64 %i.bd, 224
+  %i.bi = icmp samesign ult i64 %10, 7
   br i1 %i.bi, label %_ZN4llvm11SmallVectorIPNS_5ValueELj4EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i
@@ -1363,7 +1355,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.e, %bb.
   br i1 %.not.i.i.i.i.i.i.7, label %_ZN4llvm11SmallVectorIPNS_5ValueELj4EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !3
 
 _ZN4llvm11SmallVectorIPNS_5ValueELj4EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit: ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i, %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i
-  %i.ch = trunc nsw i64 %10 to i32
+  %i.ch = trunc nsw i64 %gepdiff to i32
   %i.ci = add i32 %i.ba, %i.ch
   store i32 %i.ci, ptr %i.ax, align 8, !tbaa !141
   %i.cj = call i32 @_ZNK4llvm17GetElementPtrInst14getNoWrapFlagsEv(ptr noundef nonnull align 8 dereferenceable(88) %0) #24 ; 4 uses
@@ -1766,9 +1758,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -1917,22 +1909,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !202
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !146
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm8ConstantES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -2335,9 +2325,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -2486,22 +2476,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !262
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !146
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm17DbgVariableRecordES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j

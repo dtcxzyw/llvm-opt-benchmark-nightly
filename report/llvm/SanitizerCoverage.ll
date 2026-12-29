@@ -204,16 +204,15 @@ bb.j:                                             ; preds = %bb.i, %_ZN4llvm23Sm
   %i.ch = load ptr, ptr %6, align 8, !tbaa !27    ; 3 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 16 ; 3 uses
   %i.cj = load i32, ptr %i.e, align 8, !tbaa !56  ; 3 uses
-  %i.ck = zext i32 %i.cj to i64
-  %.idx = shl nuw nsw i64 %i.ck, 3                ; 2 uses
+  %i.ck = zext i32 %i.cj to i64                   ; 2 uses
+  %.idx = shl nuw nsw i64 %i.ck, 3
   %i.cl = getelementptr inbounds nuw i8, ptr %i.ch, i64 %.idx ; 3 uses
   %.not.i.i.i.i = icmp eq i32 %i.cj, 2
   br i1 %.not.i.i.i.i, label %"_ZN4llvm4sortINS_14iterator_rangeIPPNS_8ConstantEEEZN12_GLOBAL__N_123ModuleSanitizerCoverage20InjectTraceForSwitchERNS_8FunctionENS_8ArrayRefIPNS_11InstructionEEERPNS_5ValueEE3$_0EEvOT_T0_.exit", label %bb.k
 
 bb.k:                                             ; preds = %._crit_edge
-  %gepdiff = add nsw i64 %.idx, -16
-  %13 = ashr exact i64 %gepdiff, 3
-  %i.cm = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %13, i1 true)
+  %gepdiff = add nsw i64 %i.ck, -2
+  %i.cm = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %gepdiff, i1 true)
   %i.cn = shl nuw nsw i64 %i.cm, 1
   %i.co = xor i64 %i.cn, 126
   call fastcc void @"_ZSt16__introsort_loopIPPN4llvm8ConstantElN9__gnu_cxx5__ops15_Iter_comp_iterIZN12_GLOBAL__N_123ModuleSanitizerCoverage20InjectTraceForSwitchERNS0_8FunctionENS0_8ArrayRefIPNS0_11InstructionEEERPNS0_5ValueEE3$_0EEEvT_SK_T0_T1_"(ptr noundef nonnull %i.ci, ptr noundef %i.cl, i64 noundef %i.co)

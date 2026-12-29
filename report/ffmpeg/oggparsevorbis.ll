@@ -145,10 +145,8 @@ bb.h:                                             ; preds = %bb.g
   %i.ay = mul nsw i64 %i.at, 3
   %i.az = sdiv i64 %i.ay, 4                       ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #9
-  %5 = shl nsw i64 %i.az, 32
-  %sext58.i = add nsw i64 %5, 274877906944
-  %6 = ashr exact i64 %sext58.i, 32
-  %i.ba = call noalias ptr @av_malloc(i64 noundef %6) #9 ; 3 uses
+  %sext58.i = add nsw i64 %i.az, 64
+  %i.ba = call noalias ptr @av_malloc(i64 noundef %sext58.i) #9 ; 3 uses
   store ptr %i.ba, ptr %i.f, align 8, !tbaa !22
   %.not59.i = icmp eq ptr %i.ba, null
   br i1 %.not59.i, label %.sink.split, label %bb.i

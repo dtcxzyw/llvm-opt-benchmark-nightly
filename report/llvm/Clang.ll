@@ -205,13 +205,12 @@ _ZN4llvmeqENS_9StringRefES0_.exit.i.i25.i.i.i.i:  ; preds = %_ZN4llvm9StringRefC
   br i1 %i.cl, label %.lr.ph.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !620
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_125AddUnalignedAccessWarningERN4llvm11SmallVectorIPKcLj16EEEE3$_0EclISt16reverse_iteratorIPS6_EEEbT_.exit28.thread.i.i.i.i"
-  %.idx16 = shl nuw nsw i64 %i.d, 3
-  %.pre96.i.i.i.i = add nsw i64 %i.g, %.idx16
-  %1 = ashr exact i64 %.pre96.i.i.i.i, 3
+  %1 = ashr exact i64 %i.g, 3
+  %.pre96.i.i.i.i = add nsw i64 %1, %i.d
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.a
-  %.pre-phi97.i.i.i.i = phi i64 [ %1, %._crit_edge.loopexit.i.i.i.i ], [ %i.d, %bb.a ]
+  %.pre-phi97.i.i.i.i = phi i64 [ %.pre96.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.d, %bb.a ]
   %i.cm = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.e, %bb.a ] ; 5 uses
   switch i64 %.pre-phi97.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit [
     i64 3, label %bb.b
@@ -614,7 +613,7 @@ _ZN4llvm15SmallVectorImplIPKcE6insertEPS2_OS2_.exit: ; preds = %bb.c, %bb.d, %_Z
   %i.ao = phi i32 [ %.pre, %bb.c ], [ %i.s, %bb.d ], [ %i.an, %_ZSt13move_backwardIPPKcS2_ET0_T_S4_S3_.exit.i.i ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
   %i.ap = load ptr, ptr %2, align 8, !tbaa !143   ; 2 uses
-  %i.aq = zext i32 %i.ao to i64                   ; 2 uses
+  %i.aq = zext i32 %i.ao to i64                   ; 3 uses
   %.idx = shl nuw nsw i64 %i.aq, 3                ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 %.idx
   %i.as = icmp eq i32 %i.ao, 1
@@ -647,12 +646,13 @@ bb.n:                                             ; preds = %bb.m
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull %i.ay, i64 noundef %i.ax, i64 noundef 8) #21
   %.pre.i.i16 = load ptr, ptr %2, align 8, !tbaa !143
   %.pre11.i.i17 = load i32, ptr %i.k, align 8, !tbaa !140 ; 2 uses
-  %.pre14.i.i18 = zext i32 %.pre11.i.i17 to i64
+  %.pre14.i.i18 = zext i32 %.pre11.i.i17 to i64   ; 2 uses
   %.pre81 = shl nuw nsw i64 %.pre14.i.i18, 3
   br label %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE28reserveForParamAndGetAddressERS2_m.exit.i.i19
 
 _ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE28reserveForParamAndGetAddressERS2_m.exit.i.i19: ; preds = %bb.n, %bb.m
   %.idx.i.i21.pre-phi = phi i64 [ %.pre81, %bb.n ], [ %.idx, %bb.m ] ; 2 uses
+  %.pre-phi.i.i20 = phi i64 [ %.pre14.i.i18, %bb.n ], [ %i.aq, %bb.m ] ; 2 uses
   %i.az = phi i32 [ %.pre11.i.i17, %bb.n ], [ %i.ao, %bb.m ] ; 2 uses
   %i.ba = phi ptr [ %.pre.i.i16, %bb.n ], [ %i.ap, %bb.m ] ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 8 ; 3 uses
@@ -660,13 +660,12 @@ _ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE28reserveForParamAndGetAddressERS2_m.e
   %i.bd = getelementptr inbounds i8, ptr %i.bc, i64 -8 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !156
   store ptr %i.be, ptr %i.bc, align 8, !tbaa !156
-  %gepdiff.i.i23 = add nsw i64 %.idx.i.i21.pre-phi, -16 ; 3 uses
-  %6 = ashr exact i64 %gepdiff.i.i23, 3           ; 2 uses
-  %7 = icmp sgt i64 %6, 1
-  br i1 %7, label %bb.o, label %bb.p, !prof !142
+  %gepdiff.i.i23 = add nsw i64 %.idx.i.i21.pre-phi, -16 ; 2 uses
+  %6 = icmp samesign ugt i64 %.pre-phi.i.i20, 3
+  br i1 %6, label %bb.o, label %bb.p, !prof !142
 
 bb.o:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE28reserveForParamAndGetAddressERS2_m.exit.i.i19
-  %i.bf = sub nsw i64 0, %6
+  %i.bf = sub nsw i64 2, %.pre-phi.i.i20
   %i.bg = getelementptr inbounds [8 x i8], ptr %i.bc, i64 %i.bf
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.bg, ptr nonnull align 8 %i.bb, i64 %gepdiff.i.i23, i1 false)
   %.pre12.i.i26 = load i32, ptr %i.k, align 8, !tbaa !140

@@ -205,8 +205,7 @@ _ZNKSt6vectorIPN4llvm4TypeESaIS2_EE12_M_check_lenEmPKc.exit.i.i.i: ; preds = %bb
   %i.ce = getelementptr inbounds nuw i8, ptr %i.ca, i64 12
   %i.cf = load i32, ptr %i.ce, align 4, !tbaa !2450
   %i.cg = zext i32 %i.cf to i64
-  %.idx.i = shl nuw nsw i64 %i.cg, 3
-  %13 = getelementptr i8, ptr %i.cc, i64 %.idx.i
+  %13 = getelementptr [8 x i8], ptr %i.cc, i64 %i.cg
   call void @_ZNSt6vectorIPN4llvm4TypeESaIS2_EE15_M_range_insertIPKS2_EEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EET_SC_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr nonnull %i.by, ptr noundef nonnull %i.cd, ptr noundef nonnull %13)
   %i.ch = load ptr, ptr %i.bz, align 8, !tbaa !2449 ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 16

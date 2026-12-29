@@ -204,16 +204,15 @@ bb.at:                                            ; preds = %bb.as
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #17
   %i.gy = getelementptr inbounds nuw i8, ptr %i.gv, i64 8 ; 2 uses
   %i.gz = load i32, ptr %i.i, align 8, !tbaa !34  ; 2 uses
-  %i.ha = zext i32 %i.gz to i64
-  %.idx = shl nuw nsw i64 %i.ha, 3                ; 3 uses
+  %i.ha = zext i32 %i.gz to i64                   ; 2 uses
+  %.idx = shl nuw nsw i64 %i.ha, 3                ; 2 uses
   %i.hb = getelementptr inbounds nuw i8, ptr %i.gv, i64 %.idx
   store ptr %i.y, ptr %12, align 8, !tbaa !68
   store i64 0, ptr %i.z, align 8, !tbaa !69
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
-  %gepdiff = add nsw i64 %.idx, -8
-  %13 = ashr exact i64 %gepdiff, 3                ; 3 uses
-  store i64 %13, ptr %i.a, align 8, !tbaa !84
-  %i.hc = icmp ugt i64 %13, 15
+  %gepdiff = add nsw i64 %i.ha, -1                ; 3 uses
+  store i64 %gepdiff, ptr %i.a, align 8, !tbaa !84
+  %i.hc = icmp ugt i64 %gepdiff, 15
   br i1 %i.hc, label %bb.au, label %._crit_edge.i.i33
 
 bb.au:                                            ; preds = %bb.at
@@ -224,7 +223,7 @@ bb.au:                                            ; preds = %bb.at
   br label %._crit_edge.i.i33
 
 ._crit_edge.i.i33:                                ; preds = %bb.au, %bb.at
-  %i.hf = phi i64 [ %i.he, %bb.au ], [ %13, %bb.at ]
+  %i.hf = phi i64 [ %i.he, %bb.au ], [ %gepdiff, %bb.at ]
   %i.hg = phi ptr [ %i.hd, %bb.au ], [ %i.y, %bb.at ] ; 3 uses
   %.not7.i.i.i34 = icmp eq i32 %i.gz, 1
   br i1 %.not7.i.i.i34, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IPmvEET_S7_RKS3_.exit42, label %.lr.ph.i.i.i35.preheader

@@ -202,30 +202,28 @@ bb.ai:                                            ; preds = %"_ZZ12llvm_ar_maini
   call void @llvm.lifetime.start.p0(ptr nonnull %14)
   call void @llvm.lifetime.start.p0(ptr nonnull %17)
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #25
-  %i.gb = sext i32 %0 to i64                      ; 2 uses
-  %.idx.i = shl nsw i64 %i.gb, 3                  ; 2 uses
+  %i.gb = sext i32 %0 to i64                      ; 3 uses
   %i.gc = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 3 uses
   store ptr %i.gc, ptr %9, align 8, !tbaa !27
   %i.gd = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 9 uses
   store i32 0, ptr %i.gd, align 8, !tbaa !49
   %i.ge = getelementptr inbounds nuw i8, ptr %9, i64 12
   store i32 0, ptr %i.ge, align 4, !tbaa !75
-  %gepdiff.i = add nsw i64 %.idx.i, -8
-  %33 = ashr exact i64 %gepdiff.i, 3              ; 9 uses
+  %gepdiff.i = add nsw i64 %i.gb, -1              ; 7 uses
   %.not.i.i25 = icmp eq i32 %0, 1
   br i1 %.not.i.i25, label %_ZN4llvm11SmallVectorIPKcLj0EEC2IPPcvEET_S7_.exit.i, label %_ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.i
 
 _ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.i: ; preds = %"_ZZ12llvm_ar_mainiPPcRKN4llvm11ToolContextEENK3$_0clENS1_9StringRefE.exit24.thread"
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %9, ptr noundef nonnull %i.gc, i64 noundef %33, i64 noundef 8) #25
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %9, ptr noundef nonnull %i.gc, i64 noundef %gepdiff.i, i64 noundef 8) #25
   %.pre.i.i.i = load i32, ptr %i.gd, align 8, !tbaa !49 ; 4 uses
-  %i.gf = icmp sgt i64 %33, 0
+  %i.gf = icmp sgt i32 %0, 1
   br i1 %i.gf, label %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i, label %_ZN4llvm11SmallVectorIPKcLj0EEC2IPPcvEET_S7_.exit.i
 
 .lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i:           ; preds = %_ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.i
   %.pre8.i.i.i = zext i32 %.pre.i.i.i to i64      ; 2 uses
   %i.gg = load ptr, ptr %9, align 8, !tbaa !27    ; 2 uses
   %i.gh = getelementptr inbounds nuw [8 x i8], ptr %i.gg, i64 %.pre8.i.i.i ; 4 uses
-  %min.iters.check = icmp ult i64 %33, 16
+  %min.iters.check = icmp ult i32 %0, 17
   br i1 %min.iters.check, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i
@@ -238,9 +236,9 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %diff.check, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %33, 9223372036854775804       ; 3 uses
-  %i.gn = and i64 %33, 3
-  %i.go = shl i64 %n.vec, 3                       ; 2 uses
+  %n.vec = and i64 %gepdiff.i, -4                 ; 3 uses
+  %i.gn = and i64 %gepdiff.i, 3
+  %i.go = shl nsw i64 %n.vec, 3                   ; 2 uses
   %i.gp = getelementptr i8, ptr %i.gh, i64 %i.go
   %i.gq = getelementptr i8, ptr %1, i64 %i.go
   br label %vector.body
@@ -262,11 +260,11 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.gv, label %middle.block, label %vector.body, !llvm.loop !182
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %33, %n.vec
+  %cmp.n = icmp eq i64 %gepdiff.i, %n.vec
   br i1 %cmp.n, label %_ZN4llvm11SmallVectorIPKcLj0EEC2IPPcvEET_S7_.exit.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader:           ; preds = %vector.memcheck, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i, %middle.block
-  %.012.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %33, %vector.memcheck ], [ %33, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i ], [ %i.gn, %middle.block ]
+  %.012.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %gepdiff.i, %vector.memcheck ], [ %gepdiff.i, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i ], [ %i.gn, %middle.block ]
   %.0811.i.i.i.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.gh, %vector.memcheck ], [ %i.gh, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i ], [ %i.gp, %middle.block ]
   %.0910.i.i.i.i.i.i.i.i.i.i.pn.i.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i ], [ %i.gq, %middle.block ]
   br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
@@ -285,7 +283,7 @@ middle.block:                                     ; preds = %vector.body
 
 _ZN4llvm11SmallVectorIPKcLj0EEC2IPPcvEET_S7_.exit.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %middle.block, %_ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.i, %"_ZZ12llvm_ar_mainiPPcRKN4llvm11ToolContextEENK3$_0clENS1_9StringRefE.exit24.thread"
   %i.ha = phi i32 [ 0, %"_ZZ12llvm_ar_mainiPPcRKN4llvm11ToolContextEENK3$_0clENS1_9StringRefE.exit24.thread" ], [ %.pre.i.i.i, %_ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.i ], [ %.pre.i.i.i, %middle.block ], [ %.pre.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ]
-  %i.hb = trunc i64 %33 to i32
+  %i.hb = trunc i64 %gepdiff.i to i32
   %i.hc = add i32 %i.ha, %i.hb
   store i32 %i.hc, ptr %i.gd, align 8, !tbaa !49
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
@@ -326,7 +324,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %_
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
-  %i.hq = getelementptr inbounds nuw i8, ptr %1, i64 %.idx.i
+  %.idx.i.i = shl nuw nsw i64 %i.gb, 3
+  %i.hq = getelementptr inbounds nuw i8, ptr %1, i64 %.idx.i.i
   store ptr %1, ptr %i.b, align 8, !tbaa !82
   %.not30.i.i = icmp eq i32 %0, 0
   br i1 %.not30.i.i, label %_ZL13getRspQuotingN4llvm8ArrayRefIPKcEE.exit.i, label %.lr.ph.i.i

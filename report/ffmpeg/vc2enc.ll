@@ -205,7 +205,7 @@ define internal fastcc i32 @count_hq_slice(ptr nofree noundef captures(none) %0,
 bb.a:
   %i.a = alloca [5 x [4 x i8]], align 16          ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
-  %i.b = load ptr, ptr %0, align 8, !tbaa !88     ; 10 uses
+  %i.b = load ptr, ptr %0, align 8, !tbaa !88     ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = sext i32 %1 to i64
   %i.e = getelementptr inbounds [4 x i8], ptr %i.c, i64 %i.d ; 2 uses
@@ -215,9 +215,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 2924
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !66
-  %i.i = shl nsw i32 %i.h, 3                      ; 3 uses
-  %2 = add nsw i32 %i.i, 8                        ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !66   ; 2 uses
+  %i.i = shl nsw i32 %i.h, 3                      ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 2972
   %i.k = load i32, ptr %i.j, align 4, !tbaa !53   ; 3 uses
   %i.l = icmp sgt i32 %i.k, 0
@@ -247,39 +246,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 .preheader117.split.preheader:                    ; preds = %bb.b
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 2928
-  %4 = load i32, ptr %3, align 8, !tbaa !68       ; 5 uses
-  %5 = sub i32 0, %4                              ; 3 uses
-  %invariant.op190 = add i32 %4, -1               ; 3 uses
-  %6 = ashr exact i32 %2, 3
-  %.reass144 = add nsw i32 %i.i, 23               ; 2 uses
-  %7 = and i32 %.reass144, -8
-  %8 = ashr i32 %.reass144, 3
-  %9 = xor i32 %6, -1
-  %10 = add nsw i32 %8, %9                        ; 2 uses
-  %.reass = add i32 %10, %invariant.op190
-  %11 = and i32 %.reass, %5
-  %.fr = freeze i32 %11                           ; 2 uses
-  %12 = srem i32 %.fr, %4
-  %13 = add i32 %12, %10
-  %14 = sub i32 %.fr, %13
-  %15 = shl nsw i32 %14, 3
-  %16 = add nsw i32 %15, %7                       ; 2 uses
-  %17 = ashr exact i32 %16, 3
-  %.reass144.1 = add nsw i32 %16, 15              ; 2 uses
-  %18 = and i32 %.reass144.1, -8
-  %19 = ashr i32 %.reass144.1, 3
-  %20 = xor i32 %17, -1
-  %21 = add nsw i32 %19, %20                      ; 2 uses
-  %.reass.1 = add i32 %21, %invariant.op190
-  %22 = and i32 %.reass.1, %5
-  %.fr.1 = freeze i32 %22                         ; 2 uses
-  %23 = srem i32 %.fr.1, %4
-  %24 = add i32 %23, %21
-  %25 = sub i32 %.fr.1, %24
-  %26 = shl nsw i32 %25, 3
-  %27 = add nsw i32 %26, %18                      ; 2 uses
-  %.reass144.2 = add nsw i32 %27, 15
+  %.reass144.2 = add nsw i32 %i.i, 32
   br label %.split.us
 
 bb.c:                                             ; preds = %.preheader117, %._crit_edge127.us.3
@@ -664,12 +631,11 @@ bb.h:                                             ; preds = %bb.h, %.preheader.u
   br i1 %exitcond169.not, label %._crit_edge.us142, label %bb.c, !llvm.loop !180
 
 ._crit_edge.us142:                                ; preds = %._crit_edge127.us.3
-  %28 = ashr exact i32 %2, 3
   %i.ix = add nsw i32 %.3.lcssa.us.lcssa, 7       ; 2 uses
   %i.iy = and i32 %i.ix, -8
   %i.iz = ashr i32 %i.ix, 3
-  %29 = xor i32 %28, -1
-  %i.ja = add nsw i32 %i.iz, %29                  ; 2 uses
+  %reass.sub = sub i32 %i.iz, %i.h
+  %i.ja = add i32 %reass.sub, -2                  ; 2 uses
   %.reass.us = add i32 %i.ja, %invariant.op
   %i.jb = and i32 %.reass.us, %i.p
   %.fr.us = freeze i32 %i.jb                      ; 2 uses
@@ -1072,7 +1038,20 @@ bb.t:                                             ; preds = %bb.t, %.preheader.u
   br i1 %exitcond169.2.not, label %._crit_edge.us142.2, label %bb.o, !llvm.loop !180
 
 ._crit_edge.us142.2:                              ; preds = %._crit_edge127.us.2.3
-  %i.abs = add nsw i32 %.3.lcssa.us.2.lcssa, 7
+  %2 = ashr exact i32 %i.ss, 3
+  %i.abs = add nsw i32 %.3.lcssa.us.2.lcssa, 7    ; 2 uses
+  %3 = and i32 %i.abs, -8
+  %4 = ashr i32 %i.abs, 3
+  %5 = xor i32 %2, -1
+  %6 = add nsw i32 %4, %5                         ; 2 uses
+  %.reass.us.2 = add i32 %6, %invariant.op
+  %7 = and i32 %.reass.us.2, %i.p
+  %.fr.us.2 = freeze i32 %7                       ; 2 uses
+  %8 = srem i32 %.fr.us.2, %i.o
+  %9 = add i32 %8, %6
+  %10 = sub i32 %.fr.us.2, %9
+  %11 = shl nsw i32 %10, 3
+  %12 = add nsw i32 %11, %3
   br label %.split.us
 
 bb.u:                                             ; preds = %.lr.ph, %bb.w
@@ -1127,29 +1106,12 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   br i1 %exitcond153.not, label %.preheader117, label %bb.u, !llvm.loop !181
 
 .split.us:                                        ; preds = %.preheader117.split.preheader, %._crit_edge.us142.2
-  %.reass144.2.sink205 = phi i32 [ %.reass144.2, %.preheader117.split.preheader ], [ %i.abs, %._crit_edge.us142.2 ] ; 2 uses
-  %.sink204.in = phi i32 [ %27, %.preheader117.split.preheader ], [ %i.ss, %._crit_edge.us142.2 ]
-  %invariant.op191.sink = phi i32 [ %invariant.op190, %.preheader117.split.preheader ], [ %invariant.op, %._crit_edge.us142.2 ]
-  %.sink200 = phi i32 [ %5, %.preheader117.split.preheader ], [ %i.p, %._crit_edge.us142.2 ]
-  %.sink = phi i32 [ %4, %.preheader117.split.preheader ], [ %i.o, %._crit_edge.us142.2 ]
-  %.sink204 = ashr exact i32 %.sink204.in, 3
-  %30 = and i32 %.reass144.2.sink205, -8
-  %31 = ashr i32 %.reass144.2.sink205, 3
-  %32 = xor i32 %.sink204, -1
-  %33 = add nsw i32 %31, %32                      ; 2 uses
-  %.reass.2 = add i32 %33, %invariant.op191.sink
-  %34 = and i32 %.reass.2, %.sink200
-  %.fr.2 = freeze i32 %34                         ; 2 uses
-  %35 = srem i32 %.fr.2, %.sink
-  %36 = add i32 %35, %33
-  %37 = sub i32 %.fr.2, %36
-  %38 = shl nsw i32 %37, 3
-  %39 = add nsw i32 %38, %30                      ; 2 uses
-  store i32 %39, ptr %i.e, align 4, !tbaa !46
+  %.sink = phi i32 [ %12, %._crit_edge.us142.2 ], [ %.reass144.2, %.preheader117.split.preheader ] ; 2 uses
+  store i32 %.sink, ptr %i.e, align 4, !tbaa !46
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.a, %.split.us
-  %.0109 = phi i32 [ %39, %.split.us ], [ %i.f, %bb.a ]
+  %.0109 = phi i32 [ %.sink, %.split.us ], [ %i.f, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   ret i32 %.0109
 }

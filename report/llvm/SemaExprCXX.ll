@@ -205,10 +205,10 @@ _ZN4llvm23SmallVectorTemplateBaseIPN5clang4ExprELb1EE9push_backES3_.exit37.i: ; 
   %i.jm = load ptr, ptr %14, align 8, !tbaa !772
   %i.jn = getelementptr inbounds nuw i8, ptr %i.jm, i64 24
   %i.jo = load i32, ptr %i.k, align 8, !tbaa !769 ; 2 uses
-  %i.jp = zext i32 %i.jo to i64
+  %i.jp = zext i32 %i.jo to i64                   ; 2 uses
   %.idx.i = shl nuw nsw i64 %i.jp, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -24           ; 2 uses
-  %48 = ashr exact i64 %gepdiff.i, 3              ; 2 uses
+  %gepdiff.i = add nsw i64 %.idx.i, -24
+  %48 = add nsw i64 %i.jp, -3                     ; 2 uses
   %i.jq = zext i32 %i.jl to i64
   %i.jr = add nsw i64 %48, %i.jq                  ; 2 uses
   %i.js = load i32, ptr %i.ih, align 4, !tbaa !770
@@ -611,8 +611,8 @@ _ZN4llvm23SmallVectorTemplateBaseIPN5clang4ExprELb1EE9push_backES3_.exit53: ; pr
   %i.cy = phi i32 [ %.pre93, %bb.k ], [ %i.cx, %bb.l ] ; 2 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.idx = shl nuw nsw i64 %4, 3
-  %gepdiff = add nsw i64 %.idx, -8                ; 2 uses
-  %30 = ashr exact i64 %gepdiff, 3                ; 2 uses
+  %gepdiff = add nsw i64 %.idx, -8
+  %30 = add nsw i64 %4, -1                        ; 2 uses
   %i.da = zext i32 %i.cy to i64
   %i.db = add nsw i64 %30, %i.da                  ; 2 uses
   %i.dc = load i32, ptr %i.ce, align 4, !tbaa !770
@@ -1015,9 +1015,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -1166,22 +1166,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !840
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !771
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN5clang9NamedDeclES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j

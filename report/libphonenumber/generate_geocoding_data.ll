@@ -205,12 +205,10 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 1, !tbaa !26    ; 2 uses
   %i.c = zext i8 %i.b to i64                      ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
-  %4 = shl nuw nsw i64 %i.c, 32
-  %sext.i = add nsw i64 %4, -4294967296
-  %5 = ashr exact i64 %sext.i, 32
-  %6 = getelementptr inbounds [40 x i8], ptr %i.d, i64 %5 ; 2 uses
+  %4 = getelementptr [40 x i8], ptr %i.d, i64 %i.c
+  %5 = getelementptr i8, ptr %4, i64 -40          ; 2 uses
   %.idx.i = mul nsw i64 %i.c, -40
-  %i.e = getelementptr inbounds i8, ptr %6, i64 %.idx.i
+  %i.e = getelementptr inbounds i8, ptr %5, i64 %.idx.i
   %.not16.i = icmp eq i8 %i.b, 0
   br i1 %.not16.i, label %_ZN4absl7debian318container_internal10btree_nodeINS1_10map_paramsIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIiESaISt4pairIKiS9_EELi256ELb0EEEE19transfer_n_backwardEmmmPSH_PSF_.exit, label %.lr.ph.preheader.i
 
@@ -225,7 +223,7 @@ bb.a:
 
 .lr.ph.i:                                         ; preds = %_ZN4absl7debian318container_internal10btree_nodeINS1_10map_paramsIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIiESaISt4pairIKiS9_EELi256ELb0EEEE8transferEPNS1_13map_slot_typeIiS9_EESK_PSF_.exit.i, %.lr.ph.preheader.i
   %.018.i = phi ptr [ %i.aa, %_ZN4absl7debian318container_internal10btree_nodeINS1_10map_paramsIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIiESaISt4pairIKiS9_EELi256ELb0EEEE8transferEPNS1_13map_slot_typeIiS9_EESK_PSF_.exit.i ], [ %i.j, %.lr.ph.preheader.i ] ; 5 uses
-  %.01417.i = phi ptr [ %i.z, %_ZN4absl7debian318container_internal10btree_nodeINS1_10map_paramsIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIiESaISt4pairIKiS9_EELi256ELb0EEEE8transferEPNS1_13map_slot_typeIiS9_EESK_PSF_.exit.i ], [ %6, %.lr.ph.preheader.i ] ; 6 uses
+  %.01417.i = phi ptr [ %i.z, %_ZN4absl7debian318container_internal10btree_nodeINS1_10map_paramsIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIiESaISt4pairIKiS9_EELi256ELb0EEEE8transferEPNS1_13map_slot_typeIiS9_EESK_PSF_.exit.i ], [ %5, %.lr.ph.preheader.i ] ; 6 uses
   %i.k = load i32, ptr %.01417.i, align 8, !tbaa !124
   store i32 %i.k, ptr %.018.i, align 8, !tbaa !124
   %i.l = getelementptr inbounds nuw i8, ptr %.018.i, i64 8 ; 2 uses

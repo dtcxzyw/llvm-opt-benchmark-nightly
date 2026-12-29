@@ -204,7 +204,7 @@ bb.a:
   %i.i = getelementptr inbounds [1648 x i8], ptr %i.g, i64 %i.h ; 53 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 928 ; 5 uses
   %i.k = load atomic i32, ptr %i.j seq_cst, align 16 ; 2 uses
-  %i.l = ashr i32 %i.k, 16                        ; 16 uses
+  %i.l = ashr i32 %i.k, 16                        ; 17 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 104 ; 8 uses
   %i.n = load i16, ptr %i.m, align 8, !tbaa !108
   %i.o = zext i16 %i.n to i32                     ; 2 uses
@@ -224,7 +224,7 @@ bb.a:
   %i.ac = getelementptr inbounds [32 x i8], ptr %i.w, i64 %i.ab ; 50 uses
   %i.ad = load ptr, ptr %i.v, align 8, !tbaa !103 ; 3 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !141
-  %i.af = shl nsw i32 %i.l, 4                     ; 12 uses
+  %i.af = shl nsw i32 %i.l, 4                     ; 11 uses
   %i.ag = sext i32 %i.af to i64                   ; 8 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.f, i64 112 ; 50 uses
   %i.ai = load i64, ptr %i.ah, align 8, !tbaa !118
@@ -233,7 +233,7 @@ bb.a:
   %i.al = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !141 ; 2 uses
   %i.an = ptrtoaddr ptr %i.am to i64
-  %i.ao = shl nsw i32 %i.l, 3                     ; 9 uses
+  %i.ao = shl nsw i32 %i.l, 3                     ; 8 uses
   %i.ap = sext i32 %i.ao to i64                   ; 8 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %i.f, i64 120 ; 32 uses
   %i.ar = load i64, ptr %i.aq, align 8, !tbaa !119
@@ -439,12 +439,9 @@ bb.o:                                             ; preds = %bb.n, %bb.i
   %i.fr = getelementptr inbounds nuw i8, ptr %i.f, i64 131 ; 10 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %i.f, i64 6248 ; 30 uses
   %i.ft = or disjoint i32 %i.af, 8                ; 4 uses
-  %i.fu = add nsw i32 %i.af, 16
-  %5 = ashr exact i32 %i.fu, 4                    ; 6 uses
+  %i.fu = add nsw i32 %i.l, 1                     ; 12 uses
   %i.fv = sext i32 %i.ft to i64                   ; 3 uses
   %i.fw = or disjoint i32 %i.ao, 4                ; 4 uses
-  %6 = add nsw i32 %i.ao, 8
-  %7 = ashr exact i32 %6, 3                       ; 6 uses
   %i.fx = sext i32 %i.fw to i64                   ; 3 uses
   %i.fy = getelementptr inbounds nuw i8, ptr %i.f, i64 6104 ; 6 uses
   %i.fz = getelementptr inbounds nuw i8, ptr %i.f, i64 129 ; 3 uses
@@ -847,7 +844,7 @@ bb.lo:                                            ; preds = %._crit_edge716, %bb
   br label %vp8_mc_luma.exit149
 
 bb.lp:                                            ; preds = %bb.lj
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %5) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.dsp = load ptr, ptr %i.fy, align 8, !tbaa !182
   %i.dsq = mul nsw i64 %i.dqe, %i.ag
   %i.dsr = getelementptr inbounds i8, ptr %i.dqg, i64 %i.dsq
@@ -974,7 +971,7 @@ bb.lu:                                            ; preds = %bb.ls
   br label %inter_predict.exit
 
 bb.lv:                                            ; preds = %vp8_mc_luma.exit149
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %7) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.dwb = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.dwc = mul nsw i64 %i.dta, %i.ap              ; 2 uses
   %i.dwd = getelementptr inbounds i8, ptr %i.dtd, i64 %i.dwc
@@ -1377,7 +1374,7 @@ bb.nc:                                            ; preds = %._crit_edge714, %bb
   br label %vp8_mc_luma.exit142
 
 bb.nd:                                            ; preds = %vp8_mc_chroma.exit188
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %5) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.enh = load ptr, ptr %i.fy, align 8, !tbaa !182
   %i.eni = mul nsw i64 %i.eku, %i.fv
   %i.enj = getelementptr inbounds i8, ptr %i.eky, i64 %i.eni
@@ -1504,7 +1501,7 @@ bb.ni:                                            ; preds = %bb.ng
   br label %inter_predict.exit
 
 bb.nj:                                            ; preds = %vp8_mc_luma.exit142
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %7) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.eqt = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.equ = mul nsw i64 %i.enp, %i.fx              ; 2 uses
   %i.eqv = getelementptr inbounds i8, ptr %i.env, i64 %i.equ
@@ -1621,7 +1618,7 @@ bb.np:                                            ; preds = %._crit_edge711, %bb
   br label %vp8_mc_luma.exit121
 
 bb.nq:                                            ; preds = %bb.nk
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %5) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.etm = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.etn = mul nsw i64 %i.erb, %i.ag
   %i.eto = getelementptr inbounds i8, ptr %i.erd, i64 %i.etn
@@ -1748,7 +1745,7 @@ bb.nv:                                            ; preds = %bb.nt
   br label %vp8_mc_chroma.exit178
 
 bb.nw:                                            ; preds = %vp8_mc_luma.exit121
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %7) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.ewy = load ptr, ptr %i.fs, align 8, !tbaa !182
   %i.ewz = mul nsw i64 %i.etx, %i.ap              ; 2 uses
   %i.exa = getelementptr inbounds i8, ptr %i.eua, i64 %i.ewz
@@ -1868,7 +1865,7 @@ bb.ob:                                            ; preds = %._crit_edge712, %bb
   br label %vp8_mc_luma.exit128
 
 bb.oc:                                            ; preds = %vp8_mc_chroma.exit178
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %5) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.ezu = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.ezv = mul nsw i64 %i.exh, %i.ag
   %i.ezw = getelementptr inbounds i8, ptr %i.exl, i64 %i.ezv
@@ -1995,7 +1992,7 @@ bb.oh:                                            ; preds = %bb.of
   br label %inter_predict.exit
 
 bb.oi:                                            ; preds = %vp8_mc_luma.exit128
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %7) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.fdg = load ptr, ptr %i.fs, align 8, !tbaa !182
   %i.fdh = mul nsw i64 %i.fac, %i.ap              ; 2 uses
   %i.fdi = getelementptr inbounds i8, ptr %i.fai, i64 %i.fdh
@@ -2398,7 +2395,7 @@ bb.pm:                                            ; preds = %._crit_edge709, %bb
   br label %vp8_mc_luma.exit107
 
 bb.pn:                                            ; preds = %vp8_mc_chroma.exit163
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %5) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.fsp = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.fsq = mul nsw i64 %i.fqc, %i.fv
   %i.fsr = getelementptr inbounds i8, ptr %i.fqg, i64 %i.fsq
@@ -2525,7 +2522,7 @@ bb.ps:                                            ; preds = %bb.pq
   br label %vp8_mc_chroma.exit168
 
 bb.pt:                                            ; preds = %vp8_mc_luma.exit107
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %7) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.fwb = load ptr, ptr %i.fs, align 8, !tbaa !182
   %i.fwc = mul nsw i64 %i.fsx, %i.fx              ; 2 uses
   %i.fwd = getelementptr inbounds i8, ptr %i.ftd, i64 %i.fwc
@@ -2646,7 +2643,7 @@ bb.py:                                            ; preds = %._crit_edge710, %bb
   br label %vp8_mc_luma.exit114
 
 bb.pz:                                            ; preds = %vp8_mc_chroma.exit168
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %5) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.fyy = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.fyz = mul nsw i64 %i.fwk, %i.fv
   %i.fza = getelementptr inbounds i8, ptr %i.fwp, i64 %i.fyz
@@ -2775,7 +2772,7 @@ bb.qe:                                            ; preds = %bb.qc
   br label %inter_predict.exit
 
 bb.qf:                                            ; preds = %vp8_mc_luma.exit114
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %7) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dpy, i32 noundef %i.fu) #12
   %i.gcm = load ptr, ptr %i.fs, align 8, !tbaa !182
   %i.gcn = mul nsw i64 %i.fzg, %i.fx              ; 2 uses
   %i.gco = getelementptr inbounds i8, ptr %i.fzo, i64 %i.gcn
@@ -3178,7 +3175,7 @@ bb.a:
   %i.h = getelementptr inbounds [1648 x i8], ptr %i.f, i64 %i.g ; 52 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 928 ; 5 uses
   %i.j = load atomic i32, ptr %i.i seq_cst, align 16 ; 2 uses
-  %i.k = ashr i32 %i.j, 16                        ; 17 uses
+  %i.k = ashr i32 %i.j, 16                        ; 18 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.e, i64 104 ; 9 uses
   %i.m = load i16, ptr %i.l, align 8, !tbaa !108
   %i.n = zext i16 %i.m to i32                     ; 2 uses
@@ -3198,7 +3195,7 @@ bb.a:
   %i.ab = getelementptr inbounds [32 x i8], ptr %i.v, i64 %i.aa ; 50 uses
   %i.ac = load ptr, ptr %i.u, align 8, !tbaa !103 ; 3 uses
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !141
-  %i.ae = shl nsw i32 %i.k, 4                     ; 12 uses
+  %i.ae = shl nsw i32 %i.k, 4                     ; 11 uses
   %i.af = sext i32 %i.ae to i64                   ; 8 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.e, i64 112 ; 50 uses
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !118
@@ -3207,7 +3204,7 @@ bb.a:
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !141 ; 2 uses
   %i.am = ptrtoaddr ptr %i.al to i64
-  %i.an = shl nsw i32 %i.k, 3                     ; 9 uses
+  %i.an = shl nsw i32 %i.k, 3                     ; 8 uses
   %i.ao = sext i32 %i.an to i64                   ; 8 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.e, i64 120 ; 32 uses
   %i.aq = load i64, ptr %i.ap, align 8, !tbaa !119
@@ -3414,12 +3411,9 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.fn = getelementptr inbounds nuw i8, ptr %i.h, i64 944 ; 50 uses
   %i.fo = getelementptr inbounds nuw i8, ptr %i.e, i64 6248 ; 30 uses
   %i.fp = or disjoint i32 %i.ae, 8                ; 4 uses
-  %i.fq = add nsw i32 %i.ae, 16
-  %4 = ashr exact i32 %i.fq, 4                    ; 6 uses
+  %i.fq = add nsw i32 %i.k, 1                     ; 12 uses
   %i.fr = sext i32 %i.fp to i64                   ; 3 uses
   %i.fs = or disjoint i32 %i.an, 4                ; 4 uses
-  %5 = add nsw i32 %i.an, 8
-  %6 = ashr exact i32 %5, 3                       ; 6 uses
   %i.ft = sext i32 %i.fs to i64                   ; 3 uses
   %i.fu = getelementptr inbounds nuw i8, ptr %i.e, i64 6104 ; 6 uses
   %i.fv = getelementptr inbounds nuw i8, ptr %i.e, i64 129 ; 3 uses
@@ -3822,7 +3816,7 @@ bb.ks:                                            ; preds = %._crit_edge747, %bb
   br label %vp8_mc_luma.exit149
 
 bb.kt:                                            ; preds = %bb.kn
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %4) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.dkk = load ptr, ptr %i.fu, align 8, !tbaa !182
   %i.dkl = mul nsw i64 %i.dhz, %i.af
   %i.dkm = getelementptr inbounds i8, ptr %i.dib, i64 %i.dkl
@@ -3949,7 +3943,7 @@ bb.ky:                                            ; preds = %bb.kw
   br label %inter_predict.exit
 
 bb.kz:                                            ; preds = %vp8_mc_luma.exit149
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %6) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.dnw = load ptr, ptr %i.fl, align 8, !tbaa !182
   %i.dnx = mul nsw i64 %i.dkv, %i.ao              ; 2 uses
   %i.dny = getelementptr inbounds i8, ptr %i.dky, i64 %i.dnx
@@ -4352,7 +4346,7 @@ bb.mg:                                            ; preds = %._crit_edge745, %bb
   br label %vp8_mc_luma.exit142
 
 bb.mh:                                            ; preds = %vp8_mc_chroma.exit188
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %4) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.efc = load ptr, ptr %i.fu, align 8, !tbaa !182
   %i.efd = mul nsw i64 %i.ecp, %i.fr
   %i.efe = getelementptr inbounds i8, ptr %i.ect, i64 %i.efd
@@ -4479,7 +4473,7 @@ bb.mm:                                            ; preds = %bb.mk
   br label %inter_predict.exit
 
 bb.mn:                                            ; preds = %vp8_mc_luma.exit142
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %6) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.eio = load ptr, ptr %i.fl, align 8, !tbaa !182
   %i.eip = mul nsw i64 %i.efk, %i.ft              ; 2 uses
   %i.eiq = getelementptr inbounds i8, ptr %i.efq, i64 %i.eip
@@ -4596,7 +4590,7 @@ bb.mt:                                            ; preds = %._crit_edge742, %bb
   br label %vp8_mc_luma.exit121
 
 bb.mu:                                            ; preds = %bb.mo
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %4) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.elh = load ptr, ptr %i.fl, align 8, !tbaa !182
   %i.eli = mul nsw i64 %i.eiw, %i.af
   %i.elj = getelementptr inbounds i8, ptr %i.eiy, i64 %i.eli
@@ -4723,7 +4717,7 @@ bb.mz:                                            ; preds = %bb.mx
   br label %vp8_mc_chroma.exit178
 
 bb.na:                                            ; preds = %vp8_mc_luma.exit121
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %6) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.eot = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.eou = mul nsw i64 %i.els, %i.ao              ; 2 uses
   %i.eov = getelementptr inbounds i8, ptr %i.elv, i64 %i.eou
@@ -4843,7 +4837,7 @@ bb.nf:                                            ; preds = %._crit_edge743, %bb
   br label %vp8_mc_luma.exit128
 
 bb.ng:                                            ; preds = %vp8_mc_chroma.exit178
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %4) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.erp = load ptr, ptr %i.fl, align 8, !tbaa !182
   %i.erq = mul nsw i64 %i.epc, %i.af
   %i.err = getelementptr inbounds i8, ptr %i.epg, i64 %i.erq
@@ -4970,7 +4964,7 @@ bb.nl:                                            ; preds = %bb.nj
   br label %inter_predict.exit
 
 bb.nm:                                            ; preds = %vp8_mc_luma.exit128
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %6) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.evb = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.evc = mul nsw i64 %i.erx, %i.ao              ; 2 uses
   %i.evd = getelementptr inbounds i8, ptr %i.esd, i64 %i.evc
@@ -5373,7 +5367,7 @@ bb.oq:                                            ; preds = %._crit_edge740, %bb
   br label %vp8_mc_luma.exit107
 
 bb.or:                                            ; preds = %vp8_mc_chroma.exit163
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %4) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.fkk = load ptr, ptr %i.fl, align 8, !tbaa !182
   %i.fkl = mul nsw i64 %i.fhx, %i.fr
   %i.fkm = getelementptr inbounds i8, ptr %i.fib, i64 %i.fkl
@@ -5500,7 +5494,7 @@ bb.ow:                                            ; preds = %bb.ou
   br label %vp8_mc_chroma.exit168
 
 bb.ox:                                            ; preds = %vp8_mc_luma.exit107
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %6) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.fnw = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.fnx = mul nsw i64 %i.fks, %i.ft              ; 2 uses
   %i.fny = getelementptr inbounds i8, ptr %i.fky, i64 %i.fnx
@@ -5621,7 +5615,7 @@ bb.pc:                                            ; preds = %._crit_edge741, %bb
   br label %vp8_mc_luma.exit114
 
 bb.pd:                                            ; preds = %vp8_mc_chroma.exit168
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %4) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.fqt = load ptr, ptr %i.fl, align 8, !tbaa !182
   %i.fqu = mul nsw i64 %i.fof, %i.fr
   %i.fqv = getelementptr inbounds i8, ptr %i.fok, i64 %i.fqu
@@ -5750,7 +5744,7 @@ bb.pi:                                            ; preds = %bb.pg
   br label %inter_predict.exit
 
 bb.pj:                                            ; preds = %vp8_mc_luma.exit114
-  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %6) #12
+  call void @ff_progress_frame_await(ptr noundef nonnull %i.dht, i32 noundef %i.fq) #12
   %i.fuh = load ptr, ptr %i.fo, align 8, !tbaa !182
   %i.fui = mul nsw i64 %i.frb, %i.ft              ; 2 uses
   %i.fuj = getelementptr inbounds i8, ptr %i.frj, i64 %i.fui
