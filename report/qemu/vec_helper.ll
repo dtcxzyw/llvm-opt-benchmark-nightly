@@ -93,11 +93,10 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %i.t = sext <16 x i8> %wide.load22 to <16 x i32>
   %i.u = mul nsw <16 x i32> %i.t, %i.s
   %i.v = sext <16 x i8> %wide.load23 to <16 x i32>
-  %5 = shl nsw <16 x i32> %i.v, splat (i32 7)
   %i.w = add nsw <16 x i32> %i.u, splat (i32 64)
-  %6 = add nsw <16 x i32> %i.w, %5
-  %7 = ashr <16 x i32> %6, splat (i32 7)
-  %i.x = tail call <16 x i32> @llvm.smax.v16i32(<16 x i32> %7, <16 x i32> splat (i32 -128))
+  %5 = ashr <16 x i32> %i.w, splat (i32 7)
+  %6 = add nsw <16 x i32> %5, %i.v
+  %i.x = tail call <16 x i32> @llvm.smax.v16i32(<16 x i32> %6, <16 x i32> splat (i32 -128))
   %i.y = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.x, <16 x i32> splat (i32 127))
   %i.z = trunc nsw <16 x i32> %i.y to <16 x i8>
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 %index
@@ -134,11 +133,10 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %i.ag = sext <8 x i8> %wide.load27 to <8 x i32>
   %i.ah = mul nsw <8 x i32> %i.ag, %i.af
   %i.ai = sext <8 x i8> %wide.load28 to <8 x i32>
-  %8 = shl nsw <8 x i32> %i.ai, splat (i32 7)
   %i.aj = add nsw <8 x i32> %i.ah, splat (i32 64)
-  %9 = add nsw <8 x i32> %i.aj, %8
-  %10 = ashr <8 x i32> %9, splat (i32 7)
-  %i.ak = tail call <8 x i32> @llvm.smax.v8i32(<8 x i32> %10, <8 x i32> splat (i32 -128))
+  %7 = ashr <8 x i32> %i.aj, splat (i32 7)
+  %8 = add nsw <8 x i32> %7, %i.ai
+  %i.ak = tail call <8 x i32> @llvm.smax.v8i32(<8 x i32> %8, <8 x i32> splat (i32 -128))
   %i.al = tail call <8 x i32> @llvm.smin.v8i32(<8 x i32> %i.ak, <8 x i32> splat (i32 127))
   %i.am = trunc nsw <8 x i32> %i.al to <8 x i8>
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 %index25
@@ -159,11 +157,10 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.aw = sext i8 %i.as to i32
   %i.ax = mul nsw i32 %i.aw, %i.av
   %i.ay = sext i8 %i.au to i32
-  %11 = shl nsw i32 %i.ay, 7
   %i.az = add nsw i32 %i.ax, 64
-  %12 = add nsw i32 %i.az, %11
-  %13 = ashr i32 %12, 7
-  %i.ba = tail call i32 @llvm.smax.i32(i32 %13, i32 -128)
+  %9 = ashr i32 %i.az, 7
+  %10 = add nsw i32 %9, %i.ay
+  %i.ba = tail call i32 @llvm.smax.i32(i32 %10, i32 -128)
   %.1.i = tail call i32 @llvm.smin.i32(i32 %i.ba, i32 127)
   %i.bb = trunc nsw i32 %.1.i to i8
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 %.015
@@ -566,11 +563,10 @@ vector.body:                                      ; preds = %vector.memcheck, %b
   %i.q = sext <4 x i16> %wide.load53 to <4 x i32>
   %i.r = mul nsw <4 x i32> %i.q, %i.p
   %i.s = sext <4 x i16> %wide.load54 to <4 x i32>
-  %5 = shl nsw <4 x i32> %i.s, splat (i32 15)
   %i.t = add nsw <4 x i32> %i.r, splat (i32 16384)
-  %6 = add nsw <4 x i32> %i.t, %5
-  %7 = ashr <4 x i32> %6, splat (i32 15)          ; 3 uses
-  %i.u = add nsw <4 x i32> %7, splat (i32 -32768)
+  %5 = ashr <4 x i32> %i.t, splat (i32 15)
+  %6 = add nsw <4 x i32> %5, %i.s                 ; 3 uses
+  %i.u = add nsw <4 x i32> %6, splat (i32 -32768)
   %i.v = icmp ult <4 x i32> %i.u, splat (i32 -65536) ; 2 uses
   %i.w = bitcast <4 x i1> %i.v to i4
   %.not = icmp eq i4 %i.w, 0
@@ -581,9 +577,9 @@ bb.b:                                             ; preds = %vector.body
   br label %bb.c
 
 bb.c:                                             ; preds = %vector.body, %bb.b
-  %i.x = icmp slt <4 x i32> %7, zeroinitializer
+  %i.x = icmp slt <4 x i32> %6, zeroinitializer
   %i.y = select <4 x i1> %i.x, <4 x i32> splat (i32 32768), <4 x i32> splat (i32 32767)
-  %predphi = select <4 x i1> %i.v, <4 x i32> %i.y, <4 x i32> %7
+  %predphi = select <4 x i1> %i.v, <4 x i32> %i.y, <4 x i32> %6
   %i.z = trunc <4 x i32> %predphi to <4 x i16>
   store <4 x i16> %i.z, ptr %i.o, align 2, !alias.scope !46, !noalias !47
   %index.next = add nuw i64 %index, 4             ; 2 uses
@@ -602,22 +598,21 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ai = sext i16 %i.ae to i32
   %i.aj = mul nsw i32 %i.ai, %i.ah
   %i.ak = sext i16 %i.ag to i32
-  %8 = shl nsw i32 %i.ak, 15
   %i.al = add nsw i32 %i.aj, 16384
-  %9 = add nsw i32 %i.al, %8
-  %10 = ashr i32 %9, 15                           ; 3 uses
-  %i.am = add nsw i32 %10, 32768
+  %7 = ashr i32 %i.al, 15
+  %8 = add nsw i32 %7, %i.ak                      ; 3 uses
+  %i.am = add nsw i32 %8, 32768
   %.not.i = icmp ult i32 %i.am, 65536
   br i1 %.not.i, label %do_sqrdmlah_h.exit, label %bb.d
 
 bb.d:                                             ; preds = %scalar.ph
   store i32 1, ptr %3, align 4
-  %i.an = icmp slt i32 %10, 0
+  %i.an = icmp slt i32 %8, 0
   %i.ao = select i1 %i.an, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit
 
 do_sqrdmlah_h.exit:                               ; preds = %scalar.ph, %bb.d
-  %.1.i = phi i32 [ %i.ao, %bb.d ], [ %10, %scalar.ph ]
+  %.1.i = phi i32 [ %i.ao, %bb.d ], [ %8, %scalar.ph ]
   %i.ap = trunc nsw i32 %.1.i to i16
   store i16 %i.ap, ptr %i.af, align 2
   %i.aq = add nuw nsw i64 %.018, 1                ; 2 uses
@@ -1020,22 +1015,21 @@ bb.b:                                             ; preds = %bb.a, %bb.l
   %i.s = sext i16 %i.p to i32
   %i.t = mul nsw i32 %i.s, %i.n
   %i.u = sext i16 %i.r to i32
-  %5 = shl nsw i32 %i.u, 15
   %i.v = add nsw i32 %i.t, 16384
-  %6 = add nsw i32 %i.v, %5
-  %7 = ashr i32 %6, 15                            ; 3 uses
-  %i.w = add nsw i32 %7, 32768
+  %5 = ashr i32 %i.v, 15
+  %6 = add nsw i32 %5, %i.u                       ; 3 uses
+  %i.w = add nsw i32 %6, 32768
   %.not.i = icmp ult i32 %i.w, 65536
   br i1 %.not.i, label %do_sqrdmlah_h.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   store i32 1, ptr %3, align 4
-  %i.x = icmp slt i32 %7, 0
+  %i.x = icmp slt i32 %6, 0
   %i.y = select i1 %i.x, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit
 
 do_sqrdmlah_h.exit:                               ; preds = %bb.b, %bb.c
-  %.1.i = phi i32 [ %i.y, %bb.c ], [ %7, %bb.b ]
+  %.1.i = phi i32 [ %i.y, %bb.c ], [ %6, %bb.b ]
   %i.z = trunc nsw i32 %.1.i to i16
   store i16 %i.z, ptr %i.q, align 2
   %i.aa = or disjoint i64 %.036, 1                ; 2 uses
@@ -1046,22 +1040,21 @@ do_sqrdmlah_h.exit:                               ; preds = %bb.b, %bb.c
   %i.af = sext i16 %i.ac to i32
   %i.ag = mul nsw i32 %i.af, %i.n
   %i.ah = sext i16 %i.ae to i32
-  %8 = shl nsw i32 %i.ah, 15
   %i.ai = add nsw i32 %i.ag, 16384
-  %9 = add nsw i32 %i.ai, %8
-  %10 = ashr i32 %9, 15                           ; 3 uses
-  %i.aj = add nsw i32 %10, 32768
+  %7 = ashr i32 %i.ai, 15
+  %8 = add nsw i32 %7, %i.ah                      ; 3 uses
+  %i.aj = add nsw i32 %8, 32768
   %.not.i.1 = icmp ult i32 %i.aj, 65536
   br i1 %.not.i.1, label %do_sqrdmlah_h.exit.1, label %bb.d
 
 bb.d:                                             ; preds = %do_sqrdmlah_h.exit
   store i32 1, ptr %3, align 4
-  %i.ak = icmp slt i32 %10, 0
+  %i.ak = icmp slt i32 %8, 0
   %i.al = select i1 %i.ak, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.1
 
 do_sqrdmlah_h.exit.1:                             ; preds = %bb.d, %do_sqrdmlah_h.exit
-  %.1.i.1 = phi i32 [ %i.al, %bb.d ], [ %10, %do_sqrdmlah_h.exit ]
+  %.1.i.1 = phi i32 [ %i.al, %bb.d ], [ %8, %do_sqrdmlah_h.exit ]
   %i.am = trunc nsw i32 %.1.i.1 to i16
   store i16 %i.am, ptr %i.ad, align 2
   %i.an = or disjoint i64 %.036, 2                ; 2 uses
@@ -1072,22 +1065,21 @@ do_sqrdmlah_h.exit.1:                             ; preds = %bb.d, %do_sqrdmlah_
   %i.as = sext i16 %i.ap to i32
   %i.at = mul nsw i32 %i.as, %i.n
   %i.au = sext i16 %i.ar to i32
-  %11 = shl nsw i32 %i.au, 15
   %i.av = add nsw i32 %i.at, 16384
-  %12 = add nsw i32 %i.av, %11
-  %13 = ashr i32 %12, 15                          ; 3 uses
-  %i.aw = add nsw i32 %13, 32768
+  %9 = ashr i32 %i.av, 15
+  %10 = add nsw i32 %9, %i.au                     ; 3 uses
+  %i.aw = add nsw i32 %10, 32768
   %.not.i.2 = icmp ult i32 %i.aw, 65536
   br i1 %.not.i.2, label %do_sqrdmlah_h.exit.2, label %bb.e
 
 bb.e:                                             ; preds = %do_sqrdmlah_h.exit.1
   store i32 1, ptr %3, align 4
-  %i.ax = icmp slt i32 %13, 0
+  %i.ax = icmp slt i32 %10, 0
   %i.ay = select i1 %i.ax, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.2
 
 do_sqrdmlah_h.exit.2:                             ; preds = %bb.e, %do_sqrdmlah_h.exit.1
-  %.1.i.2 = phi i32 [ %i.ay, %bb.e ], [ %13, %do_sqrdmlah_h.exit.1 ]
+  %.1.i.2 = phi i32 [ %i.ay, %bb.e ], [ %10, %do_sqrdmlah_h.exit.1 ]
   %i.az = trunc nsw i32 %.1.i.2 to i16
   store i16 %i.az, ptr %i.aq, align 2
   %i.ba = or disjoint i64 %.036, 3                ; 2 uses
@@ -1098,22 +1090,21 @@ do_sqrdmlah_h.exit.2:                             ; preds = %bb.e, %do_sqrdmlah_
   %i.bf = sext i16 %i.bc to i32
   %i.bg = mul nsw i32 %i.bf, %i.n
   %i.bh = sext i16 %i.be to i32
-  %14 = shl nsw i32 %i.bh, 15
   %i.bi = add nsw i32 %i.bg, 16384
-  %15 = add nsw i32 %i.bi, %14
-  %16 = ashr i32 %15, 15                          ; 3 uses
-  %i.bj = add nsw i32 %16, 32768
+  %11 = ashr i32 %i.bi, 15
+  %12 = add nsw i32 %11, %i.bh                    ; 3 uses
+  %i.bj = add nsw i32 %12, 32768
   %.not.i.3 = icmp ult i32 %i.bj, 65536
   br i1 %.not.i.3, label %do_sqrdmlah_h.exit.3, label %bb.f
 
 bb.f:                                             ; preds = %do_sqrdmlah_h.exit.2
   store i32 1, ptr %3, align 4
-  %i.bk = icmp slt i32 %16, 0
+  %i.bk = icmp slt i32 %12, 0
   %i.bl = select i1 %i.bk, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.3
 
 do_sqrdmlah_h.exit.3:                             ; preds = %bb.f, %do_sqrdmlah_h.exit.2
-  %.1.i.3 = phi i32 [ %i.bl, %bb.f ], [ %16, %do_sqrdmlah_h.exit.2 ]
+  %.1.i.3 = phi i32 [ %i.bl, %bb.f ], [ %12, %do_sqrdmlah_h.exit.2 ]
   %i.bm = trunc nsw i32 %.1.i.3 to i16
   store i16 %i.bm, ptr %i.bd, align 2
   br i1 %exitcond.not.3, label %bb.l, label %bb.g
@@ -1127,22 +1118,21 @@ bb.g:                                             ; preds = %do_sqrdmlah_h.exit.
   %i.bs = sext i16 %i.bp to i32
   %i.bt = mul nsw i32 %i.bs, %i.n
   %i.bu = sext i16 %i.br to i32
-  %17 = shl nsw i32 %i.bu, 15
   %i.bv = add nsw i32 %i.bt, 16384
-  %18 = add nsw i32 %i.bv, %17
-  %19 = ashr i32 %18, 15                          ; 3 uses
-  %i.bw = add nsw i32 %19, 32768
+  %13 = ashr i32 %i.bv, 15
+  %14 = add nsw i32 %13, %i.bu                    ; 3 uses
+  %i.bw = add nsw i32 %14, 32768
   %.not.i.4 = icmp ult i32 %i.bw, 65536
   br i1 %.not.i.4, label %do_sqrdmlah_h.exit.4, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   store i32 1, ptr %3, align 4
-  %i.bx = icmp slt i32 %19, 0
+  %i.bx = icmp slt i32 %14, 0
   %i.by = select i1 %i.bx, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.4
 
 do_sqrdmlah_h.exit.4:                             ; preds = %bb.h, %bb.g
-  %.1.i.4 = phi i32 [ %i.by, %bb.h ], [ %19, %bb.g ]
+  %.1.i.4 = phi i32 [ %i.by, %bb.h ], [ %14, %bb.g ]
   %i.bz = trunc nsw i32 %.1.i.4 to i16
   store i16 %i.bz, ptr %i.bq, align 2
   %i.ca = or disjoint i64 %.036, 5                ; 2 uses
@@ -1153,22 +1143,21 @@ do_sqrdmlah_h.exit.4:                             ; preds = %bb.h, %bb.g
   %i.cf = sext i16 %i.cc to i32
   %i.cg = mul nsw i32 %i.cf, %i.n
   %i.ch = sext i16 %i.ce to i32
-  %20 = shl nsw i32 %i.ch, 15
   %i.ci = add nsw i32 %i.cg, 16384
-  %21 = add nsw i32 %i.ci, %20
-  %22 = ashr i32 %21, 15                          ; 3 uses
-  %i.cj = add nsw i32 %22, 32768
+  %15 = ashr i32 %i.ci, 15
+  %16 = add nsw i32 %15, %i.ch                    ; 3 uses
+  %i.cj = add nsw i32 %16, 32768
   %.not.i.5 = icmp ult i32 %i.cj, 65536
   br i1 %.not.i.5, label %do_sqrdmlah_h.exit.5, label %bb.i
 
 bb.i:                                             ; preds = %do_sqrdmlah_h.exit.4
   store i32 1, ptr %3, align 4
-  %i.ck = icmp slt i32 %22, 0
+  %i.ck = icmp slt i32 %16, 0
   %i.cl = select i1 %i.ck, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.5
 
 do_sqrdmlah_h.exit.5:                             ; preds = %bb.i, %do_sqrdmlah_h.exit.4
-  %.1.i.5 = phi i32 [ %i.cl, %bb.i ], [ %22, %do_sqrdmlah_h.exit.4 ]
+  %.1.i.5 = phi i32 [ %i.cl, %bb.i ], [ %16, %do_sqrdmlah_h.exit.4 ]
   %i.cm = trunc nsw i32 %.1.i.5 to i16
   store i16 %i.cm, ptr %i.cd, align 2
   %i.cn = or disjoint i64 %.036, 6                ; 2 uses
@@ -1179,22 +1168,21 @@ do_sqrdmlah_h.exit.5:                             ; preds = %bb.i, %do_sqrdmlah_
   %i.cs = sext i16 %i.cp to i32
   %i.ct = mul nsw i32 %i.cs, %i.n
   %i.cu = sext i16 %i.cr to i32
-  %23 = shl nsw i32 %i.cu, 15
   %i.cv = add nsw i32 %i.ct, 16384
-  %24 = add nsw i32 %i.cv, %23
-  %25 = ashr i32 %24, 15                          ; 3 uses
-  %i.cw = add nsw i32 %25, 32768
+  %17 = ashr i32 %i.cv, 15
+  %18 = add nsw i32 %17, %i.cu                    ; 3 uses
+  %i.cw = add nsw i32 %18, 32768
   %.not.i.6 = icmp ult i32 %i.cw, 65536
   br i1 %.not.i.6, label %do_sqrdmlah_h.exit.6, label %bb.j
 
 bb.j:                                             ; preds = %do_sqrdmlah_h.exit.5
   store i32 1, ptr %3, align 4
-  %i.cx = icmp slt i32 %25, 0
+  %i.cx = icmp slt i32 %18, 0
   %i.cy = select i1 %i.cx, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.6
 
 do_sqrdmlah_h.exit.6:                             ; preds = %bb.j, %do_sqrdmlah_h.exit.5
-  %.1.i.6 = phi i32 [ %i.cy, %bb.j ], [ %25, %do_sqrdmlah_h.exit.5 ]
+  %.1.i.6 = phi i32 [ %i.cy, %bb.j ], [ %18, %do_sqrdmlah_h.exit.5 ]
   %i.cz = trunc nsw i32 %.1.i.6 to i16
   store i16 %i.cz, ptr %i.cq, align 2
   %i.da = or disjoint i64 %.036, 7                ; 2 uses
@@ -1205,22 +1193,21 @@ do_sqrdmlah_h.exit.6:                             ; preds = %bb.j, %do_sqrdmlah_
   %i.df = sext i16 %i.dc to i32
   %i.dg = mul nsw i32 %i.df, %i.n
   %i.dh = sext i16 %i.de to i32
-  %26 = shl nsw i32 %i.dh, 15
   %i.di = add nsw i32 %i.dg, 16384
-  %27 = add nsw i32 %i.di, %26
-  %28 = ashr i32 %27, 15                          ; 3 uses
-  %i.dj = add nsw i32 %28, 32768
+  %19 = ashr i32 %i.di, 15
+  %20 = add nsw i32 %19, %i.dh                    ; 3 uses
+  %i.dj = add nsw i32 %20, 32768
   %.not.i.7 = icmp ult i32 %i.dj, 65536
   br i1 %.not.i.7, label %do_sqrdmlah_h.exit.7, label %bb.k
 
 bb.k:                                             ; preds = %do_sqrdmlah_h.exit.6
   store i32 1, ptr %3, align 4
-  %i.dk = icmp slt i32 %28, 0
+  %i.dk = icmp slt i32 %20, 0
   %i.dl = select i1 %i.dk, i32 -32768, i32 32767
   br label %do_sqrdmlah_h.exit.7
 
 do_sqrdmlah_h.exit.7:                             ; preds = %bb.k, %do_sqrdmlah_h.exit.6
-  %.1.i.7 = phi i32 [ %i.dl, %bb.k ], [ %28, %do_sqrdmlah_h.exit.6 ]
+  %.1.i.7 = phi i32 [ %i.dl, %bb.k ], [ %20, %do_sqrdmlah_h.exit.6 ]
   %i.dm = trunc nsw i32 %.1.i.7 to i16
   store i16 %i.dm, ptr %i.dd, align 2
   br label %bb.l
@@ -1556,11 +1543,10 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.t = sext <8 x i16> %wide.load22 to <8 x i32>
   %i.u = mul nsw <8 x i32> %i.t, %i.s
   %i.v = sext <8 x i16> %wide.load23 to <8 x i32>
-  %5 = shl nsw <8 x i32> %i.v, splat (i32 15)
   %i.w = add nsw <8 x i32> %i.u, splat (i32 16384)
-  %6 = add nsw <8 x i32> %i.w, %5
-  %7 = ashr <8 x i32> %6, splat (i32 15)
-  %i.x = tail call <8 x i32> @llvm.smax.v8i32(<8 x i32> %7, <8 x i32> splat (i32 -32768))
+  %5 = ashr <8 x i32> %i.w, splat (i32 15)
+  %6 = add nsw <8 x i32> %5, %i.v
+  %i.x = tail call <8 x i32> @llvm.smax.v8i32(<8 x i32> %6, <8 x i32> splat (i32 -32768))
   %i.y = tail call <8 x i32> @llvm.smin.v8i32(<8 x i32> %i.x, <8 x i32> splat (i32 32767))
   %i.z = trunc nsw <8 x i32> %i.y to <8 x i16>
   %i.aa = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %index
@@ -1589,11 +1575,10 @@ do_sqrdmlah_h.exit:                               ; preds = %do_sqrdmlah_h.exit.
   %i.aj = sext i16 %i.af to i32
   %i.ak = mul nsw i32 %i.aj, %i.ai
   %i.al = sext i16 %i.ah to i32
-  %8 = shl nsw i32 %i.al, 15
   %i.am = add nsw i32 %i.ak, 16384
-  %9 = add nsw i32 %i.am, %8
-  %10 = ashr i32 %9, 15
-  %i.an = tail call i32 @llvm.smax.i32(i32 %10, i32 -32768)
+  %7 = ashr i32 %i.am, 15
+  %8 = add nsw i32 %7, %i.al
+  %i.an = tail call i32 @llvm.smax.i32(i32 %8, i32 -32768)
   %.1.i = tail call i32 @llvm.smin.i32(i32 %i.an, i32 32767)
   %i.ao = trunc nsw i32 %.1.i to i16
   %i.ap = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %.015
@@ -1996,23 +1981,22 @@ bb.a:
   %i.b = sext i32 %2 to i64
   %i.c = mul nsw i64 %i.b, %i.a
   %i.d = sext i32 %3 to i64
-  %4 = shl nsw i64 %i.d, 31
   %i.e = add nsw i64 %i.c, 1073741824
-  %5 = add nsw i64 %i.e, %4
-  %6 = ashr i64 %5, 31                            ; 3 uses
-  %i.f = add nsw i64 %6, 2147483648
+  %4 = ashr i64 %i.e, 31
+  %5 = add nsw i64 %4, %i.d                       ; 3 uses
+  %i.f = add nsw i64 %5, 2147483648
   %.not.i = icmp ult i64 %i.f, 4294967296
   br i1 %.not.i, label %do_sqrdmlah_s.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 12656
   store i32 1, ptr %i.g, align 4
-  %i.h = icmp slt i64 %6, 0
+  %i.h = icmp slt i64 %5, 0
   %i.i = select i1 %i.h, i64 -2147483648, i64 2147483647
   br label %do_sqrdmlah_s.exit
 
 do_sqrdmlah_s.exit:                               ; preds = %bb.a, %bb.b
-  %.1.i = phi i64 [ %i.i, %bb.b ], [ %6, %bb.a ]
+  %.1.i = phi i64 [ %i.i, %bb.b ], [ %5, %bb.a ]
   %i.j = trunc nsw i64 %.1.i to i32
   ret i32 %i.j
 }
@@ -2044,22 +2028,21 @@ bb.b:                                             ; preds = %bb.a, %do_sqrdmlah_
   %i.p = sext i32 %i.l to i64
   %i.q = mul nsw i64 %i.p, %i.o
   %i.r = sext i32 %i.n to i64
-  %5 = shl nsw i64 %i.r, 31
   %i.s = add nsw i64 %i.q, 1073741824
-  %6 = add nsw i64 %i.s, %5
-  %7 = ashr i64 %6, 31                            ; 3 uses
-  %i.t = add nsw i64 %7, 2147483648
+  %5 = ashr i64 %i.s, 31
+  %6 = add nsw i64 %5, %i.r                       ; 3 uses
+  %i.t = add nsw i64 %6, 2147483648
   %.not.i = icmp ult i64 %i.t, 4294967296
   br i1 %.not.i, label %do_sqrdmlah_s.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   store i32 1, ptr %3, align 4
-  %i.u = icmp slt i64 %7, 0
+  %i.u = icmp slt i64 %6, 0
   %i.v = select i1 %i.u, i64 -2147483648, i64 2147483647
   br label %do_sqrdmlah_s.exit
 
 do_sqrdmlah_s.exit:                               ; preds = %bb.b, %bb.c
-  %.1.i = phi i64 [ %i.v, %bb.c ], [ %7, %bb.b ]
+  %.1.i = phi i64 [ %i.v, %bb.c ], [ %6, %bb.b ]
   %i.w = trunc nsw i64 %.1.i to i32
   store i32 %i.w, ptr %i.m, align 4
   %i.x = add nuw nsw i64 %.018, 1                 ; 2 uses
@@ -2462,22 +2445,21 @@ bb.b:                                             ; preds = %bb.a, %bb.h
   %i.s = sext i32 %i.p to i64
   %i.t = mul nsw i64 %i.s, %i.n
   %i.u = sext i32 %i.r to i64
-  %5 = shl nsw i64 %i.u, 31
   %i.v = add nsw i64 %i.t, 1073741824
-  %6 = add nsw i64 %i.v, %5
-  %7 = ashr i64 %6, 31                            ; 3 uses
-  %i.w = add nsw i64 %7, 2147483648
+  %5 = ashr i64 %i.v, 31
+  %6 = add nsw i64 %5, %i.u                       ; 3 uses
+  %i.w = add nsw i64 %6, 2147483648
   %.not.i = icmp ult i64 %i.w, 4294967296
   br i1 %.not.i, label %do_sqrdmlah_s.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   store i32 1, ptr %3, align 4
-  %i.x = icmp slt i64 %7, 0
+  %i.x = icmp slt i64 %6, 0
   %i.y = select i1 %i.x, i64 -2147483648, i64 2147483647
   br label %do_sqrdmlah_s.exit
 
 do_sqrdmlah_s.exit:                               ; preds = %bb.b, %bb.c
-  %.1.i = phi i64 [ %i.y, %bb.c ], [ %7, %bb.b ]
+  %.1.i = phi i64 [ %i.y, %bb.c ], [ %6, %bb.b ]
   %i.z = trunc nsw i64 %.1.i to i32
   store i32 %i.z, ptr %i.q, align 4
   %i.aa = or disjoint i64 %.036, 1                ; 2 uses
@@ -2488,22 +2470,21 @@ do_sqrdmlah_s.exit:                               ; preds = %bb.b, %bb.c
   %i.af = sext i32 %i.ac to i64
   %i.ag = mul nsw i64 %i.af, %i.n
   %i.ah = sext i32 %i.ae to i64
-  %8 = shl nsw i64 %i.ah, 31
   %i.ai = add nsw i64 %i.ag, 1073741824
-  %9 = add nsw i64 %i.ai, %8
-  %10 = ashr i64 %9, 31                           ; 3 uses
-  %i.aj = add nsw i64 %10, 2147483648
+  %7 = ashr i64 %i.ai, 31
+  %8 = add nsw i64 %7, %i.ah                      ; 3 uses
+  %i.aj = add nsw i64 %8, 2147483648
   %.not.i.1 = icmp ult i64 %i.aj, 4294967296
   br i1 %.not.i.1, label %do_sqrdmlah_s.exit.1, label %bb.d
 
 bb.d:                                             ; preds = %do_sqrdmlah_s.exit
   store i32 1, ptr %3, align 4
-  %i.ak = icmp slt i64 %10, 0
+  %i.ak = icmp slt i64 %8, 0
   %i.al = select i1 %i.ak, i64 -2147483648, i64 2147483647
   br label %do_sqrdmlah_s.exit.1
 
 do_sqrdmlah_s.exit.1:                             ; preds = %bb.d, %do_sqrdmlah_s.exit
-  %.1.i.1 = phi i64 [ %i.al, %bb.d ], [ %10, %do_sqrdmlah_s.exit ]
+  %.1.i.1 = phi i64 [ %i.al, %bb.d ], [ %8, %do_sqrdmlah_s.exit ]
   %i.am = trunc nsw i64 %.1.i.1 to i32
   store i32 %i.am, ptr %i.ad, align 4
   br i1 %exitcond.not.1, label %bb.h, label %bb.e
@@ -2517,22 +2498,21 @@ bb.e:                                             ; preds = %do_sqrdmlah_s.exit.
   %i.as = sext i32 %i.ap to i64
   %i.at = mul nsw i64 %i.as, %i.n
   %i.au = sext i32 %i.ar to i64
-  %11 = shl nsw i64 %i.au, 31
   %i.av = add nsw i64 %i.at, 1073741824
-  %12 = add nsw i64 %i.av, %11
-  %13 = ashr i64 %12, 31                          ; 3 uses
-  %i.aw = add nsw i64 %13, 2147483648
+  %9 = ashr i64 %i.av, 31
+  %10 = add nsw i64 %9, %i.au                     ; 3 uses
+  %i.aw = add nsw i64 %10, 2147483648
   %.not.i.2 = icmp ult i64 %i.aw, 4294967296
   br i1 %.not.i.2, label %do_sqrdmlah_s.exit.2, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   store i32 1, ptr %3, align 4
-  %i.ax = icmp slt i64 %13, 0
+  %i.ax = icmp slt i64 %10, 0
   %i.ay = select i1 %i.ax, i64 -2147483648, i64 2147483647
   br label %do_sqrdmlah_s.exit.2
 
 do_sqrdmlah_s.exit.2:                             ; preds = %bb.f, %bb.e
-  %.1.i.2 = phi i64 [ %i.ay, %bb.f ], [ %13, %bb.e ]
+  %.1.i.2 = phi i64 [ %i.ay, %bb.f ], [ %10, %bb.e ]
   %i.az = trunc nsw i64 %.1.i.2 to i32
   store i32 %i.az, ptr %i.aq, align 4
   %i.ba = or disjoint i64 %.036, 3                ; 2 uses
@@ -2543,22 +2523,21 @@ do_sqrdmlah_s.exit.2:                             ; preds = %bb.f, %bb.e
   %i.bf = sext i32 %i.bc to i64
   %i.bg = mul nsw i64 %i.bf, %i.n
   %i.bh = sext i32 %i.be to i64
-  %14 = shl nsw i64 %i.bh, 31
   %i.bi = add nsw i64 %i.bg, 1073741824
-  %15 = add nsw i64 %i.bi, %14
-  %16 = ashr i64 %15, 31                          ; 3 uses
-  %i.bj = add nsw i64 %16, 2147483648
+  %11 = ashr i64 %i.bi, 31
+  %12 = add nsw i64 %11, %i.bh                    ; 3 uses
+  %i.bj = add nsw i64 %12, 2147483648
   %.not.i.3 = icmp ult i64 %i.bj, 4294967296
   br i1 %.not.i.3, label %do_sqrdmlah_s.exit.3, label %bb.g
 
 bb.g:                                             ; preds = %do_sqrdmlah_s.exit.2
   store i32 1, ptr %3, align 4
-  %i.bk = icmp slt i64 %16, 0
+  %i.bk = icmp slt i64 %12, 0
   %i.bl = select i1 %i.bk, i64 -2147483648, i64 2147483647
   br label %do_sqrdmlah_s.exit.3
 
 do_sqrdmlah_s.exit.3:                             ; preds = %bb.g, %do_sqrdmlah_s.exit.2
-  %.1.i.3 = phi i64 [ %i.bl, %bb.g ], [ %16, %do_sqrdmlah_s.exit.2 ]
+  %.1.i.3 = phi i64 [ %i.bl, %bb.g ], [ %12, %do_sqrdmlah_s.exit.2 ]
   %i.bm = trunc nsw i64 %.1.i.3 to i32
   store i32 %i.bm, ptr %i.bd, align 4
   br label %bb.h
@@ -2770,11 +2749,10 @@ do_sqrdmlah_s.exit:                               ; preds = %bb.a, %do_sqrdmlah_
   %i.p = sext i32 %i.l to i64
   %i.q = mul nsw i64 %i.p, %i.o
   %i.r = sext i32 %i.n to i64
-  %5 = shl nsw i64 %i.r, 31
   %i.s = add nsw i64 %i.q, 1073741824
-  %6 = add nsw i64 %i.s, %5
-  %7 = ashr i64 %6, 31
-  %i.t = tail call i64 @llvm.smax.i64(i64 %7, i64 -2147483648)
+  %5 = ashr i64 %i.s, 31
+  %6 = add nsw i64 %5, %i.r
+  %i.t = tail call i64 @llvm.smax.i64(i64 %6, i64 -2147483648)
   %.1.i = tail call i64 @llvm.smin.i64(i64 %i.t, i64 2147483647)
   %i.u = trunc nsw i64 %.1.i to i32
   %i.v = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.015
@@ -3134,17 +3112,16 @@ bb.b:                                             ; preds = %bb.a, %do_sqrdmlah_
   %i.m = sext i64 %i.g to i128
   %i.n = mul nsw i128 %i.l, %i.m
   %i.o = sext i64 %i.k to i128
-  %5 = shl nsw i128 %i.o, 63
   %i.p = add nsw i128 %i.n, 4611686018427387904
-  %6 = add nsw i128 %i.p, %5
-  %7 = ashr i128 %6, 63                           ; 3 uses
-  %i.q = trunc nsw i128 %7 to i64
-  %i.r = add nsw i128 %7, 9223372036854775808
+  %5 = ashr i128 %i.p, 63
+  %6 = add nsw i128 %5, %i.o                      ; 3 uses
+  %i.q = trunc nsw i128 %6 to i64
+  %i.r = add nsw i128 %6, 9223372036854775808
   %.not.i.i = icmp ult i128 %i.r, 18446744073709551616
   br i1 %.not.i.i, label %do_sqrdmlah_d.exit, label %bb.c, !prof !18
 
 bb.c:                                             ; preds = %bb.b
-  %i.s = icmp slt i128 %7, 0
+  %i.s = icmp slt i128 %6, 0
   %i.t = select i1 %i.s, i64 -9223372036854775808, i64 9223372036854775807
   br label %do_sqrdmlah_d.exit
 

@@ -205,10 +205,9 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %bb.u
   %i.dd = zext i32 %i.cx to i64
-  %i.de = add nuw nsw i64 %i.dd, 1152921504606846975
-  %16 = and i64 %i.de, 1152921504606846975
+  %i.de = add nsw i64 %i.dd, -1
   %i.df = getelementptr inbounds nuw i8, ptr %i.cz, i64 16
-  %i.dg = call fastcc noundef zeroext i1 @"_ZN4llvm6all_ofIRNS_8ArrayRefINS_7SDValueEEEZL18combineBitcastvxi1RNS_12SelectionDAGENS_3EVTES2_RKNS_5SDLocERKNS_12X86SubtargetEE3$_0EEbOT_T0_"(ptr nonnull %i.df, i64 %16)
+  %i.dg = call fastcc noundef zeroext i1 @"_ZN4llvm6all_ofIRNS_8ArrayRefINS_7SDValueEEEZL18combineBitcastvxi1RNS_12SelectionDAGENS_3EVTES2_RKNS_5SDLocERKNS_12X86SubtargetEE3$_0EEbOT_T0_"(ptr nonnull %i.df, i64 %i.de)
   br i1 %i.dg, label %bb.w, label %.critedge229
 
 bb.w:                                             ; preds = %bb.v

@@ -202,19 +202,18 @@ bb.f:                                             ; preds = %_ZN4llvm10TypeSwitc
   %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !38 ; 2 uses
   %i.br = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.bs = load i32, ptr %i.br, align 4, !tbaa !39 ; 2 uses
-  %i.bt = zext i32 %i.bs to i64
-  %.idx.i = shl nuw nsw i64 %i.bt, 3              ; 2 uses
-  %gepdiff.i = add nsw i64 %.idx.i, -8
-  %6 = ashr exact i64 %gepdiff.i, 3               ; 2 uses
-  %i.bu = icmp ugt i64 %6, 8
+  %i.bt = zext i32 %i.bs to i64                   ; 2 uses
+  %gepdiff.i = add nsw i64 %i.bt, -1              ; 2 uses
+  %i.bu = icmp ugt i64 %gepdiff.i, 8
   br i1 %i.bu, label %bb.g, label %_ZN4llvm15SmallVectorImplIN4mlir4TypeEE7reserveEm.exit.i
 
 bb.g:                                             ; preds = %bb.f
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull %i.bm, i64 noundef %6, i64 noundef 8) #14, !inline_history !61
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull %i.bm, i64 noundef %gepdiff.i, i64 noundef 8) #14, !inline_history !61
   br label %_ZN4llvm15SmallVectorImplIN4mlir4TypeEE7reserveEm.exit.i
 
 _ZN4llvm15SmallVectorImplIN4mlir4TypeEE7reserveEm.exit.i: ; preds = %bb.g, %bb.f
-  %i.bv = getelementptr i8, ptr %i.bq, i64 %.idx.i
+  %.idx = shl nuw nsw i64 %i.bt, 3
+  %i.bv = getelementptr i8, ptr %i.bq, i64 %.idx
   %.not.i16116 = icmp eq i32 %i.bs, 1
   br i1 %.not.i16116, label %_ZN4mlir4LLVM6detail28TypeFromLLVMIRTranslatorImpl14translateTypesEN4llvm8ArrayRefIPNS3_4TypeEEERNS3_15SmallVectorImplINS_4TypeEEE.exit, label %.lr.ph.preheader
 

@@ -204,7 +204,7 @@ bb.ae:                                            ; preds = %bb.a
 bb.af:                                            ; preds = %bb.ae, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %bb.v, %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ab, %bb.ac, %bb.ad, %bb.a
   %.sroa.0.0.i.ph = phi ptr [ @_ZL8tbl_acos, %bb.a ], [ @_ZL9tbl_tanpi, %bb.ad ], [ @_ZL8tbl_tanh, %bb.ac ], [ @_ZL7tbl_tan, %bb.ab ], [ @_ZL8tbl_sqrt, %bb.aa ], [ @_ZL9tbl_sinpi, %bb.z ], [ @_ZL8tbl_sinh, %bb.y ], [ @_ZL7tbl_sin, %bb.x ], [ @_ZL9tbl_rsqrt, %bb.w ], [ @_ZL9tbl_log10, %bb.v ], [ @_ZL8tbl_log2, %bb.u ], [ @_ZL7tbl_log, %bb.t ], [ @_ZL9tbl_expm1, %bb.s ], [ @_ZL9tbl_exp10, %bb.r ], [ @_ZL8tbl_exp2, %bb.q ], [ @_ZL7tbl_exp, %bb.p ], [ @_ZL7tbl_erf, %bb.o ], [ @_ZL8tbl_erfc, %bb.n ], [ @_ZL9tbl_cospi, %bb.m ], [ @_ZL8tbl_cosh, %bb.l ], [ @_ZL7tbl_cos, %bb.k ], [ @_ZL8tbl_cbrt, %bb.j ], [ @_ZL10tbl_atanpi, %bb.i ], [ @_ZL9tbl_atanh, %bb.h ], [ @_ZL8tbl_atan, %bb.g ], [ @_ZL10tbl_asinpi, %bb.f ], [ @_ZL9tbl_asinh, %bb.e ], [ @_ZL8tbl_asin, %bb.d ], [ @_ZL10tbl_acospi, %bb.c ], [ @_ZL9tbl_acosh, %bb.b ], [ @_ZL10tbl_tgamma, %bb.ae ] ; 12 uses
   %.not.i = phi i1 [ false, %bb.a ], [ true, %bb.ad ], [ true, %bb.ac ], [ true, %bb.ab ], [ true, %bb.aa ], [ true, %bb.z ], [ true, %bb.y ], [ true, %bb.x ], [ true, %bb.w ], [ true, %bb.v ], [ true, %bb.u ], [ true, %bb.t ], [ true, %bb.s ], [ true, %bb.r ], [ true, %bb.q ], [ true, %bb.p ], [ true, %bb.o ], [ true, %bb.n ], [ true, %bb.m ], [ true, %bb.l ], [ true, %bb.k ], [ false, %bb.j ], [ false, %bb.i ], [ true, %bb.h ], [ false, %bb.g ], [ false, %bb.f ], [ true, %bb.e ], [ false, %bb.d ], [ false, %bb.c ], [ true, %bb.b ], [ false, %bb.ae ]
-  %.sroa.34.0.i.ph = phi i64 [ 4, %bb.a ], [ 2, %bb.ad ], [ 2, %bb.ac ], [ 2, %bb.ab ], [ 3, %bb.aa ], [ 2, %bb.z ], [ 2, %bb.y ], [ 2, %bb.x ], [ 2, %bb.w ], [ 2, %bb.v ], [ 2, %bb.u ], [ 2, %bb.t ], [ 2, %bb.s ], [ 3, %bb.r ], [ 3, %bb.q ], [ 3, %bb.p ], [ 2, %bb.o ], [ 2, %bb.n ], [ 2, %bb.m ], [ 2, %bb.l ], [ 2, %bb.k ], [ 4, %bb.j ], [ 4, %bb.i ], [ 2, %bb.h ], [ 4, %bb.g ], [ 4, %bb.f ], [ 2, %bb.e ], [ 4, %bb.d ], [ 4, %bb.c ], [ 1, %bb.b ], [ 4, %bb.ae ] ; 3 uses
+  %.sroa.34.0.i.ph = phi i64 [ 4, %bb.a ], [ 2, %bb.ad ], [ 2, %bb.ac ], [ 2, %bb.ab ], [ 3, %bb.aa ], [ 2, %bb.z ], [ 2, %bb.y ], [ 2, %bb.x ], [ 2, %bb.w ], [ 2, %bb.v ], [ 2, %bb.u ], [ 2, %bb.t ], [ 2, %bb.s ], [ 3, %bb.r ], [ 3, %bb.q ], [ 3, %bb.p ], [ 2, %bb.o ], [ 2, %bb.n ], [ 2, %bb.m ], [ 2, %bb.l ], [ 2, %bb.k ], [ 4, %bb.j ], [ 4, %bb.i ], [ 2, %bb.h ], [ 4, %bb.g ], [ 4, %bb.f ], [ 2, %bb.e ], [ 4, %bb.d ], [ 4, %bb.c ], [ 1, %bb.b ], [ 4, %bb.ae ] ; 4 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.n = load i32, ptr %i.m, align 4
   %i.o = and i32 %i.n, 268435455
@@ -306,7 +306,7 @@ _ZN4llvm23SmallVectorTemplateBaseINS_7APFloatELb0EE4growEm.exit.i: ; preds = %bb
   br label %_ZN4llvm15SmallVectorImplINS_7APFloatEE7reserveEm.exit
 
 _ZN4llvm15SmallVectorImplINS_7APFloatEE7reserveEm.exit: ; preds = %bb.ai, %_ZN4llvm23SmallVectorTemplateBaseINS_7APFloatELb0EE4growEm.exit.i
-  %.idx = shl nuw nsw i64 %.sroa.34.0.i.ph, 4     ; 2 uses
+  %.idx = shl nuw nsw i64 %.sroa.34.0.i.ph, 4
   %i.ay = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.ph, i64 %.idx
   %i.az = ptrtoint ptr %21 to i64
   %i.ba = getelementptr i8, ptr %.sroa.0.0.i.ph, i64 8
@@ -314,8 +314,7 @@ _ZN4llvm15SmallVectorImplINS_7APFloatEE7reserveEm.exit: ; preds = %bb.ai, %_ZN4l
   %i.bc = getelementptr i8, ptr %.sroa.0.0.i.ph, i64 40
   %i.bd = getelementptr i8, ptr %.sroa.0.0.i.ph, i64 56
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.ph, i64 64
-  %gepdiff = add nsw i64 %.idx, -64
-  %22 = ashr exact i64 %gepdiff, 4
+  %gepdiff = add nsw i64 %.sroa.34.0.i.ph, -4
   %i.bf = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.ph, i64 48
   %i.bg = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.ph, i64 32
   %i.bh = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.ph, i64 16
@@ -396,7 +395,7 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %i.bv, label %"_ZN4llvm7find_ifIRKNS_8ArrayRefI10TableEntryEEZNS_14AMDGPULibCalls7TDOFoldEPNS_8CallInstERKNS_13AMDGPULibFuncEE3$_0EEDaOT_T0_.exit", label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %bb.ao, %bb.al
-  %.pre-phi57.i.i.i.i = phi i64 [ %.sroa.34.0.i.ph, %bb.al ], [ %22, %bb.ao ]
+  %.pre-phi57.i.i.i.i = phi i64 [ %.sroa.34.0.i.ph, %bb.al ], [ %gepdiff, %bb.ao ]
   %.029.lcssa.i.i.i.i = phi ptr [ %.sroa.0.0.i.ph, %bb.al ], [ %i.be, %bb.ao ] ; 5 uses
   switch i64 %.pre-phi57.i.i.i.i, label %.critedge [
     i64 3, label %bb.ap

@@ -205,16 +205,17 @@ bb.c:                                             ; preds = %bb.a
   %i.q = zext i32 %i.p to i64
   %i.r = getelementptr inbounds nuw i8, ptr %i.k, i64 %.idx23
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 32 ; 2 uses
-  %i.t = sub nsw i64 %i.q, %i.n
-  %5 = shl nsw i64 %i.t, 5
-  %gepdiff = add nsw i64 %5, -64
-  %6 = ashr exact i64 %gepdiff, 5                 ; 2 uses
-  %i.u = icmp sgt i64 %6, 0
-  br i1 %i.u, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i, label %_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEES4_PFbRS5_SB_EET_SE_SE_RKT0_T1_.exit
+  %i.t = sub nsw i64 %i.q, %i.n                   ; 2 uses
+  %i.u = icmp sgt i64 %i.t, 2
+  br i1 %i.u, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader, label %_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEES4_PFbRS5_SB_EET_SE_SE_RKT0_T1_.exit
 
-_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i: ; preds = %bb.c, %.thread
-  %.017.i.i = phi i64 [ %i.ak, %.thread ], [ %6, %bb.c ] ; 3 uses
-  %.sroa.012.016.i.i = phi ptr [ %i.aj, %.thread ], [ %i.s, %bb.c ] ; 3 uses
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader: ; preds = %bb.c
+  %5 = add nsw i64 %i.t, -2
+  br label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i
+
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i: ; preds = %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader, %.thread
+  %.017.i.i = phi i64 [ %i.ak, %.thread ], [ %5, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader ] ; 3 uses
+  %.sroa.012.016.i.i = phi ptr [ %i.aj, %.thread ], [ %i.s, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader ] ; 3 uses
   %i.v = lshr i64 %.017.i.i, 1                    ; 5 uses
   %i.w = getelementptr inbounds nuw [32 x i8], ptr %.sroa.012.016.i.i, i64 %i.v ; 4 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 8
@@ -394,16 +395,17 @@ bb.f:                                             ; preds = %bb.e
   %i.au = zext i32 %i.at to i64
   %i.av = getelementptr inbounds nuw i8, ptr %i.ao, i64 %.idx23.i
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 32 ; 2 uses
-  %i.ax = sub nsw i64 %i.au, %i.ar
-  %6 = shl nsw i64 %i.ax, 5
-  %gepdiff.i = add nsw i64 %6, -64
-  %7 = ashr exact i64 %gepdiff.i, 5               ; 2 uses
-  %i.ay = icmp sgt i64 %7, 0
-  br i1 %i.ay, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i, label %_ZNK4llvm14DWARFDebugLine9LineTable12findRowInSeqERKNS0_8SequenceENS_6object16SectionedAddressE.exit
+  %i.ax = sub nsw i64 %i.au, %i.ar                ; 2 uses
+  %i.ay = icmp sgt i64 %i.ax, 2
+  br i1 %i.ay, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i, label %_ZNK4llvm14DWARFDebugLine9LineTable12findRowInSeqERKNS0_8SequenceENS_6object16SectionedAddressE.exit
 
-_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i: ; preds = %bb.f, %.thread.i
-  %.017.i.i.i25 = phi i64 [ %i.bo, %.thread.i ], [ %7, %bb.f ] ; 3 uses
-  %.sroa.012.016.i.i.i26 = phi ptr [ %i.bn, %.thread.i ], [ %i.aw, %bb.f ] ; 3 uses
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i: ; preds = %bb.f
+  %6 = add nsw i64 %i.ax, -2
+  br label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i
+
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i: ; preds = %.thread.i, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i
+  %.017.i.i.i25 = phi i64 [ %i.bo, %.thread.i ], [ %6, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i ] ; 3 uses
+  %.sroa.012.016.i.i.i26 = phi ptr [ %i.bn, %.thread.i ], [ %i.aw, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i ] ; 3 uses
   %i.az = lshr i64 %.017.i.i.i25, 1               ; 5 uses
   %i.ba = getelementptr inbounds nuw [32 x i8], ptr %.sroa.012.016.i.i.i26, i64 %i.az ; 4 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
@@ -774,16 +776,17 @@ bb.u:                                             ; preds = %bb.s
   %i.cv = zext i32 %i.cu to i64
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cq, i64 %.idx23.i
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 32 ; 2 uses
-  %i.cy = sub nsw i64 %i.cv, %i.cs
-  %9 = shl nsw i64 %i.cy, 5
-  %gepdiff.i = add nsw i64 %9, -64
-  %10 = ashr exact i64 %gepdiff.i, 5              ; 2 uses
-  %i.cz = icmp sgt i64 %10, 0
-  br i1 %i.cz, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i, label %_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEES4_PFbRS5_SB_EET_SE_SE_RKT0_T1_.exit.i
+  %i.cy = sub nsw i64 %i.cv, %i.cs                ; 2 uses
+  %i.cz = icmp sgt i64 %i.cy, 2
+  br i1 %i.cz, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i, label %_ZSt11upper_boundIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEES4_PFbRS5_SB_EET_SE_SE_RKT0_T1_.exit.i
 
-_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i: ; preds = %bb.u, %.thread.i
-  %.017.i.i.i = phi i64 [ %i.dp, %.thread.i ], [ %10, %bb.u ] ; 3 uses
-  %.sroa.012.016.i.i.i = phi ptr [ %i.do, %.thread.i ], [ %i.cx, %bb.u ] ; 3 uses
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i: ; preds = %bb.u
+  %9 = add nsw i64 %i.cy, -2
+  br label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i
+
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i: ; preds = %.thread.i, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i
+  %.017.i.i.i = phi i64 [ %i.dp, %.thread.i ], [ %9, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i ] ; 3 uses
+  %.sroa.012.016.i.i.i = phi ptr [ %i.do, %.thread.i ], [ %i.cx, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i ] ; 3 uses
   %i.da = lshr i64 %.017.i.i.i, 1                 ; 5 uses
   %i.db = getelementptr inbounds nuw [32 x i8], ptr %.sroa.012.016.i.i.i, i64 %i.da ; 4 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 8
@@ -859,16 +862,17 @@ bb.x:                                             ; preds = %_ZNK4llvm14DWARFDeb
   %i.ek = zext i32 %i.ej to i64
   %i.el = getelementptr inbounds nuw i8, ptr %i.ef, i64 %.idx23.i39
   %i.em = getelementptr inbounds nuw i8, ptr %i.el, i64 32 ; 2 uses
-  %i.en = sub nsw i64 %i.ek, %i.eh
-  %11 = shl nsw i64 %i.en, 5
-  %gepdiff.i40 = add nsw i64 %11, -64
-  %12 = ashr exact i64 %gepdiff.i40, 5            ; 2 uses
-  %i.eo = icmp sgt i64 %12, 0
-  br i1 %i.eo, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i43, label %_ZNK4llvm14DWARFDebugLine9LineTable12findRowInSeqERKNS0_8SequenceENS_6object16SectionedAddressE.exit52
+  %i.en = sub nsw i64 %i.ek, %i.eh                ; 2 uses
+  %i.eo = icmp sgt i64 %i.en, 2
+  br i1 %i.eo, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i42, label %_ZNK4llvm14DWARFDebugLine9LineTable12findRowInSeqERKNS0_8SequenceENS_6object16SectionedAddressE.exit52
 
-_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i43: ; preds = %bb.x, %.thread.i50
-  %.017.i.i.i44 = phi i64 [ %i.fe, %.thread.i50 ], [ %12, %bb.x ] ; 3 uses
-  %.sroa.012.016.i.i.i45 = phi ptr [ %i.fd, %.thread.i50 ], [ %i.em, %bb.x ] ; 3 uses
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i42: ; preds = %bb.x
+  %10 = add nsw i64 %i.en, -2
+  br label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i43
+
+_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i43: ; preds = %.thread.i50, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i42
+  %.017.i.i.i44 = phi i64 [ %i.fe, %.thread.i50 ], [ %10, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i42 ] ; 3 uses
+  %.sroa.012.016.i.i.i45 = phi ptr [ %i.fd, %.thread.i50 ], [ %i.em, %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKN4llvm14DWARFDebugLine3RowESt6vectorIS4_SaIS4_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.preheader.i42 ] ; 3 uses
   %i.ep = lshr i64 %.017.i.i.i44, 1               ; 5 uses
   %i.eq = getelementptr inbounds nuw [32 x i8], ptr %.sroa.012.016.i.i.i45, i64 %i.ep ; 4 uses
   %i.er = getelementptr inbounds nuw i8, ptr %i.eq, i64 8

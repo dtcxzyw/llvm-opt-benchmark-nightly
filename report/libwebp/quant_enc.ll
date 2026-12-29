@@ -205,11 +205,10 @@ bb.b:                                             ; preds = %bb.a
   %i.aw = mul nsw i16 %i.av, 7
   %i.ax = load i8, ptr %i.ao, align 8, !tbaa !32, !alias.scope !264
   %i.ay = sext i8 %i.ax to i16
-  %4 = shl nsw i16 %i.ay, 3
-  %5 = add nsw i16 %4, %i.aw
-  %i.az = ashr i16 %5, 3
+  %i.az = ashr i16 %i.aw, 3
   %i.ba = load i16, ptr %i.a, align 16, !tbaa !30, !noalias !268
-  %i.bb = add i16 %i.az, %i.ba                    ; 2 uses
+  %4 = add i16 %i.ba, %i.ay
+  %i.bb = add i16 %4, %i.az                       ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !269)
   call void @llvm.experimental.noalias.scope.decl(metadata !270)
   %i.bc = icmp slt i16 %i.bb, 0                   ; 2 uses
@@ -375,11 +374,10 @@ QuantizeSingle.exit51.i:                          ; preds = %bb.f, %QuantizeSing
   %i.ff = mul nsw i16 %i.fe, 7
   %i.fg = load i8, ptr %i.fc, align 2, !tbaa !32, !alias.scope !264
   %i.fh = sext i8 %i.fg to i16
-  %6 = shl nsw i16 %i.fh, 3
-  %7 = add nsw i16 %6, %i.ff
-  %i.fi = ashr i16 %7, 3
+  %i.fi = ashr i16 %i.ff, 3
   %i.fj = load i16, ptr %i.y, align 16, !tbaa !30, !noalias !268
-  %i.fk = add i16 %i.fi, %i.fj                    ; 2 uses
+  %5 = add i16 %i.fj, %i.fh
+  %i.fk = add i16 %5, %i.fi                       ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !280)
   call void @llvm.experimental.noalias.scope.decl(metadata !281)
   %i.fl = icmp slt i16 %i.fk, 0                   ; 2 uses

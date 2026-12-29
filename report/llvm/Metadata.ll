@@ -205,10 +205,10 @@ bb.h:                                             ; preds = %_ZNK4llvm13GenericD
 
 _ZNK4llvm13GenericDINode14dwarf_operandsEv.exit:  ; preds = %bb.g, %bb.h
   %.pn.i = phi ptr [ %i.ae, %bb.h ], [ %i.x, %bb.g ] ; 3 uses
-  %.sroa.3.0.i.i.i.i.i = phi i64 [ %i.ag, %bb.h ], [ %i.aa, %bb.g ] ; 2 uses
+  %.sroa.3.0.i.i.i.i.i = phi i64 [ %i.ag, %bb.h ], [ %i.aa, %bb.g ] ; 3 uses
   %.pn.i11 = ptrtoaddr ptr %.pn.i to i64
   %i.ah = getelementptr inbounds nuw i8, ptr %.pn.i, i64 8 ; 4 uses
-  %.idx = shl nuw nsw i64 %.sroa.3.0.i.i.i.i.i, 3 ; 3 uses
+  %.idx = shl nuw nsw i64 %.sroa.3.0.i.i.i.i.i, 3 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %.pn.i, i64 %.idx
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   store ptr %i.aj, ptr %2, align 8, !tbaa !117
@@ -216,13 +216,12 @@ _ZNK4llvm13GenericDINode14dwarf_operandsEv.exit:  ; preds = %bb.g, %bb.h
   store i32 0, ptr %i.ak, align 8, !tbaa !114
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 12
   store i32 4, ptr %i.al, align 4, !tbaa !134
-  %gepdiff = add nsw i64 %.idx, -8
-  %3 = ashr exact i64 %gepdiff, 3                 ; 3 uses
-  %i.am = icmp ugt i64 %3, 4
+  %gepdiff = add nsw i64 %.sroa.3.0.i.i.i.i.i, -1 ; 3 uses
+  %i.am = icmp ugt i64 %gepdiff, 4
   br i1 %i.am, label %bb.i, label %_ZN4llvm15SmallVectorImplIPNS_8MetadataEE7reserveEm.exit.i.i
 
 bb.i:                                             ; preds = %_ZNK4llvm13GenericDINode14dwarf_operandsEv.exit
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %i.aj, i64 noundef %3, i64 noundef 8) #26
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %i.aj, i64 noundef %gepdiff, i64 noundef 8) #26
   %.pre.i.i = load i32, ptr %i.ak, align 8, !tbaa !114 ; 2 uses
   %.pre8.i.i = zext i32 %.pre.i.i to i64
   %.pre.pre = load ptr, ptr %2, align 8, !tbaa !117
@@ -294,7 +293,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not.i.i.i.i.i.i, label %_ZN4llvm11SmallVectorIPNS_8MetadataELj4EEC2IPKNS_9MDOperandEEERKNS_14iterator_rangeIT_EE.exit, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !1441
 
 _ZN4llvm11SmallVectorIPNS_8MetadataELj4EEC2IPKNS_9MDOperandEEERKNS_14iterator_rangeIT_EE.exit: ; preds = %.lr.ph.i.i.i.i.i.i, %middle.block, %_ZN4llvm15SmallVectorImplIPNS_8MetadataEE7reserveEm.exit.i.i
-  %i.bg = trunc i64 %3 to i32
+  %i.bg = trunc i64 %gepdiff to i32
   %i.bh = add i32 %i.an, %i.bg                    ; 2 uses
   store i32 %i.bh, ptr %i.ak, align 8, !tbaa !114
   %i.bi = zext i32 %i.bh to i64
@@ -697,12 +696,10 @@ _ZN4llvm12MDNodeOpsKeyC2INS_13GenericDINodeEEEPKT_j.exit.i.i: ; preds = %bb.ae, 
   %.sroa.0.0.i.i.i5.i.i.i = phi ptr [ %i.kn, %bb.ae ], [ %i.kg, %bb.ad ]
   %i.kq = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i5.i.i.i, i64 8
   %i.kr = getelementptr inbounds nuw i8, ptr %45, i64 16
-  %.idx.i.i = shl nuw nsw i64 %.sroa.3.0.i.i.i.i.i.i108, 3
   store ptr %i.kq, ptr %i.kr, align 8, !tbaa !2069
   %i.ks = getelementptr inbounds nuw i8, ptr %45, i64 24
-  %gepdiff.i.i = add nsw i64 %.idx.i.i, -8
-  %50 = ashr exact i64 %gepdiff.i.i, 3
-  store i64 %50, ptr %i.ks, align 8, !tbaa !2070
+  %gepdiff.i.i = add nsw i64 %.sroa.3.0.i.i.i.i.i.i108, -1
+  store i64 %gepdiff.i.i, ptr %i.ks, align 8, !tbaa !2070
   %i.kt = getelementptr inbounds nuw i8, ptr %45, i64 32
   %i.ku = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.kv = load i32, ptr %i.ku, align 4, !tbaa !128 ; 2 uses

@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %_ZSt9make_heapIPPmN
   br i1 %i.du, label %bb.p, label %._crit_edge139.i, !llvm.loop !26
 
 bb.p:                                             ; preds = %.loopexit.i, %.lr.ph138.i
-  %indvars.iv144.i = phi i64 [ %i.ds, %.lr.ph138.i ], [ %i.fq, %.loopexit.i ] ; 5 uses
+  %indvars.iv144.i = phi i64 [ %i.ds, %.lr.ph138.i ], [ %i.fq, %.loopexit.i ] ; 9 uses
   %i.dv = load ptr, ptr %i.an, align 8, !tbaa !35 ; 2 uses
   %i.dw = ptrtoint ptr %i.dv to i64
   %i.dx = sub i64 %i.dw, %i.dr                    ; 2 uses
@@ -214,13 +214,10 @@ bb.p:                                             ; preds = %.loopexit.i, %.lr.p
   %i.eb = getelementptr inbounds i8, ptr %i.ea, i64 -8 ; 2 uses
   %i.ec = load ptr, ptr %i.eb, align 8, !tbaa !35 ; 3 uses
   store ptr %i.dv, ptr %i.eb, align 8, !tbaa !35
-  %.idx.i = shl nuw nsw i64 %indvars.iv144.i, 3
-  %3 = add nsw i64 %.idx.i, -8                    ; 2 uses
-  %4 = ashr exact i64 %3, 3                       ; 3 uses
-  %i.ed = add nsw i64 %4, -1
+  %i.ed = add nsw i64 %indvars.iv144.i, -2        ; 3 uses
   %i.ee = lshr i64 %i.ed, 1
-  %5 = icmp sgt i64 %4, 2
-  br i1 %5, label %.lr.ph.i.i.i75.i, label %._crit_edge.i.i.i66.i
+  %3 = icmp ugt i64 %indvars.iv144.i, 3
+  br i1 %3, label %.lr.ph.i.i.i75.i, label %._crit_edge.i.i.i66.i
 
 .lr.ph.i.i.i75.i:                                 ; preds = %bb.p, %.lr.ph.i.i.i75.i
   %.030.i.i.i76.i = phi i64 [ %spec.select.i.i.i79.i, %.lr.ph.i.i.i75.i ], [ 0, %bb.p ] ; 2 uses
@@ -249,12 +246,12 @@ bb.p:                                             ; preds = %.loopexit.i, %.lr.p
 
 ._crit_edge.i.i.i66.i:                            ; preds = %.lr.ph.i.i.i75.i, %bb.p
   %.0.lcssa.i.i.i67.i = phi i64 [ 0, %bb.p ], [ %spec.select.i.i.i79.i, %.lr.ph.i.i.i75.i ] ; 5 uses
-  %i.ew = and i64 %3, 8
+  %i.ew = and i64 %indvars.iv144.i, 1
   %i.ex = icmp eq i64 %i.ew, 0
-  br i1 %i.ex, label %bb.q, label %bb.r
+  br i1 %i.ex, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %._crit_edge.i.i.i66.i
-  %i.ey = add nsw i64 %4, -2
+  %i.ey = add nsw i64 %indvars.iv144.i, -3
   %i.ez = ashr exact i64 %i.ey, 1
   %i.fa = icmp eq i64 %.0.lcssa.i.i.i67.i, %i.ez
   br i1 %i.fa, label %.thread.i.i.i, label %bb.r
@@ -301,7 +298,7 @@ _ZSt10__pop_heapIPPmN9__gnu_cxx5__ops15_Iter_comp_iterIN7Imf_3_412_GLOBAL__N_112
   %.013.lcssa.i.i.i.i74.i = phi i64 [ 0, %bb.r ], [ %.0133.i.i.i.i70.i, %bb.s ], [ 0, %bb.t ]
   %i.fp = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %.013.lcssa.i.i.i.i74.i
   store ptr %i.ec, ptr %i.fp, align 8, !tbaa !35
-  %i.fq = add nsw i64 %indvars.iv144.i, -1        ; 4 uses
+  %i.fq = add nsw i64 %indvars.iv144.i, -1        ; 5 uses
   %i.fr = load ptr, ptr %i.an, align 8, !tbaa !35 ; 2 uses
   %i.fs = ptrtoint ptr %i.fr to i64
   %i.ft = sub i64 %i.fs, %i.dr                    ; 2 uses
@@ -315,13 +312,10 @@ bb.u:                                             ; preds = %_ZSt10__pop_heapIPP
   %i.fx = getelementptr inbounds i8, ptr %i.fw, i64 -8 ; 2 uses
   %i.fy = load ptr, ptr %i.fx, align 8, !tbaa !35 ; 3 uses
   store ptr %i.fr, ptr %i.fx, align 8, !tbaa !35
-  %.idx131.i = shl nuw nsw i64 %i.fq, 3
-  %6 = add nsw i64 %.idx131.i, -8                 ; 2 uses
-  %7 = ashr exact i64 %6, 3                       ; 3 uses
-  %i.fz = add nsw i64 %7, -1
+  %i.fz = add nsw i64 %indvars.iv144.i, -3
   %i.ga = lshr i64 %i.fz, 1
-  %8 = icmp sgt i64 %7, 2
-  br i1 %8, label %.lr.ph.i.i.i93.i, label %._crit_edge.i.i.i80.i
+  %.wide147.i = icmp ugt i64 %i.fq, 3
+  br i1 %.wide147.i, label %.lr.ph.i.i.i93.i, label %._crit_edge.i.i.i80.i
 
 .lr.ph.i.i.i93.i:                                 ; preds = %bb.u, %.lr.ph.i.i.i93.i
   %.030.i.i.i94.i = phi i64 [ %spec.select.i.i.i97.i, %.lr.ph.i.i.i93.i ], [ 0, %bb.u ] ; 2 uses
@@ -350,12 +344,12 @@ bb.u:                                             ; preds = %_ZSt10__pop_heapIPP
 
 ._crit_edge.i.i.i80.i:                            ; preds = %.lr.ph.i.i.i93.i, %bb.u
   %.0.lcssa.i.i.i81.i = phi i64 [ 0, %bb.u ], [ %spec.select.i.i.i97.i, %.lr.ph.i.i.i93.i ] ; 5 uses
-  %i.gs = and i64 %6, 8
+  %i.gs = and i64 %i.fq, 1
   %i.gt = icmp eq i64 %i.gs, 0
-  br i1 %i.gt, label %bb.v, label %bb.w
+  br i1 %i.gt, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %._crit_edge.i.i.i80.i
-  %i.gu = add nsw i64 %7, -2
+  %i.gu = add nsw i64 %indvars.iv144.i, -4
   %i.gv = ashr exact i64 %i.gu, 1
   %i.gw = icmp eq i64 %.0.lcssa.i.i.i81.i, %i.gv
   br i1 %i.gw, label %.thread.i.i92.i, label %bb.w
@@ -417,7 +411,6 @@ _ZSt8pop_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit98.i: ; pr
   store i64 %i.hs, ptr %i.hq, align 8, !tbaa !13
   %i.ht = getelementptr inbounds i8, ptr %i.fw, i64 -8
   %i.hu = load ptr, ptr %i.ht, align 8, !tbaa !35 ; 3 uses
-  %9 = add nsw i64 %indvars.iv144.i, -2           ; 2 uses
   br i1 %.wide146.i, label %.lr.ph.i.i.i, label %_ZSt9push_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZSt8pop_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit98.i
@@ -425,7 +418,7 @@ _ZSt8pop_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit98.i: ; pr
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.aa, %.lr.ph.i.i.i
-  %.0133.i.i.i = phi i64 [ %9, %.lr.ph.i.i.i ], [ %.048.i.i.i, %bb.aa ] ; 3 uses
+  %.0133.i.i.i = phi i64 [ %i.ed, %.lr.ph.i.i.i ], [ %.048.i.i.i, %bb.aa ] ; 3 uses
   %.04.in.i.i.i = add nsw i64 %.0133.i.i.i, -1
   %.048.i.i.i = lshr i64 %.04.in.i.i.i, 1         ; 3 uses
   %i.hw = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %.048.i.i.i
@@ -445,7 +438,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %.not.i.i, label %_ZSt9push_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit.i, label %bb.z, !llvm.loop !23
 
 _ZSt9push_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit.i: ; preds = %bb.aa, %bb.z, %_ZSt8pop_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit98.i
-  %.013.lcssa.i.i.i = phi i64 [ %9, %_ZSt8pop_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit98.i ], [ %.0133.i.i.i, %bb.z ], [ 0, %bb.aa ]
+  %.013.lcssa.i.i.i = phi i64 [ %i.ed, %_ZSt8pop_heapIPPmN7Imf_3_412_GLOBAL__N_112FHeapCompareEEvT_S5_T0_.exit98.i ], [ %.0133.i.i.i, %bb.z ], [ 0, %bb.aa ]
   %i.ie = getelementptr inbounds [8 x i8], ptr %i.an, i64 %.013.lcssa.i.i.i
   store ptr %i.hu, ptr %i.ie, align 8, !tbaa !35
   br label %bb.ab

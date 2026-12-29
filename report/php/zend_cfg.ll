@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %zend_arena_calloc.e
   br label %zend_arena_alloc.exit
 
 zend_arena_alloc.exit:                            ; preds = %bb.c, %bb.d
-  %.0.i511.a = phi ptr [ %i.j, %bb.c ], [ %i.w, %bb.d ] ; 40 uses
+  %.0.i511.a = phi ptr [ %i.j, %bb.c ], [ %i.w, %bb.d ] ; 43 uses
   tail call void @llvm.memset.p0.i64(ptr align 1 %.0.i511.a, i8 0, i64 %i.g, i1 false)
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 24
   store ptr %.0.i511.a, ptr %i.ab, align 8, !tbaa !38
@@ -229,7 +229,7 @@ zend_arena_alloc.exit:                            ; preds = %bb.c, %bb.d
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph559, %zend_hash_find_ptr.exit.thread
-  %indvars.iv = phi i64 [ 0, %.lr.ph559 ], [ %indvars.iv.next, %zend_hash_find_ptr.exit.thread ] ; 24 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph559 ], [ %indvars.iv.next, %zend_hash_find_ptr.exit.thread ] ; 27 uses
   %i.al = phi i32 [ %i.ae, %.lr.ph559 ], [ %i.iz, %zend_hash_find_ptr.exit.thread ] ; 3 uses
   %.1403558 = phi i32 [ %spec.select, %.lr.ph559 ], [ %.27, %zend_hash_find_ptr.exit.thread ] ; 37 uses
   %.0408556 = phi i32 [ 0, %.lr.ph559 ], [ %.2410, %zend_hash_find_ptr.exit.thread ] ; 37 uses
@@ -431,18 +431,23 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.e
   %i.cw = getelementptr inbounds nuw i8, ptr %i.an, i64 8
-  %i.cx = load i32, ptr %i.cw, align 8, !tbaa !89
-  %4 = sext i32 %i.cx to i64
-  %.idx463 = shl nuw nsw i64 %indvars.iv, 5
-  %5 = add nsw i64 %.idx463, %4
-  %6 = ashr exact i64 %5, 3
-  %7 = getelementptr inbounds i8, ptr %.0.i511.a, i64 %6 ; 2 uses
-  %i.cy = load i32, ptr %7, align 4, !tbaa !42    ; 2 uses
+  %i.cx = load i32, ptr %i.cw, align 8, !tbaa !89 ; 2 uses
+  %4 = ashr i32 %i.cx, 5
+  %5 = sext i32 %4 to i64
+  %6 = getelementptr [4 x i8], ptr %.0.i511.a, i64 %indvars.iv
+  %7 = getelementptr [4 x i8], ptr %6, i64 %5
+  %i.cy = load i32, ptr %7, align 4, !tbaa !42
   %.not464 = icmp eq i32 %i.cy, 0
   %i.cz = zext i1 %.not464 to i32
   %spec.select483.a = add nsw i32 %.1403558, %i.cz
-  %i.da = add i32 %i.cy, 1
-  store i32 %i.da, ptr %7, align 4, !tbaa !42
+  %8 = sext i32 %i.cx to i64
+  %.idx541 = shl nuw nsw i64 %indvars.iv, 5
+  %9 = add nsw i64 %.idx541, %8
+  %10 = ashr exact i64 %9, 3
+  %11 = getelementptr inbounds i8, ptr %.0.i511.a, i64 %10 ; 2 uses
+  %12 = load i32, ptr %11, align 4, !tbaa !42
+  %i.da = add i32 %12, 1
+  store i32 %i.da, ptr %11, align 4, !tbaa !42
   %i.db = getelementptr inbounds nuw [4 x i8], ptr %.0.i511.a, i64 %indvars.iv
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 4 ; 2 uses
   %i.dd = load i32, ptr %i.dc, align 4, !tbaa !42 ; 2 uses
@@ -471,18 +476,23 @@ bb.aa:                                            ; preds = %bb.z
 
 bb.ab:                                            ; preds = %bb.e
   %i.dn = getelementptr inbounds nuw i8, ptr %i.an, i64 8
-  %i.do = load i32, ptr %i.dn, align 8, !tbaa !89
-  %8 = sext i32 %i.do to i64
-  %.idx459 = shl nuw nsw i64 %indvars.iv, 5
-  %9 = add nsw i64 %.idx459, %8
-  %10 = ashr exact i64 %9, 3
-  %11 = getelementptr inbounds i8, ptr %.0.i511.a, i64 %10 ; 2 uses
-  %i.dp = load i32, ptr %11, align 4, !tbaa !42   ; 2 uses
+  %i.do = load i32, ptr %i.dn, align 8, !tbaa !89 ; 2 uses
+  %13 = ashr i32 %i.do, 5
+  %14 = sext i32 %13 to i64
+  %15 = getelementptr [4 x i8], ptr %.0.i511.a, i64 %indvars.iv
+  %16 = getelementptr [4 x i8], ptr %15, i64 %14
+  %i.dp = load i32, ptr %16, align 4, !tbaa !42
   %.not460.a = icmp eq i32 %i.dp, 0
   %i.dq = zext i1 %.not460.a to i32
   %spec.select485.a = add nsw i32 %.1403558, %i.dq ; 2 uses
-  %i.dr = add i32 %i.dp, 1
-  store i32 %i.dr, ptr %11, align 4, !tbaa !42
+  %17 = sext i32 %i.do to i64
+  %.idx540 = shl nuw nsw i64 %indvars.iv, 5
+  %18 = add nsw i64 %.idx540, %17
+  %19 = ashr exact i64 %18, 3
+  %20 = getelementptr inbounds i8, ptr %.0.i511.a, i64 %19 ; 2 uses
+  %21 = load i32, ptr %20, align 4, !tbaa !42
+  %i.dr = add i32 %21, 1
+  store i32 %i.dr, ptr %20, align 4, !tbaa !42
   %i.ds = add nuw nsw i64 %indvars.iv, 1          ; 2 uses
   %i.dt = load i32, ptr %i.c, align 8, !tbaa !87
   %i.du = zext i32 %i.dt to i64
@@ -532,18 +542,23 @@ bb.ae:                                            ; preds = %bb.e
 
 bb.af:                                            ; preds = %bb.ae
   %i.er = getelementptr inbounds nuw i8, ptr %i.an, i64 12
-  %i.es = load i32, ptr %i.er, align 4, !tbaa !89
-  %12 = sext i32 %i.es to i64
-  %.idx = shl nuw nsw i64 %indvars.iv, 5
-  %13 = add nsw i64 %.idx, %12
-  %14 = ashr exact i64 %13, 3
-  %15 = getelementptr inbounds i8, ptr %.0.i511.a, i64 %14 ; 2 uses
-  %i.et = load i32, ptr %15, align 4, !tbaa !42   ; 2 uses
+  %i.es = load i32, ptr %i.er, align 4, !tbaa !89 ; 2 uses
+  %22 = ashr i32 %i.es, 5
+  %23 = sext i32 %22 to i64
+  %24 = getelementptr [4 x i8], ptr %.0.i511.a, i64 %indvars.iv
+  %25 = getelementptr [4 x i8], ptr %24, i64 %23
+  %i.et = load i32, ptr %25, align 4, !tbaa !42
   %.not455 = icmp eq i32 %i.et, 0
   %i.eu = zext i1 %.not455 to i32
   %spec.select488.a = add nsw i32 %.1403558, %i.eu
-  %i.ev = add i32 %i.et, 1
-  store i32 %i.ev, ptr %15, align 4, !tbaa !42
+  %26 = sext i32 %i.es to i64
+  %.idx538 = shl nuw nsw i64 %indvars.iv, 5
+  %27 = add nsw i64 %.idx538, %26
+  %28 = ashr exact i64 %27, 3
+  %29 = getelementptr inbounds i8, ptr %.0.i511.a, i64 %28 ; 2 uses
+  %30 = load i32, ptr %29, align 4, !tbaa !42
+  %i.ev = add i32 %30, 1
+  store i32 %i.ev, ptr %29, align 4, !tbaa !42
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.ae, %bb.af

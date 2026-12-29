@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %_ZSt8pop_heapIPSt4pairIjPN4llvh15DomTreeNodeBaseIN6hermes10BasicBlockEEEENS1_14DomTreeBuilder11SemiNCAInfoINS1_17DominatorTreeBaseIS4_Lb0EEEE13InsertionInfo15DecreasingLevelEEvT_SG_T0_.exit
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = zext i32 %i.c to i64                     ; 2 uses
+  %i.e = zext i32 %i.c to i64                     ; 4 uses
   %i.f = getelementptr inbounds nuw [16 x i8], ptr %i.a, i64 %i.e ; 2 uses
   %i.g = getelementptr inbounds i8, ptr %i.f, i64 -16 ; 2 uses
   %.sroa.03.0.copyload.i.i = load i32, ptr %i.g, align 8 ; 2 uses
@@ -216,10 +216,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !112
   store ptr %i.j, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !tbaa !240
-  %.idx = shl nuw nsw i64 %i.e, 4
-  %1 = add nsw i64 %.idx, -16                     ; 2 uses
-  %2 = lshr exact i64 %1, 4                       ; 2 uses
-  %i.k = add nsw i64 %2, -1
+  %i.k = add nsw i64 %i.e, -2
   %i.l = lshr i64 %i.k, 1
   %i.m = icmp ugt i32 %i.c, 3
   br i1 %i.m, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
@@ -249,12 +246,12 @@ bb.b:                                             ; preds = %bb.a
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.b
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.b ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.ad = and i64 %1, 16
+  %i.ad = and i64 %i.e, 1
   %i.ae = icmp eq i64 %i.ad, 0
-  br i1 %i.ae, label %bb.c, label %bb.d
+  br i1 %i.ae, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge.i.i.i
-  %i.af = add nsw i64 %2, -2
+  %i.af = add nsw i64 %i.e, -3
   %i.ag = ashr exact i64 %i.af, 1
   %i.ah = icmp eq i64 %.0.lcssa.i.i.i, %i.ag
   br i1 %i.ah, label %.thread.i.i, label %bb.d

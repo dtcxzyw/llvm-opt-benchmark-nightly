@@ -205,8 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ad = ashr exact i64 %i.ac, 3
   %i.ae = icmp ne ptr %i.z, null
   %.neg.i.i.i.i = sext i1 %i.ae to i64            ; 2 uses
-  %i.af = add nsw i64 %i.ad, %.neg.i.i.i.i
-  %13 = shl nsw i64 %i.af, 2                      ; 2 uses
+  %i.af = add nsw i64 %i.ad, %.neg.i.i.i.i        ; 2 uses
   %i.ag = ptrtoint ptr %i.v to i64
   %i.ah = ptrtoint ptr %i.x to i64
   %i.ai = sub i64 %i.ag, %i.ah
@@ -216,9 +215,9 @@ bb.c:                                             ; preds = %bb.b
   %i.am = sub i64 %i.ak, %i.al
   %i.an = sdiv exact i64 %i.am, 104
   %i.ao = add nsw i64 %i.aj, %i.an                ; 2 uses
-  %14 = add nsw i64 %13, %i.ao
-  %15 = ashr i64 %14, 2                           ; 2 uses
-  %i.ap = icmp sgt i64 %15, 0
+  %13 = ashr i64 %i.ao, 2
+  %14 = add nsw i64 %i.af, %13                    ; 2 uses
+  %i.ap = icmp sgt i64 %14, 0
   br i1 %i.ap, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.c
@@ -231,7 +230,7 @@ bb.d:                                             ; preds = %_ZNSt15_Deque_itera
   %i.as = phi ptr [ %i.r, %.lr.ph.i.i.i ], [ %i.de, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
   %i.at = phi ptr [ %i.t, %.lr.ph.i.i.i ], [ %i.df, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
   %i.au = phi ptr [ %i.p, %.lr.ph.i.i.i ], [ %i.dg, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 5 uses
-  %.0127.i.i.i = phi i64 [ %15, %.lr.ph.i.i.i ], [ %i.dh, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
+  %.0127.i.i.i = phi i64 [ %14, %.lr.ph.i.i.i ], [ %i.dh, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
   %.val14.val.i.i.i = load ptr, ptr %i.au, align 8, !noalias !448
   %i.av = getelementptr i8, ptr %i.au, i64 8
   %.val14.val15.i.i.i = load i64, ptr %i.av, align 8, !noalias !448
@@ -401,17 +400,17 @@ _ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS
   %.pre176.i.i.i = sub i64 %.pre172.i.i.i, %.pre174.i.i.i
   %.pre178.i.i.i = sdiv exact i64 %.pre176.i.i.i, 104
   %.pre218.i.i = add nsw i64 %.pre162.i.i.i, %.neg.i.i.i.i
-  %.pre219.i.i = shl nsw i64 %.pre218.i.i, 2
   %.pre221.i.i = add nsw i64 %.pre178.i.i.i, %i.aj
   br label %._crit_edge.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %._crit_edge.loopexit.i.i.i, %bb.c
   %.pre-phi222.i.i = phi i64 [ %.pre221.i.i, %._crit_edge.loopexit.i.i.i ], [ %i.ao, %bb.c ]
-  %.pre-phi220.i.i.a = phi i64 [ %.pre219.i.i, %._crit_edge.loopexit.i.i.i ], [ %13, %bb.c ]
+  %.pre-phi220.i.i.a = phi i64 [ %.pre218.i.i, %._crit_edge.loopexit.i.i.i ], [ %i.af, %bb.c ]
   %i.dj = phi ptr [ %i.dg, %._crit_edge.loopexit.i.i.i ], [ %i.p, %bb.c ] ; 7 uses
   %i.dk = phi ptr [ %i.de, %._crit_edge.loopexit.i.i.i ], [ %i.r, %bb.c ] ; 3 uses
   %i.dl = phi ptr [ %i.df, %._crit_edge.loopexit.i.i.i ], [ %i.t, %bb.c ] ; 3 uses
-  %i.dm = add nsw i64 %.pre-phi220.i.i.a, %.pre-phi222.i.i
+  %.pre-phi220.i.i = shl nsw i64 %.pre-phi220.i.i.a, 2
+  %i.dm = add nsw i64 %.pre-phi220.i.i, %.pre-phi222.i.i
   switch i64 %i.dm, label %"_ZSt7find_ifISt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS3_PS3_EZNS2_15getScriptSourceERKNS1_8String16EPS7_PSt8optionalINS1_8protocol6BinaryEEE3$_0ET_SH_SH_T0_.exit.thread" [
     i64 3, label %bb.q
     i64 2, label %._crit_edge.i._ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit50.i_crit_edge.i.i
@@ -814,8 +813,7 @@ bb.i:                                             ; preds = %bb.b
   %i.cl = ashr exact i64 %i.ck, 3
   %i.cm = icmp ne ptr %i.ch, null
   %.neg.i.i.i.i = sext i1 %i.cm to i64            ; 2 uses
-  %i.cn = add nsw i64 %i.cl, %.neg.i.i.i.i
-  %17 = shl nsw i64 %i.cn, 2                      ; 2 uses
+  %i.cn = add nsw i64 %i.cl, %.neg.i.i.i.i        ; 2 uses
   %i.co = ptrtoint ptr %i.cd to i64
   %i.cp = ptrtoint ptr %i.cf to i64
   %i.cq = sub i64 %i.co, %i.cp
@@ -825,9 +823,9 @@ bb.i:                                             ; preds = %bb.b
   %i.cu = sub i64 %i.cs, %i.ct
   %i.cv = sdiv exact i64 %i.cu, 104
   %i.cw = add nsw i64 %i.cr, %i.cv                ; 2 uses
-  %18 = add nsw i64 %17, %i.cw
-  %19 = ashr i64 %18, 2                           ; 2 uses
-  %i.cx = icmp sgt i64 %19, 0
+  %17 = ashr i64 %i.cw, 2
+  %18 = add nsw i64 %i.cn, %17                    ; 2 uses
+  %i.cx = icmp sgt i64 %18, 0
   br i1 %i.cx, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.i
@@ -840,7 +838,7 @@ bb.j:                                             ; preds = %_ZNSt15_Deque_itera
   %i.da = phi ptr [ %i.bz, %.lr.ph.i.i.i ], [ %i.fm, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
   %i.db = phi ptr [ %i.cb, %.lr.ph.i.i.i ], [ %i.fn, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
   %i.dc = phi ptr [ %i.bx, %.lr.ph.i.i.i ], [ %i.fo, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 5 uses
-  %.0127.i.i.i = phi i64 [ %19, %.lr.ph.i.i.i ], [ %i.fp, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
+  %.0127.i.i.i = phi i64 [ %18, %.lr.ph.i.i.i ], [ %i.fp, %_ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit42.i.i.i ] ; 2 uses
   %.val14.val.i.i.i = load ptr, ptr %i.dc, align 8, !noalias !493
   %i.dd = getelementptr i8, ptr %i.dc, i64 8
   %.val14.val15.i.i.i = load i64, ptr %i.dd, align 8, !noalias !493
@@ -1010,17 +1008,17 @@ _ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS
   %.pre176.i.i.i = sub i64 %.pre172.i.i.i, %.pre174.i.i.i
   %.pre178.i.i.i = sdiv exact i64 %.pre176.i.i.i, 104
   %.pre218.i.i = add nsw i64 %.pre162.i.i.i, %.neg.i.i.i.i
-  %.pre219.i.i = shl nsw i64 %.pre218.i.i, 2
   %.pre221.i.i = add nsw i64 %.pre178.i.i.i, %i.cr
   br label %._crit_edge.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %._crit_edge.loopexit.i.i.i, %bb.i
   %.pre-phi222.i.i = phi i64 [ %.pre221.i.i, %._crit_edge.loopexit.i.i.i ], [ %i.cw, %bb.i ]
-  %.pre-phi220.i.i.a = phi i64 [ %.pre219.i.i, %._crit_edge.loopexit.i.i.i ], [ %17, %bb.i ]
+  %.pre-phi220.i.i.a = phi i64 [ %.pre218.i.i, %._crit_edge.loopexit.i.i.i ], [ %i.cn, %bb.i ]
   %i.fr = phi ptr [ %i.fo, %._crit_edge.loopexit.i.i.i ], [ %i.bx, %bb.i ] ; 7 uses
   %i.fs = phi ptr [ %i.fm, %._crit_edge.loopexit.i.i.i ], [ %i.bz, %bb.i ] ; 3 uses
   %i.ft = phi ptr [ %i.fn, %._crit_edge.loopexit.i.i.i ], [ %i.cb, %bb.i ] ; 3 uses
-  %i.fu = add nsw i64 %.pre-phi220.i.i.a, %.pre-phi222.i.i
+  %.pre-phi220.i.i = shl nsw i64 %.pre-phi220.i.i.a, 2
+  %i.fu = add nsw i64 %.pre-phi220.i.i, %.pre-phi222.i.i
   switch i64 %i.fu, label %"_ZSt7find_ifISt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS3_PS3_EZNS2_21disassembleWasmModuleERKNS1_8String16EPSt8optionalIS7_EPiPSt10unique_ptrISt6vectorIiSaIiEESt14default_deleteISH_EEPSE_INS1_8protocol8Debugger20WasmDisassemblyChunkESI_ISO_EEE3$_0ET_ST_ST_T0_.exit.thread" [
     i64 3, label %bb.w
     i64 2, label %._crit_edge.i._ZNSt15_Deque_iteratorIN12v8_inspector19V8DebuggerAgentImpl12CachedScriptERS2_PS2_EppEv.exit50.i_crit_edge.i.i

@@ -205,11 +205,9 @@ bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !61   ; 2 uses
   %i.i = zext i32 %i.h to i64
-  %2 = sub nsw i64 %i.i, %indvars.iv
-  %reass.sub = shl nsw i64 %2, 3
-  %gepdiff = add nsw i64 %reass.sub, -8
-  %3 = ashr exact i64 %gepdiff, 3                 ; 2 uses
-  %i.j = icmp sgt i64 %3, 0
+  %2 = xor i64 %indvars.iv, -1
+  %gepdiff = add nsw i64 %2, %i.i                 ; 2 uses
+  %i.j = icmp sgt i64 %gepdiff, 0
   br i1 %i.j, label %.lr.ph.i.i.i.i.i.i.preheader, label %_ZSt4moveIPSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS2_EES6_ET0_T_S8_S7_.exit.i
 
 .lr.ph.i.i.i.i.i.i.preheader:                     ; preds = %bb.d
@@ -217,7 +215,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.preheader, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i = phi i64 [ %i.r, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %3, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
+  %.012.i.i.i.i.i.i = phi i64 [ %i.r, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %gepdiff, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
   %.0811.i.i.i.i.i.i = phi ptr [ %i.l, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %i.k, %.lr.ph.i.i.i.i.i.i.preheader ] ; 3 uses
   %i.l = getelementptr i8, ptr %.0811.i.i.i.i.i.i, i64 8 ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !49
@@ -371,11 +369,9 @@ bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !61   ; 2 uses
   %i.i = zext i32 %i.h to i64
-  %2 = sub nsw i64 %i.i, %indvars.iv
-  %reass.sub = shl nsw i64 %2, 3
-  %gepdiff = add nsw i64 %reass.sub, -8
-  %3 = ashr exact i64 %gepdiff, 3                 ; 2 uses
-  %i.j = icmp sgt i64 %3, 0
+  %2 = xor i64 %indvars.iv, -1
+  %gepdiff = add nsw i64 %2, %i.i                 ; 2 uses
+  %i.j = icmp sgt i64 %gepdiff, 0
   br i1 %i.j, label %.lr.ph.i.i.i.i.i.i.preheader, label %_ZSt4moveIPSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS2_EES6_ET0_T_S8_S7_.exit.i
 
 .lr.ph.i.i.i.i.i.i.preheader:                     ; preds = %bb.d
@@ -383,7 +379,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.preheader, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i = phi i64 [ %i.r, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %3, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
+  %.012.i.i.i.i.i.i = phi i64 [ %i.r, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %gepdiff, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
   %.0811.i.i.i.i.i.i = phi ptr [ %i.l, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %i.k, %.lr.ph.i.i.i.i.i.i.preheader ] ; 3 uses
   %i.l = getelementptr i8, ptr %.0811.i.i.i.i.i.i, i64 8 ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !49
@@ -469,11 +465,9 @@ bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !61   ; 2 uses
   %i.i = zext i32 %i.h to i64
-  %2 = sub nsw i64 %i.i, %indvars.iv
-  %reass.sub = shl nsw i64 %2, 3
-  %gepdiff = add nsw i64 %reass.sub, -8
-  %3 = ashr exact i64 %gepdiff, 3                 ; 2 uses
-  %i.j = icmp sgt i64 %3, 0
+  %2 = xor i64 %indvars.iv, -1
+  %gepdiff = add nsw i64 %2, %i.i                 ; 2 uses
+  %i.j = icmp sgt i64 %gepdiff, 0
   br i1 %i.j, label %.lr.ph.i.i.i.i.i.i.preheader, label %_ZSt4moveIPSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS2_EES6_ET0_T_S8_S7_.exit.i
 
 .lr.ph.i.i.i.i.i.i.preheader:                     ; preds = %bb.d
@@ -481,7 +475,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.preheader, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i = phi i64 [ %i.r, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %3, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
+  %.012.i.i.i.i.i.i = phi i64 [ %i.r, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %gepdiff, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
   %.0811.i.i.i.i.i.i = phi ptr [ %i.l, %_ZNSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS1_EEaSEOS4_.exit.i.i.i.i.i.i ], [ %i.k, %.lr.ph.i.i.i.i.i.i.preheader ] ; 3 uses
   %i.l = getelementptr i8, ptr %.0811.i.i.i.i.i.i, i64 8 ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !49
@@ -884,14 +878,12 @@ bb.g:                                             ; preds = %bb.f
   %i.bh = zext i32 %2 to i64                      ; 2 uses
   %i.bi = load i32, ptr %i.a, align 8, !tbaa !61  ; 2 uses
   %i.bj = zext i32 %i.bi to i64
-  %i.bk = sub nsw i64 %i.bj, %i.bh
-  %reass.sub = shl nsw i64 %i.bk, 3
-  %gepdiff = add nsw i64 %reass.sub, -24
-  %6 = ashr exact i64 %gepdiff, 3                 ; 2 uses
-  %i.bl = icmp sgt i64 %6, 0
+  %i.bk = sub nsw i64 %i.bj, %i.bh                ; 2 uses
+  %i.bl = icmp sgt i64 %i.bk, 3
   br i1 %i.bl, label %.lr.ph.i.i.i.i.i.i.preheader, label %_ZSt4moveIPSt10unique_ptrIN4llvm18MCParsedAsmOperandESt14default_deleteIS2_EES6_ET0_T_S8_S7_.exit.i
 
 .lr.ph.i.i.i.i.i.i.preheader:                     ; preds = %bb.g
+  %6 = add nsw i64 %i.bk, -3
   %.idx20 = shl nuw nsw i64 %i.bh, 3
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bg, i64 %.idx20 ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 24

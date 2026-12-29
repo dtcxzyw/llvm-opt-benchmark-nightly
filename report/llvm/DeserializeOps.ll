@@ -205,34 +205,34 @@ _ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit: ; preds = %.lr.ph.i.i.i
   store i32 2, ptr %i.ay, align 8, !tbaa !49
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.idx = shl nuw nsw i64 %2, 2
-  %gepdiff = add nsw i64 %.idx, -16               ; 2 uses
-  %8 = ashr exact i64 %gepdiff, 2                 ; 2 uses
-  %i.bc = add nsw i64 %8, 2                       ; 2 uses
+  %gepdiff = add nsw i64 %.idx, -16
+  %i.bc = add nsw i64 %2, -2                      ; 2 uses
   %i.bd = icmp ugt i64 %i.bc, 4
   br i1 %i.bd, label %bb.l, label %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6
 
 bb.l:                                             ; preds = %_ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %7, ptr noundef nonnull %i.ax, i64 noundef %i.bc, i64 noundef 4) #15
   %.pre8.pre.i10 = load i32, ptr %i.ay, align 8, !tbaa !49
-  br label %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6
+  %8 = zext i32 %.pre8.pre.i10 to i64
+  br label %bb.m
 
-_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6:   ; preds = %bb.l, %_ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit
-  %.pre8.i7 = phi i32 [ 2, %_ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit ], [ %.pre8.pre.i10, %bb.l ] ; 2 uses
+_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6:   ; preds = %_ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit
   %.not.i.i8 = icmp eq i64 %2, 4
   br i1 %.not.i.i8, label %_ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit11, label %bb.m
 
-bb.m:                                             ; preds = %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6
+bb.m:                                             ; preds = %bb.l, %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6
+  %.pre8.i730 = phi i64 [ %8, %bb.l ], [ 2, %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6 ]
   %9 = load ptr, ptr %7, align 8, !tbaa !48
-  %10 = zext i32 %.pre8.i7 to i64
-  %i.be = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %10
+  %i.be = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %.pre8.i730
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.be, ptr nonnull align 4 %i.bb, i64 %gepdiff, i1 false)
   %.pre.i9 = load i32, ptr %i.ay, align 8, !tbaa !49
   br label %_ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit11
 
 _ZN4llvm15SmallVectorImplIjE6appendIPKjvEEvT_S5_.exit11: ; preds = %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6, %bb.m
-  %i.bf = phi i32 [ %.pre8.i7, %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6 ], [ %.pre.i9, %bb.m ]
-  %i.bg = trunc i64 %8 to i32
-  %i.bh = add i32 %i.bf, %i.bg
+  %i.bf = phi i32 [ 2, %_ZN4llvm15SmallVectorImplIjE7reserveEm.exit.i6 ], [ %.pre.i9, %bb.m ]
+  %i.bg = trunc i64 %2 to i32
+  %10 = add i32 %i.bg, -4
+  %i.bh = add i32 %10, %i.bf
   store i32 %i.bh, ptr %i.ay, align 8, !tbaa !49
   %i.bi = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIjNS_9StringRefENS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjS2_EEEEjS2_S4_S7_E24lookupOrInsertIntoBucketIRKjJEEESt4pairIPS7_bEOT_DpOT0_(ptr noundef nonnull align 1 dereferenceable(1) %i.k, ptr noundef nonnull align 4 dereferenceable(4) %i.l)
   %.fca.0.extract.i = extractvalue { ptr, i8 } %i.bi, 0 ; 2 uses

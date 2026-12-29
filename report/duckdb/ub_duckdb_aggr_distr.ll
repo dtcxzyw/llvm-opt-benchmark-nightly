@@ -205,10 +205,8 @@ _ZSt10__pop_heapIPN6duckdb9HeapEntryINS0_8string_tEEEN9__gnu_cxx5__ops15_Iter_co
   store i32 %.sink.i, ptr %i.cw, align 4, !tbaa !125
   %i.cx = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %.sroa.1120.0.i.sink.i, ptr %i.cx, align 8, !tbaa !125
-  %.idx = shl nuw nsw i64 %i.b, 5
-  %i.cy = add nsw i64 %.idx, -32
-  %6 = ashr exact i64 %i.cy, 5
-  call void @_ZSt13__adjust_heapIPN6duckdb9HeapEntryINS0_8string_tEEElS3_N9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS3_S9_EEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.f, i64 noundef 0, i64 noundef %6, ptr noundef nonnull dead_on_return %4, ptr nonnull @_ZN6duckdb18UnaryAggregateHeapINS_8string_tENS_8LessThanEE7CompareERKNS_9HeapEntryIS1_EES7_)
+  %i.cy = add nsw i64 %i.b, -1
+  call void @_ZSt13__adjust_heapIPN6duckdb9HeapEntryINS0_8string_tEEElS3_N9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS3_S9_EEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.f, i64 noundef 0, i64 noundef %i.cy, ptr noundef nonnull dead_on_return %4, ptr nonnull @_ZN6duckdb18UnaryAggregateHeapINS_8string_tENS_8LessThanEE7CompareERKNS_9HeapEntryIS1_EES7_)
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   %.pre = load ptr, ptr %i.e, align 8, !tbaa !475
   %.pre66 = load i64, ptr %i.a, align 8, !tbaa !476
@@ -611,7 +609,7 @@ bb.t:                                             ; preds = %bb.o, %bb.n
 
 bb.u:                                             ; preds = %_ZN6duckdb18UnaryAggregateHeapIiNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i, %.lr.ph.i.i.i
   %i.bj = phi i64 [ %i.bc, %.lr.ph.i.i.i ], [ %i.dp, %_ZN6duckdb18UnaryAggregateHeapIiNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ]
-  %i.bk = phi i64 [ %.pre.i, %.lr.ph.i.i.i ], [ %i.dq, %_ZN6duckdb18UnaryAggregateHeapIiNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ] ; 16 uses
+  %i.bk = phi i64 [ %.pre.i, %.lr.ph.i.i.i ], [ %i.dq, %_ZN6duckdb18UnaryAggregateHeapIiNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ] ; 19 uses
   %.06.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %i.dr, %_ZN6duckdb18UnaryAggregateHeapIiNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ] ; 2 uses
   %i.bl = getelementptr inbounds nuw [4 x i8], ptr %i.be, i64 %.06.i.i.i ; 3 uses
   %i.bm = icmp ult i64 %i.bk, %i.bg
@@ -661,12 +659,9 @@ _ZSt8pop_heapIPN6duckdb9HeapEntryIiEEPFbRKS2_S5_EEvT_S8_T0_.exit.thread.i.i: ; p
 bb.z:                                             ; preds = %bb.y
   %.sroa.02.0.copyload.i.i.i.i = load i32, ptr %i.ca, align 4, !tbaa !35 ; 2 uses
   store i32 %i.bv, ptr %i.ca, align 4, !tbaa !35
-  %.idx22.i.i = shl nuw nsw i64 %i.bk, 2
-  %10 = add nsw i64 %.idx22.i.i, -4               ; 2 uses
-  %11 = ashr exact i64 %10, 2                     ; 3 uses
-  %i.cc = add nsw i64 %11, -1
+  %i.cc = add nsw i64 %i.bk, -2
   %i.cd = lshr i64 %i.cc, 1
-  %i.ce = icmp sgt i64 %11, 2
+  %i.ce = icmp sgt i64 %i.bk, 3
   br i1 %i.ce, label %.lr.ph.i.i.i.i.i, label %._crit_edge.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.z, %.lr.ph.i.i.i.i.i
@@ -690,12 +685,12 @@ bb.z:                                             ; preds = %bb.y
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %.lr.ph.i.i.i.i.i, %bb.z
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.z ], [ %spec.select.i.i.i.i.i, %.lr.ph.i.i.i.i.i ] ; 5 uses
-  %i.cs = and i64 %10, 4
+  %i.cs = and i64 %i.bk, 1
   %i.ct = icmp eq i64 %i.cs, 0
-  br i1 %i.ct, label %bb.aa, label %bb.ab
+  br i1 %i.ct, label %bb.ab, label %bb.aa
 
 bb.aa:                                            ; preds = %._crit_edge.i.i.i.i.i
-  %i.cu = add nsw i64 %11, -2
+  %i.cu = add nsw i64 %i.bk, -3
   %i.cv = ashr exact i64 %i.cu, 1
   %i.cw = icmp eq i64 %.0.lcssa.i.i.i.i.i, %i.cv
   br i1 %i.cw, label %.thread.i.i.i.i, label %bb.ab
@@ -1098,7 +1093,7 @@ bb.cb:                                            ; preds = %bb.bq, %bb.bk, %bb.
 define linkonce_odr void @_ZN6duckdb18UnaryAggregateHeapIiNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKi(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 4 dereferenceable(4) %2) local_unnamed_addr #0 comdat align 2 !guid !6095 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !498  ; 11 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !498  ; 14 uses
   %i.c = load i64, ptr %0, align 8, !tbaa !496
   %i.d = icmp ult i64 %i.b, %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1149,12 +1144,9 @@ _ZSt8pop_heapIPN6duckdb9HeapEntryIiEEPFbRKS2_S5_EEvT_S8_T0_.exit.thread: ; preds
 bb.f:                                             ; preds = %bb.e
   %.sroa.02.0.copyload.i.i = load i32, ptr %i.t, align 4, !tbaa !35 ; 2 uses
   store i32 %i.o, ptr %i.t, align 4, !tbaa !35
-  %.idx22 = shl nuw nsw i64 %i.b, 2
-  %3 = add nsw i64 %.idx22, -4                    ; 2 uses
-  %4 = ashr exact i64 %3, 2                       ; 3 uses
-  %i.v = add nsw i64 %4, -1
+  %i.v = add nsw i64 %i.b, -2
   %i.w = lshr i64 %i.v, 1
-  %i.x = icmp sgt i64 %4, 2
+  %i.x = icmp sgt i64 %i.b, 3
   br i1 %i.x, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -1178,12 +1170,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.al = and i64 %3, 4
+  %i.al = and i64 %i.b, 1
   %i.am = icmp eq i64 %i.al, 0
-  br i1 %i.am, label %bb.g, label %bb.h
+  br i1 %i.am, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.an = add nsw i64 %4, -2
+  %i.an = add nsw i64 %i.b, -3
   %i.ao = ashr exact i64 %i.an, 1
   %i.ap = icmp eq i64 %.0.lcssa.i.i.i, %i.ao
   br i1 %i.ap, label %.thread.i.i, label %bb.h
@@ -1519,7 +1511,7 @@ bb.u:                                             ; preds = %_ZN6duckdb18UnaryAg
   %i.bi = phi i64 [ %i.bc, %.lr.ph.i.i.i ], [ %i.ds, %_ZN6duckdb18UnaryAggregateHeapIlNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKl.exit.i ]
   %.06.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %i.dt, %_ZN6duckdb18UnaryAggregateHeapIlNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKl.exit.i ] ; 2 uses
   %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %.06.i.i.i ; 3 uses
-  %i.bk = load i64, ptr %i.bf, align 8, !tbaa !509 ; 9 uses
+  %i.bk = load i64, ptr %i.bf, align 8, !tbaa !509 ; 12 uses
   %i.bl = load i64, ptr %i.ae, align 8, !tbaa !507
   %i.bm = icmp ult i64 %i.bk, %i.bl
   br i1 %i.bm, label %bb.v, label %bb.x
@@ -1563,12 +1555,9 @@ bb.z:                                             ; preds = %bb.y
   %i.ca = getelementptr inbounds i8, ptr %i.bz, i64 -8 ; 2 uses
   %.sroa.02.0.copyload.i.i.i.i = load i64, ptr %i.ca, align 8, !tbaa !156 ; 2 uses
   store i64 %i.bv, ptr %i.ca, align 8, !tbaa !156
-  %.idx.i.i = shl nuw nsw i64 %i.bk, 3
-  %10 = add nsw i64 %.idx.i.i, -8                 ; 2 uses
-  %11 = ashr exact i64 %10, 3                     ; 3 uses
-  %i.cb = add nsw i64 %11, -1
+  %i.cb = add nsw i64 %i.bk, -2
   %i.cc = lshr i64 %i.cb, 1
-  %i.cd = icmp sgt i64 %11, 2
+  %i.cd = icmp sgt i64 %i.bk, 3
   br i1 %i.cd, label %.lr.ph.i.i.i.i.i, label %._crit_edge.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.z, %.lr.ph.i.i.i.i.i
@@ -1592,12 +1581,12 @@ bb.z:                                             ; preds = %bb.y
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %.lr.ph.i.i.i.i.i, %bb.z
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.z ], [ %spec.select.i.i.i.i.i, %.lr.ph.i.i.i.i.i ] ; 5 uses
-  %i.cr = and i64 %10, 8
+  %i.cr = and i64 %i.bk, 1
   %i.cs = icmp eq i64 %i.cr, 0
-  br i1 %i.cs, label %bb.aa, label %bb.ab
+  br i1 %i.cs, label %bb.ab, label %bb.aa
 
 bb.aa:                                            ; preds = %._crit_edge.i.i.i.i.i
-  %i.ct = add nsw i64 %11, -2
+  %i.ct = add nsw i64 %i.bk, -3
   %i.cu = ashr exact i64 %i.ct, 1
   %i.cv = icmp eq i64 %.0.lcssa.i.i.i.i.i, %i.cu
   br i1 %i.cv, label %.thread.i.i.i.i, label %bb.ab
@@ -2000,7 +1989,7 @@ bb.cb:                                            ; preds = %bb.bq, %bb.bk, %bb.
 define linkonce_odr void @_ZN6duckdb18UnaryAggregateHeapIlNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKl(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) local_unnamed_addr #0 comdat align 2 !guid !6110 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !509  ; 9 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !509  ; 12 uses
   %i.c = load i64, ptr %0, align 8, !tbaa !507
   %i.d = icmp ult i64 %i.b, %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2046,12 +2035,9 @@ bb.f:                                             ; preds = %bb.e
   %i.t = getelementptr inbounds i8, ptr %i.s, i64 -8 ; 2 uses
   %.sroa.02.0.copyload.i.i = load i64, ptr %i.t, align 8, !tbaa !156 ; 2 uses
   store i64 %i.o, ptr %i.t, align 8, !tbaa !156
-  %.idx = shl nuw nsw i64 %i.b, 3
-  %3 = add nsw i64 %.idx, -8                      ; 2 uses
-  %4 = ashr exact i64 %3, 3                       ; 3 uses
-  %i.u = add nsw i64 %4, -1
+  %i.u = add nsw i64 %i.b, -2
   %i.v = lshr i64 %i.u, 1
-  %i.w = icmp sgt i64 %4, 2
+  %i.w = icmp sgt i64 %i.b, 3
   br i1 %i.w, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -2075,12 +2061,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.ak = and i64 %3, 8
+  %i.ak = and i64 %i.b, 1
   %i.al = icmp eq i64 %i.ak, 0
-  br i1 %i.al, label %bb.g, label %bb.h
+  br i1 %i.al, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.am = add nsw i64 %4, -2
+  %i.am = add nsw i64 %i.b, -3
   %i.an = ashr exact i64 %i.am, 1
   %i.ao = icmp eq i64 %.0.lcssa.i.i.i, %i.an
   br i1 %i.ao, label %.thread.i.i, label %bb.h
@@ -2483,7 +2469,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.s = load ptr, ptr %i.e, align 8, !tbaa !519  ; 12 uses
-  %i.t = load i64, ptr %i.a, align 8, !tbaa !520  ; 4 uses
+  %i.t = load i64, ptr %i.a, align 8, !tbaa !520  ; 7 uses
   %i.u = icmp ugt i64 %i.t, 1
   br i1 %i.u, label %bb.f, label %_ZSt8pop_heapIPN6duckdb9HeapEntryIfEEPFbRKS2_S5_EEvT_S8_T0_.exit
 
@@ -2493,12 +2479,9 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.02.0.copyload.i.i = load float, ptr %i.w, align 4, !tbaa !347 ; 3 uses
   %i.x = load i32, ptr %i.s, align 4, !tbaa !347
   store i32 %i.x, ptr %i.w, align 4, !tbaa !347
-  %.idx = shl nuw nsw i64 %i.t, 2
-  %6 = add nsw i64 %.idx, -4                      ; 2 uses
-  %7 = ashr exact i64 %6, 2                       ; 3 uses
-  %i.y = add nsw i64 %7, -1
+  %i.y = add nsw i64 %i.t, -2
   %i.z = lshr i64 %i.y, 1
-  %i.aa = icmp sgt i64 %7, 2
+  %i.aa = icmp sgt i64 %i.t, 3
   br i1 %i.aa, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -2520,12 +2503,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.am = and i64 %6, 4
+  %i.am = and i64 %i.t, 1
   %i.an = icmp eq i64 %i.am, 0
-  br i1 %i.an, label %bb.g, label %bb.h
+  br i1 %i.an, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.ao = add nsw i64 %7, -2
+  %i.ao = add nsw i64 %i.t, -3
   %i.ap = ashr exact i64 %i.ao, 1
   %i.aq = icmp eq i64 %.0.lcssa.i.i.i, %i.ap
   br i1 %i.aq, label %.thread.i.i, label %bb.h
@@ -2928,7 +2911,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.s = load ptr, ptr %i.e, align 8, !tbaa !530  ; 12 uses
-  %i.t = load i64, ptr %i.a, align 8, !tbaa !531  ; 4 uses
+  %i.t = load i64, ptr %i.a, align 8, !tbaa !531  ; 7 uses
   %i.u = icmp ugt i64 %i.t, 1
   br i1 %i.u, label %bb.f, label %_ZSt8pop_heapIPN6duckdb9HeapEntryIdEEPFbRKS2_S5_EEvT_S8_T0_.exit
 
@@ -2938,12 +2921,9 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.02.0.copyload.i.i = load double, ptr %i.w, align 8, !tbaa !355 ; 3 uses
   %i.x = load i64, ptr %i.s, align 8, !tbaa !355
   store i64 %i.x, ptr %i.w, align 8, !tbaa !355
-  %.idx = shl nuw nsw i64 %i.t, 3
-  %6 = add nsw i64 %.idx, -8                      ; 2 uses
-  %7 = ashr exact i64 %6, 3                       ; 3 uses
-  %i.y = add nsw i64 %7, -1
+  %i.y = add nsw i64 %i.t, -2
   %i.z = lshr i64 %i.y, 1
-  %i.aa = icmp sgt i64 %7, 2
+  %i.aa = icmp sgt i64 %i.t, 3
   br i1 %i.aa, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -2965,12 +2945,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.am = and i64 %6, 8
+  %i.am = and i64 %i.t, 1
   %i.an = icmp eq i64 %i.am, 0
-  br i1 %i.an, label %bb.g, label %bb.h
+  br i1 %i.an, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.ao = add nsw i64 %7, -2
+  %i.ao = add nsw i64 %i.t, -3
   %i.ap = ashr exact i64 %i.ao, 1
   %i.aq = icmp eq i64 %.0.lcssa.i.i.i, %i.ap
   br i1 %i.aq, label %.thread.i.i, label %bb.h
@@ -3373,10 +3353,8 @@ _ZSt10__pop_heapIPN6duckdb9HeapEntryINS0_8string_tEEEN9__gnu_cxx5__ops15_Iter_co
   store i32 %.sink.i, ptr %i.cw, align 4, !tbaa !125
   %i.cx = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %.sroa.1120.0.i.sink.i, ptr %i.cx, align 8, !tbaa !125
-  %.idx = shl nuw nsw i64 %i.b, 5
-  %i.cy = add nsw i64 %.idx, -32
-  %6 = ashr exact i64 %i.cy, 5
-  call void @_ZSt13__adjust_heapIPN6duckdb9HeapEntryINS0_8string_tEEElS3_N9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS3_S9_EEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.f, i64 noundef 0, i64 noundef %6, ptr noundef nonnull dead_on_return %4, ptr nonnull @_ZN6duckdb18UnaryAggregateHeapINS_8string_tENS_11GreaterThanEE7CompareERKNS_9HeapEntryIS1_EES7_)
+  %i.cy = add nsw i64 %i.b, -1
+  call void @_ZSt13__adjust_heapIPN6duckdb9HeapEntryINS0_8string_tEEElS3_N9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS3_S9_EEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.f, i64 noundef 0, i64 noundef %i.cy, ptr noundef nonnull dead_on_return %4, ptr nonnull @_ZN6duckdb18UnaryAggregateHeapINS_8string_tENS_11GreaterThanEE7CompareERKNS_9HeapEntryIS1_EES7_)
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   %.pre = load ptr, ptr %i.e, align 8, !tbaa !549
   %.pre66 = load i64, ptr %i.a, align 8, !tbaa !550
@@ -3779,7 +3757,7 @@ bb.t:                                             ; preds = %bb.o, %bb.n
 
 bb.u:                                             ; preds = %_ZN6duckdb18UnaryAggregateHeapIiNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i, %.lr.ph.i.i.i
   %i.bj = phi i64 [ %i.bc, %.lr.ph.i.i.i ], [ %i.dp, %_ZN6duckdb18UnaryAggregateHeapIiNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ]
-  %i.bk = phi i64 [ %.pre.i, %.lr.ph.i.i.i ], [ %i.dq, %_ZN6duckdb18UnaryAggregateHeapIiNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ] ; 16 uses
+  %i.bk = phi i64 [ %.pre.i, %.lr.ph.i.i.i ], [ %i.dq, %_ZN6duckdb18UnaryAggregateHeapIiNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ] ; 19 uses
   %.06.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %i.dr, %_ZN6duckdb18UnaryAggregateHeapIiNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKi.exit.i ] ; 2 uses
   %i.bl = getelementptr inbounds nuw [4 x i8], ptr %i.be, i64 %.06.i.i.i ; 3 uses
   %i.bm = icmp ult i64 %i.bk, %i.bg
@@ -3829,12 +3807,9 @@ _ZSt8pop_heapIPN6duckdb9HeapEntryIiEEPFbRKS2_S5_EEvT_S8_T0_.exit.thread.i.i: ; p
 bb.z:                                             ; preds = %bb.y
   %.sroa.02.0.copyload.i.i.i.i = load i32, ptr %i.ca, align 4, !tbaa !35 ; 2 uses
   store i32 %i.bw, ptr %i.ca, align 4, !tbaa !35
-  %.idx22.i.i = shl nuw nsw i64 %i.bk, 2
-  %10 = add nsw i64 %.idx22.i.i, -4               ; 2 uses
-  %11 = ashr exact i64 %10, 2                     ; 3 uses
-  %i.cc = add nsw i64 %11, -1
+  %i.cc = add nsw i64 %i.bk, -2
   %i.cd = lshr i64 %i.cc, 1
-  %i.ce = icmp sgt i64 %11, 2
+  %i.ce = icmp sgt i64 %i.bk, 3
   br i1 %i.ce, label %.lr.ph.i.i.i.i.i, label %._crit_edge.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.z, %.lr.ph.i.i.i.i.i
@@ -3858,12 +3833,12 @@ bb.z:                                             ; preds = %bb.y
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %.lr.ph.i.i.i.i.i, %bb.z
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.z ], [ %spec.select.i.i.i.i.i, %.lr.ph.i.i.i.i.i ] ; 5 uses
-  %i.cs = and i64 %10, 4
+  %i.cs = and i64 %i.bk, 1
   %i.ct = icmp eq i64 %i.cs, 0
-  br i1 %i.ct, label %bb.aa, label %bb.ab
+  br i1 %i.ct, label %bb.ab, label %bb.aa
 
 bb.aa:                                            ; preds = %._crit_edge.i.i.i.i.i
-  %i.cu = add nsw i64 %11, -2
+  %i.cu = add nsw i64 %i.bk, -3
   %i.cv = ashr exact i64 %i.cu, 1
   %i.cw = icmp eq i64 %.0.lcssa.i.i.i.i.i, %i.cv
   br i1 %i.cw, label %.thread.i.i.i.i, label %bb.ab
@@ -4266,7 +4241,7 @@ bb.cb:                                            ; preds = %bb.bq, %bb.bk, %bb.
 define linkonce_odr void @_ZN6duckdb18UnaryAggregateHeapIiNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKi(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 4 dereferenceable(4) %2) local_unnamed_addr #0 comdat align 2 !guid !6195 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !558  ; 11 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !558  ; 14 uses
   %i.c = load i64, ptr %0, align 8, !tbaa !556
   %i.d = icmp ult i64 %i.b, %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -4317,12 +4292,9 @@ _ZSt8pop_heapIPN6duckdb9HeapEntryIiEEPFbRKS2_S5_EEvT_S8_T0_.exit.thread: ; preds
 bb.f:                                             ; preds = %bb.e
   %.sroa.02.0.copyload.i.i = load i32, ptr %i.t, align 4, !tbaa !35 ; 2 uses
   store i32 %i.p, ptr %i.t, align 4, !tbaa !35
-  %.idx22 = shl nuw nsw i64 %i.b, 2
-  %3 = add nsw i64 %.idx22, -4                    ; 2 uses
-  %4 = ashr exact i64 %3, 2                       ; 3 uses
-  %i.v = add nsw i64 %4, -1
+  %i.v = add nsw i64 %i.b, -2
   %i.w = lshr i64 %i.v, 1
-  %i.x = icmp sgt i64 %4, 2
+  %i.x = icmp sgt i64 %i.b, 3
   br i1 %i.x, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -4346,12 +4318,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.al = and i64 %3, 4
+  %i.al = and i64 %i.b, 1
   %i.am = icmp eq i64 %i.al, 0
-  br i1 %i.am, label %bb.g, label %bb.h
+  br i1 %i.am, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.an = add nsw i64 %4, -2
+  %i.an = add nsw i64 %i.b, -3
   %i.ao = ashr exact i64 %i.an, 1
   %i.ap = icmp eq i64 %.0.lcssa.i.i.i, %i.ao
   br i1 %i.ap, label %.thread.i.i, label %bb.h
@@ -4687,7 +4659,7 @@ bb.u:                                             ; preds = %_ZN6duckdb18UnaryAg
   %i.bi = phi i64 [ %i.bc, %.lr.ph.i.i.i ], [ %i.ds, %_ZN6duckdb18UnaryAggregateHeapIlNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKl.exit.i ]
   %.06.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %i.dt, %_ZN6duckdb18UnaryAggregateHeapIlNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKl.exit.i ] ; 2 uses
   %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %.06.i.i.i ; 3 uses
-  %i.bk = load i64, ptr %i.bf, align 8, !tbaa !566 ; 9 uses
+  %i.bk = load i64, ptr %i.bf, align 8, !tbaa !566 ; 12 uses
   %i.bl = load i64, ptr %i.ae, align 8, !tbaa !564
   %i.bm = icmp ult i64 %i.bk, %i.bl
   br i1 %i.bm, label %bb.v, label %bb.x
@@ -4731,12 +4703,9 @@ bb.z:                                             ; preds = %bb.y
   %i.ca = getelementptr inbounds i8, ptr %i.bz, i64 -8 ; 2 uses
   %.sroa.02.0.copyload.i.i.i.i = load i64, ptr %i.ca, align 8, !tbaa !156 ; 2 uses
   store i64 %i.bw, ptr %i.ca, align 8, !tbaa !156
-  %.idx.i.i = shl nuw nsw i64 %i.bk, 3
-  %10 = add nsw i64 %.idx.i.i, -8                 ; 2 uses
-  %11 = ashr exact i64 %10, 3                     ; 3 uses
-  %i.cb = add nsw i64 %11, -1
+  %i.cb = add nsw i64 %i.bk, -2
   %i.cc = lshr i64 %i.cb, 1
-  %i.cd = icmp sgt i64 %11, 2
+  %i.cd = icmp sgt i64 %i.bk, 3
   br i1 %i.cd, label %.lr.ph.i.i.i.i.i, label %._crit_edge.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.z, %.lr.ph.i.i.i.i.i
@@ -4760,12 +4729,12 @@ bb.z:                                             ; preds = %bb.y
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %.lr.ph.i.i.i.i.i, %bb.z
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.z ], [ %spec.select.i.i.i.i.i, %.lr.ph.i.i.i.i.i ] ; 5 uses
-  %i.cr = and i64 %10, 8
+  %i.cr = and i64 %i.bk, 1
   %i.cs = icmp eq i64 %i.cr, 0
-  br i1 %i.cs, label %bb.aa, label %bb.ab
+  br i1 %i.cs, label %bb.ab, label %bb.aa
 
 bb.aa:                                            ; preds = %._crit_edge.i.i.i.i.i
-  %i.ct = add nsw i64 %11, -2
+  %i.ct = add nsw i64 %i.bk, -3
   %i.cu = ashr exact i64 %i.ct, 1
   %i.cv = icmp eq i64 %.0.lcssa.i.i.i.i.i, %i.cu
   br i1 %i.cv, label %.thread.i.i.i.i, label %bb.ab
@@ -5168,7 +5137,7 @@ bb.cb:                                            ; preds = %bb.bq, %bb.bk, %bb.
 define linkonce_odr void @_ZN6duckdb18UnaryAggregateHeapIlNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKl(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) local_unnamed_addr #0 comdat align 2 !guid !6210 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !566  ; 9 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !566  ; 12 uses
   %i.c = load i64, ptr %0, align 8, !tbaa !564
   %i.d = icmp ult i64 %i.b, %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -5214,12 +5183,9 @@ bb.f:                                             ; preds = %bb.e
   %i.t = getelementptr inbounds i8, ptr %i.s, i64 -8 ; 2 uses
   %.sroa.02.0.copyload.i.i = load i64, ptr %i.t, align 8, !tbaa !156 ; 2 uses
   store i64 %i.p, ptr %i.t, align 8, !tbaa !156
-  %.idx = shl nuw nsw i64 %i.b, 3
-  %3 = add nsw i64 %.idx, -8                      ; 2 uses
-  %4 = ashr exact i64 %3, 3                       ; 3 uses
-  %i.u = add nsw i64 %4, -1
+  %i.u = add nsw i64 %i.b, -2
   %i.v = lshr i64 %i.u, 1
-  %i.w = icmp sgt i64 %4, 2
+  %i.w = icmp sgt i64 %i.b, 3
   br i1 %i.w, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -5243,12 +5209,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.ak = and i64 %3, 8
+  %i.ak = and i64 %i.b, 1
   %i.al = icmp eq i64 %i.ak, 0
-  br i1 %i.al, label %bb.g, label %bb.h
+  br i1 %i.al, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.am = add nsw i64 %4, -2
+  %i.am = add nsw i64 %i.b, -3
   %i.an = ashr exact i64 %i.am, 1
   %i.ao = icmp eq i64 %.0.lcssa.i.i.i, %i.an
   br i1 %i.ao, label %.thread.i.i, label %bb.h
@@ -5651,7 +5617,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.s = load ptr, ptr %i.e, align 8, !tbaa !573  ; 12 uses
-  %i.t = load i64, ptr %i.a, align 8, !tbaa !574  ; 4 uses
+  %i.t = load i64, ptr %i.a, align 8, !tbaa !574  ; 7 uses
   %i.u = icmp ugt i64 %i.t, 1
   br i1 %i.u, label %bb.f, label %_ZSt8pop_heapIPN6duckdb9HeapEntryIfEEPFbRKS2_S5_EEvT_S8_T0_.exit
 
@@ -5661,12 +5627,9 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.02.0.copyload.i.i = load float, ptr %i.w, align 4, !tbaa !347 ; 3 uses
   %i.x = load i32, ptr %i.s, align 4, !tbaa !347
   store i32 %i.x, ptr %i.w, align 4, !tbaa !347
-  %.idx = shl nuw nsw i64 %i.t, 2
-  %6 = add nsw i64 %.idx, -4                      ; 2 uses
-  %7 = ashr exact i64 %6, 2                       ; 3 uses
-  %i.y = add nsw i64 %7, -1
+  %i.y = add nsw i64 %i.t, -2
   %i.z = lshr i64 %i.y, 1
-  %i.aa = icmp sgt i64 %7, 2
+  %i.aa = icmp sgt i64 %i.t, 3
   br i1 %i.aa, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -5688,12 +5651,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.am = and i64 %6, 4
+  %i.am = and i64 %i.t, 1
   %i.an = icmp eq i64 %i.am, 0
-  br i1 %i.an, label %bb.g, label %bb.h
+  br i1 %i.an, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.ao = add nsw i64 %7, -2
+  %i.ao = add nsw i64 %i.t, -3
   %i.ap = ashr exact i64 %i.ao, 1
   %i.aq = icmp eq i64 %.0.lcssa.i.i.i, %i.ap
   br i1 %i.aq, label %.thread.i.i, label %bb.h
@@ -6096,7 +6059,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.s = load ptr, ptr %i.e, align 8, !tbaa !581  ; 12 uses
-  %i.t = load i64, ptr %i.a, align 8, !tbaa !582  ; 4 uses
+  %i.t = load i64, ptr %i.a, align 8, !tbaa !582  ; 7 uses
   %i.u = icmp ugt i64 %i.t, 1
   br i1 %i.u, label %bb.f, label %_ZSt8pop_heapIPN6duckdb9HeapEntryIdEEPFbRKS2_S5_EEvT_S8_T0_.exit
 
@@ -6106,12 +6069,9 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.02.0.copyload.i.i = load double, ptr %i.w, align 8, !tbaa !355 ; 3 uses
   %i.x = load i64, ptr %i.s, align 8, !tbaa !355
   store i64 %i.x, ptr %i.w, align 8, !tbaa !355
-  %.idx = shl nuw nsw i64 %i.t, 3
-  %6 = add nsw i64 %.idx, -8                      ; 2 uses
-  %7 = ashr exact i64 %6, 3                       ; 3 uses
-  %i.y = add nsw i64 %7, -1
+  %i.y = add nsw i64 %i.t, -2
   %i.z = lshr i64 %i.y, 1
-  %i.aa = icmp sgt i64 %7, 2
+  %i.aa = icmp sgt i64 %i.t, 3
   br i1 %i.aa, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.f, %.lr.ph.i.i.i
@@ -6133,12 +6093,12 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.f
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.f ], [ %spec.select.i.i.i, %.lr.ph.i.i.i ] ; 5 uses
-  %i.am = and i64 %6, 8
+  %i.am = and i64 %i.t, 1
   %i.an = icmp eq i64 %i.am, 0
-  br i1 %i.an, label %bb.g, label %bb.h
+  br i1 %i.an, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i.i.i
-  %i.ao = add nsw i64 %7, -2
+  %i.ao = add nsw i64 %i.t, -3
   %i.ap = ashr exact i64 %i.ao, 1
   %i.aq = icmp eq i64 %.0.lcssa.i.i.i, %i.ap
   br i1 %i.aq, label %.thread.i.i, label %bb.h

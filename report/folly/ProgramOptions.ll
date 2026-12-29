@@ -205,12 +205,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #34
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #34
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.b = sext i32 %1 to i64
-  %.idx = shl nsw i64 %i.b, 3                     ; 2 uses
-  %i.c = getelementptr inbounds i8, ptr %2, i64 %.idx
-  %gepdiff.a = add nsw i64 %.idx, -8              ; 3 uses
-  %5 = ashr exact i64 %gepdiff.a, 3               ; 2 uses
-  %i.d = icmp ugt i64 %5, 288230376151711743
+  %i.b = sext i32 %1 to i64                       ; 3 uses
+  %.idx = shl nuw nsw i64 %i.b, 3
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 %.idx
+  %gepdiff.a = add nsw i64 %i.b, -1               ; 3 uses
+  %i.d = icmp ugt i64 %gepdiff.a, 288230376151711743
   br i1 %i.d, label %.noexc.i, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
 
 .noexc.i:                                         ; preds = %bb.a
@@ -222,14 +221,15 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_ch
   br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i, label %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i
 
 _ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
-  %i.e = shl nuw nsw i64 %gepdiff.a, 2
-  %i.f = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.e) #33
+  %i.e = shl nuw nsw i64 %i.b, 5
+  %5 = add nsw i64 %i.e, -32
+  %i.f = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %5) #33
   br label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i
 
 _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i: ; preds = %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
   %i.g = phi ptr [ null, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i ], [ %i.f, %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i ] ; 5 uses
   store ptr %i.g, ptr %4, align 8, !tbaa !3458
-  %i.h = getelementptr inbounds nuw [32 x i8], ptr %i.g, i64 %5
+  %i.h = getelementptr inbounds nuw [32 x i8], ptr %i.g, i64 %gepdiff.a
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   store ptr %i.h, ptr %i.i, align 8, !tbaa !3460
   %i.j = invoke noundef ptr @_ZSt16__do_uninit_copyIPKPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET0_T_SC_SB_(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c, ptr noundef %i.g)
@@ -242,7 +242,7 @@ bb.b:                                             ; preds = %_ZNSt12_Vector_base
   br i1 %.not.i.i6.i, label %.body, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %.idx40 = shl nuw nsw i64 %gepdiff.a, 2
+  %.idx40 = shl nuw nsw i64 %gepdiff.a, 5
   tail call void @_ZdlPvm(ptr noundef nonnull %i.g, i64 noundef %.idx40) #36
   br label %.body
 

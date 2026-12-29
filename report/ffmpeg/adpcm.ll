@@ -205,23 +205,21 @@ ff_adpcm_argo_expand_nibble.exit.us:              ; preds = %bb.lw, %ff_adpcm_ar
   %i.fml = phi i32 [ %i.fmy, %ff_adpcm_argo_expand_nibble.exit.us ], [ %.promoted, %bb.lw ]
   %i.fmm = load i8, ptr %.sroa.02375.1402922.us, align 1, !tbaa !13
   %i.fmn = zext i8 %i.fmm to i32                  ; 2 uses
-  %4 = shl nsw i32 %i.fml, 2
   %i.fmo = shl nuw i32 %i.fmn, 24
   %i.fmp = ashr i32 %i.fmo, 28
   %i.fmq = shl nsw i32 %i.fmp, %i.fmh
-  %.0.i2350.us = add nsw i32 %4, %i.fmq
-  %5 = ashr i32 %.0.i2350.us, 2
+  %4 = ashr i32 %i.fmq, 2
+  %5 = add nsw i32 %i.fml, %4
   %i.fmr = tail call i32 @llvm.smax.i32(i32 %5, i32 -32768)
   %i.fms = tail call i32 @llvm.smin.i32(i32 %i.fmr, i32 32767) ; 3 uses
   %.0.i.i2351.us = trunc nsw i32 %i.fms to i16
   %i.fmt = getelementptr inbounds nuw i8, ptr %.532920.us, i64 2
   store i16 %.0.i.i2351.us, ptr %.532920.us, align 2, !tbaa !12
-  %6 = shl nsw i32 %i.fms, 2
   %i.fmu = shl i32 %i.fmn, 28
   %i.fmv = ashr exact i32 %i.fmu, 28
   %i.fmw = shl nsw i32 %i.fmv, %i.fmh
-  %.0.i2354.us = add nsw i32 %6, %i.fmw
-  %7 = ashr i32 %.0.i2354.us, 2
+  %6 = ashr i32 %i.fmw, 2
+  %7 = add nsw i32 %i.fms, %6
   %i.fmx = tail call i32 @llvm.smax.i32(i32 %7, i32 -32768)
   %i.fmy = tail call i32 @llvm.smin.i32(i32 %i.fmx, i32 32767) ; 3 uses
   %.0.i.i2355.us = trunc nsw i32 %i.fmy to i16
@@ -624,7 +622,7 @@ bb.a:
   %i.c = sub nuw nsw i32 4, %i.b
   %.029 = select i1 %.not, i32 %1, i32 %i.c
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.e = load i32, ptr %i.d, align 4, !tbaa !49   ; 11 uses
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !49   ; 12 uses
   switch i32 %.029, label %bb.g [
     i32 0, label %bb.b
     i32 1, label %bb.c
@@ -646,10 +644,9 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.h
 
 bb.d:                                             ; preds = %bb.a
-  %i.l = shl nsw i32 %i.e, 1                      ; 2 uses
-  %i.m = ashr i32 %i.e, 1
-  %i.n = add nsw i32 %i.m, %i.l
-  %2 = ashr i32 %i.n, 1
+  %i.l = shl nsw i32 %i.e, 1
+  %i.m = ashr i32 %i.e, 2
+  %i.n = add nsw i32 %i.m, %i.e
   br label %bb.h
 
 bb.e:                                             ; preds = %bb.a
@@ -669,7 +666,7 @@ bb.g:                                             ; preds = %bb.a
   unreachable
 
 bb.h:                                             ; preds = %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  %i.v = phi i32 [ %i.g, %bb.b ], [ %i.k, %bb.c ], [ %2, %bb.d ], [ %i.r, %bb.e ], [ %i.u, %bb.f ]
+  %i.v = phi i32 [ %i.g, %bb.b ], [ %i.k, %bb.c ], [ %i.n, %bb.d ], [ %i.r, %bb.e ], [ %i.u, %bb.f ]
   %.0 = phi i32 [ 0, %bb.b ], [ %i.e, %bb.c ], [ %i.l, %bb.d ], [ %i.q, %bb.e ], [ %i.t, %bb.f ] ; 2 uses
   %i.w = sub nsw i32 0, %.0
   %spec.select = select i1 %.not, i32 %.0, i32 %i.w

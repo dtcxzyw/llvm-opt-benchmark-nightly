@@ -202,13 +202,11 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 12
   %i.j = load i32, ptr %i.i, align 4, !tbaa !113
   %i.k = zext i32 %i.j to i64
-  %.idx.i = shl nuw nsw i64 %i.k, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -8
-  %8 = ashr exact i64 %gepdiff.i, 3
+  %gepdiff.i = add nsw i64 %i.k, -1
   %i.l = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.m = load i32, ptr %i.l, align 8
   %i.n = icmp ugt i32 %i.m, 255
-  %i.o = tail call noundef ptr @_ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb(ptr noundef %i.c, ptr nonnull %i.h, i64 %8, i1 noundef zeroext %i.n) #10
+  %i.o = tail call noundef ptr @_ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb(ptr noundef %i.c, ptr nonnull %i.h, i64 %gepdiff.i, i1 noundef zeroext %i.n) #10
   %i.p = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNK4llvm8Function10getContextEv(ptr noundef nonnull align 8 dereferenceable(140) %0) #10 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !17   ; 4 uses
@@ -501,13 +499,11 @@ bb.r:                                             ; preds = %bb.q
   %i.eh = getelementptr inbounds nuw i8, ptr %i.ed, i64 12
   %i.ei = load i32, ptr %i.eh, align 4, !tbaa !113
   %i.ej = zext i32 %i.ei to i64
-  %.idx.i160 = shl nuw nsw i64 %i.ej, 3
-  %gepdiff.i161 = add nsw i64 %.idx.i160, -8
-  %9 = ashr exact i64 %gepdiff.i161, 3
+  %gepdiff.i161 = add nsw i64 %i.ej, -1
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ed, i64 8
   %i.el = load i32, ptr %i.ek, align 8
   %i.em = icmp ugt i32 %i.el, 255
-  %i.en = call noundef ptr @_ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb(ptr noundef %i.c, ptr nonnull %i.eg, i64 %9, i1 noundef zeroext %i.em) #10
+  %i.en = call noundef ptr @_ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb(ptr noundef %i.c, ptr nonnull %i.eg, i64 %gepdiff.i161, i1 noundef zeroext %i.em) #10
   store ptr %i.c, ptr %i.dw, align 8, !tbaa !64
   store ptr %i.en, ptr %i.ec, align 8, !tbaa !131
   %i.eo = getelementptr inbounds i8, ptr %i.dq, i64 -16 ; 3 uses

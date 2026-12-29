@@ -205,13 +205,11 @@ bb.gd:                                            ; preds = %bb.gc
   %i.bld = getelementptr inbounds nuw i8, ptr %i.bks, i64 12
   %i.ble = load i32, ptr %i.bld, align 4, !tbaa !99
   %i.blf = zext i32 %i.ble to i64
-  %.idx.i1426 = shl nuw nsw i64 %i.blf, 3
-  %gepdiff.i1427 = add nsw i64 %.idx.i1426, -8
-  %17 = ashr exact i64 %gepdiff.i1427, 3
+  %gepdiff.i1427 = add nsw i64 %i.blf, -1
   %i.blg = getelementptr inbounds nuw i8, ptr %i.bks, i64 8
   %i.blh = load i32, ptr %i.blg, align 8
   %i.bli = icmp ugt i32 %i.blh, 255
-  %i.blj = call noundef ptr @_ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb(ptr noundef %i.bkz, ptr nonnull %i.blc, i64 %17, i1 noundef zeroext %i.bli) #23
+  %i.blj = call noundef ptr @_ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb(ptr noundef %i.bkz, ptr nonnull %i.blc, i64 %gepdiff.i1427, i1 noundef zeroext %i.bli) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #23
   %i.blk = call { ptr, i64 } @_ZNK4llvm5Value7getNameEv(ptr noundef nonnull align 8 dereferenceable(24) %0) #23 ; 2 uses
   %i.bll = extractvalue { ptr, i64 } %i.blk, 0    ; 3 uses
@@ -614,8 +612,6 @@ bb.y:                                             ; preds = %bb.x
   %i.ki = getelementptr inbounds nuw i8, ptr %i.ke, i64 12
   %i.kj = load i32, ptr %i.ki, align 4, !tbaa !99
   %i.kk = zext i32 %i.kj to i64
-  %.idx.i = shl nuw nsw i64 %i.kk, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #23
   %i.kl = load <2 x ptr>, ptr %i.kh, align 8, !tbaa !57
   store <2 x ptr> %i.kl, ptr %i.d, align 16, !tbaa !57
@@ -626,10 +622,9 @@ bb.y:                                             ; preds = %bb.x
   %i.kq = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.kr = load ptr, ptr %i.kq, align 8, !tbaa !51
   %_ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E9StoreInts._ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E13StoreLaneInts = select i1 %i.kp, ptr @_ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E9StoreInts, ptr @_ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E13StoreLaneInts
-  %. = select i1 %i.kp, i64 -12, i64 -20
-  %7 = ashr exact i64 %gepdiff.i, 1
-  %8 = getelementptr i8, ptr %_ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E9StoreInts._ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E13StoreLaneInts, i64 %7
-  %i.ks = getelementptr i8, ptr %8, i64 %.
+  %7 = getelementptr [4 x i8], ptr %_ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E9StoreInts._ZZL36upgradeArmOrAarch64IntrinsicFunctionbPN4llvm8FunctionENS_9StringRefERS1_E13StoreLaneInts, i64 %i.kk
+  %8 = select i1 %i.kp, i64 -16, i64 -24
+  %i.ks = getelementptr i8, ptr %7, i64 %8
   %i.kt = load i32, ptr %i.ks, align 4, !tbaa !150
   %i.ku = call noundef ptr @_ZN4llvm9Intrinsic22getOrInsertDeclarationEPNS_6ModuleEjNS_8ArrayRefIPNS_4TypeEEE(ptr noundef %i.kr, i32 noundef %i.kt, ptr nonnull %i.d, i64 2) #23
   store ptr %i.ku, ptr %4, align 8, !tbaa !31

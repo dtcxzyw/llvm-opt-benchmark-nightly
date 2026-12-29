@@ -205,15 +205,12 @@ bb.q:                                             ; preds = %.lr.ph1073.split
   br i1 %.not1032, label %_ZNSt14priority_queueIPN4llvm13slpvectorizer7BoUpSLP9TreeEntryENS0_11SmallVectorIS4_Lj6EEEZNS2_18reorderBottomToTopEbE16TreeEntryCompareE3popEv.exit, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.gr = zext i32 %.val2731072 to i64            ; 2 uses
+  %i.gr = zext i32 %.val2731072 to i64            ; 4 uses
   %i.gs = getelementptr inbounds nuw [8 x i8], ptr %.val275, i64 %i.gr
   %i.gt = getelementptr inbounds i8, ptr %i.gs, i64 -8 ; 2 uses
   %i.gu = load ptr, ptr %i.gt, align 8, !tbaa !575 ; 3 uses
   store ptr %i.go, ptr %i.gt, align 8, !tbaa !575
-  %.idx.i = shl nuw nsw i64 %i.gr, 3
-  %39 = add nsw i64 %.idx.i, -8                   ; 2 uses
-  %40 = lshr exact i64 %39, 3                     ; 2 uses
-  %i.gv = add nsw i64 %40, -1
+  %i.gv = add nsw i64 %i.gr, -2
   %i.gw = lshr i64 %i.gv, 1
   %i.gx = icmp ugt i32 %.val2731072, 3
   br i1 %i.gx, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i
@@ -260,12 +257,12 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN4llvm13slpvectorizer7BoUpSLP18reorderBott
 
 ._crit_edge.i.i.i.i:                              ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN4llvm13slpvectorizer7BoUpSLP18reorderBottomToTopEbE16TreeEntryCompareEclIPPNS4_9TreeEntryESA_EEbT_T0_.exit.i.i.i.i, %bb.r
   %.0.lcssa.i.i.i.i = phi i64 [ 0, %bb.r ], [ %spec.select.i.i.i.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN4llvm13slpvectorizer7BoUpSLP18reorderBottomToTopEbE16TreeEntryCompareEclIPPNS4_9TreeEntryESA_EEbT_T0_.exit.i.i.i.i ] ; 5 uses
-  %i.hr = and i64 %39, 8
+  %i.hr = and i64 %i.gr, 1
   %i.hs = icmp eq i64 %i.hr, 0
-  br i1 %i.hs, label %bb.u, label %bb.v
+  br i1 %i.hs, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %._crit_edge.i.i.i.i
-  %i.ht = add nsw i64 %40, -2
+  %i.ht = add nsw i64 %i.gr, -3
   %i.hu = ashr exact i64 %i.ht, 1
   %i.hv = icmp eq i64 %.0.lcssa.i.i.i.i, %i.hu
   br i1 %i.hv, label %.thread.i.i.i, label %bb.v
@@ -668,16 +665,13 @@ bb.a:
   br i1 %i.d, label %bb.b, label %_ZSt8pop_heapIPPN4llvm13slpvectorizer7BoUpSLP9TreeEntryEZNS2_18reorderBottomToTopEbE16TreeEntryCompareEvT_S7_T0_.exit
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = zext i32 %i.c to i64                     ; 2 uses
+  %i.e = zext i32 %i.c to i64                     ; 4 uses
   %i.f = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.e
   %i.g = getelementptr inbounds i8, ptr %i.f, i64 -8 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !575  ; 3 uses
   %i.i = load ptr, ptr %i.a, align 8, !tbaa !575
   store ptr %i.i, ptr %i.g, align 8, !tbaa !575
-  %.idx = shl nuw nsw i64 %i.e, 3
-  %1 = add nsw i64 %.idx, -8                      ; 2 uses
-  %2 = lshr exact i64 %1, 3                       ; 2 uses
-  %i.j = add nsw i64 %2, -1
+  %i.j = add nsw i64 %i.e, -2
   %i.k = lshr i64 %i.j, 1
   %i.l = icmp ugt i32 %i.c, 3
   br i1 %i.l, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
@@ -724,12 +718,12 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN4llvm13slpvectorizer7BoUpSLP18reorderBott
 
 ._crit_edge.i.i.i:                                ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN4llvm13slpvectorizer7BoUpSLP18reorderBottomToTopEbE16TreeEntryCompareEclIPPNS4_9TreeEntryESA_EEbT_T0_.exit.i.i.i, %bb.b
   %.0.lcssa.i.i.i = phi i64 [ 0, %bb.b ], [ %spec.select.i.i.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN4llvm13slpvectorizer7BoUpSLP18reorderBottomToTopEbE16TreeEntryCompareEclIPPNS4_9TreeEntryESA_EEbT_T0_.exit.i.i.i ] ; 5 uses
-  %i.af = and i64 %1, 8
+  %i.af = and i64 %i.e, 1
   %i.ag = icmp eq i64 %i.af, 0
-  br i1 %i.ag, label %bb.e, label %bb.f
+  br i1 %i.ag, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %._crit_edge.i.i.i
-  %i.ah = add nsw i64 %2, -2
+  %i.ah = add nsw i64 %i.e, -3
   %i.ai = ashr exact i64 %i.ah, 1
   %i.aj = icmp eq i64 %.0.lcssa.i.i.i, %i.ai
   br i1 %i.aj, label %.thread.i.i, label %bb.f
@@ -1132,7 +1126,7 @@ bb.mu:                                            ; preds = %.lr.ph1236, %"_ZNSt
   br i1 %i.bss, label %bb.mv, label %"_ZNSt14priority_queueISt4pairIiiEN4llvm11SmallVectorIS1_Lj6EEEZNS2_13slpvectorizer7BoUpSLP12buildTreeRecENS2_8ArrayRefIPNS2_5ValueEEEjRKNS6_8EdgeInfoEjE3$_5E3popEv.exit"
 
 bb.mv:                                            ; preds = %bb.mu
-  %i.bst = zext i32 %i.bsr to i64                 ; 2 uses
+  %i.bst = zext i32 %i.bsr to i64                 ; 4 uses
   %i.bsu = getelementptr inbounds nuw [8 x i8], ptr %.val354, i64 %i.bst ; 2 uses
   %i.bsv = getelementptr inbounds i8, ptr %i.bsu, i64 -8 ; 2 uses
   %.sroa.02.0.copyload.i.i.i = load i64, ptr %i.bsv, align 4 ; 2 uses
@@ -1140,10 +1134,7 @@ bb.mv:                                            ; preds = %bb.mu
   store i32 %i.bsw, ptr %i.bsv, align 4, !tbaa !1102
   %i.bsx = getelementptr inbounds i8, ptr %i.bsu, i64 -4
   store i32 %i.bso, ptr %i.bsx, align 4, !tbaa !1103
-  %.idx.i433 = shl nuw nsw i64 %i.bst, 3
-  %82 = add nsw i64 %.idx.i433, -8                ; 2 uses
-  %83 = lshr exact i64 %82, 3                     ; 2 uses
-  %i.bsy = add nsw i64 %83, -1
+  %i.bsy = add nsw i64 %i.bst, -2
   %i.bsz = lshr i64 %i.bsy, 1
   %i.bta = icmp ugt i32 %i.bsr, 3
   br i1 %i.bta, label %.lr.ph.i.i.i.i437, label %._crit_edge.i.i.i.i
@@ -1169,12 +1160,12 @@ bb.mv:                                            ; preds = %bb.mu
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i437, %bb.mv
   %.0.lcssa.i.i.i.i = phi i64 [ 0, %bb.mv ], [ %spec.select.i.i.i.i438, %.lr.ph.i.i.i.i437 ] ; 5 uses
-  %i.btm = and i64 %82, 8
+  %i.btm = and i64 %i.bst, 1
   %i.btn = icmp eq i64 %i.btm, 0
-  br i1 %i.btn, label %bb.mw, label %bb.mx
+  br i1 %i.btn, label %bb.mx, label %bb.mw
 
 bb.mw:                                            ; preds = %._crit_edge.i.i.i.i
-  %i.bto = add nsw i64 %83, -2
+  %i.bto = add nsw i64 %i.bst, -3
   %i.btp = ashr exact i64 %i.bto, 1
   %i.btq = icmp eq i64 %.0.lcssa.i.i.i.i, %i.btp
   br i1 %i.btq, label %.thread.i.i.i, label %bb.mx
@@ -1577,13 +1568,12 @@ bb.y:                                             ; preds = %bb.x
   br i1 %i.ff, label %.lr.ph.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !4411
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %bb.y
-  %.idx90 = shl nuw nsw i64 %i.el, 3
-  %.pre47.i.i.i.i = add nsw i64 %i.eq, %.idx90
-  %25 = ashr exact i64 %.pre47.i.i.i.i, 3
+  %25 = ashr exact i64 %i.eq, 3
+  %.pre47.i.i.i.i = add nsw i64 %25, %i.el
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.u
-  %.pre-phi48.i.i.i.i = phi i64 [ %25, %._crit_edge.loopexit.i.i.i.i ], [ %i.el, %bb.u ]
+  %.pre-phi48.i.i.i.i = phi i64 [ %.pre47.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.el, %bb.u ]
   %i.fg = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.en, %bb.u ] ; 4 uses
   switch i64 %.pre-phi48.i.i.i.i, label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE5eraseEPKS2_S5_.exit [
     i64 3, label %bb.z
@@ -1986,8 +1976,8 @@ _ZN4llvm8dyn_castINS_11GEPOperatorENS_5ValueEEEDcPT0_.exit.thread110: ; preds = 
   %i.cc = getelementptr inbounds nuw i8, ptr %.1113, i64 4 ; 2 uses
   %i.cd = load i32, ptr %i.cc, align 4
   %i.ce = and i32 %i.cd, 268435455                ; 2 uses
-  %i.cf = zext nneg i32 %i.ce to i64
-  %i.cg = shl nuw nsw i64 %i.cf, 5                ; 3 uses
+  %i.cf = zext nneg i32 %i.ce to i64              ; 2 uses
+  %i.cg = shl nuw nsw i64 %i.cf, 5                ; 2 uses
   %i.ch = sub nsw i64 32, %i.cg
   %i.ci = getelementptr inbounds i8, ptr %.1113, i64 %i.ch ; 2 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 3 uses
@@ -1996,13 +1986,12 @@ _ZN4llvm8dyn_castINS_11GEPOperatorENS_5ValueEEEDcPT0_.exit.thread110: ; preds = 
   store i32 0, ptr %i.ck, align 8, !tbaa !371
   %i.cl = getelementptr inbounds nuw i8, ptr %13, i64 12
   store i32 6, ptr %i.cl, align 4, !tbaa !372
-  %gepdiff = add nsw i64 %i.cg, -32
-  %14 = ashr exact i64 %gepdiff, 5                ; 3 uses
-  %i.cm = icmp ugt i64 %14, 6
+  %gepdiff = add nsw i64 %i.cf, -1                ; 3 uses
+  %i.cm = icmp ugt i64 %gepdiff, 6
   br i1 %i.cm, label %bb.y, label %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
 
 bb.y:                                             ; preds = %_ZN4llvm8dyn_castINS_11GEPOperatorENS_5ValueEEEDcPT0_.exit.thread110
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %13, ptr noundef nonnull %i.cj, i64 noundef %14, i64 noundef 8) #30
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %13, ptr noundef nonnull %i.cj, i64 noundef %gepdiff, i64 noundef 8) #30
   %.pre.i.i = load i32, ptr %i.ck, align 8, !tbaa !371 ; 2 uses
   %.pre8.i.i = zext i32 %.pre.i.i to i64
   br label %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
@@ -2080,7 +2069,7 @@ _ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i: ; preds = %bb.y, %_Z
   br i1 %.not.i.i.i.i.i.i.7, label %_ZN4llvm11SmallVectorIPKNS_5ValueELj6EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !95
 
 _ZN4llvm11SmallVectorIPKNS_5ValueELj6EEC2IPNS_3UseEEERKNS_14iterator_rangeIT_EE.exit: ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i, %_ZN4llvm15SmallVectorImplIPKNS_5ValueEE7reserveEm.exit.i.i
-  %i.dv = trunc nsw i64 %14 to i32
+  %i.dv = trunc nsw i64 %gepdiff to i32
   %i.dw = add i32 %i.cn, %i.dv
   store i32 %i.dw, ptr %i.ck, align 8, !tbaa !371
   %i.dx = call noundef ptr @_ZNK4llvm11GEPOperator20getSourceElementTypeEv(ptr noundef nonnull align 8 dereferenceable(24) %.1113) #30
@@ -2483,9 +2472,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -2634,22 +2623,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !579
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !548
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm5ValueES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -3052,9 +3039,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -3203,22 +3190,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !383
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !548
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm11InstructionES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -3621,9 +3606,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -3772,22 +3757,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [4 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [4 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -4 ; 2 uses
   %i.cg = load i32, ptr %i.cf, align 4, !tbaa !380
   %.idx = shl nuw nsw i64 %.086, 2
-  %i.ch = add nsw i64 %.idx, -4                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 2                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -4                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !548
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [4 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %5, ptr nonnull align 4 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 4
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %3, ptr nonnull align 4 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPjS0_ET0_T_S2_S1_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -4190,13 +4173,11 @@ _ZNK4llvm8CallBase17getCalledFunctionEv.exit.i:   ; preds = %_ZN4llvm16dyn_cast_
   %i.as = getelementptr inbounds nuw i8, ptr %i.an, i64 12
   %i.at = load i32, ptr %i.as, align 4, !tbaa !656
   %i.au = zext i32 %i.at to i64
-  %.idx.i.i = shl nuw nsw i64 %i.au, 3
-  %gepdiff.i.i = add nsw i64 %.idx.i.i, -8
-  %3 = ashr exact i64 %gepdiff.i.i, 3
+  %gepdiff.i.i = add nsw i64 %i.au, -1
   %i.av = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !14550, !nonnull !369, !align !1220
   %i.ax = load i32, ptr %i.aw, align 4, !tbaa !1358
-  %i.ay = tail call { i64, i32 } @_ZNK4llvm19TargetTransformInfo16getCallInstrCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIS4_EENS0_14TargetCostKindE(ptr noundef nonnull align 8 dereferenceable(8) %i.ab, ptr noundef %i.al, ptr noundef %i.aq, ptr nonnull %i.ar, i64 %3, i32 noundef %i.ax) #30
+  %i.ay = tail call { i64, i32 } @_ZNK4llvm19TargetTransformInfo16getCallInstrCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIS4_EENS0_14TargetCostKindE(ptr noundef nonnull align 8 dereferenceable(8) %i.ab, ptr noundef %i.al, ptr noundef %i.aq, ptr nonnull %i.ar, i64 %gepdiff.i.i, i32 noundef %i.ax) #30
   br label %"_ZZN4llvm13slpvectorizer7BoUpSLP12getEntryCostEPKNS1_9TreeEntryENS_8ArrayRefIPNS_5ValueEEERNS_15SmallPtrSetImplIS7_EEENK4$_28clEj.exit"
 
 "_ZZN4llvm13slpvectorizer7BoUpSLP12getEntryCostEPKNS1_9TreeEntryENS_8ArrayRefIPNS_5ValueEEERNS_15SmallPtrSetImplIS7_EEENK4$_28clEj.exit": ; preds = %_ZN4llvm23IntrinsicCostAttributesD2Ev.exit.i, %_ZNK4llvm8CallBase17getCalledFunctionEv.exit.i
@@ -4599,9 +4580,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -4750,22 +4731,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !966
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !548
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm9StoreInstES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j

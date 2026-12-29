@@ -205,13 +205,12 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.ai, label %.lr.ph.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !952
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4mlir25ConversionPatternRewriter20cancelOpModificationEPNS2_9OperationEE3$_0EclISt16reverse_iteratorIPSt10unique_ptrIN12_GLOBAL__N_19IRRewriteESt14default_deleteISC_EEEEEbT_.exit48.thread.i.i.i.i"
-  %.idx15 = shl nuw nsw i64 %i.j, 3
-  %.pre39.i.i.i.i = add nsw i64 %i.m, %.idx15
-  %2 = ashr exact i64 %.pre39.i.i.i.i, 3
+  %2 = ashr exact i64 %i.m, 3
+  %.pre39.i.i.i.i = add nsw i64 %2, %i.j
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.b
-  %.pre-phi40.i.i.i.i = phi i64 [ %2, %._crit_edge.loopexit.i.i.i.i ], [ %i.j, %bb.b ]
+  %.pre-phi40.i.i.i.i = phi i64 [ %.pre39.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.j, %bb.b ]
   %.val17.i.i.i.i = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.k, %bb.b ] ; 4 uses
   switch i64 %.pre-phi40.i.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4mlir25ConversionPatternRewriter20cancelOpModificationEPNS2_9OperationEE3$_0EclISt16reverse_iteratorIPSt10unique_ptrIN12_GLOBAL__N_19IRRewriteESt14default_deleteISC_EEEEEbT_.exit63.thread.i.i.i.i" [
     i64 3, label %bb.c

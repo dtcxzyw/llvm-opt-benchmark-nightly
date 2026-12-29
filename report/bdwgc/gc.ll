@@ -205,16 +205,13 @@ has_inactive_helpers.exit.i:                      ; preds = %bb.ak
   br i1 %.not.i43, label %bb.am, label %bb.av
 
 bb.am:                                            ; preds = %has_inactive_helpers.exit.i
-  %i.cy = lshr i64 %i.bu, 5                       ; 3 uses
+  %i.cy = lshr i64 %i.bu, 5                       ; 5 uses
   %.idx = shl nuw nsw i64 %i.cy, 4                ; 2 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 2 uses
   %i.da = icmp eq i64 %i.cy, 0
   br i1 %i.da, label %GC_return_mark_stack.exit, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  %2 = add nsw i64 %.idx, -16
-  %3 = ashr exact i64 %2, 4
-  %4 = add nuw nsw i64 %3, 1                      ; 3 uses
   tail call fastcc void @GC_generic_lock(ptr noundef nonnull @mark_mutex)
   %i.db = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 160), align 8 ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 16 ; 2 uses
@@ -223,7 +220,7 @@ bb.an:                                            ; preds = %bb.am
   %i.df = ptrtoint ptr %i.dd to i64
   %i.dg = sub i64 %i.de, %i.df
   %i.dh = ashr exact i64 %i.dg, 4
-  %i.di = add nsw i64 %i.dh, %4
+  %i.di = add nsw i64 %i.dh, %i.cy
   %i.dj = load i64, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 224), align 8
   %i.dk = icmp ugt i64 %i.di, %i.dj
   br i1 %i.dk, label %bb.ao, label %bb.ar
@@ -243,9 +240,8 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
   br label %bb.as
 
 bb.ar:                                            ; preds = %bb.an
-  %5 = shl nuw nsw i64 %4, 4
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.dc, ptr noundef nonnull align 8 dereferenceable(1) %0, i64 %5, i1 false)
-  %i.dm = getelementptr inbounds nuw [16 x i8], ptr %i.db, i64 %4
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.dc, ptr nonnull align 8 %0, i64 %.idx, i1 false)
+  %i.dm = getelementptr inbounds nuw [16 x i8], ptr %i.db, i64 %i.cy
   %i.dn = ptrtoint ptr %i.dm to i64
   store atomic volatile i64 %i.dn, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 160) release, align 8
   br label %bb.as

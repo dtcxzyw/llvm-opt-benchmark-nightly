@@ -205,7 +205,7 @@ _ZN4llvm11SmallVectorIjLj16EED2Ev.exit:           ; preds = %_ZN4mlir5spirv21enc
 
 bb.i:                                             ; preds = %_ZN4llvm11SmallVectorIjLj16EED2Ev.exit, %_ZN4llvm9StringMapIjNS_15MallocAllocatorEEixENS_9StringRefE.exit
   %i.bg = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.bh = load i64, ptr %i.bg, align 8, !tbaa !434 ; 4 uses
+  %i.bh = load i64, ptr %i.bg, align 8, !tbaa !434 ; 5 uses
   %i.bi = icmp ult i64 %i.bh, 2
   br i1 %i.bi, label %bb.j, label %bb.n
 
@@ -332,8 +332,8 @@ bb.t:                                             ; preds = %_ZN4llvm23SmallVect
 _ZN4llvm23SmallVectorTemplateBaseIjLb1EE9push_backEj.exit20: ; preds = %bb.s, %bb.t
   %i.cw = phi i32 [ %.pre44, %bb.s ], [ %i.cv, %bb.t ] ; 2 uses
   %.idx = shl nuw nsw i64 %i.bh, 2
-  %gepdiff = add nsw i64 %.idx, -8                ; 2 uses
-  %11 = ashr exact i64 %gepdiff, 2                ; 2 uses
+  %gepdiff = add nsw i64 %.idx, -8
+  %11 = add nsw i64 %i.bh, -2                     ; 2 uses
   %i.cx = zext i32 %i.cw to i64
   %i.cy = add nsw i64 %11, %i.cx                  ; 2 uses
   %i.cz = load i32, ptr %i.bt, align 4, !tbaa !28

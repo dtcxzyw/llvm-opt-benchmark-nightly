@@ -205,13 +205,12 @@ bb.a:
   store i64 %i.b, ptr %i.c, align 8, !tbaa !237
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.f = sext i32 %1 to i64
-  %.idx = shl nsw i64 %i.f, 3                     ; 2 uses
-  %i.g = getelementptr inbounds i8, ptr %2, i64 %.idx
+  %i.f = sext i32 %1 to i64                       ; 3 uses
+  %.idx = shl nuw nsw i64 %i.f, 3
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 %.idx
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !tbaa !494
-  %gepdiff.a = add nsw i64 %.idx, -8              ; 2 uses
-  %3 = ashr exact i64 %gepdiff.a, 3               ; 3 uses
-  %i.h = icmp ugt i64 %3, 576460752303423487
+  %gepdiff.a = add nsw i64 %i.f, -1               ; 3 uses
+  %i.h = icmp ugt i64 %gepdiff.a, 576460752303423487
   br i1 %i.h, label %bb.b, label %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i
 
 bb.b:                                             ; preds = %bb.a
@@ -226,19 +225,20 @@ _ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i: ; pr
   br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseIN5Catch9StringRefESaIS1_EE11_M_allocateEm.exit.thread.i.i, label %.lr.ph.i.i.i.i.preheader.i.i
 
 _ZNSt12_Vector_baseIN5Catch9StringRefESaIS1_EE11_M_allocateEm.exit.thread.i.i: ; preds = %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i
-  %i.i = getelementptr inbounds nuw [16 x i8], ptr null, i64 %3
+  %i.i = getelementptr inbounds nuw [16 x i8], ptr null, i64 %gepdiff.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.i, ptr %i.j, align 8, !tbaa !498
   br label %.loopexit
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i
-  %i.k = shl nuw nsw i64 %gepdiff.a, 1
-  %i.l = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.k) #62
+  %i.k = shl nuw nsw i64 %i.f, 4
+  %3 = add nsw i64 %i.k, -16
+  %i.l = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %3) #62
           to label %.noexc4.i unwind label %bb.c  ; 3 uses
 
 .noexc4.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
   store ptr %i.l, ptr %i.d, align 8, !tbaa !496
-  %i.m = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %3
+  %i.m = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %gepdiff.a
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.m, ptr %i.n, align 8, !tbaa !498
   br label %.lr.ph.i.i.i.i.i.i

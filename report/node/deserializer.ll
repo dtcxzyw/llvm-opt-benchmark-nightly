@@ -204,8 +204,8 @@ bb.a:
   %i.w = sub nuw nsw i32 32, %i.v
   %i.x = lshr i32 -1, %i.w
   %i.y = and i32 %i.x, %i.r                       ; 2 uses
-  %i.z = lshr i32 %i.y, 2                         ; 4 uses
-  %i.aa = shl nuw nsw i32 %i.z, 3                 ; 2 uses
+  %i.z = lshr i32 %i.y, 2                         ; 5 uses
+  %i.aa = shl nuw nsw i32 %i.z, 3
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   store ptr null, ptr %2, align 8
   %i.ab = add nsw i32 %i.u, 1
@@ -347,9 +347,8 @@ bb.o:                                             ; preds = %bb.n
   %i.ck = load ptr, ptr %i.af, align 8
   %i.cl = getelementptr inbounds nuw i8, ptr %i.ck, i64 648
   %i.cm = load i64, ptr %i.cl, align 8
-  %i.cn = add nsw i32 %i.aa, -40
-  %3 = ashr exact i32 %i.cn, 3
-  %i.co = sext i32 %3 to i64
+  %i.cn = add nsw i32 %i.z, -5
+  %i.co = sext i32 %i.cn to i64
   %i.cp = inttoptr i64 %i.cj to ptr
   %i.cq = call { i64, ptr } asm sideeffect "cld;rep ; stosq", "=&{cx},=&{di},{ax},0,1,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(i64 %i.cm, i64 %i.co, ptr %i.cp) #17, !srcloc !111 ; 0 uses
   br label %bb.p
@@ -752,8 +751,8 @@ bb.a:
   %i.w = sub nuw nsw i32 32, %i.v
   %i.x = lshr i32 -1, %i.w
   %i.y = and i32 %i.x, %i.r                       ; 2 uses
-  %i.z = lshr i32 %i.y, 2                         ; 4 uses
-  %i.aa = shl nuw nsw i32 %i.z, 3                 ; 2 uses
+  %i.z = lshr i32 %i.y, 2                         ; 5 uses
+  %i.aa = shl nuw nsw i32 %i.z, 3
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   store ptr null, ptr %2, align 8
   %i.ab = add nsw i32 %i.u, 1
@@ -895,9 +894,8 @@ bb.o:                                             ; preds = %bb.n
   %i.ck = load ptr, ptr %i.af, align 8
   %.sroa.0.0.copyload.i40 = load ptr, ptr %i.ck, align 8
   %i.cl = load i64, ptr %.sroa.0.0.copyload.i40, align 8
-  %i.cm = add nsw i32 %i.aa, -40
-  %3 = ashr exact i32 %i.cm, 3
-  %i.cn = sext i32 %3 to i64
+  %i.cm = add nsw i32 %i.z, -5
+  %i.cn = sext i32 %i.cm to i64
   %i.co = inttoptr i64 %i.cj to ptr
   %i.cp = call { i64, ptr } asm sideeffect "cld;rep ; stosq", "=&{cx},=&{di},{ax},0,1,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(i64 %i.cl, i64 %i.cn, ptr %i.co) #17, !srcloc !111 ; 0 uses
   br label %bb.p

@@ -205,10 +205,8 @@ _ZN2v88internal3Map4CopyEPNS0_7IsolateENS0_12DirectHandleIS1_EEPKcNS0_18Transiti
   %i.au = tail call noundef ptr @_ZN2v88internal3Map22CopyReplaceDescriptorsEPNS0_7IsolateENS0_12DirectHandleIS1_EENS4_INS0_15DescriptorArrayEEENS0_14TransitionFlagENS0_17MaybeDirectHandleINS0_4NameEEEPKcNS0_18TransitionKindFlagE(ptr noundef nonnull %0, ptr nonnull %.0.i, ptr %i.at, i32 noundef 1, ptr null, ptr noundef nonnull @.str.16, i32 noundef 3) ; 2 uses
   %i.av = load i64, ptr %i.au, align 8            ; 7 uses
   %spec.store.select = tail call i32 @llvm.smin.i32(i32 %1, i32 252) ; 2 uses
-  %2 = shl nsw i32 %spec.store.select, 3
-  %i.aw = add nsw i32 %2, 24
-  %3 = ashr exact i32 %i.aw, 3                    ; 2 uses
-  %i.ax = icmp ult i32 %3, 256
+  %i.aw = add nsw i32 %spec.store.select, 3       ; 2 uses
+  %i.ax = icmp ult i32 %i.aw, 256
   br i1 %i.ax, label %_ZN2v88internal3Map17set_instance_sizeEi.exit, label %bb.e, !prof !56
 
 bb.e:                                             ; preds = %_ZN2v88internal3Map4CopyEPNS0_7IsolateENS0_12DirectHandleIS1_EEPKcNS0_18TransitionKindFlagE.exit
@@ -218,7 +216,7 @@ bb.e:                                             ; preds = %_ZN2v88internal3Map
 _ZN2v88internal3Map17set_instance_sizeEi.exit:    ; preds = %_ZN2v88internal3Map4CopyEPNS0_7IsolateENS0_12DirectHandleIS1_EEPKcNS0_18TransitionKindFlagE.exit
   %i.ay = add i64 %i.av, 7
   %i.az = inttoptr i64 %i.ay to ptr               ; 2 uses
-  %i.ba = trunc nuw i32 %3 to i8
+  %i.ba = trunc nuw i32 %i.aw to i8
   store atomic volatile i8 %i.ba, ptr %i.az monotonic, align 1
   %i.bb = add i64 %i.av, 11
   %i.bc = inttoptr i64 %i.bb to ptr               ; 2 uses

@@ -204,7 +204,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
   store ptr %2, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !38   ; 3 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !38   ; 5 uses
   %.not.i.i = icmp eq i32 %i.c, 0
   br i1 %.not.i.i, label %bb.b, label %bb.i
 
@@ -281,7 +281,7 @@ _ZN4mlir18InFlightDiagnosticD2Ev.exit:            ; preds = %bb.g, %bb.h
   br label %bb.af
 
 bb.i:                                             ; preds = %bb.a
-  %i.x = load ptr, ptr %0, align 8, !tbaa !41     ; 10 uses
+  %i.x = load ptr, ptr %0, align 8, !tbaa !41     ; 6 uses
   %i.y = load i64, ptr %i.x, align 8, !tbaa !225  ; 2 uses
   %i.z = icmp eq i64 %i.y, -1
   br i1 %i.z, label %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE2atEm.exit.thread, label %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE2atEm.exit
@@ -498,33 +498,20 @@ _ZN4mlir18InFlightDiagnosticD2Ev.exit30:          ; preds = %bb.y, %bb.z
   br label %bb.af
 
 bb.aa:                                            ; preds = %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE2atEm.exit25
-  %22 = zext i32 %i.c to i64
-  %23 = add nuw nsw i64 %22, 1152921504606846975  ; 3 uses
-  %24 = and i64 %23, 1152921504606846975          ; 6 uses
-  %.not49 = icmp eq i64 %24, 0
-  br i1 %.not49, label %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE11removeFrontEv.exit, label %.lr.ph.i.i.i.i.i.i.i.preheader
+  %.not49 = icmp eq i32 %i.c, 1
+  br i1 %.not49, label %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE11removeFrontEv.exit, label %vector.scevcheck
 
-.lr.ph.i.i.i.i.i.i.i.preheader:                   ; preds = %bb.aa
-  %min.iters.check = icmp samesign ult i64 %24, 24
-  br i1 %min.iters.check, label %.lr.ph.i.i.i.i.i.i.i.preheader63, label %vector.scevcheck
-
-vector.scevcheck:                                 ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader
-  %25 = add nsw i64 %24, -1                       ; 2 uses
-  %mul.result = shl i64 %25, 4                    ; 2 uses
-  %mul.overflow = icmp ugt i64 %25, 1152921504606846975
-  %26 = getelementptr i8, ptr %i.x, i64 %mul.result
-  %27 = icmp ult ptr %26, %i.x
-  %scevgep = getelementptr i8, ptr %i.x, i64 16   ; 2 uses
-  %28 = getelementptr i8, ptr %scevgep, i64 %mul.result
-  %i.co = icmp ult ptr %28, %scevgep
-  %29 = or i1 %i.co, %mul.overflow
-  %30 = or i1 %27, %29
-  br i1 %30, label %.lr.ph.i.i.i.i.i.i.i.preheader63, label %vector.ph
+vector.scevcheck:                                 ; preds = %bb.aa
+  %22 = zext i32 %i.c to i64                      ; 3 uses
+  %23 = tail call i64 @llvm.usub.sat.i64(i64 %22, i64 2)
+  %24 = add nuw nsw i64 %23, 1                    ; 2 uses
+  %i.co = icmp ult i32 %i.c, 3
+  br i1 %i.co, label %.lr.ph.i.i.i.i.i.i.i.preheader63, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.scevcheck
-  %n.vec = and i64 %23, 1152921504606846974       ; 3 uses
-  %31 = and i64 %23, 1
-  %i.cp = shl nuw i64 %n.vec, 4
+  %n.vec = and i64 %24, 8589934590                ; 4 uses
+  %25 = sub nsw i64 %22, %n.vec
+  %i.cp = shl nuw nsw i64 %n.vec, 4
   %i.cq = getelementptr i8, ptr %i.x, i64 %i.cp
   br label %vector.body
 
@@ -548,19 +535,19 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %24, %n.vec
   br i1 %cmp.n, label %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE11removeFrontEv.exit, label %.lr.ph.i.i.i.i.i.i.i.preheader63
 
-.lr.ph.i.i.i.i.i.i.i.preheader63:                 ; preds = %vector.scevcheck, %.lr.ph.i.i.i.i.i.i.i.preheader, %middle.block
-  %.012.i.i.i.i.i.i.i.ph = phi i64 [ %24, %vector.scevcheck ], [ %24, %.lr.ph.i.i.i.i.i.i.i.preheader ], [ %31, %middle.block ]
-  %.0811.i.i.i.i.i.i.i.ph = phi ptr [ %i.x, %vector.scevcheck ], [ %i.x, %.lr.ph.i.i.i.i.i.i.i.preheader ], [ %i.cq, %middle.block ]
+.lr.ph.i.i.i.i.i.i.i.preheader63:                 ; preds = %vector.scevcheck, %middle.block
+  %.012.i.i.i.i.i.i.in.i.ph = phi i64 [ %22, %vector.scevcheck ], [ %25, %middle.block ]
+  %.0811.i.i.i.i.i.i.i.ph = phi ptr [ %i.x, %vector.scevcheck ], [ %i.cq, %middle.block ]
   br label %.lr.ph.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader63, %.lr.ph.i.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i.i.a = phi i64 [ %33, %.lr.ph.i.i.i.i.i.i.i ], [ %.012.i.i.i.i.i.i.i.ph, %.lr.ph.i.i.i.i.i.i.i.preheader63 ] ; 2 uses
+  %.012.i.i.i.i.i.i.i.a = phi i64 [ %.012.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i ], [ %.012.i.i.i.i.i.i.in.i.ph, %.lr.ph.i.i.i.i.i.i.i.preheader63 ] ; 2 uses
   %.0811.i.i.i.i.i.i.i = phi ptr [ %i.cw, %.lr.ph.i.i.i.i.i.i.i ], [ %.0811.i.i.i.i.i.i.i.ph, %.lr.ph.i.i.i.i.i.i.i.preheader63 ] ; 2 uses
   %i.cw = getelementptr i8, ptr %.0811.i.i.i.i.i.i.i, i64 16 ; 2 uses
-  %32 = load <2 x i64>, ptr %i.cw, align 8, !tbaa !36
-  store <2 x i64> %32, ptr %.0811.i.i.i.i.i.i.i, align 8, !tbaa !36
-  %33 = add nsw i64 %.012.i.i.i.i.i.i.i.a, -1
-  %i.cx = icmp samesign ugt i64 %.012.i.i.i.i.i.i.i.a, 1
+  %.012.i.i.i.i.i.i.i = add nsw i64 %.012.i.i.i.i.i.i.i.a, -1
+  %26 = load <2 x i64>, ptr %i.cw, align 8, !tbaa !36
+  store <2 x i64> %26, ptr %.0811.i.i.i.i.i.i.i, align 8, !tbaa !36
+  %i.cx = icmp samesign ugt i64 %.012.i.i.i.i.i.i.i.a, 2
   br i1 %i.cx, label %.lr.ph.i.i.i.i.i.i.i, label %_ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE11removeFrontEv.exit, !llvm.loop !223
 
 _ZN4mlir11RaggedArrayIN4llvm12PointerUnionIJPNS_9OperationENS_9AttributeENS_5ValueEEEEE11removeFrontEv.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block, %bb.aa
@@ -963,6 +950,9 @@ declare i64 @llvm.umax.i64(i64, i64) #18
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #18
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.usub.sat.i64(i64, i64) #18
+
 attributes #0 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -1215,7 +1205,7 @@ attributes #23 = { noreturn nounwind }
 !220 = !{!218, !13, i64 8}
 !221 = !{!217}
 !222 = distinct !{!222, !64, !116, !117}
-!223 = distinct !{!223, !64, !116}
+!223 = distinct !{!223, !64, !117, !116}
 !224 = !{!"_ZTSSt4pairImmE", !13, i64 0, !13, i64 8}
 !225 = !{!224, !13, i64 0}
 !226 = !{!224, !13, i64 8}

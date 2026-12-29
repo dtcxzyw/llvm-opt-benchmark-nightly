@@ -205,12 +205,10 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 12
   %i.k = load i32, ptr %i.j, align 4, !tbaa !260
   %i.l = zext i32 %i.k to i64
-  %.idx.i.i = shl nuw nsw i64 %i.l, 3
-  %gepdiff.i.i = add nsw i64 %.idx.i.i, -8
-  %3 = ashr exact i64 %gepdiff.i.i, 3
+  %gepdiff.i.i = add nsw i64 %i.l, -1
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 120
   %i.n = load i32, ptr %i.m, align 8, !tbaa !287
-  %i.o = tail call { i64, i32 } @_ZNK4llvm19TargetTransformInfo16getCallInstrCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIS4_EENS0_14TargetCostKindE(ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef null, ptr noundef %i.h, ptr nonnull %i.i, i64 %3, i32 noundef %i.n) #27
+  %i.o = tail call { i64, i32 } @_ZNK4llvm19TargetTransformInfo16getCallInstrCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIS4_EENS0_14TargetCostKindE(ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef null, ptr noundef %i.h, ptr nonnull %i.i, i64 %gepdiff.i.i, i32 noundef %i.n) #27
   ret { i64, i32 } %i.o
 }
 
@@ -227,12 +225,10 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 12
   %i.i = load i32, ptr %i.h, align 4, !tbaa !260
   %i.j = zext i32 %i.i to i64
-  %.idx.i = shl nuw nsw i64 %i.j, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -8
-  %2 = ashr exact i64 %gepdiff.i, 3
+  %gepdiff.i = add nsw i64 %i.j, -1
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 120
   %i.l = load i32, ptr %i.k, align 8, !tbaa !287
-  %i.m = tail call { i64, i32 } @_ZNK4llvm19TargetTransformInfo16getCallInstrCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIS4_EENS0_14TargetCostKindE(ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef null, ptr noundef %i.f, ptr nonnull %i.g, i64 %2, i32 noundef %i.l) #27
+  %i.m = tail call { i64, i32 } @_ZNK4llvm19TargetTransformInfo16getCallInstrCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIS4_EENS0_14TargetCostKindE(ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef null, ptr noundef %i.f, ptr nonnull %i.g, i64 %gepdiff.i, i32 noundef %i.l) #27
   ret { i64, i32 } %i.m
 }
 
@@ -635,9 +631,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i.i: ; preds = %bb.a
   %i.z = load ptr, ptr %i.s, align 8, !tbaa !239  ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.s, i64 8 ; 2 uses
   %i.ab = zext i32 %i.u to i64
-  %.idx = shl nuw nsw i64 %i.ab, 3
-  %gepdiff = add nsw i64 %.idx, -8
-  %6 = ashr exact i64 %gepdiff, 3                 ; 2 uses
+  %gepdiff = add nsw i64 %i.ab, -1                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 33
@@ -652,7 +646,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i.i: ; preds = %bb.a
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !92
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 64
   %i.al = load ptr, ptr %i.ak, align 8
-  %i.am = call noundef ptr %i.al(ptr noundef nonnull align 8 dereferenceable(8) %i.ai, ptr noundef %i.y, ptr noundef %i.z, ptr nonnull %i.aa, i64 %6, i32 %i.ag) #27, !inline_history !10 ; 2 uses
+  %i.am = call noundef ptr %i.al(ptr noundef nonnull align 8 dereferenceable(8) %i.ai, ptr noundef %i.y, ptr noundef %i.z, ptr nonnull %i.aa, i64 %gepdiff, i32 %i.ag) #27, !inline_history !10 ; 2 uses
   %.not.not.i = icmp eq ptr %i.am, null
   br i1 %.not.not.i, label %bb.b, label %_ZN4llvm13IRBuilderBase9CreateGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14GEPNoWrapFlagsE.exit
 
@@ -662,7 +656,7 @@ bb.b:                                             ; preds = %"_ZN4llvm13map_to_v
   store i16 257, ptr %i.an, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false)
-  %i.ao = call noundef ptr @_ZN4llvm17GetElementPtrInst6CreateEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14InsertPositionE(ptr noundef %i.y, ptr noundef %i.z, ptr nonnull %i.aa, i64 %6, ptr noundef nonnull align 8 dereferenceable(34) %3, ptr noundef nonnull byval(%"class.llvm::InsertPosition") align 8 %2) ; 4 uses
+  %i.ao = call noundef ptr @_ZN4llvm17GetElementPtrInst6CreateEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14InsertPositionE(ptr noundef %i.y, ptr noundef %i.z, ptr nonnull %i.aa, i64 %gepdiff, ptr noundef nonnull align 8 dereferenceable(34) %3, ptr noundef nonnull byval(%"class.llvm::InsertPosition") align 8 %2) ; 4 uses
   call void @_ZN4llvm17GetElementPtrInst14setNoWrapFlagsENS_14GEPNoWrapFlagsE(ptr noundef nonnull align 8 dereferenceable(88) %i.ao, i32 %i.ag) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   %i.ap = getelementptr inbounds nuw i8, ptr %i.w, i64 48
@@ -1065,13 +1059,11 @@ bb.h:                                             ; preds = %bb.e
   %i.ar = load ptr, ptr %i.aj, align 8, !tbaa !63
   %i.as = load i32, ptr %i.ag, align 8, !tbaa !64
   %i.at = zext i32 %i.as to i64
-  %.idx = shl nuw nsw i64 %i.at, 3
-  %i.au = add nsw i64 %.idx, -8
-  %9 = ashr exact i64 %i.au, 3
+  %i.au = add nsw i64 %i.at, -1
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.aw = load i8, ptr %i.av, align 8, !tbaa !452, !range !101, !noundef !102
   %i.ax = trunc nuw i8 %i.aw to i1
-  %i.ay = tail call { i64, i32 } @_ZN4llvm17VPReplicateRecipe15computeCallCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIPKNS_7VPValueEEEbNS_12ElementCountERNS_13VPCostContextE(ptr noundef %i.ao, ptr noundef %i.aq, ptr %i.ar, i64 %9, i1 noundef zeroext %i.ax, i64 %.fr508, ptr noundef nonnull align 8 dereferenceable(152) %2) ; 2 uses
+  %i.ay = tail call { i64, i32 } @_ZN4llvm17VPReplicateRecipe15computeCallCostEPNS_8FunctionEPNS_4TypeENS_8ArrayRefIPKNS_7VPValueEEEbNS_12ElementCountERNS_13VPCostContextE(ptr noundef %i.ao, ptr noundef %i.aq, ptr %i.ar, i64 %i.au, i1 noundef zeroext %i.ax, i64 %.fr508, ptr noundef nonnull align 8 dereferenceable(152) %2) ; 2 uses
   %.fca.0.extract125 = extractvalue { i64, i32 } %i.ay, 0
   %.fca.1.extract126 = extractvalue { i64, i32 } %i.ay, 1
   br label %.critedge201

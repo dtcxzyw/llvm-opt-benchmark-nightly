@@ -205,10 +205,8 @@ bb.ky:                                            ; preds = %bb.kx
 bb.kz:                                            ; preds = %bb.ky
   call void @_ZN5boost9container12basic_stringIwSt11char_traitsIwEvvE8pop_backEv(ptr noundef nonnull align 8 dereferenceable(24) %58) #27
   %i.atc = load i64, ptr %i.asx, align 8, !tbaa !123
-  %.idx = shl nuw nsw i64 %i.atc, 2
-  %i.atd = add nsw i64 %.idx, -4
-  %110 = ashr exact i64 %i.atd, 2
-  invoke void @_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8_M_eraseEmm(ptr noundef nonnull align 8 dereferenceable(32) %59, i64 noundef %110, i64 noundef 1)
+  %i.atd = add nsw i64 %i.atc, -1
+  invoke void @_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8_M_eraseEmm(ptr noundef nonnull align 8 dereferenceable(32) %59, i64 noundef %i.atd, i64 noundef 1)
           to label %bb.la unwind label %bb.lc
 
 bb.la:                                            ; preds = %bb.kz

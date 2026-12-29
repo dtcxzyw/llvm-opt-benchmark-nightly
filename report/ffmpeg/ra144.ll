@@ -204,8 +204,8 @@ define void @ff_eval_coefs(ptr nofree noundef captures(none) initializes((0, 40)
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 %i.ej, ptr %i.ek, align 4, !tbaa !12
   %i.el = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.em = load i32, ptr %i.el, align 4, !tbaa !12 ; 9 uses
-  %i.en = shl nsw i32 %i.em, 4                    ; 2 uses
+  %i.em = load i32, ptr %i.el, align 4, !tbaa !12 ; 10 uses
+  %i.en = shl nsw i32 %i.em, 4
   %i.eo = mul i32 %i.de, %i.em
   %i.ep = ashr i32 %i.eo, 12
   %i.eq = load i32, ptr %0, align 4, !tbaa !12    ; 2 uses
@@ -287,8 +287,6 @@ define void @ff_eval_coefs(ptr nofree noundef captures(none) initializes((0, 40)
   store i32 %i.hf, ptr %i.df, align 4, !tbaa !12
   %i.hg = load i32, ptr %i.ft, align 4, !tbaa !12
   %i.hh = mul i32 %i.er, %i.hg
-  %2 = ashr i32 %i.hh, 12
-  %3 = add nsw i32 %2, %i.en
   %i.hi = ashr i32 %i.ga, 4
   store i32 %i.hi, ptr %0, align 4, !tbaa !12
   %i.hj = ashr i32 %i.ge, 4
@@ -309,8 +307,9 @@ define void @ff_eval_coefs(ptr nofree noundef captures(none) initializes((0, 40)
   %i.hs = ashr i32 %i.hf, 4
   store i32 %i.hs, ptr %i.df, align 4, !tbaa !12
   %i.ht = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.hu = ashr i32 %3, 4
-  store i32 %i.hu, ptr %i.ht, align 4, !tbaa !12
+  %i.hu = ashr i32 %i.hh, 16
+  %2 = add nsw i32 %i.em, %i.hu
+  store i32 %2, ptr %i.ht, align 4, !tbaa !12
   store i32 %i.fu, ptr %i.fw, align 4, !tbaa !12
   ret void
 }

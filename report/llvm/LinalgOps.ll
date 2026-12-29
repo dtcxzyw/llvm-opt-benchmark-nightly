@@ -205,11 +205,11 @@ bb.k:                                             ; preds = %._crit_edge
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !129
   %i.bt = ptrtoint ptr %i.bs to i64               ; 2 uses
   %i.bu = ptrtoint ptr %i.bq to i64               ; 3 uses
-  %i.bv = sub i64 %i.bt, %i.bu
+  %i.bv = sub i64 %i.bt, %i.bu                    ; 2 uses
   %i.bw = xor i1 %7, true
-  %.neg = sext i1 %i.bw to i64
+  %.neg = sext i1 %i.bw to i64                    ; 2 uses
   %.idx96 = shl nsw i64 %.neg, 3                  ; 2 uses
-  %i.bx = add nsw i64 %i.bv, %.idx96              ; 3 uses
+  %i.bx = add nsw i64 %i.bv, %.idx96              ; 2 uses
   %i.by = getelementptr inbounds i8, ptr %i.bq, i64 %i.bx
   %i.bz = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 3 uses
   store ptr %i.bz, ptr %13, align 8, !tbaa !78
@@ -217,12 +217,13 @@ bb.k:                                             ; preds = %._crit_edge
   store i32 0, ptr %i.ca, align 8, !tbaa !79
   %i.cb = getelementptr inbounds nuw i8, ptr %13, i64 12
   store i32 6, ptr %i.cb, align 4, !tbaa !80
-  %i.cc = ashr exact i64 %i.bx, 3                 ; 3 uses
-  %i.cd = icmp ugt i64 %i.cc, 6
+  %i.cc = ashr exact i64 %i.bv, 3
+  %23 = add nsw i64 %i.cc, %.neg                  ; 3 uses
+  %i.cd = icmp ugt i64 %23, 6
   br i1 %i.cd, label %bb.l, label %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE7reserveEm.exit.i.i
 
 bb.l:                                             ; preds = %bb.k
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %13, ptr noundef nonnull %i.bz, i64 noundef %i.cc, i64 noundef 8) #29
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %13, ptr noundef nonnull %i.bz, i64 noundef %23, i64 noundef 8) #29
   %.pre.i.i = load i32, ptr %i.ca, align 8, !tbaa !79 ; 2 uses
   %.pre8.i.i = zext i32 %.pre.i.i to i64
   br label %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE7reserveEm.exit.i.i
@@ -294,7 +295,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not.i.i.i.i.i.i, label %_ZN4llvm11SmallVectorIN4mlir5ValueELj6EEC2IPNS1_13BlockArgumentEvEET_S7_.exit, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !800
 
 _ZN4llvm11SmallVectorIN4mlir5ValueELj6EEC2IPNS1_13BlockArgumentEvEET_S7_.exit: ; preds = %.lr.ph.i.i.i.i.i.i, %middle.block, %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE7reserveEm.exit.i.i
-  %i.da = trunc i64 %i.cc to i32
+  %i.da = trunc i64 %23 to i32
   %i.db = add i32 %i.ce, %i.da
   store i32 %i.db, ptr %i.ca, align 8, !tbaa !79
   %i.dc = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4llvm15SmallVectorImplIN4mlir5ValueEEaSEOS3_(ptr noundef nonnull align 8 dereferenceable(64) %12, ptr noundef nonnull align 8 dereferenceable(64) %13) ; 0 uses

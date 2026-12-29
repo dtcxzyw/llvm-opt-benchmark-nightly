@@ -204,15 +204,14 @@ bb.v:                                             ; preds = %bb.u, %._crit_edge.
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bv, i64 4
   %i.cd = load i32, ptr %i.cc, align 4
   %i.ce = and i32 %i.cd, 268435455                ; 2 uses
-  %i.cf = zext nneg i32 %i.ce to i64
-  %i.cg = shl nuw nsw i64 %i.cf, 5                ; 3 uses
+  %i.cf = zext nneg i32 %i.ce to i64              ; 2 uses
+  %i.cg = shl nuw nsw i64 %i.cf, 5                ; 2 uses
   %i.ch = sub nsw i64 32, %i.cg
   %i.ci = getelementptr inbounds i8, ptr %i.bv, i64 %i.ch ; 2 uses
-  %gepdiff.i.i = add nsw i64 %i.cg, -32
-  %16 = ashr exact i64 %gepdiff.i.i, 5            ; 2 uses
+  %gepdiff.i.i = add nsw i64 %i.cf, -1            ; 2 uses
   %i.cj = load i32, ptr %i.an, align 8, !tbaa !46 ; 2 uses
   %i.ck = zext i32 %i.cj to i64                   ; 2 uses
-  %i.cl = add nsw i64 %16, %i.ck                  ; 2 uses
+  %i.cl = add nsw i64 %gepdiff.i.i, %i.ck         ; 2 uses
   %i.cm = load i32, ptr %i.ao, align 4, !tbaa !47
   %i.cn = zext i32 %i.cm to i64
   %i.co = icmp ugt i64 %i.cl, %i.cn
@@ -297,7 +296,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i: ; preds = %bb.w, %"
   br i1 %.not.i.i.i.i.i.i.i.7, label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE6appendIPNS_3UseEvEEvT_S7_.exit.i.i, label %.lr.ph.i.i.i.i.i47.i.i, !llvm.loop !0
 
 _ZN4llvm15SmallVectorImplIPNS_5ValueEE6appendIPNS_3UseEvEEvT_S7_.exit.i.i: ; preds = %.lr.ph.i.i.i.i.i47.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i47.i.i, %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i.i.i
-  %i.dx = trunc nsw i64 %16 to i32
+  %i.dx = trunc nsw i64 %gepdiff.i.i to i32
   %i.dy = add i32 %i.cp, %i.dx
   store i32 %i.dy, ptr %i.an, align 8, !tbaa !46
   %i.dz = load i32, ptr %i.ar, align 8, !tbaa !46 ; 2 uses
@@ -371,15 +370,14 @@ bb.ab:                                            ; preds = %bb.aa
   store i8 %i.fd, ptr %15, align 8, !tbaa !189
   %i.fe = load i32, ptr %i.el, align 4
   %i.ff = and i32 %i.fe, 268435455                ; 2 uses
-  %i.fg = zext nneg i32 %i.ff to i64
-  %i.fh = shl nuw nsw i64 %i.fg, 5                ; 3 uses
+  %i.fg = zext nneg i32 %i.ff to i64              ; 2 uses
+  %i.fh = shl nuw nsw i64 %i.fg, 5                ; 2 uses
   %i.fi = sub nsw i64 64, %i.fh
   %i.fj = getelementptr inbounds i8, ptr %i.ek, i64 %i.fi ; 2 uses
-  %gepdiff64.i.i = add nsw i64 %i.fh, -64
-  %17 = ashr exact i64 %gepdiff64.i.i, 5          ; 2 uses
+  %gepdiff64.i.i = add nsw i64 %i.fg, -2          ; 2 uses
   %i.fk = load i32, ptr %i.an, align 8, !tbaa !46 ; 2 uses
   %i.fl = zext i32 %i.fk to i64                   ; 2 uses
-  %i.fm = add nsw i64 %17, %i.fl                  ; 2 uses
+  %i.fm = add nsw i64 %gepdiff64.i.i, %i.fl       ; 2 uses
   %i.fn = load i32, ptr %i.ao, align 4, !tbaa !47
   %i.fo = zext i32 %i.fn to i64
   %i.fp = icmp ugt i64 %i.fm, %i.fo
@@ -464,7 +462,7 @@ _ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i50.i.i: ; preds = %bb.ac,
   br i1 %.not.i.i.i.i.i57.i.i.7, label %_ZN4llvm15SmallVectorImplIPNS_5ValueEE6appendIPNS_3UseEvEEvT_S7_.exit60.i.i, label %.lr.ph.i.i.i.i.i54.i.i, !llvm.loop !0
 
 _ZN4llvm15SmallVectorImplIPNS_5ValueEE6appendIPNS_3UseEvEEvT_S7_.exit60.i.i: ; preds = %.lr.ph.i.i.i.i.i54.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i54.i.i, %_ZN4llvm15SmallVectorImplIPNS_5ValueEE7reserveEm.exit.i50.i.i
-  %i.gy = trunc nsw i64 %17 to i32
+  %i.gy = trunc nsw i64 %gepdiff64.i.i to i32
   %i.gz = add i32 %i.fq, %i.gy
   store i32 %i.gz, ptr %i.an, align 8, !tbaa !46
   %i.ha = load i32, ptr %i.ar, align 8, !tbaa !46 ; 2 uses

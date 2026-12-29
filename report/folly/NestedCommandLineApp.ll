@@ -205,12 +205,11 @@ _ZN5boost10filesystem4pathD2Ev.exit21:            ; preds = %_ZN5boost10filesyst
 bb.j:                                             ; preds = %_ZN5boost10filesystem4pathD2Ev.exit15, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #32
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.al = sext i32 %1 to i64
-  %.idx = shl nsw i64 %i.al, 3                    ; 2 uses
-  %i.am = getelementptr inbounds i8, ptr %2, i64 %.idx
-  %gepdiff.a = add nsw i64 %.idx, -8              ; 4 uses
-  %6 = ashr exact i64 %gepdiff.a, 3               ; 2 uses
-  %i.an = icmp ugt i64 %6, 288230376151711743
+  %i.al = sext i32 %1 to i64                      ; 3 uses
+  %.idx = shl nuw nsw i64 %i.al, 3
+  %i.am = getelementptr inbounds nuw i8, ptr %2, i64 %.idx
+  %gepdiff.a = add nsw i64 %i.al, -1              ; 4 uses
+  %i.an = icmp ugt i64 %gepdiff.a, 288230376151711743
   br i1 %i.an, label %bb.k, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
 
 bb.k:                                             ; preds = %bb.j
@@ -225,14 +224,15 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_ch
   br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i, label %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i
 
 _ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
-  %i.ao = shl nuw nsw i64 %gepdiff.a, 2
-  %i.ap = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ao) #35
+  %i.ao = shl nuw nsw i64 %i.al, 5
+  %6 = add nsw i64 %i.ao, -32
+  %i.ap = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %6) #35
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i unwind label %.thread
 
 _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i: ; preds = %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
   %.pr.i = phi ptr [ null, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i ], [ %i.ap, %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i ] ; 9 uses
   store ptr %.pr.i, ptr %5, align 8, !tbaa !105
-  %i.aq = getelementptr inbounds nuw [32 x i8], ptr %.pr.i, i64 %6
+  %i.aq = getelementptr inbounds nuw [32 x i8], ptr %.pr.i, i64 %gepdiff.a
   %i.ar = getelementptr inbounds nuw i8, ptr %5, i64 16
   store ptr %i.aq, ptr %i.ar, align 8, !tbaa !108
   %i.as = invoke noundef ptr @_ZSt16__do_uninit_copyIPKPKcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET0_T_SC_SB_(ptr noundef nonnull %i.ak, ptr noundef nonnull %i.am, ptr noundef %.pr.i)
@@ -250,7 +250,7 @@ bb.l:                                             ; preds = %_ZNSt12_Vector_base
   br i1 %.not.i.i6.i, label %.body, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %.idx43 = shl nuw nsw i64 %gepdiff.a, 2
+  %.idx43 = shl nuw nsw i64 %gepdiff.a, 5
   call void @_ZdlPvm(ptr noundef nonnull %.pr.i, i64 noundef %.idx43) #34
   br label %.body
 
@@ -287,7 +287,7 @@ _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSa
   br i1 %.not.i.i1.i, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit, label %bb.p
 
 bb.p:                                             ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i
-  %.idx40 = shl nuw nsw i64 %gepdiff.a, 2
+  %.idx40 = shl nuw nsw i64 %gepdiff.a, 5
   call void @_ZdlPvm(ptr noundef nonnull %.pr.i, i64 noundef %.idx40) #34
   br label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
 

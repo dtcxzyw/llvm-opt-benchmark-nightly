@@ -205,11 +205,10 @@ bb.in:                                            ; preds = %bb.il, %bb.im
   %i.act = load ptr, ptr %108, align 8, !tbaa !68 ; 2 uses
   %i.acu = getelementptr inbounds nuw i8, ptr %i.act, i64 8 ; 3 uses
   %i.acv = load i32, ptr %i.yr, align 8, !tbaa !211 ; 2 uses
-  %i.acw = zext i32 %i.acv to i64
-  %.idx = shl nuw nsw i64 %i.acw, 3               ; 2 uses
+  %i.acw = zext i32 %i.acv to i64                 ; 2 uses
+  %.idx = shl nuw nsw i64 %i.acw, 3
   %i.acx = getelementptr inbounds nuw i8, ptr %i.act, i64 %.idx
-  %gepdiff = add nsw i64 %.idx, -8                ; 2 uses
-  %135 = ashr exact i64 %gepdiff, 3               ; 2 uses
+  %gepdiff = add nsw i64 %i.acw, -1               ; 3 uses
   %.not394696 = icmp eq i32 %i.acv, 1
   br i1 %.not394696, label %._crit_edge, label %.lr.ph
 
@@ -327,7 +326,7 @@ bb.ix:                                            ; preds = %bb.iw
   br label %bb.jb
 
 bb.iy:                                            ; preds = %bb.iw
-  %i.aec = call noundef ptr @_ZN4llvm17GetElementPtrInst14getIndexedTypeEPNS_4TypeENS_8ArrayRefIPNS_8ConstantEEE(ptr noundef nonnull %.pre715, ptr nonnull %i.acu, i64 %135) #25
+  %i.aec = call noundef ptr @_ZN4llvm17GetElementPtrInst14getIndexedTypeEPNS_4TypeENS_8ArrayRefIPNS_8ConstantEEE(ptr noundef nonnull %.pre715, ptr nonnull %i.acu, i64 %gepdiff) #25
   %.not398 = icmp eq ptr %i.aec, null
   br i1 %.not398, label %bb.iz, label %bb.ja
 
@@ -347,7 +346,7 @@ bb.ja:                                            ; preds = %bb.iy
   %i.aef = load ptr, ptr %108, align 8, !tbaa !68
   %i.aeg = load ptr, ptr %i.aef, align 8, !tbaa !448
   call void @_ZNSt8optionalIN4llvm13ConstantRangeEEC2ERKS2_(ptr noundef nonnull align 8 dereferenceable(40) %127, ptr noundef nonnull align 8 dereferenceable(40) %114)
-  %i.aeh = call noundef ptr @_ZN4llvm12ConstantExpr16getGetElementPtrEPNS_4TypeEPNS_8ConstantENS_8ArrayRefIS4_EENS_14GEPNoWrapFlagsESt8optionalINS_13ConstantRangeEES2_(ptr noundef nonnull %.pre715, ptr noundef %i.aeg, ptr nonnull %i.acu, i64 %135, i32 %.sroa.0611.2787793, ptr nofree noundef nonnull align 8 dereferenceable(40) %127, ptr noundef null)
+  %i.aeh = call noundef ptr @_ZN4llvm12ConstantExpr16getGetElementPtrEPNS_4TypeEPNS_8ConstantENS_8ArrayRefIS4_EENS_14GEPNoWrapFlagsESt8optionalINS_13ConstantRangeEES2_(ptr noundef nonnull %.pre715, ptr noundef %i.aeg, ptr nonnull %i.acu, i64 %gepdiff, i32 %.sroa.0611.2787793, ptr nofree noundef nonnull align 8 dereferenceable(40) %127, ptr noundef null)
   %i.aei = getelementptr inbounds nuw i8, ptr %1, i64 136
   store ptr %i.aeh, ptr %i.aei, align 8, !tbaa !522
   call void @_ZNSt14_Optional_baseIN4llvm13ConstantRangeELb0ELb0EED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %127) #25

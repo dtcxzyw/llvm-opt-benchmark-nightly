@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %.lr.ph.preheader
   br i1 %.not55, label %_ZNSt14priority_queueISt4pairIS0_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEN4llvm11SmallVectorIS8_Lj3EEESt7greaterIS8_EE3popEv.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.bw = zext i32 %.val2861161 to i64            ; 2 uses
+  %i.bw = zext i32 %.val2861161 to i64            ; 4 uses
   %i.bx = getelementptr inbounds nuw [16 x i8], ptr %.val31, i64 %i.bw ; 3 uses
   %i.by = getelementptr inbounds i8, ptr %i.bx, i64 -16 ; 2 uses
   %.sroa.02.0.copyload.i.i.i = load i64, ptr %i.by, align 8 ; 3 uses
@@ -216,10 +216,7 @@ bb.i:                                             ; preds = %bb.h
   %i.cb = getelementptr inbounds i8, ptr %i.bx, i64 -12
   store i32 %i.ca, ptr %i.cb, align 4, !tbaa !299
   store ptr %i.bt, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !tbaa !301
-  %.idx.i = shl nuw nsw i64 %i.bw, 4
-  %6 = add nsw i64 %.idx.i, -16                   ; 2 uses
-  %7 = lshr exact i64 %6, 4                       ; 2 uses
-  %i.cc = add nsw i64 %7, -1
+  %i.cc = add nsw i64 %i.bw, -2
   %i.cd = lshr i64 %i.cc, 1
   %i.ce = icmp ugt i32 %.val2861161, 3
   br i1 %i.ce, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i
@@ -282,12 +279,12 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt7greaterISt4pairIS3_IjjEPN5clang6format12
 
 ._crit_edge.i.i.i.i:                              ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt7greaterISt4pairIS3_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEEEclIPSB_SF_EEbT_T0_.exit.thread32.i.i.i.i, %bb.i
   %.0.lcssa.i.i.i.i = phi i64 [ 0, %bb.i ], [ %i.db, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt7greaterISt4pairIS3_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEEEclIPSB_SF_EEbT_T0_.exit.thread32.i.i.i.i ] ; 5 uses
-  %i.dj = and i64 %6, 16
+  %i.dj = and i64 %i.bw, 1
   %i.dk = icmp eq i64 %i.dj, 0
-  br i1 %i.dk, label %bb.k, label %bb.l
+  br i1 %i.dk, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %._crit_edge.i.i.i.i
-  %i.dl = add nsw i64 %7, -2
+  %i.dl = add nsw i64 %i.bw, -3
   %i.dm = ashr exact i64 %i.dl, 1
   %i.dn = icmp eq i64 %.0.lcssa.i.i.i.i, %i.dm
   br i1 %i.dn, label %.thread.i, label %bb.l
@@ -365,7 +362,7 @@ _ZN9__gnu_cxx5__ops14_Iter_comp_valISt7greaterISt4pairIS3_IjjEPN5clang6format12_
 
 _ZSt10__pop_heapIPSt4pairIS0_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEN9__gnu_cxx5__ops15_Iter_comp_iterISt7greaterIS8_EEEEvT_SG_SG_RT0_.exit.i.i: ; preds = %_ZN9__gnu_cxx5__ops14_Iter_comp_valISt7greaterISt4pairIS3_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEEEclIPSB_SB_EEbT_RT0_.exit.thread.i.i.i.i.i, %_ZN9__gnu_cxx5__ops14_Iter_comp_valISt7greaterISt4pairIS3_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEEEclIPSB_SB_EEbT_RT0_.exit.i.i.i.i.i, %_ZStltIjjEbRKSt4pairIT_T0_ES5_.exit6.i.i.i.i.i.i.i.i.i, %bb.m, %bb.l
   %.013.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.l ], [ %.0138.i.i.i.i.i, %_ZN9__gnu_cxx5__ops14_Iter_comp_valISt7greaterISt4pairIS3_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEEEclIPSB_SB_EEbT_RT0_.exit.i.i.i.i.i ], [ %.09.i.i.i.i.i, %_ZN9__gnu_cxx5__ops14_Iter_comp_valISt7greaterISt4pairIS3_IjjEPN5clang6format12_GLOBAL__N_123OptimizingLineFormatter9StateNodeEEEEclIPSB_SB_EEbT_RT0_.exit.thread.i.i.i.i.i ], [ %.0138.i.i.i.i.i, %bb.m ], [ %.0138.i.i.i.i.i, %_ZStltIjjEbRKSt4pairIT_T0_ES5_.exit6.i.i.i.i.i.i.i.i.i ]
-  %i.eo = getelementptr inbounds nuw [16 x i8], ptr %.val31, i64 %.013.lcssa.i.i.i.i.i ; 2 uses
+  %i.eo = getelementptr inbounds [16 x i8], ptr %.val31, i64 %.013.lcssa.i.i.i.i.i ; 2 uses
   store i64 %.sroa.02.0.copyload.i.i.i, ptr %i.eo, align 4
   %i.ep = getelementptr inbounds nuw i8, ptr %i.eo, i64 8
   store ptr %.sroa.4.0.copyload.i.i.i, ptr %i.ep, align 8, !tbaa !301

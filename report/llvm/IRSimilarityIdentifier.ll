@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.aj = load ptr, ptr %i.y, align 8, !tbaa !45  ; 2 uses
   %i.ak = load ptr, ptr %.029, align 8, !tbaa !94 ; 3 uses
-  %i.al = zext i32 %.pre33 to i64                 ; 2 uses
+  %i.al = zext i32 %.pre33 to i64                 ; 3 uses
   %.idx = shl nuw nsw i64 %i.al, 3                ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.aj, i64 %.idx
   %i.an = icmp eq i32 %.pre33, 0
@@ -235,25 +235,25 @@ bb.m:                                             ; preds = %bb.l
   tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr noundef nonnull %i.ab, i64 noundef %i.ar, i64 noundef 8) #25
   %.pre.i.i21 = load ptr, ptr %i.y, align 8, !tbaa !45
   %.pre11.i.i = load i32, ptr %i.z, align 8, !tbaa !76 ; 2 uses
-  %.pre14.i.i = zext i32 %.pre11.i.i to i64
+  %.pre14.i.i = zext i32 %.pre11.i.i to i64       ; 2 uses
   %.pre35 = shl nuw nsw i64 %.pre14.i.i, 3
   br label %_ZN4llvm23SmallVectorTemplateBaseIPNS_5ValueELb1EE28reserveForParamAndGetAddressERS2_m.exit.i.i
 
 _ZN4llvm23SmallVectorTemplateBaseIPNS_5ValueELb1EE28reserveForParamAndGetAddressERS2_m.exit.i.i: ; preds = %bb.m, %bb.l
   %.idx.i.i.pre-phi = phi i64 [ %.pre35, %bb.m ], [ %.idx, %bb.l ] ; 2 uses
+  %.pre-phi.i.i = phi i64 [ %.pre14.i.i, %bb.m ], [ %i.al, %bb.l ] ; 2 uses
   %i.as = phi i32 [ %.pre11.i.i, %bb.m ], [ %.pre33, %bb.l ] ; 2 uses
   %i.at = phi ptr [ %.pre.i.i21, %bb.m ], [ %i.aj, %bb.l ] ; 4 uses
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 %.idx.i.i.pre-phi ; 3 uses
   %i.av = getelementptr inbounds i8, ptr %i.au, i64 -8 ; 2 uses
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !97
   store ptr %i.aw, ptr %i.au, align 8, !tbaa !97
-  %gepdiff.i.i = add nsw i64 %.idx.i.i.pre-phi, -8 ; 3 uses
-  %1 = ashr exact i64 %gepdiff.i.i, 3             ; 2 uses
-  %2 = icmp sgt i64 %1, 1
-  br i1 %2, label %bb.n, label %bb.o, !prof !96
+  %gepdiff.i.i = add nsw i64 %.idx.i.i.pre-phi, -8 ; 2 uses
+  %1 = icmp samesign ugt i64 %.pre-phi.i.i, 2
+  br i1 %1, label %bb.n, label %bb.o, !prof !96
 
 bb.n:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPNS_5ValueELb1EE28reserveForParamAndGetAddressERS2_m.exit.i.i
-  %i.ax = sub nsw i64 0, %1
+  %i.ax = sub nsw i64 1, %.pre-phi.i.i
   %i.ay = getelementptr inbounds [8 x i8], ptr %i.au, i64 %i.ax
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.ay, ptr nonnull align 8 %i.at, i64 %gepdiff.i.i, i1 false)
   %.pre12.i.i = load i32, ptr %i.z, align 8, !tbaa !76
@@ -656,11 +656,9 @@ bb.e:                                             ; preds = %_ZN4llvm8dyn_castIN
   %i.af = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !394
   %i.ah = zext i32 %i.ag to i64
-  %.idx.i = shl nuw nsw i64 %i.ah, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -8
-  %5 = ashr exact i64 %gepdiff.i, 3
+  %gepdiff.i = add nsw i64 %i.ah, -1
   %i.ai = tail call noundef ptr @_ZNK4llvm11Instruction9getModuleEv(ptr noundef nonnull align 8 dereferenceable(72) %i.n) #25
-  call void @_ZN4llvm9Intrinsic7getNameB5cxx11EjNS_8ArrayRefIPNS_4TypeEEEPNS_6ModuleEPNS_12FunctionTypeE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %2, i32 noundef %i.y, ptr nonnull %i.ae, i64 %5, ptr noundef %i.ai, ptr noundef nonnull %i.aa) #25
+  call void @_ZN4llvm9Intrinsic7getNameB5cxx11EjNS_8ArrayRefIPNS_4TypeEEEPNS_6ModuleEPNS_12FunctionTypeE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %2, i32 noundef %i.y, ptr nonnull %i.ae, i64 %gepdiff.i, ptr noundef %i.ai, ptr noundef nonnull %i.aa) #25
   %i.aj = call noundef nonnull align 8 dereferenceable(40) ptr @_ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_(ptr noundef nonnull align 8 dereferenceable(40) %i.e, ptr noundef nonnull align 8 dereferenceable(32) %2) #25 ; 0 uses
   %i.ak = load ptr, ptr %2, align 8, !tbaa !149   ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses

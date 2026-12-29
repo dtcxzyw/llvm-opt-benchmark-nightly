@@ -205,11 +205,10 @@ bb.a:
   %i.ab = xor i32 %notmask, -1
   %i.ac = extractelement <2 x double> %i.v, i64 1
   %i.ad = tail call double @llvm.ceil.f64(double %i.ac)
-  %i.ae = fptosi double %i.ad to i32              ; 2 uses
+  %i.ae = fptosi double %i.ad to i32              ; 3 uses
   %i.af = shl nsw i32 %i.ae, 1
-  %i.ag = add nsw i32 %i.af, 3                    ; 2 uses
-  %0 = ashr i32 %i.ag, 1
-  %notmask105 = shl nsw i32 -1, %0
+  %i.ag = add nsw i32 %i.ae, 1
+  %notmask105 = shl nsw i32 -1, %i.ag
   %i.ah = xor i32 %notmask105, -1
   store i32 %i.ah, ptr @max_mvd, align 4, !tbaa !7
   %i.ai = getelementptr inbounds nuw i8, ptr %i.h, i64 15520
@@ -315,10 +314,14 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   store ptr %i.bv, ptr @byte_abs, align 8, !tbaa !206
   store i32 1, ptr %i.bq, align 4, !tbaa !7
   %.not114 = icmp slt i32 %i.ae, 0
-  br i1 %.not114, label %._crit_edge118, label %.lr.ph117
+  br i1 %.not114, label %._crit_edge118, label %.lr.ph117.preheader
 
-.lr.ph117:                                        ; preds = %bb.o, %._crit_edge
-  %.0101115 = phi i32 [ %i.cf, %._crit_edge ], [ 3, %bb.o ] ; 4 uses
+.lr.ph117.preheader:                              ; preds = %bb.o
+  %0 = or disjoint i32 %i.af, 1
+  br label %.lr.ph117
+
+.lr.ph117:                                        ; preds = %.lr.ph117.preheader, %._crit_edge
+  %.0101115 = phi i32 [ %i.cf, %._crit_edge ], [ 3, %.lr.ph117.preheader ] ; 5 uses
   %i.bw = lshr i32 %.0101115, 1                   ; 2 uses
   %.not145 = icmp eq i32 %i.bw, 31
   br i1 %.not145, label %._crit_edge, label %.lr.ph.preheader
@@ -342,8 +345,8 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %i.ce, label %.lr.ph, label %._crit_edge, !llvm.loop !244
 
 ._crit_edge:                                      ; preds = %.lr.ph, %.lr.ph117
-  %i.cf = add nuw nsw i32 %.0101115, 2            ; 2 uses
-  %.not = icmp sgt i32 %i.cf, %i.ag
+  %i.cf = add nuw nsw i32 %.0101115, 2
+  %.not = icmp sgt i32 %.0101115, %0
   br i1 %.not, label %._crit_edge118, label %.lr.ph117, !llvm.loop !245
 
 ._crit_edge118:                                   ; preds = %._crit_edge, %bb.o

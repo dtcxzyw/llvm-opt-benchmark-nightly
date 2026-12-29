@@ -205,18 +205,17 @@ _ZN4llvm23SmallVectorTemplateBaseIiLb1EE28reserveForParamAndGetAddressERim.exit.
   %i.bf = getelementptr inbounds i8, ptr %i.be, i64 -4
   %i.bg = load i32, ptr %i.bf, align 4, !tbaa !160
   store i32 %i.bg, ptr %i.be, align 4, !tbaa !160
-  %i.bh = load i32, ptr %i.b, align 8, !tbaa !544
-  %i.bi = zext i32 %i.bh to i64
+  %i.bh = load i32, ptr %i.b, align 8, !tbaa !544 ; 2 uses
+  %i.bi = zext i32 %i.bh to i64                   ; 2 uses
   %.idx.i.i = shl nuw nsw i64 %i.bi, 2            ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bd, i64 %.idx.i.i ; 2 uses
   %i.bk = getelementptr inbounds i8, ptr %i.bj, i64 -4
-  %gepdiff.i.i = add nsw i64 %.idx.i.i, -4        ; 3 uses
-  %13 = ashr exact i64 %gepdiff.i.i, 2            ; 2 uses
-  %14 = icmp sgt i64 %13, 1
-  br i1 %14, label %bb.o, label %bb.p, !prof !547
+  %gepdiff.i.i = add nsw i64 %.idx.i.i, -4        ; 2 uses
+  %13 = icmp ugt i32 %i.bh, 2
+  br i1 %13, label %bb.o, label %bb.p, !prof !547
 
 bb.o:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseIiLb1EE28reserveForParamAndGetAddressERim.exit.i.i
-  %i.bl = sub nsw i64 0, %13
+  %i.bl = sub nsw i64 1, %i.bi
   %i.bm = getelementptr inbounds [4 x i8], ptr %i.bj, i64 %i.bl
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.bm, ptr nonnull align 4 %i.bd, i64 %gepdiff.i.i, i1 false)
   br label %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i.i

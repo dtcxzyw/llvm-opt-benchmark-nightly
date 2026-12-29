@@ -205,8 +205,8 @@ bb.e:                                             ; preds = %bb.d
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store i32 3, ptr %i.p, align 4, !tbaa !41
   %i.q = load i64, ptr %i.i, align 8, !tbaa !229, !noalias !230 ; 3 uses
-  %.idx = shl nsw i64 %i.q, 2
-  %i.r = getelementptr inbounds i8, ptr %0, i64 %.idx
+  %.idx = shl nuw nsw i64 %i.q, 2
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 %.idx
   switch i64 %i.q, label %._crit_edge.i.i63 [
     i64 0, label %.critedge.i.i65
     i64 1, label %.critedge.i.i65.fold.split

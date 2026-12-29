@@ -205,9 +205,7 @@ bb.t:                                             ; preds = %bb.o
   %i.fr = getelementptr inbounds nuw i8, ptr %.sroa.0264.0339, i64 32
   %i.fs = load i32, ptr %i.fr, align 8, !tbaa !76
   %i.ft = zext i32 %i.fs to i64
-  %.idx = shl nuw nsw i64 %i.ft, 3
-  %i.fu = add nsw i64 %.idx, -8
-  %10 = ashr exact i64 %i.fu, 3
+  %i.fu = add nsw i64 %i.ft, -1
   %i.fv = getelementptr inbounds nuw i8, ptr %i.aw, i64 8
   %i.fw = load ptr, ptr %i.fv, align 8, !tbaa !160
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
@@ -216,7 +214,7 @@ bb.t:                                             ; preds = %bb.o
   %i.fy = getelementptr inbounds nuw i8, ptr %i.aw, i64 48
   %.sroa.029.0.copyload = load ptr, ptr %i.fy, align 8, !tbaa !150
   %i.fz = ptrtoint ptr %.sroa.029.0.copyload to i64
-  call void @_ZN4llvm22VPWidenIntrinsicRecipeC2ERNS_8CallInstEjNS_8ArrayRefIPNS_7VPValueEEEPNS_4TypeERKNS_9VPIRFlagsERKNS_12VPIRMetadataENS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(231) %i.fo, ptr noundef nonnull align 8 dereferenceable(92) %i.aw, i32 noundef %i.ea, ptr %i.fq, i64 %10, ptr noundef %i.fw, ptr noundef nonnull align 1 dereferenceable(3) %7, ptr noundef nonnull align 8 dereferenceable(64) %i.fx, i64 %i.fz)
+  call void @_ZN4llvm22VPWidenIntrinsicRecipeC2ERNS_8CallInstEjNS_8ArrayRefIPNS_7VPValueEEEPNS_4TypeERKNS_9VPIRFlagsERKNS_12VPIRMetadataENS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(231) %i.fo, ptr noundef nonnull align 8 dereferenceable(92) %i.aw, i32 noundef %i.ea, ptr %i.fq, i64 %i.fu, ptr noundef %i.fw, ptr noundef nonnull align 1 dereferenceable(3) %7, ptr noundef nonnull align 8 dereferenceable(64) %i.fx, i64 %i.fz)
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #25
   br label %.thread299
 
@@ -619,14 +617,11 @@ _ZN4llvm5VPlan18createVPBasicBlockERKNS_5TwineEPNS_12VPRecipeBaseE.exit.i.i: ; p
   %i.jg = load ptr, ptr %i.hc, align 8, !tbaa !107 ; 2 uses
   %i.jh = getelementptr inbounds nuw i8, ptr %i.gx, i64 225
   %i.ji = load i8, ptr %i.jh, align 1, !tbaa !188, !range !255, !noundef !256
-  %32 = trunc nuw i8 %i.ji to i1
+  %32 = zext nneg i8 %i.ji to i64
   %i.jj = load ptr, ptr %i.hz, align 8            ; 2 uses
   %i.jk = load i32, ptr %i.hw, align 8
   %i.jl = zext i32 %i.jk to i64
-  %.pn4.idx.i.i.i = select i1 %32, i64 -8, i64 0
-  %.idx.i.i = shl nuw nsw i64 %i.jl, 3
-  %33 = add nsw i64 %.idx.i.i, %.pn4.idx.i.i.i
-  %34 = ashr exact i64 %33, 3                     ; 2 uses
+  %33 = sub nsw i64 %i.jl, %32                    ; 2 uses
   %i.jm = getelementptr inbounds nuw i8, ptr %i.gx, i64 224
   %i.jn = load i8, ptr %i.jm, align 8, !tbaa !187, !range !255, !noundef !256
   %i.jo = getelementptr inbounds nuw i8, ptr %i.gx, i64 152
@@ -673,8 +668,8 @@ _ZN4llvm12VPIRMetadataC2ERKS0_.exit.i.i:          ; preds = %.sink.split.i.i.i.i
   %i.jx = getelementptr inbounds nuw i8, ptr %i.gx, i64 80
   %.sroa.0.0.copyload.i57.i.i = load ptr, ptr %i.jx, align 8, !tbaa !150
   %i.jy = ptrtoint ptr %.sroa.0.0.copyload.i57.i.i to i64
-  %i.jz = call noundef ptr @_ZN4llvm17VPReplicateRecipe17computeScalarTypeEPKNS_11InstructionENS_8ArrayRefIPNS_7VPValueEEE(ptr noundef %i.jg, ptr %i.jj, i64 %34) #25
-  call void @_ZN4llvm17VPSingleDefRecipeC2ENS_12VPRecipeBase10VPRecipeTyENS_8ArrayRefIPNS_7VPValueEEEPNS_4TypeEPNS_5ValueENS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(226) %i.jf, i8 noundef zeroext 10, ptr %i.jj, i64 %34, ptr noundef %i.jz, ptr noundef null, i64 %i.jy)
+  %i.jz = call noundef ptr @_ZN4llvm17VPReplicateRecipe17computeScalarTypeEPKNS_11InstructionENS_8ArrayRefIPNS_7VPValueEEE(ptr noundef %i.jg, ptr %i.jj, i64 %33) #25
+  call void @_ZN4llvm17VPSingleDefRecipeC2ENS_12VPRecipeBase10VPRecipeTyENS_8ArrayRefIPNS_7VPValueEEEPNS_4TypeEPNS_5ValueENS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(226) %i.jf, i8 noundef zeroext 10, ptr %i.jj, i64 %33, ptr noundef %i.jz, ptr noundef null, i64 %i.jy)
   %i.ka = getelementptr inbounds nuw i8, ptr %i.jf, i64 152
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.ka, ptr noundef nonnull align 8 dereferenceable(3) %i.jo, i64 3, i1 false), !tbaa.struct !183
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm19VPRecipeWithIRFlagsE, i64 16), ptr %i.jf, align 8, !tbaa !159
@@ -1077,14 +1072,11 @@ _ZN4llvm17VPlanPatternMatch5matchINS_7VPValueENS0_17header_mask_matchEEEbPT_RKT0
   %i.lo = call noalias noundef nonnull dereferenceable(232) ptr @_Znwm(i64 noundef 232) #26 ; 14 uses
   %i.lp = load ptr, ptr %i.jl, align 8, !tbaa !107 ; 2 uses
   %i.lq = load i8, ptr %i.ji, align 1, !tbaa !188, !range !255, !noundef !256
-  %110 = trunc nuw i8 %i.lq to i1
+  %110 = zext nneg i8 %i.lq to i64
   %i.lr = load ptr, ptr %i.it, align 8            ; 2 uses
   %i.ls = load i32, ptr %i.iv, align 8
   %i.lt = zext i32 %i.ls to i64
-  %.pn4.idx.i257.i = select i1 %110, i64 -8, i64 0
-  %.idx645.i = shl nuw nsw i64 %i.lt, 3
-  %111 = add nsw i64 %.idx645.i, %.pn4.idx.i257.i
-  %112 = ashr exact i64 %111, 3                   ; 2 uses
+  %111 = sub nsw i64 %i.lt, %110                  ; 2 uses
   %i.lu = getelementptr inbounds nuw i8, ptr %.sroa.081.0143, i64 208
   %i.lv = load i8, ptr %i.lu, align 8, !tbaa !187, !range !255, !noundef !256
   %i.lw = getelementptr inbounds nuw i8, ptr %.sroa.081.0143, i64 136
@@ -1131,8 +1123,8 @@ _ZN4llvm12VPIRMetadataC2ERKS0_.exit:              ; preds = %.critedge243.i, %.s
   %i.mf = getelementptr inbounds nuw i8, ptr %.sroa.081.0143, i64 64
   %.sroa.0.0.copyload.i.i13 = load ptr, ptr %i.mf, align 8, !tbaa !150
   %i.mg = ptrtoint ptr %.sroa.0.0.copyload.i.i13 to i64
-  %i.mh = call noundef ptr @_ZN4llvm17VPReplicateRecipe17computeScalarTypeEPKNS_11InstructionENS_8ArrayRefIPNS_7VPValueEEE(ptr noundef %i.lp, ptr %i.lr, i64 %112) #25
-  call void @_ZN4llvm17VPSingleDefRecipeC2ENS_12VPRecipeBase10VPRecipeTyENS_8ArrayRefIPNS_7VPValueEEEPNS_4TypeEPNS_5ValueENS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(226) %i.lo, i8 noundef zeroext 10, ptr %i.lr, i64 %112, ptr noundef %i.mh, ptr noundef null, i64 %i.mg)
+  %i.mh = call noundef ptr @_ZN4llvm17VPReplicateRecipe17computeScalarTypeEPKNS_11InstructionENS_8ArrayRefIPNS_7VPValueEEE(ptr noundef %i.lp, ptr %i.lr, i64 %111) #25
+  call void @_ZN4llvm17VPSingleDefRecipeC2ENS_12VPRecipeBase10VPRecipeTyENS_8ArrayRefIPNS_7VPValueEEEPNS_4TypeEPNS_5ValueENS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(226) %i.lo, i8 noundef zeroext 10, ptr %i.lr, i64 %111, ptr noundef %i.mh, ptr noundef null, i64 %i.mg)
   %i.mi = getelementptr inbounds nuw i8, ptr %i.lo, i64 152
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.mi, ptr noundef nonnull align 8 dereferenceable(3) %i.lw, i64 3, i1 false), !tbaa.struct !183
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm19VPRecipeWithIRFlagsE, i64 16), ptr %i.lo, align 8, !tbaa !159
@@ -1535,13 +1527,11 @@ bb.ac:                                            ; preds = %bb.y
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dv, i64 8
   %i.dy = load i32, ptr %i.l, align 8, !tbaa !76
   %i.dz = zext i32 %i.dy to i64
-  %.idx.i = shl nuw nsw i64 %i.dz, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -8
-  %6 = ashr exact i64 %gepdiff.i, 3
+  %gepdiff.i = add nsw i64 %i.dz, -1
   %i.ea = getelementptr inbounds nuw i8, ptr %0, i64 153
   %i.eb = load i8, ptr %i.ea, align 1, !tbaa !155
   %i.ec = zext i8 %i.eb to i32
-  %i.ed = call noundef ptr @_ZN4llvm15simplifyGEPInstEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS3_EENS_14GEPNoWrapFlagsERKNS_13SimplifyQueryE(ptr noundef %i.du, ptr noundef %i.dw, ptr nonnull %i.dx, i64 %6, i32 %i.ec, ptr noundef nonnull align 8 dereferenceable(59) %i.bd) #25
+  %i.ed = call noundef ptr @_ZN4llvm15simplifyGEPInstEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS3_EENS_14GEPNoWrapFlagsERKNS_13SimplifyQueryE(ptr noundef %i.du, ptr noundef %i.dw, ptr nonnull %i.dx, i64 %gepdiff.i, i32 %i.ec, ptr noundef nonnull align 8 dereferenceable(59) %i.bd) #25
   br label %"_ZZL16tryToFoldLiveInsRN4llvm17VPSingleDefRecipeENS_8ArrayRefIPNS_7VPValueEEERKNS_10DataLayoutEENK3$_0clEv.exit"
 
 bb.ad:                                            ; preds = %bb.y, %bb.y
@@ -1944,9 +1934,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -2095,22 +2085,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !279
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !194
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm17VPReplicateRecipeES3_ET0_T_S5_S4_.exit
 
 bb.l:                                             ; preds = %bb.j

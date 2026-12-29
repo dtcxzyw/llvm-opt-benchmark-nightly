@@ -202,12 +202,12 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZSt9push_heapIPPN4
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN12_GLOBAL__N_119PriorityInlineOrderINS_12SizePriorityEE3popEv(ptr noundef nonnull align 8 dereferenceable(224) %0) unnamed_addr #3 align 2 {
 bb.a:
-  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 8 uses
+  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %2 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_val", align 8 ; 10 uses
-  %4 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
+  %4 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 11 uses
   %5 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 12 uses
   %6 = alloca %"class.std::function.180", align 8 ; 10 uses
   %7 = alloca %"class.std::function.180", align 8 ; 9 uses
@@ -216,11 +216,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   %i.f = load i32, ptr %i.e, align 8, !tbaa !43   ; 3 uses
   %i.g = zext i32 %i.f to i64                     ; 2 uses
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 6 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %6, i8 0, i64 32, i1 false)
@@ -247,58 +247,53 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i: ; preds = %bb.a
 .thread.i:                                        ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   %i.t = getelementptr inbounds nuw i8, ptr %6, i64 16
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
+  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
 
 bb.b:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   %.not.i.i.not.i.i.i = icmp eq ptr %i.q, null
-  br i1 %.not.i.i.not.i.i.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i
+  br i1 %.not.i.i.not.i.i.i, label %_ZNSt14_Function_baseD2Ev.exit.i.i, label %bb.c
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i: ; preds = %bb.b, %.thread.i
+_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %bb.b, %.thread.i
   %9 = phi ptr [ %i.t, %.thread.i ], [ %i.m, %bb.b ]
-  %10 = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
-  %11 = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
+  %i.u = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
+  %10 = getelementptr inbounds nuw i8, ptr %5, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 24, i1 false)
-  store ptr %10, ptr %11, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i: ; preds = %bb.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
-  %12 = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
-  store ptr %i.p, ptr %12, align 8, !tbaa !95
-  %13 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, i64 16, i1 false), !tbaa.struct !96
-  store ptr %i.q, ptr %13, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
-  %.not.i.i.not.i.i47.i = phi i1 [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %i.u = phi ptr [ %9, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.m, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %14 = phi ptr [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.q, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %15 = phi ptr [ %11, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %12, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
+  store ptr %i.u, ptr %10, align 8, !tbaa !95
   %i.v = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !89
   %i.x = load ptr, ptr %i.d, align 8, !tbaa !89
   store ptr %i.x, ptr %i.v, align 8, !tbaa !89
-  %16 = add nuw nsw i64 %i.g, 2305843009213693951
-  %17 = and i64 %16, 2305843009213693951
-  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i47.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i, label %bb.c
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
-bb.c:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i
-  %i.z = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %18 = call noundef zeroext i1 %14(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 2) #21, !inline_history !218 ; 0 uses
-  %i.ab = load ptr, ptr %15, align 8, !tbaa !95
-  store ptr %i.ab, ptr %i.z, align 8, !tbaa !95
-  %19 = load ptr, ptr %i.y, align 8, !tbaa !25
-  store ptr %19, ptr %i.aa, align 8, !tbaa !25
+bb.c:                                             ; preds = %bb.b
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
+  %11 = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store ptr %i.p, ptr %11, align 8, !tbaa !95
+  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, i64 16, i1 false), !tbaa.struct !96
+  store ptr %i.q, ptr %i.z, align 8, !tbaa !25
+  %i.aa = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %4)
+  %12 = load ptr, ptr %i.aa, align 8, !tbaa !89
+  %i.ab = load ptr, ptr %i.d, align 8, !tbaa !89
+  store ptr %i.ab, ptr %i.aa, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, i8 0, i64 32, i1 false)
+  %13 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %14 = call noundef zeroext i1 %i.q(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 2) #21, !inline_history !218 ; 0 uses
+  %15 = load <2 x ptr>, ptr %i.z, align 8, !tbaa !49
+  store <2 x ptr> %15, ptr %13, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i: ; preds = %bb.c, %_ZNSt14_Function_baseD2Ev.exit.i.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %17, ptr noundef %i.w, ptr nofree noundef nonnull align 8 dereferenceable(32) %4)
+  %16 = phi ptr [ %i.y, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.z, %bb.c ]
+  %17 = phi ptr [ %i.w, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %12, %bb.c ]
+  %18 = phi ptr [ %9, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.m, %bb.c ]
+  %19 = add nsw i64 %i.g, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %19, ptr noundef %17, ptr nofree noundef nonnull align 8 dereferenceable(32) %4)
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.ad, null
@@ -310,7 +305,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i: ; preds = %bb.d, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  %i.af = load ptr, ptr %i.y, align 8, !tbaa !25  ; 2 uses
+  %i.af = load ptr, ptr %16, align 8, !tbaa !25   ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.af, null
   br i1 %.not.i.i.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, label %bb.e
 
@@ -320,7 +315,7 @@ bb.e:                                             ; preds = %_ZSt10__pop_heapIPP
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i: ; preds = %bb.e, %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #21
-  %.pre.i = load ptr, ptr %i.u, align 8, !tbaa !25
+  %.pre.i = load ptr, ptr %18, align 8, !tbaa !25
   br label %_ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
 
 _ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
@@ -519,10 +514,10 @@ bb.m:                                             ; preds = %_ZSt9push_heapIPPN4
   br label %_ZNSt14_Function_baseD2Ev.exit9.i
 
 _ZNSt14_Function_baseD2Ev.exit9.i:                ; preds = %bb.m, %_ZSt9push_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
-  %i.dq = load ptr, ptr %i.c, align 8, !tbaa !27  ; 3 uses
+  %i.dq = load ptr, ptr %i.c, align 8, !tbaa !27  ; 4 uses
   %i.dr = load i32, ptr %i.e, align 8, !tbaa !43  ; 3 uses
   %i.ds = zext i32 %i.dr to i64                   ; 2 uses
-  %i.dt = getelementptr inbounds nuw [8 x i8], ptr %i.dq, i64 %i.ds
+  %i.dt = getelementptr inbounds nuw [8 x i8], ptr %i.dq, i64 %i.ds ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %8, i8 0, i64 32, i1 false)
   %i.du = load ptr, ptr %i.j, align 8, !tbaa !25  ; 2 uses
   %.not.i.i.not.i10.i = icmp eq ptr %i.du, null
@@ -543,47 +538,45 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i: ; preds = %_ZN
 
 .thread51.i:                                      ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
 
 bb.n:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %.not.i.i.not.i.i12.i = icmp eq ptr %i.dx, null
-  br i1 %.not.i.i.not.i.i12.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  br i1 %.not.i.i.not.i.i12.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, label %_ZNSt14_Function_baseD2Ev.exit.i14.i
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i: ; preds = %bb.n, %.thread51.i
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.n, %.thread51.i
   %20 = phi ptr [ null, %.thread51.i ], [ %i.dw, %bb.n ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 24, i1 false)
   store ptr %20, ptr %i.at, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
+  %21 = getelementptr inbounds i8, ptr %i.dt, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %1)
+  %22 = load ptr, ptr %21, align 8, !tbaa !89
+  %23 = load ptr, ptr %i.dq, align 8, !tbaa !89
+  store ptr %23, ptr %21, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.n
+_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %bb.n
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.as, i8 0, i64 16, i1 false), !tbaa !49
   store ptr %i.dw, ptr %i.at, align 8, !tbaa !95
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull align 8 dereferenceable(32) %8, i64 16, i1 false), !tbaa.struct !96
   store ptr %i.dx, ptr %i.au, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
-
-_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
-  %.not.i.i.not.i.i1253.i = phi i1 [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
-  %21 = phi ptr [ %i.dx, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
   %i.ea = getelementptr inbounds i8, ptr %i.dt, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   %i.eb = load ptr, ptr %i.ea, align 8, !tbaa !89
   %i.ec = load ptr, ptr %i.dq, align 8, !tbaa !89
   store ptr %i.ec, ptr %i.ea, align 8, !tbaa !89
-  %22 = add nuw nsw i64 %i.ds, 2305843009213693951
-  %23 = and i64 %22, 2305843009213693951
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i1253.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i, label %24
-
-24:                                               ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  %25 = call noundef zeroext i1 %21(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !218 ; 0 uses
-  %26 = load <2 x ptr>, ptr %i.au, align 8, !tbaa !49
-  store <2 x ptr> %26, ptr %i.av, align 8, !tbaa !49
+  %24 = call noundef zeroext i1 %i.dx(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !218 ; 0 uses
+  %25 = load <2 x ptr>, ptr %i.au, align 8, !tbaa !49
+  store <2 x ptr> %25, ptr %i.av, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %24, %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.dq, i64 noundef 0, i64 noundef %23, ptr noundef %i.eb, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  %26 = phi ptr [ %22, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ %i.eb, %_ZNSt14_Function_baseD2Ev.exit.i14.i ]
+  %27 = add nsw i64 %i.ds, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.dq, i64 noundef 0, i64 noundef %27, ptr noundef %26, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
   %i.ed = load ptr, ptr %i.av, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i17.i = icmp eq ptr %i.ed, null
   br i1 %.not.i.i.i.i17.i, label %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i18.i, label %bb.o
@@ -986,13 +979,13 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZSt9push_heapIPPN4
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN12_GLOBAL__N_119PriorityInlineOrderINS_12CostPriorityEE3popEv(ptr noundef nonnull align 8 dereferenceable(224) %0) unnamed_addr #3 align 2 {
 bb.a:
-  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 8 uses
+  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %2 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_val", align 8 ; 10 uses
   %4 = alloca %"class.llvm::InlineCost", align 8  ; 9 uses
-  %5 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
+  %5 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 11 uses
   %6 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 12 uses
   %7 = alloca %"class.std::function.180", align 8 ; 10 uses
   %8 = alloca %"class.std::function.180", align 8 ; 9 uses
@@ -1001,11 +994,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   %i.f = load i32, ptr %i.e, align 8, !tbaa !43   ; 3 uses
   %i.g = zext i32 %i.f to i64                     ; 2 uses
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 6 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 32, i1 false)
@@ -1032,58 +1025,53 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i: ; preds = %bb.a
 .thread.i:                                        ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %i.t = getelementptr inbounds nuw i8, ptr %7, i64 16
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
+  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
 
 bb.b:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %.not.i.i.not.i.i.i = icmp eq ptr %i.q, null
-  br i1 %.not.i.i.not.i.i.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i
+  br i1 %.not.i.i.not.i.i.i, label %_ZNSt14_Function_baseD2Ev.exit.i.i, label %bb.c
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i: ; preds = %bb.b, %.thread.i
+_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %bb.b, %.thread.i
   %10 = phi ptr [ %i.t, %.thread.i ], [ %i.m, %bb.b ]
-  %11 = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
-  %12 = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
+  %i.u = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
+  %11 = getelementptr inbounds nuw i8, ptr %6, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %6, i8 0, i64 24, i1 false)
-  store ptr %11, ptr %12, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i: ; preds = %bb.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
-  %13 = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
-  store ptr %i.p, ptr %13, align 8, !tbaa !95
-  %14 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(32) %7, i64 16, i1 false), !tbaa.struct !96
-  store ptr %i.q, ptr %14, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
-  %.not.i.i.not.i.i49.i = phi i1 [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %i.u = phi ptr [ %10, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.m, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %15 = phi ptr [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.q, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %16 = phi ptr [ %12, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %13, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
+  store ptr %i.u, ptr %11, align 8, !tbaa !95
   %i.v = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !89
   %i.x = load ptr, ptr %i.d, align 8, !tbaa !89
   store ptr %i.x, ptr %i.v, align 8, !tbaa !89
-  %17 = add nuw nsw i64 %i.g, 2305843009213693951
-  %18 = and i64 %17, 2305843009213693951
-  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i49.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i, label %bb.c
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
-bb.c:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %19 = call noundef zeroext i1 %15(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, i32 noundef 2) #21, !inline_history !277 ; 0 uses
-  %i.ab = load ptr, ptr %16, align 8, !tbaa !95
-  store ptr %i.ab, ptr %i.z, align 8, !tbaa !95
-  %20 = load ptr, ptr %i.y, align 8, !tbaa !25
-  store ptr %20, ptr %i.aa, align 8, !tbaa !25
+bb.c:                                             ; preds = %bb.b
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
+  %12 = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store ptr %i.p, ptr %12, align 8, !tbaa !95
+  %i.z = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(32) %7, i64 16, i1 false), !tbaa.struct !96
+  store ptr %i.q, ptr %i.z, align 8, !tbaa !25
+  %i.aa = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %5)
+  %13 = load ptr, ptr %i.aa, align 8, !tbaa !89
+  %i.ab = load ptr, ptr %i.d, align 8, !tbaa !89
+  store ptr %i.ab, ptr %i.aa, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 32, i1 false)
+  %14 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %15 = call noundef zeroext i1 %i.q(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, i32 noundef 2) #21, !inline_history !277 ; 0 uses
+  %16 = load <2 x ptr>, ptr %i.z, align 8, !tbaa !49
+  store <2 x ptr> %16, ptr %14, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i: ; preds = %bb.c, %_ZNSt14_Function_baseD2Ev.exit.i.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %18, ptr noundef %i.w, ptr nofree noundef nonnull align 8 dereferenceable(32) %5)
+  %17 = phi ptr [ %i.y, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.z, %bb.c ]
+  %18 = phi ptr [ %i.w, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %13, %bb.c ]
+  %19 = phi ptr [ %10, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.m, %bb.c ]
+  %20 = add nsw i64 %i.g, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %20, ptr noundef %18, ptr nofree noundef nonnull align 8 dereferenceable(32) %5)
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.ad, null
@@ -1095,7 +1083,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i: ; preds = %bb.d, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
-  %i.af = load ptr, ptr %i.y, align 8, !tbaa !25  ; 2 uses
+  %i.af = load ptr, ptr %17, align 8, !tbaa !25   ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.af, null
   br i1 %.not.i.i.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, label %bb.e
 
@@ -1105,7 +1093,7 @@ bb.e:                                             ; preds = %_ZSt10__pop_heapIPP
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i: ; preds = %bb.e, %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #21
-  %.pre.i = load ptr, ptr %i.u, align 8, !tbaa !25
+  %.pre.i = load ptr, ptr %19, align 8, !tbaa !25
   br label %_ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
 
 _ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
@@ -1353,10 +1341,10 @@ bb.r:                                             ; preds = %_ZSt9push_heapIPPN4
   br label %_ZNSt14_Function_baseD2Ev.exit9.i
 
 _ZNSt14_Function_baseD2Ev.exit9.i:                ; preds = %bb.r, %_ZSt9push_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
-  %i.ek = load ptr, ptr %i.c, align 8, !tbaa !27  ; 3 uses
+  %i.ek = load ptr, ptr %i.c, align 8, !tbaa !27  ; 4 uses
   %i.el = load i32, ptr %i.e, align 8, !tbaa !43  ; 3 uses
   %i.em = zext i32 %i.el to i64                   ; 2 uses
-  %i.en = getelementptr inbounds nuw [8 x i8], ptr %i.ek, i64 %i.em
+  %i.en = getelementptr inbounds nuw [8 x i8], ptr %i.ek, i64 %i.em ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %9, i8 0, i64 32, i1 false)
   %i.eo = load ptr, ptr %i.j, align 8, !tbaa !25  ; 2 uses
   %.not.i.i.not.i10.i = icmp eq ptr %i.eo, null
@@ -1377,47 +1365,45 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i: ; preds = %_ZN
 
 .thread53.i:                                      ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
 
 bb.s:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %.not.i.i.not.i.i12.i = icmp eq ptr %i.er, null
-  br i1 %.not.i.i.not.i.i12.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  br i1 %.not.i.i.not.i.i12.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, label %_ZNSt14_Function_baseD2Ev.exit.i14.i
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i: ; preds = %bb.s, %.thread53.i
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.s, %.thread53.i
   %21 = phi ptr [ null, %.thread53.i ], [ %i.eq, %bb.s ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 24, i1 false)
   store ptr %21, ptr %i.ba, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
+  %22 = getelementptr inbounds i8, ptr %i.en, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %1)
+  %23 = load ptr, ptr %22, align 8, !tbaa !89
+  %24 = load ptr, ptr %i.ek, align 8, !tbaa !89
+  store ptr %24, ptr %22, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.s
+_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %bb.s
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.az, i8 0, i64 16, i1 false), !tbaa !49
   store ptr %i.eq, ptr %i.ba, align 8, !tbaa !95
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull align 8 dereferenceable(32) %9, i64 16, i1 false), !tbaa.struct !96
   store ptr %i.er, ptr %i.bb, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
-
-_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
-  %.not.i.i.not.i.i1255.i = phi i1 [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
-  %22 = phi ptr [ %i.er, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
   %i.eu = getelementptr inbounds i8, ptr %i.en, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !89
   %i.ew = load ptr, ptr %i.ek, align 8, !tbaa !89
   store ptr %i.ew, ptr %i.eu, align 8, !tbaa !89
-  %23 = add nuw nsw i64 %i.em, 2305843009213693951
-  %24 = and i64 %23, 2305843009213693951
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i1255.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i, label %25
-
-25:                                               ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  %26 = call noundef zeroext i1 %22(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !277 ; 0 uses
-  %27 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !49
-  store <2 x ptr> %27, ptr %i.bc, align 8, !tbaa !49
+  %25 = call noundef zeroext i1 %i.er(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !277 ; 0 uses
+  %26 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !49
+  store <2 x ptr> %26, ptr %i.bc, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %25, %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.ek, i64 noundef 0, i64 noundef %24, ptr noundef %i.ev, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  %27 = phi ptr [ %23, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ %i.ev, %_ZNSt14_Function_baseD2Ev.exit.i14.i ]
+  %28 = add nsw i64 %i.em, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.ek, i64 noundef 0, i64 noundef %28, ptr noundef %27, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
   %i.ex = load ptr, ptr %i.bc, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i17.i = icmp eq ptr %i.ex, null
   br i1 %.not.i.i.i.i17.i, label %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i18.i, label %bb.t
@@ -1820,7 +1806,7 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZSt9push_heapIPPN4
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN12_GLOBAL__N_119PriorityInlineOrderINS_19CostBenefitPriorityEE3popEv(ptr noundef nonnull align 8 dereferenceable(224) %0) unnamed_addr #3 align 2 {
 bb.a:
-  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 8 uses
+  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %2 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
@@ -1828,7 +1814,7 @@ bb.a:
   %4 = alloca %"class.(anonymous namespace)::CostBenefitPriority", align 8 ; 9 uses
   %5 = alloca %"class.(anonymous namespace)::CostBenefitPriority", align 8 ; 9 uses
   %6 = alloca %"class.(anonymous namespace)::CostBenefitPriority", align 8 ; 9 uses
-  %7 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
+  %7 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 11 uses
   %8 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 12 uses
   %9 = alloca %"class.std::function.180", align 8 ; 10 uses
   %10 = alloca %"class.std::function.180", align 8 ; 9 uses
@@ -1837,11 +1823,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %10)
   call void @llvm.lifetime.start.p0(ptr nonnull %11)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   %i.f = load i32, ptr %i.e, align 8, !tbaa !43   ; 3 uses
   %i.g = zext i32 %i.f to i64                     ; 2 uses
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 6 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %9, i8 0, i64 32, i1 false)
@@ -1868,58 +1854,53 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i: ; preds = %bb.a
 .thread.i:                                        ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #21
   %i.t = getelementptr inbounds nuw i8, ptr %9, i64 16
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
+  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
 
 bb.b:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #21
   %.not.i.i.not.i.i.i = icmp eq ptr %i.q, null
-  br i1 %.not.i.i.not.i.i.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i
+  br i1 %.not.i.i.not.i.i.i, label %_ZNSt14_Function_baseD2Ev.exit.i.i, label %bb.c
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i: ; preds = %bb.b, %.thread.i
+_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %bb.b, %.thread.i
   %12 = phi ptr [ %i.t, %.thread.i ], [ %i.m, %bb.b ]
-  %13 = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
-  %14 = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 2 uses
+  %i.u = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
+  %13 = getelementptr inbounds nuw i8, ptr %8, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %8, i8 0, i64 24, i1 false)
-  store ptr %13, ptr %14, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i: ; preds = %bb.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
-  %15 = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 2 uses
-  store ptr %i.p, ptr %15, align 8, !tbaa !95
-  %16 = getelementptr inbounds nuw i8, ptr %8, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, ptr noundef nonnull align 8 dereferenceable(32) %9, i64 16, i1 false), !tbaa.struct !96
-  store ptr %i.q, ptr %16, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
-  %.not.i.i.not.i.i53.i = phi i1 [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %i.u = phi ptr [ %12, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.m, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %17 = phi ptr [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.q, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %18 = phi ptr [ %14, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %15, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
+  store ptr %i.u, ptr %13, align 8, !tbaa !95
   %i.v = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !89
   %i.x = load ptr, ptr %i.d, align 8, !tbaa !89
   store ptr %i.x, ptr %i.v, align 8, !tbaa !89
-  %19 = add nuw nsw i64 %i.g, 2305843009213693951
-  %20 = and i64 %19, 2305843009213693951
-  %i.y = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %8, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i53.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i, label %bb.c
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
-bb.c:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i
-  %i.z = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %i.aa = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %21 = call noundef zeroext i1 %17(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %8, i32 noundef 2) #21, !inline_history !395 ; 0 uses
-  %i.ab = load ptr, ptr %18, align 8, !tbaa !95
-  store ptr %i.ab, ptr %i.z, align 8, !tbaa !95
-  %22 = load ptr, ptr %i.y, align 8, !tbaa !25
-  store ptr %22, ptr %i.aa, align 8, !tbaa !25
+bb.c:                                             ; preds = %bb.b
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
+  %14 = getelementptr inbounds nuw i8, ptr %8, i64 24
+  store ptr %i.p, ptr %14, align 8, !tbaa !95
+  %i.z = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, ptr noundef nonnull align 8 dereferenceable(32) %9, i64 16, i1 false), !tbaa.struct !96
+  store ptr %i.q, ptr %i.z, align 8, !tbaa !25
+  %i.aa = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %7)
+  %15 = load ptr, ptr %i.aa, align 8, !tbaa !89
+  %i.ab = load ptr, ptr %i.d, align 8, !tbaa !89
+  store ptr %i.ab, ptr %i.aa, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 32, i1 false)
+  %16 = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %17 = call noundef zeroext i1 %i.q(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %8, i32 noundef 2) #21, !inline_history !395 ; 0 uses
+  %18 = load <2 x ptr>, ptr %i.z, align 8, !tbaa !49
+  store <2 x ptr> %18, ptr %16, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i: ; preds = %bb.c, %_ZNSt14_Function_baseD2Ev.exit.i.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %20, ptr noundef %i.w, ptr nofree noundef nonnull align 8 dereferenceable(32) %7)
+  %19 = phi ptr [ %i.y, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.z, %bb.c ]
+  %20 = phi ptr [ %i.w, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %15, %bb.c ]
+  %21 = phi ptr [ %12, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.m, %bb.c ]
+  %22 = add nsw i64 %i.g, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %22, ptr noundef %20, ptr nofree noundef nonnull align 8 dereferenceable(32) %7)
   %i.ac = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.ad, null
@@ -1931,7 +1912,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i: ; preds = %bb.d, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
-  %i.af = load ptr, ptr %i.y, align 8, !tbaa !25  ; 2 uses
+  %i.af = load ptr, ptr %19, align 8, !tbaa !25   ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.af, null
   br i1 %.not.i.i.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, label %bb.e
 
@@ -1941,7 +1922,7 @@ bb.e:                                             ; preds = %_ZSt10__pop_heapIPP
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i: ; preds = %bb.e, %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #21
-  %.pre.i = load ptr, ptr %i.u, align 8, !tbaa !25
+  %.pre.i = load ptr, ptr %21, align 8, !tbaa !25
   br label %_ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
 
 _ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
@@ -2344,10 +2325,10 @@ bb.al:                                            ; preds = %_ZSt9push_heapIPPN4
   br label %_ZNSt14_Function_baseD2Ev.exit9.i
 
 _ZNSt14_Function_baseD2Ev.exit9.i:                ; preds = %bb.al, %_ZSt9push_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
-  %i.gk = load ptr, ptr %i.c, align 8, !tbaa !27  ; 3 uses
+  %i.gk = load ptr, ptr %i.c, align 8, !tbaa !27  ; 4 uses
   %i.gl = load i32, ptr %i.e, align 8, !tbaa !43  ; 3 uses
   %i.gm = zext i32 %i.gl to i64                   ; 2 uses
-  %i.gn = getelementptr inbounds nuw [8 x i8], ptr %i.gk, i64 %i.gm
+  %i.gn = getelementptr inbounds nuw [8 x i8], ptr %i.gk, i64 %i.gm ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %11, i8 0, i64 32, i1 false)
   %i.go = load ptr, ptr %i.j, align 8, !tbaa !25  ; 2 uses
   %.not.i.i.not.i10.i = icmp eq ptr %i.go, null
@@ -2368,47 +2349,45 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i: ; preds = %_ZN
 
 .thread57.i:                                      ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
 
 bb.am:                                            ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %.not.i.i.not.i.i12.i = icmp eq ptr %i.gr, null
-  br i1 %.not.i.i.not.i.i12.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  br i1 %.not.i.i.not.i.i12.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, label %_ZNSt14_Function_baseD2Ev.exit.i14.i
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i: ; preds = %bb.am, %.thread57.i
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.am, %.thread57.i
   %23 = phi ptr [ null, %.thread57.i ], [ %i.gq, %bb.am ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 24, i1 false)
   store ptr %23, ptr %i.bk, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
+  %24 = getelementptr inbounds i8, ptr %i.gn, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %1)
+  %25 = load ptr, ptr %24, align 8, !tbaa !89
+  %26 = load ptr, ptr %i.gk, align 8, !tbaa !89
+  store ptr %26, ptr %24, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.am
+_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %bb.am
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bj, i8 0, i64 16, i1 false), !tbaa !49
   store ptr %i.gq, ptr %i.bk, align 8, !tbaa !95
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull align 8 dereferenceable(32) %11, i64 16, i1 false), !tbaa.struct !96
   store ptr %i.gr, ptr %i.bl, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
-
-_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
-  %.not.i.i.not.i.i1259.i = phi i1 [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
-  %24 = phi ptr [ %i.gr, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
   %i.gu = getelementptr inbounds i8, ptr %i.gn, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   %i.gv = load ptr, ptr %i.gu, align 8, !tbaa !89
   %i.gw = load ptr, ptr %i.gk, align 8, !tbaa !89
   store ptr %i.gw, ptr %i.gu, align 8, !tbaa !89
-  %25 = add nuw nsw i64 %i.gm, 2305843009213693951
-  %26 = and i64 %25, 2305843009213693951
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i1259.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i, label %27
-
-27:                                               ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  %28 = call noundef zeroext i1 %24(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !395 ; 0 uses
-  %29 = load <2 x ptr>, ptr %i.bl, align 8, !tbaa !49
-  store <2 x ptr> %29, ptr %i.bm, align 8, !tbaa !49
+  %27 = call noundef zeroext i1 %i.gr(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !395 ; 0 uses
+  %28 = load <2 x ptr>, ptr %i.bl, align 8, !tbaa !49
+  store <2 x ptr> %28, ptr %i.bm, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %27, %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.gk, i64 noundef 0, i64 noundef %26, ptr noundef %i.gv, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  %29 = phi ptr [ %25, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ %i.gv, %_ZNSt14_Function_baseD2Ev.exit.i14.i ]
+  %30 = add nsw i64 %i.gm, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.gk, i64 noundef 0, i64 noundef %30, ptr noundef %29, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
   %i.gx = load ptr, ptr %i.bm, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i17.i = icmp eq ptr %i.gx, null
   br i1 %.not.i.i.i.i17.i, label %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i18.i, label %bb.an
@@ -2811,13 +2790,13 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZSt9push_heapIPPN4
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN12_GLOBAL__N_119PriorityInlineOrderINS_10MLPriorityEE3popEv(ptr noundef nonnull align 8 dereferenceable(224) %0) unnamed_addr #3 align 2 {
 bb.a:
-  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 8 uses
+  %1 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %2 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_val", align 8 ; 10 uses
   %4 = alloca %"class.llvm::InlineCost", align 8  ; 9 uses
-  %5 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 10 uses
+  %5 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 11 uses
   %6 = alloca %"struct.__gnu_cxx::__ops::_Iter_comp_iter", align 8 ; 12 uses
   %7 = alloca %"class.std::function.180", align 8 ; 10 uses
   %8 = alloca %"class.std::function.180", align 8 ; 9 uses
@@ -2826,11 +2805,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !27   ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   %i.f = load i32, ptr %i.e, align 8, !tbaa !43   ; 3 uses
   %i.g = zext i32 %i.f to i64                     ; 2 uses
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.g ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 6 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 32, i1 false)
@@ -2857,58 +2836,53 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i: ; preds = %bb.a
 .thread.i:                                        ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %i.t = getelementptr inbounds nuw i8, ptr %7, i64 16
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
+  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
 
 bb.b:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %.not.i.i.not.i.i.i = icmp eq ptr %i.q, null
-  br i1 %.not.i.i.not.i.i.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i
+  br i1 %.not.i.i.not.i.i.i, label %_ZNSt14_Function_baseD2Ev.exit.i.i, label %bb.c
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i: ; preds = %bb.b, %.thread.i
+_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %bb.b, %.thread.i
   %10 = phi ptr [ %i.t, %.thread.i ], [ %i.m, %bb.b ]
-  %11 = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
-  %12 = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
+  %i.u = phi ptr [ null, %.thread.i ], [ %i.p, %bb.b ]
+  %11 = getelementptr inbounds nuw i8, ptr %6, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %6, i8 0, i64 24, i1 false)
-  store ptr %11, ptr %12, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i: ; preds = %bb.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
-  %13 = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
-  store ptr %i.p, ptr %13, align 8, !tbaa !95
-  %14 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(32) %7, i64 16, i1 false), !tbaa.struct !96
-  store ptr %i.q, ptr %14, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i.i
-
-_ZNSt14_Function_baseD2Ev.exit.i.i:               ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i
-  %.not.i.i.not.i.i49.i = phi i1 [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %i.u = phi ptr [ %10, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.m, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %15 = phi ptr [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %i.q, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
-  %16 = phi ptr [ %12, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i.i ], [ %13, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i.i ]
+  store ptr %i.u, ptr %11, align 8, !tbaa !95
   %i.v = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !89
   %i.x = load ptr, ptr %i.d, align 8, !tbaa !89
   store ptr %i.x, ptr %i.v, align 8, !tbaa !89
-  %17 = add nuw nsw i64 %i.g, 2305843009213693951
-  %18 = and i64 %17, 2305843009213693951
-  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i49.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i, label %bb.c
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
-bb.c:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %19 = call noundef zeroext i1 %15(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, i32 noundef 2) #21, !inline_history !452 ; 0 uses
-  %i.ab = load ptr, ptr %16, align 8, !tbaa !95
-  store ptr %i.ab, ptr %i.z, align 8, !tbaa !95
-  %20 = load ptr, ptr %i.y, align 8, !tbaa !25
-  store ptr %20, ptr %i.aa, align 8, !tbaa !25
+bb.c:                                             ; preds = %bb.b
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !49
+  %12 = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store ptr %i.p, ptr %12, align 8, !tbaa !95
+  %i.z = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(32) %7, i64 16, i1 false), !tbaa.struct !96
+  store ptr %i.q, ptr %i.z, align 8, !tbaa !25
+  %i.aa = getelementptr inbounds i8, ptr %i.h, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %5)
+  %13 = load ptr, ptr %i.aa, align 8, !tbaa !89
+  %i.ab = load ptr, ptr %i.d, align 8, !tbaa !89
+  store ptr %i.ab, ptr %i.aa, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 32, i1 false)
+  %14 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %15 = call noundef zeroext i1 %i.q(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, i32 noundef 2) #21, !inline_history !452 ; 0 uses
+  %16 = load <2 x ptr>, ptr %i.z, align 8, !tbaa !49
+  store <2 x ptr> %16, ptr %14, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i: ; preds = %bb.c, %_ZNSt14_Function_baseD2Ev.exit.i.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %18, ptr noundef %i.w, ptr nofree noundef nonnull align 8 dereferenceable(32) %5)
+  %17 = phi ptr [ %i.y, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.z, %bb.c ]
+  %18 = phi ptr [ %i.w, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %13, %bb.c ]
+  %19 = phi ptr [ %10, %_ZNSt14_Function_baseD2Ev.exit.i.i ], [ %i.m, %bb.c ]
+  %20 = add nsw i64 %i.g, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.d, i64 noundef 0, i64 noundef %20, ptr noundef %18, ptr nofree noundef nonnull align 8 dereferenceable(32) %5)
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.ad, null
@@ -2920,7 +2894,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i: ; preds = %bb.d, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
-  %i.af = load ptr, ptr %i.y, align 8, !tbaa !25  ; 2 uses
+  %i.af = load ptr, ptr %17, align 8, !tbaa !25   ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.af, null
   br i1 %.not.i.i.i.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, label %bb.e
 
@@ -2930,7 +2904,7 @@ bb.e:                                             ; preds = %_ZSt10__pop_heapIPP
 
 _ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i: ; preds = %bb.e, %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #21
-  %.pre.i = load ptr, ptr %i.u, align 8, !tbaa !25
+  %.pre.i = load ptr, ptr %19, align 8, !tbaa !25
   br label %_ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
 
 _ZSt8pop_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEED2Ev.exit.i.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit.i
@@ -3178,10 +3152,10 @@ bb.r:                                             ; preds = %_ZSt9push_heapIPPN4
   br label %_ZNSt14_Function_baseD2Ev.exit9.i
 
 _ZNSt14_Function_baseD2Ev.exit9.i:                ; preds = %bb.r, %_ZSt9push_heapIPPN4llvm8CallBaseESt8functionIFbPKS1_S6_EEEvT_S9_T0_.exit.i
-  %i.ek = load ptr, ptr %i.c, align 8, !tbaa !27  ; 3 uses
+  %i.ek = load ptr, ptr %i.c, align 8, !tbaa !27  ; 4 uses
   %i.el = load i32, ptr %i.e, align 8, !tbaa !43  ; 3 uses
   %i.em = zext i32 %i.el to i64                   ; 2 uses
-  %i.en = getelementptr inbounds nuw [8 x i8], ptr %i.ek, i64 %i.em
+  %i.en = getelementptr inbounds nuw [8 x i8], ptr %i.ek, i64 %i.em ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %9, i8 0, i64 32, i1 false)
   %i.eo = load ptr, ptr %i.j, align 8, !tbaa !25  ; 2 uses
   %.not.i.i.not.i10.i = icmp eq ptr %i.eo, null
@@ -3202,47 +3176,45 @@ _ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i: ; preds = %_ZN
 
 .thread53.i:                                      ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.thread.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
-  br label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
 
 bb.s:                                             ; preds = %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2ERKS5_.exit11.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %.not.i.i.not.i.i12.i = icmp eq ptr %i.er, null
-  br i1 %.not.i.i.not.i.i12.i, label %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  br i1 %.not.i.i.not.i.i12.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, label %_ZNSt14_Function_baseD2Ev.exit.i14.i
 
-_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i: ; preds = %bb.s, %.thread53.i
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.s, %.thread53.i
   %21 = phi ptr [ null, %.thread53.i ], [ %i.eq, %bb.s ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 24, i1 false)
   store ptr %21, ptr %i.ba, align 8, !tbaa !95
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
+  %22 = getelementptr inbounds i8, ptr %i.en, i64 -8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %1)
+  %23 = load ptr, ptr %22, align 8, !tbaa !89
+  %24 = load ptr, ptr %i.ek, align 8, !tbaa !89
+  store ptr %24, ptr %22, align 8, !tbaa !89
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
+  br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i: ; preds = %bb.s
+_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %bb.s
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.az, i8 0, i64 16, i1 false), !tbaa !49
   store ptr %i.eq, ptr %i.ba, align 8, !tbaa !95
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull align 8 dereferenceable(32) %9, i64 16, i1 false), !tbaa.struct !96
   store ptr %i.er, ptr %i.bb, align 8, !tbaa !25
-  br label %_ZNSt14_Function_baseD2Ev.exit.i14.i
-
-_ZNSt14_Function_baseD2Ev.exit.i14.i:             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i
-  %.not.i.i.not.i.i1255.i = phi i1 [ false, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ true, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
-  %22 = phi ptr [ %i.er, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ null, %_ZNSt8functionIFbPKN4llvm8CallBaseES3_EEC2EOS5_.exit.thread.i21.i ]
   %i.eu = getelementptr inbounds i8, ptr %i.en, i64 -8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !89
   %i.ew = load ptr, ptr %i.ek, align 8, !tbaa !89
   store ptr %i.ew, ptr %i.eu, align 8, !tbaa !89
-  %23 = add nuw nsw i64 %i.em, 2305843009213693951
-  %24 = and i64 %23, 2305843009213693951
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
-  br i1 %.not.i.i.not.i.i1255.i, label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i, label %25
-
-25:                                               ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  %26 = call noundef zeroext i1 %22(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !452 ; 0 uses
-  %27 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !49
-  store <2 x ptr> %27, ptr %i.bc, align 8, !tbaa !49
+  %25 = call noundef zeroext i1 %i.er(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 2) #21, !inline_history !452 ; 0 uses
+  %26 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !49
+  store <2 x ptr> %26, ptr %i.bc, align 8, !tbaa !49
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i
 
-_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %25, %_ZNSt14_Function_baseD2Ev.exit.i14.i
-  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.ek, i64 noundef 0, i64 noundef %24, ptr noundef %i.ev, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
+_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ERKS9_.exit.i.i16.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i14.i, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i
+  %27 = phi ptr [ %23, %_ZN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKN4llvm8CallBaseES6_EEEC2ES8_.exit.i13.i ], [ %i.ev, %_ZNSt14_Function_baseD2Ev.exit.i14.i ]
+  %28 = add nsw i64 %i.em, -1
+  call void @_ZSt13__adjust_heapIPPN4llvm8CallBaseElS2_N9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_T0_SE_T1_T2_(ptr noundef nonnull %i.ek, i64 noundef 0, i64 noundef %28, ptr noundef %27, ptr nofree noundef nonnull align 8 dereferenceable(32) %1)
   %i.ex = load ptr, ptr %i.bc, align 8, !tbaa !25 ; 2 uses
   %.not.i.i.i.i17.i = icmp eq ptr %i.ex, null
   br i1 %.not.i.i.i.i17.i, label %_ZSt10__pop_heapIPPN4llvm8CallBaseEN9__gnu_cxx5__ops15_Iter_comp_iterISt8functionIFbPKS1_S9_EEEEEvT_SD_SD_RT0_.exit.i18.i, label %bb.t

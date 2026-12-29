@@ -204,13 +204,11 @@ bb.a:
   %i.a = load ptr, ptr %1, align 8, !tbaa !107    ; 2 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !90   ; 2 uses
   %narrow.i = tail call i32 @llvm.smax.i32(i32 %i.b, i32 0)
-  %spec.select.i = zext nneg i32 %narrow.i to i64
-  %8 = shl nuw nsw i64 %spec.select.i, 32         ; 2 uses
-  %sext = add nsw i64 %8, -4294967296
-  %9 = ashr exact i64 %sext, 32                   ; 2 uses
+  %spec.select.i = zext nneg i32 %narrow.i to i64 ; 2 uses
+  %sext = add nsw i64 %spec.select.i, -1          ; 2 uses
   %narrow.i10 = tail call i32 @llvm.smax.i32(i32 %i.b, i32 1)
   %spec.select.i11 = zext nneg i32 %narrow.i10 to i64 ; 2 uses
-  %i.c = icmp ult i64 %9, %spec.select.i11
+  %i.c = icmp ult i64 %sext, %spec.select.i11
   br i1 %i.c, label %_ZNK2cv8MatShapeixEm.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -248,15 +246,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
 
 _ZNK2cv8MatShapeixEm.exit:                        ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
-  %i.k = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %9
+  %i.k = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %sext
   %i.l = load i32, ptr %i.k, align 4, !tbaa !94
   %i.m = icmp sgt i32 %i.l, 0
   br i1 %i.m, label %bb.e, label %bb.i
 
 bb.e:                                             ; preds = %_ZNK2cv8MatShapeixEm.exit
-  %sext8 = add nsw i64 %8, -8589934592
-  %10 = ashr exact i64 %sext8, 32                 ; 2 uses
-  %i.n = icmp ult i64 %10, %spec.select.i11
+  %sext8 = add nsw i64 %spec.select.i, -2         ; 2 uses
+  %i.n = icmp ult i64 %sext8, %spec.select.i11
   br i1 %i.n, label %_ZNK2cv8MatShapeixEm.exit17, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -289,7 +286,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i15: ; preds = %b
   br label %common.resume
 
 _ZNK2cv8MatShapeixEm.exit17:                      ; preds = %bb.e
-  %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %10
+  %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %sext8
   %i.v = load i32, ptr %i.u, align 4, !tbaa !94
   %i.w = icmp sgt i32 %i.v, 0
   br i1 %i.w, label %bb.n, label %bb.i

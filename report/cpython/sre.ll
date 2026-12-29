@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %bb.b
 
 bb.o:                                             ; preds = %bb.n
   %i.ad = load i32, ptr %i.f, align 4, !tbaa !11
-  %i.ae = zext i32 %i.ad to i64                   ; 2 uses
+  %i.ae = zext i32 %i.ad to i64                   ; 3 uses
   %i.af = ptrtoint ptr %i.f to i64
   %i.ag = sub i64 %i.c, %i.af
   %i.ah = ashr exact i64 %i.ag, 2
@@ -258,16 +258,16 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %bb.v
   %i.at = zext i32 %i.as to i64                   ; 5 uses
-  %gepdiff.a = add nsw i64 %.idx, -24             ; 2 uses
-  %3 = ashr exact i64 %gepdiff.a, 2
-  %i.au = icmp ult i64 %3, %i.at
+  %gepdiff.a = add nsw i64 %i.ae, -6
+  %i.au = icmp ult i64 %gepdiff.a, %i.at
   br i1 %i.au, label %.thread418, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   %i.av = getelementptr i8, ptr %.0281454, i64 28
   %.idx395 = shl nuw nsw i64 %i.at, 2             ; 2 uses
   %i.aw = getelementptr i8, ptr %i.av, i64 %.idx395 ; 2 uses
-  %gepdiff396 = sub nsw i64 %gepdiff.a, %.idx395
+  %3 = add nsw i64 %.idx, -24
+  %gepdiff396 = sub nsw i64 %3, %.idx395
   %i.ax = ashr exact i64 %gepdiff396, 2
   %i.ay = icmp ult i64 %i.ax, %i.at
   br i1 %i.ay, label %.thread418, label %.preheader

@@ -205,18 +205,19 @@ bb.a:
   store i64 %i.c, ptr %0, align 8, !tbaa !70
   store ptr null, ptr %i.b, align 8, !tbaa !70
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !50   ; 2 uses
-  %2 = zext i32 %i.e to i64
-  %.idx = shl nuw nsw i64 %2, 3
-  %gepdiff = add nsw i64 %.idx, -8
-  %3 = ashr exact i64 %gepdiff, 3                 ; 2 uses
-  %4 = icmp sgt i64 %3, 0
-  br i1 %4, label %.lr.ph.i.i.i.i.i.i, label %_ZSt4moveIPSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS3_EES7_ET0_T_S9_S8_.exit.i
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !50   ; 3 uses
+  %2 = icmp ugt i32 %i.e, 1
+  br i1 %2, label %.lr.ph.i.i.i.i.i.i.preheader, label %_ZSt4moveIPSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS3_EES7_ET0_T_S9_S8_.exit.i
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %bb.a, %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i.a = phi i64 [ %5, %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i ], [ %3, %bb.a ] ; 2 uses
-  %.0811.i.i.i.i.i.i = phi ptr [ %i.f, %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i ], [ %i.b, %bb.a ] ; 3 uses
+.lr.ph.i.i.i.i.i.i.preheader:                     ; preds = %bb.a
+  %3 = zext i32 %i.e to i64
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.preheader, %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i
+  %.012.i.i.i.i.i.i.a = phi i64 [ %.012.i.i.i.i.i.i, %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i ], [ %3, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
+  %.0811.i.i.i.i.i.i = phi ptr [ %i.f, %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i ], [ %i.b, %.lr.ph.i.i.i.i.i.i.preheader ] ; 3 uses
   %i.f = getelementptr i8, ptr %.0811.i.i.i.i.i.i, i64 8 ; 3 uses
+  %.012.i.i.i.i.i.i = add nsw i64 %.012.i.i.i.i.i.i.a, -1
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !70
   store ptr null, ptr %i.f, align 8, !tbaa !70
   %i.h = load ptr, ptr %.0811.i.i.i.i.i.i, align 8, !tbaa !70 ; 3 uses
@@ -232,9 +233,8 @@ _ZNKSt14default_deleteIN4llvm2gi16PredicateMatcherEEclEPS2_.exit.i.i.i.i.i.i.i.i
   br label %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i
 
 _ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN4llvm2gi16PredicateMatcherEEclEPS2_.exit.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i
-  %5 = add nsw i64 %.012.i.i.i.i.i.i.a, -1
-  %6 = icmp sgt i64 %.012.i.i.i.i.i.i.a, 1
-  br i1 %6, label %.lr.ph.i.i.i.i.i.i, label %_ZSt4moveIPSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS3_EES7_ET0_T_S9_S8_.exit.loopexit.i, !llvm.loop !632
+  %4 = icmp samesign ugt i64 %.012.i.i.i.i.i.i.a, 2
+  br i1 %4, label %.lr.ph.i.i.i.i.i.i, label %_ZSt4moveIPSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS3_EES7_ET0_T_S9_S8_.exit.loopexit.i, !llvm.loop !632
 
 _ZSt4moveIPSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS3_EES7_ET0_T_S9_S8_.exit.loopexit.i: ; preds = %_ZNSt10unique_ptrIN4llvm2gi16PredicateMatcherESt14default_deleteIS2_EEaSEOS5_.exit.i.i.i.i.i.i
   %.pre.i = load i32, ptr %i.d, align 8, !tbaa !50
@@ -637,9 +637,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 11 uses
+  %.086 = phi i64 [ %i.f, %bb.d ], [ %.086.be, %.backedge ] ; 12 uses
   %.082 = phi i64 [ %i.i, %bb.d ], [ %.082.be, %.backedge ] ; 18 uses
-  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 22 uses
+  %.058 = phi ptr [ %0, %bb.d ], [ %.058.be, %.backedge ] ; 23 uses
   %i.ag = sub nsw i64 %.086, %.082                ; 10 uses
   %i.ah = icmp slt i64 %.082, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -788,22 +788,20 @@ bb.h:                                             ; preds = %._crit_edge111
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.058, i64 %.086 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !58
   %.idx = shl nuw nsw i64 %.086, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.086, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !62
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.058, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.058, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIPPN4llvm2gi7MatcherES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -1206,9 +1204,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.sroa.041.0 = phi ptr [ %0, %bb.d ], [ %.sroa.041.0.be, %.backedge ] ; 22 uses
+  %.sroa.041.0 = phi ptr [ %0, %bb.d ], [ %.sroa.041.0.be, %.backedge ] ; 23 uses
   %.084 = phi i64 [ %i.i, %bb.d ], [ %.084.be, %.backedge ] ; 18 uses
-  %.0 = phi i64 [ %i.f, %bb.d ], [ %.0.be, %.backedge ] ; 11 uses
+  %.0 = phi i64 [ %i.f, %bb.d ], [ %.0.be, %.backedge ] ; 12 uses
   %i.ag = sub nsw i64 %.0, %.084                  ; 10 uses
   %i.ah = icmp slt i64 %.084, %i.ag
   br i1 %i.ah, label %bb.f, label %bb.i
@@ -1357,22 +1355,20 @@ bb.h:                                             ; preds = %._crit_edge100
 
 bb.i:                                             ; preds = %bb.e
   %i.cd = icmp eq i64 %i.ag, 1
-  %i.ce = getelementptr [8 x i8], ptr %.sroa.041.0, i64 %.0 ; 8 uses
+  %i.ce = getelementptr [8 x i8], ptr %.sroa.041.0, i64 %.0 ; 7 uses
   br i1 %i.cd, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.cf = getelementptr inbounds i8, ptr %i.ce, i64 -8 ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !58
   %.idx = shl nuw nsw i64 %.0, 3
-  %i.ch = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.ch, 3                    ; 2 uses
-  %i.ci = icmp sgt i64 %3, 1
+  %i.ch = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ci = icmp sgt i64 %.0, 2
   br i1 %i.ci, label %bb.k, label %bb.l, !prof !62
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.ce, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.sroa.041.0, i64 %i.ch, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.041.0, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.sroa.041.0, i64 %i.ch, i1 false)
   br label %_ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPPN4llvm2gi7MatcherESt6vectorIS5_SaIS5_EEEESA_ET0_T_SC_SB_.exit
 
 bb.l:                                             ; preds = %bb.j

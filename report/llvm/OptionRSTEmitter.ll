@@ -204,18 +204,18 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit129: ; preds = %_Z
   br i1 %i.pl, label %bb.by, label %bb.ce
 
 bb.by:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit129
-  %i.pm = zext i32 %i.pk to i64
+  %i.pm = zext i32 %i.pk to i64                   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #13
   %i.pn = load ptr, ptr %11, align 8, !tbaa !88   ; 7 uses
   %.idx = shl nuw nsw i64 %i.pm, 4                ; 2 uses
-  %i.po = add nsw i64 %.idx, -16                  ; 3 uses
+  %i.po = add nsw i64 %.idx, -16                  ; 2 uses
   %i.pp = getelementptr inbounds nuw i8, ptr %i.pn, i64 %i.po ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !97)
   store ptr %i.dn, ptr %15, align 8, !tbaa !80, !alias.scope !97
   store i64 0, ptr %i.do, align 8, !tbaa !73, !alias.scope !97
   store i8 0, ptr %i.dn, align 8, !tbaa !43, !alias.scope !97
-  %18 = lshr exact i64 %i.po, 2
-  %i.pq = add nsw i64 %18, -4                     ; 2 uses
+  %18 = shl nuw nsw i64 %i.pm, 2
+  %i.pq = add nsw i64 %18, -8                     ; 2 uses
   %i.pr = add nsw i64 %.idx, -32                  ; 2 uses
   %i.ps = lshr exact i64 %i.pr, 4
   %i.pt = add nuw nsw i64 %i.ps, 1

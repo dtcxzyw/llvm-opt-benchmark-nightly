@@ -43,8 +43,8 @@ bb.a:
   %.025 = phi ptr [ %2, %.lr.ph.preheader ], [ %i.y, %.lr.ph ] ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv
   %i.c = load i8, ptr %i.b, align 1, !tbaa !9
-  %i.d = zext i8 %i.c to i32
-  %i.e = shl nuw nsw i32 %i.d, 7                  ; 2 uses
+  %i.d = zext i8 %i.c to i32                      ; 2 uses
+  %i.e = shl nuw nsw i32 %i.d, 7
   %i.f = load i16, ptr %.025, align 2, !tbaa !11
   %i.g = zext i16 %i.f to i32
   %i.h = sub nsw i32 %i.g, %i.e                   ; 2 uses
@@ -60,9 +60,9 @@ bb.a:
   %i.r = getelementptr inbounds nuw [2 x i8], ptr %5, i64 %i.q
   %i.s = load i16, ptr %i.r, align 2, !tbaa !11
   %i.t = zext i16 %i.s to i32
-  %i.u = add nuw nsw i32 %i.e, %i.t
-  %6 = add nsw i32 %i.u, %i.p
-  %7 = ashr i32 %6, 7
+  %i.u = add nsw i32 %i.p, %i.t
+  %6 = ashr i32 %i.u, 7
+  %7 = add nsw i32 %6, %i.d
   %i.v = tail call i32 @llvm.smax.i32(i32 %7, i32 0)
   %.0.i23 = tail call i32 @llvm.umin.i32(i32 %i.v, i32 255)
   %.0.i = trunc nuw i32 %.0.i23 to i8

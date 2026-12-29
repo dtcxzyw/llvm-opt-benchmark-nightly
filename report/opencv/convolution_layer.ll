@@ -204,12 +204,10 @@ bb.e:                                             ; preds = %bb.a
   %spec.select.i = zext nneg i32 %narrow.i to i64
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 20
   %i.q = load i32, ptr %i.p, align 4
-  %9 = shl nuw nsw i64 %spec.select.i, 32
-  %sext = add nsw i64 %9, -8589934592
-  %10 = ashr exact i64 %sext, 32                  ; 2 uses
+  %sext = add nsw i64 %spec.select.i, -2          ; 2 uses
   %narrow.i18 = tail call i32 @llvm.smax.i32(i32 %i.o, i32 1)
   %spec.select.i19 = zext nneg i32 %narrow.i18 to i64
-  %i.r = icmp ult i64 %10, %spec.select.i19
+  %i.r = icmp ult i64 %sext, %spec.select.i19
   br i1 %i.r, label %_ZNK2cv8MatShapeixEm.exit23, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -243,7 +241,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i21: ; preds = %b
 
 _ZNK2cv8MatShapeixEm.exit23:                      ; preds = %bb.e
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.y, i64 %10
+  %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.y, i64 %sext
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !25
   %i.ab = tail call noundef nonnull align 4 dereferenceable(4) ptr @_ZNK2cv8MatShape4backEv(ptr noundef nonnull align 4 dereferenceable(52) %2)
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !25

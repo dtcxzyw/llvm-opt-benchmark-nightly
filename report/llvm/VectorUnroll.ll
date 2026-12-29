@@ -205,7 +205,7 @@ bb.ad:                                            ; preds = %_ZN12_GLOBAL__N_112
   %.sroa.speculated.i = call i64 @llvm.smin.i64(i64 %i.gn, i64 %.042.i) ; 5 uses
   %i.go = load ptr, ptr %10, align 8, !tbaa !21, !noalias !1013 ; 2 uses
   %i.gp = load i32, ptr %i.eb, align 8, !tbaa !22, !noalias !1013 ; 4 uses
-  %i.gq = zext i32 %i.gp to i64                   ; 2 uses
+  %i.gq = zext i32 %i.gp to i64                   ; 3 uses
   %.idx.i87 = shl nuw nsw i64 %i.gq, 3            ; 2 uses
   %i.gr = getelementptr inbounds nuw i8, ptr %i.go, i64 %.idx.i87
   %i.gs = icmp eq i32 %i.gp, 0
@@ -236,25 +236,25 @@ bb.ai:                                            ; preds = %bb.ah
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %10, ptr noundef nonnull %i.ea, i64 noundef %i.gw, i64 noundef 8) #17, !noalias !1013
   %.pre.i.i.i = load ptr, ptr %10, align 8, !tbaa !21, !noalias !1013
   %.pre11.i.i.i = load i32, ptr %i.eb, align 8, !tbaa !22, !noalias !1013 ; 2 uses
-  %.pre14.i.i.i = zext i32 %.pre11.i.i.i to i64
+  %.pre14.i.i.i = zext i32 %.pre11.i.i.i to i64   ; 2 uses
   %.pre49.i = shl nuw nsw i64 %.pre14.i.i.i, 3
   br label %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE28reserveForParamAndGetAddressERlm.exit.i.i.i
 
 _ZN4llvm23SmallVectorTemplateBaseIlLb1EE28reserveForParamAndGetAddressERlm.exit.i.i.i: ; preds = %bb.ai, %bb.ah
   %.idx.i.i.pre-phi.i = phi i64 [ %.pre49.i, %bb.ai ], [ %.idx.i87, %bb.ah ] ; 2 uses
+  %.pre-phi.i.i.i = phi i64 [ %.pre14.i.i.i, %bb.ai ], [ %i.gq, %bb.ah ] ; 2 uses
   %i.gx = phi i32 [ %.pre11.i.i.i, %bb.ai ], [ %i.gp, %bb.ah ] ; 2 uses
   %i.gy = phi ptr [ %.pre.i.i.i, %bb.ai ], [ %i.go, %bb.ah ] ; 4 uses
   %i.gz = getelementptr inbounds nuw i8, ptr %i.gy, i64 %.idx.i.i.pre-phi.i ; 3 uses
   %i.ha = getelementptr inbounds i8, ptr %i.gz, i64 -8 ; 2 uses
   %i.hb = load i64, ptr %i.ha, align 8, !tbaa !25, !noalias !1013
   store i64 %i.hb, ptr %i.gz, align 8, !tbaa !25, !noalias !1013
-  %gepdiff.i.i.i = add nsw i64 %.idx.i.i.pre-phi.i, -8 ; 3 uses
-  %37 = ashr exact i64 %gepdiff.i.i.i, 3          ; 2 uses
-  %38 = icmp sgt i64 %37, 1
-  br i1 %38, label %bb.aj, label %bb.ak, !prof !112
+  %gepdiff.i.i.i = add nsw i64 %.idx.i.i.pre-phi.i, -8 ; 2 uses
+  %37 = icmp samesign ugt i64 %.pre-phi.i.i.i, 2
+  br i1 %37, label %bb.aj, label %bb.ak, !prof !112
 
 bb.aj:                                            ; preds = %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE28reserveForParamAndGetAddressERlm.exit.i.i.i
-  %i.hc = sub nsw i64 0, %37
+  %i.hc = sub nsw i64 1, %.pre-phi.i.i.i
   %i.hd = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %i.hc
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.hd, ptr nonnull align 8 %i.gy, i64 %gepdiff.i.i.i, i1 false), !noalias !1013
   %.pre12.i.i.i = load i32, ptr %i.eb, align 8, !tbaa !22, !noalias !1013
@@ -290,7 +290,7 @@ bb.am:                                            ; preds = %_ZN4llvm15SmallVect
   br i1 %.not11.i, label %.critedge.preheader.loopexit.i, label %.lr.ph.i86, !llvm.loop !995
 
 .lr.ph44.i:                                       ; preds = %.critedge.preheader.i, %_ZN4llvm15SmallVectorImplIlE6insertEPlOl.exit.i
-  %i.hm = phi i64 [ %i.ih, %_ZN4llvm15SmallVectorImplIlE6insertEPlOl.exit.i ], [ %i.gk, %.critedge.preheader.i ] ; 2 uses
+  %i.hm = phi i64 [ %i.ih, %_ZN4llvm15SmallVectorImplIlE6insertEPlOl.exit.i ], [ %i.gk, %.critedge.preheader.i ] ; 3 uses
   %i.hn = phi i32 [ %i.ig, %_ZN4llvm15SmallVectorImplIlE6insertEPlOl.exit.i ], [ %i.gj, %.critedge.preheader.i ] ; 3 uses
   %i.ho = load ptr, ptr %10, align 8, !tbaa !21, !noalias !1013 ; 2 uses
   %.idx39.i = shl nuw nsw i64 %i.hm, 3            ; 2 uses
@@ -324,25 +324,25 @@ bb.ar:                                            ; preds = %bb.aq
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %10, ptr noundef nonnull %i.ea, i64 noundef %i.hu, i64 noundef 8) #17, !noalias !1013
   %.pre.i.i14.i = load ptr, ptr %10, align 8, !tbaa !21, !noalias !1013
   %.pre11.i.i15.i = load i32, ptr %i.eb, align 8, !tbaa !22, !noalias !1013 ; 2 uses
-  %.pre14.i.i16.i = zext i32 %.pre11.i.i15.i to i64
+  %.pre14.i.i16.i = zext i32 %.pre11.i.i15.i to i64 ; 2 uses
   %.pre48.i = shl nuw nsw i64 %.pre14.i.i16.i, 3
   br label %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE28reserveForParamAndGetAddressERlm.exit.i.i17.i
 
 _ZN4llvm23SmallVectorTemplateBaseIlLb1EE28reserveForParamAndGetAddressERlm.exit.i.i17.i: ; preds = %bb.ar, %bb.aq
   %.idx.i.i19.pre-phi.i = phi i64 [ %.pre48.i, %bb.ar ], [ %.idx39.i, %bb.aq ] ; 2 uses
+  %.pre-phi.i.i18.i = phi i64 [ %.pre14.i.i16.i, %bb.ar ], [ %i.hm, %bb.aq ] ; 2 uses
   %i.hv = phi i32 [ %.pre11.i.i15.i, %bb.ar ], [ %i.hn, %bb.aq ] ; 2 uses
   %i.hw = phi ptr [ %.pre.i.i14.i, %bb.ar ], [ %i.ho, %bb.aq ] ; 4 uses
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 %.idx.i.i19.pre-phi.i ; 3 uses
   %i.hy = getelementptr inbounds i8, ptr %i.hx, i64 -8 ; 2 uses
   %i.hz = load i64, ptr %i.hy, align 8, !tbaa !25, !noalias !1013
   store i64 %i.hz, ptr %i.hx, align 8, !tbaa !25, !noalias !1013
-  %gepdiff.i.i21.i = add nsw i64 %.idx.i.i19.pre-phi.i, -8 ; 3 uses
-  %39 = ashr exact i64 %gepdiff.i.i21.i, 3        ; 2 uses
-  %40 = icmp sgt i64 %39, 1
-  br i1 %40, label %bb.as, label %bb.at, !prof !112
+  %gepdiff.i.i21.i = add nsw i64 %.idx.i.i19.pre-phi.i, -8 ; 2 uses
+  %38 = icmp samesign ugt i64 %.pre-phi.i.i18.i, 2
+  br i1 %38, label %bb.as, label %bb.at, !prof !112
 
 bb.as:                                            ; preds = %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE28reserveForParamAndGetAddressERlm.exit.i.i17.i
-  %i.ia = sub nsw i64 0, %39
+  %i.ia = sub nsw i64 1, %.pre-phi.i.i18.i
   %i.ib = getelementptr inbounds [8 x i8], ptr %i.hx, i64 %i.ia
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.ib, ptr nonnull align 8 %i.hw, i64 %gepdiff.i.i21.i, i1 false), !noalias !1013
   %.pre12.i.i24.i = load i32, ptr %i.eb, align 8, !tbaa !22, !noalias !1013

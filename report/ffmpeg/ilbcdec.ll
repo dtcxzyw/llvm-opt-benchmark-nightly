@@ -205,12 +205,9 @@ bb.g:                                             ; preds = %bb.e
   %i.fr = zext nneg i16 %3 to i64
   %i.fs = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %i.fr
   store i64 0, ptr %i.fs, align 2
-  %5 = shl nsw i32 %i.e, 16
-  %sext63 = add nsw i32 %5, -524288
-  %6 = ashr exact i32 %sext63, 16
-  %i.ft = sext i32 %6 to i64
+  %i.ft = sext i32 %i.e to i64
   %i.fu = getelementptr [2 x i8], ptr %1, i64 %i.ft
-  %i.fv = getelementptr i8, ptr %i.fu, i64 14     ; 2 uses
+  %i.fv = getelementptr i8, ptr %i.fu, i64 -2     ; 2 uses
   %i.fw = add i16 %4, 5                           ; 3 uses
   %i.fx = icmp sgt i16 %i.fw, 0
   br i1 %i.fx, label %.lr.ph.i64, label %filter_mafq12.exit75

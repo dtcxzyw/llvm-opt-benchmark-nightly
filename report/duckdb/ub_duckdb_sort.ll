@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.088 = phi i64 [ %i.f, %bb.d ], [ %.088.be, %.backedge ] ; 11 uses
+  %.088 = phi i64 [ %i.f, %bb.d ], [ %.088.be, %.backedge ] ; 12 uses
   %.084 = phi i64 [ %i.i, %bb.d ], [ %.084.be, %.backedge ] ; 18 uses
-  %.059 = phi ptr [ %0, %bb.d ], [ %.059.be, %.backedge ] ; 22 uses
+  %.059 = phi ptr [ %0, %bb.d ], [ %.059.be, %.backedge ] ; 23 uses
   %i.af = sub nsw i64 %.088, %.084                ; 10 uses
   %i.ag = icmp slt i64 %.084, %i.af
   br i1 %i.ag, label %bb.f, label %bb.i
@@ -356,22 +356,20 @@ bb.h:                                             ; preds = %._crit_edge113
 
 bb.i:                                             ; preds = %bb.e
   %i.bw = icmp eq i64 %i.af, 1
-  %i.bx = getelementptr [8 x i8], ptr %.059, i64 %.088 ; 8 uses
+  %i.bx = getelementptr [8 x i8], ptr %.059, i64 %.088 ; 7 uses
   br i1 %i.bw, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
   %i.by = getelementptr inbounds i8, ptr %i.bx, i64 -8 ; 2 uses
   %.sroa.0.0.copyload = load i64, ptr %i.by, align 8
   %.idx = shl nuw nsw i64 %.088, 3
-  %i.bz = add nsw i64 %.idx, -8                   ; 3 uses
-  %3 = ashr exact i64 %i.bz, 3                    ; 2 uses
-  %i.ca = icmp sgt i64 %3, 1
+  %i.bz = add nsw i64 %.idx, -8                   ; 2 uses
+  %i.ca = icmp sgt i64 %.088, 2
   br i1 %i.ca, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [8 x i8], ptr %i.bx, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.059, i64 %i.bz, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.059, i64 8
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.059, i64 %i.bz, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE1EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -774,9 +772,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 8 uses
+  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 9 uses
   %.081 = phi i64 [ %i.i, %bb.d ], [ %.081.be, %.backedge ] ; 13 uses
-  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 15 uses
+  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 16 uses
   %i.p = sub nsw i64 %.085, %.081                 ; 9 uses
   %i.q = icmp slt i64 %.081, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -859,19 +857,17 @@ bb.i:                                             ; preds = %bb.e
   br i1 %i.af, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
-  %i.ag = getelementptr inbounds [16 x i8], ptr %.053, i64 %.085 ; 2 uses
+  %i.ag = getelementptr inbounds [16 x i8], ptr %.053, i64 %.085
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -16 ; 2 uses
   %.sroa.0.0.copyload = load <2 x i64>, ptr %i.ah, align 8
   %.idx = shl nuw nsw i64 %.085, 4
-  %i.ai = add nsw i64 %.idx, -16                  ; 3 uses
-  %3 = ashr exact i64 %i.ai, 4                    ; 2 uses
-  %i.aj = icmp sgt i64 %3, 1
+  %i.ai = add nsw i64 %.idx, -16                  ; 2 uses
+  %i.aj = icmp sgt i64 %.085, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [16 x i8], ptr %i.ag, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.053, i64 16
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE2EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -1274,9 +1270,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 8 uses
+  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 9 uses
   %.081 = phi i64 [ %i.i, %bb.d ], [ %.081.be, %.backedge ] ; 13 uses
-  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 15 uses
+  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 16 uses
   %i.p = sub nsw i64 %.085, %.081                 ; 9 uses
   %i.q = icmp slt i64 %.081, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -1359,19 +1355,17 @@ bb.i:                                             ; preds = %bb.e
   br i1 %i.af, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
-  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085 ; 2 uses
+  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -32 ; 2 uses
   %.sroa.0.0.copyload = load <4 x i64>, ptr %i.ah, align 8
   %.idx = shl nuw nsw i64 %.085, 5
-  %i.ai = add nsw i64 %.idx, -32                  ; 3 uses
-  %3 = ashr exact i64 %i.ai, 5                    ; 2 uses
-  %i.aj = icmp sgt i64 %3, 1
+  %i.ai = add nsw i64 %.idx, -32                  ; 2 uses
+  %i.aj = icmp sgt i64 %.085, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %4 = sub nsw i64 0, %3
-  %5 = getelementptr inbounds [32 x i8], ptr %i.ag, i64 %4
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %5, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %.053, i64 32
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %3, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE4EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -1774,9 +1768,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 8 uses
+  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 9 uses
   %.081 = phi i64 [ %i.i, %bb.d ], [ %.081.be, %.backedge ] ; 13 uses
-  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 15 uses
+  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 16 uses
   %i.p = sub nsw i64 %.085, %.081                 ; 9 uses
   %i.q = icmp slt i64 %.081, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -1868,19 +1862,17 @@ bb.i:                                             ; preds = %bb.e
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085 ; 2 uses
+  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -32 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %i.ah, i64 32, i1 false)
   %.idx = shl nuw nsw i64 %.085, 5
-  %i.ai = add nsw i64 %.idx, -32                  ; 3 uses
-  %8 = ashr exact i64 %i.ai, 5                    ; 2 uses
-  %i.aj = icmp sgt i64 %8, 1
+  %i.ai = add nsw i64 %.idx, -32                  ; 2 uses
+  %i.aj = icmp sgt i64 %.085, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %9 = sub nsw i64 0, %8
-  %10 = getelementptr inbounds [32 x i8], ptr %i.ag, i64 %9
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %10, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
+  %8 = getelementptr inbounds nuw i8, ptr %.053, i64 32
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %8, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE5EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -2283,9 +2275,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 8 uses
+  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 9 uses
   %.081 = phi i64 [ %i.i, %bb.d ], [ %.081.be, %.backedge ] ; 13 uses
-  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 15 uses
+  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 16 uses
   %i.p = sub nsw i64 %.085, %.081                 ; 9 uses
   %i.q = icmp slt i64 %.081, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -2377,19 +2369,17 @@ bb.i:                                             ; preds = %bb.e
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %i.ag = getelementptr inbounds [16 x i8], ptr %.053, i64 %.085 ; 2 uses
+  %i.ag = getelementptr inbounds [16 x i8], ptr %.053, i64 %.085
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -16 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, ptr noundef nonnull align 8 dereferenceable(16) %i.ah, i64 16, i1 false)
   %.idx = shl nuw nsw i64 %.085, 4
-  %i.ai = add nsw i64 %.idx, -16                  ; 3 uses
-  %8 = ashr exact i64 %i.ai, 4                    ; 2 uses
-  %i.aj = icmp sgt i64 %8, 1
+  %i.ai = add nsw i64 %.idx, -16                  ; 2 uses
+  %i.aj = icmp sgt i64 %.085, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %9 = sub nsw i64 0, %8
-  %10 = getelementptr inbounds [16 x i8], ptr %i.ag, i64 %9
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %10, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
+  %8 = getelementptr inbounds nuw i8, ptr %.053, i64 16
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %8, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE6EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -2792,9 +2782,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 8 uses
+  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 9 uses
   %.081 = phi i64 [ %i.i, %bb.d ], [ %.081.be, %.backedge ] ; 13 uses
-  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 15 uses
+  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 16 uses
   %i.p = sub nsw i64 %.085, %.081                 ; 9 uses
   %i.q = icmp slt i64 %.081, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -2886,19 +2876,17 @@ bb.i:                                             ; preds = %bb.e
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085 ; 2 uses
+  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -32 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %i.ah, i64 32, i1 false)
   %.idx = shl nuw nsw i64 %.085, 5
-  %i.ai = add nsw i64 %.idx, -32                  ; 3 uses
-  %8 = ashr exact i64 %i.ai, 5                    ; 2 uses
-  %i.aj = icmp sgt i64 %8, 1
+  %i.ai = add nsw i64 %.idx, -32                  ; 2 uses
+  %i.aj = icmp sgt i64 %.085, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %9 = sub nsw i64 0, %8
-  %10 = getelementptr inbounds [32 x i8], ptr %i.ag, i64 %9
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %10, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
+  %8 = getelementptr inbounds nuw i8, ptr %.053, i64 32
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %8, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE8EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j
@@ -3301,9 +3289,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge, %bb.d
-  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 8 uses
+  %.085 = phi i64 [ %i.f, %bb.d ], [ %.085.be, %.backedge ] ; 9 uses
   %.081 = phi i64 [ %i.i, %bb.d ], [ %.081.be, %.backedge ] ; 13 uses
-  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 15 uses
+  %.053 = phi ptr [ %0, %bb.d ], [ %.053.be, %.backedge ] ; 16 uses
   %i.p = sub nsw i64 %.085, %.081                 ; 9 uses
   %i.q = icmp slt i64 %.081, %i.p
   br i1 %i.q, label %bb.f, label %bb.i
@@ -3395,19 +3383,17 @@ bb.i:                                             ; preds = %bb.e
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085 ; 2 uses
+  %i.ag = getelementptr inbounds [32 x i8], ptr %.053, i64 %.085
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -32 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %i.ah, i64 32, i1 false)
   %.idx = shl nuw nsw i64 %.085, 5
-  %i.ai = add nsw i64 %.idx, -32                  ; 3 uses
-  %8 = ashr exact i64 %i.ai, 5                    ; 2 uses
-  %i.aj = icmp sgt i64 %8, 1
+  %i.ai = add nsw i64 %.idx, -32                  ; 2 uses
+  %i.aj = icmp sgt i64 %.085, 2
   br i1 %i.aj, label %bb.k, label %bb.l, !prof !655
 
 bb.k:                                             ; preds = %bb.j
-  %9 = sub nsw i64 0, %8
-  %10 = getelementptr inbounds [32 x i8], ptr %i.ag, i64 %9
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %10, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
+  %8 = getelementptr inbounds nuw i8, ptr %.053, i64 32
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %8, ptr nonnull align 8 %.053, i64 %i.ai, i1 false)
   br label %_ZSt13move_backwardIPN6duckdb7SortKeyILNS0_11SortKeyTypeE9EEES4_ET0_T_S6_S5_.exit
 
 bb.l:                                             ; preds = %bb.j

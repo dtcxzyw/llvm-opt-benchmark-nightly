@@ -205,7 +205,7 @@ bb.a:
 define hidden void @_ZN6hermes11Instruction13removeOperandEj(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(132) %0, i32 noundef %1) local_unnamed_addr #4 align 2 !guid !553 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %i.b = zext i32 %1 to i64                       ; 2 uses
+  %i.b = zext i32 %1 to i64                       ; 3 uses
   %i.c = load ptr, ptr %i.a, align 8, !tbaa !164
   %.idx2 = shl nuw nsw i64 %i.b, 4
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 %.idx2 ; 5 uses
@@ -275,21 +275,21 @@ _ZN6hermes5Value9removeUseESt4pairIPS0_jE.exit.i: ; preds = %.loopexit.i.i, %bb.
 _ZN6hermes11Instruction10setOperandEPNS_5ValueEj.exit: ; preds = %bb.a, %_ZN6hermes5Value9removeUseESt4pairIPS0_jE.exit.i
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.ak = load i32, ptr %i.aj, align 8, !tbaa !165 ; 2 uses
-  %i.al = zext i32 %i.ak to i64
-  %2 = sub nsw i64 %i.al, %i.b
-  %reass.sub = shl nsw i64 %2, 4
-  %gepdiff = add nsw i64 %reass.sub, -16
-  %3 = ashr exact i64 %gepdiff, 4                 ; 5 uses
-  %i.am = icmp sgt i64 %3, 0
+  %i.al = zext i32 %i.ak to i64                   ; 2 uses
+  %2 = xor i64 %i.b, -1
+  %gepdiff = add nsw i64 %2, %i.al                ; 4 uses
+  %i.am = icmp sgt i64 %gepdiff, 0
   br i1 %i.am, label %.lr.ph.i.i.i.i.i.i.preheader, label %_ZN4llvh15SmallVectorImplISt4pairIPN6hermes5ValueEjEE5eraseEPKS5_.exit
 
 .lr.ph.i.i.i.i.i.i.preheader:                     ; preds = %_ZN6hermes11Instruction10setOperandEPNS_5ValueEj.exit
-  %xtraiter = and i64 %3, 3                       ; 2 uses
+  %3 = add nsw i64 %i.al, -2
+  %4 = sub nsw i64 %3, %i.b
+  %xtraiter = and i64 %gepdiff, 3                 ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.prol:                          ; preds = %.lr.ph.i.i.i.i.i.i.preheader, %.lr.ph.i.i.i.i.i.i.prol
-  %.012.i.i.i.i.i.i.prol = phi i64 [ %i.as, %.lr.ph.i.i.i.i.i.i.prol ], [ %3, %.lr.ph.i.i.i.i.i.i.preheader ]
+  %.012.i.i.i.i.i.i.prol = phi i64 [ %i.as, %.lr.ph.i.i.i.i.i.i.prol ], [ %gepdiff, %.lr.ph.i.i.i.i.i.i.preheader ]
   %.0811.i.i.i.i.i.i.prol = phi ptr [ %i.an, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.d, %.lr.ph.i.i.i.i.i.i.preheader ] ; 4 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.i.i.i.preheader ]
   %i.an = getelementptr i8, ptr %.0811.i.i.i.i.i.i.prol, i64 16 ; 3 uses
@@ -305,9 +305,9 @@ _ZN6hermes11Instruction10setOperandEPNS_5ValueEj.exit: ; preds = %bb.a, %_ZN6her
   br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !551
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader
-  %.012.i.i.i.i.i.i.unr = phi i64 [ %3, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.as, %.lr.ph.i.i.i.i.i.i.prol ]
+  %.012.i.i.i.i.i.i.unr = phi i64 [ %gepdiff, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.as, %.lr.ph.i.i.i.i.i.i.prol ]
   %.0811.i.i.i.i.i.i.unr = phi ptr [ %i.d, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.an, %.lr.ph.i.i.i.i.i.i.prol ]
-  %i.at = icmp ult i64 %3, 4
+  %i.at = icmp ult i64 %4, 3
   br i1 %i.at, label %_ZN4llvh15SmallVectorImplISt4pairIPN6hermes5ValueEjEE5eraseEPKS5_.exit, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i

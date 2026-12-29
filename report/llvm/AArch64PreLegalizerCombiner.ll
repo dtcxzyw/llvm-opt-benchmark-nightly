@@ -205,9 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 40
   %i.u = load i24, ptr %i.t, align 8
   %i.v = zext i24 %i.u to i32
-  %.idx = shl nuw nsw i32 %i.v, 5
-  %gepdiff = add nsw i32 %.idx, -32               ; 2 uses
-  %5 = ashr exact i32 %gepdiff, 5                 ; 2 uses
+  %gepdiff = add nsw i32 %i.v, -1                 ; 3 uses
   %i.w = tail call noundef i32 @_ZNK4llvm12MachineInstr18getNumExplicitDefsEv(ptr noundef nonnull align 8 dereferenceable(80) %i.m) #26
   %i.x = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !515
@@ -215,7 +213,7 @@ bb.c:                                             ; preds = %bb.b
   %i.aa = load i8, ptr %i.z, align 1, !tbaa !836
   %i.ab = zext i8 %i.aa to i32
   %i.ac = add i32 %i.w, %i.ab
-  %.not37 = icmp eq i32 %i.ac, %5
+  %.not37 = icmp eq i32 %i.ac, %gepdiff
   br i1 %.not37, label %.preheader, label %.critedge
 
 .preheader:                                       ; preds = %bb.c
@@ -224,7 +222,7 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph:                                           ; preds = %.preheader
   %i.ad = getelementptr inbounds nuw i8, ptr %i.m, i64 32
-  %wide.trip.count = zext i32 %5 to i64           ; 2 uses
+  %wide.trip.count = zext i32 %gepdiff to i64     ; 2 uses
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.f
