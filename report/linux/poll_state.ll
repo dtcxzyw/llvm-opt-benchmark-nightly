@@ -43,9 +43,9 @@ bb.a:
   %i.c = and i8 %i.b, -5
   store i8 %i.c, ptr %0, align 8
   tail call void asm sideeffect "sti", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !11
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7, !srcloc !12
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7
   %i.e = inttoptr i64 %i.d to ptr                 ; 8 uses
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.e, i32 64, ptr elementtype(i8) %i.e) #6, !srcloc !13
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.e, i32 64, ptr elementtype(i8) %i.e) #6, !srcloc !12
   %i.f = load volatile i64, ptr %i.e, align 8
   %i.g = and i64 %i.f, 16
   %.not = icmp eq i64 %i.g, 0
@@ -60,7 +60,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.b, %.backedge
   %.010 = phi i32 [ %.0.be, %.backedge ], [ 0, %bb.b ] ; 2 uses
-  tail call void asm sideeffect "pause", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !14
+  tail call void asm sideeffect "pause", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !13
   %i.k = add nuw nsw i32 %.010, 1
   %i.l = icmp ult i32 %.010, 200
   br i1 %i.l, label %.backedge, label %bb.c
@@ -85,15 +85,15 @@ bb.d:                                             ; preds = %bb.c
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.backedge, %bb.b, %bb.d, %bb.a
-  tail call void asm sideeffect "cli", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !16
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.e, i32 -65, ptr elementtype(i8) %i.e) #6, !srcloc !17
+  tail call void asm sideeffect "cli", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !15
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.e, i32 -65, ptr elementtype(i8) %i.e) #6, !srcloc !16
   %i.t = load volatile i64, ptr %i.e, align 8
   %i.u = and i64 %i.t, 16
   %.not8 = icmp eq i64 %i.u, 0
   br i1 %.not8, label %current_clr_polling.exit, label %bb.e
 
 bb.e:                                             ; preds = %.loopexit
-  tail call void asm "andl $1, %gs:$0", "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, i32 2147483647, ptr elementtype(i32) @__preempt_count) #6, !srcloc !18
+  tail call void asm "andl $1, %gs:$0", "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, i32 2147483647, ptr elementtype(i32) @__preempt_count) #6, !srcloc !17
   br label %current_clr_polling.exit
 
 current_clr_polling.exit:                         ; preds = %.loopexit, %bb.e
@@ -134,13 +134,12 @@ attributes #7 = { nounwind memory(none) }
 !7 = !{i32 1, !"override-stack-alignment", i32 8}
 !8 = !{i32 4, !"SkipRaxSetup", i32 1}
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
-!10 = distinct !{!10, !15}
+!10 = distinct !{!10, !14}
 !11 = !{i64 2199309}
-!12 = !{i64 2149399606}
-!13 = !{i64 2148803766, i64 2148803805, i64 2148803826, i64 2148803863, i64 2148803886, i64 2148803757}
-!14 = !{i64 2404849}
-!15 = !{!"llvm.loop.mustprogress"}
-!16 = !{i64 2199217}
-!17 = !{i64 2148805078, i64 2148805117, i64 2148805138, i64 2148805175, i64 2148805198, i64 2148805069}
-!18 = !{i64 2148055439}
+!12 = !{i64 2148803766, i64 2148803805, i64 2148803826, i64 2148803863, i64 2148803886, i64 2148803757}
+!13 = !{i64 2404849}
+!14 = !{!"llvm.loop.mustprogress"}
+!15 = !{i64 2199217}
+!16 = !{i64 2148805078, i64 2148805117, i64 2148805138, i64 2148805175, i64 2148805198, i64 2148805069}
+!17 = !{i64 2148055439}
 end_hunk_0

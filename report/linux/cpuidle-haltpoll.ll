@@ -128,9 +128,9 @@ declare dso_local void @__cpuhp_remove_state(i32 noundef, i1 noundef zeroext) lo
 ; Function Attrs: fn_ret_thunk_extern noinline noprofile noredzone nounwind null_pointer_is_valid sspstrong
 define internal noundef i32 @default_enter_idle(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1, i32 noundef returned %2) #3 section ".cpuidle.text" align 16 prefalign(16) {
 bb.a:
-  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !13
+  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9
   %i.b = inttoptr i64 %i.a to ptr                 ; 3 uses
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.b, i32 -65, ptr elementtype(i8) %i.b) #10, !srcloc !14
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.b, i32 -65, ptr elementtype(i8) %i.b) #10, !srcloc !13
   %i.c = load volatile i64, ptr %i.b, align 8
   %i.d = and i64 %i.c, 16
   %.not = icmp eq i64 %i.d, 0
@@ -268,6 +268,5 @@ attributes #11 = { cold noredzone nounwind "no-builtin-wcslen" }
 !10 = !{i64 3036}
 !11 = !{i8 0, i8 2}
 !12 = !{i64 2907}
-!13 = !{i64 2148075909}
-!14 = !{i64 2148467842, i64 2148467881, i64 2148467902, i64 2148467939, i64 2148467962, i64 2148467833}
+!13 = !{i64 2148467842, i64 2148467881, i64 2148467902, i64 2148467939, i64 2148467962, i64 2148467833}
 end_hunk_0

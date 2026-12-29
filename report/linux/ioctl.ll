@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not31.i, label %.thread.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.r = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !30
+  %i.r = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.s = inttoptr i64 %i.r to ptr                 ; 2 uses
   %i.t = getelementptr i8, ptr %i.s, i64 2008
   %i.u = getelementptr i8, ptr %i.s, i64 1528
@@ -222,7 +222,7 @@ bb.h:                                             ; preds = %bb.e
   %.02638.i = phi i32 [ -34, %bb.f ], [ %.fr.i, %bb.h ], [ -34, %bb.g ]
   %i.y = phi i32 [ 0, %bb.f ], [ %spec.select.i, %bb.h ], [ 0, %bb.g ]
   %i.z = call i64 @llvm.read_register.i64(metadata !1)
-  %i.aa = call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %2, i32 %i.y, i64 4, i64 %i.z) #9, !srcloc !31 ; 2 uses
+  %i.aa = call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %2, i32 %i.y, i64 4, i64 %i.z) #9, !srcloc !30 ; 2 uses
   %i.ab = extractvalue { ptr, i64 } %i.aa, 0
   %i.ac = extractvalue { ptr, i64 } %i.aa, 1
   %i.ad = ptrtoint ptr %i.ab to i64
@@ -511,6 +511,5 @@ attributes #14 = { cold noredzone nounwind "no-builtin-wcslen" }
 !27 = !{i64 2158704941}
 !28 = !{i64 13924}
 !29 = !{i64 2158675348}
-!30 = !{i64 2148397676}
-!31 = !{i64 2158679184}
+!30 = !{i64 2158679184}
 end_hunk_0

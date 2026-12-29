@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = zext nneg i32 %i.g to i64
   %i.k = or disjoint i64 %i.i, %i.j
   %.sroa.04.0.insert.insert = select i1 %i.e, i64 256, i64 %i.k
-  %i.l = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !53
+  %i.l = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.m = inttoptr i64 %i.l to ptr
   %i.n = getelementptr i8, ptr %i.m, i64 44       ; 2 uses
   %i.o = load i32, ptr %i.n, align 4
@@ -342,9 +342,9 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b, !prof !13
 
 bb.b:                                             ; preds = %bb.a
-  tail call void asm sideeffect "641: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 641b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 641) #11, !srcloc !54
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.15, ptr @.str.5, i32 122, i32 2305, i64 16) #11, !srcloc !55
-  tail call void asm sideeffect "642: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 642b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 642) #11, !srcloc !56
+  tail call void asm sideeffect "641: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 641b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 641) #11, !srcloc !53
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.15, ptr @.str.5, i32 122, i32 2305, i64 16) #11, !srcloc !54
+  tail call void asm sideeffect "642: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 642b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 642) #11, !srcloc !55
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -509,7 +509,7 @@ bb.l:                                             ; preds = %bb.i
   br i1 %.not.i.i.i.i, label %drm_dev_release.exit.i.i.i, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  tail call void %i.ac(ptr noundef nonnull %i.u) #10, !inline_history !57
+  tail call void %i.ac(ptr noundef nonnull %i.u) #10, !inline_history !56
   br label %drm_dev_release.exit.i.i.i
 
 drm_dev_release.exit.i.i.i:                       ; preds = %bb.m, %bb.l
@@ -619,9 +619,8 @@ attributes #16 = { noredzone nounwind allocsize(2) "no-builtin-wcslen" }
 !50 = !{i64 2159243115, i64 2159242990}
 !51 = !{i64 2159243638, i64 2159244701, i64 2159244734, i64 2159244769, i64 2159244785, i64 2159245712, i64 2159245770, i64 2159245819, i64 2159245629, i64 2159244844, i64 2159244876, i64 2159244959}
 !52 = !{i64 2159246125, i64 2159246001}
-!53 = !{i64 2149104523}
-!54 = !{i64 2159164838, i64 2159164713}
-!55 = !{i64 2159165361, i64 2159170477, i64 2159170510, i64 2159170545, i64 2159170561, i64 2159171488, i64 2159171546, i64 2159171595, i64 2159171405, i64 2159170620, i64 2159170652, i64 2159170735}
-!56 = !{i64 2159171900, i64 2159171776}
-!57 = distinct !{ptr @drm_minor_release, ptr @drm_dev_put, null, null}
+!53 = !{i64 2159164838, i64 2159164713}
+!54 = !{i64 2159165361, i64 2159170477, i64 2159170510, i64 2159170545, i64 2159170561, i64 2159171488, i64 2159171546, i64 2159171595, i64 2159171405, i64 2159170620, i64 2159170652, i64 2159170735}
+!55 = !{i64 2159171900, i64 2159171776}
+!56 = distinct !{ptr @drm_minor_release, ptr @drm_dev_put, null, null}
 end_hunk_0

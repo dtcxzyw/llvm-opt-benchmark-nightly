@@ -204,7 +204,7 @@ bb.aa:                                            ; preds = %bb.z
   br label %sb_freeze_unlock.exit
 
 bb.ab:                                            ; preds = %bb.z
-  %i.av = tail call i64 asm "lea 0(%rip), $0", "=r,~{dirflag},~{fpsr},~{flags}"() #23, !srcloc !146 ; 0 uses
+  %i.av = tail call i64 asm "lea 0(%rip), $0", "=r,~{dirflag},~{fpsr},~{flags}"() #23 ; 0 uses
   %i.aw = getelementptr i8, ptr %0, i64 48
   %i.ax = load ptr, ptr %i.aw, align 16
   %i.ay = getelementptr i8, ptr %i.ax, i64 96
@@ -260,7 +260,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr i8, ptr %0, i64 1072       ; 2 uses
-  %i.d = tail call { i8, ptr } asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.c, ptr nonnull %i.b, ptr elementtype(i64) %i.c, ptr null) #20, !srcloc !147
+  %i.d = tail call { i8, ptr } asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.c, ptr nonnull %i.b, ptr elementtype(i64) %i.c, ptr null) #20, !srcloc !146
   %i.e = extractvalue { i8, ptr } %i.d, 0         ; 2 uses
   %i.f = icmp ult i8 %i.e, 2
   tail call void @llvm.assume(i1 %i.f)
@@ -488,7 +488,7 @@ bb.a:
   br i1 %.not, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #20, !srcloc !148
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #20, !srcloc !147
   %i.f = getelementptr i8, ptr %i.b, i64 48
   %i.g = load ptr, ptr %i.f, align 16             ; 2 uses
   %.not20 = icmp eq ptr %i.g, null
@@ -670,14 +670,14 @@ bb.c:                                             ; preds = %.lr.ph
   %i.q = tail call i32 (ptr, ...) @_printk(ptr noundef @.str.35, ptr noundef %i.p) #22 ; 0 uses
   %i.r = load ptr, ptr %i.l, align 64             ; 2 uses
   %.not = icmp eq ptr %i.r, null
-  br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !149
+  br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !148
 
 .critedge:                                        ; preds = %.lr.ph, %bb.c, %get_active_super.exit
   %i.s = tail call fastcc noundef zeroext i1 @super_lock(ptr noundef %0, i1 noundef zeroext true) #19, !srcloc !21
   br i1 %i.s, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %.critedge
-  %i.t = tail call fastcc i32 @thaw_super_locked(ptr noundef %0, i32 noundef 2, ptr noundef null) #19, !srcloc !150 ; 0 uses
+  %i.t = tail call fastcc i32 @thaw_super_locked(ptr noundef %0, i32 noundef 2, ptr noundef null) #19, !srcloc !149 ; 0 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.critedge
@@ -725,7 +725,7 @@ bb.a:
   tail call void @_raw_spin_unlock(ptr noundef @sb_lock) #18
   %i.f = getelementptr i8, ptr %0, i64 96
   tail call void @mutex_unlock(ptr noundef %i.f) #18
-  %i.g = tail call fastcc zeroext i1 @super_lock(ptr noundef %i.b, i1 noundef zeroext %1) #19, !srcloc !151
+  %i.g = tail call fastcc zeroext i1 @super_lock(ptr noundef %i.b, i1 noundef zeroext %1) #19, !srcloc !150
   tail call void @_raw_spin_lock(ptr noundef @sb_lock) #18
   tail call fastcc void @__put_super(ptr noundef %i.b) #19, !srcloc !12
   tail call void @_raw_spin_unlock(ptr noundef @sb_lock) #18
@@ -954,10 +954,9 @@ attributes #23 = { nounwind memory(none) }
 !143 = !{i64 2158673107, i64 2158672982}
 !144 = !{i64 2158673630, i64 2158678764, i64 2158678797, i64 2158678832, i64 2158678848, i64 2158679775, i64 2158679833, i64 2158679882, i64 2158679692, i64 2158678907, i64 2158678939, i64 2158679022}
 !145 = !{i64 2158680173, i64 2158680049}
-!146 = !{i64 2158642551}
-!147 = !{i64 2158782139, i64 2158782178, i64 2158782199, i64 2158782236, i64 2158782259, i64 2158782268}
-!148 = !{i64 2158487179}
-!149 = distinct !{!149, !20}
-!150 = !{i64 30557}
-!151 = !{i64 37362}
+!146 = !{i64 2158782139, i64 2158782178, i64 2158782199, i64 2158782236, i64 2158782259, i64 2158782268}
+!147 = !{i64 2158487179}
+!148 = distinct !{!148, !20}
+!149 = !{i64 30557}
+!150 = !{i64 37362}
 end_hunk_0

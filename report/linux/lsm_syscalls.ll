@@ -67,7 +67,7 @@ bb.a:
   %i.f = load i64, ptr %i.e, align 8
   %i.g = getelementptr i8, ptr %0, i64 56
   %i.h = load i64, ptr %i.g, align 8
-  %i.i = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7, !srcloc !12
+  %i.i = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7
   %i.j = inttoptr i64 %i.i to ptr
   %i.k = getelementptr i8, ptr %i.j, i64 2096     ; 2 uses
   %i.l = load ptr, ptr %i.k, align 16
@@ -104,7 +104,7 @@ bb.a:
   %i.f = load i64, ptr %i.e, align 8
   %i.g = getelementptr i8, ptr %0, i64 104
   %i.h = load i64, ptr %i.g, align 8
-  %i.i = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7, !srcloc !12
+  %i.i = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7
   %i.j = inttoptr i64 %i.i to ptr
   %i.k = getelementptr i8, ptr %i.j, i64 2096     ; 2 uses
   %i.l = load ptr, ptr %i.k, align 16
@@ -192,7 +192,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.l = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.m = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.h, i64 4, i64 %i.l) #8, !srcloc !13 ; 3 uses
+  %i.m = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.h, i64 4, i64 %i.l) #8, !srcloc !12 ; 3 uses
   %i.n = extractvalue { ptr, i32, i64 } %i.m, 0
   %i.o = extractvalue { ptr, i32, i64 } %i.m, 1
   %i.p = extractvalue { ptr, i32, i64 } %i.m, 2
@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.r = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.s = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %i.h, i32 %i.j, i64 4, i64 %i.r) #8, !srcloc !14 ; 2 uses
+  %i.s = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %i.h, i32 %i.j, i64 4, i64 %i.r) #8, !srcloc !13 ; 2 uses
   %i.t = extractvalue { ptr, i64 } %i.s, 0
   %i.u = extractvalue { ptr, i64 } %i.s, 1
   %i.v = ptrtoint ptr %i.t to i64
@@ -231,7 +231,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ab = getelementptr i8, ptr %i.aa, i64 8
   %i.ac = load i64, ptr %i.ab, align 8
   %i.ad = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.ae = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %.02939.i.i, i64 %i.ac, i64 8, i64 %i.ad) #8, !srcloc !15 ; 2 uses
+  %i.ae = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %.02939.i.i, i64 %i.ac, i64 8, i64 %i.ad) #8, !srcloc !14 ; 2 uses
   %i.af = extractvalue { ptr, i64 } %i.ae, 0
   %i.ag = extractvalue { ptr, i64 } %i.ae, 1
   %i.ah = ptrtoint ptr %i.af to i64
@@ -277,7 +277,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.n = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.o = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.k, i64 4, i64 %i.n) #8, !srcloc !13 ; 3 uses
+  %i.o = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.k, i64 4, i64 %i.n) #8, !srcloc !12 ; 3 uses
   %i.p = extractvalue { ptr, i32, i64 } %i.o, 0
   %i.q = extractvalue { ptr, i32, i64 } %i.o, 1
   %i.r = extractvalue { ptr, i32, i64 } %i.o, 2
@@ -289,7 +289,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.t = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.u = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %i.k, i32 %i.m, i64 4, i64 %i.t) #8, !srcloc !14 ; 2 uses
+  %i.u = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %i.k, i32 %i.m, i64 4, i64 %i.t) #8, !srcloc !13 ; 2 uses
   %i.v = extractvalue { ptr, i64 } %i.u, 0
   %i.w = extractvalue { ptr, i64 } %i.u, 1
   %i.x = ptrtoint ptr %i.v to i64
@@ -316,7 +316,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ad = getelementptr i8, ptr %i.ac, i64 8
   %i.ae = load i64, ptr %i.ad, align 8
   %i.af = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.ag = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %.02939.i.i, i64 %i.ae, i64 8, i64 %i.af) #8, !srcloc !15 ; 2 uses
+  %i.ag = tail call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %.02939.i.i, i64 %i.ae, i64 8, i64 %i.af) #8, !srcloc !14 ; 2 uses
   %i.ah = extractvalue { ptr, i64 } %i.ag, 0
   %i.ai = extractvalue { ptr, i64 } %i.ag, 1
   %i.aj = ptrtoint ptr %i.ah to i64
@@ -373,7 +373,7 @@ attributes #8 = { nounwind }
 !llvm.module.flags = !{!2, !3, !4, !5, !6, !7, !8, !9, !10}
 !llvm.ident = !{!11}
 
-!0 = distinct !{!0, !16}
+!0 = distinct !{!0, !15}
 !1 = !{!"rsp"}
 !2 = !{i32 1, !"wchar_size", i32 2}
 !3 = !{i32 8, !"cf-protection-branch", i32 1}
@@ -385,9 +385,8 @@ attributes #8 = { nounwind }
 !9 = !{i32 1, !"override-stack-alignment", i32 8}
 !10 = !{i32 4, !"SkipRaxSetup", i32 1}
 !11 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
-!12 = !{i64 2147862838}
-!13 = !{i64 2158627189}
-!14 = !{i64 2158629246}
-!15 = !{i64 2158630306}
-!16 = !{!"llvm.loop.mustprogress"}
+!12 = !{i64 2158627189}
+!13 = !{i64 2158629246}
+!14 = !{i64 2158630306}
+!15 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

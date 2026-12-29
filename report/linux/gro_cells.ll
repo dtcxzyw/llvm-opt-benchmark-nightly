@@ -83,7 +83,7 @@ napi_schedule.exit.thread47:                      ; preds = %bb.b, %skb_cloned.e
   br label %bb.h
 
 bb.d:                                             ; preds = %netif_elide_gro.exit
-  %i.v = tail call i64 asm "movq %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @this_cpu_off) #6, !srcloc !14
+  %i.v = tail call i64 asm "movq %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @this_cpu_off) #6
   %i.w = ptrtoint ptr %i.e to i64
   %i.x = add i64 %i.v, %i.w
   %i.y = inttoptr i64 %i.x to ptr                 ; 4 uses
@@ -123,7 +123,7 @@ napi_schedule.exit:                               ; preds = %bb.d
 
 napi_schedule.exit.thread:                        ; preds = %napi_schedule.exit, %bb.g, %bb.f, %bb.e
   %.03646 = phi i32 [ 1, %napi_schedule.exit ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.g ]
-  %i.ak = tail call i64 asm "movq %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @this_cpu_off) #6, !srcloc !15 ; 0 uses
+  %i.ak = tail call i64 asm "movq %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @this_cpu_off) #6, !srcloc !14 ; 0 uses
   br label %bb.h
 
 .critedge:                                        ; preds = %bb.a
@@ -180,7 +180,7 @@ bb.c:                                             ; preds = %find_next_bit.exit
   %i.r = getelementptr i8, ptr %i.p, i64 16
   store i32 0, ptr %i.r, align 8
   %i.s = getelementptr i8, ptr %i.p, i64 24       ; 4 uses
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.s, i32 32, ptr elementtype(i8) %i.s) #9, !srcloc !17
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.s, i32 32, ptr elementtype(i8) %i.s) #9, !srcloc !16
   tail call void @mutex_lock(ptr noundef %i.b) #5
   tail call void @netif_napi_add_weight_locked(ptr noundef %1, ptr noundef %i.s, ptr noundef @gro_cell_poll, i32 noundef 64) #5
   tail call void @mutex_unlock(ptr noundef %i.b) #5
@@ -188,7 +188,7 @@ bb.c:                                             ; preds = %find_next_bit.exit
   %i.t = add nuw nsw i64 %i.g, 1
   %i.u = and i64 %i.t, 127                        ; 2 uses
   %i.v = icmp samesign ugt i64 %i.u, 63
-  br i1 %i.v, label %find_next_bit.exit.thread, label %bb.b, !prof !11, !llvm.loop !16
+  br i1 %i.v, label %find_next_bit.exit.thread, label %bb.b, !prof !11, !llvm.loop !15
 
 find_next_bit.exit.thread:                        ; preds = %bb.b, %bb.c, %find_next_bit.exit, %bb.a
   %.0 = phi i32 [ -12, %bb.a ], [ 0, %find_next_bit.exit ], [ 0, %bb.c ], [ 0, %bb.b ]
@@ -232,7 +232,7 @@ bb.c:                                             ; preds = %bb.b
   %i.m = tail call i32 @gro_receive_skb(ptr noundef %i.d, ptr noundef nonnull %i.e) #5 ; 0 uses
   %i.n = add nuw nsw i32 %.020, 1                 ; 2 uses
   %exitcond.not = icmp eq i32 %i.n, %1
-  br i1 %exitcond.not, label %.critedge, label %bb.b, !llvm.loop !18
+  br i1 %exitcond.not, label %.critedge, label %bb.b, !llvm.loop !17
 
 bb.d:                                             ; preds = %bb.b
   %i.o = tail call zeroext i1 @napi_complete_done(ptr noundef %0, i32 noundef %.020) #5 ; 0 uses
@@ -312,19 +312,19 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i.i
   %i.ag = icmp eq ptr %i.af, %i.o
   %.not.i2.i.i = icmp eq ptr %i.af, null
   %.not.i.i.i = or i1 %i.ag, %.not.i2.i.i
-  br i1 %.not.i.i.i, label %__skb_queue_purge.exit, label %bb.c, !llvm.loop !19
+  br i1 %.not.i.i.i, label %__skb_queue_purge.exit, label %bb.c, !llvm.loop !18
 
 __skb_queue_purge.exit:                           ; preds = %bb.c, %bb.b
   %i.ah = add nuw nsw i64 %i.f, 1
   %i.ai = and i64 %i.ah, 127                      ; 2 uses
   %i.aj = icmp samesign ugt i64 %i.ai, 63
-  br i1 %i.aj, label %find_next_bit.exit.thread, label %.preheader, !prof !11, !llvm.loop !20
+  br i1 %i.aj, label %find_next_bit.exit.thread, label %.preheader, !prof !11, !llvm.loop !19
 
 find_next_bit.exit.thread:                        ; preds = %.preheader, %__skb_queue_purge.exit, %find_next_bit.exit
   %i.ak = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 40), align 8
   %i.al = tail call noalias align 8 dereferenceable_or_null(24) ptr @__kmalloc_cache_noprof(ptr noundef %i.ak, i32 noundef 11456, i64 noundef 24) #10 ; 3 uses
   %.not23 = icmp eq ptr %i.al, null
-  br i1 %.not23, label %bb.e, label %bb.d, !prof !21
+  br i1 %.not23, label %bb.e, label %bb.d, !prof !20
 
 bb.d:                                             ; preds = %find_next_bit.exit.thread
   %i.am = load ptr, ptr %0, align 8
@@ -443,12 +443,11 @@ attributes #10 = { noredzone nounwind allocsize(2) "no-builtin-wcslen" }
 !11 = !{!"branch_weights", i32 1, i32 1999}
 !12 = !{!"llvm.loop.mustprogress"}
 !13 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!14 = !{i64 2160907810}
-!15 = !{i64 2160915982}
-!16 = distinct !{!16, !12}
-!17 = !{i64 2148132572, i64 2148132611, i64 2148132632, i64 2148132669, i64 2148132692, i64 2148132563}
+!14 = !{i64 2160915982}
+!15 = distinct !{!15, !12}
+!16 = !{i64 2148132572, i64 2148132611, i64 2148132632, i64 2148132669, i64 2148132692, i64 2148132563}
+!17 = distinct !{!17, !12}
 !18 = distinct !{!18, !12}
 !19 = distinct !{!19, !12}
-!20 = distinct !{!20, !12}
-!21 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!20 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 end_hunk_0

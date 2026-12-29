@@ -174,7 +174,7 @@ __se_sys_mmap.exit:                               ; preds = %bb.a, %bb.b
 define dso_local i64 @arch_get_unmapped_area(ptr nofree noundef readonly captures(address_is_null) %0, i64 noundef %1, i64 noundef %2, i64 noundef %3, i64 noundef %4, i64 %5) local_unnamed_addr #1 align 16 prefalign(16) {
 bb.a:
   %6 = alloca %struct.vm_unmapped_area_info, align 8 ; 14 uses
-  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !10
+  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.b = inttoptr i64 %i.a to ptr                 ; 7 uses
   %i.c = getelementptr i8, ptr %i.b, i64 1400
   %i.d = load ptr, ptr %i.c, align 8
@@ -401,7 +401,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 define dso_local i64 @arch_get_unmapped_area_topdown(ptr nofree noundef readonly captures(address_is_null) %0, i64 noundef %1, i64 noundef %2, i64 noundef %3, i64 noundef %4, i64 noundef %5) local_unnamed_addr #1 align 16 prefalign(16) {
 test_ti_thread_flag.exit:
   %6 = alloca %struct.vm_unmapped_area_info, align 8 ; 14 uses
-  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !10
+  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.b = inttoptr i64 %i.a to ptr                 ; 8 uses
   %i.c = getelementptr i8, ptr %i.b, i64 1400
   %i.d = load ptr, ptr %i.c, align 8
@@ -421,7 +421,7 @@ bb.a:                                             ; preds = %test_ti_thread_flag
   br label %bb.c
 
 bb.b:                                             ; preds = %test_ti_thread_flag.exit
-  %i.k = tail call i64 asm sideeffect "# ALT: oldinstr\0A771:\0A\09movq $2,$0\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte (16*32+16)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09movq $3,$0\0A775:\0A.popsection\0A", "=r,i,i,i,~{dirflag},~{fpsr},~{flags}"(i32 0, i64 140737488351232, i64 72057594037923840) #11, !srcloc !11
+  %i.k = tail call i64 asm sideeffect "# ALT: oldinstr\0A771:\0A\09movq $2,$0\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte (16*32+16)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09movq $3,$0\0A775:\0A.popsection\0A", "=r,i,i,i,~{dirflag},~{fpsr},~{flags}"(i32 0, i64 140737488351232, i64 72057594037923840) #11, !srcloc !10
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -520,7 +520,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not.i51.not, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %i.ar = tail call i64 asm sideeffect "# ALT: oldinstr\0A771:\0A\09movq $2,$0\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte (16*32+16)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09movq $3,$0\0A775:\0A.popsection\0A", "=r,i,i,i,~{dirflag},~{fpsr},~{flags}"(i32 0, i64 140737488351232, i64 72057594037923840) #11, !srcloc !11
+  %i.ar = tail call i64 asm sideeffect "# ALT: oldinstr\0A771:\0A\09movq $2,$0\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte (16*32+16)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09movq $3,$0\0A775:\0A.popsection\0A", "=r,i,i,i,~{dirflag},~{fpsr},~{flags}"(i32 0, i64 140737488351232, i64 72057594037923840) #11, !srcloc !10
   %i.as = add i64 %i.ar, -140737488351232
   %i.at = add i64 %i.as, %i.af
   store i64 %i.at, ptr %i.ag, align 8
@@ -691,6 +691,5 @@ attributes #12 = { noredzone "no-builtin-wcslen" }
 !7 = !{i32 1, !"override-stack-alignment", i32 8}
 !8 = !{i32 4, !"SkipRaxSetup", i32 1}
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
-!10 = !{i64 2148201083}
-!11 = !{i64 2148356448, i64 2148356477, i64 2148356483, i64 2148356499, i64 2148356515, i64 2148356542, i64 2148356642, i64 2148356718, i64 2148356832, i64 2148356880, i64 2148356928, i64 2148356992, i64 2148357049, i64 2148357101, i64 2148357227, i64 2148357458, i64 2148357313, i64 2148357344, i64 2148357350, i64 2148357366, i64 2148357382}
+!10 = !{i64 2148356448, i64 2148356477, i64 2148356483, i64 2148356499, i64 2148356515, i64 2148356542, i64 2148356642, i64 2148356718, i64 2148356832, i64 2148356880, i64 2148356928, i64 2148356992, i64 2148357049, i64 2148357101, i64 2148357227, i64 2148357458, i64 2148357313, i64 2148357344, i64 2148357350, i64 2148357366, i64 2148357382}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.a:
   store ptr @_ZL10luauF_asinP9lua_StateP10lua_TValueS2_iS2_i, ptr getelementptr inbounds nuw (i8, ptr @luauF_table, i64 32), align 16, !tbaa !97
   store ptr @_ZL11luauF_atan2P9lua_StateP10lua_TValueS2_iS2_i, ptr getelementptr inbounds nuw (i8, ptr @luauF_table, i64 40), align 8, !tbaa !97
   store ptr @_ZL10luauF_atanP9lua_StateP10lua_TValueS2_iS2_i, ptr getelementptr inbounds nuw (i8, ptr @luauF_table, i64 48), align 16, !tbaa !97
-  %i.b = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #19, !srcloc !98
+  %i.b = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #19
   %i.c = extractvalue { i32, i32, i32, i32 } %i.b, 2
   %i.d = and i32 %i.c, 524288
   %.not.i = icmp eq i32 %i.d, 0                   ; 3 uses
@@ -559,5 +559,4 @@ attributes #19 = { nounwind memory(none) }
 !95 = !{!46, !45, i64 16}
 !96 = !{!46, !6, i64 24}
 !97 = !{!15, !15, i64 0}
-!98 = !{i64 2150767054, i64 2150767136, i64 2150767217}
 end_hunk_0

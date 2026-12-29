@@ -198,9 +198,9 @@ bb.a:
   %i.a = sext i32 %0 to i64
   %i.b = getelementptr inbounds [4 x i8], ptr @test_values, i64 %i.a
   %i.c = load i32, ptr %i.b, align 4, !tbaa !9    ; 11 uses
-  %i.d = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10 ; 2 uses
+  %i.d = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3 ; 2 uses
   %i.e = and i32 %i.d, %i.c
-  %i.f = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) 0) #3, !srcloc !10 ; 2 uses
+  %i.f = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) 0) #3 ; 2 uses
   %i.g = and i32 %i.f, %i.c
   br label %bb.b
 
@@ -323,7 +323,7 @@ test_binary_op.exit69:                            ; preds = %.critedge.i61, %bb.
   %.1 = phi i32 [ %.092, %.critedge.i67 ], [ %.092, %test_binary_op.exit63 ], [ 0, %test_binary_op.exit69.thread ], [ 0, %.critedge.i55 ], [ 0, %.critedge.i49 ], [ 0, %.critedge.i43 ], [ 0, %.critedge.i ], [ 0, %bb.b ], [ 0, %test_select.exit ], [ 0, %bb.d ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.g ], [ 0, %bb.h ], [ 0, %.critedge.i61 ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 10
-  br i1 %exitcond.not, label %bb.i, label %bb.b, !llvm.loop !15
+  br i1 %exitcond.not, label %bb.i, label %bb.b, !llvm.loop !14
 
 bb.i:                                             ; preds = %test_binary_op.exit69
   ret i32 %.1
@@ -334,14 +334,14 @@ define internal range(i32 0, 2) i32 @test_binops_8(i32 noundef %0) #0 {
 bb.a:
   %i.a = sext i32 %0 to i64
   %i.b = getelementptr inbounds i8, ptr @test_values_8, i64 %i.a
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !12    ; 5 uses
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !11    ; 5 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %test_binary_op_8.exit64
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %test_binary_op_8.exit64 ] ; 2 uses
   %.086 = phi i32 [ 1, %bb.a ], [ %.1, %test_binary_op_8.exit64 ] ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr @test_values_8, i64 %indvars.iv
-  %i.e = load i8, ptr %i.d, align 1, !tbaa !12    ; 5 uses
+  %i.e = load i8, ptr %i.d, align 1, !tbaa !11    ; 5 uses
   %.not = icmp ult i8 %i.c, %i.e                  ; 2 uses
   %isneg = icmp ult i8 %i.c, %i.e                 ; 2 uses
   %i.f = select i1 %isneg, i32 255, i32 0         ; 2 uses
@@ -432,7 +432,7 @@ test_binary_op_8.exit64:                          ; preds = %.critedge.i56, %bb.
   %.1 = phi i32 [ %.086, %.critedge.i62 ], [ %.086, %test_binary_op_8.exit58 ], [ 0, %test_binary_op_8.exit64.thread ], [ 0, %.critedge.i50 ], [ 0, %.critedge.i44 ], [ 0, %.critedge.i38 ], [ 0, %.critedge.i ], [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.g ], [ 0, %.critedge.i56 ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 9
-  br i1 %exitcond.not, label %bb.h, label %bb.b, !llvm.loop !16
+  br i1 %exitcond.not, label %bb.h, label %bb.b, !llvm.loop !15
 
 bb.h:                                             ; preds = %test_binary_op_8.exit64
   ret i32 %.1
@@ -443,10 +443,10 @@ define internal range(i32 0, 2) i32 @test_binops_s(i32 noundef %0) #0 {
 bb.a:
   %i.a = sext i32 %0 to i64
   %i.b = getelementptr inbounds [8 x i8], ptr @test_values_s, i64 %i.a
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !14   ; 11 uses
-  %i.d = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) -1) #3, !srcloc !18 ; 2 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !13   ; 11 uses
+  %i.d = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) -1) #3 ; 2 uses
   %i.e = and i64 %i.d, %i.c
-  %i.f = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) 0) #3, !srcloc !18 ; 2 uses
+  %i.f = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) 0) #3 ; 2 uses
   %i.g = and i64 %i.f, %i.c
   br label %bb.b
 
@@ -454,7 +454,7 @@ bb.b:                                             ; preds = %bb.a, %test_binary_
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %test_binary_op_s.exit74 ] ; 2 uses
   %.099 = phi i32 [ 1, %bb.a ], [ %.1, %test_binary_op_s.exit74 ] ; 2 uses
   %i.h = getelementptr inbounds nuw [8 x i8], ptr @test_values_s, i64 %indvars.iv
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !14   ; 11 uses
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !13   ; 11 uses
   %i.j = and i64 %i.f, %i.i
   %i.k = or i64 %i.j, %i.e
   %i.l = tail call i32 @test_size_t_eq(ptr noundef nonnull @.str.12, i32 noundef 185, ptr noundef nonnull @.str.41, ptr noundef nonnull @.str.31, i64 noundef %i.k, i64 noundef %i.c) #2
@@ -582,7 +582,7 @@ test_binary_op_s.exit74:                          ; preds = %.critedge.i66, %bb.
   %.1 = phi i32 [ %.099, %.critedge.i72 ], [ %.099, %test_binary_op_s.exit68 ], [ 0, %test_binary_op_s.exit74.thread ], [ 0, %.critedge.i60 ], [ 0, %.critedge.i54 ], [ 0, %.critedge.i48 ], [ 0, %.critedge.i ], [ 0, %bb.e ], [ 0, %bb.b ], [ 0, %test_select_s.exit ], [ 0, %bb.d ], [ 0, %bb.f ], [ 0, %bb.g ], [ 0, %bb.h ], [ 0, %bb.i ], [ 0, %bb.j ], [ 0, %.critedge.i66 ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 10
-  br i1 %exitcond.not, label %bb.k, label %bb.b, !llvm.loop !17
+  br i1 %exitcond.not, label %bb.k, label %bb.b, !llvm.loop !16
 
 bb.k:                                             ; preds = %test_binary_op_s.exit74
   ret i32 %.1
@@ -594,9 +594,9 @@ bb.a:
   %i.a = sext i32 %0 to i64
   %i.b = getelementptr inbounds [4 x i8], ptr @signed_test_values, i64 %i.a
   %i.c = load i32, ptr %i.b, align 4, !tbaa !9    ; 4 uses
-  %i.d = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10 ; 2 uses
+  %i.d = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3 ; 2 uses
   %i.e = and i32 %i.d, %i.c
-  %i.f = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) 0) #3, !srcloc !10 ; 2 uses
+  %i.f = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) 0) #3 ; 2 uses
   %i.g = and i32 %i.f, %i.c
   br label %bb.b
 
@@ -649,7 +649,7 @@ test_eq_int_8.exit:                               ; preds = %bb.e, %bb.d, %bb.b,
   %.1 = phi i32 [ %.029, %test_eq_int.exit ], [ %.029, %bb.f ], [ 0, %test_eq_int_8.exit.thread ], [ 0, %bb.b ], [ 0, %test_select_int.exit ], [ 0, %bb.d ], [ 0, %bb.e ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 13
-  br i1 %exitcond.not, label %bb.g, label %bb.b, !llvm.loop !19
+  br i1 %exitcond.not, label %bb.g, label %bb.b, !llvm.loop !17
 
 bb.g:                                             ; preds = %test_eq_int_8.exit
   ret i32 %.1
@@ -660,19 +660,19 @@ define internal range(i32 0, 2) i32 @test_8values(i32 noundef %0) #0 {
 bb.a:
   %i.a = sext i32 %0 to i64
   %i.b = getelementptr inbounds i8, ptr @test_values_8, i64 %i.a
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !12
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !11
   %i.d = zext i8 %i.c to i32                      ; 19 uses
-  %i.e = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 255) #3, !srcloc !10
+  %i.e = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 255) #3, !srcloc !18
   %i.f = and i32 %i.e, %i.d                       ; 9 uses
-  %i.g = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -256) #3, !srcloc !10 ; 8 uses
+  %i.g = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -256) #3, !srcloc !18 ; 8 uses
   %i.h = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 167, ptr noundef nonnull @.str.48, ptr noundef nonnull @.str.31, i32 noundef %i.f, i32 noundef %i.d) #2
   %.not.i = icmp eq i32 %i.h, 0
   br i1 %.not.i, label %test_select_8.exit.thread, label %test_select_8.exit
 
 test_select_8.exit:                               ; preds = %bb.a
-  %i.i = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.i = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.j = and i32 %i.i, %i.d
-  %i.k = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10 ; 0 uses
+  %i.k = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18 ; 0 uses
   %i.l = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.j, i32 noundef 0) #2
   %.fr = freeze i32 %i.l
   %.not7.i.not = icmp eq i32 %.fr, 0
@@ -690,9 +690,9 @@ bb.b:                                             ; preds = %test_select_8.exit,
   br i1 %.not.i.1, label %test_select_8.exit.thread.1, label %test_select_8.exit.1
 
 test_select_8.exit.1:                             ; preds = %bb.b
-  %i.q = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.q = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.r = and i32 %i.q, %i.d
-  %i.s = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.s = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.t = and i32 %i.s, 1
   %i.u = or i32 %i.t, %i.r
   %i.v = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.u, i32 noundef 1) #2
@@ -712,9 +712,9 @@ bb.c:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.2, label %test_select_8.exit.thread.2, label %test_select_8.exit.2
 
 test_select_8.exit.2:                             ; preds = %bb.c
-  %i.aa = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.aa = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.ab = and i32 %i.aa, %i.d
-  %i.ac = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.ac = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.ad = and i32 %i.ac, 2
   %i.ae = or i32 %i.ad, %i.ab
   %i.af = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.ae, i32 noundef 2) #2
@@ -734,9 +734,9 @@ bb.d:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.3, label %test_select_8.exit.thread.3, label %test_select_8.exit.3
 
 test_select_8.exit.3:                             ; preds = %bb.d
-  %i.ak = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.ak = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.al = and i32 %i.ak, %i.d
-  %i.am = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.am = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.an = and i32 %i.am, 20
   %i.ao = or i32 %i.an, %i.al
   %i.ap = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.ao, i32 noundef 20) #2
@@ -756,9 +756,9 @@ bb.e:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.4, label %test_select_8.exit.thread.4, label %test_select_8.exit.4
 
 test_select_8.exit.4:                             ; preds = %bb.e
-  %i.au = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.au = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.av = and i32 %i.au, %i.d
-  %i.aw = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.aw = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.ax = and i32 %i.aw, 32
   %i.ay = or i32 %i.ax, %i.av
   %i.az = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.ay, i32 noundef 32) #2
@@ -778,9 +778,9 @@ bb.f:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.5, label %test_select_8.exit.thread.5, label %test_select_8.exit.5
 
 test_select_8.exit.5:                             ; preds = %bb.f
-  %i.be = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.be = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.bf = and i32 %i.be, %i.d
-  %i.bg = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.bg = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.bh = and i32 %i.bg, 127
   %i.bi = or i32 %i.bh, %i.bf
   %i.bj = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.bi, i32 noundef 127) #2
@@ -800,9 +800,9 @@ bb.g:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.6, label %test_select_8.exit.thread.6, label %test_select_8.exit.6
 
 test_select_8.exit.6:                             ; preds = %bb.g
-  %i.bo = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.bo = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.bp = and i32 %i.bo, %i.d
-  %i.bq = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.bq = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.br = and i32 %i.bq, 128
   %i.bs = or i32 %i.br, %i.bp
   %i.bt = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.bs, i32 noundef 128) #2
@@ -822,9 +822,9 @@ bb.h:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.7, label %test_select_8.exit.thread.7, label %test_select_8.exit.7
 
 test_select_8.exit.7:                             ; preds = %bb.h
-  %i.by = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.by = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.bz = and i32 %i.by, %i.d
-  %i.ca = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.ca = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.cb = and i32 %i.ca, 129
   %i.cc = or i32 %i.cb, %i.bz
   %i.cd = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.cc, i32 noundef 129) #2
@@ -844,9 +844,9 @@ bb.i:                                             ; preds = %test_select_8.exit.
   br i1 %.not.i.8, label %test_select_8.exit.thread.8, label %test_select_8.exit.8
 
 test_select_8.exit.8:                             ; preds = %bb.i
-  %i.ci = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !10
+  %i.ci = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 256) 0) #3, !srcloc !18
   %i.cj = and i32 %i.ci, %i.d
-  %i.ck = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !10
+  %i.ck = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -256, 256) -1) #3, !srcloc !18
   %i.cl = and i32 %i.ck, 255
   %i.cm = or i32 %i.cl, %i.cj
   %i.cn = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.12, i32 noundef 169, ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.33, i32 noundef %i.cm, i32 noundef 255) #2
@@ -868,9 +868,9 @@ bb.a:
   %i.a = sext i32 %0 to i64
   %i.b = getelementptr inbounds [4 x i8], ptr @test_values_32, i64 %i.a
   %i.c = load i32, ptr %i.b, align 4, !tbaa !9    ; 11 uses
-  %i.d = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) -1) #3, !srcloc !20 ; 9 uses
+  %i.d = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) -1) #3 ; 9 uses
   %i.e = and i32 %i.d, %i.c                       ; 9 uses
-  %i.f = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) 0) #3, !srcloc !20 ; 9 uses
+  %i.f = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) 0) #3 ; 9 uses
   %i.g = and i32 %i.f, %i.c                       ; 9 uses
   %i.h = icmp eq i32 %i.e, %i.c
   %i.i = zext i1 %i.h to i32
@@ -1081,7 +1081,7 @@ define internal range(i32 0, 2) i32 @test_64values(i32 noundef %0) #0 {
 bb.a:
   %i.a = sext i32 %0 to i64                       ; 2 uses
   %i.b = getelementptr inbounds [8 x i8], ptr @test_values_64, i64 %i.a
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !14   ; 10 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !13   ; 10 uses
   %i.d = icmp slt i32 %0, 10
   br i1 %i.d, label %.lr.ph, label %._crit_edge
 
@@ -1090,7 +1090,7 @@ bb.a:
   %.023 = phi i32 [ %.1, %test_select_64.exit ], [ 1, %bb.a ]
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 4 uses
   %i.e = getelementptr inbounds [8 x i8], ptr @test_values_64, i64 %indvars.iv.next
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !14   ; 10 uses
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !13   ; 10 uses
   %i.g = icmp uge i64 %i.c, %i.f                  ; 2 uses
   %i.h = xor i64 %i.f, %i.c
   %i.i = sub i64 %i.c, %i.f
@@ -1114,14 +1114,14 @@ bb.d:                                             ; preds = %bb.c
   br label %test_binary_op_64.exit.thread
 
 test_binary_op_64.exit.thread:                    ; preds = %bb.b, %bb.d
-  %i.m = load ptr, ptr @bio_err, align 8, !tbaa !24
+  %i.m = load ptr, ptr @bio_err, align 8, !tbaa !22
   %i.n = tail call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %i.m, ptr noundef nonnull @.str.55, i64 noundef %i.c, i64 noundef %i.f) #2 ; 0 uses
   br label %test_select_64.exit.thread
 
 test_binary_op_64.exit:                           ; preds = %bb.c
-  %i.o = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) -1) #3, !srcloc !25 ; 2 uses
+  %i.o = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) -1) #3 ; 2 uses
   %i.p = and i64 %i.o, %i.c
-  %i.q = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) 0) #3, !srcloc !25 ; 2 uses
+  %i.q = tail call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) 0) #3 ; 2 uses
   %i.r = and i64 %i.q, %i.f
   %i.s = or i64 %i.r, %i.p                        ; 2 uses
   %.not.i16 = icmp eq i64 %i.s, %i.c
@@ -1129,7 +1129,7 @@ test_binary_op_64.exit:                           ; preds = %bb.c
 
 bb.e:                                             ; preds = %test_binary_op_64.exit
   tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.12, i32 noundef 197, ptr noundef nonnull @.str.57) #2
-  %i.t = load ptr, ptr @bio_err, align 8, !tbaa !24
+  %i.t = load ptr, ptr @bio_err, align 8, !tbaa !22
   %i.u = tail call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %i.t, ptr noundef nonnull @.str.58, i64 noundef %i.c, i64 noundef %i.f, i64 noundef %i.s) #2 ; 0 uses
   br label %test_select_64.exit.thread
 
@@ -1141,7 +1141,7 @@ bb.f:                                             ; preds = %test_binary_op_64.e
   br i1 %.not19.i, label %test_select_64.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.y = load ptr, ptr @bio_err, align 8, !tbaa !24
+  %i.y = load ptr, ptr @bio_err, align 8, !tbaa !22
   %i.z = tail call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %i.y, ptr noundef nonnull @.str.59, i64 noundef %i.c, i64 noundef %i.f, i64 noundef %i.x) #2 ; 0 uses
   br label %test_select_64.exit.thread
 
@@ -1153,7 +1153,7 @@ test_select_64.exit.thread:                       ; preds = %bb.g, %bb.e, %test_
 test_select_64.exit:                              ; preds = %bb.f, %test_select_64.exit.thread
   %.1 = phi i32 [ 0, %test_select_64.exit.thread ], [ %.023, %bb.f ] ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 10
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !21
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !19
 
 ._crit_edge:                                      ; preds = %test_select_64.exit, %bb.a
   %.0.lcssa = phi i32 [ 1, %bb.a ], [ %.1, %test_select_64.exit ]
@@ -1193,20 +1193,17 @@ attributes #3 = { nounwind memory(none) }
 !7 = !{!"__libc_errno", !6, i64 0}
 !8 = !{!7, !6, i64 0}
 !9 = !{!6, !6, i64 0}
-!10 = !{i64 332193}
-!11 = !{!"llvm.loop.mustprogress"}
-!12 = !{!5, !5, i64 0}
-!13 = !{!"long", !5, i64 0}
-!14 = !{!13, !13, i64 0}
-!15 = distinct !{!15, !11}
-!16 = distinct !{!16, !11}
-!17 = distinct !{!17, !11}
-!18 = !{i64 332965}
-!19 = distinct !{!19, !11}
-!20 = !{i64 332456}
-!21 = distinct !{!21, !11}
-!22 = !{!"any pointer", !5, i64 0}
-!23 = !{!"p1 _ZTS6bio_st", !22, i64 0}
-!24 = !{!23, !23, i64 0}
-!25 = !{i64 332715}
+!10 = !{!"llvm.loop.mustprogress"}
+!11 = !{!5, !5, i64 0}
+!12 = !{!"long", !5, i64 0}
+!13 = !{!12, !12, i64 0}
+!14 = distinct !{!14, !10}
+!15 = distinct !{!15, !10}
+!16 = distinct !{!16, !10}
+!17 = distinct !{!17, !10}
+!18 = !{i64 332193}
+!19 = distinct !{!19, !10}
+!20 = !{!"any pointer", !5, i64 0}
+!21 = !{!"p1 _ZTS6bio_st", !20, i64 0}
+!22 = !{!21, !21, i64 0}
 end_hunk_0

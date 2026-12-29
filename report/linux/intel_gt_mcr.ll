@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %bb.h
   tail call void asm sideeffect "pause", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !47
   tail call void asm "incl %gs:$0", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, ptr elementtype(i32) @__preempt_count) #10, !srcloc !40
   tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !48
-  %i.q = tail call i32 asm "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #13, !srcloc !49 ; 2 uses
+  %i.q = tail call i32 asm "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #13 ; 2 uses
   %.not72 = icmp eq i32 %.055.ph, %i.q
   br i1 %.not72, label %bb.e, label %bb.j, !prof !19
 
@@ -225,7 +225,7 @@ bb.k:                                             ; preds = %.thread
   %i.y = tail call i32 @__SCT__might_resched() #8 ; 0 uses
   %i.z = tail call i64 @ktime_get_raw() #8
   %i.aa = icmp sgt i64 %i.z, %i.x
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !50
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !49
   %i.ab = tail call i32 @intel_gt_mcr_read_any(ptr noundef %0, i32 %1) #12
   %i.ac = and i32 %i.ab, %2
   %i.ad = icmp eq i32 %i.ac, %3                   ; 2 uses
@@ -240,7 +240,7 @@ bb.k:                                             ; preds = %.thread
   %spec.select = select i1 %i.af, i64 %i.ae, i64 %.05387
   %i.ag = tail call i64 @ktime_get_raw() #8
   %i.ah = icmp sgt i64 %i.ag, %i.x
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !50
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !49
   %i.ai = tail call i32 @intel_gt_mcr_read_any(ptr noundef %0, i32 %1) #12
   %i.aj = and i32 %i.ai, %2
   %i.ak = icmp eq i32 %i.aj, %3                   ; 2 uses
@@ -361,6 +361,5 @@ attributes #13 = { nounwind memory(read) }
 !46 = !{i64 2161441982}
 !47 = !{i64 2941837}
 !48 = !{i64 2161442131}
-!49 = !{i64 2161447199}
-!50 = !{i64 2161453065}
+!49 = !{i64 2161453065}
 end_hunk_0

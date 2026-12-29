@@ -79,7 +79,7 @@ bb.f:                                             ; preds = %bb.e
 
 __drm_to_dev.exit:                                ; preds = %bb.e, %bb.f
   %i.t = phi ptr [ %i.s, %bb.f ], [ null, %bb.e ]
-  %i.u = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !13
+  %i.u = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9
   %i.v = inttoptr i64 %i.u to ptr                 ; 2 uses
   %i.w = getelementptr i8, ptr %i.v, i64 2008
   %i.x = getelementptr i8, ptr %i.v, i64 1528
@@ -94,7 +94,7 @@ __drm_to_dev.exit:                                ; preds = %bb.e, %bb.f
   %.masked = and i32 %i.ac, 65535
   %i.af = or i32 %i.ae, %.masked
   %i.ag = zext nneg i32 %i.af to i64
-  %i.ah = load i8, ptr %i.c, align 8, !range !14, !noundef !15
+  %i.ah = load i8, ptr %i.c, align 8, !range !13, !noundef !14
   %i.ai = zext nneg i8 %i.ah to i32
   %i.aj = getelementptr i8, ptr %i.o, i64 8
   %i.ak = load ptr, ptr %i.aj, align 8
@@ -330,20 +330,20 @@ bb.b:                                             ; preds = %copy_to_user.exit, 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal range(i32 -14, 1) i32 @compat_drm_getstats(ptr nofree readnone captures(none) %0, i32 %1, i64 noundef %2) #0 align 16 prefalign(16) {
 bb.a:
-  %i.a = tail call i64 asm "mov $1,$0\0A1:\0A.pushsection runtime_ptr_USER_PTR_MAX,\22a\22\0A\09.long 1b - ${2:c} - .\0A.popsection", "=r,i,i,~{dirflag},~{fpsr},~{flags}"(i64 81985529216486895, i64 8) #9, !srcloc !16
+  %i.a = tail call i64 asm "mov $1,$0\0A1:\0A.pushsection runtime_ptr_USER_PTR_MAX,\22a\22\0A\09.long 1b - ${2:c} - .\0A.popsection", "=r,i,i,~{dirflag},~{fpsr},~{flags}"(i64 81985529216486895, i64 8) #9, !srcloc !15
   %.not5 = icmp ult i64 %i.a, %2
   br i1 %.not5, label %clear_user.exit.thread, label %clear_user.exit
 
 clear_user.exit:                                  ; preds = %bb.a
   %i.b = inttoptr i64 %2 to ptr
-  tail call void asm sideeffect "# ALT: oldinstr\0A771:\0A\09\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ( 9*32+20)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09stac\0A775:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !17
+  tail call void asm sideeffect "# ALT: oldinstr\0A771:\0A\09\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ( 9*32+20)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09stac\0A775:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !16
   %i.c = tail call i64 @llvm.read_register.i64(metadata !0)
-  %i.d = tail call { i64, ptr, i64 } asm sideeffect "1:\0A\09# ALT: oldinstr\0A771:\0A\09rep stosb\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte (((1 << 0) << 16) $| ((12*32+11)))\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09call rep_stos_alternative\0A775:\0A.popsection\0A2:\0A .pushsection __ex_table, \22aM\22, @progbits, 12\0A .balign 4\0A .long (1b) - .\0A .long (2b) - .\0A .long 3 \0A .popsection\0A", "={cx},={di},={rsp},{ax},0,1,{rsp},~{dirflag},~{fpsr},~{flags}"(i32 0, i64 124, ptr %i.b, i64 %i.c) #8, !srcloc !18
+  %i.d = tail call { i64, ptr, i64 } asm sideeffect "1:\0A\09# ALT: oldinstr\0A771:\0A\09rep stosb\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte (((1 << 0) << 16) $| ((12*32+11)))\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09call rep_stos_alternative\0A775:\0A.popsection\0A2:\0A .pushsection __ex_table, \22aM\22, @progbits, 12\0A .balign 4\0A .long (1b) - .\0A .long (2b) - .\0A .long 3 \0A .popsection\0A", "={cx},={di},={rsp},{ax},0,1,{rsp},~{dirflag},~{fpsr},~{flags}"(i32 0, i64 124, ptr %i.b, i64 %i.c) #8, !srcloc !17
   %.fr6 = freeze { i64, ptr, i64 } %i.d           ; 2 uses
   %i.e = extractvalue { i64, ptr, i64 } %.fr6, 0
   %i.f = extractvalue { i64, ptr, i64 } %.fr6, 2
   tail call void @llvm.write_register.i64(metadata !0, i64 %i.f)
-  tail call void asm sideeffect "# ALT: oldinstr\0A771:\0A\09\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ( 9*32+20)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09clac\0A775:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !19
+  tail call void asm sideeffect "# ALT: oldinstr\0A771:\0A\09\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ( 9*32+20)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09clac\0A775:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !18
   %.not = icmp eq i64 %i.e, 0
   %spec.select = select i1 %.not, i32 0, i32 -14
   br label %clear_user.exit.thread
@@ -445,7 +445,7 @@ bb.a:                                             ; preds = %copy_from_user.exit
 bb.b:                                             ; preds = %bb.a
   %i.h = load i32, ptr %3, align 8
   %i.i = call i64 @llvm.read_register.i64(metadata !0)
-  %i.j = call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %i.a, i32 %i.h, i64 4, i64 %i.i) #8, !srcloc !20 ; 2 uses
+  %i.j = call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr %i.a, i32 %i.h, i64 4, i64 %i.i) #8, !srcloc !19 ; 2 uses
   %i.k = extractvalue { ptr, i64 } %i.j, 0
   %i.l = extractvalue { ptr, i64 } %i.j, 1
   %i.m = ptrtoint ptr %i.k to i64
@@ -522,12 +522,11 @@ attributes #9 = { nounwind memory(none) }
 !10 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !11 = !{!"auto-init"}
 !12 = !{i64 2157137121}
-!13 = !{i64 2148206148}
-!14 = !{i8 0, i8 2}
-!15 = !{}
-!16 = !{i64 2153616245, i64 2153616257, i64 2153616271, i64 2153616322, i64 2153616361}
-!17 = !{i64 2153262394, i64 2153262423, i64 2153262429, i64 2153262445, i64 2153262461, i64 2153262488, i64 2153262588, i64 2153262648, i64 2153262762, i64 2153262810, i64 2153262858, i64 2153262922, i64 2153262979, i64 2153263031, i64 2153263157, i64 2153263376, i64 2153263243, i64 2153263274, i64 2153263280, i64 2153263296, i64 2153263312}
-!18 = !{i64 6128275, i64 6128280, i64 2153621243, i64 2153621249, i64 2153621265, i64 2153621281, i64 2153621308, i64 2153621408, i64 2153621477, i64 2153621591, i64 2153621639, i64 2153621687, i64 2153621751, i64 2153621808, i64 2153621860, i64 2153622063, i64 2153622303, i64 2153622149, i64 2153622180, i64 2153622186, i64 2153622202, i64 2153622218, i64 6128377, i64 2153622772, i64 2153622867, i64 2153622890, i64 2153622923, i64 2153622954, i64 2153622993}
-!19 = !{i64 2153260554, i64 2153260583, i64 2153260589, i64 2153260605, i64 2153260621, i64 2153260648, i64 2153260748, i64 2153260808, i64 2153260922, i64 2153260970, i64 2153261018, i64 2153261082, i64 2153261139, i64 2153261191, i64 2153261317, i64 2153261536, i64 2153261403, i64 2153261434, i64 2153261440, i64 2153261456, i64 2153261472}
-!20 = !{i64 2157120259}
+!13 = !{i8 0, i8 2}
+!14 = !{}
+!15 = !{i64 2153616245, i64 2153616257, i64 2153616271, i64 2153616322, i64 2153616361}
+!16 = !{i64 2153262394, i64 2153262423, i64 2153262429, i64 2153262445, i64 2153262461, i64 2153262488, i64 2153262588, i64 2153262648, i64 2153262762, i64 2153262810, i64 2153262858, i64 2153262922, i64 2153262979, i64 2153263031, i64 2153263157, i64 2153263376, i64 2153263243, i64 2153263274, i64 2153263280, i64 2153263296, i64 2153263312}
+!17 = !{i64 6128275, i64 6128280, i64 2153621243, i64 2153621249, i64 2153621265, i64 2153621281, i64 2153621308, i64 2153621408, i64 2153621477, i64 2153621591, i64 2153621639, i64 2153621687, i64 2153621751, i64 2153621808, i64 2153621860, i64 2153622063, i64 2153622303, i64 2153622149, i64 2153622180, i64 2153622186, i64 2153622202, i64 2153622218, i64 6128377, i64 2153622772, i64 2153622867, i64 2153622890, i64 2153622923, i64 2153622954, i64 2153622993}
+!18 = !{i64 2153260554, i64 2153260583, i64 2153260589, i64 2153260605, i64 2153260621, i64 2153260648, i64 2153260748, i64 2153260808, i64 2153260922, i64 2153260970, i64 2153261018, i64 2153261082, i64 2153261139, i64 2153261191, i64 2153261317, i64 2153261536, i64 2153261403, i64 2153261434, i64 2153261440, i64 2153261456, i64 2153261472}
+!19 = !{i64 2157120259}
 end_hunk_0

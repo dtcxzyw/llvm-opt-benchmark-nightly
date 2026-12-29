@@ -23,10 +23,10 @@ bb.a:
   %i.k = add i32 %i.j, 1
   %i.l = icmp samesign ugt i32 %i.b, 4096
   %.neg.i.i = sext i1 %i.l to i32                 ; 2 uses
-  %i.m = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %.neg.i.i) #4, !srcloc !10 ; 2 uses
+  %i.m = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %.neg.i.i) #4 ; 2 uses
   %i.n = and i32 %i.m, %i.i
   %i.o = xor i32 %.neg.i.i, -1
-  %i.p = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %i.o) #4, !srcloc !10 ; 2 uses
+  %i.p = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %i.o) #4 ; 2 uses
   %i.q = and i32 %i.p, %i.b
   %i.r = or i32 %i.q, %i.n
   store i32 %i.r, ptr %2, align 4, !tbaa !8
@@ -287,5 +287,4 @@ attributes #4 = { nounwind memory(none) }
 !7 = !{!6, !5, i64 0}
 !8 = !{!5, !5, i64 0}
 !9 = !{i64 352742}
-!10 = !{i64 352479}
 end_hunk_0

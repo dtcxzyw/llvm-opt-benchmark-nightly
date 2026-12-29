@@ -202,7 +202,7 @@ interval_iter_first.exit.thread.i:                ; preds = %bb.e, %bb.s, %inter
 .loopexit.i:                                      ; preds = %.lr.ph.i, %bb.h
   %.129.i = phi i32 [ %i.e, %bb.h ], [ %i.ac, %.lr.ph.i ]
   %.1.i = phi ptr [ %.016.i.i.i, %bb.h ], [ %.02796.i, %.lr.ph.i ]
-  %i.bz = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !14
+  %i.bz = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.ca = inttoptr i64 %i.bz to ptr               ; 2 uses
   %i.cb = getelementptr i8, ptr %i.ca, i64 2008
   %i.cc = getelementptr i8, ptr %i.ca, i64 1528
@@ -529,7 +529,7 @@ bb.y:                                             ; preds = %bb.x
   %i.bb = getelementptr i8, ptr %.074.i.i, i64 16
   %i.bc = load ptr, ptr %i.bb, align 8            ; 2 uses
   %.not84.i.i = icmp eq ptr %i.bc, null
-  br i1 %.not84.i.i, label %bb.z, label %.preheader.i17, !llvm.loop !15
+  br i1 %.not84.i.i, label %bb.z, label %.preheader.i17, !llvm.loop !14
 
 bb.z:                                             ; preds = %.preheader.i17
   %i.bd = getelementptr i8, ptr %.074.i.i, i64 8  ; 2 uses
@@ -796,7 +796,7 @@ bb.bb:                                            ; preds = %bb.ba
 interval_iter_next.exit:                          ; preds = %bb.bb, %bb.ax
   %.3.i = phi ptr [ %.016.i.i21, %bb.ax ], [ %i.ea, %bb.bb ] ; 2 uses
   %.not = icmp eq ptr %.3.i, null
-  br i1 %.not, label %interval_remove.exit, label %.lr.ph, !llvm.loop !16
+  br i1 %.not, label %interval_remove.exit, label %.lr.ph, !llvm.loop !15
 
 interval_remove.exit:                             ; preds = %bb.e, %interval_iter_next.exit, %.lr.ph, %bb.ba, %bb.aw, %interval_subtree_search.exit.thread.i, %bb.c, %bb.b, %bb.a, %interval_iter_first.exit, %bb.ar, %interval_augment_propagate.exit20.i, %interval_augment_propagate.exit20.thread.i
   %.014 = phi ptr [ %.040, %bb.ar ], [ %.040, %interval_augment_propagate.exit20.thread.i ], [ %.040, %interval_augment_propagate.exit20.i ], [ inttoptr (i64 -22 to ptr), %interval_iter_first.exit ], [ inttoptr (i64 -22 to ptr), %interval_subtree_search.exit.thread.i ], [ inttoptr (i64 -22 to ptr), %bb.ba ], [ inttoptr (i64 -22 to ptr), %bb.aw ], [ inttoptr (i64 -22 to ptr), %bb.a ], [ inttoptr (i64 -22 to ptr), %bb.b ], [ inttoptr (i64 -22 to ptr), %bb.c ], [ inttoptr (i64 -22 to ptr), %interval_iter_next.exit ], [ inttoptr (i64 -22 to ptr), %.lr.ph ], [ inttoptr (i64 -22 to ptr), %bb.e ]
@@ -927,7 +927,7 @@ interval_iter_next.exit:                          ; preds = %bb.c, %bb.b
   %i.u = sext i32 %i.s to i64
   %i.v = icmp ne i64 %1, %i.u
   %i.w = select i1 %i.t, i1 %i.v, i1 false
-  br i1 %i.w, label %.lr.ph, label %._crit_edge, !llvm.loop !17
+  br i1 %i.w, label %.lr.ph, label %._crit_edge, !llvm.loop !16
 
 ._crit_edge:                                      ; preds = %interval_iter_next.exit, %interval_iter_first.exit
   %.08.lcssa = phi ptr [ %.016.i.i, %interval_iter_first.exit ], [ %.3.i, %interval_iter_next.exit ]
@@ -1034,8 +1034,7 @@ attributes #11 = { noredzone nounwind "no-builtin-wcslen" }
 !11 = !{!"llvm.loop.mustprogress"}
 !12 = distinct !{!12, !11}
 !13 = distinct !{!13, !11}
-!14 = !{i64 2148106156}
+!14 = distinct !{!14, !11}
 !15 = distinct !{!15, !11}
 !16 = distinct !{!16, !11}
-!17 = distinct !{!17, !11}
 end_hunk_0

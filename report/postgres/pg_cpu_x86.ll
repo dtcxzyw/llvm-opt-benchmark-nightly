@@ -14,13 +14,13 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local void @set_x86_features() local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 0) #4, !srcloc !4
+  %i.a = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 0) #4
   %i.b = extractvalue { i32, i32, i32, i32 } %i.a, 0 ; 2 uses
   %i.c = icmp eq i32 %i.b, 0
   br i1 %i.c, label %pg_cpuid.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) 1) #4, !srcloc !5
+  %i.d = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) 1) #4, !srcloc !4
   %i.e = extractvalue { i32, i32, i32, i32 } %i.d, 2
   br label %pg_cpuid.exit
 
@@ -43,7 +43,7 @@ pg_cpuid.exit:                                    ; preds = %bb.a, %bb.b
   br i1 %i.n, label %bb.c, label %pg_cpuid_subleaf.exit
 
 bb.c:                                             ; preds = %pg_cpuid.exit
-  %i.o = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #4, !srcloc !6 ; 2 uses
+  %i.o = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #4, !srcloc !5 ; 2 uses
   %i.p = extractvalue { i32, i32, i32, i32 } %i.o, 1
   %i.q = extractvalue { i32, i32, i32, i32 } %i.o, 2
   br label %pg_cpuid_subleaf.exit
@@ -94,7 +94,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %pg_cpuid_subleaf.exit
-  %i.am = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483647) -2147483648) #4, !srcloc !4
+  %i.am = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483647) -2147483648) #4
   %i.an = extractvalue { i32, i32, i32, i32 } %i.am, 0 ; 2 uses
   %i.ao = icmp ult i32 %i.an, -2147483647
   br i1 %i.ao, label %pg_cpuid.exit11.thread, label %pg_cpuid.exit11
@@ -104,7 +104,7 @@ pg_cpuid.exit11.thread:                           ; preds = %bb.h
   br label %pg_cpuid.exit12
 
 pg_cpuid.exit11:                                  ; preds = %bb.h
-  %i.ap = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) -2147483647) #4, !srcloc !5
+  %i.ap = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) -2147483647) #4, !srcloc !4
   %i.aq = extractvalue { i32, i32, i32, i32 } %i.ap, 3
   %i.ar = lshr i32 %i.aq, 27
   %i.as = trunc nuw nsw i32 %i.ar to i8
@@ -114,7 +114,7 @@ pg_cpuid.exit11:                                  ; preds = %bb.h
   br i1 %i.au, label %pg_cpuid.exit12, label %bb.i
 
 bb.i:                                             ; preds = %pg_cpuid.exit11
-  %i.av = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) -2147483641) #4, !srcloc !5
+  %i.av = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) -2147483641) #4, !srcloc !4
   %i.aw = extractvalue { i32, i32, i32, i32 } %i.av, 3
   %i.ax = lshr i32 %i.aw, 8
   %i.ay = trunc i32 %i.ax to i8
@@ -134,7 +134,7 @@ declare i64 @llvm.x86.xgetbv(i32) #1
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @x86_tsc_frequency_khz(ptr noundef %0, i64 noundef %1) local_unnamed_addr #2 {
 bb.a:
-  %i.a = load i8, ptr @X86Features, align 1, !range !7, !noundef !8
+  %i.a = load i8, ptr @X86Features, align 1, !range !6, !noundef !7
   %i.b = icmp eq i8 %i.a, 0
   br i1 %i.b, label %bb.b, label %x86_feature_available.exit
 
@@ -143,12 +143,12 @@ bb.b:                                             ; preds = %bb.a
   br label %x86_feature_available.exit
 
 x86_feature_available.exit:                       ; preds = %bb.a, %bb.b
-  %i.c = load i8, ptr getelementptr inbounds nuw (i8, ptr @X86Features, i64 8), align 1, !range !7, !noundef !8
+  %i.c = load i8, ptr getelementptr inbounds nuw (i8, ptr @X86Features, i64 8), align 1, !range !6, !noundef !7
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.c, label %bb.h
 
 bb.c:                                             ; preds = %x86_feature_available.exit
-  %i.e = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 1073741824, i32 0) #4, !srcloc !9 ; 4 uses
+  %i.e = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 1073741824, i32 0) #4, !srcloc !8 ; 4 uses
   %i.f = extractvalue { i32, i32, i32, i32 } %i.e, 0
   %i.g = extractvalue { i32, i32, i32, i32 } %i.e, 1 ; 2 uses
   %i.h = extractvalue { i32, i32, i32, i32 } %i.e, 2 ; 2 uses
@@ -173,7 +173,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %or.cond11.i, label %bb.f, label %x86_hypervisor_tsc_frequency_khz.exit.thread
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.q = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 1073741840, i32 0) #4, !srcloc !9
+  %i.q = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 1073741840, i32 0) #4, !srcloc !8
   %i.r = extractvalue { i32, i32, i32, i32 } %i.q, 0 ; 3 uses
   %.not.i = icmp eq i32 %i.r, 0
   br i1 %.not.i, label %x86_hypervisor_tsc_frequency_khz.exit.thread, label %x86_hypervisor_tsc_frequency_khz.exit
@@ -196,13 +196,13 @@ bb.g:                                             ; preds = %x86_hypervisor_tsc_
   br label %pg_cpuid.exit21.thread
 
 bb.h:                                             ; preds = %x86_feature_available.exit
-  %i.v = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483647) 0) #4, !srcloc !4
+  %i.v = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483647) 0) #4
   %i.w = extractvalue { i32, i32, i32, i32 } %i.v, 0 ; 2 uses
   %i.x = icmp ult i32 %i.w, 21
   br i1 %i.x, label %pg_cpuid.exit21.thread, label %pg_cpuid.exit
 
 pg_cpuid.exit:                                    ; preds = %bb.h
-  %i.y = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) 21) #4, !srcloc !5 ; 3 uses
+  %i.y = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) 21) #4, !srcloc !4 ; 3 uses
   %i.z = extractvalue { i32, i32, i32, i32 } %i.y, 0 ; 2 uses
   %i.aa = extractvalue { i32, i32, i32, i32 } %i.y, 1 ; 2 uses
   %i.ab = extractvalue { i32, i32, i32, i32 } %i.y, 2 ; 2 uses
@@ -234,7 +234,7 @@ bb.m:                                             ; preds = %pg_cpuid.exit
   br i1 %i.ai, label %pg_cpuid.exit21.thread, label %pg_cpuid.exit21
 
 pg_cpuid.exit21:                                  ; preds = %bb.m
-  %i.aj = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) 22) #4, !srcloc !5
+  %i.aj = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -2147483647, 23) 22) #4, !srcloc !4
   %i.ak = extractvalue { i32, i32, i32, i32 } %i.aj, 0 ; 2 uses
   %.not16 = icmp eq i32 %i.ak, 0
   br i1 %.not16, label %pg_cpuid.exit21.thread, label %bb.n
@@ -272,10 +272,9 @@ attributes #4 = { nounwind memory(none) }
 !1 = !{i32 7, !"PIE Level", i32 2}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
-!4 = !{i64 2149020368, i64 2149020450, i64 2149020531}
-!5 = !{i64 2149020744, i64 2149020826, i64 2149020907}
-!6 = !{i64 2149021124, i64 2149021206, i64 2149021287}
-!7 = !{i8 0, i8 2}
-!8 = !{}
-!9 = !{i64 2149021530, i64 2149021612, i64 2149021693}
+!4 = !{i64 2149020744, i64 2149020826, i64 2149020907}
+!5 = !{i64 2149021124, i64 2149021206, i64 2149021287}
+!6 = !{i8 0, i8 2}
+!7 = !{}
+!8 = !{i64 2149021530, i64 2149021612, i64 2149021693}
 end_hunk_0

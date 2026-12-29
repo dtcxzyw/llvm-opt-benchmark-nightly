@@ -202,11 +202,11 @@ declare dso_local i32 @key_instantiate_and_link(ptr noundef, ptr noundef, i64 no
 define internal fastcc i64 @nfs_idmap_get_key(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3, i64 noundef %4, ptr noundef %5) unnamed_addr #1 align 16 prefalign(16) {
 _kmalloc_noprof.exit.i.i:
   %i.a = load ptr, ptr @id_resolver_cache, align 8
-  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #17, !srcloc !34
+  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #17
   %i.c = inttoptr i64 %i.b to ptr
   %i.d = getelementptr i8, ptr %i.c, i64 1992     ; 3 uses
   %i.e = load ptr, ptr %i.d, align 8
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #13, !srcloc !35
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #13, !srcloc !34
   store volatile ptr %i.a, ptr %i.d, align 8
   %i.f = tail call i64 @strlen(ptr noundef readonly %2) #12 ; 3 uses
   %i.g = add i64 %i.f, %1
@@ -267,7 +267,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 nfs_idmap_request_key.exit:                       ; preds = %nfs_idmap_get_desc.exit.thread.i, %bb.e
   %.015.i = phi ptr [ %i.n, %nfs_idmap_get_desc.exit.thread.i ], [ %.1.i, %bb.e ] ; 6 uses
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #13, !srcloc !36
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #13, !srcloc !35
   store volatile ptr %i.e, ptr %i.d, align 8
   %i.x = icmp ugt ptr %.015.i, inttoptr (i64 -4096 to ptr)
   br i1 %i.x, label %bb.f, label %bb.g
@@ -420,7 +420,6 @@ attributes #18 = { noredzone nounwind allocsize(0) "no-builtin-wcslen" }
 !31 = !{i64 2165665042, i64 2165664913}
 !32 = !{i64 2165673612}
 !33 = !{i64 2165676253}
-!34 = !{i64 2148339803}
-!35 = !{i64 2153708523}
-!36 = !{i64 2153720255}
+!34 = !{i64 2153708523}
+!35 = !{i64 2153720255}
 end_hunk_0

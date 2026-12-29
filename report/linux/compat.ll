@@ -35,7 +35,7 @@ bb.a:
   %i.j = inttoptr i64 %i.h to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
   store i64 0, ptr %1, align 8, !annotation !11
-  %i.k = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #8, !srcloc !25
+  %i.k = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #8
   %i.l = inttoptr i64 %i.k to ptr
   %i.m = getelementptr i8, ptr %i.l, i64 2112     ; 2 uses
   %i.n = load i64, ptr %i.m, align 64
@@ -45,7 +45,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.o = inttoptr i64 %i.e to ptr
   %i.p = tail call i64 @llvm.read_register.i64(metadata !0)
-  %i.q = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %i.o, i64 4, i64 %i.p) #7, !srcloc !26 ; 3 uses
+  %i.q = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %i.o, i64 4, i64 %i.p) #7, !srcloc !25 ; 3 uses
   %i.r = extractvalue { ptr, i32, i64 } %i.q, 0
   %i.s = extractvalue { ptr, i32, i64 } %i.q, 2
   %i.t = ptrtoint ptr %i.r to i64
@@ -92,7 +92,7 @@ bb.h:                                             ; preds = %bb.g, %bb.a
 bb.i:                                             ; preds = %bb.h
   %i.ab = trunc i64 %i.n to i32
   %i.ac = call i64 @llvm.read_register.i64(metadata !0)
-  %i.ad = call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %i.j, i32 %i.ab, i64 4, i64 %i.ac) #7, !srcloc !27 ; 2 uses
+  %i.ad = call { ptr, i64 } asm sideeffect "call __put_user_${4:c}", "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %i.j, i32 %i.ab, i64 4, i64 %i.ac) #7, !srcloc !26 ; 2 uses
   %i.ae = extractvalue { ptr, i64 } %i.ad, 0
   %i.af = extractvalue { ptr, i64 } %i.ad, 1
   %i.ag = ptrtoint ptr %i.ae to i64
@@ -421,7 +421,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i64 @llvm.read_register.i64(metadata !0)
-  %i.d = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %1, i64 4, i64 %i.c) #7, !srcloc !28 ; 3 uses
+  %i.d = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %1, i64 4, i64 %i.c) #7, !srcloc !27 ; 3 uses
   %i.e = extractvalue { ptr, i32, i64 } %i.d, 0
   %i.f = extractvalue { ptr, i32, i64 } %i.d, 1
   %i.g = extractvalue { ptr, i32, i64 } %i.d, 2
@@ -435,7 +435,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.i = tail call i64 @llvm.read_register.i64(metadata !0)
   %i.j = getelementptr i8, ptr %1, i64 4
-  %i.k = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.j, i64 4, i64 %i.i) #7, !srcloc !29 ; 3 uses
+  %i.k = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.j, i64 4, i64 %i.i) #7, !srcloc !28 ; 3 uses
   %i.l = extractvalue { ptr, i32, i64 } %i.k, 0
   %i.m = extractvalue { ptr, i32, i64 } %i.k, 1
   %i.n = extractvalue { ptr, i32, i64 } %i.k, 2
@@ -450,7 +450,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.q = tail call i64 @llvm.read_register.i64(metadata !0)
   %i.r = getelementptr i8, ptr %1, i64 8
-  %i.s = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.r, i64 4, i64 %i.q) #7, !srcloc !30 ; 3 uses
+  %i.s = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.r, i64 4, i64 %i.q) #7, !srcloc !29 ; 3 uses
   %i.t = extractvalue { ptr, i32, i64 } %i.s, 0
   %i.u = extractvalue { ptr, i32, i64 } %i.s, 1
   %i.v = extractvalue { ptr, i32, i64 } %i.s, 2
@@ -465,7 +465,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.y = tail call i64 @llvm.read_register.i64(metadata !0)
   %i.z = getelementptr i8, ptr %1, i64 12
-  %i.aa = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.z, i64 4, i64 %i.y) #7, !srcloc !31 ; 3 uses
+  %i.aa = tail call { ptr, i32, i64 } asm sideeffect "call __get_user_nocheck_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.z, i64 4, i64 %i.y) #7, !srcloc !30 ; 3 uses
   %i.ab = extractvalue { ptr, i32, i64 } %i.aa, 0
   %i.ac = extractvalue { ptr, i32, i64 } %i.aa, 1
   %i.ad = extractvalue { ptr, i32, i64 } %i.aa, 2
@@ -701,11 +701,10 @@ attributes #9 = { noredzone nounwind "no-builtin-wcslen" }
 !22 = !{i64 2158747867, i64 2158747883, i64 2158748077, i64 2158748172, i64 2158748195, i64 2158748228, i64 2158748259, i64 2158748298}
 !23 = !{i64 2153612577, i64 2153612589, i64 2153612603, i64 2153612654, i64 2153612693}
 !24 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!25 = !{i64 2148201723}
-!26 = !{i64 2158673981}
-!27 = !{i64 2158676112}
-!28 = !{i64 2158707521}
-!29 = !{i64 2158709937}
-!30 = !{i64 2158712155}
-!31 = !{i64 2158714429}
+!25 = !{i64 2158673981}
+!26 = !{i64 2158676112}
+!27 = !{i64 2158707521}
+!28 = !{i64 2158709937}
+!29 = !{i64 2158712155}
+!30 = !{i64 2158714429}
 end_hunk_0

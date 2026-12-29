@@ -91,7 +91,7 @@ bb.a:
   call void @down_read(ptr noundef @uts_sem) #5
   %i.c = getelementptr i8, ptr %0, i64 8          ; 2 uses
   %.val9 = load ptr, ptr %i.c, align 8
-  %i.d = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7, !srcloc !11
+  %i.d = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7
   %i.e = inttoptr i64 %i.d to ptr
   %i.f = getelementptr i8, ptr %i.e, i64 2088     ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8
@@ -179,5 +179,4 @@ attributes #7 = { nounwind memory(none) }
 !8 = !{i32 4, !"SkipRaxSetup", i32 1}
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !10 = !{!"auto-init"}
-!11 = !{i64 2147937678}
 end_hunk_0

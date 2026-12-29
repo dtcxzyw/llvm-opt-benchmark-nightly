@@ -25,7 +25,7 @@ target triple = "x86_64-unknown-linux-gnu"
 define dso_local i32 @do_mseal(i64 noundef %0, i64 noundef %1, i64 noundef %2) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
   %3 = alloca %struct.vma_iterator, align 8       ; 9 uses
-  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #5, !srcloc !15
+  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #5
   %i.b = inttoptr i64 %i.a to ptr
   %i.c = getelementptr i8, ptr %i.b, i64 1400     ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8              ; 7 uses
@@ -51,7 +51,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_mmap_lock_start_locking, i64 8), i1 false) #6
-          to label %__mmap_lock_trace_start_locking.exit.i [label %bb.e], !srcloc !16
+          to label %__mmap_lock_trace_start_locking.exit.i [label %bb.e], !srcloc !15
 
 bb.e:                                             ; preds = %bb.d
   tail call void @__mmap_lock_do_trace_start_locking(ptr noundef %i.d, i1 noundef zeroext true) #7
@@ -68,12 +68,12 @@ bb.f:                                             ; preds = %__mmap_lock_trace_s
   %i.p = load i32, ptr %i.o, align 4
   %i.q = add i32 %i.p, 1
   store i32 %i.q, ptr %i.o, align 4
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !17
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %__mmap_lock_trace_start_locking.exit.i
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_mmap_lock_acquire_returned, i64 8), i1 false) #6
-          to label %mmap_write_lock_killable.exit [label %bb.h], !srcloc !16
+          to label %mmap_write_lock_killable.exit [label %bb.h], !srcloc !15
 
 bb.h:                                             ; preds = %bb.g
   tail call void @__mmap_lock_do_trace_acquire_returned(ptr noundef %i.d, i1 noundef zeroext true, i1 noundef zeroext %.not.i) #7
@@ -123,13 +123,13 @@ range_contains_unmapped.exit:                     ; preds = %bb.j, %bb.i
   br i1 %i.ae, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %range_contains_unmapped.exit
-  %i.af = call fastcc i32 @mseal_apply(ptr noundef %i.d, i64 noundef %0, i64 noundef %i.k) #8, !srcloc !19
+  %i.af = call fastcc i32 @mseal_apply(ptr noundef %i.d, i64 noundef %0, i64 noundef %i.k) #8, !srcloc !18
   br label %bb.l
 
 bb.l:                                             ; preds = %range_contains_unmapped.exit.thread, %range_contains_unmapped.exit, %bb.k
   %.0 = phi i32 [ %i.af, %bb.k ], [ -12, %range_contains_unmapped.exit ], [ -12, %range_contains_unmapped.exit.thread ]
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_mmap_lock_released, i64 8), i1 false) #6
-          to label %__mmap_lock_trace_released.exit.i [label %bb.m], !srcloc !16
+          to label %__mmap_lock_trace_released.exit.i [label %bb.m], !srcloc !15
 
 bb.m:                                             ; preds = %bb.l
   call void @__mmap_lock_do_trace_released(ptr noundef %i.d, i1 noundef zeroext true) #7
@@ -149,7 +149,7 @@ bb.n:                                             ; preds = %__mmap_lock_trace_r
 
 mmap_write_unlock.exit:                           ; preds = %__mmap_lock_trace_released.exit.i, %bb.n
   %i.ai = getelementptr i8, ptr %i.d, i64 520     ; 2 uses
-  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !20
+  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !19
   %i.aj = load i32, ptr %i.ai, align 8
   %i.ak = add i32 %i.aj, 1
   store i32 %i.ak, ptr %i.ai, align 8
@@ -207,7 +207,7 @@ vma_flags_set_flag.exit:                          ; preds = %.lr.ph
   %i.r = call i64 @llvm.umin.i64(i64 %i.n, i64 %2)
   %i.s = call i64 @llvm.umax.i64(i64 %i.l, i64 %1)
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
-  store i64 0, ptr %4, align 8, !annotation !21
+  store i64 0, ptr %4, align 8, !annotation !20
   %i.t = load i64, ptr %i.o, align 32
   %i.u = or i64 %i.t, 4398046511104
   store i64 %i.u, ptr %4, align 8
@@ -368,12 +368,11 @@ attributes #8 = { noredzone "no-builtin-wcslen" }
 !11 = !{i64 2151129118, i64 2151128993}
 !12 = !{i64 2151129641, i64 2151130733, i64 2151130766, i64 2151130801, i64 2151130817, i64 2151131744, i64 2151131802, i64 2151131851, i64 2151131661, i64 2151130876, i64 2151130908, i64 2151130991}
 !13 = !{i64 2151132151, i64 2151132027}
-!14 = distinct !{!14, !18}
-!15 = !{i64 2147952669}
-!16 = !{i64 2148623818, i64 2148623858, i64 2148623975, i64 2148623996, i64 2148624039, i64 2148624054, i64 2148624087, i64 2148624121, i64 2148624145}
-!17 = !{i64 2150809962}
-!18 = !{!"llvm.loop.mustprogress"}
-!19 = !{i64 5021}
-!20 = !{i64 2150810235}
-!21 = !{!"auto-init"}
+!14 = distinct !{!14, !17}
+!15 = !{i64 2148623818, i64 2148623858, i64 2148623975, i64 2148623996, i64 2148624039, i64 2148624054, i64 2148624087, i64 2148624121, i64 2148624145}
+!16 = !{i64 2150809962}
+!17 = !{!"llvm.loop.mustprogress"}
+!18 = !{i64 5021}
+!19 = !{i64 2150810235}
+!20 = !{!"auto-init"}
 end_hunk_0

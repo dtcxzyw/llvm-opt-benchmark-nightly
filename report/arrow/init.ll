@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %mi_atomic_once.exit
   %i.d = tail call ptr @llvm.thread.pointer.p0()
   %i.e = ptrtoint ptr %i.d to i64                 ; 2 uses
   tail call void (ptr, ...) @_mi_verbose_message(ptr noundef nonnull @.str.1, i64 noundef %i.e) #13
-  %i.f = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 0) #14, !srcloc !82
+  %i.f = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 0) #14
   %i.g = extractvalue { i32, i32, i32, i32 } %i.f, 0 ; 2 uses
   %i.h = icmp ugt i32 %i.g, 6
   br i1 %i.h, label %mi_cpuid.exit1.i, label %mi_cpuid.exit.i
@@ -212,11 +212,11 @@ mi_cpuid.exit.i:                                  ; preds = %bb.b
   br i1 %.not.i9, label %mi_detect_cpu_features.exit, label %mi_cpuid.exit1.thread12.i
 
 mi_cpuid.exit1.thread12.i:                        ; preds = %mi_cpuid.exit.i
-  %i.i = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 1, 8) 1) #14, !srcloc !83
+  %i.i = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 1, 8) 1) #14, !srcloc !82
   br label %bb.c
 
 mi_cpuid.exit1.i:                                 ; preds = %bb.b
-  %i.j = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 1, 8) 7) #14, !srcloc !83 ; 2 uses
+  %i.j = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 1, 8) 7) #14, !srcloc !82 ; 2 uses
   %i.k = extractvalue { i32, i32, i32, i32 } %i.j, 1
   %i.l = extractvalue { i32, i32, i32, i32 } %i.j, 3
   %i.m = trunc i32 %i.l to i8
@@ -227,7 +227,7 @@ mi_cpuid.exit1.i:                                 ; preds = %bb.b
   %i.q = trunc i32 %i.p to i8
   %i.r = and i8 %i.q, 1
   store i8 %i.r, ptr @_mi_cpu_has_erms, align 64, !tbaa !52
-  %i.s = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 1, 8) 1) #14, !srcloc !83
+  %i.s = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 1, 8) 1) #14, !srcloc !82
   br label %bb.c
 
 bb.c:                                             ; preds = %mi_cpuid.exit1.i, %mi_cpuid.exit1.thread12.i
@@ -320,14 +320,14 @@ mi_atomic_once.exit.thread:                       ; preds = %bb.a, %bb.k, %bb.l,
 declare void @__mi_stat_increase_mt(ptr noundef, i64 noundef) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define hidden void @mi_thread_done() local_unnamed_addr #1 !guid !84 {
+define hidden void @mi_thread_done() local_unnamed_addr #1 !guid !83 {
 bb.a:
   tail call void @_mi_thread_done(ptr noundef null)
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_mi_thread_done(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #1 !guid !86 {
+define hidden void @_mi_thread_done(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #1 !guid !85 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %bb.b, label %bb.c
@@ -372,7 +372,7 @@ bb.f:                                             ; preds = %_mi_is_main_thread.
   tail call void @_mi_prim_thread_associate_default_heap(ptr noundef nonnull %i.l) #13
   %i.n = load ptr, ptr %.0, align 8, !tbaa !49
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 32
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !87   ; 8 uses
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !86   ; 8 uses
   %i.q = icmp ne ptr %i.p, null
   %i.r = icmp ne ptr %i.p, @_mi_heap_empty
   %i.s = and i1 %i.q, %i.r
@@ -381,14 +381,14 @@ bb.f:                                             ; preds = %_mi_is_main_thread.
 bb.g:                                             ; preds = %bb.f
   %i.t = load ptr, ptr %i.p, align 8, !tbaa !49
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 40
-  %i.v = load ptr, ptr %i.u, align 8, !tbaa !88   ; 2 uses
+  %i.v = load ptr, ptr %i.u, align 8, !tbaa !87   ; 2 uses
   %.not22.i = icmp eq ptr %i.v, null
   br i1 %.not22.i, label %._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.g, %bb.i
   %.023.i = phi ptr [ %i.x, %bb.i ], [ %i.v, %bb.g ] ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.023.i, i64 208
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !89   ; 2 uses
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !88   ; 2 uses
   %.not19.i = icmp eq ptr %.023.i, %i.p
   br i1 %.not19.i, label %bb.i, label %bb.h
 
@@ -398,7 +398,7 @@ bb.h:                                             ; preds = %.lr.ph.i
 
 bb.i:                                             ; preds = %bb.h, %.lr.ph.i
   %.not.i = icmp eq ptr %i.x, null
-  br i1 %.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !85
+  br i1 %.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !84
 
 ._crit_edge.i:                                    ; preds = %bb.i, %bb.g
   %.not18.i = icmp eq ptr %i.p, @heap_main
@@ -424,7 +424,7 @@ bb.l:                                             ; preds = %bb.d, %bb.c, %bb.b,
 declare void @__mi_stat_decrease_mt(ptr noundef, i64 noundef) local_unnamed_addr #5
 
 ; Function Attrs: noinline nounwind uwtable
-define internal fastcc void @mi_tld_free(ptr noundef %0) unnamed_addr #7 !guid !91 {
+define internal fastcc void @mi_tld_free(ptr noundef %0) unnamed_addr #7 !guid !90 {
 bb.a:
   %i.a = icmp ult ptr %0, inttoptr (i64 2 to ptr)
   br i1 %i.a, label %bb.c, label %bb.b
@@ -442,7 +442,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_mi_heap_set_default_direct(ptr noundef %0) local_unnamed_addr #1 !guid !92 {
+define hidden void @_mi_heap_set_default_direct(ptr noundef %0) local_unnamed_addr #1 !guid !91 {
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_mi_heap_default)
   store ptr %0, ptr %i.a, align 8, !tbaa !48
@@ -456,7 +456,7 @@ declare nonnull ptr @llvm.threadlocal.address.p0(ptr nonnull) #8
 declare void @_mi_prim_thread_associate_default_heap(ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define hidden void @mi_thread_set_in_threadpool() local_unnamed_addr #1 !guid !93 {
+define hidden void @mi_thread_set_in_threadpool() local_unnamed_addr #1 !guid !92 {
 bb.a:
   %i.a = tail call fastcc ptr @mi_tld()           ; 2 uses
   %.not = icmp eq ptr %i.a, null
@@ -472,7 +472,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree noinline norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define hidden zeroext i1 @_mi_preloading() local_unnamed_addr #9 !guid !94 {
+define hidden zeroext i1 @_mi_preloading() local_unnamed_addr #9 !guid !93 {
 bb.a:
   %.b = load i1, ptr @os_preloading, align 1
   %not..b = xor i1 %.b, true
@@ -480,7 +480,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden zeroext i1 @mi_is_redirected() local_unnamed_addr #1 !guid !95 {
+define hidden zeroext i1 @mi_is_redirected() local_unnamed_addr #1 !guid !94 {
 bb.a:
   %i.a = tail call zeroext i1 @_mi_is_redirected() #13
   ret i1 %i.a
@@ -489,7 +489,7 @@ bb.a:
 declare zeroext i1 @_mi_is_redirected() local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_mi_auto_process_init() local_unnamed_addr #1 !guid !96 {
+define hidden void @_mi_auto_process_init() local_unnamed_addr #1 !guid !95 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
   tail call fastcc void @mi_heap_main_init()
@@ -517,9 +517,9 @@ bb.c:                                             ; preds = %mi_process_setup_au
 
 bb.d:                                             ; preds = %bb.c, %mi_process_setup_auto_thread_done.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
-  store ptr null, ptr %i.a, align 8, !tbaa !98
+  store ptr null, ptr %i.a, align 8, !tbaa !97
   %i.d = call zeroext i1 @_mi_allocator_init(ptr noundef nonnull %i.a) #13 ; 0 uses
-  %i.e = load ptr, ptr %i.a, align 8, !tbaa !98
+  %i.e = load ptr, ptr %i.a, align 8, !tbaa !97
   %.not = icmp eq ptr %i.e, null
   br i1 %.not, label %bb.h, label %bb.e
 
@@ -532,7 +532,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.g, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.h = load ptr, ptr %i.a, align 8, !tbaa !98
+  %i.h = load ptr, ptr %i.a, align 8, !tbaa !97
   call void @_mi_fputs(ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef %i.h) #13
   br label %bb.h
 
@@ -571,9 +571,9 @@ declare i32 @mi_reserve_huge_os_pages_interleave(i64 noundef, i64 noundef, i64 n
 declare i32 @mi_reserve_os_memory(i64 noundef, i1 noundef zeroext, i1 noundef zeroext) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define hidden void @mi_process_done() local_unnamed_addr #1 !guid !99 {
+define hidden void @mi_process_done() local_unnamed_addr #1 !guid !98 {
 bb.a:
-  %i.a = load i8, ptr @_mi_process_is_initialized, align 1, !tbaa !52, !range !100, !noundef !101
+  %i.a = load i8, ptr @_mi_process_is_initialized, align 1, !tbaa !52, !range !99, !noundef !100
   %i.b = trunc nuw i8 %i.a to i1
   %.not = xor i1 %i.b, true
   %.b = load i1, ptr @mi_process_done.process_done, align 1
@@ -635,7 +635,7 @@ declare void @_mi_stats_print(ptr noundef, ptr noundef, ptr noundef) local_unnam
 declare void @_mi_allocator_done() local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_mi_auto_process_done() local_unnamed_addr #1 !guid !102 {
+define hidden void @_mi_auto_process_done() local_unnamed_addr #1 !guid !101 {
 bb.a:
   %i.a = tail call i64 @_mi_option_get_fast(i32 noundef 22) #13
   %i.b = icmp sgt i64 %i.a, 1
@@ -793,25 +793,24 @@ attributes #14 = { nounwind memory(none) }
 !79 = !{i64 7194716701393342705}
 !80 = !{i64 -8594487931142313976}
 !81 = !{i64 4601602629461307091}
-!82 = !{i64 2152261104, i64 2152261186, i64 2152261267}
-!83 = !{i64 2152261480, i64 2152261562, i64 2152261643}
-!84 = !{i64 -181197720278677905}
-!85 = distinct !{!85, !90}
-!86 = !{i64 5674957811715718137}
-!87 = !{!46, !35, i64 32}
-!88 = !{!46, !35, i64 40}
-!89 = !{!37, !35, i64 208}
-!90 = !{!"llvm.loop.mustprogress"}
-!91 = !{i64 -3514093751938902892}
-!92 = !{i64 -6549377020782850235}
-!93 = !{i64 3319789006901414520}
-!94 = !{i64 -8697356902617217174}
-!95 = !{i64 777639414699083473}
-!96 = !{i64 -7786908061130995261}
-!97 = !{!"p1 omnipotent char", !29, i64 0}
-!98 = !{!97, !97, i64 0}
-!99 = !{i64 -8545856787186673869}
-!100 = !{i8 0, i8 2}
-!101 = !{}
-!102 = !{i64 -3582508792725891213}
+!82 = !{i64 2152261480, i64 2152261562, i64 2152261643}
+!83 = !{i64 -181197720278677905}
+!84 = distinct !{!84, !89}
+!85 = !{i64 5674957811715718137}
+!86 = !{!46, !35, i64 32}
+!87 = !{!46, !35, i64 40}
+!88 = !{!37, !35, i64 208}
+!89 = !{!"llvm.loop.mustprogress"}
+!90 = !{i64 -3514093751938902892}
+!91 = !{i64 -6549377020782850235}
+!92 = !{i64 3319789006901414520}
+!93 = !{i64 -8697356902617217174}
+!94 = !{i64 777639414699083473}
+!95 = !{i64 -7786908061130995261}
+!96 = !{!"p1 omnipotent char", !29, i64 0}
+!97 = !{!96, !96, i64 0}
+!98 = !{i64 -8545856787186673869}
+!99 = !{i8 0, i8 2}
+!100 = !{}
+!101 = !{i64 -3582508792725891213}
 end_hunk_0

@@ -183,7 +183,7 @@ bb.b:                                             ; preds = %copy_to_user.exit
   %i.k = add i64 %.031, 8                         ; 2 uses
   %i.l = add i64 %.01829, -8                      ; 2 uses
   %.not21 = icmp eq i64 %i.l, 0
-  br i1 %.not21, label %copy_to_user.exit._crit_edge, label %.lr.ph, !llvm.loop !13
+  br i1 %.not21, label %copy_to_user.exit._crit_edge, label %.lr.ph, !llvm.loop !12
 
 copy_to_user.exit._crit_edge:                     ; preds = %bb.b, %.lr.ph, %copy_to_user.exit
   %.0.lcssa.ph = phi i64 [ %i.k, %bb.b ], [ %.031, %.lr.ph ], [ %.031, %copy_to_user.exit ]
@@ -234,7 +234,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.k = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !12
+  %i.k = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.l = inttoptr i64 %i.k to ptr                 ; 2 uses
   %i.m = getelementptr i8, ptr %i.l, i64 2008
   %i.n = getelementptr i8, ptr %i.l, i64 1528
@@ -272,7 +272,7 @@ bb.h:                                             ; preds = %bb.g
   %i.w = add i64 %.044, 8                         ; 2 uses
   %i.x = add i64 %.02342, -8                      ; 2 uses
   %.not31 = icmp eq i64 %i.x, 0
-  br i1 %.not31, label %copy_from_user.exit._crit_edge, label %copy_from_user.exit, !llvm.loop !14
+  br i1 %.not31, label %copy_from_user.exit._crit_edge, label %copy_from_user.exit, !llvm.loop !13
 
 copy_from_user.exit._crit_edge:                   ; preds = %bb.h, %bb.g, %copy_from_user.exit
   %.0.lcssa.ph = phi i64 [ %i.w, %bb.h ], [ %.044, %bb.g ], [ %.044, %copy_from_user.exit ]
@@ -355,7 +355,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.t = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !12
+  %i.t = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.u = inttoptr i64 %i.t to ptr                 ; 2 uses
   %i.v = getelementptr i8, ptr %i.u, i64 2008
   %i.w = getelementptr i8, ptr %i.u, i64 1528
@@ -405,7 +405,7 @@ bb.b:                                             ; preds = %bb.a
 
 arch_test_bit.exit:                               ; preds = %bb.b
   %i.f = zext nneg i32 %i.c to i64
-  %i.g = tail call i8 asm sideeffect " btq  $2,$1", "={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @__cpu_online_mask, i64 range(i64 0, 1048576) %i.f) #12, !srcloc !15 ; 2 uses
+  %i.g = tail call i8 asm sideeffect " btq  $2,$1", "={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @__cpu_online_mask, i64 range(i64 0, 1048576) %i.f) #12, !srcloc !14 ; 2 uses
   %i.h = icmp ult i8 %i.g, 2
   tail call void @llvm.assume(i1 %i.h)
   %i.i = trunc nuw i8 %i.g to i1
@@ -561,8 +561,7 @@ attributes #13 = { nounwind memory(none) }
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !10 = !{!"auto-init"}
 !11 = !{!"llvm.loop.mustprogress"}
-!12 = !{i64 2148332579}
+!12 = distinct !{!12, !11}
 !13 = distinct !{!13, !11}
-!14 = distinct !{!14, !11}
-!15 = !{i64 2148556028}
+!14 = !{i64 2148556028}
 end_hunk_0
