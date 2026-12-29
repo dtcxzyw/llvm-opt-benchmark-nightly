@@ -205,11 +205,12 @@ define internal noundef i32 @xyz_to_eac(ptr nofree noundef readonly captures(non
   %i.bl = fsub nsz float %i.ap, %i.bk
   store float %i.bl, ptr %6, align 4, !tbaa !29
   store float %i.av, ptr %7, align 4, !tbaa !29
-  %i.bm = insertelement <4 x i32> poison, i32 %i.bj, i64 0
+  %i.bm = insertelement <4 x i32> poison, i32 %i.bj, i64 0 ; 2 uses
   %i.bn = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.bo = shufflevector <4 x i32> %i.bm, <4 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
+  %i.bo = shufflevector <4 x i32> %i.bm, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.bp = icmp sgt <16 x i32> %i.bo, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.bq = add <16 x i32> %i.bo, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <4 x i32> %i.bm, <4 x i32> poison, <16 x i32> zeroinitializer
+  %i.bq = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.br = shufflevector <4 x i32> %i.bn, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.bs = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.bq, <16 x i32> %i.br)
   %i.bt = trunc <16 x i32> %i.bs to <16 x i16>
@@ -612,7 +613,7 @@ define internal noundef i32 @xyz_to_mercator(ptr nofree readnone captures(none) 
   %i.al = tail call nsz float @llvm.floor.f32(float %i.ak)
   %i.am = insertelement <2 x float> poison, float %i.al, i64 0
   %i.an = insertelement <2 x float> %i.am, float %i.aj, i64 1
-  %i.ao = fptosi <2 x float> %i.an to <2 x i32>   ; 4 uses
+  %i.ao = fptosi <2 x float> %i.an to <2 x i32>   ; 5 uses
   %i.ap = extractelement <2 x i32> %i.ao, i64 0   ; 4 uses
   %i.aq = tail call i32 @llvm.smin.i32(i32 %i.ap, i32 %3)
   %.inv35 = icmp sgt i32 %i.ap, 0
@@ -636,9 +637,10 @@ define internal noundef i32 @xyz_to_mercator(ptr nofree readnone captures(none) 
   %i.bf = extractelement <2 x float> %i.bd, i64 0
   store float %i.bf, ptr %7, align 4, !tbaa !29
   %i.bg = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.bh = shufflevector <2 x i32> %i.ao, <2 x i32> poison, <16 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %i.bh = shufflevector <2 x i32> %i.ao, <2 x i32> poison, <16 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
   %i.bi = icmp sgt <16 x i32> %i.bh, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.bj = add <16 x i32> %i.bh, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x i32> %i.ao, <2 x i32> poison, <16 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
+  %i.bj = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.bk = shufflevector <4 x i32> %i.bg, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.bl = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.bj, <16 x i32> %i.bk)
   %i.bm = trunc <16 x i32> %i.bl to <16 x i16>
@@ -855,7 +857,7 @@ define internal noundef i32 @xyz_to_ball(ptr nofree readnone captures(none) %0, 
   %i.ah = tail call nsz float @llvm.floor.f32(float %i.ag)
   %i.ai = insertelement <2 x float> poison, float %i.af, i64 0
   %i.aj = insertelement <2 x float> %i.ai, float %i.ah, i64 1
-  %i.ak = fptosi <2 x float> %i.aj to <2 x i32>   ; 4 uses
+  %i.ak = fptosi <2 x float> %i.aj to <2 x i32>   ; 5 uses
   %i.al = extractelement <2 x i32> %i.ak, i64 1   ; 4 uses
   %i.am = tail call i32 @llvm.smin.i32(i32 %i.al, i32 %3)
   %.inv39 = icmp sgt i32 %i.al, 0
@@ -879,9 +881,10 @@ define internal noundef i32 @xyz_to_ball(ptr nofree readnone captures(none) %0, 
   %i.bb = extractelement <2 x float> %i.az, i64 1
   store float %i.bb, ptr %7, align 4, !tbaa !29
   %i.bc = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.bd = shufflevector <2 x i32> %i.ak, <2 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
+  %i.bd = shufflevector <2 x i32> %i.ak, <2 x i32> poison, <16 x i32> zeroinitializer
   %i.be = icmp sgt <16 x i32> %i.bd, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.bf = add <16 x i32> %i.bd, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x i32> %i.ak, <2 x i32> poison, <16 x i32> zeroinitializer
+  %i.bf = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.bg = shufflevector <4 x i32> %i.bc, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.bh = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.bf, <16 x i32> %i.bg)
   %i.bi = trunc <16 x i32> %i.bh to <16 x i16>
@@ -1093,7 +1096,7 @@ define internal noundef i32 @xyz_to_hammer(ptr nofree readnone captures(none) %0
   %i.ab = fmul nsz <2 x float> %i.aa, splat (float 5.000000e-01) ; 2 uses
   %i.ac = tail call nsz <2 x float> @llvm.floor.v2f32(<2 x float> %i.ab)
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.ae = fptosi <2 x float> %i.ac to <2 x i32>   ; 4 uses
+  %i.ae = fptosi <2 x float> %i.ac to <2 x i32>   ; 5 uses
   %i.af = sitofp nsz <2 x i32> %i.ae to <2 x float>
   %i.ag = extractelement <2 x i32> %i.ae, i64 1   ; 4 uses
   %i.ah = tail call i32 @llvm.smin.i32(i32 %i.ag, i32 %3)
@@ -1117,9 +1120,10 @@ define internal noundef i32 @xyz_to_hammer(ptr nofree readnone captures(none) %0
   %i.av = extractelement <2 x float> %i.at, i64 1
   store float %i.av, ptr %7, align 4, !tbaa !29
   %i.aw = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.ax = shufflevector <2 x i32> %i.ae, <2 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
+  %i.ax = shufflevector <2 x i32> %i.ae, <2 x i32> poison, <16 x i32> zeroinitializer
   %i.ay = icmp sgt <16 x i32> %i.ax, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.az = add <16 x i32> %i.ax, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x i32> %i.ae, <2 x i32> poison, <16 x i32> zeroinitializer
+  %i.az = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.ba = shufflevector <4 x i32> %i.aw, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.bb = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.az, <16 x i32> %i.ba)
   %i.bc = trunc <16 x i32> %i.bb to <16 x i16>
@@ -1325,7 +1329,7 @@ define internal noundef i32 @xyz_to_sinusoidal(ptr nofree readnone captures(none
   %i.x = fmul nsz <2 x float> %i.w, %i.v          ; 2 uses
   %i.y = tail call nsz <2 x float> @llvm.floor.v2f32(<2 x float> %i.x)
   %i.z = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.aa = fptosi <2 x float> %i.y to <2 x i32>    ; 4 uses
+  %i.aa = fptosi <2 x float> %i.y to <2 x i32>    ; 5 uses
   %i.ab = sitofp nsz <2 x i32> %i.aa to <2 x float>
   %i.ac = extractelement <2 x i32> %i.aa, i64 1   ; 4 uses
   %i.ad = tail call i32 @llvm.smin.i32(i32 %i.ac, i32 %3)
@@ -1349,9 +1353,10 @@ define internal noundef i32 @xyz_to_sinusoidal(ptr nofree readnone captures(none
   %i.ar = extractelement <2 x float> %i.ap, i64 1
   store float %i.ar, ptr %7, align 4, !tbaa !29
   %i.as = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.at = shufflevector <2 x i32> %i.aa, <2 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
+  %i.at = shufflevector <2 x i32> %i.aa, <2 x i32> poison, <16 x i32> zeroinitializer
   %i.au = icmp sgt <16 x i32> %i.at, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.av = add <16 x i32> %i.at, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x i32> %i.aa, <2 x i32> poison, <16 x i32> zeroinitializer
+  %i.av = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.aw = shufflevector <4 x i32> %i.as, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.ax = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.av, <16 x i32> %i.aw)
   %i.ay = trunc <16 x i32> %i.ax to <16 x i16>
@@ -1754,7 +1759,7 @@ define internal range(i32 0, 2) i32 @xyz_to_hequirect(ptr nofree readnone captur
   %i.v = fmul nsz <2 x float> %i.u, %i.t          ; 2 uses
   %i.w = tail call nsz <2 x float> @llvm.floor.v2f32(<2 x float> %i.v)
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.y = fptosi <2 x float> %i.w to <2 x i32>     ; 4 uses
+  %i.y = fptosi <2 x float> %i.w to <2 x i32>     ; 5 uses
   %i.z = sitofp nsz <2 x i32> %i.y to <2 x float>
   %i.aa = extractelement <2 x i32> %i.y, i64 1    ; 4 uses
   %i.ab = tail call i32 @llvm.smin.i32(i32 %i.aa, i32 %3)
@@ -1778,9 +1783,10 @@ define internal range(i32 0, 2) i32 @xyz_to_hequirect(ptr nofree readnone captur
   %i.ap = extractelement <2 x float> %i.an, i64 1
   store float %i.ap, ptr %7, align 4, !tbaa !29
   %i.aq = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.ar = shufflevector <2 x i32> %i.y, <2 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
+  %i.ar = shufflevector <2 x i32> %i.y, <2 x i32> poison, <16 x i32> zeroinitializer
   %i.as = icmp sgt <16 x i32> %i.ar, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.at = add <16 x i32> %i.ar, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x i32> %i.y, <2 x i32> poison, <16 x i32> zeroinitializer
+  %i.at = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.au = shufflevector <4 x i32> %i.aq, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.av = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.at, <16 x i32> %i.au)
   %i.aw = trunc <16 x i32> %i.av to <16 x i16>
@@ -2183,7 +2189,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ab = fmul nsz <2 x float> %i.aa, %i.z        ; 2 uses
   %i.ac = tail call nsz <2 x float> @llvm.floor.v2f32(<2 x float> %i.ab)
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.ae = fptosi <2 x float> %i.ac to <2 x i32>   ; 4 uses
+  %i.ae = fptosi <2 x float> %i.ac to <2 x i32>   ; 5 uses
   %i.af = sitofp nsz <2 x i32> %i.ae to <2 x float>
   %i.ag = extractelement <2 x i32> %i.ae, i64 1   ; 4 uses
   %i.ah = tail call i32 @llvm.smin.i32(i32 %i.ag, i32 %3)
@@ -2207,9 +2213,10 @@ bb.b:                                             ; preds = %bb.a
   %i.av = extractelement <2 x float> %i.at, i64 1
   store float %i.av, ptr %7, align 4, !tbaa !29
   %i.aw = insertelement <4 x i32> poison, i32 %2, i64 0
-  %i.ax = shufflevector <2 x i32> %i.ae, <2 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
+  %i.ax = shufflevector <2 x i32> %i.ae, <2 x i32> poison, <16 x i32> zeroinitializer
   %i.ay = icmp sgt <16 x i32> %i.ax, <i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3, i32 0, i32 -1, i32 -2, i32 -3>
-  %i.az = add <16 x i32> %i.ax, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x i32> %i.ae, <2 x i32> poison, <16 x i32> zeroinitializer
+  %i.az = add <16 x i32> %8, <i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3, i32 0, i32 1, i32 2, i32 3>
   %i.ba = shufflevector <4 x i32> %i.aw, <4 x i32> poison, <16 x i32> zeroinitializer
   %i.bb = tail call <16 x i32> @llvm.smin.v16i32(<16 x i32> %i.az, <16 x i32> %i.ba)
   %i.bc = trunc <16 x i32> %i.bb to <16 x i16>

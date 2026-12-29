@@ -206,10 +206,11 @@ vector.ph:                                        ; preds = %.preheader.preheade
   %i.ch = and i64 %wide.trip.count.i.i, 7
   %n.vec = sub nuw nsw i64 %i.cg, %i.ch           ; 2 uses
   %i.ci = add nsw i64 %n.vec, %i.cf
-  %broadcast.splatinsert = insertelement <8 x float> poison, float %i.al, i64 0
+  %broadcast.splatinsert = insertelement <8 x float> poison, float %i.al, i64 0 ; 2 uses
   %broadcast.splatinsert55 = insertelement <8 x float> poison, float %i.cd, i64 0
-  %i.cj = shufflevector <8 x float> %broadcast.splatinsert55, <8 x float> poison, <24 x i32> zeroinitializer
-  %i.ck = shufflevector <8 x float> %broadcast.splatinsert, <8 x float> poison, <24 x i32> zeroinitializer ; 2 uses
+  %12 = shufflevector <8 x float> %broadcast.splatinsert55, <8 x float> poison, <24 x i32> zeroinitializer
+  %i.cj = shufflevector <8 x float> %broadcast.splatinsert, <8 x float> poison, <24 x i32> zeroinitializer
+  %i.ck = shufflevector <8 x float> %broadcast.splatinsert, <8 x float> poison, <24 x i32> zeroinitializer
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -225,8 +226,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %wide.vec63 = load <24 x float>, ptr %i.co, align 4, !tbaa !179, !alias.scope !939, !noalias !947
   %wide.vec67 = load <24 x float>, ptr %i.cp, align 4, !tbaa !179, !alias.scope !948
   %i.cr = fmul <24 x float> %wide.vec59, %wide.vec63
-  %i.cs = fmul <24 x float> %i.ck, %i.cr
-  %i.ct = call <24 x float> @llvm.fmuladd.v24f32(<24 x float> %i.cj, <24 x float> %wide.vec, <24 x float> %i.cs)
+  %i.cs = fmul <24 x float> %i.cj, %i.cr
+  %i.ct = call <24 x float> @llvm.fmuladd.v24f32(<24 x float> %12, <24 x float> %wide.vec, <24 x float> %i.cs)
   %interleaved.vec = call <24 x float> @llvm.fmuladd.v24f32(<24 x float> %i.ct, <24 x float> %i.ck, <24 x float> %wide.vec67)
   store <24 x float> %interleaved.vec, ptr %i.cq, align 4, !tbaa !179, !alias.scope !949
   %index.next = add nuw i64 %index, 8             ; 2 uses

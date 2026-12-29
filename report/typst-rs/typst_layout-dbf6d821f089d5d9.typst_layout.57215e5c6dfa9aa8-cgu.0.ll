@@ -205,12 +205,15 @@ _RNvMs6_NtNtNtCsdaEETE4DqmE_13typst_library11foundations7content5fieldINtB5_8Set
 
 bb.x:                                             ; preds = %.noexc107
   %i.fa = load <2 x double>, ptr %i.az, align 8, !alias.scope !38672
-  %i.fb = fadd <2 x double> %i.ey, %i.fa          ; 2 uses
+  %i.fb = fadd <2 x double> %i.ey, %i.fa          ; 4 uses
   %i.fc = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.fd = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %i.fe = shufflevector <4 x double> %i.fc, <4 x double> %i.fd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7> ; 2 uses
+  %i.fe = shufflevector <4 x double> %i.fc, <4 x double> %i.fd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
   %i.ff = fcmp ord <8 x double> %i.fe, zeroinitializer
-  %i.fg = select <8 x i1> %i.ff, <8 x double> %i.fe, <8 x double> zeroinitializer
+  %7 = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %8 = shufflevector <2 x double> %i.fb, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %9 = shufflevector <4 x double> %7, <4 x double> %8, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
+  %i.fg = select <8 x i1> %i.ff, <8 x double> %9, <8 x double> zeroinitializer
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %.noexc107
@@ -613,20 +616,25 @@ bb.ea:                                            ; preds = %.outer2847, %bb.eg
 
 bb.eb:                                            ; preds = %bb.ea
   %i.rl = icmp eq ptr %.sroa.20150.0.i.i.i, %i.qu
-  br i1 %i.rl, label %.loopexit.i.i.i.i, label %.peel.next.i.i.i.i
+  br i1 %i.rl, label %bb.ec, label %.peel.next.i.i.i.i
 
-.peel.next.i.i.i.i:                               ; preds = %bb.eb, %bb.ec
-  %.promoted15.pn.i.i.i.i = phi ptr [ %i.rm, %bb.ec ], [ %.sroa.20150.0.i.i.i, %bb.eb ] ; 3 uses
+.peel.next.i.i.i.i:                               ; preds = %bb.eb, %7
+  %.promoted15.pn.i.i.i.i = phi ptr [ %i.rm, %7 ], [ %.sroa.20150.0.i.i.i, %bb.eb ] ; 3 uses
   %i.rm = getelementptr inbounds nuw i8, ptr %.promoted15.pn.i.i.i.i, i64 16 ; 3 uses
   %storemerge21.i.i.i.i = load i64, ptr %.promoted15.pn.i.i.i.i, align 8, !alias.scope !46397, !noalias !46398, !noundef !39 ; 2 uses
   %storemerge.in.i.i.i.i = getelementptr i8, ptr %.promoted15.pn.i.i.i.i, i64 8
   %storemerge.i.i.i.i = load i64, ptr %storemerge.in.i.i.i.i, align 8, !alias.scope !46399, !noalias !46398, !noundef !39 ; 2 uses
   %i.rn = icmp ult i64 %storemerge21.i.i.i.i, %storemerge.i.i.i.i
-  br i1 %i.rn, label %.loopexit.i.i52.i, label %bb.ec
+  br i1 %i.rn, label %.loopexit.i.i52.i, label %7
 
-bb.ec:                                            ; preds = %.peel.next.i.i.i.i
-  %i.ro = icmp eq ptr %i.rm, %i.qu
-  br i1 %i.ro, label %.loopexit.i.i.i.i, label %.peel.next.i.i.i.i, !llvm.loop !45948
+7:                                                ; preds = %.peel.next.i.i.i.i
+  %8 = icmp eq ptr %i.rm, %i.qu
+  br i1 %8, label %bb.ec, label %.peel.next.i.i.i.i, !llvm.loop !45948
+
+bb.ec:                                            ; preds = %bb.eb, %7
+  %.val87.i.i.i = load i64, ptr %i.v, align 8, !noalias !46394 ; 2 uses
+  %i.ro = icmp eq i64 %.val87.i.i.i, 0
+  br i1 %i.ro, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecjEECs7tN9tvpkfrg_12typst_layout.exit96.i.i.i, label %bb.ed
 
 .loopexit.i.i52.i:                                ; preds = %.peel.next.i.i.i.i, %bb.ea
   %.sroa.20150.2.i.i.i = phi ptr [ %.sroa.20150.0.i.i.i, %bb.ea ], [ %i.rm, %.peel.next.i.i.i.i ] ; 2 uses
@@ -635,12 +643,7 @@ bb.ec:                                            ; preds = %.peel.next.i.i.i.i
   %i.rp = icmp ult i64 %.lcssa.i.i.i.i, %i.ic
   br i1 %i.rp, label %bb.eg, label %.invoke814.i.i.i
 
-.loopexit.i.i.i.i:                                ; preds = %bb.eb, %bb.ec
-  %.val87.i.i.i = load i64, ptr %i.v, align 8, !noalias !46394 ; 2 uses
-  %7 = icmp eq i64 %.val87.i.i.i, 0
-  br i1 %7, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecjEECs7tN9tvpkfrg_12typst_layout.exit96.i.i.i, label %bb.ed
-
-bb.ed:                                            ; preds = %.loopexit.i.i.i.i
+bb.ed:                                            ; preds = %bb.ec
   %.val88.i.i.i = load ptr, ptr %i.gz, align 8, !noalias !46394, !nonnull !39, !noundef !39
   %i.rq = shl nuw i64 %.val87.i.i.i, 3
   call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val88.i.i.i, i64 noundef %i.rq, i64 noundef range(i64 1, -9223372036854775807) 8) #55, !noalias !46395
@@ -657,7 +660,7 @@ bb.ee:                                            ; preds = %_RINvNtCs3oUPovFnLW
   call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val86.i.i.i, i64 noundef %i.rs, i64 noundef range(i64 1, -9223372036854775807) 8) #55, !noalias !46395
   br label %.body34.i.i
 
-_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecjEECs7tN9tvpkfrg_12typst_layout.exit96.i.i.i: ; preds = %bb.ed, %.loopexit.i.i.i.i
+_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecjEECs7tN9tvpkfrg_12typst_layout.exit96.i.i.i: ; preds = %bb.ed, %bb.ec
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !46394
   %.val.i24.i.i = load i64, ptr %i.w, align 8, !noalias !46394 ; 2 uses
   %i.rt = icmp eq i64 %.val.i24.i.i, 0
@@ -1060,12 +1063,12 @@ bb.im:                                            ; preds = %.peel.next.i126.i.i
   br i1 %i.agm, label %bb.in, label %.invoke.i85.i.i
 
 .loopexit.i132.i.i.i:                             ; preds = %bb.in, %bb.il, %bb.im
-  %.sroa.049.10132.i.i.i = phi i1 [ false, %bb.im ], [ false, %bb.il ], [ true, %bb.in ]
-  %.sroa.1151.6130.i.i.i = phi i64 [ %storemerge21.i128.i.i.i, %bb.im ], [ %.sroa.1151.4.i.i.i, %bb.il ], [ %i.agl, %bb.in ]
-  %.sroa.1953.8128.i.i.i = phi i64 [ %storemerge.i130.i.i.i, %bb.im ], [ %.sroa.1953.5.i.i.i, %bb.il ], [ %.sroa.1953.6.i.i.i, %bb.in ]
-  %.sroa.36.8124.i.i.i = phi ptr [ %i.agi, %bb.im ], [ %.sroa.36.5.i.i.i, %bb.il ], [ %.sroa.36.6.i.i.i, %bb.in ]
-  %.sroa.051.0.i.i.i = phi i8 [ %i.afr, %bb.im ], [ %i.afr, %bb.il ], [ %i.ago, %bb.in ] ; 4 uses
-  %.sroa.041.2.i.i.i = phi i64 [ %.sroa.041.1.i.i.i, %bb.im ], [ %.sroa.041.1.i.i.i, %bb.il ], [ %.lcssa.i138.i.i.i, %bb.in ]
+  %.sroa.049.10132.i.i.i = phi i1 [ false, %bb.im ], [ true, %bb.in ], [ false, %bb.il ]
+  %.sroa.1151.6130.i.i.i = phi i64 [ %storemerge21.i128.i.i.i, %bb.im ], [ %i.agl, %bb.in ], [ %.sroa.1151.4.i.i.i, %bb.il ]
+  %.sroa.1953.8128.i.i.i = phi i64 [ %storemerge.i130.i.i.i, %bb.im ], [ %.sroa.1953.6.i.i.i, %bb.in ], [ %.sroa.1953.5.i.i.i, %bb.il ]
+  %.sroa.36.8124.i.i.i = phi ptr [ %i.agi, %bb.im ], [ %.sroa.36.6.i.i.i, %bb.in ], [ %.sroa.36.5.i.i.i, %bb.il ]
+  %.sroa.051.0.i.i.i = phi i8 [ %i.afr, %bb.im ], [ %i.ago, %bb.in ], [ %i.afr, %bb.il ] ; 4 uses
+  %.sroa.041.2.i.i.i = phi i64 [ %.sroa.041.1.i.i.i, %bb.im ], [ %.lcssa.i138.i.i.i, %bb.in ], [ %.sroa.041.1.i.i.i, %bb.il ]
   switch i8 %.sroa.061.0.i.i.i, label %bb.iv [
     i8 1, label %bb.iq
     i8 5, label %bb.ir
