@@ -205,7 +205,7 @@ bb.dz:                                            ; preds = %p_count.exit83
 bb.ea:                                            ; preds = %bb.dz
   %i.ns = getelementptr inbounds nuw i8, ptr %i.nk, i64 1 ; 4 uses
   store ptr %i.ns, ptr %0, align 8, !tbaa !17
-  %i.nt = tail call ptr @__ctype_b_loc() #12, !inline_history !57
+  %i.nt = tail call ptr @__ctype_b_loc() #12
   %i.nu = load ptr, ptr %i.nt, align 8, !tbaa !34 ; 2 uses
   %i.nv = load i8, ptr %i.ns, align 1, !tbaa !29
   %i.nw = zext i8 %i.nv to i64
@@ -608,7 +608,7 @@ bb.dq:                                            ; preds = %bb.dp
   br i1 %i.mi, label %bb.dr, label %bb.dw
 
 bb.dr:                                            ; preds = %bb.dq
-  %i.mj = tail call ptr @__ctype_b_loc() #12, !inline_history !58
+  %i.mj = tail call ptr @__ctype_b_loc() #12
   %i.mk = load ptr, ptr %i.mj, align 8, !tbaa !34 ; 2 uses
   %i.ml = load i8, ptr %i.mf, align 1, !tbaa !29
   %i.mm = zext i8 %i.ml to i64
@@ -1011,7 +1011,7 @@ firstch.exit._crit_edge:                          ; preds = %firstch.exit
   br label %bb.ea
 
 bb.du:                                            ; preds = %firstch.exit
-  %i.vw = tail call ptr @__ctype_b_loc() #12, !inline_history !72
+  %i.vw = tail call ptr @__ctype_b_loc() #12
   %i.vx = load ptr, ptr %i.vw, align 8, !tbaa !34
   %i.vy = and i32 %.07.i, 255                     ; 3 uses
   %i.vz = zext nneg i32 %i.vy to i64              ; 2 uses

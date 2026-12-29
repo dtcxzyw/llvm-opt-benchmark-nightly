@@ -205,7 +205,7 @@ constant_time_lookup_niels.exit:                  ; preds = %vector.ph
   store <16 x i8> %i.eg, ptr %i.aj, align 16
   %i.ej = sext i32 %i.cl to i64                   ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !25)
-  %i.ek = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -134217729, 134217727) %i.ej) #7, !srcloc !12 ; 9 uses
+  %i.ek = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -134217729, 134217727) %i.ej) #7 ; 9 uses
   %i.el = load i64, ptr %4, align 16, !tbaa !9, !noalias !25 ; 2 uses
   %i.em = load i64, ptr %i.a, align 16, !tbaa !9, !alias.scope !25 ; 2 uses
   %i.en = xor i64 %i.em, %i.el
@@ -608,7 +608,7 @@ gf_add_RAW.exit26:                                ; preds = %bb.a, %gf_add_RAW.e
   %i.bd = sub nsw i64 0, %i.bc                    ; 3 uses
   %i.be = xor i64 %.01977, %i.bd
   call void @llvm.experimental.noalias.scope.decl(metadata !35)
-  %i.bf = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %i.be) #7, !srcloc !12 ; 16 uses
+  %i.bf = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %i.be) #7 ; 16 uses
   %i.bg = load i64, ptr %6, align 16, !tbaa !9, !noalias !35 ; 2 uses
   %i.bh = load i64, ptr %8, align 16, !tbaa !9, !alias.scope !35 ; 2 uses
   %i.bi = xor i64 %i.bh, %i.bg
@@ -1011,7 +1011,7 @@ begin_hunk_2_@ossl_x448_int:bb.a
 
 bb.b:                                             ; preds = %gf_add_RAW.exit26
   call void @llvm.experimental.noalias.scope.decl(metadata !37)
-  %i.pv = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %i.bd) #7, !srcloc !12 ; 16 uses
+  %i.pv = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %i.bd) #7 ; 16 uses
   %i.pw = load i64, ptr %6, align 16, !tbaa !9, !noalias !37 ; 2 uses
   %i.px = load i64, ptr %8, align 16, !tbaa !9, !alias.scope !37 ; 2 uses
   %i.py = xor i64 %i.px, %i.pw

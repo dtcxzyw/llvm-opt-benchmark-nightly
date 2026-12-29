@@ -205,7 +205,7 @@ bb.ev:                                            ; preds = %p_count.exit87
 bb.ew:                                            ; preds = %bb.ev
   %i.pn = getelementptr inbounds nuw i8, ptr %i.pf, i64 1 ; 4 uses
   store ptr %i.pn, ptr %0, align 8, !tbaa !143
-  %i.po = tail call ptr @__ctype_b_loc() #21, !inline_history !195
+  %i.po = tail call ptr @__ctype_b_loc() #21
   %i.pp = load ptr, ptr %i.po, align 8, !tbaa !165 ; 2 uses
   %i.pq = load i8, ptr %i.pn, align 1, !tbaa !150
   %i.pr = zext i8 %i.pq to i64
@@ -608,7 +608,7 @@ bb.dk:                                            ; preds = %bb.dj
   br i1 %i.lg, label %bb.dl, label %bb.dp
 
 bb.dl:                                            ; preds = %bb.dk
-  %i.lh = tail call ptr @__ctype_b_loc() #21, !inline_history !199
+  %i.lh = tail call ptr @__ctype_b_loc() #21
   %i.li = load ptr, ptr %i.lh, align 8, !tbaa !165 ; 2 uses
   %i.lj = load i8, ptr %i.lf, align 1, !tbaa !150
   %i.lk = zext i8 %i.lj to i64
