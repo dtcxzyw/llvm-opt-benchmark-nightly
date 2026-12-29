@@ -205,13 +205,13 @@ bb.gk:                                            ; preds = %bb.gj
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #22
   %i.amv = getelementptr inbounds nuw i8, ptr %i.ams, i64 16
   %i.amw = load i32, ptr %i.tt, align 8, !tbaa !84 ; 2 uses
-  %i.amx = zext i32 %i.amw to i64
+  %i.amx = zext i32 %i.amw to i64                 ; 2 uses
   %.idx.i93.i.i = shl nuw nsw i64 %i.amx, 3
   store ptr %i.tv, ptr %14, align 8, !tbaa !71
   store i32 0, ptr %i.tw, align 8, !tbaa !84
   store i32 6, ptr %i.tx, align 4, !tbaa !85
-  %gepdiff.i.i.i = add nsw i64 %.idx.i93.i.i, -16 ; 2 uses
-  %46 = ashr exact i64 %gepdiff.i.i.i, 3          ; 3 uses
+  %gepdiff.i.i.i = add nsw i64 %.idx.i93.i.i, -16
+  %46 = add nsw i64 %i.amx, -2                    ; 3 uses
   %i.amy = icmp ugt i64 %46, 6
   br i1 %i.amy, label %bb.gl, label %_ZN4llvm15SmallVectorImplImE7reserveEm.exit.i.i.i.i.i
 
@@ -614,7 +614,7 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #22
   %i.bd = load ptr, ptr %i.ay, align 8, !tbaa !383
   %i.be = getelementptr inbounds nuw i8, ptr %.tr131, i64 48
-  %i.bf = load i64, ptr %i.be, align 8, !tbaa !381 ; 2 uses
+  %i.bf = load i64, ptr %i.be, align 8, !tbaa !381 ; 3 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bd, i64 8
   %.idx = shl nuw nsw i64 %i.bf, 3
   %i.bh = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
@@ -623,31 +623,31 @@ bb.j:                                             ; preds = %bb.i
   store i32 0, ptr %i.bi, align 8, !tbaa !84
   %i.bj = getelementptr inbounds nuw i8, ptr %7, i64 12
   store i32 4, ptr %i.bj, align 4, !tbaa !85
-  %gepdiff = add nsw i64 %.idx, -8                ; 2 uses
-  %10 = ashr exact i64 %gepdiff, 3                ; 3 uses
+  %gepdiff = add nsw i64 %.idx, -8
+  %10 = add nsw i64 %i.bf, -1                     ; 3 uses
   %i.bk = icmp ugt i64 %10, 4
   br i1 %i.bk, label %bb.k, label %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i
 
 bb.k:                                             ; preds = %bb.j
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %7, ptr noundef nonnull %i.bh, i64 noundef %10, i64 noundef 8) #22
   %.pre8.pre.i.i = load i32, ptr %i.bi, align 8, !tbaa !84
-  br label %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i
+  %11 = zext i32 %.pre8.pre.i.i to i64
+  br label %bb.l
 
-_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i: ; preds = %bb.k, %bb.j
-  %.pre8.i.i = phi i32 [ 0, %bb.j ], [ %.pre8.pre.i.i, %bb.k ] ; 2 uses
+_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i: ; preds = %bb.j
   %.not.i.i.i = icmp eq i64 %i.bf, 1
   br i1 %.not.i.i.i, label %_ZN4llvm11SmallVectorINS_8SCEVUseTIPKNS_4SCEVEEELj4EEC2IPKS5_EERKNS_14iterator_rangeIT_EE.exit, label %bb.l
 
-bb.l:                                             ; preds = %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i
-  %11 = load ptr, ptr %7, align 8, !tbaa !71
-  %12 = zext i32 %.pre8.i.i to i64
-  %i.bl = getelementptr inbounds nuw [8 x i8], ptr %11, i64 %12
+bb.l:                                             ; preds = %bb.k, %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i
+  %.pre8.i.i168 = phi i64 [ %11, %bb.k ], [ 0, %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i ]
+  %12 = load ptr, ptr %7, align 8, !tbaa !71
+  %i.bl = getelementptr inbounds nuw [8 x i8], ptr %12, i64 %.pre8.i.i168
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bl, ptr nonnull align 8 %i.bg, i64 %gepdiff, i1 false)
   %.pre.i.i = load i32, ptr %i.bi, align 8, !tbaa !84
   br label %_ZN4llvm11SmallVectorINS_8SCEVUseTIPKNS_4SCEVEEELj4EEC2IPKS5_EERKNS_14iterator_rangeIT_EE.exit
 
 _ZN4llvm11SmallVectorINS_8SCEVUseTIPKNS_4SCEVEEELj4EEC2IPKS5_EERKNS_14iterator_rangeIT_EE.exit: ; preds = %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i, %bb.l
-  %i.bm = phi i32 [ %.pre8.i.i, %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i ], [ %.pre.i.i, %bb.l ]
+  %i.bm = phi i32 [ 0, %_ZN4llvm15SmallVectorImplINS_8SCEVUseTIPKNS_4SCEVEEEE7reserveEm.exit.i.i ], [ %.pre.i.i, %bb.l ]
   %i.bn = trunc i64 %10 to i32
   %i.bo = add i32 %i.bm, %i.bn
   store i32 %i.bo, ptr %i.bi, align 8, !tbaa !84

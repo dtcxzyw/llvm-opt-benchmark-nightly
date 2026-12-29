@@ -205,12 +205,13 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.p, %bb.p
   %i.cl = load ptr, ptr %i.bq, align 8, !tbaa !34 ; 2 uses
-  %.idx4.i = add nuw nsw i64 %i.cg, 576460752303423487
-  %4 = add nuw nsw i64 %.idx4.i, %i.ce
-  %5 = and i64 %4, 576460752303423487
-  %6 = getelementptr inbounds nuw [36 x i8], ptr %i.cl, i64 %5 ; 4 uses
-  %.not2067.i = icmp eq ptr %i.cl, null           ; 3 uses
-  br i1 %.not2067.i, label %.critedge.i.i, label %bb.r
+  %.not205.i = icmp eq ptr %i.cl, null            ; 2 uses
+  %4 = getelementptr [36 x i8], ptr %i.cl, i64 %i.ce
+  %5 = getelementptr [36 x i8], ptr %4, i64 %i.cg
+  %6 = getelementptr i8, ptr %5, i64 -36          ; 5 uses
+  %.not2067.i = icmp eq ptr %6, null
+  %.not206.i = or i1 %.not205.i, %.not2067.i      ; 2 uses
+  br i1 %.not205.i, label %.critedge.i.i, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.cm = load ptr, ptr %i.bu, align 8, !tbaa !252 ; 2 uses
@@ -522,7 +523,7 @@ _ssa_op1_info.exit.i:                             ; preds = %.lr.ph.i.i.prol.loo
   %i.hx = and i32 %spec.select.i, %.sink45.i.a
   %i.hy = or i32 %.017410.i, %i.hx
   %i.hz = or i32 %i.hy, %.sink44.i                ; 13 uses
-  br i1 %.not2067.i, label %bb.av, label %bb.ar
+  br i1 %.not206.i, label %bb.av, label %bb.ar
 
 bb.ar:                                            ; preds = %_ssa_op1_info.exit.i
   %i.ia = load ptr, ptr %i.br, align 8, !tbaa !253 ; 2 uses
@@ -632,7 +633,7 @@ bb.bj:                                            ; preds = %bb.bi
   br label %is_recursive_tail_call.exit.i
 
 bb.bk:                                            ; preds = %bb.ay
-  br i1 %.not2067.i, label %is_recursive_tail_call.exit.i, label %bb.bl
+  br i1 %.not206.i, label %is_recursive_tail_call.exit.i, label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk
   %i.jh = load ptr, ptr %i.br, align 8, !tbaa !253 ; 2 uses
@@ -1035,10 +1036,9 @@ bb.ajh:                                           ; preds = %bb.ajg, %bb.ajg, %b
   %i.fzx = or i32 %.938478.i, %.57706.i
   %i.fzy = or i32 %i.fzx, 2176
   %.968481.i = select i1 %i.fzw, i32 %i.fzy, i32 %.938478.i
-  %.idx = shl nuw nsw i64 %i.lb, 5
-  %i.fzz = add nsw i64 %.idx, %.08506.i.idx
-  %5 = ashr exact i64 %i.fzz, 5
-  %i.gaa = add nsw i64 %5, 1
+  %5 = ashr exact i64 %.08506.i.idx, 5
+  %i.fzz = add nsw i64 %5, %i.lb
+  %i.gaa = add nsw i64 %i.fzz, 1
   %invariant.op5303 = or i32 %.57706.i, 32768
   %invariant.op = or i32 %.57706.i, 49152
   %invariant.op5304 = or i32 %.57706.i, 2095104

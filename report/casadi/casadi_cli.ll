@@ -202,12 +202,11 @@ bb.a:
   %31 = alloca %"class.std::vector.4", align 8    ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = sext i32 %0 to i64
-  %.idx = shl nsw i64 %i.c, 3                     ; 2 uses
-  %i.d = getelementptr inbounds i8, ptr %1, i64 %.idx
-  %gepdiff.a = add nsw i64 %.idx, -8              ; 4 uses
-  %32 = ashr exact i64 %gepdiff.a, 3              ; 2 uses
-  %i.e = icmp ugt i64 %32, 288230376151711743
+  %i.c = sext i32 %0 to i64                       ; 3 uses
+  %.idx = shl nuw nsw i64 %i.c, 3
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
+  %gepdiff.a = add nsw i64 %i.c, -1               ; 4 uses
+  %i.e = icmp ugt i64 %gepdiff.a, 288230376151711743
   br i1 %i.e, label %.noexc.i, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
 
 .noexc.i:                                         ; preds = %bb.a
@@ -219,14 +218,15 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_ch
   br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i, label %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i
 
 _ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
-  %i.f = shl nuw nsw i64 %gepdiff.a, 2
-  %i.g = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #24
+  %i.f = shl nuw nsw i64 %i.c, 5
+  %32 = add nsw i64 %i.f, -32
+  %i.g = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %32) #24
   br label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i
 
 _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i: ; preds = %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
   %.pr.i185 = phi ptr [ null, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i ], [ %i.g, %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i ] ; 11 uses
   store ptr %.pr.i185, ptr %3, align 8, !tbaa !67
-  %i.h = getelementptr inbounds nuw [32 x i8], ptr %.pr.i185, i64 %32
+  %i.h = getelementptr inbounds nuw [32 x i8], ptr %.pr.i185, i64 %gepdiff.a
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr %i.h, ptr %i.i, align 8, !tbaa !69
   %i.j = invoke noundef ptr @_ZSt16__do_uninit_copyIPPcPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET0_T_SA_S9_(ptr noundef nonnull %i.b, ptr noundef nonnull %i.d, ptr noundef %.pr.i185)
@@ -239,7 +239,7 @@ bb.b:                                             ; preds = %_ZNSt12_Vector_base
   br i1 %.not.i.i6.i, label %.body, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %.idx318 = shl nuw nsw i64 %gepdiff.a, 2
+  %.idx318 = shl nuw nsw i64 %gepdiff.a, 5
   tail call void @_ZdlPvm(ptr noundef nonnull %.pr.i185, i64 noundef %.idx318) #22
   br label %.body
 
@@ -642,7 +642,7 @@ _ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i
   br i1 %.not.i.i.i183, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit190, label %.lr.ph.i.i.i179, !llvm.loop !2
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit190: ; preds = %_ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i.i182
-  %.idx305 = shl nuw nsw i64 %gepdiff.a, 2
+  %.idx305 = shl nuw nsw i64 %gepdiff.a, 5
   call void @_ZdlPvm(ptr noundef nonnull %.pr.i185, i64 noundef %.idx305) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   ret i32 0

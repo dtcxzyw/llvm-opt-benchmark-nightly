@@ -205,13 +205,12 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.e, ptr %i.f, align 8, !tbaa !9366
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.i = sext i32 %1 to i64
-  %.idx.i = shl nsw i64 %i.i, 3                   ; 2 uses
-  %i.j = getelementptr inbounds i8, ptr %2, i64 %.idx.i
+  %i.i = sext i32 %1 to i64                       ; 3 uses
+  %.idx.i = shl nuw nsw i64 %i.i, 3
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 %.idx.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !16308
-  %gepdiff.i.a = add nsw i64 %.idx.i, -8          ; 3 uses
-  %8 = ashr exact i64 %gepdiff.i.a, 3             ; 3 uses
-  %i.k = icmp ugt i64 %8, 576460752303423487
+  %gepdiff.i.a = add nsw i64 %i.i, -1             ; 4 uses
+  %i.k = icmp ugt i64 %gepdiff.i.a, 576460752303423487
   br i1 %i.k, label %bb.c, label %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i.i
 
 bb.c:                                             ; preds = %bb.b
@@ -223,17 +222,18 @@ _ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i.i: ; 
   br i1 %.not.i.i.i.i, label %_ZN5Catch5Clara4ArgsC2EiPKPKc.exit.thread, label %.lr.ph.i.i.i.i.preheader.i.i.i
 
 _ZN5Catch5Clara4ArgsC2EiPKPKc.exit.thread:        ; preds = %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i.i
-  %i.l = getelementptr inbounds nuw [16 x i8], ptr null, i64 %8
+  %i.l = getelementptr inbounds nuw [16 x i8], ptr null, i64 %gepdiff.i.a
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %i.l, ptr %i.m, align 8, !tbaa !16305
   call void @_ZNK5Catch5Clara6Detail10ParserBase5parseERKNS0_4ArgsE(ptr dead_on_unwind nonnull writable sret(%"class.Catch::Clara::Detail::BasicResult") align 8 %3, ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(40) %4)
   br label %_ZN5Catch5Clara4ArgsD2Ev.exit
 
 .lr.ph.i.i.i.i.preheader.i.i.i:                   ; preds = %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i.i
-  %i.n = shl nuw nsw i64 %gepdiff.i.a, 1
-  %i.o = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.n) #59 ; 4 uses
+  %i.n = shl nuw nsw i64 %i.i, 4
+  %8 = add nsw i64 %i.n, -16
+  %i.o = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %8) #59 ; 4 uses
   store ptr %i.o, ptr %i.g, align 8, !tbaa !16303
-  %i.p = getelementptr inbounds nuw [16 x i8], ptr %i.o, i64 %8
+  %i.p = getelementptr inbounds nuw [16 x i8], ptr %i.o, i64 %gepdiff.i.a
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %i.p, ptr %i.q, align 8, !tbaa !16305
   br label %.lr.ph.i.i.i.i.i.i.i
@@ -255,7 +255,7 @@ bb.d:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 24
   store ptr %i.v, ptr %i.w, align 8, !tbaa !16304
   call void @_ZNK5Catch5Clara6Detail10ParserBase5parseERKNS0_4ArgsE(ptr dead_on_unwind nonnull writable sret(%"class.Catch::Clara::Detail::BasicResult") align 8 %3, ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(40) %4)
-  %.idx = shl nuw nsw i64 %gepdiff.i.a, 1
+  %.idx = shl nuw nsw i64 %gepdiff.i.a, 4
   call void @_ZdlPvm(ptr noundef nonnull %i.o, i64 noundef %.idx) #60
   br label %_ZN5Catch5Clara4ArgsD2Ev.exit
 
@@ -658,13 +658,12 @@ bb.a:
   store i64 %i.b, ptr %i.c, align 8, !tbaa !9366
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.f = sext i32 %1 to i64
-  %.idx = shl nsw i64 %i.f, 3                     ; 2 uses
-  %i.g = getelementptr inbounds i8, ptr %2, i64 %.idx
+  %i.f = sext i32 %1 to i64                       ; 3 uses
+  %.idx = shl nuw nsw i64 %i.f, 3
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 %.idx
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !tbaa !16308
-  %gepdiff.a = add nsw i64 %.idx, -8              ; 2 uses
-  %3 = ashr exact i64 %gepdiff.a, 3               ; 3 uses
-  %i.h = icmp ugt i64 %3, 576460752303423487
+  %gepdiff.a = add nsw i64 %i.f, -1               ; 3 uses
+  %i.h = icmp ugt i64 %gepdiff.a, 576460752303423487
   br i1 %i.h, label %bb.b, label %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i
 
 bb.b:                                             ; preds = %bb.a
@@ -676,16 +675,17 @@ _ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i: ; pr
   br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseIN5Catch9StringRefESaIS1_EE11_M_allocateEm.exit.thread.i.i, label %.lr.ph.i.i.i.i.preheader.i.i
 
 _ZNSt12_Vector_baseIN5Catch9StringRefESaIS1_EE11_M_allocateEm.exit.thread.i.i: ; preds = %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i
-  %i.i = getelementptr inbounds nuw [16 x i8], ptr null, i64 %3
+  %i.i = getelementptr inbounds nuw [16 x i8], ptr null, i64 %gepdiff.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.i, ptr %i.j, align 8, !tbaa !16305
   br label %_ZNSt6vectorIN5Catch9StringRefESaIS1_EEC2IPKPKcvEET_S9_RKS2_.exit
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorIN5Catch9StringRefESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i.i
-  %i.k = shl nuw nsw i64 %gepdiff.a, 1
-  %i.l = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.k) #59 ; 3 uses
+  %i.k = shl nuw nsw i64 %i.f, 4
+  %3 = add nsw i64 %i.k, -16
+  %i.l = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %3) #59 ; 3 uses
   store ptr %i.l, ptr %i.d, align 8, !tbaa !16303
-  %i.m = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %3
+  %i.m = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %gepdiff.a
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.m, ptr %i.n, align 8, !tbaa !16305
   br label %.lr.ph.i.i.i.i.i.i

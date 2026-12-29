@@ -205,10 +205,10 @@ _ZN4llvm23SmallVectorTemplateBaseIPNS_4TypeELb1EE9push_backES2_.exit.i: ; preds 
   %i.kj = load ptr, ptr %i.cs, align 8, !tbaa !276
   %i.kk = getelementptr inbounds nuw i8, ptr %i.kj, i64 8
   %i.kl = load i32, ptr %i.cw, align 4, !tbaa !661 ; 2 uses
-  %i.km = zext i32 %i.kl to i64
+  %i.km = zext i32 %i.kl to i64                   ; 2 uses
   %.idx.i = shl nuw nsw i64 %i.km, 3
-  %gepdiff.i = add nsw i64 %.idx.i, -8            ; 2 uses
-  %24 = ashr exact i64 %gepdiff.i, 3              ; 2 uses
+  %gepdiff.i = add nsw i64 %.idx.i, -8
+  %24 = add nsw i64 %i.km, -1                     ; 2 uses
   %i.kn = zext i32 %i.ki to i64
   %i.ko = add nsw i64 %24, %i.kn                  ; 2 uses
   %i.kp = load i32, ptr %i.ci, align 4, !tbaa !284

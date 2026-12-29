@@ -204,8 +204,8 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !22     ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !18   ; 2 uses
-  %i.d = zext i32 %i.c to i64                     ; 3 uses
-  %.idx = shl nuw nsw i64 %i.d, 3                 ; 2 uses
+  %i.d = zext i32 %i.c to i64                     ; 4 uses
+  %.idx = shl nuw nsw i64 %i.d, 3
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 %.idx ; 6 uses
   %.not3761 = icmp eq i32 %i.c, 0
   br i1 %.not3761, label %._crit_edge, label %.lr.ph
@@ -608,12 +608,12 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.kc, label %.lr.ph.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !92
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %bb.s
-  %.pre53.i.i.i.i = add nsw i64 %i.jr, %.idx
-  %2 = ashr exact i64 %.pre53.i.i.i.i, 3
+  %2 = ashr exact i64 %i.jr, 3
+  %3 = add nsw i64 %2, %i.d
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %"_ZN4llvm8erase_ifINS_11SmallVectorIPNS_4bolt16BinaryBasicBlockELj0EEEZNS2_14FunctionLayout16eraseBasicBlocksENS_8DenseSetIPKS3_NS_12DenseMapInfoIS9_vEEEEE3$_0EEvRT_T0_.exit"
-  %.pre-phi54.i.i.i.i = phi i64 [ %2, %._crit_edge.loopexit.i.i.i.i ], [ %i.d, %"_ZN4llvm8erase_ifINS_11SmallVectorIPNS_4bolt16BinaryBasicBlockELj0EEEZNS2_14FunctionLayout16eraseBasicBlocksENS_8DenseSetIPKS3_NS_12DenseMapInfoIS9_vEEEEE3$_0EEvRT_T0_.exit" ]
+  %.pre-phi54.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i ], [ %i.d, %"_ZN4llvm8erase_ifINS_11SmallVectorIPNS_4bolt16BinaryBasicBlockELj0EEEZNS2_14FunctionLayout16eraseBasicBlocksENS_8DenseSetIPKS3_NS_12DenseMapInfoIS9_vEEEEE3$_0EEvRT_T0_.exit" ]
   %i.kd = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.e, %"_ZN4llvm8erase_ifINS_11SmallVectorIPNS_4bolt16BinaryBasicBlockELj0EEEZNS2_14FunctionLayout16eraseBasicBlocksENS_8DenseSetIPKS3_NS_12DenseMapInfoIS9_vEEEEE3$_0EEvRT_T0_.exit" ] ; 4 uses
   switch i64 %.pre-phi54.i.i.i.i, label %"_ZN4llvm11find_if_notINS_14iterator_rangeISt16reverse_iteratorIPPNS_4bolt16FunctionFragmentEEEEZNS3_14FunctionLayout16eraseBasicBlocksENS_8DenseSetIPKNS3_16BinaryBasicBlockENS_12DenseMapInfoISD_vEEEEE3$_1EEDaOT_T0_.exit" [
     i64 3, label %bb.t

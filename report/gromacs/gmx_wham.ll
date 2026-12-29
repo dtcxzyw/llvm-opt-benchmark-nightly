@@ -205,14 +205,13 @@ _ZNSt10filesystem7__cxx114pathD2Ev.exit:          ; preds = %_ZNSt10filesystem7_
 
 .lr.ph152:                                        ; preds = %_ZNSt10filesystem7__cxx114pathD2Ev.exit
   %i.to = uitofp nneg i32 %.0180.lcssa to float
-  %i.tp = zext i32 %.0180.lcssa to i64            ; 12 uses
+  %i.tp = zext i32 %.0180.lcssa to i64            ; 13 uses
   %i.tq = add nsw i32 %.0180.lcssa, -1
   %.not.i225 = icmp eq i32 %.0180.lcssa, 1
   %wide.trip.count.i226 = zext nneg i32 %i.tq to i64 ; 3 uses
   %.idx.i = shl nuw nsw i64 %i.tp, 3
-  %i.tr = add nsw i64 %.idx.i, -8                 ; 2 uses
-  %50 = lshr exact i64 %i.tr, 3
-  %i.ts = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %50, i1 true)
+  %i.tr = add nsw i64 %i.tp, -1
+  %i.ts = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.tr, i1 true)
   %i.tt = shl nuw nsw i64 %i.ts, 1
   %i.tu = xor i64 %i.tt, 126
   %i.tv = uitofp nneg i32 %.0180.lcssa to double  ; 2 uses
@@ -615,7 +614,8 @@ _ZN3gmx19ThreeFry2x64GeneralILj13ELj64EEclEv.exit: ; preds = %._crit_edge.i295, 
   br i1 %exitcond.not.i230, label %._crit_edge.i231, label %.lr.ph.i227, !llvm.loop !312
 
 ._crit_edge.i231:                                 ; preds = %_ZN3gmx19ThreeFry2x64GeneralILj13ELj64EEclEv.exit
-  %i.aed = getelementptr inbounds nuw i8, ptr %i.abp, i64 %i.tr ; 2 uses
+  %50 = getelementptr i8, ptr %i.abp, i64 %.idx.i
+  %i.aed = getelementptr i8, ptr %50, i64 -8      ; 2 uses
   call void @_ZSt16__introsort_loopIPdlN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef nonnull %i.abp, ptr noundef nonnull %i.aed, i64 noundef %i.tu)
   call void @_ZSt22__final_insertion_sortIPdN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_(ptr noundef nonnull %i.abp, ptr noundef nonnull %i.aed)
   %i.aee = getelementptr inbounds nuw [8 x i8], ptr %i.abp, i64 %wide.trip.count.i226
