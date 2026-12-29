@@ -202,7 +202,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #10
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 0, ptr %1, align 8
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #14, !srcloc !15
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #14
   %i.e = inttoptr i64 %i.d to ptr                 ; 5 uses
   store ptr %i.e, ptr %i.c, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
@@ -248,18 +248,18 @@ bb.c:                                             ; preds = %.lr.ph, %.backedge
 
 bb.d:                                             ; preds = %bb.c
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #10
-          to label %arch_static_branch.exit64 [label %bb.e], !srcloc !16
+          to label %arch_static_branch.exit64 [label %bb.e], !srcloc !15
 
 bb.e:                                             ; preds = %bb.d
   call void @__trace_set_current_state(i32 noundef 1) #9
   br label %arch_static_branch.exit64
 
 arch_static_branch.exit64:                        ; preds = %bb.d, %bb.e
-  %i.v = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.p, i32 1, ptr elementtype(i32) %i.p) #10, !srcloc !17 ; 0 uses
+  %i.v = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.p, i32 1, ptr elementtype(i32) %i.p) #10, !srcloc !16 ; 0 uses
   %i.w = load volatile i64, ptr %i.e, align 8
   %i.x = and i64 %i.w, 4
   %.not.i = icmp eq i64 %i.x, 0
-  br i1 %.not.i, label %signal_pending.exit, label %.critedge, !prof !18
+  br i1 %.not.i, label %signal_pending.exit, label %.critedge, !prof !17
 
 signal_pending.exit:                              ; preds = %arch_static_branch.exit64
   %i.y = load volatile i64, ptr %i.e, align 8
@@ -288,7 +288,7 @@ bb.f:                                             ; preds = %tty_throttled.exit
 
 bb.g:                                             ; preds = %tty_throttled.exit
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #10
-          to label %arch_static_branch.exit62 [label %bb.h], !srcloc !16
+          to label %arch_static_branch.exit62 [label %bb.h], !srcloc !15
 
 bb.h:                                             ; preds = %bb.g
   call void @__trace_set_current_state(i32 noundef 0) #9
@@ -343,7 +343,7 @@ bb.m:                                             ; preds = %bb.l
   call void @mutex_unlock(ptr noundef @vc_sel) #9
   call void @remove_wait_queue(ptr noundef %i.k, ptr noundef nonnull %1) #9
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #10
-          to label %arch_static_branch.exit [label %bb.n], !srcloc !16
+          to label %arch_static_branch.exit [label %bb.n], !srcloc !15
 
 bb.n:                                             ; preds = %.critedge
   call void @__trace_set_current_state(i32 noundef 0) #9
@@ -492,8 +492,7 @@ attributes #14 = { nounwind memory(none) }
 !12 = distinct !{!12, !11}
 !13 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !14 = distinct !{!14, !11}
-!15 = !{i64 2148336831}
-!16 = !{i64 2148763701, i64 2148763741, i64 2148763858, i64 2148763879, i64 2148763922, i64 2148763937, i64 2148763970, i64 2148764004, i64 2148764028}
-!17 = !{i64 2156469449}
-!18 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!15 = !{i64 2148763701, i64 2148763741, i64 2148763858, i64 2148763879, i64 2148763922, i64 2148763937, i64 2148763970, i64 2148764004, i64 2148764028}
+!16 = !{i64 2156469449}
+!17 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_0

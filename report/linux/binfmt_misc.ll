@@ -202,16 +202,16 @@ bb.ah:                                            ; preds = %create_entry.exit
 bb.ai:                                            ; preds = %bb.ah
   %i.cd = getelementptr i8, ptr %0, i64 48
   %i.ce = load ptr, ptr %i.cd, align 8
-  %i.cf = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #19, !srcloc !35
+  %i.cf = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #19
   %i.cg = inttoptr i64 %i.cf to ptr
   %i.ch = getelementptr i8, ptr %i.cg, i64 1992   ; 3 uses
   %i.ci = load ptr, ptr %i.ch, align 8
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #15, !srcloc !36
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #15, !srcloc !35
   store volatile ptr %i.ce, ptr %i.ch, align 8
   %i.cj = getelementptr i8, ptr %.0.i, i64 48     ; 2 uses
   %i.ck = load ptr, ptr %i.cj, align 8
   %i.cl = tail call ptr @open_exec(ptr noundef %i.ck) #14 ; 4 uses
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #15, !srcloc !37
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #15, !srcloc !36
   store volatile ptr %i.ci, ptr %i.ch, align 8
   %i.cm = icmp ugt ptr %i.cl, inttoptr (i64 -4096 to ptr)
   br i1 %i.cm, label %bb.aj, label %bb.ak
@@ -367,7 +367,7 @@ bb.e:                                             ; preds = %bb.d, %bb.b, %.lr.p
   %i.u = getelementptr i8, ptr %.1, i64 1         ; 2 uses
   %i.v = load i8, ptr %.1, align 1                ; 2 uses
   %.not = icmp eq i8 %i.v, %1
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !38
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !37
 
 ._crit_edge:                                      ; preds = %bb.e, %bb.a
   %.09.lcssa = phi ptr [ %0, %bb.a ], [ %.1, %bb.e ]
@@ -589,13 +589,13 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   %i.u = getelementptr i8, ptr %i.d, i64 16       ; 2 uses
-  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.u, i32 -2, ptr elementtype(i8) %i.u) #15, !srcloc !39
+  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.u, i32 -2, ptr elementtype(i8) %i.u) #15, !srcloc !38
   br label %bb.l
 
 bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   %i.v = getelementptr i8, ptr %i.d, i64 16       ; 2 uses
-  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.v, i32 1, ptr elementtype(i8) %i.v) #15, !srcloc !40
+  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.v, i32 1, ptr elementtype(i8) %i.v) #15, !srcloc !39
   br label %bb.l
 
 bb.h:                                             ; preds = %bb.e
@@ -815,10 +815,9 @@ attributes #20 = { cold noredzone nounwind "no-builtin-wcslen" }
 !32 = distinct !{!32, !10}
 !33 = !{i64 10514}
 !34 = !{i64 10783}
-!35 = !{i64 2148581733}
-!36 = !{i64 2153890311}
-!37 = !{i64 2153902043}
-!38 = distinct !{!38, !10}
-!39 = !{i64 2147999627, i64 2147999666, i64 2147999687, i64 2147999724, i64 2147999747, i64 2147999618}
-!40 = !{i64 2147998315, i64 2147998354, i64 2147998375, i64 2147998412, i64 2147998435, i64 2147998306}
+!35 = !{i64 2153890311}
+!36 = !{i64 2153902043}
+!37 = distinct !{!37, !10}
+!38 = !{i64 2147999627, i64 2147999666, i64 2147999687, i64 2147999724, i64 2147999747, i64 2147999618}
+!39 = !{i64 2147998315, i64 2147998354, i64 2147998375, i64 2147998412, i64 2147998435, i64 2147998306}
 end_hunk_0

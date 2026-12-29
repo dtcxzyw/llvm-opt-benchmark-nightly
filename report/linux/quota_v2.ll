@@ -127,7 +127,7 @@ bb.a:
   %i.c = getelementptr [72 x i8], ptr %i.a, i64 %i.b ; 7 uses
   %i.d = getelementptr i8, ptr %0, i64 256        ; 2 uses
   tail call void @down_read(ptr noundef %i.d) #8
-  %i.e = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.e = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.f = inttoptr i64 %i.e to ptr
   %i.g = getelementptr i8, ptr %i.f, i64 44       ; 4 uses
   %i.h = load i32, ptr %i.g, align 4              ; 2 uses
@@ -240,7 +240,7 @@ qtree_depth.exit:                                 ; preds = %bb.f
   %i.bj = load ptr, ptr %i.bi, align 8
   %i.bk = getelementptr i8, ptr %i.bj, i64 80
   %i.bl = load volatile i64, ptr %i.bk, align 8
-  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #9, !srcloc !15
+  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #9, !srcloc !14
   %i.bm = icmp sgt i64 %i.bg, %i.bl
   br i1 %i.bm, label %bb.g, label %bb.h
 
@@ -253,7 +253,7 @@ bb.g:                                             ; preds = %qtree_depth.exit
   %i.bs = load ptr, ptr %i.bi, align 8
   %i.bt = getelementptr i8, ptr %i.bs, i64 80
   %i.bu = load volatile i64, ptr %i.bt, align 8
-  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #9, !srcloc !15
+  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #9, !srcloc !14
   call void (ptr, ptr, ptr, ...) @__quota_error(ptr noundef %0, ptr noundef @__func__.v2_read_file_info, ptr noundef @.str.3, i64 noundef %i.br, i64 noundef %i.bu) #8
   br label %bb.n
 
@@ -329,7 +329,7 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8              ; 3 uses
   %i.f = getelementptr i8, ptr %0, i64 256        ; 2 uses
   tail call void @down_write(ptr noundef %i.f) #8
-  %i.g = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.g = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.h = inttoptr i64 %i.g to ptr
   %i.i = getelementptr i8, ptr %i.h, i64 44       ; 4 uses
   %i.j = load i32, ptr %i.i, align 4              ; 2 uses
@@ -406,7 +406,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = getelementptr i8, ptr %i.b, i64 256      ; 2 uses
   tail call void @down_read(ptr noundef %i.c) #8
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.e = inttoptr i64 %i.d to ptr
   %i.f = getelementptr i8, ptr %i.e, i64 44       ; 4 uses
   %i.g = load i32, ptr %i.f, align 4              ; 2 uses
@@ -448,7 +448,7 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %i.f = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.f = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.g = inttoptr i64 %i.f to ptr
   %i.h = getelementptr i8, ptr %i.g, i64 44       ; 4 uses
   %i.i = load i32, ptr %i.h, align 4              ; 2 uses
@@ -488,7 +488,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = getelementptr i8, ptr %i.b, i64 256      ; 2 uses
   tail call void @down_write(ptr noundef %i.c) #8
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.e = inttoptr i64 %i.d to ptr
   %i.f = getelementptr i8, ptr %i.e, i64 44       ; 4 uses
   %i.g = load i32, ptr %i.f, align 4              ; 2 uses
@@ -515,7 +515,7 @@ define internal i32 @v2_get_next_id(ptr noundef %0, ptr noundef %1) #2 align 16 
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 256        ; 2 uses
   tail call void @down_read(ptr noundef %i.a) #8
-  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.c = inttoptr i64 %i.b to ptr
   %i.d = getelementptr i8, ptr %i.c, i64 44       ; 4 uses
   %i.e = load i32, ptr %i.d, align 4              ; 2 uses
@@ -709,8 +709,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %switch.i, label %make_kqid.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void asm sideeffect "369: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 369b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 369) #9, !srcloc !13
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.6, ptr @.str.8, i32 114, i32 0, i64 16) #9, !srcloc !14
+  tail call void asm sideeffect "369: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 369b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 369) #9, !srcloc !12
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.6, ptr @.str.8, i32 114, i32 0, i64 16) #9, !srcloc !13
   unreachable
 
 make_kqid.exit:                                   ; preds = %bb.b
@@ -880,8 +880,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %switch.i, label %make_kqid.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void asm sideeffect "369: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 369b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 369) #9, !srcloc !13
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.6, ptr @.str.8, i32 114, i32 0, i64 16) #9, !srcloc !14
+  tail call void asm sideeffect "369: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 369b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 369) #9, !srcloc !12
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.6, ptr @.str.8, i32 114, i32 0, i64 16) #9, !srcloc !13
   unreachable
 
 make_kqid.exit:                                   ; preds = %bb.b
@@ -959,8 +959,7 @@ attributes #11 = { noredzone nounwind allocsize(2) "no-builtin-wcslen" }
 !9 = !{i32 4, !"SkipRaxSetup", i32 1}
 !10 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !11 = !{!"auto-init"}
-!12 = !{i64 2148341005}
-!13 = !{i64 2153975495, i64 2153975370}
-!14 = !{i64 2153976018, i64 2153976494, i64 2153976527, i64 2153976562, i64 2153976578, i64 2153977419, i64 2153977477, i64 2153977526, i64 2153977336, i64 2153976637, i64 2153976669}
-!15 = !{i64 2154441689}
+!12 = !{i64 2153975495, i64 2153975370}
+!13 = !{i64 2153976018, i64 2153976494, i64 2153976527, i64 2153976562, i64 2153976578, i64 2153977419, i64 2153977477, i64 2153977526, i64 2153977336, i64 2153976637, i64 2153976669}
+!14 = !{i64 2154441689}
 end_hunk_0

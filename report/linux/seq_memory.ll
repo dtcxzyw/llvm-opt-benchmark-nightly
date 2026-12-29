@@ -202,7 +202,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %4, i8 0, i64 40, i1 false), !annotation !12
   store ptr null, ptr %1, align 8
-  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !29
+  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.c = inttoptr i64 %i.b to ptr                 ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %i.c, ptr %i.d, align 8
@@ -237,14 +237,14 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #11
-          to label %arch_static_branch.exit [label %bb.f], !srcloc !30
+          to label %arch_static_branch.exit [label %bb.f], !srcloc !29
 
 bb.f:                                             ; preds = %bb.e
   call void @__trace_set_current_state(i32 noundef 1) #12
   br label %arch_static_branch.exit
 
 arch_static_branch.exit:                          ; preds = %bb.e, %bb.f
-  %i.r = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.m, i32 1, ptr elementtype(i32) %i.m) #11, !srcloc !31 ; 0 uses
+  %i.r = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.m, i32 1, ptr elementtype(i32) %i.m) #11, !srcloc !30 ; 0 uses
   call void @add_wait_queue(ptr noundef %i.n, ptr noundef nonnull %4) #12
   call void @_raw_spin_unlock_irqrestore(ptr noundef %i.f, i64 noundef %.043) #12
   br i1 %.not51, label %.critedge56, label %bb.g
@@ -265,7 +265,7 @@ test_tsk_thread_flag.exit.i:                      ; preds = %.critedge56, %bb.g
   %i.t = load volatile i64, ptr %i.c, align 8
   %i.u = and i64 %i.t, 4
   %.not.i = icmp eq i64 %i.u, 0
-  br i1 %.not.i, label %signal_pending.exit, label %signal_pending.exit.thread, !prof !32
+  br i1 %.not.i, label %signal_pending.exit, label %signal_pending.exit.thread, !prof !31
 
 signal_pending.exit:                              ; preds = %test_tsk_thread_flag.exit.i
   %i.v = load volatile i64, ptr %i.c, align 8
@@ -284,7 +284,7 @@ bb.i:                                             ; preds = %bb.h
   %i.y = load ptr, ptr %i.x, align 8
   store ptr %i.y, ptr %i.j, align 8
   %i.z = getelementptr i8, ptr %0, i64 20         ; 3 uses
-  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.z, ptr elementtype(i32) %i.z) #11, !srcloc !33
+  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.z, ptr elementtype(i32) %i.z) #11, !srcloc !32
   %i.aa = load volatile i32, ptr %i.z, align 4    ; 2 uses
   %i.ab = getelementptr i8, ptr %0, i64 36        ; 2 uses
   %i.ac = load i32, ptr %i.ab, align 4
@@ -343,8 +343,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not7.i, label %poll_wait.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void %i.b(ptr noundef %1, ptr noundef %i.a, ptr noundef nonnull %2) #12, !inline_history !34
-  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !35
+  tail call void %i.b(ptr noundef %1, ptr noundef %i.a, ptr noundef nonnull %2) #12, !inline_history !33
+  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !34
   br label %poll_wait.exit
 
 poll_wait.exit:                                   ; preds = %bb.a, %bb.b, %bb.c
@@ -414,7 +414,7 @@ bb.e:                                             ; preds = %bb.c
   %i.r = load i32, ptr %i.a, align 8              ; 2 uses
   %i.s = sext i32 %i.r to i64
   %i.t = icmp slt i64 %indvars.iv.next, %i.s
-  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !36
+  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !35
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.e
   %.lcssa = phi i32 [ %i.k, %bb.e ], [ %i.r, %.lr.ph ] ; 2 uses
@@ -488,7 +488,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.h = tail call i64 @schedule_timeout_uninterruptible(i64 noundef 1) #12 ; 0 uses
   %i.i = load volatile i32, ptr %i.e, align 4
   %i.j = icmp sgt i32 %i.i, 0
-  br i1 %i.j, label %.lr.ph, label %._crit_edge, !llvm.loop !37
+  br i1 %i.j, label %.lr.ph, label %._crit_edge, !llvm.loop !36
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.d
   %i.k = getelementptr i8, ptr %0, i64 80         ; 4 uses
@@ -752,13 +752,12 @@ attributes #15 = { noredzone nounwind allocsize(2) "no-builtin-wcslen" }
 !26 = !{i64 2148639361, i64 2148639400, i64 2148639421, i64 2148639458, i64 2148639481, i64 2148639352}
 !27 = distinct !{!27, !13}
 !28 = distinct !{!28, !13}
-!29 = !{i64 2149771604}
-!30 = !{i64 2148329714, i64 2148329754, i64 2148329871, i64 2148329892, i64 2148329935, i64 2148329950, i64 2148329983, i64 2148330017, i64 2148330041}
-!31 = !{i64 2156352236}
-!32 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!33 = !{i64 2148638986, i64 2148639025, i64 2148639046, i64 2148639083, i64 2148639106, i64 2148638977}
-!34 = distinct !{null}
-!35 = !{i64 2156069152}
+!29 = !{i64 2148329714, i64 2148329754, i64 2148329871, i64 2148329892, i64 2148329935, i64 2148329950, i64 2148329983, i64 2148330017, i64 2148330041}
+!30 = !{i64 2156352236}
+!31 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!32 = !{i64 2148638986, i64 2148639025, i64 2148639046, i64 2148639083, i64 2148639106, i64 2148638977}
+!33 = distinct !{null}
+!34 = !{i64 2156069152}
+!35 = distinct !{!35, !13}
 !36 = distinct !{!36, !13}
-!37 = distinct !{!37, !13}
 end_hunk_0

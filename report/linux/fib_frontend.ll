@@ -202,9 +202,9 @@ bb.h:                                             ; preds = %.lr.ph.i.i
   %i.at = getelementptr i8, ptr %.02633.i.i, i64 16
   %i.au = getelementptr i8, ptr %.val18, i64 32   ; 2 uses
   store i32 -2, ptr %i.au, align 4
-  %i.av = tail call i64 asm "lea 0(%rip), $0", "=r,~{dirflag},~{fpsr},~{flags}"() #15, !srcloc !39
-  tail call void asm "addl $1, %gs:$0", "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, i32 512, ptr elementtype(i32) @__preempt_count) #14, !srcloc !40
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #14, !srcloc !41
+  %i.av = tail call i64 asm "lea 0(%rip), $0", "=r,~{dirflag},~{fpsr},~{flags}"() #15
+  tail call void asm "addl $1, %gs:$0", "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, i32 512, ptr elementtype(i32) @__preempt_count) #14, !srcloc !39
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #14, !srcloc !40
   %i.aw = load i32, ptr %i.at, align 8
   %i.ax = trunc i32 %i.aw to i8
   %i.ay = getelementptr i8, ptr %.val18, i64 27
@@ -365,7 +365,7 @@ bb.g:                                             ; preds = %bb.f
   %.035.in = getelementptr i8, ptr %.03565, i64 16
   %.035 = load ptr, ptr %.035.in, align 8         ; 2 uses
   %.not40 = icmp eq ptr %.035, null
-  br i1 %.not40, label %._crit_edge, label %.lr.ph, !llvm.loop !42
+  br i1 %.not40, label %._crit_edge, label %.lr.ph, !llvm.loop !41
 
 ._crit_edge:                                      ; preds = %.lr.ph, %.preheader
   %i.l = tail call i32 @fib_sync_up(ptr noundef %.val41, i8 noundef zeroext 1) #13 ; 0 uses
@@ -458,7 +458,7 @@ bb.r:                                             ; preds = %bb.q
   br i1 %.not60, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  tail call fastcc void @fib_disable_ip(ptr noundef %.val41, i64 noundef 2, i1 noundef zeroext true) #12, !srcloc !43
+  tail call fastcc void @fib_disable_ip(ptr noundef %.val41, i64 noundef 2, i1 noundef zeroext true) #12, !srcloc !42
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.g, %._crit_edge, %fib_disable_ip.exit59, %bb.o, %bb.p, %bb.s, %bb.r, %bb.q, %bb.f, %fib_disable_ip.exit
@@ -628,7 +628,7 @@ bb.a:
   %.val = load ptr, ptr %i.c, align 8             ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %3, i8 0, i64 128, i1 false), !annotation !17
-  %i.d = call fastcc i32 @rtm_to_fib_config(ptr noundef %.val, ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3, ptr noundef %2) #12, !srcloc !44 ; 2 uses
+  %i.d = call fastcc i32 @rtm_to_fib_config(ptr noundef %.val, ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3, ptr noundef %2) #12, !srcloc !43 ; 2 uses
   %i.e = icmp slt i32 %i.d, 0
   br i1 %i.e, label %bb.f, label %bb.b
 
@@ -675,7 +675,7 @@ bb.a:
   %.val = load ptr, ptr %i.c, align 8             ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %3, i8 0, i64 128, i1 false), !annotation !17
-  %i.d = call fastcc i32 @rtm_to_fib_config(ptr noundef %.val, ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3, ptr noundef %2) #12, !srcloc !45 ; 2 uses
+  %i.d = call fastcc i32 @rtm_to_fib_config(ptr noundef %.val, ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3, ptr noundef %2) #12, !srcloc !44 ; 2 uses
   %i.e = icmp slt i32 %i.d, 0
   br i1 %i.e, label %bb.j, label %bb.b
 
@@ -906,7 +906,7 @@ bb.o:                                             ; preds = %bb.n, %.lr.ph
   %i.az = add i32 %.1104, 1                       ; 2 uses
   %i.ba = load volatile ptr, ptr %.066101, align 8 ; 2 uses
   %.not78 = icmp eq ptr %i.ba, null
-  br i1 %.not78, label %._crit_edge, label %.lr.ph, !llvm.loop !46
+  br i1 %.not78, label %._crit_edge, label %.lr.ph, !llvm.loop !45
 
 ._crit_edge:                                      ; preds = %bb.o, %bb.k
   %.265.lcssa = phi i32 [ %.164107, %bb.k ], [ %.3, %bb.o ] ; 2 uses
@@ -915,7 +915,7 @@ bb.o:                                             ; preds = %bb.n, %.lr.ph
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.bb = and i64 %indvars.iv.next, 4294967295
   %exitcond.not = icmp eq i64 %i.bb, 256
-  br i1 %exitcond.not, label %.loopexit, label %bb.k, !llvm.loop !47
+  br i1 %exitcond.not, label %.loopexit, label %bb.k, !llvm.loop !46
 
 .loopexit:                                        ; preds = %._crit_edge, %bb.n, %bb.j
   %.05997 = phi i64 [ %indvars.iv, %bb.n ], [ %i.ak, %bb.j ], [ 256, %._crit_edge ]
@@ -1175,7 +1175,7 @@ bb.z:                                             ; preds = %bb.j, %bb.k, %bb.l,
   %i.cc = zext nneg i32 %i.ca to i64
   %i.cd = getelementptr i8, ptr %.0108163, i64 %i.cc
   %i.ce = icmp sgt i32 %i.cb, 3
-  br i1 %i.ce, label %bb.i, label %nla_ok.exit.thread.loopexit, !llvm.loop !48
+  br i1 %i.ce, label %bb.i, label %nla_ok.exit.thread.loopexit, !llvm.loop !47
 
 nla_ok.exit.thread.loopexit:                      ; preds = %bb.z, %bb.i
   %.0110.lcssa.ph = phi i1 [ %.0110161, %bb.i ], [ %.1111, %bb.z ]
@@ -1362,14 +1362,13 @@ attributes #17 = { cold noredzone nounwind "no-builtin-wcslen" }
 !36 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !37 = !{i64 2159640237, i64 2159640264, i64 2159640662, i64 2159640695, i64 2159640730, i64 2159640746, i64 2159641587, i64 2159641645, i64 2159641694, i64 2159641504, i64 2159640805, i64 2159640837}
 !38 = !{i64 2159638532}
-!39 = !{i64 2150223235}
-!40 = !{i64 2149959139}
-!41 = !{i64 2150223023}
-!42 = distinct !{!42, !14}
-!43 = !{i64 37658}
-!44 = !{i64 22003}
-!45 = !{i64 21288}
+!39 = !{i64 2149959139}
+!40 = !{i64 2150223023}
+!41 = distinct !{!41, !14}
+!42 = !{i64 37658}
+!43 = !{i64 22003}
+!44 = !{i64 21288}
+!45 = distinct !{!45, !14}
 !46 = distinct !{!46, !14}
 !47 = distinct !{!47, !14}
-!48 = distinct !{!48, !14}
 end_hunk_0

@@ -23,10 +23,10 @@ bb.a:
   %i.k = add i32 %i.j, 1
   %i.l = icmp samesign ugt i32 %i.b, 4096
   %.neg.i.i = sext i1 %i.l to i32                 ; 2 uses
-  %i.m = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %.neg.i.i) #4, !srcloc !13 ; 2 uses
+  %i.m = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %.neg.i.i) #4 ; 2 uses
   %i.n = and i32 %i.m, %i.i
   %i.o = xor i32 %.neg.i.i, -1
-  %i.p = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %i.o) #4, !srcloc !13 ; 2 uses
+  %i.p = tail call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %i.o) #4 ; 2 uses
   %i.q = and i32 %i.p, %i.b
   %i.r = or i32 %i.q, %i.n
   store i32 %i.r, ptr %2, align 4, !tbaa !10
@@ -39,7 +39,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local range(i32 0, 128) i32 @ossl_ml_dsa_key_compress_high_bits(i32 noundef %0, i32 noundef %1) local_unnamed_addr #1 !guid !14 {
+define dso_local range(i32 0, 128) i32 @ossl_ml_dsa_key_compress_high_bits(i32 noundef %0, i32 noundef %1) local_unnamed_addr #1 !guid !13 {
 bb.a:
   %i.a = add i32 %0, 127                          ; 2 uses
   %i.b = lshr i32 %i.a, 7                         ; 2 uses
@@ -67,7 +67,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define dso_local void @ossl_ml_dsa_key_compress_decompose(i32 noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %2, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %3) local_unnamed_addr #2 !guid !15 {
+define dso_local void @ossl_ml_dsa_key_compress_decompose(i32 noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %2, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %3) local_unnamed_addr #2 !guid !14 {
 bb.a:
   %i.a = add i32 %0, 127                          ; 2 uses
   %i.b = lshr i32 %i.a, 7                         ; 2 uses
@@ -103,7 +103,7 @@ ossl_ml_dsa_key_compress_high_bits.exit:          ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local i32 @ossl_ml_dsa_key_compress_low_bits(i32 noundef %0, i32 noundef %1) local_unnamed_addr #1 !guid !16 {
+define dso_local i32 @ossl_ml_dsa_key_compress_low_bits(i32 noundef %0, i32 noundef %1) local_unnamed_addr #1 !guid !15 {
 bb.a:
   %i.a = add i32 %0, 127                          ; 2 uses
   %i.b = lshr i32 %i.a, 7                         ; 2 uses
@@ -137,7 +137,7 @@ ossl_ml_dsa_key_compress_decompose.exit:          ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: nofree nosync nounwind memory(none) uwtable
-define dso_local range(i32 0, 2) i32 @ossl_ml_dsa_key_compress_make_hint(i32 noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #3 !guid !17 {
+define dso_local range(i32 0, 2) i32 @ossl_ml_dsa_key_compress_make_hint(i32 noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #3 !guid !16 {
 bb.a:
   %reass.sub = sub i32 %3, %1                     ; 4 uses
   %i.a = add i32 %reass.sub, 8380417
@@ -203,7 +203,7 @@ ossl_ml_dsa_key_compress_high_bits.exit9:         ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local range(i32 -1, 129) i32 @ossl_ml_dsa_key_compress_use_hint(i32 noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #1 !guid !18 {
+define dso_local range(i32 -1, 129) i32 @ossl_ml_dsa_key_compress_use_hint(i32 noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #1 !guid !17 {
 bb.a:
   %i.a = add i32 %1, 127                          ; 2 uses
   %i.b = lshr i32 %i.a, 7                         ; 2 uses
@@ -290,10 +290,9 @@ attributes #4 = { nounwind memory(none) }
 !10 = !{!7, !7, i64 0}
 !11 = !{i64 348178}
 !12 = !{i64 1060420238572906135}
-!13 = !{i64 347915}
-!14 = !{i64 2474728397699873117}
-!15 = !{i64 5121552675922640056}
-!16 = !{i64 8001385555741828202}
-!17 = !{i64 -5155264166534988631}
-!18 = !{i64 -7948026780006872940}
+!13 = !{i64 2474728397699873117}
+!14 = !{i64 5121552675922640056}
+!15 = !{i64 8001385555741828202}
+!16 = !{i64 -5155264166534988631}
+!17 = !{i64 -7948026780006872940}
 end_hunk_0

@@ -95,7 +95,7 @@ bb.a:
   %i.c = getelementptr i8, ptr %i.b, i64 864
   %.val = load ptr, ptr %i.c, align 32
   %.val.val = load ptr, ptr %.val, align 8        ; 2 uses
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #8, !srcloc !10
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #8
   %i.e = inttoptr i64 %i.d to ptr                 ; 2 uses
   %i.f = tail call i32 @__task_pid_nr_ns(ptr noundef %i.e, i32 noundef 1, ptr noundef %.val.val) #6
   %i.g = tail call i32 @__task_pid_nr_ns(ptr noundef %i.e, i32 noundef 0, ptr noundef %.val.val) #6 ; 2 uses
@@ -108,7 +108,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 40), align 8
   %i.j = tail call noalias align 8 dereferenceable_or_null(27) ptr @__kmalloc_cache_noprof(ptr noundef %i.i, i32 noundef range(i32 2080, 3265) %i.h, i64 noundef 27) #9 ; 4 uses
   %.not20 = icmp eq ptr %i.j, null
-  br i1 %.not20, label %bb.c, label %bb.d, !prof !11
+  br i1 %.not20, label %bb.c, label %bb.d, !prof !10
 
 bb.c:                                             ; preds = %bb.b
   %spec.select = select i1 %.not19, ptr inttoptr (i64 -10 to ptr), ptr inttoptr (i64 -12 to ptr)
@@ -162,6 +162,5 @@ attributes #9 = { noredzone nounwind allocsize(2) "no-builtin-wcslen" }
 !7 = !{i32 1, !"override-stack-alignment", i32 8}
 !8 = !{i32 4, !"SkipRaxSetup", i32 1}
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
-!10 = !{i64 2147941539}
-!11 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!10 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 end_hunk_0

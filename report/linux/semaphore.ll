@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %trace_contention_be
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.r = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #11, !srcloc !30
+  %i.r = call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #11
   %i.s = inttoptr i64 %i.r to ptr                 ; 5 uses
   %i.t = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr %i.s, ptr %i.t, align 8
@@ -259,7 +259,7 @@ arch_static_branch.exit.i:                        ; preds = %bb.j, %bb.i
   call void @_raw_spin_unlock_irq(ptr noundef %0) #8
   %i.ag = call i64 @schedule_timeout(i64 noundef %.016.i) #8
   call void @_raw_spin_lock_irq(ptr noundef %0) #8
-  %i.ah = load i8, ptr %i.u, align 8, !range !31, !noundef !32
+  %i.ah = load i8, ptr %i.u, align 8, !range !30, !noundef !31
   %i.ai = trunc nuw i8 %i.ah to i1
   br i1 %i.ai, label %___down_common.exit, label %bb.h
 
@@ -322,7 +322,7 @@ ___down_common.exit:                              ; preds = %arch_static_branch.
           to label %trace_contention_end.exit [label %arch_test_bit.exit.i.i8], !srcloc !12
 
 arch_test_bit.exit.i.i8:                          ; preds = %___down_common.exit
-  %i.av = call i32 asm sideeffect "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #10, !srcloc !33
+  %i.av = call i32 asm sideeffect "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #10, !srcloc !32
   %i.aw = zext i32 %i.av to i64
   %i.ax = call i8 asm sideeffect " btq  $2,$1", "={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @__cpu_online_mask, i64 range(i64 0, 4294967296) %i.aw) #10, !srcloc !13 ; 2 uses
   %i.ay = icmp ult i8 %i.ax, 2
@@ -421,8 +421,7 @@ attributes #11 = { nounwind memory(none) }
 !27 = !{i64 2156526855}
 !28 = !{i64 2156461613}
 !29 = !{!"auto-init"}
-!30 = !{i64 2148338621}
-!31 = !{i8 0, i8 2}
-!32 = !{}
-!33 = !{i64 2156496503}
+!30 = !{i8 0, i8 2}
+!31 = !{}
+!32 = !{i64 2156496503}
 end_hunk_0

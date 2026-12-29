@@ -57,7 +57,7 @@ define dso_local ptr @find_timens_vvar_page(ptr nofree noundef readonly captures
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 16
-  %i.c = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #4, !srcloc !11
+  %i.c = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #4
   %i.d = inttoptr i64 %i.c to ptr                 ; 2 uses
   %i.e = getelementptr i8, ptr %i.d, i64 1400
   %i.f = load ptr, ptr %i.e, align 8
@@ -74,9 +74,9 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.n = tail call ptr asm sideeffect "lea (2f)(%rip), $0\0A1:\0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${1:c} - .\09# bug_entry::format\0A\09.long ${2:c} - .\09# bug_entry::file\0A\09.word ${3:c}\09# bug_entry::line\0A\09.word ${4:c}\09# bug_entry::flags\0A\09.org 2b + ${5:c}\0A.popsection\0A", "=r,i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 84, i32 2321, i64 16) #5, !srcloc !12
+  %i.n = tail call ptr asm sideeffect "lea (2f)(%rip), $0\0A1:\0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${1:c} - .\09# bug_entry::format\0A\09.long ${2:c} - .\09# bug_entry::file\0A\09.word ${3:c}\09# bug_entry::line\0A\09.word ${4:c}\09# bug_entry::flags\0A\09.org 2b + ${5:c}\0A.popsection\0A", "=r,i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 84, i32 2321, i64 16) #5, !srcloc !11
   tail call void (ptr, ...) @__SCT__WARN_trap(ptr noundef %i.n) #6
-  tail call void asm sideeffect "", "~{dirflag},~{fpsr},~{flags}"() #5, !srcloc !13
+  tail call void asm sideeffect "", "~{dirflag},~{fpsr},~{flags}"() #5, !srcloc !12
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -102,13 +102,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr i8, ptr %1, i64 360        ; 3 uses
-  %i.c = load i8, ptr %i.b, align 8, !range !15, !noundef !16
+  %i.c = load i8, ptr %i.b, align 8, !range !14, !noundef !15
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %timens_set_vvar_page.exit, label %bb.c, !prof !10
 
 bb.c:                                             ; preds = %bb.b
   tail call void @mutex_lock(ptr noundef @timens_offset_lock) #6
-  %i.e = load i8, ptr %i.b, align 8, !range !15, !noundef !16
+  %i.e = load i8, ptr %i.b, align 8, !range !14, !noundef !15
   %i.f = trunc nuw i8 %i.e to i1
   br i1 %i.f, label %.loopexit.i, label %.loopexit.loopexit.i
 
@@ -199,7 +199,7 @@ timens_set_vvar_page.exit:                        ; preds = %bb.a, %bb.b, %.loop
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 72
   store i32 1, ptr %i.ar, align 8
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_mmap_lock_start_locking, i64 8), i1 false) #5
-          to label %__mmap_lock_trace_start_locking.exit.i.i [label %bb.d], !srcloc !17
+          to label %__mmap_lock_trace_start_locking.exit.i.i [label %bb.d], !srcloc !16
 
 bb.d:                                             ; preds = %timens_set_vvar_page.exit
   tail call void @__mmap_lock_do_trace_start_locking(ptr noundef %.val, i1 noundef zeroext false) #6
@@ -209,7 +209,7 @@ __mmap_lock_trace_start_locking.exit.i.i:         ; preds = %bb.d, %timens_set_v
   %i.as = getelementptr i8, ptr %.val, i64 464    ; 2 uses
   tail call void @down_read(ptr noundef %i.as) #6
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_mmap_lock_acquire_returned, i64 8), i1 false) #5
-          to label %mmap_read_lock.exit.i [label %bb.e], !srcloc !17
+          to label %mmap_read_lock.exit.i [label %bb.e], !srcloc !16
 
 bb.e:                                             ; preds = %__mmap_lock_trace_start_locking.exit.i.i
   tail call void @__mmap_lock_do_trace_acquire_returned(ptr noundef %.val, i1 noundef zeroext false, i1 noundef zeroext true) #6
@@ -236,11 +236,11 @@ bb.f:                                             ; preds = %.lr.ph.i
 bb.g:                                             ; preds = %bb.f, %.lr.ph.i
   %i.ba = call ptr @mas_find(ptr noundef nonnull %2, i64 noundef -1) #6 ; 2 uses
   %.not.i = icmp eq ptr %i.ba, null
-  br i1 %.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !14
+  br i1 %.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !13
 
 ._crit_edge.i:                                    ; preds = %bb.g, %mmap_read_lock.exit.i
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_mmap_lock_released, i64 8), i1 false) #5
-          to label %vdso_join_timens.exit [label %bb.h], !srcloc !17
+          to label %vdso_join_timens.exit [label %bb.h], !srcloc !16
 
 bb.h:                                             ; preds = %._crit_edge.i
   call void @__mmap_lock_do_trace_released(ptr noundef %.val, i1 noundef zeroext false) #6
@@ -333,12 +333,11 @@ attributes #6 = { noredzone nounwind "no-builtin-wcslen" }
 !8 = !{i32 4, !"SkipRaxSetup", i32 1}
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !10 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!11 = !{i64 2149885162}
-!12 = !{i64 2155362861, i64 2155362888, i64 2155363278, i64 2155363311, i64 2155363346, i64 2155363362, i64 2155368264, i64 2155368322, i64 2155368371, i64 2155368181, i64 2155363421, i64 2155363453}
-!13 = !{i64 2155361266}
-!14 = distinct !{!14, !18}
-!15 = !{i8 0, i8 2}
-!16 = !{}
-!17 = !{i64 2148437027, i64 2148437067, i64 2148437184, i64 2148437205, i64 2148437248, i64 2148437263, i64 2148437296, i64 2148437330, i64 2148437354}
-!18 = !{!"llvm.loop.mustprogress"}
+!11 = !{i64 2155362861, i64 2155362888, i64 2155363278, i64 2155363311, i64 2155363346, i64 2155363362, i64 2155368264, i64 2155368322, i64 2155368371, i64 2155368181, i64 2155363421, i64 2155363453}
+!12 = !{i64 2155361266}
+!13 = distinct !{!13, !17}
+!14 = !{i8 0, i8 2}
+!15 = !{}
+!16 = !{i64 2148437027, i64 2148437067, i64 2148437184, i64 2148437205, i64 2148437248, i64 2148437263, i64 2148437296, i64 2148437330, i64 2148437354}
+!17 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

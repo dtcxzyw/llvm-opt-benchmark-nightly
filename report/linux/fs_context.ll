@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = tail call ptr @get_filesystem(ptr noundef %0) #10
   %i.j = getelementptr i8, ptr %i.b, i64 32       ; 2 uses
   store ptr %i.i, ptr %i.j, align 8
-  %i.k = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #15, !srcloc !18
+  %i.k = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #15
   %i.l = inttoptr i64 %i.k to ptr                 ; 2 uses
   %i.m = getelementptr i8, ptr %i.l, i64 1992
   %i.n = load ptr, ptr %i.m, align 8              ; 5 uses
@@ -265,7 +265,7 @@ bb.g:                                             ; preds = %get_net.exit
   %i.ag = getelementptr i8, ptr %1, i64 104
   %i.ah = load ptr, ptr %i.ag, align 8
   %i.ai = getelementptr i8, ptr %i.ah, i64 148    ; 2 uses
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.ai, ptr elementtype(i32) %i.ai) #12, !srcloc !19
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.ai, ptr elementtype(i32) %i.ai) #12, !srcloc !18
   %i.aj = getelementptr i8, ptr %i.b, i64 64
   store ptr @init_user_ns, ptr %i.aj, align 8
   %.not.i40 = icmp eq ptr %1, null
@@ -312,14 +312,14 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = getelementptr i8, ptr %i.b, i64 40
   %i.d = load ptr, ptr %i.c, align 8
-  %i.e = tail call fastcc ptr @alloc_fs_context(ptr noundef %i.d, ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef 2) #11, !srcloc !20
+  %i.e = tail call fastcc ptr @alloc_fs_context(ptr noundef %i.d, ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef 2) #11, !srcloc !19
   ret ptr %i.e
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local ptr @fs_context_for_submount(ptr noundef %0, ptr noundef %1) #0 align 16 prefalign(16) {
 bb.a:
-  %i.a = tail call fastcc ptr @alloc_fs_context(ptr noundef %0, ptr noundef %1, i32 noundef 0, i32 noundef 0, i32 noundef 1) #11, !srcloc !21 ; 5 uses
+  %i.a = tail call fastcc ptr @alloc_fs_context(ptr noundef %0, ptr noundef %1, i32 noundef 0, i32 noundef 0, i32 noundef 1) #11, !srcloc !20 ; 5 uses
   %i.b = icmp ugt ptr %i.a, inttoptr (i64 -4096 to ptr)
   br i1 %i.b, label %bb.d, label %bb.b
 
@@ -410,7 +410,7 @@ bb.k:                                             ; preds = %bb.j
   br label %put_net.exit
 
 bb.l:                                             ; preds = %bb.i
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !22
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !21
   tail call void @__put_net(ptr noundef nonnull %i.l) #10
   br label %put_net.exit
 
@@ -421,7 +421,7 @@ put_net.exit:                                     ; preds = %bb.g, %bb.h, %bb.j,
   br i1 %.not.i.i, label %put_cred.exit, label %bb.m
 
 bb.m:                                             ; preds = %put_net.exit
-  %i.v = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock subq $2, $0", "=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(i64) %i.u, i64 1, ptr nonnull elementtype(i64) %i.u) #12, !srcloc !23 ; 2 uses
+  %i.v = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock subq $2, $0", "=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(i64) %i.u, i64 1, ptr nonnull elementtype(i64) %i.u) #12, !srcloc !22 ; 2 uses
   %i.w = icmp ult i8 %i.v, 2
   tail call void @llvm.assume(i1 %i.w)
   %i.x = trunc nuw i8 %i.v to i1
@@ -451,7 +451,7 @@ bb.q:                                             ; preds = %bb.p
   br label %put_fc_log.exit
 
 bb.r:                                             ; preds = %bb.o
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !22
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !21
   store ptr null, ptr %i.y, align 8
   %i.ad = getelementptr i8, ptr %i.z, i64 6       ; 8 uses
   %i.ae = load i8, ptr %i.ad, align 2
@@ -854,10 +854,9 @@ attributes #16 = { noredzone nounwind allocsize(1) "no-builtin-wcslen" }
 !15 = !{i64 2148955697, i64 2148955736, i64 2148955757, i64 2148955794, i64 2148955817, i64 2148955826}
 !16 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 !17 = !{i64 8157}
-!18 = !{i64 2148339943}
-!19 = !{i64 2148945491, i64 2148945530, i64 2148945551, i64 2148945588, i64 2148945611, i64 2148945482}
-!20 = !{i64 8410}
-!21 = !{i64 9006}
-!22 = !{i64 2151095496}
-!23 = !{i64 2148972528, i64 2148972567, i64 2148972588, i64 2148972625, i64 2148972648, i64 2148972657}
+!18 = !{i64 2148945491, i64 2148945530, i64 2148945551, i64 2148945588, i64 2148945611, i64 2148945482}
+!19 = !{i64 8410}
+!20 = !{i64 9006}
+!21 = !{i64 2151095496}
+!22 = !{i64 2148972528, i64 2148972567, i64 2148972588, i64 2148972625, i64 2148972648, i64 2148972657}
 end_hunk_1

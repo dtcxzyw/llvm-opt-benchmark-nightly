@@ -205,12 +205,16 @@ bb.h:                                             ; preds = %.lr.ph91
 vector.ph95:                                      ; preds = %.preheader.preheader.i
   %n.vec96 = and i64 %i.cb, -4                    ; 3 uses
   %i.cc = sub i64 %i.ca, %n.vec96
-  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %i.bp, i64 0 ; 2 uses
-  %broadcast.splatinsert97 = insertelement <2 x i64> poison, i64 %i.bo, i64 0 ; 2 uses
-  %i.cd = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.ce = shufflevector <2 x i64> %broadcast.splatinsert97, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.cf = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.cg = shufflevector <2 x i64> %broadcast.splatinsert97, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %i.bp, i64 0 ; 4 uses
+  %broadcast.splatinsert97 = insertelement <2 x i64> poison, i64 %i.bo, i64 0 ; 4 uses
+  %2 = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer
+  %3 = shufflevector <2 x i64> %broadcast.splatinsert97, <2 x i64> poison, <2 x i32> zeroinitializer
+  %4 = shufflevector <2 x i64> %broadcast.splatinsert97, <2 x i64> poison, <2 x i32> zeroinitializer
+  %5 = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer
+  %i.cd = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer
+  %i.ce = shufflevector <2 x i64> %broadcast.splatinsert97, <2 x i64> poison, <2 x i32> zeroinitializer
+  %i.cf = shufflevector <2 x i64> %broadcast.splatinsert97, <2 x i64> poison, <2 x i32> zeroinitializer
+  %i.cg = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer
   br label %vector.body99
 
 vector.body99:                                    ; preds = %vector.body99, %vector.ph95
@@ -221,15 +225,15 @@ vector.body99:                                    ; preds = %vector.body99, %vec
   %i.ck = getelementptr inbounds i8, ptr %i.ci, i64 -24 ; 2 uses
   %wide.load101 = load <2 x i64>, ptr %i.cj, align 8, !tbaa !32 ; 2 uses
   %wide.load102 = load <2 x i64>, ptr %i.ck, align 8, !tbaa !32 ; 2 uses
-  %i.cl = shl <2 x i64> %wide.load101, %i.cd
-  %i.cm = and <2 x i64> %i.cl, %i.ce
-  %i.cn = and <2 x i64> %wide.load101, %i.ce
-  %i.co = lshr <2 x i64> %i.cn, %i.cd
+  %i.cl = shl <2 x i64> %wide.load101, %2
+  %i.cm = and <2 x i64> %i.cl, %3
+  %i.cn = and <2 x i64> %wide.load101, %4
+  %i.co = lshr <2 x i64> %i.cn, %5
   %reverse104 = or <2 x i64> %i.cm, %i.co
-  %i.cp = shl <2 x i64> %wide.load102, %i.cf
-  %i.cq = and <2 x i64> %i.cp, %i.cg
-  %i.cr = and <2 x i64> %wide.load102, %i.cg
-  %i.cs = lshr <2 x i64> %i.cr, %i.cf
+  %i.cp = shl <2 x i64> %wide.load102, %i.cd
+  %i.cq = and <2 x i64> %i.cp, %i.ce
+  %i.cr = and <2 x i64> %wide.load102, %i.cf
+  %i.cs = lshr <2 x i64> %i.cr, %i.cg
   %reverse105 = or <2 x i64> %i.cq, %i.cs
   store <2 x i64> %reverse104, ptr %i.cj, align 8, !tbaa !32
   store <2 x i64> %reverse105, ptr %i.ck, align 8, !tbaa !32

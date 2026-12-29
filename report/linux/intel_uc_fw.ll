@@ -202,24 +202,24 @@ bb.n:                                             ; preds = %bb.l
   %i.cq = sub i64 %i.cj, %i.cp
   tail call void asm "incl %gs:$0", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, ptr elementtype(i32) @__preempt_count) #11, !srcloc !47
   tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !48
-  %i.cr = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !49
+  %i.cr = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.cs = inttoptr i64 %i.cr to ptr
   %i.ct = getelementptr i8, ptr %i.cs, i64 2900   ; 4 uses
   %i.cu = load i32, ptr %i.ct, align 4
   %i.cv = add i32 %i.cu, 1
   store i32 %i.cv, ptr %i.ct, align 4
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !50
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !49
   %.val.i136 = load ptr, ptr %i.ci, align 8
   %i.cw = getelementptr i8, ptr %.val.i136, i64 %i.cq
   %i.cx = getelementptr i8, ptr %i.cw, i64 %i.co
   %i.cy = zext nneg i32 %i.cn to i64              ; 3 uses
   tail call void @memcpy_fromio(ptr noundef %.2213, ptr noundef %i.cx, i64 noundef %i.cy) #10
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !51
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !50
   %i.cz = load i32, ptr %i.ct, align 4
   %i.da = add i32 %i.cz, -1
   store i32 %i.da, ptr %i.ct, align 4
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !52
-  %i.db = tail call i8 asm sideeffect "decl %gs:$0", "=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, ptr elementtype(i32) @__preempt_count) #11, !srcloc !53 ; 2 uses
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #11, !srcloc !51
+  %i.db = tail call i8 asm sideeffect "decl %gs:$0", "=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, ptr elementtype(i32) @__preempt_count) #11, !srcloc !52 ; 2 uses
   %i.dc = icmp ult i8 %i.db, 2
   tail call void @llvm.assume(i1 %i.dc)
   %i.dd = trunc nuw i8 %i.db to i1
@@ -227,7 +227,7 @@ bb.n:                                             ; preds = %bb.l
 
 bb.o:                                             ; preds = %bb.n
   %i.de = tail call i64 @llvm.read_register.i64(metadata !1)
-  %i.df = tail call i64 asm sideeffect "call __SCT__preempt_schedule", "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}"(i64 %i.de) #11, !srcloc !54
+  %i.df = tail call i64 asm sideeffect "call __SCT__preempt_schedule", "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}"(i64 %i.de) #11, !srcloc !53
   tail call void @llvm.write_register.i64(metadata !1, i64 %i.df)
   br label %io_mapping_unmap_atomic.exit
 
@@ -272,15 +272,15 @@ __sg_next.exit140:                                ; preds = %bb.r, %bb.s
 
 bb.t:                                             ; preds = %__sg_next.exit140
   %i.dq = getelementptr i8, ptr %i.dp, i64 24
-  %i.dr = load i32, ptr %i.dq, align 8, !noalias !55 ; 2 uses
+  %i.dr = load i32, ptr %i.dq, align 8, !noalias !54 ; 2 uses
   %i.ds = icmp eq i32 %i.dr, 0
   br i1 %i.ds, label %.loopexit, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
   %i.dt = getelementptr i8, ptr %i.dp, i64 8
-  %i.du = load i32, ptr %i.dt, align 8, !noalias !55 ; 2 uses
+  %i.du = load i32, ptr %i.dt, align 8, !noalias !54 ; 2 uses
   %i.dv = getelementptr i8, ptr %i.dp, i64 16
-  %i.dw = load i64, ptr %i.dv, align 8, !noalias !55
+  %i.dw = load i64, ptr %i.dv, align 8, !noalias !54
   %i.dx = add i32 %i.dr, %i.du
   br label %__sgt_iter.exit
 
@@ -551,7 +551,7 @@ bb.g:                                             ; preds = %bb.a
   %i.t = add i32 %i.s, %i.r
   %i.u = sub i32 %i.l, %i.t
   %.not = icmp eq i32 %i.u, 32
-  br i1 %.not, label %bb.m, label %bb.h, !prof !56
+  br i1 %.not, label %bb.m, label %bb.h, !prof !55
 
 bb.h:                                             ; preds = %bb.g
   %i.v = load ptr, ptr %0, align 8                ; 2 uses
@@ -650,7 +650,7 @@ bb.s:                                             ; preds = %bb.m
   %i.bb = getelementptr i8, ptr %0, i64 3064
   %i.bc = load i32, ptr %i.bb, align 8            ; 2 uses
   %.not49 = icmp ult i32 %i.ba, %i.bc
-  br i1 %.not49, label %bb.y, label %bb.t, !prof !56
+  br i1 %.not49, label %bb.y, label %bb.t, !prof !55
 
 bb.t:                                             ; preds = %bb.s
   %i.bd = zext i32 %i.ba to i64
@@ -903,12 +903,11 @@ attributes #13 = { nounwind memory(none) }
 !46 = !{!40}
 !47 = !{i64 2148160709}
 !48 = !{i64 2160277225}
-!49 = !{i64 2149793980}
-!50 = !{i64 2153609582}
-!51 = !{i64 2153609785}
-!52 = !{i64 2160278377}
-!53 = !{i64 2148166890}
-!54 = !{i64 2160278559}
-!55 = !{!42}
-!56 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!49 = !{i64 2153609582}
+!50 = !{i64 2153609785}
+!51 = !{i64 2160278377}
+!52 = !{i64 2148166890}
+!53 = !{i64 2160278559}
+!54 = !{!42}
+!55 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_0

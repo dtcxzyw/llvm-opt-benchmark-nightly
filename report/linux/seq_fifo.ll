@@ -202,7 +202,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %3, i8 0, i64 40, i1 false), !annotation !12
   store ptr null, ptr %1, align 8
-  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #8, !srcloc !16
+  %i.a = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #8
   %i.b = inttoptr i64 %i.a to ptr                 ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
   store ptr %i.b, ptr %i.c, align 8
@@ -244,14 +244,14 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #7
-          to label %arch_static_branch.exit [label %bb.i], !srcloc !17
+          to label %arch_static_branch.exit [label %bb.i], !srcloc !16
 
 bb.i:                                             ; preds = %bb.h
   call void @__trace_set_current_state(i32 noundef 1) #6
   br label %arch_static_branch.exit
 
 arch_static_branch.exit:                          ; preds = %bb.h, %bb.i
-  %i.p = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.h, i32 1, ptr elementtype(i32) %i.h) #7, !srcloc !18 ; 0 uses
+  %i.p = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.h, i32 1, ptr elementtype(i32) %i.h) #7, !srcloc !17 ; 0 uses
   call void @add_wait_queue(ptr noundef %i.i, ptr noundef nonnull %3) #6
   call void @_raw_spin_unlock_irqrestore(ptr noundef %i.e, i64 noundef %.027) #6
   call void @schedule() #6
@@ -260,7 +260,7 @@ arch_static_branch.exit:                          ; preds = %bb.h, %bb.i
   %i.r = load volatile i64, ptr %i.b, align 8
   %i.s = and i64 %i.r, 4
   %.not.i31 = icmp eq i64 %i.s, 0
-  br i1 %.not.i31, label %signal_pending.exit, label %signal_pending.exit.thread, !prof !19
+  br i1 %.not.i31, label %signal_pending.exit, label %signal_pending.exit.thread, !prof !18
 
 signal_pending.exit:                              ; preds = %arch_static_branch.exit
   %i.t = load volatile i64, ptr %i.b, align 8
@@ -363,8 +363,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not7.i, label %poll_wait.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void %i.b(ptr noundef %1, ptr noundef %i.a, ptr noundef nonnull %2) #6, !inline_history !20
-  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #7, !srcloc !21
+  tail call void %i.b(ptr noundef %1, ptr noundef %i.a, ptr noundef nonnull %2) #6, !inline_history !19
+  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #7, !srcloc !20
   br label %poll_wait.exit
 
 poll_wait.exit:                                   ; preds = %bb.a, %bb.b, %bb.c
@@ -426,7 +426,7 @@ bb.e:                                             ; preds = %bb.d
   %i.n = load ptr, ptr %i.m, align 8              ; 2 uses
   tail call void @snd_seq_cell_free(ptr noundef nonnull %.01926) #6
   %.not23 = icmp eq ptr %i.n, null
-  br i1 %.not23, label %.critedge.sink.split, label %.lr.ph, !llvm.loop !22
+  br i1 %.not23, label %.critedge.sink.split, label %.lr.ph, !llvm.loop !21
 
 .critedge.sink.split:                             ; preds = %.lr.ph, %bb.e, %bb.d
   %.sink = phi ptr [ %i.a, %bb.d ], [ %i.b, %bb.e ], [ %i.b, %.lr.ph ]
@@ -519,11 +519,10 @@ attributes #8 = { nounwind memory(none) }
 !13 = !{i64 2148870178, i64 2148870217, i64 2148870238, i64 2148870275, i64 2148870298, i64 2148870169}
 !14 = !{i64 2148870553, i64 2148870592, i64 2148870613, i64 2148870650, i64 2148870673, i64 2148870544}
 !15 = distinct !{!15, !11}
-!16 = !{i64 2148067288}
-!17 = !{i64 2148691500, i64 2148691540, i64 2148691657, i64 2148691678, i64 2148691721, i64 2148691736, i64 2148691769, i64 2148691803, i64 2148691827}
-!18 = !{i64 2155445888}
-!19 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!20 = distinct !{null}
-!21 = !{i64 2155409745}
-!22 = distinct !{!22, !11}
+!16 = !{i64 2148691500, i64 2148691540, i64 2148691657, i64 2148691678, i64 2148691721, i64 2148691736, i64 2148691769, i64 2148691803, i64 2148691827}
+!17 = !{i64 2155445888}
+!18 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!19 = distinct !{null}
+!20 = !{i64 2155409745}
+!21 = distinct !{!21, !11}
 end_hunk_0

@@ -202,13 +202,13 @@ bb.b:                                             ; preds = %bb.a
   %i.f = add i64 %1, -16
   %i.g = and i64 %.val11, %i.f
   %i.h = getelementptr inbounds nuw i8, ptr %.val, i64 %1 ; 2 uses
-  %i.i = load <16 x i8>, ptr %i.h, align 1, !tbaa !17 ; 2 uses
-  %i.j = tail call <16 x i8> @llvm.x86.ssse3.psign.b.128(<16 x i8> %i.i, <16 x i8> %i.i)
+  %i.i = load <16 x i8>, ptr %i.h, align 1, !tbaa !17
+  %i.j = tail call <16 x i8> @llvm.abs.v16i8(<16 x i8> %i.i, i1 false)
   %i.k = icmp slt <16 x i8> %i.j, zeroinitializer
   %i.l = bitcast <16 x i1> %i.k to i16            ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %.val, i64 %i.g
-  %i.n = load <16 x i8>, ptr %i.m, align 1, !tbaa !17 ; 2 uses
-  %i.o = tail call <16 x i8> @llvm.x86.ssse3.psign.b.128(<16 x i8> %i.n, <16 x i8> %i.n)
+  %i.n = load <16 x i8>, ptr %i.m, align 1, !tbaa !17
+  %i.o = tail call <16 x i8> @llvm.abs.v16i8(<16 x i8> %i.n, i1 false)
   %i.p = icmp slt <16 x i8> %i.o, zeroinitializer
   %i.q = bitcast <16 x i1> %i.p to i16            ; 2 uses
   %i.r = icmp ne i16 %i.q, 0
@@ -396,14 +396,14 @@ declare nonnull ptr @llvm.threadlocal.address.p0(ptr nonnull) #14
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
 declare <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8>, <16 x i8>) #15
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare <16 x i8> @llvm.x86.ssse3.psign.b.128(<16 x i8>, <16 x i8>) #15
-
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.ctlz.i32(i32, i1 immarg) #14
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.cttz.i16(i16, i1 immarg) #14
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare <16 x i8> @llvm.abs.v16i8(<16 x i8>, i1 immarg) #14
 
 attributes #0 = { inlinehint mustprogress uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+avx,+avx2,+bmi2,+cmov,+crc32,+cx8,+f16c,+fma,+fxsr,+lzcnt,+mmx,+popcnt,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+avx,+avx2,+bmi2,+cmov,+crc32,+cx8,+f16c,+fma,+fxsr,+lzcnt,+mmx,+popcnt,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave" "tune-cpu"="generic" }

@@ -205,11 +205,11 @@ bb.a:
   %i.u = shufflevector <2 x double> %i.t, <2 x double> %i.s, <2 x i32> <i32 0, i32 2>
   %i.v = shufflevector <2 x double> %i.t, <2 x double> %i.s, <2 x i32> <i32 1, i32 3>
   %i.w = call noundef <2 x double> asm sideeffect "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.q) #32, !srcloc !330
-  %i.x = call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.m) #31, !srcloc !331 ; 2 uses
+  %i.x = call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.m) #31 ; 2 uses
   %i.y = fadd <2 x double> %i.w, %i.x
   %i.z = call noundef <2 x double> asm sideeffect "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.y) #32, !srcloc !330
   %i.aa = call noundef <2 x double> asm sideeffect "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.r) #32, !srcloc !330
-  %i.ab = call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.n) #31, !srcloc !331 ; 2 uses
+  %i.ab = call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.n) #31 ; 2 uses
   %i.ac = fadd <2 x double> %i.aa, %i.ab
   %i.ad = call noundef <2 x double> asm sideeffect "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.ac) #32, !srcloc !330
   %i.ae = bitcast <2 x double> %i.ad to <2 x i64>
@@ -612,7 +612,7 @@ bb.a:
   %i.ar = fadd <2 x double> %i.ap, %i.aq
   %i.as = tail call noundef <2 x double> asm sideeffect "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.ar) #32, !srcloc !330 ; 2 uses
   %i.at = bitcast <2 x double> %i.as to <2 x i64>
-  %i.au = tail call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.g) #31, !srcloc !331 ; 5 uses
+  %i.au = tail call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.g) #31 ; 5 uses
   %i.av = fneg <2 x double> %i.au
   %i.aw = shufflevector <2 x double> %i.av, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 4 uses
   %i.ax = xor <2 x i64> %i.at, <i64 -9223372036854775808, i64 0>
@@ -629,7 +629,7 @@ bb.a:
   %i.bi = tail call noundef <2 x double> @llvm.x86.sse2.max.pd(<2 x double> %i.be, <2 x double> %i.bg)
   %i.bj = tail call noundef <2 x double> @llvm.x86.sse2.max.pd(<2 x double> %i.bh, <2 x double> %i.bi)
   %i.bk = tail call noundef <2 x double> asm sideeffect "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.bj) #32, !srcloc !330
-  %i.bl = tail call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.n) #31, !srcloc !331 ; 5 uses
+  %i.bl = tail call noundef <2 x double> asm "", "=x,0,~{dirflag},~{fpsr},~{flags}"(<2 x double> %i.n) #31 ; 5 uses
   %i.bm = fneg <2 x double> %i.bl
   %i.bn = shufflevector <2 x double> %i.bm, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 4 uses
   %i.bo = xor <2 x i64> %i.al, <i64 -9223372036854775808, i64 0>

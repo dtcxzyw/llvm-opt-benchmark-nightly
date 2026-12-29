@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %2, align 8
-  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #17, !srcloc !41
+  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #17
   %i.c = inttoptr i64 %i.b to ptr                 ; 3 uses
   store ptr %i.c, ptr %i.a, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -341,7 +341,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.k, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  tail call fastcc void @wakeup_source_deactivate(ptr noundef %i.a) #15, !srcloc !42
+  tail call fastcc void @wakeup_source_deactivate(ptr noundef %i.a) #15, !srcloc !41
   %i.l = getelementptr i8, ptr %0, i64 112        ; 2 uses
   %i.m = load i64, ptr %i.l, align 8
   %i.n = add i64 %i.m, 1
@@ -438,14 +438,14 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 .lr.ph:                                           ; preds = %.lr.ph30
   %i.i = add nsw i64 %.0162129, -1
   %i.j = icmp slt i64 %.0162129, 2
-  br i1 %i.j, label %.split.loop.exit18, label %.lr.ph30, !llvm.loop !43
+  br i1 %i.j, label %.split.loop.exit18, label %.lr.ph30, !llvm.loop !42
 
 .lr.ph30:                                         ; preds = %.lr.ph.preheader, %.lr.ph
   %.0162129 = phi i64 [ %i.i, %.lr.ph ], [ %i.a, %.lr.ph.preheader ] ; 2 uses
   %.pn2228 = phi ptr [ %i.k, %.lr.ph ], [ %i.g, %.lr.ph.preheader ]
   %i.k = load volatile ptr, ptr %.pn2228, align 8 ; 3 uses
   %.not = icmp eq ptr %i.k, @wakeup_sources
-  br i1 %.not, label %.split.loop.exit, label %.lr.ph, !llvm.loop !43
+  br i1 %.not, label %.split.loop.exit, label %.lr.ph, !llvm.loop !42
 
 .split.loop.exit18:                               ; preds = %.lr.ph, %.lr.ph.preheader
   %.pn22.lcssa = phi ptr [ %i.g, %.lr.ph.preheader ], [ %i.k, %.lr.ph ]
@@ -646,7 +646,6 @@ attributes #17 = { nounwind memory(none) }
 !38 = !{!"branch_weights", i32 1, i32 127}
 !39 = !{i64 2148898667, i64 2148898706, i64 2148898727, i64 2148898764, i64 2148898787, i64 2148898796}
 !40 = !{!"branch_weights", i32 127, i32 255873}
-!41 = !{i64 2148079822}
-!42 = !{i64 20776}
-!43 = distinct !{!43, !16}
+!41 = !{i64 20776}
+!42 = distinct !{!42, !16}
 end_hunk_0

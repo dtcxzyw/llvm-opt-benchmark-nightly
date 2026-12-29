@@ -53,7 +53,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 0, ptr %4, align 8
-  %i.l = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10, !srcloc !12
+  %i.l = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #10
   %i.m = inttoptr i64 %i.l to ptr                 ; 2 uses
   store ptr %i.m, ptr %i.k, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -142,7 +142,7 @@ bb.d:                                             ; preds = %nfs4_encode_simple.
 
 bb.e:                                             ; preds = %nfs4_encode_simple.exit
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #9
-          to label %arch_static_branch.exit [label %bb.f], !srcloc !14
+          to label %arch_static_branch.exit [label %bb.f], !srcloc !13
 
 bb.f:                                             ; preds = %bb.e
   call void @__trace_set_current_state(i32 noundef 2) #8
@@ -150,7 +150,7 @@ bb.f:                                             ; preds = %bb.e
 
 arch_static_branch.exit:                          ; preds = %bb.e, %bb.f
   %i.be = getelementptr i8, ptr %i.m, i64 24      ; 2 uses
-  %i.bf = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.be, i32 2, ptr elementtype(i32) %i.be) #9, !srcloc !15 ; 0 uses
+  %i.bf = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.be, i32 2, ptr elementtype(i32) %i.be) #9, !srcloc !14 ; 0 uses
   call void @schedule() #8
   call void @remove_wait_queue(ptr noundef %i.q, ptr noundef nonnull %4) #8
   %i.bg = load i32, ptr %i.j, align 8             ; 2 uses
@@ -397,7 +397,7 @@ nfs4blocklayout_register_net.exit:                ; preds = %bb.d
   tail call void @dput(ptr noundef nonnull %i.o) #8
   tail call void @rpc_put_sb_net(ptr noundef %0) #8
   %.not = icmp eq i32 %i.q, 0
-  br i1 %.not, label %nfs4blocklayout_register_net.exit.thread, label %bb.e, !prof !16
+  br i1 %.not, label %nfs4blocklayout_register_net.exit.thread, label %bb.e, !prof !15
 
 bb.e:                                             ; preds = %nfs4blocklayout_register_net.exit.thread13, %nfs4blocklayout_register_net.exit
   %.0.i.i16 = phi i32 [ -2, %nfs4blocklayout_register_net.exit.thread13 ], [ %i.q, %nfs4blocklayout_register_net.exit ]
@@ -547,11 +547,10 @@ attributes #12 = { cold noredzone nounwind "no-builtin-wcslen" }
 !7 = !{i32 1, !"override-stack-alignment", i32 8}
 !8 = !{i32 4, !"SkipRaxSetup", i32 1}
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
-!10 = distinct !{!10, !13}
+!10 = distinct !{!10, !12}
 !11 = !{!"auto-init"}
-!12 = !{i64 2148332309}
-!13 = !{!"llvm.loop.mustprogress"}
-!14 = !{i64 2148759179, i64 2148759219, i64 2148759336, i64 2148759357, i64 2148759400, i64 2148759415, i64 2148759448, i64 2148759482, i64 2148759506}
-!15 = !{i64 2161896058}
-!16 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!12 = !{!"llvm.loop.mustprogress"}
+!13 = !{i64 2148759179, i64 2148759219, i64 2148759336, i64 2148759357, i64 2148759400, i64 2148759415, i64 2148759448, i64 2148759482, i64 2148759506}
+!14 = !{i64 2161896058}
+!15 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 end_hunk_0

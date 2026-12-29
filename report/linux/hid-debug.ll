@@ -204,7 +204,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 0, ptr %4, align 8
-  %i.e = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !29
+  %i.e = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.f = inttoptr i64 %i.e to ptr                 ; 4 uses
   store ptr %i.f, ptr %i.d, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -225,7 +225,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = getelementptr i8, ptr %i.o, i64 7584
   call void @add_wait_queue(ptr noundef %i.p, ptr noundef nonnull %4) #9
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #12
-          to label %arch_static_branch.exit60 [label %bb.c], !srcloc !30
+          to label %arch_static_branch.exit60 [label %bb.c], !srcloc !29
 
 bb.c:                                             ; preds = %bb.b
   call void @__trace_set_current_state(i32 noundef 1) #9
@@ -233,7 +233,7 @@ bb.c:                                             ; preds = %bb.b
 
 arch_static_branch.exit60:                        ; preds = %bb.b, %bb.c
   %i.q = getelementptr i8, ptr %i.f, i64 24       ; 6 uses
-  %i.r = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.q, i32 1, ptr elementtype(i32) %i.q) #12, !srcloc !31 ; 0 uses
+  %i.r = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.q, i32 1, ptr elementtype(i32) %i.q) #12, !srcloc !30 ; 0 uses
   %i.s = load i32, ptr %i.c, align 8
   %i.t = load i32, ptr %i.k, align 4
   %.not5369 = icmp eq i32 %i.s, %i.t
@@ -268,7 +268,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #12
-          to label %arch_static_branch.exit58 [label %bb.g], !srcloc !30
+          to label %arch_static_branch.exit58 [label %bb.g], !srcloc !29
 
 bb.g:                                             ; preds = %bb.f
   call void @__trace_set_current_state(i32 noundef 0) #9
@@ -289,14 +289,14 @@ bb.i:                                             ; preds = %bb.h
   call void @schedule() #9
   call void @mutex_lock(ptr noundef %i.i) #9
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #12
-          to label %arch_static_branch.exit56 [label %bb.j], !srcloc !30
+          to label %arch_static_branch.exit56 [label %bb.j], !srcloc !29
 
 bb.j:                                             ; preds = %bb.i
   call void @__trace_set_current_state(i32 noundef 1) #9
   br label %arch_static_branch.exit56
 
 arch_static_branch.exit56:                        ; preds = %bb.i, %bb.j
-  %i.ae = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.q, i32 1, ptr elementtype(i32) %i.q) #12, !srcloc !32 ; 0 uses
+  %i.ae = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.q, i32 1, ptr elementtype(i32) %i.q) #12, !srcloc !31 ; 0 uses
   %i.af = load i32, ptr %i.c, align 8
   %i.ag = load i32, ptr %i.k, align 4
   %.not53 = icmp eq i32 %i.af, %i.ag
@@ -306,7 +306,7 @@ signal_pending.exit.thread:                       ; preds = %arch_static_branch.
   %.not53.lcssa = phi i1 [ false, %arch_static_branch.exit60 ], [ true, %test_tsk_thread_flag.exit.i ], [ true, %bb.h ], [ true, %signal_pending.exit ], [ false, %arch_static_branch.exit56 ]
   %.0 = phi i32 [ 0, %arch_static_branch.exit60 ], [ -512, %test_tsk_thread_flag.exit.i ], [ -11, %bb.h ], [ -512, %signal_pending.exit ], [ 0, %arch_static_branch.exit56 ]
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #12
-          to label %arch_static_branch.exit [label %bb.k], !srcloc !30
+          to label %arch_static_branch.exit [label %bb.k], !srcloc !29
 
 bb.k:                                             ; preds = %signal_pending.exit.thread
   call void @__trace_set_current_state(i32 noundef 0) #9
@@ -353,8 +353,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not7.i, label %poll_wait.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void %i.f(ptr noundef %0, ptr noundef %i.e, ptr noundef nonnull %1) #9, !inline_history !33
-  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !34
+  tail call void %i.f(ptr noundef %0, ptr noundef %i.e, ptr noundef nonnull %1) #9, !inline_history !32
+  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !33
   br label %poll_wait.exit
 
 poll_wait.exit:                                   ; preds = %bb.a, %bb.b, %bb.c
@@ -480,7 +480,7 @@ bb.c:                                             ; preds = %bb.b
   br label %kref_put.exit
 
 bb.d:                                             ; preds = %bb.a
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !35
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !34
   tail call void @hiddev_free(ptr noundef %i.o) #9
   br label %kref_put.exit
 
@@ -578,11 +578,10 @@ attributes #13 = { nounwind memory(none) }
 !26 = distinct !{!26, !11}
 !27 = distinct !{!27, !11}
 !28 = !{!"auto-init"}
-!29 = !{i64 2148483992}
-!30 = !{i64 2148923124, i64 2148923164, i64 2148923281, i64 2148923302, i64 2148923345, i64 2148923360, i64 2148923393, i64 2148923427, i64 2148923451}
-!31 = !{i64 2158310019}
-!32 = !{i64 2158316419}
-!33 = distinct !{null}
-!34 = !{i64 2154744066}
-!35 = !{i64 2150950583}
+!29 = !{i64 2148923124, i64 2148923164, i64 2148923281, i64 2148923302, i64 2148923345, i64 2148923360, i64 2148923393, i64 2148923427, i64 2148923451}
+!30 = !{i64 2158310019}
+!31 = !{i64 2158316419}
+!32 = distinct !{null}
+!33 = !{i64 2154744066}
+!34 = !{i64 2150950583}
 end_hunk_0

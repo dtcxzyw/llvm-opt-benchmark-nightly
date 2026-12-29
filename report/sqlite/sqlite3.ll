@@ -206,7 +206,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not43.i, label %bb.p, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.ay = tail call ptr @__errno_location() #59, !inline_history !3506 ; 2 uses
+  %i.ay = tail call ptr @__errno_location() #59   ; 2 uses
   %i.az = load i32, ptr %i.ay, align 4, !tbaa !566
   %.not44.i = icmp eq i32 %i.az, 2
   br i1 %.not44.i, label %bb.x, label %bb.o

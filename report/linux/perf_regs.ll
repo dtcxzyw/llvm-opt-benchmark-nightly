@@ -100,14 +100,14 @@ bb.a:
   %i.a = tail call i64 asm "movq %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @this_cpu_off) #6, !srcloc !14
   %i.b = add i64 %i.a, ptrtoint (ptr @nmi_user_regs to i64)
   %i.c = inttoptr i64 %i.b to ptr                 ; 19 uses
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7, !srcloc !15
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #7
   %i.e = inttoptr i64 %i.d to ptr
   %i.f = getelementptr i8, ptr %i.e, i64 32       ; 2 uses
   %i.g = load ptr, ptr %i.f, align 32
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = add i64 %i.h, 16384                      ; 2 uses
   %i.j = inttoptr i64 %i.i to ptr                 ; 17 uses
-  %i.k = tail call i32 asm "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count) #6, !srcloc !16
+  %i.k = tail call i32 asm "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count) #6, !srcloc !15
   %i.l = and i32 %i.k, 15728640
   %.not = icmp eq i32 %i.l, 0
   br i1 %.not, label %bb.b, label %bb.c
@@ -250,6 +250,5 @@ attributes #7 = { nounwind memory(none) }
 !12 = !{i64 2158135097, i64 2158136168, i64 2158136201, i64 2158136236, i64 2158136252, i64 2158137179, i64 2158137237, i64 2158137286, i64 2158137096, i64 2158136311, i64 2158136343, i64 2158136426}
 !13 = !{i64 2158137592, i64 2158137468}
 !14 = !{i64 2158139940}
-!15 = !{i64 2148343928}
-!16 = !{i64 2149921250}
+!15 = !{i64 2149921250}
 end_hunk_0

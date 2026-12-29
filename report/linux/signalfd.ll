@@ -202,7 +202,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.y = getelementptr i8, ptr %i.v, i64 24
   %i.z = load ptr, ptr %i.y, align 8
-  %i.aa = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !17
+  %i.aa = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9
   %i.ab = inttoptr i64 %i.aa to ptr
   %i.ac = getelementptr i8, ptr %i.ab, i64 2104   ; 3 uses
   %i.ad = load ptr, ptr %i.ac, align 8
@@ -219,7 +219,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.i, %bb.j
   %i.aj = and i64 %i.t, 1
   %.not.i48 = icmp eq i64 %i.aj, 0
-  br i1 %.not.i48, label %fdput.exit, label %bb.l, !prof !18
+  br i1 %.not.i48, label %fdput.exit, label %bb.l, !prof !17
 
 bb.l:                                             ; preds = %bb.k
   tail call void @fput(ptr noundef %i.v) #5
@@ -293,7 +293,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.n = phi i1 [ true, %bb.b ], [ %i.m, %bb.c ]
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.p = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !17
+  %i.p = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9
   %i.q = inttoptr i64 %i.p to ptr                 ; 5 uses
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.s = getelementptr inbounds nuw i8, ptr %3, i64 24
@@ -362,14 +362,14 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.j, %bb.g
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #6
-          to label %arch_static_branch.exit24.i [label %bb.i], !srcloc !20
+          to label %arch_static_branch.exit24.i [label %bb.i], !srcloc !19
 
 bb.i:                                             ; preds = %bb.h
   call void @__trace_set_current_state(i32 noundef 1) #5
   br label %arch_static_branch.exit24.i
 
 arch_static_branch.exit24.i:                      ; preds = %bb.i, %bb.h
-  %i.bc = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.u, i32 1, ptr elementtype(i32) %i.u) #6, !srcloc !21 ; 0 uses
+  %i.bc = call i32 asm sideeffect "xchgl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.u, i32 1, ptr elementtype(i32) %i.u) #6, !srcloc !20 ; 0 uses
   %i.bd = call i32 @dequeue_signal(ptr noundef %i.d, ptr noundef nonnull %4, ptr noundef nonnull %i.a) #5 ; 2 uses
   %.not21.i = icmp eq i32 %i.bd, 0
   br i1 %.not21.i, label %test_tsk_thread_flag.exit.i.i, label %signal_pending.exit.thread.split.loop.exit33.i
@@ -406,7 +406,7 @@ signal_pending.exit.thread.i:                     ; preds = %signal_pending.exit
   %i.bn = getelementptr i8, ptr %i.bm, i64 8
   call void @remove_wait_queue(ptr noundef %i.bn, ptr noundef nonnull %3) #5
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_sched_set_state_tp, i64 8), i1 false) #6
-          to label %arch_static_branch.exit.i [label %bb.k], !srcloc !20
+          to label %arch_static_branch.exit.i [label %bb.k], !srcloc !19
 
 bb.k:                                             ; preds = %signal_pending.exit.thread.i
   call void @__trace_set_current_state(i32 noundef 0) #5
@@ -547,7 +547,7 @@ bb.v:                                             ; preds = %copy_to_iter.exit.i
   %i.db = add nuw i64 %.018, 128
   %i.dc = add nsw i64 %.020, -1                   ; 2 uses
   %.not28 = icmp eq i64 %i.dc, 0
-  br i1 %.not28, label %.loopexit, label %bb.e, !llvm.loop !19
+  br i1 %.not28, label %.loopexit, label %bb.e, !llvm.loop !18
 
 .loopexit:                                        ; preds = %signalfd_dequeue.exit, %bb.v, %signalfd_copyinfo.exit.thread
   %.019 = phi i64 [ -14, %signalfd_copyinfo.exit.thread ], [ 128, %bb.v ], [ %.0.i, %signalfd_dequeue.exit ]
@@ -567,7 +567,7 @@ define internal range(i32 0, 2) i32 @signalfd_poll(ptr noundef %0, ptr noundef %
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
-  %i.c = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !17
+  %i.c = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9
   %i.d = inttoptr i64 %i.c to ptr                 ; 3 uses
   %i.e = getelementptr i8, ptr %i.d, i64 2104     ; 3 uses
   %i.f = load ptr, ptr %i.e, align 8              ; 3 uses
@@ -581,8 +581,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not7.i, label %poll_wait.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void %i.h(ptr noundef %0, ptr noundef %i.g, ptr noundef nonnull %1) #5, !inline_history !23
-  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !24
+  tail call void %i.h(ptr noundef %0, ptr noundef %i.g, ptr noundef nonnull %1) #5, !inline_history !22
+  tail call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !23
   %.pre = load ptr, ptr %i.e, align 8
   br label %poll_wait.exit
 
@@ -718,12 +718,11 @@ attributes #9 = { nounwind memory(none) }
 !14 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 !15 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !16 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
-!17 = !{i64 2148262237}
-!18 = !{!"branch_weights", !"expected", i32 2145766520, i32 1717128}
-!19 = distinct !{!19, !22}
-!20 = !{i64 2148665321, i64 2148665361, i64 2148665478, i64 2148665499, i64 2148665542, i64 2148665557, i64 2148665590, i64 2148665624, i64 2148665648}
-!21 = !{i64 2158383113}
-!22 = !{!"llvm.loop.mustprogress"}
-!23 = distinct !{null}
-!24 = !{i64 2154537069}
+!17 = !{!"branch_weights", !"expected", i32 2145766520, i32 1717128}
+!18 = distinct !{!18, !21}
+!19 = !{i64 2148665321, i64 2148665361, i64 2148665478, i64 2148665499, i64 2148665542, i64 2148665557, i64 2148665590, i64 2148665624, i64 2148665648}
+!20 = !{i64 2158383113}
+!21 = !{!"llvm.loop.mustprogress"}
+!22 = distinct !{null}
+!23 = !{i64 2154537069}
 end_hunk_0

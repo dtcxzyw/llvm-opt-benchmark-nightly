@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.u = getelementptr i8, ptr %i.e, i64 44
   %i.v = load i32, ptr %i.u, align 4
-  %i.w = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13, !srcloc !25
+  %i.w = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #13
   %i.x = inttoptr i64 %i.w to ptr                 ; 4 uses
   %i.y = getelementptr i8, ptr %i.x, i64 2376
   %i.z = load ptr, ptr %i.y, align 8              ; 2 uses
@@ -296,8 +296,8 @@ init_sync_kiocb.exit:                             ; preds = %bb.j, %.sink.split.
   br i1 %i.au, label %bb.m, label %bb.n, !prof !11
 
 bb.m:                                             ; preds = %init_sync_kiocb.exit
-  call void asm sideeffect "969: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 969b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 969) #8, !srcloc !26
-  call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.2, ptr @.str, i32 450, i32 0, i64 16) #8, !srcloc !27
+  call void asm sideeffect "969: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 969b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 969) #8, !srcloc !25
+  call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.2, ptr @.str, i32 450, i32 0, i64 16) #8, !srcloc !26
   unreachable
 
 bb.n:                                             ; preds = %init_sync_kiocb.exit
@@ -376,7 +376,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.015 = phi i64 [ %i.j, %bb.b ], [ -5, %bb.c ]
-  %i.l = call i32 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock xaddl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.f, i32 -1, ptr elementtype(i32) %i.f) #8, !srcloc !28 ; 2 uses
+  %i.l = call i32 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock xaddl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.f, i32 -1, ptr elementtype(i32) %i.f) #8, !srcloc !27 ; 2 uses
   %i.m = icmp eq i32 %i.l, 1
   br i1 %i.m, label %bb.g, label %bb.e
 
@@ -389,7 +389,7 @@ bb.f:                                             ; preds = %bb.e
   br label %i915_gem_object_put.exit
 
 bb.g:                                             ; preds = %bb.d
-  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !29
+  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !28
   call void @drm_gem_object_free(ptr noundef %i.f) #9
   br label %i915_gem_object_put.exit
 
@@ -680,9 +680,8 @@ attributes #13 = { nounwind memory(none) }
 !22 = distinct !{!22, !12}
 !23 = !{i64 2149111489, i64 2149111528, i64 2149111549, i64 2149111586, i64 2149111609, i64 2149111480}
 !24 = distinct !{!24, !12}
-!25 = !{i64 2149684309}
-!26 = !{i64 2161890350, i64 2161890225}
-!27 = !{i64 2161890873, i64 2161891349, i64 2161891382, i64 2161891417, i64 2161891433, i64 2161892274, i64 2161892332, i64 2161892381, i64 2161892191, i64 2161891492, i64 2161891524}
-!28 = !{i64 2148536045, i64 2148536084, i64 2148536105, i64 2148536142, i64 2148536165, i64 2148536174}
-!29 = !{i64 2150764458}
+!25 = !{i64 2161890350, i64 2161890225}
+!26 = !{i64 2161890873, i64 2161891349, i64 2161891382, i64 2161891417, i64 2161891433, i64 2161892274, i64 2161892332, i64 2161892381, i64 2161892191, i64 2161891492, i64 2161891524}
+!27 = !{i64 2148536045, i64 2148536084, i64 2148536105, i64 2148536142, i64 2148536165, i64 2148536174}
+!28 = !{i64 2150764458}
 end_hunk_0

@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a, %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 184 ; 3 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !55   ; 4 uses
-  %i.d = tail call i32 @hwloc_bitmap_iszero(ptr noundef %i.c) #35, !inline_history !138
+  %i.d = tail call i32 @hwloc_bitmap_iszero(ptr noundef %i.c) #35
   %.not.i = icmp eq i32 %i.d, 0
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !66
@@ -228,7 +228,7 @@ tailrecurse.i45:                                  ; preds = %bb.c, %hwloc_get_ch
   br i1 %.not12.i.i46, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph.i.i
-  %i.l = tail call i32 @hwloc_bitmap_isincluded(ptr noundef readonly %i.c, ptr noundef nonnull %i.k) #35, !inline_history !139
+  %i.l = tail call i32 @hwloc_bitmap_isincluded(ptr noundef readonly %i.c, ptr noundef nonnull %i.k) #35, !inline_history !138
   %.not13.i.i47 = icmp eq i32 %i.l, 0
   br i1 %.not13.i.i47, label %bb.e, label %hwloc_get_child_covering_cpuset.exit.i
 
@@ -236,10 +236,10 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph.i.i
   %i.m = getelementptr inbounds nuw i8, ptr %.03.i.i, i64 88
   %.0.i.i = load ptr, ptr %i.m, align 8, !tbaa !68 ; 2 uses
   %.not11.i.i = icmp eq ptr %.0.i.i, null
-  br i1 %.not11.i.i, label %hwloc__find_obj_covering_memory_cpuset.exit, label %.lr.ph.i.i, !llvm.loop !140
+  br i1 %.not11.i.i, label %hwloc__find_obj_covering_memory_cpuset.exit, label %.lr.ph.i.i, !llvm.loop !139
 
 hwloc_get_child_covering_cpuset.exit.i:           ; preds = %bb.d
-  %i.n = tail call i32 @hwloc_bitmap_isequal(ptr noundef nonnull %i.k, ptr noundef readonly %i.c) #35, !inline_history !139
+  %i.n = tail call i32 @hwloc_bitmap_isequal(ptr noundef nonnull %i.k, ptr noundef readonly %i.c) #35, !inline_history !138
   %.not14.i = icmp eq i32 %i.n, 0
   br i1 %.not14.i, label %tailrecurse.i45, label %hwloc__find_obj_covering_memory_cpuset.exit.thread
 
@@ -264,7 +264,7 @@ bb.g:                                             ; preds = %hwloc__find_obj_cov
   br i1 %.not47.i, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  tail call void @__assert_fail(ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.5, i32 noundef 1620, ptr noundef nonnull @__PRETTY_FUNCTION__.hwloc__find_insert_memory_parent) #34, !inline_history !138
+  tail call void @__assert_fail(ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.5, i32 noundef 1620, ptr noundef nonnull @__PRETTY_FUNCTION__.hwloc__find_insert_memory_parent) #34, !inline_history !140
   unreachable
 
 bb.i:                                             ; preds = %bb.g, %hwloc__find_obj_covering_memory_cpuset.exit.thread
@@ -275,7 +275,7 @@ bb.i:                                             ; preds = %bb.g, %hwloc__find_
 bb.j:                                             ; preds = %bb.i
   %i.t = getelementptr inbounds nuw i8, ptr %.1.i, i64 184
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !55
-  %i.v = tail call i32 @hwloc_bitmap_isequal(ptr noundef %i.u, ptr noundef %i.c) #35, !inline_history !138
+  %i.v = tail call i32 @hwloc_bitmap_isequal(ptr noundef %i.u, ptr noundef %i.c) #35, !inline_history !140
   %.not49.i = icmp eq i32 %i.v, 0
   br i1 %.not49.i, label %bb.k, label %hwloc__find_insert_memory_parent.exit.thread
 
@@ -293,7 +293,7 @@ bb.l:                                             ; preds = %bb.k
   unreachable
 
 bb.m:                                             ; preds = %bb.k
-  %i.x = tail call ptr @hwloc_alloc_setup_object(ptr noundef %0, i32 noundef 12, i32 noundef -1), !inline_history !138 ; 9 uses
+  %i.x = tail call ptr @hwloc_alloc_setup_object(ptr noundef %0, i32 noundef 12, i32 noundef -1), !inline_history !140 ; 9 uses
   %.not51.i = icmp eq ptr %i.x, null
   br i1 %.not51.i, label %hwloc__find_insert_memory_parent.exit, label %bb.n
 
@@ -303,12 +303,12 @@ bb.n:                                             ; preds = %bb.m
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 4
   store i32 1001, ptr %i.aa, align 4, !tbaa !70
   %i.ab = load ptr, ptr %i.b, align 8, !tbaa !55
-  %i.ac = tail call noalias ptr @hwloc_bitmap_dup(ptr noundef %i.ab) #32, !inline_history !138
+  %i.ac = tail call noalias ptr @hwloc_bitmap_dup(ptr noundef %i.ab) #32, !inline_history !140
   %i.ad = getelementptr inbounds nuw i8, ptr %i.x, i64 184 ; 2 uses
   store ptr %i.ac, ptr %i.ad, align 8, !tbaa !55
   %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 192 ; 2 uses
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !71
-  %i.ag = tail call noalias ptr @hwloc_bitmap_dup(ptr noundef %i.af) #32, !inline_history !138 ; 2 uses
+  %i.ag = tail call noalias ptr @hwloc_bitmap_dup(ptr noundef %i.af) #32, !inline_history !140 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.x, i64 192
   store ptr %i.ag, ptr %i.ah, align 8, !tbaa !71
   %i.ai = load ptr, ptr %i.ad, align 8, !tbaa !55
@@ -331,7 +331,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   br label %hwloc__find_insert_memory_parent.exit
 
 bb.q:                                             ; preds = %bb.o
-  %i.an = tail call ptr @hwloc__insert_object_by_cpuset(ptr noundef %0, ptr noundef %.2.i, ptr noundef nonnull %i.x, ptr noundef %3), !inline_history !138 ; 2 uses
+  %i.an = tail call ptr @hwloc__insert_object_by_cpuset(ptr noundef %0, ptr noundef %.2.i, ptr noundef nonnull %i.x, ptr noundef %3), !inline_history !140 ; 2 uses
   %.not58.i = icmp eq ptr %i.an, null
   br i1 %.not58.i, label %hwloc__find_insert_memory_parent.exit, label %bb.r
 
@@ -340,7 +340,7 @@ bb.r:                                             ; preds = %bb.q
   br i1 %i.ao, label %hwloc__find_insert_memory_parent.exit.thread, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  tail call void @__assert_fail(ptr noundef nonnull @.str.94, ptr noundef nonnull @.str.5, i32 noundef 1659, ptr noundef nonnull @__PRETTY_FUNCTION__.hwloc__find_insert_memory_parent) #34, !inline_history !138
+  tail call void @__assert_fail(ptr noundef nonnull @.str.94, ptr noundef nonnull @.str.5, i32 noundef 1659, ptr noundef nonnull @__PRETTY_FUNCTION__.hwloc__find_insert_memory_parent) #34, !inline_history !140
   unreachable
 
 hwloc__find_insert_memory_parent.exit:            ; preds = %bb.k, %bb.m, %bb.p, %bb.q
@@ -743,9 +743,9 @@ attributes #39 = { cold }
 !135 = !{!"hwloc_memory_page_type_s", !28, i64 0, !28, i64 8}
 !136 = !{!135, !28, i64 0}
 !137 = distinct !{!137, !56}
-!138 = distinct !{null}
-!139 = distinct !{null, null}
-!140 = distinct !{!140, !56}
+!138 = distinct !{null, null}
+!139 = distinct !{!139, !56}
+!140 = distinct !{null}
 !141 = distinct !{null}
 !142 = distinct !{!142, !56}
 !143 = distinct !{!143, !56}

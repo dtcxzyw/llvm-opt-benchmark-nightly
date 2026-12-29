@@ -73,7 +73,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define dso_local void @dump_stack_print_info(ptr noundef %0) local_unnamed_addr #5 align 16 prefalign(16) {
 bb.a:
   %i.a = tail call i32 asm sideeffect "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #10, !srcloc !11
-  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #12, !srcloc !12
+  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #12
   %i.c = inttoptr i64 %i.b to ptr                 ; 5 uses
   %i.d = getelementptr i8, ptr %i.c, i64 1984
   %i.e = load ptr, ptr %i.d, align 64
@@ -155,8 +155,8 @@ bb.a:
   br i1 %i.a, label %.critedge, label %.preheader
 
 .preheader:                                       ; preds = %bb.a
-  %i.b = tail call i64 asm sideeffect "# __raw_save_flags\0A\09pushf ; pop $0", "=r,~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !13 ; 2 uses
-  tail call void asm sideeffect "cli", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !14
+  %i.b = tail call i64 asm sideeffect "# __raw_save_flags\0A\09pushf ; pop $0", "=r,~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !12 ; 2 uses
+  tail call void asm sideeffect "cli", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !13
   %i.c = tail call i32 @__printk_cpu_sync_try_get() #11
   %.not8 = icmp eq i32 %i.c, 0
   br i1 %.not8, label %.lr.ph, label %._crit_edge
@@ -168,31 +168,31 @@ bb.a:
   br i1 %.not.i6.not, label %arch_local_irq_restore.exit5, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
-  tail call void asm sideeffect "sti", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !15
+  tail call void asm sideeffect "sti", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !14
   br label %arch_local_irq_restore.exit5
 
 arch_local_irq_restore.exit5:                     ; preds = %.lr.ph, %bb.b
   tail call void @__printk_cpu_sync_wait() #11
-  %i.f = tail call i64 asm sideeffect "# __raw_save_flags\0A\09pushf ; pop $0", "=r,~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !13 ; 2 uses
-  tail call void asm sideeffect "cli", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !14
+  %i.f = tail call i64 asm sideeffect "# __raw_save_flags\0A\09pushf ; pop $0", "=r,~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !12 ; 2 uses
+  tail call void asm sideeffect "cli", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !13
   %i.g = tail call i32 @__printk_cpu_sync_try_get() #11
   %.not = icmp eq i32 %i.g, 0
   br i1 %.not, label %.lr.ph, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %arch_local_irq_restore.exit5, %.preheader
   %.lcssa = phi i64 [ %i.b, %.preheader ], [ %i.f, %arch_local_irq_restore.exit5 ]
-  tail call fastcc void @__dump_stack(ptr noundef %0) #13, !srcloc !16
+  tail call fastcc void @__dump_stack(ptr noundef %0) #13, !srcloc !15
   tail call void @__printk_cpu_sync_put() #11
   %i.h = and i64 %.lcssa, 512
   %.not.i7.not = icmp eq i64 %i.h, 0
   br i1 %.not.i7.not, label %arch_local_irq_restore.exit, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge
-  tail call void asm sideeffect "sti", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !15
+  tail call void asm sideeffect "sti", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !14
   br label %arch_local_irq_restore.exit
 
 .critedge:                                        ; preds = %bb.a
-  tail call fastcc void @__dump_stack(ptr noundef %0) #13, !srcloc !16
+  tail call fastcc void @__dump_stack(ptr noundef %0) #13, !srcloc !15
   br label %arch_local_irq_restore.exit
 
 arch_local_irq_restore.exit:                      ; preds = %bb.c, %._crit_edge, %.critedge
@@ -261,9 +261,8 @@ attributes #15 = { cold noredzone "no-builtin-wcslen" }
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !10 = !{!"auto-init"}
 !11 = !{i64 2156499789}
-!12 = !{i64 2148335582}
-!13 = !{i64 1161320, i64 1161341}
-!14 = !{i64 1161532}
-!15 = !{i64 1161624}
-!16 = !{i64 3447}
+!12 = !{i64 1161320, i64 1161341}
+!13 = !{i64 1161532}
+!14 = !{i64 1161624}
+!15 = !{i64 3447}
 end_hunk_0

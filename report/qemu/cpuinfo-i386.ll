@@ -16,13 +16,13 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.n
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 0) #1, !srcloc !7 ; 2 uses
+  %i.b = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 0) #1 ; 2 uses
   %i.c = extractvalue { i32, i32, i32, i32 } %i.b, 0 ; 2 uses
   %i.d = icmp ugt i32 %i.c, 6
   br i1 %i.d, label %.thread, label %bb.c
 
 .thread:                                          ; preds = %bb.b
-  %i.e = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #1, !srcloc !8 ; 2 uses
+  %i.e = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #1, !srcloc !7 ; 2 uses
   %i.f = extractvalue { i32, i32, i32, i32 } %i.e, 1 ; 3 uses
   %i.g = extractvalue { i32, i32, i32, i32 } %i.e, 2
   %i.h = shl i32 %i.f, 2
@@ -40,7 +40,7 @@ bb.d:                                             ; preds = %.thread, %bb.c
   %.081 = phi i32 [ %i.g, %.thread ], [ 0, %bb.c ] ; 2 uses
   %.05180 = phi i32 [ %i.f, %.thread ], [ 0, %bb.c ] ; 5 uses
   %.05279 = phi i32 [ %i.l, %.thread ], [ 0, %bb.c ]
-  %i.m = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #1, !srcloc !9 ; 2 uses
+  %i.m = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #1, !srcloc !8 ; 2 uses
   %i.n = extractvalue { i32, i32, i32, i32 } %i.m, 2 ; 6 uses
   %i.o = extractvalue { i32, i32, i32, i32 } %i.m, 3
   %i.p = lshr i32 %i.o, 19
@@ -67,7 +67,7 @@ bb.d:                                             ; preds = %.thread, %bb.c
   br i1 %or.cond.not, label %bb.e, label %bb.k
 
 bb.e:                                             ; preds = %bb.d
-  %i.aj = tail call { i32, i32 } asm "xgetbv", "={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}"(i32 0) #1, !srcloc !10
+  %i.aj = tail call { i32, i32 } asm "xgetbv", "={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}"(i32 0) #1, !srcloc !9
   %i.ak = extractvalue { i32, i32 } %i.aj, 0      ; 2 uses
   %i.al = and i32 %i.ak, 6
   %i.am = icmp eq i32 %i.al, 6
@@ -121,7 +121,7 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.e, %bb.j, %bb.i, %bb.h, %bb.d, %bb.c
   %.3 = phi i32 [ %i.ah, %bb.d ], [ 0, %bb.c ], [ %i.bm, %bb.i ], [ %i.bn, %bb.j ], [ %.1, %bb.h ], [ %i.ah, %bb.e ] ; 2 uses
-  %i.bo = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 134217728) #1, !srcloc !7
+  %i.bo = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 134217728) #1, !srcloc !10
   %i.bp = extractvalue { i32, i32, i32, i32 } %i.bo, 0
   %.not73 = icmp eq i32 %i.bp, 0
   br i1 %.not73, label %bb.m, label %bb.l
@@ -158,9 +158,9 @@ attributes #1 = { nounwind memory(none) }
 !4 = !{i32 7, !"uwtable", i32 2}
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260815081758+83e1178daa12-1~exp1~20260815201912.1788)"}
-!7 = !{i64 2150169099, i64 2150169181, i64 2150169262}
-!8 = !{i64 2150170693, i64 2150170775, i64 2150170856}
-!9 = !{i64 2150171108, i64 2150171190, i64 2150171271}
-!10 = !{i64 2668087}
+!7 = !{i64 2150170693, i64 2150170775, i64 2150170856}
+!8 = !{i64 2150171108, i64 2150171190, i64 2150171271}
+!9 = !{i64 2668087}
+!10 = !{i64 2150169099, i64 2150169181, i64 2150169262}
 !11 = !{i64 2150172222, i64 2150172304, i64 2150172385}
 end_hunk_0

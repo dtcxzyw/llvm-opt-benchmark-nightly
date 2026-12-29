@@ -204,7 +204,7 @@ bb.u:                                             ; preds = %bb.t
   %i.km = fsub <4 x float> %i.kh, %i.kl           ; 20 uses
   %i.kn = call <4 x i32> @llvm.x86.sse2.cvtps2dq(<4 x float> %i.kl) ; 2 uses
   store <4 x i32> %i.kn, ptr %10, align 16, !noalias !1083
-  %i.ko = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.ji) #10, !srcloc !71 ; 4 uses
+  %i.ko = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.ji) #10 ; 4 uses
   %i.kp = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %i.ko
   %i.kq = load i32, ptr %i.kp, align 4, !noalias !1083 ; 2 uses
   %i.kr = insertelement <4 x i32> poison, i32 %i.kq, i64 0
@@ -607,7 +607,7 @@ bb.u:                                             ; preds = %bb.t
   %i.kb = fsub <4 x float> %i.jw, %i.ka           ; 20 uses
   %i.kc = call <4 x i32> @llvm.x86.sse2.cvtps2dq(<4 x float> %i.ka) ; 2 uses
   store <4 x i32> %i.kc, ptr %10, align 16, !noalias !1478
-  %i.kd = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.ix) #10, !srcloc !71 ; 4 uses
+  %i.kd = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.ix) #10 ; 4 uses
   %i.ke = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %i.kd
   %i.kf = load i32, ptr %i.ke, align 4, !noalias !1478 ; 2 uses
   %i.kg = insertelement <4 x i32> poison, i32 %i.kf, i64 0
@@ -1010,7 +1010,7 @@ bb.u:                                             ; preds = %bb.t
   %i.lf = fsub <4 x float> %i.la, %i.le           ; 26 uses
   %i.lg = call <4 x i32> @llvm.x86.sse2.cvtps2dq(<4 x float> %i.le) ; 2 uses
   store <4 x i32> %i.lg, ptr %12, align 16, !noalias !2657
-  %i.lh = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.ka) #10, !srcloc !71 ; 5 uses
+  %i.lh = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.ka) #10 ; 5 uses
   %i.li = getelementptr inbounds nuw [4 x i8], ptr %12, i64 %i.lh
   %i.lj = load i32, ptr %i.li, align 4, !noalias !2657 ; 2 uses
   %i.lk = insertelement <4 x i32> poison, i32 %i.lj, i64 0
@@ -1413,7 +1413,7 @@ bb.u:                                             ; preds = %bb.t
   %i.kv = fsub <4 x float> %i.kq, %i.ku           ; 26 uses
   %i.kw = call <4 x i32> @llvm.x86.sse2.cvtps2dq(<4 x float> %i.ku) ; 2 uses
   store <4 x i32> %i.kw, ptr %12, align 16, !noalias !2965
-  %i.kx = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.jq) #10, !srcloc !71 ; 5 uses
+  %i.kx = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %i.jq) #10 ; 5 uses
   %i.ky = getelementptr inbounds nuw [4 x i8], ptr %12, i64 %i.kx
   %i.kz = load i32, ptr %i.ky, align 4, !noalias !2965 ; 2 uses
   %i.la = insertelement <4 x i32> poison, i32 %i.kz, i64 0

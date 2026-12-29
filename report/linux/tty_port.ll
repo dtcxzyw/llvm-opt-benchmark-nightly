@@ -202,7 +202,7 @@ tty_io_error.exit:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 0, ptr %3, align 8
-  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !25
+  %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9
   %i.c = inttoptr i64 %i.b to ptr                 ; 3 uses
   store ptr %i.c, ptr %i.a, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -249,7 +249,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i, label %tty_port_raise_dtr_rts.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  call void %i.t(ptr noundef %0, i1 noundef zeroext true) #7, !inline_history !26
+  call void %i.t(ptr noundef %0, i1 noundef zeroext true) #7, !inline_history !25
   br label %tty_port_raise_dtr_rts.exit
 
 tty_port_raise_dtr_rts.exit:                      ; preds = %bb.f, %bb.e, %bb.d
@@ -297,7 +297,7 @@ bb.i:                                             ; preds = %tty_port_initialize
   br i1 %.not.i49, label %tty_port_raise_dtr_rts.exit50, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  call void %i.ao(ptr noundef %0, i1 noundef zeroext true) #7, !inline_history !26
+  call void %i.ao(ptr noundef %0, i1 noundef zeroext true) #7, !inline_history !25
   br label %tty_port_raise_dtr_rts.exit50
 
 tty_port_raise_dtr_rts.exit50:                    ; preds = %bb.j, %bb.i, %tty_port_initialized.exit, %bb.h
@@ -329,7 +329,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.aw, label %tty_port_carrier_raised.exit.thread, label %tty_port_carrier_raised.exit
 
 tty_port_carrier_raised.exit:                     ; preds = %bb.m
-  %i.ax = call zeroext i1 %i.av(ptr noundef %0) #7, !inline_history !27
+  %i.ax = call zeroext i1 %i.av(ptr noundef %0) #7, !inline_history !26
   br i1 %i.ax, label %tty_port_carrier_raised.exit.thread, label %test_tsk_thread_flag.exit.i
 
 test_tsk_thread_flag.exit.i:                      ; preds = %tty_port_carrier_raised.exit
@@ -470,7 +470,7 @@ tty_port_initialized.exit:                        ; preds = %.sink.split, %bb.f
 
 bb.g:                                             ; preds = %tty_port_initialized.exit
   %i.x = getelementptr i8, ptr %1, i64 405
-  %i.y = load i8, ptr %i.x, align 1, !range !28, !noundef !29
+  %i.y = load i8, ptr %i.x, align 1, !range !27, !noundef !28
   %i.z = trunc nuw i8 %i.y to i1
   br i1 %i.z, label %bb.h, label %bb.i
 
@@ -856,9 +856,8 @@ attributes #11 = { noredzone "no-builtin-wcslen" }
 !22 = !{i64 2155677012, i64 2155676887}
 !23 = !{i64 2155677535, i64 2155678583, i64 2155678616, i64 2155678651, i64 2155678667, i64 2155679594, i64 2155679652, i64 2155679701, i64 2155679511, i64 2155678726, i64 2155678758, i64 2155678841}
 !24 = !{i64 2155680003, i64 2155679879}
-!25 = !{i64 2148366316}
-!26 = !{ptr @tty_port_raise_dtr_rts}
-!27 = !{ptr @tty_port_carrier_raised}
-!28 = !{i8 0, i8 2}
-!29 = !{}
+!25 = !{ptr @tty_port_raise_dtr_rts}
+!26 = !{ptr @tty_port_carrier_raised}
+!27 = !{i8 0, i8 2}
+!28 = !{}
 end_hunk_0

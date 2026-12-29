@@ -102,7 +102,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ap = add nuw nsw i64 %.03138, 2              ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !20
+  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !19
 
 bb.c:                                             ; preds = %bb.a, %._crit_edge
   %.0 = phi i32 [ 1, %._crit_edge ], [ 0, %bb.a ]
@@ -178,7 +178,7 @@ _ZL14OPENSSL_memsetPvim.exit:                     ; preds = %bb.a, %bb.b
   %i.z = add nuw i64 %.06579, 1                   ; 2 uses
   %i.aa = add nuw nsw i64 %spec.select75, 1
   %exitcond.not = icmp eq i64 %i.z, %4
-  br i1 %exitcond.not, label %.preheader, label %.lr.ph, !llvm.loop !21
+  br i1 %exitcond.not, label %.preheader, label %.lr.ph, !llvm.loop !20
 
 ._crit_edge:                                      ; preds = %.preheader
   br i1 %i.e, label %_ZL14OPENSSL_memcpyPvPKvm.exit, label %._crit_edge.thread
@@ -201,7 +201,7 @@ _ZL14OPENSSL_memcpyPvPKvm.exit:                   ; preds = %._crit_edge, %._cri
   %i.ab = and i64 %.16883, 1
   %i.ac = add nuw nsw i64 %i.ab, 255
   %i.ad = and i64 %i.ac, 255
-  %i.ae = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 0, 256) %i.ad) #9, !srcloc !15
+  %i.ae = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 0, 256) %i.ad) #9, !srcloc !23
   %i.af = trunc i64 %i.ae to i8                   ; 4 uses
   %i.ag = xor i8 %i.af, -1                        ; 3 uses
   br label %bb.d
@@ -229,7 +229,7 @@ bb.c:                                             ; preds = %.unr-lcssa, %.epil.
   %i.aq = shl i64 %.06185, 1                      ; 2 uses
   %i.ar = lshr i64 %.16883, 1
   %i.as = icmp ult i64 %i.aq, %1
-  br i1 %i.as, label %.lr.ph87, label %._crit_edge.thread, !llvm.loop !22
+  br i1 %i.as, label %.lr.ph87, label %._crit_edge.thread, !llvm.loop !21
 
 bb.d:                                             ; preds = %bb.d, %.lr.ph87
   %.05982 = phi i64 [ %.06185, %.lr.ph87 ], [ %i.bo, %bb.d ] ; 2 uses
@@ -265,7 +265,7 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph87
   %i.bo = add i64 %spec.select76.1, 1             ; 3 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.unr-lcssa, label %bb.d, !llvm.loop !23
+  br i1 %niter.ncmp.1, label %.unr-lcssa, label %bb.d, !llvm.loop !22
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -363,7 +363,7 @@ _ZL14OPENSSL_memcpyPvPKvm.exit88:                 ; preds = %bb.g, %bb.f, %_ZL14
 
 iter.check:                                       ; preds = %_ZL14OPENSSL_memcpyPvPKvm.exit88
   %i.aq = sub i64 %.08199, %.079                  ; 3 uses
-  %i.ar = call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %3) #9, !srcloc !15 ; 5 uses
+  %i.ar = call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %3) #9 ; 5 uses
   %i.as = sub nuw nsw i64 64, %.079               ; 5 uses
   %min.iters.check = icmp samesign ugt i64 %.079, 60
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
@@ -415,7 +415,7 @@ middle.block:                                     ; preds = %vector.body
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.at, 0
-  br i1 %min.epilog.iters.check, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.ph, !prof !18
+  br i1 %min.epilog.iters.check, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.ph, !prof !17
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
@@ -500,9 +500,9 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.cr = or <4 x i8> %i.cq, %i.aa
   store <4 x i8> %i.cr, ptr %i.x, align 4, !tbaa !11
   call void @SHA1_Transform(ptr noundef %0, ptr noundef nonnull %i.a) #8
-  %i.cs = load <4 x i32>, ptr %0, align 4, !tbaa !19
+  %i.cs = load <4 x i32>, ptr %0, align 4, !tbaa !18
   %i.ct = or <4 x i32> %i.cs, %i.ae
-  %i.cu = load i32, ptr %i.y, align 4, !tbaa !19
+  %i.cu = load i32, ptr %i.y, align 4, !tbaa !18
   %i.cv = or i32 %i.cu, %.sroa.15.1
   br label %.split97.us
 
@@ -618,7 +618,7 @@ _ZL14OPENSSL_memcpyPvPKvm.exit88:                 ; preds = %bb.g, %bb.f, %_ZL14
 
 iter.check:                                       ; preds = %_ZL14OPENSSL_memcpyPvPKvm.exit88
   %i.ar = sub i64 %.08199, %.079                  ; 3 uses
-  %i.as = call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %3) #9, !srcloc !15 ; 5 uses
+  %i.as = call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %3) #9 ; 5 uses
   %i.at = sub nuw nsw i64 64, %.079               ; 5 uses
   %min.iters.check = icmp samesign ugt i64 %.079, 60
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
@@ -670,7 +670,7 @@ middle.block:                                     ; preds = %vector.body
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.au, 0
-  br i1 %min.epilog.iters.check, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.ph, !prof !18
+  br i1 %min.epilog.iters.check, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.ph, !prof !17
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
@@ -755,9 +755,9 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.cs = or <4 x i8> %i.cr, %i.aa
   store <4 x i8> %i.cs, ptr %i.x, align 4, !tbaa !11
   call void @SHA256_Transform(ptr noundef %0, ptr noundef nonnull %i.a) #8
-  %i.ct = load <4 x i32>, ptr %0, align 4, !tbaa !19
+  %i.ct = load <4 x i32>, ptr %0, align 4, !tbaa !18
   %i.cu = or <4 x i32> %i.ct, %i.ae
-  %i.cv = load <4 x i32>, ptr %i.y, align 4, !tbaa !19
+  %i.cv = load <4 x i32>, ptr %i.y, align 4, !tbaa !18
   %i.cw = or <4 x i32> %i.cv, %i.af
   br label %.split97.us
 
@@ -1022,26 +1022,26 @@ attributes #9 = { nounwind memory(none) }
 !12 = !{!"long", !7, i64 0}
 !13 = !{!12, !12, i64 0}
 !14 = !{!"llvm.loop.mustprogress"}
-!15 = !{i64 2043866}
-!16 = !{!"llvm.loop.isvectorized", i32 1}
-!17 = !{!"llvm.loop.unroll.runtime.disable"}
-!18 = !{!"branch_weights", i32 4, i32 12}
-!19 = !{!8, !8, i64 0}
+!15 = !{!"llvm.loop.isvectorized", i32 1}
+!16 = !{!"llvm.loop.unroll.runtime.disable"}
+!17 = !{!"branch_weights", i32 4, i32 12}
+!18 = !{!8, !8, i64 0}
+!19 = distinct !{!19, !14}
 !20 = distinct !{!20, !14}
 !21 = distinct !{!21, !14}
 !22 = distinct !{!22, !14}
-!23 = distinct !{!23, !14}
-!24 = distinct !{!24, !14, !16, !17}
-!25 = distinct !{!25, !14, !16, !17}
-!26 = distinct !{!26, !14, !17, !16}
+!23 = !{i64 2043866}
+!24 = distinct !{!24, !14, !15, !16}
+!25 = distinct !{!25, !14, !15, !16}
+!26 = distinct !{!26, !14, !16, !15}
 !27 = distinct !{!27, !14}
 !28 = !{!"_ZTS12sha_state_st", !7, i64 0, !8, i64 20, !8, i64 24, !7, i64 28, !8, i64 92}
 !29 = !{!28, !8, i64 24}
 !30 = !{!28, !8, i64 20}
 !31 = !{!28, !8, i64 92}
-!32 = distinct !{!32, !14, !16, !17}
-!33 = distinct !{!33, !14, !16, !17}
-!34 = distinct !{!34, !14, !17, !16}
+!32 = distinct !{!32, !14, !15, !16}
+!33 = distinct !{!33, !14, !15, !16}
+!34 = distinct !{!34, !14, !16, !15}
 !35 = distinct !{!35, !14}
 !36 = !{!"_ZTS15sha256_state_st", !7, i64 0, !8, i64 32, !8, i64 36, !7, i64 40, !8, i64 104, !8, i64 108}
 !37 = !{!36, !8, i64 36}

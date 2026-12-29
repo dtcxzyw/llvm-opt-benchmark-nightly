@@ -204,7 +204,7 @@ _ZN4ncnn6CpuSet6enableEi.exit54.i.i:              ; preds = %_ZN4ncnn6CpuSet6ena
 _ZL35initialize_cpu_thread_affinity_maskRN4ncnn6CpuSetES1_S1_.exit.i: ; preds = %.loopexit.thread.i.i, %.loopexit.i5.i
   call fastcc void @_ZL13get_elf_hwcapj(i32 noundef 16)
   call fastcc void @_ZL13get_elf_hwcapj(i32 noundef 26)
-  %i.eu = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) 0) #27, !srcloc !34
+  %i.eu = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) 0) #27
   %i.ev = extractvalue { i32, i32, i32, i32 } %i.eu, 0 ; 3 uses
   %i.ew = icmp slt i32 %i.ev, 1                   ; 2 uses
   br i1 %i.ew, label %_ZL23get_cpu_support_x86_avxv.exit.thread.i, label %_ZL9x86_cpuidiPj.exit6.i.i
@@ -221,7 +221,7 @@ _ZL9x86_cpuidiPj.exit6.i.i:                       ; preds = %_ZL35initialize_cpu
   br i1 %or.cond5.not.i.i, label %_ZL23get_cpu_support_x86_avxv.exit.i, label %_ZL23get_cpu_support_x86_avxv.exit.thread131.i
 
 _ZL23get_cpu_support_x86_avxv.exit.i:             ; preds = %_ZL9x86_cpuidiPj.exit6.i.i
-  %i.fa = call noundef i32 asm ".byte 0x0f, 0x01, 0xd0", "={ax},{cx},~{edx},~{dirflag},~{fpsr},~{flags}"(i32 0) #27, !srcloc !35
+  %i.fa = call noundef i32 asm ".byte 0x0f, 0x01, 0xd0", "={ax},{cx},~{edx},~{dirflag},~{fpsr},~{flags}"(i32 0) #27
   %i.fb = and i32 %i.fa, 6
   %.not4.i.i = icmp eq i32 %i.fb, 6               ; 2 uses
   %..i.i = zext i1 %.not4.i.i to i32
@@ -243,13 +243,13 @@ _ZL23get_cpu_support_x86_fmav.exit.i:             ; preds = %_ZL9x86_cpuidiPj.ex
   %i.ff = phi i1 [ true, %_ZL23get_cpu_support_x86_avxv.exit.i ], [ %i.fd, %_ZL23get_cpu_support_x86_avxv.exit.thread131.i ], [ false, %_ZL9x86_cpuidiPj.exit6.i15.i ], [ true, %_ZL23get_cpu_support_x86_avxv.exit.thread.i ]
   %.0.i17.i = phi i32 [ 0, %_ZL23get_cpu_support_x86_avxv.exit.i ], [ 0, %_ZL23get_cpu_support_x86_avxv.exit.thread131.i ], [ %spec.select.i19.i, %_ZL9x86_cpuidiPj.exit6.i15.i ], [ 0, %_ZL23get_cpu_support_x86_avxv.exit.thread.i ]
   store i32 %.0.i17.i, ptr @_ZL21g_cpu_support_x86_fma, align 4, !tbaa !14
-  %i.fg = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) -2147483648) #27, !srcloc !34
+  %i.fg = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) -2147483648) #27
   %i.fh = extractvalue { i32, i32, i32, i32 } %i.fg, 0
   %or.cond.i.i = icmp ult i32 %i.fh, -2147483647
   br i1 %or.cond.i.i, label %_ZL23get_cpu_support_x86_xopv.exit.i, label %_ZL9x86_cpuidiPj.exit1.i.i
 
 _ZL9x86_cpuidiPj.exit1.i.i:                       ; preds = %_ZL23get_cpu_support_x86_fmav.exit.i
-  %i.fi = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) -2147483647) #27, !srcloc !36
+  %i.fi = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) -2147483647) #27, !srcloc !34
   %i.fj = extractvalue { i32, i32, i32, i32 } %i.fi, 2
   %i.fk = and i32 %i.fj, 2048
   br label %_ZL23get_cpu_support_x86_xopv.exit.i
@@ -260,7 +260,7 @@ _ZL23get_cpu_support_x86_xopv.exit.i:             ; preds = %_ZL9x86_cpuidiPj.ex
   br i1 %i.ew, label %_ZL24get_cpu_support_x86_f16cv.exit.i, label %_ZL9x86_cpuidiPj.exit2.i.i
 
 _ZL9x86_cpuidiPj.exit2.i.i:                       ; preds = %_ZL23get_cpu_support_x86_xopv.exit.i
-  %i.fl = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) 1) #27, !srcloc !36
+  %i.fl = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, -2147483646) 1) #27, !srcloc !34
   %i.fm = extractvalue { i32, i32, i32, i32 } %i.fl, 2
   %i.fn = and i32 %i.fm, 536870912
   br label %_ZL24get_cpu_support_x86_f16cv.exit.i
@@ -278,13 +278,13 @@ _ZL9x86_cpuidiPj.exit6.i22.i:                     ; preds = %_ZL24get_cpu_suppor
   br i1 %or.cond5.not.i23.i, label %bb.ah, label %_ZL9x86_cpuidiPj.exit7.i48.i
 
 bb.ah:                                            ; preds = %_ZL9x86_cpuidiPj.exit6.i22.i
-  %i.fr = call noundef i32 asm ".byte 0x0f, 0x01, 0xd0", "={ax},{cx},~{edx},~{dirflag},~{fpsr},~{flags}"(i32 0) #27, !srcloc !35 ; 2 uses
+  %i.fr = call noundef i32 asm ".byte 0x0f, 0x01, 0xd0", "={ax},{cx},~{edx},~{dirflag},~{fpsr},~{flags}"(i32 0) #27 ; 2 uses
   %i.fs = and i32 %i.fr, 6
   %.not4.i25.i = icmp eq i32 %i.fs, 6             ; 2 uses
   br i1 %.not4.i25.i, label %bb.ai, label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.ft = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #27, !srcloc !37
+  %i.ft = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #27, !srcloc !35
   %i.fu = extractvalue { i32, i32, i32, i32 } %i.ft, 1
   %i.fv = and i32 %i.fu, 32
   %i.fw = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 1) #27 ; 2 uses
@@ -330,7 +330,7 @@ bb.al:                                            ; preds = %bb.aj, %bb.ak
   br i1 %.not4.i25.i, label %bb.am, label %bb.an
 
 bb.am:                                            ; preds = %bb.al
-  %i.gk = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 1) #27, !srcloc !37
+  %i.gk = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 1) #27, !srcloc !35
   %i.gl = extractvalue { i32, i32, i32, i32 } %i.gk, 0
   %i.gm = and i32 %i.gl, 32
   br label %bb.an
@@ -363,7 +363,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al
   br i1 %or.cond19.i.i, label %bb.ao, label %_ZL31get_cpu_support_x86_avx512_fp16v.exit.i
 
 bb.ao:                                            ; preds = %bb.an
-  %i.gn = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #27, !srcloc !37
+  %i.gn = call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 7, i32 0) #27, !srcloc !35
   %i.go = extractvalue { i32, i32, i32, i32 } %i.gn, 3
   %i.gp = and i32 %i.go, 8388608
   br label %_ZL31get_cpu_support_x86_avx512_fp16v.exit.i
@@ -593,7 +593,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not15.i, label %bb.f, label %.thread.i
 
 bb.f:                                             ; preds = %bb.e
-  %i.h = load i32, ptr %1, align 4, !tbaa !39     ; 2 uses
+  %i.h = load i32, ptr %1, align 4, !tbaa !37     ; 2 uses
   %i.i = icmp eq i32 %i.h, 0
   %i.j = load i32, ptr %i.d, align 4
   %i.k = icmp eq i32 %i.j, 0
@@ -681,7 +681,7 @@ bb.c:                                             ; preds = %bb.b
   %i.x = or i32 %i.w, %.224.prol                  ; 3 uses
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.preheader.prol.loopexit, label %.preheader.prol, !llvm.loop !40
+  br i1 %prol.iter.cmp.not, label %.preheader.prol.loopexit, label %.preheader.prol, !llvm.loop !38
 
 .preheader.prol.loopexit:                         ; preds = %.preheader.prol, %.preheader.preheader
   %.lcssa.unr = phi i32 [ poison, %.preheader.preheader ], [ %i.x, %.preheader.prol ]
@@ -719,14 +719,14 @@ bb.c:                                             ; preds = %bb.b
   %i.ao = shl nuw i32 1, %.0.7
   %i.ap = or i32 %i.ao, %i.an                     ; 2 uses
   %exitcond.not.7 = icmp eq i32 %.0.7, %i.p
-  br i1 %exitcond.not.7, label %.loopexit, label %.preheader, !llvm.loop !41
+  br i1 %exitcond.not.7, label %.loopexit, label %.preheader, !llvm.loop !39
 
 .loopexit:                                        ; preds = %.preheader.prol.loopexit, %.preheader, %.lr.ph
   %.3 = phi i32 [ %.1, %.lr.ph ], [ %.lcssa.unr, %.preheader.prol.loopexit ], [ %i.ap, %.preheader ] ; 2 uses
   store i32 %i.p, ptr %i.b, align 4, !tbaa !14
   %i.aq = call i32 (ptr, ptr, ...) @__isoc23_fscanf(ptr noundef nonnull %i.g, ptr noundef nonnull @.str.13, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d)
   %i.ar = icmp eq i32 %i.aq, 2
-  br i1 %i.ar, label %.lr.ph, label %.loopexit23, !llvm.loop !42
+  br i1 %i.ar, label %.lr.ph, label %.loopexit23, !llvm.loop !40
 
 .loopexit23:                                      ; preds = %.loopexit, %bb.c, %bb.b
   %.4 = phi i32 [ -1, %bb.b ], [ %i.k, %bb.c ], [ %.3, %.loopexit ]
@@ -842,7 +842,7 @@ bb.e:                                             ; preds = %.thread140, %.lr.ph
   %i.y = call i32 (ptr, ptr, ...) @sprintf(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(1) @.str.25, i32 noundef %0, i32 noundef %i.x) #17 ; 0 uses
   %i.z = call noalias ptr @fopen(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.7) ; 2 uses
   %.not = icmp eq ptr %i.z, null
-  br i1 %.not, label %.thread143, label %.lr.ph, !llvm.loop !44
+  br i1 %.not, label %.thread143, label %.lr.ph, !llvm.loop !42
 
 bb.f:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #17
@@ -979,7 +979,7 @@ bb.n:                                             ; preds = %_ZN4ncnn6CpuSet6ena
 _ZN4ncnn6CpuSet6enableEi.exit119:                 ; preds = %bb.n, %_ZN4ncnn6CpuSet6enableEi.exit118
   %indvars.iv.next195 = add nuw nsw i64 %indvars.iv194, 4
   %i.cc = icmp samesign ugt i64 %indvars.iv, 1
-  br i1 %i.cc, label %.lr.ph172, label %._crit_edge, !llvm.loop !45
+  br i1 %i.cc, label %.lr.ph172, label %._crit_edge, !llvm.loop !43
 
 ._crit_edge:                                      ; preds = %_ZN4ncnn6CpuSet6enableEi.exit119, %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #17
@@ -1014,7 +1014,7 @@ vector.body:                                      ; preds = %vector.body, %._cri
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.ct = icmp eq i64 %index.next, 1024
-  br i1 %i.ct, label %_ZNK4ncnn6CpuSet11num_enabledEv.exit, label %vector.body, !llvm.loop !46
+  br i1 %i.ct, label %_ZNK4ncnn6CpuSet11num_enabledEv.exit, label %vector.body, !llvm.loop !44
 
 _ZNK4ncnn6CpuSet11num_enabledEv.exit:             ; preds = %vector.body
   %bin.rdx = add <2 x i32> %i.cs, %i.cr
@@ -1084,7 +1084,7 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %.lr.ph174
   %i.du = add nuw i64 %.0173, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.du, %i.dt
-  br i1 %exitcond.not, label %.critedge115, label %.lr.ph174, !llvm.loop !47
+  br i1 %exitcond.not, label %.critedge115, label %.lr.ph174, !llvm.loop !45
 
 .lr.ph174:                                        ; preds = %.preheader, %bb.s
   %.0173 = phi i64 [ %i.du, %bb.s ], [ 0, %.preheader ] ; 2 uses
@@ -1195,7 +1195,7 @@ _ZNK4ncnn6CpuSet10is_enabledEi.exit.thread:       ; preds = %.lr.ph174, %.lr.ph1
   %i.eo = load i32, ptr @_ZL10g_cpucount, align 4, !tbaa !14
   %i.ep = sext i32 %i.eo to i64
   %i.eq = icmp slt i64 %indvars.iv.next200, %i.ep
-  br i1 %i.eq, label %.lr.ph182, label %._crit_edge183, !llvm.loop !48
+  br i1 %i.eq, label %.lr.ph182, label %._crit_edge183, !llvm.loop !46
 
 .critedge113:                                     ; preds = %.thread145, %.critedge111, %_ZNSt6vectorIiSaIiEED2Ev.exit, %bb.o
   %.482 = phi i32 [ %i.cx, %bb.o ], [ %i.df, %_ZNSt6vectorIiSaIiEED2Ev.exit ], [ 0, %.thread145 ], [ 0, %.critedge111 ]
@@ -1518,7 +1518,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.q = icmp eq i64 %index.next, 1024
-  br i1 %i.q, label %_ZNK4ncnn6CpuSet11num_enabledEv.exit, label %vector.body, !llvm.loop !49
+  br i1 %i.q, label %_ZNK4ncnn6CpuSet11num_enabledEv.exit, label %vector.body, !llvm.loop !47
 
 _ZNK4ncnn6CpuSet11num_enabledEv.exit:             ; preds = %vector.body
   %bin.rdx = add <2 x i32> %i.p, %i.o
@@ -1587,7 +1587,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.q = icmp eq i64 %index.next, 1024
-  br i1 %i.q, label %_ZNK4ncnn6CpuSet11num_enabledEv.exit, label %vector.body, !llvm.loop !50
+  br i1 %i.q, label %_ZNK4ncnn6CpuSet11num_enabledEv.exit, label %vector.body, !llvm.loop !48
 
 _ZNK4ncnn6CpuSet11num_enabledEv.exit:             ; preds = %vector.body
   %bin.rdx = add <2 x i32> %i.p, %i.o
@@ -1649,7 +1649,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.t = icmp eq i64 %index.next, 1024
-  br i1 %i.t, label %_ZN4ncnn20get_little_cpu_countEv.exit.loopexit, label %vector.body, !llvm.loop !51
+  br i1 %i.t, label %_ZN4ncnn20get_little_cpu_countEv.exit.loopexit, label %vector.body, !llvm.loop !49
 
 bb.b:                                             ; preds = %bb.a
   %i.u = shl nsw i32 %i.a, 1
@@ -1709,7 +1709,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.t = icmp eq i64 %index.next, 1024
-  br i1 %i.t, label %_ZN4ncnn17get_big_cpu_countEv.exit, label %vector.body, !llvm.loop !52
+  br i1 %i.t, label %_ZN4ncnn17get_big_cpu_countEv.exit, label %vector.body, !llvm.loop !50
 
 _ZN4ncnn17get_big_cpu_countEv.exit:               ; preds = %vector.body
   %bin.rdx = add <2 x i32> %i.s, %i.r
@@ -1823,7 +1823,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.s = icmp eq i64 %index.next, 1024
-  br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !53
+  br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !51
 
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = add <2 x i32> %i.r, %i.q
@@ -1835,7 +1835,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i, label %.noexc11
 
 _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !55
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !53
   br label %.loopexit
 
 .noexc11:                                         ; preds = %middle.block
@@ -1845,7 +1845,7 @@ _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
   store ptr %i.w, ptr %1, align 8, !tbaa !21
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.w, i64 %i.u
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store ptr %i.x, ptr %i.y, align 8, !tbaa !56
+  store ptr %i.x, ptr %i.y, align 8, !tbaa !54
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.w, i8 0, i64 %i.v, i1 false), !tbaa !14
   %i.z = getelementptr inbounds nuw i8, ptr %i.w, i64 %i.v
   br label %.loopexit
@@ -1853,7 +1853,7 @@ _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
 .loopexit:                                        ; preds = %.noexc11, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i
   %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i ], [ %i.z, %.noexc11 ]
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %.0.i.i.i.i.i.i.i, ptr %i.aa, align 8, !tbaa !57
+  store ptr %.0.i.i.i.i.i.i.i, ptr %i.aa, align 8, !tbaa !55
   tail call void @__kmpc_push_num_threads(ptr nonnull @2, i32 %i.b, i32 %i.t)
   call void (ptr, i32, ptr, ...) @__kmpc_fork_call(ptr nonnull @2, i32 3, ptr nonnull @_ZN4ncnn23set_cpu_thread_affinityERKNS_6CpuSetE.omp_outlined, ptr nonnull %i.a, ptr nonnull %1, ptr nonnull %0)
   %i.ab = load i32, ptr %i.a, align 4, !tbaa !14  ; 2 uses
@@ -1868,7 +1868,7 @@ _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
 bb.a:                                             ; preds = %bb.b
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.thread, label %bb.b, !llvm.loop !54
+  br i1 %exitcond.not, label %.thread, label %bb.b, !llvm.loop !52
 
 bb.b:                                             ; preds = %.lr.ph, %bb.a
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.a ] ; 2 uses
@@ -1884,7 +1884,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.a
 .thread:                                          ; preds = %bb.a, %bb.b, %._crit_edge
   %spec.select14 = phi i32 [ 0, %._crit_edge ], [ 0, %bb.a ], [ -1, %bb.b ]
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !56
+  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !54
   %i.ag = ptrtoint ptr %i.af to i64
   %i.ah = ptrtoint ptr %.pr.pre to i64
   %i.ai = sub i64 %i.ag, %i.ah
@@ -2067,7 +2067,7 @@ declare void @kmp_set_blocktime(i32 noundef) local_unnamed_addr #11
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZN4ncnn18ThreadLocalStorageD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %0) unnamed_addr #0 comdat align 2 {
 bb.a:
-  %i.a = load i32, ptr %0, align 4, !tbaa !59
+  %i.a = load i32, ptr %0, align 4, !tbaa !57
   %i.b = tail call i32 @pthread_key_delete(i32 noundef %i.a) #17 ; 0 uses
   ret void
 }
@@ -2209,30 +2209,28 @@ attributes #29 = { nounwind willreturn memory(read) }
 !31 = distinct !{!31, !11}
 !32 = distinct !{!32, !11, !12, !13}
 !33 = !{i64 0, i64 128, !18}
-!34 = !{i64 2151865042, i64 2151865124, i64 2151865205}
-!35 = !{i64 14777}
-!36 = !{i64 2151865418, i64 2151865500, i64 2151865581}
-!37 = !{i64 2151924927, i64 2151925009, i64 2151925090}
-!38 = !{!"_ZTSZL33get_elf_hwcap_from_proc_self_auxvjE3$_0", !6, i64 0, !6, i64 4}
-!39 = !{!38, !6, i64 0}
-!40 = distinct !{!40, !43}
-!41 = distinct !{!41, !11}
+!34 = !{i64 2151865418, i64 2151865500, i64 2151865581}
+!35 = !{i64 2151924927, i64 2151925009, i64 2151925090}
+!36 = !{!"_ZTSZL33get_elf_hwcap_from_proc_self_auxvjE3$_0", !6, i64 0, !6, i64 4}
+!37 = !{!36, !6, i64 0}
+!38 = distinct !{!38, !41}
+!39 = distinct !{!39, !11}
+!40 = distinct !{!40, !11}
+!41 = !{!"llvm.loop.unroll.disable"}
 !42 = distinct !{!42, !11}
-!43 = !{!"llvm.loop.unroll.disable"}
-!44 = distinct !{!44, !11}
+!43 = distinct !{!43, !11}
+!44 = distinct !{!44, !11, !12, !13}
 !45 = distinct !{!45, !11}
-!46 = distinct !{!46, !11, !12, !13}
-!47 = distinct !{!47, !11}
-!48 = distinct !{!48, !11}
+!46 = distinct !{!46, !11}
+!47 = distinct !{!47, !11, !12, !13}
+!48 = distinct !{!48, !11, !12, !13}
 !49 = distinct !{!49, !11, !12, !13}
 !50 = distinct !{!50, !11, !12, !13}
 !51 = distinct !{!51, !11, !12, !13}
-!52 = distinct !{!52, !11, !12, !13}
-!53 = distinct !{!53, !11, !12, !13}
-!54 = distinct !{!54, !11}
-!55 = !{!19, !19, i64 0}
-!56 = !{!20, !19, i64 16}
-!57 = !{!20, !19, i64 8}
-!58 = !{!"_ZTSN4ncnn18ThreadLocalStorageE", !6, i64 0}
-!59 = !{!58, !6, i64 0}
+!52 = distinct !{!52, !11}
+!53 = !{!19, !19, i64 0}
+!54 = !{!20, !19, i64 16}
+!55 = !{!20, !19, i64 8}
+!56 = !{!"_ZTSN4ncnn18ThreadLocalStorageE", !6, i64 0}
+!57 = !{!56, !6, i64 0}
 end_hunk_0

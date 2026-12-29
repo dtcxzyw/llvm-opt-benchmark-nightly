@@ -202,9 +202,9 @@ bb.b:                                             ; preds = %bb.a
 
 skb_queue_splice_init.exit:                       ; preds = %bb.a, %bb.b
   call void @_raw_spin_unlock_bh(ptr noundef %i.d) #10
-  %i.p = tail call i64 asm "lea 0(%rip), $0", "=r,~{dirflag},~{fpsr},~{flags}"() #14, !srcloc !55
-  call void asm "addl $1, %gs:$0", "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, i32 512, ptr elementtype(i32) @__preempt_count) #9, !srcloc !56
-  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #9, !srcloc !57
+  %i.p = tail call i64 asm "lea 0(%rip), $0", "=r,~{dirflag},~{fpsr},~{flags}"() #14
+  call void asm "addl $1, %gs:$0", "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @__preempt_count, i32 512, ptr elementtype(i32) @__preempt_count) #9, !srcloc !55
+  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #9, !srcloc !56
   %i.q = load ptr, ptr %1, align 8                ; 3 uses
   %i.r = icmp eq ptr %i.q, %1
   %.not.i111314 = icmp eq ptr %i.q, null
@@ -409,7 +409,6 @@ attributes #14 = { nounwind memory(none) }
 !52 = !{i64 691314}
 !53 = !{!"branch_weights", i32 1, i32 1999}
 !54 = distinct !{!54, !15}
-!55 = !{i64 2147962450}
-!56 = !{i64 2147935943}
-!57 = !{i64 2147962238}
+!55 = !{i64 2147935943}
+!56 = !{i64 2147962238}
 end_hunk_0

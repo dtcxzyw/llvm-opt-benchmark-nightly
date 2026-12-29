@@ -205,7 +205,7 @@ bn_in_range_words.exit:                           ; preds = %bb.n, %_ZL22bn_less
   store i32 %.043.lcssa.i.i.i, ptr %1, align 4, !tbaa !84
   %i.cs = zext nneg i32 %.043.lcssa.i.i.i to i64
   %i.ct = sub nsw i64 0, %i.cs
-  %i.cu = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %i.ct) #38, !srcloc !110 ; 2 uses
+  %i.cu = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %i.ct) #38 ; 2 uses
   %i.cv = xor i64 %i.cu, -1
   %i.cw = and i64 %2, %i.cv
   %i.cx = load i64, ptr %i.as, align 8, !tbaa !98
@@ -608,7 +608,7 @@ bb.g:                                             ; preds = %bb.g, %bb.f
   %i.de = zext nneg i32 %i.cu to i64
   %i.df = icmp samesign ugt i32 %i.cu, 4096
   %.neg.i.i.i.i.i32.i.i = sext i1 %i.df to i64
-  %i.dg = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.i32.i.i) #38, !srcloc !110 ; 3 uses
+  %i.dg = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.i32.i.i) #38 ; 3 uses
   %i.dh = and i64 %i.db, %i.dg
   %i.di = xor i64 %i.dg, -1                       ; 2 uses
   %i.dj = and i64 %i.di, %i.de
@@ -1011,7 +1011,7 @@ bb.g:                                             ; preds = %bb.g, %bb.f
   %i.ce = zext nneg i32 %i.bu to i64
   %i.cf = icmp samesign ugt i32 %i.bu, 4096
   %.neg.i.i.i.i.i21 = sext i1 %i.cf to i64
-  %i.cg = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.i21) #38, !srcloc !110 ; 3 uses
+  %i.cg = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.i21) #38 ; 3 uses
   %i.ch = and i64 %i.cb, %i.cg
   %i.ci = xor i64 %i.cg, -1                       ; 2 uses
   %i.cj = and i64 %i.ci, %i.ce
@@ -1414,9 +1414,9 @@ bb.n:                                             ; preds = %bb.n, %_ZL17fiat_p2
   %i.dr = getelementptr inbounds nuw [96 x i8], ptr %i.a, i64 %.020.i ; 4 uses
   %i.ds = icmp ne i64 %.020.i, %i.do
   %i.dt = sext i1 %i.ds to i64                    ; 2 uses
-  %i.du = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dt) #38, !srcloc !391 ; 2 uses
+  %i.du = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dt) #38 ; 2 uses
   %i.dv = xor i64 %i.dt, -1
-  %i.dw = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dv) #38, !srcloc !391 ; 2 uses
+  %i.dw = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dv) #38 ; 2 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dr, i64 16
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dr, i64 32
   %i.dz = load <4 x i64>, ptr %i.dy, align 16, !tbaa !98
@@ -1517,9 +1517,9 @@ _ZL22fiat_p256_select_pointmmPA3_A4_KmPA4_m.exit: ; preds = %bb.n
   %i.he = add i64 %i.hb, %i.hd
   %i.hf = and i64 %i.di, 1                        ; 2 uses
   %i.hg = sub nsw i64 0, %i.hf
-  %i.hh = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hg) #38, !srcloc !391
+  %i.hh = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hg) #38
   %i.hi = add nsw i64 %i.hf, -1
-  %i.hj = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hi) #38, !srcloc !391
+  %i.hj = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hi) #38
   %i.hk = trunc <4 x i128> %i.gv to <4 x i64>
   %i.hl = insertelement <4 x i64> %i.hk, i64 %i.gz, i64 2
   %i.hm = insertelement <4 x i64> %i.hl, i64 %i.he, i64 3
@@ -1642,9 +1642,9 @@ bb.e:                                             ; preds = %bb.e, %_ZL17fiat_p2
   %i.ay = getelementptr inbounds nuw [64 x i8], ptr getelementptr inbounds nuw (i8, ptr @_ZL20fiat_p256_g_pre_comp, i64 960), i64 %.018.i
   %i.az = icmp ne i64 %.018.i, %i.aw
   %i.ba = sext i1 %i.az to i64                    ; 2 uses
-  %i.bb = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ba) #38, !srcloc !391
+  %i.bb = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ba) #38
   %i.bc = xor i64 %i.ba, -1
-  %i.bd = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.bc) #38, !srcloc !391
+  %i.bd = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.bc) #38
   %i.be = load <8 x i64>, ptr %i.ay, align 16, !tbaa !98
   %i.bf = insertelement <8 x i64> poison, i64 %i.bb, i64 0
   %i.bg = shufflevector <8 x i64> %i.bf, <8 x i64> poison, <8 x i32> zeroinitializer
@@ -1676,10 +1676,10 @@ _ZL29fiat_p256_select_point_affinemmPA2_A4_KmPA4_m.exit: ; preds = %bb.e
   store i64 %i.bu, ptr %i.n, align 8
   %i.bv = icmp ne i64 %i.av, 0
   %i.bw = sext i1 %i.bv to i64                    ; 2 uses
-  %i.bx = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.bw) #38, !srcloc !391 ; 5 uses
+  %i.bx = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.bw) #38 ; 5 uses
   %i.by = and i64 %i.bx, 1                        ; 2 uses
   %i.bz = xor i64 %i.bw, -1
-  %i.ca = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.bz) #38, !srcloc !391 ; 0 uses
+  %i.ca = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.bz) #38 ; 0 uses
   %i.cb = and i64 %i.bx, -4294967296              ; 2 uses
   %i.cc = and i64 %i.bx, 4294967294               ; 2 uses
   store i64 %i.by, ptr %i.o, align 16, !tbaa !98
@@ -1734,9 +1734,9 @@ bb.h:                                             ; preds = %bb.h, %_ZL17fiat_p2
   %i.cw = getelementptr inbounds nuw [64 x i8], ptr @_ZL20fiat_p256_g_pre_comp, i64 %.018.i52 ; 4 uses
   %i.cx = icmp ne i64 %.018.i52, %i.cr
   %i.cy = sext i1 %i.cx to i64                    ; 2 uses
-  %i.cz = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.cy) #38, !srcloc !391
+  %i.cz = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.cy) #38
   %i.da = xor i64 %i.cy, -1
-  %i.db = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.da) #38, !srcloc !391
+  %i.db = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.da) #38
   %i.dc = load <2 x i64>, ptr %i.cw, align 16, !tbaa !98
   %i.dd = insertelement <2 x i64> poison, i64 %i.cz, i64 0
   %i.de = shufflevector <2 x i64> %i.dd, <2 x i64> poison, <2 x i32> zeroinitializer ; 4 uses
@@ -1772,8 +1772,8 @@ _ZL29fiat_p256_select_point_affinemmPA2_A4_KmPA4_m.exit54: ; preds = %bb.h
   %i.ea = icmp ne i64 %i.cq, 0
   %i.eb = sext i1 %i.ea to i64                    ; 2 uses
   %i.ec = xor i64 %i.eb, -1
-  %i.ed = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.eb) #38, !srcloc !391
-  %i.ee = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ec) #38, !srcloc !391 ; 0 uses
+  %i.ed = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.eb) #38
+  %i.ee = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ec) #38 ; 0 uses
   %i.ef = insertelement <4 x i64> poison, i64 %i.ed, i64 0
   %i.eg = shufflevector <4 x i64> %i.ef, <4 x i64> poison, <4 x i32> zeroinitializer
   %i.eh = and <4 x i64> %i.eg, <i64 1, i64 -4294967296, i64 -1, i64 4294967294>
@@ -2176,10 +2176,10 @@ begin_hunk_4_@_ZL32ec_GFp_nistp256_cmp_x_coordinatePK11ec_group_stPK11EC_JACOBIA
   %i.gw = trunc i128 %i.gv to i8
   %i.gx = icmp ne i8 %i.gw, 0
   %i.gy = sext i1 %i.gx to i64                    ; 2 uses
-  %i.gz = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.gy) #38, !srcloc !391 ; 4 uses
+  %i.gz = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.gy) #38 ; 4 uses
   %i.ha = and i64 %i.gz, %i.fd
   %i.hb = xor i64 %i.gy, -1
-  %i.hc = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hb) #38, !srcloc !391 ; 4 uses
+  %i.hc = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hb) #38 ; 4 uses
   %i.hd = and i64 %i.hc, %i.fy
   %i.he = or i64 %i.hd, %i.ha
   %i.hf = and i64 %i.gz, %i.fk
@@ -2582,10 +2582,10 @@ begin_hunk_5_@_ZL13fiat_p256_mulPmPKmS1_:bb.a
   %i.mx = trunc i128 %i.mw to i8
   %i.my = icmp ne i8 %i.mx, 0
   %i.mz = sext i1 %i.my to i64                    ; 2 uses
-  %i.na = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.mz) #38, !srcloc !391 ; 4 uses
+  %i.na = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.mz) #38 ; 4 uses
   %i.nb = and i64 %i.na, %i.lb
   %i.nc = xor i64 %i.mz, -1
-  %i.nd = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.nc) #38, !srcloc !391 ; 4 uses
+  %i.nd = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.nc) #38 ; 4 uses
   %i.ne = and i64 %i.nd, %i.ly
   %i.nf = or i64 %i.ne, %i.nb
   %i.ng = and i64 %i.na, %i.lh
@@ -2947,10 +2947,10 @@ bb.a:
   %i.lu = trunc i128 %i.lt to i8
   %i.lv = icmp ne i8 %i.lu, 0
   %i.lw = sext i1 %i.lv to i64                    ; 2 uses
-  %i.lx = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.lw) #38, !srcloc !391 ; 4 uses
+  %i.lx = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.lw) #38 ; 4 uses
   %i.ly = and i64 %i.lx, %i.jy
   %i.lz = xor i64 %i.lw, -1
-  %i.ma = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.lz) #38, !srcloc !391 ; 4 uses
+  %i.ma = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.lz) #38 ; 4 uses
   %i.mb = and i64 %i.ma, %i.kv
   %i.mc = or i64 %i.mb, %i.ly
   %i.md = and i64 %i.lx, %i.ke
@@ -3079,10 +3079,10 @@ bb.b:                                             ; preds = %bb.a
   %i.ce = trunc i128 %i.cd to i8
   %i.cf = icmp ne i8 %i.ce, 0
   %i.cg = sext i1 %i.cf to i64                    ; 2 uses
-  %i.ch = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.cg) #38, !srcloc !391 ; 4 uses
+  %i.ch = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.cg) #38 ; 4 uses
   %i.ci = and i64 %i.ch, %add.narrowed.i
   %i.cj = xor i64 %i.cg, -1
-  %i.ck = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.cj) #38, !srcloc !391 ; 4 uses
+  %i.ck = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.cj) #38 ; 4 uses
   %i.cl = and i64 %i.ck, %i.bg
   %i.cm = or i64 %i.cl, %i.ci
   %i.cn = and i64 %i.ch, %i.aq
@@ -3292,10 +3292,10 @@ bb.c:                                             ; preds = %bb.a
   %i.jf = trunc i128 %i.je to i8
   %i.jg = icmp ne i8 %i.jf, 0
   %i.jh = sext i1 %i.jg to i64                    ; 2 uses
-  %i.ji = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.jh) #38, !srcloc !391 ; 4 uses
+  %i.ji = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.jh) #38 ; 4 uses
   %i.jj = and i64 %i.ji, %add.narrowed.i43
   %i.jk = xor i64 %i.jh, -1
-  %i.jl = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.jk) #38, !srcloc !391 ; 4 uses
+  %i.jl = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.jk) #38 ; 4 uses
   %i.jm = and i64 %i.jl, %i.ik
   %i.jn = or i64 %i.jm, %i.jj
   %i.jo = and i64 %i.ji, %i.hy
@@ -3505,10 +3505,10 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ql = trunc i128 %i.qk to i8
   %i.qm = icmp ne i8 %i.ql, 0
   %i.qn = sext i1 %i.qm to i64                    ; 2 uses
-  %i.qo = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.qn) #38, !srcloc !391 ; 4 uses
+  %i.qo = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.qn) #38 ; 4 uses
   %i.qp = and i64 %i.qo, %add.narrowed.i47
   %i.qq = xor i64 %i.qn, -1
-  %i.qr = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.qq) #38, !srcloc !391 ; 4 uses
+  %i.qr = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.qq) #38 ; 4 uses
   %i.qs = and i64 %i.qr, %i.pq
   %i.qt = or i64 %i.qs, %i.qp                     ; 2 uses
   %i.qu = and i64 %i.qo, %i.pe
@@ -3590,10 +3590,10 @@ bb.f:                                             ; preds = %bb.d
   %i.tb = trunc i128 %i.ta to i8
   %i.tc = icmp ne i8 %i.tb, 0
   %i.td = sext i1 %i.tc to i64                    ; 2 uses
-  %i.te = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.td) #38, !srcloc !391 ; 4 uses
+  %i.te = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.td) #38 ; 4 uses
   %i.tf = and i64 %i.te, %add.narrowed.i53
   %i.tg = xor i64 %i.td, -1
-  %i.th = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.tg) #38, !srcloc !391 ; 4 uses
+  %i.th = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.tg) #38 ; 4 uses
   %i.ti = and i64 %i.th, %i.sg
   %i.tj = or i64 %i.ti, %i.tf
   %i.tk = and i64 %i.te, %i.ru
@@ -3940,13 +3940,13 @@ bb.f:                                             ; preds = %bb.d
   %i.afw = trunc i128 %i.afv to i64
   %i.afx = add i64 %i.afu, %i.afw
   %i.afy = sext i1 %i.rl to i64                   ; 2 uses
-  %i.afz = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.afy) #38, !srcloc !391 ; 2 uses
+  %i.afz = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.afy) #38 ; 2 uses
   %i.aga = xor i64 %i.afy, -1
-  %i.agb = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.aga) #38, !srcloc !391 ; 2 uses
+  %i.agb = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.aga) #38 ; 2 uses
   %i.agc = sext i1 %i.rm to i64                   ; 2 uses
-  %i.agd = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.agc) #38, !srcloc !391 ; 2 uses
+  %i.agd = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.agc) #38 ; 2 uses
   %i.age = xor i64 %i.agc, -1
-  %i.agf = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.age) #38, !srcloc !391 ; 2 uses
+  %i.agf = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.age) #38 ; 2 uses
   %i.agg = load <4 x i64>, ptr %7, align 8, !tbaa !98
   %i.agh = insertelement <4 x i64> poison, i64 %i.afz, i64 0
   %i.agi = shufflevector <4 x i64> %i.agh, <4 x i64> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -4166,10 +4166,10 @@ bb.a:
   %i.di = trunc i128 %i.dh to i8
   %i.dj = icmp ne i8 %i.di, 0
   %i.dk = sext i1 %i.dj to i64                    ; 2 uses
-  %i.dl = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dk) #38, !srcloc !391 ; 4 uses
+  %i.dl = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dk) #38 ; 4 uses
   %i.dm = and i64 %i.dl, %add.narrowed.i
   %i.dn = xor i64 %i.dk, -1
-  %i.do = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dn) #38, !srcloc !391 ; 4 uses
+  %i.do = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.dn) #38 ; 4 uses
   %i.dp = and i64 %i.do, %i.ck
   %i.dq = or i64 %i.dp, %i.dm                     ; 4 uses
   %i.dr = and i64 %i.dl, %i.by
@@ -4227,10 +4227,10 @@ bb.a:
   %i.fn = trunc i128 %i.fm to i8
   %i.fo = icmp ne i8 %i.fn, 0
   %i.fp = sext i1 %i.fo to i64                    ; 2 uses
-  %i.fq = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.fp) #38, !srcloc !391 ; 4 uses
+  %i.fq = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.fp) #38 ; 4 uses
   %i.fr = and i64 %i.fq, %add.narrowed.i19
   %i.fs = xor i64 %i.fp, -1
-  %i.ft = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.fs) #38, !srcloc !391 ; 4 uses
+  %i.ft = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.fs) #38 ; 4 uses
   %i.fu = and i64 %i.ft, %i.es
   %i.fv = or i64 %i.fu, %i.fr
   %i.fw = and i64 %i.fq, %i.eg
@@ -4291,10 +4291,10 @@ bb.a:
   %i.hv = trunc i128 %i.hu to i8
   %i.hw = icmp ne i8 %i.hv, 0
   %i.hx = sext i1 %i.hw to i64                    ; 2 uses
-  %i.hy = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hx) #38, !srcloc !391 ; 4 uses
+  %i.hy = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.hx) #38 ; 4 uses
   %i.hz = and i64 %add.narrowed.i23, %i.hy
   %i.ia = xor i64 %i.hx, -1
-  %i.ib = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ia) #38, !srcloc !391 ; 4 uses
+  %i.ib = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ia) #38 ; 4 uses
   %i.ic = and i64 %i.ib, %i.gx
   %i.id = or i64 %i.ic, %i.hz
   %i.ie = and i64 %i.hy, %i.gj
@@ -4362,10 +4362,10 @@ bb.a:
   %i.ke = trunc i128 %i.kd to i8
   %i.kf = icmp ne i8 %i.ke, 0
   %i.kg = sext i1 %i.kf to i64                    ; 2 uses
-  %i.kh = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.kg) #38, !srcloc !391 ; 4 uses
+  %i.kh = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.kg) #38 ; 4 uses
   %i.ki = and i64 %i.kh, %add.narrowed.i27
   %i.kj = xor i64 %i.kg, -1
-  %i.kk = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.kj) #38, !srcloc !391 ; 4 uses
+  %i.kk = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.kj) #38 ; 4 uses
   %i.kl = and i64 %i.kk, %i.jj
   %i.km = or i64 %i.kl, %i.ki                     ; 2 uses
   %i.kn = and i64 %i.kh, %i.it
@@ -4420,10 +4420,10 @@ bb.a:
   %i.mg = trunc i128 %i.mf to i8
   %i.mh = icmp ne i8 %i.mg, 0
   %i.mi = sext i1 %i.mh to i64                    ; 2 uses
-  %i.mj = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.mi) #38, !srcloc !391 ; 4 uses
+  %i.mj = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.mi) #38 ; 4 uses
   %i.mk = and i64 %add.narrowed.i31, %i.mj
   %i.ml = xor i64 %i.mi, -1
-  %i.mm = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ml) #38, !srcloc !391 ; 4 uses
+  %i.mm = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ml) #38 ; 4 uses
   %i.mn = and i64 %i.ll, %i.mm
   %i.mo = or i64 %i.mn, %i.mk                     ; 3 uses
   %i.mp = and i64 %i.mj, %i.kz
@@ -4478,10 +4478,10 @@ bb.a:
   %i.oi = trunc i128 %i.oh to i8
   %i.oj = icmp ne i8 %i.oi, 0
   %i.ok = sext i1 %i.oj to i64                    ; 2 uses
-  %i.ol = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ok) #38, !srcloc !391 ; 4 uses
+  %i.ol = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.ok) #38 ; 4 uses
   %i.om = and i64 %add.narrowed.i35, %i.ol
   %i.on = xor i64 %i.ok, -1
-  %i.oo = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.on) #38, !srcloc !391 ; 4 uses
+  %i.oo = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.on) #38 ; 4 uses
   %i.op = and i64 %i.nn, %i.oo
   %i.oq = or i64 %i.op, %i.om
   %i.or = and i64 %i.ol, %i.nb
@@ -4610,10 +4610,10 @@ bb.a:
   %i.tc = trunc i128 %i.tb to i8
   %i.td = icmp ne i8 %i.tc, 0
   %i.te = sext i1 %i.td to i64                    ; 2 uses
-  %i.tf = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.te) #38, !srcloc !391 ; 4 uses
+  %i.tf = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.te) #38 ; 4 uses
   %i.tg = and i64 %i.tf, %add.narrowed.i39
   %i.th = xor i64 %i.te, -1
-  %i.ti = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.th) #38, !srcloc !391 ; 4 uses
+  %i.ti = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.th) #38 ; 4 uses
   %i.tj = and i64 %i.ti, %i.se
   %i.tk = or i64 %i.tj, %i.tg
   %i.tl = and i64 %i.tf, %i.rm
@@ -4691,10 +4691,10 @@ bb.a:
   %i.wb = trunc i128 %i.wa to i8
   %i.wc = icmp ne i8 %i.wb, 0
   %i.wd = sext i1 %i.wc to i64                    ; 2 uses
-  %i.we = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.wd) #38, !srcloc !391 ; 4 uses
+  %i.we = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.wd) #38 ; 4 uses
   %i.wf = and i64 %i.we, %add.narrowed.i43
   %i.wg = xor i64 %i.wd, -1
-  %i.wh = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.wg) #38, !srcloc !391 ; 4 uses
+  %i.wh = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.wg) #38 ; 4 uses
   %i.wi = and i64 %i.wh, %i.vd
   %i.wj = or i64 %i.wi, %i.wf
   %i.wk = and i64 %i.we, %i.uf
@@ -4870,10 +4870,10 @@ bb.a:
   %i.ach = trunc i128 %i.acg to i8
   %i.aci = icmp ne i8 %i.ach, 0
   %i.acj = sext i1 %i.aci to i64                  ; 2 uses
-  %i.ack = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.acj) #38, !srcloc !391 ; 4 uses
+  %i.ack = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.acj) #38 ; 4 uses
   %i.acl = and i64 %i.ack, %add.narrowed.i47
   %i.acm = xor i64 %i.acj, -1
-  %i.acn = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.acm) #38, !srcloc !391 ; 4 uses
+  %i.acn = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.acm) #38 ; 4 uses
   %i.aco = and i64 %i.acn, %i.abm
   %i.acp = or i64 %i.aco, %i.acl
   %i.acq = and i64 %i.ack, %i.abc
@@ -4938,10 +4938,10 @@ bb.a:
   %i.aen = trunc i128 %i.aem to i8
   %i.aeo = icmp ne i8 %i.aen, 0
   %i.aep = sext i1 %i.aeo to i64                  ; 2 uses
-  %i.aeq = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.aep) #38, !srcloc !391 ; 4 uses
+  %i.aeq = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.aep) #38 ; 4 uses
   %i.aer = and i64 %i.aeq, %add.narrowed.i51
   %i.aes = xor i64 %i.aep, -1
-  %i.aet = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.aes) #38, !srcloc !391 ; 4 uses
+  %i.aet = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %i.aes) #38 ; 4 uses
   %i.aeu = and i64 %i.aet, %i.ads
   %i.aev = or i64 %i.aeu, %i.aer
   %i.aew = and i64 %i.aeq, %i.ade
@@ -5344,7 +5344,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.r = zext nneg i32 %i.h to i64
   %i.s = icmp samesign ugt i32 %i.h, 4096
   %.neg.i.i.i.i = sext i1 %i.s to i64
-  %i.t = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i) #38, !srcloc !110 ; 3 uses
+  %i.t = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i) #38 ; 3 uses
   %i.u = and i64 %i.o, %i.t
   %i.v = xor i64 %i.t, -1                         ; 2 uses
   %i.w = and i64 %i.v, %i.r
@@ -5391,7 +5391,7 @@ bb.c:                                             ; preds = %bb.c, %_ZN5mldsa12_
   %i.ay = zext nneg i32 %i.ao to i64
   %i.az = icmp samesign ugt i32 %i.ao, 4096
   %.neg.i.i.i.i.1 = sext i1 %i.az to i64
-  %i.ba = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.1) #38, !srcloc !110 ; 3 uses
+  %i.ba = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.1) #38 ; 3 uses
   %i.bb = and i64 %i.av, %i.ba
   %i.bc = xor i64 %i.ba, -1                       ; 2 uses
   %i.bd = and i64 %i.bc, %i.ay
@@ -5438,7 +5438,7 @@ bb.d:                                             ; preds = %bb.d, %_ZN5mldsa12_
   %i.cf = zext nneg i32 %i.bv to i64
   %i.cg = icmp samesign ugt i32 %i.bv, 4096
   %.neg.i.i.i.i.2 = sext i1 %i.cg to i64
-  %i.ch = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.2) #38, !srcloc !110 ; 3 uses
+  %i.ch = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.2) #38 ; 3 uses
   %i.ci = and i64 %i.cc, %i.ch
   %i.cj = xor i64 %i.ch, -1                       ; 2 uses
   %i.ck = and i64 %i.cj, %i.cf
@@ -5485,7 +5485,7 @@ bb.e:                                             ; preds = %bb.e, %_ZN5mldsa12_
   %i.dm = zext nneg i32 %i.dc to i64
   %i.dn = icmp samesign ugt i32 %i.dc, 4096
   %.neg.i.i.i.i.3 = sext i1 %i.dn to i64
-  %i.do = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.3) #38, !srcloc !110 ; 3 uses
+  %i.do = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.3) #38 ; 3 uses
   %i.dp = and i64 %i.dj, %i.do
   %i.dq = xor i64 %i.do, -1                       ; 2 uses
   %i.dr = and i64 %i.dq, %i.dm
@@ -5532,7 +5532,7 @@ bb.f:                                             ; preds = %bb.f, %_ZN5mldsa12_
   %i.et = zext nneg i32 %i.ej to i64
   %i.eu = icmp samesign ugt i32 %i.ej, 4096
   %.neg.i.i.i.i.4 = sext i1 %i.eu to i64
-  %i.ev = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.4) #38, !srcloc !110 ; 3 uses
+  %i.ev = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.4) #38 ; 3 uses
   %i.ew = and i64 %i.eq, %i.ev
   %i.ex = xor i64 %i.ev, -1                       ; 2 uses
   %i.ey = and i64 %i.ex, %i.et
@@ -5579,7 +5579,7 @@ bb.g:                                             ; preds = %bb.g, %_ZN5mldsa12_
   %i.ga = zext nneg i32 %i.fq to i64
   %i.gb = icmp samesign ugt i32 %i.fq, 4096
   %.neg.i.i.i.i.5 = sext i1 %i.gb to i64
-  %i.gc = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.5) #38, !srcloc !110 ; 3 uses
+  %i.gc = tail call noundef i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 -1, 1) %.neg.i.i.i.i.5) #38 ; 3 uses
   %i.gd = and i64 %i.fx, %i.gc
   %i.ge = xor i64 %i.gc, -1                       ; 2 uses
   %i.gf = and i64 %i.ge, %i.ga

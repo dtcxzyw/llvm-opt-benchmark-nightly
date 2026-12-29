@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 8
   store i64 0, ptr %5, align 8
-  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #11, !srcloc !27
+  %i.d = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #11
   %i.e = inttoptr i64 %i.d to ptr                 ; 3 uses
   store ptr %i.e, ptr %i.c, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 16
@@ -223,7 +223,7 @@ bb.c:                                             ; preds = %bb.b
   %i.o = getelementptr i8, ptr %.val, i64 80      ; 4 uses
   call void @prepare_to_wait(ptr noundef %i.o, ptr noundef nonnull %5, i32 noundef 1) #7
   %i.p = getelementptr i8, ptr %i.b, i64 72       ; 2 uses
-  %i.q = load i8, ptr %i.p, align 8, !range !28, !noundef !29
+  %i.q = load i8, ptr %i.p, align 8, !range !27, !noundef !28
   %i.r = trunc nuw i8 %i.q to i1
   br i1 %i.r, label %.lr.ph.i.i, label %._crit_edge.i.i
 
@@ -231,7 +231,7 @@ bb.c:                                             ; preds = %bb.b
   %i.s = load volatile i64, ptr %i.e, align 8
   %i.t = and i64 %i.s, 4
   %.not.i.i.i = icmp eq i64 %i.t, 0
-  br i1 %.not.i.i.i, label %signal_pending.exit.i.i, label %.thread.i.i, !prof !30
+  br i1 %.not.i.i.i, label %signal_pending.exit.i.i, label %.thread.i.i, !prof !29
 
 signal_pending.exit.i.i:                          ; preds = %.lr.ph.i.i
   %i.u = load volatile i64, ptr %i.e, align 8
@@ -252,7 +252,7 @@ bb.d:                                             ; preds = %signal_pending.exit
   %i.ac = call ptr @intel_runtime_pm_get(ptr noundef %i.ab) #7 ; 0 uses
   call void @mutex_lock(ptr noundef %i.n) #7
   call void @prepare_to_wait(ptr noundef %i.o, ptr noundef nonnull %5, i32 noundef 1) #7
-  %i.ad = load i8, ptr %i.p, align 8, !range !28, !noundef !29
+  %i.ad = load i8, ptr %i.p, align 8, !range !27, !noundef !28
   %i.ae = trunc nuw i8 %i.ad to i1
   br i1 %i.ae, label %.lr.ph.i.i, label %._crit_edge.i.i
 
@@ -385,7 +385,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @mutex_lock(ptr noundef %i.l) #7
   %i.m = getelementptr i8, ptr %i.b, i64 144
   %i.n = load ptr, ptr %i.m, align 8
-  %i.o = tail call i32 %i.n(ptr noundef %i.b, i32 %.sroa.0.0.i, i1 noundef zeroext true) #7, !inline_history !31 ; 3 uses
+  %i.o = tail call i32 %i.n(ptr noundef %i.b, i32 %.sroa.0.0.i, i1 noundef zeroext true) #7, !inline_history !30 ; 3 uses
   %i.p = load i32, ptr %i.k, align 8              ; 2 uses
   %.not29.i = icmp ult i32 %i.o, %i.p
   %i.q = sext i1 %.not29.i to i32
@@ -475,7 +475,7 @@ bb.a:
   %i.k = load i32, ptr %i.i, align 8
   %i.l = getelementptr i8, ptr %i.j, i64 144
   %i.m = load ptr, ptr %i.l, align 8
-  %i.n = tail call i32 %i.m(ptr noundef %i.j, i32 %i.k, i1 noundef zeroext true) #7, !inline_history !32
+  %i.n = tail call i32 %i.m(ptr noundef %i.j, i32 %i.k, i1 noundef zeroext true) #7, !inline_history !31
   %i.o = load ptr, ptr %i.c, align 8
   %i.p = getelementptr i8, ptr %i.o, i64 24
   %i.q = load ptr, ptr %i.p, align 8
@@ -543,7 +543,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not44, label %bb.e, label %fls64.exit
 
 fls64.exit:                                       ; preds = %bb.d
-  %i.r = call i32 asm "bsrq $1,${0:q}", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 1, 18446744073709552) %i.q, i32 -1) #11, !srcloc !35 ; 2 uses
+  %i.r = call i32 asm "bsrq $1,${0:q}", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 1, 18446744073709552) %i.q, i32 -1) #11, !srcloc !34 ; 2 uses
   %i.s = zext i32 %i.r to i64                     ; 2 uses
   %.neg = shl nsw i64 -1, %i.s
   %i.t = add nsw i64 %.neg, %i.q
@@ -575,12 +575,12 @@ bb.e:                                             ; preds = %bb.d, %fls64.exit
   call void @mutex_lock(ptr noundef %i.ak) #7
   %i.al = getelementptr i8, ptr %.val46, i64 144
   %i.am = load ptr, ptr %i.al, align 8
-  %i.an = call i32 %i.am(ptr noundef %.val46, i32 %i.ae, i1 noundef zeroext true) #7, !inline_history !33
+  %i.an = call i32 %i.am(ptr noundef %.val46, i32 %i.ae, i1 noundef zeroext true) #7, !inline_history !32
   %i.ao = and i32 %i.an, -16646145
   %i.ap = or i32 %i.ao, %i.ac
   %i.aq = getelementptr i8, ptr %.val46, i64 176
   %i.ar = load ptr, ptr %i.aq, align 8
-  call void %i.ar(ptr noundef %.val46, i32 %i.ae, i32 noundef %i.ap, i1 noundef zeroext true) #7, !inline_history !34
+  call void %i.ar(ptr noundef %.val46, i32 %i.ae, i32 noundef %i.ap, i1 noundef zeroext true) #7, !inline_history !33
   call void @mutex_unlock(ptr noundef %i.ak) #7
   %i.as = load ptr, ptr %i.ag, align 8
   call void @intel_runtime_pm_put_unchecked(ptr noundef %i.as) #7
@@ -607,7 +607,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr i8, ptr %0, i64 120
   %.val = load ptr, ptr %i.a, align 8
-  %i.b = tail call fastcc i32 @hwm_energy_read(ptr noundef %.val, i32 noundef %2, ptr noundef %4) #10, !srcloc !36
+  %i.b = tail call fastcc i32 @hwm_energy_read(ptr noundef %.val, i32 noundef %2, ptr noundef %4) #10, !srcloc !35
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -667,14 +667,13 @@ attributes #11 = { nounwind memory(none) }
 !24 = distinct !{null, null, null, null}
 !25 = distinct !{null, null, null, null}
 !26 = distinct !{null, null, null}
-!27 = !{i64 2148396978}
-!28 = !{i8 0, i8 2}
-!29 = !{}
-!30 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!31 = distinct !{null, null}
-!32 = distinct !{null}
+!27 = !{i8 0, i8 2}
+!28 = !{}
+!29 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!30 = distinct !{null, null}
+!31 = distinct !{null}
+!32 = distinct !{null, null, null}
 !33 = distinct !{null, null, null}
-!34 = distinct !{null, null, null}
-!35 = !{i64 518870}
-!36 = !{i64 20909}
+!34 = !{i64 518870}
+!35 = !{i64 20909}
 end_hunk_0

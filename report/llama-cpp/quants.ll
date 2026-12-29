@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define void @quantize_row_q8_K(ptr noalias noundef %0, ptr noalias noundef %1, i64 noundef %2) local_unnamed_addr #3 {
 bb.a:
-  tail call void @quantize_row_q8_K_ref(ptr noundef %0, ptr noundef %1, i64 noundef %2) #8
+  tail call void @quantize_row_q8_K_ref(ptr noundef %0, ptr noundef %1, i64 noundef %2) #9
   ret void
 }
 
@@ -395,10 +395,10 @@ bb.a:
   %i.v = shufflevector <4 x i32> %i.r, <4 x i32> %i.u, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
   %i.w = bitcast <8 x i32> %i.v to <32 x i8>
   %i.x = and <32 x i8> %i.w, splat (i8 15)
-  %i.y = add nsw <32 x i8> %i.x, splat (i8 -8)    ; 3 uses
+  %i.y = add nsw <32 x i8> %i.x, splat (i8 -8)    ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.i, i64 2
   %i.aa = load <32 x i8>, ptr %i.z, align 2, !tbaa !9
-  %i.ab = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.y, <32 x i8> %i.y)
+  %i.ab = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.y, i1 true)
   %i.ac = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.aa, <32 x i8> %i.y)
   %i.ad = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.ab, <32 x i8> %i.ac)
   %i.ae = sitofp <8 x i32> %i.ad to <8 x float>
@@ -426,10 +426,10 @@ bb.a:
   %i.ay = shufflevector <4 x i32> %i.au, <4 x i32> %i.ax, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
   %i.az = bitcast <8 x i32> %i.ay to <32 x i8>
   %i.ba = and <32 x i8> %i.az, splat (i8 15)
-  %i.bb = add nsw <32 x i8> %i.ba, splat (i8 -8)  ; 3 uses
+  %i.bb = add nsw <32 x i8> %i.ba, splat (i8 -8)  ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.al, i64 2
   %i.bd = load <32 x i8>, ptr %i.bc, align 2, !tbaa !9
-  %i.be = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bb, <32 x i8> %i.bb)
+  %i.be = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.bb, i1 true)
   %i.bf = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bd, <32 x i8> %i.bb)
   %i.bg = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.be, <32 x i8> %i.bf)
   %i.bh = sitofp <8 x i32> %i.bg to <8 x float>
@@ -470,10 +470,10 @@ bb.a:
   %i.cb = shufflevector <4 x i32> %i.bx, <4 x i32> %i.ca, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
   %i.cc = bitcast <8 x i32> %i.cb to <32 x i8>
   %i.cd = and <32 x i8> %i.cc, splat (i8 15)
-  %i.ce = add nsw <32 x i8> %i.cd, splat (i8 -8)  ; 3 uses
+  %i.ce = add nsw <32 x i8> %i.cd, splat (i8 -8)  ; 2 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %i.bo, i64 2
   %i.cg = load <32 x i8>, ptr %i.cf, align 2, !tbaa !9
-  %i.ch = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ce, <32 x i8> %i.ce)
+  %i.ch = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ce, i1 true)
   %i.ci = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.cg, <32 x i8> %i.ce)
   %i.cj = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.ch, <32 x i8> %i.ci)
   %i.ck = sitofp <8 x i32> %i.cj to <8 x float>
@@ -620,12 +620,12 @@ bb.a:
   %i.ad = bitcast <8 x i16> %i.ac to <16 x i8>
   %i.ae = and <16 x i8> %i.ad, splat (i8 15)
   %i.af = tail call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> <i8 0, i8 1, i8 2, i8 3, i8 4, i8 6, i8 8, i8 12, i8 0, i8 -1, i8 -2, i8 -3, i8 -4, i8 -6, i8 -8, i8 -12>, <16 x i8> %i.ae)
-  %i.ag = shufflevector <16 x i8> %i.s, <16 x i8> %i.x, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.ah = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ag, <32 x i8> %i.ag)
+  %i.ag = shufflevector <16 x i8> %i.s, <16 x i8> %i.x, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.ah = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ag, i1 false)
   %i.ai = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.m, <32 x i8> %i.ag)
   %i.aj = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.ah, <32 x i8> %i.ai)
-  %i.ak = shufflevector <16 x i8> %i.aa, <16 x i8> %i.af, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.al = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ak, <32 x i8> %i.ak)
+  %i.ak = shufflevector <16 x i8> %i.aa, <16 x i8> %i.af, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.al = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ak, i1 false)
   %i.am = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.p, <32 x i8> %i.ak)
   %i.an = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.al, <32 x i8> %i.am)
   %i.ao = tail call <8 x i32> @llvm.x86.avx2.pmadd.wd(<16 x i16> %i.aj, <16 x i16> splat (i16 1))
@@ -986,13 +986,13 @@ bb.a:
   %i.aq = bitcast <2 x i64> %i.ap to <4 x i32>
   %i.ar = shufflevector <4 x i32> %i.aq, <4 x i32> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.as = shufflevector <8 x i32> %i.ao, <8 x i32> %i.ar, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 8, i32 9, i32 10, i32 11>
-  %i.at = bitcast <8 x i32> %i.am to <32 x i8>    ; 3 uses
-  %i.au = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.at, <32 x i8> %i.at)
+  %i.at = bitcast <8 x i32> %i.am to <32 x i8>    ; 2 uses
+  %i.au = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.at, i1 false)
   %i.av = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.j, <32 x i8> %i.at)
   %i.aw = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.au, <32 x i8> %i.av)
   %i.ax = tail call <8 x i32> @llvm.x86.avx2.pmadd.wd(<16 x i16> %i.aw, <16 x i16> splat (i16 1))
-  %i.ay = bitcast <8 x i32> %i.as to <32 x i8>    ; 3 uses
-  %i.az = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ay, <32 x i8> %i.ay)
+  %i.ay = bitcast <8 x i32> %i.as to <32 x i8>    ; 2 uses
+  %i.az = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ay, i1 false)
   %i.ba = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.m, <32 x i8> %i.ay)
   %i.bb = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.az, <32 x i8> %i.ba)
   %i.bc = tail call <8 x i32> @llvm.x86.avx2.pmadd.wd(<16 x i16> %i.bb, <16 x i16> splat (i16 1))
@@ -1100,8 +1100,8 @@ bb.a:
   %i.aa = load <32 x i8>, ptr %i.z, align 2, !tbaa !9
   %i.ab = bitcast <4 x i64> %i.t to <32 x i8>
   %i.ac = and <32 x i8> %i.ab, splat (i8 15)
-  %i.ad = or disjoint <32 x i8> %i.ac, %.inner    ; 3 uses
-  %i.ae = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ad, <32 x i8> %i.ad)
+  %i.ad = or disjoint <32 x i8> %i.ac, %.inner    ; 2 uses
+  %i.ae = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ad, i1 false)
   %i.af = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.aa, <32 x i8> %i.ad)
   %i.ag = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.ae, <32 x i8> %i.af)
   %i.ah = sitofp <8 x i32> %i.ag to <8 x float>
@@ -1240,10 +1240,10 @@ bb.a:
   %i.o = insertelement <8 x float> poison, float %i.n, i64 0
   %i.p = shufflevector <8 x float> %i.o, <8 x float> poison, <8 x i32> zeroinitializer
   %i.q = getelementptr inbounds nuw i8, ptr %i.d, i64 2
-  %i.r = load <32 x i8>, ptr %i.q, align 2, !tbaa !9 ; 3 uses
+  %i.r = load <32 x i8>, ptr %i.q, align 2, !tbaa !9 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.i, i64 2
   %i.t = load <32 x i8>, ptr %i.s, align 2, !tbaa !9
-  %i.u = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.r, <32 x i8> %i.r)
+  %i.u = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.r, i1 false)
   %i.v = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.t, <32 x i8> %i.r)
   %i.w = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.u, <32 x i8> %i.v)
   %i.x = sitofp <8 x i32> %i.w to <8 x float>
@@ -1263,10 +1263,10 @@ bb.a:
   %i.ak = insertelement <8 x float> poison, float %i.aj, i64 0
   %i.al = shufflevector <8 x float> %i.ak, <8 x float> poison, <8 x i32> zeroinitializer
   %i.am = getelementptr inbounds nuw i8, ptr %i.z, i64 2
-  %i.an = load <32 x i8>, ptr %i.am, align 2, !tbaa !9 ; 3 uses
+  %i.an = load <32 x i8>, ptr %i.am, align 2, !tbaa !9 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ae, i64 2
   %i.ap = load <32 x i8>, ptr %i.ao, align 2, !tbaa !9
-  %i.aq = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.an, <32 x i8> %i.an)
+  %i.aq = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.an, i1 false)
   %i.ar = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ap, <32 x i8> %i.an)
   %i.as = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.aq, <32 x i8> %i.ar)
   %i.at = sitofp <8 x i32> %i.as to <8 x float>
@@ -1299,10 +1299,10 @@ bb.a:
   %i.bg = insertelement <8 x float> poison, float %i.bf, i64 0
   %i.bh = shufflevector <8 x float> %i.bg, <8 x float> poison, <8 x i32> zeroinitializer
   %i.bi = getelementptr inbounds nuw i8, ptr %i.av, i64 2
-  %i.bj = load <32 x i8>, ptr %i.bi, align 2, !tbaa !9 ; 3 uses
+  %i.bj = load <32 x i8>, ptr %i.bi, align 2, !tbaa !9 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.ba, i64 2
   %i.bl = load <32 x i8>, ptr %i.bk, align 2, !tbaa !9
-  %i.bm = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bj, <32 x i8> %i.bj)
+  %i.bm = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.bj, i1 false)
   %i.bn = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bl, <32 x i8> %i.bj)
   %i.bo = tail call <8 x i32> @llvm.x86.avx512.vpdpbusd.256(<8 x i32> zeroinitializer, <32 x i8> %i.bm, <32 x i8> %i.bn)
   %i.bp = sitofp <8 x i32> %i.bo to <8 x float>
@@ -1705,12 +1705,12 @@ bb.a:
   %i.ax = shufflevector <4 x i64> %i.av, <4 x i64> %i.aw, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.ay = getelementptr inbounds nuw [8 x i8], ptr @iq1s_grid, <4 x i64> %i.ax
   %i.az = tail call <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr> align 8 %i.ay, <4 x i1> splat (i1 true), <4 x i64> poison), !tbaa !20
-  %i.ba = bitcast <4 x i64> %i.aq to <32 x i8>    ; 3 uses
-  %i.bb = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ba, <32 x i8> %i.ba)
+  %i.ba = bitcast <4 x i64> %i.aq to <32 x i8>    ; 2 uses
+  %i.bb = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ba, i1 false)
   %i.bc = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.x, <32 x i8> %i.ba)
   %i.bd = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.bb, <32 x i8> %i.bc)
-  %i.be = bitcast <4 x i64> %i.az to <32 x i8>    ; 3 uses
-  %i.bf = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.be, <32 x i8> %i.be)
+  %i.be = bitcast <4 x i64> %i.az to <32 x i8>    ; 2 uses
+  %i.bf = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.be, i1 false)
   %i.bg = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.z, <32 x i8> %i.be)
   %i.bh = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.bf, <32 x i8> %i.bg)
   %i.bi = lshr <2 x i16> %i.ab, splat (i16 11)
@@ -1774,12 +1774,12 @@ bb.a:
   %i.do = shufflevector <4 x i64> %i.dm, <4 x i64> %i.dn, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr @iq1s_grid, <4 x i64> %i.do
   %i.dq = tail call <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr> align 8 %i.dp, <4 x i1> splat (i1 true), <4 x i64> poison), !tbaa !20
-  %i.dr = bitcast <4 x i64> %i.dh to <32 x i8>    ; 3 uses
-  %i.ds = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.dr, <32 x i8> %i.dr)
+  %i.dr = bitcast <4 x i64> %i.dh to <32 x i8>    ; 2 uses
+  %i.ds = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.dr, i1 false)
   %i.dt = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.cn, <32 x i8> %i.dr)
   %i.du = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.ds, <32 x i8> %i.dt)
-  %i.dv = bitcast <4 x i64> %i.dq to <32 x i8>    ; 3 uses
-  %i.dw = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.dv, <32 x i8> %i.dv)
+  %i.dv = bitcast <4 x i64> %i.dq to <32 x i8>    ; 2 uses
+  %i.dw = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.dv, i1 false)
   %i.dx = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.cp, <32 x i8> %i.dv)
   %i.dy = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.dw, <32 x i8> %i.dx)
   %i.dz = lshr <2 x i16> %i.cs, splat (i16 11)
@@ -1845,12 +1845,12 @@ bb.a:
   %i.gh = shufflevector <4 x i64> %i.gf, <4 x i64> %i.gg, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.gi = getelementptr inbounds nuw [8 x i8], ptr @iq1s_grid, <4 x i64> %i.gh
   %i.gj = tail call <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr> align 8 %i.gi, <4 x i1> splat (i1 true), <4 x i64> poison), !tbaa !20
-  %i.gk = bitcast <4 x i64> %i.ga to <32 x i8>    ; 3 uses
-  %i.gl = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.gk, <32 x i8> %i.gk)
+  %i.gk = bitcast <4 x i64> %i.ga to <32 x i8>    ; 2 uses
+  %i.gl = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.gk, i1 false)
   %i.gm = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.fg, <32 x i8> %i.gk)
   %i.gn = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.gl, <32 x i8> %i.gm)
-  %i.go = bitcast <4 x i64> %i.gj to <32 x i8>    ; 3 uses
-  %i.gp = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.go, <32 x i8> %i.go)
+  %i.go = bitcast <4 x i64> %i.gj to <32 x i8>    ; 2 uses
+  %i.gp = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.go, i1 false)
   %i.gq = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.fi, <32 x i8> %i.go)
   %i.gr = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.gp, <32 x i8> %i.gq)
   %i.gs = lshr <2 x i16> %i.fl, splat (i16 11)
@@ -1914,12 +1914,12 @@ bb.a:
   %i.iy = shufflevector <4 x i64> %i.iw, <4 x i64> %i.ix, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.iz = getelementptr inbounds nuw [8 x i8], ptr @iq1s_grid, <4 x i64> %i.iy
   %i.ja = tail call <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr> align 8 %i.iz, <4 x i1> splat (i1 true), <4 x i64> poison), !tbaa !20
-  %i.jb = bitcast <4 x i64> %i.ir to <32 x i8>    ; 3 uses
-  %i.jc = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.jb, <32 x i8> %i.jb)
+  %i.jb = bitcast <4 x i64> %i.ir to <32 x i8>    ; 2 uses
+  %i.jc = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.jb, i1 false)
   %i.jd = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.hy, <32 x i8> %i.jb)
   %i.je = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.jc, <32 x i8> %i.jd)
-  %i.jf = bitcast <4 x i64> %i.ja to <32 x i8>    ; 3 uses
-  %i.jg = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.jf, <32 x i8> %i.jf)
+  %i.jf = bitcast <4 x i64> %i.ja to <32 x i8>    ; 2 uses
+  %i.jg = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.jf, i1 false)
   %i.jh = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ia, <32 x i8> %i.jf)
   %i.ji = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.jg, <32 x i8> %i.jh)
   %i.jj = lshr <2 x i16> %i.ic, splat (i16 11)
@@ -2068,12 +2068,12 @@ bb.a:
   %i.bx = getelementptr inbounds nuw i8, ptr %i.ab, i64 36
   %i.by = load <32 x i8>, ptr %i.bx, align 1, !tbaa !9 ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.ab, i64 68
-  %i.ca = bitcast <4 x i64> %i.bb to <32 x i8>    ; 3 uses
-  %i.cb = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ca, <32 x i8> %i.ca)
+  %i.ca = bitcast <4 x i64> %i.bb to <32 x i8>    ; 2 uses
+  %i.cb = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ca, i1 false)
   %i.cc = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bw, <32 x i8> %i.ca)
   %i.cd = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.cb, <32 x i8> %i.cc)
-  %i.ce = bitcast <4 x i64> %i.bk to <32 x i8>    ; 3 uses
-  %i.cf = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ce, <32 x i8> %i.ce)
+  %i.ce = bitcast <4 x i64> %i.bk to <32 x i8>    ; 2 uses
+  %i.cf = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ce, i1 false)
   %i.cg = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.by, <32 x i8> %i.ce)
   %i.ch = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.cf, <32 x i8> %i.cg)
   %i.ci = bitcast <4 x i64> %i.br to <32 x i8>
@@ -2145,12 +2145,12 @@ bb.a:
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ab, i64 100
   %i.ex = load <32 x i8>, ptr %i.ew, align 1, !tbaa !9 ; 2 uses
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ab, i64 132
-  %i.ez = bitcast <4 x i64> %i.ea to <32 x i8>    ; 3 uses
-  %i.fa = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ez, <32 x i8> %i.ez)
+  %i.ez = bitcast <4 x i64> %i.ea to <32 x i8>    ; 2 uses
+  %i.fa = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ez, i1 false)
   %i.fb = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ev, <32 x i8> %i.ez)
   %i.fc = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.fa, <32 x i8> %i.fb)
-  %i.fd = bitcast <4 x i64> %i.ej to <32 x i8>    ; 3 uses
-  %i.fe = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.fd, <32 x i8> %i.fd)
+  %i.fd = bitcast <4 x i64> %i.ej to <32 x i8>    ; 2 uses
+  %i.fe = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.fd, i1 false)
   %i.ff = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ex, <32 x i8> %i.fd)
   %i.fg = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.fe, <32 x i8> %i.ff)
   %i.fh = bitcast <4 x i64> %i.eq to <32 x i8>
@@ -2224,12 +2224,12 @@ bb.a:
   %i.hx = getelementptr inbounds nuw i8, ptr %i.ab, i64 164
   %i.hy = load <32 x i8>, ptr %i.hx, align 1, !tbaa !9 ; 2 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %i.ab, i64 196
-  %i.ia = bitcast <4 x i64> %i.hb to <32 x i8>    ; 3 uses
-  %i.ib = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ia, <32 x i8> %i.ia)
+  %i.ia = bitcast <4 x i64> %i.hb to <32 x i8>    ; 2 uses
+  %i.ib = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ia, i1 false)
   %i.ic = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.hw, <32 x i8> %i.ia)
   %i.id = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.ib, <32 x i8> %i.ic)
-  %i.ie = bitcast <4 x i64> %i.hk to <32 x i8>    ; 3 uses
-  %i.if = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ie, <32 x i8> %i.ie)
+  %i.ie = bitcast <4 x i64> %i.hk to <32 x i8>    ; 2 uses
+  %i.if = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ie, i1 false)
   %i.ig = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.hy, <32 x i8> %i.ie)
   %i.ih = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.if, <32 x i8> %i.ig)
   %i.ii = bitcast <4 x i64> %i.hr to <32 x i8>
@@ -2302,12 +2302,12 @@ bb.a:
   %i.kx = load <32 x i8>, ptr %i.hz, align 1, !tbaa !9 ; 2 uses
   %i.ky = getelementptr inbounds nuw i8, ptr %i.ab, i64 228
   %i.kz = load <32 x i8>, ptr %i.ky, align 1, !tbaa !9 ; 2 uses
-  %i.la = bitcast <4 x i64> %i.kc to <32 x i8>    ; 3 uses
-  %i.lb = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.la, <32 x i8> %i.la)
+  %i.la = bitcast <4 x i64> %i.kc to <32 x i8>    ; 2 uses
+  %i.lb = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.la, i1 false)
   %i.lc = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.kx, <32 x i8> %i.la)
   %i.ld = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.lb, <32 x i8> %i.lc)
-  %i.le = bitcast <4 x i64> %i.kl to <32 x i8>    ; 3 uses
-  %i.lf = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.le, <32 x i8> %i.le)
+  %i.le = bitcast <4 x i64> %i.kl to <32 x i8>    ; 2 uses
+  %i.lf = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.le, i1 false)
   %i.lg = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.kz, <32 x i8> %i.le)
   %i.lh = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.lf, <32 x i8> %i.lg)
   %i.li = bitcast <4 x i64> %i.ks to <32 x i8>
@@ -2393,12 +2393,12 @@ bb.a:
   %i.ad = bitcast <8 x i16> %i.ac to <16 x i8>
   %i.ae = and <16 x i8> %i.ad, splat (i8 15)
   %i.af = tail call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> <i8 -127, i8 -104, i8 -83, i8 -65, i8 -49, i8 -35, i8 -22, i8 -10, i8 1, i8 13, i8 25, i8 38, i8 53, i8 69, i8 89, i8 113>, <16 x i8> %i.ae)
-  %i.ag = shufflevector <16 x i8> %i.s, <16 x i8> %i.x, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.ah = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ag, <32 x i8> %i.ag)
+  %i.ag = shufflevector <16 x i8> %i.s, <16 x i8> %i.x, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.ah = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ag, i1 false)
   %i.ai = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.m, <32 x i8> %i.ag)
   %i.aj = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.ah, <32 x i8> %i.ai)
-  %i.ak = shufflevector <16 x i8> %i.aa, <16 x i8> %i.af, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.al = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ak, <32 x i8> %i.ak)
+  %i.ak = shufflevector <16 x i8> %i.aa, <16 x i8> %i.af, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.al = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ak, i1 false)
   %i.am = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.p, <32 x i8> %i.ak)
   %i.an = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.al, <32 x i8> %i.am)
   %i.ao = tail call <8 x i32> @llvm.x86.avx2.pmadd.wd(<16 x i16> %i.aj, <16 x i16> splat (i16 1))
@@ -2755,12 +2755,12 @@ bb.a:
   %i.aj = bitcast <8 x i16> %i.ai to <16 x i8>
   %i.ak = and <16 x i8> %i.aj, splat (i8 15)
   %i.al = tail call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> <i8 -127, i8 -104, i8 -83, i8 -65, i8 -49, i8 -35, i8 -22, i8 -10, i8 1, i8 13, i8 25, i8 38, i8 53, i8 69, i8 89, i8 113>, <16 x i8> %i.ak)
-  %i.am = shufflevector <16 x i8> %i.y, <16 x i8> %i.ad, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.an = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.am, <32 x i8> %i.am)
+  %i.am = shufflevector <16 x i8> %i.y, <16 x i8> %i.ad, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.an = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.am, i1 false)
   %i.ao = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.s, <32 x i8> %i.am)
   %i.ap = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.an, <32 x i8> %i.ao)
-  %i.aq = shufflevector <16 x i8> %i.ag, <16 x i8> %i.al, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.ar = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.aq, <32 x i8> %i.aq)
+  %i.aq = shufflevector <16 x i8> %i.ag, <16 x i8> %i.al, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.ar = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.aq, i1 false)
   %i.as = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.u, <32 x i8> %i.aq)
   %i.at = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.ar, <32 x i8> %i.as)
   %i.au = load <2 x i64>, ptr %i.r, align 2, !tbaa !9 ; 2 uses
@@ -2787,12 +2787,12 @@ bb.a:
   %i.bp = bitcast <8 x i16> %i.bo to <16 x i8>
   %i.bq = and <16 x i8> %i.bp, splat (i8 15)
   %i.br = tail call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> <i8 -127, i8 -104, i8 -83, i8 -65, i8 -49, i8 -35, i8 -22, i8 -10, i8 1, i8 13, i8 25, i8 38, i8 53, i8 69, i8 89, i8 113>, <16 x i8> %i.bq)
-  %i.bs = shufflevector <16 x i8> %i.be, <16 x i8> %i.bj, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.bt = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bs, <32 x i8> %i.bs)
+  %i.bs = shufflevector <16 x i8> %i.be, <16 x i8> %i.bj, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.bt = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.bs, i1 false)
   %i.bu = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ay, <32 x i8> %i.bs)
   %i.bv = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.bt, <32 x i8> %i.bu)
-  %i.bw = shufflevector <16 x i8> %i.bm, <16 x i8> %i.br, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.bx = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.bw, <32 x i8> %i.bw)
+  %i.bw = shufflevector <16 x i8> %i.bm, <16 x i8> %i.br, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.bx = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.bw, i1 false)
   %i.by = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ba, <32 x i8> %i.bw)
   %i.bz = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.bx, <32 x i8> %i.by)
   %i.ca = load <2 x i64>, ptr %i.ax, align 2, !tbaa !9 ; 2 uses
@@ -2819,12 +2819,12 @@ bb.a:
   %i.cv = bitcast <8 x i16> %i.cu to <16 x i8>
   %i.cw = and <16 x i8> %i.cv, splat (i8 15)
   %i.cx = tail call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> <i8 -127, i8 -104, i8 -83, i8 -65, i8 -49, i8 -35, i8 -22, i8 -10, i8 1, i8 13, i8 25, i8 38, i8 53, i8 69, i8 89, i8 113>, <16 x i8> %i.cw)
-  %i.cy = shufflevector <16 x i8> %i.ck, <16 x i8> %i.cp, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.cz = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.cy, <32 x i8> %i.cy)
+  %i.cy = shufflevector <16 x i8> %i.ck, <16 x i8> %i.cp, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.cz = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.cy, i1 false)
   %i.da = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ce, <32 x i8> %i.cy)
   %i.db = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.cz, <32 x i8> %i.da)
-  %i.dc = shufflevector <16 x i8> %i.cs, <16 x i8> %i.cx, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.dd = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.dc, <32 x i8> %i.dc)
+  %i.dc = shufflevector <16 x i8> %i.cs, <16 x i8> %i.cx, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.dd = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.dc, i1 false)
   %i.de = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.cg, <32 x i8> %i.dc)
   %i.df = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.dd, <32 x i8> %i.de)
   %i.dg = load <2 x i64>, ptr %i.cd, align 2, !tbaa !9 ; 2 uses
@@ -2849,12 +2849,12 @@ bb.a:
   %i.dz = bitcast <8 x i16> %i.dy to <16 x i8>
   %i.ea = and <16 x i8> %i.dz, splat (i8 15)
   %i.eb = tail call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> <i8 -127, i8 -104, i8 -83, i8 -65, i8 -49, i8 -35, i8 -22, i8 -10, i8 1, i8 13, i8 25, i8 38, i8 53, i8 69, i8 89, i8 113>, <16 x i8> %i.ea)
-  %i.ec = shufflevector <16 x i8> %i.do, <16 x i8> %i.dt, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.ed = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.ec, <32 x i8> %i.ec)
+  %i.ec = shufflevector <16 x i8> %i.do, <16 x i8> %i.dt, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.ed = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.ec, i1 false)
   %i.ee = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.dj, <32 x i8> %i.ec)
   %i.ef = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.ed, <32 x i8> %i.ee)
-  %i.eg = shufflevector <16 x i8> %i.dw, <16 x i8> %i.eb, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
-  %i.eh = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.eg, <32 x i8> %i.eg)
+  %i.eg = shufflevector <16 x i8> %i.dw, <16 x i8> %i.eb, <32 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %i.eh = tail call <32 x i8> @llvm.abs.v32i8(<32 x i8> %i.eg, i1 false)
   %i.ei = tail call <32 x i8> @llvm.x86.avx2.psign.b(<32 x i8> %i.dl, <32 x i8> %i.eg)
   %i.ej = tail call <16 x i16> @llvm.x86.avx2.pmadd.ub.sw(<32 x i8> %i.eh, <32 x i8> %i.ei)
   %i.ek = load i16, ptr %i.m, align 2, !tbaa !71
@@ -2915,6 +2915,9 @@ declare i32 @llvm.umax.i32(i32, i32) #2
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x float> @llvm.fabs.v8f32(<8 x float>) #2
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare <32 x i8> @llvm.abs.v32i8(<32 x i8>, i1 immarg) #6
+
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #2
 
@@ -2925,16 +2928,16 @@ declare <2 x i32> @llvm.umax.v2i32(<2 x i32>, <2 x i32>) #2
 declare i32 @llvm.vector.reduce.add.v8i32(<8 x i32>) #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #6
+declare void @llvm.assume(i1 noundef) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.add.v32i32(<32 x i32>) #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
-declare <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr>, <4 x i1>, <4 x i64>) #7
+declare <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr>, <4 x i1>, <4 x i64>) #8
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
-declare <8 x i32> @llvm.masked.gather.v8i32.v8p0(<8 x ptr>, <8 x i1>, <8 x i32>) #7
+declare <8 x i32> @llvm.masked.gather.v8i32.v8p0(<8 x ptr>, <8 x i1>, <8 x i32>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.vector.reduce.or.v4i16(<4 x i16>) #2
@@ -2945,9 +2948,10 @@ attributes #2 = { nocallback nocreateundeforpoison nofree nosync nounwind specul
 attributes #3 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #5 = { nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="256" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(read) }
-attributes #8 = { nounwind }
+attributes #6 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(read) }
+attributes #9 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

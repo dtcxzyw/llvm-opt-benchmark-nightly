@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %or.cond.not.i.i, label %__do_sys_memfd_create.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.f = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #12, !srcloc !35
+  %i.f = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #12
   %i.g = inttoptr i64 %i.f to ptr                 ; 3 uses
   %i.h = tail call ptr @task_active_pid_ns(ptr noundef %i.g) #8 ; 2 uses
   %.not15.i.i.i.i = icmp eq ptr %i.h, null
@@ -313,7 +313,7 @@ class_fd_prepare_lock_err.exit.i:                 ; preds = %bb.o
   %i.am = ptrtoint ptr %i.ak to i64
   %i.an = trunc i64 %i.am to i32                  ; 2 uses
   %.not.i = icmp eq i32 %i.an, 0
-  br i1 %.not.i, label %.thread66.i, label %.thread70.i, !prof !36
+  br i1 %.not.i, label %.thread66.i, label %.thread70.i, !prof !35
 
 .thread66.i:                                      ; preds = %class_fd_prepare_lock_err.exit.i, %bb.p
   tail call void @fd_install(i32 noundef %i.ai, ptr noundef %i.ak) #8
@@ -353,7 +353,7 @@ bb.a:
   %i.d = getelementptr i8, ptr %0, i64 88
   %i.e = load i64, ptr %i.d, align 8
   %i.f = and i64 %i.e, 4294967295
-  %i.g = tail call fastcc i64 @__se_sys_memfd_create(i64 noundef %i.c, i64 noundef %i.f) #11, !srcloc !37
+  %i.g = tail call fastcc i64 @__se_sys_memfd_create(i64 noundef %i.c, i64 noundef %i.f) #11, !srcloc !36
   ret i64 %i.g
 }
 
@@ -495,7 +495,6 @@ attributes #14 = { noredzone nounwind allocsize(2) "no-builtin-wcslen" }
 !32 = !{i64 1059862}
 !33 = !{i64 2158741542}
 !34 = distinct !{!34, !12}
-!35 = !{i64 2148331597}
-!36 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
-!37 = !{i64 2158743589}
+!35 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!36 = !{i64 2158743589}
 end_hunk_0

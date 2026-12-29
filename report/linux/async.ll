@@ -202,7 +202,7 @@ bb.a:
   br i1 %.not.i, label %bb.b, label %current_wq_worker.exit.thread
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #11, !srcloc !13
+  %i.c = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #11
   %i.d = inttoptr i64 %i.c to ptr                 ; 2 uses
   %i.e = getelementptr i8, ptr %i.d, i64 44
   %i.f = load i32, ptr %i.e, align 4
@@ -257,7 +257,7 @@ bb.a:
   store volatile ptr %i.n, ptr %i.n, align 8
   store volatile ptr %i.n, ptr %i.o, align 8
   tail call void @kfree(ptr noundef %i.a) #7
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock decl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @entry_count, ptr elementtype(i32) @entry_count) #8, !srcloc !14
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock decl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @entry_count, ptr elementtype(i32) @entry_count) #8, !srcloc !13
   tail call void @_raw_spin_unlock_irqrestore(ptr noundef @async_lock, i64 noundef %i.i) #7
   %i.s = tail call i32 @__wake_up(ptr noundef @async_done, i32 noundef 3, i32 noundef 1, ptr noundef null) #7 ; 0 uses
   ret void
@@ -269,11 +269,11 @@ bb.a:
   %i.a = tail call ptr (ptr, i32, i32, ...) @alloc_workqueue_noprof(ptr noundef @.str, i32 noundef 2, i32 noundef 0) #7 ; 3 uses
   store ptr %i.a, ptr @async_wq, align 8
   %.not = icmp eq ptr %i.a, null
-  br i1 %.not, label %bb.b, label %bb.c, !prof !15
+  br i1 %.not, label %bb.b, label %bb.c, !prof !14
 
 bb.b:                                             ; preds = %bb.a
-  tail call void asm sideeffect "453: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 453b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 453) #8, !srcloc !16
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.1, ptr @.str.2, i32 360, i32 0, i64 16) #8, !srcloc !17
+  tail call void asm sideeffect "453: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 453b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 453) #8, !srcloc !15
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str.1, ptr @.str.2, i32 360, i32 0, i64 16) #8, !srcloc !16
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -334,9 +334,8 @@ attributes #11 = { nounwind memory(none) }
 !10 = !{i64 2149251770, i64 2149251809, i64 2149251830, i64 2149251867, i64 2149251890, i64 2149251761}
 !11 = !{!"auto-init"}
 !12 = !{i64 2149990306}
-!13 = !{i64 2148787691}
-!14 = !{i64 2149252145, i64 2149252184, i64 2149252205, i64 2149252242, i64 2149252265, i64 2149252136}
-!15 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!16 = !{i64 2155346243, i64 2155346118}
-!17 = !{i64 2155346766, i64 2155347242, i64 2155347275, i64 2155347310, i64 2155347326, i64 2155348167, i64 2155348225, i64 2155348274, i64 2155348084, i64 2155347385, i64 2155347417}
+!13 = !{i64 2149252145, i64 2149252184, i64 2149252205, i64 2149252242, i64 2149252265, i64 2149252136}
+!14 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!15 = !{i64 2155346243, i64 2155346118}
+!16 = !{i64 2155346766, i64 2155347242, i64 2155347275, i64 2155347310, i64 2155347326, i64 2155348167, i64 2155348225, i64 2155348274, i64 2155348084, i64 2155347385, i64 2155347417}
 end_hunk_0

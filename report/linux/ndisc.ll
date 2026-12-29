@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.g, label %bb.c, label %ndisc_warn_deprecated_sysctl.exit
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.h = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #16, !srcloc !63
+  %i.h = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #16
   %i.i = inttoptr i64 %i.h to ptr
   %i.j = getelementptr i8, ptr %i.i, i64 2008     ; 2 uses
   %i.k = tail call i32 @strcmp(ptr noundef @ndisc_warn_deprecated_sysctl.warncomm, ptr noundef %i.j) #12
@@ -578,7 +578,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not9.i, label %dst_link_failure.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void %i.g(ptr noundef %1) #12, !inline_history !64
+  tail call void %i.g(ptr noundef %1) #12, !inline_history !63
   br label %dst_link_failure.exit
 
 dst_link_failure.exit:                            ; preds = %bb.a, %bb.b, %bb.c, %bb.d
@@ -880,7 +880,7 @@ inet6_sk.exit:                                    ; preds = %bb.d, %bb.e
   store i16 255, ptr %i.p, align 8
   %i.q = load ptr, ptr %i.a, align 8
   %i.r = getelementptr i8, ptr %i.q, i64 794      ; 2 uses
-  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.r, i32 -17, ptr elementtype(i8) %i.r) #13, !srcloc !65
+  call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.r, i32 -17, ptr elementtype(i8) %i.r) #13, !srcloc !64
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.b, %bb.c, %inet6_sk.exit
@@ -976,7 +976,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not34, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  tail call fastcc void @ndisc_send_unsol_na(ptr noundef %.val35) #14, !srcloc !66
+  tail call fastcc void @ndisc_send_unsol_na(ptr noundef %.val35) #14, !srcloc !65
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -1091,7 +1091,7 @@ bb.y:                                             ; preds = %bb.a
   br label %in6_dev_put.exit
 
 bb.z:                                             ; preds = %bb.a
-  tail call fastcc void @ndisc_send_unsol_na(ptr noundef %.val35) #14, !srcloc !67
+  tail call fastcc void @ndisc_send_unsol_na(ptr noundef %.val35) #14, !srcloc !66
   br label %in6_dev_put.exit
 
 in6_dev_put.exit:                                 ; preds = %bb.l, %bb.k, %bb.j, %in6_dev_get.exit, %bb.a, %bb.w, %netif_carrier_ok.exit, %bb.x, %bb.z, %bb.y
@@ -1165,7 +1165,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.e, %bb.f
   %.pn = load ptr, ptr %.pn25, align 8            ; 2 uses
   %.not = icmp eq ptr %.pn, %i.h
-  br i1 %.not, label %._crit_edge, label %bb.e, !llvm.loop !68
+  br i1 %.not, label %._crit_edge, label %bb.e, !llvm.loop !67
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.d
   tail call void @_raw_read_unlock_bh(ptr noundef %i.g) #12
@@ -1290,10 +1290,9 @@ attributes #17 = { cold noredzone nounwind "no-builtin-wcslen" }
 !60 = !{i64 37571}
 !61 = !{i64 2148585432, i64 2148585471, i64 2148585492, i64 2148585529, i64 2148585552, i64 2148585423}
 !62 = !{!"branch_weights", !"expected", i32 0, i32 -2147483648}
-!63 = !{i64 2148379288}
-!64 = distinct !{null}
-!65 = !{i64 2148586744, i64 2148586783, i64 2148586804, i64 2148586841, i64 2148586864, i64 2148586735}
-!66 = !{i64 49953}
-!67 = !{i64 50578}
-!68 = distinct !{!68, !22}
+!63 = distinct !{null}
+!64 = !{i64 2148586744, i64 2148586783, i64 2148586804, i64 2148586841, i64 2148586864, i64 2148586735}
+!65 = !{i64 49953}
+!66 = !{i64 50578}
+!67 = distinct !{!67, !22}
 end_hunk_0
