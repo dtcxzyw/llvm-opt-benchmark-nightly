@@ -205,12 +205,12 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i15
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i15
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
-  %i.u = sext i32 %0 to i64
+  %i.u = sext i32 %0 to i64                       ; 2 uses
   %.idx = shl nsw i64 %i.u, 3                     ; 2 uses
   %i.v = getelementptr inbounds i8, ptr %1, i64 %.idx ; 2 uses
   %i.w = ptrtoint ptr %i.v to i64
   %i.x = ptrtoint ptr %i.t to i64
-  %gepdiff = add nsw i64 %.idx, -8                ; 8 uses
+  %gepdiff = add nsw i64 %.idx, -8                ; 4 uses
   %i.y = ashr i64 %gepdiff, 5                     ; 2 uses
   %i.z = icmp sgt i64 %i.y, 0
   br i1 %i.z, label %.lr.ph.preheader.i.i.i, label %._crit_edge.i.i.i
@@ -307,7 +307,7 @@ _ZN4llvm9StringRefC2EPKc.exit.i46.i.i.i:          ; preds = %"_ZN9__gnu_cxx5__op
   %.pre-phi93.i.i.i = phi i64 [ %gepdiff99, %._crit_edge.loopexit.i.i.i ], [ %gepdiff, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ]
   %.029.lcssa.i.i.i = phi ptr [ %scevgep.i.i.i, %._crit_edge.loopexit.i.i.i ], [ %i.t, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 5 uses
   %i.bb = ashr exact i64 %.pre-phi93.i.i.i, 3
-  switch i64 %i.bb, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a" [
+  switch i64 %i.bb, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread" [
     i64 3, label %bb.a
     i64 2, label %bb.b
     i64 1, label %bb.c
@@ -360,19 +360,23 @@ bb.c:                                             ; preds = %"_ZN9__gnu_cxx5__op
   %.2.i.i.i = phi ptr [ %i.bn, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit62.thread.i.i.i" ], [ %.029.lcssa.i.i.i, %._crit_edge.i.i.i ] ; 2 uses
   %.2.val.i.i.i = load ptr, ptr %.2.i.i.i, align 8, !tbaa !40 ; 3 uses
   %.not.i.i63.i.i.i = icmp eq ptr %.2.val.i.i.i, null
-  br i1 %.not.i.i63.i.i.i, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a", label %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i
+  br i1 %.not.i.i63.i.i.i, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread", label %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i
 
 _ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i:          ; preds = %bb.c
   %i.bo = call noundef i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.2.val.i.i.i) #21
   %.not.i.i.i65.i.i.i = icmp eq i64 %i.bo, 2
-  br i1 %.not.i.i.i65.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i", label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a"
+  br i1 %.not.i.i.i65.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i", label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread"
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i": ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i
   %i.bp = load i16, ptr %.2.val.i.i.i, align 1
   %i.bq = icmp ne i16 %i.bp, 11565
   %i.br = zext i1 %i.bq to i32
   %i.bs = icmp eq i32 %i.br, 0
-  br i1 %i.bs, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit", label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a"
+  br i1 %i.bs, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit", label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread"
+
+"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread": ; preds = %._crit_edge.i.i.i, %bb.c, %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i"
+  %122 = add nsw i64 %i.u, -1
+  br label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a"
 
 "_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit38.i.i.i"
   %i.bt = getelementptr inbounds nuw i8, ptr %.02986.i.i.i, i64 8
@@ -389,7 +393,8 @@ _ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i:          ; preds = %bb.c
 "_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit.i.i.i", %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit", %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit225", %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit227", %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit56.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit62.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i"
   %.028.i.i.i = phi ptr [ %.1.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit62.i.i.i" ], [ %.029.lcssa.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit56.i.i.i" ], [ %.2.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i" ], [ %i.bv, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit227" ], [ %i.bu, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit225" ], [ %i.bt, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.loopexit.split.loop.exit" ], [ %.02986.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit.i.i.i" ] ; 3 uses
   %i.bw = ptrtoint ptr %.028.i.i.i to i64
-  %i.bx = sub i64 %i.bw, %i.x                     ; 2 uses
+  %i.bx = sub i64 %i.bw, %i.x
+  %123 = ashr exact i64 %i.bx, 3                  ; 2 uses
   %.not = icmp eq ptr %.028.i.i.i, %i.v
   br i1 %.not, label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a", label %bb.d
 
@@ -400,14 +405,13 @@ bb.d:                                             ; preds = %"_ZSt7find_ifIPPcZ1
   %i.cb = ashr exact i64 %i.ca, 3
   br label %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a"
 
-"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i", %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i, %bb.c, %._crit_edge.i.i.i, %bb.d, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit"
-  %.in = phi i64 [ %i.bx, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit" ], [ %i.bx, %bb.d ], [ %gepdiff, %._crit_edge.i.i.i ], [ %gepdiff, %bb.c ], [ %gepdiff, %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i ], [ %gepdiff, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i" ]
-  %.sroa.5.0 = phi i64 [ 0, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit" ], [ %i.cb, %bb.d ], [ 0, %._crit_edge.i.i.i ], [ 0, %bb.c ], [ 0, %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i ], [ 0, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i" ]
-  %.sroa.089.0 = phi ptr [ null, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit" ], [ %i.by, %bb.d ], [ null, %._crit_edge.i.i.i ], [ null, %bb.c ], [ null, %_ZN4llvm9StringRefC2EPKc.exit.i64.i.i.i ], [ null, %"_ZN9__gnu_cxx5__ops10_Iter_predIZ12llvm_rc_mainiPPcRKN4llvm11ToolContextEE3$_0EclIS3_EEbT_.exit68.i.i.i" ]
-  %122 = ashr exact i64 %.in, 3
+"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread.a": ; preds = %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread", %bb.d, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit"
+  %124 = phi i64 [ %123, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit" ], [ %123, %bb.d ], [ %122, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread" ]
+  %.sroa.5.0 = phi i64 [ 0, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit" ], [ %i.cb, %bb.d ], [ 0, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread" ]
+  %.sroa.089.0 = phi ptr [ null, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit" ], [ %i.by, %bb.d ], [ null, %"_ZSt7find_ifIPPcZ12llvm_rc_mainiS1_RKN4llvm11ToolContextEE3$_0ET_S7_S7_T0_.exit.thread" ]
   call void @llvm.lifetime.start.p0(ptr nonnull %112) #21
   %i.cc = load ptr, ptr %1, align 8, !tbaa !40
-  call fastcc void @_ZN12_GLOBAL__N_110getOptionsEPKcN4llvm8ArrayRefIS1_EES4_(ptr dead_on_unwind noalias writable align 8 %112, ptr noundef %i.cc, ptr nonnull %i.t, i64 %122, ptr %.sroa.089.0, i64 %.sroa.5.0)
+  call fastcc void @_ZN12_GLOBAL__N_110getOptionsEPKcN4llvm8ArrayRefIS1_EES4_(ptr dead_on_unwind noalias writable align 8 %112, ptr noundef %i.cc, ptr nonnull %i.t, i64 %124, ptr %.sroa.089.0, i64 %.sroa.5.0)
   call void @llvm.lifetime.start.p0(ptr nonnull %113) #21
   %i.cd = getelementptr inbounds nuw i8, ptr %112, i64 144 ; 3 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %113, i64 16 ; 7 uses
