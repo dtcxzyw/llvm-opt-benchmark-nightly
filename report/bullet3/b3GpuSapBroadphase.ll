@@ -205,8 +205,8 @@ bb.ev:                                            ; preds = %.lr.ph.i483
 
 bb.ew:                                            ; preds = %bb.ev
   %.not.i489 = icmp eq i32 %i.ahr, 0
-  %i.air = shl nsw i32 %i.ahr, 1
-  %i.ais = select i1 %.not.i489, i32 1, i32 %i.air ; 7 uses
+  %i.air = shl nsw i32 %i.ahr, 1                  ; 4 uses
+  %i.ais = select i1 %.not.i489, i32 1, i32 %i.air ; 4 uses
   %i.ait = icmp slt i32 %i.ahr, %i.ais
   br i1 %i.ait, label %bb.ex, label %_ZN20b3AlignedObjectArrayIiE9push_backERKi.exit
 
@@ -324,7 +324,7 @@ _ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i: ; preds = %.noexc503, %.split.
   br i1 %.not11.i.i494.not, label %_ZN20b3AlignedObjectArrayIiE9push_backERKi.exit, label %_ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i.thread
 
 _ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i.thread: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %_ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i
-  %.0.i.i493953 = phi i32 [ %.0.i.i493, %_ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.ais, %middle.block ], [ %i.ais, %scalar.ph ], [ %i.ais, %scalar.ph.prol.loopexit ]
+  %.0.i.i493953 = phi i32 [ %.0.i.i493, %_ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.air, %middle.block ], [ %i.air, %scalar.ph ], [ %i.air, %scalar.ph.prol.loopexit ]
   %.01013.i.i492952 = phi ptr [ %.01013.i.i492, %_ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.aiw, %middle.block ], [ %i.aiw, %scalar.ph ], [ %i.aiw, %scalar.ph.prol.loopexit ]
   %i.ajy = phi i32 [ %i.ajx, %_ZNK20b3AlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.ahr, %middle.block ], [ %i.ahr, %scalar.ph ], [ %i.ahr, %scalar.ph.prol.loopexit ] ; 2 uses
   invoke void @_Z21b3AlignedFreeInternalPv(ptr noundef nonnull %i.aht)
@@ -727,8 +727,8 @@ _ZNK20b3AlignedObjectArrayI6b3Int4E16findLinearSearchERKS0_.exit538.thread.threa
 
 bb.fr:                                            ; preds = %_ZNK20b3AlignedObjectArrayI6b3Int4E16findLinearSearchERKS0_.exit538.thread.thread
   %.not.i539 = icmp eq i32 %i.anv, 0
-  %i.aow = shl nsw i32 %i.anv, 1
-  %i.aox = select i1 %.not.i539, i32 1, i32 %i.aow ; 6 uses
+  %i.aow = shl nsw i32 %i.anv, 1                  ; 3 uses
+  %i.aox = select i1 %.not.i539, i32 1, i32 %i.aow ; 4 uses
   %i.aoy = icmp slt i32 %i.anv, %i.aox
   br i1 %i.aoy, label %bb.fs, label %_ZN20b3AlignedObjectArrayI6b3Int4E9push_backERKS0_.exit559
 
@@ -804,7 +804,7 @@ _ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread.loopexit.unr-lc
   br label %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread
 
 _ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread: ; preds = %.epil.preheader1131, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread.loopexit.unr-lcssa, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543
-  %.0.i545963 = phi i32 [ %.0.i545, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543 ], [ %i.aox, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread.loopexit.unr-lcssa ], [ %i.aox, %.epil.preheader1131 ]
+  %.0.i545963 = phi i32 [ %.0.i545, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543 ], [ %i.aow, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread.loopexit.unr-lcssa ], [ %i.aow, %.epil.preheader1131 ]
   %.01012.i544962 = phi ptr [ %.01012.i544, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543 ], [ %i.apb, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread.loopexit.unr-lcssa ], [ %i.apb, %.epil.preheader1131 ]
   %i.apm = phi i32 [ %i.apj, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543 ], [ %i.anv, %_ZNK20b3AlignedObjectArrayI6b3Int4E4copyEiiPS0_.exit.i543.thread.loopexit.unr-lcssa ], [ %i.anv, %.epil.preheader1131 ] ; 2 uses
   invoke void @_Z21b3AlignedFreeInternalPv(ptr noundef nonnull %i.anx)

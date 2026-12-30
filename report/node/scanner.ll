@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %_ZN2v88internal13Li
 
 bb.f:                                             ; preds = %.lr.ph, %bb.aa
   %i.y = phi i32 [ %i.w, %.lr.ph ], [ %storemerge, %bb.aa ] ; 5 uses
-  %.056 = phi i1 [ false, %.lr.ph ], [ %.3, %bb.aa ] ; 2 uses
+  %.056 = phi i1 [ false, %.lr.ph ], [ %.3, %bb.aa ] ; 3 uses
   switch i32 %i.y, label %bb.t [
     i32 -1, label %_ZN7unibrow16IsLineTerminatorEj.exit6.thread
     i32 8232, label %_ZN7unibrow16IsLineTerminatorEj.exit6.thread
@@ -414,7 +414,7 @@ _ZN2v88internal7Scanner7AdvanceILb0EEEvv.exit20:  ; preds = %bb.s, %_ZN2v88inter
 
 bb.t:                                             ; preds = %bb.f
   %i.dj = icmp ne i32 %i.y, 93
-  %spec.select = select i1 %i.dj, i1 %.056, i1 false ; 3 uses
+  %spec.select = select i1 %i.dj, i1 %.056, i1 false ; 2 uses
   %i.dk = load ptr, ptr %i.a, align 8             ; 2 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 8 ; 4 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dk, i64 28
@@ -476,7 +476,7 @@ bb.x:                                             ; preds = %bb.u
 
 bb.y:                                             ; preds = %.thread, %bb.x, %bb.t
   %i.ej = phi ptr [ %i.dq, %.thread ], [ %i.dl, %bb.x ], [ %i.dl, %bb.t ]
-  %spec.select38 = phi i1 [ true, %.thread ], [ %spec.select, %bb.x ], [ %spec.select, %bb.t ]
+  %spec.select38 = phi i1 [ true, %.thread ], [ %.056, %bb.x ], [ %spec.select, %bb.t ]
   tail call void @_ZN2v88internal13LiteralBuffer14AddTwoByteCharEj(ptr noundef nonnull align 8 dereferenceable(24) %i.ej, i32 noundef %i.y) #15
   br label %_ZN2v88internal7Scanner21AddLiteralCharAdvanceEv.exit
 

@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.f
   %.0516 = phi i32 [ %i.ae, %bb.f ], [ %.04913, %.lr.ph.preheader ] ; 2 uses
-  %.0525 = phi i32 [ %4, %bb.f ], [ %.0.val, %.lr.ph.preheader ] ; 5 uses
+  %.0525 = phi i32 [ %3, %bb.f ], [ %.0.val, %.lr.ph.preheader ] ; 5 uses
   %i.p = load i32, ptr @hf_opa_BufferControlTable, align 4
   %i.q = tail call ptr @proto_tree_add_item(ptr noundef nonnull %0, i32 noundef %i.p, ptr noundef %1, i32 noundef %.0525, i32 noundef 132, i32 noundef 0) ; 2 uses
   tail call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.q, ptr noundef @.str.2361, i32 noundef %.0516)
@@ -236,9 +236,9 @@ bb.e:                                             ; preds = %.lr.ph, %bb.e
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = add nuw nsw i32 %.0516, 1               ; 2 uses
-  %3 = icmp samesign ult i32 %i.ae, %i.o
-  %4 = add i32 %.14, 8
-  br i1 %3, label %.lr.ph, label %.loopexit, !llvm.loop !46
+  %3 = add i32 %.14, 8
+  %4 = icmp samesign ult i32 %i.ae, %i.o
+  br i1 %4, label %.lr.ph, label %.loopexit, !llvm.loop !46
 
 .loopexit:                                        ; preds = %bb.f, %bb.d, %bb.a, %bb.b, %bb.b
   %.053 = phi i32 [ %.0.val, %bb.a ], [ %.0.val, %bb.b ], [ %.0.val, %bb.b ], [ %.0.val, %bb.d ], [ %.1, %bb.f ]

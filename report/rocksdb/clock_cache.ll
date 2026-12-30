@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %.preheader
   br i1 %i.dx, label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142, label %.lr.ph.i140
 
 bb.v:                                             ; preds = %.preheader
-  %i.dy = lshr i64 %i.cs, 8                       ; 5 uses
+  %i.dy = lshr i64 %i.cs, 8                       ; 9 uses
   %i.dz = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %i.dy
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 24
   %i.eb = load i64, ptr %i.ea, align 8, !tbaa !47
@@ -222,8 +222,8 @@ bb.v:                                             ; preds = %.preheader
   %i.eh = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %.sroa.speculated184
   %i.ei = getelementptr inbounds nuw i8, ptr %i.eh, i64 56
   store atomic i64 %i.eg, ptr %i.ei release, align 8
-  %spec.select304 = select i1 %i.cp, i64 %i.dy, i64 %.6247369 ; 3 uses
-  %spec.select305 = select i1 %i.cp, i64 %.6240370, i64 %i.dy ; 3 uses
+  %spec.select304 = select i1 %i.cp, i64 %i.dy, i64 %.6247369
+  %spec.select305 = select i1 %i.cp, i64 %.6240370, i64 %i.dy
   %.sroa.speculated166 = select i1 %i.cp, i64 %.6240370, i64 %.6247369
   %i.ej = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %.sroa.speculated166
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ej, i64 56
@@ -262,8 +262,8 @@ bb.v:                                             ; preds = %.preheader
   br i1 %.not143, label %.cont, label %.split364.us
 
 .split364.us:                                     ; preds = %.lr.ph, %.lr.ph.us
-  %spec.select307 = phi i64 [ -1, %.lr.ph.us ], [ %spec.select305, %.lr.ph ]
-  %spec.select306 = phi i64 [ %spec.select304, %.lr.ph.us ], [ -1, %.lr.ph ]
+  %spec.select307 = phi i64 [ -1, %.lr.ph.us ], [ %i.dy, %.lr.ph ]
+  %spec.select306 = phi i64 [ %i.dy, %.lr.ph.us ], [ -1, %.lr.ph ]
   %.us-phi367 = phi ptr [ %i.eq, %.lr.ph.us ], [ %i.fa, %.lr.ph ]
   store atomic i64 %i.cs, ptr %.us-phi367 release, align 8
   br label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit144
@@ -278,8 +278,8 @@ bb.v:                                             ; preds = %.preheader
   br i1 %i.fg, label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit144, label %.lr.ph
 
 _ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit144: ; preds = %.cont, %.cont.us, %.split364.us, %.cont179
-  %.13254 = phi i64 [ %spec.select304, %.cont179 ], [ %spec.select306, %.split364.us ], [ %spec.select304, %.cont.us ], [ %i.fc, %.cont ]
-  %.13 = phi i64 [ %spec.select305, %.cont179 ], [ %spec.select307, %.split364.us ], [ %i.es, %.cont.us ], [ %spec.select305, %.cont ]
+  %.13254 = phi i64 [ %spec.select304, %.cont179 ], [ %spec.select306, %.split364.us ], [ %i.dy, %.cont.us ], [ %i.fc, %.cont ]
+  %.13 = phi i64 [ %spec.select305, %.cont179 ], [ %spec.select307, %.split364.us ], [ %i.es, %.cont.us ], [ %i.dy, %.cont ]
   %i.fh = sub nuw nsw i32 1, %.4372
   br label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142
 

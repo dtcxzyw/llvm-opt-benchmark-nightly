@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %.lr.ph, %_ZN20b3Ali
 
 bb.c:                                             ; preds = %bb.b
   %.not30 = icmp eq i32 %i.k, 0
-  %i.x = shl nsw i32 %i.k, 1
-  %i.y = select i1 %.not30, i32 1, i32 %i.x       ; 6 uses
+  %i.x = shl nsw i32 %i.k, 1                      ; 3 uses
+  %i.y = select i1 %.not30, i32 1, i32 %i.x       ; 4 uses
   %i.z = icmp slt i32 %i.k, %i.y
   br i1 %i.z, label %bb.d, label %_ZN20b3AlignedObjectArrayI9b3Vector3E10deallocateEv.exit
 
@@ -282,7 +282,7 @@ _ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread.loopexit.unr-lcss
   br label %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread
 
 _ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread: ; preds = %.epil.preheader, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread.loopexit.unr-lcssa, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit
-  %.068 = phi i32 [ %.0, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit ], [ %i.y, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread.loopexit.unr-lcssa ], [ %i.y, %.epil.preheader ]
+  %.068 = phi i32 [ %.0, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit ], [ %i.x, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread.loopexit.unr-lcssa ], [ %i.x, %.epil.preheader ]
   %.0101367 = phi ptr [ %.01013, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit ], [ %i.ac, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread.loopexit.unr-lcssa ], [ %i.ac, %.epil.preheader ]
   %i.an = phi i32 [ %i.ak, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit ], [ %i.k, %_ZNK20b3AlignedObjectArrayI9b3Vector3E4copyEiiPS0_.exit.thread.loopexit.unr-lcssa ], [ %i.k, %.epil.preheader ] ; 2 uses
   invoke void @_Z21b3AlignedFreeInternalPv(ptr noundef nonnull %i.m)

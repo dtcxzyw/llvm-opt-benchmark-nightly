@@ -205,7 +205,7 @@ alloc_indirect_packed.exit:                       ; preds = %bb.c, %alloc_indire
 
 .lr.ph.us:                                        ; preds = %.lr.ph165.split.us
   %i.at = icmp samesign ult i64 %indvars.iv198, %i.aq ; 3 uses
-  %i.au = select i1 %i.at, i16 0, i16 2           ; 4 uses
+  %i.au = select i1 %i.at, i16 0, i16 2           ; 2 uses
   %i.av = load i8, ptr %i.an, align 8, !range !23, !noundef !24
   %i.aw = trunc nuw i8 %i.av to i1
   br i1 %i.aw, label %vring_mapping_error.exit.thread.i.us.us.us, label %.lr.ph.split.us.split.us169, !prof !21
@@ -223,7 +223,7 @@ vring_mapping_error.exit.thread.i.us.us170.us:    ; preds = %.lr.ph.split.us.spl
   %i.bb = zext i32 %.1108156.us.us172.us to i64
   %i.bc = getelementptr [16 x i8], ptr %i.h, i64 %i.bb ; 3 uses
   %i.bd = getelementptr i8, ptr %i.bc, i64 14
-  store i16 %i.au, ptr %i.bd, align 2
+  store i16 0, ptr %i.bd, align 2
   store i64 %i.ay, ptr %i.bc, align 8
   %i.be = getelementptr i8, ptr %i.bc, i64 8
   store i32 %i.ba, ptr %i.be, align 8
@@ -260,7 +260,7 @@ vring_mapping_error.exit.thread.i.us.us170:       ; preds = %.lr.ph.split.us.spl
   %i.bp = zext i32 %.1108156.us.us172 to i64
   %i.bq = getelementptr [16 x i8], ptr %i.h, i64 %i.bp ; 3 uses
   %i.br = getelementptr i8, ptr %i.bq, i64 14
-  store i16 %i.au, ptr %i.br, align 2
+  store i16 2, ptr %i.br, align 2
   store i64 %i.bm, ptr %i.bq, align 8
   %i.bs = getelementptr i8, ptr %i.bq, i64 8
   store i32 %i.bo, ptr %i.bs, align 8

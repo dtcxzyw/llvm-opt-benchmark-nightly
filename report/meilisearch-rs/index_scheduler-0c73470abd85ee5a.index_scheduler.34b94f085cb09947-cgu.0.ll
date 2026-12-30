@@ -206,8 +206,8 @@ bb.d:                                             ; preds = %bb.c
   %i.ab = add i64 %.sroa.8.0, 1                   ; 2 uses
   store i64 %.sroa.8.0, ptr %i.g, align 8
   %i.ac = icmp samesign ult i64 %.sroa.8.0, 2147483647
-  %i.ad = trunc nuw nsw i64 %.sroa.8.0 to i32
-  %.sroa.5.0 = select i1 %i.ac, i32 %i.ad, i32 undef ; 2 uses
+  %i.ad = trunc nuw nsw i64 %.sroa.8.0 to i32     ; 2 uses
+  %.sroa.5.0 = select i1 %i.ac, i32 %i.ad, i32 undef
   %exitcond.not = icmp eq i64 %.sroa.8.0, 2147483647
   br i1 %exitcond.not, label %bb.g, label %bb.h
 
@@ -236,7 +236,7 @@ bb.h:                                             ; preds = %bb.d
 bb.i:                                             ; preds = %bb.h
   store i32 2, ptr %0, align 8
   %.sroa.2129.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.sroa.5.0, ptr %.sroa.2129.0..sroa_idx, align 4
+  store i32 %i.ad, ptr %.sroa.2129.0..sroa_idx, align 4
   %.sroa.3130.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.aa, ptr %.sroa.3130.0..sroa_idx, align 8
   br label %bb.f
@@ -639,8 +639,8 @@ _ZN4core4iter8adapters5chain17and_then_or_clear17hf1ed231ec566b9e6E.exit.i.i.i: 
   %i.ag = add i64 %.sroa.11.0, 1                  ; 2 uses
   store i64 %.sroa.11.0, ptr %i.g, align 8
   %i.ah = icmp samesign ult i64 %.sroa.11.0, 2147483647
-  %i.ai = trunc nuw nsw i64 %.sroa.11.0 to i32
-  %.sroa.5.0 = select i1 %i.ah, i32 %i.ai, i32 undef ; 2 uses
+  %i.ai = trunc nuw nsw i64 %.sroa.11.0 to i32    ; 2 uses
+  %.sroa.5.0 = select i1 %i.ah, i32 %i.ai, i32 undef
   %exitcond.not = icmp eq i64 %.sroa.11.0, 2147483647
   br i1 %exitcond.not, label %bb.i, label %bb.j
 
@@ -671,7 +671,7 @@ bb.j:                                             ; preds = %_ZN4core4iter8adapt
 bb.k:                                             ; preds = %bb.j
   store i32 2, ptr %0, align 8
   %.sroa.2129.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.sroa.5.0, ptr %.sroa.2129.0..sroa_idx, align 4
+  store i32 %i.ai, ptr %.sroa.2129.0..sroa_idx, align 4
   %.sroa.3130.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.val1, ptr %.sroa.3130.0..sroa_idx, align 8
   br label %bb.h

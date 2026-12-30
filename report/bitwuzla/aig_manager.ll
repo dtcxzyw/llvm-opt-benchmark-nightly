@@ -204,7 +204,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae, %bb.
   br label %.thread392
 
 bb.ah:                                            ; preds = %bb.ac
-  %or.cond14 = select i1 %i.cx, i1 %i.cv, i1 false ; 4 uses
+  %or.cond14 = select i1 %i.cx, i1 %i.cv, i1 false ; 3 uses
   br i1 %or.cond14, label %bb.ai, label %bb.ak
 
 bb.ai:                                            ; preds = %bb.ah
@@ -218,7 +218,7 @@ bb.aj:                                            ; preds = %bb.ai
   br label %.thread392
 
 bb.ak:                                            ; preds = %bb.ai, %bb.ah
-  %or.cond16 = select i1 %i.cy, i1 %i.cw, i1 false ; 4 uses
+  %or.cond16 = select i1 %i.cy, i1 %i.cw, i1 false ; 3 uses
   br i1 %or.cond16, label %bb.al, label %bb.an
 
 bb.al:                                            ; preds = %bb.ak
@@ -259,7 +259,7 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ap, %bb.
   br label %.thread392
 
 .thread376:                                       ; preds = %bb.af, %bb.aq
-  %or.cond14361365374.ph = phi i1 [ %or.cond14, %bb.aq ], [ %i.cx, %bb.af ]
+  %or.cond14361365374.ph = phi i1 [ true, %bb.aq ], [ %i.cx, %bb.af ]
   %or.cond16366373.ph = phi i1 [ %or.cond16, %bb.aq ], [ %i.cy, %bb.af ]
   %or.cond23375.ph = xor i1 %or.cond12, true
   %or.cond26.not380 = and i1 %i.cy, %.not
@@ -295,7 +295,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.au, %bb.
 
 bb.ax:                                            ; preds = %.thread376, %bb.av, %bb.as
   %or.cond30386 = phi i1 [ %or.cond30382, %.thread376 ], [ true, %bb.av ], [ false, %bb.as ]
-  %or.cond16366373385 = phi i1 [ %or.cond16366373.ph, %.thread376 ], [ %or.cond16, %bb.av ], [ %or.cond16, %bb.as ]
+  %or.cond16366373385 = phi i1 [ %or.cond16366373.ph, %.thread376 ], [ true, %bb.av ], [ %or.cond16, %bb.as ]
   %or.cond14361365374384 = phi i1 [ %or.cond14361365374.ph, %.thread376 ], [ %or.cond14, %bb.av ], [ %or.cond14, %bb.as ]
   %or.cond23375383 = phi i1 [ %or.cond23375.ph, %.thread376 ], [ false, %bb.av ], [ false, %bb.as ]
   br i1 %or.cond3, label %bb.ay, label %bb.ba

@@ -204,7 +204,7 @@ sub_0.lr.ph:                                      ; preds = %bb.f
 
 .lr.ph90:                                         ; preds = %.preheader81
   %i.o = getelementptr inbounds nuw i8, ptr %calloc, i64 8
-  %i.p = getelementptr inbounds nuw i8, ptr %i.bd, i64 8
+  %i.p = getelementptr nuw i8, ptr %i.bd, i64 8
   br label %shift_grp_stack.exit
 
 sub_0:                                            ; preds = %sub_0.lr.ph, %pop_grp_stack.exit

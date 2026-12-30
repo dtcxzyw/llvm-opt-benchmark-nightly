@@ -107,10 +107,10 @@ rtp_handler_iterate.exit:                         ; preds = %bb.d, %bb.c, %bb.b
   %i.g = ptrtoint ptr %.111 to i64                ; 2 uses
   %i.h = getelementptr inbounds nuw [8 x i8], ptr @rtp_dynamic_protocol_handler_list, i64 %i.g
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !15   ; 2 uses
-  %.not.i = icmp eq ptr %.111, inttoptr (i64 53 to ptr)
   %2 = add nuw nsw i64 %i.g, 1
   %3 = inttoptr i64 %2 to ptr
-  br i1 %.not.i, label %bb.e, label %bb.b, !llvm.loop !76
+  %.not = icmp eq ptr %.111, inttoptr (i64 53 to ptr)
+  br i1 %.not, label %bb.e, label %bb.b, !llvm.loop !76
 
 bb.e:                                             ; preds = %rtp_handler_iterate.exit, %bb.d
   %.lcssa = phi ptr [ %i.i, %rtp_handler_iterate.exit ], [ %i.a, %bb.d ]

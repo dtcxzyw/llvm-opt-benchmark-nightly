@@ -204,8 +204,8 @@ bb.ag:                                            ; preds = %.split.us
   %indvars.iv.next324 = add nuw nsw i64 %indvars.iv323, 1 ; 4 uses
   %i.fe = trunc nuw nsw i64 %indvars.iv.next324 to i32
   %i.ff = mul i32 %i.da, %i.fe
-  %i.fg = add i32 %i.ff, %i.ak
-  %i.fh = select i1 %i.fd, i32 %.1.i, i32 %i.fg   ; 2 uses
+  %i.fg = add i32 %i.ff, %i.ak                    ; 2 uses
+  %i.fh = select i1 %i.fd, i32 %.1.i, i32 %i.fg
   call void @_ZN8QPainter4saveEv(ptr noundef align 8 dereferenceable_or_null(8) %1)
   call void @_ZN8QPainter11setClipRectERK5QRectN2Qt13ClipOperationE(ptr noundef align 8 dereferenceable_or_null(8) %1, ptr noundef nonnull align 4 dereferenceable(16) %i.q, i32 noundef 1)
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #14
@@ -254,7 +254,7 @@ _ZN12QPainterPath6lineToEdd.exit221.us:           ; preds = %bb.ak
   br label %bb.am
 
 bb.al:                                            ; preds = %bb.aj
-  %i.fn = sub i32 %i.fh, %i.dq
+  %i.fn = sub i32 %i.fg, %i.dq
   %i.fo = sitofp i32 %i.fn to double
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #14
   store double %i.fo, ptr %7, align 8
@@ -657,8 +657,8 @@ bb.e:                                             ; preds = %.lr.ph, %bb.az
   %i.bo = icmp eq i64 %indvars.iv, %i.bk          ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.bp = trunc nuw nsw i64 %indvars.iv.next to i32
-  %i.bq = mul i32 %i.r, %i.bp                     ; 3 uses
-  %i.br = select i1 %i.bo, i32 %.1, i32 %i.bq     ; 5 uses
+  %i.bq = mul i32 %i.r, %i.bp                     ; 4 uses
+  %i.br = select i1 %i.bo, i32 %.1, i32 %i.bq     ; 4 uses
   call void @_ZN8QPainter4saveEv(ptr noundef align 8 dereferenceable_or_null(8) %1)
   call void @_ZN8QPainter11setClipRectERK5QRectN2Qt13ClipOperationE(ptr noundef align 8 dereferenceable_or_null(8) %1, ptr noundef nonnull align 4 dereferenceable(16) %i.s, i32 noundef 1)
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #14
@@ -722,7 +722,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.ca, label %bb.l, label %bb.n
 
 bb.l:                                             ; preds = %bb.k
-  %i.cb = sub i32 %i.br, %i.ad
+  %i.cb = sub i32 %i.bq, %i.ad
   %i.cc = sitofp i32 %i.cb to double
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #14
   store double %i.cc, ptr %7, align 8

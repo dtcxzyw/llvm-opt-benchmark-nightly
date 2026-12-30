@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.preheader149, %.backedge
-  %.3158 = phi ptr [ %.2165, %.preheader149 ], [ %.3.be, %.backedge ] ; 6 uses
+  %.3158 = phi ptr [ %.2165, %.preheader149 ], [ %i.ke, %.backedge ] ; 6 uses
   %.1133157 = phi i32 [ %4, %.preheader149 ], [ %.1133.be187, %.backedge ] ; 5 uses
-  %.3138156 = phi ptr [ %.2137164, %.preheader149 ], [ %.3138.be, %.backedge ] ; 6 uses
+  %.3138156 = phi ptr [ %.2137164, %.preheader149 ], [ %i.kf, %.backedge ] ; 6 uses
   %.3143155 = phi ptr [ %.2142163, %.preheader149 ], [ %i.kg, %.backedge ] ; 11 uses
   %i.gb = getelementptr inbounds nuw i8, ptr %.3143155, i64 8
   %i.gc = load i8, ptr %i.gb, align 1, !tbaa !98
@@ -420,20 +420,20 @@ bb.p:                                             ; preds = %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %i.av) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.au) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.at) #11
-  %9 = icmp ult i32 %.1133157, 4                  ; 2 uses
-  %i.ke = getelementptr inbounds nuw i8, ptr %.3158, i64 16
-  %i.kf = getelementptr inbounds nuw i8, ptr %.3138156, i64 16
+  %i.ke = getelementptr inbounds nuw i8, ptr %.3158, i64 16 ; 2 uses
+  %i.kf = getelementptr inbounds nuw i8, ptr %.3138156, i64 16 ; 2 uses
   %i.kg = getelementptr inbounds nuw i8, ptr %.3143155, i64 10 ; 2 uses
-  %10 = zext nneg i32 %.1133157 to i64            ; 2 uses
-  %11 = getelementptr inbounds nuw [4 x i8], ptr %.3138156, i64 %10
-  %12 = getelementptr inbounds nuw [4 x i8], ptr %.3158, i64 %10
-  %.3138.be = select i1 %9, ptr %11, ptr %i.kf    ; 2 uses
   %.1133.be187 = add i32 %.1133157, -4
-  %.3.be = select i1 %9, ptr %12, ptr %i.ke       ; 2 uses
   %.not146 = icmp ult i32 %.1133157, 5
   br i1 %.not146, label %._crit_edge, label %bb.e
 
 ._crit_edge:                                      ; preds = %.backedge
+  %.not = icmp eq i32 %.1133157, 4                ; 2 uses
+  %9 = zext nneg i32 %.1133157 to i64             ; 2 uses
+  %10 = getelementptr inbounds nuw [4 x i8], ptr %.3158, i64 %9
+  %.3.be = select i1 %.not, ptr %i.ke, ptr %10
+  %11 = getelementptr inbounds nuw [4 x i8], ptr %.3138156, i64 %9
+  %.3138.be = select i1 %.not, ptr %i.kf, ptr %11
   %i.kh = add i32 %.1145162, -2
   %i.ki = getelementptr inbounds [4 x i8], ptr %.3.be, i64 %i.bi
   %i.kj = getelementptr inbounds [4 x i8], ptr %.3138.be, i64 %i.bi

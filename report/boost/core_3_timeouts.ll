@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %.lr.ph20
   %.sroa.2.0.copyload.peel = load i64, ptr %.sroa.2.0..sroa_idx.peel, align 8, !tbaa !500
   %i.br = sub i64 %.sroa.2.0.copyload.peel, %.promoted16 ; 2 uses
   %i.bs = icmp ult i64 %1, %i.br                  ; 2 uses
-  %i.bt = add i64 %1, %.promoted16
+  %i.bt = add i64 %.promoted16, %1
   %storemerge22.peel = select i1 %i.bs, i64 %i.bt, i64 0
   store i64 %storemerge22.peel, ptr %i.bq, align 8, !tbaa !1892
   br i1 %i.bs, label %_ZN5boost5beast14buffers_suffixINS_4asio12const_bufferEE7consumeEm.exit, label %bb.s
@@ -238,8 +238,8 @@ bb.u:                                             ; preds = %bb.t
   %.not23 = icmp eq i64 %i.by, 0
   br i1 %.not23, label %_ZN5boost5beast14buffers_suffixINS_4asio12const_bufferEE7consumeEm.exit, label %.peel.next, !llvm.loop !6128
 
-_ZN5boost5beast14buffers_suffixINS_4asio12const_bufferEE7consumeEm.exit: ; preds = %bb.t, %bb.u, %.peel.next, %bb.q, %.lr.ph20, %bb.r, %bb.s
-  %i.ca = phi ptr [ %.pre75, %bb.q ], [ %.pre75, %.lr.ph20 ], [ %i.bv, %bb.s ], [ %.pre75, %bb.r ], [ %i.bw, %.peel.next ], [ %i.bz, %bb.u ], [ %i.bw, %bb.t ] ; 4 uses
+_ZN5boost5beast14buffers_suffixINS_4asio12const_bufferEE7consumeEm.exit: ; preds = %bb.t, %bb.u, %.peel.next, %bb.q, %bb.s, %bb.r, %.lr.ph20
+  %i.ca = phi ptr [ %.pre75, %bb.q ], [ %.pre75, %.lr.ph20 ], [ %i.bv, %bb.s ], [ %.pre75, %bb.r ], [ %i.bw, %bb.t ], [ %i.bz, %bb.u ], [ %i.bw, %.peel.next ] ; 4 uses
   %.not6 = icmp eq ptr %i.ca, %i.bp
   br i1 %.not6, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS_4asio12const_bufferEEEvEEmRKT_.exit.thread, label %.lr.ph24
 

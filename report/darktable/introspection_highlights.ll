@@ -205,8 +205,7 @@ bb.a:
   %i.bx = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.bw ; 11 uses
   %i.by = icmp samesign ult i64 %indvars.iv, 2    ; 2 uses
   %.not = icmp sgt i64 %indvars.iv, %i.z
-  %.fr = freeze i1 %.not                          ; 2 uses
-  %or.cond2 = or i1 %i.by, %.fr                   ; 2 uses
+  %.fr = freeze i1 %.not                          ; 3 uses
   %i.bz = trunc i64 %indvars.iv to i32
   %i.ca = add i32 %i.bz, 600                      ; 2 uses
   %i.cb = urem i32 %i.ca, 6
@@ -232,6 +231,7 @@ bb.a:
   br label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph
+  %or.cond2 = or i1 %i.by, %.fr
   br i1 %or.cond2, label %iter.check, label %iter.check316
 
 iter.check316:                                    ; preds = %.lr.ph.split.us
@@ -566,7 +566,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %.014820 = phi ptr [ %i.xr, %bb.i ], [ %i.bv, %.lr.ph.split.preheader ] ; 4 uses
   %i.hs = shl nsw i32 %.014522, 1
   %i.ht = and i32 %i.hs, 6                        ; 2 uses
-  br i1 %or.cond2, label %bb.c, label %bb.b
+  br i1 %.fr, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph.split
   %i.hu = getelementptr inbounds [4 x i8], ptr %.014721, i64 %i.q

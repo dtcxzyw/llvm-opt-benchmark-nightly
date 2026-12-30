@@ -202,7 +202,7 @@ _ZN5folly6detail17distributed_mutex4waitINS1_6WaiterISt6atomicEEEEbPT_jRS7_Rj.ex
 
 _ZN5folly6detail17distributed_mutex4waitINS1_6WaiterISt6atomicEEEEbPT_jRS7_Rj.exit.i: ; preds = %bb.e
   %.not.i142 = icmp eq i32 %.016.i, 8             ; 2 uses
-  %i.bn = select i1 %.not.i142, i64 9, i64 1      ; 2 uses
+  %i.bn = select i1 %.not.i142, i64 9, i64 1
   %i.bo = call noundef i64 @llvm.x86.rdtsc(), !noalias !805 ; 4 uses
   br i1 %.not.i142, label %.split.i, label %.thread.us.i
 
@@ -213,8 +213,8 @@ _ZN5folly6detail17distributed_mutex4waitINS1_6WaiterISt6atomicEEEEbPT_jRS7_Rj.ex
   %.029.us.i = phi i64 [ %i.cb, %bb.o ], [ 0, %_ZN5folly6detail17distributed_mutex4waitINS1_6WaiterISt6atomicEEEEbPT_jRS7_Rj.exit.i ]
   %i.bp = icmp ult i64 %.029.us.i, 40000          ; 2 uses
   %i.bq = shl i64 %.030.us.i, 8
-  %23 = select i1 %i.bp, i64 %i.bq, i64 0
-  %24 = or disjoint i64 %23, %i.bn
+  %23 = or disjoint i64 %i.bq, 1
+  %24 = select i1 %i.bp, i64 %23, i64 1
   %i.br = atomicrmw xchg ptr %i.e, i64 %24 acq_rel, align 8, !noalias !805 ; 2 uses
   %trunc.us.i = trunc i64 %i.br to i8             ; 2 uses
   switch i8 %trunc.us.i, label %bb.i [

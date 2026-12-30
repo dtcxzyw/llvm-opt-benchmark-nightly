@@ -205,6 +205,10 @@ bb.b:                                             ; preds = %bb.a
   %.promoted26.i.i.i.i.i.i = load ptr, ptr %i.k, align 8, !alias.scope !160086 ; 4 uses
   br i1 %.not2.i.i.i.i.i.i.i.i.i, label %.split.us.i.preheader.i.i.i.i.i, label %.split.preheader.i.i.i.i.i.i
 
+.split.preheader.i.i.i.i.i.i:                     ; preds = %bb.b
+  %.promoted25.i.i.i.i.i.i = load ptr, ptr %i.h, align 8, !alias.scope !160086
+  br label %.split.i.i.i.i.i.i
+
 .split.us.i.preheader.i.i.i.i.i:                  ; preds = %bb.b
   %.not.i.i.i.i.us.i.peel.i.i.i.i.i = icmp eq i64 %i.a, -1
   br i1 %.not.i.i.i.i.us.i.peel.i.i.i.i.i, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainINtNtNtBI_7sources4once4OnceINtNtB4_6option6OptionjEEINtNtBG_3map3MapINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjENcNtB1F_4Some0EEECskcxRuJ53GpR_9rustworkx.exit.i.i.i.i.i.i, label %_RINvNtNtNtCslwFuT2d6ECx_4core4iter8adapters5chain17and_then_or_clearINtNtNtB6_7sources4once4OnceINtNtB8_6option6OptionjEEB1w_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECskcxRuJ53GpR_9rustworkx.exit.i.i.i.us.i.peel.i.i.i.i.i
@@ -222,10 +226,6 @@ bb.c:                                             ; preds = %_RINvNtNtNtCslwFuT2
   store ptr %i.m, ptr %i.k, align 8, !alias.scope !160088
   %i.n = trunc nuw i64 %i.a to i1
   br i1 %i.n, label %.loopexit126.i.i.i.i, label %_RINvYINtNtNtNtCslwFuT2d6ECx_4core4iter8adapters3zip3ZipINtNtB8_5chain5ChainINtNtNtBa_7sources4once4OnceINtNtBc_6option6OptionjEEINtNtB8_3map3MapINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjENcNtB1D_4Some0EEB2i_ENtNtNtBa_6traits8iterator8Iterator8try_folduQNCINvNvB3t_8find_map5checkTB1D_jEAjj2_QNCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree12steiner_treeRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB75_5types3any5PyAnyEB70_NtB60_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree12steiner_tree0NtNtB75_3err5PyErrEs0_0E0INtNtNtBc_3ops12control_flow11ControlFlowB4J_EEB8u_.exit.loopexit.loopexit.i.i.i.i.i
-
-.split.preheader.i.i.i.i.i.i:                     ; preds = %bb.b
-  %.promoted25.i.i.i.i.i.i = load ptr, ptr %i.h, align 8, !alias.scope !160086
-  br label %.split.i.i.i.i.i.i
 
 .split.i.i.i.i.i.i:                               ; preds = %bb.f, %.split.preheader.i.i.i.i.i.i
   %i.o = phi ptr [ %i.v, %bb.f ], [ %.promoted26.i.i.i.i.i.i, %.split.preheader.i.i.i.i.i.i ] ; 3 uses
@@ -525,6 +525,10 @@ bb.r:                                             ; preds = %_RINvNtCslwFuT2d6EC
   %.promoted26.i.i30.i.i.i.i = load ptr, ptr %i.cd, align 8, !alias.scope !160136 ; 4 uses
   br i1 %.not2.i.i.i.i.i29.i.i.i.i, label %.split.us.i.preheader.i48.i.i.i.i, label %.split.preheader.i.i31.i.i.i.i
 
+.split.preheader.i.i31.i.i.i.i:                   ; preds = %bb.r
+  %.promoted25.i.i32.i.i.i.i = load ptr, ptr %i.ca, align 8, !alias.scope !160136
+  br label %.split.i.i33.i.i.i.i
+
 .split.us.i.preheader.i48.i.i.i.i:                ; preds = %bb.r
   %.not.i.i.i.i.us.i.peel.i49.i.i.i.i = icmp eq i64 %i.bt, -1
   br i1 %.not.i.i.i.i.us.i.peel.i49.i.i.i.i, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainINtNtNtBI_7sources4once4OnceINtNtB4_6option6OptionjEEINtNtBG_3map3MapINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjENcNtB1F_4Some0EEECskcxRuJ53GpR_9rustworkx.exit.i.i62.i.i.i.i, label %_RINvNtNtNtCslwFuT2d6ECx_4core4iter8adapters5chain17and_then_or_clearINtNtNtB6_7sources4once4OnceINtNtB8_6option6OptionjEEB1w_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECskcxRuJ53GpR_9rustworkx.exit.i.i.i.us.i.peel.i50.i.i.i.i
@@ -542,10 +546,6 @@ bb.s:                                             ; preds = %_RINvNtNtNtCslwFuT2
   store ptr %i.cf, ptr %i.cd, align 8, !alias.scope !160138
   %i.cg = trunc nuw i64 %i.bt to i1
   br i1 %i.cg, label %.loopexit126.i.i.i.i, label %_RINvYINtNtNtNtCslwFuT2d6ECx_4core4iter8adapters3zip3ZipINtNtB8_5chain5ChainINtNtNtBa_7sources4once4OnceINtNtBc_6option6OptionjEEINtNtB8_3map3MapINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjENcNtB1D_4Some0EEB2i_ENtNtNtBa_6traits8iterator8Iterator8try_folduQNCINvNvB3t_8find_map5checkTB1D_jEAjj2_QNCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree12steiner_treeRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB75_5types3any5PyAnyEB70_NtB60_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree12steiner_tree0NtNtB75_3err5PyErrEs0_0E0INtNtNtBc_3ops12control_flow11ControlFlowB4J_EEB8u_.exit.loopexit.loopexit.i54.i.i.i.i
-
-.split.preheader.i.i31.i.i.i.i:                   ; preds = %bb.r
-  %.promoted25.i.i32.i.i.i.i = load ptr, ptr %i.ca, align 8, !alias.scope !160136
-  br label %.split.i.i33.i.i.i.i
 
 .split.i.i33.i.i.i.i:                             ; preds = %bb.v, %.split.preheader.i.i31.i.i.i.i
   %i.ch = phi ptr [ %i.co, %bb.v ], [ %.promoted26.i.i30.i.i.i.i, %.split.preheader.i.i31.i.i.i.i ] ; 3 uses

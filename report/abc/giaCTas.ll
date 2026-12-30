@@ -204,7 +204,6 @@ bb.s:                                             ; preds = %bb.r
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.by = load ptr, ptr %i.bx, align 8, !tbaa !33
   %i.bz = sext i32 %.val74 to i64
-  %wide.trip.count = sext i32 %i.aj to i64
   br label %bb.t
 
 bb.t:                                             ; preds = %.lr.ph86, %bb.u
@@ -219,7 +218,8 @@ bb.u:                                             ; preds = %bb.t
   %i.cc = icmp ult ptr %.01012, %i.cb
   %.189 = select i1 %i.cc, ptr %i.cb, ptr %.01012 ; 2 uses
   %indvars.iv.next90 = add nsw i64 %indvars.iv87, 1 ; 2 uses
-  %exitcond.not91 = icmp eq i64 %indvars.iv.next90, %wide.trip.count
+  %lftr.wideiv91 = trunc i64 %indvars.iv.next90 to i32
+  %exitcond.not91 = icmp eq i32 %i.aj, %lftr.wideiv91
   br i1 %exitcond.not91, label %Tas_ManFindActive.exit, label %bb.t, !llvm.loop !137
 
 bb.v:                                             ; preds = %bb.r

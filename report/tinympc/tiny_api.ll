@@ -205,11 +205,11 @@ bb.c:                                             ; preds = %bb.a
   %i.aj = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.ak = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.al = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %.not.i.i89230 = icmp eq ptr %2, null
   %i.am = shl i64 %.sroa.speculated193, 3
   %i.an = mul i64 %.sroa.speculated188, -8
   %i.ao = shl i64 %.sroa.speculated188, 3
   %smin = tail call i64 @llvm.smin.i64(i64 %i.o, i64 %6)
-  %.not.i.i89232 = icmp eq ptr %2, null
   br label %_ZN5Eigen9DenseBaseINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_11OuterStrideILin1EEEEEE5blockIllEENS7_13FixedBlockXprIXsr8internal15get_fixed_valueIT_EE5valueEXsr8internal15get_fixed_valueIT0_EE5valueEE4TypeEllSA_SB_.exit
 
 _ZN5Eigen9DenseBaseINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_11OuterStrideILin1EEEEEE5blockIllEENS7_13FixedBlockXprIXsr8internal15get_fixed_valueIT_EE5valueEXsr8internal15get_fixed_valueIT0_EE5valueEE4TypeEllSA_SB_.exit: ; preds = %bb.c, %_ZN5Eigen7NoAliasINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_11OuterStrideILin1EEEEENS_10MatrixBaseEEmIINS_7ProductIS6_S6_Li0EEEEERS6_RKNS7_IT_EE.exit
@@ -310,7 +310,7 @@ _ZN5Eigen9DenseBaseINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_11Outer
 .lr.ph216:                                        ; preds = %_ZN5Eigen9DenseBaseINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_11OuterStrideILin1EEEEEE5blockIllEENS7_13FixedBlockXprIXsr8internal15get_fixed_valueIT_EE5valueEXsr8internal15get_fixed_valueIT0_EE5valueEE4TypeEllSA_SB_.exit
   %i.cx = icmp eq i64 %storemerge220, 0
   %i.cy = trunc i64 %storemerge220 to i32         ; 3 uses
-  %.not.i.i89 = or i1 %i.cx, %.not.i.i89232       ; 2 uses
+  %.not.i.i89 = or i1 %i.cx, %.not.i.i89230       ; 2 uses
   %i.cz = icmp sgt i64 %storemerge220, 0
   br i1 %i.cz, label %.lr.ph.i.preheader.us.preheader, label %_ZN5Eigen9DenseBaseINS_5BlockINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_11OuterStrideILin1EEEEELi1ELin1ELb0EEEE4swapIS8_EEvRKNS0_IT_EE.exit.preheader
 

@@ -202,9 +202,9 @@ bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s,
   %.0127.prol = phi ptr [ %.4131.prol, %bb.y ], [ %6, %.preheader151.split.split.preheader ] ; 3 uses
   %.0124.prol = phi i64 [ %i.cn, %bb.y ], [ %i.a, %.preheader151.split.split.preheader ]
   %prol.iter = phi i64 [ %prol.iter.next, %bb.y ], [ 0, %.preheader151.split.split.preheader ]
-  %.not.prol = icmp sgt i64 %4, %.0134.prol
   %gep.prol = getelementptr [8 x i8], ptr %invariant.gep, i64 %.0134.prol ; 2 uses
-  br i1 %.not.prol, label %bb.y, label %bb.w
+  %7 = icmp sgt i64 %4, %.0134.prol
+  br i1 %7, label %bb.y, label %bb.w
 
 bb.w:                                             ; preds = %.preheader151.split.split.prol
   %i.ch = icmp slt i64 %4, %.0134.prol
@@ -249,9 +249,9 @@ bb.y:                                             ; preds = %.sink.split.prol, %
   %.0134 = phi i64 [ %i.do, %bb.ah ], [ %.0134.unr, %.preheader151.split.split.prol.loopexit ] ; 7 uses
   %.0127 = phi ptr [ %.4131.3, %bb.ah ], [ %.0127.unr, %.preheader151.split.split.prol.loopexit ] ; 9 uses
   %.0124 = phi i64 [ %i.dp, %bb.ah ], [ %.0124.unr, %.preheader151.split.split.prol.loopexit ] ; 2 uses
-  %.not = icmp sgt i64 %4, %.0134
   %gep = getelementptr [8 x i8], ptr %invariant.gep, i64 %.0134 ; 2 uses
-  br i1 %.not, label %.preheader151.split.split.1, label %bb.z
+  %8 = icmp sgt i64 %4, %.0134
+  br i1 %8, label %.preheader151.split.split.1, label %bb.z
 
 bb.z:                                             ; preds = %.preheader151.split.split
   %i.cr = icmp slt i64 %4, %.0134
@@ -273,9 +273,9 @@ bb.aa:                                            ; preds = %bb.z
 .preheader151.split.split.1:                      ; preds = %.sink.split, %.preheader151.split.split
   %.4131 = getelementptr inbounds nuw i8, ptr %.0127, i64 16
   %i.cw = add nsw i64 %.0134, 2                   ; 3 uses
-  %.not.1 = icmp sgt i64 %4, %i.cw
   %gep.1 = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.cw ; 2 uses
-  br i1 %.not.1, label %.preheader151.split.split.2, label %bb.ab
+  %9 = icmp sgt i64 %4, %i.cw
+  br i1 %9, label %.preheader151.split.split.2, label %bb.ab
 
 bb.ab:                                            ; preds = %.preheader151.split.split.1
   %i.cx = icmp slt i64 %4, %i.cw
@@ -297,9 +297,9 @@ bb.ac:                                            ; preds = %bb.ab
 .preheader151.split.split.2:                      ; preds = %.sink.split.1, %.preheader151.split.split.1
   %.4131.1 = getelementptr inbounds nuw i8, ptr %.0127, i64 32
   %i.dc = add nsw i64 %.0134, 4                   ; 3 uses
-  %.not.2 = icmp sgt i64 %4, %i.dc
   %gep.2 = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.dc ; 2 uses
-  br i1 %.not.2, label %.preheader151.split.split.3, label %bb.ad
+  %10 = icmp sgt i64 %4, %i.dc
+  br i1 %10, label %.preheader151.split.split.3, label %bb.ad
 
 bb.ad:                                            ; preds = %.preheader151.split.split.2
   %i.dd = icmp slt i64 %4, %i.dc
@@ -321,9 +321,9 @@ bb.ae:                                            ; preds = %bb.ad
 .preheader151.split.split.3:                      ; preds = %.sink.split.2, %.preheader151.split.split.2
   %.4131.2 = getelementptr inbounds nuw i8, ptr %.0127, i64 48
   %i.di = add nsw i64 %.0134, 6                   ; 3 uses
-  %.not.3 = icmp sgt i64 %4, %i.di
   %gep.3 = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.di ; 2 uses
-  br i1 %.not.3, label %bb.ah, label %bb.af
+  %11 = icmp sgt i64 %4, %i.di
+  br i1 %11, label %bb.ah, label %bb.af
 
 bb.af:                                            ; preds = %.preheader151.split.split.3
   %i.dj = icmp slt i64 %4, %i.di

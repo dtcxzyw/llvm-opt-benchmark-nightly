@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.d
 .preheader:                                       ; preds = %bb.e, %.preheader
   %.sroa.5.0264 = phi i8 [ %i.br, %.preheader ], [ -128, %bb.e ] ; 3 uses
   %i.bq = icmp eq i8 %.sroa.5.0264, -1
-  %i.br = add nuw i8 %.sroa.5.0264, 1
+  %i.br = add nuw nsw i8 %.sroa.5.0264, 1
   call void @_ZN14regex_automata4util8alphabet7ByteSet3add17ha327b483db45c86cE(ptr noalias noundef nonnull align 16 dereferenceable(32) %i.bf, i8 noundef %.sroa.5.0264)
   br i1 %i.bq, label %.loopexit247, label %.preheader
 
