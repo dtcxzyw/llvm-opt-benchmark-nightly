@@ -149,7 +149,7 @@ bb.d:                                             ; preds = %bb.c
   tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.20, ptr noundef %1, ptr noundef %i.b) #8
   br label %trace_migration_set_outgoing_channel.exit
 
-trace_migration_set_outgoing_channel.exit:        ; preds = %bb.a, %bb.b, %bb.c, %bb.d
+trace_migration_set_outgoing_channel.exit:        ; preds = %bb.a, %bb.b, %bb.d, %bb.c
   %i.g = tail call zeroext i1 @migrate_channel_requires_tls_upgrade(ptr noundef %1) #8
   br i1 %i.g, label %bb.e, label %bb.h
 
@@ -331,7 +331,7 @@ bb.d:                                             ; preds = %bb.c
   tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.15, ptr noundef %0, ptr noundef %i.d) #8
   br label %trace_migration_set_incoming_channel.exit
 
-trace_migration_set_incoming_channel.exit:        ; preds = %bb.a, %bb.b, %bb.c, %bb.d
+trace_migration_set_incoming_channel.exit:        ; preds = %bb.a, %bb.b, %bb.d, %bb.c
   %i.i = tail call zeroext i1 @migrate_channel_requires_tls_upgrade(ptr noundef %0) #8
   br i1 %i.i, label %bb.e, label %bb.f
 
@@ -356,7 +356,7 @@ bb.h:                                             ; preds = %bb.g
   %i.m = tail call zeroext i1 @multifd_recv_all_channels_created() #8
   br i1 %i.m, label %migration_has_main_and_multifd_channels.exit.i, label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.f
+bb.i:                                             ; preds = %bb.f, %bb.h
   %i.n = tail call zeroext i1 @qio_channel_has_feature(ptr noundef %0, i32 noundef 4) #8
   br i1 %i.n, label %bb.j, label %bb.q
 
@@ -448,7 +448,7 @@ bb.y:                                             ; preds = %bb.x
   %i.ac = load i32, ptr %i.ab, align 8
   call void @migrate_set_state(ptr noundef nonnull %i.ab, i32 noundef %i.ac, i32 noundef 12) #8
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 980
-  %i.ae = load i8, ptr %i.ad, align 4, !range !9, !noundef !8
+  %i.ae = load i8, ptr %i.ad, align 4, !range !8, !noundef !9
   %i.af = trunc nuw i8 %i.ae to i1
   br i1 %i.af, label %bb.z, label %bb.aa
 
@@ -658,7 +658,7 @@ glib_autoptr_cleanup_MigrationAddress.exit.thread: ; preds = %bb.k, %bb.e, %g_st
   tail call void @qapi_free_MigrationAddress(ptr noundef nonnull %i.b) #8
   br label %glib_autoptr_cleanup_MigrationAddress.exit
 
-glib_autoptr_cleanup_MigrationAddress.exit:       ; preds = %.critedge, %.critedge.thread
+glib_autoptr_cleanup_MigrationAddress.exit:       ; preds = %.critedge.thread, %.critedge
   %.not.i.i77 = icmp eq ptr %i.a, null
   br i1 %.not.i.i77, label %glib_autoptr_cleanup_MigrationChannel.exit, label %bb.m
 
@@ -666,8 +666,8 @@ bb.m:                                             ; preds = %glib_autoptr_cleanu
   tail call void @qapi_free_MigrationChannel(ptr noundef nonnull %i.a) #8
   br label %glib_autoptr_cleanup_MigrationChannel.exit
 
-glib_autoptr_cleanup_MigrationChannel.exit:       ; preds = %glib_autoptr_cleanup_MigrationAddress.exit.thread, %glib_autoptr_cleanup_MigrationAddress.exit, %bb.m
-  %.196105 = phi i1 [ true, %glib_autoptr_cleanup_MigrationAddress.exit.thread ], [ false, %glib_autoptr_cleanup_MigrationAddress.exit ], [ false, %bb.m ]
+glib_autoptr_cleanup_MigrationChannel.exit:       ; preds = %glib_autoptr_cleanup_MigrationAddress.exit.thread, %bb.m, %glib_autoptr_cleanup_MigrationAddress.exit
+  %.196105 = phi i1 [ true, %glib_autoptr_cleanup_MigrationAddress.exit.thread ], [ false, %bb.m ], [ false, %glib_autoptr_cleanup_MigrationAddress.exit ]
   ret i1 %.196105
 }
 
@@ -748,7 +748,7 @@ bb.i:                                             ; preds = %bb.g
   br i1 %.not29.i, label %bb.j, label %bb.g, !llvm.loop !10
 
 bb.j:                                             ; preds = %bb.i
-  br i1 %.not.i, label %bb.p, label %bb.k
+  br i1 %.not.i, label %5, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
@@ -771,28 +771,36 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   store ptr %i.s, ptr %3, align 8
   %i.t = call i32 @migrate_mode() #8
   %i.u = icmp eq i32 %i.t, 2
-  br i1 %i.u, label %bb.n, label %bb.p
+  br i1 %i.u, label %bb.n, label %5
 
 bb.n:                                             ; preds = %bb.m
   %i.v = load ptr, ptr %3, align 8
   %.not31.i = icmp eq ptr %i.v, null
-  br i1 %.not31.i, label %bb.o, label %bb.p
+  br i1 %.not31.i, label %bb.o, label %5
 
 bb.o:                                             ; preds = %bb.n
   call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %4, ptr noundef nonnull @.str, i32 noundef 337, ptr noundef nonnull @__func__.migrate_channels_parse, ptr noundef nonnull @.str.23) #8
   br label %migrate_channels_parse.exit
 
-bb.p:                                             ; preds = %bb.n, %bb.m, %bb.j
+5:                                                ; preds = %bb.m, %bb.n, %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
-  %5 = load ptr, ptr %i.a, align 16, !nonnull !8, !noundef !8
-  store ptr %5, ptr %i.c, align 8
-  %6 = call ptr @qapi_clone_visitor_new() #8      ; 2 uses
-  %7 = call zeroext i1 @visit_type_MigrationChannel(ptr noundef %6, ptr noundef null, ptr noundef nonnull %i.c, ptr noundef nonnull @error_abort) #8 ; 0 uses
-  call void @visit_free(ptr noundef %6) #8
-  %.pre37.i = load ptr, ptr %i.c, align 8         ; 2 uses
+  %6 = load ptr, ptr %i.a, align 16               ; 2 uses
+  store ptr %6, ptr %i.c, align 8
+  %.not32 = icmp eq ptr %6, null
+  br i1 %.not32, label %bb.p, label %7
+
+7:                                                ; preds = %5
+  %8 = call ptr @qapi_clone_visitor_new() #8      ; 2 uses
+  %9 = call zeroext i1 @visit_type_MigrationChannel(ptr noundef %8, ptr noundef null, ptr noundef nonnull %i.c, ptr noundef nonnull @error_abort) #8 ; 0 uses
+  call void @visit_free(ptr noundef %8) #8
+  %.pre37 = load ptr, ptr %i.c, align 8
+  br label %bb.p
+
+bb.p:                                             ; preds = %7, %5
+  %10 = phi ptr [ %.pre37, %7 ], [ null, %5 ]     ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
-  store ptr %.pre37.i, ptr %2, align 8
-  %i.w = getelementptr inbounds nuw i8, ptr %.pre37.i, i64 8
+  store ptr %10, ptr %2, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.x = load ptr, ptr %i.w, align 8
   %.not33.i = icmp eq ptr %i.x, null
   br i1 %.not33.i, label %bb.q, label %migrate_channels_parse.exit
@@ -801,7 +809,7 @@ bb.q:                                             ; preds = %bb.p
   call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %4, ptr noundef nonnull @.str, i32 noundef 346, ptr noundef nonnull @__func__.migrate_channels_parse, ptr noundef nonnull @.str.24) #8
   br label %migrate_channels_parse.exit
 
-migrate_channels_parse.exit:                      ; preds = %bb.f, %bb.h, %bb.o, %bb.p, %bb.q
+migrate_channels_parse.exit:                      ; preds = %bb.f, %bb.o, %bb.q, %bb.p, %bb.h
   %.2.i = phi i1 [ false, %bb.h ], [ false, %bb.f ], [ false, %bb.q ], [ false, %bb.o ], [ true, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %bb.s
@@ -870,8 +878,8 @@ attributes #11 = { nounwind allocsize(0) }
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260815081758+83e1178daa12-1~exp1~20260815201912.1788)"}
 !7 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!8 = !{}
-!9 = !{i8 0, i8 2}
+!8 = !{i8 0, i8 2}
+!9 = !{}
 !10 = distinct !{!10, !11}
 !11 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

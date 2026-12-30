@@ -204,7 +204,7 @@ bb.z:                                             ; preds = %bb.x
   %i.eq = getelementptr inbounds nuw i8, ptr %i.em, i64 %i.ep
   br label %BufferGetPage.exit
 
-BufferGetPage.exit:                               ; preds = %bb.y, %bb.z
+BufferGetPage.exit:                               ; preds = %bb.z, %bb.y
   %.0.i.i = phi ptr [ %i.el, %bb.y ], [ %i.eq, %bb.z ] ; 38 uses
   %i.er = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 16
   %i.es = load i16, ptr %i.er, align 8
@@ -412,7 +412,7 @@ bb.am:                                            ; preds = %bb.aj, %bb.ai
   store i16 %.sroa.117.01022, ptr %i.fr, align 2
   br label %bb.an
 
-bb.an:                                            ; preds = %bb.am, %saveNodeLink.exit.i, %bb.ae
+bb.an:                                            ; preds = %bb.ae, %saveNodeLink.exit.i, %bb.am
   call void @MarkBufferDirty(i32 noundef %.sroa.29.1) #10
   %i.iv = load ptr, ptr %i.cr, align 8
   %i.iw = getelementptr inbounds nuw i8, ptr %i.iv, i64 118
@@ -470,7 +470,7 @@ bb.av:                                            ; preds = %bb.au
   store volatile i64 %i.jn, ptr %.sroa.34.01027, align 8
   br label %addLeafTuple.exit
 
-addLeafTuple.exit:                                ; preds = %bb.an, %bb.ap, %bb.aq, %bb.ar, %bb.au, %bb.av
+addLeafTuple.exit:                                ; preds = %bb.ar, %bb.aq, %bb.ap, %bb.an, %bb.av, %bb.au
   %i.jp = load volatile i32, ptr @CritSectionCount, align 4
   %i.jq = add i32 %i.jp, -1
   store volatile i32 %i.jq, ptr @CritSectionCount, align 4
@@ -490,7 +490,7 @@ bb.ax:                                            ; preds = %bb.aw
   %i.jr = getelementptr i8, ptr %.0.i.i, i64 20
   br label %bb.ay
 
-bb.ay:                                            ; preds = %bb.bb, %.lr.ph.i.a
+bb.ay:                                            ; preds = %.lr.ph.i.a, %bb.bb
   %.06.i = phi i32 [ 0, %.lr.ph.i.a ], [ %.1.i, %bb.bb ] ; 2 uses
   %.0185.i = phi i32 [ 0, %.lr.ph.i.a ], [ %.119.i, %bb.bb ] ; 2 uses
   %.020.in4.i = phi i16 [ %.sroa.117.01022, %.lr.ph.i.a ], [ %i.ki, %bb.bb ]
@@ -522,7 +522,7 @@ bb.ba:                                            ; preds = %bb.ay
   call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 368, ptr noundef nonnull @__func__.checkSplitConditions) #10
   unreachable
 
-bb.bb:                                            ; preds = %bb.az, %bb.ay
+bb.bb:                                            ; preds = %bb.ay, %bb.az
   %.119.i = phi i32 [ %i.jz, %bb.az ], [ %.0185.i, %bb.ay ] ; 2 uses
   %.1.i = phi i32 [ %i.kb, %bb.az ], [ %.06.i, %bb.ay ] ; 2 uses
   %i.kg = getelementptr inbounds nuw i8, ptr %i.jw, i64 4
@@ -653,7 +653,7 @@ bb.bj:                                            ; preds = %._crit_edge.i.a
   %i.mi = getelementptr inbounds nuw i8, ptr %i.me, i64 %i.mh
   br label %BufferGetPage.exit.i
 
-BufferGetPage.exit.i:                             ; preds = %bb.bj, %bb.bi
+BufferGetPage.exit.i:                             ; preds = %bb.bi, %bb.bj
   %.0.i.i.i = phi ptr [ %i.md, %bb.bi ], [ %i.mi, %bb.bj ] ; 3 uses
   %i.mj = call i32 @BufferGetBlockNumber(i32 noundef %i.lx) #10 ; 3 uses
   %i.mk = sext i32 %.0119.lcssa.i to i64
@@ -671,7 +671,7 @@ BufferGetPage.exit.i:                             ; preds = %bb.bj, %bb.bi
   %i.mq = getelementptr i8, ptr %.0.i.i, i64 20
   br label %.lr.ph143.i
 
-.lr.ph143.i:                                      ; preds = %.lr.ph143.i, %.lr.ph143.preheader.i
+.lr.ph143.i:                                      ; preds = %.lr.ph143.preheader.i, %.lr.ph143.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph143.preheader.i ], [ %indvars.iv.next.i, %.lr.ph143.i ] ; 3 uses
   %.0113141.i = phi ptr [ %i.ml, %.lr.ph143.preheader.i ], [ %i.no, %.lr.ph143.i ] ; 2 uses
   %.0117140.i = phi i16 [ 0, %.lr.ph143.preheader.i ], [ %i.ng, %.lr.ph143.i ]
@@ -861,7 +861,7 @@ bb.bp:                                            ; preds = %bb.bo
   store volatile i64 %i.qq, ptr %.sroa.34.01027, align 8
   br label %moveLeafs.exit
 
-moveLeafs.exit:                                   ; preds = %saveNodeLink.exit.i179, %bb.bm, %bb.bn, %bb.bo, %bb.bp
+moveLeafs.exit:                                   ; preds = %bb.bp, %bb.bo, %bb.bn, %bb.bm, %saveNodeLink.exit.i179
   %i.qr = load volatile i32, ptr @CritSectionCount, align 4
   %i.qs = add i32 %i.qr, -1
   store volatile i32 %i.qs, ptr @CritSectionCount, align 4
@@ -913,12 +913,14 @@ checkSplitConditions.exit.thread:                 ; preds = %bb.aw, %bb.bc, %che
   %i.rm = getelementptr i8, ptr %.0.i.i, i64 20
   br label %bb.bq
 
-bb.bq:                                            ; preds = %fetch_att.exit.i, %.lr.ph601.i
-  %indvars.iv1556 = phi i64 [ %indvars.iv.next1557, %fetch_att.exit.i ], [ 1, %.lr.ph601.i ] ; 3 uses
-  %indvars.iv.i203 = phi i64 [ %indvars.iv.next.i204, %fetch_att.exit.i ], [ 0, %.lr.ph601.i ] ; 4 uses
-  %.0434598.i = phi i32 [ %i.su, %fetch_att.exit.i ], [ 0, %.lr.ph601.i ]
-  %i.rn = trunc i64 %indvars.iv1556 to i16
-  %i.ro = getelementptr [4 x i8], ptr %i.rm, i64 %indvars.iv1556
+bb.bq:                                            ; preds = %.lr.ph601.i, %fetch_att.exit.i
+  %indvars.iv1556 = phi i64 [ 0, %.lr.ph601.i ], [ %indvars.iv.next.i204, %fetch_att.exit.i ] ; 4 uses
+  %.0434600 = phi i32 [ 0, %.lr.ph601.i ], [ %i.su, %fetch_att.exit.i ]
+  %.0434598.i = phi i32 [ 1, %.lr.ph601.i ], [ %15, %fetch_att.exit.i ] ; 3 uses
+  %i.rn = trunc i32 %.0434598.i to i16
+  %.mask = and i32 %.0434598.i, 65535
+  %14 = zext nneg i32 %.mask to i64
+  %i.ro = getelementptr [4 x i8], ptr %i.rm, i64 %14
   %.val500.i = load i32, ptr %i.ro, align 4
   %i.rp = and i32 %.val500.i, 32767
   %i.rq = zext nneg i32 %i.rp to i64
@@ -985,18 +987,18 @@ bb.bz:                                            ; preds = %bb.bs
 fetch_att.exit.i:                                 ; preds = %bb.bz, %bb.bx, %bb.bw, %bb.bv, %bb.bu, %bb.br
   %i.sn = phi i64 [ 0, %bb.br ], [ %i.se, %bb.bu ], [ %i.sg, %bb.bv ], [ %i.si, %bb.bw ], [ %i.sj, %bb.bx ], [ %i.sm, %bb.bz ]
   %i.so = load ptr, ptr %i.bp, align 8
-  %i.sp = getelementptr inbounds nuw [8 x i8], ptr %i.so, i64 %indvars.iv.i203
+  %i.sp = getelementptr inbounds nuw [8 x i8], ptr %i.so, i64 %indvars.iv1556
   store i64 %i.sn, ptr %i.sp, align 8
-  %i.sq = getelementptr inbounds nuw [8 x i8], ptr %i.rh, i64 %indvars.iv.i203
+  %i.sq = getelementptr inbounds nuw [8 x i8], ptr %i.rh, i64 %indvars.iv1556
   store ptr %i.rr, ptr %i.sq, align 8
-  %indvars.iv.next.i204 = add nuw nsw i64 %indvars.iv.i203, 1 ; 2 uses
-  %i.sr = getelementptr inbounds nuw [2 x i8], ptr %i.rf, i64 %indvars.iv.i203
+  %indvars.iv.next.i204 = add nuw nsw i64 %indvars.iv1556, 1 ; 2 uses
+  %i.sr = getelementptr inbounds nuw [2 x i8], ptr %i.rf, i64 %indvars.iv1556
   store i16 %i.rn, ptr %i.sr, align 2
   %i.ss = load i32, ptr %i.rr, align 4
   %i.st = lshr i32 %i.ss, 2
-  %narrow487.i = add i32 %.0434598.i, 4
+  %narrow487.i = add i32 %.0434600, 4
   %i.su = add i32 %narrow487.i, %i.st             ; 2 uses
-  %indvars.iv.next1557 = add nuw nsw i64 %indvars.iv1556, 1
+  %15 = add nuw nsw i32 %.0434598.i, 1
   %exitcond.not.i205 = icmp eq i64 %indvars.iv.next.i204, %wide.trip.count.i202
   br i1 %exitcond.not.i205, label %.loopexit565.i, label %bb.bq, !llvm.loop !11
 
@@ -1016,7 +1018,7 @@ bb.cb:                                            ; preds = %checkSplitCondition
   %i.sz = getelementptr i8, ptr %.0.i.i, i64 20
   br label %bb.cc
 
-bb.cc:                                            ; preds = %bb.co, %.lr.ph.i182
+bb.cc:                                            ; preds = %.lr.ph.i182, %bb.co
   %.1421593.i = phi i32 [ 0, %.lr.ph.i182 ], [ %.2422.i, %bb.co ] ; 3 uses
   %.1425592.i = phi i32 [ 0, %.lr.ph.i182 ], [ %.2426.i, %bb.co ] ; 3 uses
   %.1435591.i = phi i32 [ 0, %.lr.ph.i182 ], [ %.2436.i, %bb.co ] ; 2 uses
@@ -1178,7 +1180,7 @@ bb.cu:                                            ; preds = %.split.i511.i
   %i.vi = load i64, ptr %i.uu, align 8
   br label %fetch_att.exit512.i
 
-bb.cv:                                            ; preds = %.split.i511.i, %bb.cq
+bb.cv:                                            ; preds = %bb.cq, %.split.i511.i
   %i.vj = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #9 ; 0 uses
   %i.vk = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.12, i32 noundef range(i32 -32768, 32768) %i.uy) #10 ; 0 uses
   call void @errfinish(ptr noundef nonnull @.str.13, i32 noundef 123, ptr noundef nonnull @__func__.fetch_att) #10
@@ -1313,7 +1315,7 @@ bb.de:                                            ; preds = %.lr.ph.i.i
   %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
   br i1 %exitcond.not.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i, !llvm.loop !15
 
-.lr.ph.i.i:                                       ; preds = %bb.de, %.lr.ph.preheader.i.i
+.lr.ph.i.i:                                       ; preds = %.lr.ph.preheader.i.i, %bb.de
   %indvars.iv.i.i = phi i64 [ 1, %.lr.ph.preheader.i.i ], [ %indvars.iv.next.i.i, %bb.de ] ; 2 uses
   %i.xu = getelementptr inbounds nuw [4 x i8], ptr %i.xr, i64 %indvars.iv.i.i
   %i.xv = load i32, ptr %i.xu, align 4
@@ -1335,7 +1337,7 @@ bb.dg:                                            ; preds = %bb.df, %._crit_edge
   store i32 8, ptr %i.ca, align 8
   br label %.lr.ph45.i.i
 
-.lr.ph45.i.i:                                     ; preds = %.lr.ph45.i.i, %bb.dg
+.lr.ph45.i.i:                                     ; preds = %bb.dg, %.lr.ph45.i.i
   %indvars.iv52.i.i = phi i64 [ %indvars.iv.next53.i.i, %.lr.ph45.i.i ], [ 0, %bb.dg ] ; 3 uses
   %i.xz = load i32, ptr %i.ca, align 8
   %i.ya = trunc nuw nsw i64 %indvars.iv52.i.i to i32
@@ -1377,7 +1379,7 @@ bb.dh:                                            ; preds = %._crit_edge46.i.i
   %i.yu = icmp slt i64 %indvars.iv.next56.i.i, %i.yt
   br i1 %i.yu, label %.lr.ph49.i.i, label %checkAllTheSame.exit.i, !llvm.loop !17
 
-checkAllTheSame.exit.i:                           ; preds = %.lr.ph49.i.i, %bb.dh, %._crit_edge46.i.i
+checkAllTheSame.exit.i:                           ; preds = %.lr.ph49.i.i, %._crit_edge46.i.i, %bb.dh
   %.pre.i = load i32, ptr %7, align 8             ; 2 uses
   br i1 %.0.i, label %checkAllTheSame.exit.thread.i, label %bb.di
 
@@ -1392,7 +1394,7 @@ bb.di:                                            ; preds = %checkAllTheSame.exi
   %i.zb = sub i32 %narrow465.neg.i, %i.za
   br label %checkAllTheSame.exit.thread.i
 
-checkAllTheSame.exit.thread.i:                    ; preds = %.lr.ph.i.i, %bb.di, %checkAllTheSame.exit.i, %.loopexit562.i, %bb.da, %bb.cx
+checkAllTheSame.exit.thread.i:                    ; preds = %.lr.ph.i.i, %bb.cx, %bb.da, %checkAllTheSame.exit.i, %.loopexit562.i, %bb.di
   %i.zc = phi i1 [ false, %bb.di ], [ true, %bb.cx ], [ true, %checkAllTheSame.exit.i ], [ true, %.loopexit562.i ], [ true, %bb.da ], [ true, %.lr.ph.i.i ] ; 6 uses
   %.036.i549.i = phi i32 [ 4, %bb.di ], [ 0, %bb.cx ], [ 4, %checkAllTheSame.exit.i ], [ 0, %.loopexit562.i ], [ 0, %bb.da ], [ 0, %.lr.ph.i.i ]
   %.3432.i = phi i32 [ %i.zb, %bb.di ], [ 0, %bb.cx ], [ %.2431.i, %checkAllTheSame.exit.i ], [ %.2431.i, %.loopexit562.i ], [ 0, %bb.da ], [ %.2431.i, %.lr.ph.i.i ] ; 4 uses
@@ -1458,7 +1460,7 @@ bb.dk:                                            ; preds = %bb.dj, %.lr.ph616.i
   %wide.trip.count692.i = zext nneg i32 %.0419.i to i64
   br label %bb.dl
 
-.lr.ph621.i:                                      ; preds = %.lr.ph621.i, %.lr.ph621.preheader.i
+.lr.ph621.i:                                      ; preds = %.lr.ph621.preheader.i, %.lr.ph621.i
   %indvars.iv686.i = phi i64 [ 0, %.lr.ph621.preheader.i ], [ %indvars.iv.next687.i, %.lr.ph621.i ] ; 2 uses
   %.0442619.i = phi ptr [ %i.aaf, %.lr.ph621.preheader.i ], [ %i.aal, %.lr.ph621.i ] ; 3 uses
   %i.aah = getelementptr inbounds nuw [8 x i8], ptr %i.zf, i64 %indvars.iv686.i
@@ -1476,7 +1478,7 @@ bb.dk:                                            ; preds = %bb.dj, %.lr.ph616.i
   %i.aaq = icmp samesign ult i64 %indvars.iv.next687.i, %i.aap
   br i1 %i.aaq, label %.lr.ph621.i, label %.preheader.i, !llvm.loop !19
 
-bb.dl:                                            ; preds = %bb.dn, %.lr.ph623.i
+bb.dl:                                            ; preds = %.lr.ph623.i, %bb.dn
   %indvars.iv689.i = phi i64 [ 0, %.lr.ph623.i ], [ %indvars.iv.next690.i, %bb.dn ] ; 3 uses
   %i.aar = load ptr, ptr %i.cb, align 8
   %i.aas = getelementptr inbounds nuw [4 x i8], ptr %i.aar, i64 %indvars.iv689.i
@@ -1551,7 +1553,7 @@ bb.dp:                                            ; preds = %bb.do
   %i.abz = call i32 @SpGistGetBuffer(ptr noundef %0, i32 noundef %i.abw, i32 noundef %i.aby, ptr noundef nonnull %i.ce) #10
   br label %.thread.i
 
-.thread.i:                                        ; preds = %.thread746.i, %bb.dp, %._crit_edge624.i
+.thread.i:                                        ; preds = %bb.dp, %._crit_edge624.i, %.thread746.i
   %.0441.i = phi i32 [ %i.abz, %.thread746.i ], [ 0, %._crit_edge624.i ], [ %.sroa.8.01030, %bb.dp ] ; 9 uses
   br i1 %switch.i161, label %bb.dr, label %bb.dq
 
@@ -1561,7 +1563,7 @@ bb.dq:                                            ; preds = %.thread.i
   %i.acc = add i32 %.3437.i, %i.acb
   br label %bb.dr
 
-bb.dr:                                            ; preds = %bb.dq, %.thread.i
+bb.dr:                                            ; preds = %.thread.i, %bb.dq
   %.0433.i = phi i32 [ %i.acc, %bb.dq ], [ 0, %.thread.i ] ; 5 uses
   store i8 0, ptr %i.cg, align 1
   %.not469.i = icmp sgt i32 %.3432.i, %.0433.i
@@ -1610,7 +1612,7 @@ bb.dw:                                            ; preds = %bb.du
   %i.acy = getelementptr inbounds nuw i8, ptr %i.acu, i64 %i.acx
   br label %BufferGetPage.exit.i198
 
-BufferGetPage.exit.i198:                          ; preds = %bb.dw, %bb.dv
+BufferGetPage.exit.i198:                          ; preds = %bb.dv, %bb.dw
   %.0.i.i.i199 = phi ptr [ %i.act, %bb.dv ], [ %i.acy, %bb.dw ]
   %i.acz = call i64 @PageGetExactFreeSpace(ptr noundef %.0.i.i.i199) #10
   %i.ada = trunc i64 %i.acz to i32                ; 2 uses
@@ -1640,7 +1642,7 @@ bb.dy:                                            ; preds = %.lr.ph631.i
   %i.adj = sub i32 %.0411630.i, %i.adi
   br label %bb.dz
 
-bb.dz:                                            ; preds = %bb.dy, %bb.dx
+bb.dz:                                            ; preds = %bb.dx, %bb.dy
   %.1415.i = phi i32 [ %i.adh, %bb.dx ], [ %.0414629.i, %bb.dy ] ; 2 uses
   %.1412.i = phi i32 [ %.0411630.i, %bb.dx ], [ %i.adj, %bb.dy ] ; 2 uses
   %indvars.iv.next698.i = add nuw nsw i64 %indvars.iv697.i, 1 ; 2 uses
@@ -1700,7 +1702,7 @@ bb.ee:                                            ; preds = %bb.ec
   %i.aen = getelementptr inbounds nuw i8, ptr %i.aej, i64 %i.aem
   br label %BufferGetPage.exit514.i
 
-BufferGetPage.exit514.i:                          ; preds = %bb.ee, %bb.ed
+BufferGetPage.exit514.i:                          ; preds = %bb.ed, %bb.ee
   %.0.i.i513.i = phi ptr [ %i.aei, %bb.ed ], [ %i.aen, %bb.ee ]
   %i.aeo = call i64 @PageGetExactFreeSpace(ptr noundef %.0.i.i513.i) #10
   %i.aep = trunc i64 %i.aeo to i32                ; 2 uses
@@ -1730,7 +1732,7 @@ bb.eg:                                            ; preds = %.lr.ph638.i
   %i.aey = sub i32 %.2413637.i, %i.aex
   br label %bb.eh
 
-bb.eh:                                            ; preds = %bb.eg, %bb.ef
+bb.eh:                                            ; preds = %bb.ef, %bb.eg
   %.3417.i = phi i32 [ %i.aew, %bb.ef ], [ %.2416636.i, %bb.eg ] ; 2 uses
   %.3.i = phi i32 [ %.2413637.i, %bb.ef ], [ %i.aey, %bb.eg ] ; 2 uses
   %indvars.iv.next701.i = add nuw nsw i64 %indvars.iv700.i, 1 ; 2 uses
@@ -1759,7 +1761,7 @@ bb.ej:                                            ; preds = %bb.eb
   call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1113, ptr noundef nonnull @__func__.doPickSplit) #10
   unreachable
 
-bb.ek:                                            ; preds = %._crit_edge639.i, %bb.ea
+bb.ek:                                            ; preds = %bb.ea, %._crit_edge639.i
   %.5.i = phi i32 [ %.3423.i, %._crit_edge639.i ], [ %spec.select489.i, %bb.ea ] ; 6 uses
   %.1.i200 = phi i1 [ false, %._crit_edge639.i ], [ %i.zc, %bb.ea ] ; 3 uses
   %i.afi = icmp sgt i32 %.5.i, 0
@@ -1840,7 +1842,7 @@ bb.em:                                            ; preds = %bb.em, %.epil.prehe
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
   br i1 %epil.iter.cmp.not, label %.loopexit.i187, label %bb.em, !llvm.loop !24
 
-.loopexit.i187:                                   ; preds = %.loopexit.i187.loopexit.unr-lcssa, %bb.em, %bb.ek, %bb.dt, %.lr.ph627.preheader.i, %bb.ds
+.loopexit.i187:                                   ; preds = %.loopexit.i187.loopexit.unr-lcssa, %bb.em, %.lr.ph627.preheader.i, %bb.ds, %bb.ek, %bb.dt
   %.0440.i = phi i32 [ %i.ack, %bb.ek ], [ 0, %bb.dt ], [ 0, %bb.ds ], [ 0, %.lr.ph627.preheader.i ], [ %i.ack, %bb.em ], [ %i.ack, %.loopexit.i187.loopexit.unr-lcssa ] ; 9 uses
   %.6.i = phi i32 [ %.5.i, %bb.ek ], [ %.3423.i, %bb.dt ], [ %spec.select.i186, %bb.ds ], [ %spec.select.i186, %.lr.ph627.preheader.i ], [ %.5.i, %bb.em ], [ %.5.i, %.loopexit.i187.loopexit.unr-lcssa ] ; 3 uses
   %.2.i = phi i1 [ %.1.i200, %bb.ek ], [ false, %bb.dt ], [ %i.zc, %bb.ds ], [ %i.zc, %.lr.ph627.preheader.i ], [ %.1.i200, %bb.em ], [ %.1.i200, %.loopexit.i187.loopexit.unr-lcssa ]
@@ -1911,7 +1913,7 @@ bb.eu:                                            ; preds = %bb.eq
   call void @spgPageIndexMultiDelete(ptr noundef nonnull %1, ptr noundef nonnull %.0.i.i, ptr noundef %i.rf, i32 noundef %.3427.i, i32 noundef 3, i32 noundef 3, i32 noundef -1, i16 noundef zeroext 0)
   br label %bb.ev
 
-bb.ev:                                            ; preds = %bb.eu, %bb.et, %.thread552.i, %bb.eq, %bb.ep, %.loopexit.i187
+bb.ev:                                            ; preds = %.thread552.i, %.loopexit.i187, %bb.ep, %bb.et, %bb.eu, %bb.eq
   %.1439.i = phi i16 [ %.0438.i, %bb.et ], [ 0, %.loopexit.i187 ], [ 0, %bb.ep ], [ 0, %bb.eq ], [ 0, %bb.eu ], [ 0, %.thread552.i ] ; 4 uses
   store i16 0, ptr %i.cl, align 2
   store i16 0, ptr %i.a, align 2
@@ -1922,7 +1924,7 @@ bb.ev:                                            ; preds = %bb.eu, %bb.et, %.th
   %wide.trip.count711.i = zext nneg i32 %.6.i to i64
   br label %bb.ew
 
-bb.ew:                                            ; preds = %BufferGetPage.exit518.i, %.lr.ph648.i
+bb.ew:                                            ; preds = %.lr.ph648.i, %BufferGetPage.exit518.i
   %indvars.iv708.i = phi i64 [ 0, %.lr.ph648.i ], [ %indvars.iv.next709.i, %BufferGetPage.exit518.i ] ; 5 uses
   %.0428646.i = phi ptr [ %i.agr, %.lr.ph648.i ], [ %i.ajr, %BufferGetPage.exit518.i ] ; 2 uses
   %i.ahp = getelementptr inbounds nuw [8 x i8], ptr %i.ri, i64 %indvars.iv708.i ; 3 uses
@@ -1956,7 +1958,7 @@ bb.ex:                                            ; preds = %ItemPointerIsValid.
   store i16 %i.aig, ptr %i.aic, align 4
   br label %bb.ey
 
-ItemPointerIsValid.exit.thread.i:                 ; preds = %ItemPointerIsValid.exit.i, %bb.ew
+ItemPointerIsValid.exit.thread.i:                 ; preds = %bb.ew, %ItemPointerIsValid.exit.i
   %i.aih = getelementptr inbounds nuw i8, ptr %i.ahq, i64 4 ; 2 uses
   %i.aii = load i16, ptr %i.aih, align 4
   %i.aij = and i16 %i.aii, -16384
@@ -1983,7 +1985,7 @@ bb.fa:                                            ; preds = %bb.ey
   %i.aiu = getelementptr inbounds nuw i8, ptr %i.aiq, i64 %i.ait
   br label %BufferGetPage.exit518.i
 
-BufferGetPage.exit518.i:                          ; preds = %bb.fa, %bb.ez
+BufferGetPage.exit518.i:                          ; preds = %bb.ez, %bb.fa
   %.0.i.i517.i = phi ptr [ %i.aip, %bb.ez ], [ %i.aiu, %bb.fa ]
   %i.aiv = load i32, ptr %i.ahq, align 4
   %i.aiw = lshr i32 %i.aiv, 2
@@ -2137,7 +2139,7 @@ bb.fj:                                            ; preds = %bb.fh
   %i.alt = getelementptr inbounds nuw i8, ptr %i.alp, i64 %i.als
   br label %BufferGetPage.exit521.i
 
-BufferGetPage.exit521.i:                          ; preds = %bb.fj, %bb.fi
+BufferGetPage.exit521.i:                          ; preds = %bb.fi, %bb.fj
   %.0.i.i520.i = phi ptr [ %i.alo, %bb.fi ], [ %i.alt, %bb.fj ] ; 3 uses
   %i.alu = getelementptr inbounds nuw i8, ptr %i.zx, i64 4
   %i.alv = load i16, ptr %i.alu, align 4
@@ -2247,7 +2249,7 @@ bb.fo:                                            ; preds = %bb.fm
   store i16 0, ptr %i.cp, align 4
   br label %bb.fp
 
-bb.fp:                                            ; preds = %bb.fo, %bb.fl, %saveNodeLink.exit531.i, %bb.ff, %saveNodeLink.exit.i197
+bb.fp:                                            ; preds = %saveNodeLink.exit531.i, %bb.fl, %saveNodeLink.exit.i197, %bb.ff, %bb.fo
   %.sroa.117.5 = phi i16 [ %i.ajx, %saveNodeLink.exit.i197 ], [ %i.ajx, %bb.ff ], [ 1, %bb.fo ], [ %i.alx, %saveNodeLink.exit531.i ], [ %i.alx, %bb.fl ]
   %.sroa.67.2 = phi ptr [ %.sroa.34.01027, %saveNodeLink.exit.i197 ], [ %.sroa.34.01027, %bb.ff ], [ %.0.i.i, %bb.fo ], [ %.0.i.i520.i, %saveNodeLink.exit531.i ], [ %.0.i.i520.i, %bb.fl ] ; 2 uses
   %.sroa.29.5 = phi i32 [ %.sroa.8.01030, %saveNodeLink.exit.i197 ], [ %.sroa.8.01030, %bb.ff ], [ %.sroa.29.1, %bb.fo ], [ %.0441.i, %saveNodeLink.exit531.i ], [ %.0441.i, %bb.fl ] ; 4 uses
@@ -2362,7 +2364,7 @@ bb.gd:                                            ; preds = %bb.gb
   %i.apl = getelementptr inbounds nuw i8, ptr %i.aph, i64 %i.apk
   br label %BufferGetPage.exit534.i
 
-BufferGetPage.exit534.i:                          ; preds = %bb.gd, %bb.gc
+BufferGetPage.exit534.i:                          ; preds = %bb.gc, %bb.gd
   %.0.i.i533.i = phi ptr [ %i.apg, %bb.gc ], [ %i.apl, %bb.gd ]
   %i.apm = call i64 @llvm.fshl.i64(i64 %i.apa, i64 %i.apa, i64 32)
   store volatile i64 %i.apm, ptr %.0.i.i533.i, align 8
@@ -2395,13 +2397,13 @@ bb.gh:                                            ; preds = %bb.gf
   %i.apx = getelementptr inbounds nuw i8, ptr %i.apt, i64 %i.apw
   br label %BufferGetPage.exit536.i
 
-BufferGetPage.exit536.i:                          ; preds = %bb.gh, %bb.gg
+BufferGetPage.exit536.i:                          ; preds = %bb.gg, %bb.gh
   %.0.i.i535.i = phi ptr [ %i.aps, %bb.gg ], [ %i.apx, %bb.gh ]
   %i.apy = call i64 @llvm.fshl.i64(i64 %i.apa, i64 %i.apa, i64 32) ; 2 uses
   store volatile i64 %i.apy, ptr %.0.i.i535.i, align 8
   br label %bb.gi
 
-bb.gi:                                            ; preds = %BufferGetPage.exit536.i, %._crit_edge714.i
+bb.gi:                                            ; preds = %._crit_edge714.i, %BufferGetPage.exit536.i
   %.pre-phi.i = phi i64 [ %.pre715.i, %._crit_edge714.i ], [ %i.apy, %BufferGetPage.exit536.i ] ; 2 uses
   store volatile i64 %.pre-phi.i, ptr %.sroa.67.2, align 8
   br i1 %.not466.i, label %bb.gk, label %bb.gj
@@ -2410,7 +2412,7 @@ bb.gj:                                            ; preds = %bb.gi
   store volatile i64 %.pre-phi.i, ptr %.sroa.34.01027, align 8
   br label %bb.gk
 
-bb.gk:                                            ; preds = %bb.gj, %bb.gi, %bb.ft, %bb.fs, %bb.fr, %bb.fp
+bb.gk:                                            ; preds = %bb.gi, %bb.gj, %bb.fp, %bb.fr, %bb.fs, %bb.ft
   %i.apz = load volatile i32, ptr @CritSectionCount, align 4
   %i.aqa = add i32 %i.apz, -1
   store volatile i32 %i.aqa, ptr @CritSectionCount, align 4
@@ -2688,13 +2690,13 @@ bb.hc:                                            ; preds = %bb.hb, %bb.ha
 ._crit_edge.i211:                                 ; preds = %bb.hc
   br i1 %i.asg, label %ItemPointerIsValid.exit.i208, label %bb.hd
 
-bb.hd:                                            ; preds = %._crit_edge.i211, %._crit_edge.loopexit.i
+bb.hd:                                            ; preds = %._crit_edge.loopexit.i, %._crit_edge.i211
   %i.atx = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #9 ; 0 uses
   %i.aty = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str, i32 noundef %i.arx) #10 ; 0 uses
   call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1486, ptr noundef nonnull @__func__.spgMatchNodeAction) #10
   unreachable
 
-ItemPointerIsValid.exit.i208:                     ; preds = %._crit_edge.i211, %._crit_edge.loopexit.i
+ItemPointerIsValid.exit.i208:                     ; preds = %._crit_edge.loopexit.i, %._crit_edge.i211
   %.0.lcssa10.i = phi ptr [ %.lcssa2790, %._crit_edge.loopexit.i ], [ %i.asc, %._crit_edge.i211 ] ; 3 uses
   %i.atz = getelementptr i8, ptr %.0.lcssa10.i, i64 4
   %i.aua = load i16, ptr %i.atz, align 2          ; 2 uses
@@ -2789,7 +2791,7 @@ bb.ho:                                            ; preds = %bb.hn
   call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 90, ptr noundef nonnull @__func__.addNode) #10
   unreachable
 
-bb.hp:                                            ; preds = %bb.hn, %bb.hm
+bb.hp:                                            ; preds = %bb.hm, %bb.hn
   %.032.i.i = phi i32 [ %i.ave, %bb.hn ], [ %i.avj, %bb.hm ] ; 2 uses
   %i.avn = add nuw nsw i32 %i.avj, 1
   %i.avo = zext nneg i32 %i.avn to i64
@@ -2811,7 +2813,7 @@ bb.hp:                                            ; preds = %bb.hn, %bb.hm
   %i.avw = zext nneg i32 %.032.i.i to i64         ; 2 uses
   br label %.lr.ph.i.i213
 
-.lr.ph.i.i213:                                    ; preds = %bb.hs, %.lr.ph.preheader.i.i212
+.lr.ph.i.i213:                                    ; preds = %.lr.ph.preheader.i.i212, %bb.hs
   %indvars.iv.i.i214 = phi i64 [ 0, %.lr.ph.preheader.i.i212 ], [ %indvars.iv.next.i.i215, %bb.hs ] ; 3 uses
   %.03134.i.i = phi ptr [ %i.avv, %.lr.ph.preheader.i.i212 ], [ %i.awd, %bb.hs ] ; 4 uses
   %i.avx = icmp samesign ult i64 %indvars.iv.i.i214, %i.avw
@@ -2827,7 +2829,7 @@ bb.hr:                                            ; preds = %.lr.ph.i.i213
   store ptr %.03134.i.i, ptr %i.avz, align 8
   br label %bb.hs
 
-bb.hs:                                            ; preds = %bb.hr, %bb.hq
+bb.hs:                                            ; preds = %bb.hq, %bb.hr
   %indvars.iv.next.i.i215 = add nuw nsw i64 %indvars.iv.i.i214, 1 ; 2 uses
   %i.awa = getelementptr i8, ptr %.03134.i.i, i64 6
   %.031.val.i.i = load i16, ptr %i.awa, align 2
@@ -2949,7 +2951,7 @@ bb.id:                                            ; preds = %bb.ic
   store volatile i64 %i.ayd, ptr %.sroa.67.1.ph4911013, align 8
   br label %bb.ie
 
-bb.ie:                                            ; preds = %bb.id, %bb.ic, %bb.ib, %bb.ia, %bb.hy
+bb.ie:                                            ; preds = %bb.hy, %bb.ia, %bb.ib, %bb.ic, %bb.id
   %i.aye = load volatile i32, ptr @CritSectionCount, align 4
   %i.ayf = add i32 %i.aye, -1
   store volatile i32 %i.ayf, ptr @CritSectionCount, align 4
@@ -2992,7 +2994,7 @@ bb.ij:                                            ; preds = %bb.ih
   %i.ayy = getelementptr inbounds nuw i8, ptr %i.ayu, i64 %i.ayx
   br label %BufferGetPage.exit.i222
 
-BufferGetPage.exit.i222:                          ; preds = %bb.ij, %bb.ii
+BufferGetPage.exit.i222:                          ; preds = %bb.ii, %bb.ij
   %.0.i.i.i223 = phi ptr [ %i.ayt, %bb.ii ], [ %i.ayy, %bb.ij ] ; 5 uses
   %i.ayz = icmp eq i32 %i.ayn, %.sroa.0306.3.ph4931015
   br i1 %i.ayz, label %bb.ik, label %bb.il
@@ -3161,7 +3163,7 @@ bb.iy:                                            ; preds = %bb.ix, %bb.iw
   store volatile i64 %i.bbt, ptr %.sroa.67.1.ph4911013, align 8
   br label %bb.iz
 
-bb.iz:                                            ; preds = %bb.iy, %bb.iv, %bb.iu, %bb.it, %bb.ir
+bb.iz:                                            ; preds = %bb.ir, %bb.it, %bb.iu, %bb.iv, %bb.iy
   %i.bbu = load volatile i32, ptr @CritSectionCount, align 4
   %i.bbv = add i32 %i.bbu, -1
   store volatile i32 %i.bbv, ptr @CritSectionCount, align 4
@@ -3176,7 +3178,7 @@ bb.jb:                                            ; preds = %bb.ja
   call void @UnlockReleaseBuffer(i32 noundef %.sroa.29.3.ph4921014) #10
   br label %spgAddNodeAction.exit
 
-spgAddNodeAction.exit:                            ; preds = %bb.ie, %bb.iz, %bb.ja, %bb.jb
+spgAddNodeAction.exit:                            ; preds = %bb.ie, %bb.jb, %bb.ja, %bb.iz
   %.sroa.117.6 = phi i16 [ %i.azi, %bb.iz ], [ %i.azi, %bb.ja ], [ %i.azi, %bb.jb ], [ %.sroa.117.2.ph4901012, %bb.ie ]
   %.sroa.67.3 = phi ptr [ %.0.i.i.i223, %bb.iz ], [ %.0.i.i.i223, %bb.ja ], [ %.0.i.i.i223, %bb.jb ], [ %.sroa.67.1.ph4911013, %bb.ie ]
   %.sroa.29.6 = phi i32 [ %.sroa.29.3.ph4921014, %bb.iz ], [ %i.aym, %bb.ja ], [ %i.aym, %bb.jb ], [ %.sroa.29.3.ph4921014, %bb.ie ] ; 2 uses
@@ -3278,7 +3280,7 @@ bb.jk:                                            ; preds = %._crit_edge.i236
   %i.bdo = getelementptr inbounds nuw i8, ptr %i.bdl, i64 %i.bdn
   br label %.lr.ph149.i
 
-.lr.ph149.i:                                      ; preds = %.lr.ph149.i, %.lr.ph149.preheader.i
+.lr.ph149.i:                                      ; preds = %.lr.ph149.preheader.i, %.lr.ph149.i
   %indvars.iv157.i = phi i64 [ 0, %.lr.ph149.preheader.i ], [ %indvars.iv.next158.i, %.lr.ph149.i ] ; 2 uses
   %.0118146.i = phi ptr [ %i.bdo, %.lr.ph149.preheader.i ], [ %i.bdt, %.lr.ph149.i ] ; 3 uses
   %i.bdp = getelementptr inbounds nuw [8 x i8], ptr %i.bdi, i64 %indvars.iv157.i
@@ -3400,7 +3402,7 @@ bb.js:                                            ; preds = %bb.jq
   %i.bge = getelementptr inbounds nuw i8, ptr %i.bga, i64 %i.bgd
   br label %BufferGetPage.exit.i241
 
-BufferGetPage.exit.i241:                          ; preds = %bb.js, %bb.jr
+BufferGetPage.exit.i241:                          ; preds = %bb.jr, %bb.js
   %.0.i.i.i242 = phi ptr [ %i.bfz, %bb.jr ], [ %i.bge, %bb.js ]
   %i.bgf = getelementptr inbounds nuw i8, ptr %i.bec, i64 4
   %i.bgg = load i16, ptr %i.bgf, align 4
@@ -3591,18 +3593,18 @@ bb.kd:                                            ; preds = %bb.kb
   store volatile i32 %i.bjl, ptr @CritSectionCount, align 4
   br label %spgSplitNodeAction.exit
 
-bb.ke:                                            ; preds = %bb.jz, %bb.jy, %bb.jx, %spgUpdateNodeLink.exit137.i
+bb.ke:                                            ; preds = %spgUpdateNodeLink.exit137.i, %bb.jx, %bb.jy, %bb.jz
   %i.bjm = load volatile i32, ptr @CritSectionCount, align 4
   %i.bjn = add i32 %i.bjm, -1
   store volatile i32 %i.bjn, ptr @CritSectionCount, align 4
   br i1 %i.bfo, label %spgSplitNodeAction.exit, label %bb.kf
 
-bb.kf:                                            ; preds = %bb.ke, %.thread140.i
+bb.kf:                                            ; preds = %.thread140.i, %bb.ke
   call void @SpGistSetLastUsedPage(ptr noundef nonnull %0, i32 noundef %.0114.i) #10
   call void @UnlockReleaseBuffer(i32 noundef %.0114.i) #10
   br label %spgSplitNodeAction.exit
 
-spgSplitNodeAction.exit:                          ; preds = %.thread.i251, %bb.ke, %bb.kf
+spgSplitNodeAction.exit:                          ; preds = %bb.ke, %bb.kf, %.thread.i251
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #10
   %i.bjo = load volatile i32, ptr @InterruptPending, align 4
   %.not152 = icmp eq i32 %i.bjo, 0

@@ -142,7 +142,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
 
 common.resume:                                    ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27, %_ZNSt14_Function_baseD2Ev.exit29, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
-  %common.resume.op = phi { ptr, i32 } [ %i.j, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %.pn14, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24 ], [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %i.bh, %_ZNSt14_Function_baseD2Ev.exit29 ], [ %.pn16, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27 ]
+  %common.resume.op = phi { ptr, i32 } [ %i.j, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.pn14, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24 ], [ %i.bh, %_ZNSt14_Function_baseD2Ev.exit29 ], [ %.pn16, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27 ]
   resume { ptr, i32 } %common.resume.op
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.d, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
@@ -545,8 +545,8 @@ bb.ad:                                            ; preds = %bb.ac
   call void @_ZdlPvm(ptr noundef nonnull %i.bt, i64 noundef %i.bx) #18
   br label %.body
 
-.body:                                            ; preds = %bb.u, %bb.ad, %bb.ac
-  %.pn32 = phi { ptr, i32 } [ %i.ba, %bb.u ], [ %i.bs, %bb.ad ], [ %i.bs, %bb.ac ]
+.body:                                            ; preds = %bb.u, %bb.ac, %bb.ad
+  %.pn32 = phi { ptr, i32 } [ %i.bs, %bb.ad ], [ %i.bs, %bb.ac ], [ %i.ba, %bb.u ]
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #16
   br label %bb.ah
@@ -631,7 +631,7 @@ bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.h, ptr nonnull align 1 %1, i64 %i.d, i1 false)
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.e, %bb.d, %._crit_edge.i
+bb.f:                                             ; preds = %bb.d, %bb.e, %._crit_edge.i
   %i.j = load i64, ptr %i.a, align 8, !tbaa !80   ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.j, ptr %i.k, align 8, !tbaa !64
@@ -692,8 +692,8 @@ bb.e:                                             ; preds = %bb.d
   call void @__clang_call_terminate(ptr %i.k) #20
   unreachable
 
-common.resume:                                    ; preds = %bb.c, %bb.d, %_ZNSt14_Function_baseD2Ev.exit8
-  %common.resume.op = phi { ptr, i32 } [ %.pn, %_ZNSt14_Function_baseD2Ev.exit8 ], [ %i.g, %bb.d ], [ %i.g, %bb.c ]
+common.resume:                                    ; preds = %bb.d, %bb.c, %_ZNSt14_Function_baseD2Ev.exit8
+  %common.resume.op = phi { ptr, i32 } [ %.pn, %_ZNSt14_Function_baseD2Ev.exit8 ], [ %i.g, %bb.c ], [ %i.g, %bb.d ]
   resume { ptr, i32 } %common.resume.op
 
 _ZNSt8functionIFvRKN2cv5RangeEEEC2ERKS5_.exit:    ; preds = %bb.b
@@ -734,7 +734,7 @@ bb.j:                                             ; preds = %bb.i
   call void @__clang_call_terminate(ptr %i.v) #20
   unreachable
 
-.body.i:                                          ; preds = %bb.i, %bb.h
+.body.i:                                          ; preds = %bb.h, %bb.i
   call void @_ZN2cv16ParallelLoopBodyD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(40) %2) #16
   br label %.body
 
@@ -970,7 +970,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @_ZdlPvm(ptr noundef %i.ai, i64 noundef %i.am) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i
 
-common.resume.i.i.i:                              ; preds = %bb.dc, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i329.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i323.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i317.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i311.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i305.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i299.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit295.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i
+common.resume.i.i.i:                              ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit295.i.i.i, %bb.dc, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i329.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i323.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i317.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i311.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i305.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i299.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i
   %common.resume.op.i.i.i = phi { ptr, i32 } [ %i.ah, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i ], [ %i.at, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i299.i.i.i ], [ %i.bf, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i305.i.i.i ], [ %i.bw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i311.i.i.i ], [ %i.ci, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i317.i.i.i ], [ %i.cu, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i323.i.i.i ], [ %i.dk, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i329.i.i.i ], [ %.pn276.pn.i.i.i, %bb.dc ], [ %.pn267.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit295.i.i.i ], [ %.pn.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i ]
   resume { ptr, i32 } %common.resume.op.i.i.i
 
@@ -1030,7 +1030,7 @@ bb.u:                                             ; preds = %_ZNK2cv8MatShapeixE
   %i.bc = icmp eq i32 %i.ab, 2
   br i1 %i.bc, label %bb.v, label %.thread357.i.i.i
 
-bb.v:                                             ; preds = %bb.u, %.thread.i.i.i
+bb.v:                                             ; preds = %.thread.i.i.i, %bb.u
   %i.bd = phi i32 [ %i.bb, %.thread.i.i.i ], [ 1, %bb.u ]
   %i.be = icmp samesign ult i32 %i.ab, %narrow.i.i.i.i
   br i1 %i.be, label %bb.z, label %bb.w
@@ -1170,7 +1170,7 @@ _ZNK2cv8MatShapeixEm.exit319.i.i.i:               ; preds = %bb.ad
   %i.cr = load i32, ptr %i.cq, align 4, !tbaa !23
   br label %bb.ah
 
-bb.ah:                                            ; preds = %_ZNK2cv8MatShapeixEm.exit319.i.i.i, %_ZNK2cv8MatShapeixEm.exit313._crit_edge.i.i.i
+bb.ah:                                            ; preds = %_ZNK2cv8MatShapeixEm.exit313._crit_edge.i.i.i, %_ZNK2cv8MatShapeixEm.exit319.i.i.i
   %narrow.i320.pre-phi.i.i.i = phi i32 [ %.pre498.i.i.i, %_ZNK2cv8MatShapeixEm.exit313._crit_edge.i.i.i ], [ %narrow.i314.i.i.i, %_ZNK2cv8MatShapeixEm.exit319.i.i.i ] ; 2 uses
   %i.cs = phi i32 [ 1, %_ZNK2cv8MatShapeixEm.exit313._crit_edge.i.i.i ], [ %i.cr, %_ZNK2cv8MatShapeixEm.exit319.i.i.i ]
   %i.ct = icmp samesign ult i32 %i.ab, %narrow.i320.pre-phi.i.i.i
@@ -1211,7 +1211,7 @@ _ZNK2cv8MatShapeixEm.exit325.i.i.i:               ; preds = %bb.ah
   %i.dc = load i32, ptr %i.db, align 4, !tbaa !23
   br label %bb.al
 
-bb.al:                                            ; preds = %_ZNK2cv8MatShapeixEm.exit325.i.i.i, %.thread358.i.i.i
+bb.al:                                            ; preds = %.thread358.i.i.i, %_ZNK2cv8MatShapeixEm.exit325.i.i.i
   %narrow.i326.pre-phi.i.i.i = phi i32 [ %.pre499.i.i.i, %.thread358.i.i.i ], [ %narrow.i320.pre-phi.i.i.i, %_ZNK2cv8MatShapeixEm.exit325.i.i.i ]
   %i.dd = phi i32 [ 1, %.thread358.i.i.i ], [ %i.cs, %_ZNK2cv8MatShapeixEm.exit325.i.i.i ] ; 4 uses
   %i.de = phi i64 [ %i.bt, %.thread358.i.i.i ], [ %i.bp, %_ZNK2cv8MatShapeixEm.exit325.i.i.i ] ; 2 uses
@@ -1527,7 +1527,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit343.i.i.i: ; preds
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #16
   br label %bb.dc
 
-bb.bn:                                            ; preds = %bb.bh, %bb.bg, %bb.aw, %bb.av, %_ZNK2cv8MatShapeixEm.exit331.i.i.i
+bb.bn:                                            ; preds = %_ZNK2cv8MatShapeixEm.exit331.i.i.i, %bb.aw, %bb.bh, %bb.bg, %bb.av
   %.0356.i.i.i = phi float [ f0x7F7FFFFF, %_ZNK2cv8MatShapeixEm.exit331.i.i.i ], [ %i.gz, %bb.av ], [ f0x7F7FFFFF, %bb.aw ], [ f0x7F7FFFFF, %bb.bg ], [ f0x7F7FFFFF, %bb.bh ] ; 34 uses
   %.0232.i.i.i = phi float [ 1.000000e+00, %_ZNK2cv8MatShapeixEm.exit331.i.i.i ], [ 0.000000e+00, %bb.av ], [ 0.000000e+00, %bb.aw ], [ %i.hv, %bb.bg ], [ 0.000000e+00, %bb.bh ] ; 24 uses
   %i.il = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
@@ -1663,7 +1663,7 @@ bb.bn:                                            ; preds = %bb.bh, %bb.bg, %bb.
   %cmp.n = icmp eq i64 %i.mk, %n.vec
   br label %bb.bo
 
-bb.bo:                                            ; preds = %._crit_edge413.i.i.i, %.lr.ph432.i.i.i
+bb.bo:                                            ; preds = %.lr.ph432.i.i.i, %._crit_edge413.i.i.i
   %.0231431.i.i.i = phi i32 [ %.fr.i.i.i, %.lr.ph432.i.i.i ], [ %i.auy, %._crit_edge413.i.i.i ] ; 2 uses
   %.0233430.i.i.i = phi ptr [ %spec.select.i.i.i, %.lr.ph432.i.i.i ], [ %.1234.lcssa.i.i.i, %._crit_edge413.i.i.i ] ; 4 uses
   %.0236429.i.i.i = phi ptr [ %i.ga, %.lr.ph432.i.i.i ], [ %.1237.lcssa.i.i.i, %._crit_edge413.i.i.i ] ; 5 uses
@@ -1945,7 +1945,7 @@ bb.cu:                                            ; preds = %bb.ct, %bb.cs
   %i.oi = icmp slt i32 %i.ms, 8
   br i1 %i.oi, label %.lr.ph380.preheader.i.i.i, label %.preheader376.i.i.i
 
-.lr.ph380.preheader.i.i.i:                        ; preds = %.preheader377.i.i.i, %bb.bo
+.lr.ph380.preheader.i.i.i:                        ; preds = %bb.bo, %.preheader377.i.i.i
   %.0229.lcssa582.i.i.i = phi i32 [ %.sroa.speculated351.i.i.i, %.preheader377.i.i.i ], [ 0, %bb.bo ]
   %i.oj = shl nuw nsw i32 %.0229.lcssa582.i.i.i, 2 ; 2 uses
   %i.ok = zext nneg i32 %i.oj to i64              ; 3 uses
@@ -2033,7 +2033,7 @@ bb.cu:                                            ; preds = %bb.ct, %bb.cs
   %conflict.rdx88 = or i1 %conflict.rdx, %found.conflict87
   br label %bb.cv
 
-bb.cv:                                            ; preds = %.loopexit375.us.i.i.i, %.lr.ph406.us.i.i.i
+bb.cv:                                            ; preds = %.lr.ph406.us.i.i.i, %.loopexit375.us.i.i.i
   %.0227405.us.i.i.i = phi i32 [ 0, %.lr.ph406.us.i.i.i ], [ %i.aus, %.loopexit375.us.i.i.i ] ; 4 uses
   %.2235403.us.i.i.i = phi ptr [ %.1234410.us.i.i.i, %.lr.ph406.us.i.i.i ], [ %i.auu, %.loopexit375.us.i.i.i ] ; 44 uses
   %.2238401.us.i.i.i = phi ptr [ %.1237409.us.i.i.i, %.lr.ph406.us.i.i.i ], [ %i.aut, %.loopexit375.us.i.i.i ] ; 49 uses
@@ -2063,7 +2063,7 @@ bb.cw:                                            ; preds = %.loopexit371.us.i.i
   %wide.trip.count462.i.i.i = zext nneg i32 %.0225.us.i.i.i to i64
   br label %.lr.ph383.us.us.i.i.i
 
-.lr.ph383.us.us.i.i.i:                            ; preds = %._crit_edge.us.us.i.i.i, %.lr.ph383.us.us.preheader.i.i.i
+.lr.ph383.us.us.i.i.i:                            ; preds = %.lr.ph383.us.us.preheader.i.i.i, %._crit_edge.us.us.i.i.i
   %indvars.iv459.i.i.i = phi i64 [ %i.pc, %.lr.ph383.us.us.preheader.i.i.i ], [ %indvars.iv.next460.i.i.i, %._crit_edge.us.us.i.i.i ] ; 3 uses
   %i.pd = trunc i64 %indvars.iv459.i.i.i to i32
   %i.pe = mul i32 %i.ee, %i.pd
@@ -2189,7 +2189,7 @@ bb.cx:                                            ; preds = %.loopexit.us.us.i.i
   %i.sb = zext nneg i32 %.1.lcssa.us.i.i.i to i64
   br label %.lr.ph391.us.us.i.i.i
 
-.lr.ph391.us.us.i.i.i:                            ; preds = %._crit_edge.us395.us.i.i.i, %.lr.ph391.us.us.preheader.i.i.i
+.lr.ph391.us.us.i.i.i:                            ; preds = %.lr.ph391.us.us.preheader.i.i.i, %._crit_edge.us395.us.i.i.i
   %indvars.iv473.i.i.i = phi i64 [ %i.sb, %.lr.ph391.us.us.preheader.i.i.i ], [ %indvars.iv.next474.i.i.i, %._crit_edge.us395.us.i.i.i ] ; 3 uses
   %i.sc = trunc i64 %indvars.iv473.i.i.i to i32
   %i.sd = mul i32 %i.ee, %i.sc
@@ -2592,7 +2592,7 @@ bb.da:                                            ; preds = %._crit_edge.us424.i
   tail call void %i.gk(ptr noundef %i.auv, ptr noundef %i.auv, i64 noundef %i.iy, ptr noundef %i.gi), !inline_history !106
   br label %bb.db
 
-bb.db:                                            ; preds = %._crit_edge.us424.i.i.i, %bb.da
+bb.db:                                            ; preds = %bb.da, %._crit_edge.us424.i.i.i
   %i.auw = add nuw nsw i32 %.0228411.us.i.i.i, 1  ; 2 uses
   %exitcond493.not.i.i.i = icmp eq i32 %i.auw, %i.dd
   br i1 %exitcond493.not.i.i.i, label %._crit_edge413.i.i.i, label %.lr.ph406.us.i.i.i, !llvm.loop !107
@@ -2902,11 +2902,11 @@ bb.a:
   %ident.check.not = icmp eq i32 %i.ag, 1
   br label %bb.b
 
-bb.b:                                             ; preds = %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i, %.lr.ph.i.i.i
-  %indvar = phi i32 [ %indvar.next, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ], [ 0, %.lr.ph.i.i.i ] ; 16 uses
-  %i.cn = phi ptr [ %i.fr, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ], [ %.pre222.i.i.i, %.lr.ph.i.i.i ] ; 2 uses
-  %i.co = phi ptr [ %i.fs, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ], [ %.pre220.i.i.i, %.lr.ph.i.i.i ] ; 2 uses
-  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ], [ %i.ax, %.lr.ph.i.i.i ] ; 3 uses
+bb.b:                                             ; preds = %.lr.ph.i.i.i, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i
+  %indvar = phi i32 [ 0, %.lr.ph.i.i.i ], [ %indvar.next, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ] ; 16 uses
+  %i.cn = phi ptr [ %.pre222.i.i.i, %.lr.ph.i.i.i ], [ %i.fr, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ] ; 2 uses
+  %i.co = phi ptr [ %.pre220.i.i.i, %.lr.ph.i.i.i ], [ %i.fs, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ] ; 2 uses
+  %indvars.iv.i.i.i = phi i64 [ %i.ax, %.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i ] ; 3 uses
   %i.cp = add i32 %i.ah, %indvar
   %i.cq = mul i32 %i.ad, %i.cp
   %i.cr = sext i32 %i.cq to i64
@@ -3042,7 +3042,7 @@ bb.f:                                             ; preds = %bb.e
   %lcmp.mod299.not = icmp eq i64 %xtraiter298, 0
   br label %.preheader.i.i.i.i
 
-.preheader.i.i.i.i:                               ; preds = %._crit_edge.i.i.i.i, %.preheader.preheader.i.i.i.i
+.preheader.i.i.i.i:                               ; preds = %.preheader.preheader.i.i.i.i, %._crit_edge.i.i.i.i
   %.01320.i.i.i.i = phi i32 [ %i.gh, %._crit_edge.i.i.i.i ], [ 0, %.preheader.preheader.i.i.i.i ]
   %.01419.i.i.i.i = phi ptr [ %i.gi, %._crit_edge.i.i.i.i ], [ %i.fi, %.preheader.preheader.i.i.i.i ] ; 7 uses
   %.01518.i.i.i.i = phi ptr [ %i.gj, %._crit_edge.i.i.i.i ], [ %i.fm, %.preheader.preheader.i.i.i.i ] ; 7 uses
@@ -3139,7 +3139,7 @@ bb.g:                                             ; preds = %bb.e
   %cmp.n69 = icmp eq i64 %n.vec62, %wide.trip.count.i85.i.i.i
   br label %.preheader.i86.i.i.i
 
-.preheader.i86.i.i.i:                             ; preds = %._crit_edge.i93.i.i.i, %.preheader.preheader.i84.i.i.i
+.preheader.i86.i.i.i:                             ; preds = %.preheader.preheader.i84.i.i.i, %._crit_edge.i93.i.i.i
   %.01320.i87.i.i.i = phi i32 [ %i.ht, %._crit_edge.i93.i.i.i ], [ 0, %.preheader.preheader.i84.i.i.i ]
   %.01419.i88.i.i.i = phi ptr [ %i.hu, %._crit_edge.i93.i.i.i ], [ %i.fi, %.preheader.preheader.i84.i.i.i ] ; 3 uses
   %.01518.i89.i.i.i = phi ptr [ %i.hv, %._crit_edge.i93.i.i.i ], [ %i.fm, %.preheader.preheader.i84.i.i.i ] ; 3 uses
@@ -3151,20 +3151,22 @@ vector.body63:                                    ; preds = %.preheader.i86.i.i.
   %wide.load65 = load <4 x float>, ptr %i.hb, align 4, !tbaa !70 ; 2 uses
   %i.hc = tail call <4 x float> @llvm.fabs.v4f32(<4 x float> %wide.load65) ; 2 uses
   %i.hd = bitcast <4 x float> %i.hc to <4 x i32>  ; 5 uses
-  %i.he = icmp samesign ult <4 x i32> %i.hd, splat (i32 1199570944)
+  %2 = icmp samesign ult <4 x i32> %i.hd, splat (i32 1199570944)
+  %3 = add nsw <4 x i32> %i.hd, splat (i32 -947912704)
+  %i.he = icmp ult <4 x i32> %3, splat (i32 251658240)
   %i.hf = add nuw nsw <4 x i32> %i.hd, splat (i32 134221823)
   %i.hg = lshr <4 x i32> %i.hd, splat (i32 13)
   %i.hh = and <4 x i32> %i.hg, splat (i32 1)
   %i.hi = add nuw nsw <4 x i32> %i.hf, %i.hh
   %i.hj = lshr <4 x i32> %i.hi, splat (i32 13)
-  %2 = icmp samesign ult <4 x i32> %i.hd, splat (i32 947912704)
+  %4 = trunc <4 x i32> %i.hj to <4 x i16>
   %i.hk = fadd <4 x float> %i.hc, splat (float 5.000000e-01)
   %i.hl = bitcast <4 x float> %i.hk to <4 x i32>
-  %3 = icmp samesign ugt <4 x i32> %i.hd, splat (i32 2139095040)
-  %4 = select <4 x i1> %3, <4 x i16> splat (i16 32256), <4 x i16> splat (i16 31744)
-  %predphi.v = select <4 x i1> %2, <4 x i32> %i.hl, <4 x i32> %i.hj
-  %predphi = trunc <4 x i32> %predphi.v to <4 x i16>
-  %predphi66 = select <4 x i1> %i.he, <4 x i16> %predphi, <4 x i16> %4
+  %5 = trunc <4 x i32> %i.hl to <4 x i16>
+  %6 = icmp samesign ugt <4 x i32> %i.hd, splat (i32 2139095040)
+  %7 = select <4 x i1> %6, <4 x i16> splat (i16 32256), <4 x i16> splat (i16 31744)
+  %predphi = select <4 x i1> %2, <4 x i16> %5, <4 x i16> %7
+  %predphi66 = select <4 x i1> %i.he, <4 x i16> %4, <4 x i16> %predphi
   %i.hm = bitcast <4 x float> %wide.load65 to <4 x i32>
   %i.hn = lshr <4 x i32> %i.hm, splat (i32 16)
   %i.ho = trunc nuw <4 x i32> %i.hn to <4 x i16>
@@ -3224,7 +3226,7 @@ bb.k:                                             ; preds = %bb.i
   %i.in = trunc i32 %i.im to i16
   br label %_ZN2cv6hfloatC2Ef.exit.i.i.i.i
 
-_ZN2cv6hfloatC2Ef.exit.i.i.i.i:                   ; preds = %bb.k, %bb.j, %bb.h
+_ZN2cv6hfloatC2Ef.exit.i.i.i.i:                   ; preds = %bb.h, %bb.j, %bb.k
   %i.io = phi i16 [ %i.ih, %bb.j ], [ %i.in, %bb.k ], [ %i.id, %bb.h ]
   %i.ip = bitcast float %i.hy to i32
   %i.iq = lshr i32 %i.ip, 16
@@ -3253,7 +3255,7 @@ bb.l:                                             ; preds = %bb.e
   %i.iw = add nsw i64 %i.cw, -1
   br label %.preheader.i98.i.i.i
 
-.preheader.i98.i.i.i:                             ; preds = %._crit_edge.i105.i.i.i, %.preheader.preheader.i96.i.i.i
+.preheader.i98.i.i.i:                             ; preds = %.preheader.preheader.i96.i.i.i, %._crit_edge.i105.i.i.i
   %.01320.i99.i.i.i = phi i32 [ %i.kf, %._crit_edge.i105.i.i.i ], [ 0, %.preheader.preheader.i96.i.i.i ]
   %.01419.i100.i.i.i = phi ptr [ %i.kg, %._crit_edge.i105.i.i.i ], [ %i.fi, %.preheader.preheader.i96.i.i.i ] ; 5 uses
   %.01518.i101.i.i.i = phi ptr [ %i.kh, %._crit_edge.i105.i.i.i ], [ %i.fm, %.preheader.preheader.i96.i.i.i ] ; 5 uses
@@ -3378,7 +3380,7 @@ bb.n:                                             ; preds = %bb.m
   %cmp.n98 = icmp eq i64 %n.vec90, %wide.trip.count.i109.i.i.i
   br label %.preheader.i110.i.i.i
 
-.preheader.i110.i.i.i:                            ; preds = %._crit_edge.i117.i.i.i, %.preheader.preheader.i108.i.i.i
+.preheader.i110.i.i.i:                            ; preds = %.preheader.preheader.i108.i.i.i, %._crit_edge.i117.i.i.i
   %.01320.i111.i.i.i = phi i32 [ %i.lz, %._crit_edge.i117.i.i.i ], [ 0, %.preheader.preheader.i108.i.i.i ]
   %.01419.i112.i.i.i = phi ptr [ %i.ma, %._crit_edge.i117.i.i.i ], [ %i.fi, %.preheader.preheader.i108.i.i.i ] ; 3 uses
   %.01518.i113.i.i.i = phi ptr [ %i.mb, %._crit_edge.i117.i.i.i ], [ %i.fm, %.preheader.preheader.i108.i.i.i ] ; 3 uses
@@ -3400,8 +3402,8 @@ vector.body91:                                    ; preds = %.preheader.i110.i.i
   %i.lr = fadd <4 x float> %i.lq, splat (float f0xB8800000)
   %i.ls = bitcast <4 x float> %i.lr to <4 x i32>
   %i.lt = or <4 x i32> %i.lj, splat (i32 1879048192)
-  %predphi94 = select <4 x i1> %i.lo, <4 x i32> %i.ls, <4 x i32> %i.ll
-  %predphi95 = select <4 x i1> %i.ln, <4 x i32> %i.lt, <4 x i32> %predphi94
+  %predphi94 = select <4 x i1> %i.ln, <4 x i32> %i.lt, <4 x i32> %i.ll
+  %predphi95 = select <4 x i1> %i.lo, <4 x i32> %i.ls, <4 x i32> %predphi94
   %i.lu = sext <4 x i16> %wide.load93 to <4 x i32>
   %i.lv = and <4 x i32> %i.lu, splat (i32 -2147483648)
   %i.lw = or <4 x i32> %predphi95, %i.lv
@@ -3451,7 +3453,7 @@ bb.p:                                             ; preds = %scalar.ph87
   %i.mo = bitcast float %i.mn to i32
   br label %_ZNK2cv6hfloatcvfEv.exit.i.i.i.i
 
-_ZNK2cv6hfloatcvfEv.exit.i.i.i.i:                 ; preds = %bb.p, %bb.o, %scalar.ph87
+_ZNK2cv6hfloatcvfEv.exit.i.i.i.i:                 ; preds = %scalar.ph87, %bb.o, %bb.p
   %i.mp = phi i32 [ %i.mk, %bb.o ], [ %i.mo, %bb.p ], [ %i.mi, %scalar.ph87 ]
   %.signext.i.i.i.i.i = sext i16 %i.me to i32
   %i.mq = and i32 %.signext.i.i.i.i.i, -2147483648
@@ -3492,7 +3494,7 @@ bb.q:                                             ; preds = %bb.m
   %lcmp.mod293.not = icmp eq i64 %xtraiter292, 0
   br label %iter.check
 
-iter.check:                                       ; preds = %._crit_edge.i126.i.i.i, %.preheader.preheader.i120.i.i.i
+iter.check:                                       ; preds = %.preheader.preheader.i120.i.i.i, %._crit_edge.i126.i.i.i
   %.021.i.i.i.i = phi ptr [ %i.nl, %._crit_edge.i126.i.i.i ], [ %i.fi, %.preheader.preheader.i120.i.i.i ] ; 8 uses
   %.01520.i.i.i.i = phi i32 [ %i.nk, %._crit_edge.i126.i.i.i ], [ 0, %.preheader.preheader.i120.i.i.i ]
   %.01619.i.i.i.i = phi ptr [ %i.nm, %._crit_edge.i126.i.i.i ], [ %i.fm, %.preheader.preheader.i120.i.i.i ] ; 8 uses
@@ -3622,7 +3624,7 @@ bb.r:                                             ; preds = %bb.m
   %cmp.n173 = icmp eq i64 %n.vec165, %i.ej
   br label %.preheader.i130.i.i.i
 
-.preheader.i130.i.i.i:                            ; preds = %._crit_edge.i139.i.i.i, %.preheader.preheader.i128.i.i.i
+.preheader.i130.i.i.i:                            ; preds = %.preheader.preheader.i128.i.i.i, %._crit_edge.i139.i.i.i
   %.01320.i131.i.i.i = phi i32 [ %i.pc, %._crit_edge.i139.i.i.i ], [ 0, %.preheader.preheader.i128.i.i.i ]
   %.01419.i132.i.i.i = phi ptr [ %i.pd, %._crit_edge.i139.i.i.i ], [ %i.fi, %.preheader.preheader.i128.i.i.i ] ; 3 uses
   %.01518.i133.i.i.i = phi ptr [ %i.pe, %._crit_edge.i139.i.i.i ], [ %i.fm, %.preheader.preheader.i128.i.i.i ] ; 3 uses
@@ -3646,8 +3648,8 @@ vector.body166:                                   ; preds = %.preheader.i130.i.i
   %i.om = fadd <8 x float> %i.ol, splat (float f0xB8800000)
   %i.on = bitcast <8 x float> %i.om to <8 x i32>
   %i.oo = or <8 x i32> %i.oe, splat (i32 1879048192)
-  %predphi169 = select <8 x i1> %i.oj, <8 x i32> %i.on, <8 x i32> %i.og
-  %predphi170 = select <8 x i1> %i.oi, <8 x i32> %i.oo, <8 x i32> %predphi169
+  %predphi169 = select <8 x i1> %i.oi, <8 x i32> %i.oo, <8 x i32> %i.og
+  %predphi170 = select <8 x i1> %i.oj, <8 x i32> %i.on, <8 x i32> %predphi169
   %i.op = sext <8 x i16> %wide.load168 to <8 x i32>
   %i.oq = and <8 x i32> %i.op, splat (i32 -2147483648)
   %i.or = or <8 x i32> %predphi170, %i.oq         ; 2 uses
@@ -3705,7 +3707,7 @@ bb.t:                                             ; preds = %scalar.ph158
   %i.pr = bitcast float %i.pq to i32
   br label %_ZNK2cv6hfloatcvfEv.exit.i135.i.i.i
 
-_ZNK2cv6hfloatcvfEv.exit.i135.i.i.i:              ; preds = %bb.t, %bb.s, %scalar.ph158
+_ZNK2cv6hfloatcvfEv.exit.i135.i.i.i:              ; preds = %bb.s, %bb.t, %scalar.ph158
   %i.ps = phi i32 [ %i.pn, %bb.s ], [ %i.pr, %bb.t ], [ %i.pl, %scalar.ph158 ]
   %.signext.i.i136.i.i.i = sext i16 %i.ph to i32
   %i.pt = and i32 %.signext.i.i136.i.i.i, -2147483648
@@ -3746,7 +3748,7 @@ bb.v:                                             ; preds = %bb.u
   %lcmp.mod290.not = icmp eq i64 %xtraiter289, 0
   br label %.preheader.i144.i.i.i
 
-.preheader.i144.i.i.i:                            ; preds = %._crit_edge.i151.i.i.i, %.preheader.preheader.i142.i.i.i
+.preheader.i144.i.i.i:                            ; preds = %.preheader.preheader.i142.i.i.i, %._crit_edge.i151.i.i.i
   %.01320.i145.i.i.i = phi i32 [ %i.qw, %._crit_edge.i151.i.i.i ], [ 0, %.preheader.preheader.i142.i.i.i ]
   %.01419.i146.i.i.i = phi ptr [ %i.qx, %._crit_edge.i151.i.i.i ], [ %i.fi, %.preheader.preheader.i142.i.i.i ] ; 7 uses
   %.01518.i147.i.i.i = phi ptr [ %i.qy, %._crit_edge.i151.i.i.i ], [ %i.fm, %.preheader.preheader.i142.i.i.i ] ; 7 uses
@@ -3865,7 +3867,7 @@ bb.w:                                             ; preds = %bb.u
   %cmp.n222 = icmp eq i64 %n.vec214, %i.ej
   br label %.preheader.i156.i.i.i
 
-.preheader.i156.i.i.i:                            ; preds = %._crit_edge.i164.i.i.i, %.preheader.preheader.i154.i.i.i
+.preheader.i156.i.i.i:                            ; preds = %.preheader.preheader.i154.i.i.i, %._crit_edge.i164.i.i.i
   %.01320.i157.i.i.i = phi i32 [ %i.st, %._crit_edge.i164.i.i.i ], [ 0, %.preheader.preheader.i154.i.i.i ]
   %.01419.i158.i.i.i = phi ptr [ %i.su, %._crit_edge.i164.i.i.i ], [ %i.fi, %.preheader.preheader.i154.i.i.i ] ; 3 uses
   %.01518.i159.i.i.i = phi ptr [ %i.sv, %._crit_edge.i164.i.i.i ], [ %i.fm, %.preheader.preheader.i154.i.i.i ] ; 3 uses
@@ -3888,14 +3890,15 @@ vector.body215:                                   ; preds = %.preheader.i156.i.i
   %i.sj = and <8 x i32> %i.si, splat (i32 1)
   %i.sk = add nuw nsw <8 x i32> %i.sh, %i.sj
   %i.sl = lshr <8 x i32> %i.sk, splat (i32 13)
+  %8 = trunc <8 x i32> %i.sl to <8 x i16>
   %i.sm = icmp samesign ult <8 x i32> %i.sf, splat (i32 947912704)
   %i.sn = fadd <8 x float> %i.se, splat (float 5.000000e-01)
   %i.so = bitcast <8 x float> %i.sn to <8 x i32>
-  %5 = icmp samesign ugt <8 x i32> %i.sf, splat (i32 2139095040)
-  %6 = select <8 x i1> %5, <8 x i16> splat (i16 32256), <8 x i16> splat (i16 31744)
-  %predphi218.v = select <8 x i1> %i.sm, <8 x i32> %i.so, <8 x i32> %i.sl
-  %predphi218 = trunc <8 x i32> %predphi218.v to <8 x i16>
-  %predphi219.a = select <8 x i1> %i.sg, <8 x i16> %predphi218, <8 x i16> %6
+  %9 = trunc <8 x i32> %i.so to <8 x i16>
+  %10 = icmp samesign ugt <8 x i32> %i.sf, splat (i32 2139095040)
+  %11 = select <8 x i1> %10, <8 x i16> splat (i16 32256), <8 x i16> splat (i16 31744)
+  %predphi219 = select <8 x i1> %i.sg, <8 x i16> %8, <8 x i16> %11
+  %predphi219.a = select <8 x i1> %i.sm, <8 x i16> %9, <8 x i16> %predphi219
   %i.sp = and <8 x i16> %wide.load217, splat (i16 -32768)
   %i.sq = or <8 x i16> %predphi219.a, %i.sp
   %i.sr = getelementptr inbounds nuw [2 x i8], ptr %.01518.i159.i.i.i, i64 %index216
@@ -3955,7 +3958,7 @@ bb.aa:                                            ; preds = %bb.y
   %i.tq = trunc i32 %i.tp to i16
   br label %_ZN2cv6hfloatC2Ef.exit.i161.i.i.i
 
-_ZN2cv6hfloatC2Ef.exit.i161.i.i.i:                ; preds = %bb.aa, %bb.z, %bb.x
+_ZN2cv6hfloatC2Ef.exit.i161.i.i.i:                ; preds = %bb.x, %bb.aa, %bb.z
   %i.tr = phi i16 [ %i.tk, %bb.z ], [ %i.tq, %bb.aa ], [ %i.tg, %bb.x ]
   %i.ts = and i16 %i.sy, -32768
   %i.tt = or i16 %i.tr, %i.ts
@@ -3995,7 +3998,7 @@ bb.ab:                                            ; preds = %bb.u
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br label %iter.check259
 
-iter.check259:                                    ; preds = %._crit_edge.i177.i.i.i, %.preheader.preheader.i167.i.i.i
+iter.check259:                                    ; preds = %.preheader.preheader.i167.i.i.i, %._crit_edge.i177.i.i.i
   %.021.i170.i.i.i = phi ptr [ %i.un, %._crit_edge.i177.i.i.i ], [ %i.fi, %.preheader.preheader.i167.i.i.i ] ; 8 uses
   %.01520.i171.i.i.i = phi i32 [ %i.um, %._crit_edge.i177.i.i.i ], [ 0, %.preheader.preheader.i167.i.i.i ]
   %.01619.i172.i.i.i = phi ptr [ %i.uo, %._crit_edge.i177.i.i.i ], [ %i.fm, %.preheader.preheader.i167.i.i.i ] ; 8 uses
@@ -4102,7 +4105,7 @@ vec.epilog.scalar.ph261:                          ; preds = %vec.epilog.scalar.p
   %exitcond.not.i176.i.i.i.3 = icmp eq i64 %indvars.iv.next.i175.i.i.i.3, %wide.trip.count.i168.i.i.i
   br i1 %exitcond.not.i176.i.i.i.3, label %._crit_edge.i177.i.i.i, label %vec.epilog.scalar.ph261, !llvm.loop !184
 
-_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i: ; preds = %._crit_edge.i177.i.i.i, %._crit_edge.i164.i.i.i, %._crit_edge.i151.i.i.i, %._crit_edge.i139.i.i.i, %._crit_edge.i126.i.i.i, %._crit_edge.i117.i.i.i, %._crit_edge.i105.i.i.i, %._crit_edge.i93.i.i.i, %._crit_edge.i.i.i.i, %bb.ab, %bb.w, %bb.v, %bb.u, %bb.r, %bb.q, %bb.n, %bb.m, %bb.l, %bb.g, %bb.f, %bb.e, %bb.d
+_ZN2cv3dnn14dnn5_v20260605L27repackDepthwiseWeightsBlockIffEEvPKT_PT0_iii.exit.i.i.i: ; preds = %._crit_edge.i177.i.i.i, %._crit_edge.i164.i.i.i, %._crit_edge.i151.i.i.i, %._crit_edge.i139.i.i.i, %._crit_edge.i126.i.i.i, %._crit_edge.i117.i.i.i, %._crit_edge.i105.i.i.i, %._crit_edge.i93.i.i.i, %._crit_edge.i.i.i.i, %bb.ab, %bb.w, %bb.v, %bb.r, %bb.q, %bb.n, %bb.l, %bb.g, %bb.f, %bb.u, %bb.d, %bb.m, %bb.e
   %indvars.iv.next.i.i.i = add nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
   %i.vb = load i32, ptr %i.ai, align 4, !tbaa !38
   %i.vc = sext i32 %i.vb to i64

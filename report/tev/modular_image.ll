@@ -202,7 +202,7 @@ _ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn18010
   store ptr %i.di, ptr %i.cy, align 8, !tbaa !41
   br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i.i27:                   ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26
+.lr.ph.i.i.i.i.i.i.i.i.i.i.i27:                   ; preds = %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27
   %.014.i.i.i.i.i.i.i.i.i.i.i28 = phi ptr [ %i.dl, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27 ], [ %i.cz, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26 ] ; 2 uses
   %.01113.i.i.i.i.i.i.i.i.i.i.i29 = phi ptr [ %i.dm, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27 ], [ %i.dh, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26 ] ; 3 uses
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13SqueezeParamsE, i64 16), ptr %.01113.i.i.i.i.i.i.i.i.i.i.i29, align 8, !tbaa !39
@@ -222,7 +222,7 @@ _ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE18__construct_at_endIP
   store ptr %i.dq, ptr %i.cx, align 8, !tbaa !46
   br label %_ZNSt3__116allocator_traitsINS_9allocatorIN3jxl9TransformEEEE9constructB8nn180100IS3_JRS3_EvEEvRS4_PT_DpOT0_.exit.i.i.i32
 
-_ZNSt3__116allocator_traitsINS_9allocatorIN3jxl9TransformEEEE9constructB8nn180100IS3_JRS3_EvEEvRS4_PT_DpOT0_.exit.i.i.i32: ; preds = %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE18__construct_at_endIPS2_S7_EEvT_T0_m.exit.i.i.i.i.i.i.i.i31, %.lr.ph.i.i.i22
+_ZNSt3__116allocator_traitsINS_9allocatorIN3jxl9TransformEEEE9constructB8nn180100IS3_JRS3_EvEEvRS4_PT_DpOT0_.exit.i.i.i32: ; preds = %.lr.ph.i.i.i22, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE18__construct_at_endIPS2_S7_EEvT_T0_m.exit.i.i.i.i.i.i.i.i31
   %i.dr = getelementptr inbounds nuw i8, ptr %.01115.i.i.i24, i64 56
   %i.ds = getelementptr inbounds nuw i8, ptr %.016.i.i.i23, i64 56
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.dr, ptr noundef nonnull align 8 dereferenceable(10) %i.ds, i64 10, i1 false)
@@ -487,20 +487,26 @@ _ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.ex
   %i.o = shl nuw nsw i64 %i.n, 1
   %.sroa.speculated.i = tail call i64 @llvm.umax.i64(i64 %i.o, i64 %i.h)
   %.0.i = select i1 %.not.i, i64 %.sroa.speculated.i, i64 209622091746699450 ; 4 uses
-  %2 = icmp ne i64 %.0.i, 0
-  tail call void @llvm.assume(i1 %2)
-  %3 = icmp ugt i64 %.0.i, 209622091746699450
-  br i1 %3, label %bb.c, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i
+  %2 = icmp eq i64 %.0.i, 0
+  br i1 %2, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i, label %3
 
-bb.c:                                             ; preds = %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
+3:                                                ; preds = %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
+  %4 = icmp ugt i64 %.0.i, 209622091746699450
+  br i1 %4, label %bb.c, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit
+
+bb.c:                                             ; preds = %3
   tail call void @_ZSt28__throw_bad_array_new_lengthB8nn180100v() #17
   unreachable
 
-_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i: ; preds = %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
-  %4 = mul nuw i64 %.0.i, 88
-  %5 = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %4) #18 ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 %i.f ; 7 uses
-  %i.q = getelementptr inbounds nuw [88 x i8], ptr %5, i64 %.0.i
+_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit: ; preds = %3
+  %5 = mul nuw i64 %.0.i, 88
+  %6 = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %5) #18
+  br label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i
+
+_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i: ; preds = %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit, %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
+  %storemerge = phi ptr [ %6, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit ], [ null, %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit ] ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %storemerge, i64 %i.f ; 7 uses
+  %i.q = getelementptr inbounds nuw [88 x i8], ptr %storemerge, i64 %.0.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(84) %i.p, ptr noundef nonnull align 8 dereferenceable(84) %1, i64 24, i1 false)
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 24
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 24

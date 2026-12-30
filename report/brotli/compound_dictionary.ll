@@ -35,32 +35,38 @@ bb.a:
 ._crit_edge.a:                                    ; preds = %.lr.ph.3, %.lr.ph.a, %.lr.ph.1, %.lr.ph.2, %bb.a
   %.014.lcssa = phi i32 [ 17, %bb.a ], [ 18, %.lr.ph.a ], [ 19, %.lr.ph.1 ], [ 20, %.lr.ph.2 ], [ %spec.select.a, %.lr.ph.3 ] ; 5 uses
   %.013.lcssa = phi i32 [ 7, %bb.a ], [ 8, %.lr.ph.a ], [ 9, %.lr.ph.1 ], [ 10, %.lr.ph.2 ], [ %spec.select55, %.lr.ph.3 ] ; 4 uses
-  %i.f = shl nuw i32 1, %.013.lcssa               ; 2 uses
+  %3 = shl nuw i32 1, %.013.lcssa                 ; 2 uses
+  %i.f = shl nuw nsw i32 1, %.014.lcssa
   %i.g = sub nuw nsw i32 64, %.014.lcssa
-  %i.h = add i32 %i.f, -1
+  %i.h = add i32 %3, -1
   %i.i = zext nneg i32 %.013.lcssa to i64         ; 2 uses
-  %i.j = shl i64 4, %i.i
+  %4 = shl i64 4, %i.i
+  %i.j = shl i64 8, %i.i
   %i.k = zext nneg i32 %.014.lcssa to i64         ; 2 uses
-  %i.l = shl nuw nsw i64 2, %i.k                  ; 2 uses
+  %5 = shl nuw nsw i64 2, %i.k                    ; 2 uses
+  %6 = shl nuw nsw i64 4, %i.k
+  %i.l = shl i64 %2, 2
+  %7 = add i64 %5, %i.l
+  %8 = add i64 %7, %6
+  %9 = add i64 %8, %i.j                           ; 2 uses
   %i.m = sub nuw nsw i32 %.014.lcssa, %.013.lcssa
   %i.n = icmp samesign ugt i32 %i.m, 15
-  br i1 %i.n, label %CreatePreparedDictionaryWithParams.exit, label %bb.b
+  br i1 %i.n, label %CreatePreparedDictionaryWithParams.exit, label %10
 
-bb.b:                                             ; preds = %._crit_edge.a
-  %3 = shl i64 %2, 2
-  %4 = add i64 %i.l, %3
-  %5 = shl nuw nsw i64 4, %i.k
-  %6 = add i64 %4, %5
-  %7 = shl nuw nsw i64 8, %i.i
-  %8 = add i64 %6, %7                             ; 2 uses
-  %9 = shl nuw nsw i32 1, %.014.lcssa
-  %.not.i = icmp ne i64 %8, 0
-  tail call void @llvm.assume(i1 %.not.i)
-  %10 = tail call ptr @BrotliAllocate(ptr noundef %0, i64 noundef %8) #6 ; 6 uses
-  %i.o = zext i32 %i.f to i64                     ; 7 uses
-  %i.p = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %i.o ; 3 uses
+10:                                               ; preds = %._crit_edge.a
+  %.not = icmp eq i64 %9, 0
+  br i1 %.not, label %bb.b, label %11
+
+11:                                               ; preds = %10
+  %12 = tail call ptr @BrotliAllocate(ptr noundef %0, i64 noundef %9) #6
+  br label %bb.b
+
+bb.b:                                             ; preds = %10, %11
+  %13 = phi ptr [ %12, %11 ], [ null, %10 ]       ; 6 uses
+  %i.o = zext i32 %3 to i64                       ; 7 uses
+  %i.p = getelementptr inbounds nuw [4 x i8], ptr %13, i64 %i.o ; 3 uses
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.o ; 5 uses
-  %i.r = zext nneg i32 %9 to i64                  ; 7 uses
+  %i.r = zext nneg i32 %i.f to i64                ; 7 uses
   %i.s = getelementptr inbounds nuw [2 x i8], ptr %i.q, i64 %i.r ; 4 uses
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.r ; 6 uses
   %i.u = shl nuw nsw i64 %i.r, 1
@@ -72,7 +78,7 @@ bb.b:                                             ; preds = %._crit_edge.a
   %i.w = zext nneg i32 %i.g to i64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.e, %.lr.ph.i
+bb.c:                                             ; preds = %.lr.ph.i, %bb.e
   %.0178215.i = phi i32 [ 0, %.lr.ph.i ], [ %i.am, %bb.e ] ; 4 uses
   %i.x = zext i32 %.0178215.i to i64              ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 %i.x
@@ -91,7 +97,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !23
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.d, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.d
   %i.ai = phi i32 [ %i.ah, %bb.d ], [ -1, %bb.c ]
   %i.aj = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %i.x
   store i32 %i.ai, ptr %i.aj, align 4, !tbaa !23
@@ -144,7 +150,7 @@ bb.h:                                             ; preds = %bb.f
   %storemerge.i = phi i32 [ 32, %.preheader213.i ], [ %storemerge222.us.i, %bb.g ]
   %.0167.lcssa.i = phi i32 [ 0, %.preheader213.i ], [ %i.aw, %bb.g ] ; 2 uses
   store i32 %storemerge.i, ptr %i.aq, align 4, !tbaa !23
-  %i.ba = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %indvars.iv.i
+  %i.ba = getelementptr inbounds nuw [4 x i8], ptr %13, i64 %indvars.iv.i
   store i32 %.0167.lcssa.i, ptr %i.ba, align 4, !tbaa !23
   %i.bb = add i32 %.0167.lcssa.i, %.0175227.i     ; 3 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -154,8 +160,8 @@ bb.h:                                             ; preds = %bb.f
 .new:                                             ; preds = %._crit_edge.i
   %i.bc = zext i32 %i.bb to i64                   ; 2 uses
   %i.bd = shl nuw nsw i64 %i.bc, 2
-  %i.be = add nuw nsw i64 %i.l, 32
-  %i.bf = add nuw i64 %i.be, %i.j
+  %i.be = add nuw nsw i64 %5, 32
+  %i.bf = add nuw i64 %i.be, %4
   %i.bg = add i64 %i.bf, %i.bd                    ; 2 uses
   %.not193.i = icmp ne i64 %i.bg, 0
   tail call void @llvm.assume(i1 %.not193.i)
@@ -187,14 +193,14 @@ bb.i:                                             ; preds = %bb.i, %.new
   %niter = phi i64 [ 0, %.new ], [ %niter.next.1, %bb.i ]
   %i.bs = getelementptr inbounds nuw [4 x i8], ptr %i.bi, i64 %indvars.iv237.i
   store i32 %.3229.i, ptr %i.bs, align 4, !tbaa !23
-  %i.bt = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %indvars.iv237.i ; 2 uses
+  %i.bt = getelementptr inbounds nuw [4 x i8], ptr %13, i64 %indvars.iv237.i ; 2 uses
   %i.bu = load i32, ptr %i.bt, align 4, !tbaa !23
   %i.bv = add i32 %i.bu, %.3229.i                 ; 2 uses
   store i32 0, ptr %i.bt, align 4, !tbaa !23
   %indvars.iv.next238.i = or disjoint i64 %indvars.iv237.i, 1 ; 2 uses
   %i.bw = getelementptr inbounds nuw [4 x i8], ptr %i.bi, i64 %indvars.iv.next238.i
   store i32 %i.bv, ptr %i.bw, align 4, !tbaa !23
-  %i.bx = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %indvars.iv.next238.i ; 2 uses
+  %i.bx = getelementptr inbounds nuw [4 x i8], ptr %13, i64 %indvars.iv.next238.i ; 2 uses
   %i.by = load i32, ptr %i.bx, align 4, !tbaa !23
   %i.bz = add i32 %i.by, %i.bv
   store i32 0, ptr %i.bx, align 4, !tbaa !23
@@ -209,7 +215,7 @@ bb.i:                                             ; preds = %bb.i, %.new
   %i.ca = zext nneg i32 %i.h to i64
   br label %.preheader.i
 
-.preheader.i:                                     ; preds = %bb.n, %.preheader.preheader.i.unr-lcssa
+.preheader.i:                                     ; preds = %.preheader.preheader.i.unr-lcssa, %bb.n
   %indvars.iv243.i = phi i64 [ 0, %.preheader.preheader.i.unr-lcssa ], [ %indvars.iv.next244.i, %bb.n ] ; 6 uses
   %i.cb = getelementptr inbounds nuw [2 x i8], ptr %i.q, i64 %indvars.iv243.i
   %i.cc = load i16, ptr %i.cb, align 2, !tbaa !22
@@ -227,7 +233,7 @@ bb.j:                                             ; preds = %.preheader.i
   br label %bb.n
 
 bb.k:                                             ; preds = %.preheader.i
-  %i.cj = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %i.ce ; 2 uses
+  %i.cj = getelementptr inbounds nuw [4 x i8], ptr %13, i64 %i.ce ; 2 uses
   %i.ck = load i32, ptr %i.cj, align 4, !tbaa !23 ; 3 uses
   %i.cl = zext i32 %i.ck to i64
   %i.cm = trunc i32 %i.ck to i16
@@ -321,10 +327,10 @@ bb.n:                                             ; preds = %.epilog-lcssa, %bb.
   br i1 %exitcond247.not.i, label %bb.o, label %.preheader.i, !llvm.loop !20
 
 bb.o:                                             ; preds = %bb.n
-  tail call void @BrotliFree(ptr noundef %0, ptr noundef nonnull %10) #6
+  tail call void @BrotliFree(ptr noundef %0, ptr noundef nonnull %13) #6
   br label %CreatePreparedDictionaryWithParams.exit
 
-CreatePreparedDictionaryWithParams.exit:          ; preds = %._crit_edge.a, %bb.o
+CreatePreparedDictionaryWithParams.exit:          ; preds = %bb.o, %._crit_edge.a
   %.0182.i = phi ptr [ %i.bh, %bb.o ], [ null, %._crit_edge.a ]
   ret ptr %.0182.i
 }

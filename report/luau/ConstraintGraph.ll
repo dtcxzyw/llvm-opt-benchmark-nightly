@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %_ZNSt6vectorIPKN4Lu
   tail call void @_ZdlPv(ptr noundef nonnull %i.h) #27
   br label %_ZN4Luau12DenseHashMapIPKNS_4TypeEbNS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit
 
-_ZN4Luau12DenseHashMapIPKNS_4TypeEbNS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit: ; preds = %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit, %bb.c
+_ZN4Luau12DenseHashMapIPKNS_4TypeEbNS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit: ; preds = %bb.c, %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit
   ret void
 }
 
@@ -607,7 +607,7 @@ bb.a:                                             ; preds = %.lr.ph.i
   br i1 %i.q, label %._crit_edge.i, label %.lr.ph.i
 
 _ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit: ; preds = %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer, %bb.p
-  %.sroa.0.0.a = phi ptr [ %.sroa.0.3, %bb.p ], [ %.sroa.0.0.ph, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer ] ; 11 uses
+  %.sroa.0.0.a = phi ptr [ %.sroa.0.3, %bb.p ], [ %.sroa.0.0.ph, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer ] ; 12 uses
   %.sroa.15.0 = phi i64 [ %.sroa.15.2, %bb.p ], [ %.sroa.15.0.ph, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer ] ; 11 uses
   %.sroa.26.0 = phi i64 [ %.sroa.26.2, %bb.p ], [ %.sroa.26.0.ph136, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer ] ; 5 uses
   %i.r = icmp eq i64 %.sroa.26.0, 0
@@ -620,7 +620,7 @@ bb.c:                                             ; preds = %bb.b
   %i.s = add i64 %.sroa.15.0, -1                  ; 4 uses
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.f, %bb.c
+bb.d:                                             ; preds = %bb.c, %bb.f
   %.pn.i.i = phi i64 [ %i.cb, %bb.c ], [ %i.y, %bb.f ]
   %.01832.i.i = phi i64 [ 0, %bb.c ], [ %i.x, %bb.f ]
   %.01933.i.i = and i64 %.pn.i.i, %i.s            ; 2 uses
@@ -685,7 +685,7 @@ bb.i:                                             ; preds = %bb.h
 .lr.ph.preheader.i.i.i40:                         ; preds = %.loopexit.i.i13
   %i.am = shl i64 %spec.select.i38, 3             ; 2 uses
   %i.an = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.am) #32
-          to label %.lr.ph.i.i.i42.preheader unwind label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a ; 2 uses
+          to label %.lr.ph.i.i.i42.preheader unwind label %3 ; 2 uses
 
 .lr.ph.i.i.i42.preheader:                         ; preds = %.lr.ph.preheader.i.i.i40
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.an, i8 0, i64 %i.am, i1 false), !tbaa !101
@@ -693,21 +693,21 @@ bb.i:                                             ; preds = %bb.h
 
 _ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERKS4_m.exit.i47: ; preds = %.lr.ph.i.i.i42.preheader, %.loopexit.i.i13
   %.sroa.0.0.i48 = phi ptr [ null, %.loopexit.i.i13 ], [ %i.an, %.lr.ph.i.i.i42.preheader ] ; 6 uses
-  br i1 %i.ak, label %._crit_edge28.i63.thread, label %.lr.ph27.i51
+  br i1 %i.ak, label %._crit_edge28.i63, label %.lr.ph27.i51
 
 .lr.ph27.i51:                                     ; preds = %_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERKS4_m.exit.i47
   %i.ao = add i64 %i.al, -1                       ; 3 uses
   br label %bb.j
 
-._crit_edge28.i63:                                ; preds = %bb.m
+._crit_edge28.i63:                                ; preds = %bb.m, %_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERKS4_m.exit.i47
   %.not.i11.i64 = icmp eq ptr %.sroa.0.0.a, null
   br i1 %.not.i11.i64, label %_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i15, label %._crit_edge28.i63.thread
 
-._crit_edge28.i63.thread:                         ; preds = %_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EEC2ERKS4_m.exit.i47, %._crit_edge28.i63
+._crit_edge28.i63.thread:                         ; preds = %._crit_edge28.i63
   tail call void @_ZdlPv(ptr noundef nonnull %.sroa.0.0.a) #27
   br label %_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i15
 
-bb.j:                                             ; preds = %bb.m, %.lr.ph27.i51
+bb.j:                                             ; preds = %.lr.ph27.i51, %bb.m
   %.026.i52 = phi i64 [ 0, %.lr.ph27.i51 ], [ %i.bj, %bb.m ] ; 2 uses
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0.0.a, i64 %.026.i52
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !101 ; 5 uses
@@ -763,9 +763,9 @@ bb.m:                                             ; preds = %_ZN4Luau6detail14De
   %exitcond.not.i62 = icmp eq i64 %i.bj, %.sroa.15.0
   br i1 %exitcond.not.i62, label %._crit_edge28.i63, label %bb.j, !llvm.loop !322
 
-_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i15: ; preds = %.preheader, %._crit_edge28.i63, %._crit_edge28.i63.thread, %.thread107, %.thread, %bb.g
-  %.sroa.0.3 = phi ptr [ %.sroa.0.0.a, %bb.g ], [ %.sroa.0.0.a, %.thread107 ], [ %.sroa.0.0.i48, %._crit_edge28.i63 ], [ %.sroa.0.0.a, %.thread ], [ %.sroa.0.0.i48, %._crit_edge28.i63.thread ], [ %.sroa.0.0.a, %.preheader ] ; 6 uses
-  %.sroa.15.2 = phi i64 [ %.sroa.15.0, %bb.g ], [ %.sroa.15.0, %.thread107 ], [ %spec.select.i38, %._crit_edge28.i63 ], [ %.sroa.15.0, %.thread ], [ %spec.select.i38, %._crit_edge28.i63.thread ], [ %.sroa.15.0, %.preheader ] ; 3 uses
+_ZN4Luau6detail14DenseHashTableIPKNS_4TypeES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i15: ; preds = %.preheader, %._crit_edge28.i63.thread, %._crit_edge28.i63, %.thread107, %.thread, %bb.g
+  %.sroa.0.3 = phi ptr [ %.sroa.0.0.a, %bb.g ], [ %.sroa.0.0.a, %.thread107 ], [ %.sroa.0.0.i48, %._crit_edge28.i63.thread ], [ %.sroa.0.0.a, %.thread ], [ %.sroa.0.0.i48, %._crit_edge28.i63 ], [ %.sroa.0.0.a, %.preheader ] ; 6 uses
+  %.sroa.15.2 = phi i64 [ %.sroa.15.0, %bb.g ], [ %.sroa.15.0, %.thread107 ], [ %spec.select.i38, %._crit_edge28.i63.thread ], [ %.sroa.15.0, %.thread ], [ %spec.select.i38, %._crit_edge28.i63 ], [ %.sroa.15.0, %.preheader ] ; 3 uses
   %i.bk = add i64 %.sroa.15.2, -1                 ; 3 uses
   %.02136.i6.i16 = and i64 %i.bk, %i.cf           ; 3 uses
   %i.bl = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0.3, i64 %.02136.i6.i16
@@ -801,7 +801,12 @@ bb.n:                                             ; preds = %.lr.ph.i17
 _ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit26: ; preds = %.lr.ph.i17, %._crit_edge.i22
   %.sroa.26.2 = phi i64 [ %i.bp, %._crit_edge.i22 ], [ %.sroa.26.0, %.lr.ph.i17 ] ; 2 uses
   invoke void @_ZN4Luau15ConstraintGraph15shiftReferencesIPKNS_4TypeEEEvT_S5_(ptr noundef nonnull align 8 dereferenceable(264) %0, ptr noundef %.0.ph, ptr noundef %i.a)
-          to label %bb.o unwind label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a
+          to label %bb.o unwind label %.thread98
+
+.thread98:                                        ; preds = %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit26
+  %2 = landingpad { ptr, i32 }
+          cleanup
+  br label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a
 
 bb.o:                                             ; preds = %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit26
   br i1 %.not.i.i27, label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer.backedge, label %bb.p, !llvm.loop !323
@@ -837,12 +842,21 @@ _ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insert
   %.0.ph.be = phi ptr [ %i.cj, %_ZN4Luau3getINS_9Unifiable5BoundIPKNS_4TypeEEEEEPKT_S5_.exit ], [ null, %bb.o ]
   br label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit.outer
 
-_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a: ; preds = %.lr.ph.preheader.i.i.i40, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit26
-  %.sroa.0.1 = phi ptr [ %.sroa.0.3, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EE6insertERKS3_.exit26 ], [ %.sroa.0.0.a, %.lr.ph.preheader.i.i.i40 ]
-  %2 = landingpad { ptr, i32 }
-          cleanup
-  tail call void @_ZdlPv(ptr noundef nonnull %.sroa.0.1) #27
-  resume { ptr, i32 } %2
+3:                                                ; preds = %.lr.ph.preheader.i.i.i40
+  %4 = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  %.not.i13 = icmp eq ptr %.sroa.0.0.a, null
+  br i1 %.not.i13, label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit, label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a
+
+_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a: ; preds = %.thread98, %3
+  %5 = phi { ptr, i32 } [ %2, %.thread98 ], [ %4, %3 ]
+  %.sroa.0.1101 = phi ptr [ %.sroa.0.3, %.thread98 ], [ %.sroa.0.0.a, %3 ]
+  tail call void @_ZdlPv(ptr noundef nonnull %.sroa.0.1101) #27
+  br label %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit
+
+_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit: ; preds = %3, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a
+  %6 = phi { ptr, i32 } [ %4, %3 ], [ %5, %_ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.a ]
+  resume { ptr, i32 } %6
 
 _ZN4Luau12DenseHashSetIPKNS_4TypeENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit30: ; preds = %bb.d
   tail call void @_ZdlPv(ptr noundef nonnull %.sroa.0.0.a) #27
@@ -1245,8 +1259,8 @@ bb.y:                                             ; preds = %bb.x
   call void @__clang_call_terminate(ptr %i.cr) #26
   unreachable
 
-_ZNSt14_Optional_baseIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEELb0ELb0EED2Ev.exit26: ; preds = %bb.x, %bb.w, %bb.v
-  %.pn.pn = phi { ptr, i32 } [ %i.ch, %bb.v ], [ %i.ci, %bb.w ], [ %i.ci, %bb.x ]
+_ZNSt14_Optional_baseIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEELb0ELb0EED2Ev.exit26: ; preds = %bb.w, %bb.x, %bb.v
+  %.pn.pn = phi { ptr, i32 } [ %i.ch, %bb.v ], [ %i.ci, %bb.x ], [ %i.ci, %bb.w ]
   call void @_ZN4Luau18GenericTypeVisitorINS_12DenseHashSetIPvNS_16DenseHashPointerESt8equal_toIS2_EEEED2Ev(ptr noundef nonnull align 8 dead_on_return(113) dereferenceable(113) %6) #27
   br label %bb.z
 
@@ -1649,7 +1663,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = load ptr, ptr %0, align 8, !tbaa !113
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.g, %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.g
   %.2.i.pn.i.i = phi i64 [ %.2.i.i.i, %bb.d ], [ %i.af, %bb.g ]
   %.01828.i.i = phi i64 [ 0, %bb.d ], [ %i.ae, %bb.g ]
   %.01929.i.i = and i64 %.2.i.pn.i.i, %i.r        ; 2 uses
@@ -1674,7 +1688,7 @@ bb.g:                                             ; preds = %bb.f
   %.not.i.i = icmp ugt i64 %i.ae, %i.r
   br i1 %.not.i.i, label %.loopexit.i, label %bb.e, !llvm.loop !3
 
-.loopexit.i:                                      ; preds = %bb.g, %bb.f, %bb.c, %bb.b
+.loopexit.i:                                      ; preds = %bb.f, %bb.g, %bb.c, %bb.b
   tail call void @_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE6rehashEv(ptr noundef nonnull align 8 dereferenceable(42) %0)
   %.pre = load i64, ptr %i.a, align 8, !tbaa !111
   %.pre14 = load i64, ptr %i.c, align 8, !tbaa !112
@@ -1697,7 +1711,7 @@ _ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_
   %i.ar = load ptr, ptr %i.aq, align 8
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.m, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSF_.exit
+bb.h:                                             ; preds = %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSF_.exit, %bb.m
   %.2.i.pn.i = phi i64 [ %.2.i.i, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSF_.exit ], [ %i.bp, %bb.m ]
   %.02032.i = phi i64 [ 0, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSF_.exit ], [ %i.bo, %bb.m ]
   %.02133.i = and i64 %.2.i.pn.i, %i.ai           ; 2 uses
@@ -1771,9 +1785,9 @@ bb.n:                                             ; preds = %_ZN4Luau6detail14De
   store i8 %i.bt, ptr %i.bu, align 8, !tbaa !124
   br label %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit.thread
 
-_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit.thread: ; preds = %bb.l, %bb.m, %bb.n, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit
+_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit.thread: ; preds = %bb.m, %bb.l, %bb.n, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit
   %spec.select.i19 = phi ptr [ %i.as, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit ], [ %i.as, %bb.n ], [ %i.as, %bb.l ], [ null, %bb.m ]
-  %i.bv = phi i8 [ 0, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit ], [ 1, %bb.n ], [ 0, %bb.m ], [ 0, %bb.l ]
+  %i.bv = phi i8 [ 0, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit ], [ 1, %bb.n ], [ 0, %bb.l ], [ 0, %bb.m ]
   %i.bw = getelementptr inbounds nuw i8, ptr %spec.select.i19, i64 16
   %.fca.0.insert.i = insertvalue { ptr, i8 } poison, ptr %i.bw, 0
   %.fca.1.insert.i = insertvalue { ptr, i8 } %.fca.0.insert.i, i8 %i.bv, 1
@@ -1901,7 +1915,7 @@ _ZSt8_DestroyIPN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10Constrain
   store ptr %i.b, ptr %i.c, align 8, !tbaa !107
   br label %_ZNSt6vectorIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEESaISB_EE5clearEv.exit
 
-_ZNSt6vectorIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEESaISB_EE5clearEv.exit: ; preds = %bb.a, %_ZSt8_DestroyIPN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEESB_EvT_SD_RSaIT0_E.exit.i.i
+_ZNSt6vectorIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEESaISB_EE5clearEv.exit: ; preds = %_ZSt8_DestroyIPN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEESB_EvT_SD_RSaIT0_E.exit.i.i, %bb.a
   tail call void @_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE5clearEm(ptr noundef nonnull align 8 dereferenceable(48) %0, i64 noundef 32)
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 0, ptr %i.m, align 8, !tbaa !120
@@ -2304,7 +2318,7 @@ bb.c:                                             ; preds = %bb.b
   %i.o = load ptr, ptr %i.a, align 8, !tbaa !67
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.f, %bb.c
+bb.d:                                             ; preds = %bb.c, %bb.f
   %.pn.i.i = phi i64 [ %i.n, %bb.c ], [ %i.u, %bb.f ]
   %.01832.i.i = phi i64 [ 0, %bb.c ], [ %i.t, %bb.f ]
   %.01933.i.i = and i64 %.pn.i.i, %i.j            ; 2 uses
@@ -2376,7 +2390,7 @@ bb.j:                                             ; preds = %bb.i
   %.pre.i = load i64, ptr %i.ao, align 8, !tbaa !179
   br label %_ZN4Luau6detail14DenseHashTableIPKNS_11TypePackVarES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i
 
-_ZN4Luau6detail14DenseHashTableIPKNS_11TypePackVarES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i: ; preds = %bb.h, %.thread10.a, %.thread, %.loopexit.i.i, %bb.g
+_ZN4Luau6detail14DenseHashTableIPKNS_11TypePackVarES4_S4_NS0_16ItemInterfaceSetIS4_EENS_16DenseHashPointerESt8equal_toIS4_EE14rehash_if_fullERKS4_.exit.i: ; preds = %bb.h, %.thread10.a, %.thread, %bb.g, %.loopexit.i.i
   %i.ap = phi i64 [ %.pre.i, %.loopexit.i.i ], [ %i.i, %bb.g ], [ %i.y, %.thread10.a ], [ %i.i, %.thread ], [ %i.i, %bb.h ]
   %i.aq = add i64 %i.ap, -1                       ; 3 uses
   %i.ar = ptrtoint ptr %1 to i64
@@ -2537,7 +2551,7 @@ bb.b:                                             ; preds = %_ZSt8_DestroyIPNSt7
   tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef %i.p) #28
   br label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
 
-_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i, %bb.b
+_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit: ; preds = %bb.b, %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !174  ; 8 uses
   %.not.i.i = icmp eq ptr %i.r, null
@@ -2587,7 +2601,7 @@ bb.h:                                             ; preds = %_ZN9__gnu_cxx27__ex
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.r) #27
   br label %_ZNSt12__shared_ptrIN4Luau5ScopeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
-_ZNSt12__shared_ptrIN4Luau5ScopeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit, %bb.d, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.h
+_ZNSt12__shared_ptrIN4Luau5ScopeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.h, %bb.d, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 40
   tail call void @_ZN4Luau15ToStringNameMapD2Ev(ptr noundef nonnull align 8 dead_on_return(112) dereferenceable(112) %i.ah) #27
   ret void
@@ -2836,7 +2850,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = load ptr, ptr %0, align 8, !tbaa !88
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.g, %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.g
   %.2.i.pn.i.i = phi i64 [ %.2.i.i.i, %bb.d ], [ %i.af, %bb.g ]
   %.01828.i.i = phi i64 [ 0, %bb.d ], [ %i.ae, %bb.g ]
   %.01929.i.i = and i64 %.2.i.pn.i.i, %i.r        ; 2 uses
@@ -2861,7 +2875,7 @@ bb.g:                                             ; preds = %bb.f
   %.not.i.i = icmp ugt i64 %i.ae, %i.r
   br i1 %.not.i.i, label %.loopexit.i, label %bb.e, !llvm.loop !2
 
-.loopexit.i:                                      ; preds = %bb.g, %bb.f, %bb.c, %bb.b
+.loopexit.i:                                      ; preds = %bb.f, %bb.g, %bb.c, %bb.b
   tail call void @_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE6rehashEv(ptr noundef nonnull align 8 dereferenceable(42) %0)
   %.pre = load i64, ptr %i.a, align 8, !tbaa !86
   %.pre14 = load i64, ptr %i.c, align 8, !tbaa !87
@@ -2884,7 +2898,7 @@ _ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_
   %i.ar = load ptr, ptr %i.aq, align 8
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.m, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSH_.exit
+bb.h:                                             ; preds = %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSH_.exit, %bb.m
   %.2.i.pn.i = phi i64 [ %.2.i.i, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSH_.exit ], [ %i.bp, %bb.m ]
   %.02032.i = phi i64 [ 0, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE14rehash_if_fullERSH_.exit ], [ %i.bo, %bb.m ]
   %.02133.i = and i64 %.2.i.pn.i, %i.ai           ; 2 uses
@@ -2958,9 +2972,9 @@ bb.n:                                             ; preds = %_ZN4Luau6detail14De
   store ptr %i.bt, ptr %i.bu, align 8, !tbaa !122
   br label %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit.thread
 
-_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit.thread: ; preds = %bb.l, %bb.m, %bb.n, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit
+_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit.thread: ; preds = %bb.m, %bb.l, %bb.n, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit
   %spec.select.i19 = phi ptr [ %i.as, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit ], [ %i.as, %bb.n ], [ %i.as, %bb.l ], [ null, %bb.m ]
-  %i.bv = phi i8 [ 0, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit ], [ 1, %bb.n ], [ 0, %bb.m ], [ 0, %bb.l ]
+  %i.bv = phi i8 [ 0, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit ], [ 1, %bb.n ], [ 0, %bb.l ], [ 0, %bb.m ]
   %i.bw = getelementptr inbounds nuw i8, ptr %spec.select.i19, i64 16
   %.fca.0.insert.i = insertvalue { ptr, i8 } poison, ptr %i.bw, 0
   %.fca.1.insert.i = insertvalue { ptr, i8 } %.fca.0.insert.i, i8 %i.bv, 1
@@ -3196,7 +3210,7 @@ bb.a:
   %i.h = load ptr, ptr %i.g, align 8
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.c, %.lr.ph.i.i
+bb.b:                                             ; preds = %.lr.ph.i.i, %bb.c
   %.04.i.i = phi i64 [ 0, %.lr.ph.i.i ], [ %i.p, %bb.c ] ; 3 uses
   %i.i = getelementptr inbounds nuw [24 x i8], ptr %i.d, i64 %.04.i.i ; 2 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !31
@@ -3432,7 +3446,7 @@ bb.l:                                             ; preds = %.lr.ph211
   br label %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE8iteratorppEv.exit, !llvm.loop !364
 
 _ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE8iteratorppEv.exit: ; preds = %bb.l, %._ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE8iteratorppEv.exit_crit_edge212, %_ZNSt4pairIKN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEPNS0_14ConstraintListEED2Ev.exit
-  %.lcssa175 = phi i64 [ %umax, %_ZNSt4pairIKN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEPNS0_14ConstraintListEED2Ev.exit ], [ %i.cw, %._ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE8iteratorppEv.exit_crit_edge212 ], [ %umax, %bb.l ] ; 2 uses
+  %.lcssa175 = phi i64 [ %i.cw, %._ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE8iteratorppEv.exit_crit_edge212 ], [ %umax, %_ZNSt4pairIKN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEPNS0_14ConstraintListEED2Ev.exit ], [ %umax, %bb.l ] ; 2 uses
   %.not = icmp eq i64 %.lcssa175, %i.c
   br i1 %.not, label %._crit_edge173, label %bb.d
 
@@ -3835,7 +3849,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_ZdlPv(ptr noundef nonnull %i.b) #27
   br label %_ZN4Luau12DenseHashSetIPvNS_16DenseHashPointerESt8equal_toIS1_EED2Ev.exit
 
-_ZN4Luau12DenseHashSetIPvNS_16DenseHashPointerESt8equal_toIS1_EED2Ev.exit: ; preds = %bb.a, %bb.b
+_ZN4Luau12DenseHashSetIPvNS_16DenseHashPointerESt8equal_toIS1_EED2Ev.exit: ; preds = %bb.b, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !81   ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -4234,7 +4248,7 @@ bb.b:                                             ; preds = %_ZNSt10_HashtableIP
   tail call void @_ZdlPvm(ptr noundef %i.o, i64 noundef %i.s) #28
   br label %_ZNSt13unordered_mapIPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit
 
-_ZNSt13unordered_mapIPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit: ; preds = %_ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, %bb.b
+_ZNSt13unordered_mapIPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit: ; preds = %bb.b, %_ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !406  ; 2 uses
   %.not5.i.i.i.i1 = icmp eq ptr %i.u, null
@@ -4278,7 +4292,7 @@ bb.c:                                             ; preds = %_ZNSt10_HashtableIP
   tail call void @_ZdlPvm(ptr noundef %i.ag, i64 noundef %i.ak) #28
   br label %_ZNSt13unordered_mapIPKN4Luau4TypeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit
 
-_ZNSt13unordered_mapIPKN4Luau4TypeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit: ; preds = %_ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, %bb.c
+_ZNSt13unordered_mapIPKN4Luau4TypeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit: ; preds = %bb.c, %_ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i
   ret void
 }
 
@@ -4577,7 +4591,7 @@ bb.o:                                             ; preds = %bb.m
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cd, ptr align 1 %i.cg, i64 %i.ci, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; preds = %bb.o, %bb.n, %bb.m
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; preds = %bb.m, %bb.o, %bb.n
   %i.cl = load i64, ptr %i.aj, align 8, !tbaa !181 ; 2 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 %i.cl, ptr %i.cm, align 8, !tbaa !181
@@ -4608,11 +4622,11 @@ bb.p:                                             ; preds = %_ZNKSt7__cxx1112bas
   store i64 %i.cr, ptr %i.y, align 8, !tbaa !36
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit
 
-bb.q:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i, %.thread.i
+bb.q:                                             ; preds = %.thread.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i
   store ptr %i.y, ptr %5, align 8, !tbaa !81
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i, %bb.p, %bb.q
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %bb.q, %bb.p, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i
   %i.cu = phi ptr [ %.pre.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i ], [ %i.cd, %bb.p ], [ %i.y, %bb.q ]
   store i64 0, ptr %i.aj, align 8, !tbaa !181
   store i8 0, ptr %i.cu, align 1, !tbaa !36
@@ -5015,7 +5029,7 @@ bb.u:                                             ; preds = %bb.s
   call void @__clang_call_terminate(ptr %i.dn) #26
   unreachable
 
-_ZNSt4pairIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEbEaSEOSC_.exit: ; preds = %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit, %bb.t
+_ZNSt4pairIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEbEaSEOSC_.exit: ; preds = %bb.t, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_bESD_IKSC_bENS0_16ItemInterfaceMapISC_bEENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSF_.exit
   %i.do = getelementptr inbounds nuw i8, ptr %i.dd, i64 16
   %i.dp = load i8, ptr %i.do, align 1, !tbaa !114, !range !70, !noundef !71
   %i.dq = getelementptr inbounds nuw i8, ptr %spec.select.i, i64 16
@@ -5391,7 +5405,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   %i.ag = load ptr, ptr %0, align 8, !tbaa !76
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.j, %.thread11
+bb.h:                                             ; preds = %.thread11, %bb.j
   %.pn.i.i.i = phi i64 [ %i.af, %.thread11 ], [ %i.am, %bb.j ]
   %.01832.i.i.i = phi i64 [ 0, %.thread11 ], [ %i.al, %bb.j ]
   %.01933.i.i.i = and i64 %.pn.i.i.i, %i.ab       ; 2 uses
@@ -5416,7 +5430,7 @@ bb.j:                                             ; preds = %bb.i
   %.pre.i = load i64, ptr %i.an, align 8, !tbaa !192
   br label %_ZN4Luau6detail14DenseHashTableIPvS2_S2_NS0_16ItemInterfaceSetIS2_EENS_16DenseHashPointerESt8equal_toIS2_EE14rehash_if_fullERKS2_.exit.i
 
-_ZN4Luau6detail14DenseHashTableIPvS2_S2_NS0_16ItemInterfaceSetIS2_EENS_16DenseHashPointerESt8equal_toIS2_EE14rehash_if_fullERKS2_.exit.i: ; preds = %bb.h, %.thread12, %.thread, %.loopexit.i.i, %bb.g
+_ZN4Luau6detail14DenseHashTableIPvS2_S2_NS0_16ItemInterfaceSetIS2_EENS_16DenseHashPointerESt8equal_toIS2_EE14rehash_if_fullERKS2_.exit.i: ; preds = %bb.h, %.thread12, %.thread, %bb.g, %.loopexit.i.i
   %i.ao = phi i64 [ %.pre.i, %.loopexit.i.i ], [ %i.h, %bb.g ], [ %i.x, %.thread12 ], [ %i.h, %.thread ], [ %i.h, %bb.h ]
   %i.ap = add i64 %i.ao, -1                       ; 3 uses
   %i.aq = ptrtoint ptr %1 to i64
@@ -5819,7 +5833,7 @@ bb.u:                                             ; preds = %bb.s
   call void @__clang_call_terminate(ptr %i.do) #26
   unreachable
 
-_ZNSt4pairIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEPNS0_14ConstraintListEEaSEOSE_.exit: ; preds = %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit, %bb.t
+_ZNSt4pairIN4Luau7VariantIJPKNS0_4TypeEPKNS0_11TypePackVarEPKNS0_10ConstraintEEEEPNS0_14ConstraintListEEaSEOSE_.exit: ; preds = %bb.t, %_ZN4Luau6detail14DenseHashTableINS_7VariantIJPKNS_4TypeEPKNS_11TypePackVarEPKNS_10ConstraintEEEESt4pairISC_PNS_14ConstraintListEESD_IKSC_SF_ENS0_16ItemInterfaceMapISC_SF_EENS_23HashBlockedConstraintIdESt8equal_toISC_EE13insert_unsafeERSH_.exit
   %i.dp = getelementptr inbounds nuw i8, ptr %i.de, i64 16
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !91
   %i.dr = getelementptr inbounds nuw i8, ptr %spec.select.i, i64 16

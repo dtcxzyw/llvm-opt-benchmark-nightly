@@ -21,7 +21,7 @@ target triple = "x86_64-pc-linux-gnu"
 define void @decompose(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.node_stack_t, align 8       ; 23 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #10
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %2, i8 0, i64 48, i1 false)
   %i.a = load i64, ptr @Cmark, align 8, !tbaa !13
   %i.b = add i64 %i.a, 1
@@ -31,7 +31,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !18
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 312
   store i64 0, ptr %i.e, align 8, !tbaa !40
-  %i.f = tail call ptr @agfstnode(ptr noundef %0) #11 ; 2 uses
+  %i.f = tail call ptr @agfstnode(ptr noundef %0) #10 ; 2 uses
   %.not33 = icmp eq ptr %i.f, null
   br i1 %.not33, label %._crit_edge, label %.lr.ph
 
@@ -76,7 +76,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c, %bb.b
-  %i.z = call ptr @UF_find(ptr noundef nonnull %.02334) #11
+  %i.z = call ptr @UF_find(ptr noundef nonnull %.02334) #10
   %.not28 = icmp eq ptr %.02334, %i.z
   br i1 %.not28, label %bb.f, label %bb.ai
 
@@ -98,7 +98,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ag = add i64 %i.ae, 1
   store i64 %i.ag, ptr %i.ac, align 8, !tbaa !53
   store ptr %.022, ptr %i.h, align 8, !tbaa !56
-  %i.ah = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #11
+  %i.ah = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #10
   %i.ai = load ptr, ptr %i.h, align 8, !tbaa !56
   %i.aj = load ptr, ptr %2, align 8, !tbaa !57
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %i.aj, i64 %i.ah
@@ -108,7 +108,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.al, label %search_component.exit, label %pop.exit.i
 
 pop.exit.i:                                       ; preds = %bb.g, %.backedge.i
-  call void @gv_list_pop_back_(ptr noundef nonnull %2, ptr noundef nonnull %i.h, i64 noundef 8) #11
+  call void @gv_list_pop_back_(ptr noundef nonnull %2, ptr noundef nonnull %i.h, i64 noundef 8) #10
   %i.am = load ptr, ptr %i.h, align 8, !tbaa !56  ; 8 uses
   %.not.i = icmp eq ptr %i.am, null
   br i1 %.not.i, label %search_component.exit, label %bb.h
@@ -195,7 +195,7 @@ bb.k:                                             ; preds = %bb.j, %.preheader.i
   br i1 %.not38.i, label %bb.n, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.bw = call ptr @UF_find(ptr noundef nonnull %.031.i) #11
+  %i.bw = call ptr @UF_find(ptr noundef nonnull %.031.i) #10
   %i.bx = icmp eq ptr %.031.i, %i.bw
   br i1 %i.bx, label %bb.m, label %bb.n
 
@@ -206,7 +206,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ca, i64 224
   store i64 %i.bz, ptr %i.cb, align 8, !tbaa !53
   store ptr %.031.i, ptr %i.h, align 8, !tbaa !56
-  %i.cc = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #11
+  %i.cc = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #10
   %i.cd = load ptr, ptr %i.h, align 8, !tbaa !56
   %i.ce = load ptr, ptr %2, align 8, !tbaa !57
   %i.cf = getelementptr inbounds nuw [8 x i8], ptr %i.ce, i64 %i.cc
@@ -255,7 +255,7 @@ bb.p:                                             ; preds = %bb.o, %.preheader.1
   br i1 %.not38.1.i, label %bb.s, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.cy = call ptr @UF_find(ptr noundef nonnull %.031.1.i) #11
+  %i.cy = call ptr @UF_find(ptr noundef nonnull %.031.1.i) #10
   %i.cz = icmp eq ptr %.031.1.i, %i.cy
   br i1 %i.cz, label %bb.r, label %bb.s
 
@@ -266,7 +266,7 @@ bb.r:                                             ; preds = %bb.q
   %i.dd = getelementptr inbounds nuw i8, ptr %i.dc, i64 224
   store i64 %i.db, ptr %i.dd, align 8, !tbaa !53
   store ptr %.031.1.i, ptr %i.h, align 8, !tbaa !56
-  %i.de = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #11
+  %i.de = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #10
   %i.df = load ptr, ptr %i.h, align 8, !tbaa !56
   %i.dg = load ptr, ptr %2, align 8, !tbaa !57
   %i.dh = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %i.de
@@ -315,7 +315,7 @@ bb.u:                                             ; preds = %bb.t, %.preheader.2
   br i1 %.not38.2.i, label %bb.x, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.ea = call ptr @UF_find(ptr noundef nonnull %.031.2.i) #11
+  %i.ea = call ptr @UF_find(ptr noundef nonnull %.031.2.i) #10
   %i.eb = icmp eq ptr %.031.2.i, %i.ea
   br i1 %i.eb, label %bb.w, label %bb.x
 
@@ -326,7 +326,7 @@ bb.w:                                             ; preds = %bb.v
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ee, i64 224
   store i64 %i.ed, ptr %i.ef, align 8, !tbaa !53
   store ptr %.031.2.i, ptr %i.h, align 8, !tbaa !56
-  %i.eg = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #11
+  %i.eg = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #10
   %i.eh = load ptr, ptr %i.h, align 8, !tbaa !56
   %i.ei = load ptr, ptr %2, align 8, !tbaa !57
   %i.ej = getelementptr inbounds nuw [8 x i8], ptr %i.ei, i64 %i.eg
@@ -375,7 +375,7 @@ bb.z:                                             ; preds = %bb.y, %.preheader.3
   br i1 %.not38.3.i, label %bb.ac, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
-  %i.fc = call ptr @UF_find(ptr noundef nonnull %.031.3.i) #11
+  %i.fc = call ptr @UF_find(ptr noundef nonnull %.031.3.i) #10
   %i.fd = icmp eq ptr %.031.3.i, %i.fc
   br i1 %i.fd, label %bb.ab, label %bb.ac
 
@@ -386,7 +386,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.fh = getelementptr inbounds nuw i8, ptr %i.fg, i64 224
   store i64 %i.ff, ptr %i.fh, align 8, !tbaa !53
   store ptr %.031.3.i, ptr %i.h, align 8, !tbaa !56
-  %i.fi = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #11
+  %i.fi = call i64 @gv_list_append_slot_(ptr noundef nonnull %2, i64 noundef 8) #10
   %i.fj = load ptr, ptr %i.h, align 8, !tbaa !56
   %i.fk = load ptr, ptr %2, align 8, !tbaa !57
   %i.fl = getelementptr inbounds nuw [8 x i8], ptr %i.fk, i64 %i.fi
@@ -397,71 +397,78 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.
   %.not37.3.i = icmp eq i64 %.042.3.i, 0
   br i1 %.not37.3.i, label %.backedge.i, label %.preheader.3.i, !llvm.loop !9
 
-search_component.exit:                            ; preds = %pop.exit.i, %.backedge.i, %bb.g
+search_component.exit:                            ; preds = %.backedge.i, %pop.exit.i, %bb.g
   %i.fm = load ptr, ptr %i.c, align 8, !tbaa !18  ; 2 uses
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 312 ; 2 uses
   %i.fo = load i64, ptr %i.fn, align 8, !tbaa !40 ; 3 uses
   %i.fp = add i64 %i.fo, 1                        ; 5 uses
   store i64 %i.fp, ptr %i.fn, align 8, !tbaa !40
+  %3 = getelementptr inbounds nuw i8, ptr %i.fm, i64 304
+  %4 = load ptr, ptr %3, align 8, !tbaa !67       ; 2 uses
   %i.fq = icmp ugt i64 %i.fp, 2305843009213693951
   br i1 %i.fq, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %search_component.exit
-  %i.fr = load ptr, ptr @stderr, align 8, !tbaa !68
-  %i.fs = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.fr, ptr noundef nonnull @.str, i64 noundef %i.fp, i64 noundef 8) #12 ; 0 uses
-  call fastcc void @graphviz_exit() #13
+  %i.fr = load ptr, ptr @stderr, align 8, !tbaa !69
+  %i.fs = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.fr, ptr noundef nonnull @.str, i64 noundef %i.fp, i64 noundef 8) #11 ; 0 uses
+  call fastcc void @graphviz_exit() #12
   unreachable
 
 bb.ae:                                            ; preds = %search_component.exit
-  %3 = getelementptr inbounds nuw i8, ptr %i.fm, i64 304
-  %4 = load ptr, ptr %3, align 8, !tbaa !69
   %i.ft = shl nuw i64 %i.fo, 3                    ; 2 uses
   %i.fu = shl nuw i64 %i.fp, 3                    ; 3 uses
-  %5 = icmp ne i64 %i.fp, 0
-  call void @llvm.assume(i1 %5)
-  %6 = call ptr @realloc(ptr noundef %4, i64 noundef range(i64 0, -7) %i.fu) #14 ; 4 uses
-  %i.fv = icmp eq ptr %6, null
-  br i1 %i.fv, label %bb.af, label %bb.ag
+  %i.fv = icmp eq i64 %i.fp, 0
+  br i1 %i.fv, label %5, label %6
 
-bb.af:                                            ; preds = %bb.ae
-  %i.fw = load ptr, ptr @stderr, align 8, !tbaa !68
-  %i.fx = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.fw, ptr noundef nonnull @.str.1, i64 noundef range(i64 0, -7) %i.fu) #12 ; 0 uses
-  call fastcc void @graphviz_exit() #13
+5:                                                ; preds = %bb.ae
+  call void @free(ptr noundef %4) #10
+  br label %end_component.exit
+
+6:                                                ; preds = %bb.ae
+  %7 = call ptr @realloc(ptr noundef %4, i64 noundef range(i64 0, -7) %i.fu) #13 ; 4 uses
+  %8 = icmp eq ptr %7, null
+  br i1 %8, label %bb.af, label %bb.ag
+
+bb.af:                                            ; preds = %6
+  %i.fw = load ptr, ptr @stderr, align 8, !tbaa !69
+  %i.fx = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.fw, ptr noundef nonnull @.str.1, i64 noundef range(i64 0, -7) %i.fu) #11 ; 0 uses
+  call fastcc void @graphviz_exit() #12
   unreachable
 
-bb.ag:                                            ; preds = %bb.ae
+bb.ag:                                            ; preds = %6
   %i.fy = icmp ugt i64 %i.fu, %i.ft
   br i1 %i.fy, label %bb.ah, label %end_component.exit
 
 bb.ah:                                            ; preds = %bb.ag
-  %i.fz = getelementptr inbounds nuw i8, ptr %6, i64 %i.ft
+  %i.fz = getelementptr inbounds nuw i8, ptr %7, i64 %i.ft
   store i64 0, ptr %i.fz, align 1
   br label %end_component.exit
 
-end_component.exit:                               ; preds = %bb.ag, %bb.ah
+end_component.exit:                               ; preds = %5, %bb.ah, %bb.ag
+  %.033 = phi ptr [ null, %5 ], [ %7, %bb.ah ], [ %7, %bb.ag ] ; 2 uses
   %i.ga = load ptr, ptr %i.c, align 8, !tbaa !18  ; 2 uses
   %i.gb = getelementptr inbounds nuw i8, ptr %i.ga, i64 304
-  store ptr %6, ptr %i.gb, align 8, !tbaa !69
+  store ptr %.033, ptr %i.gb, align 8, !tbaa !67
   %i.gc = getelementptr inbounds nuw i8, ptr %i.ga, i64 256
   %i.gd = load ptr, ptr %i.gc, align 8, !tbaa !54
-  %i.ge = getelementptr inbounds nuw [8 x i8], ptr %6, i64 %i.fo
+  %i.ge = getelementptr inbounds nuw [8 x i8], ptr %.033, i64 %i.fo
   store ptr %i.gd, ptr %i.ge, align 8, !tbaa !52
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.f, %end_component.exit, %bb.e
-  %i.gf = call ptr @agnxtnode(ptr noundef %0, ptr noundef nonnull %.02334) #11 ; 2 uses
+  %i.gf = call ptr @agnxtnode(ptr noundef %0, ptr noundef nonnull %.02334) #10 ; 2 uses
   %.not = icmp eq ptr %i.gf, null
   br i1 %.not, label %.preheader.a, label %bb.b, !llvm.loop !10
 
 ._crit_edge:                                      ; preds = %bb.am, %bb.a, %.preheader.a
-  call void @gv_list_clear_(ptr noundef nonnull %2, i64 noundef 8) #11
-  call void @gv_list_free_(ptr noundef nonnull %2) #11
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #11
+  call void @gv_list_clear_(ptr noundef nonnull %2, i64 noundef 8) #10
+  call void @gv_list_free_(ptr noundef nonnull %2) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #10
   ret void
 
 bb.aj:                                            ; preds = %.lr.ph38, %bb.am
   %.037 = phi i64 [ 0, %.lr.ph38 ], [ %i.gn, %bb.am ] ; 2 uses
-  %i.gg = call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %2, i64 noundef %.037) #11 ; 2 uses
+  %i.gg = call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %2, i64 noundef %.037) #10 ; 2 uses
   %i.gh = load ptr, ptr %i.l, align 8, !tbaa !70  ; 2 uses
   %magicptr = ptrtoint ptr %i.gh to i64
   switch i64 %magicptr, label %bb.al [
@@ -473,14 +480,14 @@ bb.ak:                                            ; preds = %bb.aj
   %i.gi = load ptr, ptr %2, align 8, !tbaa !57
   %i.gj = getelementptr inbounds nuw [8 x i8], ptr %i.gi, i64 %i.gg
   %.0.copyload = load ptr, ptr %i.gj, align 8
-  call void @free(ptr noundef %.0.copyload) #11
+  call void @free(ptr noundef %.0.copyload) #10
   br label %bb.am
 
 bb.al:                                            ; preds = %bb.aj
   %i.gk = load ptr, ptr %2, align 8, !tbaa !57
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.gk, i64 %i.gg
   %i.gm = load ptr, ptr %i.gl, align 8, !tbaa !52
-  call void %i.gh(ptr noundef %i.gm) #11
+  call void %i.gh(ptr noundef %i.gm) #10
   br label %bb.am
 
 bb.am:                                            ; preds = %bb.aj, %bb.al, %bb.ak
@@ -524,7 +531,7 @@ declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly ca
 ; Function Attrs: cold inlinehint nofree noreturn nounwind uwtable
 define internal fastcc void @graphviz_exit() unnamed_addr #6 {
 bb.a:
-  tail call void @exit(i32 noundef 1) #15
+  tail call void @exit(i32 noundef 1) #14
   unreachable
 }
 
@@ -537,9 +544,6 @@ declare noalias noundef ptr @realloc(ptr allocptr noundef captures(none), i64 no
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #9
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #10
-
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
@@ -550,12 +554,11 @@ attributes #6 = { cold inlinehint nofree noreturn nounwind uwtable "min-legal-ve
 attributes #7 = { nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #8 = { mustprogress nounwind willreturn allockind("realloc") allocsize(1) memory(argmem: readwrite, inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #9 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #10 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #11 = { nounwind }
-attributes #12 = { cold nounwind }
-attributes #13 = { noreturn }
-attributes #14 = { nounwind allocsize(1) }
-attributes #15 = { cold noreturn nounwind }
+attributes #10 = { nounwind }
+attributes #11 = { cold nounwind }
+attributes #12 = { noreturn }
+attributes #13 = { nounwind allocsize(1) }
+attributes #14 = { cold noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}
@@ -628,8 +631,8 @@ attributes #15 = { cold noreturn nounwind }
 !64 = !{!"dtlink_s_", !63, i64 0, !4, i64 8}
 !65 = !{!"Agedge_s", !17, i64 0, !64, i64 24, !64, i64 40, !36, i64 56}
 !66 = !{!65, !36, i64 56}
-!67 = !{!"p1 _ZTS8_IO_FILE", !15, i64 0}
-!68 = !{!67, !67, i64 0}
-!69 = !{!39, !30, i64 304}
+!67 = !{!39, !30, i64 304}
+!68 = !{!"p1 _ZTS8_IO_FILE", !15, i64 0}
+!69 = !{!68, !68, i64 0}
 !70 = !{!55, !15, i64 32}
 end_hunk_0

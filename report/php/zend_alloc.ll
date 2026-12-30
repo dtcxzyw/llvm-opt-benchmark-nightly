@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !64
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %bb.i, %.lr.ph.preheader.i
+.lr.ph.i:                                         ; preds = %.lr.ph.preheader.i, %bb.i
   %.04.i = phi i32 [ %i.x, %bb.i ], [ %i.h, %.lr.ph.preheader.i ]
   %.0223.i = phi ptr [ %.1.i, %bb.i ], [ %i.j, %.lr.ph.preheader.i ] ; 4 uses
   %.0232.i = phi i32 [ %.124.i, %bb.i ], [ 0, %.lr.ph.preheader.i ] ; 3 uses
@@ -240,7 +240,7 @@ bb.h:                                             ; preds = %bb.g
   tail call void @free(ptr noundef %i.w) #38
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.g
+bb.i:                                             ; preds = %bb.g, %bb.h
   %i.x = add i32 %.04.i, -1                       ; 2 uses
   %.not.i.a = icmp eq i32 %i.x, 0
   br i1 %.not.i.a, label %tracked_free_all.exit, label %.lr.ph.i, !llvm.loop !96
@@ -643,7 +643,7 @@ bb.t:                                             ; preds = %bb.p
   %.pre65 = load i64, ptr %i.ar, align 8, !tbaa !83
   br label %zend_mm_add_huge_block.exit
 
-zend_mm_add_huge_block.exit:                      ; preds = %zend_mm_get_next_free_slot.exit.i.i, %bb.t
+zend_mm_add_huge_block.exit:                      ; preds = %bb.t, %zend_mm_get_next_free_slot.exit.i.i
   %i.bf = phi i64 [ %..i.i, %zend_mm_get_next_free_slot.exit.i.i ], [ %.pre65, %bb.t ]
   %i.bg = phi i64 [ %i.aq, %zend_mm_get_next_free_slot.exit.i.i ], [ %.pre, %bb.t ]
   %.0.i.i = phi ptr [ %i.au, %zend_mm_get_next_free_slot.exit.i.i ], [ %i.be, %bb.t ] ; 4 uses
@@ -1046,17 +1046,17 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
-  %i.q = tail call fastcc ptr @zend_mm_chunk_alloc_int(i64 noundef 2097152) ; 41 uses
+  %i.q = tail call fastcc ptr @zend_mm_chunk_alloc_int(i64 noundef 2097152) ; 30 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %bb.l, label %zend_mm_init.exit.i, !prof !43
 
 bb.l:                                             ; preds = %bb.k
   %i.s = load ptr, ptr @stderr, align 8, !tbaa !36
   %fwrite.i.i = tail call i64 @fwrite(ptr nonnull @.str.2, i64 22, i64 1, ptr %i.s) #49 ; 0 uses
-  unreachable
+  br label %zend_mm_init.exit
 
 zend_mm_init.exit.i:                              ; preds = %bb.k
-  %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 64 ; 4 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 64 ; 3 uses
   store ptr %i.t, ptr %i.q, align 16, !tbaa !41
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 8
   store ptr %i.q, ptr %i.u, align 8, !tbaa !48
@@ -1108,13 +1108,17 @@ zend_mm_init.exit.i:                              ; preds = %bb.k
   store ptr null, ptr %i.ar, align 8, !tbaa !58
   %i.as = getelementptr inbounds nuw i8, ptr %i.q, i64 376
   store ptr null, ptr %i.as, align 8, !tbaa !72
-  store ptr %i.t, ptr @alloc_globals.0, align 8, !tbaa !80
-  %0 = getelementptr inbounds nuw i8, ptr %i.q, i64 472
-  %1 = tail call ptr @getenv(ptr noundef nonnull @.str.17) #38 ; 4 uses
-  %.not31.i = icmp eq ptr %1, null
-  br i1 %.not31.i, label %alloc_globals_ctor.exit, label %bb.m
+  br label %zend_mm_init.exit
 
-bb.m:                                             ; preds = %zend_mm_init.exit.i
+zend_mm_init.exit:                                ; preds = %bb.l, %zend_mm_init.exit.i
+  %.0.i = phi ptr [ null, %bb.l ], [ %i.t, %zend_mm_init.exit.i ] ; 13 uses
+  store ptr %.0.i, ptr @alloc_globals.0, align 8, !tbaa !80
+  %0 = getelementptr inbounds nuw i8, ptr %.0.i, i64 408
+  %1 = tail call ptr @getenv(ptr noundef nonnull @.str.17) #38 ; 4 uses
+  %.not31 = icmp eq ptr %1, null
+  br i1 %.not31, label %alloc_globals_ctor.exit, label %bb.m
+
+bb.m:                                             ; preds = %zend_mm_init.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #38
   %i.at = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #48
   br label %bb.n
@@ -1157,11 +1161,11 @@ bb.n:                                             ; preds = %.critedge.i.i, %bb.
   br i1 %.not5993.i.i, label %.critedge2._crit_edge.i.i, label %.lr.ph94.i.i
 
 .lr.ph94.i.i:                                     ; preds = %.critedge2.preheader.i.i
-  %i.be = getelementptr inbounds nuw i8, ptr %i.q, i64 477
-  %i.bf = getelementptr inbounds nuw i8, ptr %i.q, i64 476
-  %i.bg = getelementptr inbounds nuw i8, ptr %i.q, i64 474
-  %i.bh = getelementptr inbounds nuw i8, ptr %i.q, i64 475
-  %i.bi = getelementptr inbounds nuw i8, ptr %i.q, i64 473
+  %i.be = getelementptr inbounds nuw i8, ptr %.0.i, i64 413
+  %i.bf = getelementptr inbounds nuw i8, ptr %.0.i, i64 412
+  %i.bg = getelementptr inbounds nuw i8, ptr %.0.i, i64 410
+  %i.bh = getelementptr inbounds nuw i8, ptr %.0.i, i64 411
+  %i.bi = getelementptr inbounds nuw i8, ptr %.0.i, i64 409
   br label %bb.o
 
 .critedge4.i.i:                                   ; preds = %.lr.ph.i.i, %.lr.ph.i.i, %.lr.ph.i.i
@@ -1176,7 +1180,7 @@ bb.n:                                             ; preds = %.critedge.i.i, %bb.
   %i.bl = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.bj, ptr noundef nonnull @.str.19, i32 noundef %i.bk, ptr noundef nonnull %.lcssa78.i.i) #40 ; 0 uses
   br label %poison_enable.exit.i
 
-bb.o:                                             ; preds = %.critedge2.i.i, %.lr.ph94.i.i
+bb.o:                                             ; preds = %.lr.ph94.i.i, %.critedge2.i.i
   %i.bm = phi ptr [ %i.bd, %.lr.ph94.i.i ], [ %i.ec, %.critedge2.i.i ] ; 2 uses
   %i.bn = phi i64 [ %i.bb, %.lr.ph94.i.i ], [ %i.ea, %.critedge2.i.i ]
   %i.bo = phi ptr [ %i.au, %.lr.ph94.i.i ], [ %i.dz, %.critedge2.i.i ] ; 10 uses
@@ -1280,13 +1284,13 @@ bb.x:                                             ; preds = %bb.w
   store i8 %i.do, ptr %i.be, align 1, !tbaa !64
   br label %bb.z
 
-bb.y:                                             ; preds = %bb.w, %bb.t, %bb.r, %bb.p, %bb.o
+bb.y:                                             ; preds = %bb.t, %bb.r, %bb.p, %bb.o, %bb.w
   %i.dp = load ptr, ptr @stderr, align 8, !tbaa !36
   %i.dq = trunc i64 %i.bq to i32
   %i.dr = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.dp, ptr noundef nonnull @.str.25, i32 noundef %i.dq, ptr noundef nonnull %i.bo) #40 ; 0 uses
   br label %poison_enable.exit.i
 
-bb.z:                                             ; preds = %bb.x, %.thread.i.i, %bb.s, %bb.q
+bb.z:                                             ; preds = %.thread.i.i, %bb.s, %bb.x, %bb.q
   %i.ds = load ptr, ptr %i.a, align 8, !tbaa !117 ; 3 uses
   %i.dt = icmp eq ptr %i.ds, %.092.i.i
   br i1 %i.dt, label %bb.ac, label %bb.aa
@@ -1314,24 +1318,24 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %.not59.i.i, label %.critedge2._crit_edge.i.i, label %bb.o
 
 bb.ac:                                            ; preds = %bb.z
-  %i.ed = getelementptr inbounds nuw i8, ptr %i.q, i64 432
+  %i.ed = getelementptr inbounds nuw i8, ptr %.0.i, i64 368
   store ptr @poison_malloc, ptr %i.ed, align 16, !tbaa !63
-  %i.ee = getelementptr inbounds nuw i8, ptr %i.q, i64 440
+  %i.ee = getelementptr inbounds nuw i8, ptr %.0.i, i64 376
   store ptr @poison_free, ptr %i.ee, align 8, !tbaa !69
-  %i.ef = getelementptr inbounds nuw i8, ptr %i.q, i64 448
+  %i.ef = getelementptr inbounds nuw i8, ptr %.0.i, i64 384
   store ptr @poison_realloc, ptr %i.ef, align 16, !tbaa !88
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.q, i64 456
+  %i.eg = getelementptr inbounds nuw i8, ptr %.0.i, i64 392
   store ptr @poison_gc, ptr %i.eg, align 8, !tbaa !38
-  %i.eh = getelementptr inbounds nuw i8, ptr %i.q, i64 464
+  %i.eh = getelementptr inbounds nuw i8, ptr %.0.i, i64 400
   store ptr @poison_shutdown, ptr %i.eh, align 16, !tbaa !71
-  store i32 1, ptr %i.t, align 16, !tbaa !37
+  store i32 1, ptr %.0.i, align 16, !tbaa !37
   br label %poison_enable.exit.i
 
-poison_enable.exit.i:                             ; preds = %.critedge4.i.i, %bb.ac, %bb.ab, %bb.y, %bb.v, %.critedge2._crit_edge.i.i, %.preheader.i.i
+poison_enable.exit.i:                             ; preds = %.critedge4.i.i, %bb.ac, %.critedge2._crit_edge.i.i, %bb.y, %bb.v, %bb.ab, %.preheader.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #38
   br label %alloc_globals_ctor.exit
 
-alloc_globals_ctor.exit:                          ; preds = %bb.f, %bb.g, %zend_mm_init.exit.i, %poison_enable.exit.i
+alloc_globals_ctor.exit:                          ; preds = %bb.g, %bb.f, %poison_enable.exit.i, %zend_mm_init.exit
   ret void
 }
 
@@ -1734,8 +1738,8 @@ zend_mm_chunk_truncate.exit.thread107:            ; preds = %.split, %bb.s, %bb.
   %i.bx = tail call fastcc ptr @zend_mm_realloc_slow(ptr noundef %0, ptr noundef nonnull %1, i64 noundef %2, i64 noundef %i.bw)
   br label %zend_mm_change_huge_block_size.exit
 
-zend_mm_change_huge_block_size.exit:              ; preds = %bb.v, %bb.l, %bb.e, %bb.u, %bb.t, %bb.k, %zend_mm_chunk_truncate.exit.thread, %bb.d, %zend_mm_chunk_truncate.exit.thread107
-  %.0 = phi ptr [ %1, %bb.l ], [ %1, %bb.e ], [ %i.bx, %zend_mm_chunk_truncate.exit.thread107 ], [ %1, %bb.d ], [ %1, %zend_mm_chunk_truncate.exit.thread ], [ %1, %bb.k ], [ %1, %bb.t ], [ %1, %bb.u ], [ %1, %bb.v ]
+zend_mm_change_huge_block_size.exit:              ; preds = %bb.v, %bb.l, %bb.e, %bb.t, %bb.u, %bb.k, %zend_mm_chunk_truncate.exit.thread, %bb.d, %zend_mm_chunk_truncate.exit.thread107
+  %.0 = phi ptr [ %1, %bb.l ], [ %1, %bb.e ], [ %i.bx, %zend_mm_chunk_truncate.exit.thread107 ], [ %1, %bb.d ], [ %1, %zend_mm_chunk_truncate.exit.thread ], [ %1, %bb.k ], [ %1, %bb.u ], [ %1, %bb.t ], [ %1, %bb.v ]
   ret ptr %.0
 }
 
@@ -2138,7 +2142,7 @@ bb.c:                                             ; preds = %zend_mm_get_custom_
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   br label %bb.d
 
-bb.d:                                             ; preds = %._crit_edge.i, %bb.c
+bb.d:                                             ; preds = %bb.c, %._crit_edge.i
   %indvars.iv.i = phi i64 [ 0, %bb.c ], [ %indvars.iv.next.i, %._crit_edge.i ] ; 3 uses
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.o, i64 %indvars.iv.i
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !29   ; 2 uses

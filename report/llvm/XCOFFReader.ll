@@ -202,7 +202,7 @@ _ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE17_M_realloc_insertIJS3_EEEvN9_
   store ptr %i.bj, ptr %i.n, align 8, !tbaa !42
   br label %_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE9push_backEOS3_.exit
 
-_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE9push_backEOS3_.exit: ; preds = %bb.e, %_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i
+_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE9push_backEOS3_.exit: ; preds = %_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i, %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   %i.bk = load ptr, ptr %i.i, align 8, !tbaa !69  ; 2 uses
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !18
@@ -374,7 +374,7 @@ bb.e:                                             ; preds = %_ZNSt6vectorIN4llvm
   tail call void @_ZdlPvm(ptr noundef nonnull %i.au, i64 noundef %i.bh) #11
   br label %_ZNSt12_Vector_baseIN4llvm7objcopy5xcoff7SectionESaIS3_EE13_M_deallocateEPS3_m.exit.i
 
-_ZNSt12_Vector_baseIN4llvm7objcopy5xcoff7SectionESaIS3_EE13_M_deallocateEPS3_m.exit.i: ; preds = %bb.e, %_ZNSt6vectorIN4llvm7objcopy5xcoff7SectionESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit.i
+_ZNSt12_Vector_baseIN4llvm7objcopy5xcoff7SectionESaIS3_EE13_M_deallocateEPS3_m.exit.i: ; preds = %_ZNSt6vectorIN4llvm7objcopy5xcoff7SectionESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit.i, %bb.e
   store ptr %i.at, ptr %i.ac, align 16, !tbaa !46
   %i.bi = getelementptr inbounds nuw i8, ptr %i.at, i64 %i.ar
   store ptr %i.bi, ptr %i.ao, align 8, !tbaa !30
@@ -455,7 +455,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIN4llvm
   tail call void @_ZdlPvm(ptr noundef nonnull %i.ch, i64 noundef %i.co) #11
   br label %_ZNSt12_Vector_baseIN4llvm7objcopy5xcoff6SymbolESaIS3_EE13_M_deallocateEPS3_m.exit.i
 
-_ZNSt12_Vector_baseIN4llvm7objcopy5xcoff6SymbolESaIS3_EE13_M_deallocateEPS3_m.exit.i: ; preds = %bb.h, %_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit.i
+_ZNSt12_Vector_baseIN4llvm7objcopy5xcoff6SymbolESaIS3_EE13_M_deallocateEPS3_m.exit.i: ; preds = %_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit.i, %bb.h
   store ptr %i.cg, ptr %i.bo, align 8, !tbaa !44
   %i.cp = getelementptr inbounds nuw i8, ptr %i.cg, i64 %i.ce
   store ptr %i.cp, ptr %i.cb, align 16, !tbaa !41
@@ -512,7 +512,7 @@ bb.k:                                             ; preds = %bb.j
   call void @_ZdlPvm(ptr noundef nonnull %i.df, i64 noundef %i.dk) #11
   br label %_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EED2Ev.exit.i.i.i
 
-_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EED2Ev.exit.i.i.i: ; preds = %bb.k, %bb.j
+_ZNSt6vectorIN4llvm7objcopy5xcoff6SymbolESaIS3_EED2Ev.exit.i.i.i: ; preds = %bb.j, %bb.k
   %i.dl = getelementptr inbounds nuw i8, ptr %i.b, i64 96 ; 2 uses
   %i.dm = load ptr, ptr %i.dl, align 16, !tbaa !46 ; 3 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %i.b, i64 104
@@ -536,7 +536,7 @@ bb.l:                                             ; preds = %.lr.ph.i.i.i.i.i.i
   call void @_ZdlPvm(ptr noundef nonnull %i.dq, i64 noundef %i.dv) #11
   br label %_ZSt8_DestroyIN4llvm7objcopy5xcoff7SectionEEvPT_.exit.i.i.i.i.i.i
 
-_ZSt8_DestroyIN4llvm7objcopy5xcoff7SectionEEvPT_.exit.i.i.i.i.i.i: ; preds = %bb.l, %.lr.ph.i.i.i.i.i.i
+_ZSt8_DestroyIN4llvm7objcopy5xcoff7SectionEEvPT_.exit.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i.i, %bb.l
   %i.dw = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i.i.i, i64 80 ; 2 uses
   %.not.i.i.i1.i.i.i = icmp eq ptr %i.dw, %i.do
   br i1 %.not.i.i.i1.i.i.i, label %_ZSt8_DestroyIPN4llvm7objcopy5xcoff7SectionEEvT_S5_.exitthread-pre-split.i.i.i.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !86
@@ -559,7 +559,7 @@ bb.m:                                             ; preds = %_ZSt8_DestroyIPN4ll
   call void @_ZdlPvm(ptr noundef nonnull %i.dx, i64 noundef %i.ec) #11
   br label %_ZNKSt14default_deleteIN4llvm7objcopy5xcoff6ObjectEEclEPS3_.exit.i
 
-_ZNKSt14default_deleteIN4llvm7objcopy5xcoff6ObjectEEclEPS3_.exit.i: ; preds = %bb.m, %_ZSt8_DestroyIPN4llvm7objcopy5xcoff7SectionEEvT_S5_.exit.i.i.i.i
+_ZNKSt14default_deleteIN4llvm7objcopy5xcoff6ObjectEEclEPS3_.exit.i: ; preds = %_ZSt8_DestroyIPN4llvm7objcopy5xcoff7SectionEEvT_S5_.exit.i.i.i.i, %bb.m
   call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 160) #11
   br label %_ZNSt10unique_ptrIN4llvm7objcopy5xcoff6ObjectESt14default_deleteIS3_EED2Ev.exit
 
@@ -665,7 +665,7 @@ bb.j:                                             ; preds = %bb.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.aa, ptr noundef nonnull align 1 dereferenceable(10) %1, i64 10, i1 false)
   br label %_ZSt13move_backwardIPN4llvm6object17XCOFFRelocation32ES3_ET0_T_S5_S4_.exit
 
-_ZSt13move_backwardIPN4llvm6object17XCOFFRelocation32ES3_ET0_T_S5_S4_.exit: ; preds = %bb.h, %bb.i, %bb.j
+_ZSt13move_backwardIPN4llvm6object17XCOFFRelocation32ES3_ET0_T_S5_S4_.exit: ; preds = %bb.h, %bb.j, %bb.i
   br i1 %i.s, label %bb.k, label %bb.l, !prof !105
 
 bb.k:                                             ; preds = %_ZSt13move_backwardIPN4llvm6object17XCOFFRelocation32ES3_ET0_T_S5_S4_.exit
@@ -719,7 +719,7 @@ bb.s:                                             ; preds = %bb.r
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.ak, ptr noundef nonnull align 1 dereferenceable(10) %1, i64 10, i1 false)
   br label %_ZSt22__uninitialized_move_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit47
 
-_ZSt22__uninitialized_move_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit47: ; preds = %bb.q, %bb.r, %bb.s
+_ZSt22__uninitialized_move_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit47: ; preds = %bb.s, %bb.r, %bb.q
   %i.am = load ptr, ptr %i.g, align 8, !tbaa !104
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 %i.m
   store ptr %i.an, ptr %i.g, align 8, !tbaa !104
@@ -765,7 +765,7 @@ bb.y:                                             ; preds = %_ZNKSt6vectorIN4llv
   %i.bb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ba) #12
   br label %_ZNSt12_Vector_baseIN4llvm6object17XCOFFRelocation32ESaIS2_EE11_M_allocateEm.exit
 
-_ZNSt12_Vector_baseIN4llvm6object17XCOFFRelocation32ESaIS2_EE11_M_allocateEm.exit: ; preds = %_ZNKSt6vectorIN4llvm6object17XCOFFRelocation32ESaIS2_EE12_M_check_lenEmPKc.exit, %bb.y
+_ZNSt12_Vector_baseIN4llvm6object17XCOFFRelocation32ESaIS2_EE11_M_allocateEm.exit: ; preds = %bb.y, %_ZNKSt6vectorIN4llvm6object17XCOFFRelocation32ESaIS2_EE12_M_check_lenEmPKc.exit
   %i.bc = phi ptr [ %i.bb, %bb.y ], [ null, %_ZNKSt6vectorIN4llvm6object17XCOFFRelocation32ESaIS2_EE12_M_check_lenEmPKc.exit ] ; 5 uses
   %i.bd = ptrtoint ptr %1 to i64                  ; 2 uses
   %i.be = sub i64 %i.bd, %i.ar                    ; 4 uses
@@ -785,20 +785,23 @@ bb.ab:                                            ; preds = %bb.aa
   br label %_ZSt34__uninitialized_move_if_noexcept_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit
 
 _ZSt34__uninitialized_move_if_noexcept_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit: ; preds = %bb.z, %bb.aa, %bb.ab
-  %i.bh = getelementptr inbounds i8, ptr %i.bc, i64 %i.be ; 2 uses
+  %i.bh = getelementptr inbounds i8, ptr %i.bc, i64 %i.be ; 3 uses
   %i.bi = icmp sgt i64 %i.c, 10
-  br i1 %i.bi, label %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49.sink.split, label %bb.ac, !prof !105
+  br i1 %i.bi, label %4, label %bb.ac, !prof !105
+
+4:                                                ; preds = %_ZSt34__uninitialized_move_if_noexcept_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bh, ptr align 1 %2, i64 %i.c, i1 false)
+  br label %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49
 
 bb.ac:                                            ; preds = %_ZSt34__uninitialized_move_if_noexcept_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit
   %i.bj = icmp eq i64 %i.c, 10
   br i1 %i.bj, label %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49.sink.split, label %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49
 
-_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49.sink.split: ; preds = %bb.ac, %_ZSt34__uninitialized_move_if_noexcept_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit
-  %.sink78 = phi i64 [ %i.c, %_ZSt34__uninitialized_move_if_noexcept_aIPN4llvm6object17XCOFFRelocation32ES3_SaIS2_EET0_T_S6_S5_RT1_.exit ], [ 10, %bb.ac ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.bh, ptr noundef nonnull align 1 dereferenceable(1) %2, i64 %.sink78, i1 false)
+_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49.sink.split: ; preds = %bb.ac
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.bh, ptr noundef nonnull align 1 dereferenceable(10) %2, i64 10, i1 false)
   br label %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49
 
-_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49: ; preds = %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49.sink.split, %bb.ac
+_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49: ; preds = %bb.ac, %_ZSt22__uninitialized_copy_aIPKN4llvm6object17XCOFFRelocation32EPS2_S2_ET0_T_S7_S6_RSaIT1_E.exit49.sink.split, %4
   %i.bk = getelementptr inbounds i8, ptr %i.bh, i64 %i.c ; 2 uses
   %i.bl = sub i64 %i.j, %i.bd                     ; 4 uses
   %i.bm = icmp sgt i64 %i.bl, 10

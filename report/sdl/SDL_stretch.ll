@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %switch.edge
   %i.bc = icmp ult i32 %i.bb, 3
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %._crit_edge.i, %.lr.ph.preheader.i
+.lr.ph.i:                                         ; preds = %.lr.ph.preheader.i, %._crit_edge.i
   %.041.i = phi ptr [ %i.cn, %._crit_edge.i ], [ %i.al, %.lr.ph.preheader.i ] ; 2 uses
   %.03340.i = phi i64 [ %i.cm, %._crit_edge.i ], [ %i.ba, %.lr.ph.preheader.i ] ; 2 uses
   %.03439.i = phi i32 [ %i.co, %._crit_edge.i ], [ 0, %.lr.ph.preheader.i ]
@@ -304,7 +304,7 @@ bb.f:                                             ; preds = %switch.edge
   %i.cy = icmp eq i32 %i.f, 1
   br label %.lr.ph.i62
 
-.lr.ph.i62:                                       ; preds = %._crit_edge.i64, %.lr.ph.preheader.i61
+.lr.ph.i62:                                       ; preds = %.lr.ph.preheader.i61, %._crit_edge.i64
   %.045.i = phi ptr [ %i.el, %._crit_edge.i64 ], [ %i.al, %.lr.ph.preheader.i61 ] ; 5 uses
   %.03744.i = phi i64 [ %i.ek, %._crit_edge.i64 ], [ %i.ct, %.lr.ph.preheader.i61 ] ; 2 uses
   %.03843.i = phi i32 [ %i.em, %._crit_edge.i64 ], [ 0, %.lr.ph.preheader.i61 ]
@@ -395,12 +395,13 @@ bb.g:                                             ; preds = %switch.edge
 
 .lr.ph.preheader.i68:                             ; preds = %.lr.ph43.i66
   %i.es = lshr i64 %i.ap, 1
+  %4 = add i32 %i.f, -1
   %xtraiter = and i32 %i.f, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
-  %i.et = icmp ult i32 %i.f, 4
+  %i.et = icmp ult i32 %4, 3
   br label %.lr.ph.i69
 
-.lr.ph.i69:                                       ; preds = %._crit_edge.i77, %.lr.ph.preheader.i68
+.lr.ph.i69:                                       ; preds = %.lr.ph.preheader.i68, %._crit_edge.i77
   %.041.i70 = phi ptr [ %i.ge, %._crit_edge.i77 ], [ %i.al, %.lr.ph.preheader.i68 ] ; 2 uses
   %.03340.i71 = phi i64 [ %i.gd, %._crit_edge.i77 ], [ %i.es, %.lr.ph.preheader.i68 ] ; 2 uses
   %.03439.i72 = phi i32 [ %i.gf, %._crit_edge.i77 ], [ 0, %.lr.ph.preheader.i68 ]
@@ -495,7 +496,7 @@ bb.h:                                             ; preds = %switch.edge
   %i.gl = icmp ult i32 %i.f, 4
   br label %.lr.ph.i82
 
-.lr.ph.i82:                                       ; preds = %._crit_edge.i90, %.lr.ph.preheader.i81
+.lr.ph.i82:                                       ; preds = %.lr.ph.preheader.i81, %._crit_edge.i90
   %.041.i83 = phi ptr [ %i.hr, %._crit_edge.i90 ], [ %i.al, %.lr.ph.preheader.i81 ] ; 2 uses
   %.03340.i84 = phi i64 [ %i.hq, %._crit_edge.i90 ], [ %i.gk, %.lr.ph.preheader.i81 ] ; 2 uses
   %.03439.i85 = phi i32 [ %i.hs, %._crit_edge.i90 ], [ 0, %.lr.ph.preheader.i81 ]
@@ -657,7 +658,7 @@ bb.a:
   %cmp.n = icmp eq i64 %n.vec, %i.bg
   br label %bb.b
 
-bb.b:                                             ; preds = %._crit_edge.i, %.lr.ph85.i
+bb.b:                                             ; preds = %.lr.ph85.i, %._crit_edge.i
   %.083.i = phi ptr [ %i.ar, %.lr.ph85.i ], [ %i.hh, %._crit_edge.i ] ; 8 uses
   %.06282.i = phi i32 [ 0, %.lr.ph85.i ], [ %i.hi, %._crit_edge.i ] ; 3 uses
   %i.bk = load i32, ptr %i.c, align 4
@@ -899,7 +900,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %.not65.i = icmp eq i32 %i.fg, 0
   br i1 %.not65.i, label %.preheader.i, label %.lr.ph76.i, !llvm.loop !22
 
-bb.f:                                             ; preds = %bb.f, %.lr.ph80.i
+bb.f:                                             ; preds = %.lr.ph80.i, %bb.f
   %.379.i = phi ptr [ %.2.lcssa.i, %.lr.ph80.i ], [ %i.he, %bb.f ] ; 2 uses
   %i.gv = load <4 x i8>, ptr %i.fa, align 1
   %i.gw = zext <4 x i8> %i.gv to <4 x i32>

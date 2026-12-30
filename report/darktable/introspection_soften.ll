@@ -180,24 +180,24 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ax = fdiv reassoc nsz arcp contract afn <8 x float> %i.am, %i.aw
   %i.ay = fcmp reassoc nsz arcp contract afn oeq <8 x float> %i.aj, %strided.vec ; 2 uses
   %i.az = xor <8 x i1> %i.ay, splat (i1 true)
-  %i.ba = select <8 x i1> %i.ao, <8 x i1> %i.az, <8 x i1> zeroinitializer ; 2 uses
-  %6 = fcmp reassoc nsz arcp contract afn oeq <8 x float> %i.aj, %strided.vec72 ; 2 uses
-  %7 = xor <8 x i1> %6, splat (i1 true)
-  %8 = select <8 x i1> %i.ba, <8 x i1> %7, <8 x i1> zeroinitializer
-  %9 = fcmp reassoc nsz arcp contract afn une <8 x float> %i.aj, %strided.vec73
+  %i.ba = select <8 x i1> %i.ao, <8 x i1> %i.az, <8 x i1> zeroinitializer
+  %6 = fcmp reassoc nsz arcp contract afn une <8 x float> %i.aj, %strided.vec72
+  %7 = select <8 x i1> %i.ba, <8 x i1> %6, <8 x i1> zeroinitializer ; 2 uses
+  %8 = fcmp reassoc nsz arcp contract afn oeq <8 x float> %i.aj, %strided.vec73 ; 2 uses
+  %9 = select <8 x i1> %7, <8 x i1> %8, <8 x i1> zeroinitializer
   %i.bb = fsub reassoc nsz arcp contract afn <8 x float> %strided.vec, %strided.vec72
   %i.bc = fdiv reassoc nsz arcp contract afn <8 x float> %i.bb, %i.am
   %i.bd = fadd reassoc nsz arcp contract afn <8 x float> %i.bc, splat (float 4.000000e+00)
-  %10 = select <8 x i1> %i.ba, <8 x i1> %6, <8 x i1> zeroinitializer
   %i.be = fsub reassoc nsz arcp contract afn <8 x float> %strided.vec73, %strided.vec
   %i.bf = fdiv reassoc nsz arcp contract afn <8 x float> %i.be, %i.am
   %i.bg = fadd reassoc nsz arcp contract afn <8 x float> %i.bf, splat (float 2.000000e+00)
   %i.bh = select <8 x i1> %i.ao, <8 x i1> %i.ay, <8 x i1> zeroinitializer
   %i.bi = fsub reassoc nsz arcp contract afn <8 x float> %strided.vec72, %strided.vec73
   %i.bj = fdiv reassoc nsz arcp contract afn <8 x float> %i.bi, %i.am
-  %i.bk = select <8 x i1> %8, <8 x i1> %9, <8 x i1> zeroinitializer
-  %predphi74 = select nsz <8 x i1> %i.bk, <8 x float> zeroinitializer, <8 x float> %i.bd
-  %predphi75 = select nsz <8 x i1> %10, <8 x float> %i.bg, <8 x float> %predphi74
+  %10 = xor <8 x i1> %8, splat (i1 true)
+  %i.bk = select <8 x i1> %7, <8 x i1> %10, <8 x i1> zeroinitializer
+  %predphi74 = select nsz <8 x i1> %9, <8 x float> %i.bd, <8 x float> %i.bg
+  %predphi75 = select nsz <8 x i1> %i.bk, <8 x float> zeroinitializer, <8 x float> %predphi74
   %predphi76 = select nsz <8 x i1> %i.bh, <8 x float> %i.bj, <8 x float> %predphi75
   %i.bl = fpext reassoc nsz arcp contract afn <8 x float> %predphi76 to <8 x double>
   %i.bm = fmul reassoc nsz arcp contract afn <8 x double> %i.bl, splat (double f0x3FC5555555555555) ; 3 uses
@@ -220,7 +220,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ca = fcmp reassoc nsz arcp contract afn ole <8 x float> %i.bu, splat (float 1.000000e+00)
   %i.cb = select reassoc nsz arcp contract afn <8 x i1> %i.ca, <8 x float> %i.bu, <8 x float> splat (float 1.000000e+00)
   %i.cc = select reassoc nsz arcp contract afn <8 x i1> %i.bz, <8 x float> %i.cb, <8 x float> zeroinitializer ; 7 uses
-  %i.cd = fcmp reassoc nsz arcp contract afn oeq <8 x float> %i.by, zeroinitializer ; 7 uses
+  %i.cd = fcmp reassoc nsz arcp contract afn oeq <8 x float> %i.by, zeroinitializer ; 4 uses
   %i.ce = xor <8 x i1> %i.cd, splat (i1 true)     ; 6 uses
   %i.cf = fpext reassoc nsz arcp contract afn <8 x float> %i.cc to <8 x double> ; 2 uses
   %i.cg = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.cc, splat (float 5.000000e-01)
@@ -241,54 +241,57 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.cu = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.ct, splat (float 4.000000e+00) ; 2 uses
   %i.cv = select <8 x i1> %i.cu, <8 x float> splat (float 2.000000e+00), <8 x float> splat (float -4.000000e+00)
   %i.cw = fadd reassoc nsz arcp contract afn <8 x float> %i.cv, %i.ct ; 5 uses
-  %i.cx = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.cw, splat (float 1.000000e+00) ; 2 uses
-  %11 = fcmp reassoc nsz arcp contract afn uge <8 x float> %i.cw, splat (float 3.000000e+00)
+  %11 = fcmp reassoc nsz arcp contract afn uge <8 x float> %i.cw, splat (float 1.000000e+00)
+  %12 = select <8 x i1> %i.ce, <8 x i1> %11, <8 x i1> zeroinitializer ; 2 uses
+  %i.cx = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.cw, splat (float 3.000000e+00) ; 2 uses
+  %13 = xor <8 x i1> %i.cx, splat (i1 true)
+  %14 = select <8 x i1> %12, <8 x i1> %13, <8 x i1> zeroinitializer
   %i.cy = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.cw, splat (float 4.000000e+00)
   %i.cz = fsub reassoc nsz arcp contract afn <8 x float> %predphi80, %i.cr ; 6 uses
   %i.da = fsub fast <8 x float> splat (float 4.000000e+00), %i.cw
   %i.db = fmul reassoc nsz arcp contract afn <8 x float> %i.cz, %i.da
   %i.dc = fadd reassoc nsz arcp contract afn <8 x float> %i.db, %i.cr
   %i.dd = select reassoc nsz arcp contract afn <8 x i1> %i.cy, <8 x float> %i.dc, <8 x float> %i.cr
-  %12 = select <8 x i1> %i.ce, <8 x i1> %i.cx, <8 x i1> zeroinitializer
   %i.de = fmul reassoc nsz arcp contract afn <8 x float> %i.cz, %i.cw
   %i.df = fadd reassoc nsz arcp contract afn <8 x float> %i.de, %i.cr
-  %13 = or <8 x i1> %i.cx, %11
-  %.not91 = select <8 x i1> %i.cd, <8 x i1> splat (i1 true), <8 x i1> %13
-  %predphi81 = select nsz <8 x i1> %.not91, <8 x float> %i.dd, <8 x float> %predphi80
-  %predphi82 = select nsz <8 x i1> %12, <8 x float> %i.df, <8 x float> %predphi81
+  %.not91 = select <8 x i1> %12, <8 x i1> %i.cx, <8 x i1> zeroinitializer
+  %predphi81 = select nsz <8 x i1> %.not91, <8 x float> %predphi80, <8 x float> %i.df
+  %predphi82 = select nsz <8 x i1> %14, <8 x float> %i.dd, <8 x float> %predphi81
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %predphi82, <8 x ptr> align 4 %wide.gep, <8 x i1> %i.ce), !tbaa !31, !alias.scope !53, !noalias !52
-  %i.dg = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.ct, splat (float 1.000000e+00) ; 2 uses
-  %14 = fcmp reassoc nsz arcp contract afn uge <8 x float> %i.ct, splat (float 3.000000e+00)
+  %15 = fcmp reassoc nsz arcp contract afn uge <8 x float> %i.ct, splat (float 1.000000e+00)
+  %16 = select <8 x i1> %i.ce, <8 x i1> %15, <8 x i1> zeroinitializer ; 2 uses
+  %i.dg = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.ct, splat (float 3.000000e+00) ; 2 uses
+  %17 = xor <8 x i1> %i.dg, splat (i1 true)
+  %18 = select <8 x i1> %16, <8 x i1> %17, <8 x i1> zeroinitializer
   %i.dh = fsub fast <8 x float> splat (float 4.000000e+00), %i.ct
   %i.di = fmul reassoc nsz arcp contract afn <8 x float> %i.cz, %i.dh
   %i.dj = fadd reassoc nsz arcp contract afn <8 x float> %i.di, %i.cr
   %i.dk = select reassoc nsz arcp contract afn <8 x i1> %i.cu, <8 x float> %i.dj, <8 x float> %i.cr
-  %15 = select <8 x i1> %i.ce, <8 x i1> %i.dg, <8 x i1> zeroinitializer
   %i.dl = fmul reassoc nsz arcp contract afn <8 x float> %i.cz, %i.ct
   %i.dm = fadd reassoc nsz arcp contract afn <8 x float> %i.dl, %i.cr
-  %16 = or <8 x i1> %i.dg, %14
-  %.not93 = select <8 x i1> %i.cd, <8 x i1> splat (i1 true), <8 x i1> %16
-  %predphi83 = select nsz <8 x i1> %.not93, <8 x float> %i.dk, <8 x float> %predphi80
-  %predphi84 = select nsz <8 x i1> %15, <8 x float> %i.dm, <8 x float> %predphi83
+  %.not93 = select <8 x i1> %16, <8 x i1> %i.dg, <8 x i1> zeroinitializer
+  %predphi83 = select nsz <8 x i1> %.not93, <8 x float> %predphi80, <8 x float> %i.dm
+  %predphi84 = select nsz <8 x i1> %18, <8 x float> %i.dk, <8 x float> %predphi83
   %wide.gep85 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep, i64 4 ; 2 uses
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %predphi84, <8 x ptr> align 4 %wide.gep85, <8 x i1> %i.ce), !tbaa !31, !alias.scope !53, !noalias !52
   %i.dn = fcmp reassoc nsz arcp contract afn ogt <8 x float> %i.ct, splat (float 2.000000e+00)
   %i.do = select <8 x i1> %i.dn, <8 x float> splat (float -2.000000e+00), <8 x float> splat (float 4.000000e+00)
   %i.dp = fadd reassoc nsz arcp contract afn <8 x float> %i.do, %i.ct ; 5 uses
-  %i.dq = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.dp, splat (float 1.000000e+00) ; 2 uses
-  %17 = fcmp reassoc nsz arcp contract afn uge <8 x float> %i.dp, splat (float 3.000000e+00)
+  %19 = fcmp reassoc nsz arcp contract afn uge <8 x float> %i.dp, splat (float 1.000000e+00)
+  %20 = select <8 x i1> %i.ce, <8 x i1> %19, <8 x i1> zeroinitializer ; 2 uses
+  %i.dq = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.dp, splat (float 3.000000e+00) ; 2 uses
+  %21 = xor <8 x i1> %i.dq, splat (i1 true)
+  %22 = select <8 x i1> %20, <8 x i1> %21, <8 x i1> zeroinitializer
   %i.dr = fcmp reassoc nsz arcp contract afn olt <8 x float> %i.dp, splat (float 4.000000e+00)
   %i.ds = fsub fast <8 x float> splat (float 4.000000e+00), %i.dp
   %i.dt = fmul reassoc nsz arcp contract afn <8 x float> %i.cz, %i.ds
   %i.du = fadd reassoc nsz arcp contract afn <8 x float> %i.dt, %i.cr
   %i.dv = select reassoc nsz arcp contract afn <8 x i1> %i.dr, <8 x float> %i.du, <8 x float> %i.cr
-  %18 = select <8 x i1> %i.ce, <8 x i1> %i.dq, <8 x i1> zeroinitializer
   %i.dw = fmul reassoc nsz arcp contract afn <8 x float> %i.cz, %i.dp
   %i.dx = fadd reassoc nsz arcp contract afn <8 x float> %i.dw, %i.cr
-  %19 = or <8 x i1> %i.dq, %17
-  %.not95 = select <8 x i1> %i.cd, <8 x i1> splat (i1 true), <8 x i1> %19
-  %predphi86 = select nsz <8 x i1> %.not95, <8 x float> %i.dv, <8 x float> %predphi80
-  %predphi87 = select nsz <8 x i1> %18, <8 x float> %i.dx, <8 x float> %predphi86
+  %.not95 = select <8 x i1> %20, <8 x i1> %i.dq, <8 x i1> zeroinitializer
+  %predphi86 = select nsz <8 x i1> %22, <8 x float> %i.dv, <8 x float> %i.dx
+  %predphi87 = select nsz <8 x i1> %.not95, <8 x float> %predphi80, <8 x float> %predphi86
   %wide.gep88 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep, i64 8 ; 2 uses
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %predphi87, <8 x ptr> align 4 %wide.gep88, <8 x i1> %i.ce), !tbaa !31, !alias.scope !53, !noalias !52
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %i.cc, <8 x ptr> align 4 %wide.gep88, <8 x i1> %i.cd), !tbaa !31, !alias.scope !53, !noalias !52
@@ -374,7 +377,7 @@ bb.d:                                             ; preds = %bb.c
   %i.gd = fptrunc reassoc nsz arcp contract afn double %i.gc to float
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.d, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.d
   %.sink.i = phi float [ %i.gd, %bb.d ], [ %i.fv, %bb.c ]
   %i.ge = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %.sink.i, float f0x37800000)
   %i.gf = fdiv reassoc nsz arcp contract afn float %i.fu, %i.ge ; 2 uses
@@ -406,7 +409,7 @@ bb.j:                                             ; preds = %bb.i
   %i.gq = fadd reassoc nsz arcp contract afn float %i.gp, 4.000000e+00
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h, %bb.f
+bb.k:                                             ; preds = %bb.h, %bb.j, %bb.i, %bb.f
   %.043.i = phi nsz float [ %i.gi, %bb.f ], [ %i.gm, %bb.h ], [ %i.gq, %bb.j ], [ 0.000000e+00, %bb.i ]
   %i.gr = fpext reassoc nsz arcp contract afn float %.043.i to double
   %i.gs = fmul reassoc nsz arcp contract afn double %i.gr, f0x3FC5555555555555 ; 3 uses
@@ -499,7 +502,7 @@ bb.u:                                             ; preds = %bb.t
   %i.im = select reassoc nsz arcp contract afn i1 %i.ih, float %i.il, float %i.hy
   br label %hue2rgb.exit.i
 
-hue2rgb.exit.i:                                   ; preds = %bb.u, %bb.t, %bb.s
+hue2rgb.exit.i:                                   ; preds = %bb.s, %bb.t, %bb.u
   %.0.i.i = phi nsz float [ %i.if, %bb.s ], [ %i.im, %bb.u ], [ %i.hu, %bb.t ]
   store float %.0.i.i, ptr %i.gz, align 4, !tbaa !31
   %i.in = fcmp reassoc nsz arcp contract afn olt float %i.hz, 1.000000e+00
@@ -523,7 +526,7 @@ bb.x:                                             ; preds = %bb.w
   %i.iw = select reassoc nsz arcp contract afn i1 %i.ia, float %i.iv, float %i.hy
   br label %hue2rgb.exit36.i
 
-hue2rgb.exit36.i:                                 ; preds = %bb.x, %bb.w, %bb.v
+hue2rgb.exit36.i:                                 ; preds = %bb.v, %bb.w, %bb.x
   %.0.i35.i = phi nsz float [ %i.iq, %bb.v ], [ %i.iw, %bb.x ], [ %i.hu, %bb.w ]
   %i.ix = getelementptr inbounds nuw i8, ptr %i.gz, i64 4
   store float %.0.i35.i, ptr %i.ix, align 4, !tbaa !31
@@ -552,7 +555,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.jk = select reassoc nsz arcp contract afn i1 %i.jf, float %i.jj, float %i.hy
   br label %hue2rgb.exit38.i
 
-hue2rgb.exit38.i:                                 ; preds = %bb.aa, %bb.z, %bb.y
+hue2rgb.exit38.i:                                 ; preds = %bb.y, %bb.aa, %bb.z
   %.0.i37.i = phi nsz float [ %i.jd, %bb.y ], [ %i.jk, %bb.aa ], [ %i.hu, %bb.z ]
   %i.jl = getelementptr inbounds nuw i8, ptr %i.gz, i64 8
   store float %.0.i37.i, ptr %i.jl, align 4, !tbaa !31
@@ -710,7 +713,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
   br label %_iop_gui_alloc.exit
 
-_iop_gui_alloc.exit:                              ; preds = %bb.a, %bb.b
+_iop_gui_alloc.exit:                              ; preds = %bb.b, %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 704
   store ptr %i.a, ptr %i.b, align 16, !tbaa !72
   %i.c = tail call ptr @dt_bauhaus_slider_from_params(ptr noundef %0, ptr noundef nonnull @.str.9) #19 ; 2 uses

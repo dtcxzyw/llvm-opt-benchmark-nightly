@@ -202,7 +202,7 @@ bb.r:                                             ; preds = %bb.s
   %.not110.i = icmp eq i32 %i.bt, 0
   br i1 %.not110.i, label %bb.an, label %bb.t
 
-bb.s:                                             ; preds = %bb.s, %bb.q
+bb.s:                                             ; preds = %bb.q, %bb.s
   %indvars.iv.i = phi i64 [ 0, %bb.q ], [ %indvars.iv.next.i, %bb.s ] ; 2 uses
   %i.bu = load ptr, ptr %i.bn, align 8
   %i.bv = getelementptr inbounds nuw [4 x i8], ptr %i.bu, i64 %indvars.iv.i
@@ -219,7 +219,7 @@ bb.t:                                             ; preds = %bb.r
   %i.bx = getelementptr inbounds nuw i8, ptr %i.ab, i64 48
   br label %bb.u
 
-bb.u:                                             ; preds = %._crit_edge.i77, %.lr.ph93.i
+bb.u:                                             ; preds = %.lr.ph93.i, %._crit_edge.i77
   %.2 = phi ptr [ null, %.lr.ph93.i ], [ %.5, %._crit_edge.i77 ] ; 6 uses
   %indvars.iv.i71 = phi i64 [ 0, %.lr.ph93.i ], [ %indvars.iv.next.i78, %._crit_edge.i77 ] ; 2 uses
   %i.by = load ptr, ptr %i.bx, align 8
@@ -314,7 +314,7 @@ bb.ae:                                            ; preds = %bb.ad
   call void @hostlist_destroy(ptr noundef nonnull %i.do) #9
   br label %.thread.i
 
-bb.af:                                            ; preds = %bb.am, %.lr.ph.i74
+bb.af:                                            ; preds = %.lr.ph.i74, %bb.am
   %.3 = phi ptr [ %.2, %.lr.ph.i74 ], [ %.4, %bb.am ] ; 4 uses
   %.090.i = phi i64 [ 0, %.lr.ph.i74 ], [ %i.fh, %bb.am ] ; 4 uses
   %i.du = load i16, ptr %i.ca, align 2
@@ -489,7 +489,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.at
   call void @hostlist_destroy(ptr noundef nonnull %i.fn) #9
   br label %_validate_regions_config.exit
 
-_validate_regions_config.exit:                    ; preds = %._crit_edge.i77, %bb.t, %._crit_edge.i, %bb.ao, %bb.an
+_validate_regions_config.exit:                    ; preds = %._crit_edge.i77, %bb.t, %._crit_edge.i, %bb.an, %bb.ao
   %.1 = phi ptr [ null, %bb.an ], [ null, %bb.ao ], [ %.lcssa.i, %._crit_edge.i ], [ null, %bb.t ], [ %.5, %._crit_edge.i77 ] ; 9 uses
   %i.go = getelementptr inbounds nuw i8, ptr %i.ab, i64 24
   %i.gp = load i32, ptr %i.go, align 8            ; 3 uses
@@ -528,7 +528,7 @@ bb.ay:                                            ; preds = %_validate_regions_c
   %i.ha = icmp slt i64 %indvars.iv.next157.i, %i.gz
   br i1 %i.ha, label %bb.az, label %._crit_edge140.loopexit.i, !llvm.loop !15
 
-bb.az:                                            ; preds = %.loopexit, %.lr.ph139.i
+bb.az:                                            ; preds = %.lr.ph139.i, %.loopexit
   %indvars.iv156.i = phi i64 [ 0, %.lr.ph139.i ], [ %indvars.iv.next157.i, %.loopexit ] ; 3 uses
   %i.hb = load ptr, ptr %i.gx, align 8
   %i.hc = getelementptr inbounds nuw [18 x i8], ptr %i.hb, i64 %indvars.iv156.i ; 10 uses
@@ -630,7 +630,7 @@ bb.bo:                                            ; preds = %bb.bn
   store i16 %i.ip, ptr %i.in, align 2
   br label %_validate_placement.exit.i
 
-_validate_placement.exit.i:                       ; preds = %bb.bo, %bb.bn
+_validate_placement.exit.i:                       ; preds = %bb.bn, %bb.bo
   %i.iq = getelementptr inbounds nuw i8, ptr %i.he, i64 30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.iq, ptr noundef nonnull align 2 dereferenceable(6) %i.ih, i64 6, i1 false)
   %i.ir = load i16, ptr %i.ih, align 2            ; 2 uses
@@ -904,7 +904,7 @@ _build_placement_anchors.exit:                    ; preds = %bb.br, %bb.bv, %bb.
   %.pre.i = load ptr, ptr %i.gu, align 8
   br label %._crit_edge140.i
 
-._crit_edge140.i:                                 ; preds = %._crit_edge140.loopexit.i, %.._crit_edge140_crit_edge.i
+._crit_edge140.i:                                 ; preds = %.._crit_edge140_crit_edge.i, %._crit_edge140.loopexit.i
   %.pre-phi.i = phi i64 [ %.pre159.i, %.._crit_edge140_crit_edge.i ], [ %i.gz, %._crit_edge140.loopexit.i ]
   %i.mu = phi ptr [ %i.gt, %.._crit_edge140_crit_edge.i ], [ %.pre.i, %._crit_edge140.loopexit.i ]
   call void @qsort(ptr noundef %i.mu, i64 noundef %.pre-phi.i, i64 noundef 80, ptr noundef nonnull @_placement_cmp) #9
@@ -1021,7 +1021,7 @@ bb.cf:                                            ; preds = %bb.ce, %_gcd.exit69
   %i.op = getelementptr inbounds nuw i8, ptr %i.oe, i64 40
   br label %bb.cg
 
-bb.cg:                                            ; preds = %bb.ck, %.lr.ph118.i
+bb.cg:                                            ; preds = %.lr.ph118.i, %bb.ck
   %i.oq = phi i32 [ %i.oa, %.lr.ph118.i ], [ %i.ru, %bb.ck ] ; 5 uses
   %i.or = phi i32 [ %i.oa, %.lr.ph118.i ], [ %i.rv, %bb.ck ] ; 4 uses
   %indvars.iv126.i = phi i64 [ %indvars.iv124.i, %.lr.ph118.i ], [ %indvars.iv.next127.i, %bb.ck ] ; 2 uses
@@ -1099,7 +1099,7 @@ _grids_overlap_axis.exit.i:                       ; preds = %_gcd.exit33.i.i
   %i.py = select i1 %i.pu, i1 true, i1 %i.px
   br i1 %i.py, label %_grids_overlap_axis.exit.thread.i, label %bb.ck
 
-_grids_overlap_axis.exit.thread.i:                ; preds = %_grids_overlap_axis.exit.i, %_gcd.exit33.i.i
+_grids_overlap_axis.exit.thread.i:                ; preds = %_gcd.exit33.i.i, %_grids_overlap_axis.exit.i
   %i.pz = load i16, ptr %i.ok, align 2            ; 4 uses
   %i.qa = load i16, ptr %i.ol, align 8            ; 2 uses
   %i.qb = load i16, ptr %i.om, align 2            ; 2 uses
@@ -1154,7 +1154,7 @@ _grids_overlap_axis.exit90.i:                     ; preds = %_gcd.exit33.i82.i
   %i.qv = select i1 %i.qr, i1 true, i1 %i.qu
   br i1 %i.qv, label %_grids_overlap_axis.exit90.thread.i, label %bb.ck
 
-_grids_overlap_axis.exit90.thread.i:              ; preds = %_grids_overlap_axis.exit90.i, %_gcd.exit33.i82.i
+_grids_overlap_axis.exit90.thread.i:              ; preds = %_gcd.exit33.i82.i, %_grids_overlap_axis.exit90.i
   %i.qw = load i16, ptr %i.on, align 4            ; 4 uses
   %i.qx = load i16, ptr %i.oo, align 2            ; 2 uses
   %i.qy = load i16, ptr %i.op, align 8            ; 2 uses
@@ -1209,14 +1209,14 @@ _grids_overlap_axis.exit111.i:                    ; preds = %_gcd.exit33.i103.i
   %i.rs = select i1 %i.ro, i1 true, i1 %i.rr
   br i1 %i.rs, label %_grids_overlap_axis.exit111.thread.i, label %bb.ck
 
-_grids_overlap_axis.exit111.thread.i:             ; preds = %_grids_overlap_axis.exit111.i, %_gcd.exit33.i103.i
+_grids_overlap_axis.exit111.thread.i:             ; preds = %_gcd.exit33.i103.i, %_grids_overlap_axis.exit111.i
   store i8 1, ptr %i.og, align 2
   %i.rt = getelementptr inbounds nuw i8, ptr %i.ot, i64 42
   store i8 1, ptr %i.rt, align 2
   %.pre132.i = load i32, ptr %i.gr, align 8       ; 2 uses
   br label %bb.ck
 
-bb.ck:                                            ; preds = %_grids_overlap_axis.exit111.thread.i, %_grids_overlap_axis.exit111.i, %_grids_overlap_axis.exit90.i, %_grids_overlap_axis.exit.i, %bb.ci
+bb.ck:                                            ; preds = %bb.ci, %_grids_overlap_axis.exit111.thread.i, %_grids_overlap_axis.exit111.i, %_grids_overlap_axis.exit90.i, %_grids_overlap_axis.exit.i
   %i.ru = phi i32 [ %i.oq, %bb.ci ], [ %.pre132.i, %_grids_overlap_axis.exit111.thread.i ], [ %i.oq, %_grids_overlap_axis.exit111.i ], [ %i.oq, %_grids_overlap_axis.exit90.i ], [ %i.oq, %_grids_overlap_axis.exit.i ] ; 2 uses
   %i.rv = phi i32 [ %i.or, %bb.ci ], [ %.pre132.i, %_grids_overlap_axis.exit111.thread.i ], [ %i.or, %_grids_overlap_axis.exit111.i ], [ %i.or, %_grids_overlap_axis.exit90.i ], [ %i.or, %_grids_overlap_axis.exit.i ] ; 2 uses
   %indvars.iv.next127.i = add nuw nsw i64 %indvars.iv126.i, 1 ; 2 uses
@@ -1231,9 +1231,9 @@ bb.ck:                                            ; preds = %_grids_overlap_axis
   %indvars.iv.next125.i = add nuw nsw i64 %indvars.iv124.i, 1
   br i1 %i.rz, label %.lr.ph121.i, label %.thread.i, !llvm.loop !25
 
-.thread.i:                                        ; preds = %._crit_edge.i65, %.lr.ph121.i, %bb.ac, %bb.al, %bb.ae, %bb.aa, %bb.w, %.preheader.i63, %._crit_edge140.i, %_build_placement_anchors.exit, %bb.bi, %bb.be, %bb.bc, %_validate_regions_config.exit
-  %.080 = phi ptr [ %.1, %bb.bc ], [ %.1, %bb.be ], [ %.1, %bb.bi ], [ %.2, %bb.aa ], [ %.1, %_build_placement_anchors.exit ], [ %.1, %_validate_regions_config.exit ], [ %.1, %._crit_edge140.i ], [ %.1, %.preheader.i63 ], [ %.2, %bb.w ], [ %.2, %bb.ae ], [ %.3, %bb.al ], [ %.2, %bb.ac ], [ %.1, %.lr.ph121.i ], [ %.1, %._crit_edge.i65 ] ; 3 uses
-  %.not48 = phi i1 [ false, %bb.bc ], [ false, %bb.be ], [ false, %bb.bi ], [ false, %bb.aa ], [ false, %_build_placement_anchors.exit ], [ true, %_validate_regions_config.exit ], [ true, %._crit_edge140.i ], [ true, %.preheader.i63 ], [ false, %bb.w ], [ false, %bb.ae ], [ false, %bb.al ], [ false, %bb.ac ], [ true, %.lr.ph121.i ], [ true, %._crit_edge.i65 ]
+.thread.i:                                        ; preds = %.lr.ph121.i, %._crit_edge.i65, %bb.ac, %bb.al, %bb.ae, %bb.aa, %bb.w, %._crit_edge140.i, %.preheader.i63, %_build_placement_anchors.exit, %bb.bc, %bb.bi, %bb.be, %_validate_regions_config.exit
+  %.080 = phi ptr [ %.1, %bb.bc ], [ %.1, %bb.be ], [ %.1, %bb.bi ], [ %.2, %bb.aa ], [ %.1, %_build_placement_anchors.exit ], [ %.1, %_validate_regions_config.exit ], [ %.1, %.preheader.i63 ], [ %.1, %._crit_edge140.i ], [ %.2, %bb.w ], [ %.2, %bb.ae ], [ %.3, %bb.al ], [ %.2, %bb.ac ], [ %.1, %._crit_edge.i65 ], [ %.1, %.lr.ph121.i ] ; 3 uses
+  %.not48 = phi i1 [ false, %bb.bc ], [ false, %bb.be ], [ false, %bb.bi ], [ false, %bb.aa ], [ false, %_build_placement_anchors.exit ], [ true, %_validate_regions_config.exit ], [ true, %.preheader.i63 ], [ true, %._crit_edge140.i ], [ false, %bb.w ], [ false, %bb.ae ], [ false, %bb.al ], [ false, %bb.ac ], [ true, %._crit_edge.i65 ], [ true, %.lr.ph121.i ]
   %.not120.i = icmp eq ptr %.080, null
   br i1 %.not120.i, label %_validate_config.exit, label %bb.cl
 
@@ -1247,7 +1247,7 @@ bb.cl:                                            ; preds = %.thread.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #9
   br label %_validate_config.exit
 
-_validate_config.exit:                            ; preds = %.thread.i, %bb.cl
+_validate_config.exit:                            ; preds = %bb.cl, %.thread.i
   br i1 %.not48, label %.preheader87, label %_validate_config.exit.thread
 
 .preheader87:                                     ; preds = %_validate_config.exit
@@ -1358,7 +1358,7 @@ bb.cr:                                            ; preds = %bb.cq, %.lr.ph30.i
   %i.ty = getelementptr inbounds nuw i8, ptr %.01928.i, i64 24 ; 2 uses
   br label %bb.cs
 
-bb.cs:                                            ; preds = %bb.cx, %.lr.ph.i.i
+bb.cs:                                            ; preds = %.lr.ph.i.i, %bb.cx
   %indvars.iv.i.i = phi i64 [ 0, %.lr.ph.i.i ], [ %indvars.iv.next.i.i, %bb.cx ] ; 4 uses
   %i.tz = load i16, ptr %i.tw, align 8
   %i.ua = zext i16 %i.tz to i32                   ; 3 uses
@@ -1403,7 +1403,7 @@ bb.cw:                                            ; preds = %bb.cv
   call void (i32, ptr, ...) @log_var(i32 noundef 5, ptr noundef nonnull @.str.25, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__._log_node_coordinates, i32 noundef %i.uc, i32 noundef %i.ug, i32 noundef %i.uq, ptr noundef %i.uz) #9
   br label %bb.cx
 
-bb.cx:                                            ; preds = %bb.cw, %bb.cv, %bb.cu, %bb.ct
+bb.cx:                                            ; preds = %bb.cv, %bb.cw, %bb.ct, %bb.cu
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %i.va = load i32, ptr %i.tu, align 8
   %i.vb = zext i32 %i.va to i64
@@ -1428,7 +1428,7 @@ _log_node_coordinates.exit.i:                     ; preds = %bb.cx, %bb.cr
   %i.vk = icmp slt i32 %i.vh, %i.vj
   br i1 %i.vk, label %.lr.ph30.i, label %_log_toruses.exit, !llvm.loop !29
 
-bb.cy:                                            ; preds = %_log_placement.exit.i, %.lr.ph.i55
+bb.cy:                                            ; preds = %.lr.ph.i55, %_log_placement.exit.i
   %indvars.iv.i56 = phi i64 [ 0, %.lr.ph.i55 ], [ %indvars.iv.next.i57, %_log_placement.exit.i ] ; 2 uses
   %i.vl = load ptr, ptr %i.vg, align 8
   %i.vm = getelementptr inbounds nuw [80 x i8], ptr %i.vl, i64 %indvars.iv.i56 ; 11 uses
@@ -1501,7 +1501,7 @@ bb.dc:                                            ; preds = %bb.db, %.lr.ph.i24.
   %i.xa = icmp slt i64 %indvars.iv.next.i26.i, %i.wz
   br i1 %i.xa, label %.lr.ph.i24.i, label %_log_placement.exit.i, !llvm.loop !30
 
-_log_placement.exit.i:                            ; preds = %bb.dc, %.preheader.i.i, %bb.da
+_log_placement.exit.i:                            ; preds = %bb.dc, %bb.da, %.preheader.i.i
   %indvars.iv.next.i57 = add nuw nsw i64 %indvars.iv.i56, 1 ; 2 uses
   %i.xb = load i32, ptr %i.vd, align 8
   %i.xc = sext i32 %i.xb to i64
@@ -1659,7 +1659,7 @@ bb.c:                                             ; preds = %._crit_edge.a, %bb.
   %.not.i = icmp eq ptr %i.ae, null
   br i1 %.not.i, label %_rebuild_regions.exit, label %bb.s
 
-.preheader.i:                                     ; preds = %._crit_edge.i, %.preheader.preheader.i
+.preheader.i:                                     ; preds = %.preheader.preheader.i, %._crit_edge.i
   %i.as = phi i16 [ %i.an, %.preheader.preheader.i ], [ %i.ba, %._crit_edge.i ]
   %i.at = phi i16 [ %i.ap, %.preheader.preheader.i ], [ %i.bb, %._crit_edge.i ] ; 2 uses
   %indvars.iv114.i = phi i64 [ 0, %.preheader.preheader.i ], [ %.pre127.i, %._crit_edge.i ] ; 8 uses
@@ -1671,6 +1671,7 @@ bb.c:                                             ; preds = %._crit_edge.a, %bb.
   br i1 %.not77.i, label %._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i
+  %2 = trunc nuw i64 %.pre127.i to i16
   %i.au = trunc nuw i64 %indvars.iv114.i to i16   ; 2 uses
   br label %bb.d
 
@@ -1678,7 +1679,7 @@ bb.c:                                             ; preds = %._crit_edge.a, %bb.
   %.pre125.i = load i16, ptr %i.ag, align 4
   br label %._crit_edge62.i
 
-._crit_edge62.i:                                  ; preds = %._crit_edge62.loopexit81.i, %.preheader.lr.ph.i, %.preheader41.i
+._crit_edge62.i:                                  ; preds = %.preheader41.i, %.preheader.lr.ph.i, %._crit_edge62.loopexit81.i
   %i.av = phi i16 [ %i.am, %.preheader.lr.ph.i ], [ %.pre125.i, %._crit_edge62.loopexit81.i ], [ %i.am, %.preheader41.i ] ; 2 uses
   %i.aw = phi i16 [ %i.an, %.preheader.lr.ph.i ], [ %i.ba, %._crit_edge62.loopexit81.i ], [ %i.an, %.preheader41.i ]
   %i.ax = phi i16 [ %i.ao, %.preheader.lr.ph.i ], [ %i.ba, %._crit_edge62.loopexit81.i ], [ 0, %.preheader41.i ]
@@ -1693,7 +1694,7 @@ bb.c:                                             ; preds = %._crit_edge.a, %bb.
   %.pre.i = load i16, ptr %i.ai, align 2
   br label %._crit_edge.i
 
-._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %.preheader.i
+._crit_edge.i:                                    ; preds = %.preheader.i, %._crit_edge.loopexit.i
   %i.ba = phi i16 [ %.pre.i, %._crit_edge.loopexit.i ], [ %i.as, %.preheader.i ] ; 4 uses
   %i.bb = phi i16 [ %i.fi, %._crit_edge.loopexit.i ], [ 0, %.preheader.i ]
   %.231.lcssa.i = phi i32 [ %.332.i, %._crit_edge.loopexit.i ], [ %.13059.i, %.preheader.i ] ; 2 uses
@@ -1703,8 +1704,8 @@ bb.c:                                             ; preds = %._crit_edge.a, %bb.
   %indvars.iv.next96.i = add nuw nsw i64 %indvars.iv95.i, 1
   br i1 %i.bd, label %.preheader.i, label %._crit_edge62.loopexit81.i, !llvm.loop !37
 
-bb.d:                                             ; preds = %bb.r, %.lr.ph.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.r ] ; 9 uses
+bb.d:                                             ; preds = %.lr.ph.i, %bb.r
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.r ] ; 10 uses
   %i.be = phi i16 [ %i.at, %.lr.ph.i ], [ %i.fi, %bb.r ]
   %.253.i = phi i32 [ %.160.i, %.lr.ph.i ], [ %.3.i, %bb.r ] ; 5 uses
   %.23152.i = phi i32 [ %.13059.i, %.lr.ph.i ], [ %.332.i, %bb.r ] ; 5 uses
@@ -1728,8 +1729,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not24.i, label %.preheader80.i, label %bb.r
 
 .preheader80.i:                                   ; preds = %bb.e, %bb.g
-  %indvars.iv90.i = phi i64 [ %indvars.iv.next91.i, %bb.g ], [ %indvars.iv.i, %bb.e ] ; 2 uses
-  %indvars.iv.next91.i = add nuw nsw i64 %indvars.iv90.i, 1 ; 5 uses
+  %indvars.iv90.i = phi i64 [ %indvars.iv.next91.i, %bb.g ], [ %indvars.iv.i, %bb.e ]
+  %indvars.iv.next91.i = add nuw nsw i64 %indvars.iv90.i, 1 ; 6 uses
   %i.bq = load i16, ptr %i.aj, align 8
   %i.br = zext i16 %i.bq to i64                   ; 2 uses
   %i.bs = icmp samesign ult i64 %indvars.iv.next91.i, %i.br
@@ -1758,24 +1759,29 @@ bb.g:                                             ; preds = %bb.f
   %.pre.i.i = load i16, ptr %i.ai, align 2
   br label %.thread.i.i
 
-.thread.i.i:                                      ; preds = %.preheader80.i, %bb.f, %..thread_crit_edge.i.i
-  %i.cc = phi i16 [ %.pre.i.i, %..thread_crit_edge.i.i ], [ %.pre284.i.i, %bb.f ], [ %.pre284.i.i, %.preheader80.i ]
+.thread.i.i:                                      ; preds = %bb.f, %.preheader80.i, %..thread_crit_edge.i.i
+  %i.cc = phi i16 [ %.pre.i.i, %..thread_crit_edge.i.i ], [ %.pre284.i.i, %.preheader80.i ], [ %.pre284.i.i, %bb.f ] ; 2 uses
   %indvars142.i = trunc i64 %indvars.iv.next91.i to i16 ; 3 uses
   %i.cd = zext i16 %i.cc to i64
   %i.ce = icmp samesign ult i64 %.pre127.i, %i.cd
-  br i1 %i.ce, label %.preheader179.us.i.i, label %.thread167.i.i
+  br i1 %i.ce, label %.preheader179.lr.ph, label %.thread167.i.i
 
-.preheader179.us.i.i:                             ; preds = %.thread.i.i, %..critedge.loopexit_crit_edge.us.i.i
-  %indvars.iv97.i = phi i64 [ %indvars.iv.next98.i, %..critedge.loopexit_crit_edge.us.i.i ], [ %indvars.iv95.i, %.thread.i.i ] ; 4 uses
+.preheader179.lr.ph:                              ; preds = %.thread.i.i
+  %3 = and i64 %indvars.iv.next91.i, 65535        ; 2 uses
+  %.not173186 = icmp samesign ult i64 %indvars.iv.i, %3
+  br i1 %.not173186, label %.preheader179.us.i.i, label %.thread167.i.i
+
+.preheader179.us.i.i:                             ; preds = %.preheader179.lr.ph, %..critedge.loopexit_crit_edge.us.i.i
+  %indvars.iv97.i = phi i64 [ %indvars.iv.next98.i, %..critedge.loopexit_crit_edge.us.i.i ], [ %indvars.iv95.i, %.preheader179.lr.ph ] ; 3 uses
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.j
-  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
-  %exitcond.not.i.i = icmp eq i64 %indvars.iv.i.i, %indvars.iv90.i
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
+  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, %3
   br i1 %exitcond.not.i.i, label %..critedge.loopexit_crit_edge.us.i.i, label %bb.i, !llvm.loop !38
 
-bb.i:                                             ; preds = %bb.h, %.preheader179.us.i.i
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.i, %.preheader179.us.i.i ], [ %indvars.iv.next.i.i, %bb.h ] ; 3 uses
+bb.i:                                             ; preds = %.preheader179.us.i.i, %bb.h
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.i, %.preheader179.us.i.i ], [ %indvars.iv.next.i.i, %bb.h ] ; 2 uses
   %i.cf = load i16, ptr %i.aj, align 8
   %i.cg = zext i16 %i.cf to i64
   %i.ch = load i16, ptr %i.ai, align 2
@@ -1789,26 +1795,33 @@ bb.i:                                             ; preds = %bb.h, %.preheader17
   %i.cn = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.cm
   %i.co = load i32, ptr %i.cn, align 4
   %i.cp = icmp eq i32 %i.co, -2
-  br i1 %i.cp, label %.thread167.i.i, label %bb.j
+  br i1 %i.cp, label %.thread167.loopexit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.cq = call i32 @slurm_bit_test(ptr noundef %i.ae, i64 noundef %i.cm) #9
   %.not146.us.i.i = icmp eq i32 %i.cq, 0
-  br i1 %.not146.us.i.i, label %bb.h, label %.thread167.i.i
+  br i1 %.not146.us.i.i, label %bb.h, label %.thread167.loopexit
 
 ..critedge.loopexit_crit_edge.us.i.i:             ; preds = %bb.h
   %indvars.iv.next98.i = add nuw nsw i64 %indvars.iv97.i, 1 ; 3 uses
   %i.cr = load i16, ptr %i.ai, align 2
   %i.cs = zext i16 %i.cr to i64
   %i.ct = icmp samesign ult i64 %indvars.iv.next98.i, %i.cs
-  br i1 %i.ct, label %.preheader179.us.i.i, label %.thread167.i.i
+  br i1 %i.ct, label %.preheader179.us.i.i, label %.thread167.loopexit84
 
-.thread167.i.i:                                   ; preds = %..critedge.loopexit_crit_edge.us.i.i, %bb.i, %bb.j, %.thread.i.i
-  %.0119184.i.i.in = phi i64 [ %indvars.iv97.i, %bb.i ], [ %.pre127.i, %.thread.i.i ], [ %indvars.iv97.i, %bb.j ], [ %indvars.iv.next98.i, %..critedge.loopexit_crit_edge.us.i.i ]
-  %.0119184.i.i.in.fr = freeze i64 %.0119184.i.i.in ; 2 uses
-  %.0119184.i.i = trunc i64 %.0119184.i.i.in.fr to i16 ; 3 uses
-  %2 = and i64 %.0119184.i.i.in.fr, 65535         ; 2 uses
-  %.not38.i = icmp samesign ult i64 %indvars.iv114.i, %2
+.thread167.loopexit84:                            ; preds = %..critedge.loopexit_crit_edge.us.i.i
+  %4 = trunc nuw i64 %indvars.iv.next98.i to i16
+  br label %.thread167.i.i
+
+.thread167.loopexit:                              ; preds = %bb.i, %bb.j
+  %5 = trunc nuw i64 %indvars.iv97.i to i16
+  br label %.thread167.i.i
+
+.thread167.i.i:                                   ; preds = %.thread167.loopexit, %.thread167.loopexit84, %.preheader179.lr.ph, %.thread.i.i
+  %.0119184 = phi i16 [ %4, %.thread167.loopexit84 ], [ %2, %.thread.i.i ], [ %i.cc, %.preheader179.lr.ph ], [ %5, %.thread167.loopexit ]
+  %.0119184.fr = freeze i16 %.0119184             ; 4 uses
+  %6 = zext i16 %.0119184.fr to i64               ; 2 uses
+  %.not38.i = icmp samesign ult i64 %indvars.iv114.i, %6
   br i1 %.not38.i, label %.thread167.split.us.i.i, label %.split.us.i.thread.i
 
 .thread167.split.us.i.i:                          ; preds = %.thread167.i.i
@@ -1870,7 +1883,7 @@ bb.m:                                             ; preds = %bb.l
 
 .thread170.us.i.i:                                ; preds = %bb.m
   %indvars.iv.next251.i.i = add nuw nsw i64 %indvars.iv250.i.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next251.i.i, %2
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next251.i.i, %6
   br i1 %exitcond.not.i, label %.thread167.split.us.split.i.loopexit.i, label %.preheader177.us207.i.i, !llvm.loop !39
 
 .split.us.i.thread.i:                             ; preds = %.thread167.i.i
@@ -1896,13 +1909,13 @@ bb.m:                                             ; preds = %bb.l
   %indvars.iv263.i.i = phi i64 [ %indvars.iv.next264.i.i, %._crit_edge217.i.i ], [ %indvars.iv119.i, %.split.us.i.i ] ; 2 uses
   br label %.preheader175.i.i
 
-._crit_edge219.split.i.i:                         ; preds = %._crit_edge217.i.i, %.split.us.i.i, %.split.us.i.thread.i, %.split.us.i.thread136.i
+._crit_edge219.split.i.i:                         ; preds = %._crit_edge217.i.i, %.split.us.i.thread136.i, %.split.us.i.thread.i, %.split.us.i.i
   %or.cond.i37.i = phi i1 [ true, %.split.us.i.thread.i ], [ true, %.split.us.i.i ], [ true, %.split.us.i.thread136.i ], [ false, %._crit_edge217.i.i ]
   %.us-phi210.i36.i = phi i16 [ %umax243.i.i, %.split.us.i.thread.i ], [ %.us-phi210.i.i, %.split.us.i.i ], [ %spec.select.i.i, %.split.us.i.thread136.i ], [ %.us-phi210.i.i, %._crit_edge217.i.i ] ; 2 uses
   %.not147.i.i = icmp slt i32 %.23152.i, %.253.i
   br i1 %.not147.i.i, label %bb.p, label %bb.o
 
-.preheader175.i.i:                                ; preds = %._crit_edge.i.i, %.preheader176.i.i
+.preheader175.i.i:                                ; preds = %.preheader176.i.i, %._crit_edge.i.i
   %indvars.iv258.i.i = phi i64 [ %indvars.iv114.i, %.preheader176.i.i ], [ %indvars.iv.next259.i.i, %._crit_edge.i.i ] ; 2 uses
   br label %bb.n
 
@@ -1915,10 +1928,10 @@ bb.m:                                             ; preds = %bb.l
 ._crit_edge.i.i:                                  ; preds = %bb.n
   %indvars.iv.next259.i.i = add nuw nsw i64 %indvars.iv258.i.i, 1 ; 2 uses
   %lftr.wideiv43 = trunc i64 %indvars.iv.next259.i.i to i16
-  %exitcond44 = icmp eq i16 %lftr.wideiv43, %.0119184.i.i
+  %exitcond44 = icmp eq i16 %.0119184.fr, %lftr.wideiv43
   br i1 %exitcond44, label %._crit_edge217.i.i, label %.preheader175.i.i, !llvm.loop !42
 
-bb.n:                                             ; preds = %bb.n, %.preheader175.i.i
+bb.n:                                             ; preds = %.preheader175.i.i, %bb.n
   %indvars.iv253.i.i = phi i64 [ %indvars.iv.i, %.preheader175.i.i ], [ %indvars.iv.next254.i.i, %bb.n ] ; 2 uses
   %i.dr = load i16, ptr %i.aj, align 8
   %i.ds = zext i16 %i.dr to i64
@@ -1953,10 +1966,10 @@ bb.p:                                             ; preds = %bb.o, %._crit_edge2
   store i16 %i.au, ptr %i.eg, align 2
   %i.eh = getelementptr inbounds nuw i8, ptr %i.ee, i64 4
   store i16 %i.ar, ptr %i.eh, align 4
-  %i.ei = sub nuw i16 %indvars142.i, %i.ef
+  %i.ei = sub i16 %indvars142.i, %i.ef
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ee, i64 6
   store i16 %i.ei, ptr %i.ej, align 2
-  %i.ek = sub i16 %.0119184.i.i, %i.au
+  %i.ek = sub i16 %.0119184.fr, %i.au
   %i.el = getelementptr inbounds nuw i8, ptr %i.ee, i64 8
   store i16 %i.ek, ptr %i.el, align 8
   %i.em = sub i16 %.us-phi210.i36.i, %i.ar
@@ -1969,7 +1982,7 @@ bb.p:                                             ; preds = %bb.o, %._crit_edge2
   %indvars.iv279.i.i = phi i64 [ %indvars.iv.next280.i.i, %._crit_edge224.i.i ], [ %indvars.iv119.i, %bb.p ] ; 2 uses
   br label %.preheader.i.i
 
-.preheader.i.i:                                   ; preds = %._crit_edge222.i.i, %.preheader174.i.i
+.preheader.i.i:                                   ; preds = %.preheader174.i.i, %._crit_edge222.i.i
   %indvars.iv274.i.i = phi i64 [ %indvars.iv114.i, %.preheader174.i.i ], [ %indvars.iv.next275.i.i, %._crit_edge222.i.i ] ; 2 uses
   br label %bb.q
 
@@ -1982,10 +1995,10 @@ bb.p:                                             ; preds = %bb.o, %._crit_edge2
 ._crit_edge222.i.i:                               ; preds = %bb.q
   %indvars.iv.next275.i.i = add nuw nsw i64 %indvars.iv274.i.i, 1 ; 2 uses
   %lftr.wideiv49.a = trunc i64 %indvars.iv.next275.i.i to i16
-  %exitcond50.a = icmp eq i16 %lftr.wideiv49.a, %.0119184.i.i
+  %exitcond50.a = icmp eq i16 %.0119184.fr, %lftr.wideiv49.a
   br i1 %exitcond50.a, label %._crit_edge224.i.i, label %.preheader.i.i, !llvm.loop !45
 
-bb.q:                                             ; preds = %bb.q, %.preheader.i.i
+bb.q:                                             ; preds = %.preheader.i.i, %bb.q
   %indvars.iv268.i.i = phi i64 [ %indvars.iv.i, %.preheader.i.i ], [ %indvars.iv.next269.i.i, %bb.q ] ; 2 uses
   %i.ep = load i16, ptr %i.aj, align 8
   %i.eq = zext i16 %i.ep to i64
@@ -2018,7 +2031,7 @@ _build_region.exit.i:                             ; preds = %._crit_edge224.i.i,
   call void @hostlist_destroy(ptr noundef %i.eo) #9
   br label %bb.r
 
-bb.r:                                             ; preds = %_build_region.exit.i, %bb.e, %bb.d
+bb.r:                                             ; preds = %bb.d, %bb.e, %_build_region.exit.i
   %.332.i = phi i32 [ %.23152.i, %bb.d ], [ %i.ec, %_build_region.exit.i ], [ %.23152.i, %bb.e ] ; 2 uses
   %.3.i = phi i32 [ %.253.i, %bb.d ], [ %.4.i, %_build_region.exit.i ], [ %.253.i, %bb.e ] ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -2169,8 +2182,8 @@ bb.g:                                             ; preds = %bb.f, %.lr.ph.i
   %.pre26 = load ptr, ptr %i.b, align 8
   br label %_free_placement.exit
 
-_free_placement.exit:                             ; preds = %.lr.ph.a, %.loopexit.i
-  %i.ax = phi ptr [ %i.ab, %.lr.ph.a ], [ %.pre26, %.loopexit.i ] ; 2 uses
+_free_placement.exit:                             ; preds = %.loopexit.i, %.lr.ph.a
+  %i.ax = phi ptr [ %.pre26, %.loopexit.i ], [ %i.ab, %.lr.ph.a ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv.a, 1 ; 2 uses
   %i.ay = getelementptr inbounds nuw [56 x i8], ptr %i.ax, i64 %indvars.iv23 ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 32

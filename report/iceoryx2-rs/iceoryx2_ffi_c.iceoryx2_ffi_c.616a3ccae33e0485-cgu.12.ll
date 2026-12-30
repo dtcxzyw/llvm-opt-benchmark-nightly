@@ -205,13 +205,13 @@ _RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7Node
   store i64 %i.da, ptr %.sroa.511.0..sroa_idx.i.i.i.i, align 8, !noalias !459
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !459
   call fastcc void @_RINvMs_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB7_4node6HandleINtBY_7NodeRefNtNtBY_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1v_4LeafENtB1v_2KVE14remove_leaf_kvNCNvMs5_NtNtB7_3map5entryINtB3H_13OccupiedEntryB1L_lE9remove_kv0NtNtBb_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.a, ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull dereferenceable(1) %i.e) #18, !noalias !461
-  %i.db = load i64, ptr %i.a, align 8, !noalias !459, !noundef !7
+  %i.db = load i64, ptr %i.a, align 8, !noalias !459, !noundef !7 ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.dd = load i32, ptr %i.dc, align 8, !noalias !459, !noundef !7
+  %i.dd = load i32, ptr %i.dc, align 8, !noalias !459, !noundef !7 ; 2 uses
   %i.de = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.sroa.014.0.copyload.i.i.i.i = load ptr, ptr %i.de, align 8, !noalias !459, !nonnull !7, !noundef !7 ; 3 uses
   %.sroa.415.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %.sroa.415.0.copyload.i.i.i.i = load i64, ptr %.sroa.415.0..sroa_idx.i.i.i.i, align 8, !noalias !459 ; 2 uses
+  %.sroa.415.0.copyload.i.i.i.i = load i64, ptr %.sroa.415.0..sroa_idx.i.i.i.i, align 8, !noalias !459
   %.sroa.5.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %.sroa.5.0.copyload.i.i.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i.i.i, align 8, !noalias !459 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !459
@@ -219,49 +219,55 @@ _RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7Node
   %i.dg = load i16, ptr %i.df, align 2, !noalias !462, !noundef !7
   %i.dh = zext i16 %i.dg to i64
   %i.di = icmp ult i64 %.sroa.5.0.copyload.i.i.i.i, %i.dh
-  br i1 %i.di, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, label %.lr.ph.i13.i.i.i.i.a
+  br i1 %i.di, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, label %.lr.ph.i13.i.i.i.i
 
-.lr.ph.i13.i.i.i.i.a:                             ; preds = %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, %.lr.ph.i13.i.i.i.i.a
+.lr.ph.i13.i.i.i.i:                               ; preds = %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, %.lr.ph.i13.i.i.i.i.a
   %.sroa.0.021.i.i.i.i.i = phi ptr [ %2, %.lr.ph.i13.i.i.i.i.a ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 2 uses
-  %.sroa.5.020.i.i.i.i.i = phi i64 [ %i.dj, %.lr.ph.i13.i.i.i.i.a ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ]
-  %2 = load ptr, ptr %.sroa.0.021.i.i.i.i.i, align 8, !noalias !463, !nonnull !7, !noundef !7 ; 3 uses
-  %i.dj = add i64 %.sroa.5.020.i.i.i.i.i, 1       ; 2 uses
-  %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.0.021.i.i.i.i.i, i64 140
-  %i.dl = load i16, ptr %i.dk, align 4, !noalias !463 ; 2 uses
-  %i.dm = getelementptr inbounds nuw i8, ptr %2, i64 142
-  %i.dn = load i16, ptr %i.dm, align 2, !noalias !462, !noundef !7
-  %i.do = icmp ult i16 %i.dl, %i.dn
-  br i1 %i.do, label %._crit_edge.loopexit.i.i.i.i.i, label %.lr.ph.i13.i.i.i.i.a
+  %.sroa.5.020.i.i.i.i.i = phi i64 [ %i.dj, %.lr.ph.i13.i.i.i.i.a ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 3 uses
+  %2 = load ptr, ptr %.sroa.0.021.i.i.i.i.i, align 8, !noalias !463, !noundef !7 ; 4 uses
+  %.not.i.i.i.i.i.i = icmp eq ptr %2, null
+  br i1 %.not.i.i.i.i.i.i, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i, label %.lr.ph.i13.i.i.i.i.a
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %.lr.ph.i13.i.i.i.i.a
   %3 = zext i16 %i.dl to i64
   br label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
 
+_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i: ; preds = %.lr.ph.i13.i.i.i.i
+  %4 = getelementptr inbounds nuw [8 x i8], ptr inttoptr (i64 8 to ptr), i64 %.sroa.5.020.i.i.i.i.i
+  %5 = getelementptr inbounds nuw [4 x i8], ptr inttoptr (i64 96 to ptr), i64 %.sroa.5.020.i.i.i.i.i ; 2 uses
+  store i64 %i.db, ptr %4, align 8, !noalias !459
+  %6 = load i32, ptr %5, align 4, !noalias !459, !noundef !7
+  store i32 %i.dd, ptr %5, align 4, !noalias !459
+  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i
+
+.lr.ph.i13.i.i.i.i.a:                             ; preds = %.lr.ph.i13.i.i.i.i
+  %i.dj = add i64 %.sroa.5.020.i.i.i.i.i, 1
+  %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.0.021.i.i.i.i.i, i64 140
+  %i.dl = load i16, ptr %i.dk, align 4, !noalias !463 ; 2 uses
+  %i.dm = getelementptr inbounds nuw i8, ptr %2, i64 142
+  %i.dn = load i16, ptr %i.dm, align 2, !noalias !462, !noundef !7
+  %i.do = icmp ult i16 %i.dl, %i.dn
+  br i1 %i.do, label %._crit_edge.loopexit.i.i.i.i.i, label %.lr.ph.i13.i.i.i.i
+
 _RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i: ; preds = %._crit_edge.loopexit.i.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
-  %.sroa.7.0.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.5.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 3 uses
-  %.sroa.528.0.i.i.i.i = phi i64 [ %i.dj, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ]
+  %.sroa.528.0.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.5.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 2 uses
   %.sroa.027.0.i.i.i.i = phi ptr [ %2, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 2 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.i.i, i64 8
-  %i.dq = getelementptr inbounds nuw [8 x i8], ptr %i.dp, i64 %.sroa.7.0.i.i.i.i
+  %i.dq = getelementptr inbounds nuw [8 x i8], ptr %i.dp, i64 %.sroa.528.0.i.i.i.i
   %i.dr = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.i.i, i64 96
-  %i.ds = getelementptr inbounds nuw [4 x i8], ptr %i.dr, i64 %.sroa.7.0.i.i.i.i ; 2 uses
+  %i.ds = getelementptr inbounds nuw [4 x i8], ptr %i.dr, i64 %.sroa.528.0.i.i.i.i ; 2 uses
   store i64 %i.db, ptr %i.dq, align 8, !noalias !459
   %i.dt = load i32, ptr %i.ds, align 4, !noalias !459, !noundef !7
   store i32 %i.dd, ptr %i.ds, align 4, !noalias !459
-  %4 = icmp eq i64 %.sroa.528.0.i.i.i.i, 0
-  br i1 %4, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i
+  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i
 
-_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i: ; preds = %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
-  %5 = icmp samesign ult i64 %.sroa.7.0.i.i.i.i, 11
-  tail call void @llvm.assume(i1 %5)
-  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i
-
-_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
+_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i: ; preds = %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i
+  %7 = phi i32 [ %i.dt, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ], [ %6, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !459
   br label %_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB3U_13OccupiedEntryB1J_lE9remove_kv0NtNtB9_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i
 
-_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB3U_13OccupiedEntryB1J_lE9remove_kv0NtNtB9_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i, %bb.g
-  %i.du = phi i32 [ %.pre9.i.i, %bb.g ], [ %i.dt, %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i ]
+_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB3U_13OccupiedEntryB1J_lE9remove_kv0NtNtB9_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i, %bb.g
+  %i.du = phi i32 [ %.pre9.i.i, %bb.g ], [ %7, %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexlNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntryB1M_lE9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !456
   %i.dv = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.dw = load i64, ptr %i.dv, align 8, !alias.scope !454, !noalias !464, !noundef !7
@@ -664,13 +670,13 @@ _RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7Node
   store i64 %i.da, ptr %.sroa.511.0..sroa_idx.i.i.i.i, align 8, !noalias !553
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !553
   call fastcc void @_RINvMs_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB7_4node6HandleINtBY_7NodeRefNtNtBY_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1v_4LeafENtB1v_2KVE14remove_leaf_kvNCNvMs5_NtNtB7_3map5entryINtB3H_13OccupiedEntrylB1M_E9remove_kv0NtNtBb_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.a, ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull dereferenceable(1) %i.e) #18, !noalias !555
-  %i.db = load i32, ptr %i.a, align 8, !noalias !553, !noundef !7
+  %i.db = load i32, ptr %i.a, align 8, !noalias !553, !noundef !7 ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.dd = load i64, ptr %i.dc, align 8, !noalias !553, !noundef !7
+  %i.dd = load i64, ptr %i.dc, align 8, !noalias !553, !noundef !7 ; 2 uses
   %i.de = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.sroa.014.0.copyload.i.i.i.i = load ptr, ptr %i.de, align 8, !noalias !553, !nonnull !7, !noundef !7 ; 3 uses
   %.sroa.415.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %.sroa.415.0.copyload.i.i.i.i = load i64, ptr %.sroa.415.0..sroa_idx.i.i.i.i, align 8, !noalias !553 ; 2 uses
+  %.sroa.415.0.copyload.i.i.i.i = load i64, ptr %.sroa.415.0..sroa_idx.i.i.i.i, align 8, !noalias !553
   %.sroa.5.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %.sroa.5.0.copyload.i.i.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i.i.i, align 8, !noalias !553 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !553
@@ -678,49 +684,55 @@ _RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7Node
   %i.dg = load i16, ptr %i.df, align 2, !noalias !556, !noundef !7
   %i.dh = zext i16 %i.dg to i64
   %i.di = icmp ult i64 %.sroa.5.0.copyload.i.i.i.i, %i.dh
-  br i1 %i.di, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, label %.lr.ph.i13.i.i.i.i.a
+  br i1 %i.di, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, label %.lr.ph.i13.i.i.i.i
 
-.lr.ph.i13.i.i.i.i.a:                             ; preds = %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, %.lr.ph.i13.i.i.i.i.a
+.lr.ph.i13.i.i.i.i:                               ; preds = %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, %.lr.ph.i13.i.i.i.i.a
   %.sroa.0.021.i.i.i.i.i = phi ptr [ %2, %.lr.ph.i13.i.i.i.i.a ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 2 uses
-  %.sroa.5.020.i.i.i.i.i = phi i64 [ %i.dj, %.lr.ph.i13.i.i.i.i.a ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ]
-  %2 = load ptr, ptr %.sroa.0.021.i.i.i.i.i, align 8, !noalias !557, !nonnull !7, !noundef !7 ; 3 uses
-  %i.dj = add i64 %.sroa.5.020.i.i.i.i.i, 1       ; 2 uses
-  %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.0.021.i.i.i.i.i, i64 140
-  %i.dl = load i16, ptr %i.dk, align 4, !noalias !557 ; 2 uses
-  %i.dm = getelementptr inbounds nuw i8, ptr %2, i64 142
-  %i.dn = load i16, ptr %i.dm, align 2, !noalias !556, !noundef !7
-  %i.do = icmp ult i16 %i.dl, %i.dn
-  br i1 %i.do, label %._crit_edge.loopexit.i.i.i.i.i, label %.lr.ph.i13.i.i.i.i.a
+  %.sroa.5.020.i.i.i.i.i = phi i64 [ %i.dj, %.lr.ph.i13.i.i.i.i.a ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 3 uses
+  %2 = load ptr, ptr %.sroa.0.021.i.i.i.i.i, align 8, !noalias !557, !noundef !7 ; 4 uses
+  %.not.i.i.i.i.i.i = icmp eq ptr %2, null
+  br i1 %.not.i.i.i.i.i.i, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i, label %.lr.ph.i13.i.i.i.i.a
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %.lr.ph.i13.i.i.i.i.a
   %3 = zext i16 %i.dl to i64
   br label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
 
+_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i: ; preds = %.lr.ph.i13.i.i.i.i
+  %4 = getelementptr inbounds nuw [4 x i8], ptr inttoptr (i64 96 to ptr), i64 %.sroa.5.020.i.i.i.i.i
+  %5 = getelementptr inbounds nuw [8 x i8], ptr inttoptr (i64 8 to ptr), i64 %.sroa.5.020.i.i.i.i.i ; 2 uses
+  store i32 %i.db, ptr %4, align 4, !noalias !553
+  %6 = load i64, ptr %5, align 8, !noalias !553, !noundef !7
+  store i64 %i.dd, ptr %5, align 8, !noalias !553
+  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i
+
+.lr.ph.i13.i.i.i.i.a:                             ; preds = %.lr.ph.i13.i.i.i.i
+  %i.dj = add i64 %.sroa.5.020.i.i.i.i.i, 1
+  %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.0.021.i.i.i.i.i, i64 140
+  %i.dl = load i16, ptr %i.dk, align 4, !noalias !557 ; 2 uses
+  %i.dm = getelementptr inbounds nuw i8, ptr %2, i64 142
+  %i.dn = load i16, ptr %i.dm, align 2, !noalias !556, !noundef !7
+  %i.do = icmp ult i16 %i.dl, %i.dn
+  br i1 %i.do, label %._crit_edge.loopexit.i.i.i.i.i, label %.lr.ph.i13.i.i.i.i
+
 _RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i: ; preds = %._crit_edge.loopexit.i.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
-  %.sroa.7.0.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.5.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 3 uses
-  %.sroa.528.0.i.i.i.i = phi i64 [ %i.dj, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ]
+  %.sroa.528.0.i.i.i.i = phi i64 [ %3, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.5.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 2 uses
   %.sroa.027.0.i.i.i.i = phi ptr [ %2, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1k_14LeafOrInternalE14last_leaf_edgeCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ] ; 2 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.i.i, i64 96
-  %i.dq = getelementptr inbounds nuw [4 x i8], ptr %i.dp, i64 %.sroa.7.0.i.i.i.i
+  %i.dq = getelementptr inbounds nuw [4 x i8], ptr %i.dp, i64 %.sroa.528.0.i.i.i.i
   %i.dr = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.i.i, i64 8
-  %i.ds = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %.sroa.7.0.i.i.i.i ; 2 uses
+  %i.ds = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %.sroa.528.0.i.i.i.i ; 2 uses
   store i32 %i.db, ptr %i.dq, align 4, !noalias !553
   %i.dt = load i64, ptr %i.ds, align 8, !noalias !553, !noundef !7
   store i64 %i.dd, ptr %i.ds, align 8, !noalias !553
-  %4 = icmp eq i64 %.sroa.528.0.i.i.i.i, 0
-  br i1 %4, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i
+  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i
 
-_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i: ; preds = %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
-  %5 = icmp samesign ult i64 %.sroa.7.0.i.i.i.i, 11
-  tail call void @llvm.assume(i1 %5)
-  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i
-
-_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i
+_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i: ; preds = %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i
+  %7 = phi i64 [ %i.dt, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i.i ], [ %6, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1y_4LeafENtB1y_4EdgeE7next_kvCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.thread.i.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !553
   br label %_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB3U_13OccupiedEntrylB1K_E9remove_kv0NtNtB9_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i
 
-_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB3U_13OccupiedEntrylB1K_E9remove_kv0NtNtB9_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i, %bb.g
-  %i.du = phi i64 [ %.pre9.i.i, %bb.g ], [ %i.dt, %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.i ]
+_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB3U_13OccupiedEntrylB1K_E9remove_kv0NtNtB9_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i, %bb.g
+  %i.du = phi i64 [ %.pre9.i.i, %bb.g ], [ %7, %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutlNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix14deadline_queue18DeadlineQueueIndexNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB3Q_13OccupiedEntrylB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs8mxkWwUnjF1_14iceoryx2_ffi_c.exit.i.i.loopexit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !550
   %i.dv = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.dw = load i64, ptr %i.dv, align 8, !alias.scope !548, !noalias !558, !noundef !7
@@ -1123,7 +1135,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.e) #18, !inline_history !1735
   br label %_RNvMsT_NtNtNtCsbqH9stoieM8_5alloc11collections5btree4nodeINtB5_6HandleINtB5_7NodeRefNtNtB5_6marker5DyingINtNtCsgizmiBVULPI_13serde_spanned7spanned7SpannedINtNtBb_6borrow3CoweEEIB1F_NtNtNtNtCs7PFeJTloU4p_4toml2de6parser7devalue7DeValueENtB1m_14LeafOrInternalENtB1m_2KVE12drop_key_valCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit
 
-_RNvMsT_NtNtNtCsbqH9stoieM8_5alloc11collections5btree4nodeINtB5_6HandleINtB5_7NodeRefNtNtB5_6marker5DyingINtNtCsgizmiBVULPI_13serde_spanned7spanned7SpannedINtNtBb_6borrow3CoweEEIB1F_NtNtNtNtCs7PFeJTloU4p_4toml2de6parser7devalue7DeValueENtB1m_14LeafOrInternalENtB1m_2KVE12drop_key_valCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit: ; preds = %bb.b, %bb.c
+_RNvMsT_NtNtNtCsbqH9stoieM8_5alloc11collections5btree4nodeINtB5_6HandleINtB5_7NodeRefNtNtB5_6marker5DyingINtNtCsgizmiBVULPI_13serde_spanned7spanned7SpannedINtNtBb_6borrow3CoweEEIB1F_NtNtNtNtCs7PFeJTloU4p_4toml2de6parser7devalue7DeValueENtB1m_14LeafOrInternalENtB1m_2KVE12drop_key_valCs8mxkWwUnjF1_14iceoryx2_ffi_c.exit: ; preds = %bb.c, %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 448
   %i.i = getelementptr inbounds nuw [56 x i8], ptr %i.h, i64 %.sroa.42.0.copyload
   tail call fastcc void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtNtNtCs7PFeJTloU4p_4toml2de6parser7devalue7DeValueECs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.i) #18, !inline_history !1736

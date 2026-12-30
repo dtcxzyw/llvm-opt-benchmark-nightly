@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
   br label %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i"
 
-"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i": ; preds = %.sink.split.i.i, %bb.b
+"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i": ; preds = %bb.b, %.sink.split.i.i
   %.sroa.03.1.i.i = phi i32 [ %i.h, %.sink.split.i.i ], [ 0, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #23
   br label %"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit"
@@ -250,7 +250,7 @@ bb.g:                                             ; preds = %.sink.split.i15.i, 
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   br label %"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit"
 
-"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit": ; preds = %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i", %bb.d, %bb.g
+"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit": ; preds = %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i", %bb.g, %bb.d
   %.sroa.0.0.i = phi i32 [ %.sroa.03.1.i.i, %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_2EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i" ], [ %.sroa.03.0.shrunk.i.i, %bb.g ], [ 0, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
   ret i32 %.sroa.0.0.i
@@ -298,7 +298,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
   br label %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i"
 
-"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i": ; preds = %.sink.split.i.i, %bb.b
+"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i": ; preds = %bb.b, %.sink.split.i.i
   %.sroa.03.1.i.i = phi i32 [ %i.h, %.sink.split.i.i ], [ 0, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #23
   br label %"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit"
@@ -343,7 +343,7 @@ bb.g:                                             ; preds = %.sink.split.i15.i, 
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   br label %"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit"
 
-"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit": ; preds = %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i", %bb.d, %bb.g
+"_ZN3jxl9RunOnPoolIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_SB_jjSN_RKT0_SP_.exit": ; preds = %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i", %bb.g, %bb.d
   %.sroa.0.0.i = phi i32 [ %.sroa.03.1.i.i, %"_ZN3jxl10ThreadPool3RunIZNS_9RunOnPoolIZNKS_19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPS0_RNS_19RenderPipelineInputENS_5RectTImEEE3$_3EENS_6StatusESB_jjRKNS_16ThreadPoolNoInitERKT_PKcEUlmE_SG_EESH_jjSN_RKT0_SP_.exit.i" ], [ %.sroa.03.0.shrunk.i.i, %bb.g ], [ 0, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
   ret i32 %.sroa.0.0.i
@@ -746,7 +746,7 @@ bb.p:                                             ; preds = %.critedge
   call void @_ZdlPvm(ptr noundef nonnull %i.cz, i64 noundef %i.df) #25
   br label %_ZN3jxl15HistogramParamsD2Ev.exit.i
 
-_ZN3jxl15HistogramParamsD2Ev.exit.i:              ; preds = %bb.p, %.critedge
+_ZN3jxl15HistogramParamsD2Ev.exit.i:              ; preds = %.critedge, %bb.p
   %i.dg = getelementptr inbounds nuw i8, ptr %9, i64 24
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !143 ; 4 uses
   %.not.i.i.i = icmp eq ptr %i.dh, null
@@ -763,7 +763,7 @@ bb.q:                                             ; preds = %_ZN3jxl15HistogramP
   call void @_ZdlPvm(ptr noundef nonnull %i.dh, i64 noundef %i.dn) #25
   br label %_ZN3jxl14ModularOptionsD2Ev.exit
 
-_ZN3jxl14ModularOptionsD2Ev.exit:                 ; preds = %_ZN3jxl15HistogramParamsD2Ev.exit.i, %bb.q
+_ZN3jxl14ModularOptionsD2Ev.exit:                 ; preds = %bb.q, %_ZN3jxl15HistogramParamsD2Ev.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
   %i.do = load ptr, ptr %i.o, align 8, !tbaa !131 ; 5 uses
   %.not.i.i.i81 = icmp eq ptr %i.do, null
@@ -1044,8 +1044,8 @@ bb.d:                                             ; preds = %bb.c
   %.pre = load ptr, ptr %i.h, align 8, !tbaa !171
   br label %_ZNSt3__14copyB8nn180100IPjS1_EET0_T_S3_S2_.exit
 
-_ZNSt3__14copyB8nn180100IPjS1_EET0_T_S3_S2_.exit: ; preds = %bb.c, %bb.d
-  %i.p = phi ptr [ %i.i, %bb.c ], [ %.pre, %bb.d ] ; 2 uses
+_ZNSt3__14copyB8nn180100IPjS1_EET0_T_S3_S2_.exit: ; preds = %bb.d, %bb.c
+  %i.p = phi ptr [ %.pre, %bb.d ], [ %i.i, %bb.c ] ; 2 uses
   %i.q = ptrtoint ptr %2 to i64
   %i.r = sub i64 %i.q, %i.o                       ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %2, %i.n
@@ -1071,7 +1071,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @llvm.memmove.p0.p0.i64(ptr align 4 %i.c, ptr align 4 %1, i64 %i.v, i1 false)
   br label %_ZNSt3__16__copyB8nn180100INS_17_ClassicAlgPolicyEPjS2_S2_EENS_4pairIT0_T2_EES4_T1_S5_.exit
 
-_ZNSt3__16__copyB8nn180100INS_17_ClassicAlgPolicyEPjS2_S2_EENS_4pairIT0_T2_EES4_T1_S5_.exit: ; preds = %bb.f, %bb.g
+_ZNSt3__16__copyB8nn180100INS_17_ClassicAlgPolicyEPjS2_S2_EENS_4pairIT0_T2_EES4_T1_S5_.exit: ; preds = %bb.g, %bb.f
   %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.v
   store ptr %i.w, ptr %i.h, align 8, !tbaa !171
   br label %bb.m
@@ -1127,7 +1127,7 @@ bb.l:                                             ; preds = %_ZNSt3__16vectorIjN
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.ae, ptr align 4 %1, i64 %i.aj, i1 false)
   br label %_ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endIPjS5_EEvT_T0_m.exit18
 
-_ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endIPjS5_EEvT_T0_m.exit18: ; preds = %_ZNSt3__16vectorIjNS_9allocatorIjEEE11__vallocateB8nn180100Em.exit, %bb.l
+_ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endIPjS5_EEvT_T0_m.exit18: ; preds = %bb.l, %_ZNSt3__16vectorIjNS_9allocatorIjEEE11__vallocateB8nn180100Em.exit
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ae, i64 %i.aj
   store ptr %i.ak, ptr %i.af, align 8, !tbaa !171
   br label %bb.m
@@ -1496,7 +1496,7 @@ _ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn18010
   store ptr %i.di, ptr %i.cy, align 8, !tbaa !347
   br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i.i27:                   ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26
+.lr.ph.i.i.i.i.i.i.i.i.i.i.i27:                   ; preds = %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27
   %.014.i.i.i.i.i.i.i.i.i.i.i28 = phi ptr [ %i.dl, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27 ], [ %i.cz, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26 ] ; 2 uses
   %.01113.i.i.i.i.i.i.i.i.i.i.i29 = phi ptr [ %i.dm, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i27 ], [ %i.dh, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE11__vallocateB8nn180100Em.exit.i.i.i.i.i.i.i.i26 ] ; 3 uses
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13SqueezeParamsE, i64 16), ptr %.01113.i.i.i.i.i.i.i.i.i.i.i29, align 8, !tbaa !167
@@ -1516,7 +1516,7 @@ _ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE18__construct_at_endIP
   store ptr %i.dq, ptr %i.cx, align 8, !tbaa !346
   br label %_ZNSt3__116allocator_traitsINS_9allocatorIN3jxl9TransformEEEE9constructB8nn180100IS3_JRS3_EvEEvRS4_PT_DpOT0_.exit.i.i.i32
 
-_ZNSt3__116allocator_traitsINS_9allocatorIN3jxl9TransformEEEE9constructB8nn180100IS3_JRS3_EvEEvRS4_PT_DpOT0_.exit.i.i.i32: ; preds = %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE18__construct_at_endIPS2_S7_EEvT_T0_m.exit.i.i.i.i.i.i.i.i31, %.lr.ph.i.i.i22
+_ZNSt3__116allocator_traitsINS_9allocatorIN3jxl9TransformEEEE9constructB8nn180100IS3_JRS3_EvEEvRS4_PT_DpOT0_.exit.i.i.i32: ; preds = %.lr.ph.i.i.i22, %_ZNSt3__16vectorIN3jxl13SqueezeParamsENS_9allocatorIS2_EEE18__construct_at_endIPS2_S7_EEvT_T0_m.exit.i.i.i.i.i.i.i.i31
   %i.dr = getelementptr inbounds nuw i8, ptr %.01115.i.i.i24, i64 56
   %i.ds = getelementptr inbounds nuw i8, ptr %.016.i.i.i23, i64 56
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.dr, ptr noundef nonnull align 8 dereferenceable(10) %i.ds, i64 10, i1 false)
@@ -1788,20 +1788,26 @@ _ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.ex
   %i.o = shl nuw nsw i64 %i.n, 1
   %.sroa.speculated.i = tail call i64 @llvm.umax.i64(i64 %i.o, i64 %i.h)
   %.0.i = select i1 %.not.i, i64 %.sroa.speculated.i, i64 209622091746699450 ; 4 uses
-  %2 = icmp ne i64 %.0.i, 0
-  tail call void @llvm.assume(i1 %2)
-  %3 = icmp ugt i64 %.0.i, 209622091746699450
-  br i1 %3, label %bb.c, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i
+  %2 = icmp eq i64 %.0.i, 0
+  br i1 %2, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i, label %3
 
-bb.c:                                             ; preds = %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
+3:                                                ; preds = %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
+  %4 = icmp ugt i64 %.0.i, 209622091746699450
+  br i1 %4, label %bb.c, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit
+
+bb.c:                                             ; preds = %3
   tail call void @_ZSt28__throw_bad_array_new_lengthB8nn180100v() #27
   unreachable
 
-_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i: ; preds = %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
-  %4 = mul nuw i64 %.0.i, 88
-  %5 = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %4) #26 ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 %i.f ; 7 uses
-  %i.q = getelementptr inbounds nuw [88 x i8], ptr %5, i64 %.0.i
+_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit: ; preds = %3
+  %5 = mul nuw i64 %.0.i, 88
+  %6 = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %5) #26
+  br label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i
+
+_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit.i: ; preds = %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit, %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit
+  %storemerge = phi ptr [ %6, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorIN3jxl7ChannelEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS7_m.exit ], [ null, %_ZNKSt3__16vectorIN3jxl7ChannelENS_9allocatorIS2_EEE11__recommendB8nn180100Em.exit ] ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %storemerge, i64 %i.f ; 7 uses
+  %i.q = getelementptr inbounds nuw [88 x i8], ptr %storemerge, i64 %.0.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(84) %i.p, ptr noundef nonnull align 8 dereferenceable(84) %1, i64 24, i1 false)
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 24
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -2204,7 +2210,7 @@ bb.d:                                             ; preds = %bb.c, %.critedge.2.
   store atomic i32 1, ptr %i.a seq_cst, align 8
   br label %"_ZZNK3jxl19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEENK3$_2clEjm.exit"
 
-"_ZZNK3jxl19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEENK3$_2clEjm.exit": ; preds = %bb.c, %.critedge.2.i, %bb.d, %bb.a
+"_ZZNK3jxl19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEENK3$_2clEjm.exit": ; preds = %.critedge.2.i, %bb.c, %bb.d, %bb.a
   ret void
 }
 
@@ -2607,7 +2613,7 @@ middle.block:                                     ; preds = %vector.body
   %exitcond.not.i36.i = icmp eq i64 %i.io, %i.ht
   br i1 %exitcond.not.i36.i, label %"_ZZNK3jxl19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEENK3$_3clEjm.exit", label %.lr.ph.i34.i, !llvm.loop !566
 
-"_ZZNK3jxl19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEENK3$_3clEjm.exit": ; preds = %.lr.ph.i34.i, %.lr.ph.i29.i, %middle.block, %middle.block50, %bb.h, %bb.g, %_ZN3jxl24SingleFromSingleAccurateEmPKidPf.exit27.i, %bb.d, %bb.a
+"_ZZNK3jxl19ModularFrameDecoder25ModularImageToDecodedRectERKNS_11FrameHeaderERNS_5ImageEPNS_18PassesDecoderStateEPNS_10ThreadPoolERNS_19RenderPipelineInputENS_5RectTImEEENK3$_3clEjm.exit": ; preds = %.lr.ph.i34.i, %.lr.ph.i29.i, %middle.block, %middle.block50, %bb.h, %_ZN3jxl24SingleFromSingleAccurateEmPKidPf.exit27.i, %bb.g, %bb.d, %bb.a
   ret void
 }
 
@@ -2752,7 +2758,7 @@ bb.e:                                             ; preds = %bb.d
   call void @_ZdlPvm(ptr noundef nonnull %i.at, i64 noundef %i.az) #25
   br label %"_ZZN3jxl19ModularFrameDecoder16FinalizeDecodingERKNS_11FrameHeaderEPNS_18PassesDecoderStateEPNS_10ThreadPoolEbENK3$_1clEjm.exit"
 
-"_ZZN3jxl19ModularFrameDecoder16FinalizeDecodingERKNS_11FrameHeaderEPNS_18PassesDecoderStateEPNS_10ThreadPoolEbENK3$_1clEjm.exit": ; preds = %bb.d, %bb.e
+"_ZZN3jxl19ModularFrameDecoder16FinalizeDecodingERKNS_11FrameHeaderEPNS_18PassesDecoderStateEPNS_10ThreadPoolEbENK3$_1clEjm.exit": ; preds = %bb.e, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   br i1 %.sroa.0.0.i, label %bb.g, label %bb.f

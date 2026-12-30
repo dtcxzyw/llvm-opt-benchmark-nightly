@@ -11,7 +11,7 @@ target triple = "x86_64-pc-linux-gnu"
 define dso_local void @_Z23ConvertMethodIdToStringy(ptr dead_on_unwind noalias nofree writable writeonly sret(%class.CStringBase) align 8 captures(none) %0, i64 noundef %1) local_unnamed_addr #0 !guid !10 {
 bb.a:
   %i.a = alloca [32 x i32], align 16              ; 6 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 124
   store i32 0, ptr %i.b, align 4, !tbaa !12
   br label %bb.b
@@ -40,30 +40,36 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   store i32 %i.q, ptr %i.r, align 4, !tbaa !12
   %i.s = lshr i64 %.09, 8                         ; 2 uses
   %.not = icmp eq i64 %i.s, 0
-  br i1 %.not, label %._crit_edge.i.i, label %bb.b, !llvm.loop !8
+  br i1 %.not, label %2, label %bb.b, !llvm.loop !8
 
-._crit_edge.i.i:                                  ; preds = %bb.b
-  %2 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %indvars.iv.next ; 2 uses
+2:                                                ; preds = %bb.b
+  %3 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %indvars.iv.next ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !14
-  %wcslen.i.i = call i64 @wcslen(ptr noundef nonnull dereferenceable(4) %2)
-  %3 = trunc i64 %wcslen.i.i to i32               ; 3 uses
-  %4 = add nsw i32 %3, 1                          ; 3 uses
-  %5 = icmp ne i32 %4, 0
-  tail call void @llvm.assume(i1 %5)
+  %wcslen = call i64 @wcslen(ptr noundef nonnull dereferenceable(4) %3)
+  %4 = trunc i64 %wcslen to i32                   ; 3 uses
+  %5 = add nsw i32 %4, 1                          ; 3 uses
+  %6 = icmp eq i32 %5, 0
+  br i1 %6, label %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader, label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %2
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.u = zext nneg i32 %4 to i64
-  %i.v = icmp slt i32 %3, -1
+  %i.u = zext nneg i32 %5 to i64
+  %i.v = icmp slt i32 %4, -1
   %i.w = shl nuw nsw i64 %i.u, 2
   %i.x = select i1 %i.v, i64 -1, i64 %i.w
-  %i.y = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.x) #7 ; 3 uses
+  %i.y = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.x) #6 ; 3 uses
   store ptr %i.y, ptr %0, align 8, !tbaa !18
   store i32 0, ptr %i.y, align 4, !tbaa !12
-  store i32 %4, ptr %i.t, align 4, !tbaa !19
+  store i32 %5, ptr %i.t, align 4, !tbaa !19
+  br label %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader
+
+_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader: ; preds = %._crit_edge.i.i, %2
+  %.04.ph = phi ptr [ null, %2 ], [ %i.y, %._crit_edge.i.i ]
   br label %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
 
-_ZN11CStringBaseIwE11SetCapacityEi.exit.i:        ; preds = %._crit_edge.i.i, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
-  %.04.i.i = phi ptr [ %i.ab, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %i.y, %._crit_edge.i.i ] ; 2 uses
-  %.0.i.i = phi ptr [ %i.z, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %2, %._crit_edge.i.i ] ; 2 uses
+_ZN11CStringBaseIwE11SetCapacityEi.exit.i:        ; preds = %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
+  %.04.i.i = phi ptr [ %i.ab, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %.04.ph, %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader ] ; 2 uses
+  %.0.i.i = phi ptr [ %i.z, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %3, %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader ] ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 4
   %i.aa = load i32, ptr %.0.i.i, align 4, !tbaa !12 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.04.i.i, i64 4
@@ -73,8 +79,8 @@ _ZN11CStringBaseIwE11SetCapacityEi.exit.i:        ; preds = %._crit_edge.i.i, %_
 
 _ZN11CStringBaseIwEC2EPKw.exit:                   ; preds = %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %3, ptr %i.ac, align 8, !tbaa !20
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  store i32 %4, ptr %i.ac, align 8, !tbaa !20
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   ret void
 }
 
@@ -93,17 +99,13 @@ declare i64 @wcslen(ptr captures(none)) local_unnamed_addr #3
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #5
-
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
 attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #6 = { nounwind }
-attributes #7 = { builtin allocsize(0) }
+attributes #5 = { nounwind }
+attributes #6 = { builtin allocsize(0) }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
