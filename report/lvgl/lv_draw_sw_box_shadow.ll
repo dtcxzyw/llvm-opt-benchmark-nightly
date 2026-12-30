@@ -174,7 +174,7 @@ bb.i:                                             ; preds = %bb.h
   %wide.trip.count.i = zext nneg i32 %i.bp to i64
   br label %bb.j
 
-bb.j:                                             ; preds = %.loopexit104.i, %.lr.ph108.i
+bb.j:                                             ; preds = %.lr.ph108.i, %.loopexit104.i
   %.095107.i = phi ptr [ %i.bn, %.lr.ph108.i ], [ %i.de, %.loopexit104.i ] ; 5 uses
   %.096106.i = phi i32 [ 0, %.lr.ph108.i ], [ %i.df, %.loopexit104.i ] ; 2 uses
   call void @lv_memset(ptr noundef %i.cg, i8 noundef zeroext -1, i64 noundef %i.cf) #6
@@ -218,7 +218,7 @@ bb.n:                                             ; preds = %.lr.ph.i
   %i.dc = trunc nsw i32 %i.db to i16
   br label %bb.o
 
-bb.o:                                             ; preds = %bb.n, %bb.m
+bb.o:                                             ; preds = %bb.m, %bb.n
   %.sink.i = phi i16 [ %i.cy, %bb.m ], [ %i.dc, %bb.n ]
   %i.dd = getelementptr inbounds nuw [2 x i8], ptr %.095107.i, i64 %indvars.iv.i
   store i16 %.sink.i, ptr %i.dd, align 2, !tbaa !9
@@ -344,26 +344,30 @@ vector.ph:                                        ; preds = %.lr.ph111.i
 vector.body:                                      ; preds = %pred.store.continue540, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %pred.store.continue540 ] ; 9 uses
   %i.ef = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index ; 2 uses
-  %wide.load = load <8 x i16>, ptr %i.ef, align 2, !tbaa !9 ; 2 uses
-  %13 = icmp ne <8 x i16> %wide.load, zeroinitializer ; 8 uses
+  %wide.load = load <8 x i16>, ptr %i.ef, align 2, !tbaa !9 ; 3 uses
+  %13 = icmp eq <8 x i16> %wide.load, zeroinitializer ; 2 uses
+  %14 = icmp eq <8 x i16> %wide.load, splat (i16 255)
+  %15 = or <8 x i1> %13, %14
   %i.eg = zext <8 x i16> %wide.load to <8 x i32>
-  %i.eh = shl nuw nsw <8 x i32> %i.eg, splat (i32 6) ; 8 uses
-  %i.ei = extractelement <8 x i1> %13, i64 0
+  %i.eh = shl nuw nsw <8 x i32> %i.eg, splat (i32 6)
+  %16 = xor <8 x i1> %13, splat (i1 true)         ; 8 uses
+  %predphi = select <8 x i1> %15, <8 x i32> splat (i32 16320), <8 x i32> %i.eh ; 8 uses
+  %i.ei = extractelement <8 x i1> %16, i64 0
   br i1 %i.ei, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
-  %i.ej = extractelement <8 x i32> %i.eh, i64 0
+  %i.ej = extractelement <8 x i32> %predphi, i64 0
   %i.ek = udiv i32 %i.ej, %i.ec
   %i.el = trunc i32 %i.ek to i16
   store i16 %i.el, ptr %i.ef, align 2, !tbaa !9
   br label %pred.store.continue
 
 pred.store.continue:                              ; preds = %pred.store.if, %vector.body
-  %i.em = extractelement <8 x i1> %13, i64 1
+  %i.em = extractelement <8 x i1> %16, i64 1
   br i1 %i.em, label %pred.store.if527, label %pred.store.continue528
 
 pred.store.if527:                                 ; preds = %pred.store.continue
-  %i.en = extractelement <8 x i32> %i.eh, i64 1
+  %i.en = extractelement <8 x i32> %predphi, i64 1
   %i.eo = udiv i32 %i.en, %i.ec
   %i.ep = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.eq = getelementptr inbounds nuw i8, ptr %i.ep, i64 2
@@ -372,11 +376,11 @@ pred.store.if527:                                 ; preds = %pred.store.continue
   br label %pred.store.continue528
 
 pred.store.continue528:                           ; preds = %pred.store.if527, %pred.store.continue
-  %i.es = extractelement <8 x i1> %13, i64 2
+  %i.es = extractelement <8 x i1> %16, i64 2
   br i1 %i.es, label %pred.store.if529, label %pred.store.continue530
 
 pred.store.if529:                                 ; preds = %pred.store.continue528
-  %i.et = extractelement <8 x i32> %i.eh, i64 2
+  %i.et = extractelement <8 x i32> %predphi, i64 2
   %i.eu = udiv i32 %i.et, %i.ec
   %i.ev = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 4
@@ -385,11 +389,11 @@ pred.store.if529:                                 ; preds = %pred.store.continue
   br label %pred.store.continue530
 
 pred.store.continue530:                           ; preds = %pred.store.if529, %pred.store.continue528
-  %i.ey = extractelement <8 x i1> %13, i64 3
+  %i.ey = extractelement <8 x i1> %16, i64 3
   br i1 %i.ey, label %pred.store.if531, label %pred.store.continue532
 
 pred.store.if531:                                 ; preds = %pred.store.continue530
-  %i.ez = extractelement <8 x i32> %i.eh, i64 3
+  %i.ez = extractelement <8 x i32> %predphi, i64 3
   %i.fa = udiv i32 %i.ez, %i.ec
   %i.fb = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.fc = getelementptr inbounds nuw i8, ptr %i.fb, i64 6
@@ -398,11 +402,11 @@ pred.store.if531:                                 ; preds = %pred.store.continue
   br label %pred.store.continue532
 
 pred.store.continue532:                           ; preds = %pred.store.if531, %pred.store.continue530
-  %i.fe = extractelement <8 x i1> %13, i64 4
+  %i.fe = extractelement <8 x i1> %16, i64 4
   br i1 %i.fe, label %pred.store.if533, label %pred.store.continue534
 
 pred.store.if533:                                 ; preds = %pred.store.continue532
-  %i.ff = extractelement <8 x i32> %i.eh, i64 4
+  %i.ff = extractelement <8 x i32> %predphi, i64 4
   %i.fg = udiv i32 %i.ff, %i.ec
   %i.fh = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fh, i64 8
@@ -411,11 +415,11 @@ pred.store.if533:                                 ; preds = %pred.store.continue
   br label %pred.store.continue534
 
 pred.store.continue534:                           ; preds = %pred.store.if533, %pred.store.continue532
-  %i.fk = extractelement <8 x i1> %13, i64 5
+  %i.fk = extractelement <8 x i1> %16, i64 5
   br i1 %i.fk, label %pred.store.if535, label %pred.store.continue536
 
 pred.store.if535:                                 ; preds = %pred.store.continue534
-  %i.fl = extractelement <8 x i32> %i.eh, i64 5
+  %i.fl = extractelement <8 x i32> %predphi, i64 5
   %i.fm = udiv i32 %i.fl, %i.ec
   %i.fn = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fn, i64 10
@@ -424,11 +428,11 @@ pred.store.if535:                                 ; preds = %pred.store.continue
   br label %pred.store.continue536
 
 pred.store.continue536:                           ; preds = %pred.store.if535, %pred.store.continue534
-  %i.fq = extractelement <8 x i1> %13, i64 6
+  %i.fq = extractelement <8 x i1> %16, i64 6
   br i1 %i.fq, label %pred.store.if537, label %pred.store.continue538
 
 pred.store.if537:                                 ; preds = %pred.store.continue536
-  %i.fr = extractelement <8 x i32> %i.eh, i64 6
+  %i.fr = extractelement <8 x i32> %predphi, i64 6
   %i.fs = udiv i32 %i.fr, %i.ec
   %i.ft = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.fu = getelementptr inbounds nuw i8, ptr %i.ft, i64 12
@@ -437,11 +441,11 @@ pred.store.if537:                                 ; preds = %pred.store.continue
   br label %pred.store.continue538
 
 pred.store.continue538:                           ; preds = %pred.store.if537, %pred.store.continue536
-  %i.fw = extractelement <8 x i1> %13, i64 7
+  %i.fw = extractelement <8 x i1> %16, i64 7
   br i1 %i.fw, label %pred.store.if539, label %pred.store.continue540
 
 pred.store.if539:                                 ; preds = %pred.store.continue538
-  %i.fx = extractelement <8 x i32> %i.eh, i64 7
+  %i.fx = extractelement <8 x i32> %predphi, i64 7
   %i.fy = udiv i32 %i.fx, %i.ec
   %i.fz = getelementptr inbounds nuw [2 x i8], ptr %i.bn, i64 %index
   %i.ga = getelementptr inbounds nuw i8, ptr %i.fz, i64 14
@@ -476,7 +480,7 @@ bb.r:                                             ; preds = %scalar.ph
   %i.gg = shl nuw nsw i32 %i.gf, 6
   br label %.sink.split.i
 
-.sink.split.i:                                    ; preds = %bb.r, %scalar.ph
+.sink.split.i:                                    ; preds = %scalar.ph, %bb.r
   %.pn.i = phi i32 [ %i.gg, %bb.r ], [ 16320, %scalar.ph ]
   %.sink146.in.i = udiv i32 %.pn.i, %i.ec
   %.sink146.i = trunc i32 %.sink146.in.i to i16
@@ -492,7 +496,7 @@ bb.s:                                             ; preds = %.sink.split.i, %sca
   call fastcc void @shadow_blur_corner(i32 noundef %i.bp, i32 noundef %i.ec, ptr noundef nonnull %i.bn)
   br label %._crit_edge140.i
 
-._crit_edge140.i:                                 ; preds = %._crit_edge112.i, %bb.p
+._crit_edge140.i:                                 ; preds = %bb.p, %._crit_edge112.i
   %.not119.i = icmp eq i32 %i.bp, 0
   br i1 %.not119.i, label %shadow_draw_corner_buf.exit, label %iter.check
 
@@ -593,7 +597,7 @@ bb.u:                                             ; preds = %bb.t, %shadow_draw_
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #6
-  call void @lv_memset(ptr noundef nonnull %12, i8 noundef zeroext 0, i64 noundef 72) #6
+  call void @lv_memset(ptr noundef nonnull %12, i8 noundef zeroext 0, i64 noundef range(i64 -4294967296, 4294967295) 72) #6
   store ptr %10, ptr %12, align 8, !tbaa !65
   %i.hd = getelementptr inbounds nuw i8, ptr %12, i64 56
   store ptr %10, ptr %i.hd, align 8, !tbaa !66

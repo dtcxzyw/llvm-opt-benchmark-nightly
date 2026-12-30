@@ -164,7 +164,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.n
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.val.i.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !30, !nonnull !7, !noundef !7
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i, i64 noundef 1) #18, !noalias !30
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i, i64 noundef range(i64 1, 9) 1) #18, !noalias !30
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCs8CpBcHC8tKo_21ruff_python_formatter17FormatModuleErrorECs9cwuQvTGyfs_13ruff_markdown.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCs8CpBcHC8tKo_21ruff_python_formatter17FormatModuleErrorECs9cwuQvTGyfs_13ruff_markdown.exit: ; preds = %bb.o, %bb.n, %bb.m, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs9cwuQvTGyfs_13ruff_markdown.exit2.i.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs9cwuQvTGyfs_13ruff_markdown.exit.i.i.i, %bb.f, %bb.e, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs9cwuQvTGyfs_13ruff_markdown.exit
@@ -543,7 +543,7 @@ bb.d:                                             ; preds = %bb.c
   store atomic i8 1, ptr %i.a monotonic, align 1
   br label %_RNvMNtNtCs2AWtUsOyxgP_3std4sync6poisonNtB2_4Flag4done.exit.i
 
-_RNvMNtNtCs2AWtUsOyxgP_3std4sync6poisonNtB2_4Flag4done.exit.i: ; preds = %bb.d, %bb.c, %bb.b, %bb.a
+_RNvMNtNtCs2AWtUsOyxgP_3std4sync6poisonNtB2_4Flag4done.exit.i: ; preds = %bb.a, %bb.c, %bb.d, %bb.b
   %i.g = atomicrmw xchg ptr %.0.val, i32 0 release, align 4
   %i.h = icmp eq i32 %i.g, 2
   br i1 %i.h, label %bb.e, label %_RNvXsc_NtNtNtCs2AWtUsOyxgP_3std4sync6poison5mutexINtB5_10MutexGuardINtNtCscdodAO9FK5_5alloc3vec3VecINtNtB18_5boxed3BoxNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex5CacheEEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs9cwuQvTGyfs_13ruff_markdown.exit, !prof !11
@@ -552,7 +552,7 @@ bb.e:                                             ; preds = %_RNvMNtNtCs2AWtUsOy
   tail call void @_RNvMNtNtNtNtCs2AWtUsOyxgP_3std3sys4sync5mutex5futexNtB2_5Mutex4wake(ptr noundef nonnull align 4 %.0.val)
   br label %_RNvXsc_NtNtNtCs2AWtUsOyxgP_3std4sync6poison5mutexINtB5_10MutexGuardINtNtCscdodAO9FK5_5alloc3vec3VecINtNtB18_5boxed3BoxNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex5CacheEEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs9cwuQvTGyfs_13ruff_markdown.exit
 
-_RNvXsc_NtNtNtCs2AWtUsOyxgP_3std4sync6poison5mutexINtB5_10MutexGuardINtNtCscdodAO9FK5_5alloc3vec3VecINtNtB18_5boxed3BoxNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex5CacheEEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs9cwuQvTGyfs_13ruff_markdown.exit: ; preds = %_RNvMNtNtCs2AWtUsOyxgP_3std4sync6poisonNtB2_4Flag4done.exit.i, %bb.e
+_RNvXsc_NtNtNtCs2AWtUsOyxgP_3std4sync6poison5mutexINtB5_10MutexGuardINtNtCscdodAO9FK5_5alloc3vec3VecINtNtB18_5boxed3BoxNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex5CacheEEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs9cwuQvTGyfs_13ruff_markdown.exit: ; preds = %bb.e, %_RNvMNtNtCs2AWtUsOyxgP_3std4sync6poisonNtB2_4Flag4done.exit.i
   ret void
 }
 
@@ -955,7 +955,7 @@ bb.x:                                             ; preds = %.body191, %bb.r, %b
   call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #17
   unreachable
 
-_RINvMs0_NtNtCs2AWtUsOyxgP_3std4sync4onceNtB6_4Once15call_once_forceNCNvMNtB8_9lazy_lockINtB18_8LazyLockNtNtNtCs44bUZaa7qIB_5regex5regex6string5RegexE5force0ECs9cwuQvTGyfs_13ruff_markdown.exit107: ; preds = %.noexc106, %bb.p
+_RINvMs0_NtNtCs2AWtUsOyxgP_3std4sync4onceNtB6_4Once15call_once_forceNCNvMNtB8_9lazy_lockINtB18_8LazyLockNtNtNtCs44bUZaa7qIB_5regex5regex6string5RegexE5force0ECs9cwuQvTGyfs_13ruff_markdown.exit107: ; preds = %bb.p, %.noexc106
   %i.ew = invoke { ptr, i64 } @_RNvXs7_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4LineNtNtNtCs4NRVxsYgnAr_4core3ops5deref5Deref5deref(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.aw)
           to label %bb.y unwind label %.loopexit.split-lp340.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -1358,27 +1358,27 @@ bb.dp:                                            ; preds = %bb.do
   %i.sg = load i8, ptr %i.sf, align 1, !noalias !307, !noundef !7
   switch i8 %i.sg, label %_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i [
     i8 10, label %bb.dq
-    i8 13, label %6
+    i8 13, label %.thread.i156
   ]
 
 bb.dq:                                            ; preds = %bb.dp
   %i.sh = icmp eq i64 %i.se, 0
-  br i1 %i.sh, label %_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i, label %bb.dr
-
-6:                                                ; preds = %bb.dp
-  br label %_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i
+  br i1 %i.sh, label %.thread.i156, label %bb.dr
 
 bb.dr:                                            ; preds = %bb.dq
   %i.si = getelementptr inbounds i8, ptr %i.sf, i64 -1
   %i.sj = load i8, ptr %i.si, align 1, !noalias !307, !noundef !7
   %i.sk = icmp eq i8 %i.sj, 13
-  %spec.select.i.i = select i1 %i.sk, i64 -2, i64 -1
+  br i1 %i.sk, label %_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i, label %.thread.i156
+
+.thread.i156:                                     ; preds = %bb.dr, %bb.dq, %bb.dp
   br label %_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i
 
-_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i: ; preds = %bb.dr, %6, %bb.dq, %bb.dp, %bb.do
-  %.not.i3.neg.i.i = phi i64 [ %spec.select.i.i, %bb.dr ], [ -1, %bb.dq ], [ 0, %bb.do ], [ 0, %bb.dp ], [ -1, %6 ] ; 2 uses
+_RNvMs6_NtCs9BeaGo73rC4_16ruff_source_file8newlinesNtB5_4Line11line_ending.exit.thread.i.i: ; preds = %.thread.i156, %bb.dr, %bb.dp, %bb.do
+  %6 = phi i1 [ false, %bb.dr ], [ false, %.thread.i156 ], [ true, %bb.do ], [ true, %bb.dp ]
+  %.neg.i = phi i64 [ -2, %bb.dr ], [ -1, %.thread.i156 ], [ 0, %bb.do ], [ 0, %bb.dp ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i) ]
-  %i.sl = add i64 %.not.i3.neg.i.i, %i.rf         ; 7 uses
+  %i.sl = add i64 %.neg.i, %i.rf                  ; 7 uses
   %i.sm = icmp eq i64 %i.sl, 0
   br i1 %i.sm, label %bb.dv, label %bb.ds
 
@@ -1387,8 +1387,7 @@ bb.ds:                                            ; preds = %_RNvMs6_NtCs9BeaGo7
   br i1 %.not.i4.i.i, label %bb.dt, label %.split.i.i94.i
 
 .split.i.i94.i:                                   ; preds = %bb.ds
-  %7 = icmp eq i64 %.not.i3.neg.i.i, 0
-  br i1 %7, label %bb.dv, label %.invoke767.i
+  br i1 %6, label %bb.dv, label %.invoke767.i
 
 bb.dt:                                            ; preds = %bb.ds
   %i.sn = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.sl
@@ -1789,11 +1788,11 @@ _RNvXs_NtCs2MoD74u7shA_14ruff_text_size6traitsReNtB4_7TextLen8text_len.exit.i199
   br label %bb.fh
 
 .invoke771.i:                                     ; preds = %bb.ev, %.split7.i131.i, %bb.et, %.split.i127.i, %bb.ft, %.split7.i.i.i, %bb.fr, %.split.i.i149.i, %bb.ff, %.split3.i.i193.i
-  %i.wf = phi ptr [ %.sroa.0211.0450.i, %.split3.i.i193.i ], [ %.val75.i, %.split.i.i149.i ], [ %.val75.i, %bb.fr ], [ %.val75.i, %.split7.i.i.i ], [ %.val75.i, %bb.ft ], [ %.sroa.0211.0450.i, %bb.ff ], [ %i.ny, %.split.i127.i ], [ %i.ny, %bb.et ], [ %i.ny, %.split7.i131.i ], [ %i.ny, %bb.ev ]
-  %i.wg = phi i64 [ %.sroa.6.0449.i, %.split3.i.i193.i ], [ %.val76.i, %.split.i.i149.i ], [ %.val76.i, %bb.fr ], [ %.val76.i, %.split7.i.i.i ], [ %.val76.i, %bb.ft ], [ %.sroa.6.0449.i, %bb.ff ], [ %i.nz, %.split.i127.i ], [ %i.nz, %bb.et ], [ %i.nz, %.split7.i131.i ], [ %i.nz, %bb.ev ]
-  %i.wh = phi i64 [ 0, %.split3.i.i193.i ], [ %i.wz, %.split.i.i149.i ], [ %i.wz, %bb.fr ], [ %i.wz, %.split7.i.i.i ], [ %i.wz, %bb.ft ], [ 0, %bb.ff ], [ %i.uh, %.split.i127.i ], [ %i.uh, %bb.et ], [ %i.uh, %.split7.i131.i ], [ %i.uh, %bb.ev ]
-  %i.wi = phi i64 [ %i.vt, %.split3.i.i193.i ], [ %i.xa, %.split.i.i149.i ], [ %i.xa, %bb.fr ], [ %i.xa, %.split7.i.i.i ], [ %i.xa, %bb.ft ], [ %i.vt, %bb.ff ], [ %i.ui, %.split.i127.i ], [ %i.ui, %bb.et ], [ %i.ui, %.split7.i131.i ], [ %i.ui, %bb.ev ]
-  %i.wj = phi ptr [ @40, %.split3.i.i193.i ], [ @23, %.split.i.i149.i ], [ @23, %bb.fr ], [ @23, %.split7.i.i.i ], [ @23, %bb.ft ], [ @40, %bb.ff ], [ @20, %.split.i127.i ], [ @20, %bb.et ], [ @20, %.split7.i131.i ], [ @20, %bb.ev ]
+  %i.wf = phi ptr [ %.sroa.0211.0450.i, %.split3.i.i193.i ], [ %.val75.i, %bb.ft ], [ %.val75.i, %bb.fr ], [ %.val75.i, %.split.i.i149.i ], [ %.val75.i, %.split7.i.i.i ], [ %.sroa.0211.0450.i, %bb.ff ], [ %i.ny, %.split.i127.i ], [ %i.ny, %bb.et ], [ %i.ny, %.split7.i131.i ], [ %i.ny, %bb.ev ]
+  %i.wg = phi i64 [ %.sroa.6.0449.i, %.split3.i.i193.i ], [ %.val76.i, %bb.ft ], [ %.val76.i, %bb.fr ], [ %.val76.i, %.split.i.i149.i ], [ %.val76.i, %.split7.i.i.i ], [ %.sroa.6.0449.i, %bb.ff ], [ %i.nz, %.split.i127.i ], [ %i.nz, %bb.et ], [ %i.nz, %.split7.i131.i ], [ %i.nz, %bb.ev ]
+  %i.wh = phi i64 [ 0, %.split3.i.i193.i ], [ %i.wz, %bb.ft ], [ %i.wz, %bb.fr ], [ %i.wz, %.split.i.i149.i ], [ %i.wz, %.split7.i.i.i ], [ 0, %bb.ff ], [ %i.uh, %.split.i127.i ], [ %i.uh, %bb.et ], [ %i.uh, %.split7.i131.i ], [ %i.uh, %bb.ev ]
+  %i.wi = phi i64 [ %i.vt, %.split3.i.i193.i ], [ %i.xa, %bb.ft ], [ %i.xa, %bb.fr ], [ %i.xa, %.split.i.i149.i ], [ %i.xa, %.split7.i.i.i ], [ %i.vt, %bb.ff ], [ %i.ui, %.split.i127.i ], [ %i.ui, %bb.et ], [ %i.ui, %.split7.i131.i ], [ %i.ui, %bb.ev ]
+  %i.wj = phi ptr [ @40, %.split3.i.i193.i ], [ @23, %bb.ft ], [ @23, %bb.fr ], [ @23, %.split.i.i149.i ], [ @23, %.split7.i.i.i ], [ @40, %bb.ff ], [ @20, %.split.i127.i ], [ @20, %bb.et ], [ @20, %.split7.i131.i ], [ @20, %bb.ev ]
   invoke void @_RNvNtCs4NRVxsYgnAr_4core3str16slice_error_fail(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.wf, i64 noundef %i.wg, i64 noundef %i.wh, i64 noundef %i.wi, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.wj) #20
           to label %.cont772.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !326
 

@@ -28,7 +28,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = add nsw i64 %i.h, %i.e
   br label %Abc_Clock.exit
 
-Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
+Abc_Clock.exit:                                   ; preds = %bb.b, %bb.a
   %.0.i = phi i64 [ %i.i, %bb.b ], [ -1, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #17
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 36128
@@ -151,7 +151,7 @@ bb.e:                                             ; preds = %Vec_IntFree.exit9
   tail call void @free(ptr noundef nonnull %i.p) #17
   br label %bb.f
 
-bb.f:                                             ; preds = %Vec_IntFree.exit9, %bb.e
+bb.f:                                             ; preds = %bb.e, %Vec_IntFree.exit9
   tail call void @free(ptr noundef nonnull %i.n) #17
   tail call void @free(ptr noundef nonnull %0) #17
   ret void
@@ -290,7 +290,7 @@ bb.a:
   br i1 %i.h, label %.lr.ph.a, label %.critedge
 
 .lr.ph.a:                                         ; preds = %.split
-  %.val = load ptr, ptr %i.b, align 8, !tbaa !23  ; 9 uses
+  %.val = load ptr, ptr %i.b, align 8, !tbaa !23  ; 12 uses
   %.val14 = load ptr, ptr %i.c, align 8, !tbaa !46
   %.val15 = load ptr, ptr %i.d, align 8, !tbaa !23 ; 3 uses
   %wide.trip.count.i.i = zext nneg i32 %.val1248 to i64 ; 3 uses
@@ -406,12 +406,24 @@ bb.g:                                             ; preds = %Vec_IntDrop.exit.i
 
 bb.h:                                             ; preds = %bb.g
   %i.bh = icmp slt i32 %i.bd, 16
-  br i1 %i.bh, label %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i, label %bb.i
+  br i1 %i.bh, label %4, label %bb.i
+
+4:                                                ; preds = %bb.h
+  %.not9.i.i = icmp eq ptr %.val, null
+  br i1 %.not9.i.i, label %7, label %5
+
+5:                                                ; preds = %4
+  %6 = tail call dereferenceable_or_null(64) ptr @realloc(ptr noundef nonnull %.val, i64 noundef 64) #19
+  br label %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i
+
+7:                                                ; preds = %4
+  %8 = tail call noalias dereferenceable_or_null(64) ptr @malloc(i64 noundef 64) #18
+  br label %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i
 
 bb.i:                                             ; preds = %bb.h
   %i.bi = icmp samesign ult i32 %i.bd, 1073741823
   %i.bj = shl nuw nsw i32 %i.bd, 1
-  %spec.select.i.i = select i1 %i.bi, i32 %i.bj, i32 2147483647 ; 3 uses
+  %spec.select.i.i = select i1 %i.bi, i32 %i.bj, i32 2147483647 ; 4 uses
   %.not.i22.i.i = icmp samesign ult i32 %i.bd, %spec.select.i.i
   br i1 %.not.i22.i.i, label %bb.j, label %Vec_IntGrow.exit24.i.thread.i
 
@@ -421,28 +433,36 @@ Vec_IntGrow.exit24.i.thread.i:                    ; preds = %bb.i
   br label %.lr.ph.i72.i
 
 bb.j:                                             ; preds = %bb.i
+  %.not9.i23.i = icmp eq ptr %.val, null
   %i.bl = zext nneg i32 %spec.select.i.i to i64
-  %i.bm = shl nuw nsw i64 %i.bl, 2
+  %i.bm = shl nuw nsw i64 %i.bl, 2                ; 2 uses
+  br i1 %.not9.i23.i, label %11, label %9
+
+9:                                                ; preds = %bb.j
+  %10 = tail call ptr @realloc(ptr noundef nonnull %.val, i64 noundef %i.bm) #19
   br label %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i
 
-Vec_IntGrow.exit24thread-pre-split.sink.split.i.i: ; preds = %bb.h, %bb.j
-  %.sink = phi i64 [ %i.bm, %bb.j ], [ 64, %bb.h ]
-  %.sink.i.i = phi i32 [ %spec.select.i.i, %bb.j ], [ 16, %bb.h ]
-  %4 = tail call ptr @realloc(ptr noundef nonnull %.val, i64 noundef %.sink) #19 ; 2 uses
-  store ptr %4, ptr %i.b, align 8, !tbaa !23
-  store i32 %.sink.i.i, ptr %3, align 8, !tbaa !22
+11:                                               ; preds = %bb.j
+  %12 = tail call noalias ptr @malloc(i64 noundef %i.bm) #18
+  br label %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i
+
+Vec_IntGrow.exit24thread-pre-split.sink.split.i.i: ; preds = %9, %11, %5, %7
+  %storemerge = phi ptr [ %8, %7 ], [ %6, %5 ], [ %10, %9 ], [ %12, %11 ] ; 2 uses
+  %.sink.i = phi i32 [ 16, %7 ], [ 16, %5 ], [ %spec.select.i.i, %9 ], [ %spec.select.i.i, %11 ]
+  store ptr %storemerge, ptr %i.b, align 8, !tbaa !23
+  store i32 %.sink.i, ptr %3, align 8, !tbaa !22
   %.pr.i.pre.i = load i32, ptr %i.a, align 4, !tbaa !21
   br label %Vec_IntGrow.exit24.i.i
 
 Vec_IntGrow.exit24.i.i:                           ; preds = %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i, %bb.g
-  %i.bn = phi ptr [ %.val, %bb.g ], [ %4, %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i ] ; 2 uses
+  %i.bn = phi ptr [ %.val, %bb.g ], [ %storemerge, %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i ] ; 2 uses
   %i.bo = phi i32 [ %i.bd, %bb.g ], [ %.pr.i.pre.i, %Vec_IntGrow.exit24thread-pre-split.sink.split.i.i ] ; 4 uses
   %i.bp = add nsw i32 %i.bo, 1
   store i32 %i.bp, ptr %i.a, align 4, !tbaa !21
   %i.bq = icmp sgt i32 %i.bo, 0
   br i1 %i.bq, label %.lr.ph.i72.i, label %Vec_IntPushOrder.exit.i
 
-.lr.ph.i72.i:                                     ; preds = %Vec_IntGrow.exit24.i.i, %Vec_IntGrow.exit24.i.thread.i
+.lr.ph.i72.i:                                     ; preds = %Vec_IntGrow.exit24.i.thread.i, %Vec_IntGrow.exit24.i.i
   %i.br = phi ptr [ %.val, %Vec_IntGrow.exit24.i.thread.i ], [ %i.bn, %Vec_IntGrow.exit24.i.i ] ; 4 uses
   %i.bs = phi i32 [ %i.bd, %Vec_IntGrow.exit24.i.thread.i ], [ %i.bo, %Vec_IntGrow.exit24.i.i ]
   %i.bt = zext nneg i32 %i.bs to i64
@@ -466,7 +486,7 @@ bb.l:                                             ; preds = %bb.k
   %i.bz = trunc nuw nsw i64 %indvars.iv.i73.i to i32
   br label %Vec_IntPushOrder.exit.i
 
-Vec_IntPushOrder.exit.i:                          ; preds = %bb.l, %._crit_edge.loopexit.split.loop.exit.i.i, %Vec_IntGrow.exit24.i.i
+Vec_IntPushOrder.exit.i:                          ; preds = %bb.l, %Vec_IntGrow.exit24.i.i, %._crit_edge.loopexit.split.loop.exit.i.i
   %i.ca = phi ptr [ %i.bn, %Vec_IntGrow.exit24.i.i ], [ %i.br, %._crit_edge.loopexit.split.loop.exit.i.i ], [ %i.br, %bb.l ] ; 2 uses
   %.0.in.lcssa.i.i = phi i32 [ %i.bo, %Vec_IntGrow.exit24.i.i ], [ %i.bz, %._crit_edge.loopexit.split.loop.exit.i.i ], [ 0, %bb.l ]
   %i.cb = sext i32 %.0.in.lcssa.i.i to i64
@@ -545,7 +565,7 @@ Vec_IntGrow.exit24.i75.i:                         ; preds = %Vec_IntGrow.exit24t
   %i.cu = icmp sgt i32 %i.cs, 0
   br i1 %i.cu, label %.lr.ph.i77.i, label %Vec_IntPushOrder.exit90.i
 
-.lr.ph.i77.i:                                     ; preds = %Vec_IntGrow.exit24.i75.i, %Vec_IntGrow.exit24.i75.thread.i
+.lr.ph.i77.i:                                     ; preds = %Vec_IntGrow.exit24.i75.thread.i, %Vec_IntGrow.exit24.i75.i
   %i.cv = phi ptr [ %i.cd, %Vec_IntGrow.exit24.i75.thread.i ], [ %i.cr, %Vec_IntGrow.exit24.i75.i ] ; 4 uses
   %i.cw = phi i32 [ %.val12.pre47, %Vec_IntGrow.exit24.i75.thread.i ], [ %i.cs, %Vec_IntGrow.exit24.i75.i ]
   %i.cx = zext nneg i32 %i.cw to i64
@@ -569,7 +589,7 @@ bb.x:                                             ; preds = %bb.w
   %i.dd = trunc nuw nsw i64 %indvars.iv.i78.i to i32
   br label %Vec_IntPushOrder.exit90.i
 
-Vec_IntPushOrder.exit90.i:                        ; preds = %bb.x, %._crit_edge.loopexit.split.loop.exit.i80.i, %Vec_IntGrow.exit24.i75.i
+Vec_IntPushOrder.exit90.i:                        ; preds = %bb.x, %Vec_IntGrow.exit24.i75.i, %._crit_edge.loopexit.split.loop.exit.i80.i
   %i.de = phi ptr [ %i.cr, %Vec_IntGrow.exit24.i75.i ], [ %i.cv, %._crit_edge.loopexit.split.loop.exit.i80.i ], [ %i.cv, %bb.x ]
   %.0.in.lcssa.i76.i = phi i32 [ %i.cs, %Vec_IntGrow.exit24.i75.i ], [ %i.dd, %._crit_edge.loopexit.split.loop.exit.i80.i ], [ 0, %bb.x ]
   %i.df = sext i32 %.0.in.lcssa.i76.i to i64
@@ -583,9 +603,9 @@ bb.y:                                             ; preds = %Vec_IntFind.exit68.
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count.i.i
   br i1 %exitcond.not, label %.split34.us, label %bb.b, !llvm.loop !59
 
-.critedge:                                        ; preds = %.split, %Vec_IntPushOrder.exit90.i, %bb.m
-  %.val12 = phi i32 [ %.val12.pre47, %bb.m ], [ %.val12.pre, %Vec_IntPushOrder.exit90.i ], [ %.val1248, %.split ] ; 2 uses
-  %.025 = phi i32 [ %i.av, %bb.m ], [ %i.av, %Vec_IntPushOrder.exit90.i ], [ 0, %.split ]
+.critedge:                                        ; preds = %.split, %bb.m, %Vec_IntPushOrder.exit90.i
+  %.val12 = phi i32 [ %.val12.pre, %Vec_IntPushOrder.exit90.i ], [ %.val12.pre47, %bb.m ], [ %.val1248, %.split ] ; 2 uses
+  %.025 = phi i32 [ %i.av, %Vec_IntPushOrder.exit90.i ], [ %i.av, %bb.m ], [ 0, %.split ]
   %i.dh = icmp slt i32 %.025, %.val12
   br i1 %i.dh, label %.split, label %.split34.us, !llvm.loop !60
 
@@ -988,7 +1008,7 @@ bb.f:                                             ; preds = %bb.e
   %wide.trip.count.i = zext nneg i32 %i.at to i64
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.h, %.lr.ph.i
+bb.g:                                             ; preds = %.lr.ph.i, %bb.h
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.h ] ; 3 uses
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %i.aw, i64 %indvars.iv.i
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !28
@@ -1037,7 +1057,7 @@ bb.h:                                             ; preds = %bb.g
   store i32 %i.bo, ptr %i.as, align 4, !tbaa !21
   br label %Vec_IntRemove.exit
 
-Vec_IntRemove.exit:                               ; preds = %bb.h, %._crit_edge.i, %._crit_edge27.i
+Vec_IntRemove.exit:                               ; preds = %bb.h, %._crit_edge27.i, %._crit_edge.i
   %.not53 = icmp eq i32 %spec.select, 0
   br i1 %.not53, label %bb.j, label %bb.i
 
@@ -1111,7 +1131,7 @@ bb.g:                                             ; preds = %bb.e
   %i.o = tail call noalias dereferenceable_or_null(64) ptr @malloc(i64 noundef 64) #18
   br label %Vec_IntGrow.exit.i
 
-Vec_IntGrow.exit.i:                               ; preds = %bb.g, %bb.f
+Vec_IntGrow.exit.i:                               ; preds = %bb.f, %bb.g
   %i.p = phi ptr [ %i.n, %bb.f ], [ %i.o, %bb.g ]
   store ptr %i.p, ptr %i.l, align 8, !tbaa !23
   br label %Vec_IntGrow.exit24thread-pre-split.sink.split.i
@@ -1172,7 +1192,7 @@ Vec_IntGrow.exit24.i:                             ; preds = %Vec_IntGrow.exit24t
   %i.aj = zext nneg i32 %i.ai to i64
   br label %bb.m
 
-bb.m:                                             ; preds = %bb.n, %.lr.ph.i
+bb.m:                                             ; preds = %.lr.ph.i, %bb.n
   %indvars.iv.i = phi i64 [ %i.aj, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.n ] ; 4 uses
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 2 uses
   %i.ak = getelementptr inbounds nuw [4 x i8], ptr %i.ah, i64 %indvars.iv.next.i
@@ -1283,7 +1303,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b
   %i.au = getelementptr inbounds nuw i8, ptr %i.aq, i64 8 ; 4 uses
   br label %bb.f
 
-bb.f:                                             ; preds = %Vec_IntPush.exit.i, %.lr.ph.i
+bb.f:                                             ; preds = %.lr.ph.i, %Vec_IntPush.exit.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %Vec_IntPush.exit.i ] ; 2 uses
   %.val.i = load ptr, ptr %i.at, align 8, !tbaa !23
   %i.av = getelementptr inbounds nuw [4 x i8], ptr %.val.i, i64 %indvars.iv.i
@@ -1336,7 +1356,7 @@ bb.n:                                             ; preds = %bb.l
   %i.bj = tail call noalias ptr @malloc(i64 noundef %i.bh) #18
   br label %Vec_IntGrow.exit11.sink.split.i.i
 
-Vec_IntGrow.exit11.sink.split.i.i:                ; preds = %bb.n, %bb.m, %bb.j, %bb.i
+Vec_IntGrow.exit11.sink.split.i.i:                ; preds = %bb.m, %bb.n, %bb.j, %bb.i
   %i.bk = phi ptr [ %i.bd, %bb.j ], [ %i.bc, %bb.i ], [ %i.bi, %bb.m ], [ %i.bj, %bb.n ] ; 2 uses
   %spec.select.sink.i.i = phi i32 [ 16, %bb.j ], [ 16, %bb.i ], [ %spec.select.i.i, %bb.m ], [ %spec.select.i.i, %bb.n ]
   store ptr %i.bk, ptr %i.au, align 8, !tbaa !23
@@ -1344,7 +1364,7 @@ Vec_IntGrow.exit11.sink.split.i.i:                ; preds = %bb.n, %bb.m, %bb.j,
   %.pre11.i = load i32, ptr %i.ar, align 4, !tbaa !21
   br label %Vec_IntPush.exit.i
 
-Vec_IntPush.exit.i:                               ; preds = %Vec_IntGrow.exit11.sink.split.i.i, %bb.k, %.Vec_IntPush.exit_crit_edge.i
+Vec_IntPush.exit.i:                               ; preds = %.Vec_IntPush.exit_crit_edge.i, %bb.k, %Vec_IntGrow.exit11.sink.split.i.i
   %i.bl = phi i32 [ %i.ax, %.Vec_IntPush.exit_crit_edge.i ], [ %i.ax, %bb.k ], [ %.pre11.i, %Vec_IntGrow.exit11.sink.split.i.i ] ; 2 uses
   %i.bm = phi ptr [ %.pre.i, %.Vec_IntPush.exit_crit_edge.i ], [ %.pre10.i, %bb.k ], [ %i.bk, %Vec_IntGrow.exit11.sink.split.i.i ]
   %i.bn = add nsw i32 %i.bl, 1

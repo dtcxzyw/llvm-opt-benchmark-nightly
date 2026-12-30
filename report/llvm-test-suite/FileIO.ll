@@ -204,7 +204,7 @@ bb.w:                                             ; preds = %._crit_edge.thread.
   store i8 0, ptr %i.cx, align 1, !tbaa !19
   br label %bb.x
 
-bb.x:                                             ; preds = %bb.w, %bb.u, %bb.t
+bb.x:                                             ; preds = %bb.t, %bb.u, %bb.w
   %.sroa.0.1 = phi ptr [ %.sroa.0.0101, %bb.u ], [ %i.bt, %bb.w ], [ %.sroa.0.0101, %bb.t ] ; 4 uses
   %.sroa.20.1 = phi i32 [ %.sroa.20.0103, %bb.u ], [ %i.bq, %bb.w ], [ %.sroa.20.0103, %bb.t ]
   %i.cy = getelementptr inbounds nuw i8, ptr %.sroa.0.1, i64 %indvars.iv.a
@@ -387,8 +387,8 @@ vec.epilog.scalar.ph148:                          ; preds = %vec.epilog.scalar.p
   %.pre.i78 = load i32, ptr %i.dl, align 8, !tbaa !53
   br label %bb.ae
 
-bb.ae:                                            ; preds = %._crit_edge.thread.i.i77, %._crit_edge.i.i76, %bb.ad
-  %i.ek = phi i32 [ %.pre.i78, %._crit_edge.thread.i.i77 ], [ %.pre4.i69, %._crit_edge.i.i76 ], [ %.pre4.i69, %bb.ad ]
+bb.ae:                                            ; preds = %._crit_edge.i.i76, %._crit_edge.thread.i.i77, %bb.ad
+  %i.ek = phi i32 [ %.pre4.i69, %._crit_edge.i.i76 ], [ %.pre.i78, %._crit_edge.thread.i.i77 ], [ %.pre4.i69, %bb.ad ]
   store ptr %i.dt, ptr %i.dk, align 8, !tbaa !18
   %i.el = sext i32 %i.ek to i64
   %i.em = getelementptr inbounds i8, ptr %i.dt, i64 %i.el
@@ -396,7 +396,7 @@ bb.ae:                                            ; preds = %._crit_edge.thread.
   store i32 %i.do, ptr %i.dp, align 4, !tbaa !52
   br label %_ZN11CStringBaseIcE11SetCapacityEi.exit.i70.preheader
 
-_ZN11CStringBaseIcE11SetCapacityEi.exit.i70.preheader: ; preds = %bb.ae, %._ZN11CStringBaseIcE11SetCapacityEi.exit_crit_edge.i
+_ZN11CStringBaseIcE11SetCapacityEi.exit.i70.preheader: ; preds = %._ZN11CStringBaseIcE11SetCapacityEi.exit_crit_edge.i, %bb.ae
   %.04.i.i71.ph = phi ptr [ %i.dt, %bb.ae ], [ %.pre5.i, %._ZN11CStringBaseIcE11SetCapacityEi.exit_crit_edge.i ]
   br label %_ZN11CStringBaseIcE11SetCapacityEi.exit.i70
 
@@ -455,22 +455,28 @@ bb.a:
   %wcslen.i.i = tail call i64 @wcslen(ptr noundef nonnull dereferenceable(4) %1)
   %i.f = trunc i64 %wcslen.i.i to i32             ; 3 uses
   %i.g = add nsw i32 %i.f, 1                      ; 3 uses
-  %9 = icmp ne i32 %i.g, 0
-  tail call void @llvm.assume(i1 %9)
-  %10 = getelementptr inbounds nuw i8, ptr %8, i64 12
-  %11 = zext nneg i32 %i.g to i64
-  %12 = icmp slt i32 %i.f, -1
-  %13 = shl nuw nsw i64 %11, 2
-  %14 = select i1 %12, i64 -1, i64 %13
-  %15 = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %14) #20 ; 3 uses
-  store ptr %15, ptr %8, align 8, !tbaa !29
-  store i32 0, ptr %15, align 4, !tbaa !31
-  store i32 %i.g, ptr %10, align 4, !tbaa !60
+  %9 = icmp eq i32 %i.g, 0
+  br i1 %9, label %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader, label %10
+
+10:                                               ; preds = %bb.a
+  %11 = getelementptr inbounds nuw i8, ptr %8, i64 12
+  %12 = zext nneg i32 %i.g to i64
+  %13 = icmp slt i32 %i.f, -1
+  %14 = shl nuw nsw i64 %12, 2
+  %15 = select i1 %13, i64 -1, i64 %14
+  %16 = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %15) #20 ; 3 uses
+  store ptr %16, ptr %8, align 8, !tbaa !29
+  store i32 0, ptr %16, align 4, !tbaa !31
+  store i32 %i.g, ptr %11, align 4, !tbaa !60
+  br label %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader
+
+_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader: ; preds = %10, %bb.a
+  %.04.ph = phi ptr [ null, %bb.a ], [ %16, %10 ]
   br label %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
 
-_ZN11CStringBaseIwE11SetCapacityEi.exit.i:        ; preds = %bb.a, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
-  %.04.i.i = phi ptr [ %i.j, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %15, %bb.a ] ; 2 uses
-  %.0.i.i = phi ptr [ %i.h, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %1, %bb.a ] ; 2 uses
+_ZN11CStringBaseIwE11SetCapacityEi.exit.i:        ; preds = %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i
+  %.04.i.i = phi ptr [ %i.j, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %.04.ph, %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader ] ; 2 uses
+  %.0.i.i = phi ptr [ %i.h, %_ZN11CStringBaseIwE11SetCapacityEi.exit.i ], [ %1, %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader ] ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 4
   %i.i = load i32, ptr %.0.i.i, align 4, !tbaa !31 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.04.i.i, i64 4

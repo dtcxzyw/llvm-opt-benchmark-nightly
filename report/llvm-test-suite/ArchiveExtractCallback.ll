@@ -205,7 +205,7 @@ _ZN9CMyComPtrI21ICompressProgressInfoE7ReleaseEv.exit: ; preds = %_ZN9CMyComPtrI
   %wide.trip.count.i.i.a = zext nneg i32 %i.aj to i64
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.f, %.lr.ph.i.i.a
+bb.f:                                             ; preds = %.lr.ph.i.i.a, %bb.f
   %indvars.iv.i.i.a = phi i64 [ 0, %.lr.ph.i.i.a ], [ %indvars.iv.next.i.i.a, %bb.f ] ; 2 uses
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !87
   %i.aq = getelementptr inbounds nuw [8 x i8], ptr %i.ap, i64 %indvars.iv.i.i.a
@@ -608,8 +608,8 @@ bb.fh:                                            ; preds = %bb.fg
   call void @_ZdaPv(ptr noundef nonnull %i.mu) #20
   br label %_ZN8NWindows5NFile5NFind10CFileInfoWD2Ev.exit343
 
-_ZN8NWindows5NFile5NFind10CFileInfoWD2Ev.exit343: ; preds = %bb.fh, %bb.fg, %bb.co
-  %.pn267.pn.pn = phi { ptr, i32 } [ %i.iu, %bb.co ], [ %.pn267.pn, %bb.fg ], [ %.pn267.pn, %bb.fh ]
+_ZN8NWindows5NFile5NFind10CFileInfoWD2Ev.exit343: ; preds = %bb.fg, %bb.fh, %bb.co
+  %.pn267.pn.pn = phi { ptr, i32 } [ %i.iu, %bb.co ], [ %.pn267.pn, %bb.fh ], [ %.pn267.pn, %bb.fg ]
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #21
   br label %_ZN9CMyComPtrI20ISequentialOutStreamED2Ev.exit356
 
@@ -1012,23 +1012,24 @@ declare noundef zeroext i1 @_Z14AutoRenamePathR11CStringBaseIwE(ptr noundef nonn
 
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN11CStringBaseIwEC2EPKw(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) unnamed_addr #0 comdat align 2 !guid !209 {
-bb.a:
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !118
-  %wcslen.i = tail call i64 @wcslen(ptr noundef nonnull dereferenceable(4) %1)
-  %4 = trunc i64 %wcslen.i to i32                 ; 3 uses
-  %5 = add nsw i32 %4, 1                          ; 3 uses
-  %6 = icmp ne i32 %5, 0
-  tail call void @llvm.assume(i1 %6)
-  %i.a = zext nneg i32 %5 to i64
-  %i.b = icmp slt i32 %4, -1
+  %wcslen = tail call i64 @wcslen(ptr noundef nonnull dereferenceable(4) %1)
+  %5 = trunc i64 %wcslen to i32                   ; 3 uses
+  %6 = add nsw i32 %5, 1                          ; 3 uses
+  %7 = icmp eq i32 %6, 0
+  br i1 %7, label %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader, label %bb.a
+
+bb.a:                                             ; preds = %2
+  %i.a = zext nneg i32 %6 to i64
+  %i.b = icmp slt i32 %5, -1
   %i.c = shl nuw nsw i64 %i.a, 2
   %i.d = select i1 %i.b, i64 -1, i64 %i.c
   %i.e = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.d) #19 ; 5 uses
-  %i.f = load i32, ptr %3, align 4, !tbaa !95
+  %i.f = load i32, ptr %4, align 4, !tbaa !95
   %i.g = icmp sgt i32 %i.f, 0
-  %.pre4.a = load i32, ptr %2, align 8, !tbaa !91 ; 5 uses
+  %.pre4.a = load i32, ptr %3, align 8, !tbaa !91 ; 5 uses
   br i1 %i.g, label %.preheader.i, label %bb.b
 
 .preheader.i:                                     ; preds = %bb.a
@@ -1083,21 +1084,25 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 ._crit_edge.thread.i:                             ; preds = %scalar.ph, %middle.block, %._crit_edge.i
   tail call void @_ZdaPv(ptr noundef nonnull %.pre.i) #20
-  %.pre = load i32, ptr %2, align 8, !tbaa !91
+  %.pre = load i32, ptr %3, align 8, !tbaa !91
   br label %bb.b
 
-bb.b:                                             ; preds = %._crit_edge.thread.i, %._crit_edge.i, %bb.a
-  %i.r = phi i32 [ %.pre, %._crit_edge.thread.i ], [ %.pre4.a, %._crit_edge.i ], [ %.pre4.a, %bb.a ]
+bb.b:                                             ; preds = %._crit_edge.i, %._crit_edge.thread.i, %bb.a
+  %i.r = phi i32 [ %.pre4.a, %._crit_edge.i ], [ %.pre, %._crit_edge.thread.i ], [ %.pre4.a, %bb.a ]
   store ptr %i.e, ptr %0, align 8, !tbaa !92
   %i.s = sext i32 %i.r to i64
   %i.t = getelementptr inbounds [4 x i8], ptr %i.e, i64 %i.s
   store i32 0, ptr %i.t, align 4, !tbaa !94
-  store i32 %5, ptr %3, align 4, !tbaa !95
+  store i32 %6, ptr %4, align 4, !tbaa !95
+  br label %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader
+
+_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader: ; preds = %bb.b, %2
+  %.04.ph = phi ptr [ null, %2 ], [ %i.e, %bb.b ]
   br label %_ZN11CStringBaseIwE11SetCapacityEi.exit
 
-_ZN11CStringBaseIwE11SetCapacityEi.exit:          ; preds = %bb.b, %_ZN11CStringBaseIwE11SetCapacityEi.exit
-  %.04.i = phi ptr [ %i.w, %_ZN11CStringBaseIwE11SetCapacityEi.exit ], [ %i.e, %bb.b ] ; 2 uses
-  %.0.i = phi ptr [ %i.u, %_ZN11CStringBaseIwE11SetCapacityEi.exit ], [ %1, %bb.b ] ; 2 uses
+_ZN11CStringBaseIwE11SetCapacityEi.exit:          ; preds = %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader, %_ZN11CStringBaseIwE11SetCapacityEi.exit
+  %.04.i = phi ptr [ %i.w, %_ZN11CStringBaseIwE11SetCapacityEi.exit ], [ %.04.ph, %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader ] ; 2 uses
+  %.0.i = phi ptr [ %i.u, %_ZN11CStringBaseIwE11SetCapacityEi.exit ], [ %1, %_ZN11CStringBaseIwE11SetCapacityEi.exit.preheader ] ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %.0.i, i64 4
   %i.v = load i32, ptr %.0.i, align 4, !tbaa !94  ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.04.i, i64 4
@@ -1106,7 +1111,7 @@ _ZN11CStringBaseIwE11SetCapacityEi.exit:          ; preds = %bb.b, %_ZN11CString
   br i1 %.not.i, label %_Z12MyStringCopyIwEPT_S1_PKS0_.exit, label %_ZN11CStringBaseIwE11SetCapacityEi.exit, !llvm.loop !0
 
 _Z12MyStringCopyIwEPT_S1_PKS0_.exit:              ; preds = %_ZN11CStringBaseIwE11SetCapacityEi.exit
-  store i32 %4, ptr %2, align 8, !tbaa !91
+  store i32 %5, ptr %3, align 8, !tbaa !91
   ret void
 }
 
@@ -1379,8 +1384,8 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %.pre.i.i.i = load i32, ptr %i.e, align 8, !tbaa !220
   br label %bb.a
 
-bb.a:                                             ; preds = %._crit_edge.thread.i.i.i.i, %._crit_edge.i.i.i.i, %.noexc
-  %i.x = phi i32 [ %.pre1.i.i.i, %.noexc ], [ %.pre1.i.i.i, %._crit_edge.i.i.i.i ], [ %.pre.i.i.i, %._crit_edge.thread.i.i.i.i ]
+bb.a:                                             ; preds = %.noexc, %._crit_edge.thread.i.i.i.i, %._crit_edge.i.i.i.i
+  %i.x = phi i32 [ %.pre1.i.i.i, %.noexc ], [ %.pre.i.i.i, %._crit_edge.thread.i.i.i.i ], [ %.pre1.i.i.i, %._crit_edge.i.i.i.i ]
   store ptr %i.g, ptr %i.d, align 8, !tbaa !221
   %i.y = sext i32 %i.x to i64
   %i.z = getelementptr inbounds i8, ptr %i.g, i64 %i.y

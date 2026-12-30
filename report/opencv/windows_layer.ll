@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.h, ptr nonnull align 1 %1, i64 %i.d, i1 false)
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.e, %bb.d, %._crit_edge.i
+bb.f:                                             ; preds = %bb.d, %bb.e, %._crit_edge.i
   %i.j = load i64, ptr %i.a, align 8, !tbaa !58   ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.j, ptr %i.k, align 8, !tbaa !29
@@ -607,8 +607,8 @@ bb.l:                                             ; preds = %bb.k
   store ptr %i.ac, ptr %6, align 8, !tbaa !89
   br label %_ZN2cv10AutoBufferIdLm136EEC2Em.exit
 
-_ZN2cv10AutoBufferIdLm136EEC2Em.exit:             ; preds = %bb.k, %bb.l
-  %i.ad = phi ptr [ %i.x, %bb.k ], [ %i.ac, %bb.l ] ; 12 uses
+_ZN2cv10AutoBufferIdLm136EEC2Em.exit:             ; preds = %bb.l, %bb.k
+  %i.ad = phi ptr [ %i.ac, %bb.l ], [ %i.x, %bb.k ] ; 12 uses
   %i.ae = ptrtoaddr ptr %i.ad to i64
   %i.af = icmp sgt i32 %1, 0
   br i1 %i.af, label %.lr.ph.preheader, label %._crit_edge61
@@ -1011,14 +1011,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bk = and <4 x i32> %i.bj, splat (i32 1)
   %i.bl = add nuw nsw <4 x i32> %i.bi, %i.bk
   %i.bm = lshr <4 x i32> %i.bl, splat (i32 13)
+  %7 = trunc <4 x i32> %i.bm to <4 x i16>
   %i.bn = icmp samesign ult <4 x i32> %i.bg, splat (i32 947912704)
   %i.bo = fadd <4 x float> %i.bf, splat (float 5.000000e-01)
   %i.bp = bitcast <4 x float> %i.bo to <4 x i32>
-  %7 = icmp samesign ugt <4 x i32> %i.bg, splat (i32 2139095040)
-  %8 = select <4 x i1> %7, <4 x i16> splat (i16 32256), <4 x i16> splat (i16 31744)
-  %predphi.v = select <4 x i1> %i.bn, <4 x i32> %i.bp, <4 x i32> %i.bm
-  %predphi = trunc <4 x i32> %predphi.v to <4 x i16>
-  %predphi1 = select <4 x i1> %i.bh, <4 x i16> %predphi, <4 x i16> %8
+  %8 = trunc <4 x i32> %i.bp to <4 x i16>
+  %9 = icmp samesign ugt <4 x i32> %i.bg, splat (i32 2139095040)
+  %10 = select <4 x i1> %9, <4 x i16> splat (i16 32256), <4 x i16> splat (i16 31744)
+  %predphi = select <4 x i1> %i.bh, <4 x i16> %7, <4 x i16> %10
+  %predphi1 = select <4 x i1> %i.bn, <4 x i16> %8, <4 x i16> %predphi
   %i.bq = bitcast <4 x float> %wide.load to <4 x i32>
   %i.br = lshr <4 x i32> %i.bq, splat (i32 16)
   %i.bs = trunc nuw <4 x i32> %i.br to <4 x i16>
@@ -1083,7 +1084,7 @@ bb.q:                                             ; preds = %bb.o
   %i.cn = trunc i32 %i.cm to i16
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.q, %bb.p, %bb.n
+bb.r:                                             ; preds = %bb.n, %bb.q, %bb.p
   %i.co = phi i16 [ %i.ch, %bb.p ], [ %i.cn, %bb.q ], [ %i.cd, %bb.n ]
   %i.cp = bitcast float %i.by to i32
   %i.cq = lshr i32 %i.cp, 16
@@ -1209,8 +1210,8 @@ bb.l:                                             ; preds = %bb.k
   store ptr %i.ad, ptr %6, align 8, !tbaa !97
   br label %_ZN2cv10AutoBufferIfLm264EEC2Em.exit
 
-_ZN2cv10AutoBufferIfLm264EEC2Em.exit:             ; preds = %bb.k, %bb.l
-  %i.ae = phi ptr [ %i.y, %bb.k ], [ %i.ad, %bb.l ] ; 7 uses
+_ZN2cv10AutoBufferIfLm264EEC2Em.exit:             ; preds = %bb.l, %bb.k
+  %i.ae = phi ptr [ %i.ad, %bb.l ], [ %i.y, %bb.k ] ; 7 uses
   %i.af = icmp sgt i32 %1, 0
   br i1 %i.af, label %.lr.ph.preheader, label %._crit_edge65
 
@@ -1613,7 +1614,7 @@ bb.c:                                             ; preds = %bb.b
   call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef %i.q) #19
   br label %_ZNSt6vectorIN2cv8MatShapeESaIS1_EED2Ev.exit
 
-_ZNSt6vectorIN2cv8MatShapeESaIS1_EED2Ev.exit:     ; preds = %bb.b, %bb.c
+_ZNSt6vectorIN2cv8MatShapeESaIS1_EED2Ev.exit:     ; preds = %bb.c, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   br label %_ZNSt6vectorIN2cv8MatShapeESaIS1_EE15_M_erase_at_endEPS1_.exit
 
@@ -1706,7 +1707,7 @@ bb.l:                                             ; preds = %bb.k
   %i.al = getelementptr inbounds nuw i8, ptr %i.c, i64 %.idx.i.i ; 2 uses
   br label %.lr.ph.i.i.i.i13
 
-.lr.ph.i.i.i.i13:                                 ; preds = %.lr.ph.i.i.i.i13, %bb.l
+.lr.ph.i.i.i.i13:                                 ; preds = %bb.l, %.lr.ph.i.i.i.i13
   %.06.i.i.i.i14 = phi ptr [ %i.an, %.lr.ph.i.i.i.i13 ], [ %i.c, %bb.l ] ; 2 uses
   %i.am = tail call noundef nonnull align 4 dereferenceable(52) ptr @_ZN2cv8MatShapeaSERKS0_(ptr noundef nonnull align 4 dereferenceable(52) %.06.i.i.i.i14, ptr noundef nonnull align 4 dereferenceable(52) %2) ; 0 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.06.i.i.i.i14, i64 52 ; 2 uses
@@ -2077,7 +2078,7 @@ _ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i:          ; preds = %_ZSt6fill_nIPimiET_
   store ptr %.0.i.i, ptr %i.ad, align 8, !tbaa !224
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
-_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit, %bb.d, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit, %_ZSt24__uninitialized_fill_n_aIPimiiET_S1_T0_RKT1_RSaIT2_E.exit
+_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit, %bb.d, %_ZSt24__uninitialized_fill_n_aIPimiiET_S1_T0_RKT1_RSaIT2_E.exit
   ret void
 }
 
@@ -2480,7 +2481,7 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i.i46: ; preds = %_Z
   %.0.i6.i.i.i.i.i.i.i49 = trunc nsw i64 %.08.i.i.i.i.i.i.i.i48 to i32
   br label %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i.i.i.i27
 
-_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i.i.i.i27: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i.i46, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i.i25
+_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i.i.i.i27: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i.i25, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i.i46
   %.0.i.i.i.i.i.i.i28 = phi i32 [ %i.at, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i.i25 ], [ %.0.i6.i.i.i.i.i.i.i49, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i.i46 ]
   %i.av = icmp slt i32 %.0.i.i.i.i.i.i.i28, 0     ; 2 uses
   %.19.i.i.i.i29 = select i1 %i.av, ptr %.0811.i.i.i.i23, ptr %.012.i.i.i.i22 ; 5 uses
@@ -2508,14 +2509,14 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i36: ; preds = %bb.d
   %.not.i.i.i.i.i.i37 = icmp eq i32 %i.bc, 0
   br i1 %.not.i.i.i.i.i.i37, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i42, label %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38
 
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i42: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i36, %bb.d
+_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i42: ; preds = %bb.d, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i36
   %i.bd = sub i64 8, %i.ay
   %spec.select7.i.i.i.i.i.i.i43 = call i64 @llvm.smax.i64(i64 %i.bd, i64 -2147483648)
   %.08.i.i.i.i.i.i.i44 = call i64 @llvm.smin.i64(i64 %spec.select7.i.i.i.i.i.i.i43, i64 2147483647)
   %.0.i6.i.i.i.i.i.i45 = trunc nsw i64 %.08.i.i.i.i.i.i.i44 to i32
   br label %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38
 
-_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i42, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i36
+_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i36, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i42
   %.0.i.i.i.i.i.i39 = phi i32 [ %i.bc, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i.i.i.i36 ], [ %.0.i6.i.i.i.i.i.i45, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i.i.i.i.i.i42 ]
   %i.be = icmp slt i32 %.0.i.i.i.i.i.i39, 0
   br i1 %i.be, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit54, label %bb.e
@@ -2539,8 +2540,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i52
   call void @_ZdlPvm(ptr noundef %.pre, i64 noundef %i.bm) #19
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit54
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit54: ; preds = %_ZNK2cv3dnn14dnn5_v202606054Dict3getIiEET_RKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS4_.exit51, %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38, %_ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N2cv3dnn14dnn5_v202606059DictValueEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE14_M_lower_boundEPKSt13_Rb_tree_nodeISC_EPKSt18_Rb_tree_node_baseRS7_.exit.i.i.i34, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i52
-  %.0.i4077 = phi i32 [ %i.bj, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i52 ], [ %i.bj, %_ZNK2cv3dnn14dnn5_v202606054Dict3getIiEET_RKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS4_.exit51 ], [ 1, %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38 ], [ 1, %_ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N2cv3dnn14dnn5_v202606059DictValueEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE14_M_lower_boundEPKSt13_Rb_tree_nodeISC_EPKSt18_Rb_tree_node_baseRS7_.exit.i.i.i34 ], [ 1, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i ]
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit54: ; preds = %_ZNK2cv3dnn14dnn5_v202606054Dict3getIiEET_RKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS4_.exit51, %_ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N2cv3dnn14dnn5_v202606059DictValueEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE14_M_lower_boundEPKSt13_Rb_tree_nodeISC_EPKSt18_Rb_tree_node_baseRS7_.exit.i.i.i34, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i, %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i52
+  %.0.i4077 = phi i32 [ %i.bj, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i52 ], [ %i.bj, %_ZNK2cv3dnn14dnn5_v202606054Dict3getIiEET_RKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS4_.exit51 ], [ 1, %_ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N2cv3dnn14dnn5_v202606059DictValueEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE14_M_lower_boundEPKSt13_Rb_tree_nodeISC_EPKSt18_Rb_tree_node_baseRS7_.exit.i.i.i34 ], [ 1, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i ], [ 1, %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN2cv3dnn14dnn5_v202606059DictValueESt4lessIS5_ESaISt4pairIKS5_S9_EEE4findERSD_.exit.i38 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #20
   store i32 %.0.i4077, ptr %i.aj, align 8, !tbaa !113
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 164
@@ -2683,7 +2684,7 @@ _ZSt8_DestroyIPN2cv8MatShapeES1_EvT_S3_RSaIT0_E.exit.i.i: ; preds = %bb.e
   store ptr %i.n, ptr %i.o, align 8, !tbaa !61
   br label %_ZNSt6vectorIN2cv8MatShapeESaIS1_EE5clearEv.exit
 
-_ZNSt6vectorIN2cv8MatShapeESaIS1_EE5clearEv.exit: ; preds = %bb.e, %_ZSt8_DestroyIPN2cv8MatShapeES1_EvT_S3_RSaIT0_E.exit.i.i
+_ZNSt6vectorIN2cv8MatShapeESaIS1_EE5clearEv.exit: ; preds = %_ZSt8_DestroyIPN2cv8MatShapeES1_EvT_S3_RSaIT0_E.exit.i.i, %bb.e
   ret i1 true
 }
 

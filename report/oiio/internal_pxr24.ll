@@ -36,7 +36,7 @@ bb.b:                                             ; preds = %bb.a
   %.pre.i = load i16, ptr %i.m, align 8, !tbaa !51
   br label %bb.c
 
-bb.c:                                             ; preds = %._crit_edge.i, %.lr.ph265.i
+bb.c:                                             ; preds = %.lr.ph265.i, %._crit_edge.i
   %i.o = phi i32 [ %i.k, %.lr.ph265.i ], [ %i.kb, %._crit_edge.i ]
   %i.p = phi i16 [ %.pre.i, %.lr.ph265.i ], [ %i.kc, %._crit_edge.i ] ; 2 uses
   %.0137263.i = phi ptr [ %i.g, %.lr.ph265.i ], [ %.1138.lcssa.i, %._crit_edge.i ] ; 2 uses
@@ -439,9 +439,8 @@ vector.body177:                                   ; preds = %vector.body177, %ve
   %next.gep182 = getelementptr i8, ptr %i.gw, i64 %index178
   %next.gep183 = getelementptr i8, ptr %i.gx, i64 %index178
   %wide.load184 = load <4 x i32>, ptr %next.gep180, align 1, !alias.scope !68 ; 6 uses
-  %1 = and <4 x i32> %wide.load184, splat (i32 2139095040)
-  %i.hw = and <4 x i32> %wide.load184, splat (i32 8388607) ; 2 uses
-  %2 = icmp ne <4 x i32> %1, splat (i32 2139095040)
+  %i.hw = and <4 x i32> %wide.load184, splat (i32 2139095040)
+  %1 = icmp eq <4 x i32> %i.hw, splat (i32 2139095040)
   %i.hx = bitcast <4 x i32> %wide.load184 to <4 x float>
   %i.hy = tail call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.hx)
   %i.hz = bitcast <4 x float> %i.hy to <4 x i32>  ; 2 uses
@@ -450,17 +449,16 @@ vector.body177:                                   ; preds = %vector.body177, %ve
   %i.ic = icmp ugt <4 x i32> %i.ib, splat (i32 2139095039)
   %i.id = select <4 x i1> %i.ic, <4 x i32> %i.hz, <4 x i32> %i.ib
   %i.ie = lshr <4 x i32> %i.id, splat (i32 8)
-  %3 = icmp eq <4 x i32> %i.hw, zeroinitializer
-  %.not197 = or <4 x i1> %2, %3
-  %4 = lshr <4 x i32> %i.hw, splat (i32 8)        ; 2 uses
-  %i.if = icmp eq <4 x i32> %4, zeroinitializer
+  %2 = lshr <4 x i32> %wide.load184, splat (i32 8)
+  %3 = and <4 x i32> %2, splat (i32 32767)        ; 2 uses
+  %i.if = icmp eq <4 x i32> %3, zeroinitializer
   %i.ig = zext <4 x i1> %i.if to <4 x i32>
-  %i.ih = or <4 x i32> %4, %i.ig
+  %i.ih = or <4 x i32> %3, %i.ig
   %i.ii = or disjoint <4 x i32> %i.ih, splat (i32 8355840)
   %i.ij = and <4 x i32> %wide.load184, splat (i32 2147483647)
   %i.ik = icmp eq <4 x i32> %i.ij, splat (i32 2139095040)
-  %predphi = select <4 x i1> %.not197, <4 x i32> %i.ie, <4 x i32> %i.ii
-  %predphi185 = select <4 x i1> %i.ik, <4 x i32> splat (i32 8355840), <4 x i32> %predphi
+  %predphi = select <4 x i1> %i.ik, <4 x i32> splat (i32 8355840), <4 x i32> %i.ii
+  %predphi185 = select <4 x i1> %1, <4 x i32> %predphi, <4 x i32> %i.ie
   %i.il = lshr <4 x i32> %wide.load184, splat (i32 8)
   %i.im = and <4 x i32> %i.il, splat (i32 8388608)
   %i.in = or <4 x i32> %predphi185, %i.im         ; 4 uses
@@ -528,7 +526,7 @@ bb.o:                                             ; preds = %.lr.ph.i
   %spec.select.i.i = lshr i32 %spec.select.v.i.i, 8
   br label %float_to_float24.exit.i
 
-float_to_float24.exit.i:                          ; preds = %bb.o, %bb.n, %bb.m
+float_to_float24.exit.i:                          ; preds = %bb.n, %bb.m, %bb.o
   %.0.i.i = phi i32 [ %i.jd, %bb.n ], [ %spec.select.i.i, %bb.o ], [ 8355840, %bb.m ]
   %i.jk = lshr i32 %.0155.val.i, 8
   %i.jl = and i32 %i.jk, 8388608
@@ -610,7 +608,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   store i64 %i.kt, ptr %i.ku, align 8, !tbaa !77
   br label %apply_pxr24_impl.exit
 
-apply_pxr24_impl.exit:                            ; preds = %bb.f, %bb.g, %bb.i, %bb.k, %.thread222.i, %bb.r
+apply_pxr24_impl.exit:                            ; preds = %bb.k, %bb.i, %bb.g, %bb.f, %bb.r, %.thread222.i
   %.9.i = phi i32 [ %i.kl, %.thread222.i ], [ 0, %bb.r ], [ 1, %bb.k ], [ 1, %bb.i ], [ 1, %bb.g ], [ 3, %bb.f ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   br label %bb.s
@@ -666,7 +664,7 @@ bb.c:                                             ; preds = %bb.b
   %.pre.i = load i16, ptr %i.o, align 8, !tbaa !89 ; 2 uses
   br label %bb.d
 
-bb.d:                                             ; preds = %._crit_edge.i, %.lr.ph257.i
+bb.d:                                             ; preds = %.lr.ph257.i, %._crit_edge.i
   %i.q = phi i32 [ %i.m, %.lr.ph257.i ], [ %i.gl, %._crit_edge.i ]
   %i.r = phi i16 [ %.pre.i, %.lr.ph257.i ], [ %i.gm, %._crit_edge.i ] ; 2 uses
   %i.s = phi i16 [ %.pre.i, %.lr.ph257.i ], [ %i.gn, %._crit_edge.i ] ; 2 uses
@@ -1041,7 +1039,7 @@ bb.l:                                             ; preds = %.loopexit.i, %bb.f,
   store i64 %.0158.lcssa.i, ptr %i.gp, align 8, !tbaa !93
   br label %undo_pxr24_impl.exit
 
-undo_pxr24_impl.exit:                             ; preds = %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.b, %bb.c, %.thread207.i
+undo_pxr24_impl.exit:                             ; preds = %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %.thread207.i, %bb.b, %bb.c
   %.9.i = phi i32 [ %i.k, %bb.c ], [ 3, %bb.b ], [ 0, %.thread207.i ], [ 23, %bb.k ], [ 23, %bb.j ], [ 23, %bb.i ], [ 1, %bb.g ], [ 3, %bb.h ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   br label %bb.m

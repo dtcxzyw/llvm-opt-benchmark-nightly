@@ -60,22 +60,23 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.aj, %vector.body ]
   %vec.phi87 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.ak, %vector.body ]
   %step.add = add nuw nsw <4 x i32> %vec.ind, splat (i32 4) ; 2 uses
-  %i.u = and <4 x i32> %vec.ind, splat (i32 3)
+  %i.u = and <4 x i32> %vec.ind, splat (i32 3)    ; 2 uses
   %i.v = and <4 x i32> %vec.ind, splat (i32 3)
   %i.w = icmp eq <4 x i32> %i.u, zeroinitializer
   %i.x = icmp eq <4 x i32> %i.v, zeroinitializer
   %i.y = urem <4 x i32> %vec.ind, splat (i32 100)
   %i.z = urem <4 x i32> %step.add, splat (i32 100)
-  %i.aa = icmp ne <4 x i32> %i.y, zeroinitializer
-  %i.ab = icmp ne <4 x i32> %i.z, zeroinitializer
+  %i.aa = icmp ne <4 x i32> %i.z, zeroinitializer
+  %3 = or <4 x i32> %i.u, %i.y
+  %i.ab = icmp ne <4 x i32> %3, zeroinitializer
   %i.ac = urem <4 x i32> %vec.ind, splat (i32 400)
   %i.ad = urem <4 x i32> %step.add, splat (i32 400)
   %i.ae = icmp eq <4 x i32> %i.ac, zeroinitializer
   %i.af = icmp eq <4 x i32> %i.ad, zeroinitializer
-  %3 = or <4 x i1> %i.aa, %i.ae
-  %i.ag = select <4 x i1> %i.w, <4 x i1> %3, <4 x i1> zeroinitializer
+  %.not94 = select <4 x i1> %i.ab, <4 x i1> splat (i1 true), <4 x i1> %i.ae
+  %i.ag = select <4 x i1> %i.w, <4 x i1> %.not94, <4 x i1> zeroinitializer
   %predphi88 = select <4 x i1> %i.ag, <4 x i32> splat (i32 366), <4 x i32> splat (i32 365)
-  %i.ah = or <4 x i1> %i.ab, %i.af
+  %i.ah = or <4 x i1> %i.aa, %i.af
   %i.ai = select <4 x i1> %i.x, <4 x i1> %i.ah, <4 x i1> zeroinitializer
   %predphi90 = select <4 x i1> %i.ai, <4 x i32> splat (i32 366), <4 x i32> splat (i32 365)
   %i.aj = add <4 x i32> %predphi88, %vec.phi      ; 2 uses
@@ -114,7 +115,7 @@ bb.c:                                             ; preds = %bb.b
   %i.as = select i1 %i.ar, i32 366, i32 365
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %bb.b, %.lr.ph.i
+bb.d:                                             ; preds = %bb.b, %bb.c, %.lr.ph.i
   %i.at = phi i32 [ 365, %.lr.ph.i ], [ 366, %bb.b ], [ %i.as, %bb.c ]
   %i.au = add nuw nsw i32 %i.at, %.089.i          ; 2 uses
   %i.av = add nuw nsw i32 %.010.i, 1              ; 2 uses
@@ -314,13 +315,13 @@ cdf_getdays.exit:                                 ; preds = %bb.d, %middle.block
   %spec.select.a = zext i1 %i.cb to i32
   br label %cdf_getmonth.exit
 
-.split.preheader.i.thread:                        ; preds = %.split.split.us.2.i, %.split.split.us.3.i, %.split.split.us.4.i, %.split.split.us.5.i, %.split.split.us.6.i, %.split.split.us.7.i, %.split.split.us.8.i, %.split.split.us.9.i, %.split.split.us.10.i, %.split.split.us.11.i, %.split.split.2.i, %.split.split.3.i, %.split.split.4.i, %.split.split.5.i, %.split.split.6.i, %.split.split.7.i, %.split.split.8.i, %.split.split.9.i, %.split.split.10.i, %.split.split.11.i
+.split.preheader.i.thread:                        ; preds = %.split.split.us.10.i, %.split.split.us.9.i, %.split.split.us.8.i, %.split.split.us.7.i, %.split.split.us.6.i, %.split.split.us.5.i, %.split.split.us.4.i, %.split.split.us.3.i, %.split.split.us.2.i, %.split.split.10.i, %.split.split.9.i, %.split.split.8.i, %.split.split.7.i, %.split.split.6.i, %.split.split.5.i, %.split.split.4.i, %.split.split.3.i, %.split.split.2.i, %.split.split.us.11.i, %.split.split.11.i
   %.us-phi.i.ph.ph = phi i32 [ %i.bu, %.split.split.6.i ], [ %i.bk, %.split.split.us.6.i ], [ %i.bg, %.split.split.us.2.i ], [ %i.bm, %.split.split.us.8.i ], [ %i.bh, %.split.split.us.3.i ], [ %i.bo, %.split.split.us.10.i ], [ %i.bi, %.split.split.us.4.i ], [ %i.bl, %.split.split.us.7.i ], [ %i.bj, %.split.split.us.5.i ], [ %i.bn, %.split.split.us.9.i ], [ %spec.select103.i, %.split.split.us.11.i ], [ %spec.select104.i, %.split.split.11.i ], [ %i.bq, %.split.split.2.i ], [ %i.bw, %.split.split.8.i ], [ %i.br, %.split.split.3.i ], [ %i.by, %.split.split.10.i ], [ %i.bs, %.split.split.4.i ], [ %i.bv, %.split.split.7.i ], [ %i.bt, %.split.split.5.i ], [ %i.bx, %.split.split.9.i ]
   %i.cc = getelementptr inbounds nuw i8, ptr %2, i64 12
   store i32 %.us-phi.i.ph.ph, ptr %i.cc, align 4, !tbaa !26
   br label %.split.1.i
 
-.split.preheader.i.thread49:                      ; preds = %.split.split.preheader.i, %.split.split.us.preheader.i
+.split.preheader.i.thread49:                      ; preds = %.split.split.us.preheader.i, %.split.split.preheader.i
   %i.cd = getelementptr inbounds nuw i8, ptr %2, i64 12
   store i32 %i.ax, ptr %i.cd, align 4, !tbaa !26
   br label %cdf_getmonth.exit
@@ -466,7 +467,7 @@ cdf_getdays.exit:                                 ; preds = %bb.d, %middle.block
   %spec.select45.i = select i1 %i.dv, i32 11, i32 12
   br label %cdf_getmonth.exit
 
-cdf_getmonth.exit:                                ; preds = %.split.us.9.i27, %.split.us.8.i26, %.split.us.7.i25, %.split.us.6.i24, %.split.us.5.i23, %.split.us.4.i22, %.split.us.3.i21, %.split.us.2.i20, %.split.us.1.i19, %.split.us.preheader.i18, %.split.preheader.i.thread49, %.split.us.preheader.i18.thread40, %.split.preheader.i, %.split.us.10.i28, %.split.us.11.i29, %.split.1.i, %.split.2.i, %.split.3.i, %.split.4.i, %.split.5.i, %.split.6.i, %.split.7.i, %.split.8.i, %.split.9.i, %.split.10.i, %.split.11.i
+cdf_getmonth.exit:                                ; preds = %.split.us.9.i27, %.split.us.8.i26, %.split.us.7.i25, %.split.us.6.i24, %.split.us.5.i23, %.split.us.4.i22, %.split.us.3.i21, %.split.us.2.i20, %.split.us.1.i19, %.split.us.preheader.i18, %.split.preheader.i.thread49, %.split.us.preheader.i18.thread40, %.split.10.i, %.split.9.i, %.split.8.i, %.split.7.i, %.split.6.i, %.split.5.i, %.split.4.i, %.split.3.i, %.split.2.i, %.split.1.i, %.split.preheader.i, %.split.us.10.i28, %.split.us.11.i29, %.split.11.i
   %.us-phi.i31 = phi i32 [ 6, %.split.6.i ], [ 0, %.split.preheader.i ], [ %spec.select78, %.split.us.8.i26 ], [ 1, %.split.1.i ], [ %spec.select45.i, %.split.11.i ], [ 2, %.split.2.i ], [ 8, %.split.8.i ], [ 3, %.split.3.i ], [ 10, %.split.10.i ], [ 4, %.split.4.i ], [ 7, %.split.7.i ], [ 5, %.split.5.i ], [ 9, %.split.9.i ], [ %spec.select72, %.split.us.2.i20 ], [ %spec.select79, %.split.us.9.i27 ], [ %spec.select71, %.split.us.1.i19 ], [ %spec.select.i30, %.split.us.11.i29 ], [ %spec.select76, %.split.us.6.i24 ], [ %spec.select.a, %.split.us.preheader.i18 ], [ %spec.select73, %.split.us.3.i21 ], [ 10, %.split.us.10.i28 ], [ %spec.select74, %.split.us.4.i22 ], [ %spec.select77, %.split.us.7.i25 ], [ %spec.select75, %.split.us.5.i23 ], [ 0, %.split.us.preheader.i18.thread40 ], [ 0, %.split.preheader.i.thread49 ]
   %i.dw = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i32 %.us-phi.i31, ptr %i.dw, align 8, !tbaa !27

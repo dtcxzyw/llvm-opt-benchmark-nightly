@@ -205,7 +205,7 @@ bb.ei:                                            ; preds = %bb.eg
   br label %bb.ej
 
 bb.ej:                                            ; preds = %bb.ei, %bb.eh, %bb.ef, %.noexc510
-  %.sroa.0.03.i = phi i64 [ 1, %.noexc510 ], [ 2, %bb.ef ], [ 3, %bb.eh ], [ 4, %bb.ei ]
+  %.sroa.0.03.i = phi i64 [ 4, %bb.ei ], [ 2, %bb.ef ], [ 3, %bb.eh ], [ 1, %.noexc510 ]
   %i.ka = add nuw i64 %.sroa.0.03.i, %i.iu        ; 2 uses
   store i64 %i.ka, ptr %.sroa.5289.0..sroa_idx, align 8, !alias.scope !648
   %i.kb = load ptr, ptr %.sroa.4288.0..sroa_idx, align 8, !nonnull !5, !noundef !5
@@ -608,7 +608,7 @@ bb.en:                                            ; preds = %bb.em, %bb.eh
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   br label %bb.gu
 
-_RNvMNtCs1HV6ixfL8cZ_11fish_printf3argNtB2_3Arg7as_char.exit: ; preds = %bb.bu, %bb.bv
+_RNvMNtCs1HV6ixfL8cZ_11fish_printf3argNtB2_3Arg7as_char.exit: ; preds = %bb.bv, %bb.bu
   %i.is = trunc nuw i64 %.sroa.0.2.val468 to i32
   %i.it = xor i32 %i.is, 55296
   %i.iu = add i32 %i.it, -1114112
@@ -697,7 +697,7 @@ bb.eu:                                            ; preds = %bb.es
   br label %bb.ev
 
 bb.ev:                                            ; preds = %bb.eu, %bb.et, %bb.er, %.noexc494
-  %.sroa.0.03.i = phi i64 [ 1, %.noexc494 ], [ 2, %bb.er ], [ 3, %bb.et ], [ 4, %bb.eu ]
+  %.sroa.0.03.i = phi i64 [ 4, %bb.eu ], [ 2, %bb.er ], [ 3, %bb.et ], [ 1, %.noexc494 ]
   %i.kd = add nuw i64 %.sroa.0.03.i, %i.ix        ; 2 uses
   store i64 %i.kd, ptr %.sroa.5289.0..sroa_idx, align 8, !alias.scope !772
   %i.ke = load ptr, ptr %.sroa.4288.0..sroa_idx, align 8, !nonnull !5, !noundef !5
@@ -1100,7 +1100,7 @@ bb.c:                                             ; preds = %bb.a
   call void @_RNvXsd_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.h)
   br label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtNtB4_2io5error4repr4ReprECs8frGy5WneL6_4fish.exit
 
-_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtNtB4_2io5error4repr4ReprECs8frGy5WneL6_4fish.exit: ; preds = %bb.a, %bb.a, %bb.b, %bb.c
+_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtNtB4_2io5error4repr4ReprECs8frGy5WneL6_4fish.exit: ; preds = %bb.b, %bb.a, %bb.a, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
 }
@@ -1503,7 +1503,7 @@ bb.v:                                             ; preds = %bb.t
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit.i: ; preds = %bb.v, %bb.u, %bb.s, %.noexc37.i
-  %.sroa.0.03.i.i = phi i64 [ 1, %.noexc37.i ], [ 2, %bb.s ], [ 3, %bb.u ], [ 4, %bb.v ]
+  %.sroa.0.03.i.i = phi i64 [ 4, %bb.v ], [ 2, %bb.s ], [ 3, %bb.u ], [ 1, %.noexc37.i ]
   %i.ct = add nuw i64 %.sroa.0.03.i.i, %i.bn
   store i64 %i.ct, ptr %.sroa.524.0..sroa_idx.i, align 8, !alias.scope !1381, !noalias !1379
   br label %bb.w
@@ -1655,7 +1655,7 @@ bb.aj:                                            ; preds = %bb.ah
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit44.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit44.i: ; preds = %bb.aj, %bb.ai, %bb.ag, %.noexc43.i
-  %.sroa.0.03.i41.i = phi i64 [ 1, %.noexc43.i ], [ 2, %bb.ag ], [ 3, %bb.ai ], [ 4, %bb.aj ]
+  %.sroa.0.03.i41.i = phi i64 [ 4, %bb.aj ], [ 2, %bb.ag ], [ 3, %bb.ai ], [ 1, %.noexc43.i ]
   %i.ep = add nuw i64 %.sroa.0.03.i41.i, %i.dj
   store i64 %i.ep, ptr %.sroa.524.0..sroa_idx.i, align 8, !alias.scope !1389, !noalias !1379
   br label %bb.ab
@@ -1774,7 +1774,7 @@ bb.av:                                            ; preds = %bb.at
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit53.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit53.i: ; preds = %bb.av, %bb.au, %bb.as, %.noexc52.i
-  %.sroa.0.03.i50.i = phi i64 [ 1, %.noexc52.i ], [ 2, %bb.as ], [ 3, %bb.au ], [ 4, %bb.av ]
+  %.sroa.0.03.i50.i = phi i64 [ 4, %bb.av ], [ 2, %bb.as ], [ 3, %bb.au ], [ 1, %.noexc52.i ]
   %i.gg = add nuw i64 %.sroa.0.03.i50.i, %i.fa
   br label %bb.an
 
@@ -1857,7 +1857,7 @@ bb.bd:                                            ; preds = %bb.bb
   br label %bb.be
 
 bb.be:                                            ; preds = %bb.bd, %bb.bc, %bb.ba, %.noexc58.i
-  %.sroa.0.03.i56.i = phi i64 [ 1, %.noexc58.i ], [ 2, %bb.ba ], [ 3, %bb.bc ], [ 4, %bb.bd ]
+  %.sroa.0.03.i56.i = phi i64 [ 4, %bb.bd ], [ 2, %bb.ba ], [ 3, %bb.bc ], [ 1, %.noexc58.i ]
   %i.hm = add nuw i64 %.sroa.0.03.i56.i, %.pre96.i
   store i64 %i.hm, ptr %.sroa.524.0..sroa_idx.i, align 8, !alias.scope !1392, !noalias !1379
   %i.hn = invoke noundef i32 @_RINvMs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters8peekableINtB6_8PeekableNtNtNtCslLGyqsphxMB_10widestring6utfstr4iter10CharsUtf32E7next_ifNCINvNtNtCs8frGy5WneL6_4fish5wutil6wcstod15parse_dec_floatB17_Es4_0EB2j_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e)
@@ -1942,7 +1942,7 @@ bb.bm:                                            ; preds = %bb.bk
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit65.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit65.i: ; preds = %bb.bm, %bb.bl, %bb.bj, %.noexc64.i
-  %.sroa.0.03.i62.i = phi i64 [ 1, %.noexc64.i ], [ 2, %bb.bj ], [ 3, %bb.bl ], [ 4, %bb.bm ]
+  %.sroa.0.03.i62.i = phi i64 [ 4, %bb.bm ], [ 2, %bb.bj ], [ 3, %bb.bl ], [ 1, %.noexc64.i ]
   %i.iu = add nuw i64 %.sroa.0.03.i62.i, %i.ho
   store i64 %i.iu, ptr %.sroa.524.0..sroa_idx.i, align 8, !alias.scope !1393, !noalias !1379
   br label %.peel.begin.i
@@ -2030,7 +2030,7 @@ bb.bu:                                            ; preds = %bb.bo
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.peel.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.peel.i: ; preds = %.noexc70.peel.i, %bb.bt, %bb.bs, %bb.br
-  %.sroa.0.03.i68.peel.i = phi i64 [ 1, %.noexc70.peel.i ], [ 2, %bb.bt ], [ 3, %bb.bs ], [ 4, %bb.br ]
+  %.sroa.0.03.i68.peel.i = phi i64 [ 4, %bb.br ], [ 2, %bb.bt ], [ 3, %bb.bs ], [ 1, %.noexc70.peel.i ]
   %i.kb = add nuw i64 %.sroa.0.03.i68.peel.i, %.pre95109.i
   br label %bb.bv
 
@@ -2119,7 +2119,7 @@ bb.cd:                                            ; preds = %bb.cb
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.i: ; preds = %bb.cd, %bb.cc, %bb.ca, %.noexc70.i
-  %.sroa.0.03.i68.i = phi i64 [ 1, %.noexc70.i ], [ 2, %bb.ca ], [ 3, %bb.cc ], [ 4, %bb.cd ]
+  %.sroa.0.03.i68.i = phi i64 [ 4, %bb.cd ], [ 2, %bb.ca ], [ 3, %bb.cc ], [ 1, %.noexc70.i ]
   %i.li = add nuw i64 %.sroa.0.03.i68.i, %.pre95.i
   br label %bb.bv, !llvm.loop !1364
 
@@ -2522,7 +2522,7 @@ bb.ai:                                            ; preds = %bb.ag
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit.i.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit.i.i: ; preds = %bb.ai, %bb.ah, %bb.af, %.noexc37.i.i
-  %.sroa.0.03.i.i.i = phi i64 [ 1, %.noexc37.i.i ], [ 2, %bb.af ], [ 3, %bb.ah ], [ 4, %bb.ai ]
+  %.sroa.0.03.i.i.i = phi i64 [ 4, %bb.ai ], [ 2, %bb.af ], [ 3, %bb.ah ], [ 1, %.noexc37.i.i ]
   %i.dp = add nuw i64 %.sroa.0.03.i.i.i, %i.cj
   store i64 %i.dp, ptr %.sroa.524.0..sroa_idx.i.i, align 8, !alias.scope !1756, !noalias !1750
   br label %bb.aj
@@ -2653,7 +2653,7 @@ bb.aw:                                            ; preds = %bb.au
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit44.i.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit44.i.i: ; preds = %bb.aw, %bb.av, %bb.at, %.noexc43.i.i
-  %.sroa.0.03.i41.i.i = phi i64 [ 1, %.noexc43.i.i ], [ 2, %bb.at ], [ 3, %bb.av ], [ 4, %bb.aw ]
+  %.sroa.0.03.i41.i.i = phi i64 [ 4, %bb.aw ], [ 2, %bb.at ], [ 3, %bb.av ], [ 1, %.noexc43.i.i ]
   %i.fe = add nuw i64 %.sroa.0.03.i41.i.i, %i.dy
   store i64 %i.fe, ptr %.sroa.524.0..sroa_idx.i.i, align 8, !alias.scope !1761, !noalias !1750
   br label %bb.ao
@@ -2772,7 +2772,7 @@ bb.bi:                                            ; preds = %bb.bg
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit53.i.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit53.i.i: ; preds = %bb.bi, %bb.bh, %bb.bf, %.noexc52.i.i
-  %.sroa.0.03.i50.i.i = phi i64 [ 1, %.noexc52.i.i ], [ 2, %bb.bf ], [ 3, %bb.bh ], [ 4, %bb.bi ]
+  %.sroa.0.03.i50.i.i = phi i64 [ 4, %bb.bi ], [ 2, %bb.bf ], [ 3, %bb.bh ], [ 1, %.noexc52.i.i ]
   %i.gv = add nuw i64 %.sroa.0.03.i50.i.i, %i.fp
   br label %bb.ba
 
@@ -2855,7 +2855,7 @@ bb.bq:                                            ; preds = %bb.bo
   br label %bb.br
 
 bb.br:                                            ; preds = %bb.bq, %bb.bp, %bb.bn, %.noexc58.i.i
-  %.sroa.0.03.i56.i.i = phi i64 [ 1, %.noexc58.i.i ], [ 2, %bb.bn ], [ 3, %bb.bp ], [ 4, %bb.bq ]
+  %.sroa.0.03.i56.i.i = phi i64 [ 4, %bb.bq ], [ 2, %bb.bn ], [ 3, %bb.bp ], [ 1, %.noexc58.i.i ]
   %i.ib = add nuw i64 %.sroa.0.03.i56.i.i, %.pre96.i.i
   store i64 %i.ib, ptr %.sroa.524.0..sroa_idx.i.i, align 8, !alias.scope !1764, !noalias !1750
   %i.ic = invoke noundef i32 @_RINvMs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters8peekableINtB6_8PeekableIBT_INtNtB8_6copied6CopiedINtNtNtBc_5slice4iter4ItercEEEE7next_ifNCINvNtNtCs8frGy5WneL6_4fish5wutil6wcstod15parse_dec_floatB17_Es4_0EB2j_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.m)
@@ -2940,7 +2940,7 @@ bb.bz:                                            ; preds = %bb.bx
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit65.i.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit65.i.i: ; preds = %bb.bz, %bb.by, %bb.bw, %.noexc64.i.i
-  %.sroa.0.03.i62.i.i = phi i64 [ 1, %.noexc64.i.i ], [ 2, %bb.bw ], [ 3, %bb.by ], [ 4, %bb.bz ]
+  %.sroa.0.03.i62.i.i = phi i64 [ 4, %bb.bz ], [ 2, %bb.bw ], [ 3, %bb.by ], [ 1, %.noexc64.i.i ]
   %i.jj = add nuw i64 %.sroa.0.03.i62.i.i, %i.id
   store i64 %i.jj, ptr %.sroa.524.0..sroa_idx.i.i, align 8, !alias.scope !1765, !noalias !1750
   br label %.peel.begin.i.i
@@ -3028,7 +3028,7 @@ bb.ch:                                            ; preds = %bb.cb
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.peel.i.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.peel.i.i: ; preds = %.noexc70.peel.i.i, %bb.cg, %bb.cf, %bb.ce
-  %.sroa.0.03.i68.peel.i.i = phi i64 [ 1, %.noexc70.peel.i.i ], [ 2, %bb.cg ], [ 3, %bb.cf ], [ 4, %bb.ce ]
+  %.sroa.0.03.i68.peel.i.i = phi i64 [ 4, %bb.ce ], [ 2, %bb.cg ], [ 3, %bb.cf ], [ 1, %.noexc70.peel.i.i ]
   %i.kq = add nuw i64 %.sroa.0.03.i68.peel.i.i, %.pre95109.i.i
   br label %bb.ci
 
@@ -3117,7 +3117,7 @@ bb.cq:                                            ; preds = %bb.co
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.i.i
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.i.i: ; preds = %bb.cq, %bb.cp, %bb.cn, %.noexc70.i.i
-  %.sroa.0.03.i68.i.i = phi i64 [ 1, %.noexc70.i.i ], [ 2, %bb.cn ], [ 3, %bb.cp ], [ 4, %bb.cq ]
+  %.sroa.0.03.i68.i.i = phi i64 [ 4, %bb.cq ], [ 2, %bb.cn ], [ 3, %bb.cp ], [ 1, %.noexc70.i.i ]
   %i.lx = add nuw i64 %.sroa.0.03.i68.i.i, %.pre95.i.i
   br label %bb.ci, !llvm.loop !1614
 
@@ -3520,7 +3520,7 @@ bb.fg:                                            ; preds = %bb.fe
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit.i.i64
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit.i.i64: ; preds = %bb.fg, %bb.ff, %bb.fd, %.noexc37.i.i133
-  %.sroa.0.03.i.i.i65 = phi i64 [ 1, %.noexc37.i.i133 ], [ 2, %bb.fd ], [ 3, %bb.ff ], [ 4, %bb.fg ]
+  %.sroa.0.03.i.i.i65 = phi i64 [ 4, %bb.fg ], [ 2, %bb.fd ], [ 3, %bb.ff ], [ 1, %.noexc37.i.i133 ]
   %i.rn = add nuw i64 %.sroa.0.03.i.i.i65, %i.qh
   store i64 %i.rn, ptr %.sroa.524.0..sroa_idx.i.i54, align 8, !alias.scope !1795, !noalias !1789
   br label %bb.fh
@@ -3653,7 +3653,7 @@ bb.fu:                                            ; preds = %bb.fs
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit44.i.i73
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit44.i.i73: ; preds = %bb.fu, %bb.ft, %bb.fr, %.noexc43.i.i75
-  %.sroa.0.03.i41.i.i74 = phi i64 [ 1, %.noexc43.i.i75 ], [ 2, %bb.fr ], [ 3, %bb.ft ], [ 4, %bb.fu ]
+  %.sroa.0.03.i41.i.i74 = phi i64 [ 4, %bb.fu ], [ 2, %bb.fr ], [ 3, %bb.ft ], [ 1, %.noexc43.i.i75 ]
   %i.tc = add nuw i64 %.sroa.0.03.i41.i.i74, %i.rw
   store i64 %i.tc, ptr %.sroa.524.0..sroa_idx.i.i54, align 8, !alias.scope !1800, !noalias !1789
   br label %bb.fm
@@ -3772,7 +3772,7 @@ bb.gg:                                            ; preds = %bb.ge
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit53.i.i83
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit53.i.i83: ; preds = %bb.gg, %bb.gf, %bb.gd, %.noexc52.i.i85
-  %.sroa.0.03.i50.i.i84 = phi i64 [ 1, %.noexc52.i.i85 ], [ 2, %bb.gd ], [ 3, %bb.gf ], [ 4, %bb.gg ]
+  %.sroa.0.03.i50.i.i84 = phi i64 [ 4, %bb.gg ], [ 2, %bb.gd ], [ 3, %bb.gf ], [ 1, %.noexc52.i.i85 ]
   %i.ut = add nuw i64 %.sroa.0.03.i50.i.i84, %i.tn
   br label %bb.fy
 
@@ -3855,7 +3855,7 @@ bb.go:                                            ; preds = %bb.gm
   br label %bb.gp
 
 bb.gp:                                            ; preds = %bb.go, %bb.gn, %bb.gl, %.noexc58.i.i130
-  %.sroa.0.03.i56.i.i92 = phi i64 [ 1, %.noexc58.i.i130 ], [ 2, %bb.gl ], [ 3, %bb.gn ], [ 4, %bb.go ]
+  %.sroa.0.03.i56.i.i92 = phi i64 [ 4, %bb.go ], [ 2, %bb.gl ], [ 3, %bb.gn ], [ 1, %.noexc58.i.i130 ]
   %i.vz = add nuw i64 %.sroa.0.03.i56.i.i92, %.pre96.i.i88
   store i64 %i.vz, ptr %.sroa.524.0..sroa_idx.i.i54, align 8, !alias.scope !1803, !noalias !1789
   %i.wa = invoke noundef i32 @_RINvMs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters8peekableINtB6_8PeekableINtNtB8_6filter6FilterIBT_INtNtB8_6copied6CopiedINtNtNtBc_5slice4iter4ItercEEENCINvNtNtCs8frGy5WneL6_4fish5wutil6wcstod18wcstod_underscoresRScE0EE7next_ifNCINvB2s_15parse_dec_floatB17_Es4_0EB2w_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.c)
@@ -3940,7 +3940,7 @@ bb.gx:                                            ; preds = %bb.gv
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit65.i.i97
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit65.i.i97: ; preds = %bb.gx, %bb.gw, %bb.gu, %.noexc64.i.i129
-  %.sroa.0.03.i62.i.i98 = phi i64 [ 1, %.noexc64.i.i129 ], [ 2, %bb.gu ], [ 3, %bb.gw ], [ 4, %bb.gx ]
+  %.sroa.0.03.i62.i.i98 = phi i64 [ 4, %bb.gx ], [ 2, %bb.gu ], [ 3, %bb.gw ], [ 1, %.noexc64.i.i129 ]
   %i.xh = add nuw i64 %.sroa.0.03.i62.i.i98, %i.wb
   store i64 %i.xh, ptr %.sroa.524.0..sroa_idx.i.i54, align 8, !alias.scope !1804, !noalias !1789
   br label %.peel.begin.i.i99
@@ -4028,7 +4028,7 @@ bb.hf:                                            ; preds = %bb.gz
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.peel.i.i104
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.peel.i.i104: ; preds = %.noexc70.peel.i.i120, %bb.he, %bb.hd, %bb.hc
-  %.sroa.0.03.i68.peel.i.i105 = phi i64 [ 1, %.noexc70.peel.i.i120 ], [ 2, %bb.he ], [ 3, %bb.hd ], [ 4, %bb.hc ]
+  %.sroa.0.03.i68.peel.i.i105 = phi i64 [ 4, %bb.hc ], [ 2, %bb.he ], [ 3, %bb.hd ], [ 1, %.noexc70.peel.i.i120 ]
   %i.yo = add nuw i64 %.sroa.0.03.i68.peel.i.i105, %.pre95108.i.i
   br label %bb.hg
 
@@ -4117,7 +4117,7 @@ bb.ho:                                            ; preds = %bb.hm
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.i.i111
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit71.i.i111: ; preds = %bb.ho, %bb.hn, %bb.hl, %.noexc70.i.i113
-  %.sroa.0.03.i68.i.i112 = phi i64 [ 1, %.noexc70.i.i113 ], [ 2, %bb.hl ], [ 3, %bb.hn ], [ 4, %bb.ho ]
+  %.sroa.0.03.i68.i.i112 = phi i64 [ 4, %bb.ho ], [ 2, %bb.hl ], [ 3, %bb.hn ], [ 1, %.noexc70.i.i113 ]
   %i.zv = add nuw i64 %.sroa.0.03.i68.i.i112, %.pre95.i.i107
   br label %bb.hg, !llvm.loop !1700
 
@@ -4520,7 +4520,7 @@ bb.d:                                             ; preds = %_RNvXs2K_NtNtCs3oUP
 
 bb.e:                                             ; preds = %bb.c, %bb.b
   %.sroa.2.3.ph = phi ptr [ %.sroa.2.1, %bb.c ], [ %i.a, %bb.b ] ; 3 uses
-  %spec.select.i.ph = phi i32 [ %i.t, %bb.c ], [ %i.j, %bb.b ] ; 80 uses
+  %spec.select.i.ph = phi i32 [ %i.t, %bb.c ], [ %i.j, %bb.b ] ; 81 uses
   %.not.i.i = icmp sgt i16 %.sroa.6.021, -1
   br i1 %.not.i.i, label %bb.m, label %bb.f
 
@@ -4554,7 +4554,7 @@ bb.k:                                             ; preds = %bb.f
 bb.l:                                             ; preds = %bb.f
   br label %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.i.i
 
-_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.i.i: ; preds = %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f
+_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.i.i: ; preds = %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l
   %.sroa.01.0.i.i.i = phi i64 [ 6, %bb.l ], [ 1, %bb.g ], [ 2, %bb.h ], [ 3, %bb.i ], [ 4, %bb.j ], [ 5, %bb.k ], [ 0, %bb.f ]
   %i.ai = lshr i32 %spec.select.i.ph, 3
   %i.aj = and i32 %i.ai, 127
@@ -4568,12 +4568,12 @@ _RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.i
   %i.ar = trunc i8 %i.aq to i1
   br i1 %i.ar, label %bb.n, label %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.thread.i.i
 
-bb.m:                                             ; preds = %bb.o, %bb.e
+bb.m:                                             ; preds = %bb.e, %bb.o
   %.sroa.0.0.i.i = phi i16 [ %i.aw, %bb.o ], [ %.sroa.6.021, %bb.e ] ; 13 uses
   %i.as = icmp samesign ult i32 %spec.select.i.ph, 161
   br i1 %i.as, label %bb.r, label %bb.q
 
-_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.thread.i.i: ; preds = %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.i.i, %bb.f
+_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.thread.i.i: ; preds = %bb.f, %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables29starts_emoji_presentation_seq.exit.i.i
   %i.at = and i16 %.sroa.6.021, 8192
   %.not81.i.i = icmp eq i16 %i.at, 0
   br i1 %.not81.i.i, label %bb.p, label %bb.o
@@ -4603,8 +4603,8 @@ bb.r:                                             ; preds = %bb.m
     i8 13, label %bb.co
   ]
 
-.thread121.i.i:                                   ; preds = %bb.ci, %bb.cm, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %.thread137.i.i, %bb.cb, %bb.bn, %bb.ax, %bb.ax, %bb.ax, %bb.au, %bb.at, %bb.as, %bb.ar, %bb.q, %bb.p
-  %spec.select.i17 = phi i32 [ %spec.select.i.ph, %bb.cm ], [ %spec.select.i.ph, %bb.ci ], [ %spec.select.i.ph, %bb.ch ], [ 127988, %bb.cg ], [ %spec.select.i.ph, %bb.cf ], [ %spec.select.i.ph, %bb.ce ], [ %spec.select.i.ph, %bb.cd ], [ %spec.select.i.ph, %.thread137.i.i ], [ %spec.select.i.ph, %bb.cb ], [ %spec.select.i.ph, %bb.bn ], [ 11647, %bb.ax ], [ 11647, %bb.ax ], [ 11647, %bb.ax ], [ %spec.select.i.ph, %bb.au ], [ %spec.select.i.ph, %bb.at ], [ %spec.select.i.ph, %bb.as ], [ %spec.select.i.ph, %bb.ar ], [ %spec.select.i.ph, %bb.q ], [ %spec.select.i.ph, %bb.p ]
+.thread121.i.i:                                   ; preds = %bb.ci, %bb.ax, %bb.ax, %bb.ax, %bb.ar, %bb.as, %bb.at, %bb.au, %bb.ce, %bb.cb, %bb.cd, %bb.p, %bb.ch, %bb.cg, %bb.cf, %bb.bn, %bb.cm, %.thread137.i.i, %bb.q
+  %spec.select.i17 = phi i32 [ 11647, %bb.ax ], [ 11647, %bb.ax ], [ 11647, %bb.ax ], [ %spec.select.i.ph, %bb.ar ], [ %spec.select.i.ph, %bb.as ], [ %spec.select.i.ph, %bb.at ], [ %spec.select.i.ph, %bb.au ], [ %spec.select.i.ph, %bb.ce ], [ %spec.select.i.ph, %bb.cb ], [ %spec.select.i.ph, %bb.cd ], [ %spec.select.i.ph, %bb.p ], [ %spec.select.i28, %bb.ch ], [ 127988, %bb.cg ], [ %spec.select.i.ph, %bb.cf ], [ %spec.select.i.ph, %bb.bn ], [ %spec.select.i.ph, %bb.cm ], [ %spec.select.i.ph, %bb.ci ], [ %spec.select.i.ph, %.thread137.i.i ], [ %spec.select.i.ph, %bb.q ]
   %i.ay = tail call fastcc { i8, i16 } @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables12lookup_width(i32 noundef range(i32 0, 1114112) %spec.select.i17) #35 ; 2 uses
   %i.az = extractvalue { i8, i16 } %i.ay, 0
   %i.ba = extractvalue { i8, i16 } %i.ay, 1
@@ -4691,7 +4691,7 @@ bb.ag:                                            ; preds = %bb.y
   %i.bj = trunc i32 %spec.select.i.ph to i8
   br label %._crit_edge.i.i.i.i
 
-bb.ah:                                            ; preds = %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ab, %bb.aa, %bb.z, %bb.y
+bb.ah:                                            ; preds = %bb.y, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ab, %bb.aa, %bb.z
   %.sroa.11.0.i.i.i = phi i64 [ 10, %bb.ag ], [ 4, %bb.af ], [ 15, %bb.z ], [ 10, %bb.aa ], [ 3, %bb.ab ], [ 4, %bb.y ], [ 13, %bb.ad ], [ 22, %bb.ae ] ; 2 uses
   %.sroa.01.0.i99.i.i = phi ptr [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_9, %bb.ag ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_8, %bb.af ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_2, %bb.z ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_3, %bb.aa ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_4, %bb.ab ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_0, %bb.y ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_6, %bb.ad ], [ @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables24TEXT_PRESENTATION_LEAF_7, %bb.ae ] ; 2 uses
   %i.bk = trunc i32 %spec.select.i.ph to i8       ; 2 uses
@@ -4710,7 +4710,7 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af, %bb.
   %i.bp = select i1 %.not, i1 true, i1 %i.bo
   br i1 %i.bp, label %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables44starts_non_ideographic_text_presentation_seq.exit.thread.i.i, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit
 
-.lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i, %bb.ah
+.lr.ph.i.i.i.i:                                   ; preds = %bb.ah, %.lr.ph.i.i.i.i
   %.sroa.01.020.i.i.i.i = phi i64 [ %i.bw, %.lr.ph.i.i.i.i ], [ %.sroa.11.0.i.i.i, %bb.ah ] ; 2 uses
   %.sroa.05.019.i.i.i.i = phi i64 [ %i.bv, %.lr.ph.i.i.i.i ], [ 0, %bb.ah ] ; 2 uses
   %i.bq = lshr i64 %.sroa.01.020.i.i.i.i, 1       ; 2 uses
@@ -4738,7 +4738,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.bz = and i16 %.sroa.0.0.i.i, 15871
   br label %bb.ak
 
-bb.ak:                                            ; preds = %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables44starts_non_ideographic_text_presentation_seq.exit.thread.i.i, %bb.aj, %bb.x
+bb.ak:                                            ; preds = %bb.aj, %bb.x, %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables44starts_non_ideographic_text_presentation_seq.exit.thread.i.i
   %.sroa.0.1.i.i = phi i16 [ %i.cb, %_RNvNtCsfc8f8SDE2Co_13unicode_width6tables44starts_non_ideographic_text_presentation_seq.exit.thread.i.i ], [ %i.bz, %bb.aj ], [ %.sroa.0.0.i.i, %bb.x ] ; 17 uses
   %i.ca = and i16 %.sroa.0.1.i.i, 2048
   %.not87.i.i = icmp eq i16 %i.ca, 0
@@ -4846,7 +4846,7 @@ bb.ay:                                            ; preds = %bb.ap
     i16 2, label %bb.bb
   ]
 
-.thread105.i.i:                                   ; preds = %bb.ay, %bb.au, %bb.at, %bb.as, %bb.ar
+.thread105.i.i:                                   ; preds = %bb.ar, %bb.as, %bb.at, %bb.au, %bb.ay
   %i.ck = icmp samesign ugt i32 %spec.select.i.ph, 127461
   %i.cl = zext i1 %i.ck to i8                     ; 4 uses
   %i.cm = add nsw i32 %spec.select.i.ph, -127462
@@ -4865,7 +4865,7 @@ bb.ba:                                            ; preds = %bb.bg, %bb.bf, %bb.
   %or.cond89.i.i = icmp ult i32 %i.cq, 26
   br i1 %or.cond89.i.i, label %bb.bh, label %.thread112.i.i
 
-bb.bb:                                            ; preds = %bb.ay, %bb.ax
+bb.bb:                                            ; preds = %bb.ax, %bb.ay
   %i.cr = tail call fastcc noundef zeroext i1 @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables22is_emoji_modifier_base(i32 noundef range(i32 0, 1114112) %spec.select.i.ph) #35
   br i1 %i.cr, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit, label %bb.bj
 
@@ -4893,12 +4893,12 @@ bb.bg:                                            ; preds = %bb.bd
   %or.cond4.i.i = or i1 %i.cx, %i.cy
   br i1 %or.cond4.i.i, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit, label %bb.ba
 
-.thread112.i.i:                                   ; preds = %bb.bd, %bb.bc, %bb.ba
+.thread112.i.i:                                   ; preds = %bb.bc, %bb.bd, %bb.ba
   %i.cz = phi i8 [ %i.cp, %bb.ba ], [ 0, %bb.bc ], [ 0, %bb.bd ] ; 2 uses
   %cond1.i.i = icmp eq i32 %spec.select.i.ph, 8205
   br i1 %cond1.i.i, label %bb.bi, label %.thread114.i.i
 
-bb.bh:                                            ; preds = %bb.ba, %.thread105.i.i
+bb.bh:                                            ; preds = %.thread105.i.i, %bb.ba
   %.sroa.059.0.i.i = phi i8 [ %i.cl, %.thread105.i.i ], [ %i.cp, %bb.ba ] ; 2 uses
   switch i16 %.sroa.0.1.i.i, label %.thread114.i.i [
     i16 3, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit
@@ -4906,12 +4906,12 @@ bb.bh:                                            ; preds = %bb.ba, %.thread105.
     i16 4102, label %bb.bm
   ]
 
-.thread118.i.i:                                   ; preds = %bb.bk, %bb.ax
+.thread118.i.i:                                   ; preds = %bb.ax, %bb.bk
   %.sroa.059.1.i.i = phi i8 [ %i.cl, %bb.bk ], [ 0, %bb.ax ] ; 2 uses
   %cond125.i.i = icmp eq i16 %.sroa.0.1.i.i, 4102
   br i1 %cond125.i.i, label %bb.bm, label %.thread114.i.i
 
-bb.bi:                                            ; preds = %bb.bk, %.thread112.i.i
+bb.bi:                                            ; preds = %.thread112.i.i, %bb.bk
   %.sroa.059.2.i.i = phi i8 [ %i.cl, %bb.bk ], [ %i.cz, %.thread112.i.i ] ; 2 uses
   switch i16 %.sroa.0.1.i.i, label %.thread114.i.i [
     i16 5, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit
@@ -4938,14 +4938,14 @@ bb.bl:                                            ; preds = %bb.bk
   %cond126.i.i = icmp eq i16 %.sroa.0.1.i.i, 4102
   br i1 %cond126.i.i, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit, label %.thread114.i.i
 
-.thread114.i.i:                                   ; preds = %bb.bl, %bb.bj, %bb.bi, %.thread118.i.i, %bb.bh, %.thread112.i.i
+.thread114.i.i:                                   ; preds = %.thread112.i.i, %bb.bl, %.thread118.i.i, %bb.bj, %bb.bi, %bb.bh
   %.sroa.059.3.i.i = phi i8 [ %.sroa.059.0.i.i, %bb.bh ], [ %i.db, %bb.bj ], [ %i.cl, %bb.bl ], [ %.sroa.059.1.i.i, %.thread118.i.i ], [ %.sroa.059.2.i.i, %bb.bi ], [ %i.cz, %.thread112.i.i ]
   %i.dc = trunc nuw i8 %.sroa.059.3.i.i to i1
   %i.dd = icmp samesign ult i32 %spec.select.i.ph, 127488
   %or.cond10.i.i = and i1 %i.dd, %i.dc
   br i1 %or.cond10.i.i, label %bb.bn, label %.thread114.thread.i.i
 
-bb.bm:                                            ; preds = %bb.bi, %.thread118.i.i, %bb.bh
+bb.bm:                                            ; preds = %bb.bh, %bb.bi, %.thread118.i.i
   %.sroa.059.6.i.i = phi i8 [ %.sroa.059.0.i.i, %bb.bh ], [ %.sroa.059.1.i.i, %.thread118.i.i ], [ %.sroa.059.2.i.i, %bb.bi ]
   %i.de = trunc nuw i8 %.sroa.059.6.i.i to i1
   %i.df = icmp samesign ult i32 %spec.select.i.ph, 127488
@@ -4978,7 +4978,7 @@ bb.bo:                                            ; preds = %bb.bv, %.thread114.
   %or.cond98.i.i = icmp ult i32 %i.dg, 10
   br i1 %or.cond98.i.i, label %bb.cf, label %bb.bx
 
-.thread119.i.i:                                   ; preds = %.thread114.thread.i.i, %bb.bm
+.thread119.i.i:                                   ; preds = %bb.bm, %.thread114.thread.i.i
   %i.dh = add nsw i32 %spec.select.i.ph, -127995
   %or.cond12.i.i = icmp ult i32 %i.dh, 5
   br i1 %or.cond12.i.i, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit, label %bb.bv
@@ -5088,13 +5088,14 @@ bb.cg:                                            ; preds = %bb.bx
     i16 4102, label %bb.ch
   ]
 
-bb.ch:                                            ; preds = %bb.cg, %bb.cf, %.thread137.i.i, %bb.bn
-  %i.dy = tail call fastcc { i8, i16 } @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables12lookup_width(i32 noundef range(i32 0, 1114112) %spec.select.i.ph) #35
+bb.ch:                                            ; preds = %bb.cg, %bb.cf, %bb.bn, %.thread137.i.i
+  %spec.select.i28 = phi i32 [ 127988, %bb.cg ], [ %spec.select.i.ph, %bb.cf ], [ %spec.select.i.ph, %bb.bn ], [ %spec.select.i.ph, %.thread137.i.i ] ; 2 uses
+  %i.dy = tail call fastcc { i8, i16 } @_RNvNtCsfc8f8SDE2Co_13unicode_width6tables12lookup_width(i32 noundef range(i32 0, 1114112) %spec.select.i28) #35
   %i.dz = extractvalue { i8, i16 } %i.dy, 1
   %i.ea = icmp eq i16 %i.dz, 5
   br i1 %i.ea, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit, label %.thread121.i.i
 
-bb.ci:                                            ; preds = %bb.cf, %.thread137.i.i, %bb.bn
+bb.ci:                                            ; preds = %bb.cf, %bb.bn, %.thread137.i.i
   %switch.tableidx2 = add i32 %spec.select.i.ph, -93539 ; 4 uses
   %i.eb = icmp ult i32 %switch.tableidx2, 7
   %switch.maskindex6 = trunc i32 %switch.tableidx2 to i8
@@ -5112,7 +5113,7 @@ bb.ck:                                            ; preds = %bb.cf
 bb.cl:                                            ; preds = %bb.bn
   br label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit
 
-bb.cm:                                            ; preds = %.thread137.i.i, %bb.bn
+bb.cm:                                            ; preds = %bb.bn, %.thread137.i.i
   %i.ec = icmp eq i32 %spec.select.i.ph, 93539
   br i1 %i.ec, label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit, label %.thread121.i.i
 
@@ -5139,7 +5140,7 @@ switch.lookup5:                                   ; preds = %bb.ci
   %switch.masked = trunc i56 %switch.downshift to i8
   br label %_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit
 
-_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit: ; preds = %bb.ai, %switch.lookup5, %bb.al, %bb.al, %bb.ao, %bb.n, %bb.r, %.thread121.i.i, %bb.t, %bb.u, %bb.v, %._crit_edge.i.i.i.i, %bb.an, %bb.aq, %bb.aq, %bb.aq, %bb.aq, %bb.ar, %bb.as, %bb.at, %bb.au, %bb.av, %bb.aw, %bb.ax, %bb.ax, %bb.az, %bb.bb, %bb.be, %bb.bf, %bb.bg, %bb.bh, %bb.bh, %bb.bi, %bb.bi, %bb.bi, %bb.bi, %bb.bi, %bb.bj, %bb.bl, %bb.bm, %bb.bn, %bb.bn, %.thread119.i.i, %bb.bp, %bb.bq, %bb.br, %bb.bs, %bb.bt, %bb.bu, %bb.bv, %bb.bw, %bb.by, %bb.bz, %bb.ca, %bb.cb, %bb.cc, %bb.cd, %bb.ce, %bb.cf, %bb.cf, %bb.cf, %bb.cf, %bb.cf, %bb.cg, %bb.cg, %bb.cg, %bb.cg, %bb.cg, %bb.ch, %bb.cj, %bb.ck, %bb.cl, %bb.cm, %bb.cn, %bb.co, %bb.cp
+_RNCNvNtCsfc8f8SDE2Co_13unicode_width6tables9str_width0Cs8frGy5WneL6_4fish.exit: ; preds = %bb.ai, %switch.lookup5, %bb.al, %bb.al, %bb.ao, %bb.ce, %bb.bj, %bb.bl, %._crit_edge.i.i.i.i, %bb.co, %.thread121.i.i, %bb.cn, %bb.cp, %bb.r, %bb.cm, %bb.ch, %bb.bn, %bb.bn, %bb.bu, %bb.cc, %bb.bt, %bb.cb, %bb.cd, %bb.cg, %bb.cg, %bb.cg, %bb.cg, %bb.cg, %bb.ca, %bb.bs, %bb.bz, %bb.br, %bb.by, %bb.bq, %bb.cf, %bb.cf, %bb.cf, %bb.cf, %bb.cf, %bb.bw, %bb.bp, %bb.bv, %.thread119.i.i, %bb.bm, %bb.bh, %bb.bh, %bb.bi, %bb.bi, %bb.bi, %bb.bi, %bb.bi, %bb.bb, %bb.be, %bb.az, %bb.bg, %bb.bf, %bb.au, %bb.at, %bb.as, %bb.ar, %bb.aw, %bb.aq, %bb.aq, %bb.aq, %bb.aq, %bb.av, %bb.t, %bb.u, %bb.v, %bb.cj, %bb.ck, %bb.cl, %bb.an, %bb.n, %bb.ax, %bb.ax
   %.sroa.51.1.i.i = phi i16 [ 5, %bb.n ], [ 0, %bb.cm ], [ 5, %bb.cd ], [ %i.cc, %bb.an ], [ 0, %bb.cp ], [ 30, %bb.bu ], [ 11, %bb.cl ], [ 10, %bb.bn ], [ 5, %bb.ch ], [ %i.ba, %.thread121.i.i ], [ 10, %bb.bn ], [ %switch.ext, %switch.lookup5 ], [ 1, %bb.cn ], [ 25, %bb.bp ], [ 18, %bb.cj ], [ 19, %bb.ck ], [ 28, %bb.bs ], [ 9, %bb.bm ], [ 2, %.thread119.i.i ], [ 16, %bb.bv ], [ 17, %bb.by ], [ 26, %bb.bq ], [ 27, %bb.br ], [ 5, %bb.cb ], [ 29, %bb.bt ], [ 4103, %bb.bl ], [ 4, %bb.bh ], [ %.sroa.052.0.i.i, %bb.v ], [ 0, %._crit_edge.i.i.i.i ], [ 5, %bb.bb ], [ 4102, %bb.bj ], [ 0, %bb.au ], [ 0, %bb.be ], [ 0, %bb.bf ], [ 0, %bb.bg ], [ 15364, %bb.ax ], [ 0, %bb.az ], [ %.sroa.0.1.i.i, %bb.al ], [ 0, %bb.aq ], [ 12543, %bb.aw ], [ 0, %bb.ar ], [ 0, %bb.as ], [ 15362, %bb.at ], [ %.sroa.051.0.i.i, %bb.u ], [ %.sroa.050.0.i.i, %bb.t ], [ %.sroa.0.1.i.i, %bb.al ], [ %.sroa.0.1.i.i, %bb.ao ], [ 0, %bb.r ], [ 0, %bb.av ], [ 0, %bb.aq ], [ 0, %bb.aq ], [ 0, %bb.aq ], [ 15364, %bb.ax ], [ 0, %bb.co ], [ 4102, %bb.bi ], [ 4102, %bb.bi ], [ 4102, %bb.bi ], [ 4102, %bb.bi ], [ 4102, %bb.bi ], [ 4, %bb.bh ], [ 17, %bb.bw ], [ 17, %bb.cf ], [ 17, %bb.cf ], [ 17, %bb.cf ], [ 17, %bb.cf ], [ 17, %bb.cf ], [ 17, %bb.cc ], [ 17, %bb.ca ], [ 17, %bb.bz ], [ 5, %bb.cg ], [ 5, %bb.cg ], [ 5, %bb.cg ], [ 5, %bb.cg ], [ 5, %bb.cg ], [ 5, %bb.ce ], [ 0, %bb.ai ]
   %.sroa.046.1.i.i = phi i8 [ %..i.i, %bb.n ], [ 0, %bb.cm ], [ 0, %bb.cd ], [ 0, %bb.an ], [ 1, %bb.cp ], [ 0, %bb.bu ], [ 3, %bb.cl ], [ -1, %bb.bn ], [ 0, %bb.ch ], [ %i.az, %.thread121.i.i ], [ -1, %bb.bn ], [ %switch.masked, %switch.lookup5 ], [ 1, %bb.cn ], [ 0, %bb.bp ], [ 0, %bb.cj ], [ 0, %bb.ck ], [ 0, %bb.bs ], [ 1, %bb.bm ], [ 0, %.thread119.i.i ], [ 0, %bb.bv ], [ 0, %bb.by ], [ 0, %bb.bq ], [ 0, %bb.br ], [ 0, %bb.cb ], [ 0, %bb.bt ], [ 0, %bb.bl ], [ 1, %bb.bh ], [ 0, %bb.v ], [ 1, %._crit_edge.i.i.i.i ], [ 0, %bb.bb ], [ 0, %bb.bj ], [ 0, %bb.au ], [ 0, %bb.be ], [ 0, %bb.bf ], [ -1, %bb.bg ], [ 1, %bb.ax ], [ 0, %bb.az ], [ 0, %bb.al ], [ 0, %bb.aq ], [ 0, %bb.aw ], [ 0, %bb.ar ], [ -1, %bb.as ], [ 0, %bb.at ], [ 0, %bb.u ], [ 0, %bb.t ], [ 0, %bb.al ], [ 0, %bb.ao ], [ 1, %bb.r ], [ 0, %bb.av ], [ 0, %bb.aq ], [ 0, %bb.aq ], [ 0, %bb.aq ], [ 1, %bb.ax ], [ %spec.select.i.i, %bb.co ], [ 0, %bb.bi ], [ 0, %bb.bi ], [ 0, %bb.bi ], [ 0, %bb.bi ], [ 0, %bb.bi ], [ 1, %bb.bh ], [ 0, %bb.bw ], [ 0, %bb.cf ], [ 0, %bb.cf ], [ 0, %bb.cf ], [ 0, %bb.cf ], [ 0, %bb.cf ], [ 0, %bb.cc ], [ 0, %bb.ca ], [ 0, %bb.bz ], [ 0, %bb.cg ], [ 0, %bb.cg ], [ 0, %bb.cg ], [ 0, %bb.cg ], [ 0, %bb.cg ], [ 0, %bb.ce ], [ 2, %bb.ai ]
   %i.eg = sext i8 %.sroa.046.1.i.i to i64
@@ -5542,7 +5543,7 @@ bb.e:                                             ; preds = %bb.d
   tail call void @_RNvNvNtNtNtCs3oUPovFnLWP_4core2io5error12os_functions13set_functions19set_functions_inner(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @108)
   br label %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error32from_raw_os_error_with_functions.exit
 
-_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error32from_raw_os_error_with_functions.exit: ; preds = %bb.d, %bb.e
+_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error32from_raw_os_error_with_functions.exit: ; preds = %bb.e, %bb.d
   %i.r = sext i32 %i.p to i64
   %i.s = shl nsw i64 %i.r, 32
   %i.t = or disjoint i64 %i.s, 2
@@ -5945,7 +5946,7 @@ bb.f:                                             ; preds = %bb.e
   %i.j = tail call noundef zeroext i1 @_RNvNtNtNtCs3oUPovFnLWP_4core7unicode12unicode_data1n11lookup_slow(i32 noundef range(i32 0, 1114112) %0) #32
   br label %_RNvMNtNtCs3oUPovFnLWP_4core4char7methodsc15is_alphanumeric.exit
 
-_RNvMNtNtCs3oUPovFnLWP_4core4char7methodsc15is_alphanumeric.exit: ; preds = %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
+_RNvMNtNtCs3oUPovFnLWP_4core4char7methodsc15is_alphanumeric.exit: ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %bb.f, %bb.a
   %.sroa.0.0 = phi i1 [ false, %bb.a ], [ true, %bb.d ], [ true, %bb.b ], [ false, %bb.c ], [ %i.j, %bb.f ], [ false, %bb.e ]
   ret i1 %.sroa.0.0
 }
@@ -6348,7 +6349,7 @@ bb.g:                                             ; preds = %bb.e
   br label %_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit
 
 _RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String4push.exit: ; preds = %bb.c, %bb.d, %bb.f, %bb.g
-  %.sroa.0.03.i = phi i64 [ 1, %bb.c ], [ 2, %bb.d ], [ 3, %bb.f ], [ 4, %bb.g ]
+  %.sroa.0.03.i = phi i64 [ 4, %bb.g ], [ 2, %bb.d ], [ 3, %bb.f ], [ 1, %bb.c ]
   %i.aj = add nuw i64 %.sroa.0.03.i, %i.b
   store i64 %i.aj, ptr %i.a, align 8, !alias.scope !3717
   ret i1 false

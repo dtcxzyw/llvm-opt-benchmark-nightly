@@ -180,7 +180,7 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.0.0.copyload.i40.pre.i = load i64, ptr %i.s, align 8, !tbaa !11
   br label %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit.i
 
-_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit.i: ; preds = %bb.c, %bb.b, %bb.a
+_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit.i: ; preds = %bb.a, %bb.b, %bb.c
   %.sroa.0.0.copyload.i40.i = phi i64 [ %.sroa.0.0.copyload.i40.pre.i, %bb.c ], [ %.sroa.0.0.copyload.i.i.a, %bb.a ], [ %.sroa.0.0.copyload.i.i.a, %bb.b ]
   %i.ag = phi ptr [ %.pre91.i, %bb.c ], [ %i.p, %bb.a ], [ %i.p, %bb.b ]
   %.1.i.i = phi ptr [ %i.af, %bb.c ], [ %i.v, %bb.a ], [ null, %bb.b ]
@@ -267,7 +267,7 @@ bb.e:                                             ; preds = %_ZNK5clang4Type5get
   store i32 %i.bt, ptr %i.at, align 8, !tbaa !607
   br label %_ZN5clang7CodeGen11CallArgList3addENS0_6RValueENS_8QualTypeE.exit.i
 
-_ZN5clang7CodeGen11CallArgList3addENS0_6RValueENS_8QualTypeE.exit.i: ; preds = %bb.e, %bb.d
+_ZN5clang7CodeGen11CallArgList3addENS0_6RValueENS_8QualTypeE.exit.i: ; preds = %bb.d, %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #14
   %i.bu = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 4 uses
   %i.bv = load ptr, ptr %i.bu, align 8, !tbaa !609
@@ -285,26 +285,37 @@ bb.f:                                             ; preds = %_ZN5clang7CodeGen11
   %i.cc = call noundef ptr @_ZNK5clang4Type27getUnqualifiedDesugaredTypeEv(ptr noundef nonnull align 16 dereferenceable(24) %i.bz) #14
   br label %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i
 
-_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i: ; preds = %bb.f, %_ZN5clang7CodeGen11CallArgList3addENS0_6RValueENS_8QualTypeE.exit.i
+_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i: ; preds = %_ZN5clang7CodeGen11CallArgList3addENS0_6RValueENS_8QualTypeE.exit.i, %bb.f
   %.1.i46.i = phi ptr [ %i.cc, %bb.f ], [ %i.bz, %_ZN5clang7CodeGen11CallArgList3addENS0_6RValueENS_8QualTypeE.exit.i ]
   %i.cd = getelementptr inbounds nuw i8, ptr %.1.i46.i, i64 32
   %.sroa.0.0.copyload.i47.i = load i64, ptr %i.cd, align 16, !tbaa !11
   %i.ce = and i64 %.sroa.0.0.copyload.i47.i, -16
   %i.cf = inttoptr i64 %i.ce to ptr
-  %i.cg = load ptr, ptr %i.cf, align 16, !tbaa !1007 ; 3 uses
+  %i.cg = load ptr, ptr %i.cf, align 16, !tbaa !1007 ; 4 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 16
   %i.ci = load i8, ptr %i.ch, align 16
   %.not.i49.i = icmp eq i8 %i.ci, 24
-  br i1 %.not.i49.i, label %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit52.i, label %bb.g
+  br i1 %.not.i49.i, label %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit52.i, label %28
 
-bb.g:                                             ; preds = %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i
+28:                                               ; preds = %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i
+  %29 = getelementptr inbounds nuw i8, ptr %i.cg, i64 8
+  %.sroa.0.0.copyload.i.i50 = load i64, ptr %29, align 8, !tbaa !11
+  %30 = and i64 %.sroa.0.0.copyload.i.i50, -16
+  %31 = inttoptr i64 %30 to ptr
+  %32 = load ptr, ptr %31, align 16, !tbaa !1007
+  %33 = getelementptr inbounds nuw i8, ptr %32, i64 16
+  %34 = load i8, ptr %33, align 16
+  %35 = icmp eq i8 %34, 24
+  br i1 %35, label %bb.g, label %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit52.i
+
+bb.g:                                             ; preds = %28
   %i.cj = call noundef ptr @_ZNK5clang4Type27getUnqualifiedDesugaredTypeEv(ptr noundef nonnull align 16 dereferenceable(24) %i.cg) #14
   br label %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit52.i
 
-_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit52.i: ; preds = %bb.g, %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i
-  %.1.i51.i = phi ptr [ %i.cj, %bb.g ], [ %i.cg, %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i ] ; 2 uses
-  %i.ck = getelementptr inbounds nuw i8, ptr %.1.i51.i, i64 48 ; 2 uses
-  %i.cl = getelementptr inbounds nuw i8, ptr %.1.i51.i, i64 16
+_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit52.i: ; preds = %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i, %28, %bb.g
+  %.1.i51 = phi ptr [ %i.cj, %bb.g ], [ %i.cg, %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit.i ], [ null, %28 ] ; 2 uses
+  %i.ck = getelementptr inbounds nuw i8, ptr %.1.i51, i64 48 ; 2 uses
+  %i.cl = getelementptr inbounds nuw i8, ptr %.1.i51, i64 16
   %i.cm = load i64, ptr %i.cl, align 16
   %i.cn = lshr i64 %i.cm, 45
   %.idx.i = and i64 %i.cn, 524280                 ; 2 uses
@@ -397,7 +408,7 @@ bb.l:                                             ; preds = %_ZN4llvm11SmallVect
   call void @free(ptr noundef %i.dq) #14
   br label %_ZL15emitGetParamBufRN5clang7CodeGen15CodeGenFunctionEPKNS_18CUDAKernelCallExprE.exit
 
-bb.m:                                             ; preds = %bb.m, %.lr.ph.i
+bb.m:                                             ; preds = %.lr.ph.i, %bb.m
   %.089.i = phi ptr [ %i.ck, %.lr.ph.i ], [ %i.ee, %bb.m ] ; 2 uses
   %.sroa.063.088.i = phi i64 [ 0, %.lr.ph.i ], [ %i.ed, %bb.m ] ; 2 uses
   %.sroa.04.0.copyload.i = load i64, ptr %.089.i, align 8, !tbaa !11
@@ -420,7 +431,7 @@ bb.m:                                             ; preds = %bb.m, %.lr.ph.i
   %.not.i = icmp eq ptr %i.ee, %i.co
   br i1 %.not.i, label %._crit_edge.i, label %bb.m
 
-_ZL15emitGetParamBufRN5clang7CodeGen15CodeGenFunctionEPKNS_18CUDAKernelCallExprE.exit: ; preds = %_ZN4llvm11SmallVectorIN5clang7CodeGen11CallArgList9WritebackELj1EED2Ev.exit.i.i, %bb.l
+_ZL15emitGetParamBufRN5clang7CodeGen15CodeGenFunctionEPKNS_18CUDAKernelCallExprE.exit: ; preds = %bb.l, %_ZN4llvm11SmallVectorIN5clang7CodeGen11CallArgList9WritebackELj1EED2Ev.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #14
   %i.ef = getelementptr inbounds nuw i8, ptr %2, i64 280 ; 3 uses
@@ -608,7 +619,7 @@ bb.s:                                             ; preds = %._crit_edge
   %.pre146 = load ptr, ptr %i.hp, align 8, !tbaa !609
   br label %_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit71
 
-_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit71: ; preds = %._crit_edge, %bb.s
+_ZNK5clang4Type5getAsINS_11PointerTypeEEEPKT_v.exit71: ; preds = %bb.s, %._crit_edge
   %i.hy = phi ptr [ %.pre146, %bb.s ], [ %i.hq, %._crit_edge ]
   %.1.i70 = phi ptr [ %i.hx, %bb.s ], [ %i.hu, %._crit_edge ]
   %i.hz = getelementptr inbounds nuw i8, ptr %.1.i70, i64 32
@@ -688,7 +699,7 @@ bb.v:                                             ; preds = %_ZNK5clang4Type5get
   %spec.select.i.i.i.i81 = select i1 %i.jq, ptr %i.jl, ptr null
   br label %_ZNK5clang8CallExpr15getDirectCalleeEv.exit83
 
-_ZNK5clang8CallExpr15getDirectCalleeEv.exit83:    ; preds = %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit77, %bb.v
+_ZNK5clang8CallExpr15getDirectCalleeEv.exit83:    ; preds = %bb.v, %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit77
   %.0.i.i.i82 = phi ptr [ %spec.select.i.i.i.i81, %bb.v ], [ null, %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit77 ]
   call void @_ZN5clang7CodeGen15CodeGenFunction12EmitCallArgsERNS0_11CallArgListENS1_16PrototypeWrapperEN4llvm14iterator_rangeINS_4Stmt12CastIteratorINS_4ExprEKPKS9_KPKS7_EEEENS1_14AbstractCalleeEjNS1_15EvaluationOrderE(ptr noundef nonnull align 8 dereferenceable(6288) %2, ptr noundef nonnull align 8 dereferenceable(1560) %26, i64 %i.iz, ptr nonnull %i.jf, ptr nonnull %i.jj, ptr %.0.i.i.i82, i32 noundef 0, i32 noundef 0) #14
   %i.jr = load i64, ptr %19, align 8, !tbaa !1028
@@ -752,7 +763,7 @@ bb.x:                                             ; preds = %bb.w
   %i.kr = call noundef ptr @_ZNK5clang4Type27getUnqualifiedDesugaredTypeEv(ptr noundef nonnull align 16 dereferenceable(24) %i.kh) #14
   br label %_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit90
 
-_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit90: ; preds = %_ZNK5clang8CallExpr15getDirectCalleeEv.exit83, %bb.w, %bb.x
+_ZNK5clang4Type5getAsINS_17FunctionProtoTypeEEEPKT_v.exit90: ; preds = %bb.x, %bb.w, %_ZNK5clang8CallExpr15getDirectCalleeEv.exit83
   %.1.i89 = phi ptr [ %i.kr, %bb.x ], [ %i.kh, %_ZNK5clang8CallExpr15getDirectCalleeEv.exit83 ], [ null, %bb.w ]
   %i.ks = call noundef nonnull align 8 dereferenceable(40) ptr @_ZN5clang7CodeGen12CodeGenTypes23arrangeFreeFunctionCallERKNS0_11CallArgListEPKNS_12FunctionTypeEb(ptr noundef nonnull align 8 dereferenceable(232) %i.kg, ptr noundef nonnull align 8 dereferenceable(1560) %26, ptr noundef %.1.i89, i1 noundef zeroext false) #14
   %i.kt = call i32 @_ZNK5clang4Expr10getExprLocEv(ptr noundef nonnull align 8 dereferenceable(16) %3) #16
@@ -1155,7 +1166,7 @@ bb.d:                                             ; preds = %.lr.ph.i.i
   %i.u = tail call noundef ptr @_ZN4llvm10VectorType3getEPNS_4TypeENS_12ElementCountE(ptr noundef nonnull %i.e, i64 %.sroa.0.0.insert.insert.i.i.i.i) #14
   br label %_ZN4llvm17GetElementPtrInstC2EPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EENS_4User9AllocInfoERKNS_5TwineENS_14InsertPositionE.exit
 
-_ZN4llvm17GetElementPtrInstC2EPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EENS_4User9AllocInfoERKNS_5TwineENS_14InsertPositionE.exit: ; preds = %bb.c, %bb.a, %bb.b, %bb.d
+_ZN4llvm17GetElementPtrInstC2EPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EENS_4User9AllocInfoERKNS_5TwineENS_14InsertPositionE.exit: ; preds = %bb.c, %bb.b, %bb.d, %bb.a
   %.3.i.i = phi ptr [ %i.e, %bb.a ], [ %i.u, %bb.d ], [ %i.e, %bb.b ], [ %i.e, %bb.c ]
   %i.v = and i32 %i.b, 268435455
   tail call void @_ZN4llvm11InstructionC2EPNS_4TypeEjNS_4User9AllocInfoENS_14InsertPositionE(ptr noundef nonnull align 8 dereferenceable(88) %i.c, ptr noundef %.3.i.i, i32 noundef 35, i32 %i.v, ptr %.sroa.0.sroa.0.0.copyload, i64 %.sroa.0.sroa.2.0.copyload) #14

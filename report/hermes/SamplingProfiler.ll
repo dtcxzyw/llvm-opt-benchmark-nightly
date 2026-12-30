@@ -95,7 +95,7 @@ bb.a:
   %scevgep.i.i.i = getelementptr i8, ptr %i.b, i64 %i.j ; 2 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.f, %.lr.ph.i.i.i
+bb.b:                                             ; preds = %.lr.ph.i.i.i, %bb.f
   %.052.i.i.i = phi i64 [ %i.h, %.lr.ph.i.i.i ], [ %i.w, %bb.f ] ; 2 uses
   %.sroa.032.051.i.i.i = phi ptr [ %i.b, %.lr.ph.i.i.i ], [ %i.v, %bb.f ] ; 9 uses
   %i.k = load ptr, ptr %.sroa.032.051.i.i.i, align 8, !tbaa !142
@@ -272,7 +272,7 @@ bb.a:
   %scevgep.i.i.i = getelementptr i8, ptr %i.b, i64 %i.j ; 2 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.f, %.lr.ph.i.i.i
+bb.b:                                             ; preds = %.lr.ph.i.i.i, %bb.f
   %.052.i.i.i = phi i64 [ %i.h, %.lr.ph.i.i.i ], [ %i.w, %bb.f ] ; 2 uses
   %.sroa.032.051.i.i.i = phi ptr [ %i.b, %.lr.ph.i.i.i ], [ %i.v, %bb.f ] ; 9 uses
   %i.k = load ptr, ptr %.sroa.032.051.i.i.i, align 8, !tbaa !40
@@ -675,7 +675,7 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.x, ptr align 1 %i.aa, i64 %i.ae, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; preds = %bb.e, %bb.d, %bb.c
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; preds = %bb.c, %bb.e, %bb.d
   %i.ah = load i64, ptr %i.ad, align 8, !tbaa !117 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.v, i64 16
   store i64 %i.ah, ptr %i.ai, align 8, !tbaa !117
@@ -708,11 +708,11 @@ bb.f:                                             ; preds = %_ZNKSt7__cxx1112bas
   store i64 %i.ao, ptr %i.ab, align 8, !tbaa !96
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit
 
-bb.g:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i, %.thread.i
+bb.g:                                             ; preds = %.thread.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i
   store ptr %i.ab, ptr %2, align 8, !tbaa !116
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %bb.b, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i, %bb.f, %bb.g
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i, %bb.b, %bb.g, %bb.f
   %i.as = phi ptr [ %i.x, %bb.f ], [ %i.ab, %bb.g ], [ %i.aa, %bb.b ], [ %.pre.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i ]
   %i.at = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %i.at, align 8, !tbaa !117
@@ -1115,7 +1115,7 @@ bb.an:                                            ; preds = %bb.al
   store ptr %i.ha, ptr %i.f, align 8, !tbaa !428
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit59
 
-_ZN4llvh11raw_ostreamlsEPKc.exit59:               ; preds = %bb.am, %bb.an
+_ZN4llvh11raw_ostreamlsEPKc.exit59:               ; preds = %bb.an, %bb.am
   %i.hb = load ptr, ptr %i.ct, align 8, !tbaa !429, !noalias !431
   %.not = icmp eq ptr %i.dm, %i.hb
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !423
@@ -1311,7 +1311,7 @@ bb.g:                                             ; preds = %_ZN9__gnu_cxx27__ex
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.f) #19
   br label %_ZSt8_DestroyIN6hermes2vm17ChromeSampleEventEEvPT_.exit.i.i.i
 
-_ZSt8_DestroyIN6hermes2vm17ChromeSampleEventEEvPT_.exit.i.i.i: ; preds = %bb.g, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i, %bb.c, %.lr.ph.i.i.i
+_ZSt8_DestroyIN6hermes2vm17ChromeSampleEventEEvPT_.exit.i.i.i: ; preds = %.lr.ph.i.i.i, %bb.c, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i, %bb.g
   %i.v = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 40 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.v, %i.d
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPN6hermes2vm17ChromeSampleEventEEvT_S4_.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !436
@@ -1375,7 +1375,7 @@ bb.m:                                             ; preds = %bb.k
   %i.ar = atomicrmw volatile add ptr %i.ae, i32 -1 acq_rel, align 4
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i
 
-_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i: ; preds = %bb.m, %bb.l
+_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i: ; preds = %bb.l, %bb.m
   %.0.i.i.i.i = phi i32 [ %i.ah, %bb.l ], [ %i.ar, %bb.m ]
   %i.as = icmp eq i32 %.0.i.i.i.i, 1
   br i1 %i.as, label %bb.n, label %_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, !prof !118
@@ -1384,7 +1384,7 @@ bb.n:                                             ; preds = %_ZN9__gnu_cxx27__ex
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.ad) #19
   br label %_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
-_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZNSt6vectorIN6hermes2vm17ChromeSampleEventESaIS2_EED2Ev.exit, %bb.j, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.n
+_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.n, %bb.j, %_ZNSt6vectorIN6hermes2vm17ChromeSampleEventESaIS2_EED2Ev.exit
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.av = load i32, ptr %i.au, align 8, !tbaa !126 ; 2 uses
@@ -1398,7 +1398,7 @@ _ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policy
   %i.ay = getelementptr inbounds nuw i8, ptr %.pre1.i, i64 %.idx.i.i
   br label %.lr.ph.i.i
 
-.lr.ph.i.i:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, %.lr.ph.preheader.i.i
+.lr.ph.i.i:                                       ; preds = %.lr.ph.preheader.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
   %.010.i.i = phi ptr [ %i.bg, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i ], [ %.pre1.i, %.lr.ph.preheader.i.i ] ; 4 uses
   %i.az = load i64, ptr %.010.i.i, align 8, !tbaa !92
   %switch.i.i = icmp ugt i64 %i.az, -3
@@ -1417,7 +1417,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   tail call void @_ZdlPvm(ptr noundef %i.bb, i64 noundef %i.bf) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %bb.o, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i, %.lr.ph.i.i
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %bb.o, %.lr.ph.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
   %i.bg = getelementptr inbounds nuw i8, ptr %.010.i.i, i64 40 ; 2 uses
   %.not.i.i2 = icmp eq ptr %i.bg, %i.ay
   br i1 %.not.i.i2, label %_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E10destroyAllEv.exit.loopexit.i, label %.lr.ph.i.i, !llvm.loop !2
@@ -1469,7 +1469,7 @@ _ZSt8_DestroyIPN6hermes2vm16SamplingProfiler10StackTraceEEvT_S5_.exit.i.i: ; pre
   store ptr %i.b, ptr %i.c, align 8, !tbaa !123
   br label %_ZNSt6vectorIN6hermes2vm16SamplingProfiler10StackTraceESaIS3_EE5clearEv.exit
 
-_ZNSt6vectorIN6hermes2vm16SamplingProfiler10StackTraceESaIS3_EE5clearEv.exit: ; preds = %bb.a, %_ZSt8_DestroyIPN6hermes2vm16SamplingProfiler10StackTraceEEvT_S5_.exit.i.i
+_ZNSt6vectorIN6hermes2vm16SamplingProfiler10StackTraceESaIS3_EE5clearEv.exit: ; preds = %_ZSt8_DestroyIPN6hermes2vm16SamplingProfiler10StackTraceEEvT_S5_.exit.i.i, %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !36   ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
@@ -1481,7 +1481,7 @@ bb.c:                                             ; preds = %_ZNSt6vectorIN6herm
   store ptr %i.n, ptr %i.o, align 8, !tbaa !35
   br label %_ZNSt6vectorIPN6hermes2vm6DomainESaIS3_EE5clearEv.exit
 
-_ZNSt6vectorIPN6hermes2vm6DomainESaIS3_EE5clearEv.exit: ; preds = %_ZNSt6vectorIN6hermes2vm16SamplingProfiler10StackTraceESaIS3_EE5clearEv.exit, %bb.c
+_ZNSt6vectorIPN6hermes2vm6DomainESaIS3_EE5clearEv.exit: ; preds = %bb.c, %_ZNSt6vectorIN6hermes2vm16SamplingProfiler10StackTraceESaIS3_EE5clearEv.exit
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !44   ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 240 ; 2 uses
@@ -1493,7 +1493,7 @@ bb.d:                                             ; preds = %_ZNSt6vectorIPN6her
   store ptr %i.r, ptr %i.s, align 8, !tbaa !43
   br label %_ZNSt6vectorIPN6hermes2vm14NativeFunctionESaIS3_EE5clearEv.exit
 
-_ZNSt6vectorIPN6hermes2vm14NativeFunctionESaIS3_EE5clearEv.exit: ; preds = %_ZNSt6vectorIPN6hermes2vm6DomainESaIS3_EE5clearEv.exit, %bb.d
+_ZNSt6vectorIPN6hermes2vm14NativeFunctionESaIS3_EE5clearEv.exit: ; preds = %bb.d, %_ZNSt6vectorIPN6hermes2vm6DomainESaIS3_EE5clearEv.exit
   ret void
 }
 
@@ -1896,7 +1896,7 @@ bb.f:                                             ; preds = %_ZN4llvh8DenseMapIm
   tail call void @_ZdlPvm(ptr noundef nonnull %i.ax, i64 noundef %i.bc) #18
   br label %_ZN6hermes2vm16SamplingProfiler10StackTraceD2Ev.exit
 
-_ZN6hermes2vm16SamplingProfiler10StackTraceD2Ev.exit: ; preds = %_ZN4llvh8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS6_EEED2Ev.exit, %bb.f
+_ZN6hermes2vm16SamplingProfiler10StackTraceD2Ev.exit: ; preds = %bb.f, %_ZN4llvh8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS6_EEED2Ev.exit
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !124 ; 3 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -2006,7 +2006,7 @@ bb.c:                                             ; preds = %bb.a
   %i.h = atomicrmw volatile add ptr %i.d, i32 -1 acq_rel, align 4
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i
 
-_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i: ; preds = %bb.c, %bb.b
+_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i: ; preds = %bb.b, %bb.c
   %.0.i.i = phi i32 [ %i.f, %bb.b ], [ %i.h, %bb.c ]
   %i.i = icmp eq i32 %.0.i.i, 1
   br i1 %i.i, label %bb.d, label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
@@ -2137,7 +2137,7 @@ bb.h:                                             ; preds = %bb.g
   store i32 %i.ar, ptr %i.ap, align 4, !tbaa !135
   br label %_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E16InsertIntoBucketIRKmJEEEPSC_SI_OT_DpOT0_.exit
 
-_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E16InsertIntoBucketIRKmJEEEPSC_SI_OT_DpOT0_.exit: ; preds = %bb.g, %bb.h
+_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E16InsertIntoBucketIRKmJEEEPSC_SI_OT_DpOT0_.exit: ; preds = %bb.h, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.as = load i64, ptr %1, align 8, !tbaa !92
   store i64 %i.as, ptr %i.ak, align 8, !tbaa !92
@@ -2203,7 +2203,7 @@ bb.d:                                             ; preds = %.lr.ph.i
   %i.x = icmp eq i64 %i.e, %i.w
   br i1 %i.x, label %_ZNK4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPKSC_.exit, label %.lr.ph.i, !prof !132, !llvm.loop !3
 
-_ZNK4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPKSC_.exit: ; preds = %bb.d, %bb.a, %bb.b, %bb.c
+_ZNK4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPKSC_.exit: ; preds = %bb.d, %bb.c, %bb.a, %bb.b
   %.sink.i = phi ptr [ %i.p, %bb.c ], [ null, %bb.a ], [ %i.j, %bb.b ], [ %i.v, %bb.d ]
   %.232.i = phi i1 [ false, %bb.c ], [ false, %bb.a ], [ true, %bb.b ], [ true, %bb.d ]
   store ptr %.sink.i, ptr %2, align 8, !tbaa !133
@@ -2265,7 +2265,7 @@ bb.c:                                             ; preds = %bb.a
   tail call void @_ZdlPv(ptr noundef nonnull %i.c) #19
   br label %_ZN4llvh8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS6_EEE4growEj.exit
 
-_ZN4llvh8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS6_EEE4growEj.exit: ; preds = %.lr.ph.i.i, %bb.b, %bb.c
+_ZN4llvh8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS6_EEE4growEj.exit: ; preds = %.lr.ph.i.i, %bb.c, %bb.b
   ret void
 }
 
@@ -2303,19 +2303,21 @@ _ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsI
   %.019 = phi ptr [ %i.as, %bb.f ], [ %1, %_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E9initEmptyEv.exit ] ; 6 uses
   %i.i = load i64, ptr %.019, align 8, !tbaa !92  ; 5 uses
   %switch = icmp ugt i64 %i.i, -3
-  br i1 %switch, label %bb.f, label %bb.b
+  br i1 %switch, label %bb.f, label %3
 
-bb.b:                                             ; preds = %.lr.ph
-  %3 = load ptr, ptr %0, align 8, !tbaa !127      ; 2 uses
-  %4 = load i32, ptr %i.d, align 8, !tbaa !126    ; 2 uses
-  %5 = icmp ne i32 %4, 0
-  tail call void @llvm.assume(i1 %5)
+3:                                                ; preds = %.lr.ph
+  %4 = load ptr, ptr %0, align 8, !tbaa !127      ; 2 uses
+  %5 = load i32, ptr %i.d, align 8, !tbaa !126    ; 2 uses
+  %6 = icmp eq i32 %5, 0
+  br i1 %6, label %_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPSC_.exit, label %bb.b
+
+bb.b:                                             ; preds = %3
   %i.j = trunc i64 %i.i to i32
   %i.k = mul i32 %i.j, 37
-  %i.l = add i32 %4, -1                           ; 2 uses
+  %i.l = add i32 %5, -1                           ; 2 uses
   %.02544.i.i = and i32 %i.l, %i.k                ; 2 uses
   %i.m = zext i32 %.02544.i.i to i64
-  %i.n = getelementptr inbounds nuw [40 x i8], ptr %3, i64 %i.m ; 3 uses
+  %i.n = getelementptr inbounds nuw [40 x i8], ptr %4, i64 %i.m ; 3 uses
   %i.o = load i64, ptr %i.n, align 8, !tbaa !92   ; 2 uses
   %i.p = icmp eq i64 %i.i, %i.o
   br i1 %i.p, label %_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPSC_.exit, label %.lr.ph.i.i, !prof !130
@@ -2343,17 +2345,17 @@ bb.d:                                             ; preds = %.lr.ph.i.i
   %i.x = add i32 %.046.i.i, %.02547.i.i
   %.025.i.i = and i32 %i.x, %i.l                  ; 2 uses
   %i.y = zext i32 %.025.i.i to i64
-  %i.z = getelementptr inbounds nuw [40 x i8], ptr %3, i64 %i.y ; 3 uses
+  %i.z = getelementptr inbounds nuw [40 x i8], ptr %4, i64 %i.y ; 3 uses
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !92  ; 2 uses
   %i.ab = icmp eq i64 %i.i, %i.aa
   br i1 %i.ab, label %_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPSC_.exit, label %.lr.ph.i.i, !prof !132, !llvm.loop !3
 
-_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPSC_.exit: ; preds = %bb.d, %bb.b, %bb.c
-  %.sink.i.i = phi ptr [ %i.t, %bb.c ], [ %i.n, %bb.b ], [ %i.z, %bb.d ] ; 4 uses
-  store i64 %i.i, ptr %.sink.i.i, align 8, !tbaa !92
-  %i.ac = getelementptr inbounds nuw i8, ptr %.sink.i.i, i64 8 ; 2 uses
+_ZN4llvh12DenseMapBaseINS_8DenseMapImNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12DenseMapInfoImEENS_6detail12DenseMapPairImS7_EEEEmS7_S9_SC_E15LookupBucketForImEEbRKT_RPSC_.exit: ; preds = %bb.d, %3, %bb.b, %bb.c
+  %.sink.i = phi ptr [ %i.t, %bb.c ], [ null, %3 ], [ %i.n, %bb.b ], [ %i.z, %bb.d ] ; 4 uses
+  store i64 %i.i, ptr %.sink.i, align 8, !tbaa !92
+  %i.ac = getelementptr inbounds nuw i8, ptr %.sink.i, i64 8 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.019, i64 8 ; 2 uses
-  %i.ae = getelementptr inbounds nuw i8, ptr %.sink.i.i, i64 24 ; 3 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %.sink.i, i64 24 ; 3 uses
   store ptr %i.ae, ptr %i.ac, align 8, !tbaa !125
   %i.af = load ptr, ptr %i.ad, align 8, !tbaa !116 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %.019, i64 24 ; 5 uses
@@ -2375,10 +2377,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i: ; 
   store i64 %i.am, ptr %i.ae, align 8, !tbaa !96
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.e, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i, %bb.e
   %i.an = getelementptr inbounds nuw i8, ptr %.019, i64 16 ; 2 uses
   %i.ao = load i64, ptr %i.an, align 8, !tbaa !117
-  %i.ap = getelementptr inbounds nuw i8, ptr %.sink.i.i, i64 16
+  %i.ap = getelementptr inbounds nuw i8, ptr %.sink.i, i64 16
   store i64 %i.ao, ptr %i.ap, align 8, !tbaa !117
   store ptr %i.ag, ptr %i.ad, align 8, !tbaa !116
   store i64 0, ptr %i.an, align 8, !tbaa !117
@@ -2581,7 +2583,7 @@ _ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESa
   %i.bo = icmp eq i32 %bcmp.i.i.i.i.i.i, 0
   br i1 %i.bo, label %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_NS_9_IdentityESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb1ELb1EEEE13_M_key_equalsERKS6_RKNS_16_Hash_node_valueIS6_Lb1EEE.exit.thread, label %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_NS_9_IdentityESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb1ELb1EEEE9_M_equalsERKS6_mRKNS_16_Hash_node_valueIS6_Lb1EEE.exit.thread.i.i
 
-_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_NS_9_IdentityESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb1ELb1EEEE9_M_equalsERKS6_mRKNS_16_Hash_node_valueIS6_Lb1EEE.exit.thread.i.i: ; preds = %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_NS_9_IdentityESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb1ELb1EEEE9_M_equalsERKS6_mRKNS_16_Hash_node_valueIS6_Lb1EEE.exit.i.i, %bb.l, %.split.i.i
+_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_NS_9_IdentityESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb1ELb1EEEE9_M_equalsERKS6_mRKNS_16_Hash_node_valueIS6_Lb1EEE.exit.thread.i.i: ; preds = %bb.l, %.split.i.i, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_NS_9_IdentityESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb1ELb1EEEE9_M_equalsERKS6_mRKNS_16_Hash_node_valueIS6_Lb1EEE.exit.i.i
   %i.bp = load ptr, ptr %.0.i.i, align 8, !tbaa !129 ; 3 uses
   %.not18.i.i = icmp eq ptr %i.bp, null
   br i1 %.not18.i.i, label %.critedge17, label %bb.m
@@ -2645,7 +2647,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   store ptr %i.cg, ptr %i.cc, align 8, !tbaa !136
   br label %bb.t
 
-bb.t:                                             ; preds = %bb.s, %bb.p
+bb.t:                                             ; preds = %bb.p, %bb.s
   %i.cn = load i64, ptr %i.s, align 8, !tbaa !485
   %i.co = add i64 %i.cn, 1
   store i64 %i.co, ptr %i.s, align 8, !tbaa !485

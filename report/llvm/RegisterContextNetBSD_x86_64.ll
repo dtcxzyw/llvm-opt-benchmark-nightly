@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %._crit_edge.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.j, ptr align 1 %i.d, i64 %i.f, i1 false)
   br label %_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit
 
-_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit: ; preds = %._crit_edge.i.i.i.i.i, %bb.c, %bb.d
+_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit: ; preds = %bb.d, %bb.c, %._crit_edge.i.i.i.i.i
   %i.l = load i64, ptr %i.a, align 8, !tbaa !18   ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.l, ptr %i.m, align 8, !tbaa !17
@@ -243,7 +243,7 @@ bb.g:                                             ; preds = %bb.f
   call void @__cxa_guard_release(ptr nonnull @_ZGVZL28GetPrivateRegisterInfoVectorvE16g_register_infos) #14
   br label %_ZL28GetPrivateRegisterInfoVectorv.exit.i.i
 
-_ZL28GetPrivateRegisterInfoVectorv.exit.i.i:      ; preds = %bb.g, %bb.f, %bb.e
+_ZL28GetPrivateRegisterInfoVectorv.exit.i.i:      ; preds = %bb.e, %bb.f, %bb.g
   %i.ab = load ptr, ptr @_ZZL28GetPrivateRegisterInfoVectorvE16g_register_infos, align 8, !tbaa !53 ; 2 uses
   %i.ac = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZL28GetPrivateRegisterInfoVectorvE16g_register_infos, i64 8), align 8, !tbaa !53
   %i.ad = icmp eq ptr %i.ab, %i.ac
@@ -439,7 +439,7 @@ _ZNSt10unique_ptrI26RegisterContextNetBSD_i386St14default_deleteIS0_EED2Ev.exit.
 bb.h:                                             ; preds = %_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit
   br label %_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit
 
-_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit: ; preds = %_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit, %_ZL28GetPrivateRegisterInfoVectorv.exit.i.i, %_ZNSt10unique_ptrI26RegisterContextNetBSD_i386St14default_deleteIS0_EED2Ev.exit.i.i, %bb.h
+_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit: ; preds = %bb.h, %_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit, %_ZL28GetPrivateRegisterInfoVectorv.exit.i.i, %_ZNSt10unique_ptrI26RegisterContextNetBSD_i386St14default_deleteIS0_EED2Ev.exit.i.i
   %.0.i = phi ptr [ null, %bb.h ], [ @_ZL23g_register_infos_x86_64, %_ZN12lldb_private21RegisterInfoInterfaceC2ERKNS_8ArchSpecE.exit ], [ %.pre.i.i, %_ZNSt10unique_ptrI26RegisterContextNetBSD_i386St14default_deleteIS0_EED2Ev.exit.i.i ], [ %i.ab, %_ZL28GetPrivateRegisterInfoVectorv.exit.i.i ]
   store ptr %.0.i, ptr %i.v, align 8, !tbaa !45
   %i.dy = call noundef i32 @_ZNK12lldb_private8ArchSpec10GetMachineEv(ptr noundef nonnull align 8 dereferenceable(96) %1) #14
@@ -464,7 +464,7 @@ bb.k:                                             ; preds = %bb.j
   call void @__cxa_guard_release(ptr nonnull @_ZGVZL28GetPrivateRegisterInfoVectorvE16g_register_infos) #14
   br label %_ZL28GetPrivateRegisterInfoVectorv.exit.i
 
-_ZL28GetPrivateRegisterInfoVectorv.exit.i:        ; preds = %bb.k, %bb.j, %bb.i
+_ZL28GetPrivateRegisterInfoVectorv.exit.i:        ; preds = %bb.i, %bb.j, %bb.k
   %i.ed = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZL28GetPrivateRegisterInfoVectorvE16g_register_infos, i64 8), align 8, !tbaa !46
   %i.ee = load ptr, ptr @_ZZL28GetPrivateRegisterInfoVectorvE16g_register_infos, align 8, !tbaa !26
   %i.ef = ptrtoint ptr %i.ed to i64
@@ -477,7 +477,7 @@ _ZL28GetPrivateRegisterInfoVectorv.exit.i:        ; preds = %bb.k, %bb.j, %bb.i
 bb.l:                                             ; preds = %_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit
   br label %_ZL23PrivateGetRegisterCountRKN12lldb_private8ArchSpecE.exit
 
-_ZL23PrivateGetRegisterCountRKN12lldb_private8ArchSpecE.exit: ; preds = %_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit, %_ZL28GetPrivateRegisterInfoVectorv.exit.i, %bb.l
+_ZL23PrivateGetRegisterCountRKN12lldb_private8ArchSpecE.exit: ; preds = %_ZL28GetPrivateRegisterInfoVectorv.exit.i, %bb.l, %_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit
   %.0.i5 = phi i32 [ 0, %bb.l ], [ %i.ej, %_ZL28GetPrivateRegisterInfoVectorv.exit.i ], [ 150, %_ZL25PrivateGetRegisterInfoPtrRKN12lldb_private8ArchSpecE.exit ]
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 112
   store i32 %.0.i5, ptr %i.ek, align 8, !tbaa !47
@@ -599,7 +599,7 @@ _ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8all
   %i.i = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.g) #15
   br label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2EmRKS6_.exit
 
-_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2EmRKS6_.exit: ; preds = %bb.a, %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i
+_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2EmRKS6_.exit: ; preds = %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i, %bb.a
   %i.j = phi ptr [ %i.i, %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8allocateEmPKv.exit.i.i.i ], [ null, %bb.a ] ; 5 uses
   store ptr %i.j, ptr %0, align 8, !tbaa !59
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -632,7 +632,7 @@ bb.d:                                             ; preds = %.lr.ph.i.i.i.i
   store i64 %i.v, ptr %i.p, align 8, !tbaa !19
   br label %._crit_edge.i.i.i.i.i.i.i
 
-._crit_edge.i.i.i.i.i.i.i:                        ; preds = %bb.d, %.lr.ph.i.i.i.i
+._crit_edge.i.i.i.i.i.i.i:                        ; preds = %.lr.ph.i.i.i.i, %bb.d
   %i.w = phi ptr [ %i.u, %bb.d ], [ %i.p, %.lr.ph.i.i.i.i ] ; 2 uses
   switch i64 %i.s, label %bb.f [
     i64 1, label %bb.e
@@ -648,7 +648,7 @@ bb.f:                                             ; preds = %._crit_edge.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.w, ptr align 1 %i.q, i64 %i.s, i1 false)
   br label %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i
 
-_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i: ; preds = %bb.f, %bb.e, %._crit_edge.i.i.i.i.i.i.i
+_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i: ; preds = %._crit_edge.i.i.i.i.i.i.i, %bb.f, %bb.e
   %i.y = load i64, ptr %i.a, align 8, !tbaa !18   ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i, i64 8
   store i64 %i.y, ptr %i.z, align 8, !tbaa !17
@@ -702,7 +702,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef %i.f) #16
   br label %_ZNSt12_Vector_baseIN12lldb_private12RegisterInfoESaIS1_EED2Ev.exit
 
-_ZNSt12_Vector_baseIN12lldb_private12RegisterInfoESaIS1_EED2Ev.exit: ; preds = %bb.a, %bb.b
+_ZNSt12_Vector_baseIN12lldb_private12RegisterInfoESaIS1_EED2Ev.exit: ; preds = %bb.b, %bb.a
   ret void
 }
 
@@ -783,7 +783,7 @@ bb.j:                                             ; preds = %bb.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.aa, ptr noundef nonnull align 8 dereferenceable(80) %1, i64 80, i1 false), !tbaa.struct !71
   br label %_ZSt13move_backwardIPN12lldb_private12RegisterInfoES2_ET0_T_S4_S3_.exit
 
-_ZSt13move_backwardIPN12lldb_private12RegisterInfoES2_ET0_T_S4_S3_.exit: ; preds = %bb.h, %bb.i, %bb.j
+_ZSt13move_backwardIPN12lldb_private12RegisterInfoES2_ET0_T_S4_S3_.exit: ; preds = %bb.h, %bb.j, %bb.i
   br i1 %i.s, label %bb.k, label %bb.l, !prof !64
 
 bb.k:                                             ; preds = %_ZSt13move_backwardIPN12lldb_private12RegisterInfoES2_ET0_T_S4_S3_.exit
@@ -837,7 +837,7 @@ bb.s:                                             ; preds = %bb.r
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.ak, ptr noundef nonnull align 8 dereferenceable(80) %1, i64 80, i1 false), !tbaa.struct !71
   br label %_ZSt22__uninitialized_move_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit47
 
-_ZSt22__uninitialized_move_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit47: ; preds = %bb.q, %bb.r, %bb.s
+_ZSt22__uninitialized_move_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit47: ; preds = %bb.s, %bb.r, %bb.q
   %i.am = load ptr, ptr %i.g, align 8, !tbaa !46
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 %i.m
   store ptr %i.an, ptr %i.g, align 8, !tbaa !46
@@ -883,7 +883,7 @@ bb.y:                                             ; preds = %_ZNKSt6vectorIN12ll
   %i.bb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ba) #15
   br label %_ZNSt12_Vector_baseIN12lldb_private12RegisterInfoESaIS1_EE11_M_allocateEm.exit
 
-_ZNSt12_Vector_baseIN12lldb_private12RegisterInfoESaIS1_EE11_M_allocateEm.exit: ; preds = %_ZNKSt6vectorIN12lldb_private12RegisterInfoESaIS1_EE12_M_check_lenEmPKc.exit, %bb.y
+_ZNSt12_Vector_baseIN12lldb_private12RegisterInfoESaIS1_EE11_M_allocateEm.exit: ; preds = %bb.y, %_ZNKSt6vectorIN12lldb_private12RegisterInfoESaIS1_EE12_M_check_lenEmPKc.exit
   %i.bc = phi ptr [ %i.bb, %bb.y ], [ null, %_ZNKSt6vectorIN12lldb_private12RegisterInfoESaIS1_EE12_M_check_lenEmPKc.exit ] ; 5 uses
   %i.bd = ptrtoint ptr %1 to i64                  ; 2 uses
   %i.be = sub i64 %i.bd, %i.ar                    ; 4 uses
@@ -903,20 +903,23 @@ bb.ab:                                            ; preds = %bb.aa
   br label %_ZSt34__uninitialized_move_if_noexcept_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit
 
 _ZSt34__uninitialized_move_if_noexcept_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit: ; preds = %bb.z, %bb.aa, %bb.ab
-  %i.bh = getelementptr inbounds i8, ptr %i.bc, i64 %i.be ; 2 uses
+  %i.bh = getelementptr inbounds i8, ptr %i.bc, i64 %i.be ; 3 uses
   %i.bi = icmp sgt i64 %i.c, 80
-  br i1 %i.bi, label %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49.sink.split, label %bb.ac, !prof !64
+  br i1 %i.bi, label %4, label %bb.ac, !prof !64
+
+4:                                                ; preds = %_ZSt34__uninitialized_move_if_noexcept_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.bh, ptr align 8 %2, i64 %i.c, i1 false)
+  br label %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49
 
 bb.ac:                                            ; preds = %_ZSt34__uninitialized_move_if_noexcept_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit
   %i.bj = icmp eq i64 %i.c, 80
   br i1 %i.bj, label %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49.sink.split, label %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49
 
-_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49.sink.split: ; preds = %bb.ac, %_ZSt34__uninitialized_move_if_noexcept_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit
-  %.sink78 = phi i64 [ %i.c, %_ZSt34__uninitialized_move_if_noexcept_aIPN12lldb_private12RegisterInfoES2_SaIS1_EET0_T_S5_S4_RT1_.exit ], [ 80, %bb.ac ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.bh, ptr noundef nonnull align 8 dereferenceable(1) %2, i64 %.sink78, i1 false)
+_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49.sink.split: ; preds = %bb.ac
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.bh, ptr noundef nonnull align 8 dereferenceable(80) %2, i64 80, i1 false), !tbaa.struct !71
   br label %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49
 
-_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49: ; preds = %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49.sink.split, %bb.ac
+_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49: ; preds = %bb.ac, %_ZSt22__uninitialized_copy_aIPKN12lldb_private12RegisterInfoEPS1_S1_ET0_T_S6_S5_RSaIT1_E.exit49.sink.split, %4
   %i.bk = getelementptr inbounds i8, ptr %i.bh, i64 %i.c ; 2 uses
   %i.bl = sub i64 %i.j, %i.bd                     ; 4 uses
   %i.bm = icmp sgt i64 %i.bl, 80

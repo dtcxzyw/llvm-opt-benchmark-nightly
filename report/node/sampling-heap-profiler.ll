@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   call void @_ZN2v812api_internal13DisposeGlobalEPm(ptr noundef nonnull %i.ap) #16
   br label %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler6SampleEEclEPS3_.exit.i
 
-_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler6SampleEEclEPS3_.exit.i: ; preds = %bb.d, %bb.c
+_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler6SampleEEclEPS3_.exit.i: ; preds = %bb.c, %bb.d
   call void @_ZdlPvm(ptr noundef nonnull %i.an, i64 noundef 40) #18
   br label %bb.e
 
@@ -595,7 +595,7 @@ bb.e:                                             ; preds = %bb.d
   %i.w = icmp ult i64 %i.u, %i.v
   br label %.thread.i
 
-.thread.i:                                        ; preds = %bb.e, %bb.d
+.thread.i:                                        ; preds = %bb.d, %bb.e
   %i.x = phi i1 [ %i.w, %bb.e ], [ true, %bb.d ]
   tail call void @_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_(i1 noundef zeroext %i.x, ptr noundef nonnull %i.l, ptr noundef nonnull %i.r, ptr noundef nonnull align 8 dereferenceable(32) %i.c) #16
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %.critedge
   tail call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef 48) #18
   br label %_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESD_IJEEEEESt17_Rb_tree_iteratorIS2_ESt23_Rb_tree_const_iteratorIS2_EDpOT_.exit
 
-_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESD_IJEEEEESt17_Rb_tree_iteratorIS2_ESt23_Rb_tree_const_iteratorIS2_EDpOT_.exit: ; preds = %bb.f, %.thread.i, %bb.c
+_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESD_IJEEEEESt17_Rb_tree_iteratorIS2_ESt23_Rb_tree_const_iteratorIS2_EDpOT_.exit: ; preds = %.thread.i, %bb.f, %bb.c
   %.sroa.09.0 = phi ptr [ %.19.i.i.i, %bb.c ], [ %i.l, %.thread.i ], [ %i.q, %bb.f ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.09.0, i64 40
   ret ptr %i.ab
@@ -773,7 +773,7 @@ bb.m:                                             ; preds = %bb.k, %.lr.ph.i.i.i
   %.not.i.i.i = icmp eq ptr %.0.i.i.i, null
   br i1 %.not.i.i.i, label %_ZNSt3mapImSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS4_EESt4lessImESaISt4pairIKmS7_EEE5eraseERSB_.exit, label %.lr.ph.i.i.i, !llvm.loop !64
 
-_ZNSt3mapImSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS4_EESt4lessImESaISt4pairIKmS7_EEE5eraseERSB_.exit: ; preds = %bb.m, %.lr.ph.i25.i.i.i, %_ZN2v88internal20SamplingHeapProfiler14AllocationNode11function_idEiiPKc.exit, %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE14_M_lower_boundEPSt13_Rb_tree_nodeISA_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i
+_ZNSt3mapImSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS4_EESt4lessImESaISt4pairIKmS7_EEE5eraseERSB_.exit: ; preds = %bb.m, %.lr.ph.i25.i.i.i, %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE14_M_lower_boundEPSt13_Rb_tree_nodeISA_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i, %_ZN2v88internal20SamplingHeapProfiler14AllocationNode11function_idEiiPKc.exit
   %.sroa.037.0.i.i.i = phi ptr [ %.08.lcssa.i.i.i.i, %.lr.ph.i25.i.i.i ], [ %.08.lcssa.i.i.i.i, %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE14_M_lower_boundEPSt13_Rb_tree_nodeISA_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i ], [ %i.az, %_ZN2v88internal20SamplingHeapProfiler14AllocationNode11function_idEiiPKc.exit ], [ %.123.i.i.i, %bb.m ]
   %.sroa.3.0.i.i.i = phi ptr [ %.19.i28.i.i.i, %.lr.ph.i25.i.i.i ], [ %.02243.i.i.i, %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE14_M_lower_boundEPSt13_Rb_tree_nodeISA_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i ], [ %i.az, %_ZN2v88internal20SamplingHeapProfiler14AllocationNode11function_idEiiPKc.exit ], [ %.123.i.i.i, %bb.m ]
   tail call void @_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_erase_auxESt23_Rb_tree_const_iteratorISA_ESI_(ptr noundef nonnull align 8 dereferenceable(48) %i.ax, ptr %.sroa.037.0.i.i.i, ptr %.sroa.3.0.i.i.i)
@@ -870,7 +870,7 @@ _ZNKSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10u
   %i.dc = tail call ptr @_ZNSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE8_M_eraseEmPNSD_15_Hash_node_baseEPNSD_10_Hash_nodeISB_Lb0EEE(ptr noundef nonnull align 8 dereferenceable(56) %i.bu, i64 noundef %.017.i.i.i, ptr noundef nonnull %.020.i.i.i, ptr noundef nonnull %.119.i.i.i) ; 0 uses
   br label %_ZN2v814PersistentBaseINS_5ValueEE5ResetEv.exit
 
-_ZN2v814PersistentBaseINS_5ValueEE5ResetEv.exit:  ; preds = %.lr.ph.i.i.i.i19, %.lr.ph.i.i.i21, %_ZNKSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_find_before_nodeEmRS6_m.exit.i.i.i, %..loopexit_crit_edge21.i.i.i.i, %bb.p, %bb.n, %bb.c, %bb.b
+_ZN2v814PersistentBaseINS_5ValueEE5ResetEv.exit:  ; preds = %.lr.ph.i.i.i.i19, %.lr.ph.i.i.i21, %..loopexit_crit_edge21.i.i.i.i, %bb.p, %bb.n, %_ZNKSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_find_before_nodeEmRS6_m.exit.i.i.i, %bb.c, %bb.b
   ret void
 }
 
@@ -1008,7 +1008,7 @@ _ZN2v88internal20SamplingHeapProfiler14AllocationNode12AddChildNodeEmSt10unique_
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEPS3_.exit.i
 
-_ZN2v88internal20SamplingHeapProfiler14AllocationNode12AddChildNodeEmSt10unique_ptrIS2_St14default_deleteIS2_EE.exit: ; preds = %_ZN2v88internal20SamplingHeapProfiler14AllocationNode13FindChildNodeEm.exit.thread, %_ZNSt3mapImSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS4_EESt4lessImESaISt4pairIKmS7_EEE11lower_boundERSB_.exit.i.i, %bb.d
+_ZN2v88internal20SamplingHeapProfiler14AllocationNode12AddChildNodeEmSt10unique_ptrIS2_St14default_deleteIS2_EE.exit: ; preds = %bb.d, %_ZNSt3mapImSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS4_EESt4lessImESaISt4pairIKmS7_EEE11lower_boundERSB_.exit.i.i, %_ZN2v88internal20SamplingHeapProfiler14AllocationNode13FindChildNodeEm.exit.thread
   %.08.lcssa.i.i.i20.i.i = phi ptr [ %.19.i.i.i.i.i, %bb.d ], [ %.19.i.i.i.i.i, %_ZNSt3mapImSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS4_EESt4lessImESaISt4pairIKmS7_EEE11lower_boundERSB_.exit.i.i ], [ %i.l, %_ZN2v88internal20SamplingHeapProfiler14AllocationNode13FindChildNodeEm.exit.thread ]
   %i.bb = call ptr @_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE22_M_emplace_hint_uniqueIJRmS9_EEESt17_Rb_tree_iteratorISA_ESt23_Rb_tree_const_iteratorISA_EDpOT_(ptr noundef nonnull align 8 dereferenceable(48) %i.aq, ptr %.08.lcssa.i.i.i20.i.i, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(8) %5)
   %.pre = load ptr, ptr %5, align 8               ; 2 uses
@@ -1237,10 +1237,10 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bv, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.078.0.lcssa, i64 16, i1 false)
   br label %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EEC2ERKS4_.exit
 
-_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EEC2ERKS4_.exit: ; preds = %.thread, %bb.i, %bb.j, %bb.k
-  %i.cb = phi ptr [ %i.bv, %bb.i ], [ %i.bv, %bb.j ], [ %i.bv, %bb.k ], [ null, %.thread ]
-  %i.cc = phi ptr [ %i.bx, %bb.i ], [ %i.bx, %bb.j ], [ %i.bx, %bb.k ], [ %i.bs, %.thread ] ; 3 uses
-  %i.cd = phi ptr [ %i.bw, %bb.i ], [ %i.bw, %bb.j ], [ %i.bw, %bb.k ], [ %i.br, %.thread ]
+_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EEC2ERKS4_.exit: ; preds = %.thread, %bb.i, %bb.k, %bb.j
+  %i.cb = phi ptr [ %i.bv, %bb.i ], [ %i.bv, %bb.k ], [ %i.bv, %bb.j ], [ null, %.thread ]
+  %i.cc = phi ptr [ %i.bx, %bb.i ], [ %i.bx, %bb.k ], [ %i.bx, %bb.j ], [ %i.bs, %.thread ] ; 3 uses
+  %i.cd = phi ptr [ %i.bw, %bb.i ], [ %i.bw, %bb.k ], [ %i.bw, %bb.j ], [ %i.br, %.thread ]
   store ptr %i.cc, ptr %i.cd, align 8
   %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 4 uses
   %i.cf = load ptr, ptr %i.ce, align 8            ; 6 uses
@@ -1312,7 +1312,7 @@ bb.n:                                             ; preds = %_ZN2v817AllocationP
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 440
   br label %_ZNSt5dequeIN2v817AllocationProfile4NodeESaIS2_EE4backEv.exit
 
-_ZNSt5dequeIN2v817AllocationProfile4NodeESaIS2_EE4backEv.exit: ; preds = %_ZN2v817AllocationProfile4NodeD2Ev.exit, %bb.n
+_ZNSt5dequeIN2v817AllocationProfile4NodeESaIS2_EE4backEv.exit: ; preds = %bb.n, %_ZN2v817AllocationProfile4NodeD2Ev.exit
   %i.dj = phi ptr [ %i.di, %bb.n ], [ %i.da, %_ZN2v817AllocationProfile4NodeD2Ev.exit ] ; 4 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %2, i64 72
   %i.dl = load ptr, ptr %i.dk, align 8            ; 2 uses
@@ -1400,7 +1400,7 @@ _ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE17_M_realloc_insertIJS2
   %i.eq = getelementptr inbounds nuw [16 x i8], ptr %i.en, i64 %i.el
   br label %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE9push_backEOS2_.exit
 
-_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE9push_backEOS2_.exit: ; preds = %bb.p, %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i
+_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE9push_backEOS2_.exit: ; preds = %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i, %bb.p
   %.sroa.20.2 = phi ptr [ %i.eq, %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i ], [ %.sroa.20.0114, %bb.p ] ; 2 uses
   %.pn = phi ptr [ %i.eo, %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i ], [ %.sroa.11.0115, %bb.p ]
   %.sroa.078.2 = phi ptr [ %i.en, %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i ], [ %.sroa.078.0117, %bb.p ] ; 2 uses
@@ -1492,7 +1492,7 @@ _ZNSt6vectorIPN2v817AllocationProfile4NodeESaIS3_EE17_M_realloc_insertIJS3_EEEvN
   store ptr %i.fv, ptr %i.dq, align 8
   br label %_ZNSt6vectorIPN2v817AllocationProfile4NodeESaIS3_EE9push_backEOS3_.exit
 
-_ZNSt6vectorIPN2v817AllocationProfile4NodeESaIS3_EE9push_backEOS3_.exit: ; preds = %bb.w, %_ZNSt6vectorIPN2v817AllocationProfile4NodeESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i
+_ZNSt6vectorIPN2v817AllocationProfile4NodeESaIS3_EE9push_backEOS3_.exit: ; preds = %_ZNSt6vectorIPN2v817AllocationProfile4NodeESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i, %bb.w
   %i.fw = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.053.0120) #20 ; 2 uses
   %i.fx = icmp eq ptr %i.fw, %i.dm
   br i1 %i.fx, label %._crit_edge122, label %bb.v
@@ -1654,7 +1654,7 @@ bb.a:
   %i.d = load i32, ptr %1, align 4                ; 2 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.b, %.lr.ph.i.i.i
+bb.b:                                             ; preds = %.lr.ph.i.i.i, %bb.b
   %.012.i.i.i = phi ptr [ %i.b, %.lr.ph.i.i.i ], [ %.1.i.i.i, %bb.b ] ; 3 uses
   %.0811.i.i.i = phi ptr [ %i.c, %.lr.ph.i.i.i ], [ %.19.i.i.i, %bb.b ]
   %i.e = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
@@ -1704,7 +1704,7 @@ bb.e:                                             ; preds = %bb.d
   %i.w = icmp slt i32 %i.u, %i.v
   br label %.thread.i
 
-.thread.i:                                        ; preds = %bb.e, %bb.d
+.thread.i:                                        ; preds = %bb.d, %bb.e
   %i.x = phi i1 [ %i.w, %bb.e ], [ true, %bb.d ]
   tail call void @_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_(i1 noundef zeroext %i.x, ptr noundef nonnull %i.l, ptr noundef nonnull %i.r, ptr noundef nonnull align 8 dereferenceable(32) %i.c) #16
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
@@ -1717,7 +1717,7 @@ bb.f:                                             ; preds = %.critedge
   tail call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef 48) #18
   br label %_ZNSt8_Rb_treeIiSt4pairIKiN2v88internal6HandleINS3_6ScriptEEEESt10_Select1stIS7_ESt4lessIiESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOiEESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit
 
-_ZNSt8_Rb_treeIiSt4pairIKiN2v88internal6HandleINS3_6ScriptEEEESt10_Select1stIS7_ESt4lessIiESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOiEESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit: ; preds = %bb.f, %.thread.i, %bb.c
+_ZNSt8_Rb_treeIiSt4pairIKiN2v88internal6HandleINS3_6ScriptEEEESt10_Select1stIS7_ESt4lessIiESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOiEESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit: ; preds = %.thread.i, %bb.f, %bb.c
   %.sroa.09.0 = phi ptr [ %.19.i.i.i, %bb.c ], [ %i.l, %.thread.i ], [ %i.q, %bb.f ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.09.0, i64 40
   ret ptr %i.ab
@@ -1915,10 +1915,11 @@ bb.e:                                             ; preds = %_ZNSt12_Vector_base
   br i1 %i.q, label %_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.sink.split.i, label %_ZNSt6vectorIN2v817AllocationProfile6SampleESaIS2_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS2_S4_EEEEPS2_mT_SC_.exit
 
 _ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.sink.split.i: ; preds = %bb.e, %_ZNSt12_Vector_baseIN2v817AllocationProfile6SampleESaIS2_EE11_M_allocateEm.exit.i
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.o, ptr noundef nonnull align 8 dereferenceable(1) %i.c, i64 %i.f, i1 false)
+  %.sink = phi i64 [ %i.f, %_ZNSt12_Vector_baseIN2v817AllocationProfile6SampleESaIS2_EE11_M_allocateEm.exit.i ], [ 32, %bb.e ]
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.o, ptr noundef nonnull align 8 dereferenceable(1) %i.c, i64 %.sink, i1 false)
   br label %_ZNSt6vectorIN2v817AllocationProfile6SampleESaIS2_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS2_S4_EEEEPS2_mT_SC_.exit
 
-_ZNSt6vectorIN2v817AllocationProfile6SampleESaIS2_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS2_S4_EEEEPS2_mT_SC_.exit: ; preds = %bb.e, %_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.sink.split.i
+_ZNSt6vectorIN2v817AllocationProfile6SampleESaIS2_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS2_S4_EEEEPS2_mT_SC_.exit: ; preds = %_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.sink.split.i, %bb.e
   %i.r = load ptr, ptr %0, align 8                ; 3 uses
   %.not.i = icmp eq ptr %i.r, null
   br i1 %.not.i, label %_ZNSt12_Vector_baseIN2v817AllocationProfile6SampleESaIS2_EE13_M_deallocateEPS2_m.exit, label %bb.f
@@ -1977,7 +1978,7 @@ bb.o:                                             ; preds = %bb.n
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.i, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false)
   br label %_ZSt4copyIPN2v817AllocationProfile6SampleES3_ET0_T_S5_S4_.exit
 
-_ZSt4copyIPN2v817AllocationProfile6SampleES3_ET0_T_S5_S4_.exit: ; preds = %bb.m, %bb.n, %bb.o
+_ZSt4copyIPN2v817AllocationProfile6SampleES3_ET0_T_S5_S4_.exit: ; preds = %bb.m, %bb.o, %bb.n
   %i.af = load ptr, ptr %1, align 8
   %i.ag = load ptr, ptr %i.x, align 8             ; 3 uses
   %i.ah = load ptr, ptr %0, align 8
@@ -2004,7 +2005,7 @@ bb.r:                                             ; preds = %bb.q
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ag, ptr noundef nonnull align 8 dereferenceable(32) %i.al, i64 32, i1 false)
   br label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit
 
-_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit: ; preds = %bb.r, %bb.q, %bb.p, %bb.k, %bb.j, %bb.i, %_ZNSt12_Vector_baseIN2v817AllocationProfile6SampleESaIS2_EE13_M_deallocateEPS2_m.exit
+_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN2v817AllocationProfile6SampleESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit: ; preds = %bb.p, %bb.q, %bb.r, %bb.j, %bb.k, %bb.i, %_ZNSt12_Vector_baseIN2v817AllocationProfile6SampleESaIS2_EE13_M_deallocateEPS2_m.exit
   %i.as = load ptr, ptr %0, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.f
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2165,7 +2166,7 @@ bb.c:                                             ; preds = %bb.b
   %i.n = icmp ult i64 %i.l, %i.m
   br label %.thread
 
-.thread:                                          ; preds = %bb.c, %bb.b
+.thread:                                          ; preds = %bb.b, %bb.c
   %i.o = phi i1 [ %i.n, %bb.c ], [ true, %bb.b ]
   tail call void @_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_(i1 noundef zeroext %i.o, ptr noundef nonnull %i.a, ptr noundef nonnull %i.h, ptr noundef nonnull align 8 dereferenceable(32) %i.i) #16
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
@@ -2190,7 +2191,7 @@ _ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEP
   tail call void @_ZdlPvm(ptr noundef nonnull %i.s, i64 noundef 128) #18, !inline_history !6
   br label %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISA_E.exit.i
 
-_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISA_E.exit.i: ; preds = %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEPS3_.exit.i.i.i.i, %bb.d
+_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISA_E.exit.i: ; preds = %bb.d, %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEPS3_.exit.i.i.i.i
   store ptr null, ptr %i.d, align 8
   tail call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 48) #18, !inline_history !3
   br label %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE10_Auto_nodeD2Ev.exit
@@ -2383,7 +2384,7 @@ bb.s:                                             ; preds = %bb.q
 ._crit_edge.i38:                                  ; preds = %.lr.ph.i32
   br i1 %i.bg, label %._crit_edge.thread.i47, label %bb.u
 
-._crit_edge.thread.i47:                           ; preds = %._crit_edge.i38, %bb.s
+._crit_edge.thread.i47:                           ; preds = %bb.s, %._crit_edge.i38
   %.019.lcssa29.i48 = phi ptr [ %.02024.i33, %._crit_edge.i38 ], [ %i.a, %bb.s ] ; 4 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bi = load ptr, ptr %i.bh, align 8
@@ -2556,7 +2557,7 @@ _ZNSt11_Deque_baseIN2v817AllocationProfile4NodeESaIS2_EE16_M_destroy_nodesEPPS2_
   call void @_ZdlPvm(ptr noundef %i.ac, i64 noundef %i.af) #18
   br label %_ZNSt5dequeIN2v817AllocationProfile4NodeESaIS2_EED2Ev.exit
 
-_ZNSt5dequeIN2v817AllocationProfile4NodeESaIS2_EED2Ev.exit: ; preds = %_ZNSt6vectorIN2v817AllocationProfile6SampleESaIS2_EED2Ev.exit, %_ZNSt11_Deque_baseIN2v817AllocationProfile4NodeESaIS2_EE16_M_destroy_nodesEPPS2_S6_.exit.i.i
+_ZNSt5dequeIN2v817AllocationProfile4NodeESaIS2_EED2Ev.exit: ; preds = %_ZNSt11_Deque_baseIN2v817AllocationProfile4NodeESaIS2_EE16_M_destroy_nodesEPPS2_S6_.exit.i.i, %_ZNSt6vectorIN2v817AllocationProfile6SampleESaIS2_EED2Ev.exit
   ret void
 }
 
@@ -2925,7 +2926,7 @@ bb.r:                                             ; preds = %.lr.ph.i.i24
   tail call void @_ZdlPvm(ptr noundef nonnull %i.dn, i64 noundef %i.ds) #18
   br label %_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EED2Ev.exit.i.i.i.i.i27
 
-_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EED2Ev.exit.i.i.i.i.i27: ; preds = %bb.r, %.lr.ph.i.i24
+_ZNSt6vectorIN2v817AllocationProfile10AllocationESaIS2_EED2Ev.exit.i.i.i.i.i27: ; preds = %.lr.ph.i.i24, %bb.r
   %i.dt = getelementptr inbounds nuw i8, ptr %.05.i.i25, i64 40
   %i.du = load ptr, ptr %i.dt, align 8            ; 3 uses
   %.not.i.i.i1.i.i.i.i.i28 = icmp eq ptr %i.du, null
@@ -3158,7 +3159,7 @@ bb.s:                                             ; preds = %bb.q
 ._crit_edge.i38:                                  ; preds = %.lr.ph.i32
   br i1 %i.bg, label %._crit_edge.thread.i47, label %bb.u
 
-._crit_edge.thread.i47:                           ; preds = %._crit_edge.i38, %bb.s
+._crit_edge.thread.i47:                           ; preds = %bb.s, %._crit_edge.i38
   %.019.lcssa29.i48 = phi ptr [ %.02024.i33, %._crit_edge.i38 ], [ %i.a, %bb.s ] ; 4 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bi = load ptr, ptr %i.bh, align 8
@@ -3330,7 +3331,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   store ptr %i.ay, ptr %i.bh, align 8
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.m, %bb.j
+bb.n:                                             ; preds = %bb.j, %bb.m
   %i.bi = load i64, ptr %i.f, align 8
   %i.bj = add i64 %i.bi, 1
   store i64 %i.bj, ptr %i.f, align 8
@@ -3355,7 +3356,7 @@ _ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler6SampleEEclEPS3_.exit.
   tail call void @_ZdlPvm(ptr noundef nonnull %i.h, i64 noundef 40) #18
   br label %_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPN2v88internal20SamplingHeapProfiler6SampleESt10unique_ptrIS6_St14default_deleteIS6_EEELb0EEEEE18_M_deallocate_nodeEPSE_.exit.i
 
-_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPN2v88internal20SamplingHeapProfiler6SampleESt10unique_ptrIS6_St14default_deleteIS6_EEELb0EEEEE18_M_deallocate_nodeEPSE_.exit.i: ; preds = %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler6SampleEEclEPS3_.exit.i.i.i.i.i, %_ZNKSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS6_m.exit
+_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPN2v88internal20SamplingHeapProfiler6SampleESt10unique_ptrIS6_St14default_deleteIS6_EEELb0EEEEE18_M_deallocate_nodeEPSE_.exit.i: ; preds = %_ZNKSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS6_m.exit, %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler6SampleEEclEPS3_.exit.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 24) #18
   br label %_ZNSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit
 
@@ -3484,7 +3485,7 @@ bb.a:
   %i.c = load i64, ptr %1, align 8                ; 4 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.e, %.lr.ph.i
+bb.b:                                             ; preds = %.lr.ph.i, %bb.e
   %.044.i = phi ptr [ %.041.i, %.lr.ph.i ], [ %.0.i, %bb.e ] ; 7 uses
   %.02243.i = phi ptr [ %i.b, %.lr.ph.i ], [ %.123.i, %bb.e ] ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.044.i, i64 32
@@ -3543,7 +3544,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b
   %.not.i = icmp eq ptr %.0.i, null
   br i1 %.not.i, label %_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE11equal_rangeERS1_.exit, label %bb.b, !llvm.loop !129
 
-_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE11equal_rangeERS1_.exit: ; preds = %bb.e, %.lr.ph.i25.i, %bb.a, %_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS2_EPSt18_Rb_tree_node_baseRS1_.exit.i
+_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE11equal_rangeERS1_.exit: ; preds = %bb.e, %.lr.ph.i25.i, %_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS2_EPSt18_Rb_tree_node_baseRS1_.exit.i, %bb.a
   %.sroa.037.0.i = phi ptr [ %.08.lcssa.i.i, %.lr.ph.i25.i ], [ %.08.lcssa.i.i, %_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS2_EPSt18_Rb_tree_node_baseRS1_.exit.i ], [ %i.b, %bb.a ], [ %.123.i, %bb.e ] ; 3 uses
   %.sroa.3.0.i = phi ptr [ %.19.i28.i, %.lr.ph.i25.i ], [ %.02243.i, %_ZNSt8_Rb_treeImSt4pairIKmjESt10_Select1stIS2_ESt4lessImESaIS2_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS2_EPSt18_Rb_tree_node_baseRS1_.exit.i ], [ %i.b, %bb.a ], [ %.123.i, %bb.e ] ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
@@ -3645,7 +3646,7 @@ _ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEP
   tail call void @_ZdlPvm(ptr noundef nonnull %i.p, i64 noundef 128) #18, !inline_history !6
   br label %_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_erase_auxESt23_Rb_tree_const_iteratorISA_E.exit
 
-_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_erase_auxESt23_Rb_tree_const_iteratorISA_E.exit: ; preds = %bb.d, %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEPS3_.exit.i.i.i.i
+_ZNSt8_Rb_treeImSt4pairIKmSt10unique_ptrIN2v88internal20SamplingHeapProfiler14AllocationNodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessImESaISA_EE12_M_erase_auxESt23_Rb_tree_const_iteratorISA_E.exit: ; preds = %_ZNKSt14default_deleteIN2v88internal20SamplingHeapProfiler14AllocationNodeEEclEPS3_.exit.i.i.i.i, %bb.d
   store ptr null, ptr %i.o, align 8
   tail call void @_ZdlPvm(ptr noundef nonnull %i.n, i64 noundef 48) #18, !inline_history !3
   %i.v = load i64, ptr %i.l, align 8
@@ -3724,7 +3725,7 @@ bb.i:                                             ; preds = %bb.h
   store ptr %2, ptr %i.x, align 8
   br label %_ZNSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE22_M_remove_bucket_beginEmPNSD_10_Hash_nodeISB_Lb0EEEm.exit
 
-_ZNSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE22_M_remove_bucket_beginEmPNSD_10_Hash_nodeISB_Lb0EEEm.exit: ; preds = %bb.f, %bb.c, %bb.h, %bb.i, %bb.g
+_ZNSt10_HashtableIPN2v88internal20SamplingHeapProfiler6SampleESt4pairIKS4_St10unique_ptrIS3_St14default_deleteIS3_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS4_ESt4hashIS4_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb0ELb0ELb1EEEE22_M_remove_bucket_beginEmPNSD_10_Hash_nodeISB_Lb0EEEm.exit: ; preds = %bb.c, %bb.f, %bb.h, %bb.i, %bb.g
   %i.y = load ptr, ptr %3, align 8                ; 2 uses
   store ptr %i.y, ptr %2, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -3980,7 +3981,7 @@ bb.q:                                             ; preds = %bb.p
   store ptr %i.be, ptr %i.av, align 8
   br label %_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24
 
-_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24: ; preds = %bb.o, %bb.p, %bb.q
+_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24: ; preds = %bb.o, %bb.q, %bb.p
   %i.bf = load ptr, ptr %0, align 8
   %i.bg = load i64, ptr %i.k, align 8
   %i.bh = shl i64 %i.bg, 3
@@ -3989,8 +3990,8 @@ _ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24: ; preds = %bb.o
   store i64 %i.am, ptr %i.k, align 8
   br label %_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit
 
-_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit: ; preds = %bb.j, %bb.i, %bb.h, %bb.f, %bb.e, %bb.d, %_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24
-  %.0 = phi ptr [ %i.av, %_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24 ], [ %i.t, %bb.f ], [ %i.t, %bb.d ], [ %i.t, %bb.e ], [ %i.t, %bb.h ], [ %i.t, %bb.i ], [ %i.t, %bb.j ] ; 3 uses
+_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit: ; preds = %bb.i, %bb.j, %bb.h, %bb.f, %bb.e, %bb.d, %_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24
+  %.0 = phi ptr [ %i.av, %_ZSt4copyIPPN2v817AllocationProfile4NodeES4_ET0_T_S6_S5_.exit24 ], [ %i.t, %bb.f ], [ %i.t, %bb.d ], [ %i.t, %bb.e ], [ %i.t, %bb.h ], [ %i.t, %bb.j ], [ %i.t, %bb.i ] ; 3 uses
   store ptr %.0, ptr %i.c, align 8
   %i.bi = load ptr, ptr %.0, align 8              ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -4193,7 +4194,7 @@ bb.s:                                             ; preds = %bb.q
 ._crit_edge.i38:                                  ; preds = %.lr.ph.i32
   br i1 %i.bg, label %._crit_edge.thread.i47, label %bb.u
 
-._crit_edge.thread.i47:                           ; preds = %._crit_edge.i38, %bb.s
+._crit_edge.thread.i47:                           ; preds = %bb.s, %._crit_edge.i38
   %.019.lcssa29.i48 = phi ptr [ %.02024.i33, %._crit_edge.i38 ], [ %i.a, %bb.s ] ; 4 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bi = load ptr, ptr %i.bh, align 8

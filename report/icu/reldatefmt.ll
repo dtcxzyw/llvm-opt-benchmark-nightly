@@ -204,12 +204,12 @@ bb.ad:                                            ; preds = %bb.ac
   invoke void @ures_close_78(ptr noundef nonnull %i.ea)
           to label %bb.af unwind label %bb.ae
 
-bb.ae:                                            ; preds = %.thread52.i, %bb.ag, %bb.ad, %bb.ab, %bb.aa, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit41.i, %bb.z, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit39.i, %bb.y, %bb.x, %bb.v, %bb.u, %bb.t, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit36.i, %bb.s, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit.i, %bb.r, %bb.q
+bb.ae:                                            ; preds = %.thread52.i, %bb.ad, %bb.aa, %bb.z, %bb.y, %bb.t, %bb.s, %bb.r, %bb.ag, %bb.ab, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit41.i, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit39.i, %bb.x, %bb.v, %bb.u, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit36.i, %_ZN6icu_7810CharString6appendENS_11StringPieceER10UErrorCode.exit.i, %bb.q
   %i.et = landingpad { ptr, i32 }
           cleanup
   br label %.body.i33
 
-bb.af:                                            ; preds = %bb.ad, %bb.ac
+bb.af:                                            ; preds = %bb.ac, %bb.ad
   store ptr %i.es, ptr %4, align 8, !tbaa !33
   %i.eu = load i32, ptr %2, align 4, !tbaa !35
   %i.ev = icmp slt i32 %i.eu, 1
@@ -250,7 +250,7 @@ bb.ak:                                            ; preds = %bb.ai
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #16
   br label %.body.i33
 
-.thread52.i:                                      ; preds = %bb.ah, %.thread.i
+.thread52.i:                                      ; preds = %.thread.i, %bb.ah
   %i.fe = phi ptr [ %i.es, %bb.ah ], [ %i.ea, %.thread.i ]
   %.0295154.i = phi i32 [ 8, %bb.ah ], [ 2, %.thread.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
@@ -288,7 +288,7 @@ _ZN6icu_78L16getStringByIndexEPK15UResourceBundleiRNS_13UnicodeStringER10UErrorC
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   br label %bb.ao
 
-bb.ao:                                            ; preds = %_ZN6icu_78L16getStringByIndexEPK15UResourceBundleiRNS_13UnicodeStringER10UErrorCode.exit.i, %bb.aj, %.thread.i, %bb.af
+bb.ao:                                            ; preds = %.thread.i, %_ZN6icu_78L16getStringByIndexEPK15UResourceBundleiRNS_13UnicodeStringER10UErrorCode.exit.i, %bb.af, %bb.aj
   %.030.i = phi i1 [ true, %bb.af ], [ false, %bb.aj ], [ %i.fh, %_ZN6icu_78L16getStringByIndexEPK15UResourceBundleiRNS_13UnicodeStringER10UErrorCode.exit.i ], [ true, %.thread.i ]
   %i.fn = load i8, ptr %i.dl, align 4, !tbaa !41
   %.not.i.i.i.i = icmp eq i8 %i.fn, 0
@@ -306,7 +306,7 @@ bb.aq:                                            ; preds = %bb.ap
   call void @__clang_call_terminate(ptr %i.fq) #17
   unreachable
 
-_ZN6icu_7810CharStringD2Ev.exit.i:                ; preds = %bb.ap, %bb.ao
+_ZN6icu_7810CharStringD2Ev.exit.i:                ; preds = %bb.ao, %bb.ap
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
   %i.fr = load ptr, ptr %4, align 8, !tbaa !33    ; 2 uses
   %.not.i48.i = icmp eq ptr %i.fr, null
@@ -323,7 +323,7 @@ bb.as:                                            ; preds = %bb.ar
   call void @__clang_call_terminate(ptr %i.ft) #17
   unreachable
 
-.body.i33:                                        ; preds = %bb.an, %bb.ak, %bb.ae
+.body.i33:                                        ; preds = %bb.ae, %bb.an, %bb.ak
   %.pn.i = phi { ptr, i32 } [ %i.fc, %bb.ak ], [ %i.et, %bb.ae ], [ %i.fl, %bb.an ]
   call void @_ZN6icu_7810CharStringD2Ev(ptr noundef nonnull align 8 dead_on_return(60) dereferenceable(60) %5) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
@@ -332,7 +332,7 @@ bb.as:                                            ; preds = %bb.ar
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   br label %.body34
 
-bb.at:                                            ; preds = %_ZN6icu_7810CharStringD2Ev.exit.i, %bb.ar
+bb.at:                                            ; preds = %bb.ar, %_ZN6icu_7810CharStringD2Ev.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
@@ -735,7 +735,7 @@ bb.f:                                             ; preds = %bb.e
   tail call void @_ZNK6icu_7812SharedObject6addRefEv(ptr noundef nonnull align 8 dereferenceable(24) %i.b)
   br label %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit
 
-_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit: ; preds = %bb.b, %bb.e, %bb.f
+_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit: ; preds = %bb.b, %bb.f, %bb.e
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !70   ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -760,7 +760,7 @@ bb.j:                                             ; preds = %bb.i
   tail call void @_ZNK6icu_7812SharedObject6addRefEv(ptr noundef nonnull align 8 dereferenceable(24) %i.f)
   br label %_ZN6icu_7812SharedObject7copyPtrINS_18SharedNumberFormatEEEvPKT_RS5_.exit
 
-_ZN6icu_7812SharedObject7copyPtrINS_18SharedNumberFormatEEEvPKT_RS5_.exit: ; preds = %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit, %bb.i, %bb.j
+_ZN6icu_7812SharedObject7copyPtrINS_18SharedNumberFormatEEEvPKT_RS5_.exit: ; preds = %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit, %bb.j, %bb.i
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !68   ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -785,7 +785,7 @@ bb.n:                                             ; preds = %bb.m
   tail call void @_ZNK6icu_7812SharedObject6addRefEv(ptr noundef nonnull align 8 dereferenceable(24) %i.j)
   br label %_ZN6icu_7812SharedObject7copyPtrINS_17SharedPluralRulesEEEvPKT_RS5_.exit
 
-_ZN6icu_7812SharedObject7copyPtrINS_17SharedPluralRulesEEEvPKT_RS5_.exit: ; preds = %_ZN6icu_7812SharedObject7copyPtrINS_18SharedNumberFormatEEEvPKT_RS5_.exit, %bb.m, %bb.n
+_ZN6icu_7812SharedObject7copyPtrINS_17SharedPluralRulesEEEvPKT_RS5_.exit: ; preds = %_ZN6icu_7812SharedObject7copyPtrINS_18SharedNumberFormatEEEvPKT_RS5_.exit, %bb.n, %bb.m
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !59   ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
@@ -1188,7 +1188,7 @@ bb.c:                                             ; preds = %bb.b
   store i32 %.sink.i.i, ptr %4, align 4, !tbaa !35
   br label %_ZN6icu_7813IcuCApiHelperI26UFormattedRelativeDateTimeNS_30UFormattedRelativeDateTimeImplELi1179796564EE8validateEPS1_R10UErrorCode.exit
 
-_ZN6icu_7813IcuCApiHelperI26UFormattedRelativeDateTimeNS_30UFormattedRelativeDateTimeImplELi1179796564EE8validateEPS1_R10UErrorCode.exit: ; preds = %bb.c, %.sink.split.i.i
+_ZN6icu_7813IcuCApiHelperI26UFormattedRelativeDateTimeNS_30UFormattedRelativeDateTimeImplELi1179796564EE8validateEPS1_R10UErrorCode.exit: ; preds = %.sink.split.i.i, %bb.c
   %.1.i.i = phi ptr [ null, %.sink.split.i.i ], [ %3, %bb.c ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !113)
@@ -1589,7 +1589,7 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %.thread.i.i, %bb.e
   br label %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink15styleFromStringEPKc.exit.i
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink15styleFromStringEPKc.exit.i: ; preds = %bb.f, %.thread.i.i, %bb.d
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink15styleFromStringEPKc.exit.i: ; preds = %bb.d, %.thread.i.i, %bb.f
   %.0.i.i = phi i32 [ 0, %bb.f ], [ 2, %bb.d ], [ 1, %.thread.i.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %17)
@@ -1604,7 +1604,7 @@ _ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink15styleFromStringEPKc.exit.i: ; 
   invoke void @_ZN6icu_7813UnicodeStringC1EaNS_14ConstChar16PtrEi(ptr noundef nonnull align 8 dereferenceable(64) %18, i8 noundef signext 1, ptr noundef nonnull align 8 %17, i32 noundef %i.at)
           to label %_ZNK6icu_7813ResourceValue21getAliasUnicodeStringER10UErrorCode.exit.i unwind label %bb.g
 
-common.resume:                                    ; preds = %bb.ah, %bb.aj, %bb.ao, %bb.as, %bb.av, %.body.i.i.i, %bb.g, %bb.r
+common.resume:                                    ; preds = %.body.i.i.i, %bb.aj, %bb.ah, %bb.av, %bb.as, %bb.ao, %bb.g, %bb.r
   %common.resume.op = phi { ptr, i32 } [ %.pn.i, %bb.r ], [ %i.au, %bb.g ], [ %.pn.i.i.i, %.body.i.i.i ], [ %i.gc, %bb.aj ], [ %i.fy, %bb.ah ], [ %i.ie, %bb.ao ], [ %i.ja, %bb.as ], [ %.pn.i.i, %bb.av ]
   resume { ptr, i32 } %common.resume.op
 
@@ -1689,7 +1689,7 @@ bb.n:                                             ; preds = %bb.h
           cleanup
   br label %bb.r
 
-.body.i:                                          ; preds = %bb.l, %bb.j
+.body.i:                                          ; preds = %bb.j, %bb.l
   %eh.lpad-body.i = phi { ptr, i32 } [ %i.bh, %bb.j ], [ %i.bq, %bb.l ]
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %19) #16
   br label %bb.r
@@ -1719,7 +1719,7 @@ bb.r:                                             ; preds = %.body.i, %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #16
   br label %common.resume
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink12consumeAliasEPKcRKNS_13ResourceValueER10UErrorCode.exit: ; preds = %_ZNK6icu_7813ResourceValue21getAliasUnicodeStringER10UErrorCode.exit.i, %bb.m, %bb.p, %bb.q
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink12consumeAliasEPKcRKNS_13ResourceValueER10UErrorCode.exit: ; preds = %_ZNK6icu_7813ResourceValue21getAliasUnicodeStringER10UErrorCode.exit.i, %bb.q, %bb.p, %bb.m
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %18) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %19)
@@ -1741,22 +1741,21 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.s
   %i.cg = icmp eq i32 %i.bz, 6
-  br i1 %i.cg, label %.thread.i, label %21
+  br i1 %i.cg, label %.thread.i, label %.thread
 
 .thread.i:                                        ; preds = %bb.u, %bb.t
   %.pre-phi.i = phi i64 [ %i.cb, %bb.t ], [ 6, %bb.u ]
   %i.ch = getelementptr inbounds nuw i8, ptr %i.ab, i64 %.pre-phi.i
   %i.ci = getelementptr inbounds i8, ptr %i.ch, i64 -6
   %i.cj = call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %i.ci, ptr noundef nonnull dereferenceable(7) @.str.2) #18
-  %i.ck = icmp eq i32 %i.cj, 0
-  br i1 %i.ck, label %.thread, label %21
-
-21:                                               ; preds = %bb.u, %.thread.i
+  %i.ck = icmp eq i32 %i.cj, 0                    ; 2 uses
+  %spec.select = zext i1 %i.ck to i32
+  %spec.select51 = select i1 %i.ck, i32 -6, i32 0
   br label %.thread
 
-.thread:                                          ; preds = %bb.t, %.thread.i, %21
-  %.sink = phi i32 [ 0, %21 ], [ 1, %.thread.i ], [ 2, %bb.t ]
-  %.neg = phi i32 [ 0, %21 ], [ -6, %.thread.i ], [ -7, %bb.t ]
+.thread:                                          ; preds = %.thread.i, %bb.u, %bb.t
+  %.sink = phi i32 [ 0, %bb.u ], [ 2, %bb.t ], [ %spec.select, %.thread.i ]
+  %.neg = phi i32 [ 0, %bb.u ], [ -7, %bb.t ], [ %spec.select51, %.thread.i ]
   store i32 %.sink, ptr %i.q, align 4, !tbaa !143
   %i.cl = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ab) #18
   %i.cm = trunc i64 %i.cl to i32
@@ -1903,7 +1902,7 @@ bb.ab:                                            ; preds = %.thread
   %i.em = icmp eq i32 %i.el, 0
   br i1 %i.em, label %bb.ac, label %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24unitOrNegativeFromStringEPKci.exit
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24unitOrNegativeFromStringEPKci.exit: ; preds = %sub_134.i, %sub_144.i, %.tail42.i, %.tail32.i, %.thread, %sub_0.i, %sub_1.i, %.tail.i, %sub_139.i, %.tail37.i, %sub_149.i, %.tail47.i, %.tail52.i, %sub_159.i, %.tail57.i, %.tail62.i, %bb.x, %bb.y, %bb.aa, %bb.ab
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24unitOrNegativeFromStringEPKci.exit: ; preds = %sub_134.i, %sub_144.i, %.tail42.i, %.tail32.i, %.tail62.i, %bb.x, %bb.y, %bb.aa, %bb.ab, %.thread, %.tail.i, %.tail57.i, %sub_1.i, %.tail52.i, %sub_159.i, %.tail37.i, %.tail47.i, %sub_149.i, %sub_139.i, %sub_0.i
   store i32 -1, ptr %i.r, align 8, !tbaa !144
   br label %bb.bm
 
@@ -2022,7 +2021,7 @@ bb.aj:                                            ; preds = %_ZNK6icu_7813Resour
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #16
   br label %common.resume
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20handlePlainDirectionERNS_13ResourceValueER10UErrorCode.exit.i: ; preds = %bb.af, %bb.ai, %switch.lookup, %bb.ae, %bb.ad, %.tail.i20, %sub_1.i19, %sub_0.i15
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20handlePlainDirectionERNS_13ResourceValueER10UErrorCode.exit.i: ; preds = %bb.af, %sub_1.i19, %sub_0.i15, %bb.ai, %switch.lookup, %bb.ae, %bb.ad, %.tail.i20
   %i.gd = load ptr, ptr %2, align 8, !tbaa !13
   %i.ge = getelementptr inbounds nuw i8, ptr %i.gd, i64 24
   %i.gf = load ptr, ptr %i.ge, align 8
@@ -2110,7 +2109,7 @@ sub_120.i.i.i:                                    ; preds = %bb.am
   %i.ho = icmp eq i8 %i.hn, 0
   br i1 %i.ho, label %select.unfold.i.i, label %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink14keyToDirectionEPKc.exit.i.i
 
-select.unfold.i.i:                                ; preds = %sub_120.i.i.i, %.tail14.i.i.i, %.tail5.i.i.i, %.tail.i.i.i
+select.unfold.i.i:                                ; preds = %sub_120.i.i.i, %.tail14.i.i.i, %.tail.i.i.i, %.tail5.i.i.i
   %.not55.i.i = phi i1 [ false, %.tail14.i.i.i ], [ true, %.tail.i.i.i ], [ false, %sub_120.i.i.i ], [ true, %.tail5.i.i.i ]
   %.0.i.ph.i15.i = phi i64 [ 3, %.tail14.i.i.i ], [ 0, %.tail.i.i.i ], [ 4, %sub_120.i.i.i ], [ 1, %.tail5.i.i.i ] ; 2 uses
   %i.hp = load i32, ptr %i.r, align 8, !tbaa !144 ; 2 uses
@@ -2253,13 +2252,13 @@ bb.av:                                            ; preds = %bb.au, %bb.aq
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #16
   br label %common.resume
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink14keyToDirectionEPKc.exit.i.i: ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink18relUnitFromGenericENS1_10RelAbsUnitE.exit.thread.i.i, %bb.at, %switch.lookup53, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink18relUnitFromGenericENS1_10RelAbsUnitE.exit.tail.thread.i.i, %sub_0.i.i, %sub_120.i.i.i, %.tail14.i.i.i, %.tail10.i.i.i, %.tail5.i.i.i, %.tail.i.i.i, %sub_1.i.i.i, %bb.am, %.lr.ph.i.i
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink14keyToDirectionEPKc.exit.i.i: ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink18relUnitFromGenericENS1_10RelAbsUnitE.exit.thread.i.i, %sub_0.i.i, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink18relUnitFromGenericENS1_10RelAbsUnitE.exit.tail.thread.i.i, %sub_1.i.i.i, %.tail5.i.i.i, %.tail10.i.i.i, %.tail.i.i.i, %bb.am, %.tail14.i.i.i, %sub_120.i.i.i, %switch.lookup53, %bb.at, %.lr.ph.i.i
   %i.jf = add nuw nsw i32 %.02139.i.i, 1          ; 2 uses
   %i.jg = call noundef signext i8 @_ZNK6icu_7813ResourceTable14getKeyAndValueEiRPKcRNS_13ResourceValueE(ptr noundef nonnull align 8 dereferenceable(37) %11, i32 noundef %i.jf, ptr noundef nonnull align 8 dereferenceable(8) %i.f, ptr noundef nonnull align 8 dereferenceable(8) %2)
   %.not24.i.i = icmp eq i8 %i.jg, 0
   br i1 %.not24.i.i, label %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20consumeTableRelativeEPKcRNS_13ResourceValueER10UErrorCode.exit.i, label %.lr.ph.i.i, !llvm.loop !127
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20consumeTableRelativeEPKcRNS_13ResourceValueER10UErrorCode.exit.i: ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink14keyToDirectionEPKc.exit.i.i, %.preheader.i.i, %bb.al
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20consumeTableRelativeEPKcRNS_13ResourceValueER10UErrorCode.exit.i: ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink14keyToDirectionEPKc.exit.i.i, %bb.al, %.preheader.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   br label %bb.bl
@@ -2419,7 +2418,7 @@ bb.bg:                                            ; preds = %.noexc.i.i.i
   %i.lm = icmp eq ptr %.pr.i.i.i, null
   br i1 %i.lm, label %bb.bh, label %bb.bj
 
-bb.bh:                                            ; preds = %.critedge37.i.i.i, %.critedge37.thread.i.i.i
+bb.bh:                                            ; preds = %.critedge37.thread.i.i.i, %.critedge37.i.i.i
   store i32 7, ptr %4, align 4, !tbaa !35
   br label %bb.bj
 
@@ -2428,36 +2427,36 @@ bb.bi:                                            ; preds = %bb.be
           cleanup
   br label %.body.i.i.i
 
-.body.i.i.i:                                      ; preds = %bb.bi, %.body38.i.i.i, %bb.bf
+.body.i.i.i:                                      ; preds = %bb.bi, %bb.bf, %.body38.i.i.i
   %.pn.i.i.i = phi { ptr, i32 } [ %i.lk, %.body38.i.i.i ], [ %i.ln, %bb.bi ], [ %i.le, %bb.bf ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #16
   call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %i.ky) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #16
   br label %common.resume
 
-bb.bj:                                            ; preds = %bb.bh, %.critedge37.i.i.i, %bb.bc, %bb.bb, %.lr.ph.i.i.i
+bb.bj:                                            ; preds = %bb.bb, %.critedge37.i.i.i, %bb.bh, %bb.bc, %.lr.ph.i.i.i
   %i.lo = add nuw nsw i32 %.03045.i.i.i, 1        ; 2 uses
   %i.lp = call noundef signext i8 @_ZNK6icu_7813ResourceTable14getKeyAndValueEiRPKcRNS_13ResourceValueE(ptr noundef nonnull align 8 dereferenceable(37) %6, i32 noundef %i.lo, ptr noundef nonnull align 8 dereferenceable(8) %i.b, ptr noundef nonnull align 8 dereferenceable(8) %2)
   %.not33.i.i.i = icmp eq i8 %i.lp, 0
   br i1 %.not33.i.i.i, label %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink17consumeTimeDetailEiPKcRNS_13ResourceValueER10UErrorCode.exit.i.i, label %.lr.ph.i.i.i, !llvm.loop !133
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink17consumeTimeDetailEiPKcRNS_13ResourceValueER10UErrorCode.exit.i.i: ; preds = %bb.bj, %.preheader.i.i.i, %bb.ba
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink17consumeTimeDetailEiPKcRNS_13ResourceValueER10UErrorCode.exit.i.i: ; preds = %bb.bj, %bb.ba, %.preheader.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %bb.bk
 
-bb.bk:                                            ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink17consumeTimeDetailEiPKcRNS_13ResourceValueER10UErrorCode.exit.i.i, %bb.az
+bb.bk:                                            ; preds = %bb.az, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink17consumeTimeDetailEiPKcRNS_13ResourceValueER10UErrorCode.exit.i.i
   %i.lq = add nuw nsw i32 %.018.i.i, 1            ; 2 uses
   %i.lr = call noundef signext i8 @_ZNK6icu_7813ResourceTable14getKeyAndValueEiRPKcRNS_13ResourceValueE(ptr noundef nonnull align 8 dereferenceable(37) %8, i32 noundef %i.lq, ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef nonnull align 8 dereferenceable(8) %2)
   %.not11.i.i = icmp eq i8 %i.lr, 0
   br i1 %.not11.i.i, label %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24consumeTableRelativeTimeEPKcRNS_13ResourceValueER10UErrorCode.exit.i, label %.lr.ph.i20.i, !llvm.loop !134
 
-_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24consumeTableRelativeTimeEPKcRNS_13ResourceValueER10UErrorCode.exit.i: ; preds = %bb.bk, %bb.ay, %switch.lookup57, %bb.ax
+_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24consumeTableRelativeTimeEPKcRNS_13ResourceValueER10UErrorCode.exit.i: ; preds = %bb.bk, %bb.ay, %bb.ax, %switch.lookup57
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   br label %bb.bl
 
-bb.bl:                                            ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24consumeTableRelativeTimeEPKcRNS_13ResourceValueER10UErrorCode.exit.i, %bb.aw, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20consumeTableRelativeEPKcRNS_13ResourceValueER10UErrorCode.exit.i, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20handlePlainDirectionERNS_13ResourceValueER10UErrorCode.exit.i
+bb.bl:                                            ; preds = %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20handlePlainDirectionERNS_13ResourceValueER10UErrorCode.exit.i, %bb.aw, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink24consumeTableRelativeTimeEPKcRNS_13ResourceValueER10UErrorCode.exit.i, %_ZN6icu_7812_GLOBAL__N_122RelDateTimeFmtDataSink20consumeTableRelativeEPKcRNS_13ResourceValueER10UErrorCode.exit.i
   %i.ls = add nuw nsw i32 %.026.i, 1              ; 2 uses
   %i.lt = call noundef signext i8 @_ZNK6icu_7813ResourceTable14getKeyAndValueEiRPKcRNS_13ResourceValueE(ptr noundef nonnull align 8 dereferenceable(37) %16, i32 noundef %i.ls, ptr noundef nonnull align 8 dereferenceable(8) %i.h, ptr noundef nonnull align 8 dereferenceable(8) %2)
   %.not14.i = icmp eq i8 %i.lt, 0
@@ -2536,7 +2535,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @__clang_call_terminate(ptr %i.e) #17
   unreachable
 
-_ZN6icu_7815MaybeStackArrayIcLi40EED2Ev.exit:     ; preds = %bb.a, %bb.b
+_ZN6icu_7815MaybeStackArrayIcLi40EED2Ev.exit:     ; preds = %bb.b, %bb.a
   ret void
 }
 
@@ -2619,11 +2618,11 @@ _ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit
   %.not.i9.i = icmp eq ptr %i.e, null
   br i1 %.not.i9.i, label %_ZN6icu_7812SharedObject8clearPtrINS_25RelativeDateTimeCacheDataEEEvRPKT_.exit.i, label %bb.g
 
-bb.g:                                             ; preds = %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit.i, %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit.thread12.i
+bb.g:                                             ; preds = %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit.thread12.i, %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit.i
   call void @_ZNK6icu_7812SharedObject9removeRefEv(ptr noundef nonnull align 8 dereferenceable(24) %i.e)
   br label %_ZN6icu_7812SharedObject8clearPtrINS_25RelativeDateTimeCacheDataEEEvRPKT_.exit.i
 
-_ZN6icu_7812SharedObject8clearPtrINS_25RelativeDateTimeCacheDataEEEvRPKT_.exit.i: ; preds = %bb.g, %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit.i, %bb.f
+_ZN6icu_7812SharedObject8clearPtrINS_25RelativeDateTimeCacheDataEEEvRPKT_.exit.i: ; preds = %bb.f, %_ZN6icu_7812SharedObject7copyPtrINS_25RelativeDateTimeCacheDataEEEvPKT_RS5_.exit.i, %bb.g
   %i.i = load i32, ptr %3, align 4, !tbaa !35
   %i.j = icmp ne i32 %i.i, 0
   %i.k = load i32, ptr %i.a, align 4              ; 2 uses
@@ -2635,12 +2634,12 @@ bb.h:                                             ; preds = %_ZN6icu_7812SharedO
   store i32 %i.k, ptr %3, align 4, !tbaa !35
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %_ZN6icu_7812SharedObject8clearPtrINS_25RelativeDateTimeCacheDataEEEvRPKT_.exit.i
+bb.i:                                             ; preds = %_ZN6icu_7812SharedObject8clearPtrINS_25RelativeDateTimeCacheDataEEEvRPKT_.exit.i, %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   br label %_ZNK6icu_7812UnifiedCache3getINS_25RelativeDateTimeCacheDataEEEvRKNS_8CacheKeyIT_EEPKvRPKS4_R10UErrorCode.exit
 
-_ZNK6icu_7812UnifiedCache3getINS_25RelativeDateTimeCacheDataEEEvRKNS_8CacheKeyIT_EEPKvRPKS4_R10UErrorCode.exit: ; preds = %bb.a, %bb.i
+_ZNK6icu_7812UnifiedCache3getINS_25RelativeDateTimeCacheDataEEEvRKNS_8CacheKeyIT_EEPKvRPKS4_R10UErrorCode.exit: ; preds = %bb.i, %bb.a
   ret void
 }
 

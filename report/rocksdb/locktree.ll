@@ -128,7 +128,7 @@ bb.d:                                             ; preds = %bb.b
   %i.y = atomicrmw volatile add ptr %i.u, i32 1 acq_rel, align 4 ; 0 uses
   br label %_ZNSt10shared_ptrIN7rocksdb25TransactionDBMutexFactoryEEC2ERKS2_.exit
 
-_ZNSt10shared_ptrIN7rocksdb25TransactionDBMutexFactoryEEC2ERKS2_.exit: ; preds = %bb.a, %bb.c, %bb.d
+_ZNSt10shared_ptrIN7rocksdb25TransactionDBMutexFactoryEEC2ERKS2_.exit: ; preds = %bb.a, %bb.d, %bb.c
   invoke void @_ZN4toku20lt_lock_request_info4initESt10shared_ptrIN7rocksdb25TransactionDBMutexFactoryEE(ptr noundef nonnull align 8 dereferenceable(217) %i.p, ptr noundef nonnull align 8 %5)
           to label %bb.e unwind label %bb.l
 
@@ -375,7 +375,7 @@ bb.g:                                             ; preds = %_ZN9__gnu_cxx27__ex
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #21
   br label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
-_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.a, %bb.c, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i, %bb.g
+_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.a, %bb.c, %bb.g, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i
   ret void
 }
 
@@ -616,7 +616,7 @@ bb.i:                                             ; preds = %_ZN9__gnu_cxx27__ex
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.k) #21
   br label %_Z27toku_external_mutex_destroyPSt10shared_ptrIN7rocksdb18TransactionDBMutexEE.exit
 
-_Z27toku_external_mutex_destroyPSt10shared_ptrIN7rocksdb18TransactionDBMutexEE.exit: ; preds = %_ZN4toku3omtIPNS_12lock_requestES2_Lb0EE7destroyEv.exit, %bb.e, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %bb.i
+_Z27toku_external_mutex_destroyPSt10shared_ptrIN7rocksdb18TransactionDBMutexEE.exit: ; preds = %bb.i, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %bb.e, %_ZN4toku3omtIPNS_12lock_requestES2_Lb0EE7destroyEv.exit
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.ab = tail call i32 @pthread_mutex_destroy(ptr noundef nonnull %i.aa) #21 ; 0 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 160
@@ -1019,7 +1019,7 @@ bb.g:                                             ; preds = %bb.c
   call void @_ZN4toku9txnid_set3addEm(ptr noundef nonnull align 8 dereferenceable(24) %5, i64 noundef %.sroa.3.0.copyload.i)
   br label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %bb.f, %bb.g, %bb.d, %.lr.ph9.split.i
+.loopexit.i:                                      ; preds = %bb.f, %bb.d, %bb.g, %.lr.ph9.split.i
   %i.u = add nuw i64 %.08.i, 1                    ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.u, %i.i
   br i1 %exitcond.not.i, label %_ZN4tokuL28determine_conflicting_txnidsERKNS_13GrowableArrayINS_8row_lockEEERKmPNS_9txnid_setE.exit, label %.lr.ph9.split.i, !llvm.loop !1
@@ -1066,7 +1066,7 @@ bb.b:                                             ; preds = %bb.a
   call fastcc void @_ZN4toku8treenode17traverse_overlapsIZNS_L37iterate_and_get_overlapping_row_locksEPKNS_15concurrent_tree15locked_keyrangeEPNS_13GrowableArrayINS_8row_lockEEEE11copy_fn_objEEvRKNS_8keyrangeEPT_(ptr noundef nonnull align 8 dereferenceable(202) %i.f, ptr noundef nonnull align 8 dereferenceable(81) %i.g, ptr noundef nonnull %4)
   br label %_ZN4tokuL37iterate_and_get_overlapping_row_locksEPKNS_15concurrent_tree15locked_keyrangeEPNS_13GrowableArrayINS_8row_lockEEE.exit
 
-_ZN4tokuL37iterate_and_get_overlapping_row_locksEPKNS_15concurrent_tree15locked_keyrangeEPNS_13GrowableArrayINS_8row_lockEEE.exit: ; preds = %bb.a, %bb.b
+_ZN4tokuL37iterate_and_get_overlapping_row_locksEPKNS_15concurrent_tree15locked_keyrangeEPNS_13GrowableArrayINS_8row_lockEEE.exit: ; preds = %bb.b, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
   %i.h = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.i = load i64, ptr %i.h, align 8, !tbaa !104  ; 2 uses
@@ -1346,7 +1346,7 @@ bb.a:
   %11 = alloca %"struct.toku::row_lock", align 8  ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
   store i8 1, ptr %4, align 8, !tbaa !116
-  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 31 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 32 uses
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 11 uses
   store i64 0, ptr %i.e, align 8
   store i32 2, ptr %i.f, align 4, !tbaa !117
@@ -1620,7 +1620,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cx = load ptr, ptr %i.h, align 8, !tbaa !51  ; 2 uses
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.q, %.lr.ph.i.i
+bb.n:                                             ; preds = %.lr.ph.i.i, %bb.q
   %.042.i.i = phi i32 [ -1, %.lr.ph.i.i ], [ %.1.i.i, %bb.q ] ; 2 uses
   %.02441.i.i = phi i32 [ -1, %.lr.ph.i.i ], [ %.125.i.i, %bb.q ] ; 2 uses
   %.02640.i.i = phi i32 [ %i.cw, %.lr.ph.i.i ], [ %.127.i.i, %bb.q ] ; 2 uses
@@ -1670,10 +1670,10 @@ bb.s:                                             ; preds = %._crit_edge.i.i
   %i.dl = sub i32 %.125.i.i, %i.cu
   br i1 %.not34.i.i, label %.thread.i.i, label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE24find_internal_zero_arrayImTnPFiRKS2_RKT_EXadL_ZNS1_13find_by_txnidES6_RKmEEEEiS9_PS2_Pj.exit.i
 
-.thread.i.i:                                      ; preds = %bb.s, %bb.m
+.thread.i.i:                                      ; preds = %bb.m, %bb.s
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE24find_internal_zero_arrayImTnPFiRKS2_RKT_EXadL_ZNS1_13find_by_txnidES6_RKmEEEEiS9_PS2_Pj.exit.i
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE24find_internal_zero_arrayImTnPFiRKS2_RKT_EXadL_ZNS1_13find_by_txnidES6_RKmEEEEiS9_PS2_Pj.exit.i: ; preds = %.thread.i.i, %bb.s, %bb.r
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE24find_internal_zero_arrayImTnPFiRKS2_RKT_EXadL_ZNS1_13find_by_txnidES6_RKmEEEEiS9_PS2_Pj.exit.i: ; preds = %bb.r, %bb.s, %.thread.i.i
   %storemerge35.i.i = phi i32 [ %i.dk, %bb.r ], [ %i.cv, %.thread.i.i ], [ %i.dl, %bb.s ]
   %.030.i.i = phi i32 [ 0, %bb.r ], [ -30989, %.thread.i.i ], [ -30989, %bb.s ]
   store i32 %storemerge35.i.i, ptr %i.c, align 4, !tbaa !52
@@ -1924,7 +1924,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   store i32 %i.gw, ptr %i.ae, align 4, !tbaa !51
   br label %_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9insert_atERKS2_j.exit
 
-.thread27.i:                                      ; preds = %bb.ae, %.noexc88, %.noexc85
+.thread27.i:                                      ; preds = %bb.ae, %.noexc85, %.noexc88
   %i.gx = load i32, ptr %i.e, align 8, !tbaa !65  ; 2 uses
   %i.gy = icmp eq i32 %i.gx, -1
   br i1 %i.gy, label %.noexc89, label %.lr.ph.i137
@@ -1936,7 +1936,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   %.tr40.ph51.i = phi ptr [ %i.jx, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit39.i ], [ %i.e, %.thread27.i ]
   br label %bb.am
 
-bb.am:                                            ; preds = %tailrecurse.i.a, %.lr.ph.i137
+bb.am:                                            ; preds = %.lr.ph.i137, %tailrecurse.i.a
   %.1 = phi ptr [ %.0165, %.lr.ph.i137 ], [ %.2, %tailrecurse.i.a ] ; 3 uses
   %i.ha = phi i32 [ %i.gz, %.lr.ph.i137 ], [ %i.hi, %tailrecurse.i.a ]
   %.tr4049.i = phi ptr [ %.tr40.ph51.i, %.lr.ph.i137 ], [ %i.hh, %tailrecurse.i.a ] ; 2 uses
@@ -1960,7 +1960,7 @@ bb.an:                                            ; preds = %bb.am
   %i.ho = load i32, ptr %i.hn, align 8, !tbaa !129
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.a
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.a: ; preds = %bb.an, %bb.am
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.a: ; preds = %bb.am, %bb.an
   %.0.i.i.a = phi i32 [ %i.ho, %bb.an ], [ 0, %bb.am ]
   %.not.i138 = icmp ugt i32 %.tr42.ph52.i, %.0.i.i.a
   %i.hp = icmp eq ptr %.1, null                   ; 2 uses
@@ -1999,7 +1999,7 @@ bb.ar:                                            ; preds = %_ZNK4toku3omtIPNS_1
   %i.ig = load i32, ptr %i.if, align 8, !tbaa !129
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit.i
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit.i: ; preds = %bb.ar, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i139
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit.i: ; preds = %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i139, %bb.ar
   %.0.i11.i.i = phi i32 [ %i.ig, %bb.ar ], [ 0, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i139 ] ; 2 uses
   %i.ih = add i32 %.0.i.i.i140, 1
   %i.ii = add i32 %.0.i11.i.i, 2
@@ -2050,7 +2050,7 @@ bb.av:                                            ; preds = %_ZNK4toku3omtIPNS_1
   %i.jg = add i32 %i.jf, 1
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit37.i
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit37.i: ; preds = %bb.av, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i32.i
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit37.i: ; preds = %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i32.i, %bb.av
   %.0.i11.i35.i = phi i32 [ %i.jg, %bb.av ], [ 1, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i32.i ] ; 2 uses
   %i.jh = add i32 %.0.i.i33.i, 1
   %i.ji = add i32 %.0.i11.i35.i, 2
@@ -2077,7 +2077,7 @@ bb.ax:                                            ; preds = %bb.aw
   %i.jv = xor i32 %i.ju, -1
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit39.i
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit39.i: ; preds = %bb.ax, %bb.aw
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit39.i: ; preds = %bb.aw, %bb.ax
   %.0.i38.i = phi i32 [ %i.jv, %bb.ax ], [ -1, %bb.aw ]
   %i.jw = add i32 %.0.i38.i, %.tr42.ph52.i
   %i.jx = getelementptr inbounds nuw i8, ptr %i.hd, i64 16 ; 3 uses
@@ -2208,7 +2208,7 @@ bb.bg:                                            ; preds = %_ZNK4toku3omtIPNS_1
   invoke void @_ZN4toku12range_buffer6appendEPK10__toku_dbtS3_b(ptr noundef nonnull align 8 dereferenceable(60) %i.lp, ptr noundef %i.bw, ptr noundef %i.by, i1 noundef zeroext %i.ls)
           to label %_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9insert_atERKS2_j.exit unwind label %bb.bf
 
-_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9insert_atERKS2_j.exit: ; preds = %.noexc89, %.noexc135, %.noexc132, %bb.be, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i.a, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.thread23.i, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.thread.i, %bb.al, %bb.bg
+_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9insert_atERKS2_j.exit: ; preds = %.noexc89, %.noexc135, %.noexc132, %bb.be, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i.a, %bb.al, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.thread.i, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.thread23.i, %bb.bg
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #21
@@ -2453,7 +2453,7 @@ bb.bw:                                            ; preds = %.preheader, %_ZN4to
   br i1 %i.oy, label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit103, label %bb.bx
 
 bb.bx:                                            ; preds = %bb.bw
-  %i.oz = load i32, ptr %i.e, align 8, !tbaa !65  ; 3 uses
+  %i.oz = load i32, ptr %i.e, align 8, !tbaa !65  ; 2 uses
   %i.pa = icmp eq i32 %i.oz, -1
   %.pre253 = load ptr, ptr %i.h, align 8, !tbaa !51 ; 6 uses
   br i1 %i.pa, label %bb.ce, label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit103.thread172
@@ -2478,11 +2478,12 @@ _ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit103.thread172: ; pred
   br label %.sink.split.i
 
 tailrecurse.i.i110:                               ; preds = %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit103.thread172, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111
-  %12 = phi i32 [ %i.pj, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111 ], [ %i.oz, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit103.thread172 ]
+  %.tr20 = phi ptr [ %i.pi, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111 ], [ %i.e, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit103.thread172 ]
+  %12 = load i32, ptr %.tr20, align 4, !tbaa !65
   %i.pg = zext i32 %12 to i64
   %i.ph = getelementptr inbounds nuw [24 x i8], ptr %.pre253, i64 %i.pg ; 3 uses
-  %i.pi = getelementptr inbounds nuw i8, ptr %i.ph, i64 12
-  %i.pj = load i32, ptr %i.pi, align 4, !tbaa !65 ; 3 uses
+  %i.pi = getelementptr inbounds nuw i8, ptr %i.ph, i64 12 ; 2 uses
+  %i.pj = load i32, ptr %i.pi, align 4, !tbaa !65 ; 2 uses
   %i.pk = icmp eq i32 %i.pj, -1
   br i1 %i.pk, label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit13.i, label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111
 
@@ -2501,9 +2502,9 @@ _ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125: ; preds = %_ZN
   %i.ps = getelementptr inbounds nuw [8 x i8], ptr %i.pp, i64 %i.pr
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit13.i
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit13.i: ; preds = %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111, %tailrecurse.i.i110, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125
-  %.0163177.in = phi ptr [ %i.ps, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125 ], [ %i.ph, %tailrecurse.i.i110 ], [ %i.ph, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111 ]
-  %.0.i12.i = phi i32 [ %i.pb, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125 ], [ %i.pf, %tailrecurse.i.i110 ], [ %i.pf, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111 ]
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit13.i: ; preds = %tailrecurse.i.i110, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125
+  %.0163177.in = phi ptr [ %i.ps, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125 ], [ %i.ph, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111 ], [ %i.ph, %tailrecurse.i.i110 ]
+  %.0.i12.i = phi i32 [ %i.pb, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i125 ], [ %i.pf, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i.i111 ], [ %i.pf, %tailrecurse.i.i110 ]
   %.0163177 = load ptr, ptr %.0163177.in, align 8, !tbaa !125
   %i.pt = add i32 %.0.i12.i, -1
   call void @_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE23maybe_resize_or_convertEj(ptr noundef nonnull align 8 dereferenceable(24) %4, i32 noundef %i.pt)
@@ -2543,7 +2544,7 @@ bb.cc:                                            ; preds = %bb.cb, %bb.ca
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #21
   br label %_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9delete_atEj.exit
 
-_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9delete_atEj.exit: ; preds = %bb.bz, %bb.cc
+_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE9delete_atEj.exit: ; preds = %bb.cc, %bb.bz
   call void @_Z9toku_freePv(ptr noundef %.0163177)
   %.pre252 = load i8, ptr %4, align 8, !tbaa !116, !range !62
   br label %bb.bw, !llvm.loop !189
@@ -2718,7 +2719,7 @@ declare noundef zeroext i1 @_ZN4toku8treenode8is_emptyEv(ptr noundef nonnull ali
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZN4toku8treenode17traverse_overlapsIZNS_L37iterate_and_get_overlapping_row_locksEPKNS_15concurrent_tree15locked_keyrangeEPNS_13GrowableArrayINS_8row_lockEEEE11copy_fn_objEEvRKNS_8keyrangeEPT_(ptr noundef nonnull align 8 dereferenceable(202) %0, ptr noundef nonnull align 8 dereferenceable(81) %1, ptr noundef nonnull %2) unnamed_addr #0 align 2 {
 bb.a:
-  %.sroa.04.i26 = alloca %"class.toku::keyrange", align 8 ; 4 uses
+  %.sroa.04 = alloca %"class.toku::keyrange", align 8 ; 4 uses
   %.sroa.04.i = alloca %"class.toku::keyrange", align 8 ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !135
@@ -2802,8 +2803,8 @@ bb.i:                                             ; preds = %bb.h
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !138
   %.val = load ptr, ptr %2, align 8, !tbaa !85    ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.04.i26)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(81) %.sroa.04.i26, ptr noundef nonnull readonly align 8 dereferenceable(81) %i.c, i64 81, i1 false)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.04)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(81) %.sroa.04, ptr noundef nonnull readonly align 8 dereferenceable(81) %i.c, i64 81, i1 false)
   %i.ag = getelementptr inbounds nuw i8, ptr %.val, i64 8 ; 3 uses
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !104 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %.val, i64 16 ; 2 uses
@@ -2829,20 +2830,20 @@ bb.k:                                             ; preds = %bb.h
   %.not23 = icmp eq ptr %i.ap, null
   br i1 %.not23, label %bb.n, label %bb.l
 
-.thread:                                          ; preds = %bb.j, %bb.i
+.thread:                                          ; preds = %bb.i, %bb.j
   %i.aq = phi i64 [ %.pre1.i.i30, %bb.j ], [ %i.ah, %bb.i ] ; 2 uses
   %i.ar = phi ptr [ %i.an, %bb.j ], [ %.pre.i.i28, %bb.i ]
   %i.as = add i64 %i.aq, 1
   store i64 %i.as, ptr %i.ag, align 8, !tbaa !104
   %i.at = getelementptr inbounds nuw [112 x i8], ptr %i.ar, i64 %i.aq ; 4 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.at, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.04.i26, i64 88, i1 false), !tbaa.struct !112
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.at, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.04, i64 88, i1 false), !tbaa.struct !112
   %.sroa.45.0..sroa_idx.i31 = getelementptr inbounds nuw i8, ptr %i.at, i64 88
   store i64 %i.ab, ptr %.sroa.45.0..sroa_idx.i31, align 8, !tbaa !42
   %.sroa.5.0..sroa_idx.i32 = getelementptr inbounds nuw i8, ptr %i.at, i64 96
   store i8 %i.ad, ptr %.sroa.5.0..sroa_idx.i32, align 8, !tbaa !95
   %.sroa.7.0..sroa_idx.i33 = getelementptr inbounds nuw i8, ptr %i.at, i64 104
   store ptr %i.af, ptr %.sroa.7.0..sroa_idx.i33, align 8, !tbaa !106
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.04.i26)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.04)
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 176
   %i.av = tail call noundef ptr @_ZN4toku8treenode9child_ptr10get_lockedEv(ptr noundef nonnull align 8 dereferenceable(16) %i.au) ; 2 uses
   %.not2335 = icmp eq ptr %i.av, null
@@ -2958,7 +2959,7 @@ bb.k:                                             ; preds = %.thread, %bb.j, %bb
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZZN4tokuL38iterate_and_get_overlapping_row_locks2EPKNS_15concurrent_tree15locked_keyrangeEPK10__toku_dbtS6_PNS_10comparatorEmPNS_13GrowableArrayINS_8row_lockEEEEN11copy_fn_obj2fnERKNS_8keyrangeEmbP11TxnidVector(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(81) %1, i64 noundef %2, i1 noundef zeroext %3, ptr noundef %4) unnamed_addr #0 align 2 {
 bb.a:
-  %.sroa.017 = alloca %"class.toku::keyrange", align 8 ; 4 uses
+  %.sroa.015 = alloca %"class.toku::keyrange", align 8 ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8, !tbaa !88, !range !62, !noundef !63
   %i.c = trunc nuw i8 %i.b to i1
@@ -3033,7 +3034,7 @@ bb.k:                                             ; preds = %bb.j
   %i.af = tail call noundef zeroext i1 @_Z20toku_dbt_is_infinitePK10__toku_dbt(ptr noundef %i.ad)
   br i1 %i.af, label %.critedge.i11, label %bb.l, !prof !58
 
-.critedge.i11:                                    ; preds = %bb.k, %bb.j
+.critedge.i11:                                    ; preds = %bb.j, %bb.k
   %i.ag = tail call noundef i32 @_Z25toku_dbt_infinite_comparePK10__toku_dbtS1_(ptr noundef %i.ac, ptr noundef %i.ad)
   br label %_ZNK4toku10comparatorclEPK10__toku_dbtS3_.exit12
 
@@ -3080,8 +3081,8 @@ _ZNK4toku10comparatorclEPK10__toku_dbtS3_.exit12: ; preds = %.critedge.i11, %bb.
   br label %bb.q
 
 bb.q:                                             ; preds = %.sink.split, %bb.b, %_ZNK4toku10comparatorclEPK10__toku_dbtS3_.exit, %_ZNK4toku10comparatorclEPK10__toku_dbtS3_.exit12
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.017)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(81) %.sroa.017, ptr noundef nonnull align 8 dereferenceable(81) %1, i64 81, i1 false)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.015)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(81) %.sroa.015, ptr noundef nonnull align 8 dereferenceable(81) %1, i64 81, i1 false)
   %i.ax = load ptr, ptr %0, align 8, !tbaa !90    ; 4 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 8 ; 3 uses
   %i.az = load i64, ptr %i.ay, align 8, !tbaa !104 ; 2 uses
@@ -3109,14 +3110,14 @@ _ZN4toku13GrowableArrayINS_8row_lockEE4pushES1_.exit: ; preds = %bb.q, %bb.r
   %i.bj = add i64 %i.bg, 1
   store i64 %i.bj, ptr %i.ay, align 8, !tbaa !104
   %i.bk = getelementptr inbounds nuw [112 x i8], ptr %i.bh, i64 %i.bg ; 4 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.bk, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.017, i64 88, i1 false), !tbaa.struct !112
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.bk, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.015, i64 88, i1 false), !tbaa.struct !112
   %.sroa.418.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bk, i64 88
   store i64 %2, ptr %.sroa.418.0..sroa_idx, align 8, !tbaa !42
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bk, i64 96
   store i8 %i.bi, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !95
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bk, i64 104
   store ptr %4, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !106
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.015)
   ret void
 }
 
@@ -3519,7 +3520,7 @@ _ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE16convert_to_arrayEv.exit: ; preds
   store i32 0, ptr %i.z, align 8, !tbaa !51
   br label %_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE18maybe_resize_arrayEj.exit
 
-_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE18maybe_resize_arrayEj.exit: ; preds = %bb.h, %bb.e, %bb.b, %_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE16convert_to_arrayEv.exit
+_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE18maybe_resize_arrayEj.exit: ; preds = %bb.h, %bb.b, %bb.e, %_ZN4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE16convert_to_arrayEv.exit
   ret void
 }
 
@@ -3550,7 +3551,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = load i32, ptr %i.l, align 8, !tbaa !129
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i: ; preds = %bb.d, %bb.c
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE4sizeEv.exit.i: ; preds = %bb.c, %bb.d
   %.0.i.i = phi i32 [ 0, %bb.c ], [ %i.m, %bb.d ] ; 2 uses
   %i.n = shl i32 %.0.i.i, 1
   %i.o = tail call i32 @llvm.umax.i32(i32 %i.n, i32 4) ; 2 uses
@@ -3953,7 +3954,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cr = load i32, ptr %i.cq, align 8, !tbaa !129
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i60
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i60: ; preds = %bb.m, %bb.l
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i60: ; preds = %bb.l, %bb.m
   %.0.i.i61 = phi i32 [ %i.cr, %bb.m ], [ 0, %bb.l ] ; 2 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.ck, i64 16
   %i.ct = load i32, ptr %i.cs, align 4, !tbaa !65 ; 2 uses
@@ -3967,7 +3968,7 @@ bb.n:                                             ; preds = %_ZNK4toku3omtIPNS_1
   %i.cy = load i32, ptr %i.cx, align 8, !tbaa !129
   br label %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit65
 
-_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit65: ; preds = %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i60, %bb.n
+_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE19will_need_rebalanceERKNS_12omt_internal17subtree_templatedILb0EEEii.exit65: ; preds = %bb.n, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i60
   %.0.i11.i63 = phi i32 [ %i.cy, %bb.n ], [ 0, %_ZNK4toku3omtIPNS_18txnid_range_bufferES2_Lb0EE7nweightERKNS_12omt_internal17subtree_templatedILb0EEE.exit.i60 ] ; 2 uses
   %i.cz = add i32 %.0.i.i61, 1
   %i.da = add i32 %.0.i11.i63, 1

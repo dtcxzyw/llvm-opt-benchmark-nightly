@@ -205,11 +205,11 @@ _RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7Node
   store i64 %i.da, ptr %.sroa.511.0..sroa_idx.i.i.i.i, align 8, !noalias !329
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !329
   call fastcc void @_RINvMs_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB7_4node6HandleINtBY_7NodeRefNtNtBY_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1v_4LeafENtB1v_2KVE14remove_leaf_kvNCNvMs5_NtNtB7_3map5entryINtB2V_13OccupiedEntryjB1M_E9remove_kv0NtNtBb_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull dereferenceable(1) %i.e) #16, !noalias !331
-  %i.db = load i64, ptr %i.a, align 8, !noalias !329, !noundef !4
+  %i.db = load i64, ptr %i.a, align 8, !noalias !329, !noundef !4 ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.014.0.copyload.i.i.i.i = load ptr, ptr %i.dc, align 8, !noalias !329, !nonnull !4, !noundef !4 ; 3 uses
   %.sroa.415.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %.sroa.415.0.copyload.i.i.i.i = load i64, ptr %.sroa.415.0..sroa_idx.i.i.i.i, align 8, !noalias !329 ; 2 uses
+  %.sroa.415.0.copyload.i.i.i.i = load i64, ptr %.sroa.415.0..sroa_idx.i.i.i.i, align 8, !noalias !329
   %.sroa.5.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %.sroa.5.0.copyload.i.i.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i.i.i, align 8, !noalias !329 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !329
@@ -217,40 +217,42 @@ _RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7Node
   %i.de = load i16, ptr %i.dd, align 2, !noalias !332, !noundef !4
   %i.df = zext i16 %i.de to i64
   %i.dg = icmp ult i64 %.sroa.5.0.copyload.i.i.i.i, %i.df
-  br i1 %i.dg, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a, label %.lr.ph.i13.i.i.i.i
+  br i1 %i.dg, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i, label %.lr.ph.i13.i.i.i.i
 
-.lr.ph.i13.i.i.i.i:                               ; preds = %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i, %.lr.ph.i13.i.i.i.i
-  %.sroa.0.021.i.i.i.i.i = phi ptr [ %i.dh, %.lr.ph.i13.i.i.i.i ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ] ; 2 uses
-  %.sroa.5.020.i.i.i.i.i = phi i64 [ %2, %.lr.ph.i13.i.i.i.i ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ]
-  %i.dh = load ptr, ptr %.sroa.0.021.i.i.i.i.i, align 8, !noalias !333, !nonnull !4, !noundef !4 ; 3 uses
-  %2 = add i64 %.sroa.5.020.i.i.i.i.i, 1          ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0.021.i.i.i.i.i, i64 96
-  %4 = load i16, ptr %3, align 8, !noalias !333   ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.dh, i64 98
-  %6 = load i16, ptr %5, align 2, !noalias !332, !noundef !4
-  %7 = icmp ult i16 %4, %6
-  br i1 %7, label %._crit_edge.loopexit.i.i.i.i.i, label %.lr.ph.i13.i.i.i.i
+.lr.ph.i13.i.i.i.i:                               ; preds = %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a
+  %.sroa.0.021.i.i.i.i.i = phi ptr [ %i.dh, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ] ; 2 uses
+  %.sroa.5.020.i.i.i.i.i = phi i64 [ %3, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ] ; 2 uses
+  %i.dh = load ptr, ptr %.sroa.0.021.i.i.i.i.i, align 8, !noalias !333, !noundef !4 ; 4 uses
+  %.not.i.i.i.i.i.i = icmp eq ptr %i.dh, null
+  br i1 %.not.i.i.i.i.i.i, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.thread.i.i.i.i, label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a
 
-._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %.lr.ph.i13.i.i.i.i
-  %i.di = zext i16 %4 to i64
-  br label %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a
+._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a
+  %i.di = zext i16 %5 to i64
+  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i
 
-_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a: ; preds = %._crit_edge.loopexit.i.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i
-  %.sroa.7.0.i.i.i.i = phi i64 [ %i.di, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.5.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ] ; 2 uses
-  %.sroa.528.0.i.i.i.i = phi i64 [ %2, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.415.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ]
-  %.sroa.027.0.i.i.i.i = phi ptr [ %i.dh, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ]
-  %i.dj = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.i.i, i64 8
-  %8 = getelementptr inbounds nuw [8 x i8], ptr %i.dj, i64 %.sroa.7.0.i.i.i.i
-  store i64 %i.db, ptr %8, align 8, !noalias !329
-  %9 = icmp eq i64 %.sroa.528.0.i.i.i.i, 0
-  br i1 %9, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i, label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i
-
-_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i: ; preds = %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a
-  %10 = icmp samesign ult i64 %.sroa.7.0.i.i.i.i, 11
-  tail call void @llvm.assume(i1 %10)
+_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.thread.i.i.i.i: ; preds = %.lr.ph.i13.i.i.i.i
+  %2 = getelementptr inbounds nuw [8 x i8], ptr inttoptr (i64 8 to ptr), i64 %.sroa.5.020.i.i.i.i.i
+  store i64 %i.db, ptr %2, align 8, !noalias !329
   br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i
 
-_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a
+_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i.a: ; preds = %.lr.ph.i13.i.i.i.i
+  %3 = add i64 %.sroa.5.020.i.i.i.i.i, 1
+  %4 = getelementptr inbounds nuw i8, ptr %.sroa.0.021.i.i.i.i.i, i64 96
+  %5 = load i16, ptr %4, align 8, !noalias !333   ; 2 uses
+  %i.dj = getelementptr inbounds nuw i8, ptr %i.dh, i64 98
+  %6 = load i16, ptr %i.dj, align 2, !noalias !332, !noundef !4
+  %7 = icmp ult i16 %5, %6
+  br i1 %7, label %._crit_edge.loopexit.i.i.i.i.i, label %.lr.ph.i13.i.i.i.i
+
+_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i: ; preds = %._crit_edge.loopexit.i.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i
+  %.sroa.7.0.i.i.i.i = phi i64 [ %i.di, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.5.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ]
+  %.sroa.027.0.i.i.i.i = phi ptr [ %i.dh, %._crit_edge.loopexit.i.i.i.i.i ], [ %.sroa.014.0.copyload.i.i.i.i, %_RNvMsn_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1k_14LeafOrInternalE14last_leaf_edgeCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i.i ]
+  %8 = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.i.i, i64 8
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %.sroa.7.0.i.i.i.i
+  store i64 %i.db, ptr %9, align 8, !noalias !329
+  br label %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i
+
+_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.i: ; preds = %_RINvMs0_NtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB8_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker3MutjNtNtB8_7set_val9SetValZSTNtB1w_8InternalENtB1w_2KVE18remove_internal_kvNCNvMs5_NtNtB8_3map5entryINtB34_13OccupiedEntryjB1N_E9remove_kv0NtNtBc_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i.loopexit.i, %_RNvMsh_NtNtNtCsbqH9stoieM8_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtB10_7NodeRefNtNtB10_6marker3MutjNtNtB7_7set_val9SetValZSTNtB1y_4LeafENtB1y_4EdgeE7next_kvCs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.thread.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !329
   br label %_RINvMNtNtNtCsbqH9stoieM8_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutjNtNtB5_7set_val9SetValZSTNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs5_NtNtB5_3map5entryINtB38_13OccupiedEntryjB1K_E9remove_kv0NtNtB9_5alloc6GlobalECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit.i.i
 
@@ -653,7 +655,7 @@ bb.e:                                             ; preds = %bb.d
   call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.b, i64 noundef range(i64 24, 3193) 88, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtCslCQgxiHprg6_19iceoryx2_bb_testing15abandon_tracker13AbandonTackerERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtCslCQgxiHprg6_19iceoryx2_bb_testing15abandon_tracker13AbandonTackerERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtCslCQgxiHprg6_19iceoryx2_bb_testing15abandon_tracker13AbandonTackerEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit, %bb.d, %bb.e
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtCslCQgxiHprg6_19iceoryx2_bb_testing15abandon_tracker13AbandonTackerERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtCslCQgxiHprg6_19iceoryx2_bb_testing15abandon_tracker13AbandonTackerEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit, %bb.e, %bb.d
   ret void
 }
 
@@ -693,7 +695,7 @@ bb.d:                                             ; preds = %bb.c
   call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.b, i64 noundef range(i64 24, 3193) 88, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21arc_sync_policy_trait21arc_sync_policy_trait10TestAtomicERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21arc_sync_policy_trait21arc_sync_policy_trait10TestAtomicERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21arc_sync_policy_trait21arc_sync_policy_trait10TestAtomicEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit, %bb.c, %bb.d
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21arc_sync_policy_trait21arc_sync_policy_trait10TestAtomicERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix5mutex11MutexHandleNtNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21arc_sync_policy_trait21arc_sync_policy_trait10TestAtomicEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit, %bb.d, %bb.c
   ret void
 }
 
@@ -717,7 +719,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 3193) 48, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsINtNtNtNtB1h_13shared_memory6common7details16AllocatorDetailsNtNtNtB1h_13shm_allocator14pool_allocator13PoolAllocatorEERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsINtNtNtNtB1h_13shared_memory6common7details16AllocatorDetailsNtNtNtB1h_13shm_allocator14pool_allocator13PoolAllocatorEERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.b, %bb.c
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsINtNtNtNtB1h_13shared_memory6common7details16AllocatorDetailsNtNtNtB1h_13shm_allocator14pool_allocator13PoolAllocatorEERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.c, %bb.b
   ret void
 }
 
@@ -741,7 +743,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 3193) 48, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsINtNtNtNtB1h_5event6common7details10ManagementINtNtNtNtCsej06kWhEKj7_21iceoryx2_bb_lock_free4mpmc7bit_set7details6BitSetINtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr18RelocatablePointerNtNtCs1xtDLGvwb7z_23iceoryx2_bb_concurrency6atomic8AtomicU8EENtNtNtB2C_16signal_mechanism9semaphore9SemaphoreEERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsINtNtNtNtB1h_5event6common7details10ManagementINtNtNtNtCsej06kWhEKj7_21iceoryx2_bb_lock_free4mpmc7bit_set7details6BitSetINtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr18RelocatablePointerNtNtCs1xtDLGvwb7z_23iceoryx2_bb_concurrency6atomic8AtomicU8EENtNtNtB2C_16signal_mechanism9semaphore9SemaphoreEERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.b, %bb.c
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsINtNtNtNtB1h_5event6common7details10ManagementINtNtNtNtCsej06kWhEKj7_21iceoryx2_bb_lock_free4mpmc7bit_set7details6BitSetINtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr18RelocatablePointerNtNtCs1xtDLGvwb7z_23iceoryx2_bb_concurrency6atomic8AtomicU8EENtNtNtB2C_16signal_mechanism9semaphore9SemaphoreEERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.c, %bb.b
   ret void
 }
 
@@ -765,7 +767,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 3193) 48, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21dynamic_storage_trait8TestDataERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21dynamic_storage_trait8TestDataERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.b, %bb.c
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsNtNtCs9WeDvfThRIv_30iceoryx2_cal_conformance_tests21dynamic_storage_trait8TestDataERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.c, %bb.b
   ret void
 }
 
@@ -789,7 +791,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 3193) 48, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsNtNtNtNtB1h_20zero_copy_connection6common7details20SharedManagementDataERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsNtNtNtNtB1h_20zero_copy_connection6common7details20SharedManagementDataERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.b, %bb.c
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsNtNtNtNtB1h_20zero_copy_connection6common7details20SharedManagementDataERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.c, %bb.b
   ret void
 }
 
@@ -813,7 +815,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 3193) 48, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsyERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsyERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.b, %bb.c
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakINtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local14StorageDetailsyERNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.c, %bb.b
   ret void
 }
 
@@ -832,10 +834,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   fence acquire
-  tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 3193) 24, i64 noundef 8) #16
+  tail call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %i.a, i64 noundef range(i64 24, 89) 24, i64 noundef 8) #16
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix7barrier7BarrierRNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit
 
-_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix7barrier7BarrierRNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.b, %bb.c
+_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc4sync4WeakNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix7barrier7BarrierRNtNtBG_5alloc6GlobalEECs30iCg3ulVG3_37iceoryx2_cal_conformance_tests_common.exit: ; preds = %bb.a, %bb.c, %bb.b
   ret void
 }
 

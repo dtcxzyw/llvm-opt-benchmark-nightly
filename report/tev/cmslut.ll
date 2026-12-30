@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.m = add i16 %i.l, 32767
   br label %_cmsQuickSaturateWord.exit
 
-_cmsQuickSaturateWord.exit:                       ; preds = %bb.a, %bb.b, %bb.c
+_cmsQuickSaturateWord.exit:                       ; preds = %bb.c, %bb.a, %bb.b
   %.0.i = phi i16 [ %i.m, %bb.c ], [ 0, %bb.a ], [ -1, %bb.b ]
   ret i16 %.0.i
 }
@@ -608,7 +608,7 @@ bb.c:                                             ; preds = %bb.d
   %i.d = icmp eq i64 %indvars.iv.next.i, 0
   br i1 %i.d, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !1
 
-.lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.preheader.i
+.lr.ph.i:                                         ; preds = %.lr.ph.preheader.i, %bb.c
   %indvars.iv.i = phi i64 [ %i.c, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.c ] ; 2 uses
   %.018.i = phi i32 [ 1, %.lr.ph.preheader.i ], [ %i.i, %bb.c ]
   %i.e = getelementptr [4 x i8], ptr %1, i64 %indvars.iv.i
@@ -1011,15 +1011,17 @@ vector.body33:                                    ; preds = %vector.body33, %vec
   %i.ab = fmul <4 x double> %i.aa, splat (double 6.553500e+04)
   %i.ac = fadd <4 x double> %i.ab, splat (double 5.000000e-01) ; 3 uses
   %i.ad = fcmp ugt <4 x double> %i.ac, zeroinitializer
-  %3 = fcmp oge <4 x double> %i.ac, splat (double 6.553500e+04)
+  %3 = fcmp ult <4 x double> %i.ac, splat (double 6.553500e+04) ; 2 uses
+  %4 = and <4 x i1> %i.ad, %3
   %i.ae = fadd <4 x double> %i.ac, splat (double -3.276700e+04)
   %i.af = fadd <4 x double> %i.ae, splat (double f0x4238000000000000)
   %i.ag = bitcast <4 x double> %i.af to <4 x i64>
   %i.ah = lshr <4 x i64> %i.ag, splat (i64 16)
   %i.ai = trunc <4 x i64> %i.ah to <4 x i16>
   %i.aj = add <4 x i16> %i.ai, splat (i16 32767)
-  %predphi = select <4 x i1> %3, <4 x i16> splat (i16 -1), <4 x i16> %i.aj
-  %predphi36 = select <4 x i1> %i.ad, <4 x i16> %predphi, <4 x i16> zeroinitializer
+  %5 = xor <4 x i1> %3, splat (i1 true)
+  %predphi = sext <4 x i1> %5 to <4 x i16>
+  %predphi36 = select <4 x i1> %4, <4 x i16> %i.aj, <4 x i16> %predphi
   %i.ak = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %index34
   store <4 x i16> %predphi36, ptr %i.ak, align 2, !tbaa !57
   %index.next37 = add nuw i64 %index34, 4         ; 2 uses
@@ -1057,7 +1059,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ay = add i16 %i.ax, 32767
   br label %_cmsQuickSaturateWord.exit.i
 
-_cmsQuickSaturateWord.exit.i:                     ; preds = %bb.c, %bb.b, %.lr.ph.i19
+_cmsQuickSaturateWord.exit.i:                     ; preds = %.lr.ph.i19, %bb.b, %bb.c
   %.0.i.i = phi i16 [ %i.ay, %bb.c ], [ 0, %.lr.ph.i19 ], [ -1, %bb.b ]
   %i.az = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %indvars.iv.i20
   store i16 %.0.i.i, ptr %i.az, align 2, !tbaa !57

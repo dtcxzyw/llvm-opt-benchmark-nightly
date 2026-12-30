@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %._crit_edge342.spli
   call void @dt_gaussian_free(ptr noundef nonnull %i.nn) #25
   br label %dt_gaussian_mean_blur.exit
 
-dt_gaussian_mean_blur.exit:                       ; preds = %._crit_edge342.split, %bb.i
+dt_gaussian_mean_blur.exit:                       ; preds = %bb.i, %._crit_edge342.split
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #25
   %i.no = load i32, ptr %i.lu, align 4, !tbaa !144 ; 2 uses
@@ -608,7 +608,7 @@ bb.q:                                             ; preds = %bb.p
   call void @g_mutex_unlock(ptr noundef nonnull %i.aaj) #25
   br i1 %.not40.i, label %bb.u, label %bb.v
 
-.lr.ph.i:                                         ; preds = %._crit_edge.i, %.lr.ph6.split.i
+.lr.ph.i:                                         ; preds = %.lr.ph6.split.i, %._crit_edge.i
   %indvars.iv.i232 = phi i64 [ 0, %.lr.ph6.split.i ], [ %indvars.iv.next.i234, %._crit_edge.i ] ; 2 uses
   %.reass.i = mul i64 %factor.op.mul.i, %indvars.iv.i232
   %i.aal = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %.reass.i
@@ -619,7 +619,7 @@ bb.q:                                             ; preds = %bb.p
   %exitcond9.not.i = icmp eq i64 %indvars.iv.next.i234, %wide.trip.count.i231
   br i1 %exitcond9.not.i, label %._crit_edge7.split.i, label %.lr.ph.i
 
-bb.r:                                             ; preds = %bb.t, %.lr.ph.i
+bb.r:                                             ; preds = %.lr.ph.i, %bb.t
   %.03.i = phi i32 [ 0, %.lr.ph.i ], [ %i.aen, %bb.t ]
   %.0342.i = phi ptr [ %i.aal, %.lr.ph.i ], [ %i.aeo, %bb.t ] ; 2 uses
   %i.aam = load <3 x float>, ptr %.0342.i, align 4, !tbaa !31 ; 2 uses
@@ -757,7 +757,7 @@ bb.v:                                             ; preds = %bb.u, %._crit_edge7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   br label %_update_histogram.exit
 
-_update_histogram.exit:                           ; preds = %bb.v, %bb.p, %bb.o, %.loopexit, %.thread, %bb.b, %bb.a
+_update_histogram.exit:                           ; preds = %bb.v, %bb.p, %.loopexit, %bb.o, %.thread, %bb.b, %bb.a
   ret void
 }
 
@@ -829,7 +829,7 @@ bb.a:
   %i.c = alloca float, align 4                    ; 4 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %_ucs_hue_to_ryb_hue.exit.i, %bb.a
+bb.b:                                             ; preds = %bb.a, %_ucs_hue_to_ryb_hue.exit.i
   %indvars.iv.i = phi i64 [ 0, %bb.a ], [ %indvars.iv.next.i, %_ucs_hue_to_ryb_hue.exit.i ] ; 3 uses
   %i.d = trunc nuw nsw i64 %indvars.iv.i to i32
   %i.e = uitofp nsz nneg i32 %i.d to float
@@ -986,7 +986,7 @@ bb.g:                                             ; preds = %bb.e
   %i.dx = fadd reassoc nsz arcp contract afn float %i.dw, 4.000000e+00
   br label %_dt_RGB_2_Hue.exit.i.i.i
 
-_dt_RGB_2_Hue.exit.i.i.i:                         ; preds = %bb.g, %bb.f, %bb.d
+_dt_RGB_2_Hue.exit.i.i.i:                         ; preds = %bb.d, %bb.g, %bb.f
   %.0.i.i.i.i = phi nsz float [ %i.dq, %bb.d ], [ %i.du, %bb.f ], [ %i.dx, %bb.g ]
   %i.dy = fmul reassoc nsz arcp contract afn float %.0.i.i.i.i, f0x3E2AAAAB ; 2 uses
   %i.dz = tail call reassoc nsz arcp contract afn float @llvm.floor.f32(float %i.dy)
@@ -1196,7 +1196,7 @@ vector.body:                                      ; preds = %.lr.ph.i
   %trip.count.minus.1 = add nsw i64 %wide.trip.count.i, -1
   %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %trip.count.minus.1, i64 0
   %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer
-  %i.af = icmp uge <4 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3> ; 3 uses
+  %i.af = icmp uge <4 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3> ; 4 uses
   %unmaskedload = load <4 x float>, ptr %i.f, align 16, !tbaa !31
   %i.ag = fmul reassoc nsz arcp contract afn <4 x float> %unmaskedload, splat (float 7.200000e+02) ; 2 uses
   %i.ah = fptosi <4 x float> %i.ag to <4 x i32>   ; 2 uses
@@ -1211,14 +1211,15 @@ vector.body:                                      ; preds = %.lr.ph.i
   %wide.gep69 = getelementptr inbounds [4 x i8], ptr @s_ryb_to_ucs_lut, <4 x i64> %i.an
   %wide.masked.gather70 = call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep69, <4 x i1> %i.af, <4 x float> poison), !tbaa !31 ; 4 uses
   %i.ao = fsub reassoc nsz arcp contract afn <4 x float> %wide.masked.gather70, %wide.masked.gather
-  %4 = fcmp reassoc nsz arcp contract afn ogt <4 x float> %i.ao, splat (float 5.000000e-01) ; 2 uses
+  %4 = fcmp reassoc nsz arcp contract afn ule <4 x float> %i.ao, splat (float 5.000000e-01) ; 2 uses
   %i.ap = fsub reassoc nsz arcp contract afn <4 x float> %wide.masked.gather, %wide.masked.gather70
-  %5 = fcmp reassoc nsz arcp contract afn ule <4 x float> %i.ap, splat (float 5.000000e-01)
+  %5 = fcmp reassoc nsz arcp contract afn ogt <4 x float> %i.ap, splat (float 5.000000e-01)
   %i.aq = fadd reassoc nsz arcp contract afn <4 x float> %wide.masked.gather, splat (float -1.000000e+00)
   %i.ar = fadd reassoc nsz arcp contract afn <4 x float> %wide.masked.gather70, splat (float -1.000000e+00)
-  %predphi = select nsz <4 x i1> %4, <4 x float> %i.ar, <4 x float> %wide.masked.gather70
-  %6 = or <4 x i1> %4, %5
-  %predphi71 = select nsz <4 x i1> %6, <4 x float> %wide.masked.gather, <4 x float> %i.aq ; 2 uses
+  %predphi = select nsz <4 x i1> %4, <4 x float> %wide.masked.gather70, <4 x float> %i.ar
+  %6 = and <4 x i1> %4, %5
+  %7 = select <4 x i1> %i.af, <4 x i1> %6, <4 x i1> zeroinitializer
+  %predphi71 = select <4 x i1> %7, <4 x float> %i.aq, <4 x float> %wide.masked.gather ; 2 uses
   %i.as = sitofp reassoc nsz arcp contract afn <4 x i32> %i.ah to <4 x float>
   %i.at = fsub reassoc nsz arcp contract afn <4 x float> %i.ag, %i.as
   %i.au = fsub reassoc nsz arcp contract afn <4 x float> %predphi, %predphi71
@@ -1279,7 +1280,7 @@ bb.g:                                             ; preds = %scalar.ph
   %spec.select.i.i.i = select nsz i1 %i.by, float %i.bz, float %i.bq
   br label %_ryb_to_ucs_fast.exit.i.a
 
-_ryb_to_ucs_fast.exit.i.a:                        ; preds = %bb.g, %bb.f
+_ryb_to_ucs_fast.exit.i.a:                        ; preds = %bb.f, %bb.g
   %.014.i.i.i = phi nsz float [ %i.bw, %bb.f ], [ %i.bt, %bb.g ]
   %.013.i.i.i = phi nsz float [ %i.bq, %bb.f ], [ %spec.select.i.i.i, %bb.g ] ; 2 uses
   %i.ca = sitofp reassoc nsz arcp contract afn i32 %i.bk to float
@@ -1440,7 +1441,7 @@ _ryb_to_ucs_fast.exit.i.3:                        ; preds = %bb.m, %bb.l
   %i.fo = icmp slt i32 %i.fk, 2
   br i1 %i.fo, label %bb.n, label %_init_custom_nodes_from_rule.exit
 
-bb.n:                                             ; preds = %.loopexit.i, %.loopexit.thread.i
+bb.n:                                             ; preds = %.loopexit.thread.i, %.loopexit.i
   %i.fp = phi ptr [ %i.be, %.loopexit.thread.i ], [ %i.fn, %.loopexit.i ]
   %i.fq = getelementptr inbounds nuw i8, ptr %i.l, i64 20
   %i.fr = load float, ptr %i.fq, align 4, !tbaa !31
@@ -1668,13 +1669,13 @@ _paint_hue_slider.exit.preheader.i:               ; preds = %_ryb_to_ucs_fast.ex
   %i.kp = getelementptr inbounds nuw i8, ptr %i.j, i64 152 ; 2 uses
   br label %bb.u
 
-bb.u:                                             ; preds = %_paint_hue_slider.exit13.i, %_paint_hue_slider.exit.preheader.i
+bb.u:                                             ; preds = %_paint_hue_slider.exit.preheader.i, %_paint_hue_slider.exit13.i
   %indvars.iv.i39 = phi i64 [ 0, %_paint_hue_slider.exit.preheader.i ], [ %indvars.iv.next.i40, %_paint_hue_slider.exit13.i ] ; 2 uses
   %i.kq = getelementptr inbounds nuw [8 x i8], ptr %i.kp, i64 %indvars.iv.i39
   %i.kr = load ptr, ptr %i.kq, align 8, !tbaa !124
   br label %bb.v
 
-bb.v:                                             ; preds = %dt_UCS_JCH_to_sRGB.exit.i, %bb.u
+bb.v:                                             ; preds = %bb.u, %dt_UCS_JCH_to_sRGB.exit.i
   %.06.i4.i = phi i32 [ 0, %bb.u ], [ %i.so, %dt_UCS_JCH_to_sRGB.exit.i ] ; 2 uses
   %i.ks = uitofp nsz nneg i32 %.06.i4.i to float  ; 2 uses
   %i.kt = fmul reassoc nnan nsz arcp contract afn float %i.ks, f0x3D579436
@@ -1707,7 +1708,7 @@ bb.x:                                             ; preds = %bb.v
   %spec.select.i.i.i7.i = select nsz i1 %i.lk, float %i.ll, float %i.lc
   br label %_ryb_to_ucs_fast.exit.i8.i
 
-_ryb_to_ucs_fast.exit.i8.i:                       ; preds = %bb.x, %bb.w
+_ryb_to_ucs_fast.exit.i8.i:                       ; preds = %bb.w, %bb.x
   %.014.i.i.i9.i = phi nsz float [ %i.li, %bb.w ], [ %i.lf, %bb.x ]
   %.013.i.i.i10.i = phi nsz float [ %i.lc, %bb.w ], [ %spec.select.i.i.i7.i, %bb.x ] ; 2 uses
   %i.lm = sitofp reassoc nsz arcp contract afn i32 %.fr.i5.i to float
@@ -2049,7 +2050,7 @@ bb.av:                                            ; preds = %bb.au
   %i.tg = icmp eq ptr %1, %i.tf
   br label %.loopexit.i44
 
-.loopexit.i44:                                    ; preds = %bb.av, %bb.au, %bb.at, %.preheader.i43, %bb.as
+.loopexit.i44:                                    ; preds = %bb.av, %.preheader.i43, %bb.at, %bb.au, %bb.as
   %.1.i = phi i1 [ true, %bb.as ], [ true, %bb.au ], [ true, %.preheader.i43 ], [ true, %bb.at ], [ %i.tg, %bb.av ]
   %.not25.i = icmp eq ptr %1, null
   br i1 %.not25.i, label %.critedge.i, label %bb.aw
@@ -2069,12 +2070,12 @@ bb.ax:                                            ; preds = %bb.aw
   call void @dt_iop_request_focus(ptr noundef nonnull %0) #25
   br label %bb.ay
 
-bb.ay:                                            ; preds = %.critedge.i, %bb.ax, %bb.aw
+bb.ay:                                            ; preds = %bb.aw, %bb.ax, %.critedge.i
   %.val.i = load ptr, ptr %i.k, align 8, !tbaa !75
   call fastcc void @_push_to_vectorscope(ptr %.val.i)
   br label %_sync_vectorscope_if_enabled.exit
 
-_sync_vectorscope_if_enabled.exit:                ; preds = %bb.ay, %bb.ax, %bb.ar, %bb.aq, %_paint_all_hue_sliders.exit, %bb.a
+_sync_vectorscope_if_enabled.exit:                ; preds = %bb.ax, %bb.ay, %_paint_all_hue_sliders.exit, %bb.aq, %bb.ar, %bb.a
   ret void
 }
 
@@ -2320,7 +2321,7 @@ bb.b:                                             ; preds = %.lr.ph, %_paint_sat
   %i.u = insertelement <2 x float> %i.t, float %i.s, i64 1 ; 2 uses
   br label %dt_UCS_JCH_to_xyY.exit.i.i10
 
-dt_UCS_JCH_to_xyY.exit.i.i10:                     ; preds = %dt_UCS_JCH_to_sRGB.exit17, %bb.b
+dt_UCS_JCH_to_xyY.exit.i.i10:                     ; preds = %bb.b, %dt_UCS_JCH_to_sRGB.exit17
   %.029.i.i = phi i32 [ 0, %bb.b ], [ %i.cx, %dt_UCS_JCH_to_sRGB.exit17 ]
   %.02428.i.i = phi float [ 2.000000e+00, %bb.b ], [ %.024..i.i, %dt_UCS_JCH_to_sRGB.exit17 ] ; 2 uses
   %.02527.i.i = phi float [ 0.000000e+00, %bb.b ], [ %..025.i.i, %dt_UCS_JCH_to_sRGB.exit17 ] ; 2 uses
@@ -2458,7 +2459,7 @@ _find_max_chroma.exit.i:                          ; preds = %dt_UCS_JCH_to_sRGB.
   %invariant.op66 = fmul reassoc nsz arcp contract afn float %i.s, f0xBFC32F7A
   br label %dt_UCS_JCH_to_xyY.exit.i.i
 
-dt_UCS_JCH_to_xyY.exit.i.i:                       ; preds = %dt_UCS_JCH_to_sRGB.exit, %_find_max_chroma.exit.i
+dt_UCS_JCH_to_xyY.exit.i.i:                       ; preds = %_find_max_chroma.exit.i, %dt_UCS_JCH_to_sRGB.exit
   %.019.i = phi i32 [ 0, %_find_max_chroma.exit.i ], [ %i.gl, %dt_UCS_JCH_to_sRGB.exit ] ; 2 uses
   %i.cz = uitofp nsz nneg i32 %.019.i to float    ; 3 uses
   %i.da = fmul reassoc nnan nsz arcp contract afn float %i.cz, f0x3D579436 ; 2 uses
@@ -2861,7 +2862,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1792) %i.r, i8 0, i64 1792, i1 false)
   br label %_iop_gui_alloc.exit
 
-_iop_gui_alloc.exit:                              ; preds = %bb.a, %bb.b
+_iop_gui_alloc.exit:                              ; preds = %bb.b, %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 704
   store ptr %i.r, ptr %i.s, align 16, !tbaa !53
   %i.t = tail call ptr @gtk_box_new(i32 noundef 1, i32 noundef 0) #25
@@ -3264,7 +3265,7 @@ scalar.ph48:                                      ; preds = %vector.body50
   %vector.recur.init35 = insertelement <8 x float> poison, float %i.js, i64 7
   br label %vector.body33
 
-.preheader.i:                                     ; preds = %bb.a, %scalar.ph48
+.preheader.i:                                     ; preds = %scalar.ph48, %bb.a
   %.018 = phi i32 [ 3, %scalar.ph48 ], [ %.220, %bb.a ]
   %.0 = phi nsz float [ 0.000000e+00, %scalar.ph48 ], [ %.2.a, %bb.a ]
   %indvars.iv65.i = phi i64 [ 0, %scalar.ph48 ], [ %indvars.iv.next66.i, %bb.a ] ; 3 uses
@@ -3307,7 +3308,7 @@ bb.a:                                             ; preds = %_score_harmony.exit
   %exitcond68.not.i = icmp eq i64 %indvars.iv.next66.i, 9
   br i1 %exitcond68.not.i, label %_auto_detect_harmony.exit, label %.preheader.i
 
-bb.b:                                             ; preds = %_score_harmony.exit.i, %.preheader.i
+bb.b:                                             ; preds = %.preheader.i, %_score_harmony.exit.i
   %.119 = phi i32 [ %.018, %.preheader.i ], [ %.220, %_score_harmony.exit.i ]
   %.1 = phi nsz float [ %.0, %.preheader.i ], [ %.2.a, %_score_harmony.exit.i ]
   %.054.i = phi i32 [ 0, %.preheader.i ], [ %i.qu, %_score_harmony.exit.i ] ; 2 uses
@@ -3559,7 +3560,7 @@ get_harmony_nodes.exit.i:                         ; preds = %_ryb_to_ucs_fast.ex
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   br label %.split.us.i.i
 
-.split.us.i.i:                                    ; preds = %bb.g, %get_harmony_nodes.exit.i
+.split.us.i.i:                                    ; preds = %get_harmony_nodes.exit.i, %bb.g
   %indvars.iv56.i.i = phi i64 [ 0, %get_harmony_nodes.exit.i ], [ %indvars.iv.next57.i.i, %bb.g ] ; 3 uses
   %.03649.us.i.i = phi float [ 0.000000e+00, %get_harmony_nodes.exit.i ], [ %.137.us.i.i, %bb.g ] ; 2 uses
   %.03848.us.i.i = phi float [ 0.000000e+00, %get_harmony_nodes.exit.i ], [ %.139.us.i.i, %bb.g ] ; 2 uses
@@ -3653,7 +3654,7 @@ bb.g:                                             ; preds = %._crit_edge.us.i.i,
   %i.qs = select reassoc nsz arcp contract afn i1 %i.qq, float %i.qr, float 0.000000e+00
   br label %_score_harmony.exit.i
 
-_score_harmony.exit.i:                            ; preds = %.split52.us.i.i, %get_harmony_nodes.exit.thread48.i
+_score_harmony.exit.i:                            ; preds = %get_harmony_nodes.exit.thread48.i, %.split52.us.i.i
   %.040.i.i = phi nsz float [ %i.qs, %.split52.us.i.i ], [ 0.000000e+00, %get_harmony_nodes.exit.thread48.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #25
   %i.qt = fcmp reassoc nsz arcp contract afn ogt float %.040.i.i, %.153.i ; 3 uses
@@ -3705,7 +3706,7 @@ bb.i:                                             ; preds = %_auto_detect_harmon
   %spec.select.i.i = select nsz i1 %i.rt, float %i.ru, float %i.rl
   br label %_ucs_to_ryb_fast.exit
 
-_ucs_to_ryb_fast.exit:                            ; preds = %bb.h, %bb.i
+_ucs_to_ryb_fast.exit:                            ; preds = %bb.i, %bb.h
   %.014.i.i = phi nsz float [ %i.rr, %bb.h ], [ %i.ro, %bb.i ]
   %.013.i.i = phi nsz float [ %i.rl, %bb.h ], [ %spec.select.i.i, %bb.i ] ; 2 uses
   %i.rv = sitofp reassoc nsz arcp contract afn i32 %i.rf to float
@@ -3795,7 +3796,7 @@ bb.d:                                             ; preds = %bb.b
   %spec.select.i.i = select nsz i1 %i.v, float %i.w, float %i.n
   br label %_ryb_to_ucs_fast.exit
 
-_ryb_to_ucs_fast.exit:                            ; preds = %bb.c, %bb.d
+_ryb_to_ucs_fast.exit:                            ; preds = %bb.d, %bb.c
   %.014.i.i = phi nsz float [ %i.t, %bb.c ], [ %i.q, %bb.d ]
   %.013.i.i = phi nsz float [ %i.n, %bb.c ], [ %spec.select.i.i, %bb.d ] ; 2 uses
   %i.x = sitofp reassoc nsz arcp contract afn i32 %i.h to float
@@ -4198,7 +4199,7 @@ bb.c:                                             ; preds = %dt_UCS_JCH_to_xyY.e
   %i.bi = fdiv reassoc nsz arcp contract afn float %i.bh, %i.as
   br label %dt_UCS_JCH_to_XYZ.exit
 
-dt_UCS_JCH_to_XYZ.exit:                           ; preds = %dt_UCS_JCH_to_xyY.exit.i, %bb.c
+dt_UCS_JCH_to_XYZ.exit:                           ; preds = %bb.c, %dt_UCS_JCH_to_xyY.exit.i
   %.sink8.i = phi float [ %i.be, %bb.c ], [ 0.000000e+00, %dt_UCS_JCH_to_xyY.exit.i ] ; 4 uses
   %.sink.i = phi float [ %i.ax, %bb.c ], [ 0.000000e+00, %dt_UCS_JCH_to_xyY.exit.i ] ; 4 uses
   %i.bj = phi reassoc nsz arcp contract afn float [ %i.bi, %bb.c ], [ 0.000000e+00, %dt_UCS_JCH_to_xyY.exit.i ] ; 4 uses

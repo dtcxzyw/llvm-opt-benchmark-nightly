@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %b3SerIdPool.exit156
   call void @b3RecBufAppend(ptr noundef nonnull %1, ptr noundef %i.fb, i32 noundef %i.fc) #7
   br label %b3SerIdPool.exit157
 
-b3SerIdPool.exit157:                              ; preds = %b3SerIdPool.exit156, %bb.g
+b3SerIdPool.exit157:                              ; preds = %bb.g, %b3SerIdPool.exit156
   %i.fd = getelementptr inbounds nuw i8, ptr %0, i64 3920
   %i.fe = getelementptr inbounds nuw i8, ptr %0, i64 3928
   %i.ff = load i32, ptr %i.fe, align 8, !tbaa !80 ; 3 uses
@@ -333,7 +333,7 @@ bb.p:                                             ; preds = %bb.o
   call void @b3RecBufAppend(ptr noundef %1, ptr noundef %i.gv, i32 noundef %i.gw) #7
   br label %b3SerSolverSet.exit
 
-b3SerSolverSet.exit:                              ; preds = %bb.o, %bb.p
+b3SerSolverSet.exit:                              ; preds = %bb.p, %bb.o
   %indvars.iv.next.a = add nuw nsw i64 %indvars.iv.a, 1 ; 2 uses
   %exitcond.not.a = icmp eq i64 %indvars.iv.next.a, %wide.trip.count.a
   br i1 %exitcond.not.a, label %._crit_edge, label %.lr.ph.a, !llvm.loop !204
@@ -356,7 +356,7 @@ b3SerSolverSet.exit:                              ; preds = %bb.o, %bb.p
   %wide.trip.count.i = zext nneg i32 %i.gz to i64
   br label %bb.q
 
-bb.q:                                             ; preds = %bb.ac, %.lr.ph.i
+bb.q:                                             ; preds = %.lr.ph.i, %bb.ac
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.ac ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
   %i.he = load ptr, ptr %i.gx, align 8, !tbaa !105
@@ -506,7 +506,7 @@ bb.ab:                                            ; preds = %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai) #7
   br label %bb.ac
 
-bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.r
+bb.ac:                                            ; preds = %bb.v, %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ab, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
@@ -532,7 +532,7 @@ b3SerShapes.exit:                                 ; preds = %bb.ac, %._crit_edge
   %wide.trip.count.i159 = zext nneg i32 %i.il to i64
   br label %bb.ad
 
-bb.ad:                                            ; preds = %bb.an, %.lr.ph.i158
+bb.ad:                                            ; preds = %.lr.ph.i158, %bb.an
   %indvars.iv.i160 = phi i64 [ 0, %.lr.ph.i158 ], [ %indvars.iv.next.i162, %bb.an ] ; 3 uses
   %i.is = load ptr, ptr %i.ij, align 8, !tbaa !119
   %i.it = getelementptr inbounds nuw [216 x i8], ptr %i.is, i64 %indvars.iv.i160 ; 7 uses
@@ -612,7 +612,7 @@ bb.am:                                            ; preds = %bb.al
   call void @b3RecBufAppend(ptr noundef %1, ptr noundef %i.jp, i32 noundef %i.jq) #7
   br label %bb.an
 
-bb.an:                                            ; preds = %bb.am, %bb.al, %bb.ak, %bb.ag
+bb.an:                                            ; preds = %bb.ak, %bb.am, %bb.al, %bb.ag
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #7
   %indvars.iv.next.i162 = add nuw nsw i64 %indvars.iv.i160, 1 ; 2 uses
   %exitcond.not.i163 = icmp eq i64 %indvars.iv.next.i162, %wide.trip.count.i159
@@ -1015,7 +1015,7 @@ b3SerGraphColor.exit.peel:                        ; preds = %bb.bn, %bb.bm
   %wide.trip.count.i166 = zext nneg i32 %i.qk to i64
   br label %.lr.ph.i167
 
-.lr.ph.i167:                                      ; preds = %.lr.ph.i167, %.lr.ph.preheader.i
+.lr.ph.i167:                                      ; preds = %.lr.ph.preheader.i, %.lr.ph.i167
   %indvars.iv.i168 = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i169, %.lr.ph.i167 ] ; 2 uses
   %i.qm = load ptr, ptr %i.qh, align 8, !tbaa !196
   %i.qn = getelementptr inbounds nuw [16 x i8], ptr %i.qm, i64 %indvars.iv.i168 ; 3 uses
@@ -1117,7 +1117,7 @@ bb.bu:                                            ; preds = %bb.bt
   call void @b3RecBufAppend(ptr noundef %1, ptr noundef %i.rv, i32 noundef %i.rw) #7
   br label %b3SerGraphColor.exit
 
-b3SerGraphColor.exit:                             ; preds = %bb.bt, %bb.bu
+b3SerGraphColor.exit:                             ; preds = %bb.bu, %bb.bt
   %indvars.iv.next220 = add nuw nsw i64 %indvars.iv219, 1 ; 2 uses
   %exitcond222.not = icmp eq i64 %indvars.iv.next220, 23
   br i1 %exitcond222.not, label %b3SerBitSet.exit.i.peel, label %bb.bo, !llvm.loop !212
@@ -1182,7 +1182,7 @@ bb.h:                                             ; preds = %bb.f
   store i32 16, ptr %i.f, align 8, !tbaa !199
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 9 uses
   store i32 %1, ptr %i.g, align 4, !tbaa !200
-  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 116 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 118 uses
   store i8 1, ptr %i.h, align 8, !tbaa !201
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 4088 ; 2 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !104
@@ -1205,7 +1205,7 @@ bb.h:                                             ; preds = %bb.f
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 3832
   br label %bb.p
 
-bb.i:                                             ; preds = %bb.o, %.lr.ph.i
+bb.i:                                             ; preds = %.lr.ph.i, %bb.o
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.o ] ; 3 uses
   %i.s = load ptr, ptr %i.l, align 8, !tbaa !105
   %i.t = getelementptr inbounds nuw [232 x i8], ptr %i.s, i64 %indvars.iv.i ; 5 uses
@@ -1247,7 +1247,7 @@ bb.n:                                             ; preds = %bb.m
   store ptr null, ptr %i.af, align 8, !tbaa !76
   br label %bb.o
 
-bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l, %bb.i
+bb.o:                                             ; preds = %bb.l, %bb.m, %bb.n, %bb.i
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.ah = load i32, ptr %i.i, align 8, !tbaa !104
   %i.ai = sext i32 %i.ah to i64
@@ -1264,7 +1264,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l,
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 4128
   br label %bb.w
 
-bb.p:                                             ; preds = %bb.v, %.lr.ph89.i
+bb.p:                                             ; preds = %.lr.ph89.i, %bb.v
   %indvars.iv95.i = phi i64 [ 0, %.lr.ph89.i ], [ %indvars.iv.next96.i, %bb.v ] ; 3 uses
   %i.ao = load ptr, ptr %i.p, align 8, !tbaa !119
   %i.ap = getelementptr inbounds nuw [216 x i8], ptr %i.ao, i64 %indvars.iv95.i ; 6 uses
@@ -1321,7 +1321,7 @@ bb.u:                                             ; preds = %bb.t
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bi, i8 0, i64 16, i1 false), !tbaa !76
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %bb.t, %bb.p
+bb.v:                                             ; preds = %bb.t, %bb.u, %bb.p
   %indvars.iv.next96.i = add nuw nsw i64 %indvars.iv95.i, 1 ; 2 uses
   %i.bo = load i32, ptr %i.m, align 8, !tbaa !118
   %i.bp = sext i32 %i.bo to i64
@@ -1338,7 +1338,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t, %bb.p
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 4040
   br label %bb.x
 
-bb.w:                                             ; preds = %bb.w, %.lr.ph91.i
+bb.w:                                             ; preds = %.lr.ph91.i, %bb.w
   %indvars.iv98.i = phi i64 [ 0, %.lr.ph91.i ], [ %indvars.iv.next99.i, %bb.w ] ; 2 uses
   %i.bv = load ptr, ptr %i.an, align 8, !tbaa !140
   %i.bw = getelementptr inbounds nuw [56 x i8], ptr %i.bv, i64 %indvars.iv98.i ; 7 uses
@@ -1371,7 +1371,7 @@ bb.w:                                             ; preds = %bb.w, %.lr.ph91.i
   %i.cq = icmp slt i64 %indvars.iv.next99.i, %i.cp
   br i1 %i.cq, label %bb.w, label %.preheader.i, !llvm.loop !231
 
-bb.x:                                             ; preds = %bb.x, %.lr.ph93.i
+bb.x:                                             ; preds = %.lr.ph93.i, %bb.x
   %indvars.iv101.i = phi i64 [ 0, %.lr.ph93.i ], [ %indvars.iv.next102.i, %bb.x ] ; 2 uses
   %i.cr = load ptr, ptr %i.bu, align 8, !tbaa !160
   %i.cs = getelementptr inbounds nuw [64 x i8], ptr %i.cr, i64 %indvars.iv101.i ; 6 uses
@@ -1424,7 +1424,7 @@ b3SnapRCheck.exit.i.i:                            ; preds = %b3FreeLiveSimElemen
   %i.dv = trunc nuw i8 %.pre.i.i to i1
   br i1 %i.dv, label %b3SnapR_Bytes.exit.i.thread, label %b3SnapR_Bytes.exit.i
 
-b3SnapR_Bytes.exit.i:                             ; preds = %b3SnapRCheck.exit.i.i, %b3SnapRCheck.exit.thread.i.i.a
+b3SnapR_Bytes.exit.i:                             ; preds = %b3SnapRCheck.exit.thread.i.i.a, %b3SnapRCheck.exit.i.i
   %i.dw = add nsw i64 %i.dq, 4
   %i.dx = icmp sgt i64 %i.dw, %i.dt
   br i1 %i.dx, label %b3SnapRCheck.exit.thread.i68.i, label %b3SnapR_Bytes.exit69.i
@@ -1513,7 +1513,7 @@ b3SnapR_Bytes.exit64.i:                           ; preds = %b3SnapR_Bytes.exit5
   %i.fh = icmp sgt i64 %.pre150.i, %i.dt
   br i1 %i.fh, label %b3SnapRCheck.exit.thread.i68.i, label %b3SnapR_Bytes.exit69.i.thread
 
-b3SnapRCheck.exit.thread.i68.i:                   ; preds = %b3SnapR_Bytes.exit39.i, %b3SnapR_Bytes.exit44.i, %b3SnapR_Bytes.exit49.i, %b3SnapR_Bytes.exit.i.thread, %b3SnapR_Bytes.exit.i, %b3SnapR_Bytes.exit64.i, %b3SnapR_Bytes.exit59.i, %b3SnapR_Bytes.exit54.i
+b3SnapRCheck.exit.thread.i68.i:                   ; preds = %b3SnapR_Bytes.exit49.i, %b3SnapR_Bytes.exit39.i, %b3SnapR_Bytes.exit44.i, %b3SnapR_Bytes.exit.i.thread, %b3SnapR_Bytes.exit.i, %b3SnapR_Bytes.exit59.i, %b3SnapR_Bytes.exit54.i, %b3SnapR_Bytes.exit64.i
   %i.fi = phi i32 [ %i.fg, %b3SnapR_Bytes.exit64.i ], [ %i.fb, %b3SnapR_Bytes.exit59.i ], [ %i.ew, %b3SnapR_Bytes.exit54.i ], [ %i.er, %b3SnapR_Bytes.exit49.i ], [ %i.em, %b3SnapR_Bytes.exit44.i ], [ %i.eh, %b3SnapR_Bytes.exit39.i ], [ %i.ea, %b3SnapR_Bytes.exit.i.thread ], [ %i.dp, %b3SnapR_Bytes.exit.i ]
   %.pre-phi149247.i = phi i64 [ %.pre148.i, %b3SnapR_Bytes.exit64.i ], [ %.pre142.i, %b3SnapR_Bytes.exit59.i ], [ %.pre136.i, %b3SnapR_Bytes.exit54.i ], [ %.pre130.i, %b3SnapR_Bytes.exit49.i ], [ %.pre124.i, %b3SnapR_Bytes.exit44.i ], [ %.pre118.i, %b3SnapR_Bytes.exit39.i ], [ %.pre115.i, %b3SnapR_Bytes.exit.i.thread ], [ %i.dq, %b3SnapR_Bytes.exit.i ]
   store i8 0, ptr %i.h, align 8, !tbaa !201
@@ -1608,7 +1608,7 @@ b3SnapR_Bytes.exit84.i:                           ; preds = %b3SnapR_Bytes.exit7
   %i.gt = icmp sgt i64 %.pre174.i, %i.dt
   br i1 %i.gt, label %b3SnapRCheck.exit.thread.i.i89.i, label %b3SnapR_I32.exit90.thread.i
 
-b3SnapRCheck.exit.thread.i.i89.i:                 ; preds = %b3SnapR_Bytes.exit84.i, %b3SnapR_Bytes.exit79.i, %b3SnapR_I32.exit.i.a, %b3SnapR_I32.exit.thread.i.a
+b3SnapRCheck.exit.thread.i.i89.i:                 ; preds = %b3SnapR_Bytes.exit79.i, %b3SnapR_I32.exit.i.a, %b3SnapR_I32.exit.thread.i.a, %b3SnapR_Bytes.exit84.i
   %i.gu = phi i32 [ %i.gs, %b3SnapR_Bytes.exit84.i ], [ %i.gn, %b3SnapR_Bytes.exit79.i ], [ %i.gd, %b3SnapR_I32.exit.thread.i.a ], [ %i.gh, %b3SnapR_I32.exit.i.a ]
   %.pre-phi173285.i = phi i64 [ %.pre172.i, %b3SnapR_Bytes.exit84.i ], [ %.pre166.i, %b3SnapR_Bytes.exit79.i ], [ %.pre-phi159.i1281, %b3SnapR_I32.exit.thread.i.a ], [ %.pre162.i, %b3SnapR_I32.exit.i.a ]
   store i8 0, ptr %i.h, align 8, !tbaa !201
@@ -1645,7 +1645,7 @@ b3SnapRCheck.exit.thread.i94.i:                   ; preds = %b3SnapR_I32.exit90.
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit95.i
 
-b3SnapR_Bytes.exit95.i:                           ; preds = %b3SnapRCheck.exit.thread.i94.i, %b3SnapR_I32.exit90.i
+b3SnapR_Bytes.exit95.i:                           ; preds = %b3SnapR_I32.exit90.i, %b3SnapRCheck.exit.thread.i94.i
   %i.hg = phi i32 [ %i.hf, %b3SnapRCheck.exit.thread.i94.i ], [ %i.gw, %b3SnapR_I32.exit90.i ] ; 3 uses
   %.not.i521 = icmp slt i32 %i.hg, %i.ds
   br i1 %.not.i521, label %b3DesWorldConfig.exit, label %b3SnapRCheck.exit.thread.i99.i
@@ -1673,7 +1673,7 @@ bb.y:                                             ; preds = %b3SnapR_Bytes.exit9
   store i32 %i.hn, ptr %i.f, align 8, !tbaa !199
   br label %b3DesWorldConfig.exit
 
-b3DesWorldConfig.exit:                            ; preds = %b3SnapR_Bytes.exit95.i, %b3SnapRCheck.exit.thread.i99.i, %bb.y
+b3DesWorldConfig.exit:                            ; preds = %b3SnapR_Bytes.exit95.i, %bb.y, %b3SnapRCheck.exit.thread.i99.i
   %.pre.i.i530 = phi i1 [ false, %b3SnapRCheck.exit.thread.i99.i ], [ true, %bb.y ], [ false, %b3SnapR_Bytes.exit95.i ]
   %i.ho = phi i32 [ %i.hk, %b3SnapRCheck.exit.thread.i99.i ], [ %i.hn, %bb.y ], [ %i.hg, %b3SnapR_Bytes.exit95.i ] ; 5 uses
   %.0.i = phi i8 [ 0, %b3SnapRCheck.exit.thread.i99.i ], [ %.0.copyload.i, %bb.y ], [ 0, %b3SnapR_Bytes.exit95.i ] ; 4 uses
@@ -2076,8 +2076,8 @@ b3SnapR_I32.exit.i649:                            ; preds = %b3SnapRCheck.exit.i
   store i32 %.0.copyload.i.i650, ptr %i.of, align 8, !tbaa !77
   br i1 %i.oe, label %b3SnapRCheck.exit.thread.i.i34.i670, label %bb.ay
 
-b3SnapRCheck.exit.thread.i.i34.i670:              ; preds = %b3SnapR_I32.exit.i649, %b3SnapR_I32.exit.thread.i671
-  %i.og = phi i32 [ %i.od, %b3SnapR_I32.exit.i649 ], [ %i.nv, %b3SnapR_I32.exit.thread.i671 ]
+b3SnapRCheck.exit.thread.i.i34.i670:              ; preds = %b3SnapR_I32.exit.thread.i671, %b3SnapR_I32.exit.i649
+  %i.og = phi i32 [ %i.nv, %b3SnapR_I32.exit.thread.i671 ], [ %i.od, %b3SnapR_I32.exit.i649 ]
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3DesIdPool.exit672
 
@@ -2102,7 +2102,7 @@ b3SnapCheckCount.exit.i656:                       ; preds = %bb.ay
   %.not.i657 = icmp slt i64 %i.ol, %i.on
   br i1 %.not.i657, label %b3SnapCheckCount.exit.thread.i655, label %bb.az
 
-b3SnapCheckCount.exit.thread.i655:                ; preds = %b3SnapCheckCount.exit.i656, %bb.ay
+b3SnapCheckCount.exit.thread.i655:                ; preds = %bb.ay, %b3SnapCheckCount.exit.i656
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3DesIdPool.exit672
 
@@ -2148,9 +2148,9 @@ bb.bc:                                            ; preds = %bb.az
   store i32 0, ptr %i.oz, align 8, !tbaa !78
   br label %b3DesIdPool.exit672
 
-b3DesIdPool.exit672:                              ; preds = %b3SnapRCheck.exit.thread.i.i34.i670, %b3SnapRCheck.exit.i.i30.i647, %b3SnapCheckCount.exit.thread.i655, %b3SnapRCheck.exit.thread.i.i666, %b3SnapRCheck.exit.i.i664, %bb.bc
-  %.pre.i.i674.not = phi i1 [ false, %bb.bc ], [ true, %b3SnapRCheck.exit.thread.i.i34.i670 ], [ true, %b3SnapRCheck.exit.i.i30.i647 ], [ true, %b3SnapCheckCount.exit.thread.i655 ], [ true, %b3SnapRCheck.exit.thread.i.i666 ], [ false, %b3SnapRCheck.exit.i.i664 ]
-  %i.pa = phi i32 [ %i.oj, %bb.bc ], [ %i.og, %b3SnapRCheck.exit.thread.i.i34.i670 ], [ %i.nv, %b3SnapRCheck.exit.i.i30.i647 ], [ %i.oj, %b3SnapCheckCount.exit.thread.i655 ], [ %i.oj, %b3SnapRCheck.exit.thread.i.i666 ], [ %i.oy, %b3SnapRCheck.exit.i.i664 ] ; 2 uses
+b3DesIdPool.exit672:                              ; preds = %bb.bc, %b3SnapRCheck.exit.thread.i.i666, %b3SnapRCheck.exit.i.i664, %b3SnapCheckCount.exit.thread.i655, %b3SnapRCheck.exit.thread.i.i34.i670, %b3SnapRCheck.exit.i.i30.i647
+  %.pre.i.i674.not = phi i1 [ false, %b3SnapRCheck.exit.i.i30.i647 ], [ true, %bb.bc ], [ false, %b3SnapRCheck.exit.thread.i.i666 ], [ true, %b3SnapRCheck.exit.i.i664 ], [ false, %b3SnapCheckCount.exit.thread.i655 ], [ false, %b3SnapRCheck.exit.thread.i.i34.i670 ]
+  %i.pa = phi i32 [ %i.nv, %b3SnapRCheck.exit.i.i30.i647 ], [ %i.oj, %bb.bc ], [ %i.oj, %b3SnapRCheck.exit.thread.i.i666 ], [ %i.oy, %b3SnapRCheck.exit.i.i664 ], [ %i.oj, %b3SnapCheckCount.exit.thread.i655 ], [ %i.og, %b3SnapRCheck.exit.thread.i.i34.i670 ] ; 2 uses
   %i.pb = getelementptr inbounds nuw i8, ptr %2, i64 3920 ; 4 uses
   %i.pc = getelementptr inbounds nuw i8, ptr %2, i64 3928 ; 3 uses
   %i.pd = load i32, ptr %i.pc, align 8, !tbaa !80
@@ -2161,8 +2161,10 @@ b3DesIdPool.exit672:                              ; preds = %b3SnapRCheck.exit.t
   %i.pf = sext i32 %i.pa to i64                   ; 2 uses
   %i.pg = add nsw i64 %i.pf, 4
   %i.ph = icmp sgt i64 %i.pg, %i.dt
-  %brmerge = or i1 %i.ph, %.pre.i.i674.not
-  br i1 %brmerge, label %.loopexit1022.thread1299, label %bb.bd
+  br i1 %i.ph, label %.loopexit978.sink.split, label %b3SnapRCheck.exit.i.i647
+
+b3SnapRCheck.exit.i.i647:                         ; preds = %._crit_edge
+  br i1 %.pre.i.i674.not, label %bb.bd, label %.loopexit1022
 
 .lr.ph:                                           ; preds = %b3DesIdPool.exit672, %.lr.ph
   %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ 0, %b3DesIdPool.exit672 ] ; 2 uses
@@ -2213,14 +2215,14 @@ b3DesIdPool.exit672:                              ; preds = %b3SnapRCheck.exit.t
   %i.qp = icmp slt i64 %indvars.iv.next, %i.qo
   br i1 %i.qp, label %.lr.ph, label %._crit_edge, !llvm.loop !233
 
-bb.bd:                                            ; preds = %._crit_edge
+bb.bd:                                            ; preds = %b3SnapRCheck.exit.i.i647
   %i.qq = load ptr, ptr %4, align 8, !tbaa !198
   %i.qr = getelementptr inbounds i8, ptr %i.qq, i64 %i.pf
   %.0.copyload.i677 = load i32, ptr %i.qr, align 1 ; 9 uses
   %i.qs = add nsw i32 %i.pa, 4                    ; 3 uses
   store i32 %i.qs, ptr %i.f, align 8, !tbaa !199
   %or.cond994 = icmp ugt i32 %.0.copyload.i677, 24403223
-  br i1 %or.cond994, label %.loopexit1022.thread1299, label %b3SnapCheckCount.exit
+  br i1 %or.cond994, label %.loopexit978.sink.split, label %b3SnapCheckCount.exit
 
 b3SnapCheckCount.exit:                            ; preds = %bb.bd
   %i.qt = sext i32 %i.qs to i64
@@ -2228,7 +2230,7 @@ b3SnapCheckCount.exit:                            ; preds = %bb.bd
   %narrow.a = mul nuw nsw i32 %.0.copyload.i677, 24
   %i.qv = zext nneg i32 %narrow.a to i64
   %.not1006 = icmp slt i64 %i.qu, %i.qv
-  br i1 %.not1006, label %.loopexit1022.thread1299, label %bb.be
+  br i1 %.not1006, label %.loopexit978.sink.split, label %bb.be
 
 bb.be:                                            ; preds = %b3SnapCheckCount.exit
   %i.qw = getelementptr inbounds nuw i8, ptr %2, i64 3932 ; 2 uses
@@ -2252,7 +2254,7 @@ bb.bg:                                            ; preds = %bb.bf, %bb.be
   %i.rd = zext i32 %narrow1449 to i64
   tail call void @llvm.memset.p0.i64(ptr align 8 %i.rc, i8 0, i64 %i.rd, i1 false)
   %.not1450 = icmp eq i32 %.0.copyload.i677, 0
-  br i1 %.not1450, label %.loopexit1022.thread, label %.lr.ph1027
+  br i1 %.not1450, label %.loopexit1022, label %.lr.ph1027
 
 .lr.ph1027:                                       ; preds = %bb.bg
   %invariant.op = add nsw i64 %i.dt, -4           ; 2 uses
@@ -2292,7 +2294,7 @@ b3SnapR_I32.exit.i684:                            ; preds = %b3SnapRCheck.exit.i
   store i32 %.0.copyload.i.i685, ptr %i.ro, align 8, !tbaa !92
   br i1 %i.rn, label %b3SnapRCheck.exit.thread.i.i158.i, label %bb.bi
 
-b3SnapRCheck.exit.thread.i.i158.i:                ; preds = %b3SnapR_I32.exit.i684, %b3SnapR_I32.exit.thread.i693
+b3SnapRCheck.exit.thread.i.i158.i:                ; preds = %b3SnapR_I32.exit.thread.i693, %b3SnapR_I32.exit.i684
   %i.rp = phi i32 [ %i.rf, %b3SnapR_I32.exit.thread.i693 ], [ %i.rm, %b3SnapR_I32.exit.i684 ]
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit.i682
@@ -2318,7 +2320,7 @@ b3SnapCheckCount.exit.i686:                       ; preds = %bb.bi
   %.not.i687 = icmp slt i64 %i.ru, %i.rv
   br i1 %.not.i687, label %b3SnapCheckCount.exit.thread.i692, label %bb.bj
 
-b3SnapCheckCount.exit.thread.i692:                ; preds = %b3SnapCheckCount.exit.i686, %bb.bi
+b3SnapCheckCount.exit.thread.i692:                ; preds = %bb.bi, %b3SnapCheckCount.exit.i686
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit.i682
 
@@ -2364,7 +2366,7 @@ bb.bm:                                            ; preds = %bb.bj
   store i32 0, ptr %i.sh, align 8, !tbaa !93
   br label %b3SnapR_Bytes.exit.i682
 
-b3SnapR_Bytes.exit.i682:                          ; preds = %bb.bm, %b3SnapRCheck.exit.i.i689, %b3SnapRCheck.exit.thread.i.i691, %b3SnapCheckCount.exit.thread.i692, %b3SnapRCheck.exit.i.i154.i, %b3SnapRCheck.exit.thread.i.i158.i
+b3SnapR_Bytes.exit.i682:                          ; preds = %b3SnapRCheck.exit.i.i154.i, %b3SnapRCheck.exit.thread.i.i158.i, %b3SnapCheckCount.exit.thread.i692, %b3SnapRCheck.exit.i.i689, %b3SnapRCheck.exit.thread.i.i691, %bb.bm
   %.pre.i171.i = phi i1 [ true, %b3SnapRCheck.exit.i.i689 ], [ false, %b3SnapRCheck.exit.i.i154.i ], [ false, %b3SnapRCheck.exit.thread.i.i691 ], [ true, %bb.bm ], [ false, %b3SnapCheckCount.exit.thread.i692 ], [ false, %b3SnapRCheck.exit.thread.i.i158.i ]
   %i.si = phi i32 [ %i.sg, %b3SnapRCheck.exit.i.i689 ], [ %i.rf, %b3SnapRCheck.exit.i.i154.i ], [ %i.rs, %b3SnapRCheck.exit.thread.i.i691 ], [ %i.rs, %bb.bm ], [ %i.rs, %b3SnapCheckCount.exit.thread.i692 ], [ %i.rp, %b3SnapRCheck.exit.thread.i.i158.i ] ; 4 uses
   %i.sj = sext i32 %i.si to i64                   ; 2 uses
@@ -2394,7 +2396,7 @@ b3SnapCheckCount.exit168.i:                       ; preds = %bb.bn
   %.not224.i = icmp slt i64 %i.so, %i.sp
   br i1 %.not224.i, label %b3SnapCheckCount.exit168.thread.i, label %bb.bo
 
-b3SnapCheckCount.exit168.thread.i:                ; preds = %b3SnapCheckCount.exit168.i, %bb.bn
+b3SnapCheckCount.exit168.thread.i:                ; preds = %bb.bn, %b3SnapCheckCount.exit168.i
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit173.i
 
@@ -2442,7 +2444,7 @@ bb.br:                                            ; preds = %bb.bo
   store i32 0, ptr %i.tc, align 8, !tbaa !95
   br label %b3SnapR_Bytes.exit173.i
 
-b3SnapR_Bytes.exit173.i:                          ; preds = %bb.br, %b3SnapRCheck.exit.i169.i, %b3SnapRCheck.exit.thread.i172.i, %b3SnapCheckCount.exit168.thread.i, %b3SnapRCheck.exit.i.i161.i, %b3SnapRCheck.exit.thread.i.i165.i
+b3SnapR_Bytes.exit173.i:                          ; preds = %b3SnapRCheck.exit.i.i161.i, %b3SnapRCheck.exit.thread.i.i165.i, %b3SnapCheckCount.exit168.thread.i, %b3SnapRCheck.exit.i169.i, %b3SnapRCheck.exit.thread.i172.i, %bb.br
   %.pre.i.i175.i = phi i1 [ true, %b3SnapRCheck.exit.i169.i ], [ false, %b3SnapRCheck.exit.i.i161.i ], [ false, %b3SnapRCheck.exit.thread.i172.i ], [ true, %bb.br ], [ false, %b3SnapCheckCount.exit168.thread.i ], [ false, %b3SnapRCheck.exit.thread.i.i165.i ]
   %i.td = phi i32 [ %i.tb, %b3SnapRCheck.exit.i169.i ], [ %i.si, %b3SnapRCheck.exit.i.i161.i ], [ %i.sm, %b3SnapRCheck.exit.thread.i172.i ], [ %i.sm, %bb.br ], [ %i.sm, %b3SnapCheckCount.exit168.thread.i ], [ %i.si, %b3SnapRCheck.exit.thread.i.i165.i ] ; 4 uses
   %.pre-phi258.i = phi i64 [ %.pre255.i, %b3SnapRCheck.exit.i169.i ], [ %i.dt, %b3SnapRCheck.exit.i.i161.i ], [ %.pre-phi256.i, %b3SnapRCheck.exit.thread.i172.i ], [ %i.dt, %bb.br ], [ %i.dt, %b3SnapCheckCount.exit168.thread.i ], [ %i.dt, %b3SnapRCheck.exit.thread.i.i165.i ] ; 7 uses
@@ -2474,7 +2476,7 @@ b3SnapCheckCount.exit181.i:                       ; preds = %bb.bs
   %.not226.i = icmp slt i64 %i.tk, %i.tl
   br i1 %.not226.i, label %b3SnapCheckCount.exit181.thread.i, label %bb.bt
 
-b3SnapCheckCount.exit181.thread.i:                ; preds = %b3SnapCheckCount.exit181.i, %bb.bs
+b3SnapCheckCount.exit181.thread.i:                ; preds = %bb.bs, %b3SnapCheckCount.exit181.i
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit186.i
 
@@ -2527,7 +2529,7 @@ bb.bx:                                            ; preds = %bb.bt
   store i32 0, ptr %i.tz, align 8, !tbaa !97
   br label %b3SnapR_Bytes.exit186.i
 
-b3SnapR_Bytes.exit186.i:                          ; preds = %bb.bx, %bb.bw, %b3SnapRCheck.exit.i182.i, %b3SnapRCheck.exit.thread.i185.i, %b3SnapCheckCount.exit181.thread.i, %b3SnapRCheck.exit.i.i174.i, %b3SnapRCheck.exit.thread.i.i178.i
+b3SnapR_Bytes.exit186.i:                          ; preds = %b3SnapRCheck.exit.i.i174.i, %b3SnapRCheck.exit.thread.i.i178.i, %b3SnapCheckCount.exit181.thread.i, %bb.bw, %b3SnapRCheck.exit.i182.i, %b3SnapRCheck.exit.thread.i185.i, %bb.bx
   %i.ua = phi i32 [ %i.ty, %bb.bw ], [ %i.ti, %b3SnapRCheck.exit.i182.i ], [ %i.ti, %b3SnapRCheck.exit.thread.i185.i ], [ %i.ti, %bb.bx ], [ %i.ti, %b3SnapCheckCount.exit181.thread.i ], [ %i.td, %b3SnapRCheck.exit.thread.i.i178.i ], [ %i.td, %b3SnapRCheck.exit.i.i174.i ] ; 4 uses
   %.pre-phi262.i = phi i64 [ %.pre255.i, %bb.bw ], [ %.pre-phi260.i, %b3SnapRCheck.exit.i182.i ], [ %.pre-phi260.i, %b3SnapRCheck.exit.thread.i185.i ], [ %.pre-phi258.i, %bb.bx ], [ %.pre-phi258.i, %b3SnapCheckCount.exit181.thread.i ], [ %.pre-phi258.i, %b3SnapRCheck.exit.thread.i.i178.i ], [ %.pre-phi258.i, %b3SnapRCheck.exit.i.i174.i ] ; 7 uses
   %i.ub = sext i32 %i.ua to i64                   ; 2 uses
@@ -2560,7 +2562,7 @@ b3SnapCheckCount.exit194.i:                       ; preds = %bb.by
   %.not227.i = icmp slt i64 %i.ui, %i.uk
   br i1 %.not227.i, label %b3SnapCheckCount.exit194.thread.i, label %bb.bz
 
-b3SnapCheckCount.exit194.thread.i:                ; preds = %b3SnapCheckCount.exit194.i, %bb.by
+b3SnapCheckCount.exit194.thread.i:                ; preds = %bb.by, %b3SnapCheckCount.exit194.i
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit199.i
 
@@ -2608,7 +2610,7 @@ bb.cc:                                            ; preds = %bb.bz
   store i32 0, ptr %i.ux, align 8, !tbaa !99
   br label %b3SnapR_Bytes.exit199.i
 
-b3SnapR_Bytes.exit199.i:                          ; preds = %bb.cc, %b3SnapRCheck.exit.i195.i, %b3SnapRCheck.exit.thread.i198.i, %b3SnapCheckCount.exit194.thread.i, %b3SnapRCheck.exit.i.i187.i, %b3SnapRCheck.exit.thread.i.i191.i
+b3SnapR_Bytes.exit199.i:                          ; preds = %b3SnapRCheck.exit.i.i187.i, %b3SnapRCheck.exit.thread.i.i191.i, %b3SnapCheckCount.exit194.thread.i, %b3SnapRCheck.exit.i195.i, %b3SnapRCheck.exit.thread.i198.i, %bb.cc
   %.pre.i210.i = phi i1 [ true, %b3SnapRCheck.exit.i195.i ], [ false, %b3SnapRCheck.exit.i.i187.i ], [ false, %b3SnapRCheck.exit.thread.i198.i ], [ true, %bb.cc ], [ false, %b3SnapCheckCount.exit194.thread.i ], [ false, %b3SnapRCheck.exit.thread.i.i191.i ]
   %i.uy = phi i32 [ %i.uw, %b3SnapRCheck.exit.i195.i ], [ %i.ua, %b3SnapRCheck.exit.i.i187.i ], [ %i.ug, %b3SnapRCheck.exit.thread.i198.i ], [ %i.ug, %bb.cc ], [ %i.ug, %b3SnapCheckCount.exit194.thread.i ], [ %i.ua, %b3SnapRCheck.exit.thread.i.i191.i ] ; 4 uses
   %.pre-phi266.i = phi i64 [ %.pre255.i, %b3SnapRCheck.exit.i195.i ], [ %.pre-phi262.i, %b3SnapRCheck.exit.i.i187.i ], [ %.pre-phi264.i, %b3SnapRCheck.exit.thread.i198.i ], [ %.pre-phi262.i, %bb.cc ], [ %.pre-phi262.i, %b3SnapCheckCount.exit194.thread.i ], [ %.pre-phi262.i, %b3SnapRCheck.exit.thread.i.i191.i ] ; 3 uses
@@ -2640,7 +2642,7 @@ b3SnapCheckCount.exit207.i:                       ; preds = %bb.cd
   %.not228.i = icmp slt i64 %i.vf, %i.vh
   br i1 %.not228.i, label %b3SnapCheckCount.exit207.thread.i, label %bb.ce
 
-b3SnapCheckCount.exit207.thread.i:                ; preds = %b3SnapCheckCount.exit207.i, %bb.cd
+b3SnapCheckCount.exit207.thread.i:                ; preds = %bb.cd, %b3SnapCheckCount.exit207.i
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3DesSolverSet.exit
 
@@ -2688,17 +2690,23 @@ bb.ch:                                            ; preds = %bb.ce
   store i32 0, ptr %i.vu, align 8, !tbaa !101
   br label %b3DesSolverSet.exit
 
-b3DesSolverSet.exit:                              ; preds = %b3SnapRCheck.exit.thread.i.i204.i, %b3SnapRCheck.exit.i.i200.i, %b3SnapCheckCount.exit207.thread.i, %b3SnapRCheck.exit.thread.i211.i, %b3SnapRCheck.exit.i208.i, %bb.ch
-  %.pre.i.i.i6811122 = phi i1 [ false, %b3SnapRCheck.exit.thread.i.i204.i ], [ false, %b3SnapRCheck.exit.i.i200.i ], [ false, %b3SnapCheckCount.exit207.thread.i ], [ false, %b3SnapRCheck.exit.thread.i211.i ], [ true, %bb.ch ], [ true, %b3SnapRCheck.exit.i208.i ] ; 2 uses
-  %i.vv = phi i32 [ %i.uy, %b3SnapRCheck.exit.thread.i.i204.i ], [ %i.uy, %b3SnapRCheck.exit.i.i200.i ], [ %i.vd, %b3SnapCheckCount.exit207.thread.i ], [ %i.vd, %b3SnapRCheck.exit.thread.i211.i ], [ %i.vd, %bb.ch ], [ %i.vt, %b3SnapRCheck.exit.i208.i ]
+b3DesSolverSet.exit:                              ; preds = %bb.ch, %b3SnapRCheck.exit.thread.i211.i, %b3SnapRCheck.exit.i208.i, %b3SnapCheckCount.exit207.thread.i, %b3SnapRCheck.exit.thread.i.i204.i, %b3SnapRCheck.exit.i.i200.i
+  %.pre.i.i.i6811122 = phi i1 [ true, %bb.ch ], [ false, %b3SnapRCheck.exit.thread.i211.i ], [ false, %b3SnapRCheck.exit.i.i200.i ], [ true, %b3SnapRCheck.exit.i208.i ], [ false, %b3SnapCheckCount.exit207.thread.i ], [ false, %b3SnapRCheck.exit.thread.i.i204.i ]
+  %i.vv = phi i32 [ %i.vd, %bb.ch ], [ %i.vd, %b3SnapRCheck.exit.thread.i211.i ], [ %i.uy, %b3SnapRCheck.exit.i.i200.i ], [ %i.vt, %b3SnapRCheck.exit.i208.i ], [ %i.vd, %b3SnapCheckCount.exit207.thread.i ], [ %i.uy, %b3SnapRCheck.exit.thread.i.i204.i ]
   %indvars.iv.next1081 = add nuw nsw i64 %indvars.iv1080, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next1081, %wide.trip.count
   br i1 %exitcond.not, label %.loopexit1022, label %bb.bh, !llvm.loop !234
 
-.loopexit1022:                                    ; preds = %b3DesSolverSet.exit
-  br i1 %.pre.i.i.i6811122, label %.loopexit1022.thread, label %.loopexit1022.thread1299
+.loopexit978.sink.split:                          ; preds = %b3SnapCheckCount.exit, %bb.bd, %._crit_edge
+  store i8 0, ptr %i.h, align 8, !tbaa !201
+  br label %.loopexit1022
 
-.loopexit1022.thread:                             ; preds = %bb.bg, %.loopexit1022
+.loopexit1022:                                    ; preds = %b3DesSolverSet.exit, %.loopexit978.sink.split, %b3SnapRCheck.exit.i.i647, %bb.bg
+  %5 = load i8, ptr %i.h, align 8, !tbaa !201, !range !71, !noundef !72
+  %6 = trunc nuw i8 %5 to i1
+  br i1 %6, label %.loopexit1022.thread, label %.loopexit1022.thread1299
+
+.loopexit1022.thread:                             ; preds = %.loopexit1022
   %i.vw = load i32, ptr %i.f, align 8, !tbaa !199 ; 2 uses
   %i.vx = sext i32 %i.vw to i64                   ; 2 uses
   %i.vy = add nsw i64 %i.vx, 4
@@ -3101,8 +3109,8 @@ b3SnapRCheck.exit.i.i855:                         ; preds = %bb.ev
   %i.aio = trunc nuw i8 %i.aik to i1
   br i1 %i.aio, label %b3SnapR_Bytes.exit.thread.i, label %b3SnapR_Bytes.exit.i857
 
-b3SnapR_Bytes.exit.i857:                          ; preds = %b3SnapRCheck.exit.i.i855, %b3SnapRCheck.exit.thread.i.i867
-  %.promoted10601165 = phi i8 [ %.promoted10601166, %b3SnapRCheck.exit.i.i855 ], [ 0, %b3SnapRCheck.exit.thread.i.i867 ]
+b3SnapR_Bytes.exit.i857:                          ; preds = %b3SnapRCheck.exit.thread.i.i867, %b3SnapRCheck.exit.i.i855
+  %.promoted10601165 = phi i8 [ 0, %b3SnapRCheck.exit.thread.i.i867 ], [ %.promoted10601166, %b3SnapRCheck.exit.i.i855 ]
   %i.aip = icmp slt i64 %invariant.op1444, %i.aim
   br i1 %i.aip, label %b3SnapR_I32.exit67.thread.i.sink.split, label %b3SnapR_I32.exit67.thread.i
 
@@ -3167,19 +3175,19 @@ b3SnapCheckCount.exit.i863:                       ; preds = %bb.ew
   %.not.i865 = icmp slt i64 %i.aji, %i.ajj
   br i1 %.not.i865, label %b3SnapR_I32.exit67.thread.i.sink.split, label %b3SnapR_I32.exit67.thread.i
 
-b3SnapR_I32.exit67.thread.i.sink.split:           ; preds = %bb.ew, %b3SnapCheckCount.exit.i863, %b3SnapR_I32.exit61.i, %b3SnapR_I32.exit49.i, %b3SnapR_Bytes.exit.i857, %b3SnapR_Bytes.exit.thread.i, %b3SnapR_I32.exit.i861, %b3SnapR_I32.exit55.i
-  %.promoted10591156.ph = phi i32 [ %.promoted10591162, %b3SnapR_Bytes.exit.i857 ], [ %i.ajd, %b3SnapR_I32.exit61.i ], [ %i.aja, %b3SnapR_I32.exit55.i ], [ %i.aix, %b3SnapR_I32.exit49.i ], [ %i.aiu, %b3SnapR_I32.exit.i861 ], [ %i.air, %b3SnapR_Bytes.exit.thread.i ], [ %i.ajg, %b3SnapCheckCount.exit.i863 ], [ %i.ajg, %bb.ew ]
-  %.ph1448 = phi i32 [ %i.aij, %b3SnapR_Bytes.exit.i857 ], [ %i.ajd, %b3SnapR_I32.exit61.i ], [ %i.aja, %b3SnapR_I32.exit55.i ], [ %i.aix, %b3SnapR_I32.exit49.i ], [ %i.aiu, %b3SnapR_I32.exit.i861 ], [ %i.air, %b3SnapR_Bytes.exit.thread.i ], [ %i.ajg, %b3SnapCheckCount.exit.i863 ], [ %i.ajg, %bb.ew ]
-  %.0.i64272.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ 0, %b3SnapR_I32.exit61.i ], [ 0, %b3SnapR_I32.exit55.i ], [ 0, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i65.i, %b3SnapCheckCount.exit.i863 ], [ %.0.copyload.i65.i, %bb.ew ]
-  %.0.i52186221271.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i53.i, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i53.i, %b3SnapR_I32.exit55.i ], [ 0, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i53.i, %b3SnapCheckCount.exit.i863 ], [ %.0.copyload.i53.i, %bb.ew ]
-  %.0.i119144183223270.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit55.i ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit49.i ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i.i862, %b3SnapCheckCount.exit.i863 ], [ %.0.copyload.i.i862, %bb.ew ]
-  %.0103116146181225269.i.ph = phi i64 [ undef, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i859, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i859, %b3SnapR_I32.exit55.i ], [ %.0.copyload.i859, %b3SnapR_I32.exit49.i ], [ %.0.copyload.i859, %b3SnapR_I32.exit.i861 ], [ %.0.copyload.i859, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i859, %b3SnapCheckCount.exit.i863 ], [ %.0.copyload.i859, %bb.ew ]
-  %.0.i46149179227268.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i47.i, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i47.i, %b3SnapR_I32.exit55.i ], [ %.0.copyload.i47.i, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i47.i, %b3SnapCheckCount.exit.i863 ], [ %.0.copyload.i47.i, %bb.ew ]
-  %.0.i58229267.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i59.i, %b3SnapR_I32.exit61.i ], [ 0, %b3SnapR_I32.exit55.i ], [ 0, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i59.i, %b3SnapCheckCount.exit.i863 ], [ %.0.copyload.i59.i, %bb.ew ]
+b3SnapR_I32.exit67.thread.i.sink.split:           ; preds = %b3SnapCheckCount.exit.i863, %bb.ew, %b3SnapR_I32.exit61.i, %b3SnapR_I32.exit49.i, %b3SnapR_Bytes.exit.thread.i, %b3SnapR_Bytes.exit.i857, %b3SnapR_I32.exit.i861, %b3SnapR_I32.exit55.i
+  %.promoted10591156.ph = phi i32 [ %.promoted10591162, %b3SnapR_Bytes.exit.i857 ], [ %i.ajd, %b3SnapR_I32.exit61.i ], [ %i.aja, %b3SnapR_I32.exit55.i ], [ %i.aix, %b3SnapR_I32.exit49.i ], [ %i.aiu, %b3SnapR_I32.exit.i861 ], [ %i.air, %b3SnapR_Bytes.exit.thread.i ], [ %i.ajg, %bb.ew ], [ %i.ajg, %b3SnapCheckCount.exit.i863 ]
+  %.ph1448 = phi i32 [ %i.aij, %b3SnapR_Bytes.exit.i857 ], [ %i.ajd, %b3SnapR_I32.exit61.i ], [ %i.aja, %b3SnapR_I32.exit55.i ], [ %i.aix, %b3SnapR_I32.exit49.i ], [ %i.aiu, %b3SnapR_I32.exit.i861 ], [ %i.air, %b3SnapR_Bytes.exit.thread.i ], [ %i.ajg, %bb.ew ], [ %i.ajg, %b3SnapCheckCount.exit.i863 ]
+  %.0.i64272.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ 0, %b3SnapR_I32.exit61.i ], [ 0, %b3SnapR_I32.exit55.i ], [ 0, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i65.i, %bb.ew ], [ %.0.copyload.i65.i, %b3SnapCheckCount.exit.i863 ]
+  %.0.i52186221271.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i53.i, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i53.i, %b3SnapR_I32.exit55.i ], [ 0, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i53.i, %bb.ew ], [ %.0.copyload.i53.i, %b3SnapCheckCount.exit.i863 ]
+  %.0.i119144183223270.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit55.i ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit49.i ], [ %.0.copyload.i.i862, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i.i862, %bb.ew ], [ %.0.copyload.i.i862, %b3SnapCheckCount.exit.i863 ]
+  %.0103116146181225269.i.ph = phi i64 [ undef, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i859, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i859, %b3SnapR_I32.exit55.i ], [ %.0.copyload.i859, %b3SnapR_I32.exit49.i ], [ %.0.copyload.i859, %b3SnapR_I32.exit.i861 ], [ %.0.copyload.i859, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i859, %bb.ew ], [ %.0.copyload.i859, %b3SnapCheckCount.exit.i863 ]
+  %.0.i46149179227268.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i47.i, %b3SnapR_I32.exit61.i ], [ %.0.copyload.i47.i, %b3SnapR_I32.exit55.i ], [ %.0.copyload.i47.i, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i47.i, %bb.ew ], [ %.0.copyload.i47.i, %b3SnapCheckCount.exit.i863 ]
+  %.0.i58229267.i.ph = phi i32 [ 0, %b3SnapR_Bytes.exit.i857 ], [ %.0.copyload.i59.i, %b3SnapR_I32.exit61.i ], [ 0, %b3SnapR_I32.exit55.i ], [ 0, %b3SnapR_I32.exit49.i ], [ 0, %b3SnapR_I32.exit.i861 ], [ 0, %b3SnapR_Bytes.exit.thread.i ], [ %.0.copyload.i59.i, %bb.ew ], [ %.0.copyload.i59.i, %b3SnapCheckCount.exit.i863 ]
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_I32.exit67.thread.i
 
-b3SnapR_I32.exit67.thread.i:                      ; preds = %b3SnapR_I32.exit67.thread.i.sink.split, %b3SnapCheckCount.exit.i863, %b3SnapR_Bytes.exit.i857
+b3SnapR_I32.exit67.thread.i:                      ; preds = %b3SnapR_I32.exit67.thread.i.sink.split, %b3SnapR_Bytes.exit.i857, %b3SnapCheckCount.exit.i863
   %.promoted10601164 = phi i8 [ %.promoted10601166, %b3SnapCheckCount.exit.i863 ], [ %.promoted10601165, %b3SnapR_Bytes.exit.i857 ], [ 0, %b3SnapR_I32.exit67.thread.i.sink.split ] ; 3 uses
   %.promoted10591156 = phi i32 [ %i.ajg, %b3SnapCheckCount.exit.i863 ], [ %.promoted10591162, %b3SnapR_Bytes.exit.i857 ], [ %.promoted10591156.ph, %b3SnapR_I32.exit67.thread.i.sink.split ] ; 3 uses
   %i.ajk = phi i1 [ true, %b3SnapCheckCount.exit.i863 ], [ false, %b3SnapR_Bytes.exit.i857 ], [ false, %b3SnapR_I32.exit67.thread.i.sink.split ]
@@ -3553,7 +3561,7 @@ bb.fl:                                            ; preds = %bb.fj
   store i32 0, ptr %i.aob, align 8, !tbaa !179
   br label %b3SnapR_Bytes.exit890
 
-b3SnapR_Bytes.exit890:                            ; preds = %b3SnapRCheck.exit.i.i868, %b3SnapRCheck.exit.thread.i.i873, %b3SnapCheckCount.exit885.thread, %b3SnapRCheck.exit.i886, %b3SnapRCheck.exit.thread.i889, %bb.fl
+b3SnapR_Bytes.exit890:                            ; preds = %b3SnapRCheck.exit.i.i868, %b3SnapRCheck.exit.thread.i.i873, %b3SnapCheckCount.exit885.thread, %b3SnapRCheck.exit.thread.i889, %b3SnapRCheck.exit.i886, %bb.fl
   %i.aou = getelementptr inbounds nuw i8, ptr %2, i64 1128
   call fastcc void @b3DesHashSet(ptr noundef %4, ptr noundef nonnull %i.aou)
   %i.aov = getelementptr inbounds nuw i8, ptr %2, i64 1144
@@ -3683,7 +3691,7 @@ b3SnapCheckCount.exit.i906:                       ; preds = %bb.fs
   %.not.i908 = icmp slt i64 %i.aqk, %i.aql
   br i1 %.not.i908, label %b3SnapCheckCount.exit.thread.i917, label %bb.ft
 
-b3SnapCheckCount.exit.thread.i917:                ; preds = %b3SnapCheckCount.exit.i906, %bb.fs
+b3SnapCheckCount.exit.thread.i917:                ; preds = %bb.fs, %b3SnapCheckCount.exit.i906
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit.i893
 
@@ -3730,7 +3738,7 @@ bb.fw:                                            ; preds = %bb.ft
   store i32 0, ptr %i.aqy, align 8, !tbaa !190
   br label %b3SnapR_Bytes.exit.i893
 
-b3SnapR_Bytes.exit.i893:                          ; preds = %bb.fw, %b3SnapRCheck.exit.i.i912, %b3SnapRCheck.exit.thread.i.i915, %b3SnapCheckCount.exit.thread.i917, %b3SnapRCheck.exit.i.i.i891, %b3SnapRCheck.exit.thread.i.i.i
+b3SnapR_Bytes.exit.i893:                          ; preds = %b3SnapRCheck.exit.i.i.i891, %b3SnapRCheck.exit.thread.i.i.i, %b3SnapCheckCount.exit.thread.i917, %b3SnapRCheck.exit.i.i912, %b3SnapRCheck.exit.thread.i.i915, %bb.fw
   %.pre.i.i.i9191071 = phi i1 [ true, %b3SnapRCheck.exit.i.i912 ], [ false, %b3SnapRCheck.exit.i.i.i891 ], [ false, %b3SnapRCheck.exit.thread.i.i915 ], [ true, %bb.fw ], [ false, %b3SnapCheckCount.exit.thread.i917 ], [ false, %b3SnapRCheck.exit.thread.i.i.i ]
   %i.aqz = phi i32 [ %i.aqx, %b3SnapRCheck.exit.i.i912 ], [ %i.aqd, %b3SnapRCheck.exit.i.i.i891 ], [ %i.aqi, %b3SnapRCheck.exit.thread.i.i915 ], [ %i.aqi, %bb.fw ], [ %i.aqi, %b3SnapCheckCount.exit.thread.i917 ], [ %i.aqd, %b3SnapRCheck.exit.thread.i.i.i ] ; 4 uses
   %i.ara = sext i32 %i.aqz to i64                 ; 2 uses
@@ -3760,7 +3768,7 @@ b3SnapCheckCount.exit101.i:                       ; preds = %bb.fx
   %.not126.i = icmp slt i64 %i.arf, %i.arh
   br i1 %.not126.i, label %b3SnapCheckCount.exit101.thread.i, label %bb.fy
 
-b3SnapCheckCount.exit101.thread.i:                ; preds = %b3SnapCheckCount.exit101.i, %bb.fx
+b3SnapCheckCount.exit101.thread.i:                ; preds = %bb.fx, %b3SnapCheckCount.exit101.i
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3SnapR_Bytes.exit106.i
 
@@ -3807,7 +3815,7 @@ bb.gb:                                            ; preds = %bb.fy
   store i32 0, ptr %i.aru, align 8, !tbaa !192
   br label %b3SnapR_Bytes.exit106.i
 
-b3SnapR_Bytes.exit106.i:                          ; preds = %bb.gb, %b3SnapRCheck.exit.i102.i, %b3SnapRCheck.exit.thread.i105.i, %b3SnapCheckCount.exit101.thread.i, %b3SnapRCheck.exit.i.i94.i, %b3SnapRCheck.exit.thread.i.i98.i
+b3SnapR_Bytes.exit106.i:                          ; preds = %b3SnapRCheck.exit.i.i94.i, %b3SnapRCheck.exit.thread.i.i98.i, %b3SnapCheckCount.exit101.thread.i, %b3SnapRCheck.exit.i102.i, %b3SnapRCheck.exit.thread.i105.i, %bb.gb
   %.pre.i.i.i9191070 = phi i1 [ true, %b3SnapRCheck.exit.i102.i ], [ false, %b3SnapRCheck.exit.i.i94.i ], [ false, %b3SnapRCheck.exit.thread.i105.i ], [ true, %bb.gb ], [ false, %b3SnapCheckCount.exit101.thread.i ], [ false, %b3SnapRCheck.exit.thread.i.i98.i ]
   %i.arv = phi i32 [ %i.art, %b3SnapRCheck.exit.i102.i ], [ %i.aqz, %b3SnapRCheck.exit.i.i94.i ], [ %i.ard, %b3SnapRCheck.exit.thread.i105.i ], [ %i.ard, %bb.gb ], [ %i.ard, %b3SnapCheckCount.exit101.thread.i ], [ %i.aqz, %b3SnapRCheck.exit.thread.i.i98.i ] ; 4 uses
   %i.arw = sext i32 %i.arv to i64                 ; 2 uses
@@ -3837,7 +3845,7 @@ b3SnapCheckCount.exit114.i:                       ; preds = %bb.gc
   %.not128.i = icmp slt i64 %i.asb, %i.asc
   br i1 %.not128.i, label %b3SnapCheckCount.exit114.thread.i, label %bb.gd
 
-b3SnapCheckCount.exit114.thread.i:                ; preds = %b3SnapCheckCount.exit114.i, %bb.gc
+b3SnapCheckCount.exit114.thread.i:                ; preds = %bb.gc, %b3SnapCheckCount.exit114.i
   store i8 0, ptr %i.h, align 8, !tbaa !201
   br label %b3DesGraphColor.exit
 
@@ -3884,15 +3892,15 @@ bb.gg:                                            ; preds = %bb.gd
   store i32 0, ptr %i.asp, align 8, !tbaa !194
   br label %b3DesGraphColor.exit
 
-b3DesGraphColor.exit:                             ; preds = %b3SnapRCheck.exit.thread.i.i111.i, %b3SnapRCheck.exit.i.i107.i, %b3SnapCheckCount.exit114.thread.i, %b3SnapRCheck.exit.thread.i118.i, %b3SnapRCheck.exit.i115.i, %bb.gg
-  %.pre.i.i.i9191069 = phi i8 [ 0, %b3SnapRCheck.exit.thread.i.i111.i ], [ 0, %b3SnapRCheck.exit.i.i107.i ], [ 0, %b3SnapCheckCount.exit114.thread.i ], [ 0, %b3SnapRCheck.exit.thread.i118.i ], [ 1, %bb.gg ], [ 1, %b3SnapRCheck.exit.i115.i ]
-  %i.asq = phi i32 [ %i.arv, %b3SnapRCheck.exit.thread.i.i111.i ], [ %i.arv, %b3SnapRCheck.exit.i.i107.i ], [ %i.arz, %b3SnapCheckCount.exit114.thread.i ], [ %i.arz, %b3SnapRCheck.exit.thread.i118.i ], [ %i.arz, %bb.gg ], [ %i.aso, %b3SnapRCheck.exit.i115.i ]
+b3DesGraphColor.exit:                             ; preds = %bb.gg, %b3SnapRCheck.exit.thread.i118.i, %b3SnapRCheck.exit.i115.i, %b3SnapCheckCount.exit114.thread.i, %b3SnapRCheck.exit.thread.i.i111.i, %b3SnapRCheck.exit.i.i107.i
+  %.pre.i.i.i9191069 = phi i8 [ 1, %bb.gg ], [ 0, %b3SnapRCheck.exit.thread.i118.i ], [ 0, %b3SnapRCheck.exit.i.i107.i ], [ 1, %b3SnapRCheck.exit.i115.i ], [ 0, %b3SnapCheckCount.exit114.thread.i ], [ 0, %b3SnapRCheck.exit.thread.i.i111.i ]
+  %i.asq = phi i32 [ %i.arz, %bb.gg ], [ %i.arz, %b3SnapRCheck.exit.thread.i118.i ], [ %i.arv, %b3SnapRCheck.exit.i.i107.i ], [ %i.aso, %b3SnapRCheck.exit.i115.i ], [ %i.arz, %b3SnapCheckCount.exit114.thread.i ], [ %i.arv, %b3SnapRCheck.exit.thread.i.i111.i ]
   %indvars.iv.next1106 = add nuw nsw i64 %indvars.iv1105, 1 ; 2 uses
   %exitcond1107.not = icmp eq i64 %indvars.iv.next1106, 24
   br i1 %exitcond1107.not, label %bb.fm, label %bb.fn, !llvm.loop !240
 
-.loopexit1022.thread1299:                         ; preds = %b3SnapCheckCount.exit702, %bb.ci, %.loopexit1022.thread, %b3SnapCheckCount.exit, %bb.bd, %._crit_edge, %bb.co, %.loopexit1021.thread, %.loopexit1021, %.loopexit1022, %bb.fm
-  %.0479 = phi i1 [ %i.apb, %bb.fm ], [ false, %.loopexit1021.thread ], [ false, %.loopexit1021 ], [ false, %.loopexit1022 ], [ false, %bb.co ], [ false, %.loopexit1022.thread ], [ false, %._crit_edge ], [ false, %b3SnapCheckCount.exit ], [ false, %bb.bd ], [ false, %bb.ci ], [ false, %b3SnapCheckCount.exit702 ]
+.loopexit1022.thread1299:                         ; preds = %b3SnapCheckCount.exit702, %bb.ci, %.loopexit1022.thread, %bb.co, %.loopexit1021.thread, %.loopexit1021, %.loopexit1022, %bb.fm
+  %.0479 = phi i1 [ %i.apb, %bb.fm ], [ false, %.loopexit1021.thread ], [ false, %.loopexit1021 ], [ false, %.loopexit1022 ], [ false, %bb.co ], [ false, %.loopexit1022.thread ], [ false, %bb.ci ], [ false, %b3SnapCheckCount.exit702 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br label %bb.gh
 

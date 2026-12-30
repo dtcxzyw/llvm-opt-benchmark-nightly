@@ -38,7 +38,7 @@ bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.f, %.lr.ph.i
+bb.c:                                             ; preds = %.lr.ph.i, %bb.f
   %.0165.i = phi ptr [ %.0162.i, %.lr.ph.i ], [ %.016.i, %bb.f ] ; 2 uses
   %.0154.i = phi ptr [ null, %.lr.ph.i ], [ %i.e, %bb.f ] ; 2 uses
   %i.c = phi ptr [ null, %.lr.ph.i ], [ %spec.select.i, %bb.f ] ; 2 uses
@@ -289,7 +289,7 @@ bb.b:                                             ; preds = %.lr.ph.i
   call void @cmsStageFree(ptr noundef nonnull %i.u) #9
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %.lr.ph.i
+bb.c:                                             ; preds = %.lr.ph.i, %bb.b
   %.17.i = phi ptr [ %.0610.i, %bb.b ], [ %i.y, %.lr.ph.i ] ; 2 uses
   %.1.i.a = phi i32 [ 1, %bb.b ], [ %.011.i, %.lr.ph.i ] ; 3 uses
   %i.aa = load ptr, ptr %.17.i, align 8, !tbaa !23 ; 2 uses
@@ -575,7 +575,7 @@ bb.z:                                             ; preds = %bb.y
   %.pr.pre.i68 = load ptr, ptr %.01520.i62, align 8, !tbaa !23
   br label %bb.aa
 
-bb.aa:                                            ; preds = %bb.z, %bb.y, %bb.x
+bb.aa:                                            ; preds = %bb.x, %bb.y, %bb.z
   %.pr.i63 = phi ptr [ %.pr.pre.i68, %bb.z ], [ %i.dl, %bb.y ], [ %i.dl, %bb.x ] ; 2 uses
   %.116.i64 = phi ptr [ %.01520.i62, %bb.z ], [ %i.dk, %bb.y ], [ %i.dk, %bb.x ]
   %.1.i65 = phi i32 [ 1, %bb.z ], [ %.021.i61, %bb.y ], [ %.021.i61, %bb.x ] ; 2 uses
@@ -741,7 +741,7 @@ isFloatMatrixIdentity.exit.i:                     ; preds = %bb.ap
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #9
   br label %.critedge.i
 
-bb.aq:                                            ; preds = %bb.ap, %bb.ao, %.preheader.2.i.i, %bb.an, %bb.am, %.preheader.1.i.i, %bb.al, %bb.ak, %bb.aj
+bb.aq:                                            ; preds = %bb.aj, %bb.ak, %bb.al, %.preheader.1.i.i, %bb.am, %bb.an, %.preheader.2.i.i, %bb.ao, %bb.ap
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #9
   %i.ha = load ptr, ptr %i.q, align 8, !tbaa !31
   %i.hb = call ptr @cmsStageAllocMatrix(ptr noundef %i.ha, i32 noundef 3, i32 noundef 3, ptr noundef nonnull %2, ptr noundef null) #9 ; 3 uses
@@ -754,19 +754,19 @@ bb.ar:                                            ; preds = %bb.aq
   store ptr %i.hb, ptr %.03555.i, align 8, !tbaa !23
   br label %.critedge.i
 
-.critedge.i:                                      ; preds = %bb.ar, %isFloatMatrixIdentity.exit.i
+.critedge.i:                                      ; preds = %isFloatMatrixIdentity.exit.i, %bb.ar
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   %.pr.pre.i73 = load ptr, ptr %.03555.i, align 8, !tbaa !23
   br label %bb.as
 
-bb.as:                                            ; preds = %.critedge.i, %bb.ac, %bb.ab
+bb.as:                                            ; preds = %bb.ab, %bb.ac, %.critedge.i
   %.pr.i71 = phi ptr [ %.pr.pre.i73, %.critedge.i ], [ %i.ec, %bb.ac ], [ %i.ec, %bb.ab ] ; 2 uses
   %.136.i = phi ptr [ %.03555.i, %.critedge.i ], [ %i.eb, %bb.ac ], [ %i.eb, %bb.ab ]
   %.2.i = phi i32 [ 1, %.critedge.i ], [ %.03356.i, %bb.ac ], [ %.03356.i, %bb.ab ] ; 2 uses
   %.not.i72 = icmp eq ptr %.pr.i71, null
   br i1 %.not.i72, label %_MultiplyMatrix.exit.loopexit, label %.preheader.i70, !llvm.loop !90
 
-.critedge51.i:                                    ; preds = %bb.aq, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad
+.critedge51.i:                                    ; preds = %bb.aq, %bb.ad, %bb.ae, %bb.af, %bb.ag, %bb.ah, %bb.ai
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %_MultiplyMatrix.exit
 
@@ -1169,7 +1169,7 @@ bb.f:                                             ; preds = %bb.g
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not.i, label %PatchLUT.exit, label %.lr.ph.i, !llvm.loop !112
 
-.lr.ph.i:                                         ; preds = %bb.f, %.lr.ph.preheader.i
+.lr.ph.i:                                         ; preds = %.lr.ph.preheader.i, %bb.f
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.f ] ; 3 uses
   %i.v = getelementptr inbounds nuw [2 x i8], ptr %i.u, i64 %indvars.iv.i
   %i.w = load i16, ptr %i.v, align 2, !tbaa !45   ; 2 uses
@@ -1413,7 +1413,7 @@ bb.x:                                             ; preds = %bb.q
   call void (ptr, i32, ptr, ...) @cmsSignalError(ptr noundef %i.es, i32 noundef 3, ptr noundef nonnull @.str.1, i32 noundef %i.bu) #9
   br label %PatchLUT.exit
 
-bb.y:                                             ; preds = %bb.w, %bb.u, %bb.s
+bb.y:                                             ; preds = %bb.u, %bb.w, %bb.s
   %.0.i = phi i32 [ %i.ct, %bb.s ], [ %i.ed, %bb.u ], [ %i.er, %bb.w ]
   %i.et = icmp sgt i32 %i.bs, 0
   br i1 %i.et, label %.lr.ph.preheader.i49, label %PatchLUT.exit
@@ -1488,8 +1488,8 @@ PatchLUT.exit.loopexit.unr-lcssa:                 ; preds = %.lr.ph.i51
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
   br i1 %epil.iter.cmp.not, label %PatchLUT.exit, label %.lr.ph.i51.epil, !llvm.loop !116
 
-PatchLUT.exit:                                    ; preds = %.lr.ph.i, %bb.f, %PatchLUT.exit.loopexit.unr-lcssa, %.lr.ph.i51.epil, %bb.e, %bb.y, %bb.x, %bb.v, %bb.t, %bb.r, %bb.p, %bb.j, %bb.d, %bb.c, %bb.b, %bb.a
-  %.034 = phi i32 [ 0, %bb.b ], [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.j ], [ 1, %PatchLUT.exit.loopexit.unr-lcssa ], [ 0, %bb.a ], [ 1, %bb.p ], [ 1, %bb.r ], [ 1, %bb.t ], [ 1, %bb.v ], [ 1, %bb.x ], [ 1, %bb.y ], [ 1, %bb.e ], [ 1, %.lr.ph.i51.epil ], [ 1, %bb.f ], [ 1, %.lr.ph.i ]
+PatchLUT.exit:                                    ; preds = %.lr.ph.i, %bb.f, %PatchLUT.exit.loopexit.unr-lcssa, %.lr.ph.i51.epil, %bb.e, %bb.y, %bb.v, %bb.t, %bb.r, %bb.x, %bb.p, %bb.j, %bb.d, %bb.c, %bb.b, %bb.a
+  %.034 = phi i32 [ 0, %bb.b ], [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.j ], [ 1, %PatchLUT.exit.loopexit.unr-lcssa ], [ 0, %bb.a ], [ 1, %bb.p ], [ 1, %bb.x ], [ 1, %bb.r ], [ 1, %bb.t ], [ 1, %bb.v ], [ 1, %bb.y ], [ 1, %bb.e ], [ 1, %.lr.ph.i51.epil ], [ 1, %bb.f ], [ 1, %.lr.ph.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #9
@@ -1892,15 +1892,17 @@ vector.body397:                                   ; preds = %vector.body397, %ve
   %i.ea = call <8 x double> @llvm.fmuladd.v8f64(<8 x double> %i.dz, <8 x double> %broadcast.splat394, <8 x double> %broadcast.splat396)
   %i.eb = fadd <8 x double> %i.ea, splat (double 5.000000e-01) ; 3 uses
   %i.ec = fcmp ugt <8 x double> %i.eb, zeroinitializer
-  %5 = fcmp oge <8 x double> %i.eb, splat (double 6.553500e+04)
+  %5 = fcmp ult <8 x double> %i.eb, splat (double 6.553500e+04) ; 2 uses
+  %6 = and <8 x i1> %i.ec, %5
   %i.ed = fadd <8 x double> %i.eb, splat (double -3.276700e+04)
   %i.ee = fadd <8 x double> %i.ed, splat (double f0x4238000000000000)
   %i.ef = bitcast <8 x double> %i.ee to <8 x i64>
   %i.eg = lshr <8 x i64> %i.ef, splat (i64 16)
   %i.eh = trunc <8 x i64> %i.eg to <8 x i16>
   %i.ei = add <8 x i16> %i.eh, splat (i16 32767)
-  %predphi400 = select <8 x i1> %5, <8 x i16> splat (i16 -1), <8 x i16> %i.ei
-  %predphi401 = select <8 x i1> %i.ec, <8 x i16> %predphi400, <8 x i16> zeroinitializer
+  %7 = xor <8 x i1> %5, splat (i1 true)
+  %predphi400 = sext <8 x i1> %7 to <8 x i16>
+  %predphi401 = select <8 x i1> %6, <8 x i16> %i.ei, <8 x i16> %predphi400
   %i.ej = getelementptr inbounds nuw [2 x i8], ptr %i.dp, i64 %index398
   store <8 x i16> %predphi401, ptr %i.ej, align 2, !tbaa !45
   %index.next402 = add nuw i64 %index398, 8       ; 2 uses
@@ -1938,7 +1940,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ew = add i16 %i.ev, 32767
   br label %_cmsQuickSaturateWord.exit.i
 
-_cmsQuickSaturateWord.exit.i:                     ; preds = %bb.u, %bb.t, %.lr.ph.i200
+_cmsQuickSaturateWord.exit.i:                     ; preds = %.lr.ph.i200, %bb.t, %bb.u
   %.0.i.i = phi i16 [ %i.ew, %bb.u ], [ 0, %.lr.ph.i200 ], [ -1, %bb.t ]
   %i.ex = getelementptr inbounds nuw [2 x i8], ptr %i.dp, i64 %indvars.iv.i201
   store i16 %.0.i.i, ptr %i.ex, align 2, !tbaa !45
@@ -1988,15 +1990,17 @@ vector.body382:                                   ; preds = %vector.body382, %ve
   %i.fp = call <8 x double> @llvm.fmuladd.v8f64(<8 x double> %i.fo, <8 x double> %broadcast.splat377, <8 x double> %broadcast.splat379)
   %i.fq = fadd <8 x double> %i.fp, splat (double 5.000000e-01) ; 3 uses
   %i.fr = fcmp ugt <8 x double> %i.fq, zeroinitializer
-  %6 = fcmp oge <8 x double> %i.fq, splat (double 6.553500e+04)
+  %8 = fcmp ult <8 x double> %i.fq, splat (double 6.553500e+04) ; 2 uses
+  %9 = and <8 x i1> %i.fr, %8
   %i.fs = fadd <8 x double> %i.fq, splat (double -3.276700e+04)
   %i.ft = fadd <8 x double> %i.fs, splat (double f0x4238000000000000)
   %i.fu = bitcast <8 x double> %i.ft to <8 x i64>
   %i.fv = lshr <8 x i64> %i.fu, splat (i64 16)
   %i.fw = trunc <8 x i64> %i.fv to <8 x i16>
   %i.fx = add <8 x i16> %i.fw, splat (i16 32767)
-  %predphi = select <8 x i1> %6, <8 x i16> splat (i16 -1), <8 x i16> %i.fx
-  %predphi384 = select <8 x i1> %i.fr, <8 x i16> %predphi, <8 x i16> zeroinitializer
+  %10 = xor <8 x i1> %8, splat (i1 true)
+  %predphi = sext <8 x i1> %10 to <8 x i16>
+  %predphi384 = select <8 x i1> %9, <8 x i16> %i.fx, <8 x i16> %predphi
   %gep = getelementptr [2 x i8], ptr %invariant.gep, i64 %index383
   store <8 x i16> %predphi384, ptr %gep, align 2, !tbaa !45
   %index.next385 = add nuw i64 %index383, 8       ; 2 uses
@@ -2034,7 +2038,7 @@ bb.w:                                             ; preds = %bb.v
   %i.gk = add i16 %i.gj, 32767
   br label %_cmsQuickSaturateWord.exit40.i
 
-_cmsQuickSaturateWord.exit40.i:                   ; preds = %bb.w, %bb.v, %.lr.ph44.i
+_cmsQuickSaturateWord.exit40.i:                   ; preds = %.lr.ph44.i, %bb.v, %bb.w
   %.0.i39.i = phi i16 [ %i.gk, %bb.w ], [ 0, %.lr.ph44.i ], [ -1, %bb.v ]
   %i.gl = getelementptr inbounds [2 x i8], ptr %i.dp, i64 %indvars.iv48.i
   store i16 %.0.i39.i, ptr %i.gl, align 2, !tbaa !45
@@ -2158,7 +2162,7 @@ bb.x:                                             ; preds = %._crit_edge.i215
   %i.id = icmp ugt i32 %spec.select.i211.lcssa, %i.ic
   br i1 %i.id, label %.critedge191, label %IsDegenerated.exit221
 
-IsDegenerated.exit221:                            ; preds = %.lr.ph355, %bb.x
+IsDegenerated.exit221:                            ; preds = %bb.x, %.lr.ph355
   %i.ie = phi i32 [ %i.ic, %bb.x ], [ 0, %.lr.ph355 ]
   %.0.lcssa3336.i218 = phi i32 [ %.1.i212.lcssa, %bb.x ], [ 0, %.lr.ph355 ]
   %i.if = icmp ugt i32 %.0.lcssa3336.i218, %i.ie
@@ -2561,7 +2565,7 @@ FillFirstShaper.exit51:                           ; preds = %bb.h
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !50
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.k, %FillFirstShaper.exit51
+bb.i:                                             ; preds = %FillFirstShaper.exit51, %bb.k
   %indvars.iv.i52 = phi i64 [ 0, %FillFirstShaper.exit51 ], [ %indvars.iv.next.i54, %bb.k ] ; 3 uses
   %i.aj = trunc nuw nsw i64 %indvars.iv.i52 to i32
   %i.ak = uitofp nneg i32 %i.aj to float
@@ -2577,7 +2581,7 @@ bb.j:                                             ; preds = %bb.i
   %i.ar = fptosi double %i.aq to i32
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.j, %bb.i
+bb.k:                                             ; preds = %bb.i, %bb.j
   %.sink.i53 = phi i32 [ %i.ar, %bb.j ], [ 2147483647, %bb.i ]
   %i.as = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %indvars.iv.i52
   store i32 %.sink.i53, ptr %i.as, align 4, !tbaa !18

@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.c
   %i.ah = fmul reassoc nsz arcp contract afn float %i.ag, %i.ab
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.e, %bb.d, %bb.b
+bb.f:                                             ; preds = %bb.b, %bb.d, %bb.e
   %i.ai = phi reassoc nsz arcp contract afn float [ %i.ah, %bb.e ], [ %i.z, %bb.d ], [ %i.h, %bb.b ]
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !232 ; 2 uses
@@ -252,7 +252,7 @@ bb.i:                                             ; preds = %bb.g
   %i.bp = fadd reassoc nsz arcp contract afn float %i.bo, %i.bk
   br label %bb.j
 
-bb.j:                                             ; preds = %bb.i, %bb.h, %bb.f
+bb.j:                                             ; preds = %bb.f, %bb.i, %bb.h
   %i.bq = phi reassoc nsz arcp contract afn float [ %i.ay, %bb.h ], [ %i.bp, %bb.i ], [ %i.ao, %bb.f ]
   %i.br = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !232 ; 2 uses
@@ -299,7 +299,7 @@ bb.m:                                             ; preds = %bb.k
   %i.cx = fadd reassoc nsz arcp contract afn float %i.cw, %i.cs
   br label %dt_ioppr_apply_trc.exit
 
-dt_ioppr_apply_trc.exit:                          ; preds = %bb.j, %bb.l, %bb.m
+dt_ioppr_apply_trc.exit:                          ; preds = %bb.l, %bb.m, %bb.j
   %i.cy = phi reassoc nsz arcp contract afn float [ %i.cg, %bb.l ], [ %i.cx, %bb.m ], [ %i.bw, %bb.j ]
   %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.da = load float, ptr %i.cz, align 4, !tbaa !34
@@ -702,9 +702,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %predphi87 = select <8 x i1> %i.cy, <8 x float> %i.ch, <8 x float> %predphi86 ; 3 uses
   %i.cz = add <8 x i64> %i.cp, splat (i64 -3)
   %i.da = icmp ult <8 x i64> %i.cz, splat (i64 2)
-  %predphi88 = select <8 x i1> %i.cs, <8 x float> %i.cn, <8 x float> %i.ch
-  %predphi89 = select <8 x i1> %i.da, <8 x float> %i.cm, <8 x float> %predphi88
-  %predphi90 = select <8 x i1> %i.cv, <8 x float> %i.co, <8 x float> %predphi89 ; 3 uses
+  %predphi88 = select <8 x i1> %i.da, <8 x float> %i.cm, <8 x float> %i.ch
+  %predphi89 = select <8 x i1> %i.cv, <8 x float> %i.co, <8 x float> %predphi88
+  %predphi90 = select <8 x i1> %i.cs, <8 x float> %i.cn, <8 x float> %predphi89 ; 3 uses
   %i.db = fcmp reassoc nsz arcp contract afn ult <8 x float> %predphi90, zeroinitializer
   %i.dc = fcmp reassoc nsz arcp contract afn ole <8 x float> %predphi90, splat (float 1.000000e+00)
   %i.dd = select reassoc nsz arcp contract afn <8 x i1> %i.dc, <8 x float> %predphi90, <8 x float> splat (float 1.000000e+00)
@@ -869,7 +869,7 @@ bb.j:                                             ; preds = %dt_RGB_2_HSL.exit
 bb.k:                                             ; preds = %dt_RGB_2_HSL.exit
   br label %dt_HSL_2_RGB.exit
 
-dt_HSL_2_RGB.exit:                                ; preds = %dt_RGB_2_HSL.exit, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k
+dt_HSL_2_RGB.exit:                                ; preds = %dt_RGB_2_HSL.exit, %bb.g, %bb.i, %bb.k, %bb.j, %bb.h
   %.sink54.i.i = phi float [ %i.gr, %bb.g ], [ %i.go, %bb.i ], [ %i.gp, %bb.k ], [ %i.gq, %bb.j ], [ %i.go, %bb.h ], [ %i.gp, %dt_RGB_2_HSL.exit ]
   %.sink53.i.i = phi float [ %i.gp, %bb.g ], [ %i.gr, %bb.i ], [ %i.go, %bb.k ], [ %i.go, %bb.j ], [ %i.gp, %bb.h ], [ %i.gq, %dt_RGB_2_HSL.exit ]
   %.sink.i.i = phi float [ %i.go, %bb.g ], [ %i.gp, %bb.i ], [ %i.gr, %bb.k ], [ %i.gp, %bb.j ], [ %i.gq, %bb.h ], [ %i.go, %dt_RGB_2_HSL.exit ] ; 3 uses
@@ -1272,21 +1272,22 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bg = icmp eq <8 x i64> %i.bd, splat (i64 2)
   %i.bh = icmp eq <8 x i64> %i.bd, splat (i64 3)
   %i.bi = icmp eq <8 x i64> %i.bd, splat (i64 4)
-  %5 = icmp ugt <8 x i64> %i.bd, splat (i64 4)
   %i.bj = and <8 x i64> %i.bd, splat (i64 -2)
   %i.bk = icmp eq <8 x i64> %i.bj, splat (i64 2)
-  %predphi49.a = select <8 x i1> %i.bf, <8 x float> %i.bc, <8 x float> %i.au
+  %predphi49.a = select <8 x i1> %i.bi, <8 x float> %i.bb, <8 x float> %i.au
   %predphi50.a = select <8 x i1> %i.bk, <8 x float> %i.ax, <8 x float> %predphi49.a
-  %predphi51.a = select <8 x i1> %i.bi, <8 x float> %i.bb, <8 x float> %predphi50.a
-  %6 = icmp ugt <8 x i64> %i.bd, splat (i64 3)
-  %predphi52.a = select <8 x i1> %i.be, <8 x float> %i.bb, <8 x float> %i.au
-  %predphi53.a = select <8 x i1> %i.bh, <8 x float> %i.bc, <8 x float> %predphi52.a
-  %predphi54 = select <8 x i1> %6, <8 x float> %i.ax, <8 x float> %predphi53.a
+  %predphi51.a = select <8 x i1> %i.bf, <8 x float> %i.bc, <8 x float> %predphi50.a
+  %5 = add <8 x i64> %i.bd, splat (i64 -1)
+  %6 = icmp ult <8 x i64> %5, splat (i64 2)
+  %predphi52.a = select <8 x i1> %i.bh, <8 x float> %i.bc, <8 x float> %i.ax
+  %predphi53.a = select <8 x i1> %6, <8 x float> %i.au, <8 x float> %predphi52.a
+  %predphi54 = select <8 x i1> %i.be, <8 x float> %i.bb, <8 x float> %predphi53.a
   %i.bl = add <8 x i64> %i.bd, splat (i64 -3)
-  %i.bm = icmp ult <8 x i64> %i.bl, splat (i64 2)
-  %predphi55 = select <8 x i1> %i.bg, <8 x float> %i.bb, <8 x float> %i.ax
-  %predphi56 = select <8 x i1> %i.bm, <8 x float> %i.au, <8 x float> %predphi55
-  %predphi57 = select <8 x i1> %5, <8 x float> %i.bc, <8 x float> %predphi56
+  %7 = icmp ult <8 x i64> %i.bl, splat (i64 2)
+  %i.bm = icmp ult <8 x i64> %i.bd, splat (i64 2)
+  %predphi55 = select <8 x i1> %7, <8 x float> %i.au, <8 x float> %i.bc
+  %predphi56 = select <8 x i1> %i.bg, <8 x float> %i.bb, <8 x float> %predphi55
+  %predphi57 = select <8 x i1> %i.bm, <8 x float> %i.ax, <8 x float> %predphi56
   %i.bn = shufflevector <8 x float> %predphi51.a, <8 x float> %predphi54, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
   %i.bo = shufflevector <8 x float> %predphi57, <8 x float> %wide.load, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
   %interleaved.vec = shufflevector <16 x float> %i.bn, <16 x float> %i.bo, <32 x i32> <i32 0, i32 8, i32 16, i32 24, i32 1, i32 9, i32 17, i32 25, i32 2, i32 10, i32 18, i32 26, i32 3, i32 11, i32 19, i32 27, i32 4, i32 12, i32 20, i32 28, i32 5, i32 13, i32 21, i32 29, i32 6, i32 14, i32 22, i32 30, i32 7, i32 15, i32 23, i32 31>
@@ -1401,7 +1402,7 @@ bb.j:                                             ; preds = %dt_RGB_2_HSV.exit
 bb.k:                                             ; preds = %dt_RGB_2_HSV.exit
   br label %dt_HSV_2_RGB.exit
 
-dt_HSV_2_RGB.exit:                                ; preds = %dt_RGB_2_HSV.exit, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k
+dt_HSV_2_RGB.exit:                                ; preds = %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %dt_RGB_2_HSV.exit
   %.sink54.i.i = phi float [ %i.do, %bb.g ], [ %i.dj, %bb.i ], [ %i.dg, %bb.k ], [ %i.dn, %bb.j ], [ %i.dj, %bb.h ], [ %i.dg, %dt_RGB_2_HSV.exit ]
   %.sink53.i.i = phi float [ %i.dg, %bb.g ], [ %i.do, %bb.i ], [ %i.dj, %bb.k ], [ %i.dj, %bb.j ], [ %i.dg, %bb.h ], [ %i.dn, %dt_RGB_2_HSV.exit ]
   %.sink.i.i = phi float [ %i.dj, %bb.g ], [ %i.dg, %bb.i ], [ %i.do, %bb.k ], [ %i.dg, %bb.j ], [ %i.dn, %bb.h ], [ %i.dj, %dt_RGB_2_HSV.exit ]

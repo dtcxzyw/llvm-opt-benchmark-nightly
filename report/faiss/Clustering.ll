@@ -204,7 +204,7 @@ _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc321
   call void @llvm.memset.p0.i64(ptr align 4 %i.ls, i8 0, i64 %.idx.i.i.i.i.i.i.i318, i1 false), !tbaa !50
   br label %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
 
-_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc321, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
+_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %.noexc321, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
   %.sroa.0430.0 = phi ptr [ %i.lq, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.lq, %.noexc321 ], [ null, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i ] ; 11 uses
   %.sroa.12.0 = phi ptr [ %i.lr, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.lr, %.noexc321 ], [ null, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i ] ; 4 uses
   %i.lt = mul nuw nsw i64 %indvars.iv, 15486557
@@ -607,8 +607,8 @@ _ZNKSt14default_deleteIA_hEclIhEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5v
 _ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev.exit: ; preds = %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit374, %_ZNKSt14default_deleteIA_hEclIhEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i
   ret void
 
-_ZNSt6vectorIiSaIiEED2Ev.exit324:                 ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp494.loopexit.split-lp, %bb.ep, %bb.dd, %bb.dc, %bb.cs, %bb.ct
-  %.pn274.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn262, %bb.dd ], [ %lpad.loopexit.split-lp736, %.loopexit.split-lp494.loopexit.split-lp ], [ %i.nh, %bb.ct ], [ %lpad.loopexit.split-lp736, %bb.ep ], [ %i.ng, %bb.cs ], [ %.pn262, %bb.dc ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+_ZNSt6vectorIiSaIiEED2Ev.exit324:                 ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp494.loopexit.split-lp, %bb.ep, %bb.dd, %bb.dc, %bb.ct, %bb.cs
+  %.pn274.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn262, %bb.dd ], [ %lpad.loopexit.split-lp736, %.loopexit.split-lp494.loopexit.split-lp ], [ %i.ng, %bb.cs ], [ %lpad.loopexit.split-lp736, %bb.ep ], [ %i.nh, %bb.ct ], [ %.pn262, %bb.dc ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %.not.i.i.i376 = icmp eq ptr %.sroa.0438.0, null
   br i1 %.not.i.i.i376, label %_ZNSt6vectorIfSaIfEED2Ev.exit377, label %bb.fh
 
@@ -733,7 +733,7 @@ bb.d:                                             ; preds = %_ZNKSt7__cxx1112bas
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_moveEPcPKcm.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_moveEPcPKcm.exit.i.i.i: ; preds = %bb.d, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i
-  %i.m = phi ptr [ %i.g, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i ], [ %.pre.i, %bb.d ]
+  %i.m = phi ptr [ %.pre.i, %bb.d ], [ %i.g, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i ]
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.b ; 2 uses
   %cond.i.i.i = icmp eq i64 %i.d, 1
   br i1 %cond.i.i.i, label %bb.e, label %bb.f
@@ -750,7 +750,7 @@ bb.g:                                             ; preds = %bb.a
   %i.o = icmp ult i64 %1, %i.b
   br i1 %i.o, label %.sink.split.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEmc.exit
 
-.sink.split.i:                                    ; preds = %bb.g, %bb.f, %bb.e
+.sink.split.i:                                    ; preds = %bb.g, %bb.e, %bb.f
   store i64 %1, ptr %i.a, align 8, !tbaa !70
   %i.p = load ptr, ptr %0, align 8, !tbaa !72
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %1
@@ -876,7 +876,7 @@ bb.g:                                             ; preds = %bb.f
   store float %i.r, ptr %i.o, align 4, !tbaa !62
   br label %_ZNSt6vectorIfSaIfEE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKfS1_EEEEPfmT_S9_.exit
 
-_ZNSt6vectorIfSaIfEE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKfS1_EEEEPfmT_S9_.exit: ; preds = %bb.e, %bb.f, %bb.g
+_ZNSt6vectorIfSaIfEE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKfS1_EEEEPfmT_S9_.exit: ; preds = %bb.g, %bb.f, %bb.e
   %i.s = load ptr, ptr %0, align 8, !tbaa !18     ; 3 uses
   %.not.i = icmp eq ptr %i.s, null
   br i1 %.not.i, label %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit, label %bb.h
@@ -945,11 +945,11 @@ bb.q:                                             ; preds = %bb.p
   store float %i.ah, ptr %i.i, align 4, !tbaa !62
   br label %_ZSt4copyIPfS0_ET0_T_S2_S1_.exit
 
-_ZSt4copyIPfS0_ET0_T_S2_S1_.exit:                 ; preds = %bb.o, %bb.p, %bb.q
-  %.pre-phi34.a = phi i64 [ %.pre33, %bb.o ], [ %i.d, %bb.p ], [ %i.d, %bb.q ]
-  %.pre-phi32 = phi i64 [ %.pre31, %bb.o ], [ %i.ab, %bb.p ], [ 4, %bb.q ]
-  %i.ai = phi ptr [ %.pre25, %bb.o ], [ %i.z, %bb.p ], [ %i.z, %bb.q ] ; 2 uses
-  %i.aj = phi ptr [ %.pre, %bb.o ], [ %i.c, %bb.p ], [ %i.c, %bb.q ]
+_ZSt4copyIPfS0_ET0_T_S2_S1_.exit:                 ; preds = %bb.o, %bb.q, %bb.p
+  %.pre-phi34.a = phi i64 [ %.pre33, %bb.o ], [ %i.d, %bb.q ], [ %i.d, %bb.p ]
+  %.pre-phi32 = phi i64 [ %.pre31, %bb.o ], [ 4, %bb.q ], [ %i.ab, %bb.p ]
+  %i.ai = phi ptr [ %.pre25, %bb.o ], [ %i.z, %bb.q ], [ %i.z, %bb.p ] ; 2 uses
+  %i.aj = phi ptr [ %.pre, %bb.o ], [ %i.c, %bb.q ], [ %i.c, %bb.p ]
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 %.pre-phi32 ; 3 uses
   %i.al = ptrtoint ptr %i.ak to i64
   %i.am = sub i64 %.pre-phi34.a, %i.al            ; 3 uses
@@ -969,7 +969,7 @@ bb.t:                                             ; preds = %bb.s
   store float %i.ap, ptr %i.ai, align 4, !tbaa !62
   br label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKfSt6vectorIfSaIfEEEENS1_IPfS6_EEET0_T_SB_SA_.exit
 
-_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKfSt6vectorIfSaIfEEEENS1_IPfS6_EEET0_T_SB_SA_.exit: ; preds = %bb.t, %bb.s, %bb.r, %bb.m, %bb.l, %bb.k, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit
+_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKfSt6vectorIfSaIfEEEENS1_IPfS6_EEET0_T_SB_SA_.exit: ; preds = %bb.r, %bb.s, %bb.t, %bb.l, %bb.m, %bb.k, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit
   %i.aq = load ptr, ptr %0, align 8, !tbaa !18
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 %i.f
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1021,11 +1021,10 @@ bb.e:                                             ; preds = %_ZNSt12_Vector_base
   br i1 %i.r, label %_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit.sink.split, label %_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit
 
 _ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit.sink.split: ; preds = %bb.e, %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE11_M_allocateEm.exit.i
-  %.sink = phi i64 [ %i.f, %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE11_M_allocateEm.exit.i ], [ 40, %bb.e ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.p, ptr noundef nonnull align 8 dereferenceable(1) %i.c, i64 %.sink, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.p, ptr noundef nonnull align 8 dereferenceable(1) %i.c, i64 %i.f, i1 false)
   br label %_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit
 
-_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit: ; preds = %_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit.sink.split, %bb.e
+_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit: ; preds = %bb.e, %_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_.exit.sink.split
   %i.s = load ptr, ptr %0, align 8, !tbaa !14     ; 3 uses
   %.not.i = icmp eq ptr %i.s, null
   br i1 %.not.i, label %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE13_M_deallocateEPS1_m.exit, label %bb.f
@@ -1111,7 +1110,7 @@ bb.r:                                             ; preds = %bb.q
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ah, ptr noundef nonnull align 8 dereferenceable(40) %i.am, i64 40, i1 false), !tbaa.struct !83
   br label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN5faiss24ClusteringIterationStatsESt6vectorIS3_SaIS3_EEEENS1_IPS3_S8_EEET0_T_SD_SC_.exit
 
-_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN5faiss24ClusteringIterationStatsESt6vectorIS3_SaIS3_EEEENS1_IPS3_S8_EEET0_T_SD_SC_.exit: ; preds = %bb.r, %bb.q, %bb.p, %bb.k, %bb.j, %bb.i, %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE13_M_deallocateEPS1_m.exit
+_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN5faiss24ClusteringIterationStatsESt6vectorIS3_SaIS3_EEEENS1_IPS3_S8_EEET0_T_SD_SC_.exit: ; preds = %bb.p, %bb.q, %bb.r, %bb.j, %bb.k, %bb.i, %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE13_M_deallocateEPS1_m.exit
   %i.at = load ptr, ptr %0, align 8, !tbaa !14
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 %i.f
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1514,7 +1513,7 @@ bb.h:                                             ; preds = %_ZN9__gnu_cxx27__ex
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.i) #21
   br label %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i
 
-_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i: ; preds = %bb.h, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %bb.d, %_ZNSt6vectorIfSaIfEED2Ev.exit
+_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %bb.h, %bb.d, %_ZNSt6vectorIfSaIfEED2Ev.exit
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !91   ; 3 uses
   %.not.i.i.i1.i.i = icmp eq ptr %i.z, null
@@ -1529,7 +1528,7 @@ bb.i:                                             ; preds = %_ZNSt12__shared_ptr
   tail call void @_ZdlPvm(ptr noundef nonnull %i.z, i64 noundef %i.ae) #19
   br label %_ZN5faiss14IndexFlatCodesD2Ev.exit
 
-_ZN5faiss14IndexFlatCodesD2Ev.exit:               ; preds = %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i, %bb.i
+_ZN5faiss14IndexFlatCodesD2Ev.exit:               ; preds = %bb.i, %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i
   tail call void @_ZN5faiss5IndexD2Ev(ptr noundef nonnull align 8 dead_on_return(36) dereferenceable(128) %0) #21
   ret void
 }
@@ -1671,7 +1670,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef %i.g) #19
   br label %_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EED2Ev.exit
 
-_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EED2Ev.exit: ; preds = %bb.a, %bb.b
+_ZNSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EED2Ev.exit: ; preds = %bb.b, %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !18   ; 3 uses
   %.not.i.i.i1 = icmp eq ptr %i.i, null
@@ -2074,7 +2073,7 @@ _ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i72: ; preds = %.noexc77
   %i.gc = getelementptr inbounds nuw i8, ptr %i.fz, i64 %.idx.i.i.i.i.i.i.i73
   br label %_ZNSt6vectorIfSaIfEEC2EmRKS0_.exit78
 
-_ZNSt6vectorIfSaIfEEC2EmRKS0_.exit78:             ; preds = %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i72, %.noexc77, %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i70
+_ZNSt6vectorIfSaIfEEC2EmRKS0_.exit78:             ; preds = %.noexc77, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i72, %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i70
   %.sroa.0109.0 = phi ptr [ %i.fx, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i72 ], [ %i.fx, %.noexc77 ], [ null, %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i70 ] ; 5 uses
   %.sroa.14.0 = phi ptr [ %i.fy, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i72 ], [ %i.fy, %.noexc77 ], [ null, %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i70 ] ; 2 uses
   %.0.i.i.i.i.i74 = phi ptr [ %i.gc, %_ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i72 ], [ %i.fz, %.noexc77 ], [ null, %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i70 ]
@@ -2226,7 +2225,7 @@ bb.ba:                                            ; preds = %_ZNSt10unique_ptrIN
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.0127.2, i64 noundef %i.if) #19
   br label %_ZNSt6vectorIfSaIfEED2Ev.exit88
 
-_ZNSt6vectorIfSaIfEED2Ev.exit88:                  ; preds = %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit69, %bb.ba
+_ZNSt6vectorIfSaIfEED2Ev.exit88:                  ; preds = %bb.ba, %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit69
   call void @_ZN5faiss9PCAMatrixD2Ev(ptr noundef nonnull align 8 dead_on_return(176) dereferenceable(176) %4) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
   resume { ptr, i32 } %.pn42.pn.pn.pn.pn.pn
@@ -2307,7 +2306,7 @@ bb.e:                                             ; preds = %_ZNSt6vectorIfSaIfE
   tail call void @_ZdlPvm(ptr noundef nonnull %i.w, i64 noundef %i.ab) #19
   br label %_ZNSt6vectorIfSaIfEED2Ev.exit.i
 
-_ZNSt6vectorIfSaIfEED2Ev.exit.i:                  ; preds = %bb.e, %_ZNSt6vectorIfSaIfEED2Ev.exit4
+_ZNSt6vectorIfSaIfEED2Ev.exit.i:                  ; preds = %_ZNSt6vectorIfSaIfEED2Ev.exit4, %bb.e
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !18 ; 3 uses
   %.not.i.i.i1.i = icmp eq ptr %i.ad, null
@@ -2322,7 +2321,7 @@ bb.f:                                             ; preds = %_ZNSt6vectorIfSaIfE
   tail call void @_ZdlPvm(ptr noundef nonnull %i.ad, i64 noundef %i.ai) #19
   br label %_ZN5faiss15LinearTransformD2Ev.exit
 
-_ZN5faiss15LinearTransformD2Ev.exit:              ; preds = %_ZNSt6vectorIfSaIfEED2Ev.exit.i, %bb.f
+_ZN5faiss15LinearTransformD2Ev.exit:              ; preds = %bb.f, %_ZNSt6vectorIfSaIfEED2Ev.exit.i
   ret void
 }
 
@@ -2397,7 +2396,7 @@ bb.j:                                             ; preds = %bb.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ab, ptr noundef nonnull align 8 dereferenceable(40) %1, i64 40, i1 false), !tbaa.struct !83
   br label %_ZSt13move_backwardIPN5faiss24ClusteringIterationStatsES2_ET0_T_S4_S3_.exit
 
-_ZSt13move_backwardIPN5faiss24ClusteringIterationStatsES2_ET0_T_S4_S3_.exit: ; preds = %bb.h, %bb.i, %bb.j
+_ZSt13move_backwardIPN5faiss24ClusteringIterationStatsES2_ET0_T_S4_S3_.exit: ; preds = %bb.h, %bb.j, %bb.i
   br i1 %i.t, label %bb.k, label %bb.l, !prof !82
 
 bb.k:                                             ; preds = %_ZSt13move_backwardIPN5faiss24ClusteringIterationStatsES2_ET0_T_S4_S3_.exit
@@ -2451,7 +2450,7 @@ bb.s:                                             ; preds = %bb.r
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.al, ptr noundef nonnull align 8 dereferenceable(40) %1, i64 40, i1 false), !tbaa.struct !83
   br label %_ZSt22__uninitialized_move_aIPN5faiss24ClusteringIterationStatsES2_SaIS1_EET0_T_S5_S4_RT1_.exit51
 
-_ZSt22__uninitialized_move_aIPN5faiss24ClusteringIterationStatsES2_SaIS1_EET0_T_S5_S4_RT1_.exit51: ; preds = %bb.q, %bb.r, %bb.s
+_ZSt22__uninitialized_move_aIPN5faiss24ClusteringIterationStatsES2_SaIS1_EET0_T_S5_S4_RT1_.exit51: ; preds = %bb.s, %bb.r, %bb.q
   %i.an = load ptr, ptr %i.h, align 8, !tbaa !75
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.n
   store ptr %i.ao, ptr %i.h, align 8, !tbaa !75
@@ -2497,7 +2496,7 @@ bb.y:                                             ; preds = %_ZNKSt6vectorIN5fai
   %i.bc = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bb) #20
   br label %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE11_M_allocateEm.exit
 
-_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE11_M_allocateEm.exit: ; preds = %_ZNKSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE12_M_check_lenEmPKc.exit, %bb.y
+_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE11_M_allocateEm.exit: ; preds = %bb.y, %_ZNKSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE12_M_check_lenEmPKc.exit
   %i.bd = phi ptr [ %i.bc, %bb.y ], [ null, %_ZNKSt6vectorIN5faiss24ClusteringIterationStatsESaIS1_EE12_M_check_lenEmPKc.exit ] ; 5 uses
   %i.be = ptrtoint ptr %1 to i64                  ; 2 uses
   %i.bf = sub i64 %i.be, %i.as                    ; 4 uses
@@ -2517,23 +2516,20 @@ bb.ab:                                            ; preds = %bb.aa
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.z
-  %i.bi = getelementptr inbounds i8, ptr %i.bd, i64 %i.bf ; 3 uses
+  %i.bi = getelementptr inbounds i8, ptr %i.bd, i64 %i.bf ; 2 uses
   %i.bj = icmp sgt i64 %i.d, 40
-  br i1 %i.bj, label %4, label %bb.ad, !prof !82
-
-4:                                                ; preds = %bb.ac
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.bi, ptr align 8 %2, i64 %i.d, i1 false)
-  br label %bb.af
+  br i1 %i.bj, label %bb.ae, label %bb.ad, !prof !82
 
 bb.ad:                                            ; preds = %bb.ac
   %i.bk = icmp eq i64 %i.d, 40
   br i1 %i.bk, label %bb.ae, label %bb.af
 
-bb.ae:                                            ; preds = %bb.ad
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.bi, ptr noundef nonnull align 8 dereferenceable(40) %2, i64 40, i1 false), !tbaa.struct !83
+bb.ae:                                            ; preds = %bb.ad, %bb.ac
+  %.sink = phi i64 [ %i.d, %bb.ac ], [ 40, %bb.ad ]
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.bi, ptr noundef nonnull align 8 dereferenceable(1) %2, i64 %.sink, i1 false)
   br label %bb.af
 
-bb.af:                                            ; preds = %bb.ae, %bb.ad, %4
+bb.af:                                            ; preds = %bb.ae, %bb.ad
   %i.bl = getelementptr inbounds i8, ptr %i.bi, i64 %i.d ; 3 uses
   %i.bm = sub i64 %i.k, %i.be                     ; 4 uses
   %i.bn = icmp sgt i64 %i.bm, 40
@@ -2551,7 +2547,7 @@ bb.ai:                                            ; preds = %bb.ah
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.bl, ptr noundef nonnull align 8 dereferenceable(40) %1, i64 40, i1 false), !tbaa.struct !83
   br label %bb.aj
 
-bb.aj:                                            ; preds = %bb.ai, %bb.ah, %bb.ag
+bb.aj:                                            ; preds = %bb.ah, %bb.ai, %bb.ag
   %i.bp = getelementptr inbounds i8, ptr %i.bl, i64 %i.bm
   %.not.i55 = icmp eq ptr %i.ar, null
   br i1 %.not.i55, label %_ZNSt12_Vector_baseIN5faiss24ClusteringIterationStatsESaIS1_EE13_M_deallocateEPS1_m.exit, label %bb.ak

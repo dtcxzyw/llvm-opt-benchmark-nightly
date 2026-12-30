@@ -205,7 +205,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.ck = trunc nuw i32 %i.cj to i8
   br label %mask_mix.exit.i
 
-mask_mix.exit.i:                                  ; preds = %bb.af, %bb.ae, %bb.ad
+mask_mix.exit.i:                                  ; preds = %bb.ad, %bb.ae, %bb.af
   %.0.i.i = phi i8 [ %i.ck, %bb.af ], [ %i.cc, %bb.ad ], [ 0, %bb.ae ]
   store i8 %.0.i.i, ptr %i.cb, align 1, !tbaa !29
   br label %bb.ag
@@ -214,7 +214,7 @@ bb.ag:                                            ; preds = %mask_mix.exit.i, %b
   %i.cl = add nsw i32 %i.bs, 1
   br label %bb.ah
 
-bb.ah:                                            ; preds = %bb.ag, %.thread134.i
+bb.ah:                                            ; preds = %.thread134.i, %bb.ag
   %i.cm = phi i32 [ %i.bs, %bb.ag ], [ %i.bl, %.thread134.i ] ; 3 uses
   %.0100136.i = phi i32 [ %i.br, %bb.ag ], [ 255, %.thread134.i ]
   %.097.i = phi i32 [ %i.cl, %bb.ag ], [ %i.bl, %.thread134.i ]
@@ -262,7 +262,7 @@ bb.am:                                            ; preds = %bb.al
   %i.dh = trunc nuw i32 %i.dg to i8
   br label %mask_mix.exit130.i
 
-mask_mix.exit130.i:                               ; preds = %bb.am, %bb.al, %bb.ak
+mask_mix.exit130.i:                               ; preds = %bb.ak, %bb.al, %bb.am
   %.0.i129.i = phi i8 [ %i.dh, %bb.am ], [ %i.cz, %bb.ak ], [ 0, %bb.al ]
   store i8 %.0.i129.i, ptr %i.cy, align 1, !tbaa !29
   %.pre142.i = load i32, ptr %i.cn, align 8, !tbaa !28
@@ -317,7 +317,7 @@ bb.ar:                                            ; preds = %bb.aq
   %i.ef = trunc nuw i32 %i.ee to i8
   br label %mask_mix.exit132.i
 
-mask_mix.exit132.i:                               ; preds = %bb.ar, %bb.aq, %bb.ap
+mask_mix.exit132.i:                               ; preds = %bb.ap, %bb.aq, %bb.ar
   %.0.i131.i = phi i8 [ %i.ef, %bb.ar ], [ %i.dx, %bb.ap ], [ 0, %bb.aq ]
   store i8 %.0.i131.i, ptr %i.dw, align 1, !tbaa !29
   %.pre = load i8, ptr %i.j, align 4
@@ -412,7 +412,7 @@ bb.be:                                            ; preds = %bb.bd
   %i.fq = add nsw i32 %i.fn, -1
   br label %.thread248.i
 
-.thread248.i:                                     ; preds = %.thread.i, %bb.bd
+.thread248.i:                                     ; preds = %bb.bd, %.thread.i
   %.0161231.i = phi i32 [ 255, %.thread.i ], [ %i.fh, %bb.bd ]
   %.0162230.i = phi i32 [ %i.fl, %.thread.i ], [ %i.fg, %bb.bd ]
   %.0167229.i = phi i32 [ %i.fq, %.thread.i ], [ %i.fn, %bb.bd ] ; 4 uses
@@ -447,7 +447,7 @@ bb.bh:                                            ; preds = %bb.bg
   %i.gh = trunc nuw i32 %i.gg to i8
   br label %mask_mix.exit.i69
 
-mask_mix.exit.i69:                                ; preds = %bb.bh, %bb.bg, %bb.bf
+mask_mix.exit.i69:                                ; preds = %bb.bf, %bb.bg, %bb.bh
   %.0.i.i70 = phi i8 [ %i.gh, %bb.bh ], [ %i.fz, %bb.bf ], [ 0, %bb.bg ]
   store i8 %.0.i.i70, ptr %i.fy, align 1, !tbaa !29
   %.pre78 = load i8, ptr %i.j, align 4
@@ -531,7 +531,7 @@ bb.bt:                                            ; preds = %bb.bs
   %i.hp = trunc nuw i32 %i.ho to i8
   br label %mask_mix.exit219.i
 
-mask_mix.exit219.i:                               ; preds = %bb.bt, %bb.bs, %bb.br
+mask_mix.exit219.i:                               ; preds = %bb.br, %bb.bs, %bb.bt
   %.0.i218.i = phi i8 [ %i.hp, %bb.bt ], [ %i.hh, %bb.br ], [ 0, %bb.bs ]
   store i8 %.0.i218.i, ptr %i.hg, align 1, !tbaa !29
   %.pre77.pre = load i8, ptr %i.j, align 4
@@ -577,7 +577,7 @@ bb.bx:                                            ; preds = %bb.bw
   %i.ik = trunc nuw i32 %i.ij to i8
   br label %mask_mix.exit221.i
 
-mask_mix.exit221.i:                               ; preds = %bb.bx, %bb.bw, %bb.bv
+mask_mix.exit221.i:                               ; preds = %bb.bv, %bb.bw, %bb.bx
   %.0.i220.i = phi i8 [ %i.ik, %bb.bx ], [ %i.ic, %bb.bv ], [ 0, %bb.bw ]
   store i8 %.0.i220.i, ptr %i.ib, align 1, !tbaa !29
   %.pre76 = load i8, ptr %i.j, align 4
@@ -653,7 +653,7 @@ bb.ch:                                            ; preds = %bb.cg
   %i.js = trunc nuw i32 %i.jr to i8
   br label %mask_mix.exit223.i
 
-mask_mix.exit223.i:                               ; preds = %bb.ch, %bb.cg, %bb.cf
+mask_mix.exit223.i:                               ; preds = %bb.cf, %bb.cg, %bb.ch
   %.0.i222.i = phi i8 [ %i.js, %bb.ch ], [ %i.jk, %bb.cf ], [ 0, %bb.cg ]
   store i8 %.0.i222.i, ptr %i.jj, align 1, !tbaa !29
   %.pre75.pre = load i8, ptr %i.j, align 4
@@ -697,7 +697,7 @@ bb.cl:                                            ; preds = %bb.ck
   %i.ko = trunc nuw i32 %i.kn to i8
   br label %mask_mix.exit225.i
 
-mask_mix.exit225.i:                               ; preds = %bb.cl, %bb.ck, %bb.cj
+mask_mix.exit225.i:                               ; preds = %bb.cj, %bb.ck, %bb.cl
   %.0.i224.i = phi i8 [ %i.ko, %bb.cl ], [ %i.kg, %bb.cj ], [ 0, %bb.ck ]
   store i8 %.0.i224.i, ptr %i.kf, align 1, !tbaa !29
   %.pre74 = load i8, ptr %i.j, align 4
@@ -738,7 +738,7 @@ bb.cr:                                            ; preds = %bb.cq
   tail call void @lv_memset(ptr noundef nonnull %i.kx, i8 noundef zeroext 0, i64 noundef range(i64 -2147483648, 2147483648) %i.kz) #9
   br label %line_mask_flat.exit
 
-line_mask_flat.exit:                              ; preds = %bb.cr, %bb.cq, %bb.cp, %bb.co, %bb.cn, %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.bo, %bb.bn, %bb.bm, %bb.bl, %bb.bk, %bb.bj, %bb.bc, %bb.ba, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.au, %bb.at, %bb.y, %bb.w, %bb.u, %bb.s, %bb.f, %bb.c, %bb.o, %bb.n, %bb.m, %bb.j, %bb.l, %bb.k, %bb.i, %bb.g, %bb.e, %bb.d
+line_mask_flat.exit:                              ; preds = %bb.cn, %bb.cd, %bb.cc, %bb.bz, %bb.co, %bb.cq, %bb.cr, %bb.ca, %bb.bo, %bb.bn, %bb.bk, %bb.bl, %bb.cb, %bb.cp, %bb.bj, %bb.bm, %bb.bc, %bb.ba, %bb.at, %bb.aw, %bb.ax, %bb.ay, %bb.au, %bb.av, %bb.y, %bb.w, %bb.u, %bb.s, %bb.f, %bb.c, %bb.o, %bb.n, %bb.m, %bb.j, %bb.l, %bb.k, %bb.i, %bb.g, %bb.e, %bb.d
   %.2 = phi i32 [ 0, %bb.n ], [ 2, %bb.av ], [ %., %bb.e ], [ 1, %bb.d ], [ 1, %bb.c ], [ 2, %bb.o ], [ 1, %bb.g ], [ 1, %bb.i ], [ 2, %bb.k ], [ 0, %bb.m ], [ 1, %bb.f ], [ 0, %bb.j ], [ 2, %bb.l ], [ %..i, %bb.s ], [ %.124.i, %bb.u ], [ %.125.i, %bb.w ], [ %.126.i, %bb.y ], [ 0, %bb.at ], [ 0, %bb.aw ], [ 2, %bb.ax ], [ 2, %bb.ay ], [ 2, %bb.au ], [ %..i72, %bb.ba ], [ %.205.i, %bb.bc ], [ 0, %bb.bm ], [ %.mux.i, %bb.cn ], [ 0, %bb.bj ], [ 1, %bb.cb ], [ 0, %bb.cp ], [ 2, %bb.bo ], [ 2, %bb.bl ], [ 2, %bb.bk ], [ 2, %bb.bn ], [ 2, %bb.ca ], [ 2, %bb.cr ], [ 2, %bb.cq ], [ 2, %bb.cd ], [ 2, %bb.co ], [ 2, %bb.bz ], [ 2, %bb.cc ]
   ret i32 %.2
 }
@@ -1141,7 +1141,7 @@ bb.r:                                             ; preds = %.preheader224.i
   %i.da = add nsw i32 %.sroa.0.0237.i, -1
   br label %circ_next.exit.i
 
-circ_next.exit.i:                                 ; preds = %bb.r, %bb.q
+circ_next.exit.i:                                 ; preds = %bb.q, %bb.r
   %.sroa.0.3.i = phi i32 [ %.sroa.0.0237.i, %bb.q ], [ %i.da, %bb.r ] ; 6 uses
   %.3216.i = phi i32 [ %i.cv, %bb.q ], [ %i.cz, %bb.r ] ; 3 uses
   %.not222.not.i = icmp slt i32 %.sroa.10.0236.i, %.sroa.0.3.i
@@ -1331,7 +1331,7 @@ bb.ah:                                            ; preds = %bb.af
   %i.gu = or disjoint i8 %i.gt, 12
   br label %bb.ai
 
-bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.ae, %bb.ac
+bb.ai:                                            ; preds = %bb.ae, %bb.ah, %bb.ag, %bb.ac
   %.sink302.i = phi i64 [ %i.fg, %bb.ae ], [ %i.gq, %bb.ah ], [ %i.ga, %bb.ag ], [ %i.en, %bb.ac ] ; 2 uses
   %.sink299.i = phi i8 [ %i.fm, %bb.ae ], [ %i.gu, %bb.ah ], [ %i.gf, %bb.ag ], [ %i.et, %bb.ac ]
   %.sink.i = phi i32 [ 2, %bb.ae ], [ 2, %bb.ah ], [ 2, %bb.ag ], [ 1, %bb.ac ]
@@ -1347,7 +1347,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   %i.hc = add i32 %.0183239.i, 1
   br label %.preheader224.i
 
-.thread.i:                                        ; preds = %circ_next.exit.3.i, %circ_next.exit.2.i, %circ_next.exit.1.i, %circ_next.exit.i
+.thread.i:                                        ; preds = %circ_next.exit.i, %circ_next.exit.1.i, %circ_next.exit.2.i, %circ_next.exit.3.i
   %i.hd = mul nuw nsw i32 %spec.store.select, 723 ; 2 uses
   %i.he = lshr i32 %i.hd, 10                      ; 4 uses
   %i.hf = add nsw i32 %.0178240.i, -1
@@ -1490,7 +1490,7 @@ bb.ao:                                            ; preds = %bb.an, %bb.aj
   %i.js = zext nneg i32 %.3.lcssa.i to i64
   br label %bb.ap
 
-bb.ap:                                            ; preds = %.critedge.i, %.lr.ph248.i
+bb.ap:                                            ; preds = %.lr.ph248.i, %.critedge.i
   %indvars.iv265.i = phi i64 [ 0, %.lr.ph248.i ], [ %indvars.iv.next266.i, %.critedge.i ] ; 4 uses
   %.2181245.i = phi i32 [ 0, %.lr.ph248.i ], [ %i.kl, %.critedge.i ] ; 2 uses
   %i.jt = trunc i32 %.2181245.i to i16
@@ -1504,7 +1504,7 @@ bb.ap:                                            ; preds = %.critedge.i, %.lr.p
   store i16 %i.jy, ptr %i.jz, align 2, !tbaa !39
   br label %bb.aq
 
-bb.aq:                                            ; preds = %bb.ar, %bb.ap
+bb.aq:                                            ; preds = %bb.ap, %bb.ar
   %i.ka = phi i32 [ %i.jx, %bb.ap ], [ %i.ki, %bb.ar ]
   %indvars.iv262.i = phi i64 [ %i.jv, %bb.ap ], [ %indvars.iv.next263.i, %bb.ar ] ; 4 uses
   %i.kb = getelementptr inbounds [4 x i8], ptr %i.co, i64 %indvars.iv262.i
@@ -1907,15 +1907,14 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %wide.load66 = load <16 x i8>, ptr %i.ak, align 1, !tbaa !29, !alias.scope !119 ; 3 uses
   %i.al = zext <16 x i8> %wide.load66 to <16 x i32>
   %i.am = icmp ult <16 x i8> %wide.load66, splat (i8 -3)
-  %5 = add <16 x i8> %wide.load66, splat (i8 -3)
-  %i.an = icmp ult <16 x i8> %5, splat (i8 -6)
+  %i.an = icmp ult <16 x i8> %wide.load66, splat (i8 3)
   %i.ao = zext <16 x i8> %wide.load to <16 x i32>
   %i.ap = mul nuw nsw <16 x i32> %i.ao, splat (i32 32897)
   %i.aq = mul nuw nsw <16 x i32> %i.ap, %i.al
   %i.ar = lshr <16 x i32> %i.aq, splat (i32 23)
   %i.as = trunc nuw <16 x i32> %i.ar to <16 x i8>
-  %predphi = select <16 x i1> %i.am, <16 x i8> zeroinitializer, <16 x i8> %wide.load
-  %predphi67 = select <16 x i1> %i.an, <16 x i8> %i.as, <16 x i8> %predphi
+  %predphi = select <16 x i1> %i.am, <16 x i8> %i.as, <16 x i8> %wide.load
+  %predphi67 = select <16 x i1> %i.an, <16 x i8> zeroinitializer, <16 x i8> %predphi
   store <16 x i8> %predphi67, ptr %i.aj, align 1, !tbaa !29, !alias.scope !118, !noalias !119
   %index.next = add nuw i64 %index, 16            ; 2 uses
   %i.at = icmp eq i64 %index.next, %n.vec
@@ -1942,15 +1941,14 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %wide.load71 = load <8 x i8>, ptr %i.av, align 1, !tbaa !29, !alias.scope !119 ; 3 uses
   %i.aw = zext <8 x i8> %wide.load71 to <8 x i32>
   %i.ax = icmp ult <8 x i8> %wide.load71, splat (i8 -3)
-  %6 = add <8 x i8> %wide.load71, splat (i8 -3)
-  %i.ay = icmp ult <8 x i8> %6, splat (i8 -6)
+  %i.ay = icmp ult <8 x i8> %wide.load71, splat (i8 3)
   %i.az = zext <8 x i8> %wide.load70 to <8 x i32>
   %i.ba = mul nuw nsw <8 x i32> %i.az, splat (i32 32897)
   %i.bb = mul nuw nsw <8 x i32> %i.ba, %i.aw
   %i.bc = lshr <8 x i32> %i.bb, splat (i32 23)
   %i.bd = trunc nuw <8 x i32> %i.bc to <8 x i8>
-  %predphi72 = select <8 x i1> %i.ax, <8 x i8> zeroinitializer, <8 x i8> %wide.load70
-  %predphi73 = select <8 x i1> %i.ay, <8 x i8> %i.bd, <8 x i8> %predphi72
+  %predphi72 = select <8 x i1> %i.ax, <8 x i8> %i.bd, <8 x i8> %wide.load70
+  %predphi73 = select <8 x i1> %i.ay, <8 x i8> zeroinitializer, <8 x i8> %predphi72
   store <8 x i8> %predphi73, ptr %i.au, align 1, !tbaa !29, !alias.scope !118, !noalias !119
   %index.next74 = add nuw i64 %index69, 8         ; 2 uses
   %i.be = icmp eq i64 %index.next74, %n.vec68
@@ -1986,7 +1984,7 @@ bb.g:                                             ; preds = %bb.f
   %i.bq = trunc nuw i32 %i.bp to i8
   br label %mask_mix.exit
 
-mask_mix.exit:                                    ; preds = %.lr.ph, %bb.f, %bb.g
+mask_mix.exit:                                    ; preds = %bb.g, %.lr.ph, %bb.f
   %.0.i = phi i8 [ %i.bq, %bb.g ], [ %i.bg, %.lr.ph ], [ 0, %bb.f ]
   store i8 %.0.i, ptr %i.bf, align 1, !tbaa !29
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses

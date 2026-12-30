@@ -205,7 +205,7 @@ _ZNK10reflection4Type9base_typeEv.exit.thread:    ; preds = %_ZNK11flatbuffers5T
   tail call void @_ZN11flatbuffers12GetAnyValueSB5cxx11EN10reflection8BaseTypeEPKhPKNS0_6SchemaEi(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, i32 noundef %i.ay, ptr noundef nonnull %i.w, ptr noundef %3, i32 noundef %i.az)
   br label %.critedge
 
-bb.e:                                             ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i14, %_ZNK10reflection5Field6offsetEv.exit
+bb.e:                                             ; preds = %_ZNK10reflection5Field6offsetEv.exit, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i14
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.ba, ptr %0, align 8, !tbaa !28
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -397,7 +397,7 @@ bb.t:                                             ; preds = %_ZNKSt7__cxx1112bas
   %.pre.i.i = load ptr, ptr %2, align 8, !tbaa !30
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEc.exit
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEc.exit: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i, %bb.t
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEc.exit: ; preds = %bb.t, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i
   %i.bd = phi ptr [ %.pre.i.i, %bb.t ], [ %i.ax, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i ]
   %i.be = getelementptr inbounds nuw i8, ptr %i.bd, i64 %i.av
   store i8 %i.r, ptr %i.be, align 1, !tbaa !11
@@ -800,7 +800,7 @@ bb.c:                                             ; preds = %bb.b
 .sink.split.i.i:                                  ; preds = %.critedge.i.i
   br label %_ZN11flatbuffers14StringToNumberIdEEbPKcPT_.exit
 
-_ZN11flatbuffers14StringToNumberIdEEbPKcPT_.exit: ; preds = %bb.b, %bb.c, %.critedge.i.i, %.sink.split.i.i
+_ZN11flatbuffers14StringToNumberIdEEbPKcPT_.exit: ; preds = %bb.b, %bb.c, %.sink.split.i.i, %.critedge.i.i
   %.0 = phi double [ %i.d, %.critedge.i.i ], [ 0.000000e+00, %bb.c ], [ 0.000000e+00, %bb.b ], [ +qnan, %.sink.split.i.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #20
   %i.i = icmp eq i32 %0, 11
@@ -1026,7 +1026,7 @@ bb.d:                                             ; preds = %bb.c
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 %i.z
   br label %_ZN11flatbuffers10GetAnyRootEPh.exit
 
-_ZN11flatbuffers10GetAnyRootEPh.exit:             ; preds = %bb.d, %bb.c
+_ZN11flatbuffers10GetAnyRootEPh.exit:             ; preds = %bb.c, %bb.d
   %.0.i.i = phi ptr [ %i.aa, %bb.d ], [ null, %bb.c ] ; 2 uses
   %.not.i = icmp ugt ptr %i.x, %i.e
   %.not6.i = icmp ult ptr %.0.i.i, %i.e
@@ -1127,7 +1127,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 %i.bg, ptr %i.ay, align 1, !tbaa !11
   br label %_ZSt4moveIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEES6_ET0_T_S8_S7_.exit.i.i
 
-_ZSt4moveIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEES6_ET0_T_S8_S7_.exit.i.i: ; preds = %bb.p, %bb.o, %bb.n, %bb.l
+_ZSt4moveIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEES6_ET0_T_S8_S7_.exit.i.i: ; preds = %bb.l, %bb.o, %bb.p, %bb.n
   %i.bh = load ptr, ptr %i.ba, align 8, !tbaa !23 ; 2 uses
   %i.bi = ptrtoint ptr %i.bh to i64
   %i.bj = sub i64 %i.bi, %i.az
@@ -1139,7 +1139,7 @@ _ZSt8_DestroyIPhhEvT_S1_RSaIT0_E.exit.i.i.i:      ; preds = %_ZSt4moveIN9__gnu_c
   store ptr %i.bk, ptr %i.ba, align 8, !tbaa !57
   br label %_ZNSt6vectorIhSaIhEE5eraseEN9__gnu_cxx17__normal_iteratorIPKhS1_EES6_.exit
 
-_ZNSt6vectorIhSaIhEE5eraseEN9__gnu_cxx17__normal_iteratorIPKhS1_EES6_.exit: ; preds = %bb.k, %_ZSt4moveIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEES6_ET0_T_S8_S7_.exit.i.i, %_ZSt8_DestroyIPhhEvT_S1_RSaIT0_E.exit.i.i.i, %bb.h, %bb.b
+_ZNSt6vectorIhSaIhEE5eraseEN9__gnu_cxx17__normal_iteratorIPKhS1_EES6_.exit: ; preds = %_ZSt8_DestroyIPhhEvT_S1_RSaIT0_E.exit.i.i.i, %_ZSt4moveIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEES6_ET0_T_S8_S7_.exit.i.i, %bb.k, %bb.h, %bb.b
   ret void
 
 bb.q:                                             ; preds = %bb.j, %bb.i
@@ -1317,10 +1317,10 @@ _ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS
   store ptr %i.x, ptr %i.h, align 8, !tbaa !48
   br label %_ZNSt6vectorIhSaIhEE9push_backEOh.exit
 
-_ZNSt6vectorIhSaIhEE9push_backEOh.exit:           ; preds = %bb.b, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i
-  %i.y = phi ptr [ %.pre23, %bb.b ], [ %i.t, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i ] ; 3 uses
-  %i.z = phi ptr [ %i.n, %bb.b ], [ %i.w, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i ] ; 2 uses
-  %i.aa = phi ptr [ %.pre, %bb.b ], [ %i.x, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i ]
+_ZNSt6vectorIhSaIhEE9push_backEOh.exit:           ; preds = %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i, %bb.b
+  %i.y = phi ptr [ %i.t, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i ], [ %.pre23, %bb.b ] ; 3 uses
+  %i.z = phi ptr [ %i.w, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i ], [ %i.n, %bb.b ] ; 2 uses
+  %i.aa = phi ptr [ %i.x, %_ZNSt6vectorIhSaIhEE17_M_realloc_insertIJhEEEvN9__gnu_cxx17__normal_iteratorIPhS1_EEDpOT_.exit.i.i ], [ %.pre, %bb.b ]
   %i.ab = ptrtoint ptr %i.z to i64
   %i.ac = ptrtoint ptr %i.y to i64
   %i.ad = sub i64 %i.ab, %i.ac                    ; 3 uses
@@ -1723,7 +1723,7 @@ bb.ai:                                            ; preds = %bb.ah
   %.pre.i.i.i.a = load ptr, ptr %.phi.trans.insert.i.i.i.a, align 8, !tbaa !70
   br label %_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i
 
-_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i: ; preds = %.noexc269, %bb.ah
+_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i: ; preds = %bb.ah, %.noexc269
   %i.lx = phi ptr [ %.pre4.i.i.i.a, %bb.ah ], [ %.pre.i.i.i.a, %.noexc269 ]
   %i.ly = sub i64 0, %i.lq
   %i.lz = getelementptr inbounds i8, ptr %i.lx, i64 %i.ly ; 2 uses
@@ -1736,8 +1736,8 @@ _ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i: ; preds = %.noexc26
   %.pre521 = load i32, ptr %i.gj, align 4, !tbaa !67
   br label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE9PushBytesEPKhm.exit
 
-_ZN11flatbuffers21FlatBufferBuilderImplILb0EE9PushBytesEPKhm.exit: ; preds = %_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i, %bb.ag
-  %i.md = phi i32 [ %.pre521, %_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i ], [ %i.lo, %bb.ag ]
+_ZN11flatbuffers21FlatBufferBuilderImplILb0EE9PushBytesEPKhm.exit: ; preds = %bb.ag, %_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i
+  %i.md = phi i32 [ %i.lo, %bb.ag ], [ %.pre521, %_ZN11flatbuffers15vector_downwardIjE10make_spaceEm.exit.i.i ]
   store i8 0, ptr %i.p, align 8, !tbaa !74
   %i.me = load i64, ptr %i.q, align 8, !tbaa !75
   %i.mf = icmp ult i64 %i.me, 4
@@ -1813,7 +1813,7 @@ bb.am:                                            ; preds = %_ZN11flatbuffers21F
   %.pre.i.i.i.i = load ptr, ptr %.phi.trans.insert.i.i.i.a, align 8, !tbaa !70
   br label %bb.an
 
-bb.an:                                            ; preds = %.noexc272, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.i.i
+bb.an:                                            ; preds = %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.i.i, %.noexc272
   %i.ne = phi ptr [ %.pre4.i.i.i.i, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.i.i ], [ %.pre.i.i.i.i, %.noexc272 ]
   %i.nf = getelementptr inbounds i8, ptr %i.ne, i64 -4 ; 2 uses
   store ptr %i.nf, ptr %.phi.trans.insert.i.i.i.a, align 8, !tbaa !70
@@ -2216,7 +2216,7 @@ _ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i.i: ; preds
   %.pre.i.i326 = load i32, ptr %i.qh, align 8, !tbaa !65
   br label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE7ReferToEj.exit.i
 
-_ZN11flatbuffers21FlatBufferBuilderImplILb0EE7ReferToEj.exit.i: ; preds = %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i.i, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i.i318
+_ZN11flatbuffers21FlatBufferBuilderImplILb0EE7ReferToEj.exit.i: ; preds = %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i.i318, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i.i
   %i.vs = phi i32 [ %.pre.i.i326, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i.i ], [ %i.va, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i.i318 ]
   %reass.sub = sub i32 %i.vs, %i.ux
   %i.vt = add i32 %reass.sub, 4
@@ -2300,10 +2300,10 @@ bb.bo:                                            ; preds = %bb.bn
 _ZNSt6vectorIjSaIjEED2Ev.exit:                    ; preds = %bb.bn, %bb.bo
   ret i32 %.sroa.0366.0
 
-_ZNSt6vectorIN11flatbuffers6OffsetIPKNS0_6StringEEESaIS5_EED2Ev.exit248: ; preds = %.loopexit, %.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp.loopexit, %bb.ac, %bb.ad, %.loopexit393, %.loopexit393.thread
-  %.sroa.12363.0427 = phi ptr [ %.sroa.12363.0462, %bb.ad ], [ %.sroa.12363.0462, %.loopexit393.thread ], [ %.sroa.12363.0462, %.loopexit393 ], [ %.sroa.12363.0462, %bb.ac ], [ %.sroa.12363.0.lcssa, %.loopexit ], [ %.sroa.12363.0462.lcssa, %.loopexit.split-lp.loopexit ], [ %.sroa.12363.0432, %.loopexit.split-lp.loopexit.split-lp ]
-  %.sroa.0359.0415 = phi ptr [ %.sroa.0359.0469, %bb.ad ], [ %.sroa.0359.0469, %.loopexit393.thread ], [ %.sroa.0359.0469, %.loopexit393 ], [ %.sroa.0359.0469, %bb.ac ], [ %.sroa.0359.0.lcssa, %.loopexit ], [ %.sroa.0359.0469, %.loopexit.split-lp.loopexit ], [ %.sroa.0359.0420, %.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
-  %.pn174.pn.pn.pn = phi { ptr, i32 } [ %lpad.phi392610, %bb.ad ], [ %lpad.phi397594, %.loopexit393.thread ], [ %lpad.loopexit.split-lp396, %.loopexit393 ], [ %lpad.loopexit.split-lp391, %bb.ac ], [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit398, %.loopexit.split-lp.loopexit ], [ %lpad.loopexit.split-lp399, %.loopexit.split-lp.loopexit.split-lp ]
+_ZNSt6vectorIN11flatbuffers6OffsetIPKNS0_6StringEEESaIS5_EED2Ev.exit248: ; preds = %.loopexit, %.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp.loopexit, %bb.ad, %bb.ac, %.loopexit393.thread, %.loopexit393
+  %.sroa.12363.0427 = phi ptr [ %.sroa.12363.0462, %bb.ac ], [ %.sroa.12363.0462, %.loopexit393 ], [ %.sroa.12363.0462, %.loopexit393.thread ], [ %.sroa.12363.0462, %bb.ad ], [ %.sroa.12363.0.lcssa, %.loopexit ], [ %.sroa.12363.0462.lcssa, %.loopexit.split-lp.loopexit ], [ %.sroa.12363.0432, %.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.0359.0415 = phi ptr [ %.sroa.0359.0469, %bb.ac ], [ %.sroa.0359.0469, %.loopexit393 ], [ %.sroa.0359.0469, %.loopexit393.thread ], [ %.sroa.0359.0469, %bb.ad ], [ %.sroa.0359.0.lcssa, %.loopexit ], [ %.sroa.0359.0469, %.loopexit.split-lp.loopexit ], [ %.sroa.0359.0420, %.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
+  %.pn174.pn.pn.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp391, %bb.ac ], [ %lpad.loopexit.split-lp396, %.loopexit393 ], [ %lpad.phi397594, %.loopexit393.thread ], [ %lpad.phi392610, %bb.ad ], [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit398, %.loopexit.split-lp.loopexit ], [ %lpad.loopexit.split-lp399, %.loopexit.split-lp.loopexit.split-lp ]
   %.not.i.i.i332 = icmp eq ptr %.sroa.0359.0415, null
   br i1 %.not.i.i.i332, label %_ZNSt6vectorIjSaIjEED2Ev.exit333, label %bb.bp
 
@@ -2314,7 +2314,7 @@ bb.bp:                                            ; preds = %_ZNSt6vectorIN11fla
   tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.0359.0415, i64 noundef %i.wv) #22
   br label %_ZNSt6vectorIjSaIjEED2Ev.exit333
 
-_ZNSt6vectorIjSaIjEED2Ev.exit333:                 ; preds = %_ZNSt6vectorIN11flatbuffers6OffsetIPKNS0_6StringEEESaIS5_EED2Ev.exit248, %bb.bp
+_ZNSt6vectorIjSaIjEED2Ev.exit333:                 ; preds = %bb.bp, %_ZNSt6vectorIN11flatbuffers6OffsetIPKNS0_6StringEEESaIS5_EED2Ev.exit248
   resume { ptr, i32 } %.pn174.pn.pn.pn
 }
 
@@ -2527,7 +2527,7 @@ bb.i:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.cu = zext i32 %i.ct to i64
   br label %.lr.ph.i.i
 
-.lr.ph.i.i:                                       ; preds = %bb.l, %.lr.ph.i.preheader.i
+.lr.ph.i.i:                                       ; preds = %.lr.ph.i.preheader.i, %bb.l
   %.021.i.i = phi i64 [ %.1.i.i, %bb.l ], [ %i.cu, %.lr.ph.i.preheader.i ] ; 2 uses
   %.01620.i.i = phi i64 [ %.117.i.i, %bb.l ], [ 0, %.lr.ph.i.preheader.i ] ; 2 uses
   %i.cv = add i64 %.01620.i.i, %.021.i.i
@@ -2614,7 +2614,7 @@ bb.m:                                             ; preds = %_ZNK11flatbuffers5T
   %i.ej = load i16, ptr %i.ei, align 2, !tbaa !13
   br label %_ZNK10reflection5Field6offsetEv.exit.i
 
-_ZNK10reflection5Field6offsetEv.exit.i:           ; preds = %bb.m, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i27
+_ZNK10reflection5Field6offsetEv.exit.i:           ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i27, %bb.m
   %i.ek = phi i16 [ %i.ej, %bb.m ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i27 ] ; 3 uses
   %i.el = icmp ugt i16 %i.ed, 12
   br i1 %i.el, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i3.i, label %_ZNK10reflection5Field15default_integerEv.exit.i
@@ -2632,7 +2632,7 @@ bb.n:                                             ; preds = %_ZNK11flatbuffers5T
   %i.er = trunc i64 %i.eq to i8
   br label %_ZNK10reflection5Field15default_integerEv.exit.i
 
-_ZNK10reflection5Field15default_integerEv.exit.i: ; preds = %bb.n, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i3.i, %_ZNK10reflection5Field6offsetEv.exit.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24
+_ZNK10reflection5Field15default_integerEv.exit.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24, %bb.n, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i3.i, %_ZNK10reflection5Field6offsetEv.exit.i
   %i.es = phi i16 [ %i.ek, %bb.n ], [ %i.ek, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i3.i ], [ %i.ek, %_ZNK10reflection5Field6offsetEv.exit.i ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24 ] ; 2 uses
   %i.et = phi i8 [ %i.er, %bb.n ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i3.i ], [ 0, %_ZNK10reflection5Field6offsetEv.exit.i ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24 ] ; 2 uses
   %i.eu = load i32, ptr %3, align 4, !tbaa !14
@@ -2656,38 +2656,49 @@ bb.o:                                             ; preds = %_ZNK11flatbuffers5T
   %i.ff = load i8, ptr %i.fe, align 1, !tbaa !11
   br label %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit
 
-_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit: ; preds = %_ZNK10reflection5Field15default_integerEv.exit.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i25, %bb.o
+_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit: ; preds = %bb.o, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i25, %_ZNK10reflection5Field15default_integerEv.exit.i
   %i.fg = phi i8 [ %i.ff, %bb.o ], [ %i.et, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i25 ], [ %i.et, %_ZNK10reflection5Field15default_integerEv.exit.i ]
   %i.fh = load i32, ptr %i.as, align 4, !tbaa !14
   %i.fi = sext i32 %i.fh to i64
   %i.fj = sub nsw i64 0, %i.fi
-  %6 = getelementptr inbounds i8, ptr %i.as, i64 %i.fj
-  %i.fk = getelementptr inbounds nuw i8, ptr %6, i64 6
-  %i.fl = load i16, ptr %i.fk, align 2, !tbaa !13 ; 2 uses
-  %.not.i.i.i30 = icmp ne i16 %i.fl, 0
-  call void @llvm.assume(i1 %.not.i.i.i30)
-  %7 = zext i16 %i.fl to i64
-  %8 = getelementptr inbounds nuw i8, ptr %i.as, i64 %7 ; 2 uses
-  %9 = load i32, ptr %8, align 4, !tbaa !14
-  %10 = zext i32 %9 to i64
-  %11 = getelementptr inbounds nuw i8, ptr %8, i64 %10 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %11, i64 4
-  %13 = load i32, ptr %11, align 4, !tbaa !80     ; 2 uses
-  %.not24.i.i31 = icmp eq i32 %13, 0
-  br i1 %.not24.i.i31, label %_ZNK11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE11LookupByKeyIhEEPKS3_T_.exit, label %.lr.ph.i.preheader.i32
+  %i.fk = getelementptr inbounds i8, ptr %i.as, i64 %i.fj ; 2 uses
+  %i.fl = load i16, ptr %i.fk, align 2, !tbaa !13
+  %6 = icmp ugt i16 %i.fl, 6
+  br i1 %6, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i29, label %_ZNK10reflection4Enum6valuesEv.exit
 
-.lr.ph.i.preheader.i32:                           ; preds = %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit
-  %i.fm = zext i32 %13 to i64
+_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i29: ; preds = %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit
+  %7 = getelementptr inbounds nuw i8, ptr %i.fk, i64 6
+  %8 = load i16, ptr %7, align 2, !tbaa !13       ; 2 uses
+  %.not.i30 = icmp eq i16 %8, 0
+  br i1 %.not.i30, label %_ZNK10reflection4Enum6valuesEv.exit, label %9
+
+9:                                                ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i29
+  %10 = zext i16 %8 to i64
+  %11 = getelementptr inbounds nuw i8, ptr %i.as, i64 %10 ; 2 uses
+  %12 = load i32, ptr %11, align 4, !tbaa !14
+  %13 = zext i32 %12 to i64
+  %14 = getelementptr inbounds nuw i8, ptr %11, i64 %13
+  br label %_ZNK10reflection4Enum6valuesEv.exit
+
+_ZNK10reflection4Enum6valuesEv.exit:              ; preds = %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i29, %9
+  %15 = phi ptr [ %14, %9 ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i29 ], [ null, %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit ] ; 2 uses
+  %16 = getelementptr inbounds nuw i8, ptr %15, i64 4
+  %17 = load i32, ptr %15, align 4, !tbaa !80     ; 2 uses
+  %.not24 = icmp eq i32 %17, 0
+  br i1 %.not24, label %_ZNK11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE11LookupByKeyIhEEPKS3_T_.exit, label %.lr.ph.i.preheader.i32
+
+.lr.ph.i.preheader.i32:                           ; preds = %_ZNK10reflection4Enum6valuesEv.exit
+  %i.fm = zext i32 %17 to i64
   %i.fn = zext i8 %i.fg to i64                    ; 2 uses
   br label %.lr.ph.i.i33
 
-.lr.ph.i.i33:                                     ; preds = %bb.s, %.lr.ph.i.preheader.i32
+.lr.ph.i.i33:                                     ; preds = %.lr.ph.i.preheader.i32, %bb.s
   %.021.i.i34 = phi i64 [ %.1.i.i38, %bb.s ], [ %i.fm, %.lr.ph.i.preheader.i32 ] ; 2 uses
   %.01620.i.i35 = phi i64 [ %.117.i.i37, %bb.s ], [ 0, %.lr.ph.i.preheader.i32 ] ; 2 uses
   %i.fo = add i64 %.01620.i.i35, %.021.i.i34
   %i.fp = lshr i64 %i.fo, 1                       ; 3 uses
   %i.fq = shl i64 %i.fp, 2
-  %i.fr = getelementptr inbounds nuw i8, ptr %12, i64 %i.fq ; 2 uses
+  %i.fr = getelementptr inbounds nuw i8, ptr %16, i64 %i.fq ; 2 uses
   %i.fs = load i32, ptr %i.fr, align 4, !tbaa !14
   %i.ft = zext i32 %i.fs to i64
   %i.fu = getelementptr inbounds nuw i8, ptr %i.fr, i64 %i.ft ; 4 uses
@@ -2730,14 +2741,14 @@ bb.r:                                             ; preds = %bb.q
   %i.gk = add nuw i64 %i.fp, 1
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.r, %_ZN11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE10KeyCompareIhEEiPKvS8_.exit.i
+bb.s:                                             ; preds = %_ZN11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE10KeyCompareIhEEiPKvS8_.exit.i, %bb.r
   %.117.i.i37 = phi i64 [ %i.gk, %bb.r ], [ %.01620.i.i35, %_ZN11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE10KeyCompareIhEEiPKvS8_.exit.i ] ; 2 uses
   %.1.i.i38 = phi i64 [ %.021.i.i34, %bb.r ], [ %i.fp, %_ZN11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE10KeyCompareIhEEiPKvS8_.exit.i ] ; 2 uses
   %i.gl = icmp ult i64 %.117.i.i37, %.1.i.i38
   br i1 %i.gl, label %.lr.ph.i.i33, label %_ZNK11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE11LookupByKeyIhEEPKS3_T_.exit, !llvm.loop !161
 
-_ZNK11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE11LookupByKeyIhEEPKS3_T_.exit: ; preds = %bb.q, %bb.s, %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit
-  %.0.i39 = phi ptr [ null, %_ZN11flatbuffers9GetFieldIIhEET_RKNS_5TableERKN10reflection5FieldE.exit ], [ %i.fu, %bb.q ], [ null, %bb.s ] ; 3 uses
+_ZNK11flatbuffers6VectorINS_6OffsetIN10reflection7EnumValEEEjE11LookupByKeyIhEEPKS3_T_.exit: ; preds = %bb.q, %bb.s, %_ZNK10reflection4Enum6valuesEv.exit
+  %.0.i39 = phi ptr [ null, %_ZNK10reflection4Enum6valuesEv.exit ], [ %i.fu, %bb.q ], [ null, %bb.s ] ; 3 uses
   %i.gm = load i32, ptr %0, align 4, !tbaa !14
   %i.gn = sext i32 %i.gm to i64
   %i.go = sub nsw i64 0, %i.gn
@@ -2913,7 +2924,7 @@ bb.f:                                             ; preds = %.loopexit
   store i64 %3, ptr %i.d, align 8, !tbaa !75
   br label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i
 
-_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i: ; preds = %bb.f, %.loopexit
+_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i: ; preds = %.loopexit, %bb.f
   %i.ah = load i32, ptr %i.h, align 8, !tbaa !65  ; 2 uses
   %i.ai = zext i32 %i.ah to i64
   %i.aj = add i64 %i.b, %i.ai
@@ -3147,10 +3158,10 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i: ; preds = %_ZNK10refle
   %.not.i.a = icmp eq i16 %.fr.i, 0
   br i1 %.not.i.a, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.thread.i, label %_ZNK11flatbuffers5Table9GetStructIPKhEET_t.exit
 
-_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.thread.i: ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i, %_ZNK10reflection5Field6offsetEv.exit
+_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.thread.i: ; preds = %_ZNK10reflection5Field6offsetEv.exit, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i
   br label %_ZNK11flatbuffers5Table9GetStructIPKhEET_t.exit
 
-_ZNK11flatbuffers5Table9GetStructIPKhEET_t.exit:  ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.thread.i
+_ZNK11flatbuffers5Table9GetStructIPKhEET_t.exit:  ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.thread.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i
   %i.bj = phi ptr [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.thread.i ], [ %i.bi, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i ]
   %.not.i.i8 = icmp eq i64 %4, 0
   br i1 %.not.i.i8, label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE9PushBytesEPKhm.exit, label %bb.f
@@ -3262,7 +3273,7 @@ bb.b:                                             ; preds = %bb.a
   store i64 4, ptr %i.a, align 8, !tbaa !75
   br label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i
 
-_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i: ; preds = %bb.b, %bb.a
+_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i: ; preds = %bb.a, %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 10 uses
   %i.e = load i32, ptr %i.d, align 8, !tbaa !65   ; 2 uses
   %i.f = sub i32 0, %i.e
@@ -3361,7 +3372,7 @@ bb.g:                                             ; preds = %bb.f
   %.pre43 = load i32, ptr %i.d, align 8, !tbaa !65
   br label %_ZN11flatbuffers15vector_downwardIjE8fill_bigEm.exit
 
-_ZN11flatbuffers15vector_downwardIjE8fill_bigEm.exit: ; preds = %bb.f, %bb.g
+_ZN11flatbuffers15vector_downwardIjE8fill_bigEm.exit: ; preds = %bb.g, %bb.f
   %i.at = phi i32 [ %i.ak, %bb.f ], [ %.pre43, %bb.g ]
   %i.au = phi ptr [ %i.ah, %bb.f ], [ %.pre.i.i30, %bb.g ]
   %i.av = sub nsw i64 0, %i.ao
@@ -3473,7 +3484,7 @@ bb.l:                                             ; preds = %.loopexit.thread
   %.pre.i = load ptr, ptr %i.z, align 8, !tbaa !71
   br label %_ZN11flatbuffers15vector_downwardIjE18scratch_push_smallIjEEvRKT_.exit
 
-_ZN11flatbuffers15vector_downwardIjE18scratch_push_smallIjEEvRKT_.exit: ; preds = %.loopexit.thread, %bb.l
+_ZN11flatbuffers15vector_downwardIjE18scratch_push_smallIjEEvRKT_.exit: ; preds = %bb.l, %.loopexit.thread
   %i.cz = phi ptr [ %i.bi, %.loopexit.thread ], [ %.pre.i, %bb.l ] ; 2 uses
   store i32 %i.cs, ptr %i.cz, align 4, !tbaa !14
   %i.da = getelementptr inbounds nuw i8, ptr %i.cz, i64 4
@@ -3531,7 +3542,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.e
   br label %_ZN11flatbuffers10GetAnyRootEPKh.exit
 
-_ZN11flatbuffers10GetAnyRootEPKh.exit:            ; preds = %bb.a, %bb.b
+_ZN11flatbuffers10GetAnyRootEPKh.exit:            ; preds = %bb.b, %bb.a
   %.0.i.i.i = phi ptr [ %i.f, %bb.b ], [ null, %bb.a ]
   %i.g = call fastcc noundef zeroext i1 @_ZN11flatbuffers12_GLOBAL__N_112VerifyObjectERNS_16VerifierTemplateILb0EEERKN10reflection6SchemaERKNS4_6ObjectEPKNS_5TableEb(ptr noundef nonnull align 8 dereferenceable(72) %6, ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef %.0.i.i.i, i1 noundef zeroext true)
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
@@ -3934,7 +3945,7 @@ bb.ab:                                            ; preds = %_ZNK11flatbuffers5T
   %i.lt = load i16, ptr %i.ls, align 2, !tbaa !13
   br label %_ZNK10reflection5Field6offsetEv.exit.i.a
 
-_ZNK10reflection5Field6offsetEv.exit.i.a:         ; preds = %bb.ab, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i128, %_ZNK11flatbuffers5Table11VerifyFieldIjLb0EEEbRKNS_16VerifierTemplateIXT0_EEEtm.exit.thread
+_ZNK10reflection5Field6offsetEv.exit.i.a:         ; preds = %_ZNK11flatbuffers5Table11VerifyFieldIjLb0EEEbRKNS_16VerifierTemplateIXT0_EEEtm.exit.thread, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i128, %bb.ab
   %i.lu = phi i16 [ %i.lt, %bb.ab ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i128 ], [ 0, %_ZNK11flatbuffers5Table11VerifyFieldIjLb0EEEbRKNS_16VerifierTemplateIXT0_EEEtm.exit.thread ] ; 2 uses
   %i.lv = icmp ult i16 %i.lu, %i.kw
   br i1 %i.lv, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i, label %_ZNK10reflection4Type9base_typeEv.exit.thread
@@ -4012,7 +4023,7 @@ bb.ae:                                            ; preds = %_ZNK11flatbuffers5T
   %i.nj = load i16, ptr %i.ni, align 2, !tbaa !13
   br label %_ZNK10reflection5Field6offsetEv.exit214
 
-_ZNK10reflection5Field6offsetEv.exit214:          ; preds = %bb.ad, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i212, %bb.ae
+_ZNK10reflection5Field6offsetEv.exit214:          ; preds = %bb.ae, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i212, %bb.ad
   %i.nk = phi i16 [ %i.nj, %bb.ae ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i212 ], [ 0, %bb.ad ] ; 2 uses
   %i.nl = load i32, ptr %3, align 4, !tbaa !14
   %i.nm = sext i32 %i.nl to i64
@@ -4099,7 +4110,7 @@ bb.ah:                                            ; preds = %_ZNK11flatbuffers5T
   %i.os = load i16, ptr %i.or, align 2, !tbaa !13
   br label %_ZNK10reflection5Field6offsetEv.exit.i198
 
-_ZNK10reflection5Field6offsetEv.exit.i198:        ; preds = %bb.ah, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i201, %bb.ag
+_ZNK10reflection5Field6offsetEv.exit.i198:        ; preds = %bb.ag, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i201, %bb.ah
   %i.ot = phi i16 [ %i.os, %bb.ah ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i201 ], [ 0, %bb.ag ] ; 2 uses
   %i.ou = icmp ult i16 %i.ot, %i.np
   br i1 %i.ou, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i199, label %_ZNK10reflection4Type9base_typeEv.exit.thread
@@ -4208,7 +4219,7 @@ bb.am:                                            ; preds = %_ZNK11flatbuffers5T
   %i.qy = getelementptr inbounds nuw i8, ptr %i.qv, i64 %i.qx
   br label %_ZNK10reflection6Schema7objectsEv.exit193
 
-_ZNK10reflection6Schema7objectsEv.exit193:        ; preds = %bb.al, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i191, %bb.am
+_ZNK10reflection6Schema7objectsEv.exit193:        ; preds = %bb.am, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i191, %bb.al
   %i.qz = phi ptr [ %i.qy, %bb.am ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i191 ], [ null, %bb.al ]
   %i.ra = icmp ugt i16 %i.cl, 8
   br i1 %i.ra, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i185, label %_ZNK10reflection4Type5indexEv.exit187
@@ -4227,7 +4238,7 @@ bb.an:                                            ; preds = %_ZNK11flatbuffers5T
   %i.rh = zext i32 %i.rg to i64
   br label %_ZNK10reflection4Type5indexEv.exit187
 
-_ZNK10reflection4Type5indexEv.exit187:            ; preds = %_ZNK10reflection6Schema7objectsEv.exit193, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i185, %bb.an
+_ZNK10reflection4Type5indexEv.exit187:            ; preds = %bb.an, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i185, %_ZNK10reflection6Schema7objectsEv.exit193
   %i.ri = phi i64 [ %i.rh, %bb.an ], [ 4294967292, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i185 ], [ 4294967292, %_ZNK10reflection6Schema7objectsEv.exit193 ]
   %i.rj = getelementptr inbounds nuw i8, ptr %i.qz, i64 4
   %i.rk = getelementptr inbounds nuw i8, ptr %i.rj, i64 %i.ri ; 2 uses
@@ -4288,7 +4299,7 @@ bb.aq:                                            ; preds = %_ZNK11flatbuffers5T
   %i.sl = icmp ne i8 %i.sk, 0
   br label %_ZNK10reflection5Field8requiredEv.exit178
 
-_ZNK10reflection5Field8requiredEv.exit178:        ; preds = %bb.ao, %_ZNK10reflection5Field6offsetEv.exit181, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i176, %bb.aq
+_ZNK10reflection5Field8requiredEv.exit178:        ; preds = %bb.ao, %bb.aq, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i176, %_ZNK10reflection5Field6offsetEv.exit181
   %i.sm = phi i16 [ %i.se, %bb.aq ], [ %i.se, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i176 ], [ %i.se, %_ZNK10reflection5Field6offsetEv.exit181 ], [ 0, %bb.ao ]
   %i.sn = phi i1 [ %i.sl, %bb.aq ], [ false, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i176 ], [ false, %_ZNK10reflection5Field6offsetEv.exit181 ], [ false, %bb.ao ]
   %i.so = tail call fastcc noundef zeroext i1 @_ZN11flatbuffers12_GLOBAL__N_121VerifyVectorOfStructsERNS_16VerifierTemplateILb0EEERKNS_5TableEtRKN10reflection6ObjectEb(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 1 dereferenceable(1) %3, i16 noundef zeroext %i.sm, ptr noundef nonnull align 1 dereferenceable(1) %i.rn, i1 noundef zeroext %i.sn), !inline_history !173
@@ -4577,7 +4588,7 @@ _ZNK10reflection6Object8bytesizeEv.exit.i:        ; preds = %bb.bi
   %i.xs = icmp samesign ugt i16 %i.we, 10
   br i1 %i.xs, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i, label %_ZNK10reflection6Object8minalignEv.exit.i
 
-_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i: ; preds = %_ZNK10reflection6Object8bytesizeEv.exit.i, %bb.bj, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i149
+_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i: ; preds = %bb.bj, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i149, %_ZNK10reflection6Object8bytesizeEv.exit.i
   %i.xt = phi i64 [ 0, %_ZNK10reflection6Object8bytesizeEv.exit.i ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i149 ], [ %i.xr, %bb.bj ] ; 2 uses
   %i.xu = getelementptr inbounds nuw i8, ptr %i.wd, i64 10
   %i.xv = load i16, ptr %i.xu, align 2, !tbaa !13 ; 2 uses
@@ -4592,7 +4603,7 @@ bb.bk:                                            ; preds = %_ZNK11flatbuffers5T
   %i.ya = add nsw i64 %i.xz, -1
   br label %_ZNK10reflection6Object8minalignEv.exit.i
 
-_ZNK10reflection6Object8minalignEv.exit.i:        ; preds = %bb.bk, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i, %_ZNK10reflection6Object8bytesizeEv.exit.i
+_ZNK10reflection6Object8minalignEv.exit.i:        ; preds = %_ZNK10reflection6Object8bytesizeEv.exit.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i, %bb.bk
   %i.yb = phi i64 [ %i.xt, %bb.bk ], [ %i.xt, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i ], [ 0, %_ZNK10reflection6Object8bytesizeEv.exit.i ] ; 2 uses
   %i.yc = phi i64 [ %i.ya, %bb.bk ], [ -1, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i13.i ], [ -1, %_ZNK10reflection6Object8bytesizeEv.exit.i ]
   %i.yd = load ptr, ptr %0, align 8, !tbaa !86
@@ -4722,7 +4733,7 @@ bb.bq:                                            ; preds = %_ZNK11flatbuffers5T
   %i.aap = load i8, ptr %i.aao, align 1, !tbaa !11
   br label %_ZNK11flatbuffers5Table8GetFieldIhEET_tS2_.exit
 
-_ZNK11flatbuffers5Table8GetFieldIhEET_tS2_.exit:  ; preds = %_ZNK10reflection5Field6offsetEv.exit161, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i163, %bb.bq
+_ZNK11flatbuffers5Table8GetFieldIhEET_tS2_.exit:  ; preds = %bb.bq, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i163, %_ZNK10reflection5Field6offsetEv.exit161
   %i.aaq = phi i8 [ %i.aap, %bb.bq ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i163 ], [ 0, %_ZNK10reflection5Field6offsetEv.exit161 ]
   br i1 %i.zw, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i168, label %_ZNK10reflection5Field6offsetEv.exit.i165
 
@@ -4738,7 +4749,7 @@ bb.br:                                            ; preds = %_ZNK11flatbuffers5T
   %i.aav = load i16, ptr %i.aau, align 2, !tbaa !13
   br label %_ZNK10reflection5Field6offsetEv.exit.i165
 
-_ZNK10reflection5Field6offsetEv.exit.i165:        ; preds = %bb.br, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i168, %_ZNK11flatbuffers5Table8GetFieldIhEET_tS2_.exit
+_ZNK10reflection5Field6offsetEv.exit.i165:        ; preds = %_ZNK11flatbuffers5Table8GetFieldIhEET_tS2_.exit, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i168, %bb.br
   %i.aaw = phi i16 [ %i.aav, %bb.br ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i168 ], [ 0, %_ZNK11flatbuffers5Table8GetFieldIhEET_tS2_.exit ] ; 2 uses
   %i.aax = icmp ult i16 %i.aaw, %i.aai
   br i1 %i.aax, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i166, label %_ZN11flatbuffers9GetFieldTERKNS_5TableERKN10reflection5FieldE.exit170
@@ -4758,7 +4769,7 @@ bb.bs:                                            ; preds = %_ZNK11flatbuffers5T
   %i.abf = getelementptr inbounds nuw i8, ptr %i.abc, i64 %i.abe
   br label %_ZN11flatbuffers9GetFieldTERKNS_5TableERKN10reflection5FieldE.exit170
 
-_ZN11flatbuffers9GetFieldTERKNS_5TableERKN10reflection5FieldE.exit170: ; preds = %_ZNK10reflection5Field6offsetEv.exit.i165, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i166, %bb.bs
+_ZN11flatbuffers9GetFieldTERKNS_5TableERKN10reflection5FieldE.exit170: ; preds = %bb.bs, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i166, %_ZNK10reflection5Field6offsetEv.exit.i165
   %i.abg = phi ptr [ %i.abf, %bb.bs ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i166 ], [ null, %_ZNK10reflection5Field6offsetEv.exit.i165 ]
   %i.abh = tail call fastcc noundef zeroext i1 @_ZN11flatbuffers12_GLOBAL__N_111VerifyUnionERNS_16VerifierTemplateILb0EEERKN10reflection6SchemaEhPKhRKNS4_5FieldE(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 1 dereferenceable(1) %1, i8 noundef zeroext %i.aaq, ptr noundef %i.abg, ptr noundef nonnull align 1 dereferenceable(1) %i.bt)
   br i1 %i.abh, label %_ZNK10reflection4Type9base_typeEv.exit.thread, label %_ZNK11flatbuffers5Table16VerifyTableStartILb0EEEbRNS_16VerifierTemplateIXT_EEE.exit.thread
@@ -5076,8 +5087,8 @@ _ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i: ; preds = %.noexc4._ZN
   store i8 1, ptr %i.j, align 1, !tbaa !204
   br label %bb.e
 
-bb.e:                                             ; preds = %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i, %bb.a
-  %i.u = phi ptr [ %.pre, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i ], [ %i.b, %bb.a ]
+bb.e:                                             ; preds = %bb.a, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i
+  %i.u = phi ptr [ %i.b, %bb.a ], [ %.pre, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i ]
   %i.v = getelementptr inbounds nuw i8, ptr %i.i, i64 224
   store i8 48, ptr %i.v, align 8, !tbaa !211
   %i.w = getelementptr i8, ptr %i.u, i64 -24      ; 2 uses
@@ -5480,7 +5491,7 @@ _ZN11flatbuffers16DefaultAllocator8allocateEm.exit.i: ; preds = %bb.d
   %i.an = tail call noundef ptr %i.am(ptr noundef nonnull align 8 dereferenceable(8) %i.w, i64 noundef %i.v), !inline_history !224
   br label %_ZN11flatbuffers18ReallocateDownwardEPNS_9AllocatorEPhmmmm.exit
 
-_ZN11flatbuffers18ReallocateDownwardEPNS_9AllocatorEPhmmmm.exit: ; preds = %_ZN11flatbuffers16DefaultAllocator8allocateEm.exit.i, %bb.e, %_ZN11flatbuffers9Allocator19reallocate_downwardEPhmmmm.exit.i, %bb.c
+_ZN11flatbuffers18ReallocateDownwardEPNS_9AllocatorEPhmmmm.exit: ; preds = %bb.e, %_ZN11flatbuffers16DefaultAllocator8allocateEm.exit.i, %bb.c, %_ZN11flatbuffers9Allocator19reallocate_downwardEPhmmmm.exit.i
   %storemerge = phi ptr [ %i.z, %bb.c ], [ %i.ai, %_ZN11flatbuffers9Allocator19reallocate_downwardEPhmmmm.exit.i ], [ %i.an, %_ZN11flatbuffers16DefaultAllocator8allocateEm.exit.i ], [ %i.aj, %bb.e ] ; 3 uses
   store ptr %storemerge, ptr %i.g, align 8, !tbaa !82
   %i.ao = load i64, ptr %i.a, align 8, !tbaa !83
@@ -5531,7 +5542,7 @@ bb.c:                                             ; preds = %_ZNK11flatbuffers5T
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.l
   br label %_ZNK10reflection6Schema5enumsEv.exit
 
-_ZNK10reflection6Schema5enumsEv.exit:             ; preds = %bb.b, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i, %bb.c
+_ZNK10reflection6Schema5enumsEv.exit:             ; preds = %bb.c, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i, %bb.b
   %i.n = phi ptr [ %i.m, %bb.c ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i ], [ null, %bb.b ]
   %i.o = load i32, ptr %4, align 4, !tbaa !14
   %i.p = sext i32 %i.o to i64
@@ -5719,7 +5730,7 @@ bb.i:                                             ; preds = %_ZNK11flatbuffers5T
   %i.dw = sext i32 %i.dv to i64
   br label %_ZNK10reflection6Object8bytesizeEv.exit
 
-_ZNK10reflection6Object8bytesizeEv.exit:          ; preds = %bb.h, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i41, %bb.i
+_ZNK10reflection6Object8bytesizeEv.exit:          ; preds = %bb.i, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i41, %bb.h
   %i.dx = phi i64 [ %i.dw, %bb.i ], [ 0, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i41 ], [ 0, %bb.h ] ; 2 uses
   %i.dy = load ptr, ptr %0, align 8, !tbaa !86
   %i.dz = ptrtoint ptr %3 to i64
@@ -5789,7 +5800,7 @@ bb.m:                                             ; preds = %_ZNK11flatbuffers16
   %i.fl = icmp eq i8 %i.fk, 0
   br label %_ZNK11flatbuffers16VerifierTemplateILb0EE12VerifyStringEPKNS_6StringE.exit
 
-_ZNK11flatbuffers16VerifierTemplateILb0EE12VerifyStringEPKNS_6StringE.exit: ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i27, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i32, %bb.m, %_ZNK11flatbuffers16VerifierTemplateILb0EE20VerifyVectorOrStringIjEEbPKhmPm.exit.i, %bb.l, %_ZNK11flatbuffers16VerifierTemplateILb0EE6VerifyIjEEbm.exit.i.i, %bb.k, %bb.j, %_ZNK10reflection4Type5indexEv.exit, %_ZNK10reflection4Type9base_typeEv.exit, %_ZNK10reflection6Object8bytesizeEv.exit, %_ZNK10reflection6Object9is_structEv.exit.thread, %bb.a
+_ZNK11flatbuffers16VerifierTemplateILb0EE12VerifyStringEPKNS_6StringE.exit: ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i27, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i32, %bb.k, %bb.l, %_ZNK11flatbuffers16VerifierTemplateILb0EE6VerifyIjEEbm.exit.i.i, %_ZNK11flatbuffers16VerifierTemplateILb0EE20VerifyVectorOrStringIjEEbPKhmPm.exit.i, %bb.m, %bb.j, %_ZNK10reflection4Type5indexEv.exit, %_ZNK10reflection4Type9base_typeEv.exit, %_ZNK10reflection6Object8bytesizeEv.exit, %_ZNK10reflection6Object9is_structEv.exit.thread, %bb.a
   %.3 = phi i1 [ true, %bb.a ], [ false, %_ZNK10reflection4Type5indexEv.exit ], [ %i.ei, %_ZNK10reflection6Object9is_structEv.exit.thread ], [ false, %bb.l ], [ %i.eh, %_ZNK10reflection6Object8bytesizeEv.exit ], [ false, %_ZNK10reflection4Type9base_typeEv.exit ], [ false, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i27 ], [ true, %bb.j ], [ false, %bb.k ], [ false, %_ZNK11flatbuffers16VerifierTemplateILb0EE20VerifyVectorOrStringIjEEbPKhmPm.exit.i ], [ %i.fl, %bb.m ], [ false, %_ZNK11flatbuffers16VerifierTemplateILb0EE6VerifyIjEEbm.exit.i.i ], [ false, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i32 ]
   ret i1 %.3
 }
@@ -6192,7 +6203,7 @@ bb.d:                                             ; preds = %bb.c
   %i.aa = select i1 %i.x, i1 %i.z, i1 false
   br label %_ZNK11flatbuffers16VerifierTemplateILb0EE20VerifyVectorOrStringIjEEbPKhmPm.exit
 
-_ZNK11flatbuffers16VerifierTemplateILb0EE20VerifyVectorOrStringIjEEbPKhmPm.exit: ; preds = %bb.d, %bb.c, %_ZNK11flatbuffers16VerifierTemplateILb0EE6VerifyIjEEbm.exit.i, %bb.b, %bb.a
+_ZNK11flatbuffers16VerifierTemplateILb0EE20VerifyVectorOrStringIjEEbPKhmPm.exit: ; preds = %bb.b, %bb.d, %bb.c, %_ZNK11flatbuffers16VerifierTemplateILb0EE6VerifyIjEEbm.exit.i, %bb.a
   %i.ab = phi i1 [ true, %bb.a ], [ false, %_ZNK11flatbuffers16VerifierTemplateILb0EE6VerifyIjEEbm.exit.i ], [ %i.aa, %bb.d ], [ false, %bb.c ], [ false, %bb.b ]
   ret i1 %i.ab
 }
@@ -6277,7 +6288,7 @@ bb.j:                                             ; preds = %bb.i
   store i8 %i.ab, ptr %i.aa, align 1, !tbaa !11
   br label %_ZSt13move_backwardIPhS0_ET0_T_S2_S1_.exit
 
-_ZSt13move_backwardIPhS0_ET0_T_S2_S1_.exit:       ; preds = %bb.h, %bb.i, %bb.j
+_ZSt13move_backwardIPhS0_ET0_T_S2_S1_.exit:       ; preds = %bb.h, %bb.j, %bb.i
   br i1 %i.q, label %bb.k, label %bb.l, !prof !61
 
 bb.k:                                             ; preds = %_ZSt13move_backwardIPhS0_ET0_T_S2_S1_.exit
@@ -6334,7 +6345,7 @@ bb.s:                                             ; preds = %bb.r
   store i8 %i.ap, ptr %i.an, align 1, !tbaa !11
   br label %_ZSt22__uninitialized_move_aIPhS0_SaIhEET0_T_S3_S2_RT1_.exit55
 
-_ZSt22__uninitialized_move_aIPhS0_SaIhEET0_T_S3_S2_RT1_.exit55: ; preds = %bb.q, %bb.r, %bb.s
+_ZSt22__uninitialized_move_aIPhS0_SaIhEET0_T_S3_S2_RT1_.exit55: ; preds = %bb.s, %bb.r, %bb.q
   %i.aq = load ptr, ptr %i.f, align 8, !tbaa !57
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 %i.l
   store ptr %i.ar, ptr %i.f, align 8, !tbaa !57
@@ -6379,7 +6390,7 @@ bb.y:                                             ; preds = %_ZNKSt6vectorIhSaIh
   %i.be = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bd) #23
   br label %_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit
 
-_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit:  ; preds = %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit, %bb.y
+_ZNSt12_Vector_baseIhSaIhEE11_M_allocateEm.exit:  ; preds = %bb.y, %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit
   %i.bf = phi ptr [ %i.be, %bb.y ], [ null, %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit ] ; 5 uses
   %i.bg = ptrtoint ptr %1 to i64                  ; 2 uses
   %i.bh = sub i64 %i.bg, %i.aw                    ; 4 uses
@@ -6417,7 +6428,7 @@ bb.af:                                            ; preds = %bb.ae
   store i8 %i.bo, ptr %i.bl, align 1, !tbaa !11
   br label %bb.ag
 
-bb.ag:                                            ; preds = %bb.af, %bb.ae, %bb.ad
+bb.ag:                                            ; preds = %bb.ad, %bb.af, %bb.ae
   %i.bp = getelementptr inbounds i8, ptr %i.bl, i64 %i.c ; 3 uses
   %i.bq = sub i64 %i.i, %i.bg                     ; 4 uses
   %i.br = icmp sgt i64 %i.bq, 1
@@ -6511,7 +6522,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.aa = load i32, ptr %i.y, align 4, !tbaa !33  ; 4 uses
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.d, %.lr.ph.i.i.i
+bb.d:                                             ; preds = %.lr.ph.i.i.i, %bb.d
   %.012.i.i.i = phi ptr [ %i.o, %.lr.ph.i.i.i ], [ %.1.i.i.i, %bb.d ] ; 3 uses
   %.0811.i.i.i = phi ptr [ %i.p, %.lr.ph.i.i.i ], [ %.19.i.i.i, %bb.d ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32

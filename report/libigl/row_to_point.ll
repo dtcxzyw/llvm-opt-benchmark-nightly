@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_ZdlPvm(ptr noundef %i.i, i64 noundef %i.k) #31
   br label %_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EED2Ev.exit2.i
 
-_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EED2Ev.exit2.i: ; preds = %bb.b, %bb.a
+_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EED2Ev.exit2.i: ; preds = %bb.a, %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 25
   %i.m = load i8, ptr %i.l, align 1, !tbaa !24, !range !25, !noundef !26
   %i.n = trunc nuw i8 %i.m to i1
@@ -223,7 +223,7 @@ bb.c:                                             ; preds = %_ZN5boost14multipre
   tail call void @_ZdlPvm(ptr noundef %i.s, i64 noundef %i.u) #31
   br label %_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEED2Ev.exit
 
-_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEED2Ev.exit: ; preds = %_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EED2Ev.exit2.i, %bb.c
+_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEED2Ev.exit: ; preds = %bb.c, %_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EED2Ev.exit2.i
   ret void
 }
 
@@ -626,7 +626,7 @@ bb.g:                                             ; preds = %bb.b
   %.pre8.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8
   br label %_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EE6assignERKS6_.exit.i
 
-_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EE6assignERKS6_.exit.i: ; preds = %bb.g, %bb.f
+_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EE6assignERKS6_.exit.i: ; preds = %bb.f, %bb.g
   %.pre-phi.i.i = phi i1 [ %.pre.i.i, %bb.f ], [ %i.h, %bb.g ]
   %i.aa = phi ptr [ %i.m, %bb.f ], [ %.pre8.i.i, %bb.g ]
   %i.ab = select i1 %.pre-phi.i.i, ptr %0, ptr %i.aa
@@ -1029,7 +1029,7 @@ bb.i:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
   br label %common.resume.i
 
-_ZN5boost14multiprecision8backends15eval_convert_toImLm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXaasr5boost14multiprecision6detail11is_integralIT_EE5valuentsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT0_EXT1_EXT2_EXT3_ET4_EEEE5valueEvE4typeEPS7_RKSA_.exit: ; preds = %bb.b, %bb.f
+_ZN5boost14multiprecision8backends15eval_convert_toImLm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXaasr5boost14multiprecision6detail11is_integralIT_EE5valuentsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT0_EXT1_EXT2_EXT3_ET4_EEEE5valueEvE4typeEPS7_RKSA_.exit: ; preds = %bb.f, %bb.b
   ret void
 }
 
@@ -1103,7 +1103,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @__clang_call_terminate(ptr %i.i) #34
   unreachable
 
-_ZN5boost9exceptionD2Ev.exit:                     ; preds = %bb.a, %bb.b
+_ZN5boost9exceptionD2Ev.exit:                     ; preds = %bb.b, %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @_ZNSt11range_errorD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %i.j) #25
   ret void
@@ -1506,7 +1506,7 @@ bb.a:
   %9 = alloca %class.anon.123, align 8            ; 4 uses
   %i.c = alloca i32, align 4                      ; 8 uses
   %i.d = alloca i32, align 4                      ; 8 uses
-  %.sroa.03.i.i.i.i = alloca [2 x %"class.CGAL::Interval_nt"], align 16 ; 5 uses
+  %.sroa.03.i = alloca [2 x %"class.CGAL::Interval_nt"], align 16 ; 5 uses
   %i.e = alloca i32, align 4                      ; 4 uses
   %i.f = alloca i32, align 4                      ; 4 uses
   %i.g = alloca i32, align 4                      ; 4 uses
@@ -1530,18 +1530,18 @@ bb.a:
           to label %bb.b unwind label %bb.e       ; 9 uses
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.03.i.i.i.i)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.03.i)
   %i.n = load ptr, ptr %3, align 8, !tbaa !60
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %i.p = load ptr, ptr %4, align 8, !tbaa !60     ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.03.i.i.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.o, i64 16, i1 false)
-  %.sroa.03.16..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.03.i.i.i.i, i64 16
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.03.i, ptr noundef nonnull align 16 dereferenceable(16) %i.o, i64 16, i1 false)
+  %.sroa.03.16..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.03.i, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.03.16..sroa_idx.i.i.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.q, i64 16, i1 false)
   %i.r = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   store i32 1, ptr %i.r, align 4, !tbaa !62
   %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.s, ptr noundef nonnull align 16 dereferenceable(32) %.sroa.03.i.i.i.i, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.s, ptr noundef nonnull align 16 dereferenceable(32) %.sroa.03.i, i64 32, i1 false)
   %i.t = getelementptr inbounds nuw i8, ptr %i.m, i64 48
   store ptr null, ptr %i.t, align 16, !tbaa !65
   %i.u = getelementptr inbounds nuw i8, ptr %i.m, i64 56
@@ -1576,8 +1576,8 @@ bb.d:                                             ; preds = %bb.b
   %i.aj = atomicrmw add ptr %i.ai, i32 1 monotonic, align 4 ; 0 uses
   br label %_ZN4CGAL6HandleD2Ev.exit
 
-_ZN4CGAL6HandleD2Ev.exit:                         ; preds = %bb.c, %bb.d
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.03.i.i.i.i)
+_ZN4CGAL6HandleD2Ev.exit:                         ; preds = %bb.d, %bb.c
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.03.i)
   store ptr %i.m, ptr %0, align 8, !tbaa !60
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1680,7 +1680,7 @@ bb.l:                                             ; preds = %_ZL14__gthread_once
 bb.m:                                             ; preds = %bb.l
   unreachable
 
-bb.n:                                             ; preds = %bb.l, %bb.k
+bb.n:                                             ; preds = %bb.k, %bb.l
   %i.bg = landingpad { ptr, i32 }
           cleanup
   store ptr null, ptr %i.ax, align 8, !tbaa !46
@@ -1795,8 +1795,8 @@ _ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0EL
   %i.dd = shl i64 %i.cs, 3
   %.sink.i = select i1 %i.dc, i64 %i.dd, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 dereferenceable(64) %i.cp, ptr nonnull align 16 dereferenceable(64) %i.bj, i64 %.sink.i, i1 false)
-  %i.de = getelementptr inbounds nuw i8, ptr %10, i64 96 ; 4 uses
-  %i.df = getelementptr inbounds nuw i8, ptr %5, i64 96 ; 2 uses
+  %i.de = getelementptr inbounds nuw i8, ptr %10, i64 96 ; 3 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %5, i64 96
   store i64 0, ptr %i.de, align 16, !tbaa !43
   %i.dg = getelementptr inbounds nuw i8, ptr %10, i64 112
   %i.dh = getelementptr inbounds nuw i8, ptr %5, i64 112
@@ -1815,23 +1815,14 @@ _ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0EL
   %i.dr = load i8, ptr %i.dq, align 2, !tbaa !42, !range !25, !noundef !26
   store i8 %i.dr, ptr %i.dp, align 2, !tbaa !42
   %i.ds = trunc nuw i8 %i.do to i1
-  br i1 %i.ds, label %12, label %11
-
-11:                                               ; preds = %_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEEC2EOS8_.exit.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(27) %i.de, ptr noundef nonnull align 16 dereferenceable(27) %i.df, i64 16, i1 false), !tbaa.struct !57
-  br label %14
-
-12:                                               ; preds = %_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEEC2EOS8_.exit.i.i.i
-  %13 = shl i64 %i.di, 3
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 dereferenceable(27) %i.de, ptr nonnull align 16 dereferenceable(27) %i.df, i64 %13, i1 false)
-  br label %14
-
-14:                                               ; preds = %11, %12
+  %11 = shl i64 %i.di, 3
+  %.sink38 = select i1 %i.ds, i64 %11, i64 16
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 dereferenceable(27) %i.de, ptr nonnull align 16 dereferenceable(27) %i.df, i64 %.sink38, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
   invoke void @_ZN4CGAL10Lazy_rep_0INS_7Point_2INS_16Simple_cartesianINS_11Interval_ntILb0EEEEEEENS1_INS2_IN5boost14multiprecision6numberINS8_8backends16rational_adaptorINSA_15cpp_int_backendILm0ELm0ELNS8_16cpp_integer_typeE1ELNS8_18cpp_int_check_typeE0ESaIyEEEEELNS8_26expression_template_optionE1EEEEEEENS_19Cartesian_converterISK_S5_NS_12NT_converterISJ_S4_EEEEEC2INS_7PointC2ISK_EEEEOT_(ptr noundef nonnull align 16 dereferenceable(64) %i.au, ptr noundef nonnull align 16 dereferenceable(128) %10)
           to label %_ZN4CGAL6HandleD2Ev.exit27 unwind label %bb.ab
 
-_ZN4CGAL6HandleD2Ev.exit27:                       ; preds = %14
+_ZN4CGAL6HandleD2Ev.exit27:                       ; preds = %_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEEC2EOS8_.exit.i.i.i
   store ptr %i.au, ptr %0, align 8, !tbaa !60
   %i.dt = load i8, ptr %i.dm, align 1, !tbaa !24, !range !25, !noundef !26
   %i.du = trunc nuw i8 %i.dt to i1
@@ -1924,7 +1915,7 @@ bb.aa:                                            ; preds = %bb.o
           cleanup
   br label %.body
 
-bb.ab:                                            ; preds = %14
+bb.ab:                                            ; preds = %_ZN5boost14multiprecision8backends16rational_adaptorINS1_15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEEEC2EOS8_.exit.i.i.i
   %i.fe = landingpad { ptr, i32 }
           cleanup
   call void @_ZN4CGAL7PointC2INS_16Simple_cartesianIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEED2Ev(ptr noundef nonnull align 16 dead_on_return(128) dereferenceable(128) %10) #25
@@ -2327,7 +2318,7 @@ _ZN4CGAL6Handle6decrefEv.exit.i.i.i.i.i:          ; preds = %bb.ag, %bb.af, %bb.
   store ptr null, ptr %i.c, align 16, !tbaa !60
   br label %_ZN4CGAL17lazy_reset_memberINS_13Lazy_exact_ntIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEEEvRT_.exit.i.i
 
-_ZN4CGAL17lazy_reset_memberINS_13Lazy_exact_ntIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEEEvRT_.exit.i.i: ; preds = %_ZN4CGAL6Handle6decrefEv.exit.i.i.i.i.i, %_ZN4CGAL7PointC2INS_16Simple_cartesianIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEED2Ev.exit
+_ZN4CGAL17lazy_reset_memberINS_13Lazy_exact_ntIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEEEvRT_.exit.i.i: ; preds = %_ZN4CGAL7PointC2INS_16Simple_cartesianIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEED2Ev.exit, %_ZN4CGAL6Handle6decrefEv.exit.i.i.i.i.i
   %i.do = load ptr, ptr %i.b, align 16, !tbaa !60 ; 4 uses
   %.not.i.i.i3.i.i = icmp eq ptr %i.do, null
   br i1 %.not.i.i.i3.i.i, label %_ZN4CGAL17lazy_reset_memberIJNS_15Return_base_tagENS_13Lazy_exact_ntIN5boost14multiprecision6numberINS4_8backends16rational_adaptorINS6_15cpp_int_backendILm0ELm0ELNS4_16cpp_integer_typeE1ELNS4_18cpp_int_check_typeE0ESaIyEEEEELNS4_26expression_template_optionE1EEEEESG_EEEvRSt5tupleIJDpT_EE.exit, label %bb.ah
@@ -2376,7 +2367,7 @@ bb.ao:                                            ; preds = %bb.an
   call void %i.ed(ptr noundef nonnull align 8 dereferenceable(12) %i.dz) #25, !inline_history !140
   br label %_ZN4CGAL6Handle6decrefEv.exit.i.i.i5.i.i
 
-_ZN4CGAL6Handle6decrefEv.exit.i.i.i5.i.i:         ; preds = %bb.ao, %bb.an, %bb.am, %bb.ak, %bb.aj
+_ZN4CGAL6Handle6decrefEv.exit.i.i.i5.i.i:         ; preds = %bb.an, %bb.ao, %bb.am, %bb.aj, %bb.ak
   store ptr null, ptr %i.b, align 16, !tbaa !60
   br label %_ZN4CGAL17lazy_reset_memberIJNS_15Return_base_tagENS_13Lazy_exact_ntIN5boost14multiprecision6numberINS4_8backends16rational_adaptorINS6_15cpp_int_backendILm0ELm0ELNS4_16cpp_integer_typeE1ELNS4_18cpp_int_check_typeE0ESaIyEEEEELNS4_26expression_template_optionE1EEEEESG_EEEvRSt5tupleIJDpT_EE.exit
 
@@ -2429,7 +2420,7 @@ bb.c:                                             ; preds = %bb.a
   store i8 1, ptr %i.h, align 1, !tbaa !24
   br label %_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EEC2EOS6_.exit.i.i.i.i.i
 
-_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EEC2EOS6_.exit.i.i.i.i.i: ; preds = %bb.c, %bb.b
+_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EEC2EOS6_.exit.i.i.i.i.i: ; preds = %bb.b, %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   store i64 0, ptr %i.o, align 16, !tbaa !43
@@ -2531,7 +2522,7 @@ bb.i:                                             ; preds = %_ZN5boost14multipre
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 dereferenceable(27) %i.au, ptr nonnull align 16 dereferenceable(27) %i.av, i64 %i.bj, i1 false)
   br label %_ZN4CGAL7PointC2INS_16Simple_cartesianIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEEC2EOSG_.exit
 
-_ZN4CGAL7PointC2INS_16Simple_cartesianIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEEC2EOSG_.exit: ; preds = %bb.h, %bb.i
+_ZN4CGAL7PointC2INS_16Simple_cartesianIN5boost14multiprecision6numberINS3_8backends16rational_adaptorINS5_15cpp_int_backendILm0ELm0ELNS3_16cpp_integer_typeE1ELNS3_18cpp_int_check_typeE0ESaIyEEEEELNS3_26expression_template_optionE1EEEEEEC2EOSG_.exit: ; preds = %bb.i, %bb.h
   ret void
 }
 
@@ -2758,7 +2749,7 @@ bb.l:                                             ; preds = %_ZN5boost14multipre
   call void @_ZdlPvm(ptr noundef %i.cz, i64 noundef %i.db) #31
   br label %_ZN5boost14multiprecision6numberINS0_8backends15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEELNS0_26expression_template_optionE1EED2Ev.exit15
 
-_ZN5boost14multiprecision6numberINS0_8backends15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEELNS0_26expression_template_optionE1EED2Ev.exit15: ; preds = %_ZN5boost14multiprecision6numberINS0_8backends15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEELNS0_26expression_template_optionE1EED2Ev.exit13, %bb.l
+_ZN5boost14multiprecision6numberINS0_8backends15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEELNS0_26expression_template_optionE1EED2Ev.exit15: ; preds = %bb.l, %_ZN5boost14multiprecision6numberINS0_8backends15cpp_int_backendILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEELNS0_26expression_template_optionE1EED2Ev.exit13
   resume { ptr, i32 } %.pn
 }
 
@@ -2815,7 +2806,7 @@ _ZN5boost14multiprecision8backends12eval_is_zeroILm0ELm0ELNS0_16cpp_integer_type
   %i.z = icmp eq i64 %i.y, 0
   br i1 %i.z, label %_ZN4CGAL11is_positiveIN5boost14multiprecision6numberINS2_8backends15cpp_int_backendILm0ELm0ELNS2_16cpp_integer_typeE1ELNS2_18cpp_int_check_typeE0ESaIyEEELNS2_26expression_template_optionE1EEEEENS_22Real_embeddable_traitsIT_E11Is_positive11result_typeERKSD_.exit51, label %_ZN5boost14multiprecision8backends12eval_is_zeroILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXntsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT_EXT0_EXT1_EXT2_ET3_EEEE5valueEbE4typeERKS9_.exit.thread.i.i48
 
-_ZN5boost14multiprecision8backends12eval_is_zeroILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXntsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT_EXT0_EXT1_EXT2_ET3_EEEE5valueEbE4typeERKS9_.exit.thread.i.i48: ; preds = %_ZN5boost14multiprecision8backends12eval_is_zeroILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXntsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT_EXT0_EXT1_EXT2_ET3_EEEE5valueEbE4typeERKS9_.exit.i.i50, %_ZN4CGAL11is_positiveIN5boost14multiprecision6numberINS2_8backends15cpp_int_backendILm0ELm0ELNS2_16cpp_integer_typeE1ELNS2_18cpp_int_check_typeE0ESaIyEEELNS2_26expression_template_optionE1EEEEENS_22Real_embeddable_traitsIT_E11Is_positive11result_typeERKSD_.exit
+_ZN5boost14multiprecision8backends12eval_is_zeroILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXntsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT_EXT0_EXT1_EXT2_ET3_EEEE5valueEbE4typeERKS9_.exit.thread.i.i48: ; preds = %_ZN4CGAL11is_positiveIN5boost14multiprecision6numberINS2_8backends15cpp_int_backendILm0ELm0ELNS2_16cpp_integer_typeE1ELNS2_18cpp_int_check_typeE0ESaIyEEELNS2_26expression_template_optionE1EEEEENS_22Real_embeddable_traitsIT_E11Is_positive11result_typeERKSD_.exit, %_ZN5boost14multiprecision8backends12eval_is_zeroILm0ELm0ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyEEENSt9enable_ifIXntsr18is_trivial_cpp_intINS1_15cpp_int_backendIXT_EXT0_EXT1_EXT2_ET3_EEEE5valueEbE4typeERKS9_.exit.i.i50
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.ab = load i8, ptr %i.aa, align 8, !tbaa !41, !range !25, !noundef !26
   %i.ac = trunc nuw i8 %i.ab to i1
@@ -3045,7 +3036,7 @@ bb.w:                                             ; preds = %bb.v
   store i8 0, ptr %i.bt, align 8, !tbaa !41
   br label %_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EE4signEb.exit.i.i
 
-_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EE4signEb.exit.i.i: ; preds = %bb.w, %bb.v, %.noexc
+_ZN5boost14multiprecision8backends12cpp_int_baseILm0ELm18446744073709551615ELNS0_16cpp_integer_typeE1ELNS0_18cpp_int_check_typeE0ESaIyELb0EE4signEb.exit.i.i: ; preds = %.noexc, %bb.v, %bb.w
   %i.cp = trunc nuw i8 %i.cb to i1
   store i8 %i.cb, ptr %i.bx, align 8, !tbaa !41
   %i.cq = load i64, ptr %i.bw, align 16
@@ -3151,7 +3142,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.eg = fmul double %i.ea, %i.ee
   br label %bb.ag
 
-bb.ag:                                            ; preds = %.thread, %bb.ae, %bb.af, %bb.ab, %bb.ac, %bb.ad
+bb.ag:                                            ; preds = %bb.ae, %.thread, %bb.af, %bb.ad, %bb.ac, %bb.ab
   %.sroa.6.0 = phi double [ +inf, %bb.ac ], [ %i.dy, %bb.ad ], [ f0x0010000000000000, %bb.ab ], [ %i.eg, %bb.af ], [ f0x0010000000000000, %.thread ], [ +inf, %bb.ae ] ; 2 uses
   %.sroa.074.0 = phi double [ f0x7FEFFFFFFFFFFFFF, %bb.ac ], [ %i.dy, %bb.ad ], [ 0.000000e+00, %bb.ab ], [ %i.ef, %bb.af ], [ 0.000000e+00, %.thread ], [ f0x7FEFFFFFFFFFFFFF, %bb.ae ] ; 2 uses
   %i.eh = fneg double %.sroa.6.0
