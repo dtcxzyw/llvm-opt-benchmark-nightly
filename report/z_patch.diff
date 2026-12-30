@@ -1,0 +1,422 @@
+diff --git a/llvm/lib/Transforms/Utils/SimplifyIndVar.cpp b/llvm/lib/Transforms/Utils/SimplifyIndVar.cpp
+index 77ec651fc286f..692e1080ff584 100644
+--- a/llvm/lib/Transforms/Utils/SimplifyIndVar.cpp
++++ b/llvm/lib/Transforms/Utils/SimplifyIndVar.cpp
+@@ -13,6 +13,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "llvm/Transforms/Utils/SimplifyIndVar.h"
++#include "llvm/ADT/SetVector.h"
+ #include "llvm/ADT/SmallVector.h"
+ #include "llvm/ADT/Statistic.h"
+ #include "llvm/Analysis/LoopInfo.h"
+@@ -46,6 +47,7 @@ STATISTIC(
+     NumSimplifiedSRem,
+     "Number of IV signed remainder operations converted to unsigned remainder");
+ STATISTIC(NumElimCmp, "Number of IV comparisons eliminated");
++STATISTIC(NumElimSelect, "Number of select uses of IV comparisons simplified");
+ STATISTIC(NumInvariantCmp, "Number of IV comparisons made loop invariant");
+ STATISTIC(NumSameSign, "Number of IV comparisons with new samesign flags");
+ 
+@@ -100,6 +102,9 @@ namespace {
+     bool eliminateTrunc(TruncInst *TI);
+     bool eliminateIVUser(Instruction *UseInst, Instruction *IVOperand);
+     bool makeIVComparisonInvariant(ICmpInst *ICmp, Instruction *IVOperand);
++    bool simplifyIVSelectUsers(ICmpInst *ICmp, CmpPredicate Pred, const SCEV *S,
++                               const SCEV *X, const Loop *ICmpLoop,
++                               const Instruction *CtxI);
+     void eliminateIVComparison(ICmpInst *ICmp, Instruction *IVOperand);
+     void simplifyIVRemainder(BinaryOperator *Rem, Instruction *IVOperand,
+                              bool IsSigned);
+@@ -249,6 +254,92 @@ bool SimplifyIndvar::makeIVComparisonInvariant(ICmpInst *ICmp,
+   return true;
+ }
+ 
++/// Try to simplify uses of select instructions conditioned on \p ICmp using
++/// SCEV predicate reasoning (at the use site or on the incoming edge for PHIs).
++/// Returns true if every user of \p ICmp is a select that is now dead.
++bool SimplifyIndvar::simplifyIVSelectUsers(ICmpInst *ICmp, CmpPredicate Pred,
++                                           const SCEV *S, const SCEV *X,
++                                           const Loop *ICmpLoop,
++                                           const Instruction *CtxI) {
++  assert(ICmpLoop && "IV comparison must be inside a loop");
++  CmpPredicate InvPred = ICmpInst::getInverseCmpPredicate(Pred);
++
++  // The caller already evaluated the predicate without context and at the
++  // entry of CtxI's block, so only query the guards at the entry of BB.
++  auto EvaluateOnEntry = [&](const BasicBlock *BB) -> std::optional<bool> {
++    if (BB == CtxI->getParent())
++      return std::nullopt;
++    if (SE->isBasicBlockEntryGuardedByCond(BB, Pred, S, X))
++      return true;
++    if (SE->isBasicBlockEntryGuardedByCond(BB, InvPred, S, X))
++      return false;
++    return std::nullopt;
++  };
++
++  auto EvaluateAtUse = [&](Use &U) -> std::optional<bool> {
++    auto *UserI = cast<Instruction>(U.getUser());
++    auto *PN = dyn_cast<PHINode>(UserI);
++    BasicBlock *EvalBB = PN ? PN->getIncomingBlock(U) : UserI->getParent();
++    if (!ICmpLoop->contains(EvalBB))
++      return std::nullopt;
++    if (!PN)
++      return EvaluateOnEntry(EvalBB);
++
++    BasicBlock *ToBB = PN->getParent();
++    if (LI->isLoopHeader(ToBB)) {
++      const Loop *TargetLoop = LI->getLoopFor(ToBB);
++      if (TargetLoop->getLoopLatch() == EvalBB) {
++        if (SE->isLoopBackedgeGuardedByCond(TargetLoop, Pred, S, X))
++          return true;
++        if (SE->isLoopBackedgeGuardedByCond(TargetLoop, InvPred, S, X))
++          return false;
++        return std::nullopt;
++      }
++    }
++    // If EvalBB is the only predecessor, the guards at ToBB's entry include
++    // EvalBB's branch condition.
++    if (ToBB->getSinglePredecessor() == EvalBB)
++      return EvaluateOnEntry(ToBB);
++    return EvaluateOnEntry(EvalBB);
++  };
++
++  // Collect the selects up front: replacing a use below can add new users of
++  // ICmp (e.g. when ICmp is also an arm of the select).
++  SmallSetVector<SelectInst *, 4> Selects;
++  for (User *U : ICmp->users())
++    if (auto *SI = dyn_cast<SelectInst>(U); SI && SI->getCondition() == ICmp)
++      Selects.insert(SI);
++
++  for (SelectInst *SI : Selects) {
++    bool SimplifiedSI = false;
++    for (Use &UseOfSI : make_early_inc_range(SI->uses())) {
++      auto Ev = EvaluateAtUse(UseOfSI);
++      if (!Ev)
++        continue;
++
++      Value *Replacement = *Ev ? SI->getTrueValue() : SI->getFalseValue();
++      auto *UserI = cast<Instruction>(UseOfSI.getUser());
++      UseOfSI.set(Replacement);
++      SE->forgetValue(UserI);
++      SimplifiedSI = true;
++      Changed = true;
++      ++NumElimSelect;
++      LLVM_DEBUG(dbgs() << "INDVARS: Simplified select use: " << *SI << " -> "
++                        << *Replacement << " in " << *UserI << '\n');
++    }
++
++    if (SimplifiedSI && SI->use_empty()) {
++      SE->forgetValue(SI);
++      DeadInsts.emplace_back(SI);
++    }
++  }
++
++  // Check the final users rather than tracking them above, since the rewrite
++  // may have added new users of ICmp.
++  return all_of(ICmp->users(),
++                [](User *U) { return isa<SelectInst>(U) && U->use_empty(); });
++}
++
+ /// SimplifyIVUsers helper for eliminating useless
+ /// comparisons against an induction variable.
+ void SimplifyIndvar::eliminateIVComparison(ICmpInst *ICmp,
+@@ -285,6 +376,11 @@ void SimplifyIndvar::eliminateIVComparison(ICmpInst *ICmp,
+     return;
+   }
+ 
++  // Try to simplify select users of this comparison per use using SCEV
++  // predicate reasoning (similar to CVP's processSelect).
++  if (simplifyIVSelectUsers(ICmp, Pred, S, X, ICmpLoop, CtxI))
++    return;
++
+   if (makeIVComparisonInvariant(ICmp, IVOperand)) {
+     ++NumInvariantCmp;
+     Changed = true;
+diff --git a/llvm/test/Transforms/IndVarSimplify/eliminate-comparison.ll b/llvm/test/Transforms/IndVarSimplify/eliminate-comparison.ll
+index 08f9856ac603d..c67632b21849c 100644
+--- a/llvm/test/Transforms/IndVarSimplify/eliminate-comparison.ll
++++ b/llvm/test/Transforms/IndVarSimplify/eliminate-comparison.ll
+@@ -1148,4 +1148,224 @@ exit:
+   ret i32 %iv
+ }
+ 
++declare void @consume(i64)
++declare i64 @prefetch(i32)
++
++; Simplify backedge select when predicate is known true on the backedge.
++define void @select_backedge_true(i32 %start, i32 %end, i64 %initial) {
++; CHECK-LABEL: @select_backedge_true(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[ENTER:%.*]] = icmp slt i32 [[START:%.*]], [[END:%.*]]
++; CHECK-NEXT:    br i1 [[ENTER]], label [[LOOP_PREHEADER:%.*]], label [[EXIT:%.*]]
++; CHECK:       loop.preheader:
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[IDX:%.*]] = phi i32 [ [[NEXT:%.*]], [[LOOP]] ], [ [[START]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[TILE:%.*]] = phi i64 [ [[PREFETCHED:%.*]], [[LOOP]] ], [ [[INITIAL:%.*]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[NEXT]] = add nsw i32 [[IDX]], 1
++; CHECK-NEXT:    [[PREFETCHED]] = call i64 @prefetch(i32 [[NEXT]])
++; CHECK-NEXT:    call void @consume(i64 [[TILE]])
++; CHECK-NEXT:    [[EXITCOND:%.*]] = icmp ne i32 [[NEXT]], [[END]]
++; CHECK-NEXT:    br i1 [[EXITCOND]], label [[LOOP]], label [[EXIT_LOOPEXIT:%.*]]
++; CHECK:       exit.loopexit:
++; CHECK-NEXT:    br label [[EXIT]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %enter = icmp slt i32 %start, %end
++  br i1 %enter, label %loop, label %exit
++loop:
++  %idx = phi i32 [ %start, %entry ], [ %next, %loop ]
++  %tile = phi i64 [ %initial, %entry ], [ %carry, %loop ]
++  %next = add nsw i32 %idx, 1
++  %prefetched = call i64 @prefetch(i32 %next)
++  call void @consume(i64 %tile)
++  %hasnext = icmp slt i32 %next, %end
++  %carry = select i1 %hasnext, i64 %prefetched, i64 %tile
++  %continue = icmp slt i32 %next, %end
++  br i1 %continue, label %loop, label %exit
++exit:
++  ret void
++}
++
++; Simplify select with inverse predicate on backedge and opposite arm on exit.
++define void @select_backedge_inverse_and_exit(i32 %start, i32 %end, i64 %initial) {
++; CHECK-LABEL: @select_backedge_inverse_and_exit(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[ENTER:%.*]] = icmp slt i32 [[START:%.*]], [[END:%.*]]
++; CHECK-NEXT:    br i1 [[ENTER]], label [[LOOP_PREHEADER:%.*]], label [[EXIT:%.*]]
++; CHECK:       loop.preheader:
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[IDX:%.*]] = phi i32 [ [[NEXT:%.*]], [[LOOP]] ], [ [[START]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[TILE:%.*]] = phi i64 [ [[PREFETCHED:%.*]], [[LOOP]] ], [ [[INITIAL:%.*]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[NEXT]] = add nsw i32 [[IDX]], 1
++; CHECK-NEXT:    [[PREFETCHED]] = call i64 @prefetch(i32 [[NEXT]])
++; CHECK-NEXT:    call void @consume(i64 [[TILE]])
++; CHECK-NEXT:    [[EXITCOND:%.*]] = icmp ne i32 [[NEXT]], [[END]]
++; CHECK-NEXT:    br i1 [[EXITCOND]], label [[LOOP]], label [[EXIT_LOOPEXIT:%.*]]
++; CHECK:       exit.loopexit:
++; CHECK-NEXT:    [[CARRY_LCSSA:%.*]] = phi i64 [ [[TILE]], [[LOOP]] ]
++; CHECK-NEXT:    br label [[EXIT]]
++; CHECK:       exit:
++; CHECK-NEXT:    [[OUT:%.*]] = phi i64 [ [[INITIAL]], [[ENTRY:%.*]] ], [ [[CARRY_LCSSA]], [[EXIT_LOOPEXIT]] ]
++; CHECK-NEXT:    call void @consume(i64 [[OUT]])
++; CHECK-NEXT:    ret void
++;
++entry:
++  %enter = icmp slt i32 %start, %end
++  br i1 %enter, label %loop, label %exit
++loop:
++  %idx = phi i32 [ %start, %entry ], [ %next, %loop ]
++  %tile = phi i64 [ %initial, %entry ], [ %carry, %loop ]
++  %next = add nsw i32 %idx, 1
++  %prefetched = call i64 @prefetch(i32 %next)
++  call void @consume(i64 %tile)
++  %done = icmp sle i32 %end, %next
++  %carry = select i1 %done, i64 %tile, i64 %prefetched
++  %continue = icmp slt i32 %next, %end
++  br i1 %continue, label %loop, label %exit
++exit:
++  %out = phi i64 [ %initial, %entry ], [ %carry, %loop ]
++  call void @consume(i64 %out)
++  ret void
++}
++
++; Simplify backedge select when latch tests a different IV (beyond CVP).
++define void @select_backedge_different_iv(i32 %n, i64 %initial) {
++; CHECK-LABEL: @select_backedge_different_iv(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[ENTER:%.*]] = icmp ugt i32 [[N:%.*]], 0
++; CHECK-NEXT:    br i1 [[ENTER]], label [[LOOP_PREHEADER:%.*]], label [[EXIT:%.*]]
++; CHECK:       loop.preheader:
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[IDX:%.*]] = phi i32 [ [[NEXT:%.*]], [[LOOP]] ], [ 0, [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[DEC:%.*]] = phi i32 [ [[DEC_NEXT:%.*]], [[LOOP]] ], [ [[N]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[TILE:%.*]] = phi i64 [ [[PREFETCHED:%.*]], [[LOOP]] ], [ [[INITIAL:%.*]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[NEXT]] = add nuw i32 [[IDX]], 1
++; CHECK-NEXT:    [[DEC_NEXT]] = add i32 [[DEC]], -1
++; CHECK-NEXT:    [[PREFETCHED]] = call i64 @prefetch(i32 [[NEXT]])
++; CHECK-NEXT:    call void @consume(i64 [[TILE]])
++; CHECK-NEXT:    [[CONTINUE:%.*]] = icmp ne i32 [[DEC_NEXT]], 0
++; CHECK-NEXT:    br i1 [[CONTINUE]], label [[LOOP]], label [[EXIT_LOOPEXIT:%.*]]
++; CHECK:       exit.loopexit:
++; CHECK-NEXT:    br label [[EXIT]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %enter = icmp ugt i32 %n, 0
++  br i1 %enter, label %loop, label %exit
++loop:
++  %idx = phi i32 [ 0, %entry ], [ %next, %loop ]
++  %dec = phi i32 [ %n, %entry ], [ %dec.next, %loop ]
++  %tile = phi i64 [ %initial, %entry ], [ %carry, %loop ]
++  %next = add nuw i32 %idx, 1
++  %dec.next = add i32 %dec, -1
++  %prefetched = call i64 @prefetch(i32 %next)
++  call void @consume(i64 %tile)
++  %hasnext = icmp ult i32 %next, %n
++  %carry = select i1 %hasnext, i64 %prefetched, i64 %tile
++  %continue = icmp ne i32 %dec.next, 0
++  br i1 %continue, label %loop, label %exit
++exit:
++  ret void
++}
++
++; Simplify the select's use in a guarded block and its incoming value from that
++; block in a merge PHI, but not the unguarded use.
++define void @select_non_phi_guarded_use(i32 %n, i64 %a, i64 %b) {
++; CHECK-LABEL: @select_non_phi_guarded_use(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[ENTER:%.*]] = icmp sgt i32 [[N:%.*]], 0
++; CHECK-NEXT:    br i1 [[ENTER]], label [[LOOP_PREHEADER:%.*]], label [[EXIT:%.*]]
++; CHECK:       loop.preheader:
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[IDX:%.*]] = phi i32 [ [[NEXT:%.*]], [[LATCH:%.*]] ], [ 0, [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[NEXT]] = add nuw nsw i32 [[IDX]], 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp slt i32 [[NEXT]], [[N]]
++; CHECK-NEXT:    [[SEL:%.*]] = select i1 [[CMP]], i64 [[A:%.*]], i64 [[B:%.*]]
++; CHECK-NEXT:    call void @consume(i64 [[SEL]])
++; CHECK-NEXT:    [[GUARD:%.*]] = icmp slt i32 [[NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[GUARD]], label [[THEN:%.*]], label [[LATCH]]
++; CHECK:       then:
++; CHECK-NEXT:    call void @consume(i64 [[A]])
++; CHECK-NEXT:    br label [[LATCH]]
++; CHECK:       latch:
++; CHECK-NEXT:    [[MERGE:%.*]] = phi i64 [ [[A]], [[THEN]] ], [ 0, [[LOOP]] ]
++; CHECK-NEXT:    call void @consume(i64 [[MERGE]])
++; CHECK-NEXT:    [[EXITCOND:%.*]] = icmp ne i32 [[NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[EXITCOND]], label [[LOOP]], label [[EXIT_LOOPEXIT:%.*]]
++; CHECK:       exit.loopexit:
++; CHECK-NEXT:    br label [[EXIT]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %enter = icmp sgt i32 %n, 0
++  br i1 %enter, label %loop, label %exit
++loop:
++  %idx = phi i32 [ 0, %entry ], [ %next, %latch ]
++  %next = add nuw nsw i32 %idx, 1
++  %cmp = icmp slt i32 %next, %n
++  %sel = select i1 %cmp, i64 %a, i64 %b
++  call void @consume(i64 %sel)
++  %guard = icmp slt i32 %next, %n
++  br i1 %guard, label %then, label %latch
++then:
++  call void @consume(i64 %sel)
++  br label %latch
++latch:
++  %merge = phi i64 [ %sel, %then ], [ 0, %loop ]
++  call void @consume(i64 %merge)
++  %continue = icmp slt i32 %next, %n
++  br i1 %continue, label %loop, label %exit
++exit:
++  ret void
++}
++
++; Negative test: latch allows %next == %end on the backedge, so %next < %end is
++; not implied on the backedge.
++define void @select_backedge_sle_no_simplify(i32 %start, i32 %end, i64 %initial) {
++; CHECK-LABEL: @select_backedge_sle_no_simplify(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[ENTER:%.*]] = icmp slt i32 [[START:%.*]], [[END:%.*]]
++; CHECK-NEXT:    br i1 [[ENTER]], label [[LOOP_PREHEADER:%.*]], label [[EXIT:%.*]]
++; CHECK:       loop.preheader:
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[IDX:%.*]] = phi i32 [ [[NEXT:%.*]], [[LOOP]] ], [ [[START]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[TILE:%.*]] = phi i64 [ [[CARRY:%.*]], [[LOOP]] ], [ [[INITIAL:%.*]], [[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[NEXT]] = add nsw i32 [[IDX]], 1
++; CHECK-NEXT:    [[PREFETCHED:%.*]] = call i64 @prefetch(i32 [[NEXT]])
++; CHECK-NEXT:    call void @consume(i64 [[TILE]])
++; CHECK-NEXT:    [[HASNEXT:%.*]] = icmp slt i32 [[NEXT]], [[END]]
++; CHECK-NEXT:    [[CARRY]] = select i1 [[HASNEXT]], i64 [[PREFETCHED]], i64 [[TILE]]
++; CHECK-NEXT:    [[CONTINUE:%.*]] = icmp sle i32 [[NEXT]], [[END]]
++; CHECK-NEXT:    br i1 [[CONTINUE]], label [[LOOP]], label [[EXIT_LOOPEXIT:%.*]]
++; CHECK:       exit.loopexit:
++; CHECK-NEXT:    br label [[EXIT]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %enter = icmp slt i32 %start, %end
++  br i1 %enter, label %loop, label %exit
++loop:
++  %idx = phi i32 [ %start, %entry ], [ %next, %loop ]
++  %tile = phi i64 [ %initial, %entry ], [ %carry, %loop ]
++  %next = add nsw i32 %idx, 1
++  %prefetched = call i64 @prefetch(i32 %next)
++  call void @consume(i64 %tile)
++  %hasnext = icmp slt i32 %next, %end
++  %carry = select i1 %hasnext, i64 %prefetched, i64 %tile
++  %continue = icmp sle i32 %next, %end
++  br i1 %continue, label %loop, label %exit
++exit:
++  ret void
++}
++
+ !0 = !{i32 0, i32 2147483647}
+diff --git a/llvm/test/Transforms/PhaseOrdering/indvars-select-backedge.ll b/llvm/test/Transforms/PhaseOrdering/indvars-select-backedge.ll
+new file mode 100644
+index 0000000000000..975dfa1f6c715
+--- /dev/null
++++ b/llvm/test/Transforms/PhaseOrdering/indvars-select-backedge.ll
+@@ -0,0 +1,52 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 5
++; RUN: opt -O2 -S < %s | FileCheck %s
++
++; LFTR only considers IVs of a legal integer width, so a datalayout with native
++; integer widths is needed to reproduce the issue.
++target datalayout = "n8:16:32:64"
++
++declare void @consume(i64)
++declare i64 @prefetch(i32)
++
++; Reproduces the phase-ordering issue between early CVP, LoopRotate,
++; IndVarSimplify (LFTR), GVN, and late CVP: early CVP runs before LoopRotate
++; while the backedge is unconditional, LoopRotate duplicates the header test to
++; the latch, and LFTR rewrites the latch icmp slt to icmp eq/ne before GVN/late
++; CVP can eliminate the backedge select.
++define void @unrotated_loop_prefetch_carry(i32 %start, i32 %end, i64 %initial) {
++; CHECK-LABEL: define void @unrotated_loop_prefetch_carry(
++; CHECK-SAME: i32 [[START:%.*]], i32 [[END:%.*]], i64 [[INITIAL:%.*]]) local_unnamed_addr {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[COND1:%.*]] = icmp slt i32 [[START]], [[END]]
++; CHECK-NEXT:    br i1 [[COND1]], label %[[BODY:.*]], label %[[EXIT:.*]]
++; CHECK:       [[BODY]]:
++; CHECK-NEXT:    [[TILE3:%.*]] = phi i64 [ [[PREFETCHED:%.*]], %[[BODY]] ], [ [[INITIAL]], %[[ENTRY]] ]
++; CHECK-NEXT:    [[IDX2:%.*]] = phi i32 [ [[NEXT:%.*]], %[[BODY]] ], [ [[START]], %[[ENTRY]] ]
++; CHECK-NEXT:    [[NEXT]] = add i32 [[IDX2]], 1
++; CHECK-NEXT:    [[PREFETCHED]] = tail call i64 @prefetch(i32 [[NEXT]])
++; CHECK-NEXT:    tail call void @consume(i64 [[TILE3]])
++; CHECK-NEXT:    [[EXITCOND_NOT:%.*]] = icmp eq i32 [[NEXT]], [[END]]
++; CHECK-NEXT:    br i1 [[EXITCOND_NOT]], label %[[EXIT]], label %[[BODY]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %header
++
++header:
++  %idx = phi i32 [ %start, %entry ], [ %next, %body ]
++  %tile = phi i64 [ %initial, %entry ], [ %carry, %body ]
++  %cond = icmp slt i32 %idx, %end
++  br i1 %cond, label %body, label %exit
++
++body:
++  %next = add nsw i32 %idx, 1
++  %prefetched = call i64 @prefetch(i32 %next)
++  call void @consume(i64 %tile)
++  %hasnext = icmp slt i32 %next, %end
++  %carry = select i1 %hasnext, i64 %prefetched, i64 %tile
++  br label %header
++
++exit:
++  ret void
++}
