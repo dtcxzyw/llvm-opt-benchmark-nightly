@@ -202,7 +202,7 @@ rht_lock.exit.i:                                  ; preds = %bb.n, %bb.l
   %i.ci = select i1 %.not.i.i.i.i, i64 %i.ch, i64 %i.cf ; 2 uses
   %i.cj = inttoptr i64 %i.ci to ptr               ; 7 uses
   %i.ck = trunc i64 %i.ci to i1
-  br i1 %i.ck, label %._crit_edge.thread.i.i, label %.lr.ph.i67.i
+  br i1 %i.ck, label %rhashtable_lookup_one.exit.thread.i, label %.lr.ph.i67.i
 
 .lr.ph.i67.i:                                     ; preds = %rht_lock.exit.i
   br i1 %.not.i68.i, label %.lr.ph.split.us.i.i, label %.lr.ph.split.i.i
@@ -287,9 +287,9 @@ bb.q:                                             ; preds = %.lr.ph.split.split.
   %.not49.i.i = icmp eq i32 %bcmp.i.i, 0
   br i1 %.not49.i.i, label %.split.us.i.i, label %bb.u
 
-.split.us.i.i:                                    ; preds = %bb.q, %bb.p, %bb.o
-  %.us-phi17.i.i = phi ptr [ %i.db, %bb.o ], [ %.04312.i.i, %bb.p ], [ %.04312.i.i, %bb.q ] ; 3 uses
-  %.us-phi18.i.i = phi ptr [ %.04312.us1523.i.i, %bb.o ], [ %.04113.i.i, %bb.p ], [ %.04113.i.i, %bb.q ] ; 2 uses
+.split.us.i.i:                                    ; preds = %bb.p, %bb.q, %bb.o
+  %.us-phi17.i.i = phi ptr [ %i.db, %bb.o ], [ %.04312.i.i, %bb.q ], [ %.04312.i.i, %bb.p ] ; 3 uses
+  %.us-phi18.i.i = phi ptr [ %.04312.us1523.i.i, %bb.o ], [ %.04113.i.i, %bb.q ], [ %.04113.i.i, %bb.p ] ; 2 uses
   %i.dp = load i8, ptr %i.e, align 8, !range !31, !noundef !32
   %i.dq = trunc nuw i8 %i.dp to i1
   br i1 %i.dq, label %bb.r, label %.split.us.i.rhashtable_lookup_one.exit_crit_edge.i
@@ -323,7 +323,7 @@ bb.s:                                             ; preds = %bb.r
   store volatile ptr %2, ptr %.us-phi18.i.i, align 8
   br label %rhashtable_lookup_one.exit.thread.i
 
-bb.t:                                             ; preds = %bb.r, %.thread.i.i
+bb.t:                                             ; preds = %.thread.i.i, %bb.r
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #16, !srcloc !48
   store volatile ptr %i.k, ptr %.054.i, align 8
   br label %rhashtable_lookup_one.exit.thread.i
@@ -337,23 +337,21 @@ bb.u:                                             ; preds = %bb.q, %bb.p
 ._crit_edge.i.i:                                  ; preds = %bb.u, %.lr.ph24.i.i, %.lr.ph.split.us.i.i
   %.045.lcssa.i.i = phi i32 [ %i.cl, %.lr.ph.split.us.i.i ], [ %i.da, %.lr.ph24.i.i ], [ %i.df, %bb.u ]
   %i.dy = icmp slt i32 %.045.lcssa.i.i, 1
-  br i1 %i.dy, label %bb.v, label %._crit_edge.thread.i.i
+  br i1 %i.dy, label %bb.v, label %rhashtable_lookup_one.exit.thread.i
 
 bb.v:                                             ; preds = %._crit_edge.i.i
   %i.dz = load i8, ptr %i.l, align 2, !range !31, !noundef !32
   %i.ea = trunc nuw i8 %i.dz to i1
-  br i1 %i.ea, label %._crit_edge.thread.i.i, label %rhashtable_lookup_one.exit.thread.i
-
-._crit_edge.thread.i.i:                           ; preds = %bb.v, %._crit_edge.i.i, %rht_lock.exit.i
+  %spec.select = select i1 %i.ea, ptr inttoptr (i64 -2 to ptr), ptr inttoptr (i64 -11 to ptr)
   br label %rhashtable_lookup_one.exit.thread.i
 
-rhashtable_lookup_one.exit.thread.i:              ; preds = %._crit_edge.thread.i.i, %bb.v, %bb.t, %bb.s
-  %.not.i.i100.i = phi i1 [ false, %bb.v ], [ true, %bb.s ], [ false, %._crit_edge.thread.i.i ], [ true, %bb.t ]
-  %.2.i.ph.i = phi ptr [ inttoptr (i64 -11 to ptr), %bb.v ], [ null, %bb.s ], [ inttoptr (i64 -2 to ptr), %._crit_edge.thread.i.i ], [ null, %bb.t ]
+rhashtable_lookup_one.exit.thread.i:              ; preds = %bb.v, %._crit_edge.i.i, %rht_lock.exit.i, %bb.t, %bb.s
+  %.not.i70104 = phi i1 [ false, %bb.v ], [ true, %bb.s ], [ true, %bb.t ], [ false, %rht_lock.exit.i ], [ false, %._crit_edge.i.i ]
+  %.269.ph = phi ptr [ %spec.select, %bb.v ], [ null, %bb.s ], [ null, %bb.t ], [ inttoptr (i64 -2 to ptr), %rht_lock.exit.i ], [ inttoptr (i64 -2 to ptr), %._crit_edge.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #16
   br label %bb.w
 
-rhashtable_lookup_one.exit.i:                     ; preds = %.split.us.thread.i.i, %.split.us.i.rhashtable_lookup_one.exit_crit_edge.i
+rhashtable_lookup_one.exit.i:                     ; preds = %.split.us.i.rhashtable_lookup_one.exit_crit_edge.i, %.split.us.thread.i.i
   %.pre-phi133.i = phi i64 [ %.pre132.i, %.split.us.i.rhashtable_lookup_one.exit_crit_edge.i ], [ %i.cs, %.split.us.thread.i.i ]
   %.us-phi1743.i.i = phi ptr [ %.us-phi17.i.i, %.split.us.i.rhashtable_lookup_one.exit_crit_edge.i ], [ %i.cj, %.split.us.thread.i.i ]
   %i.eb = getelementptr i8, ptr %.us-phi1743.i.i, i64 %.pre-phi133.i ; 4 uses
@@ -363,9 +361,9 @@ rhashtable_lookup_one.exit.i:                     ; preds = %.split.us.thread.i.
   %spec.select.i.i.i = or i1 %.not.i.i.i, %i.ec
   br i1 %spec.select.i.i.i, label %bb.w, label %rhashtable_insert_one.exit.thread.i
 
-bb.w:                                             ; preds = %rhashtable_lookup_one.exit.i, %rhashtable_lookup_one.exit.thread.i
-  %.not.i.i105.i = phi i1 [ %.not.i.i100.i, %rhashtable_lookup_one.exit.thread.i ], [ %.not.i.i.i, %rhashtable_lookup_one.exit.i ]
-  %.2.i103.i = phi ptr [ %.2.i.ph.i, %rhashtable_lookup_one.exit.thread.i ], [ %i.eb, %rhashtable_lookup_one.exit.i ] ; 8 uses
+bb.w:                                             ; preds = %rhashtable_lookup_one.exit.thread.i, %rhashtable_lookup_one.exit.i
+  %.not.i.i105.i = phi i1 [ %.not.i70104, %rhashtable_lookup_one.exit.thread.i ], [ %.not.i.i.i, %rhashtable_lookup_one.exit.i ]
+  %.2.i103.i = phi ptr [ %.269.ph, %rhashtable_lookup_one.exit.thread.i ], [ %i.eb, %rhashtable_lookup_one.exit.i ] ; 8 uses
   %magicptr.i.i = ptrtoint ptr %.2.i103.i to i64
   switch i64 %magicptr.i.i, label %rhashtable_insert_one.exit.i [
     i64 -11, label %.thread.i71.i
@@ -406,7 +404,7 @@ bb.aa:                                            ; preds = %rht_grow_above_100.
   %i.en = trunc nuw i8 %i.em to i1
   br i1 %i.en, label %rht_grow_above_100.exit.thread.i.i, label %rhashtable_insert_one.exit.thread.i
 
-rht_grow_above_100.exit.thread.i.i:               ; preds = %bb.aa, %rht_grow_above_100.exit.i.i, %bb.z
+rht_grow_above_100.exit.thread.i.i:               ; preds = %bb.z, %bb.aa, %rht_grow_above_100.exit.i.i
   %i.eo = load ptr, ptr %.054.i, align 8
   %i.ep = ptrtoint ptr %i.eo to i64
   %i.eq = and i64 %i.ep, -2                       ; 2 uses
@@ -427,7 +425,7 @@ bb.ac:                                            ; preds = %bb.ab, %rht_grow_ab
   store volatile ptr %i.k, ptr %.054.i, align 8
   br label %rhashtable_insert_one.exit.i
 
-rhashtable_insert_one.exit.i:                     ; preds = %bb.ac, %.thread.i71.i, %bb.w
+rhashtable_insert_one.exit.i:                     ; preds = %bb.ac, %bb.w, %.thread.i71.i
   %.0.i.i = phi ptr [ %spec.select.i72.i, %.thread.i71.i ], [ null, %bb.ac ], [ %.2.i103.i, %bb.w ] ; 2 uses
   %.not58.i = icmp ne ptr %.0.i.i, null
   %spec.select.not.i = select i1 %.not.i.i105.i, i1 true, i1 %.not58.i
@@ -437,7 +435,7 @@ bb.ad:                                            ; preds = %rhashtable_insert_o
   call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.m, ptr elementtype(i32) %i.m) #16, !srcloc !51
   br label %rhashtable_insert_one.exit.thread.i
 
-rhashtable_insert_one.exit.thread.i:              ; preds = %bb.ad, %rhashtable_insert_one.exit.i, %bb.aa, %bb.y, %bb.x, %rhashtable_lookup_one.exit.i
+rhashtable_insert_one.exit.thread.i:              ; preds = %bb.y, %bb.aa, %bb.x, %rhashtable_lookup_one.exit.i, %bb.ad, %rhashtable_insert_one.exit.i
   %spec.select.not150.i = phi i1 [ true, %rhashtable_insert_one.exit.i ], [ false, %bb.ad ], [ true, %rhashtable_lookup_one.exit.i ], [ true, %bb.x ], [ true, %bb.aa ], [ true, %bb.y ]
   %.0.i149.i = phi ptr [ %.0.i.i, %rhashtable_insert_one.exit.i ], [ null, %bb.ad ], [ inttoptr (i64 -17 to ptr), %rhashtable_lookup_one.exit.i ], [ %i.ed, %bb.x ], [ inttoptr (i64 -11 to ptr), %bb.aa ], [ inttoptr (i64 -7 to ptr), %bb.y ] ; 3 uses
   %.2.i102148.i = phi ptr [ %.2.i103.i, %rhashtable_insert_one.exit.i ], [ %.2.i103.i, %bb.ad ], [ %i.eb, %rhashtable_lookup_one.exit.i ], [ %.2.i103.i, %bb.x ], [ %.2.i103.i, %bb.aa ], [ %.2.i103.i, %bb.y ]
@@ -467,7 +465,7 @@ bb.af:                                            ; preds = %bit_spin_unlock.exi
   call void asm sideeffect "sti", "~{memory},~{dirflag},~{fpsr},~{flags}"() #16, !srcloc !37
   br label %rht_unlock.exit.i
 
-rht_unlock.exit.i:                                ; preds = %bb.af, %bit_spin_unlock.exit.i.i
+rht_unlock.exit.i:                                ; preds = %bit_spin_unlock.exit.i.i, %bb.af
   br i1 %spec.select.not150.i, label %rht_grow_above_75.exit.thread.i, label %bb.ag
 
 bb.ag:                                            ; preds = %rht_unlock.exit.i
@@ -496,7 +494,7 @@ rht_grow_above_75.exit.thread.i:                  ; preds = %rht_unlock.exit.i, 
   %spec.select.i.i = or i1 %.not.i.i, %i.fj
   br i1 %spec.select.i.i, label %rht_grow_above_75.exit.thread.thread.i, label %bb.c, !llvm.loop !46
 
-rht_grow_above_75.exit.thread.thread.i:           ; preds = %rht_grow_above_75.exit.thread.i, %bb.ah, %rht_grow_above_75.exit.i, %bb.ag
+rht_grow_above_75.exit.thread.thread.i:           ; preds = %rht_grow_above_75.exit.thread.i, %bb.ag, %rht_grow_above_75.exit.i, %bb.ah
   %.156155.i = phi ptr [ %spec.select108.i, %bb.ag ], [ %spec.select108.i, %bb.ah ], [ %spec.select108.i, %rht_grow_above_75.exit.i ], [ %.156.i, %rht_grow_above_75.exit.thread.i ] ; 2 uses
   %i.fk = icmp eq ptr %.156155.i, inttoptr (i64 -11 to ptr)
   br i1 %i.fk, label %bb.ai, label %rhashtable_try_insert.exit.thread
@@ -520,7 +518,7 @@ bb.aj:                                            ; preds = %rht_grow_above_75.e
   %i.ft = shl i32 %i.fm, 1
   br label %bb.ak
 
-rht_grow_above_75.exit.thread.i.i:                ; preds = %rht_grow_above_75.exit.i.i, %bb.ai
+rht_grow_above_75.exit.thread.i.i:                ; preds = %bb.ai, %rht_grow_above_75.exit.i.i
   %.not.i74.i = icmp eq ptr %i.fl, %.0.i
   br i1 %.not.i74.i, label %bb.ak, label %.thread.i75.i
 
@@ -563,7 +561,7 @@ nested_bucket_table_free.exit.i.i.i:              ; preds = %bb.ao
   call void @kfree(ptr noundef %.val.i.i.i.i) #14
   br label %bucket_table_free_atomic.exit.i.i
 
-bucket_table_free_atomic.exit.i.i:                ; preds = %nested_bucket_table_free.exit.i.i.i, %bb.am
+bucket_table_free_atomic.exit.i.i:                ; preds = %bb.am, %nested_bucket_table_free.exit.i.i.i
   call void @kvfree_atomic(ptr noundef nonnull %i.fv) #14
   br label %rhashtable_try_insert.exit
 
@@ -590,7 +588,7 @@ rhashtable_try_insert.exit.thread59:              ; preds = %.thread.i75.i, %bb.
   %i.gl = inttoptr i64 %.ph to ptr
   br label %rhashtable_try_insert.exit.thread
 
-rhashtable_try_insert.exit:                       ; preds = %bucket_table_free_atomic.exit.i.i, %bb.ap, %bb.aq, %.thread.i75.i
+rhashtable_try_insert.exit:                       ; preds = %bb.ap, %bb.aq, %bucket_table_free_atomic.exit.i.i, %.thread.i75.i
   call void @__rcu_read_unlock() #14
   br label %bb.b
 
@@ -661,7 +659,7 @@ bb.e:                                             ; preds = %rht_key_get_hash.ex
   %i.t = getelementptr [8 x i8], ptr %i.r, i64 %i.s
   br label %rht_bucket.exit.i
 
-rht_bucket.exit.i:                                ; preds = %bb.e, %bb.d
+rht_bucket.exit.i:                                ; preds = %bb.d, %bb.e
   %i.u = phi ptr [ %i.q, %bb.d ], [ %i.t, %bb.e ] ; 2 uses
   %i.v = load volatile ptr, ptr %i.u, align 8
   %i.w = ptrtoint ptr %i.v to i64
@@ -756,7 +754,7 @@ bb.k:                                             ; preds = %rht_bucket.exit51.i
   %i.bi = icmp samesign ult i64 %indvars.iv.next.i, %i.bh
   br i1 %i.bi, label %bb.l, label %__rhashtable_next_in_table.exit.thread, !llvm.loop !54
 
-bb.l:                                             ; preds = %bb.k, %.lr.ph71.i
+bb.l:                                             ; preds = %.lr.ph71.i, %bb.k
   %indvars.iv.i = phi i64 [ %i.bf, %.lr.ph71.i ], [ %indvars.iv.next.i, %bb.k ] ; 4 uses
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #16, !srcloc !57
   %i.bj = load i32, ptr %i.bd, align 4            ; 4 uses
@@ -810,7 +808,7 @@ bb.n:                                             ; preds = %bb.l
   %i.ch = getelementptr [8 x i8], ptr %i.be, i64 %indvars.iv.i
   br label %rht_bucket.exit51.i
 
-rht_bucket.exit51.i:                              ; preds = %bb.n, %rht_bucket_nested.exit
+rht_bucket.exit51.i:                              ; preds = %rht_bucket_nested.exit, %bb.n
   %i.ci = phi ptr [ %.rht_bucket_nested.rhnull.i, %rht_bucket_nested.exit ], [ %i.ch, %bb.n ] ; 2 uses
   %i.cj = load volatile ptr, ptr %i.ci, align 8
   %i.ck = ptrtoint ptr %i.cj to i64
@@ -1213,7 +1211,7 @@ bb.d:                                             ; preds = %bb.c
   %i.p = zext nneg i32 %..i.i to i64
   br label %kmalloc_type.exit.i
 
-kmalloc_type.exit.i:                              ; preds = %bb.d, %bb.c
+kmalloc_type.exit.i:                              ; preds = %bb.c, %bb.d
   %.0.i.i = phi i64 [ 0, %bb.c ], [ %i.p, %bb.d ]
   %i.q = getelementptr [112 x i8], ptr @kmalloc_caches, i64 %.0.i.i
   %i.r = getelementptr i8, ptr %i.q, i64 8
@@ -1249,7 +1247,7 @@ bb.h:                                             ; preds = %nested_table_alloc.
   tail call void @kfree(ptr noundef nonnull %i.t) #14
   br label %nested_bucket_table_alloc.exit.thread
 
-nested_table_alloc.exit.thread.i:                 ; preds = %nested_table_alloc.exit.i, %bb.e
+nested_table_alloc.exit.thread.i:                 ; preds = %bb.e, %nested_table_alloc.exit.i
   %i.ab = tail call i32 asm "bsrq $1,${0:q}", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 1024, 0) %0, i32 -1) #17, !srcloc !40
   %i.ac = add i32 %i.ab, -1
   %i.ad = urem i32 %i.ac, 9
@@ -1424,7 +1422,7 @@ rhashtable_shrink.exit.thread:                    ; preds = %bb.g, %bb.f, %rht_s
   %i.ay = getelementptr i8, ptr %0, i64 -56
   br label %bb.j
 
-bb.j:                                             ; preds = %rhashtable_rehash_chain.exit.thread.i, %.lr.ph.i
+bb.j:                                             ; preds = %.lr.ph.i, %rhashtable_rehash_chain.exit.thread.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %rhashtable_rehash_chain.exit.thread.i ] ; 3 uses
   %i.az = load ptr, ptr %i.a, align 8             ; 3 uses
   %i.ba = getelementptr i8, ptr %i.az, i64 4
@@ -1442,7 +1440,7 @@ bb.l:                                             ; preds = %bb.j
   %i.bf = getelementptr [8 x i8], ptr %i.be, i64 %indvars.iv.i
   br label %rht_bucket_var.exit.i.i
 
-rht_bucket_var.exit.i.i:                          ; preds = %bb.l, %bb.k
+rht_bucket_var.exit.i.i:                          ; preds = %bb.k, %bb.l
   %i.bg = phi ptr [ %i.bd, %bb.k ], [ %i.bf, %bb.l ] ; 11 uses
   %.not.i.i.a = icmp eq ptr %i.bg, null
   br i1 %.not.i.i.a, label %rhashtable_rehash_chain.exit.thread.i, label %bb.m
@@ -1561,7 +1559,7 @@ bb.s:                                             ; preds = %.thread.i.i.i
   %i.cx = tail call i32 %.sroa.6.sroa.4.0.copyload.i.i.i.i(ptr noundef %i.cv, i32 noundef %i.cw, i32 noundef %i.ct) #14, !inline_history !79
   br label %head_hashfn.exit.i.i.i
 
-head_hashfn.exit.i.i.i:                           ; preds = %bb.s, %bb.r
+head_hashfn.exit.i.i.i:                           ; preds = %bb.r, %bb.s
   %.sink29.i.i.i.i = phi i32 [ %i.cr, %bb.r ], [ %i.cx, %bb.s ]
   %.val7.i.i.i.i = load i32, ptr %.0.i.i.i.i35, align 64
   %i.cy = add i32 %.val7.i.i.i.i, -1
@@ -1636,7 +1634,7 @@ bb.v:                                             ; preds = %rht_lock_nested.exi
   tail call void @llvm.write_register.i64(metadata !5, i64 %i.ec)
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %rht_lock_nested.exit.i.i.i
+bb.w:                                             ; preds = %rht_lock_nested.exit.i.i.i, %bb.v
   %i.ed = and i64 %i.dd, 512
   %.not.i5.not.i.i.i.i = icmp eq i64 %i.ed, 0
   br i1 %.not.i5.not.i.i.i.i, label %rht_assign_unlock.exit.i.i.i, label %bb.x
@@ -1677,7 +1675,7 @@ bb.ab:                                            ; preds = %bb.aa
   tail call void @llvm.write_register.i64(metadata !5, i64 %i.ei)
   br label %bit_spin_unlock.exit.i.i.i
 
-bit_spin_unlock.exit.i.i.i:                       ; preds = %bb.ab, %bb.aa
+bit_spin_unlock.exit.i.i.i:                       ; preds = %bb.aa, %bb.ab
   %i.ej = and i64 %i.bh, 512
   %.not.i1.not.i.i.i = icmp eq i64 %i.ej, 0
   br i1 %.not.i1.not.i.i.i, label %rhashtable_rehash_chain.exit.i, label %bb.ac
@@ -1689,7 +1687,7 @@ bb.ac:                                            ; preds = %bit_spin_unlock.exi
 rhashtable_rehash_chain.exit.i:                   ; preds = %bb.ac, %bit_spin_unlock.exit.i.i.i
   br i1 %.not.i17.i.i, label %rhashtable_rehash_chain.exit.thread.i, label %.sink.split
 
-rhashtable_rehash_chain.exit.thread.i:            ; preds = %rhashtable_rehash_chain.exit.i, %rht_bucket_var.exit.i.i
+rhashtable_rehash_chain.exit.thread.i:            ; preds = %rht_bucket_var.exit.i.i, %rhashtable_rehash_chain.exit.i
   %i.ek = tail call i32 @__SCT__cond_resched() #14 ; 0 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.el = load i32, ptr %i.at, align 64
@@ -1724,7 +1722,7 @@ rhashtable_rehash_chain.exit.thread.i:            ; preds = %rhashtable_rehash_c
   %.not34.i = icmp eq ptr %i.et, null
   br label %rhashtable_rehash_table.exit
 
-rhashtable_rehash_table.exit:                     ; preds = %rhashtable_shrink.exit.thread, %._crit_edge46.i
+rhashtable_rehash_table.exit:                     ; preds = %._crit_edge46.i, %rhashtable_shrink.exit.thread
   %.0.i36 = phi i1 [ true, %rhashtable_shrink.exit.thread ], [ %.not34.i, %._crit_edge46.i ]
   %.not29 = icmp eq i32 %.038, 0
   %i.eu = select i1 %.not29, i1 %.0.i36, i1 false
@@ -1945,7 +1943,7 @@ bb.h:                                             ; preds = %.loopexit
   %.val.i.i = load ptr, ptr %i.bz, align 64       ; 2 uses
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.i, %bb.h
+bb.i:                                             ; preds = %bb.h, %bb.i
   %.010.i.i = phi i32 [ 0, %bb.h ], [ %i.cc, %bb.i ] ; 2 uses
   %i.ca = zext i32 %.010.i.i to i64
   %i.cb = getelementptr [8 x i8], ptr %.val.i.i, i64 %i.ca
@@ -2325,7 +2323,7 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge
   %i.bl = tail call noundef i32 @llvm.fshl.i32(i32 %i.bj, i32 %i.bj, i32 14)
   %i.bm = sub i32 %i.bk, %i.bl                    ; 3 uses
   %i.bn = xor i32 %i.bm, %i.bg
-  %i.bo = tail call noundef i32 @llvm.fshl.i32(i32 %i.bm, i32 %i.bm, i32 24)
+  %i.bo = tail call noundef i32 @llvm.fshl.i32(i32 %i.bm, i32 %i.bm, i32 range(i32 4, 26) 24)
   %i.bp = sub i32 %i.bn, %i.bo
   br label %bb.e
 

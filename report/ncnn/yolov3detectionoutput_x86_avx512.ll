@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %_ZSt8_DestroyIPSt6v
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.v ] ; 2 uses
   %i.bn = load ptr, ptr %5, align 8, !tbaa !36
   %i.bo = getelementptr inbounds nuw [24 x i8], ptr %i.bn, i64 %indvars.iv ; 2 uses
-  %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !59 ; 6 uses
+  %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !59 ; 5 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !59 ; 2 uses
   %i.bs = ptrtoint ptr %i.bm to i64               ; 2 uses
@@ -240,9 +240,9 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %i.bm, ptr noundef nonnull align 4 dereferenceable(28) %i.bp, i64 28, i1 false), !tbaa.struct !67
   br label %_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN4ncnn21Yolov3DetectionOutput8BBoxRectESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.i
 
-_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN4ncnn21Yolov3DetectionOutput8BBoxRectESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.i: ; preds = %bb.j, %bb.i, %bb.h
-  %i.ce = phi ptr [ %i.bm, %bb.j ], [ %i.bm, %bb.i ], [ %.pre187, %bb.h ]
-  %i.cf = phi ptr [ %i.bl, %bb.j ], [ %i.bl, %bb.i ], [ %.pre185, %bb.h ]
+_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKN4ncnn21Yolov3DetectionOutput8BBoxRectESt6vectorIS4_SaIS4_EEEEPS4_S4_ET0_T_SD_SC_RSaIT1_E.exit.i: ; preds = %bb.h, %bb.i, %bb.j
+  %i.ce = phi ptr [ %.pre187, %bb.h ], [ %i.bm, %bb.i ], [ %i.bm, %bb.j ]
+  %i.cf = phi ptr [ %.pre185, %bb.h ], [ %i.bl, %bb.i ], [ %i.bl, %bb.j ]
   %i.cg = getelementptr inbounds nuw i8, ptr %i.ce, i64 %i.bx ; 2 uses
   store ptr %i.cg, ptr %i.q, align 8, !tbaa !50
   br label %bb.v
@@ -292,23 +292,19 @@ bb.p:                                             ; preds = %bb.o
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n
-  %i.ct = getelementptr inbounds i8, ptr %i.cq, i64 %i.bu ; 3 uses
+  %i.ct = getelementptr inbounds i8, ptr %i.cq, i64 %i.bu ; 2 uses
   %i.cu = icmp sgt i64 %i.bx, 28
-  br i1 %i.cu, label %7, label %bb.r, !prof !66
-
-7:                                                ; preds = %bb.q
-  call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.ct, ptr align 4 %i.bp, i64 %i.bx, i1 false)
-  br label %bb.t
+  br i1 %i.cu, label %bb.s, label %bb.r, !prof !66
 
 bb.r:                                             ; preds = %bb.q
   %i.cv = icmp eq i64 %i.bx, 28
   br i1 %i.cv, label %bb.s, label %bb.t
 
-bb.s:                                             ; preds = %bb.r
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %i.ct, ptr noundef nonnull align 4 dereferenceable(28) %i.bp, i64 28, i1 false), !tbaa.struct !67
+bb.s:                                             ; preds = %bb.r, %bb.q
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.ct, ptr noundef nonnull align 4 dereferenceable(1) %i.bp, i64 %i.bx, i1 false)
   br label %bb.t
 
-bb.t:                                             ; preds = %bb.s, %bb.r, %7
+bb.t:                                             ; preds = %bb.s, %bb.r
   %i.cw = getelementptr inbounds i8, ptr %i.ct, i64 %i.bx ; 2 uses
   %.not.i55.i = icmp eq ptr %i.bl, null
   br i1 %.not.i55.i, label %_ZNSt12_Vector_baseIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EE13_M_deallocateEPS2_m.exit.i, label %bb.u
@@ -320,7 +316,7 @@ bb.u:                                             ; preds = %bb.t
   call void @_ZdlPvm(ptr noundef nonnull %i.bl, i64 noundef %i.cz) #19
   br label %_ZNSt12_Vector_baseIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EE13_M_deallocateEPS2_m.exit.i
 
-_ZNSt12_Vector_baseIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EE13_M_deallocateEPS2_m.exit.i: ; preds = %bb.u, %bb.t
+_ZNSt12_Vector_baseIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EE13_M_deallocateEPS2_m.exit.i: ; preds = %bb.t, %bb.u
   store ptr %i.cq, ptr %4, align 8, !tbaa !47
   store ptr %i.cw, ptr %i.q, align 8, !tbaa !50
   %i.da = getelementptr inbounds nuw [28 x i8], ptr %i.cq, i64 %i.cn
@@ -678,7 +674,7 @@ bb.ao:                                            ; preds = %_ZNSt6vectorIN4ncnn
   call void @_ZdlPvm(ptr noundef nonnull %i.hl, i64 noundef %i.hq) #19
   br label %_ZNSt6vectorImSaImEED2Ev.exit99
 
-_ZNSt6vectorImSaImEED2Ev.exit99:                  ; preds = %_ZNSt6vectorIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EED2Ev.exit, %bb.ao
+_ZNSt6vectorImSaImEED2Ev.exit99:                  ; preds = %bb.ao, %_ZNSt6vectorIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EED2Ev.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #6
   br label %bb.ar
 
@@ -716,7 +712,7 @@ bb.as:                                            ; preds = %bb.ar
   call void @_ZdlPvm(ptr noundef nonnull %i.hx, i64 noundef %i.ic) #19
   br label %_ZNSt6vectorIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EED2Ev.exit103
 
-_ZNSt6vectorIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EED2Ev.exit103: ; preds = %bb.ar, %bb.as
+_ZNSt6vectorIN4ncnn21Yolov3DetectionOutput8BBoxRectESaIS2_EED2Ev.exit103: ; preds = %bb.as, %bb.ar
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #6
   resume { ptr, i32 } %.pn73.pn.pn
 }

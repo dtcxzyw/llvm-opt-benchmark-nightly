@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.e
   br label %_RNvNtNtCshzWfHUSfYae_4core4char7methods15encode_utf8_raw.exit
 
 _RNvNtNtCshzWfHUSfYae_4core4char7methods15encode_utf8_raw.exit: ; preds = %bb.c, %bb.d, %bb.f, %bb.g
-  %.sroa.0.05.i = phi i64 [ 1, %bb.c ], [ 2, %bb.d ], [ 3, %bb.f ], [ 4, %bb.g ]
+  %.sroa.0.05.i = phi i64 [ 4, %bb.g ], [ 2, %bb.d ], [ 3, %bb.f ], [ 1, %bb.c ]
   %i.ae = call noundef zeroext i1 @_RNvMNtCshzWfHUSfYae_4core5sliceSh11starts_withCsluekWoTk8SK_11proc_macro2(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.b, i64 noundef %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef %.sroa.0.05.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret i1 %i.ae
@@ -425,7 +425,7 @@ bb.i:                                             ; preds = %_RNCINvNvNtNtNtNtCs
   %i.cc = xor i64 %.sroa.0.05.i.i, 7
   br label %._crit_edge.i.i.i
 
-._crit_edge.i.i.i:                                ; preds = %bb.i, %.thread.i.i.i
+._crit_edge.i.i.i:                                ; preds = %.thread.i.i.i, %bb.i
   %i.cd = phi i64 [ 1, %.thread.i.i.i ], [ %i.bj, %bb.i ]
   %.sroa.0.05.i2.i = phi i64 [ 5, %.thread.i.i.i ], [ %i.cc, %bb.i ] ; 2 uses
   %i.ce = phi i8 [ %i.as, %.thread.i.i.i ], [ %.lcssa113, %bb.i ]
@@ -828,7 +828,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al
   %i.jw = icmp ult i64 %i.jv, %i.fi
   br i1 %i.jw, label %.lr.ph.split.us.i.i.i.i, label %_RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i
 
-_RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i: ; preds = %bb.ac, %.preheader36.i.i.i.i.preheader, %.preheader36.i.i.i.i, %bb.an, %bb.ak, %.preheader.i10.us.us.i.i.i.preheader, %.preheader.i10.us.us.i.i.i, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit12.i.i.i.i.i, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit14.i.i.i.i.i, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit16.i.i.i.i.i, %bb.y, %.preheader.i10.i.i.i, %bb.ah, %bb.z, %bb.x, %bb.p, %bb.m, %.preheader.i.i.i
+_RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i: ; preds = %bb.ac, %.preheader36.i.i.i.i.preheader, %.preheader36.i.i.i.i, %bb.an, %bb.ak, %.preheader.i10.us.us.i.i.i.preheader, %.preheader.i10.us.us.i.i.i, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit12.i.i.i.i.i, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit14.i.i.i.i.i, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit16.i.i.i.i.i, %bb.y, %bb.m, %.preheader.i10.i.i.i, %bb.ah, %bb.z, %bb.x, %bb.p, %.preheader.i.i.i
   %storemerge.i.sink.i.i.i = phi i8 [ 0, %bb.ah ], [ 0, %bb.z ], [ 1, %bb.p ], [ 0, %bb.ak ], [ 0, %.preheader.i.i.i ], [ 1, %bb.x ], [ 1, %.preheader.i10.i.i.i ], [ %.promoted52.i.i.i, %bb.m ], [ 0, %bb.an ], [ 1, %.preheader.i10.us.us.i.i.i ], [ 1, %.preheader36.i.i.i.i ], [ 1, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit12.i.i.i.i.i ], [ 1, %bb.y ], [ 1, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit16.i.i.i.i.i ], [ 1, %_RNvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsluekWoTk8SK_11proc_macro2.exit14.i.i.i.i.i ], [ 1, %.preheader.i10.us.us.i.i.i.preheader ], [ 0, %bb.ac ], [ 1, %.preheader36.i.i.i.i.preheader ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !284
   br label %_RNvXs2_NtNtCshzWfHUSfYae_4core3str7patterncNtB5_7Pattern15is_contained_in.exit
@@ -841,7 +841,7 @@ _RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10nex
   %i.ka = icmp eq i64 %i.jz, 1
   br i1 %i.ka, label %.thread66, label %bb.ao
 
-_RNvXs2_NtNtCshzWfHUSfYae_4core3str7patterncNtB5_7Pattern15is_contained_in.exit: ; preds = %_RNvNtNtCshzWfHUSfYae_4core3str7pattern13simd_contains.exit.i.i, %_RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i
+_RNvXs2_NtNtCshzWfHUSfYae_4core3str7patterncNtB5_7Pattern15is_contained_in.exit: ; preds = %_RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i, %_RNvNtNtCshzWfHUSfYae_4core3str7pattern13simd_contains.exit.i.i
   %.sroa.0.0.i.i = phi i8 [ %storemerge.i.sink.i.i.i, %_RNvXsv_NtNtCshzWfHUSfYae_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i ], [ %.sroa.014.5.i.i.i, %_RNvNtNtCshzWfHUSfYae_4core3str7pattern13simd_contains.exit.i.i ]
   %i.kb = trunc nuw i8 %.sroa.0.0.i.i to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
@@ -1244,21 +1244,19 @@ _RNvNtNtNtCshzWfHUSfYae_4core7unicode12unicode_data11white_space6lookup.exit.i.i
 
 _RNvNtCsluekWoTk8SK_11proc_macro25parse13is_whitespace.exit.i: ; preds = %_RNvNtNtNtCshzWfHUSfYae_4core7unicode12unicode_data11white_space6lookup.exit.i.i
   %i.ga = icmp eq i32 %.sroa.4.0.i.ph.i, 8207
-  br i1 %i.ga, label %.thread54.thread.i, label %.loopexit215
+  br i1 %i.ga, label %.thread54.i, label %.loopexit215
 
 bb.ak:                                            ; preds = %_RNvNtNtNtCshzWfHUSfYae_4core7unicode12unicode_data11white_space6lookup.exit.i.i
   %i.gb = icmp samesign ult i32 %.sroa.4.0.i.ph.i, 2048
   br i1 %i.gb, label %.thread53.i, label %.thread54.i
 
-.thread54.i:                                      ; preds = %bb.ak
+.thread54.i:                                      ; preds = %bb.ak, %_RNvNtCsluekWoTk8SK_11proc_macro25parse13is_whitespace.exit.i
   %i.gc = icmp samesign ult i32 %.sroa.4.0.i.ph.i, 65536
-  br i1 %i.gc, label %.thread54.thread.i, label %.thread53.i
-
-.thread54.thread.i:                               ; preds = %.thread54.i, %_RNvNtCsluekWoTk8SK_11proc_macro25parse13is_whitespace.exit.i
+  %..i = select i1 %i.gc, i64 3, i64 4
   br label %.thread53.i
 
-.thread53.i:                                      ; preds = %bb.ad, %.thread54.thread.i, %.thread54.i, %bb.ak
-  %.sroa.02.0.i = phi i64 [ 2, %bb.ak ], [ 3, %.thread54.thread.i ], [ 4, %.thread54.i ], [ 1, %bb.ad ] ; 7 uses
+.thread53.i:                                      ; preds = %bb.ad, %.thread54.i, %bb.ak
+  %.sroa.02.0.i = phi i64 [ 2, %bb.ak ], [ %..i, %.thread54.i ], [ 1, %bb.ad ] ; 7 uses
   %.not.i.i11.i = icmp ult i64 %.sroa.02.0.i, %.sroa.21.067.i
   br i1 %.not.i.i11.i, label %bb.al, label %.split3.i.i12.i
 

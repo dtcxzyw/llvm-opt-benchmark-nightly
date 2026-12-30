@@ -205,7 +205,7 @@ _ZN4pbrt3RGBixEi.exit19:                          ; preds = %bb.d, %bb.e, %bb.f
   %.val.val.i = load ptr, ptr %0, align 8, !tbaa !24 ; 2 uses
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.g, %_ZN4pbrt3RGBixEi.exit19
+bb.g:                                             ; preds = %_ZN4pbrt3RGBixEi.exit19, %bb.g
   %.02.i = phi i64 [ 1, %_ZN4pbrt3RGBixEi.exit19 ], [ %i.v, %bb.g ] ; 2 uses
   %.0151.i = phi i64 [ 62, %_ZN4pbrt3RGBixEi.exit19 ], [ %i.x, %bb.g ] ; 2 uses
   %i.n = lshr i64 %.0151.i, 1                     ; 3 uses
@@ -608,8 +608,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.d = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %index
   %wide.load = load <8 x float>, ptr %i.d, align 4, !tbaa !26, !alias.scope !91 ; 6 uses
   %i.e = fcmp ugt <8 x float> %wide.load, zeroinitializer
-  %5 = fcmp ult <8 x float> %wide.load, splat (float 1.000000e+00) ; 2 uses
-  %6 = and <8 x i1> %i.e, %5
+  %5 = fcmp oge <8 x float> %wide.load, splat (float 1.000000e+00)
   %i.f = fcmp ugt <8 x float> %wide.load, splat (float 3.130800e-03)
   %i.g = fcmp ogt <8 x float> %wide.load, zeroinitializer
   %i.h = select <8 x i1> %i.g, <8 x float> %wide.load, <8 x float> zeroinitializer
@@ -635,9 +634,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.aa = select <8 x i1> %i.z, <8 x float> splat (float 2.550000e+02), <8 x float> %i.x
   %i.ab = select <8 x i1> %i.y, <8 x float> zeroinitializer, <8 x float> %i.aa
   %i.ac = fptoui <8 x float> %i.ab to <8 x i8>
-  %7 = xor <8 x i1> %5, splat (i1 true)
-  %predphi10 = sext <8 x i1> %7 to <8 x i8>
-  %predphi11.a = select <8 x i1> %6, <8 x i8> %i.ac, <8 x i8> %predphi10
+  %predphi11 = select <8 x i1> %i.e, <8 x i8> %i.ac, <8 x i8> zeroinitializer
+  %predphi11.a = select <8 x i1> %5, <8 x i8> splat (i8 -1), <8 x i8> %predphi11
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 %index
   store <8 x i8> %predphi11.a, ptr %i.ad, align 1, !tbaa !20, !alias.scope !92, !noalias !91
   %index.next = add nuw i64 %index, 8             ; 2 uses
@@ -700,7 +698,7 @@ _ZN4pbrt12LinearToSRGBEf.exit.i:                  ; preds = %bb.d, %bb.c
   %i.bc = fptoui float %.0.i.i to i8
   br label %_ZN4pbrt13LinearToSRGB8Eff.exit
 
-_ZN4pbrt13LinearToSRGB8Eff.exit:                  ; preds = %.lr.ph, %bb.b, %_ZN4pbrt12LinearToSRGBEf.exit.i
+_ZN4pbrt13LinearToSRGB8Eff.exit:                  ; preds = %_ZN4pbrt12LinearToSRGBEf.exit.i, %.lr.ph, %bb.b
   %.0.i = phi i8 [ %i.bc, %_ZN4pbrt12LinearToSRGBEf.exit.i ], [ 0, %.lr.ph ], [ -1, %bb.b ]
   %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 %.06
   store i8 %.0.i, ptr %i.bd, align 1, !tbaa !20
@@ -842,7 +840,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = fdiv float %i.e, %i.i
   br label %_ZN4pbrt12SRGBToLinearEf.exit
 
-_ZN4pbrt12SRGBToLinearEf.exit:                    ; preds = %bb.a, %bb.b
+_ZN4pbrt12SRGBToLinearEf.exit:                    ; preds = %bb.b, %bb.a
   %.sink.i = phi float [ %i.j, %bb.b ], [ f0x3D9E8391, %bb.a ]
   %i.k = fmul float %1, %.sink.i
   ret float %i.k
@@ -1152,7 +1150,7 @@ bb.q:                                             ; preds = %select.unfold, %bb.
           cleanup
   br label %.body
 
-.body:                                            ; preds = %bb.w, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit10.i, %bb.q
+.body:                                            ; preds = %bb.w, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit10.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i, %bb.q
   %eh.lpad-body = phi { ptr, i32 } [ %i.bo, %bb.q ], [ %i.fm, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit10.i ], [ %i.fc, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %i.fc, %bb.w ]
   %i.bp = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) @_ZZN4pbrt13ColorEncoding3GetERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN4pstd3pmr21polymorphic_allocatorISt4byteEEE5mutex) #28 ; 0 uses
   br label %bb.ab
@@ -1555,7 +1553,7 @@ bb.a:
   %i.d = load float, ptr %1, align 4, !tbaa !26   ; 2 uses
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.b, %.lr.ph.i.i.i
+bb.b:                                             ; preds = %.lr.ph.i.i.i, %bb.b
   %.012.i.i.i = phi ptr [ %i.b, %.lr.ph.i.i.i ], [ %.1.i.i.i, %bb.b ] ; 3 uses
   %.0811.i.i.i = phi ptr [ %i.c, %.lr.ph.i.i.i ], [ %.19.i.i.i, %bb.b ]
   %i.e = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
@@ -1627,7 +1625,7 @@ bb.g:                                             ; preds = %bb.d
   tail call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef 48) #27
   br label %_ZNSt8_Rb_treeIfSt4pairIKfN4pbrt13ColorEncodingEESt10_Select1stIS4_ESt4lessIfESaIS4_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESF_IJEEEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EDpOT_.exit
 
-_ZNSt8_Rb_treeIfSt4pairIKfN4pbrt13ColorEncodingEESt10_Select1stIS4_ESt4lessIfESaIS4_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESF_IJEEEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EDpOT_.exit: ; preds = %bb.g, %.thread.i, %bb.c
+_ZNSt8_Rb_treeIfSt4pairIKfN4pbrt13ColorEncodingEESt10_Select1stIS4_ESt4lessIfESaIS4_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESF_IJEEEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EDpOT_.exit: ; preds = %.thread.i, %bb.g, %bb.c
   %.sroa.09.0 = phi ptr [ %.19.i.i.i, %bb.c ], [ %i.l, %.thread.i ], [ %i.q, %bb.g ]
   %i.ac = getelementptr inbounds nuw i8, ptr %.sroa.09.0, i64 40
   ret ptr %i.ac
@@ -2030,7 +2028,7 @@ bb.s:                                             ; preds = %bb.q
 ._crit_edge.i38:                                  ; preds = %.lr.ph.i32
   br i1 %i.bg, label %._crit_edge.thread.i47, label %bb.u
 
-._crit_edge.thread.i47:                           ; preds = %._crit_edge.i38, %bb.s
+._crit_edge.thread.i47:                           ; preds = %bb.s, %._crit_edge.i38
   %.019.lcssa29.i48 = phi ptr [ %.02024.i33, %._crit_edge.i38 ], [ %i.a, %bb.s ] ; 4 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !41
