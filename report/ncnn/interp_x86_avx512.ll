@@ -205,15 +205,16 @@ bb.e:                                             ; preds = %.lr.ph
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph, %.noexc, %bb.c, %bb.d, %bb.e
+  %.sroa.12.0 = phi i64 [ 4, %bb.e ], [ 4, %.noexc ], [ 4, %bb.c ], [ 4, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.47162.0 = phi i64 [ %i.eh, %bb.e ], [ %i.ck, %.noexc ], [ %i.cy, %bb.c ], [ %i.dp, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.42.0 = phi i32 [ %i.ea, %bb.e ], [ 1, %.noexc ], [ 1, %bb.c ], [ %i.df, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.31.0 = phi <4 x i32> [ %.sroa.31.52.vec.insert, %bb.e ], [ %.sroa.31.52.vec.insert161, %.noexc ], [ %i.ct, %bb.c ], [ %i.dk, %bb.d ], [ zeroinitializer, %.lr.ph ]
-  %.sroa.13.0 = phi i64 [ 4, %bb.e ], [ 4, %.noexc ], [ 4, %bb.c ], [ 4, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.18.0 = phi i32 [ 1, %bb.e ], [ 1, %.noexc ], [ 1, %bb.c ], [ 1, %bb.d ], [ 0, %.lr.ph ]
   %i.ei = load ptr, ptr %4, align 8, !tbaa !24
-  %i.ej = getelementptr inbounds nuw [72 x i8], ptr %i.ei, i64 %.0101 ; 10 uses
+  %i.ej = getelementptr inbounds nuw [72 x i8], ptr %i.ei, i64 %.0101 ; 11 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ej, i64 8
   %.pre105 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !43 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.ej, i64 8
   %.not.i76 = icmp eq ptr %.pre105, null
   br i1 %.not.i76, label %_ZN4ncnn3MataSERKS0_.exit66, label %bb.g
 
@@ -250,8 +251,9 @@ _ZN4ncnn3MataSERKS0_.exit66:                      ; preds = %bb.k, %bb.j, %bb.i,
   %i.eu = getelementptr inbounds nuw i8, ptr %i.ej, i64 40
   %i.ev = getelementptr inbounds nuw i8, ptr %i.ej, i64 56
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ej, i64 64
-  store <2 x ptr> splat (ptr null), ptr %i.ej, align 8, !tbaa !50
-  store i64 %.sroa.13.0, ptr %i.es, align 8, !tbaa !33
+  store ptr null, ptr %i.ej, align 8, !tbaa !45
+  store ptr null, ptr %5, align 8, !tbaa !43
+  store i64 %.sroa.12.0, ptr %i.es, align 8, !tbaa !33
   store i32 %.sroa.18.0, ptr %i.et, align 8, !tbaa !34
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ej, i64 32
   store ptr null, ptr %i.ex, align 8, !tbaa !44
