@@ -199,9 +199,9 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store i32 %i.d, ptr %i.h, align 8, !tbaa !16
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 288 ; 5 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 284 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 288 ; 6 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 284 ; 8 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph104, %bb.v
@@ -306,52 +306,71 @@ bb.h:                                             ; preds = %bb.g
   br label %.critedge.thread
 
 bb.i:                                             ; preds = %bb.g
-  %i.bt = and i32 %spec.store.select, 2147483646
+  %i.bt = and i32 %spec.store.select, 2147483646  ; 2 uses
   %i.bu = icmp slt i32 %i.bh, 1
-  br i1 %i.bu, label %.critedge.thread, label %.lr.ph101.a
+  br i1 %i.bu, label %.critedge.thread, label %.lr.ph101
 
-.lr.ph101.a:                                      ; preds = %bb.i
-  %.promoted102.a = load i32, ptr %i.l, align 4, !tbaa !19
-  br label %bb.j
+.lr.ph101:                                        ; preds = %bb.i
+  %.promoted102 = load i32, ptr %i.l, align 4, !tbaa !19 ; 3 uses
+  %4 = sext i32 %.promoted102 to i64
+  %5 = getelementptr inbounds [8 x i8], ptr %i.k, i64 %4
+  %6 = load i32, ptr %5, align 4, !tbaa !29
+  %.not84131 = icmp eq i32 %6, %i.bt
+  br i1 %.not84131, label %.critedge, label %.lr.ph101.a
 
-bb.j:                                             ; preds = %.lr.ph101.a, %_ZL3popP10UScriptRun.exit
-  %4 = phi i32 [ %.promoted102.a, %.lr.ph101.a ], [ %spec.store.select.i, %_ZL3popP10UScriptRun.exit ] ; 2 uses
-  %5 = phi i32 [ %i.bh, %.lr.ph101.a ], [ %7, %_ZL3popP10UScriptRun.exit ] ; 3 uses
-  %i.bv = sext i32 %4 to i64                      ; 2 uses
+.lr.ph101.a:                                      ; preds = %.lr.ph101
+  %.promoted102.a = load i32, ptr %i.f, align 4, !tbaa !21
+  br label %bb.k
+
+bb.j:                                             ; preds = %_ZL3popP10UScriptRun.exit
+  %i.bv = sext i32 %i.cb to i64
   %i.bw = getelementptr inbounds [8 x i8], ptr %i.k, i64 %i.bv
   %i.bx = load i32, ptr %i.bw, align 4, !tbaa !29
   %.not84 = icmp eq i32 %i.bx, %i.bt
-  br i1 %.not84, label %.critedge, label %bb.k
+  br i1 %.not84, label %.critedge.loopexit, label %bb.k, !llvm.loop !22
 
-bb.k:                                             ; preds = %bb.j
-  %6 = load i32, ptr %i.f, align 4, !tbaa !21     ; 2 uses
-  %i.by = icmp sgt i32 %6, 0
+bb.k:                                             ; preds = %.lr.ph101.a, %bb.j
+  %7 = phi i32 [ %9, %bb.j ], [ %.promoted102.a, %.lr.ph101.a ] ; 3 uses
+  %8 = phi i32 [ %10, %bb.j ], [ %i.bh, %.lr.ph101.a ] ; 3 uses
+  %spec.store.select.i103132 = phi i32 [ %i.cb, %bb.j ], [ %.promoted102, %.lr.ph101.a ]
+  %i.by = icmp sgt i32 %7, 0
   br i1 %i.by, label %bb.l, label %_ZL3popP10UScriptRun.exit
 
 bb.l:                                             ; preds = %bb.k
-  %i.bz = add nsw i32 %6, -1
+  %i.bz = add nsw i32 %7, -1                      ; 2 uses
   store i32 %i.bz, ptr %i.f, align 4, !tbaa !21
   br label %_ZL3popP10UScriptRun.exit
 
 _ZL3popP10UScriptRun.exit:                        ; preds = %bb.k, %bb.l
-  %7 = add nsw i32 %5, -1                         ; 2 uses
-  store i32 %7, ptr %i.j, align 8, !tbaa !20
-  %i.ca = add nsw i32 %4, 31
-  %i.cb = srem i32 %i.ca, 32
-  %i.cc = icmp eq i32 %5, 1
-  %spec.store.select.i = select i1 %i.cc, i32 -1, i32 %i.cb ; 2 uses
-  store i32 %spec.store.select.i, ptr %i.l, align 4, !tbaa !19
-  %i.cd = icmp slt i32 %5, 2
-  br i1 %i.cd, label %.critedge.thread, label %bb.j, !llvm.loop !22
+  %9 = phi i32 [ %7, %bb.k ], [ %i.bz, %bb.l ]
+  %10 = add nsw i32 %8, -1                        ; 3 uses
+  %i.ca = add nsw i32 %spec.store.select.i103132, 31
+  %i.cb = srem i32 %i.ca, 32                      ; 3 uses
+  %i.cc = icmp eq i32 %8, 1
+  %spec.store.select.i = select i1 %i.cc, i32 -1, i32 %i.cb ; 3 uses
+  %i.cd = icmp slt i32 %8, 2
+  br i1 %i.cd, label %.critedge.thread.loopexit, label %bb.j, !llvm.loop !22
 
-.critedge:                                        ; preds = %bb.j
-  %i.ce = getelementptr [8 x i8], ptr %0, i64 %i.bv
+.critedge.loopexit:                               ; preds = %bb.j
+  store i32 %10, ptr %i.j, align 8, !tbaa !20
+  store i32 %spec.store.select.i, ptr %i.l, align 4, !tbaa !19
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge.loopexit, %.lr.ph101
+  %.lcssa125 = phi i32 [ %.promoted102, %.lr.ph101 ], [ %spec.store.select.i, %.critedge.loopexit ]
+  %11 = sext i32 %.lcssa125 to i64
+  %i.ce = getelementptr [8 x i8], ptr %0, i64 %11
   %i.cf = getelementptr i8, ptr %i.ce, i64 32
   %i.cg = load i32, ptr %i.cf, align 4, !tbaa !30
   br label %.critedge.thread
 
-.critedge.thread:                                 ; preds = %_ZL3popP10UScriptRun.exit, %bb.i, %.critedge, %bb.h, %bb.f
-  %.1 = phi i32 [ %i.af, %bb.h ], [ %i.af, %bb.f ], [ %i.cg, %.critedge ], [ %i.af, %bb.i ], [ %i.af, %_ZL3popP10UScriptRun.exit ] ; 8 uses
+.critedge.thread.loopexit:                        ; preds = %_ZL3popP10UScriptRun.exit
+  store i32 %10, ptr %i.j, align 8, !tbaa !20
+  store i32 %spec.store.select.i, ptr %i.l, align 4, !tbaa !19
+  br label %.critedge.thread
+
+.critedge.thread:                                 ; preds = %.critedge.thread.loopexit, %bb.i, %.critedge, %bb.h, %bb.f
+  %.1 = phi i32 [ %i.af, %bb.h ], [ %i.af, %bb.f ], [ %i.cg, %.critedge ], [ %i.af, %bb.i ], [ %i.af, %.critedge.thread.loopexit ] ; 8 uses
   %i.ch = load i32, ptr %i.g, align 8, !tbaa !18  ; 5 uses
   %i.ci = icmp slt i32 %i.ch, 2                   ; 2 uses
   %i.cj = icmp slt i32 %.1, 2

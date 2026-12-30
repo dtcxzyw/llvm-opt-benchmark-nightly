@@ -205,7 +205,7 @@ bb.co:                                            ; preds = %.thread228
 
 .preheader:                                       ; preds = %bb.co
   %i.hh = add nsw i32 %i.gm, -1
-  %i.hi = sext i32 %i.hh to i64                   ; 2 uses
+  %i.hi = sext i32 %i.hh to i64                   ; 3 uses
   %i.hj = and i32 %i.gk, 1
   %i.hk = icmp eq i32 %i.hj, 0                    ; 2 uses
   %i.hl = add nsw i32 %i.gk, -2
@@ -254,12 +254,12 @@ bb.cq:                                            ; preds = %bb.cp, %.preheader
   br i1 %.not218, label %._crit_edge269, label %.lr.ph268, !llvm.loop !65
 
 ._crit_edge269:                                   ; preds = %.lr.ph268, %bb.cq
-  %exitcond296.not.not = icmp eq i32 %i.gq, 0
-  br i1 %exitcond296.not.not, label %bb.cr, label %.loopexit239
+  %exitcond296.not.not = icmp eq i32 %i.gq, 0     ; 3 uses
+  br i1 %exitcond296.not.not, label %bb.cr, label %.loopexit239.loopexit
 
 bb.cr:                                            ; preds = %._crit_edge269
-  %.1186.1 = getelementptr inbounds [4 x i8], ptr %i.gw, i64 %i.hi ; 4 uses
-  %.1181.1 = getelementptr inbounds [4 x i8], ptr %i.gz, i64 %i.hi ; 3 uses
+  %.1186.1 = getelementptr inbounds [4 x i8], ptr %i.gw, i64 %i.hi ; 6 uses
+  %.1181.1 = getelementptr inbounds [4 x i8], ptr %i.gz, i64 %i.hi ; 5 uses
   %i.il = load float, ptr %.1186.1, align 4, !tbaa !36
   %i.im = call noundef float @llvm.fabs.f32(float %i.il)
   store float %i.im, ptr %.1181.1, align 4, !tbaa !36
@@ -274,7 +274,7 @@ bb.cs:                                            ; preds = %bb.cr
   br label %bb.ct
 
 bb.ct:                                            ; preds = %bb.cs, %bb.cr
-  br i1 %.not218265, label %.loopexit239, label %.lr.ph268.1
+  br i1 %.not218265, label %.loopexit239.loopexit, label %.lr.ph268.1
 
 .lr.ph268.1:                                      ; preds = %bb.ct, %.lr.ph268.1
   %indvars.iv293.1 = phi i64 [ %indvars.iv.next294.1, %.lr.ph268.1 ], [ 1, %bb.ct ] ; 4 uses
@@ -296,9 +296,21 @@ bb.ct:                                            ; preds = %bb.cs, %bb.cr
   store float %i.jc, ptr %i.je, align 4, !tbaa !36
   %indvars.iv.next294.1 = add nuw nsw i64 %indvars.iv293.1, 2 ; 2 uses
   %.not218.1 = icmp samesign ugt i64 %indvars.iv.next294.1, %i.hq
-  br i1 %.not218.1, label %.loopexit239, label %.lr.ph268.1, !llvm.loop !65
+  br i1 %.not218.1, label %.loopexit239.loopexit, label %.lr.ph268.1, !llvm.loop !65
 
-.loopexit239:                                     ; preds = %._crit_edge269, %.lr.ph268.1, %bb.ct, %bb.co
+.loopexit239.loopexit:                            ; preds = %bb.ct, %.lr.ph268.1, %._crit_edge269
+  %.1186.lcssa = phi ptr [ %i.gw, %._crit_edge269 ], [ %.1186.1, %.lr.ph268.1 ], [ %.1186.1, %bb.ct ]
+  %.1181.lcssa = phi ptr [ %i.gz, %._crit_edge269 ], [ %.1181.1, %.lr.ph268.1 ], [ %.1181.1, %bb.ct ]
+  %120 = sub nsw i64 0, %i.hi                     ; 2 uses
+  %121 = getelementptr inbounds [4 x i8], ptr %.1181.lcssa, i64 %120
+  %.2182 = select i1 %exitcond296.not.not, ptr %121, ptr %i.gz
+  %122 = getelementptr inbounds [4 x i8], ptr %.1186.lcssa, i64 %120
+  %.2187 = select i1 %exitcond296.not.not, ptr %122, ptr %i.gw
+  br label %.loopexit239
+
+.loopexit239:                                     ; preds = %.loopexit239.loopexit, %bb.co
+  %.3188 = phi ptr [ %i.gw, %bb.co ], [ %.2187, %.loopexit239.loopexit ] ; 3 uses
+  %.3183 = phi ptr [ %i.gz, %bb.co ], [ %.2182, %.loopexit239.loopexit ] ; 3 uses
   %.not217277 = icmp eq i32 %i.gk, 0
   br i1 %.not217277, label %.loopexit197, label %.lr.ph281
 
@@ -316,18 +328,18 @@ bb.ct:                                            ; preds = %bb.cs, %bb.cr
   %i.jo = shl nsw i64 %i.jn, 2
   %i.jp = and i64 %i.jo, -8                       ; 2 uses
   %i.jq = select i1 %i.go, i64 4, i64 0           ; 4 uses
-  %i.jr = getelementptr i8, ptr %i.gw, i64 %i.jl
+  %i.jr = getelementptr i8, ptr %.3188, i64 %i.jl
   %i.js = getelementptr i8, ptr %i.jr, i64 %i.jp
   %i.jt = getelementptr i8, ptr %i.js, i64 %i.jq
   %scevgep = getelementptr i8, ptr %i.jt, i64 8
-  %scevgep280 = getelementptr i8, ptr %i.gw, i64 %i.jq
+  %scevgep280 = getelementptr i8, ptr %.3188, i64 %i.jq
   %i.ju = mul i64 %i.hg, %i.jj
   %i.jv = shl i64 %i.ju, 2
-  %i.jw = getelementptr i8, ptr %i.gz, i64 %i.jv
+  %i.jw = getelementptr i8, ptr %.3183, i64 %i.jv
   %i.jx = getelementptr i8, ptr %i.jw, i64 %i.jp
   %i.jy = getelementptr i8, ptr %i.jx, i64 %i.jq
   %scevgep281 = getelementptr i8, ptr %i.jy, i64 4
-  %scevgep282 = getelementptr i8, ptr %i.gz, i64 %i.jq
+  %scevgep282 = getelementptr i8, ptr %.3183, i64 %i.jq
   %i.jz = xor i64 %i.jh, -1
   %i.ka = add nsw i64 %i.jz, %i.jf                ; 2 uses
   %i.kb = lshr i64 %i.ka, 1
@@ -347,8 +359,8 @@ bb.ct:                                            ; preds = %bb.cs, %bb.cr
 
 bb.cu:                                            ; preds = %.lr.ph281, %._crit_edge276
   %.in = phi i32 [ %i.gk, %.lr.ph281 ], [ %i.ki, %._crit_edge276 ]
-  %.4184279 = phi ptr [ %i.gz, %.lr.ph281 ], [ %i.lw, %._crit_edge276 ] ; 8 uses
-  %.4189278 = phi ptr [ %i.gw, %.lr.ph281 ], [ %i.lv, %._crit_edge276 ] ; 5 uses
+  %.4184279 = phi ptr [ %.3183, %.lr.ph281 ], [ %i.lw, %._crit_edge276 ] ; 8 uses
+  %.4189278 = phi ptr [ %.3188, %.lr.ph281 ], [ %i.lv, %._crit_edge276 ] ; 5 uses
   %i.ki = add nsw i32 %.in, -1                    ; 2 uses
   br i1 %or.cond9, label %bb.cv, label %bb.cx
 
@@ -448,11 +460,12 @@ bb.cy:                                            ; preds = %.thread228
 
 .preheader241:                                    ; preds = %bb.cy
   %i.lz = add nsw i32 %i.gm, -1
-  %i.ma = sext i32 %i.lz to i64                   ; 6 uses
+  %i.ma = sext i32 %i.lz to i64                   ; 8 uses
   %i.mb = and i32 %i.gk, 1
   %i.mc = icmp eq i32 %i.mb, 0                    ; 3 uses
   %.not215243 = icmp slt i32 %i.gk, 3
-  %i.md = add i32 %i.gk, -1                       ; 7 uses
+  %123 = sub nsw i64 0, %i.ma                     ; 6 uses
+  %i.md = add i32 %i.gk, -1                       ; 4 uses
   %i.me = sext i32 %i.md to i64                   ; 2 uses
   %i.mf = mul i64 %i.lx, %i.me                    ; 4 uses
   %i.mg = mul i64 %i.ly, %i.me                    ; 4 uses
@@ -478,12 +491,12 @@ bb.cy:                                            ; preds = %.thread228
   %i.mp = call noundef double @llvm.fabs.f64(double %i.mo)
   %i.mq = getelementptr inbounds nuw [8 x i8], ptr %i.gz, i64 %i.mg
   store double %i.mp, ptr %i.mq, align 8, !tbaa !32
-  %exitcond289.not.not = icmp eq i32 %i.gq, 0
-  br i1 %exitcond289.not.not, label %.preheader241.split.us.split.us.1, label %.loopexit242
+  %exitcond289.not.not = icmp eq i32 %i.gq, 0     ; 3 uses
+  br i1 %exitcond289.not.not, label %.preheader241.split.us.split.us.1, label %.loopexit242.loopexit
 
 .preheader241.split.us.split.us.1:                ; preds = %.preheader241.split.us.split.us
-  %.1176.us.us.1 = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %i.ma ; 2 uses
-  %.1.us.us.1 = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %i.ma ; 2 uses
+  %.1176.us.us.1 = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %i.ma ; 3 uses
+  %.1.us.us.1 = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %i.ma ; 3 uses
   %i.mr = load double, ptr %.1176.us.us.1, align 8, !tbaa !32
   %i.ms = call noundef double @llvm.fabs.f64(double %i.mr)
   store double %i.ms, ptr %.1.us.us.1, align 8, !tbaa !32
@@ -492,14 +505,14 @@ bb.cy:                                            ; preds = %.thread228
   %i.mv = call noundef double @llvm.fabs.f64(double %i.mu)
   %i.mw = getelementptr inbounds nuw [8 x i8], ptr %.1.us.us.1, i64 %i.mg
   store double %i.mv, ptr %i.mw, align 8, !tbaa !32
-  br label %.loopexit242
+  br label %.loopexit242.loopexit
 
 .preheader241.split.us.split:                     ; preds = %.preheader241.split.us
   %i.mx = load double, ptr %i.gw, align 8, !tbaa !32
   %i.my = call noundef double @llvm.fabs.f64(double %i.mx)
   store double %i.my, ptr %i.gz, align 8, !tbaa !32
-  %exitcond288.not.not = icmp eq i32 %i.gq, 0
-  br i1 %exitcond288.not.not, label %.preheader241.split.us.split.1, label %.loopexit242
+  %exitcond288.not.not = icmp eq i32 %i.gq, 0     ; 3 uses
+  br i1 %exitcond288.not.not, label %.preheader241.split.us.split.1, label %.loopexit242.loopexit285
 
 .preheader241.split.us.split.1:                   ; preds = %.preheader241.split.us.split
   %.1176.us.1 = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %i.ma
@@ -507,7 +520,7 @@ bb.cy:                                            ; preds = %.thread228
   %i.mz = load double, ptr %.1176.us.1, align 8, !tbaa !32
   %i.na = call noundef double @llvm.fabs.f64(double %i.mz)
   store double %i.na, ptr %.1.us.1, align 8, !tbaa !32
-  br label %.loopexit242
+  br label %.loopexit242.loopexit285
 
 bb.cz:                                            ; preds = %.preheader241.split.preheader
   %i.nb = getelementptr inbounds nuw [8 x i8], ptr %i.gw, i64 %i.mf
@@ -540,12 +553,12 @@ bb.cz:                                            ; preds = %.preheader241.split
   br i1 %.not215, label %._crit_edge, label %.lr.ph, !llvm.loop !72
 
 ._crit_edge:                                      ; preds = %.lr.ph
-  %exitcond.not.not = icmp eq i32 %i.gq, 0
-  br i1 %exitcond.not.not, label %.preheader241.split.1, label %.loopexit242
+  %exitcond.not.not = icmp eq i32 %i.gq, 0        ; 3 uses
+  br i1 %exitcond.not.not, label %.preheader241.split.1, label %.loopexit242.loopexit286
 
 .preheader241.split.1:                            ; preds = %._crit_edge
-  %.1176.1 = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %i.ma ; 4 uses
-  %.1.1 = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %i.ma ; 3 uses
+  %.1176.1 = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %i.ma ; 5 uses
+  %.1.1 = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %i.ma ; 4 uses
   %i.nq = load double, ptr %.1176.1, align 8, !tbaa !32
   %i.nr = call noundef double @llvm.fabs.f64(double %i.nq)
   store double %i.nr, ptr %.1.1, align 8, !tbaa !32
@@ -579,10 +592,40 @@ bb.da:                                            ; preds = %.preheader241.split
   store double %sqrt237.1, ptr %i.og, align 8, !tbaa !32
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv.1, 2 ; 2 uses
   %.not215.1 = icmp samesign ugt i64 %indvars.iv.next.1, %i.mi
-  br i1 %.not215.1, label %.loopexit242, label %.lr.ph.1, !llvm.loop !72
+  br i1 %.not215.1, label %.loopexit242.loopexit286, label %.lr.ph.1, !llvm.loop !72
 
-.loopexit242:                                     ; preds = %._crit_edge, %.lr.ph.1, %.preheader241.split.us.split, %.preheader241.split.us.split.1, %.preheader241.split.us.split.us, %.preheader241.split.us.split.us.1, %..loopexit242_crit_edge
-  %.pre-phi = phi i32 [ %.pre, %..loopexit242_crit_edge ], [ %i.md, %.preheader241.split.us.split ], [ %i.md, %.preheader241.split.us.split.us ], [ %i.md, %.preheader241.split.us.split.us.1 ], [ %i.md, %.preheader241.split.us.split.1 ], [ %i.md, %.lr.ph.1 ], [ %i.md, %._crit_edge ] ; 7 uses
+.loopexit242.loopexit:                            ; preds = %.preheader241.split.us.split.us.1, %.preheader241.split.us.split.us
+  %.1176.us.us.lcssa = phi ptr [ %i.gw, %.preheader241.split.us.split.us ], [ %.1176.us.us.1, %.preheader241.split.us.split.us.1 ]
+  %.1.us.us.lcssa = phi ptr [ %i.gz, %.preheader241.split.us.split.us ], [ %.1.us.us.1, %.preheader241.split.us.split.us.1 ]
+  %124 = getelementptr inbounds [8 x i8], ptr %.1.us.us.lcssa, i64 %123
+  %.2.us.us = select i1 %exitcond289.not.not, ptr %124, ptr %i.gz
+  %125 = getelementptr inbounds [8 x i8], ptr %.1176.us.us.lcssa, i64 %123
+  %.2177.us.us = select i1 %exitcond289.not.not, ptr %125, ptr %i.gw
+  br label %.loopexit242
+
+.loopexit242.loopexit285:                         ; preds = %.preheader241.split.us.split.1, %.preheader241.split.us.split
+  %.1176.idx.us.lcssa = phi i64 [ 0, %.preheader241.split.us.split ], [ %i.ma, %.preheader241.split.us.split.1 ] ; 2 uses
+  %.1176.us.le = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %.1176.idx.us.lcssa
+  %.1.us.le = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %.1176.idx.us.lcssa
+  %126 = getelementptr inbounds [8 x i8], ptr %.1.us.le, i64 %123
+  %.2.us = select i1 %exitcond288.not.not, ptr %126, ptr %i.gz
+  %127 = getelementptr inbounds [8 x i8], ptr %.1176.us.le, i64 %123
+  %.2177.us = select i1 %exitcond288.not.not, ptr %127, ptr %i.gw
+  br label %.loopexit242
+
+.loopexit242.loopexit286:                         ; preds = %.lr.ph.1, %._crit_edge
+  %.1176.lcssa = phi ptr [ %i.gw, %._crit_edge ], [ %.1176.1, %.lr.ph.1 ]
+  %.1.lcssa = phi ptr [ %i.gz, %._crit_edge ], [ %.1.1, %.lr.ph.1 ]
+  %128 = getelementptr inbounds [8 x i8], ptr %.1.lcssa, i64 %123
+  %.2 = select i1 %exitcond.not.not, ptr %128, ptr %i.gz
+  %129 = getelementptr inbounds [8 x i8], ptr %.1176.lcssa, i64 %123
+  %.2177 = select i1 %exitcond.not.not, ptr %129, ptr %i.gw
+  br label %.loopexit242
+
+.loopexit242:                                     ; preds = %..loopexit242_crit_edge, %.loopexit242.loopexit286, %.loopexit242.loopexit285, %.loopexit242.loopexit
+  %.pre-phi = phi i32 [ %.pre, %..loopexit242_crit_edge ], [ %i.md, %.loopexit242.loopexit286 ], [ %i.md, %.loopexit242.loopexit285 ], [ %i.md, %.loopexit242.loopexit ] ; 7 uses
+  %.3178 = phi ptr [ %i.gw, %..loopexit242_crit_edge ], [ %.2177, %.loopexit242.loopexit286 ], [ %.2177.us, %.loopexit242.loopexit285 ], [ %.2177.us.us, %.loopexit242.loopexit ] ; 7 uses
+  %.3 = phi ptr [ %i.gz, %..loopexit242_crit_edge ], [ %.2, %.loopexit242.loopexit286 ], [ %.2.us, %.loopexit242.loopexit285 ], [ %.2.us.us, %.loopexit242.loopexit ] ; 7 uses
   %.not214255 = icmp eq i32 %i.gk, 0
   br i1 %.not214255, label %.loopexit197, label %.lr.ph259
 
@@ -598,8 +641,8 @@ bb.da:                                            ; preds = %.preheader241.split
 
 .lr.ph259.split.us:                               ; preds = %.lr.ph259.split.us.preheader, %._crit_edge254.us
   %i.ok = phi i32 [ %i.pb, %._crit_edge254.us ], [ %.pre-phi, %.lr.ph259.split.us.preheader ] ; 2 uses
-  %.4257.us = phi ptr [ %i.pa, %._crit_edge254.us ], [ %i.gz, %.lr.ph259.split.us.preheader ] ; 4 uses
-  %.4179256.us = phi ptr [ %i.oz, %._crit_edge254.us ], [ %i.gw, %.lr.ph259.split.us.preheader ] ; 4 uses
+  %.4257.us = phi ptr [ %i.pa, %._crit_edge254.us ], [ %.3, %.lr.ph259.split.us.preheader ] ; 4 uses
+  %.4179256.us = phi ptr [ %i.oz, %._crit_edge254.us ], [ %.3178, %.lr.ph259.split.us.preheader ] ; 4 uses
   br i1 %or.cond14, label %bb.db, label %.lr.ph253.us.preheader
 
 bb.db:                                            ; preds = %.lr.ph259.split.us
@@ -654,8 +697,8 @@ bb.dc:                                            ; preds = %bb.db
 
 .lr.ph259.split.split.split.prol:                 ; preds = %.lr.ph259.split.split.split.preheader, %.lr.ph259.split.split.split.prol
   %i.pc = phi i32 [ %i.ph, %.lr.ph259.split.split.split.prol ], [ %.pre-phi, %.lr.ph259.split.split.split.preheader ]
-  %.4257.prol = phi ptr [ %i.pg, %.lr.ph259.split.split.split.prol ], [ %i.gz, %.lr.ph259.split.split.split.preheader ] ; 2 uses
-  %.4179256.prol = phi ptr [ %i.pf, %.lr.ph259.split.split.split.prol ], [ %i.gw, %.lr.ph259.split.split.split.preheader ] ; 2 uses
+  %.4257.prol = phi ptr [ %i.pg, %.lr.ph259.split.split.split.prol ], [ %.3, %.lr.ph259.split.split.split.preheader ] ; 2 uses
+  %.4179256.prol = phi ptr [ %i.pf, %.lr.ph259.split.split.split.prol ], [ %.3178, %.lr.ph259.split.split.split.preheader ] ; 2 uses
   %prol.iter = phi i32 [ %prol.iter.next, %.lr.ph259.split.split.split.prol ], [ 0, %.lr.ph259.split.split.split.preheader ]
   %i.pd = load double, ptr %.4179256.prol, align 8, !tbaa !32
   %i.pe = call noundef double @llvm.fabs.f64(double %i.pd)
@@ -669,8 +712,8 @@ bb.dc:                                            ; preds = %bb.db
 
 .lr.ph259.split.split.split.prol.loopexit:        ; preds = %.lr.ph259.split.split.split.prol, %.lr.ph259.split.split.split.preheader
   %.unr = phi i32 [ %.pre-phi, %.lr.ph259.split.split.split.preheader ], [ %i.ph, %.lr.ph259.split.split.split.prol ]
-  %.4257.unr = phi ptr [ %i.gz, %.lr.ph259.split.split.split.preheader ], [ %i.pg, %.lr.ph259.split.split.split.prol ]
-  %.4179256.unr = phi ptr [ %i.gw, %.lr.ph259.split.split.split.preheader ], [ %i.pf, %.lr.ph259.split.split.split.prol ]
+  %.4257.unr = phi ptr [ %.3, %.lr.ph259.split.split.split.preheader ], [ %i.pg, %.lr.ph259.split.split.split.prol ]
+  %.4179256.unr = phi ptr [ %.3178, %.lr.ph259.split.split.split.preheader ], [ %i.pf, %.lr.ph259.split.split.split.prol ]
   %i.pi = icmp ult i32 %.pre-phi, 3
   br i1 %i.pi, label %.loopexit197, label %.lr.ph259.split.split.split
 
@@ -680,23 +723,23 @@ bb.dc:                                            ; preds = %bb.db
   br i1 %lcmp.mod300.not, label %.lr.ph259.split.split.split.us.prol.loopexit, label %.lr.ph259.split.split.split.us.prol
 
 .lr.ph259.split.split.split.us.prol:              ; preds = %.lr.ph259.split.split.split.us.preheader
-  %i.pj = load double, ptr %i.gw, align 8, !tbaa !32
+  %i.pj = load double, ptr %.3178, align 8, !tbaa !32
   %i.pk = call noundef double @llvm.fabs.f64(double %i.pj)
-  store double %i.pk, ptr %i.gz, align 8, !tbaa !32
-  %i.pl = getelementptr inbounds [8 x i8], ptr %i.gw, i64 %i.oh
+  store double %i.pk, ptr %.3, align 8, !tbaa !32
+  %i.pl = getelementptr inbounds [8 x i8], ptr %.3178, i64 %i.oh
   %i.pm = load double, ptr %i.pl, align 8, !tbaa !32
   %i.pn = call noundef double @llvm.fabs.f64(double %i.pm)
-  %i.po = getelementptr inbounds [8 x i8], ptr %i.gz, i64 %i.oh
+  %i.po = getelementptr inbounds [8 x i8], ptr %.3, i64 %i.oh
   store double %i.pn, ptr %i.po, align 8, !tbaa !32
-  %i.pp = getelementptr inbounds nuw [8 x i8], ptr %i.gw, i64 %i.lx
-  %i.pq = getelementptr inbounds nuw [8 x i8], ptr %i.gz, i64 %i.ly
+  %i.pp = getelementptr inbounds nuw [8 x i8], ptr %.3178, i64 %i.lx
+  %i.pq = getelementptr inbounds nuw [8 x i8], ptr %.3, i64 %i.ly
   %i.pr = add nsw i32 %.pre-phi, -1
   br label %.lr.ph259.split.split.split.us.prol.loopexit
 
 .lr.ph259.split.split.split.us.prol.loopexit:     ; preds = %.lr.ph259.split.split.split.us.prol, %.lr.ph259.split.split.split.us.preheader
   %.unr302 = phi i32 [ %.pre-phi, %.lr.ph259.split.split.split.us.preheader ], [ %i.pr, %.lr.ph259.split.split.split.us.prol ]
-  %.4257.us260.unr = phi ptr [ %i.gz, %.lr.ph259.split.split.split.us.preheader ], [ %i.pq, %.lr.ph259.split.split.split.us.prol ]
-  %.4179256.us261.unr = phi ptr [ %i.gw, %.lr.ph259.split.split.split.us.preheader ], [ %i.pp, %.lr.ph259.split.split.split.us.prol ]
+  %.4257.us260.unr = phi ptr [ %.3, %.lr.ph259.split.split.split.us.preheader ], [ %i.pq, %.lr.ph259.split.split.split.us.prol ]
+  %.4179256.us261.unr = phi ptr [ %.3178, %.lr.ph259.split.split.split.us.preheader ], [ %i.pp, %.lr.ph259.split.split.split.us.prol ]
   %i.ps = icmp eq i32 %.pre-phi, 0
   br i1 %i.ps, label %.loopexit197, label %.lr.ph259.split.split.split.us
 

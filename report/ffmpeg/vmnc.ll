@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bytestream2_get_be1
 bytestream2_get_be16.exit298:                     ; preds = %bytestream2_get_be16.exit300, %bb.o
   %.pre-phi530 = phi i64 [ %.pre529, %bb.o ], [ %i.cx, %bytestream2_get_be16.exit300 ]
   %i.dv = phi ptr [ %i.dr, %bb.o ], [ %i.cv, %bytestream2_get_be16.exit300 ] ; 2 uses
-  %.0.i297 = phi i32 [ %i.du, %bb.o ], [ 0, %bytestream2_get_be16.exit300 ] ; 13 uses
+  %.0.i297 = phi i32 [ %i.du, %bb.o ], [ 0, %bytestream2_get_be16.exit300 ] ; 14 uses
   %i.dw = sub i64 %i.cx, %.pre-phi530
   %i.dx = icmp slt i64 %i.dw, 2
   br i1 %i.dx, label %bytestream2_get_be16.exit, label %bb.p
@@ -222,7 +222,7 @@ bb.p:                                             ; preds = %bytestream2_get_be1
 bytestream2_get_be16.exit:                        ; preds = %bytestream2_get_be16.exit298, %bb.p
   %.pre-phi532 = phi i64 [ %.pre531, %bb.p ], [ %i.cx, %bytestream2_get_be16.exit298 ]
   %i.ec = phi ptr [ %i.dy, %bb.p ], [ %i.cv, %bytestream2_get_be16.exit298 ] ; 2 uses
-  %.0.i = phi i32 [ %i.eb, %bb.p ], [ 0, %bytestream2_get_be16.exit298 ] ; 13 uses
+  %.0.i = phi i32 [ %i.eb, %bb.p ], [ 0, %bytestream2_get_be16.exit298 ] ; 14 uses
   %i.ed = sub i64 %i.cx, %.pre-phi532
   %i.ee = icmp slt i64 %i.ed, 4
   br i1 %i.ee, label %bb.q, label %bb.r
@@ -625,30 +625,39 @@ bb.cy:                                            ; preds = %bb.t
   br i1 %.not273, label %load_cursor.exit, label %.lr.ph260
 
 .lr.ph260:                                        ; preds = %.lr.ph270, %._crit_edge261
-  %.089268 = phi i32 [ %spec.select316, %._crit_edge261 ], [ 16, %.lr.ph270 ]
+  %.089268 = phi i32 [ %indvar.next1086, %._crit_edge261 ], [ 0, %.lr.ph270 ] ; 2 uses
   %.094267 = phi i32 [ %.5327, %._crit_edge261 ], [ 0, %.lr.ph270 ]
   %.096266 = phi i32 [ %.399, %._crit_edge261 ], [ 0, %.lr.ph270 ]
-  %.0101265 = phi i32 [ %i.ou, %._crit_edge261 ], [ 0, %.lr.ph270 ] ; 2 uses
+  %.0101265 = phi i32 [ %i.ou, %._crit_edge261 ], [ 0, %.lr.ph270 ] ; 3 uses
   %.0109264 = phi ptr [ %i.aar, %._crit_edge261 ], [ %i.ey, %.lr.ph270 ] ; 2 uses
+  %4 = add nuw i32 %.0101265, 16
+  %umin1084 = tail call i32 @llvm.umin.i32(i32 %.0.i, i32 %4)
+  %5 = shl i32 %.089268, 4
   %i.ou = add nuw nsw i32 %.0101265, 16           ; 3 uses
   %i.ov = icmp samesign ugt i32 %i.ou, %.0.i
-  %i.ow = sub nuw nsw i32 %.0.i, %.0101265        ; 2 uses
-  %spec.select316 = select i1 %i.ov, i32 %i.ow, i32 %.089268 ; 9 uses
+  %i.ow = sub nsw i32 %.0.i, %.0101265            ; 2 uses
+  %spec.select316 = select i1 %i.ov, i32 %i.ow, i32 16 ; 7 uses
   %i.ox = mul i32 %spec.select316, %i.eq
   %.not274 = icmp ne i32 %spec.select316, 0       ; 4 uses
   %xtraiter = and i32 %spec.select316, 7          ; 3 uses
-  %4 = icmp ult i32 %spec.select316, 8
+  %6 = sub i32 %5, %umin1084
+  %7 = icmp ugt i32 %6, -8
   %unroll_iter = and i32 %spec.select316, -8
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
   %lcmp.mod1084 = icmp ne i32 %xtraiter, 0
   br label %bb.cz
 
 bb.cz:                                            ; preds = %.lr.ph260, %paint_raw.exit328
-  %.090258 = phi i32 [ 16, %.lr.ph260 ], [ %spec.select116, %paint_raw.exit328 ]
+  %.090258 = phi i32 [ 0, %.lr.ph260 ], [ %indvar.next, %paint_raw.exit328 ] ; 2 uses
   %.092252 = phi ptr [ %.0109264, %.lr.ph260 ], [ %i.aap, %paint_raw.exit328 ] ; 7 uses
   %.195251 = phi i32 [ %.094267, %.lr.ph260 ], [ %.5327, %paint_raw.exit328 ] ; 5 uses
   %.197250 = phi i32 [ %.096266, %.lr.ph260 ], [ %.399, %paint_raw.exit328 ] ; 5 uses
-  %.0102249 = phi i32 [ 0, %.lr.ph260 ], [ %i.pf, %paint_raw.exit328 ] ; 2 uses
+  %.0102249 = phi i32 [ 0, %.lr.ph260 ], [ %i.pf, %paint_raw.exit328 ] ; 3 uses
+  %8 = add nuw i32 %.0102249, 16
+  %umin = tail call i32 @llvm.umin.i32(i32 %.0.i297, i32 %8)
+  %9 = shl i32 %.090258, 4
+  %10 = sub i32 %umin, %9                         ; 3 uses
+  %11 = zext i32 %10 to i64                       ; 5 uses
   %i.oy = load ptr, ptr %i.m, align 8, !tbaa !95  ; 25 uses
   %i.oz = load ptr, ptr %i.g, align 8, !tbaa !96  ; 8 uses
   %i.pa = ptrtoint ptr %i.oy to i64               ; 20 uses
@@ -662,7 +671,7 @@ bb.da:                                            ; preds = %bb.cz
   %i.pf = add nuw nsw i32 %.0102249, 16           ; 3 uses
   %i.pg = icmp samesign ugt i32 %i.pf, %.0.i297
   %i.ph = sub nuw nsw i32 %.0.i297, %.0102249     ; 2 uses
-  %spec.select116 = select i1 %i.pg, i32 %i.ph, i32 %.090258 ; 13 uses
+  %spec.select116 = select i1 %i.pg, i32 %i.ph, i32 16 ; 9 uses
   %i.pi = icmp slt i64 %i.pc, 1
   br i1 %i.pi, label %vmnc_get_pixel.exit140.thread, label %bytestream2_get_byte.exit122
 
@@ -1065,8 +1074,8 @@ bytestream2_get_byte.exit120:                     ; preds = %bb.fg, %bb.ff, %vmn
 
 .preheader205.preheader:                          ; preds = %.preheader211
   %wide.trip.count291 = zext nneg i32 %spec.select116 to i64 ; 3 uses
-  %min.iters.check820 = icmp ult i32 %spec.select116, 8
-  %n.vec822 = and i64 %wide.trip.count291, 2147483640 ; 3 uses
+  %min.iters.check820 = icmp samesign ult i32 %spec.select116, 8
+  %n.vec822 = and i64 %wide.trip.count291, 65528  ; 3 uses
   %broadcast.splatinsert823 = insertelement <4 x i32> poison, i32 %.298184189, i64 0
   %broadcast.splat824 = shufflevector <4 x i32> %broadcast.splatinsert823, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   %cmp.n829 = icmp eq i64 %n.vec822, %wide.trip.count291
@@ -1081,23 +1090,22 @@ bytestream2_get_byte.exit120:                     ; preds = %bb.fg, %bb.ff, %vmn
   br i1 %.not278, label %paint_rect.exit173, label %.preheader204.preheader
 
 .preheader204.preheader:                          ; preds = %.preheader204.lr.ph
-  %5 = zext i32 %spec.select116 to i64            ; 5 uses
-  %min.iters.check798 = icmp ult i32 %spec.select116, 4
-  %min.iters.check799 = icmp ult i32 %spec.select116, 16
-  %i.uv = and i64 %5, 12
-  %n.vec801 = and i64 %5, 4294967280              ; 5 uses
+  %min.iters.check798 = icmp ult i32 %10, 4
+  %min.iters.check799 = icmp ult i32 %10, 16
+  %i.uv = and i64 %11, 12
+  %n.vec801 = and i64 %11, 4294967280             ; 5 uses
   %i.uw = shl nuw nsw i64 %n.vec801, 1
   %i.ux = trunc nuw i64 %n.vec801 to i32
   %broadcast.splatinsert802 = insertelement <8 x i16> poison, i16 %i.uu, i64 0
   %broadcast.splat803 = shufflevector <8 x i16> %broadcast.splatinsert802, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
-  %cmp.n809 = icmp eq i64 %n.vec801, %5
+  %cmp.n809 = icmp eq i64 %n.vec801, %11
   %min.epilog.iters.check = icmp eq i64 %i.uv, 0
-  %n.vec810 = and i64 %5, 4294967292              ; 4 uses
+  %n.vec810 = and i64 %11, 4294967292             ; 4 uses
   %i.uy = shl nuw nsw i64 %n.vec810, 1
   %i.uz = trunc nuw i64 %n.vec810 to i32
   %broadcast.splatinsert811 = insertelement <4 x i16> poison, i16 %i.uu, i64 0
   %broadcast.splat812 = shufflevector <4 x i16> %broadcast.splatinsert811, <4 x i16> poison, <4 x i32> zeroinitializer
-  %cmp.n816 = icmp eq i64 %n.vec810, %5
+  %cmp.n816 = icmp eq i64 %n.vec810, %11
   br label %iter.check
 
 .preheader208:                                    ; preds = %bytestream2_get_byte.exit120
@@ -1106,7 +1114,7 @@ bytestream2_get_byte.exit120:                     ; preds = %bb.fg, %bb.ff, %vmn
 .lr.ph321:                                        ; preds = %.preheader208
   %i.va = trunc i32 %.298184189 to i8             ; 9 uses
   %i.vb = zext nneg i32 %spec.select116 to i64    ; 9 uses
-  br i1 %4, label %.epil.preheader, label %.lr.ph321.new
+  br i1 %7, label %.epil.preheader, label %.lr.ph321.new
 
 .lr.ph321.new:                                    ; preds = %.lr.ph321, %.lr.ph321.new
   %.041.i171235 = phi ptr [ %i.vj, %.lr.ph321.new ], [ %.092252, %.lr.ph321 ] ; 2 uses
@@ -1127,7 +1135,7 @@ bytestream2_get_byte.exit120:                     ; preds = %bb.fg, %bb.ff, %vmn
   %i.vi = getelementptr inbounds i8, ptr %i.vh, i64 %i.op ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr align 1 %i.vi, i8 %i.va, i64 %i.vb, i1 false)
   %i.vj = getelementptr inbounds i8, ptr %i.vi, i64 %i.op ; 2 uses
-  %niter.next.7 = add nuw i32 %niter, 8           ; 2 uses
+  %niter.next.7 = add i32 %niter, 8               ; 2 uses
   %niter.ncmp.7 = icmp eq i32 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %paint_rect.exit173.loopexit.unr-lcssa, label %.lr.ph321.new, !llvm.loop !51
 
@@ -1530,11 +1538,13 @@ paint_raw.exit328:                                ; preds = %._crit_edge319, %pa
   %.5327 = phi i32 [ %.2191, %.preheader207 ], [ %.195251, %bb.dc ], [ %.195251, %.preheader206.lr.ph ], [ %.4, %paint_rect.exit ], [ %.195251, %._crit_edge319 ] ; 2 uses
   %i.aap = getelementptr inbounds i8, ptr %.092252, i64 %i.or
   %i.aaq = icmp samesign ult i32 %i.pf, %.0.i297
+  %indvar.next = add i32 %.090258, 1
   br i1 %i.aaq, label %bb.cz, label %._crit_edge261, !llvm.loop !64
 
 ._crit_edge261:                                   ; preds = %paint_raw.exit328
   %i.aar = getelementptr inbounds i8, ptr %.0109264, i64 %i.ot
   %i.aas = icmp samesign ult i32 %i.ou, %.0.i
+  %indvar.next1086 = add i32 %.089268, 1
   br i1 %i.aas, label %.lr.ph260, label %load_cursor.exit, !llvm.loop !65
 
 decode_hextile.exit:                              ; preds = %bb.cz, %bb.db, %paint_rect.exit173, %bytestream2_get_byte.exit325
@@ -1936,6 +1946,9 @@ declare i64 @llvm.umin.i64(i64, i64) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #6
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umin.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #7

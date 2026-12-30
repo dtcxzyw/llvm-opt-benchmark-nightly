@@ -205,21 +205,26 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit
   %indvars.iv275 = phi i64 [ %i.z, %bb.b ], [ %indvars.iv.next276, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit ] ; 5 uses
-  %.0105232 = phi i64 [ 0, %bb.b ], [ %.2107, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit ] ; 7 uses
+  %.0105232 = phi i64 [ 0, %bb.b ], [ %.2107, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit ] ; 8 uses
   %i.aa = icmp ult i64 %indvars.iv275, 8
   %i.ab = load ptr, ptr %i.n, align 8
-  %i.ac = getelementptr inbounds nuw [16 x i8], ptr %i.ab, i64 %indvars.iv275 ; 2 uses
+  %i.ac = getelementptr inbounds nuw [16 x i8], ptr %i.ab, i64 %indvars.iv275 ; 3 uses
   %i.ad = load ptr, ptr %i.o, align 16
   %i.ae = getelementptr [16 x i8], ptr %i.ad, i64 %indvars.iv275
   %i.af = getelementptr i8, ptr %i.ae, i64 -128
   %.0.i = select i1 %i.aa, ptr %i.ac, ptr %i.af   ; 6 uses
   %i.ag = load i64, ptr %.0.i, align 8, !tbaa !534 ; 3 uses
   %i.ah = icmp eq i64 %i.ag, 0
-  br i1 %i.ah, label %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit, label %bb.d
+  br i1 %i.ah, label %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit, label %13
 
-bb.d:                                             ; preds = %bb.c
-  %i.ai = icmp eq i64 %indvars.iv275, 0
-  br i1 %i.ai, label %.lr.ph231, label %bb.l
+13:                                               ; preds = %bb.c
+  %14 = icmp eq i64 %indvars.iv275, 0
+  br i1 %14, label %bb.d, label %bb.l
+
+bb.d:                                             ; preds = %13
+  %15 = load i64, ptr %i.ac, align 8, !tbaa !534
+  %i.ai = icmp eq i64 %15, 0
+  br i1 %i.ai, label %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit, label %.lr.ph231
 
 .lr.ph231:                                        ; preds = %bb.d
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
@@ -311,7 +316,7 @@ _ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit: ; preds
   %i.bq = icmp ult i64 %i.bp, %i.bo
   br i1 %i.bq, label %bb.e, label %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit, !llvm.loop !2752
 
-bb.l:                                             ; preds = %bb.d
+bb.l:                                             ; preds = %13
   %i.br = trunc i64 %i.ag to i32
   %i.bs = add i32 %i.br, -1
   %i.bt = invoke fastcc noundef i32 @_ZN7rocksdb12_GLOBAL__N_115FindFileInRangeERKNS_21InternalKeyComparatorERKNS_15LevelFilesBriefERKNS_5SliceEjj(ptr noundef nonnull align 8 dereferenceable(16) %i.c, ptr noundef nonnull align 8 dereferenceable(16) %.0.i, ptr noundef nonnull align 8 dereferenceable(16) %4, i32 noundef 0, i32 noundef %i.bs)
@@ -691,8 +696,8 @@ _ZNSt6vectorIPN7rocksdb14FdWithKeyRangeESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9
   store ptr %i.gi, ptr %i.y, align 8, !tbaa !2782
   br label %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit
 
-_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit: ; preds = %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit, %bb.y, %bb.aa, %_ZNSt6vectorIPN7rocksdb14FdWithKeyRangeESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit146, %bb.c
-  %.2107 = phi i64 [ %.1106.lcssa, %bb.y ], [ %.0105232, %bb.c ], [ %.1106.lcssa, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit146 ], [ %.1106.lcssa, %_ZNSt6vectorIPN7rocksdb14FdWithKeyRangeESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit ], [ %.1106.lcssa, %bb.aa ], [ %.0105232, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit ] ; 5 uses
+_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm16EE9push_backEOS2_.exit: ; preds = %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit, %bb.d, %bb.y, %bb.aa, %_ZNSt6vectorIPN7rocksdb14FdWithKeyRangeESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit146, %bb.c
+  %.2107 = phi i64 [ %.1106.lcssa, %bb.y ], [ %.0105232, %bb.c ], [ %.1106.lcssa, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit146 ], [ %.1106.lcssa, %_ZNSt6vectorIPN7rocksdb14FdWithKeyRangeESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit ], [ %.1106.lcssa, %bb.aa ], [ %.0105232, %bb.d ], [ %.0105232, %_ZN7rocksdb10autovectorIPNS_14FdWithKeyRangeELm32EE9push_backEOS2_.exit ] ; 5 uses
   %indvars.iv.next276 = add nsw i64 %indvars.iv275, 1 ; 2 uses
   %lftr.wideiv278 = trunc i64 %indvars.iv.next276 to i32
   %exitcond279.not = icmp eq i32 %i.g, %lftr.wideiv278

@@ -205,11 +205,14 @@ ehci_get_pid.exit:                                ; preds = %bb.s, %bb.t, %ehci_
 
 bb.w:                                             ; preds = %ehci_get_pid.exit
   %i.bc = load i32, ptr %i.d, align 8             ; 2 uses
+  %2 = lshr i32 %i.bc, 12
+  %3 = and i32 %2, 7                              ; 4 uses
   %i.bd = lshr i32 %i.bc, 16
-  %i.be = and i32 %i.bd, 32767                    ; 2 uses
-  %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
+  %i.be = and i32 %i.bd, 32767                    ; 4 uses
+  %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 3 uses
   %i.bg = load i32, ptr %i.bf, align 4
-  %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 5 uses
+  %4 = and i32 %i.bg, 4095                        ; 2 uses
+  %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 6 uses
   %i.bi = load ptr, ptr %0, align 8
   %i.bj = load ptr, ptr %i.bi, align 8            ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 192
@@ -218,29 +221,48 @@ bb.w:                                             ; preds = %ehci_get_pid.exit
   %i.bn = load ptr, ptr %i.bm, align 16
   tail call void @qemu_sglist_init(ptr noundef nonnull %i.bh, ptr noundef %i.bl, i32 noundef 5, ptr noundef %i.bn) #14
   %.not32 = icmp eq i32 %i.be, 0
-  br i1 %.not32, label %.loopexit, label %.lr.ph.preheader.a
+  br i1 %.not32, label %.loopexit, label %.lr.ph.preheader
 
-.lr.ph.preheader.a:                               ; preds = %bb.w
-  %2 = and i32 %i.bg, 4095
-  %3 = lshr i32 %i.bc, 12
-  %4 = and i32 %3, 7
+.lr.ph.preheader:                                 ; preds = %bb.w
+  %5 = icmp samesign ugt i32 %3, 4
+  br i1 %5, label %bb.x, label %6
+
+6:                                                ; preds = %.lr.ph.preheader
+  %7 = zext nneg i32 %3 to i64
+  %8 = getelementptr inbounds nuw [4 x i8], ptr %i.bf, i64 %7
+  %9 = load i32, ptr %8, align 4
+  %10 = and i32 %9, -4096
+  %11 = or disjoint i32 %10, %4
+  %12 = zext i32 %11 to i64
+  %13 = sub nuw nsw i32 4096, %4                  ; 2 uses
+  %.0.peel = tail call i32 @llvm.umin.i32(i32 %i.be, i32 %13) ; 2 uses
+  %14 = zext nneg i32 %.0.peel to i64
+  tail call void @qemu_sglist_add(ptr noundef nonnull %i.bh, i64 noundef %12, i64 noundef %14) #14
+  %15 = sub nuw nsw i32 %i.be, %.0.peel           ; 2 uses
+  %.not.peel = icmp eq i32 %15, 0
+  br i1 %.not.peel, label %.loopexit, label %.lr.ph.preheader.a
+
+.lr.ph.preheader.a:                               ; preds = %6
+  %16 = icmp samesign ugt i32 %i.be, %13
+  %17 = zext i1 %16 to i32
+  %.127.peel = add nuw nsw i32 %3, %17
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader.a, %bb.z
-  %.02435 = phi i32 [ %i.bz, %bb.z ], [ %i.be, %.lr.ph.preheader.a ] ; 3 uses
-  %.02534 = phi i32 [ %.1, %bb.z ], [ %2, %.lr.ph.preheader.a ] ; 3 uses
-  %.02633 = phi i32 [ %.127, %bb.z ], [ %4, %.lr.ph.preheader.a ] ; 4 uses
+  %.02534 = phi i32 [ %i.bz, %bb.z ], [ %15, %.lr.ph.preheader.a ] ; 3 uses
+  %.02633 = phi i32 [ %.127, %bb.z ], [ %.127.peel, %.lr.ph.preheader.a ] ; 3 uses
   %i.bo = icmp samesign ugt i32 %.02633, 4
   br i1 %i.bo, label %bb.x, label %bb.z
 
-bb.x:                                             ; preds = %.lr.ph
+bb.x:                                             ; preds = %.lr.ph, %.lr.ph.preheader
+  %.02633.lcssa = phi i32 [ %3, %.lr.ph.preheader ], [ 5, %.lr.ph ]
   %i.bp = load i32, ptr @qemu_loglevel, align 4
   %i.bq = and i32 %i.bp, 2048
   %.not30 = icmp eq i32 %i.bq, 0
   br i1 %.not30, label %ehci_init_transfer.exit, label %bb.y, !prof !11
 
 bb.y:                                             ; preds = %bb.x
-  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.124, i32 noundef %.02633) #14
+  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.124, i32 noundef %.02633.lcssa) #14
   br label %ehci_init_transfer.exit
 
 bb.z:                                             ; preds = %.lr.ph
@@ -248,17 +270,14 @@ bb.z:                                             ; preds = %.lr.ph
   %i.bs = getelementptr inbounds nuw [4 x i8], ptr %i.bf, i64 %i.br
   %i.bt = load i32, ptr %i.bs, align 4
   %i.bu = and i32 %i.bt, -4096
-  %5 = or disjoint i32 %i.bu, %.02534
-  %i.bv = zext i32 %5 to i64
-  %6 = sub nuw nsw i32 4096, %.02534              ; 2 uses
-  %i.bw = icmp ugt i32 %.02435, %6                ; 2 uses
+  %i.bv = zext i32 %i.bu to i64
+  %i.bw = icmp ugt i32 %.02534, 4096
   %i.bx = zext i1 %i.bw to i32
   %.127 = add nuw nsw i32 %.02633, %i.bx
-  %.1 = select i1 %i.bw, i32 0, i32 %.02534
-  %.052 = tail call i32 @llvm.umin.i32(i32 %.02435, i32 %6) ; 2 uses
+  %.052 = tail call i32 @llvm.umin.i32(i32 %.02534, i32 4096) ; 2 uses
   %i.by = zext nneg i32 %.052 to i64
   tail call void @qemu_sglist_add(ptr noundef nonnull %i.bh, i64 noundef %i.bv, i64 noundef %i.by) #14
-  %i.bz = sub nuw nsw i32 %.02435, %.052          ; 2 uses
+  %i.bz = sub nuw nsw i32 %.02534, %.052          ; 2 uses
   %.not53 = icmp eq i32 %i.bz, 0
   br i1 %.not53, label %.loopexit, label %.lr.ph, !llvm.loop !35
 
@@ -266,7 +285,7 @@ ehci_init_transfer.exit:                          ; preds = %bb.x, %bb.y
   tail call void @qemu_sglist_destroy(ptr noundef nonnull %i.bh) #14
   br label %ehci_trace_guest_bug.exit
 
-.loopexit:                                        ; preds = %bb.z, %bb.w
+.loopexit:                                        ; preds = %bb.z, %bb.w, %6
   %i.ca = load i32, ptr %i.ao, align 8            ; 2 uses
   %i.cb = icmp eq i32 %i.ca, 105
   br i1 %i.cb, label %bb.aa, label %bb.ab
@@ -669,5 +688,6 @@ attributes #16 = { noreturn nounwind }
 !32 = !{!"branch_weights", i32 -2147481375, i32 2147481375}
 !33 = !{i64 2153184497}
 !34 = distinct !{!34, !14}
-!35 = distinct !{!35, !14}
+!35 = distinct !{!35, !14, !36}
+!36 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_1
