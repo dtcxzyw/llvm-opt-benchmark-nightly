@@ -205,7 +205,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.bp
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(240) %i.f, i8 0, i64 240, i1 false)
   %i.alj = getelementptr inbounds nuw i8, ptr @subframe_sizes, i64 %indvars.iv327
   %i.alk = load i8, ptr %i.alj, align 1, !tbaa !31 ; 4 uses
-  %i.all = zext i8 %i.alk to i32                  ; 6 uses
+  %i.all = zext i8 %i.alk to i32                  ; 5 uses
   %i.alm = getelementptr inbounds nuw [4 x i8], ptr @interpolate_lsp.lsp_interpolation_factors, i64 %indvars.iv327
   %i.aln = load float, ptr %i.alm, align 4, !tbaa !32 ; 2 uses
   %i.alo = fsub nsz float 1.000000e+00, %i.aln
@@ -323,7 +323,7 @@ bb.bc:                                            ; preds = %bb.bb
   %i.aoa = load <2 x float>, ptr %i.akz, align 8, !tbaa !32
   %i.aob = fadd nsz <2 x float> %i.aoa, %i.anz
   store <2 x float> %i.aob, ptr %i.akz, align 8, !tbaa !32
-  %i.aoc = uitofp i8 %i.alk to float              ; 5 uses
+  %i.aoc = uitofp i8 %i.alk to float              ; 6 uses
   %i.aod = fdiv nsz float 1.000000e+00, %i.aoc    ; 2 uses
   %i.aoe = fsub nsz float %i.amp, %i.amo
   %i.aof = fmul nsz float %i.aod, %i.aoe
@@ -344,11 +344,10 @@ bb.bc:                                            ; preds = %bb.bb
 ._crit_edge211:                                   ; preds = %.lr.ph208
   %i.aom = fsub nsz float %.sroa.20.4, %i.amp
   %i.aon = fmul nsz float %i.aod, %i.aom
-  %4 = add nuw nsw i32 %i.all, 10
-  %5 = uitofp nneg i32 %4 to float                ; 2 uses
-  %6 = fcmp nsz olt float %i.aoc, %5
+  %4 = fadd nsz float %i.aoc, 1.000000e+01        ; 2 uses
+  %5 = fcmp nsz ogt float %4, %i.aoc
   %i.aoo = zext i8 %i.alk to i64                  ; 9 uses
-  br i1 %6, label %.lr.ph41, label %vector.ph416
+  br i1 %5, label %.lr.ph41, label %vector.ph416
 
 vector.ph416:                                     ; preds = %.lr.ph41, %._crit_edge211
   %n.vec417 = and i64 %i.aoo, 248                 ; 3 uses
@@ -384,8 +383,8 @@ middle.block425:                                  ; preds = %vector.body420
   %indvars.iv.next48 = add nuw nsw i64 %indvars.iv47, 1 ; 2 uses
   %i.aoy = trunc nuw nsw i64 %indvars.iv.next48 to i32
   %i.aoz = uitofp nsz nneg i32 %i.aoy to float    ; 2 uses
-  %7 = fcmp nsz olt float %i.aoz, %5
-  br i1 %7, label %.lr.ph41, label %vector.ph416, !llvm.loop !59
+  %6 = fcmp nsz ogt float %4, %i.aoz
+  br i1 %6, label %.lr.ph41, label %vector.ph416, !llvm.loop !59
 
 .lr.ph43:                                         ; preds = %middle.block425, %.lr.ph43
   %indvars.iv50 = phi i64 [ %indvars.iv.next51, %.lr.ph43 ], [ %n.vec417, %middle.block425 ] ; 2 uses
@@ -788,7 +787,7 @@ bb.bx:                                            ; preds = %bb.bw, %.thread244
   %i.ayz = phi <2 x float> [ splat (float 2.000000e+01), %bb.bw ], [ %i.bal, %.thread244 ]
   %i.aza = getelementptr inbounds nuw i8, ptr @subframe_sizes, i64 %indvars.iv177
   %i.azb = load i8, ptr %i.aza, align 1, !tbaa !31 ; 5 uses
-  %i.azc = zext i8 %i.azb to i32                  ; 4 uses
+  %i.azc = zext i8 %i.azb to i32                  ; 3 uses
   %i.azd = getelementptr inbounds nuw [4 x i8], ptr @interpolate_lsp.lsp_interpolation_factors, i64 %indvars.iv177
   %i.aze = load float, ptr %i.azd, align 4, !tbaa !32 ; 2 uses
   %i.azf = fsub nsz float 1.000000e+00, %i.aze
@@ -877,7 +876,7 @@ middle.block449:                                  ; preds = %vector.body446
 
 bb.cc:                                            ; preds = %bb.cb
   %i.bay = load float, ptr %i.ayr, align 8, !tbaa !113 ; 2 uses
-  %i.baz = uitofp i8 %i.azb to float              ; 5 uses
+  %i.baz = uitofp i8 %i.azb to float              ; 6 uses
   %i.bba = fdiv nsz float 1.000000e+00, %i.baz    ; 2 uses
   %i.bbb = fsub nsz float %i.ban, %i.bam
   %i.bbc = fmul nsz float %i.bba, %i.bbb
@@ -1017,11 +1016,10 @@ bb.cc:                                            ; preds = %bb.cb
 ._crit_edge.i228:                                 ; preds = %.lr.ph.i227
   %i.bfd = fsub nsz float %.sroa.15.2, %i.ban
   %i.bfe = fmul nsz float %i.bba, %i.bfd
-  %8 = add nuw nsw i32 %i.azc, 10
-  %9 = uitofp nneg i32 %8 to float                ; 2 uses
-  %10 = fcmp nsz olt float %i.baz, %9
+  %7 = fadd nsz float %i.baz, 1.000000e+01        ; 2 uses
+  %8 = fcmp nsz ogt float %7, %i.baz
   %i.bff = zext i8 %i.azb to i64                  ; 13 uses
-  br i1 %10, label %.lr.ph41.i233, label %vector.ph468
+  br i1 %8, label %.lr.ph41.i233, label %vector.ph468
 
 vector.ph468:                                     ; preds = %.lr.ph41.i233, %._crit_edge.i228
   %n.vec469 = and i64 %i.bff, 248                 ; 3 uses
@@ -1176,8 +1174,8 @@ middle.block477:                                  ; preds = %vector.body472
   %indvars.iv.next48.i232 = add nuw nsw i64 %indvars.iv47.i230, 1 ; 2 uses
   %i.bjj = trunc nuw nsw i64 %indvars.iv.next48.i232 to i32
   %i.bjk = uitofp nsz nneg i32 %i.bjj to float    ; 2 uses
-  %11 = fcmp nsz olt float %i.bjk, %9
-  br i1 %11, label %.lr.ph41.i233, label %vector.ph468, !llvm.loop !59
+  %9 = fcmp nsz ogt float %7, %i.bjk
+  br i1 %9, label %.lr.ph41.i233, label %vector.ph468, !llvm.loop !59
 
 .lr.ph43.i237:                                    ; preds = %middle.block477, %.lr.ph43.i237
   %indvars.iv50.i234 = phi i64 [ %indvars.iv.next51.i235, %.lr.ph43.i237 ], [ %n.vec469, %middle.block477 ] ; 2 uses

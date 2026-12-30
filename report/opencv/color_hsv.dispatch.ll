@@ -202,15 +202,13 @@ bb.b:                                             ; preds = %bb.c
   ret void
 
 bb.c:                                             ; preds = %bb.a, %bb.c
-  %indvars.iv = phi i64 [ 1, %bb.a ], [ %indvars.iv.next, %bb.c ] ; 6 uses
+  %indvars.iv = phi i64 [ 1, %bb.a ], [ %indvars.iv.next, %bb.c ] ; 5 uses
   %i.a = trunc nuw nsw i64 %indvars.iv to i32
   %i.b = getelementptr inbounds nuw [4 x i8], ptr @_ZZN2cv3hal12cpu_baseline12_GLOBAL__N_19RGB2HSV_b15TablesSingleton11getInstanceEvE8g_tables, i64 %indvars.iv
-  %0 = trunc i64 %indvars.iv to i32
-  %1 = mul i32 %0, 6
-  %i.c = uitofp nneg i32 %i.a to double
-  %2 = uitofp nneg i32 %1 to double               ; 2 uses
+  %i.c = uitofp nneg i32 %i.a to double           ; 2 uses
+  %0 = fmul nnan double %i.c, 6.000000e+00        ; 2 uses
   %i.d = insertelement <2 x double> poison, double %i.c, i64 0
-  %i.e = insertelement <2 x double> %i.d, double %2, i64 1
+  %i.e = insertelement <2 x double> %i.d, double %0, i64 1
   %i.f = fdiv <2 x double> <double 1.044480e+06, double 7.372800e+05>, %i.e ; 2 uses
   %i.g = tail call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.f)
   store i32 %i.g, ptr %i.b, align 4, !tbaa !137
@@ -218,7 +216,7 @@ bb.c:                                             ; preds = %bb.a, %bb.c
   %i.i = tail call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.h)
   %i.j = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @_ZZN2cv3hal12cpu_baseline12_GLOBAL__N_19RGB2HSV_b15TablesSingleton11getInstanceEvE8g_tables, i64 1024), i64 %indvars.iv
   store i32 %i.i, ptr %i.j, align 4, !tbaa !137
-  %i.k = fdiv double f0x4130000000000000, %2
+  %i.k = fdiv double f0x4130000000000000, %0
   %i.l = insertelement <2 x double> poison, double %i.k, i64 0
   %i.m = tail call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.l)
   %i.n = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @_ZZN2cv3hal12cpu_baseline12_GLOBAL__N_19RGB2HSV_b15TablesSingleton11getInstanceEvE8g_tables, i64 2048), i64 %indvars.iv

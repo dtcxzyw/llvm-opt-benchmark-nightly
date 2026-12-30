@@ -38,7 +38,7 @@ bb.a:
   %.0 = sext i1 %i.l to i32
   %i.m = icmp ne i8 %.040, 76                     ; 3 uses
   %.1 = select i1 %i.m, i32 %.0, i32 1            ; 2 uses
-  %i.n = load i32, ptr %2, align 4, !tbaa !14     ; 5 uses
+  %i.n = load i32, ptr %2, align 4, !tbaa !14     ; 4 uses
   %i.o = sext i32 %i.n to i64                     ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %12, i64 48
   store i64 %i.o, ptr %i.p, align 8, !tbaa !15
@@ -142,10 +142,9 @@ bb.e:                                             ; preds = %bb.d
   %i.bi = inttoptr i64 %i.bh to ptr
   %i.bj = getelementptr inbounds nuw i8, ptr %12, i64 104
   store ptr null, ptr %i.bj, align 8, !tbaa !23
-  %i.bk = uitofp nneg i32 %i.n to double
-  %13 = shl nuw i32 %i.n, 1
-  %14 = uitofp i32 %13 to double
-  %i.bl = fmul nnan double %14, %i.bk
+  %i.bk = uitofp nneg i32 %i.n to double          ; 2 uses
+  %13 = fmul nnan double %i.bk, 2.000000e+00
+  %i.bl = fmul double %13, %i.bk
   %i.bm = uitofp nneg i32 %i.q to double
   %i.bn = fmul double %i.bl, %i.bm
   %i.bo = fcmp ugt double %i.bn, 2.621440e+05

@@ -116,9 +116,9 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f, %bb.d, %bb.b
   %.sroa.0.0 = phi ptr [ %i.d, %bb.b ], [ %i.f, %bb.d ], [ %i.h, %bb.f ] ; 2 uses
   %.sink30.i = phi i64 [ %..i, %bb.b ], [ %.32.i, %bb.d ], [ %.34.i, %bb.f ]
-  %.sink.i = phi i64 [ %.31.i, %bb.b ], [ %.33.i, %bb.d ], [ %.35.i, %bb.f ] ; 5 uses
+  %.sink.i = phi i64 [ %.31.i, %bb.b ], [ %.33.i, %bb.d ], [ %.35.i, %bb.f ] ; 4 uses
   %i.i = zext i1 %4 to i64
-  %spec.select = or disjoint i64 %.sink30.i, %i.i ; 6 uses
+  %spec.select = or disjoint i64 %.sink30.i, %i.i ; 5 uses
   %i.j = fsub double %3, %2                       ; 2 uses
   %i.k = call double @llvm.fabs.f64(double %i.j)
   %i.l = fcmp olt double %i.k, f0x3CB0000000000000
@@ -212,11 +212,10 @@ _ZN4mlir6detail15StorageUserBaseINS_5quant20UniformQuantizedTypeENS2_13Quantized
   br label %bb.s
 
 bb.o:                                             ; preds = %bb.g
-  %i.aj = sitofp i64 %spec.select to double       ; 3 uses
-  %i.ak = uitofp nneg i64 %.sink.i to double      ; 3 uses
-  %14 = sub nsw i64 %.sink.i, %spec.select
-  %15 = uitofp nneg i64 %14 to double
-  %i.al = fdiv double %i.j, %15                   ; 2 uses
+  %i.aj = sitofp i64 %spec.select to double       ; 4 uses
+  %i.ak = uitofp nneg i64 %.sink.i to double      ; 4 uses
+  %14 = fsub double %i.ak, %i.aj
+  %i.al = fdiv double %i.j, %14                   ; 2 uses
   %i.am = call noundef double @llvm.fabs.f64(double %i.aj)
   %i.an = insertelement <2 x double> poison, double %2, i64 0
   %i.ao = insertelement <2 x double> %i.an, double %3, i64 1
@@ -477,9 +476,9 @@ bb.s:                                             ; preds = %bb.r
 bb.t:                                             ; preds = %bb.s, %bb.q, %bb.o
   %.sroa.0.0 = phi ptr [ %i.an, %bb.o ], [ %i.ap, %bb.q ], [ %i.ar, %bb.s ]
   %.sink30 = phi i64 [ %., %bb.o ], [ %.32, %bb.q ], [ %.34, %bb.s ]
-  %.sink = phi i64 [ %.31, %bb.o ], [ %.33, %bb.q ], [ %.35, %bb.s ] ; 4 uses
+  %.sink = phi i64 [ %.31, %bb.o ], [ %.33, %bb.q ], [ %.35, %bb.s ] ; 3 uses
   %i.as = zext i1 %6 to i64
-  %spec.select = or disjoint i64 %.sink30, %i.as  ; 6 uses
+  %spec.select = or disjoint i64 %.sink30, %i.as  ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #8
   %i.at = getelementptr inbounds nuw i8, ptr %22, i64 16 ; 3 uses
   store ptr %i.at, ptr %22, align 8, !tbaa !30
@@ -582,10 +581,9 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit:      ; preds = %bb.t
 
 .lr.ph:                                           ; preds = %bb.z, %_ZN4llvm15SmallVectorImplIdE7reserveEm.exit, %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit
   %i.bv = load ptr, ptr %5, align 8, !tbaa !50
-  %i.bw = sitofp i64 %spec.select to double       ; 3 uses
-  %i.bx = uitofp nneg i64 %.sink to double        ; 3 uses
-  %24 = sub nsw i64 %.sink, %spec.select
-  %25 = uitofp nneg i64 %24 to double
+  %i.bw = sitofp i64 %spec.select to double       ; 4 uses
+  %i.bx = uitofp nneg i64 %.sink to double        ; 4 uses
+  %24 = fsub double %i.bx, %i.bw
   %i.by = call double @llvm.fabs.f64(double %i.bw)
   %i.bz = insertelement <2 x double> poison, double %i.by, i64 0
   %i.ca = insertelement <2 x double> %i.bz, double %i.bx, i64 1
@@ -701,7 +699,7 @@ bb.ai:                                            ; preds = %_ZN4llvm23SmallVect
   br label %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE9push_backEl.exit
 
 bb.aj:                                            ; preds = %bb.ad
-  %i.dp = fdiv double %i.cy, %25                  ; 3 uses
+  %i.dp = fdiv double %i.cy, %24                  ; 3 uses
   %i.dq = insertelement <2 x double> poison, double %i.cv, i64 0
   %i.dr = insertelement <2 x double> %i.dq, double %i.cx, i64 1
   %i.ds = insertelement <2 x double> poison, double %i.dp, i64 0

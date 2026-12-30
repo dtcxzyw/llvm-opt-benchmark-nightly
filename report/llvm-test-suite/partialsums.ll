@@ -36,12 +36,11 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.b
-  %.076.int = phi i32 [ 1, %bb.a ], [ %.int, %bb.b ] ; 3 uses
+  %.076.int = phi i32 [ 1, %bb.a ], [ %.int, %bb.b ] ; 2 uses
   %i.a = phi <4 x double> [ zeroinitializer, %bb.a ], [ %i.t, %bb.b ]
-  %indvar.conv = uitofp nneg i32 %.076.int to double ; 6 uses
-  %2 = add nsw i32 %.076.int, -1
-  %3 = sitofp i32 %2 to double
-  %i.b = tail call double @pow(double noundef f0x3FE5555555555555, double noundef %3) #5, !tbaa !7
+  %indvar.conv = uitofp nneg i32 %.076.int to double ; 7 uses
+  %2 = fadd double %indvar.conv, -1.000000e+00
+  %i.b = tail call double @pow(double noundef f0x3FE5555555555555, double noundef %2) #5, !tbaa !7
   %i.c = tail call double @sqrt(double noundef %indvar.conv) #5, !tbaa !7
   %i.d = fdiv double 1.000000e+00, %i.c
   %i.e = fmul double %indvar.conv, %indvar.conv
