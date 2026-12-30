@@ -205,13 +205,11 @@ bb.fj:                                            ; preds = %iostat_draw_header_
   br i1 %.not9, label %._crit_edge293, label %.lr.ph292
 
 bb.fk:                                            ; preds = %.lr.ph290, %bb.gt
-  %.0202289 = phi i1 [ false, %.lr.ph290 ], [ %spec.select232, %bb.gt ]
   %.1217288 = phi i32 [ 0, %.lr.ph290 ], [ %i.wj, %bb.gt ] ; 2 uses
   %.0222287 = phi i64 [ 0, %.lr.ph290 ], [ %i.wi, %bb.gt ] ; 4 uses
-  %i.sh = icmp eq i32 %.1217288, %i.rz
-  %spec.select232 = select i1 %i.sh, i1 true, i1 %.0202289 ; 3 uses
+  %i.sh = icmp eq i32 %.1217288, %i.rz            ; 2 uses
   %i.si = sub i64 %.0200, %.0222287
-  %.0221 = select i1 %spec.select232, i64 %i.si, i64 %spec.select ; 3 uses
+  %.0221 = select i1 %i.sh, i64 %i.si, i64 %spec.select ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
   %i.sj = udiv i64 %.0222287, 1000000
   %i.sk = urem i64 %.0222287, 1000000
@@ -287,7 +285,7 @@ fill_start_time.exit:                             ; preds = %bb.fl, %bb.fm, %bb.
 
 bb.ft:                                            ; preds = %fill_start_time.exit, %fill_start_time.exit, %fill_start_time.exit
   %i.sv = call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 2, ptr noundef @.str.31, i32 noundef %i.bt, ptr noundef nonnull %i.f) ; 0 uses
-  %or.cond5 = and i1 %.not299376, %spec.select232
+  %or.cond5 = and i1 %.not299376, %i.sh
   br i1 %or.cond5, label %bb.fu, label %bb.fv
 
 bb.fu:                                            ; preds = %bb.ft

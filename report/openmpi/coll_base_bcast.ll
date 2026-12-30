@@ -68,12 +68,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %.lr.ph278, %bb.g
   %.0146277 = phi ptr [ %0, %.lr.ph278 ], [ %i.aj, %bb.g ] ; 2 uses
-  %.0148276 = phi i32 [ %6, %.lr.ph278 ], [ %.1149, %bb.g ]
   %.0153275 = phi i32 [ 0, %.lr.ph278 ], [ %i.ak, %bb.g ] ; 3 uses
-  %8 = icmp eq i32 %.0153275, %i.u
-  %9 = mul i32 %.0153275, %6
-  %10 = sub i32 %1, %9
-  %.1149 = select i1 %8, i32 %10, i32 %.0148276   ; 2 uses
   %i.w = load i32, ptr %i.m, align 4, !tbaa !48   ; 2 uses
   %i.x = icmp sgt i32 %i.w, 0
   br i1 %i.x, label %.lr.ph272, label %.._crit_edge273_crit_edge
@@ -83,6 +78,10 @@ bb.d:                                             ; preds = %.lr.ph278, %bb.g
   br label %._crit_edge273
 
 .lr.ph272:                                        ; preds = %bb.d
+  %8 = icmp eq i32 %.0153275, %i.u
+  %9 = mul i32 %.0153275, %6
+  %10 = sub i32 %1, %9
+  %.1149 = select i1 %8, i32 %10, i32 %6
   %i.y = sext i32 %.1149 to i64
   br label %bb.f
 

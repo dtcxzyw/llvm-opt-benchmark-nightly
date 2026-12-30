@@ -205,7 +205,7 @@ _ZNSt12_Vector_baseIN7rocksdb10trie_index15TrieBlockHandleESaIS2_EE13_M_dealloca
   %i.ei = getelementptr [32 x i8], ptr %i.eh, i64 %.0138409 ; 6 uses
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ei, i64 8
   %i.ek = load i64, ptr %i.ej, align 8, !tbaa !92 ; 3 uses
-  %i.el = trunc i64 %i.ek to i32                  ; 3 uses
+  %i.el = trunc i64 %i.ek to i32
   %.not161 = icmp eq i64 %.0138409, 0
   br i1 %.not161, label %.critedge.thread, label %bb.l
 
@@ -299,7 +299,7 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %.critedge.thread
   %i.fw = zext i32 %.1375 to i64                  ; 4 uses
-  %i.fx = and i64 %i.ek, 4294967295               ; 2 uses
+  %i.fx = and i64 %i.ek, 4294967295               ; 4 uses
   %i.fy = load ptr, ptr %i.ei, align 8, !tbaa !104
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fy, i64 %i.fw
   %i.ga = load i8, ptr %i.fz, align 1, !tbaa !62  ; 2 uses
@@ -503,8 +503,7 @@ _ZNSt6vectorIlSaIlEE17_M_realloc_insertIJlEEEvN9__gnu_cxx17__normal_iteratorIPlS
   br label %_ZZN7rocksdb10trie_index16LoudsTrieBuilder6FinishEvEN12PerLevelData8AddLabelEhbl.exit.peel
 
 _ZZN7rocksdb10trie_index16LoudsTrieBuilder6FinishEvEN12PerLevelData8AddLabelEhbl.exit.peel: ; preds = %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit.peel, %bb.ac
-  %lftr.wideiv.peel = trunc nuw i64 %indvars.iv.next466.peel to i32
-  %exitcond468.peel.not = icmp eq i32 %lftr.wideiv.peel, %i.el
+  %exitcond468.peel.not = icmp eq i64 %indvars.iv.next466.peel, %i.fx
   br i1 %exitcond468.peel.not, label %._crit_edge, label %.lr.ph408.peel.next
 
 ._crit_edge:                                      ; preds = %_ZZN7rocksdb10trie_index16LoudsTrieBuilder6FinishEvEN12PerLevelData8AddLabelEhbl.exit, %_ZZN7rocksdb10trie_index16LoudsTrieBuilder6FinishEvEN12PerLevelData8AddLabelEhbl.exit.peel, %.critedge.thread
@@ -732,8 +731,7 @@ _ZNSt6vectorIlSaIlEE17_M_realloc_insertIJlEEEvN9__gnu_cxx17__normal_iteratorIPlS
   br label %_ZZN7rocksdb10trie_index16LoudsTrieBuilder6FinishEvEN12PerLevelData8AddLabelEhbl.exit
 
 _ZZN7rocksdb10trie_index16LoudsTrieBuilder6FinishEvEN12PerLevelData8AddLabelEhbl.exit: ; preds = %bb.ap, %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit
-  %lftr.wideiv = trunc i64 %indvars.iv.next466 to i32
-  %exitcond468.not = icmp eq i32 %lftr.wideiv, %i.el
+  %exitcond468.not = icmp eq i64 %indvars.iv.next466, %i.fx
   br i1 %exitcond468.not, label %._crit_edge, label %.lr.ph408.peel.next, !llvm.loop !223
 
 .loopexit.split-lp396.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIlSaIlEE12_M_check_lenEmPKc.exit, %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit, %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i, %.lr.ph408.peel.next, %bb.r, %_ZNKSt6vectorIlSaIlEE12_M_check_lenEmPKc.exit.peel, %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.peel, %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i.peel, %.loopexit474.invoke, %.lr.ph.preheader

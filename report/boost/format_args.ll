@@ -204,11 +204,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.b, %bb.a
   %.161 = phi i64 [ %.060, %bb.a ], [ %i.g, %bb.b ] ; 5 uses
-  %.058 = phi i64 [ 1, %bb.a ], [ %spec.select, %bb.b ] ; 2 uses
-  %.056 = phi i64 [ %i.b, %bb.a ], [ %i.f, %bb.b ] ; 3 uses
-  %4 = icmp ugt i64 %.056, 9
+  %.058 = phi i64 [ 1, %bb.a ], [ %i.e, %bb.b ]   ; 2 uses
+  %.056 = phi i64 [ %i.b, %bb.a ], [ %i.f, %bb.b ] ; 2 uses
   %i.e = mul i64 %.058, 10
-  %spec.select = select i1 %4, i64 %i.e, i64 %.058 ; 2 uses
   %i.f = udiv i64 %.056, 10
   %i.g = add i64 %.161, 1                         ; 4 uses
   %.not66 = icmp ult i64 %.056, 10
@@ -520,7 +518,7 @@ _ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit78.epil: ; p
 
 .lr.ph141:                                        ; preds = %.loopexit123, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit80
   %.157140 = phi i64 [ %i.dg, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit80 ], [ %i.b, %.loopexit123 ] ; 2 uses
-  %.2139 = phi i64 [ %i.ed, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit80 ], [ %spec.select, %.loopexit123 ] ; 3 uses
+  %.2139 = phi i64 [ %i.ed, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit80 ], [ %.058, %.loopexit123 ] ; 3 uses
   %.3138 = phi i64 [ %i.ec, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit80 ], [ %.262, %.loopexit123 ]
   %.5137 = phi ptr [ %.12, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit80 ], [ %.4, %.loopexit123 ] ; 5 uses
   %i.df = udiv i64 %.157140, %.2139               ; 2 uses
@@ -633,11 +631,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.b, %bb.a
   %.153 = phi i64 [ %spec.select, %bb.a ], [ %i.e, %bb.b ] ; 3 uses
-  %.050 = phi i64 [ 1, %bb.a ], [ %spec.select62, %bb.b ] ; 2 uses
-  %.043 = phi i64 [ %1, %bb.a ], [ %i.d, %bb.b ]  ; 3 uses
-  %4 = icmp ugt i64 %.043, 9
+  %.050 = phi i64 [ 1, %bb.a ], [ %i.c, %bb.b ]   ; 2 uses
+  %.043 = phi i64 [ %1, %bb.a ], [ %i.d, %bb.b ]  ; 2 uses
   %i.c = mul i64 %.050, 10
-  %spec.select62 = select i1 %4, i64 %i.c, i64 %.050 ; 2 uses
   %i.d = udiv i64 %.043, 10
   %i.e = add i64 %.153, 1                         ; 4 uses
   %.not58 = icmp ult i64 %.043, 10
@@ -930,7 +926,7 @@ _ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit67.epil: ; p
 
 .lr.ph126:                                        ; preds = %.loopexit108, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit69
   %.1125 = phi i64 [ %i.cy, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit69 ], [ %1, %.loopexit108 ] ; 2 uses
-  %.2124 = phi i64 [ %i.dv, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit69 ], [ %spec.select62, %.loopexit108 ] ; 3 uses
+  %.2124 = phi i64 [ %i.dv, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit69 ], [ %.050, %.loopexit108 ] ; 3 uses
   %.3123 = phi i64 [ %i.du, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit69 ], [ %.254, %.loopexit108 ]
   %.5122 = phi ptr [ %.11, %_ZN5boost4urls6detail10encode_oneERPccRKNS0_7grammar9lut_charsE.exit69 ], [ %.4, %.loopexit108 ] ; 5 uses
   %i.cx = udiv i64 %.1125, %.2124                 ; 2 uses

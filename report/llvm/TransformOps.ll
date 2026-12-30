@@ -206,8 +206,7 @@ _ZN4mlir9transform7YieldOp11getOperandsEv.exit:   ; preds = %._crit_edge, %bb.o
   br i1 %.not3.not34131, label %.lr.ph136, label %.loopexit
 
 .lr.ph136:                                        ; preds = %_ZN4mlir9transform7YieldOp11getOperandsEv.exit, %bb.aa
-  %.sroa.654.0134 = phi i64 [ %11, %bb.aa ], [ 0, %_ZN4mlir9transform7YieldOp11getOperandsEv.exit ] ; 3 uses
-  %.sroa.15.0132 = phi i64 [ %i.dr, %bb.aa ], [ 0, %_ZN4mlir9transform7YieldOp11getOperandsEv.exit ] ; 3 uses
+  %.sroa.15.0132 = phi i64 [ %i.dr, %bb.aa ], [ 0, %_ZN4mlir9transform7YieldOp11getOperandsEv.exit ] ; 5 uses
   %.not150 = icmp eq i64 %.sroa.15.0132, %i.bw    ; 2 uses
   br i1 %.not150, label %_ZN4llvm6detail13deref_or_noneINS0_27indexed_accessor_range_baseIN4mlir11ResultRangeEPNS3_6detail12OpResultImplENS3_8OpResultES8_S8_E8iteratorEEESt8optionalINSt12remove_constINSt16remove_referenceIDTdefp_EE4typeEE4typeEERKT_SM_.exit.i.i, label %bb.p
 
@@ -217,7 +216,7 @@ bb.p:                                             ; preds = %.lr.ph136
 
 _ZN4llvm6detail13deref_or_noneINS0_27indexed_accessor_range_baseIN4mlir11ResultRangeEPNS3_6detail12OpResultImplENS3_8OpResultES8_S8_E8iteratorEEESt8optionalINSt12remove_constINSt16remove_referenceIDTdefp_EE4typeEE4typeEERKT_SM_.exit.i.i: ; preds = %bb.p, %.lr.ph136
   %.sroa.03.0.i.i = phi ptr [ %i.cj, %bb.p ], [ undef, %.lr.ph136 ]
-  %.not149 = icmp eq i64 %.sroa.654.0134, %i.ch
+  %.not149 = icmp eq i64 %.sroa.15.0132, %i.ch
   %brmerge151 = or i1 %.not149, %.not150
   br i1 %brmerge151, label %_ZNK4llvm6detail20zip_longest_iteratorIJNS0_27indexed_accessor_range_baseIN4mlir11ResultRangeEPNS3_6detail12OpResultImplENS3_8OpResultES8_S8_E8iteratorENS2_INS3_12OperandRangeEPNS3_9OpOperandENS3_5ValueESE_SE_E8iteratorEEEdeEv.exit.thread, label %_ZNRSt8optionalIN4mlir5ValueEE5valueEv.exit43
 
@@ -294,7 +293,7 @@ _ZN4mlir18InFlightDiagnosticD2Ev.exit41:          ; preds = %bb.u, %bb.v
   br label %.loopexit
 
 _ZNRSt8optionalIN4mlir5ValueEE5valueEv.exit43:    ; preds = %_ZN4llvm6detail13deref_or_noneINS0_27indexed_accessor_range_baseIN4mlir11ResultRangeEPNS3_6detail12OpResultImplENS3_8OpResultES8_S8_E8iteratorEEESt8optionalINSt12remove_constINSt16remove_referenceIDTdefp_EE4typeEE4typeEERKT_SM_.exit.i.i
-  %i.de = getelementptr inbounds nuw [32 x i8], ptr %.sroa.0.0.i.i.i.i.i, i64 %.sroa.654.0134
+  %i.de = getelementptr inbounds nuw [32 x i8], ptr %.sroa.0.0.i.i.i.i.i, i64 %.sroa.15.0132
   %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 24
   %.sroa.0.0.copyload.i.i.i.i.i = load ptr, ptr %i.df, align 8, !tbaa !134, !noalias !735
   %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.03.0.i.i, i64 8
@@ -341,10 +340,9 @@ _ZN4mlir18InFlightDiagnosticD2Ev.exit46:          ; preds = %bb.y, %bb.z
   br label %.loopexit
 
 bb.aa:                                            ; preds = %_ZNRSt8optionalIN4mlir5ValueEE5valueEv.exit43
-  %i.dr = add nuw nsw i64 %.sroa.15.0132, 1       ; 2 uses
-  %11 = add nuw nsw i64 %.sroa.654.0134, 1        ; 2 uses
+  %i.dr = add nuw nsw i64 %.sroa.15.0132, 1       ; 3 uses
   %i.ds = icmp ne i64 %i.dr, %i.bw
-  %i.dt = icmp ne i64 %11, %i.ch
+  %i.dt = icmp ne i64 %i.dr, %i.ch
   %.not3.not34 = select i1 %i.ds, i1 true, i1 %i.dt
   br i1 %.not3.not34, label %.lr.ph136, label %.loopexit
 

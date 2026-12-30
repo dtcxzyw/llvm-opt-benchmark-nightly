@@ -75,12 +75,11 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
 .outer:                                           ; preds = %.split.us, %bb.i
   %.132.ph = phi i64 [ %i.ab, %.split.us ], [ %.031, %bb.i ] ; 4 uses
   %.0.ph = phi i32 [ %i.z, %.split.us ], [ 0, %bb.i ] ; 3 uses
-  %i.q = icmp sgt i64 %.132.ph, 0                 ; 2 uses
+  %i.q = icmp sgt i64 %.132.ph, 0
   %i.r = icmp slt i64 %.132.ph, 1281
   %i.s = shl i64 %.132.ph, 32
   %i.t = ashr exact i64 %i.s, 32
-  %3 = select i1 %i.r, i64 %i.t, i64 1024
-  %.030 = select i1 %i.q, i64 %3, i64 1280        ; 2 uses
+  %.030 = select i1 %i.r, i64 %i.t, i64 1024
   br i1 %i.q, label %.outer.split.us, label %.outer41
 
 bb.j:                                             ; preds = %.outer.split.us
@@ -122,7 +121,7 @@ bb.l:                                             ; preds = %.outer.split.us, %b
   br label %bb.m
 
 bb.m:                                             ; preds = %.outer41, %bb.o
-  %i.ah = call i64 @fread(ptr noundef nonnull %i.a, i64 noundef 1, i64 noundef %.030, ptr noundef nonnull %i.c)
+  %i.ah = call i64 @fread(ptr noundef nonnull %i.a, i64 noundef 1, i64 noundef 1280, ptr noundef nonnull %i.c)
   %i.ai = trunc i64 %i.ah to i32                  ; 5 uses
   %i.aj = call i32 @ferror(ptr noundef nonnull %i.c) #9
   %.not = icmp eq i32 %i.aj, 0

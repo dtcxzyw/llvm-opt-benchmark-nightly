@@ -202,11 +202,10 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.d
-  %.sroa.5.011 = phi i8 [ 0, %bb.a ], [ %2, %bb.d ] ; 4 uses
-  %i.c = icmp eq i8 %.sroa.5.011, -1
-  %2 = add nuw i8 %.sroa.5.011, 1
-  %3 = zext i8 %.sroa.5.011 to i64
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 %3
+  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.d ] ; 4 uses
+  %i.c = icmp eq i64 %indvars.iv, 255
+  %indvars.iv.next = add nuw i64 %indvars.iv, 1
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv
   %i.e = load i8, ptr %i.d, align 1, !range !15, !noundef !5
   %i.f = trunc nuw i8 %i.e to i1
   br i1 %i.f, label %bb.e, label %bb.d
@@ -221,8 +220,8 @@ bb.d:                                             ; preds = %bb.e, %bb.b
 
 bb.e:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %4 = zext i8 %.sroa.5.011 to i32
-  store i32 %4, ptr %i.a, align 4
+  %2 = trunc nuw i64 %indvars.iv to i32
+  store i32 %2, ptr %i.a, align 4
   %i.h = call noundef nonnull align 8 ptr @_RNvMs4_NtNtCs4NRVxsYgnAr_4core3fmt8buildersNtB5_8DebugSet5entry(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull %i.a, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @99) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.d

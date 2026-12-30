@@ -204,29 +204,27 @@ vector.body69:                                    ; preds = %bb.d, %vector.body6
   br i1 %i.az, label %vector.body74, label %vector.body69, !llvm.loop !24
 
 vector.body74:                                    ; preds = %vector.body69, %vector.body74
-  %index75 = phi i32 [ %index.next78.1, %vector.body74 ], [ 0, %vector.body69 ] ; 3 uses
+  %index78 = phi i64 [ %index.next81.1, %vector.body74 ], [ 0, %vector.body69 ] ; 3 uses
   %vec.ind76 = phi <8 x i16> [ %vec.ind.next79.1, %vector.body74 ], [ <i16 0, i16 1, i16 2, i16 3, i16 4, i16 5, i16 6, i16 7>, %vector.body69 ] ; 5 uses
-  %step.add77 = add nuw <8 x i16> %vec.ind76, splat (i16 8)
-  %1 = zext nneg i32 %index75 to i64
-  %i.ba = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %1 ; 2 uses
+  %step.add77 = add <8 x i16> %vec.ind76, splat (i16 8)
+  %i.ba = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %index78 ; 2 uses
   %i.bb = and <8 x i16> %vec.ind76, splat (i16 255)
   %i.bc = and <8 x i16> %step.add77, splat (i16 255)
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ba, i64 16
   store <8 x i16> %i.bb, ptr %i.ba, align 2
   store <8 x i16> %i.bc, ptr %i.bd, align 2
-  %vec.ind.next79 = add nuw <8 x i16> %vec.ind76, splat (i16 16)
-  %step.add77.1 = add nuw <8 x i16> %vec.ind76, splat (i16 24)
-  %2 = zext nneg i32 %index75 to i64
-  %i.be = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %2 ; 2 uses
+  %vec.ind.next79 = add <8 x i16> %vec.ind76, splat (i16 16)
+  %step.add77.1 = add <8 x i16> %vec.ind76, splat (i16 24)
+  %i.be = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %index78 ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 32
   %i.bg = and <8 x i16> %vec.ind.next79, splat (i16 255)
   %i.bh = and <8 x i16> %step.add77.1, splat (i16 255)
   %i.bi = getelementptr inbounds nuw i8, ptr %i.be, i64 48
   store <8 x i16> %i.bg, ptr %i.bf, align 2
   store <8 x i16> %i.bh, ptr %i.bi, align 2
-  %index.next78.1 = add nuw nsw i32 %index75, 32  ; 2 uses
-  %vec.ind.next79.1 = add nuw <8 x i16> %vec.ind76, splat (i16 32)
-  %i.bj = icmp eq i32 %index.next78.1, 65536
+  %index.next81.1 = add nuw nsw i64 %index78, 32  ; 2 uses
+  %vec.ind.next79.1 = add <8 x i16> %vec.ind76, splat (i16 32)
+  %i.bj = icmp eq i64 %index.next81.1, 65536
   br i1 %i.bj, label %middle.block80, label %vector.body74, !llvm.loop !25
 
 middle.block80:                                   ; preds = %vector.body74
@@ -442,29 +440,27 @@ bb.b:                                             ; preds = %bb.b, %middle.block
   br i1 %exitcond44.not.3, label %.preheader, label %bb.b
 
 vector.body46:                                    ; preds = %vector.body46, %vector.body
-  %index47 = phi i32 [ 0, %vector.body ], [ %index.next50.1, %vector.body46 ] ; 3 uses
+  %index50 = phi i64 [ 0, %vector.body ], [ %index.next53.1, %vector.body46 ] ; 3 uses
   %vec.ind48 = phi <8 x i16> [ <i16 0, i16 1, i16 2, i16 3, i16 4, i16 5, i16 6, i16 7>, %vector.body ], [ %vec.ind.next51.1, %vector.body46 ] ; 5 uses
-  %step.add49 = add nuw <8 x i16> %vec.ind48, splat (i16 8)
-  %1 = zext nneg i32 %index47 to i64
-  %i.av = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %1 ; 2 uses
+  %step.add49 = add <8 x i16> %vec.ind48, splat (i16 8)
+  %i.av = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %index50 ; 2 uses
   %i.aw = and <8 x i16> %vec.ind48, splat (i16 255)
   %i.ax = and <8 x i16> %step.add49, splat (i16 255)
   %i.ay = getelementptr inbounds nuw i8, ptr %i.av, i64 16
   store <8 x i16> %i.aw, ptr %i.av, align 8
   store <8 x i16> %i.ax, ptr %i.ay, align 8
-  %vec.ind.next51 = add nuw <8 x i16> %vec.ind48, splat (i16 16)
-  %step.add49.1 = add nuw <8 x i16> %vec.ind48, splat (i16 24)
-  %2 = zext nneg i32 %index47 to i64
-  %i.az = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %2 ; 2 uses
+  %vec.ind.next51 = add <8 x i16> %vec.ind48, splat (i16 16)
+  %step.add49.1 = add <8 x i16> %vec.ind48, splat (i16 24)
+  %i.az = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %index50 ; 2 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 32
   %i.bb = and <8 x i16> %vec.ind.next51, splat (i16 255)
   %i.bc = and <8 x i16> %step.add49.1, splat (i16 255)
   %i.bd = getelementptr inbounds nuw i8, ptr %i.az, i64 48
   store <8 x i16> %i.bb, ptr %i.ba, align 8
   store <8 x i16> %i.bc, ptr %i.bd, align 8
-  %index.next50.1 = add nuw nsw i32 %index47, 32  ; 2 uses
-  %vec.ind.next51.1 = add nuw <8 x i16> %vec.ind48, splat (i16 32)
-  %i.be = icmp eq i32 %index.next50.1, 65536
+  %index.next53.1 = add nuw nsw i64 %index50, 32  ; 2 uses
+  %vec.ind.next51.1 = add <8 x i16> %vec.ind48, splat (i16 32)
+  %i.be = icmp eq i64 %index.next53.1, 65536
   br i1 %i.be, label %middle.block52, label %vector.body46, !llvm.loop !27
 
 middle.block52:                                   ; preds = %vector.body46

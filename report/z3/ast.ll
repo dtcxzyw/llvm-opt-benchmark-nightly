@@ -205,7 +205,8 @@ _ZN6vectorIjLb0EjE3endEv.exit.preheader:          ; preds = %bb.a
   br label %_ZN6id_gen11set_next_idEj.exit.split.us.us
 
 _ZN6id_gen11set_next_idEj.exit.split.us.us:       ; preds = %_ZN6id_gen11set_next_idEj.exit.split.us.us.backedge, %.split36.us.split
-  %.08.us40 = phi i32 [ %1, %.split36.us.split ], [ %.08.us40.be, %_ZN6id_gen11set_next_idEj.exit.split.us.us.backedge ] ; 6 uses
+  %.08.us40 = phi i32 [ %1, %.split36.us.split ], [ %indvars.iv56, %_ZN6id_gen11set_next_idEj.exit.split.us.us.backedge ] ; 6 uses
+  %indvars.iv56 = add i32 %.08.us40, 1
   br i1 %i.p, label %.lr.ph.i.us.preheader, label %.lr.ph34.us.preheader
 
 .lr.ph.i.us.preheader:                            ; preds = %_ZN6id_gen11set_next_idEj.exit.split.us.us
@@ -233,15 +234,12 @@ _ZN6id_gen11set_next_idEj.exit.split.us.us:       ; preds = %_ZN6id_gen11set_nex
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !86
   %i.z = load i32, ptr %i.y, align 4, !tbaa !131
   %.not.us140 = icmp eq i32 %i.z, %.08.us40
-  %2 = add i32 %.08.us40, 1
   br i1 %.not.us140, label %_ZN6id_gen11set_next_idEj.exit.split.us.us.backedge, label %.lr.ph145
 
 _ZN6id_gen11set_next_idEj.exit.split.us.us.backedge: ; preds = %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us, %.lr.ph34.us.preheader
-  %.08.us40.be = phi i32 [ %2, %.lr.ph34.us.preheader ], [ %3, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us ]
   br label %_ZN6id_gen11set_next_idEj.exit.split.us.us
 
 .lr.ph145:                                        ; preds = %.lr.ph34.us.preheader, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us
-  %.2.us144 = phi i32 [ %.2.us, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us ], [ %.08.us40, %.lr.ph34.us.preheader ] ; 3 uses
   %.sroa.9.031.us143 = phi ptr [ %.sroa.9.1.us, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us ], [ %.sink.i.i.us74, %.lr.ph34.us.preheader ]
   %.sroa.014.032.us142 = phi ptr [ %.sroa.014.4.us, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us ], [ %.sink.i.i.us74, %.lr.ph34.us.preheader ] ; 2 uses
   %i.aa = load ptr, ptr %.sroa.9.031.us143, align 8, !tbaa !199 ; 2 uses
@@ -272,9 +270,7 @@ _ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit.us: ; p
   %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.9.1.us, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !86
   %i.ak = load i32, ptr %i.aj, align 4, !tbaa !131
-  %.not.us = icmp eq i32 %i.ak, %.2.us144         ; 2 uses
-  %3 = add i32 %.2.us144, 1                       ; 2 uses
-  %.2.us = select i1 %.not.us, i32 %3, i32 %.2.us144
+  %.not.us = icmp eq i32 %i.ak, %.08.us40
   br i1 %.not.us, label %_ZN6id_gen11set_next_idEj.exit.split.us.us.backedge, label %.lr.ph145, !llvm.loop !678
 
 _ZNK10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE5beginEv.exit._crit_edge.split.us: ; preds = %.lr.ph.i.us.preheader, %.lr.ph.i.us, %.split36.us
@@ -287,7 +283,9 @@ _ZNK10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE5beginEv.exit._crit_edge.
   br label %_ZNK10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE5beginEv.exit._crit_edge
 
 _ZN6vectorIjLb0EjE3endEv.exit:                    ; preds = %_ZN6vectorIjLb0EjE3endEv.exit.backedge, %_ZN6vectorIjLb0EjE3endEv.exit.preheader
-  %storemerge = phi i32 [ %1, %_ZN6vectorIjLb0EjE3endEv.exit.preheader ], [ %storemerge.be, %_ZN6vectorIjLb0EjE3endEv.exit.backedge ] ; 12 uses
+  %indvars.iv.in = phi i32 [ %1, %_ZN6vectorIjLb0EjE3endEv.exit.preheader ], [ %indvars.iv, %_ZN6vectorIjLb0EjE3endEv.exit.backedge ]
+  %storemerge = phi i32 [ %1, %_ZN6vectorIjLb0EjE3endEv.exit.preheader ], [ %storemerge.be, %_ZN6vectorIjLb0EjE3endEv.exit.backedge ] ; 11 uses
+  %indvars.iv = add i32 %indvars.iv.in, 1         ; 3 uses
   store i32 %storemerge, ptr %i.a, align 8, !tbaa !320
   %i.al = load i32, ptr %i.e, align 4, !tbaa !77  ; 3 uses
   %i.am = zext i32 %i.al to i64                   ; 3 uses
@@ -392,7 +390,7 @@ _ZN6vectorIjLb0EjE3endEv.exit1:                   ; preds = %bb.d, %_ZN6vectorIj
   br i1 %.not12, label %_ZN6id_gen11set_next_idEj.exit.split, label %_ZN6vectorIjLb0EjE3endEv.exit.backedge
 
 _ZN6vectorIjLb0EjE3endEv.exit.backedge:           ; preds = %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit, %_ZN6vectorIjLb0EjE3endEv.exit1, %.lr.ph34.preheader
-  %storemerge.be = phi i32 [ %i.br, %_ZN6vectorIjLb0EjE3endEv.exit1 ], [ %4, %.lr.ph34.preheader ], [ %5, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit ]
+  %storemerge.be = phi i32 [ %i.br, %_ZN6vectorIjLb0EjE3endEv.exit1 ], [ %indvars.iv, %.lr.ph34.preheader ], [ %indvars.iv, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit ]
   br label %_ZN6vectorIjLb0EjE3endEv.exit
 
 _ZN6id_gen11set_next_idEj.exit.split:             ; preds = %_ZN6vectorIjLb0EjE3endEv.exit1
@@ -433,11 +431,9 @@ _ZN6id_gen11set_next_idEj.exit.split:             ; preds = %_ZN6vectorIjLb0EjE3
   %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !86
   %i.ce = load i32, ptr %i.cd, align 4, !tbaa !131
   %.not131 = icmp eq i32 %i.ce, %storemerge
-  %4 = add i32 %storemerge, 1
   br i1 %.not131, label %_ZN6vectorIjLb0EjE3endEv.exit.backedge, label %.lr.ph136
 
 .lr.ph136:                                        ; preds = %.lr.ph34.preheader, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit
-  %.2135 = phi i32 [ %.2, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit ], [ %storemerge, %.lr.ph34.preheader ] ; 3 uses
   %.sroa.9.031134 = phi ptr [ %.sroa.9.1, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit ], [ %.sroa.014.1, %.lr.ph34.preheader ]
   %.sroa.014.032133 = phi ptr [ %.sroa.014.4, %_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit ], [ %.sroa.014.1, %.lr.ph34.preheader ] ; 2 uses
   %i.cf = load ptr, ptr %.sroa.9.031134, align 8, !tbaa !199 ; 2 uses
@@ -468,9 +464,7 @@ _ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorppEv.exit: ; pred
   %i.cn = getelementptr inbounds nuw i8, ptr %.sroa.9.1, i64 8
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !86
   %i.cp = load i32, ptr %i.co, align 4, !tbaa !131
-  %.not = icmp eq i32 %i.cp, %.2135               ; 2 uses
-  %5 = add i32 %.2135, 1                          ; 2 uses
-  %.2 = select i1 %.not, i32 %5, i32 %.2135
+  %.not = icmp eq i32 %i.cp, %storemerge
   br i1 %.not, label %_ZN6vectorIjLb0EjE3endEv.exit.backedge, label %.lr.ph136
 
 _ZNK10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE5beginEv.exit._crit_edge: ; preds = %_ZN6id_gen11set_next_idEj.exit.split, %bb.l, %bb.m, %.lr.ph.i.._ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE8iteratorC2EPNS5_4cellES8_.exit.loopexit_crit_edge.i_crit_edge, %._crit_edge35.split.us, %_ZNK10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE5beginEv.exit._crit_edge.split.us

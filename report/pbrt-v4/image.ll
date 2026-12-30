@@ -205,7 +205,7 @@ _ZNK4pbrt7Bounds2IiEeqERKS1_.exit.thread121:      ; preds = %bb.an, %_ZNK4pbrt7B
   %.11.us = phi ptr [ %.us-phi, %._crit_edge93.split.us.us ], [ %2, %.preheader87.preheader.split.us ] ; 2 uses
   %.04694.us = phi i32 [ %i.xk, %._crit_edge93.split.us.us ], [ %.sroa.2.0.extract.trunc.i.i, %.preheader87.preheader.split.us ] ; 7 uses
   %i.sb = icmp sgt i32 %.04694.us, -1
-  %i.sc = icmp slt i32 %.04694.us, 0              ; 2 uses
+  %i.sc = icmp slt i32 %.04694.us, 0
   br i1 %i.sb, label %.preheader.preheader.i130.us.us, label %.preheader.preheader.i130.us.us.us
 
 .preheader.preheader.i130.us.us.us:               ; preds = %.preheader87.us, %._crit_edge151.loopexit.us.us.us
@@ -405,30 +405,23 @@ vec.epilog.middle.block367:                       ; preds = %vec.epilog.vector.b
   %i.uv = icmp sgt i32 %i.uu, -1
   %i.uw = icmp slt i32 %i.uu, %.sroa.0.0.extract.trunc.i64126.us.us
   %or.cond.i129.us.us = select i1 %i.uv, i1 %i.uw, i1 false
-  br i1 %or.cond.i129.us.us, label %.preheader.1.i144.us.us, label %bb.ap
+  br i1 %or.cond.i129.us.us, label %iter.check, label %bb.ap
 
 bb.ap:                                            ; preds = %.preheader.preheader.i130.us.us
   %i.ux = add nsw i32 %.sroa.0.0.extract.trunc.i64126.us.us, -1
   %i.uy = icmp slt i32 %i.uu, 0
   %..i140.us.us = tail call i32 @llvm.smin.i32(i32 %i.uu, i32 %i.ux)
   %.052.i141.us.us = select i1 %i.uy, i32 0, i32 %..i140.us.us
-  br label %.preheader.1.i144.us.us
-
-.preheader.1.i144.us.us:                          ; preds = %bb.ap, %.preheader.preheader.i130.us.us
-  %.sroa.0.0142.us.us = phi i32 [ %i.uu, %.preheader.preheader.i130.us.us ], [ %.052.i141.us.us, %bb.ap ]
-  %4 = icmp slt i32 %.04694.us, %.sroa.9.0.extract.trunc.i128.us.us
-  br i1 %4, label %iter.check, label %5
-
-5:                                                ; preds = %.preheader.1.i144.us.us
-  %6 = add nsw i32 %.sroa.9.0.extract.trunc.i128.us.us, -1
-  %..1.i145.us.us = tail call i32 @llvm.smin.i32(i32 %.04694.us, i32 %6)
-  %.052.1.i146.us.us = select i1 %i.sc, i32 0, i32 %..1.i145.us.us
   br label %iter.check
 
-iter.check:                                       ; preds = %5, %.preheader.1.i144.us.us
-  %.sroa.12.2.ph148.us.us.a = phi i32 [ %.052.1.i146.us.us, %5 ], [ %.04694.us, %.preheader.1.i144.us.us ]
-  %i.uz = mul i32 %.sroa.12.2.ph148.us.us.a, %.sroa.0.0.extract.trunc.i64126.us.us
-  %i.va = add i32 %i.uz, %.sroa.0.0142.us.us
+iter.check:                                       ; preds = %bb.ap, %.preheader.preheader.i130.us.us
+  %.sroa.12.2.ph148.us.us.a = phi i32 [ %i.uu, %.preheader.preheader.i130.us.us ], [ %.052.i141.us.us, %bb.ap ]
+  %4 = icmp slt i32 %.04694.us, %.sroa.9.0.extract.trunc.i128.us.us
+  %5 = add nsw i32 %.sroa.9.0.extract.trunc.i128.us.us, -1
+  %..1.i145.us.us = tail call i32 @llvm.smin.i32(i32 %.04694.us, i32 %5)
+  %.sroa.12.2.ph148.us.us = select i1 %4, i32 %.04694.us, i32 %..1.i145.us.us
+  %i.uz = mul i32 %.sroa.12.2.ph148.us.us, %.sroa.0.0.extract.trunc.i64126.us.us
+  %i.va = add i32 %i.uz, %.sroa.12.2.ph148.us.us.a
   %i.vb = mul i32 %i.va, %i.z
   %i.vc = sext i32 %i.vb to i64                   ; 7 uses
   br i1 %min.iters.check, label %.lr.ph155.us.us.preheader, label %vector.memcheck

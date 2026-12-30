@@ -205,14 +205,12 @@ bb.fx:                                            ; preds = %bb.fw
 bb.fy:                                            ; preds = %bb.ip, %.lr.ph.i
   %.sroa.023.0489.i = phi i64 [ 0, %.lr.ph.i ], [ %i.zo, %bb.ip ] ; 2 uses
   %.sroa.0.0488.i = phi ptr [ %i.yk, %.lr.ph.i ], [ %i.agk, %bb.ip ] ; 5 uses
-  %.sroa.3.0487.i = phi i64 [ %i.yj, %.lr.ph.i ], [ %i.agl, %bb.ip ] ; 6 uses
+  %.sroa.3.0487.i = phi i64 [ %i.yj, %.lr.ph.i ], [ %i.agl, %bb.ip ] ; 5 uses
   %i.zo = add nuw nsw i64 %.sroa.023.0489.i, 1    ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x), !noalias !10703
   store ptr %.sroa.0.0488.i, ptr %i.x, align 8, !noalias !10704
   store i64 %.sroa.3.0487.i, ptr %i.yx, align 8, !noalias !10704
-  %.not.i.i.i.i.i.i.i = icmp samesign ult i64 %.sroa.3.0487.i, 8 ; 2 uses
-  %3 = sub nuw nsw i64 8, %.sroa.3.0487.i
-  %.sroa.3.0.i.i.i.i.i.i.i = select i1 %.not.i.i.i.i.i.i.i, i64 %3, i64 8 ; 2 uses
+  %.not.i.i.i.i.i.i.i = icmp samesign ult i64 %.sroa.3.0487.i, 8
   br i1 %.not.i.i.i.i.i.i.i, label %bb.gd, label %bb.fz
 
 bb.fz:                                            ; preds = %bb.fy
@@ -245,7 +243,7 @@ bb.fz:                                            ; preds = %bb.fy
 
 bb.ga:                                            ; preds = %.lr.ph.i.i.i.i.i.i
   %i.zv = load i64, ptr %i.yz, align 8, !noalias !10707, !noundef !5 ; 3 uses
-  %.not2.i.i.i.i.i.i = icmp ugt i64 %i.zv, %.sroa.3.0.i.i.i.i.i.i.i
+  %.not2.i.i.i.i.i.i = icmp ugt i64 %i.zv, 8
   br i1 %.not2.i.i.i.i.i.i, label %bb.gc, label %.loopexit186.i.i.i, !prof !28
 
 bb.gb:                                            ; preds = %.lr.ph.i.i.i.i.i.i
@@ -260,7 +258,7 @@ bb.gb:                                            ; preds = %.lr.ph.i.i.i.i.i.i
   br i1 %.not.i.i.i.i.i.i, label %.loopexit186.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
 bb.gc:                                            ; preds = %bb.ga
-  invoke void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.zv, i64 noundef range(i64 0, -9223372036854775808) %.sroa.3.0.i.i.i.i.i.i.i, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #26
+  invoke void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.zv, i64 noundef range(i64 0, -9223372036854775808) 8, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #26
           to label %.noexc34.i unwind label %.thread.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.lo2142, !noalias !10708
 
 .noexc34.i:                                       ; preds = %bb.gc
