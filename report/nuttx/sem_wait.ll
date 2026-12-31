@@ -69,12 +69,12 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.e
   %i.p = and i32 %i.m, 2147483646
   %.not56 = icmp eq i32 %i.p, 2147483646
-  br i1 %.not56, label %.thread, label %.split
+  br i1 %.not56, label %bb.y, label %.split
 
 .split:                                           ; preds = %bb.g
   %i.q = call ptr @nxsched_get_tcb(i32 noundef %i.n) #8 ; 2 uses
   %i.r = icmp eq ptr %i.q, null
-  br i1 %i.r, label %.thread, label %bb.i
+  br i1 %i.r, label %bb.y, label %bb.i
 
 bb.h:                                             ; preds = %bb.d
   %i.s = atomicrmw volatile sub ptr %0, i32 1 acq_rel, align 8
@@ -204,9 +204,9 @@ bb.w:                                             ; preds = %.critedge.i
 nxsched_add_prioritized.exit:                     ; preds = %bb.t, %bb.u, %bb.v, %bb.w
   %i.au = call ptr asm sideeffect "movq %gs:(${1:c}), $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(i64 8) #7, !srcloc !15
   call void @up_switch_context(ptr noundef %i.au, ptr noundef nonnull %i.b) #8
-  %i.av = load i16, ptr %i.ac, align 2
+  %i.av = load i16, ptr %i.ac, align 2            ; 2 uses
   %i.aw = sext i16 %i.av to i32
-  %i.ax = sub nsw i32 0, %i.aw                    ; 2 uses
+  %i.ax = sub nsw i32 0, %i.aw
   %.not59 = icmp eq i8 %i.aa, 0
   br i1 %.not59, label %.thread, label %bb.x
 
@@ -214,13 +214,12 @@ bb.x:                                             ; preds = %nxsched_add_priorit
   call void @sched_unlock() #8
   br label %.thread
 
-.thread:                                          ; preds = %bb.g, %.split, %nxsched_add_prioritized.exit, %bb.x
-  %.051 = phi i32 [ %i.ax, %bb.x ], [ %i.ax, %nxsched_add_prioritized.exit ], [ 0, %.split ], [ 0, %bb.g ] ; 2 uses
-  %i.ay = icmp eq i32 %.051, 0
+.thread:                                          ; preds = %nxsched_add_prioritized.exit, %bb.x
+  %i.ay = icmp eq i16 %i.av, 0
   %or.cond = select i1 %i.f, i1 %i.ay, i1 false
   br i1 %or.cond, label %bb.y, label %bb.z
 
-bb.y:                                             ; preds = %.thread
+bb.y:                                             ; preds = %bb.g, %.split, %.thread
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ba = load ptr, ptr %i.az, align 8
   %i.bb = icmp eq ptr %i.ba, null
@@ -232,7 +231,7 @@ bb.y:                                             ; preds = %.thread
   br label %bb.z
 
 bb.z:                                             ; preds = %.thread68.a, %bb.y, %.thread
-  %.05171 = phi i32 [ 0, %.thread68.a ], [ 0, %bb.y ], [ %.051, %.thread ] ; 2 uses
+  %.05171 = phi i32 [ 0, %bb.y ], [ %i.ax, %.thread ], [ 0, %.thread68.a ] ; 2 uses
   %i.bg = and i64 %i.g, 512
   %.not73 = icmp eq i64 %i.bg, 0
   br i1 %.not73, label %up_irq_restore.exit60, label %bb.aa

@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.b
   %i.q = call ptr @ures_openDirect_78(ptr noundef null, ptr noundef nonnull @_ZN6icu_78L10gMetaZonesE, ptr noundef nonnull %i.a) ; 8 uses
   %i.r = call ptr @ures_getByKey_78(ptr noundef %i.q, ptr noundef nonnull @_ZN6icu_78L16gMapTimezonesTagE, ptr noundef %i.q, ptr noundef nonnull %i.a) ; 0 uses
   %i.s = call ptr @ures_getByKey_78(ptr noundef %i.q, ptr noundef nonnull %i.c, ptr noundef %i.q, ptr noundef nonnull %i.a) ; 0 uses
-  %i.t = load i32, ptr %i.a, align 4, !tbaa !11   ; 2 uses
+  %i.t = load i32, ptr %i.a, align 4, !tbaa !11
   %i.u = icmp sgt i32 %i.t, 0
   br i1 %i.u, label %.thread, label %bb.e
 
@@ -223,7 +223,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ac = select i1 %i.x, i32 %i.ab, i32 %i.z     ; 2 uses
   %i.ad = and i32 %i.ac, -2
   %switch = icmp eq i32 %i.ad, 2
-  br i1 %switch, label %bb.f, label %bb.h
+  br i1 %switch, label %bb.f, label %bb.i
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = call noundef i32 @_ZNK6icu_7813UnicodeString7extractEiiPciNS0_10EInvariantE(ptr noundef nonnull align 8 dereferenceable(64) %1, i32 noundef 0, i32 noundef %i.ac, ptr noundef nonnull %i.c, i32 noundef 129, i32 noundef 0)
@@ -239,20 +239,19 @@ bb.g:                                             ; preds = %bb.f
   store i32 0, ptr %i.a, align 4, !tbaa !11
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g
-  %3 = phi i32 [ 0, %bb.g ], [ %i.ai, %bb.f ], [ %i.t, %bb.e ]
-  %.0 = phi ptr [ %i.ah, %bb.g ], [ %i.ah, %bb.f ], [ null, %bb.e ] ; 2 uses
+bb.h:                                             ; preds = %bb.f, %bb.g
+  %3 = phi i32 [ 0, %bb.g ], [ %i.ai, %bb.f ]
   %i.ak = icmp slt i32 %3, 1
-  %i.al = icmp eq ptr %.0, null
+  %i.al = icmp eq ptr %i.ah, null
   %or.cond = select i1 %i.ak, i1 %i.al, i1 false
   br i1 %or.cond, label %bb.i, label %bb.j
 
-bb.i:                                             ; preds = %bb.h
+bb.i:                                             ; preds = %bb.e, %bb.h
   %i.am = call ptr @ures_getStringByKey_78(ptr noundef %i.q, ptr noundef nonnull @_ZN6icu_78L9gWorldTagE, ptr noundef nonnull %i.b, ptr noundef nonnull %i.a)
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.h, %bb.i
-  %.1 = phi ptr [ %i.am, %bb.i ], [ %.0, %bb.h ]  ; 2 uses
+  %.1 = phi ptr [ %i.am, %bb.i ], [ %i.ah, %bb.h ] ; 2 uses
   call void @ures_close_78(ptr noundef %i.q)
   %i.an = icmp eq ptr %.1, null
   br i1 %i.an, label %bb.k, label %bb.l
