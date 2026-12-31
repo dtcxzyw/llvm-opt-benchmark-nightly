@@ -204,8 +204,8 @@ client_update_global_keyindex_if_necessary.exit.thread: ; preds = %bb.cs, %.crit
   call void (i32, ptr, ...) @pmix_output(i32 noundef 0, ptr noundef nonnull @.str.10, ptr noundef %i.wf, ptr noundef nonnull @.str.11, i32 noundef 2131) #21
   br label %bb.do
 
-bb.do:                                            ; preds = %client_update_global_keyindex_if_necessary.exit.thread176, %client_update_global_keyindex_if_necessary.exit.thread172, %client_update_global_keyindex_if_necessary.exit.thread, %bb.cm
-  %.6 = phi i32 [ -20, %bb.cm ], [ -2, %client_update_global_keyindex_if_necessary.exit.thread176 ], [ %.sink256, %client_update_global_keyindex_if_necessary.exit.thread ], [ 0, %client_update_global_keyindex_if_necessary.exit.thread172 ] ; 4 uses
+bb.do:                                            ; preds = %client_update_global_keyindex_if_necessary.exit.thread172, %client_update_global_keyindex_if_necessary.exit.thread176, %client_update_global_keyindex_if_necessary.exit.thread, %bb.cm
+  %.6 = phi i32 [ -20, %bb.cm ], [ 0, %client_update_global_keyindex_if_necessary.exit.thread172 ], [ %.sink256, %client_update_global_keyindex_if_necessary.exit.thread ], [ -2, %client_update_global_keyindex_if_necessary.exit.thread176 ] ; 4 uses
   %i.wg = icmp eq ptr %.383.ph, null
   br i1 %i.wg, label %unpack_srv_kindx_info.exit, label %.preheader133
 

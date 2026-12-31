@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   %i.ey = phi ptr [ %i.du, %.critedge.lr.ph ], [ %i.aac, %bb.dg ]
   %.0256571 = phi i32 [ 0, %.critedge.lr.ph ], [ %.5, %bb.dg ]
   %.0259570 = phi i32 [ 0, %.critedge.lr.ph ], [ %.1260, %bb.dg ]
-  %.0262569 = phi i32 [ 0, %.critedge.lr.ph ], [ %.0263585, %bb.dg ]
+  %.0262569 = phi i32 [ 0, %.critedge.lr.ph ], [ %.0263, %bb.dg ]
   %.0264568 = phi i32 [ 0, %.critedge.lr.ph ], [ %i.fx, %bb.dg ] ; 11 uses
   %i.ez = load ptr, ptr %i.dw, align 8, !tbaa !61 ; 2 uses
   %i.fa = getelementptr i8, ptr %i.ez, i64 560
@@ -254,7 +254,7 @@ Gia_GlaAddTimeFrame.exit:                         ; preds = %Gia_GlaAddTimeFrame
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.ch, %Gia_GlaAddTimeFrame.exit
-  %.0263 = phi i32 [ 0, %Gia_GlaAddTimeFrame.exit ], [ %i.rv, %bb.ch ] ; 6 uses
+  %.0263 = phi i32 [ 0, %Gia_GlaAddTimeFrame.exit ], [ %i.rv, %bb.ch ] ; 7 uses
   %.1260 = phi i32 [ %.0259570, %Gia_GlaAddTimeFrame.exit ], [ %.2261, %bb.ch ] ; 5 uses
   %.1257 = phi i32 [ %.0256571, %Gia_GlaAddTimeFrame.exit ], [ %.2, %bb.ch ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #28
@@ -657,7 +657,6 @@ Vec_IntFreeP.exit431:                             ; preds = %Abc_Clock.exit428, 
   br i1 %switch, label %Vec_IntFreeP.exit405, label %.thread510
 
 Vec_IntFreeP.exit405:                             ; preds = %bb.cm, %.thread503, %Vec_IntFreeP.exit431
-  %.0263585 = phi i32 [ %.0263, %Vec_IntFreeP.exit431 ], [ 0, %.thread503 ], [ 0, %bb.cm ] ; 2 uses
   %i.wl = phi i1 [ false, %Vec_IntFreeP.exit431 ], [ true, %.thread503 ], [ true, %bb.cm ]
   %.0258500 = phi i32 [ %.0258501, %Vec_IntFreeP.exit431 ], [ 1, %.thread503 ], [ %i.sa, %bb.cm ]
   %i.wm = load ptr, ptr %i.cm, align 8, !tbaa !38
@@ -689,7 +688,7 @@ Abc_Clock.exit433:                                ; preds = %bb.ct, %bb.cu
   %.0.i432 = phi i64 [ %i.wz, %bb.cu ], [ -1, %bb.ct ]
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #28
   %i.xa = sub nsw i64 %.0.i432, %.0.i
-  call void @Gla_ManAbsPrintFrame(ptr noundef nonnull %i.cb, i32 noundef %.0258500, i32 noundef %i.fx, i32 noundef %i.ws, i32 noundef %.0263585, i64 noundef %i.xa)
+  call void @Gla_ManAbsPrintFrame(ptr noundef nonnull %i.cb, i32 noundef %.0258500, i32 noundef %i.fx, i32 noundef %i.ws, i32 noundef %.0263, i64 noundef %i.xa)
   br label %bb.cv
 
 bb.cv:                                            ; preds = %Abc_Clock.exit433, %Vec_IntFreeP.exit405

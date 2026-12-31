@@ -205,16 +205,18 @@ qdm2_fft_generate_tone.exit126:                   ; preds = %.loopexit125, %bb.d
   %i.aww = getelementptr inbounds nuw [320 x i8], ptr @fft_tone_sample_table, i64 %indvars.iv147
   %i.awx = getelementptr inbounds nuw [124 x i8], ptr @fft_tone_envelope_table, i64 %indvars.iv147
   %i.awy = icmp eq i64 %indvars.iv147, 3
-  %8 = zext nneg i32 %i.awr to i64
-  %9 = trunc i64 %indvars.iv147 to i32            ; 3 uses
-  %i.awz = sub i32 4, %9                          ; 2 uses
-  %i.axa = add i32 %9, 3
+  %8 = trunc i64 %indvars.iv147 to i32            ; 4 uses
+  %9 = lshr i32 31, %8
+  %10 = icmp samesign ugt i32 %9, 1
+  %11 = zext nneg i32 %i.awr to i64
+  %i.awz = sub i32 4, %8                          ; 2 uses
+  %i.axa = add i32 %8, 3
   br label %bb.dk
 
 bb.dk:                                            ; preds = %.lr.ph133, %bb.ds
-  %i.axb = phi i32 [ %i.awp, %.lr.ph133 ], [ %10, %bb.ds ] ; 4 uses
-  %i.axc = phi i32 [ %i.awu, %.lr.ph133 ], [ %11, %bb.ds ]
-  %indvars.iv144 = phi i64 [ %8, %.lr.ph133 ], [ %indvars.iv.next145, %bb.ds ] ; 3 uses
+  %i.axb = phi i32 [ %i.awp, %.lr.ph133 ], [ %12, %bb.ds ] ; 5 uses
+  %i.axc = phi i32 [ %i.awu, %.lr.ph133 ], [ %13, %bb.ds ] ; 2 uses
+  %indvars.iv144 = phi i64 [ %11, %.lr.ph133 ], [ %indvars.iv.next145, %bb.ds ] ; 3 uses
   %i.axd = getelementptr inbounds nuw [10 x i8], ptr %i.bg, i64 %indvars.iv144 ; 5 uses
   %i.axe = load i16, ptr %i.axd, align 2, !tbaa !76
   %i.axf = sext i16 %i.axe to i32
@@ -309,7 +311,7 @@ bb.dr:                                            ; preds = %bb.dq
   %i.azn = fsub nsz <4 x float> %i.azl, %i.azj
   %i.azo = shufflevector <4 x float> %i.azm, <4 x float> %i.azn, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   store <4 x float> %i.azo, ptr %i.ayj, align 4, !tbaa !32
-  br label %.loopexit.i.a
+  br label %.loopexit.i
 
 .preheader.i:                                     ; preds = %bb.dq
   %i.azp = getelementptr inbounds nuw i8, ptr %i.ayn, i64 16
@@ -368,9 +370,12 @@ bb.dr:                                            ; preds = %bb.dq
   %i.bbl = shufflevector <4 x float> %i.bbk, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
   %i.bbm = call nsz <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.azj, <4 x float> %i.bbl, <4 x float> %i.bbi)
   store <4 x float> %i.bbm, ptr %i.bbh, align 4, !tbaa !32
-  br label %.loopexit.i.a
+  br label %.loopexit.i
 
-.loopexit.i.a:                                    ; preds = %bb.dr, %.preheader.i
+.loopexit.i:                                      ; preds = %.preheader.i, %bb.dr
+  br i1 %10, label %.loopexit.i.a, label %bb.ds
+
+.loopexit.i.a:                                    ; preds = %.loopexit.i
   %i.bbn = sext i32 %i.axb to i64
   %i.bbo = getelementptr inbounds [40 x i8], ptr %i.bk, i64 %i.bbn ; 8 uses
   store float %i.ayg, ptr %i.bbo, align 8
@@ -383,7 +388,7 @@ bb.dr:                                            ; preds = %bb.dq
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bbo, i64 28
   store i32 %i.ayu, ptr %.sroa.13.0..sroa_idx, align 4
   %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bbo, i64 32
-  store i32 %9, ptr %.sroa.15.0..sroa_idx, align 8
+  store i32 %8, ptr %.sroa.15.0..sroa_idx, align 8
   %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bbo, i64 36
   store i16 1, ptr %.sroa.17.0..sroa_idx, align 4
   %.sroa.20.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bbo, i64 38
@@ -394,12 +399,12 @@ bb.dr:                                            ; preds = %bb.dq
   %.pre96 = load i32, ptr %i.awt, align 4, !tbaa !57
   br label %bb.ds
 
-bb.ds:                                            ; preds = %bb.dn, %.loopexit.i.a
-  %10 = phi i32 [ %i.bbq, %.loopexit.i.a ], [ %i.axb, %bb.dn ] ; 2 uses
-  %11 = phi i32 [ %.pre96, %.loopexit.i.a ], [ %i.axc, %bb.dn ] ; 2 uses
+bb.ds:                                            ; preds = %bb.dn, %.loopexit.i, %.loopexit.i.a
+  %12 = phi i32 [ %i.axb, %bb.dn ], [ %i.axb, %.loopexit.i ], [ %i.bbq, %.loopexit.i.a ] ; 2 uses
+  %13 = phi i32 [ %i.axc, %bb.dn ], [ %i.axc, %.loopexit.i ], [ %.pre96, %.loopexit.i.a ] ; 2 uses
   %indvars.iv.next145 = add nuw nsw i64 %indvars.iv144, 1 ; 2 uses
   %indvars = trunc i64 %indvars.iv.next145 to i32 ; 2 uses
-  %i.bbr = icmp sgt i32 %11, %indvars
+  %i.bbr = icmp sgt i32 %13, %indvars
   br i1 %i.bbr, label %bb.dk, label %qdm2_fft_generate_tone.exit, !llvm.loop !113
 
 qdm2_fft_generate_tone.exit.loopexit.split.loop.exit: ; preds = %bb.dk
@@ -407,7 +412,7 @@ qdm2_fft_generate_tone.exit.loopexit.split.loop.exit: ; preds = %bb.dk
   br label %qdm2_fft_generate_tone.exit
 
 qdm2_fft_generate_tone.exit:                      ; preds = %bb.ds, %qdm2_fft_generate_tone.exit.loopexit.split.loop.exit, %.preheader92
-  %i.bbt = phi i32 [ %i.awp, %.preheader92 ], [ %i.axb, %qdm2_fft_generate_tone.exit.loopexit.split.loop.exit ], [ %10, %bb.ds ]
+  %i.bbt = phi i32 [ %i.awp, %.preheader92 ], [ %i.axb, %qdm2_fft_generate_tone.exit.loopexit.split.loop.exit ], [ %12, %bb.ds ]
   %.0105.lcssa = phi i32 [ %i.awr, %.preheader92 ], [ %i.bbs, %qdm2_fft_generate_tone.exit.loopexit.split.loop.exit ], [ %indvars, %bb.ds ]
   store i32 %.0105.lcssa, ptr %i.awq, align 4, !tbaa !57
   br label %bb.dt

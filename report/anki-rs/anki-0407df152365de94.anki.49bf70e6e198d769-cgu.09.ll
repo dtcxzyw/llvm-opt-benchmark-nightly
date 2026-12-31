@@ -205,8 +205,8 @@ bb.a:
   %i.n = alloca [8 x i8], align 8                 ; 4 uses
   %i.o = alloca [8 x i8], align 8                 ; 4 uses
   %i.p = alloca [24 x i8], align 8                ; 6 uses
-  %i.q = alloca [32 x i8], align 8                ; 9 uses
-  %i.r = alloca [8 x i8], align 8                 ; 11 uses
+  %i.q = alloca [32 x i8], align 8                ; 7 uses
+  %i.r = alloca [8 x i8], align 8                 ; 7 uses
   %i.s = alloca [24 x i8], align 8                ; 12 uses
   %.val = load ptr, ptr %0, align 8, !nonnull !12, !noundef !12
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3955)
@@ -223,7 +223,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 24
   %.sroa.6.0.copyload.i = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !3955
   %i.v = load i64, ptr %i.t, align 8, !noalias !3956, !noundef !12
-  %.not59.i.i = icmp eq i64 %i.v, 0               ; 5 uses
+  %.not59.i.i = icmp eq i64 %i.v, 0               ; 3 uses
   br i1 %.not59.i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -363,12 +363,7 @@ bb.p:                                             ; preds = %bb.o
 .split54.i.i:                                     ; preds = %bb.r, %bb.p, %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !3956
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !3956
-  %2 = load ptr, ptr %i.r, align 8, !noalias !3956, !nonnull !12, !align !13, !noundef !12
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 0, ptr %3, align 8, !noalias !3956
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !3956
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !3956
-  br i1 %.not59.i.i, label %bb.aj, label %bb.ag
+  br label %bb.s
 
 bb.q:                                             ; preds = %bb.ak, %bb.ad, %bb.v, %bb.n
   %i.bi = landingpad { ptr, i32 }
@@ -380,7 +375,7 @@ bb.r:                                             ; preds = %bb.l
   invoke void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17h4aee05bfb97e0e2dE"(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.n)
           to label %.split54.i.i unwind label %bb.j, !noalias !3956
 
-bb.s:                                             ; preds = %bb.h
+bb.s:                                             ; preds = %.split.i.i, %.split54.i.i, %bb.h
   %i.bj = load ptr, ptr %i.r, align 8, !noalias !3956, !nonnull !12, !align !13, !noundef !12
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
   store i64 0, ptr %i.bk, align 8, !noalias !3956
@@ -533,14 +528,9 @@ bb.af:                                            ; preds = %bb.ae
 
 .split.i.i:                                       ; preds = %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17hfb695bcf77aafcdbE.exit.i.i.i"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !3956
-  %4 = load ptr, ptr %i.r, align 8, !noalias !3956, !nonnull !12, !align !13, !noundef !12
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 0, ptr %5, align 8, !noalias !3956
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !3956
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !3956
-  br i1 %.not59.i.i, label %bb.aj, label %bb.ag
+  br label %bb.s
 
-bb.ag:                                            ; preds = %.split.i.i, %bb.s, %.split54.i.i
+bb.ag:                                            ; preds = %bb.s
   invoke void @"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h06a2762e5e8eee94E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.s)
           to label %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17hfb695bcf77aafcdbE.exit.i42.i.i" unwind label %bb.ah, !noalias !3956
 
@@ -561,7 +551,7 @@ bb.ai:                                            ; preds = %bb.ah
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !3956
   br label %bb.am
 
-bb.aj:                                            ; preds = %.split.i.i, %bb.s, %.split54.i.i
+bb.aj:                                            ; preds = %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !3956
   %i.cx = load i64, ptr %i.t, align 8, !noalias !3956, !noundef !12
   %i.cy = add i64 %i.cx, 1

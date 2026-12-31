@@ -205,7 +205,7 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az
 
 bb.bc:                                            ; preds = %bb.bb
   %i.ih = getelementptr inbounds nuw [8 x i8], ptr %i.ig, i64 %.sroa.057.0.i.i.i
-  %i.ii = load i64, ptr %i.ih, align 8, !noalias !1989, !noundef !44 ; 6 uses
+  %i.ii = load i64, ptr %i.ih, align 8, !noalias !1989, !noundef !44 ; 4 uses
   %.not.i.i.i = icmp ne i64 %i.ii, 0
   %.not65.i.i.i = icmp ult i64 %.sroa.058.0.i.i.i, %i.if
   %or.cond.i.i.i = select i1 %.not.i.i.i, i1 %.not65.i.i.i, i1 false
@@ -213,7 +213,7 @@ bb.bc:                                            ; preds = %bb.bb
 
 bb.bd:                                            ; preds = %bb.bc
   %i.ij = getelementptr inbounds nuw [8 x i8], ptr %i.ig, i64 %.sroa.058.0.i.i.i
-  %i.ik = load i64, ptr %i.ij, align 8, !noalias !1989, !noundef !44 ; 6 uses
+  %i.ik = load i64, ptr %i.ij, align 8, !noalias !1989, !noundef !44 ; 4 uses
   %.not60.i.i.i = icmp eq i64 %i.ik, 0
   br i1 %.not60.i.i.i, label %bb.bk, label %bb.bj
 
@@ -616,8 +616,8 @@ bb.cp:                                            ; preds = %bb.cl, %.split7.i.i
   br i1 %i.mg, label %bb.cr, label %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i.i.i, !prof !59
 
 _ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i.i.i: ; preds = %bb.cp
-  %1 = icmp eq i64 %i.ik, %i.ii
-  br i1 %1, label %bb.ct, label %bb.cq
+  %1 = icmp ne i64 %i.ik, %i.ii                   ; 3 uses
+  br i1 %1, label %bb.cq, label %bb.ct
 
 bb.cq:                                            ; preds = %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i.i.i
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #53, !noalias !2041
@@ -739,8 +739,7 @@ bb.cz:                                            ; preds = %.body.thread.i, %bb
   %.sroa.02.0.i = phi i8 [ %.sroa.01.1.i, %bb.da ], [ %.sroa.02.2.lpad-body31.i, %.body.thread.i ]
   %.sroa.01.0.i = phi i8 [ %.sroa.01.1.i, %bb.da ], [ %.sroa.01.2.lpad-body32.i, %.body.thread.i ]
   %i.mz = trunc nuw i8 %.sroa.03.0.i to i1
-  %2 = icmp ne i64 %i.ik, %i.ii
-  %or.cond.not = and i1 %2, %i.mz
+  %or.cond.not = and i1 %1, %i.mz
   br i1 %or.cond.not, label %bb.fx, label %"_ZN4core3ptr65drop_in_place$LT$nickel_lang_core..term..string..NickelString$GT$17h23478f6fbecde5baE.exit.i"
 
 bb.da:                                            ; preds = %"_ZN4core3ptr91drop_in_place$LT$core..option..Option$LT$nickel_lang_core..eval..value..NickelValue$GT$$GT$17h67802a781c38fa23E.exit37.i", %"_ZN3std3sys12thread_local6native4lazy20Storage$LT$T$C$D$GT$16get_or_init_slow17h63b4bd0ba0722244E.exit.i.i.i"
@@ -786,8 +785,7 @@ bb.dc:                                            ; preds = %bb.db
 bb.dd:                                            ; preds = %bb.df
   %i.nh = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %3 = icmp eq i64 %i.ik, %i.ii
-  br i1 %3, label %.body.thread.i, label %bb.de
+  br i1 %1, label %bb.de, label %.body.thread.i
 
 bb.de:                                            ; preds = %bb.dd
   call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0.i.i.i.i, i64 noundef %i.me, i64 noundef range(i64 1, -9223372036854775807) 1) #53, !noalias !2058
@@ -1190,8 +1188,8 @@ bb.la:                                            ; preds = %.body411.thread, %b
   br i1 %i.acy, label %bb.qx, label %.body421
 
 bb.lb:                                            ; preds = %bb.qg, %bb.qf, %bb.qc, %bb.kz
-  %.sroa.059.9 = phi i8 [ %.sroa.059.2117278283, %bb.qg ], [ 1, %bb.kz ], [ %.sroa.059.2117278283, %bb.qc ], [ %.sroa.059.2117278283, %bb.qf ]
-  %.sroa.057.8 = phi i8 [ %.sroa.053.2123, %bb.qg ], [ 1, %bb.kz ], [ %.sroa.053.2123, %bb.qc ], [ %.sroa.053.2123, %bb.qf ]
+  %.sroa.059.9 = phi i8 [ %.sroa.053.2123, %bb.qg ], [ 1, %bb.kz ], [ %.sroa.053.2123, %bb.qc ], [ %.sroa.053.2123, %bb.qf ]
+  %.sroa.057.8 = phi i8 [ %.sroa.055.2119277285, %bb.qg ], [ 1, %bb.kz ], [ %.sroa.055.2119277285, %bb.qc ], [ %.sroa.055.2119277285, %bb.qf ]
   %i.acz = landingpad { ptr, i32 }
           cleanup
   br label %bb.la
@@ -1201,13 +1199,13 @@ bb.lc:                                            ; preds = %bb.kz
           to label %bb.le unwind label %bb.ld
 
 .body421:                                         ; preds = %bb.qj, %bb.qk, %bb.ql, %bb.ld, %bb.qx, %bb.la
-  %.sroa.059.10 = phi i8 [ %.sroa.059.8, %bb.la ], [ %.sroa.059.8, %bb.qx ], [ %.sroa.059.11, %bb.ld ], [ %.sroa.059.2117278283, %bb.ql ], [ %.sroa.059.2117278283, %bb.qk ], [ %.sroa.059.2117278283, %bb.qj ]
+  %.sroa.059.10 = phi i8 [ %.sroa.059.8, %bb.la ], [ %.sroa.059.8, %bb.qx ], [ %.sroa.059.11, %bb.ld ], [ %.sroa.053.2123, %bb.ql ], [ %.sroa.053.2123, %bb.qk ], [ %.sroa.053.2123, %bb.qj ]
   %.pn173 = phi { ptr, i32 } [ %.pn171, %bb.la ], [ %.pn171, %bb.qx ], [ %i.adb, %bb.ld ], [ %i.ano, %bb.ql ], [ %i.ano, %bb.qk ], [ %i.ano, %bb.qj ]
   %i.ada = trunc nuw i8 %.sroa.059.10 to i1
   br i1 %i.ada, label %bb.qz, label %bb.qy
 
 bb.ld:                                            ; preds = %bb.qn, %bb.lc
-  %.sroa.059.11 = phi i8 [ %.sroa.059.2117278283, %bb.qn ], [ 1, %bb.lc ]
+  %.sroa.059.11 = phi i8 [ %.sroa.053.2123, %bb.qn ], [ 1, %bb.lc ]
   %i.adb = landingpad { ptr, i32 }
           cleanup
   br label %.body421
@@ -1610,10 +1608,10 @@ bb.ps:                                            ; preds = %bb.pr
 
 "_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit": ; preds = %bb.py, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i", %bb.pz, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409"
   %i.amd = phi i1 [ false, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ true, %bb.pz ], [ true, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ true, %bb.py ]
-  %.sroa.055.2119277285 = phi i8 [ %.sroa.055.2.ph, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ %.sroa.055.2119277286, %bb.pz ], [ %.sroa.055.2119277286, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ %.sroa.055.2119277286, %bb.py ]
-  %.sroa.059.2117278283 = phi i8 [ %.sroa.059.2.ph, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ %.sroa.059.2117278284, %bb.pz ], [ %.sroa.059.2117278284, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ %.sroa.059.2117278284, %bb.py ] ; 8 uses
-  %.sroa.053.2123 = phi i8 [ 0, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ 1, %bb.pz ], [ 1, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ 1, %bb.py ] ; 3 uses
-  %i.ame = trunc nuw i8 %.sroa.055.2119277285 to i1
+  %.sroa.055.2119277285 = phi i8 [ 0, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ 1, %bb.pz ], [ 1, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ 1, %bb.py ] ; 3 uses
+  %.sroa.059.2117278283 = phi i8 [ %.sroa.055.2.ph, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ %.sroa.055.2119277286, %bb.pz ], [ %.sroa.055.2119277286, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ %.sroa.055.2119277286, %bb.py ]
+  %.sroa.053.2123 = phi i8 [ %.sroa.059.2.ph, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409" ], [ %.sroa.059.2117278284, %bb.pz ], [ %.sroa.059.2117278284, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i" ], [ %.sroa.059.2117278284, %bb.py ] ; 8 uses
+  %i.ame = trunc nuw i8 %.sroa.059.2117278283 to i1
   br i1 %i.ame, label %bb.qb, label %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit"
 
 bb.pt:                                            ; preds = %.thread279, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_core..eval..merge..MergeMode$GT$17h935bf15e8c8f1cb7E.exit409"
@@ -1738,7 +1736,7 @@ bb.qg:                                            ; preds = %bb.qe
   br label %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit"
 
 "_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit423": ; preds = %bb.qm, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i418", %bb.qn, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit"
-  %i.anj = trunc nuw i8 %.sroa.059.2117278283 to i1
+  %i.anj = trunc nuw i8 %.sroa.053.2123 to i1
   br i1 %i.anj, label %bb.qp, label %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit427"
 
 bb.qh:                                            ; preds = %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit"
@@ -2141,12 +2139,12 @@ bb.cqd:                                           ; preds = %bb.crw, %bb.cqa
   br label %bb.cqc
 
 "_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit": ; preds = %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i", %bb.cqe, %.thread4779, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296"
-  %.sroa.0627.240284786 = phi i8 [ %.sroa.0627.2.ph4035, %.thread4779 ], [ %.sroa.0627.24029, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ %.sroa.0627.240285350, %bb.cqe ], [ %.sroa.0627.240285350, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ] ; 2 uses
-  %.sroa.0624.240304785 = phi i8 [ %.sroa.0627.2.ph4035, %.thread4779 ], [ %.sroa.0624.24031, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ %.sroa.0624.240305349, %bb.cqe ], [ %.sroa.0624.240305349, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ]
-  %.sroa.0630.24025 = phi i1 [ %.sroa.0630.2.ph, %.thread4779 ], [ true, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ true, %bb.cqe ], [ true, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ] ; 2 uses
-  %.sroa.0674.24020 = phi i8 [ %.sroa.0674.2.ph, %.thread4779 ], [ %.sroa.0674.24018, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ %.sroa.0674.240195351, %bb.cqe ], [ %.sroa.0674.240195351, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ] ; 2 uses
+  %.sroa.0627.240284786 = phi i8 [ %.sroa.0674.2.ph, %.thread4779 ], [ %.sroa.0674.24018, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ %.sroa.0674.240195351, %bb.cqe ], [ %.sroa.0674.240195351, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ] ; 2 uses
+  %.sroa.0630.240214768 = phi i1 [ %.sroa.0630.2.ph, %.thread4779 ], [ true, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ true, %bb.cqe ], [ true, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ] ; 2 uses
+  %.sroa.0627.240224767 = phi i8 [ %.sroa.0627.2.ph4035, %.thread4779 ], [ %.sroa.0627.24029, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ %.sroa.0627.240285350, %bb.cqe ], [ %.sroa.0627.240285350, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ] ; 2 uses
+  %.sroa.0674.24020 = phi i8 [ %.sroa.0627.2.ph4035, %.thread4779 ], [ %.sroa.0624.24031, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296" ], [ %.sroa.0624.240305349, %bb.cqe ], [ %.sroa.0624.240305349, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.abu)
-  %i.hrz = trunc nuw i8 %.sroa.0624.240304785 to i1
+  %i.hrz = trunc nuw i8 %.sroa.0674.24020 to i1
   br i1 %i.hrz, label %bb.cql, label %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3307"
 
 bb.cqe:                                           ; preds = %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296.thread", %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3296"
@@ -2234,17 +2232,17 @@ bb.cqk:                                           ; preds = %bb.csd, %bb.csc, %b
   br label %.thread5358
 
 "_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3307": ; preds = %bb.cqq, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302", %bb.cqr, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit"
-  %.sroa.0674.240205375 = phi i8 [ %.sroa.0674.240205374, %bb.cqq ], [ %.sroa.0674.240205374, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302" ], [ %.sroa.0674.240205374, %bb.cqr ], [ %.sroa.0674.24020, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 3 uses
-  %.sroa.0630.240255373 = phi i1 [ %.sroa.0630.240255372, %bb.cqq ], [ %.sroa.0630.240255372, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302" ], [ %.sroa.0630.240255372, %bb.cqr ], [ %.sroa.0630.24025, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 3 uses
-  %.sroa.0627.2402847865370 = phi i8 [ %.sroa.0627.2402847865371, %bb.cqq ], [ %.sroa.0627.2402847865371, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302" ], [ %.sroa.0627.2402847865371, %bb.cqr ], [ %.sroa.0627.240284786, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ]
+  %.sroa.0674.240205375 = phi i8 [ %.sroa.0674.240205374, %bb.cqq ], [ %.sroa.0674.240205374, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302" ], [ %.sroa.0674.240205374, %bb.cqr ], [ %.sroa.0627.240224767, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ]
+  %.sroa.0630.240255373 = phi i1 [ %.sroa.0630.240255372, %bb.cqq ], [ %.sroa.0630.240255372, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302" ], [ %.sroa.0630.240255372, %bb.cqr ], [ %.sroa.0630.240214768, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 3 uses
+  %.sroa.0627.2402847865370 = phi i8 [ %.sroa.0627.2402847865371, %bb.cqq ], [ %.sroa.0627.2402847865371, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3302" ], [ %.sroa.0627.2402847865371, %bb.cqr ], [ %.sroa.0627.240284786, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.abv)
-  %i.hss = trunc nuw i8 %.sroa.0627.2402847865370 to i1
+  %i.hss = trunc nuw i8 %.sroa.0674.240205375 to i1
   br i1 %i.hss, label %bb.cqv, label %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit3354"
 
 bb.cql:                                           ; preds = %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread", %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit"
-  %.sroa.0674.240205374 = phi i8 [ %.sroa.0674.24019.ph, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread" ], [ %.sroa.0674.24020, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 7 uses
-  %.sroa.0630.240255372 = phi i1 [ true, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread" ], [ %.sroa.0630.24025, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 7 uses
-  %.sroa.0627.2402847865371 = phi i8 [ 1, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread" ], [ %.sroa.0627.240284786, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 7 uses
+  %.sroa.0674.240205374 = phi i8 [ 1, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread" ], [ %.sroa.0627.240224767, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 7 uses
+  %.sroa.0630.240255372 = phi i1 [ true, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread" ], [ %.sroa.0630.240214768, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 7 uses
+  %.sroa.0627.2402847865371 = phi i8 [ %.sroa.0674.24019.ph, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit.thread" ], [ %.sroa.0627.240284786, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit" ] ; 7 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !24409)
   call void @llvm.experimental.noalias.scope.decl(metadata !24410)
   call void @llvm.experimental.noalias.scope.decl(metadata !24411)
@@ -2311,17 +2309,17 @@ bb.cqt:                                           ; preds = %bb.cst, %.body3305,
   br i1 %i.htj, label %bb.csu, label %bb.crb
 
 bb.cqu:                                           ; preds = %bb.csk, %bb.cqr
-  %.sroa.0674.9 = phi i8 [ %.sroa.0674.240205374, %bb.cqr ], [ %.sroa.0674.34056, %bb.csk ]
-  %.sroa.0630.9 = phi i1 [ %.sroa.0630.240255372, %bb.cqr ], [ %.sroa.0630.34061, %bb.csk ]
-  %.sroa.0627.31 = phi i8 [ %.sroa.0627.2402847865371, %bb.cqr ], [ %.sroa.0627.340644825, %bb.csk ]
+  %.sroa.0674.9 = phi i8 [ %.sroa.0627.2402847865371, %bb.cqr ], [ %.sroa.0627.340644825, %bb.csk ]
+  %.sroa.0630.9 = phi i1 [ %.sroa.0630.240255372, %bb.cqr ], [ %.sroa.0630.340514809, %bb.csk ]
+  %.sroa.0627.31 = phi i8 [ %.sroa.0674.240205374, %bb.cqr ], [ %.sroa.0627.340524808, %bb.csk ]
   %i.htk = landingpad { ptr, i32 }
           cleanup
   br label %.body3305
 
 .body3305:                                        ; preds = %bb.csg, %bb.csh, %bb.csi, %bb.cqu, %bb.cqn, %bb.cqo, %bb.cqp
-  %.sroa.0674.9.lpad-body = phi i8 [ %.sroa.0674.240205374, %bb.cqn ], [ %.sroa.0674.240205374, %bb.cqp ], [ %.sroa.0674.240205374, %bb.cqo ], [ %.sroa.0674.9, %bb.cqu ], [ %.sroa.0674.34056, %bb.csi ], [ %.sroa.0674.34056, %bb.csh ], [ %.sroa.0674.34056, %bb.csg ]
-  %.sroa.0630.9.lpad-body = phi i1 [ %.sroa.0630.240255372, %bb.cqn ], [ %.sroa.0630.240255372, %bb.cqp ], [ %.sroa.0630.240255372, %bb.cqo ], [ %.sroa.0630.9, %bb.cqu ], [ %.sroa.0630.34061, %bb.csi ], [ %.sroa.0630.34061, %bb.csh ], [ %.sroa.0630.34061, %bb.csg ]
-  %.sroa.0627.31.lpad-body = phi i8 [ %.sroa.0627.2402847865371, %bb.cqn ], [ %.sroa.0627.2402847865371, %bb.cqp ], [ %.sroa.0627.2402847865371, %bb.cqo ], [ %.sroa.0627.31, %bb.cqu ], [ %.sroa.0627.340644825, %bb.csi ], [ %.sroa.0627.340644825, %bb.csh ], [ %.sroa.0627.340644825, %bb.csg ]
+  %.sroa.0674.9.lpad-body = phi i8 [ %.sroa.0627.2402847865371, %bb.cqn ], [ %.sroa.0627.2402847865371, %bb.cqp ], [ %.sroa.0627.2402847865371, %bb.cqo ], [ %.sroa.0674.9, %bb.cqu ], [ %.sroa.0627.340644825, %bb.csi ], [ %.sroa.0627.340644825, %bb.csh ], [ %.sroa.0627.340644825, %bb.csg ]
+  %.sroa.0630.9.lpad-body = phi i1 [ %.sroa.0630.240255372, %bb.cqn ], [ %.sroa.0630.240255372, %bb.cqp ], [ %.sroa.0630.240255372, %bb.cqo ], [ %.sroa.0630.9, %bb.cqu ], [ %.sroa.0630.340514809, %bb.csi ], [ %.sroa.0630.340514809, %bb.csh ], [ %.sroa.0630.340514809, %bb.csg ]
+  %.sroa.0627.31.lpad-body = phi i8 [ %.sroa.0674.240205374, %bb.cqn ], [ %.sroa.0674.240205374, %bb.cqp ], [ %.sroa.0674.240205374, %bb.cqo ], [ %.sroa.0627.31, %bb.cqu ], [ %.sroa.0627.340524808, %bb.csi ], [ %.sroa.0627.340524808, %bb.csh ], [ %.sroa.0627.340524808, %bb.csg ]
   %eh.lpad-body3306 = phi { ptr, i32 } [ %i.hsx, %bb.cqn ], [ %i.hsx, %bb.cqp ], [ %i.hsx, %bb.cqo ], [ %i.htk, %bb.cqu ], [ %i.hwx, %bb.csi ], [ %i.hwx, %bb.csh ], [ %i.hwx, %bb.csg ] ; 2 uses
   %i.htl = extractvalue { ptr, i32 } %eh.lpad-body3306, 0
   %i.htm = extractvalue { ptr, i32 } %eh.lpad-body3306, 1
@@ -2392,8 +2390,8 @@ bb.crb:                                           ; preds = %bb.csu, %bb.cqt
   br i1 %.sroa.0630.8, label %.thread4808, label %bb.csv
 
 .split:                                           ; preds = %bb.csr, %bb.csq, %bb.csn, %bb.cra, %bb.cqz, %bb.cqw
-  %.sroa.0674.11 = phi i8 [ %.sroa.0674.240205375, %bb.cra ], [ %.sroa.0674.34056, %bb.csr ], [ %.sroa.0674.240205375, %bb.cqw ], [ %.sroa.0674.240205375, %bb.cqz ], [ %.sroa.0674.34056, %bb.csn ], [ %.sroa.0674.34056, %bb.csq ]
-  %.sroa.0630.11 = phi i1 [ %.sroa.0630.240255373, %bb.cra ], [ %.sroa.0630.34061, %bb.csr ], [ %.sroa.0630.240255373, %bb.cqw ], [ %.sroa.0630.240255373, %bb.cqz ], [ %.sroa.0630.34061, %bb.csn ], [ %.sroa.0630.34061, %bb.csq ]
+  %.sroa.0674.11 = phi i8 [ %.sroa.0627.2402847865370, %bb.cra ], [ %.sroa.0627.340644825, %bb.csr ], [ %.sroa.0627.2402847865370, %bb.cqw ], [ %.sroa.0627.2402847865370, %bb.cqz ], [ %.sroa.0627.340644825, %bb.csn ], [ %.sroa.0627.340644825, %bb.csq ]
+  %.sroa.0630.11 = phi i1 [ %.sroa.0630.240255373, %bb.cra ], [ %.sroa.0630.340514809, %bb.csr ], [ %.sroa.0630.240255373, %bb.cqw ], [ %.sroa.0630.240255373, %bb.cqz ], [ %.sroa.0630.340514809, %bb.csn ], [ %.sroa.0630.340514809, %bb.csq ]
   %i.hub = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.huc = extractvalue { ptr, i32 } %i.hub, 0    ; 2 uses
@@ -2611,12 +2609,12 @@ bb.crx:                                           ; preds = %bb.cru
   unreachable
 
 "_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit3338": ; preds = %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334", %bb.cry, %.thread4818, %.noexc3323
-  %.sroa.0627.340644825 = phi i8 [ %.sroa.0627.3, %.thread4818 ], [ %.sroa.0627.3.ph, %.noexc3323 ], [ %.sroa.0627.3.ph, %bb.cry ], [ %.sroa.0627.3.ph, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ] ; 5 uses
-  %.sroa.0624.340664824 = phi i8 [ %.sroa.0624.3, %.thread4818 ], [ %.sroa.0624.3.ph, %.noexc3323 ], [ %.sroa.0624.3.ph, %bb.cry ], [ %.sroa.0624.3.ph, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ]
-  %.sroa.0630.34061 = phi i1 [ %.sroa.0630.3, %.thread4818 ], [ true, %.noexc3323 ], [ true, %bb.cry ], [ true, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ] ; 7 uses
-  %.sroa.0674.34056 = phi i8 [ %.sroa.0674.3, %.thread4818 ], [ %.sroa.0674.3.ph, %.noexc3323 ], [ %.sroa.0674.3.ph, %bb.cry ], [ %.sroa.0674.3.ph, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ] ; 7 uses
+  %.sroa.0627.340644825 = phi i8 [ %.sroa.0674.3, %.thread4818 ], [ %.sroa.0674.3.ph, %.noexc3323 ], [ %.sroa.0674.3.ph, %bb.cry ], [ %.sroa.0674.3.ph, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ] ; 7 uses
+  %.sroa.0630.340514809 = phi i1 [ %.sroa.0630.3, %.thread4818 ], [ true, %.noexc3323 ], [ true, %bb.cry ], [ true, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ] ; 7 uses
+  %.sroa.0627.340524808 = phi i8 [ %.sroa.0627.3, %.thread4818 ], [ %.sroa.0627.3.ph, %.noexc3323 ], [ %.sroa.0627.3.ph, %bb.cry ], [ %.sroa.0627.3.ph, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ] ; 5 uses
+  %.sroa.0674.34056 = phi i8 [ %.sroa.0624.3, %.thread4818 ], [ %.sroa.0624.3.ph, %.noexc3323 ], [ %.sroa.0624.3.ph, %bb.cry ], [ %.sroa.0624.3.ph, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17h1496bbc7960f880bE.exit.i3334" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.abu)
-  %i.hwd = trunc nuw i8 %.sroa.0624.340664824 to i1
+  %i.hwd = trunc nuw i8 %.sroa.0674.34056 to i1
   br i1 %i.hwd, label %bb.cse, label %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3347"
 
 bb.cry:                                           ; preds = %.noexc3323
@@ -2682,7 +2680,7 @@ bb.csd:                                           ; preds = %bb.csb
 
 "_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hbf0bf6f57231cc98E.exit3347": ; preds = %bb.csj, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17hb695bd2fbe66fa13E.exit.i3339", %bb.csk, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit3338"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.abv)
-  %i.hws = trunc nuw i8 %.sroa.0627.340644825 to i1
+  %i.hws = trunc nuw i8 %.sroa.0627.340524808 to i1
   br i1 %i.hws, label %bb.csm, label %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit3354"
 
 bb.cse:                                           ; preds = %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h2043370c4e326e18E.exit3338"

@@ -204,7 +204,7 @@ bb.x:                                             ; preds = %_ZNSt4pairIKN4Json5
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #40
   br label %bb.y
 
-_ZN4Json5Value8CZStringD2Ev.exit:                 ; preds = %_ZNSt4pairIKN4Json5Value8CZStringES1_ED2Ev.exit, %.split, %_ZNK4Json5Value8CZStringeqERKS1_.exit
+_ZN4Json5Value8CZStringD2Ev.exit:                 ; preds = %_ZNK4Json5Value8CZStringeqERKS1_.exit, %.split, %_ZNSt4pairIKN4Json5Value8CZStringES1_ED2Ev.exit
   %.pn21 = phi ptr [ %i.bv, %_ZNSt4pairIKN4Json5Value8CZStringES1_ED2Ev.exit ], [ %i.be, %.split ], [ %i.be, %_ZNK4Json5Value8CZStringeqERKS1_.exit ]
   %.0 = getelementptr inbounds nuw i8, ptr %.pn21, i64 16
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #40

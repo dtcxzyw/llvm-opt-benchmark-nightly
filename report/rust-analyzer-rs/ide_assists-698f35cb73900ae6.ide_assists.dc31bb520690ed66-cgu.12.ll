@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %_RNCINvNtNtNtCshzWf
 
 .noexc46:                                         ; preds = %bb.n
   %i.bn = extractvalue { i64, ptr } %i.bm, 0      ; 2 uses
-  %.not.i45 = icmp eq i64 %i.bn, 2                ; 5 uses
+  %.not.i45 = icmp eq i64 %i.bn, 2                ; 6 uses
   br i1 %.not.i45, label %_RINvYNtNtCs9GitHPCrz2Q_5rowan6cursor8PreorderNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator8try_folduNCINvNtNtBN_8adapters10filter_map19filter_map_try_foldINtNtB7_13utility_types9WalkEventNtB5_10SyntaxNodeEB3b_uINtNtNtBP_3ops12control_flow11ControlFlowNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListENCNvMs4_B5_B3b_11descendants0NCINvNtB1T_3map12map_try_foldB3b_INtNtB7_3api10SyntaxNodeNtNtB4l_11syntax_node12RustLanguageEuB3y_NvYB6h_INtNtBP_7convert4FromB3b_E4fromNCINvNvBH_8find_map5checkB6h_B4d_NvYB4d_NtB4j_7AstNode4castE0E0E0B3y_ECsiU5vK8fN4ZC_11ide_assists.exit, label %bb.o
 
 bb.o:                                             ; preds = %.noexc46
@@ -292,7 +292,7 @@ bb.y:                                             ; preds = %bb.w, %bb.q, %bb.n
           to label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtBE_9generated5nodes12GenericParamEECsiU5vK8fN4ZC_11ide_assists.exit unwind label %bb.hi
 
 _RINvYNtNtCs9GitHPCrz2Q_5rowan6cursor8PreorderNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator8try_folduNCINvNtNtBN_8adapters10filter_map19filter_map_try_foldINtNtB7_13utility_types9WalkEventNtB5_10SyntaxNodeEB3b_uINtNtNtBP_3ops12control_flow11ControlFlowNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListENCNvMs4_B5_B3b_11descendants0NCINvNtB1T_3map12map_try_foldB3b_INtNtB7_3api10SyntaxNodeNtNtB4l_11syntax_node12RustLanguageEuB3y_NvYB6h_INtNtBP_7convert4FromB3b_E4fromNCINvNvBH_8find_map5checkB6h_B4d_NvYB4d_NtB4j_7AstNode4castE0E0E0B3y_ECsiU5vK8fN4ZC_11ide_assists.exit: ; preds = %.noexc46, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs9GitHPCrz2Q_5rowan13utility_types9WalkEventNtNtB1j_6cursor10SyntaxNodeEB22_uINtNtNtBa_3ops12control_flow11ControlFlowNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListENCNvMs4_B24_B22_11descendants0NCINvNtB6_3map12map_try_foldB22_INtNtB1j_3api10SyntaxNodeNtNtB3m_11syntax_node12RustLanguageEuB2z_NvYB5i_INtNtBa_7convert4FromB22_E4fromNCINvNvNtNtNtB8_6traits8iterator8Iterator8find_map5checkB5i_B3e_NvYB3e_NtB3k_7AstNode4castE0E0E0CsiU5vK8fN4ZC_11ide_assists.exit.i
-  %storemerge = phi ptr [ null, %.noexc46 ], [ %.sroa.0.09.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs9GitHPCrz2Q_5rowan13utility_types9WalkEventNtNtB1j_6cursor10SyntaxNodeEB22_uINtNtNtBa_3ops12control_flow11ControlFlowNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListENCNvMs4_B24_B22_11descendants0NCINvNtB6_3map12map_try_foldB22_INtNtB1j_3api10SyntaxNodeNtNtB3m_11syntax_node12RustLanguageEuB2z_NvYB5i_INtNtBa_7convert4FromB22_E4fromNCINvNvNtNtNtB8_6traits8iterator8Iterator8find_map5checkB5i_B3e_NvYB3e_NtB3k_7AstNode4castE0E0E0CsiU5vK8fN4ZC_11ide_assists.exit.i ] ; 10 uses
+  %storemerge = phi ptr [ null, %.noexc46 ], [ %.sroa.0.09.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs9GitHPCrz2Q_5rowan13utility_types9WalkEventNtNtB1j_6cursor10SyntaxNodeEB22_uINtNtNtBa_3ops12control_flow11ControlFlowNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListENCNvMs4_B24_B22_11descendants0NCINvNtB6_3map12map_try_foldB22_INtNtB1j_3api10SyntaxNodeNtNtB3m_11syntax_node12RustLanguageEuB2z_NvYB5i_INtNtBa_7convert4FromB22_E4fromNCINvNvNtNtNtB8_6traits8iterator8Iterator8find_map5checkB5i_B3e_NvYB3e_NtB3k_7AstNode4castE0E0E0CsiU5vK8fN4ZC_11ide_assists.exit.i ] ; 9 uses
   store ptr %storemerge, ptr %i.ad, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !2889)
   call void @llvm.experimental.noalias.scope.decl(metadata !2890)
@@ -360,8 +360,7 @@ bb.af:                                            ; preds = %bb.ac
 
 .body50:                                          ; preds = %.body68, %bb.cl, %.body.i.i.i.i.i65.i, %.body55.thread.i, %bb.ac, %bb.ab, %bb.aa, %bb.ai
   %.pn = phi { ptr, i32 } [ %.pn.pn.pn.pn.i, %bb.cl ], [ %i.cm, %bb.aa ], [ %i.cm, %bb.ac ], [ %i.cm, %bb.ab ], [ %i.de, %bb.ai ], [ %.pn.pn.pn.pn.pn87.i, %.body55.thread.i ], [ %eh.lpad-body.i.i.i.i.i66.i, %.body.i.i.i.i.i65.i ], [ %eh.lpad-body69, %.body68 ] ; 3 uses
-  %1 = icmp eq ptr %storemerge, null
-  br i1 %1, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtBE_9generated5nodes12GenericParamEECsiU5vK8fN4ZC_11ide_assists.exit, label %bb.ag
+  br i1 %.not.i45, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtBE_9generated5nodes12GenericParamEECsiU5vK8fN4ZC_11ide_assists.exit, label %bb.ag
 
 bb.ag:                                            ; preds = %.body50
   %i.da = getelementptr inbounds nuw i8, ptr %storemerge, i64 48 ; 2 uses

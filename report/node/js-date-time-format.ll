@@ -204,13 +204,11 @@ _ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit38
 bb.bi:                                            ; preds = %_ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit381, %_ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit386
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dereferenceable(64) %51) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %51) #22
-  %68 = shl i32 %.0267.lcssa, 10
   %.pre786 = load ptr, ptr %39, align 8
   br label %_ZNKR2v85MaybeIbE8FromJustEv.exit
 
 _ZNKR2v85MaybeIbE8FromJustEv.exit:                ; preds = %bb.bi, %_ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit
   %i.ml = phi ptr [ %i.lb, %_ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit ], [ %.pre786, %bb.bi ] ; 2 uses
-  %.7747 = phi i32 [ 0, %_ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit ], [ %68, %bb.bi ]
   %.2283 = phi i32 [ %spec.select296, %_ZNSt10unique_ptrIN6icu_7816SimpleDateFormatESt14default_deleteIS1_EED2Ev.exit ], [ %.0274.lcssa, %bb.bi ] ; 2 uses
   %i.mm = load ptr, ptr %i.ml, align 8
   %i.mn = getelementptr inbounds nuw i8, ptr %i.mm, i64 136
@@ -400,7 +398,8 @@ bb.bp:                                            ; preds = %bb.bo, %bb.bn
   %i.pz = lshr i64 %i.py, 32
   %i.qa = trunc nuw i64 %i.pz to i32
   %i.qb = and i32 %i.qa, -2096129
-  %i.qc = or i32 %i.qb, %.7747
+  %68 = shl i32 %.0267.lcssa, 10
+  %i.qc = or i32 %i.qb, %68
   %i.qd = sext i32 %i.qc to i64
   %i.qe = shl nsw i64 %i.qd, 32
   store atomic volatile i64 %i.qe, ptr %i.px monotonic, align 8

@@ -202,7 +202,7 @@ _RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkINt
   br label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs9GitHPCrz2Q_5rowan13utility_types11NodeOrTokenINtNtB1j_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtB28_11SyntaxTokenB2u_EEB3l_uINtNtNtBa_3ops12control_flow11ControlFlowB3l_ENCNvNtNtB2y_13syntax_editor5edits27normalize_ws_between_braces0NCINvNvNtNtNtB8_6traits8iterator8Iterator4find5checkB3l_NCB4C_s_0E0E0B2y_.exit.i
 
 _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs9GitHPCrz2Q_5rowan13utility_types11NodeOrTokenINtNtB1j_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtB28_11SyntaxTokenB2u_EEB3l_uINtNtNtBa_3ops12control_flow11ControlFlowB3l_ENCNvNtNtB2y_13syntax_editor5edits27normalize_ws_between_braces0NCINvNvNtNtNtB8_6traits8iterator8Iterator4find5checkB3l_NCB4C_s_0E0E0B2y_.exit.i: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1k_.exit.sink.split.i.i, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageENCNvNtNtB1W_13syntax_editor5edits27normalize_ws_between_bracess_0E0B1W_.exit.i, %_RNCNvNtNtCsjJXvCMGntp8_6syntax13syntax_editor5edits27normalize_ws_between_braces0B7_.exit.i, %bb.e
-  %.sroa.0.09.i = phi ptr [ %.sroa.0.04.i, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageENCNvNtNtB1W_13syntax_editor5edits27normalize_ws_between_bracess_0E0B1W_.exit.i ], [ null, %_RNCNvNtNtCsjJXvCMGntp8_6syntax13syntax_editor5edits27normalize_ws_between_braces0B7_.exit.i ], [ null, %bb.e ], [ null, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1k_.exit.sink.split.i.i ] ; 21 uses
+  %.sroa.0.09.i = phi ptr [ %.sroa.0.04.i, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageENCNvNtNtB1W_13syntax_editor5edits27normalize_ws_between_bracess_0E0B1W_.exit.i ], [ null, %_RNCNvNtNtCsjJXvCMGntp8_6syntax13syntax_editor5edits27normalize_ws_between_braces0B7_.exit.i ], [ null, %bb.e ], [ null, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1k_.exit.sink.split.i.i ] ; 15 uses
   %.not7.i = icmp eq ptr %.sroa.0.09.i, null
   br i1 %.not7.i, label %bb.c, label %_RINvYINtNtCs9GitHPCrz2Q_5rowan3api21SyntaxElementChildrenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1Q_8adapters10filter_map19filter_map_try_foldINtNtB8_13utility_types11NodeOrTokenINtB6_10SyntaxNodeBT_EINtB6_11SyntaxTokenBT_EEB4E_uINtNtNtB1S_3ops12control_flow11ControlFlowB4E_ENCNvNtNtBX_13syntax_editor5edits27normalize_ws_between_braces0NCINvNvB1K_4find5checkB4E_NCB5U_s_0E0E0B57_EBX_.exit
 
@@ -465,7 +465,6 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9F
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1l_.exit125
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1l_.exit125: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs9GitHPCrz2Q_5rowan13utility_types11NodeOrTokenINtNtB12_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtB1R_11SyntaxTokenB2d_EEEEB2h_.exit, %bb.az, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapINtNtCs9GitHPCrz2Q_5rowan3api21SyntaxElementChildrenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageENCNvNtNtB2h_13syntax_editor5edits27normalize_ws_between_bracess0_0EEB2h_.exit116
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.09.i) ]
   %i.cz = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i, i64 48 ; 2 uses
   %i.da = load i32, ptr %i.cz, align 4, !noundef !6
   %i.db = add i32 %i.da, -1                       ; 2 uses
@@ -715,7 +714,6 @@ bb.bj:                                            ; preds = %bb.bh
 bb.bk:                                            ; preds = %bb.bj
   %i.fl = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.09.i) ]
   %i.fm = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i, i64 48 ; 2 uses
   %i.fn = load i32, ptr %i.fm, align 4, !noalias !667, !noundef !6
   %i.fo = add i32 %i.fn, -1                       ; 2 uses
@@ -813,7 +811,6 @@ bb.bv:                                            ; preds = %bb.bu
           to label %.noexc8.i unwind label %bb.bs, !noalias !668
 
 .noexc8.i:                                        ; preds = %bb.bv, %bb.bu
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.09.i) ]
   %i.gp = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i, i64 48 ; 2 uses
   %i.gq = load i32, ptr %i.gp, align 4, !noalias !671, !noundef !6
   %i.gr = add i32 %i.gq, -1                       ; 2 uses
@@ -877,7 +874,6 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNod
 bb.bz:                                            ; preds = %_RINvMNtCshzWfHUSfYae_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsbSS6DM8SDEO_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECsjJXvCMGntp8_6syntax.exit
   %i.hf = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.09.i) ]
   %i.hg = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i, i64 48 ; 2 uses
   %i.hh = load i32, ptr %i.hg, align 4, !noalias !673, !noundef !6
   %i.hi = add i32 %i.hh, -1                       ; 2 uses
@@ -1013,7 +1009,6 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTok
   br i1 %i.io, label %bb.cj, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1l_.exit174
 
 bb.cj:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1l_.exit161
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.09.i) ]
   %i.ip = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i, i64 48 ; 2 uses
   %i.iq = load i32, ptr %i.ip, align 4, !noundef !6
   %i.ir = add i32 %i.iq, -1                       ; 2 uses
@@ -1031,7 +1026,6 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9F
 
 .thread:                                          ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs9GitHPCrz2Q_5rowan6cursor10SyntaxNodeECsjJXvCMGntp8_6syntax.exit.sink.split.i.i108, %.body106, %bb.ae, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1l_.exit118
   %.pn46220 = phi { ptr, i32 } [ %.pn46, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEB1l_.exit118 ], [ %eh.lpad-body107, %bb.ae ], [ %eh.lpad-body107, %.body106 ], [ %eh.lpad-body107, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs9GitHPCrz2Q_5rowan6cursor10SyntaxNodeECsjJXvCMGntp8_6syntax.exit.sink.split.i.i108 ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.09.i) ]
   %i.it = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i, i64 48 ; 2 uses
   %i.iu = load i32, ptr %i.it, align 4, !noundef !6
   %i.iv = add i32 %i.iu, -1                       ; 2 uses

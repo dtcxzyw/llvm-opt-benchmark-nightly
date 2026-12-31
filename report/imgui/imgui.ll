@@ -205,7 +205,7 @@ bb.wj:                                            ; preds = %bb.wi
 
 bb.wk:                                            ; preds = %bb.wj, %bb.wi, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit395.thread
   %i.dmv = fcmp une float %i.dlu, 0.000000e+00
-  br i1 %i.dmv, label %bb.wl, label %bb.wm
+  br i1 %i.dmv, label %bb.wl, label %bb.wn
 
 bb.wl:                                            ; preds = %bb.wk
   %i.dmw = getelementptr inbounds nuw i8, ptr %i.dju, i64 156
@@ -220,9 +220,9 @@ bb.wl:                                            ; preds = %bb.wk
   store float 0.000000e+00, ptr %i.dnd, align 4, !tbaa !836
   %i.dne = getelementptr inbounds nuw i8, ptr %i.dju, i64 188
   store float 0.000000e+00, ptr %i.dne, align 4, !tbaa !837
-  br label %bb.wm
+  br label %bb.wn
 
-bb.wm:                                            ; preds = %bb.wf, %bb.wl, %bb.wk, %bb.vy, %bb.vx, %_ZN5ImGuiL23NavUpdateAnyRequestFlagEv.exit
+bb.wm:                                            ; preds = %bb.wf, %bb.vy, %bb.vx, %_ZN5ImGuiL23NavUpdateAnyRequestFlagEv.exit
   br i1 %or.cond360, label %bb.wn, label %.critedge251
 
 .critedge251:                                     ; preds = %bb.wm
@@ -232,7 +232,7 @@ bb.wm:                                            ; preds = %bb.wf, %bb.wl, %bb.
   store i8 0, ptr %i.dng, align 1, !tbaa !688
   br label %_ZN5ImGuiL9NavUpdateEv.exit
 
-bb.wn:                                            ; preds = %bb.wm
+bb.wn:                                            ; preds = %bb.wk, %bb.wl, %bb.wm
   br i1 %.0203, label %bb.wo, label %_ZN5ImGuiL9NavUpdateEv.exit
 
 bb.wo:                                            ; preds = %bb.wn

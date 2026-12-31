@@ -205,8 +205,8 @@ bb.dj:                                            ; preds = %._crit_edge484
 
 bb.dk:                                            ; preds = %.lr.ph24, %mclms_update.exit
   %indvars.iv31 = phi i64 [ 0, %.lr.ph24 ], [ %indvars.iv.next32, %mclms_update.exit ] ; 2 uses
-  %i.bhj = load i8, ptr %i.o, align 2, !tbaa !40  ; 4 uses
-  %i.bhk = sext i8 %i.bhj to i32                  ; 3 uses
+  %i.bhj = load i8, ptr %i.o, align 2, !tbaa !40  ; 3 uses
+  %i.bhk = sext i8 %i.bhj to i32                  ; 5 uses
   %i.bhl = icmp sgt i8 %i.bhj, 0
   %i.bhm = load i8, ptr %i.mb, align 16, !tbaa !214 ; 2 uses
   %i.bhn = sext i8 %i.bhm to i32
@@ -565,7 +565,6 @@ mclms_predict.exit:                               ; preds = %bb.dn, %mclms_predi
   %wide.trip.count153.pre-phi = phi i64 [ %i.bhq, %mclms_predict.exit.loopexit507 ], [ %i.bhs, %bb.dn ] ; 2 uses
   %i.bmy = load i8, ptr %i.mf, align 4, !tbaa !38
   %i.bmz = sext i32 %.fr59 to i64                 ; 2 uses
-  %1 = zext nneg i8 %i.bhj to i64                 ; 2 uses
   %min.iters.check573 = icmp samesign ult i64 %wide.trip.count378.pre-phi, 8
   %n.vec575 = and i64 %wide.trip.count378.pre-phi, 2147483640 ; 3 uses
   %cmp.n584 = icmp eq i64 %wide.trip.count378.pre-phi, %n.vec575
@@ -635,8 +634,10 @@ scalar.ph547.preheader:                           ; preds = %.lr.ph115, %middle.
   br i1 %.not130, label %.loopexit381, label %.lr.ph119138
 
 .lr.ph119138:                                     ; preds = %.preheader104
-  %2 = mul nuw nsw i64 %indvars.iv148, %1
-  %invariant.gep168 = getelementptr inbounds nuw [2 x i8], ptr %i.md, i64 %2 ; 2 uses
+  %1 = trunc i64 %indvars.iv148 to i32
+  %2 = mul i32 %1, %i.bhk
+  %3 = zext i32 %2 to i64
+  %invariant.gep168 = getelementptr inbounds nuw [2 x i8], ptr %i.md, i64 %3 ; 2 uses
   %min.iters.check537 = icmp samesign ult i64 %indvars.iv148, 4
   br i1 %min.iters.check537, label %scalar.ph536.preheader, label %vector.ph538
 
@@ -751,8 +752,10 @@ scalar.ph572.preheader:                           ; preds = %.lr.ph380, %middle.
   br i1 %.not7, label %.loopexit381, label %.lr.ph111
 
 .lr.ph111:                                        ; preds = %.preheader106
-  %3 = mul nuw nsw i64 %indvars.iv148, %1
-  %invariant.gep162 = getelementptr inbounds nuw [2 x i8], ptr %i.md, i64 %3 ; 2 uses
+  %4 = trunc i64 %indvars.iv148 to i32
+  %5 = mul i32 %4, %i.bhk
+  %6 = zext i32 %5 to i64
+  %invariant.gep162 = getelementptr inbounds nuw [2 x i8], ptr %i.md, i64 %6 ; 2 uses
   %min.iters.check562 = icmp samesign ult i64 %indvars.iv148, 4
   br i1 %min.iters.check562, label %scalar.ph561.preheader, label %vector.ph563
 

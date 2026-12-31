@@ -204,8 +204,8 @@ Vec_WecCollectFirsts.exit.loopexit:               ; preds = %bb.q
 
 Vec_WecCollectFirsts.exit:                        ; preds = %Vec_WecCollectFirsts.exit.loopexit, %Vec_IntAlloc.exit
   %.val130 = phi ptr [ %i.be, %Vec_WecCollectFirsts.exit.loopexit ], [ %i.ac, %Vec_IntAlloc.exit ]
-  %.val127 = phi i32 [ %.val127.pre, %Vec_WecCollectFirsts.exit.loopexit ], [ 0, %Vec_IntAlloc.exit ] ; 11 uses
-  %i.bk = add i32 %.val127, -1                    ; 3 uses
+  %.val127 = phi i32 [ %.val127.pre, %Vec_WecCollectFirsts.exit.loopexit ], [ 0, %Vec_IntAlloc.exit ] ; 10 uses
+  %i.bk = add i32 %.val127, -1                    ; 2 uses
   %or.cond149 = icmp ult i32 %i.bk, 15
   %spec.store.select = select i1 %or.cond149, i32 16, i32 %.val127 ; 3 uses
   %.not150 = icmp eq i32 %spec.store.select, 0
@@ -373,7 +373,7 @@ Vec_PtrStart.exit:                                ; preds = %bb.ae, %bb.af
   %i.dh = getelementptr inbounds nuw i8, ptr %i.db, i64 8 ; 2 uses
   store ptr %i.df, ptr %i.dh, align 8, !tbaa !26
   store i32 %.val127, ptr %i.dg, align 4, !tbaa !24
-  %i.di = sext i32 %.val127 to i64
+  %i.di = sext i32 %.val127 to i64                ; 3 uses
   %i.dj = shl nsw i64 %i.di, 3
   call void @llvm.memset.p0.i64(ptr align 8 %i.df, i8 0, i64 %i.dj, i1 false)
   %i.dk = load ptr, ptr @stdout, align 8, !tbaa !72
@@ -401,8 +401,8 @@ Extra_ProgressBarUpdate.exit:                     ; preds = %bb.ag, %bb.ah
   %i.dq = getelementptr i8, ptr %i.f, i64 8       ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
   %wide.trip.count213 = zext nneg i32 %.val127 to i64
-  %12 = zext nneg i32 %i.bk to i64
-  %13 = getelementptr inbounds nuw [4 x i8], ptr %i.co, i64 %12
+  %12 = getelementptr [4 x i8], ptr %i.co, i64 %i.di
+  %13 = getelementptr i8, ptr %12, i64 -4
   %i.ds = load i32, ptr %13, align 4, !tbaa !32
   %i.dt = sext i32 %i.ds to i64                   ; 4 uses
   %i.du = getelementptr inbounds [4 x i8], ptr %.val129, i64 %i.dt
@@ -471,15 +471,16 @@ bb.aq:                                            ; preds = %.lr.ph195
 
 bb.ar:                                            ; preds = %bb.aq, %Vec_StrFree.exit.peel
   %exitcond214.peel.not = icmp eq i32 %.val127, 1
-  br i1 %exitcond214.peel.not, label %._crit_edge, label %.peel.next.a
+  br i1 %exitcond214.peel.not, label %._crit_edge, label %.peel.next
 
-.peel.next.a:                                     ; preds = %bb.ar, %bb.bb
-  %indvars.iv210 = phi i64 [ %indvars.iv.next211, %bb.bb ], [ 1, %bb.ar ] ; 4 uses
-  %14 = trunc i64 %indvars.iv210 to i32
-  %15 = xor i32 %14, -1
-  %16 = add i32 %.val127, %15
-  %17 = sext i32 %16 to i64
-  %i.em = getelementptr inbounds [4 x i8], ptr %i.co, i64 %17
+.peel.next:                                       ; preds = %bb.ar
+  %14 = getelementptr [4 x i8], ptr %i.co, i64 %i.di
+  br label %.peel.next.a
+
+.peel.next.a:                                     ; preds = %.peel.next, %bb.bb
+  %indvars.iv210 = phi i64 [ 1, %.peel.next ], [ %indvars.iv.next211, %bb.bb ] ; 4 uses
+  %15 = xor i64 %indvars.iv210, -1
+  %i.em = getelementptr [4 x i8], ptr %14, i64 %15
   %i.en = load i32, ptr %i.em, align 4, !tbaa !32
   %i.eo = sext i32 %i.en to i64                   ; 4 uses
   %i.ep = getelementptr inbounds [4 x i8], ptr %.val129, i64 %i.eo

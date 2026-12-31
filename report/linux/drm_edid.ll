@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g
   br label %drm_mode_hdmi_vic.exit52
 
 drm_mode_hdmi_vic.exit52:                         ; preds = %drm_mode_cea_vic.exit, %drm_mode_cea_vic.exit.thread, %bb.g, %bb.h
-  %.04962 = phi i8 [ %.04961, %drm_mode_cea_vic.exit.thread ], [ %.04961, %bb.h ], [ %.04961, %bb.g ], [ %i.n, %drm_mode_cea_vic.exit ] ; 12 uses
+  %.04962 = phi i8 [ %.04961, %drm_mode_cea_vic.exit.thread ], [ %.04961, %bb.h ], [ %.04961, %bb.g ], [ %i.n, %drm_mode_cea_vic.exit ] ; 14 uses
   %.0.i = phi i8 [ 0, %drm_mode_cea_vic.exit.thread ], [ %i.s, %bb.h ], [ 0, %bb.g ], [ 0, %drm_mode_cea_vic.exit ] ; 4 uses
   %i.t = getelementptr i8, ptr %0, i64 20         ; 2 uses
   store i32 0, ptr %i.t, align 4
@@ -304,7 +304,6 @@ bb.q:                                             ; preds = %bb.n
   br i1 %i.as, label %drm_get_cea_aspect_ratio.exit.thread, label %.critedge
 
 drm_get_cea_aspect_ratio.exit.thread:             ; preds = %drm_get_cea_aspect_ratio.exit.thread66, %bb.k, %cea_mode_for_vic.exit.i, %bb.m, %drm_get_cea_aspect_ratio.exit57, %.thread72, %drm_get_cea_aspect_ratio.exit
-  %.04963 = phi i8 [ %.04962, %drm_get_cea_aspect_ratio.exit ], [ 0, %.thread72 ], [ %.04962, %drm_get_cea_aspect_ratio.exit57 ], [ 0, %drm_get_cea_aspect_ratio.exit.thread66 ], [ 0, %bb.m ], [ %.04962, %cea_mode_for_vic.exit.i ], [ %.04962, %bb.k ] ; 6 uses
   %.1 = phi i32 [ %.0, %drm_get_cea_aspect_ratio.exit ], [ 0, %.thread72 ], [ 0, %drm_get_cea_aspect_ratio.exit57 ], [ %spec.select, %drm_get_cea_aspect_ratio.exit.thread66 ], [ 0, %bb.m ], [ 0, %cea_mode_for_vic.exit.i ], [ 0, %bb.k ]
   br i1 %.not.i, label %vic_for_avi_infoframe.exit, label %bb.r
 
@@ -319,7 +318,7 @@ is_hdmi2_sink.exit:                               ; preds = %bb.r
   %i.ax = load i32, ptr %i.aw, align 4
   %i.ay = and i32 %i.ax, 8
   %i.az = icmp ne i32 %i.ay, 0
-  %i.ba = icmp ult i8 %.04963, 65
+  %i.ba = icmp ult i8 %.04962, 65
   %or.cond.not = or i1 %i.ba, %i.az
   br i1 %or.cond.not, label %vic_for_avi_infoframe.exit, label %bb.s
 
@@ -348,11 +347,11 @@ bb.t:                                             ; preds = %.lr.ph
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.t ] ; 2 uses
   %i.bg = getelementptr i8, ptr %i.bc, i64 %indvars.iv
   %i.bh = load i8, ptr %i.bg, align 1
-  %i.bi = icmp eq i8 %i.bh, %.04963
+  %i.bi = icmp eq i8 %i.bh, %.04962
   br i1 %i.bi, label %vic_for_avi_infoframe.exit, label %bb.t
 
 vic_for_avi_infoframe.exit:                       ; preds = %.lr.ph, %bb.t, %is_hdmi2_sink.exit, %drm_get_cea_aspect_ratio.exit.thread, %bb.r, %bb.s, %.preheader
-  %.059 = phi i8 [ %.04963, %bb.r ], [ 0, %bb.s ], [ %.04963, %is_hdmi2_sink.exit ], [ %.04963, %drm_get_cea_aspect_ratio.exit.thread ], [ 0, %.preheader ], [ %.04963, %.lr.ph ], [ 0, %bb.t ]
+  %.059 = phi i8 [ %.04962, %bb.r ], [ 0, %bb.s ], [ %.04962, %is_hdmi2_sink.exit ], [ %.04962, %drm_get_cea_aspect_ratio.exit.thread ], [ 0, %.preheader ], [ %.04962, %.lr.ph ], [ 0, %bb.t ]
   %i.bj = getelementptr i8, ptr %0, i64 40
   store i8 %.059, ptr %i.bj, align 4
   store i32 %.1, ptr %i.t, align 4

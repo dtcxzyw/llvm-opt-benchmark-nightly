@@ -204,14 +204,16 @@ bb.a:
   %i.c = getelementptr inbounds [4 x i8], ptr %1, i64 %i.b ; 2 uses
   %i.d = sext i32 %3 to i64                       ; 2 uses
   %i.e = getelementptr inbounds [4 x i8], ptr %1, i64 %i.d ; 2 uses
-  %i.f = zext i32 %3 to i64                       ; 5 uses
-  %i.g = zext i32 %2 to i64                       ; 5 uses
-  %i.h = zext nneg i32 %0 to i64                  ; 3 uses
+  %i.f = zext i32 %3 to i64                       ; 4 uses
+  %i.g = zext i32 %2 to i64                       ; 4 uses
+  %i.h = zext nneg i32 %0 to i64
   %wide.trip.count155 = zext nneg i32 %0 to i64   ; 3 uses
-  %6 = mul nuw nsw i64 %i.f, %i.h
+  %6 = mul i32 %3, %0
   %i.i = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.f
-  %7 = mul nuw nsw i64 %i.g, %i.h
+  %7 = zext i32 %6 to i64
+  %8 = mul i32 %2, %0
   %i.j = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.g
+  %9 = zext i32 %8 to i64
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %.loopexit, %bb.a
@@ -232,7 +234,7 @@ bb.b:                                             ; preds = %.lr.ph142, %.loopex
 bb.c:                                             ; preds = %.lr.ph137, %bb.c
   %indvars.iv147 = phi i64 [ 0, %.lr.ph137 ], [ %indvars.iv.next148, %bb.c ] ; 6 uses
   %.1136 = phi double [ %.0141, %.lr.ph137 ], [ %i.as, %bb.c ]
-  %i.n = add nuw nsw i64 %indvars.iv147, %7       ; 2 uses
+  %i.n = add nuw nsw i64 %indvars.iv147, %9       ; 2 uses
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.n
   %i.p = load double, ptr %i.o, align 8, !tbaa !20
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %i.n
@@ -280,7 +282,7 @@ bb.d:                                             ; preds = %bb.b
 bb.e:                                             ; preds = %.lr.ph, %bb.e
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 6 uses
   %.2134 = phi double [ %.0141, %.lr.ph ], [ %i.cb, %bb.e ]
-  %i.aw = add nuw nsw i64 %indvars.iv, %6         ; 2 uses
+  %i.aw = add nuw nsw i64 %indvars.iv, %7         ; 2 uses
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.aw
   %i.ay = load double, ptr %i.ax, align 8, !tbaa !20
   %i.az = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %i.aw
@@ -505,7 +507,7 @@ bb.a:
 define noundef double @_ZN5faiss19polysemous_training21distances_cost_updateILNS_9SIMDLevelE0EEEdRKNS_27ReproduceDistancesObjectiveEPKiii(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(80) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !17   ; 8 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !17   ; 10 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph151, label %._crit_edge
 
@@ -520,14 +522,16 @@ bb.a:
   %i.k = load ptr, ptr %i.j, align 8              ; 6 uses
   %i.l = sext i32 %3 to i64                       ; 2 uses
   %i.m = getelementptr inbounds [4 x i8], ptr %1, i64 %i.l ; 2 uses
-  %i.n = zext i32 %3 to i64                       ; 5 uses
-  %i.o = zext i32 %2 to i64                       ; 5 uses
-  %i.p = zext nneg i32 %i.b to i64                ; 3 uses
+  %i.n = zext i32 %3 to i64                       ; 4 uses
+  %i.o = zext i32 %2 to i64                       ; 4 uses
+  %i.p = zext nneg i32 %i.b to i64
   %wide.trip.count164 = zext nneg i32 %i.b to i64 ; 3 uses
-  %4 = mul nuw nsw i64 %i.n, %i.p
+  %4 = mul i32 %3, %i.b
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.n
-  %5 = mul nuw nsw i64 %i.o, %i.p
+  %5 = zext i32 %4 to i64
+  %6 = mul i32 %2, %i.b
   %i.r = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.o
+  %7 = zext i32 %6 to i64
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %.loopexit, %bb.a
@@ -550,7 +554,7 @@ bb.b:                                             ; preds = %.lr.ph151, %.loopex
 bb.c:                                             ; preds = %.lr.ph146, %bb.c
   %indvars.iv156 = phi i64 [ 0, %.lr.ph146 ], [ %indvars.iv.next157, %bb.c ] ; 6 uses
   %.1145 = phi double [ %.0150, %.lr.ph146 ], [ %i.ba, %bb.c ]
-  %i.x = add nuw nsw i64 %indvars.iv156, %5       ; 2 uses
+  %i.x = add nuw nsw i64 %indvars.iv156, %7       ; 2 uses
   %i.y = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.x
   %i.z = load double, ptr %i.y, align 8, !tbaa !20 ; 2 uses
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.x
@@ -598,7 +602,7 @@ bb.d:                                             ; preds = %bb.b
 bb.e:                                             ; preds = %.lr.ph, %bb.e
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 6 uses
   %.2143 = phi double [ %.0150, %.lr.ph ], [ %i.cj, %bb.e ]
-  %i.bg = add nuw nsw i64 %indvars.iv, %4         ; 2 uses
+  %i.bg = add nuw nsw i64 %indvars.iv, %5         ; 2 uses
   %i.bh = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.bg
   %i.bi = load double, ptr %i.bh, align 8, !tbaa !20 ; 2 uses
   %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.bg

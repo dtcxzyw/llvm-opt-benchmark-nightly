@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %_RNvXs2K_NtNtCs4NRV
 
 bb.e:                                             ; preds = %bb.c, %bb.b
   %.sroa.2.3.ph = phi ptr [ %.sroa.2.1, %bb.c ], [ %i.b, %bb.b ] ; 2 uses
-  %spec.select.i.ph = phi i32 [ %i.u, %bb.c ], [ %i.k, %bb.b ] ; 80 uses
+  %spec.select.i.ph = phi i32 [ %i.u, %bb.c ], [ %i.k, %bb.b ] ; 66 uses
   %.not12 = icmp sgt i16 %.sroa.6.041, -1
   br i1 %.not12, label %bb.p, label %bb.f
 
@@ -282,8 +282,7 @@ bb.q:                                             ; preds = %bb.o
   br i1 %cond25, label %bb.r, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0CsEhZmuQNqkz_11ruff_linter.exit
 
 .thread121:                                       ; preds = %bb.ck, %bb.az, %bb.az, %bb.az, %bb.at, %bb.au, %bb.av, %bb.aw, %bb.cg, %bb.cd, %bb.cf, %bb.cj, %bb.ci, %bb.ch, %bb.bp, %bb.o, %bb.co, %.thread138, %bb.s
-  %spec.select.i36 = phi i32 [ 11647, %bb.az ], [ 11647, %bb.az ], [ 11647, %bb.az ], [ %spec.select.i.ph, %bb.at ], [ %spec.select.i.ph, %bb.au ], [ %spec.select.i.ph, %bb.av ], [ %spec.select.i.ph, %bb.aw ], [ %spec.select.i.ph, %bb.cg ], [ %spec.select.i.ph, %bb.cd ], [ %spec.select.i.ph, %bb.cf ], [ %spec.select.i.ph, %bb.cj ], [ 127988, %bb.ci ], [ %spec.select.i.ph, %bb.ch ], [ %spec.select.i.ph, %bb.bp ], [ %spec.select.i.ph, %bb.o ], [ %spec.select.i.ph, %bb.co ], [ %spec.select.i.ph, %bb.ck ], [ %spec.select.i.ph, %.thread138 ], [ %spec.select.i.ph, %bb.s ]
-  %i.az = tail call fastcc { i8, i16 } @_RNvNtCsly1OcjGFjsJ_13unicode_width6tables12lookup_width(i32 noundef range(i32 0, 1114112) %spec.select.i36) ; 2 uses
+  %i.az = tail call fastcc { i8, i16 } @_RNvNtCsly1OcjGFjsJ_13unicode_width6tables12lookup_width(i32 noundef range(i32 0, 1114112) %spec.select.i.ph) ; 2 uses
   %i.ba = extractvalue { i8, i16 } %i.az, 0
   %i.bb = extractvalue { i8, i16 } %i.az, 1
   br label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0CsEhZmuQNqkz_11ruff_linter.exit

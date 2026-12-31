@@ -205,7 +205,7 @@ _ZNSt12_Vector_baseIN12_GLOBAL__N_17t_chainESaIS1_EEC2EmRKS2_.exit: ; preds = %_
   br label %bb.jg
 
 ._crit_edge5689:                                  ; preds = %._crit_edge5685, %.loopexit3047.thread
-  %.not.i.i115079287942796380068039 = phi i1 [ true, %.loopexit3047.thread ], [ false, %._crit_edge5685 ] ; 3 uses
+  %.not.i.i115079287942796380068039 = phi i1 [ true, %.loopexit3047.thread ], [ false, %._crit_edge5685 ] ; 5 uses
   %.0492.lcssa791679267944796180098037 = phi i32 [ %.0492.lcssa791679267944796180098038, %.loopexit3047.thread ], [ %.2494, %._crit_edge5685 ] ; 3 uses
   %.0490.lcssa791779257945796080108035 = phi i32 [ %.0490.lcssa791779257945796080108036, %.loopexit3047.thread ], [ %.1491, %._crit_edge5685 ] ; 2 uses
   %.0488.lcssa791879247946795980118033 = phi i32 [ %.0488.lcssa791879247946795980118034, %.loopexit3047.thread ], [ %.0488.lcssa7918792479467959, %._crit_edge5685 ] ; 12 uses
@@ -608,7 +608,6 @@ bb.atf:                                           ; preds = %_ZNSt7__cxx1112basi
   br label %.body1372
 
 .loopexit2815:                                    ; preds = %bb.ars, %_ZL13gmx_snew_implIP7t_atomsEvPKcS3_iRPT_m.exit1329._crit_edge.thread, %_ZNSt10filesystem7__cxx114pathD2Ev.exit1937
-  %.not.i.i11507928794279638007 = phi i1 [ true, %_ZL13gmx_snew_implIP7t_atomsEvPKcS3_iRPT_m.exit1329._crit_edge.thread ], [ %.not.i.i115079287942796380068039, %_ZNSt10filesystem7__cxx114pathD2Ev.exit1937 ], [ false, %bb.ars ] ; 3 uses
   %.sroa.02594.0.lcssa7980 = phi ptr [ null, %_ZL13gmx_snew_implIP7t_atomsEvPKcS3_iRPT_m.exit1329._crit_edge.thread ], [ %.sroa.02594.0.lcssa7981, %_ZNSt10filesystem7__cxx114pathD2Ev.exit1937 ], [ %.sroa.02594.1.lcssa, %bb.ars ] ; 9 uses
   %.sroa.32.0.lcssa7968 = phi ptr [ null, %_ZL13gmx_snew_implIP7t_atomsEvPKcS3_iRPT_m.exit1329._crit_edge.thread ], [ %.sroa.32.0.lcssa7969, %_ZNSt10filesystem7__cxx114pathD2Ev.exit1937 ], [ %.sroa.32.1.lcssa, %bb.ars ] ; 7 uses
   %i.hes = phi ptr [ null, %_ZL13gmx_snew_implIP7t_atomsEvPKcS3_iRPT_m.exit1329._crit_edge.thread ], [ %.pre6984, %_ZNSt10filesystem7__cxx114pathD2Ev.exit1937 ], [ null, %bb.ars ]
@@ -640,7 +639,7 @@ bb.atg:                                           ; preds = %.loopexit2815
           to label %.preheader2813 unwind label %.loopexit.split-lp2933.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .preheader2813:                                   ; preds = %bb.atg
-  br i1 %.not.i.i11507928794279638007, label %._crit_edge5728.a, label %iter.check10422
+  br i1 %.not.i.i115079287942796380068039, label %._crit_edge5728.a, label %iter.check10422
 
 iter.check10422:                                  ; preds = %.preheader2813
   %.val952 = load ptr, ptr %105, align 8, !tbaa !164 ; 6 uses
@@ -838,7 +837,7 @@ _ZSt8_DestroyIPN3gmx11BasicVectorIfEES2_EvT_S4_RSaIT0_E.exit: ; preds = %bb.ati
   br label %_ZNSt6vectorIN3gmx11BasicVectorIfEESaIS2_EE5clearEv.exit
 
 _ZNSt6vectorIN3gmx11BasicVectorIfEESaIS2_EE5clearEv.exit: ; preds = %_ZSt8_DestroyIPN3gmx11BasicVectorIfEES2_EvT_S4_RSaIT0_E.exit, %bb.ati
-  br i1 %.not.i.i11507928794279638007, label %._crit_edge5751, label %.lr.ph5750
+  br i1 %.not.i.i115079287942796380068039, label %._crit_edge5751, label %.lr.ph5750
 
 .lr.ph5750:                                       ; preds = %_ZNSt6vectorIN3gmx11BasicVectorIfEESaIS2_EE5clearEv.exit
   %i.hhf = icmp sgt i32 %.0488.lcssa791879247946795980118033, 1
@@ -1241,7 +1240,7 @@ bb.aul:                                           ; preds = %bb.auk
           to label %.preheader2796 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp9097.loopexit.split-lp
 
 .preheader2796:                                   ; preds = %bb.aul
-  br i1 %.not.i.i11507928794279638007, label %._crit_edge5756, label %.lr.ph5755.preheader
+  br i1 %.not.i.i115079287942796380068039, label %._crit_edge5756, label %.lr.ph5755.preheader
 
 .lr.ph5755.preheader:                             ; preds = %.preheader2796
   %wide.trip.count6956 = zext nneg i32 %.0488.lcssa791879247946795980118033 to i64

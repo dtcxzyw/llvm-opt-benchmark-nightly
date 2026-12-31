@@ -204,10 +204,8 @@ bb.fd:                                            ; preds = %_ZN4cvc58internal12
   %indvars.iv435 = phi i64 [ 1, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit297 ], [ 0, %bb.fd ] ; 3 uses
   %i.vf = load ptr, ptr %indvars.iv435.sroa.phi, align 8, !tbaa !39 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #24
-  %28 = trunc nuw nsw i64 %indvars.iv435 to i32
-  %29 = xor i32 %28, 1                            ; 2 uses
-  %30 = zext nneg i32 %29 to i64
-  %i.vg = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %30
+  %28 = xor i64 %indvars.iv435, 1                 ; 2 uses
+  %i.vg = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %28
   %i.vh = load ptr, ptr %i.vg, align 8, !tbaa !39 ; 5 uses
   store ptr %i.vh, ptr %19, align 8, !tbaa !39
   %i.vi = load i64, ptr %i.vh, align 8            ; 3 uses
@@ -292,11 +290,10 @@ bb.fn:                                            ; preds = %bb.fm, %bb.fk
 
 .noexc243:                                        ; preds = %bb.fn
   %i.ww = icmp eq i32 %i.wv, 2
-  %31 = zext i1 %i.ww to i32
-  %spec.select.i.i242 = add nuw nsw i32 %29, %31
+  %29 = zext i1 %i.ww to i64
   %i.wx = getelementptr inbounds nuw i8, ptr %i.wo, i64 24
-  %32 = zext nneg i32 %spec.select.i.i242 to i64
-  %i.wy = getelementptr inbounds nuw [8 x i8], ptr %i.wx, i64 %32
+  %30 = getelementptr inbounds nuw [8 x i8], ptr %i.wx, i64 %28
+  %i.wy = getelementptr inbounds nuw [8 x i8], ptr %30, i64 %29
   %i.wz = load ptr, ptr %i.wy, align 8, !tbaa !38, !noalias !982 ; 14 uses
   store ptr %i.wz, ptr %20, align 8, !tbaa !39, !alias.scope !982
   %i.xa = load i64, ptr %i.wz, align 8, !noalias !982 ; 3 uses

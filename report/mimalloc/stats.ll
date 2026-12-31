@@ -204,7 +204,6 @@ bb.bh:                                            ; preds = %thread-pre-split.i1
   br label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh, %.thread38.i133
-  %.sroa.305.743628 = phi i64 [ 0, %.thread38.i133 ], [ %.sroa.305.74, %bb.bh ]
   %i.kl = phi i64 [ %i.kj, %.thread38.i133 ], [ %i.kk, %bb.bh ] ; 2 uses
   %i.km = call ptr @mi_rezalloc(ptr noundef %.sroa.0.74, i64 noundef %i.kl) #9 ; 2 uses
   %.not22.i.i124 = icmp eq ptr %i.km, null
@@ -373,7 +372,7 @@ bb.bu:                                            ; preds = %.thread38.i133.4, %
 
 mi_json_buf_print.exit135:                        ; preds = %thread-pre-split.i123, %.thread.i134, %bb.bi, %.thread.i134.1, %thread-pre-split.i123.1, %bb.bl, %.thread.i134.2, %thread-pre-split.i123.2, %bb.bo, %.thread.i134.3, %thread-pre-split.i123.3, %bb.br, %.thread.i134.4, %thread-pre-split.i123.4, %bb.bu, %mi_json_buf_print.exit503.thread, %mi_json_buf_print.exit503, %.critedge.i128.4
   %.sroa.606.8 = phi i64 [ %i.lp, %.critedge.i128.4 ], [ %.sroa.606.52, %mi_json_buf_print.exit503 ], [ %.sroa.606.50, %mi_json_buf_print.exit503.thread ], [ %.sroa.606.52, %bb.bi ], [ %.sroa.606.52, %.thread.i134 ], [ %.sroa.606.52, %thread-pre-split.i123 ], [ %.pre-phi3118, %.thread.i134.1 ], [ %.pre-phi3118, %thread-pre-split.i123.1 ], [ %.pre-phi3118, %bb.bl ], [ %i.ko, %.thread.i134.2 ], [ %i.ko, %thread-pre-split.i123.2 ], [ %i.ko, %bb.bo ], [ %i.kx, %.thread.i134.3 ], [ %i.kx, %thread-pre-split.i123.3 ], [ %i.kx, %bb.br ], [ %i.lg, %.thread.i134.4 ], [ %i.lg, %thread-pre-split.i123.4 ], [ %i.lg, %bb.bu ] ; 4 uses
-  %.sroa.305.13 = phi i64 [ %.sroa.305.12.4, %.critedge.i128.4 ], [ %.sroa.305.74, %mi_json_buf_print.exit503 ], [ 0, %mi_json_buf_print.exit503.thread ], [ %.sroa.305.743628, %bb.bi ], [ 0, %.thread.i134 ], [ %.sroa.305.74, %thread-pre-split.i123 ], [ 0, %.thread.i134.1 ], [ %.sroa.305.12, %thread-pre-split.i123.1 ], [ %.sroa.305.12, %bb.bl ], [ 0, %.thread.i134.2 ], [ %.sroa.305.12.1, %thread-pre-split.i123.2 ], [ %.sroa.305.12.1, %bb.bo ], [ 0, %.thread.i134.3 ], [ %.sroa.305.12.2, %thread-pre-split.i123.3 ], [ %.sroa.305.12.2, %bb.br ], [ 0, %.thread.i134.4 ], [ %.sroa.305.12.3, %thread-pre-split.i123.4 ], [ %.sroa.305.12.3, %bb.bu ] ; 4 uses
+  %.sroa.305.13 = phi i64 [ %.sroa.305.12.4, %.critedge.i128.4 ], [ %.sroa.305.74, %mi_json_buf_print.exit503 ], [ 0, %mi_json_buf_print.exit503.thread ], [ %.sroa.305.74, %bb.bi ], [ 0, %.thread.i134 ], [ %.sroa.305.74, %thread-pre-split.i123 ], [ 0, %.thread.i134.1 ], [ %.sroa.305.12, %thread-pre-split.i123.1 ], [ %.sroa.305.12, %bb.bl ], [ 0, %.thread.i134.2 ], [ %.sroa.305.12.1, %thread-pre-split.i123.2 ], [ %.sroa.305.12.1, %bb.bo ], [ 0, %.thread.i134.3 ], [ %.sroa.305.12.2, %thread-pre-split.i123.3 ], [ %.sroa.305.12.2, %bb.br ], [ 0, %.thread.i134.4 ], [ %.sroa.305.12.3, %thread-pre-split.i123.4 ], [ %.sroa.305.12.3, %bb.bu ] ; 4 uses
   %.sroa.0.13 = phi ptr [ %.sroa.0.12.4, %.critedge.i128.4 ], [ %.sroa.0.74, %mi_json_buf_print.exit503 ], [ %.sroa.0.71, %mi_json_buf_print.exit503.thread ], [ %.sroa.0.74, %bb.bi ], [ %.sroa.0.74, %.thread.i134 ], [ %.sroa.0.74, %thread-pre-split.i123 ], [ %.sroa.0.12, %.thread.i134.1 ], [ %.sroa.0.12, %thread-pre-split.i123.1 ], [ %.sroa.0.12, %bb.bl ], [ %.sroa.0.12.1, %.thread.i134.2 ], [ %.sroa.0.12.1, %thread-pre-split.i123.2 ], [ %.sroa.0.12.1, %bb.bo ], [ %.sroa.0.12.2, %.thread.i134.3 ], [ %.sroa.0.12.2, %thread-pre-split.i123.3 ], [ %.sroa.0.12.2, %bb.br ], [ %.sroa.0.12.3, %.thread.i134.4 ], [ %.sroa.0.12.3, %thread-pre-split.i123.4 ], [ %.sroa.0.12.3, %bb.bu ] ; 3 uses
   %i.lz = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bb) #8
@@ -776,7 +775,6 @@ bb.mg:                                            ; preds = %thread-pre-split.i2
   br label %bb.mh
 
 bb.mh:                                            ; preds = %bb.mg, %.thread38.i273
-  %.sroa.305.313653 = phi i64 [ 0, %.thread38.i273 ], [ %.sroa.305.31, %bb.mg ]
   %i.bfq = phi i64 [ %i.bfo, %.thread38.i273 ], [ %i.bfp, %bb.mg ] ; 2 uses
   %i.bfr = call ptr @mi_rezalloc(ptr noundef %.sroa.0.31, i64 noundef %i.bfq) #9 ; 2 uses
   %.not22.i.i264 = icmp eq ptr %i.bfr, null
@@ -831,7 +829,7 @@ bb.mk:                                            ; preds = %.thread38.i273.1, %
 
 mi_json_buf_print.exit275:                        ; preds = %thread-pre-split.i263, %bb.mh, %thread-pre-split.i263.1, %bb.mk, %mi_json_buf_print.exit255, %.critedge.i268.1
   %.sroa.606.22 = phi i64 [ %i.bft, %.critedge.i268.1 ], [ %.sroa.606.20, %mi_json_buf_print.exit255 ], [ %i.bfk, %bb.mk ], [ %.sroa.606.20, %bb.mh ], [ %i.bfk, %thread-pre-split.i263.1 ], [ %.sroa.606.20, %thread-pre-split.i263 ]
-  %.sroa.305.34 = phi i64 [ %.sroa.305.33.1, %.critedge.i268.1 ], [ %.sroa.305.31, %mi_json_buf_print.exit255 ], [ %.sroa.305.33, %bb.mk ], [ %.sroa.305.313653, %bb.mh ], [ %.sroa.305.33, %thread-pre-split.i263.1 ], [ %.sroa.305.31, %thread-pre-split.i263 ]
+  %.sroa.305.34 = phi i64 [ %.sroa.305.33.1, %.critedge.i268.1 ], [ %.sroa.305.31, %mi_json_buf_print.exit255 ], [ %.sroa.305.33, %bb.mk ], [ %.sroa.305.31, %bb.mh ], [ %.sroa.305.33, %thread-pre-split.i263.1 ], [ %.sroa.305.31, %thread-pre-split.i263 ]
   %.sroa.0.34 = phi ptr [ %.sroa.0.33.1, %.critedge.i268.1 ], [ %.sroa.0.31, %mi_json_buf_print.exit255 ], [ %.sroa.0.33, %bb.mk ], [ %.sroa.0.31, %bb.mh ], [ %.sroa.0.33, %thread-pre-split.i263.1 ], [ %.sroa.0.31, %thread-pre-split.i263 ] ; 2 uses
   %i.bgd = add i64 %.sroa.606.22, 1
   %.not71 = icmp uge i64 %i.bgd, %.sroa.305.34    ; 2 uses

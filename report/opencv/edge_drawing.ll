@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.i
   br i1 %exitcond.not.i, label %.lr.ph.i174, label %bb.b, !llvm.loop !14
 
 .lr.ph.i174:                                      ; preds = %bb.b
-  %i.m = shl nuw i32 %2, 1                        ; 12 uses
+  %i.m = shl nuw i32 %2, 1                        ; 15 uses
   %i.n = add nuw nsw i32 %i.m, 2
   %i.o = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.e) #41 ; 14 uses
   %i.p = zext nneg i32 %i.n to i64
@@ -420,13 +420,17 @@ scalar.ph379.prol.loopexit:                       ; preds = %scalar.ph379.prol, 
 .lr.ph270:                                        ; preds = %._crit_edge246
   %i.ck = or disjoint i32 %i.m, 1
   %i.cl = add i32 %i.m, 2
+  %3 = or disjoint i32 %i.m, 1
+  %4 = zext i32 %3 to i64                         ; 4 uses
   %i.cm = or disjoint i32 %i.m, 1
-  %i.cn = sext i32 %i.cm to i64                   ; 7 uses
+  %i.cn = sext i32 %i.cm to i64                   ; 4 uses
   %i.co = sext i32 %i.ck to i64
   %wide.trip.count314 = zext i32 %i.cl to i64     ; 4 uses
   %i.cp = sext i32 %i.m to i64
   %i.cq = shl nsw i64 %i.cp, 3
   %i.cr = add nsw i64 %i.cq, 16                   ; 2 uses
+  %5 = sext i32 %i.m to i64
+  %6 = or disjoint i32 %i.m, 1                    ; 2 uses
   %i.cs = shl nuw nsw i64 %wide.trip.count314, 3  ; 2 uses
   %i.ct = add nsw i64 %i.c, -2
   %i.cu = add nsw i64 %wide.trip.count314, -1
@@ -503,9 +507,10 @@ scalar.ph379:                                     ; preds = %scalar.ph379.prol.l
   br label %.preheader
 
 bb.e:                                             ; preds = %.lr.ph270, %._crit_edge266
-  %indvar = phi i64 [ 0, %.lr.ph270 ], [ %indvar.next, %._crit_edge266 ] ; 8 uses
+  %indvar = phi i64 [ 0, %.lr.ph270 ], [ %indvar.next, %._crit_edge266 ] ; 9 uses
   %indvars.iv302 = phi i64 [ 1, %.lr.ph270 ], [ %indvars.iv.next303, %._crit_edge266 ] ; 21 uses
-  %i.ec = sub i64 %i.y, %indvar
+  %7 = sub i64 %i.y, %indvar
+  %i.ec = sub i64 %5, %indvar                     ; 2 uses
   %i.ed = shl nuw nsw i64 %indvar, 3
   %i.ee = getelementptr inbounds nuw [8 x i8], ptr %i.o, i64 %indvars.iv302
   %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !278 ; 13 uses
@@ -513,7 +518,7 @@ bb.e:                                             ; preds = %.lr.ph270, %._crit_
   %i.eh = load double, ptr %i.eg, align 8, !tbaa !44 ; 2 uses
   %i.ei = tail call double @llvm.fabs.f64(double %i.eh) ; 3 uses
   %i.ej = trunc nuw nsw i64 %indvars.iv302 to i32 ; 2 uses
-  %xtraiter486 = and i64 %i.ec, 1
+  %xtraiter486 = and i64 %7, 1
   %lcmp.mod487.not = icmp eq i64 %xtraiter486, 0
   br i1 %lcmp.mod487.not, label %.prol.loopexit, label %.prol.loopexit.unr-lcssa
 
@@ -679,19 +684,27 @@ scalar.ph440:                                     ; preds = %scalar.ph440.prol.l
 .lr.ph258.preheader:                              ; preds = %.loopexit231
   %i.go = sub i64 %i.cw, %indvar                  ; 3 uses
   %min.iters.check420 = icmp ult i64 %i.go, 2
-  br i1 %min.iters.check420, label %.lr.ph258.preheader482, label %vector.ph421
+  br i1 %min.iters.check420, label %.lr.ph258.preheader482, label %vector.scevcheck
 
-vector.ph421:                                     ; preds = %.lr.ph258.preheader
+vector.scevcheck:                                 ; preds = %.lr.ph258.preheader
+  %8 = trunc i64 %i.ec to i32
+  %9 = sub i32 %6, %8
+  %10 = icmp sgt i32 %9, %6
+  %11 = icmp ugt i64 %i.ec, 4294967295
+  %12 = or i1 %10, %11
+  br i1 %12, label %.lr.ph258.preheader482, label %vector.ph421
+
+vector.ph421:                                     ; preds = %vector.scevcheck
   %n.vec422 = and i64 %i.go, -2                   ; 3 uses
-  %i.gp = sub i64 %i.cn, %n.vec422
+  %i.gp = sub i64 %4, %n.vec422
   %broadcast.splatinsert423 = insertelement <2 x double> poison, double %i.gn, i64 0
   %broadcast.splat424 = shufflevector <2 x double> %broadcast.splatinsert423, <2 x double> poison, <2 x i32> zeroinitializer
   br label %vector.body425
 
 vector.body425:                                   ; preds = %vector.body425, %vector.ph421
   %index426 = phi i64 [ 0, %vector.ph421 ], [ %index.next428, %vector.body425 ] ; 2 uses
-  %i.gq = sub i64 %i.cn, %index426
-  %i.gr = getelementptr inbounds [8 x i8], ptr %i.ef, i64 %i.gq
+  %i.gq = sub i64 %4, %index426
+  %i.gr = getelementptr inbounds nuw [8 x i8], ptr %i.ef, i64 %i.gq
   %i.gs = getelementptr inbounds i8, ptr %i.gr, i64 -8 ; 2 uses
   %wide.load427 = load <2 x double>, ptr %i.gs, align 8, !tbaa !44
   %i.gt = fdiv <2 x double> %wide.load427, %broadcast.splat424
@@ -704,18 +717,20 @@ middle.block429:                                  ; preds = %vector.body425
   %cmp.n430 = icmp eq i64 %i.go, %n.vec422
   br i1 %cmp.n430, label %.lr.ph265.split.preheader, label %.lr.ph258.preheader482
 
-.lr.ph258.preheader482:                           ; preds = %.lr.ph258.preheader, %middle.block429
-  %indvars.iv316.ph = phi i64 [ %i.cn, %.lr.ph258.preheader ], [ %i.gp, %middle.block429 ]
+.lr.ph258.preheader482:                           ; preds = %vector.scevcheck, %.lr.ph258.preheader, %middle.block429
+  %indvars.iv315.ph = phi i64 [ %4, %vector.scevcheck ], [ %4, %.lr.ph258.preheader ], [ %i.gp, %middle.block429 ]
   br label %.lr.ph258
 
 .lr.ph258:                                        ; preds = %.lr.ph258.preheader482, %.lr.ph258
-  %indvars.iv316 = phi i64 [ %indvars.iv.next317, %.lr.ph258 ], [ %indvars.iv316.ph, %.lr.ph258.preheader482 ] ; 3 uses
-  %i.gv = getelementptr inbounds [8 x i8], ptr %i.ef, i64 %indvars.iv316 ; 2 uses
+  %indvars.iv316 = phi i64 [ %indvars.iv.next317, %.lr.ph258 ], [ %indvars.iv315.ph, %.lr.ph258.preheader482 ] ; 3 uses
+  %i.gv = getelementptr inbounds nuw [8 x i8], ptr %i.ef, i64 %indvars.iv316 ; 2 uses
   %i.gw = load double, ptr %i.gv, align 8, !tbaa !44
   %i.gx = fdiv double %i.gw, %i.gn
   store double %i.gx, ptr %i.gv, align 8, !tbaa !44
   %indvars.iv.next317 = add nsw i64 %indvars.iv316, -1
-  %.not167.not = icmp sgt i64 %indvars.iv316, %indvars.iv302
+  %13 = shl i64 %indvars.iv316, 32
+  %14 = ashr exact i64 %13, 32
+  %.not167.not = icmp sgt i64 %14, %indvars.iv302
   br i1 %.not167.not, label %.lr.ph258, label %.lr.ph265.split.preheader, !llvm.loop !750
 
 .lr.ph265.split.preheader:                        ; preds = %.lr.ph258, %middle.block429
@@ -1118,7 +1133,7 @@ begin_hunk_1_@llvm.sqrt.v2f64
 !747 = distinct !{!747, !43, !179, !180}
 !748 = distinct !{!748, !43, !179}
 !749 = distinct !{!749, !43, !179, !180}
-!750 = distinct !{!750, !43, !180, !179}
+!750 = distinct !{!750, !43, !179}
 !751 = distinct !{!751, i1 false, !"LVerDomain"}
 !752 = distinct !{!752, !751}
 !753 = distinct !{!753, !751}

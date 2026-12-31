@@ -204,10 +204,10 @@ bb.as:                                            ; preds = %bb.ar
 
 bb.at:                                            ; preds = %bb.ar, %bb.as, %bb.ap
   %.14236 = phi i32 [ %.14237, %bb.ar ], [ %.14237, %bb.as ], [ 0, %bb.ap ]
-  %.091157191207219228234 = phi ptr [ null, %bb.ar ], [ %.091157191207219228233, %bb.as ], [ %i.dp, %bb.ap ]
-  %.090139 = phi ptr [ %.090138155192206220227235, %bb.ar ], [ %.090138155192206220227235, %bb.as ], [ %i.dn, %bb.ap ]
-  call fastcc void @TLSX_KeyShare_FreeAll(ptr noundef %.090139)
+  %.091157191207219228234 = phi ptr [ %.090138155192206220227235, %bb.ar ], [ %.090138155192206220227235, %bb.as ], [ %i.dn, %bb.ap ]
+  %.090139 = phi ptr [ null, %bb.ar ], [ %.091157191207219228233, %bb.as ], [ %i.dp, %bb.ap ]
   call fastcc void @TLSX_KeyShare_FreeAll(ptr noundef %.091157191207219228234)
+  call fastcc void @TLSX_KeyShare_FreeAll(ptr noundef %.090139)
   br label %TLSX_KeyShare_ProcessPqcHybridClient.exit
 
 TLSX_KeyShare_ProcessPqcHybridClient.exit:        ; preds = %bb.at, %bb.ac, %bb.ad

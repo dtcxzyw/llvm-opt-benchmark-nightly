@@ -205,10 +205,10 @@ bb.a:
   %24 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %25 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %26 = alloca %"class.std::allocator", align 1   ; 4 uses
-  %27 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
-  %28 = alloca %"class.std::allocator", align 1   ; 6 uses
-  %29 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
-  %30 = alloca %"class.std::allocator", align 1   ; 6 uses
+  %27 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %28 = alloca %"class.std::allocator", align 1   ; 4 uses
+  %29 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %30 = alloca %"class.std::allocator", align 1   ; 4 uses
   %31 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %32 = alloca %"class.std::allocator", align 1   ; 4 uses
   %33 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
@@ -611,8 +611,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit203: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #30
   br label %common.resume
 
-common.resume:                                    ; preds = %bb.aj, %bb.cl, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit332, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit257, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit286, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit325, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit283, %.critedge214, %.critedge213, %.critedge216, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312, %.split408, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit96, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit117, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit152, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit203
-  %common.resume.op = phi { ptr, i32 } [ %.pn61.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit203 ], [ %.pn71, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit96 ], [ %.pn69, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit117 ], [ %.pn66.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit152 ], [ %.pn185.pn, %bb.cl ], [ %i.bg, %bb.aj ], [ %.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit332 ], [ %i.mo, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit257 ], [ %.pn167, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit283 ], [ %i.pz, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.pn169, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit286 ], [ %i.ub, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit325 ], [ %.pn172.pn.pn.pn.pn.pn.pn.ph, %.critedge216 ], [ %.pn172.pn.pn.pn386, %.critedge213 ], [ %.pn172.pn.pn.pn.pn.pn, %.critedge214 ], [ %.pn172.pn.pn.pn386, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312 ], [ %i.ss, %.split408 ]
+common.resume:                                    ; preds = %bb.aj, %bb.cl, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit332, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit257, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit286, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit325, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit283, %.critedge214, %.critedge213, %.critedge216, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit96, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit117, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit152, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit203
+  %common.resume.op = phi { ptr, i32 } [ %.pn61.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit203 ], [ %.pn71, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit96 ], [ %.pn69, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit117 ], [ %.pn66.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit152 ], [ %.pn185.pn, %bb.cl ], [ %i.bg, %bb.aj ], [ %.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit332 ], [ %i.mo, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit257 ], [ %.pn167, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit283 ], [ %i.pz, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.pn169, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit286 ], [ %i.ub, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit325 ], [ %.pn172.pn.pn.pn.pn.pn.pn.ph, %.critedge216 ], [ %.pn172.pn.pn.pn.pn.ph, %.critedge213 ], [ %.pn172.pn.pn.pn.pn.pn, %.critedge214 ]
   resume { ptr, i32 } %common.resume.op
 
 _ZN12_GLOBAL__N_111FileSetType15WritePropertiesI7cmValueEEbP8cmTargetP17cmTargetInternalsRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEET_NS0_6ActionE.exit: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i156, %_Z11cmHasPrefixSt17basic_string_viewIcSt11char_traitsIcEES2_.exit160
@@ -1015,7 +1015,7 @@ bb.dn:                                            ; preds = %bb.dm
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291.thread356: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291, %.thread-pre-split_crit_edge, %bb.dk
   %i.qp = phi i64 [ %i.qf, %bb.dk ], [ %i.qf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291 ], [ %.pr.pre, %.thread-pre-split_crit_edge ] ; 3 uses
-  %i.qq = phi i1 [ false, %bb.dk ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291 ], [ true, %.thread-pre-split_crit_edge ] ; 6 uses
+  %i.qq = phi i1 [ false, %bb.dk ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291 ], [ true, %.thread-pre-split_crit_edge ] ; 4 uses
   %i.qr = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_126propCUDA_CUBIN_COMPILATIONB5cxx11E, i64 8), align 8, !tbaa !47
   %i.qs = icmp eq i64 %i.qp, %i.qr
   br i1 %i.qs, label %bb.do, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293.thread357
@@ -1049,7 +1049,7 @@ bb.dq:                                            ; preds = %bb.dp
   br i1 %.not417, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293.thread357, label %.critedge202
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293.thread357: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291.thread356, %bb.dq, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293
-  %i.rb = phi i1 [ true, %bb.dq ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293 ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291.thread356 ] ; 6 uses
+  %i.rb = phi i1 [ true, %bb.dq ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293 ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit291.thread356 ] ; 4 uses
   %i.rc = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) @_ZN12_GLOBAL__N_127propCUDA_FATBIN_COMPILATIONB5cxx11E) #30 ; 3 uses
   br i1 %i.rc, label %bb.dr, label %.thread551
 
@@ -1193,10 +1193,8 @@ bb.dy:                                            ; preds = %_ZSteqIcSt11char_tr
 
 .split408:                                        ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit293.thread
   %i.ss = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %28) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %27) #30
-  br i1 %i.qq, label %bb.ed, label %common.resume
+          cleanup
+  br label %.critedge213
 
 .critedge211.thread:                              ; preds = %bb.dp
   %i.st = landingpad { ptr, i32 }
@@ -1205,10 +1203,8 @@ bb.dy:                                            ; preds = %_ZSteqIcSt11char_tr
 
 .split:                                           ; preds = %bb.dr
   %i.su = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %30) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %29) #30
-  br i1 %i.rb, label %bb.ec, label %.critedge214
+          cleanup
+  br label %.critedge210
 
 .thread374:                                       ; preds = %bb.ds
   %i.sv = landingpad { ptr, i32 }
@@ -1241,7 +1237,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br i1 %i.rc, label %bb.eb, label %.critedge211
 
 bb.eb:                                            ; preds = %.thread374, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i307
-  %.pn172.pn377 = phi { ptr, i32 } [ %i.sv, %.thread374 ], [ %.pn172, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i307 ] ; 4 uses
+  %.pn172.pn377 = phi { ptr, i32 } [ %i.sv, %.thread374 ], [ %.pn172, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i307 ] ; 2 uses
   %i.td = load ptr, ptr %29, align 8, !tbaa !49   ; 2 uses
   %i.te = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 2 uses
   %i.tf = icmp eq ptr %i.td, %i.te
@@ -1251,11 +1247,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309:
   %i.tg = load i64, ptr %i.te, align 8, !tbaa !48
   %i.th = add i64 %i.tg, 1
   call void @_ZdlPvm(ptr noundef %i.td, i64 noundef %i.th) #31
-  call void @llvm.lifetime.end.p0(ptr nonnull %30) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %29) #30
-  br i1 %i.rb, label %bb.ec, label %.critedge214
+  br label %.critedge210
 
-.critedge210:                                     ; preds = %bb.eb
+.critedge210:                                     ; preds = %bb.eb, %.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309
+  %.pn172.pn.pn.ph = phi { ptr, i32 } [ %.pn172.pn377, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309 ], [ %i.su, %.split ], [ %.pn172.pn377, %bb.eb ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #30
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #30
   br i1 %i.rb, label %bb.ec, label %.critedge214
@@ -1263,8 +1258,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309:
 .critedge211:                                     ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i307
   br i1 %i.rb, label %bb.ec, label %.critedge214
 
-bb.ec:                                            ; preds = %.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309, %.critedge210, %.critedge211.thread, %.critedge211
-  %.pn172.pn.pn.pn386 = phi { ptr, i32 } [ %i.st, %.critedge211.thread ], [ %.pn172, %.critedge211 ], [ %.pn172.pn377, %.critedge210 ], [ %.pn172.pn377, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309 ], [ %i.su, %.split ] ; 4 uses
+bb.ec:                                            ; preds = %.critedge210, %.critedge211.thread, %.critedge211
+  %.pn172.pn.pn.pn384 = phi { ptr, i32 } [ %i.st, %.critedge211.thread ], [ %.pn172, %.critedge211 ], [ %.pn172.pn.pn.ph, %.critedge210 ] ; 2 uses
   %i.ti = load ptr, ptr %27, align 8, !tbaa !49   ; 2 uses
   %i.tj = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 2 uses
   %i.tk = icmp eq ptr %i.ti, %i.tj
@@ -1274,21 +1269,20 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312:
   %i.tl = load i64, ptr %i.tj, align 8, !tbaa !48
   %i.tm = add i64 %i.tl, 1
   call void @_ZdlPvm(ptr noundef %i.ti, i64 noundef %i.tm) #31
+  br label %.critedge213
+
+.critedge213:                                     ; preds = %bb.ec, %.split408, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312
+  %.pn172.pn.pn.pn.pn.ph = phi { ptr, i32 } [ %.pn172.pn.pn.pn384, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312 ], [ %i.ss, %.split408 ], [ %.pn172.pn.pn.pn384, %bb.ec ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #30
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #30
   br i1 %i.qq, label %bb.ed, label %common.resume
 
-.critedge213:                                     ; preds = %bb.ec
-  call void @llvm.lifetime.end.p0(ptr nonnull %28) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %27) #30
+.critedge214:                                     ; preds = %.critedge210, %.critedge211
+  %.pn172.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn172, %.critedge211 ], [ %.pn172.pn.pn.ph, %.critedge210 ] ; 2 uses
   br i1 %i.qq, label %bb.ed, label %common.resume
 
-.critedge214:                                     ; preds = %.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309, %.critedge210, %.critedge211
-  %.pn172.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn172, %.critedge211 ], [ %.pn172.pn377, %.critedge210 ], [ %.pn172.pn377, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i309 ], [ %i.su, %.split ] ; 2 uses
-  br i1 %i.qq, label %bb.ed, label %common.resume
-
-bb.ed:                                            ; preds = %.split408, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312, %.critedge213, %.critedge214.thread, %.critedge214
-  %.pn172.pn.pn.pn.pn.pn394 = phi { ptr, i32 } [ %i.sr, %.critedge214.thread ], [ %.pn172.pn.pn.pn.pn.pn, %.critedge214 ], [ %.pn172.pn.pn.pn386, %.critedge213 ], [ %.pn172.pn.pn.pn386, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i312 ], [ %i.ss, %.split408 ] ; 2 uses
+bb.ed:                                            ; preds = %.critedge213, %.critedge214.thread, %.critedge214
+  %.pn172.pn.pn.pn.pn.pn391 = phi { ptr, i32 } [ %i.sr, %.critedge214.thread ], [ %.pn172.pn.pn.pn.pn.pn, %.critedge214 ], [ %.pn172.pn.pn.pn.pn.ph, %.critedge213 ] ; 2 uses
   %i.tn = load ptr, ptr %25, align 8, !tbaa !49   ; 2 uses
   %i.to = getelementptr inbounds nuw i8, ptr %25, i64 16 ; 2 uses
   %i.tp = icmp eq ptr %i.tn, %i.to
@@ -1301,7 +1295,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i315:
   br label %.critedge216
 
 .critedge216:                                     ; preds = %bb.ed, %bb.dy, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i315
-  %.pn172.pn.pn.pn.pn.pn.pn.ph = phi { ptr, i32 } [ %.pn172.pn.pn.pn.pn.pn394, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i315 ], [ %i.sq, %bb.dy ], [ %.pn172.pn.pn.pn.pn.pn394, %bb.ed ]
+  %.pn172.pn.pn.pn.pn.pn.pn.ph = phi { ptr, i32 } [ %.pn172.pn.pn.pn.pn.pn391, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i315 ], [ %i.sq, %bb.dy ], [ %.pn172.pn.pn.pn.pn.pn391, %bb.ed ]
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #30
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #30
   br label %common.resume

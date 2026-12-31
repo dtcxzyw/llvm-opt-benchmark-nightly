@@ -205,17 +205,19 @@ _ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit: ; preds = %bb.ah
   %i.dg = sext i16 %i.dd to i64
   %i.dh = getelementptr inbounds i8, ptr %i.df, i64 %i.dg
   %i.di = icmp eq ptr %i.df, null
-  br i1 %i.di, label %bb.ai, label %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread
+  br i1 %i.di, label %2, label %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread
 
 _ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread: ; preds = %bb.ah, %bb.ag, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit
   %.1.i75 = phi ptr [ %i.dh, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit ], [ @.str.6, %bb.ag ], [ @.str.6, %bb.ah ] ; 2 uses
   %i.dj = load i8, ptr %.1.i75, align 1, !tbaa !289
   %i.dk = icmp eq i8 %i.dj, 0
-  %spec.select = select i1 %i.dk, ptr @.str.13, ptr %.1.i75
+  br i1 %i.dk, label %2, label %bb.ai
+
+2:                                                ; preds = %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit
   br label %bb.ai
 
-bb.ai:                                            ; preds = %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit
-  %.043 = phi ptr [ %spec.select, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread ], [ @.str.13, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit ]
+bb.ai:                                            ; preds = %2, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread
+  %.043 = phi ptr [ @.str.13, %2 ], [ %.1.i75, %_ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.thread ]
   %i.dl = and i32 %i.cw, 128
   %.not58 = icmp eq i32 %i.dl, 0                  ; 2 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %i.cv, i64 103 ; 2 uses

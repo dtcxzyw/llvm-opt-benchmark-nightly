@@ -205,8 +205,8 @@ bb.fp:                                            ; preds = %bb.fi
   br label %bb.ic
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit239.thread: ; preds = %bb.fg, %bb.fh, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit239
-  %.sroa.0330.0350356 = phi i64 [ %i.vy, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252 ], [ %i.vy, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit239 ], [ %i.vy, %bb.fh ], [ 2, %bb.fg ]
-  %.sroa.8.0351355 = phi ptr [ %i.vw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252 ], [ %i.vw, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit239 ], [ %i.vw, %bb.fh ], [ @.str.38, %bb.fg ]
+  %.sroa.0330.0350356 = phi i64 [ %i.vy, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit239 ], [ %i.vy, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252 ], [ %i.vy, %bb.fh ], [ 2, %bb.fg ]
+  %.sroa.8.0351355 = phi ptr [ %i.vw, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit239 ], [ %i.vw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252 ], [ %i.vw, %bb.fh ], [ @.str.38, %bb.fg ]
   call void @llvm.lifetime.start.p0(ptr nonnull %38) #40
   call void @llvm.lifetime.start.p0(ptr nonnull %39) #40
   store i64 2, ptr %39, align 8, !tbaa !296

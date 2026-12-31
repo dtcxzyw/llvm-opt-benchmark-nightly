@@ -205,8 +205,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #26
   %i.e = load atomic i8, ptr @_ZGVZN4entt7type_idIdEERKNS_9type_infoEvE8instance acquire, align 8
   %i.f = icmp eq i8 %i.e, 0
-  %.sroa.0465.0.467.sroa.gep = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 5 uses
-  %.sroa.0465.0.467.sroa.gep472 = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 6 uses
+  %.sroa.0465.0.467.sroa.gep = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 6 uses
+  %.sroa.0465.0.467.sroa.gep472 = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 5 uses
   br i1 %i.f, label %bb.b, label %_ZNSt11_Tuple_implILm1EJN4entt13basic_storageIdNS0_6entityESaIdEEEEEC2Ev.exit.i, !prof !55
 
 bb.b:                                             ; preds = %bb.a
@@ -222,7 +222,7 @@ bb.c:                                             ; preds = %bb.b
 
 _ZNSt11_Tuple_implILm1EJN4entt13basic_storageIdNS0_6entityESaIdEEEEEC2Ev.exit.i: ; preds = %bb.c, %bb.b, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %13, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.0465.0.467.sroa.gep472, i8 0, i64 48, i1 false), !tbaa !56
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.0465.0.467.sroa.gep, i8 0, i64 48, i1 false), !tbaa !56
   store ptr @_ZZN4entt7type_idIdEERKNS_9type_infoEvE8instance, ptr %i.i, align 8, !tbaa !69
   %i.j = getelementptr inbounds nuw i8, ptr %13, i64 64
   store i8 0, ptr %i.j, align 8, !tbaa !70
@@ -320,8 +320,8 @@ _ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1EL
   br i1 %i.ap, label %_ZNK4entt10basic_viewINS_5get_tIJKNS_13basic_storageIiNS_6entityESaIiEEEEEENS_9exclude_tIJEEEE4eachEv.exit, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1ELm1EE6offsetEv.exit.i.i
-  %i.aq = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !129, !noalias !458
-  %i.ar = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !105, !noalias !458 ; 2 uses
+  %i.aq = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !129, !noalias !458
+  %i.ar = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !105, !noalias !458 ; 2 uses
   %i.as = ptrtoint ptr %i.aq to i64
   %i.at = ptrtoint ptr %i.ar to i64
   %i.au = sub i64 %i.as, %i.at
@@ -724,8 +724,8 @@ _ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1EL
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1ELm1EE6offsetEv.exit.i
   %i.id = load ptr, ptr %i.hm, align 8, !tbaa !84, !noalias !462 ; 2 uses
-  %i.ie = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !129, !noalias !462
-  %i.if = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !105, !noalias !462 ; 2 uses
+  %i.ie = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !129, !noalias !462
+  %i.if = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !105, !noalias !462 ; 2 uses
   %i.ig = ptrtoint ptr %i.ie to i64
   %i.ih = ptrtoint ptr %i.if to i64
   %i.ii = sub i64 %i.ig, %i.ih
@@ -1128,8 +1128,8 @@ bb.dq:                                            ; preds = %.lr.ph, %_ZNK4entt1
   %i.qs = and i64 %i.qr, 4095
   %i.qt = lshr i64 %i.qr, 12                      ; 2 uses
   %i.qu = and i32 %i.qp, -1048576
-  %i.qv = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !129
-  %i.qw = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !105 ; 2 uses
+  %i.qv = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !129
+  %i.qw = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !105 ; 2 uses
   %i.qx = ptrtoint ptr %i.qv to i64
   %i.qy = ptrtoint ptr %i.qw to i64
   %i.qz = sub i64 %i.qx, %i.qy
@@ -1532,8 +1532,8 @@ _ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1EL
 
 .lr.ph.i.i.i.i352:                                ; preds = %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1ELm1EE6offsetEv.exit.i.i348
   %i.zg = load ptr, ptr %i.hm, align 8, !tbaa !84, !noalias !485 ; 2 uses
-  %i.zh = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !129, !noalias !485
-  %i.zi = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !105, !noalias !485 ; 2 uses
+  %i.zh = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !129, !noalias !485
+  %i.zi = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !105, !noalias !485 ; 2 uses
   %i.zj = ptrtoint ptr %i.zh to i64
   %i.zk = ptrtoint ptr %i.zi to i64
   %i.zl = sub i64 %i.zj, %i.zk
@@ -1776,8 +1776,8 @@ bb.hi:                                            ; preds = %_ZNKSt14default_del
 
 .lr.ph.i396:                                      ; preds = %bb.hi
   %i.acq = load ptr, ptr %i.hm, align 8, !tbaa !84
-  %i.acr = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !129
-  %i.acs = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !105 ; 2 uses
+  %i.acr = load ptr, ptr %.sroa.0465.0.467.sroa.gep472, align 8, !tbaa !129
+  %i.acs = load ptr, ptr %.sroa.0465.0.467.sroa.gep, align 8, !tbaa !105 ; 2 uses
   %i.act = ptrtoint ptr %i.acr to i64
   %i.acu = ptrtoint ptr %i.acs to i64
   %i.acv = sub i64 %i.act, %i.acu
@@ -2180,8 +2180,6 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   %i.l = load atomic i8, ptr @_ZGVZN4entt7type_idIcEERKNS_9type_infoEvE8instance acquire, align 8
   %i.m = icmp eq i8 %i.l, 0
-  %.sroa.gep = getelementptr inbounds nuw i8, ptr %3, i64 80 ; 5 uses
-  %.sroa.gep758 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 5 uses
   br i1 %i.m, label %bb.b, label %_ZNSt11_Tuple_implILm1EJN4entt13basic_storageIcNS0_6entityESaIcEEEEEC2Ev.exit.i, !prof !55
 
 bb.b:                                             ; preds = %bb.a
@@ -2196,15 +2194,17 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZNSt11_Tuple_implILm1EJN4entt13basic_storageIcNS0_6entityESaIcEEEEEC2Ev.exit.i
 
 _ZNSt11_Tuple_implILm1EJN4entt13basic_storageIcNS0_6entityESaIcEEEEEC2Ev.exit.i: ; preds = %bb.c, %bb.b, %bb.a
+  %71 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 5 uses
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.gep758, i8 0, i64 48, i1 false), !tbaa !56
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %71, i8 0, i64 48, i1 false), !tbaa !56
   store ptr @_ZZN4entt7type_idIcEERKNS_9type_infoEvE8instance, ptr %i.p, align 8, !tbaa !69
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 64
   store i8 0, ptr %i.q, align 8, !tbaa !70
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 72
   store i64 1048575, ptr %i.r, align 8, !tbaa !71
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN4entt13basic_storageIcNS_6entityESaIcEEE, i64 16), ptr %3, align 8, !tbaa !43
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.gep, i8 0, i64 24, i1 false), !tbaa !73
+  %72 = getelementptr inbounds nuw i8, ptr %3, i64 80 ; 5 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %72, i8 0, i64 24, i1 false), !tbaa !73
   %i.s = load atomic i8, ptr @_ZGVZN4entt7type_idIiEERKNS_9type_infoEvE8instance acquire, align 8
   %i.t = icmp eq i8 %i.s, 0
   br i1 %i.t, label %bb.d, label %_ZNSt11_Tuple_implILm0EJN4entt13basic_storageIiNS0_6entityESaIiEEENS1_IcS2_SaIcEEEEEC2Ev.exit, !prof !55
@@ -2607,7 +2607,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 bb.hw:                                            ; preds = %.critedge271, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i622
   call void @llvm.lifetime.end.p0(ptr nonnull %53) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %56) #26
-  %i.aak = load ptr, ptr %.sroa.gep758, align 8, !tbaa !105, !noalias !913
+  %i.aak = load ptr, ptr %71, align 8, !tbaa !105, !noalias !913
   %i.aal = getelementptr inbounds nuw [8 x i8], ptr %i.aak, i64 %i.wy
   %i.aam = load ptr, ptr %i.aal, align 8, !tbaa !56, !noalias !913
   %i.aan = getelementptr inbounds nuw [4 x i8], ptr %i.aam, i64 %i.xc
@@ -2615,7 +2615,7 @@ bb.hw:                                            ; preds = %.critedge271, %_ZNK
   %i.aap = and i32 %i.aao, 1048575
   %i.aaq = zext nneg i32 %i.aap to i64            ; 2 uses
   %i.aar = lshr i64 %i.aaq, 10
-  %i.aas = load ptr, ptr %.sroa.gep, align 8, !tbaa !107, !noalias !913
+  %i.aas = load ptr, ptr %72, align 8, !tbaa !107, !noalias !913
   %i.aat = getelementptr inbounds nuw [8 x i8], ptr %i.aas, i64 %i.aar
   %i.aau = load ptr, ptr %i.aat, align 8, !tbaa !108, !noalias !913
   %i.aav = and i64 %i.aaq, 1023
@@ -2775,7 +2775,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 bb.im:                                            ; preds = %.critedge273, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i642
   call void @llvm.lifetime.end.p0(ptr nonnull %56) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %59) #26
-  %i.acc = load ptr, ptr %.sroa.gep758, align 8, !tbaa !105, !noalias !915
+  %i.acc = load ptr, ptr %71, align 8, !tbaa !105, !noalias !915
   %i.acd = getelementptr inbounds nuw [8 x i8], ptr %i.acc, i64 %i.wy
   %i.ace = load ptr, ptr %i.acd, align 8, !tbaa !56, !noalias !915
   %i.acf = getelementptr inbounds nuw [4 x i8], ptr %i.ace, i64 %i.xc
@@ -2783,7 +2783,7 @@ bb.im:                                            ; preds = %.critedge273, %_ZNK
   %i.ach = and i32 %i.acg, 1048575
   %i.aci = zext nneg i32 %i.ach to i64            ; 2 uses
   %i.acj = lshr i64 %i.aci, 10
-  %i.ack = load ptr, ptr %.sroa.gep, align 8, !tbaa !107, !noalias !915
+  %i.ack = load ptr, ptr %72, align 8, !tbaa !107, !noalias !915
   %i.acl = getelementptr inbounds nuw [8 x i8], ptr %i.ack, i64 %i.acj
   %i.acm = load ptr, ptr %i.acl, align 8, !tbaa !108, !noalias !915
   %i.acn = and i64 %i.aci, 1023
@@ -2943,7 +2943,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 bb.jc:                                            ; preds = %.critedge275, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i663
   call void @llvm.lifetime.end.p0(ptr nonnull %59) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #26
-  %i.adu = load ptr, ptr %.sroa.gep758, align 8, !tbaa !105
+  %i.adu = load ptr, ptr %71, align 8, !tbaa !105
   %i.adv = getelementptr inbounds nuw [8 x i8], ptr %i.adu, i64 %i.wy
   %i.adw = load ptr, ptr %i.adv, align 8, !tbaa !56
   %i.adx = getelementptr inbounds nuw [4 x i8], ptr %i.adw, i64 %i.xc
@@ -2951,7 +2951,7 @@ bb.jc:                                            ; preds = %.critedge275, %_ZNK
   %i.adz = and i32 %i.ady, 1048575
   %i.aea = zext nneg i32 %i.adz to i64            ; 2 uses
   %i.aeb = lshr i64 %i.aea, 10
-  %i.aec = load ptr, ptr %.sroa.gep, align 8, !tbaa !107
+  %i.aec = load ptr, ptr %72, align 8, !tbaa !107
   %i.aed = getelementptr inbounds nuw [8 x i8], ptr %i.aec, i64 %i.aeb
   %i.aee = load ptr, ptr %i.aed, align 8, !tbaa !108
   %i.aef = and i64 %i.aea, 1023
@@ -3111,7 +3111,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 bb.js:                                            ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i684, %.critedge277
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %65) #26
-  %i.afm = load ptr, ptr %.sroa.gep758, align 8, !tbaa !105
+  %i.afm = load ptr, ptr %71, align 8, !tbaa !105
   %i.afn = getelementptr inbounds nuw [8 x i8], ptr %i.afm, i64 %i.wy
   %i.afo = load ptr, ptr %i.afn, align 8, !tbaa !56
   %i.afp = getelementptr inbounds nuw [4 x i8], ptr %i.afo, i64 %i.xc
@@ -3119,7 +3119,7 @@ bb.js:                                            ; preds = %_ZNKSt14default_del
   %i.afr = and i32 %i.afq, 1048575
   %i.afs = zext nneg i32 %i.afr to i64            ; 2 uses
   %i.aft = lshr i64 %i.afs, 10
-  %i.afu = load ptr, ptr %.sroa.gep, align 8, !tbaa !107
+  %i.afu = load ptr, ptr %72, align 8, !tbaa !107
   %i.afv = getelementptr inbounds nuw [8 x i8], ptr %i.afu, i64 %i.aft
   %i.afw = load ptr, ptr %i.afv, align 8, !tbaa !108
   %i.afx = and i64 %i.afs, 1023
@@ -3522,9 +3522,6 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #26
   %i.g = load atomic i8, ptr @_ZGVZN4entt7type_idIcEERKNS_9type_infoEvE8instance acquire, align 8
   %i.h = icmp eq i8 %i.g, 0
-  %.sroa.gep = getelementptr inbounds nuw i8, ptr %13, i64 32 ; 2 uses
-  %.sroa.gep254 = getelementptr inbounds nuw i8, ptr %13, i64 40 ; 2 uses
-  %.sroa.gep257 = getelementptr inbounds nuw i8, ptr %13, i64 80
   br i1 %i.h, label %bb.b, label %_ZNSt11_Tuple_implILm1EJN4entt13basic_storageIcNS0_6entityESaIcEEEEEC2Ev.exit.i, !prof !55
 
 bb.b:                                             ; preds = %bb.a
@@ -3548,7 +3545,8 @@ _ZNSt11_Tuple_implILm1EJN4entt13basic_storageIcNS0_6entityESaIcEEEEEC2Ev.exit.i:
   %i.n = getelementptr inbounds nuw i8, ptr %13, i64 72
   store i64 1048575, ptr %i.n, align 8, !tbaa !71
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN4entt13basic_storageIcNS_6entityESaIcEEE, i64 16), ptr %13, align 8, !tbaa !43
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.gep257, i8 0, i64 24, i1 false), !tbaa !73
+  %22 = getelementptr inbounds nuw i8, ptr %13, i64 80
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %22, i8 0, i64 24, i1 false), !tbaa !73
   %i.o = load atomic i8, ptr @_ZGVZN4entt7type_idIiEERKNS_9type_infoEvE8instance acquire, align 8
   %i.p = icmp eq i8 %i.o, 0
   br i1 %i.p, label %bb.d, label %_ZNSt11_Tuple_implILm0EJN4entt13basic_storageIiNS0_6entityESaIiEEENS1_IcS2_SaIcEEEEEC2Ev.exit, !prof !55
@@ -3593,6 +3591,8 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i.i
 
 _ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i.i: ; preds = %bb.g, %bb.f, %_ZNSt11_Tuple_implILm0EJN4entt13basic_storageIiNS0_6entityESaIiEEENS1_IcS2_SaIcEEEEEC2Ev.exit
+  %23 = getelementptr inbounds nuw i8, ptr %13, i64 32 ; 2 uses
+  %24 = getelementptr inbounds nuw i8, ptr %13, i64 40 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %13, i64 136 ; 15 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %13, i64 144 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #26
@@ -3995,8 +3995,8 @@ bb.ar:                                            ; preds = %bb.aq
   br label %_ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i.i126
 
 _ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i.i126: ; preds = %bb.ar, %bb.aq, %"_ZN4entt16basic_sparse_setINS_6entityESaIS1_EE4sortIZN43ViewMultiStorage_EachWithSuggestedType_Test8TestBodyEvE3$_3NS_8std_sortEJEEEvT_T0_DpOT1_.exit"
-  %i.nl = load ptr, ptr %.sroa.gep254, align 8, !tbaa !83
-  %i.nm = load ptr, ptr %.sroa.gep, align 8, !tbaa !84
+  %i.nl = load ptr, ptr %24, align 8, !tbaa !83
+  %i.nm = load ptr, ptr %23, align 8, !tbaa !84
   %i.nn = ptrtoint ptr %i.nl to i64
   %i.no = ptrtoint ptr %i.nm to i64
   %i.np = sub i64 %i.nn, %i.no
@@ -4050,8 +4050,8 @@ bb.av:                                            ; preds = %bb.au
   br label %_ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i
 
 _ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i: ; preds = %bb.av, %bb.au, %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm0EE9size_hintEv.exit
-  %i.ok = load ptr, ptr %.sroa.gep254, align 8, !tbaa !83
-  %i.ol = load ptr, ptr %.sroa.gep, align 8, !tbaa !84
+  %i.ok = load ptr, ptr %24, align 8, !tbaa !83
+  %i.ol = load ptr, ptr %23, align 8, !tbaa !84
   %i.om = ptrtoint ptr %i.ok to i64
   %i.on = ptrtoint ptr %i.ol to i64
   %i.oo = sub i64 %i.om, %i.on
@@ -4454,7 +4454,7 @@ bb.a:
   %2 = alloca %"class.entt::internal::view_iterator.179", align 8 ; 8 uses
   %3 = alloca %"class.entt::internal::view_iterator.179", align 8 ; 9 uses
   %4 = alloca %"class.entt::internal::view_iterator.179", align 8 ; 8 uses
-  %5 = alloca %"class.std::tuple.321", align 8    ; 38 uses
+  %5 = alloca %"class.std::tuple.321", align 8    ; 39 uses
   %i.a = alloca i32, align 4                      ; 8 uses
   %i.b = alloca i32, align 4                      ; 5 uses
   %.sroa.0201 = alloca %"class.entt::internal::view_iterator.179", align 8 ; 6 uses
@@ -4480,10 +4480,6 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
   %i.e = load atomic i8, ptr @_ZGVZN4entt7type_idIN4test8internal10empty_typeEEERKNS_9type_infoEvE8instance acquire, align 8
   %i.f = icmp eq i8 %i.e, 0
-  %.sroa.gep = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %.sroa.gep206 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
-  %.sroa.gep209 = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 6 uses
-  %.sroa.gep212 = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 3 uses
   br i1 %i.f, label %bb.b, label %_ZNSt11_Tuple_implILm1EJN4entt13basic_storageIN4test8internal10empty_typeENS0_6entityESaIS4_EEEEEC2Ev.exit, !prof !55
 
 bb.b:                                             ; preds = %bb.a
@@ -4498,8 +4494,9 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZNSt11_Tuple_implILm1EJN4entt13basic_storageIN4test8internal10empty_typeENS0_6entityESaIS4_EEEEEC2Ev.exit
 
 _ZNSt11_Tuple_implILm1EJN4entt13basic_storageIN4test8internal10empty_typeENS0_6entityESaIS4_EEEEEC2Ev.exit: ; preds = %bb.a, %bb.b, %bb.c
+  %22 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.gep206, i8 0, i64 48, i1 false), !tbaa !56
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %22, i8 0, i64 48, i1 false), !tbaa !56
   store ptr @_ZZN4entt7type_idIN4test8internal10empty_typeEEERKNS_9type_infoEvE8instance, ptr %i.i, align 8, !tbaa !69
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 64
   store i8 0, ptr %i.j, align 8, !tbaa !70
@@ -4550,8 +4547,10 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i
 
 _ZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_v.exit.i: ; preds = %bb.g, %bb.f, %_ZNSt11_Tuple_implILm0EJN4entt13basic_storageIiNS0_6entityESaIiEEENS1_IN4test8internal10empty_typeES2_SaIS7_EEEEEC2Ev.exit
-  %i.z = load ptr, ptr %.sroa.gep212, align 8, !tbaa !83
-  %i.aa = load ptr, ptr %.sroa.gep209, align 8, !tbaa !84
+  %23 = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 6 uses
+  %24 = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 3 uses
+  %i.z = load ptr, ptr %24, align 8, !tbaa !83
+  %i.aa = load ptr, ptr %23, align 8, !tbaa !84
   %i.ab = ptrtoint ptr %i.z to i64
   %i.ac = ptrtoint ptr %i.aa to i64
   %i.ad = sub i64 %i.ab, %i.ac
@@ -4590,6 +4589,7 @@ bb.i:                                             ; preds = %_ZNK4entt17basic_co
   %i.as = ptrtoint ptr %i.ao to i64
   %i.at = sub i64 %i.as, %i.ar
   %i.au = ashr exact i64 %i.at, 2
+  %25 = getelementptr inbounds nuw i8, ptr %5, i64 16
   br label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph, %_ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread
@@ -4608,8 +4608,8 @@ bb.j:                                             ; preds = %.lr.ph, %_ZNK4entt1
   %i.bg = and i32 %i.bf, 1048575
   %i.bh = zext nneg i32 %i.bg to i64              ; 2 uses
   %i.bi = lshr i64 %i.bh, 12                      ; 2 uses
-  %i.bj = load ptr, ptr %.sroa.gep, align 8, !tbaa !129
-  %i.bk = load ptr, ptr %.sroa.gep206, align 8, !tbaa !105 ; 2 uses
+  %i.bj = load ptr, ptr %25, align 8, !tbaa !129
+  %i.bk = load ptr, ptr %22, align 8, !tbaa !105  ; 2 uses
   %i.bl = ptrtoint ptr %i.bj to i64
   %i.bm = ptrtoint ptr %i.bk to i64
   %i.bn = sub i64 %i.bl, %i.bm
@@ -4645,8 +4645,8 @@ _ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread: ; pred
   br i1 %i.al, label %.critedge340, label %.loopexit221
 
 .critedge340:                                     ; preds = %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm0EE6handleEv.exit, %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEENS2_IN4test8internal10empty_typeES3_SaIS8_EEEEEENS_9exclude_tIJEEEE4eachILm0EZN31ViewMultiStorage_EmptyType_Test8TestBodyEvE3$_0JLm0ELm1EEEEvT0_St16integer_sequenceImJXspT1_EEE.exit"
-  %i.bz = load ptr, ptr %.sroa.gep212, align 8, !tbaa !83, !noalias !1856 ; 2 uses
-  %i.ca = load ptr, ptr %.sroa.gep209, align 8, !tbaa !84, !noalias !1856 ; 2 uses
+  %i.bz = load ptr, ptr %24, align 8, !tbaa !83, !noalias !1856 ; 2 uses
+  %i.ca = load ptr, ptr %23, align 8, !tbaa !84, !noalias !1856 ; 2 uses
   %i.cb = icmp eq ptr %i.bz, %i.ca
   br i1 %i.cb, label %.loopexit221, label %.lr.ph.preheader
 
@@ -4660,7 +4660,7 @@ _ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread: ; pred
 
 .lr.ph4:                                          ; preds = %.lr.ph.preheader, %_ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread8
   %.sroa.4.014 = phi i64 [ %i.dl, %_ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread8 ], [ %i.cf, %.lr.ph.preheader ] ; 2 uses
-  %i.ch = load ptr, ptr %.sroa.gep209, align 8, !tbaa !84, !noalias !1857
+  %i.ch = load ptr, ptr %23, align 8, !tbaa !84, !noalias !1857
   %i.ci = getelementptr [4 x i8], ptr %i.ch, i64 %.sroa.4.014
   %i.cj = getelementptr i8, ptr %i.ci, i64 -4
   %i.ck = load i32, ptr %i.cj, align 4, !tbaa !104, !noalias !1857 ; 2 uses
@@ -5063,8 +5063,8 @@ bb.az:                                            ; preds = %_ZN7testing15Assert
 _ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm0EE6handleEv.exit118: ; preds = %bb.aw, %_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEENS2_IN4test8internal10empty_typeES3_SaIS8_EEEEEENS_9exclude_tIJEEEE4eachEv.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0201)
-  %i.hx = load ptr, ptr %.sroa.gep212, align 8, !tbaa !83, !noalias !1871 ; 2 uses
-  %i.hy = load ptr, ptr %.sroa.gep209, align 8, !tbaa !84, !noalias !1871 ; 2 uses
+  %i.hx = load ptr, ptr %24, align 8, !tbaa !83, !noalias !1871 ; 2 uses
+  %i.hy = load ptr, ptr %23, align 8, !tbaa !84, !noalias !1871 ; 2 uses
   %i.hz = icmp eq ptr %i.hx, %i.hy
   br i1 %i.hz, label %.loopexit215, label %.lr.ph.preheader125
 
@@ -5078,7 +5078,7 @@ _ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2EL
 
 .lr.ph4127:                                       ; preds = %.lr.ph.preheader125, %_ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread8131
   %.sroa.4.014126 = phi i64 [ %i.jj, %_ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread8131 ], [ %i.id, %.lr.ph.preheader125 ] ; 2 uses
-  %i.if = load ptr, ptr %.sroa.gep209, align 8, !tbaa !84, !noalias !1872
+  %i.if = load ptr, ptr %23, align 8, !tbaa !84, !noalias !1872
   %i.ig = getelementptr [4 x i8], ptr %i.if, i64 %.sroa.4.014126
   %i.ih = getelementptr i8, ptr %i.ig, i64 -4
   %i.ii = load i32, ptr %i.ih, align 4, !tbaa !104, !noalias !1872 ; 2 uses
@@ -5481,8 +5481,9 @@ bb.cm:                                            ; preds = %bb.az, %.loopexit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #26
   call void @_ZN4entt13basic_storageIiNS_6entityESaIiEED2Ev(ptr noundef nonnull align 8 dead_on_return(104) dereferenceable(104) %i.p) #26
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN4entt16basic_sparse_setINS_6entityESaIS1_EEE, i64 16), ptr %5, align 8, !tbaa !43
-  %i.ny = load ptr, ptr %.sroa.gep206, align 8, !tbaa !115 ; 2 uses
-  %i.nz = load ptr, ptr %.sroa.gep, align 8, !tbaa !115 ; 2 uses
+  %i.ny = load ptr, ptr %22, align 8, !tbaa !115  ; 2 uses
+  %26 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %i.nz = load ptr, ptr %26, align 8, !tbaa !115  ; 2 uses
   %i.oa = icmp eq ptr %i.ny, %i.nz
   br i1 %i.oa, label %_ZN4entt16basic_sparse_setINS_6entityESaIS1_EE20release_sparse_pagesEv.exit.i.i, label %.lr.ph.i.i
 
@@ -5503,7 +5504,7 @@ bb.co:                                            ; preds = %bb.cn, %.lr.ph.i.i
   br i1 %i.od, label %_ZN4entt16basic_sparse_setINS_6entityESaIS1_EE20release_sparse_pagesEv.exit.i.i, label %.lr.ph.i.i
 
 _ZN4entt16basic_sparse_setINS_6entityESaIS1_EE20release_sparse_pagesEv.exit.i.i: ; preds = %bb.co, %bb.cm
-  %i.oe = load ptr, ptr %.sroa.gep209, align 8, !tbaa !84 ; 3 uses
+  %i.oe = load ptr, ptr %23, align 8, !tbaa !84   ; 3 uses
   %.not.i.i.i = icmp eq ptr %i.oe, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIN4entt6entityESaIS1_EED2Ev.exit.i.i, label %bb.cp
 
@@ -5517,7 +5518,7 @@ bb.cp:                                            ; preds = %_ZN4entt16basic_spa
   br label %_ZNSt6vectorIN4entt6entityESaIS1_EED2Ev.exit.i.i
 
 _ZNSt6vectorIN4entt6entityESaIS1_EED2Ev.exit.i.i: ; preds = %bb.cp, %_ZN4entt16basic_sparse_setINS_6entityESaIS1_EE20release_sparse_pagesEv.exit.i.i
-  %i.ok = load ptr, ptr %.sroa.gep206, align 8, !tbaa !105 ; 3 uses
+  %i.ok = load ptr, ptr %22, align 8, !tbaa !105  ; 3 uses
   %.not1.i.i = icmp eq ptr %i.ok, null
   br i1 %.not1.i.i, label %_ZNSt11_Tuple_implILm0EJN4entt13basic_storageIiNS0_6entityESaIiEEENS1_IN4test8internal10empty_typeES2_SaIS7_EEEEED2Ev.exit, label %bb.cq
 

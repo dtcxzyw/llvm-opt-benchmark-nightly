@@ -204,10 +204,10 @@ _ZNK4llvh9StringRef6equalsES0_.exit.15:           ; preds = %_ZNK4llvh9StringRef
 _ZNK4llvh9StringRef6equalsES0_.exit.thread.15:    ; preds = %_ZNK4llvh9StringRef6equalsES0_.exit.14, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11, %_ZNK4llvh9StringRef6equalsES0_.exit.15
   %i.jp = phi i1 [ %i.ht, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ %i.ix, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ %i.ih, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ]
   %i.jq = phi i1 [ %i.hu, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ %i.iw, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ %i.ii, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ]
+  %.sroa.3.0.i597077808696105113121125133227237 = phi i64 [ %.sroa.3.0.i597077808696105113121125133, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ 8, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ 11, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ]
   %.sroa.01.0.i587176818597104114120126132231236 = phi ptr [ %.sroa.01.0.i587176818597104114120126132, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ %.sroa.01.0.i587176818597104114120126132231234306, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ %.sroa.01.0.i587176818597104114120126132231296, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ] ; 11 uses
   %i.jr = phi i1 [ %i.hv, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ %i.iv, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ %i.ij, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ]
   %i.js = phi i1 [ %i.hw, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ %i.iu, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ %i.ik, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ]
-  %.sroa.3.0.i597077808696105113121125133229 = phi i64 [ %.sroa.3.0.i597077808696105113121125133, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.11 ], [ 8, %_ZNK4llvh9StringRef6equalsES0_.exit.15 ], [ 11, %_ZNK4llvh9StringRef6equalsES0_.exit.14 ]
   br i1 %i.jr, label %_ZNK4llvh9StringRef6equalsES0_.exit.16, label %_ZNK4llvh9StringRef6equalsES0_.exit.thread.16
 
 _ZNK4llvh9StringRef6equalsES0_.exit.16:           ; preds = %_ZNK4llvh9StringRef6equalsES0_.exit.thread.15
@@ -250,7 +250,7 @@ _ZNK4llvh9StringRef6equalsES0_.exit.18:           ; preds = %_ZNK4llvh9StringRef
   br i1 %i.kq, label %.thread.split.loop.exit, label %_ZNK4llvh9StringRef6equalsES0_.exit.thread.18
 
 _ZNK4llvh9StringRef6equalsES0_.exit.thread.18:    ; preds = %_ZNK4llvh9StringRef6equalsES0_.exit.18, %_ZNK4llvh9StringRef6equalsES0_.exit.thread.17
-  switch i64 %.sroa.3.0.i597077808696105113121125133229, label %_ZNK4llvh9StringRef6equalsES0_.exit.thread.20 [
+  switch i64 %.sroa.3.0.i597077808696105113121125133227237, label %_ZNK4llvh9StringRef6equalsES0_.exit.thread.20 [
     i64 13, label %_ZNK4llvh9StringRef6equalsES0_.exit.19
     i64 20, label %_ZNK4llvh9StringRef6equalsES0_.exit.20
   ]
