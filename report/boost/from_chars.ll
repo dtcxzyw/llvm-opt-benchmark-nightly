@@ -205,7 +205,7 @@ bb.a:
   %i.a = ptrtoaddr ptr %1 to i64                  ; 3 uses
   %i.b = alloca i64, align 8                      ; 5 uses
   %4 = alloca %"struct.boost::charconv::detail::fast_float::bigint", align 8 ; 6 uses
-  %5 = alloca %"struct.boost::charconv::detail::fast_float::parsed_number_string_t", align 8 ; 16 uses
+  %5 = alloca %"struct.boost::charconv::detail::fast_float::parsed_number_string_t", align 8 ; 17 uses
   %i.c = icmp eq ptr %0, %1
   br i1 %i.c, label %bb.bd, label %bb.b
 
@@ -579,7 +579,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab
   %.not84 = icmp ugt i64 %.8151.i, 16777216
-  br i1 %.not84, label %bb.ao, label %bb.ad
+  br i1 %.not84, label %.thread320, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.em = uitofp nneg i64 %.8151.i to float       ; 3 uses
@@ -618,7 +618,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ex = getelementptr inbounds nuw [8 x i8], ptr @_ZN5boost8charconv6detail10fast_float27binary_format_lookup_tablesIfvE12max_mantissaE, i64 %.6139.i
   %i.ey = load i64, ptr %i.ex, align 8, !tbaa !24
   %.not83 = icmp ugt i64 %.8151.i, %i.ey
-  br i1 %.not83, label %bb.ao, label %bb.ak
+  br i1 %.not83, label %.thread320, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.ez = icmp eq i64 %.8151.i, 0
@@ -642,10 +642,14 @@ bb.an:                                            ; preds = %bb.am
   store float %i.ff, ptr %2, align 4, !tbaa !28
   br label %bb.bc
 
-bb.ao:                                            ; preds = %bb.ac, %bb.aj, %bb.ai, %bb.aa
-  %i.fg = getelementptr inbounds nuw i8, ptr %5, i64 8
+.thread320:                                       ; preds = %bb.aj, %bb.ac
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  br label %.noexc103
+
+bb.ao:                                            ; preds = %bb.ai, %bb.aa
+  %i.fg = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.fh = icmp eq i64 %.8151.i, 0
-  %i.fi = icmp slt i64 %.6139.i, -65              ; 2 uses
+  %i.fi = icmp slt i64 %.6139.i, -65              ; 4 uses
   %or.cond180 = or i1 %i.fi, %i.fh
   br i1 %or.cond180, label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit96, label %bb.ap
 
@@ -653,7 +657,9 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fj = icmp sgt i64 %.6139.i, 38
   br i1 %i.fj, label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit96, label %.noexc103
 
-.noexc103:                                        ; preds = %bb.ap
+.noexc103:                                        ; preds = %.thread320, %bb.ap
+  %7 = phi ptr [ %6, %.thread320 ], [ %i.fg, %bb.ap ] ; 3 uses
+  %8 = phi i1 [ false, %.thread320 ], [ %i.fi, %bb.ap ] ; 3 uses
   %i.fk = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.8151.i, i1 true) ; 2 uses
   %i.fl = trunc nuw nsw i64 %i.fk to i32
   %i.fm = shl i64 %.8151.i, %i.fk                 ; 2 uses
@@ -740,6 +746,8 @@ bb.as:                                            ; preds = %_ZN5boost8charconv6
   br label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit96
 
 _ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit96: ; preds = %bb.as, %bb.aq, %bb.ap, %bb.ao, %bb.ar
+  %9 = phi i1 [ %8, %bb.aq ], [ %i.fi, %bb.ao ], [ %i.fi, %bb.ap ], [ %8, %bb.ar ], [ %8, %bb.as ]
+  %10 = phi ptr [ %7, %bb.aq ], [ %i.fg, %bb.ao ], [ %i.fg, %bb.ap ], [ %7, %bb.ar ], [ %7, %bb.as ]
   %.sroa.0146.2 = phi i64 [ 0, %bb.aq ], [ 0, %bb.ao ], [ 0, %bb.ap ], [ %i.gx, %bb.ar ], [ %spec.select195, %bb.as ] ; 3 uses
   %.sroa.19152.1 = phi i32 [ 0, %bb.aq ], [ 0, %bb.ao ], [ 255, %bb.ap ], [ %i.gz, %bb.ar ], [ %spec.select196, %bb.as ] ; 3 uses
   br i1 %i.ee, label %bb.at, label %.thread176
@@ -747,7 +755,7 @@ _ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS
 bb.at:                                            ; preds = %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit96
   %i.hn = add i64 %.8151.i, 1                     ; 3 uses
   %i.ho = icmp eq i64 %i.hn, 0
-  %or.cond187 = or i1 %i.fi, %i.ho
+  %or.cond187 = or i1 %9, %i.ho
   br i1 %or.cond187, label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
@@ -964,7 +972,7 @@ _ZN5boost8charconv6detail10fast_float10digit_compIfcEENS2_17adjusted_mantissaERN
   %.fca.0.extract = extractvalue { i64, i32 } %.pn, 0
   %.fca.1.extract = extractvalue { i64, i32 } %.pn, 1
   %.pre = load i8, ptr %i.i, align 8, !tbaa !43, !range !25
-  %.pre288 = load i64, ptr %i.fg, align 8, !tbaa !49
+  %.pre288 = load i64, ptr %10, align 8, !tbaa !49
   br label %.thread176
 
 .thread176:                                       ; preds = %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit96, %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIfEEEENS2_17adjusted_mantissaElm.exit, %bb.ay, %_ZN5boost8charconv6detail10fast_float10digit_compIfcEENS2_17adjusted_mantissaERNS2_22parsed_number_string_tIT0_EES4_.exit
@@ -1367,7 +1375,7 @@ bb.a:
   %i.a = ptrtoaddr ptr %1 to i64                  ; 3 uses
   %i.b = alloca i64, align 8                      ; 5 uses
   %4 = alloca %"struct.boost::charconv::detail::fast_float::bigint", align 8 ; 6 uses
-  %5 = alloca %"struct.boost::charconv::detail::fast_float::parsed_number_string_t", align 8 ; 16 uses
+  %5 = alloca %"struct.boost::charconv::detail::fast_float::parsed_number_string_t", align 8 ; 17 uses
   %i.c = icmp eq ptr %0, %1
   br i1 %i.c, label %bb.bj, label %bb.b
 
@@ -1741,7 +1749,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab
   %.not84 = icmp ugt i64 %.8151.i, 9007199254740992
-  br i1 %.not84, label %bb.ao, label %bb.ad
+  br i1 %.not84, label %.thread311, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.em = uitofp nneg i64 %.8151.i to double      ; 3 uses
@@ -1780,7 +1788,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ex = getelementptr inbounds nuw [8 x i8], ptr @_ZN5boost8charconv6detail10fast_float27binary_format_lookup_tablesIdvE12max_mantissaE, i64 %.6139.i
   %i.ey = load i64, ptr %i.ex, align 8, !tbaa !24
   %.not83 = icmp ugt i64 %.8151.i, %i.ey
-  br i1 %.not83, label %bb.ao, label %bb.ak
+  br i1 %.not83, label %.thread311, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.ez = icmp eq i64 %.8151.i, 0
@@ -1804,10 +1812,14 @@ bb.an:                                            ; preds = %bb.am
   store double %i.ff, ptr %2, align 8, !tbaa !30
   br label %bb.bi
 
-bb.ao:                                            ; preds = %bb.ac, %bb.aj, %bb.ai, %bb.aa
-  %i.fg = getelementptr inbounds nuw i8, ptr %5, i64 8
+.thread311:                                       ; preds = %bb.aj, %bb.ac
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  br label %bb.aq
+
+bb.ao:                                            ; preds = %bb.ai, %bb.aa
+  %i.fg = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.fh = icmp eq i64 %.8151.i, 0
-  %i.fi = icmp slt i64 %.6139.i, -342             ; 2 uses
+  %i.fi = icmp slt i64 %.6139.i, -342             ; 4 uses
   %or.cond171 = or i1 %i.fi, %i.fh
   br i1 %or.cond171, label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit98, label %bb.ap
 
@@ -1815,7 +1827,9 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fj = icmp sgt i64 %.6139.i, 308
   br i1 %i.fj, label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit98, label %bb.aq
 
-bb.aq:                                            ; preds = %bb.ap
+bb.aq:                                            ; preds = %.thread311, %bb.ap
+  %7 = phi ptr [ %6, %.thread311 ], [ %i.fg, %bb.ap ] ; 3 uses
+  %8 = phi i1 [ false, %.thread311 ], [ %i.fi, %bb.ap ] ; 3 uses
   %i.fk = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.8151.i, i1 true) ; 2 uses
   %i.fl = trunc nuw nsw i64 %i.fk to i32
   %i.fm = shl i64 %.8151.i, %i.fk                 ; 2 uses
@@ -1902,6 +1916,8 @@ bb.au:                                            ; preds = %_ZN5boost8charconv6
   br label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit98
 
 _ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit98: ; preds = %bb.au, %bb.as, %bb.ap, %bb.ao, %bb.at
+  %9 = phi i1 [ %8, %bb.as ], [ %i.fi, %bb.ao ], [ %i.fi, %bb.ap ], [ %8, %bb.at ], [ %8, %bb.au ]
+  %10 = phi ptr [ %7, %bb.as ], [ %i.fg, %bb.ao ], [ %i.fg, %bb.ap ], [ %7, %bb.at ], [ %7, %bb.au ]
   %.sroa.0137.2 = phi i64 [ 0, %bb.as ], [ 0, %bb.ao ], [ 0, %bb.ap ], [ %i.gx, %bb.at ], [ %spec.select186, %bb.au ] ; 3 uses
   %.sroa.19143.1 = phi i32 [ 0, %bb.as ], [ 0, %bb.ao ], [ 2047, %bb.ap ], [ %i.gz, %bb.at ], [ %spec.select187, %bb.au ] ; 3 uses
   br i1 %i.ee, label %bb.av, label %.thread167
@@ -1909,7 +1925,7 @@ _ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS
 bb.av:                                            ; preds = %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit98
   %i.hn = add i64 %.8151.i, 1                     ; 3 uses
   %i.ho = icmp eq i64 %i.hn, 0
-  %or.cond178 = or i1 %i.fi, %i.ho
+  %or.cond178 = or i1 %9, %i.ho
   br i1 %or.cond178, label %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
@@ -2126,7 +2142,7 @@ _ZN5boost8charconv6detail10fast_float10digit_compIdcEENS2_17adjusted_mantissaERN
   %.fca.0.extract = extractvalue { i64, i32 } %.pn, 0
   %.fca.1.extract = extractvalue { i64, i32 } %.pn, 1
   %.pre = load i8, ptr %i.i, align 8, !tbaa !43, !range !25
-  %.pre279 = load i64, ptr %i.fg, align 8, !tbaa !49
+  %.pre279 = load i64, ptr %10, align 8, !tbaa !49
   br label %.thread167
 
 .thread167:                                       ; preds = %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit98, %_ZN5boost8charconv6detail10fast_float13compute_floatINS2_13binary_formatIdEEEENS2_17adjusted_mantissaElm.exit, %bb.be, %_ZN5boost8charconv6detail10fast_float10digit_compIdcEENS2_17adjusted_mantissaERNS2_22parsed_number_string_tIT0_EES4_.exit

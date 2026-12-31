@@ -205,7 +205,7 @@ bb.ai:                                            ; preds = %bb.ah
 bb.aj:                                            ; preds = %bb.ai
   %i.jo = load i32, ptr %i.j, align 4, !tbaa !30
   %.not31.us = icmp eq i32 %i.jo, %i.jn
-  br i1 %.not31.us, label %epic_handle_edges.exit.thread.us, label %bb.ak
+  br i1 %.not31.us, label %bb.al, label %bb.ak
 
 bb.ak:                                            ; preds = %.thread380, %bb.aj, %bb.ai
   %i.jp = phi i32 [ %i.jj, %.thread380 ], [ %i.jn, %bb.aj ], [ %i.jn, %bb.ai ] ; 2 uses
@@ -223,13 +223,14 @@ epic_predict_pixel.exit35.thread.us:              ; preds = %bb.ak
   store i32 %i.jp, ptr %i.jv, align 4, !tbaa !30
   br label %epic_handle_edges.exit.thread.us
 
-epic_handle_edges.exit.thread.us:                 ; preds = %epic_predict_pixel.exit35.thread.us, %bb.aj, %epic_handle_edges.exit.us
-  %.0189217.us = phi i32 [ %.pn, %epic_handle_edges.exit.us ], [ 1, %bb.aj ], [ 1, %epic_predict_pixel.exit35.thread.us ] ; 5 uses
+epic_handle_edges.exit.thread.us:                 ; preds = %epic_predict_pixel.exit35.thread.us, %epic_handle_edges.exit.us
+  %.0189217.us = phi i32 [ %.pn, %epic_handle_edges.exit.us ], [ 1, %epic_predict_pixel.exit35.thread.us ] ; 2 uses
   %i.jw = icmp ne i32 %.090298.us, 0
   %or.cond131.us = and i1 %i.w, %i.jw
   br i1 %or.cond131.us, label %bb.al, label %.critedge.us
 
-bb.al:                                            ; preds = %epic_handle_edges.exit.thread.us
+bb.al:                                            ; preds = %bb.aj, %epic_handle_edges.exit.thread.us
+  %.0189217.us385 = phi i32 [ %.0189217.us, %epic_handle_edges.exit.thread.us ], [ 1, %bb.aj ] ; 5 uses
   %i.jx = getelementptr inbounds [4 x i8], ptr %.088306.us, i64 %i.aa
   %i.jy = load i32, ptr %i.jx, align 4, !tbaa !30 ; 6 uses
   %i.jz = load i32, ptr %i.ab, align 4, !tbaa !30
@@ -293,7 +294,8 @@ epic_predict_pixel2.exit.thread.us:               ; preds = %is_pixel_on_stack.e
   br label %.critedge.us
 
 .critedge.us:                                     ; preds = %epic_predict_pixel2.exit.thread.us, %is_pixel_on_stack.exit142.us, %bb.am, %bb.al, %epic_handle_edges.exit.thread.us
-  %i.ks = add nsw i32 %.0189217.us, %.090298.us   ; 2 uses
+  %.0189217.us384 = phi i32 [ %.0189217.us385, %epic_predict_pixel2.exit.thread.us ], [ %.0189217.us385, %is_pixel_on_stack.exit142.us ], [ %.0189217.us385, %bb.am ], [ %.0189217.us385, %bb.al ], [ %.0189217.us, %epic_handle_edges.exit.thread.us ] ; 4 uses
+  %i.ks = add nsw i32 %.0189217.us384, %.090298.us ; 2 uses
   %i.kt = icmp slt i32 %i.ks, %3
   %or.cond4.us = and i1 %i.w, %i.kt
   br i1 %or.cond4.us, label %bb.ap, label %.critedge.thread.us
@@ -363,7 +365,7 @@ epic_predict_pixel2.exit65.thread.us:             ; preds = %is_pixel_on_stack.e
 
 bb.as:                                            ; preds = %.critedge.thread.us.thread388, %.critedge.thread.us
   %i.lp = phi i32 [ %i.jf, %.critedge.thread.us.thread388 ], [ %i.lo, %.critedge.thread.us ] ; 9 uses
-  %.0189217243246.us391 = phi i32 [ 1, %.critedge.thread.us.thread388 ], [ %.0189217.us, %.critedge.thread.us ] ; 6 uses
+  %.0189217243246.us391 = phi i32 [ 1, %.critedge.thread.us.thread388 ], [ %.0189217.us384, %.critedge.thread.us ] ; 6 uses
   %i.lq = lshr i32 %i.lp, 24
   %i.lr = xor i32 %i.lq, 177573
   %i.ls = mul nuw nsw i32 %i.lr, 33
@@ -483,7 +485,7 @@ bb.az:                                            ; preds = %bb.ay
   %.sink = phi i32 [ %.090298.us, %bb.as ], [ %.090298.us, %bb.ax ], [ 0, %.critedge.thread.us ], [ %.090298.us, %epic_hash_find.exit152.us ], [ 0, %.critedge.thread.us.thread ], [ %.090298.us, %bb.at ]
   %.not111.us386 = phi i1 [ false, %bb.as ], [ false, %bb.ax ], [ true, %.critedge.thread.us ], [ false, %epic_hash_find.exit152.us ], [ true, %.critedge.thread.us.thread ], [ false, %bb.at ]
   %i.ng = phi i32 [ %i.lp, %bb.as ], [ %i.lp, %bb.ax ], [ %i.lo, %.critedge.thread.us ], [ %i.lp, %epic_hash_find.exit152.us ], [ %i.jg, %.critedge.thread.us.thread ], [ %i.lp, %bb.at ] ; 6 uses
-  %.0189217243246.us384 = phi i32 [ %.0189217243246.us391, %bb.as ], [ %.0189217243246.us391, %bb.ax ], [ %.0189217.us, %.critedge.thread.us ], [ %.0189217243246.us391, %epic_hash_find.exit152.us ], [ 1, %.critedge.thread.us.thread ], [ %.0189217243246.us391, %bb.at ] ; 2 uses
+  %.0189217243246.us384 = phi i32 [ %.0189217243246.us391, %bb.as ], [ %.0189217243246.us391, %bb.ax ], [ %.0189217.us384, %.critedge.thread.us ], [ %.0189217243246.us391, %epic_hash_find.exit152.us ], [ 1, %.critedge.thread.us.thread ], [ %.0189217243246.us391, %bb.at ] ; 2 uses
   %i.nh = tail call fastcc i32 @epic_decode_pixel_pred(ptr noundef %0, i32 noundef %.sink, i32 noundef %.089305.us, ptr noundef %.097303.us, ptr noundef %.088306.us) ; 4 uses
   %i.ni = load i32, ptr %i.g, align 8, !tbaa !145 ; 2 uses
   %spec.select163.us = tail call i32 @llvm.smin.i32(i32 %i.ni, i32 1024) ; 3 uses
@@ -616,7 +618,7 @@ bb.bg:                                            ; preds = %bb.ae
   br label %.lr.ph296.us.preheader
 
 epic_predict_from_NW_NE.exit.us:                  ; preds = %epic_decode_from_cache.exit.us, %epic_add_pixel_to_cache.exit.us, %bb.az, %bb.ay, %is_pixel_on_stack.exit63.thread.us, %is_pixel_on_stack.exit.thread144.us, %epic_handle_edges.exit.us
-  %.0189218.us = phi i32 [ %.0189217243246.us384, %epic_decode_from_cache.exit.us ], [ %.0189217243246.us384, %epic_add_pixel_to_cache.exit.us ], [ %.pn, %epic_handle_edges.exit.us ], [ %.0189217.us, %is_pixel_on_stack.exit63.thread.us ], [ %.0189217.us, %is_pixel_on_stack.exit.thread144.us ], [ %.0189217243246.us391, %bb.ay ], [ %.0189217243246.us391, %bb.az ] ; 2 uses
+  %.0189218.us = phi i32 [ %.0189217243246.us384, %epic_decode_from_cache.exit.us ], [ %.0189217243246.us384, %epic_add_pixel_to_cache.exit.us ], [ %.pn, %epic_handle_edges.exit.us ], [ %.0189217.us384, %is_pixel_on_stack.exit63.thread.us ], [ %.0189217.us385, %is_pixel_on_stack.exit.thread144.us ], [ %.0189217243246.us391, %bb.ay ], [ %.0189217243246.us391, %bb.az ] ; 2 uses
   %.2197.us = phi i32 [ %i.nh, %epic_decode_from_cache.exit.us ], [ %i.nh, %epic_add_pixel_to_cache.exit.us ], [ %.6201.us, %epic_handle_edges.exit.us ], [ %i.kw, %is_pixel_on_stack.exit63.thread.us ], [ %i.jy, %is_pixel_on_stack.exit.thread144.us ], [ %i.mw, %bb.ay ], [ %i.mw, %bb.az ]
   %i.pg = icmp sgt i32 %.0189218.us, 0
   br i1 %i.pg, label %.lr.ph296.us.preheader, label %.loopexit251.us

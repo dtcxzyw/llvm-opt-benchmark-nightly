@@ -205,9 +205,10 @@ Gia_ObjIsPo.exit:                                 ; preds = %bb.a
   %.val5.val = load i32, ptr %i.i, align 4, !tbaa !39
   %i.j = sub nsw i32 %.val5.val, %.val4
   %.not = icmp slt i32 %i.f, %i.j
-  br i1 %.not, label %Gia_ObjIsMux.exit.thread, label %Gia_ObjIsPo.exit.thread
+  %spec.select = select i1 %.not, i32 16, i32 17
+  br label %Gia_ObjIsMux.exit.thread
 
-Gia_ObjIsPo.exit.thread:                          ; preds = %bb.a, %Gia_ObjIsPo.exit
+Gia_ObjIsPo.exit.thread:                          ; preds = %bb.a
   %narrow.i.not24 = or i1 %.not.i, %i.c
   br i1 %narrow.i.not24, label %bb.b, label %Gia_ObjIsMux.exit.thread
 
@@ -250,8 +251,8 @@ bb.c:                                             ; preds = %Gia_ObjIsMux.exit
   %i.aa = select i1 %i.z, i32 19, i32 20
   br label %Gia_ObjIsMux.exit.thread
 
-Gia_ObjIsMux.exit.thread:                         ; preds = %Gia_ObjIsXor.exit.thread, %Gia_ObjIsMux.exit, %Gia_ObjIsXor.exit, %Gia_ObjIsPo.exit.thread, %Gia_ObjIsPo.exit, %bb.c
-  %.0 = phi i32 [ 18, %Gia_ObjIsXor.exit ], [ 16, %Gia_ObjIsPo.exit ], [ 17, %Gia_ObjIsPo.exit.thread ], [ %i.aa, %bb.c ], [ 21, %Gia_ObjIsMux.exit ], [ 21, %Gia_ObjIsXor.exit.thread ]
+Gia_ObjIsMux.exit.thread:                         ; preds = %Gia_ObjIsPo.exit, %Gia_ObjIsXor.exit.thread, %Gia_ObjIsMux.exit, %Gia_ObjIsXor.exit, %Gia_ObjIsPo.exit.thread, %bb.c
+  %.0 = phi i32 [ 18, %Gia_ObjIsXor.exit ], [ %spec.select, %Gia_ObjIsPo.exit ], [ 17, %Gia_ObjIsPo.exit.thread ], [ %i.aa, %bb.c ], [ 21, %Gia_ObjIsMux.exit ], [ 21, %Gia_ObjIsXor.exit.thread ]
   ret i32 %.0
 }
 

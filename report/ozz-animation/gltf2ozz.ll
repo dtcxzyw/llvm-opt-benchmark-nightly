@@ -205,15 +205,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i14
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit139, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i140
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #41
-  br i1 %i.gx, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142._crit_edge, label %bb.ac
-
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142._crit_edge: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142
-  %.pre217 = load i64, ptr %i.f, align 8, !tbaa !412
-  br label %bb.ae
+  br i1 %i.gx, label %bb.ae, label %bb.ac
 
 bb.ac:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142
   store i64 0, ptr %i.f, align 8, !tbaa !412
-  br label %bb.ae
+  br label %bb.ar
 
 bb.ad:                                            ; preds = %bb.aa
   %i.hg = landingpad { ptr, i32 }
@@ -244,10 +240,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit148: ; preds = %_Z
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #41
   br label %bb.bu
 
-bb.ae:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142._crit_edge, %bb.ac
-  %.pre218 = phi i64 [ %.pre217, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142._crit_edge ], [ 0, %bb.ac ] ; 4 uses
-  %i.hp = icmp ult i64 %.pre218, 253
-  %i.hq = and i64 %.pre218, 3
+bb.ae:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit142
+  %.pre217 = load i64, ptr %i.f, align 8, !tbaa !412 ; 4 uses
+  %i.hp = icmp ult i64 %.pre217, 253
+  %i.hq = and i64 %.pre217, 3
   %.not6 = icmp eq i64 %i.hq, 0
   %or.cond75 = and i1 %i.hp, %.not6
   br i1 %or.cond75, label %bb.ar, label %bb.af
@@ -267,7 +263,7 @@ bb.ag:                                            ; preds = %bb.af
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit unwind label %bb.ao ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %.noexc
-  %i.ht = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %i.hr, i64 noundef %.pre218)
+  %i.ht = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %i.hr, i64 noundef %.pre217)
           to label %_ZNSolsEm.exit unwind label %bb.ao ; 3 uses
 
 _ZNSolsEm.exit:                                   ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
@@ -464,7 +460,8 @@ bb.aq:                                            ; preds = %.body, %bb.ao
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #41
   br label %bb.bu
 
-bb.ar:                                            ; preds = %bb.ae
+bb.ar:                                            ; preds = %bb.ac, %bb.ae
+  %.pre218 = phi i64 [ 0, %bb.ac ], [ %.pre217, %bb.ae ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #41
   store i32 0, ptr %i.g, align 4, !tbaa !399
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #41
@@ -867,7 +864,7 @@ bb.bx:                                            ; preds = %bb.bw, %_ZNSt7__cxx
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #41
   br label %.body17
 
-.thread25:                                        ; preds = %_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev.exit, %bb.af
+.thread25:                                        ; preds = %bb.af, %_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #41
   br label %"_ZZN8tinygltf8TinyGLTF14LoadFromStringEPNS_5ModelEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_PKcjRKS8_jENK3$_4clERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorS8_blmdSaNSG_14adl_serializerESJ_IhSaIhEEvEE.exit.thread3.sink.split"
 

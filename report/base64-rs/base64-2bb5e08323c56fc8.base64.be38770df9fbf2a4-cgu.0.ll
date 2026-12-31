@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/base64-rs/original/base64-2bb5e08323c56fc8.base64.be38770df9fbf2a4-cgu.0?download=true
 inline.NumInlined: 222
 inline.NumDeleted: 54
-loop-unroll.NumCompletelyUnrolled: 3
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumCompletelyUnrolled: 4
+loop-unroll.NumUnrolled: 4
 begin_hunk_0_@_RNvNtNtCsgkxsgNF9KUO_6base646engine15general_purpose18encode_scalar_tail:bb.a
   store i8 %i.cv, ptr %i.cw, align 1
   %i.cx = lshr i64 %i.ce, 34
@@ -204,7 +204,7 @@ _RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtB
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 %3 ; 4 uses
   %i.f = add i64 %2, %i.a                         ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 1
-  %i.h = load i8, ptr %i.e, align 1, !noundef !5  ; 4 uses
+  %i.h = load i8, ptr %i.e, align 1, !noundef !5  ; 3 uses
   %i.i = icmp eq i8 %i.h, %9
   br i1 %i.i, label %.loopexit231, label %bb.r
 
@@ -212,20 +212,17 @@ bb.c:                                             ; preds = %bb.a
   tail call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef %3, i64 noundef %2, i64 noundef %2, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18
   unreachable
 
-_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread: ; preds = %.outer, %bb.b
-  %.sroa.0.0 = phi i8 [ 0, %bb.b ], [ %i.av, %.outer ] ; 2 uses
-  %.sroa.019.0.ph.lcssa151 = phi i8 [ 0, %bb.b ], [ %i.h, %.outer ]
-  %.sroa.04.0.ph.lcssa147 = phi i64 [ 0, %bb.b ], [ 1, %.outer ] ; 2 uses
+_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread: ; preds = %bb.b
   %.not403 = icmp eq i64 %2, 0
   br i1 %.not403, label %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread.thread, label %bb.d
 
 _RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread.thread: ; preds = %bb.x, %bb.ac, %bb.ah, %.outer.3, %.outer.2, %.outer.1, %bb.z, %bb.ae, %bb.u, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread
   %.sroa.011.0.lcssa329 = phi i64 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 0, %.outer.1 ], [ 0, %.outer.2 ], [ 0, %.outer.3 ], [ %i.ce, %bb.z ], [ %i.cz, %bb.ae ], [ %i.ce, %bb.ac ], [ %i.cz, %bb.ah ], [ %i.bk, %bb.u ], [ %i.bk, %bb.x ] ; 3 uses
   %.sroa.017.0.lcssa328 = phi i64 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 0, %.outer.1 ], [ %.sroa.017.0158.lcssa.2336, %.outer.2 ], [ %.sroa.017.0158.lcssa.3348, %.outer.3 ], [ %.lcssa191.2339, %bb.z ], [ %.lcssa191.3351, %bb.ae ], [ %spec.select.3, %bb.ac ], [ %spec.select.4, %bb.ah ], [ 2, %bb.u ], [ %spec.select.2, %bb.x ]
-  %.sroa.04.0.ph.lcssa147327 = phi i64 [ %.sroa.04.0.ph.lcssa147, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 2, %.outer.1 ], [ 3, %.outer.2 ], [ 4, %.outer.3 ], [ 3, %bb.z ], [ 4, %bb.ae ], [ 3, %bb.ac ], [ 4, %bb.ah ], [ 2, %bb.u ], [ 2, %bb.x ] ; 3 uses
-  %.sroa.019.0.ph.lcssa151326 = phi i8 [ %.sroa.019.0.ph.lcssa151, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.bc, %.outer.1 ], [ %.lcssa185.2340, %.outer.2 ], [ %.lcssa185.3352, %.outer.3 ], [ %.lcssa185.2340, %bb.z ], [ %.lcssa185.3352, %bb.ae ], [ %.lcssa185.2340, %bb.ac ], [ %.lcssa185.3352, %bb.ah ], [ %i.bc, %bb.u ], [ %i.bc, %bb.x ]
-  %.sroa.020.0.ph.lcssa155325 = phi i8 [ %.sroa.0.0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.bg, %.outer.1 ], [ %i.bx, %.outer.2 ], [ %i.cs, %.outer.3 ], [ %i.bx, %bb.z ], [ %i.cs, %bb.ae ], [ %i.bx, %bb.ac ], [ %i.cs, %bb.ah ], [ %i.bg, %bb.u ], [ %i.bg, %bb.x ]
-  %.sroa.0.0324 = phi i8 [ %.sroa.0.0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.av, %.outer.1 ], [ %i.av, %.outer.2 ], [ %i.av, %.outer.3 ], [ %i.av, %bb.z ], [ %i.av, %bb.ae ], [ %i.av, %bb.ac ], [ %i.av, %bb.ah ], [ %i.av, %bb.u ], [ %i.av, %bb.x ]
+  %.sroa.04.0.ph.lcssa147327 = phi i64 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 2, %.outer.1 ], [ 3, %.outer.2 ], [ 4, %.outer.3 ], [ 3, %bb.z ], [ 4, %bb.ae ], [ 3, %bb.ac ], [ 4, %bb.ah ], [ 2, %bb.u ], [ 2, %bb.x ] ; 3 uses
+  %.sroa.019.0.ph.lcssa151326 = phi i8 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.bc, %.outer.1 ], [ %.lcssa185.2340, %.outer.2 ], [ %.lcssa185.3352, %.outer.3 ], [ %.lcssa185.2340, %bb.z ], [ %.lcssa185.3352, %bb.ae ], [ %.lcssa185.2340, %bb.ac ], [ %.lcssa185.3352, %bb.ah ], [ %i.bc, %bb.u ], [ %i.bc, %bb.x ]
+  %.sroa.020.0.ph.lcssa155325 = phi i8 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.bg, %.outer.1 ], [ %i.bx, %.outer.2 ], [ %i.cs, %.outer.3 ], [ %i.bx, %bb.z ], [ %i.cs, %bb.ae ], [ %i.bx, %bb.ac ], [ %i.cs, %bb.ah ], [ %i.bg, %bb.u ], [ %i.bg, %bb.x ]
+  %.sroa.0.0324 = phi i8 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.av, %.outer.1 ], [ %i.av, %.outer.2 ], [ %i.av, %.outer.3 ], [ %i.av, %bb.z ], [ %i.av, %bb.ae ], [ %i.av, %bb.ac ], [ %i.av, %bb.ah ], [ %i.av, %bb.u ], [ %i.av, %bb.x ]
   %.sroa.6.0323 = phi i8 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ %i.bg, %.outer.1 ], [ %i.bg, %.outer.2 ], [ %i.bg, %.outer.3 ], [ %i.bg, %bb.z ], [ %i.bg, %bb.ae ], [ %i.bg, %bb.ac ], [ %i.bg, %bb.ah ], [ %i.bg, %bb.u ], [ %i.bg, %bb.x ]
   %.sroa.8.0322 = phi i8 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 0, %.outer.1 ], [ %i.bx, %.outer.2 ], [ %i.bx, %.outer.3 ], [ %i.bx, %bb.z ], [ %i.bx, %bb.ae ], [ %i.bx, %bb.ac ], [ %i.bx, %bb.ah ], [ 0, %bb.u ], [ 0, %bb.x ]
   %.sroa.10.0321 = phi i8 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 0, %.outer.1 ], [ 0, %.outer.2 ], [ %i.cs, %.outer.3 ], [ 0, %bb.z ], [ %i.cs, %bb.ae ], [ 0, %bb.ac ], [ %i.cs, %bb.ah ], [ 0, %bb.u ], [ 0, %bb.x ]
@@ -235,32 +232,33 @@ _RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtB
     i8 2, label %bb.g
   ]
 
-bb.d:                                             ; preds = %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread
-  %i.j = add nuw i64 %.sroa.04.0.ph.lcssa147, %3
+bb.d:                                             ; preds = %.outer, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread
+  %.sroa.04.0.ph.lcssa147341 = phi i64 [ 0, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread ], [ 1, %.outer ]
+  %i.j = add nuw i64 %.sroa.04.0.ph.lcssa147341, %3
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 1, ptr %i.k, align 8
   %.sroa.551.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.j, ptr %.sroa.551.0..sroa_idx, align 8
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 
 default.unreachable310:                           ; preds = %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread.thread
   unreachable
 
 bb.e:                                             ; preds = %bb.g, %bb.f, %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread.thread
   %i.l = mul nuw nsw i64 %.sroa.04.0.ph.lcssa147327, 6 ; 2 uses
-  %i.m = lshr i64 %i.l, 3                         ; 2 uses
+  %i.m = lshr i64 %i.l, 3                         ; 3 uses
   %i.n = zext i8 %.sroa.0.0324 to i32
   %i.o = shl i32 %i.n, 26
   %i.p = zext i8 %.sroa.6.0323 to i32
   %i.q = shl nuw nsw i32 %i.p, 20
-  %i.r = or i32 %i.q, %i.o
+  %i.r = or i32 %i.q, %i.o                        ; 2 uses
   %i.s = zext i8 %.sroa.8.0322 to i32
   %i.t = shl nuw nsw i32 %i.s, 14
-  %11 = or i32 %i.r, %i.t
   %i.u = zext i8 %.sroa.10.0321 to i32
   %i.v = shl nuw nsw i32 %i.u, 8
-  %i.w = or i32 %11, %i.v                         ; 2 uses
+  %11 = or i32 %i.t, %i.v                         ; 2 uses
+  %i.w = or i32 %11, %i.r                         ; 2 uses
   br i1 %8, label %bb.k, label %bb.j
 
 bb.f:                                             ; preds = %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread.thread
@@ -277,13 +275,13 @@ bb.h:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 3, ptr %i.aa, align 8
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 
 bb.i:                                             ; preds = %bb.g
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 3, ptr %i.ab, align 8
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 
 bb.j:                                             ; preds = %bb.e
   %i.ac = trunc nuw nsw i64 %i.l to i32
@@ -298,8 +296,9 @@ bb.k:                                             ; preds = %bb.j, %bb.e
   br i1 %.not, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.k
-  %i.ah = tail call i64 @llvm.usub.sat.i64(i64 %5, i64 %6)
-  br label %.lr.ph
+  %i.ah = tail call i64 @llvm.usub.sat.i64(i64 %5, i64 %6) ; 2 uses
+  %exitcond.not.not = icmp ugt i64 %5, %6
+  br i1 %exitcond.not.not, label %.lr.ph, label %13
 
 bb.l:                                             ; preds = %bb.j
   %i.ai = add nsw i64 %3, -1
@@ -314,12 +313,12 @@ bb.l:                                             ; preds = %bb.j
   store i64 %i.aj, ptr %.sroa.7.0..sroa_idx, align 8
   br label %bb.m
 
-bb.m:                                             ; preds = %bb.o, %bb.l
+bb.m:                                             ; preds = %13, %bb.l
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 
-._crit_edge:                                      ; preds = %bb.p, %bb.k
-  %.sroa.0.0.lcssa = phi i64 [ %6, %bb.k ], [ %i.aq, %bb.p ]
+._crit_edge:                                      ; preds = %.lr.ph, %bb.o, %bb.p, %bb.k
+  %.sroa.0.0.lcssa = phi i64 [ %6, %bb.k ], [ %18, %.lr.ph ], [ %21, %bb.o ], [ %i.aq, %bb.p ]
   %.not118 = icmp ne i64 %.sroa.011.0.lcssa329, 0 ; 2 uses
   %i.al = add i64 %.sroa.017.0.lcssa328, %3
   %.sroa.096.0 = zext i1 %.not118 to i64
@@ -329,33 +328,49 @@ bb.m:                                             ; preds = %bb.o, %bb.l
   store i64 %.sroa.597.0, ptr %.sroa.494.0..sroa_idx, align 8
   %.sroa.595.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.0.0.lcssa, ptr %.sroa.595.0..sroa_idx, align 8
-  br label %bb.n
+  br label %12
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.p
-  %.sroa.0.0182 = phi i64 [ %i.aq, %bb.p ], [ %6, %.lr.ph.preheader ] ; 2 uses
-  %.sroa.0107.0181 = phi i64 [ %13, %bb.p ], [ 0, %.lr.ph.preheader ] ; 2 uses
-  %.sroa.060.0180 = phi i32 [ %12, %bb.p ], [ %i.w, %.lr.ph.preheader ] ; 2 uses
-  %exitcond.not = icmp eq i64 %.sroa.0107.0181, %i.ah
-  br i1 %exitcond.not, label %bb.o, label %bb.p
-
-bb.n:                                             ; preds = %bb.d, %bb.h, %bb.i, %bb.m, %.loopexit231, %bb.s, %bb.q, %._crit_edge
+12:                                               ; preds = %bb.d, %bb.h, %bb.i, %bb.m, %.loopexit231, %bb.s, %bb.q, %._crit_edge
   ret void
 
-bb.o:                                             ; preds = %.lr.ph
-  %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 -1, ptr %i.am, align 8
+13:                                               ; preds = %.lr.ph.2, %bb.n, %.lr.ph.preheader
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i8 -1, ptr %14, align 8
   br label %bb.m
 
-bb.p:                                             ; preds = %.lr.ph
-  %12 = shl i32 %.sroa.060.0180, 8
-  %i.an = lshr i32 %.sroa.060.0180, 24
-  %i.ao = trunc nuw i32 %i.an to i8
-  %13 = add nuw nsw i64 %.sroa.0107.0181, 1       ; 2 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %4, i64 %.sroa.0.0182
+.lr.ph:                                           ; preds = %.lr.ph.preheader
+  %15 = lshr i32 %i.r, 24
+  %16 = trunc nuw i32 %15 to i8
+  %17 = getelementptr inbounds nuw i8, ptr %4, i64 %6
+  store i8 %16, ptr %17, align 1
+  %18 = add nuw nsw i64 %6, 1                     ; 2 uses
+  %exitcond.not = icmp eq i64 %i.m, 1
+  br i1 %exitcond.not, label %._crit_edge, label %bb.n
+
+bb.n:                                             ; preds = %.lr.ph
+  %exitcond.not.1 = icmp eq i64 %i.ah, 1
+  br i1 %exitcond.not.1, label %13, label %bb.o
+
+bb.o:                                             ; preds = %bb.n
+  %19 = lshr i32 %i.w, 16
+  %20 = trunc i32 %19 to i8
+  %i.am = getelementptr inbounds nuw i8, ptr %4, i64 %18
+  store i8 %20, ptr %i.am, align 1
+  %21 = add nuw nsw i64 %6, 2                     ; 2 uses
+  %exitcond277.not.1 = icmp eq i64 %i.m, 2
+  br i1 %exitcond277.not.1, label %._crit_edge, label %.lr.ph.2
+
+.lr.ph.2:                                         ; preds = %bb.o
+  %exitcond.not.2 = icmp eq i64 %i.ah, 2
+  br i1 %exitcond.not.2, label %13, label %bb.p
+
+bb.p:                                             ; preds = %.lr.ph.2
+  %i.an = lshr exact i32 %11, 8
+  %i.ao = trunc i32 %i.an to i8
+  %i.ap = getelementptr inbounds nuw i8, ptr %4, i64 %21
   store i8 %i.ao, ptr %i.ap, align 1
-  %i.aq = add nuw nsw i64 %.sroa.0.0182, 1        ; 2 uses
-  %exitcond277.not = icmp eq i64 %13, %i.m
-  br i1 %exitcond277.not, label %._crit_edge, label %.lr.ph
+  %i.aq = add nuw nsw i64 %6, 3
+  br label %._crit_edge
 
 bb.q:                                             ; preds = %bb.af, %bb.aa, %bb.v
   %.sroa.017.0158.lcssa.lcssa = phi i64 [ %.sroa.017.0158.4, %bb.af ], [ %.sroa.017.0158.3, %bb.aa ], [ %.sroa.017.0158.2, %bb.v ]
@@ -367,12 +382,12 @@ bb.q:                                             ; preds = %bb.af, %bb.aa, %bb.
   %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.ar, ptr %.sroa.637.0..sroa_idx, align 8
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 
 bb.r:                                             ; preds = %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.lr.ph.preheader
   %i.at = zext i8 %i.h to i64
   %i.au = getelementptr inbounds nuw i8, ptr %7, i64 %i.at
-  %i.av = load i8, ptr %i.au, align 1, !noundef !5 ; 11 uses
+  %i.av = load i8, ptr %i.au, align 1, !noundef !5 ; 10 uses
   %i.aw = icmp eq i8 %i.av, -1
   br i1 %i.aw, label %bb.s, label %.outer
 
@@ -387,12 +402,12 @@ bb.s:                                             ; preds = %.thread353, %.threa
   %.sroa.645.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.ax, ptr %.sroa.645.0..sroa_idx, align 8
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 
 .outer:                                           ; preds = %bb.r
   %i.az = add nuw nsw i64 %3, 1
   %i.ba = icmp samesign eq i64 %i.az, %2
-  br i1 %i.ba, label %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.thread, label %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.lr.ph.1
+  br i1 %i.ba, label %bb.d, label %_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.lr.ph.1
 
 _RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCsgkxsgNF9KUO_6base64.exit.lr.ph.1: ; preds = %.outer
   %i.bb = getelementptr inbounds nuw i8, ptr %i.e, i64 2 ; 2 uses
@@ -591,7 +606,7 @@ bb.ai:                                            ; preds = %.thread353
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.dr, ptr %.sroa.6.0..sroa_idx, align 8
   store i64 2, ptr %0, align 8
-  br label %bb.n
+  br label %12
 }
 
 ; Function Attrs: nonlazybind uwtable

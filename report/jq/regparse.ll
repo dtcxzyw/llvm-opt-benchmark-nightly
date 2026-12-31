@@ -205,7 +205,7 @@ scan_number.exit:                                 ; preds = %bb.e, %bb.f, %bb.h
 
 bb.i:                                             ; preds = %scan_number.exit
   %i.ae = load ptr, ptr %0, align 8, !tbaa !123
-  %.not82.not = icmp ne ptr %.2117, %i.ae         ; 3 uses
+  %.not82.not = icmp ne ptr %.2117, %i.ae         ; 4 uses
   br i1 %.not82.not, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
@@ -235,7 +235,7 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l
   %i.as = load ptr, ptr %i.b, align 8, !tbaa !126 ; 3 uses
   %.not28.i93 = icmp ult ptr %i.aq, %1
-  br i1 %.not28.i93, label %.lr.ph.i98, label %scan_number.exit103.thread
+  br i1 %.not28.i93, label %.lr.ph.i98, label %.thread
 
 .lr.ph.i98:                                       ; preds = %bb.m
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 32
@@ -274,26 +274,27 @@ bb.q:                                             ; preds = %bb.p
   br i1 %.not.i102, label %bb.n, label %scan_number.exit103, !llvm.loop !4
 
 scan_number.exit103:                              ; preds = %bb.n, %bb.o, %bb.q
-  %.3118 = phi ptr [ %.030.i99, %bb.o ], [ %i.ba, %bb.q ], [ %.030.i99, %bb.n ]
-  %.023.i97 = phi i32 [ %.02229.i100, %bb.o ], [ %i.bj, %bb.q ], [ %.02229.i100, %bb.n ] ; 2 uses
+  %.3118 = phi ptr [ %i.ba, %bb.q ], [ %.030.i99, %bb.o ], [ %.030.i99, %bb.n ] ; 2 uses
+  %.023.i97 = phi i32 [ %i.bj, %bb.q ], [ %.02229.i100, %bb.o ], [ %.02229.i100, %bb.n ] ; 2 uses
   %or.cond91 = icmp ugt i32 %.023.i97, 100000
   br i1 %or.cond91, label %scan_number.exit.thread, label %scan_number.exit103.thread
 
-scan_number.exit103.thread:                       ; preds = %bb.m, %scan_number.exit103
-  %.023.i97152 = phi i32 [ %.023.i97, %scan_number.exit103 ], [ 0, %bb.m ]
-  %.3118151 = phi ptr [ %.3118, %scan_number.exit103 ], [ %i.aq, %bb.m ] ; 2 uses
-  %i.bk = icmp ne ptr %.3118151, %i.aq            ; 2 uses
-  %brmerge = or i1 %.not82.not, %i.bk
-  %.023.i97.mux = select i1 %i.bk, i32 %.023.i97152, i32 -1
+scan_number.exit103.thread:                       ; preds = %scan_number.exit103
+  %i.bk = icmp ne ptr %.3118, %i.aq               ; 2 uses
+  %brmerge = or i1 %i.bk, %.not82.not
+  %.023.i97.mux = select i1 %i.bk, i32 %.023.i97, i32 -1
   br i1 %brmerge, label %.thread130, label %bb.z
+
+.thread:                                          ; preds = %bb.m
+  br i1 %.not82.not, label %.thread130, label %bb.z
 
 bb.r:                                             ; preds = %bb.l
   br i1 %.not82.not, label %.thread130, label %bb.z
 
-.thread130:                                       ; preds = %scan_number.exit103.thread, %bb.r
-  %.0 = phi ptr [ %.2117, %bb.r ], [ %.3118151, %scan_number.exit103.thread ] ; 4 uses
-  %.2 = phi i32 [ %.071, %bb.r ], [ %.023.i97.mux, %scan_number.exit103.thread ] ; 4 uses
-  %.067 = phi i32 [ 2, %bb.r ], [ 0, %scan_number.exit103.thread ]
+.thread130:                                       ; preds = %scan_number.exit103.thread, %.thread, %bb.r
+  %.0 = phi ptr [ %.2117, %bb.r ], [ %.3118, %scan_number.exit103.thread ], [ %i.aq, %.thread ] ; 4 uses
+  %.2 = phi i32 [ %.071, %bb.r ], [ %.023.i97.mux, %scan_number.exit103.thread ], [ -1, %.thread ] ; 4 uses
+  %.067 = phi i32 [ 2, %bb.r ], [ 0, %scan_number.exit103.thread ], [ 0, %.thread ]
   %i.bl = icmp ult ptr %.0, %1
   br i1 %i.bl, label %bb.s, label %bb.z
 
@@ -361,7 +362,7 @@ bb.y:                                             ; preds = %bb.w, %bb.x
   store ptr %.1116, ptr %0, align 8, !tbaa !123
   br label %scan_number.exit.thread
 
-bb.z:                                             ; preds = %scan_number.exit103.thread, %bb.v, %bb.t, %.thread130, %bb.r, %bb.k, %bb.j
+bb.z:                                             ; preds = %scan_number.exit103.thread, %.thread, %bb.v, %bb.t, %.thread130, %bb.r, %bb.k, %bb.j
   %.90 = select i1 %.not, i32 -123, i32 1
   br label %scan_number.exit.thread
 

@@ -205,7 +205,7 @@ RB_FLOAT_TYPE_P.exit:                             ; preds = %bb.e
 
 bb.f:                                             ; preds = %bb.d
   %.not.i = icmp eq i64 %.02645, -9223372036854775806
-  br i1 %.not.i, label %rb_float_value_inline.exit, label %bb.g
+  br i1 %.not.i, label %bb.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %.neg.i = ashr i64 %.02645, 63
@@ -221,27 +221,28 @@ bb.h:                                             ; preds = %RB_FLOAT_TYPE_P.exi
   %i.v = load double, ptr %i.u, align 8, !tbaa !214
   br label %rb_float_value_inline.exit
 
-rb_float_value_inline.exit:                       ; preds = %bb.f, %bb.g, %bb.h
-  %.0.i33 = phi double [ %i.v, %bb.h ], [ %i.t, %bb.g ], [ 0.000000e+00, %bb.f ] ; 6 uses
+rb_float_value_inline.exit:                       ; preds = %bb.g, %bb.h
+  %.0.i33 = phi double [ %i.v, %bb.h ], [ %i.t, %bb.g ] ; 3 uses
   %i.w = fcmp olt double %.0.i33, f0x43F0000000000000
   %i.x = fcmp oge double %.0.i33, f0xC3E0000000000000
   %or.cond = and i1 %i.w, %i.x
   br i1 %or.cond, label %bb.i, label %bb.l
 
-bb.i:                                             ; preds = %rb_float_value_inline.exit
+bb.i:                                             ; preds = %bb.f, %rb_float_value_inline.exit
+  %.0.i3340 = phi double [ %.0.i33, %rb_float_value_inline.exit ], [ 0.000000e+00, %bb.f ] ; 4 uses
   %.not30 = icmp eq ptr %1, null
   br i1 %.not30, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.y = fcmp ole double %.0.i33, -1.000000e+00
+  %i.y = fcmp ole double %.0.i3340, -1.000000e+00
   %i.z = zext i1 %i.y to i32
   store i32 %i.z, ptr %1, align 4, !tbaa !16
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %i.aa = fcmp ult double %.0.i33, 0.000000e+00
-  %i.ab = fptoui double %.0.i33 to i64
-  %i.ac = fptosi double %.0.i33 to i64
+  %i.aa = fcmp ult double %.0.i3340, 0.000000e+00
+  %i.ab = fptoui double %.0.i3340 to i64
+  %i.ac = fptosi double %.0.i3340 to i64
   %.0 = select i1 %i.aa, i64 %i.ac, i64 %i.ab
   br label %bb.o
 
@@ -644,7 +645,7 @@ RB_FLOAT_TYPE_P.exit:                             ; preds = %bb.f
 
 bb.g:                                             ; preds = %bb.e
   %.not.i = icmp eq i64 %.tr, -9223372036854775806
-  br i1 %.not.i, label %rb_float_value_inline.exit, label %bb.h
+  br i1 %.not.i, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %.neg.i = ashr i64 %.tr, 63
@@ -660,15 +661,16 @@ bb.i:                                             ; preds = %RB_FLOAT_TYPE_P.exi
   %i.u = load double, ptr %i.t, align 8, !tbaa !214
   br label %rb_float_value_inline.exit
 
-rb_float_value_inline.exit:                       ; preds = %bb.g, %bb.h, %bb.i
-  %.0.i22 = phi double [ %i.u, %bb.i ], [ %i.s, %bb.h ], [ 0.000000e+00, %bb.g ] ; 3 uses
+rb_float_value_inline.exit:                       ; preds = %bb.h, %bb.i
+  %.0.i22 = phi double [ %i.u, %bb.i ], [ %i.s, %bb.h ] ; 3 uses
   %i.v = fcmp olt double %.0.i22, f0x43E0000000000000
   %i.w = fcmp oge double %.0.i22, f0xC3E0000000000000
   %or.cond = and i1 %i.v, %i.w
   br i1 %or.cond, label %bb.j, label %bb.k
 
-bb.j:                                             ; preds = %rb_float_value_inline.exit
-  %i.x = fptosi double %.0.i22 to i64
+bb.j:                                             ; preds = %bb.g, %rb_float_value_inline.exit
+  %.0.i2229 = phi double [ %.0.i22, %rb_float_value_inline.exit ], [ 0.000000e+00, %bb.g ]
+  %i.x = fptosi double %.0.i2229 to i64
   br label %rb_num2ll_inline.exit
 
 bb.k:                                             ; preds = %rb_float_value_inline.exit
@@ -768,7 +770,7 @@ RB_FLOAT_TYPE_P.exit:                             ; preds = %bb.f
 
 bb.g:                                             ; preds = %bb.e
   %.not.i = icmp eq i64 %.tr, -9223372036854775806
-  br i1 %.not.i, label %rb_float_value_inline.exit, label %bb.h
+  br i1 %.not.i, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %.neg.i = ashr i64 %.tr, 63
@@ -784,17 +786,18 @@ bb.i:                                             ; preds = %RB_FLOAT_TYPE_P.exi
   %i.u = load double, ptr %i.t, align 8, !tbaa !214
   br label %rb_float_value_inline.exit
 
-rb_float_value_inline.exit:                       ; preds = %bb.g, %bb.h, %bb.i
-  %.0.i18 = phi double [ %i.u, %bb.i ], [ %i.s, %bb.h ], [ 0.000000e+00, %bb.g ] ; 5 uses
+rb_float_value_inline.exit:                       ; preds = %bb.h, %bb.i
+  %.0.i18 = phi double [ %i.u, %bb.i ], [ %i.s, %bb.h ] ; 3 uses
   %i.v = fcmp olt double %.0.i18, f0x43F0000000000000
   %i.w = fcmp oge double %.0.i18, f0xC3E0000000000000
   %or.cond = and i1 %i.v, %i.w
   br i1 %or.cond, label %bb.j, label %bb.k
 
-bb.j:                                             ; preds = %rb_float_value_inline.exit
-  %i.x = fcmp ult double %.0.i18, 0.000000e+00
-  %i.y = fptoui double %.0.i18 to i64
-  %i.z = fptosi double %.0.i18 to i64
+bb.j:                                             ; preds = %bb.g, %rb_float_value_inline.exit
+  %.0.i1825 = phi double [ %.0.i18, %rb_float_value_inline.exit ], [ 0.000000e+00, %bb.g ] ; 3 uses
+  %i.x = fcmp ult double %.0.i1825, 0.000000e+00
+  %i.y = fptoui double %.0.i1825 to i64
+  %i.z = fptosi double %.0.i1825 to i64
   %.0 = select i1 %i.x, i64 %i.z, i64 %i.y
   br label %rb_num2ull_inline.exit
 

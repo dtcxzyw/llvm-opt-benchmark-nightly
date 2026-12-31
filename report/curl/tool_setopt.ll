@@ -202,7 +202,7 @@ bb.a:                                             ; preds = %.thread.thread
   %i.h = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.a, i64 noundef 80, ptr noundef nonnull @.str.65, ptr noundef %1) #9 ; 0 uses
   %i.i = load ptr, ptr %3, align 8, !tbaa !36     ; 2 uses
   %.not458461 = icmp eq ptr %i.i, null
-  br i1 %.not458461, label %._crit_edge, label %.lr.ph
+  br i1 %.not458461, label %bb.e, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.d
   %i.j = phi ptr [ %i.y, %bb.d ], [ %i.i, %bb.a ]
@@ -238,16 +238,17 @@ bb.d:                                             ; preds = %.lr.ph, %bb.c
   %.not458 = icmp eq ptr %i.y, null
   br i1 %.not458, label %._crit_edge, label %.lr.ph, !llvm.loop !34
 
-._crit_edge:                                      ; preds = %bb.d, %bb.b, %bb.a
-  %.2453 = phi i32 [ 0, %bb.a ], [ %i.s, %bb.b ], [ 0, %bb.d ] ; 2 uses
-  %.2 = phi i64 [ %4, %bb.a ], [ %i.q, %bb.b ], [ %.1, %bb.d ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.d, %bb.b
+  %.2453 = phi i32 [ %i.s, %bb.b ], [ 0, %bb.d ]  ; 2 uses
+  %.2 = phi i64 [ %i.q, %bb.b ], [ %.1, %bb.d ]   ; 2 uses
   %i.z = icmp eq i64 %.2, 0
   %i.aa = icmp ne i32 %.2453, 0
   %or.cond261 = select i1 %i.z, i1 true, i1 %i.aa
   br i1 %or.cond261, label %bb.f, label %bb.e
 
-bb.e:                                             ; preds = %._crit_edge
-  %i.ab = call i32 (ptr, ptr, ...) @easysrc_addf(ptr noundef nonnull @easysrc_code, ptr noundef nonnull @.str.70, ptr noundef nonnull %i.a, i64 noundef %.2) #9
+bb.e:                                             ; preds = %bb.a, %._crit_edge
+  %.2474 = phi i64 [ %.2, %._crit_edge ], [ %4, %bb.a ]
+  %i.ab = call i32 (ptr, ptr, ...) @easysrc_addf(ptr noundef nonnull @easysrc_code, ptr noundef nonnull @.str.70, ptr noundef nonnull %i.a, i64 noundef %.2474) #9
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %._crit_edge

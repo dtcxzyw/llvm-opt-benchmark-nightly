@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %_ZStneIcSt11char_tr
   %.0148 = phi i32 [ %.2, %bb.ah ], [ 0, %bb.p ]  ; 5 uses
   %.sroa.480.0147 = phi ptr [ %i.dp, %bb.ah ], [ %i.be, %bb.p ] ; 9 uses
   %.sroa.8.0146 = phi i64 [ %i.dq, %bb.ah ], [ 0, %bb.p ]
-  %.sroa.083.0145 = phi i32 [ %.sroa.083.2, %bb.ah ], [ 2, %bb.p ] ; 3 uses
+  %.sroa.083.0145 = phi i32 [ %.sroa.083.2, %bb.ah ], [ 2, %bb.p ] ; 4 uses
   %.sroa.6.0144 = phi i1 [ %.sroa.6.2, %bb.ah ], [ false, %bb.p ] ; 2 uses
   %i.cb = load i32, ptr %.sroa.480.0147, align 8, !tbaa !823 ; 2 uses
   %i.cc = icmp eq i32 %i.cb, 0
@@ -241,16 +241,18 @@ bb.u:                                             ; preds = %bb.s, %bb.s
   %i.co = getelementptr inbounds nuw i8, ptr %.sroa.480.0147, i64 28
   %i.cp = load i32, ptr %i.co, align 4, !tbaa !826 ; 4 uses
   %i.cq = icmp sgt i32 %i.cp, 13
-  br i1 %i.cq, label %bb.v, label %bb.w
+  br i1 %i.cq, label %bb.v, label %1
 
 bb.v:                                             ; preds = %bb.u
   %i.cr = call noundef zeroext i1 @_ZN4LIEF5MachO13LayoutChecker5errorIJmEEEbPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @.str.96, ptr noundef nonnull align 8 dereferenceable(8) %i.d)
   br label %.thread110
 
-bb.w:                                             ; preds = %bb.u
-  %.not119186 = icmp ne i32 %.sroa.083.0145, %i.cp
-  %.not119.not = select i1 %.sroa.6.0144, i1 %.not119186, i1 false
-  br i1 %.not119.not, label %bb.x, label %bb.y
+1:                                                ; preds = %bb.u
+  br i1 %.sroa.6.0144, label %bb.w, label %bb.y
+
+bb.w:                                             ; preds = %1
+  %.not124 = icmp eq i32 %.sroa.083.0145, %i.cp
+  br i1 %.not124, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #24
@@ -264,7 +266,8 @@ bb.x:                                             ; preds = %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #24
   br label %.thread110
 
-bb.y:                                             ; preds = %bb.w
+bb.y:                                             ; preds = %1, %bb.w
+  %.sroa.083.1104 = phi i32 [ %.sroa.083.0145, %bb.w ], [ %i.cp, %1 ]
   %i.cv = getelementptr inbounds nuw i8, ptr %.sroa.480.0147, i64 24
   %i.cw = load i32, ptr %i.cv, align 8, !tbaa !827 ; 3 uses
   %.not73 = icmp eq i32 %i.cw, 0
@@ -337,7 +340,7 @@ bb.ag:                                            ; preds = %.lr.ph
 
 bb.ah:                                            ; preds = %.lr.ph151, %._crit_edge
   %.sroa.6.2 = phi i1 [ %.sroa.6.0144, %.lr.ph151 ], [ true, %._crit_edge ]
-  %.sroa.083.2 = phi i32 [ %.sroa.083.0145, %.lr.ph151 ], [ %i.cp, %._crit_edge ]
+  %.sroa.083.2 = phi i32 [ %.sroa.083.0145, %.lr.ph151 ], [ %.sroa.083.1104, %._crit_edge ]
   %.2 = phi i32 [ %.0148, %.lr.ph151 ], [ %.1, %._crit_edge ]
   %i.dp = getelementptr inbounds nuw i8, ptr %.sroa.480.0147, i64 88
   %i.dq = add nuw nsw i64 %.sroa.8.0146, 1        ; 2 uses
@@ -740,7 +743,7 @@ _ZN3fmt3v1214basic_appenderIcEaSEc.exit:          ; preds = %bb.a, %bb.b
   store i8 39, ptr %i.l, align 1, !tbaa !107
   %i.m = sext i8 %1 to i32                        ; 2 uses
   %i.n = icmp ult i8 %1, 32
-  br i1 %i.n, label %_ZN3fmt3v126detail12needs_escapeEj.exit, label %switch.early.test.i
+  br i1 %i.n, label %bb.d, label %switch.early.test.i
 
 switch.early.test.i:                              ; preds = %_ZN3fmt3v1214basic_appenderIcEaSEc.exit
   switch i8 %1, label %bb.c [
@@ -754,15 +757,15 @@ bb.c:                                             ; preds = %switch.early.test.i
   %i.p = xor i1 %i.o, true
   br label %_ZN3fmt3v126detail12needs_escapeEj.exit
 
-_ZN3fmt3v126detail12needs_escapeEj.exit:          ; preds = %_ZN3fmt3v1214basic_appenderIcEaSEc.exit, %switch.early.test.i, %switch.early.test.i, %switch.early.test.i, %bb.c
-  %.0.i = phi i1 [ %i.p, %bb.c ], [ true, %switch.early.test.i ], [ true, %switch.early.test.i ], [ true, %switch.early.test.i ], [ true, %_ZN3fmt3v1214basic_appenderIcEaSEc.exit ]
+_ZN3fmt3v126detail12needs_escapeEj.exit:          ; preds = %switch.early.test.i, %switch.early.test.i, %switch.early.test.i, %bb.c
+  %.0.i = phi i1 [ %i.p, %bb.c ], [ true, %switch.early.test.i ], [ true, %switch.early.test.i ], [ true, %switch.early.test.i ]
   %i.q = icmp ne i8 %1, 34
   %or.cond = and i1 %i.q, %.0.i
   %i.r = icmp eq i8 %1, 39
   %or.cond5 = or i1 %i.r, %or.cond
   br i1 %or.cond5, label %bb.d, label %bb.e
 
-bb.d:                                             ; preds = %_ZN3fmt3v126detail12needs_escapeEj.exit
+bb.d:                                             ; preds = %_ZN3fmt3v1214basic_appenderIcEaSEc.exit, %_ZN3fmt3v126detail12needs_escapeEj.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
   store ptr %i.a, ptr %2, align 8, !tbaa !310
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 8

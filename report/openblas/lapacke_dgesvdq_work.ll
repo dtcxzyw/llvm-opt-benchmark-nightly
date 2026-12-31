@@ -13,11 +13,11 @@ bb.a:
   %i.c = alloca i8, align 1                       ; 4 uses
   %i.d = alloca i8, align 1                       ; 5 uses
   %i.e = alloca i8, align 1                       ; 5 uses
-  %i.f = alloca i32, align 4                      ; 7 uses
-  %i.g = alloca i32, align 4                      ; 7 uses
+  %i.f = alloca i32, align 4                      ; 8 uses
+  %i.g = alloca i32, align 4                      ; 8 uses
   %i.h = alloca i32, align 4                      ; 2 uses
-  %i.i = alloca i32, align 4                      ; 2 uses
-  %i.j = alloca i32, align 4                      ; 2 uses
+  %i.i = alloca i32, align 4                      ; 3 uses
+  %i.j = alloca i32, align 4                      ; 3 uses
   %i.k = alloca i32, align 4                      ; 4 uses
   %i.l = alloca i32, align 4                      ; 4 uses
   %i.m = alloca i32, align 4                      ; 4 uses
@@ -183,7 +183,7 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.w
   store i32 -1011, ptr %i.n, align 4, !tbaa !9
-  br label %bb.as
+  br label %bb.at
 
 bb.y:                                             ; preds = %bb.w
   %i.bb = zext nneg i32 %i.ad to i64              ; 2 uses
@@ -195,7 +195,7 @@ bb.y:                                             ; preds = %bb.w
 
 bb.z:                                             ; preds = %bb.y
   store i32 -1011, ptr %i.n, align 4, !tbaa !9
-  br label %bb.aq
+  br label %bb.ar
 
 bb.aa:                                            ; preds = %bb.y
   tail call void @LAPACKE_dge_trans(i32 noundef 101, i32 noundef %6, i32 noundef %7, ptr noundef %8, i32 noundef %9, ptr noundef nonnull %i.as, i32 noundef %i.ab) #7
@@ -203,7 +203,7 @@ bb.aa:                                            ; preds = %bb.y
 
 bb.ab:                                            ; preds = %bb.u, %bb.aa
   %.071140 = phi ptr [ %i.be, %bb.aa ], [ null, %bb.u ] ; 2 uses
-  %.072137 = phi ptr [ %i.az, %bb.aa ], [ null, %bb.u ] ; 3 uses
+  %.072137 = phi ptr [ %i.az, %bb.aa ], [ null, %bb.u ] ; 2 uses
   %.073136 = phi ptr [ %i.as, %bb.aa ], [ null, %bb.u ] ; 3 uses
   call void @dgesvdq_(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f, ptr noundef nonnull %i.g, ptr noundef %8, ptr noundef nonnull %i.o, ptr noundef %10, ptr noundef %11, ptr noundef nonnull %i.p, ptr noundef %13, ptr noundef nonnull %i.q, ptr noundef %15, ptr noundef %16, ptr noundef nonnull %i.k, ptr noundef %18, ptr noundef nonnull %i.l, ptr noundef %20, ptr noundef nonnull %i.m, ptr noundef nonnull %i.n, i64 noundef 1, i64 noundef 1, i64 noundef 1, i64 noundef 1, i64 noundef 1) #7
   %i.bg = load i32, ptr %i.n, align 4, !tbaa !9   ; 2 uses
@@ -253,7 +253,8 @@ bb.ai:                                            ; preds = %bb.ah
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae
   %i.bu = load i32, ptr %i.p, align 4, !tbaa !9
-  call void @LAPACKE_dge_trans(i32 noundef 102, i32 noundef %.078, i32 noundef %.077, ptr noundef %.072137, i32 noundef %i.bu, ptr noundef %11, i32 noundef %12) #7
+  %22 = load i32, ptr %i.i, align 4, !tbaa !9
+  call void @LAPACKE_dge_trans(i32 noundef 102, i32 noundef %.078, i32 noundef %.077, ptr noundef %.072137, i32 noundef %i.bu, ptr noundef %11, i32 noundef %22) #7
   br label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj, %bb.ai
@@ -274,48 +275,52 @@ bb.am:                                            ; preds = %bb.al
 
 bb.an:                                            ; preds = %bb.am, %bb.al, %bb.ak
   %i.bz = load i32, ptr %i.q, align 4, !tbaa !9
-  call void @LAPACKE_dge_trans(i32 noundef 102, i32 noundef %.075, i32 noundef %.075, ptr noundef %.071140, i32 noundef %i.bz, ptr noundef %13, i32 noundef %14) #7
+  %23 = load i32, ptr %i.j, align 4, !tbaa !9
+  call void @LAPACKE_dge_trans(i32 noundef 102, i32 noundef %.075, i32 noundef %.075, ptr noundef %.071140, i32 noundef %i.bz, ptr noundef %13, i32 noundef %23) #7
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.am, %bb.an, %bb.ad
-  %i.ca = load i32, ptr %i.f, align 4, !tbaa !9   ; 3 uses
+  %i.ca = load i32, ptr %i.f, align 4, !tbaa !9   ; 2 uses
   %i.cb = icmp sgt i32 %i.ca, 0
-  %i.cc = load i32, ptr %i.g, align 4             ; 3 uses
+  %i.cc = load i32, ptr %i.g, align 4             ; 2 uses
   %i.cd = icmp sgt i32 %i.cc, 0
   %or.cond11 = select i1 %i.cb, i1 %i.cd, i1 false
   br i1 %or.cond11, label %bb.ap, label %bb.aq
 
 bb.ap:                                            ; preds = %bb.ao
   call void @free(ptr noundef %.071140) #7
+  %.pre = load i32, ptr %i.f, align 4, !tbaa !9
+  %.pre125 = load i32, ptr %i.g, align 4
   br label %bb.aq
 
-bb.aq:                                            ; preds = %bb.ao, %bb.ap, %bb.z
-  %22 = phi i32 [ %7, %bb.z ], [ %i.cc, %bb.ap ], [ %i.cc, %bb.ao ] ; 2 uses
-  %23 = phi i32 [ %6, %bb.z ], [ %i.ca, %bb.ap ], [ %i.ca, %bb.ao ] ; 2 uses
-  %.174 = phi ptr [ %i.as, %bb.z ], [ %.073136, %bb.ap ], [ %.073136, %bb.ao ] ; 2 uses
-  %.1 = phi ptr [ %i.az, %bb.z ], [ %.072137, %bb.ap ], [ %.072137, %bb.ao ]
-  %i.ce = icmp sgt i32 %23, 0
-  %i.cf = icmp sgt i32 %22, 0
+bb.aq:                                            ; preds = %bb.ao, %bb.ap
+  %24 = phi i32 [ %i.cc, %bb.ao ], [ %.pre125, %bb.ap ] ; 2 uses
+  %25 = phi i32 [ %i.ca, %bb.ao ], [ %.pre, %bb.ap ] ; 2 uses
+  %i.ce = icmp sgt i32 %25, 0
+  %i.cf = icmp sgt i32 %24, 0
   %or.cond13 = select i1 %i.ce, i1 %i.cf, i1 false
   br i1 %or.cond13, label %bb.ar, label %bb.as
 
-bb.ar:                                            ; preds = %bb.aq
-  call void @free(ptr noundef %.1) #7
+bb.ar:                                            ; preds = %bb.z, %bb.aq
+  %.1145 = phi ptr [ %i.az, %bb.z ], [ %.072137, %bb.aq ]
+  %.174144 = phi ptr [ %i.as, %bb.z ], [ %.073136, %bb.aq ]
+  call void @free(ptr noundef %.1145) #7
   %.pre.a = load i32, ptr %i.f, align 4, !tbaa !9
   %.pre113 = load i32, ptr %i.g, align 4
   br label %bb.as
 
-bb.as:                                            ; preds = %bb.aq, %bb.ar, %bb.x
-  %24 = phi i32 [ %7, %bb.x ], [ %.pre113, %bb.ar ], [ %22, %bb.aq ]
-  %25 = phi i32 [ %6, %bb.x ], [ %.pre.a, %bb.ar ], [ %23, %bb.aq ]
-  %.2 = phi ptr [ %i.as, %bb.x ], [ %.174, %bb.ar ], [ %.174, %bb.aq ]
-  %i.cg = icmp sgt i32 %25, 0
-  %i.ch = icmp sgt i32 %24, 0
+bb.as:                                            ; preds = %bb.aq, %bb.ar
+  %26 = phi i32 [ %24, %bb.aq ], [ %.pre113, %bb.ar ]
+  %27 = phi i32 [ %25, %bb.aq ], [ %.pre.a, %bb.ar ]
+  %.2 = phi ptr [ %.073136, %bb.aq ], [ %.174144, %bb.ar ]
+  %i.cg = icmp sgt i32 %27, 0
+  %i.ch = icmp sgt i32 %26, 0
   %or.cond15 = select i1 %i.cg, i1 %i.ch, i1 false
   br i1 %or.cond15, label %bb.at, label %bb.au
 
-bb.at:                                            ; preds = %bb.as
-  call void @free(ptr noundef %.2) #7
+bb.at:                                            ; preds = %bb.x, %bb.as
+  %.2149 = phi ptr [ %i.as, %bb.x ], [ %.2, %bb.as ]
+  call void @free(ptr noundef %.2149) #7
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.as, %bb.at

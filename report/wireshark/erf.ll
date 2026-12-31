@@ -205,7 +205,7 @@ bb.au:                                            ; preds = %bb.at
 bb.av:                                            ; preds = %bb.at
   %i.il = load ptr, ptr %i.if, align 8
   %i.im = load ptr, ptr %i.il, align 8            ; 8 uses
-  br i1 %or.cond3.i108, label %.critedge136, label %.lr.ph127
+  br i1 %or.cond3.i108, label %.thread54, label %.lr.ph127
 
 .lr.ph127:                                        ; preds = %bb.av, %bb.bn
   %i.in = phi i32 [ %i.kp, %bb.bn ], [ %i.eq, %bb.av ]
@@ -361,12 +361,12 @@ bb.bn:                                            ; preds = %bb.bg, %bb.bh, %bb.
   %or.cond3.i134 = or i1 %i.kq, %i.kr
   br i1 %or.cond3.i134, label %.critedge136, label %.lr.ph127, !llvm.loop !16
 
-.critedge136:                                     ; preds = %bb.aw, %bb.bn, %.lr.ph127, %bb.av
-  %.092.lcssa = phi ptr [ null, %bb.av ], [ %.09265, %.lr.ph127 ], [ %.193, %bb.bn ], [ %.09265, %bb.aw ] ; 3 uses
-  %.090.lcssa = phi ptr [ null, %bb.av ], [ %.09066, %.lr.ph127 ], [ %.191, %bb.bn ], [ %.09066, %bb.aw ] ; 3 uses
-  %.087.lcssa = phi ptr [ null, %bb.av ], [ %.08767, %.lr.ph127 ], [ %.188, %bb.bn ], [ %.08767, %bb.aw ] ; 5 uses
-  %.085.lcssa = phi ptr [ null, %bb.av ], [ %.08568, %.lr.ph127 ], [ %.186, %bb.bn ], [ %.08568, %bb.aw ] ; 6 uses
-  %.084.lcssa = phi ptr [ null, %bb.av ], [ %.08469, %.lr.ph127 ], [ %.1133, %bb.bn ], [ %.08469, %bb.aw ] ; 4 uses
+.critedge136:                                     ; preds = %bb.aw, %bb.bn, %.lr.ph127
+  %.092.lcssa = phi ptr [ %.09265, %.lr.ph127 ], [ %.09265, %bb.aw ], [ %.193, %bb.bn ] ; 3 uses
+  %.090.lcssa = phi ptr [ %.09066, %.lr.ph127 ], [ %.09066, %bb.aw ], [ %.191, %bb.bn ] ; 3 uses
+  %.087.lcssa = phi ptr [ %.08767, %.lr.ph127 ], [ %.08767, %bb.aw ], [ %.188, %bb.bn ] ; 5 uses
+  %.085.lcssa = phi ptr [ %.08568, %.lr.ph127 ], [ %.08568, %bb.aw ], [ %.186, %bb.bn ] ; 10 uses
+  %.084.lcssa = phi ptr [ %.08469, %.lr.ph127 ], [ %.08469, %bb.aw ], [ %.1133, %bb.bn ] ; 4 uses
   %i.ks = icmp ne ptr %.092.lcssa, null           ; 2 uses
   %i.kt = icmp ne ptr %.090.lcssa, null
   %or.cond135 = select i1 %i.ks, i1 true, i1 %i.kt
@@ -441,13 +441,14 @@ bb.bx:                                            ; preds = %bb.bw
   %i.ll = call i32 @wtap_block_set_string_option_value(ptr noundef %i.im, i32 noundef 2, ptr noundef nonnull %.0137, i64 noundef %i.lk) ; 0 uses
   br label %.thread54
 
-.thread54:                                        ; preds = %.thread, %bb.bw, %bb.bx, %bb.bv, %.thread46
-  %.044 = phi ptr [ null, %bb.bw ], [ %.0137, %bb.bx ], [ %.0137, %bb.bv ], [ null, %.thread46 ], [ null, %.thread ]
-  %.240 = phi ptr [ %.2, %bb.bw ], [ %.2, %bb.bx ], [ %.2, %bb.bv ], [ %.24252, %.thread46 ], [ null, %.thread ]
-  %.28937 = phi ptr [ %.289, %bb.bw ], [ %.289, %bb.bx ], [ %.289, %bb.bv ], [ %.2893953, %.thread46 ], [ null, %.thread ]
+.thread54:                                        ; preds = %bb.av, %.thread, %bb.bw, %bb.bx, %bb.bv, %.thread46
+  %.085.lcssa100109 = phi ptr [ %.085.lcssa, %bb.bw ], [ %.085.lcssa, %bb.bx ], [ %.085.lcssa, %bb.bv ], [ %.085.lcssa, %.thread46 ], [ %.085.lcssa, %.thread ], [ null, %bb.av ]
+  %.044 = phi ptr [ null, %bb.bw ], [ %.0137, %bb.bx ], [ %.0137, %bb.bv ], [ null, %.thread46 ], [ null, %.thread ], [ null, %bb.av ]
+  %.240 = phi ptr [ %.2, %bb.bw ], [ %.2, %bb.bx ], [ %.2, %bb.bv ], [ %.24252, %.thread46 ], [ null, %.thread ], [ null, %bb.av ]
+  %.28937 = phi ptr [ %.289, %bb.bw ], [ %.289, %bb.bx ], [ %.289, %bb.bv ], [ %.2893953, %.thread46 ], [ null, %.thread ], [ null, %bb.av ]
   call void @g_free(ptr noundef %.044)
   call void @g_free(ptr noundef %.28937)
-  call void @g_free(ptr noundef %.085.lcssa)
+  call void @g_free(ptr noundef %.085.lcssa100109)
   call void @g_free(ptr noundef %.240)
   %i.lm = load i16, ptr %i.s, align 8
   %i.ln = icmp eq i16 %i.lm, -256

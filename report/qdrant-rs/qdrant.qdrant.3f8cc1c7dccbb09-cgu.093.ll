@@ -202,8 +202,8 @@ bb.ad:                                            ; preds = %bb.ae, %.thread106.
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.er) #20
           to label %bb.ae unwind label %bb.ad, !noalias !1575
 
-common.resume:                                    ; preds = %.body.i23.i.thread, %bb.gc, %bb.gd, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i.i, %bb.kj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i43.i, %bb.ma, %bb.mb, %bb.mh, %bb.mi, %bb.mn, %bb.mo, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.mt, %.body26.i.i, %bb.bj, %bb.bw, %.body.i23.i, %bb.el, %.thread628, %bb.fm, %bb.af, %bb.ae
-  %common.resume.op = phi { ptr, i32 } [ %i.yu, %bb.fm ], [ %.pn58.pn.ph.i, %bb.ae ], [ %i.jn, %bb.af ], [ %.pn151.i.i, %bb.el ], [ %.pn56.i.i, %bb.bw ], [ %.pn16.i.i, %.body26.i.i ], [ %eh.lpad-body.i.i, %bb.bj ], [ %.pn154.i.i, %.body.i23.i ], [ %.pn154.i.i, %.thread628 ], [ %lpad.phi240.i.i, %.body.i23.i.thread ], [ %i.aip, %bb.mn ], [ %.pn96133.i.i, %bb.kj ], [ %.pn20.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i43.i ], [ %.pn94.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i.i ], [ %i.aig, %bb.mh ], [ %i.ahw, %bb.ma ], [ %i.ahw, %bb.mb ], [ %i.aig, %bb.mi ], [ %i.aip, %bb.mo ], [ %i.aaq, %bb.gc ], [ %i.aaq, %bb.gd ], [ %lpad.loopexit.split-lp969, %bb.mt ], [ %lpad.loopexit.split-lp969, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+common.resume:                                    ; preds = %bb.gc, %bb.gd, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i.i, %bb.kj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i43.i, %bb.ma, %bb.mb, %bb.mh, %bb.mi, %bb.mn, %bb.mo, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.mt, %.body26.i.i, %bb.bj, %bb.bw, %.body.i23.i, %bb.el, %.body.i23.thread.i, %.thread628, %bb.fm, %bb.af, %bb.ae
+  %common.resume.op = phi { ptr, i32 } [ %i.yu, %bb.fm ], [ %.pn58.pn.ph.i, %bb.ae ], [ %i.jn, %bb.af ], [ %.pn151.i.i, %bb.el ], [ %.pn56.i.i, %bb.bw ], [ %.pn16.i.i, %.body26.i.i ], [ %eh.lpad-body.i.i, %bb.bj ], [ %.pn154.i.i, %.body.i23.i ], [ %.pn154.i410.i, %.thread628 ], [ %.pn154.i410.i, %.body.i23.thread.i ], [ %i.aip, %bb.mn ], [ %.pn96133.i.i, %bb.kj ], [ %.pn20.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i43.i ], [ %.pn94.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit.i.i ], [ %i.aig, %bb.mh ], [ %i.ahw, %bb.ma ], [ %i.ahw, %bb.mb ], [ %i.aig, %bb.mi ], [ %i.aip, %bb.mo ], [ %i.aaq, %bb.gc ], [ %i.aaq, %bb.gd ], [ %lpad.loopexit.split-lp969, %bb.mt ], [ %lpad.loopexit.split-lp969, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %common.resume.op
 
 bb.ae:                                            ; preds = %.thread106.i, %bb.k, %.body.i, %bb.f
@@ -606,9 +606,9 @@ bb.ca:                                            ; preds = %bb.fp, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ej), !noalias !1587
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.ej, ptr noundef nonnull align 8 dereferenceable(96) %i.ei, i64 96, i1 false), !noalias !1587
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ei), !noalias !1587
-  %i.te = load i64, ptr %i.ej, align 8, !range !1603, !noalias !1587, !noundef !6 ; 17 uses
-  %.not529.not.i.not.not.not.not.not.not = icmp eq i64 %i.te, -1 ; 3 uses
-  br i1 %.not529.not.i.not.not.not.not.not.not, label %bb.cb, label %bb.cd
+  %i.te = load i64, ptr %i.ej, align 8, !range !1603, !noalias !1587, !noundef !6 ; 23 uses
+  %.not533.not.i.not.not.not.not.not.not.not.not.not.not = icmp ne i64 %i.te, -1 ; 4 uses
+  br i1 %.not533.not.i.not.not.not.not.not.not.not.not.not.not, label %bb.cd, label %bb.cb
 
 bb.cb:                                            ; preds = %bb.ca
   call void @llvm.lifetime.start.p0(ptr nonnull %i.br), !noalias !1587
@@ -1011,7 +1011,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4
 .loopexit70.i:                                    ; preds = %bb.fi, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit174.i.i
   %i.vz = phi i64 [ %i.te, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit174.i.i ], [ -1, %bb.fi ]
   %.sroa.08.036.i = phi i1 [ %switch.le233.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit174.i.i ], [ false, %bb.fi ] ; 2 uses
-  br i1 %.not529.not.i.not.not.not.not.not.not, label %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus17advance_node_impl.exit.thread.i, label %bb.ek
+  br i1 %.not533.not.i.not.not.not.not.not.not.not.not.not.not, label %bb.ek, label %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus17advance_node_impl.exit.thread.i
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit172.i.i: ; preds = %bb.dt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dh), !noalias !1604
@@ -1028,18 +1028,12 @@ bb.dv:                                            ; preds = %.thread628, %.loope
   call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #19
   unreachable
 
-.body.i23.i:                                      ; preds = %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %.thread223.i.loopexit.split-lp.i, %bb.dx, %.loopexit.split-lp.i, %.loopexit.i, %bb.de, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i
-  %.sroa.066.1.i.i = phi i1 [ true, %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ], [ true, %.thread223.i.loopexit.split-lp.i ], [ %.sroa.066.2.i.ph61.i, %.loopexit.split-lp.i ], [ true, %bb.dx ], [ true, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i ], [ true, %bb.de ], [ %.sroa.066.2.i.ph.i, %.loopexit.i ]
-  %.pn154.i.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp956, %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ], [ %.pn218.i.i, %.thread223.i.loopexit.split-lp.i ], [ %lpad.loopexit.split-lp62.i, %.loopexit.split-lp.i ], [ %.pn149282.i.i, %bb.dx ], [ %.pn147.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i ], [ %i.vl, %bb.de ], [ %lpad.loopexit60.i, %.loopexit.i ] ; 2 uses
-  %2 = icmp ne i64 %i.te, -9223372036854775807
-  %or.cond795.not = and i1 %2, %.sroa.066.1.i.i
-  br i1 %or.cond795.not, label %.thread628, label %common.resume
-
-.body.i23.i.thread:                               ; preds = %bb.ey, %.loopexit.split-lp.i.i
-  %lpad.phi240.i.i = phi { ptr, i32 } [ %lpad.phi.i.i, %.loopexit.split-lp.i.i ], [ %lpad.thr_comm.split-lp236.i.i, %bb.ey ]
-  %.val.i.i = load ptr, ptr %i.cb, align 8, !noalias !1604, !nonnull !6, !noundef !6
-  call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, -9223372036854775808) 288, i64 noundef range(i64 1, 536870913) 8) #21, !noalias !1605
-  br label %common.resume
+.body.i23.i:                                      ; preds = %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %3, %bb.dx, %.loopexit.split-lp.i, %.loopexit.i, %bb.de, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i
+  %2 = phi i64 [ -1, %3 ], [ %i.te, %.loopexit.split-lp.i ], [ %i.te, %.loopexit.i ], [ %i.te, %bb.dx ], [ %i.te, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i ], [ %i.te, %bb.de ], [ %i.te, %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.066.1.i.i = phi i1 [ true, %3 ], [ %.sroa.066.2.i.ph61.i, %.loopexit.split-lp.i ], [ %.sroa.066.2.i.ph.i, %.loopexit.i ], [ true, %bb.dx ], [ true, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i ], [ true, %bb.de ], [ true, %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
+  %.pn154.i.i = phi { ptr, i32 } [ %lpad.phi240.i.i, %3 ], [ %lpad.loopexit.split-lp62.i, %.loopexit.split-lp.i ], [ %lpad.loopexit60.i, %.loopexit.i ], [ %.pn149282.i.i, %bb.dx ], [ %.pn147.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i ], [ %i.vl, %bb.de ], [ %lpad.loopexit.split-lp956, %.loopexit.split-lp67.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %or.cond795.not = and i1 %.not533.not.i.not.not.not.not.not.not.not.not.not.not, %.sroa.066.1.i.i
+  br i1 %or.cond795.not, label %.body.i23.thread.i, label %common.resume
 
 .loopexit.i:                                      ; preds = %bb.ev, %bb.eo, %bb.ei, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsl8OoimOLbh_6qdrant.exit.i.i.i, %bb.ci
   %.sroa.066.2.i.ph.i = phi i1 [ true, %bb.ci ], [ true, %bb.ei ], [ true, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsl8OoimOLbh_6qdrant.exit.i.i.i ], [ false, %bb.ev ], [ false, %bb.eo ]
@@ -1055,7 +1049,7 @@ bb.dv:                                            ; preds = %.thread628, %.loope
 
 bb.dw:                                            ; preds = %bb.fi, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsl8OoimOLbh_6qdrant.exit.i.i
   %.sroa.0.2.i.i = phi ptr [ %i.yi, %bb.fi ], [ %.sroa.0.0.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsl8OoimOLbh_6qdrant.exit.i.i ] ; 2 uses
-  br i1 %.not529.not.i.not.not.not.not.not.not, label %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus17advance_node_impl.exit.thread44.i, label %.thread.i30
+  br i1 %.not533.not.i.not.not.not.not.not.not.not.not.not.not, label %.thread.i30, label %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus17advance_node_impl.exit.thread44.i
 
 bb.dx:                                            ; preds = %.split.thread.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i
   %.pn149282.i.i = phi { ptr, i32 } [ %lpad.thr_comm283.i.i, %.split.thread.i.i ], [ %.pn147.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs577yCKf7gy3_4http3uri3UriyEECsl8OoimOLbh_6qdrant.exit.i.i ]
@@ -1161,7 +1155,7 @@ bb.eh:                                            ; preds = %bb.eg
 .thread223.i.loopexit.split-lp.i:                 ; preds = %.thread223.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %.thread215.i.i
   %.pn218.i.i = phi { ptr, i32 } [ %eh.lpad-body178.i.i, %.thread215.i.i ], [ %lpad.loopexit.split-lp.a, %.thread223.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs5z4TqnZpI32_10raft_proto6protos7eraftpb12ConfChangeV2ECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef align 8 dereferenceable(56) %i.cs) #20
-          to label %.body.i23.i unwind label %bb.dv, !noalias !1607
+          to label %.body.i23.thread.i unwind label %bb.dv, !noalias !1607
 
 bb.ei:                                            ; preds = %bb.ci
   %i.wj = invoke noundef ptr @_RINvXNtCscxI0zlRnmiB_6anyhow7contextINtNtCskKLDkoKarTP_4core6result6ResultuNtNtCs3r24GR8eSjc_4raft6errors5ErrorEINtB5_7ContextuB1b_E7contextReECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.cm, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @51, i64 noundef 26)
@@ -1302,7 +1296,7 @@ bb.ex:                                            ; preds = %bb.eq
 bb.ey:                                            ; preds = %bb.fh, %bb.ez
   %lpad.thr_comm.split-lp236.i.i = landingpad { ptr, i32 }
           cleanup
-  br label %.body.i23.i.thread
+  br label %3
 
 _RNvMs1S_NtNtCs5z4TqnZpI32_10raft_proto6protos7eraftpbNtB6_7Message12get_msg_type.exit.i.i: ; preds = %bb.cb
   %i.wy = and i32 %i.th, 30
@@ -1445,6 +1439,12 @@ bb.fk:                                            ; preds = %.thread.i30
   call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager13consensus_ops19ConsensusOperationsECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.ej)
   br label %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus17advance_node_impl.exit.thread44.i
 
+3:                                                ; preds = %.loopexit.split-lp.i.i, %bb.ey
+  %lpad.phi240.i.i = phi { ptr, i32 } [ %lpad.phi.i.i, %.loopexit.split-lp.i.i ], [ %lpad.thr_comm.split-lp236.i.i, %bb.ey ]
+  %.val.i.i = load ptr, ptr %i.cb, align 8, !noalias !1604, !nonnull !6, !noundef !6
+  call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, -9223372036854775808) 288, i64 noundef range(i64 1, 536870913) 8) #21, !noalias !1605
+  br label %.body.i23.i
+
 .loopexit.split-lp.loopexit.i.i:                  ; preds = %.lr.ph.i.i185.i.i
   %lpad.loopexit.i.i = landingpad { ptr, i32 }
           cleanup
@@ -1460,9 +1460,15 @@ bb.fk:                                            ; preds = %.thread.i30
   %i.yk = phi ptr [ %i.tf, %.loopexit.split-lp.loopexit.i.i ], [ %.pre262.i.i, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
   %lpad.phi.i.i = phi { ptr, i32 } [ %lpad.loopexit.i.i, %.loopexit.split-lp.loopexit.i.i ], [ %lpad.loopexit.split-lp962, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs5z4TqnZpI32_10raft_proto6protos7eraftpb7MessageECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef align 8 dereferenceable(288) %i.yk) #20
-          to label %.body.i23.i.thread unwind label %bb.dv, !noalias !1605
+          to label %3 unwind label %bb.dv, !noalias !1605
 
-.thread628:                                       ; preds = %.body.i23.i
+.body.i23.thread.i:                               ; preds = %.thread223.i.loopexit.split-lp.i, %.body.i23.i
+  %4 = phi i64 [ %2, %.body.i23.i ], [ %i.te, %.thread223.i.loopexit.split-lp.i ]
+  %.pn154.i410.i = phi { ptr, i32 } [ %.pn154.i.i, %.body.i23.i ], [ %.pn218.i.i, %.thread223.i.loopexit.split-lp.i ] ; 2 uses
+  %5 = icmp eq i64 %4, -9223372036854775807
+  br i1 %5, label %common.resume, label %.thread628
+
+.thread628:                                       ; preds = %.body.i23.thread.i
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager13consensus_ops19ConsensusOperationsECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.ej) #20
           to label %common.resume unwind label %bb.dv
 

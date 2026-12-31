@@ -204,9 +204,9 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a, %bb.b
   %.03 = phi ptr [ %i.f, %bb.b ], [ %i.a, %bb.a ] ; 3 uses
   %.0132 = phi i64 [ %i.g, %bb.b ], [ %0, %bb.a ] ; 3 uses
-  %i.c = load i64, ptr %.03, align 8, !tbaa !52
+  %i.c = load i64, ptr %.03, align 8, !tbaa !52   ; 2 uses
   %i.d = icmp eq i64 %i.c, 1018
-  br i1 %i.d, label %bb.b, label %.critedge
+  br i1 %i.d, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %.lr.ph
   %i.e = getelementptr inbounds nuw i8, ptr %.03, i64 8
@@ -217,22 +217,28 @@ bb.b:                                             ; preds = %.lr.ph
   %or.cond = select i1 %i.h, i1 %i.i, i1 false
   br i1 %or.cond, label %.lr.ph, label %.critedge, !llvm.loop !165
 
-.critedge:                                        ; preds = %.lr.ph, %bb.b, %bb.a
-  %.013.lcssa = phi i64 [ %0, %bb.a ], [ %i.g, %bb.b ], [ %.0132, %.lr.ph ] ; 3 uses
-  %.0.lcssa = phi ptr [ %i.a, %bb.a ], [ %i.f, %bb.b ], [ %.03, %.lr.ph ] ; 2 uses
-  %.lcssa = phi i1 [ true, %bb.a ], [ %i.i, %bb.b ], [ true, %.lr.ph ]
+.critedge:                                        ; preds = %bb.b, %bb.a
+  %.013.lcssa = phi i64 [ %0, %bb.a ], [ %i.g, %bb.b ] ; 2 uses
+  %.0.lcssa = phi ptr [ %i.a, %bb.a ], [ %i.f, %bb.b ] ; 2 uses
+  %.lcssa = phi i1 [ true, %bb.a ], [ %i.i, %bb.b ]
   %i.j = icmp sgt i64 %.013.lcssa, -1
   %or.cond16.not = and i1 %i.j, %.lcssa
-  br i1 %or.cond16.not, label %bb.c, label %bb.e
+  br i1 %or.cond16.not, label %.critedge..critedge.thread_crit_edge, label %bb.e
 
-bb.c:                                             ; preds = %.critedge
-  %1 = load i64, ptr %.0.lcssa, align 8, !tbaa !52
-  %.not = icmp slt i64 %.013.lcssa, %1
+.critedge..critedge.thread_crit_edge:             ; preds = %.critedge
+  %.pre = load i64, ptr %.0.lcssa, align 8, !tbaa !52
+  br label %bb.c
+
+bb.c:                                             ; preds = %.lr.ph, %.critedge..critedge.thread_crit_edge
+  %1 = phi i64 [ %.pre, %.critedge..critedge.thread_crit_edge ], [ %i.c, %.lr.ph ]
+  %.0138 = phi i64 [ %.013.lcssa, %.critedge..critedge.thread_crit_edge ], [ %.0132, %.lr.ph ] ; 2 uses
+  %.06 = phi ptr [ %.0.lcssa, %.critedge..critedge.thread_crit_edge ], [ %.03, %.lr.ph ]
+  %.not = icmp slt i64 %.0138, %1
   br i1 %.not, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.k = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 16
-  %i.l = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %.013.lcssa
+  %i.k = getelementptr inbounds nuw i8, ptr %.06, i64 16
+  %i.l = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %.0138
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !101
   br label %bb.e
 

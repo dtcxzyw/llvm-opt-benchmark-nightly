@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.v, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  br i1 %i.t, label %4, label %.thread
+  br i1 %i.t, label %.thread75, label %.thread
 
 .thread:                                          ; preds = %bb.g
   %i.w = tail call zeroext i1 @mi_option_is_enabled(i32 noundef 6) #16
@@ -213,21 +213,17 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.x = tail call i64 @mi_option_get(i32 noundef 4) #16
-  %i.y = icmp eq i64 %i.x, 1
-  br label %4
+  %i.y = icmp eq i64 %i.x, 1                      ; 2 uses
+  %4 = select i1 %i.t, i1 %i.y, i1 false
+  br i1 %4, label %.thread75, label %bb.i
 
-4:                                                ; preds = %bb.h, %bb.g
-  %.050 = phi i1 [ %i.y, %bb.h ], [ true, %bb.g ] ; 2 uses
-  %5 = select i1 %i.t, i1 %.050, i1 false
-  br i1 %5, label %.thread75, label %bb.i
-
-bb.i:                                             ; preds = %.thread, %4
-  %.05067 = phi i1 [ %i.w, %.thread ], [ %.050, %4 ] ; 2 uses
+bb.i:                                             ; preds = %.thread, %bb.h
+  %.05067 = phi i1 [ %i.w, %.thread ], [ %i.y, %bb.h ] ; 2 uses
   %i.z = tail call fastcc i32 @mi_reserve_os_memory_ex2(ptr noundef nonnull %0, i64 noundef %.4, i1 noundef zeroext %.05067, i1 noundef zeroext %2, i1 noundef zeroext false, ptr noundef nonnull %3) #17
   %.not = icmp eq i32 %i.z, 0
   br i1 %.not, label %bb.m, label %.thread68
 
-.thread75:                                        ; preds = %4
+.thread75:                                        ; preds = %bb.h, %bb.g
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 1600
   tail call void @__mi_stat_adjust_decrease_mt(ptr noundef nonnull %i.aa, i64 noundef %.4) #16
   %i.ab = tail call fastcc i32 @mi_reserve_os_memory_ex2(ptr noundef nonnull %0, i64 noundef %.4, i1 noundef zeroext true, i1 noundef zeroext %2, i1 noundef zeroext false, ptr noundef nonnull %3) #17

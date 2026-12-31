@@ -204,16 +204,18 @@ bb.a:
   %i.n = tail call noundef nonnull align 8 dereferenceable(912) ptr @_ZNK4llvm10BasicBlock13getDataLayoutEv(ptr noundef nonnull align 8 dereferenceable(80) %1) #22 ; 2 uses
   %i.o = tail call i16 @_ZN4llvm18isImpliedConditionEPKNS_5ValueES2_RKNS_10DataLayoutEbj(ptr noundef %i.i, ptr noundef %i.g, ptr noundef nonnull align 8 dereferenceable(912) %i.n, i1 noundef zeroext true, i32 noundef 0) #22
   %i.p = and i16 %i.o, 257
-  %or.cond103.not = icmp eq i16 %i.p, 257         ; 3 uses
+  %or.cond103.not = icmp eq i16 %i.p, 257         ; 2 uses
   br i1 %or.cond103.not, label %_ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEC2Ej.exit64, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.q = tail call i16 @_ZN4llvm18isImpliedConditionEPKNS_5ValueES2_RKNS_10DataLayoutEbj(ptr noundef %i.i, ptr noundef %i.g, ptr noundef nonnull align 8 dereferenceable(912) %i.n, i1 noundef zeroext false, i32 noundef 0) #22
+  %i.q = tail call i16 @_ZN4llvm18isImpliedConditionEPKNS_5ValueES2_RKNS_10DataLayoutEbj(ptr noundef %i.i, ptr noundef %i.g, ptr noundef nonnull align 8 dereferenceable(912) %i.n, i1 noundef zeroext false, i32 noundef 0) #22 ; 2 uses
+  %10 = trunc i16 %i.q to i1
   %i.r = and i16 %i.q, 257
   %.062 = icmp eq i16 %i.r, 257
   br i1 %.062, label %_ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEC2Ej.exit64, label %bb.ac
 
-_ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEC2Ej.exit64: ; preds = %bb.a, %bb.b
+_ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEC2Ej.exit64: ; preds = %bb.b, %bb.a
+  %.062101 = phi i1 [ %10, %bb.b ], [ false, %bb.a ]
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #22
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 20
   store i32 128, ptr %i.s, align 4, !tbaa !260
@@ -266,7 +268,7 @@ _ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys
   br i1 %i.av, label %bb.c, label %bb.ab
 
 bb.c:                                             ; preds = %_ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEC2Ej.exit64
-  %i.aw = select i1 %or.cond103.not, ptr %i.m, ptr %i.k
+  %i.aw = select i1 %.062101, ptr %i.k, ptr %i.m
   %i.ax = select i1 %or.cond103.not, ptr %i.k, ptr %i.m
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !82

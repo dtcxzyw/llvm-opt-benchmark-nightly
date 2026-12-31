@@ -204,7 +204,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit188: ; preds = %bb
 
 bb.ca:                                            ; preds = %bb.be
   %i.gf = icmp eq i64 %indvars.iv, 0
-  br i1 %i.gf, label %bb.cb, label %bb.cx
+  br i1 %i.gf, label %bb.cb, label %.lr.ph
 
 bb.cb:                                            ; preds = %bb.ca
   %i.gg = invoke noundef zeroext i1 @_ZN2cveqERKNS_8MatShapeES2_(ptr noundef nonnull align 4 dereferenceable(52) %i.dg, ptr noundef nonnull align 4 dereferenceable(52) %i.dh)
@@ -367,13 +367,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit201: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %37) #22
   br label %.body
 
-bb.cx:                                            ; preds = %bb.cm, %bb.ca, %bb.bu, %bb.bg
-  %.199 = phi i1 [ %.098285, %bb.bg ], [ true, %bb.ca ], [ true, %bb.bu ], [ true, %bb.cm ] ; 6 uses
+bb.cx:                                            ; preds = %bb.cm, %bb.bu, %bb.bg
+  %.199 = phi i1 [ %.098285, %bb.bg ], [ true, %bb.cm ], [ true, %bb.bu ] ; 3 uses
   %i.hl = icmp ne i64 %indvars.iv, 0
   %or.cond293 = and i1 %.199, %i.hl
   br i1 %or.cond293, label %.lr.ph, label %.loopexit
 
-.lr.ph:                                           ; preds = %bb.cx
+.lr.ph:                                           ; preds = %bb.ca, %bb.cx
+  %.199405 = phi i1 [ %.199, %bb.cx ], [ true, %bb.ca ] ; 4 uses
   %i.hm = load ptr, ptr %i.bf, align 8, !tbaa !134 ; 4 uses
   %i.hn = load ptr, ptr %i.br, align 8            ; 2 uses
   %i.ho = load ptr, ptr %i.db, align 8            ; 2 uses
@@ -527,7 +528,7 @@ bb.dh:                                            ; preds = %bb.dg
   br i1 %i.jv, label %.lr.ph.split, label %.loopexit, !llvm.loop !202
 
 .loopexit:                                        ; preds = %bb.dg, %bb.dh, %bb.cz, %bb.da, %bb.cc, %bb.cx
-  %.199404 = phi i1 [ true, %bb.cc ], [ %.199, %bb.cz ], [ %.199, %bb.cx ], [ %.199, %bb.da ], [ %.199, %bb.dh ], [ %.199, %bb.dg ]
+  %.199404 = phi i1 [ true, %bb.cc ], [ %.199405, %bb.cz ], [ %.199, %bb.cx ], [ %.199405, %bb.da ], [ %.199405, %bb.dh ], [ %.199405, %bb.dg ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.bk
   br i1 %exitcond.not, label %._crit_edge, label %bb.aj, !llvm.loop !203

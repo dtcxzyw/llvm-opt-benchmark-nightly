@@ -205,7 +205,7 @@ bb.dy:                                            ; preds = %_ZN3gmx27TabulatedN
   %.0101 = phi i32 [ %i.azl, %.preheader1 ], [ %i.azj, %bb.dy ]
   %i.azl = add nsw i32 %.0101, %.fr18             ; 3 uses
   %i.azm = icmp slt i32 %i.azl, 0
-  br i1 %i.azm, label %.preheader1, label %.loopexit2, !llvm.loop !319
+  br i1 %i.azm, label %.preheader1, label %bb.ea, !llvm.loop !319
 
 bb.dz:                                            ; preds = %bb.dy
   %.not242 = icmp sgt i32 %.fr18, %i.azj
@@ -217,17 +217,18 @@ bb.dz:                                            ; preds = %bb.dy
   %.not114 = icmp slt i32 %i.azn, %.fr18
   br i1 %.not114, label %.loopexit2, label %.preheader3243, !llvm.loop !320
 
-.loopexit2:                                       ; preds = %.preheader3243, %.preheader1, %bb.dz, %_ZN3gmx27TabulatedNormalDistributionIfLj14EEclINS_16ThreeFry2x64FastILj64EEEEEfRT_.exit121
-  %.2 = phi i32 [ %i.azj, %_ZN3gmx27TabulatedNormalDistributionIfLj14EEclINS_16ThreeFry2x64FastILj64EEEEEfRT_.exit121 ], [ %i.azl, %.preheader1 ], [ %i.azj, %bb.dz ], [ %i.azn, %.preheader3243 ] ; 3 uses
+.loopexit2:                                       ; preds = %.preheader3243, %bb.dz, %_ZN3gmx27TabulatedNormalDistributionIfLj14EEclINS_16ThreeFry2x64FastILj64EEEEEfRT_.exit121
+  %.2 = phi i32 [ %i.azj, %_ZN3gmx27TabulatedNormalDistributionIfLj14EEclINS_16ThreeFry2x64FastILj64EEEEEfRT_.exit121 ], [ %i.azj, %bb.dz ], [ %i.azn, %.preheader3243 ] ; 3 uses
   %i.azo = icmp sgt i32 %.2, -1
   %i.azp = icmp slt i32 %.2, %.fr18
   %or.cond116 = and i1 %i.azo, %i.azp
   br i1 %or.cond116, label %bb.ea, label %bb.eb
 
-bb.ea:                                            ; preds = %.loopexit2
+bb.ea:                                            ; preds = %.preheader1, %.loopexit2
+  %.23 = phi i32 [ %.2, %.loopexit2 ], [ %i.azl, %.preheader1 ]
   %i.azq = load ptr, ptr %i.ano, align 8, !tbaa !89
   %i.azr = load ptr, ptr %i.azq, align 8, !tbaa !90
-  %i.azs = zext nneg i32 %.2 to i64
+  %i.azs = zext nneg i32 %.23 to i64
   %i.azt = getelementptr inbounds nuw [8 x i8], ptr %i.azr, i64 %i.azs ; 2 uses
   %i.azu = load double, ptr %i.azt, align 8, !tbaa !91
   %i.azv = fadd double %i.azu, 1.000000e+00
@@ -630,7 +631,7 @@ bb.cb:                                            ; preds = %bb.ca
   %.0282 = phi i32 [ %i.qq, %.preheader ], [ %i.qm, %bb.cb ]
   %i.qq = add nsw i32 %.0282, %.0285              ; 3 uses
   %i.qr = icmp slt i32 %i.qq, 0
-  br i1 %i.qr, label %.preheader, label %.loopexit, !llvm.loop !505
+  br i1 %i.qr, label %.preheader, label %bb.cd, !llvm.loop !505
 
 bb.cc:                                            ; preds = %bb.cb
   %.not310 = icmp sgt i32 %.0285, %i.qm
@@ -642,8 +643,8 @@ bb.cc:                                            ; preds = %bb.cb
   %.not311 = icmp slt i32 %i.qs, %.0285
   br i1 %.not311, label %.loopexit, label %.preheader14, !llvm.loop !506
 
-.loopexit:                                        ; preds = %.preheader14, %.preheader, %bb.cc, %bb.ca
-  %.2284 = phi i32 [ %i.qm, %bb.ca ], [ %i.qq, %.preheader ], [ %i.qm, %bb.cc ], [ %i.qs, %.preheader14 ] ; 3 uses
+.loopexit:                                        ; preds = %.preheader14, %bb.cc, %bb.ca
+  %.2284 = phi i32 [ %i.qm, %bb.ca ], [ %i.qm, %bb.cc ], [ %i.qs, %.preheader14 ] ; 3 uses
   %i.qt = icmp sgt i32 %.2284, -1
   %i.qu = icmp slt i32 %.2284, %.0285
   %or.cond321 = select i1 %i.qt, i1 %i.qu, i1 false
@@ -653,12 +654,13 @@ bb.cc:                                            ; preds = %bb.cb
   %.pre160 = sext i32 %i.nv to i64
   br label %bb.ce
 
-bb.cd:                                            ; preds = %.loopexit
+bb.cd:                                            ; preds = %.preheader, %.loopexit
+  %.228416 = phi i32 [ %.2284, %.loopexit ], [ %i.qq, %.preheader ]
   %i.qv = load ptr, ptr %i.ji, align 8, !tbaa !89
   %i.qw = sext i32 %i.nv to i64                   ; 3 uses
   %i.qx = getelementptr inbounds [8 x i8], ptr %i.qv, i64 %i.qw
   %i.qy = load ptr, ptr %i.qx, align 8, !tbaa !90
-  %i.qz = zext nneg i32 %.2284 to i64
+  %i.qz = zext nneg i32 %.228416 to i64
   %i.ra = getelementptr inbounds nuw [8 x i8], ptr %i.qy, i64 %i.qz ; 2 uses
   %i.rb = load double, ptr %i.ra, align 8, !tbaa !91
   %i.rc = fadd double %i.rb, 1.000000e+00

@@ -202,7 +202,7 @@ bb.q:                                             ; preds = %bb.p
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bh, i64 20
   %i.bn = load i32, ptr %i.bm, align 4, !tbaa !35 ; 15 uses
   %i.bo = load i8, ptr %i.bl, align 1, !tbaa !37
-  switch i8 %i.bo, label %bb.au [
+  switch i8 %i.bo, label %bb.av [
     i8 99, label %bb.r
     i8 100, label %bb.y
     i8 108, label %bb.ad
@@ -244,7 +244,7 @@ bb.v:                                             ; preds = %bb.u
 bb.w:                                             ; preds = %bb.t
   %i.ca = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(11) @.str.27) #6
   %i.cb = icmp eq i32 %i.ca, 0
-  br i1 %i.cb, label %bb.x, label %bb.au
+  br i1 %i.cb, label %bb.x, label %bb.av
 
 bb.x:                                             ; preds = %bb.w
   %i.cc = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.27, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.ax) #5
@@ -271,7 +271,7 @@ bb.z:                                             ; preds = %bb.y
 bb.aa:                                            ; preds = %bb.y
   %i.ck = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(14) @.str.9) #6
   %i.cl = icmp eq i32 %i.ck, 0
-  br i1 %i.cl, label %bb.ab, label %bb.au
+  br i1 %i.cl, label %bb.ab, label %bb.av
 
 bb.ab:                                            ; preds = %bb.aa
   %i.cm = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.9, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.at) #5 ; 2 uses
@@ -289,7 +289,7 @@ bb.ac:                                            ; preds = %bb.ab
 bb.ad:                                            ; preds = %bb.q
   %i.cr = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(10) @.str.10) #6
   %i.cs = icmp eq i32 %i.cr, 0
-  br i1 %i.cs, label %bb.ae, label %bb.au
+  br i1 %i.cs, label %bb.ae, label %bb.av
 
 bb.ae:                                            ; preds = %bb.ad
   %i.ct = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.10, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.ar) #5 ; 2 uses
@@ -308,7 +308,7 @@ bb.af:                                            ; preds = %bb.ae
 bb.ag:                                            ; preds = %bb.q
   %i.cz = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(5) @.str.20) #6
   %i.da = icmp eq i32 %i.cz, 0
-  br i1 %i.da, label %bb.ah, label %bb.au
+  br i1 %i.da, label %bb.ah, label %bb.av
 
 bb.ah:                                            ; preds = %bb.ag
   %i.db = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.20, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.aq) #5
@@ -317,7 +317,7 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %bb.q
   %i.dc = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(17) @.str.12) #6
   %i.dd = icmp eq i32 %i.dc, 0
-  br i1 %i.dd, label %bb.aj, label %bb.au
+  br i1 %i.dd, label %bb.aj, label %bb.av
 
 bb.aj:                                            ; preds = %bb.ai
   %i.de = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.12, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.ap) #5
@@ -335,7 +335,7 @@ bb.al:                                            ; preds = %bb.ak
 bb.am:                                            ; preds = %bb.ak
   %i.di = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(18) @.str.14) #6
   %i.dj = icmp eq i32 %i.di, 0
-  br i1 %i.dj, label %bb.an, label %bb.au
+  br i1 %i.dj, label %bb.an, label %bb.av
 
 bb.an:                                            ; preds = %bb.am
   %i.dk = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.14, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.an) #5
@@ -353,7 +353,7 @@ bb.ap:                                            ; preds = %bb.ao
 bb.aq:                                            ; preds = %bb.ao
   %i.do = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(5) @.str.90) #6
   %i.dp = icmp eq i32 %i.do, 0
-  br i1 %i.dp, label %bb.ar, label %bb.au
+  br i1 %i.dp, label %bb.ar, label %bb.av
 
 bb.ar:                                            ; preds = %bb.aq
   %i.dq = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.90, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.al) #5
@@ -362,7 +362,7 @@ bb.ar:                                            ; preds = %bb.aq
 bb.as:                                            ; preds = %bb.q
   %i.dr = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bl, ptr noundef nonnull dereferenceable(8) @.str.26) #6
   %i.ds = icmp eq i32 %i.dr, 0
-  br i1 %i.ds, label %bb.at, label %bb.au
+  br i1 %i.ds, label %bb.at, label %bb.av
 
 bb.at:                                            ; preds = %bb.as
   %i.dt = call i32 @exr_attr_list_add_static_name(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull @.str.26, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.ak) #5
@@ -376,26 +376,28 @@ bb.at:                                            ; preds = %bb.as
   store ptr %.sink, ptr %i.a, align 8, !tbaa !32
   br label %bb.au
 
-bb.au:                                            ; preds = %.sink.split, %bb.z, %bb.q, %bb.as, %bb.aq, %bb.am, %bb.ai, %bb.ag, %bb.ad, %bb.ae, %bb.ab, %bb.aa, %bb.w, %bb.u
-  %.265 = phi i32 [ %.06374, %bb.q ], [ %.06374, %bb.ai ], [ %.06374, %bb.u ], [ %.06374, %bb.aq ], [ %.06374, %bb.w ], [ %.06374, %bb.as ], [ %.06374, %bb.ab ], [ %.06374, %bb.aa ], [ %.06374, %bb.ae ], [ %.06374, %bb.ad ], [ 1, %bb.z ], [ %.06374, %bb.ag ], [ %.06374, %bb.am ], [ %.265.ph, %.sink.split ] ; 2 uses
-  %4 = phi ptr [ null, %bb.q ], [ null, %bb.ai ], [ %i.bv, %bb.u ], [ null, %bb.aq ], [ null, %bb.w ], [ null, %bb.as ], [ %i.cn, %bb.ab ], [ null, %bb.aa ], [ %i.cu, %bb.ae ], [ null, %bb.ad ], [ %i.cg, %bb.z ], [ null, %bb.ag ], [ null, %bb.am ], [ %.sink, %.sink.split ]
-  %.059 = phi i32 [ 33, %bb.q ], [ 33, %bb.ai ], [ %i.bu, %bb.u ], [ 33, %bb.aq ], [ 33, %bb.w ], [ 33, %bb.as ], [ %i.cm, %bb.ab ], [ 33, %bb.aa ], [ %i.ct, %bb.ae ], [ 33, %bb.ad ], [ %i.cf, %bb.z ], [ 33, %bb.ag ], [ 33, %bb.am ], [ %.059.ph, %.sink.split ] ; 2 uses
+bb.au:                                            ; preds = %.sink.split, %bb.z, %bb.ae, %bb.ab, %bb.u
+  %.265 = phi i32 [ %.06374, %bb.ab ], [ %.06374, %bb.u ], [ %.06374, %bb.ae ], [ 1, %bb.z ], [ %.265.ph, %.sink.split ] ; 2 uses
+  %4 = phi ptr [ %i.cn, %bb.ab ], [ %i.bv, %bb.u ], [ %i.cu, %bb.ae ], [ %i.cg, %bb.z ], [ %.sink, %.sink.split ]
+  %.059 = phi i32 [ %i.cm, %bb.ab ], [ %i.bu, %bb.u ], [ %i.ct, %bb.ae ], [ %i.cf, %bb.z ], [ %.059.ph, %.sink.split ] ; 2 uses
   %i.du = icmp ne i32 %.059, 33
   %i.dv = icmp ne ptr %4, null
   %or.cond = select i1 %i.du, i1 true, i1 %i.dv
   br i1 %or.cond, label %bb.aw, label %bb.av
 
-bb.av:                                            ; preds = %bb.au
+bb.av:                                            ; preds = %bb.am, %bb.ai, %bb.ag, %bb.ad, %bb.as, %bb.aa, %bb.w, %bb.aq, %bb.q, %bb.au
+  %.3 = phi i32 [ %.06374, %bb.q ], [ %.265, %bb.au ], [ %.06374, %bb.w ], [ %.06374, %bb.aa ], [ %.06374, %bb.ad ], [ %.06374, %bb.ag ], [ %.06374, %bb.ai ], [ %.06374, %bb.am ], [ %.06374, %bb.aq ], [ %.06374, %bb.as ]
   %i.dw = call i32 @exr_attr_list_add(ptr noundef nonnull %0, ptr noundef nonnull %i.aj, ptr noundef nonnull %i.bl, i32 noundef %i.bn, i32 noundef 0, ptr noundef null, ptr noundef nonnull %i.a) #5
   br label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av, %bb.au
-  %.160 = phi i32 [ %.059, %bb.au ], [ %i.dw, %bb.av ] ; 2 uses
+  %.4 = phi i32 [ %.3, %bb.av ], [ %.265, %bb.au ] ; 2 uses
+  %.160 = phi i32 [ %i.dw, %bb.av ], [ %.059, %bb.au ] ; 2 uses
   %.not61 = icmp eq i32 %.160, 0
   br i1 %.not61, label %.thread161, label %copy_attr.exit
 
 .thread161:                                       ; preds = %.thread70, %bb.v, %bb.ac, %bb.af, %bb.aw
-  %.3.a = phi i32 [ %.265, %bb.aw ], [ %.06374, %bb.v ], [ %.06374, %bb.ac ], [ %.06374, %bb.af ], [ 1, %.thread70 ] ; 25 uses
+  %.3.a = phi i32 [ %.4, %bb.aw ], [ %.06374, %bb.v ], [ %.06374, %bb.ac ], [ %.06374, %bb.af ], [ 1, %.thread70 ] ; 25 uses
   switch i32 %i.bn, label %bb.cb [
     i32 1, label %bb.ax
     i32 2, label %bb.ay
@@ -724,7 +726,7 @@ bb.cd:                                            ; preds = %bb.cc
   br label %copy_attr.exit
 
 copy_attr.exit:                                   ; preds = %bb.aw, %bb.cd, %bb.cc, %bb.ax, %bb.ay, %bb.bb, %bb.bc, %bb.bd, %bb.be, %bb.bf, %bb.bh, %bb.bi, %bb.bj, %bb.bk, %bb.bl, %bb.bm, %bb.bn, %bb.bp, %bb.bs, %bb.bt, %bb.bu, %bb.bv, %bb.bw, %bb.bx, %bb.by, %bb.bz
-  %.4.a = phi i32 [ %.3.a, %bb.cc ], [ %.3.a, %bb.cd ], [ %.3.a, %bb.ax ], [ %.3.a, %bb.ay ], [ %.3.a, %bb.bb ], [ %.3.a, %bb.bc ], [ %.3.a, %bb.bd ], [ %.3.a, %bb.be ], [ %.3.a, %bb.bf ], [ %.3.a, %bb.bh ], [ %.3.a, %bb.bi ], [ %.3.a, %bb.bj ], [ %.3.a, %bb.bk ], [ %.3.a, %bb.bl ], [ %.3.a, %bb.bm ], [ %.3.a, %bb.bn ], [ %.3.a, %bb.bp ], [ %.3.a, %bb.bs ], [ %.3.a, %bb.bt ], [ %.3.a, %bb.bu ], [ %.3.a, %bb.bv ], [ %.3.a, %bb.bw ], [ %.3.a, %bb.bx ], [ %.3.a, %bb.by ], [ %.3.a, %bb.bz ], [ %.265, %bb.aw ]
+  %.4.a = phi i32 [ %.3.a, %bb.cc ], [ %.3.a, %bb.cd ], [ %.3.a, %bb.ax ], [ %.3.a, %bb.ay ], [ %.3.a, %bb.bb ], [ %.3.a, %bb.bc ], [ %.3.a, %bb.bd ], [ %.3.a, %bb.be ], [ %.3.a, %bb.bf ], [ %.3.a, %bb.bh ], [ %.3.a, %bb.bi ], [ %.3.a, %bb.bj ], [ %.3.a, %bb.bk ], [ %.3.a, %bb.bl ], [ %.3.a, %bb.bm ], [ %.3.a, %bb.bn ], [ %.3.a, %bb.bp ], [ %.3.a, %bb.bs ], [ %.3.a, %bb.bt ], [ %.3.a, %bb.bu ], [ %.3.a, %bb.bv ], [ %.3.a, %bb.bw ], [ %.3.a, %bb.bx ], [ %.3.a, %bb.by ], [ %.3.a, %bb.bz ], [ %.4, %bb.aw ]
   %.0151 = phi i32 [ 0, %bb.cc ], [ %.262, %bb.cd ], [ 0, %bb.ax ], [ 0, %bb.ay ], [ 0, %bb.bb ], [ 0, %bb.bc ], [ 0, %bb.bd ], [ 0, %bb.be ], [ 0, %bb.bf ], [ 0, %bb.bh ], [ 0, %bb.bi ], [ 0, %bb.bj ], [ 0, %bb.bk ], [ 0, %bb.bl ], [ 0, %bb.bm ], [ 0, %bb.bn ], [ 0, %bb.bp ], [ 0, %bb.bs ], [ 0, %bb.bt ], [ 0, %bb.bu ], [ 0, %bb.bv ], [ 0, %bb.bw ], [ 0, %bb.bx ], [ 0, %bb.by ], [ 0, %bb.bz ], [ %.160, %bb.aw ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   br label %bb.ce

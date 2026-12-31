@@ -202,7 +202,7 @@ _ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cas
   %spec.select2416 = select i1 %i.pp, ptr %i.pn, ptr null
   %i.pq = icmp ne ptr %i.pg, null
   %or.cond = and i1 %i.pq, %i.pp
-  br i1 %or.cond, label %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426, label %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread
+  br i1 %or.cond, label %bb.n, label %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread
 
 _ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread: ; preds = %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2414, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417
   %i.pr = phi ptr [ %spec.select2416, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417 ], [ null, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2414 ], [ null, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit ] ; 4 uses
@@ -255,19 +255,21 @@ bb.m:                                             ; preds = %_ZN4llvh16dyn_cast_
   %spec.select2425 = select i1 %i.qm, ptr %i.qk, ptr null
   br label %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426
 
-_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426: ; preds = %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread, %bb.j, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2419, %bb.m, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser9JSONArrayENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417
-  %.11613 = phi ptr [ %i.pn, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417 ], [ %spec.select2425, %bb.m ], [ %i.pr, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser9JSONArrayENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit ], [ %i.pr, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2419 ], [ %i.pr, %bb.j ], [ %i.pr, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread ] ; 2 uses
-  %.1 = phi ptr [ %i.pg, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417 ], [ %i.qi, %bb.m ], [ %i.pg, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser9JSONArrayENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit ], [ %i.pg, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2419 ], [ %i.pg, %bb.j ], [ %i.pg, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread ] ; 2 uses
+_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426: ; preds = %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread, %bb.j, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2419, %bb.m, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser9JSONArrayENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit
+  %.11613 = phi ptr [ %spec.select2425, %bb.m ], [ %i.pr, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser9JSONArrayENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit ], [ %i.pr, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2419 ], [ %i.pr, %bb.j ], [ %i.pr, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread ] ; 2 uses
+  %.1 = phi ptr [ %i.qi, %bb.m ], [ %i.pg, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser9JSONArrayENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit ], [ %i.pg, %_ZNK6hermes6parser10JSONObject3getEN4llvh9StringRefE.exit2419 ], [ %i.pg, %bb.j ], [ %i.pg, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417.thread ] ; 2 uses
   %i.qn = icmp ne ptr %.1, null
   %i.qo = icmp ne ptr %.11613, null
   %or.cond3 = and i1 %i.qo, %i.qn
   br i1 %or.cond3, label %bb.n, label %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426.thread
 
-bb.n:                                             ; preds = %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426
-  %i.qp = getelementptr inbounds nuw i8, ptr %.1, i64 16
+bb.n:                                             ; preds = %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426
+  %.15948 = phi ptr [ %.1, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426 ], [ %i.pg, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417 ]
+  %.116135947 = phi ptr [ %.11613, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberEKNS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES9_.exit2426 ], [ %i.pn, %_ZN4llvh16dyn_cast_or_nullIN6hermes6parser10JSONNumberENS2_9JSONValueEEENS_10cast_rettyIT_PT0_E8ret_typeES8_.exit2417 ]
+  %i.qp = getelementptr inbounds nuw i8, ptr %.15948, i64 16
   %i.qq = load double, ptr %i.qp, align 8, !tbaa !1261
   %i.qr = fptosi double %i.qq to i32              ; 4 uses
-  %i.qs = getelementptr inbounds nuw i8, ptr %.11613, i64 16
+  %i.qs = getelementptr inbounds nuw i8, ptr %.116135947, i64 16
   %i.qt = load double, ptr %i.qs, align 8, !tbaa !1261
   %i.qu = fptosi double %i.qt to i32              ; 3 uses
   %i.qv = icmp sgt i32 %i.qr, -1

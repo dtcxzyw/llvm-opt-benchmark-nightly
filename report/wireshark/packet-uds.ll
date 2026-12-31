@@ -202,18 +202,23 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 define internal void @uds_sa_subfunction_format(ptr noundef %0, i32 noundef %1) #2 {
 bb.a:
   %i.a = trunc i32 %1 to i8                       ; 2 uses
-  %i.b = and i8 %i.a, 127                         ; 5 uses
+  %i.b = and i8 %i.a, 127                         ; 6 uses
   %i.c = icmp eq i8 %i.b, 0
-  br i1 %i.c, label %uds_sa_subfunction_to_string.exit, label %bb.b
+  br i1 %i.c, label %uds_sa_subfunction_to_string.exit, label %2
 
-bb.b:                                             ; preds = %bb.a
+2:                                                ; preds = %bb.a
+  %3 = add nsw i8 %i.b, -95
+  %switch = icmp ult i8 %3, 2
+  br i1 %switch, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %2
+  %.not11 = icmp eq i8 %i.b, 127
   %i.d = add nsw i8 %i.b, -67
   %or.cond.i.i = icmp ult i8 %i.d, 28
-  %2 = icmp eq i8 %i.b, 127
-  %or.cond5.i.i = or i1 %2, %or.cond.i.i
+  %or.cond5.i.i = or i1 %.not11, %or.cond.i.i
   br i1 %or.cond5.i.i, label %uds_sa_subfunction_to_string.exit, label %bb.c
 
-bb.c:                                             ; preds = %bb.b
+bb.c:                                             ; preds = %2, %bb.b
   switch i8 %i.b, label %bb.d [
     i8 95, label %uds_sa_subfunction_to_string.exit
     i8 96, label %uds_sa_subfunction_to_type.exit.thread9.i

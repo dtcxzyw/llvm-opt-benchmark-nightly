@@ -203,8 +203,8 @@ bb.a:
   %i.d = icmp sgt i64 %i.c, -1
   tail call void @llvm.assume(i1 %i.d)
   %i.e = tail call { i64, i64 } @_RINvNtNtCsf3Ta7LF998c_4core5slice5index5rangeINtNtNtB6_3ops5range5RangejEECshxhuDJfZv4T_6fontbe(i64 noundef %1, i64 noundef %2, i64 noundef %i.c, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %5) ; 2 uses
-  %i.f = extractvalue { i64, i64 } %i.e, 0        ; 7 uses
-  %i.g = extractvalue { i64, i64 } %i.e, 1        ; 7 uses
+  %i.f = extractvalue { i64, i64 } %i.e, 0        ; 8 uses
+  %i.g = extractvalue { i64, i64 } %i.e, 1        ; 8 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.i = load ptr, ptr %i.h, align 8, !nonnull !5, !noundef !5 ; 2 uses
   %i.j = icmp eq i64 %i.f, 0
@@ -258,10 +258,14 @@ bb.j:                                             ; preds = %bb.g
   %.not34 = icmp eq i64 %4, 0
   br i1 %.not34, label %bb.l, label %bb.o
 
+6:                                                ; preds = %bb.k
+  %.37.neg = sub nsw i64 %i.f, %i.g
+  br label %bb.o
+
 bb.k:                                             ; preds = %bb.g
-  %i.u = sub nuw nsw i64 %i.g, %i.f               ; 2 uses
+  %i.u = sub nuw nsw i64 %i.g, %i.f
   %i.v = icmp ugt i64 %4, %i.u
-  br i1 %i.v, label %bb.o, label %bb.l
+  br i1 %i.v, label %6, label %bb.l
 
 bb.l:                                             ; preds = %bb.j, %bb.k, %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -294,10 +298,10 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsgCecv3eZDcN_5alloc3vec6splice6S
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
 
-bb.o:                                             ; preds = %bb.k, %bb.j
-  %.sroa.427.0 = phi i64 [ 0, %bb.j ], [ %i.u, %bb.k ]
-  %6 = sub i64 %4, %.sroa.427.0
-  tail call void @_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VechE7reserveCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %6)
+bb.o:                                             ; preds = %bb.j, %6
+  %.sroa.427.0 = phi i64 [ %.37.neg, %6 ], [ 0, %bb.j ]
+  %7 = add i64 %.sroa.427.0, %4
+  tail call void @_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VechE7reserveCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %7)
   br label %bb.l
 }
 

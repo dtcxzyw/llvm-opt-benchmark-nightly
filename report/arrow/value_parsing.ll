@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %.not31.i = icmp ugt i64 %.pre.pre, 16777216
-  br i1 %.not31.i, label %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread, label %bb.e
+  br i1 %.not31.i, label %.thread183, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.o = uitofp nneg i64 %.pre.pre to float       ; 2 uses
@@ -243,7 +243,7 @@ bb.k:                                             ; preds = %bb.j
   %i.z = getelementptr inbounds nuw [8 x i8], ptr @_ZN14arrow_vendored10fast_float27binary_format_lookup_tablesIfvE12max_mantissaE, i64 %.pr.pre
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !94
   %.not30.i = icmp ugt i64 %.pre.pre, %i.aa
-  br i1 %.not30.i, label %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread, label %bb.l
+  br i1 %.not30.i, label %.thread183, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ab = icmp eq i64 %.pre.pre, 0
@@ -264,10 +264,14 @@ bb.n:                                             ; preds = %bb.l
   store float %spec.select.i, ptr %1, align 4, !tbaa !64
   br label %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit
 
-_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread: ; preds = %bb.a, %bb.j, %bb.k, %bb.d, %bb.b
-  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
+.thread183:                                       ; preds = %bb.d, %bb.k
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  br label %.noexc65
+
+_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread: ; preds = %bb.a, %bb.j, %bb.b
+  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.aj = icmp eq i64 %.pre.pre, 0
-  %i.ak = icmp slt i64 %.pr.pre, -64              ; 2 uses
+  %i.ak = icmp slt i64 %.pr.pre, -64              ; 4 uses
   %or.cond128 = select i1 %i.aj, i1 true, i1 %i.ak
   br i1 %or.cond128, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit60, label %bb.o
 
@@ -275,7 +279,9 @@ bb.o:                                             ; preds = %_ZN14arrow_vendored
   %i.al = icmp sgt i64 %.pr.pre, 38
   br i1 %i.al, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit60, label %.noexc65
 
-.noexc65:                                         ; preds = %bb.o
+.noexc65:                                         ; preds = %.thread183, %bb.o
+  %4 = phi ptr [ %3, %.thread183 ], [ %i.ai, %bb.o ] ; 3 uses
+  %5 = phi i1 [ false, %.thread183 ], [ %i.ak, %bb.o ] ; 3 uses
   %i.am = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.pre.pre, i1 true) ; 2 uses
   %i.an = trunc nuw nsw i64 %i.am to i32
   %i.ao = shl i64 %.pre.pre, %i.am                ; 2 uses
@@ -368,6 +374,8 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   br label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit60
 
 _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit60: ; preds = %bb.t, %bb.p, %bb.o, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread, %bb.q
+  %6 = phi i1 [ %5, %bb.p ], [ %i.ak, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread ], [ %i.ak, %bb.o ], [ %5, %bb.q ], [ %5, %bb.t ]
+  %7 = phi ptr [ %4, %bb.p ], [ %i.ai, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread ], [ %i.ai, %bb.o ], [ %4, %bb.q ], [ %4, %bb.t ]
   %.sroa.0103.2 = phi i64 [ 0, %bb.p ], [ 0, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread ], [ 0, %bb.o ], [ %i.bz, %bb.q ], [ %spec.select140, %bb.t ] ; 3 uses
   %.sroa.18108.1 = phi i32 [ 0, %bb.p ], [ 0, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIfEEbmlbRT_.exit.thread ], [ 255, %bb.o ], [ %i.cb, %bb.q ], [ %spec.select141, %bb.t ] ; 3 uses
   br i1 %i.f, label %bb.u, label %.thread
@@ -375,7 +383,7 @@ _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17ad
 bb.u:                                             ; preds = %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit60
   %i.cp = add i64 %.pre.pre, 1                    ; 3 uses
   %i.cq = icmp eq i64 %i.cp, 0
-  %or.cond133 = select i1 %i.cq, i1 true, i1 %i.ak
+  %or.cond133 = select i1 %i.cq, i1 true, i1 %6
   br i1 %or.cond133, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
@@ -597,7 +605,7 @@ _ZN14arrow_vendored10fast_float10digit_compIfcEENS0_17adjusted_mantissaERNS0_22p
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   %.fca.0.extract = extractvalue { i64, i32 } %.pn, 0
   %.fca.1.extract = extractvalue { i64, i32 } %.pn, 1
-  %.pre168 = load i64, ptr %i.ai, align 8, !tbaa !102
+  %.pre168 = load i64, ptr %7, align 8, !tbaa !102
   br label %.thread
 
 .thread:                                          ; preds = %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit60, %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit, %bb.ab, %_ZN14arrow_vendored10fast_float10digit_compIfcEENS0_17adjusted_mantissaERNS0_22parsed_number_string_tIT0_EES2_.exit
@@ -1000,7 +1008,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %.not31.i = icmp ugt i64 %.pre.pre, 9007199254740992
-  br i1 %.not31.i, label %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread, label %bb.e
+  br i1 %.not31.i, label %.thread174, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.o = uitofp nneg i64 %.pre.pre to double      ; 2 uses
@@ -1038,7 +1046,7 @@ bb.k:                                             ; preds = %bb.j
   %i.z = getelementptr inbounds nuw [8 x i8], ptr @_ZN14arrow_vendored10fast_float27binary_format_lookup_tablesIdvE12max_mantissaE, i64 %.pr.pre
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !94
   %.not30.i = icmp ugt i64 %.pre.pre, %i.aa
-  br i1 %.not30.i, label %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread, label %bb.l
+  br i1 %.not30.i, label %.thread174, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ab = icmp eq i64 %.pre.pre, 0
@@ -1059,10 +1067,14 @@ bb.n:                                             ; preds = %bb.l
   store double %spec.select.i, ptr %1, align 8, !tbaa !110
   br label %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit
 
-_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread: ; preds = %bb.a, %bb.j, %bb.k, %bb.d, %bb.b
-  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
+.thread174:                                       ; preds = %bb.d, %bb.k
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  br label %bb.p
+
+_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread: ; preds = %bb.a, %bb.j, %bb.b
+  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.aj = icmp eq i64 %.pre.pre, 0
-  %i.ak = icmp slt i64 %.pr.pre, -342             ; 2 uses
+  %i.ak = icmp slt i64 %.pr.pre, -342             ; 4 uses
   %or.cond118 = select i1 %i.aj, i1 true, i1 %i.ak
   br i1 %or.cond118, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit60, label %bb.o
 
@@ -1070,7 +1082,9 @@ bb.o:                                             ; preds = %_ZN14arrow_vendored
   %i.al = icmp sgt i64 %.pr.pre, 308
   br i1 %i.al, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit60, label %bb.p
 
-bb.p:                                             ; preds = %bb.o
+bb.p:                                             ; preds = %.thread174, %bb.o
+  %4 = phi ptr [ %3, %.thread174 ], [ %i.ai, %bb.o ] ; 3 uses
+  %5 = phi i1 [ false, %.thread174 ], [ %i.ak, %bb.o ] ; 3 uses
   %i.am = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.pre.pre, i1 true) ; 2 uses
   %i.an = trunc nuw nsw i64 %i.am to i32
   %i.ao = shl i64 %.pre.pre, %i.am                ; 2 uses
@@ -1163,6 +1177,8 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   br label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit60
 
 _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit60: ; preds = %bb.v, %bb.r, %bb.o, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread, %bb.s
+  %6 = phi i1 [ %5, %bb.r ], [ %i.ak, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread ], [ %i.ak, %bb.o ], [ %5, %bb.s ], [ %5, %bb.v ]
+  %7 = phi ptr [ %4, %bb.r ], [ %i.ai, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread ], [ %i.ai, %bb.o ], [ %4, %bb.s ], [ %4, %bb.v ]
   %.sroa.093.2 = phi i64 [ 0, %bb.r ], [ 0, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread ], [ 0, %bb.o ], [ %i.bz, %bb.s ], [ %spec.select130, %bb.v ] ; 3 uses
   %.sroa.1898.1 = phi i32 [ 0, %bb.r ], [ 0, %_ZN14arrow_vendored10fast_float22clinger_fast_path_implIdEEbmlbRT_.exit.thread ], [ 2047, %bb.o ], [ %i.cb, %bb.s ], [ %spec.select131, %bb.v ] ; 3 uses
   br i1 %i.f, label %bb.w, label %.thread
@@ -1170,7 +1186,7 @@ _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17ad
 bb.w:                                             ; preds = %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit60
   %i.cp = add i64 %.pre.pre, 1                    ; 3 uses
   %i.cq = icmp eq i64 %i.cp, 0
-  %or.cond123 = select i1 %i.cq, i1 true, i1 %i.ak
+  %or.cond123 = select i1 %i.cq, i1 true, i1 %6
   br i1 %or.cond123, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
@@ -1392,7 +1408,7 @@ _ZN14arrow_vendored10fast_float10digit_compIdcEENS0_17adjusted_mantissaERNS0_22p
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   %.fca.0.extract = extractvalue { i64, i32 } %.pn, 0
   %.fca.1.extract = extractvalue { i64, i32 } %.pn, 1
-  %.pre159 = load i64, ptr %i.ai, align 8, !tbaa !102
+  %.pre159 = load i64, ptr %7, align 8, !tbaa !102
   br label %.thread
 
 .thread:                                          ; preds = %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit60, %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit, %bb.ah, %_ZN14arrow_vendored10fast_float10digit_compIdcEENS0_17adjusted_mantissaERNS0_22parsed_number_string_tIT0_EES2_.exit

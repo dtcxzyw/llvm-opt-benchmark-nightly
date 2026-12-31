@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %bb.i
   %i.as = getelementptr inbounds nuw i8, ptr %.17999, i64 2
   %i.at = load i8, ptr %i.aq, align 1, !tbaa !20  ; 2 uses
   %.not91 = icmp eq i8 %i.at, 0
-  br i1 %.not91, label %2, label %bb.k
+  br i1 %.not91, label %bb.m, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.au = add i8 %i.at, -48                       ; 2 uses
@@ -212,27 +212,23 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   %i.av = mul nuw nsw i64 %i.ar, 10
   %i.aw = zext nneg i8 %i.au to i64
-  %i.ax = add nuw nsw i64 %i.av, %i.aw
+  %i.ax = add nuw nsw i64 %i.av, %i.aw            ; 2 uses
   %i.ay = load i8, ptr %i.as, align 1, !tbaa !20
   %i.az = icmp ne i8 %i.ay, 0
-  br label %2
-
-2:                                                ; preds = %bb.l, %bb.j
-  %.2 = phi i64 [ %i.ax, %bb.l ], [ %i.ar, %bb.j ] ; 2 uses
-  %.072 = phi i1 [ %i.az, %bb.l ], [ false, %bb.j ]
-  %3 = icmp samesign ugt i64 %.2, 74
-  %or.cond96 = select i1 %.072, i1 true, i1 %3
+  %2 = icmp samesign ugt i64 %i.ax, 74
+  %or.cond96 = select i1 %i.az, i1 true, i1 %2
   br i1 %or.cond96, label %.loopexit, label %bb.m
 
-bb.m:                                             ; preds = %2
+bb.m:                                             ; preds = %bb.j, %bb.l
+  %.2106 = phi i64 [ %i.ax, %bb.l ], [ %i.ar, %bb.j ]
   %i.ba = udiv i32 %1, 75
   %i.bb = zext nneg i32 %i.ba to i64
-  %i.bc = mul nuw nsw i64 %.2, %i.bb
+  %i.bc = mul nuw nsw i64 %.2106, %i.bb
   %i.bd = add nsw i64 %i.bc, %i.am
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.lr.ph, %bb.m, %2, %bb.k, %bb.i, %bb.g, %bb.h, %bb.e, %._crit_edge, %bb.b, %bb.a, %.thread
-  %.277 = phi i64 [ -1, %bb.a ], [ -1, %bb.b ], [ -1, %._crit_edge ], [ -1, %.thread ], [ -1, %bb.e ], [ -1, %bb.g ], [ -1, %bb.k ], [ -1, %2 ], [ -1, %bb.h ], [ %i.bd, %bb.m ], [ -1, %bb.i ], [ -1, %.lr.ph ]
+.loopexit:                                        ; preds = %.lr.ph, %bb.m, %bb.l, %bb.k, %bb.i, %bb.g, %bb.h, %bb.e, %._crit_edge, %bb.b, %bb.a, %.thread
+  %.277 = phi i64 [ -1, %bb.a ], [ -1, %bb.b ], [ -1, %._crit_edge ], [ -1, %.thread ], [ -1, %bb.e ], [ -1, %bb.g ], [ -1, %bb.k ], [ -1, %bb.l ], [ -1, %bb.h ], [ %i.bd, %bb.m ], [ -1, %bb.i ], [ -1, %.lr.ph ]
   ret i64 %.277
 }
 

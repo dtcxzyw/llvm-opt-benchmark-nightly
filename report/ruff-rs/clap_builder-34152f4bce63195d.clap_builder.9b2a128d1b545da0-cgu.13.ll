@@ -202,9 +202,9 @@ bb.c:                                             ; preds = %bb.a
   br i1 %or.cond, label %.thread, label %bb.ap
 
 .thread:                                          ; preds = %bb.ax, %bb.as, %bb.ay, %bb.c
-  %.pre143.i = phi i32 [ -1, %bb.c ], [ -1, %bb.ay ], [ -1, %bb.as ], [ %i.aa, %bb.ax ] ; 4 uses
-  %.pre141.i = phi i64 [ 2, %bb.c ], [ 2, %bb.ay ], [ 2, %bb.as ], [ %i.y, %bb.ax ] ; 4 uses
-  %.sroa.037.0.i = phi i64 [ 1, %bb.c ], [ 0, %bb.ay ], [ %.sroa.3.0.copyload, %bb.as ], [ %.sroa.3.0.copyload, %bb.ax ]
+  %.pre143.i = phi i32 [ -1, %bb.c ], [ -1, %bb.ay ], [ -1, %bb.as ], [ %i.aa, %bb.ax ] ; 2 uses
+  %.pre141.i = phi i64 [ 2, %bb.c ], [ 2, %bb.ay ], [ 2, %bb.as ], [ %i.y, %bb.ax ] ; 2 uses
+  %.sroa.037.0.i = phi i64 [ 1, %bb.c ], [ 0, %bb.ay ], [ %.sroa.3.0.copyload, %bb.as ], [ %.sroa.3.0.copyload, %bb.ax ] ; 2 uses
   %.sroa.035.0.i = phi i64 [ 1, %bb.c ], [ %.sroa.2.0.copyload, %bb.ay ], [ %.sroa.2.0.copyload, %bb.as ], [ %.sroa.2.0.copyload, %bb.ax ] ; 2 uses
   %.sroa.06.0 = phi i1 [ false, %bb.c ], [ false, %bb.ay ], [ false, %bb.as ], [ %.sroa.06.2, %bb.ax ]
   %.not111 = icmp eq i8 %3, 2
@@ -368,7 +368,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCs
   br label %bb.s
 
 bb.s:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrEEB1d_.exit.i, %bb.k
-  %i.bh = phi ptr [ %.phi.trans.insert.i, %bb.k ], [ %i.bd, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrEEB1d_.exit.i ]
+  %i.bh = phi ptr [ %.phi.trans.insert.i, %bb.k ], [ %i.bd, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrEEB1d_.exit.i ] ; 2 uses
   %i.bi = phi i64 [ %.pre.i, %bb.k ], [ %.pre135.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrEEB1d_.exit.i ] ; 4 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %i.bk = load ptr, ptr %i.bj, align 8, !noalias !260, !nonnull !6, !noundef !6 ; 3 uses
@@ -440,7 +440,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !260
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !260
   %i.bx = icmp eq i64 %i.bi, 1
-  br i1 %i.bx, label %._crit_edge.i, label %.lr.ph.split.i
+  br i1 %i.bx, label %._crit_edge.thread.i, label %.lr.ph.split.i
 
 .lr.ph.split.us.preheader.i:                      ; preds = %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !260
@@ -573,26 +573,32 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
   invoke void @_RNvNvNtCscdodAO9FK5_5alloc3fmt6format12format_inner(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, ptr noundef nonnull @6, ptr noundef nonnull %i.c)
           to label %bb.al unwind label %.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !261
 
-._crit_edge.i:                                    ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.i, %bb.s, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.peel.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.peel.i
-  %4 = phi i32 [ %.pre143.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.i ], [ %.pre143.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.peel.i ], [ -1, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.peel.i ], [ %.pre143.i, %bb.s ], [ -1, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.i ]
-  %5 = phi i64 [ %.pre141.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.i ], [ %.pre141.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.peel.i ], [ 2, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.peel.i ], [ %.pre141.i, %bb.s ], [ 2, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.i ]
+._crit_edge.thread.i:                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.peel.i
+  %4 = load i64, ptr %i.bh, align 8, !noalias !260, !noundef !6 ; 2 uses
+  %5 = icmp ult i64 %4, 384307168202282326
+  call void @llvm.assume(i1 %5)
+  %6 = icmp ult i64 %4, %.sroa.037.0.i
+  br label %bb.ae
+
+._crit_edge.i:                                    ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.i, %bb.s, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.us.peel.i
   %i.cv = load i64, ptr %i.bh, align 8, !noalias !260, !noundef !6 ; 2 uses
   %i.cw = icmp ult i64 %i.cv, 384307168202282326
   call void @llvm.assume(i1 %i.cw)
   %i.cx = icmp ult i64 %i.cv, %.sroa.037.0.i      ; 2 uses
-  %.not43.i = icmp eq i64 %5, 2
-  %.not44.i = icmp eq i32 %4, -1
+  %.not43.i = icmp eq i64 %.pre141.i, 2
+  %.not44.i = icmp eq i32 %.pre143.i, -1
   %or.cond.i = select i1 %.not43.i, i1 %.not44.i, i1 false
   br i1 %or.cond.i, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %._crit_edge.i
   br i1 %i.cx, label %bb.af, label %bb.ag
 
-bb.ae:                                            ; preds = %._crit_edge.i
+bb.ae:                                            ; preds = %._crit_edge.i, %._crit_edge.thread.i
+  %7 = phi i1 [ %6, %._crit_edge.thread.i ], [ %i.cx, %._crit_edge.i ]
   %i.cy = getelementptr inbounds nuw i8, ptr %1, i64 668
   %i.cz = load i8, ptr %i.cy, align 4, !range !19, !alias.scope !259, !noundef !6
   %i.da = icmp eq i8 %i.cz, 1
-  %brmerge.i = select i1 %i.da, i1 true, i1 %i.cx
+  %brmerge.i = select i1 %i.da, i1 true, i1 %7
   br i1 %brmerge.i, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad
@@ -700,7 +706,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !260
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !260
   %i.dw = icmp eq ptr %i.cu, %i.bl
-  br i1 %i.dw, label %._crit_edge.i, label %.lr.ph.split.i, !llvm.loop !257
+  br i1 %i.dw, label %._crit_edge.thread.i, label %.lr.ph.split.i, !llvm.loop !257
 
 .thread.i:                                        ; preds = %.body73.i, %bb.i, %.thread89.i
   %.pn.pn84.i = phi { ptr, i32 } [ %lpad.thr_comm.i, %.thread89.i ], [ %i.aw, %bb.i ], [ %.pn.i, %.body73.i ]

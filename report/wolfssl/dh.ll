@@ -202,7 +202,7 @@ bb.a:
 define internal fastcc i32 @_DhSetKey(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, ptr noundef %5, i32 noundef %6, i32 noundef %7, ptr noundef %8) unnamed_addr #1 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
-  %i.b = icmp ne ptr %0, null                     ; 3 uses
+  %i.b = icmp ne ptr %0, null                     ; 2 uses
   %i.c = icmp ne ptr %1, null
   %i.d = icmp ne ptr %3, null
   %i.e = and i1 %i.c, %i.d
@@ -300,12 +300,12 @@ bb.l:                                             ; preds = %bb.j, %bb.k, %bb.h
   %i.ac = icmp eq i32 %i.ab, 0
   %or.cond11 = select i1 %i.aa, i1 %i.ac, i1 false
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
-  br i1 %or.cond11, label %.thread158, label %bb.m
+  br i1 %or.cond11, label %bb.s, label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %.thread129
   %.4 = phi i32 [ %.2, %.thread129 ], [ %.3, %bb.l ] ; 2 uses
   %i.ad = icmp eq i32 %.4, 0
-  br i1 %i.ad, label %bb.n, label %.thread158
+  br i1 %i.ad, label %bb.n, label %bb.s
 
 bb.n:                                             ; preds = %bb.m
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 1040 ; 3 uses
@@ -317,6 +317,7 @@ bb.o:                                             ; preds = %bb.n
   %i.ag = call i32 @sp_read_unsigned_bin(ptr noundef nonnull %i.ae, ptr noundef %.184117, i32 noundef %.182119) #12
   %.not99 = icmp eq i32 %i.ag, 0                  ; 3 uses
   %.107 = select i1 %.not99, i32 0, i32 -158
+  %.108 = select i1 %.not99, ptr %i.ae, ptr null  ; 2 uses
   %i.ah = icmp ne ptr %.180121, null              ; 2 uses
   %or.cond13 = select i1 %.not99, i1 %i.ah, i1 false
   br i1 %or.cond13, label %bb.p, label %bb.q
@@ -338,32 +339,32 @@ bb.r:                                             ; preds = %bb.q
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 2080
   %i.am = call i32 @sp_read_unsigned_bin(ptr noundef nonnull %i.al, ptr noundef nonnull %.180121, i32 noundef %.178123) #12
   %.not101 = icmp eq i32 %i.am, 0
-  br i1 %.not101, label %.thread153.a, label %bb.s
+  br i1 %.not101, label %.thread153.a, label %.thread158
 
 .thread153.a:                                     ; preds = %bb.r
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 3128
   store i32 %7, ptr %i.an, align 8, !tbaa !13
   br label %bb.v
 
-bb.s:                                             ; preds = %bb.r, %bb.q
-  %.8 = phi i32 [ %.7, %bb.q ], [ -110, %bb.r ]   ; 4 uses
+bb.s:                                             ; preds = %bb.l, %bb.m, %bb.q
+  %.0147152 = phi ptr [ %.108, %bb.q ], [ null, %bb.m ], [ null, %bb.l ]
+  %.8 = phi i32 [ %.7, %bb.q ], [ %.4, %bb.m ], [ -243, %bb.l ] ; 3 uses
   %i.ao = icmp ne i32 %.8, 0
   %or.cond17 = and i1 %i.b, %i.ao
-  br i1 %or.cond17, label %9, label %bb.v
+  br i1 %or.cond17, label %.thread158, label %bb.v
 
-.thread158:                                       ; preds = %bb.l, %bb.m
-  %.5.ph = phi i32 [ %.4, %bb.m ], [ -243, %bb.l ] ; 2 uses
-  br i1 %i.b, label %.thread164, label %bb.v
+.thread158:                                       ; preds = %bb.r, %bb.s
+  %.5.ph = phi i32 [ %.8, %bb.s ], [ -110, %bb.r ] ; 2 uses
+  %.0147152157 = phi ptr [ %.0147152, %bb.s ], [ %.108, %bb.r ] ; 2 uses
+  %.not102 = icmp eq ptr %.0147152157, null
+  br i1 %.not102, label %.thread164, label %bb.t
 
-9:                                                ; preds = %bb.s
-  br i1 %.not99, label %bb.t, label %.thread164
-
-bb.t:                                             ; preds = %9
-  call void @sp_clear(ptr noundef nonnull %i.ae) #12
+bb.t:                                             ; preds = %.thread158
+  call void @sp_clear(ptr noundef nonnull %.0147152157) #12
   br label %.thread164
 
-.thread164:                                       ; preds = %bb.n, %.thread158, %bb.t, %9
-  %.8163168 = phi i32 [ %.8, %9 ], [ %.8, %bb.t ], [ %.5.ph, %.thread158 ], [ -110, %bb.n ] ; 2 uses
+.thread164:                                       ; preds = %bb.n, %bb.t, %.thread158
+  %.8159170 = phi i32 [ %.5.ph, %.thread158 ], [ %.5.ph, %bb.t ], [ -110, %bb.n ] ; 2 uses
   %.not103 = icmp eq ptr %.071, null
   br i1 %.not103, label %bb.v, label %bb.u
 
@@ -371,9 +372,9 @@ bb.u:                                             ; preds = %.thread164
   call void @sp_clear(ptr noundef nonnull %.071) #12
   br label %bb.v
 
-bb.v:                                             ; preds = %.thread158, %.thread153.a, %.thread164, %bb.u, %bb.s
-  %.8157 = phi i32 [ 0, %.thread153.a ], [ %.8163168, %.thread164 ], [ %.8163168, %bb.u ], [ %.8, %bb.s ], [ %.5.ph, %.thread158 ]
-  ret i32 %.8157
+bb.v:                                             ; preds = %.thread153.a, %.thread164, %bb.u, %bb.s
+  %.8158 = phi i32 [ %.8159170, %.thread164 ], [ %.8159170, %bb.u ], [ %.8, %bb.s ], [ 0, %.thread153.a ]
+  ret i32 %.8158
 }
 
 ; Function Attrs: nounwind uwtable

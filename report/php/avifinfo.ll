@@ -204,28 +204,29 @@ AvifInfoInternalReadBigEndian.exit144:            ; preds = %AvifInfoInternalRea
   %i.bo = getelementptr inbounds nuw i8, ptr %i.af, i64 7
   %i.bp = load i8, ptr %i.bo, align 1, !tbaa !29
   %i.bq = zext i8 %i.bp to i32
-  %i.br = or disjoint i32 %i.bn, %i.bq
-  br label %.sink.split
+  %i.br = or disjoint i32 %i.bn, %i.bq            ; 2 uses
+  store i32 %i.br, ptr %4, align 4, !tbaa !41
+  br label %bb.f
 
 bb.e:                                             ; preds = %AvifInfoInternalReadBigEndian.exit
   %i.bs = icmp eq i32 %0, 0
   br i1 %i.bs, label %.sink.split, label %.critedge
 
-.sink.split:                                      ; preds = %bb.e, %AvifInfoInternalReadBigEndian.exit144
-  %.sink = phi i32 [ %i.br, %AvifInfoInternalReadBigEndian.exit144 ], [ %2, %bb.e ] ; 2 uses
-  %.077.ph = phi i32 [ 16, %AvifInfoInternalReadBigEndian.exit144 ], [ 8, %bb.e ]
-  store i32 %.sink, ptr %4, align 4, !tbaa !41
-  br label %bb.f
+.sink.split:                                      ; preds = %bb.e
+  store i32 %2, ptr %4, align 4, !tbaa !41
+  br label %bb.g
 
-bb.f:                                             ; preds = %.sink.split, %AvifInfoInternalReadBigEndian.exit
-  %i.bt = phi i32 [ %i.y, %AvifInfoInternalReadBigEndian.exit ], [ %.sink, %.sink.split ] ; 4 uses
-  %.077 = phi i32 [ 8, %AvifInfoInternalReadBigEndian.exit ], [ %.077.ph, %.sink.split ] ; 4 uses
+bb.f:                                             ; preds = %AvifInfoInternalReadBigEndian.exit, %AvifInfoInternalReadBigEndian.exit144
+  %i.bt = phi i32 [ %i.br, %AvifInfoInternalReadBigEndian.exit144 ], [ %i.y, %AvifInfoInternalReadBigEndian.exit ] ; 3 uses
+  %.077 = phi i32 [ 16, %AvifInfoInternalReadBigEndian.exit144 ], [ 8, %AvifInfoInternalReadBigEndian.exit ] ; 2 uses
   %.not = icmp ult i32 %i.bt, %.077
   %.not89 = icmp ugt i32 %i.bt, %2
   %or.cond = or i1 %.not, %.not89
   br i1 %or.cond, label %.critedge, label %bb.g
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %.sink.split, %bb.f
+  %.077197 = phi i32 [ 8, %.sink.split ], [ %.077, %bb.f ] ; 3 uses
+  %5 = phi i32 [ %2, %.sink.split ], [ %i.bt, %bb.f ] ; 2 uses
   %i.bu = load i32, ptr %i.z, align 1
   %i.bv = icmp ne i32 %i.bu, 1635018093
   %i.bw = zext i1 %i.bv to i32
@@ -282,7 +283,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not104, label %.thread, label %bb.o
 
 .thread:                                          ; preds = %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g
-  %i.cs = or disjoint i32 %.077, 4
+  %i.cs = or disjoint i32 %.077197, 4
   br label %bb.p
 
 bb.o:                                             ; preds = %bb.n
@@ -291,18 +292,18 @@ bb.o:                                             ; preds = %bb.n
   %i.cv = zext i1 %i.cu to i32
   %bcmp105.fr = freeze i32 %i.cv
   %.not106 = icmp eq i32 %bcmp105.fr, 0           ; 2 uses
-  %i.cw = or disjoint i32 %.077, 4
-  %spec.select = select i1 %.not106, i32 %i.cw, i32 %.077
+  %i.cw = or disjoint i32 %.077197, 4
+  %spec.select = select i1 %.not106, i32 %i.cw, i32 %.077197
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %.thread
   %i.cx = phi i1 [ %.not106, %bb.o ], [ true, %.thread ]
   %i.cy = phi i32 [ %spec.select, %bb.o ], [ %i.cs, %.thread ] ; 2 uses
-  %.not107 = icmp ult i32 %i.bt, %i.cy
+  %.not107 = icmp ult i32 %5, %i.cy
   br i1 %.not107, label %.critedge, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.cz = sub nuw i32 %i.bt, %i.cy
+  %i.cz = sub nuw i32 %5, %i.cy
   %i.da = getelementptr inbounds nuw i8, ptr %4, i64 16
   store i32 %i.cz, ptr %i.da, align 4, !tbaa !26
   %.not108 = icmp eq i32 %0, 0

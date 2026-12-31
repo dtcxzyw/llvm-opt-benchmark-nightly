@@ -205,14 +205,14 @@ bb.u:                                             ; preds = %_ZNK14hb_sparseset_
   %i.ek = tail call noundef i16 @llvm.bswap.i16(i16 %i.ej)
   %i.el = zext i16 %i.ek to i32
   %.not.i159 = icmp ult i32 %i.ei, %i.el
-  br i1 %.not.i159, label %bb.v, label %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165, !prof !219
+  br i1 %.not.i159, label %bb.v, label %bb.ai, !prof !219
 
 bb.v:                                             ; preds = %.backedge
   %i.em = load i16, ptr %i.v, align 1, !tbaa !211
   %i.en = tail call noundef i16 @llvm.bswap.i16(i16 %i.em)
   %i.eo = zext i16 %i.en to i64
   %.not27.i162 = icmp samesign ult i64 %indvars.iv397, %i.eo
-  br i1 %.not27.i162, label %bb.w, label %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165, !prof !219
+  br i1 %.not27.i162, label %bb.w, label %bb.ai, !prof !219
 
 bb.w:                                             ; preds = %bb.v
   %i.ep = mul i32 %i.ei, %i.bf
@@ -266,10 +266,10 @@ bb.ac:                                            ; preds = %bb.aa
   %i.fr = getelementptr inbounds nuw i8, ptr %i.fp, i64 %i.fq
   %i.fs = load i8, ptr %i.fr, align 1, !tbaa !430
   %i.ft = sext i8 %i.fs to i32
-  br label %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165
+  br label %bb.af
 
-_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165: ; preds = %.backedge, %bb.v, %bb.y, %bb.z, %bb.ab, %bb.ac
-  %.1.i161 = phi i32 [ 0, %bb.v ], [ %i.ft, %bb.ac ], [ %i.fa, %bb.y ], [ %i.fi, %bb.z ], [ %i.fm, %bb.ab ], [ 0, %.backedge ] ; 3 uses
+_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165: ; preds = %bb.y, %bb.z, %bb.ab
+  %.1.i161 = phi i32 [ %i.fi, %bb.z ], [ %i.fm, %bb.ab ], [ %i.fa, %bb.y ] ; 3 uses
   %i.fu = icmp slt i32 %.1.i161, %i.bx
   %i.fv = icmp slt i32 %i.by, %.1.i161
   %or.cond147 = or i1 %i.fu, %i.fv
@@ -288,8 +288,9 @@ _ZN11hb_vector_tIZN2OT7VarData9serializeEP22hb_serialize_context_tPKS1_RK14hb_in
   %i.fw = add i32 %.0127357, 1
   br label %.thread326
 
-bb.af:                                            ; preds = %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165
-  %.not145 = icmp eq i32 %.1.i161, 0
+bb.af:                                            ; preds = %bb.ac, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165
+  %.1.i161328 = phi i32 [ %.1.i161, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit165 ], [ %i.ft, %bb.ac ]
+  %.not145 = icmp eq i32 %.1.i161328, 0
   br i1 %.not145, label %bb.ai, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
@@ -307,7 +308,7 @@ _ZN11hb_vector_tIZN2OT7VarData9serializeEP22hb_serialize_context_tPKS1_RK14hb_in
   %or.cond380.not = select i1 %.not142, i1 %.not144, i1 false
   br i1 %or.cond380.not, label %.backedge.backedge, label %.thread326
 
-bb.ai:                                            ; preds = %bb.af
+bb.ai:                                            ; preds = %bb.v, %.backedge, %bb.af
   %.old = getelementptr inbounds nuw i8, ptr %.0118354, i64 4 ; 2 uses
   %.not144.old = icmp eq ptr %.old, %i.eg
   br i1 %.not144.old, label %.thread326, label %.backedge.backedge
@@ -710,7 +711,7 @@ _ZNK22hb_serialize_context_t10copy_bytesEv.exit.thread.sink.split: ; preds = %_Z
   br label %_ZN5graph7graph_t16as_mutable_tableINS_8CoverageEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread
 
 _ZN5graph7graph_t16as_mutable_tableINS_8CoverageEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread: ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %.split.i.i, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit, %"_ZN5graph8Coverage13make_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tE15hb_range_iter_tIjjEEZNS_14PairPosFormat16shrinkERNS_24gsubgpos_graph_context_tEjjEUl9hb_pair_tIjjEE_RK4$_19LPv0EERK3$_6L24hb_function_sortedness_t1ELSM_0EEEEbSF_T_jj.exit", %bb.a
-  %.1 = phi i1 [ true, %bb.a ], [ %.130, %"_ZN5graph8Coverage13make_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tE15hb_range_iter_tIjjEEZNS_14PairPosFormat16shrinkERNS_24gsubgpos_graph_context_tEjjEUl9hb_pair_tIjjEE_RK4$_19LPv0EERK3$_6L24hb_function_sortedness_t1ELSM_0EEEEbSF_T_jj.exit" ], [ false, %bb.e ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ false, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.split.i.i ], [ false, %bb.h ], [ false, %bb.g ], [ false, %bb.f ]
+  %.1 = phi i1 [ true, %bb.a ], [ %.130, %"_ZN5graph8Coverage13make_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tE15hb_range_iter_tIjjEEZNS_14PairPosFormat16shrinkERNS_24gsubgpos_graph_context_tEjjEUl9hb_pair_tIjjEE_RK4$_19LPv0EERK3$_6L24hb_function_sortedness_t1ELSM_0EEEEbSF_T_jj.exit" ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ false, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.split.i.i ], [ false, %bb.h ], [ false, %bb.g ], [ false, %bb.f ], [ false, %bb.e ]
   ret i1 %.1
 }
 
@@ -1113,7 +1114,7 @@ _ZN5graph7graph_t16as_mutable_tableINS_8ClassDefEJEEENS0_18vertex_and_table_tIT_
   br label %_ZN5graph7graph_t16as_mutable_tableINS_8CoverageEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread
 
 _ZN5graph7graph_t16as_mutable_tableINS_8CoverageEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread: ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %.split.i.i, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit, %_ZN5graph7graph_t16as_mutable_tableINS_8ClassDefEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread, %bb.a
-  %.3 = phi i1 [ true, %bb.a ], [ %.1, %_ZN5graph7graph_t16as_mutable_tableINS_8ClassDefEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread ], [ false, %bb.e ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ false, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.split.i.i ], [ false, %bb.h ], [ false, %bb.g ], [ false, %bb.f ]
+  %.3 = phi i1 [ true, %bb.a ], [ %.1, %_ZN5graph7graph_t16as_mutable_tableINS_8ClassDefEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ false, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.split.i.i ], [ false, %bb.h ], [ false, %bb.g ], [ false, %bb.f ], [ false, %bb.e ]
   ret i1 %.3
 }
 
@@ -1516,7 +1517,7 @@ _ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i: ; preds = %
   %.not8.i.i.not = icmp ult i64 %i.bx, %i.cf
   br i1 %.not8.i.i.not, label %_ZN5graph7graph_t8as_tableINS_12AnchorMatrixEJjEEEKNS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE0EEEjPKvDpT0_.exit.thread, label %bb.j
 
-_ZN5graph7graph_t8as_tableINS_12AnchorMatrixEJjEEEKNS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE0EEEjPKvDpT0_.exit.thread: ; preds = %bb.g, %bb.f, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i, %bb.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %_ZNK5graph7graph_t16index_for_offsetEjPKv.exit.i
+_ZN5graph7graph_t8as_tableINS_12AnchorMatrixEJjEEEKNS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE0EEEjPKvDpT0_.exit.thread: ; preds = %bb.g, %_ZNK5graph7graph_t16index_for_offsetEjPKv.exit.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %bb.i, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit, %bb.f
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
   br label %bb.ae
 
@@ -1919,8 +1920,8 @@ _ZN11hb_vector_tIjLb0EE4pushIJRKjEEEPjDpOT_.exit69: ; preds = %bb.af, %.critedge
   %.not48 = icmp eq ptr %i.fh, %i.cx
   br i1 %.not48, label %._crit_edge94, label %bb.ab
 
-_ZN5graph7graph_t8as_tableINS_9MarkArrayEJEEEKNS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE0EEEjPKvDpT0_.exit.thread: ; preds = %bb.f, %_ZNK5graph7graph_t16index_for_offsetEjPKv.exit.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %bb.h, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %bb.d, %bb.e, %bb.c, %._crit_edge94, %bb.b
-  %.sink = phi ptr [ %0, %bb.c ], [ %4, %._crit_edge94 ], [ %4, %bb.b ], [ %0, %_ZNK5graph7graph_t16index_for_offsetEjPKv.exit.i ], [ %0, %bb.e ], [ %0, %bb.d ], [ %0, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ %0, %bb.h ], [ %0, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ %0, %bb.f ]
+_ZN5graph7graph_t8as_tableINS_9MarkArrayEJEEEKNS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE0EEEjPKvDpT0_.exit.thread: ; preds = %bb.f, %bb.e, %bb.d, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %bb.h, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %_ZNK5graph7graph_t16index_for_offsetEjPKv.exit.i, %bb.c, %._crit_edge94, %bb.b
+  %.sink = phi ptr [ %0, %bb.c ], [ %4, %._crit_edge94 ], [ %4, %bb.b ], [ %0, %bb.e ], [ %0, %_ZNK5graph7graph_t16index_for_offsetEjPKv.exit.i ], [ %0, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ %0, %bb.h ], [ %0, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ %0, %bb.d ], [ %0, %bb.f ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sink, i8 0, i64 16, i1 false)
   %i.fi = load i32, ptr %4, align 8, !tbaa !728
   %i.fj = add i32 %i.fi, -1
@@ -2323,7 +2324,7 @@ _ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl12AnchorMatrixENS2
   br label %_ZN5graph7graph_t16as_mutable_tableINS_9MarkArrayEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread
 
 _ZN5graph7graph_t16as_mutable_tableINS_9MarkArrayEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread: ; preds = %bb.aw, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i78, %_ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl9MarkArrayENS2_7NumTypeILb1EtLj2EEEvLb1EEEEEvPT_jj.exit, %bb.ak, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %bb.aj, %_ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl12AnchorMatrixENS2_7NumTypeILb1EtLj2EEEvLb1EEEEEvPT_jj.exit, %"_ZN5graph8Coverage12add_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEER8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t1ELSI_0EEEEPS0_RNS_24gsubgpos_graph_context_tEjjT_j.exit.thread", %"_ZN5graph8Coverage12add_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEER8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t1ELSI_0EEEEPS0_RNS_24gsubgpos_graph_context_tEjjT_j.exit"
-  %.2 = phi i32 [ -1, %"_ZN5graph8Coverage12add_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEER8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t1ELSI_0EEEEPS0_RNS_24gsubgpos_graph_context_tEjjT_j.exit.thread" ], [ -1, %"_ZN5graph8Coverage12add_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEER8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t1ELSI_0EEEEPS0_RNS_24gsubgpos_graph_context_tEjjT_j.exit" ], [ -1, %bb.ak ], [ -1, %bb.aw ], [ %i.d, %_ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl12AnchorMatrixENS2_7NumTypeILb1EtLj2EEEvLb1EEEEEvPT_jj.exit ], [ -1, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i ], [ -1, %bb.aj ], [ -1, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ -1, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ -1, %_ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl9MarkArrayENS2_7NumTypeILb1EtLj2EEEvLb1EEEEEvPT_jj.exit ], [ -1, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i78 ]
+  %.2 = phi i32 [ -1, %"_ZN5graph8Coverage12add_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEER8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t1ELSI_0EEEEPS0_RNS_24gsubgpos_graph_context_tEjjT_j.exit.thread" ], [ -1, %"_ZN5graph8Coverage12add_coverageI13hb_map_iter_tI16hb_filter_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEER8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t1ELSI_0EEEEPS0_RNS_24gsubgpos_graph_context_tEjjT_j.exit" ], [ -1, %bb.ak ], [ %i.d, %_ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl12AnchorMatrixENS2_7NumTypeILb1EtLj2EEEvLb1EEEEEvPT_jj.exit ], [ -1, %bb.aj ], [ -1, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ -1, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ -1, %_ZN5graph7graph_t8add_linkIN2OT8OffsetToINS2_6Layout9GPOS_impl9MarkArrayENS2_7NumTypeILb1EtLj2EEEvLb1EEEEEvPT_jj.exit ], [ -1, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i78 ], [ -1, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i ], [ -1, %bb.aw ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0114)
   call void @_ZN14hb_sparseset_tI23hb_bit_set_invertible_tED2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %10) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #20
@@ -2726,14 +2727,14 @@ bb.w:                                             ; preds = %_ZNK5graph9MarkArra
   br label %_ZN5graph12AnchorMatrix6shrinkERNS_24gsubgpos_graph_context_tEjjj.exit
 
 _ZN5graph12AnchorMatrix6shrinkERNS_24gsubgpos_graph_context_tEjjj.exit: ; preds = %.lr.ph, %bb.v, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i37, %.loopexit, %bb.q, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i29, %bb.p, %bb.w, %_ZNK2OT6Layout6Common8Coverage4iterEv.exit
-  %.2 = phi i1 [ false, %_ZNK2OT6Layout6Common8Coverage4iterEv.exit ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i37 ], [ false, %bb.q ], [ false, %bb.v ], [ false, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ %i.fm, %bb.w ], [ false, %bb.p ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i29 ], [ false, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i ], [ false, %.loopexit ], [ false, %.lr.ph ]
+  %.2 = phi i1 [ false, %_ZNK2OT6Layout6Common8Coverage4iterEv.exit ], [ false, %bb.v ], [ %i.fm, %bb.w ], [ false, %bb.q ], [ false, %bb.p ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i29 ], [ false, %_ZNK5graph12AnchorMatrix8sanitizeERKNS_7graph_t8vertex_tEj.exit.i.i ], [ false, %.loopexit ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i37 ], [ false, %_ZNK5graph9MarkArray8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.lr.ph ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.067)
   call void @_ZN14hb_sparseset_tI23hb_bit_set_invertible_tED2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %7) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #20
   br label %_ZN5graph7graph_t16as_mutable_tableINS_8CoverageEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread
 
 _ZN5graph7graph_t16as_mutable_tableINS_8CoverageEJEEENS0_18vertex_and_table_tIT_LNS0_19vertex_mutability_tE1EEEjPKvDpT0_.exit.thread: ; preds = %bb.c, %bb.d, %bb.e, %bb.f, %.split.i.i, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i, %bb.b, %_ZN5graph12AnchorMatrix6shrinkERNS_24gsubgpos_graph_context_tEjjj.exit, %bb.a
-  %.4 = phi i1 [ true, %bb.a ], [ %.2, %_ZN5graph12AnchorMatrix6shrinkERNS_24gsubgpos_graph_context_tEjjj.exit ], [ false, %bb.c ], [ false, %bb.b ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ false, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.split.i.i ], [ false, %bb.f ], [ false, %bb.e ], [ false, %bb.d ]
+  %.4 = phi i1 [ true, %bb.a ], [ %.2, %_ZN5graph12AnchorMatrix6shrinkERNS_24gsubgpos_graph_context_tEjjj.exit ], [ false, %bb.b ], [ false, %_ZN11hb_vector_tIN5graph7graph_t8vertex_tELb0EEixEi.exit.i.i ], [ false, %_ZNK5graph8Coverage8sanitizeERKNS_7graph_t8vertex_tE.exit.i.i ], [ false, %.split.i.i ], [ false, %bb.f ], [ false, %bb.e ], [ false, %bb.d ], [ false, %bb.c ]
   ret i1 %.4
 }
 

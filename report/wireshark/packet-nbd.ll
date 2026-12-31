@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.c
   %i.am = getelementptr i8, ptr %i.s, i64 24
   %i.an = load ptr, ptr %i.am, align 8
   call void @wmem_tree_insert32_array(ptr noundef %i.an, ptr noundef nonnull %4, ptr noundef %i.z)
-  br label %bb.i
+  br label %bb.k
 
 bb.e:                                             ; preds = %bb.c, %bb.c
   store i32 2, ptr %4, align 16
@@ -262,12 +262,12 @@ bb.h:                                             ; preds = %bb.b
   %i.bj = call ptr @wmem_tree_lookup32_array(ptr noundef %i.bi, ptr noundef nonnull %4)
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.d, %bb.f, %bb.h
-  %.0165 = phi ptr [ %i.bj, %bb.h ], [ %i.z, %bb.d ], [ %i.as, %bb.f ] ; 4 uses
+bb.i:                                             ; preds = %bb.f, %bb.h
+  %.0165 = phi ptr [ %i.bj, %bb.h ], [ %i.as, %bb.f ] ; 4 uses
   %i.bk = icmp eq i32 %i.m, 1732535960
   %i.bl = icmp eq i32 %i.m, 1720595439
   %or.cond = or i1 %i.bk, %i.bl
-  %i.bm = icmp ne ptr %.0165, null                ; 2 uses
+  %i.bm = icmp ne ptr %.0165, null
   %or.cond3 = select i1 %or.cond, i1 %i.bm, i1 false
   br i1 %or.cond3, label %bb.j, label %bb.k
 
@@ -278,10 +278,12 @@ bb.j:                                             ; preds = %bb.i
   %i.bq = icmp ult i32 %i.bo, %i.bp
   br i1 %i.bq, label %.thread188, label %.thread191
 
-bb.k:                                             ; preds = %bb.i
-  br i1 %i.bm, label %.thread191, label %.thread188
+bb.k:                                             ; preds = %bb.d, %bb.i
+  %.1 = phi ptr [ %.0165, %bb.i ], [ %i.z, %bb.d ] ; 2 uses
+  %.not170 = icmp eq ptr %.1, null
+  br i1 %.not170, label %.thread188, label %.thread191
 
-.thread188:                                       ; preds = %bb.j, %bb.e, %bb.k
+.thread188:                                       ; preds = %bb.e, %bb.j, %bb.k
   %i.br = getelementptr i8, ptr %1, i64 416
   %i.bs = load ptr, ptr %i.br, align 8
   %i.bt = call noalias dereferenceable_or_null(32) ptr @wmem_alloc(ptr noundef %i.bs, i64 noundef 32) #7 ; 9 uses
@@ -312,7 +314,7 @@ bb.l:                                             ; preds = %.thread188
   br label %.thread191
 
 .thread191:                                       ; preds = %bb.j, %bb.l, %bb.k
-  %.2 = phi ptr [ %.0165, %bb.k ], [ %i.bt, %bb.l ], [ %.0165, %bb.j ] ; 10 uses
+  %.2 = phi ptr [ %.1, %bb.k ], [ %i.bt, %bb.l ], [ %.0165, %bb.j ] ; 10 uses
   switch i32 %i.m, label %.thread200 [
     i32 627086611, label %bb.m
     i32 1732535960, label %bb.q

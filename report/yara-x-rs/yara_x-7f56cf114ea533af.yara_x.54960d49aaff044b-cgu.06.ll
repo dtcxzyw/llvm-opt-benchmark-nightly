@@ -205,7 +205,9 @@ bb.eq:                                            ; preds = %bb.ed, %bb.ef, %bb.
   br label %bb.mi
 
 bb.er:                                            ; preds = %bb.dy
-  br i1 %i.nv, label %2, label %bb.es
+  %2 = icmp ugt i32 %i.ng, 10
+  %or.cond585.i = select i1 %i.nv, i1 %2, i1 false
+  br i1 %or.cond585.i, label %bb.et, label %bb.es
 
 bb.es:                                            ; preds = %bb.fy, %bb.eu, %bb.er
   %i.qz = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 4 uses
@@ -214,18 +216,14 @@ bb.es:                                            ; preds = %bb.fy, %bb.eu, %bb.
   %i.rc = icmp eq i64 %i.rb, 0
   br i1 %i.rc, label %bb.hf, label %bb.hg, !prof !12
 
-2:                                                ; preds = %bb.er
-  %3 = icmp ugt i32 %i.ng, 10
-  br i1 %3, label %bb.et, label %bb.eu
-
-bb.et:                                            ; preds = %2
+bb.et:                                            ; preds = %bb.er
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bu), !noalias !6536
   %i.rd = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 3 uses
   %i.re = load i64, ptr %i.rd, align 8, !alias.scope !6533, !noundef !10 ; 4 uses
   %i.rf = icmp eq i64 %i.re, 0
   br i1 %i.rf, label %bb.ev, label %bb.ew, !prof !12
 
-bb.eu:                                            ; preds = %bb.fy, %2
+bb.eu:                                            ; preds = %bb.fy
   %i.rg = icmp ugt i32 %i.nd, 10
   %i.rh = icmp ugt i32 %i.ng, 10
   %or.cond.i = select i1 %i.rg, i1 true, i1 %i.rh

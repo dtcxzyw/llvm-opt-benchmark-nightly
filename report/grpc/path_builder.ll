@@ -204,7 +204,7 @@ _ZNSt10unique_ptrIN4bssl25CertPathBuilderResultPathESt14default_deleteIS1_EED2Ev
 ; Function Attrs: mustprogress uwtable
 define void @_ZN4bssl15CertPathBuilder13AddResultPathESt10unique_ptrINS_25CertPathBuilderResultPathESt14default_deleteIS2_EE(ptr noundef nonnull align 8 dereferenceable(160) %0, ptr noundef align 8 %1) local_unnamed_addr #1 align 2 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !5769   ; 9 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !5769   ; 7 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !5769 ; 6 uses
   %i.d = icmp eq ptr %i.a, %i.c
@@ -213,7 +213,7 @@ bb.a:
   %i.g = icmp eq i64 %i.f, 0
   %or.cond.i.i.i = select i1 %i.d, i1 %i.g, i1 false
   %.pre.i.i.i = ptrtoint ptr %i.c to i64          ; 5 uses
-  %.pre4.i.i.i = ptrtoint ptr %i.a to i64         ; 7 uses
+  %.pre4.i.i.i = ptrtoint ptr %i.a to i64         ; 5 uses
   %.pre6.i.i.i = sub i64 %.pre.i.i.i, %.pre4.i.i.i
   %.pre8.i.i.i = ashr exact i64 %.pre6.i.i.i, 3
   %i.h = icmp ult i64 %i.f, %.pre8.i.i.i          ; 2 uses
@@ -227,7 +227,7 @@ bb.c:                                             ; preds = %bb.b
   unreachable
 
 bb.d:                                             ; preds = %bb.a
-  br i1 %i.h, label %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i, label %_ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit
+  br i1 %i.h, label %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i, label %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit
 
 _ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i: ; preds = %bb.d, %bb.b
   %i.i = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.f
@@ -268,12 +268,12 @@ _ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuild
   %.pre10 = ptrtoint ptr %.pre to i64
   br label %_ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit
 
-_ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit: ; preds = %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i, %bb.f, %bb.e, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i, %bb.d
-  %.pre4.i.pre-phi = phi i64 [ %.pre10, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %.pre4.i.i.i, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %.pre4.i.i.i, %bb.f ], [ %.pre4.i.i.i, %bb.e ], [ %.pre4.i.i.i, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ], [ %.pre4.i.i.i, %bb.d ]
-  %.pre.i.pre-phi = phi i64 [ %.pre9, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %.pre.i.i.i, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %.pre.i.i.i, %bb.f ], [ %.pre.i.i.i, %bb.e ], [ %.pre.i.i.i, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ], [ %.pre4.i.i.i, %bb.d ]
-  %2 = phi i64 [ %.pre7, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %i.f, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %i.f, %bb.f ], [ %i.f, %bb.e ], [ %i.f, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ], [ 0, %bb.d ] ; 3 uses
-  %3 = phi ptr [ %.pre6, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %i.c, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %i.c, %bb.f ], [ %i.c, %bb.e ], [ %i.c, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ], [ %i.a, %bb.d ]
-  %4 = phi ptr [ %.pre, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %i.a, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %i.a, %bb.f ], [ %i.a, %bb.e ], [ %i.a, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ], [ %i.a, %bb.d ] ; 2 uses
+_ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit: ; preds = %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i, %bb.f, %bb.e, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i
+  %.pre4.i.pre-phi = phi i64 [ %.pre10, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %.pre4.i.i.i, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %.pre4.i.i.i, %bb.f ], [ %.pre4.i.i.i, %bb.e ], [ %.pre4.i.i.i, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ]
+  %.pre.i.pre-phi = phi i64 [ %.pre9, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %.pre.i.i.i, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %.pre.i.i.i, %bb.f ], [ %.pre.i.i.i, %bb.e ], [ %.pre.i.i.i, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ]
+  %2 = phi i64 [ %.pre7, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %i.f, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %i.f, %bb.f ], [ %i.f, %bb.e ], [ %i.f, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ] ; 3 uses
+  %3 = phi ptr [ %.pre6, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %i.c, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %i.c, %bb.f ], [ %i.c, %bb.e ], [ %i.c, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ]
+  %4 = phi ptr [ %.pre, %_ZNK4bssl25CertPathBuilderResultPath7IsValidEv.exit.i.i._ZNK4bssl15CertPathBuilder6Result12HasValidPathEv.exit_crit_edge ], [ %i.a, %_ZNK4bssl25CertPathBuilderResultPath14GetTrustedCertEv.exit.i.i.i ], [ %i.a, %bb.f ], [ %i.a, %bb.e ], [ %i.a, %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit.i.i ] ; 2 uses
   %i.u = icmp eq ptr %4, %3
   %i.v = icmp eq i64 %2, 0
   %or.cond.i = select i1 %i.u, i1 %i.v, i1 false
@@ -293,12 +293,13 @@ bb.i:                                             ; preds = %_ZNK4bssl15CertPath
   br i1 %i.w, label %.thread.i, label %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit
 
 .thread.i:                                        ; preds = %bb.i, %bb.g
-  %i.x = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %2
+  %5 = phi i64 [ 0, %bb.i ], [ %2, %bb.g ]
+  %i.x = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %5
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !5775
   br label %_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit
 
-_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit: ; preds = %bb.i, %.thread.i
-  %.0.i = phi ptr [ %i.y, %.thread.i ], [ null, %bb.i ] ; 2 uses
+_ZNK4bssl15CertPathBuilder6Result26GetBestPathPossiblyInvalidEv.exit: ; preds = %bb.d, %bb.i, %.thread.i
+  %.0.i = phi ptr [ %i.y, %.thread.i ], [ null, %bb.i ], [ null, %bb.d ] ; 2 uses
   %i.z = load ptr, ptr %1, align 8, !tbaa !5775   ; 7 uses
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !230
   %i.ab = getelementptr inbounds nuw i8, ptr %i.z, i64 8

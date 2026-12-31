@@ -201,7 +201,7 @@ bb.x:                                             ; preds = %._crit_edge.a, %bb.
 .thread:                                          ; preds = %bb.l, %.loopexit65
   %.2.ph = phi i32 [ %.0.i55.ph, %.loopexit65 ], [ %i.ac, %bb.l ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #4
-  br label %.loopexit
+  br label %bb.z
 
 bb.y:                                             ; preds = %bb.x
   %i.bs = call i64 @ares_buf_len(ptr noundef nonnull %0) #4
@@ -209,11 +209,12 @@ bb.y:                                             ; preds = %bb.x
   %i.bu = icmp ult i64 %i.bt, %1
   br i1 %i.bu, label %.lr.ph.split.split, label %.thread62
 
-.loopexit:                                        ; preds = %.lr.ph.split.us, %bb.j, %.lr.ph.split.split.us, %.lr.ph.split.split, %bb.w, %bb.g, %.thread
-  %.4 = phi i32 [ %.2.ph, %.thread ], [ %i.bc, %.lr.ph.split.split ], [ 10, %bb.g ], [ %i.av, %.lr.ph.split.split.us ], [ 17, %bb.w ], [ 17, %bb.j ], [ %i.q, %.lr.ph.split.us ] ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.split.us, %bb.j, %.lr.ph.split.split.us, %.lr.ph.split.split, %bb.w, %bb.g
+  %.4 = phi i32 [ %i.av, %.lr.ph.split.split.us ], [ 17, %bb.w ], [ 10, %bb.g ], [ %i.bc, %.lr.ph.split.split ], [ 17, %bb.j ], [ %i.q, %.lr.ph.split.us ] ; 2 uses
   br i1 %.not126, label %.thread62, label %bb.z
 
-bb.z:                                             ; preds = %.loopexit
+bb.z:                                             ; preds = %.thread, %.loopexit
+  %.465 = phi i32 [ %.2.ph, %.thread ], [ %.4, %.loopexit ] ; 2 uses
   %i.bv = load ptr, ptr %2, align 8, !tbaa !24    ; 4 uses
   %i.bw = icmp eq ptr %i.bv, null
   br i1 %i.bw, label %.thread62.sink.split, label %.preheader.i.i
@@ -243,7 +244,7 @@ ares_dns_multistring_clear.exit.i:                ; preds = %.lr.ph.i.i, %.prehe
   br label %.thread62.sink.split
 
 .thread62.sink.split:                             ; preds = %ares_dns_multistring_clear.exit.i, %bb.z, %bb.f, %bb.d
-  %.034.ph = phi i32 [ 15, %bb.f ], [ 15, %bb.d ], [ %.4, %bb.z ], [ %.4, %ares_dns_multistring_clear.exit.i ]
+  %.034.ph = phi i32 [ 15, %bb.f ], [ 15, %bb.d ], [ %.465, %bb.z ], [ %.465, %ares_dns_multistring_clear.exit.i ]
   store ptr null, ptr %2, align 8, !tbaa !24
   br label %.thread62
 

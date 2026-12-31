@@ -205,7 +205,7 @@ ra_scratch.exit:                                  ; preds = %bb.p, %bb.q
 bb.r:                                             ; preds = %ra_scratch.exit, %ra_alloc1.exit
   %.0176 = phi i32 [ 128, %ra_alloc1.exit ], [ %.0.i187, %ra_scratch.exit ] ; 14 uses
   %.0 = phi i32 [ 128, %ra_alloc1.exit ], [ %.0.i.i, %ra_scratch.exit ] ; 9 uses
-  %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 47 uses
+  %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 48 uses
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !52 ; 10 uses
   %i.dr = icmp eq i32 %2, 9
   br i1 %i.dr, label %bb.s, label %bb.z
@@ -306,8 +306,8 @@ bb.aa:                                            ; preds = %bb.z
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.z, %bb.aa, %asm_guardcc.exit
-  %i.fo = phi ptr [ %i.dq, %bb.z ], [ %.pre422, %bb.aa ], [ %i.fj, %asm_guardcc.exit ] ; 12 uses
-  %i.fp = getelementptr inbounds i8, ptr %i.fo, i64 -1 ; 3 uses
+  %i.fo = phi ptr [ %i.dq, %bb.z ], [ %.pre422, %bb.aa ], [ %i.fj, %asm_guardcc.exit ] ; 13 uses
+  %i.fp = getelementptr inbounds i8, ptr %i.fo, i64 -1 ; 4 uses
   store i8 0, ptr %i.fp, align 1, !tbaa !25
   %i.fq = getelementptr inbounds i8, ptr %i.fo, i64 -2
   store i8 117, ptr %i.fq, align 1, !tbaa !25
@@ -710,7 +710,7 @@ bb.ct:                                            ; preds = %bb.cp
   store i8 37, ptr %i.pp, align 1, !tbaa !25
   br label %emit_rmro.exit268
 
-emit_rmro.exit268:                                ; preds = %.thread.i267, %bb.cr, %bb.cs, %bb.ct
+emit_rmro.exit268:                                ; preds = %bb.ct, %bb.cs, %bb.cr, %.thread.i267
   %.031.i259 = phi i32 [ 4, %bb.ct ], [ %.1.i, %bb.cs ], [ %.1.i, %bb.cr ], [ 37, %.thread.i267 ] ; 2 uses
   %.130.i260 = phi ptr [ %i.pp, %bb.ct ], [ %i.pn, %bb.cs ], [ %i.pl, %bb.cr ], [ %i.pk, %.thread.i267 ] ; 3 uses
   %.1.i261 = phi i32 [ 0, %bb.ct ], [ 64, %bb.cs ], [ 64, %bb.cr ], [ 0, %.thread.i267 ]
@@ -731,7 +731,15 @@ emit_rmro.exit268:                                ; preds = %.thread.i267, %bb.c
   %i.qc = or disjoint i32 %i.pz, %i.qb
   %i.qd = trunc nuw nsw i32 %i.qc to i8
   %i.qe = or disjoint i8 %i.qd, 72
-  br label %emit_rmro.exit279.sink.split
+  %3 = getelementptr i8, ptr %.130.i260, i64 -3   ; 3 uses
+  store i8 %i.qe, ptr %3, align 1, !tbaa !25
+  store ptr %3, ptr %i.dp, align 8, !tbaa !52
+  %4 = ptrtoint ptr %3 to i64
+  %5 = ptrtoint ptr %i.fo to i64
+  %6 = sub i64 %4, %5
+  %7 = trunc i64 %6 to i8
+  store i8 %7, ptr %i.fp, align 1, !tbaa !25
+  br label %.thread419
 
 bb.cu:                                            ; preds = %bb.bv
   %i.qf = xor i32 %i.jc, -1
@@ -782,7 +790,12 @@ bb.cz:                                            ; preds = %bb.cy, %bb.cx, %bb.
   store i8 -127, ptr %i.qv, align 1, !tbaa !25
   %i.qw = and i32 %.031.i270, 8
   %.not.i.i273 = icmp eq i32 %i.qw, 0
-  br i1 %.not.i.i273, label %emit_rmro.exit279, label %emit_rmro.exit279.sink.split
+  br i1 %.not.i.i273, label %emit_rmro.exit279, label %8
+
+8:                                                ; preds = %bb.cz
+  %9 = getelementptr i8, ptr %.130.i271, i64 -3   ; 2 uses
+  store i8 65, ptr %9, align 1, !tbaa !25
+  br label %emit_rmro.exit279
 
 .thread.sink.split:                               ; preds = %bb.co, %bb.bu, %bb.bi
   %.130.i252.sink = phi ptr [ %.130.i229, %bb.bu ], [ %.130.i.i210, %bb.bi ], [ %.130.i252, %bb.co ]
@@ -800,15 +813,8 @@ bb.cz:                                            ; preds = %bb.cy, %bb.cx, %bb.
   store i8 %i.rb, ptr %i.fp, align 1, !tbaa !25
   br label %bb.da
 
-emit_rmro.exit279.sink.split:                     ; preds = %bb.cz, %emit_rmro.exit268
-  %.130.i271.sink = phi ptr [ %.130.i260, %emit_rmro.exit268 ], [ %.130.i271, %bb.cz ]
-  %.sink456 = phi i8 [ %i.qe, %emit_rmro.exit268 ], [ 65, %bb.cz ]
-  %3 = getelementptr i8, ptr %.130.i271.sink, i64 -3 ; 2 uses
-  store i8 %.sink456, ptr %3, align 1, !tbaa !25
-  br label %emit_rmro.exit279
-
-emit_rmro.exit279:                                ; preds = %emit_rmro.exit279.sink.split, %bb.cz
-  %.046.i.i275.sink = phi ptr [ %i.qv, %bb.cz ], [ %3, %emit_rmro.exit279.sink.split ] ; 2 uses
+emit_rmro.exit279:                                ; preds = %8, %bb.cz
+  %.046.i.i275.sink = phi ptr [ %i.qv, %bb.cz ], [ %9, %8 ] ; 2 uses
   store ptr %.046.i.i275.sink, ptr %i.dp, align 8, !tbaa !52
   %i.rc = ptrtoint ptr %.046.i.i275.sink to i64
   %i.rd = ptrtoint ptr %i.fo to i64
@@ -820,7 +826,7 @@ emit_rmro.exit279:                                ; preds = %emit_rmro.exit279.s
   %or.cond = select i1 %i.cp, i1 %i.rh, i1 false
   br i1 %or.cond, label %.thread419, label %bb.da
 
-.thread419:                                       ; preds = %emit_rmro.exit279
+.thread419:                                       ; preds = %emit_rmro.exit268, %emit_rmro.exit279
   %i.ri = load ptr, ptr %i.dp, align 8, !tbaa !52 ; 3 uses
   %i.rj = shl nuw nsw i32 %.0, 3
   %i.rk = and i32 %.0176, 7

@@ -205,8 +205,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.ii, %bb.a
-  %.041 = phi ptr [ null, %bb.a ], [ %.142, %bb.ii ] ; 61 uses
-  %.039 = phi i32 [ 0, %bb.a ], [ %.140, %bb.ii ] ; 18 uses
+  %.041 = phi ptr [ null, %bb.a ], [ %.142231, %bb.ii ] ; 55 uses
+  %.039 = phi i32 [ 0, %bb.a ], [ %.140232, %bb.ii ] ; 15 uses
   %i.ah = load i32, ptr %.in.i, align 4
   switch i32 %i.ah, label %bb.ig [
     i32 1004, label %bb.c
@@ -536,7 +536,7 @@ bb.al:                                            ; preds = %bb.ak
 ehci_state_waitlisthead.exit:                     ; preds = %ehci_queues_rip_unused.exit, %bb.al, %trace_usb_ehci_state.exit17.i, %ehci_trace_usbsts.exit63.i, %trace_usb_ehci_state.exit.i, %ehci_trace_usbsts.exit34.i
   %.024 = phi i32 [ 1, %ehci_trace_usbsts.exit34.i ], [ 0, %bb.al ], [ 1, %ehci_trace_usbsts.exit63.i ], [ 1, %trace_usb_ehci_state.exit17.i ], [ 1, %trace_usb_ehci_state.exit.i ], [ 0, %ehci_queues_rip_unused.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #14
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.am:                                            ; preds = %bb.b
   %i.dv = load i32, ptr %.in.i66, align 4         ; 4 uses
@@ -546,7 +546,7 @@ bb.am:                                            ; preds = %bb.b
 
 bb.an:                                            ; preds = %bb.am
   call fastcc void @ehci_set_state(ptr noundef nonnull %0, i32 noundef range(i32 0, 2) %1, i32 noundef 1001)
-  br label %ehci_state_fetchentry.exit
+  br label %.loopexit193
 
 bb.ao:                                            ; preds = %bb.am
   %i.dx = and i32 %i.dv, 6
@@ -576,15 +576,15 @@ bb.ar:                                            ; preds = %bb.ao
 
 bb.as:                                            ; preds = %bb.ar
   call fastcc void @ehci_set_state(ptr noundef nonnull %0, i32 noundef range(i32 0, 2) %1, i32 noundef 1006)
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.at:                                            ; preds = %bb.ar
   call fastcc void @ehci_set_state(ptr noundef nonnull %0, i32 noundef range(i32 0, 2) %1, i32 noundef 1007)
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.au:                                            ; preds = %bb.ar
   call fastcc void @ehci_set_state(ptr noundef nonnull %0, i32 noundef range(i32 0, 2) %1, i32 noundef 1008)
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 default.unreachable:                              ; preds = %bb.ar
   unreachable
@@ -987,9 +987,9 @@ bb.cu:                                            ; preds = %bb.ct
   store i32 %i.jg, ptr %i.ji, align 4
   br label %bb.cv
 
-ehci_state_fetchqh.exit.thread:                   ; preds = %bb.bf, %bb.bg, %trace_usb_ehci_state.exit.i82, %ehci_trace_usbsts.exit34.i87
+ehci_state_fetchqh.exit.thread:                   ; preds = %bb.bg, %bb.bf, %trace_usb_ehci_state.exit.i82, %ehci_trace_usbsts.exit34.i87
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
-  br label %ehci_state_fetchentry.exit
+  br label %.loopexit193
 
 bb.cv:                                            ; preds = %bb.cs, %bb.ct, %bb.cr, %bb.cu
   %.sink232 = phi i32 [ 1010, %bb.cu ], [ 1013, %bb.cr ], [ 1009, %bb.ct ], [ 1009, %bb.cs ]
@@ -998,7 +998,7 @@ bb.cv:                                            ; preds = %bb.cs, %bb.ct, %bb.
   %i.jj = getelementptr inbounds nuw i8, ptr %.070, i64 40
   %i.jk = load i32, ptr %i.jj, align 8
   %i.jl = icmp eq i32 %i.jk, %1
-  br i1 %i.jl, label %ehci_state_fetchentry.exit, label %bb.cw
+  br i1 %i.jl, label %bb.ii, label %bb.cw
 
 bb.cw:                                            ; preds = %bb.cv
   call void @__assert_fail(ptr noundef nonnull @.str.92, ptr noundef nonnull @.str.24, i32 noundef 2068, ptr noundef nonnull @__PRETTY_FUNCTION__.ehci_advance_state) #16
@@ -1401,7 +1401,7 @@ ehci_state_advqueue.exit:                         ; preds = %bb.fk, %.sink.split
   %i.pb = getelementptr inbounds nuw i8, ptr %.041, i64 40
   %i.pc = load i32, ptr %i.pb, align 8
   call fastcc void @ehci_set_state(ptr noundef %i.pa, i32 noundef %i.pc, i32 noundef %.sink14)
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.fl:                                            ; preds = %bb.b
   %.not51 = icmp eq ptr %.041, null
@@ -1684,11 +1684,11 @@ ehci_set_fetch_addr.exit:                         ; preds = %bb.gs, %bb.gt
   %i.sr = load ptr, ptr %.041, align 8
   %i.ss = load i32, ptr %i.sk, align 8
   call fastcc void @ehci_set_state(ptr noundef %i.sr, i32 noundef %i.ss, i32 noundef 1005)
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.gu:                                            ; preds = %bb.gq
   call fastcc void @ehci_set_state(ptr noundef nonnull %i.sj, i32 noundef %i.sl, i32 noundef 1001)
-  br label %ehci_state_fetchentry.exit
+  br label %.loopexit193
 
 bb.gv:                                            ; preds = %bb.b
   %.not48 = icmp eq ptr %.041, null
@@ -1909,7 +1909,7 @@ bb.ia:                                            ; preds = %bb.hz
 
 bb.ib:                                            ; preds = %bb.ia, %bb.hz
   call fastcc void @ehci_state_executing(ptr noundef nonnull %.041)
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.ic:                                            ; preds = %bb.b
   %.not = icmp eq ptr %.041, null
@@ -1921,20 +1921,19 @@ bb.id:                                            ; preds = %bb.ic
 
 bb.ie:                                            ; preds = %bb.ic
   call fastcc void @ehci_state_writeback(ptr noundef nonnull %.041)
-  br i1 %.not.i, label %bb.if, label %ehci_state_fetchentry.exit
+  br i1 %.not.i, label %bb.if, label %bb.ii
 
 bb.if:                                            ; preds = %bb.ie
   store i32 512, ptr %i.a, align 4
-  br label %ehci_state_fetchentry.exit
+  br label %bb.ii
 
 bb.ig:                                            ; preds = %bb.b
   call void @g_assertion_message_expr(ptr noundef null, ptr noundef nonnull @.str.24, i32 noundef 2125, ptr noundef nonnull @__func__.ehci_advance_state, ptr noundef null) #16
   unreachable
 
-ehci_state_fetchentry.exit:                       ; preds = %bb.gu, %ehci_set_fetch_addr.exit, %ehci_state_fetchqh.exit.thread, %bb.an, %bb.au, %bb.at, %bb.as, %bb.cv, %bb.ie, %bb.if, %ehci_state_execute.exit, %bb.hw, %bb.ib, %ehci_state_fetchqtd.exit, %ehci_state_advqueue.exit, %ehci_state_fetchsitd.exit, %ehci_state_fetchitd.exit, %ehci_state_waitlisthead.exit
-  %.142 = phi ptr [ %.041, %ehci_state_waitlisthead.exit ], [ null, %ehci_state_fetchqh.exit.thread ], [ %.041, %bb.if ], [ %.070, %bb.cv ], [ %.041, %ehci_state_fetchitd.exit ], [ %.041, %ehci_state_fetchsitd.exit ], [ %.041, %ehci_state_advqueue.exit ], [ %.041, %ehci_state_fetchqtd.exit ], [ %.041, %bb.an ], [ %.041, %bb.hw ], [ %.041, %ehci_state_execute.exit ], [ %.041, %bb.ib ], [ %.041, %bb.ie ], [ %.041, %bb.at ], [ %.041, %bb.au ], [ %.041, %ehci_set_fetch_addr.exit ], [ %.041, %bb.gu ], [ %.041, %bb.as ]
-  %.140 = phi i32 [ %.039, %ehci_state_waitlisthead.exit ], [ %.039, %ehci_state_fetchqh.exit.thread ], [ %.039, %bb.if ], [ %.039, %bb.cv ], [ %i.nn, %ehci_state_fetchitd.exit ], [ %i.on, %ehci_state_fetchsitd.exit ], [ %.039, %ehci_state_advqueue.exit ], [ %.039, %ehci_state_fetchqtd.exit ], [ %.039, %bb.an ], [ %.039, %bb.hw ], [ %.039, %ehci_state_execute.exit ], [ %.039, %bb.ib ], [ %.039, %bb.ie ], [ %.039, %bb.at ], [ %.039, %bb.au ], [ %.039, %ehci_set_fetch_addr.exit ], [ %.039, %bb.gu ], [ %.039, %bb.as ] ; 2 uses
-  %.0 = phi i32 [ %.024, %ehci_state_waitlisthead.exit ], [ 0, %ehci_state_fetchqh.exit.thread ], [ 1, %bb.if ], [ 1, %bb.cv ], [ %.0110, %ehci_state_fetchitd.exit ], [ %.0126, %ehci_state_fetchsitd.exit ], [ 1, %ehci_state_advqueue.exit ], [ %.041144, %ehci_state_fetchqtd.exit ], [ 0, %bb.an ], [ %.0167, %bb.hw ], [ %.0167, %ehci_state_execute.exit ], [ 1, %bb.ib ], [ 1, %bb.ie ], [ 1, %bb.at ], [ 1, %bb.au ], [ 1, %ehci_set_fetch_addr.exit ], [ 0, %bb.gu ], [ 1, %bb.as ] ; 2 uses
+ehci_state_fetchentry.exit:                       ; preds = %ehci_state_execute.exit, %bb.hw, %ehci_state_fetchqtd.exit, %ehci_state_fetchsitd.exit, %ehci_state_fetchitd.exit
+  %.140 = phi i32 [ %i.on, %ehci_state_fetchsitd.exit ], [ %.039, %bb.hw ], [ %.039, %ehci_state_fetchqtd.exit ], [ %.039, %ehci_state_execute.exit ], [ %i.nn, %ehci_state_fetchitd.exit ] ; 2 uses
+  %.0 = phi i32 [ %.0126, %ehci_state_fetchsitd.exit ], [ %.0167, %bb.hw ], [ %.041144, %ehci_state_fetchqtd.exit ], [ %.0167, %ehci_state_execute.exit ], [ %.0110, %ehci_state_fetchitd.exit ] ; 2 uses
   %i.vc = icmp slt i32 %.0, 0
   %i.vd = icmp sgt i32 %.140, 16
   %or.cond = select i1 %i.vc, i1 true, i1 %i.vd
@@ -1954,11 +1953,14 @@ bb.ih:                                            ; preds = %ehci_state_fetchent
   call void @ehci_reset(ptr noundef %0)
   br label %.loopexit193
 
-bb.ii:                                            ; preds = %ehci_state_fetchentry.exit
-  %.not54 = icmp eq i32 %.0, 0
+bb.ii:                                            ; preds = %bb.as, %ehci_set_fetch_addr.exit, %bb.au, %bb.at, %bb.ie, %bb.ib, %ehci_state_advqueue.exit, %bb.cv, %bb.if, %ehci_state_waitlisthead.exit, %ehci_state_fetchentry.exit
+  %.0233 = phi i32 [ %.0, %ehci_state_fetchentry.exit ], [ 1, %bb.as ], [ 1, %bb.if ], [ 1, %ehci_set_fetch_addr.exit ], [ 1, %bb.au ], [ 1, %bb.at ], [ 1, %bb.ie ], [ 1, %bb.ib ], [ %.024, %ehci_state_waitlisthead.exit ], [ 1, %ehci_state_advqueue.exit ], [ 1, %bb.cv ]
+  %.140232 = phi i32 [ %.140, %ehci_state_fetchentry.exit ], [ %.039, %bb.as ], [ %.039, %bb.if ], [ %.039, %ehci_set_fetch_addr.exit ], [ %.039, %bb.au ], [ %.039, %bb.at ], [ %.039, %bb.ie ], [ %.039, %bb.ib ], [ %.039, %ehci_state_waitlisthead.exit ], [ %.039, %ehci_state_advqueue.exit ], [ %.039, %bb.cv ]
+  %.142231 = phi ptr [ %.041, %ehci_state_fetchentry.exit ], [ %.041, %bb.as ], [ %.041, %bb.if ], [ %.041, %ehci_set_fetch_addr.exit ], [ %.041, %bb.au ], [ %.041, %bb.at ], [ %.041, %bb.ie ], [ %.041, %bb.ib ], [ %.041, %ehci_state_waitlisthead.exit ], [ %.041, %ehci_state_advqueue.exit ], [ %.070, %bb.cv ]
+  %.not54 = icmp eq i32 %.0233, 0
   br i1 %.not54, label %.loopexit193, label %bb.b, !llvm.loop !31
 
-.loopexit193:                                     ; preds = %bb.ii, %.thread186
+.loopexit193:                                     ; preds = %bb.ii, %ehci_state_fetchqh.exit.thread, %bb.an, %bb.gu, %.thread186
   ret void
 }
 

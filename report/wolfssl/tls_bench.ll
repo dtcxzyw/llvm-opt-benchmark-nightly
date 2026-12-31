@@ -202,7 +202,7 @@ bb.bg:                                            ; preds = %bb.bf
 bb.bh:                                            ; preds = %bb.bg
   %i.ds = call fastcc i32 @SetupSocketAndListen(ptr noundef nonnull %i.b, i32 noundef %.0177330717)
   %.not232 = icmp eq i32 %i.ds, 0
-  br i1 %.not232, label %bb.bi, label %.critedge
+  br i1 %.not232, label %bb.bi, label %bb.db
 
 bb.bi:                                            ; preds = %bb.bh, %bb.bg
   %i.dt = load ptr, ptr @stderr, align 8, !tbaa !22
@@ -605,18 +605,21 @@ bb.da:                                            ; preds = %bb.bq, %bb.cz
   %i.ix = getelementptr inbounds nuw i8, ptr %i.ej, i64 1
   br i1 %.not235, label %.critedge, label %bb.bj
 
-.critedge:                                        ; preds = %bb.bj, %.thread, %bb.bf, %bb.bh, %SetupSupportedGroups.exit, %bb.ao, %bb.an, %bb.ah, %ShowCiphers.exit, %mygetopt.exit.thread262
-  %.0181349 = phi i32 [ %.0181423, %bb.an ], [ %.0181423, %mygetopt.exit.thread262 ], [ %.0181423, %ShowCiphers.exit ], [ %.0181423, %bb.ah ], [ %.0181348713, %SetupSupportedGroups.exit ], [ %.0181348714, %bb.ao ], [ 1, %bb.bh ], [ %.0181348713, %bb.bf ], [ %.0181348713, %.thread ], [ %.0181348713, %bb.bj ]
-  %.0171312 = phi i32 [ %.0171427, %bb.an ], [ %.0171427, %mygetopt.exit.thread262 ], [ %.0171427, %ShowCiphers.exit ], [ %.0171427, %bb.ah ], [ %.0171311721, %SetupSupportedGroups.exit ], [ %.0171311722, %bb.ao ], [ 0, %bb.bh ], [ %.0171311721, %bb.bf ], [ %.0171311721, %.thread ], [ %.0171311721, %bb.bj ]
-  %.7 = phi i32 [ 2, %bb.an ], [ 0, %mygetopt.exit.thread262 ], [ 0, %ShowCiphers.exit ], [ 2, %bb.ah ], [ 0, %SetupSupportedGroups.exit ], [ 0, %bb.ao ], [ -1, %bb.bh ], [ -125, %bb.bf ], [ %.1208498, %bb.bj ], [ %.6, %.thread ] ; 2 uses
-  %.0206 = phi ptr [ null, %bb.an ], [ null, %mygetopt.exit.thread262 ], [ null, %ShowCiphers.exit ], [ null, %bb.ah ], [ null, %SetupSupportedGroups.exit ], [ null, %bb.ao ], [ %i.dp, %bb.bh ], [ null, %bb.bf ], [ %i.dp, %.thread ], [ %i.dp, %bb.bj ] ; 2 uses
-  %.1200 = phi ptr [ null, %bb.an ], [ null, %mygetopt.exit.thread262 ], [ null, %ShowCiphers.exit ], [ null, %bb.ah ], [ %.0199, %SetupSupportedGroups.exit ], [ null, %bb.ao ], [ %.0199, %bb.bh ], [ %.0199, %bb.bf ], [ %.0199, %.thread ], [ %.0199, %bb.bj ] ; 2 uses
-  %i.iy = icmp eq i32 %.0181349, 0
-  %i.iz = icmp ne i32 %.0171312, 0
+.critedge:                                        ; preds = %bb.bj, %.thread, %bb.bf, %SetupSupportedGroups.exit, %bb.ao, %bb.an, %bb.ah, %ShowCiphers.exit, %mygetopt.exit.thread262
+  %.0181359 = phi i32 [ %.0181423, %bb.an ], [ %.0181423, %mygetopt.exit.thread262 ], [ %.0181423, %ShowCiphers.exit ], [ %.0181423, %bb.ah ], [ %.0181348713, %SetupSupportedGroups.exit ], [ %.0181348714, %bb.ao ], [ %.0181348713, %bb.bf ], [ %.0181348713, %.thread ], [ %.0181348713, %bb.bj ]
+  %.0171322 = phi i32 [ %.0171427, %bb.an ], [ %.0171427, %mygetopt.exit.thread262 ], [ %.0171427, %ShowCiphers.exit ], [ %.0171427, %bb.ah ], [ %.0171311721, %SetupSupportedGroups.exit ], [ %.0171311722, %bb.ao ], [ %.0171311721, %bb.bf ], [ %.0171311721, %.thread ], [ %.0171311721, %bb.bj ]
+  %.7 = phi i32 [ 2, %bb.an ], [ 0, %mygetopt.exit.thread262 ], [ 0, %ShowCiphers.exit ], [ 2, %bb.ah ], [ 0, %SetupSupportedGroups.exit ], [ 0, %bb.ao ], [ -125, %bb.bf ], [ %.1208498, %bb.bj ], [ %.6, %.thread ] ; 2 uses
+  %.0206 = phi ptr [ null, %bb.an ], [ null, %mygetopt.exit.thread262 ], [ null, %ShowCiphers.exit ], [ null, %bb.ah ], [ null, %SetupSupportedGroups.exit ], [ null, %bb.ao ], [ null, %bb.bf ], [ %i.dp, %.thread ], [ %i.dp, %bb.bj ] ; 2 uses
+  %.1200 = phi ptr [ null, %bb.an ], [ null, %mygetopt.exit.thread262 ], [ null, %ShowCiphers.exit ], [ null, %bb.ah ], [ %.0199, %SetupSupportedGroups.exit ], [ null, %bb.ao ], [ %.0199, %bb.bf ], [ %.0199, %.thread ], [ %.0199, %bb.bj ] ; 2 uses
+  %i.iy = icmp eq i32 %.0181359, 0
+  %i.iz = icmp ne i32 %.0171322, 0
   %or.cond7 = or i1 %i.iy, %i.iz
   br i1 %or.cond7, label %CloseAndCleanupListenSocket.exit, label %bb.db
 
-bb.db:                                            ; preds = %.critedge
+bb.db:                                            ; preds = %bb.bh, %.critedge
+  %.1200275 = phi ptr [ %.1200, %.critedge ], [ %.0199, %bb.bh ] ; 2 uses
+  %.0206273 = phi ptr [ %.0206, %.critedge ], [ %i.dp, %bb.bh ] ; 2 uses
+  %.7271 = phi i32 [ %.7, %.critedge ], [ -1, %bb.bh ] ; 2 uses
   %i.ja = load i32, ptr %i.b, align 4, !tbaa !9   ; 2 uses
   %.not259 = icmp eq i32 %i.ja, -1
   br i1 %.not259, label %CloseAndCleanupListenSocket.exit, label %bb.dc
@@ -627,20 +630,23 @@ bb.dc:                                            ; preds = %bb.db
   br label %CloseAndCleanupListenSocket.exit
 
 CloseAndCleanupListenSocket.exit:                 ; preds = %bb.dc, %bb.db, %.critedge
+  %.1200276 = phi ptr [ %.1200, %.critedge ], [ %.1200275, %bb.db ], [ %.1200275, %bb.dc ] ; 2 uses
+  %.0206274 = phi ptr [ %.0206, %.critedge ], [ %.0206273, %bb.db ], [ %.0206273, %bb.dc ] ; 2 uses
+  %.7272 = phi i32 [ %.7, %.critedge ], [ %.7271, %bb.db ], [ %.7271, %bb.dc ] ; 2 uses
   %i.jc = call i32 @wolfSSL_Cleanup() #16         ; 0 uses
-  %.not247 = icmp eq ptr %.0206, null
+  %.not247 = icmp eq ptr %.0206274, null
   br i1 %.not247, label %bb.de, label %bb.dd
 
 bb.dd:                                            ; preds = %CloseAndCleanupListenSocket.exit
-  call void @wolfSSL_Free(ptr noundef nonnull %.0206) #16
+  call void @wolfSSL_Free(ptr noundef nonnull %.0206274) #16
   br label %bb.de
 
 bb.de:                                            ; preds = %bb.dd, %CloseAndCleanupListenSocket.exit
-  %.not248 = icmp eq ptr %.1200, null
+  %.not248 = icmp eq ptr %.1200276, null
   br i1 %.not248, label %bb.dg, label %bb.df
 
 bb.df:                                            ; preds = %bb.de
-  call void @wolfSSL_Free(ptr noundef nonnull %.1200) #16
+  call void @wolfSSL_Free(ptr noundef nonnull %.1200276) #16
   br label %bb.dg
 
 bb.dg:                                            ; preds = %bb.df, %bb.de
@@ -648,14 +654,14 @@ bb.dg:                                            ; preds = %bb.df, %bb.de
 
 bb.dh:                                            ; preds = %bb.dg
   %i.jd = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 %.7, ptr %i.jd, align 8, !tbaa !18
+  store i32 %.7272, ptr %i.jd, align 8, !tbaa !18
   br label %bb.di
 
 bb.di:                                            ; preds = %bb.dh, %bb.dg
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #16
-  ret i32 %.7
+  ret i32 %.7272
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)

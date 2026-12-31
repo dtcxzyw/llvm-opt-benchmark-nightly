@@ -168,27 +168,29 @@ sub_1:                                            ; preds = %sub_0
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bh, i64 1
   %i.bk = load i8, ptr %i.bj, align 1
   %.not135 = icmp eq i8 %i.bk, 82
-  br i1 %.not135, label %.tail.a, label %sub_1118
+  br i1 %.not135, label %.tail.a, label %sub_0144.thread192
+
+sub_0144.thread192:                               ; preds = %sub_1
+  %2 = icmp eq i32 %0, 2
+  br label %sub_1118
 
 .tail.a:                                          ; preds = %sub_1
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bh, i64 2
   %i.bm = load i8, ptr %i.bl, align 1
   %i.bn = icmp eq i8 %i.bm, 0                     ; 3 uses
-  %i.bo = icmp eq i32 %0, 2
+  %3 = zext i1 %i.bn to i32
+  %i.bo = icmp eq i32 %0, 2                       ; 2 uses
   %or.cond3 = and i1 %i.bn, %i.bo
-  br i1 %or.cond3, label %bb.f, label %sub_0117.thread
-
-sub_0117.thread:                                  ; preds = %.tail.a
-  %2 = zext i1 %i.bn to i32
-  br label %sub_1118
+  br i1 %or.cond3, label %bb.f, label %sub_1118
 
 bb.f:                                             ; preds = %.tail.a
   %puts96 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.4) ; 0 uses
   br label %bb.w
 
-sub_1118:                                         ; preds = %sub_1, %sub_0117.thread
-  %i.bp = phi i32 [ %2, %sub_0117.thread ], [ 0, %sub_1 ] ; 2 uses
-  %i.bq = phi i1 [ %i.bn, %sub_0117.thread ], [ false, %sub_1 ] ; 2 uses
+sub_1118:                                         ; preds = %.tail.a, %sub_0144.thread192
+  %4 = phi i1 [ false, %sub_0144.thread192 ], [ %i.bn, %.tail.a ] ; 2 uses
+  %i.bp = phi i32 [ 0, %sub_0144.thread192 ], [ %3, %.tail.a ] ; 2 uses
+  %i.bq = phi i1 [ %2, %sub_0144.thread192 ], [ %i.bo, %.tail.a ]
   %i.br = getelementptr inbounds nuw i8, ptr %i.bh, i64 1
   %i.bs = load i8, ptr %i.br, align 1
   %.not137 = icmp eq i8 %i.bs, 65
@@ -203,11 +205,10 @@ sub_1118:                                         ; preds = %sub_1, %sub_0117.th
 bb.g:                                             ; preds = %.tail116
   %puts93 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.2) ; 0 uses
   %i.bw = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.10, i32 noundef 46) ; 0 uses
-  %.not195 = icmp eq i32 %0, 2
   %i.bx = add nsw i32 %0, -2
   %i.by = getelementptr inbounds nuw i8, ptr %1, i64 16
   %wide.trip.count = zext nneg i32 %i.bx to i64
-  br i1 %.not195, label %_ZN12_GLOBAL__N_113isTestSkippedEPKciPPc.exit.thread, label %.split.us
+  br i1 %i.bq, label %_ZN12_GLOBAL__N_113isTestSkippedEPKciPPc.exit.thread, label %.split.us
 
 .split.us:                                        ; preds = %bb.g, %bb.j
   %indvars.iv148 = phi i64 [ %indvars.iv.next149.pre-phi, %bb.j ], [ 0, %bb.g ] ; 3 uses
@@ -262,7 +263,7 @@ _ZN12_GLOBAL__N_113isTestSkippedEPKciPPc.exit.thread: ; preds = %bb.g, %_ZN12_GL
   %i.cx = tail call i64 @clock() #11
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cv, i64 8
   %i.cz = load ptr, ptr %i.cy, align 8, !tbaa !22
-  %i.da = tail call noundef i32 %i.cz(i32 noundef 2, ptr noundef %1)
+  %i.da = tail call noundef i32 %i.cz(i32 noundef 2, ptr noundef nonnull %1)
   %i.db = tail call i64 @clock() #11
   %i.dc = sub nsw i64 %i.db, %i.cx
   %i.dd = icmp eq i32 %i.da, -1
@@ -279,19 +280,19 @@ _ZN12_GLOBAL__N_113isTestSkippedEPKciPPc.exit.thread: ; preds = %bb.g, %_ZN12_GL
   %puts94 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.3) ; 0 uses
   br label %bb.w
 
-.thread111:                                       ; preds = %sub_0, %sub_1118, %.thread.a, %.tail116
-  %.079166 = phi ptr [ %1, %sub_0 ], [ %1, %.tail116 ], [ %i.be, %.thread.a ], [ %1, %sub_1118 ] ; 2 uses
-  %.082164 = phi i32 [ %0, %sub_0 ], [ %0, %.tail116 ], [ %i.bd, %.thread.a ], [ %0, %sub_1118 ]
-  %i.dj = phi i32 [ 0, %sub_0 ], [ 0, %.tail116 ], [ -1, %.thread.a ], [ 0, %sub_1118 ]
-  %3 = phi i1 [ false, %sub_0 ], [ %i.bq, %.tail116 ], [ false, %.thread.a ], [ %i.bq, %sub_1118 ]
-  %.075103108114 = phi i32 [ 0, %sub_0 ], [ %i.bp, %.tail116 ], [ 0, %.thread.a ], [ %i.bp, %sub_1118 ] ; 2 uses
-  %i.dk = zext nneg i32 %.075103108114 to i64
-  %i.dl = getelementptr inbounds nuw [8 x i8], ptr %.079166, i64 %i.dk
+.thread111:                                       ; preds = %sub_0, %sub_1118, %.tail116, %.thread.a
+  %5 = phi i32 [ -1, %.thread.a ], [ 0, %.tail116 ], [ 0, %sub_1118 ], [ 0, %sub_0 ]
+  %6 = phi i1 [ false, %.thread.a ], [ %4, %.tail116 ], [ %4, %sub_1118 ], [ false, %sub_0 ]
+  %i.dj = phi i32 [ 0, %.thread.a ], [ %i.bp, %.tail116 ], [ %i.bp, %sub_1118 ], [ 0, %sub_0 ] ; 2 uses
+  %.082104119129140 = phi i32 [ %i.bd, %.thread.a ], [ %0, %.tail116 ], [ %0, %sub_1118 ], [ %0, %sub_0 ]
+  %.079106118130138 = phi ptr [ %i.be, %.thread.a ], [ %1, %.tail116 ], [ %1, %sub_1118 ], [ %1, %sub_0 ] ; 2 uses
+  %i.dk = zext nneg i32 %i.dj to i64
+  %i.dl = getelementptr inbounds nuw [8 x i8], ptr %.079106118130138, i64 %i.dk
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dl, i64 8
   %i.dn = load ptr, ptr %i.dm, align 8, !tbaa !18 ; 2 uses
   %i.do = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.dn) #12
   %i.dp = add i64 %i.do, 1
-  %i.dq = call noalias ptr @malloc(i64 noundef %i.dp) #13 ; 7 uses
+  %i.dq = call noalias ptr @malloc(i64 noundef %i.dp) #13 ; 6 uses
   %i.dr = icmp eq ptr %i.dq, null
   br i1 %i.dr, label %.lr.ph, label %bb.k
 
@@ -320,13 +321,14 @@ tolower.exit.i:                                   ; preds = %tolower.exit.i, %to
   br i1 %.not.i, label %.lr.ph, label %tolower.exit.i, !llvm.loop !11
 
 .lr.ph:                                           ; preds = %tolower.exit.i, %.thread111, %bb.k
-  %i.ed = icmp eq i32 %.075103108114, 0
+  %.073204 = phi ptr [ null, %.thread111 ], [ %i.dq, %bb.k ], [ %i.dq, %tolower.exit.i ] ; 3 uses
+  %i.ed = icmp eq i32 %i.dj, 0
   br label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph, %bb.s
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.s ] ; 4 uses
-  %.180123 = phi ptr [ %.079166, %.lr.ph ], [ %.281, %bb.s ] ; 4 uses
-  %.183122 = phi i32 [ %.082164, %.lr.ph ], [ %.284, %bb.s ] ; 4 uses
+  %.180123 = phi ptr [ %.079106118130138, %.lr.ph ], [ %.281, %bb.s ] ; 4 uses
+  %.183122 = phi i32 [ %.082104119129140, %.lr.ph ], [ %.284, %bb.s ] ; 4 uses
   %i.ee = getelementptr inbounds nuw [16 x i8], ptr @_ZN12_GLOBAL__N_132cmakeGeneratedFunctionMapEntriesE, i64 %indvars.iv
   %i.ef = load ptr, ptr %i.ee, align 16, !tbaa !20 ; 2 uses
   %i.eg = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.ef) #12
@@ -361,10 +363,10 @@ tolower.exit:                                     ; preds = %tolower.exit.lr.ph,
 
 _ZN12_GLOBAL__N_19lowercaseEPKc.exit99:           ; preds = %tolower.exit, %bb.l, %bb.m
   %i.ev = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  br i1 %3, label %bb.n, label %bb.p
+  br i1 %6, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %_ZN12_GLOBAL__N_19lowercaseEPKc.exit99
-  %i.ew = call noundef ptr @strstr(ptr noundef nonnull dereferenceable(1) %i.ei, ptr noundef nonnull dereferenceable(1) %i.dq) #12
+  %i.ew = call noundef ptr @strstr(ptr noundef nonnull dereferenceable(1) %i.ei, ptr noundef nonnull dereferenceable(1) %.073204) #12
   %.not92 = icmp eq ptr %i.ew, null
   br i1 %.not92, label %bb.p, label %bb.o
 
@@ -377,7 +379,7 @@ bb.p:                                             ; preds = %bb.n, %_ZN12_GLOBAL
   br i1 %i.ed, label %bb.q, label %bb.s
 
 bb.q:                                             ; preds = %bb.p
-  %i.ez = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.ei, ptr noundef nonnull dereferenceable(1) %i.dq) #12
+  %i.ez = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.ei, ptr noundef nonnull dereferenceable(1) %.073204) #12
   %i.fa = icmp eq i32 %i.ez, 0
   br i1 %i.fa, label %bb.r, label %bb.s
 
@@ -398,14 +400,14 @@ bb.s:                                             ; preds = %bb.p, %bb.q, %bb.r,
   br i1 %i.ff, label %bb.l, label %._crit_edge, !llvm.loop !12
 
 ._crit_edge:                                      ; preds = %bb.s
-  call void @free(ptr noundef %i.dq) #11
+  call void @free(ptr noundef %.073204) #11
   br i1 %i.fe, label %bb.v, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %.thread.a, %._crit_edge
   %.172.lcssa193 = phi i32 [ %.2, %._crit_edge ], [ %i.ba, %.thread.a ] ; 2 uses
   %.180.lcssa192 = phi ptr [ %.281, %._crit_edge ], [ %i.be, %.thread.a ]
   %.183.lcssa191 = phi i32 [ %.284, %._crit_edge ], [ %i.bd, %.thread.a ]
-  %i.fg = phi i32 [ %i.dj, %._crit_edge ], [ %i.ba, %.thread.a ]
+  %i.fg = phi i32 [ %5, %._crit_edge ], [ %i.ba, %.thread.a ]
   %i.fh = icmp slt i32 %.172.lcssa193, 0
   br i1 %i.fh, label %bb.t, label %bb.u
 

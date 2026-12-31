@@ -205,7 +205,7 @@ _ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit: ; 
   br label %bb.i
 
 bb.i:                                             ; preds = %_ZN6hermes2vm13MutableHandleINS0_15StringPrimitiveEEC2ERNS0_15HandleRootOwnerEPS2_.exit._crit_edge, %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
-  %i.ba = phi i64 [ %.pre, %_ZN6hermes2vm13MutableHandleINS0_15StringPrimitiveEEC2ERNS0_15HandleRootOwnerEPS2_.exit._crit_edge ], [ %i.az, %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit ] ; 4 uses
+  %i.ba = phi i64 [ %.pre, %_ZN6hermes2vm13MutableHandleINS0_15StringPrimitiveEEC2ERNS0_15HandleRootOwnerEPS2_.exit._crit_edge ], [ %i.az, %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit ] ; 3 uses
   %i.bb = icmp ugt i64 %i.ba, -844424930131969
   %i.bc = and i64 %i.ba, 281474976710655          ; 4 uses
   %i.bd = icmp ne i64 %i.bc, 0
@@ -218,7 +218,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !371
   %i.bi = and i32 %i.bh, 2147483647
   %i.bj = icmp eq i32 %i.bi, 0
-  br i1 %i.bj, label %bb.k, label %bb.n
+  br i1 %i.bj, label %bb.k, label %bb.o
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %.sroa.0.0.copyload.i16 = load i64, ptr %1, align 8, !tbaa !61
@@ -255,16 +255,17 @@ bb.m:                                             ; preds = %_ZNSt6vectorIN6herm
   %.pre34 = and i64 %i.bz, 281474976710655
   br label %bb.n
 
-bb.n:                                             ; preds = %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit, %bb.m, %bb.j
-  %.pre-phi = phi i64 [ %i.bc, %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit ], [ %.pre34, %bb.m ], [ %i.bc, %bb.j ] ; 2 uses
-  %3 = phi i64 [ %i.ba, %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit ], [ %i.ca, %bb.m ], [ %i.ba, %bb.j ]
+bb.n:                                             ; preds = %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit, %bb.m
+  %.pre-phi = phi i64 [ %i.bc, %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit ], [ %.pre34, %bb.m ] ; 2 uses
+  %3 = phi i64 [ %i.ba, %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit ], [ %i.ca, %bb.m ]
   %i.cb = icmp ugt i64 %3, -844424930131969
   %i.cc = icmp ne i64 %.pre-phi, 0
   %i.cd = and i1 %i.cb, %i.cc
   br i1 %i.cd, label %bb.o, label %bb.p
 
-bb.o:                                             ; preds = %bb.n
-  %i.ce = inttoptr i64 %.pre-phi to ptr
+bb.o:                                             ; preds = %bb.j, %bb.n
+  %.pre-phi43 = phi i64 [ %.pre-phi, %bb.n ], [ %i.bc, %bb.j ]
+  %i.ce = inttoptr i64 %.pre-phi43 to ptr
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 4
   %i.cg = load i32, ptr %i.cf, align 4, !tbaa !371
   %i.ch = and i32 %i.cg, 2147483647

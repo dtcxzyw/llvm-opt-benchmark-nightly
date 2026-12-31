@@ -205,7 +205,7 @@ _ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_S3_ESaIS6_ENSt8__detail10_Se
   br i1 %i.dh, label %.lr.ph157, label %._crit_edge, !llvm.loop !1735
 
 bb.k:                                             ; preds = %._crit_edge
-  %i.di = extractvalue { ptr, i8 } %i.bw, 0       ; 3 uses
+  %i.di = extractvalue { ptr, i8 } %i.bw, 0       ; 4 uses
   %i.dj = extractvalue { ptr, i8 } %i.bw, 1
   %i.dk = trunc nuw i8 %i.dj to i1
   br i1 %i.dk, label %bb.q, label %bb.l
@@ -412,17 +412,19 @@ bb.ad:                                            ; preds = %bb.aa, %bb.ac, %bb.
 bb.ae:                                            ; preds = %bb.ad
   %i.gi = icmp ne ptr %i.gh, null                 ; 2 uses
   %i.gj = invoke noundef ptr @_ZN4Luau19getMutableTableTypeEPKNS_4TypeE(ptr noundef %i.fx)
-          to label %bb.af unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
+          to label %bb.af unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 4 uses
 
 bb.af:                                            ; preds = %bb.ae
   %i.gk = icmp ne ptr %i.gj, null
-  %10 = and i1 %i.gf, %i.gk
-  %.not.i = icmp ne ptr %i.fx, null
-  %i.gl = and i1 %.not.i, %10
+  %i.gl = and i1 %i.gf, %i.gk
   %or.cond.not = and i1 %i.gi, %i.gl
-  br i1 %or.cond.not, label %bb.ag, label %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125
+  br i1 %or.cond.not, label %10, label %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125
 
-bb.ag:                                            ; preds = %bb.af
+10:                                               ; preds = %bb.af
+  %.not.i = icmp eq ptr %i.fx, null
+  br i1 %.not.i, label %bb.am, label %bb.ag
+
+bb.ag:                                            ; preds = %10
   %i.gm = load i32, ptr %i.fx, align 8, !tbaa !572 ; 2 uses
   %i.gn = icmp eq i32 %i.gm, 10
   br i1 %i.gn, label %_ZN4Luau3getINS_13MetatableTypeEEEPKT_PKNS_4TypeE.exit, label %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit
@@ -498,35 +500,37 @@ bb.al:                                            ; preds = %.noexc124
 
 _ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125: ; preds = %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit, %bb.al, %bb.af
   %.162 = phi ptr [ %i.di, %bb.af ], [ %i.hc, %bb.al ], [ %.061132, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit ] ; 2 uses
-  %.1 = phi ptr [ %i.gj, %bb.af ], [ %i.hh, %bb.al ], [ %.0134, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit ] ; 5 uses
+  %.1 = phi ptr [ %i.gj, %bb.af ], [ %i.hh, %bb.al ], [ %.0134, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit ] ; 2 uses
   %i.hi = icmp ne ptr %.1, null
   %or.cond5 = and i1 %i.gi, %i.hi
   br i1 %or.cond5, label %bb.am, label %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125.thread
 
-bb.am:                                            ; preds = %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125
-  %i.hj = getelementptr inbounds nuw i8, ptr %.1, i64 184
+bb.am:                                            ; preds = %10, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125
+  %.1149 = phi ptr [ %.1, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125 ], [ %i.gj, %10 ] ; 4 uses
+  %.162148 = phi ptr [ %.162, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125 ], [ %i.di, %10 ]
+  %i.hj = getelementptr inbounds nuw i8, ptr %.1149, i64 184
   %i.hk = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt6vectorIPKN4Luau4TypeESaIS3_EEaSERKS5_(ptr noundef nonnull align 8 dereferenceable(24) %i.hj, ptr noundef nonnull align 8 dereferenceable(24) %3)
           to label %bb.an unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.an:                                            ; preds = %bb.am
-  %i.hl = getelementptr inbounds nuw i8, ptr %.1, i64 208
+  %i.hl = getelementptr inbounds nuw i8, ptr %.1149, i64 208
   %i.hm = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt6vectorIPKN4Luau11TypePackVarESaIS3_EEaSERKS5_(ptr noundef nonnull align 8 dereferenceable(24) %i.hl, ptr noundef nonnull align 8 dereferenceable(24) %4)
           to label %bb.ao unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ao:                                            ; preds = %bb.an
   %i.hn = load ptr, ptr %i.l, align 8, !tbaa !373
   %i.ho = getelementptr inbounds nuw i8, ptr %i.hn, i64 8
-  %i.hp = getelementptr inbounds nuw i8, ptr %.1, i64 232
+  %i.hp = getelementptr inbounds nuw i8, ptr %.1149, i64 232
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.hp, ptr noundef nonnull align 8 dereferenceable(32) %i.ho)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %bb.ao
-  %i.hq = getelementptr inbounds nuw i8, ptr %.1, i64 264
+  %i.hq = getelementptr inbounds nuw i8, ptr %.1149, i64 264
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.hq, ptr noundef nonnull align 4 dereferenceable(16) %5, i64 16, i1 false), !tbaa.struct !534
   br label %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125.thread
 
 _ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125.thread: ; preds = %.noexc124, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit, %_ZN4Luau7VariantIJNS_12TypeMismatchENS_13UnknownSymbolENS_15UnknownPropertyENS_9NotATableENS_17CannotExtendTableENS_27CannotCompareUnrelatedTypesENS_24OnlyTablesCanHaveMethodsENS_23DuplicateTypeDefinitionENS_13CountMismatchENS_23FunctionDoesNotTakeSelfENS_20FunctionRequiresSelfENS_17OccursCheckFailedENS_14UnknownRequireENS_30IncorrectGenericParameterCountENS_11SyntaxErrorENS_14CodeTooComplexENS_21UnificationTooComplexENS_27UnknownPropButFoundLikePropENS_12GenericErrorENS_13InternalErrorENS_32ConstraintSolvingIncompleteErrorENS_21CannotCallNonFunctionENS_16ExtraInformationENS_17DeprecatedApiUsedENS_25ModuleHasCyclicDependencyENS_25CyclicModuleGraphTooLargeENS_14IllegalRequireENS_29FunctionExitsWithoutReturningENS_25DuplicateGenericParameterENS_19CannotAssignToNeverENS_26CannotInferBinaryOperationENS_17MissingPropertiesENS_27SwappedGenericTypeParameterENS_19OptionalValueAccessENS_20MissingUnionPropertyENS_17TypesAreUnrelatedENS_23NormalizationTooComplexENS_16TypePackMismatchENS_40DynamicPropertyLookupOnExter115, %_ZN4Luau7VariantIJNS_12TypeMismatchENS_13UnknownSymbolENS_15UnknownPropertyENS_9NotATableENS_17CannotExtendTableENS_27CannotCompareUnrelatedTypesENS_24OnlyTablesCanHaveMethodsENS_23DuplicateTypeDefinitionENS_13CountMismatchENS_23FunctionDoesNotTakeSelfENS_20FunctionRequiresSelfENS_17OccursCheckFailedENS_14UnknownRequireENS_30IncorrectGenericParameterCountENS_11SyntaxErrorENS_14CodeTooComplexENS_21UnificationTooComplexENS_27UnknownPropButFoundLikePropENS_12GenericErrorENS_13InternalErrorENS_32ConstraintSolvingIncompleteErrorENS_21CannotCallNonFunctionENS_16ExtraInformationENS_17DeprecatedApiUsedENS_25ModuleHasCyclicDependencyENS_25CyclicModuleGraphTooLargeENS_14IllegalRequireENS_29FunctionExitsWithoutReturningENS_25DuplicateGenericParameterENS_19CannotAssignToNeverENS_26CannotInferBinaryOperationENS_17MissingPropertiesENS_27SwappedGenericTypeParameterENS_19OptionalValueAccessENS_20MissingUnionPropertyENS_17TypesAreUnrelatedENS_23NormalizationTooComplexENS_16TypePackMismatchENS_40DynamicPropertyLookupOnExternTy
-  %.075 = phi ptr [ %i.fp, %_ZN4Luau7VariantIJNS_12TypeMismatchENS_13UnknownSymbolENS_15UnknownPropertyENS_9NotATableENS_17CannotExtendTableENS_27CannotCompareUnrelatedTypesENS_24OnlyTablesCanHaveMethodsENS_23DuplicateTypeDefinitionENS_13CountMismatchENS_23FunctionDoesNotTakeSelfENS_20FunctionRequiresSelfENS_17OccursCheckFailedENS_14UnknownRequireENS_30IncorrectGenericParameterCountENS_11SyntaxErrorENS_14CodeTooComplexENS_21UnificationTooComplexENS_27UnknownPropButFoundLikePropENS_12GenericErrorENS_13InternalErrorENS_32ConstraintSolvingIncompleteErrorENS_21CannotCallNonFunctionENS_16ExtraInformationENS_17DeprecatedApiUsedENS_25ModuleHasCyclicDependencyENS_25CyclicModuleGraphTooLargeENS_14IllegalRequireENS_29FunctionExitsWithoutReturningENS_25DuplicateGenericParameterENS_19CannotAssignToNeverENS_26CannotInferBinaryOperationENS_17MissingPropertiesENS_27SwappedGenericTypeParameterENS_19OptionalValueAccessENS_20MissingUnionPropertyENS_17TypesAreUnrelatedENS_23NormalizationTooComplexENS_16TypePackMismatchENS_40DynamicPropertyLookupOnExter115 ], [ %i.dv, %_ZN4Luau7VariantIJNS_12TypeMismatchENS_13UnknownSymbolENS_15UnknownPropertyENS_9NotATableENS_17CannotExtendTableENS_27CannotCompareUnrelatedTypesENS_24OnlyTablesCanHaveMethodsENS_23DuplicateTypeDefinitionENS_13CountMismatchENS_23FunctionDoesNotTakeSelfENS_20FunctionRequiresSelfENS_17OccursCheckFailedENS_14UnknownRequireENS_30IncorrectGenericParameterCountENS_11SyntaxErrorENS_14CodeTooComplexENS_21UnificationTooComplexENS_27UnknownPropButFoundLikePropENS_12GenericErrorENS_13InternalErrorENS_32ConstraintSolvingIncompleteErrorENS_21CannotCallNonFunctionENS_16ExtraInformationENS_17DeprecatedApiUsedENS_25ModuleHasCyclicDependencyENS_25CyclicModuleGraphTooLargeENS_14IllegalRequireENS_29FunctionExitsWithoutReturningENS_25DuplicateGenericParameterENS_19CannotAssignToNeverENS_26CannotInferBinaryOperationENS_17MissingPropertiesENS_27SwappedGenericTypeParameterENS_19OptionalValueAccessENS_20MissingUnionPropertyENS_17TypesAreUnrelatedENS_23NormalizationTooComplexENS_16TypePackMismatchENS_40DynamicPropertyLookupOnExternTy ], [ %.162, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ %.162, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125 ], [ %i.hc, %.noexc124 ]
+  %.075 = phi ptr [ %i.fp, %_ZN4Luau7VariantIJNS_12TypeMismatchENS_13UnknownSymbolENS_15UnknownPropertyENS_9NotATableENS_17CannotExtendTableENS_27CannotCompareUnrelatedTypesENS_24OnlyTablesCanHaveMethodsENS_23DuplicateTypeDefinitionENS_13CountMismatchENS_23FunctionDoesNotTakeSelfENS_20FunctionRequiresSelfENS_17OccursCheckFailedENS_14UnknownRequireENS_30IncorrectGenericParameterCountENS_11SyntaxErrorENS_14CodeTooComplexENS_21UnificationTooComplexENS_27UnknownPropButFoundLikePropENS_12GenericErrorENS_13InternalErrorENS_32ConstraintSolvingIncompleteErrorENS_21CannotCallNonFunctionENS_16ExtraInformationENS_17DeprecatedApiUsedENS_25ModuleHasCyclicDependencyENS_25CyclicModuleGraphTooLargeENS_14IllegalRequireENS_29FunctionExitsWithoutReturningENS_25DuplicateGenericParameterENS_19CannotAssignToNeverENS_26CannotInferBinaryOperationENS_17MissingPropertiesENS_27SwappedGenericTypeParameterENS_19OptionalValueAccessENS_20MissingUnionPropertyENS_17TypesAreUnrelatedENS_23NormalizationTooComplexENS_16TypePackMismatchENS_40DynamicPropertyLookupOnExter115 ], [ %i.dv, %_ZN4Luau7VariantIJNS_12TypeMismatchENS_13UnknownSymbolENS_15UnknownPropertyENS_9NotATableENS_17CannotExtendTableENS_27CannotCompareUnrelatedTypesENS_24OnlyTablesCanHaveMethodsENS_23DuplicateTypeDefinitionENS_13CountMismatchENS_23FunctionDoesNotTakeSelfENS_20FunctionRequiresSelfENS_17OccursCheckFailedENS_14UnknownRequireENS_30IncorrectGenericParameterCountENS_11SyntaxErrorENS_14CodeTooComplexENS_21UnificationTooComplexENS_27UnknownPropButFoundLikePropENS_12GenericErrorENS_13InternalErrorENS_32ConstraintSolvingIncompleteErrorENS_21CannotCallNonFunctionENS_16ExtraInformationENS_17DeprecatedApiUsedENS_25ModuleHasCyclicDependencyENS_25CyclicModuleGraphTooLargeENS_14IllegalRequireENS_29FunctionExitsWithoutReturningENS_25DuplicateGenericParameterENS_19CannotAssignToNeverENS_26CannotInferBinaryOperationENS_17MissingPropertiesENS_27SwappedGenericTypeParameterENS_19OptionalValueAccessENS_20MissingUnionPropertyENS_17TypesAreUnrelatedENS_23NormalizationTooComplexENS_16TypePackMismatchENS_40DynamicPropertyLookupOnExternTy ], [ %.162148, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ %.162, %_ZN4Luau10getMutableINS_9TableTypeEEEPT_PKNS_4TypeE.exit125 ], [ %i.hc, %.noexc124 ]
   call void @_ZN4Luau17ApplyTypeFunctionD2Ev(ptr noundef nonnull align 8 dead_on_return(592) dereferenceable(592) %6) #35
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #35
   br label %bb.ap

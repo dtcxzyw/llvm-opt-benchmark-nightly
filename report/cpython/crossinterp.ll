@@ -202,17 +202,17 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.g = load i32, ptr %i.c, align 8, !tbaa !139  ; 2 uses
   %.not.i25 = icmp sgt i32 %i.g, -1
-  br i1 %.not.i25, label %bb.f, label %xi_error_resolve_current_exc.exit.thread
+  br i1 %.not.i25, label %bb.f, label %bb.l
 
 bb.f:                                             ; preds = %bb.e
   %i.h = add nsw i32 %i.g, -1                     ; 2 uses
   store i32 %i.h, ptr %i.c, align 8, !tbaa !139
   %i.i = icmp eq i32 %i.h, 0
-  br i1 %i.i, label %bb.g, label %xi_error_resolve_current_exc.exit.thread
+  br i1 %i.i, label %bb.g, label %bb.l
 
 bb.g:                                             ; preds = %bb.f
   tail call void @_Py_Dealloc(ptr noundef nonnull %i.c) #14
-  br label %xi_error_resolve_current_exc.exit.thread
+  br label %bb.l
 
 xi_error_resolve_current_exc.exit:                ; preds = %bb.c
   br i1 %i.d, label %xi_error_resolve_current_exc.exit.thread, label %xi_error_resolve_current_exc.exit.thread3
@@ -271,13 +271,13 @@ bb.k:                                             ; preds = %_PyErr_Occurred.exi
   tail call void (ptr, ...) @PyErr_FormatUnraisable(ptr noundef %i.k) #14
   br label %xi_error_resolve_current_exc.exit.thread
 
-xi_error_resolve_current_exc.exit.thread:         ; preds = %Py_DECREF.exit, %bb.g, %bb.f, %bb.e, %_PyErr_Occurred.exit, %bb.k, %xi_error_resolve_current_exc.exit
-  %.0 = phi ptr [ %i.k, %bb.k ], [ %i.k, %_PyErr_Occurred.exit ], [ null, %xi_error_resolve_current_exc.exit ], [ null, %bb.g ], [ null, %bb.e ], [ null, %bb.f ], [ %i.k, %Py_DECREF.exit ] ; 2 uses
+xi_error_resolve_current_exc.exit.thread:         ; preds = %Py_DECREF.exit, %_PyErr_Occurred.exit, %bb.k, %xi_error_resolve_current_exc.exit
+  %.0 = phi ptr [ %i.k, %bb.k ], [ %i.k, %_PyErr_Occurred.exit ], [ null, %xi_error_resolve_current_exc.exit ], [ %i.k, %Py_DECREF.exit ] ; 2 uses
   %i.v = icmp ne ptr %.0, null
   %or.cond.not = or i1 %i.v, %i.e
   br i1 %or.cond.not, label %bb.m, label %bb.l
 
-bb.l:                                             ; preds = %xi_error_resolve_current_exc.exit.thread
+bb.l:                                             ; preds = %bb.e, %bb.f, %bb.g, %xi_error_resolve_current_exc.exit.thread
   %i.w = getelementptr i8, ptr %0, i64 16         ; 2 uses
   %i.x = getelementptr i8, ptr %0, i64 8
   store ptr %i.w, ptr %i.x, align 8, !tbaa !285
@@ -290,7 +290,8 @@ bb.l:                                             ; preds = %xi_error_resolve_cu
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %xi_error_resolve_current_exc.exit.thread
-  ret ptr %.0
+  %.011 = phi ptr [ null, %bb.l ], [ %.0, %xi_error_resolve_current_exc.exit.thread ]
+  ret ptr %.011
 }
 
 ; Function Attrs: nounwind uwtable

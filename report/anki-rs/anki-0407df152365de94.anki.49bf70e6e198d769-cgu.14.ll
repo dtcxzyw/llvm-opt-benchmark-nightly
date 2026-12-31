@@ -205,12 +205,12 @@ bb.a:
   %i.ai = alloca [96 x i8], align 8               ; 7 uses
   %i.aj = alloca [40 x i8], align 8               ; 5 uses
   %i.ak = alloca [96 x i8], align 8               ; 6 uses
-  %i.al = alloca [96 x i8], align 8               ; 6 uses
+  %i.al = alloca [96 x i8], align 8               ; 7 uses
   %i.am = alloca [32 x i8], align 8               ; 8 uses
   %i.an = alloca [40 x i8], align 8               ; 5 uses
   %i.ao = alloca [32 x i8], align 8               ; 6 uses
-  %i.ap = alloca [96 x i8], align 8               ; 6 uses
-  %i.aq = alloca [32 x i8], align 8               ; 5 uses
+  %i.ap = alloca [96 x i8], align 8               ; 7 uses
+  %i.aq = alloca [32 x i8], align 8               ; 6 uses
   %i.ar = alloca [8 x i8], align 8                ; 4 uses
   %i.as = alloca [40 x i8], align 8               ; 5 uses
   %i.at = alloca [40 x i8], align 8               ; 33 uses
@@ -613,7 +613,7 @@ bb.ah:                                            ; preds = %.noexc111, %bb.ag
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aq), !noalias !4982
   %i.gr = load i8, ptr %.sroa.8.0..sroa_idx453.i.i.i.i, align 8, !range !42, !alias.scope !4983, !noalias !4962, !noundef !24
   %i.gs = trunc nuw i8 %i.gr to i1
-  br i1 %i.gs, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a", label %.lr.ph.i.i.i.i.i.i.i.i.i
+  br i1 %i.gs, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i", label %.lr.ph.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i:                         ; preds = %bb.ah, %.backedge.i.i.i.i.i.i.i.i.i
   %i.gt = load i64, ptr %i.gk, align 8, !range !76, !alias.scope !4983, !noalias !4962, !noundef !24
@@ -638,7 +638,7 @@ bb.ak:                                            ; preds = %bb.aj, %.lr.ph.i.i.
   %.sroa.6.0.copyload.i.i.i.i.i.i.i.i.i = load i8, ptr %.sroa.6446.0..sroa_idx447.i.i.i.i, align 8, !alias.scope !4983, !noalias !4962 ; 2 uses
   store i8 3, ptr %.sroa.6446.0..sroa_idx447.i.i.i.i, align 8, !alias.scope !4983, !noalias !4962
   %.not34.i.i.i.i.i.i.i.i.i = icmp eq i8 %.sroa.6.0.copyload.i.i.i.i.i.i.i.i.i, 3
-  br i1 %.not34.i.i.i.i.i.i.i.i.i, label %2, label %bb.bh
+  br i1 %.not34.i.i.i.i.i.i.i.i.i, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i", label %bb.bh
 
 bb.al:                                            ; preds = %bb.aj, %.noexc112
   call void @llvm.experimental.noalias.scope.decl(metadata !4985)
@@ -690,7 +690,7 @@ bb.ap:                                            ; preds = %bb.an
 .thread80.i.i.i.i.i.i.i.i.i:                      ; preds = %.noexc114
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !4986
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !4986
-  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a"
+  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a"
 
 bb.aq:                                            ; preds = %bb.an
   call void @llvm.lifetime.start.p0(ptr nonnull %i.af), !noalias !4989
@@ -808,7 +808,7 @@ bb.bf:                                            ; preds = %bb.bd, %bb.ax, %bb.
 "_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$14poll_read_head17h3b8603a78439225aE.exit.i.i.i.i.i.i.i.i.i": ; preds = %.noexc113, %bb.al
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !4986
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !4986
-  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a"
+  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i"
 
 .thread.sink.split.i.i.i.i.i.i.i.i.i:             ; preds = %.noexc114, %bb.ao
   store i8 1, ptr %.sroa.8.0..sroa_idx453.i.i.i.i, align 8, !alias.scope !4987, !noalias !4962
@@ -836,12 +836,12 @@ bb.bg:                                            ; preds = %"_ZN4core3ptr74drop
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !4986
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !4986
   %.not47.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.hv, null
-  br i1 %.not47.i.i.i.i.i.i.i.i.i, label %.backedge.i.i.i.i.i.i.i.i.i, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a"
+  br i1 %.not47.i.i.i.i.i.i.i.i.i, label %.backedge.i.i.i.i.i.i.i.i.i, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a"
 
 .backedge.i.i.i.i.i.i.i.i.i:                      ; preds = %.noexc120.a, %.noexc119.a, %.noexc117, %.thread.i.i.i.i.i.i.i.i.i
   %i.hw = load i8, ptr %.sroa.8.0..sroa_idx453.i.i.i.i, align 8, !range !42, !alias.scope !4983, !noalias !4962, !noundef !24
   %i.hx = trunc nuw i8 %i.hw to i1
-  br i1 %i.hx, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a", label %.lr.ph.i.i.i.i.i.i.i.i.i
+  br i1 %i.hx, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i", label %.lr.ph.i.i.i.i.i.i.i.i.i
 
 bb.bh:                                            ; preds = %bb.ak
   call void @llvm.lifetime.start.p0(ptr nonnull %i.at), !noalias !4986
@@ -852,16 +852,6 @@ bb.bh:                                            ; preds = %bb.ak
   %.off.i.i.i.i.i.i.i.i.i = add nsw i64 %i.hy, -1
   %switch.i.i.i.i.i.i.i.i.i = icmp ult i64 %.off.i.i.i.i.i.i.i.i.i, 2
   br i1 %switch.i.i.i.i.i.i.i.i.i, label %bb.bi, label %.critedge.i.i.i.i.i.i.i.i.i
-
-2:                                                ; preds = %bb.ak
-  %3 = invoke { i64, ptr } @"_ZN5hyper5proto2h14conn21Conn$LT$I$C$B$C$T$GT$20poll_read_keep_alive17hd18a3cb1c13e3ebdE"(ptr noalias noundef nonnull align 8 dereferenceable(712) %.val.i.i, ptr noalias noundef nonnull align 8 dereferenceable(32) %1)
-          to label %.noexc118 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !4984 ; 2 uses
-
-.noexc118:                                        ; preds = %2
-  %4 = extractvalue { i64, ptr } %3, 0
-  %5 = extractvalue { i64, ptr } %3, 1
-  %6 = trunc nuw i64 %4 to i1
-  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a"
 
 bb.bi:                                            ; preds = %bb.bh
   %i.hz = invoke { i64, ptr } @_ZN5hyper4body8incoming6Sender10poll_ready17h40a72bb8627c700aE(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.at, ptr noalias noundef nonnull align 8 dereferenceable(32) %1)
@@ -1265,7 +1255,7 @@ bb.dl:                                            ; preds = %bb.br
 
 bb.dm:                                            ; preds = %"_ZN4core3ptr78drop_in_place$LT$core..option..Option$LT$hyper..body..incoming..Sender$GT$$GT$17h302f8cc3fe6e4d37E.exit.i.i.i.i.i.i.i.i.i", %"_ZN4core3ptr78drop_in_place$LT$core..option..Option$LT$hyper..body..incoming..Sender$GT$$GT$17h302f8cc3fe6e4d37E.exit53.i.i.i.i.i.i.i.i.i"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.at), !noalias !4986
-  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a"
+  br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i"
 
 bb.dn:                                            ; preds = %bb.bn
   %i.lb = landingpad { ptr, i32 }
@@ -1521,23 +1511,35 @@ bb.es:                                            ; preds = %bb.dv, %bb.dn, %bb.
   invoke fastcc void @"_ZN4core3ptr50drop_in_place$LT$hyper..body..incoming..Sender$GT$17h634a5aa2b0876f91E"(ptr noalias noundef align 8 dereferenceable(40) %i.at) #33
           to label %.body unwind label %bb.cc, !noalias !4984
 
-"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a": ; preds = %.backedge.i.i.i.i.i.i.i.i.i, %bb.dm, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$14poll_read_head17h3b8603a78439225aE.exit.i.i.i.i.i.i.i.i.i", %bb.ah
+"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i": ; preds = %.backedge.i.i.i.i.i.i.i.i.i, %bb.dm, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$14poll_read_head17h3b8603a78439225aE.exit.i.i.i.i.i.i.i.i.i", %bb.ah
   call void @llvm.lifetime.end.p0(ptr nonnull %i.al), !noalias !4982
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ap), !noalias !4982
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aq), !noalias !4982
   br label %bb.et
 
-"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a": ; preds = %.noexc117, %.noexc118, %.thread80.i.i.i.i.i.i.i.i.i
-  %.sroa.7.3.i.i.i.i.i.i.i.i.i = phi ptr [ %5, %.noexc118 ], [ %i.he, %.thread80.i.i.i.i.i.i.i.i.i ], [ %i.hv, %.noexc117 ] ; 2 uses
-  %.sroa.0.3.i.i.i.i.i.i.i.i.i = phi i1 [ %6, %.noexc118 ], [ false, %.thread80.i.i.i.i.i.i.i.i.i ], [ false, %.noexc117 ]
+"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a": ; preds = %.noexc117, %.thread80.i.i.i.i.i.i.i.i.i
+  %.sroa.7.3.i.ph.i.i.i.i.i.i.i.i = phi ptr [ %i.he, %.thread80.i.i.i.i.i.i.i.i.i ], [ %i.hv, %.noexc117 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.al), !noalias !4982
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ap), !noalias !4982
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aq), !noalias !4982
-  %.not.i.i.i.i.i.i.i.i = icmp eq ptr %.sroa.7.3.i.i.i.i.i.i.i.i.i, null
-  %or.cond.i.i.i.i.i.i.i.i = select i1 %.sroa.0.3.i.i.i.i.i.i.i.i.i, i1 true, i1 %.not.i.i.i.i.i.i.i.i
+  br label %.thread.i.i.i.i.i.i
+
+"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i": ; preds = %bb.ak
+  %2 = invoke { i64, ptr } @"_ZN5hyper5proto2h14conn21Conn$LT$I$C$B$C$T$GT$20poll_read_keep_alive17hd18a3cb1c13e3ebdE"(ptr noalias noundef nonnull align 8 dereferenceable(712) %.val.i.i, ptr noalias noundef nonnull align 8 dereferenceable(32) %1)
+          to label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a" unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !4984 ; 2 uses
+
+"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a": ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i"
+  %3 = extractvalue { i64, ptr } %2, 0
+  %4 = extractvalue { i64, ptr } %2, 1            ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.al), !noalias !4982
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.ap), !noalias !4982
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.aq), !noalias !4982
+  %5 = trunc nuw i64 %3 to i1
+  %.not.i.i.i.i.i.i.i.i = icmp eq ptr %4, null
+  %or.cond.i.i.i.i.i.i.i.i = select i1 %5, i1 true, i1 %.not.i.i.i.i.i.i.i.i
   br i1 %or.cond.i.i.i.i.i.i.i.i, label %bb.et, label %.thread.i.i.i.i.i.i
 
-bb.et:                                            ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a", %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a"
+bb.et:                                            ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a", %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i"
   call void @llvm.experimental.noalias.scope.decl(metadata !5086)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.i.i.i.i.i.i.i)
   %i.nh = load i8, ptr %.sroa.8.0..sroa_idx453.i.i.i.i, align 8, !range !42, !alias.scope !5087, !noalias !4962, !noundef !24
@@ -1940,6 +1942,11 @@ bb.hw:                                            ; preds = %bb.hv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !5088
   br label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.thread.i.i.i.i.i.i.i.i"
 
+"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.i.i.i.i.i.i.i.i": ; preds = %bb.gy, %bb.fe, %"_ZN4core3pin14Pin$LT$Ptr$GT$3set17h1eccc409f0f1e604E.exit.i209.i.i.i.i.i.i.i.i.i"
+  %.sroa.13.5.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.13.2.ph.i.i.i.i.i.i.i.i.i, %"_ZN4core3pin14Pin$LT$Ptr$GT$3set17h1eccc409f0f1e604E.exit.i209.i.i.i.i.i.i.i.i.i" ], [ %i.od, %bb.fe ], [ %i.rg, %bb.gy ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i.i.i.i.i.i.i)
+  br label %.thread.i.i.i.i.i.i
+
 "_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.thread.i.i.i.i.i.i.i.i": ; preds = %.backedge.i32.i.i.i.i.i.i.i.i, %bb.fg, %.noexc124, %.loopexit.i.i.i.i.i.i.i.i.i, %bb.gq, %bb.et
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i.i.i.i.i.i.i)
   %i.tl = invoke { i64, ptr } @"_ZN5hyper5proto2h14conn21Conn$LT$I$C$B$C$T$GT$10poll_flush17hc229b337249850fcE"(ptr noalias noundef nonnull align 8 dereferenceable(712) %.val.i.i, ptr noalias noundef nonnull align 8 dereferenceable(32) %1)
@@ -1952,11 +1959,6 @@ bb.hw:                                            ; preds = %bb.hv
   %.not.i37.i.i.i.i.i.i.i.i = icmp eq ptr %i.tn, null
   %or.cond50.i.i.i.i.i.i.i.i = select i1 %i.to, i1 true, i1 %.not.i37.i.i.i.i.i.i.i.i
   br i1 %or.cond50.i.i.i.i.i.i.i.i, label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.thread.i.i.i.i.i.i.i.i", label %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i"
-
-"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.i.i.i.i.i.i.i.i": ; preds = %bb.gy, %bb.fe, %"_ZN4core3pin14Pin$LT$Ptr$GT$3set17h1eccc409f0f1e604E.exit.i209.i.i.i.i.i.i.i.i.i"
-  %.sroa.13.5.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.13.2.ph.i.i.i.i.i.i.i.i.i, %"_ZN4core3pin14Pin$LT$Ptr$GT$3set17h1eccc409f0f1e604E.exit.i209.i.i.i.i.i.i.i.i.i" ], [ %i.od, %bb.fe ], [ %i.rg, %bb.gy ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i.i.i.i.i.i.i)
-  br label %.thread.i.i.i.i.i.i
 
 "_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i": ; preds = %.noexc127
   %i.tp = invoke noundef nonnull align 8 ptr @_ZN5hyper5error5Error14new_body_write17haf1648a20fb92a84E(ptr noundef nonnull %i.tn)
@@ -2103,8 +2105,8 @@ bb.ip:                                            ; preds = %bb.in
   call void @llvm.lifetime.end.p0(ptr nonnull %i.au), !noalias !5114
   br label %.thread.i.i.i.i.i.i
 
-.thread.i.i.i.i.i.i:                              ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a", %bb.io, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i", %.thread14.i.i.i.i.i.i, %bb.ip, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.i.i.i.i.i.i.i.i"
-  %.sroa.14.1.ph9.i.i.i.i.i.i = phi ptr [ %i.uj, %.thread14.i.i.i.i.i.i ], [ %i.tp, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i" ], [ %i.va, %bb.ip ], [ %i.uy, %bb.io ], [ %.sroa.13.5.i.i.i.i.i.i.i.i.i, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.7.3.i.i.i.i.i.i.i.i.i, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a" ] ; 3 uses
+.thread.i.i.i.i.i.i:                              ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a", %bb.io, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i", %.thread14.i.i.i.i.i.i, %bb.ip, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.i.i.i.i.i.i.i.i", %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a"
+  %.sroa.14.1.ph9.i.i.i.i.i.i = phi ptr [ %i.uj, %.thread14.i.i.i.i.i.i ], [ %i.tp, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i" ], [ %i.va, %bb.ip ], [ %i.uy, %bb.io ], [ %.sroa.13.5.i.i.i.i.i.i.i.i.i, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.7.3.i.ph.i.i.i.i.i.i.i.i, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.thread.i.i.i.i.i.i.i.i.a" ], [ %4, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i.a" ] ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.14.1.ph9.i.i.i.i.i.i) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !5121)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !5122
@@ -2507,7 +2509,7 @@ bb.px:                                            ; preds = %bb.pv
   %.val92.pre = load ptr, ptr %i.ahc, align 8
   br label %bb.py
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.thread.i.i.i.i.i.i.i.i", %2, %bb.u, %bb.hp, %bb.fb, %bb.fa, %bb.ex, %bb.ev, %bb.di, %bb.eo, %bb.bg, %.noexc115, %.thread.sink.split.i.i.i.i.i.i.i.i.i, %bb.ap, %bb.am, %bb.ai, %bb.af, %bb.hx, %bb.hz, %bb.im, %bb.mt, %.invoke2626, %.invoke2624, %.invoke, %bb.pe, %bb.pd, %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.i.i.i, %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17hd933d1065e3b1d31E.exit.i.i", %bb.h, %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17hd933d1065e3b1d31E.exit.thread.i.i", %bb.q, %bb.w, %bb.fe, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i", %bb.ik, %bb.io, %bb.jv, %"_ZN4core3ptr673drop_in_place$LT$hyper_util..service..glue..TowerToHyperService$LT$tower..util..map_request..MapRequest$LT$axum..extension..AddExtension$LT$axum..routing..Router$C$axum..extract..connect_info..ConnectInfo$LT$core..net..socket_addr..SocketAddr$GT$$GT$$C$axum..serve..handle_connection$LT$tokio..net..tcp..listener..TcpListener$C$axum..extract..connect_info..IntoMakeServiceWithConnectInfo$LT$axum..routing..Router$C$core..net..socket_addr..SocketAddr$GT$$C$axum..extension..AddExtension$LT$axum..routing..Router$C$axum..extract..connect_info..ConnectInfo$LT$core..net..socket_addr..SocketAddr$GT$$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17h73a58aad228666c1E.exit.i.i.i.i", %bb.mn, %.noexc212, %bb.pw, %bb.pt, %bb.nj
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_write17he9a5f2ae20af1300E.exit.thread.i.i.i.i.i.i.i.i", %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$9poll_read17h5bb41bc53eb51215E.exit.i.i.i.i.i.i.i.i", %bb.u, %bb.hp, %bb.fb, %bb.fa, %bb.ex, %bb.ev, %bb.di, %bb.eo, %bb.bg, %.noexc115, %.thread.sink.split.i.i.i.i.i.i.i.i.i, %bb.ap, %bb.am, %bb.ai, %bb.af, %bb.hx, %bb.hz, %bb.im, %bb.mt, %.invoke2626, %.invoke2624, %.invoke, %bb.pe, %bb.pd, %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.i.i.i, %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17hd933d1065e3b1d31E.exit.i.i", %bb.h, %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17hd933d1065e3b1d31E.exit.thread.i.i", %bb.q, %bb.w, %bb.fe, %"_ZN5hyper5proto2h18dispatch32Dispatcher$LT$D$C$Bs$C$I$C$T$GT$10poll_flush17h0a85e679a8dae540E.exit.i.i.i.i.i.i.i.i", %bb.ik, %bb.io, %bb.jv, %"_ZN4core3ptr673drop_in_place$LT$hyper_util..service..glue..TowerToHyperService$LT$tower..util..map_request..MapRequest$LT$axum..extension..AddExtension$LT$axum..routing..Router$C$axum..extract..connect_info..ConnectInfo$LT$core..net..socket_addr..SocketAddr$GT$$GT$$C$axum..serve..handle_connection$LT$tokio..net..tcp..listener..TcpListener$C$axum..extract..connect_info..IntoMakeServiceWithConnectInfo$LT$axum..routing..Router$C$core..net..socket_addr..SocketAddr$GT$$C$axum..extension..AddExtension$LT$axum..routing..Router$C$axum..extract..connect_info..ConnectInfo$LT$core..net..socket_addr..SocketAddr$GT$$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17h73a58aad228666c1E.exit.i.i.i.i", %bb.mn, %.noexc212, %bb.pw, %bb.pt, %bb.nj
   %lpad.loopexit.split-lp3352 = landingpad { ptr, i32 }
           cleanup
   br label %.body

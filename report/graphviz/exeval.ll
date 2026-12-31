@@ -202,26 +202,27 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !27   ; 2 uses
   %.not = icmp eq ptr %i.b, null
-  br i1 %.not, label %bb.c, label %bb.b
+  br i1 %.not, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call fastcc ptr @eval(ptr noundef %0, ptr noundef nonnull %i.b, ptr noundef %2) ; 2 uses
+  %i.c = tail call fastcc ptr @eval(ptr noundef %0, ptr noundef nonnull %i.b, ptr noundef %2) ; 5 uses
   %i.d = load ptr, ptr %i.a, align 8, !tbaa !27
   %i.e = load i64, ptr %i.d, align 8, !tbaa !36
   %i.f = icmp eq i64 %i.e, 263
   br i1 %i.f, label %bb.g, label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sroa.04.0 = phi ptr [ %i.c, %bb.b ], [ null, %bb.a ] ; 5 uses
-  %i.g = ptrtoint ptr %.sroa.04.0 to i64          ; 2 uses
-  %i.h = icmp slt ptr %.sroa.04.0, null
-  %i.i = icmp sgt ptr %.sroa.04.0, inttoptr (i64 9 to ptr)
+bb.c:                                             ; preds = %bb.b
+  %i.g = ptrtoint ptr %i.c to i64                 ; 2 uses
+  %i.h = icmp slt ptr %i.c, null
+  %i.i = icmp sgt ptr %i.c, inttoptr (i64 9 to ptr)
   %or.cond = or i1 %i.h, %i.i
   br i1 %or.cond, label %bb.f, label %bb.d
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %bb.a, %bb.c
+  %4 = phi i64 [ %i.g, %bb.c ], [ 0, %bb.a ]      ; 2 uses
+  %.sroa.04.03 = phi ptr [ %i.c, %bb.c ], [ null, %bb.a ] ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.j, i64 %i.g ; 2 uses
+  %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.j, i64 %4 ; 2 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !41   ; 2 uses
   %.not39 = icmp eq ptr %i.l, null
   br i1 %.not39, label %bb.e, label %bb.g
@@ -233,11 +234,12 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not40, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e, %bb.c
-  tail call void (ptr, ...) @exerror(ptr noundef nonnull @.str.41, i64 noundef %i.g) #22
+  %5 = phi i64 [ %4, %bb.e ], [ %i.g, %bb.c ]
+  tail call void (ptr, ...) @exerror(ptr noundef nonnull @.str.41, i64 noundef %5) #22
   br label %bb.o
 
 bb.g:                                             ; preds = %bb.e, %bb.d, %bb.b
-  %.sroa.04.1 = phi ptr [ %.sroa.04.0, %bb.e ], [ %i.c, %bb.b ], [ %.sroa.04.0, %bb.d ]
+  %.sroa.04.1 = phi ptr [ %.sroa.04.03, %bb.e ], [ %i.c, %bb.b ], [ %.sroa.04.03, %bb.d ]
   %.030 = phi ptr [ %i.m, %bb.e ], [ null, %bb.b ], [ %i.l, %bb.d ] ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.n, i8 0, i64 80, i1 false)

@@ -112,7 +112,7 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 5 uses
   %i.d = alloca i64, align 8                      ; 5 uses
   %i.e = alloca ptr, align 8                      ; 7 uses
-  %i.f = alloca i8, align 1                       ; 11 uses
+  %i.f = alloca i8, align 1                       ; 10 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !80   ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 3 uses
@@ -515,12 +515,12 @@ bb.cz:                                            ; preds = %bb.cy, %bb.cx, %sel
   %.not192 = icmp eq i32 %i.ho, 0
   br i1 %.not192, label %.loopexit.thread, label %.lr.ph
 
-.loopexit.a:                                      ; preds = %bb.bo, %bb.bp, %bb.bq
+.loopexit.a:                                      ; preds = %bb.bq, %bb.bp, %bb.bo
   call void (ptr, ptr, ...) @Curl_failf(ptr noundef nonnull %1, ptr noundef nonnull @.str.25) #5
   store i32 0, ptr %i.bp, align 8, !tbaa !86
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
-  br label %recv_CONNECT_resp.exit
+  br label %bb.db
 
 .loopexit.thread.sink.split:                      ; preds = %bb.ch, %bb.br, %bb.bt, %bb.bu
   store i32 0, ptr %i.bp, align 8, !tbaa !86
@@ -538,14 +538,16 @@ bb.da:                                            ; preds = %.loopexit.thread
   %i.hq = call i32 @Curl_http_auth_act(ptr noundef nonnull %1) #5
   br label %recv_CONNECT_resp.exit
 
-recv_CONNECT_resp.exit:                           ; preds = %bb.da, %.thread138, %.loopexit.thread174, %.loopexit.a
-  %3 = phi i8 [ 0, %.thread138 ], [ 1, %.loopexit.a ], [ 1, %bb.da ], [ 1, %.loopexit.thread174 ] ; 6 uses
-  %.593 = phi i32 [ %.492.ph, %.thread138 ], [ 56, %.loopexit.a ], [ %i.hq, %bb.da ], [ %.185137, %.loopexit.thread174 ] ; 7 uses
+recv_CONNECT_resp.exit:                           ; preds = %bb.da, %.thread138, %.loopexit.thread174
+  %3 = phi i8 [ 0, %.thread138 ], [ 1, %.loopexit.thread174 ], [ 1, %bb.da ] ; 3 uses
+  %.593 = phi i32 [ %.492.ph, %.thread138 ], [ %.185137, %.loopexit.thread174 ], [ %i.hq, %bb.da ] ; 3 uses
   %i.hr = icmp ne i32 %.593, 0                    ; 2 uses
   %or.cond25 = and i1 %.not45, %i.hr
   br i1 %or.cond25, label %bb.db, label %bb.df
 
-bb.db:                                            ; preds = %recv_CONNECT_resp.exit
+bb.db:                                            ; preds = %recv_CONNECT_resp.exit, %.loopexit.a
+  %4 = phi i8 [ 1, %.loopexit.a ], [ %3, %recv_CONNECT_resp.exit ] ; 4 uses
+  %.593215 = phi i32 [ 56, %.loopexit.a ], [ %.593, %recv_CONNECT_resp.exit ] ; 5 uses
   %i.hs = load i32, ptr %i.bk, align 1
   %i.ht = and i32 %i.hs, 134217728
   %.not167 = icmp eq i32 %i.ht, 0
@@ -570,9 +572,8 @@ bb.de:                                            ; preds = %bb.dc, %bb.dd
   br i1 %i.ib, label %.thread217, label %.loopexit228
 
 .thread217:                                       ; preds = %bb.de
-  store i8 %3, ptr %i.f, align 1
-  call void (ptr, ptr, ptr, ...) @Curl_trc_cf_infof(ptr noundef nonnull %1, ptr noundef nonnull %0, ptr noundef nonnull @.str.16, i32 noundef %.593) #5
-  br label %.thread224
+  call void (ptr, ptr, ptr, ...) @Curl_trc_cf_infof(ptr noundef nonnull %1, ptr noundef nonnull %0, ptr noundef nonnull @.str.16, i32 noundef %.593215) #5
+  br label %.thread224.loopexit
 
 bb.df:                                            ; preds = %recv_CONNECT_resp.exit
   br i1 %i.hr, label %.loopexit228, label %bb.dg
@@ -864,9 +865,9 @@ bb.et:                                            ; preds = %bb.es, %bb.er
   call void (ptr, ptr, ...) @Curl_infof(ptr noundef nonnull %1, ptr noundef nonnull @.str.21, i32 noundef %i.ll) #5
   br label %.loopexit67
 
-.loopexit228:                                     ; preds = %bb.df, %bb.dg, %bb.de, %bb.dd, %bb.db
-  %.0313 = phi i32 [ %.593, %bb.dd ], [ %.593, %bb.de ], [ %.593, %bb.db ], [ %i.id, %bb.dg ], [ %.593, %bb.df ]
-  %i.lm = phi i8 [ %3, %bb.dd ], [ %3, %bb.de ], [ %3, %bb.db ], [ %i.ic, %bb.dg ], [ %3, %bb.df ]
+.loopexit228:                                     ; preds = %bb.df, %bb.dg, %bb.db, %bb.dd, %bb.de
+  %.0313 = phi i32 [ %.593215, %bb.db ], [ %.593215, %bb.de ], [ %.593215, %bb.dd ], [ %.593, %bb.df ], [ %i.id, %bb.dg ]
+  %i.lm = phi i8 [ %4, %bb.db ], [ %4, %bb.de ], [ %4, %bb.dd ], [ %3, %bb.df ], [ %i.ic, %bb.dg ]
   store i8 %i.lm, ptr %i.f, align 1
   br label %bb.eu
 
@@ -875,12 +876,14 @@ bb.eu:                                            ; preds = %.loopexit228, %send
   %.not184 = icmp eq i32 %.1, 0
   br i1 %.not184, label %.loopexit67, label %.thread224
 
-.thread224.loopexit:                              ; preds = %start_CONNECT.exit
-  store i8 1, ptr %i.f, align 1
+.thread224.loopexit:                              ; preds = %start_CONNECT.exit, %.thread217
+  %5 = phi i8 [ %4, %.thread217 ], [ 1, %start_CONNECT.exit ]
+  %.1231.ph = phi i32 [ %.593215, %.thread217 ], [ %.034, %start_CONNECT.exit ]
+  store i8 %5, ptr %i.f, align 1
   br label %.thread224
 
-.thread224:                                       ; preds = %.thread224.loopexit, %.thread217, %bb.t, %bb.eu
-  %.1227 = phi i32 [ %.1, %bb.eu ], [ 28, %bb.t ], [ %.593, %.thread217 ], [ %.034, %.thread224.loopexit ] ; 2 uses
+.thread224:                                       ; preds = %.thread224.loopexit, %bb.t, %bb.eu
+  %.1231 = phi i32 [ %.1, %bb.eu ], [ 28, %bb.t ], [ %.1231.ph, %.thread224.loopexit ] ; 2 uses
   %i.ln = load i32, ptr %i.bj, align 8, !tbaa !85
   %i.lo = icmp eq i32 %i.ln, 5
   br i1 %i.lo, label %.critedge, label %bb.ev
@@ -963,7 +966,7 @@ bb.fc:                                            ; preds = %tunnel_is_establish
   br label %tunnel_init.exit.thread
 
 .critedge:                                        ; preds = %tunnel_is_established.exit, %bb.fb, %.thread224, %h1_tunnel_go_state.exit199
-  %.0144 = phi i32 [ 7, %h1_tunnel_go_state.exit199 ], [ %.1227, %bb.fb ], [ %.1227, %.thread224 ], [ 56, %tunnel_is_established.exit ]
+  %.0144 = phi i32 [ 7, %h1_tunnel_go_state.exit199 ], [ %.1231, %bb.fb ], [ %.1231, %.thread224 ], [ 56, %tunnel_is_established.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #5
   store i8 0, ptr %2, align 1, !tbaa !100
   br label %tunnel_init.exit.thread

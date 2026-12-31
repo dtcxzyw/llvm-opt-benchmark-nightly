@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.ax, label %bb.d, label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %i.ay = tail call noundef ptr @_RNvMNtCsiU5vK8fN4ZC_11ide_assists14assist_contextNtB2_13AssistContext27find_token_syntax_at_offset(ptr noundef nonnull align 8 %1, i16 noundef 153) ; 11 uses
+  %i.ay = tail call noundef ptr @_RNvMNtCsiU5vK8fN4ZC_11ide_assists14assist_contextNtB2_13AssistContext27find_token_syntax_at_offset(ptr noundef nonnull align 8 %1, i16 noundef 153) ; 12 uses
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 336
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 328
   %i.bb = load i32, ptr %i.ba, align 8, !noundef !5
@@ -213,7 +213,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.b
   %i.bd = invoke noundef i16 @_RNvMs5_NtCs9GitHPCrz2Q_5rowan3apiINtB5_11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageE4kindCsiU5vK8fN4ZC_11ide_assists(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.aw)
-          to label %bb.af unwind label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit
+          to label %bb.af unwind label %2
 
 bb.e:                                             ; preds = %bb.b
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.av) ]
@@ -414,17 +414,6 @@ bb.ae:                                            ; preds = %bb.ac
           filter [0 x ptr] zeroinitializer        ; 0 uses
   call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #30
   unreachable
-
-_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit: ; preds = %bb.d
-  %lpad.thr_comm.split-lp = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.av) ]
-  %2 = getelementptr inbounds nuw i8, ptr %i.av, i64 48 ; 2 uses
-  %3 = load i32, ptr %2, align 4, !noundef !5
-  %4 = add i32 %3, -1                             ; 2 uses
-  store i32 %4, ptr %2, align 4
-  %5 = icmp eq i32 %4, 0
-  br i1 %5, label %bb.bi, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit154
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit132.sink.split: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4AttrEECsiU5vK8fN4ZC_11ide_assists.exit, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBI_7sources10successors10SuccessorsNtNtCs9GitHPCrz2Q_5rowan6cursor10SyntaxNodeNvMs4_B1R_B1P_6parentENvYINtNtB1T_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtNtB4_7convert4FromB1P_E4fromEECsiU5vK8fN4ZC_11ide_assists.exit146
   call void @_RNvNtCs9GitHPCrz2Q_5rowan6cursor4free(ptr noundef nonnull %i.av) #33
@@ -671,11 +660,22 @@ bb.bh:                                            ; preds = %.body137.thread
   invoke void @_RNvNtCs9GitHPCrz2Q_5rowan6cursor4free(ptr noundef nonnull %i.av) #33
           to label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit154 unwind label %bb.w
 
-_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit154: ; preds = %.thread269.thread, %bb.cf, %.thread269, %.body137.thread, %bb.bh, %bb.f, %.body, %bb.ih, %bb.ig, %bb.ii, %bb.id, %bb.ie, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit, %bb.bi, %bb.if, %bb.ic, %bb.ib
-  %.pn88.pn = phi { ptr, i32 } [ %.pn70.ph, %.body137.thread ], [ %.pn88, %bb.ib ], [ %.pn88, %bb.if ], [ %.pn88, %bb.ic ], [ %.pn88, %bb.id ], [ %.pn70.ph, %bb.bh ], [ %.pn77274370, %bb.cf ], [ %.pn77274370, %.thread269.thread ], [ %i.uo, %bb.ih ], [ %lpad.thr_comm.split-lp, %bb.bi ], [ %lpad.thr_comm.split-lp, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.pn88, %bb.ie ], [ %i.uo, %bb.ii ], [ %i.uo, %bb.ig ], [ %.pn, %.body ], [ %.pn, %bb.f ], [ %i.gg, %.thread269 ]
+_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit154: ; preds = %.thread269.thread, %bb.cf, %.thread269, %.body137.thread, %bb.bh, %bb.f, %.body, %bb.ih, %bb.ig, %bb.ii, %bb.id, %bb.ie, %2, %bb.bi, %bb.if, %bb.ic, %bb.ib
+  %.pn88.pn = phi { ptr, i32 } [ %.pn70.ph, %.body137.thread ], [ %.pn88, %bb.ib ], [ %.pn88, %bb.if ], [ %.pn88, %bb.ic ], [ %.pn88, %bb.id ], [ %i.gg, %.thread269 ], [ %i.uo, %bb.ih ], [ %.pn77274370, %.thread269.thread ], [ %lpad.thr_comm.split-lp, %bb.bi ], [ %lpad.thr_comm.split-lp, %2 ], [ %.pn88, %bb.ie ], [ %i.uo, %bb.ii ], [ %i.uo, %bb.ig ], [ %.pn, %.body ], [ %.pn, %bb.f ], [ %.pn77274370, %bb.cf ], [ %.pn70.ph, %bb.bh ]
   resume { ptr, i32 } %.pn88.pn
 
-bb.bi:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit
+2:                                                ; preds = %bb.d
+  %lpad.thr_comm.split-lp = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.av) ]
+  %3 = getelementptr inbounds nuw i8, ptr %i.av, i64 48 ; 2 uses
+  %4 = load i32, ptr %3, align 4, !noundef !5
+  %5 = add i32 %4, -1                             ; 2 uses
+  store i32 %5, ptr %3, align 4
+  %6 = icmp eq i32 %5, 0
+  br i1 %6, label %bb.bi, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit154
+
+bb.bi:                                            ; preds = %2
   invoke void @_RNvNtCs9GitHPCrz2Q_5rowan6cursor4free(ptr noundef nonnull %i.av) #33
           to label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEECsiU5vK8fN4ZC_11ide_assists.exit154 unwind label %bb.w
 
@@ -861,6 +861,7 @@ bb.ce:                                            ; preds = %bb.cd
 
 .thread269.thread:                                ; preds = %bb.ce, %bb.cd, %.thread269
   %.pn77274370 = phi { ptr, i32 } [ %i.gg, %.thread269 ], [ %lpad.thr_comm276, %bb.cd ], [ %lpad.thr_comm276, %bb.ce ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ay) ]
   %i.gp = getelementptr inbounds nuw i8, ptr %i.ay, i64 48 ; 2 uses
   %i.gq = load i32, ptr %i.gp, align 4, !noundef !5
   %i.gr = add i32 %i.gq, -1                       ; 2 uses

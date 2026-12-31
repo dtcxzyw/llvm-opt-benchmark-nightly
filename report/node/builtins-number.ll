@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %bb.i
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 8
   %.0.copyload.i = load double, ptr %i.bn, align 2 ; 6 uses
   %or.cond.i = fcmp ueq double %.0.copyload.i, 0.000000e+00
-  br i1 %or.cond.i, label %.critedge, label %bb.l
+  br i1 %or.cond.i, label %bb.s, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.bo = tail call double @llvm.fabs.f64(double %.0.copyload.i)
@@ -227,8 +227,8 @@ bb.p:                                             ; preds = %_ZN2v88internal6Obj
   %i.bv = load i64, ptr %i.bu, align 8
   br label %bb.aa
 
-.critedge:                                        ; preds = %bb.j, %bb.k, %bb.l, %bb.o, %bb.n
-  %.0.ph = phi double [ %i.bk, %bb.j ], [ 0.000000e+00, %bb.k ], [ %.0.copyload.i, %bb.l ], [ %i.bt, %bb.o ], [ %i.br, %bb.n ] ; 3 uses
+.critedge:                                        ; preds = %bb.j, %bb.l, %bb.o, %bb.n
+  %.0.ph = phi double [ %i.bk, %bb.j ], [ %i.br, %bb.n ], [ %.0.copyload.i, %bb.l ], [ %i.bt, %bb.o ] ; 3 uses
   %i.bw = fcmp olt double %.0.ph, 0.000000e+00
   %i.bx = fcmp ogt double %.0.ph, 1.000000e+02
   %or.cond = or i1 %i.bw, %i.bx
@@ -252,7 +252,8 @@ _ZN2v88internal11FactoryBaseINS0_7FactoryEE25NewStringFromAsciiCheckedEPKcNS0_14
   %i.cc = call i64 @_ZN2v88internal7Isolate5ThrowENS0_6TaggedINS0_6ObjectEEEPNS0_15MessageLocationE(ptr noundef nonnull align 8 dereferenceable(64320) %2, i64 %i.cb, ptr noundef null) #6
   br label %bb.aa
 
-bb.s:                                             ; preds = %.critedge
+bb.s:                                             ; preds = %bb.k, %.critedge
+  %.0.ph143 = phi double [ %.0.ph, %.critedge ], [ 0.000000e+00, %bb.k ]
   %i.cd = fcmp uno double %i.bc, 0.000000e+00
   br i1 %i.cd, label %bb.t, label %bb.u
 
@@ -282,7 +283,7 @@ bb.x:                                             ; preds = %bb.v
 
 bb.y:                                             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  %i.cn = fptosi double %.0.ph to i32
+  %i.cn = fptosi double %.0.ph143 to i32
   %i.co = call { i64, ptr } @_ZN2v88internal23DoubleToFixedStringViewEdiNS_4base6VectorIcEE(double noundef %i.bc, i32 noundef %i.cn, ptr nonnull %i.a, i64 123) #6 ; 2 uses
   %i.cp = extractvalue { i64, ptr } %i.co, 0
   %i.cq = extractvalue { i64, ptr } %i.co, 1

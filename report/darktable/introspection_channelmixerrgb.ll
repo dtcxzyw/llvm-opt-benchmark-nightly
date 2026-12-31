@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #31
   store float 0.000000e+00, ptr %i.b, align 4, !tbaa !12
   switch i32 %0, label %.thread [
-    i32 0, label %bb.x
+    i32 0, label %bb.y
     i32 3, label %bb.b
     i32 1, label %bb.c
     i32 4, label %bb.d
@@ -216,10 +216,10 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  br label %bb.x
+  br label %bb.y
 
 bb.c:                                             ; preds = %bb.a
-  br label %bb.x
+  br label %bb.y
 
 bb.d:                                             ; preds = %bb.a
   %i.c = icmp ugt i32 %6, 11
@@ -382,17 +382,19 @@ bb.w:                                             ; preds = %bb.v
   %.pre29 = load float, ptr %i.b, align 4
   br label %bb.x
 
-bb.x:                                             ; preds = %bb.a, %._crit_edge, %CCT_to_xy_blackbody.exit, %CCT_to_xy_daylight.exit, %bb.g, %bb.e, %bb.c, %bb.b
-  %8 = phi float [ %.pre29, %._crit_edge ], [ %i.bn, %CCT_to_xy_blackbody.exit ], [ %i.ah, %CCT_to_xy_daylight.exit ], [ f0x3EAAAAAB, %bb.b ], [ 4.074500e-01, %bb.c ], [ %i.n, %bb.g ], [ %i.h, %bb.e ], [ 3.585000e-01, %bb.a ] ; 2 uses
-  %9 = phi float [ %.pre, %._crit_edge ], [ %.038.i, %CCT_to_xy_blackbody.exit ], [ %.0.i, %CCT_to_xy_daylight.exit ], [ f0x3EAAAAAB, %bb.b ], [ 4.475700e-01, %bb.c ], [ %i.l, %bb.g ], [ %i.f, %bb.e ], [ 3.456700e-01, %bb.a ] ; 2 uses
+bb.x:                                             ; preds = %._crit_edge, %CCT_to_xy_blackbody.exit, %CCT_to_xy_daylight.exit, %bb.g, %bb.e
+  %8 = phi float [ %.pre29, %._crit_edge ], [ %i.bn, %CCT_to_xy_blackbody.exit ], [ %i.ah, %CCT_to_xy_daylight.exit ], [ %i.n, %bb.g ], [ %i.h, %bb.e ] ; 2 uses
+  %9 = phi float [ %.pre, %._crit_edge ], [ %.038.i, %CCT_to_xy_blackbody.exit ], [ %.0.i, %CCT_to_xy_daylight.exit ], [ %i.l, %bb.g ], [ %i.f, %bb.e ] ; 2 uses
   %i.br = fcmp reassoc nsz arcp contract afn une float %9, 0.000000e+00
   %i.bs = fcmp reassoc nsz arcp contract afn une float %8, 0.000000e+00
   %or.cond5 = select i1 %i.br, i1 %i.bs, i1 false
   br i1 %or.cond5, label %bb.y, label %.thread
 
-bb.y:                                             ; preds = %bb.x
-  store float %9, ptr %3, align 4, !tbaa !12
-  store float %8, ptr %4, align 4, !tbaa !12
+bb.y:                                             ; preds = %bb.a, %bb.b, %bb.c, %bb.x
+  %10 = phi float [ %9, %bb.x ], [ 4.475700e-01, %bb.c ], [ f0x3EAAAAAB, %bb.b ], [ 3.456700e-01, %bb.a ]
+  %11 = phi float [ %8, %bb.x ], [ 4.074500e-01, %bb.c ], [ f0x3EAAAAAB, %bb.b ], [ 3.585000e-01, %bb.a ]
+  store float %10, ptr %3, align 4, !tbaa !12
+  store float %11, ptr %4, align 4, !tbaa !12
   br label %.thread
 
 .thread:                                          ; preds = %bb.a, %bb.d, %bb.f, %bb.x, %bb.w, %bb.v, %bb.y

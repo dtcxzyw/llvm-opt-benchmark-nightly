@@ -205,9 +205,9 @@ bb.hy:                                            ; preds = %bb.hx
   br label %_ssa_result_info.exit3674
 
 _ssa_result_info.exit3674:                        ; preds = %bb.hx, %bb.hy, %bb.hw, %bb.ho, %bb.hp, %bb.hq, %bb.hr, %bb.hs
-  %.42088 = phi i32 [ -1, %bb.ho ], [ -1, %bb.hs ], [ -1, %bb.hp ], [ -1, %bb.hr ], [ -1, %bb.hq ], [ -486539265, %bb.hx ], [ -1, %bb.hw ], [ %i.apt, %bb.hy ]
-  %.12068 = phi i64 [ %i.aow, %bb.ho ], [ %i.aoo, %bb.hs ], [ %i.aoo, %bb.hp ], [ %i.aoo, %bb.hr ], [ %i.aoo, %bb.hq ], [ %i.aoo, %bb.hx ], [ %i.aoo, %bb.hw ], [ %i.aoo, %bb.hy ] ; 4 uses
-  %.12007 = phi i32 [ %i.aoq, %bb.ho ], [ %.020064123, %bb.hs ], [ %.020064123, %bb.hp ], [ %.020064123, %bb.hr ], [ %.020064123, %bb.hq ], [ %.020064123, %bb.hx ], [ %.020064123, %bb.hw ], [ %.020064123, %bb.hy ] ; 5 uses
+  %.42088 = phi i32 [ -1, %bb.ho ], [ -1, %bb.hs ], [ -1, %bb.hp ], [ -1, %bb.hr ], [ -1, %bb.hq ], [ %i.apt, %bb.hy ], [ -1, %bb.hw ], [ -486539265, %bb.hx ]
+  %.12068 = phi i64 [ %i.aow, %bb.ho ], [ %i.aoo, %bb.hs ], [ %i.aoo, %bb.hp ], [ %i.aoo, %bb.hr ], [ %i.aoo, %bb.hq ], [ %i.aoo, %bb.hy ], [ %i.aoo, %bb.hw ], [ %i.aoo, %bb.hx ] ; 4 uses
+  %.12007 = phi i32 [ %i.aoq, %bb.ho ], [ %.020064123, %bb.hs ], [ %.020064123, %bb.hp ], [ %.020064123, %bb.hr ], [ %.020064123, %bb.hq ], [ %.020064123, %bb.hy ], [ %.020064123, %bb.hw ], [ %.020064123, %bb.hx ] ; 5 uses
   %i.apu = load i8, ptr %i.alk, align 1, !tbaa !296 ; 2 uses
   %i.apv = and i8 %i.apu, 14
   %.not2798 = icmp eq i8 %i.apv, 0
@@ -610,8 +610,8 @@ _ssa_result_info.exit.thread:                     ; preds = %bb.kt
   br label %_ssa_result_def_info.exit3117
 
 _ssa_result_info.exit:                            ; preds = %bb.ks, %bb.kk, %bb.kl, %bb.km, %bb.kn, %bb.ko
-  %.22069.ph.ph = phi i64 [ %i.awv, %bb.kn ], [ %i.awv, %bb.km ], [ %i.axd, %bb.kk ], [ %i.awv, %bb.ks ], [ %i.awv, %bb.kl ], [ %i.awv, %bb.ko ] ; 2 uses
-  %.22008.ph.ph = phi i32 [ %.020064123, %bb.kn ], [ %.020064123, %bb.km ], [ %i.awx, %bb.kk ], [ %.020064123, %bb.ks ], [ %.020064123, %bb.kl ], [ %.020064123, %bb.ko ] ; 2 uses
+  %.22069.ph.ph = phi i64 [ %i.awv, %bb.ks ], [ %i.awv, %bb.km ], [ %i.awv, %bb.kn ], [ %i.awv, %bb.kl ], [ %i.awv, %bb.ko ], [ %i.axd, %bb.kk ] ; 2 uses
+  %.22008.ph.ph = phi i32 [ %.020064123, %bb.ks ], [ %.020064123, %bb.km ], [ %.020064123, %bb.kn ], [ %.020064123, %bb.kl ], [ %.020064123, %bb.ko ], [ %i.awx, %bb.kk ] ; 2 uses
   %.pr.pr.a = load ptr, ptr %i.rw, align 8, !tbaa !236 ; 2 uses
   %.not.i3116 = icmp eq ptr %.pr.pr.a, null
   br i1 %.not.i3116, label %get_ssa_var_info.exit3508, label %_ssa_result_def_info.exit3117
@@ -633,9 +633,9 @@ bb.ku:                                            ; preds = %_ssa_result_def_inf
   br label %get_ssa_var_info.exit3508
 
 get_ssa_var_info.exit3508:                        ; preds = %bb.kt, %_ssa_result_info.exit, %_ssa_result_def_info.exit3117, %bb.ku
-  %.6209038023811 = phi i32 [ %.62090.ph4715, %bb.ku ], [ %.62090.ph4715, %_ssa_result_def_info.exit3117 ], [ -1, %_ssa_result_info.exit ], [ -486539265, %bb.kt ]
+  %.6209038023811 = phi i32 [ %.22008.ph4717, %bb.ku ], [ %.22008.ph4717, %_ssa_result_def_info.exit3117 ], [ %.22008.ph.ph, %_ssa_result_info.exit ], [ %.020064123, %bb.kt ] ; 2 uses
   %.2206938033810 = phi i64 [ %.22069.ph4716, %bb.ku ], [ %.22069.ph4716, %_ssa_result_def_info.exit3117 ], [ %.22069.ph.ph, %_ssa_result_info.exit ], [ %i.awv, %bb.kt ] ; 2 uses
-  %.2200838043809 = phi i32 [ %.22008.ph4717, %bb.ku ], [ %.22008.ph4717, %_ssa_result_def_info.exit3117 ], [ %.22008.ph.ph, %_ssa_result_info.exit ], [ %.020064123, %bb.kt ] ; 2 uses
+  %.2200838043809 = phi i32 [ %.62090.ph4715, %bb.ku ], [ %.62090.ph4715, %_ssa_result_def_info.exit3117 ], [ -1, %_ssa_result_info.exit ], [ -486539265, %bb.kt ]
   %.0.i3507 = phi i32 [ %i.ayg, %bb.ku ], [ -486539265, %_ssa_result_def_info.exit3117 ], [ -486539265, %_ssa_result_info.exit ], [ -486539265, %bb.kt ] ; 2 uses
   %i.ayh = load i8, ptr %i.ahg, align 4, !tbaa !113
   %i.ayi = icmp eq i8 %i.ayh, 1
@@ -818,7 +818,7 @@ bb.ls:                                            ; preds = %bb.lr, %bb.lq
   %i.bbq = phi i32 [ 0, %bb.lq ], [ %i.bbp, %bb.lr ]
   %i.bbr = call zeroext i1 @zend_may_throw(ptr noundef nonnull %i.ahf, ptr noundef nonnull %i.ahc, ptr noundef nonnull %0, ptr noundef nonnull %1) #34
   %i.bbs = zext i1 %i.bbr to i32
-  %i.bbt = call fastcc i32 @zend_jit_math(ptr noundef %3, ptr noundef nonnull %i.ahf, i32 noundef %.0.i3100, i64 noundef %i.bbk, i32 noundef %.0.i3185, i64 noundef %i.bbl, i32 noundef %.6209038023811, i32 noundef %.0.i3507, i64 noundef %.2206938033810, i32 noundef %i.bbq, i32 noundef %i.bbs)
+  %i.bbt = call fastcc i32 @zend_jit_math(ptr noundef %3, ptr noundef nonnull %i.ahf, i32 noundef %.0.i3100, i64 noundef %i.bbk, i32 noundef %.0.i3185, i64 noundef %i.bbl, i32 noundef %.2200838043809, i32 noundef %.0.i3507, i64 noundef %.2206938033810, i32 noundef %i.bbq, i32 noundef %i.bbs)
   %.not2775 = icmp eq i32 %i.bbt, 0
   br i1 %.not2775, label %.thread4004, label %zend_jit_long_math.exit
 
@@ -1221,7 +1221,7 @@ zend_jit_long_math.exit:                          ; preds = %bb.bha, %bb.bgz, %b
   %.02133 = phi ptr [ %i.ahf, %zend_jit_set_cond.exit ], [ %i.ahf, %bb.bis ], [ %i.ahf, %bb.bir ], [ %i.ahf, %bb.iz ], [ %i.ahf, %_ssa_op2_info.exit3187.thread ], [ %i.ahf, %_ssa_op2_info.exit3187.thread ], [ %i.ahf, %_ssa_op2_info.exit3187.thread ], [ %i.ahf, %_ssa_op2_info.exit3187.thread ], [ %i.ahf, %bb.bhb ], [ %i.ahf, %bb.bhd ], [ %i.ahf, %bb.bhc ], [ %i.gkz, %._crit_edge4118 ], [ %i.ahf, %bb.bhl ], [ %i.ahf, %bb.bho ], [ %i.ahf, %bb.bhp ], [ %i.ahf, %zend_jit_constructor.exit ], [ %i.ahf, %bb.bhr ], [ %i.ahf, %bb.bhq ], [ %i.ahf, %zend_jit_vm_enter.exit ], [ %i.ahf, %bb.bio ], [ %i.ahf, %bb.bii ], [ %i.ahf, %bb.gf ], [ %i.ahf, %_ssa_op1_info.exit ], [ %i.ahf, %bb.lf ], [ %i.ahf, %bb.ls ], [ %i.ahf, %bb.nb ], [ %i.ahf, %bb.oo ], [ %i.ahf, %bb.rn ], [ %i.ahf, %bb.to ], [ %i.ahf, %bb.ut ], [ %i.ahf, %bb.xh ], [ %i.ahf, %bb.zj ], [ %i.ahf, %_ssa_op2_info.exit3167 ], [ %i.ahf, %bb.adc ], [ %i.ahf, %bb.add ], [ %i.ahf, %bb.adz ], [ %i.ahf, %_ssa_op1_info.exit3034 ], [ %i.ahf, %_ssa_op1_info.exit3030 ], [ %i.ahf, %bb.afu ], [ %i.ahf, %bb.afv ], [ %i.ahf, %bb.afw ], [ %i.ahf, %bb.aig ], [ %i.ahf, %bb.akq ], [ %i.ahf, %bb.akx ], [ %i.ahf, %_ssa_op1_info.exit3018 ], [ %i.ahf, %bb.ame ], [ %i.ahf, %bb.amm ], [ %i.ahf, %bb.ani ], [ %i.ahf, %bb.anl ], [ %i.ahf, %bb.aom ], [ %i.ahf, %bb.apm ], [ %i.ahf, %bb.aqm ], [ %i.ahf, %bb.asj ], [ %i.ahf, %bb.atr ], [ %i.ahf, %bb.avm ], [ %i.ahf, %bb.awy ], [ %i.ahf, %bb.axc ], [ %i.ahf, %_ssa_op1_info.exit2978 ], [ %i.ahf, %bb.axq ], [ %i.ahf, %bb.axr ], [ %i.ahf, %_ssa_op1_info.exit2974 ], [ %i.ahf, %bb.ayq ], [ %i.ahf, %bb.azn ], [ %i.ahf, %bb.bak ], [ %i.ahf, %bb.bal ], [ %i.ahf, %bb.bam ], [ %i.ahf, %_ssa_op1_info.exit2954 ], [ %i.ahf, %bb.bbd ], [ %i.ahf, %_ssa_op2_info.exit3143 ], [ %i.ahf, %bb.bcj ], [ %i.ahf, %bb.bck ], [ %i.ahf, %bb.bdm ], [ %i.ahf, %bb.bdq ], [ %i.ahf, %bb.bed ], [ %i.ahf, %bb.bee ], [ %i.ahf, %_ssa_op1_info.exit2938 ], [ %i.ahf, %_ssa_op2_info.exit3135 ], [ %i.ahf, %get_ssa_var_info.exit3505 ], [ %i.ahf, %bb.iw ], [ %i.ahf, %bb.ix ], [ %i.ahf, %bb.iy ], [ %i.ahf, %bb.bgz ], [ %i.ahf, %bb.bha ]
   %.52129 = phi i32 [ %i.ahj, %zend_jit_set_cond.exit ], [ %i.ahj, %bb.bis ], [ %i.ahj, %bb.bir ], [ %i.ahj, %bb.iz ], [ %i.ahj, %_ssa_op2_info.exit3187.thread ], [ %i.ahj, %_ssa_op2_info.exit3187.thread ], [ %i.ahj, %_ssa_op2_info.exit3187.thread ], [ %i.ahj, %_ssa_op2_info.exit3187.thread ], [ %i.ahj, %bb.bhb ], [ %i.ahj, %bb.bhd ], [ %i.ahj, %bb.bhc ], [ %.32127.lcssa, %._crit_edge4118 ], [ %i.ahj, %bb.bhl ], [ %i.ahj, %bb.bho ], [ %i.ahj, %bb.bhp ], [ %i.gpg, %zend_jit_constructor.exit ], [ %i.ahj, %bb.bhr ], [ %i.ahj, %bb.bhq ], [ %i.ahj, %zend_jit_vm_enter.exit ], [ %i.ahj, %bb.bio ], [ %i.ahj, %bb.bii ], [ %i.ahj, %bb.gf ], [ %i.ahj, %_ssa_op1_info.exit ], [ %i.ahj, %bb.lf ], [ %i.ahj, %bb.ls ], [ %i.ahj, %bb.nb ], [ %i.ahj, %bb.oo ], [ %i.ahj, %bb.rn ], [ %i.ahj, %bb.to ], [ %i.ahj, %bb.ut ], [ %i.ahj, %bb.xh ], [ %i.ahj, %bb.zj ], [ %i.ahj, %_ssa_op2_info.exit3167 ], [ %i.ahj, %bb.adc ], [ %i.ahj, %bb.add ], [ %i.ahj, %bb.adz ], [ %i.ahj, %_ssa_op1_info.exit3034 ], [ %i.ahj, %_ssa_op1_info.exit3030 ], [ %i.ahj, %bb.afu ], [ %i.ahj, %bb.afv ], [ %i.ahj, %bb.afw ], [ %i.ahj, %bb.aig ], [ %i.ahj, %bb.akq ], [ %i.ahj, %bb.akx ], [ %i.ahj, %_ssa_op1_info.exit3018 ], [ %i.ahj, %bb.ame ], [ %i.ahj, %bb.amm ], [ %i.ahj, %bb.ani ], [ %i.ahj, %bb.anl ], [ %i.ahj, %bb.aom ], [ %i.ahj, %bb.apm ], [ %i.ahj, %bb.aqm ], [ %i.ahj, %bb.asj ], [ %i.ahj, %bb.atr ], [ %i.ahj, %bb.avm ], [ %i.ahj, %bb.awy ], [ %i.ahj, %bb.axc ], [ %i.ahj, %_ssa_op1_info.exit2978 ], [ %i.ahj, %bb.axq ], [ %i.ahj, %bb.axr ], [ %i.ahj, %_ssa_op1_info.exit2974 ], [ %i.ahj, %bb.ayq ], [ %i.ahj, %bb.azn ], [ %i.ahj, %bb.bak ], [ %i.ahj, %bb.bal ], [ %i.ahj, %bb.bam ], [ %i.ahj, %_ssa_op1_info.exit2954 ], [ %i.ahj, %bb.bbd ], [ %i.ahj, %_ssa_op2_info.exit3143 ], [ %i.ahj, %bb.bcj ], [ %i.ahj, %bb.bck ], [ %i.ahj, %bb.bdm ], [ %i.ahj, %bb.bdq ], [ %i.ahj, %bb.bed ], [ %i.ahj, %bb.bee ], [ %i.ahj, %_ssa_op1_info.exit2938 ], [ %i.ahj, %_ssa_op2_info.exit3135 ], [ %i.ahj, %get_ssa_var_info.exit3505 ], [ %i.ahj, %bb.iw ], [ %i.ahj, %bb.ix ], [ %i.ahj, %bb.iy ], [ %i.ahj, %bb.bgz ], [ %i.ahj, %bb.bha ] ; 2 uses
   %.192066 = phi ptr [ %.172064, %zend_jit_set_cond.exit ], [ %.172064, %bb.bis ], [ %.172064, %bb.bir ], [ %.120484122, %bb.iz ], [ %.172064, %_ssa_op2_info.exit3187.thread ], [ %.172064, %_ssa_op2_info.exit3187.thread ], [ %.172064, %_ssa_op2_info.exit3187.thread ], [ %.172064, %_ssa_op2_info.exit3187.thread ], [ %.172064, %bb.bhb ], [ %.172064, %bb.bhd ], [ %.172064, %bb.bhc ], [ %.172064, %._crit_edge4118 ], [ %.172064, %bb.bhl ], [ %.172064, %bb.bho ], [ %.172064, %bb.bhp ], [ %.172064, %zend_jit_constructor.exit ], [ %.172064, %bb.bhr ], [ %.172064, %bb.bhq ], [ %.1820654001, %zend_jit_vm_enter.exit ], [ %.182065, %bb.bio ], [ %.172064, %bb.bii ], [ %.120484122, %bb.gf ], [ %.120484122, %_ssa_op1_info.exit ], [ %.120484122, %bb.lf ], [ %.120484122, %bb.ls ], [ %.120484122, %bb.nb ], [ %.120484122, %bb.oo ], [ %.120484122, %bb.rn ], [ %.120484122, %bb.to ], [ %.42051, %bb.ut ], [ %.72054, %bb.xh ], [ %.1020574757, %bb.zj ], [ %.120484122, %_ssa_op2_info.exit3167 ], [ %.120484122, %bb.adc ], [ %.120484122, %bb.add ], [ %.120484122, %bb.adz ], [ %.120484122, %_ssa_op1_info.exit3034 ], [ %.120484122, %_ssa_op1_info.exit3030 ], [ %.120484122, %bb.afu ], [ %.120484122, %bb.afv ], [ %.120484122, %bb.afw ], [ %.120484122, %bb.aig ], [ %.120484122, %bb.akq ], [ %.120484122, %bb.akx ], [ %.120484122, %_ssa_op1_info.exit3018 ], [ %.120484122, %bb.ame ], [ %.120484122, %bb.amm ], [ %.120484122, %bb.ani ], [ %.120484122, %bb.anl ], [ %.120484122, %bb.aom ], [ %.120484122, %bb.apm ], [ %.120484122, %bb.aqm ], [ %.120484122, %bb.asj ], [ %.120484122, %bb.atr ], [ %.120484122, %bb.avm ], [ %.132060, %bb.awy ], [ %.120484122, %bb.axc ], [ %.120484122, %_ssa_op1_info.exit2978 ], [ %.120484122, %bb.axq ], [ %.120484122, %bb.axr ], [ %.120484122, %_ssa_op1_info.exit2974 ], [ %.120484122, %bb.ayq ], [ %.120484122, %bb.azn ], [ %.120484122, %bb.bak ], [ %.120484122, %bb.bal ], [ %.120484122, %bb.bam ], [ %.120484122, %_ssa_op1_info.exit2954 ], [ %.120484122, %bb.bbd ], [ %.120484122, %_ssa_op2_info.exit3143 ], [ %.120484122, %bb.bcj ], [ %.120484122, %bb.bck ], [ %.162063, %bb.bdm ], [ %.120484122, %bb.bdq ], [ %.120484122, %bb.bed ], [ %.120484122, %bb.bee ], [ %.120484122, %_ssa_op1_info.exit2938 ], [ %.120484122, %_ssa_op2_info.exit3135 ], [ %.120484122, %get_ssa_var_info.exit3505 ], [ %.120484122, %bb.iw ], [ %.120484122, %bb.ix ], [ %.120484122, %bb.iy ], [ %.172064, %bb.bgz ], [ %.172064, %bb.bha ] ; 2 uses
-  %.13 = phi i32 [ %i.agt, %zend_jit_set_cond.exit ], [ %i.agt, %bb.bis ], [ %.020064123, %bb.bir ], [ %.12007, %bb.iz ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %bb.bhb ], [ %.020064123, %bb.bhd ], [ %.020064123, %bb.bhc ], [ %.12.lcssa, %._crit_edge4118 ], [ %.020064123, %bb.bhl ], [ %.020064123, %bb.bho ], [ %.020064123, %bb.bhp ], [ %i.gpf, %zend_jit_constructor.exit ], [ %.020064123, %bb.bhr ], [ %.020064123, %bb.bhq ], [ %.020064123, %zend_jit_vm_enter.exit ], [ %.020064123, %bb.bio ], [ %.020064123, %bb.bii ], [ %.020064123, %bb.gf ], [ %.020064123, %_ssa_op1_info.exit ], [ %.2200838043809, %bb.lf ], [ %.2200838043809, %bb.ls ], [ %.32009, %bb.nb ], [ %.020064123, %bb.oo ], [ %.020064123, %bb.rn ], [ %.020064123, %bb.to ], [ %.020064123, %bb.ut ], [ %.020064123, %bb.xh ], [ %.020064123, %bb.zj ], [ %.42010, %_ssa_op2_info.exit3167 ], [ %.020064123, %bb.adc ], [ %.020064123, %bb.add ], [ %.020064123, %bb.adz ], [ %.020064123, %_ssa_op1_info.exit3034 ], [ %.020064123, %_ssa_op1_info.exit3030 ], [ %.020064123, %bb.afu ], [ %.020064123, %bb.afv ], [ %.020064123, %bb.afw ], [ %.52011, %bb.aig ], [ %.62012, %bb.akq ], [ %.7, %bb.akx ], [ %.8, %_ssa_op1_info.exit3018 ], [ %.020064123, %bb.ame ], [ %.020064123, %bb.amm ], [ %.020064123, %bb.ani ], [ %.020064123, %bb.anl ], [ %.020064123, %bb.aom ], [ %.9, %bb.apm ], [ %.10, %bb.aqm ], [ %.020064123, %bb.asj ], [ %.020064123, %bb.atr ], [ %.11, %bb.avm ], [ %.020064123, %bb.awy ], [ %.020064123, %bb.axc ], [ %.020064123, %_ssa_op1_info.exit2978 ], [ %.020064123, %bb.axq ], [ %.020064123, %bb.axr ], [ %.020064123, %_ssa_op1_info.exit2974 ], [ %.020064123, %bb.ayq ], [ %.020064123, %bb.azn ], [ %.020064123, %bb.bak ], [ %.020064123, %bb.bal ], [ %.020064123, %bb.bam ], [ %.020064123, %_ssa_op1_info.exit2954 ], [ %.020064123, %bb.bbd ], [ %.020064123, %_ssa_op2_info.exit3143 ], [ %.020064123, %bb.bcj ], [ %.020064123, %bb.bck ], [ %.020064123, %bb.bdm ], [ %.020064123, %bb.bdq ], [ %.020064123, %bb.bed ], [ %.020064123, %bb.bee ], [ %.020064123, %_ssa_op1_info.exit2938 ], [ %.020064123, %_ssa_op2_info.exit3135 ], [ %.12007, %get_ssa_var_info.exit3505 ], [ %.12007, %bb.iw ], [ %.12007, %bb.ix ], [ %.12007, %bb.iy ], [ %.020064123, %bb.bgz ], [ %.020064123, %bb.bha ] ; 2 uses
+  %.13 = phi i32 [ %i.agt, %zend_jit_set_cond.exit ], [ %i.agt, %bb.bis ], [ %.020064123, %bb.bir ], [ %.12007, %bb.iz ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %_ssa_op2_info.exit3187.thread ], [ %.020064123, %bb.bhb ], [ %.020064123, %bb.bhd ], [ %.020064123, %bb.bhc ], [ %.12.lcssa, %._crit_edge4118 ], [ %.020064123, %bb.bhl ], [ %.020064123, %bb.bho ], [ %.020064123, %bb.bhp ], [ %i.gpf, %zend_jit_constructor.exit ], [ %.020064123, %bb.bhr ], [ %.020064123, %bb.bhq ], [ %.020064123, %zend_jit_vm_enter.exit ], [ %.020064123, %bb.bio ], [ %.020064123, %bb.bii ], [ %.020064123, %bb.gf ], [ %.020064123, %_ssa_op1_info.exit ], [ %.6209038023811, %bb.lf ], [ %.6209038023811, %bb.ls ], [ %.32009, %bb.nb ], [ %.020064123, %bb.oo ], [ %.020064123, %bb.rn ], [ %.020064123, %bb.to ], [ %.020064123, %bb.ut ], [ %.020064123, %bb.xh ], [ %.020064123, %bb.zj ], [ %.42010, %_ssa_op2_info.exit3167 ], [ %.020064123, %bb.adc ], [ %.020064123, %bb.add ], [ %.020064123, %bb.adz ], [ %.020064123, %_ssa_op1_info.exit3034 ], [ %.020064123, %_ssa_op1_info.exit3030 ], [ %.020064123, %bb.afu ], [ %.020064123, %bb.afv ], [ %.020064123, %bb.afw ], [ %.52011, %bb.aig ], [ %.62012, %bb.akq ], [ %.7, %bb.akx ], [ %.8, %_ssa_op1_info.exit3018 ], [ %.020064123, %bb.ame ], [ %.020064123, %bb.amm ], [ %.020064123, %bb.ani ], [ %.020064123, %bb.anl ], [ %.020064123, %bb.aom ], [ %.9, %bb.apm ], [ %.10, %bb.aqm ], [ %.020064123, %bb.asj ], [ %.020064123, %bb.atr ], [ %.11, %bb.avm ], [ %.020064123, %bb.awy ], [ %.020064123, %bb.axc ], [ %.020064123, %_ssa_op1_info.exit2978 ], [ %.020064123, %bb.axq ], [ %.020064123, %bb.axr ], [ %.020064123, %_ssa_op1_info.exit2974 ], [ %.020064123, %bb.ayq ], [ %.020064123, %bb.azn ], [ %.020064123, %bb.bak ], [ %.020064123, %bb.bal ], [ %.020064123, %bb.bam ], [ %.020064123, %_ssa_op1_info.exit2954 ], [ %.020064123, %bb.bbd ], [ %.020064123, %_ssa_op2_info.exit3143 ], [ %.020064123, %bb.bcj ], [ %.020064123, %bb.bck ], [ %.020064123, %bb.bdm ], [ %.020064123, %bb.bdq ], [ %.020064123, %bb.bed ], [ %.020064123, %bb.bee ], [ %.020064123, %_ssa_op1_info.exit2938 ], [ %.020064123, %_ssa_op2_info.exit3135 ], [ %.12007, %get_ssa_var_info.exit3505 ], [ %.12007, %bb.iw ], [ %.12007, %bb.ix ], [ %.12007, %bb.iy ], [ %.020064123, %bb.bgz ], [ %.020064123, %bb.bha ] ; 2 uses
   %i.gsj = getelementptr inbounds nuw i8, ptr %.02133, i64 28
   %i.gsk = load i8, ptr %i.gsj, align 4, !tbaa !113
   switch i8 %i.gsk, label %zend_jit_dec_call_level.exit3745 [
@@ -1624,16 +1624,17 @@ bb.co:                                            ; preds = %bb.cn
   %i.mo = xor i1 %or.cond44, %i.mm
   %i.mp = select i1 %i.mo, i32 %12, i32 %11
   %i.mq = tail call fastcc i32 @jit_IF_ex(ptr noundef %0, i32 noundef %.0360, i32 noundef %i.mp)
-  br label %bb.cp
+  br label %bb.cq
 
-bb.cp:                                            ; preds = %bb.ay, %bb.co, %bb.aw
-  %.1361 = phi i32 [ %i.hg, %bb.aw ], [ %i.hj, %bb.ay ], [ %i.mq, %bb.co ] ; 4 uses
+bb.cp:                                            ; preds = %bb.ay, %bb.aw
+  %.1361 = phi i32 [ %i.hg, %bb.aw ], [ %i.hj, %bb.ay ]
   %i.mr = icmp eq i8 %10, 0
   %i.ms = icmp ne ptr %13, null
   %or.cond46 = or i1 %i.mr, %i.ms
   br i1 %or.cond46, label %.thread442, label %bb.cq
 
-bb.cq:                                            ; preds = %bb.cp
+bb.cq:                                            ; preds = %bb.co, %bb.cp
+  %.1361448 = phi i32 [ %i.mq, %bb.co ], [ %.1361, %bb.cp ] ; 4 uses
   %i.mt = getelementptr inbounds nuw i8, ptr %0, i64 936 ; 4 uses
   %i.mu = load i32, ptr %i.mt, align 8, !tbaa !287 ; 3 uses
   %i.mv = icmp sgt i32 %i.mu, -1
@@ -1652,9 +1653,9 @@ bb.cq:                                            ; preds = %bb.cp
   br i1 %i.ng, label %bb.cr, label %bb.cs
 
 bb.cr:                                            ; preds = %bb.cq
-  tail call void @_ir_IF_TRUE(ptr noundef nonnull %0, i32 noundef %.1361) #34
+  tail call void @_ir_IF_TRUE(ptr noundef nonnull %0, i32 noundef %.1361448) #34
   %i.nh = tail call i32 @_ir_END(ptr noundef nonnull %0) #34
-  tail call void @_ir_IF_FALSE(ptr noundef nonnull %0, i32 noundef %.1361) #34
+  tail call void @_ir_IF_FALSE(ptr noundef nonnull %0, i32 noundef %.1361448) #34
   %i.ni = tail call i32 @_ir_END(ptr noundef nonnull %0) #34
   tail call void @_ir_MERGE_2(ptr noundef nonnull %0, i32 noundef %i.nh, i32 noundef %i.ni) #34
   %i.nj = load ptr, ptr %i.nb, align 8, !tbaa !344
@@ -1665,12 +1666,12 @@ bb.cr:                                            ; preds = %bb.cq
   br label %bb.ct
 
 bb.cs:                                            ; preds = %bb.cq
-  tail call fastcc void @_zend_jit_add_predecessor_ref(ptr noundef %0, i32 noundef %i.nd, i32 noundef %i.mu, i32 noundef %.1361)
+  tail call fastcc void @_zend_jit_add_predecessor_ref(ptr noundef %0, i32 noundef %i.nd, i32 noundef %i.mu, i32 noundef %.1361448)
   %i.nn = load ptr, ptr %i.nb, align 8, !tbaa !344
   %i.no = getelementptr inbounds nuw i8, ptr %i.nn, i64 4
   %i.np = load i32, ptr %i.no, align 4, !tbaa !78
   %i.nq = load i32, ptr %i.mt, align 8, !tbaa !287
-  tail call fastcc void @_zend_jit_add_predecessor_ref(ptr noundef %0, i32 noundef %i.np, i32 noundef %i.nq, i32 noundef %.1361)
+  tail call fastcc void @_zend_jit_add_predecessor_ref(ptr noundef %0, i32 noundef %i.np, i32 noundef %i.nq, i32 noundef %.1361448)
   br label %bb.ct
 
 bb.ct:                                            ; preds = %bb.cs, %bb.cr
@@ -2073,8 +2074,8 @@ bb.bx:                                            ; preds = %bb.bs, %bb.bt
   store i32 -1, ptr %i.ih, align 8, !tbaa !287
   br label %.thread
 
-.thread277:                                       ; preds = %jit_set_Z_TYPE_INFO.exit266, %jit_CONST_ADDR.exit264, %bb.br
-  %.1199280 = phi i32 [ %.0198, %jit_CONST_ADDR.exit264 ], [ %i.id, %jit_set_Z_TYPE_INFO.exit266 ], [ %i.ht, %bb.br ]
+.thread277:                                       ; preds = %bb.br, %jit_CONST_ADDR.exit264, %jit_set_Z_TYPE_INFO.exit266
+  %.1199280 = phi i32 [ %i.id, %jit_set_Z_TYPE_INFO.exit266 ], [ %i.ht, %bb.br ], [ %.0198, %jit_CONST_ADDR.exit264 ]
   call void @_ir_MERGE_LIST(ptr noundef nonnull %0, i32 noundef %.1199280) #34
   br label %.thread
 

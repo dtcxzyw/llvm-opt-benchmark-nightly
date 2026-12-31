@@ -205,7 +205,7 @@ onig_scan_unsigned_number.exit:                   ; preds = %bb.j, %bb.l
 
 bb.m:                                             ; preds = %onig_scan_unsigned_number.exit
   %i.ap = load ptr, ptr %0, align 8, !tbaa !112
-  %.not101.not = icmp ne ptr %.2142, %i.ap        ; 3 uses
+  %.not101.not = icmp ne ptr %.2142, %i.ap        ; 4 uses
   br i1 %.not101.not, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
@@ -261,7 +261,7 @@ bb.u:                                             ; preds = %bb.s, %bb.t
 bb.v:                                             ; preds = %bb.u
   %i.bn = load ptr, ptr %i.a, align 8, !tbaa !136 ; 7 uses
   %.not37.i114 = icmp ult ptr %i.bl, %1
-  br i1 %.not37.i114, label %.lr.ph.i119, label %onig_scan_unsigned_number.exit125.thread
+  br i1 %.not37.i114, label %.lr.ph.i119, label %.thread
 
 .lr.ph.i119:                                      ; preds = %bb.v
   %i.bo = getelementptr i8, ptr %i.bn, i64 16     ; 2 uses
@@ -324,26 +324,27 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %.not.i124, label %bb.w, label %onig_scan_unsigned_number.exit125, !llvm.loop !0
 
 onig_scan_unsigned_number.exit125:                ; preds = %bb.ab, %bb.ad
-  %.3 = phi ptr [ %.039.i120, %bb.ab ], [ %i.cf, %bb.ad ]
-  %.032.i118 = phi i32 [ %.03138.i121, %bb.ab ], [ %i.cp, %bb.ad ] ; 2 uses
+  %.3 = phi ptr [ %i.cf, %bb.ad ], [ %.039.i120, %bb.ab ] ; 2 uses
+  %.032.i118 = phi i32 [ %i.cp, %bb.ad ], [ %.03138.i121, %bb.ab ] ; 2 uses
   %or.cond111 = icmp ugt i32 %.032.i118, 100000
   br i1 %or.cond111, label %onig_scan_unsigned_number.exit.thread, label %onig_scan_unsigned_number.exit125.thread
 
-onig_scan_unsigned_number.exit125.thread:         ; preds = %bb.v, %onig_scan_unsigned_number.exit125
-  %.032.i118180 = phi i32 [ %.032.i118, %onig_scan_unsigned_number.exit125 ], [ 0, %bb.v ]
-  %.3179 = phi ptr [ %.3, %onig_scan_unsigned_number.exit125 ], [ %i.bl, %bb.v ] ; 2 uses
-  %i.cq = icmp ne ptr %.3179, %i.bl               ; 2 uses
-  %brmerge = or i1 %.not101.not, %i.cq
-  %.032.i118.mux = select i1 %i.cq, i32 %.032.i118180, i32 -1
+onig_scan_unsigned_number.exit125.thread:         ; preds = %onig_scan_unsigned_number.exit125
+  %i.cq = icmp ne ptr %.3, %i.bl                  ; 2 uses
+  %brmerge = or i1 %i.cq, %.not101.not
+  %.032.i118.mux = select i1 %i.cq, i32 %.032.i118, i32 -1
   br i1 %brmerge, label %.thread154, label %bb.av
+
+.thread:                                          ; preds = %bb.v
+  br i1 %.not101.not, label %.thread154, label %bb.av
 
 bb.ae:                                            ; preds = %bb.u
   br i1 %.not101.not, label %.thread154, label %bb.av
 
-.thread154:                                       ; preds = %onig_scan_unsigned_number.exit125.thread, %bb.ae
-  %.0140 = phi ptr [ %.2142, %bb.ae ], [ %.3179, %onig_scan_unsigned_number.exit125.thread ] ; 5 uses
-  %.2 = phi i32 [ %.085, %bb.ae ], [ %.032.i118.mux, %onig_scan_unsigned_number.exit125.thread ] ; 3 uses
-  %.082 = phi i32 [ 2, %bb.ae ], [ 0, %onig_scan_unsigned_number.exit125.thread ]
+.thread154:                                       ; preds = %onig_scan_unsigned_number.exit125.thread, %.thread, %bb.ae
+  %.0140 = phi ptr [ %.2142, %bb.ae ], [ %.3, %onig_scan_unsigned_number.exit125.thread ], [ %i.bl, %.thread ] ; 5 uses
+  %.2 = phi i32 [ %.085, %bb.ae ], [ %.032.i118.mux, %onig_scan_unsigned_number.exit125.thread ], [ -1, %.thread ] ; 3 uses
+  %.082 = phi i32 [ 2, %bb.ae ], [ 0, %onig_scan_unsigned_number.exit125.thread ], [ 0, %.thread ]
   %i.cr = icmp ult ptr %.0140, %1
   br i1 %i.cr, label %bb.af, label %bb.av
 
@@ -448,7 +449,7 @@ bb.au:                                            ; preds = %bb.at
   store ptr %.1141, ptr %0, align 8, !tbaa !112
   br label %onig_scan_unsigned_number.exit.thread
 
-bb.av:                                            ; preds = %onig_scan_unsigned_number.exit125.thread, %bb.as, %bb.al, %.thread154, %bb.ae, %bb.o, %bb.n
+bb.av:                                            ; preds = %onig_scan_unsigned_number.exit125.thread, %.thread, %bb.as, %bb.al, %.thread154, %bb.ae, %bb.o, %bb.n
   %.110 = select i1 %.not, i32 -123, i32 1
   br label %onig_scan_unsigned_number.exit.thread
 

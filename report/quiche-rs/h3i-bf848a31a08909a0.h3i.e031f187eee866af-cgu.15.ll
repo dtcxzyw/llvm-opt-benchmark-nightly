@@ -204,7 +204,7 @@ bb.a:
     #dbg_value(i64 %3, !6284, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6294)
     #dbg_value(i64 %3, !6242, !DIExpression(), !6295)
   %.not = icmp ugt i64 %3, %1, !dbg !6310
-  br i1 %.not, label %bb.b, label %bb.g, !dbg !6310
+  br i1 %.not, label %bb.b, label %bb.h, !dbg !6310
 
 bb.b:                                             ; preds = %bb.a
   %i.a = trunc nuw i64 %4 to i1, !dbg !6311
@@ -267,17 +267,18 @@ bb.f:                                             ; preds = %bb.d
     #dbg_value(i64 %3, !6279, !DIExpression(), !6283)
   br label %bb.g, !dbg !6318
 
-bb.g:                                             ; preds = %bb.c, %bb.b, %bb.a, %bb.f, %bb.e
-  %.sroa.012.0 = phi i64 [ 0, %bb.a ], [ 0, %bb.b ], [ %i.j, %bb.f ], [ %i.h, %bb.e ], [ 0, %bb.c ], !dbg !6252 ; 4 uses
-  %.sroa.5.0 = phi i64 [ %5, %bb.a ], [ %5, %bb.b ], [ %i.k, %bb.f ], [ %i.b, %bb.e ], [ %5, %bb.c ]
-  %.sroa.0.0 = phi i64 [ %3, %bb.a ], [ %1, %bb.b ], [ %3, %bb.f ], [ %i.i, %bb.e ], [ %1, %bb.c ] ; 4 uses
+bb.g:                                             ; preds = %bb.c, %bb.b, %bb.f, %bb.e
+  %.sroa.012.0 = phi i64 [ 0, %bb.c ], [ 0, %bb.b ], [ %i.j, %bb.f ], [ %i.h, %bb.e ], !dbg !6252 ; 2 uses
+  %.sroa.5.0 = phi i64 [ %5, %bb.c ], [ %5, %bb.b ], [ %i.k, %bb.f ], [ %i.b, %bb.e ]
+  %.sroa.08.0 = phi i64 [ 1, %bb.c ], [ 0, %bb.b ], [ 1, %bb.f ], [ 1, %bb.e ]
+  %.sroa.0.0 = phi i64 [ %1, %bb.c ], [ %1, %bb.b ], [ %3, %bb.f ], [ %i.i, %bb.e ] ; 3 uses
     #dbg_value(i64 %.sroa.0.0, !6279, !DIExpression(), !6283)
     #dbg_value(i64 %.sroa.0.0, !6271, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6278)
     #dbg_value(i64 %.sroa.0.0, !6254, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6270)
     #dbg_value(i64 %.sroa.0.0, !6235, !DIExpression(), !6253)
     #dbg_value(i64 %.sroa.0.0, !6231, !DIExpression(), !6252)
-    #dbg_value(i64 %4, !6236, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6253)
-    #dbg_value(i64 %4, !6233, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6252)
+    #dbg_value(i64 %.sroa.08.0, !6236, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6253)
+    #dbg_value(i64 %.sroa.08.0, !6233, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6252)
     #dbg_value(i64 %.sroa.5.0, !6236, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6253)
     #dbg_value(i64 %.sroa.5.0, !6233, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6252)
     #dbg_value(i64 %.sroa.012.0, !6290, !DIExpression(), !6294)
@@ -294,13 +295,17 @@ bb.g:                                             ; preds = %bb.c, %bb.b, %bb.a,
   %or.cond = or i1 %i.l, %.not35, !dbg !6321
   br i1 %or.cond, label %bb.i, label %bb.h, !dbg !6321, !prof !6301
 
-bb.h:                                             ; preds = %bb.g
-  %i.m = sub nuw i64 %.sroa.0.0, %.sroa.012.0, !dbg !6322
+bb.h:                                             ; preds = %bb.a, %bb.g
+  %.sroa.0.045 = phi i64 [ %.sroa.0.0, %bb.g ], [ %3, %bb.a ] ; 2 uses
+  %.sroa.08.044 = phi i64 [ %.sroa.08.0, %bb.g ], [ %4, %bb.a ]
+  %.sroa.5.043 = phi i64 [ %.sroa.5.0, %bb.g ], [ %5, %bb.a ]
+  %.sroa.012.042 = phi i64 [ %.sroa.012.0, %bb.g ], [ 0, %bb.a ] ; 3 uses
+  %i.m = sub nuw i64 %.sroa.0.045, %.sroa.012.042, !dbg !6322
     #dbg_value(i64 %i.m, !6275, !DIExpression(), !6278)
     #dbg_value(i64 %i.m, !6291, !DIExpression(), !6294)
-  %i.n = icmp eq i64 %.sroa.0.0, %3, !dbg !6323
-  %i.o = icmp eq i64 %.sroa.012.0, 0, !dbg !6324
-  %i.p = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %.sroa.012.0, !dbg !6325
+  %i.n = icmp eq i64 %.sroa.0.045, %3, !dbg !6323
+  %i.o = icmp eq i64 %.sroa.012.042, 0, !dbg !6324
+  %i.p = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %.sroa.012.042, !dbg !6325
     #dbg_value(ptr %i.p, !6302, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6309)
     #dbg_value(i64 %i.m, !6302, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6309)
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 40, !dbg !6326
@@ -313,9 +318,9 @@ bb.h:                                             ; preds = %bb.g
   store ptr %i.p, ptr %i.u, align 8, !dbg !6326
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24, !dbg !6326
   store i64 %i.m, ptr %i.v, align 8, !dbg !6326
-  store i64 %4, ptr %0, align 8, !dbg !6326
+  store i64 %.sroa.08.044, ptr %0, align 8, !dbg !6326
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !6326
-  store i64 %.sroa.5.0, ptr %i.w, align 8, !dbg !6326
+  store i64 %.sroa.5.043, ptr %i.w, align 8, !dbg !6326
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !6326
   store i64 %3, ptr %i.x, align 8, !dbg !6326
   ret void, !dbg !6327
@@ -718,7 +723,7 @@ begin_hunk_1_@llvm.umax.i64
 !6298 = !DILocation(line: 0, scope: !6197)
 !6299 = !DILocation(line: 0, scope: !6201)
 !6300 = !DILocation(line: 0, scope: !6196)
-!6301 = !{!"branch_weights", i32 4001, i32 4000000}
+!6301 = !{!"branch_weights", i32 4291748, i32 2143191900}
 !6302 = !DILocalVariable(name: "self", arg: 1, scope: !6218, file: !2509, line: 1013, type: !6211)
 !6303 = !{!6190, !6211, !2273}
 !6304 = !DISubroutineType(types: !6303)

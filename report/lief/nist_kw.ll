@@ -118,7 +118,7 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.e, ptr noundef nonnull align 1 dereferenceable(16) %4, i64 16, i1 false)
   %i.af = call i32 @psa_cipher_update(ptr noundef nonnull %8, ptr noundef nonnull %i.e, i64 noundef 16, ptr noundef nonnull %4, i64 noundef %5, ptr noundef nonnull %i.b) #5 ; 2 uses
   %.not103 = icmp eq i32 %i.af, 0
-  br i1 %.not103, label %bb.l, label %.thread
+  br i1 %.not103, label %bb.l, label %bb.p
 
 bb.l:                                             ; preds = %bb.k
   %i.ag = load i64, ptr %i.b, align 8, !tbaa !9   ; 2 uses
@@ -126,12 +126,12 @@ bb.l:                                             ; preds = %bb.k
   %i.ai = sub i64 %5, %i.ag
   %i.aj = call i32 @psa_cipher_finish(ptr noundef nonnull %8, ptr noundef nonnull %i.ah, i64 noundef %i.ai, ptr noundef nonnull %i.c) #5 ; 2 uses
   %.not104 = icmp eq i32 %i.aj, 0
-  br i1 %.not104, label %.thread.thread, label %.thread
+  br i1 %.not104, label %.thread.thread, label %bb.p
 
 bb.m:                                             ; preds = %bb.j
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.al = icmp samesign ult i64 %i.z, 16
-  br i1 %i.al, label %.thread, label %.preheader
+  br i1 %i.al, label %bb.p, label %.preheader
 
 .preheader:                                       ; preds = %bb.m
   %.not99111 = icmp eq i64 %i.aa, 0
@@ -160,7 +160,7 @@ bb.n:                                             ; preds = %.lr.ph, %bb.o
   store i64 %i.ay, ptr %i.am, align 8
   %i.az = call i32 @psa_cipher_update(ptr noundef nonnull %8, ptr noundef nonnull %i.e, i64 noundef 16, ptr noundef nonnull %i.d, i64 noundef 16, ptr noundef nonnull %i.a) #5 ; 2 uses
   %.not101 = icmp eq i32 %i.az, 0
-  br i1 %.not101, label %bb.o, label %.thread
+  br i1 %.not101, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
   %i.ba = load i64, ptr %i.d, align 16            ; 8 uses
@@ -214,26 +214,27 @@ bb.o:                                             ; preds = %bb.n
 ._crit_edge:                                      ; preds = %bb.o
   %.pre = load i64, ptr %i.a, align 8, !tbaa !9
   %i.ci = icmp eq i64 %.pre, 16
-  br i1 %i.ci, label %.thread.thread, label %.thread
+  br i1 %i.ci, label %.thread.thread, label %bb.p
 
 .thread.thread:                                   ; preds = %bb.l, %._crit_edge, %.preheader
   %i.cj = shl i64 %i.ab, 3
   store i64 %i.cj, ptr %6, align 8, !tbaa !9
   br label %bb.q
 
-.thread:                                          ; preds = %bb.n, %._crit_edge, %bb.m, %bb.h, %bb.g, %bb.e, %bb.d, %bb.l, %bb.k, %bb.b, %bb.a
-  %.3 = phi i32 [ %.0.i, %bb.a ], [ %i.h, %bb.b ], [ -138, %bb.g ], [ -138, %bb.d ], [ %i.af, %bb.k ], [ %i.aj, %bb.l ], [ -135, %bb.m ], [ -135, %bb.h ], [ -135, %bb.e ], [ -151, %._crit_edge ], [ %i.az, %bb.n ] ; 3 uses
+.thread:                                          ; preds = %bb.h, %bb.g, %bb.e, %bb.d, %bb.b, %bb.a
+  %.3 = phi i32 [ %.0.i, %bb.a ], [ %i.h, %bb.b ], [ -138, %bb.g ], [ -138, %bb.d ], [ -135, %bb.e ], [ -135, %bb.h ] ; 3 uses
   %i.ck = icmp ne i32 %.3, 0
   %i.cl = icmp ne ptr %4, null
   %or.cond7 = and i1 %i.cl, %i.ck
   br i1 %or.cond7, label %bb.p, label %bb.q
 
-bb.p:                                             ; preds = %.thread
+bb.p:                                             ; preds = %bb.n, %._crit_edge, %bb.m, %bb.k, %bb.l, %.thread
+  %.3116 = phi i32 [ %.3, %.thread ], [ %i.aj, %bb.l ], [ %i.af, %bb.k ], [ -135, %bb.m ], [ -151, %._crit_edge ], [ %i.az, %bb.n ]
   call void @llvm.memset.p0.i64(ptr nonnull align 1 %4, i8 0, i64 %5, i1 false)
   br label %bb.q
 
 bb.q:                                             ; preds = %.thread.thread, %bb.p, %.thread
-  %.3123 = phi i32 [ 0, %.thread.thread ], [ %.3, %bb.p ], [ %.3, %.thread ]
+  %.3123 = phi i32 [ %.3116, %bb.p ], [ %.3, %.thread ], [ 0, %.thread.thread ]
   %i.cm = call i32 @psa_cipher_abort(ptr noundef nonnull %8) #5 ; 0 uses
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.e, i64 noundef 16) #5
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.d, i64 noundef 16) #5

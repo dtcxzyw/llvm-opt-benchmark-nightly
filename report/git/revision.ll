@@ -204,12 +204,12 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.g
-  %i.c = phi i1 [ false, %bb.a ], [ %i.y, %bb.g ] ; 3 uses
-  %i.d = phi i1 [ false, %bb.a ], [ %i.x, %bb.g ] ; 3 uses
+  %i.c = phi i1 [ false, %bb.a ], [ %i.y, %bb.g ]
+  %i.d = phi i1 [ false, %bb.a ], [ %i.x, %bb.g ]
   %.058 = phi i32 [ 0, %bb.a ], [ %.2, %bb.g ]    ; 2 uses
   %.02057 = phi i32 [ 0, %bb.a ], [ %.222, %bb.g ] ; 2 uses
   %.sroa.6.056 = phi i32 [ 0, %bb.a ], [ %i.r, %bb.g ] ; 2 uses
-  %i.e = load i32, ptr %1, align 8, !tbaa !262    ; 2 uses
+  %i.e = load i32, ptr %1, align 8, !tbaa !262    ; 3 uses
   %.not16.i = icmp eq i32 %.sroa.6.056, %i.e
   br i1 %.not16.i, label %.critedge, label %.lr.ph.i
 
@@ -262,17 +262,19 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   %i.x = icmp ne i32 %.2, 0                       ; 2 uses
   %i.y = icmp ne i32 %.222, 0                     ; 2 uses
   %or.cond = select i1 %i.x, i1 %i.y, i1 false
-  br i1 %or.cond, label %.critedge, label %bb.b
+  br i1 %or.cond, label %.critedge.thread.loopexit, label %bb.b
 
-.critedge:                                        ; preds = %bb.b, %bb.g, %oidset_iter_next.exit, %bb.d
-  %8 = phi i1 [ %i.d, %bb.d ], [ %i.d, %oidset_iter_next.exit ], [ true, %bb.g ], [ %i.d, %bb.b ]
-  %9 = phi i1 [ %i.c, %bb.d ], [ %i.c, %oidset_iter_next.exit ], [ true, %bb.g ], [ %i.c, %bb.b ]
-  %or.cond3 = and i1 %9, %8
+.critedge:                                        ; preds = %bb.b, %oidset_iter_next.exit, %bb.d
+  %or.cond3 = and i1 %i.c, %i.d
   br i1 %or.cond3, label %.preheader, label %bb.u
 
-.preheader:                                       ; preds = %.critedge
-  %10 = load i32, ptr %1, align 8, !tbaa !262     ; 2 uses
-  %.not1659 = icmp eq i32 %10, 0
+.critedge.thread.loopexit:                        ; preds = %bb.g
+  %.pre = load i32, ptr %1, align 8, !tbaa !262
+  br label %.preheader
+
+.preheader:                                       ; preds = %.critedge.thread.loopexit, %.critedge
+  %8 = phi i32 [ %.pre, %.critedge.thread.loopexit ], [ %i.e, %.critedge ] ; 2 uses
+  %.not1659 = icmp eq i32 %8, 0
   br i1 %.not1659, label %oidset_iter_next.exit32.thread, label %.lr.ph.lr.ph
 
 .lr.ph.lr.ph:                                     ; preds = %.preheader
@@ -284,7 +286,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.lr.ph, %add_children_by_path.exit
-  %i.ae = phi i32 [ %10, %.lr.ph.lr.ph ], [ %i.ch, %add_children_by_path.exit ]
+  %i.ae = phi i32 [ %8, %.lr.ph.lr.ph ], [ %i.ch, %add_children_by_path.exit ]
   %.sroa.6.160 = phi i32 [ 0, %.lr.ph.lr.ph ], [ %i.ar, %add_children_by_path.exit ]
   %i.af = load ptr, ptr %i.a, align 8, !tbaa !263
   br label %bb.h

@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 %.lcssa, ptr @_ZL4seed, align 8, !tbaa !492
   %.pre295 = load i32, ptr %i.e, align 4, !tbaa !329 ; 2 uses
   %i.ac = icmp sgt i32 %.pre295, 0
-  br i1 %i.ac, label %.lr.ph270, label %._crit_edge271
+  br i1 %i.ac, label %.lr.ph270, label %bb.e
 
 .lr.ph270:                                        ; preds = %.preheader258
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 1328
@@ -250,21 +250,17 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph264.ne
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.preheader258.unr-lcssa, label %bb.d, !llvm.loop !490
 
-._crit_edge271.loopexit:                          ; preds = %bb.q
-  %.pre296 = load ptr, ptr %i.b, align 8, !tbaa !43
+._crit_edge271:                                   ; preds = %bb.q
+  %.pre296 = load ptr, ptr %i.b, align 8, !tbaa !43 ; 2 uses
   %.pre297 = load i8, ptr %i.a, align 8, !range !50
   %4 = trunc nuw i8 %.pre297 to i1
-  br label %._crit_edge271
-
-._crit_edge271:                                   ; preds = %._crit_edge271.loopexit, %.preheader258
-  %5 = phi i1 [ %4, %._crit_edge271.loopexit ], [ true, %.preheader258 ]
-  %6 = phi ptr [ %.pre296, %._crit_edge271.loopexit ], [ %i.j, %.preheader258 ] ; 2 uses
-  %.not.i.i128 = icmp ne ptr %6, null
-  %or.cond.i.i = select i1 %.not.i.i128, i1 %5, i1 false
+  %.not.i.i128 = icmp ne ptr %.pre296, null
+  %or.cond.i.i = select i1 %.not.i.i128, i1 %4, i1 false
   br i1 %or.cond.i.i, label %bb.e, label %_ZN20btAlignedObjectArrayIiED2Ev.exit
 
-bb.e:                                             ; preds = %._crit_edge271
-  invoke void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %6)
+bb.e:                                             ; preds = %.preheader258, %._crit_edge271
+  %5 = phi ptr [ %.pre296, %._crit_edge271 ], [ %i.j, %.preheader258 ]
+  invoke void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %5)
           to label %_ZN20btAlignedObjectArrayIiED2Ev.exit unwind label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -667,7 +663,7 @@ bb.p:                                             ; preds = %.loopexit
 bb.q:                                             ; preds = %bb.n, %bb.p, %.loopexit, %bb.g
   %indvars.iv.next291 = add nuw nsw i64 %indvars.iv290, 1 ; 2 uses
   %exitcond294.not = icmp eq i64 %indvars.iv.next291, %wide.trip.count293
-  br i1 %exitcond294.not, label %._crit_edge271.loopexit, label %bb.g, !llvm.loop !491
+  br i1 %exitcond294.not, label %._crit_edge271, label %bb.g, !llvm.loop !491
 }
 
 declare void @_ZN10btSoftBody25geometricCollisionHandlerEPS_(ptr noundef nonnull align 8 dereferenceable(2064), ptr noundef) local_unnamed_addr #5

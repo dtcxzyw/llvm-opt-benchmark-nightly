@@ -202,7 +202,7 @@ bb.a:
   %i.a = tail call i32 @OSSL_CMP_CTX_get_option(ptr noundef %0, i32 noundef 24) #8
   %i.b = icmp eq i32 %i.a, -1                     ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !50   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !50   ; 3 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.b, label %bb.c
 
@@ -263,6 +263,7 @@ bb.i:                                             ; preds = %bb.h
 
 .thread51:                                        ; preds = %bb.h
   %i.x = tail call i32 @OSSL_CMP_CTX_set0_newPkey(ptr noundef nonnull %0, i32 noundef 1, ptr noundef nonnull %i.v) #8 ; 0 uses
+  %.pre = load ptr, ptr %i.c, align 8, !tbaa !50
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.e
@@ -270,7 +271,7 @@ bb.j:                                             ; preds = %bb.e
   br i1 %.not, label %bb.t, label %bb.k, !prof !123
 
 bb.k:                                             ; preds = %.thread51, %bb.j
-  %2 = load ptr, ptr %i.c, align 8, !tbaa !50
+  %2 = phi ptr [ %.pre, %.thread51 ], [ %i.d, %bb.j ]
   %i.y = load ptr, ptr %2, align 8, !tbaa !55     ; 4 uses
   %.not42 = icmp eq ptr %i.y, null
   br i1 %.not42, label %.thread, label %bb.l

@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #20
   store i64 0, ptr %i.g, align 8, !tbaa !140
   %.not323 = icmp eq i32 %i.k, 0
-  br i1 %.not323, label %.thread244, label %.lr.ph.outer
+  br i1 %.not323, label %bb.i, label %.lr.ph.outer
 
 .lr.ph.outer:                                     ; preds = %bb.a, %.thread.thread
   %.0158310.ph = phi i8 [ %.1159242270, %.thread.thread ], [ 0, %bb.a ] ; 5 uses
@@ -406,17 +406,19 @@ bb.h:                                             ; preds = %bb.g
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.14) #20
   br label %.critedge228
 
-.thread244:                                       ; preds = %.critedge, %bb.a, %._crit_edge
-  %.0181295 = phi i32 [ %.0181306521, %._crit_edge ], [ 0, %bb.a ], [ %.0181306520, %.critedge ]
-  %.0161285 = phi i8 [ %.0161309530, %._crit_edge ], [ 0, %bb.a ], [ %.0161309529, %.critedge ] ; 2 uses
-  %.3262 = phi i8 [ 0, %._crit_edge ], [ 0, %bb.a ], [ %.1, %.critedge ]
-  %.2160261 = phi i8 [ %.1159242270, %._crit_edge ], [ 0, %bb.a ], [ %.1159242, %.critedge ] ; 3 uses
-  %.2174258 = phi i32 [ %.1173240272, %._crit_edge ], [ 0, %bb.a ], [ %.1173240, %.critedge ]
-  %.2178257 = phi i32 [ %.1177, %._crit_edge ], [ 0, %bb.a ], [ %.0192303506, %.critedge ]
-  %.not444 = icmp eq i8 %.0161285, 0
+.thread244:                                       ; preds = %.critedge, %._crit_edge
+  %.0161309546 = phi i8 [ %.0161309530, %._crit_edge ], [ %.0161309529, %.critedge ] ; 2 uses
+  %.0181306536 = phi i32 [ %.0181306521, %._crit_edge ], [ %.0181306520, %.critedge ]
+  %.3262 = phi i8 [ 0, %._crit_edge ], [ %.1, %.critedge ]
+  %.2160261 = phi i8 [ %.1159242270, %._crit_edge ], [ %.1159242, %.critedge ]
+  %.2174258 = phi i32 [ %.1173240272, %._crit_edge ], [ %.1173240, %.critedge ]
+  %.2178257 = phi i32 [ %.1177, %._crit_edge ], [ %.0192303506, %.critedge ]
+  %.not444 = icmp eq i8 %.0161309546, 0
   br i1 %.not444, label %bb.i, label %bb.y
 
-bb.i:                                             ; preds = %.thread244
+bb.i:                                             ; preds = %bb.a, %.thread244
+  %.2174258399 = phi i32 [ %.2174258, %.thread244 ], [ 0, %bb.a ]
+  %.2160261398 = phi i8 [ %.2160261, %.thread244 ], [ 0, %bb.a ] ; 3 uses
   %i.bj = load i8, ptr %0, align 1, !tbaa !46
   %i.bk = icmp eq i8 %i.bj, 40
   br i1 %i.bk, label %bb.j, label %bb.k
@@ -444,11 +446,11 @@ bb.m:                                             ; preds = %bb.k
   %i.bs = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %i.br
   %.0179.in = select i1 %.not210, ptr %i.bs, ptr %i.a
   %.0179 = load i32, ptr %.0179.in, align 4, !tbaa !59 ; 8 uses
-  %.not211 = icmp eq i8 %.2160261, 0
+  %.not211 = icmp eq i8 %.2160261398, 0
   br i1 %.not211, label %bb.v, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.bt = zext i32 %.2174258 to i64
+  %i.bt = zext i32 %.2174258399 to i64
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 %i.bt
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bu, i64 1
   %i.bw = call i32 (ptr, ptr, ...) @sscanf(ptr noundef nonnull %i.bv, ptr noundef nonnull @.str.12, ptr noundef nonnull %i.b) #20
@@ -457,7 +459,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %or.cond11, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %i.by = sext i8 %.2160261 to i32
+  %i.by = sext i8 %.2160261398 to i32
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.13, i32 noundef %i.by) #20
   br label %.critedge228
 
@@ -465,7 +467,7 @@ bb.p:                                             ; preds = %bb.n
   br i1 %.not210, label %bb.q, label %.critedge228
 
 bb.q:                                             ; preds = %bb.p
-  switch i8 %.2160261, label %.critedge228 [
+  switch i8 %.2160261398, label %.critedge228 [
     i8 61, label %bb.r
     i8 60, label %bb.s
     i8 62, label %bb.t
@@ -523,8 +525,8 @@ bb.y:                                             ; preds = %.thread244
 
 .thread388:                                       ; preds = %bb.d, %bb.y
   %.3262384395 = phi i8 [ %.3262, %bb.y ], [ 0, %bb.d ] ; 2 uses
-  %.3187 = phi i32 [ %.0181295, %bb.y ], [ %.0192303.ph, %bb.d ] ; 3 uses
-  %.3167 = phi i8 [ %.0161285, %bb.y ], [ %i.n, %bb.d ] ; 2 uses
+  %.3187 = phi i32 [ %.0181306536, %bb.y ], [ %.0192303.ph, %bb.d ] ; 3 uses
+  %.3167 = phi i8 [ %.0161309546, %bb.y ], [ %i.n, %bb.d ] ; 2 uses
   %.0156 = phi ptr [ %i.co, %bb.y ], [ %0, %bb.d ]
   %.0 = phi ptr [ %i.cq, %bb.y ], [ %1, %bb.d ]
   %.not216 = icmp eq i32 %.3187, 0

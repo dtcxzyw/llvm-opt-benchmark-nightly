@@ -204,7 +204,7 @@ bb.ah:                                            ; preds = %_RINvXs5_NtCs1gOyXo
   %.sroa.690.0.copyload187.i.i.i = phi ptr [ undef, %.lr.ph.i.i.i ], [ %.sroa.690.0.copyload186.i.i.i, %_RINvXs5_NtCs1gOyXocuPRE_10serde_core2deQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtB6_9MapAccess10next_valueNtNtB6_11ignored_any10IgnoredAnyECs7p2uQeJxui2_9deltalake.exit.i.i.i ] ; 12 uses
   %.sroa.044.0182.i.i.i = phi i8 [ 2, %.lr.ph.i.i.i ], [ %.sroa.044.1.i.i.i, %_RINvXs5_NtCs1gOyXocuPRE_10serde_core2deQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtB6_9MapAccess10next_valueNtNtB6_11ignored_any10IgnoredAnyECs7p2uQeJxui2_9deltalake.exit.i.i.i ] ; 4 uses
   %i.ch = phi ptr [ %i.bw, %.lr.ph.i.i.i ], [ %i.cj, %_RINvXs5_NtCs1gOyXocuPRE_10serde_core2deQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtB6_9MapAccess10next_valueNtNtB6_11ignored_any10IgnoredAnyECs7p2uQeJxui2_9deltalake.exit.i.i.i ] ; 14 uses
-  %i.ci = phi i8 [ 5, %.lr.ph.i.i.i ], [ %i.fy, %_RINvXs5_NtCs1gOyXocuPRE_10serde_core2deQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtB6_9MapAccess10next_valueNtNtB6_11ignored_any10IgnoredAnyECs7p2uQeJxui2_9deltalake.exit.i.i.i ] ; 25 uses
+  %i.ci = phi i8 [ 5, %.lr.ph.i.i.i ], [ %i.fy, %_RINvXs5_NtCs1gOyXocuPRE_10serde_core2deQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtB6_9MapAccess10next_valueNtNtB6_11ignored_any10IgnoredAnyECs7p2uQeJxui2_9deltalake.exit.i.i.i ] ; 24 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ch, i64 64 ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %i.ch, i64 32 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2338
@@ -552,7 +552,7 @@ bb.bl:                                            ; preds = %bb.bk
   %i.gb = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ga, ptr %i.gb, align 8, !alias.scope !2358
   store i64 -9223372036854775808, ptr %0, align 8, !alias.scope !2358
-  br label %bb.cn
+  br label %bb.cq
 
 _RINvXs5_NtCs1gOyXocuPRE_10serde_core2deQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtB6_9MapAccess10next_valueNtNtCs8ulvy0Wg6Ot_12delta_kernel6schema8DataTypeECs7p2uQeJxui2_9deltalake.exit.i.i.i: ; preds = %_RINvYINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorENtNtCs1gOyXocuPRE_10serde_core2de9MapAccess10next_valueNtNtCs8ulvy0Wg6Ot_12delta_kernel6schema8DataTypeECs7p2uQeJxui2_9deltalake.exit.i.i.i.i
   %i.gc = load i8, ptr %i.j, align 8, !range !87, !noalias !2337, !noundef !68 ; 2 uses
@@ -773,10 +773,10 @@ bb.cm:                                            ; preds = %bb.ck
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2337
   br label %_RINvXs0_NvXNvNtCs8ulvy0Wg6Ot_12delta_kernel6schemas5_1__NtBb_9ArrayTypeNtNtCs1gOyXocuPRE_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB19_7Visitor9visit_mapQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorEECs7p2uQeJxui2_9deltalake.exit.i.i
 
-bb.cn:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i, %bb.bp, %bb.bo, %bb.bl, %bb.be, %bb.bd, %bb.ax
-  %2 = phi i8 [ %i.gv, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i ], [ %i.ci, %bb.ax ], [ %i.ci, %bb.be ], [ %i.ci, %bb.bd ], [ %i.ci, %bb.bl ], [ %i.ci, %bb.bp ], [ %i.ci, %bb.bo ]
-  %.sroa.081.9.i.i.i = phi i1 [ %i.gw, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i ], [ true, %bb.ax ], [ true, %bb.be ], [ true, %bb.bd ], [ true, %bb.bl ], [ true, %bb.bp ], [ true, %bb.bo ]
-  %.sroa.083.6.i.i.i = phi i8 [ %.sroa.083.5.i.i.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i ], [ 1, %bb.ax ], [ 1, %bb.be ], [ 1, %bb.bd ], [ 1, %bb.bl ], [ 1, %bb.bp ], [ 1, %bb.bo ] ; 3 uses
+bb.cn:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i, %bb.bp, %bb.bo, %bb.be, %bb.bd, %bb.ax
+  %2 = phi i8 [ %i.gv, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i ], [ %i.ci, %bb.ax ], [ %i.ci, %bb.be ], [ %i.ci, %bb.bd ], [ %i.ci, %bb.bp ], [ %i.ci, %bb.bo ]
+  %.sroa.081.9.i.i.i = phi i1 [ %i.gw, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i ], [ true, %bb.ax ], [ true, %bb.be ], [ true, %bb.bd ], [ true, %bb.bp ], [ true, %bb.bo ]
+  %.sroa.083.6.i.i.i = phi i8 [ %.sroa.083.5.i.i.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i.i.i ], [ 1, %bb.ax ], [ 1, %bb.be ], [ 1, %bb.bd ], [ 1, %bb.bp ], [ 1, %bb.bo ] ; 2 uses
   %i.hn = icmp ne i8 %2, 5
   %or.cond.i.i.i = select i1 %i.hn, i1 %.sroa.081.9.i.i.i, i1 false
   br i1 %or.cond.i.i.i, label %bb.cq, label %bb.cp
@@ -788,7 +788,7 @@ bb.co:                                            ; preds = %bb.cx, %bb.cw, %bb.
   unreachable
 
 bb.cp:                                            ; preds = %bb.cq, %bb.cn, %.thread251.i.i.i
-  %.sroa.083.6255.i.i.i = phi i8 [ %.sroa.083.6.i.i.i, %bb.cq ], [ %.sroa.083.6.i.i.i, %bb.cn ], [ 1, %.thread251.i.i.i ]
+  %.sroa.083.6255.i.i.i = phi i8 [ %.sroa.083.6256.i.i.i, %bb.cq ], [ %.sroa.083.6.i.i.i, %bb.cn ], [ 1, %.thread251.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !2337
   %i.hp = load i64, ptr %i.m, align 8, !range !74, !noalias !2337, !noundef !68
   %i.hq = icmp ne i64 %i.hp, -9223372036854775808
@@ -796,12 +796,13 @@ bb.cp:                                            ; preds = %bb.cq, %bb.cn, %.th
   %or.cond3.i.i.i = select i1 %i.hq, i1 %i.hr, i1 false
   br i1 %or.cond3.i.i.i, label %bb.ct, label %_RINvXs0_NvXNvNtCs8ulvy0Wg6Ot_12delta_kernel6schemas5_1__NtBb_9ArrayTypeNtNtCs1gOyXocuPRE_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB19_7Visitor9visit_mapQINtNtNtNtCs6sYutav3ODB_5serde7private2de7content18MapRefDeserializerNtNtCseqDwI8vvjGQ_10serde_json5error5ErrorEECs7p2uQeJxui2_9deltalake.exit.thread.i.i
 
-bb.cq:                                            ; preds = %bb.cn
+bb.cq:                                            ; preds = %bb.cn, %bb.bl
+  %.sroa.083.6256.i.i.i = phi i8 [ %.sroa.083.6.i.i.i, %bb.cn ], [ 1, %bb.bl ] ; 2 uses
   invoke void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs8ulvy0Wg6Ot_12delta_kernel6schema8DataTypeECs7p2uQeJxui2_9deltalake(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.l)
           to label %bb.cp unwind label %bb.cs, !noalias !2359
 
 bb.cr:                                            ; preds = %bb.cw, %bb.cs, %.body127.i.i.i
-  %.sroa.083.7.i.i.i = phi i8 [ %.sroa.083.6.i.i.i, %bb.cs ], [ %.sroa.083.1.i.i.i, %bb.cw ], [ %.sroa.083.1.i.i.i, %.body127.i.i.i ]
+  %.sroa.083.7.i.i.i = phi i8 [ %.sroa.083.6256.i.i.i, %bb.cs ], [ %.sroa.083.1.i.i.i, %bb.cw ], [ %.sroa.083.1.i.i.i, %.body127.i.i.i ]
   %.pn107.i.i.i = phi { ptr, i32 } [ %i.hv, %bb.cs ], [ %.pn105.i.i.i, %bb.cw ], [ %.pn105.i.i.i, %.body127.i.i.i ] ; 2 uses
   %i.hs = load i64, ptr %i.m, align 8, !range !74, !noalias !2337, !noundef !68
   %i.ht = icmp ne i64 %i.hs, -9223372036854775808

@@ -204,7 +204,7 @@ bb.gb:                                            ; preds = %lean_inc.exit1577, 
 bb.gc:                                            ; preds = %lean_dec.exit1766, %lean_dec.exit1806, %lean_inc.exit1569
   %.sink3031 = phi ptr [ %i.bcr, %lean_dec.exit1766 ], [ %i.pi, %lean_dec.exit1806 ], [ %i.lr, %lean_inc.exit1569 ]
   %.sink = phi ptr [ %i.cr, %lean_dec.exit1766 ], [ %i.mk, %lean_dec.exit1806 ], [ %i.cr, %lean_inc.exit1569 ]
-  %.01187 = phi ptr [ %i.auc, %lean_dec.exit1766 ], [ %.11334.ph, %lean_dec.exit1806 ], [ %.11334.ph, %lean_inc.exit1569 ]
+  %.01187 = phi ptr [ %i.auc, %lean_dec.exit1766 ], [ %.11334.ph3034, %lean_dec.exit1806 ], [ %.11334.ph, %lean_inc.exit1569 ]
   %.01175 = phi ptr [ %6, %lean_dec.exit1766 ], [ %i.mq, %lean_dec.exit1806 ], [ %6, %lean_inc.exit1569 ]
   %.01166 = phi ptr [ %5, %lean_dec.exit1766 ], [ %i.pi, %lean_dec.exit1806 ], [ %5, %lean_inc.exit1569 ]
   %.01154 = phi ptr [ %i.bcr, %lean_dec.exit1766 ], [ %i.pg, %lean_dec.exit1806 ], [ %i.lr, %lean_inc.exit1569 ]
@@ -364,15 +364,16 @@ lean_inc.exit1569:                                ; preds = %bb.gt, %bb.gs, %bb.
   %i.lr = tail call fastcc ptr @lean_alloc_ctor(i32 noundef 4, i32 noundef 1, i32 noundef 0) ; 2 uses
   br label %bb.gc
 
-.thread:                                          ; preds = %bb.afe, %lean_dec.exit1802, %bb.js, %bb.jq, %bb.jr
-  %.81364.ph3020 = phi i8 [ %.81364.ph3021, %bb.jr ], [ %.81364.ph3021, %bb.jq ], [ 0, %lean_dec.exit1802 ], [ %.81364.ph3021, %bb.js ], [ 0, %bb.afe ]
-  %.11334.ph = phi ptr [ %i.auc, %bb.jr ], [ %i.auc, %bb.jq ], [ %i.qm, %lean_dec.exit1802 ], [ %i.auc, %bb.js ], [ %i.auc, %bb.afe ] ; 5 uses
-  %.11332.ph = phi i1 [ false, %bb.jr ], [ false, %bb.jq ], [ %i.qz, %lean_dec.exit1802 ], [ false, %bb.js ], [ false, %bb.afe ]
+.thread:                                          ; preds = %lean_dec.exit1802, %bb.js, %bb.jq, %bb.jr
+  %.81364.ph3020 = phi i8 [ %.81364.ph3021, %bb.jr ], [ %.81364.ph3021, %bb.jq ], [ 0, %lean_dec.exit1802 ], [ %.81364.ph3021, %bb.js ]
+  %.11334.ph = phi ptr [ %i.auc, %bb.jr ], [ %i.auc, %bb.jq ], [ %i.qm, %lean_dec.exit1802 ], [ %i.auc, %bb.js ] ; 2 uses
+  %.11332.ph = phi i1 [ false, %bb.jr ], [ false, %bb.jq ], [ %i.qz, %lean_dec.exit1802 ], [ false, %bb.js ]
   %i.ls = icmp ne i8 %.81364.ph3020, 0
   %brmerge = or i1 %i.ls, %.11332.ph
   br i1 %brmerge, label %bb.gp, label %bb.gu
 
-bb.gu:                                            ; preds = %.thread
+bb.gu:                                            ; preds = %bb.afe, %.thread
+  %.11334.ph3034 = phi ptr [ %.11334.ph, %.thread ], [ %i.auc, %bb.afe ] ; 4 uses
   br i1 %.not.i2560, label %bb.gv, label %lean_dec.exit1822
 
 bb.gv:                                            ; preds = %bb.gu
@@ -506,13 +507,13 @@ bb.hn:                                            ; preds = %bb.hm
   br label %lean_dec.exit1806
 
 bb.ho:                                            ; preds = %lean_obj_tag.exit2323
-  %i.nd = load i32, ptr %.11334.ph, align 4, !tbaa !11 ; 3 uses
+  %i.nd = load i32, ptr %.11334.ph3034, align 4, !tbaa !11 ; 3 uses
   %i.ne = icmp sgt i32 %i.nd, 1
   br i1 %i.ne, label %bb.hp, label %bb.hq, !prof !16
 
 bb.hp:                                            ; preds = %bb.ho
   %i.nf = add nsw i32 %i.nd, -1
-  store i32 %i.nf, ptr %.11334.ph, align 4, !tbaa !11
+  store i32 %i.nf, ptr %.11334.ph3034, align 4, !tbaa !11
   br label %lean_dec_ref.exit2171
 
 bb.hq:                                            ; preds = %bb.ho
@@ -520,7 +521,7 @@ bb.hq:                                            ; preds = %bb.ho
   br i1 %.not.i2170, label %lean_dec_ref.exit2171, label %bb.hr
 
 bb.hr:                                            ; preds = %bb.hq
-  tail call void @lean_dec_ref_cold(ptr noundef nonnull %.11334.ph) #9
+  tail call void @lean_dec_ref_cold(ptr noundef nonnull %.11334.ph3034) #9
   br label %lean_dec_ref.exit2171
 
 lean_dec_ref.exit2171:                            ; preds = %bb.hp, %bb.hq, %bb.hr
@@ -923,7 +924,7 @@ bb.afd:                                           ; preds = %bb.afc
 
 bb.afe:                                           ; preds = %bb.afc
   %.not.i.i2568 = icmp eq i32 %.val.i.i2567, 0
-  br i1 %.not.i.i2568, label %.thread, label %bb.aff
+  br i1 %.not.i.i2568, label %bb.gu, label %bb.aff
 
 bb.aff:                                           ; preds = %bb.afe
   %i.avf = atomicrmw add ptr %i.auo, i32 -1 monotonic, align 4 ; 0 uses
