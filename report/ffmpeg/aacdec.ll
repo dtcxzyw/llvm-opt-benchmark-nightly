@@ -205,12 +205,12 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.y, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader
-  %wide.trip.count114 = zext nneg i8 %i.x to i64  ; 2 uses
   %i.z = getelementptr [48 x i8], ptr @ff_aac_channel_layout_map, i64 %i.v
   %i.aa = getelementptr i8, ptr %i.z, i64 -48     ; 2 uses
   %.not81 = icmp eq i32 %i.i, 39
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %4 = zext nneg i8 %i.x to i64                   ; 2 uses
   br i1 %.not81, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %.thread120
@@ -227,7 +227,7 @@ bb.e:                                             ; preds = %bb.d
 
 .thread120:                                       ; preds = %bb.f, %bb.j
   %indvars.iv.next112 = add nuw nsw i64 %indvars.iv111, 1 ; 2 uses
-  %exitcond115.not = icmp eq i64 %indvars.iv.next112, %wide.trip.count114
+  %exitcond115.not = icmp eq i64 %indvars.iv.next112, %4
   br i1 %exitcond115.not, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !220
 
 bb.f:                                             ; preds = %.lr.ph.split.us
@@ -263,7 +263,7 @@ bb.k:                                             ; preds = %bb.e, %bb.d
 
 .thread125:                                       ; preds = %bb.l, %bb.p
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count114
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %4
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !220
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %.thread125

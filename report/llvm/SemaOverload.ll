@@ -205,15 +205,15 @@ _ZNK5clang4Type6castAsINS_12FunctionTypeEEEPKT_v.exit103: ; preds = %_ZNK5clang4
   %i.gx = tail call noundef i32 @_ZNK5clang10ASTContext27getDefaultCallingConventionEbb(ptr noundef nonnull align 8 dereferenceable(23904) %i.gt, i1 noundef zeroext %i.gw, i1 noundef zeroext true) #28 ; 2 uses
   %i.gy = icmp ne i32 %i.ff, %i.gs                ; 2 uses
   %i.gz = icmp ne i32 %i.fk, %i.gs                ; 2 uses
-  %..254 = select i1 %i.gz, i32 %.153, i32 1
-  %.3 = select i1 %i.gy, i32 %..254, i32 -1       ; 2 uses
+  %..254 = select i1 %i.gz, i32 %.153, i32 1      ; 2 uses
+  %.3 = select i1 %i.gy, i32 %..254, i32 -1
   %cond2 = and i1 %i.gy, %i.gz
   br i1 %cond2, label %bb.ab, label %_ZN4llvm16dyn_cast_or_nullIN5clang17CXXConversionDeclENS1_12FunctionDeclEEEDaPT0_.exit66.thread
 
 bb.ab:                                            ; preds = %_ZNK5clang4Type6castAsINS_12FunctionTypeEEEPKT_v.exit103
   %i.ha = icmp ne i32 %i.ff, %i.gx                ; 2 uses
   %i.hb = icmp ne i32 %i.fk, %i.gx                ; 2 uses
-  %..254.1 = select i1 %i.hb, i32 %.3, i32 1
+  %..254.1 = select i1 %i.hb, i32 %..254, i32 1
   %.3.1 = select i1 %i.ha, i32 %..254.1, i32 -1
   %cond2.1 = and i1 %i.ha, %i.hb
   br i1 %cond2.1, label %bb.ac, label %_ZN4llvm16dyn_cast_or_nullIN5clang17CXXConversionDeclENS1_12FunctionDeclEEEDaPT0_.exit66.thread

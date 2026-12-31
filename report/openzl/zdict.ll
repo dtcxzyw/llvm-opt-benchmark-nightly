@@ -205,8 +205,8 @@ ZDICT_count.exit283:                              ; preds = %.lr.ph.i277, %bb.af
   br i1 %.not353, label %._crit_edge331, label %.lr.ph330
 
 .lr.ph330:                                        ; preds = %.preheader301, %ZDICT_count.exit296
-  %.2233329 = phi i32 [ %spec.select249, %ZDICT_count.exit296 ], [ %.0217, %.preheader301 ] ; 2 uses
-  %i.mc = add i32 %.2233329, -1                   ; 2 uses
+  %.2233329 = phi i32 [ %i.mc, %ZDICT_count.exit296 ], [ %.0217, %.preheader301 ] ; 2 uses
+  %i.mc = add i32 %.2233329, -1                   ; 3 uses
   %i.md = zext i32 %i.mc to i64
   %i.me = getelementptr inbounds nuw [4 x i8], ptr %i.at, i64 %i.md
   %i.mf = load i32, ptr %i.me, align 4, !tbaa !11
@@ -242,7 +242,7 @@ ZDICT_count.exit296:                              ; preds = %.lr.ph.i290, %.lr.p
   %i.ms = add i32 %i.mr, 1
   store i32 %i.ms, ptr %i.mq, align 4, !tbaa !11
   %i.mt = icmp ugt i64 %i.mp, 6                   ; 2 uses
-  %spec.select249 = select i1 %i.mt, i32 %i.mc, i32 %.2233329 ; 3 uses
+  %spec.select249 = select i1 %i.mt, i32 %i.mc, i32 %.2233329 ; 2 uses
   %i.mu = icmp ne i32 %spec.select249, 0
   %i.mv = and i1 %i.mt, %i.mu
   br i1 %i.mv, label %.lr.ph330, label %._crit_edge331, !llvm.loop !74

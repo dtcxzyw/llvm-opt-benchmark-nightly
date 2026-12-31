@@ -205,8 +205,8 @@ bb.k:                                             ; preds = %bb.j, %bb.j
   br i1 %.not52.i, label %.preheader, label %_ZN4llvm10AArch64_AML22encodeLogicalImmediateEmj.exit
 
 .preheader:                                       ; preds = %bb.k, %.preheader
-  %.045.i = phi i32 [ %.146.i, %.preheader ], [ 32, %bb.k ] ; 2 uses
-  %i.bj = lshr i32 %.045.i, 1                     ; 2 uses
+  %.045.i = phi i32 [ %i.bj, %.preheader ], [ 32, %bb.k ] ; 2 uses
+  %i.bj = lshr i32 %.045.i, 1                     ; 3 uses
   %i.bk = zext nneg i32 %i.bj to i64              ; 2 uses
   %notmask.i = shl nsw i64 -1, %i.bk
   %i.bl = xor i64 %notmask.i, -1
@@ -214,15 +214,15 @@ bb.k:                                             ; preds = %bb.j, %bb.j
   %i.bn = xor i64 %i.bm, %i.bi
   %i.bo = and i64 %i.bn, %i.bl
   %.not53.i = icmp eq i64 %i.bo, 0                ; 2 uses
-  %i.bp = and i32 %.045.i, -2
-  %.146.i = select i1 %.not53.i, i32 %i.bj, i32 %i.bp ; 7 uses
-  %i.bq = icmp ugt i32 %.146.i, 2
+  %i.bp = and i32 %.045.i, 62
+  %.146.i = select i1 %.not53.i, i32 %i.bj, i32 %i.bp ; 6 uses
+  %i.bq = icmp samesign ugt i32 %.146.i, 2
   %or.cond54.i = and i1 %.not53.i, %i.bq
   br i1 %or.cond54.i, label %.preheader, label %bb.l, !llvm.loop !874
 
 bb.l:                                             ; preds = %.preheader
-  %.neg59.i = add i32 %.146.i, -64
-  %i.br = sub i32 64, %.146.i
+  %.neg59.i = or disjoint i32 %.146.i, -64
+  %i.br = sub nuw nsw i32 64, %.146.i
   %i.bs = zext nneg i32 %i.br to i64
   %i.bt = lshr i64 -1, %i.bs                      ; 2 uses
   %i.bu = and i64 %i.bt, %i.bi                    ; 4 uses
@@ -265,18 +265,18 @@ bb.n:                                             ; preds = %_ZN4llvm16isShifted
   %i.cn = sub nuw nsw i32 64, %i.cm
   %i.co = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %i.cf, i1 true)
   %i.cp = trunc nuw nsw i64 %i.co to i32
-  %i.cq = add i32 %.neg59.i, %i.cp
-  %i.cr = add i32 %i.cq, %i.cm
+  %i.cq = add nsw i32 %.neg59.i, %i.cp
+  %i.cr = add nsw i32 %i.cq, %i.cm
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   %.048.i = phi i32 [ %i.ce, %bb.m ], [ %i.cr, %bb.n ]
   %.047.i = phi i32 [ %i.ca, %bb.m ], [ %i.cn, %bb.n ]
-  %i.cs = sub i32 %.146.i, %.047.i
-  %i.ct = add i32 %.146.i, 67108863
+  %i.cs = sub nsw i32 %.146.i, %.047.i
+  %i.ct = add nuw nsw i32 %.146.i, 67108863
   %i.cu = and i32 %i.cs, %i.ct
-  %.neg.i = mul i32 %.146.i, -2
-  %i.cv = add i32 %.048.i, -1
+  %.neg.i = mul nsw i32 %.146.i, -2
+  %i.cv = add nsw i32 %.048.i, -1
   %i.cw = or i32 %i.cv, %.neg.i                   ; 2 uses
   %i.cx = shl i32 %i.cw, 6
   %i.cy = and i32 %i.cx, 4096
@@ -329,8 +329,8 @@ bb.p:                                             ; preds = %bb.j
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.q, %bb.p
-  %.045.i147 = phi i32 [ 64, %bb.p ], [ %.146.i150, %bb.q ] ; 2 uses
-  %i.du = lshr i32 %.045.i147, 1                  ; 2 uses
+  %.045.i147 = phi i32 [ 64, %bb.p ], [ %i.du, %bb.q ] ; 2 uses
+  %i.du = lshr i32 %.045.i147, 1                  ; 3 uses
   %i.dv = zext nneg i32 %i.du to i64              ; 2 uses
   %notmask.i148 = shl nsw i64 -1, %i.dv
   %i.dw = xor i64 %notmask.i148, -1
@@ -338,15 +338,15 @@ bb.q:                                             ; preds = %bb.q, %bb.p
   %i.dy = xor i64 %i.dx, %i.dt
   %i.dz = and i64 %i.dy, %i.dw
   %.not53.i149 = icmp eq i64 %i.dz, 0             ; 2 uses
-  %i.ea = and i32 %.045.i147, -2
-  %.146.i150 = select i1 %.not53.i149, i32 %i.du, i32 %i.ea ; 7 uses
-  %i.eb = icmp ugt i32 %.146.i150, 2
+  %i.ea = and i32 %.045.i147, 126
+  %.146.i150 = select i1 %.not53.i149, i32 %i.du, i32 %i.ea ; 6 uses
+  %i.eb = icmp samesign ugt i32 %.146.i150, 2
   %or.cond54.i151 = and i1 %.not53.i149, %i.eb
   br i1 %or.cond54.i151, label %bb.q, label %bb.r, !llvm.loop !874
 
 bb.r:                                             ; preds = %bb.q
-  %.neg59.i152 = add i32 %.146.i150, -64
-  %i.ec = sub i32 64, %.146.i150
+  %.neg59.i152 = add nsw i32 %.146.i150, -64
+  %i.ec = sub nsw i32 64, %.146.i150
   %i.ed = zext nneg i32 %i.ec to i64
   %i.ee = lshr i64 -1, %i.ed                      ; 2 uses
   %i.ef = and i64 %i.ee, %i.dt                    ; 4 uses
@@ -389,18 +389,18 @@ bb.t:                                             ; preds = %_ZN4llvm16isShifted
   %i.ey = sub nuw nsw i32 64, %i.ex
   %i.ez = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %i.eq, i1 true)
   %i.fa = trunc nuw nsw i64 %i.ez to i32
-  %i.fb = add i32 %.neg59.i152, %i.fa
-  %i.fc = add i32 %i.fb, %i.ex
+  %i.fb = add nsw i32 %.neg59.i152, %i.fa
+  %i.fc = add nsw i32 %i.fb, %i.ex
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
   %.048.i160 = phi i32 [ %i.ep, %bb.s ], [ %i.fc, %bb.t ]
   %.047.i161 = phi i32 [ %i.el, %bb.s ], [ %i.ey, %bb.t ]
-  %i.fd = sub i32 %.146.i150, %.047.i161
-  %i.fe = add i32 %.146.i150, 67108863
+  %i.fd = sub nsw i32 %.146.i150, %.047.i161
+  %i.fe = add nuw nsw i32 %.146.i150, 67108863
   %i.ff = and i32 %i.fd, %i.fe
-  %.neg.i162 = mul i32 %.146.i150, -2
-  %i.fg = add i32 %.048.i160, -1
+  %.neg.i162 = mul nsw i32 %.146.i150, -2
+  %i.fg = add nsw i32 %.048.i160, -1
   %i.fh = or i32 %i.fg, %.neg.i162                ; 2 uses
   %i.fi = shl i32 %i.fh, 6
   %i.fj = and i32 %i.fi, 4096

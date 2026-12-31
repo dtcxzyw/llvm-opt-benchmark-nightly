@@ -204,7 +204,6 @@ cmp_list_len_asc.exit.thread.thread:              ; preds = %list_length.exit.i.
 
 bb.b:                                             ; preds = %bb.f, %.preheader.split.split
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.f ], [ 0, %.preheader.split.split ] ; 5 uses
-  %.029 = phi i32 [ %.130, %bb.f ], [ undef, %.preheader.split.split ]
   %i.u = icmp slt i64 %indvars.iv, %i.t
   br i1 %i.u, label %bb.c, label %bb.d
 
@@ -227,18 +226,19 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.ab = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %indvars.iv
-  %i.ac = load i32, ptr %i.x, align 8             ; 3 uses
-  %i.ad = load i32, ptr %i.ab, align 8            ; 3 uses
-  %.not = icmp sgt i32 %i.ac, %i.ad
-  %.not47 = icmp slt i32 %i.ac, %i.ad
-  %..029 = select i1 %.not47, i32 -1, i32 %.029
-  %.130 = select i1 %.not, i32 1, i32 %..029      ; 2 uses
+  %i.ac = load i32, ptr %i.x, align 8             ; 2 uses
+  %i.ad = load i32, ptr %i.ab, align 8            ; 2 uses
   %cond2 = icmp eq i32 %i.ac, %i.ad
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  br i1 %cond2, label %bb.b, label %.thread44, !llvm.loop !19
+  br i1 %cond2, label %bb.b, label %.thread44.loopexit.split.loop.exit, !llvm.loop !19
 
-.thread44:                                        ; preds = %bb.d, %bb.e, %bb.f, %cmp_list_len_asc.exit.thread.thread, %cmp_list_len_asc.exit, %list_length.exit.i.thread, %cmp_list_len_asc.exit.thread
-  %.3 = phi i32 [ %i.f, %cmp_list_len_asc.exit ], [ 0, %list_length.exit.i.thread ], [ %i.i, %cmp_list_len_asc.exit.thread ], [ %i.m, %cmp_list_len_asc.exit.thread.thread ], [ %.130, %bb.f ], [ %i.i, %bb.e ], [ %i.i, %bb.d ]
+.thread44.loopexit.split.loop.exit:               ; preds = %bb.f
+  %.not.le = icmp sgt i32 %i.ac, %i.ad
+  %.130.le = select i1 %.not.le, i32 1, i32 -1
+  br label %.thread44
+
+.thread44:                                        ; preds = %bb.e, %bb.d, %cmp_list_len_asc.exit.thread.thread, %cmp_list_len_asc.exit, %.thread44.loopexit.split.loop.exit, %list_length.exit.i.thread, %cmp_list_len_asc.exit.thread
+  %.3 = phi i32 [ %i.m, %cmp_list_len_asc.exit.thread.thread ], [ 0, %list_length.exit.i.thread ], [ %i.i, %cmp_list_len_asc.exit.thread ], [ %.130.le, %.thread44.loopexit.split.loop.exit ], [ %i.f, %cmp_list_len_asc.exit ], [ %i.i, %bb.d ], [ %i.i, %bb.e ]
   ret i32 %.3
 }
 

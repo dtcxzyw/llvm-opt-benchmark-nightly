@@ -204,8 +204,8 @@ bb.w:                                             ; preds = %bb.v
   call void @free(ptr noundef %i.al) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #29
-  %7 = icmp sgt i32 %i.am, -1
-  br i1 %7, label %bb.f, label %bb.x
+  %7 = icmp slt i32 %i.am, 0
+  br i1 %7, label %bb.x, label %bb.f
 
 .thread86.sink.split:                             ; preds = %bb.e, %bb.c
   %.str.7.sink = phi ptr [ @.str.6, %bb.c ], [ @.str.7, %bb.e ]

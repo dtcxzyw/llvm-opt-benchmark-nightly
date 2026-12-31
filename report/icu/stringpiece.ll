@@ -165,7 +165,7 @@ bb.d:                                             ; preds = %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define noundef i32 @_ZN6icu_7811StringPiece7compareES0_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(12) %0, ptr nofree readonly captures(none) %1, i32 %2) local_unnamed_addr #2 align 2 {
+define noundef range(i32 -1, 2) i32 @_ZN6icu_7811StringPiece7compareES0_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(12) %0, ptr nofree readonly captures(none) %1, i32 %2) local_unnamed_addr #2 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i32, ptr %i.a, align 8, !tbaa !12   ; 3 uses
@@ -174,31 +174,26 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.d = load ptr, ptr %0, align 8
-  %i.e = zext i32 %2 to i64
-  %wide.trip.count = zext nneg i32 %i.b to i64
+  %i.e = zext nneg i32 %i.b to i64
+  %wide.trip.count = zext i32 %2 to i64
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.d
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.d ] ; 4 uses
-  %.01320 = phi i32 [ undef, %.lr.ph ], [ %.1, %bb.d ]
-  %i.f = icmp eq i64 %indvars.iv, %i.e
+  %i.f = icmp eq i64 %indvars.iv, %wide.trip.count
   br i1 %i.f, label %.loopexit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 %indvars.iv
-  %i.h = load i8, ptr %i.g, align 1, !tbaa !13    ; 3 uses
+  %i.h = load i8, ptr %i.g, align 1, !tbaa !13    ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv
-  %i.j = load i8, ptr %i.i, align 1, !tbaa !13    ; 3 uses
-  %.not = icmp slt i8 %i.h, %i.j
-  %.not18 = icmp sgt i8 %i.h, %i.j
-  %..013 = select i1 %.not18, i32 1, i32 %.01320
-  %.1 = select i1 %.not, i32 -1, i32 %..013       ; 2 uses
+  %i.j = load i8, ptr %i.i, align 1, !tbaa !13    ; 2 uses
   %cond = icmp eq i8 %i.h, %i.j
-  br i1 %cond, label %bb.d, label %.loopexit
+  br i1 %cond, label %bb.d, label %.loopexit.loopexit.split.loop.exit
 
 bb.d:                                             ; preds = %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.e
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !17
 
 ._crit_edge:                                      ; preds = %bb.d, %bb.a
@@ -207,8 +202,13 @@ bb.d:                                             ; preds = %bb.c
   %.16 = sext i1 %i.k to i32
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.b, %bb.c, %._crit_edge
-  %.2 = phi i32 [ %.16, %._crit_edge ], [ %.1, %bb.c ], [ 1, %bb.b ]
+.loopexit.loopexit.split.loop.exit:               ; preds = %bb.c
+  %.not.le = icmp slt i8 %i.h, %i.j
+  %.1.le = select i1 %.not.le, i32 -1, i32 1
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.b, %.loopexit.loopexit.split.loop.exit, %._crit_edge
+  %.2 = phi i32 [ %.16, %._crit_edge ], [ %.1.le, %.loopexit.loopexit.split.loop.exit ], [ 1, %bb.b ]
   ret i32 %.2
 }
 

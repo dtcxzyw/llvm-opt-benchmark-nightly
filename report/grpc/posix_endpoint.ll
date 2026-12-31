@@ -205,8 +205,8 @@ _ZN4absl12lts_202505126StatusD2Ev.exit:           ; preds = %bb.c, %bb.b, %bb.a
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZN4absl12lts_202505126StatusD2Ev.exit39, %_ZN4absl12lts_202505126StatusD2Ev.exit
-  %i.ab = phi i64 [ %.pre149, %_ZN4absl12lts_202505126StatusD2Ev.exit ], [ %i.gb, %_ZN4absl12lts_202505126StatusD2Ev.exit39 ] ; 3 uses
-  %.promoted = phi i64 [ %.pre, %_ZN4absl12lts_202505126StatusD2Ev.exit ], [ %i.ga, %_ZN4absl12lts_202505126StatusD2Ev.exit39 ] ; 4 uses
+  %i.ab = phi i64 [ %i.gb, %_ZN4absl12lts_202505126StatusD2Ev.exit39 ], [ %.pre149, %_ZN4absl12lts_202505126StatusD2Ev.exit ] ; 3 uses
+  %.promoted = phi i64 [ %i.ga, %_ZN4absl12lts_202505126StatusD2Ev.exit39 ], [ %.pre, %_ZN4absl12lts_202505126StatusD2Ev.exit ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #39
   store i64 0, ptr %6, align 8, !tbaa !139
   store i8 0, ptr %i.i, align 8, !tbaa !141

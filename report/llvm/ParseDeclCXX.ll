@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.y
   %i.ez = add i32 %.022, 1
   br i1 %.not62.not, label %.preheader, label %.thread.thread, !llvm.loop !1414
 
-.thread.thread:                                   ; preds = %bb.z, %bb.y
+.thread.thread:                                   ; preds = %bb.y, %bb.z
   %i.fa = call i64 @_ZN5clang6Parser40ParseConstantExpressionInExprEvalContextENS_26TypoCorrectionTypeBehaviorE(ptr noundef nonnull align 8 dereferenceable(2960) %0, i32 noundef 0) #20
   %i.fb = load i16, ptr %i.c, align 8, !tbaa !107
   %i.fc = icmp eq i16 %i.fb, 23

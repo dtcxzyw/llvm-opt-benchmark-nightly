@@ -205,13 +205,13 @@ bb.f:                                             ; preds = %._crit_edge1595, %.
   br label %.lr.ph1601
 
 .lr.ph1601:                                       ; preds = %.lr.ph1608.split, %._crit_edge1602
-  %.011961606 = phi double [ %i.lf, %.lr.ph1608.split ], [ %.21198, %._crit_edge1602 ]
+  %.011961606 = phi double [ %i.lf, %.lr.ph1608.split ], [ %.11197, %._crit_edge1602 ]
   %.112041605 = phi i32 [ 0, %.lr.ph1608.split ], [ %i.oj, %._crit_edge1602 ] ; 3 uses
   %.412151604 = phi i64 [ 1, %.lr.ph1608.split ], [ %i.oi, %._crit_edge1602 ] ; 6 uses
   %i.lr = icmp eq i32 %.112041605, 1
-  %.11197 = select i1 %i.lr, double 1.000000e+00, double %.011961606
+  %.11197 = select i1 %i.lr, double 1.000000e+00, double %.011961606 ; 2 uses
   %i.ls = icmp eq i32 %.112041605, %i.v
-  %.21198 = select i1 %i.ls, double %i.lf, double %.11197 ; 2 uses
+  %.21198 = select i1 %i.ls, double %i.lf, double %.11197
   %i.lt = fmul double %i.h, %.21198               ; 4 uses
   %i.lu = trunc i64 %.412151604 to i32            ; 3 uses
   %i.lv = add i32 %i.li, %i.lu

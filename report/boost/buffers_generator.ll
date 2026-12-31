@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t
   %.not19 = icmp eq i64 %i.bh, 0
   br i1 %.not19, label %_ZN5boost5beast6detail22test_buffers_generator7consumeEm.exit, label %.peel.next, !llvm.loop !2
 
-_ZN5boost5beast6detail22test_buffers_generator7consumeEm.exit: ; preds = %bb.t, %bb.u, %.peel.next, %.lr.ph, %bb.r, %bb.s, %_ZNK5boost6system10error_codecvbEv.exit17.thread39
+_ZN5boost5beast6detail22test_buffers_generator7consumeEm.exit: ; preds = %bb.t, %bb.u, %.peel.next, %_ZNK5boost6system10error_codecvbEv.exit17.thread39, %bb.s, %bb.r, %.lr.ph
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   %i.bk = load i64, ptr %i.bj, align 8, !tbaa !247
   %i.bl = add i64 %i.bk, %3
