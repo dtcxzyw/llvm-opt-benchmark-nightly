@@ -205,24 +205,24 @@ bb.ao:                                            ; preds = %.lr.ph226.split.pee
   br i1 %exitcond247.not, label %.loopexit, label %.lr.ph226.split.peel.next, !llvm.loop !1156
 
 .loopexit:                                        ; preds = %bb.an, %bb.aj, %.critedge, %.critedge.us, %bb.af, %.critedge.peel, %_PyUnicode_DATA.exit178.thread, %_PyUnicode_DATA.exit178
-  %i.dx = phi ptr [ %i.bl, %.critedge.us ], [ %i.bl, %.critedge.peel ], [ %i.bz, %bb.af ], [ %i.bz, %_PyUnicode_DATA.exit178.thread ], [ %i.bz, %_PyUnicode_DATA.exit178 ], [ %i.bz, %bb.aj ], [ %i.bl, %.critedge ], [ %i.bz, %bb.an ] ; 4 uses
-  %.0105272.a = phi ptr [ %.0105271, %.critedge.us ], [ %.0105271, %.critedge.peel ], [ %.0105270282287, %bb.af ], [ %.0105270282287, %_PyUnicode_DATA.exit178.thread ], [ %.0105270282287, %_PyUnicode_DATA.exit178 ], [ %.0105270282287, %bb.aj ], [ %.0105271, %.critedge ], [ %.0105270282287, %bb.an ] ; 4 uses
-  %.not.i187 = icmp eq ptr %.0105272.a, null
+  %i.dx = phi ptr [ %.0105271, %.critedge.us ], [ %.0105271, %.critedge.peel ], [ %.0105270282287, %bb.af ], [ %.0105270282287, %_PyUnicode_DATA.exit178.thread ], [ %.0105270282287, %_PyUnicode_DATA.exit178 ], [ %.0105270282287, %bb.aj ], [ %.0105271, %.critedge ], [ %.0105270282287, %bb.an ] ; 4 uses
+  %.0105272.a = phi ptr [ %i.bl, %.critedge.us ], [ %i.bl, %.critedge.peel ], [ %i.bz, %bb.af ], [ %i.bz, %_PyUnicode_DATA.exit178.thread ], [ %i.bz, %_PyUnicode_DATA.exit178 ], [ %i.bz, %bb.aj ], [ %i.bl, %.critedge ], [ %i.bz, %bb.an ] ; 4 uses
+  %.not.i187 = icmp eq ptr %i.dx, null
   br i1 %.not.i187, label %_Py_NewRef.exit, label %bb.ap
 
 bb.ap:                                            ; preds = %.loopexit
-  %i.dy = load i32, ptr %.0105272.a, align 8, !tbaa !658 ; 2 uses
+  %i.dy = load i32, ptr %i.dx, align 8, !tbaa !658 ; 2 uses
   %.not.i.i = icmp sgt i32 %i.dy, -1
   br i1 %.not.i.i, label %bb.aq, label %_Py_NewRef.exit
 
 bb.aq:                                            ; preds = %bb.ap
   %i.dz = add nsw i32 %i.dy, -1                   ; 2 uses
-  store i32 %i.dz, ptr %.0105272.a, align 8, !tbaa !658
+  store i32 %i.dz, ptr %i.dx, align 8, !tbaa !658
   %i.ea = icmp eq i32 %i.dz, 0
   br i1 %i.ea, label %bb.ar, label %_Py_NewRef.exit
 
 bb.ar:                                            ; preds = %bb.aq
-  tail call void @_Py_Dealloc(ptr noundef nonnull %.0105272.a) #33
+  tail call void @_Py_Dealloc(ptr noundef nonnull %i.dx) #33
   br label %_Py_NewRef.exit
 
 bb.as:                                            ; preds = %._crit_edge.thread, %.loopexit242, %.loopexit243, %._crit_edge
@@ -246,7 +246,7 @@ bb.av:                                            ; preds = %bb.au
   br label %_Py_NewRef.exit
 
 _Py_NewRef.exit:                                  ; preds = %bb.av, %bb.au, %bb.at, %bb.as, %.thread200, %bb.ar, %bb.aq, %bb.ap, %.loopexit, %bb.d, %bb.c, %bb.a
-  %.0131 = phi ptr [ %i.dx, %bb.ar ], [ getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 60176), %bb.a ], [ %i.a, %bb.d ], [ %i.a, %bb.c ], [ %i.dx, %.loopexit ], [ %i.dx, %bb.ap ], [ %i.dx, %bb.aq ], [ null, %.thread200 ], [ null, %bb.as ], [ null, %bb.at ], [ null, %bb.au ], [ null, %bb.av ]
+  %.0131 = phi ptr [ %.0105272.a, %bb.ar ], [ getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 60176), %bb.a ], [ %i.a, %bb.d ], [ %i.a, %bb.c ], [ %.0105272.a, %.loopexit ], [ %.0105272.a, %bb.ap ], [ %.0105272.a, %bb.aq ], [ null, %.thread200 ], [ null, %bb.as ], [ null, %bb.at ], [ null, %bb.au ], [ null, %bb.av ]
   ret ptr %.0131
 }
 

@@ -205,7 +205,7 @@ bb.ao:                                            ; preds = %.thread443
   br label %bb.cz
 
 bb.ap:                                            ; preds = %bb.an, %.thread481
-  %i.de = phi i1 [ true, %.thread481 ], [ false, %bb.an ] ; 4 uses
+  %i.de = phi i1 [ true, %.thread481 ], [ false, %bb.an ] ; 3 uses
   %.sroa.059.1228267330372429457508 = phi i8 [ %.sroa.059.1228267330372429457509, %.thread481 ], [ 1, %bb.an ] ; 3 uses
   %.sroa.062.1222269328374427459506 = phi i8 [ %.sroa.062.1222269328374427459507, %.thread481 ], [ 1, %bb.an ] ; 3 uses
   %.sroa.065.1217271326376425461504 = phi i8 [ %.sroa.065.1217271326376425461505, %.thread481 ], [ 1, %bb.an ] ; 3 uses
@@ -444,13 +444,14 @@ bb.cb:                                            ; preds = %bb.bw
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs9DIU3UKMbTt_4axum7routing14method_routing14MethodEndpointNtNtCs2Bxje7pdMIr_13libp2p_server12http_service13MetricServicezEEB1J_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ev)
           to label %bb.ca unwind label %.split
 
-bb.cc:                                            ; preds = %bb.cr, %bb.by
+bb.cc:                                            ; preds = %bb.cr, %.split, %bb.by
+  %.pn127 = phi { ptr, i32 } [ %i.ew, %.split ], [ %.pn125, %bb.cr ], [ %.pn125, %bb.by ] ; 2 uses
   br i1 %i.de, label %bb.cs, label %bb.cg
 
 .split:                                           ; preds = %bb.cb
   %i.ew = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  br i1 %i.de, label %bb.cs, label %bb.cg
+          cleanup
+  br label %bb.cc
 
 bb.cd:                                            ; preds = %bb.cf, %bb.ca
   %i.ex = getelementptr inbounds nuw i8, ptr %1, i64 240
@@ -468,8 +469,8 @@ bb.cf:                                            ; preds = %bb.ca
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs9DIU3UKMbTt_4axum7routing8FallbackNtNtCs2Bxje7pdMIr_13libp2p_server12http_service13MetricServiceEEB1k_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.fa)
           to label %bb.cd unwind label %bb.ci
 
-bb.cg:                                            ; preds = %.split, %bb.cs, %bb.ci, %bb.cc
-  %.pn129 = phi { ptr, i32 } [ %i.fe, %bb.ci ], [ %.pn127515, %bb.cs ], [ %.pn125, %bb.cc ], [ %i.ew, %.split ] ; 2 uses
+bb.cg:                                            ; preds = %bb.cs, %bb.ci, %bb.cc
+  %.pn129 = phi { ptr, i32 } [ %i.fe, %bb.ci ], [ %.pn127, %bb.cs ], [ %.pn127, %bb.cc ] ; 2 uses
   %i.fb = getelementptr inbounds nuw i8, ptr %1, i64 240
   %i.fc = load i64, ptr %i.fb, align 8, !range !35, !alias.scope !6428, !noundef !21
   %switch.i137 = icmp samesign ult i64 %i.fc, 2
@@ -531,8 +532,7 @@ bb.cr:                                            ; preds = %bb.by
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs9DIU3UKMbTt_4axum7routing14method_routing14MethodEndpointNtNtCs2Bxje7pdMIr_13libp2p_server12http_service13MetricServicezEEB1J_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.fn) #38
           to label %bb.cc unwind label %bb.ck
 
-bb.cs:                                            ; preds = %.split, %bb.cc
-  %.pn127515 = phi { ptr, i32 } [ %i.ew, %.split ], [ %.pn125, %bb.cc ]
+bb.cs:                                            ; preds = %bb.cc
   %i.fo = getelementptr inbounds nuw i8, ptr %1, i64 216
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs9DIU3UKMbTt_4axum7routing8FallbackNtNtCs2Bxje7pdMIr_13libp2p_server12http_service13MetricServiceEEB1k_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.fo) #38
           to label %bb.cg unwind label %bb.ck

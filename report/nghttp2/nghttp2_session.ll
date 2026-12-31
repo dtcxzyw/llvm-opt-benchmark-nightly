@@ -204,7 +204,7 @@ bb.dz:                                            ; preds = %bb.dy
   br label %.thread288
 
 .thread:                                          ; preds = %..thread_crit_edge, %bb.dw, %session_prep_frame.exit.thread.thread.thread
-  %.pr = phi i8 [ %i.ox, %session_prep_frame.exit.thread.thread.thread ], [ %i.ox, %bb.dw ], [ %.pr.pre, %..thread_crit_edge ]
+  %.pr = phi i8 [ %.pr.pre, %..thread_crit_edge ], [ %i.ox, %session_prep_frame.exit.thread.thread.thread ], [ %i.ox, %bb.dw ]
   switch i8 %.pr, label %.thread267 [
     i8 1, label %bb.ea
     i8 5, label %bb.ed

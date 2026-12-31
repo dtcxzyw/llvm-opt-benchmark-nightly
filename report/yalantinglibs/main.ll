@@ -205,7 +205,7 @@ bb.lb:                                            ; preds = %bb.la
   tail call void @__clang_call_terminate(ptr %i.avy) #54
   unreachable
 
-_ZNKSt8functionIFvRN7cinatra17coro_http_requestERNS0_18coro_http_responseEEEclES2_S4_.exit: ; preds = %bb.ky, %.from.4528, %bb.hy, %_ZNKSt8functionIFvRN7cinatra17coro_http_requestERNS0_18coro_http_responseEEEclES2_S4_.exit.from.
+_ZNKSt8functionIFvRN7cinatra17coro_http_requestERNS0_18coro_http_responseEEEclES2_S4_.exit: ; preds = %.from.4528, %bb.ky, %_ZNKSt8functionIFvRN7cinatra17coro_http_requestERNS0_18coro_http_responseEEEclES2_S4_.exit.from., %bb.hy
   %i.avz = getelementptr inbounds nuw i8, ptr %0, i64 4000 ; 2 uses
   %i.awa = load ptr, ptr %.reload.addr5172, align 16, !tbaa !413 ; 2 uses
   %i.awb = icmp eq ptr %i.awa, %i.avz

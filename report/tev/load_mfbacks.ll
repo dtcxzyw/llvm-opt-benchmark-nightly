@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.f, %.preheader13
   %.0107138.us = phi i32 [ %i.dj, %._crit_edge.split.split.us145 ], [ 0, %.preheader135.lr.ph.split.us.split ] ; 3 uses
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.g, %.preheader135.us
+bb.g:                                             ; preds = %.preheader135.us, %bb.g
   %.0106136.us144 = phi i32 [ 0, %.preheader135.us ], [ %i.dh, %bb.g ] ; 3 uses
   %i.cr = call noundef double @_ZN6LibRaw7getrealEi(ptr noundef nonnull align 8 dereferenceable(768512) %0, i32 noundef 11)
   %i.cs = fptrunc double %i.cr to float

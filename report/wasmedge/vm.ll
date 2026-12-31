@@ -205,15 +205,15 @@ bb.av:                                            ; preds = %.noexc33, %bb.aa
   br label %.body
 
 .body:                                            ; preds = %.body.i.i.i.i.i, %bb.av
-  %i.fv = phi ptr [ %i.dc, %bb.av ], [ %i.ag, %.body.i.i.i.i.i ]
-  %i.fw = phi ptr [ %i.dd, %bb.av ], [ %i.z, %.body.i.i.i.i.i ]
+  %i.fv = phi ptr [ %i.dd, %bb.av ], [ %i.z, %.body.i.i.i.i.i ]
+  %i.fw = phi ptr [ %i.dc, %bb.av ], [ %i.ag, %.body.i.i.i.i.i ]
   %.pn = phi { ptr, i32 } [ %i.fu, %bb.av ], [ %i.ci, %.body.i.i.i.i.i ]
   call void @_ZN5cxx206detail21expected_storage_baseISt10shared_ptrIN8WasmEdge10ExecutableEENS3_7ErrCode5ValueELb0ELb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %15) #27
   br label %bb.aw
 
 bb.aw:                                            ; preds = %.body, %bb.au
-  %i.fx = phi ptr [ %i.fv, %.body ], [ %i.bj, %bb.au ]
-  %i.fy = phi ptr [ %i.fw, %.body ], [ %i.bi, %bb.au ] ; 2 uses
+  %i.fx = phi ptr [ %i.fv, %.body ], [ %i.bi, %bb.au ] ; 2 uses
+  %i.fy = phi ptr [ %i.fw, %.body ], [ %i.bj, %bb.au ]
   %.pn.pn = phi { ptr, i32 } [ %.pn, %.body ], [ %i.ft, %bb.au ] ; 2 uses
   call void @_ZN5cxx206detail21expected_storage_baseISt10shared_ptrIN8WasmEdge10ExecutableEENS3_7ErrCodeELb0ELb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %16) #27
   %i.fz = load i8, ptr %17, align 8, !tbaa !1664, !range !174, !noundef !175
@@ -221,11 +221,11 @@ bb.aw:                                            ; preds = %.body, %bb.au
   br i1 %i.ga, label %bb.ax, label %_ZN5cxx206detail21expected_storage_baseIN8WasmEdge4LLVM4DataENS2_7ErrCode5ValueELb0ELb1EED2Ev.exit39
 
 bb.ax:                                            ; preds = %bb.aw
-  call void @_ZN8WasmEdge4LLVM4DataD1Ev(ptr noundef nonnull align 8 dead_on_return(176) dereferenceable(176) %i.fx) #27
+  call void @_ZN8WasmEdge4LLVM4DataD1Ev(ptr noundef nonnull align 8 dead_on_return(176) dereferenceable(176) %i.fy) #27
   br label %_ZN5cxx206detail21expected_storage_baseIN8WasmEdge4LLVM4DataENS2_7ErrCode5ValueELb0ELb1EED2Ev.exit39
 
 _ZN5cxx206detail21expected_storage_baseIN8WasmEdge4LLVM4DataENS2_7ErrCode5ValueELb0ELb1EED2Ev.exit39: ; preds = %bb.ax, %bb.aw, %bb.at
-  %i.gb = phi ptr [ %i.aa, %bb.at ], [ %i.fy, %bb.aw ], [ %i.fy, %bb.ax ]
+  %i.gb = phi ptr [ %i.aa, %bb.at ], [ %i.fx, %bb.aw ], [ %i.fx, %bb.ax ]
   %.pn.pn.pn.pn = phi { ptr, i32 } [ %i.fs, %bb.at ], [ %.pn.pn, %bb.aw ], [ %.pn.pn, %bb.ax ] ; 2 uses
   %i.gc = load i8, ptr %18, align 8, !tbaa !1658, !range !174, !noundef !175
   %i.gd = trunc nuw i8 %i.gc to i1

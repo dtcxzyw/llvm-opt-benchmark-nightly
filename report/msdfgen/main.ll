@@ -204,7 +204,7 @@ _ZL12parseUnicodeRjPKc.exit.jt1:                  ; preds = %bb.fc
   %i.uq = trunc nuw i8 %.1844.jt2 to i1           ; 3 uses
   %i.ur = trunc nuw i8 %.1793.jt2 to i1
   %i.us = trunc nuw i8 %.1773.jt2 to i1           ; 4 uses
-  %i.ut = trunc nuw i8 %.1846.jt2 to i1           ; 12 uses
+  %i.ut = trunc nuw i8 %.1846.jt2 to i1           ; 6 uses
   br i1 %.1874.jt2, label %bb.ir, label %bb.is
 
 bb.ir:                                            ; preds = %._crit_edge4504
@@ -607,7 +607,7 @@ bb.rb:                                            ; preds = %bb.qz
 
 .loopexit2299.thread:                             ; preds = %._crit_edge.us.i146
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #21
-  br i1 %i.ut, label %bb.rh, label %bb.rk
+  br label %_ZL12is8bitFormat6Format.exit
 
 .preheader.i132:                                  ; preds = %.preheader.lr.ph.i131, %.preheader.i132
   %.01318.i133 = phi i32 [ %i.aql, %.preheader.i132 ], [ 0, %.preheader.lr.ph.i131 ]
@@ -631,7 +631,7 @@ bb.rd:                                            ; preds = %.thread157, %.threa
 
 .thread2198:                                      ; preds = %.preheader.i132, %bb.rb, %.noexc1377, %.noexc1379
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #21
-  br i1 %i.ut, label %bb.rh, label %bb.rk
+  br label %_ZL12is8bitFormat6Format.exit
 
 .thread2201:                                      ; preds = %.noexc1375, %.noexc1376, %.noexc1378
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #21
@@ -671,7 +671,7 @@ bb.rf:                                            ; preds = %bb.re
 
 .split:                                           ; preds = %bb.rf
   call void @llvm.lifetime.end.p0(ptr nonnull %32) #21
-  br i1 %i.ut, label %bb.rh, label %bb.rk
+  br label %_ZL12is8bitFormat6Format.exit
 
 bb.rg:                                            ; preds = %bb.rf
   %i.aqv = landingpad { ptr, i32 }
@@ -679,10 +679,10 @@ bb.rg:                                            ; preds = %bb.rf
   call void @llvm.lifetime.end.p0(ptr nonnull %32) #21
   br label %bb.yj
 
-_ZL12is8bitFormat6Format.exit:                    ; preds = %.loopexit2299
+_ZL12is8bitFormat6Format.exit:                    ; preds = %.loopexit2299.thread, %.thread2198, %.loopexit2299, %.split
   br i1 %i.ut, label %bb.rh, label %bb.rk
 
-bb.rh:                                            ; preds = %.split, %.loopexit2299.thread, %.thread2198, %_ZL12is8bitFormat6Format.exit
+bb.rh:                                            ; preds = %_ZL12is8bitFormat6Format.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %33) #21
   store ptr %.sroa.01880.0, ptr %33, align 8, !tbaa !202, !alias.scope !209
   %i.aqw = getelementptr inbounds nuw i8, ptr %33, i64 8
@@ -707,7 +707,7 @@ bb.rj:                                            ; preds = %bb.rh
   call void @llvm.lifetime.end.p0(ptr nonnull %33) #21
   br label %bb.yj
 
-bb.rk:                                            ; preds = %.split, %.loopexit2299.thread, %.thread2198, %bb.ri, %_ZL12is8bitFormat6Format.exit
+bb.rk:                                            ; preds = %bb.ri, %_ZL12is8bitFormat6Format.exit
   %.not1102 = icmp eq ptr %.1791.jt2, null
   br i1 %.not1102, label %bb.rz, label %bb.rl
 
@@ -1110,7 +1110,7 @@ bb.tw:                                            ; preds = %bb.tu
 
 .loopexit2303.thread:                             ; preds = %._crit_edge.us.i145
   call void @llvm.lifetime.end.p0(ptr nonnull %40) #21
-  br i1 %i.ut, label %bb.uc, label %bb.uf
+  br label %_ZL12is8bitFormat6Format.exit1535
 
 .preheader.i1321528:                              ; preds = %.preheader.lr.ph.i1311524, %.preheader.i1321528
   %.01318.i1331525 = phi i32 [ %i.bcf, %.preheader.i1321528 ], [ 0, %.preheader.lr.ph.i1311524 ]
@@ -1134,7 +1134,7 @@ bb.ty:                                            ; preds = %.thread1561461, %.t
 
 .thread2220:                                      ; preds = %.preheader.i1321528, %bb.tw, %.noexc1532, %.noexc1534
   call void @llvm.lifetime.end.p0(ptr nonnull %40) #21
-  br i1 %i.ut, label %bb.uc, label %bb.uf
+  br label %_ZL12is8bitFormat6Format.exit1535
 
 .thread2223:                                      ; preds = %.noexc1530, %.noexc1531, %.noexc1533
   call void @llvm.lifetime.end.p0(ptr nonnull %40) #21
@@ -1174,7 +1174,7 @@ bb.ua:                                            ; preds = %bb.tz
 
 .split4975:                                       ; preds = %bb.ua
   call void @llvm.lifetime.end.p0(ptr nonnull %41) #21
-  br i1 %i.ut, label %bb.uc, label %bb.uf
+  br label %_ZL12is8bitFormat6Format.exit1535
 
 bb.ub:                                            ; preds = %bb.ua
   %i.bcp = landingpad { ptr, i32 }
@@ -1182,10 +1182,10 @@ bb.ub:                                            ; preds = %bb.ua
   call void @llvm.lifetime.end.p0(ptr nonnull %41) #21
   br label %bb.yj
 
-_ZL12is8bitFormat6Format.exit1535:                ; preds = %.loopexit2303
+_ZL12is8bitFormat6Format.exit1535:                ; preds = %.loopexit2303.thread, %.thread2220, %.loopexit2303, %.split4975
   br i1 %i.ut, label %bb.uc, label %bb.uf
 
-bb.uc:                                            ; preds = %.split4975, %.loopexit2303.thread, %.thread2220, %_ZL12is8bitFormat6Format.exit1535
+bb.uc:                                            ; preds = %_ZL12is8bitFormat6Format.exit1535
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #21
   store ptr %.sroa.01824.0, ptr %42, align 8, !tbaa !213, !alias.scope !224
   %i.bcq = getelementptr inbounds nuw i8, ptr %42, i64 8
@@ -1210,7 +1210,7 @@ bb.ue:                                            ; preds = %bb.uc
   call void @llvm.lifetime.end.p0(ptr nonnull %42) #21
   br label %bb.yj
 
-bb.uf:                                            ; preds = %.split4975, %.loopexit2303.thread, %.thread2220, %bb.ud, %_ZL12is8bitFormat6Format.exit1535
+bb.uf:                                            ; preds = %bb.ud, %_ZL12is8bitFormat6Format.exit1535
   %.not1085 = icmp eq ptr %.1791.jt2, null
   br i1 %.not1085, label %bb.uu, label %bb.ug
 

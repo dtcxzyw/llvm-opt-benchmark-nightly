@@ -204,8 +204,8 @@ bb.az:                                            ; preds = %html_output_flush.e
   br label %html_output_c.exit1502
 
 html_output_c.exit1502:                           ; preds = %bb.ai, %bb.az, %html_output_c.exit1499, %html_output_c.exit1496
-  %i.ed = phi i8 [ %i.cz, %html_output_c.exit1496 ], [ %i.cz, %bb.az ], [ %i.cz, %html_output_c.exit1499 ], [ -95, %bb.ai ]
-  %i.ee = phi i8 [ %i.cy, %html_output_c.exit1496 ], [ %i.cy, %bb.az ], [ %i.cy, %html_output_c.exit1499 ], [ 0, %bb.ai ]
+  %i.ed = phi i8 [ %i.cy, %bb.az ], [ %i.cy, %html_output_c.exit1496 ], [ %i.cy, %html_output_c.exit1499 ], [ 0, %bb.ai ]
+  %i.ee = phi i8 [ %i.cz, %bb.az ], [ %i.cz, %html_output_c.exit1496 ], [ %i.cz, %html_output_c.exit1499 ], [ -95, %bb.ai ]
   br i1 %.not.i1707, label %html_output_c.exit1505, label %bb.ba
 
 bb.ba:                                            ; preds = %html_output_c.exit1502
@@ -223,7 +223,7 @@ bb.bb:                                            ; preds = %html_output_flush.e
   %i.ek = add i64 %i.ej, 1
   store i64 %i.ek, ptr %i.ag, align 8, !tbaa !33
   %i.el = getelementptr inbounds nuw i8, ptr %i.ah, i64 %i.ej
-  store i8 %i.ed, ptr %i.el, align 1, !tbaa !19
+  store i8 %i.ee, ptr %i.el, align 1, !tbaa !19
   br label %html_output_c.exit1505
 
 html_output_c.exit1505:                           ; preds = %html_output_c.exit1502, %bb.bb
@@ -244,7 +244,7 @@ bb.bd:                                            ; preds = %html_output_flush.e
   %i.er = add i64 %i.eq, 1
   store i64 %i.er, ptr %i.an, align 8, !tbaa !33
   %i.es = getelementptr inbounds nuw i8, ptr %i.ao, i64 %i.eq
-  store i8 %i.ee, ptr %i.es, align 1, !tbaa !19
+  store i8 %i.ed, ptr %i.es, align 1, !tbaa !19
   br label %.backedge
 
 bb.be:                                            ; preds = %bb.ag

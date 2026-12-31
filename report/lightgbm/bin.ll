@@ -205,6 +205,13 @@ bb.dv:                                            ; preds = %.loopexit576
   %i.vr = icmp eq i64 %i.vq, 9223372036854775804
   br i1 %i.vr, label %.invoke, label %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit
 
+.invoke:                                          ; preds = %bb.ea, %bb.eh, %bb.dv, %bb.do
+  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.3) #40
+          to label %.cont unwind label %.loopexit.split-lp574.loopexit.split-lp.loopexit.split-lp
+
+.cont:                                            ; preds = %.invoke
+  unreachable
+
 _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit:    ; preds = %bb.dv
   %i.vs = ashr exact i64 %i.vq, 2                 ; 3 uses
   %.sroa.speculated.i309 = tail call i64 @llvm.umax.i64(i64 %i.vs, i64 1)
@@ -290,13 +297,6 @@ bb.ea:                                            ; preds = %bb.dy
   %i.wv = sub i64 %i.wt, %i.wu                    ; 5 uses
   %i.ww = icmp eq i64 %i.wv, 9223372036854775804
   br i1 %i.ww, label %.invoke, label %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i316
-
-.invoke:                                          ; preds = %bb.eh, %bb.ea, %bb.dv, %bb.do
-  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.3) #40
-          to label %.cont unwind label %.loopexit.split-lp574.loopexit.split-lp.loopexit.split-lp
-
-.cont:                                            ; preds = %.invoke
-  unreachable
 
 _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i316: ; preds = %bb.ea
   %i.wx = ashr exact i64 %i.wv, 2                 ; 3 uses
@@ -478,7 +478,7 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit346:       ; preds = %_ZNSt6vectorIiSaIiE
   %exitcond885.not = icmp eq i64 %i.zl, %i.oh
   br i1 %exitcond885.not, label %.critedge5, label %.lr.ph780, !llvm.loop !1581
 
-.loopexit.split-lp574.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit341, %.loopexit331, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i316, %.invoke, %.loopexit302, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i292, %bb.cz, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit
+.loopexit.split-lp574.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit341, %.loopexit331, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i316, %.invoke, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit, %bb.cz, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i292, %.loopexit302
   %lpad.loopexit.split-lp1234 = landingpad { ptr, i32 }
           cleanup
   br label %.body284

@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit436: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #37
   br label %.body.thread
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ck, %_ZNKSt6vectorIN27OpenImageIO_v3_1_Imf__3_3_59PixelTypeESaIS1_EE12_M_check_lenEmPKc.exit, %_ZNKSt6vectorIN11OpenImageIO4v3_18TypeDescESaIS2_EE12_M_check_lenEmPKc.exit, %bb.ee, %bb.dz, %bb.dx, %bb.dr, %bb.dp, %bb.ce, %bb.ab, %bb.ac, %bb.ad, %bb.ae
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ck, %_ZNKSt6vectorIN27OpenImageIO_v3_1_Imf__3_3_59PixelTypeESaIS1_EE12_M_check_lenEmPKc.exit, %_ZNKSt6vectorIN11OpenImageIO4v3_18TypeDescESaIS2_EE12_M_check_lenEmPKc.exit, %bb.ee, %bb.dz, %bb.dx, %bb.dr, %bb.dp, %bb.ce, %bb.ae, %bb.ad, %bb.ac, %bb.ab
   %lpad.loopexit.split-lp1294 = landingpad { ptr, i32 }
           cleanup
   br label %.body..body.thread_crit_edge

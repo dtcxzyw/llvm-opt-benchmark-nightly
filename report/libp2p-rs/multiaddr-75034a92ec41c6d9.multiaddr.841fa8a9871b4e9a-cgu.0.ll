@@ -204,9 +204,9 @@ _RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10nex
   br label %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198
 
 _RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198: ; preds = %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit, %bb.h, %.preheader.i.i.i199, %bb.f, %bb.g, %bb.e
-  %.promoted.i.i209 = phi i64 [ %i.w, %bb.e ], [ %2, %bb.g ], [ %i.as, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %i.as, %bb.h ], [ %2, %.preheader.i.i.i199 ], [ %2, %bb.f ] ; 2 uses
-  %i.ax = phi i1 [ true, %bb.e ], [ true, %bb.g ], [ %not..le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ true, %bb.h ], [ true, %.preheader.i.i.i199 ], [ true, %bb.f ]
-  %.pn328 = phi i64 [ %2, %bb.e ], [ %2, %bb.g ], [ %.mux377.le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %2, %bb.h ], [ %2, %.preheader.i.i.i199 ], [ %2, %bb.f ]
+  %.promoted.i.i209 = phi i64 [ %i.w, %bb.e ], [ %2, %bb.g ], [ %2, %.preheader.i.i.i199 ], [ %i.as, %bb.h ], [ %i.as, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %2, %bb.f ] ; 2 uses
+  %i.ax = phi i1 [ true, %bb.e ], [ true, %bb.g ], [ true, %.preheader.i.i.i199 ], [ true, %bb.h ], [ %not..le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ true, %bb.f ]
+  %.pn328 = phi i64 [ %2, %bb.e ], [ %2, %bb.g ], [ %2, %.preheader.i.i.i199 ], [ %2, %bb.h ], [ %.mux377.le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %2, %bb.f ]
   %.sroa.4.1.i190.ph = sub nuw i64 %.pn328, %i.w  ; 2 uses
   %.sroa.0.1.i191.ph = getelementptr inbounds nuw i8, ptr %1, i64 %i.w ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
@@ -609,9 +609,9 @@ _RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10nex
   br label %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198
 
 _RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198: ; preds = %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit, %bb.h, %.preheader.i.i.i199, %bb.f, %bb.g, %bb.e
-  %.promoted.i.i209 = phi i64 [ %i.w, %bb.e ], [ %2, %bb.g ], [ %i.as, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %i.as, %bb.h ], [ %2, %.preheader.i.i.i199 ], [ %2, %bb.f ] ; 2 uses
-  %i.ay = phi i1 [ true, %bb.e ], [ true, %bb.g ], [ %not..le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ true, %bb.h ], [ true, %.preheader.i.i.i199 ], [ true, %bb.f ]
-  %.pn328 = phi i64 [ %2, %bb.e ], [ %2, %bb.g ], [ %.mux377.le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %2, %bb.h ], [ %2, %.preheader.i.i.i199 ], [ %2, %bb.f ]
+  %.promoted.i.i209 = phi i64 [ %i.w, %bb.e ], [ %2, %bb.g ], [ %2, %.preheader.i.i.i199 ], [ %i.as, %bb.h ], [ %i.as, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %2, %bb.f ] ; 2 uses
+  %i.ay = phi i1 [ true, %bb.e ], [ true, %bb.g ], [ true, %.preheader.i.i.i199 ], [ true, %bb.h ], [ %not..le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ true, %bb.f ]
+  %.pn328 = phi i64 [ %2, %bb.e ], [ %2, %bb.g ], [ %2, %.preheader.i.i.i199 ], [ %2, %bb.h ], [ %.mux377.le, %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i198.loopexit386.split.loop.exit ], [ %2, %bb.f ]
   %.sroa.4.1.i190.ph = sub nuw i64 %.pn328, %i.w  ; 2 uses
   %.sroa.0.1.i191.ph = getelementptr inbounds nuw i8, ptr %1, i64 %i.w ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)

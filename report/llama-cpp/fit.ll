@@ -205,15 +205,15 @@ bb.sm:                                            ; preds = %_ZNSt6vectorIlSaIlE
   br label %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981
 
 _ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981: ; preds = %_ZNSt6vectorIlSaIlEED2Ev.exit979, %bb.sm, %bb.hk
-  %.sroa.28.0.lcssa2078 = phi ptr [ %.sroa.28.4, %bb.hk ], [ %.sroa.28.0.lcssa20762106211321172128, %bb.sm ], [ %.sroa.28.0.lcssa20762106211321172128, %_ZNSt6vectorIlSaIlEED2Ev.exit979 ]
-  %.sroa.01031.0.lcssa2052 = phi ptr [ %.sroa.01031.4, %bb.hk ], [ %.sroa.01031.0.lcssa20492107211221192126, %bb.sm ], [ %.sroa.01031.0.lcssa20492107211221192126, %_ZNSt6vectorIlSaIlEED2Ev.exit979 ]
+  %.sroa.28.0.lcssa2078 = phi ptr [ %.sroa.01031.4, %bb.hk ], [ %.sroa.01031.0.lcssa20492107211221192126, %bb.sm ], [ %.sroa.01031.0.lcssa20492107211221192126, %_ZNSt6vectorIlSaIlEED2Ev.exit979 ]
+  %.sroa.01031.0.lcssa2052 = phi ptr [ %.sroa.28.4, %bb.hk ], [ %.sroa.28.0.lcssa20762106211321172128, %bb.sm ], [ %.sroa.28.0.lcssa20762106211321172128, %_ZNSt6vectorIlSaIlEED2Ev.exit979 ]
   %.pn462.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.abw, %bb.hk ], [ %.pn462.pn.pn.pn.pn.pn.pn.pn.pn, %bb.sm ], [ %.pn462.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNSt6vectorIlSaIlEED2Ev.exit979 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #24
   br label %.loopexit.split-lp1266
 
 .loopexit.split-lp1266:                           ; preds = %.loopexit.split-lp1266.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981
-  %.sroa.28.0.lcssa2077 = phi ptr [ %.sroa.28.0.lcssa2078, %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981 ], [ %.sroa.28.4, %.loopexit.split-lp1266.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
-  %.sroa.01031.0.lcssa2051 = phi ptr [ %.sroa.01031.0.lcssa2052, %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981 ], [ %.sroa.01031.4, %.loopexit.split-lp1266.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.28.0.lcssa2077 = phi ptr [ %.sroa.01031.0.lcssa2052, %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981 ], [ %.sroa.28.4, %.loopexit.split-lp1266.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.01031.0.lcssa2051 = phi ptr [ %.sroa.28.0.lcssa2078, %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981 ], [ %.sroa.01031.4, %.loopexit.split-lp1266.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %.pn473 = phi { ptr, i32 } [ %.pn462.pn.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_paramsPfP32llama_model_tensor_buft_overridePmjPK22common_fit_extra_model14ggml_log_levelE5ngl_tSaISE_EED2Ev.exit981 ], [ %lpad.loopexit.split-lp2456, %.loopexit.split-lp1266.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %i.bki = load ptr, ptr %26, align 8, !tbaa !130 ; 3 uses
   %.not.i982 = icmp eq ptr %i.bki, null
