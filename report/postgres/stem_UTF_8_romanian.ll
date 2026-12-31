@@ -202,7 +202,7 @@ bb.az:                                            ; preds = %bb.at
   %i.ee = icmp sgt i32 %i.ed, -1
   br i1 %i.ee, label %bb.ba, label %r_norm.exit.thread
 
-bb.ba:                                            ; preds = %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.au, %bb.at
+bb.ba:                                            ; preds = %bb.at, %bb.au, %bb.av, %bb.aw, %bb.ax, %bb.ay, %bb.az
   store i8 1, ptr %i.dp, align 4
   %i.ef = load i32, ptr %i.d, align 4             ; 2 uses
   store i32 %i.ef, ptr %i.a, align 8
@@ -295,8 +295,8 @@ bb.bl:                                            ; preds = %bb.bk
   store i32 %i.ez, ptr %i.a, align 8
   br label %r_norm.exit.thread
 
-r_norm.exit.thread:                               ; preds = %bb.f, %bb.g, %bb.m, %bb.q, %bb.av, %bb.au, %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.bl, %bb.bk, %bb.bj, %.thread140, %bb.bg, %bb.bf, %bb.bd, %bb.ar, %bb.aq, %bb.ap, %bb.an, %bb.am, %bb.al, %bb.ak
-  %.992 = phi i32 [ %i.ex, %.thread140 ], [ %...386, %bb.bj ], [ %i.ek, %bb.bd ], [ %i.dv, %bb.av ], [ %i.cw, %bb.ak ], [ %i.fa, %bb.bk ], [ %i.an, %bb.q ], [ %i.dm, %bb.ar ], [ %i.dk, %bb.aq ], [ %i.di, %bb.ap ], [ %i.dc, %bb.an ], [ %i.da, %bb.am ], [ %i.cy, %bb.al ], [ 1, %bb.bl ], [ %i.eq, %bb.bg ], [ %i.eo, %bb.bf ], [ %i.dx, %bb.aw ], [ %i.dz, %bb.ax ], [ %i.eb, %bb.ay ], [ %i.ed, %bb.az ], [ %i.dt, %bb.au ], [ %i.ad, %bb.m ], [ %i.m, %bb.f ], [ %i.o, %bb.g ]
+r_norm.exit.thread:                               ; preds = %bb.f, %bb.g, %bb.m, %bb.q, %bb.aw, %bb.ax, %bb.ay, %bb.az, %bb.au, %bb.av, %bb.bl, %bb.bk, %bb.bj, %.thread140, %bb.bg, %bb.bf, %bb.bd, %bb.ar, %bb.aq, %bb.ap, %bb.an, %bb.am, %bb.al, %bb.ak
+  %.992 = phi i32 [ %i.ex, %.thread140 ], [ %...386, %bb.bj ], [ %i.ek, %bb.bd ], [ %i.dx, %bb.aw ], [ %i.cw, %bb.ak ], [ %i.fa, %bb.bk ], [ %i.an, %bb.q ], [ %i.dm, %bb.ar ], [ %i.dk, %bb.aq ], [ %i.di, %bb.ap ], [ %i.dc, %bb.an ], [ %i.da, %bb.am ], [ %i.cy, %bb.al ], [ 1, %bb.bl ], [ %i.eq, %bb.bg ], [ %i.eo, %bb.bf ], [ %i.dv, %bb.av ], [ %i.dt, %bb.au ], [ %i.ed, %bb.az ], [ %i.eb, %bb.ay ], [ %i.dz, %bb.ax ], [ %i.ad, %bb.m ], [ %i.m, %bb.f ], [ %i.o, %bb.g ]
   ret i32 %.992
 }
 

@@ -205,7 +205,7 @@ _ZN5boost4urls6detail17pop_encoded_frontERNS_4core17basic_string_viewIcEERcRm.ex
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i32 @_ZN5boost4urls6detail7compareENS_4core17basic_string_viewIcEES4_(ptr nofree readonly captures(none) %0, i64 %1, ptr nofree readonly captures(none) %2, i64 %3) local_unnamed_addr #5 personality ptr @__gxx_personality_v0 {
+define noundef range(i32 -1, 2) i32 @_ZN5boost4urls6detail7compareENS_4core17basic_string_viewIcEES4_(ptr nofree readonly captures(none) %0, i64 %1, ptr nofree readonly captures(none) %2, i64 %3) local_unnamed_addr #5 personality ptr @__gxx_personality_v0 {
 bb.a:
   %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %3, i64 %1) ; 2 uses
   %.not31.not = icmp eq i64 %.sroa.speculated, 0
@@ -218,17 +218,12 @@ bb.b:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
   %.01333 = phi i64 [ %i.a, %bb.b ], [ 0, %bb.a ] ; 3 uses
-  %.01432 = phi i32 [ %.115, %bb.b ], [ undef, %bb.a ]
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %.01333
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !18    ; 3 uses
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !18    ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 %.01333
-  %i.e = load i8, ptr %i.d, align 1, !tbaa !18    ; 3 uses
-  %.not29 = icmp slt i8 %i.c, %i.e
-  %.not30 = icmp slt i8 %i.e, %i.c
-  %..014 = select i1 %.not30, i32 1, i32 %.01432
-  %.115 = select i1 %.not29, i32 -1, i32 %..014   ; 2 uses
+  %i.e = load i8, ptr %i.d, align 1, !tbaa !18    ; 2 uses
   %cond1 = icmp eq i8 %i.e, %i.c
-  br i1 %cond1, label %bb.b, label %.thread
+  br i1 %cond1, label %bb.b, label %.thread.loopexit
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   %i.f = icmp eq i64 %1, %3
@@ -239,13 +234,18 @@ bb.c:                                             ; preds = %._crit_edge
   %.18 = select i1 %i.g, i32 -1, i32 1
   br label %.thread
 
-.thread:                                          ; preds = %.lr.ph, %bb.c, %._crit_edge
-  %.3 = phi i32 [ 0, %._crit_edge ], [ %.18, %bb.c ], [ %.115, %.lr.ph ]
+.thread.loopexit:                                 ; preds = %.lr.ph
+  %.not29 = icmp slt i8 %i.c, %i.e
+  %.115 = select i1 %.not29, i32 -1, i32 1
+  br label %.thread
+
+.thread:                                          ; preds = %.thread.loopexit, %bb.c, %._crit_edge
+  %.3 = phi i32 [ 0, %._crit_edge ], [ %.18, %bb.c ], [ %.115, %.thread.loopexit ]
   ret i32 %.3
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i32 @_ZN5boost4urls6detail10ci_compareENS_4core17basic_string_viewIcEES4_(ptr nofree readonly captures(none) %0, i64 %1, ptr nofree readonly captures(none) %2, i64 %3) local_unnamed_addr #5 personality ptr @__gxx_personality_v0 {
+define noundef range(i32 -1, 2) i32 @_ZN5boost4urls6detail10ci_compareENS_4core17basic_string_viewIcEES4_(ptr nofree readonly captures(none) %0, i64 %1, ptr nofree readonly captures(none) %2, i64 %3) local_unnamed_addr #5 personality ptr @__gxx_personality_v0 {
 bb.a:
   %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %3, i64 %1) ; 2 uses
   %.not32.not = icmp eq i64 %.sroa.speculated, 0
@@ -258,25 +258,20 @@ bb.b:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
   %.01334 = phi i64 [ %i.a, %bb.b ], [ 0, %bb.a ] ; 3 uses
-  %.01433 = phi i32 [ %.115, %bb.b ], [ undef, %bb.a ]
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %.01334
   %i.c = load i8, ptr %i.b, align 1, !tbaa !18    ; 3 uses
   %i.d = add i8 %i.c, -65
   %or.cond.i = icmp ult i8 %i.d, 26
   %i.e = add nuw nsw i8 %i.c, 32
-  %i.f = select i1 %or.cond.i, i8 %i.e, i8 %i.c   ; 3 uses
+  %i.f = select i1 %or.cond.i, i8 %i.e, i8 %i.c   ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 %.01334
   %i.h = load i8, ptr %i.g, align 1, !tbaa !18    ; 3 uses
   %i.i = add i8 %i.h, -65
   %or.cond.i19 = icmp ult i8 %i.i, 26
   %i.j = add nuw nsw i8 %i.h, 32
-  %i.k = select i1 %or.cond.i19, i8 %i.j, i8 %i.h ; 3 uses
-  %.not30 = icmp slt i8 %i.f, %i.k
-  %.not31 = icmp slt i8 %i.k, %i.f
-  %..014 = select i1 %.not31, i32 1, i32 %.01433
-  %.115 = select i1 %.not30, i32 -1, i32 %..014   ; 2 uses
+  %i.k = select i1 %or.cond.i19, i8 %i.j, i8 %i.h ; 2 uses
   %cond1 = icmp eq i8 %i.k, %i.f
-  br i1 %cond1, label %bb.b, label %.thread
+  br i1 %cond1, label %bb.b, label %.thread.loopexit
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   %i.l = icmp eq i64 %1, %3
@@ -287,8 +282,13 @@ bb.c:                                             ; preds = %._crit_edge
   %.18 = select i1 %i.m, i32 -1, i32 1
   br label %.thread
 
-.thread:                                          ; preds = %.lr.ph, %bb.c, %._crit_edge
-  %.3 = phi i32 [ 0, %._crit_edge ], [ %.18, %bb.c ], [ %.115, %.lr.ph ]
+.thread.loopexit:                                 ; preds = %.lr.ph
+  %.not30 = icmp slt i8 %i.f, %i.k
+  %.115 = select i1 %.not30, i32 -1, i32 1
+  br label %.thread
+
+.thread:                                          ; preds = %.thread.loopexit, %bb.c, %._crit_edge
+  %.3 = phi i32 [ 0, %._crit_edge ], [ %.18, %bb.c ], [ %.115, %.thread.loopexit ]
   ret i32 %.3
 }
 

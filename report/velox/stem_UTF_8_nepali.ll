@@ -185,14 +185,12 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.u, label %.thread109, label %.thread41
 
 .thread41:                                        ; preds = %bb.b, %bb.c, %bb.f, %bb.e, %bb.d, %bb.a
-  %.333 = phi i32 [ 0, %bb.a ], [ 1, %bb.d ], [ 1, %bb.e ], [ 1, %bb.f ], [ 1, %bb.c ], [ 1, %bb.b ]
   %i.v = load i32, ptr %i.d, align 4, !tbaa !142
   store i32 %i.v, ptr %i.a, align 8, !tbaa !140
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 3 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %r_remove_category_3.exit, %.thread41
-  %.159 = phi i32 [ %.333, %.thread41 ], [ %..462, %r_remove_category_3.exit ]
   %i.x = load i32, ptr %i.d, align 4, !tbaa !142
   %i.y = load i32, ptr %i.a, align 8, !tbaa !140  ; 4 uses
   %i.z = sub nsw i32 %i.x, %i.y                   ; 2 uses
@@ -326,9 +324,7 @@ bb.w:                                             ; preds = %bb.v, %bb.t, %bb.o,
 r_remove_category_3.exit:                         ; preds = %bb.w
   %i.bw = load i32, ptr %i.a, align 8, !tbaa !140
   store i32 %i.bw, ptr %i.w, align 4, !tbaa !144
-  %i.bx = tail call i32 @slice_del(ptr noundef nonnull %0) #2 ; 3 uses
-  %1 = icmp slt i32 %i.bx, 0
-  %..462 = select i1 %1, i32 %i.bx, i32 %.159     ; 2 uses
+  %i.bx = tail call i32 @slice_del(ptr noundef nonnull %0) #2 ; 2 uses
   %cond = icmp sgt i32 %i.bx, -1
   br i1 %cond, label %bb.g, label %.thread109
 
@@ -337,8 +333,8 @@ r_remove_category_3.exit:                         ; preds = %bb.w
   store i32 %i.by, ptr %i.a, align 8, !tbaa !140
   br label %.thread109
 
-.thread109:                                       ; preds = %r_remove_category_3.exit, %bb.v, %bb.t, %bb.f, %bb.c, %.thread102
-  %.765 = phi i32 [ 1, %.thread102 ], [ %i.j, %bb.c ], [ %i.t, %bb.f ], [ %i.bo, %bb.t ], [ %i.br, %bb.v ], [ %..462, %r_remove_category_3.exit ]
+.thread109:                                       ; preds = %bb.t, %bb.v, %r_remove_category_3.exit, %bb.f, %bb.c, %.thread102
+  %.765 = phi i32 [ 1, %.thread102 ], [ %i.j, %bb.c ], [ %i.t, %bb.f ], [ %i.bo, %bb.t ], [ %i.br, %bb.v ], [ %i.bx, %r_remove_category_3.exit ]
   ret i32 %.765
 }
 

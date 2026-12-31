@@ -204,9 +204,9 @@ _RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPg
   %i.s = tail call { ptr, i64 } %.val1(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.0.1.i.i.us.i, i64 noundef %i.q), !noalias !58, !inline_history !47
   %i.t = extractvalue { ptr, i64 } %i.s, 0
   %.not.i.us.us.peel.i = icmp eq ptr %i.t, null   ; 2 uses
-  %i.u = add i64 %1, -1                           ; 2 uses
+  %i.u = add i64 %1, -1                           ; 3 uses
   %i.v = icmp eq i64 %i.u, 0
-  %.sroa.4.0.i.us.us.peel.i = select i1 %.not.i.us.us.peel.i, i64 %1, i64 %i.u ; 2 uses
+  %.sroa.4.0.i.us.us.peel.i = select i1 %.not.i.us.us.peel.i, i64 %1, i64 %i.u
   %narrow.i.us.us.peel.i = or i1 %i.v, %.not.i.us.us.peel.i
   br i1 %narrow.i.us.us.peel.i, label %_RINvXs2_NtNtNtCshzWfHUSfYae_4core4iter6traits8iteratorQINtNtNtBc_3str4iter14SplitInclusivecENtB6_15IteratorRefSpec13spec_try_foldINtNtNtBc_3num7nonzero7NonZerojENCINvXs0_NtNtBa_8adapters9map_whileINtB2I_8MapWhileBQ_FG_RL0_eEINtNtBc_6option6OptionRL0_eEENtB6_8Iterator8try_foldB23_NCNvXs_NvB43_10advance_byINtNtB2K_10skip_while9SkipWhileB38_NCNvMs_NtCsbXLDOPgjE5X_10test_utils7fixtureNtB5z_8MiniCore11source_codes_0ENtB4B_13SpecAdvanceBy15spec_advance_by0IB3B_B23_EE0INtNtNtBc_3ops12control_flow11ControlFlowB7i_B23_EEB5B_.exit, label %.split24.us.loopexit.loopexit.i
 
@@ -225,7 +225,7 @@ _RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPg
   %i.x = phi i64 [ %i.aw, %select.unfold.i ], [ %.promoted20.i, %.split.preheader.i ] ; 3 uses
   %.lcssa19.i = phi i64 [ %.lcssa18.i, %select.unfold.i ], [ %.promoted17.i, %.split.preheader.i ] ; 4 uses
   %i.y = phi i8 [ %i.ax, %select.unfold.i ], [ %.promoted.i, %.split.preheader.i ]
-  %.sroa.01.0.i = phi i64 [ %.sroa.4.0.i.i, %select.unfold.i ], [ %1, %.split.preheader.i ] ; 4 uses
+  %.sroa.01.0.i = phi i64 [ %i.ba, %select.unfold.i ], [ %1, %.split.preheader.i ] ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !59)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !60)
   %i.z = trunc nuw i8 %i.y to i1
@@ -327,20 +327,23 @@ select.unfold.i:                                  ; preds = %_RNvMsf_NtNtCshzWfH
   %i.ay = tail call { ptr, i64 } %.val1(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.0.1.i.i.i, i64 noundef %.sroa.4.1.i.i.i), !noalias !58, !inline_history !47
   %i.az = extractvalue { ptr, i64 } %i.ay, 0
   %.not.i.i = icmp eq ptr %i.az, null             ; 2 uses
-  %i.ba = add i64 %.sroa.01.0.i, -1               ; 2 uses
+  %i.ba = add i64 %.sroa.01.0.i, -1               ; 3 uses
   %i.bb = icmp eq i64 %i.ba, 0
-  %.sroa.4.0.i.i = select i1 %.not.i.i, i64 %.sroa.01.0.i, i64 %i.ba ; 2 uses
   %narrow.i.i = or i1 %i.bb, %.not.i.i
-  br i1 %narrow.i.i, label %_RINvXs2_NtNtNtCshzWfHUSfYae_4core4iter6traits8iteratorQINtNtNtBc_3str4iter14SplitInclusivecENtB6_15IteratorRefSpec13spec_try_foldINtNtNtBc_3num7nonzero7NonZerojENCINvXs0_NtNtBa_8adapters9map_whileINtB2I_8MapWhileBQ_FG_RL0_eEINtNtBc_6option6OptionRL0_eEENtB6_8Iterator8try_foldB23_NCNvXs_NvB43_10advance_byINtNtB2K_10skip_while9SkipWhileB38_NCNvMs_NtCsbXLDOPgjE5X_10test_utils7fixtureNtB5z_8MiniCore11source_codes_0ENtB4B_13SpecAdvanceBy15spec_advance_by0IB3B_B23_EE0INtNtNtBc_3ops12control_flow11ControlFlowB7i_B23_EEB5B_.exit, label %.split.i
+  br i1 %narrow.i.i, label %.split24.us.loopexit.split.loop.exit.i, label %.split.i
 
 .split24.us.loopexit.loopexit.i:                  ; preds = %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !59)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !60)
   br label %_RINvXs2_NtNtNtCshzWfHUSfYae_4core4iter6traits8iteratorQINtNtNtBc_3str4iter14SplitInclusivecENtB6_15IteratorRefSpec13spec_try_foldINtNtNtBc_3num7nonzero7NonZerojENCINvXs0_NtNtBa_8adapters9map_whileINtB2I_8MapWhileBQ_FG_RL0_eEINtNtBc_6option6OptionRL0_eEENtB6_8Iterator8try_foldB23_NCNvXs_NvB43_10advance_byINtNtB2K_10skip_while9SkipWhileB38_NCNvMs_NtCsbXLDOPgjE5X_10test_utils7fixtureNtB5z_8MiniCore11source_codes_0ENtB4B_13SpecAdvanceBy15spec_advance_by0IB3B_B23_EE0INtNtNtBc_3ops12control_flow11ControlFlowB7i_B23_EEB5B_.exit
 
-_RINvXs2_NtNtNtCshzWfHUSfYae_4core4iter6traits8iteratorQINtNtNtBc_3str4iter14SplitInclusivecENtB6_15IteratorRefSpec13spec_try_foldINtNtNtBc_3num7nonzero7NonZerojENCINvXs0_NtNtBa_8adapters9map_whileINtB2I_8MapWhileBQ_FG_RL0_eEINtNtBc_6option6OptionRL0_eEENtB6_8Iterator8try_foldB23_NCNvXs_NvB43_10advance_byINtNtB2K_10skip_while9SkipWhileB38_NCNvMs_NtCsbXLDOPgjE5X_10test_utils7fixtureNtB5z_8MiniCore11source_codes_0ENtB4B_13SpecAdvanceBy15spec_advance_by0IB3B_B23_EE0INtNtNtBc_3ops12control_flow11ControlFlowB7i_B23_EEB5B_.exit: ; preds = %select.unfold.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.i, %.split.i, %.split24.us.loopexit.loopexit.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.i, %.split.us.split.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i, %.split.us.split.us.preheader.i
-  %.us-phi.i = phi i64 [ %1, %.split.us.split.i ], [ %1, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.i ], [ %.sroa.4.0.i.us.us.peel.i, %.split24.us.loopexit.loopexit.i ], [ %1, %.split.us.split.us.preheader.i ], [ %.sroa.4.0.i.us.us.peel.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i ], [ %.sroa.01.0.i, %.split.i ], [ %.sroa.4.0.i.i, %select.unfold.i ], [ %.sroa.01.0.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.i ]
-  %.us-phi25.i = phi i64 [ 0, %.split.us.split.i ], [ 0, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.i ], [ 0, %.split24.us.loopexit.loopexit.i ], [ 0, %.split.us.split.us.preheader.i ], [ 1, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i ], [ 0, %.split.i ], [ 1, %select.unfold.i ], [ 0, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.i ]
+.split24.us.loopexit.split.loop.exit.i:           ; preds = %select.unfold.i
+  %.sroa.4.0.i.le.i = select i1 %.not.i.i, i64 %.sroa.01.0.i, i64 %i.ba
+  br label %_RINvXs2_NtNtNtCshzWfHUSfYae_4core4iter6traits8iteratorQINtNtNtBc_3str4iter14SplitInclusivecENtB6_15IteratorRefSpec13spec_try_foldINtNtNtBc_3num7nonzero7NonZerojENCINvXs0_NtNtBa_8adapters9map_whileINtB2I_8MapWhileBQ_FG_RL0_eEINtNtBc_6option6OptionRL0_eEENtB6_8Iterator8try_foldB23_NCNvXs_NvB43_10advance_byINtNtB2K_10skip_while9SkipWhileB38_NCNvMs_NtCsbXLDOPgjE5X_10test_utils7fixtureNtB5z_8MiniCore11source_codes_0ENtB4B_13SpecAdvanceBy15spec_advance_by0IB3B_B23_EE0INtNtNtBc_3ops12control_flow11ControlFlowB7i_B23_EEB5B_.exit
+
+_RINvXs2_NtNtNtCshzWfHUSfYae_4core4iter6traits8iteratorQINtNtNtBc_3str4iter14SplitInclusivecENtB6_15IteratorRefSpec13spec_try_foldINtNtNtBc_3num7nonzero7NonZerojENCINvXs0_NtNtBa_8adapters9map_whileINtB2I_8MapWhileBQ_FG_RL0_eEINtNtBc_6option6OptionRL0_eEENtB6_8Iterator8try_foldB23_NCNvXs_NvB43_10advance_byINtNtB2K_10skip_while9SkipWhileB38_NCNvMs_NtCsbXLDOPgjE5X_10test_utils7fixtureNtB5z_8MiniCore11source_codes_0ENtB4B_13SpecAdvanceBy15spec_advance_by0IB3B_B23_EE0INtNtNtBc_3ops12control_flow11ControlFlowB7i_B23_EEB5B_.exit: ; preds = %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.i, %.split.i, %.split24.us.loopexit.split.loop.exit.i, %.split24.us.loopexit.loopexit.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.i, %.split.us.split.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i, %.split.us.split.us.preheader.i
+  %.us-phi.i = phi i64 [ %1, %.split.us.split.i ], [ %1, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.i ], [ %i.u, %.split24.us.loopexit.loopexit.i ], [ %1, %.split.us.split.us.preheader.i ], [ %.sroa.4.0.i.us.us.peel.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i ], [ %.sroa.4.0.i.le.i, %.split24.us.loopexit.split.loop.exit.i ], [ %.sroa.01.0.i, %.split.i ], [ %.sroa.01.0.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.i ]
+  %.us-phi25.i = phi i64 [ 0, %.split.us.split.i ], [ 0, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.i ], [ 0, %.split24.us.loopexit.loopexit.i ], [ 0, %.split.us.split.us.preheader.i ], [ 1, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.us.us.peel.i ], [ 1, %.split24.us.loopexit.split.loop.exit.i ], [ 0, %.split.i ], [ 0, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i.i.i ]
   %i.bc = insertvalue { i64, i64 } poison, i64 %.us-phi25.i, 0
   %i.bd = insertvalue { i64, i64 } %i.bc, i64 %.us-phi.i, 1
   ret { i64, i64 } %i.bd

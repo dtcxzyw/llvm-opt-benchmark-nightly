@@ -205,20 +205,18 @@ _ZN4llvm12DenseMapBaseINS_13SmallDenseMapIPNS_10BasicBlockEPNS_12MemoryAccessELj
   br label %bb.dc
 
 bb.dc:                                            ; preds = %.lr.ph1106, %_ZN4llvm16DenseMapIteratorIPNS_10BasicBlockEPNS_12MemoryAccessENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EELb0EEppEv.exit
-  %.02071105 = phi i1 [ false, %.lr.ph1106 ], [ %.0207., %_ZN4llvm16DenseMapIteratorIPNS_10BasicBlockEPNS_12MemoryAccessENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EELb0EEppEv.exit ]
   %.pn1663 = phi i64 [ %i.awh, %.lr.ph1106 ], [ %i.axe, %_ZN4llvm16DenseMapIteratorIPNS_10BasicBlockEPNS_12MemoryAccessENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EELb0EEppEv.exit ] ; 2 uses
   %.sroa.0860.01104 = getelementptr i8, ptr %i.avm, i64 %.pn1663
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0860.01104, i64 8
   %.sroa.3.0.copyload = load ptr, ptr %.sroa.3.0..sroa_idx, align 8
-  %.not234 = icmp ne ptr %i.avi, %.sroa.3.0.copyload ; 2 uses
-  %.0207. = select i1 %.not234, i1 true, i1 %.02071105 ; 2 uses
-  br i1 %.not234, label %.critedge, label %bb.dd
+  %.not234.not = icmp eq ptr %i.avi, %.sroa.3.0.copyload
+  br i1 %.not234.not, label %bb.dd, label %.critedge
 
 bb.dd:                                            ; preds = %bb.dc
   %i.awk = add i64 %.pn1663, 16
   %i.awl = ashr exact i64 %i.awk, 4               ; 3 uses
   %.not325 = icmp ult i64 %i.awl, %i.avs
-  br i1 %.not325, label %bb.de, label %._crit_edge1107
+  br i1 %.not325, label %bb.de, label %.thread
 
 bb.de:                                            ; preds = %bb.dd
   %i.awm = lshr i64 %i.awl, 5                     ; 3 uses
@@ -234,12 +232,12 @@ bb.de:                                            ; preds = %bb.dd
 .lr.ph326.preheader:                              ; preds = %bb.de
   %i.awu = add nuw nsw i64 %i.awm, 1              ; 2 uses
   %i.awv = icmp eq i64 %i.awu, %i.awj
-  br i1 %i.awv, label %._crit_edge1107, label %.lr.ph1772
+  br i1 %i.awv, label %.thread, label %.lr.ph1772
 
 .lr.ph326:                                        ; preds = %.lr.ph1772
   %i.aww = add i64 %i.awy, 1                      ; 2 uses
   %i.awx = icmp eq i64 %i.aww, %i.awj
-  br i1 %i.awx, label %._crit_edge1107, label %.lr.ph1772, !llvm.loop !808
+  br i1 %i.awx, label %.thread, label %.lr.ph1772, !llvm.loop !808
 
 .lr.ph1772:                                       ; preds = %.lr.ph326.preheader, %.lr.ph326
   %i.awy = phi i64 [ %i.aww, %.lr.ph326 ], [ %i.awu, %.lr.ph326.preheader ] ; 3 uses
@@ -257,17 +255,14 @@ _ZN4llvm16DenseMapIteratorIPNS_10BasicBlockEPNS_12MemoryAccessENS_12DenseMapInfo
   %.idx1662.a = zext nneg i32 %i.axd to i64
   %i.axe = or disjoint i64 %.idx327, %.idx1662.a  ; 2 uses
   %.not955 = icmp eq i64 %i.axe, %.idx1661
-  br i1 %.not955, label %._crit_edge1107, label %bb.dc
+  br i1 %.not955, label %.thread, label %bb.dc
 
-._crit_edge1107:                                  ; preds = %bb.dd, %_ZN4llvm16DenseMapIteratorIPNS_10BasicBlockEPNS_12MemoryAccessENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EELb0EEppEv.exit, %.lr.ph326.preheader, %.lr.ph326
-  br i1 %.0207., label %.critedge, label %.thread
-
-.thread:                                          ; preds = %.lr.ph.i.i.i321, %.lr.ph.i.i.i321.preheader, %bb.da, %_ZN4llvm12DenseMapBaseINS_13SmallDenseMapIPNS_10BasicBlockEPNS_12MemoryAccessELj4ENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES3_S5_S7_SA_E5beginEv.exit, %._crit_edge1107
+.thread:                                          ; preds = %.lr.ph.i.i.i321, %bb.dd, %_ZN4llvm16DenseMapIteratorIPNS_10BasicBlockEPNS_12MemoryAccessENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EELb0EEppEv.exit, %.lr.ph326.preheader, %.lr.ph326, %.lr.ph.i.i.i321.preheader, %bb.da, %_ZN4llvm12DenseMapBaseINS_13SmallDenseMapIPNS_10BasicBlockEPNS_12MemoryAccessELj4ENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S5_EEEES3_S5_S7_SA_E5beginEv.exit
   call void @_ZN4llvm5Value18replaceAllUsesWithEPS0_(ptr noundef nonnull align 8 dereferenceable(24) %i.afb, ptr noundef %i.avi) #17
   call void @_ZN4llvm16MemorySSAUpdater18removeMemoryAccessEPNS_12MemoryAccessEb(ptr noundef nonnull align 8 dereferenceable(624) %0, ptr noundef nonnull %i.afb, i1 noundef zeroext false)
   br label %"_ZZN4llvm16MemorySSAUpdater18applyInsertUpdatesENS_8ArrayRefINS_3cfg6UpdateIPNS_10BasicBlockEEEEERNS_13DominatorTreeEPKNS_9GraphDiffIS5_Lb0EEEENK3$_2clES5_S5_RNS_15SmallVectorImplIS5_EE.exit"
 
-.critedge:                                        ; preds = %bb.dc, %._crit_edge1107
+.critedge:                                        ; preds = %bb.dc
   %i.axf = load ptr, ptr %i.adv, align 8, !tbaa !148 ; 2 uses
   %i.axg = load i32, ptr %i.adx, align 8, !tbaa !147 ; 2 uses
   %i.axh = zext i32 %i.axg to i64

@@ -205,10 +205,9 @@ bb.i:                                             ; preds = %_ZNK17double_conver
   br i1 %.not.not.not.i, label %.lr.ph83, label %_ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit.thread, !llvm.loop !6
 
 .lr.ph83:                                         ; preds = %.preheader.i34, %bb.i
-  %.0.in.i81 = phi i32 [ %.0.i82, %bb.i ], [ %i.cu, %.preheader.i34 ] ; 3 uses
-  %.023.i80 = phi i32 [ %.124.i, %bb.i ], [ undef, %.preheader.i34 ]
-  %.0.i82 = add nsw i32 %.0.in.i81, -1            ; 4 uses
-  %.not35.i = icmp sgt i32 %.0.in.i81, %i.ct
+  %.023.i80 = phi i32 [ %.0.i82, %bb.i ], [ %i.cu, %.preheader.i34 ] ; 3 uses
+  %.0.i82 = add nsw i32 %.023.i80, -1             ; 4 uses
+  %.not35.i = icmp sgt i32 %.023.i80, %i.ct
   br i1 %.not35.i, label %bb.j, label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i
 
 bb.j:                                             ; preds = %.lr.ph83
@@ -219,8 +218,8 @@ bb.j:                                             ; preds = %.lr.ph83
   br label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i
 
 _ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i: ; preds = %bb.j, %.lr.ph83
-  %.0.i.i = phi i32 [ %i.dh, %bb.j ], [ 0, %.lr.ph83 ] ; 3 uses
-  %.not36.i = icmp sgt i32 %.0.in.i81, %i.cy
+  %.0.i.i = phi i32 [ %i.dh, %bb.j ], [ 0, %.lr.ph83 ] ; 2 uses
+  %.not36.i = icmp sgt i32 %.023.i80, %i.cy
   br i1 %.not36.i, label %bb.k, label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32.i
 
 bb.k:                                             ; preds = %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i
@@ -231,17 +230,13 @@ bb.k:                                             ; preds = %_ZNK17double_conver
   br label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32.i
 
 _ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32.i: ; preds = %bb.k, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i
-  %.0.i31.i = phi i32 [ %i.dl, %bb.k ], [ 0, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i ] ; 3 uses
-  %.not.i = icmp ult i32 %.0.i.i, %.0.i31.i
-  %.not33.i = icmp ugt i32 %.0.i.i, %.0.i31.i
-  %..023.i = select i1 %.not33.i, i32 1, i32 %.023.i80
-  %.124.i = select i1 %.not.i, i32 -1, i32 %..023.i ; 2 uses
+  %.0.i31.i = phi i32 [ %i.dl, %bb.k ], [ 0, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit.i ] ; 2 uses
   %cond1.i = icmp eq i32 %.0.i.i, %.0.i31.i
   br i1 %cond1.i, label %bb.i, label %_ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit, !llvm.loop !6
 
 _ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit: ; preds = %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32.i
-  %2 = icmp slt i32 %.124.i, 1
-  br i1 %2, label %_ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit.thread, label %_ZN17double_conversion6Bignum5ClampEv.exit
+  %.not.le.i = icmp ult i32 %.0.i.i, %.0.i31.i
+  br i1 %.not.le.i, label %_ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit.thread, label %_ZN17double_conversion6Bignum5ClampEv.exit
 
 _ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit.thread: ; preds = %bb.i, %.preheader.i34, %.preheader, %_ZN17double_conversion6Bignum9LessEqualERKS0_S2_.exit
   tail call void @_ZN17double_conversion6Bignum14SubtractBignumERKS0_(ptr noundef nonnull align 4 dereferenceable(516) %0, ptr noundef nonnull align 4 dereferenceable(516) %1)
@@ -644,7 +639,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define dso_local noundef i32 @_ZN17double_conversion6Bignum7CompareERKS0_S2_(ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(516) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(516) %1) local_unnamed_addr #7 align 2 {
+define dso_local noundef range(i32 -1, 2) i32 @_ZN17double_conversion6Bignum7CompareERKS0_S2_(ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(516) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(516) %1) local_unnamed_addr #7 align 2 {
 bb.a:
   %i.a = load i16, ptr %0, align 4, !tbaa !18
   %i.b = sext i16 %i.a to i32
@@ -678,10 +673,9 @@ bb.c:                                             ; preds = %_ZNK17double_conver
   br i1 %.not.not.not, label %.lr.ph, label %.loopexit, !llvm.loop !6
 
 .lr.ph:                                           ; preds = %.preheader, %bb.c
-  %.0.in44 = phi i32 [ %.045, %bb.c ], [ %i.f, %.preheader ] ; 3 uses
-  %.02343 = phi i32 [ %.124, %bb.c ], [ undef, %.preheader ]
-  %.045 = add nsw i32 %.0.in44, -1                ; 4 uses
-  %.not35 = icmp sgt i32 %.0.in44, %i.e
+  %.02343 = phi i32 [ %.045, %bb.c ], [ %i.f, %.preheader ] ; 3 uses
+  %.045 = add nsw i32 %.02343, -1                 ; 4 uses
+  %.not35 = icmp sgt i32 %.02343, %i.e
   br i1 %.not35, label %bb.d, label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit
 
 bb.d:                                             ; preds = %.lr.ph
@@ -692,8 +686,8 @@ bb.d:                                             ; preds = %.lr.ph
   br label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit
 
 _ZNK17double_conversion6Bignum11BigitOrZeroEi.exit: ; preds = %.lr.ph, %bb.d
-  %.0.i = phi i32 [ %i.v, %bb.d ], [ 0, %.lr.ph ] ; 3 uses
-  %.not36 = icmp sgt i32 %.0.in44, %i.k
+  %.0.i = phi i32 [ %i.v, %bb.d ], [ 0, %.lr.ph ] ; 2 uses
+  %.not36 = icmp sgt i32 %.02343, %i.k
   br i1 %.not36, label %bb.e, label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32
 
 bb.e:                                             ; preds = %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit
@@ -704,19 +698,17 @@ bb.e:                                             ; preds = %_ZNK17double_conver
   br label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32
 
 _ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32: ; preds = %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit, %bb.e
-  %.0.i31 = phi i32 [ %i.z, %bb.e ], [ 0, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit ] ; 3 uses
-  %.not = icmp ult i32 %.0.i, %.0.i31
-  %.not33 = icmp ugt i32 %.0.i, %.0.i31
-  %..023 = select i1 %.not33, i32 1, i32 %.02343
-  %.124 = select i1 %.not, i32 -1, i32 %..023     ; 2 uses
+  %.0.i31 = phi i32 [ %i.z, %bb.e ], [ 0, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit ] ; 2 uses
   %cond1 = icmp eq i32 %.0.i, %.0.i31
   br i1 %cond1, label %bb.c, label %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32..loopexit.loopexit_crit_edge, !llvm.loop !6
 
 _ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32..loopexit.loopexit_crit_edge: ; preds = %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32
-  br label %.loopexit, !llvm.loop !6
+  %.not.le = icmp ult i32 %.0.i, %.0.i31
+  %.124.le = select i1 %.not.le, i32 -1, i32 1
+  br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.c, %.preheader, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32..loopexit.loopexit_crit_edge, %bb.b, %bb.a
-  %.3 = phi i32 [ 1, %bb.b ], [ -1, %bb.a ], [ %.124, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32..loopexit.loopexit_crit_edge ], [ 0, %.preheader ], [ 0, %bb.c ]
+  %.3 = phi i32 [ 1, %bb.b ], [ -1, %bb.a ], [ %.124.le, %_ZNK17double_conversion6Bignum11BigitOrZeroEi.exit32..loopexit.loopexit_crit_edge ], [ 0, %.preheader ], [ 0, %bb.c ]
   ret i32 %.3
 }
 

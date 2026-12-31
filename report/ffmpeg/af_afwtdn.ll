@@ -204,7 +204,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond330.not, label %.loopexit, label %scalar.ph, !llvm.loop !113
 
 .loopexit:                                        ; preds = %measure_absmean.exit, %scalar.ph, %middle.block, %forward.exit, %bb.ac
-  %.pr = load i32, ptr %i.bd, align 8, !tbaa !32  ; 6 uses
+  %.pr = load i32, ptr %i.bd, align 8, !tbaa !32  ; 5 uses
   %.not163296 = icmp slt i32 %.pr, 0
   br i1 %.not163296, label %._crit_edge307, label %.lr.ph300
 
@@ -212,15 +212,13 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.td = load ptr, ptr %i.i, align 8, !tbaa !67
   %i.te = load ptr, ptr %i.ay, align 8, !tbaa !31
   %i.tf = zext nneg i32 %.pr to i64
-  %4 = add nuw i32 %.pr, 1
-  %wide.trip.count334 = zext i32 %4 to i64
   br label %bb.ad
 
 .lr.ph306:                                        ; preds = %bb.af
   %i.tg = getelementptr inbounds nuw i8, ptr %i.c, i64 180
   %i.th = load i32, ptr %i.tg, align 4, !tbaa !154
   %i.ti = sitofp nsz i32 %i.th to double
-  %i.tj = fmul nsz double %.1, %i.ti
+  %i.tj = fmul nsz double %.0153297, %i.ti
   %i.tk = getelementptr inbounds nuw i8, ptr %i.b, i64 60
   %i.tl = load i32, ptr %i.tk, align 4, !tbaa !41
   %i.tm = sitofp nsz i32 %i.tl to double
@@ -240,7 +238,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 bb.ad:                                            ; preds = %.lr.ph300, %bb.af
   %indvars.iv331 = phi i64 [ 0, %.lr.ph300 ], [ %indvars.iv.next332, %bb.af ] ; 7 uses
-  %.0153297 = phi double [ 0.000000e+00, %.lr.ph300 ], [ %.1, %bb.af ] ; 2 uses
+  %.0153297 = phi double [ 0.000000e+00, %.lr.ph300 ], [ %i.yc, %bb.af ] ; 2 uses
   %i.tx = getelementptr inbounds nuw [4 x i8], ptr %i.td, i64 %indvars.iv331
   %i.ty = load i32, ptr %i.tx, align 4, !tbaa !64 ; 7 uses
   %i.tz = getelementptr inbounds nuw [8 x i8], ptr %i.te, i64 %indvars.iv331
@@ -486,11 +484,9 @@ bb.ae:                                            ; preds = %measure_absmean.exi
 
 bb.af:                                            ; preds = %measure_absmean.exit206, %bb.ae
   %.0148 = phi double [ %i.yb, %bb.ae ], [ f0x3FAB8ED1BF7AD4B1, %measure_absmean.exit206 ]
-  %5 = icmp samesign ult i64 %indvars.iv331, %i.tf
   %i.yc = fadd nsz double %.0153297, %.0148
-  %.1 = select nsz i1 %5, double %i.yc, double %.0153297 ; 2 uses
-  %indvars.iv.next332 = add nuw nsw i64 %indvars.iv331, 1 ; 2 uses
-  %exitcond335.not = icmp eq i64 %indvars.iv.next332, %wide.trip.count334
+  %indvars.iv.next332 = add nuw nsw i64 %indvars.iv331, 1
+  %exitcond335.not = icmp eq i64 %indvars.iv331, %i.tf
   br i1 %exitcond335.not, label %.lr.ph306, label %bb.ad, !llvm.loop !117
 
 ._crit_edge307:                                   ; preds = %denoise_level.exit, %.preheader273, %.preheader274, %.loopexit

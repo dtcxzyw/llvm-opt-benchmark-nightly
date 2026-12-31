@@ -183,22 +183,22 @@ bb.l:                                             ; preds = %bb.k
   %i.bj = sext i32 %i.bi to i64                   ; 6 uses
   %i.bk = getelementptr inbounds [16 x i8], ptr %i.h, i64 %i.bj ; 6 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 4 ; 4 uses
+  %.pre120 = load i32, ptr %i.bl, align 4, !tbaa !194
   %2 = getelementptr inbounds nuw i8, ptr %i.bk, i64 8 ; 12 uses
-  %.pre389 = load i32, ptr %i.bl, align 4, !tbaa !194
   br label %bb.m
 
 bb.m:                                             ; preds = %select.unfold, %.lr.ph101
-  %3 = phi i32 [ %.pre389, %.lr.ph101 ], [ %.011776, %select.unfold ] ; 2 uses
-  %4 = phi ptr [ %i.bf, %.lr.ph101 ], [ %i.jc, %select.unfold ] ; 2 uses
-  %i.bm = icmp sgt i32 %3, -1
+  %3 = phi ptr [ %i.jc, %select.unfold ], [ %i.bf, %.lr.ph101 ] ; 2 uses
+  %4 = phi i32 [ %.011776, %select.unfold ], [ %.pre120, %.lr.ph101 ] ; 2 uses
+  %i.bm = icmp sgt i32 %4, -1
   br i1 %i.bm, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %bb.m
-  %i.bn = zext nneg i32 %3 to i64
-  %i.bo = getelementptr inbounds nuw [48 x i8], ptr %4, i64 %i.bn
+  %i.bn = zext nneg i32 %4 to i64
+  %i.bo = getelementptr inbounds nuw [48 x i8], ptr %3, i64 %i.bn
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 4
   %i.bq = load i32, ptr %i.bp, align 4, !tbaa !31 ; 2 uses
-  %i.br = getelementptr inbounds [48 x i8], ptr %4, i64 %i.bj ; 2 uses
+  %i.br = getelementptr inbounds [48 x i8], ptr %3, i64 %i.bj ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4 ; 2 uses
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !31
   %i.bu = icmp slt i32 %i.bq, %i.bt

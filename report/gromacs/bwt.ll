@@ -36,8 +36,7 @@ bb.b:                                             ; preds = %bb.a
   br label %.lr.ph125.i
 
 .lr.ph125.i:                                      ; preds = %.lr.ph125.i.preheader, %bb.f
-  %.065124.i = phi i32 [ %i.bf, %bb.f ], [ 0, %.lr.ph125.i.preheader ] ; 2 uses
-  %.068123.i = phi i32 [ %.5106.i, %bb.f ], [ undef, %.lr.ph125.i.preheader ] ; 3 uses
+  %.068123.i = phi i32 [ %i.bf, %bb.f ], [ 0, %.lr.ph125.i.preheader ] ; 2 uses
   %i.l = phi <2 x i32> [ %i.be, %bb.f ], [ %i.i, %.lr.ph125.i.preheader ] ; 5 uses
   %i.m = extractelement <2 x i32> %i.l, i64 0
   %i.n = sext i32 %i.m to i64                     ; 2 uses
@@ -69,7 +68,6 @@ bb.c:                                             ; preds = %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.c
   %.064120.i = phi i32 [ %i.ac, %bb.c ], [ 0, %.preheader.i ] ; 2 uses
-  %.169119.i = phi i32 [ %.270.i, %bb.c ], [ %.068123.i, %.preheader.i ]
   %i.ad = insertelement <2 x i32> poison, i32 %.064120.i, i64 0
   %i.ae = shufflevector <2 x i32> %i.ad, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.af = add nsw <2 x i32> %i.ae, %i.l
@@ -77,26 +75,21 @@ bb.c:                                             ; preds = %.lr.ph.i
   %i.ah = extractelement <2 x i32> %i.ag, i64 0
   %i.ai = sext i32 %i.ah to i64
   %i.aj = getelementptr inbounds [4 x i8], ptr %2, i64 %i.ai
-  %i.ak = load i32, ptr %i.aj, align 4, !tbaa !8  ; 3 uses
+  %i.ak = load i32, ptr %i.aj, align 4, !tbaa !8  ; 2 uses
   %i.al = extractelement <2 x i32> %i.ag, i64 1
   %i.am = sext i32 %i.al to i64
   %i.an = getelementptr inbounds [4 x i8], ptr %2, i64 %i.am
-  %i.ao = load i32, ptr %i.an, align 4, !tbaa !8  ; 3 uses
-  %.not114.i = icmp ult i32 %i.ak, %i.ao
-  %.not115.i = icmp ugt i32 %i.ak, %i.ao
-  %..169.i = select i1 %.not115.i, i32 1, i32 %.169119.i
-  %.270.i = select i1 %.not114.i, i32 -1, i32 %..169.i ; 3 uses
+  %i.ao = load i32, ptr %i.an, align 4, !tbaa !8  ; 2 uses
   %cond2.i = icmp eq i32 %i.ak, %i.ao
   br i1 %cond2.i, label %bb.c, label %compare_index.exit
 
 .thread108.i:                                     ; preds = %bb.c, %.preheader.i
-  %.169.lcssa.i = phi i32 [ %.068123.i, %.preheader.i ], [ %.270.i, %bb.c ]
   %spec.select.i = tail call i32 @llvm.umin.i32(i32 %i.w, i32 %i.q) ; 2 uses
   %i.ap = insertelement <2 x i32> poison, i32 %spec.select.i, i64 0
   %i.aq = shufflevector <2 x i32> %i.ap, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.ar = add nsw <2 x i32> %i.aq, %i.l
   %i.as = srem <2 x i32> %i.ar, %i.k
-  %i.at = add i32 %.065124.i, -1
+  %i.at = add i32 %.068123.i, -1
   %i.au = add i32 %i.at, %spec.select.i
   br label %bb.f
 
@@ -119,16 +112,15 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %.thread98.i, %.thread108.i
-  %.3107.i = phi i32 [ %.065124.i, %.thread98.i ], [ %i.au, %.thread108.i ]
-  %.5106.i = phi i32 [ %.068123.i, %.thread98.i ], [ %.169.lcssa.i, %.thread108.i ]
+  %.5106.i = phi i32 [ %.068123.i, %.thread98.i ], [ %i.au, %.thread108.i ]
   %i.be = phi <2 x i32> [ %i.bd, %.thread98.i ], [ %i.as, %.thread108.i ]
-  %i.bf = add nsw i32 %.3107.i, 1                 ; 2 uses
+  %i.bf = add nsw i32 %.5106.i, 1                 ; 2 uses
   %i.bg = icmp slt i32 %i.bf, %1
   br i1 %i.bg, label %.lr.ph125.i, label %compare_index.exit.thread, !llvm.loop !12
 
 compare_index.exit:                               ; preds = %.lr.ph.i
-  %7 = icmp sgt i32 %.270.i, 0
-  br i1 %7, label %.lr.ph88.preheader, label %compare_index.exit.thread
+  %.not114.le.i = icmp ult i32 %i.ak, %i.ao
+  br i1 %.not114.le.i, label %compare_index.exit.thread, label %.lr.ph88.preheader
 
 .lr.ph88.preheader:                               ; preds = %bb.e, %compare_index.exit
   %wide.trip.count = zext nneg i32 %i.a to i64    ; 2 uses
@@ -172,8 +164,7 @@ bb.j:                                             ; preds = %bb.h
   br label %.lr.ph125
 
 .lr.ph125:                                        ; preds = %bb.j, %bb.n
-  %.065124 = phi i32 [ %i.ds, %bb.n ], [ 0, %bb.j ] ; 2 uses
-  %.068123 = phi i32 [ %.5106, %bb.n ], [ undef, %bb.j ] ; 3 uses
+  %.068123 = phi i32 [ %i.ds, %bb.n ], [ 0, %bb.j ] ; 2 uses
   %i.by = phi <2 x i32> [ %i.dr, %bb.n ], [ %i.bx, %bb.j ] ; 5 uses
   %i.bz = extractelement <2 x i32> %i.by, i64 0
   %i.ca = sext i32 %i.bz to i64                   ; 2 uses
@@ -205,7 +196,6 @@ bb.k:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader, %bb.k
   %.064120 = phi i32 [ %i.cp, %bb.k ], [ 0, %.preheader ] ; 2 uses
-  %.169119 = phi i32 [ %.270, %bb.k ], [ %.068123, %.preheader ]
   %i.cq = insertelement <2 x i32> poison, i32 %.064120, i64 0
   %i.cr = shufflevector <2 x i32> %i.cq, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.cs = add nsw <2 x i32> %i.cr, %i.by
@@ -213,26 +203,21 @@ bb.k:                                             ; preds = %.lr.ph
   %i.cu = extractelement <2 x i32> %i.ct, i64 0
   %i.cv = sext i32 %i.cu to i64
   %i.cw = getelementptr inbounds [4 x i8], ptr %2, i64 %i.cv
-  %i.cx = load i32, ptr %i.cw, align 4, !tbaa !8  ; 3 uses
+  %i.cx = load i32, ptr %i.cw, align 4, !tbaa !8  ; 2 uses
   %i.cy = extractelement <2 x i32> %i.ct, i64 1
   %i.cz = sext i32 %i.cy to i64
   %i.da = getelementptr inbounds [4 x i8], ptr %2, i64 %i.cz
-  %i.db = load i32, ptr %i.da, align 4, !tbaa !8  ; 3 uses
-  %.not114 = icmp ult i32 %i.cx, %i.db
-  %.not115 = icmp ugt i32 %i.cx, %i.db
-  %..169 = select i1 %.not115, i32 1, i32 %.169119
-  %.270 = select i1 %.not114, i32 -1, i32 %..169  ; 3 uses
+  %i.db = load i32, ptr %i.da, align 4, !tbaa !8  ; 2 uses
   %cond2 = icmp eq i32 %i.cx, %i.db
   br i1 %cond2, label %bb.k, label %compare_index.exit72
 
 .thread108:                                       ; preds = %bb.k, %.preheader
-  %.169.lcssa = phi i32 [ %.068123, %.preheader ], [ %.270, %bb.k ]
   %spec.select = tail call i32 @llvm.umin.i32(i32 %i.cj, i32 %i.cd) ; 2 uses
   %i.dc = insertelement <2 x i32> poison, i32 %spec.select, i64 0
   %i.dd = shufflevector <2 x i32> %i.dc, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.de = add nsw <2 x i32> %i.dd, %i.by
   %i.df = srem <2 x i32> %i.de, %i.k
-  %i.dg = add i32 %.065124, -1
+  %i.dg = add i32 %.068123, -1
   %i.dh = add i32 %i.dg, %spec.select
   br label %bb.n
 
@@ -255,16 +240,15 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %.thread108, %.thread98
-  %.3107 = phi i32 [ %.065124, %.thread98 ], [ %i.dh, %.thread108 ]
-  %.5106 = phi i32 [ %.068123, %.thread98 ], [ %.169.lcssa, %.thread108 ]
+  %.5106 = phi i32 [ %.068123, %.thread98 ], [ %i.dh, %.thread108 ]
   %i.dr = phi <2 x i32> [ %i.dq, %.thread98 ], [ %i.df, %.thread108 ]
-  %i.ds = add nsw i32 %.3107, 1                   ; 2 uses
+  %i.ds = add nsw i32 %.5106, 1                   ; 2 uses
   %i.dt = icmp slt i32 %i.ds, %1
   br i1 %i.dt, label %.lr.ph125, label %compare_index.exit72.thread, !llvm.loop !12
 
 compare_index.exit72:                             ; preds = %.lr.ph
-  %8 = icmp sgt i32 %.270, 0
-  br i1 %8, label %compare_index.exit72.thread75, label %compare_index.exit72.thread
+  %.not114.le.not = icmp ult i32 %i.cx, %i.db
+  br i1 %.not114.le.not, label %compare_index.exit72.thread, label %compare_index.exit72.thread75
 
 compare_index.exit72.thread75:                    ; preds = %bb.m, %compare_index.exit72
   %i.du = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %indvars.iv
@@ -292,7 +276,7 @@ bb.o:                                             ; preds = %bb.g, %compare_inde
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.dz, ptr nonnull align 4 %6, i64 %i.ea, i1 false)
   br label %compare_index.exit.thread
 
-compare_index.exit.thread:                        ; preds = %bb.d, %bb.f, %bb.b, %compare_index.exit, %._crit_edge, %bb.a
+compare_index.exit.thread:                        ; preds = %bb.d, %bb.f, %compare_index.exit, %bb.b, %._crit_edge, %bb.a
   ret void
 }
 

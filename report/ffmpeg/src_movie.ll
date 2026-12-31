@@ -127,7 +127,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.h, %bb.e
   %storemerge = phi ptr [ %.0126, %bb.e ], [ %i.aa, %bb.h ] ; 3 uses
-  %.0131 = phi i32 [ 1, %bb.e ], [ %.1132, %bb.h ] ; 7 uses
+  %.0131 = phi i32 [ 1, %bb.e ], [ %.1132, %bb.h ] ; 6 uses
   %i.y = load i8, ptr %storemerge, align 1, !tbaa !29
   switch i8 %i.y, label %bb.h [
     i8 0, label %bb.i
@@ -259,7 +259,7 @@ bb.y:                                             ; preds = %.lr.ph192, %bb.y
   br i1 %.not153, label %.loopexit, label %bb.z
 
 bb.z:                                             ; preds = %._crit_edge193
-  %i.bo = sext i32 %.0131 to i64
+  %i.bo = sext i32 %.0131 to i64                  ; 2 uses
   %i.bp = call noalias ptr @av_calloc(i64 noundef %i.bo, i64 noundef 56) #12 ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.g, i64 104 ; 6 uses
   store ptr %i.bp, ptr %i.bq, align 8, !tbaa !51
@@ -487,12 +487,11 @@ bb.ap:                                            ; preds = %._crit_edge201
   %i.ek = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.el = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.em = getelementptr inbounds nuw i8, ptr %i.g, i64 72
-  %wide.trip.count240 = zext nneg i32 %.0131 to i64
   br label %bb.ar
 
 bb.aq:                                            ; preds = %bb.ax
   %indvars.iv.next237 = add nuw nsw i64 %indvars.iv236, 1 ; 2 uses
-  %exitcond241.not = icmp eq i64 %indvars.iv.next237, %wide.trip.count240
+  %exitcond241.not = icmp eq i64 %indvars.iv.next237, %i.bo
   br i1 %exitcond241.not, label %._crit_edge208, label %bb.ar, !llvm.loop !95
 
 bb.ar:                                            ; preds = %.lr.ph207, %bb.aq

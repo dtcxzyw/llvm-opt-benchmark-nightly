@@ -204,9 +204,8 @@ bb.h:                                             ; preds = %bb.c, %bb.b, %bb.a
   %i.s = getelementptr i8, ptr %0, i64 40
   br label %bb.i
 
-bb.i:                                             ; preds = %.preheader, %Py_DECREF.exit.a
-  %.0 = phi i64 [ %i.x, %Py_DECREF.exit.a ], [ 0, %.preheader ] ; 3 uses
-  %.1 = phi ptr [ %.2, %Py_DECREF.exit.a ], [ undef, %.preheader ]
+bb.i:                                             ; preds = %.preheader, %Py_DECREF.exit
+  %.0 = phi i64 [ %i.x, %Py_DECREF.exit ], [ 0, %.preheader ] ; 3 uses
   %.val39 = load i64, ptr %i.r, align 8, !tbaa !117 ; 2 uses
   %.not3.i = icmp sgt i64 %.0, %.val39
   br i1 %.not3.i, label %set_issubset_impl.exit, label %.lr.ph.preheader.i
@@ -245,32 +244,33 @@ Py_INCREF.exit:                                   ; preds = %bb.j, %bb.k
   %i.ac = getelementptr i8, ptr %.05.i, i64 8
   %i.ad = load i64, ptr %i.ac, align 8, !tbaa !119
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
-  %i.ae = call fastcc range(i32 -1, -2147483648) i32 @set_lookkey(ptr noundef readonly %1, ptr noundef nonnull %i.u, i64 noundef %i.ad, ptr noundef %i.a), !inline_history !266 ; 3 uses
+  %i.ae = call fastcc range(i32 -1, -2147483648) i32 @set_lookkey(ptr noundef readonly %1, ptr noundef nonnull %i.u, i64 noundef %i.ad, ptr noundef %i.a), !inline_history !266 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   %i.af = load i32, ptr %i.u, align 8, !tbaa !114 ; 2 uses
   %.not.i = icmp sgt i32 %i.af, -1
-  br i1 %.not.i, label %bb.l, label %Py_DECREF.exit.a
+  br i1 %.not.i, label %bb.l, label %Py_DECREF.exit
 
 bb.l:                                             ; preds = %Py_INCREF.exit
   %i.ag = add nsw i32 %i.af, -1                   ; 2 uses
   store i32 %i.ag, ptr %i.u, align 8, !tbaa !114
   %i.ah = icmp eq i32 %i.ag, 0
-  br i1 %i.ah, label %bb.m, label %Py_DECREF.exit.a
+  br i1 %i.ah, label %bb.m, label %Py_DECREF.exit
 
 bb.m:                                             ; preds = %bb.l
   tail call void @_Py_Dealloc(ptr noundef nonnull %i.u) #12, !inline_history !265
-  br label %Py_DECREF.exit.a
+  br label %Py_DECREF.exit
 
-Py_DECREF.exit.a:                                 ; preds = %Py_INCREF.exit, %bb.l, %bb.m
-  %2 = icmp sgt i32 %i.ae, -1
-  %.not28.not = icmp eq i32 %i.ae, 0
-  %_Py_FalseStruct..1 = select i1 %.not28.not, ptr @_Py_FalseStruct, ptr %.1
+Py_DECREF.exit:                                   ; preds = %Py_INCREF.exit, %bb.l, %bb.m
   %cond = icmp sgt i32 %i.ae, 0
-  %.2 = select i1 %2, ptr %_Py_FalseStruct..1, ptr null ; 2 uses
-  br i1 %cond, label %bb.i, label %set_issubset_impl.exit, !llvm.loop !267
+  br i1 %cond, label %bb.i, label %Py_DECREF.exit.a, !llvm.loop !267
 
-set_issubset_impl.exit:                           ; preds = %Py_DECREF.exit.a, %bb.i, %.critedge2.i, %bb.d, %Py_DECREF.exit30, %bb.h
-  %.3 = phi ptr [ null, %bb.d ], [ @_Py_TrueStruct, %.critedge2.i ], [ @_Py_FalseStruct, %bb.h ], [ %i.n, %Py_DECREF.exit30 ], [ @_Py_TrueStruct, %bb.i ], [ %.2, %Py_DECREF.exit.a ]
+Py_DECREF.exit.a:                                 ; preds = %Py_DECREF.exit
+  %.not28.not = icmp eq i32 %i.ae, 0
+  %.2 = select i1 %.not28.not, ptr @_Py_FalseStruct, ptr null
+  br label %set_issubset_impl.exit
+
+set_issubset_impl.exit:                           ; preds = %bb.i, %.critedge2.i, %bb.d, %Py_DECREF.exit30, %bb.h, %Py_DECREF.exit.a
+  %.3 = phi ptr [ null, %bb.d ], [ @_Py_TrueStruct, %.critedge2.i ], [ @_Py_FalseStruct, %bb.h ], [ %i.n, %Py_DECREF.exit30 ], [ %.2, %Py_DECREF.exit.a ], [ @_Py_TrueStruct, %bb.i ]
   ret ptr %.3
 }
 
@@ -673,7 +673,6 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %Py_DECREF.exit52, %bb.d
   %.065 = phi i64 [ 0, %bb.d ], [ %i.o, %Py_DECREF.exit52 ] ; 3 uses
-  %.031 = phi ptr [ undef, %bb.d ], [ %.1, %Py_DECREF.exit52 ]
   %spec.select44.val = load i64, ptr %i.i, align 8, !tbaa !117 ; 2 uses
   %.not3.i = icmp sgt i64 %.065, %spec.select44.val
   br i1 %.not3.i, label %set_isdisjoint_impl.exit, label %.lr.ph.preheader.i
@@ -729,11 +728,8 @@ bb.i:                                             ; preds = %bb.h
   br label %Py_DECREF.exit52
 
 Py_DECREF.exit52:                                 ; preds = %Py_INCREF.exit, %bb.h, %bb.i
-  %2 = icmp sgt i32 %i.v, -1
-  %.not43 = icmp eq i32 %i.v, 0                   ; 2 uses
-  %.031._Py_FalseStruct = select i1 %.not43, ptr %.031, ptr @_Py_FalseStruct
-  %.1 = select i1 %2, ptr %.031._Py_FalseStruct, ptr null ; 2 uses
-  br i1 %.not43, label %bb.e, label %set_isdisjoint_impl.exit, !llvm.loop !292
+  %.not43 = icmp eq i32 %i.v, 0
+  br i1 %.not43, label %bb.e, label %Py_DECREF.exit48.loopexit91.split.loop.exit, !llvm.loop !292
 
 bb.j:                                             ; preds = %bb.c
   %i.z = tail call ptr @PyObject_GetIter(ptr noundef %1) #12, !inline_history !291 ; 11 uses
@@ -820,8 +816,13 @@ Py_DECREF.exit:                                   ; preds = %bb.u, %bb.v, %bb.w
   %_Py_TrueStruct. = select i1 %.not40, ptr @_Py_TrueStruct, ptr null
   br label %set_isdisjoint_impl.exit
 
-set_isdisjoint_impl.exit:                         ; preds = %Py_DECREF.exit52, %bb.e, %.critedge2.i, %bb.b, %bb.j, %Py_DECREF.exit, %bb.n, %bb.o, %bb.p, %bb.r, %bb.s, %bb.t
-  %.3 = phi ptr [ %_Py_TrueStruct._Py_FalseStruct, %bb.b ], [ null, %bb.j ], [ null, %bb.p ], [ %_Py_TrueStruct., %Py_DECREF.exit ], [ @_Py_FalseStruct, %bb.t ], [ @_Py_TrueStruct, %.critedge2.i ], [ null, %bb.n ], [ null, %bb.o ], [ @_Py_FalseStruct, %bb.r ], [ @_Py_FalseStruct, %bb.s ], [ @_Py_TrueStruct, %bb.e ], [ %.1, %Py_DECREF.exit52 ]
+Py_DECREF.exit48.loopexit91.split.loop.exit:      ; preds = %Py_DECREF.exit52
+  %2 = icmp sgt i32 %i.v, -1
+  %.1.le = select i1 %2, ptr @_Py_FalseStruct, ptr null
+  br label %set_isdisjoint_impl.exit
+
+set_isdisjoint_impl.exit:                         ; preds = %bb.e, %.critedge2.i, %bb.b, %bb.j, %Py_DECREF.exit, %bb.n, %bb.o, %bb.p, %bb.r, %bb.s, %bb.t, %Py_DECREF.exit48.loopexit91.split.loop.exit
+  %.3 = phi ptr [ %_Py_TrueStruct._Py_FalseStruct, %bb.b ], [ null, %bb.j ], [ null, %bb.p ], [ %_Py_TrueStruct., %Py_DECREF.exit ], [ @_Py_FalseStruct, %bb.t ], [ @_Py_TrueStruct, %.critedge2.i ], [ null, %bb.n ], [ null, %bb.o ], [ @_Py_FalseStruct, %bb.r ], [ @_Py_FalseStruct, %bb.s ], [ %.1.le, %Py_DECREF.exit48.loopexit91.split.loop.exit ], [ @_Py_TrueStruct, %bb.e ]
   ret ptr %.3
 }
 

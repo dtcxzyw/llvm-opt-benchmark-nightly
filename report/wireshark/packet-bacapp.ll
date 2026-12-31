@@ -204,19 +204,18 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br i1 %exitcond118.not, label %.lr.ph109.split.us.peel, label %.lr.ph109.split.us, !llvm.loop !35
 
 .lr.ph109.split:                                  ; preds = %.lr.ph109, %._crit_edge105.split
-  %.1107 = phi i32 [ %i.go, %._crit_edge105.split ], [ 0, %.lr.ph109 ] ; 4 uses
-  %.2106 = phi i32 [ %spec.select95, %._crit_edge105.split ], [ 0, %.lr.ph109 ]
-  %i.fx = add i32 %i.du, %.1107                   ; 2 uses
+  %.2106 = phi i32 [ %i.go, %._crit_edge105.split ], [ 0, %.lr.ph109 ] ; 4 uses
+  %i.fx = add i32 %i.du, %.2106                   ; 2 uses
   %i.fy = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.fx)
-  %i.fz = icmp eq i32 %.1107, %i.dv
-  %spec.select95 = select i1 %i.fz, i32 %i.j, i32 %.2106 ; 3 uses
+  %i.fz = icmp eq i32 %.2106, %i.dv
+  %spec.select95 = select i1 %i.fz, i32 %i.j, i32 0 ; 2 uses
   %i.ga = sub nuw nsw i32 8, %spec.select95
   %i.gb = icmp samesign ult i32 %spec.select95, 8
   br i1 %i.gb, label %.lr.ph104, label %._crit_edge105.split
 
 .lr.ph104:                                        ; preds = %.lr.ph109.split
   %i.gc = zext i8 %i.fy to i32
-  %i.gd = shl i32 %.1107, 3
+  %i.gd = shl i32 %.2106, 3
   br label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph104, %bb.l
@@ -236,7 +235,7 @@ bb.l:                                             ; preds = %.lr.ph104, %bb.l
   br i1 %exitcond115.not, label %._crit_edge105.split, label %bb.l, !llvm.loop !36
 
 ._crit_edge105.split:                             ; preds = %bb.l, %.lr.ph109.split
-  %i.go = add nuw i32 %.1107, 1                   ; 2 uses
+  %i.go = add nuw i32 %.2106, 1                   ; 2 uses
   %exitcond116.not = icmp eq i32 %i.go, %i.g
   br i1 %exitcond116.not, label %._crit_edge110, label %.lr.ph109.split, !llvm.loop !37
 

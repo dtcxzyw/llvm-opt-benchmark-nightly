@@ -202,7 +202,7 @@ bb.p:                                             ; preds = %bb.m
 
 bb.q:                                             ; preds = %.split.us.split
   %i.ax = icmp sgt i32 %i.av, -1
-  br i1 %i.ax, label %.split.us.split, label %.thread119.loopexit156, !llvm.loop !40
+  br i1 %i.ax, label %.split.us.split, label %.thread119.loopexit.split.loop.exit158, !llvm.loop !40
 
 .split.split.split.us.preheader:                  ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
@@ -220,7 +220,7 @@ bb.r:                                             ; preds = %.split.split.split.
   %spec.select.us132 = trunc nuw nsw i64 %spec.select125.us131 to i32
   %i.bc = call i32 @cache_read(ptr noundef %0, ptr noundef nonnull %i.a, i32 noundef %spec.select.us132) ; 2 uses
   %i.bd = icmp sgt i32 %i.bc, -1
-  br i1 %i.bd, label %.split.split.split.us, label %.thread119.loopexit.split.loop.exit158, !llvm.loop !40
+  br i1 %i.bd, label %.split.split.split.us, label %.thread119.loopexit156, !llvm.loop !40
 
 .split128.us:                                     ; preds = %.split.us.split
   %i.be = getelementptr inbounds nuw i8, ptr %i.c, i64 64
@@ -233,16 +233,16 @@ bb.s:                                             ; preds = %.split128.us
   call void @abort() #11
   unreachable
 
-.thread119.loopexit.split.loop.exit158:           ; preds = %bb.r
-  %i.bg = sext i32 %i.bc to i64
+.thread119.loopexit.split.loop.exit158:           ; preds = %bb.q
+  %i.bg = sext i32 %i.av to i64
   br label %.thread119
 
-.thread119.loopexit156:                           ; preds = %bb.q
-  %i.bh = sext i32 %i.av to i64
+.thread119.loopexit156:                           ; preds = %bb.r
+  %i.bh = sext i32 %i.bc to i64
   br label %.thread119
 
-.thread119:                                       ; preds = %.split.split.split.us, %.thread119.loopexit.split.loop.exit158, %.thread119.loopexit156
-  %.us-phi = phi i64 [ %i.bh, %.thread119.loopexit156 ], [ %i.bg, %.thread119.loopexit.split.loop.exit158 ], [ %i.az, %.split.split.split.us ]
+.thread119:                                       ; preds = %.split.split.split.us, %.thread119.loopexit156, %.thread119.loopexit.split.loop.exit158
+  %.us-phi = phi i64 [ %i.bg, %.thread119.loopexit.split.loop.exit158 ], [ %i.bh, %.thread119.loopexit156 ], [ %i.az, %.split.split.split.us ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
   br label %.thread124
 

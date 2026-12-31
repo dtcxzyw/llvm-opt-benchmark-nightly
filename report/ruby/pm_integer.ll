@@ -205,15 +205,18 @@ bb.i:                                             ; preds = %.lr.ph
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !12 ; 3 uses
   %i.af = getelementptr [4 x i8], ptr %i.x, i64 %i.ac
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !12 ; 3 uses
-  %.not52 = icmp ult i32 %i.ae, %i.ag
   %.not53 = icmp ugt i32 %i.ae, %i.ag
-  %..039 = select i1 %.not53, i32 %i.g, i32 %.03955
-  %.140 = select i1 %.not52, i32 %.neg, i32 %..039 ; 2 uses
+  %.140 = select i1 %.not53, i32 %i.g, i32 %.03955 ; 2 uses
   %cond1 = icmp eq i32 %i.ae, %i.ag
-  br i1 %cond1, label %bb.i, label %.thread
+  br i1 %cond1, label %bb.i, label %.thread.loopexit.split.loop.exit
 
-.thread:                                          ; preds = %bb.i, %.lr.ph, %.preheader, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.b
-  %.4 = phi i32 [ %i.f, %bb.b ], [ %.neg, %bb.d ], [ %., %bb.f ], [ %.neg, %bb.e ], [ %i.g, %bb.h ], [ %.neg, %bb.g ], [ 0, %.preheader ], [ 0, %bb.i ], [ %.140, %.lr.ph ]
+.thread.loopexit.split.loop.exit:                 ; preds = %.lr.ph
+  %.not52.le = icmp ult i32 %i.ae, %i.ag
+  %.140.le = select i1 %.not52.le, i32 %.neg, i32 %.140
+  br label %.thread
+
+.thread:                                          ; preds = %bb.i, %.thread.loopexit.split.loop.exit, %.preheader, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.b
+  %.4 = phi i32 [ %i.f, %bb.b ], [ %.neg, %bb.d ], [ %., %bb.f ], [ %.neg, %bb.e ], [ %i.g, %bb.h ], [ %.neg, %bb.g ], [ 0, %.preheader ], [ %.140.le, %.thread.loopexit.split.loop.exit ], [ 0, %bb.i ]
   ret i32 %.4
 }
 

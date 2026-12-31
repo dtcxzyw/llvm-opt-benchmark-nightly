@@ -204,7 +204,7 @@ select.unfold._crit_edge.i:                       ; preds = %_ZNSt7__cxx1112basi
   br i1 %.not290314.i, label %._crit_edge318.i, label %.lr.ph317.i
 
 bb.r:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit204.i, %.lr.ph313.i
-  %i.iu = phi ptr [ %i.akc, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit204.i ], [ %i.iq, %.lr.ph313.i ] ; 4 uses
+  %i.iu = phi ptr [ %i.iq, %.lr.ph313.i ], [ %i.akc, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit204.i ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %99) #26, !noalias !368
   %i.iv = call noundef ptr @_ZN4llvm4yaml12KeyValueNode6getKeyEv(ptr noundef nonnull align 8 dereferenceable(88) %i.iu) #26, !noalias !368 ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !404)

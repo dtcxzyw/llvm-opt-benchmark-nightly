@@ -204,10 +204,9 @@ bb.cb:                                            ; preds = %_ZN4llvm11raw_ostre
   br i1 %or.cond368, label %.lr.ph362, label %.critedge151.thread
 
 .lr.ph362:                                        ; preds = %.critedge151, %bb.cd
-  %.0361 = phi i64 [ %i.vr, %bb.cd ], [ 0, %.critedge151 ] ; 4 uses
-  %.3130360 = phi i64 [ %spec.select152, %bb.cd ], [ %.2129, %.critedge151 ]
+  %.3130360 = phi i64 [ %i.vr, %bb.cd ], [ 0, %.critedge151 ] ; 4 uses
   %i.vk = load ptr, ptr %3, align 8, !tbaa !85
-  %i.vl = getelementptr inbounds nuw [72 x i8], ptr %i.vk, i64 %.0361
+  %i.vl = getelementptr inbounds nuw [72 x i8], ptr %i.vk, i64 %.3130360
   %i.vm = getelementptr inbounds nuw i8, ptr %i.vl, i64 16
   %i.vn = load ptr, ptr %i.vm, align 8, !tbaa !74
   %i.vo = call noundef ptr @_ZN4llvm4bolt13BinaryContext20getFunctionForSymbolEPKNS_8MCSymbolEPm(ptr noundef nonnull align 8 dereferenceable(2268) %i.d, ptr noundef %i.vn, ptr noundef null) #25 ; 3 uses
@@ -228,14 +227,14 @@ bb.cd:                                            ; preds = %bb.cc
   %i.vq = load i8, ptr %12, align 8, !tbaa !971
   %.not322 = icmp ne i8 %i.vq, 0                  ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #25
-  %spec.select152 = select i1 %.not322, i64 %.3130360, i64 %.0361 ; 3 uses
-  %i.vr = add nuw i64 %.0361, 1                   ; 2 uses
+  %spec.select152 = select i1 %.not322, i64 %.2129, i64 %.3130360 ; 2 uses
+  %i.vr = add nuw i64 %.3130360, 1                ; 2 uses
   %i.vs = icmp ult i64 %i.vr, %spec.select152
   %or.cond371 = select i1 %.not322, i1 %i.vs, i1 false
   br i1 %or.cond371, label %.lr.ph362, label %.critedge151.thread, !llvm.loop !966
 
 .critedge151.thread:                              ; preds = %bb.cd, %"_ZZN4llvm4bolt21IndirectCallPromotion18canPromoteCallsiteERKNS0_16BinaryBasicBlockERKNS_6MCInstERKSt6vectorINS1_8CallsiteESaIS9_EEmENK3$_0clEm.exit206", %"_ZZN4llvm4bolt21IndirectCallPromotion18canPromoteCallsiteERKNS0_16BinaryBasicBlockERKNS_6MCInstERKSt6vectorINS1_8CallsiteESaIS9_EEmENK3$_0clEm.exit206.thread", %.thread302, %.critedge151
-  %.6133 = phi i64 [ %.2129, %.critedge151 ], [ %.1128332, %"_ZZN4llvm4bolt21IndirectCallPromotion18canPromoteCallsiteERKNS0_16BinaryBasicBlockERKNS_6MCInstERKSt6vectorINS1_8CallsiteESaIS9_EEmENK3$_0clEm.exit206" ], [ %.0361, %.thread302 ], [ %.1128.lcssa.ph419, %"_ZZN4llvm4bolt21IndirectCallPromotion18canPromoteCallsiteERKNS0_16BinaryBasicBlockERKNS_6MCInstERKSt6vectorINS1_8CallsiteESaIS9_EEmENK3$_0clEm.exit206.thread" ], [ %spec.select152, %bb.cd ] ; 2 uses
+  %.6133 = phi i64 [ %.2129, %.critedge151 ], [ %.1128332, %"_ZZN4llvm4bolt21IndirectCallPromotion18canPromoteCallsiteERKNS0_16BinaryBasicBlockERKNS_6MCInstERKSt6vectorINS1_8CallsiteESaIS9_EEmENK3$_0clEm.exit206" ], [ %.3130360, %.thread302 ], [ %.1128.lcssa.ph419, %"_ZZN4llvm4bolt21IndirectCallPromotion18canPromoteCallsiteERKNS0_16BinaryBasicBlockERKNS_6MCInstERKSt6vectorINS1_8CallsiteESaIS9_EEmENK3$_0clEm.exit206.thread" ], [ %spec.select152, %bb.cd ] ; 2 uses
   %i.vt = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZN4optsL12ICPFuncsListB5cxx11E, i64 120), align 8, !tbaa !972 ; 2 uses
   %i.vu = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZN4optsL12ICPFuncsListB5cxx11E, i64 128), align 8, !tbaa !972 ; 2 uses
   %i.vv = icmp eq ptr %i.vt, %i.vu

@@ -205,7 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph123, %.thread81
   %i.n = phi i64 [ 0, %.lr.ph123 ], [ %.pre-phi140, %.thread81 ] ; 3 uses
-  %.062.i122 = phi i32 [ undef, %.lr.ph123 ], [ %.7.i86, %.thread81 ] ; 6 uses
+  %.062.i122 = phi i32 [ undef, %.lr.ph123 ], [ %.7.i86, %.thread81 ] ; 2 uses
   %.063.i121 = phi i32 [ 0, %.lr.ph123 ], [ %.669.i85, %.thread81 ] ; 9 uses
   %.070.i117 = phi i32 [ 0, %.lr.ph123 ], [ %.pre-phi138, %.thread81 ] ; 6 uses
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.n
@@ -367,7 +367,6 @@ bb.m:                                             ; preds = %bb.b
 bb.n:                                             ; preds = %.lr.ph110, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit
   %.val91.i = phi i32 [ %.val91.i.pre, %.lr.ph110 ], [ %i.fm, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ]
   %i.cb = phi i64 [ %i.br, %.lr.ph110 ], [ %i.fo, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ]
-  %.2.i109 = phi i32 [ %.062.i122, %.lr.ph110 ], [ %.2..i, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ] ; 2 uses
   %.164.i108 = phi i32 [ %.063.i121, %.lr.ph110 ], [ %i.fn, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ] ; 3 uses
   %.val92.i = load i32, ptr %i.c, align 8, !tbaa !732 ; 2 uses
   %.not.i23 = icmp eq i32 %.val92.i, 0
@@ -415,7 +414,7 @@ _ZNK5clang8QualType18getUnqualifiedTypeEv.exit:   ; preds = %_ZNK5clang8QualType
   %.sroa.03.0.i = and i64 %.sroa.03.0.in.i, -8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #22
   store i8 0, ptr %i.b, align 1, !tbaa !1100
-  %i.cs = call fastcc noundef i32 @_ZL34DeduceTemplateArgumentsByTypeMatchRN5clang4SemaEPNS_21TemplateParameterListENS_8QualTypeES4_RNS_4sema21TemplateDeductionInfoERN4llvm15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindbPb(ptr noundef nonnull align 8 dereferenceable(18640) %0, ptr noundef %1, i64 %.sroa.03.0.i21, i64 %.sroa.03.0.i, ptr noundef nonnull align 8 dereferenceable(504) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %8, i32 noundef %9, i1 noundef zeroext false, ptr noundef nonnull %i.b), !inline_history !2291 ; 3 uses
+  %i.cs = call fastcc noundef i32 @_ZL34DeduceTemplateArgumentsByTypeMatchRN5clang4SemaEPNS_21TemplateParameterListENS_8QualTypeES4_RNS_4sema21TemplateDeductionInfoERN4llvm15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindbPb(ptr noundef nonnull align 8 dereferenceable(18640) %0, ptr noundef %1, i64 %.sroa.03.0.i21, i64 %.sroa.03.0.i, ptr noundef nonnull align 8 dereferenceable(504) %6, ptr noundef nonnull align 8 dereferenceable(16) %7, i32 noundef %8, i32 noundef %9, i1 noundef zeroext false, ptr noundef nonnull %i.b), !inline_history !2291 ; 2 uses
   %i.ct = load i8, ptr %i.b, align 1, !range !912
   %i.cu = trunc nuw i8 %i.ct to i1                ; 2 uses
   %or.cond.i = select i1 %i.f, i1 %i.cu, i1 false
@@ -458,8 +457,7 @@ bb.v:                                             ; preds = %bb.t
 
 "_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit": ; preds = %bb.u, %bb.v, %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #22
-  %.not88.i = icmp eq i32 %i.cs, 0                ; 2 uses
-  %.2..i = select i1 %.not88.i, i32 %.2.i109, i32 %i.cs ; 2 uses
+  %.not88.i = icmp eq i32 %i.cs, 0
   br i1 %.not88.i, label %bb.w, label %.loopexit
 
 bb.w:                                             ; preds = %"_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit"
@@ -641,17 +639,16 @@ bb.ak:                                            ; preds = %bb.m
   %or.cond91 = select i1 %.not86.i, i1 %i.ga, i1 false
   br i1 %or.cond91, label %.lr.ph, label %.critedge.i, !llvm.loop !2294
 
-.critedge.i:                                      ; preds = %.lr.ph, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit, %bb.n, %.preheader96, %.preheader, %bb.ak
-  %.467.i = phi i32 [ %.063.i121, %.preheader96 ], [ %.063.i121, %bb.ak ], [ %.063.i121, %.preheader ], [ %.164.i108, %bb.n ], [ %i.fn, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ], [ %i.fy, %.lr.ph ]
-  %.4.i = phi i32 [ %.062.i122, %.preheader96 ], [ %.062.i122, %bb.ak ], [ %.062.i122, %.preheader ], [ %.2.i109, %bb.n ], [ %.2..i, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ], [ %.062.i122, %.lr.ph ]
+.critedge.i:                                      ; preds = %.lr.ph, %bb.n, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit, %.preheader96, %.preheader, %bb.ak
+  %.4.i = phi i32 [ %.063.i121, %.preheader96 ], [ %.063.i121, %bb.ak ], [ %.063.i121, %.preheader ], [ %i.fn, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ], [ %.164.i108, %bb.n ], [ %i.fy, %.lr.ph ]
   %i.gb = call fastcc noundef i32 @_ZN12_GLOBAL__N_118PackDeductionScope6finishEv(ptr noundef nonnull align 8 dereferenceable(512) %13), !inline_history !2292 ; 2 uses
   %.not87.i.not = icmp eq i32 %i.gb, 0            ; 2 uses
-  %.4..i = select i1 %.not87.i.not, i32 %.4.i, i32 %i.gb
+  %.4..i = select i1 %.not87.i.not, i32 %.062.i122, i32 %i.gb
   br label %.loopexit
 
 .loopexit:                                        ; preds = %"_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit", %.critedge.i
   %.374.i = phi i1 [ %.not87.i.not, %.critedge.i ], [ false, %"_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit" ]
-  %.568.i = phi i32 [ %.467.i, %.critedge.i ], [ %.164.i108, %"_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit" ]
+  %.568.i = phi i32 [ %.4.i, %.critedge.i ], [ %.164.i108, %"_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit" ]
   %.6.i = phi i32 [ %.4..i, %.critedge.i ], [ %i.cs, %"_ZZL23DeduceTemplateArgumentsRN5clang4SemaEPNS_21TemplateParameterListEN4llvm8ArrayRefINS_8QualTypeEEES7_RNS_4sema21TemplateDeductionInfoERNS4_15SmallVectorImplINS_23DeducedTemplateArgumentEEEj19PartialOrderingKindPbPNS4_14SmallBitVectorEENK3$_0clES1_S3_iiS6_S6_SA_SE_SF_.exit" ] ; 2 uses
   %i.gc = load ptr, ptr %i.i, align 8, !tbaa !766 ; 4 uses
   %i.gd = load i32, ptr %i.j, align 8, !tbaa !767 ; 2 uses
@@ -1054,7 +1051,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %.lr.ph180, %.thread140
   %i.di = phi i64 [ 0, %.lr.ph180 ], [ %.pre-phi198, %.thread140 ] ; 3 uses
-  %.062179 = phi i32 [ undef, %.lr.ph180 ], [ %.7145, %.thread140 ] ; 6 uses
+  %.062179 = phi i32 [ undef, %.lr.ph180 ], [ %.7145, %.thread140 ] ; 2 uses
   %.063178 = phi i32 [ 0, %.lr.ph180 ], [ %.669144, %.thread140 ] ; 10 uses
   %.070174 = phi i32 [ 0, %.lr.ph180 ], [ %.pre-phi196, %.thread140 ] ; 6 uses
   %i.dj = getelementptr inbounds nuw [8 x i8], ptr %.sroa.01.0.copyload, i64 %i.di
@@ -1208,7 +1205,6 @@ bb.q:                                             ; preds = %bb.g
 bb.r:                                             ; preds = %.lr.ph167, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit
   %.val91 = phi i32 [ %.val91.pre, %.lr.ph167 ], [ %i.jg, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ]
   %i.fu = phi i64 [ %i.fl, %.lr.ph167 ], [ %i.jh, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ]
-  %.2166 = phi i32 [ %.062179, %.lr.ph167 ], [ %.2., %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ] ; 2 uses
   %.164165 = phi i32 [ %.063178, %.lr.ph167 ], [ %i.fy, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ] ; 4 uses
   %.val92 = load i32, ptr %i.cz, align 8, !tbaa !732 ; 2 uses
   %.not104 = icmp eq i32 %.val92, 0
@@ -1293,9 +1289,8 @@ bb.y:                                             ; preds = %bb.w
 
 "_ZZZZL24isAtLeastAsSpecializedAsRN5clang4SemaENS_14SourceLocationEPNS_20FunctionTemplateDeclES4_NS_30TemplatePartialOrderingContextEN4llvm8ArrayRefINS_8QualTypeEEES9_bENK3$_0clEvENKUlS1_S4_NS7_INS_16TemplateArgumentEEEE_clES1_S4_SC_ENKUlS1_PNS_21TemplateParameterListEiNS_16OptionalUnsignedIjEES8_S8_RNS_4sema21TemplateDeductionInfoERNS6_15SmallVectorImplINS_23DeducedTemplateArgumentEEE19PartialOrderingKindE_clES1_SF_iSH_S8_S8_SK_SO_SP_.exit117": ; preds = %bb.y, %bb.x
   %.0.i = phi i1 [ %i.gx, %bb.x ], [ %i.hd, %bb.y ]
-  %i.he = call fastcc noundef range(i32 0, 11) i32 @_ZL25CheckDeductionConsistencyRN5clang4SemaEPNS_20FunctionTemplateDeclENS_16OptionalUnsignedIjEENS_8QualTypeES6_N4llvm8ArrayRefINS_16TemplateArgumentEEEb(ptr noundef nonnull align 8 dereferenceable(18640) %i.d, ptr noundef nonnull %i.g, i32 %.sroa.04.0, i64 %.sroa.03.0.i110, i64 %.sroa.03.0, ptr %i.cm, i64 %i.co, i1 noundef zeroext %.0.i) ; 3 uses
-  %.not88 = icmp eq i32 %i.he, 0                  ; 2 uses
-  %.2. = select i1 %.not88, i32 %.2166, i32 %i.he ; 2 uses
+  %i.he = call fastcc noundef range(i32 0, 11) i32 @_ZL25CheckDeductionConsistencyRN5clang4SemaEPNS_20FunctionTemplateDeclENS_16OptionalUnsignedIjEENS_8QualTypeES6_N4llvm8ArrayRefINS_16TemplateArgumentEEEb(ptr noundef nonnull align 8 dereferenceable(18640) %i.d, ptr noundef nonnull %i.g, i32 %.sroa.04.0, i64 %.sroa.03.0.i110, i64 %.sroa.03.0, ptr %i.cm, i64 %i.co, i1 noundef zeroext %.0.i) ; 2 uses
+  %.not88 = icmp eq i32 %i.he, 0
   br i1 %.not88, label %bb.z, label %.loopexit
 
 bb.z:                                             ; preds = %"_ZZZZL24isAtLeastAsSpecializedAsRN5clang4SemaENS_14SourceLocationEPNS_20FunctionTemplateDeclES4_NS_30TemplatePartialOrderingContextEN4llvm8ArrayRefINS_8QualTypeEEES9_bENK3$_0clEvENKUlS1_S4_NS7_INS_16TemplateArgumentEEEE_clES1_S4_SC_ENKUlS1_PNS_21TemplateParameterListEiNS_16OptionalUnsignedIjEES8_S8_RNS_4sema21TemplateDeductionInfoERNS6_15SmallVectorImplINS_23DeducedTemplateArgumentEEE19PartialOrderingKindE_clES1_SF_iSH_S8_S8_SK_SO_SP_.exit117"
@@ -1478,10 +1473,9 @@ bb.an:                                            ; preds = %bb.q
 
 .critedge:                                        ; preds = %.lr.ph164, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit, %bb.r, %.preheader152, %.preheader, %bb.an
   %.467 = phi i32 [ %.063178, %.preheader152 ], [ %.063178, %bb.an ], [ %.063178, %.preheader ], [ %.164165, %bb.r ], [ %i.fy, %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ], [ %i.jr, %.lr.ph164 ]
-  %.4 = phi i32 [ %.062179, %.preheader152 ], [ %.062179, %bb.an ], [ %.062179, %.preheader ], [ %.2166, %bb.r ], [ %.2., %_ZN12_GLOBAL__N_118PackDeductionScope15nextPackElementEv.exit ], [ %.062179, %.lr.ph164 ]
   %i.ju = call fastcc noundef i32 @_ZN12_GLOBAL__N_118PackDeductionScope6finishEv(ptr noundef nonnull align 8 dereferenceable(512) %2) ; 2 uses
   %.not87.not = icmp eq i32 %i.ju, 0              ; 2 uses
-  %.4. = select i1 %.not87.not, i32 %.4, i32 %i.ju
+  %.4. = select i1 %.not87.not, i32 %.062179, i32 %i.ju
   br label %.loopexit
 
 .loopexit:                                        ; preds = %"_ZZZZL24isAtLeastAsSpecializedAsRN5clang4SemaENS_14SourceLocationEPNS_20FunctionTemplateDeclES4_NS_30TemplatePartialOrderingContextEN4llvm8ArrayRefINS_8QualTypeEEES9_bENK3$_0clEvENKUlS1_S4_NS7_INS_16TemplateArgumentEEEE_clES1_S4_SC_ENKUlS1_PNS_21TemplateParameterListEiNS_16OptionalUnsignedIjEES8_S8_RNS_4sema21TemplateDeductionInfoERNS6_15SmallVectorImplINS_23DeducedTemplateArgumentEEE19PartialOrderingKindE_clES1_SF_iSH_S8_S8_SK_SO_SP_.exit117", %.critedge

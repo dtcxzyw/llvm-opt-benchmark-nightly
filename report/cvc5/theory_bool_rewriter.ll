@@ -202,10 +202,10 @@ bb.cc:                                            ; preds = %bb.cb
   br i1 %.not263420, label %._crit_edge423, label %.lr.ph422
 
 .lr.ph422:                                        ; preds = %.preheader, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit131
-  %.sroa.0167.0421 = phi ptr [ %.sroa.speculated163264, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit131 ], [ %.sroa.0173.1.lcssa, %.preheader ] ; 3 uses
-  %i.mm = getelementptr inbounds nuw i8, ptr %.sroa.0167.0421, i64 536870904 ; 2 uses
+  %.sroa.0167.0421 = phi ptr [ %i.mm, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit131 ], [ %.sroa.0173.1.lcssa, %.preheader ] ; 3 uses
+  %i.mm = getelementptr inbounds nuw i8, ptr %.sroa.0167.0421, i64 536870904 ; 3 uses
   %i.mn = icmp ult ptr %.sroa.14.1.lcssa, %i.mm
-  %.sroa.speculated163264 = select i1 %i.mn, ptr %.sroa.14.1.lcssa, ptr %i.mm ; 3 uses
+  %.sroa.speculated163264 = select i1 %i.mn, ptr %.sroa.14.1.lcssa, ptr %i.mm ; 2 uses
   %.sroa.speculated163 = ptrtoint ptr %.sroa.speculated163264 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #21
   %i.mo = ptrtoint ptr %.sroa.0167.0421 to i64

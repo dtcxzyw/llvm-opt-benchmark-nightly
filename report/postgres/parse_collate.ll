@@ -202,8 +202,8 @@ list_length.exit43:                               ; preds = %list_length.exit41,
   br i1 %i.au, label %.lr.ph, label %.preheader, !llvm.loop !11
 
 bb.f:                                             ; preds = %.lr.ph51, %bb.m
-  %.02850 = phi ptr [ %i.r, %.lr.ph51 ], [ %., %bb.m ] ; 2 uses
-  %.149 = phi ptr [ %.029.lcssa, %.lr.ph51 ], [ %..i44, %bb.m ] ; 2 uses
+  %.02850 = phi ptr [ %i.r, %.lr.ph51 ], [ %i.ck, %bb.m ] ; 2 uses
+  %.149 = phi ptr [ %.029.lcssa, %.lr.ph51 ], [ %i.cd, %bb.m ] ; 2 uses
   %i.av = load ptr, ptr %.149, align 8
   %i.aw = load ptr, ptr %.02850, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #4
@@ -273,8 +273,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.cd = getelementptr inbounds nuw i8, ptr %.149, i64 8 ; 2 uses
   %i.ce = sext i32 %.val33 to i64
   %i.cf = getelementptr inbounds [8 x i8], ptr %.val34, i64 %i.ce
-  %i.cg = icmp ult ptr %i.cd, %i.cf               ; 2 uses
-  %..i44 = select i1 %i.cg, ptr %i.cd, ptr null
+  %i.cg = icmp ult ptr %i.cd, %i.cf
   %i.ch = load ptr, ptr %i.f, align 8             ; 2 uses
   %i.ci = getelementptr i8, ptr %i.ch, i64 4
   %.val = load i32, ptr %i.ci, align 4
@@ -283,8 +282,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.ck = getelementptr inbounds nuw i8, ptr %.02850, i64 8 ; 2 uses
   %i.cl = sext i32 %.val to i64
   %i.cm = getelementptr inbounds [8 x i8], ptr %.val32, i64 %i.cl
-  %i.cn = icmp ult ptr %i.ck, %i.cm               ; 2 uses
-  %. = select i1 %i.cn, ptr %i.ck, ptr null
+  %i.cn = icmp ult ptr %i.ck, %i.cm
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #4
   %i.co = select i1 %i.cg, i1 %i.cn, i1 false
   br i1 %i.co, label %bb.f, label %._crit_edge, !llvm.loop !12

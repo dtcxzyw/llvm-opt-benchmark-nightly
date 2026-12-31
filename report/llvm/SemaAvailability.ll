@@ -204,10 +204,10 @@ _ZN5clang8SemaBase21SemaDiagnosticBuilderC2ERKS1_.exit: ; preds = %bb.az, %bb.ay
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.thread327
-  %.0307339 = phi ptr [ %i.ol, %.thread327 ], [ %i.oj, %.lr.ph.preheader ] ; 17 uses
+  %.0307339 = phi ptr [ %i.ol, %.thread327 ], [ %i.oj, %.lr.ph.preheader ] ; 23 uses
   %.sroa.0279.0338 = phi ptr [ %i.ok, %.thread327 ], [ %i.oh, %.lr.ph.preheader ]
   %i.ok = getelementptr inbounds i8, ptr %.sroa.0279.0338, i64 -8 ; 3 uses
-  %i.ol = load ptr, ptr %i.ok, align 8, !tbaa !1449 ; 12 uses
+  %i.ol = load ptr, ptr %i.ok, align 8, !tbaa !1449 ; 13 uses
   %i.om = load i16, ptr %i.ol, align 8            ; 6 uses
   %i.on = and i16 %i.om, 511
   switch i16 %i.on, label %.thread327 [
@@ -234,7 +234,7 @@ bb.ba:                                            ; preds = %.lr.ph
   %i.os = getelementptr inbounds nuw [8 x i8], ptr %i.oo, i64 %i.or
   %i.ot = load ptr, ptr %i.os, align 8, !tbaa !1449
   %i.ou = icmp eq ptr %i.ot, %.0307339
-  br i1 %i.ou, label %.thread323, label %bb.bb
+  br i1 %i.ou, label %.loopexit, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
   %i.ov = and i16 %i.om, 4096
@@ -252,7 +252,7 @@ bb.bc:                                            ; preds = %bb.bb
 _ZNK5clang6IfStmt7getElseEv.exit:                 ; preds = %bb.bc, %bb.bb
   %i.oz = phi ptr [ %i.oy, %bb.bc ], [ null, %bb.bb ]
   %i.pa = icmp eq ptr %i.oz, %.0307339
-  br i1 %i.pa, label %.thread323, label %.thread327
+  br i1 %i.pa, label %.loopexit, label %.thread327
 
 .split322:                                        ; preds = %.lr.ph
   %i.pb = lshr i16 %i.om, 9
@@ -262,31 +262,31 @@ _ZNK5clang6IfStmt7getElseEv.exit:                 ; preds = %bb.bc, %bb.bb
   %i.pe = getelementptr inbounds nuw i8, ptr %i.pd, i64 24
   %i.pf = load ptr, ptr %i.pe, align 8, !tbaa !1449
   %i.pg = icmp eq ptr %i.pf, %.0307339
-  br i1 %i.pg, label %.thread323, label %.thread327
+  br i1 %i.pg, label %.loopexit, label %.thread327
 
 .split321:                                        ; preds = %.lr.ph
   %i.ph = getelementptr inbounds nuw i8, ptr %i.ol, i64 8
   %i.pi = load ptr, ptr %i.ph, align 8, !tbaa !1449
   %i.pj = icmp eq ptr %i.pi, %.0307339
-  br i1 %i.pj, label %.thread323, label %.thread327
+  br i1 %i.pj, label %.loopexit, label %.thread327
 
 .split320:                                        ; preds = %.lr.ph
   %i.pk = getelementptr inbounds nuw i8, ptr %i.ol, i64 40
   %i.pl = load ptr, ptr %i.pk, align 8, !tbaa !1449
   %i.pm = icmp eq ptr %i.pl, %.0307339
-  br i1 %i.pm, label %.thread323, label %.thread327
+  br i1 %i.pm, label %.loopexit, label %.thread327
 
 .split319:                                        ; preds = %.lr.ph
   %i.pn = getelementptr inbounds nuw i8, ptr %i.ol, i64 64
   %i.po = load ptr, ptr %i.pn, align 8, !tbaa !1449
   %i.pp = icmp eq ptr %i.po, %.0307339
-  br i1 %i.pp, label %.thread323, label %.thread327
+  br i1 %i.pp, label %.loopexit, label %.thread327
 
 .split:                                           ; preds = %.lr.ph
   %i.pq = getelementptr inbounds nuw i8, ptr %i.ol, i64 24
   %i.pr = load ptr, ptr %i.pq, align 8, !tbaa !1449
   %i.ps = icmp eq ptr %i.pr, %.0307339
-  br i1 %i.ps, label %.thread323, label %.thread327
+  br i1 %i.ps, label %.loopexit, label %.thread327
 
 bb.bd:                                            ; preds = %.lr.ph
   %i.pt = lshr i16 %i.om, 9
@@ -304,24 +304,20 @@ _ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit: ; preds = %bb.bd
   %.1.in = phi ptr [ %i.pw, %bb.bd ], [ %i.px, %bb.be ]
   %.1175 = load ptr, ptr %.1.in, align 8, !tbaa !1449
   %i.py = icmp eq ptr %.1175, %.0307339
-  br i1 %i.py, label %.thread323, label %.thread327
+  br i1 %i.py, label %.loopexit, label %.thread327
 
 .thread327:                                       ; preds = %.lr.ph, %.split322, %.split321, %.split320, %.split319, %.split, %_ZNK5clang6IfStmt7getElseEv.exit, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit
   %.not335 = icmp eq ptr %i.ok, %i.of
-  br i1 %.not335, label %.thread323, label %.lr.ph
+  br i1 %.not335, label %.loopexit, label %.lr.ph
 
-.thread323:                                       ; preds = %.lr.ph, %.thread327, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit, %_ZNK5clang6IfStmt7getElseEv.exit, %.split, %.split319, %.split320, %.split321, %.split322, %bb.ba
-  %.0307.lcssa.ph = phi ptr [ %i.ol, %.thread327 ], [ %.0307339, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit ], [ %.0307339, %_ZNK5clang6IfStmt7getElseEv.exit ], [ %.0307339, %.split ], [ %.0307339, %.split319 ], [ %.0307339, %.split320 ], [ %.0307339, %.split321 ], [ %.0307339, %.split322 ], [ %.0307339, %bb.ba ], [ %.0307339, %.lr.ph ] ; 5 uses
-  %.296.ph = phi ptr [ null, %.thread327 ], [ null, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit ], [ null, %_ZNK5clang6IfStmt7getElseEv.exit ], [ null, %.split ], [ null, %.split319 ], [ null, %.split320 ], [ null, %.split321 ], [ null, %.split322 ], [ null, %bb.ba ], [ %i.ol, %.lr.ph ] ; 3 uses
-  %i.pz = load i16, ptr %.0307.lcssa.ph, align 8
+.thread323:                                       ; preds = %.lr.ph
+  %i.pz = load i16, ptr %.0307339, align 8
   %i.qa = and i16 %i.pz, 511
   %i.qb = icmp eq i16 %i.qa, 255
-  %31 = icmp ne ptr %.296.ph, null
-  %or.cond = and i1 %i.qb, %31
-  br i1 %or.cond, label %bb.bf, label %.loopexit
+  br i1 %i.qb, label %bb.bf, label %.loopexit
 
 bb.bf:                                            ; preds = %.thread323
-  %i.qc = getelementptr inbounds nuw i8, ptr %.0307.lcssa.ph, i64 8 ; 2 uses
+  %i.qc = getelementptr inbounds nuw i8, ptr %.0307339, i64 8 ; 2 uses
   %i.qd = load ptr, ptr %i.qc, align 8, !tbaa !1767 ; 2 uses
   %i.qe = ptrtoint ptr %i.qd to i64               ; 2 uses
   %i.qf = and i64 %i.qe, 1
@@ -331,7 +327,7 @@ bb.bf:                                            ; preds = %.thread323
 bb.bg:                                            ; preds = %bb.bf
   %.not177 = icmp eq ptr %i.qd, null              ; 2 uses
   %i.qh = select i1 %.not177, ptr null, ptr %i.qc
-  %i.qi = getelementptr inbounds nuw i8, ptr %.0307.lcssa.ph, i64 16
+  %i.qi = getelementptr inbounds nuw i8, ptr %.0307339, i64 16
   %i.qj = select i1 %.not177, ptr null, ptr %i.qi
   br label %_ZNK5clang8DeclStmt5declsEv.exit
 
@@ -355,7 +351,7 @@ _ZNK5clang8DeclStmt5declsEv.exit:                 ; preds = %bb.bg, %bb.bh
   %i.qr = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.qs = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.qt = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.qu = getelementptr inbounds nuw i8, ptr %.296.ph, i64 4
+  %i.qu = getelementptr inbounds nuw i8, ptr %i.ol, i64 4
   br label %bb.bi
 
 bb.bi:                                            ; preds = %.lr.ph366, %.thread332
@@ -397,7 +393,7 @@ bb.bk:                                            ; preds = %bb.bl
 bb.bl:                                            ; preds = %.lr.ph469, %bb.bk
   %.sroa.011.0.idx467 = phi i64 [ %.add, %.lr.ph469 ], [ %.sroa.011.0.add, %bb.bk ]
   %.sroa.011.0.add = add nsw i64 %.sroa.011.0.idx467, -8 ; 3 uses
-  %.ptr = getelementptr inbounds i8, ptr %.296.ph, i64 %.sroa.011.0.add
+  %.ptr = getelementptr inbounds i8, ptr %i.ol, i64 %.sroa.011.0.add
   %i.rf = load ptr, ptr %.ptr, align 8, !tbaa !1449 ; 2 uses
   %i.rg = call noundef zeroext i1 @_ZN5clang30DynamicRecursiveASTVisitorBaseILb0EE12TraverseStmtEPNS_4StmtE(ptr noundef nonnull align 8 dereferenceable(12) %4, ptr noundef %i.rf) #20
   br i1 %i.rg, label %bb.bk, label %._crit_edge470
@@ -412,12 +408,13 @@ bb.bl:                                            ; preds = %.lr.ph469, %bb.bk
   %.not109 = icmp eq ptr %i.rh, %.02
   br i1 %.not109, label %.loopexit, label %bb.bi
 
-.loopexit:                                        ; preds = %.thread332, %._crit_edge470, %_ZNK5clang8DeclStmt5declsEv.exit, %.thread323
-  %.3100 = phi ptr [ null, %.thread323 ], [ null, %_ZNK5clang8DeclStmt5declsEv.exit ], [ %spec.select182, %._crit_edge470 ], [ null, %.thread332 ] ; 2 uses
+.loopexit:                                        ; preds = %bb.ba, %.split322, %.split321, %.split320, %.split319, %.split, %_ZNK5clang6IfStmt7getElseEv.exit, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit, %.thread327, %.thread332, %._crit_edge470, %_ZNK5clang8DeclStmt5declsEv.exit, %.thread323
+  %.0307.lcssa.ph467 = phi ptr [ %.0307339, %.thread323 ], [ %.0307339, %_ZNK5clang8DeclStmt5declsEv.exit ], [ %.0307339, %.thread332 ], [ %.0307339, %._crit_edge470 ], [ %.0307339, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit ], [ %.0307339, %_ZNK5clang6IfStmt7getElseEv.exit ], [ %.0307339, %.split ], [ %.0307339, %.split319 ], [ %.0307339, %.split320 ], [ %.0307339, %.split321 ], [ %.0307339, %.split322 ], [ %.0307339, %bb.ba ], [ %i.ol, %.thread327 ] ; 2 uses
+  %.3100 = phi ptr [ null, %.thread323 ], [ null, %_ZNK5clang8DeclStmt5declsEv.exit ], [ null, %.thread332 ], [ %spec.select182, %._crit_edge470 ], [ null, %.thread327 ], [ null, %_ZN12_GLOBAL__N_119isBodyLikeChildStmtEPKN5clang4StmtES3_.exit ], [ null, %_ZNK5clang6IfStmt7getElseEv.exit ], [ null, %.split ], [ null, %.split319 ], [ null, %.split320 ], [ null, %.split321 ], [ null, %.split322 ], [ null, %bb.ba ] ; 2 uses
   %i.ri = load ptr, ptr %i.f, align 8, !tbaa !1450, !nonnull !721, !align !722
   %i.rj = getelementptr inbounds nuw i8, ptr %i.ri, i64 256
   %i.rk = load ptr, ptr %i.rj, align 8, !tbaa !1159, !nonnull !721, !align !722 ; 11 uses
-  %i.rl = call i32 @_ZNK5clang4Stmt11getBeginLocEv(ptr noundef nonnull align 8 dereferenceable(8) %.0307.lcssa.ph) #23 ; 3 uses
+  %i.rl = call i32 @_ZNK5clang4Stmt11getBeginLocEv(ptr noundef nonnull align 8 dereferenceable(8) %.0307.lcssa.ph467) #23 ; 3 uses
   %i.rm = icmp sgt i32 %i.rl, -1
   br i1 %i.rm, label %_ZNK5clang13SourceManager15getExpansionLocENS_14SourceLocationE.exit, label %bb.bm
 
@@ -428,7 +425,7 @@ bb.bm:                                            ; preds = %.loopexit
 _ZNK5clang13SourceManager15getExpansionLocENS_14SourceLocationE.exit: ; preds = %bb.bm, %.loopexit
   %.sroa.01.0 = phi i32 [ %i.rn, %bb.bm ], [ %i.rl, %.loopexit ] ; 3 uses
   %.not110 = icmp eq ptr %.3100, null
-  %i.ro = select i1 %.not110, ptr %.0307.lcssa.ph, ptr %.3100
+  %i.ro = select i1 %.not110, ptr %.0307.lcssa.ph467, ptr %.3100
   %i.rp = call i32 @_ZNK5clang4Stmt9getEndLocEv(ptr noundef nonnull align 8 dereferenceable(8) %i.ro) #23
   %i.rq = call { i64, i8 } @_ZNK5clang13SourceManager17getExpansionRangeENS_14SourceLocationE(ptr noundef nonnull align 8 dereferenceable(776) %i.rk, i32 %i.rp) #20
   %.fca.0.extract = extractvalue { i64, i8 } %i.rq, 0

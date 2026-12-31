@@ -205,20 +205,16 @@ _ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14
   br i1 %.not451459, label %_ZNK5clang22OMPExecutableDirective16hasClausesOfKindINS_11OMPIfClauseEEEbv.exit.thread433, label %.lr.ph462
 
 .lr.ph462:                                        ; preds = %_ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14iterator_rangeINS0_24specific_clause_iteratorIT_EEEEv.exit, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit
-  %.0132461 = phi ptr [ %spec.select160, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ], [ null, %_ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14iterator_rangeINS0_24specific_clause_iteratorIT_EEEEv.exit ]
   %.sroa.0386.0460 = phi ptr [ %.sroa.0386.2, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ], [ %.sroa.03.1.i.i321.ph, %_ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14iterator_rangeINS0_24specific_clause_iteratorIT_EEEEv.exit ] ; 2 uses
-  %i.vu = load ptr, ptr %.sroa.0386.0460, align 8, !tbaa !1666 ; 4 uses
+  %i.vu = load ptr, ptr %.sroa.0386.0460, align 8, !tbaa !1666 ; 3 uses
   %i.vv = getelementptr inbounds nuw i8, ptr %i.vu, i64 44
-  %i.vw = load i32, ptr %i.vv, align 4, !tbaa !1880 ; 2 uses
-  %24 = icmp eq i32 %i.vw, 105
-  br i1 %24, label %.thread441, label %25
+  %i.vw = load i32, ptr %i.vv, align 4, !tbaa !1880
+  switch i32 %i.vw, label %bb.bm [
+    i32 105, label %.thread441
+    i32 46, label %._crit_edge
+  ]
 
-25:                                               ; preds = %.lr.ph462
-  %.not452 = icmp eq i32 %i.vw, 46                ; 2 uses
-  %spec.select160 = select i1 %.not452, ptr %i.vu, ptr %.0132461 ; 2 uses
-  br i1 %.not452, label %._crit_edge, label %bb.bm
-
-bb.bm:                                            ; preds = %25
+bb.bm:                                            ; preds = %.lr.ph462
   %i.vx = getelementptr inbounds nuw i8, ptr %.sroa.0386.0460, i64 8 ; 3 uses
   %.not1 = icmp eq ptr %i.vx, %i.vi
   br i1 %.not1, label %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit, label %.lr.ph
@@ -241,8 +237,8 @@ _ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEpp
   %.not451 = icmp eq ptr %.sroa.0386.2, %i.vo
   br i1 %.not451, label %._crit_edge, label %.lr.ph462
 
-._crit_edge:                                      ; preds = %25, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit
-  %.2134 = phi ptr [ %i.vu, %25 ], [ %spec.select160, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ] ; 2 uses
+._crit_edge:                                      ; preds = %.lr.ph462, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit
+  %.2134 = phi ptr [ null, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ], [ %i.vu, %.lr.ph462 ] ; 2 uses
   %.not149 = icmp eq ptr %.2134, null
   br i1 %.not149, label %_ZNK5clang22OMPExecutableDirective16hasClausesOfKindINS_11OMPIfClauseEEEbv.exit.thread433, label %.thread441
 
@@ -645,20 +641,16 @@ _ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14
   br i1 %.not191198, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14iterator_rangeINS0_24specific_clause_iteratorIT_EEEEv.exit, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit
-  %.086200 = phi ptr [ %spec.select107, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ], [ null, %_ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14iterator_rangeINS0_24specific_clause_iteratorIT_EEEEv.exit ]
   %.sroa.0167.0199 = phi ptr [ %.sroa.0167.2, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ], [ %.sroa.03.1.i.i, %_ZNK5clang22OMPExecutableDirective16getClausesOfKindINS_11OMPIfClauseEEEN4llvm14iterator_rangeINS0_24specific_clause_iteratorIT_EEEEv.exit ] ; 2 uses
-  %i.as = load ptr, ptr %.sroa.0167.0199, align 8, !tbaa !1666 ; 4 uses
+  %i.as = load ptr, ptr %.sroa.0167.0199, align 8, !tbaa !1666 ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 44
-  %i.au = load i32, ptr %i.at, align 4, !tbaa !1880 ; 2 uses
-  %12 = icmp eq i32 %i.au, 105
-  br i1 %12, label %.thread182, label %13
+  %i.au = load i32, ptr %i.at, align 4, !tbaa !1880
+  switch i32 %i.au, label %bb.h [
+    i32 105, label %.thread182
+    i32 46, label %._crit_edge
+  ]
 
-13:                                               ; preds = %.lr.ph
-  %.not192 = icmp eq i32 %i.au, 46                ; 2 uses
-  %spec.select107 = select i1 %.not192, ptr %i.as, ptr %.086200 ; 2 uses
-  br i1 %.not192, label %._crit_edge, label %bb.h
-
-bb.h:                                             ; preds = %13
+bb.h:                                             ; preds = %.lr.ph
   %i.av = getelementptr inbounds nuw i8, ptr %.sroa.0167.0199, i64 8 ; 3 uses
   %.not1.i = icmp eq ptr %i.av, %i.aq
   br i1 %.not1.i, label %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit, label %.lr.ph.i
@@ -681,8 +673,8 @@ _ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEpp
   %.not191 = icmp eq ptr %.sroa.0167.2, %i.ar
   br i1 %.not191, label %._crit_edge, label %.lr.ph
 
-._crit_edge:                                      ; preds = %13, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit
-  %.2 = phi ptr [ %i.as, %13 ], [ %spec.select107, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ] ; 2 uses
+._crit_edge:                                      ; preds = %.lr.ph, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit
+  %.2 = phi ptr [ null, %_ZN5clang22OMPExecutableDirective24specific_clause_iteratorINS_11OMPIfClauseEEppEv.exit ], [ %i.as, %.lr.ph ] ; 2 uses
   %.not96 = icmp eq ptr %.2, null
   br i1 %.not96, label %._crit_edge.thread, label %.thread182
 

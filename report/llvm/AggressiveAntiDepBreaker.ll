@@ -204,7 +204,6 @@ bb.w:                                             ; preds = %_ZN4llvm22Aggressiv
   br label %bb.x
 
 bb.x:                                             ; preds = %_ZN4llvm22AggressiveAntiDepState6IsLiveENS_10MCRegisterE.exit129.thread, %.lr.ph338
-  %.0102337 = phi i1 [ false, %.lr.ph338 ], [ %spec.select, %_ZN4llvm22AggressiveAntiDepState6IsLiveENS_10MCRegisterE.exit129.thread ]
   %.sroa.0204.0336 = phi ptr [ %i.hf, %.lr.ph338 ], [ %i.ic, %_ZN4llvm22AggressiveAntiDepState6IsLiveENS_10MCRegisterE.exit129.thread ] ; 2 uses
   %i.ho = load i16, ptr %.sroa.0204.0336, align 2, !tbaa !247
   %i.hp = zext i16 %i.ho to i64                   ; 3 uses
@@ -228,14 +227,13 @@ _ZN4llvm22AggressiveAntiDepState6IsLiveENS_10MCRegisterE.exit129.thread: ; preds
   %i.ia = getelementptr inbounds nuw [4 x i8], ptr %i.hz, i64 %i.hp
   %i.ib = load i32, ptr %i.ia, align 4, !tbaa !55
   %.not305 = icmp ugt i32 %i.hy, %i.ib            ; 2 uses
-  %spec.select = select i1 %.not305, i1 true, i1 %.0102337 ; 2 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %.sroa.0204.0336, i64 2 ; 2 uses
   %.not304 = icmp eq ptr %i.ic, %spec.select.i
   %or.cond355 = select i1 %.not305, i1 true, i1 %.not304
   br i1 %or.cond355, label %._crit_edge, label %bb.x, !llvm.loop !458
 
 ._crit_edge:                                      ; preds = %_ZN4llvm22AggressiveAntiDepState6IsLiveENS_10MCRegisterE.exit129.thread
-  br i1 %spec.select, label %.thread290.sink.split, label %.critedge354
+  br i1 %.not305, label %.thread290.sink.split, label %.critedge354
 
 .critedge354:                                     ; preds = %bb.w, %._crit_edge
   %.044.i = load ptr, ptr %i.p, align 8, !tbaa !68 ; 4 uses

@@ -205,15 +205,11 @@ bb.b:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader, %bb.b
   %.02536 = phi i64 [ %i.g, %bb.b ], [ 0, %.preheader ] ; 2 uses
-  %.02635 = phi ptr [ %.1, %bb.b ], [ undef, %.preheader ]
   %i.i = getelementptr [8 x i8], ptr %i.d, i64 %.02536
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !48
   %i.k = tail call fastcc i32 @tailmatch(ptr noundef %0, i64 noundef %1, ptr noundef %i.j, i64 noundef %4, i64 noundef %5, i32 noundef %6) ; 2 uses
-  %7 = icmp sgt i32 %i.k, -1
-  %.not30 = icmp eq i32 %i.k, 0                   ; 2 uses
-  %.026._Py_TrueStruct = select i1 %.not30, ptr %.02635, ptr @_Py_TrueStruct
-  %.1 = select i1 %7, ptr %.026._Py_TrueStruct, ptr null ; 2 uses
-  br i1 %.not30, label %bb.b, label %.loopexit
+  %.not30 = icmp eq i32 %i.k, 0
+  br i1 %.not30, label %bb.b, label %.loopexit.loopexit.split.loop.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.l = tail call fastcc i32 @tailmatch(ptr noundef %0, i64 noundef %1, ptr noundef %3, i64 noundef %4, i64 noundef %5, i32 noundef %6) ; 2 uses
@@ -239,8 +235,13 @@ bb.f:                                             ; preds = %bb.c
   %i.u = tail call ptr @PyBool_FromLong(i64 noundef %i.t) #14
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.b, %.lr.ph, %.preheader, %bb.f, %bb.e, %bb.d
-  %.4 = phi ptr [ null, %bb.e ], [ null, %bb.d ], [ %i.u, %bb.f ], [ @_Py_FalseStruct, %.preheader ], [ @_Py_FalseStruct, %bb.b ], [ %.1, %.lr.ph ]
+.loopexit.loopexit.split.loop.exit:               ; preds = %.lr.ph
+  %7 = icmp sgt i32 %i.k, -1
+  %.1.le = select i1 %7, ptr @_Py_TrueStruct, ptr null
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.b, %.loopexit.loopexit.split.loop.exit, %.preheader, %bb.f, %bb.e, %bb.d
+  %.4 = phi ptr [ null, %bb.e ], [ null, %bb.d ], [ %i.u, %bb.f ], [ @_Py_FalseStruct, %.preheader ], [ %.1.le, %.loopexit.loopexit.split.loop.exit ], [ @_Py_FalseStruct, %bb.b ]
   ret ptr %.4
 }
 

@@ -204,13 +204,13 @@ bb.bm:                                            ; preds = %bb.be
   %.not78 = icmp ult ptr %0, %i.im
   br i1 %.not78, label %.thread, label %bb.bf
 
-.thread.thread:                                   ; preds = %bb.bh, %bb.bk, %bb.bf, %bb.bj, %bb.be
+.thread.thread:                                   ; preds = %bb.bk, %bb.bh, %bb.bf, %bb.be, %bb.bj
   %i.in = load ptr, ptr %i.bt, align 8, !tbaa !53
   call void (i32, ptr, i32, ptr, ...) @_ZN4absl12lts_2026052616raw_log_internal6RawLogENS0_11LogSeverityEPKciS4_z(i32 noundef 1, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str, i64 38), i32 noundef 1521, ptr noundef nonnull @.str.9, ptr noundef %i.in, ptr noundef %0, i64 noundef %i.gw)
   br label %bb.bn
 
 .thread:                                          ; preds = %bb.bk, %bb.bm, %bb.bg, %bb.bi
-  %.247 = phi ptr [ %i.hd, %bb.bm ], [ %i.hf, %bb.bg ], [ %i.ho, %bb.bi ], [ %i.hx, %bb.bk ] ; 2 uses
+  %.247 = phi ptr [ %i.hd, %bb.bm ], [ %i.ho, %bb.bi ], [ %i.hf, %bb.bg ], [ %i.hx, %bb.bk ] ; 2 uses
   %i.io = getelementptr inbounds nuw i8, ptr %.247, i64 16
   %i.ip = load i64, ptr %i.io, align 8, !tbaa !87
   %i.iq = getelementptr inbounds nuw i8, ptr %.247, i64 8

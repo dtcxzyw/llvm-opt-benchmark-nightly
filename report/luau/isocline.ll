@@ -205,7 +205,7 @@ tty_init_raw.exit.thread18:                       ; preds = %bb.m, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #28
   %i.bl = call ptr @setlocale(i32 noundef 6, ptr noundef nonnull @.str.3) #28 ; 9 uses
   %i.bm = icmp eq ptr %i.bl, null
-  br i1 %i.bm, label %tty_init_utf8.exit, label %bb.n
+  br i1 %i.bm, label %ic_icontains.exit, label %bb.n
 
 bb.n:                                             ; preds = %tty_init_raw.exit.thread18
   %i.bn = load i8, ptr %i.bl, align 1, !tbaa !48
@@ -213,29 +213,22 @@ bb.n:                                             ; preds = %tty_init_raw.exit.t
   %.not26.i.not = icmp eq i8 %.fr.i, 0
   br i1 %.not26.i.not, label %ic_strlen.exit.i.thread, label %.lr.ph.preheader.i
 
-ic_strnicmp.exit.i.thread:                        ; preds = %bb.o, %bb.p, %bb.q, %bb.r, %.lr.ph.preheader.i, %.lr.ph.i.1, %.lr.ph.i.2, %.lr.ph.i.3, %.lr.ph.i.4
-  %18 = add nuw nsw i64 %.01528.i, 1              ; 2 uses
-  %19 = getelementptr inbounds nuw i8, ptr %i.bl, i64 %18
-  %20 = load i8, ptr %19, align 1, !tbaa !48      ; 2 uses
-  %.not.not.i = icmp eq i8 %20, 0
-  br i1 %.not.not.i, label %.lr.ph.preheader, label %.lr.ph.preheader.i, !llvm.loop !319
-
-.lr.ph.preheader.i:                               ; preds = %bb.n, %ic_strnicmp.exit.i.thread
-  %i.bo = phi i8 [ %20, %ic_strnicmp.exit.i.thread ], [ %.fr.i, %bb.n ] ; 3 uses
-  %.01528.i = phi i64 [ %18, %ic_strnicmp.exit.i.thread ], [ 0, %bb.n ] ; 2 uses
+.lr.ph.preheader.i:                               ; preds = %bb.n, %ic_strnicmp.exit.thread
+  %i.bo = phi i8 [ %i.cp, %ic_strnicmp.exit.thread ], [ %.fr.i, %bb.n ] ; 3 uses
+  %.01528.i = phi i64 [ %i.cn, %ic_strnicmp.exit.thread ], [ 0, %bb.n ] ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bl, i64 %.01528.i ; 4 uses
   %i.bq = add i8 %i.bo, -65
   %or.cond.i.i = icmp ult i8 %i.bq, 26
   %i.br = add nuw nsw i8 %i.bo, 32
   %i.bs = select i1 %or.cond.i.i, i8 %i.br, i8 %i.bo
   %cond.i = icmp eq i8 %i.bs, 117
-  br i1 %cond.i, label %bb.o, label %ic_strnicmp.exit.i.thread
+  br i1 %cond.i, label %bb.o, label %ic_strnicmp.exit.thread
 
 bb.o:                                             ; preds = %.lr.ph.preheader.i
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bp, i64 1
   %i.bu = load i8, ptr %i.bt, align 1, !tbaa !48  ; 4 uses
   %.not313 = icmp eq i8 %i.bu, 0
-  br i1 %.not313, label %ic_strnicmp.exit.i.thread, label %.lr.ph.i.1
+  br i1 %.not313, label %ic_strnicmp.exit.thread, label %.lr.ph.i.1
 
 .lr.ph.i.1:                                       ; preds = %bb.o
   %i.bv = add i8 %i.bu, -65
@@ -243,13 +236,13 @@ bb.o:                                             ; preds = %.lr.ph.preheader.i
   %i.bw = add nuw nsw i8 %i.bu, 32
   %i.bx = select i1 %or.cond.i.i.1, i8 %i.bw, i8 %i.bu
   %cond.i.1 = icmp eq i8 %i.bx, 116
-  br i1 %cond.i.1, label %bb.p, label %ic_strnicmp.exit.i.thread
+  br i1 %cond.i.1, label %bb.p, label %ic_strnicmp.exit.thread
 
 bb.p:                                             ; preds = %.lr.ph.i.1
   %i.by = getelementptr inbounds nuw i8, ptr %i.bp, i64 2
   %i.bz = load i8, ptr %i.by, align 1, !tbaa !48  ; 4 uses
   %.not314 = icmp eq i8 %i.bz, 0
-  br i1 %.not314, label %ic_strnicmp.exit.i.thread, label %.lr.ph.i.2
+  br i1 %.not314, label %ic_strnicmp.exit.thread, label %.lr.ph.i.2
 
 .lr.ph.i.2:                                       ; preds = %bb.p
   %i.ca = add i8 %i.bz, -65
@@ -257,13 +250,13 @@ bb.p:                                             ; preds = %.lr.ph.i.1
   %i.cb = add nuw nsw i8 %i.bz, 32
   %i.cc = select i1 %or.cond.i.i.2, i8 %i.cb, i8 %i.bz
   %cond.i.2 = icmp eq i8 %i.cc, 102
-  br i1 %cond.i.2, label %bb.q, label %ic_strnicmp.exit.i.thread
+  br i1 %cond.i.2, label %bb.q, label %ic_strnicmp.exit.thread
 
 bb.q:                                             ; preds = %.lr.ph.i.2
   %i.cd = getelementptr inbounds nuw i8, ptr %i.bp, i64 3
   %i.ce = load i8, ptr %i.cd, align 1, !tbaa !48  ; 4 uses
   %.not315 = icmp eq i8 %i.ce, 0
-  br i1 %.not315, label %ic_strnicmp.exit.i.thread, label %.lr.ph.i.3
+  br i1 %.not315, label %ic_strnicmp.exit.thread, label %.lr.ph.i.3
 
 .lr.ph.i.3:                                       ; preds = %bb.q
   %i.cf = add i8 %i.ce, -65
@@ -271,13 +264,13 @@ bb.q:                                             ; preds = %.lr.ph.i.2
   %i.cg = add nuw nsw i8 %i.ce, 32
   %i.ch = select i1 %or.cond.i.i.3, i8 %i.cg, i8 %i.ce
   %cond.i.3 = icmp eq i8 %i.ch, 45
-  br i1 %cond.i.3, label %bb.r, label %ic_strnicmp.exit.i.thread
+  br i1 %cond.i.3, label %bb.r, label %ic_strnicmp.exit.thread
 
 bb.r:                                             ; preds = %.lr.ph.i.3
   %i.ci = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
   %i.cj = load i8, ptr %i.ci, align 1, !tbaa !48  ; 4 uses
   %.not316 = icmp eq i8 %i.cj, 0
-  br i1 %.not316, label %ic_strnicmp.exit.i.thread, label %.lr.ph.i.4
+  br i1 %.not316, label %ic_strnicmp.exit.thread, label %.lr.ph.i.4
 
 .lr.ph.i.4:                                       ; preds = %bb.r
   %i.ck = add i8 %i.cj, -65
@@ -285,31 +278,31 @@ bb.r:                                             ; preds = %.lr.ph.i.3
   %i.cl = add nuw nsw i8 %i.cj, 32
   %i.cm = select i1 %or.cond.i.i.4, i8 %i.cl, i8 %i.cj
   %cond.i.4 = icmp eq i8 %i.cm, 56
-  br i1 %cond.i.4, label %tty_init_utf8.exit, label %ic_strnicmp.exit.i.thread
+  br i1 %cond.i.4, label %tty_init_utf8.exit, label %ic_strnicmp.exit.thread
 
-ic_strnicmp.exit.thread:                          ; preds = %bb.s, %bb.t, %bb.u, %.lr.ph.preheader, %.lr.ph14.1, %.lr.ph14.2, %.lr.ph14.3
-  %i.cn = add nuw nsw i64 %.01528, 1              ; 2 uses
+ic_strnicmp.exit.thread:                          ; preds = %bb.o, %bb.p, %bb.q, %bb.r, %.lr.ph.preheader.i, %.lr.ph.i.1, %.lr.ph.i.2, %.lr.ph.i.3, %.lr.ph.i.4
+  %i.cn = add nuw nsw i64 %.01528.i, 1            ; 2 uses
   %i.co = getelementptr inbounds nuw i8, ptr %i.bl, i64 %i.cn
   %i.cp = load i8, ptr %i.co, align 1, !tbaa !48  ; 2 uses
   %.not.not.a = icmp eq i8 %i.cp, 0
-  br i1 %.not.not.a, label %ic_strlen.exit.i, label %.lr.ph.preheader, !llvm.loop !319
+  br i1 %.not.not.a, label %.lr.ph.preheader, label %.lr.ph.preheader.i, !llvm.loop !319
 
-.lr.ph.preheader:                                 ; preds = %ic_strnicmp.exit.i.thread, %ic_strnicmp.exit.thread
-  %i.cq = phi i8 [ %i.cp, %ic_strnicmp.exit.thread ], [ %.fr.i, %ic_strnicmp.exit.i.thread ] ; 3 uses
-  %.01528 = phi i64 [ %i.cn, %ic_strnicmp.exit.thread ], [ 0, %ic_strnicmp.exit.i.thread ] ; 2 uses
+.lr.ph.preheader:                                 ; preds = %ic_strnicmp.exit.thread, %ic_strnicmp.exit.thread23
+  %i.cq = phi i8 [ %20, %ic_strnicmp.exit.thread23 ], [ %.fr.i, %ic_strnicmp.exit.thread ] ; 3 uses
+  %.01528 = phi i64 [ %18, %ic_strnicmp.exit.thread23 ], [ 0, %ic_strnicmp.exit.thread ] ; 2 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.bl, i64 %.01528 ; 3 uses
   %i.cs = add i8 %i.cq, -65
   %or.cond.i = icmp ult i8 %i.cs, 26
   %i.ct = add nuw nsw i8 %i.cq, 32
   %i.cu = select i1 %or.cond.i, i8 %i.ct, i8 %i.cq
   %cond = icmp eq i8 %i.cu, 117
-  br i1 %cond, label %bb.s, label %ic_strnicmp.exit.thread
+  br i1 %cond, label %bb.s, label %ic_strnicmp.exit.thread23
 
 bb.s:                                             ; preds = %.lr.ph.preheader
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cr, i64 1
   %i.cw = load i8, ptr %i.cv, align 1, !tbaa !48  ; 4 uses
   %.not332 = icmp eq i8 %i.cw, 0
-  br i1 %.not332, label %ic_strnicmp.exit.thread, label %.lr.ph14.1
+  br i1 %.not332, label %ic_strnicmp.exit.thread23, label %.lr.ph14.1
 
 .lr.ph14.1:                                       ; preds = %bb.s
   %i.cx = add i8 %i.cw, -65
@@ -317,13 +310,13 @@ bb.s:                                             ; preds = %.lr.ph.preheader
   %i.cy = add nuw nsw i8 %i.cw, 32
   %i.cz = select i1 %or.cond.i.1, i8 %i.cy, i8 %i.cw
   %cond.1 = icmp eq i8 %i.cz, 116
-  br i1 %cond.1, label %bb.t, label %ic_strnicmp.exit.thread
+  br i1 %cond.1, label %bb.t, label %ic_strnicmp.exit.thread23
 
 bb.t:                                             ; preds = %.lr.ph14.1
   %i.da = getelementptr inbounds nuw i8, ptr %i.cr, i64 2
   %i.db = load i8, ptr %i.da, align 1, !tbaa !48  ; 4 uses
   %.not333 = icmp eq i8 %i.db, 0
-  br i1 %.not333, label %ic_strnicmp.exit.thread, label %.lr.ph14.2
+  br i1 %.not333, label %ic_strnicmp.exit.thread23, label %.lr.ph14.2
 
 .lr.ph14.2:                                       ; preds = %bb.t
   %i.dc = add i8 %i.db, -65
@@ -331,13 +324,13 @@ bb.t:                                             ; preds = %.lr.ph14.1
   %i.dd = add nuw nsw i8 %i.db, 32
   %i.de = select i1 %or.cond.i.2, i8 %i.dd, i8 %i.db
   %cond.2 = icmp eq i8 %i.de, 102
-  br i1 %cond.2, label %bb.u, label %ic_strnicmp.exit.thread
+  br i1 %cond.2, label %bb.u, label %ic_strnicmp.exit.thread23
 
 bb.u:                                             ; preds = %.lr.ph14.2
   %i.df = getelementptr inbounds nuw i8, ptr %i.cr, i64 3
   %i.dg = load i8, ptr %i.df, align 1, !tbaa !48  ; 4 uses
   %.not334 = icmp eq i8 %i.dg, 0
-  br i1 %.not334, label %ic_strnicmp.exit.thread, label %.lr.ph14.3
+  br i1 %.not334, label %ic_strnicmp.exit.thread23, label %.lr.ph14.3
 
 .lr.ph14.3:                                       ; preds = %bb.u
   %i.dh = add i8 %i.dg, -65
@@ -345,17 +338,24 @@ bb.u:                                             ; preds = %.lr.ph14.2
   %i.di = add nuw nsw i8 %i.dg, 32
   %i.dj = select i1 %or.cond.i.3, i8 %i.di, i8 %i.dg
   %cond.3 = icmp eq i8 %i.dj, 56
-  br i1 %cond.3, label %tty_init_utf8.exit, label %ic_strnicmp.exit.thread
+  br i1 %cond.3, label %tty_init_utf8.exit, label %ic_strnicmp.exit.thread23
 
-ic_strlen.exit.i:                                 ; preds = %ic_strnicmp.exit.thread
+ic_strnicmp.exit.thread23:                        ; preds = %bb.s, %bb.t, %bb.u, %.lr.ph.preheader, %.lr.ph14.1, %.lr.ph14.2, %.lr.ph14.3
+  %18 = add nuw nsw i64 %.01528, 1                ; 2 uses
+  %19 = getelementptr inbounds nuw i8, ptr %i.bl, i64 %18
+  %20 = load i8, ptr %19, align 1, !tbaa !48      ; 2 uses
+  %.not.not = icmp eq i8 %20, 0
+  br i1 %.not.not, label %ic_strlen.exit.i, label %.lr.ph.preheader, !llvm.loop !319
+
+ic_strlen.exit.i:                                 ; preds = %ic_strnicmp.exit.thread23
   %i.dk = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.bl) #29
   %.not15 = icmp eq i64 %i.dk, 1
-  br i1 %.not15, label %.lr.ph.i.i, label %tty_init_utf8.exit
+  br i1 %.not15, label %.lr.ph.i.i, label %ic_icontains.exit
 
 ic_strlen.exit.i.thread:                          ; preds = %bb.n
   %i.dl = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.bl) #29
   %.not1519 = icmp eq i64 %i.dl, 1
-  br i1 %.not1519, label %ic_icontains.exit, label %tty_init_utf8.exit
+  br i1 %.not1519, label %tty_init_utf8.exit, label %ic_icontains.exit
 
 .lr.ph.i.i:                                       ; preds = %ic_strlen.exit.i
   %i.dm = add i8 %.fr.i, -65
@@ -365,12 +365,12 @@ ic_strlen.exit.i.thread:                          ; preds = %bb.n
   %cond.i.i = icmp eq i8 %i.do, 99
   br i1 %cond.i.i, label %tty_init_utf8.exit, label %ic_icontains.exit
 
-ic_icontains.exit:                                ; preds = %ic_strlen.exit.i.thread, %.lr.ph.i.i
+ic_icontains.exit:                                ; preds = %ic_strlen.exit.i.thread, %.lr.ph.i.i, %ic_strlen.exit.i, %tty_init_raw.exit.thread18
   br label %tty_init_utf8.exit
 
-tty_init_utf8.exit:                               ; preds = %.lr.ph.i.4, %.lr.ph14.3, %ic_strlen.exit.i.thread, %ic_icontains.exit, %.lr.ph.i.i, %ic_strlen.exit.i, %tty_init_raw.exit.thread18
-  %.sink = phi i8 [ 1, %.lr.ph.i.i ], [ 0, %tty_init_raw.exit.thread18 ], [ 0, %ic_icontains.exit ], [ 0, %ic_strlen.exit.i ], [ 1, %.lr.ph14.3 ], [ 0, %ic_strlen.exit.i.thread ], [ 1, %.lr.ph.i.4 ]
-  %21 = phi ptr [ @.str.19, %.lr.ph.i.i ], [ @.str.22, %tty_init_raw.exit.thread18 ], [ @.str.22, %ic_icontains.exit ], [ @.str.22, %ic_strlen.exit.i ], [ @.str.19, %.lr.ph14.3 ], [ @.str.22, %ic_strlen.exit.i.thread ], [ @.str.19, %.lr.ph.i.4 ]
+tty_init_utf8.exit:                               ; preds = %.lr.ph.i.4, %.lr.ph14.3, %ic_strlen.exit.i.thread, %ic_icontains.exit, %.lr.ph.i.i
+  %.sink = phi i8 [ 1, %.lr.ph.i.i ], [ 0, %ic_icontains.exit ], [ 0, %ic_strlen.exit.i.thread ], [ 1, %.lr.ph14.3 ], [ 1, %.lr.ph.i.4 ]
+  %21 = phi ptr [ @.str.19, %.lr.ph.i.i ], [ @.str.22, %ic_icontains.exit ], [ @.str.22, %ic_strlen.exit.i.thread ], [ @.str.19, %.lr.ph14.3 ], [ @.str.19, %.lr.ph.i.4 ]
   %i.dp = getelementptr inbounds nuw i8, ptr %i.z, i64 5
   store i8 %.sink, ptr %i.dp, align 1, !tbaa !202
   call void (ptr, ...) @debug_msg(ptr noundef nonnull @.str.452, ptr noundef nonnull %21, ptr noundef %i.bl)
@@ -773,23 +773,18 @@ ic_strlen.exit15.i:                               ; preds = %.lr.ph
 .lr.ph.i.i:                                       ; preds = %.preheader.i.i, %bb.d
   %i.ad = phi i8 [ %i.ao, %bb.d ], [ %i.z, %.preheader.i.i ] ; 3 uses
   %.02335.i.i = phi i64 [ %i.am, %bb.d ], [ 0, %.preheader.i.i ] ; 2 uses
-  %.02434.i.i = phi i32 [ %.1.i.i, %bb.d ], [ undef, %.preheader.i.i ]
   %i.ae = add i8 %i.ad, -65
   %or.cond.i.i.i = icmp ult i8 %i.ae, 26
   %i.af = add nuw nsw i8 %i.ad, 32
-  %i.ag = select i1 %or.cond.i.i.i, i8 %i.af, i8 %i.ad ; 3 uses
+  %i.ag = select i1 %or.cond.i.i.i, i8 %i.af, i8 %i.ad
   %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 %.02335.i.i
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !48  ; 3 uses
   %i.aj = add i8 %i.ai, -65
   %or.cond.i30.i.i = icmp ult i8 %i.aj, 26
   %i.ak = add nuw nsw i8 %i.ai, 32
-  %i.al = select i1 %or.cond.i30.i.i, i8 %i.ak, i8 %i.ai ; 3 uses
-  %.not.i.i = icmp slt i8 %i.ag, %i.al
-  %.not31.i.i = icmp sgt i8 %i.ag, %i.al
-  %..024.i.i = select i1 %.not31.i.i, i32 1, i32 %.02434.i.i
-  %.1.i.i = select i1 %.not.i.i, i32 -1, i32 %..024.i.i ; 2 uses
+  %i.al = select i1 %or.cond.i30.i.i, i8 %i.ak, i8 %i.ai
   %cond.i.i = icmp eq i8 %i.ag, %i.al
-  br i1 %cond.i.i, label %bb.d, label %ic_stricmp.exit
+  br i1 %cond.i.i, label %bb.d, label %ic_stricmp.exit.thread
 
 bb.d:                                             ; preds = %.lr.ph.i.i
   %i.am = add nuw nsw i64 %.02335.i.i, 1          ; 4 uses
@@ -808,16 +803,10 @@ bb.d:                                             ; preds = %.lr.ph.i.i
 bb.e:                                             ; preds = %._crit_edge.i.i
   %i.as = getelementptr inbounds nuw i8, ptr %2, i64 %.023.lcssa.i.i
   %i.at = load i8, ptr %i.as, align 1, !tbaa !48
-  %4 = icmp ne i8 %i.at, 0
-  %5 = sext i1 %4 to i32
-  br label %ic_stricmp.exit
+  %.not56 = icmp eq i8 %i.at, 0
+  br i1 %.not56, label %bbcode_tag_push.exit, label %ic_stricmp.exit.thread
 
-ic_stricmp.exit:                                  ; preds = %.lr.ph.i.i, %bb.e
-  %.0.i = phi i32 [ %5, %bb.e ], [ %.1.i.i, %.lr.ph.i.i ]
-  %6 = icmp eq i32 %.0.i, 0
-  br i1 %6, label %bbcode_tag_push.exit, label %ic_stricmp.exit.thread
-
-ic_stricmp.exit.thread:                           ; preds = %ic_strlen.exit15.i, %.lr.ph, %ic_stricmp.exit
+ic_stricmp.exit.thread:                           ; preds = %.lr.ph.i.i, %ic_strlen.exit15.i, %.lr.ph, %bb.e
   %.0 = add nsw i64 %.064, -1                     ; 2 uses
   %i.au = icmp sgt i64 %.0, %1
   br i1 %i.au, label %.lr.ph, label %._crit_edge, !llvm.loop !352
@@ -865,7 +854,7 @@ bbcode_tag_push.exit.thread:                      ; preds = %bb.g, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9)
   br label %.loopexit
 
-bbcode_tag_push.exit:                             ; preds = %._crit_edge.i.i, %ic_stricmp.exit
+bbcode_tag_push.exit:                             ; preds = %._crit_edge.i.i, %bb.e
   tail call void (ptr, ...) @bbcode_invalid(ptr noundef nonnull @.str.220, ptr noundef nonnull %.sroa.0.0.copyload42, ptr noundef nonnull %2)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9)
   %i.bl = load i64, ptr %i.a, align 8, !tbaa !83  ; 2 uses
@@ -1178,11 +1167,11 @@ bb.y:                                             ; preds = %.preheader102.a, %.
   br label %.preheader102.a, !llvm.loop !6
 
 parse_skip_white.exit59:                          ; preds = %.preheader102.a, %bb.p, %.lr.ph.i.preheader, %.lr.ph.i, %parse_skip_white.exit17
-  %i.bc = phi i8 [ %.pr95, %.lr.ph.i.preheader ], [ %.pr95, %parse_skip_white.exit17 ], [ %.pr95, %bb.p ], [ %.pr95, %.lr.ph.i ], [ %i.ba, %.preheader102.a ]
-  %.037 = phi ptr [ %.0.i45, %.lr.ph.i.preheader ], [ %.0.i45, %parse_skip_white.exit17 ], [ %.0.i45, %bb.p ], [ %.0.i45, %.lr.ph.i ], [ %.0.i57, %.preheader102.a ] ; 2 uses
-  %.035 = phi i1 [ false, %.lr.ph.i.preheader ], [ false, %parse_skip_white.exit17 ], [ false, %bb.p ], [ false, %.lr.ph.i ], [ true, %.preheader102.a ] ; 2 uses
-  %.034 = phi ptr [ %.013, %.lr.ph.i.preheader ], [ %.013, %parse_skip_white.exit17 ], [ %.013, %bb.p ], [ %.013, %.lr.ph.i ], [ %.0.i45, %.preheader102.a ] ; 2 uses
-  %.019 = phi ptr [ %.2.i90, %.lr.ph.i.preheader ], [ %.2.i90, %parse_skip_white.exit17 ], [ %.2.i90, %bb.p ], [ %.2.i90, %.lr.ph.i ], [ %.2, %.preheader102.a ] ; 2 uses
+  %i.bc = phi i8 [ %.pr95, %parse_skip_white.exit17 ], [ %.pr95, %.lr.ph.i.preheader ], [ %.pr95, %bb.p ], [ %.pr95, %.lr.ph.i ], [ %i.ba, %.preheader102.a ]
+  %.037 = phi ptr [ %.0.i45, %parse_skip_white.exit17 ], [ %.0.i45, %.lr.ph.i.preheader ], [ %.0.i45, %bb.p ], [ %.0.i45, %.lr.ph.i ], [ %.0.i57, %.preheader102.a ] ; 2 uses
+  %.035 = phi i1 [ false, %parse_skip_white.exit17 ], [ false, %.lr.ph.i.preheader ], [ false, %bb.p ], [ false, %.lr.ph.i ], [ true, %.preheader102.a ] ; 2 uses
+  %.034 = phi ptr [ %.013, %parse_skip_white.exit17 ], [ %.013, %.lr.ph.i.preheader ], [ %.013, %bb.p ], [ %.013, %.lr.ph.i ], [ %.0.i45, %.preheader102.a ] ; 2 uses
+  %.019 = phi ptr [ %.2.i90, %parse_skip_white.exit17 ], [ %.2.i90, %.lr.ph.i.preheader ], [ %.2.i90, %bb.p ], [ %.2.i90, %.lr.ph.i ], [ %.2, %.preheader102.a ] ; 2 uses
   %i.bd = icmp eq i8 %i.bc, 61
   br i1 %i.bd, label %.preheader100.preheader, label %parse_skip_white.exit70
 
@@ -1408,7 +1397,7 @@ parse_tag_value.exit:                             ; preds = %.critedge.i, %.crit
 declare ptr @strncpy(ptr noalias noundef returned writeonly, ptr noalias noundef readonly captures(none), i64 noundef) local_unnamed_addr #14
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define internal fastcc i32 @ic_stricmp(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1) unnamed_addr #7 {
+define internal fastcc range(i32 -1, 2) i32 @ic_stricmp(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1) unnamed_addr #7 {
 bb.a:
   %i.a = icmp eq ptr %0, null                     ; 4 uses
   br i1 %i.a, label %ic_strlen.exit, label %bb.b
@@ -1455,23 +1444,18 @@ bb.e:                                             ; preds = %bb.d
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.f
   %i.m = phi i8 [ %i.x, %bb.f ], [ %i.i, %.preheader.i ] ; 3 uses
   %.02335.i = phi i64 [ %i.v, %bb.f ], [ 0, %.preheader.i ] ; 2 uses
-  %.02434.i = phi i32 [ %.1.i, %bb.f ], [ undef, %.preheader.i ]
   %i.n = add i8 %i.m, -65
   %or.cond.i.i = icmp ult i8 %i.n, 26
   %i.o = add nuw nsw i8 %i.m, 32
-  %i.p = select i1 %or.cond.i.i, i8 %i.o, i8 %i.m ; 3 uses
+  %i.p = select i1 %or.cond.i.i, i8 %i.o, i8 %i.m ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 %.02335.i
   %i.r = load i8, ptr %i.q, align 1, !tbaa !48    ; 3 uses
   %i.s = add i8 %i.r, -65
   %or.cond.i30.i = icmp ult i8 %i.s, 26
   %i.t = add nuw nsw i8 %i.r, 32
-  %i.u = select i1 %or.cond.i30.i, i8 %i.t, i8 %i.r ; 3 uses
-  %.not.i = icmp slt i8 %i.p, %i.u
-  %.not31.i = icmp sgt i8 %i.p, %i.u
-  %..024.i = select i1 %.not31.i, i32 1, i32 %.02434.i
-  %.1.i = select i1 %.not.i, i32 -1, i32 %..024.i ; 2 uses
+  %i.u = select i1 %or.cond.i30.i, i8 %i.t, i8 %i.r ; 2 uses
   %cond.i = icmp eq i8 %i.p, %i.u
-  br i1 %cond.i, label %bb.f, label %ic_strnicmp.exit
+  br i1 %cond.i, label %bb.f, label %.loopexit.loopexit.i
 
 bb.f:                                             ; preds = %.lr.ph.i
   %i.v = add nuw nsw i64 %.02335.i, 1             ; 4 uses
@@ -1494,8 +1478,13 @@ bb.g:                                             ; preds = %._crit_edge.i
   %i.ae = sext i1 %i.ad to i32
   br label %ic_strnicmp.exit
 
-ic_strnicmp.exit:                                 ; preds = %.lr.ph.i, %bb.g, %._crit_edge.i, %bb.e, %bb.d, %ic_strlen.exit15
-  %.0 = phi i32 [ 1, %bb.d ], [ -1, %ic_strlen.exit15 ], [ 0, %._crit_edge.i ], [ %.mux.mux.i, %bb.e ], [ %i.ae, %bb.g ], [ %.1.i, %.lr.ph.i ]
+.loopexit.loopexit.i:                             ; preds = %.lr.ph.i
+  %.not.i = icmp slt i8 %i.p, %i.u
+  %.1.i = select i1 %.not.i, i32 -1, i32 1
+  br label %ic_strnicmp.exit
+
+ic_strnicmp.exit:                                 ; preds = %.loopexit.loopexit.i, %bb.g, %._crit_edge.i, %bb.e, %bb.d, %ic_strlen.exit15
+  %.0 = phi i32 [ 1, %bb.d ], [ -1, %ic_strlen.exit15 ], [ 0, %._crit_edge.i ], [ %.mux.mux.i, %bb.e ], [ %i.ae, %bb.g ], [ %.1.i, %.loopexit.loopexit.i ]
   ret i32 %.0
 }
 
@@ -1898,7 +1887,7 @@ editstate_restore.exit.thread:                    ; preds = %editor_capture.exit
 declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #15
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal i32 @completion_compare(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1) #19 {
+define internal range(i32 -1, 2) i32 @completion_compare(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1) #19 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   %i.b = icmp eq ptr %1, null

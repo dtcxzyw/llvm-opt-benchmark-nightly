@@ -204,21 +204,16 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %.05 = phi i32 [ undef, %bb.a ], [ %.1, %bb.b ]
   %.04 = phi ptr [ %2, %bb.a ], [ %i.h, %bb.b ]   ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %.04, i64 1
-  %i.i = load i8, ptr %.04, align 1, !tbaa !51    ; 3 uses
-  %16 = icmp eq i8 %i.i, 0
-  %17 = icmp slt i8 %i.i, 0
-  %.05. = select i1 %17, i32 0, i32 %.05
-  %.1 = select i1 %16, i32 1, i32 %.05.           ; 2 uses
+  %i.i = load i8, ptr %.04, align 1, !tbaa !51    ; 2 uses
   %.0 = icmp sgt i8 %i.i, 0
   br i1 %.0, label %bb.b, label %has_only_ascii.exit
 
 has_only_ascii.exit:                              ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 %i.f ; 3 uses
-  %.not = icmp eq i32 %.1, 0
-  br i1 %.not, label %bb.c, label %bb.f
+  %.not = icmp eq i8 %i.i, 0
+  br i1 %.not, label %bb.f, label %bb.c
 
 bb.c:                                             ; preds = %has_only_ascii.exit
   %i.k = tail call i32 @is_utf8(ptr noundef %2) #8

@@ -204,30 +204,30 @@ bb.x:                                             ; preds = %.critedge78.thread,
   %i.dx = load ptr, ptr %i.dw, align 8            ; 2 uses
   %i.dy = getelementptr inbounds nuw i8, ptr %.2, i64 16
   %i.dz = load ptr, ptr %i.dy, align 8            ; 2 uses
-  %.not11305 = icmp eq ptr %i.dz, null            ; 2 uses
+  %.not11.peel = icmp ne ptr %i.dz, null          ; 2 uses
+  %spec.select.peel = zext i1 %.not11.peel to i8
   %i.ea = load i32, ptr %.2, align 8
   %i.eb = zext i32 %i.ea to i64
   %i.ec = getelementptr inbounds nuw [16 x i8], ptr %i.dx, i64 %i.eb ; 2 uses
   %i.ed = load i16, ptr %i.ec, align 8
   %i.ee = icmp eq i16 %i.ed, %.060
-  br i1 %i.ee, label %._crit_edge, label %.lr.ph307
+  br i1 %i.ee, label %._crit_edge, label %1
 
-bb.y:                                             ; preds = %.lr.ph307
-  %1 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %2 = load ptr, ptr %1, align 8                  ; 2 uses
-  %.not11 = icmp eq ptr %2, null                  ; 2 uses
-  %i.ef = load i32, ptr %3, align 8
+1:                                                ; preds = %.lr.ph17
+  br i1 %.not11.peel, label %bb.y, label %checkMatch.exit.thread
+
+bb.y:                                             ; preds = %1, %.lr.ph307
+  %.01016 = phi ptr [ %3, %.lr.ph307 ], [ %i.dz, %1 ] ; 2 uses
+  %i.ef = load i32, ptr %.01016, align 8
   %i.eg = zext i32 %i.ef to i64
   %i.eh = getelementptr inbounds nuw [16 x i8], ptr %i.dx, i64 %i.eg ; 2 uses
   %i.ei = load i16, ptr %i.eh, align 8
   %i.ej = icmp eq i16 %i.ei, %.060
-  br i1 %i.ej, label %._crit_edge, label %.lr.ph307, !llvm.loop !24
+  br i1 %i.ej, label %._crit_edge, label %.lr.ph307
 
 ._crit_edge:                                      ; preds = %bb.y, %.lr.ph17
-  %.084.lcssa = phi i8 [ 0, %.lr.ph17 ], [ 1, %bb.y ]
-  %.not11.lcssa = phi i1 [ %.not11305, %.lr.ph17 ], [ %.not11, %bb.y ]
+  %.084.lcssa = phi i8 [ %spec.select.peel, %.lr.ph17 ], [ 1, %bb.y ]
   %.lcssa265 = phi ptr [ %i.ec, %.lr.ph17 ], [ %i.eh, %bb.y ] ; 2 uses
-  %spec.select.le = select i1 %.not11.lcssa, i8 %.084.lcssa, i8 1
   %i.ek = getelementptr inbounds nuw i8, ptr %.lcssa265, i64 2 ; 3 uses
   %i.el = load i16, ptr %i.ek, align 2
   %i.em = zext i16 %i.el to i64
@@ -258,27 +258,28 @@ bb.z:                                             ; preds = %.lr.ph, %bb.z
   %i.fa = load i16, ptr %i.ek, align 2
   %i.fb = zext i16 %i.fa to i64                   ; 2 uses
   %i.fc = icmp samesign ult i64 %indvars.iv.next, %i.fb
-  br i1 %i.fc, label %bb.z, label %checkMatch.exit.thread92, !llvm.loop !25
+  br i1 %i.fc, label %bb.z, label %checkMatch.exit.thread92, !llvm.loop !24
 
 checkMatch.exit.thread92:                         ; preds = %bb.z
   %i.fd = getelementptr inbounds nuw [16 x i8], ptr %i.eo, i64 %i.fb
   br label %checkMatch.exit
 
-.lr.ph307:                                        ; preds = %.lr.ph17, %bb.y
-  %.not11306 = phi i1 [ %.not11, %bb.y ], [ %.not11305, %.lr.ph17 ]
-  %3 = phi ptr [ %2, %bb.y ], [ %i.dz, %.lr.ph17 ] ; 2 uses
-  br i1 %.not11306, label %checkMatch.exit.thread, label %bb.y, !llvm.loop !24
+.lr.ph307:                                        ; preds = %bb.y
+  %2 = getelementptr inbounds nuw i8, ptr %.01016, i64 16
+  %3 = load ptr, ptr %2, align 8                  ; 2 uses
+  %.not11 = icmp eq ptr %3, null
+  br i1 %.not11, label %checkMatch.exit.thread, label %bb.y, !llvm.loop !25
 
 checkMatch.exit:                                  ; preds = %._crit_edge, %checkMatch.exit.thread92
   %.sink257 = phi ptr [ %i.fd, %checkMatch.exit.thread92 ], [ %i.eo, %._crit_edge ]
   %i.fe = getelementptr inbounds nuw i8, ptr %.sink257, i64 8
   store ptr null, ptr %i.fe, align 8
   %i.ff = getelementptr inbounds nuw i8, ptr %i.f, i64 1
-  store i8 %spec.select.le, ptr %i.ff, align 1
+  store i8 %.084.lcssa, ptr %i.ff, align 1
   %i.fg = ptrtoint ptr %i.eo to i64
   br label %bb.aa
 
-checkMatch.exit.thread:                           ; preds = %.lr.ph307
+checkMatch.exit.thread:                           ; preds = %.lr.ph307, %1
   %i.fh = getelementptr inbounds nuw i8, ptr %i.f, i64 1
   store i8 1, ptr %i.fh, align 1
   br label %bb.aa
@@ -331,7 +332,7 @@ bb.a:
   %indvars.iv.next.epil = add nuw nsw i64 %indvars.iv.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.preheader82.lr.ph.us.loopexit, label %.lr.ph109.us.epil, !llvm.loop !28
+  br i1 %epil.iter.cmp.not, label %.preheader82.lr.ph.us.loopexit, label %.lr.ph109.us.epil, !llvm.loop !29
 
 .preheader82.lr.ph.us.loopexit:                   ; preds = %.lr.ph109.us.epil, %.preheader82.lr.ph.us.loopexit.unr-lcssa
   br label %.preheader82.lr.ph.us, !llvm.loop !3
@@ -353,7 +354,7 @@ bb.b:                                             ; preds = %.lr.ph.us
   %i.l = load ptr, ptr %i.k, align 8              ; 3 uses
   store ptr %i.l, ptr %i.bi, align 8
   %.not.us = icmp eq ptr %i.l, null
-  br i1 %.not.us, label %.split111.us, label %.lr.ph.us, !llvm.loop !29
+  br i1 %.not.us, label %.split111.us, label %.lr.ph.us, !llvm.loop !30
 
 .critedge.us:                                     ; preds = %.lr.ph.us
   %i.m = icmp ugt i32 %i.h, %i.i
@@ -756,10 +757,11 @@ attributes #12 = { nounwind willreturn memory(none) }
 !22 = distinct !{!22, !8}
 !23 = distinct !{!23, !8}
 !24 = distinct !{!24, !8}
-!25 = distinct !{!25, !8}
+!25 = distinct !{!25, !8, !28}
 !26 = !{i8 0, i8 2}
 !27 = !{}
-!28 = distinct !{!28, !30}
-!29 = distinct !{!29, !8}
-!30 = !{!"llvm.loop.unroll.disable"}
+!28 = !{!"llvm.loop.peeled.count", i32 1}
+!29 = distinct !{!29, !31}
+!30 = distinct !{!30, !8}
+!31 = !{!"llvm.loop.unroll.disable"}
 end_hunk_1

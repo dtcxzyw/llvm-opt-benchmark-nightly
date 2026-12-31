@@ -204,7 +204,7 @@ _ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_i
   %i.bv = call ptr @_ZN4llvm12MachineInstr15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.079.0124) #19 ; 0 uses
   br label %bb.o, !llvm.loop !1244
 
-.critedge:                                        ; preds = %bb.h, %.lr.ph, %bb.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.loopexit, %_ZN4llvm12MachineInstr8all_defsEv.exit
+.critedge:                                        ; preds = %bb.h, %bb.i, %.lr.ph, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.loopexit, %_ZN4llvm12MachineInstr8all_defsEv.exit
   %.0.copyload.i.i.i50 = load i64, ptr %.sroa.079.0124, align 8
   br label %bb.o
 

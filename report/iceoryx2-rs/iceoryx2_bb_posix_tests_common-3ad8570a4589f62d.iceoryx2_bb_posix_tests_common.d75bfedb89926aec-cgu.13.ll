@@ -204,9 +204,15 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   br label %bb.b
 
-._crit_edge:                                      ; preds = %bb.f, %bb.a
-  %.sroa.3.sroa.3.sroa.0.0.lcssa = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %bb.a ], [ %.sroa.3.sroa.3.sroa.0.0, %bb.f ]
-  %.sroa.018.0.extract.trunc.lcssa = phi i32 [ %.sroa.018.0.extract.trunc31, %bb.a ], [ %.sroa.018.0.extract.trunc, %bb.f ]
+._crit_edge.loopexit:                             ; preds = %bb.f
+  %5 = and i64 %i.u, 4294967295
+  %.not21 = icmp eq i64 %5, 4294967295
+  %.sroa.3.sroa.3.sroa.0.0 = select i1 %.not21, i64 %i.w, i64 %.sroa.4.0.extract.shift
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
+  %.sroa.3.sroa.3.sroa.0.0.lcssa = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %bb.a ], [ %.sroa.3.sroa.3.sroa.0.0, %._crit_edge.loopexit ]
+  %.sroa.018.0.extract.trunc.lcssa = phi i32 [ %.sroa.018.0.extract.trunc31, %bb.a ], [ %.sroa.018.0.extract.trunc, %._crit_edge.loopexit ]
   %.sroa.419.0.extract.trunc = trunc nuw i64 %.sroa.3.sroa.3.sroa.0.0.lcssa to i32
   store i32 %.sroa.018.0.extract.trunc.lcssa, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
@@ -216,7 +222,7 @@ bb.a:
   br label %bb.h
 
 bb.b:                                             ; preds = %.lr.ph, %bb.f
-  %.sroa.3.sroa.3.sroa.0.033 = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %.lr.ph ], [ %.sroa.3.sroa.3.sroa.0.0, %bb.f ]
+  %.sroa.3.sroa.3.sroa.0.033 = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %.lr.ph ], [ %i.w, %bb.f ]
   %i.m = trunc i64 %.sroa.3.sroa.3.sroa.0.033 to i1
   br i1 %i.m, label %bb.d, label %bb.c
 
@@ -262,14 +268,11 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common.exit
   %i.u = tail call i64 @_RNvYNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix9semaphore14NamedSemaphoreNtB4_18SemaphoreInterface8try_waitCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(280) %2) #10 ; 3 uses
   %.sroa.4.0.extract.shift = lshr i64 %i.u, 32    ; 2 uses
-  %5 = and i64 %i.u, 4294967295
-  %.not21 = icmp eq i64 %5, 4294967295
   %i.v = and i64 %.sroa.4.0.extract.shift, 1
-  %i.w = xor i64 %i.v, 1
-  %.sroa.3.sroa.3.sroa.0.0 = select i1 %.not21, i64 %i.w, i64 %.sroa.4.0.extract.shift ; 2 uses
+  %i.w = xor i64 %i.v, 1                          ; 2 uses
   %.sroa.018.0.extract.trunc = trunc i64 %i.u to i32 ; 2 uses
   %.not = icmp eq i32 %.sroa.018.0.extract.trunc, -1
-  br i1 %.not, label %bb.b, label %._crit_edge
+  br i1 %.not, label %bb.b, label %._crit_edge.loopexit
 
 bb.g:                                             ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common.exit
   store i8 0, ptr %0, align 8
@@ -311,9 +314,15 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   br label %bb.b
 
-._crit_edge:                                      ; preds = %bb.f, %bb.a
-  %.sroa.3.sroa.3.sroa.0.0.lcssa = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %bb.a ], [ %.sroa.3.sroa.3.sroa.0.0, %bb.f ]
-  %.sroa.018.0.extract.trunc.lcssa = phi i32 [ %.sroa.018.0.extract.trunc31, %bb.a ], [ %.sroa.018.0.extract.trunc, %bb.f ]
+._crit_edge.loopexit:                             ; preds = %bb.f
+  %5 = and i64 %i.u, 4294967295
+  %.not21 = icmp eq i64 %5, 4294967295
+  %.sroa.3.sroa.3.sroa.0.0 = select i1 %.not21, i64 %i.w, i64 %.sroa.4.0.extract.shift
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
+  %.sroa.3.sroa.3.sroa.0.0.lcssa = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %bb.a ], [ %.sroa.3.sroa.3.sroa.0.0, %._crit_edge.loopexit ]
+  %.sroa.018.0.extract.trunc.lcssa = phi i32 [ %.sroa.018.0.extract.trunc31, %bb.a ], [ %.sroa.018.0.extract.trunc, %._crit_edge.loopexit ]
   %.sroa.419.0.extract.trunc = trunc nuw i64 %.sroa.3.sroa.3.sroa.0.0.lcssa to i32
   store i32 %.sroa.018.0.extract.trunc.lcssa, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
@@ -323,7 +332,7 @@ bb.a:
   br label %bb.h
 
 bb.b:                                             ; preds = %.lr.ph, %bb.f
-  %.sroa.3.sroa.3.sroa.0.033 = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %.lr.ph ], [ %.sroa.3.sroa.3.sroa.0.0, %bb.f ]
+  %.sroa.3.sroa.3.sroa.0.033 = phi i64 [ %.sroa.3.sroa.3.sroa.0.030, %.lr.ph ], [ %i.w, %bb.f ]
   %i.m = trunc i64 %.sroa.3.sroa.3.sroa.0.033 to i1
   br i1 %i.m, label %bb.d, label %bb.c
 
@@ -369,14 +378,11 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common.exit
   %i.u = tail call i64 @_RNvYNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix9semaphore16UnnamedSemaphoreNtB4_18SemaphoreInterface8try_waitCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %2) #10 ; 3 uses
   %.sroa.4.0.extract.shift = lshr i64 %i.u, 32    ; 2 uses
-  %5 = and i64 %i.u, 4294967295
-  %.not21 = icmp eq i64 %5, 4294967295
   %i.v = and i64 %.sroa.4.0.extract.shift, 1
-  %i.w = xor i64 %i.v, 1
-  %.sroa.3.sroa.3.sroa.0.0 = select i1 %.not21, i64 %i.w, i64 %.sroa.4.0.extract.shift ; 2 uses
+  %i.w = xor i64 %i.v, 1                          ; 2 uses
   %.sroa.018.0.extract.trunc = trunc i64 %i.u to i32 ; 2 uses
   %.not = icmp eq i32 %.sroa.018.0.extract.trunc, -1
-  br i1 %.not, label %bb.b, label %._crit_edge
+  br i1 %.not, label %bb.b, label %._crit_edge.loopexit
 
 bb.g:                                             ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common.exit
   store i8 0, ptr %0, align 8

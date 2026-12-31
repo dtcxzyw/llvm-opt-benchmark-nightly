@@ -204,7 +204,6 @@ bb.e:                                             ; preds = %.critedge2.i.i.i
   %i.y = phi i32 [ 8, %.lr.ph.preheader ], [ %i.aq, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit.i ] ; 3 uses
   %i.z = phi ptr [ %i.e, %.lr.ph.preheader ], [ %i.ar, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit.i ] ; 3 uses
   %i.aa = phi i8 [ 1, %.lr.ph.preheader ], [ %i.as, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit.i ]
-  %.052223 = phi i1 [ false, %.lr.ph.preheader ], [ %.052., %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit.i ]
   %.066222 = phi i32 [ 0, %.lr.ph.preheader ], [ %i.at, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit.i ] ; 2 uses
   %.sroa.0173.0221 = phi ptr [ %.sroa.0.0.i, %.lr.ph.preheader ], [ %storemerge.i, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit.i ] ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0173.0221, i64 8
@@ -252,16 +251,15 @@ _ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i: ; preds = %._crit_edge.i.i
 
 _ZN4llvm15SmallPtrSetImplIPNS_12MachineInstrEE6insertES2_.exit: ; preds = %.lr.ph.i.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i, %bb.g
   %i.an = phi i8 [ %.pre.fr.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %i.v, %bb.g ], [ %i.v, %.lr.ph.i.i ] ; 2 uses
-  %i.ao = phi i8 [ %.pre.fr.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %i.w, %bb.g ], [ %i.w, %.lr.ph.i.i ] ; 4 uses
+  %i.ao = phi i8 [ %.pre.fr.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %i.w, %bb.g ], [ %i.w, %.lr.ph.i.i ] ; 3 uses
   %i.ap = phi i32 [ %i.al, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %.pre, %bb.g ], [ %i.x, %.lr.ph.i.i ]
   %i.aq = phi i32 [ %i.am, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %i.y, %bb.g ], [ %i.y, %.lr.ph.i.i ]
-  %i.ar = phi ptr [ %.pre7.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %i.aj, %bb.g ], [ %i.z, %.lr.ph.i.i ]
+  %i.ar = phi ptr [ %.pre7.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ %i.aj, %bb.g ], [ %i.z, %.lr.ph.i.i ] ; 2 uses
   %i.as = phi i8 [ %.pre.fr.i, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i ], [ 1, %bb.g ], [ 1, %.lr.ph.i.i ]
   %i.at = add nuw nsw i32 %.066222, 1
   %i.au = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZL15CSUsesThreshold, i64 120), align 8, !tbaa !293
-  %.not = icmp sge i32 %.066222, %i.au            ; 2 uses
-  %.052. = select i1 %.not, i1 true, i1 %.052223  ; 2 uses
-  br i1 %.not, label %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread, label %bb.h
+  %.not.not = icmp slt i32 %.066222, %i.au
+  br i1 %.not.not, label %bb.h, label %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.thread
 
 bb.h:                                             ; preds = %_ZN4llvm15SmallPtrSetImplIPNS_12MachineInstrEE6insertES2_.exit
   %i.av = load ptr, ptr %i.ab, align 8, !tbaa !655
@@ -272,7 +270,7 @@ bb.h:                                             ; preds = %_ZN4llvm15SmallPtrS
   %storemerge.in.i = getelementptr inbounds nuw i8, ptr %.pn.i, i64 24
   %storemerge.i = load ptr, ptr %storemerge.in.i, align 8, !tbaa !76 ; 5 uses
   %.not2.i = icmp eq ptr %storemerge.i, null
-  br i1 %.not2.i, label %._crit_edge, label %bb.i
+  br i1 %.not2.i, label %._crit_edge.._crit_edge.thread_crit_edge, label %bb.i
 
 bb.i:                                             ; preds = %.critedge2.i
   %i.aw = load i32, ptr %storemerge.i, align 8
@@ -289,10 +287,7 @@ _ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7adva
   %i.ba = icmp eq ptr %i.az, %i.av
   br i1 %i.ba, label %.critedge2.i.backedge, label %.lr.ph, !llvm.loop !648
 
-._crit_edge:                                      ; preds = %.critedge2.i
-  br i1 %.052., label %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread, label %._crit_edge.._crit_edge.thread_crit_edge
-
-._crit_edge.._crit_edge.thread_crit_edge:         ; preds = %._crit_edge
+._crit_edge.._crit_edge.thread_crit_edge:         ; preds = %.critedge2.i
   %.pre394 = load ptr, ptr %i.i, align 8, !tbaa !73
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre394, i64 48
   %.pre395 = load ptr, ptr %.phi.trans.insert, align 8
@@ -359,11 +354,7 @@ bb.l:                                             ; preds = %.lr.ph227
 bb.m:                                             ; preds = %.lr.ph.i
   %i.bu = getelementptr inbounds nuw i8, ptr %.01218.i, i64 8 ; 2 uses
   %.not.i = icmp eq ptr %i.bu, %i.bt
-  br i1 %.not.i, label %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit.thread, label %.lr.ph.i
-
-_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit.thread:    ; preds = %bb.m
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
-  br label %.critedge
+  br i1 %.not.i, label %.critedge.sink.split, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.l, %bb.m
   %.01218.i = phi ptr [ %i.bu, %bb.m ], [ %i.bq, %bb.l ] ; 2 uses
@@ -411,11 +402,19 @@ _ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit
   %.pre280 = load i8, ptr %i.h, align 8, !tbaa !26, !range !27
   br label %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread
 
-_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread: ; preds = %_ZN4llvm15SmallPtrSetImplIPNS_12MachineInstrEE6insertES2_.exit, %.critedge2.i.i.i88, %._crit_edge.thread, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit266, %._crit_edge
-  %6 = phi i8 [ %i.ao, %._crit_edge ], [ %i.bd, %.critedge2.i.i.i88 ], [ %.pre280, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit266 ], [ %i.bd, %._crit_edge.thread ], [ %i.ao, %_ZN4llvm15SmallPtrSetImplIPNS_12MachineInstrEE6insertES2_.exit ]
-  %.658 = phi i1 [ true, %._crit_edge ], [ false, %.critedge2.i.i.i88 ], [ %.658.ph, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit266 ], [ false, %._crit_edge.thread ], [ true, %_ZN4llvm15SmallPtrSetImplIPNS_12MachineInstrEE6insertES2_.exit ] ; 2 uses
+_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread: ; preds = %.critedge2.i.i.i88, %._crit_edge.thread, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit266
+  %6 = phi i8 [ %i.bd, %._crit_edge.thread ], [ %.pre280, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit266 ], [ %i.bd, %.critedge2.i.i.i88 ]
+  %.658 = phi i1 [ false, %._crit_edge.thread ], [ %.658.ph, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.loopexit266 ], [ false, %.critedge2.i.i.i88 ] ; 2 uses
   %i.cd = trunc nuw i8 %6 to i1
   br i1 %i.cd, label %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, label %.split
+
+_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.thread: ; preds = %_ZN4llvm15SmallPtrSetImplIPNS_12MachineInstrEE6insertES2_.exit
+  %7 = trunc nuw i8 %i.ao to i1
+  br i1 %7, label %.critedge.sink.split, label %.split.thread
+
+.split.thread:                                    ; preds = %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.thread
+  call void @free(ptr noundef %i.ar) #18
+  br label %.critedge.sink.split
 
 .split:                                           ; preds = %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread
   %i.ce = load ptr, ptr %5, align 8, !tbaa !29
@@ -427,7 +426,11 @@ _ZN4llvm19SmallPtrSetImplBaseD2Ev.exit:           ; preds = %_ZNK4llvm15SmallPtr
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
   br i1 %.658, label %.critedge, label %.critedge259
 
-.critedge:                                        ; preds = %.split, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit.thread, %bb.b, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit
+.critedge.sink.split:                             ; preds = %bb.m, %_ZNK4llvm15SmallPtrSetImplIPNS_12MachineInstrEE5countEPKS1_.exit.thread.thread, %.split.thread
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge.sink.split, %.split, %bb.b, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit
   %i.cf = load ptr, ptr %0, align 8, !tbaa !186   ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !19
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 184
@@ -476,18 +479,16 @@ _ZN4llvm12MachineInstr8all_usesEv.exit:           ; preds = %.lr.ph.i.i.i.i, %.c
   br i1 %.not196232, label %.critedge258, label %.lr.ph235
 
 .lr.ph235:                                        ; preds = %_ZN4llvm12MachineInstr8all_usesEv.exit, %_ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_iterator_tagEppEv.exit
-  %.063234 = phi i1 [ %..063, %_ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_iterator_tagEppEv.exit ], [ false, %_ZN4llvm12MachineInstr8all_usesEv.exit ]
   %.sroa.0157.0233 = phi ptr [ %.sroa.0157.1, %_ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_iterator_tagEppEv.exit ], [ %.sroa.08.1.i.i, %_ZN4llvm12MachineInstr8all_usesEv.exit ] ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %.sroa.0157.0233, i64 4
   %i.db = load i32, ptr %i.da, align 4, !tbaa !76
-  %i.dc = icmp slt i32 %i.db, 0                   ; 2 uses
-  %..063 = select i1 %i.dc, i1 true, i1 %.063234  ; 2 uses
-  br i1 %i.dc, label %.critedge200, label %bb.r
+  %i.dc = icmp slt i32 %i.db, 0
+  br i1 %i.dc, label %.critedge200.loopexit376, label %bb.r
 
 bb.r:                                             ; preds = %.lr.ph235
   %i.dd = getelementptr inbounds nuw i8, ptr %.sroa.0157.0233, i64 32 ; 2 uses
   %.not1.i = icmp eq ptr %i.dd, %i.cv
-  br i1 %.not1.i, label %._crit_edge236, label %.lr.ph.i108
+  br i1 %.not1.i, label %.critedge258, label %.lr.ph.i108
 
 .lr.ph.i108:                                      ; preds = %bb.r, %bb.s
   %.sroa.0157.1 = phi ptr [ %i.dh, %bb.s ], [ %i.dd, %bb.r ] ; 4 uses
@@ -499,27 +500,24 @@ bb.r:                                             ; preds = %.lr.ph235
 bb.s:                                             ; preds = %.lr.ph.i108
   %i.dh = getelementptr inbounds nuw i8, ptr %.sroa.0157.1, i64 32 ; 2 uses
   %.not.i109 = icmp eq ptr %i.dh, %i.cv
-  br i1 %.not.i109, label %._crit_edge236, label %.lr.ph.i108, !llvm.loop !1
+  br i1 %.not.i109, label %.critedge258, label %.lr.ph.i108, !llvm.loop !1
 
 _ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_iterator_tagEppEv.exit: ; preds = %.lr.ph.i108
   %.not196 = icmp eq ptr %.sroa.0157.1, %i.cv
-  br i1 %.not196, label %._crit_edge236, label %.lr.ph235
+  br i1 %.not196, label %.critedge258, label %.lr.ph235
 
-._crit_edge236:                                   ; preds = %bb.r, %_ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_iterator_tagEppEv.exit, %bb.s
-  br i1 %..063, label %.critedge200, label %.critedge258
-
-.critedge258:                                     ; preds = %bb.q, %_ZN4llvm12MachineInstr8all_usesEv.exit, %._crit_edge236
+.critedge258:                                     ; preds = %bb.q, %bb.r, %_ZN4llvm20filter_iterator_baseIPNS_14MachineOperandEPFbRKS1_ESt26bidirectional_iterator_tagEppEv.exit, %bb.s, %_ZN4llvm12MachineInstr8all_usesEv.exit
   %i.di = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.dj = load ptr, ptr %i.di, align 8, !tbaa !73 ; 2 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %i.dj, i64 48
   %i.dl = and i32 %2, 2147483647
   %i.dm = zext nneg i32 %i.dl to i64
-  %i.dn = load ptr, ptr %i.dk, align 8
+  %i.dn = load ptr, ptr %i.dk, align 8            ; 3 uses
   %i.do = getelementptr inbounds nuw [16 x i8], ptr %i.dn, i64 %i.dm
   %i.dp = getelementptr inbounds nuw i8, ptr %i.do, i64 8
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dj, i64 312
   %i.dr = zext nneg i32 %2 to i64
-  %i.ds = load ptr, ptr %i.dq, align 8
+  %i.ds = load ptr, ptr %i.dq, align 8            ; 3 uses
   %i.dt = getelementptr inbounds nuw [8 x i8], ptr %i.ds, i64 %i.dr
   %.0.in.i110 = select i1 %i.d, ptr %i.dp, ptr %i.dt
   %.0.i111 = load ptr, ptr %.0.in.i110, align 8, !tbaa !653 ; 4 uses
@@ -594,20 +592,25 @@ _ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7adva
 ._crit_edge242:                                   ; preds = %.critedge2.i127
   br i1 %.060., label %.critedge200, label %.critedge259
 
-.critedge200:                                     ; preds = %.lr.ph235, %.lr.ph241, %._crit_edge242, %._crit_edge236
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %8 = load ptr, ptr %7, align 8, !tbaa !73       ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 48
+.critedge200.loopexit376:                         ; preds = %.lr.ph235
+  %.phi.trans.insert397 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %.pre398 = load ptr, ptr %.phi.trans.insert397, align 8, !tbaa !73 ; 2 uses
+  %.phi.trans.insert399 = getelementptr inbounds nuw i8, ptr %.pre398, i64 48
+  %.pre400 = load ptr, ptr %.phi.trans.insert399, align 8
+  %.phi.trans.insert401 = getelementptr inbounds nuw i8, ptr %.pre398, i64 312
+  %.pre402 = load ptr, ptr %.phi.trans.insert401, align 8
+  br label %.critedge200
+
+.critedge200:                                     ; preds = %.lr.ph241, %.critedge200.loopexit376, %._crit_edge242
+  %8 = phi ptr [ %.pre402, %.critedge200.loopexit376 ], [ %i.ds, %._crit_edge242 ], [ %i.ds, %.lr.ph241 ]
+  %9 = phi ptr [ %.pre400, %.critedge200.loopexit376 ], [ %i.dn, %._crit_edge242 ], [ %i.dn, %.lr.ph241 ]
   %i.ei = and i32 %1, 2147483647
   %i.ej = zext nneg i32 %i.ei to i64
-  %10 = load ptr, ptr %9, align 8
-  %i.ek = getelementptr inbounds nuw [16 x i8], ptr %10, i64 %i.ej
-  %11 = getelementptr inbounds nuw i8, ptr %i.ek, i64 8
-  %i.el = getelementptr inbounds nuw i8, ptr %8, i64 312
+  %i.ek = getelementptr inbounds nuw [16 x i8], ptr %9, i64 %i.ej
+  %i.el = getelementptr inbounds nuw i8, ptr %i.ek, i64 8
   %i.em = zext nneg i32 %1 to i64
-  %12 = load ptr, ptr %i.el, align 8
-  %i.en = getelementptr inbounds nuw [8 x i8], ptr %12, i64 %i.em
-  %.0.in = select i1 %i.c, ptr %11, ptr %i.en
+  %i.en = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %i.em
+  %.0.in = select i1 %i.c, ptr %i.el, ptr %i.en
   %.0 = load ptr, ptr %.0.in, align 8, !tbaa !653 ; 4 uses
   %.not.i135 = icmp eq ptr %.0, null
   br i1 %.not.i135, label %.critedge259, label %bb.w
@@ -637,18 +640,15 @@ bb.x:                                             ; preds = %.critedge2.i.i
   %i.et = load ptr, ptr %i.es, align 8, !tbaa !270 ; 2 uses
   %i.eu = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 8
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !655 ; 3 uses
+  %10 = getelementptr inbounds nuw i8, ptr %i.ev, i64 52
+  %11 = load i32, ptr %10, align 4, !tbaa !227    ; 2 uses
+  %12 = icmp eq i32 %11, 0
+  %13 = icmp eq i32 %11, 74
+  %spec.select369 = or i1 %12, %13                ; 2 uses
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 24
   %i.ex = load ptr, ptr %i.ew, align 8, !tbaa !270
   %.not78367 = icmp eq ptr %i.ex, %i.et
-  br i1 %.not78367, label %.critedge259, label %.preheader.preheader.preheader
-
-.preheader.preheader.preheader:                   ; preds = %.lr.ph249
-  %13 = getelementptr inbounds nuw i8, ptr %i.ev, i64 52
-  %14 = load i32, ptr %13, align 4, !tbaa !227    ; 2 uses
-  %15 = icmp eq i32 %14, 0
-  %16 = icmp eq i32 %14, 74
-  %spec.select366 = or i1 %15, %16
-  br label %.preheader.preheader
+  br i1 %.not78367, label %._crit_edge250.loopexit, label %.preheader.preheader
 
 _ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit: ; preds = %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7advanceEv.exit
   %i.ey = getelementptr inbounds nuw i8, ptr %i.fk, i64 52
@@ -656,16 +656,16 @@ _ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.
   %i.fa = icmp eq i32 %i.ez, 0
   %i.fb = icmp eq i32 %i.ez, 74
   %spec.select = or i1 %i.fa, %i.fb
-  %i.fc = or i1 %i.ff, %spec.select
+  %i.fc = or i1 %i.ff, %spec.select               ; 2 uses
   %i.fd = getelementptr inbounds nuw i8, ptr %i.fk, i64 24
   %i.fe = load ptr, ptr %i.fd, align 8, !tbaa !270
   %.not78 = icmp eq ptr %i.fe, %i.et
-  br i1 %.not78, label %.critedge259, label %.preheader.preheader, !llvm.loop !648
+  br i1 %.not78, label %._crit_edge250.loopexit, label %.preheader.preheader, !llvm.loop !648
 
-.preheader.preheader:                             ; preds = %.preheader.preheader.preheader, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit
-  %i.ff = phi i1 [ %i.fc, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ %spec.select366, %.preheader.preheader.preheader ] ; 2 uses
-  %i.fg = phi ptr [ %i.fk, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ %i.ev, %.preheader.preheader.preheader ]
-  %.sroa.0144.0245368 = phi ptr [ %storemerge, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ %.sroa.0.0, %.preheader.preheader.preheader ]
+.preheader.preheader:                             ; preds = %.lr.ph249, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit
+  %i.ff = phi i1 [ %i.fc, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ %spec.select369, %.lr.ph249 ] ; 2 uses
+  %i.fg = phi ptr [ %i.fk, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ %i.ev, %.lr.ph249 ]
+  %.sroa.0144.0245368 = phi ptr [ %storemerge, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ %.sroa.0.0, %.lr.ph249 ]
   br label %.critedge2
 
 .critedge2:                                       ; preds = %.critedge2.backedge, %.preheader.preheader
@@ -690,12 +690,15 @@ _ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EE7adva
   %i.fl = icmp eq ptr %i.fk, %i.fg
   br i1 %i.fl, label %.critedge2.backedge, label %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit
 
-._crit_edge250.loopexit:                          ; preds = %.critedge2
-  %i.fm = xor i1 %i.ff, true
+._crit_edge250.loopexit:                          ; preds = %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit, %.critedge2, %.lr.ph249
+  %14 = phi i1 [ %i.ff, %.critedge2 ], [ %spec.select369, %.lr.ph249 ], [ %i.fc, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ]
+  %.not78356 = phi i1 [ false, %.critedge2 ], [ true, %.lr.ph249 ], [ true, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ]
+  %i.fm = xor i1 %14, true
+  %15 = select i1 %.not78356, i1 true, i1 %i.fm
   br label %.critedge259
 
-.critedge259:                                     ; preds = %.critedge2.i.i.i114, %.critedge2.i.i, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit, %._crit_edge250.loopexit, %.lr.ph249, %.critedge200, %.critedge258, %.split, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, %bb.p, %._crit_edge242, %bb.a
-  %.10 = phi i1 [ true, %bb.a ], [ false, %bb.p ], [ true, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit ], [ true, %.split ], [ false, %._crit_edge242 ], [ true, %.critedge2.i.i ], [ true, %_ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb1ELb0ELb1ELb1EEppEv.exit143.loopexit ], [ false, %.critedge258 ], [ true, %.critedge200 ], [ %i.fm, %._crit_edge250.loopexit ], [ true, %.lr.ph249 ], [ false, %.critedge2.i.i.i114 ]
+.critedge259:                                     ; preds = %.critedge2.i.i.i114, %.critedge2.i.i, %.critedge200, %.critedge258, %._crit_edge250.loopexit, %.split, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, %bb.p, %._crit_edge242, %bb.a
+  %.10 = phi i1 [ true, %bb.a ], [ false, %bb.p ], [ true, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit ], [ true, %.split ], [ false, %._crit_edge242 ], [ %15, %._crit_edge250.loopexit ], [ true, %.critedge2.i.i ], [ false, %.critedge258 ], [ true, %.critedge200 ], [ false, %.critedge2.i.i.i114 ]
   ret i1 %.10
 }
 

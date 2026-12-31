@@ -204,7 +204,7 @@ bb.a:
   br i1 %i.a, label %.preheader, label %bb.c
 
 .preheader:                                       ; preds = %bb.a, %bb.b
-  %.040 = phi i32 [ %., %bb.b ], [ 0, %bb.a ]     ; 3 uses
+  %.040 = phi i32 [ %i.m, %bb.b ], [ 0, %bb.a ]   ; 3 uses
   %.038.in = phi ptr [ %i.n, %bb.b ], [ %0, %bb.a ]
   %.036.in = phi ptr [ %i.o, %bb.b ], [ %1, %bb.a ]
   %.03653 = load <8 x i32>, ptr %.036.in, align 1, !tbaa !10
@@ -218,24 +218,24 @@ bb.a:
   br i1 %.not, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %.preheader
-  %3 = add nsw i32 %.040, 8                       ; 2 uses
-  %4 = sext i32 %3 to i64                         ; 2 uses
-  %i.g = getelementptr inbounds [4 x i8], ptr %1, i64 %4
+  %3 = or disjoint i32 %.040, 8                   ; 2 uses
+  %4 = zext nneg i32 %3 to i64                    ; 2 uses
+  %i.g = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %4
   %i.h = load <8 x i32>, ptr %i.g, align 1, !tbaa !10
-  %i.i = getelementptr inbounds [4 x i8], ptr %0, i64 %4
+  %i.i = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
   %i.j = load <8 x i32>, ptr %i.i, align 1, !tbaa !10
   %i.k = icmp eq <8 x i32> %i.j, %i.h
   %i.l = sext <8 x i1> %i.k to <8 x i32>
-  %i.m = add nsw i32 %.040, 16                    ; 2 uses
-  %5 = sext i32 %i.m to i64                       ; 2 uses
-  %i.n = getelementptr inbounds [4 x i8], ptr %0, i64 %5
-  %i.o = getelementptr inbounds [4 x i8], ptr %1, i64 %5
+  %i.m = add nuw nsw i32 %.040, 16                ; 3 uses
+  %5 = zext nneg i32 %i.m to i64                  ; 2 uses
+  %i.n = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %5
+  %i.o = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %5
   %i.p = bitcast <8 x i32> %i.l to <32 x i8>
   %i.q = icmp sgt <32 x i8> %i.p, splat (i8 -1)
   %i.r = bitcast <32 x i1> %i.q to i32
   %.not44 = icmp eq i32 %i.r, 0                   ; 2 uses
-  %. = select i1 %.not44, i32 %i.m, i32 %3        ; 3 uses
-  %i.s = add nsw i32 %., 24
+  %. = select i1 %.not44, i32 %i.m, i32 %3        ; 2 uses
+  %i.s = add nuw nsw i32 %., 24
   %i.t = icmp slt i32 %i.s, %2
   %or.cond = select i1 %.not44, i1 %i.t, i1 false
   br i1 %or.cond, label %.preheader, label %.thread, !llvm.loop !30

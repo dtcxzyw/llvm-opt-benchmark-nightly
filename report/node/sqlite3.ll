@@ -206,12 +206,13 @@ bb.f:                                             ; preds = %switch.early.test
   br label %.loopexit57
 
 bb.g:                                             ; preds = %bb.a
-  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 1
+  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
+  %.pre = load i8, ptr %i.ai, align 1, !tbaa !2968
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %select.unfold
-  %.165 = phi ptr [ %i.ai, %bb.g ], [ %i.am, %select.unfold ] ; 3 uses
-  %1 = load i8, ptr %.165, align 1, !tbaa !2968
+  %1 = phi i8 [ %.pre, %bb.g ], [ %i.an, %select.unfold ]
+  %.165 = phi ptr [ %i.ai, %bb.g ], [ %i.am, %select.unfold ] ; 2 uses
   %i.aj = icmp eq i8 %1, 39
   br i1 %i.aj, label %bb.i, label %select.unfold
 
@@ -224,7 +225,7 @@ bb.i:                                             ; preds = %bb.h
 select.unfold:                                    ; preds = %bb.i, %bb.h
   %.2 = phi ptr [ %i.ak, %bb.i ], [ %.165, %bb.h ]
   %i.am = getelementptr inbounds nuw i8, ptr %.2, i64 1 ; 2 uses
-  %i.an = load i8, ptr %i.am, align 1, !tbaa !2968
+  %i.an = load i8, ptr %i.am, align 1, !tbaa !2968 ; 2 uses
   %i.ao = icmp eq i8 %i.an, 0
   br i1 %i.ao, label %.loopexit57, label %bb.h
 

@@ -202,20 +202,22 @@ list_head.exit647:                                ; preds = %.critedge115, %bb.a
   %i.gm = getelementptr inbounds nuw i8, ptr %.1.lcssa.sink681, i64 4 ; 3 uses
   %i.gn = load i32, ptr %i.gm, align 4            ; 2 uses
   %i.go = getelementptr inbounds nuw i8, ptr %.1.lcssa.sink681, i64 16 ; 3 uses
-  %i.gp = load ptr, ptr %i.go, align 8            ; 3 uses
+  %i.gp = load ptr, ptr %i.go, align 8            ; 4 uses
   %i.gq = add i32 %i.gn, 1
   %i.gr = sext i32 %i.gq to i64                   ; 2 uses
   %.not221 = icmp eq ptr %i.gp, null
   br i1 %.not221, label %.critedge187, label %.lr.ph648.preheader
 
 .lr.ph648.preheader:                              ; preds = %list_head.exit647
+  %10 = ptrtoaddr ptr %i.gp to i64
   %i.gs = sext i32 %i.gn to i64
   %i.gt = getelementptr inbounds [8 x i8], ptr %i.gp, i64 %i.gs
   br label %.lr.ph648
 
 .lr.ph648:                                        ; preds = %.lr.ph648.preheader, %select.unfold
-  %.0158223 = phi i32 [ %i.gw, %select.unfold ], [ 0, %.lr.ph648.preheader ] ; 3 uses
-  %.0161222 = phi ptr [ %i.gx, %select.unfold ], [ %i.gp, %.lr.ph648.preheader ] ; 3 uses
+  %indvars.iv285 = phi i64 [ %10, %.lr.ph648.preheader ], [ %indvars.iv.next286, %select.unfold ] ; 2 uses
+  %.0158223 = phi i32 [ 0, %.lr.ph648.preheader ], [ %i.gw, %select.unfold ] ; 3 uses
+  %.0161222 = phi ptr [ %i.gp, %.lr.ph648.preheader ], [ %i.gx, %select.unfold ] ; 2 uses
   %i.gu = load ptr, ptr %.0161222, align 8
   %i.gv = icmp eq ptr %i.gu, null
   br i1 %i.gv, label %select.unfold, label %for_each_cell_setup.exit
@@ -224,6 +226,7 @@ select.unfold:                                    ; preds = %.lr.ph648
   %i.gw = add i32 %.0158223, 1
   %i.gx = getelementptr inbounds nuw i8, ptr %.0161222, i64 8 ; 2 uses
   %.not650 = icmp ult ptr %i.gx, %i.gt
+  %indvars.iv.next286 = add i64 %indvars.iv285, 8
   br i1 %.not650, label %.lr.ph648, label %.critedge187
 
 .critedge187:                                     ; preds = %select.unfold, %bb.aq, %list_head.exit647
@@ -238,10 +241,9 @@ for_each_cell_setup.exit:                         ; preds = %.lr.ph648
   %i.hc = tail call ptr @palloc0(i64 noundef %i.gz) #10 ; 6 uses
   %i.hd = shl nsw i64 %i.gr, 1
   %i.he = tail call ptr @palloc(i64 noundef %i.hd) #10 ; 5 uses
-  %10 = ptrtoint ptr %.0161222 to i64
   %.val.i = load ptr, ptr %i.go, align 8
   %i.hf = ptrtoint ptr %.val.i to i64
-  %i.hg = sub i64 %10, %i.hf
+  %i.hg = sub i64 %indvars.iv285, %i.hf
   %i.hh = shl i64 %i.hg, 29
   %i.hi = ashr i64 %i.hh, 32                      ; 2 uses
   %i.hj = load i32, ptr %i.gm, align 4

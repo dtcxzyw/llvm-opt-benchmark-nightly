@@ -205,21 +205,21 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i, label %.lr.ph.split.i
 
 _ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i: ; preds = %.lr.ph.i, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i
-  %.012.us.i = phi ptr [ %spec.select.i.i.us.i, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i ], [ %i.b, %.lr.ph.i ] ; 2 uses
+  %.012.us.i = phi ptr [ %i.t, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i ], [ %i.b, %.lr.ph.i ] ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.012.us.i, i64 40
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !1005
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 48
   %i.q = getelementptr inbounds nuw i8, ptr %.012.us.i, i64 32
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !396  ; 2 uses
   %i.s = icmp ne ptr %i.r, %i.p                   ; 2 uses
-  %i.t = getelementptr inbounds i8, ptr %i.r, i64 -24
-  %spec.select.i.i.us.i = select i1 %i.s, ptr %i.t, ptr null ; 3 uses
+  %i.t = getelementptr inbounds i8, ptr %i.r, i64 -24 ; 2 uses
+  %spec.select.i.i.us.i = select i1 %i.s, ptr %i.t, ptr null ; 2 uses
   %i.u = icmp ne ptr %spec.select.i.i.us.i, %i.f
   %i.v = and i1 %i.s, %i.u
   br i1 %i.v, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i, label %_ZZN12_GLOBAL__N_129AAIntraFnReachabilityFunction15isReachableImplERN4llvm10AttributorER21ReachabilityQueryInfoINS1_11InstructionEEbENKUlRKS5_S9_PKNS1_11SmallPtrSetIPS5_Lj4EEEE_clES9_S9_SE_.exit, !llvm.loop !6122
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i
-  %.012.i = phi ptr [ %spec.select.i.i.i, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i ], [ %i.b, %.lr.ph.i ] ; 7 uses
+  %.012.i = phi ptr [ %i.al, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i ], [ %i.b, %.lr.ph.i ] ; 7 uses
   %.not13.i = icmp eq ptr %.012.i, %i.b
   br i1 %.not13.i, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i, label %bb.c
 
@@ -260,8 +260,8 @@ _ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i: ; pred
   %i.ai = getelementptr inbounds nuw i8, ptr %.012.i, i64 32
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !396 ; 2 uses
   %i.ak = icmp ne ptr %i.aj, %i.ah                ; 2 uses
-  %i.al = getelementptr inbounds i8, ptr %i.aj, i64 -24
-  %spec.select.i.i.i = select i1 %i.ak, ptr %i.al, ptr null ; 3 uses
+  %i.al = getelementptr inbounds i8, ptr %i.aj, i64 -24 ; 2 uses
+  %spec.select.i.i.i = select i1 %i.ak, ptr %i.al, ptr null ; 2 uses
   %i.am = icmp ne ptr %spec.select.i.i.i, %i.f
   %i.an = and i1 %i.ak, %i.am
   br i1 %i.an, label %.lr.ph.split.i, label %_ZZN12_GLOBAL__N_129AAIntraFnReachabilityFunction15isReachableImplERN4llvm10AttributorER21ReachabilityQueryInfoINS1_11InstructionEEbENKUlRKS5_S9_PKNS1_11SmallPtrSetIPS5_Lj4EEEE_clES9_S9_SE_.exit, !llvm.loop !6122
@@ -299,21 +299,21 @@ bb.g:                                             ; preds = %_ZZN12_GLOBAL__N_12
   br i1 %.not.i71, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i87, label %.lr.ph.split.i72
 
 _ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i87: ; preds = %.lr.ph.i70, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i87
-  %.012.us.i88 = phi ptr [ %spec.select.i.i.us.i89, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i87 ], [ %i.au, %.lr.ph.i70 ] ; 2 uses
+  %.012.us.i88 = phi ptr [ %i.bf, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i87 ], [ %i.au, %.lr.ph.i70 ] ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %.012.us.i88, i64 40
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !1005
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 48
   %i.bc = getelementptr inbounds nuw i8, ptr %.012.us.i88, i64 32
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !396 ; 2 uses
   %i.be = icmp ne ptr %i.bd, %i.bb                ; 2 uses
-  %i.bf = getelementptr inbounds i8, ptr %i.bd, i64 -24
-  %spec.select.i.i.us.i89 = select i1 %i.be, ptr %i.bf, ptr null ; 3 uses
+  %i.bf = getelementptr inbounds i8, ptr %i.bd, i64 -24 ; 2 uses
+  %spec.select.i.i.us.i89 = select i1 %i.be, ptr %i.bf, ptr null ; 2 uses
   %i.bg = icmp ne ptr %spec.select.i.i.us.i89, %i.ar
   %i.bh = and i1 %i.be, %i.bg
   br i1 %i.bh, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us.i87, label %_ZZN12_GLOBAL__N_129AAIntraFnReachabilityFunction15isReachableImplERN4llvm10AttributorER21ReachabilityQueryInfoINS1_11InstructionEEbENKUlRKS5_S9_PKNS1_11SmallPtrSetIPS5_Lj4EEEE_clES9_S9_SE_.exit90, !llvm.loop !6122
 
 .lr.ph.split.i72:                                 ; preds = %.lr.ph.i70, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i79
-  %.012.i73 = phi ptr [ %spec.select.i.i.i80, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i79 ], [ %i.au, %.lr.ph.i70 ] ; 7 uses
+  %.012.i73 = phi ptr [ %i.bx, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i79 ], [ %i.au, %.lr.ph.i70 ] ; 7 uses
   %.not13.i74 = icmp eq ptr %.012.i73, %i.b
   br i1 %.not13.i74, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i79, label %bb.h
 
@@ -354,8 +354,8 @@ _ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.i79: ; pr
   %i.bu = getelementptr inbounds nuw i8, ptr %.012.i73, i64 32
   %i.bv = load ptr, ptr %i.bu, align 8, !tbaa !396 ; 2 uses
   %i.bw = icmp ne ptr %i.bv, %i.bt                ; 2 uses
-  %i.bx = getelementptr inbounds i8, ptr %i.bv, i64 -24
-  %spec.select.i.i.i80 = select i1 %i.bw, ptr %i.bx, ptr null ; 3 uses
+  %i.bx = getelementptr inbounds i8, ptr %i.bv, i64 -24 ; 2 uses
+  %spec.select.i.i.i80 = select i1 %i.bw, ptr %i.bx, ptr null ; 2 uses
   %i.by = icmp ne ptr %spec.select.i.i.i80, %i.ar
   %i.bz = and i1 %i.bw, %i.by
   br i1 %i.bz, label %.lr.ph.split.i72, label %_ZZN12_GLOBAL__N_129AAIntraFnReachabilityFunction15isReachableImplERN4llvm10AttributorER21ReachabilityQueryInfoINS1_11InstructionEEbENKUlRKS5_S9_PKNS1_11SmallPtrSetIPS5_Lj4EEEE_clES9_S9_SE_.exit90, !llvm.loop !6122
@@ -537,21 +537,21 @@ _ZNK4llvm15SmallPtrSetImplIPKNS_10BasicBlockEE5countES3_.exit.thread216: ; preds
   br i1 %.not107, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us, label %.lr.ph.split
 
 _ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us: ; preds = %.lr.ph, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us
-  %.012.us = phi ptr [ %spec.select.i.i.us, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us ], [ %i.dz, %.lr.ph ] ; 2 uses
+  %.012.us = phi ptr [ %i.em, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us ], [ %i.dz, %.lr.ph ] ; 2 uses
   %i.eg = getelementptr inbounds nuw i8, ptr %.012.us, i64 40
   %i.eh = load ptr, ptr %i.eg, align 8, !tbaa !1005
   %i.ei = getelementptr inbounds nuw i8, ptr %i.eh, i64 48
   %i.ej = getelementptr inbounds nuw i8, ptr %.012.us, i64 32
   %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !396 ; 2 uses
   %i.el = icmp ne ptr %i.ek, %i.ei                ; 2 uses
-  %i.em = getelementptr inbounds i8, ptr %i.ek, i64 -24
-  %spec.select.i.i.us = select i1 %i.el, ptr %i.em, ptr null ; 3 uses
+  %i.em = getelementptr inbounds i8, ptr %i.ek, i64 -24 ; 2 uses
+  %spec.select.i.i.us = select i1 %i.el, ptr %i.em, ptr null ; 2 uses
   %i.en = icmp ne ptr %spec.select.i.i.us, %i.ec
   %i.eo = and i1 %i.el, %i.en
   br i1 %i.eo, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread.us, label %_ZZN12_GLOBAL__N_129AAIntraFnReachabilityFunction15isReachableImplERN4llvm10AttributorER21ReachabilityQueryInfoINS1_11InstructionEEbENKUlRKS5_S9_PKNS1_11SmallPtrSetIPS5_Lj4EEEE_clES9_S9_SE_.exit114, !llvm.loop !6122
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread
-  %.012 = phi ptr [ %spec.select.i.i, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread ], [ %i.dz, %.lr.ph ] ; 7 uses
+  %.012 = phi ptr [ %i.fe, %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread ], [ %i.dz, %.lr.ph ] ; 7 uses
   %.not13 = icmp eq ptr %.012, %i.b
   br i1 %.not13, label %_ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread, label %bb.s
 
@@ -592,8 +592,8 @@ _ZNK4llvm15SmallPtrSetImplIPNS_11InstructionEE5countEPKS1_.exit.thread: ; preds 
   %i.fb = getelementptr inbounds nuw i8, ptr %.012, i64 32
   %i.fc = load ptr, ptr %i.fb, align 8, !tbaa !396 ; 2 uses
   %i.fd = icmp ne ptr %i.fc, %i.fa                ; 2 uses
-  %i.fe = getelementptr inbounds i8, ptr %i.fc, i64 -24
-  %spec.select.i.i = select i1 %i.fd, ptr %i.fe, ptr null ; 3 uses
+  %i.fe = getelementptr inbounds i8, ptr %i.fc, i64 -24 ; 2 uses
+  %spec.select.i.i = select i1 %i.fd, ptr %i.fe, ptr null ; 2 uses
   %i.ff = icmp ne ptr %spec.select.i.i, %i.ec
   %i.fg = and i1 %i.fd, %i.ff
   br i1 %i.fg, label %.lr.ph.split, label %_ZZN12_GLOBAL__N_129AAIntraFnReachabilityFunction15isReachableImplERN4llvm10AttributorER21ReachabilityQueryInfoINS1_11InstructionEEbENKUlRKS5_S9_PKNS1_11SmallPtrSetIPS5_Lj4EEEE_clES9_S9_SE_.exit114, !llvm.loop !6122

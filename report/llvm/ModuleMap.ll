@@ -204,10 +204,10 @@ _ZNK5clang9ModuleMap21lookupModuleQualifiedEN4llvm9StringRefEPNS_6ModuleE.exit: 
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   %i.z = load ptr, ptr %1, align 8, !tbaa !208
   %i.aa = getelementptr inbounds nuw [40 x i8], ptr %i.z, i64 %indvars.iv ; 2 uses
-  %9 = load ptr, ptr %i.aa, align 8, !tbaa !60
-  %10 = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
-  %11 = load i64, ptr %10, align 8, !tbaa !61
-  call void @_ZNK5clang6Module13findSubmoduleEN4llvm9StringRefE(ptr dead_on_unwind nonnull writable sret(%"class.clang::ModuleRef") align 8 %6, ptr noundef nonnull align 8 dereferenceable(1928) %.03358, ptr %9, i64 %11) #26
+  %9 = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
+  %10 = load i64, ptr %9, align 8, !tbaa !61
+  %11 = load ptr, ptr %i.aa, align 8, !tbaa !60
+  call void @_ZNK5clang6Module13findSubmoduleEN4llvm9StringRefE(ptr dead_on_unwind nonnull writable sret(%"class.clang::ModuleRef") align 8 %6, ptr noundef nonnull align 8 dereferenceable(1928) %.03358, ptr %11, i64 %10) #26
   %.0.copyload.i.i.pre = load i64, ptr %i.x, align 8 ; 2 uses
   %i.ab = and i64 %.0.copyload.i.i.pre, 4
   %.not3.i = icmp eq i64 %i.ab, 0

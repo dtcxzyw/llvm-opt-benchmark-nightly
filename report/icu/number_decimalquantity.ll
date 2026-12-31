@@ -205,7 +205,6 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.g
   %indvars.iv31 = phi i64 [ %indvars.iv.next32, %bb.g ], [ 0, %.lr.ph ] ; 3 uses
-  %.01625.us = phi i1 [ %.117.us, %bb.g ], [ undef, %.lr.ph ]
   %i.y = trunc nuw nsw i64 %indvars.iv31 to i32
   %i.z = sub i32 %.neg23, %i.y                    ; 2 uses
   %or.cond10.i.i.us = icmp ult i32 %i.z, %i.j
@@ -224,15 +223,11 @@ bb.h:                                             ; preds = %.lr.ph.split.us
   br label %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit.us
 
 _ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit.us: ; preds = %bb.h, %.lr.ph.split.us
-  %.0.i.i.us = phi i8 [ 0, %.lr.ph.split.us ], [ %i.ad, %bb.h ] ; 3 uses
+  %.0.i.i.us = phi i8 [ 0, %.lr.ph.split.us ], [ %i.ad, %bb.h ] ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr @_ZZNK6icu_786number4impl15DecimalQuantity10fitsInLongEbE9INT64_BCD, i64 %indvars.iv31
-  %i.af = load i8, ptr %i.ae, align 1, !tbaa !25  ; 3 uses
-  %2 = icmp slt i8 %.0.i.i.us, %i.af
-  %3 = icmp sle i8 %.0.i.i.us, %i.af
-  %..016.us = select i1 %3, i1 %.01625.us, i1 false
-  %.117.us = select i1 %2, i1 true, i1 %..016.us  ; 2 uses
+  %i.af = load i8, ptr %i.ae, align 1, !tbaa !25  ; 2 uses
   %cond1.us = icmp eq i8 %.0.i.i.us, %i.af
-  br i1 %cond1.us, label %bb.g, label %.thread
+  br i1 %cond1.us, label %bb.g, label %.thread.loopexit
 
 bb.i:                                             ; preds = %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -273,8 +268,12 @@ _ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit: ; preds = %.lr.ph.spli
   %i.au = trunc i8 %i.at to i1
   br label %.thread
 
-.thread:                                          ; preds = %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit, %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit.us, %._crit_edge, %bb.e, %bb.f, %bb.d, %bb.c, %bb.a, %bb.b
-  %.4 = phi i1 [ true, %bb.c ], [ false, %bb.a ], [ false, %bb.d ], [ false, %bb.b ], [ false, %bb.f ], [ true, %bb.e ], [ %i.au, %._crit_edge ], [ %.117.us, %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit.us ], [ %.117, %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit ]
+.thread.loopexit:                                 ; preds = %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit.us
+  %2 = icmp slt i8 %.0.i.i.us, %i.af
+  br label %.thread
+
+.thread:                                          ; preds = %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit, %.thread.loopexit, %._crit_edge, %bb.e, %bb.f, %bb.d, %bb.c, %bb.a, %bb.b
+  %.4 = phi i1 [ true, %bb.c ], [ false, %bb.a ], [ false, %bb.d ], [ false, %bb.b ], [ false, %bb.f ], [ true, %bb.e ], [ %i.au, %._crit_edge ], [ %2, %.thread.loopexit ], [ %.117, %_ZNK6icu_786number4impl15DecimalQuantity8getDigitEi.exit ]
   ret i1 %.4
 }
 

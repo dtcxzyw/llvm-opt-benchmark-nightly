@@ -205,7 +205,7 @@ bb.a:                                             ; preds = %.lr.ph.i.i, %thread
   %i.h = zext i32 %i.f to i64
   %i.i = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.h
   %i.j = getelementptr inbounds i8, ptr %i.i, i64 -8
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !308  ; 9 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !308  ; 10 uses
   %i.l = add i32 %i.f, -1
   store i32 %i.l, ptr %i.b, align 8, !tbaa !152
   %i.m = load i8, ptr %i.k, align 8, !tbaa !68
@@ -567,15 +567,19 @@ _ZL12getParentPadPN4llvm5ValueE.exit140:          ; preds = %bb.z, %bb.aa
   %.12248341 = phi ptr [ %.12248.ph, %_ZL12getParentPadPN4llvm5ValueE.exit140 ], [ %.12248.ph, %.critedge.thread ], [ %i.bw, %bb.k ], [ %.2213227, %.thread223 ] ; 2 uses
   %.065 = phi ptr [ %.1.i139, %_ZL12getParentPadPN4llvm5ValueE.exit140 ], [ null, %.critedge.thread ], [ null, %bb.k ], [ null, %.thread223 ] ; 2 uses
   %.not297 = icmp eq ptr %i.k, %.065
-  br i1 %.not297, label %thread-pre-split, label %.lr.ph294
+  br i1 %.not297, label %thread-pre-split, label %.lr.ph294.preheader
+
+.lr.ph294.preheader:                              ; preds = %.critedge.thread.thread
+  %.pre = load i8, ptr %i.k, align 8, !tbaa !68
+  br label %.lr.ph294
 
 ._crit_edge:                                      ; preds = %_ZL12getParentPadPN4llvm5ValueE.exit143
   br i1 %.1343, label %bb.ah, label %thread-pre-split
 
-.lr.ph294:                                        ; preds = %.critedge.thread.thread, %_ZL12getParentPadPN4llvm5ValueE.exit143
-  %.0293 = phi i1 [ %.1343, %_ZL12getParentPadPN4llvm5ValueE.exit143 ], [ false, %.critedge.thread.thread ] ; 2 uses
-  %storemerge289 = phi ptr [ %spec.select.i.i144, %_ZL12getParentPadPN4llvm5ValueE.exit143 ], [ %i.k, %.critedge.thread.thread ] ; 10 uses
-  %3 = load i8, ptr %storemerge289, align 8, !tbaa !68 ; 2 uses
+.lr.ph294:                                        ; preds = %.lr.ph294.preheader, %_ZL12getParentPadPN4llvm5ValueE.exit143
+  %3 = phi i8 [ %i.ix, %_ZL12getParentPadPN4llvm5ValueE.exit143 ], [ %.pre, %.lr.ph294.preheader ] ; 2 uses
+  %.0293 = phi i1 [ %.1343, %_ZL12getParentPadPN4llvm5ValueE.exit143 ], [ false, %.lr.ph294.preheader ] ; 2 uses
+  %storemerge289 = phi ptr [ %.1.i142, %_ZL12getParentPadPN4llvm5ValueE.exit143 ], [ %i.k, %.lr.ph294.preheader ] ; 9 uses
   %i.fg = icmp eq i8 %3, 84
   br i1 %i.fg, label %.thread, label %bb.ab
 
@@ -727,10 +731,10 @@ bb.ag:                                            ; preds = %.loopexit
 _ZL12getParentPadPN4llvm5ValueE.exit143:          ; preds = %.thread, %bb.ag
   %.1343 = phi i1 [ %i.ir, %bb.ag ], [ %.1344, %.thread ] ; 2 uses
   %.1.in.i141 = phi ptr [ %i.iw, %bb.ag ], [ %i.iu, %.thread ]
-  %.1.i142 = load ptr, ptr %.1.in.i141, align 8, !tbaa !72 ; 2 uses
-  %i.ix = load i8, ptr %.1.i142, align 8, !tbaa !68
+  %.1.i142 = load ptr, ptr %.1.in.i141, align 8, !tbaa !72 ; 3 uses
+  %i.ix = load i8, ptr %.1.i142, align 8, !tbaa !68 ; 2 uses
   %i.iy = icmp ugt i8 %i.ix, 29                   ; 2 uses
-  %spec.select.i.i144 = select i1 %i.iy, ptr %.1.i142, ptr null ; 2 uses
+  %spec.select.i.i144 = select i1 %i.iy, ptr %.1.i142, ptr null
   %i.iz = icmp ne ptr %spec.select.i.i144, %.065
   %i.ja = and i1 %i.iy, %i.iz
   br i1 %i.ja, label %.lr.ph294, label %._crit_edge, !llvm.loop !1086

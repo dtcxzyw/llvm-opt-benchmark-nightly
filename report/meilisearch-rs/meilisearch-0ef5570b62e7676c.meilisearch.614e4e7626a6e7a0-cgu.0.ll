@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/meilisearch-rs/original/meilisearch-0ef5570b62e7676c.meilisearch.614e4e7626a6e7a0-cgu.0?download=true
 inline.NumInlined: 17146
 inline.NumDeleted: 6832
-loop-unroll.NumCompletelyUnrolled: 149
+loop-unroll.NumCompletelyUnrolled: 151
 loop-unroll.NumRuntimeUnrolled: 76
-loop-unroll.NumUnrolled: 284
+loop-unroll.NumUnrolled: 286
 begin_hunk_0_@"_ZN6brotli3enc17brotli_bit_stream25BlockEncoder$LT$Alloc$GT$12store_symbol17h640489a63fbb42b3E":bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.k = load i64, ptr %i.j, align 8, !noundef !79 ; 2 uses
@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.f
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_ZN6brotli3enc17brotli_bit_stream34BrotliBuildAndStoreHuffmanTreeFast17hd0a5c367cceed3c5E(ptr noalias noundef nonnull readonly align 4 captures(none) %0, i64 noundef range(i64 256, 705) %1, i64 noundef %2, i64 noundef range(i64 0, 4294967296) %3, ptr noalias noundef nonnull align 1 %4, i64 noundef range(i64 140, 705) %5, ptr noalias noundef nonnull align 2 %6, i64 noundef range(i64 140, 705) %7, ptr noalias noundef nonnull align 8 dereferenceable(8) %8, ptr noalias noundef nonnull align 1 %9, i64 noundef %10) unnamed_addr #3 personality ptr @rust_eh_personality !guid !37790 {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 12 uses
+  %i.a = alloca [32 x i8], align 8                ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
   %i.b = icmp eq i64 %2, 0
@@ -444,7 +444,7 @@ bb.o:                                             ; preds = %"_ZN4core3ptr102dro
   tail call void @_ZN6brotli3enc17brotli_bit_stream15BrotliWriteBits17h35b6bcda16fa19feE(i8 noundef 2, i64 noundef 1, ptr noalias noundef nonnull align 8 dereferenceable(8) %8, ptr noalias noundef nonnull align 1 %9, i64 noundef %10)
   %i.bb = add nsw i64 %.sroa.0.1, -1
   tail call void @_ZN6brotli3enc17brotli_bit_stream15BrotliWriteBits17h35b6bcda16fa19feE(i8 noundef 2, i64 noundef %i.bb, ptr noalias noundef nonnull align 8 dereferenceable(8) %8, ptr noalias noundef nonnull align 1 %9, i64 noundef %10)
-  br label %.preheader
+  br label %bb.ag
 
 .split:                                           ; preds = %.split.preheader, %.loopexit40
   %.sroa.085.0171 = phi i8 [ %.sroa.085.1, %.loopexit40 ], [ 8, %.split.preheader ] ; 2 uses
@@ -581,22 +581,83 @@ bb.aa:                                            ; preds = %.lr.ph168
   tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %i.bw, i64 noundef 18, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1646) #43
   unreachable
 
-.loopexit:                                        ; preds = %bb.al, %.preheader
-  %11 = icmp ult i64 %.sroa.0105.1175, %.sroa.0.1
-  %i.cs = add i64 %.sroa.0105.1175, 1
-  br i1 %11, label %.preheader, label %bb.ab
+.preheader.1:                                     ; preds = %bb.al
+  %cond = icmp eq i64 %.sroa.0.1, 2
+  br i1 %cond, label %bb.ab, label %.lr.ph173.1
 
-.preheader:                                       ; preds = %bb.o, %.loopexit
-  %.sroa.0105.1175 = phi i64 [ 1, %bb.o ], [ %i.cs, %.loopexit ] ; 5 uses
-  %.sroa.0105.0174 = phi i64 [ 0, %bb.o ], [ %.sroa.0105.1175, %.loopexit ]
-  %i.ct = icmp ult i64 %.sroa.0105.1175, %.sroa.0.1
-  br i1 %i.ct, label %.lr.ph173, label %.loopexit
+.lr.ph173.1:                                      ; preds = %.preheader.1
+  %11 = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
+  br label %.loopexit
 
-.lr.ph173:                                        ; preds = %.preheader
-  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.sroa.0105.0174 ; 2 uses
-  br label %bb.ag
+.loopexit:                                        ; preds = %25, %.lr.ph173.1
+  %.sroa.0107.0172.1 = phi i64 [ 2, %.lr.ph173.1 ], [ %i.cs, %25 ] ; 2 uses
+  %i.cs = add i64 %.sroa.0107.0172.1, 1           ; 2 uses
+  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.sroa.0107.0172.1 ; 2 uses
+  %13 = load i64, ptr %12, align 8, !noundef !79  ; 4 uses
+  %14 = icmp ult i64 %13, %5
+  br i1 %14, label %15, label %bb.ai
 
-bb.ab:                                            ; preds = %.loopexit
+15:                                               ; preds = %.loopexit
+  %16 = load i64, ptr %11, align 8, !noundef !79  ; 4 uses
+  %17 = icmp ult i64 %16, %5
+  br i1 %17, label %18, label %bb.ak
+
+18:                                               ; preds = %15
+  %19 = getelementptr inbounds nuw i8, ptr %4, i64 %13
+  %20 = load i8, ptr %19, align 1, !noundef !79
+  %21 = getelementptr inbounds nuw i8, ptr %4, i64 %16
+  %22 = load i8, ptr %21, align 1, !noundef !79
+  %23 = icmp ult i8 %20, %22
+  br i1 %23, label %24, label %25
+
+24:                                               ; preds = %18
+  store i64 %16, ptr %12, align 8
+  store i64 %13, ptr %11, align 8
+  br label %25
+
+25:                                               ; preds = %24, %18
+  %exitcond273.not.1 = icmp eq i64 %i.cs, %.sroa.0.1
+  br i1 %exitcond273.not.1, label %.loopexit.1, label %.loopexit
+
+.loopexit.1:                                      ; preds = %25
+  %cond533 = icmp eq i64 %.sroa.0.1, 4
+  br i1 %cond533, label %.lr.ph173.2, label %bb.ab
+
+.lr.ph173.2:                                      ; preds = %.loopexit.1
+  %26 = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
+  br label %.preheader
+
+.preheader:                                       ; preds = %39, %.lr.ph173.2
+  %.sroa.0105.1175 = phi i64 [ 3, %.lr.ph173.2 ], [ %27, %39 ] ; 2 uses
+  %27 = add i64 %.sroa.0105.1175, 1               ; 2 uses
+  %28 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.sroa.0105.1175 ; 2 uses
+  %29 = load i64, ptr %28, align 8, !noundef !79  ; 4 uses
+  %i.ct = icmp ult i64 %29, %5
+  br i1 %i.ct, label %30, label %bb.ai
+
+30:                                               ; preds = %.preheader
+  %31 = load i64, ptr %26, align 8, !noundef !79  ; 4 uses
+  %32 = icmp ult i64 %31, %5
+  br i1 %32, label %33, label %bb.ak
+
+33:                                               ; preds = %30
+  %34 = getelementptr inbounds nuw i8, ptr %4, i64 %29
+  %35 = load i8, ptr %34, align 1, !noundef !79
+  %36 = getelementptr inbounds nuw i8, ptr %4, i64 %31
+  %37 = load i8, ptr %36, align 1, !noundef !79
+  %38 = icmp ult i8 %35, %37
+  br i1 %38, label %.lr.ph173, label %39
+
+.lr.ph173:                                        ; preds = %33
+  store i64 %31, ptr %28, align 8
+  store i64 %29, ptr %26, align 8
+  br label %39
+
+39:                                               ; preds = %.lr.ph173, %33
+  %exitcond273.not.2 = icmp eq i64 %27, %.sroa.0.1
+  br i1 %exitcond273.not.2, label %bb.ab, label %.preheader
+
+bb.ab:                                            ; preds = %39, %.loopexit.1, %.preheader.1
   %i.cu = trunc i64 %3 to i8                      ; 5 uses
   %i.cv = load i64, ptr %i.a, align 8, !noundef !79 ; 4 uses
   tail call void @_ZN6brotli3enc17brotli_bit_stream15BrotliWriteBits17h35b6bcda16fa19feE(i8 noundef %i.cu, i64 noundef %i.cv, ptr noalias noundef nonnull align 8 dereferenceable(8) %8, ptr noalias noundef nonnull align 1 %9, i64 noundef %10)
@@ -640,8 +701,8 @@ bb.af:                                            ; preds = %bb.ad
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
 
-bb.ag:                                            ; preds = %.lr.ph173, %bb.al
-  %.sroa.0107.0172 = phi i64 [ %.sroa.0105.1175, %.lr.ph173 ], [ %i.di, %bb.al ] ; 2 uses
+bb.ag:                                            ; preds = %bb.o, %bb.al
+  %.sroa.0107.0172 = phi i64 [ 1, %bb.o ], [ %i.di, %bb.al ] ; 2 uses
   %i.di = add i64 %.sroa.0107.0172, 1             ; 2 uses
   %i.dj = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.sroa.0107.0172 ; 2 uses
   %i.dk = load i64, ptr %i.dj, align 8, !noundef !79 ; 4 uses
@@ -649,12 +710,13 @@ bb.ag:                                            ; preds = %.lr.ph173, %bb.al
   br i1 %i.dl, label %bb.ah, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ag
-  %i.dm = load i64, ptr %12, align 8, !noundef !79 ; 4 uses
+  %i.dm = load i64, ptr %i.a, align 8, !noundef !79 ; 4 uses
   %i.dn = icmp ult i64 %i.dm, %5
   br i1 %i.dn, label %bb.aj, label %bb.ak
 
-bb.ai:                                            ; preds = %bb.ag
-  tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %i.dk, i64 noundef %5, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1648) #43
+bb.ai:                                            ; preds = %.preheader, %.loopexit, %bb.ag
+  %.lcssa = phi i64 [ %13, %.loopexit ], [ %i.dk, %bb.ag ], [ %29, %.preheader ]
+  tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %.lcssa, i64 noundef %5, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1648) #43
   unreachable
 
 bb.aj:                                            ; preds = %bb.ah
@@ -665,17 +727,18 @@ bb.aj:                                            ; preds = %bb.ah
   %i.ds = icmp ult i8 %i.dp, %i.dr
   br i1 %i.ds, label %bb.am, label %bb.al
 
-bb.ak:                                            ; preds = %bb.ah
-  tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %i.dm, i64 noundef %5, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1649) #43
+bb.ak:                                            ; preds = %30, %15, %bb.ah
+  %.lcssa463 = phi i64 [ %16, %15 ], [ %i.dm, %bb.ah ], [ %31, %30 ]
+  tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %.lcssa463, i64 noundef %5, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1649) #43
   unreachable
 
 bb.al:                                            ; preds = %bb.aj, %bb.am
   %exitcond273.not = icmp eq i64 %i.di, %.sroa.0.1
-  br i1 %exitcond273.not, label %.loopexit, label %bb.ag
+  br i1 %exitcond273.not, label %.preheader.1, label %bb.ag
 
 bb.am:                                            ; preds = %bb.aj
   store i64 %i.dm, ptr %i.dj, align 8
-  store i64 %i.dk, ptr %12, align 8
+  store i64 %i.dk, ptr %i.a, align 8
   br label %bb.al
 
 .lr.ph157:                                        ; preds = %.lr.ph157.preheader, %bb.au
@@ -838,7 +901,7 @@ bb.be:                                            ; preds = %.lr.ph.preheader
 
 bb.bf:                                            ; preds = %.lr.ph.preheader, %bb.bh
   %.sroa.020.1 = phi i64 [ %.sroa.020.0136459, %.lr.ph.preheader ], [ %i.fu, %bb.bh ] ; 2 uses
-  %.sroa.0.1 = phi i64 [ %.sroa.0.0138457, %.lr.ph.preheader ], [ %i.fs, %bb.bh ] ; 8 uses
+  %.sroa.0.1 = phi i64 [ %.sroa.0.0138457, %.lr.ph.preheader ], [ %i.fs, %bb.bh ] ; 10 uses
   %i.fp = add nuw nsw i64 %.sroa.010.0137458, 1   ; 8 uses
   %i.fq = icmp eq i64 %.sroa.020.1, 0
   br i1 %i.fq, label %._crit_edge, label %.lr.ph
@@ -1241,26 +1304,23 @@ define internal fastcc noundef i64 @_ZN6brotli3enc19backward_references2hq17Find
   %i.e = load i32, ptr %i.d, align 8, !noundef !79
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   store <4 x i32> splat (i32 268435455), ptr %i.b, align 16
-  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.f, align 16
-  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.g, align 16
-  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 48
+  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.h, align 16
-  %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64
+  %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.i, align 16
-  %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 80
+  %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 80 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.j, align 16
-  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 96
+  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 96 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.k, align 16
-  %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 112
+  %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 112 ; 2 uses
   store <4 x i32> splat (i32 268435455), ptr %i.l, align 16
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 128
-  store <4 x i32> splat (i32 268435455), ptr %i.m, align 16
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 144
-  store i32 268435455, ptr %i.n, align 16
   %i.o = getelementptr inbounds nuw i8, ptr %i.b, i64 148
-  store i32 268435455, ptr %i.o, align 4
   %i.p = and i64 %6, %4                           ; 9 uses
   %i.q = icmp eq i32 %i.e, 11
   %. = select i1 %i.q, i64 64, i64 16
@@ -1365,11 +1425,11 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.bh, label %.lr.ph.split.us.split.split, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.k, %.lr.ph.split.us.split.split, %bb.h, %.lr.ph.split.us.split.us, %.lr.ph.split, %.split
-  %.lcssa115 = phi i64 [ 1, %.split ], [ 1, %.lr.ph.split ], [ %i.y, %.lr.ph.split.us.split.us ], [ %i.aw, %bb.h ], [ 1, %.lr.ph.split.us.split.split ], [ 1, %bb.k ] ; 2 uses
+  %.lcssa115 = phi i64 [ 1, %.split ], [ 1, %.lr.ph.split ], [ %i.y, %.lr.ph.split.us.split.us ], [ %i.aw, %bb.h ], [ 1, %.lr.ph.split.us.split.split ], [ 1, %bb.k ] ; 3 uses
   %.sroa.03.0.lcssa = phi i64 [ 0, %.split ], [ 0, %.lr.ph.split ], [ %.sroa.03.0123.us.us, %.lr.ph.split.us.split.us ], [ %.sroa.03.1.us.us, %bb.h ], [ 0, %.lr.ph.split.us.split.split ], [ 0, %bb.k ] ; 5 uses
   store i64 %.lcssa115, ptr %i.c, align 8
   %i.bi = icmp ult i64 %.lcssa115, %7
-  br i1 %i.bi, label %bb.m, label %12
+  br i1 %i.bi, label %bb.m, label %bb.n
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   %i.bj = icmp eq i64 %8, 0
@@ -1398,58 +1458,56 @@ bb.l:                                             ; preds = %.lr.ph.split
 
 bb.m:                                             ; preds = %._crit_edge
   %.not = icmp ugt i64 %.sroa.03.0.lcssa, %11
-  br i1 %.not, label %bb.n, label %17, !prof !81
+  br i1 %.not, label %bb.o, label %bb.p, !prof !81
 
-12:                                               ; preds = %._crit_edge, %17
-  %.sroa.03.2 = phi i64 [ %21, %17 ], [ %.sroa.03.0.lcssa, %._crit_edge ] ; 4 uses
-  br label %bb.o
+bb.n:                                             ; preds = %._crit_edge, %bb.p
+  %12 = phi i64 [ %.pre, %bb.p ], [ %.lcssa115, %._crit_edge ]
+  %.sroa.03.2 = phi i64 [ %21, %bb.p ], [ %.sroa.03.0.lcssa, %._crit_edge ] ; 4 uses
+  store <4 x i32> splat (i32 268435455), ptr %i.b, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.f, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.g, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.h, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.i, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.j, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.k, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.l, align 16
+  store <4 x i32> splat (i32 268435455), ptr %i.m, align 16
+  store i32 268435455, ptr %i.n, align 16
+  store i32 268435455, ptr %i.o, align 4
+  %13 = add i64 %12, 1
+  %.sroa.0.0.i51 = tail call noundef i64 @llvm.umax.i64(i64 %13, i64 4) ; 3 uses
+  %.not48 = icmp eq ptr %1, null
+  br i1 %.not48, label %.loopexit, label %bb.q
 
-bb.n:                                             ; preds = %bb.m
+bb.o:                                             ; preds = %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr @186, ptr %i.a, align 8
-  %13 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %13, align 8
-  %14 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store ptr null, ptr %14, align 8
-  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store ptr inttoptr (i64 8 to ptr), ptr %15, align 8
-  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 0, ptr %16, align 8
+  %14 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store i64 1, ptr %14, align 8
+  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
+  store ptr null, ptr %15, align 8
+  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store ptr inttoptr (i64 8 to ptr), ptr %16, align 8
+  %17 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store i64 0, ptr %17, align 8
   call void @_ZN4core9panicking9panic_fmt17h92c8e5abe71dd8d1E(ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(48) %i.a, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1750) #43
   unreachable
 
-17:                                               ; preds = %bb.m
+bb.p:                                             ; preds = %bb.m
   %18 = getelementptr inbounds nuw [8 x i8], ptr %10, i64 %.sroa.03.0.lcssa
   %19 = sub nuw i64 %11, %.sroa.03.0.lcssa
   %20 = call fastcc noundef i64 @_ZN6brotli3enc19backward_references19hash_to_binary_tree22StoreAndFindMatchesH1017h1a8db7e0f3094503E(ptr noalias noundef align 8 dereferenceable(104) %0, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3, i64 noundef %6, i64 noundef %4, i64 noundef %5, i64 noundef %7, i64 noundef %8, ptr noalias noundef align 8 dereferenceable(8) %i.c, ptr noalias noundef nonnull align 8 %18, i64 noundef %19)
   %21 = add i64 %20, %.sroa.03.0.lcssa
-  br label %12
+  %.pre = load i64, ptr %i.c, align 8
+  br label %bb.n
 
-bb.o:                                             ; preds = %12, %bb.o
-  %.sroa.0.0191 = phi i64 [ 0, %12 ], [ %spec.select79, %bb.o ] ; 3 uses
-  %22 = icmp eq i64 %.sroa.0.0191, 37             ; 2 uses
-  %23 = add nuw nsw i64 %.sroa.0.0191, 1
-  %spec.select79 = select i1 %22, i64 37, i64 %23 ; 2 uses
-  %24 = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %.sroa.0.0191
-  store i32 268435455, ptr %24, align 4
-  %.not.i = icmp samesign ugt i64 %spec.select79, 37
-  %or.cond82 = select i1 %22, i1 true, i1 %.not.i
-  br i1 %or.cond82, label %bb.p, label %bb.o
-
-bb.p:                                             ; preds = %bb.o
-  %25 = load i64, ptr %i.c, align 8, !noundef !79
-  %26 = add i64 %25, 1
-  %.sroa.0.0.i51 = tail call noundef i64 @llvm.umax.i64(i64 %26, i64 4) ; 3 uses
-  %.not48 = icmp eq ptr %1, null
-  br i1 %.not48, label %.loopexit, label %bb.q
-
-.loopexit:                                        ; preds = %bb.x, %bb.v, %bb.r, %bb.p
-  %.sroa.03.3 = phi i64 [ %.sroa.03.2, %bb.r ], [ %.sroa.03.2, %bb.p ], [ %.sroa.03.2, %bb.v ], [ %.sroa.03.5, %bb.x ]
+.loopexit:                                        ; preds = %bb.x, %bb.v, %bb.r, %bb.n
+  %.sroa.03.3 = phi i64 [ %.sroa.03.2, %bb.r ], [ %.sroa.03.2, %bb.n ], [ %.sroa.03.2, %bb.v ], [ %.sroa.03.5, %bb.x ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   ret i64 %.sroa.03.3
 
-bb.q:                                             ; preds = %bb.p
+bb.q:                                             ; preds = %bb.n
   %i.bk = icmp ugt i64 %i.p, %3
   br i1 %i.bk, label %bb.s, label %bb.r, !prof !81
 
@@ -1852,12 +1910,12 @@ bb.a:
   br i1 %.not84.not, label %.outer._crit_edge, label %.preheader4
 
 .loopexit5:                                       ; preds = %bb.al, %.preheader4
-  %14 = icmp ult i64 %.sroa.055.163, %10
-  %15 = add i64 %.sroa.055.163, 1
-  br i1 %14, label %.preheader4, label %.preheader3
+  %14 = add i64 %.sroa.055.163, 1
+  %exitcond153.not = icmp eq i64 %.sroa.055.163, %10
+  br i1 %exitcond153.not, label %.preheader3, label %.preheader4
 
 .preheader4:                                      ; preds = %bb.a, %.loopexit5
-  %.sroa.055.163 = phi i64 [ %15, %.loopexit5 ], [ 1, %bb.a ] ; 6 uses
+  %.sroa.055.163 = phi i64 [ %14, %.loopexit5 ], [ 1, %bb.a ] ; 6 uses
   %.sroa.055.062 = phi i64 [ %.sroa.055.163, %.loopexit5 ], [ 0, %bb.a ] ; 3 uses
   %i.c = icmp ult i64 %.sroa.055.163, %10
   br i1 %i.c, label %.lr.ph, label %.loopexit5
@@ -2260,12 +2318,12 @@ bb.a:
   br i1 %.not84.not, label %.outer._crit_edge, label %.preheader4
 
 .loopexit5:                                       ; preds = %bb.al, %.preheader4
-  %14 = icmp ult i64 %.sroa.055.163, %10
-  %15 = add i64 %.sroa.055.163, 1
-  br i1 %14, label %.preheader4, label %.preheader3
+  %14 = add i64 %.sroa.055.163, 1
+  %exitcond153.not = icmp eq i64 %.sroa.055.163, %10
+  br i1 %exitcond153.not, label %.preheader3, label %.preheader4
 
 .preheader4:                                      ; preds = %bb.a, %.loopexit5
-  %.sroa.055.163 = phi i64 [ %15, %.loopexit5 ], [ 1, %bb.a ] ; 6 uses
+  %.sroa.055.163 = phi i64 [ %14, %.loopexit5 ], [ 1, %bb.a ] ; 6 uses
   %.sroa.055.062 = phi i64 [ %.sroa.055.163, %.loopexit5 ], [ 0, %bb.a ] ; 3 uses
   %i.c = icmp ult i64 %.sroa.055.163, %10
   br i1 %i.c, label %.lr.ph, label %.loopexit5
@@ -2668,12 +2726,12 @@ bb.a:
   br i1 %.not84.not, label %.outer._crit_edge, label %.preheader4
 
 .loopexit5:                                       ; preds = %bb.al, %.preheader4
-  %14 = icmp ult i64 %.sroa.055.163, %10
-  %15 = add i64 %.sroa.055.163, 1
-  br i1 %14, label %.preheader4, label %.preheader3
+  %14 = add i64 %.sroa.055.163, 1
+  %exitcond153.not = icmp eq i64 %.sroa.055.163, %10
+  br i1 %exitcond153.not, label %.preheader3, label %.preheader4
 
 .preheader4:                                      ; preds = %bb.a, %.loopexit5
-  %.sroa.055.163 = phi i64 [ %15, %.loopexit5 ], [ 1, %bb.a ] ; 6 uses
+  %.sroa.055.163 = phi i64 [ %14, %.loopexit5 ], [ 1, %bb.a ] ; 6 uses
   %.sroa.055.062 = phi i64 [ %.sroa.055.163, %.loopexit5 ], [ 0, %bb.a ] ; 3 uses
   %i.c = icmp ult i64 %.sroa.055.163, %10
   br i1 %i.c, label %.lr.ph, label %.loopexit5

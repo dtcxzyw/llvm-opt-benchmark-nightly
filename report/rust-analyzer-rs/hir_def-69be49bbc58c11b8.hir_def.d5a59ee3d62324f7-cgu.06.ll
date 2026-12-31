@@ -205,17 +205,16 @@ bb.d:                                             ; preds = %_RNvMs0_NvCsileJQcQ
   br label %bb.x
 
 bb.e:                                             ; preds = %.noexc48, %bb.c
-  %.sroa.5.0 = phi i32 [ %2, %bb.c ], [ %.sroa.3.0.i39, %.noexc48 ] ; 2 uses
+  %.sroa.5.0 = phi i32 [ %2, %bb.c ], [ %.sroa.64.sroa.6.0.copyload.i, %.noexc48 ] ; 2 uses
   %.sroa.04.0 = phi i32 [ %1, %bb.c ], [ %.sroa.64.sroa.5.0.copyload.i, %.noexc48 ] ; 2 uses
   %.sroa.0.0 = phi ptr [ %i.i, %bb.c ], [ %i.ae, %.noexc48 ] ; 5 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 200
   %.sroa.02.0.copyload.i = load i32, ptr %i.ad, align 8, !alias.scope !9476
   %.not.i38 = icmp eq i32 %.sroa.02.0.copyload.i, 0 ; 2 uses
   %.sroa.64.sroa.6.0..sroa.64.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 212
-  %.sroa.64.sroa.6.0.copyload.i = load i32, ptr %.sroa.64.sroa.6.0..sroa.64.0..sroa_idx.sroa_idx.i, align 4, !alias.scope !9476 ; 3 uses
+  %.sroa.64.sroa.6.0.copyload.i = load i32, ptr %.sroa.64.sroa.6.0..sroa.64.0..sroa_idx.sroa_idx.i, align 4, !alias.scope !9476 ; 4 uses
   %.sroa.64.sroa.5.0..sroa.64.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 208
   %.sroa.64.sroa.5.0.copyload.i = load i32, ptr %.sroa.64.sroa.5.0..sroa.64.0..sroa_idx.sroa_idx.i, align 8, !alias.scope !9476 ; 5 uses
-  %.sroa.3.0.i39 = select i1 %.not.i38, i32 undef, i32 %.sroa.64.sroa.6.0.copyload.i ; 2 uses
   %.not3374 = icmp eq i32 %.sroa.64.sroa.5.0.copyload.i, 0
   %.not33 = select i1 %.not.i38, i1 true, i1 %.not3374
   br i1 %.not33, label %.thread67, label %bb.f
@@ -287,12 +286,16 @@ _RNvMs0_NvCsileJQcQObtj_7hir_defsi_1__NtB7_10ModuleIdLt11ingredient_.exit.i41: ;
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
   %i.bc = load i32, ptr %i.bb, align 8, !noalias !9480, !noundef !110
   %.not.i44 = icmp eq i32 %i.bc, 0
-  br i1 %.not.i44, label %.thread67, label %bb.e
+  br i1 %.not.i44, label %.thread67.split.loop.exit, label %bb.e
 
-.thread67:                                        ; preds = %.noexc48, %bb.e
-  %.sroa.5.1 = phi i32 [ %.sroa.5.0, %bb.e ], [ %.sroa.3.0.i39, %.noexc48 ]
-  %.sroa.04.1 = phi i32 [ %.sroa.04.0, %bb.e ], [ %.sroa.64.sroa.5.0.copyload.i, %.noexc48 ]
-  %.sroa.0.1 = phi ptr [ %.sroa.0.0, %bb.e ], [ %i.ae, %.noexc48 ]
+.thread67.split.loop.exit:                        ; preds = %.noexc48
+  %.sroa.3.0.i39.le = select i1 %.not.i38, i32 undef, i32 %.sroa.64.sroa.6.0.copyload.i
+  br label %.thread67
+
+.thread67:                                        ; preds = %bb.e, %.thread67.split.loop.exit
+  %.sroa.5.1 = phi i32 [ %.sroa.3.0.i39.le, %.thread67.split.loop.exit ], [ %.sroa.5.0, %bb.e ]
+  %.sroa.04.1 = phi i32 [ %.sroa.64.sroa.5.0.copyload.i, %.thread67.split.loop.exit ], [ %.sroa.04.0, %bb.e ]
+  %.sroa.0.1 = phi ptr [ %i.ae, %.thread67.split.loop.exit ], [ %.sroa.0.0, %bb.e ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   %i.bd = load i64, ptr %i.aa, align 8, !alias.scope !9481, !noundef !110 ; 2 uses
   %i.be = icmp ugt i64 %i.bd, 1

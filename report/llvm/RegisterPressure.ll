@@ -93,7 +93,7 @@ bb.d:                                             ; preds = %bb.b
 _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; preds = %bb.c, %bb.d
   %.sroa.0.0.i = phi ptr [ %i.w, %bb.c ], [ %i.af, %bb.d ] ; 2 uses
   %storemerge.i = phi i32 [ %i.ab, %bb.c ], [ %i.aj, %bb.d ]
-  %i.ak = load i32, ptr %.sroa.0.0.i, align 4, !tbaa !267
+  %i.ak = load i32, ptr %.sroa.0.0.i, align 4, !tbaa !267 ; 2 uses
   %i.al = icmp eq i32 %i.ak, -1
   br i1 %i.al, label %.loopexit, label %.lr.ph
 
@@ -106,8 +106,8 @@ _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; pred
   br label %select.unfold
 
 select.unfold:                                    ; preds = %.lr.ph, %select.unfold
-  %.sroa.0.011 = phi ptr [ %.sroa.0.0.i, %.lr.ph ], [ %i.bc, %select.unfold ] ; 3 uses
-  %4 = load i32, ptr %.sroa.0.011, align 4, !tbaa !267
+  %4 = phi i32 [ %i.ak, %.lr.ph ], [ %i.bd, %select.unfold ]
+  %.sroa.0.011 = phi ptr [ %.sroa.0.0.i, %.lr.ph ], [ %i.bc, %select.unfold ] ; 2 uses
   %i.ar = zext i32 %4 to i64
   %i.as = getelementptr inbounds nuw [4 x i8], ptr %i.an, i64 %i.ar ; 2 uses
   %i.at = load i32, ptr %i.as, align 4, !tbaa !267
@@ -122,7 +122,7 @@ select.unfold:                                    ; preds = %.lr.ph, %select.unf
   %i.bb = tail call i32 @llvm.umax.i32(i32 %i.az, i32 %i.ba)
   store i32 %i.bb, ptr %i.ax, align 4, !tbaa !267
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.0.011, i64 4 ; 2 uses
-  %i.bd = load i32, ptr %i.bc, align 4, !tbaa !267
+  %i.bd = load i32, ptr %i.bc, align 4, !tbaa !267 ; 2 uses
   %i.be = icmp eq i32 %i.bd, -1
   br i1 %i.be, label %.loopexit, label %select.unfold
 
@@ -525,7 +525,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit
 
 _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; preds = %bb.b, %bb.c
-  %.sroa.0.0 = phi ptr [ %i.s, %bb.b ], [ %i.ab, %bb.c ] ; 2 uses
+  %.sroa.0.0 = phi ptr [ %i.s, %bb.b ], [ %i.ab, %bb.c ] ; 3 uses
   %storemerge = phi i32 [ %i.x, %bb.b ], [ %i.af, %bb.c ] ; 2 uses
   %i.ag = load i32, ptr %.sroa.0.0, align 4, !tbaa !267
   %i.ah = icmp eq i32 %i.ag, -1
@@ -534,6 +534,7 @@ _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; pred
   br i1 %i.ah, label %.critedge, label %.preheader65.preheader
 
 .preheader65.preheader:                           ; preds = %_ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit
+  %.pre.pre.pre = load i32, ptr %.sroa.0.0, align 4, !tbaa !267
   %.039.ptr.ptr.ptr76.1 = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 3 uses
   %.039.ptr.ptr.ptr76.2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %.039.ptr.ptr.ptr76.3 = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
@@ -552,10 +553,10 @@ _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; pred
   br label %.preheader65
 
 .preheader65:                                     ; preds = %.preheader65.preheader, %select.unfold
-  %.sroa.049.091 = phi ptr [ %i.ct, %select.unfold ], [ %.sroa.0.0, %.preheader65.preheader ] ; 2 uses
+  %.pre.pre = phi i32 [ %i.cu, %select.unfold ], [ %.pre.pre.pre, %.preheader65.preheader ] ; 18 uses
+  %.sroa.049.091 = phi ptr [ %i.ct, %select.unfold ], [ %.sroa.0.0, %.preheader65.preheader ]
   %i.aj = load i16, ptr %0, align 2, !tbaa !428   ; 3 uses
   %.not62 = icmp eq i16 %i.aj, 0
-  %.pre.pre = load i32, ptr %.sroa.049.091, align 4, !tbaa !267 ; 18 uses
   br i1 %.not62, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %.preheader65
@@ -806,7 +807,7 @@ bb.ak:                                            ; preds = %.lr.ph88
 
 select.unfold:                                    ; preds = %bb.aj, %.critedge4
   %i.ct = getelementptr inbounds nuw i8, ptr %.sroa.049.091, i64 4 ; 2 uses
-  %i.cu = load i32, ptr %i.ct, align 4, !tbaa !267
+  %i.cu = load i32, ptr %i.ct, align 4, !tbaa !267 ; 2 uses
   %i.cv = icmp eq i32 %i.cu, -1
   br i1 %i.cv, label %.critedge, label %.preheader65
 

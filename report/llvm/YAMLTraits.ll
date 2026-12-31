@@ -202,8 +202,8 @@ _ZN4llvm24SpecificBumpPtrAllocatorINS_4yaml5Input13SequenceHNodeEE8AllocateEm.ex
   %i.cc = getelementptr inbounds nuw i8, ptr %1, i64 76
   store i8 0, ptr %i.cc, align 4, !tbaa !261
   call void @_ZN4llvm4yaml12SequenceNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %1) #32
-  %i.cd = getelementptr inbounds nuw i8, ptr %1, i64 80
-  %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !262
+  %i.cd = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
+  %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !262 ; 2 uses
   %.not.i113 = icmp eq ptr %i.ce, null
   br i1 %.not.i113, label %.critedge, label %.lr.ph249
 
@@ -211,12 +211,11 @@ _ZN4llvm24SpecificBumpPtrAllocatorINS_4yaml5Input13SequenceHNodeEE8AllocateEm.ex
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.cg = getelementptr inbounds nuw i8, ptr %.0.i112, i64 16 ; 3 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %.0.i112, i64 24 ; 3 uses
-  %14 = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   br label %bb.z
 
 bb.z:                                             ; preds = %.lr.ph249, %_ZNSt6vectorIPN4llvm4yaml5Input5HNodeESaIS4_EE9push_backERKS4_.exit
-  %15 = load ptr, ptr %14, align 8, !tbaa !262
-  %i.ci = call noundef ptr @_ZN4llvm4yaml5Input12createHNodesEPNS0_4NodeE(ptr noundef nonnull align 8 dereferenceable(640) %0, ptr noundef nonnull %15) ; 2 uses
+  %14 = phi ptr [ %i.ce, %.lr.ph249 ], [ %i.dg, %_ZNSt6vectorIPN4llvm4yaml5Input5HNodeESaIS4_EE9push_backERKS4_.exit ]
+  %i.ci = call noundef ptr @_ZN4llvm4yaml5Input12createHNodesEPNS0_4NodeE(ptr noundef nonnull align 8 dereferenceable(640) %0, ptr noundef nonnull %14) ; 2 uses
   %i.cj = load i32, ptr %i.cf, align 8, !tbaa !72
   %.not241 = icmp eq i32 %i.cj, 0
   br i1 %.not241, label %bb.aa, label %.critedge
@@ -286,7 +285,7 @@ _ZNSt6vectorIPN4llvm4yaml5Input5HNodeESaIS4_EE17_M_realloc_insertIJRKS4_EEEvN9__
 
 _ZNSt6vectorIPN4llvm4yaml5Input5HNodeESaIS4_EE9push_backERKS4_.exit: ; preds = %bb.ab, %_ZNSt6vectorIPN4llvm4yaml5Input5HNodeESaIS4_EE17_M_realloc_insertIJRKS4_EEEvN9__gnu_cxx17__normal_iteratorIPS4_S6_EEDpOT_.exit
   call void @_ZN4llvm4yaml12SequenceNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %1) #32
-  %i.dg = load ptr, ptr %14, align 8, !tbaa !262
+  %i.dg = load ptr, ptr %i.cd, align 8, !tbaa !262 ; 2 uses
   %.not116 = icmp eq ptr %i.dg, null
   br i1 %.not116, label %.critedge, label %bb.z
 
@@ -350,8 +349,8 @@ _ZN4llvm24SpecificBumpPtrAllocatorINS_4yaml5Input8MapHNodeEE8AllocateEm.exit: ; 
   %i.ec = getelementptr inbounds nuw i8, ptr %1, i64 76
   store i8 0, ptr %i.ec, align 4, !tbaa !267
   call void @_ZN4llvm4yaml11MappingNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %1) #32
-  %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 80
-  %i.ee = load ptr, ptr %i.ed, align 8, !tbaa !268
+  %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
+  %i.ee = load ptr, ptr %i.ed, align 8, !tbaa !268 ; 2 uses
   %.not.i124 = icmp eq ptr %i.ee, null
   br i1 %.not.i124, label %.critedge88, label %.lr.ph247
 
@@ -370,12 +369,11 @@ _ZN4llvm24SpecificBumpPtrAllocatorINS_4yaml5Input8MapHNodeEE8AllocateEm.exit: ; 
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   %.sroa.41.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.ep = getelementptr inbounds nuw i8, ptr %.0.i123, i64 20 ; 2 uses
-  %16 = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   br label %bb.ak
 
 bb.ak:                                            ; preds = %.lr.ph247, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit
-  %17 = load ptr, ptr %16, align 8, !tbaa !268    ; 2 uses
-  %i.eq = call noundef ptr @_ZN4llvm4yaml12KeyValueNode6getKeyEv(ptr noundef nonnull align 8 dereferenceable(88) %17) #32 ; 7 uses
+  %15 = phi ptr [ %i.ee, %.lr.ph247 ], [ %i.gu, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ] ; 2 uses
+  %i.eq = call noundef ptr @_ZN4llvm4yaml12KeyValueNode6getKeyEv(ptr noundef nonnull align 8 dereferenceable(88) %15) #32 ; 7 uses
   %.not126 = icmp eq ptr %i.eq, null
   br i1 %.not126, label %_ZN4llvm19dyn_cast_if_presentINS_4yaml10ScalarNodeENS1_4NodeEEEDaPT0_.exit, label %bb.al
 
@@ -388,7 +386,7 @@ bb.al:                                            ; preds = %bb.ak
 
 _ZN4llvm19dyn_cast_if_presentINS_4yaml10ScalarNodeENS1_4NodeEEEDaPT0_.exit: ; preds = %bb.al, %bb.ak
   %.0128 = phi ptr [ %spec.select127, %bb.al ], [ null, %bb.ak ] ; 2 uses
-  %i.eu = call noundef ptr @_ZN4llvm4yaml12KeyValueNode8getValueEv(ptr noundef nonnull align 8 dereferenceable(88) %17) #32 ; 2 uses
+  %i.eu = call noundef ptr @_ZN4llvm4yaml12KeyValueNode8getValueEv(ptr noundef nonnull align 8 dereferenceable(88) %15) #32 ; 2 uses
   %i.ev = icmp ne ptr %.0128, null                ; 2 uses
   %i.ew = icmp ne ptr %i.eu, null                 ; 2 uses
   %or.cond = and i1 %i.ev, %i.ew
@@ -562,7 +560,7 @@ _ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEp
   %i.gt = getelementptr inbounds nuw i8, ptr %i.gr, i64 16
   store <2 x ptr> %i.fz, ptr %i.gt, align 8, !tbaa !126
   call void @_ZN4llvm4yaml11MappingNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %1) #32
-  %i.gu = load ptr, ptr %16, align 8, !tbaa !268
+  %i.gu = load ptr, ptr %i.ed, align 8, !tbaa !268 ; 2 uses
   %.not160 = icmp eq ptr %i.gu, null
   br i1 %.not160, label %.critedge88, label %bb.ak
 

@@ -205,11 +205,11 @@ bigint_mul_pow2.exit1556:                         ; preds = %bigint_mul_pow2.exi
   %i.bgu = phi i32 [ %i.baj, %._crit_edge5946 ], [ %i.auh, %._crit_edge5929 ], [ %i.auh, %._crit_edge5937 ], [ %.ph8971, %bigint_mul_pow2.exit1556.sink.split ] ; 2 uses
   %i.bgv = load i32, ptr %7, align 8, !tbaa !130  ; 4 uses
   %i.bgw = icmp ult i32 %i.bgv, %i.bgu
-  br i1 %i.bgw, label %bigint_cmp.exit1613.thread.a, label %bb.jf
+  br i1 %i.bgw, label %bb.ji, label %bb.jf
 
 bb.jf:                                            ; preds = %bigint_mul_pow2.exit1556
   %i.bgx = icmp ugt i32 %i.bgv, %i.bgu
-  br i1 %i.bgx, label %bigint_cmp.exit1613.thread.a, label %.preheader5079
+  br i1 %i.bgx, label %bb.ji, label %.preheader5079
 
 .preheader5079:                                   ; preds = %bb.jf
   %.not.i16079844 = icmp eq i32 %i.bgv, 0
@@ -225,35 +225,25 @@ bb.jg:                                            ; preds = %bb.jh
   br i1 %.not.i1607, label %bigint_cmp.exit1613.thread4170, label %bb.jh, !llvm.loop !16
 
 bb.jh:                                            ; preds = %.lr.ph9847, %bb.jg
-  %.016.i16059846 = phi i32 [ undef, %.lr.ph9847 ], [ %.1.i1610, %bb.jg ]
   %indvars.iv70779845 = phi i64 [ %i.bgy, %.lr.ph9847 ], [ %i.bgz, %bb.jg ] ; 3 uses
   %i.bha = getelementptr [8 x i8], ptr %7, i64 %indvars.iv70779845
-  %i.bhb = load i64, ptr %i.bha, align 8, !tbaa !106 ; 3 uses
+  %i.bhb = load i64, ptr %i.bha, align 8, !tbaa !106 ; 2 uses
   %i.bhc = getelementptr [8 x i8], ptr %8, i64 %indvars.iv70779845
-  %i.bhd = load i64, ptr %i.bhc, align 8, !tbaa !106 ; 3 uses
-  %.not4943 = icmp ult i64 %i.bhb, %i.bhd
-  %.not4944 = icmp ugt i64 %i.bhb, %i.bhd
-  %..016.i1608 = select i1 %.not4944, i32 1, i32 %.016.i16059846
-  %.1.i1610 = select i1 %.not4943, i32 -1, i32 %..016.i1608 ; 3 uses
+  %i.bhd = load i64, ptr %i.bhc, align 8, !tbaa !106 ; 2 uses
   %cond.i1611 = icmp eq i64 %i.bhb, %i.bhd
-  br i1 %cond.i1611, label %bb.jg, label %bigint_cmp.exit1613, !llvm.loop !16
+  br i1 %cond.i1611, label %bb.jg, label %bigint_cmp.exit1613.thread.a, !llvm.loop !16
 
-bigint_cmp.exit1613:                              ; preds = %bb.jh
-  %.not989.i561 = icmp eq i32 %.1.i1610, 0
-  br i1 %.not989.i561, label %bigint_cmp.exit1613.thread4170, label %bigint_cmp.exit1613.thread.a, !prof !124
-
-bigint_cmp.exit1613.thread.a:                     ; preds = %bigint_mul_pow2.exit1556, %bb.jf, %bigint_cmp.exit1613
-  %.2.i16124169 = phi i32 [ %.1.i1610, %bigint_cmp.exit1613 ], [ -1, %bigint_mul_pow2.exit1556 ], [ 1, %bb.jf ]
-  %15 = icmp sgt i32 %.2.i16124169, 0
-  %i.bhe = zext i1 %15 to i64
+bigint_cmp.exit1613.thread.a:                     ; preds = %bb.jh
+  %.not4943 = icmp uge i64 %i.bhb, %i.bhd
+  %i.bhe = zext i1 %.not4943 to i64
   br label %bb.ji
 
-bigint_cmp.exit1613.thread4170:                   ; preds = %bb.jg, %.preheader5079, %bigint_cmp.exit1613
+bigint_cmp.exit1613.thread4170:                   ; preds = %bb.jg, %.preheader5079
   %i.bhf = and i64 %.0.i1505.ph, 1
   br label %bb.ji
 
-bb.ji:                                            ; preds = %bigint_cmp.exit1613.thread4170, %bigint_cmp.exit1613.thread.a
-  %.pn.i562 = phi i64 [ %i.bhe, %bigint_cmp.exit1613.thread.a ], [ %i.bhf, %bigint_cmp.exit1613.thread4170 ]
+bb.ji:                                            ; preds = %bb.jf, %bigint_mul_pow2.exit1556, %bigint_cmp.exit1613.thread.a, %bigint_cmp.exit1613.thread4170
+  %.pn.i562 = phi i64 [ %i.bhf, %bigint_cmp.exit1613.thread4170 ], [ %i.bhe, %bigint_cmp.exit1613.thread.a ], [ 0, %bigint_mul_pow2.exit1556 ], [ 1, %bb.jf ]
   %.0895.i563 = add nuw nsw i64 %.pn.i562, %.0.i1505.ph ; 2 uses
   %i.bhg = icmp eq i64 %.0895.i563, 9218868437227405312
   br i1 %i.bhg, label %bb.jj, label %bb.jo, !prof !45
@@ -656,11 +646,11 @@ bigint_mul_pow2.exit:                             ; preds = %bigint_mul_pow2.exi
   %i.gfj = phi i32 [ %i.fyy, %._crit_edge5720 ], [ %i.fsw, %._crit_edge5703 ], [ %i.fsw, %._crit_edge5711 ], [ %.ph9012, %bigint_mul_pow2.exit.sink.split ] ; 2 uses
   %i.gfk = load i32, ptr %5, align 8, !tbaa !130  ; 4 uses
   %i.gfl = icmp ult i32 %i.gfk, %i.gfj
-  br i1 %i.gfl, label %bigint_cmp.exit.thread.a, label %bb.agl
+  br i1 %i.gfl, label %bb.ago, label %bb.agl
 
 bb.agl:                                           ; preds = %bigint_mul_pow2.exit
   %i.gfm = icmp ugt i32 %i.gfk, %i.gfj
-  br i1 %i.gfm, label %bigint_cmp.exit.thread.a, label %.preheader5117
+  br i1 %i.gfm, label %bb.ago, label %.preheader5117
 
 .preheader5117:                                   ; preds = %bb.agl
   %.not.i16029830 = icmp eq i32 %i.gfk, 0
@@ -676,35 +666,25 @@ bb.agm:                                           ; preds = %bb.agn
   br i1 %.not.i1602, label %bigint_cmp.exit.thread4317, label %bb.agn, !llvm.loop !16
 
 bb.agn:                                           ; preds = %.lr.ph9833, %bb.agm
-  %.016.i9832 = phi i32 [ undef, %.lr.ph9833 ], [ %.1.i1603, %bb.agm ]
   %indvars.iv70169831 = phi i64 [ %i.gfn, %.lr.ph9833 ], [ %i.gfo, %bb.agm ] ; 3 uses
   %i.gfp = getelementptr [8 x i8], ptr %5, i64 %indvars.iv70169831
-  %i.gfq = load i64, ptr %i.gfp, align 8, !tbaa !106 ; 3 uses
+  %i.gfq = load i64, ptr %i.gfp, align 8, !tbaa !106 ; 2 uses
   %i.gfr = getelementptr [8 x i8], ptr %6, i64 %indvars.iv70169831
-  %i.gfs = load i64, ptr %i.gfr, align 8, !tbaa !106 ; 3 uses
-  %.not4869 = icmp ult i64 %i.gfq, %i.gfs
-  %.not4870 = icmp ugt i64 %i.gfq, %i.gfs
-  %..016.i = select i1 %.not4870, i32 1, i32 %.016.i9832
-  %.1.i1603 = select i1 %.not4869, i32 -1, i32 %..016.i ; 3 uses
+  %i.gfs = load i64, ptr %i.gfr, align 8, !tbaa !106 ; 2 uses
   %cond.i = icmp eq i64 %i.gfq, %i.gfs
-  br i1 %cond.i, label %bb.agm, label %bigint_cmp.exit, !llvm.loop !16
+  br i1 %cond.i, label %bb.agm, label %bigint_cmp.exit.thread.a, !llvm.loop !16
 
-bigint_cmp.exit:                                  ; preds = %bb.agn
-  %.not989.i692 = icmp eq i32 %.1.i1603, 0
-  br i1 %.not989.i692, label %bigint_cmp.exit.thread4317, label %bigint_cmp.exit.thread.a, !prof !124
-
-bigint_cmp.exit.thread.a:                         ; preds = %bigint_mul_pow2.exit, %bb.agl, %bigint_cmp.exit
-  %.2.i16044316 = phi i32 [ %.1.i1603, %bigint_cmp.exit ], [ -1, %bigint_mul_pow2.exit ], [ 1, %bb.agl ]
-  %16 = icmp sgt i32 %.2.i16044316, 0
-  %i.gft = zext i1 %16 to i64
+bigint_cmp.exit.thread.a:                         ; preds = %bb.agn
+  %.not4869 = icmp uge i64 %i.gfq, %i.gfs
+  %i.gft = zext i1 %.not4869 to i64
   br label %bb.ago
 
-bigint_cmp.exit.thread4317:                       ; preds = %bb.agm, %.preheader5117, %bigint_cmp.exit
+bigint_cmp.exit.thread4317:                       ; preds = %bb.agm, %.preheader5117
   %i.gfu = and i64 %.0.i1504.ph, 1
   br label %bb.ago
 
-bb.ago:                                           ; preds = %bigint_cmp.exit.thread4317, %bigint_cmp.exit.thread.a
-  %.pn.i693 = phi i64 [ %i.gft, %bigint_cmp.exit.thread.a ], [ %i.gfu, %bigint_cmp.exit.thread4317 ]
+bb.ago:                                           ; preds = %bb.agl, %bigint_mul_pow2.exit, %bigint_cmp.exit.thread.a, %bigint_cmp.exit.thread4317
+  %.pn.i693 = phi i64 [ %i.gfu, %bigint_cmp.exit.thread4317 ], [ %i.gft, %bigint_cmp.exit.thread.a ], [ 0, %bigint_mul_pow2.exit ], [ 1, %bb.agl ]
   %.0895.i694 = add nuw nsw i64 %.pn.i693, %.0.i1504.ph ; 2 uses
   %i.gfv = icmp eq i64 %.0895.i694, 9218868437227405312
   br i1 %i.gfv, label %bb.agp, label %bb.agu, !prof !45
@@ -1107,11 +1087,11 @@ bigint_mul_pow2.exit1592:                         ; preds = %bigint_mul_pow2.exi
   %i.itj = phi i32 [ %i.imy, %._crit_edge6424 ], [ %i.igw, %._crit_edge6407 ], [ %i.igw, %._crit_edge6415 ], [ %.ph9063, %bigint_mul_pow2.exit1592.sink.split ] ; 2 uses
   %i.itk = load i32, ptr %11, align 8, !tbaa !130 ; 4 uses
   %i.itl = icmp ult i32 %i.itk, %i.itj
-  br i1 %i.itl, label %bigint_cmp.exit1631.thread.a, label %bb.aru
+  br i1 %i.itl, label %bb.arx, label %bb.aru
 
 bb.aru:                                           ; preds = %bigint_mul_pow2.exit1592
   %i.itm = icmp ugt i32 %i.itk, %i.itj
-  br i1 %i.itm, label %bigint_cmp.exit1631.thread.a, label %.preheader4989
+  br i1 %i.itm, label %bb.arx, label %.preheader4989
 
 .preheader4989:                                   ; preds = %bb.aru
   %.not.i16259882 = icmp eq i32 %i.itk, 0
@@ -1127,35 +1107,25 @@ bb.arv:                                           ; preds = %bb.arw
   br i1 %.not.i1625, label %bigint_cmp.exit1631.thread4385, label %bb.arw, !llvm.loop !16
 
 bb.arw:                                           ; preds = %.lr.ph9885, %bb.arv
-  %.016.i16239884 = phi i32 [ undef, %.lr.ph9885 ], [ %.1.i1628, %bb.arv ]
   %indvars.iv71999883 = phi i64 [ %i.itn, %.lr.ph9885 ], [ %i.ito, %bb.arv ] ; 3 uses
   %i.itp = getelementptr [8 x i8], ptr %11, i64 %indvars.iv71999883
-  %i.itq = load i64, ptr %i.itp, align 8, !tbaa !106 ; 3 uses
+  %i.itq = load i64, ptr %i.itp, align 8, !tbaa !106 ; 2 uses
   %i.itr = getelementptr [8 x i8], ptr %12, i64 %indvars.iv71999883
-  %i.its = load i64, ptr %i.itr, align 8, !tbaa !106 ; 3 uses
-  %.not4781 = icmp ult i64 %i.itq, %i.its
-  %.not4782 = icmp ugt i64 %i.itq, %i.its
-  %..016.i1626 = select i1 %.not4782, i32 1, i32 %.016.i16239884
-  %.1.i1628 = select i1 %.not4781, i32 -1, i32 %..016.i1626 ; 3 uses
+  %i.its = load i64, ptr %i.itr, align 8, !tbaa !106 ; 2 uses
   %cond.i1629 = icmp eq i64 %i.itq, %i.its
-  br i1 %cond.i1629, label %bb.arv, label %bigint_cmp.exit1631, !llvm.loop !16
+  br i1 %cond.i1629, label %bb.arv, label %bigint_cmp.exit1631.thread.a, !llvm.loop !16
 
-bigint_cmp.exit1631:                              ; preds = %bb.arw
-  %.not989.i = icmp eq i32 %.1.i1628, 0
-  br i1 %.not989.i, label %bigint_cmp.exit1631.thread4385, label %bigint_cmp.exit1631.thread.a, !prof !124
-
-bigint_cmp.exit1631.thread.a:                     ; preds = %bigint_mul_pow2.exit1592, %bb.aru, %bigint_cmp.exit1631
-  %.2.i16304384 = phi i32 [ %.1.i1628, %bigint_cmp.exit1631 ], [ -1, %bigint_mul_pow2.exit1592 ], [ 1, %bb.aru ]
-  %17 = icmp sgt i32 %.2.i16304384, 0
-  %i.itt = zext i1 %17 to i64
+bigint_cmp.exit1631.thread.a:                     ; preds = %bb.arw
+  %.not4781 = icmp uge i64 %i.itq, %i.its
+  %i.itt = zext i1 %.not4781 to i64
   br label %bb.arx
 
-bigint_cmp.exit1631.thread4385:                   ; preds = %bb.arv, %.preheader4989, %bigint_cmp.exit1631
+bigint_cmp.exit1631.thread4385:                   ; preds = %bb.arv, %.preheader4989
   %i.itu = and i64 %.0.i1509.ph, 1
   br label %bb.arx
 
-bb.arx:                                           ; preds = %bigint_cmp.exit1631.thread4385, %bigint_cmp.exit1631.thread.a
-  %.pn.i360 = phi i64 [ %i.itt, %bigint_cmp.exit1631.thread.a ], [ %i.itu, %bigint_cmp.exit1631.thread4385 ]
+bb.arx:                                           ; preds = %bb.aru, %bigint_mul_pow2.exit1592, %bigint_cmp.exit1631.thread.a, %bigint_cmp.exit1631.thread4385
+  %.pn.i360 = phi i64 [ %i.itu, %bigint_cmp.exit1631.thread4385 ], [ %i.itt, %bigint_cmp.exit1631.thread.a ], [ 0, %bigint_mul_pow2.exit1592 ], [ 1, %bb.aru ]
   %.0895.i = add nuw nsw i64 %.pn.i360, %.0.i1509.ph ; 2 uses
   %i.itv = icmp eq i64 %.0895.i, 9218868437227405312
   br i1 %i.itv, label %bb.ary, label %bb.asd, !prof !45
@@ -1558,11 +1528,11 @@ bigint_mul_pow2.exit1574:                         ; preds = %bigint_mul_pow2.exi
   %i.npp = phi i32 [ %i.nje, %._crit_edge6226 ], [ %i.ndc, %._crit_edge6209 ], [ %i.ndc, %._crit_edge6217 ], [ %.ph9105, %bigint_mul_pow2.exit1574.sink.split ] ; 2 uses
   %i.npq = load i32, ptr %9, align 8, !tbaa !130  ; 4 uses
   %i.npr = icmp ult i32 %i.npq, %i.npp
-  br i1 %i.npr, label %bigint_cmp.exit1622.thread.a, label %bb.bof
+  br i1 %i.npr, label %bb.boi, label %bb.bof
 
 bb.bof:                                           ; preds = %bigint_mul_pow2.exit1574
   %i.nps = icmp ugt i32 %i.npq, %i.npp
-  br i1 %i.nps, label %bigint_cmp.exit1622.thread.a, label %.preheader5027
+  br i1 %i.nps, label %bb.boi, label %.preheader5027
 
 .preheader5027:                                   ; preds = %bb.bof
   %.not.i16169868 = icmp eq i32 %i.npq, 0
@@ -1578,35 +1548,25 @@ bb.bog:                                           ; preds = %bb.boh
   br i1 %.not.i1616, label %bigint_cmp.exit1622.thread4534, label %bb.boh, !llvm.loop !16
 
 bb.boh:                                           ; preds = %.lr.ph9871, %bb.bog
-  %.016.i16149870 = phi i32 [ undef, %.lr.ph9871 ], [ %.1.i1619, %bb.bog ]
   %indvars.iv71389869 = phi i64 [ %i.npt, %.lr.ph9871 ], [ %i.npu, %bb.bog ] ; 3 uses
   %i.npv = getelementptr [8 x i8], ptr %9, i64 %indvars.iv71389869
-  %i.npw = load i64, ptr %i.npv, align 8, !tbaa !106 ; 3 uses
+  %i.npw = load i64, ptr %i.npv, align 8, !tbaa !106 ; 2 uses
   %i.npx = getelementptr [8 x i8], ptr %10, i64 %indvars.iv71389869
-  %i.npy = load i64, ptr %i.npx, align 8, !tbaa !106 ; 3 uses
-  %.not4711 = icmp ult i64 %i.npw, %i.npy
-  %.not4712 = icmp ugt i64 %i.npw, %i.npy
-  %..016.i1617 = select i1 %.not4712, i32 1, i32 %.016.i16149870
-  %.1.i1619 = select i1 %.not4711, i32 -1, i32 %..016.i1617 ; 3 uses
+  %i.npy = load i64, ptr %i.npx, align 8, !tbaa !106 ; 2 uses
   %cond.i1620 = icmp eq i64 %i.npw, %i.npy
-  br i1 %cond.i1620, label %bb.bog, label %bigint_cmp.exit1622, !llvm.loop !16
+  br i1 %cond.i1620, label %bb.bog, label %bigint_cmp.exit1622.thread.a, !llvm.loop !16
 
-bigint_cmp.exit1622:                              ; preds = %bb.boh
-  %.not989.i430 = icmp eq i32 %.1.i1619, 0
-  br i1 %.not989.i430, label %bigint_cmp.exit1622.thread4534, label %bigint_cmp.exit1622.thread.a, !prof !124
-
-bigint_cmp.exit1622.thread.a:                     ; preds = %bigint_mul_pow2.exit1574, %bb.bof, %bigint_cmp.exit1622
-  %.2.i16214533 = phi i32 [ %.1.i1619, %bigint_cmp.exit1622 ], [ -1, %bigint_mul_pow2.exit1574 ], [ 1, %bb.bof ]
-  %18 = icmp sgt i32 %.2.i16214533, 0
-  %i.npz = zext i1 %18 to i64
+bigint_cmp.exit1622.thread.a:                     ; preds = %bb.boh
+  %.not4711 = icmp uge i64 %i.npw, %i.npy
+  %i.npz = zext i1 %.not4711 to i64
   br label %bb.boi
 
-bigint_cmp.exit1622.thread4534:                   ; preds = %bb.bog, %.preheader5027, %bigint_cmp.exit1622
+bigint_cmp.exit1622.thread4534:                   ; preds = %bb.bog, %.preheader5027
   %i.nqa = and i64 %.0.i1507.ph, 1
   br label %bb.boi
 
-bb.boi:                                           ; preds = %bigint_cmp.exit1622.thread4534, %bigint_cmp.exit1622.thread.a
-  %.pn.i431 = phi i64 [ %i.npz, %bigint_cmp.exit1622.thread.a ], [ %i.nqa, %bigint_cmp.exit1622.thread4534 ]
+bb.boi:                                           ; preds = %bb.bof, %bigint_mul_pow2.exit1574, %bigint_cmp.exit1622.thread.a, %bigint_cmp.exit1622.thread4534
+  %.pn.i431 = phi i64 [ %i.nqa, %bigint_cmp.exit1622.thread4534 ], [ %i.npz, %bigint_cmp.exit1622.thread.a ], [ 0, %bigint_mul_pow2.exit1574 ], [ 1, %bb.bof ]
   %.0895.i432 = add nuw nsw i64 %.pn.i431, %.0.i1507.ph ; 2 uses
   %i.nqb = icmp eq i64 %.0895.i432, 9218868437227405312
   br i1 %i.nqb, label %bb.boj, label %bb.boo, !prof !45
@@ -2009,11 +1969,11 @@ bigint_mul_pow2.exit:                             ; preds = %bigint_mul_pow2.exi
   %i.azr = phi i32 [ %i.atg, %._crit_edge903 ], [ %i.ane, %._crit_edge886 ], [ %i.ane, %._crit_edge894 ], [ %.ph1369, %bigint_mul_pow2.exit.sink.split ] ; 2 uses
   %i.azs = load i32, ptr %6, align 8, !tbaa !130  ; 4 uses
   %i.azt = icmp ult i32 %i.azs, %i.azr
-  br i1 %i.azt, label %bigint_cmp.exit.thread.a, label %bb.ib
+  br i1 %i.azt, label %bb.ie, label %bb.ib
 
 bb.ib:                                            ; preds = %bigint_mul_pow2.exit
   %i.azu = icmp ugt i32 %i.azs, %i.azr
-  br i1 %i.azu, label %bigint_cmp.exit.thread.a, label %.preheader733
+  br i1 %i.azu, label %bb.ie, label %.preheader733
 
 .preheader733:                                    ; preds = %bb.ib
   %.not.i2731459 = icmp eq i32 %i.azs, 0
@@ -2029,35 +1989,25 @@ bb.ic:                                            ; preds = %bb.id
   br i1 %.not.i273, label %bigint_cmp.exit.thread623, label %bb.id, !llvm.loop !16
 
 bb.id:                                            ; preds = %.lr.ph1462, %bb.ic
-  %.016.i1461 = phi i32 [ undef, %.lr.ph1462 ], [ %.1.i274, %bb.ic ]
   %indvars.iv11021460 = phi i64 [ %i.azv, %.lr.ph1462 ], [ %i.azw, %bb.ic ] ; 3 uses
   %i.azx = getelementptr [8 x i8], ptr %6, i64 %indvars.iv11021460
-  %i.azy = load i64, ptr %i.azx, align 8, !tbaa !106 ; 3 uses
+  %i.azy = load i64, ptr %i.azx, align 8, !tbaa !106 ; 2 uses
   %i.azz = getelementptr [8 x i8], ptr %7, i64 %indvars.iv11021460
-  %i.baa = load i64, ptr %i.azz, align 8, !tbaa !106 ; 3 uses
-  %.not709 = icmp ult i64 %i.azy, %i.baa
-  %.not710 = icmp ugt i64 %i.azy, %i.baa
-  %..016.i = select i1 %.not710, i32 1, i32 %.016.i1461
-  %.1.i274 = select i1 %.not709, i32 -1, i32 %..016.i ; 3 uses
+  %i.baa = load i64, ptr %i.azz, align 8, !tbaa !106 ; 2 uses
   %cond.i = icmp eq i64 %i.azy, %i.baa
-  br i1 %cond.i, label %bb.ic, label %bigint_cmp.exit, !llvm.loop !16
+  br i1 %cond.i, label %bb.ic, label %bigint_cmp.exit.thread.a, !llvm.loop !16
 
-bigint_cmp.exit:                                  ; preds = %bb.id
-  %.not989.i = icmp eq i32 %.1.i274, 0
-  br i1 %.not989.i, label %bigint_cmp.exit.thread623, label %bigint_cmp.exit.thread.a, !prof !124
-
-bigint_cmp.exit.thread.a:                         ; preds = %bigint_mul_pow2.exit, %bb.ib, %bigint_cmp.exit
-  %.2.i275622 = phi i32 [ %.1.i274, %bigint_cmp.exit ], [ -1, %bigint_mul_pow2.exit ], [ 1, %bb.ib ]
-  %8 = icmp sgt i32 %.2.i275622, 0
-  %i.bab = zext i1 %8 to i64
+bigint_cmp.exit.thread.a:                         ; preds = %bb.id
+  %.not709 = icmp uge i64 %i.azy, %i.baa
+  %i.bab = zext i1 %.not709 to i64
   br label %bb.ie
 
-bigint_cmp.exit.thread623:                        ; preds = %bb.ic, %.preheader733, %bigint_cmp.exit
+bigint_cmp.exit.thread623:                        ; preds = %bb.ic, %.preheader733
   %i.bac = and i64 %.0.i254.ph, 1
   br label %bb.ie
 
-bb.ie:                                            ; preds = %bigint_cmp.exit.thread623, %bigint_cmp.exit.thread.a
-  %.pn.i = phi i64 [ %i.bab, %bigint_cmp.exit.thread.a ], [ %i.bac, %bigint_cmp.exit.thread623 ]
+bb.ie:                                            ; preds = %bb.ib, %bigint_mul_pow2.exit, %bigint_cmp.exit.thread.a, %bigint_cmp.exit.thread623
+  %.pn.i = phi i64 [ %i.bac, %bigint_cmp.exit.thread623 ], [ %i.bab, %bigint_cmp.exit.thread.a ], [ 0, %bigint_mul_pow2.exit ], [ 1, %bb.ib ]
   %.0895.i = add nuw nsw i64 %.pn.i, %.0.i254.ph  ; 2 uses
   %i.bad = icmp eq i64 %.0895.i, 9218868437227405312
   br i1 %i.bad, label %bb.if, label %bb.ij, !prof !45
@@ -2460,11 +2410,11 @@ bigint_mul_pow2.exit:                             ; preds = %bigint_mul_pow2.exi
   %i.azd = phi i32 [ %i.ass, %._crit_edge332 ], [ %i.amq, %._crit_edge315 ], [ %i.amq, %._crit_edge323 ], [ %.ph614, %bigint_mul_pow2.exit.sink.split ] ; 2 uses
   %i.aze = load i32, ptr %5, align 8, !tbaa !130  ; 4 uses
   %i.azf = icmp ult i32 %i.aze, %i.azd
-  br i1 %i.azf, label %bigint_cmp.exit.thread.a, label %bb.id
+  br i1 %i.azf, label %bb.ig, label %bb.id
 
 bb.id:                                            ; preds = %bigint_mul_pow2.exit
   %i.azg = icmp ugt i32 %i.aze, %i.azd
-  br i1 %i.azg, label %bigint_cmp.exit.thread.a, label %.preheader
+  br i1 %i.azg, label %bb.ig, label %.preheader
 
 .preheader:                                       ; preds = %bb.id
   %.not.i45653 = icmp eq i32 %i.aze, 0
@@ -2480,35 +2430,25 @@ bb.ie:                                            ; preds = %bb.if
   br i1 %.not.i45, label %bigint_cmp.exit.thread133, label %bb.if, !llvm.loop !16
 
 bb.if:                                            ; preds = %.lr.ph656, %bb.ie
-  %.016.i655 = phi i32 [ undef, %.lr.ph656 ], [ %.1.i46, %bb.ie ]
   %indvars.iv429654 = phi i64 [ %i.azh, %.lr.ph656 ], [ %i.azi, %bb.ie ] ; 3 uses
   %i.azj = getelementptr [8 x i8], ptr %5, i64 %indvars.iv429654
-  %i.azk = load i64, ptr %i.azj, align 8, !tbaa !106 ; 3 uses
+  %i.azk = load i64, ptr %i.azj, align 8, !tbaa !106 ; 2 uses
   %i.azl = getelementptr [8 x i8], ptr %6, i64 %indvars.iv429654
-  %i.azm = load i64, ptr %i.azl, align 8, !tbaa !106 ; 3 uses
-  %.not184 = icmp ult i64 %i.azk, %i.azm
-  %.not185 = icmp ugt i64 %i.azk, %i.azm
-  %..016.i = select i1 %.not185, i32 1, i32 %.016.i655
-  %.1.i46 = select i1 %.not184, i32 -1, i32 %..016.i ; 3 uses
+  %i.azm = load i64, ptr %i.azl, align 8, !tbaa !106 ; 2 uses
   %cond.i = icmp eq i64 %i.azk, %i.azm
-  br i1 %cond.i, label %bb.ie, label %bigint_cmp.exit, !llvm.loop !16
+  br i1 %cond.i, label %bb.ie, label %bigint_cmp.exit.thread.a, !llvm.loop !16
 
-bigint_cmp.exit:                                  ; preds = %bb.if
-  %.not989.i = icmp eq i32 %.1.i46, 0
-  br i1 %.not989.i, label %bigint_cmp.exit.thread133, label %bigint_cmp.exit.thread.a, !prof !124
-
-bigint_cmp.exit.thread.a:                         ; preds = %bigint_mul_pow2.exit, %bb.id, %bigint_cmp.exit
-  %.2.i47132 = phi i32 [ %.1.i46, %bigint_cmp.exit ], [ -1, %bigint_mul_pow2.exit ], [ 1, %bb.id ]
-  %7 = icmp sgt i32 %.2.i47132, 0
-  %i.azn = zext i1 %7 to i64
+bigint_cmp.exit.thread.a:                         ; preds = %bb.if
+  %.not184 = icmp uge i64 %i.azk, %i.azm
+  %i.azn = zext i1 %.not184 to i64
   br label %bb.ig
 
-bigint_cmp.exit.thread133:                        ; preds = %bb.ie, %.preheader, %bigint_cmp.exit
+bigint_cmp.exit.thread133:                        ; preds = %bb.ie, %.preheader
   %i.azo = and i64 %.0.i28.ph, 1
   br label %bb.ig
 
-bb.ig:                                            ; preds = %bigint_cmp.exit.thread133, %bigint_cmp.exit.thread.a
-  %.pn.i = phi i64 [ %i.azn, %bigint_cmp.exit.thread.a ], [ %i.azo, %bigint_cmp.exit.thread133 ]
+bb.ig:                                            ; preds = %bb.id, %bigint_mul_pow2.exit, %bigint_cmp.exit.thread.a, %bigint_cmp.exit.thread133
+  %.pn.i = phi i64 [ %i.azo, %bigint_cmp.exit.thread133 ], [ %i.azn, %bigint_cmp.exit.thread.a ], [ 0, %bigint_mul_pow2.exit ], [ 1, %bb.id ]
   %.0895.i = add nuw nsw i64 %.pn.i, %.0.i28.ph   ; 2 uses
   %i.azp = icmp eq i64 %.0895.i, 9218868437227405312
   br i1 %i.azp, label %bb.ih, label %bb.il, !prof !45
@@ -2911,11 +2851,11 @@ bigint_mul_pow2.exit:                             ; preds = %bigint_mul_pow2.exi
   %i.bcl = phi i32 [ %i.awa, %._crit_edge4367 ], [ %i.apy, %._crit_edge4350 ], [ %i.apy, %._crit_edge4358 ], [ %.ph5659, %bigint_mul_pow2.exit.sink.split ] ; 2 uses
   %i.bcm = load i32, ptr %3, align 8, !tbaa !130  ; 4 uses
   %i.bcn = icmp ult i32 %i.bcm, %i.bcl
-  br i1 %i.bcn, label %bigint_cmp.exit.thread.a, label %bb.iv
+  br i1 %i.bcn, label %bb.iy, label %bb.iv
 
 bb.iv:                                            ; preds = %bigint_mul_pow2.exit
   %i.bco = icmp ugt i32 %i.bcm, %i.bcl
-  br i1 %i.bco, label %bigint_cmp.exit.thread.a, label %.preheader3540
+  br i1 %i.bco, label %bb.iy, label %.preheader3540
 
 .preheader3540:                                   ; preds = %bb.iv
   %.not.i15685988 = icmp eq i32 %i.bcm, 0
@@ -2931,35 +2871,25 @@ bb.iw:                                            ; preds = %bb.ix
   br i1 %.not.i1568, label %bigint_cmp.exit.thread3162, label %bb.ix, !llvm.loop !16
 
 bb.ix:                                            ; preds = %.lr.ph5991.a, %bb.iw
-  %.016.i5990 = phi i32 [ undef, %.lr.ph5991.a ], [ %.1.i1569, %bb.iw ]
   %indvars.iv48055989 = phi i64 [ %i.bcp, %.lr.ph5991.a ], [ %i.bcq, %bb.iw ] ; 3 uses
   %i.bcr = getelementptr [8 x i8], ptr %3, i64 %indvars.iv48055989
-  %i.bcs = load i64, ptr %i.bcr, align 8, !tbaa !106 ; 3 uses
+  %i.bcs = load i64, ptr %i.bcr, align 8, !tbaa !106 ; 2 uses
   %i.bct = getelementptr [8 x i8], ptr %4, i64 %indvars.iv48055989
-  %i.bcu = load i64, ptr %i.bct, align 8, !tbaa !106 ; 3 uses
-  %.not3508 = icmp ult i64 %i.bcs, %i.bcu
-  %.not3509 = icmp ugt i64 %i.bcs, %i.bcu
-  %..016.i = select i1 %.not3509, i32 1, i32 %.016.i5990
-  %.1.i1569 = select i1 %.not3508, i32 -1, i32 %..016.i ; 3 uses
+  %i.bcu = load i64, ptr %i.bct, align 8, !tbaa !106 ; 2 uses
   %cond.i = icmp eq i64 %i.bcs, %i.bcu
-  br i1 %cond.i, label %bb.iw, label %bigint_cmp.exit, !llvm.loop !16
+  br i1 %cond.i, label %bb.iw, label %bigint_cmp.exit.thread.a, !llvm.loop !16
 
-bigint_cmp.exit:                                  ; preds = %bb.ix
-  %.not989.i1032 = icmp eq i32 %.1.i1569, 0
-  br i1 %.not989.i1032, label %bigint_cmp.exit.thread3162, label %bigint_cmp.exit.thread.a, !prof !124
-
-bigint_cmp.exit.thread.a:                         ; preds = %bigint_mul_pow2.exit, %bb.iv, %bigint_cmp.exit
-  %.2.i15703161 = phi i32 [ %.1.i1569, %bigint_cmp.exit ], [ -1, %bigint_mul_pow2.exit ], [ 1, %bb.iv ]
-  %10 = icmp sgt i32 %.2.i15703161, 0
-  %i.bcv = zext i1 %10 to i64
+bigint_cmp.exit.thread.a:                         ; preds = %bb.ix
+  %.not3508 = icmp uge i64 %i.bcs, %i.bcu
+  %i.bcv = zext i1 %.not3508 to i64
   br label %bb.iy
 
-bigint_cmp.exit.thread3162:                       ; preds = %bb.iw, %.preheader3540, %bigint_cmp.exit
+bigint_cmp.exit.thread3162:                       ; preds = %bb.iw, %.preheader3540
   %i.bcw = and i64 %.0.i1497.ph, 1
   br label %bb.iy
 
-bb.iy:                                            ; preds = %bigint_cmp.exit.thread3162, %bigint_cmp.exit.thread.a
-  %.pn.i1033 = phi i64 [ %i.bcv, %bigint_cmp.exit.thread.a ], [ %i.bcw, %bigint_cmp.exit.thread3162 ]
+bb.iy:                                            ; preds = %bb.iv, %bigint_mul_pow2.exit, %bigint_cmp.exit.thread.a, %bigint_cmp.exit.thread3162
+  %.pn.i1033 = phi i64 [ %i.bcw, %bigint_cmp.exit.thread3162 ], [ %i.bcv, %bigint_cmp.exit.thread.a ], [ 0, %bigint_mul_pow2.exit ], [ 1, %bb.iv ]
   %.0895.i1034 = add nuw nsw i64 %.pn.i1033, %.0.i1497.ph ; 2 uses
   %i.bcx = icmp eq i64 %.0895.i1034, 9218868437227405312
   br i1 %i.bcx, label %bb.iz, label %bb.je, !prof !45
@@ -3362,11 +3292,11 @@ bigint_mul_pow2.exit1540:                         ; preds = %bigint_mul_pow2.exi
   %i.eai = phi i32 [ %i.dtx, %._crit_edge4168 ], [ %i.dnv, %._crit_edge4151 ], [ %i.dnv, %._crit_edge4159 ], [ %.ph5672, %bigint_mul_pow2.exit1540.sink.split ] ; 2 uses
   %i.eaj = load i32, ptr %5, align 8, !tbaa !130  ; 4 uses
   %i.eak = icmp ult i32 %i.eaj, %i.eai
-  br i1 %i.eak, label %bigint_cmp.exit1579.thread.a, label %bb.wo
+  br i1 %i.eak, label %bb.wr, label %bb.wo
 
 bb.wo:                                            ; preds = %bigint_mul_pow2.exit1540
   %i.eal = icmp ugt i32 %i.eaj, %i.eai
-  br i1 %i.eal, label %bigint_cmp.exit1579.thread.a, label %.preheader3566
+  br i1 %i.eal, label %bb.wr, label %.preheader3566
 
 .preheader3566:                                   ; preds = %bb.wo
   %.not.i15735974 = icmp eq i32 %i.eaj, 0
@@ -3382,35 +3312,25 @@ bb.wp:                                            ; preds = %bb.wq
   br i1 %.not.i1573, label %bigint_cmp.exit1579.thread3215, label %bb.wq, !llvm.loop !16
 
 bb.wq:                                            ; preds = %.lr.ph5977, %bb.wp
-  %.016.i15715976 = phi i32 [ undef, %.lr.ph5977 ], [ %.1.i1576, %bb.wp ]
   %indvars.iv47445975 = phi i64 [ %i.eam, %.lr.ph5977 ], [ %i.ean, %bb.wp ] ; 3 uses
   %i.eao = getelementptr [8 x i8], ptr %5, i64 %indvars.iv47445975
-  %i.eap = load i64, ptr %i.eao, align 8, !tbaa !106 ; 3 uses
+  %i.eap = load i64, ptr %i.eao, align 8, !tbaa !106 ; 2 uses
   %i.eaq = getelementptr [8 x i8], ptr %6, i64 %indvars.iv47445975
-  %i.ear = load i64, ptr %i.eaq, align 8, !tbaa !106 ; 3 uses
-  %.not3452 = icmp ult i64 %i.eap, %i.ear
-  %.not3453 = icmp ugt i64 %i.eap, %i.ear
-  %..016.i1574 = select i1 %.not3453, i32 1, i32 %.016.i15715976
-  %.1.i1576 = select i1 %.not3452, i32 -1, i32 %..016.i1574 ; 3 uses
+  %i.ear = load i64, ptr %i.eaq, align 8, !tbaa !106 ; 2 uses
   %cond.i1577 = icmp eq i64 %i.eap, %i.ear
-  br i1 %cond.i1577, label %bb.wp, label %bigint_cmp.exit1579, !llvm.loop !16
+  br i1 %cond.i1577, label %bb.wp, label %bigint_cmp.exit1579.thread.a, !llvm.loop !16
 
-bigint_cmp.exit1579:                              ; preds = %bb.wq
-  %.not989.i901 = icmp eq i32 %.1.i1576, 0
-  br i1 %.not989.i901, label %bigint_cmp.exit1579.thread3215, label %bigint_cmp.exit1579.thread.a, !prof !124
-
-bigint_cmp.exit1579.thread.a:                     ; preds = %bigint_mul_pow2.exit1540, %bb.wo, %bigint_cmp.exit1579
-  %.2.i15783214 = phi i32 [ %.1.i1576, %bigint_cmp.exit1579 ], [ -1, %bigint_mul_pow2.exit1540 ], [ 1, %bb.wo ]
-  %11 = icmp sgt i32 %.2.i15783214, 0
-  %i.eas = zext i1 %11 to i64
+bigint_cmp.exit1579.thread.a:                     ; preds = %bb.wq
+  %.not3452 = icmp uge i64 %i.eap, %i.ear
+  %i.eas = zext i1 %.not3452 to i64
   br label %bb.wr
 
-bigint_cmp.exit1579.thread3215:                   ; preds = %bb.wp, %.preheader3566, %bigint_cmp.exit1579
+bigint_cmp.exit1579.thread3215:                   ; preds = %bb.wp, %.preheader3566
   %i.eat = and i64 %.0.i1498.ph, 1
   br label %bb.wr
 
-bb.wr:                                            ; preds = %bigint_cmp.exit1579.thread3215, %bigint_cmp.exit1579.thread.a
-  %.pn.i902 = phi i64 [ %i.eas, %bigint_cmp.exit1579.thread.a ], [ %i.eat, %bigint_cmp.exit1579.thread3215 ]
+bb.wr:                                            ; preds = %bb.wo, %bigint_mul_pow2.exit1540, %bigint_cmp.exit1579.thread.a, %bigint_cmp.exit1579.thread3215
+  %.pn.i902 = phi i64 [ %i.eat, %bigint_cmp.exit1579.thread3215 ], [ %i.eas, %bigint_cmp.exit1579.thread.a ], [ 0, %bigint_mul_pow2.exit1540 ], [ 1, %bb.wo ]
   %.0895.i903 = add nuw nsw i64 %.pn.i902, %.0.i1498.ph ; 2 uses
   %i.eau = icmp eq i64 %.0895.i903, 9218868437227405312
   br i1 %i.eau, label %bb.ws, label %bb.wx, !prof !45
@@ -3813,11 +3733,11 @@ bigint_mul_pow2.exit1558:                         ; preds = %bigint_mul_pow2.exi
   %i.irg = phi i32 [ %i.ikv, %._crit_edge3954 ], [ %i.iet, %._crit_edge3937 ], [ %i.iet, %._crit_edge3945 ], [ %.ph5723, %bigint_mul_pow2.exit1558.sink.split ] ; 2 uses
   %i.irh = load i32, ptr %7, align 8, !tbaa !130  ; 4 uses
   %i.iri = icmp ult i32 %i.irh, %i.irg
-  br i1 %i.iri, label %bigint_cmp.exit1588.thread.a, label %bb.arz
+  br i1 %i.iri, label %bb.asc, label %bb.arz
 
 bb.arz:                                           ; preds = %bigint_mul_pow2.exit1558
   %i.irj = icmp ugt i32 %i.irh, %i.irg
-  br i1 %i.irj, label %bigint_cmp.exit1588.thread.a, label %.preheader3604
+  br i1 %i.irj, label %bb.asc, label %.preheader3604
 
 .preheader3604:                                   ; preds = %bb.arz
   %.not.i15825960 = icmp eq i32 %i.irh, 0
@@ -3833,35 +3753,25 @@ bb.asa:                                           ; preds = %bb.asb
   br i1 %.not.i1582, label %bigint_cmp.exit1588.thread3316, label %bb.asb, !llvm.loop !16
 
 bb.asb:                                           ; preds = %.lr.ph5963, %bb.asa
-  %.016.i15805962 = phi i32 [ undef, %.lr.ph5963 ], [ %.1.i1585, %bb.asa ]
   %indvars.iv46835961 = phi i64 [ %i.irk, %.lr.ph5963 ], [ %i.irl, %bb.asa ] ; 3 uses
   %i.irm = getelementptr [8 x i8], ptr %7, i64 %indvars.iv46835961
-  %i.irn = load i64, ptr %i.irm, align 8, !tbaa !106 ; 3 uses
+  %i.irn = load i64, ptr %i.irm, align 8, !tbaa !106 ; 2 uses
   %i.iro = getelementptr [8 x i8], ptr %8, i64 %indvars.iv46835961
-  %i.irp = load i64, ptr %i.iro, align 8, !tbaa !106 ; 3 uses
-  %.not3396 = icmp ult i64 %i.irn, %i.irp
-  %.not3397 = icmp ugt i64 %i.irn, %i.irp
-  %..016.i1583 = select i1 %.not3397, i32 1, i32 %.016.i15805962
-  %.1.i1585 = select i1 %.not3396, i32 -1, i32 %..016.i1583 ; 3 uses
+  %i.irp = load i64, ptr %i.iro, align 8, !tbaa !106 ; 2 uses
   %cond.i1586 = icmp eq i64 %i.irn, %i.irp
-  br i1 %cond.i1586, label %bb.asa, label %bigint_cmp.exit1588, !llvm.loop !16
+  br i1 %cond.i1586, label %bb.asa, label %bigint_cmp.exit1588.thread.a, !llvm.loop !16
 
-bigint_cmp.exit1588:                              ; preds = %bb.asb
-  %.not989.i = icmp eq i32 %.1.i1585, 0
-  br i1 %.not989.i, label %bigint_cmp.exit1588.thread3316, label %bigint_cmp.exit1588.thread.a, !prof !124
-
-bigint_cmp.exit1588.thread.a:                     ; preds = %bigint_mul_pow2.exit1558, %bb.arz, %bigint_cmp.exit1588
-  %.2.i15873315 = phi i32 [ %.1.i1585, %bigint_cmp.exit1588 ], [ -1, %bigint_mul_pow2.exit1558 ], [ 1, %bb.arz ]
-  %12 = icmp sgt i32 %.2.i15873315, 0
-  %i.irq = zext i1 %12 to i64
+bigint_cmp.exit1588.thread.a:                     ; preds = %bb.asb
+  %.not3396 = icmp uge i64 %i.irn, %i.irp
+  %i.irq = zext i1 %.not3396 to i64
   br label %bb.asc
 
-bigint_cmp.exit1588.thread3316:                   ; preds = %bb.asa, %.preheader3604, %bigint_cmp.exit1588
+bigint_cmp.exit1588.thread3316:                   ; preds = %bb.asa, %.preheader3604
   %i.irr = and i64 %.0.i1500.ph, 1
   br label %bb.asc
 
-bb.asc:                                           ; preds = %bigint_cmp.exit1588.thread3316, %bigint_cmp.exit1588.thread.a
-  %.pn.i = phi i64 [ %i.irq, %bigint_cmp.exit1588.thread.a ], [ %i.irr, %bigint_cmp.exit1588.thread3316 ]
+bb.asc:                                           ; preds = %bb.arz, %bigint_mul_pow2.exit1558, %bigint_cmp.exit1588.thread.a, %bigint_cmp.exit1588.thread3316
+  %.pn.i = phi i64 [ %i.irr, %bigint_cmp.exit1588.thread3316 ], [ %i.irq, %bigint_cmp.exit1588.thread.a ], [ 0, %bigint_mul_pow2.exit1558 ], [ 1, %bb.arz ]
   %.0895.i = add nuw nsw i64 %.pn.i, %.0.i1500.ph ; 2 uses
   %i.irs = icmp eq i64 %.0895.i, 9218868437227405312
   br i1 %i.irs, label %bb.asd, label %bb.asi, !prof !45

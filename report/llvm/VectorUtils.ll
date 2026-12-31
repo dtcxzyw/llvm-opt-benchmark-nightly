@@ -205,22 +205,18 @@ bb.e:                                             ; preds = %._crit_edge
 
 .lr.ph:                                           ; preds = %.lr.ph, %bb.e
   %.01118 = phi ptr [ %i.ai, %.lr.ph ], [ %i.ad, %bb.e ] ; 2 uses
-  %.01217 = phi i1 [ %.1, %.lr.ph ], [ undef, %bb.e ]
   %i.ag = load i64, ptr %.01118, align 8, !tbaa !16 ; 2 uses
   %i.ah = icmp ne i64 %i.ag, %i.z                 ; 2 uses
-  %4 = icmp eq i64 %i.ag, %i.ab                   ; 2 uses
-  %..012 = select i1 %4, i1 true, i1 %.01217
-  %.1 = select i1 %i.ah, i1 %..012, i1 false      ; 2 uses
-  %.not21 = xor i1 %i.ah, true
-  %cond.not = or i1 %4, %.not21
+  %4 = icmp ne i64 %i.ag, %i.ab
+  %cond = and i1 %i.ah, %4
   %i.ai = getelementptr inbounds nuw i8, ptr %.01118, i64 8 ; 2 uses
-  %.not8 = icmp eq ptr %i.ai, %i.af
-  %or.cond = select i1 %cond.not, i1 true, i1 %.not8
-  br i1 %or.cond, label %_ZL26areDimsTransposedIn2DSlicellN4llvm8ArrayRefIlEE.exit, label %.lr.ph
+  %.not8 = icmp ne ptr %i.ai, %i.af
+  %or.cond = select i1 %cond, i1 %.not8, i1 false
+  br i1 %or.cond, label %.lr.ph, label %_ZL26areDimsTransposedIn2DSlicellN4llvm8ArrayRefIlEE.exit
 
 _ZL26areDimsTransposedIn2DSlicellN4llvm8ArrayRefIlEE.exit: ; preds = %.lr.ph
   %.pre = load ptr, ptr %3, align 8, !tbaa !24    ; 4 uses
-  br i1 %.1, label %bb.f, label %bb.g
+  br i1 %i.ah, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %_ZL26areDimsTransposedIn2DSlicellN4llvm8ArrayRefIlEE.exit
   %i.aj = getelementptr inbounds nuw i8, ptr %.pre, i64 8

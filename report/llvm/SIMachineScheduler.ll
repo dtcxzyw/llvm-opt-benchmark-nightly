@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.d
 _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; preds = %bb.e, %bb.f
   %.sroa.0.0.i = phi ptr [ %i.ar, %bb.e ], [ %i.ba, %bb.f ] ; 2 uses
   %storemerge.i = phi i32 [ %i.aw, %bb.e ], [ %i.be, %bb.f ]
-  %i.bf = load i32, ptr %.sroa.0.0.i, align 4, !tbaa !30
+  %i.bf = load i32, ptr %.sroa.0.0.i, align 4, !tbaa !30 ; 2 uses
   %i.bg = icmp eq i32 %i.bf, -1
   br i1 %i.bg, label %.loopexit40, label %.lr.ph
 
@@ -214,15 +214,15 @@ _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit: ; pred
   br label %select.unfold
 
 select.unfold:                                    ; preds = %.lr.ph, %select.unfold
-  %.sroa.025.041 = phi ptr [ %.sroa.0.0.i, %.lr.ph ], [ %i.bm, %select.unfold ] ; 2 uses
-  %5 = load i32, ptr %.sroa.025.041, align 4, !tbaa !30
+  %5 = phi i32 [ %i.bf, %.lr.ph ], [ %i.bn, %select.unfold ]
+  %.sroa.025.041 = phi ptr [ %.sroa.0.0.i, %.lr.ph ], [ %i.bm, %select.unfold ]
   %i.bi = zext i32 %5 to i64
   %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.bh, i64 %i.bi ; 2 uses
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !30
   %i.bl = sub i32 %i.bk, %storemerge.i
   store i32 %i.bl, ptr %i.bj, align 4, !tbaa !30
   %i.bm = getelementptr inbounds nuw i8, ptr %.sroa.025.041, i64 4 ; 2 uses
-  %i.bn = load i32, ptr %i.bm, align 4, !tbaa !30
+  %i.bn = load i32, ptr %i.bm, align 4, !tbaa !30 ; 2 uses
   %i.bo = icmp eq i32 %i.bn, -1
   br i1 %i.bo, label %.loopexit40, label %select.unfold
 
@@ -270,7 +270,7 @@ _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit14: ; pr
   %i.cq = load ptr, ptr %i.cp, align 8
   %i.cr = call noundef nonnull align 4 dereferenceable(8) ptr %i.cq(ptr noundef nonnull align 8 dereferenceable(316) %i.cc, ptr noundef %i.cj) #26, !inline_history !802
   %i.cs = load i32, ptr %i.cr, align 4, !tbaa !565
-  %i.ct = load i32, ptr %i.cn, align 4, !tbaa !30
+  %i.ct = load i32, ptr %i.cn, align 4, !tbaa !30 ; 2 uses
   %i.cu = icmp eq i32 %i.ct, -1
   br i1 %i.cu, label %.loopexit, label %.lr.ph46
 
@@ -279,15 +279,15 @@ _ZNK4llvm19MachineRegisterInfo15getPressureSetsENS_13VirtRegOrUnitE.exit14: ; pr
   br label %select.unfold34
 
 select.unfold34:                                  ; preds = %.lr.ph46, %select.unfold34
-  %.sroa.015.045 = phi ptr [ %i.cn, %.lr.ph46 ], [ %i.da, %select.unfold34 ] ; 2 uses
-  %6 = load i32, ptr %.sroa.015.045, align 4, !tbaa !30
+  %6 = phi i32 [ %i.ct, %.lr.ph46 ], [ %i.db, %select.unfold34 ]
+  %.sroa.015.045 = phi ptr [ %i.cn, %.lr.ph46 ], [ %i.da, %select.unfold34 ]
   %i.cw = zext i32 %6 to i64
   %i.cx = getelementptr inbounds nuw [4 x i8], ptr %i.cv, i64 %i.cw ; 2 uses
   %i.cy = load i32, ptr %i.cx, align 4, !tbaa !30
   %i.cz = add i32 %i.cy, %i.cs
   store i32 %i.cz, ptr %i.cx, align 4, !tbaa !30
   %i.da = getelementptr inbounds nuw i8, ptr %.sroa.015.045, i64 4 ; 2 uses
-  %i.db = load i32, ptr %i.da, align 4, !tbaa !30
+  %i.db = load i32, ptr %i.da, align 4, !tbaa !30 ; 2 uses
   %i.dc = icmp eq i32 %i.db, -1
   br i1 %i.dc, label %.loopexit, label %select.unfold34
 

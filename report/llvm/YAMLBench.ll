@@ -202,6 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit76: ; preds = %_ZN
 
 .lr.ph.preheader:                                 ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit76
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
+  %.pre176 = load ptr, ptr %i.eo, align 8, !tbaa !169
   br label %.lr.ph
 
 select.unfold._crit_edge:                         ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit84, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit76
@@ -226,7 +227,7 @@ bb.aa:                                            ; preds = %select.unfold._crit
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit81
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZN4llvm11raw_ostreamlsEPKc.exit84
-  %11 = load ptr, ptr %i.eo, align 8, !tbaa !169
+  %11 = phi ptr [ %.pre176, %.lr.ph.preheader ], [ %i.fl, %_ZN4llvm11raw_ostreamlsEPKc.exit84 ]
   call fastcc void @_ZL8dumpNodePN4llvm4yaml4NodeEjb(ptr noundef %11, i32 noundef %i.ek, i1 noundef zeroext false)
   %i.ez = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #16 ; 3 uses
   %i.fa = getelementptr inbounds nuw i8, ptr %i.ez, i64 24
@@ -252,7 +253,7 @@ bb.ac:                                            ; preds = %.lr.ph
 
 _ZN4llvm11raw_ostreamlsEPKc.exit84:               ; preds = %bb.ab, %bb.ac
   call void @_ZN4llvm4yaml12SequenceNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %0) #16
-  %i.fl = load ptr, ptr %i.eo, align 8, !tbaa !169
+  %i.fl = load ptr, ptr %i.eo, align 8, !tbaa !169 ; 2 uses
   %.not85 = icmp eq ptr %i.fl, null
   br i1 %.not85, label %select.unfold._crit_edge, label %.lr.ph, !llvm.loop !156
 

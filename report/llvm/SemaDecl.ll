@@ -205,22 +205,17 @@ _ZN5clang4Decl14getDeclContextEv.exit:            ; preds = %bb.ao, %bb.ap
   %i.js = load i16, ptr %i.jr, align 8
   %i.jt = and i16 %i.js, 127
   %.not = icmp eq i16 %i.jt, 78
-  br i1 %.not, label %.lr.ph.preheader, label %._crit_edge
+  br i1 %.not, label %.lr.ph59, label %._crit_edge
 
-.lr.ph.preheader:                                 ; preds = %_ZN5clang4Decl14getDeclContextEv.exit
-  %15 = getelementptr inbounds i8, ptr %.0.i, i64 -48
-  br label %.lr.ph59
-
-.lr.ph59:                                         ; preds = %.lr.ph.preheader, %_ZNK5clang11DeclContext9getParentEv.exit
-  %.040 = phi ptr [ %spec.select, %_ZNK5clang11DeclContext9getParentEv.exit ], [ %15, %.lr.ph.preheader ] ; 2 uses
-  %i.ju = getelementptr inbounds nuw i8, ptr %.040, i64 40
+.lr.ph59:                                         ; preds = %_ZN5clang4Decl14getDeclContextEv.exit, %_ZNK5clang11DeclContext9getParentEv.exit
+  %.040 = phi ptr [ %.0.i.i.i, %_ZNK5clang11DeclContext9getParentEv.exit ], [ %.0.i, %_ZN5clang4Decl14getDeclContextEv.exit ] ; 2 uses
+  %i.ju = getelementptr inbounds i8, ptr %.040, i64 -8
   %i.jv = load i64, ptr %i.ju, align 8, !tbaa !811 ; 2 uses
   %i.jw = and i64 %i.jv, 7
   %i.jx = icmp ne i64 %i.jw, 0
   %.not1.i57 = icmp ult i64 %i.jv, 8
   %.not.i58 = or i1 %.not1.i57, %i.jx             ; 2 uses
-  %16 = getelementptr inbounds nuw i8, ptr %.040, i64 48
-  %i.jy = call noundef ptr @_ZN5clang4Decl19castFromDeclContextEPKNS_11DeclContextE(ptr noundef nonnull align 8 dereferenceable(32) %16) #27
+  %i.jy = call noundef ptr @_ZN5clang4Decl19castFromDeclContextEPKNS_11DeclContextE(ptr noundef nonnull align 8 dereferenceable(32) %.040) #27
   %i.jz = getelementptr inbounds nuw i8, ptr %i.jy, i64 16
   %.0.copyload.i.i.i.i.i.i = load i64, ptr %i.jz, align 8 ; 3 uses
   %i.ka = and i64 %.0.copyload.i.i.i.i.i.i, 4
@@ -242,9 +237,7 @@ _ZNK5clang11DeclContext9getParentEv.exit:         ; preds = %bb.aq, %bb.ar
   %i.kg = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 8
   %i.kh = load i16, ptr %i.kg, align 8
   %i.ki = and i16 %i.kh, 127
-  %i.kj = icmp ne i16 %i.ki, 78                   ; 2 uses
-  %17 = getelementptr inbounds i8, ptr %.0.i.i.i, i64 -48
-  %spec.select = select i1 %i.kj, ptr null, ptr %17
+  %i.kj = icmp ne i16 %i.ki, 78
   %.not26 = or i1 %.not.i58, %i.kj
   br i1 %.not26, label %._crit_edge.loopexit, label %.lr.ph59, !llvm.loop !3454
 
@@ -647,17 +640,17 @@ bb.aj:                                            ; preds = %bb.ai
   %i.gc = ptrtoint ptr %i.ga to i64
   %i.gd = ptrtoint ptr %i.gb to i64
   %i.ge = sub i64 %i.gc, %i.gd
-  %i.gf = lshr exact i64 %i.ge, 3                 ; 3 uses
+  %i.gf = lshr exact i64 %i.ge, 3                 ; 2 uses
   %i.gg = trunc i64 %i.gf to i32
   %i.gh = icmp ugt i32 %i.gg, 2
   br i1 %i.gh, label %.preheader373.preheader, label %.critedge226
 
 .preheader373.preheader:                          ; preds = %bb.aj
-  %wide.trip.count = and i64 %i.gf, 4294967295
+  %wide.trip.count = and i64 %i.gf, 4294967295    ; 3 uses
   br label %.preheader373
 
 .preheader373:                                    ; preds = %.preheader373.preheader, %.critedge9
-  %indvars.iv = phi i64 [ 0, %.preheader373.preheader ], [ %indvars.iv.next, %.critedge9 ] ; 4 uses
+  %indvars.iv = phi i64 [ 0, %.preheader373.preheader ], [ %indvars.iv.next, %.critedge9 ] ; 3 uses
   %i.gi = getelementptr inbounds nuw [8 x i8], ptr %i.gb, i64 %indvars.iv
   %i.gj = load ptr, ptr %i.gi, align 8, !tbaa !2318 ; 2 uses
   %.not197 = icmp eq ptr %i.gj, null
@@ -684,19 +677,18 @@ bb.am:                                            ; preds = %bb.al
 
 .preheader:                                       ; preds = %bb.am
   %i.gs = getelementptr inbounds nuw i8, ptr %i.gk, i64 20 ; 2 uses
-  %i.gt = add nuw nsw i64 %i.gf, 4294967295
-  %wide.trip.count407 = and i64 %i.gt, 4294967295 ; 2 uses
-  %exitcond408.not478 = icmp eq i64 %indvars.iv, %wide.trip.count407
-  br i1 %exitcond408.not478, label %.critedge224, label %.lr.ph480
+  %i.gt = add nuw nsw i64 %indvars.iv, 1          ; 2 uses
+  %38 = icmp samesign ult i64 %i.gt, %wide.trip.count
+  br i1 %38, label %.lr.ph480, label %.critedge224
 
 bb.an:                                            ; preds = %bb.ap
-  %exitcond408.not = icmp eq i64 %indvars.iv.next406479, %wide.trip.count407
-  br i1 %exitcond408.not, label %.critedge224, label %.lr.ph480, !llvm.loop !3532
+  %indvars.iv.next406 = add nuw nsw i64 %indvars.iv.next406479.in, 1 ; 2 uses
+  %39 = icmp samesign ult i64 %indvars.iv.next406, %wide.trip.count
+  br i1 %39, label %.lr.ph480, label %.critedge224, !llvm.loop !3532
 
 .lr.ph480:                                        ; preds = %.preheader, %bb.an
-  %indvars.iv.next406479.in = phi i64 [ %indvars.iv.next406479, %bb.an ], [ %indvars.iv, %.preheader ]
-  %indvars.iv.next406479 = add nuw nsw i64 %indvars.iv.next406479.in, 1 ; 3 uses
-  %i.gu = getelementptr inbounds nuw [8 x i8], ptr %i.gb, i64 %indvars.iv.next406479
+  %indvars.iv.next406479.in = phi i64 [ %indvars.iv.next406, %bb.an ], [ %i.gt, %.preheader ] ; 2 uses
+  %i.gu = getelementptr inbounds nuw [8 x i8], ptr %i.gb, i64 %indvars.iv.next406479.in
   %i.gv = load ptr, ptr %i.gu, align 8, !tbaa !2318 ; 2 uses
   %.not199 = icmp eq ptr %i.gv, null
   br i1 %.not199, label %.critedge224, label %bb.ao
@@ -767,7 +759,7 @@ _ZN5clang9FixItHintD2Ev.exit:                     ; preds = %.critedge224, %_ZNK
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %.critedge226, label %.preheader373, !llvm.loop !3533
 
-.critedge226:                                     ; preds = %.preheader373, %bb.ak, %.critedge9, %bb.ap, %bb.ao, %bb.ah, %"_ZZN5clang4Sema32CheckCompleteVariableDeclarationEPNS_7VarDeclEEN3$_0clEv.exit.thread", %bb.aj, %_ZN5clang9FixItHintD2Ev.exit, %bb.ai
+.critedge226:                                     ; preds = %.preheader373, %bb.ak, %.critedge9, %bb.ao, %bb.ap, %bb.ah, %"_ZZN5clang4Sema32CheckCompleteVariableDeclarationEPNS_7VarDeclEEN3$_0clEv.exit.thread", %bb.aj, %_ZN5clang9FixItHintD2Ev.exit, %bb.ai
   %i.hv = load ptr, ptr %i.a, align 8, !tbaa !1606 ; 3 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %i.hv, i64 48
   %.sroa.0.0.copyload.i259 = load i64, ptr %i.hw, align 8, !tbaa !834 ; 3 uses

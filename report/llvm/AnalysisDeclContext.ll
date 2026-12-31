@@ -202,11 +202,11 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %.06 = phi ptr [ %1, %bb.a ], [ %.06., %bb.b ]  ; 2 uses
+  %.06 = phi ptr [ %1, %bb.a ], [ %i.b, %bb.b ]   ; 2 uses
   %i.a = getelementptr inbounds nuw i8, ptr %.06, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !559  ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !559  ; 3 uses
   %i.c = icmp eq ptr %i.b, %0                     ; 3 uses
-  %.06. = select i1 %i.c, ptr %.06, ptr %i.b      ; 2 uses
+  %.06. = select i1 %i.c, ptr %.06, ptr %i.b
   %.not = icmp eq ptr %.06., null
   %or.cond = or i1 %i.c, %.not
   br i1 %or.cond, label %bb.c, label %bb.b, !llvm.loop !757

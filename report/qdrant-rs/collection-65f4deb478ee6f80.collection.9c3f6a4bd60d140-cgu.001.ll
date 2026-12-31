@@ -205,7 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %bb.c
   %i.h = phi i64 [ %.pre, %.lr.ph ], [ %i.s, %bb.c ] ; 5 uses
-  %.sink.i12 = phi i64 [ %i.a, %.lr.ph ], [ %.sink.i, %bb.c ] ; 4 uses
+  %.sink.i12 = phi i64 [ %i.a, %.lr.ph ], [ %i.t, %bb.c ] ; 4 uses
   %switch.idx.cast.i.i11.in = phi i64 [ %1, %.lr.ph ], [ %.sink.i12, %bb.c ]
   %switch.idx.cast.i.i11 = trunc nuw nsw i64 %switch.idx.cast.i.i11.in to i8
   %i.i = icmp sgt i64 %i.h, -1
@@ -234,9 +234,8 @@ bb.c:                                             ; preds = %bb.b, %_RNvMs_NtCse
   store i64 %i.s, ptr %i.f, align 8
   %i.t = add i64 %.sink.i12, 1                    ; 2 uses
   %i.u = add i64 %i.t, %2
-  %i.v = icmp ugt i64 %i.u, 12                    ; 2 uses
+  %i.v = icmp ugt i64 %i.u, 12
   %i.w = icmp ugt i64 %.sink.i12, 11
-  %.sink.i = select i1 %i.v, i64 12, i64 %i.t
   %i.x = or i1 %i.w, %i.v
   br i1 %i.x, label %._crit_edge, label %bb.b
 }
@@ -639,12 +638,10 @@ _RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQC
   br i1 %i.x, label %_RNvXNtNtCsexYYUdYSQU6_5alloc3vec11spec_extendINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection8problems15unindexed_field14FieldIndexTypeEINtB2_10SpecExtendBR_NtBT_18FieldIndexTypeIterE11spec_extendBX_.exit, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQCUnoTxQ_10collection.exit, %.noexc
-  %i.y = phi i64 [ %i.ai, %.noexc ], [ 1, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQCUnoTxQ_10collection.exit ] ; 5 uses
-  %.sink.i12.i.i = phi i64 [ %.sink.i.i.i, %.noexc ], [ %i.t, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQCUnoTxQ_10collection.exit ] ; 4 uses
+  %i.y = phi i64 [ %i.ai, %.noexc ], [ 1, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQCUnoTxQ_10collection.exit ] ; 4 uses
+  %.sink.i12.i.i = phi i64 [ %i.aj, %.noexc ], [ %i.t, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQCUnoTxQ_10collection.exit ] ; 4 uses
   %switch.idx.cast.i.i11.in.i.i = phi i64 [ %.sink.i12.i.i, %.noexc ], [ %i.c, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsPYQCUnoTxQ_10collection.exit ]
   %switch.idx.cast.i.i11.i.i = trunc nuw nsw i64 %switch.idx.cast.i.i11.in.i.i to i8
-  %3 = icmp sgt i64 %i.y, -1
-  call void @llvm.assume(i1 %3)
   %i.z = load i64, ptr %i.b, align 8, !range !35, !alias.scope !13850, !noundef !29
   %i.aa = icmp eq i64 %i.y, %i.z
   br i1 %i.aa, label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection8problems15unindexed_field14FieldIndexTypeE7reserveBK_.exit.i.i, label %.noexc
@@ -662,13 +659,12 @@ _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection8probl
   %i.ag = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !13850, !nonnull !29, !noundef !29
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 %i.y
   store i8 %switch.idx.cast.i.i11.i.i, ptr %i.ah, align 1
-  %i.ai = add nuw i64 %i.y, 1                     ; 2 uses
+  %i.ai = add nuw nsw i64 %i.y, 1                 ; 2 uses
   store i64 %i.ai, ptr %.sroa.6.0..sroa_idx, align 8, !alias.scope !13850
-  %i.aj = add i64 %.sink.i12.i.i, 1               ; 2 uses
+  %i.aj = add nuw nsw i64 %.sink.i12.i.i, 1       ; 2 uses
   %i.ak = add i64 %i.aj, %2
-  %i.al = icmp ugt i64 %i.ak, 12                  ; 2 uses
+  %i.al = icmp ugt i64 %i.ak, 12
   %i.am = icmp ugt i64 %.sink.i12.i.i, 11
-  %.sink.i.i.i = select i1 %i.al, i64 12, i64 %i.aj
   %i.an = or i1 %i.am, %i.al
   br i1 %i.an, label %_RNvXNtNtCsexYYUdYSQU6_5alloc3vec11spec_extendINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection8problems15unindexed_field14FieldIndexTypeEINtB2_10SpecExtendBR_NtBT_18FieldIndexTypeIterE11spec_extendBX_.exit, label %.lr.ph.i.i
 

@@ -205,12 +205,11 @@ bb.dt:                                            ; preds = %.lr.ph.i3.i.i47
   br i1 %i.nj, label %_RNvMNtNtCs79ICTHwG85D_12regex_syntax3hir7literalNtB2_9Extractor19enforce_literal_len.exit.i51, label %.lr.ph.i3.i.i47
 
 _RNvXsc_NtNtCs4NRVxsYgnAr_4core4iter5rangeINtNtNtB9_3ops5range14RangeInclusivecENtB5_26RangeInclusiveIteratorImpl9spec_nextCs79ICTHwG85D_12regex_syntax.exit.i: ; preds = %bb.dm, %_RNvMs2_NtNtCs79ICTHwG85D_12regex_syntax3hir7literalNtB5_3Seq4push.exit.i40
-  %.sroa.0.0126.i = phi i32 [ %.sroa.0.115.i, %_RNvMs2_NtNtCs79ICTHwG85D_12regex_syntax3hir7literalNtB5_3Seq4push.exit.i40 ], [ %i.mj, %bb.dm ] ; 12 uses
-  %i.nk = icmp samesign uge i32 %.sroa.0.0126.i, %i.ml ; 2 uses
+  %.sroa.0.0126.i = phi i32 [ %.sroa.0.115.i, %_RNvMs2_NtNtCs79ICTHwG85D_12regex_syntax3hir7literalNtB5_3Seq4push.exit.i40 ], [ %i.mj, %bb.dm ] ; 11 uses
+  %i.nk = icmp samesign uge i32 %.sroa.0.0126.i, %i.ml
   %i.nl = add nuw nsw i32 %.sroa.0.0126.i, 1
   %or.cond.i.i = icmp eq i32 %.sroa.0.0126.i, 55295
-  %spec.select.i.i = select i1 %or.cond.i.i, i32 57344, i32 %i.nl
-  %.sroa.0.115.i = select i1 %i.nk, i32 %.sroa.0.0126.i, i32 %spec.select.i.i ; 2 uses
+  %.sroa.0.115.i = select i1 %or.cond.i.i, i32 57344, i32 %i.nl ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !356
   call void @llvm.experimental.noalias.scope.decl(metadata !365)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !366

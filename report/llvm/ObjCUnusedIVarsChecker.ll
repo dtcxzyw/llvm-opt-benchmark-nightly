@@ -202,20 +202,18 @@ _ZN4llvm17make_second_rangeIRNS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_1
   br i1 %.not102127, label %.loopexit, label %.lr.ph130
 
 .lr.ph130:                                        ; preds = %_ZN4llvm17make_second_rangeIRNS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEDaOT_.exit, %_ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS6_vEENS_6detail12DenseMapPairIS6_S7_EELb0EEEZNS_17make_second_rangeIRNS_8DenseMapIS6_S7_S9_SC_EEEEDaOT_EUlRSC_E_RS7_EESD_St20forward_iterator_tagS7_lPS7_SM_EppEv.exit
-  %.0129 = phi i1 [ %..0, %_ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS6_vEENS_6detail12DenseMapPairIS6_S7_EELb0EEEZNS_17make_second_rangeIRNS_8DenseMapIS6_S7_S9_SC_EEEEDaOT_EUlRSC_E_RS7_EESD_St20forward_iterator_tagS7_lPS7_SM_EppEv.exit ], [ false, %_ZN4llvm17make_second_rangeIRNS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEDaOT_.exit ]
   %.pn = phi i64 [ %i.dz, %_ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS6_vEENS_6detail12DenseMapPairIS6_S7_EELb0EEEZNS_17make_second_rangeIRNS_8DenseMapIS6_S7_S9_SC_EEEEDaOT_EUlRSC_E_RS7_EESD_St20forward_iterator_tagS7_lPS7_SM_EppEv.exit ], [ %i.dc, %_ZN4llvm17make_second_rangeIRNS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEDaOT_.exit ] ; 2 uses
   %.sroa.076.0128 = getelementptr i8, ptr %i.cg, i64 %.pn
   %i.dd = getelementptr inbounds nuw i8, ptr %.sroa.076.0128, i64 8
   %i.de = load i32, ptr %i.dd, align 4, !tbaa !71
-  %.not = icmp eq i32 %i.de, 0                    ; 2 uses
-  %..0 = select i1 %.not, i1 true, i1 %.0129      ; 2 uses
+  %.not = icmp eq i32 %i.de, 0
   br i1 %.not, label %.critedge, label %bb.p
 
 bb.p:                                             ; preds = %.lr.ph130
   %i.df = add i64 %.pn, 16
   %i.dg = ashr exact i64 %i.df, 4                 ; 3 uses
   %.not.i48 = icmp ult i64 %i.dg, %i.cn
-  br i1 %.not.i48, label %bb.q, label %._crit_edge131
+  br i1 %.not.i48, label %bb.q, label %.loopexit
 
 bb.q:                                             ; preds = %bb.p
   %i.dh = lshr i64 %i.dg, 5                       ; 3 uses
@@ -231,12 +229,12 @@ bb.q:                                             ; preds = %bb.p
 .lr.ph.i49.preheader:                             ; preds = %bb.q
   %i.dp = add nuw nsw i64 %i.dh, 1                ; 2 uses
   %i.dq = icmp eq i64 %i.dp, %i.cp
-  br i1 %i.dq, label %._crit_edge131, label %.lr.ph108
+  br i1 %i.dq, label %.loopexit, label %.lr.ph108
 
 .lr.ph.i49:                                       ; preds = %.lr.ph108
   %i.dr = add i64 %i.dt, 1                        ; 2 uses
   %i.ds = icmp eq i64 %i.dr, %i.cp
-  br i1 %i.ds, label %._crit_edge131, label %.lr.ph108, !llvm.loop !135
+  br i1 %i.ds, label %.loopexit, label %.lr.ph108, !llvm.loop !135
 
 .lr.ph108:                                        ; preds = %.lr.ph.i49.preheader, %.lr.ph.i49
   %i.dt = phi i64 [ %i.dr, %.lr.ph.i49 ], [ %i.dp, %.lr.ph.i49.preheader ] ; 3 uses
@@ -254,12 +252,9 @@ _ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16DenseMapIteratorIPKN5c
   %.idx207.a = zext nneg i32 %i.dy to i64
   %i.dz = or disjoint i64 %.idx.i, %.idx207.a     ; 2 uses
   %.not102 = icmp eq i64 %i.dz, %.idx206.a
-  br i1 %.not102, label %._crit_edge131, label %.lr.ph130
+  br i1 %.not102, label %.loopexit, label %.lr.ph130
 
-._crit_edge131:                                   ; preds = %bb.p, %_ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS6_vEENS_6detail12DenseMapPairIS6_S7_EELb0EEEZNS_17make_second_rangeIRNS_8DenseMapIS6_S7_S9_SC_EEEEDaOT_EUlRSC_E_RS7_EESD_St20forward_iterator_tagS7_lPS7_SM_EppEv.exit, %.lr.ph.i49.preheader, %.lr.ph.i49
-  br i1 %..0, label %.critedge, label %.loopexit
-
-.critedge:                                        ; preds = %.lr.ph130, %._crit_edge131
+.critedge:                                        ; preds = %.lr.ph130
   %i.ea = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.eb = load ptr, ptr %i.ea, align 8, !tbaa !166, !nonnull !20, !align !167 ; 2 uses
   %i.ec = load ptr, ptr %i.eb, align 8, !tbaa !15
@@ -621,7 +616,7 @@ _ZN4llvm16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS
   %i.jw = tail call noundef zeroext i1 @_ZNK5clang17ObjCInterfaceDecl13hasDefinitionEv(ptr noundef nonnull align 8 dereferenceable(128) %i.c) ; 0 uses
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.lr.ph.i.i.i.i.i.i.i, %.lr.ph.i.i.i, %bb.ak, %_ZN4llvm16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EELb0EEppEv.exit, %.lr.ph68.preheader, %.lr.ph68, %.lr.ph.i.i.i.i.i.i.i.preheader, %.lr.ph.i.i.i.preheader, %.loopexit.sink.split, %_ZL4ScanRN4llvm8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EEEEPKNS1_11DeclContextENS1_6FileIDERKNS1_13SourceManagerE.exit, %bb.n, %_ZN4llvm17make_second_rangeIRNS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEDaOT_.exit, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E5beginEv.exit, %._crit_edge131, %._crit_edge126
+.loopexit:                                        ; preds = %.lr.ph.i.i.i.i.i.i.i, %bb.p, %_ZN4llvm21iterator_adaptor_baseINS_15mapped_iteratorINS_16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS6_vEENS_6detail12DenseMapPairIS6_S7_EELb0EEEZNS_17make_second_rangeIRNS_8DenseMapIS6_S7_S9_SC_EEEEDaOT_EUlRSC_E_RS7_EESD_St20forward_iterator_tagS7_lPS7_SM_EppEv.exit, %.lr.ph.i49.preheader, %.lr.ph.i49, %.lr.ph.i.i.i, %bb.ak, %_ZN4llvm16DenseMapIteratorIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EELb0EEppEv.exit, %.lr.ph68.preheader, %.lr.ph68, %.lr.ph.i.i.i.i.i.i.i.preheader, %.lr.ph.i.i.i.preheader, %.loopexit.sink.split, %_ZL4ScanRN4llvm8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EEEEPKNS1_11DeclContextENS1_6FileIDERKNS1_13SourceManagerE.exit, %bb.n, %_ZN4llvm17make_second_rangeIRNS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEEEEDaOT_.exit, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKN5clang12ObjCIvarDeclE9IVarStateNS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E5beginEv.exit, %._crit_edge126
   %i.jx = getelementptr inbounds nuw i8, ptr %4, i64 20
   %i.jy = load i32, ptr %i.jx, align 4, !tbaa !74 ; 2 uses
   %i.jz = icmp eq i32 %i.jy, 0

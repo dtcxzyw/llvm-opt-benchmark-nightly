@@ -205,16 +205,16 @@ bb.v:                                             ; preds = %bb.t, %_ZN4pbrt16Sc
   %i.cc = select <2 x i1> %i.cb, <2 x float> %i.ca, <2 x float> splat (float 1.000000e+00) ; 2 uses
   %shift559.prol = shufflevector <2 x float> %i.cc, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop560.prol = fdiv <2 x float> %shift559.prol, %i.cc
-  %i.cd = extractelement <2 x float> %foldExtExtBinop560.prol, i64 0 ; 2 uses
-  %9 = icmp eq i64 %indvars.iv.next.prol, 1
-  %10 = fdiv float %i.cd, %i.bw
-  %spec.select.prol = select i1 %9, float %10, float %i.cd ; 3 uses
+  %i.cd = extractelement <2 x float> %foldExtExtBinop560.prol, i64 0 ; 4 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.by, i64 320
   %i.cf = load i8, ptr %i.ce, align 8, !tbaa !491, !range !134, !noundef !135
   %i.cg = trunc nuw i8 %i.cf to i1
   br i1 %i.cg, label %.lr.ph.prol.loopexit, label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph.prol
+  %9 = icmp eq i64 %indvars.iv.next.prol, 1
+  %10 = fdiv float %i.cd, %i.bw
+  %spec.select.prol = select i1 %9, float %10, float %i.cd
   %i.ch = getelementptr [336 x i8], ptr %3, i64 %i.i
   %i.ci = getelementptr i8, ptr %i.ch, i64 -352
   %i.cj = load i8, ptr %i.ci, align 8, !tbaa !491, !range !134, !noundef !135
@@ -225,7 +225,7 @@ bb.w:                                             ; preds = %.lr.ph.prol
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %bb.w, %.lr.ph.preheader
   %indvars.iv.unr = phi i64 [ %i.i, %.lr.ph.preheader ], [ %indvars.iv.next.prol, %bb.w ], [ %indvars.iv.next.prol, %.lr.ph.prol ]
-  %.099523.unr = phi float [ 1.000000e+00, %.lr.ph.preheader ], [ %spec.select.prol, %bb.w ], [ %spec.select.prol, %.lr.ph.prol ]
+  %.099523.unr = phi float [ 1.000000e+00, %.lr.ph.preheader ], [ %i.cd, %bb.w ], [ %i.cd, %.lr.ph.prol ]
   %.0112522.unr = phi float [ 0.000000e+00, %.lr.ph.preheader ], [ 0.000000e+00, %.lr.ph.prol ], [ %spec.select142.prol, %bb.w ]
   %.1113.lcssa.unr = phi float [ poison, %.lr.ph.preheader ], [ 0.000000e+00, %.lr.ph.prol ], [ %spec.select142.prol, %bb.w ]
   %i.cm = icmp eq i32 %6, 2
@@ -290,7 +290,7 @@ _ZNK4pbrt6Vertex12IsDeltaLightEv.exit.prol.loopexit: ; preds = %_ZNK4pbrt6Vertex
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %bb.z
   %indvars.iv = phi i64 [ %indvars.iv.next.1, %bb.z ], [ %indvars.iv.unr, %.lr.ph.prol.loopexit ] ; 4 uses
-  %.099523 = phi float [ %spec.select.1, %bb.z ], [ %.099523.unr, %.lr.ph.prol.loopexit ]
+  %.099523 = phi float [ %i.ef, %bb.z ], [ %.099523.unr, %.lr.ph.prol.loopexit ]
   %.0112522 = phi float [ %.1113.1, %bb.z ], [ %.0112522.unr, %.lr.ph.prol.loopexit ] ; 3 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 3 uses
   %i.dk = getelementptr inbounds nuw [336 x i8], ptr %3, i64 %indvars.iv.next ; 2 uses
@@ -301,16 +301,16 @@ _ZNK4pbrt6Vertex12IsDeltaLightEv.exit.prol.loopexit: ; preds = %_ZNK4pbrt6Vertex
   %shift559 = shufflevector <2 x float> %i.do, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop560 = fdiv <2 x float> %shift559, %i.do
   %i.dp = extractelement <2 x float> %foldExtExtBinop560, i64 0
-  %i.dq = fmul float %.099523, %i.dp              ; 2 uses
-  %11 = icmp eq i64 %indvars.iv.next, 1
-  %12 = fdiv float %i.dq, %i.bw
-  %spec.select = select i1 %11, float %12, float %i.dq ; 2 uses
+  %i.dq = fmul float %.099523, %i.dp              ; 3 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dk, i64 320
   %i.ds = load i8, ptr %i.dr, align 8, !tbaa !491, !range !134, !noundef !135
   %i.dt = trunc nuw i8 %i.ds to i1
   br i1 %i.dt, label %.lr.ph.1, label %bb.x
 
 bb.x:                                             ; preds = %.lr.ph
+  %11 = icmp eq i64 %indvars.iv.next, 1
+  %12 = fdiv float %i.dq, %i.bw
+  %spec.select = select i1 %11, float %12, float %i.dq
   %i.du = getelementptr [336 x i8], ptr %3, i64 %indvars.iv
   %i.dv = getelementptr i8, ptr %i.du, i64 -352
   %i.dw = load i8, ptr %i.dv, align 8, !tbaa !491, !range !134, !noundef !135
@@ -330,16 +330,16 @@ bb.x:                                             ; preds = %.lr.ph
   %shift559.1 = shufflevector <2 x float> %i.ed, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop560.1 = fdiv <2 x float> %shift559.1, %i.ed
   %i.ee = extractelement <2 x float> %foldExtExtBinop560.1, i64 0
-  %i.ef = fmul float %spec.select, %i.ee          ; 2 uses
-  %13 = icmp eq i64 %indvars.iv.next.1, 1
-  %14 = fdiv float %i.ef, %i.bw
-  %spec.select.1 = select i1 %13, float %14, float %i.ef ; 2 uses
+  %i.ef = fmul float %i.dq, %i.ee                 ; 3 uses
   %i.eg = getelementptr inbounds nuw i8, ptr %i.dz, i64 320
   %i.eh = load i8, ptr %i.eg, align 8, !tbaa !491, !range !134, !noundef !135
   %i.ei = trunc nuw i8 %i.eh to i1
   br i1 %i.ei, label %bb.z, label %bb.y
 
 bb.y:                                             ; preds = %.lr.ph.1
+  %13 = icmp eq i64 %indvars.iv.next.1, 1
+  %14 = fdiv float %i.ef, %i.bw
+  %spec.select.1 = select i1 %13, float %14, float %i.ef
   %i.ej = getelementptr [336 x i8], ptr %3, i64 %indvars.iv.next
   %i.ek = getelementptr i8, ptr %i.ej, i64 -352
   %i.el = load i8, ptr %i.ek, align 8, !tbaa !491, !range !134, !noundef !135
