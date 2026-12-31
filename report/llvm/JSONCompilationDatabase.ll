@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %_ZN4llvm4yaml8Docum
   br label %_ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.exit.thread
 
 _ZN4llvm4yaml8Document7getRootEv.exit.thread:     ; preds = %_ZNK4llvm4yaml17document_iteratoreqERKS1_.exit.thread257, %_ZN4llvm4yaml8Document7getRootEv.exit
-  %.0114261 = phi ptr [ %i.n, %_ZN4llvm4yaml8Document7getRootEv.exit ], [ %i.m, %_ZNK4llvm4yaml17document_iteratoreqERKS1_.exit.thread257 ] ; 6 uses
+  %.0114261 = phi ptr [ %i.n, %_ZN4llvm4yaml8Document7getRootEv.exit ], [ %i.m, %_ZNK4llvm4yaml17document_iteratoreqERKS1_.exit.thread257 ] ; 5 uses
   %i.r = getelementptr inbounds nuw i8, ptr %.0114261, i64 32
   %i.s = load i32, ptr %i.r, align 8, !tbaa !180
   %.not338 = icmp eq i32 %i.s, 5
@@ -218,8 +218,8 @@ bb.e:                                             ; preds = %_ZN4llvm4yaml8Docum
   %i.w = getelementptr inbounds nuw i8, ptr %.0114261, i64 76
   store i8 0, ptr %i.w, align 4, !tbaa !183
   tail call void @_ZN4llvm4yaml12SequenceNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %.0114261) #15
-  %i.x = getelementptr inbounds nuw i8, ptr %.0114261, i64 80
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !184
+  %i.x = getelementptr inbounds nuw i8, ptr %.0114261, i64 80 ; 2 uses
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !184  ; 2 uses
   %.not.i.i = icmp eq ptr %i.y, null
   br i1 %.not.i.i, label %_ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.exit.thread, label %.lr.ph398
 
@@ -276,17 +276,14 @@ bb.e:                                             ; preds = %_ZN4llvm4yaml8Docum
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %18 = getelementptr inbounds nuw i8, ptr %.0114261, i64 80 ; 2 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph398, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit173
-  %19 = load ptr, ptr %18, align 8, !tbaa !184    ; 7 uses
-  %i.bz = getelementptr inbounds nuw i8, ptr %19, i64 32
+  %18 = phi ptr [ %i.y, %.lr.ph398 ], [ %i.lx, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit173 ] ; 6 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %18, i64 32
   %i.ca = load i32, ptr %i.bz, align 8, !tbaa !180
-  %20 = icmp ne i32 %i.ca, 4
-  %.not103340 = icmp eq ptr %19, null
-  %.not103 = or i1 %.not103340, %20
-  br i1 %.not103, label %bb.g, label %bb.h
+  %.not103340 = icmp eq i32 %i.ca, 4
+  br i1 %.not103340, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.cb = load i64, ptr %i.am, align 8, !tbaa !27
@@ -294,28 +291,29 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.exit.thread
 
 bb.h:                                             ; preds = %bb.f
-  %i.cd = getelementptr inbounds nuw i8, ptr %19, i64 76
+  %i.cd = getelementptr inbounds nuw i8, ptr %18, i64 76
   store i8 0, ptr %i.cd, align 4, !tbaa !188
-  call void @_ZN4llvm4yaml11MappingNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %19) #15
-  %i.ce = getelementptr inbounds nuw i8, ptr %19, i64 80
+  call void @_ZN4llvm4yaml11MappingNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %18) #15
+  %i.ce = getelementptr inbounds nuw i8, ptr %18, i64 80
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !189
   %.not.i117 = icmp eq ptr %i.cf, null
   br i1 %.not.i117, label %select.unfold262._crit_edge.thread, label %.lr.ph389.preheader
 
 .lr.ph389.preheader:                              ; preds = %bb.h
-  %i.cg = getelementptr inbounds nuw i8, ptr %19, i64 80 ; 2 uses
+  %i.cg = getelementptr inbounds nuw i8, ptr %18, i64 80 ; 2 uses
+  %.pre426 = load ptr, ptr %i.cg, align 8, !tbaa !189
   br label %.lr.ph389
 
 .lr.ph389:                                        ; preds = %.lr.ph389.preheader, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit
-  %.0243388.a = phi ptr [ %.3, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ null, %.lr.ph389.preheader ] ; 11 uses
+  %.0243388.a = phi ptr [ %i.gr, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ %.pre426, %.lr.ph389.preheader ] ; 2 uses
+  %.0243388 = phi ptr [ %.3, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ null, %.lr.ph389.preheader ] ; 11 uses
   %.sroa.32.0387 = phi i8 [ %.sroa.32.3, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ 0, %.lr.ph389.preheader ] ; 10 uses
-  %.sroa.22.0386 = phi ptr [ %.sroa.22.6, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ undef, %.lr.ph389.preheader ] ; 10 uses
-  %.sroa.13.0385.a = phi ptr [ %.sroa.13.6, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ undef, %.lr.ph389.preheader ] ; 8 uses
-  %.sroa.0216.0384.a = phi ptr [ %.sroa.0216.6, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ undef, %.lr.ph389.preheader ] ; 12 uses
-  %.0244383.a = phi ptr [ %.3247, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ null, %.lr.ph389.preheader ] ; 11 uses
-  %.0250382.a = phi ptr [ %.3253, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ null, %.lr.ph389.preheader ] ; 11 uses
-  %21 = load ptr, ptr %i.cg, align 8, !tbaa !189  ; 2 uses
-  %i.ch = call noundef ptr @_ZN4llvm4yaml12KeyValueNode6getKeyEv(ptr noundef nonnull align 8 dereferenceable(88) %21) #15 ; 5 uses
+  %.sroa.13.0385.a = phi ptr [ %.sroa.22.6, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ undef, %.lr.ph389.preheader ] ; 10 uses
+  %.sroa.0216.0384.a = phi ptr [ %.sroa.13.6, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ undef, %.lr.ph389.preheader ] ; 8 uses
+  %.0244383.a = phi ptr [ %.sroa.0216.6, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ undef, %.lr.ph389.preheader ] ; 12 uses
+  %.0250382.a = phi ptr [ %.3247, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ null, %.lr.ph389.preheader ] ; 11 uses
+  %.0250382 = phi ptr [ %.3253, %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit ], [ null, %.lr.ph389.preheader ] ; 11 uses
+  %i.ch = call noundef ptr @_ZN4llvm4yaml12KeyValueNode6getKeyEv(ptr noundef nonnull align 8 dereferenceable(88) %.0243388.a) #15 ; 5 uses
   %.not119 = icmp eq ptr %i.ch, null
   br i1 %.not119, label %.thread291, label %bb.i
 
@@ -338,7 +336,7 @@ _ZN4llvm19dyn_cast_if_presentINS_4yaml10ScalarNodeENS1_4NodeEEEDaPT0_.exit: ; pr
   %i.cn = call { ptr, i64 } @_ZNK4llvm4yaml10ScalarNode8getValueERNS_15SmallVectorImplIcEE(ptr noundef nonnull align 8 dereferenceable(88) %i.ch, ptr noundef nonnull align 8 dereferenceable(24) %2) #15 ; 2 uses
   %i.co = extractvalue { ptr, i64 } %i.cn, 0      ; 9 uses
   %i.cp = extractvalue { ptr, i64 } %i.cn, 1      ; 2 uses
-  %i.cq = call noundef ptr @_ZN4llvm4yaml12KeyValueNode8getValueEv(ptr noundef nonnull align 8 dereferenceable(88) %21) #15 ; 11 uses
+  %i.cq = call noundef ptr @_ZN4llvm4yaml12KeyValueNode8getValueEv(ptr noundef nonnull align 8 dereferenceable(88) %.0243388.a) #15 ; 11 uses
   %.not105 = icmp eq ptr %i.cq, null
   br i1 %.not105, label %bb.j, label %bb.k
 
@@ -379,15 +377,15 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.l
   %i.di = trunc nuw i8 %.sroa.32.0387 to i1
-  %.not.i.i.i = icmp ne ptr %.sroa.0216.0384.a, null
+  %.not.i.i.i = icmp ne ptr %.0244383.a, null
   %or.cond.not = select i1 %i.di, i1 %.not.i.i.i, i1 false
   br i1 %or.cond.not, label %bb.o, label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit
 
 bb.o:                                             ; preds = %bb.n
-  %i.dj = ptrtoint ptr %.sroa.22.0386 to i64
-  %i.dk = ptrtoint ptr %.sroa.0216.0384.a to i64
+  %i.dj = ptrtoint ptr %.sroa.13.0385.a to i64
+  %i.dk = ptrtoint ptr %.0244383.a to i64
   %i.dl = sub i64 %i.dj, %i.dk
-  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0216.0384.a, i64 noundef %i.dl) #16
+  call void @_ZdlPvm(ptr noundef nonnull %.0244383.a, i64 noundef %i.dl) #16
   br label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit
 
 _ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit: ; preds = %bb.o, %bb.n
@@ -401,31 +399,32 @@ _ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit: ; preds = %bb.o, %bb.n
 
 .lr.ph378.preheader:                              ; preds = %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit
   %i.dp = getelementptr inbounds nuw i8, ptr %i.cq, i64 80 ; 2 uses
+  %.pre428 = load ptr, ptr %i.dp, align 8, !tbaa !184
   br label %.lr.ph378
 
 .lr.ph378:                                        ; preds = %.lr.ph378.preheader, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit
-  %.sroa.22.1377.a = phi ptr [ %.sroa.22.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ null, %.lr.ph378.preheader ] ; 4 uses
-  %.sroa.13.1376.a = phi ptr [ %.sroa.13.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ null, %.lr.ph378.preheader ] ; 4 uses
-  %.sroa.0216.1375.a = phi ptr [ %.sroa.0216.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ null, %.lr.ph378.preheader ] ; 6 uses
-  %22 = load ptr, ptr %i.dp, align 8, !tbaa !184  ; 4 uses
-  %i.dq = getelementptr inbounds nuw i8, ptr %22, i64 32
+  %.sroa.22.1377.a = phi ptr [ %i.ej, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ %.pre428, %.lr.ph378.preheader ] ; 4 uses
+  %.sroa.13.1376.a = phi ptr [ %.sroa.22.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ null, %.lr.ph378.preheader ] ; 4 uses
+  %.sroa.0216.1375.a = phi ptr [ %.sroa.13.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ null, %.lr.ph378.preheader ] ; 4 uses
+  %.sroa.0216.1375 = phi ptr [ %.sroa.0216.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ], [ null, %.lr.ph378.preheader ] ; 6 uses
+  %i.dq = getelementptr inbounds nuw i8, ptr %.sroa.22.1377.a, i64 32
   %i.dr = load i32, ptr %i.dq, align 8, !tbaa !180
   %i.ds = icmp ne i32 %i.dr, 1
-  %.not108.not345 = icmp eq ptr %22, null
+  %.not108.not345 = icmp eq ptr %.sroa.22.1377.a, null
   %.not108.not = or i1 %.not108.not345, %i.ds
   br i1 %.not108.not, label %.thread, label %bb.p
 
 bb.p:                                             ; preds = %.lr.ph378
-  %.not129 = icmp eq ptr %.sroa.13.1376.a, %.sroa.22.1377.a
+  %.not129 = icmp eq ptr %.sroa.0216.1375.a, %.sroa.13.1376.a
   br i1 %.not129, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  store ptr %22, ptr %.sroa.13.1376.a, align 8, !tbaa !101
+  store ptr %.sroa.22.1377.a, ptr %.sroa.0216.1375.a, align 8, !tbaa !101
   br label %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit
 
 bb.r:                                             ; preds = %bb.p
-  %i.dt = ptrtoint ptr %.sroa.22.1377.a to i64
-  %i.du = ptrtoint ptr %.sroa.0216.1375.a to i64
+  %i.dt = ptrtoint ptr %.sroa.13.1376.a to i64
+  %i.du = ptrtoint ptr %.sroa.0216.1375 to i64
   %i.dv = sub i64 %i.dt, %i.du                    ; 6 uses
   %i.dw = icmp eq i64 %i.dv, 9223372036854775800
   br i1 %i.dw, label %bb.s, label %_ZNKSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE12_M_check_lenEmPKc.exit
@@ -446,20 +445,20 @@ _ZNKSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE12_M_check_lenEmPKc.exit: ; preds
   %i.ec = shl nuw nsw i64 %i.eb, 3
   %i.ed = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ec) #17 ; 4 uses
   %i.ee = getelementptr inbounds i8, ptr %i.ed, i64 %i.dv ; 2 uses
-  store ptr %22, ptr %i.ee, align 8, !tbaa !101
+  store ptr %.sroa.22.1377.a, ptr %i.ee, align 8, !tbaa !101
   %i.ef = icmp sgt i64 %i.dv, 0
   br i1 %i.ef, label %bb.t, label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16
 
 bb.t:                                             ; preds = %_ZNKSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE12_M_check_lenEmPKc.exit
-  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.ed, ptr align 8 %.sroa.0216.1375.a, i64 %i.dv, i1 false)
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.ed, ptr align 8 %.sroa.0216.1375, i64 %i.dv, i1 false)
   br label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16
 
 _ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16: ; preds = %bb.t, %_ZNKSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE12_M_check_lenEmPKc.exit
-  %.not3 = icmp eq ptr %.sroa.0216.1375.a, null
+  %.not3 = icmp eq ptr %.sroa.0216.1375, null
   br i1 %.not3, label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit, label %bb.u
 
 bb.u:                                             ; preds = %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16
-  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0216.1375.a, i64 noundef %i.dv) #16
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0216.1375, i64 noundef %i.dv) #16
   br label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit
 
 _ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit: ; preds = %bb.u, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16
@@ -472,12 +471,12 @@ _ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__
   br label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit145
 
 _ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit: ; preds = %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit, %bb.q
-  %.sroa.0216.2.ph = phi ptr [ %.sroa.0216.1375.a, %bb.q ], [ %i.ed, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit ] ; 2 uses
-  %.sroa.13.1.pn = phi ptr [ %.sroa.13.1376.a, %bb.q ], [ %i.ee, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit ]
-  %.sroa.22.2.ph = phi ptr [ %.sroa.22.1377.a, %bb.q ], [ %i.eg, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit ] ; 2 uses
+  %.sroa.0216.2.ph = phi ptr [ %.sroa.0216.1375, %bb.q ], [ %i.ed, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit ] ; 2 uses
+  %.sroa.13.1.pn = phi ptr [ %.sroa.0216.1375.a, %bb.q ], [ %i.ee, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit ]
+  %.sroa.22.2.ph = phi ptr [ %.sroa.13.1376.a, %bb.q ], [ %i.eg, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit ] ; 2 uses
   %.sroa.13.2.ph = getelementptr inbounds nuw i8, ptr %.sroa.13.1.pn, i64 8 ; 2 uses
   call void @_ZN4llvm4yaml12SequenceNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %i.cq) #15
-  %i.ej = load ptr, ptr %i.dp, align 8, !tbaa !184
+  %i.ej = load ptr, ptr %i.dp, align 8, !tbaa !184 ; 2 uses
   %.not.i131 = icmp eq ptr %i.ej, null
   br i1 %.not.i131, label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit145, label %.lr.ph378
 
@@ -657,13 +656,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   br label %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit145
 
 _ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit145: ; preds = %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit, %.lr.ph, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit, %bb.m, %bb.w, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %.thread, %_ZN4llvmeqENS_9StringRefES0_.exit152, %_ZN4llvmeqENS_9StringRefES0_.exit149, %_ZN4llvmeqENS_9StringRefES0_.exit135, %bb.x, %bb.j
-  %.3253 = phi ptr [ %.0250382.a, %bb.j ], [ %.0250382.a, %bb.m ], [ %.0250382.a, %.thread ], [ %.0250382.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0250382.a, %bb.w ], [ %.0250382.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %i.cq, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0250382.a, %bb.x ], [ %.0250382.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ %.0250382.a, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %.0250382.a, %.lr.ph ], [ %.0250382.a, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 2 uses
-  %.3247 = phi ptr [ %.0244383.a, %bb.j ], [ %.0244383.a, %bb.m ], [ %.0244383.a, %.thread ], [ %.0244383.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0244383.a, %bb.w ], [ %i.cq, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.0244383.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0244383.a, %bb.x ], [ %.0244383.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ %.0244383.a, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %.0244383.a, %.lr.ph ], [ %.0244383.a, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 4 uses
-  %.sroa.0216.6 = phi ptr [ %.sroa.0216.0384.a, %bb.j ], [ %.sroa.0216.0384.a, %bb.m ], [ %.sroa.0216.1375.a, %.thread ], [ %.sroa.0216.0384.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.0216.0384.a, %bb.w ], [ %.sroa.0216.0384.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.sroa.0216.0384.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.sroa.0216.0384.a, %bb.x ], [ %.sroa.0216.0384.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ null, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %i.fg, %.lr.ph ], [ %.sroa.0216.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 9 uses
-  %.sroa.13.6 = phi ptr [ %.sroa.13.0385.a, %bb.j ], [ %.sroa.13.0385.a, %bb.m ], [ %.sroa.13.1376.a, %.thread ], [ %.sroa.13.0385.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.13.0385.a, %bb.w ], [ %.sroa.13.0385.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.sroa.13.0385.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.sroa.13.0385.a, %bb.x ], [ %.sroa.13.0385.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ null, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %i.fh, %.lr.ph ], [ %.sroa.13.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 3 uses
-  %.sroa.22.6 = phi ptr [ %.sroa.22.0386, %bb.j ], [ %.sroa.22.0386, %bb.m ], [ %.sroa.22.1377.a, %.thread ], [ %.sroa.22.0386, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.22.0386, %bb.w ], [ %.sroa.22.0386, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.sroa.22.0386, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.sroa.22.0386, %bb.x ], [ %.sroa.22.0386, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ null, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %i.fh, %.lr.ph ], [ %.sroa.22.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 5 uses
+  %.3253 = phi ptr [ %.0250382, %bb.j ], [ %.0250382, %bb.m ], [ %.0250382, %.thread ], [ %.0250382, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0250382, %bb.w ], [ %.0250382, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %i.cq, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0250382, %bb.x ], [ %.0250382, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ %.0250382, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %.0250382, %.lr.ph ], [ %.0250382, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 2 uses
+  %.3247 = phi ptr [ %.0250382.a, %bb.j ], [ %.0250382.a, %bb.m ], [ %.0250382.a, %.thread ], [ %.0250382.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0250382.a, %bb.w ], [ %i.cq, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.0250382.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0250382.a, %bb.x ], [ %.0250382.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ %.0250382.a, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %.0250382.a, %.lr.ph ], [ %.0250382.a, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 4 uses
+  %.sroa.0216.6 = phi ptr [ %.0244383.a, %bb.j ], [ %.0244383.a, %bb.m ], [ %.sroa.0216.1375, %.thread ], [ %.0244383.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0244383.a, %bb.w ], [ %.0244383.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.0244383.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0244383.a, %bb.x ], [ %.0244383.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ null, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %i.fg, %.lr.ph ], [ %.sroa.0216.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 9 uses
+  %.sroa.13.6 = phi ptr [ %.sroa.0216.0384.a, %bb.j ], [ %.sroa.0216.0384.a, %bb.m ], [ %.sroa.0216.1375.a, %.thread ], [ %.sroa.0216.0384.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.0216.0384.a, %bb.w ], [ %.sroa.0216.0384.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.sroa.0216.0384.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.sroa.0216.0384.a, %bb.x ], [ %.sroa.0216.0384.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ null, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %i.fh, %.lr.ph ], [ %.sroa.13.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 3 uses
+  %.sroa.22.6 = phi ptr [ %.sroa.13.0385.a, %bb.j ], [ %.sroa.13.0385.a, %bb.m ], [ %.sroa.13.1376.a, %.thread ], [ %.sroa.13.0385.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.13.0385.a, %bb.w ], [ %.sroa.13.0385.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.sroa.13.0385.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.sroa.13.0385.a, %bb.x ], [ %.sroa.13.0385.a, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ null, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %i.fh, %.lr.ph ], [ %.sroa.22.2.ph, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 5 uses
   %.sroa.32.3 = phi i8 [ %.sroa.32.0387, %bb.j ], [ %.sroa.32.0387, %bb.m ], [ 1, %.thread ], [ %.sroa.32.0387, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.32.0387, %bb.w ], [ %.sroa.32.0387, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.sroa.32.0387, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ 1, %bb.x ], [ %.sroa.32.0387, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ 1, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ 1, %.lr.ph ], [ 1, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 4 uses
-  %.3 = phi ptr [ %.0243388.a, %bb.j ], [ %.0243388.a, %bb.m ], [ %.0243388.a, %.thread ], [ %.0243388.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0243388.a, %bb.w ], [ %.0243388.a, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.0243388.a, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0243388.a, %bb.x ], [ %i.cq, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ %.0243388.a, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %.0243388.a, %.lr.ph ], [ %.0243388.a, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 4 uses
+  %.3 = phi ptr [ %.0243388, %bb.j ], [ %.0243388, %bb.m ], [ %.0243388, %.thread ], [ %.0243388, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.0243388, %bb.w ], [ %.0243388, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ %.0243388, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ %.0243388, %bb.x ], [ %i.cq, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ %.0243388, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ %.0243388, %.lr.ph ], [ %.0243388, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ] ; 4 uses
   %cond4 = phi i1 [ false, %bb.j ], [ false, %bb.m ], [ false, %.thread ], [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ false, %bb.w ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit149 ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit152 ], [ true, %bb.x ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit135 ], [ true, %_ZNSt6vectorIPN4llvm4yaml10ScalarNodeESaIS3_EED2Ev.exit ], [ true, %.lr.ph ], [ true, %_ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit ]
   %i.gp = load ptr, ptr %2, align 8, !tbaa !97    ; 2 uses
   %i.gq = icmp eq ptr %i.gp, %i.z
@@ -678,8 +677,8 @@ bb.ae:                                            ; preds = %_ZNSt6vectorIPN4llv
   br i1 %cond4, label %_ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit, label %.thread301
 
 _ZN4llvm4yaml25basic_collection_iteratorINS0_11MappingNodeENS0_12KeyValueNodeEEppEv.exit: ; preds = %bb.ae
-  call void @_ZN4llvm4yaml11MappingNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %19) #15
-  %i.gr = load ptr, ptr %i.cg, align 8, !tbaa !189
+  call void @_ZN4llvm4yaml11MappingNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %18) #15
+  %i.gr = load ptr, ptr %i.cg, align 8, !tbaa !189 ; 2 uses
   %.not154 = icmp eq ptr %i.gr, null
   br i1 %.not154, label %select.unfold262._crit_edge, label %.lr.ph389
 
@@ -1082,8 +1081,8 @@ _ZN4llvm11SmallVectorIcLj8EED2Ev.exit170:         ; preds = %bb.bm, %_ZN4llvm11S
 
 .thread301:                                       ; preds = %bb.ae, %.thread291, %select.unfold262._crit_edge.thread
   %.sroa.32.5313 = phi i8 [ %.sroa.32.0.lcssa477, %select.unfold262._crit_edge.thread ], [ %.sroa.32.0387, %.thread291 ], [ %.sroa.32.3, %bb.ae ]
-  %.sroa.22.8312 = phi ptr [ %.sroa.22.0.lcssa476, %select.unfold262._crit_edge.thread ], [ %.sroa.22.0386, %.thread291 ], [ %.sroa.22.6, %bb.ae ]
-  %.sroa.0216.8311 = phi ptr [ %.sroa.0216.0.lcssa475, %select.unfold262._crit_edge.thread ], [ %.sroa.0216.0384.a, %.thread291 ], [ %.sroa.0216.6, %bb.ae ]
+  %.sroa.22.8312 = phi ptr [ %.sroa.22.0.lcssa476, %select.unfold262._crit_edge.thread ], [ %.sroa.13.0385.a, %.thread291 ], [ %.sroa.22.6, %bb.ae ]
+  %.sroa.0216.8311 = phi ptr [ %.sroa.0216.0.lcssa475, %select.unfold262._crit_edge.thread ], [ %.0244383.a, %.thread291 ], [ %.sroa.0216.6, %bb.ae ]
   %i.lt = trunc nuw i8 %.sroa.32.5313 to i1
   br i1 %i.lt, label %.thread316, label %_ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.exit.thread
 
@@ -1106,7 +1105,7 @@ _ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.e
 
 _ZN4llvm4yaml25basic_collection_iteratorINS0_12SequenceNodeENS0_4NodeEEppEv.exit173: ; preds = %_ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.exit
   call void @_ZN4llvm4yaml12SequenceNode9incrementEv(ptr noundef nonnull align 8 dereferenceable(88) %.0114261) #15
-  %i.lx = load ptr, ptr %18, align 8, !tbaa !184
+  %i.lx = load ptr, ptr %i.x, align 8, !tbaa !184 ; 2 uses
   %.not172 = icmp eq ptr %i.lx, null
   br i1 %.not172, label %_ZNSt14_Optional_baseISt6vectorIPN4llvm4yaml10ScalarNodeESaIS4_EELb0ELb0EED2Ev.exit.thread, label %bb.f
 

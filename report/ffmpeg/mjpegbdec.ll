@@ -43,7 +43,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !16   ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !17   ; 10 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !17   ; 9 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !31   ; 20 uses
   %i.g = sext i32 %i.d to i64                     ; 3 uses
@@ -59,10 +59,7 @@ bb.a:
   %i.n = ptrtoint ptr %i.h to i64                 ; 3 uses
   store i32 0, ptr %i.l, align 8, !tbaa !48
   store i32 0, ptr %i.m, align 4, !tbaa !49
-  %or.cond165215 = icmp ugt i32 %i.d, 268435455
-  %4 = shl nuw nsw i32 %i.d, 3
-  %5 = select i1 %or.cond165215, i32 -8, i32 %4   ; 2 uses
-  %or.cond5216 = icmp ult i32 %5, 2147483135
+  %or.cond5216 = icmp ult i32 %i.d, 268435392
   %i.o = icmp ne ptr %i.b, null
   %or.cond3217 = and i1 %i.o, %or.cond5216
   br i1 %or.cond3217, label %.lr.ph, label %.loopexit
@@ -79,11 +76,11 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.z
-  %.in.a = phi i32 [ %5, %.lr.ph ], [ %11, %bb.z ]
-  %6 = phi i32 [ %i.d, %.lr.ph ], [ %i.ip, %bb.z ] ; 12 uses
-  %7 = phi i64 [ %i.g, %.lr.ph ], [ %gepdiff, %bb.z ]
+  %.in.a = phi i32 [ %i.d, %.lr.ph ], [ %i.ip, %bb.z ] ; 13 uses
+  %4 = phi i64 [ %i.g, %.lr.ph ], [ %gepdiff, %bb.z ]
   %.0218 = phi ptr [ %i.b, %.lr.ph ], [ %i.io, %bb.z ] ; 20 uses
-  %i.x = add nuw nsw i32 %.in.a, 8                ; 17 uses
+  %.in = shl nuw nsw i32 %.in.a, 3
+  %i.x = add nuw nsw i32 %.in, 8                  ; 17 uses
   %i.y = tail call i32 @llvm.umin.i32(i32 %i.x, i32 32) ; 2 uses
   %i.z = lshr exact i32 %i.y, 3
   %i.aa = zext nneg i32 %i.z to i64
@@ -92,15 +89,13 @@ bb.b:                                             ; preds = %.lr.ph, %bb.z
   %i.ad = and i32 %i.ac, 65535
   %i.ae = tail call i32 @llvm.bswap.i32(i32 %i.ad)
   %i.af = add nuw nsw i32 %i.y, 16
-  %i.ag = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.af) ; 3 uses
-  %i.ah = lshr i32 %i.ag, 3
+  %i.ag = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.af) ; 2 uses
+  %i.ah = lshr exact i32 %i.ag, 3
   %i.ai = zext nneg i32 %i.ah to i64
   %i.aj = getelementptr inbounds nuw i8, ptr %.0218, i64 %i.ai
   %i.ak = load i32, ptr %i.aj, align 1, !tbaa !50
   %i.al = tail call i32 @llvm.bswap.i32(i32 %i.ak)
-  %8 = and i32 %i.ag, 7
-  %9 = shl i32 %i.al, %8
-  %i.am = lshr i32 %9, 16
+  %i.am = lshr i32 %i.al, 16
   %i.an = or disjoint i32 %i.am, %i.ae
   %.not = icmp eq i32 %i.an, 1835692135
   br i1 %.not, label %bb.d, label %bb.c
@@ -157,11 +152,11 @@ bb.d:                                             ; preds = %bb.b
   %i.cf = add nuw nsw i32 %i.bw, 16
   %i.cg = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.cf) ; 3 uses
   %i.ch = or disjoint i32 %i.ce, %i.bu            ; 3 uses
-  %.not.i = icmp ult i32 %i.ch, %6
+  %.not.i = icmp ult i32 %i.ch, %.in.a
   br i1 %.not.i, label %read_offs.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.7, i32 noundef %i.ch, i32 noundef %6) #4
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.7, i32 noundef %i.ch, i32 noundef %.in.a) #4
   br label %read_offs.exit
 
 read_offs.exit:                                   ; preds = %bb.d, %bb.e
@@ -188,11 +183,11 @@ read_offs.exit:                                   ; preds = %bb.d, %bb.e
   %i.da = add nuw nsw i32 %i.cr, 16
   %i.db = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.da) ; 3 uses
   %i.dc = or disjoint i32 %i.cz, %i.cp            ; 5 uses
-  %.not.i168 = icmp ult i32 %i.dc, %6
+  %.not.i168 = icmp ult i32 %i.dc, %.in.a
   br i1 %.not.i168, label %read_offs.exit170, label %read_offs.exit170.thread
 
 read_offs.exit170.thread:                         ; preds = %read_offs.exit
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.9, i32 noundef %i.dc, i32 noundef %6) #4
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.9, i32 noundef %i.dc, i32 noundef %.in.a) #4
   tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 48, ptr noundef nonnull @.str.10, i32 noundef 0) #4
   br label %bb.i
 
@@ -253,11 +248,11 @@ bb.i:                                             ; preds = %read_offs.exit170.t
   %i.eh = add nuw nsw i32 %i.dy, 16
   %i.ei = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.eh) ; 3 uses
   %i.ej = or disjoint i32 %i.eg, %i.dw            ; 5 uses
-  %.not.i171 = icmp ult i32 %i.ej, %6
+  %.not.i171 = icmp ult i32 %i.ej, %.in.a
   br i1 %.not.i171, label %read_offs.exit173, label %read_offs.exit173.thread
 
 read_offs.exit173.thread:                         ; preds = %bb.i
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.11, i32 noundef %i.ej, i32 noundef %6) #4
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.11, i32 noundef %i.ej, i32 noundef %.in.a) #4
   tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 48, ptr noundef nonnull @.str.12, i32 noundef 0) #4
   br label %bb.l
 
@@ -311,11 +306,11 @@ bb.l:                                             ; preds = %read_offs.exit173.t
   %i.fl = add nuw nsw i32 %i.fc, 16
   %i.fm = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.fl) ; 3 uses
   %i.fn = or disjoint i32 %i.fk, %i.fa            ; 5 uses
-  %.not.i174 = icmp ult i32 %i.fn, %6
+  %.not.i174 = icmp ult i32 %i.fn, %.in.a
   br i1 %.not.i174, label %read_offs.exit176, label %read_offs.exit176.thread
 
 read_offs.exit176.thread:                         ; preds = %bb.l
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.13, i32 noundef %i.fn, i32 noundef %6) #4
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.13, i32 noundef %i.fn, i32 noundef %.in.a) #4
   tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 48, ptr noundef nonnull @.str.14, i32 noundef 0) #4
   br label %bb.o
 
@@ -370,11 +365,11 @@ bb.o:                                             ; preds = %read_offs.exit176.t
   %i.gq = add nuw nsw i32 %i.gh, 16
   %i.gr = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.gq) ; 3 uses
   %i.gs = or disjoint i32 %i.gp, %i.gf            ; 3 uses
-  %.not.i177 = icmp ult i32 %i.gs, %6
+  %.not.i177 = icmp ult i32 %i.gs, %.in.a
   br i1 %.not.i177, label %read_offs.exit179, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.15, i32 noundef %i.gs, i32 noundef %6) #4
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.15, i32 noundef %i.gs, i32 noundef %.in.a) #4
   br label %read_offs.exit179
 
 read_offs.exit179:                                ; preds = %bb.o, %bb.p
@@ -399,11 +394,11 @@ read_offs.exit179:                                ; preds = %bb.o, %bb.p
   %i.hj = shl i32 %i.hh, %i.hi
   %i.hk = lshr i32 %i.hj, 16
   %i.hl = or disjoint i32 %i.hk, %i.ha            ; 3 uses
-  %.not180 = icmp ult i32 %i.hl, %6
+  %.not180 = icmp ult i32 %i.hl, %.in.a
   br i1 %.not180, label %read_offs.exit182, label %bb.q
 
 bb.q:                                             ; preds = %read_offs.exit179
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.13, i32 noundef %i.hl, i32 noundef %6) #4
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.13, i32 noundef %i.hl, i32 noundef %.in.a) #4
   br label %read_offs.exit182
 
 read_offs.exit182:                                ; preds = %bb.q, %read_offs.exit179
@@ -416,7 +411,7 @@ bb.r:                                             ; preds = %read_offs.exit182
   %i.hm = zext i32 %.0.i178 to i64                ; 2 uses
   %i.hn = getelementptr inbounds nuw i8, ptr %.0218, i64 %i.hm ; 4 uses
   %i.ho = zext i32 %i.bk to i64
-  %i.hp = sub nsw i64 %7, %i.hm
+  %i.hp = sub nsw i64 %4, %i.hm
   %i.hq = tail call i64 @llvm.smin.i64(i64 %i.hp, i64 %i.ho) ; 2 uses
   %i.hr = and i64 %i.hq, 2147483648
   %i.hs = icmp eq i64 %i.hr, 0
@@ -487,11 +482,8 @@ bb.z:                                             ; preds = %bb.y
   store i32 0, ptr %i.l, align 8, !tbaa !48
   store i32 0, ptr %i.m, align 4, !tbaa !49
   %gepdiff = sub nsw i64 %i.g, %i.in              ; 2 uses
-  %i.ip = trunc i64 %gepdiff to i32               ; 3 uses
-  %or.cond165 = icmp ugt i32 %i.ip, 268435455
-  %10 = shl nuw nsw i32 %i.ip, 3
-  %11 = select i1 %or.cond165, i32 -8, i32 %10    ; 2 uses
-  %or.cond5 = icmp ult i32 %11, 2147483135
+  %i.ip = trunc i64 %gepdiff to i32               ; 2 uses
+  %or.cond5 = icmp ult i32 %i.ip, 268435392
   br i1 %or.cond5, label %bb.b, label %.loopexit
 
 bb.aa:                                            ; preds = %bb.y, %bb.x

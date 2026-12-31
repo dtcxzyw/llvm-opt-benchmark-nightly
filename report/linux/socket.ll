@@ -202,12 +202,11 @@ bb.d:                                             ; preds = %sock_from_file.exit
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %bb.l
-  %.04777 = phi i32 [ %i.j, %.lr.ph ], [ %spec.select, %bb.l ]
   %.05176 = phi i32 [ 0, %.lr.ph ], [ %i.ab, %bb.l ] ; 4 uses
   %.05375 = phi ptr [ %1, %.lr.ph ], [ %.154, %bb.l ] ; 4 uses
   %.05574 = phi ptr [ %1, %.lr.ph ], [ %.156, %bb.l ] ; 4 uses
   %i.m = icmp eq i32 %.05176, %i.k
-  %spec.select = select i1 %i.m, i32 %3, i32 %.04777 ; 4 uses
+  %spec.select = select i1 %i.m, i32 %3, i32 %i.j ; 3 uses
   %.not62 = icmp sgt i32 %spec.select, -1
   br i1 %.not62, label %bb.h, label %bb.f
 

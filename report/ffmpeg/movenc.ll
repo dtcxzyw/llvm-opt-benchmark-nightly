@@ -205,19 +205,15 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !225
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 32
   %i.k = load i32, ptr %i.j, align 8, !tbaa !227
-  %i.l = add i32 %i.k, -1
-  %switch = icmp ult i32 %i.l, 2                  ; 2 uses
+  %i.l = add i32 %i.k, -3
+  %switch = icmp ult i32 %i.l, -2                 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count.a
-  %or.cond164 = select i1 %switch, i1 true, i1 %exitcond.not
-  br i1 %or.cond164, label %._crit_edge.loopexit, label %bb.b, !llvm.loop !394
+  %exitcond.not = icmp ne i64 %indvars.iv.next, %wide.trip.count.a
+  %or.cond164 = select i1 %switch, i1 %exitcond.not, i1 false
+  br i1 %or.cond164, label %bb.b, label %._crit_edge, !llvm.loop !394
 
-._crit_edge.loopexit:                             ; preds = %bb.b
-  %2 = xor i1 %switch, true
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
-  %.234 = phi i1 [ true, %bb.a ], [ %2, %._crit_edge.loopexit ]
+._crit_edge:                                      ; preds = %bb.b, %bb.a
+  %.234 = phi i1 [ true, %bb.a ], [ %switch, %bb.b ]
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 3 uses
   %i.n = load i32, ptr %i.m, align 8, !tbaa !165  ; 2 uses
   %i.o = icmp sgt i32 %i.n, 0

@@ -205,7 +205,7 @@ bb.a:
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %9 = alloca %"class.std::allocator.10", align 1 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #22
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 8 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 7 uses
   store i32 0, ptr %i.d, align 8, !tbaa !161
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
   store ptr null, ptr %i.e, align 8, !tbaa !162
@@ -608,7 +608,7 @@ _ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaI
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.noexc156.thread
   %i.gq = phi ptr [ %i.jn, %.noexc156.thread ], [ %i.fz, %.lr.ph.preheader ] ; 2 uses
-  %.sroa.0180.0326 = phi ptr [ %spec.select, %.noexc156.thread ], [ %.19.i, %.lr.ph.preheader ] ; 4 uses
+  %.sroa.0180.0326 = phi ptr [ %.19, %.noexc156.thread ], [ %.19.i, %.lr.ph.preheader ] ; 4 uses
   %i.gr = getelementptr inbounds nuw i8, ptr %.sroa.0180.0326, i64 64 ; 2 uses
   %i.gs = getelementptr inbounds nuw i8, ptr %.sroa.0180.0326, i64 72
   %i.gt = load i64, ptr %i.gs, align 8, !tbaa !79 ; 14 uses
@@ -641,7 +641,7 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i: ; preds = %_ZNSt11char_trai
 _ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i
   %.0.i = phi i32 [ %i.ha, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i ], [ %.06.i, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i ]
   %i.hc = icmp slt i32 %.0.i, 0                   ; 4 uses
-  %.19 = select i1 %i.hc, ptr %.0811, ptr %.012   ; 3 uses
+  %.19 = select i1 %i.hc, ptr %.0811, ptr %.012   ; 4 uses
   %.1.in.v = select i1 %i.hc, i64 24, i64 16
   %.1.in = getelementptr inbounds nuw i8, ptr %.012, i64 %.1.in.v
   %.1 = load ptr, ptr %.1.in, align 8, !tbaa !166 ; 2 uses
@@ -677,8 +677,7 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i7: ; preds = %_ZNSt11char_tra
 
 _ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i7, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i4
   %.0.i6 = phi i32 [ %i.hh, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i4 ], [ %.06.i10, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.thread.i7 ]
-  %i.hj = icmp slt i32 %.0.i6, 0                  ; 2 uses
-  %spec.select = select i1 %i.hj, ptr %i.d, ptr %.19 ; 2 uses
+  %i.hj = icmp slt i32 %.0.i6, 0
   br i1 %i.hj, label %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98.thread, label %bb.ao
 
 bb.ao:                                            ; preds = %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98
@@ -930,8 +929,8 @@ _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_Identi
   %.not10 = icmp eq ptr %i.jn, null
   br i1 %.not10, label %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98.thread, label %.lr.ph
 
-_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98.thread: ; preds = %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98, %.noexc156.thread, %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS8_EPSt18_Rb_tree_node_baseRS7_.exit
-  %.sroa.0180.0.lcssa.ph = phi ptr [ %.sroa.0180.0326, %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98 ], [ %spec.select, %.noexc156.thread ], [ %.sroa.0180.0326, %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS8_EPSt18_Rb_tree_node_baseRS7_.exit ]
+_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98.thread: ; preds = %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS8_EPSt18_Rb_tree_node_baseRS7_.exit, %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98, %.noexc156.thread
+  %.sroa.0180.0.lcssa.ph = phi ptr [ %.19, %.noexc156.thread ], [ %.sroa.0180.0326, %_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St4lessIS5_ESaISt4pairIKS5_S5_EEE4findERS9_.exit98 ], [ %.sroa.0180.0326, %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS8_EPSt18_Rb_tree_node_baseRS7_.exit ]
   %i.jo = getelementptr inbounds nuw i8, ptr %.sroa.0180.0.lcssa.ph, i64 64
   %i.jp = load ptr, ptr %i.eb, align 8, !tbaa !111
   %i.jq = getelementptr inbounds nuw i8, ptr %i.jp, i64 8

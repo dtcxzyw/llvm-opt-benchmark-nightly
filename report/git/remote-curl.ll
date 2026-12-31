@@ -204,30 +204,26 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 3 uses
   %i.d = load i8, ptr %i.c, align 4
   %i.e = and i8 %i.d, 1
-  %i.f = zext nneg i8 %i.e to i32                 ; 2 uses
+  %i.f = zext nneg i8 %i.e to i32                 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #16
   %.not = icmp eq i32 %2, 0
   br i1 %.not, label %.preheader, label %.thread
 
 .preheader:                                       ; preds = %bb.a, %.preheader
-  %.0103 = phi i32 [ %.1104, %.preheader ], [ %i.f, %bb.a ]
-  %.094 = phi i32 [ %.195, %.preheader ], [ 0, %bb.a ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
   %i.g = call fastcc i32 @rpc_read_from_out(ptr noundef nonnull %0, i32 noundef 0, ptr noundef %i.a, ptr noundef %i.b)
   %.not116 = icmp ne i32 %i.g, 0                  ; 3 uses
   %i.h = load i32, ptr %i.b, align 4
   %i.i = icmp ne i32 %i.h, 2
-  %.1104 = select i1 %.not116, i32 %.0103, i32 0  ; 3 uses
-  %.195 = select i1 %.not116, i32 %.094, i32 1    ; 2 uses
   %.not141 = select i1 %.not116, i1 %i.i, i1 false
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   br i1 %.not141, label %.preheader, label %bb.b
 
 bb.b:                                             ; preds = %.preheader
-  %.not142 = icmp eq i32 %.195, 0
-  br i1 %.not142, label %.thread, label %bb.c
+  %.1104.le = select i1 %.not116, i32 %i.f, i32 0
+  br i1 %.not116, label %.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
@@ -292,7 +288,7 @@ bb.f:                                             ; preds = %bb.d
 
 .thread:                                          ; preds = %bb.a, %bb.f, %bb.b
   %i.au = phi i1 [ true, %bb.f ], [ false, %bb.b ], [ false, %bb.a ] ; 2 uses
-  %.2105139 = phi i32 [ %.1104, %bb.f ], [ %.1104, %bb.b ], [ %i.f, %bb.a ]
+  %.2105139 = phi i32 [ %.1104.le, %bb.f ], [ %i.f, %bb.b ], [ %i.f, %bb.a ]
   %.2 = phi ptr [ %i.at, %bb.f ], [ @.str.81, %bb.b ], [ @.str.81, %bb.a ]
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 24

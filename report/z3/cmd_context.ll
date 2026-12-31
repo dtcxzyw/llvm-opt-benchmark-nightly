@@ -205,16 +205,19 @@ _ZN10macro_declD2Ev.exit.us.thread:               ; preds = %.lr.ph42.split.us, 
   br label %bb.f
 
 .lr.ph42.split:                                   ; preds = %.lr.ph42, %bb.j
-  %.02141 = phi ptr [ %i.bj, %bb.j ], [ %i.b, %.lr.ph42 ] ; 5 uses
-  %.02240 = phi ptr [ %spec.select, %bb.j ], [ undef, %.lr.ph42 ]
-  %i.an = load ptr, ptr %.02141, align 8, !tbaa !151 ; 3 uses
+  %.02240 = phi ptr [ %i.bj, %bb.j ], [ %i.b, %.lr.ph42 ] ; 5 uses
+  %i.an = load ptr, ptr %.02240, align 8, !tbaa !151 ; 3 uses
   %.not29 = icmp eq ptr %i.an, null
   br i1 %.not29, label %_ZN10macro_declD2Ev.exit.thread, label %_ZNK6vectorIP4sortLb0EjE8capacityEv.exit
 
+_ZN10macro_declD2Ev.exit.thread:                  ; preds = %.lr.ph42.split
+  %.in82 = getelementptr inbounds nuw i8, ptr %.02240, i64 8
+  %3 = load ptr, ptr %.in82, align 8, !tbaa !228
+  br label %.loopexit
+
 _ZNK6vectorIP4sortLb0EjE8capacityEv.exit:         ; preds = %.lr.ph42.split
   %i.ao = getelementptr inbounds i8, ptr %i.an, i64 -4
-  %i.ap = load i32, ptr %i.ao, align 4, !tbaa !197
-  %.fr = freeze i32 %i.ap                         ; 2 uses
+  %i.ap = load i32, ptr %i.ao, align 4, !tbaa !197 ; 2 uses
   %i.aq = getelementptr inbounds i8, ptr %i.an, i64 -8
   %i.ar = load i32, ptr %i.aq, align 4, !tbaa !197 ; 2 uses
   %i.as = zext i32 %i.ar to i64
@@ -223,9 +226,9 @@ _ZNK6vectorIP4sortLb0EjE8capacityEv.exit:         ; preds = %.lr.ph42.split
   %i.av = tail call noalias noundef ptr @_ZN6memory8allocateEm(i64 noundef %i.au) ; 4 uses
   store i32 %i.ar, ptr %i.av, align 4, !tbaa !197
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 4
-  store i32 %.fr, ptr %i.aw, align 4, !tbaa !197
+  store i32 %i.ap, ptr %i.aw, align 4, !tbaa !197
   %i.ax = getelementptr inbounds nuw i8, ptr %i.av, i64 8 ; 2 uses
-  %i.ay = load ptr, ptr %.02141, align 8, !tbaa !151 ; 4 uses
+  %i.ay = load ptr, ptr %.02240, align 8, !tbaa !151 ; 4 uses
   %i.az = icmp eq ptr %i.ay, null
   br i1 %i.az, label %_ZNK6vectorIP4sortLb0EjE4sizeEv.exit, label %_ZNK6vectorIP4sortLb0EjE3endEv.exit
 
@@ -251,17 +254,10 @@ bb.i:                                             ; preds = %bb.h
   br label %_ZNK6vectorIP4sortLb0EjE4sizeEv.exit
 
 _ZNK6vectorIP4sortLb0EjE4sizeEv.exit:             ; preds = %bb.h, %bb.i, %bb.g, %_ZNK6vectorIP4sortLb0EjE8capacityEv.exit
-  %3 = icmp eq i32 %.fr, 0                        ; 2 uses
-  %.in = getelementptr inbounds nuw i8, ptr %.02141, i64 8
+  %.in = getelementptr inbounds nuw i8, ptr %.02240, i64 8
   %i.bh = load ptr, ptr %.in, align 8, !tbaa !228
-  %spec.select = select i1 %3, ptr %i.bh, ptr %.02240 ; 2 uses
   invoke void @_ZN6memory10deallocateEPv(ptr noundef nonnull %i.av)
           to label %_ZN10macro_declD2Ev.exit unwind label %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-_ZN10macro_declD2Ev.exit.thread:                  ; preds = %.lr.ph42.split
-  %.in82 = getelementptr inbounds nuw i8, ptr %.02141, i64 8
-  %4 = load ptr, ptr %.in82, align 8, !tbaa !228
-  br label %.loopexit
 
 .split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNK6vectorIP4sortLb0EjE4sizeEv.exit, %bb.f
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
@@ -271,15 +267,16 @@ _ZN10macro_declD2Ev.exit.thread:                  ; preds = %.lr.ph42.split
   unreachable
 
 _ZN10macro_declD2Ev.exit:                         ; preds = %_ZNK6vectorIP4sortLb0EjE4sizeEv.exit
-  br i1 %3, label %.loopexit, label %bb.j
+  %4 = icmp eq i32 %i.ap, 0
+  br i1 %4, label %.loopexit, label %bb.j
 
 bb.j:                                             ; preds = %_ZN10macro_declD2Ev.exit
-  %i.bj = getelementptr inbounds nuw i8, ptr %.02141, i64 16 ; 2 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %.02240, i64 16 ; 2 uses
   %.not27 = icmp eq ptr %i.bj, %i.h
   br i1 %.not27, label %.loopexit, label %.lr.ph42.split
 
 .loopexit:                                        ; preds = %_ZN10macro_declD2Ev.exit.us.thread, %_ZN10macro_declD2Ev.exit.us, %bb.j, %_ZN10macro_declD2Ev.exit, %bb.b, %_ZN10macro_declD2Ev.exit.thread, %_ZN6vectorI10macro_declLb1EjE3endEv.exit, %bb.a
-  %.4 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ null, %_ZN6vectorI10macro_declLb1EjE3endEv.exit ], [ %4, %_ZN10macro_declD2Ev.exit.thread ], [ %spec.select, %_ZN10macro_declD2Ev.exit ], [ null, %bb.j ], [ null, %_ZN10macro_declD2Ev.exit.us.thread ], [ %.224.us.ph, %_ZN10macro_declD2Ev.exit.us ]
+  %.4 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ null, %_ZN6vectorI10macro_declLb1EjE3endEv.exit ], [ %3, %_ZN10macro_declD2Ev.exit.thread ], [ %i.bh, %_ZN10macro_declD2Ev.exit ], [ null, %bb.j ], [ null, %_ZN10macro_declD2Ev.exit.us.thread ], [ %.224.us.ph, %_ZN10macro_declD2Ev.exit.us ]
   ret ptr %.4
 }
 

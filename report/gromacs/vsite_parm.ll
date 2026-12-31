@@ -205,21 +205,19 @@ bb.bg:                                            ; preds = %.lr.ph131, %bb.bg
   br i1 %or.cond353, label %.loopexit281, label %.lr.ph336
 
 ._crit_edge314:                                   ; preds = %.preheader
+  %15 = icmp samesign ult i64 %indvars.iv361, 2
+  %not. = xor i1 %i.rs, true
+  %narrow = select i1 %not., i1 true, i1 %15
+  %.2151 = zext i1 %narrow to i8
   %not.462 = xor i1 %i.rs, true
   %spec.select195 = zext i1 %not.462 to i8
   br label %bb.bh
 
 .preheader:                                       ; preds = %.lr.ph321.split.preheader, %.preheader
   %indvars.iv361 = phi i64 [ %indvars.iv.next362, %.preheader ], [ 0, %.lr.ph321.split.preheader ] ; 3 uses
-  %.1150310 = phi i8 [ %.2151, %.preheader ], [ 1, %.lr.ph321.split.preheader ] ; 2 uses
   %i.rq = getelementptr inbounds nuw [4 x i8], ptr %.2162, i64 %indvars.iv361
   %i.rr = load i32, ptr %i.rq, align 4, !tbaa !37
   %i.rs = icmp eq i32 %i.rj, %i.rr                ; 3 uses
-  %15 = trunc nuw i8 %.1150310 to i1
-  %16 = icmp samesign ult i64 %indvars.iv361, 2
-  %17 = select i1 %15, i1 %16, i1 false
-  %18 = zext i1 %17 to i8
-  %.2151 = select i1 %i.rs, i8 %18, i8 %.1150310  ; 2 uses
   %indvars.iv.next362 = add nuw nsw i64 %indvars.iv361, 1 ; 2 uses
   %i.rt = icmp samesign uge i64 %indvars.iv.next362, %i.ri
   %.not186 = select i1 %i.rt, i1 true, i1 %i.rs
@@ -227,7 +225,7 @@ bb.bg:                                            ; preds = %.lr.ph131, %bb.bg
 
 bb.bh:                                            ; preds = %._crit_edge314, %.lr.ph321.split.preheader
   %.8 = phi i8 [ 0, %.lr.ph321.split.preheader ], [ %spec.select195, %._crit_edge314 ] ; 2 uses
-  %.3152 = phi i8 [ 1, %.lr.ph321.split.preheader ], [ %.2151, %._crit_edge314 ] ; 3 uses
+  %.3152 = phi i8 [ 1, %.lr.ph321.split.preheader ], [ %.2151, %._crit_edge314 ] ; 4 uses
   %i.ru = trunc nuw i8 %.8 to i1
   br i1 %i.ru, label %._crit_edge322, label %.lr.ph321.split.1
 
@@ -243,21 +241,20 @@ bb.bh:                                            ; preds = %._crit_edge314, %.l
 
 .preheader.1:                                     ; preds = %.lr.ph321.split.1, %.preheader.1
   %indvars.iv361.1 = phi i64 [ %indvars.iv.next362.1, %.preheader.1 ], [ 0, %.lr.ph321.split.1 ] ; 3 uses
-  %.1150310.1 = phi i8 [ %.2151.1, %.preheader.1 ], [ %.3152, %.lr.ph321.split.1 ] ; 2 uses
   %i.sc = getelementptr inbounds nuw [4 x i8], ptr %.2162, i64 %indvars.iv361.1
   %i.sd = load i32, ptr %i.sc, align 4, !tbaa !37
   %i.se = icmp eq i32 %i.rw, %i.sd                ; 3 uses
-  %19 = trunc nuw i8 %.1150310.1 to i1
-  %20 = icmp samesign ult i64 %indvars.iv361.1, 2
-  %21 = select i1 %19, i1 %20, i1 false
-  %22 = zext i1 %21 to i8
-  %.2151.1 = select i1 %i.se, i8 %22, i8 %.1150310.1 ; 2 uses
   %indvars.iv.next362.1 = add nuw nsw i64 %indvars.iv361.1, 1 ; 2 uses
   %i.sf = icmp samesign uge i64 %indvars.iv.next362.1, %i.ri
   %.not186.1 = select i1 %i.sf, i1 true, i1 %i.se
   br i1 %.not186.1, label %._crit_edge314.1, label %.preheader.1, !llvm.loop !179
 
 ._crit_edge314.1:                                 ; preds = %.preheader.1
+  %16 = trunc nuw i8 %.3152 to i1
+  %17 = icmp samesign ult i64 %indvars.iv361.1, 2
+  %18 = select i1 %16, i1 %17, i1 false
+  %19 = zext i1 %18 to i8
+  %.2151.1 = select i1 %i.se, i8 %19, i8 %.3152
   %not.462.1 = xor i1 %i.se, true
   %spec.select195.1 = zext i1 %not.462.1 to i8
   br label %bb.bi
@@ -660,21 +657,19 @@ bb.cz:                                            ; preds = %_ZNRSt8optionalI16V
   br i1 %or.cond93, label %.loopexit33, label %.lr.ph83
 
 ._crit_edge60:                                    ; preds = %.preheader164
+  %20 = icmp samesign ult i64 %indvars.iv104, 2
+  %not.786 = xor i1 %i.aeu, true
+  %narrow785 = select i1 %not.786, i1 true, i1 %20
+  %.298 = zext i1 %narrow785 to i8
   %not.167 = xor i1 %i.aeu, true
   %spec.select128 = zext i1 %not.167 to i8
   br label %bb.da
 
 .preheader164:                                    ; preds = %.lr.ph67.split.preheader, %.preheader164
   %indvars.iv104 = phi i64 [ %indvars.iv.next105, %.preheader164 ], [ 0, %.lr.ph67.split.preheader ] ; 3 uses
-  %.19756 = phi i8 [ %.298, %.preheader164 ], [ 1, %.lr.ph67.split.preheader ] ; 2 uses
   %i.aes = getelementptr inbounds nuw [4 x i8], ptr %.289.lcssa, i64 %indvars.iv104
   %i.aet = load i32, ptr %i.aes, align 4, !tbaa !37
   %i.aeu = icmp eq i32 %i.zk, %i.aet              ; 3 uses
-  %23 = trunc nuw i8 %.19756 to i1
-  %24 = icmp samesign ult i64 %indvars.iv104, 2
-  %25 = select i1 %23, i1 %24, i1 false
-  %26 = zext i1 %25 to i8
-  %.298 = select i1 %i.aeu, i8 %26, i8 %.19756    ; 2 uses
   %indvars.iv.next105 = add nuw nsw i64 %indvars.iv104, 1 ; 2 uses
   %i.aev = icmp samesign uge i64 %indvars.iv.next105, %i.zj
   %.not120 = select i1 %i.aev, i1 true, i1 %i.aeu
@@ -682,7 +677,7 @@ bb.cz:                                            ; preds = %_ZNRSt8optionalI16V
 
 bb.da:                                            ; preds = %._crit_edge60, %.lr.ph67.split.preheader
   %.8165 = phi i8 [ 0, %.lr.ph67.split.preheader ], [ %spec.select128, %._crit_edge60 ] ; 2 uses
-  %.3 = phi i8 [ 1, %.lr.ph67.split.preheader ], [ %.298, %._crit_edge60 ] ; 3 uses
+  %.3 = phi i8 [ 1, %.lr.ph67.split.preheader ], [ %.298, %._crit_edge60 ] ; 4 uses
   %i.aew = trunc nuw i8 %.8165 to i1
   br i1 %i.aew, label %._crit_edge68, label %.lr.ph67.split.1
 
@@ -698,28 +693,27 @@ bb.da:                                            ; preds = %._crit_edge60, %.lr
 
 .preheader164.1:                                  ; preds = %.lr.ph67.split.1, %.preheader164.1
   %indvars.iv104.1 = phi i64 [ %indvars.iv.next105.1, %.preheader164.1 ], [ 0, %.lr.ph67.split.1 ] ; 3 uses
-  %.19756.1 = phi i8 [ %.298.1, %.preheader164.1 ], [ %.3, %.lr.ph67.split.1 ] ; 2 uses
   %i.afe = getelementptr inbounds nuw [4 x i8], ptr %.289.lcssa, i64 %indvars.iv104.1
   %i.aff = load i32, ptr %i.afe, align 4, !tbaa !37
   %i.afg = icmp eq i32 %i.aey, %i.aff             ; 3 uses
-  %27 = trunc nuw i8 %.19756.1 to i1
-  %28 = icmp samesign ult i64 %indvars.iv104.1, 2
-  %29 = select i1 %27, i1 %28, i1 false
-  %30 = zext i1 %29 to i8
-  %.298.1 = select i1 %i.afg, i8 %30, i8 %.19756.1 ; 2 uses
   %indvars.iv.next105.1 = add nuw nsw i64 %indvars.iv104.1, 1 ; 2 uses
   %i.afh = icmp samesign uge i64 %indvars.iv.next105.1, %i.zj
   %.not120.1 = select i1 %i.afh, i1 true, i1 %i.afg
   br i1 %.not120.1, label %._crit_edge60.1, label %.preheader164.1, !llvm.loop !186
 
 ._crit_edge60.1:                                  ; preds = %.preheader164.1
+  %21 = trunc nuw i8 %.3 to i1
+  %22 = icmp samesign ult i64 %indvars.iv104.1, 2
+  %23 = select i1 %21, i1 %22, i1 false
+  %24 = zext i1 %23 to i8
+  %.298.1 = select i1 %i.afg, i8 %24, i8 %.3
   %not.167.1 = xor i1 %i.afg, true
   %spec.select128.1 = zext i1 %not.167.1 to i8
   br label %bb.db
 
 bb.db:                                            ; preds = %._crit_edge60.1, %.lr.ph67.split.1
   %.8165.1 = phi i8 [ 0, %.lr.ph67.split.1 ], [ %spec.select128.1, %._crit_edge60.1 ] ; 2 uses
-  %.3.1 = phi i8 [ %.3, %.lr.ph67.split.1 ], [ %.298.1, %._crit_edge60.1 ] ; 3 uses
+  %.3.1 = phi i8 [ %.3, %.lr.ph67.split.1 ], [ %.298.1, %._crit_edge60.1 ] ; 4 uses
   %i.afi = trunc nuw i8 %.8165.1 to i1
   br i1 %i.afi, label %._crit_edge68, label %.lr.ph67.split.2
 
@@ -735,21 +729,20 @@ bb.db:                                            ; preds = %._crit_edge60.1, %.
 
 .preheader164.2:                                  ; preds = %.lr.ph67.split.2, %.preheader164.2
   %indvars.iv104.2 = phi i64 [ %indvars.iv.next105.2, %.preheader164.2 ], [ 0, %.lr.ph67.split.2 ] ; 3 uses
-  %.19756.2 = phi i8 [ %.298.2, %.preheader164.2 ], [ %.3.1, %.lr.ph67.split.2 ] ; 2 uses
   %i.afq = getelementptr inbounds nuw [4 x i8], ptr %.289.lcssa, i64 %indvars.iv104.2
   %i.afr = load i32, ptr %i.afq, align 4, !tbaa !37
   %i.afs = icmp eq i32 %i.afk, %i.afr             ; 3 uses
-  %31 = trunc nuw i8 %.19756.2 to i1
-  %32 = icmp samesign ult i64 %indvars.iv104.2, 2
-  %33 = select i1 %31, i1 %32, i1 false
-  %34 = zext i1 %33 to i8
-  %.298.2 = select i1 %i.afs, i8 %34, i8 %.19756.2 ; 2 uses
   %indvars.iv.next105.2 = add nuw nsw i64 %indvars.iv104.2, 1 ; 2 uses
   %i.aft = icmp samesign uge i64 %indvars.iv.next105.2, %i.zj
   %.not120.2 = select i1 %i.aft, i1 true, i1 %i.afs
   br i1 %.not120.2, label %._crit_edge60.2, label %.preheader164.2, !llvm.loop !186
 
 ._crit_edge60.2:                                  ; preds = %.preheader164.2
+  %25 = trunc nuw i8 %.3.1 to i1
+  %26 = icmp samesign ult i64 %indvars.iv104.2, 2
+  %27 = select i1 %25, i1 %26, i1 false
+  %28 = zext i1 %27 to i8
+  %.298.2 = select i1 %i.afs, i8 %28, i8 %.3.1
   %not.167.2 = xor i1 %i.afs, true
   %spec.select128.2 = zext i1 %not.167.2 to i8
   br label %bb.dc

@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.b, label %.critedge, label %bb.b
 
 .lr.ph:                                           ; preds = %bb.a, %.lr.ph
-  %.02243 = phi ptr [ %2, %.lr.ph ], [ %i.a, %bb.a ] ; 4 uses
+  %.02243 = phi ptr [ %i.q, %.lr.ph ], [ %i.a, %bb.a ] ; 4 uses
   %.02342 = phi i64 [ %spec.select35, %.lr.ph ], [ 0, %bb.a ] ; 2 uses
   %.02441 = phi ptr [ %.226, %.lr.ph ], [ null, %bb.a ]
   %.02740 = phi i64 [ %.128, %.lr.ph ], [ 0, %bb.a ]
@@ -226,9 +226,8 @@ bb.a:
   %.226 = select i1 %i.m, ptr %.02243, ptr %.02441 ; 5 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.02243, i64 8
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !258  ; 2 uses
-  %i.p = icmp ne ptr %i.o, null                   ; 2 uses
+  %i.p = icmp ne ptr %i.o, null
   %i.q = getelementptr inbounds i8, ptr %i.o, i64 -8
-  %2 = select i1 %i.p, ptr %i.q, ptr null
   %i.r = icmp samesign ult i64 %.128, 3
   %i.s = and i1 %i.r, %i.p
   br i1 %i.s, label %.lr.ph, label %._crit_edge, !llvm.loop !19
@@ -631,7 +630,7 @@ bb.k:                                             ; preds = %bb.f
   br i1 %i.av, label %_ZN17duckdb_moodycamel15ConcurrentQueueIN6duckdb18BufferEvictionNodeENS_28ConcurrentQueueDefaultTraitsEE11try_dequeueIS2_EEbRT_.exit, label %bb.l
 
 .lr.ph.i:                                         ; preds = %.backedge, %.lr.ph.i
-  %.02243.i = phi ptr [ %14, %.lr.ph.i ], [ %i.au, %.backedge ] ; 4 uses
+  %.02243.i = phi ptr [ %i.bk, %.lr.ph.i ], [ %i.au, %.backedge ] ; 4 uses
   %.02342.i = phi i64 [ %spec.select35.i, %.lr.ph.i ], [ 0, %.backedge ] ; 2 uses
   %.02441.i = phi ptr [ %.226.i, %.lr.ph.i ], [ null, %.backedge ]
   %.02740.i = phi i64 [ %.128.i, %.lr.ph.i ], [ 0, %.backedge ]
@@ -652,9 +651,8 @@ bb.k:                                             ; preds = %bb.f
   %.226.i = select i1 %i.bg, ptr %.02243.i, ptr %.02441.i ; 5 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %.02243.i, i64 8
   %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !258 ; 2 uses
-  %i.bj = icmp ne ptr %i.bi, null                 ; 2 uses
+  %i.bj = icmp ne ptr %i.bi, null
   %i.bk = getelementptr inbounds i8, ptr %i.bi, i64 -8
-  %14 = select i1 %i.bj, ptr %i.bk, ptr null
   %i.bl = icmp samesign ult i64 %.128.i, 3
   %i.bm = and i1 %i.bj, %i.bl
   br i1 %i.bm, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !19
@@ -1057,7 +1055,7 @@ bb.a:
   br i1 %i.j, label %_ZN17duckdb_moodycamel15ConcurrentQueueIN6duckdb18BufferEvictionNodeENS_28ConcurrentQueueDefaultTraitsEE11try_dequeueIS2_EEbRT_.exit, label %bb.b
 
 .lr.ph.i:                                         ; preds = %.backedge, %.lr.ph.i
-  %.02243.i = phi ptr [ %8, %.lr.ph.i ], [ %i.i, %.backedge ] ; 4 uses
+  %.02243.i = phi ptr [ %i.y, %.lr.ph.i ], [ %i.i, %.backedge ] ; 4 uses
   %.02342.i = phi i64 [ %spec.select35.i, %.lr.ph.i ], [ 0, %.backedge ] ; 2 uses
   %.02441.i = phi ptr [ %.226.i, %.lr.ph.i ], [ null, %.backedge ]
   %.02740.i = phi i64 [ %.128.i, %.lr.ph.i ], [ 0, %.backedge ]
@@ -1078,9 +1076,8 @@ bb.a:
   %.226.i = select i1 %i.u, ptr %.02243.i, ptr %.02441.i ; 5 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.02243.i, i64 8
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !258  ; 2 uses
-  %i.x = icmp ne ptr %i.w, null                   ; 2 uses
+  %i.x = icmp ne ptr %i.w, null
   %i.y = getelementptr inbounds i8, ptr %i.w, i64 -8
-  %8 = select i1 %i.x, ptr %i.y, ptr null
   %i.z = icmp samesign ult i64 %.128.i, 3
   %i.aa = and i1 %i.x, %i.z
   br i1 %i.aa, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !19

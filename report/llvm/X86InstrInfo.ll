@@ -205,12 +205,10 @@ bb.e:                                             ; preds = %bb.d
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !402  ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 52
   %i.s = load i32, ptr %i.r, align 4, !tbaa !218
-  %.not = icmp eq i32 %i.s, 2696                  ; 2 uses
-  %..010 = select i1 %.not, i1 true, i1 %..0106
+  %.not = icmp eq i32 %i.s, 2696
   br i1 %.not, label %.preheader.preheader, label %._crit_edge, !llvm.loop !874
 
 .preheader.preheader:                             ; preds = %.lr.ph.preheader, %.lr.ph.loopexit
-  %..0106 = phi i1 [ %..010, %.lr.ph.loopexit ], [ true, %.lr.ph.preheader ] ; 3 uses
   %i.t = phi ptr [ %i.q, %.lr.ph.loopexit ], [ %i.m, %.lr.ph.preheader ]
   %.sroa.01.095 = phi ptr [ %i.v, %.lr.ph.loopexit ], [ %.sroa.0.0, %.lr.ph.preheader ]
   br label %.preheader
@@ -235,7 +233,7 @@ _ZN4llvm19MachineRegisterInfo26defusechain_instr_iteratorILb0ELb1ELb0ELb1EE7adva
   br i1 %i.aa, label %.preheader, label %.lr.ph.loopexit, !llvm.loop !874
 
 ._crit_edge:                                      ; preds = %.lr.ph.loopexit, %bb.f, %.preheader, %.lr.ph.preheader, %bb.e, %bb.d, %bb.b, %bb.a
-  %.4 = phi i1 [ false, %bb.a ], [ false, %bb.e ], [ %..0106, %bb.f ], [ false, %bb.b ], [ false, %bb.d ], [ false, %.lr.ph.preheader ], [ %..0106, %.preheader ], [ false, %.lr.ph.loopexit ]
+  %.4 = phi i1 [ false, %bb.a ], [ false, %bb.e ], [ true, %bb.f ], [ false, %bb.b ], [ false, %bb.d ], [ false, %.lr.ph.preheader ], [ true, %.preheader ], [ false, %.lr.ph.loopexit ]
   ret i1 %.4
 }
 

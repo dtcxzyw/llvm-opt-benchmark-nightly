@@ -202,24 +202,23 @@ bb.b:                                             ; preds = %bb.d
 bb.c:                                             ; preds = %.lr.ph, %bb.b
   %i.q = phi i64 [ 0, %.lr.ph ], [ %i.p, %bb.b ]  ; 3 uses
   %.01424 = phi i32 [ 0, %.lr.ph ], [ %i.o, %bb.b ]
-  %.01523 = phi i1 [ undef, %.lr.ph ], [ %.116, %bb.b ]
-  %.not = icmp ugt i64 %i.n, %i.q
+  %.not = icmp ugt i64 %i.n, %i.q                 ; 3 uses
   br i1 %.not, label %bb.d, label %._crit_edge
 
 bb.d:                                             ; preds = %bb.c
   %i.r = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %i.q
-  %i.s = load i32, ptr %i.r, align 4, !tbaa !21   ; 3 uses
+  %i.s = load i32, ptr %i.r, align 4, !tbaa !21   ; 2 uses
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %i.q
-  %i.u = load i32, ptr %i.t, align 4, !tbaa !21   ; 3 uses
-  %2 = icmp ule i32 %i.s, %i.u
-  %3 = icmp ult i32 %i.s, %i.u
-  %..015 = select i1 %3, i1 true, i1 %.01523
-  %.116 = select i1 %2, i1 %..015, i1 false       ; 2 uses
+  %i.u = load i32, ptr %i.t, align 4, !tbaa !21   ; 2 uses
   %cond = icmp eq i32 %i.s, %i.u
-  br i1 %cond, label %bb.b, label %._crit_edge
+  br i1 %cond, label %bb.b, label %._crit_edge.loopexit.split.loop.exit33
 
-._crit_edge:                                      ; preds = %bb.d, %bb.b, %bb.c, %bb.a
-  %spec.select = phi i1 [ true, %bb.a ], [ false, %bb.c ], [ true, %bb.b ], [ %.116, %bb.d ]
+._crit_edge.loopexit.split.loop.exit33:           ; preds = %bb.d
+  %2 = icmp ule i32 %i.s, %i.u
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.c, %bb.b, %._crit_edge.loopexit.split.loop.exit33, %bb.a
+  %spec.select = phi i1 [ true, %bb.a ], [ %2, %._crit_edge.loopexit.split.loop.exit33 ], [ %.not, %bb.b ], [ %.not, %bb.c ]
   ret i1 %spec.select
 }
 

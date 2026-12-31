@@ -204,11 +204,7 @@ _ZN5clang4Decl14getDeclContextEv.exit:            ; preds = %bb.s, %bb.t
   %i.da = load i16, ptr %i.cz, align 8
   %i.db = and i16 %i.da, 127
   %.not143 = icmp eq i16 %i.db, 78
-  br i1 %.not143, label %.lr.ph.preheader, label %.critedge3.critedge
-
-.lr.ph.preheader:                                 ; preds = %_ZN5clang4Decl14getDeclContextEv.exit
-  %17 = getelementptr inbounds i8, ptr %.0.i, i64 -48
-  br label %.lr.ph
+  br i1 %.not143, label %.lr.ph, label %.critedge3.critedge
 
 ._crit_edge:                                      ; preds = %_ZN5clang11DeclContext9getParentEv.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
@@ -218,14 +214,13 @@ _ZN5clang4Decl14getDeclContextEv.exit:            ; preds = %bb.s, %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
   br i1 %i.df, label %bb.w, label %.critedge3
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZN5clang11DeclContext9getParentEv.exit
-  %.077141 = phi ptr [ %spec.select99, %_ZN5clang11DeclContext9getParentEv.exit ], [ %17, %.lr.ph.preheader ]
+.lr.ph:                                           ; preds = %_ZN5clang4Decl14getDeclContextEv.exit, %_ZN5clang11DeclContext9getParentEv.exit
+  %.077141 = phi ptr [ %.0.i97, %_ZN5clang11DeclContext9getParentEv.exit ], [ %.0.i, %_ZN5clang4Decl14getDeclContextEv.exit ] ; 2 uses
   %i.dc = load ptr, ptr %0, align 8, !tbaa !1152, !nonnull !711, !align !712
   %i.dd = call noundef ptr @_ZNK5clang4Sema15getStdNamespaceEv(ptr noundef nonnull align 8 dereferenceable(18640) %i.dc) #25
-  %18 = getelementptr inbounds nuw i8, ptr %i.dd, i64 48
-  %i.de = getelementptr inbounds nuw i8, ptr %.077141, i64 48 ; 2 uses
-  %i.df = call noundef zeroext i1 @_ZNK5clang11DeclContext25InEnclosingNamespaceSetOfEPKS0_(ptr noundef nonnull align 8 dereferenceable(32) %18, ptr noundef nonnull %i.de) #25 ; 2 uses
-  %i.dg = call noundef ptr @_ZN5clang4Decl19castFromDeclContextEPKNS_11DeclContextE(ptr noundef nonnull align 8 dereferenceable(32) %i.de) #25
+  %i.de = getelementptr inbounds nuw i8, ptr %i.dd, i64 48
+  %i.df = call noundef zeroext i1 @_ZNK5clang11DeclContext25InEnclosingNamespaceSetOfEPKS0_(ptr noundef nonnull align 8 dereferenceable(32) %i.de, ptr noundef nonnull %.077141) #25 ; 2 uses
+  %i.dg = call noundef ptr @_ZN5clang4Decl19castFromDeclContextEPKNS_11DeclContextE(ptr noundef nonnull align 8 dereferenceable(32) %.077141) #25
   %i.dh = getelementptr inbounds nuw i8, ptr %i.dg, i64 16
   %.0.copyload.i.i.i.i96 = load i64, ptr %i.dh, align 8 ; 3 uses
   %i.di = and i64 %.0.copyload.i.i.i.i96, 4
@@ -247,9 +242,7 @@ _ZN5clang11DeclContext9getParentEv.exit:          ; preds = %bb.v, %bb.u
   %i.do = getelementptr inbounds nuw i8, ptr %.0.i97, i64 8
   %i.dp = load i16, ptr %i.do, align 8
   %i.dq = and i16 %i.dp, 127
-  %i.dr = icmp ne i16 %i.dq, 78                   ; 2 uses
-  %19 = getelementptr inbounds i8, ptr %.0.i97, i64 -48
-  %spec.select99 = select i1 %i.dr, ptr null, ptr %19
+  %i.dr = icmp ne i16 %i.dq, 78
   %.not80 = or i1 %i.dr, %i.df
   br i1 %.not80, label %._crit_edge, label %.lr.ph, !llvm.loop !1956
 

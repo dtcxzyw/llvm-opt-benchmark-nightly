@@ -202,11 +202,10 @@ _ZL18STRING_PIECE_splitP12STRING_PIECES0_PKS_c.exit.thread: ; preds = %.critedge
   br i1 %i.aq, label %_ZL34crypto_get_arm_hwcap2_from_cpuinfoPK12STRING_PIECE.exit, label %_ZL14OPENSSL_memchrPKvim.exit.i.i
 
 _ZL14OPENSSL_memchrPKvim.exit.i.i14:              ; preds = %.lr.ph25, %.critedge.backedge.i
-  %.sroa.06.021.i = phi ptr [ %.sroa.06.2.ph.i, %.critedge.backedge.i ], [ %.sroa.0.1, %.lr.ph25 ] ; 6 uses
-  %.sroa.8.020.i = phi i64 [ %i.az, %.critedge.backedge.i ], [ %.sroa.7.2, %.lr.ph25 ] ; 4 uses
-  %i.ar = call noundef ptr @memchr(ptr noundef readonly %.sroa.06.021.i, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020.i) #15 ; 2 uses
-  %i.as = icmp eq ptr %i.ar, null                 ; 3 uses
-  %6 = getelementptr inbounds nuw i8, ptr %.sroa.06.021.i, i64 %.sroa.8.020.i
+  %.sroa.06.021.i = phi ptr [ %i.ax, %.critedge.backedge.i ], [ %.sroa.0.1, %.lr.ph25 ] ; 5 uses
+  %.sroa.8.020.i = phi i64 [ %i.az, %.critedge.backedge.i ], [ %.sroa.7.2, %.lr.ph25 ] ; 3 uses
+  %i.ar = call noundef ptr @memchr(ptr noundef nonnull readonly %.sroa.06.021.i, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020.i) #15 ; 2 uses
+  %i.as = icmp eq ptr %i.ar, null                 ; 2 uses
   %i.at = ptrtoint ptr %i.ar to i64
   %i.au = ptrtoint ptr %.sroa.06.021.i to i64
   %i.av = sub i64 %i.at, %i.au                    ; 3 uses
@@ -214,7 +213,6 @@ _ZL14OPENSSL_memchrPKvim.exit.i.i14:              ; preds = %.lr.ph25, %.critedg
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 1
   %i.ay = xor i64 %i.av, -1
   %i.az = add i64 %.sroa.8.020.i, %i.ay           ; 2 uses
-  %.sroa.06.2.ph.i = select i1 %i.as, ptr %6, ptr %i.ax
   %.sroa.5.2.ph.i = select i1 %i.as, i64 %.sroa.8.020.i, i64 %i.av
   %i.ba = icmp eq i64 %.sroa.5.2.ph.i, 3
   br i1 %i.ba, label %_ZL19STRING_PIECE_equalsPK12STRING_PIECEPKc.exit.i, label %.critedge.backedge.i
@@ -242,11 +240,10 @@ _ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i19:        ; preds = %_ZL19STRING_PIECE_e
   br label %_ZL14OPENSSL_memchrPKvim.exit.i.i21
 
 _ZL14OPENSSL_memchrPKvim.exit.i.i21:              ; preds = %.critedge.backedge.i26, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i19
-  %.sroa.06.021.i22 = phi ptr [ %.sroa.0.1, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i19 ], [ %.sroa.06.2.ph.i24, %.critedge.backedge.i26 ] ; 6 uses
-  %.sroa.8.020.i23 = phi i64 [ %.sroa.7.2, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i19 ], [ %i.bu, %.critedge.backedge.i26 ] ; 4 uses
-  %i.bm = call noundef ptr @memchr(ptr noundef readonly %.sroa.06.021.i22, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020.i23) #15 ; 2 uses
-  %i.bn = icmp eq ptr %i.bm, null                 ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %.sroa.06.021.i22, i64 %.sroa.8.020.i23
+  %.sroa.06.021.i22 = phi ptr [ %.sroa.0.1, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i19 ], [ %i.bs, %.critedge.backedge.i26 ] ; 5 uses
+  %.sroa.8.020.i23 = phi i64 [ %.sroa.7.2, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i19 ], [ %i.bu, %.critedge.backedge.i26 ] ; 3 uses
+  %i.bm = call noundef ptr @memchr(ptr noundef nonnull readonly %.sroa.06.021.i22, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020.i23) #15 ; 2 uses
+  %i.bn = icmp eq ptr %i.bm, null                 ; 2 uses
   %i.bo = ptrtoint ptr %i.bm to i64
   %i.bp = ptrtoint ptr %.sroa.06.021.i22 to i64
   %i.bq = sub i64 %i.bo, %i.bp                    ; 3 uses
@@ -254,7 +251,6 @@ _ZL14OPENSSL_memchrPKvim.exit.i.i21:              ; preds = %.critedge.backedge.
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 1
   %i.bt = xor i64 %i.bq, -1
   %i.bu = add i64 %.sroa.8.020.i23, %i.bt         ; 2 uses
-  %.sroa.06.2.ph.i24 = select i1 %i.bn, ptr %7, ptr %i.bs
   %.sroa.5.2.ph.i25 = select i1 %i.bn, i64 %.sroa.8.020.i23, i64 %i.bq
   %i.bv = icmp eq i64 %.sroa.5.2.ph.i25, 5
   br i1 %i.bv, label %_ZL19STRING_PIECE_equalsPK12STRING_PIECEPKc.exit.i28, label %.critedge.backedge.i26
@@ -286,11 +282,10 @@ _ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i34:        ; preds = %.critedge.backedge.
   br label %_ZL14OPENSSL_memchrPKvim.exit.i.i36
 
 _ZL14OPENSSL_memchrPKvim.exit.i.i36:              ; preds = %.critedge.backedge.i41, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i34
-  %.sroa.06.021.i37 = phi ptr [ %.sroa.0.1, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i34 ], [ %.sroa.06.2.ph.i39, %.critedge.backedge.i41 ] ; 5 uses
-  %.sroa.8.020.i38 = phi i64 [ %.sroa.7.2, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i34 ], [ %i.cr, %.critedge.backedge.i41 ] ; 4 uses
-  %i.cj = call noundef ptr @memchr(ptr noundef readonly %.sroa.06.021.i37, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020.i38) #15 ; 2 uses
-  %i.ck = icmp eq ptr %i.cj, null                 ; 3 uses
-  %8 = getelementptr inbounds nuw i8, ptr %.sroa.06.021.i37, i64 %.sroa.8.020.i38
+  %.sroa.06.021.i37 = phi ptr [ %.sroa.0.1, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i34 ], [ %i.cp, %.critedge.backedge.i41 ] ; 4 uses
+  %.sroa.8.020.i38 = phi i64 [ %.sroa.7.2, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph.i34 ], [ %i.cr, %.critedge.backedge.i41 ] ; 3 uses
+  %i.cj = call noundef ptr @memchr(ptr noundef nonnull readonly %.sroa.06.021.i37, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020.i38) #15 ; 2 uses
+  %i.ck = icmp eq ptr %i.cj, null                 ; 2 uses
   %i.cl = ptrtoint ptr %i.cj to i64
   %i.cm = ptrtoint ptr %.sroa.06.021.i37 to i64
   %i.cn = sub i64 %i.cl, %i.cm                    ; 3 uses
@@ -298,7 +293,6 @@ _ZL14OPENSSL_memchrPKvim.exit.i.i36:              ; preds = %.critedge.backedge.
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 1
   %i.cq = xor i64 %i.cn, -1
   %i.cr = add i64 %.sroa.8.020.i38, %i.cq         ; 2 uses
-  %.sroa.06.2.ph.i39 = select i1 %i.ck, ptr %8, ptr %i.cp
   %.sroa.5.2.ph.i40 = select i1 %i.ck, i64 %.sroa.8.020.i38, i64 %i.cn
   %i.cs = icmp eq i64 %.sroa.5.2.ph.i40, 4
   br i1 %i.cs, label %_ZL19STRING_PIECE_equalsPK12STRING_PIECEPKc.exit.i43, label %.critedge.backedge.i41
@@ -324,11 +318,10 @@ _ZL14OPENSSL_memchrPKvim.exit.i.lr.ph:            ; preds = %.critedge.backedge.
   br label %_ZL14OPENSSL_memchrPKvim.exit.i
 
 _ZL14OPENSSL_memchrPKvim.exit.i:                  ; preds = %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph, %.critedge.backedge
-  %.sroa.06.021 = phi ptr [ %.sroa.0.1, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph ], [ %.sroa.06.2.ph, %.critedge.backedge ] ; 5 uses
-  %.sroa.8.020 = phi i64 [ %.sroa.7.2, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph ], [ %i.dh, %.critedge.backedge ] ; 4 uses
-  %i.cz = call noundef ptr @memchr(ptr noundef readonly %.sroa.06.021, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020) #15 ; 2 uses
-  %i.da = icmp eq ptr %i.cz, null                 ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %.sroa.06.021, i64 %.sroa.8.020
+  %.sroa.06.021 = phi ptr [ %.sroa.0.1, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph ], [ %i.df, %.critedge.backedge ] ; 4 uses
+  %.sroa.8.020 = phi i64 [ %.sroa.7.2, %_ZL14OPENSSL_memchrPKvim.exit.i.lr.ph ], [ %i.dh, %.critedge.backedge ] ; 3 uses
+  %i.cz = call noundef ptr @memchr(ptr noundef nonnull readonly %.sroa.06.021, i32 noundef range(i32 10, 59) 32, i64 noundef %.sroa.8.020) #15 ; 2 uses
+  %i.da = icmp eq ptr %i.cz, null                 ; 2 uses
   %i.db = ptrtoint ptr %i.cz to i64
   %i.dc = ptrtoint ptr %.sroa.06.021 to i64
   %i.dd = sub i64 %i.db, %i.dc                    ; 3 uses
@@ -336,7 +329,6 @@ _ZL14OPENSSL_memchrPKvim.exit.i:                  ; preds = %_ZL14OPENSSL_memchr
   %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dg = xor i64 %i.dd, -1
   %i.dh = add i64 %.sroa.8.020, %i.dg             ; 2 uses
-  %.sroa.06.2.ph = select i1 %i.da, ptr %9, ptr %i.df
   %.sroa.5.2.ph = select i1 %i.da, i64 %.sroa.8.020, i64 %i.dd
   %i.di = icmp eq i64 %.sroa.5.2.ph, 4
   br i1 %i.di, label %_ZL19STRING_PIECE_equalsPK12STRING_PIECEPKc.exit50, label %.critedge.backedge

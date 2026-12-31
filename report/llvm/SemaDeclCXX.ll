@@ -205,8 +205,13 @@ bb.ad:                                            ; preds = %bb.y
   %.not111200 = icmp eq i32 %i.ef, 0
   br i1 %.not111200, label %.critedge213, label %.lr.ph
 
-.lr.ph:                                           ; preds = %bb.ad, %26
-  %.0104201 = phi ptr [ %27, %26 ], [ %i.ee, %bb.ad ] ; 2 uses
+25:                                               ; preds = %bb.ag
+  %26 = getelementptr inbounds nuw i8, ptr %.0104201, i64 8 ; 2 uses
+  %.not111 = icmp eq ptr %26, %i.eh
+  br i1 %.not111, label %.critedge213, label %.lr.ph
+
+.lr.ph:                                           ; preds = %bb.ad, %25
+  %.0104201 = phi ptr [ %26, %25 ], [ %i.ee, %bb.ad ] ; 2 uses
   %i.ei = load ptr, ptr %.0104201, align 8, !tbaa !1166
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ei, i64 48
   %.sroa.0.0.copyload.i128 = load i64, ptr %i.ej, align 8, !tbaa !91
@@ -293,21 +298,13 @@ bb.ag:                                            ; preds = %_ZNK5clang8QualType
   %i.ft = inttoptr i64 %i.fs to ptr
   %i.fu = load ptr, ptr %i.ft, align 16, !tbaa !97
   %i.fv = getelementptr inbounds nuw i8, ptr %i.fu, i64 16
-  %i.fw = load i8, ptr %i.fv, align 16            ; 2 uses
-  %25 = icmp eq i8 %i.fw, 49
-  br i1 %25, label %.thread174, label %26
+  %i.fw = load i8, ptr %i.fv, align 16
+  switch i8 %i.fw, label %25 [
+    i8 49, label %.thread174
+    i8 47, label %.thread174
+  ]
 
-26:                                               ; preds = %bb.ag
-  %.not196 = icmp eq i8 %i.fw, 47                 ; 2 uses
-  %27 = getelementptr inbounds nuw i8, ptr %.0104201, i64 8 ; 2 uses
-  %.not111 = icmp eq ptr %27, %i.eh
-  %or.cond = select i1 %.not196, i1 true, i1 %.not111
-  br i1 %or.cond, label %._crit_edge, label %.lr.ph
-
-._crit_edge:                                      ; preds = %26
-  br i1 %.not196, label %.thread174, label %.critedge213
-
-.critedge213:                                     ; preds = %bb.ad, %._crit_edge
+.critedge213:                                     ; preds = %25, %bb.ad
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #26
   %i.fx = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.fy = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -327,7 +324,7 @@ bb.ag:                                            ; preds = %_ZNK5clang8QualType
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
   br label %_ZL27CheckOperatorNewDeclarationRN5clang4SemaEPNS_12FunctionDeclE.exit
 
-.thread174:                                       ; preds = %_ZNK5clang8QualType19getNonReferenceTypeEv.exit, %bb.ag, %bb.ab, %bb.z, %._crit_edge
+.thread174:                                       ; preds = %_ZNK5clang8QualType19getNonReferenceTypeEv.exit, %bb.ag, %bb.ag, %bb.ab, %bb.z
   %.not117 = icmp eq i32 %i.h, 42                 ; 2 uses
   br i1 %.not117, label %.thread182, label %bb.ah
 

@@ -205,14 +205,13 @@ bb.d:                                             ; preds = %bb.c
   %or.cond = and i1 %.not418, %i.ag
   br i1 %or.cond, label %.lr.ph, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread"
 
-bb.e:                                             ; preds = %bb.h
+bb.e:                                             ; preds = %.thread
   %i.ah = add nuw i64 %.010, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.ah, %i.x
   br i1 %exitcond.not, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread", label %.lr.ph, !llvm.loop !2914
 
 .lr.ph:                                           ; preds = %bb.d, %bb.e
   %.010 = phi i64 [ %i.ah, %bb.e ], [ 0, %bb.d ]  ; 3 uses
-  %.0359 = phi i1 [ %.136, %bb.e ], [ undef, %bb.d ]
   %i.ai = getelementptr inbounds nuw [16 x i8], ptr %i.t, i64 %.010
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !519 ; 2 uses
   %i.ak = tail call noundef nonnull align 8 dereferenceable(40) ptr @_ZNK5osgeo4proj8metadata10Identifier9codeSpaceB5cxx11Ev(ptr noundef nonnull align 8 dereferenceable(40) %i.aj) #38 ; 2 uses
@@ -261,36 +260,34 @@ bb.g:                                             ; preds = %bb.f
   %i.bf = load i64, ptr %i.be, align 8, !tbaa !168 ; 3 uses
   %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.bf, i64 %i.bd) ; 2 uses
   %i.bg = icmp eq i64 %.sroa.speculated, 0
-  br i1 %i.bg, label %bb.h, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
+  br i1 %i.bg, label %.thread, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
 
 _ZNSt11char_traitsIcE7compareEPKcS2_m.exit:       ; preds = %bb.g
   %i.bh = load ptr, ptr %i.bb, align 8, !tbaa !165
   %i.bi = load ptr, ptr %i.ba, align 8, !tbaa !165
   %i.bj = tail call i32 @memcmp(ptr noundef %i.bi, ptr noundef %i.bh, i64 noundef %.sroa.speculated) #33 ; 2 uses
   %.not42 = icmp eq i32 %i.bj, 0
-  br i1 %.not42, label %bb.h, label %.thread
+  br i1 %.not42, label %.thread, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit"
 
-.thread:                                          ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
+.thread:                                          ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit, %bb.g
+  %.not40 = icmp eq i64 %i.bd, %i.bf
+  br i1 %.not40, label %bb.e, label %bb.h
+
+bb.h:                                             ; preds = %.thread
+  %i.bk = sub i64 %i.bd, %i.bf
+  %i.bl = icmp slt i64 %i.bk, 0
+  br i1 %i.bl, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread24", label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread"
+
+"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit": ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
   %2 = icmp slt i32 %i.bj, 0
   br i1 %2, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread24", label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread"
 
-bb.h:                                             ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit, %bb.g
-  %i.bk = sub i64 %i.bd, %i.bf
-  %i.bl = icmp slt i64 %i.bk, 0
-  %.not40 = icmp eq i64 %i.bd, %i.bf              ; 2 uses
-  %.035. = select i1 %.not40, i1 %.0359, i1 false
-  %.136 = select i1 %i.bl, i1 true, i1 %.035.     ; 2 uses
-  br i1 %.not40, label %bb.e, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit"
-
-"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit": ; preds = %bb.h
-  br i1 %.136, label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread24", label %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread"
-
-"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread24": ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareERKS4_.exit, %bb.c, %.lr.ph31, %.thread, %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit"
+"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread24": ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareERKS4_.exit, %bb.c, %.lr.ph31, %bb.h, %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit"
   %i.bm = load ptr, ptr %.01927, align 8, !tbaa !183 ; 2 uses
   tail call void @_ZNSt8__detail15_List_node_base11_M_transferEPS0_S1_(ptr noundef nonnull align 8 dereferenceable(16) %.029, ptr noundef nonnull %.01927, ptr noundef %i.bm) #33
   br label %bb.i
 
-"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread": ; preds = %bb.f, %bb.e, %bb.d, %bb.b, %.thread, %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit"
+"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit.thread": ; preds = %bb.e, %bb.f, %bb.d, %bb.b, %bb.h, %"_ZNSt8__detail13_Scratch_list8_Ptr_cmpISt14_List_iteratorISt4pairIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj6common16IdentifiedObjectEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEZNKS9_2io16AuthorityFactory23createObjectsFromNameExERKSJ_RKSt6vectorINSN_10ObjectTypeESaISR_EEbmbE3$_2EclEPNS_15_List_node_baseESZ_.exit"
   %i.bn = load ptr, ptr %.029, align 8, !tbaa !183
   br label %bb.i
 

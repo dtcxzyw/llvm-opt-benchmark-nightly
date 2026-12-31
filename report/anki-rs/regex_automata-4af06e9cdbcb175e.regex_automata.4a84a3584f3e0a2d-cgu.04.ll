@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/anki-rs/original/regex_automata-4af06e9cdbcb175e.regex_automata.4a84a3584f3e0a2d-cgu.04?download=true
 inline.NumInlined: 554
 inline.NumDeleted: 232
-loop-unroll.NumCompletelyUnrolled: 5
-loop-unroll.NumUnrolled: 10
+loop-unroll.NumCompletelyUnrolled: 4
+loop-unroll.NumUnrolled: 9
 begin_hunk_0_@_ZN14regex_automata4util10sparse_set10SparseSets3new17h0b49be39fc97afd5E:bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.s, ptr noundef nonnull align 8 dereferenceable(56) %i.a, i64 56, i1 false)
@@ -204,14 +204,13 @@ bb.a:
   ret void
 }
 
-; Function Attrs: nonlazybind uwtable
-define void @_ZN14regex_automata4util8alphabet11ByteClasses8write_to17hef15cf6f7a2c6116E(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef readonly align 1 captures(none) dereferenceable(256) %1, ptr noalias nofree noundef nonnull writeonly align 1 captures(none) %2, i64 noundef %3) unnamed_addr #1 !guid !329 {
+; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(argmem: readwrite) uwtable
+define void @_ZN14regex_automata4util8alphabet11ByteClasses8write_to17hef15cf6f7a2c6116E(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef readonly align 1 captures(none) dereferenceable(256) %1, ptr noalias nofree noundef nonnull writeonly align 1 captures(none) %2, i64 noundef %3) unnamed_addr #4 !guid !329 {
 bb.a:
   %i.a = icmp ult i64 %3, 256
   br i1 %i.a, label %bb.b, label %vector.ph
 
 vector.ph:                                        ; preds = %bb.a
-  %4 = getelementptr i8, ptr %2, i64 224
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
   %wide.load = load <16 x i8>, ptr %1, align 1
   %wide.load24 = load <16 x i8>, ptr %i.b, align 1
@@ -266,133 +265,14 @@ vector.ph:                                        ; preds = %bb.a
   %i.u = getelementptr i8, ptr %2, i64 208
   store <16 x i8> %wide.load.6, ptr %next.gep.6, align 1
   store <16 x i8> %wide.load24.6, ptr %i.u, align 1
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 224
-  %6 = load i8, ptr %5, align 1, !noundef !7
-  store i8 %6, ptr %4, align 1
-  %7 = getelementptr i8, ptr %2, i64 225
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 225
-  %9 = load i8, ptr %8, align 1, !noundef !7
-  store i8 %9, ptr %7, align 1
-  %10 = getelementptr i8, ptr %2, i64 226
-  %11 = getelementptr inbounds nuw i8, ptr %1, i64 226
-  %12 = load i8, ptr %11, align 1, !noundef !7
-  store i8 %12, ptr %10, align 1
-  %13 = getelementptr i8, ptr %2, i64 227
-  %14 = getelementptr inbounds nuw i8, ptr %1, i64 227
-  %15 = load i8, ptr %14, align 1, !noundef !7
-  store i8 %15, ptr %13, align 1
-  %16 = getelementptr i8, ptr %2, i64 228
-  %17 = getelementptr inbounds nuw i8, ptr %1, i64 228
-  %18 = load i8, ptr %17, align 1, !noundef !7
-  store i8 %18, ptr %16, align 1
-  %19 = getelementptr i8, ptr %2, i64 229
-  %20 = getelementptr inbounds nuw i8, ptr %1, i64 229
-  %21 = load i8, ptr %20, align 1, !noundef !7
-  store i8 %21, ptr %19, align 1
-  %22 = getelementptr i8, ptr %2, i64 230
-  %23 = getelementptr inbounds nuw i8, ptr %1, i64 230
-  %24 = load i8, ptr %23, align 1, !noundef !7
-  store i8 %24, ptr %22, align 1
-  %25 = getelementptr i8, ptr %2, i64 231
-  %26 = getelementptr inbounds nuw i8, ptr %1, i64 231
-  %27 = load i8, ptr %26, align 1, !noundef !7
-  store i8 %27, ptr %25, align 1
-  %28 = getelementptr i8, ptr %2, i64 232
-  %29 = getelementptr inbounds nuw i8, ptr %1, i64 232
-  %30 = load i8, ptr %29, align 1, !noundef !7
-  store i8 %30, ptr %28, align 1
-  %31 = getelementptr i8, ptr %2, i64 233
-  %32 = getelementptr inbounds nuw i8, ptr %1, i64 233
-  %33 = load i8, ptr %32, align 1, !noundef !7
-  store i8 %33, ptr %31, align 1
-  %34 = getelementptr i8, ptr %2, i64 234
-  %35 = getelementptr inbounds nuw i8, ptr %1, i64 234
-  %36 = load i8, ptr %35, align 1, !noundef !7
-  store i8 %36, ptr %34, align 1
-  %37 = getelementptr i8, ptr %2, i64 235
-  %38 = getelementptr inbounds nuw i8, ptr %1, i64 235
-  %39 = load i8, ptr %38, align 1, !noundef !7
-  store i8 %39, ptr %37, align 1
-  %40 = getelementptr i8, ptr %2, i64 236
-  %41 = getelementptr inbounds nuw i8, ptr %1, i64 236
-  %42 = load i8, ptr %41, align 1, !noundef !7
-  store i8 %42, ptr %40, align 1
-  %43 = getelementptr i8, ptr %2, i64 237
-  %44 = getelementptr inbounds nuw i8, ptr %1, i64 237
-  %45 = load i8, ptr %44, align 1, !noundef !7
-  store i8 %45, ptr %43, align 1
-  %46 = getelementptr i8, ptr %2, i64 238
-  %47 = getelementptr inbounds nuw i8, ptr %1, i64 238
-  %48 = load i8, ptr %47, align 1, !noundef !7
-  store i8 %48, ptr %46, align 1
-  %49 = getelementptr i8, ptr %2, i64 239
-  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 239
-  %50 = load i8, ptr %i.v, align 1, !noundef !7
-  store i8 %50, ptr %49, align 1
-  %i.w = getelementptr i8, ptr %2, i64 240
+  %i.v = getelementptr i8, ptr %2, i64 224
+  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 224
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 240
-  %51 = load i8, ptr %i.x, align 1, !noundef !7
-  store i8 %51, ptr %i.w, align 1
-  %52 = getelementptr i8, ptr %2, i64 241
-  %53 = getelementptr inbounds nuw i8, ptr %1, i64 241
-  %54 = load i8, ptr %53, align 1, !noundef !7
-  store i8 %54, ptr %52, align 1
-  %55 = getelementptr i8, ptr %2, i64 242
-  %56 = getelementptr inbounds nuw i8, ptr %1, i64 242
-  %57 = load i8, ptr %56, align 1, !noundef !7
-  store i8 %57, ptr %55, align 1
-  %58 = getelementptr i8, ptr %2, i64 243
-  %59 = getelementptr inbounds nuw i8, ptr %1, i64 243
-  %60 = load i8, ptr %59, align 1, !noundef !7
-  store i8 %60, ptr %58, align 1
-  %61 = getelementptr i8, ptr %2, i64 244
-  %62 = getelementptr inbounds nuw i8, ptr %1, i64 244
-  %63 = load i8, ptr %62, align 1, !noundef !7
-  store i8 %63, ptr %61, align 1
-  %64 = getelementptr i8, ptr %2, i64 245
-  %65 = getelementptr inbounds nuw i8, ptr %1, i64 245
-  %66 = load i8, ptr %65, align 1, !noundef !7
-  store i8 %66, ptr %64, align 1
-  %67 = getelementptr i8, ptr %2, i64 246
-  %68 = getelementptr inbounds nuw i8, ptr %1, i64 246
-  %69 = load i8, ptr %68, align 1, !noundef !7
-  store i8 %69, ptr %67, align 1
-  %70 = getelementptr i8, ptr %2, i64 247
-  %71 = getelementptr inbounds nuw i8, ptr %1, i64 247
-  %72 = load i8, ptr %71, align 1, !noundef !7
-  store i8 %72, ptr %70, align 1
-  %73 = getelementptr i8, ptr %2, i64 248
-  %74 = getelementptr inbounds nuw i8, ptr %1, i64 248
-  %75 = load i8, ptr %74, align 1, !noundef !7
-  store i8 %75, ptr %73, align 1
-  %76 = getelementptr i8, ptr %2, i64 249
-  %77 = getelementptr inbounds nuw i8, ptr %1, i64 249
-  %78 = load i8, ptr %77, align 1, !noundef !7
-  store i8 %78, ptr %76, align 1
-  %79 = getelementptr i8, ptr %2, i64 250
-  %80 = getelementptr inbounds nuw i8, ptr %1, i64 250
-  %81 = load i8, ptr %80, align 1, !noundef !7
-  store i8 %81, ptr %79, align 1
-  %82 = getelementptr i8, ptr %2, i64 251
-  %83 = getelementptr inbounds nuw i8, ptr %1, i64 251
-  %84 = load i8, ptr %83, align 1, !noundef !7
-  store i8 %84, ptr %82, align 1
-  %85 = getelementptr i8, ptr %2, i64 252
-  %86 = getelementptr inbounds nuw i8, ptr %1, i64 252
-  %87 = load i8, ptr %86, align 1, !noundef !7
-  store i8 %87, ptr %85, align 1
-  %88 = getelementptr i8, ptr %2, i64 253
-  %89 = getelementptr inbounds nuw i8, ptr %1, i64 253
-  %90 = load i8, ptr %89, align 1, !noundef !7
-  store i8 %90, ptr %88, align 1
-  %91 = getelementptr i8, ptr %2, i64 254
-  %i.y = getelementptr inbounds nuw i8, ptr %1, i64 254
-  %92 = load i8, ptr %i.y, align 1, !noundef !7
-  store i8 %92, ptr %91, align 1
-  %93 = getelementptr i8, ptr %2, i64 255
-  %94 = getelementptr inbounds nuw i8, ptr %1, i64 255
-  %95 = load i8, ptr %94, align 1, !noundef !7
-  store i8 %95, ptr %93, align 1
+  %wide.load.7 = load <16 x i8>, ptr %i.w, align 1
+  %wide.load24.7 = load <16 x i8>, ptr %i.x, align 1
+  %i.y = getelementptr i8, ptr %2, i64 240
+  store <16 x i8> %wide.load.7, ptr %i.v, align 1
+  store <16 x i8> %wide.load24.7, ptr %i.y, align 1
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 256, ptr %i.z, align 8
   store ptr null, ptr %0, align 8

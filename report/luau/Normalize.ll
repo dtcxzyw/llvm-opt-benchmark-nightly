@@ -204,7 +204,6 @@ _ZN4Luau12TypeIteratorINS_9UnionTypeEEppEv.exit.preheader: ; preds = %bb.r
   br label %_ZN4Luau12TypeIteratorINS_9UnionTypeEEppEv.exit
 
 _ZN4Luau12TypeIteratorINS_9UnionTypeEEppEv.exit:  ; preds = %_ZN4Luau12TypeIteratorINS_9UnionTypeEEppEv.exit.preheader, %_ZN4Luau12TypeIteratorINS_9UnionTypeEE7advanceEv.exit.i
-  %.0 = phi i32 [ %.0., %_ZN4Luau12TypeIteratorINS_9UnionTypeEE7advanceEv.exit.i ], [ undef, %_ZN4Luau12TypeIteratorINS_9UnionTypeEEppEv.exit.preheader ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32
   invoke void @_ZN4Luau3endEPKNS_9UnionTypeE(ptr dead_on_unwind nonnull writable sret(%"struct.Luau::TypeIterator") align 8 %8, ptr noundef nonnull %i.br)
           to label %bb.s unwind label %bb.y
@@ -293,11 +292,10 @@ bb.z:                                             ; preds = %_ZN4Luau12TypeItera
 
 _ZN4Luau12TypeIteratorINS_9UnionTypeEEdeEv.exit:  ; preds = %.noexc352
   %i.di = invoke noundef i32 @_ZN4Luau10Normalizer17unionNormalWithTyERNS_14NormalizedTypeEPKNS_4TypeERNS_3SetISt4pairIS5_S5_ENS_14TypeIdPairHashEEERNS6_IS5_NS_16DenseHashPointerEEEi(ptr noundef nonnull align 8 dereferenceable(352) %0, ptr noundef nonnull align 8 dereferenceable(489) %6, ptr noundef %i.dh, ptr noundef nonnull align 8 dereferenceable(56) %3, ptr noundef nonnull align 8 dereferenceable(48) %4, i32 noundef -1)
-          to label %bb.aa unwind label %.loopexit.split-lp546.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
+          to label %bb.aa unwind label %.loopexit.split-lp546.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.aa:                                            ; preds = %_ZN4Luau12TypeIteratorINS_9UnionTypeEEdeEv.exit
-  %.not292 = icmp eq i32 %i.di, 0                 ; 2 uses
-  %.0. = select i1 %.not292, i32 %.0, i32 %i.di
+  %.not292 = icmp eq i32 %i.di, 0
   br i1 %.not292, label %bb.ab, label %bb.af
 
 bb.ab:                                            ; preds = %bb.aa
@@ -363,7 +361,7 @@ _ZN4Luau12TypeIteratorINS_9UnionTypeEE7advanceEv.exit.i: ; preds = %_ZN4Luau8Vec
   br label %.loopexit.split-lp546
 
 bb.af:                                            ; preds = %_ZN4Luau12TypeIteratorINS_9UnionTypeEED2Ev.exit, %bb.aa
-  %.2 = phi i32 [ %.0, %_ZN4Luau12TypeIteratorINS_9UnionTypeEED2Ev.exit ], [ %i.di, %bb.aa ]
+  %.2 = phi i32 [ undef, %_ZN4Luau12TypeIteratorINS_9UnionTypeEED2Ev.exit ], [ %i.di, %bb.aa ]
   %i.ej = getelementptr inbounds nuw i8, ptr %7, i64 32
   %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !296 ; 2 uses
   %.not.i.i357 = icmp eq ptr %i.ek, null

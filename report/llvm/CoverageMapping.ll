@@ -205,15 +205,13 @@ bb.a:
   %.not5.i.i = icmp eq ptr %i.b, %i.d
   %i.e = icmp eq ptr %i.b, null
   %i.f = or i1 %.not5.i.i, %i.e
-  br i1 %i.f, label %_ZN4llvm4sortIRSt6vectorINS_9StringRefESaIS2_EEEEvOT_.exit, label %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit.lr.ph
-
-_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit.lr.ph: ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  br label %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  br i1 %i.f, label %_ZN4llvm4sortIRSt6vectorINS_9StringRefESaIS2_EEEEvOT_.exit, label %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit
 
 _ZNK4llvm20iterator_facade_baseINS_8coverage22FunctionRecordIteratorESt20forward_iterator_tagNS1_14FunctionRecordElPS4_RS4_EneERKS2_.exit: ; preds = %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit
   %.pre = load ptr, ptr %0, align 8, !tbaa !269   ; 6 uses
   %.pre75 = load ptr, ptr %2, align 8, !tbaa !269 ; 6 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %.not7 = icmp eq ptr %.pre, %.pre75
   br i1 %.not7, label %_ZN4llvm4sortIRSt6vectorINS_9StringRefESaIS2_EEEEvOT_.exit, label %bb.b
 
@@ -283,9 +281,9 @@ bb.e:                                             ; preds = %bb.b
   br label %_ZN4llvm4sortIRSt6vectorINS_9StringRefESaIS2_EEEEvOT_.exit
 
 _ZN4llvm4sortIRSt6vectorINS_9StringRefESaIS2_EEEEvOT_.exit: ; preds = %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm9StringRefESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_less_iterEEvT_T0_.exit, %bb.a, %bb.c, %bb.e, %_ZNK4llvm20iterator_facade_baseINS_8coverage22FunctionRecordIteratorESt20forward_iterator_tagNS1_14FunctionRecordElPS4_RS4_EneERKS2_.exit
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %4 = phi ptr [ %2, %bb.a ], [ %3, %_ZNK4llvm20iterator_facade_baseINS_8coverage22FunctionRecordIteratorESt20forward_iterator_tagNS1_14FunctionRecordElPS4_RS4_EneERKS2_.exit ], [ %3, %bb.c ], [ %3, %bb.e ], [ %3, %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm9StringRefESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_less_iterEEvT_T0_.exit ] ; 3 uses
   %i.u = load ptr, ptr %0, align 8, !tbaa !269    ; 4 uses
-  %i.v = load ptr, ptr %3, align 8, !tbaa !269    ; 7 uses
+  %i.v = load ptr, ptr %4, align 8, !tbaa !269    ; 7 uses
   %i.w = icmp eq ptr %i.u, %i.v
   %i.x = getelementptr inbounds nuw i8, ptr %i.u, i64 16 ; 2 uses
   %.not12 = icmp eq ptr %i.x, %i.v
@@ -369,7 +367,7 @@ _ZNK9__gnu_cxx5__ops19_Iter_equal_to_iterclINS_17__normal_iteratorIPN4llvm9Strin
   br i1 %.not23, label %._crit_edge.loopexit, label %.lr.ph28, !llvm.loop !928
 
 ._crit_edge.loopexit:                             ; preds = %_ZNK9__gnu_cxx5__ops19_Iter_equal_to_iterclINS_17__normal_iteratorIPN4llvm9StringRefESt6vectorIS5_SaIS5_EEEESA_EEbT_T0_.exit9.thread
-  %.pre76.pre = load ptr, ptr %3, align 8, !tbaa !269
+  %.pre76.pre = load ptr, ptr %4, align 8, !tbaa !269
   br label %_ZN4llvm6uniqueIRSt6vectorINS_9StringRefESaIS2_EEEEDaOT_.exit
 
 _ZN4llvm6uniqueIRSt6vectorINS_9StringRefESaIS2_EEEEDaOT_.exit: ; preds = %bb.g, %._crit_edge.loopexit
@@ -385,14 +383,14 @@ _ZSt4moveIN9__gnu_cxx17__normal_iteratorIPN4llvm9StringRefESt6vectorIS3_SaIS3_EE
   %i.ao = ptrtoint ptr %i.am to i64
   %i.ap = sub i64 %i.an, %i.ao
   %i.aq = getelementptr inbounds i8, ptr %i.am, i64 %i.ap
-  store ptr %i.aq, ptr %3, align 8, !tbaa !346
+  store ptr %i.aq, ptr %4, align 8, !tbaa !346
   br label %_ZNSt6vectorIN4llvm9StringRefESaIS1_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS1_S3_EES8_.exit
 
 _ZNSt6vectorIN4llvm9StringRefESaIS1_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS1_S3_EES8_.exit: ; preds = %_ZNK9__gnu_cxx5__ops19_Iter_equal_to_iterclINS_17__normal_iteratorIPN4llvm9StringRefESt6vectorIS5_SaIS5_EEEESA_EEbT_T0_.exit.thread10, %_ZN4llvm4sortIRSt6vectorINS_9StringRefESaIS2_EEEEvOT_.exit, %_ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPN4llvm9StringRefESt6vectorIS3_SaIS3_EEEENS0_5__ops19_Iter_equal_to_iterEET_SB_SB_T0_.exit, %_ZSt4moveIN9__gnu_cxx17__normal_iteratorIPN4llvm9StringRefESt6vectorIS3_SaIS3_EEEES8_ET0_T_SA_S9_.exit, %_ZN4llvm6uniqueIRSt6vectorINS_9StringRefESaIS2_EEEEDaOT_.exit
   ret void
 
-_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit: ; preds = %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit.lr.ph, %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit
-  %.sroa.17.070 = phi ptr [ %i.b, %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit.lr.ph ], [ %i.bb, %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit ] ; 3 uses
+_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit: ; preds = %bb.a, %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit
+  %.sroa.17.070 = phi ptr [ %i.bb, %_ZN4llvm8coverage22FunctionRecordIteratorppEv.exit ], [ %i.b, %bb.a ] ; 3 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.17.070, i64 32
   %i.as = load ptr, ptr %2, align 8, !tbaa !269
   %i.at = load ptr, ptr %i.ar, align 8, !tbaa !270

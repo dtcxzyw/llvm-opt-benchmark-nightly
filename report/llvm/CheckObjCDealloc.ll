@@ -202,12 +202,10 @@ bb.j:                                             ; preds = %.lr.ph.i.i
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph100, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit
-  %.099 = phi ptr [ null, %.lr.ph100 ], [ %..0, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit ]
-  %.sroa.065.098 = phi ptr [ %.sroa.0.0, %.lr.ph100 ], [ %.sroa.065.2, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit ] ; 3 uses
+  %.sroa.065.098 = phi ptr [ %.sroa.0.0, %.lr.ph100 ], [ %.sroa.065.2, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit ] ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %.sroa.065.098, i64 40
   %.sroa.0.0.copyload.i44 = load i64, ptr %i.bb, align 8, !tbaa !38
-  %i.bc = icmp eq i64 %.sroa.0.0.copyload.i44, %.sroa.0.0.copyload ; 2 uses
-  %..0 = select i1 %i.bc, ptr %.sroa.065.098, ptr %.099 ; 2 uses
+  %i.bc = icmp eq i64 %.sroa.0.0.copyload.i44, %.sroa.0.0.copyload
   br i1 %i.bc, label %_ZNK12_GLOBAL__N_118ObjCDeallocChecker12checkASTDeclEPKN5clang22ObjCImplementationDeclERNS1_4ento15AnalysisManagerERNS5_11BugReporterE.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
@@ -244,13 +242,9 @@ bb.m:                                             ; preds = %.lr.ph
 _ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit: ; preds = %bb.m, %.critedge2, %bb.l
   %.sroa.065.2 = phi ptr [ %i.bf, %bb.l ], [ %i.bp, %.critedge2 ], [ %.sroa.065.1, %bb.m ] ; 2 uses
   %.not86 = icmp eq ptr %.sroa.065.2, null
-  br i1 %.not86, label %._crit_edge101, label %bb.k
+  br i1 %.not86, label %._crit_edge101.thread, label %bb.k
 
-._crit_edge101:                                   ; preds = %_ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit
-  %11 = icmp eq ptr %..0, null
-  br i1 %11, label %._crit_edge101.thread, label %_ZNK12_GLOBAL__N_118ObjCDeallocChecker12checkASTDeclEPKN5clang22ObjCImplementationDeclERNS1_4ento15AnalysisManagerERNS5_11BugReporterE.exit
-
-._crit_edge101.thread:                            ; preds = %.critedge2.i.i, %.thread79, %._crit_edge101
+._crit_edge101.thread:                            ; preds = %.critedge2.i.i, %_ZN5clang11DeclContext22filtered_decl_iteratorINS_14ObjCMethodDeclEXadL_ZNKS2_16isInstanceMethodEvEEEppEv.exit, %.thread79
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   %i.bq = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
   store ptr %i.bq, ptr %4, align 8, !tbaa !36
@@ -431,7 +425,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN4l
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
   br label %_ZNK12_GLOBAL__N_118ObjCDeallocChecker12checkASTDeclEPKN5clang22ObjCImplementationDeclERNS1_4ento15AnalysisManagerERNS5_11BugReporterE.exit
 
-_ZNK12_GLOBAL__N_118ObjCDeallocChecker12checkASTDeclEPKN5clang22ObjCImplementationDeclERNS1_4ento15AnalysisManagerERNS5_11BugReporterE.exit: ; preds = %bb.d, %bb.e, %bb.c, %bb.f, %bb.k, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %._crit_edge101, %._crit_edge, %bb.a, %_ZNK12_GLOBAL__N_118ObjCDeallocChecker24classHasSeparateTeardownEPKN5clang17ObjCInterfaceDeclE.exit
+_ZNK12_GLOBAL__N_118ObjCDeallocChecker12checkASTDeclEPKN5clang22ObjCImplementationDeclERNS1_4ento15AnalysisManagerERNS5_11BugReporterE.exit: ; preds = %bb.d, %bb.e, %bb.c, %bb.f, %bb.k, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %._crit_edge, %bb.a, %_ZNK12_GLOBAL__N_118ObjCDeallocChecker24classHasSeparateTeardownEPKN5clang17ObjCInterfaceDeclE.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   call void @llvm.lifetime.end.p0(ptr nonnull %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %9)

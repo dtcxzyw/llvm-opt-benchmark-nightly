@@ -204,7 +204,6 @@ bb.y:                                             ; preds = %_ZNK4absl12lts_2026
 
 bb.z:                                             ; preds = %.lr.ph136, %bb.y
   %i.da = phi i32 [ %.sroa.speculated.i53, %.lr.ph136 ], [ %i.cy, %bb.y ] ; 2 uses
-  %.017.i135 = phi i32 [ undef, %.lr.ph136 ], [ %.118.i, %bb.y ]
   %indvars.iv.i54134 = phi i64 [ %i.cx, %.lr.ph136 ], [ %i.db, %bb.y ] ; 3 uses
   %i.db = add nsw i64 %indvars.iv.i54134, -1      ; 2 uses
   %.not.i.not.i = icmp slt i32 %i.cu, %i.da
@@ -216,7 +215,7 @@ bb.aa:                                            ; preds = %bb.z
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i: ; preds = %bb.aa, %bb.z
-  %.0.i.i = phi i32 [ %i.dd, %bb.aa ], [ 0, %bb.z ] ; 3 uses
+  %.0.i.i = phi i32 [ %i.dd, %bb.aa ], [ 0, %bb.z ] ; 2 uses
   %.not.not.i = icmp slt i32 %i.cv, %i.da
   br i1 %.not.not.i, label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i, label %bb.ab
 
@@ -226,19 +225,17 @@ bb.ab:                                            ; preds = %_ZNK4absl12lts_2026
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i: ; preds = %bb.ab, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i
-  %.0.i = phi i32 [ %i.df, %bb.ab ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i ] ; 3 uses
-  %.not.i55 = icmp ult i32 %.0.i.i, %.0.i
-  %.not25.i = icmp ugt i32 %.0.i.i, %.0.i
-  %..017.i = select i1 %.not25.i, i32 1, i32 %.017.i135
-  %.118.i = select i1 %.not.i55, i32 -1, i32 %..017.i ; 2 uses
+  %.0.i = phi i32 [ %i.df, %bb.ab ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i ] ; 2 uses
   %cond1.i = icmp eq i32 %.0.i.i, %.0.i
   br i1 %cond1.i, label %bb.y, label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit_crit_edge, !llvm.loop !28
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit_crit_edge: ; preds = %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i
-  br label %_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit, !llvm.loop !28
+  %.not.le.i = icmp ult i32 %.0.i.i, %.0.i
+  %.118.le.i = select i1 %.not.le.i, i32 -1, i32 1
+  br label %_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit
 
-_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit: ; preds = %bb.y, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit_crit_edge, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit
-  %spec.select.i = phi i32 [ %.118.i, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit_crit_edge ], [ 0, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit ], [ 0, %bb.y ]
+_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit: ; preds = %bb.y, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit_crit_edge
+  %spec.select.i = phi i32 [ %.118.le.i, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21.i._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit_crit_edge ], [ 0, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit ], [ 0, %bb.y ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
   br label %bb.bi
 
@@ -611,7 +608,6 @@ bb.be:                                            ; preds = %_ZNK4absl12lts_2026
 
 bb.bf:                                            ; preds = %.lr.ph132, %bb.be
   %i.in = phi i32 [ %.sroa.speculated83, %.lr.ph132 ], [ %i.il, %bb.be ] ; 2 uses
-  %.017131 = phi i32 [ undef, %.lr.ph132 ], [ %.118, %bb.be ]
   %indvars.iv84130 = phi i64 [ %i.ik, %.lr.ph132 ], [ %i.io, %bb.be ] ; 3 uses
   %i.io = add nsw i64 %indvars.iv84130, -1        ; 2 uses
   %.not.i.not = icmp slt i32 %i.ih, %i.in
@@ -623,7 +619,7 @@ bb.bg:                                            ; preds = %bb.bf
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit: ; preds = %bb.bf, %bb.bg
-  %.0.i85 = phi i32 [ %i.iq, %bb.bg ], [ 0, %bb.bf ] ; 3 uses
+  %.0.i85 = phi i32 [ %i.iq, %bb.bg ], [ 0, %bb.bf ] ; 2 uses
   %.not.not = icmp slt i32 %i.ii, %i.in
   br i1 %.not.not, label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21, label %bb.bh
 
@@ -633,19 +629,17 @@ bb.bh:                                            ; preds = %_ZNK4absl12lts_2026
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21: ; preds = %bb.bh, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit
-  %.086 = phi i32 [ %i.is, %bb.bh ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit ] ; 3 uses
-  %.not87 = icmp ult i32 %.0.i85, %.086
-  %.not25 = icmp ugt i32 %.0.i85, %.086
-  %..017 = select i1 %.not25, i32 1, i32 %.017131
-  %.118 = select i1 %.not87, i32 -1, i32 %..017   ; 2 uses
+  %.086 = phi i32 [ %i.is, %bb.bh ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit ] ; 2 uses
   %cond1 = icmp eq i32 %.0.i85, %.086
   br i1 %cond1, label %bb.be, label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89_crit_edge, !llvm.loop !28
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89_crit_edge: ; preds = %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21
-  br label %_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89, !llvm.loop !28
+  %.not.le = icmp ult i32 %.0.i85, %.086
+  %.118.le = select i1 %.not.le, i32 -1, i32 1
+  br label %_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89
 
-_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89: ; preds = %bb.be, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89_crit_edge, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit76
-  %spec.select88 = phi i32 [ %.118, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89_crit_edge ], [ 0, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit76 ], [ 0, %bb.be ]
+_ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89: ; preds = %bb.be, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit76, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89_crit_edge
+  %spec.select88 = phi i32 [ %.118.le, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit21._ZN4absl12lts_2026052616strings_internal7CompareILi84ELi84EEEiRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit89_crit_edge ], [ 0, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9ShiftLeftEi.exit76 ], [ 0, %bb.be ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #8
   br label %bb.bi
 

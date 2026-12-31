@@ -204,7 +204,7 @@ bb.ao:                                            ; preds = %bb.an
 bb.ap:                                            ; preds = %bb.ao
   %i.fw = getelementptr inbounds nuw i8, ptr %i.fg, i64 76
   %i.fx = load i32, ptr %i.fw, align 4, !tbaa !59
-  %.not45 = icmp eq i32 %i.fx, 0                  ; 2 uses
+  %.not45 = icmp eq i32 %i.fx, 0                  ; 3 uses
   %i.fy = zext i1 %.not45 to i32
   br i1 %.not45, label %bb.ar, label %bb.aq
 
@@ -235,7 +235,6 @@ bb.as:                                            ; preds = %.lr.ph566
   br i1 %i.gm, label %.lr.ph566, label %._crit_edge567, !llvm.loop !86
 
 .lr.ph566:                                        ; preds = %bb.ar, %bb.as
-  %.020.i564 = phi i32 [ %.1.i, %bb.as ], [ undef, %bb.ar ]
   %indvars.iv.i563 = phi i64 [ %indvars.iv.next.i, %bb.as ], [ %i.ge, %bb.ar ]
   %indvars.iv14.i562 = phi i64 [ %indvars.iv.next15.i, %bb.as ], [ %i.gg, %bb.ar ]
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i563, -1 ; 4 uses
@@ -245,9 +244,7 @@ bb.as:                                            ; preds = %.lr.ph566
   %i.gp = getelementptr inbounds i8, ptr %.val50, i64 %indvars.iv.next15.i
   %i.gq = load i8, ptr %i.gp, align 1, !tbaa !65
   %.not.i12 = icmp eq i8 %i.go, %i.gq             ; 2 uses
-  %i.gr = icmp ne i8 %i.go, 47                    ; 2 uses
-  %..020.i = select i1 %i.gr, i32 %.020.i564, i32 1
-  %.1.i = select i1 %.not.i12, i32 %..020.i, i32 0 ; 2 uses
+  %i.gr = icmp ne i8 %i.go, 47
   %cond.i = and i1 %i.gr, %.not.i12
   br i1 %cond.i, label %bb.as, label %basename_same.exit, !llvm.loop !86
 
@@ -264,7 +261,6 @@ bb.at:                                            ; preds = %._crit_edge567
   %i.gu = load i8, ptr %i.gt, align 1, !tbaa !65
   %i.gv = icmp eq i8 %i.gu, 47                    ; 2 uses
   %brmerge.not.i = select i1 %i.gv, i1 %.lcssa554, i1 false
-  %.mux.i = zext i1 %i.gv to i32
   br i1 %brmerge.not.i, label %bb.av, label %basename_same.exit
 
 bb.au:                                            ; preds = %._crit_edge567
@@ -275,18 +271,18 @@ bb.av:                                            ; preds = %bb.au, %bb.at
   %i.gx = getelementptr i8, ptr %i.gw, i64 -1
   %i.gy = load i8, ptr %i.gx, align 1, !tbaa !65
   %i.gz = icmp eq i8 %i.gy, 47
-  %24 = zext i1 %i.gz to i32
   br label %basename_same.exit
 
 basename_same.exit:                               ; preds = %.lr.ph566, %bb.at, %bb.au, %bb.av
-  %.2.i = phi i32 [ %24, %bb.av ], [ %.mux.i, %bb.at ], [ 1, %bb.au ], [ %.1.i, %.lr.ph566 ]
-  %i.ha = add nsw i32 %.2.i, %i.fy                ; 3 uses
+  %.2.shrunk.i = phi i1 [ %i.gz, %bb.av ], [ %i.gv, %bb.at ], [ true, %bb.au ], [ %.not.i12, %.lr.ph566 ] ; 2 uses
+  %.2.i = zext i1 %.2.shrunk.i to i32
+  %i.ha = add nuw nsw i32 %.2.i, %i.fy            ; 2 uses
   %i.hb = icmp sgt i32 %i.ha, %.03273
   br i1 %i.hb, label %bb.aw, label %bb.ax
 
 bb.aw:                                            ; preds = %basename_same.exit
-  %25 = icmp eq i32 %i.ha, 2
-  br i1 %25, label %select.unfold, label %bb.ax
+  %24 = and i1 %.not45, %.2.shrunk.i
+  br i1 %24, label %select.unfold, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw, %basename_same.exit
   %.136 = phi ptr [ %.03869, %bb.aw ], [ %.03571, %basename_same.exit ] ; 2 uses
@@ -689,7 +685,6 @@ bb.fd:                                            ; preds = %.lr.ph575
   br i1 %i.aaq, label %.lr.ph575, label %._crit_edge576, !llvm.loop !86
 
 .lr.ph575:                                        ; preds = %bb.fc, %bb.fd
-  %.020573 = phi i32 [ %.1323, %bb.fd ], [ undef, %bb.fc ]
   %indvars.iv320572 = phi i64 [ %indvars.iv.next321, %bb.fd ], [ %i.aai, %bb.fc ]
   %indvars.iv14571 = phi i64 [ %indvars.iv.next15, %bb.fd ], [ %i.aak, %bb.fc ]
   %indvars.iv.next321 = add nsw i64 %indvars.iv320572, -1 ; 4 uses
@@ -699,9 +694,7 @@ bb.fd:                                            ; preds = %.lr.ph575
   %i.aat = getelementptr inbounds i8, ptr %.val256, i64 %indvars.iv.next15
   %i.aau = load i8, ptr %i.aat, align 1, !tbaa !65
   %.not322 = icmp eq i8 %i.aas, %i.aau            ; 2 uses
-  %i.aav = icmp ne i8 %i.aas, 47                  ; 2 uses
-  %..020 = select i1 %i.aav, i32 %.020573, i32 1
-  %.1323 = select i1 %.not322, i32 %..020, i32 0  ; 2 uses
+  %i.aav = icmp ne i8 %i.aas, 47
   %cond = and i1 %i.aav, %.not322
   br i1 %cond, label %bb.fd, label %basename_same.exit325, !llvm.loop !86
 
@@ -718,7 +711,6 @@ bb.fe:                                            ; preds = %._crit_edge576
   %i.aay = load i8, ptr %i.aax, align 1, !tbaa !65
   %i.aaz = icmp eq i8 %i.aay, 47                  ; 2 uses
   %brmerge.not = select i1 %i.aaz, i1 %.lcssa, i1 false
-  %.mux = zext i1 %i.aaz to i32
   br i1 %brmerge.not, label %bb.fg, label %basename_same.exit325
 
 bb.ff:                                            ; preds = %._crit_edge576
@@ -729,12 +721,11 @@ bb.fg:                                            ; preds = %bb.fe, %bb.ff
   %i.abb = getelementptr i8, ptr %i.aba, i64 -1
   %i.abc = load i8, ptr %i.abb, align 1, !tbaa !65
   %i.abd = icmp eq i8 %i.abc, 47
-  %26 = zext i1 %i.abd to i32
   br label %basename_same.exit325
 
 basename_same.exit325:                            ; preds = %.lr.ph575, %bb.fe, %bb.ff, %bb.fg
-  %.2324 = phi i32 [ %26, %bb.fg ], [ %.mux, %bb.fe ], [ 1, %bb.ff ], [ %.1323, %.lr.ph575 ] ; 2 uses
-  %27 = trunc i32 %.2324 to i16
+  %.2.shrunk = phi i1 [ %i.abd, %bb.fg ], [ %i.aaz, %bb.fe ], [ true, %bb.ff ], [ %.not322, %.lr.ph575 ] ; 2 uses
+  %25 = zext i1 %.2.shrunk to i16
   %i.abe = load i32, ptr %i.zf, align 4, !tbaa !78
   %i.abf = icmp slt i32 %i.abe, 0
   %i.abg = load i32, ptr %i.yy, align 4, !tbaa !78 ; 3 uses
@@ -890,12 +881,11 @@ bb.fw:                                            ; preds = %score_compare.exit.
   br i1 %i.ads, label %bb.fx, label %bb.fy
 
 bb.fx:                                            ; preds = %bb.fw
-  %sext = shl i32 %.2324, 16
-  %28 = ashr exact i32 %sext, 16
+  %26 = zext i1 %.2.shrunk to i32
   %i.adt = getelementptr inbounds nuw i8, ptr %.phi.trans.insert28, i64 10
   %i.adu = load i16, ptr %i.adt, align 2, !tbaa !80
   %i.adv = sext i16 %i.adu to i32
-  %i.adw = sub nsw i32 %28, %i.adv
+  %i.adw = sub nsw i32 %26, %i.adv
   br label %score_compare.exit14
 
 bb.fy:                                            ; preds = %bb.fw
@@ -918,7 +908,7 @@ score_compare.exit14.thread:                      ; preds = %score_compare.exit.
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aeb, i64 8
   store i16 %i.aad, ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !167
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aeb, i64 10
-  store i16 %27, ptr %.sroa.9.0..sroa_idx, align 2, !tbaa !167
+  store i16 %25, ptr %.sroa.9.0..sroa_idx, align 2, !tbaa !167
   br label %record_if_better.exit
 
 record_if_better.exit:                            ; preds = %score_compare.exit14, %score_compare.exit14.thread

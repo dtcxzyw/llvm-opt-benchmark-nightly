@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.as = getelementptr inbounds nuw i8, ptr %i.aq, i64 8
   %i.at = load ptr, ptr %i.as, align 8, !nonnull !12, !noundef !12
   %i.au = getelementptr inbounds nuw i8, ptr %i.aq, i64 24
-  %i.av = load ptr, ptr %i.au, align 8, !nonnull !12, !noundef !12 ; 3 uses
+  %i.av = load ptr, ptr %i.au, align 8, !nonnull !12, !noundef !12 ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.aq, i64 32
   %i.ax = load i64, ptr %i.aw, align 8, !noundef !12
   %i.ay = getelementptr inbounds nuw [32 x i8], ptr %i.av, i64 %i.ax
@@ -213,18 +213,17 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.backedge
-  %.sroa.6.0250 = phi ptr [ %i.ay, %bb.c ], [ %storemerge.i, %.backedge ] ; 2 uses
+  %.sroa.6.0250 = phi ptr [ %i.ay, %bb.c ], [ %i.bh, %.backedge ] ; 2 uses
   %.sroa.10.0249 = phi i64 [ 30, %bb.c ], [ %i.ba, %.backedge ] ; 2 uses
   %i.ba = add nsw i64 %.sroa.10.0249, -1          ; 2 uses
   %i.bb = ptrtoint ptr %.sroa.6.0250 to i64
   %i.bc = sub nuw i64 %i.bb, %i.az
   %i.bd = lshr exact i64 %i.bc, 5                 ; 2 uses
   %i.be = call i64 @llvm.usub.sat.i64(i64 %i.bd, i64 %.sroa.10.0249) ; 2 uses
-  %.not.i.not = icmp samesign ult i64 %i.be, %i.bd ; 2 uses
+  %.not.i.not = icmp samesign ult i64 %i.be, %i.bd
   %i.bf = sub nsw i64 0, %i.be
   %i.bg = getelementptr inbounds [32 x i8], ptr %.sroa.6.0250, i64 %i.bf ; 11 uses
   %i.bh = getelementptr inbounds i8, ptr %i.bg, i64 -32 ; 2 uses
-  %storemerge.i = select i1 %.not.i.not, ptr %i.bh, ptr %i.av
   br i1 %.not.i.not, label %bb.e, label %.loopexit315
 
 bb.e:                                             ; preds = %bb.d

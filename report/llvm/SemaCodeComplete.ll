@@ -205,9 +205,8 @@ bb.n:                                             ; preds = %._crit_edge
   br i1 %.not7583, label %.critedge71, label %.lr.ph88
 
 .lr.ph88:                                         ; preds = %bb.n, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit
-  %.086 = phi ptr [ %.1, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit ], [ null, %bb.n ]
-  %.03585 = phi i32 [ %.136, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit ], [ 0, %bb.n ] ; 2 uses
-  %.sroa.058.084 = phi ptr [ %.sroa.058.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit ], [ %i.ba, %bb.n ] ; 4 uses
+  %.03585 = phi i32 [ %.136, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit ], [ 0, %bb.n ] ; 4 uses
+  %.sroa.058.084 = phi ptr [ %.sroa.058.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit ], [ %i.ba, %bb.n ] ; 3 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %.sroa.058.084, i64 40
   %i.bc = load i64, ptr %i.bb, align 8, !tbaa !818 ; 2 uses
   %i.bd = and i64 %i.bc, 7
@@ -215,10 +214,9 @@ bb.n:                                             ; preds = %._crit_edge
   %i.bf = and i64 %i.bc, -8
   %i.bg = inttoptr i64 %i.bf to ptr
   %.0.i.i = select i1 %i.be, ptr %i.bg, ptr null
-  %.not53 = icmp ne ptr %.0.i.i, %.248            ; 3 uses
+  %.not53 = icmp ne ptr %.0.i.i, %.248            ; 2 uses
   %i.bh = zext i1 %.not53 to i32
-  %.136 = add i32 %.03585, %i.bh                  ; 2 uses
-  %.1 = select i1 %.not53, ptr %.086, ptr %.sroa.058.084 ; 3 uses
+  %.136 = add i32 %.03585, %i.bh
   br i1 %.not53, label %bb.o, label %._crit_edge89.thread110
 
 bb.o:                                             ; preds = %.lr.ph88
@@ -249,23 +247,17 @@ bb.p:                                             ; preds = %.lr.ph.i
 _ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit: ; preds = %.lr.ph.i, %bb.p, %bb.o
   %.sroa.058.2 = phi ptr [ %i.bk, %bb.o ], [ %.sroa.058.1, %.lr.ph.i ], [ %i.bs, %bb.p ] ; 2 uses
   %.not75 = icmp eq ptr %.sroa.058.2, null
-  br i1 %.not75, label %._crit_edge89, label %.lr.ph88
+  br i1 %.not75, label %.critedge71, label %.lr.ph88
 
-._crit_edge89:                                    ; preds = %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit
-  %.not54 = icmp eq ptr %.1, null
-  br i1 %.not54, label %.critedge71, label %._crit_edge89.thread110
-
-._crit_edge89.thread110:                          ; preds = %.lr.ph88, %._crit_edge89
-  %.2115 = phi ptr [ %.1, %._crit_edge89 ], [ %.sroa.058.084, %.lr.ph88 ]
-  %.035.lcssa114 = phi i32 [ %.136, %._crit_edge89 ], [ %.03585, %.lr.ph88 ] ; 3 uses
+._crit_edge89.thread110:                          ; preds = %.lr.ph88
   %i.bt = call noundef i32 @_ZNK5clang20CodeCompleteConsumer17OverloadCandidate12getNumParamsEv(ptr noundef nonnull align 8 dereferenceable(24) %8) #28 ; 3 uses
-  %i.bu = icmp ult i32 %.035.lcssa114, %i.bt
+  %i.bu = icmp ult i32 %.03585, %i.bt
   br i1 %i.bu, label %.lr.ph97, label %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit
 
 .lr.ph97:                                         ; preds = %._crit_edge89.thread110, %bb.q
-  %.395 = phi i32 [ %i.bw, %bb.q ], [ %.035.lcssa114, %._crit_edge89.thread110 ] ; 3 uses
+  %.395 = phi i32 [ %i.bw, %bb.q ], [ %.03585, %._crit_edge89.thread110 ] ; 3 uses
   %i.bv = call noundef ptr @_ZNK5clang20CodeCompleteConsumer17OverloadCandidate12getParamDeclEj(ptr noundef nonnull align 8 dereferenceable(24) %8, i32 noundef %.395) #28
-  %.not55 = icmp eq ptr %i.bv, %.2115
+  %.not55 = icmp eq ptr %i.bv, %.sroa.058.084
   br i1 %.not55, label %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit, label %bb.q
 
 bb.q:                                             ; preds = %.lr.ph97
@@ -274,7 +266,7 @@ bb.q:                                             ; preds = %.lr.ph97
   br i1 %exitcond.not, label %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit, label %.lr.ph97, !llvm.loop !2315
 
 _ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit: ; preds = %bb.q, %.lr.ph97, %._crit_edge89.thread110
-  %.3.lcssa = phi i32 [ %.035.lcssa114, %._crit_edge89.thread110 ], [ %.395, %.lr.ph97 ], [ %i.bt, %bb.q ]
+  %.3.lcssa = phi i32 [ %.03585, %._crit_edge89.thread110 ], [ %.395, %.lr.ph97 ], [ %i.bt, %bb.q ]
   %i.bx = add i32 %i.ay, %.3.lcssa                ; 2 uses
   %.not64 = icmp ult i32 %i.bx, %i.ai
   br i1 %.not64, label %bb.r, label %.critedge71
@@ -484,8 +476,8 @@ bb.ag:                                            ; preds = %bb.f, %._crit_edge1
   %i.fd = call fastcc i64 @_ZL20ProduceSignatureHelpRN5clang4SemaEN4llvm15MutableArrayRefINS_20CodeCompleteConsumer17OverloadCandidateEEEjNS_14SourceLocationEb(ptr noundef nonnull align 8 dereferenceable(18640) %i.ey, ptr %i.ez, i64 %i.fb, i32 noundef %i.fc, i32 %5, i1 noundef zeroext %6)
   br label %bb.ah
 
-.critedge71:                                      ; preds = %bb.i, %bb.j, %.lr.ph, %._crit_edge89, %bb.n, %bb.r, %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit
-  %.sroa.0104.0 = phi i64 [ %i.cc, %bb.r ], [ %1, %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit ], [ %1, %._crit_edge89 ], [ %1, %bb.n ], [ %1, %.lr.ph ], [ %1, %bb.j ], [ %1, %bb.i ]
+.critedge71:                                      ; preds = %.lr.ph, %bb.i, %bb.j, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit, %bb.n, %bb.r, %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit
+  %.sroa.0104.0 = phi i64 [ %i.cc, %bb.r ], [ %1, %_ZL40getNextAggregateIndexAfterDesignatedInitRKN5clang20CodeCompleteConsumer17OverloadCandidateEN4llvm8ArrayRefIPNS_4ExprEEE.exit ], [ %1, %_ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit ], [ %1, %bb.n ], [ %1, %bb.j ], [ %1, %bb.i ], [ %1, %.lr.ph ]
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #28
   br label %bb.ah
 

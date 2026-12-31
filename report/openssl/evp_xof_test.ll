@@ -202,13 +202,13 @@ bb.d:                                             ; preds = %bb.e
   br i1 %i.i, label %bb.e, label %bb.f, !llvm.loop !24
 
 bb.e:                                             ; preds = %.preheader, %bb.d
-  %.043 = phi i64 [ 0, %.preheader ], [ %spec.select, %bb.d ]
+  %.043 = phi i64 [ 0, %.preheader ], [ %i.j, %bb.d ]
   %.03142 = phi i64 [ 0, %.preheader ], [ %i.h, %bb.d ] ; 4 uses
-  %i.j = add i64 %.043, %.03044                   ; 2 uses
+  %i.j = add i64 %.043, %.03044                   ; 3 uses
   %i.k = add i64 %i.j, %.03142
   %i.l = icmp ugt i64 %i.k, 684
   %i.m = sub nuw nsw i64 684, %.03142
-  %spec.select = select i1 %i.l, i64 %i.m, i64 %i.j ; 3 uses
+  %spec.select = select i1 %i.l, i64 %i.m, i64 %i.j ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr @shake256_largemsg_input, i64 %.03142
   %i.o = call i32 @EVP_DigestUpdate(ptr noundef %i.e, ptr noundef nonnull %i.n, i64 noundef %spec.select) #4
   %i.p = icmp ne i32 %i.o, 0
@@ -375,14 +375,12 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not42, label %.loopexit, label %.preheader
 
 .preheader:                                       ; preds = %bb.g, %bb.k
-  %.052 = phi i64 [ %spec.select, %bb.k ], [ 10, %bb.g ] ; 2 uses
   %.03251 = phi i64 [ %i.ai, %bb.k ], [ 0, %bb.g ] ; 4 uses
   %.03350 = phi ptr [ %.134, %bb.k ], [ null, %bb.g ] ; 3 uses
   %.03549 = phi ptr [ %.136, %bb.k ], [ %i.t, %bb.g ] ; 3 uses
-  %1 = add nuw nsw i64 %.03251, %.052
-  %i.ab = icmp samesign ugt i64 %1, 1000
+  %i.ab = icmp samesign ugt i64 %.03251, 990
   %i.ac = sub nuw nsw i64 1000, %.03251
-  %spec.select = select i1 %i.ab, i64 %i.ac, i64 %.052 ; 3 uses
+  %spec.select = select i1 %i.ab, i64 %i.ac, i64 10 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.v, i64 %.03251
   %i.ae = call i32 @EVP_DigestSqueeze(ptr noundef %.03549, ptr noundef %i.ad, i64 noundef %spec.select) #4
   %i.af = icmp ne i32 %i.ae, 0

@@ -204,13 +204,12 @@ bb.z:                                             ; preds = %bb.y
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.af, %bb.z
-  %.029.i = phi ptr [ %i.ce, %bb.z ], [ %4, %bb.af ] ; 2 uses
+  %.029.i = phi ptr [ %i.ce, %bb.z ], [ %i.cx, %bb.af ] ; 2 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %.029.i, i64 16
   %i.cu = load i64, ptr %i.ct, align 8            ; 2 uses
-  %i.cv = icmp eq i64 %i.cu, 0                    ; 2 uses
+  %i.cv = icmp eq i64 %i.cu, 0
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cs, i64 %i.cu ; 3 uses
   %i.cx = getelementptr inbounds i8, ptr %i.cw, i64 -1 ; 2 uses
-  %4 = select i1 %i.cv, ptr null, ptr %i.cx
   br i1 %i.cv, label %FreePageBtreeAdjustAncestorKeys.exit.loopexit, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
@@ -613,13 +612,12 @@ bb.bd:                                            ; preds = %FreePagePushSpanLea
   br label %bb.be
 
 bb.be:                                            ; preds = %bb.bj, %bb.bd
-  %.029.i = phi ptr [ %.0237, %bb.bd ], [ %5, %bb.bj ] ; 2 uses
+  %.029.i = phi ptr [ %.0237, %bb.bd ], [ %i.na, %bb.bj ] ; 2 uses
   %i.mw = getelementptr inbounds nuw i8, ptr %.029.i, i64 16
   %i.mx = load i64, ptr %i.mw, align 8            ; 2 uses
-  %i.my = icmp eq i64 %i.mx, 0                    ; 2 uses
+  %i.my = icmp eq i64 %i.mx, 0
   %i.mz = getelementptr inbounds nuw i8, ptr %i.mv, i64 %i.mx ; 3 uses
   %i.na = getelementptr inbounds i8, ptr %i.mz, i64 -1 ; 2 uses
-  %5 = select i1 %i.my, ptr null, ptr %i.na
   br i1 %i.my, label %FreePageBtreeAdjustAncestorKeys.exit.loopexit, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
@@ -908,13 +906,12 @@ bb.bv:                                            ; preds = %FreePageBtreeSearch
   br label %bb.bw
 
 bb.bw:                                            ; preds = %bb.cb, %bb.bv
-  %.029.i299 = phi ptr [ %.0229, %bb.bv ], [ %6, %bb.cb ] ; 2 uses
+  %.029.i299 = phi ptr [ %.0229, %bb.bv ], [ %i.se, %bb.cb ] ; 2 uses
   %i.sa = getelementptr inbounds nuw i8, ptr %.029.i299, i64 16
   %i.sb = load i64, ptr %i.sa, align 8            ; 2 uses
-  %i.sc = icmp eq i64 %i.sb, 0                    ; 2 uses
+  %i.sc = icmp eq i64 %i.sb, 0
   %i.sd = getelementptr inbounds nuw i8, ptr %i.rz, i64 %i.sb ; 3 uses
   %i.se = getelementptr inbounds i8, ptr %i.sd, i64 -1 ; 2 uses
-  %6 = select i1 %i.sc, ptr null, ptr %i.se
   br i1 %i.sc, label %FreePageBtreeAdjustAncestorKeys.exit312, label %bb.bx
 
 bb.bx:                                            ; preds = %bb.bw
@@ -953,8 +950,8 @@ bb.ca:                                            ; preds = %FreePageBtreeSearch
   %i.ss = icmp eq i64 %i.sr, 0
   %i.st = getelementptr inbounds nuw i8, ptr %i.rz, i64 %i.sr
   %i.su = getelementptr inbounds i8, ptr %i.st, i64 -1
-  %7 = select i1 %i.ss, ptr null, ptr %i.su
-  %.not37.i308 = icmp ne ptr %7, %.029.i299
+  %.not37.i308404 = icmp ne ptr %i.su, %.029.i299
+  %.not37.i308 = select i1 %i.ss, i1 true, i1 %.not37.i308404
   %i.sv = sext i1 %.not37.i308 to i64
   br label %bb.cb
 
@@ -1016,13 +1013,12 @@ bb.cd:                                            ; preds = %FreePageBtreeSearch
   br label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cj, %bb.cd
-  %.029.i326 = phi ptr [ %.0229, %bb.cd ], [ %8, %bb.cj ] ; 2 uses
+  %.029.i326 = phi ptr [ %.0229, %bb.cd ], [ %i.tx, %bb.cj ] ; 2 uses
   %i.tt = getelementptr inbounds nuw i8, ptr %.029.i326, i64 16
   %i.tu = load i64, ptr %i.tt, align 8            ; 2 uses
-  %i.tv = icmp eq i64 %i.tu, 0                    ; 2 uses
+  %i.tv = icmp eq i64 %i.tu, 0
   %i.tw = getelementptr inbounds nuw i8, ptr %i.ts, i64 %i.tu ; 3 uses
   %i.tx = getelementptr inbounds i8, ptr %i.tw, i64 -1 ; 2 uses
-  %8 = select i1 %i.tv, ptr null, ptr %i.tx
   br i1 %i.tv, label %FreePageBtreeAdjustAncestorKeys.exit312, label %bb.cf
 
 bb.cf:                                            ; preds = %bb.ce
@@ -1061,8 +1057,8 @@ bb.ci:                                            ; preds = %FreePageBtreeSearch
   %i.ul = icmp eq i64 %i.uk, 0
   %i.um = getelementptr inbounds nuw i8, ptr %i.ts, i64 %i.uk
   %i.un = getelementptr inbounds i8, ptr %i.um, i64 -1
-  %9 = select i1 %i.ul, ptr null, ptr %i.un
-  %.not37.i335 = icmp ne ptr %9, %.029.i326
+  %.not37.i335403 = icmp ne ptr %i.un, %.029.i326
+  %.not37.i335 = select i1 %i.ul, i1 true, i1 %.not37.i335403
   %i.uo = sext i1 %.not37.i335 to i64
   br label %bb.cj
 
@@ -1195,13 +1191,12 @@ bb.cp:                                            ; preds = %FreePageBtreeSearch
   br label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cv, %bb.cp
-  %.029.i366 = phi ptr [ %i.ph, %bb.cp ], [ %10, %bb.cv ] ; 2 uses
+  %.029.i366 = phi ptr [ %i.ph, %bb.cp ], [ %i.wz, %bb.cv ] ; 2 uses
   %i.wv = getelementptr inbounds nuw i8, ptr %.029.i366, i64 16
   %i.ww = load i64, ptr %i.wv, align 8            ; 2 uses
-  %i.wx = icmp eq i64 %i.ww, 0                    ; 2 uses
+  %i.wx = icmp eq i64 %i.ww, 0
   %i.wy = getelementptr inbounds nuw i8, ptr %i.wu, i64 %i.ww ; 3 uses
   %i.wz = getelementptr inbounds i8, ptr %i.wy, i64 -1 ; 2 uses
-  %10 = select i1 %i.wx, ptr null, ptr %i.wz
   br i1 %i.wx, label %.loopexit, label %bb.cr
 
 bb.cr:                                            ; preds = %bb.cq
@@ -1240,8 +1235,8 @@ bb.cu:                                            ; preds = %FreePageBtreeSearch
   %i.xn = icmp eq i64 %i.xm, 0
   %i.xo = getelementptr inbounds nuw i8, ptr %i.wu, i64 %i.xm
   %i.xp = getelementptr inbounds i8, ptr %i.xo, i64 -1
-  %11 = select i1 %i.xn, ptr null, ptr %i.xp
-  %.not37.i375 = icmp ne ptr %11, %.029.i366
+  %.not37.i375462 = icmp ne ptr %i.xp, %.029.i366
+  %.not37.i375 = select i1 %i.xn, i1 true, i1 %.not37.i375462
   %i.xq = sext i1 %.not37.i375 to i64
   br label %bb.cv
 
@@ -1319,13 +1314,12 @@ bb.cy:                                            ; preds = %bb.cx
   br label %bb.cz
 
 bb.cz:                                            ; preds = %bb.de, %bb.cy
-  %.029 = phi ptr [ %i.yo, %bb.cy ], [ %12, %bb.de ] ; 2 uses
+  %.029 = phi ptr [ %i.yo, %bb.cy ], [ %i.zf, %bb.de ] ; 2 uses
   %i.zb = getelementptr inbounds nuw i8, ptr %.029, i64 16
   %i.zc = load i64, ptr %i.zb, align 8            ; 2 uses
-  %i.zd = icmp eq i64 %i.zc, 0                    ; 2 uses
+  %i.zd = icmp eq i64 %i.zc, 0
   %i.ze = getelementptr inbounds nuw i8, ptr %i.za, i64 %i.zc ; 3 uses
   %i.zf = getelementptr inbounds i8, ptr %i.ze, i64 -1 ; 2 uses
-  %12 = select i1 %i.zd, ptr null, ptr %i.zf
   br i1 %i.zd, label %FreePageBtreeAdjustAncestorKeys.exit392.loopexit, label %bb.da
 
 bb.da:                                            ; preds = %bb.cz
@@ -1728,13 +1722,12 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.k, %bb.e
-  %.029.i = phi ptr [ %1, %bb.e ], [ %3, %bb.k ]  ; 2 uses
+  %.029.i = phi ptr [ %1, %bb.e ], [ %i.s, %bb.k ] ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %.029.i, i64 16
   %i.p = load i64, ptr %i.o, align 8              ; 2 uses
-  %i.q = icmp eq i64 %i.p, 0                      ; 2 uses
+  %i.q = icmp eq i64 %i.p, 0
   %i.r = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.p ; 3 uses
   %i.s = getelementptr inbounds i8, ptr %i.r, i64 -1 ; 2 uses
-  %3 = select i1 %i.q, ptr null, ptr %i.s
   br i1 %i.q, label %FreePageBtreeAdjustAncestorKeys.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -1992,13 +1985,12 @@ bb.j:                                             ; preds = %FreePageBtreeRecycl
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.p, %bb.j
-  %.029.i = phi ptr [ %i.m, %bb.j ], [ %2, %bb.p ] ; 2 uses
+  %.029.i = phi ptr [ %i.m, %bb.j ], [ %i.cv, %bb.p ] ; 2 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %.029.i, i64 16
   %i.cs = load i64, ptr %i.cr, align 8            ; 2 uses
-  %i.ct = icmp eq i64 %i.cs, 0                    ; 2 uses
+  %i.ct = icmp eq i64 %i.cs, 0
   %i.cu = getelementptr inbounds nuw i8, ptr %i.cq, i64 %i.cs ; 3 uses
   %i.cv = getelementptr inbounds i8, ptr %i.cu, i64 -1 ; 2 uses
-  %2 = select i1 %i.ct, ptr null, ptr %i.cv
   br i1 %i.ct, label %FreePageBtreeAdjustAncestorKeys.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
@@ -2037,8 +2029,8 @@ bb.o:                                             ; preds = %FreePageBtreeSearch
   %i.dj = icmp eq i64 %i.di, 0
   %i.dk = getelementptr inbounds nuw i8, ptr %i.cq, i64 %i.di
   %i.dl = getelementptr inbounds i8, ptr %i.dk, i64 -1
-  %3 = select i1 %i.dj, ptr null, ptr %i.dl
-  %.not37.i = icmp ne ptr %3, %.029.i
+  %.not37.i62 = icmp ne ptr %i.dl, %.029.i
+  %.not37.i = select i1 %i.dj, i1 true, i1 %.not37.i62
   %i.dm = sext i1 %.not37.i to i64
   br label %bb.p
 

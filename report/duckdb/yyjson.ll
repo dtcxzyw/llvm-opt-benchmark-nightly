@@ -204,11 +204,11 @@ _ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254: ; preds = %_ZN13duc
   %i.bct = phi i32 [ %i.awi, %._crit_edge5127 ], [ %i.aqg, %._crit_edge5110 ], [ %i.aqg, %._crit_edge5118 ], [ %.ph8511, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254.sink.split ] ; 2 uses
   %i.bcu = load i32, ptr %7, align 8, !tbaa !232  ; 4 uses
   %i.bcv = icmp ult i32 %i.bcu, %i.bct
-  br i1 %i.bcv, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a, label %bb.jp
+  br i1 %i.bcv, label %bb.js, label %bb.jp
 
 bb.jp:                                            ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254
   %i.bcw = icmp ugt i32 %i.bcu, %i.bct
-  br i1 %i.bcw, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a, label %.preheader4211
+  br i1 %i.bcw, label %bb.js, label %.preheader4211
 
 .preheader4211:                                   ; preds = %bb.jp
   %.not.i130610285 = icmp eq i32 %i.bcu, 0
@@ -224,35 +224,25 @@ bb.jq:                                            ; preds = %bb.jr
   br i1 %.not.i1306, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276, label %bb.jr, !llvm.loop !24
 
 bb.jr:                                            ; preds = %.lr.ph10288, %bb.jq
-  %.016.i130410287 = phi i32 [ undef, %.lr.ph10288 ], [ %.1.i1309, %bb.jq ]
   %indvars.iv647110286 = phi i64 [ %i.bcx, %.lr.ph10288 ], [ %i.bcy, %bb.jq ] ; 3 uses
   %i.bcz = getelementptr [8 x i8], ptr %7, i64 %indvars.iv647110286
-  %i.bda = load i64, ptr %i.bcz, align 8, !tbaa !193 ; 3 uses
+  %i.bda = load i64, ptr %i.bcz, align 8, !tbaa !193 ; 2 uses
   %i.bdb = getelementptr [8 x i8], ptr %8, i64 %indvars.iv647110286
-  %i.bdc = load i64, ptr %i.bdb, align 8, !tbaa !193 ; 3 uses
-  %.not4066 = icmp ult i64 %i.bda, %i.bdc
-  %.not4067 = icmp ugt i64 %i.bda, %i.bdc
-  %..016.i1307 = select i1 %.not4067, i32 1, i32 %.016.i130410287
-  %.1.i1309 = select i1 %.not4066, i32 -1, i32 %..016.i1307 ; 3 uses
+  %i.bdc = load i64, ptr %i.bdb, align 8, !tbaa !193 ; 2 uses
   %cond.i1310 = icmp eq i64 %i.bda, %i.bdc
-  br i1 %cond.i1310, label %bb.jq, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312, !llvm.loop !24
+  br i1 %cond.i1310, label %bb.jq, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a, !llvm.loop !24
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312: ; preds = %bb.jr
-  %.not680.i388 = icmp eq i32 %.1.i1309, 0
-  br i1 %.not680.i388, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a, !prof !199
-
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a: ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254, %bb.jp, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312
-  %.2.i13113275 = phi i32 [ %.1.i1309, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312 ], [ -1, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254 ], [ 1, %bb.jp ]
-  %15 = icmp sgt i32 %.2.i13113275, 0
-  %i.bdd = zext i1 %15 to i64
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a: ; preds = %bb.jr
+  %.not4066 = icmp uge i64 %i.bda, %i.bdc
+  %i.bdd = zext i1 %.not4066 to i64
   br label %bb.js
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276: ; preds = %bb.jq, %.preheader4211, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276: ; preds = %bb.jq, %.preheader4211
   %i.bde = and i64 %.0.i1205.ph, 1
   br label %bb.js
 
-bb.js:                                            ; preds = %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a
-  %.pn.i389 = phi i64 [ %i.bdd, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a ], [ %i.bde, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276 ]
+bb.js:                                            ; preds = %bb.jp, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276
+  %.pn.i389 = phi i64 [ %i.bde, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread3276 ], [ %i.bdd, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1312.thread.a ], [ 0, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1254 ], [ 1, %bb.jp ]
   %.0601.i390 = add nuw nsw i64 %.pn.i389, %.0.i1205.ph ; 2 uses
   %i.bdf = icmp eq i64 %.0601.i390, 9218868437227405312
   br i1 %i.bdf, label %bb.jt, label %bb.ka, !prof !132
@@ -655,11 +645,11 @@ _ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit: ; preds = %_ZN13duckdb_
   %i.fpp = phi i32 [ %i.fje, %._crit_edge4870 ], [ %i.fdc, %._crit_edge4853 ], [ %i.fdc, %._crit_edge4861 ], [ %.ph8547, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit.sink.split ] ; 2 uses
   %i.fpq = load i32, ptr %5, align 8, !tbaa !232  ; 4 uses
   %i.fpr = icmp ult i32 %i.fpq, %i.fpp
-  br i1 %i.fpr, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, label %bb.afq
+  br i1 %i.fpr, label %bb.aft, label %bb.afq
 
 bb.afq:                                           ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit
   %i.fps = icmp ugt i32 %i.fpq, %i.fpp
-  br i1 %i.fps, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, label %.preheader4250
+  br i1 %i.fps, label %bb.aft, label %.preheader4250
 
 .preheader4250:                                   ; preds = %bb.afq
   %.not.i130010265 = icmp eq i32 %i.fpq, 0
@@ -675,35 +665,25 @@ bb.afr:                                           ; preds = %bb.afs
   br i1 %.not.i1300, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370, label %bb.afs, !llvm.loop !24
 
 bb.afs:                                           ; preds = %.lr.ph10268, %bb.afr
-  %.016.i10267 = phi i32 [ undef, %.lr.ph10268 ], [ %.1.i1302, %bb.afr ]
   %indvars.iv641010266 = phi i64 [ %i.fpt, %.lr.ph10268 ], [ %i.fpu, %bb.afr ] ; 3 uses
   %i.fpv = getelementptr [8 x i8], ptr %5, i64 %indvars.iv641010266
-  %i.fpw = load i64, ptr %i.fpv, align 8, !tbaa !193 ; 3 uses
+  %i.fpw = load i64, ptr %i.fpv, align 8, !tbaa !193 ; 2 uses
   %i.fpx = getelementptr [8 x i8], ptr %6, i64 %indvars.iv641010266
-  %i.fpy = load i64, ptr %i.fpx, align 8, !tbaa !193 ; 3 uses
-  %.not3933 = icmp ult i64 %i.fpw, %i.fpy
-  %.not3934 = icmp ugt i64 %i.fpw, %i.fpy
-  %..016.i = select i1 %.not3934, i32 1, i32 %.016.i10267
-  %.1.i1302 = select i1 %.not3933, i32 -1, i32 %..016.i ; 3 uses
+  %i.fpy = load i64, ptr %i.fpx, align 8, !tbaa !193 ; 2 uses
   %cond.i = icmp eq i64 %i.fpw, %i.fpy
-  br i1 %cond.i, label %bb.afr, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit, !llvm.loop !24
+  br i1 %cond.i, label %bb.afr, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, !llvm.loop !24
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit: ; preds = %bb.afs
-  %.not680.i493 = icmp eq i32 %.1.i1302, 0
-  br i1 %.not680.i493, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, !prof !199
-
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a: ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit, %bb.afq, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit
-  %.2.i13033369 = phi i32 [ %.1.i1302, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit ], [ -1, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit ], [ 1, %bb.afq ]
-  %16 = icmp sgt i32 %.2.i13033369, 0
-  %i.fpz = zext i1 %16 to i64
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a: ; preds = %bb.afs
+  %.not3933 = icmp uge i64 %i.fpw, %i.fpy
+  %i.fpz = zext i1 %.not3933 to i64
   br label %bb.aft
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370: ; preds = %bb.afr, %.preheader4250, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370: ; preds = %bb.afr, %.preheader4250
   %i.fqa = and i64 %.0.i1204.ph, 1
   br label %bb.aft
 
-bb.aft:                                           ; preds = %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a
-  %.pn.i494 = phi i64 [ %i.fpz, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a ], [ %i.fqa, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370 ]
+bb.aft:                                           ; preds = %bb.afq, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370
+  %.pn.i494 = phi i64 [ %i.fqa, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread3370 ], [ %i.fpz, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a ], [ 0, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit ], [ 1, %bb.afq ]
   %.0601.i495 = add nuw nsw i64 %.pn.i494, %.0.i1204.ph ; 2 uses
   %i.fqb = icmp eq i64 %.0601.i495, 9218868437227405312
   br i1 %i.fqb, label %bb.afu, label %bb.agb, !prof !132
@@ -1106,11 +1086,11 @@ _ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290: ; preds = %_ZN13duc
   %i.hxf = phi i32 [ %i.hqu, %._crit_edge5716 ], [ %i.hks, %._crit_edge5699 ], [ %i.hks, %._crit_edge5707 ], [ %.ph8593, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290.sink.split ] ; 2 uses
   %i.hxg = load i32, ptr %11, align 8, !tbaa !232 ; 4 uses
   %i.hxh = icmp ult i32 %i.hxg, %i.hxf
-  br i1 %i.hxh, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a, label %bb.ars
+  br i1 %i.hxh, label %bb.arv, label %bb.ars
 
 bb.ars:                                           ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290
   %i.hxi = icmp ugt i32 %i.hxg, %i.hxf
-  br i1 %i.hxi, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a, label %.preheader4118
+  br i1 %i.hxi, label %bb.arv, label %.preheader4118
 
 .preheader4118:                                   ; preds = %bb.ars
   %.not.i132410335 = icmp eq i32 %i.hxg, 0
@@ -1126,35 +1106,25 @@ bb.art:                                           ; preds = %bb.aru
   br i1 %.not.i1324, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433, label %bb.aru, !llvm.loop !24
 
 bb.aru:                                           ; preds = %.lr.ph10338, %bb.art
-  %.016.i132210337 = phi i32 [ undef, %.lr.ph10338 ], [ %.1.i1327, %bb.art ]
   %indvars.iv659310336 = phi i64 [ %i.hxj, %.lr.ph10338 ], [ %i.hxk, %bb.art ] ; 3 uses
   %i.hxl = getelementptr [8 x i8], ptr %11, i64 %indvars.iv659310336
-  %i.hxm = load i64, ptr %i.hxl, align 8, !tbaa !193 ; 3 uses
+  %i.hxm = load i64, ptr %i.hxl, align 8, !tbaa !193 ; 2 uses
   %i.hxn = getelementptr [8 x i8], ptr %12, i64 %indvars.iv659310336
-  %i.hxo = load i64, ptr %i.hxn, align 8, !tbaa !193 ; 3 uses
-  %.not3819 = icmp ult i64 %i.hxm, %i.hxo
-  %.not3820 = icmp ugt i64 %i.hxm, %i.hxo
-  %..016.i1325 = select i1 %.not3820, i32 1, i32 %.016.i132210337
-  %.1.i1327 = select i1 %.not3819, i32 -1, i32 %..016.i1325 ; 3 uses
+  %i.hxo = load i64, ptr %i.hxn, align 8, !tbaa !193 ; 2 uses
   %cond.i1328 = icmp eq i64 %i.hxm, %i.hxo
-  br i1 %cond.i1328, label %bb.art, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330, !llvm.loop !24
+  br i1 %cond.i1328, label %bb.art, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a, !llvm.loop !24
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330: ; preds = %bb.aru
-  %.not680.i = icmp eq i32 %.1.i1327, 0
-  br i1 %.not680.i, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a, !prof !199
-
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a: ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290, %bb.ars, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330
-  %.2.i13293432 = phi i32 [ %.1.i1327, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330 ], [ -1, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290 ], [ 1, %bb.ars ]
-  %17 = icmp sgt i32 %.2.i13293432, 0
-  %i.hxp = zext i1 %17 to i64
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a: ; preds = %bb.aru
+  %.not3819 = icmp uge i64 %i.hxm, %i.hxo
+  %i.hxp = zext i1 %.not3819 to i64
   br label %bb.arv
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433: ; preds = %bb.art, %.preheader4118, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433: ; preds = %bb.art, %.preheader4118
   %i.hxq = and i64 %.0.i1209.ph, 1
   br label %bb.arv
 
-bb.arv:                                           ; preds = %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a
-  %.pn.i229 = phi i64 [ %i.hxp, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a ], [ %i.hxq, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433 ]
+bb.arv:                                           ; preds = %bb.ars, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433
+  %.pn.i229 = phi i64 [ %i.hxq, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread3433 ], [ %i.hxp, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1330.thread.a ], [ 0, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1290 ], [ 1, %bb.ars ]
   %.0601.i = add nuw nsw i64 %.pn.i229, %.0.i1209.ph ; 2 uses
   %i.hxr = icmp eq i64 %.0601.i, 9218868437227405312
   br i1 %i.hxr, label %bb.arw, label %bb.asd, !prof !132
@@ -1557,11 +1527,11 @@ _ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272: ; preds = %_ZN13duc
   %i.mhs = phi i32 [ %i.mbh, %._crit_edge5487 ], [ %i.lvf, %._crit_edge5470 ], [ %i.lvf, %._crit_edge5478 ], [ %.ph8628, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272.sink.split ] ; 2 uses
   %i.mht = load i32, ptr %9, align 8, !tbaa !232  ; 4 uses
   %i.mhu = icmp ult i32 %i.mht, %i.mhs
-  br i1 %i.mhu, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a, label %bb.bmy
+  br i1 %i.mhu, label %bb.bnb, label %bb.bmy
 
 bb.bmy:                                           ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272
   %i.mhv = icmp ugt i32 %i.mht, %i.mhs
-  br i1 %i.mhv, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a, label %.preheader4157
+  br i1 %i.mhv, label %bb.bnb, label %.preheader4157
 
 .preheader4157:                                   ; preds = %bb.bmy
   %.not.i131510315 = icmp eq i32 %i.mht, 0
@@ -1577,35 +1547,25 @@ bb.bmz:                                           ; preds = %bb.bna
   br i1 %.not.i1315, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528, label %bb.bna, !llvm.loop !24
 
 bb.bna:                                           ; preds = %.lr.ph10318, %bb.bmz
-  %.016.i131310317 = phi i32 [ undef, %.lr.ph10318 ], [ %.1.i1318, %bb.bmz ]
   %indvars.iv653210316 = phi i64 [ %i.mhw, %.lr.ph10318 ], [ %i.mhx, %bb.bmz ] ; 3 uses
   %i.mhy = getelementptr [8 x i8], ptr %9, i64 %indvars.iv653210316
-  %i.mhz = load i64, ptr %i.mhy, align 8, !tbaa !193 ; 3 uses
+  %i.mhz = load i64, ptr %i.mhy, align 8, !tbaa !193 ; 2 uses
   %i.mia = getelementptr [8 x i8], ptr %10, i64 %indvars.iv653210316
-  %i.mib = load i64, ptr %i.mia, align 8, !tbaa !193 ; 3 uses
-  %.not3689 = icmp ult i64 %i.mhz, %i.mib
-  %.not3690 = icmp ugt i64 %i.mhz, %i.mib
-  %..016.i1316 = select i1 %.not3690, i32 1, i32 %.016.i131310317
-  %.1.i1318 = select i1 %.not3689, i32 -1, i32 %..016.i1316 ; 3 uses
+  %i.mib = load i64, ptr %i.mia, align 8, !tbaa !193 ; 2 uses
   %cond.i1319 = icmp eq i64 %i.mhz, %i.mib
-  br i1 %cond.i1319, label %bb.bmz, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321, !llvm.loop !24
+  br i1 %cond.i1319, label %bb.bmz, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a, !llvm.loop !24
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321: ; preds = %bb.bna
-  %.not680.i283 = icmp eq i32 %.1.i1318, 0
-  br i1 %.not680.i283, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a, !prof !199
-
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a: ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272, %bb.bmy, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321
-  %.2.i13203527 = phi i32 [ %.1.i1318, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321 ], [ -1, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272 ], [ 1, %bb.bmy ]
-  %18 = icmp sgt i32 %.2.i13203527, 0
-  %i.mic = zext i1 %18 to i64
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a: ; preds = %bb.bna
+  %.not3689 = icmp uge i64 %i.mhz, %i.mib
+  %i.mic = zext i1 %.not3689 to i64
   br label %bb.bnb
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528: ; preds = %bb.bmz, %.preheader4157, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528: ; preds = %bb.bmz, %.preheader4157
   %i.mid = and i64 %.0.i1207.ph, 1
   br label %bb.bnb
 
-bb.bnb:                                           ; preds = %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a
-  %.pn.i284 = phi i64 [ %i.mic, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a ], [ %i.mid, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528 ]
+bb.bnb:                                           ; preds = %bb.bmy, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528
+  %.pn.i284 = phi i64 [ %i.mid, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread3528 ], [ %i.mic, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit1321.thread.a ], [ 0, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit1272 ], [ 1, %bb.bmy ]
   %.0601.i285 = add nuw nsw i64 %.pn.i284, %.0.i1207.ph ; 2 uses
   %i.mie = icmp eq i64 %.0601.i285, 9218868437227405312
   br i1 %i.mie, label %bb.bnc, label %bb.bnj, !prof !132
@@ -2008,11 +1968,11 @@ _ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit: ; preds = %_ZN13duckdb_
   %i.axm = phi i32 [ %i.arb, %._crit_edge845 ], [ %i.akz, %._crit_edge828 ], [ %i.akz, %._crit_edge836 ], [ %.ph1395, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit.sink.split ] ; 2 uses
   %i.axn = load i32, ptr %6, align 8, !tbaa !232  ; 4 uses
   %i.axo = icmp ult i32 %i.axn, %i.axm
-  br i1 %i.axo, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, label %bb.is
+  br i1 %i.axo, label %bb.iv, label %bb.is
 
 bb.is:                                            ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit
   %i.axp = icmp ugt i32 %i.axn, %i.axm
-  br i1 %i.axp, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, label %.preheader698
+  br i1 %i.axp, label %bb.iv, label %.preheader698
 
 .preheader698:                                    ; preds = %bb.is
   %.not.i2381625 = icmp eq i32 %i.axn, 0
@@ -2028,35 +1988,25 @@ bb.it:                                            ; preds = %bb.iu
   br i1 %.not.i238, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571, label %bb.iu, !llvm.loop !24
 
 bb.iu:                                            ; preds = %.lr.ph1628, %bb.it
-  %.016.i1627 = phi i32 [ undef, %.lr.ph1628 ], [ %.1.i239, %bb.it ]
   %indvars.iv11001626 = phi i64 [ %i.axq, %.lr.ph1628 ], [ %i.axr, %bb.it ] ; 3 uses
   %i.axs = getelementptr [8 x i8], ptr %6, i64 %indvars.iv11001626
-  %i.axt = load i64, ptr %i.axs, align 8, !tbaa !193 ; 3 uses
+  %i.axt = load i64, ptr %i.axs, align 8, !tbaa !193 ; 2 uses
   %i.axu = getelementptr [8 x i8], ptr %7, i64 %indvars.iv11001626
-  %i.axv = load i64, ptr %i.axu, align 8, !tbaa !193 ; 3 uses
-  %.not671 = icmp ult i64 %i.axt, %i.axv
-  %.not672 = icmp ugt i64 %i.axt, %i.axv
-  %..016.i = select i1 %.not672, i32 1, i32 %.016.i1627
-  %.1.i239 = select i1 %.not671, i32 -1, i32 %..016.i ; 3 uses
+  %i.axv = load i64, ptr %i.axu, align 8, !tbaa !193 ; 2 uses
   %cond.i = icmp eq i64 %i.axt, %i.axv
-  br i1 %cond.i, label %bb.it, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit, !llvm.loop !24
+  br i1 %cond.i, label %bb.it, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, !llvm.loop !24
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit: ; preds = %bb.iu
-  %.not680.i = icmp eq i32 %.1.i239, 0
-  br i1 %.not680.i, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, !prof !199
-
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a: ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit, %bb.is, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit
-  %.2.i240570 = phi i32 [ %.1.i239, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit ], [ -1, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit ], [ 1, %bb.is ]
-  %8 = icmp sgt i32 %.2.i240570, 0
-  %i.axw = zext i1 %8 to i64
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a: ; preds = %bb.iu
+  %.not671 = icmp uge i64 %i.axt, %i.axv
+  %i.axw = zext i1 %.not671 to i64
   br label %bb.iv
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571: ; preds = %bb.it, %.preheader698, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571: ; preds = %bb.it, %.preheader698
   %i.axx = and i64 %.0.i220.ph, 1
   br label %bb.iv
 
-bb.iv:                                            ; preds = %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a
-  %.pn.i = phi i64 [ %i.axw, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a ], [ %i.axx, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571 ]
+bb.iv:                                            ; preds = %bb.is, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571
+  %.pn.i = phi i64 [ %i.axx, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread571 ], [ %i.axw, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a ], [ 0, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit ], [ 1, %bb.is ]
   %.0601.i = add nuw nsw i64 %.pn.i, %.0.i220.ph  ; 2 uses
   %i.axy = icmp eq i64 %.0601.i, 9218868437227405312
   br i1 %i.axy, label %bb.iw, label %bb.jc, !prof !132
@@ -2459,11 +2409,11 @@ _ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit: ; preds = %_ZN13duckdb_
   %i.avw = phi i32 [ %i.apl, %._crit_edge468 ], [ %i.ajj, %._crit_edge451 ], [ %i.ajj, %._crit_edge459 ], [ %.ph704, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit.sink.split ] ; 2 uses
   %i.avx = load i32, ptr %5, align 8, !tbaa !232  ; 4 uses
   %i.avy = icmp ult i32 %i.avx, %i.avw
-  br i1 %i.avy, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, label %bb.ht
+  br i1 %i.avy, label %bb.hw, label %bb.ht
 
 bb.ht:                                            ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit
   %i.avz = icmp ugt i32 %i.avx, %i.avw
-  br i1 %i.avz, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, label %.preheader358
+  br i1 %i.avz, label %bb.hw, label %.preheader358
 
 .preheader358:                                    ; preds = %bb.ht
   %.not.i48740 = icmp eq i32 %i.avx, 0
@@ -2479,35 +2429,25 @@ bb.hu:                                            ; preds = %bb.hv
   br i1 %.not.i48, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286, label %bb.hv, !llvm.loop !24
 
 bb.hv:                                            ; preds = %.lr.ph743, %bb.hu
-  %.016.i742 = phi i32 [ undef, %.lr.ph743 ], [ %.1.i49, %bb.hu ]
   %indvars.iv556741 = phi i64 [ %i.awa, %.lr.ph743 ], [ %i.awb, %bb.hu ] ; 3 uses
   %i.awc = getelementptr [8 x i8], ptr %5, i64 %indvars.iv556741
-  %i.awd = load i64, ptr %i.awc, align 8, !tbaa !193 ; 3 uses
+  %i.awd = load i64, ptr %i.awc, align 8, !tbaa !193 ; 2 uses
   %i.awe = getelementptr [8 x i8], ptr %6, i64 %indvars.iv556741
-  %i.awf = load i64, ptr %i.awe, align 8, !tbaa !193 ; 3 uses
-  %.not345 = icmp ult i64 %i.awd, %i.awf
-  %.not346 = icmp ugt i64 %i.awd, %i.awf
-  %..016.i = select i1 %.not346, i32 1, i32 %.016.i742
-  %.1.i49 = select i1 %.not345, i32 -1, i32 %..016.i ; 3 uses
+  %i.awf = load i64, ptr %i.awe, align 8, !tbaa !193 ; 2 uses
   %cond.i = icmp eq i64 %i.awd, %i.awf
-  br i1 %cond.i, label %bb.hu, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit, !llvm.loop !24
+  br i1 %cond.i, label %bb.hu, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, !llvm.loop !24
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit: ; preds = %bb.hv
-  %.not680.i = icmp eq i32 %.1.i49, 0
-  br i1 %.not680.i, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286, label %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, !prof !199
-
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a: ; preds = %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit, %bb.ht, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit
-  %.2.i50285 = phi i32 [ %.1.i49, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit ], [ -1, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit ], [ 1, %bb.ht ]
-  %7 = icmp sgt i32 %.2.i50285, 0
-  %i.awg = zext i1 %7 to i64
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a: ; preds = %bb.hv
+  %.not345 = icmp uge i64 %i.awd, %i.awf
+  %i.awg = zext i1 %.not345 to i64
   br label %bb.hw
 
-_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286: ; preds = %bb.hu, %.preheader358, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit
+_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286: ; preds = %bb.hu, %.preheader358
   %i.awh = and i64 %.0.i32.ph, 1
   br label %bb.hw
 
-bb.hw:                                            ; preds = %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a
-  %.pn.i = phi i64 [ %i.awg, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a ], [ %i.awh, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286 ]
+bb.hw:                                            ; preds = %bb.ht, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286
+  %.pn.i = phi i64 [ %i.awh, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread286 ], [ %i.awg, %_ZN13duckdb_yyjsonL10bigint_cmpEPNS_6bigintES1_.exit.thread.a ], [ 0, %_ZN13duckdb_yyjsonL15bigint_mul_pow2EPNS_6bigintEj.exit ], [ 1, %bb.ht ]
   %.0601.i = add nuw nsw i64 %.pn.i, %.0.i32.ph   ; 2 uses
   %i.awi = icmp eq i64 %.0601.i, 9218868437227405312
   br i1 %i.awi, label %bb.hx, label %bb.id, !prof !132

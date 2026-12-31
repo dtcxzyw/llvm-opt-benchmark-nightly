@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %.noexc6
   store ptr %i.s, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   store i64 1, ptr %.sroa.6.0..sroa_idx, align 8
-  %i.u = add nuw nsw i64 %1, 2                    ; 3 uses
+  %i.u = add nuw nsw i64 %1, 2                    ; 2 uses
   %i.v = add i64 %i.u, %2
   %i.w = icmp ugt i64 %i.v, 5
   %i.x = icmp samesign ugt i64 %i.c, 4
@@ -212,30 +212,26 @@ bb.d:                                             ; preds = %.noexc6
   br i1 %i.y, label %_RNvXNtNtCscdodAO9FK5_5alloc3vec11spec_extendINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionEINtB2_10SpecExtendBQ_INtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters3map3MapNtBS_14ImportTypeIterNcNtBQ_5Known0EE11spec_extendCs3ZkgueCtkyH_14ruff_workspace.exit, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.d, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i
-  %3 = phi i64 [ %i.ae, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ 1, %bb.d ] ; 5 uses
-  %.sink.i.i16.i.i.a = phi i64 [ %.sink.i.i.i.i, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ %i.u, %bb.d ] ; 3 uses
-  %i.z = phi i64 [ %i.af, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ %i.u, %bb.d ]
-  %.sroa.0.015.i.i = phi i64 [ %.sink.i.i16.i.i.a, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ %.sink.i.i, %bb.d ]
+  %.sink.i.i16.i.i.a = phi i64 [ %i.ae, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ 1, %bb.d ] ; 4 uses
+  %i.z = phi i64 [ %i.af, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ %i.u, %bb.d ] ; 4 uses
+  %.sroa.0.015.i.i = phi i64 [ %i.z, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i ], [ %.sink.i.i, %bb.d ]
   %switch.idx.cast.i.i.i.i.i = trunc nuw nsw i64 %.sroa.0.015.i.i to i8
-  %4 = icmp samesign ult i64 %3, 384307168202282326
-  call void @llvm.assume(i1 %4)
   %i.aa = load i64, ptr %i.b, align 8, !range !9, !alias.scope !2738, !noundef !6
-  %i.ab = icmp eq i64 %3, %i.aa
+  %i.ab = icmp eq i64 %.sink.i.i16.i.i.a, %i.aa
   br i1 %i.ab, label %bb.e, label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i
 
 _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i
   %i.ac = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !2738, !nonnull !6, !noundef !6
-  %i.ad = getelementptr inbounds nuw [24 x i8], ptr %i.ac, i64 %3 ; 2 uses
+  %i.ad = getelementptr inbounds nuw [24 x i8], ptr %i.ac, i64 %.sink.i.i16.i.i.a ; 2 uses
   store i64 -1, ptr %i.ad, align 8
   %.sroa.4.0..sroa_idx.i8 = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   store i8 %switch.idx.cast.i.i.i.i.i, ptr %.sroa.4.0..sroa_idx.i8, align 8
-  %i.ae = add nuw nsw i64 %3, 1                   ; 2 uses
+  %i.ae = add nuw nsw i64 %.sink.i.i16.i.i.a, 1   ; 2 uses
   store i64 %i.ae, ptr %.sroa.6.0..sroa_idx, align 8, !alias.scope !2738
-  %i.af = add i64 %.sink.i.i16.i.i.a, 1           ; 3 uses
+  %i.af = add nuw nsw i64 %i.z, 1                 ; 2 uses
   %i.ag = add i64 %i.af, %2
-  %i.ah = icmp ugt i64 %i.ag, 5                   ; 2 uses
-  %i.ai = icmp ugt i64 %.sink.i.i16.i.i.a, 4
-  %.sink.i.i.i.i = select i1 %i.ah, i64 5, i64 %i.af
+  %i.ah = icmp ugt i64 %i.ag, 5
+  %i.ai = icmp ugt i64 %i.z, 4
   %i.aj = or i1 %i.ai, %i.ah
   br i1 %i.aj, label %_RNvXNtNtCscdodAO9FK5_5alloc3vec11spec_extendINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionEINtB2_10SpecExtendBQ_INtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters3map3MapNtBS_14ImportTypeIterNcNtBQ_5Known0EE11spec_extendCs3ZkgueCtkyH_14ruff_workspace.exit, label %.lr.ph.i.i
 
@@ -245,7 +241,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i
   %i.am = sub i64 5, %i.ak
   %i.an = call i64 @llvm.uadd.sat.i64(i64 %i.am, i64 1)
   %i.ao = select i1 %i.al, i64 1, i64 %i.an
-  invoke void @_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3ZkgueCtkyH_14ruff_workspace(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b, i64 noundef %3, i64 noundef range(i64 1, 0) %i.ao, i64 noundef 8, i64 noundef 24)
+  invoke void @_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3ZkgueCtkyH_14ruff_workspace(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b, i64 noundef %.sink.i.i16.i.i.a, i64 noundef range(i64 1, 0) %i.ao, i64 noundef 8, i64 noundef 24)
           to label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules5isort10categorize13ImportSectionE7reserveCs3ZkgueCtkyH_14ruff_workspace.exit.i.i unwind label %bb.f
 
 bb.f:                                             ; preds = %bb.e

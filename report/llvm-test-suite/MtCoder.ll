@@ -204,7 +204,6 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.g, %bb.e
   %.0 = phi i64 [ 0, %bb.e ], [ %i.ap, %bb.g ]    ; 2 uses
   %.019 = phi ptr [ %i.al, %bb.e ], [ %i.aq, %bb.g ] ; 2 uses
-  %.01722 = phi i32 [ undef, %bb.e ], [ %.250, %bb.g ]
   %.016 = phi i64 [ %i.ah, %bb.e ], [ %i.ar, %bb.g ] ; 3 uses
   %.not49 = icmp eq i64 %.016, 0
   br i1 %.not49, label %FullRead.exit.thread, label %bb.g
@@ -219,16 +218,13 @@ bb.g:                                             ; preds = %bb.f
   %i.aq = getelementptr inbounds nuw i8, ptr %.019, i64 %i.ao
   %i.ar = sub i64 %.016, %i.ao
   %.not2123 = icmp eq i32 %i.an, 0                ; 2 uses
-  %i.as = icmp ne i64 %i.ao, 0                    ; 2 uses
-  %..017. = select i1 %i.as, i32 %.01722, i32 0
-  %.250 = select i1 %.not2123, i32 %..017., i32 %i.an ; 3 uses
+  %i.as = icmp ne i64 %i.ao, 0
   %cond1 = select i1 %.not2123, i1 %i.as, i1 false
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   br i1 %cond1, label %bb.f, label %FullRead.exit, !llvm.loop !78
 
 FullRead.exit:                                    ; preds = %bb.g
-  %.not43 = icmp eq i32 %.250, 0
-  br i1 %.not43, label %FullRead.exit.thread, label %MtThread_Process.exit.thread38
+  br i1 %.not2123, label %FullRead.exit.thread, label %MtThread_Process.exit.thread38
 
 FullRead.exit.thread:                             ; preds = %bb.f, %FullRead.exit
   %.158 = phi i64 [ %i.ap, %FullRead.exit ], [ %.0, %bb.f ] ; 2 uses
@@ -293,7 +289,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.cb, label %bb.o, label %MtThread_Process.exit.thread38
 
 MtThread_Process.exit.thread38:                   ; preds = %FullRead.exit, %FullRead.exit.thread, %bb.i, %bb.j, %bb.l, %bb.h, %bb.k
-  %.2.ph = phi i32 [ 9, %bb.k ], [ %i.bh, %bb.h ], [ 12, %bb.l ], [ 11, %bb.j ], [ 12, %bb.i ], [ 12, %FullRead.exit.thread ], [ %.250, %FullRead.exit ]
+  %.2.ph = phi i32 [ 9, %bb.k ], [ %i.bh, %bb.h ], [ 12, %bb.l ], [ 11, %bb.j ], [ 12, %bb.i ], [ 12, %FullRead.exit.thread ], [ %i.an, %FullRead.exit ]
   %i.cc = add i32 %i.n, -1
   %i.cd = icmp eq i32 %i.l, %i.cc
   %i.ce = add i32 %i.l, 1

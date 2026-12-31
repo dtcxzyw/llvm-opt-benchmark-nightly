@@ -204,7 +204,7 @@ bb.fp:                                            ; preds = %_ZNK12_GLOBAL__N_11
 
 bb.fq:                                            ; preds = %bb.fp
   %i.cjg = getelementptr inbounds i8, ptr %i.cjc, i64 -64
-  %i.cjh = load ptr, ptr %i.cjg, align 8, !tbaa !119 ; 3 uses
+  %i.cjh = load ptr, ptr %i.cjg, align 8, !tbaa !119 ; 4 uses
   %i.cji = load i8, ptr %i.cjh, align 8, !tbaa !678 ; 2 uses
   %i.cjj = icmp ugt i8 %i.cji, 29
   br i1 %i.cjj, label %bb.fr, label %_ZN12_GLOBAL__N_125computeUnlikelySuccessorsEPKN4llvm10BasicBlockEPNS0_4LoopERNS0_15SmallPtrSetImplIS3_EE.exit
@@ -228,11 +228,12 @@ bb.fs:                                            ; preds = %bb.fr
   %i.cjo = getelementptr inbounds nuw i8, ptr %i.chk, i64 56 ; 2 uses
   %i.cjp = getelementptr inbounds nuw i8, ptr %i.chk, i64 72
   %i.cjq = getelementptr inbounds nuw i8, ptr %i.chk, i64 68
+  %.pre269 = load i8, ptr %i.cjh, align 8, !tbaa !678
   br label %bb.ft
 
-bb.ft:                                            ; preds = %.lr.ph239, %_ZNK4llvm4User10getOperandEj.exit86
-  %.0200237 = phi ptr [ %i.cjh, %.lr.ph239 ], [ %spec.select.i87, %_ZNK4llvm4User10getOperandEj.exit86 ] ; 9 uses
-  %24 = load i8, ptr %.0200237, align 8, !tbaa !678
+bb.ft:                                            ; preds = %.lr.ph239, %.critedge5
+  %24 = phi i8 [ %.pre269, %.lr.ph239 ], [ %i.clj, %.critedge5 ]
+  %.0200237 = phi ptr [ %i.cjh, %.lr.ph239 ], [ %i.cli, %.critedge5 ] ; 8 uses
   %i.cjr = add i8 %24, -44
   %i.cjs = icmp ult i8 %i.cjr, 18
   br i1 %i.cjs, label %bb.fu, label %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit.thread
@@ -337,18 +338,16 @@ bb.gd:                                            ; preds = %_ZN4llvm23SmallVect
 _ZNK4llvm4User10getOperandEj.exit86:              ; preds = %bb.gc, %bb.gd
   %i.clh = phi ptr [ %i.clc, %bb.gc ], [ %i.clg, %bb.gd ]
   %i.cli = load ptr, ptr %i.clh, align 8, !tbaa !119 ; 3 uses
-  %i.clj = load i8, ptr %i.cli, align 8, !tbaa !678 ; 2 uses
-  %i.clk = icmp ugt i8 %i.clj, 29                 ; 2 uses
-  %spec.select.i87 = select i1 %i.clk, ptr %i.cli, ptr null
-  %.not311 = icmp ne i8 %i.clj, 87                ; 2 uses
-  %or.cond102 = and i1 %i.clk, %.not311
-  br i1 %or.cond102, label %bb.ft, label %.critedge5, !llvm.loop !590
+  %i.clj = load i8, ptr %i.cli, align 8, !tbaa !678 ; 3 uses
+  %i.clk = icmp ugt i8 %i.clj, 29
+  br i1 %i.clk, label %.critedge5, label %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit.thread
 
 .critedge5:                                       ; preds = %_ZNK4llvm4User10getOperandEj.exit86
-  br i1 %.not311, label %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit.thread, label %.critedge5.thread
+  %.not321 = icmp eq i8 %i.clj, 87
+  br i1 %.not321, label %.critedge5.thread, label %bb.ft, !llvm.loop !590
 
-.critedge5.thread:                                ; preds = %bb.fs, %.critedge5
-  %.060.lcssa297 = phi ptr [ %i.cli, %.critedge5 ], [ %i.cjh, %bb.fs ] ; 3 uses
+.critedge5.thread:                                ; preds = %.critedge5, %bb.fs
+  %.060.lcssa297 = phi ptr [ %i.cjh, %bb.fs ], [ %i.cli, %.critedge5 ] ; 3 uses
   %i.cll = getelementptr inbounds nuw i8, ptr %.060.lcssa297, i64 40
   %i.clm = load ptr, ptr %i.cll, align 8, !tbaa !178 ; 2 uses
   %i.cln = getelementptr inbounds nuw i8, ptr %i.chk, i64 56 ; 4 uses
@@ -751,7 +750,7 @@ _ZN4llvm19SmallPtrSetImplBaseD2Ev.exit:           ; preds = %_ZN4llvm11SmallVect
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #24
   br label %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit.thread
 
-_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit.thread: ; preds = %_ZNK4llvm4User10getOperandEj.exit, %bb.ft, %bb.fy, %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit, %bb.gf, %bb.fz, %bb.ge, %.critedge5, %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_7PHINodeEEEbPKT_.exit, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit
+_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit.thread: ; preds = %_ZNK4llvm4User10getOperandEj.exit86, %_ZNK4llvm4User10getOperandEj.exit, %bb.ft, %bb.fy, %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_11InstructionEEEbPKT_.exit, %bb.gf, %bb.fz, %bb.ge, %_ZNK4llvm8LoopBaseINS_10BasicBlockENS_4LoopEE8containsINS_7PHINodeEEEbPKT_.exit, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit
   %i.csa = load ptr, ptr %6, align 8, !tbaa !25   ; 2 uses
   %i.csb = icmp eq ptr %i.csa, %i.bnx
   br i1 %i.csb, label %_ZN4llvm11SmallVectorIPNS_14BinaryOperatorELj1EED2Ev.exit, label %bb.hn

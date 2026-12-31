@@ -206,7 +206,7 @@ sub_1:                                            ; preds = %sub_0
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local void @pci_assign_unassigned_root_bus_resources(ptr noundef %0) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %1 = alloca %struct.list_head, align 8          ; 11 uses
+  %1 = alloca %struct.list_head, align 8          ; 14 uses
   %2 = alloca %struct.list_head, align 8          ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   store ptr %1, ptr %1, align 8
@@ -232,7 +232,7 @@ bb.b:                                             ; preds = %bb.a
   %smax = call i32 @llvm.smax.i32(i32 %.025, i32 1)
   %i.h = add nsw i32 %smax, -1                    ; 2 uses
   %.not43.a = icmp eq i32 %.025, 1                ; 2 uses
-  %spec.select.peel = select i1 %.not43.a, ptr %1, ptr null ; 4 uses
+  %spec.select.peel = select i1 %.not43.a, ptr %1, ptr null ; 3 uses
   call void @__pci_bus_size_bridges(ptr noundef %0, ptr noundef %spec.select.peel) #14
   call fastcc void @pci_root_bus_distribute_available_resources(ptr noundef %0, ptr noundef %spec.select.peel) #14, !srcloc !66
   call fastcc void @__pci_bus_assign_resources_one(ptr noundef readonly %0, ptr noundef %spec.select.peel, ptr noundef nonnull %2) #14, !srcloc !20
@@ -265,26 +265,24 @@ bb.e:                                             ; preds = %__pci_bus_assign_re
 
 bb.f:                                             ; preds = %bb.k, %.peel.next
   %.028 = phi i32 [ 1, %.peel.next ], [ %i.k, %bb.k ] ; 2 uses
-  %.0 = phi ptr [ %spec.select.peel, %.peel.next ], [ %spec.select, %bb.k ]
   %i.k = add nuw nsw i32 %.028, 1                 ; 3 uses
-  %i.l = icmp eq i32 %i.k, %.025
-  %spec.select = select i1 %i.l, ptr %1, ptr %.0  ; 8 uses
+  %i.l = icmp eq i32 %i.k, %.025                  ; 2 uses
+  %spec.select = select i1 %i.l, ptr %1, ptr null ; 3 uses
   call void @__pci_bus_size_bridges(ptr noundef %0, ptr noundef %spec.select) #14
   call fastcc void @pci_root_bus_distribute_available_resources(ptr noundef %0, ptr noundef %spec.select) #14, !srcloc !66
   call fastcc void @__pci_bus_assign_resources_one(ptr noundef readonly %0, ptr noundef %spec.select, ptr noundef nonnull %2) #14, !srcloc !20
-  %.not.i = icmp eq ptr %spec.select, null
-  br i1 %.not.i, label %__pci_bus_assign_resources.exit, label %bb.g
+  br i1 %i.l, label %bb.g, label %__pci_bus_assign_resources.exit
 
 bb.g:                                             ; preds = %bb.f
-  %i.m = load volatile ptr, ptr %spec.select, align 8
-  %.not11.i = icmp eq ptr %i.m, %spec.select
+  %i.m = load volatile ptr, ptr %1, align 8
+  %.not11.i = icmp eq ptr %i.m, %1
   br i1 %.not11.i, label %__pci_bus_assign_resources.exit, label %bb.h, !prof !21
 
 bb.h:                                             ; preds = %bb.g
   call void asm sideeffect "563: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 563b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 563) #16, !srcloc !22
   call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 1546, i32 2307, i64 16) #16, !srcloc !23
   call void asm sideeffect "564: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 564b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 564) #16, !srcloc !24
-  call fastcc void @pci_dev_res_free_list(ptr noundef nonnull %spec.select) #14, !srcloc !25
+  call fastcc void @pci_dev_res_free_list(ptr noundef nonnull %1) #14, !srcloc !25
   br label %__pci_bus_assign_resources.exit
 
 __pci_bus_assign_resources.exit:                  ; preds = %bb.f, %bb.g, %bb.h

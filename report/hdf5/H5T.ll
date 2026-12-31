@@ -204,7 +204,6 @@ bb.s:                                             ; preds = %.thread
   br i1 %i.br, label %.lr.ph, label %.thread171.thread
 
 .lr.ph:                                           ; preds = %bb.s, %bb.u
-  %.0.i416 = phi i1 [ %.1.i, %bb.u ], [ false, %bb.s ]
   %.022.i415 = phi i32 [ %.123.i, %bb.u ], [ %.pre498, %bb.s ] ; 2 uses
   %.024.i414 = phi i32 [ %.125.i, %bb.u ], [ 1, %bb.s ] ; 2 uses
   %i.bs = add nuw nsw i32 %.022.i415, %.024.i414
@@ -229,21 +228,20 @@ bb.t:                                             ; preds = %.lr.ph
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %.lr.ph
-  %.120.i = phi i32 [ %i.ch, %bb.t ], [ %i.ca, %.lr.ph ] ; 10 uses
+  %.120.i = phi i32 [ %i.ch, %bb.t ], [ %i.ca, %.lr.ph ] ; 4 uses
   %i.ci = icmp slt i32 %.120.i, 0
   %.not28.i.not = icmp eq i32 %.120.i, 0          ; 2 uses
   %i.cj = add nuw nsw i32 %i.bt, 1
   %i.ck = icmp slt i32 %.120.i, 1
   %.125.i = select i1 %i.ck, i32 %.024.i414, i32 %i.cj ; 2 uses
   %.123.i = select i1 %i.ci, i32 %i.bt, i32 %.022.i415 ; 2 uses
-  %.1.i = select i1 %.not28.i.not, i1 true, i1 %.0.i416 ; 2 uses
   %i.cl = icmp sge i32 %.125.i, %.123.i
   %.not534 = select i1 %.not28.i.not, i1 true, i1 %i.cl
   br i1 %.not534, label %H5T__path_table_search.exit, label %.lr.ph, !llvm.loop !1
 
 H5T__path_table_search.exit:                      ; preds = %bb.u
   %.pre499.pre = load i32, ptr @H5T_g.0, align 8, !tbaa !54 ; 7 uses
-  br i1 %.1.i, label %bb.v, label %.thread171.thread
+  br i1 %.not28.i.not, label %bb.v, label %.thread171.thread
 
 bb.v:                                             ; preds = %H5T__path_table_search.exit
   %i.cm = load ptr, ptr @H5T_g.2, align 8, !tbaa !53
@@ -280,7 +278,7 @@ bb.x:                                             ; preds = %bb.w
   br i1 %i.da, label %.thread192, label %.thread171.thread
 
 .thread171.thread:                                ; preds = %bb.s, %.thread, %H5T__path_table_search.exit, %bb.v, %.thread542, %.thread171, %.split
-  %.0131145161178187 = phi i32 [ %.120.i, %.split ], [ %.120.i, %bb.v ], [ 0, %.thread171 ], [ %.120.i, %.thread542 ], [ %.120.i, %H5T__path_table_search.exit ], [ 0, %.thread ], [ -1, %bb.s ] ; 2 uses
+  %.0131145161178187 = phi i32 [ 0, %.split ], [ 0, %bb.v ], [ 0, %.thread171 ], [ 0, %.thread542 ], [ %.120.i, %H5T__path_table_search.exit ], [ 0, %.thread ], [ -1, %bb.s ] ; 2 uses
   %.0128146159179185 = phi i32 [ %i.bt, %.split ], [ %i.bt, %bb.v ], [ 0, %.thread171 ], [ %i.bt, %.thread542 ], [ %i.bt, %H5T__path_table_search.exit ], [ 0, %.thread ], [ 1, %bb.s ] ; 2 uses
   %.086147157180183 = phi ptr [ %i.cp, %.split ], [ null, %bb.v ], [ null, %.thread171 ], [ %i.cp, %.thread542 ], [ null, %H5T__path_table_search.exit ], [ null, %.thread ], [ null, %bb.s ] ; 2 uses
   %i.db = phi i32 [ %.pre499.pre, %.split ], [ %.pre499.pre, %bb.v ], [ %.pre498.pre, %.thread171 ], [ %.pre499.pre, %.thread542 ], [ %.pre499.pre, %H5T__path_table_search.exit ], [ %.pre498, %.thread ], [ %.pre498, %bb.s ] ; 2 uses
@@ -683,7 +681,7 @@ H5T__path_find_init_new_path.exit.thread:         ; preds = %H5T__path_find_init
   %i.kr = phi i32 [ %.pre499.pre, %.thread542 ], [ %i.db, %H5T__path_find_init_new_path.exit ], [ %.pre498.pre, %.thread171 ], [ %.pre499.pre, %.split ], [ %i.db, %bb.ah ], [ %.pre499.pre, %bb.x ]
   %.086147157180182199 = phi ptr [ %i.cp, %.thread542 ], [ %.086147157180183, %H5T__path_find_init_new_path.exit ], [ %i.cw, %.thread171 ], [ %i.cp, %.split ], [ %.086147157180183, %bb.ah ], [ %i.cp, %bb.x ] ; 4 uses
   %.0128146159179184198 = phi i32 [ %i.bt, %.thread542 ], [ %.0128146159179185, %H5T__path_find_init_new_path.exit ], [ 0, %.thread171 ], [ %i.bt, %.split ], [ %.0128146159179185, %bb.ah ], [ %i.bt, %bb.x ] ; 2 uses
-  %.0131145161178186197 = phi i32 [ %.120.i, %.thread542 ], [ %.0131145161178187, %H5T__path_find_init_new_path.exit ], [ 0, %.thread171 ], [ %.120.i, %.split ], [ %.0131145161178187, %bb.ah ], [ %.120.i, %bb.x ] ; 2 uses
+  %.0131145161178186197 = phi i32 [ 0, %.thread542 ], [ %.0131145161178187, %H5T__path_find_init_new_path.exit ], [ 0, %.thread171 ], [ 0, %.split ], [ %.0131145161178187, %bb.ah ], [ 0, %bb.x ] ; 2 uses
   %i.ks = phi i1 [ false, %.thread542 ], [ true, %H5T__path_find_init_new_path.exit ], [ false, %.thread171 ], [ false, %.split ], [ true, %bb.ah ], [ false, %bb.x ] ; 3 uses
   %i.kt = getelementptr inbounds nuw i8, ptr %.084200, i64 56
   %i.ku = load ptr, ptr %i.kt, align 8, !tbaa !31
@@ -715,7 +713,6 @@ bb.cj:                                            ; preds = %bb.ci
   br i1 %i.lf, label %.lr.ph438, label %H5T__path_table_search.exit121.thread
 
 .lr.ph438:                                        ; preds = %.preheader, %bb.cl
-  %.0.i112437 = phi i1 [ %.1.i120, %bb.cl ], [ false, %.preheader ]
   %.022.i109436 = phi i32 [ %.123.i119, %bb.cl ], [ %i.ky, %.preheader ] ; 2 uses
   %.024.i108435 = phi i32 [ %.125.i118, %bb.cl ], [ 1, %.preheader ] ; 2 uses
   %i.lg = add nuw nsw i32 %.022.i109436, %.024.i108435
@@ -747,13 +744,12 @@ bb.cl:                                            ; preds = %bb.ck, %.lr.ph438
   %i.ly = icmp slt i32 %.120.i114, 1
   %.125.i118 = select i1 %i.ly, i32 %.024.i108435, i32 %i.lx ; 2 uses
   %.123.i119 = select i1 %i.lw, i32 %i.lh, i32 %.022.i109436 ; 2 uses
-  %.1.i120 = select i1 %.not28.i115.not, i1 true, i1 %.0.i112437 ; 2 uses
   %i.lz = icmp sge i32 %.125.i118, %.123.i119
   %.not536 = select i1 %.not28.i115.not, i1 true, i1 %i.lz
   br i1 %.not536, label %H5T__path_table_search.exit121, label %.lr.ph438, !llvm.loop !1
 
 H5T__path_table_search.exit121:                   ; preds = %bb.cl
-  br i1 %.1.i120, label %bb.cm, label %H5T__path_table_search.exit121.thread
+  br i1 %.not28.i115.not, label %bb.cm, label %H5T__path_table_search.exit121.thread
 
 bb.cm:                                            ; preds = %H5T__path_table_search.exit121
   %i.ma = load ptr, ptr @H5T_g.2, align 8, !tbaa !53
@@ -968,7 +964,6 @@ bb.e:                                             ; preds = %._crit_edge, %bb.c,
   br i1 %or.cond, label %.lr.ph, label %H5T_path_noop.exit, !prof !48
 
 .lr.ph:                                           ; preds = %bb.e, %bb.g
-  %.032 = phi i1 [ %.16, %bb.g ], [ false, %bb.e ]
   %.02231 = phi i32 [ %.123, %bb.g ], [ %i.t, %bb.e ] ; 2 uses
   %.02430 = phi i32 [ %.125, %bb.g ], [ 1, %bb.e ] ; 2 uses
   %i.v = add nuw nsw i32 %.02430, %.02231
@@ -1000,13 +995,12 @@ bb.g:                                             ; preds = %bb.f, %.lr.ph
   %i.an = icmp slt i32 %.120, 1
   %.125 = select i1 %i.an, i32 %.02430, i32 %i.am ; 2 uses
   %.123 = select i1 %i.al, i32 %i.w, i32 %.02231  ; 2 uses
-  %.16 = select i1 %.not28.not, i1 true, i1 %.032 ; 2 uses
   %i.ao = icmp sge i32 %.125, %.123
   %.not38 = select i1 %.not28.not, i1 true, i1 %i.ao
   br i1 %.not38, label %H5T__path_table_search.exit, label %.lr.ph, !llvm.loop !1
 
 H5T__path_table_search.exit:                      ; preds = %bb.g
-  br i1 %.16, label %bb.h, label %H5T_path_noop.exit
+  br i1 %.not28.not, label %bb.h, label %H5T_path_noop.exit
 
 bb.h:                                             ; preds = %H5T__path_table_search.exit
   %i.ap = load ptr, ptr @H5T_g.2, align 8, !tbaa !53

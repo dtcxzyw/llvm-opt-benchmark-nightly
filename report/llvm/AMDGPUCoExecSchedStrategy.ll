@@ -204,21 +204,19 @@ bb.k:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.j, %bb.k
   %.01525 = phi ptr [ %i.ad, %bb.k ], [ %i.y, %bb.j ] ; 2 uses
-  %.01624 = phi ptr [ %.117, %bb.k ], [ undef, %bb.j ]
   %i.ae = load ptr, ptr %.01525, align 8, !tbaa !39 ; 2 uses
   %i.af = icmp ne ptr %i.ae, %i.v                 ; 2 uses
-  %i.ag = icmp ne ptr %i.ae, %i.w                 ; 2 uses
-  %..016 = select i1 %i.ag, ptr %.01624, ptr %i.w
-  %.117 = select i1 %i.af, ptr %..016, ptr %i.v   ; 3 uses
+  %i.ag = icmp ne ptr %i.ae, %i.w
   %cond = and i1 %i.af, %i.ag
   br i1 %cond, label %bb.k, label %_ZNK4llvm16HardwareUnitInfo17getHigherPriorityEPNS_5SUnitES2_.exit
 
 _ZNK4llvm16HardwareUnitInfo17getHigherPriorityEPNS_5SUnitES2_.exit: ; preds = %.lr.ph
-  %.not = icmp eq ptr %.117, null
+  %.117.le = select i1 %i.af, ptr %i.w, ptr %i.v  ; 2 uses
+  %.not = icmp eq ptr %.117.le, null
   br i1 %.not, label %_ZNK4llvm16HardwareUnitInfo17getHigherPriorityEPNS_5SUnitES2_.exit.thread, label %bb.l
 
 bb.l:                                             ; preds = %_ZNK4llvm16HardwareUnitInfo17getHigherPriorityEPNS_5SUnitES2_.exit
-  %i.ah = icmp eq ptr %.117, %i.v
+  %i.ah = icmp eq ptr %.117.le, %i.v
   br i1 %i.ah, label %bb.m, label %bb.o
 
 bb.m:                                             ; preds = %bb.l

@@ -202,7 +202,7 @@ bb.eu:                                            ; preds = %bb.es
   br i1 %.not94, label %.critedge98, label %bb.ev
 
 bb.ev:                                            ; preds = %.thread104
-  %i.jg = load ptr, ptr %i.b, align 8, !tbaa !123
+  %i.jg = load ptr, ptr %i.b, align 8, !tbaa !123 ; 2 uses
   %i.jh = load ptr, ptr %i.ha, align 8, !tbaa !106 ; 2 uses
   %i.ji = getelementptr i8, ptr %i.jh, i64 16
   %.val17 = load i64, ptr %i.ji, align 8, !tbaa !125
@@ -215,42 +215,38 @@ bb.ew:                                            ; preds = %.lr.ph
   %i.jm = getelementptr i8, ptr %i.jl, i64 16
   %.val209 = load i64, ptr %i.jm, align 8, !tbaa !125
   %i.jn = icmp slt i64 %i.jk, %.val209
-  br i1 %i.jn, label %.lr.ph, label %.thread106, !llvm.loop !276
+  br i1 %i.jn, label %.lr.ph, label %bb.ex, !llvm.loop !276
 
 .lr.ph:                                           ; preds = %bb.ev, %bb.ew
   %i.jo = phi ptr [ %i.jl, %bb.ew ], [ %i.jh, %bb.ev ]
   %.01119 = phi i64 [ %i.jk, %bb.ew ], [ 0, %bb.ev ] ; 2 uses
-  %.01218 = phi i32 [ %.113, %bb.ew ], [ undef, %bb.ev ]
   %i.jp = getelementptr i8, ptr %i.jo, i64 24
   %i.jq = load ptr, ptr %i.jp, align 8, !tbaa !128
   %i.jr = getelementptr [8 x i8], ptr %i.jq, i64 %.01119
   %i.js = load ptr, ptr %i.jr, align 8, !tbaa !123
   %i.jt = call i32 @_PyST_GetScope(ptr noundef %i.js, ptr noundef %i.jg) ; 2 uses
   %i.ju = icmp sgt i32 %i.jt, -1                  ; 2 uses
-  %i.jv = icmp ne i32 %i.jt, 4                    ; 2 uses
-  %..012 = select i1 %i.jv, i32 %.01218, i32 1    ; 2 uses
-  %.113 = select i1 %i.ju, i32 %..012, i32 -1     ; 2 uses
+  %i.jv = icmp ne i32 %i.jt, 4
   %cond = and i1 %i.ju, %i.jv
   br i1 %cond, label %bb.ew, label %is_free_in_any_child.exit
 
 is_free_in_any_child.exit:                        ; preds = %.lr.ph
-  %6 = icmp slt i32 %.113, 0
-  br i1 %6, label %.loopexit, label %bb.ex
+  br i1 %i.ju, label %.critedge98, label %.loopexit
 
-bb.ex:                                            ; preds = %is_free_in_any_child.exit
-  %.not95 = icmp eq i32 %..012, 0
-  br i1 %.not95, label %.thread106, label %.critedge98
+bb.ex:                                            ; preds = %bb.ew
+  %.pre = load ptr, ptr %i.b, align 8, !tbaa !123
+  br label %.thread106
 
-.thread106:                                       ; preds = %bb.ew, %bb.ev, %bb.ex
-  %7 = load ptr, ptr %i.b, align 8, !tbaa !123
-  %i.jw = call i32 @PySet_Discard(ptr noundef nonnull %i.fy, ptr noundef %7) #7
+.thread106:                                       ; preds = %bb.ex, %bb.ev
+  %6 = phi ptr [ %.pre, %bb.ex ], [ %i.jg, %bb.ev ]
+  %i.jw = call i32 @PySet_Discard(ptr noundef nonnull %i.fy, ptr noundef %6) #7
   %i.jx = icmp slt i32 %i.jw, 0
   br i1 %i.jx, label %.loopexit, label %.critedge98
 
-.critedge98:                                      ; preds = %Py_DECREF.exit208, %bb.ex, %.thread106, %.thread104, %bb.eu, %bb.dv, %bb.dw
-  %.463 = phi i32 [ %.059119, %bb.dw ], [ %.059119, %bb.dv ], [ %.160, %bb.eu ], [ %.160, %.thread104 ], [ %.160, %.thread106 ], [ %.160, %bb.ex ], [ %.160, %Py_DECREF.exit208 ] ; 2 uses
-  %.458 = phi i32 [ %.054120, %bb.dw ], [ %.054120, %bb.dv ], [ %.155, %bb.eu ], [ %.155, %.thread104 ], [ %.155, %.thread106 ], [ %.155, %bb.ex ], [ %.155, %Py_DECREF.exit208 ] ; 2 uses
-  %.453 = phi i32 [ %.049121, %bb.dw ], [ %.049121, %bb.dv ], [ %.150, %bb.eu ], [ %.150, %.thread104 ], [ %.150, %.thread106 ], [ %.150, %bb.ex ], [ %.150, %Py_DECREF.exit208 ] ; 2 uses
+.critedge98:                                      ; preds = %Py_DECREF.exit208, %.thread106, %.thread104, %bb.eu, %is_free_in_any_child.exit, %bb.dv, %bb.dw
+  %.463 = phi i32 [ %.059119, %bb.dw ], [ %.059119, %bb.dv ], [ %.160, %is_free_in_any_child.exit ], [ %.160, %bb.eu ], [ %.160, %.thread104 ], [ %.160, %.thread106 ], [ %.160, %Py_DECREF.exit208 ] ; 2 uses
+  %.458 = phi i32 [ %.054120, %bb.dw ], [ %.054120, %bb.dv ], [ %.155, %is_free_in_any_child.exit ], [ %.155, %bb.eu ], [ %.155, %.thread104 ], [ %.155, %.thread106 ], [ %.155, %Py_DECREF.exit208 ] ; 2 uses
+  %.453 = phi i32 [ %.049121, %bb.dw ], [ %.049121, %bb.dv ], [ %.150, %is_free_in_any_child.exit ], [ %.150, %bb.eu ], [ %.150, %.thread104 ], [ %.150, %.thread106 ], [ %.150, %Py_DECREF.exit208 ] ; 2 uses
   %i.jy = load ptr, ptr %i.gx, align 8, !tbaa !104
   %i.jz = call i32 @PyDict_Next(ptr noundef %i.jy, ptr noundef nonnull %i.d, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #7
   %.not210 = icmp eq i32 %i.jz, 0
@@ -286,7 +282,7 @@ bb.fc:                                            ; preds = %bb.fb
   %i.kl = icmp slt i32 %i.kk, 0
   br i1 %i.kl, label %.loopexit, label %bb.ff
 
-.loopexit:                                        ; preds = %bb.fc, %bb.ey, %bb.fa, %bb.dv, %bb.dy, %Py_DECREF.exit208, %bb.ea, %bb.et, %bb.eg, %is_free_in_any_child.exit, %.thread106, %bb.eo, %Py_DECREF.exit101, %bb.ek
+.loopexit:                                        ; preds = %bb.fc, %bb.ey, %bb.fa, %bb.dv, %bb.dy, %Py_DECREF.exit208, %bb.ea, %bb.et, %bb.eg, %.thread106, %bb.eo, %Py_DECREF.exit101, %bb.ek, %is_free_in_any_child.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7

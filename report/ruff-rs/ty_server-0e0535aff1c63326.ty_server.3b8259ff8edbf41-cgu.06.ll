@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %.noexc
   call void @llvm.experimental.noalias.scope.decl(metadata !3139)
   call void @llvm.experimental.noalias.scope.decl(metadata !3140)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !3141
-  %i.ad = add nuw nsw i64 %1, 2                   ; 3 uses
+  %i.ad = add nuw nsw i64 %1, 2                   ; 2 uses
   %i.ae = add i64 %i.ad, %2
   %i.af = icmp ugt i64 %i.ae, 9
   %i.ag = icmp samesign ugt i64 %i.k, 8
@@ -216,9 +216,8 @@ _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1
   br label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.i.i
 
 _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.i.i: ; preds = %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i
-  %.sink.i.i12.i.i = phi i64 [ %i.ad, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %.sink.i.i.i.i, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ] ; 3 uses
-  %i.ai = phi i64 [ %i.ad, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %i.aq, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ]
-  %.sroa.0.011.i.i = phi i64 [ %.sink.i.i, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %.sink.i.i12.i.i, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ]
+  %i.ai = phi i64 [ %i.ad, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %i.aq, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ] ; 4 uses
+  %.sroa.0.011.i.i = phi i64 [ %.sink.i.i, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %i.ai, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ]
   %switch.idx.cast.i.i.i.i.i = trunc nuw nsw i64 %.sroa.0.011.i.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !3142
   store i8 %switch.idx.cast.i.i.i.i.i, ptr %i.b, align 1, !noalias !3143
@@ -254,11 +253,10 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wz
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !3141
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !3141
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !3141
-  %i.aq = add i64 %.sink.i.i12.i.i, 1             ; 3 uses
+  %i.aq = add nuw nsw i64 %i.ai, 1                ; 2 uses
   %i.ar = add i64 %i.aq, %2
-  %i.as = icmp ugt i64 %i.ar, 9                   ; 2 uses
-  %i.at = icmp ugt i64 %.sink.i.i12.i.i, 8
-  %.sink.i.i.i.i = select i1 %i.as, i64 9, i64 %i.aq
+  %i.as = icmp ugt i64 %i.ar, 9
+  %i.at = icmp ugt i64 %i.ai, 8
   %i.au = or i1 %i.at, %i.as
   br i1 %i.au, label %.loopexit, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s0_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.i.i
 
@@ -409,7 +407,7 @@ bb.f:                                             ; preds = %.noexc
   call void @llvm.experimental.noalias.scope.decl(metadata !3163)
   call void @llvm.experimental.noalias.scope.decl(metadata !3164)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !3165
-  %i.ad = add nuw nsw i64 %1, 2                   ; 3 uses
+  %i.ad = add nuw nsw i64 %1, 2                   ; 2 uses
   %i.ae = add i64 %i.ad, %2
   %i.af = icmp ugt i64 %i.ae, 9
   %i.ag = icmp samesign ugt i64 %i.k, 8
@@ -421,9 +419,8 @@ _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1
   br label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.i.i
 
 _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.i.i: ; preds = %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i
-  %.sink.i.i12.i.i = phi i64 [ %i.ad, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %.sink.i.i.i.i, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ] ; 3 uses
-  %i.ai = phi i64 [ %i.ad, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %i.aq, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ]
-  %.sroa.0.011.i.i = phi i64 [ %.sink.i.i, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %.sink.i.i12.i.i, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ]
+  %i.ai = phi i64 [ %i.ad, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %i.aq, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ] ; 4 uses
+  %.sroa.0.011.i.i = phi i64 [ %.sink.i.i, %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.lr.ph.i.i ], [ %i.ai, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wzngcv_9ty_server.exit.i.i ]
   %switch.idx.cast.i.i.i.i.i = trunc nuw nsw i64 %.sroa.0.011.i.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !3166
   store i8 %switch.idx.cast.i.i.i.i.i, ptr %i.b, align 1, !noalias !3167
@@ -459,11 +456,10 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtB6_6string6StringE7reserveCsjNt1Wz
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !3165
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !3165
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !3165
-  %i.aq = add i64 %.sink.i.i12.i.i, 1             ; 3 uses
+  %i.aq = add nuw nsw i64 %i.ai, 1                ; 2 uses
   %i.ar = add i64 %i.aq, %2
-  %i.as = icmp ugt i64 %i.ar, 9                   ; 2 uses
-  %i.at = icmp ugt i64 %.sink.i.i12.i.i, 8
-  %.sink.i.i.i.i = select i1 %i.as, i64 9, i64 %i.aq
+  %i.as = icmp ugt i64 %i.ar, 9
+  %i.at = icmp ugt i64 %i.ai, 8
   %i.au = or i1 %i.at, %i.as
   br i1 %i.au, label %.loopexit, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version26SupportedPythonVersionIterNCNCNvNtNtCsjNt1Wzngcv_9ty_server7session7options29resolve_editor_python_version0s_0ENtNtNtB9_6traits8iterator8Iterator4nextB2t_.exit.i.i
 

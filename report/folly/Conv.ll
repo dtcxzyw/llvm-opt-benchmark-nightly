@@ -205,24 +205,21 @@ bb.z:                                             ; preds = %_ZN10fast_float6big
 
 bb.aa:                                            ; preds = %.lr.ph, %.preheader.i
   %.014.i111 = phi i64 [ %i.dm, %.lr.ph ], [ %i.dn, %.preheader.i ]
-  %.015.i110 = phi i32 [ undef, %.lr.ph ], [ %.116.i, %.preheader.i ]
   %i.dn = add nsw i64 %.014.i111, -1              ; 4 uses
   %i.do = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.dn
-  %i.dp = load i64, ptr %i.do, align 8, !tbaa !78 ; 3 uses
+  %i.dp = load i64, ptr %i.do, align 8, !tbaa !78 ; 2 uses
   %i.dq = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.dn
-  %i.dr = load i64, ptr %i.dq, align 8, !tbaa !78 ; 3 uses
-  %.not21.i = icmp ugt i64 %i.dp, %i.dr
-  %.not22.i = icmp ult i64 %i.dp, %i.dr
-  %..015.i = select i1 %.not22.i, i32 -1, i32 %.015.i110
-  %.116.i = select i1 %.not21.i, i32 1, i32 %..015.i ; 2 uses
+  %i.dr = load i64, ptr %i.dq, align 8, !tbaa !78 ; 2 uses
   %cond.i = icmp eq i64 %i.dp, %i.dr
   br i1 %cond.i, label %.preheader.i, label %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge, !llvm.loop !18
 
 ._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge: ; preds = %bb.aa
-  br label %_ZNK10fast_float6bigint7compareERKS0_.exit, !llvm.loop !18
+  %.not21.le.i = icmp ugt i64 %i.dp, %i.dr
+  %.116.le.i = select i1 %.not21.le.i, i32 1, i32 -1
+  br label %_ZNK10fast_float6bigint7compareERKS0_.exit
 
-_ZNK10fast_float6bigint7compareERKS0_.exit:       ; preds = %.preheader.i, %.preheader.preheader.i, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge, %_ZN10fast_float6bigint4pow2Ej.exit, %bb.z
-  %.3.i = phi i32 [ -1, %bb.z ], [ 1, %_ZN10fast_float6bigint4pow2Ej.exit ], [ 0, %.preheader.preheader.i ], [ %.116.i, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge ], [ 0, %.preheader.i ] ; 4 uses
+_ZNK10fast_float6bigint7compareERKS0_.exit:       ; preds = %.preheader.i, %.preheader.preheader.i, %_ZN10fast_float6bigint4pow2Ej.exit, %bb.z, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge
+  %.3.i = phi i32 [ -1, %bb.z ], [ 1, %_ZN10fast_float6bigint4pow2Ej.exit ], [ %.116.le.i, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge ], [ 0, %.preheader.preheader.i ], [ 0, %.preheader.i ] ; 4 uses
   br i1 %.not.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZNK10fast_float6bigint7compareERKS0_.exit
@@ -625,24 +622,21 @@ bb.z:                                             ; preds = %_ZN10fast_float6big
 
 bb.aa:                                            ; preds = %.lr.ph97, %.preheader
   %.01496 = phi i64 [ %i.dn, %.lr.ph97 ], [ %i.do, %.preheader ]
-  %.01595 = phi i32 [ undef, %.lr.ph97 ], [ %.116, %.preheader ]
   %i.do = add nsw i64 %.01496, -1                 ; 4 uses
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.do
-  %i.dq = load i64, ptr %i.dp, align 8, !tbaa !78 ; 3 uses
+  %i.dq = load i64, ptr %i.dp, align 8, !tbaa !78 ; 2 uses
   %i.dr = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.do
-  %i.ds = load i64, ptr %i.dr, align 8, !tbaa !78 ; 3 uses
-  %.not21 = icmp ugt i64 %i.dq, %i.ds
-  %.not22 = icmp ult i64 %i.dq, %i.ds
-  %..015 = select i1 %.not22, i32 -1, i32 %.01595
-  %.116 = select i1 %.not21, i32 1, i32 %..015    ; 2 uses
+  %i.ds = load i64, ptr %i.dr, align 8, !tbaa !78 ; 2 uses
   %cond = icmp eq i64 %i.dq, %i.ds
   br i1 %cond, label %.preheader, label %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge, !llvm.loop !18
 
 ._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge: ; preds = %bb.aa
-  br label %_ZNK10fast_float6bigint7compareERKS0_.exit, !llvm.loop !18
+  %.not21.le = icmp ugt i64 %i.dq, %i.ds
+  %.116.le = select i1 %.not21.le, i32 1, i32 -1
+  br label %_ZNK10fast_float6bigint7compareERKS0_.exit
 
-_ZNK10fast_float6bigint7compareERKS0_.exit:       ; preds = %.preheader, %.preheader.preheader, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge, %_ZN10fast_float6bigint4pow2Ej.exit, %bb.z
-  %.3 = phi i32 [ -1, %bb.z ], [ 1, %_ZN10fast_float6bigint4pow2Ej.exit ], [ 0, %.preheader.preheader ], [ %.116, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge ], [ 0, %.preheader ] ; 4 uses
+_ZNK10fast_float6bigint7compareERKS0_.exit:       ; preds = %.preheader, %.preheader.preheader, %_ZN10fast_float6bigint4pow2Ej.exit, %bb.z, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge
+  %.3 = phi i32 [ -1, %bb.z ], [ 1, %_ZN10fast_float6bigint4pow2Ej.exit ], [ %.116.le, %._ZNK10fast_float6bigint7compareERKS0_.exit.loopexit_crit_edge ], [ 0, %.preheader.preheader ], [ 0, %.preheader ] ; 4 uses
   br i1 %.not.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZNK10fast_float6bigint7compareERKS0_.exit

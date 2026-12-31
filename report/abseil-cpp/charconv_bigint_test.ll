@@ -205,7 +205,6 @@ bb.dx:                                            ; preds = %_ZNK4absl12lts_2026
 
 bb.dy:                                            ; preds = %.lr.ph, %bb.dx
   %i.ny = phi i32 [ %.sroa.speculated.i.i, %.lr.ph ], [ %i.nw, %bb.dx ] ; 2 uses
-  %.017.i.i747 = phi i32 [ undef, %.lr.ph ], [ %.118.i.i, %bb.dx ]
   %indvars.iv.i.i746 = phi i64 [ %i.nv, %.lr.ph ], [ %i.nz, %bb.dx ] ; 3 uses
   %i.nz = add nsw i64 %indvars.iv.i.i746, -1      ; 2 uses
   %.not.i.not.i.i = icmp slt i32 %i.ns, %i.ny
@@ -217,7 +216,7 @@ bb.dz:                                            ; preds = %bb.dy
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i.i
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i.i: ; preds = %bb.dz, %bb.dy
-  %.0.i.i.i351 = phi i32 [ %i.ob, %bb.dz ], [ 0, %bb.dy ] ; 3 uses
+  %.0.i.i.i351 = phi i32 [ %i.ob, %bb.dz ], [ 0, %bb.dy ] ; 2 uses
   %.not.not.i.i = icmp slt i32 %i.nt, %i.ny
   br i1 %.not.not.i.i, label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i.i, label %bb.ea
 
@@ -227,17 +226,13 @@ bb.ea:                                            ; preds = %_ZNK4absl12lts_2026
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i.i
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i.i: ; preds = %bb.ea, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i.i
-  %.0.i.i352 = phi i32 [ %i.od, %bb.ea ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i.i ] ; 3 uses
-  %.not.i.i353 = icmp ult i32 %.0.i.i.i351, %.0.i.i352
-  %.not26.i.i = icmp ugt i32 %.0.i.i.i351, %.0.i.i352
-  %..017.i.i = select i1 %.not26.i.i, i32 1, i32 %.017.i.i747
-  %.118.i.i = select i1 %.not.i.i353, i32 -1, i32 %..017.i.i ; 2 uses
+  %.0.i.i352 = phi i32 [ %i.od, %bb.ea ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i.i ] ; 2 uses
   %cond1.i.i = icmp eq i32 %.0.i.i.i351, %.0.i.i352
   br i1 %cond1.i.i, label %bb.dx, label %_ZN4absl12lts_2026052616strings_internalgtILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.i, !llvm.loop !100
 
 _ZN4absl12lts_2026052616strings_internalgtILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.i: ; preds = %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i.i
-  %61 = icmp eq i32 %.118.i.i, -1
-  br i1 %61, label %bb.eb, label %_ZN4absl12lts_2026052616strings_internalgtILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.thread.i
+  %.not.le.i.i = icmp ult i32 %.0.i.i.i351, %.0.i.i352
+  br i1 %.not.le.i.i, label %bb.eb, label %_ZN4absl12lts_2026052616strings_internalgtILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.thread.i
 
 bb.eb:                                            ; preds = %_ZN4absl12lts_2026052616strings_internalgtILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.i
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %38)
@@ -466,7 +461,6 @@ bb.ev:                                            ; preds = %_ZNK4absl12lts_2026
 
 bb.ew:                                            ; preds = %.lr.ph750, %bb.ev
   %i.qo = phi i32 [ %.sroa.speculated.i385, %.lr.ph750 ], [ %i.qm, %bb.ev ] ; 2 uses
-  %.017.i749 = phi i32 [ undef, %.lr.ph750 ], [ %.118.i, %bb.ev ]
   %indvars.iv.i386748 = phi i64 [ %i.ql, %.lr.ph750 ], [ %i.qp, %bb.ev ] ; 3 uses
   %i.qp = add nsw i64 %indvars.iv.i386748, -1     ; 2 uses
   %.not.i.not.i = icmp slt i32 %i.qi, %i.qo
@@ -478,7 +472,7 @@ bb.ex:                                            ; preds = %bb.ew
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i387
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i387: ; preds = %bb.ex, %bb.ew
-  %.0.i.i388 = phi i32 [ %i.qr, %bb.ex ], [ 0, %bb.ew ] ; 3 uses
+  %.0.i.i388 = phi i32 [ %i.qr, %bb.ex ], [ 0, %bb.ew ] ; 2 uses
   %.not.not.i389 = icmp slt i32 %i.qj, %i.qo
   br i1 %.not.not.i389, label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i, label %bb.ey
 
@@ -488,17 +482,13 @@ bb.ey:                                            ; preds = %_ZNK4absl12lts_2026
   br label %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i
 
 _ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i: ; preds = %bb.ey, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i387
-  %.0.i390 = phi i32 [ %i.qt, %bb.ey ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i387 ] ; 3 uses
-  %.not.i391 = icmp ult i32 %.0.i.i388, %.0.i390
-  %.not26.i = icmp ugt i32 %.0.i.i388, %.0.i390
-  %..017.i = select i1 %.not26.i, i32 1, i32 %.017.i749
-  %.118.i = select i1 %.not.i391, i32 -1, i32 %..017.i ; 2 uses
+  %.0.i390 = phi i32 [ %i.qt, %bb.ey ], [ 0, %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit.i387 ] ; 2 uses
   %cond1.i = icmp eq i32 %.0.i.i388, %.0.i390
   br i1 %cond1.i, label %bb.ev, label %_ZN4absl12lts_2026052616strings_internalltILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.i, !llvm.loop !100
 
 _ZN4absl12lts_2026052616strings_internalltILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.i: ; preds = %_ZNK4absl12lts_2026052616strings_internal11BigUnsignedILi84EE7GetWordEi.exit22.i
-  %62 = icmp eq i32 %.118.i, -1
-  br i1 %62, label %bb.ez, label %_ZN4absl12lts_2026052616strings_internalltILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.thread.i
+  %.not.le.i = icmp ult i32 %.0.i.i388, %.0.i390
+  br i1 %.not.le.i, label %bb.ez, label %_ZN4absl12lts_2026052616strings_internalltILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.thread.i
 
 bb.ez:                                            ; preds = %_ZN4absl12lts_2026052616strings_internalltILi84ELi84EEEbRKNS1_11BigUnsignedIXT_EEERKNS3_IXT0_EEE.exit.i
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %42)

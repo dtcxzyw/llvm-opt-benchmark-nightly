@@ -204,7 +204,6 @@ _ZN4llvm13LazyCallGraph12EdgeSequence5beginEv.exit: ; preds = %_ZNK4llvm13LazyCa
   br i1 %.not42.us, label %._crit_edge.thread, label %._crit_edge
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %_ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit
-  %.194 = phi i1 [ %..1, %_ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit ], [ %.099, %.lr.ph ]
   %.sroa.076.093 = phi ptr [ %.sroa.076.2, %_ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit ], [ %.sroa.0.1.i, %.lr.ph ] ; 2 uses
   %.0.copyload.i.i = load i64, ptr %.sroa.076.093, align 8
   %i.do = and i64 %.0.copyload.i.i, -8            ; 2 uses
@@ -255,8 +254,7 @@ bb.o:                                             ; preds = %_ZNK4llvm13LazyCall
 
 _ZNK4llvm13LazyCallGraph12lookupRefSCCERNS0_4NodeE.exit48: ; preds = %bb.n, %bb.o, %_ZNK4llvm13LazyCallGraph9lookupSCCERNS0_4NodeE.exit, %.lr.ph.split
   %i.es = phi ptr [ %i.er, %bb.o ], [ null, %_ZNK4llvm13LazyCallGraph9lookupSCCERNS0_4NodeE.exit ], [ null, %.lr.ph.split ], [ null, %bb.n ]
-  %.not42 = icmp eq ptr %i.es, %i.bk              ; 2 uses
-  %..1 = select i1 %.not42, i1 true, i1 %.194     ; 2 uses
+  %.not42 = icmp eq ptr %i.es, %i.bk
   br i1 %.not42, label %._crit_edge, label %bb.p
 
 bb.p:                                             ; preds = %_ZNK4llvm13LazyCallGraph12lookupRefSCCERNS0_4NodeE.exit48
@@ -288,7 +286,7 @@ _ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit: ; preds = %.split.i, %_
   br i1 %.not85, label %._crit_edge, label %.lr.ph.split
 
 ._crit_edge:                                      ; preds = %_ZNK4llvm13LazyCallGraph12lookupRefSCCERNS0_4NodeE.exit48, %_ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit, %.lr.ph.split.us, %_ZN4llvm13LazyCallGraph12EdgeSequence5beginEv.exit
-  %.3 = phi i1 [ %.099, %.lr.ph.split.us ], [ %.099, %_ZN4llvm13LazyCallGraph12EdgeSequence5beginEv.exit ], [ %..1, %_ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit ], [ true, %_ZNK4llvm13LazyCallGraph12lookupRefSCCERNS0_4NodeE.exit48 ] ; 2 uses
+  %.3 = phi i1 [ %.099, %.lr.ph.split.us ], [ %.099, %_ZN4llvm13LazyCallGraph12EdgeSequence5beginEv.exit ], [ true, %_ZNK4llvm13LazyCallGraph12lookupRefSCCERNS0_4NodeE.exit48 ], [ %.099, %_ZN4llvm13LazyCallGraph12EdgeSequence8iteratorppEv.exit ] ; 2 uses
   %i.ey = getelementptr inbounds nuw i8, ptr %.03798, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.ey, %i.bl
   br i1 %.not, label %._crit_edge101, label %.backedge.backedge
