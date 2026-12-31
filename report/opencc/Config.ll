@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.c
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E29EndMissingDependentPropertiesERKNS2_IS4_S6_EE(ptr noundef nonnull align 8 dereferenceable(220) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.rapidjson::GenericValue.12", align 8 ; 7 uses
+  %2 = alloca %"class.rapidjson::GenericValue.12", align 16 ; 6 uses
   %3 = alloca %"class.rapidjson::GenericValue.12", align 8 ; 8 uses
   %i.a = alloca [21 x i8], align 16               ; 6 uses
   %4 = alloca %"struct.rapidjson::GenericPointer<rapidjson::GenericValue<rapidjson::UTF8<>>>::Token", align 8 ; 6 uses
@@ -376,9 +376,7 @@ _ZN9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericVal
   store ptr %i.bs, ptr %i.bm, align 8, !tbaa !60
   store i32 %i.bh, ptr %3, align 8, !tbaa !60
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #33
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 141300438308749312, ptr %15, align 8
-  store i64 15, ptr %2, align 8, !tbaa !60
+  store <2 x i64> <i64 15, i64 141300438308749312>, ptr %2, align 16
   %i.bt = getelementptr inbounds nuw i8, ptr %2, i64 14
   %i.bu = load i32, ptr %6, align 8, !tbaa !392   ; 3 uses
   %i.bv = load i32, ptr %i.y, align 4, !tbaa !393 ; 5 uses
@@ -428,7 +426,7 @@ bb.l:                                             ; preds = %_ZN9rapidjson22Gene
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ct, ptr noundef nonnull align 8 dereferenceable(16) %3, i64 16, i1 false), !tbaa.struct !372
   store i16 0, ptr %i.bl, align 2, !tbaa !60
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cu, ptr noundef nonnull align 8 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !372
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cu, ptr noundef nonnull align 16 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !372
   store i16 0, ptr %i.bt, align 2, !tbaa !60
   %i.cv = load i32, ptr %6, align 8, !tbaa !392
   %i.cw = add i32 %i.cv, 1

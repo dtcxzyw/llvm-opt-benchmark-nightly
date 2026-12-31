@@ -202,24 +202,22 @@ bb.af:                                            ; preds = %bb.ae
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -9223372036854775808, ptr %2, align 8, !tbaa !59
   %i.dm = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 -9223372036854775808, ptr %i.dm, align 8, !tbaa !60
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.dm, align 8, !tbaa !59
   %i.dn = load i32, ptr %i.az, align 8, !tbaa !55
   %i.do = sext i32 %i.dn to i64
   %i.dp = getelementptr inbounds nuw i8, ptr %1, i64 64
-  store i64 %i.do, ptr %i.dp, align 8, !tbaa !61
+  store i64 %i.do, ptr %i.dp, align 8, !tbaa !60
   %i.dq = trunc i64 %i.df to i32
   br label %decode_fctl_chunk.exit.thread
 
 bb.ah:                                            ; preds = %bb.d
   %i.dr = getelementptr inbounds nuw i8, ptr %i.c, i64 36 ; 2 uses
-  %i.ds = load i32, ptr %i.dr, align 4, !tbaa !62
+  %i.ds = load i32, ptr %i.dr, align 4, !tbaa !61
   %i.dt = add i32 %i.ds, 1                        ; 2 uses
-  store i32 %i.dt, ptr %i.dr, align 4, !tbaa !62
+  store i32 %i.dt, ptr %i.dr, align 4, !tbaa !61
   %i.du = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  %i.dv = load i32, ptr %i.du, align 8, !tbaa !63
+  %i.dv = load i32, ptr %i.du, align 8, !tbaa !62
   %.not85 = icmp eq i32 %i.dv, 0
   br i1 %.not85, label %bb.ai, label %bb.aj
 
@@ -393,9 +391,8 @@ attributes #8 = { nounwind willreturn memory(none) }
 !56 = !{!39, !6, i64 20}
 !57 = !{!"llvm.loop.mustprogress"}
 !58 = !{!32, !6, i64 40}
-!59 = !{!32, !20, i64 16}
-!60 = !{!32, !20, i64 8}
-!61 = !{!32, !20, i64 64}
-!62 = !{!39, !6, i64 36}
-!63 = !{!39, !6, i64 24}
+!59 = !{!20, !20, i64 0}
+!60 = !{!32, !20, i64 64}
+!61 = !{!39, !6, i64 36}
+!62 = !{!39, !6, i64 24}
 end_hunk_0

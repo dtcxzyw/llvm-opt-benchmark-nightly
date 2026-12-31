@@ -22,19 +22,13 @@ bb.a:
   store i16 0, ptr %i.c, align 2, !tbaa !21
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i32 0, ptr %i.d, align 4, !tbaa !22
-  store i64 0, ptr %i.a, align 8, !tbaa !23
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 9223372036854775807, ptr %1, align 8, !tbaa !24
+  store <2 x i64> <i64 0, i64 9223372036854775807>, ptr %i.a, align 8, !tbaa !23
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 -9223372036854775808, ptr %i.e, align 8, !tbaa !25
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 9223372036854775807, ptr %2, align 8, !tbaa !26
+  store <2 x i64> <i64 -9223372036854775808, i64 9223372036854775807>, ptr %i.e, align 8, !tbaa !23
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 -9223372036854775808, ptr %i.f, align 8, !tbaa !27
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i32 1, ptr %i.g, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store i64 0, ptr %3, align 8, !tbaa !29
+  store i32 1, ptr %i.g, align 8, !tbaa !24
+  store <2 x i64> <i64 -9223372036854775808, i64 0>, ptr %i.f, align 8, !tbaa !23
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 76
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(124) %i.h, i8 0, i64 124, i1 false)
   ret void
@@ -45,7 +39,7 @@ define internal void @opal_datatype_destruct(ptr nofree noundef captures(none) i
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 184
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !30   ; 3 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !25   ; 3 uses
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.e, label %bb.b
 
@@ -60,7 +54,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !31
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !26
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.a
@@ -79,12 +73,12 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 144
   tail call void @free(ptr noundef nonnull %i.i) #9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !31
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !26
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %bb.e
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 2 uses
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !32   ; 2 uses
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !27   ; 2 uses
   %.not22 = icmp eq ptr %i.l, null
   br i1 %.not22, label %bb.k, label %bb.i
 
@@ -96,22 +90,22 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i
   tail call void @free(ptr noundef nonnull %i.l) #9
-  store ptr null, ptr %i.k, align 8, !tbaa !32
+  store ptr null, ptr %i.k, align 8, !tbaa !27
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i8 0, ptr %i.n, align 8, !tbaa !31
+  store i8 0, ptr %i.n, align 8, !tbaa !26
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
 define noundef ptr @opal_datatype_create(i32 noundef %0) local_unnamed_addr #2 {
 bb.a:
-  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @opal_datatype_t_class, i64 56), align 8, !tbaa !38
+  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @opal_datatype_t_class, i64 56), align 8, !tbaa !33
   %i.b = tail call noalias ptr @malloc(i64 noundef %i.a) #10 ; 9 uses
-  %i.c = load i32, ptr @opal_class_init_epoch, align 4, !tbaa !39
-  %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @opal_datatype_t_class, i64 32), align 8, !tbaa !40
+  %i.c = load i32, ptr @opal_class_init_epoch, align 4, !tbaa !34
+  %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @opal_datatype_t_class, i64 32), align 8, !tbaa !35
   %.not = icmp eq i32 %i.c, %i.d
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -124,22 +118,22 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %.not9, label %opal_obj_new.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  store ptr @opal_datatype_t_class, ptr %i.b, align 8, !tbaa !41
+  store ptr @opal_datatype_t_class, ptr %i.b, align 8, !tbaa !36
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store volatile i32 1, ptr %i.e, align 8, !tbaa !42
-  %i.f = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_datatype_t_class, i64 40), align 8, !tbaa !43 ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !44   ; 2 uses
+  store volatile i32 1, ptr %i.e, align 8, !tbaa !37
+  %i.f = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_datatype_t_class, i64 40), align 8, !tbaa !38 ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !39   ; 2 uses
   %.not6 = icmp eq ptr %i.g, null
   br i1 %.not6, label %opal_obj_new.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.d, %.lr.ph
   %i.h = phi ptr [ %i.j, %.lr.ph ], [ %i.g, %bb.d ]
   %.07 = phi ptr [ %i.i, %.lr.ph ], [ %i.f, %bb.d ]
-  tail call void %i.h(ptr noundef nonnull %i.b) #9, !inline_history !33
+  tail call void %i.h(ptr noundef nonnull %i.b) #9, !inline_history !28
   %i.i = getelementptr inbounds nuw i8, ptr %.07, i64 8 ; 2 uses
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !44   ; 2 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !39   ; 2 uses
   %.not10 = icmp eq ptr %i.j, null
-  br i1 %.not10, label %opal_obj_new.exit, label %.lr.ph, !llvm.loop !34
+  br i1 %.not10, label %opal_obj_new.exit, label %.lr.ph, !llvm.loop !29
 
 opal_obj_new.exit:                                ; preds = %.lr.ph, %bb.c, %bb.d
   %i.k = icmp eq i32 %0, -1
@@ -231,27 +225,22 @@ attributes #11 = { nounwind allocsize(0,1) }
 !20 = !{!16, !12, i64 152}
 !21 = !{!16, !11, i64 18}
 !22 = !{!16, !5, i64 20}
-!23 = !{!16, !12, i64 24}
-!24 = !{!16, !12, i64 32}
-!25 = !{!16, !12, i64 40}
-!26 = !{!16, !12, i64 48}
-!27 = !{!16, !12, i64 56}
-!28 = !{!16, !5, i64 72}
-!29 = !{!16, !12, i64 64}
-!30 = !{!16, !13, i64 184}
-!31 = !{!4, !4, i64 0}
-!32 = !{!16, !15, i64 192}
-!33 = distinct !{null, null}
-!34 = distinct !{!34, !45}
-!35 = !{!"p1 omnipotent char", !8, i64 0}
-!36 = !{!"any p2 pointer", !8, i64 0}
-!37 = !{!"opal_class_t", !35, i64 0, !9, i64 8, !8, i64 16, !8, i64 24, !5, i64 32, !5, i64 36, !36, i64 40, !36, i64 48, !12, i64 56}
-!38 = !{!37, !12, i64 56}
-!39 = !{!5, !5, i64 0}
-!40 = !{!37, !5, i64 32}
-!41 = !{!10, !9, i64 0}
-!42 = !{!10, !5, i64 8}
-!43 = !{!37, !36, i64 40}
-!44 = !{!8, !8, i64 0}
-!45 = !{!"llvm.loop.mustprogress"}
+!23 = !{!12, !12, i64 0}
+!24 = !{!16, !5, i64 72}
+!25 = !{!16, !13, i64 184}
+!26 = !{!4, !4, i64 0}
+!27 = !{!16, !15, i64 192}
+!28 = distinct !{null, null}
+!29 = distinct !{!29, !40}
+!30 = !{!"p1 omnipotent char", !8, i64 0}
+!31 = !{!"any p2 pointer", !8, i64 0}
+!32 = !{!"opal_class_t", !30, i64 0, !9, i64 8, !8, i64 16, !8, i64 24, !5, i64 32, !5, i64 36, !31, i64 40, !31, i64 48, !12, i64 56}
+!33 = !{!32, !12, i64 56}
+!34 = !{!5, !5, i64 0}
+!35 = !{!32, !5, i64 32}
+!36 = !{!10, !9, i64 0}
+!37 = !{!10, !5, i64 8}
+!38 = !{!32, !31, i64 40}
+!39 = !{!8, !8, i64 0}
+!40 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

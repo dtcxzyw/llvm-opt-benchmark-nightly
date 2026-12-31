@@ -204,7 +204,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define hidden void @b3CreateNameCache(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3NameCache) align 8 captures(none) initializes((0, 16)) %0) local_unnamed_addr #0 !func_sanitize !51 {
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
-  %i.a = tail call ptr @b3Alloc(i64 noundef 32) #11 ; 7 uses
+  %i.a = tail call ptr @b3Alloc(i64 noundef 32) #11 ; 6 uses
   %i.b = icmp ne ptr %i.a, null, !nosanitize !10
   %i.c = ptrtoint ptr %i.a to i64, !nosanitize !10 ; 2 uses
   %i.d = and i64 %i.c, 7, !nosanitize !10
@@ -217,15 +217,13 @@ bb.b:                                             ; preds = %bb.a
   unreachable, !nosanitize !10
 
 b3NameMap_init.exit:                              ; preds = %bb.a
-  store i64 0, ptr %i.a, align 8, !tbaa !19
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 0, ptr %1, align 8, !tbaa !20
+  store <2 x i64> zeroinitializer, ptr %i.a, align 8, !tbaa !16
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store ptr null, ptr %i.g, align 8, !tbaa !21
+  store ptr null, ptr %i.g, align 8, !tbaa !20
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store ptr @vt_empty_placeholder_metadatum, ptr %i.h, align 8, !tbaa !22
+  store ptr @vt_empty_placeholder_metadatum, ptr %i.h, align 8, !tbaa !21
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.a, ptr %i.i, align 8, !tbaa !26
+  store ptr %i.a, ptr %i.i, align 8, !tbaa !25
   ret void
 }
 
@@ -250,7 +248,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !27   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !26   ; 2 uses
   %i.h = icmp sgt i32 %i.g, 0
   br i1 %i.h, label %.lr.ph.preheader, label %._crit_edge
 
@@ -260,7 +258,7 @@ bb.c:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.i
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.i ] ; 3 uses
-  %i.i = load ptr, ptr %0, align 8, !tbaa !28     ; 3 uses
+  %i.i = load ptr, ptr %0, align 8, !tbaa !27     ; 3 uses
   %i.j = getelementptr inbounds nuw [16 x i8], ptr %i.i, i64 %indvars.iv ; 3 uses
   %i.k = shl nuw nsw i64 %indvars.iv, 4
   %i.l = ptrtoint ptr %i.i to i64, !nosanitize !10 ; 3 uses
@@ -301,7 +299,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g
   %i.ab = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !31
+  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !30
   %i.ad = extractvalue { i32, i1 } %i.y, 0, !nosanitize !10
   %i.ae = sext i32 %i.ad to i64
   tail call void @b3Free(ptr noundef %i.ac, i64 noundef %i.ae) #11
@@ -311,14 +309,14 @@ bb.i:                                             ; preds = %bb.g
 
 ._crit_edge:                                      ; preds = %bb.i, %bb.c
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.ag = load ptr, ptr %0, align 8, !tbaa !28
-  %i.ah = load i32, ptr %i.af, align 4, !tbaa !32
+  %i.ag = load ptr, ptr %0, align 8, !tbaa !27
+  %i.ah = load i32, ptr %i.af, align 4, !tbaa !31
   %i.ai = sext i32 %i.ah to i64
   %i.aj = shl nsw i64 %i.ai, 4
   tail call void @b3Free(ptr noundef %i.ag, i64 noundef %i.aj) #11
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !12
-  %i.al = load ptr, ptr %i.ak, align 8, !tbaa !26 ; 7 uses
+  %i.al = load ptr, ptr %i.ak, align 8, !tbaa !25 ; 7 uses
   %i.am = icmp ne ptr %i.al, null, !nosanitize !10
   %i.an = ptrtoint ptr %i.al to i64, !nosanitize !10 ; 2 uses
   %i.ao = and i64 %i.an, 7, !nosanitize !10
@@ -332,20 +330,20 @@ bb.j:                                             ; preds = %._crit_edge
 
 bb.k:                                             ; preds = %._crit_edge
   %i.ar = getelementptr inbounds nuw i8, ptr %i.al, i64 8
-  %i.as = load i64, ptr %i.ar, align 8, !tbaa !20 ; 2 uses
+  %i.as = load i64, ptr %i.ar, align 8, !tbaa !32 ; 2 uses
   %.not = icmp eq i64 %i.as, 0
   br i1 %.not, label %b3NameMap_cleanup.exit, label %b3NameMap_init.exit
 
 b3NameMap_init.exit:                              ; preds = %bb.k
   %i.at = getelementptr inbounds nuw i8, ptr %i.al, i64 16
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !21
+  %i.au = load ptr, ptr %i.at, align 8, !tbaa !20
   %i.av = mul i64 %i.as, 10
   %i.aw = add i64 %i.av, 18
   tail call void @b3Free(ptr noundef %i.au, i64 noundef %i.aw) #11
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.al, i8 0, i64 24, i1 false), !tbaa !12
   %i.ax = getelementptr inbounds nuw i8, ptr %i.al, i64 24
-  store ptr @vt_empty_placeholder_metadatum, ptr %i.ax, align 8, !tbaa !22
-  %.pre = load ptr, ptr %i.ak, align 8, !tbaa !26
+  store ptr @vt_empty_placeholder_metadatum, ptr %i.ax, align 8, !tbaa !21
+  %.pre = load ptr, ptr %i.ak, align 8, !tbaa !25
   br label %b3NameMap_cleanup.exit
 
 b3NameMap_cleanup.exit:                           ; preds = %b3NameMap_init.exit, %bb.k
@@ -471,7 +469,7 @@ bb.e:                                             ; preds = %b3Hash32.exit
 
 bb.f:                                             ; preds = %b3Hash32.exit
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !26 ; 2 uses
+  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !25 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call fastcc void @b3NameMap_get(ptr dead_on_unwind noalias writable align 8 %2, ptr noundef %i.aq, i32 noundef %i.aj)
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -495,7 +493,7 @@ bb.h:                                             ; preds = %bb.g
   unreachable, !nosanitize !10
 
 bb.i:                                             ; preds = %bb.g
-  %i.ba = load ptr, ptr %0, align 8, !tbaa !28    ; 3 uses
+  %i.ba = load ptr, ptr %0, align 8, !tbaa !27    ; 3 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.au, i64 4
   %i.bc = load i32, ptr %i.bb, align 4, !tbaa !38 ; 2 uses
   %i.bd = sext i32 %i.bc to i64                   ; 2 uses
@@ -529,7 +527,7 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.k
   %i.bt = getelementptr inbounds nuw i8, ptr %i.be, i64 8
-  %i.bu = load ptr, ptr %i.bt, align 8, !tbaa !31 ; 2 uses
+  %i.bu = load ptr, ptr %i.bt, align 8, !tbaa !30 ; 2 uses
   %.not50 = icmp eq ptr %i.bu, null, !nosanitize !10
   br i1 %.not50, label %bb.n, label %bb.o, !prof !11, !nosanitize !10
 
@@ -559,10 +557,10 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %bb.q
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bx, ptr nonnull align 1 %1, i64 %i.bw, i1 false)
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.bz = load i32, ptr %i.by, align 8, !tbaa !27 ; 3 uses
+  %i.bz = load i32, ptr %i.by, align 8, !tbaa !26 ; 3 uses
   %i.ca = trunc i64 %i.e to i32
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.cc = load i32, ptr %i.cb, align 4, !tbaa !32 ; 6 uses
+  %i.cc = load i32, ptr %i.cb, align 4, !tbaa !31 ; 6 uses
   %.not49 = icmp slt i32 %i.bz, %i.cc
   br i1 %.not49, label %bb.x, label %bb.t
 
@@ -585,11 +583,11 @@ bb.v:                                             ; preds = %bb.u
 bb.w:                                             ; preds = %bb.u, %bb.t
   %i.cj = phi i32 [ 8, %bb.t ], [ %i.cf, %bb.u ]  ; 2 uses
   %i.ck = shl i32 %i.cj, 4
-  %i.cl = load ptr, ptr %0, align 8, !tbaa !28
+  %i.cl = load ptr, ptr %0, align 8, !tbaa !27
   %i.cm = tail call ptr @b3GrowAlloc(ptr noundef %i.cl, i32 noundef %i.cd, i32 noundef %i.ck) #11
-  store ptr %i.cm, ptr %0, align 8, !tbaa !28
-  store i32 %i.cj, ptr %i.cb, align 4, !tbaa !32
-  %.pre = load i32, ptr %i.by, align 8, !tbaa !27
+  store ptr %i.cm, ptr %0, align 8, !tbaa !27
+  store i32 %i.cj, ptr %i.cb, align 4, !tbaa !31
+  %.pre = load i32, ptr %i.by, align 8, !tbaa !26
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.s, %bb.w
@@ -604,9 +602,9 @@ bb.y:                                             ; preds = %bb.x
   unreachable, !nosanitize !10
 
 bb.z:                                             ; preds = %bb.x
-  %i.cr = load ptr, ptr %0, align 8, !tbaa !28    ; 3 uses
+  %i.cr = load ptr, ptr %0, align 8, !tbaa !27    ; 3 uses
   %i.cs = extractvalue { i32, i1 } %i.co, 0, !nosanitize !10
-  store i32 %i.cs, ptr %i.by, align 8, !tbaa !27
+  store i32 %i.cs, ptr %i.by, align 8, !tbaa !26
   %i.ct = sext i32 %i.cn to i64                   ; 2 uses
   %i.cu = getelementptr inbounds [16 x i8], ptr %i.cr, i64 %i.ct ; 4 uses
   %i.cv = shl nsw i64 %i.ct, 4
@@ -684,10 +682,10 @@ bb.c:                                             ; preds = %bb.a
   %i.j = lshr i64 %i.d, 47
   %i.k = xor i64 %i.j, %i.d
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !20   ; 5 uses
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !32   ; 5 uses
   %i.n = and i64 %i.m, %i.k                       ; 6 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !22   ; 5 uses
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !21   ; 5 uses
   %i.q = getelementptr inbounds nuw [2 x i8], ptr %i.p, i64 %i.n ; 3 uses
   %i.r = add i64 %i.n, 4611686018427387904
   %i.s = icmp sgt i64 %i.r, -1
@@ -750,7 +748,7 @@ bb.i:                                             ; preds = %.lr.ph.split.us
   br i1 %i.as, label %bb.j, label %bb.m
 
 bb.j:                                             ; preds = %bb.i
-  %i.at = load ptr, ptr %i.ak, align 8, !tbaa !21 ; 3 uses
+  %i.at = load ptr, ptr %i.ak, align 8, !tbaa !20 ; 3 uses
   %i.au = getelementptr inbounds nuw [8 x i8], ptr %i.at, i64 %.083.us ; 3 uses
   %i.av = add nsw i64 %.083.us, 1152921504606846976
   %i.aw = icmp ult i64 %i.av, 2305843009213693952
@@ -917,7 +915,7 @@ bb.a:
   br i1 %i.j, label %bb.b, label %.split8.us, !prof !47
 
 bb.b:                                             ; preds = %.split.us.split.us
-  %i.k = load i64, ptr %i.i, align 8, !tbaa !20   ; 2 uses
+  %i.k = load i64, ptr %i.i, align 8, !tbaa !32   ; 2 uses
   %.not.us.us = icmp eq i64 %i.k, 0
   %i.l = shl i64 %i.k, 1
   %i.m = add i64 %i.l, 2
@@ -957,7 +955,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !26
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !25
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call fastcc void @b3NameMap_get(ptr dead_on_unwind noalias writable align 8 %2, ptr noundef %i.g, i32 noundef %1)
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -983,7 +981,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d
   %i.q = getelementptr inbounds nuw i8, ptr %i.k, i64 4
   %i.r = load i32, ptr %i.q, align 4, !tbaa !38   ; 2 uses
-  %i.s = load ptr, ptr %0, align 8, !tbaa !28     ; 3 uses
+  %i.s = load ptr, ptr %0, align 8, !tbaa !27     ; 3 uses
   %i.t = sext i32 %i.r to i64                     ; 2 uses
   %i.u = getelementptr inbounds [16 x i8], ptr %i.s, i64 %i.t ; 2 uses
   %i.v = shl nsw i64 %i.t, 4
@@ -1015,7 +1013,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.h
   %i.aj = getelementptr inbounds nuw i8, ptr %i.u, i64 8
-  %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !31
+  %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !30
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.c, %bb.j
@@ -1069,7 +1067,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !26   ; 2 uses
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !25   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   call fastcc void @b3NameMap_get(ptr dead_on_unwind noalias writable align 8 %4, ptr noundef %i.p, i32 noundef %1)
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 8
@@ -1097,9 +1095,9 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.h
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.z = load i32, ptr %i.y, align 8, !tbaa !27   ; 3 uses
+  %i.z = load i32, ptr %i.y, align 8, !tbaa !26   ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.ab = load i32, ptr %i.aa, align 4, !tbaa !32 ; 6 uses
+  %i.ab = load i32, ptr %i.aa, align 4, !tbaa !31 ; 6 uses
   %.not36 = icmp slt i32 %i.z, %i.ab
   br i1 %.not36, label %bb.q, label %bb.m
 
@@ -1122,11 +1120,11 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.n, %bb.m
   %i.ai = phi i32 [ 8, %bb.m ], [ %i.ae, %bb.n ]  ; 2 uses
   %i.aj = shl i32 %i.ai, 4
-  %i.ak = load ptr, ptr %0, align 8, !tbaa !28
+  %i.ak = load ptr, ptr %0, align 8, !tbaa !27
   %i.al = tail call ptr @b3GrowAlloc(ptr noundef %i.ak, i32 noundef %i.ac, i32 noundef %i.aj) #11
-  store ptr %i.al, ptr %0, align 8, !tbaa !28
-  store i32 %i.ai, ptr %i.aa, align 4, !tbaa !32
-  %.pre = load i32, ptr %i.y, align 8, !tbaa !27
+  store ptr %i.al, ptr %0, align 8, !tbaa !27
+  store i32 %i.ai, ptr %i.aa, align 4, !tbaa !31
+  %.pre = load i32, ptr %i.y, align 8, !tbaa !26
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.l, %bb.p
@@ -1141,9 +1139,9 @@ bb.r:                                             ; preds = %bb.q
   unreachable, !nosanitize !10
 
 bb.s:                                             ; preds = %bb.q
-  %i.aq = load ptr, ptr %0, align 8, !tbaa !28    ; 3 uses
+  %i.aq = load ptr, ptr %0, align 8, !tbaa !27    ; 3 uses
   %i.ar = extractvalue { i32, i1 } %i.an, 0, !nosanitize !10
-  store i32 %i.ar, ptr %i.y, align 8, !tbaa !27
+  store i32 %i.ar, ptr %i.y, align 8, !tbaa !26
   %i.as = sext i32 %i.am to i64                   ; 2 uses
   %i.at = getelementptr inbounds [16 x i8], ptr %i.aq, i64 %i.as ; 4 uses
   %i.au = shl nsw i64 %i.as, 4
@@ -1221,10 +1219,10 @@ bb.c:                                             ; preds = %bb.a
   %i.q = lshr i64 %i.h, 47
   %i.r = xor i64 %i.q, %i.h
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.t = load i64, ptr %i.s, align 8, !tbaa !20   ; 11 uses
+  %i.t = load i64, ptr %i.s, align 8, !tbaa !32   ; 11 uses
   %i.u = and i64 %i.t, %i.r                       ; 20 uses
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
-  %i.w = load ptr, ptr %i.v, align 8, !tbaa !22
+  %i.w = load ptr, ptr %i.v, align 8, !tbaa !21
   %.fr84 = freeze ptr %i.w                        ; 7 uses
   %i.x = getelementptr inbounds nuw [2 x i8], ptr %.fr84, i64 %i.u ; 3 uses
   %i.y = add i64 %i.u, 4611686018427387904
@@ -1262,7 +1260,7 @@ bb.g:                                             ; preds = %bb.e
   br i1 %.not, label %b3NameMap_bucket_count.exit, label %bb.bg
 
 b3NameMap_bucket_count.exit:                      ; preds = %bb.g
-  %i.ap = load i64, ptr %1, align 8, !tbaa !19
+  %i.ap = load i64, ptr %1, align 8, !tbaa !48
   %i.aq = add i64 %i.ap, 1
   %i.ar = uitofp i64 %i.aq to double
   %i.as = icmp ne i64 %i.t, 0
@@ -1286,7 +1284,7 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.j
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !21 ; 3 uses
+  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !20 ; 3 uses
   %i.ba = getelementptr inbounds nuw [8 x i8], ptr %i.az, i64 %i.u ; 2 uses
   %i.bb = add nsw i64 %i.u, 1152921504606846976
   %i.bc = icmp ult i64 %i.bb, 2305843009213693952
@@ -1377,8 +1375,8 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q
   %i.cv = load i16, ptr %i.b, align 2, !tbaa !42
   %i.cw = call fastcc i64 @b3NameMap_find_insert_location_in_chain(ptr noundef nonnull %1, i64 noundef %i.bx, i16 noundef zeroext %i.cv) ; 2 uses
-  %i.cx = load ptr, ptr %i.ay, align 8, !tbaa !21 ; 4 uses
-  %i.cy = load i64, ptr %i.a, align 8, !tbaa !48  ; 5 uses
+  %i.cx = load ptr, ptr %i.ay, align 8, !tbaa !20 ; 4 uses
+  %i.cy = load i64, ptr %i.a, align 8, !tbaa !16  ; 5 uses
   %i.cz = getelementptr inbounds nuw [8 x i8], ptr %i.cx, i64 %i.cy ; 2 uses
   %i.da = add i64 %i.cy, 1152921504606846976
   %i.db = icmp ult i64 %i.da, 2305843009213693952
@@ -1431,7 +1429,7 @@ bb.y:                                             ; preds = %bb.x
 bb.z:                                             ; preds = %bb.x
   %i.du = load i64, ptr %i.dp, align 4, !tbaa !39
   store i64 %i.du, ptr %i.cz, align 4, !tbaa !39
-  %i.dv = load ptr, ptr %i.v, align 8, !tbaa !22  ; 6 uses
+  %i.dv = load ptr, ptr %i.v, align 8, !tbaa !21  ; 6 uses
   %i.dw = getelementptr inbounds nuw [2 x i8], ptr %i.dv, i64 %i.u ; 2 uses
   %i.dx = ptrtoint ptr %i.dv to i64, !nosanitize !10 ; 10 uses
   %i.dy = add i64 %i.aa, %i.dx, !nosanitize !10   ; 3 uses
@@ -1535,7 +1533,7 @@ bb.an:                                            ; preds = %b3NameMap_evict.exi
 ._crit_edge264:                                   ; preds = %b3NameMap_evict.exit.thread, %bb.j
   %i.fd = phi ptr [ %i.dv, %b3NameMap_evict.exit.thread ], [ %.fr84, %bb.j ] ; 3 uses
   %i.fe = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.ff = load ptr, ptr %i.fe, align 8, !tbaa !21 ; 3 uses
+  %i.ff = load ptr, ptr %i.fe, align 8, !tbaa !20 ; 3 uses
   %i.fg = getelementptr inbounds nuw [8 x i8], ptr %i.ff, i64 %i.u ; 4 uses
   %i.fh = add i64 %i.u, 1152921504606846976
   %i.fi = icmp ult i64 %i.fh, 2305843009213693952
@@ -1611,9 +1609,9 @@ bb.ay:                                            ; preds = %bb.ax
 
 bb.az:                                            ; preds = %bb.ax
   store i16 %i.gb, ptr %i.gc, align 2, !tbaa !42
-  %i.gi = load i64, ptr %1, align 8, !tbaa !19
+  %i.gi = load i64, ptr %1, align 8, !tbaa !48
   %i.gj = add i64 %i.gi, 1
-  store i64 %i.gj, ptr %1, align 8, !tbaa !19
+  store i64 %i.gj, ptr %1, align 8, !tbaa !48
   store ptr %i.fg, ptr %0, align 8, !tbaa !36
   br i1 %.not295, label %bb.ba, label %bb.bb, !prof !11, !nosanitize !10
 
@@ -1625,7 +1623,7 @@ bb.bb:                                            ; preds = %bb.az
   %i.gk = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.gc, ptr %i.gk, align 8, !tbaa !34
   %i.gl = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.gm = load i64, ptr %i.s, align 8, !tbaa !20  ; 3 uses
+  %i.gm = load i64, ptr %i.s, align 8, !tbaa !32  ; 3 uses
   %i.gn = add i64 %i.gm, 4611686018427387904
   %i.go = icmp sgt i64 %i.gn, -1
   %i.gp = shl i64 %i.gm, 1
@@ -1682,7 +1680,7 @@ bb.bh:                                            ; preds = %.lr.ph.split.us
   br i1 %i.hj, label %bb.bi, label %bb.bl
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.hk = load ptr, ptr %i.hb, align 8, !tbaa !21 ; 3 uses
+  %i.hk = load ptr, ptr %i.hb, align 8, !tbaa !20 ; 3 uses
   %i.hl = getelementptr inbounds nuw [8 x i8], ptr %i.hk, i64 %.0174.us ; 4 uses
   %i.hm = add nsw i64 %.0174.us, 1152921504606846976
   %i.hn = icmp ult i64 %i.hm, 2305843009213693952
@@ -1834,7 +1832,7 @@ bb.bz:                                            ; preds = %bb.by
 b3NameMap_bucket_count.exit110:                   ; preds = %bb.bm, %bb.bg
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #11
-  %i.jn = load i64, ptr %1, align 8, !tbaa !19
+  %i.jn = load i64, ptr %1, align 8, !tbaa !48
   %i.jo = add i64 %i.jn, 1
   %i.jp = uitofp i64 %i.jo to double
   %i.jq = icmp ne i64 %i.t, 0
@@ -1857,8 +1855,8 @@ bb.cb:                                            ; preds = %bb.ca
   %i.jx = load i16, ptr %i.d, align 2, !tbaa !42
   %i.jy = call fastcc i64 @b3NameMap_find_insert_location_in_chain(ptr noundef %1, i64 noundef %i.u, i16 noundef zeroext %i.jx) ; 2 uses
   %i.jz = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.ka = load ptr, ptr %i.jz, align 8, !tbaa !21 ; 3 uses
-  %i.kb = load i64, ptr %i.c, align 8, !tbaa !48  ; 5 uses
+  %i.ka = load ptr, ptr %i.jz, align 8, !tbaa !20 ; 3 uses
+  %i.kb = load i64, ptr %i.c, align 8, !tbaa !16  ; 5 uses
   %i.kc = getelementptr inbounds nuw [8 x i8], ptr %i.ka, i64 %i.kb ; 4 uses
   %i.kd = add i64 %i.kb, 1152921504606846976
   %i.ke = icmp ult i64 %i.kd, 2305843009213693952
@@ -1910,7 +1908,7 @@ bb.cj:                                            ; preds = %bb.ch
   %i.kv = load i32, ptr %3, align 4, !tbaa !39
   %i.kw = getelementptr inbounds nuw i8, ptr %i.kc, i64 4
   store i32 %i.kv, ptr %i.kw, align 4, !tbaa !38
-  %i.kx = load ptr, ptr %i.v, align 8, !tbaa !22  ; 5 uses
+  %i.kx = load ptr, ptr %i.v, align 8, !tbaa !21  ; 5 uses
   %i.ky = getelementptr inbounds nuw [2 x i8], ptr %i.kx, i64 %i.jy ; 4 uses
   %i.kz = shl nsw i64 %i.jy, 1
   %i.la = ptrtoint ptr %i.kx to i64, !nosanitize !10 ; 11 uses
@@ -1975,9 +1973,9 @@ bb.ct:                                            ; preds = %bb.cr
   %i.lw = load i16, ptr %i.d, align 2, !tbaa !42
   %i.lx = or i16 %i.lv, %i.lw
   store i16 %i.lx, ptr %i.ky, align 2, !tbaa !42
-  %i.ly = load i64, ptr %1, align 8, !tbaa !19
+  %i.ly = load i64, ptr %1, align 8, !tbaa !48
   %i.lz = add i64 %i.ly, 1
-  store i64 %i.lz, ptr %1, align 8, !tbaa !19
+  store i64 %i.lz, ptr %1, align 8, !tbaa !48
   store ptr %i.kc, ptr %0, align 8, !tbaa !36
   %.not115 = icmp eq i64 %i.lq, 0
   br i1 %.not115, label %bb.cu, label %bb.cv, !prof !11, !nosanitize !10
@@ -1990,7 +1988,7 @@ bb.cv:                                            ; preds = %bb.ct
   %i.ma = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.lo, ptr %i.ma, align 8, !tbaa !34
   %i.mb = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.mc = load i64, ptr %i.s, align 8, !tbaa !20  ; 3 uses
+  %i.mc = load i64, ptr %i.s, align 8, !tbaa !32  ; 3 uses
   %i.md = add i64 %i.mc, 4611686018427387904
   %i.me = icmp sgt i64 %i.md, -1
   %i.mf = shl i64 %i.mc, 1
@@ -2041,7 +2039,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 32, i1 false)
   %i.b = add i64 %1, -1                           ; 3 uses
-  store i64 %i.b, ptr %i.a, align 8, !tbaa !20
+  store i64 %i.b, ptr %i.a, align 8, !tbaa !32
   %i.c = mul i64 %i.b, 10
   %i.d = add i64 %i.c, 18
   %i.e = tail call ptr @b3Alloc(i64 noundef %i.d) #11 ; 5 uses
@@ -2064,8 +2062,8 @@ b3NameMap_metadata_offset.exit.lr.ph:             ; preds = %bb.a
 b3NameMap_metadata_offset.exit.us.us:             ; preds = %b3NameMap_metadata_offset.exit.lr.ph, %b3NameMap_total_alloc_size.exit.us.us
   %i.p = phi ptr [ %i.cs, %b3NameMap_total_alloc_size.exit.us.us ], [ %i.e, %b3NameMap_metadata_offset.exit.lr.ph ] ; 3 uses
   %.024274.us.us = phi i64 [ %i.w, %b3NameMap_total_alloc_size.exit.us.us ], [ %1, %b3NameMap_metadata_offset.exit.lr.ph ] ; 3 uses
-  store ptr %i.p, ptr %i.f, align 8, !tbaa !21
-  %i.q = load i64, ptr %i.a, align 8, !tbaa !20
+  store ptr %i.p, ptr %i.f, align 8, !tbaa !20
+  %i.q = load i64, ptr %i.a, align 8, !tbaa !32
   %i.r = shl i64 %i.q, 3
   %i.s = add i64 %i.r, 8                          ; 2 uses
   %i.t = ptrtoint ptr %i.p to i64, !nosanitize !10 ; 3 uses
@@ -2075,11 +2073,11 @@ b3NameMap_metadata_offset.exit.us.us:             ; preds = %b3NameMap_metadata_
 
 bb.b:                                             ; preds = %b3NameMap_metadata_offset.exit.us.us
   %i.v = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.s ; 2 uses
-  store ptr %i.v, ptr %i.g, align 8, !tbaa !22
+  store ptr %i.v, ptr %i.g, align 8, !tbaa !21
   %i.w = shl i64 %.024274.us.us, 1                ; 4 uses
   %i.x = add i64 %i.w, 8
   call void @llvm.memset.p0.i64(ptr nonnull align 2 %i.v, i8 0, i64 %i.x, i1 false)
-  %i.y = load ptr, ptr %i.g, align 8, !tbaa !22   ; 3 uses
+  %i.y = load ptr, ptr %i.g, align 8, !tbaa !21   ; 3 uses
   %i.z = getelementptr inbounds nuw [2 x i8], ptr %i.y, i64 %.024274.us.us ; 2 uses
   %i.aa = add i64 %.024274.us.us, 4611686018427387904
   %i.ab = icmp sgt i64 %i.aa, -1
@@ -2102,7 +2100,7 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph.us.us:                                     ; preds = %bb.c
   store i16 1, ptr %i.z, align 2, !tbaa !42
-  %i.ao = load i64, ptr %i.k, align 8, !tbaa !20  ; 2 uses
+  %i.ao = load i64, ptr %i.k, align 8, !tbaa !32  ; 2 uses
   %i.ap = add i64 %i.ao, 1
   %.not360 = icmp ult i64 %i.ap, 2
   br i1 %.not360, label %.split.us278.us, label %.lr.ph.us330
@@ -2110,7 +2108,7 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph.us330:                                     ; preds = %.lr.ph.us.us, %b3NameMap_bucket_count.exit.us.us.us.us
   %i.aq = phi i64 [ %i.cc, %b3NameMap_bucket_count.exit.us.us.us.us ], [ %i.ao, %.lr.ph.us.us ]
   %.0159.us.us.us329.us = phi i64 [ %i.cd, %b3NameMap_bucket_count.exit.us.us.us.us ], [ 0, %.lr.ph.us.us ] ; 7 uses
-  %i.ar = load ptr, ptr %i.l, align 8, !tbaa !22  ; 3 uses
+  %i.ar = load ptr, ptr %i.l, align 8, !tbaa !21  ; 3 uses
   %i.as = getelementptr inbounds nuw [2 x i8], ptr %i.ar, i64 %.0159.us.us.us329.us ; 2 uses
   %i.at = add nuw i64 %.0159.us.us.us329.us, 4611686018427387904
   %i.au = icmp sgt i64 %i.at, -1
@@ -2139,7 +2137,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
-  %i.bj = load ptr, ptr %i.m, align 8, !tbaa !21  ; 3 uses
+  %i.bj = load ptr, ptr %i.m, align 8, !tbaa !20  ; 3 uses
   %i.bk = getelementptr inbounds nuw [8 x i8], ptr %i.bj, i64 %.0159.us.us.us329.us ; 3 uses
   %i.bl = icmp samesign ult i64 %.0159.us.us.us329.us, 1152921504606846976
   %i.bm = shl i64 %.0159.us.us.us329.us, 3
@@ -2171,7 +2169,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.cb, label %.split.us278.us, label %.b3NameMap_bucket_count.exit.us.us.us.us_crit_edge
 
 .b3NameMap_bucket_count.exit.us.us.us.us_crit_edge: ; preds = %bb.h
-  %.pre = load i64, ptr %i.k, align 8, !tbaa !20
+  %.pre = load i64, ptr %i.k, align 8, !tbaa !32
   br label %b3NameMap_bucket_count.exit.us.us.us.us
 
 b3NameMap_bucket_count.exit.us.us.us.us:          ; preds = %.b3NameMap_bucket_count.exit.us.us.us.us_crit_edge, %bb.e
@@ -2184,14 +2182,14 @@ b3NameMap_bucket_count.exit.us.us.us.us:          ; preds = %.b3NameMap_bucket_c
   br i1 %i.ch, label %.lr.ph.us330, label %.split.us278.us
 
 .split.us278.us:                                  ; preds = %b3NameMap_bucket_count.exit.us.us.us.us, %bb.h, %.lr.ph.us.us
-  %i.ci = load i64, ptr %2, align 8, !tbaa !19
-  %i.cj = load i64, ptr %0, align 8, !tbaa !19
+  %i.ci = load i64, ptr %2, align 8, !tbaa !48
+  %i.cj = load i64, ptr %0, align 8, !tbaa !48
   %i.ck = icmp ult i64 %i.ci, %i.cj
   br i1 %i.ck, label %b3NameMap_total_alloc_size.exit.us.us, label %.split324.us, !prof !47
 
 b3NameMap_total_alloc_size.exit.us.us:            ; preds = %.split.us278.us
-  %i.cl = load ptr, ptr %i.f, align 8, !tbaa !21
-  %i.cm = load i64, ptr %i.a, align 8, !tbaa !20
+  %i.cl = load ptr, ptr %i.f, align 8, !tbaa !20
+  %i.cm = load i64, ptr %i.a, align 8, !tbaa !32
   %i.cn = mul i64 %i.cm, 10
   %i.co = add i64 %i.cn, 18
   call void @b3Free(ptr noundef %i.cl, i64 noundef %i.co) #11
@@ -2199,7 +2197,7 @@ b3NameMap_total_alloc_size.exit.us.us:            ; preds = %.split.us278.us
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 32, i1 false)
   %i.cp = add i64 %i.w, -1                        ; 2 uses
-  store i64 %i.cp, ptr %i.a, align 8, !tbaa !20
+  store i64 %i.cp, ptr %i.a, align 8, !tbaa !32
   %i.cq = mul i64 %i.cp, 10
   %i.cr = add i64 %i.cq, 18
   %i.cs = call ptr @b3Alloc(i64 noundef %i.cr) #11 ; 2 uses
@@ -2207,7 +2205,7 @@ b3NameMap_total_alloc_size.exit.us.us:            ; preds = %.split.us278.us
   br i1 %.not.us.us.not, label %.loopexit, label %b3NameMap_metadata_offset.exit.us.us, !prof !76
 
 b3NameMap_metadata_offset.exit:                   ; preds = %b3NameMap_metadata_offset.exit.lr.ph
-  store ptr %i.e, ptr %i.f, align 8, !tbaa !21
+  store ptr %i.e, ptr %i.f, align 8, !tbaa !20
   %i.ct = shl i64 %i.b, 3
   %i.cu = add i64 %i.ct, 8                        ; 2 uses
   %i.cv = ptrtoint ptr %i.e to i64, !nosanitize !10 ; 3 uses
@@ -2223,7 +2221,7 @@ b3NameMap_metadata_offset.exit:                   ; preds = %b3NameMap_metadata_
 
 bb.i:                                             ; preds = %b3NameMap_metadata_offset.exit
   %i.cx = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.cu ; 4 uses
-  store ptr %i.cx, ptr %i.g, align 8, !tbaa !22
+  store ptr %i.cx, ptr %i.g, align 8, !tbaa !21
   %i.cy = shl i64 %1, 1                           ; 2 uses
   %i.cz = add i64 %i.cy, 8
   tail call void @llvm.memset.p0.i64(ptr nonnull align 2 %i.cx, i8 0, i64 %i.cz, i1 false)
@@ -2275,12 +2273,12 @@ bb.j:                                             ; preds = %bb.i
   unreachable, !nosanitize !10
 
 .split324.us:                                     ; preds = %.split.us278.us
-  %i.dk = load i64, ptr %i.k, align 8, !tbaa !20  ; 2 uses
+  %i.dk = load i64, ptr %i.k, align 8, !tbaa !32  ; 2 uses
   %.not38 = icmp eq i64 %i.dk, 0
   br i1 %.not38, label %bb.k, label %b3NameMap_total_alloc_size.exit41
 
 b3NameMap_total_alloc_size.exit41:                ; preds = %.split324.us
-  %i.dl = load ptr, ptr %i.m, align 8, !tbaa !21
+  %i.dl = load ptr, ptr %i.m, align 8, !tbaa !20
   %i.dm = mul i64 %i.dk, 10
   %i.dn = add i64 %i.dm, 18
   call void @b3Free(ptr noundef %i.dl, i64 noundef %i.dn) #11
@@ -2325,13 +2323,13 @@ bb.c:                                             ; preds = %bb.a
 
 .lr.ph.split.split.split.us:                      ; preds = %.lr.ph
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !22
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !21
   %.fr67 = freeze ptr %i.m                        ; 3 uses
   %i.n = ptrtoint ptr %.fr67 to i64, !nosanitize !10 ; 5 uses
   %.not = icmp eq ptr %.fr67, null, !nosanitize !10
-  %i.o = load i64, ptr %i.h, align 8, !tbaa !20
+  %i.o = load i64, ptr %i.h, align 8, !tbaa !32
   %i.p = and i64 %i.o, %i.g                       ; 4 uses
-  store i64 %i.p, ptr %2, align 8, !tbaa !48
+  store i64 %i.p, ptr %2, align 8, !tbaa !16
   %i.q = add i64 %i.p, 4611686018427387904
   %i.r = icmp sgt i64 %i.q, -1                    ; 2 uses
   %i.s = shl i64 %i.p, 1                          ; 3 uses
@@ -2352,9 +2350,9 @@ bb.d:                                             ; preds = %bb.f
   %i.y = zext i16 %i.aq to i64
   %i.z = add i64 %.045.us.us5664, %i.y            ; 2 uses
   %i.aa = add i64 %i.z, %1
-  %i.ab = load i64, ptr %i.h, align 8, !tbaa !20
+  %i.ab = load i64, ptr %i.h, align 8, !tbaa !32
   %i.ac = and i64 %i.ab, %i.aa                    ; 4 uses
-  store i64 %i.ac, ptr %2, align 8, !tbaa !48
+  store i64 %i.ac, ptr %2, align 8, !tbaa !16
   %i.ad = add i64 %i.ac, 4611686018427387904
   %i.ae = icmp sgt i64 %i.ad, -1
   %i.af = shl i64 %i.ac, 1
@@ -2417,7 +2415,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !22
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !21
   %.fr69 = freeze ptr %i.f                        ; 3 uses
   %i.g = ptrtoint ptr %.fr69 to i64, !nosanitize !10 ; 5 uses
   %.not70 = icmp eq ptr %.fr69, null, !nosanitize !10
@@ -2457,7 +2455,7 @@ bb.c:                                             ; preds = %bb.b
   %i.x = mul nuw nsw i64 %i.w, %i.v
   %i.y = lshr i64 %i.x, 1
   %i.z = add i64 %i.y, %1
-  %i.aa = load i64, ptr %i.d, align 8, !tbaa !20
+  %i.aa = load i64, ptr %i.d, align 8, !tbaa !32
   %i.ab = and i64 %i.aa, %i.z                     ; 3 uses
   %i.ac = add i64 %i.ab, 4611686018427387904
   %i.ad = icmp sgt i64 %i.ac, -1
@@ -2525,31 +2523,31 @@ attributes #12 = { nounwind willreturn memory(read) }
 !13 = !{!"llvm.loop.mustprogress"}
 !14 = !{!"branch_weights", i32 1048575, i32 1}
 !15 = !{!"long", !6, i64 0}
-!16 = !{!"any pointer", !6, i64 0}
-!17 = !{!"p1 short", !16, i64 0}
-!18 = !{!"", !15, i64 0, !15, i64 8, !16, i64 16, !17, i64 24}
-!19 = !{!18, !15, i64 0}
-!20 = !{!18, !15, i64 8}
-!21 = !{!18, !16, i64 16}
-!22 = !{!18, !17, i64 24}
-!23 = !{!"p1 _ZTS11b3NameEntry", !16, i64 0}
-!24 = !{!"b3DynamicArray_b3NameEntry", !23, i64 0, !7, i64 8, !7, i64 12}
-!25 = !{!"b3NameCache", !24, i64 0, !16, i64 16}
-!26 = !{!25, !16, i64 16}
-!27 = !{!25, !7, i64 8}
-!28 = !{!25, !23, i64 0}
-!29 = !{!"p1 omnipotent char", !16, i64 0}
-!30 = !{!"b3NameEntry", !7, i64 0, !7, i64 4, !29, i64 8}
-!31 = !{!30, !29, i64 8}
-!32 = !{!25, !7, i64 12}
-!33 = !{!"", !16, i64 0, !17, i64 8, !17, i64 16, !15, i64 24}
-!34 = !{!33, !17, i64 8}
-!35 = !{!33, !17, i64 16}
-!36 = !{!33, !16, i64 0}
+!16 = !{!15, !15, i64 0}
+!17 = !{!"any pointer", !6, i64 0}
+!18 = !{!"p1 short", !17, i64 0}
+!19 = !{!"", !15, i64 0, !15, i64 8, !17, i64 16, !18, i64 24}
+!20 = !{!19, !17, i64 16}
+!21 = !{!19, !18, i64 24}
+!22 = !{!"p1 _ZTS11b3NameEntry", !17, i64 0}
+!23 = !{!"b3DynamicArray_b3NameEntry", !22, i64 0, !7, i64 8, !7, i64 12}
+!24 = !{!"b3NameCache", !23, i64 0, !17, i64 16}
+!25 = !{!24, !17, i64 16}
+!26 = !{!24, !7, i64 8}
+!27 = !{!24, !22, i64 0}
+!28 = !{!"p1 omnipotent char", !17, i64 0}
+!29 = !{!"b3NameEntry", !7, i64 0, !7, i64 4, !28, i64 8}
+!30 = !{!29, !28, i64 8}
+!31 = !{!24, !7, i64 12}
+!32 = !{!19, !15, i64 8}
+!33 = !{!"", !17, i64 0, !18, i64 8, !18, i64 16, !15, i64 24}
+!34 = !{!33, !18, i64 8}
+!35 = !{!33, !18, i64 16}
+!36 = !{!33, !17, i64 0}
 !37 = !{!"", !7, i64 0, !7, i64 4}
 !38 = !{!37, !7, i64 4}
 !39 = !{!7, !7, i64 0}
-!40 = !{!29, !29, i64 0}
+!40 = !{!28, !28, i64 0}
 !41 = !{!"short", !6, i64 0}
 !42 = !{!41, !41, i64 0}
 !43 = !{!37, !7, i64 0}
@@ -2557,13 +2555,13 @@ attributes #12 = { nounwind willreturn memory(read) }
 !45 = !{!"branch_weights", i32 134217473, i32 127}
 !46 = !{!33, !15, i64 24}
 !47 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!48 = !{!15, !15, i64 0}
+!48 = !{!19, !15, i64 0}
 !49 = !{!"branch_weights", i32 127, i32 1}
 !50 = !{i32 -1056584962, i32 -1425721835}
 !51 = !{i32 -1056584962, i32 228685594}
 !52 = distinct !{!52, !13}
 !53 = !{i32 -1056584962, i32 1536768103}
-!54 = !{!30, !7, i64 4}
+!54 = !{!29, !7, i64 4}
 !55 = !{i32 -1056584962, i32 612644921}
 !56 = distinct !{!56, i1 true, !"b3NameMap_end_itr"}
 !57 = distinct !{!57, !56, !"b3NameMap_end_itr: argument 0"}
@@ -2586,9 +2584,9 @@ attributes #12 = { nounwind willreturn memory(read) }
 !74 = !{i32 -1056584962, i32 1971492580}
 !75 = !{!"branch_weights", i32 1, i32 127}
 !76 = !{!"branch_weights", i32 127, i32 255873}
-!77 = !{!16, !16, i64 0}
-!78 = !{!17, !17, i64 0}
-!79 = !{i64 0, i64 8, !48, i64 8, i64 8, !48, i64 16, i64 8, !77, i64 24, i64 8, !78}
+!77 = !{!17, !17, i64 0}
+!78 = !{!18, !18, i64 0}
+!79 = !{i64 0, i64 8, !16, i64 8, i64 8, !16, i64 16, i64 8, !77, i64 24, i64 8, !78}
 !80 = !{i32 -1056584962, i32 6027105}
 !81 = !{i32 -1056584962, i32 -330955601}
 end_hunk_0

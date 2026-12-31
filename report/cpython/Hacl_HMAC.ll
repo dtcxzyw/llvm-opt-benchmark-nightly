@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca [128 x i8], align 16              ; 21 uses
   %i.b = alloca [128 x i8], align 16              ; 17 uses
   %i.c = alloca [128 x i8], align 16              ; 13 uses
-  %i.d = alloca [8 x i64], align 16               ; 20 uses
+  %i.d = alloca [8 x i64], align 16               ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.e = icmp ult i32 %2, 129
@@ -317,21 +317,13 @@ vector.ph:                                        ; preds = %bb.c, %bb.b
   store <16 x i8> %i.aw, ptr %i.as, align 16, !tbaa !12
   store <16 x i8> %i.ax, ptr %i.at, align 16, !tbaa !12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #4
-  store i64 -3766243637369397544, ptr %i.d, align 16, !tbaa !14
-  %5 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 7105036623409894663, ptr %5, align 8, !tbaa !14
+  store <2 x i64> <i64 -3766243637369397544, i64 7105036623409894663>, ptr %i.d, align 16, !tbaa !14
   %i.ay = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 -7973340178411365097, ptr %i.ay, align 16, !tbaa !14
-  %6 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 1526699215303891257, ptr %6, align 8, !tbaa !14
+  store <2 x i64> <i64 -7973340178411365097, i64 1526699215303891257>, ptr %i.ay, align 16, !tbaa !14
   %i.az = getelementptr inbounds nuw i8, ptr %i.d, i64 32
-  store i64 7436329637833083697, ptr %i.az, align 16, !tbaa !14
-  %7 = getelementptr inbounds nuw i8, ptr %i.d, i64 40
-  store i64 -8163818279084223215, ptr %7, align 8, !tbaa !14
+  store <2 x i64> <i64 7436329637833083697, i64 -8163818279084223215>, ptr %i.az, align 16, !tbaa !14
   %i.ba = getelementptr inbounds nuw i8, ptr %i.d, i64 48
-  store i64 -2662702644619276377, ptr %i.ba, align 16, !tbaa !14
-  %8 = getelementptr inbounds nuw i8, ptr %i.d, i64 56
-  store i64 5167115440072839076, ptr %8, align 8, !tbaa !14
+  store <2 x i64> <i64 -2662702644619276377, i64 5167115440072839076>, ptr %i.ba, align 16, !tbaa !14
   %i.bb = icmp eq i32 %4, 0
   br i1 %i.bb, label %bb.d, label %bb.e
 
@@ -391,7 +383,7 @@ bb.a:
   %i.a = alloca [128 x i8], align 16              ; 21 uses
   %i.b = alloca [128 x i8], align 16              ; 17 uses
   %i.c = alloca [128 x i8], align 16              ; 13 uses
-  %i.d = alloca [8 x i64], align 16               ; 20 uses
+  %i.d = alloca [8 x i64], align 16               ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.e = icmp ult i32 %2, 129
@@ -504,21 +496,13 @@ vector.ph:                                        ; preds = %bb.c, %bb.b
   store <16 x i8> %i.aw, ptr %i.as, align 16, !tbaa !12
   store <16 x i8> %i.ax, ptr %i.at, align 16, !tbaa !12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #4
-  store i64 7640891576956012808, ptr %i.d, align 16, !tbaa !14
-  %5 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 -4942790177534073029, ptr %5, align 8, !tbaa !14
+  store <2 x i64> <i64 7640891576956012808, i64 -4942790177534073029>, ptr %i.d, align 16, !tbaa !14
   %i.ay = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 4354685564936845355, ptr %i.ay, align 16, !tbaa !14
-  %6 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 -6534734903238641935, ptr %6, align 8, !tbaa !14
+  store <2 x i64> <i64 4354685564936845355, i64 -6534734903238641935>, ptr %i.ay, align 16, !tbaa !14
   %i.az = getelementptr inbounds nuw i8, ptr %i.d, i64 32
-  store i64 5840696475078001361, ptr %i.az, align 16, !tbaa !14
-  %7 = getelementptr inbounds nuw i8, ptr %i.d, i64 40
-  store i64 -7276294671716946913, ptr %7, align 8, !tbaa !14
+  store <2 x i64> <i64 5840696475078001361, i64 -7276294671716946913>, ptr %i.az, align 16, !tbaa !14
   %i.ba = getelementptr inbounds nuw i8, ptr %i.d, i64 48
-  store i64 2270897969802886507, ptr %i.ba, align 16, !tbaa !14
-  %8 = getelementptr inbounds nuw i8, ptr %i.d, i64 56
-  store i64 6620516959819538809, ptr %8, align 8, !tbaa !14
+  store <2 x i64> <i64 2270897969802886507, i64 6620516959819538809>, ptr %i.ba, align 16, !tbaa !14
   %i.bb = icmp eq i32 %4, 0
   br i1 %i.bb, label %bb.d, label %bb.e
 

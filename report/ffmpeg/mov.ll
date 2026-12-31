@@ -205,10 +205,12 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.k
 
 bb.h:                                             ; preds = %bb.f
-  %i.ax = getelementptr inbounds nuw [64 x i8], ptr %i.ak, i64 %indvars.iv ; 6 uses
+  %i.ax = getelementptr inbounds nuw [64 x i8], ptr %i.ak, i64 %indvars.iv ; 7 uses
   store i32 %i.av, ptr %i.ax, align 8, !tbaa !281
-  %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
-  store <4 x i64> splat (i64 -9223372036854775808), ptr %i.ay, align 8, !tbaa !171
+  %2 = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 24
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.ay, align 8, !tbaa !171
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %2, align 8, !tbaa !171
   %i.az = getelementptr inbounds nuw i8, ptr %i.ax, i64 40
   store i32 -1, ptr %i.az, align 8, !tbaa !284
   %i.ba = getelementptr inbounds nuw i8, ptr %i.ax, i64 44
@@ -611,17 +613,25 @@ bb.bv:                                            ; preds = %bb.a, %bb.b, %bb.bu
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @mov_estimate_video_delay(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [17 x i64], align 16              ; 10 uses
+  %i.a = alloca [17 x i64], align 16              ; 14 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !57   ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
-  store <4 x i64> splat (i64 -9223372036854775808), ptr %i.a, align 16, !tbaa !171
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store <4 x i64> splat (i64 -9223372036854775808), ptr %i.d, align 16, !tbaa !171
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 64
-  store <4 x i64> splat (i64 -9223372036854775808), ptr %i.e, align 16, !tbaa !171
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  store <4 x i64> splat (i64 -9223372036854775808), ptr %i.f, align 16, !tbaa !171
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.a, align 16, !tbaa !171
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %2, align 16, !tbaa !171
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %3, align 16, !tbaa !171
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 48
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %4, align 16, !tbaa !171
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 64
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %5, align 16, !tbaa !171
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 80
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.d, align 16, !tbaa !171
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 96
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.e, align 16, !tbaa !171
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.f, align 16, !tbaa !171
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 128
   store i64 -9223372036854775808, ptr %i.g, align 16, !tbaa !171
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16

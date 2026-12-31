@@ -205,8 +205,8 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az, %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z9test_swapIN5boost9container8devectorINS1_12regular_elemEvvEEEvv() local_unnamed_addr #1 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.boost::container::devector.39", align 8 ; 6 uses
-  %1 = alloca %"class.boost::container::devector.39", align 8 ; 6 uses
+  %0 = alloca %"class.boost::container::devector.39", align 8 ; 7 uses
+  %1 = alloca %"class.boost::container::devector.39", align 8 ; 7 uses
   %2 = alloca %"class.boost::container::devector.39", align 8 ; 15 uses
   %3 = alloca %"class.boost::container::devector.39", align 8 ; 16 uses
   %i.a = alloca [4 x i32], align 16               ; 6 uses
@@ -233,12 +233,16 @@ bb.a:
   %13 = alloca %"class.boost::container::vector.21", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store <2 x i64> zeroinitializer, ptr %14, align 8
+  store <2 x i64> zeroinitializer, ptr %15, align 8
   store ptr null, ptr %0, align 8, !tbaa !386
   store ptr null, ptr %1, align 8, !tbaa !386
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store <4 x i64> zeroinitializer, ptr %i.m, align 8
-  store <4 x i64> zeroinitializer, ptr %i.n, align 8
+  store <2 x i64> zeroinitializer, ptr %i.m, align 8, !tbaa !326
+  store <2 x i64> zeroinitializer, ptr %i.n, align 8, !tbaa !326
   %i.o = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.1, i32 noundef 3379, ptr noundef nonnull @__PRETTY_FUNCTION__._Z9test_swapIN5boost9container8devectorINS1_12regular_elemEvvEEEvv, i1 noundef zeroext true)
           to label %bb.b unwind label %bb.bf      ; 0 uses
 
@@ -641,8 +645,8 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az, %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z9test_swapIN5boost9container8devectorINS1_9noex_moveEvvEEEvv() local_unnamed_addr #1 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.boost::container::devector.83", align 8 ; 6 uses
-  %1 = alloca %"class.boost::container::devector.83", align 8 ; 6 uses
+  %0 = alloca %"class.boost::container::devector.83", align 8 ; 7 uses
+  %1 = alloca %"class.boost::container::devector.83", align 8 ; 7 uses
   %2 = alloca %"class.boost::container::devector.83", align 8 ; 15 uses
   %3 = alloca %"class.boost::container::devector.83", align 8 ; 16 uses
   %i.a = alloca [4 x i32], align 16               ; 6 uses
@@ -669,12 +673,16 @@ bb.a:
   %13 = alloca %"class.boost::container::vector.21", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store <2 x i64> zeroinitializer, ptr %14, align 8
+  store <2 x i64> zeroinitializer, ptr %15, align 8
   store ptr null, ptr %0, align 8, !tbaa !438
   store ptr null, ptr %1, align 8, !tbaa !438
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store <4 x i64> zeroinitializer, ptr %i.m, align 8
-  store <4 x i64> zeroinitializer, ptr %i.n, align 8
+  store <2 x i64> zeroinitializer, ptr %i.m, align 8, !tbaa !326
+  store <2 x i64> zeroinitializer, ptr %i.n, align 8, !tbaa !326
   %i.o = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.1, i32 noundef 3379, ptr noundef nonnull @__PRETTY_FUNCTION__._Z9test_swapIN5boost9container8devectorINS1_9noex_moveEvvEEEvv, i1 noundef zeroext true)
           to label %bb.b unwind label %bb.bf      ; 0 uses
 
@@ -1077,8 +1085,8 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az, %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z9test_swapIN5boost9container8devectorINS1_9noex_copyEvvEEEvv() local_unnamed_addr #1 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.boost::container::devector.131", align 8 ; 6 uses
-  %1 = alloca %"class.boost::container::devector.131", align 8 ; 6 uses
+  %0 = alloca %"class.boost::container::devector.131", align 8 ; 7 uses
+  %1 = alloca %"class.boost::container::devector.131", align 8 ; 7 uses
   %2 = alloca %"class.boost::container::devector.131", align 8 ; 15 uses
   %3 = alloca %"class.boost::container::devector.131", align 8 ; 16 uses
   %i.a = alloca [4 x i32], align 16               ; 6 uses
@@ -1105,12 +1113,16 @@ bb.a:
   %13 = alloca %"class.boost::container::vector.21", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store <2 x i64> zeroinitializer, ptr %14, align 8
+  store <2 x i64> zeroinitializer, ptr %15, align 8
   store ptr null, ptr %0, align 8, !tbaa !482
   store ptr null, ptr %1, align 8, !tbaa !482
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store <4 x i64> zeroinitializer, ptr %i.m, align 8
-  store <4 x i64> zeroinitializer, ptr %i.n, align 8
+  store <2 x i64> zeroinitializer, ptr %i.m, align 8, !tbaa !326
+  store <2 x i64> zeroinitializer, ptr %i.n, align 8, !tbaa !326
   %i.o = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.1, i32 noundef 3379, ptr noundef nonnull @__PRETTY_FUNCTION__._Z9test_swapIN5boost9container8devectorINS1_9noex_copyEvvEEEvv, i1 noundef zeroext true)
           to label %bb.b unwind label %bb.bf      ; 0 uses
 
@@ -1513,8 +1525,8 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az, %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z9test_swapIN5boost9container8devectorINS1_12only_movableEvvEEEvv() local_unnamed_addr #1 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.boost::container::devector.179", align 8 ; 6 uses
-  %1 = alloca %"class.boost::container::devector.179", align 8 ; 6 uses
+  %0 = alloca %"class.boost::container::devector.179", align 8 ; 7 uses
+  %1 = alloca %"class.boost::container::devector.179", align 8 ; 7 uses
   %2 = alloca %"class.boost::container::devector.179", align 8 ; 15 uses
   %3 = alloca %"class.boost::container::devector.179", align 8 ; 16 uses
   %i.a = alloca [4 x i32], align 16               ; 6 uses
@@ -1541,12 +1553,16 @@ bb.a:
   %13 = alloca %"class.boost::container::vector.21", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store <2 x i64> zeroinitializer, ptr %14, align 8
+  store <2 x i64> zeroinitializer, ptr %15, align 8
   store ptr null, ptr %0, align 8, !tbaa !526
   store ptr null, ptr %1, align 8, !tbaa !526
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store <4 x i64> zeroinitializer, ptr %i.m, align 8
-  store <4 x i64> zeroinitializer, ptr %i.n, align 8
+  store <2 x i64> zeroinitializer, ptr %i.m, align 8, !tbaa !326
+  store <2 x i64> zeroinitializer, ptr %i.n, align 8, !tbaa !326
   %i.o = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.1, i32 noundef 3379, ptr noundef nonnull @__PRETTY_FUNCTION__._Z9test_swapIN5boost9container8devectorINS1_12only_movableEvvEEEvv, i1 noundef zeroext true)
           to label %bb.b unwind label %bb.bf      ; 0 uses
 
@@ -1949,8 +1965,8 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az, %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_Z9test_swapIN5boost9container8devectorINS1_15no_default_ctorEvvEEEvv() local_unnamed_addr #1 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.boost::container::devector.193", align 8 ; 6 uses
-  %1 = alloca %"class.boost::container::devector.193", align 8 ; 6 uses
+  %0 = alloca %"class.boost::container::devector.193", align 8 ; 7 uses
+  %1 = alloca %"class.boost::container::devector.193", align 8 ; 7 uses
   %2 = alloca %"class.boost::container::devector.193", align 8 ; 15 uses
   %3 = alloca %"class.boost::container::devector.193", align 8 ; 16 uses
   %i.a = alloca [4 x i32], align 16               ; 6 uses
@@ -1977,12 +1993,16 @@ bb.a:
   %13 = alloca %"class.boost::container::vector.21", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store <2 x i64> zeroinitializer, ptr %14, align 8
+  store <2 x i64> zeroinitializer, ptr %15, align 8
   store ptr null, ptr %0, align 8, !tbaa !554
   store ptr null, ptr %1, align 8, !tbaa !554
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store <4 x i64> zeroinitializer, ptr %i.m, align 8
-  store <4 x i64> zeroinitializer, ptr %i.n, align 8
+  store <2 x i64> zeroinitializer, ptr %i.m, align 8, !tbaa !326
+  store <2 x i64> zeroinitializer, ptr %i.n, align 8, !tbaa !326
   %i.o = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.1, i32 noundef 3379, ptr noundef nonnull @__PRETTY_FUNCTION__._Z9test_swapIN5boost9container8devectorINS1_15no_default_ctorEvvEEEvv, i1 noundef zeroext true)
           to label %bb.b unwind label %bb.bf      ; 0 uses
 

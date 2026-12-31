@@ -205,9 +205,8 @@ bb.a:
   %12 = alloca %struct.b3Int4, align 16           ; 8 uses
   %13 = alloca %class.b3Vector3, align 16         ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #26
-  store i64 4294967296, ptr %12, align 16, !tbaa !39
-  %.sroa.431.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
-  store i64 12884901890, ptr %.sroa.431.0..sroa_idx, align 8, !tbaa !39
+  %.sroa.431.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8
+  store <2 x i64> <i64 4294967296, i64 12884901890>, ptr %12, align 16, !tbaa !39
   %i.a = icmp slt i32 %11, %10
   br i1 %i.a, label %bb.b, label %bb.l
 

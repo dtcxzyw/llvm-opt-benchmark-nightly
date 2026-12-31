@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %_RNvNtNtCs7ZUl82OSl
 define internal fastcc void @_RNvNtNtCs7ZUl82OSlxp_6rustls6client5tls1333emit_compressed_certificate_tls13(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address_is_null) dereferenceable(64) %1, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(24) %2, ptr noundef nonnull %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %4, ptr %.312.val) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %i.b = alloca [136 x i8], align 8               ; 9 uses
+  %i.b = alloca [136 x i8], align 16              ; 8 uses
   %i.c = alloca [8 x i8], align 8                 ; 5 uses
   %i.d = alloca [24 x i8], align 8                ; 4 uses
   %i.e = alloca [48 x i8], align 8                ; 17 uses
@@ -337,16 +337,14 @@ bb.o:                                             ; preds = %bb.k
   %.sroa.04.0.i = load ptr, ptr %.sroa.04.0.in.i, align 8, !alias.scope !840, !nonnull !8, !noundef !8
   %.sroa.55.0.in.i = getelementptr inbounds nuw i8, ptr %i.q, i64 56
   %.sroa.55.0.i = load i64, ptr %.sroa.55.0.in.i, align 8, !alias.scope !840, !noundef !8
-  store i64 -9223372036854775802, ptr %i.b, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 -1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775802, i64 -1>, ptr %i.b, align 16
   %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store ptr %.sroa.04.0.i, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx, align 8
+  store ptr %.sroa.04.0.i, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx, align 16
   %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i64 %.sroa.55.0.i, ptr %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx, align 8
   %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %i.y = load <2 x i16>, ptr %i.v, align 8, !alias.scope !840
-  store <2 x i16> %i.y, ptr %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx, align 8
+  store <2 x i16> %i.y, ptr %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx, align 16
   %.sroa.4.sroa.8.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 36
   store i32 %i.x, ptr %.sroa.4.sroa.8.0..sroa.4.0..sroa_idx.sroa_idx, align 4
   invoke void @_RNvMs6_NtCs7ZUl82OSlxp_6rustls12common_stateINtB5_15HandshakeFlightKb1_E3addB7_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(136) %i.b)

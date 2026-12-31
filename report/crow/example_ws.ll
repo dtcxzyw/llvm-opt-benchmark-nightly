@@ -205,11 +205,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 275
   store i8 0, ptr %i.dd, align 1, !tbaa !196
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 288
-  %i.df = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 2 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %0, i64 304
   store ptr %i.df, ptr %i.de, align 8, !tbaa !191
-  store i64 8319101992152098164, ptr %i.df, align 8
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 296
-  store i64 8, ptr %i.dg, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 8319101992152098164>, ptr %i.dg, align 8
   %i.dh = getelementptr inbounds nuw i8, ptr %0, i64 312
   store i8 0, ptr %i.dh, align 8, !tbaa !196
   %i.di = getelementptr inbounds nuw i8, ptr %0, i64 320
@@ -221,11 +220,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 339
   store i8 0, ptr %i.dl, align 1, !tbaa !196
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 352
-  %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 368 ; 2 uses
+  %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 368
   store ptr %i.dn, ptr %i.dm, align 8, !tbaa !191
-  store i64 7813033073770521972, ptr %i.dn, align 8
   %i.do = getelementptr inbounds nuw i8, ptr %0, i64 360
-  store i64 8, ptr %i.do, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 7813033073770521972>, ptr %i.do, align 8
   %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 376
   store i8 0, ptr %i.dp, align 8, !tbaa !196
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 384
@@ -628,8 +626,7 @@ bb.et:                                            ; preds = %bb.es
 
 bb.eu:                                            ; preds = %bb.et
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, i64 16), ptr @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, align 8, !tbaa !191
-  store i64 2322294337967383891, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, i64 16), align 8
-  store i64 8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, i64 8), align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 2322294337967383891>, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, i64 8), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, i64 24), align 8, !tbaa !196
   %i.yv = call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11, ptr nonnull @__dso_handle) #40 ; 0 uses
   call void @__cxa_guard_release(ptr nonnull @_ZGVZN4crow8response24write_header_into_bufferERSt6vectorIN4asio12const_bufferESaIS3_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbRKSC_E10server_tagB5cxx11) #40
@@ -1032,11 +1029,10 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 85
   store i8 0, ptr %i.k, align 1, !tbaa !196
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %i.m = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 3 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
   store ptr %i.m, ptr %i.l, align 8, !tbaa !191
-  store i64 3415255122557630565, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 104
-  store i64 8, ptr %i.n, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 3415255122557630565>, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 120
   store i8 0, ptr %i.o, align 8, !tbaa !196
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 128
@@ -1048,11 +1044,10 @@ bb.a:
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 150
   store i8 0, ptr %i.s, align 2, !tbaa !196
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 160
-  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 176 ; 3 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 176 ; 2 uses
   store ptr %i.u, ptr %i.t, align 8, !tbaa !191
-  store i64 3415249560676820333, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 168
-  store i64 8, ptr %i.v, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 3415249560676820333>, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 184
   store i8 0, ptr %i.w, align 8, !tbaa !196
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 192
@@ -1455,8 +1450,7 @@ bb.d:                                             ; preds = %bb.c
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 111), align 1, !tbaa !196
   store i8 2, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 120), align 8, !tbaa !2829
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 144), ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 128), align 16, !tbaa !191
-  store i64 4496118973132137532, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 144), align 16
-  store i64 8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 136), align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 4496118973132137532>, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 136), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 152), align 8, !tbaa !196
   store i8 3, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 160), align 16, !tbaa !2829
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 184), ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 168), align 8, !tbaa !191
@@ -1465,8 +1459,7 @@ bb.d:                                             ; preds = %bb.c
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 189), align 1, !tbaa !196
   store i8 3, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 200), align 8, !tbaa !2829
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 224), ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 208), align 16, !tbaa !191
-  store i64 4496684152123585340, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 224), align 16
-  store i64 8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 216), align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 4496684152123585340>, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 216), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 232), align 8, !tbaa !196
   store i8 4, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 240), align 16, !tbaa !2829
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 264), ptr getelementptr inbounds nuw (i8, ptr @_ZZN4crow4Trie3addERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmjmE11paramTraits, i64 248), align 8, !tbaa !191
@@ -1869,11 +1862,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i112: ; preds = %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stEN4crow9ci_key_eqENSC_7ci_hashENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb0EEEED2Ev.exit170, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i111
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #40
-  %i.iw = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 6 uses
+  %i.iw = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 5 uses
   store ptr %i.iw, ptr %13, align 8, !tbaa !191
-  store i64 7957695015157985100, ptr %i.iw, align 8
   %i.ix = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store i64 8, ptr %i.ix, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 7957695015157985100>, ptr %i.ix, align 8
   %i.iy = getelementptr inbounds nuw i8, ptr %13, i64 24
   store i8 0, ptr %i.iy, align 8, !tbaa !196
   call void @llvm.experimental.noalias.scope.decl(metadata !3473)
@@ -2276,11 +2268,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i: ; preds = %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stEN4crow9ci_key_eqENSC_7ci_hashENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb0EEEED2Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #40
-  %i.eo = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 6 uses
+  %i.eo = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 5 uses
   store ptr %i.eo, ptr %8, align 8, !tbaa !191
-  store i64 7957695015157985100, ptr %i.eo, align 8
   %i.ep = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 8, ptr %i.ep, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 7957695015157985100>, ptr %i.ep, align 8
   %i.eq = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i8 0, ptr %i.eq, align 8, !tbaa !196
   %i.er = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -2683,11 +2674,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i112: ; preds = %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stEN4crow9ci_key_eqENSC_7ci_hashENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb0EEEED2Ev.exit170, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i111
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #40
-  %i.iw = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 6 uses
+  %i.iw = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 5 uses
   store ptr %i.iw, ptr %13, align 8, !tbaa !191
-  store i64 7957695015157985100, ptr %i.iw, align 8
   %i.ix = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store i64 8, ptr %i.ix, align 8, !tbaa !197
+  store <2 x i64> <i64 8, i64 7957695015157985100>, ptr %i.ix, align 8
   %i.iy = getelementptr inbounds nuw i8, ptr %13, i64 24
   store i8 0, ptr %i.iy, align 8, !tbaa !196
   call void @llvm.experimental.noalias.scope.decl(metadata !3708)

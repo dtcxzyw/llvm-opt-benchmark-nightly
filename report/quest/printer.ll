@@ -205,11 +205,10 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !156
   %i.c = icmp ne i32 %i.b, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.d, ptr %3, align 8, !tbaa !30, !alias.scope !903
-  store i64 8247323802848816963, ptr %i.d, align 8, !alias.scope !903
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 8, ptr %i.e, align 8, !tbaa !36, !alias.scope !903
+  store <2 x i64> <i64 8, i64 8247323802848816963>, ptr %i.e, align 8, !alias.scope !903
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i8 0, ptr %i.f, align 8, !tbaa !35, !alias.scope !903
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
@@ -612,11 +611,10 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !156
   %i.c = icmp ne i32 %i.b, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.d, ptr %3, align 8, !tbaa !30, !alias.scope !919
-  store i64 8247323802697034052, ptr %i.d, align 8, !alias.scope !919
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 8, ptr %i.e, align 8, !tbaa !36, !alias.scope !919
+  store <2 x i64> <i64 8, i64 8247323802697034052>, ptr %i.e, align 8, !alias.scope !919
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i8 0, ptr %i.f, align 8, !tbaa !35, !alias.scope !919
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
@@ -1019,11 +1017,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i85
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i86: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit84, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i85
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #29
-  %i.fm = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 6 uses
+  %i.fm = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 5 uses
   store ptr %i.fm, ptr %12, align 8, !tbaa !30
-  store i64 8097838763274760779, ptr %i.fm, align 8
   %i.fn = getelementptr inbounds nuw i8, ptr %12, i64 8
-  store i64 8, ptr %i.fn, align 8, !tbaa !36
+  store <2 x i64> <i64 8, i64 8097838763274760779>, ptr %i.fn, align 8
   %i.fo = getelementptr inbounds nuw i8, ptr %12, i64 24
   store i8 0, ptr %i.fo, align 8, !tbaa !35
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #29
@@ -1426,8 +1423,7 @@ bb.a:
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2pnB5cxx11E, i64 25), align 1, !tbaa !35
   %i.n = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN18printer_substrings2pnB5cxx11E, ptr nonnull @__dso_handle) #29 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2pgB5cxx11E, i64 16), ptr @_ZN18printer_substrings2pgB5cxx11E, align 8, !tbaa !30
-  store i64 8462377088885026848, ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2pgB5cxx11E, i64 16), align 8
-  store i64 8, ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2pgB5cxx11E, i64 8), align 8, !tbaa !36
+  store <2 x i64> <i64 8, i64 8462377088885026848>, ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2pgB5cxx11E, i64 8), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2pgB5cxx11E, i64 24), align 8, !tbaa !35
   %i.o = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN18printer_substrings2pgB5cxx11E, ptr nonnull @__dso_handle) #29 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2igB5cxx11E, i64 16), ptr @_ZN18printer_substrings2igB5cxx11E, align 8, !tbaa !30

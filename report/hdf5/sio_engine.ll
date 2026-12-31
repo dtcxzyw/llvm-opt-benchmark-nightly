@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca [7 x i32], align 16               ; 5 uses
   %i.b = alloca [7 x i64], align 16               ; 8 uses
   %i.c = alloca [7 x ptr], align 16               ; 11 uses
-  %i.d = alloca [7 x i64], align 16               ; 11 uses
+  %i.d = alloca [7 x i64], align 16               ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.f = load i32, ptr %i.e, align 4, !tbaa !20
   %i.g = load i8, ptr @H5_libinit_g, align 1, !tbaa !26, !range !27, !noundef !28
@@ -269,42 +269,36 @@ bb.i:                                             ; preds = %bb.d
 .preheader.preheader:                             ; preds = %bb.i
   %i.z = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.x, i64 noundef 1024, ptr noundef nonnull @.str.15, i32 noundef 109) #17 ; 0 uses
   store ptr %i.x, ptr %i.c, align 16, !tbaa !22
-  store i64 0, ptr %i.d, align 16, !tbaa !16
+  store <2 x i64> zeroinitializer, ptr %i.b, align 16, !tbaa !16
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 1024 ; 2 uses
   %i.ab = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.aa, i64 noundef 1024, ptr noundef nonnull @.str.15, i32 noundef 115) #17 ; 0 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr %i.aa, ptr %i.ac, align 8, !tbaa !22
-  %1 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 0, ptr %1, align 8, !tbaa !16
+  store <2 x i64> zeroinitializer, ptr %i.d, align 16, !tbaa !16
+  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.ad = getelementptr inbounds nuw i8, ptr %i.x, i64 2048 ; 2 uses
   %i.ae = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.ad, i64 noundef 1024, ptr noundef nonnull @.str.15, i32 noundef 98) #17 ; 0 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store ptr %i.ad, ptr %i.af, align 16, !tbaa !22
   %i.ag = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 1844674407370955161, ptr %i.ag, align 16, !tbaa !16
-  store <4 x i64> zeroinitializer, ptr %i.b, align 16, !tbaa !16
+  store <2 x i64> zeroinitializer, ptr %1, align 16, !tbaa !16
   %i.ah = getelementptr inbounds nuw i8, ptr %i.x, i64 3072 ; 2 uses
   %i.ai = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.ah, i64 noundef 1024, ptr noundef nonnull @.str.15, i32 noundef 114) #17 ; 0 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store ptr %i.ah, ptr %i.aj, align 8, !tbaa !22
-  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 3689348814741910322, ptr %2, align 8, !tbaa !16
+  store <2 x i64> <i64 1844674407370955161, i64 3689348814741910322>, ptr %i.ag, align 16, !tbaa !16
   %i.ak = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store i64 0, ptr %i.ak, align 16, !tbaa !16
   %i.al = getelementptr inbounds nuw i8, ptr %i.x, i64 4096 ; 2 uses
   %i.am = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.al, i64 noundef 1024, ptr noundef nonnull @.str.15, i32 noundef 103) #17 ; 0 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store ptr %i.al, ptr %i.an, align 16, !tbaa !22
   %i.ao = getelementptr inbounds nuw i8, ptr %i.d, i64 32
-  store i64 5534023222112865483, ptr %i.ao, align 16, !tbaa !16
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  store i64 0, ptr %3, align 8, !tbaa !16
+  store <2 x i64> zeroinitializer, ptr %i.ak, align 16, !tbaa !16
   %i.ap = getelementptr inbounds nuw i8, ptr %i.x, i64 5120 ; 2 uses
   %i.aq = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.ap, i64 noundef 1024, ptr noundef nonnull @.str.15, i32 noundef 108) #17 ; 0 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   store ptr %i.ap, ptr %i.ar, align 8, !tbaa !22
-  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 40
-  store i64 7378697629483820644, ptr %4, align 8, !tbaa !16
+  store <2 x i64> <i64 5534023222112865483, i64 7378697629483820644>, ptr %i.ao, align 16, !tbaa !16
   %i.as = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   store i64 0, ptr %i.as, align 16, !tbaa !16
   %i.at = getelementptr inbounds nuw i8, ptr %i.x, i64 6144 ; 2 uses

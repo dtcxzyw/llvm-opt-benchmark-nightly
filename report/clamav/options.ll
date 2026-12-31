@@ -18,13 +18,11 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 67016
   store i32 2, ptr %i.c, align 8, !tbaa !27
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 58600
-  store i64 9223372034707292159, ptr %i.d, align 8, !tbaa !28
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 58608
-  store i64 9223372034707292159, ptr %1, align 8, !tbaa !29
+  store <2 x i64> splat (i64 9223372034707292159), ptr %i.d, align 8, !tbaa !28
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 57412
-  store i32 2, ptr %i.e, align 4, !tbaa !30
+  store i32 2, ptr %i.e, align 4, !tbaa !29
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16408
-  store i32 1, ptr %i.f, align 8, !tbaa !31
+  store i32 1, ptr %i.f, align 8, !tbaa !30
   ret void
 }
 
@@ -37,17 +35,15 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 57408
   store i32 3, ptr %i.b, align 8, !tbaa !26
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 57484
-  store i32 0, ptr %i.c, align 4, !tbaa !32
+  store i32 0, ptr %i.c, align 4, !tbaa !31
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 67016
   store i32 2, ptr %i.d, align 8, !tbaa !27
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 58600
-  store i64 9223372034707292159, ptr %i.e, align 8, !tbaa !28
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 58608
-  store i64 9223372034707292159, ptr %1, align 8, !tbaa !29
+  store <2 x i64> splat (i64 9223372034707292159), ptr %i.e, align 8, !tbaa !28
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 57412
-  store i32 2, ptr %i.f, align 4, !tbaa !30
+  store i32 2, ptr %i.f, align 4, !tbaa !29
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16408
-  store i32 1, ptr %i.g, align 8, !tbaa !31
+  store i32 1, ptr %i.g, align 8, !tbaa !30
   ret void
 }
 
@@ -89,9 +85,8 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !25 = !{!24, !9, i64 16}
 !26 = !{!24, !5, i64 57408}
 !27 = !{!24, !22, i64 67016}
-!28 = !{!24, !9, i64 58600}
-!29 = !{!24, !9, i64 58608}
-!30 = !{!24, !15, i64 57412}
-!31 = !{!24, !10, i64 16408}
-!32 = !{!24, !5, i64 57484}
+!28 = !{!9, !9, i64 0}
+!29 = !{!24, !15, i64 57412}
+!30 = !{!24, !10, i64 16408}
+!31 = !{!24, !5, i64 57484}
 end_hunk_0

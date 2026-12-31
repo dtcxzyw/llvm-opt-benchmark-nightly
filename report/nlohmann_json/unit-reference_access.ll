@@ -204,7 +204,7 @@ define internal void @_ZL19DOCTEST_ANON_FUNC_2v() #3 personality ptr @__gxx_pers
   %120 = alloca %"class.doctest::String", align 8 ; 7 uses
   %121 = alloca %"struct.doctest::detail::Subcase", align 8 ; 7 uses
   %122 = alloca %"class.doctest::String", align 8 ; 7 uses
-  %123 = alloca %"class.nlohmann::json_abi_v3_12_0::basic_json", align 8 ; 21 uses
+  %123 = alloca %"class.nlohmann::json_abi_v3_12_0::basic_json", align 16 ; 21 uses
   %124 = alloca %"struct.doctest::detail::Result", align 8 ; 7 uses
   %125 = alloca %"struct.doctest::detail::Expression_lhs.29", align 8 ; 6 uses
   %126 = alloca %"struct.doctest::detail::ExpressionDecomposer", align 4 ; 5 uses
@@ -607,10 +607,9 @@ bb.xz:                                            ; preds = %bb.xy
 
 bb.ya:                                            ; preds = %bb.xz
   call void @llvm.lifetime.start.p0(ptr nonnull %123) #26
-  %i.anc = getelementptr inbounds nuw i8, ptr %123, i64 8 ; 4 uses
-  store i64 0, ptr %123, align 8
-  store i8 4, ptr %123, align 8, !tbaa !28
-  store i64 0, ptr %i.anc, align 8, !tbaa !36
+  %i.anc = getelementptr inbounds nuw i8, ptr %123, i64 8 ; 3 uses
+  store <2 x i64> zeroinitializer, ptr %123, align 16
+  store i8 4, ptr %123, align 16, !tbaa !28
   %i.and = invoke noundef nonnull align 1 dereferenceable(1) ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE12get_ref_implIRbSD_EET_RT0_(ptr noundef nonnull align 8 dereferenceable(16) %123)
           to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE7get_refIRbTnNSt9enable_ifIXsr3std12is_referenceIT_EE5valueEiE4typeELi0EEESH_v.exit1479 unwind label %bb.zi ; 2 uses
 
@@ -627,7 +626,7 @@ bb.yb:                                            ; preds = %_ZN8nlohmann16json_
   %.sroa.2122.0..sroa_idx = getelementptr inbounds nuw i8, ptr %125, i64 8
   store i32 %i.ane, ptr %.sroa.2122.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p) #26
-  %i.anf = load i8, ptr %123, align 8, !tbaa !28
+  %i.anf = load i8, ptr %123, align 16, !tbaa !28
   %i.ang = icmp eq i8 %i.anf, 4
   %i.anh = select i1 %i.ang, ptr %i.anc, ptr null
   store ptr %i.anh, ptr %i.p, align 8, !tbaa !70
@@ -696,7 +695,7 @@ bb.yi:                                            ; preds = %_ZN8nlohmann16json_
   %.sroa.2112.0..sroa_idx = getelementptr inbounds nuw i8, ptr %131, i64 8
   store i32 %i.anp, ptr %.sroa.2112.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #26
-  %i.anq = load i8, ptr %123, align 8, !tbaa !28
+  %i.anq = load i8, ptr %123, align 16, !tbaa !28
   %i.anr = icmp eq i8 %i.anq, 4
   %i.ans = select i1 %i.anr, ptr %i.anc, ptr null
   store ptr %i.ans, ptr %i.r, align 8, !tbaa !70
@@ -1099,7 +1098,7 @@ bb.aey:                                           ; preds = %bb.aex, %bb.ael
   br label %bb.afb
 
 bb.aez:                                           ; preds = %bb.aef, %bb.aew
-  %i.aub = load i8, ptr %123, align 8, !tbaa !40
+  %i.aub = load i8, ptr %123, align 16, !tbaa !40
   invoke void @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE10json_value7destroyENS0_6detail7value_tE(ptr noundef nonnull align 8 dereferenceable(8) %i.anc, i8 noundef zeroext %i.aub)
           to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit1496 unwind label %bb.afa, !inline_history !41
 

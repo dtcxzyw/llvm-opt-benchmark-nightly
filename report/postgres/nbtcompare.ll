@@ -202,14 +202,12 @@ define dso_local noundef i64 @btint8skipsupport(ptr nofree noundef readonly capt
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load i64, ptr %i.a, align 8
-  %i.c = inttoptr i64 %i.b to ptr                 ; 4 uses
+  %i.c = inttoptr i64 %i.b to ptr                 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store ptr @int8_decrement, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store ptr @int8_increment, ptr %i.e, align 8
-  store i64 -9223372036854775808, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 9223372036854775807, ptr %1, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 9223372036854775807>, ptr %i.c, align 8
   ret i64 0
 }
 
@@ -353,14 +351,12 @@ define dso_local noundef i64 @btoidskipsupport(ptr nofree noundef readonly captu
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load i64, ptr %i.a, align 8
-  %i.c = inttoptr i64 %i.b to ptr                 ; 4 uses
+  %i.c = inttoptr i64 %i.b to ptr                 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store ptr @oid_decrement, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store ptr @oid_increment, ptr %i.e, align 8
-  store i64 0, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 4294967295, ptr %1, align 8
+  store <2 x i64> <i64 0, i64 4294967295>, ptr %i.c, align 8
   ret i64 0
 }
 

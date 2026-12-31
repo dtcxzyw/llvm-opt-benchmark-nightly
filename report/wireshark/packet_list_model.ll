@@ -204,12 +204,10 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.v = invoke noalias noundef dereferenceable_or_null(16) ptr @_Znwm(i64 noundef 16) #31
-          to label %bb.f unwind label %bb.j       ; 3 uses
+          to label %bb.f unwind label %bb.j       ; 2 uses
 
 bb.f:                                             ; preds = %bb.e
-  store i64 -9223372036854775808, ptr %i.v, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.v, i64 8
-  store i64 -9223372036854775808, ptr %4, align 8
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.v, align 8
   %i.w = getelementptr i8, ptr %0, i64 224
   store ptr %i.v, ptr %i.w, align 8
   %i.x = invoke noundef ptr @_ZN12ThemeManager8instanceEv()

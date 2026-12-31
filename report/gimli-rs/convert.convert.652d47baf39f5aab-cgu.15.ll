@@ -205,7 +205,7 @@ bb.a:
   %i.am = alloca [24 x i8], align 8               ; 4 uses
   %i.an = alloca [16 x i8], align 8               ; 7 uses
   %i.ao = alloca [24 x i8], align 8               ; 6 uses
-  %i.ap = alloca [232 x i8], align 8              ; 29 uses
+  %i.ap = alloca [232 x i8], align 8              ; 28 uses
   %.sroa.16 = alloca [3 x i8], align 1            ; 13 uses
   %i.aq = alloca [32 x i8], align 8               ; 7 uses
   %i.ar = alloca [424 x i8], align 8              ; 11 uses
@@ -608,11 +608,9 @@ bb.et:                                            ; preds = %bb.eo, %bb.eo, %bb.
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.597.0..sroa_idx, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4102.0..sroa_idx, align 8
   %.sroa.5103.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 88
-  store i64 0, ptr %.sroa.5103.0..sroa_idx, align 8
   %i.kg = getelementptr inbounds nuw i8, ptr %i.ap, i64 144
   store i64 -2, ptr %i.kg, align 8
-  %0 = getelementptr inbounds nuw i8, ptr %i.ap, i64 96
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.5103.0..sroa_idx, align 8
   %.sroa.4108.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 104
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4108.0..sroa_idx, align 8
   %.sroa.5109.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 112

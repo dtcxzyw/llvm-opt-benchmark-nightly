@@ -205,7 +205,7 @@ define internal fastcc noundef nonnull ptr @"_ZN68_$LT$alloc..sync..Arc$LT$T$GT$
 bb.a:
   %.sroa.4.sroa.0.i = alloca [48 x i8], align 8   ; 2 uses
   tail call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #42
-  %i.a = tail call noalias noundef align 8 dereferenceable_or_null(240) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 240, i64 noundef range(i64 1, -9223372036854775807) 8) #42 ; 17 uses
+  %i.a = tail call noalias noundef align 8 dereferenceable_or_null(240) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 240, i64 noundef range(i64 1, -9223372036854775807) 8) #42 ; 16 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %"_ZN5alloc5boxed16Box$LT$T$C$A$GT$13new_uninit_in17hfb2bafc2f1023ccbE.exit", !prof !19
 
@@ -251,9 +251,7 @@ bb.c:                                             ; preds = %.noexc, %._ZN4core3
   %.sroa.47.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 1, ptr %.sroa.47.0..sroa_idx, align 8
   %.sroa.58.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 0, ptr %.sroa.58.0..sroa_idx, align 8
-  %.sroa.58.sroa.4.0..sroa.58.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 -9223372036854775808, ptr %.sroa.58.sroa.4.0..sroa.58.0..sroa_idx.sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775808>, ptr %.sroa.58.0..sroa_idx, align 8
   %.sroa.58.sroa.5.0..sroa.58.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.58.sroa.5.0..sroa.58.0..sroa_idx.sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.4.sroa.0.i, i64 48, i1 false)
   %.sroa.58.sroa.6.0..sroa.58.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 80

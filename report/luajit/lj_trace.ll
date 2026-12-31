@@ -205,22 +205,16 @@ bb.a:
   %i.b = ptrtoint ptr %i.a to i64
   %i.c = add nsw i64 %i.b, 15
   %i.d = and i64 %i.c, -16
-  %i.e = inttoptr i64 %i.d to ptr                 ; 2 uses
-  store i64 9223372036854775807, ptr %i.e, align 16, !tbaa !11
-  %1 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 9223372036854775807, ptr %1, align 8, !tbaa !11
+  %i.e = inttoptr i64 %i.d to ptr
+  store <2 x i64> splat (i64 9223372036854775807), ptr %i.e, align 16, !tbaa !11
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1024
   %i.g = ptrtoint ptr %i.f to i64
   %i.h = add nsw i64 %i.g, 15
   %i.i = and i64 %i.h, -16
-  %i.j = inttoptr i64 %i.i to ptr                 ; 2 uses
-  store i64 -9223372036854775808, ptr %i.j, align 16, !tbaa !11
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 -9223372036854775808, ptr %2, align 8, !tbaa !11
+  %i.j = inttoptr i64 %i.i to ptr
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.j, align 16, !tbaa !11
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1048
-  store i64 -4327959241903046656, ptr %i.k, align 8, !tbaa !11
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1056
-  store i64 4843621399236968448, ptr %3, align 8, !tbaa !11
+  store <2 x i64> <i64 -4327959241903046656, i64 4843621399236968448>, ptr %i.k, align 8, !tbaa !11
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 1064
   store i64 4895412794951729152, ptr %i.l, align 8, !tbaa !11
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1004

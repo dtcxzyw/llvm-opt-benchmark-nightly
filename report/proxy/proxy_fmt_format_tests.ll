@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %_ZZN3fmt3v12
 define linkonce_odr dso_local ptr @_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEfTnNSt9enable_ifIXsr13is_fast_floatIT1_EE5valueEiE4typeELi0EEET0_S9_S6_(ptr %0, float noundef %1) local_unnamed_addr #2 comdat {
 bb.a:
   %i.a = alloca [11 x i32], align 16              ; 4 uses
-  %2 = alloca %"struct.fmt::v12::format_specs", align 8 ; 5 uses
+  %2 = alloca %"struct.fmt::v12::format_specs", align 16 ; 4 uses
   %3 = alloca %class.anon.97, align 8             ; 5 uses
   %4 = alloca %"struct.fmt::v12::detail::dragonbox::decimal_fp", align 8 ; 4 uses
   %5 = alloca %"struct.fmt::v12::format_specs", align 4 ; 7 uses
@@ -219,9 +219,7 @@ bb.a:
 _ZN3fmt3v126detail15write_nonfiniteIwNS0_14basic_appenderIwEEEET0_S5_bNS0_12format_specsENS0_4signE.exit: ; preds = %bb.a
   %i.f = fcmp uno float %1, 0.000000e+00
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i64 137438986240, ptr %2, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 -4294967296, ptr %6, align 8
+  store <2 x i64> <i64 137438986240, i64 -4294967296>, ptr %2, align 16
   %i.g = select i1 %i.f, ptr @.str.60, ptr @.str.62
   %.not.not.i = icmp sgt i32 %i.b, -1
   %i.h = select i1 %.not.not.i, i64 3, i64 4      ; 2 uses
@@ -624,7 +622,7 @@ _ZN3fmt3v126detail17do_format_decimalIwjEEPT_S4_T0_i.exit42: ; preds = %bb.i, %b
 define linkonce_odr dso_local ptr @_ZN3fmt3v126detail5writeIwNS0_14basic_appenderIwEEdTnNSt9enable_ifIXsr13is_fast_floatIT1_EE5valueEiE4typeELi0EEET0_S9_S6_(ptr %0, double noundef %1) local_unnamed_addr #2 comdat {
 bb.a:
   %i.a = alloca [21 x i32], align 16              ; 4 uses
-  %2 = alloca %"struct.fmt::v12::format_specs", align 8 ; 5 uses
+  %2 = alloca %"struct.fmt::v12::format_specs", align 16 ; 4 uses
   %3 = alloca %class.anon.97, align 8             ; 5 uses
   %4 = alloca %"struct.fmt::v12::detail::dragonbox::decimal_fp.101", align 8 ; 5 uses
   %5 = alloca %"struct.fmt::v12::format_specs", align 4 ; 7 uses
@@ -639,9 +637,7 @@ bb.a:
 _ZN3fmt3v126detail15write_nonfiniteIwNS0_14basic_appenderIwEEEET0_S5_bNS0_12format_specsENS0_4signE.exit: ; preds = %bb.a
   %i.g = fcmp uno double %1, 0.000000e+00
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i64 137438986240, ptr %2, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 -4294967296, ptr %6, align 8
+  store <2 x i64> <i64 137438986240, i64 -4294967296>, ptr %2, align 16
   %i.h = select i1 %i.g, ptr @.str.60, ptr @.str.62
   %.not.not.i = icmp sgt i64 %i.b, -1
   %i.i = select i1 %.not.not.i, i64 3, i64 4      ; 2 uses
@@ -1044,13 +1040,12 @@ bb.a:
   store i64 19, ptr %i.c, align 8, !tbaa !81
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 19
   store i8 0, ptr %i.d, align 1, !tbaa !77
-  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 7 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
   store ptr %i.e, ptr %5, align 8, !tbaa !175
   %i.f = invoke noalias noundef nonnull dereferenceable(61) ptr @_Znwm(i64 noundef 61) #30
           to label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i unwind label %bb.g ; 3 uses
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.a
-  store i64 0, ptr %i.e, align 8, !tbaa !77
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(60) %i.f, ptr noundef nonnull align 1 dereferenceable(60) @.str.2, i64 60, i1 false)
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 60
@@ -1061,7 +1056,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 60, ptr %i.j, align 8, !tbaa !81
   store ptr %i.e, ptr %5, align 8, !tbaa !82
-  store i64 0, ptr %i.g, align 8, !tbaa !81
+  store <2 x i64> zeroinitializer, ptr %i.g, align 8, !tbaa !77
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 32
   store i32 40, ptr %i.k, align 8, !tbaa !824
   %i.l = invoke noundef ptr @_ZN7testing8internal13GetTestTypeIdEv()
@@ -1187,13 +1182,12 @@ __cxx_global_var_init.exit:                       ; preds = %_ZNSt7__cxx1112basi
   store i64 19, ptr %i.at, align 8, !tbaa !81
   %i.au = getelementptr inbounds nuw i8, ptr %i.as, i64 19
   store i8 0, ptr %i.au, align 1, !tbaa !77
-  %i.av = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
+  %i.av = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
   store ptr %i.av, ptr %2, align 8, !tbaa !175
   %i.aw = invoke noalias noundef nonnull dereferenceable(61) ptr @_Znwm(i64 noundef 61) #30
           to label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i unwind label %bb.n ; 3 uses
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i: ; preds = %__cxx_global_var_init.exit
-  store i64 0, ptr %i.av, align 8, !tbaa !77
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(60) %i.aw, ptr noundef nonnull align 1 dereferenceable(60) @.str.2, i64 60, i1 false)
   %i.ax = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ay = getelementptr inbounds nuw i8, ptr %i.aw, i64 60
@@ -1204,7 +1198,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i: ; 
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 60, ptr %i.ba, align 8, !tbaa !81
   store ptr %i.av, ptr %2, align 8, !tbaa !82
-  store i64 0, ptr %i.ax, align 8, !tbaa !81
+  store <2 x i64> zeroinitializer, ptr %i.ax, align 8, !tbaa !77
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i32 47, ptr %i.bb, align 8, !tbaa !824
   %i.bc = invoke noundef ptr @_ZN7testing8internal13GetTestTypeIdEv()

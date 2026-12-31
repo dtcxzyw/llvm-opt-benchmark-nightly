@@ -27,9 +27,7 @@ define dso_local void @PHP_3TIGERInit(ptr nofree noundef writeonly captures(none
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.a, i8 0, i64 80, i1 false)
-  store i64 81985529216486895, ptr %0, align 8, !tbaa !13
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -81985529216486896, ptr %2, align 8, !tbaa !13
+  store <2 x i64> <i64 81985529216486895, i64 -81985529216486896>, ptr %0, align 8, !tbaa !13
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 -1110518062304271993, ptr %i.b, align 8, !tbaa !13
   ret void
@@ -45,9 +43,7 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.a, i8 0, i64 80, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 100
   store i8 1, ptr %i.b, align 4
-  store i64 81985529216486895, ptr %0, align 8, !tbaa !13
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -81985529216486896, ptr %2, align 8, !tbaa !13
+  store <2 x i64> <i64 81985529216486895, i64 -81985529216486896>, ptr %0, align 8, !tbaa !13
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 -1110518062304271993, ptr %i.c, align 8, !tbaa !13
   ret void

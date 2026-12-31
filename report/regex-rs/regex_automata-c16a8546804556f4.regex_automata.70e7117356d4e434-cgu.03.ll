@@ -204,7 +204,7 @@ bb.a:
     #dbg_declare(ptr poison, !10403, !DIExpression(DW_OP_LLVM_fragment, 96, 928), !9359)
   %i.p = alloca [4 x i8], align 4                 ; 5 uses
   %i.q = alloca [16 x i8], align 8                ; 4 uses
-  %i.r = alloca [56 x i8], align 8                ; 12 uses
+  %i.r = alloca [56 x i8], align 8                ; 11 uses
     #dbg_value(ptr poison, !10543, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !9377)
     #dbg_value(ptr poison, !10543, !DIExpression(DW_OP_LLVM_fragment, 8, 8), !9377)
     #dbg_value(ptr poison, !10543, !DIExpression(DW_OP_LLVM_fragment, 16, 8), !9377)
@@ -556,8 +556,6 @@ bb.h:                                             ; preds = %bb.d
     #dbg_value(i64 %i.ay, !10770, !DIExpression(), !9485)
     #dbg_declare(ptr %i.r, !10774, !DIExpression(), !9486)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !dbg !11564, !noalias !10776
-  %3 = getelementptr inbounds nuw i8, ptr %i.r, i64 48, !dbg !11565
-  store i64 0, ptr %3, align 8, !dbg !11565, !noalias !10776
   store i64 0, ptr %i.r, align 8, !dbg !11565, !noalias !10776
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8, !dbg !11565
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.4.0..sroa_idx.i.i, align 8, !dbg !11565, !noalias !10776
@@ -567,7 +565,7 @@ bb.h:                                             ; preds = %bb.d
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx.i.i, i8 0, i64 16, i1 false), !dbg !11565, !noalias !10776
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx.i.i, align 8, !dbg !11565, !noalias !10776
   %.sroa.53.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 40, !dbg !11565
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i.i, align 8, !dbg !11565, !noalias !10776
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i.i, align 8, !dbg !11565, !noalias !10776
     #dbg_value(ptr %i.r, !10777, !DIExpression(), !9493)
     #dbg_value(i64 %i.ay, !10781, !DIExpression(), !9493)
   %i.ba = icmp ult i64 %i.ay, 2147483648, !dbg !11566
@@ -899,11 +897,9 @@ bb.ad:                                            ; preds = %._crit_edge.i
           to label %bb.af unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !dbg !11611, !noalias !10813
 
 bb.ae:                                            ; preds = %._crit_edge.i
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !11612
-  store i64 -9223372036854775799, ptr %4, align 8, !dbg !11612, !alias.scope !10813
   %.sroa.478.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !11612
   store i64 4194303, ptr %.sroa.478.0..sroa_idx.i, align 8, !dbg !11612, !alias.scope !10813
-  store i64 -1, ptr %0, align 8, !dbg !11612, !alias.scope !10813
+  store <2 x i64> <i64 -1, i64 -9223372036854775799>, ptr %0, align 8, !dbg !11612, !alias.scope !10813
   br label %bb.du, !dbg !11613
 
 bb.af:                                            ; preds = %bb.ad
@@ -1045,13 +1041,11 @@ bb.am:                                            ; preds = %bb.al
   br label %bb.ao, !dbg !11654
 
 bb.an:                                            ; preds = %bb.af
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !11655
-  store i64 -9223372036854775796, ptr %5, align 8, !dbg !11655, !alias.scope !10813
   %.sroa.485.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !11655
   store ptr @22, ptr %.sroa.485.0..sroa_idx.i, align 8, !dbg !11655, !alias.scope !10813
   %.sroa.586.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24, !dbg !11655
   store i64 46, ptr %.sroa.586.0..sroa_idx.i, align 8, !dbg !11655, !alias.scope !10813
-  store i64 -1, ptr %0, align 8, !dbg !11655, !alias.scope !10813
+  store <2 x i64> <i64 -1, i64 -9223372036854775796>, ptr %0, align 8, !dbg !11655, !alias.scope !10813
   br label %bb.du, !dbg !11613
 
 bb.ao:                                            ; preds = %bb.am, %bb.ah, %bb.ag
@@ -1454,13 +1448,11 @@ bb.dr:                                            ; preds = %bb.cl
   br i1 %i.mn, label %bb.dt, label %.invoke775.i, !dbg !11917
 
 bb.ds:                                            ; preds = %bb.cl
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !11918
-  store i64 -9223372036854775796, ptr %6, align 8, !dbg !11918, !alias.scope !10813
   %.sroa.4145.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !11918
   store ptr @23, ptr %.sroa.4145.0..sroa_idx.i, align 8, !dbg !11918, !alias.scope !10813
   %.sroa.5146.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24, !dbg !11918
   store i64 43, ptr %.sroa.5146.0..sroa_idx.i, align 8, !dbg !11918, !alias.scope !10813
-  store i64 -1, ptr %0, align 8, !dbg !11918, !alias.scope !10813
+  store <2 x i64> <i64 -1, i64 -9223372036854775796>, ptr %0, align 8, !dbg !11918, !alias.scope !10813
   br label %bb.du, !dbg !11827
 
 bb.dt:                                            ; preds = %bb.dr
@@ -1523,11 +1515,9 @@ bb.du:                                            ; preds = %.loopexit435.i, %bb
     #dbg_value(i32 poison, !11009, !DIExpression(), !9718)
     #dbg_value(!DIArgList(i32 poison, i32 %.sroa.0.016.ph.i.ph.i), !10393, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_constu, 18446744073709551615, DW_OP_xor, DW_OP_and, DW_OP_stack_value), !9704)
     #dbg_value(i32 %.sroa.0.016.ph.i.ph.i, !10394, !DIExpression(), !9719)
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !11928
-  store i64 -9223372036854775798, ptr %7, align 8, !dbg !11928, !alias.scope !10813
   %.sroa.472.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !11928
   store i32 %.sroa.0.016.ph.i.ph.i, ptr %.sroa.472.0..sroa_idx.i, align 8, !dbg !11928, !alias.scope !10813
-  store i64 -1, ptr %0, align 8, !dbg !11928, !alias.scope !10813
+  store <2 x i64> <i64 -1, i64 -9223372036854775798>, ptr %0, align 8, !dbg !11928, !alias.scope !10813
   br label %bb.du, !dbg !11613
 
 _RNvMs0_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB5_15InternalBuilder5build.exit: ; preds = %bb.bw, %bb.du

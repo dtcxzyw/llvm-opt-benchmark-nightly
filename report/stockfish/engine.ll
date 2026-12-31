@@ -205,11 +205,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i336:
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit340: ; preds = %_ZNSt14_Function_baseD2Ev.exit335, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i336
   call void @llvm.lifetime.end.p0(ptr nonnull %57) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %60) #28
-  %i.aas = getelementptr inbounds nuw i8, ptr %60, i64 16 ; 4 uses
+  %i.aas = getelementptr inbounds nuw i8, ptr %60, i64 16 ; 3 uses
   store ptr %i.aas, ptr %60, align 8, !tbaa !177
-  store i64 7308332046502426181, ptr %i.aas, align 8
   %i.aat = getelementptr inbounds nuw i8, ptr %60, i64 8
-  store i64 8, ptr %i.aat, align 8, !tbaa !180
+  store <2 x i64> <i64 8, i64 7308332046502426181>, ptr %i.aat, align 8
   %i.aau = getelementptr inbounds nuw i8, ptr %60, i64 24
   store i8 0, ptr %i.aau, align 8, !tbaa !181
   call void @llvm.lifetime.start.p0(ptr nonnull %61) #28
@@ -612,11 +611,10 @@ _ZNK9Stockfish24SystemWideSharedConstantINS_4Eval4NNUE8NetworksEEdeEv.exit: ; pr
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1224 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
-  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   store ptr %i.i, ptr %2, align 8, !tbaa !177
-  store i64 7308332046502426181, ptr %i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 8, ptr %i.j, align 8, !tbaa !180
+  store <2 x i64> <i64 8, i64 7308332046502426181>, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i8 0, ptr %i.k, align 8, !tbaa !181
   %i.l = call noundef nonnull align 8 dereferenceable(152) ptr @_ZNK9Stockfish10OptionsMapixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(80) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %2) #28
@@ -809,11 +807,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; pr
   %.0.i.i = load ptr, ptr %.0.in.i.i, align 8, !tbaa !209
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1224 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #28
-  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   store ptr %i.i, ptr %3, align 8, !tbaa !177
-  store i64 7308332046502426181, ptr %i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 8, ptr %i.j, align 8, !tbaa !180
+  store <2 x i64> <i64 8, i64 7308332046502426181>, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i8 0, ptr %i.k, align 8, !tbaa !181
   %i.l = call noundef nonnull align 8 dereferenceable(152) ptr @_ZNK9Stockfish10OptionsMapixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(80) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %3) #28

@@ -205,7 +205,7 @@ bb.a:
   %1 = alloca %struct.mbedtls_camellia_context, align 4 ; 7 uses
   %2 = alloca %struct.mbedtls_camellia_context, align 4 ; 13 uses
   %i.a = alloca [32 x i8], align 16               ; 15 uses
-  %i.b = alloca [64 x i8], align 16               ; 41 uses
+  %i.b = alloca [64 x i8], align 16               ; 40 uses
   %i.c = alloca [16 x i8], align 16               ; 7 uses
   %i.d = alloca [16 x i8], align 16               ; 6 uses
   %3 = alloca %struct.mbedtls_camellia_context, align 4 ; 25 uses
@@ -487,8 +487,7 @@ bb.g:                                             ; preds = %.thread
   br label %.loopexit189
 
 .loopexit189:                                     ; preds = %bb.f, %bb.g
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 196
-  %i.df = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %i.df = getelementptr inbounds nuw i8, ptr %1, i64 196
   br label %.backedge188
 
 .backedge188:                                     ; preds = %.backedge188.backedge, %.loopexit189
@@ -531,7 +530,7 @@ bb.j:                                             ; preds = %bb.i
   %i.dy = select i1 %i.dx, i32 8, i32 0           ; 2 uses
   %i.dz = shl nuw nsw i32 %i.dy, 1
   %i.ea = zext nneg i32 %i.dz to i64
-  %i.eb = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %i.ea ; 2 uses
+  %i.eb = getelementptr inbounds nuw [4 x i8], ptr %i.df, i64 %i.ea ; 2 uses
   %i.ec = load <4 x i32>, ptr %i.eb, align 4, !tbaa !14
   store <4 x i32> %i.ec, ptr %i.e, align 4, !tbaa !14
   %i.ed = or disjoint i32 %i.dy, 22
@@ -603,8 +602,7 @@ bb.k:                                             ; preds = %bb.k, %.prol.prehea
   %i.fb = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %3, ptr noundef nonnull %i.a, i32 noundef %i.du) ; 0 uses
   %i.fc = getelementptr inbounds nuw [48 x i8], ptr @camellia_test_cbc_cipher, i64 %i.dn ; 4 uses
   %.sroa.0.0.copyload218 = load <2 x i64>, ptr %i.fc, align 16
-  store i64 -7955251216295083925, ptr %i.b, align 16
-  store i64 2673342122562958561, ptr %i.df, align 8
+  store <2 x i64> <i64 -7955251216295083925, i64 2673342122562958561>, ptr %i.b, align 16
   %i.fd = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
   %i.fe = load i128, ptr %i.b, align 16
   %i.ff = load i128, ptr %i.fc, align 1

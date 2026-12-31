@@ -205,13 +205,11 @@ bb.cd:                                            ; preds = %bb.ca
 
 bb.ce:                                            ; preds = %bb.cd
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ax), !noalias !6908
-  %9 = getelementptr inbounds nuw i8, ptr %i.ax, i64 24 ; 2 uses
-  store i64 -9223372036854775808, ptr %9, align 8, !noalias !6908
   store i64 0, ptr %i.ax, align 8, !noalias !6908
   %.sroa.44.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.44.0..sroa_idx.i.i, align 8, !noalias !6908
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !6908
+  store <2 x i64> <i64 0, i64 -9223372036854775808>, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !6908
   call void @llvm.experimental.noalias.scope.decl(metadata !6909)
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #40, !noalias !6910
   %i.ng = call noundef dereferenceable_or_null(27) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 27, i64 noundef range(i64 1, 9) 1) #40, !noalias !6910 ; 3 uses
@@ -232,6 +230,7 @@ common.resume.i.i:                                ; preds = %bb.cf
   br label %.body.i
 
 "_ZN8smallvec17SmallVec$LT$A$GT$4push17ha0f14bea5d93671aE.exit.i.i": ; preds = %bb.ce
+  %9 = getelementptr inbounds nuw i8, ptr %i.ax, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(27) %i.ng, ptr noundef nonnull align 1 dereferenceable(27) @137, i64 27, i1 false), !noalias !6912
   %i.nj = getelementptr inbounds nuw i8, ptr %i.ax, i64 32
   store i64 27, ptr %9, align 8, !alias.scope !6909, !noalias !6908
@@ -634,7 +633,7 @@ bb.a:
   %i.al = alloca [24 x i8], align 8               ; 4 uses
   %i.am = alloca [24 x i8], align 8               ; 6 uses
   %i.an = alloca [24 x i8], align 8               ; 5 uses
-  %i.ao = alloca [56 x i8], align 8               ; 7 uses
+  %i.ao = alloca [56 x i8], align 16              ; 6 uses
   %i.ap = alloca [24 x i8], align 8               ; 6 uses
   %i.aq = alloca [24 x i8], align 8               ; 4 uses
   %i.ar = alloca [24 x i8], align 8               ; 6 uses
@@ -1037,10 +1036,8 @@ bb.ael:                                           ; preds = %._crit_edge3518
 bb.aem:                                           ; preds = %bb.ael
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ao)
   %i.bky = getelementptr inbounds nuw i8, ptr %i.ao, i64 48
-  store i8 0, ptr %i.bky, align 8
-  store i64 -9223372036854775808, ptr %i.ao, align 8
-  %.sroa.4728.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
-  store i64 1, ptr %.sroa.4728.0..sroa_idx, align 8
+  store i8 0, ptr %i.bky, align 16
+  store <2 x i64> <i64 -9223372036854775808, i64 1>, ptr %i.ao, align 16
   %i.bkz = getelementptr inbounds nuw i8, ptr %i.ao, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bkz, ptr noundef nonnull align 8 dereferenceable(24) @62, i64 24, i1 false)
   %i.bla = invoke fastcc noundef nonnull ptr @_ZN16nickel_lang_core4eval5value12ValueBlockRc6encode17hf7e6844a27316b94E(ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.ao, i32 noundef -1)
@@ -1443,7 +1440,7 @@ begin_hunk_3_@"_ZN16nickel_lang_core4eval9operation69_$LT$impl$u20$nickel_lang_c
   %i.zn = alloca [56 x i8], align 8               ; 4 uses
   %i.zo = alloca [32 x i8], align 8               ; 5 uses
   %i.zp = alloca [56 x i8], align 8               ; 7 uses
-  %i.zq = alloca [56 x i8], align 8               ; 8 uses
+  %i.zq = alloca [56 x i8], align 16              ; 7 uses
   %i.zr = alloca [8 x i8], align 8                ; 5 uses
   %i.zs = alloca [8 x i8], align 8                ; 4 uses
   %i.zt = alloca [24 x i8], align 8               ; 6 uses
@@ -1846,10 +1843,8 @@ bb.auj:                                           ; preds = %bb.aui
 "_ZN11malachite_q10comparison24partial_eq_primitive_int83_$LT$impl$u20$core..cmp..PartialEq$LT$i32$GT$$u20$for$u20$malachite_q..Rational$GT$2eq17h52ab4dc33db79955E.exit.thread": ; preds = %bb.auj, %bb.aui, %"_ZN11malachite_q10comparison24partial_eq_primitive_int83_$LT$impl$u20$core..cmp..PartialEq$LT$i32$GT$$u20$for$u20$malachite_q..Rational$GT$2eq17h52ab4dc33db79955E.exit"
   call void @llvm.lifetime.start.p0(ptr nonnull %i.zq)
   %i.efz = getelementptr inbounds nuw i8, ptr %i.zq, i64 48
-  store i8 1, ptr %i.efz, align 8
-  store i64 -9223372036854775808, ptr %i.zq, align 8
-  %.sroa.4693.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.zq, i64 8
-  store i64 10, ptr %.sroa.4693.0..sroa_idx, align 8
+  store i8 1, ptr %i.efz, align 16
+  store <2 x i64> <i64 -9223372036854775808, i64 10>, ptr %i.zq, align 16
   %i.ega = getelementptr inbounds nuw i8, ptr %i.zq, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ega, ptr noundef nonnull align 8 dereferenceable(24) @62, i64 24, i1 false)
   %i.egb = call fastcc noundef zeroext i1 @"_ZN62_$LT$malachite_q..Rational$u20$as$u20$core..cmp..PartialEq$GT$2eq17h8b77618d1b070774E"(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.efm, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.zq)
@@ -2252,9 +2247,7 @@ bb.c:                                             ; preds = %.noexc13.i.i.i.i.i,
   %.sroa.0.sroa.0.sroa.5.sroa.4.0..sroa.0.sroa.0.sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 264
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.0.sroa.0.sroa.5.sroa.4.0..sroa.0.sroa.0.sroa.5.0..sroa_idx.sroa_idx, align 8
   %.sroa.0.sroa.0.sroa.5.sroa.5.0..sroa.0.sroa.0.sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 272
-  store i64 0, ptr %.sroa.0.sroa.0.sroa.5.sroa.5.0..sroa.0.sroa.0.sroa.5.0..sroa_idx.sroa_idx, align 8
-  %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 280
-  store i64 -9223372036854775806, ptr %.sroa.0.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775806>, ptr %.sroa.0.sroa.0.sroa.5.sroa.5.0..sroa.0.sroa.0.sroa.5.0..sroa_idx.sroa_idx, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 336
   store ptr null, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 352
@@ -2657,7 +2650,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 6 uses
-  %i.d = alloca [48 x i8], align 8                ; 8 uses
+  %i.d = alloca [48 x i8], align 8                ; 7 uses
   %i.e = alloca [48 x i8], align 8                ; 5 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 6 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
@@ -2720,13 +2713,11 @@ common.resume:                                    ; preds = %bb.o, %bb.d, %bb.e,
 bb.f:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 -9223372036854775808, ptr %2, align 8
   store i64 0, ptr %i.d, align 8
   %.sroa.45.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.5.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775808>, ptr %.sroa.5.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #40
   %i.z = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 24, i64 noundef 8) #40 ; 4 uses
@@ -3129,7 +3120,7 @@ define void @_ZN17nickel_lang_utils12test_program14parse_extended17h07ef6709d122
 bb.a:
   %i.a = alloca [0 x i8], align 1
   %i.b = alloca [72 x i8], align 8                ; 4 uses
-  %i.c = alloca [120 x i8], align 8               ; 10 uses
+  %i.c = alloca [120 x i8], align 8               ; 9 uses
   %i.d = alloca [32 x i8], align 8                ; 8 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
   %i.f = alloca [32 x i8], align 8                ; 9 uses
@@ -3215,8 +3206,6 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store i64 -9223372036854775800, ptr %4, align 8
   %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store ptr %2, ptr %.sroa.46.0..sroa_idx, align 8
   %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 40
@@ -3227,7 +3216,7 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.46.sroa.5.0..sroa.46.0..sroa_idx.sroa_idx, i8 0, i64 24, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.414.0..sroa_idx, align 8
   %.sroa.515.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i64 0, ptr %.sroa.515.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775800>, ptr %.sroa.515.0..sroa_idx, align 8
   call void @"_ZN232_$LT$nickel_lang_parser..grammar..__parse__ExtendedTerm..ExtendedTermParser$u20$as$u20$nickel_lang_core..parser..ErrorTolerantParserCompat$LT$nickel_lang_parser..ExtendedTerm$LT$nickel_lang_core..eval..value..NickelValue$GT$$GT$$GT$19parse_strict_compat17h5ee46b025ccc3e2bE"(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.d, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(24) %1, i32 noundef %i.r, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(120) %i.c)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.x = load i32, ptr %i.d, align 8, !range !37, !noundef !17
@@ -3628,7 +3617,7 @@ bb.a:
   %i.p = alloca [72 x i8], align 8                ; 8 uses
   %.sroa.4.i = alloca [48 x i8], align 8          ; 7 uses
   %i.q = alloca [72 x i8], align 8                ; 4 uses
-  %i.r = alloca [120 x i8], align 8               ; 12 uses
+  %i.r = alloca [120 x i8], align 8               ; 11 uses
   %i.s = alloca [48 x i8], align 8                ; 13 uses
   %i.t = alloca [24 x i8], align 8                ; 6 uses
   %i.u = alloca [32 x i8], align 8                ; 9 uses
@@ -3714,8 +3703,6 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
-  %4 = getelementptr inbounds nuw i8, ptr %i.r, i64 24
-  store i64 -9223372036854775800, ptr %4, align 8
   %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 32
   store ptr %2, ptr %.sroa.46.0..sroa_idx, align 8
   %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 40
@@ -3726,7 +3713,7 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.46.sroa.5.0..sroa.46.0..sroa_idx.sroa_idx, i8 0, i64 24, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.414.0..sroa_idx, align 8
   %.sroa.515.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  store i64 0, ptr %.sroa.515.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775800>, ptr %.sroa.515.0..sroa_idx, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !16514)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i)
@@ -4129,7 +4116,7 @@ define void @_ZN17nickel_lang_utils12test_program5parse17h83c653f4b66da419E(ptr 
 bb.a:
   %i.a = alloca [0 x i8], align 1
   %i.b = alloca [72 x i8], align 8                ; 4 uses
-  %i.c = alloca [120 x i8], align 8               ; 10 uses
+  %i.c = alloca [120 x i8], align 8               ; 9 uses
   %i.d = alloca [24 x i8], align 8                ; 9 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
   %i.f = alloca [32 x i8], align 8                ; 9 uses
@@ -4215,8 +4202,6 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store i64 -9223372036854775800, ptr %4, align 8
   %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store ptr %2, ptr %.sroa.46.0..sroa_idx, align 8
   %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 40
@@ -4227,7 +4212,7 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.46.sroa.5.0..sroa.46.0..sroa_idx.sroa_idx, i8 0, i64 24, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.414.0..sroa_idx, align 8
   %.sroa.515.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i64 0, ptr %.sroa.515.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775800>, ptr %.sroa.515.0..sroa_idx, align 8
   call void @"_ZN176_$LT$nickel_lang_parser..grammar..__parse__Term..TermParser$u20$as$u20$nickel_lang_core..parser..ErrorTolerantParserCompat$LT$nickel_lang_core..eval..value..NickelValue$GT$$GT$19parse_strict_compat17ha1e72769112b2cc2E"(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.d, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(24) %1, i32 noundef %i.r, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(120) %i.c)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.x = load i64, ptr %i.d, align 8, !range !35, !noundef !17

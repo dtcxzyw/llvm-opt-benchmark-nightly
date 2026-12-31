@@ -205,7 +205,7 @@ bb.a:
   %i.h = alloca [8 x i8], align 8                 ; 4 uses
   %i.i = alloca [24 x i8], align 8                ; 6 uses
   %i.j = alloca [24 x i8], align 8                ; 6 uses
-  %i.k = alloca [48 x i8], align 8                ; 7 uses
+  %i.k = alloca [48 x i8], align 16               ; 6 uses
   %i.l = alloca [120 x i8], align 8               ; 5 uses
   %i.m = alloca [40 x i8], align 8                ; 6 uses
   %i.n = alloca [16 x i8], align 8                ; 5 uses
@@ -473,13 +473,11 @@ bb.n:                                             ; preds = %select.unfold218
 
 bb.o:                                             ; preds = %select.unfold218
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.dp, ptr noundef nonnull align 1 dereferenceable(12) @310, i64 12, i1 false), !noalias !6521
-  %5 = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 12, ptr %5, align 8
   %.sroa.4170.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store ptr %i.dp, ptr %.sroa.4170.0..sroa_idx, align 8
+  store ptr %i.dp, ptr %.sroa.4170.0..sroa_idx, align 16
   %.sroa.5171.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   store i64 12, ptr %.sroa.5171.0..sroa_idx, align 8
-  store i64 -9223372036854775808, ptr %i.k, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 12>, ptr %i.k, align 16
   invoke fastcc void @"_ZN4pest5error14Error$LT$R$GT$13new_from_span17hebe500a03703d2cbE"(ptr noalias noundef align 8 captures(address) dereferenceable(120) %i.l, ptr noalias noundef align 8 captures(address) dereferenceable(48) %i.k, ptr noalias noundef readonly align 8 captures(address) dereferenceable(32) %i.q)
           to label %bb.q unwind label %.thread334
 
@@ -882,7 +880,7 @@ bb.a:
   %i.e = alloca [24 x i8], align 8                ; 7 uses
   %i.f = alloca [24 x i8], align 8                ; 4 uses
   %i.g = alloca [72 x i8], align 8                ; 11 uses
-  %i.h = alloca [296 x i8], align 8               ; 28 uses
+  %i.h = alloca [296 x i8], align 8               ; 26 uses
   %i.i = alloca [24 x i8], align 8                ; 6 uses
   %i.j = alloca [48 x i8], align 8                ; 9 uses
   %i.k = alloca [120 x i8], align 8               ; 4 uses
@@ -997,17 +995,14 @@ bb.j:                                             ; preds = %bb.g
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 264
   store i64 %3, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !8281
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 272
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !8281
   %i.ae = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   store i64 0, ptr %i.ae, align 8, !noalias !8281
   %.sroa.5.0..sroa_idx17.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 32
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.5.0..sroa_idx17.i.i, align 8, !noalias !8281
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 40
-  store i64 0, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !noalias !8281
   %i.af = getelementptr inbounds nuw i8, ptr %i.h, i64 288
   store i8 2, ptr %i.af, align 8, !noalias !8281
-  %4 = getelementptr inbounds nuw i8, ptr %i.h, i64 48
-  store i64 0, ptr %4, align 8, !noalias !8281
+  store <2 x i64> zeroinitializer, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !noalias !8281
   %.sroa.519.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 56
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.519.0..sroa_idx.i.i, align 8, !noalias !8281
   %.sroa.720.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 64
@@ -1016,8 +1011,7 @@ bb.j:                                             ; preds = %bb.g
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.522.0..sroa_idx.i.i, align 8, !noalias !8281
   %.sroa.723.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 88
   store i64 0, ptr %.sroa.723.0..sroa_idx.i.i, align 8, !noalias !8281
-  %5 = getelementptr inbounds nuw i8, ptr %i.h, i64 280
-  store i64 0, ptr %5, align 8, !noalias !8281
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !8281
   %i.ag = getelementptr inbounds nuw i8, ptr %i.h, i64 289
   store i8 2, ptr %i.ag, align 1, !noalias !8281
   %i.ah = getelementptr inbounds nuw i8, ptr %i.h, i64 96

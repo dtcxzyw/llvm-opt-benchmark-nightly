@@ -205,8 +205,10 @@ bb.ae:                                            ; preds = %.lr.ph1489
   %.sroa.10671.1.lcssa = phi <4 x float> [ %.sroa.10671.01544, %.preheader1457.._crit_edge1515_crit_edge ], [ %.sroa.10671.2, %bb.ay ] ; 2 uses
   %.sroa.14673.1.lcssa = phi <4 x float> [ %.sroa.14673.01545, %.preheader1457.._crit_edge1515_crit_edge ], [ %.sroa.14673.2, %bb.ay ] ; 2 uses
   %.063.i.lcssa = phi i32 [ 0, %.preheader1457.._crit_edge1515_crit_edge ], [ %.164.i, %bb.ay ] ; 3 uses
-  %i.ks = getelementptr inbounds nuw [144 x i8], ptr %.1.i.i230, i64 %.065.i1546 ; 70 uses
-  store <4 x i64> splat (i64 -4294967296), ptr %i.ks, align 8, !noalias !6865
+  %i.ks = getelementptr inbounds nuw [144 x i8], ptr %.1.i.i230, i64 %.065.i1546 ; 71 uses
+  store <2 x i64> splat (i64 -4294967296), ptr %i.ks, align 8, !noalias !6865
+  %54 = getelementptr inbounds nuw i8, ptr %i.ks, i64 16
+  store <2 x i64> splat (i64 -4294967296), ptr %54, align 8, !noalias !6865
   %i.kt = getelementptr inbounds nuw i8, ptr %i.ks, i64 32 ; 2 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.ks, i64 48 ; 2 uses
   %i.kv = getelementptr inbounds nuw i8, ptr %i.ks, i64 40

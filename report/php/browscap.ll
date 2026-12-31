@@ -205,18 +205,16 @@ zend_inline_hash_func.exit61:                     ; preds = %bb.ax, %browscap_co
   %i.fu = select i1 %.not144, i32 262, i32 6
   %i.fv = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   store i32 %i.fu, ptr %i.fv, align 8, !tbaa !12
-  %i.fw = call noalias ptr @_emalloc_48() #12     ; 10 uses
+  %i.fw = call noalias ptr @_emalloc_48() #12     ; 9 uses
   store i32 1, ptr %i.fw, align 4, !tbaa !23
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fw, i64 4 ; 2 uses
   store i32 22, ptr %i.fx, align 4, !tbaa !12
-  %5 = getelementptr inbounds nuw i8, ptr %i.fw, i64 8
-  %i.fy = getelementptr inbounds nuw i8, ptr %i.fw, i64 16
-  store i64 18, ptr %i.fy, align 8, !tbaa !42
+  %i.fy = getelementptr inbounds nuw i8, ptr %i.fw, i64 8
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fw, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(18) %i.fz, ptr noundef nonnull align 1 dereferenceable(18) @.str.16, i64 18, i1 false)
   %i.ga = getelementptr inbounds nuw i8, ptr %i.fw, i64 42
   store i8 0, ptr %i.ga, align 2, !tbaa !12
-  store i64 -4609970457933061437, ptr %5, align 8, !tbaa !50
+  store <2 x i64> <i64 -4609970457933061437, i64 18>, ptr %i.fy, align 8, !tbaa !40
   %i.gb = call ptr @zend_hash_add_new(ptr noundef %i.dh, ptr noundef nonnull %i.fw, ptr noundef nonnull %4) #12 ; 0 uses
   %i.gc = load i32, ptr %i.fx, align 4, !tbaa !12
   %i.gd = and i32 %i.gc, 64
@@ -254,18 +252,16 @@ bb.ba:                                            ; preds = %zend_string_release
 zend_inline_hash_func.exit:                       ; preds = %zend_string_release_ex.exit51, %bb.ba
   %storemerge = phi i32 [ 262, %bb.ba ], [ 6, %zend_string_release_ex.exit51 ]
   store i32 %storemerge, ptr %i.fv, align 8, !tbaa !12
-  %i.go = call noalias ptr @_emalloc_48() #12     ; 10 uses
+  %i.go = call noalias ptr @_emalloc_48() #12     ; 9 uses
   store i32 1, ptr %i.go, align 4, !tbaa !23
   %i.gp = getelementptr inbounds nuw i8, ptr %i.go, i64 4 ; 2 uses
   store i32 22, ptr %i.gp, align 4, !tbaa !12
-  %6 = getelementptr inbounds nuw i8, ptr %i.go, i64 8
-  %i.gq = getelementptr inbounds nuw i8, ptr %i.go, i64 16
-  store i64 20, ptr %i.gq, align 8, !tbaa !42
+  %i.gq = getelementptr inbounds nuw i8, ptr %i.go, i64 8
   %i.gr = getelementptr inbounds nuw i8, ptr %i.go, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.gr, ptr noundef nonnull align 1 dereferenceable(20) @.str.17, i64 20, i1 false)
   %i.gs = getelementptr inbounds nuw i8, ptr %i.go, i64 44
   store i8 0, ptr %i.gs, align 4, !tbaa !12
-  store i64 -2743440642829403642, ptr %6, align 8, !tbaa !50
+  store <2 x i64> <i64 -2743440642829403642, i64 20>, ptr %i.gq, align 8, !tbaa !40
   %i.gt = call ptr @zend_hash_add_new(ptr noundef %i.dh, ptr noundef nonnull %i.go, ptr noundef nonnull %4) #12 ; 0 uses
   %i.gu = load i32, ptr %i.gp, align 4, !tbaa !12
   %i.gv = and i32 %i.gu, 64

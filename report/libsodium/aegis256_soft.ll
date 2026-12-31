@@ -202,13 +202,11 @@ bb.a:
   %.sroa.5.0..sroa_idx = getelementptr i8, ptr %2, i64 24 ; 13 uses
   store i64 %i.r, ptr %.sroa.5.0..sroa_idx, align 4
   %i.t = getelementptr i8, ptr %2, i64 32         ; 13 uses
-  store i64 -1067420811828642341, ptr %i.t, align 4
-  %.sroa.523.0..sroa_idx = getelementptr i8, ptr %2, i64 40 ; 13 uses
-  store i64 -2510557285622673120, ptr %.sroa.523.0..sroa_idx, align 4
+  %.sroa.523.0..sroa_idx = getelementptr i8, ptr %2, i64 40 ; 12 uses
+  store <2 x i64> <i64 -1067420811828642341, i64 -2510557285622673120>, ptr %i.t, align 4
   %i.u = getelementptr i8, ptr %2, i64 48         ; 13 uses
-  store i64 939006032783409408, ptr %i.u, align 4
-  %.sroa.525.0..sroa_idx = getelementptr i8, ptr %2, i64 56 ; 13 uses
-  store i64 7095959494080274965, ptr %.sroa.525.0..sroa_idx, align 4
+  %.sroa.525.0..sroa_idx = getelementptr i8, ptr %2, i64 56 ; 12 uses
+  store <2 x i64> <i64 939006032783409408, i64 7095959494080274965>, ptr %i.u, align 4
   %i.v = getelementptr i8, ptr %2, i64 64         ; 13 uses
   %i.w = xor i64 %i.a, 939006032783409408
   %i.x = xor i64 %i.c, 7095959494080274965

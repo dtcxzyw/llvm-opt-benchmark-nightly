@@ -47,29 +47,28 @@ define range(i32 -21, 1) i32 @ompi_vprotocol_pessimist_sender_based_init(ptr nou
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
-  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !27
-  store i64 %1, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !28
+  store i64 %1, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !27
   %i.b = tail call i32 @getpagesize() #11
-  store i32 %i.b, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 672), align 16, !tbaa !29
-  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), i8 0, i64 16, i1 false), !tbaa !35
-  %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_process_info, i64 296), align 8, !tbaa !40
+  store i32 %i.b, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 672), align 16, !tbaa !28
+  store <2 x i64> zeroinitializer, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !34
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), i8 0, i64 16, i1 false), !tbaa !34
+  %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_process_info, i64 296), align 8, !tbaa !39
   %i.d = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.a, ptr noundef nonnull @.str, ptr noundef %i.c, ptr noundef %0) #10 ; 0 uses
-  %i.e = load ptr, ptr %i.a, align 8, !tbaa !32   ; 2 uses
+  %i.e = load ptr, ptr %i.a, align 8, !tbaa !30   ; 2 uses
   %i.f = call i32 (ptr, i32, ...) @open(ptr noundef %i.e, i32 noundef 578, i32 noundef 384) #10 ; 2 uses
-  store i32 %i.f, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
+  store i32 %i.f, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
   %i.g = icmp eq i32 %i.f, -1
   br i1 %i.g, label %sb_mmap_file_open.exit, label %bb.b
 
 sb_mmap_file_open.exit:                           ; preds = %bb.a
   %i.h = tail call ptr @__errno_location() #11
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !34
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !32
   %i.j = call ptr @strerror(i32 noundef %i.i) #10
   call void (ptr, ...) @V_OUTPUT_ERR(ptr noundef nonnull @.str.2, ptr noundef %i.e, ptr noundef %i.j)
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.k = load ptr, ptr %i.a, align 8, !tbaa !32
+  %i.k = load ptr, ptr %i.a, align 8, !tbaa !30
   call void @free(ptr noundef %i.k) #10
   br label %bb.c
 
@@ -96,36 +95,36 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: nounwind uwtable
 define void @ompi_vprotocol_pessimist_sender_based_finalize() local_unnamed_addr #0 {
 bb.a:
-  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30 ; 2 uses
+  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33 ; 2 uses
   %.not = icmp eq i64 %i.a, 0
   br i1 %.not, label %sb_mmap_free.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = inttoptr i64 %i.a to ptr
-  %i.c = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !28
+  %i.c = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !27
   %i.d = tail call i32 @munmap(ptr noundef nonnull %i.b, i64 noundef %i.c) #10
   %i.e = icmp eq i32 %i.d, -1
   br i1 %i.e, label %bb.c, label %sb_mmap_free.exit
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30
+  %i.f = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33
   %i.g = inttoptr i64 %i.f to ptr
   %i.h = tail call ptr @__errno_location() #11
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !34
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !32
   %i.j = tail call ptr @strerror(i32 noundef %i.i) #10
   tail call void (ptr, ...) @V_OUTPUT_ERR(ptr noundef nonnull @.str.4, ptr noundef %i.g, ptr noundef %i.j)
   br label %sb_mmap_free.exit
 
 sb_mmap_free.exit:                                ; preds = %bb.c, %bb.b, %bb.a
-  %i.k = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
+  %i.k = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
   %i.l = tail call i32 @close(i32 noundef %i.k) #10
   %i.m = icmp eq i32 %i.l, -1
   br i1 %i.m, label %bb.d, label %sb_mmap_file_close.exit
 
 bb.d:                                             ; preds = %sb_mmap_free.exit
-  %i.n = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
+  %i.n = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
   %i.o = tail call ptr @__errno_location() #11
-  %i.p = load i32, ptr %i.o, align 4, !tbaa !34
+  %i.p = load i32, ptr %i.o, align 4, !tbaa !32
   %i.q = tail call ptr @strerror(i32 noundef %i.p) #10
   tail call void (ptr, ...) @V_OUTPUT_ERR(ptr noundef nonnull @.str.5, i32 noundef %i.n, ptr noundef %i.q)
   br label %sb_mmap_file_close.exit
@@ -137,54 +136,54 @@ sb_mmap_file_close.exit:                          ; preds = %sb_mmap_free.exit, 
 ; Function Attrs: nounwind uwtable
 define void @ompi_vprotocol_pessimist_sender_based_alloc(i64 noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30 ; 2 uses
+  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33 ; 2 uses
   %.not = icmp eq i64 %i.a, 0
   br i1 %.not, label %sb_mmap_free.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = inttoptr i64 %i.a to ptr
-  %i.c = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !28
+  %i.c = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !27
   %i.d = tail call i32 @munmap(ptr noundef nonnull %i.b, i64 noundef %i.c) #10
   %i.e = icmp eq i32 %i.d, -1
-  %.pre3 = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30 ; 2 uses
+  %.pre3 = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33 ; 2 uses
   br i1 %i.e, label %bb.c, label %sb_mmap_free.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.f = inttoptr i64 %.pre3 to ptr
   %i.g = tail call ptr @__errno_location() #11
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !34
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !32
   %i.i = tail call ptr @strerror(i32 noundef %i.h) #10
   tail call void (ptr, ...) @V_OUTPUT_ERR(ptr noundef nonnull @.str.4, ptr noundef %i.f, ptr noundef %i.i)
-  %.pre = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30
+  %.pre = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33
   br label %sb_mmap_free.exit
 
 sb_mmap_free.exit:                                ; preds = %bb.c, %bb.b, %bb.a
   %i.j = phi i64 [ %.pre, %bb.c ], [ %.pre3, %bb.b ], [ 0, %bb.a ]
-  %i.k = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !41
+  %i.k = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !40
   %i.l = sub i64 %i.k, %i.j
-  %i.m = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !27
+  %i.m = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !41
   %i.n = add i64 %i.m, %i.l                       ; 2 uses
-  %i.o = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 672), align 16, !tbaa !29
+  %i.o = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 672), align 16, !tbaa !28
   %i.p = sext i32 %i.o to i64
   %i.q = srem i64 %i.n, %i.p                      ; 4 uses
-  store i64 %i.q, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !41
+  store i64 %i.q, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !40
   %i.r = sub i64 %i.n, %i.q                       ; 2 uses
-  store i64 %i.r, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !27
+  store i64 %i.r, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !41
   %i.s = add i64 %0, 40
   %i.t = add i64 %i.s, %i.q                       ; 3 uses
-  %i.u = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !28 ; 2 uses
+  %i.u = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !27 ; 2 uses
   %i.v = icmp ult i64 %i.u, %i.t
   br i1 %i.v, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %sb_mmap_free.exit
-  store i64 %i.t, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !28
+  store i64 %i.t, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !27
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %sb_mmap_free.exit
   %i.w = phi i64 [ %i.t, %bb.d ], [ %i.u, %sb_mmap_free.exit ] ; 2 uses
   %i.x = sub i64 %i.w, %i.q
   store i64 %i.x, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 712), align 8, !tbaa !42
-  %i.y = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
+  %i.y = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
   %i.z = add i64 %i.w, %i.r
   %i.aa = tail call i32 @ftruncate(i32 noundef %i.y, i64 noundef %i.z) #10
   %i.ab = icmp eq i32 %i.aa, -1
@@ -192,42 +191,42 @@ bb.e:                                             ; preds = %bb.d, %sb_mmap_free
 
 bb.f:                                             ; preds = %bb.e
   %i.ac = tail call ptr @__errno_location() #11
-  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !34
+  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !32
   %i.ae = tail call ptr @strerror(i32 noundef %i.ad) #10
   tail call void (ptr, ...) @V_OUTPUT_ERR(ptr noundef nonnull @.str.6, ptr noundef %i.ae)
-  %i.af = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
+  %i.af = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
   %i.ag = tail call i32 @close(i32 noundef %i.af) #10 ; 0 uses
   %i.ah = tail call i32 @ompi_mpi_abort(ptr noundef nonnull @ompi_mpi_comm_self, i32 noundef 41) #10 ; 0 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.ai = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30
+  %i.ai = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33
   %i.aj = inttoptr i64 %i.ai to ptr
-  %i.ak = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !28
-  %i.al = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
-  %i.am = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !27
+  %i.ak = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 696), align 8, !tbaa !27
+  %i.al = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
+  %i.am = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 680), align 8, !tbaa !41
   %i.an = tail call ptr @mmap(ptr noundef %i.aj, i64 noundef %i.ak, i32 noundef 3, i32 noundef 2, i32 noundef %i.al, i64 noundef %i.am) #10 ; 2 uses
   %i.ao = ptrtoint ptr %i.an to i64               ; 2 uses
-  store i64 %i.ao, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30
+  store i64 %i.ao, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33
   %i.ap = icmp eq ptr %i.an, inttoptr (i64 -1 to ptr)
   br i1 %i.ap, label %bb.h, label %sb_mmap_alloc.exit
 
 bb.h:                                             ; preds = %bb.g
   %i.aq = tail call ptr @__errno_location() #11
-  %i.ar = load i32, ptr %i.aq, align 4, !tbaa !34
+  %i.ar = load i32, ptr %i.aq, align 4, !tbaa !32
   %i.as = tail call ptr @strerror(i32 noundef %i.ar) #10
   tail call void (ptr, ...) @V_OUTPUT_ERR(ptr noundef nonnull @.str.7, ptr noundef %i.as)
-  %i.at = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !33
+  %i.at = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 676), align 4, !tbaa !31
   %i.au = tail call i32 @close(i32 noundef %i.at) #10 ; 0 uses
   %i.av = tail call i32 @ompi_mpi_abort(ptr noundef nonnull @ompi_mpi_comm_self, i32 noundef 41) #10 ; 0 uses
-  %.pre4 = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !30
+  %.pre4 = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 688), align 16, !tbaa !33
   br label %sb_mmap_alloc.exit
 
 sb_mmap_alloc.exit:                               ; preds = %bb.g, %bb.h
   %i.aw = phi i64 [ %i.ao, %bb.g ], [ %.pre4, %bb.h ]
-  %i.ax = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !41
+  %i.ax = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !40
   %i.ay = add i64 %i.ax, %i.aw
-  store i64 %i.ay, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !41
+  store i64 %i.ay, ptr getelementptr inbounds nuw (i8, ptr @mca_vprotocol_pessimist, i64 704), align 16, !tbaa !40
   ret void
 }
 
@@ -243,9 +242,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
   call void @llvm.va_start.p0(ptr nonnull %1)
   %i.b = call i32 @opal_vasprintf(ptr noundef nonnull %i.a, ptr noundef %0, ptr noundef nonnull %1) #10 ; 0 uses
-  %i.c = load ptr, ptr %i.a, align 8, !tbaa !32
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !30
   call void (i32, ptr, ...) @opal_output(i32 noundef 0, ptr noundef nonnull @.str.3, ptr noundef %i.c) #10
-  %i.d = load ptr, ptr %i.a, align 8, !tbaa !32
+  %i.d = load ptr, ptr %i.a, align 8, !tbaa !30
   call void @free(ptr noundef %i.d) #10
   call void @llvm.va_end.p0(ptr nonnull %1)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
@@ -329,20 +328,20 @@ attributes #11 = { nounwind willreturn memory(none) }
 !24 = !{!"vprotocol_pessimist_sender_based_t", !5, i64 0, !5, i64 4, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32, !11, i64 40}
 !25 = !{!"_Bool", !4, i64 0}
 !26 = !{!"mca_vprotocol_pessimist_module_t", !10, i64 0, !11, i64 208, !15, i64 216, !16, i64 280, !17, i64 288, !11, i64 296, !11, i64 304, !23, i64 320, !24, i64 672, !25, i64 720, !15, i64 728}
-!27 = !{!26, !11, i64 680}
-!28 = !{!26, !11, i64 696}
-!29 = !{!26, !5, i64 672}
-!30 = !{!26, !11, i64 688}
-!31 = !{!"p1 omnipotent char", !8, i64 0}
-!32 = !{!31, !31, i64 0}
-!33 = !{!26, !5, i64 676}
-!34 = !{!5, !5, i64 0}
-!35 = !{!11, !11, i64 0}
-!36 = !{!"", !5, i64 0, !5, i64 4}
-!37 = !{!"pmix_proc", !4, i64 0, !5, i64 256}
-!38 = !{!"short", !4, i64 0}
-!39 = !{!"opal_process_info_t", !36, i64 0, !37, i64 8, !25, i64 268, !31, i64 272, !31, i64 280, !31, i64 288, !31, i64 296, !5, i64 304, !38, i64 308, !38, i64 310, !38, i64 312, !31, i64 320, !31, i64 328, !5, i64 336, !5, i64 340, !5, i64 344, !5, i64 348, !31, i64 352, !31, i64 360, !31, i64 368, !5, i64 376, !31, i64 384, !5, i64 392, !25, i64 396, !31, i64 400, !25, i64 408}
-!40 = !{!39, !31, i64 296}
-!41 = !{!26, !11, i64 704}
+!27 = !{!26, !11, i64 696}
+!28 = !{!26, !5, i64 672}
+!29 = !{!"p1 omnipotent char", !8, i64 0}
+!30 = !{!29, !29, i64 0}
+!31 = !{!26, !5, i64 676}
+!32 = !{!5, !5, i64 0}
+!33 = !{!26, !11, i64 688}
+!34 = !{!11, !11, i64 0}
+!35 = !{!"", !5, i64 0, !5, i64 4}
+!36 = !{!"pmix_proc", !4, i64 0, !5, i64 256}
+!37 = !{!"short", !4, i64 0}
+!38 = !{!"opal_process_info_t", !35, i64 0, !36, i64 8, !25, i64 268, !29, i64 272, !29, i64 280, !29, i64 288, !29, i64 296, !5, i64 304, !37, i64 308, !37, i64 310, !37, i64 312, !29, i64 320, !29, i64 328, !5, i64 336, !5, i64 340, !5, i64 344, !5, i64 348, !29, i64 352, !29, i64 360, !29, i64 368, !5, i64 376, !29, i64 384, !5, i64 392, !25, i64 396, !29, i64 400, !25, i64 408}
+!39 = !{!38, !29, i64 296}
+!40 = !{!26, !11, i64 704}
+!41 = !{!26, !11, i64 680}
 !42 = !{!26, !11, i64 712}
 end_hunk_0

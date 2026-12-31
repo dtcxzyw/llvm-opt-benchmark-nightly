@@ -10,21 +10,13 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define noundef i32 @sha512_224_init(ptr nofree noundef writeonly captures(none) initializes((0, 80), (208, 216)) %0) local_unnamed_addr #0 {
 bb.a:
-  store i64 -8341449602262348382, ptr %0, align 8, !tbaa !9
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8350123849800275158, ptr %1, align 8, !tbaa !9
+  store <2 x i64> <i64 -8341449602262348382, i64 8350123849800275158>, ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 2160240930085379202, ptr %i.a, align 8, !tbaa !9
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 7466358040605728719, ptr %2, align 8, !tbaa !9
+  store <2 x i64> <i64 2160240930085379202, i64 7466358040605728719>, ptr %i.a, align 8, !tbaa !9
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 1111592415079452072, ptr %i.b, align 8, !tbaa !9
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 8638871050018654530, ptr %3, align 8, !tbaa !9
+  store <2 x i64> <i64 1111592415079452072, i64 8638871050018654530>, ptr %i.b, align 8, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 4583966954114332360, ptr %i.c, align 8, !tbaa !9
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 1230299281376055969, ptr %4, align 8, !tbaa !9
+  store <2 x i64> <i64 4583966954114332360, i64 1230299281376055969>, ptr %i.c, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 208
   store i32 0, ptr %i.e, align 8, !tbaa !11
@@ -37,21 +29,13 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define noundef i32 @sha512_256_init(ptr nofree noundef writeonly captures(none) initializes((0, 80), (208, 216)) %0) local_unnamed_addr #0 {
 bb.a:
-  store i64 2463787394917988140, ptr %0, align 8, !tbaa !9
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -6965556091613846334, ptr %1, align 8, !tbaa !9
+  store <2 x i64> <i64 2463787394917988140, i64 -6965556091613846334>, ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 2563595384472711505, ptr %i.a, align 8, !tbaa !9
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 -7622211418569250115, ptr %2, align 8, !tbaa !9
+  store <2 x i64> <i64 2563595384472711505, i64 -7622211418569250115>, ptr %i.a, align 8, !tbaa !9
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 -7626776825740460061, ptr %i.b, align 8, !tbaa !9
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 -4729309413028513390, ptr %3, align 8, !tbaa !9
+  store <2 x i64> <i64 -7626776825740460061, i64 -4729309413028513390>, ptr %i.b, align 8, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 3098927326965381290, ptr %i.c, align 8, !tbaa !9
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 1060366662362279074, ptr %4, align 8, !tbaa !9
+  store <2 x i64> <i64 3098927326965381290, i64 1060366662362279074>, ptr %i.c, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 208
   store i32 0, ptr %i.e, align 8, !tbaa !11
@@ -64,21 +48,13 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define noundef i32 @SHA384_Init(ptr nofree noundef writeonly captures(none) initializes((0, 80), (208, 216)) %0) local_unnamed_addr #0 {
 bb.a:
-  store i64 -3766243637369397544, ptr %0, align 8, !tbaa !9
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 7105036623409894663, ptr %1, align 8, !tbaa !9
+  store <2 x i64> <i64 -3766243637369397544, i64 7105036623409894663>, ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 -7973340178411365097, ptr %i.a, align 8, !tbaa !9
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 1526699215303891257, ptr %2, align 8, !tbaa !9
+  store <2 x i64> <i64 -7973340178411365097, i64 1526699215303891257>, ptr %i.a, align 8, !tbaa !9
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 7436329637833083697, ptr %i.b, align 8, !tbaa !9
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 -8163818279084223215, ptr %3, align 8, !tbaa !9
+  store <2 x i64> <i64 7436329637833083697, i64 -8163818279084223215>, ptr %i.b, align 8, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 -2662702644619276377, ptr %i.c, align 8, !tbaa !9
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 5167115440072839076, ptr %4, align 8, !tbaa !9
+  store <2 x i64> <i64 -2662702644619276377, i64 5167115440072839076>, ptr %i.c, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 208
   store i32 0, ptr %i.e, align 8, !tbaa !11
@@ -91,21 +67,13 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define noundef i32 @SHA512_Init(ptr nofree noundef writeonly captures(none) initializes((0, 80), (208, 216)) %0) local_unnamed_addr #0 {
 bb.a:
-  store i64 7640891576956012808, ptr %0, align 8, !tbaa !9
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -4942790177534073029, ptr %1, align 8, !tbaa !9
+  store <2 x i64> <i64 7640891576956012808, i64 -4942790177534073029>, ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 4354685564936845355, ptr %i.a, align 8, !tbaa !9
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 -6534734903238641935, ptr %2, align 8, !tbaa !9
+  store <2 x i64> <i64 4354685564936845355, i64 -6534734903238641935>, ptr %i.a, align 8, !tbaa !9
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 5840696475078001361, ptr %i.b, align 8, !tbaa !9
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 -7276294671716946913, ptr %3, align 8, !tbaa !9
+  store <2 x i64> <i64 5840696475078001361, i64 -7276294671716946913>, ptr %i.b, align 8, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 2270897969802886507, ptr %i.c, align 8, !tbaa !9
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i64 6620516959819538809, ptr %4, align 8, !tbaa !9
+  store <2 x i64> <i64 2270897969802886507, i64 6620516959819538809>, ptr %i.c, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 208
   store i32 0, ptr %i.e, align 8, !tbaa !11

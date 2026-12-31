@@ -202,11 +202,10 @@ bb.g:                                             ; preds = %_ZN16OpenColorIO_v2
           to label %bb.h unwind label %bb.f
 
 bb.h:                                             ; preds = %bb.e, %bb.g
-  %i.bd = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 9 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 8 uses
   store ptr %i.bd, ptr %4, align 8, !tbaa !60
-  store i64 7310034283827066981, ptr %i.bd, align 8
   %i.be = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  store i64 8, ptr %i.be, align 8, !tbaa !52
+  store <2 x i64> <i64 8, i64 7310034283827066981>, ptr %i.be, align 8
   %i.bf = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i8 0, ptr %i.bf, align 8, !tbaa !53
   %i.bg = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 5 uses
@@ -445,11 +444,10 @@ bb.t:                                             ; preds = %_ZN16OpenColorIO_v2
           to label %bb.u unwind label %bb.s
 
 bb.u:                                             ; preds = %bb.r, %bb.t
-  %i.ej = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 9 uses
+  %i.ej = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 8 uses
   store ptr %i.ej, ptr %7, align 8, !tbaa !60
-  store i64 8391157674928926563, ptr %i.ej, align 8
   %i.ek = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  store i64 8, ptr %i.ek, align 8, !tbaa !52
+  store <2 x i64> <i64 8, i64 8391157674928926563>, ptr %i.ek, align 8
   %i.el = getelementptr inbounds nuw i8, ptr %7, i64 24
   store i8 0, ptr %i.el, align 8, !tbaa !53
   %i.em = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 5 uses
@@ -852,11 +850,10 @@ bb.cr:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.uu = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.uv = load ptr, ptr %i.uu, align 8, !tbaa !167, !nonnull !100, !align !168
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #27
-  %i.uw = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 6 uses
+  %i.uw = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 5 uses
   store ptr %i.uw, ptr %21, align 8, !tbaa !60
-  store i64 8317411230709990213, ptr %i.uw, align 8
   %i.ux = getelementptr inbounds nuw i8, ptr %21, i64 8
-  store i64 8, ptr %i.ux, align 8, !tbaa !52
+  store <2 x i64> <i64 8, i64 8317411230709990213>, ptr %i.ux, align 8
   %i.uy = getelementptr inbounds nuw i8, ptr %21, i64 24
   store i8 0, ptr %i.uy, align 8, !tbaa !53
   invoke void @_ZN16OpenColorIO_v2_512XmlFormatter13writeEmptyTagERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorISt4pairIS6_S6_ESaISB_EE(ptr noundef nonnull align 8 dereferenceable(16) %i.uv, ptr noundef nonnull align 8 dereferenceable(32) %21, ptr noundef nonnull align 8 dereferenceable(24) %2)
@@ -1006,11 +1003,10 @@ bb.db:                                            ; preds = %_ZSt8_DestroyIPSt4p
   %i.wy = getelementptr inbounds nuw i8, ptr %22, i64 21
   store i8 0, ptr %i.wy, align 1, !tbaa !53
   %i.wz = getelementptr inbounds nuw i8, ptr %22, i64 32 ; 4 uses
-  %i.xa = getelementptr inbounds nuw i8, ptr %22, i64 48 ; 9 uses
+  %i.xa = getelementptr inbounds nuw i8, ptr %22, i64 48 ; 8 uses
   store ptr %i.xa, ptr %i.wz, align 8, !tbaa !60
-  store i64 4995148753008613445, ptr %i.xa, align 8
   %i.xb = getelementptr inbounds nuw i8, ptr %22, i64 40 ; 4 uses
-  store i64 8, ptr %i.xb, align 8, !tbaa !52
+  store <2 x i64> <i64 8, i64 4995148753008613445>, ptr %i.xb, align 8
   %i.xc = getelementptr inbounds nuw i8, ptr %22, i64 56
   store i8 0, ptr %i.xc, align 8, !tbaa !53
   %i.xd = load ptr, ptr %i.bs, align 8, !tbaa !108
@@ -1318,11 +1314,10 @@ bb.dv:                                            ; preds = %_ZSt8_DestroyIPSt4p
   %i.aat = getelementptr inbounds nuw i8, ptr %24, i64 21
   store i8 0, ptr %i.aat, align 1, !tbaa !53
   %i.aau = getelementptr inbounds nuw i8, ptr %24, i64 32 ; 4 uses
-  %i.aav = getelementptr inbounds nuw i8, ptr %24, i64 48 ; 9 uses
+  %i.aav = getelementptr inbounds nuw i8, ptr %24, i64 48 ; 8 uses
   store ptr %i.aav, ptr %i.aau, align 8, !tbaa !60
-  store i64 6076272144110473027, ptr %i.aav, align 8
   %i.aaw = getelementptr inbounds nuw i8, ptr %24, i64 40 ; 4 uses
-  store i64 8, ptr %i.aaw, align 8, !tbaa !52
+  store <2 x i64> <i64 8, i64 6076272144110473027>, ptr %i.aaw, align 8
   %i.aax = getelementptr inbounds nuw i8, ptr %24, i64 56
   store i8 0, ptr %i.aax, align 8, !tbaa !53
   %i.aay = load ptr, ptr %i.bs, align 8, !tbaa !108
@@ -1725,11 +1720,10 @@ bb.o:                                             ; preds = %_ZNSt4pairINSt7__cx
 
 _ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EC2IRA9_KcRA5_S8_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISE_SF_EEEbE4typeELb1EEEOSE_OSF_.exit: ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #27
-  %i.co = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 9 uses
+  %i.co = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 8 uses
   store ptr %i.co, ptr %4, align 8, !tbaa !60
-  store i64 8315452927069610354, ptr %i.co, align 8
   %i.cp = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  store i64 8, ptr %i.cp, align 8, !tbaa !52
+  store <2 x i64> <i64 8, i64 8315452927069610354>, ptr %i.cp, align 8
   %i.cq = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i8 0, ptr %i.cq, align 8, !tbaa !53
   %i.cr = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 4 uses

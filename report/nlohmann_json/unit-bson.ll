@@ -205,7 +205,7 @@ bb.a:
   %15 = alloca %"class.std::vector", align 8      ; 2 uses
   %16 = alloca %"struct.doctest::detail::Subcase", align 8 ; 7 uses
   %17 = alloca %"class.doctest::String", align 8  ; 7 uses
-  %18 = alloca %"class.nlohmann::json_abi_v3_12_0::basic_json", align 8 ; 9 uses
+  %18 = alloca %"class.nlohmann::json_abi_v3_12_0::basic_json", align 16 ; 9 uses
   %19 = alloca %"struct.doctest::detail::ResultBuilder", align 8 ; 13 uses
   %20 = alloca %"class.doctest::String", align 8  ; 7 uses
   %21 = alloca %"class.std::vector", align 8      ; 2 uses
@@ -608,10 +608,9 @@ bb.cj:                                            ; preds = %bb.ci
 
 bb.ck:                                            ; preds = %bb.cj
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #29
-  %i.bq = getelementptr inbounds nuw i8, ptr %18, i64 8 ; 2 uses
-  store i64 0, ptr %18, align 8
-  store i8 4, ptr %18, align 8, !tbaa !109
-  store i64 0, ptr %i.bq, align 8, !tbaa !92
+  %i.bq = getelementptr inbounds nuw i8, ptr %18, i64 8
+  store <2 x i64> zeroinitializer, ptr %18, align 16
+  store i8 4, ptr %18, align 16, !tbaa !109
   %i.br = invoke noundef ptr @_ZN7doctest17getContextOptionsEv()
           to label %bb.cl unwind label %bb.cw
 
@@ -775,7 +774,7 @@ bb.dm:                                            ; preds = %bb.dl, %bb.cz
   br label %bb.dp
 
 bb.dn:                                            ; preds = %bb.cl, %bb.dk
-  %i.cq = load i8, ptr %18, align 8, !tbaa !91
+  %i.cq = load i8, ptr %18, align 16, !tbaa !91
   invoke void @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE10json_value7destroyENS0_6detail7value_tE(ptr noundef nonnull align 8 dereferenceable(8) %i.bq, i8 noundef zeroext %i.cq) #32
           to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit1695 unwind label %bb.do, !inline_history !107
 
@@ -1178,12 +1177,10 @@ bb.pc:                                            ; preds = %bb.pb
 
 bb.pd:                                            ; preds = %bb.pc
   %i.wm = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #33
-          to label %bb.pe unwind label %bb.pj     ; 5 uses
+          to label %bb.pe unwind label %bb.pj     ; 4 uses
 
 bb.pe:                                            ; preds = %bb.pd
-  store i64 -9223372036854775808, ptr %i.wm, align 8
-  %.sroa.5995.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.wm, i64 8
-  store i64 -1, ptr %.sroa.5995.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 -1>, ptr %i.wm, align 8
   %i.wn = ptrtoint ptr %i.f to i64
   %i.wo = getelementptr inbounds nuw i8, ptr %143, i64 16
   %i.wp = getelementptr inbounds nuw i8, ptr %146, i64 8

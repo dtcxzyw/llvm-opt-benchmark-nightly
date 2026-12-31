@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p
   br label %logicalrep_sync_worker_count.exit
 
 logicalrep_sync_worker_count.exit:                ; preds = %logicalrep_sync_worker_count.exit.loopexit.unr-lcssa, %bb.q, %bb.p, %.epil.preheader, %bb.f
-  %.3134 = phi ptr [ %.076, %bb.f ], [ %.3, %.epil.preheader ], [ %.3, %bb.p ], [ %.3, %bb.q ], [ %.3, %logicalrep_sync_worker_count.exit.loopexit.unr-lcssa ] ; 26 uses
+  %.3134 = phi ptr [ %.076, %bb.f ], [ %.3, %.epil.preheader ], [ %.3, %bb.p ], [ %.3, %bb.q ], [ %.3, %logicalrep_sync_worker_count.exit.loopexit.unr-lcssa ] ; 23 uses
   %.381133 = phi i32 [ %.078, %bb.f ], [ %.381, %.epil.preheader ], [ %.381, %bb.p ], [ %.381, %bb.q ], [ %.381, %logicalrep_sync_worker_count.exit.loopexit.unr-lcssa ] ; 2 uses
   %.0.lcssa.i = phi i32 [ 0, %bb.f ], [ %.1.i.1, %logicalrep_sync_worker_count.exit.loopexit.unr-lcssa ], [ %.012.i.epil.init, %bb.p ], [ %spec.select.i.epil, %bb.q ], [ %.012.i.epil.init, %.epil.preheader ] ; 2 uses
   %i.bc = tail call i64 @GetCurrentTimestamp() #13 ; 2 uses
@@ -463,17 +463,11 @@ bb.ao:                                            ; preds = %bb.am, %bb.an
   %i.eu = getelementptr inbounds nuw i8, ptr %.3134, i64 88
   store i32 %i.et, ptr %i.eu, align 8
   %i.ev = getelementptr inbounds nuw i8, ptr %.3134, i64 96
-  store i64 0, ptr %i.ev, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %.3134, i64 104
-  store i64 -9223372036854775808, ptr %9, align 8
+  store <2 x i64> <i64 0, i64 -9223372036854775808>, ptr %i.ev, align 8
   %i.ew = getelementptr inbounds nuw i8, ptr %.3134, i64 112
-  store i64 -9223372036854775808, ptr %i.ew, align 8
-  %10 = getelementptr inbounds nuw i8, ptr %.3134, i64 120
-  store i64 0, ptr %10, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 0>, ptr %i.ew, align 8
   %i.ex = getelementptr inbounds nuw i8, ptr %.3134, i64 128
-  store i64 -9223372036854775808, ptr %i.ex, align 8
-  %11 = getelementptr inbounds nuw i8, ptr %.3134, i64 136
-  store i64 0, ptr %11, align 8
+  store <2 x i64> <i64 -9223372036854775808, i64 0>, ptr %i.ex, align 8
   %i.ey = load ptr, ptr @MainLWLockArray, align 8
   %i.ez = getelementptr inbounds nuw i8, ptr %i.ey, i64 5504
   tail call void @LWLockRelease(ptr noundef nonnull %i.ez) #13

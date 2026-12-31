@@ -205,7 +205,7 @@ define hidden noundef i64 @_RNvMNtNtCsiRgJJXJ4lb7_6brotli3enc19context_map_entro
 define hidden void @_RNvMNtNtCsiRgJJXJ4lb7_6brotli3enc19context_map_entropyINtB2_17ContextMapEntropyNtNtCsc389t4z7aPt_12alloc_stdlib9std_alloc13StandardAllocE3newCskeugdADtBsi_12pingora_core(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([920 x i8]) align 8 captures(none) dereferenceable(920) %0, ptr noalias nofree noundef nonnull %1, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(48) %2, i64 noundef %3, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(48) %4, i8 noundef %5) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [384 x i8], align 4               ; 8 uses
-  %i.b = alloca [920 x i8], align 8               ; 218 uses
+  %i.b = alloca [920 x i8], align 8               ; 216 uses
   %.not = icmp eq i8 %5, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   br i1 %.not, label %bb.b, label %bb.c
@@ -251,9 +251,7 @@ bb.e:                                             ; preds = %bb.d
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 913
   store i8 1, ptr %i.r, align 1
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 128
-  store i64 0, ptr %i.s, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 136
-  store i64 4294967297, ptr %6, align 8
+  store <2 x i64> <i64 0, i64 4294967297>, ptr %i.s, align 8
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 144
   store i16 16384, ptr %.sroa.8.0..sroa_idx, align 8
   %.sroa.10444.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 146
@@ -479,9 +477,7 @@ bb.f:                                             ; preds = %bb.h, %.preheader.p
   %i.ad = getelementptr inbounds nuw i8, ptr %i.b, i64 913
   store i8 1, ptr %i.ad, align 1
   %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 128
-  store i64 0, ptr %i.ae, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.b, i64 136
-  store i64 4294967297, ptr %7, align 8
+  store <2 x i64> <i64 0, i64 4294967297>, ptr %i.ae, align 8
   %.sroa.8.0..sroa_idx442 = getelementptr inbounds nuw i8, ptr %i.b, i64 144
   store i16 16384, ptr %.sroa.8.0..sroa_idx442, align 8
   %.sroa.10444.0..sroa_idx445 = getelementptr inbounds nuw i8, ptr %i.b, i64 146

@@ -202,8 +202,6 @@ bb.z:                                             ; preds = %bb.n
 _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4copy0Bb_.exit: ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArceEECs5XgW7KoffLW_12opendal_core.exit.i.i5, %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1891
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %8, align 8
   %.sroa.564.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.564.0..sroa_idx, align 8
   %.sroa.665.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -220,7 +218,7 @@ _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorCont
   store <2 x ptr> %i.av, ptr %.sroa.1170.0..sroa_idx, align 8
   %.sroa.1372.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.1372.0..sroa_idx, align 8
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %0, align 8
   br label %bb.aa
 
 bb.aa:                                            ; preds = %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4copy0Bb_.exit, %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4copys_0Bb_.exit
@@ -544,8 +542,6 @@ bb.y:                                             ; preds = %bb.m
 _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4list0Bb_.exit: ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArceEECs5XgW7KoffLW_12opendal_core.exit.i.i9, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1988
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %6, align 8
   %.sroa.567.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.567.0..sroa_idx, align 8
   %.sroa.668.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -562,7 +558,7 @@ _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorCont
   store <2 x ptr> %i.au, ptr %.sroa.1173.0..sroa_idx, align 8
   %.sroa.1375.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.1375.0..sroa_idx, align 8
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %0, align 8
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4list0Bb_.exit, %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4lists_0Bb_.exit
@@ -868,8 +864,6 @@ bb.y:                                             ; preds = %bb.m
 _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4read0Bb_.exit: ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArceEECs5XgW7KoffLW_12opendal_core.exit.i.i9, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2084
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %7, align 8
   %.sroa.567.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.567.0..sroa_idx, align 8
   %.sroa.668.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -886,7 +880,7 @@ _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorCont
   store <2 x ptr> %i.au, ptr %.sroa.1173.0..sroa_idx, align 8
   %.sroa.1375.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.1375.0..sroa_idx, align 8
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %0, align 8
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4read0Bb_.exit, %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service4reads_0Bb_.exit
@@ -1192,8 +1186,6 @@ bb.y:                                             ; preds = %bb.m
 _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service5write0Bb_.exit: ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArceEECs5XgW7KoffLW_12opendal_core.exit.i.i9, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2180
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %6, align 8
   %.sroa.567.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.567.0..sroa_idx, align 8
   %.sroa.668.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -1210,7 +1202,7 @@ _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorCont
   store <2 x ptr> %i.au, ptr %.sroa.1173.0..sroa_idx, align 8
   %.sroa.1375.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.1375.0..sroa_idx, align 8
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %0, align 8
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service5write0Bb_.exit, %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service5writes_0Bb_.exit
@@ -1499,8 +1491,6 @@ bb.w:                                             ; preds = %bb.l
 _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service6delete0Bb_.exit: ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArceEECs5XgW7KoffLW_12opendal_core.exit.i.i7, %bb.t
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2275
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %3, align 8
   %.sroa.563.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.563.0..sroa_idx, align 8
   %.sroa.664.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -1517,7 +1507,7 @@ _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorCont
   store <2 x ptr> %i.at, ptr %.sroa.1169.0..sroa_idx, align 8
   %.sroa.1371.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.1371.0..sroa_idx, align 8
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %0, align 8
   br label %bb.x
 
 bb.x:                                             ; preds = %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service6delete0Bb_.exit, %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service6deletes_0Bb_.exit
@@ -1823,8 +1813,6 @@ bb.y:                                             ; preds = %bb.m
 _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service7compose0Bb_.exit: ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArceEECs5XgW7KoffLW_12opendal_core.exit.i.i9, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2370
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %6, align 8
   %.sroa.567.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.567.0..sroa_idx, align 8
   %.sroa.668.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -1841,7 +1829,7 @@ _RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorCont
   store <2 x ptr> %i.au, ptr %.sroa.1173.0..sroa_idx, align 8
   %.sroa.1375.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 0, ptr %.sroa.1375.0..sroa_idx, align 8
-  store i64 0, ptr %0, align 8
+  store <2 x i64> zeroinitializer, ptr %0, align 8
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service7compose0Bb_.exit, %_RNCNvXs2_NtNtCs5XgW7KoffLW_12opendal_core6layers13error_contextNtB7_19ErrorContextServiceNtNtNtBb_3raw8accessor7Service7composes_0Bb_.exit

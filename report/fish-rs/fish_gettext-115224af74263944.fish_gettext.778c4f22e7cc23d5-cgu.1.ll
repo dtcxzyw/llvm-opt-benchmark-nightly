@@ -89,7 +89,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nonlazybind uwtable
 define hidden { ptr, ptr } @_RINvMs3_NtCs5HGUHib7p01_3phf3mapINtB6_3MapNtCslSwhfOFuxKz_17fish_localization8LanguageRIBv_ReB1r_EE9get_entryBE_ECsaglNHct1YhZ_12fish_gettext(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(40) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(16) %1) unnamed_addr #1 {
 bb.a:
-  %i.a = alloca [72 x i8], align 8                ; 11 uses
+  %i.a = alloca [72 x i8], align 16               ; 10 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load i64, ptr %i.b, align 8, !noundef !4 ; 4 uses
   %i.d = icmp eq i64 %i.c, 0
@@ -99,23 +99,21 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %.val = load i64, ptr %i.e, align 8, !noundef !4 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !23
-  store i64 8317987319222330741, ptr %i.a, align 8, !noalias !23
-  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 7816392313619706465, ptr %.sroa.3.0..sroa_idx.i, align 8, !noalias !23
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.a, align 16, !noalias !23
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.f = insertelement <2 x i64> poison, i64 %.val, i64 0
   %i.g = shufflevector <2 x i64> %i.f, <2 x i64> poison, <2 x i32> zeroinitializer
   %i.h = xor <2 x i64> %i.g, <i64 7237128888997146499, i64 8387220255154660723>
-  store <2 x i64> %i.h, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !23
+  store <2 x i64> %i.h, ptr %.sroa.4.0..sroa_idx.i, align 16, !noalias !23
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !23
+  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 16, !noalias !23
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store i64 %.val, ptr %.sroa.9.0..sroa_idx.i, align 8, !noalias !23
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 2 uses
   %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.12.0..sroa_idx.i, i8 0, i64 24, i1 false), !noalias !23
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %.sroa.12.0..sroa_idx.i, i8 0, i64 24, i1 false), !noalias !23
   call void @_RINvXs2_CslSwhfOFuxKz_17fish_localizationNtB6_8LanguageNtCs77aWKNvxMmo_10phf_shared7PhfHash8phf_hashNtNtCs4gXUGq9oE06_9siphasher6sip12811SipHasher13ECsaglNHct1YhZ_12fish_gettext(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %1, ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.a), !noalias !24
-  %i.i = load i64, ptr %.sroa.12.0..sroa_idx.i, align 8, !noalias !23, !noundef !4
+  %i.i = load i64, ptr %.sroa.12.0..sroa_idx.i, align 16, !noalias !23, !noundef !4
   %i.j = load i64, ptr %.sroa.14.0..sroa_idx.i, align 8, !noalias !23, !noundef !4
   %i.k = call fastcc { i64, i64 } @_RNvMs8_NtCs4gXUGq9oE06_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE20finish128_with_stateCsaglNHct1YhZ_12fish_gettext(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.a, i64 noundef %i.i, i64 noundef %i.j) #19, !noalias !23 ; 2 uses
   %i.l = extractvalue { i64, i64 } %i.k, 0        ; 2 uses
