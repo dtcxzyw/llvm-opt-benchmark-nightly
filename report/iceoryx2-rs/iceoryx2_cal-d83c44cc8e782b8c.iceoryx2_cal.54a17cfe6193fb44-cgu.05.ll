@@ -202,16 +202,22 @@ bb.d:                                             ; preds = %bb.c
   %i.bj = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   br label %bb.e
 
-_RINvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_waitNtB6_12AdaptiveWait16timed_wait_whileNtNtB8_9semaphore18SemaphoreWaitErrorNCNvYNtB1x_16UnnamedSemaphoreNtB1x_18SemaphoreInterface10timed_wait0ECs7gufeB8TUC6_12iceoryx2_cal.exit.thread145.i: ; preds = %bb.g, %bb.d
-  %.sroa.3.sroa.3.sroa.0.0.lcssa.i.i = phi i64 [ %.sroa.3.sroa.3.sroa.0.030.i.i, %bb.d ], [ %.sroa.3.sroa.3.sroa.0.0.i.i, %bb.g ]
-  %.sroa.018.0.extract.trunc.lcssa.i.i = phi i32 [ %.sroa.018.0.extract.trunc31.i.i, %bb.d ], [ %.sroa.018.0.extract.trunc.i.i, %bb.g ]
+._crit_edge.loopexit.i.i:                         ; preds = %bb.g
+  %3 = and i64 %i.br, 4294967295
+  %.not21.i.i = icmp eq i64 %3, 4294967295
+  %.sroa.3.sroa.3.sroa.0.0.i.i = select i1 %.not21.i.i, i64 %i.bt, i64 %.sroa.4.0.extract.shift.i.i
+  br label %_RINvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_waitNtB6_12AdaptiveWait16timed_wait_whileNtNtB8_9semaphore18SemaphoreWaitErrorNCNvYNtB1x_16UnnamedSemaphoreNtB1x_18SemaphoreInterface10timed_wait0ECs7gufeB8TUC6_12iceoryx2_cal.exit.thread145.i
+
+_RINvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_waitNtB6_12AdaptiveWait16timed_wait_whileNtNtB8_9semaphore18SemaphoreWaitErrorNCNvYNtB1x_16UnnamedSemaphoreNtB1x_18SemaphoreInterface10timed_wait0ECs7gufeB8TUC6_12iceoryx2_cal.exit.thread145.i: ; preds = %._crit_edge.loopexit.i.i, %bb.d
+  %.sroa.3.sroa.3.sroa.0.0.lcssa.i.i = phi i64 [ %.sroa.3.sroa.3.sroa.0.030.i.i, %bb.d ], [ %.sroa.3.sroa.3.sroa.0.0.i.i, %._crit_edge.loopexit.i.i ]
+  %.sroa.018.0.extract.trunc.lcssa.i.i = phi i32 [ %.sroa.018.0.extract.trunc31.i.i, %bb.d ], [ %.sroa.018.0.extract.trunc.i.i, %._crit_edge.loopexit.i.i ]
   %.sroa.419.0.extract.trunc.i.i = trunc nuw nsw i64 %.sroa.3.sroa.3.sroa.0.0.lcssa.i.i to i32
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !101
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !98
   br label %bb.j
 
 bb.e:                                             ; preds = %bb.g, %.lr.ph.i.i
-  %.sroa.3.sroa.3.sroa.0.033.i.i = phi i64 [ %.sroa.3.sroa.3.sroa.0.030.i.i, %.lr.ph.i.i ], [ %.sroa.3.sroa.3.sroa.0.0.i.i, %bb.g ]
+  %.sroa.3.sroa.3.sroa.0.033.i.i = phi i64 [ %.sroa.3.sroa.3.sroa.0.030.i.i, %.lr.ph.i.i ], [ %i.bt, %bb.g ]
   %i.bk = trunc i64 %.sroa.3.sroa.3.sroa.0.033.i.i to i1
   br i1 %i.bk, label %bb.f, label %_RINvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_waitNtB6_12AdaptiveWait16timed_wait_whileNtNtB8_9semaphore18SemaphoreWaitErrorNCNvYNtB1x_16UnnamedSemaphoreNtB1x_18SemaphoreInterface10timed_wait0ECs7gufeB8TUC6_12iceoryx2_cal.exit.thread.i
 
@@ -235,14 +241,11 @@ _RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2
 bb.g:                                             ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCs7gufeB8TUC6_12iceoryx2_cal.exit.i.i
   %i.br = call fastcc i64 @_RNvYNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix9semaphore16UnnamedSemaphoreNtB4_18SemaphoreInterface8try_waitCs7gufeB8TUC6_12iceoryx2_cal(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bc) #12, !noalias !102 ; 3 uses
   %.sroa.4.0.extract.shift.i.i = lshr i64 %i.br, 32 ; 2 uses
-  %3 = and i64 %i.br, 4294967295
-  %.not21.i.i = icmp eq i64 %3, 4294967295
   %i.bs = and i64 %.sroa.4.0.extract.shift.i.i, 1
-  %i.bt = xor i64 %i.bs, 1
-  %.sroa.3.sroa.3.sroa.0.0.i.i = select i1 %.not21.i.i, i64 %i.bt, i64 %.sroa.4.0.extract.shift.i.i ; 2 uses
+  %i.bt = xor i64 %i.bs, 1                        ; 2 uses
   %.sroa.018.0.extract.trunc.i.i = trunc i64 %i.br to i32 ; 2 uses
   %.not.i.i = icmp eq i32 %.sroa.018.0.extract.trunc.i.i, -1
-  br i1 %.not.i.i, label %bb.e, label %_RINvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_waitNtB6_12AdaptiveWait16timed_wait_whileNtNtB8_9semaphore18SemaphoreWaitErrorNCNvYNtB1x_16UnnamedSemaphoreNtB1x_18SemaphoreInterface10timed_wait0ECs7gufeB8TUC6_12iceoryx2_cal.exit.thread145.i
+  br i1 %.not.i.i, label %bb.e, label %._crit_edge.loopexit.i.i
 
 _RINvMs2_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_waitNtB6_12AdaptiveWait16timed_wait_whileNtNtB8_9semaphore18SemaphoreWaitErrorNCNvYNtB1x_16UnnamedSemaphoreNtB1x_18SemaphoreInterface10timed_wait0ECs7gufeB8TUC6_12iceoryx2_cal.exit.thread.i: ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCs7gufeB8TUC6_12iceoryx2_cal.exit.i.i, %bb.e
   %.sroa.0.sroa.0.0.ph.i = phi i8 [ 0, %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtB4_4time8DurationNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix13adaptive_wait17AdaptiveWaitErrorE6unwrapCs7gufeB8TUC6_12iceoryx2_cal.exit.i.i ], [ 1, %bb.e ]

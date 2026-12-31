@@ -205,22 +205,24 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %.lr.ph380
-  %.0281 = phi i32 [ -1, %.lr.ph380 ], [ %.1282, %bb.c ]
-  %.0279 = phi i32 [ %i.bb, %.lr.ph380 ], [ %.1280, %bb.c ] ; 3 uses
+  %.0279 = phi i32 [ %i.bb, %.lr.ph380 ], [ %i.bg, %bb.c ] ; 3 uses
   %i.bc = zext nneg i32 %.0279 to i64
   %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.ad, i64 %i.bc
   %i.be = load i8, ptr %i.bd, align 1, !tbaa !83  ; 2 uses
   %i.bf = icmp eq i8 %i.be, %i.ba                 ; 3 uses
-  %i.bg = zext i8 %i.be to i32
-  %.1282 = select i1 %i.bf, i32 %.0279, i32 %.0281 ; 2 uses
-  %.1280 = select i1 %i.bf, i32 %.0279, i32 %i.bg ; 2 uses
+  %i.bg = zext i8 %i.be to i32                    ; 2 uses
+  %.1280 = select i1 %i.bf, i32 %.0279, i32 %i.bg
   %.not296 = icmp eq i32 %.1280, %i.bb
   %or.cond = or i1 %i.bf, %.not296
-  br i1 %or.cond, label %.preheader369, label %bb.c, !llvm.loop !258
+  br i1 %or.cond, label %.preheader369.preheader, label %bb.c, !llvm.loop !258
 
-.preheader369:                                    ; preds = %bb.c, %bb.e
-  %.2283 = phi i32 [ %.2, %bb.e ], [ %.1282, %bb.c ]
-  %.2 = phi i32 [ %i.bu, %bb.e ], [ %i.bb, %bb.c ] ; 3 uses
+.preheader369.preheader:                          ; preds = %bb.c
+  %.1282 = select i1 %i.bf, i32 %.0279, i32 -1
+  br label %.preheader369
+
+.preheader369:                                    ; preds = %.preheader369.preheader, %bb.e
+  %.2283 = phi i32 [ %.2, %bb.e ], [ %.1282, %.preheader369.preheader ]
+  %.2 = phi i32 [ %i.bu, %bb.e ], [ %i.bb, %.preheader369.preheader ] ; 3 uses
   %i.bh = zext nneg i32 %.2 to i64
   %i.bi = getelementptr inbounds nuw [4 x i8], ptr %.0298, i64 %i.bh ; 4 uses
   %i.bj = load i8, ptr %i.bi, align 1, !tbaa !83  ; 2 uses

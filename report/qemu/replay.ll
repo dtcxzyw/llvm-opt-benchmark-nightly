@@ -185,7 +185,7 @@ bb.c:                                             ; preds = %bb.a
 .preheader.i:                                     ; preds = %bb.c
   %.off12.i = add i32 %i.c, -10                   ; 2 uses
   %switch13.i = icmp ult i32 %.off12.i, 12
-  br i1 %switch13.i, label %.lr.ph.i, label %replay_next_event_is.exit.a
+  br i1 %switch13.i, label %.lr.ph.i, label %replay_next_event_is.exit
 
 bb.d:                                             ; preds = %bb.c
   br i1 %i.d, label %replay_next_event_is.exit.thread, label %bb.e
@@ -196,21 +196,22 @@ bb.e:                                             ; preds = %bb.d
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %.lr.ph.i
   %.off15.i = phi i32 [ %.off.i, %.lr.ph.i ], [ %.off12.i, %.preheader.i ]
-  %spec.select14.i = phi i1 [ %spec.select.i, %.lr.ph.i ], [ %i.d, %.preheader.i ]
   tail call void @replay_finish_event() #15
   tail call void @qemu_system_shutdown_request(i32 noundef %.off15.i) #15
   %i.e = load i32, ptr getelementptr inbounds nuw (i8, ptr @replay_state, i64 32), align 8 ; 2 uses
-  %0 = icmp eq i32 %i.e, 0
-  %spec.select.i = select i1 %0, i1 true, i1 %spec.select14.i ; 2 uses
   %.off.i = add i32 %i.e, -10                     ; 2 uses
   %switch.i = icmp ult i32 %.off.i, 12
   br i1 %switch.i, label %.lr.ph.i, label %replay_next_event_is.exit.a
 
-replay_next_event_is.exit.a:                      ; preds = %.lr.ph.i, %.preheader.i
-  %.2.i = phi i1 [ %i.d, %.preheader.i ], [ %spec.select.i, %.lr.ph.i ]
-  br i1 %.2.i, label %replay_next_event_is.exit.replay_next_event_is.exit.thread_crit_edge, label %bb.i
+replay_next_event_is.exit.a:                      ; preds = %.lr.ph.i
+  %0 = icmp eq i32 %i.e, 0
+  %spec.select.i = select i1 %0, i1 true, i1 %i.d
+  br i1 %spec.select.i, label %replay_next_event_is.exit.replay_next_event_is.exit.thread_crit_edge, label %bb.i
 
-replay_next_event_is.exit.replay_next_event_is.exit.thread_crit_edge: ; preds = %replay_next_event_is.exit.a
+replay_next_event_is.exit:                        ; preds = %.preheader.i
+  br i1 %i.d, label %replay_next_event_is.exit.replay_next_event_is.exit.thread_crit_edge, label %bb.i
+
+replay_next_event_is.exit.replay_next_event_is.exit.thread_crit_edge: ; preds = %replay_next_event_is.exit.a, %replay_next_event_is.exit
   %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @replay_state, i64 24), align 8
   br label %replay_next_event_is.exit.thread
 
@@ -239,8 +240,8 @@ bb.h:                                             ; preds = %bb.f
   %.0 = select i1 %i.l, i32 %i.n, i32 %i.f
   br label %bb.i
 
-bb.i:                                             ; preds = %replay_next_event_is.exit.thread, %bb.h, %replay_next_event_is.exit.a
-  %.1 = phi i32 [ %.0, %bb.h ], [ %i.f, %replay_next_event_is.exit.thread ], [ 0, %replay_next_event_is.exit.a ]
+bb.i:                                             ; preds = %replay_next_event_is.exit.a, %replay_next_event_is.exit.thread, %bb.h, %replay_next_event_is.exit
+  %.1 = phi i32 [ %.0, %bb.h ], [ %i.f, %replay_next_event_is.exit.thread ], [ 0, %replay_next_event_is.exit ], [ 0, %replay_next_event_is.exit.a ]
   ret i32 %.1
 }
 
@@ -391,18 +392,20 @@ bb.j:                                             ; preds = %bb.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %.lr.ph.i
   %.off15.i = phi i32 [ %.off.i, %.lr.ph.i ], [ %.off12.i, %.preheader.i ]
-  %spec.select14.i = phi i1 [ %spec.select.i, %.lr.ph.i ], [ %i.l, %.preheader.i ]
   tail call void @replay_finish_event() #15
   tail call void @qemu_system_shutdown_request(i32 noundef %.off15.i) #15
   %i.n = load i32, ptr getelementptr inbounds nuw (i8, ptr @replay_state, i64 32), align 8 ; 2 uses
-  %0 = icmp eq i32 %i.n, 2
-  %spec.select.i = select i1 %0, i1 true, i1 %spec.select14.i ; 2 uses
   %.off.i = add i32 %i.n, -10                     ; 2 uses
   %switch.i = icmp ult i32 %.off.i, 12
-  br i1 %switch.i, label %.lr.ph.i, label %replay_next_event_is.exit
+  br i1 %switch.i, label %.lr.ph.i, label %replay_next_event_is.exit.loopexit
 
-replay_next_event_is.exit:                        ; preds = %.lr.ph.i, %.preheader.i, %bb.i, %bb.a
-  %.0 = phi i1 [ false, %bb.a ], [ false, %bb.i ], [ %i.l, %.preheader.i ], [ %spec.select.i, %.lr.ph.i ]
+replay_next_event_is.exit.loopexit:               ; preds = %.lr.ph.i
+  %0 = icmp eq i32 %i.n, 2
+  %spec.select.i = select i1 %0, i1 true, i1 %i.l
+  br label %replay_next_event_is.exit
+
+replay_next_event_is.exit:                        ; preds = %replay_next_event_is.exit.loopexit, %.preheader.i, %bb.i, %bb.a
+  %.0 = phi i1 [ false, %bb.a ], [ false, %bb.i ], [ %i.l, %.preheader.i ], [ %spec.select.i, %replay_next_event_is.exit.loopexit ]
   ret i1 %.0
 }
 
@@ -513,18 +516,20 @@ bb.j:                                             ; preds = %bb.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %.lr.ph.i
   %.off15.i = phi i32 [ %.off.i, %.lr.ph.i ], [ %.off12.i, %.preheader.i ]
-  %spec.select14.i = phi i1 [ %spec.select.i, %.lr.ph.i ], [ %i.l, %.preheader.i ]
   tail call void @replay_finish_event() #15
   tail call void @qemu_system_shutdown_request(i32 noundef %.off15.i) #15
   %i.n = load i32, ptr getelementptr inbounds nuw (i8, ptr @replay_state, i64 32), align 8 ; 2 uses
-  %0 = icmp eq i32 %i.n, 1
-  %spec.select.i = select i1 %0, i1 true, i1 %spec.select14.i ; 2 uses
   %.off.i = add i32 %i.n, -10                     ; 2 uses
   %switch.i = icmp ult i32 %.off.i, 12
-  br i1 %switch.i, label %.lr.ph.i, label %replay_next_event_is.exit
+  br i1 %switch.i, label %.lr.ph.i, label %replay_next_event_is.exit.loopexit
 
-replay_next_event_is.exit:                        ; preds = %.lr.ph.i, %.preheader.i, %bb.i, %bb.a
-  %.0 = phi i1 [ false, %bb.a ], [ false, %bb.i ], [ %i.l, %.preheader.i ], [ %spec.select.i, %.lr.ph.i ]
+replay_next_event_is.exit.loopexit:               ; preds = %.lr.ph.i
+  %0 = icmp eq i32 %i.n, 1
+  %spec.select.i = select i1 %0, i1 true, i1 %i.l
+  br label %replay_next_event_is.exit
+
+replay_next_event_is.exit:                        ; preds = %replay_next_event_is.exit.loopexit, %.preheader.i, %bb.i, %bb.a
+  %.0 = phi i1 [ false, %bb.a ], [ false, %bb.i ], [ %i.l, %.preheader.i ], [ %spec.select.i, %replay_next_event_is.exit.loopexit ]
   ret i1 %.0
 }
 

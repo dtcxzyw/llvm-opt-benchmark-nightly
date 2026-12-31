@@ -204,20 +204,23 @@ bb.q:                                             ; preds = %bb.p
 
 Py_DECREF.exit27:                                 ; preds = %Py_DECREF.exit29, %bb.p, %bb.q
   %i.aq = icmp eq i32 %i.ag, 0
-  %..017 = select i1 %i.aq, i32 0, i32 %.017
-  %.inv = icmp sgt i32 %i.ag, -1
-  %.1 = select i1 %.inv, i32 %..017, i32 -1       ; 2 uses
+  %.1 = select i1 %i.aq, i32 0, i32 %.017
   %.inv42 = icmp sgt i32 %i.ag, 0
-  br i1 %.inv42, label %bb.f, label %.thread, !llvm.loop !98
+  br i1 %.inv42, label %bb.f, label %.thread.loopexit.split.loop.exit56, !llvm.loop !98
 
 default.unreachable55:                            ; preds = %bb.g
   unreachable
 
+.thread.loopexit.split.loop.exit56:               ; preds = %Py_DECREF.exit27
+  %.inv.le = icmp ne i32 %i.ag, 0
+  %.1.le = sext i1 %.inv.le to i32
+  br label %.thread
+
 .thread.loopexit:                                 ; preds = %bb.g
   br label %.thread
 
-.thread:                                          ; preds = %bb.f, %Py_DECREF.exit27, %bb.g, %.thread.loopexit
-  %.3 = phi i32 [ 0, %bb.g ], [ %.017, %bb.f ], [ %.1, %Py_DECREF.exit27 ], [ -1, %.thread.loopexit ]
+.thread:                                          ; preds = %bb.f, %bb.g, %.thread.loopexit, %.thread.loopexit.split.loop.exit56
+  %.3 = phi i32 [ 0, %bb.g ], [ %.1.le, %.thread.loopexit.split.loop.exit56 ], [ %.017, %bb.f ], [ -1, %.thread.loopexit ]
   %i.ar = load i32, ptr %0, align 8, !tbaa !42    ; 2 uses
   %.not.i24 = icmp sgt i32 %i.ar, -1
   br i1 %.not.i24, label %bb.r, label %Py_DECREF.exit25

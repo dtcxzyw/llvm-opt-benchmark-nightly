@@ -205,15 +205,14 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.u, label %bb.f, label %.loopexit
 
 bb.f:                                             ; preds = %bb.e
-  %i.v = getelementptr i8, ptr %i.q, i64 30
+  %i.v = getelementptr i8, ptr %i.q, i64 30       ; 4 uses
   %i.w = getelementptr i8, ptr %0, i64 520
   %i.x = getelementptr i8, ptr %0, i64 312
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.h, %bb.f
-  %.051 = phi ptr [ %i.v, %bb.f ], [ %.152, %bb.h ] ; 4 uses
-  %.050 = phi ptr [ %i.i, %bb.f ], [ %.1, %bb.h ] ; 6 uses
-  %i.y = icmp ult ptr %.050, %.051
+  %.050 = phi ptr [ %i.i, %bb.f ], [ %i.ah, %bb.h ] ; 5 uses
+  %i.y = icmp ult ptr %.050, %i.v
   br i1 %i.y, label %bb.h, label %.loopexit
 
 bb.h:                                             ; preds = %bb.g
@@ -226,15 +225,17 @@ bb.h:                                             ; preds = %bb.g
   %i.af = tail call i64 %i.aa(ptr noundef %.050, i64 noundef %i.ae) #36 ; 2 uses
   %i.ag = icmp ne i64 %i.af, 0
   %i.ah = getelementptr i8, ptr %.050, i64 %i.af  ; 2 uses
-  %i.ai = icmp ule ptr %i.ah, %.051               ; 3 uses
-  %.152 = select i1 %i.ai, ptr %.051, ptr %.050   ; 2 uses
-  %.1 = select i1 %i.ai, ptr %i.ah, ptr %.050
+  %i.ai = icmp ule ptr %i.ah, %i.v                ; 2 uses
   %cond = and i1 %i.ag, %i.ai
-  br i1 %cond, label %bb.g, label %.loopexit, !llvm.loop !2258
+  br i1 %cond, label %bb.g, label %.loopexit.loopexit.split.loop.exit6, !llvm.loop !2258
 
-.loopexit:                                        ; preds = %bb.h, %bb.g, %bb.e, %bb.d
-  %.155 = phi ptr [ %.054, %bb.d ], [ %.054, %bb.e ], [ %.051, %bb.g ], [ %.152, %bb.h ] ; 3 uses
-  %.053 = phi i1 [ false, %bb.d ], [ false, %bb.e ], [ true, %bb.g ], [ true, %bb.h ]
+.loopexit.loopexit.split.loop.exit6:              ; preds = %bb.h
+  %.152.le = select i1 %i.ai, ptr %i.v, ptr %.050
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.g, %.loopexit.loopexit.split.loop.exit6, %bb.e, %bb.d
+  %.155 = phi ptr [ %.054, %bb.d ], [ %.054, %bb.e ], [ %.152.le, %.loopexit.loopexit.split.loop.exit6 ], [ %i.v, %bb.g ] ; 3 uses
+  %.053 = phi i1 [ false, %bb.d ], [ false, %bb.e ], [ true, %.loopexit.loopexit.split.loop.exit6 ], [ true, %bb.g ]
   %i.aj = icmp ugt i32 %3, 29
   br i1 %i.aj, label %bb.i, label %bb.j
 

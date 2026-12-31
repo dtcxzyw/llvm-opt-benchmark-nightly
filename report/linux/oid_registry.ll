@@ -88,9 +88,16 @@ bb.d:                                             ; preds = %bb.c
   %i.z = add nuw i32 %i.r, 1
   br label %.outer.backedge
 
-.outer.backedge:                                  ; preds = %.lr.ph116, %bb.d, %bb.g
-  %.150.ph.be = phi i32 [ %i.z, %bb.d ], [ %i.ao, %bb.g ], [ %.3, %.lr.ph116 ] ; 2 uses
-  %.048.ph.be = phi i32 [ %.04874, %bb.d ], [ %.04874, %bb.g ], [ %.2, %.lr.ph116 ] ; 2 uses
+.outer.backedge.loopexit:                         ; preds = %.lr.ph116
+  %2 = icmp ugt i8 %i.aq, %i.as
+  %.2 = select i1 %2, i32 %i.r, i32 %.04874
+  %.not61 = icmp ult i8 %i.aq, %i.as
+  %.3 = select i1 %.not61, i32 %i.an, i32 %.150.ph76
+  br label %.outer.backedge
+
+.outer.backedge:                                  ; preds = %.outer.backedge.loopexit, %bb.d, %bb.g
+  %.150.ph.be = phi i32 [ %i.z, %bb.d ], [ %i.ao, %bb.g ], [ %.3, %.outer.backedge.loopexit ] ; 2 uses
+  %.048.ph.be = phi i32 [ %.04874, %bb.d ], [ %.04874, %bb.g ], [ %.2, %.outer.backedge.loopexit ] ; 2 uses
   %i.aa = icmp ult i32 %.150.ph.be, %.048.ph.be
   br i1 %i.aa, label %.lr.ph75, label %.loopexit64
 
@@ -128,19 +135,13 @@ bb.h:                                             ; preds = %.lr.ph116
 
 .lr.ph116:                                        ; preds = %.preheader, %bb.h
   %.046115 = phi i64 [ %i.ap, %bb.h ], [ %i.ak, %.preheader ]
-  %.1114 = phi i32 [ %.2, %bb.h ], [ %.04874, %.preheader ]
-  %.251113 = phi i32 [ %.3, %bb.h ], [ %.150.ph76, %.preheader ]
   %i.ap = add nsw i64 %.046115, -1                ; 4 uses
   %gep = getelementptr i8, ptr %invariant.gep, i64 %i.ap
   %i.aq = load i8, ptr %gep, align 1              ; 3 uses
   %i.ar = getelementptr i8, ptr %0, i64 %i.ap
   %i.as = load i8, ptr %i.ar, align 1             ; 3 uses
-  %2 = icmp ugt i8 %i.aq, %i.as
-  %.not61 = icmp ult i8 %i.aq, %i.as
-  %.3 = select i1 %.not61, i32 %i.an, i32 %.251113 ; 2 uses
-  %.2 = select i1 %2, i32 %i.r, i32 %.1114        ; 2 uses
   %.not62 = icmp eq i8 %i.aq, %i.as
-  br i1 %.not62, label %bb.h, label %.outer.backedge, !llvm.loop !1
+  br i1 %.not62, label %bb.h, label %.outer.backedge.loopexit, !llvm.loop !1
 
 .loopexit:                                        ; preds = %.preheader, %bb.h
   %i.at = zext i8 %i.ac to i32
@@ -279,9 +280,16 @@ bb.g:                                             ; preds = %bb.f
   %i.bc = add nuw i32 %i.au, 1
   br label %.outer.backedge.i
 
-.outer.backedge.i:                                ; preds = %.lr.ph, %bb.j, %bb.g
-  %.150.ph.be.i = phi i32 [ %i.bc, %bb.g ], [ %i.br, %bb.j ], [ %.3.i, %.lr.ph ] ; 2 uses
-  %.048.ph.be.i = phi i32 [ %.04874.i, %bb.g ], [ %.04874.i, %bb.j ], [ %.2.i, %.lr.ph ] ; 2 uses
+.outer.backedge.loopexit.i:                       ; preds = %.lr.ph
+  %3 = icmp ugt i8 %i.bt, %i.bv
+  %.2.i = select i1 %3, i32 %i.au, i32 %.04874.i
+  %.not61.i = icmp ult i8 %i.bt, %i.bv
+  %.3.i = select i1 %.not61.i, i32 %i.bq, i32 %.150.ph76.i
+  br label %.outer.backedge.i
+
+.outer.backedge.i:                                ; preds = %bb.j, %.outer.backedge.loopexit.i, %bb.g
+  %.150.ph.be.i = phi i32 [ %i.bc, %bb.g ], [ %i.br, %bb.j ], [ %.3.i, %.outer.backedge.loopexit.i ] ; 2 uses
+  %.048.ph.be.i = phi i32 [ %.04874.i, %bb.g ], [ %.04874.i, %bb.j ], [ %.2.i, %.outer.backedge.loopexit.i ] ; 2 uses
   %i.bd = icmp ult i32 %.150.ph.be.i, %.048.ph.be.i
   br i1 %i.bd, label %.lr.ph75.i, label %look_up_OID.exit
 
@@ -319,19 +327,13 @@ bb.k:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader.i, %bb.k
   %.046.i56 = phi i64 [ %i.bs, %bb.k ], [ %i.bn, %.preheader.i ]
-  %.1.i55 = phi i32 [ %.2.i, %bb.k ], [ %.04874.i, %.preheader.i ]
-  %.251.i54 = phi i32 [ %.3.i, %bb.k ], [ %.150.ph76.i, %.preheader.i ]
   %i.bs = add nsw i64 %.046.i56, -1               ; 4 uses
   %gep.i = getelementptr i8, ptr %invariant.gep.i, i64 %i.bs
   %i.bt = load i8, ptr %gep.i, align 1            ; 3 uses
   %i.bu = getelementptr i8, ptr %i.g, i64 %i.bs
   %i.bv = load i8, ptr %i.bu, align 1             ; 3 uses
-  %3 = icmp ugt i8 %i.bt, %i.bv
-  %.not61.i = icmp ult i8 %i.bt, %i.bv
-  %.3.i = select i1 %.not61.i, i32 %i.bq, i32 %.251.i54 ; 2 uses
-  %.2.i = select i1 %3, i32 %i.au, i32 %.1.i55    ; 2 uses
   %.not62.i = icmp eq i8 %i.bt, %i.bv
-  br i1 %.not62.i, label %bb.k, label %.outer.backedge.i, !llvm.loop !1
+  br i1 %.not62.i, label %bb.k, label %.outer.backedge.loopexit.i, !llvm.loop !1
 
 .loopexit.i:                                      ; preds = %.preheader.i, %bb.k
   %i.bw = zext i8 %i.bf to i32

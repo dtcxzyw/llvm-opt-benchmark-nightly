@@ -205,7 +205,6 @@ thread-pre-split:                                 ; preds = %vorbis_synthesis_pc
 
 bb.b:                                             ; preds = %.preheader190, %thread-pre-split
   %i.i = phi i32 [ %.pr, %thread-pre-split ], [ %i.b, %.preheader190 ]
-  %.0134 = phi i64 [ %.1135, %thread-pre-split ], [ undef, %.preheader190 ]
   %i.j = icmp eq i32 %i.i, 4
   br i1 %i.j, label %bb.c, label %vorbis_synthesis_pcmout.exit.thread
 
@@ -257,12 +256,8 @@ vorbis_synthesis_pcmout.exit:                     ; preds = %vorbis_synthesis_pc
 
 vorbis_synthesis_pcmout.exit.thread:              ; preds = %bb.c, %bb.d, %vorbis_synthesis_pcmout.exit, %bb.b
   %i.ae = tail call fastcc i32 @_fetch_and_process_packet(ptr noundef nonnull %0, i32 noundef 1) ; 3 uses
-  %7 = icmp eq i32 %i.ae, -2
-  %i.af = icmp sgt i32 %i.ae, 0                   ; 2 uses
-  %8 = sext i32 %i.ae to i64
-  %spec.select168 = select i1 %i.af, i64 %.0134, i64 %8
-  %.1135 = select i1 %7, i64 0, i64 %spec.select168 ; 2 uses
-  br i1 %i.af, label %thread-pre-split, label %.loopexit191
+  %i.af = icmp sgt i32 %i.ae, 0
+  br i1 %i.af, label %thread-pre-split, label %.loopexit191.loopexit
 
 bb.f:                                             ; preds = %vorbis_synthesis_pcmout.exit
   %i.ag = sub nsw i32 %.pre.i, %.pre22.i          ; 2 uses
@@ -658,8 +653,14 @@ bb.p:                                             ; preds = %bb.o, %vorbis_synth
   %i.gv = mul nsw i64 %spec.select, %i.az
   br label %.loopexit191
 
-.loopexit191:                                     ; preds = %vorbis_synthesis_pcmout.exit.thread, %bb.f, %bb.p, %ov_info.exit, %bb.a
-  %.3137 = phi i64 [ %i.ah, %bb.f ], [ -131, %bb.a ], [ -131, %ov_info.exit ], [ %i.gv, %bb.p ], [ %.1135, %vorbis_synthesis_pcmout.exit.thread ]
+.loopexit191.loopexit:                            ; preds = %vorbis_synthesis_pcmout.exit.thread
+  %7 = icmp eq i32 %i.ae, -2
+  %narrow = select i1 %7, i32 0, i32 %i.ae
+  %.1135 = sext i32 %narrow to i64
+  br label %.loopexit191
+
+.loopexit191:                                     ; preds = %.loopexit191.loopexit, %bb.f, %bb.p, %ov_info.exit, %bb.a
+  %.3137 = phi i64 [ %i.ah, %bb.f ], [ -131, %bb.a ], [ -131, %ov_info.exit ], [ %i.gv, %bb.p ], [ %.1135, %.loopexit191.loopexit ]
   ret i64 %.3137
 }
 
@@ -679,26 +680,25 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 600 ; 2 uses
   br label %bb.b
 
-thread-pre-split:                                 ; preds = %.thread.a
+thread-pre-split:                                 ; preds = %.thread
   %.pr = load i32, ptr %i.a, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader, %thread-pre-split
   %i.i = phi i32 [ %.pr, %thread-pre-split ], [ %i.b, %.preheader ]
-  %.024 = phi i64 [ %.3, %thread-pre-split ], [ undef, %.preheader ]
   %i.j = icmp eq i32 %i.i, 4
-  br i1 %i.j, label %bb.c, label %.thread.a
+  br i1 %i.j, label %bb.c, label %.thread
 
 bb.c:                                             ; preds = %bb.b
   %i.k = load ptr, ptr %i.d, align 8
   %i.l = load i32, ptr %i.e, align 8              ; 3 uses
   %i.m = icmp sgt i32 %i.l, -1
-  br i1 %i.m, label %bb.d, label %.thread.a
+  br i1 %i.m, label %bb.d, label %.thread
 
 bb.d:                                             ; preds = %bb.c
   %i.n = load i32, ptr %i.f, align 4              ; 2 uses
   %i.o = icmp slt i32 %i.l, %i.n
-  br i1 %i.o, label %bb.e, label %.thread.a
+  br i1 %i.o, label %bb.e, label %.thread
 
 bb.e:                                             ; preds = %bb.d
   %i.p = getelementptr inbounds nuw i8, ptr %i.k, i64 4 ; 2 uses
@@ -733,7 +733,7 @@ vorbis_synthesis_pcmout.exit:                     ; preds = %vorbis_synthesis_pc
   %.pre.i = phi i32 [ %.pre.i.pre, %vorbis_synthesis_pcmout.exit.loopexit ], [ %i.n, %bb.e ] ; 2 uses
   %i.ad = load ptr, ptr %i.h, align 8
   %.not.not = icmp eq i32 %.pre.i, %.pre22.i
-  br i1 %.not.not, label %.thread.a, label %bb.f
+  br i1 %.not.not, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %vorbis_synthesis_pcmout.exit
   %i.ae = sub nsw i32 %.pre.i, %.pre22.i
@@ -777,17 +777,19 @@ bb.j:                                             ; preds = %vorbis_synthesis_re
   store i32 %i.am, ptr %3, align 4
   br label %.loopexit
 
-.thread.a:                                        ; preds = %bb.c, %bb.d, %vorbis_synthesis_pcmout.exit, %bb.b
+.thread:                                          ; preds = %bb.c, %bb.d, %vorbis_synthesis_pcmout.exit, %bb.b
   %4 = tail call fastcc i32 @_fetch_and_process_packet(ptr noundef nonnull %0, i32 noundef 1) ; 3 uses
+  %5 = icmp sgt i32 %4, 0
+  br i1 %5, label %thread-pre-split, label %.thread.a
+
+.thread.a:                                        ; preds = %.thread
   %i.an = icmp eq i32 %4, -2
-  %5 = icmp sgt i32 %4, 0                         ; 2 uses
-  %i.ao = sext i32 %4 to i64
-  %spec.select33 = select i1 %5, i64 %.024, i64 %i.ao
-  %.3 = select i1 %i.an, i64 0, i64 %spec.select33 ; 2 uses
-  br i1 %5, label %thread-pre-split, label %.loopexit
+  %narrow = select i1 %i.an, i32 0, i32 %4
+  %i.ao = sext i32 %narrow to i64
+  br label %.loopexit
 
 .loopexit:                                        ; preds = %.thread.a, %bb.j, %vorbis_synthesis_read.exit, %bb.a
-  %.4 = phi i64 [ -131, %bb.a ], [ %.023, %bb.j ], [ %.023, %vorbis_synthesis_read.exit ], [ %.3, %.thread.a ]
+  %.4 = phi i64 [ -131, %bb.a ], [ %.023, %bb.j ], [ %.023, %vorbis_synthesis_read.exit ], [ %i.ao, %.thread.a ]
   ret i64 %.4
 }
 
