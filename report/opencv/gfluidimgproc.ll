@@ -205,36 +205,32 @@ bb.f:                                             ; preds = %bb.a
   br label %bb.j
 
 bb.g:                                             ; preds = %bb.h, %bb.c
-  %indvars.iv = phi i64 [ 1, %bb.c ], [ %indvars.iv.next.1, %bb.h ] ; 6 uses
+  %indvars.iv = phi i64 [ 1, %bb.c ], [ %indvars.iv.next.1, %bb.h ] ; 5 uses
   %i.r = trunc nuw nsw i64 %indvars.iv to i32
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %indvars.iv
-  %4 = trunc i64 %indvars.iv to i32
-  %5 = mul nuw nsw i32 %4, 6
   %i.t = uitofp nneg i32 %i.r to double
-  %6 = uitofp nneg i32 %5 to double
-  %7 = insertelement <2 x double> poison, double %i.t, i64 0
-  %8 = insertelement <2 x double> %7, double %6, i64 1
-  %i.u = fdiv <2 x double> <double 1.044480e+06, double 7.372800e+05>, %8 ; 2 uses
+  %4 = insertelement <2 x double> poison, double %i.t, i64 0
+  %5 = shufflevector <2 x double> %4, <2 x double> poison, <2 x i32> zeroinitializer
+  %6 = fmul nnan <2 x double> %5, <double 1.000000e+00, double 6.000000e+00>
+  %i.u = fdiv <2 x double> <double 1.044480e+06, double 7.372800e+05>, %6 ; 2 uses
   %i.v = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.u)
   store i32 %i.v, ptr %i.s, align 4, !tbaa !63
   %i.w = shufflevector <2 x double> %i.u, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %i.x = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.w)
   %i.y = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %indvars.iv
   store i32 %i.x, ptr %i.y, align 4, !tbaa !63
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 5 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 4 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 256
   br i1 %exitcond.not, label %bb.d, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.z = trunc nuw nsw i64 %indvars.iv.next to i32
   %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %indvars.iv.next
-  %9 = trunc i64 %indvars.iv.next to i32
-  %10 = mul nuw nsw i32 %9, 6
   %i.ab = uitofp nneg i32 %i.z to double
-  %11 = uitofp nneg i32 %10 to double
-  %12 = insertelement <2 x double> poison, double %i.ab, i64 0
-  %13 = insertelement <2 x double> %12, double %11, i64 1
-  %i.ac = fdiv <2 x double> <double 1.044480e+06, double 7.372800e+05>, %13 ; 2 uses
+  %7 = insertelement <2 x double> poison, double %i.ab, i64 0
+  %8 = shufflevector <2 x double> %7, <2 x double> poison, <2 x i32> zeroinitializer
+  %9 = fmul nnan <2 x double> %8, <double 1.000000e+00, double 6.000000e+00>
+  %i.ac = fdiv <2 x double> <double 1.044480e+06, double 7.372800e+05>, %9 ; 2 uses
   %i.ad = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.ac)
   store i32 %i.ad, ptr %i.aa, align 4, !tbaa !63
   %i.ae = shufflevector <2 x double> %i.ac, <2 x double> poison, <2 x i32> <i32 1, i32 poison>

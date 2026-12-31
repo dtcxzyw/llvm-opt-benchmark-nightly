@@ -204,15 +204,15 @@ bb.a:
   %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %.sroa.19.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.r = load <2 x i32>, ptr %i.a, align 4, !tbaa !23, !noalias !152
-  %i.s = load i32, ptr %i.o, align 8, !tbaa !153, !noalias !152 ; 2 uses
-  %i.t = sitofp <2 x i32> %i.r to <2 x double>    ; 8 uses
-  %i.u = load <2 x i32>, ptr %i.p, align 4, !tbaa !23, !noalias !152 ; 4 uses
+  %i.s = load i32, ptr %i.o, align 8, !tbaa !153, !noalias !152
+  %i.t = sitofp <2 x i32> %i.r to <2 x double>    ; 7 uses
+  %i.u = load <2 x i32>, ptr %i.p, align 4, !tbaa !23, !noalias !152 ; 3 uses
   %i.v = sitofp <2 x i32> %i.u to <2 x double>    ; 7 uses
-  %i.w = load <2 x double>, ptr %2, align 8, !tbaa !70, !noalias !154 ; 8 uses
-  %i.x = load <2 x double>, ptr %.sroa.14.0..sroa_idx.i, align 8, !tbaa !70, !noalias !154 ; 6 uses
+  %i.w = load <2 x double>, ptr %2, align 8, !tbaa !70, !noalias !154 ; 7 uses
+  %i.x = load <2 x double>, ptr %.sroa.14.0..sroa_idx.i, align 8, !tbaa !70, !noalias !154 ; 5 uses
   %i.y = extractelement <2 x double> %i.x, i64 0  ; 5 uses
   %i.z = fcmp ole double %i.y, 0.000000e+00
-  %i.aa = extractelement <2 x double> %i.x, i64 1 ; 3 uses
+  %i.aa = extractelement <2 x double> %i.x, i64 1 ; 5 uses
   %i.ab = fcmp ole double %i.aa, 0.000000e+00
   %i.ac = select i1 %i.z, i1 true, i1 %i.ab
   br i1 %i.ac, label %_ZN2cvorIdEENS_5Rect_IT_EERKS3_S5_.exit, label %bb.b
@@ -228,8 +228,8 @@ bb.c:                                             ; preds = %bb.b
   %i.ah = extractelement <2 x double> %i.w, i64 0 ; 3 uses
   %i.ai = extractelement <2 x double> %i.t, i64 0 ; 3 uses
   %i.aj = fcmp olt double %i.ah, %i.ai            ; 5 uses
-  %i.ak = extractelement <2 x double> %i.w, i64 1 ; 5 uses
-  %i.al = extractelement <2 x double> %i.t, i64 1 ; 3 uses
+  %i.ak = extractelement <2 x double> %i.w, i64 1 ; 7 uses
+  %i.al = extractelement <2 x double> %i.t, i64 1 ; 6 uses
   %i.am = fcmp olt double %i.ak, %i.al            ; 2 uses
   %i.an = select i1 %i.aj, double %i.ah, double %i.ai ; 2 uses
   %i.ao = fcmp olt double %i.an, 0.000000e+00
@@ -248,18 +248,15 @@ bb.d:                                             ; preds = %.cont41.i, %bb.c
 
 .cont48.thread.i:                                 ; preds = %bb.d
   %i.au = fcmp olt double %i.ak, 0.000000e+00
-  %5 = shufflevector <2 x double> %i.x, <2 x double> %i.t, <2 x i32> <i32 1, i32 3> ; 2 uses
   br i1 %i.au, label %.then46.i, label %._crit_edge.cont.i
 
 .cont31.i:                                        ; preds = %bb.d
   %i.av = icmp slt i32 %i.s, 0
-  %6 = shufflevector <2 x double> %i.v, <2 x double> %i.w, <2 x i32> <i32 1, i32 3> ; 2 uses
+  %5 = extractelement <2 x double> %i.v, i64 1    ; 3 uses
   br i1 %i.av, label %bb.e, label %._crit_edge.cont.i
 
 bb.e:                                             ; preds = %.cont31.i
-  %7 = extractelement <2 x i32> %i.u, i64 1
-  %8 = add nsw i32 %7, %i.s
-  %9 = sitofp i32 %8 to double
+  %6 = fadd double %i.al, %5
   br label %.cont45.i
 
 .then46.i:                                        ; preds = %.cont48.thread.i
@@ -267,16 +264,17 @@ bb.e:                                             ; preds = %.cont31.i
   br label %.cont45.i
 
 .cont45.i:                                        ; preds = %.then46.i, %bb.e
-  %i.ax = phi double [ %i.aw, %.then46.i ], [ %9, %bb.e ]
+  %i.ax = phi double [ %i.aw, %.then46.i ], [ %6, %bb.e ]
   %i.ay = phi double [ %i.ak, %.then46.i ], [ %i.al, %bb.e ]
-  %10 = phi <2 x double> [ %5, %.then46.i ], [ %6, %bb.e ] ; 2 uses
-  %11 = extractelement <2 x double> %10, i64 1
-  %i.az = fcmp olt double %i.ax, %11
+  %7 = phi double [ %i.aa, %.then46.i ], [ %5, %bb.e ]
+  %8 = phi double [ %i.al, %.then46.i ], [ %i.ak, %bb.e ] ; 2 uses
+  %i.az = fcmp olt double %i.ax, %8
   br i1 %i.az, label %bb.g, label %._crit_edge.cont.i
 
 ._crit_edge.cont.i:                               ; preds = %.cont45.i, %.cont31.i, %.cont48.thread.i
+  %9 = phi double [ %7, %.cont45.i ], [ %5, %.cont31.i ], [ %i.aa, %.cont48.thread.i ]
   %i.ba = phi double [ %i.ay, %.cont45.i ], [ %i.al, %.cont31.i ], [ %i.ak, %.cont48.thread.i ]
-  %12 = phi <2 x double> [ %10, %.cont45.i ], [ %6, %.cont31.i ], [ %5, %.cont48.thread.i ] ; 2 uses
+  %10 = phi double [ %8, %.cont45.i ], [ %i.ak, %.cont31.i ], [ %i.al, %.cont48.thread.i ]
   %foldExtExtBinop = fsub <2 x double> %i.w, %i.t
   %foldExtExtBinop62.a = fadd <2 x double> %foldExtExtBinop, %i.x
   %i.bb = extractelement <2 x double> %foldExtExtBinop62.a, i64 0
@@ -288,10 +286,8 @@ bb.e:                                             ; preds = %.cont31.i
   %i.bf = select i1 %i.aj, double %i.bc, double %i.y ; 2 uses
   %i.bg = fcmp olt double %i.bf, %i.be
   %.sroa.speculated51.i = select i1 %i.bg, double %i.bf, double %i.be ; 2 uses
-  %13 = extractelement <2 x double> %12, i64 1
-  %i.bh = fsub double %13, %i.ba
-  %14 = extractelement <2 x double> %12, i64 0
-  %i.bi = fsub double %14, %i.bh                  ; 2 uses
+  %i.bh = fsub double %10, %i.ba
+  %i.bi = fsub double %9, %i.bh                   ; 2 uses
   %i.bj = extractelement <2 x double> %i.v, i64 1
   %i.bk = select i1 %i.am, double %i.bj, double %i.aa ; 2 uses
   %i.bl = fcmp olt double %i.bk, %i.bi

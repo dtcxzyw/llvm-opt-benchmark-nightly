@@ -202,8 +202,8 @@ bb.e:                                             ; preds = %_ZN2cv3RNG7uniformE
   %i.ay = lshr i64 %i.at, 32
   %i.az = add nuw i64 %i.ax, %i.ay                ; 3 uses
   %i.ba = trunc i64 %i.az to i32
-  %i.bb = urem i32 %i.ba, 180                     ; 3 uses
-  %i.bc = uitofp nneg i32 %i.bb to double
+  %i.bb = urem i32 %i.ba, 180
+  %i.bc = uitofp nneg i32 %i.bb to double         ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #10
   store i64 0, ptr %i.c, align 8
   store i32 50397184, ptr %3, align 8, !tbaa !38
@@ -216,10 +216,8 @@ bb.e:                                             ; preds = %_ZN2cv3RNG7uniformE
   %.sroa.6.0.insert.shift = shl nuw nsw i64 %.sroa.6.0.insert.ext, 32
   %.sroa.030.0.insert.ext = zext nneg i32 %i.ap to i64
   %.sroa.030.0.insert.insert = or disjoint i64 %.sroa.6.0.insert.shift, %.sroa.030.0.insert.ext
-  %7 = add nsw i32 %i.bb, -100
-  %8 = sitofp i32 %7 to double
-  %9 = add nuw nsw i32 %i.bb, 200
-  %10 = uitofp nneg i32 %9 to double
+  %7 = fadd double %i.bc, -1.000000e+02
+  %8 = fadd double %i.bc, 2.000000e+02
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #10
   %i.bd = and i64 %i.az, 4294967295
   %i.be = mul nuw i64 %i.bd, 4164903690
@@ -245,7 +243,7 @@ bb.e:                                             ; preds = %_ZN2cv3RNG7uniformE
   %i.bu = trunc i64 %i.bt to i32
   %i.bv = urem i32 %i.bu, 10
   %i.bw = add nsw i32 %i.bv, -1
-  call void @_ZN2cv7ellipseERKNS_17_InputOutputArrayENS_6Point_IiEENS_5Size_IiEEdddRKNS_7Scalar_IdEEiii(ptr noundef nonnull align 8 dereferenceable(24) %3, i64 %.sroa.031.0.insert.insert, i64 %.sroa.030.0.insert.insert, double noundef %i.bc, double noundef %8, double noundef %10, ptr noundef nonnull align 8 dereferenceable(32) %4, i32 noundef %i.bw, i32 noundef 8, i32 noundef 0)
+  call void @_ZN2cv7ellipseERKNS_17_InputOutputArrayENS_6Point_IiEENS_5Size_IiEEdddRKNS_7Scalar_IdEEiii(ptr noundef nonnull align 8 dereferenceable(24) %3, i64 %.sroa.031.0.insert.insert, i64 %.sroa.030.0.insert.insert, double noundef %i.bc, double noundef %7, double noundef %8, ptr noundef nonnull align 8 dereferenceable(32) %4, i32 noundef %i.bw, i32 noundef 8, i32 noundef 0)
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #10
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #10

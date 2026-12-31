@@ -205,7 +205,7 @@ begin_hunk_0_@init_layer3:bb.a
 .split:                                           ; preds = %.split368.us, %.preheader334.peel.next
   %indvars.iv485 = phi i64 [ 1, %.preheader334.peel.next ], [ %indvars.iv.next486, %.split368.us ] ; 10 uses
   %i.fz = trunc nuw nsw i64 %indvars.iv485 to i32 ; 2 uses
-  %i.ga = uitofp nneg i32 %i.fz to double         ; 2 uses
+  %i.ga = uitofp nneg i32 %i.fz to double         ; 3 uses
   %i.gb = fmul nnan double %i.ga, f0x400921FB54442D18
   %i.gc = fdiv double %i.gb, 1.200000e+01
   %i.gd = tail call double @tan(double noundef %i.gc) #10, !tbaa !7 ; 3 uses
@@ -227,7 +227,6 @@ begin_hunk_0_@init_layer3:bb.a
   %invariant.gep360 = getelementptr inbounds nuw [8 x i8], ptr @pow2_1, i64 %indvars.iv485 ; 3 uses
   %invariant.gep362 = getelementptr inbounds nuw [8 x i8], ptr @pow1_2, i64 %indvars.iv485 ; 4 uses
   %invariant.gep364 = getelementptr inbounds nuw [8 x i8], ptr @pow2_2, i64 %indvars.iv485 ; 3 uses
-  %indvars.iv.next486 = add nuw nsw i64 %indvars.iv485, 1 ; 3 uses
   %i.go = and i32 %i.fz, 1
   %.not313 = icmp eq i32 %i.go, 0
   %exp2.us370 = tail call double @exp2(double -2.500000e-01) #10 ; 0 uses
@@ -237,9 +236,8 @@ begin_hunk_0_@init_layer3:bb.a
   br i1 %.not313, label %.split.split.us.preheader, label %.split.split.preheader
 
 .split.split.preheader:                           ; preds = %.split
-  %1 = trunc nuw nsw i64 %indvars.iv.next486 to i32
-  %2 = uitofp nneg i32 %1 to double
-  %i.gp = fmul nnan double %2, 5.000000e-01       ; 2 uses
+  %1 = fadd nnan double %i.ga, 1.000000e+00
+  %i.gp = fmul nnan double %1, 5.000000e-01       ; 2 uses
   %i.gq = tail call double @pow(double noundef f0x3FEAE89F995AD3AD, double noundef %i.gp) #10, !tbaa !7 ; 2 uses
   store double %i.gq, ptr %invariant.gep, align 8, !tbaa !62
   store double 1.000000e+00, ptr %invariant.gep360, align 8, !tbaa !62
@@ -275,6 +273,7 @@ begin_hunk_0_@init_layer3:bb.a
 .split368.us:                                     ; preds = %.split.split.preheader, %.split.split.us.preheader
   %.sink = phi double [ f0x3FF6A09E667F3BCD, %.split.split.preheader ], [ %i.gy, %.split.split.us.preheader ]
   store double %.sink, ptr %gep365.us376.1, align 8, !tbaa !62
+  %indvars.iv.next486 = add nuw nsw i64 %indvars.iv485, 1 ; 2 uses
   %exitcond488.not = icmp eq i64 %indvars.iv.next486, 16
   br i1 %exitcond488.not, label %.preheader333, label %.split, !llvm.loop !93
 

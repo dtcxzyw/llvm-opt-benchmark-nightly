@@ -206,8 +206,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.n = uitofp i64 %i.k to double
-  %i.o = fdiv double %i.n, 3.600000e+03           ; 2 uses
-  %4 = fadd double %i.o, -1.000000e+00
+  %i.o = fdiv double %i.n, 3.600000e+03
   br label %_ZN7prodash4unit6traits12DisplayValue22fraction_and_time_unit17hb6cc74640a0b2b2cE.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -216,28 +215,24 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.b
   %i.p = uitofp nneg i64 %i.k to double
-  %i.q = fdiv double %i.p, 6.000000e+01           ; 2 uses
-  %5 = fadd double %i.q, -1.000000e+00
+  %i.q = fdiv double %i.p, 6.000000e+01
   br label %_ZN7prodash4unit6traits12DisplayValue22fraction_and_time_unit17hb6cc74640a0b2b2cE.exit
 
 bb.f:                                             ; preds = %bb.d
-  %i.r = udiv i32 %i.m, 1000000                   ; 2 uses
+  %i.r = udiv i32 %i.m, 1000000
   %i.s = uitofp nneg i32 %i.r to double
-  %6 = add nsw i32 %i.r, -1
-  %7 = sitofp i32 %6 to double
   br label %_ZN7prodash4unit6traits12DisplayValue22fraction_and_time_unit17hb6cc74640a0b2b2cE.exit
 
 bb.g:                                             ; preds = %bb.d
-  %i.t = uitofp nneg i64 %i.k to double           ; 2 uses
-  %8 = fadd double %i.t, -1.000000e+00
+  %i.t = uitofp nneg i64 %i.k to double
   br label %_ZN7prodash4unit6traits12DisplayValue22fraction_and_time_unit17hb6cc74640a0b2b2cE.exit
 
 _ZN7prodash4unit6traits12DisplayValue22fraction_and_time_unit17hb6cc74640a0b2b2cE.exit: ; preds = %bb.c, %bb.e, %bb.f, %bb.g
-  %.sink23.i = phi double [ %4, %bb.c ], [ %5, %bb.e ], [ %8, %bb.g ], [ %7, %bb.f ]
-  %.sink19.i = phi double [ %i.o, %bb.c ], [ %i.q, %bb.e ], [ %i.t, %bb.g ], [ %i.s, %bb.f ]
+  %.sink19.i = phi double [ %i.o, %bb.c ], [ %i.q, %bb.e ], [ %i.t, %bb.g ], [ %i.s, %bb.f ] ; 2 uses
   %.sink17.i = phi ptr [ @2228, %bb.c ], [ @2227, %bb.e ], [ @370, %bb.g ], [ @2226, %bb.f ]
   %.sink.i = phi i64 [ 1, %bb.c ], [ 1, %bb.e ], [ 1, %bb.g ], [ 2, %bb.f ]
-  %i.u = tail call double @llvm.fabs.f64(double %.sink23.i)
+  %4 = fadd double %.sink19.i, -1.000000e+00
+  %i.u = tail call double @llvm.fabs.f64(double %4)
   %i.v = fcmp uge double %i.u, f0x3CB0000000000000
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   store ptr %.sink17.i, ptr %i.i, align 8
@@ -406,8 +401,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.a = uitofp i64 %2 to double
-  %i.b = fdiv double %i.a, 3.600000e+03           ; 2 uses
-  %4 = fadd double %i.b, -1.000000e+00
+  %i.b = fdiv double %i.a, 3.600000e+03
   br label %bb.h
 
 bb.d:                                             ; preds = %bb.b
@@ -416,28 +410,24 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.b
   %i.c = uitofp nneg i64 %2 to double
-  %i.d = fdiv double %i.c, 6.000000e+01           ; 2 uses
-  %5 = fadd double %i.d, -1.000000e+00
+  %i.d = fdiv double %i.c, 6.000000e+01
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.d
-  %i.e = udiv i32 %3, 1000000                     ; 2 uses
+  %i.e = udiv i32 %3, 1000000
   %i.f = uitofp nneg i32 %i.e to double
-  %6 = add nsw i32 %i.e, -1
-  %7 = sitofp i32 %6 to double
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.d
-  %i.g = uitofp nneg i64 %2 to double             ; 2 uses
-  %8 = fadd double %i.g, -1.000000e+00
+  %i.g = uitofp nneg i64 %2 to double
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.c, %bb.e, %bb.g, %bb.f
-  %.sink23 = phi double [ %4, %bb.c ], [ %5, %bb.e ], [ %8, %bb.g ], [ %7, %bb.f ]
-  %.sink19 = phi double [ %i.b, %bb.c ], [ %i.d, %bb.e ], [ %i.g, %bb.g ], [ %i.f, %bb.f ]
+  %.sink19 = phi double [ %i.b, %bb.c ], [ %i.d, %bb.e ], [ %i.g, %bb.g ], [ %i.f, %bb.f ] ; 2 uses
   %.sink17 = phi ptr [ @2228, %bb.c ], [ @2227, %bb.e ], [ @370, %bb.g ], [ @2226, %bb.f ]
   %.sink = phi i64 [ 1, %bb.c ], [ 1, %bb.e ], [ 1, %bb.g ], [ 2, %bb.f ]
-  %i.h = tail call double @llvm.fabs.f64(double %.sink23)
+  %4 = fadd double %.sink19, -1.000000e+00
+  %i.h = tail call double @llvm.fabs.f64(double %4)
   %i.i = fcmp uge double %i.h, f0x3CB0000000000000
   %. = zext i1 %i.i to i64
   store i64 %., ptr %0, align 8

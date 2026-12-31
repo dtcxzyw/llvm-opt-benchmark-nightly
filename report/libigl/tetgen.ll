@@ -205,12 +205,10 @@ define noundef i32 @_ZN10tetgenmesh11smoothpointEPdPNS_9arraypoolEiPNS_13optpara
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.j = load i32, ptr %i.i, align 8, !tbaa !380
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.l = load double, ptr %i.k, align 8, !tbaa !384 ; 5 uses
+  %i.l = load double, ptr %i.k, align 8, !tbaa !384 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 4 uses
   store double %i.l, ptr %i.m, align 8, !tbaa !385
-  %6 = load <2 x double>, ptr %1, align 8, !tbaa !54 ; 4 uses
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %.sroa.8.0.copyload = load double, ptr %.sroa.8.0..sroa_idx, align 8, !tbaa !54 ; 4 uses
   %i.n = trunc i64 %i.h to i32
   %spec.select = tail call i32 @llvm.smin.i32(i32 %i.j, i32 %i.n) ; 2 uses
   %i.o = icmp sgt i32 %spec.select, 0
@@ -222,22 +220,27 @@ define noundef i32 @_ZN10tetgenmesh11smoothpointEPdPNS_9arraypoolEiPNS_13optpara
   %.not164 = icmp eq i32 %3, 0                    ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 3 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 96 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 104 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %5, i64 112 ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 40
-  %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
-  br i1 %i.o, label %.lr.ph200.us, label %.preheader180.split
+  %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 48
+  br i1 %i.o, label %.lr.ph200.us.preheader, label %.loopexit
 
-.lr.ph200.us:                                     ; preds = %.preheader180, %.preheader179.us
-  %i.ad = phi i64 [ %i.id, %.preheader179.us ], [ %i.h, %.preheader180 ]
-  %i.ae = phi double [ %i.jt, %.preheader179.us ], [ %i.l, %.preheader180 ] ; 2 uses
-  %.sroa.8247.0 = phi double [ %.sroa.8247.2, %.preheader179.us ], [ %.sroa.8.0.copyload, %.preheader180 ] ; 5 uses
-  %.0149.us = phi double [ %.2151.lcssa.us, %.preheader179.us ], [ 0.000000e+00, %.preheader180 ]
-  %.0144.us = phi i32 [ %i.jq, %.preheader179.us ], [ 0, %.preheader180 ] ; 3 uses
-  %i.af = phi <2 x double> [ %i.ig, %.preheader179.us ], [ %6, %.preheader180 ] ; 5 uses
+.lr.ph200.us.preheader:                           ; preds = %.preheader180
+  %.sroa.8.0.copyload = load double, ptr %.sroa.8.0..sroa_idx, align 8, !tbaa !54
+  %6 = load <2 x double>, ptr %1, align 8, !tbaa !54
+  br label %.lr.ph200.us
+
+.lr.ph200.us:                                     ; preds = %.lr.ph200.us.preheader, %.preheader179.us
+  %i.ad = phi i64 [ %i.id, %.preheader179.us ], [ %i.h, %.lr.ph200.us.preheader ]
+  %i.ae = phi double [ %i.jt, %.preheader179.us ], [ %i.l, %.lr.ph200.us.preheader ] ; 2 uses
+  %.sroa.8247.0 = phi double [ %.sroa.8247.2, %.preheader179.us ], [ %.sroa.8.0.copyload, %.lr.ph200.us.preheader ] ; 4 uses
+  %.0149.us = phi double [ %.2151.lcssa.us, %.preheader179.us ], [ 0.000000e+00, %.lr.ph200.us.preheader ]
+  %.0144.us = phi i32 [ %i.jq, %.preheader179.us ], [ 0, %.lr.ph200.us.preheader ] ; 3 uses
+  %i.af = phi <2 x double> [ %i.ig, %.preheader179.us ], [ %6, %.lr.ph200.us.preheader ] ; 4 uses
   br label %bb.a
 
 bb.a:                                             ; preds = %.lr.ph200.us, %.loopexit177.us
@@ -625,68 +628,28 @@ bb.q:                                             ; preds = %bb.o
   %i.jv = fcmp ogt double %i.ju, 0.000000e+00
   br i1 %i.jv, label %bb.n, label %.thread
 
-.preheader180.split:                              ; preds = %.preheader180
-  %7 = fsub double %i.l, %i.l                     ; 2 uses
-  %8 = fcmp ogt double %7, 0.000000e+00
-  %9 = fdiv double %7, %i.l
-  %10 = fcmp uge double %9, 1.000000e-03
-  br label %11
-
-11:                                               ; preds = %.preheader180.split, %.preheader179
-  %.0144 = phi i32 [ %19, %.preheader179 ], [ 0, %.preheader180.split ] ; 3 uses
-  br i1 %8, label %12, label %.thread
-
-12:                                               ; preds = %11
-  %13 = load i32, ptr %4, align 8, !tbaa !377
-  %.not = icmp eq i32 %13, 0
-  br i1 %.not, label %14, label %.preheader179
-
-14:                                               ; preds = %12
-  %15 = load i32, ptr %i.w, align 4, !tbaa !378
-  %.not161 = icmp eq i32 %15, 0
-  br i1 %.not161, label %17, label %16
-
-16:                                               ; preds = %14
-  br i1 %10, label %.preheader179, label %.thread
-
-17:                                               ; preds = %14
-  %18 = load i32, ptr %i.aa, align 8, !tbaa !379
-  %.not162 = icmp eq i32 %18, 0
-  br i1 %.not162, label %.split.us, label %.preheader179
-
-.split.us:                                        ; preds = %17, %bb.q
+.split.us:                                        ; preds = %bb.q
   %i.jw = call ptr @__cxa_allocate_exception(i64 4) #41 ; 2 uses
   store i32 2, ptr %i.jw, align 16, !tbaa !55
   call void @__cxa_throw(ptr nonnull %i.jw, ptr nonnull @_ZTIi, ptr null) #44
   unreachable
 
-.preheader179:                                    ; preds = %17, %12, %16
-  %19 = add nuw nsw i32 %.0144, 1                 ; 3 uses
-  %20 = load i32, ptr %i.ac, align 8, !tbaa !382  ; 2 uses
-  %21 = icmp slt i32 %20, 1
-  %.not163 = icmp slt i32 %19, %20
-  %or.cond = select i1 %21, i1 true, i1 %.not163
-  br i1 %or.cond, label %11, label %.thread171, !llvm.loop !1064
-
-.thread:                                          ; preds = %16, %11, %bb.p, %._crit_edge201.us
-  %.sroa.8.2 = phi double [ %.sroa.8247.0, %bb.p ], [ %.sroa.8247.0, %._crit_edge201.us ], [ %.sroa.8.0.copyload, %11 ], [ %.sroa.8.0.copyload, %16 ]
-  %.us-phi = phi i32 [ %.0144.us, %bb.p ], [ %.0144.us, %._crit_edge201.us ], [ %.0144, %11 ], [ %.0144, %16 ] ; 2 uses
-  %22 = phi <2 x double> [ %i.af, %bb.p ], [ %i.af, %._crit_edge201.us ], [ %6, %11 ], [ %6, %16 ]
-  %.not176 = icmp eq i32 %.us-phi, 0
+.thread:                                          ; preds = %bb.p, %._crit_edge201.us
+  %.not176 = icmp eq i32 %.0144.us, 0
   br i1 %.not176, label %.loopexit, label %.thread171
 
-.thread171:                                       ; preds = %.preheader179, %.preheader179.us, %.thread
-  %.sroa.8.3 = phi double [ %.sroa.8247.2, %.preheader179.us ], [ %.sroa.8.2, %.thread ], [ %.sroa.8.0.copyload, %.preheader179 ]
-  %.1145174 = phi i32 [ %i.jq, %.preheader179.us ], [ %.us-phi, %.thread ], [ %19, %.preheader179 ] ; 2 uses
-  %23 = phi <2 x double> [ %i.ig, %.preheader179.us ], [ %22, %.thread ], [ %6, %.preheader179 ]
+.thread171:                                       ; preds = %.preheader179.us, %.thread
+  %.sroa.8.3 = phi double [ %.sroa.8247.0, %.thread ], [ %.sroa.8247.2, %.preheader179.us ]
+  %.1145174 = phi i32 [ %.0144.us, %.thread ], [ %i.jq, %.preheader179.us ] ; 2 uses
+  %7 = phi <2 x double> [ %i.af, %.thread ], [ %i.ig, %.preheader179.us ]
   %i.jx = getelementptr inbounds nuw i8, ptr %4, i64 52
   store i32 %.1145174, ptr %i.jx, align 4, !tbaa !383
-  store <2 x double> %23, ptr %1, align 8, !tbaa !54
+  store <2 x double> %7, ptr %1, align 8, !tbaa !54
   store double %.sroa.8.3, ptr %.sroa.8.0..sroa_idx, align 8, !tbaa !54
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.thread171, %.thread
-  %.1145173 = phi i32 [ 0, %.thread ], [ %.1145174, %.thread171 ]
+.loopexit:                                        ; preds = %.preheader180, %.thread171, %.thread
+  %.1145173 = phi i32 [ 0, %.thread ], [ %.1145174, %.thread171 ], [ 0, %.preheader180 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #41
   ret i32 %.1145173

@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.v = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  %i.w = load i32, ptr %i.v, align 8, !tbaa !88   ; 8 uses
+  %i.w = load i32, ptr %i.v, align 8, !tbaa !88   ; 7 uses
   %i.x = sdiv i32 %i.w, 2
   %i.y = and i32 %i.w, 1                          ; 3 uses
   %i.z = add nsw i32 %i.x, %i.y                   ; 2 uses
@@ -215,9 +215,8 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph.i:                                         ; preds = %bb.c
   %i.ac = lshr i32 %i.w, 1
-  %i.ad = uitofp nsz nneg i32 %i.w to double      ; 2 uses
-  %1 = shl nuw i32 %i.w, 1
-  %2 = uitofp i32 %1 to double                    ; 2 uses
+  %i.ad = uitofp nsz nneg i32 %i.w to double      ; 3 uses
+  %1 = fmul nnan nsz double %i.ad, 2.000000e+00   ; 2 uses
   %wide.trip.count.i = zext nneg i32 %i.ac to i64 ; 3 uses
   %min.iters.check67 = icmp ult i32 %i.w, 4
   br i1 %min.iters.check67, label %scalar.ph66.preheader, label %vector.ph68
@@ -226,7 +225,7 @@ vector.ph68:                                      ; preds = %.lr.ph.i
   %n.vec69 = and i64 %wide.trip.count.i, 1073741822 ; 3 uses
   %broadcast.splatinsert70 = insertelement <2 x double> poison, double %i.ad, i64 0
   %broadcast.splat71 = shufflevector <2 x double> %broadcast.splatinsert70, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splatinsert72 = insertelement <2 x double> poison, double %2, i64 0
+  %broadcast.splatinsert72 = insertelement <2 x double> poison, double %1, i64 0
   %broadcast.splat73 = shufflevector <2 x double> %broadcast.splatinsert72, <2 x double> poison, <2 x i32> zeroinitializer
   br label %vector.body74
 
@@ -264,7 +263,7 @@ scalar.ph66:                                      ; preds = %scalar.ph66.prehead
   %i.aq = tail call nnan nsz double @llvm.fmuladd.f64(double %i.ap, double 2.000000e+00, double %i.ad)
   %i.ar = fadd nnan nsz double %i.aq, -1.000000e+00
   %i.as = fmul nnan nsz double %i.ar, f0x400921FB54442D18
-  %i.at = fdiv nsz double %i.as, %2
+  %i.at = fdiv nsz double %i.as, %1
   %i.au = tail call nsz double @llvm.cos.f64(double %i.at)
   %i.av = fmul nsz double %i.au, -2.000000e+00
   %i.aw = fdiv nsz double 1.000000e+00, %i.av
@@ -397,7 +396,7 @@ bb.f:                                             ; preds = %bb.b
 
 bb.g:                                             ; preds = %bb.f
   %i.dl = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  %i.dm = load i32, ptr %i.dl, align 8, !tbaa !88 ; 8 uses
+  %i.dm = load i32, ptr %i.dl, align 8, !tbaa !88 ; 7 uses
   %i.dn = sdiv i32 %i.dm, 2
   %i.do = and i32 %i.dm, 1                        ; 3 uses
   %i.dp = add nsw i32 %i.dn, %i.do                ; 2 uses
@@ -408,9 +407,8 @@ bb.g:                                             ; preds = %bb.f
 
 .lr.ph:                                           ; preds = %bb.g
   %i.ds = lshr i32 %i.dm, 1
-  %i.dt = uitofp nsz nneg i32 %i.dm to double     ; 2 uses
-  %3 = shl nuw i32 %i.dm, 1
-  %4 = uitofp i32 %3 to double                    ; 2 uses
+  %i.dt = uitofp nsz nneg i32 %i.dm to double     ; 3 uses
+  %2 = fmul nnan nsz double %i.dt, 2.000000e+00   ; 2 uses
   %wide.trip.count = zext nneg i32 %i.ds to i64   ; 3 uses
   %min.iters.check37 = icmp ult i32 %i.dm, 4
   br i1 %min.iters.check37, label %scalar.ph36.preheader, label %vector.ph38
@@ -419,7 +417,7 @@ vector.ph38:                                      ; preds = %.lr.ph
   %n.vec39 = and i64 %wide.trip.count, 1073741822 ; 3 uses
   %broadcast.splatinsert40 = insertelement <2 x double> poison, double %i.dt, i64 0
   %broadcast.splat41 = shufflevector <2 x double> %broadcast.splatinsert40, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splatinsert42 = insertelement <2 x double> poison, double %4, i64 0
+  %broadcast.splatinsert42 = insertelement <2 x double> poison, double %2, i64 0
   %broadcast.splat43 = shufflevector <2 x double> %broadcast.splatinsert42, <2 x double> poison, <2 x i32> zeroinitializer
   br label %vector.body44
 
@@ -457,7 +455,7 @@ scalar.ph36:                                      ; preds = %scalar.ph36.prehead
   %i.eg = tail call nnan nsz double @llvm.fmuladd.f64(double %i.ef, double 2.000000e+00, double %i.dt)
   %i.eh = fadd nnan nsz double %i.eg, -1.000000e+00
   %i.ei = fmul nnan nsz double %i.eh, f0x400921FB54442D18
-  %i.ej = fdiv nsz double %i.ei, %4
+  %i.ej = fdiv nsz double %i.ei, %2
   %i.ek = tail call nsz double @llvm.cos.f64(double %i.ej)
   %i.el = fmul nsz double %i.ek, -2.000000e+00
   %i.em = fdiv nsz double 1.000000e+00, %i.el

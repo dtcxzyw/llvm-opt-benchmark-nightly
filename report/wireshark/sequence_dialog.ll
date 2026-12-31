@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = load ptr, ptr %i.d, align 8
   %i.k = getelementptr i8, ptr %i.j, i64 232
   %i.l = load double, ptr %i.k, align 8
-  %i.m = fptosi double %i.l to i32                ; 4 uses
+  %i.m = fptosi double %i.l to i32                ; 3 uses
   %i.n = icmp sgt i32 %i.i, 0
   br i1 %i.n, label %bb.c, label %bb.q
 
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %bb.c
   %i.u = sub nsw i32 %i.m, %i.h
   %i.v = sitofp i32 %i.u to double
   %storemerge = select i1 %i.t, double %i.v, double 0.000000e+00 ; 2 uses
-  %i.w = uitofp nneg i32 %i.m to double           ; 5 uses
+  %i.w = uitofp nneg i32 %i.m to double           ; 6 uses
   %i.x = getelementptr i8, ptr %i.s, i64 48
   %i.y = load ptr, ptr %i.x, align 8              ; 3 uses
   %i.z = getelementptr i8, ptr %i.y, i64 304
@@ -257,10 +257,9 @@ bb.h:                                             ; preds = %bb.f
   br i1 %1, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %2 = add nuw i32 %i.m, 3
-  %3 = uitofp i32 %2 to double
-  %4 = fcmp ogt double %.sroa.2.0.copyload.i, %3
-  br i1 %4, label %.thread89, label %bb.k
+  %2 = fadd double %i.w, 3.000000e+00
+  %3 = fcmp olt double %2, %.sroa.2.0.copyload.i
+  br i1 %3, label %.thread89, label %bb.k
 
 bb.j:                                             ; preds = %bb.h
   %i.aq = fadd double %i.w, -3.000000e+00

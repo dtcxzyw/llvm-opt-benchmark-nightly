@@ -204,11 +204,11 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   br label %bb.ah
 
 bb.ah:                                            ; preds = %.lr.ph, %bb.at
-  %.0252364 = phi i32 [ 2, %.lr.ph ], [ %9, %bb.at ] ; 9 uses
-  %.0259363 = phi ptr [ %i.m, %.lr.ph ], [ %.1260, %bb.at ] ; 5 uses
-  %.0261362 = phi ptr [ %i.k, %.lr.ph ], [ %.1262, %bb.at ] ; 4 uses
-  %.0265361 = phi double [ f0x3FD5555555555555, %.lr.ph ], [ %.1266, %bb.at ] ; 2 uses
-  %.0267360 = phi double [ f0x3FD5555555555555, %.lr.ph ], [ %.1268, %bb.at ] ; 4 uses
+  %.0252364 = phi i32 [ 2, %.lr.ph ], [ %9, %bb.at ] ; 7 uses
+  %.0259363 = phi ptr [ %i.m, %.lr.ph ], [ %.0261362, %bb.at ] ; 4 uses
+  %.0261362 = phi ptr [ %i.k, %.lr.ph ], [ %.0259363, %bb.at ] ; 3 uses
+  %.0265361 = phi double [ f0x3FD5555555555555, %.lr.ph ], [ %.0267360, %bb.at ]
+  %.0267360 = phi double [ f0x3FD5555555555555, %.lr.ph ], [ %i.hd, %bb.at ] ; 3 uses
   %i.go = load ptr, ptr %i.gb, align 8, !tbaa !47 ; 2 uses
   %.not304 = icmp eq ptr %i.go, null
   br i1 %.not304, label %bb.aj, label %bb.ai
@@ -237,24 +237,20 @@ bb.ak:                                            ; preds = %bb.aj
   br i1 %.not306, label %bb.al, label %.thread346
 
 bb.al:                                            ; preds = %bb.ak
-  %i.ha = uitofp nneg i32 %.0252364 to double     ; 3 uses
-  %3 = add nuw i32 %.0252364, 2
-  %4 = uitofp i32 %3 to double
-  %5 = add nsw i32 %.0252364, -1
-  %6 = sitofp i32 %5 to double                    ; 2 uses
-  %i.hb = fmul nnan double %4, %6                 ; 2 uses
-  %7 = shl nuw i32 %.0252364, 1
-  %8 = uitofp i32 %7 to double
-  %9 = add nuw i32 %.0252364, 1                   ; 3 uses
-  %10 = uitofp i32 %9 to double
-  %i.hc = fmul nnan double %8, %10
+  %i.ha = uitofp nneg i32 %.0252364 to double     ; 7 uses
+  %3 = fadd nnan double %i.ha, 2.000000e+00
+  %4 = fadd double %i.ha, -1.000000e+00           ; 2 uses
+  %i.hb = fmul double %3, %4                      ; 2 uses
+  %5 = fmul nnan double %i.ha, 2.000000e+00
+  %6 = fadd nnan double %i.ha, 1.000000e+00
+  %i.hc = fmul double %5, %6
   %i.hd = fdiv double %i.hb, %i.hc                ; 3 uses
   %i.he = fsub double 1.000000e+00, %.0267360
   %i.hf = tail call nnan double @llvm.fmuladd.f64(double %i.ha, double 2.000000e+00, double -1.000000e+00)
   %i.hg = fdiv double %i.hf, %i.ha
   %i.hh = fdiv double %i.hd, %.0267360
   %i.hi = fmul double %i.hg, %i.hh                ; 3 uses
-  %i.hj = fneg double %6
+  %i.hj = fneg double %4
   %i.hk = fdiv double %i.hj, %i.ha
   %i.hl = fdiv double %i.hd, %.0265361
   %i.hm = fmul double %i.hk, %i.hl                ; 2 uses
@@ -329,26 +325,19 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %.not310, label %bb.as, label %.thread346
 
 bb.as:                                            ; preds = %bb.ap, %bb.aq, %bb.ar, %bb.ao
-  %i.iu = load i32, ptr %i.q, align 4, !tbaa !56  ; 2 uses
+  %i.iu = load i32, ptr %i.q, align 4, !tbaa !56
   %i.iv = icmp slt i32 %.0252364, %i.iu
-  br i1 %i.iv, label %11, label %bb.at
+  br i1 %i.iv, label %bb.at, label %._crit_edge
 
-11:                                               ; preds = %bb.as
-  %12 = load ptr, ptr %i.gd, align 8, !tbaa !74
-  tail call void @N_VScale(double noundef 1.000000e+00, ptr noundef %12, ptr noundef %.0261362) #12
+bb.at:                                            ; preds = %bb.as
+  %7 = load ptr, ptr %i.gd, align 8, !tbaa !74
+  tail call void @N_VScale(double noundef 1.000000e+00, ptr noundef %7, ptr noundef %.0261362) #12
   %.pre374 = load i32, ptr %i.q, align 4, !tbaa !56
-  br label %bb.at
+  %8 = icmp slt i32 %.0252364, %.pre374
+  %9 = add nuw nsw i32 %.0252364, 1
+  br i1 %8, label %bb.ah, label %._crit_edge
 
-bb.at:                                            ; preds = %bb.as, %11
-  %13 = phi i32 [ %.pre374, %11 ], [ %i.iu, %bb.as ]
-  %.1268 = phi double [ %i.hd, %11 ], [ %.0267360, %bb.as ]
-  %.1266 = phi double [ %.0267360, %11 ], [ %.0265361, %bb.as ]
-  %.1262 = phi ptr [ %.0259363, %11 ], [ %.0261362, %bb.as ]
-  %.1260 = phi ptr [ %.0261362, %11 ], [ %.0259363, %bb.as ]
-  %.not303 = icmp sgt i32 %9, %13
-  br i1 %.not303, label %._crit_edge, label %bb.ah
-
-._crit_edge:                                      ; preds = %bb.at, %bb.ag
+._crit_edge:                                      ; preds = %bb.as, %bb.at, %bb.ag
   %i.iw = load double, ptr %i.fj, align 8, !tbaa !70
   %i.ix = load double, ptr %i.u, align 8, !tbaa !57
   %i.iy = fadd double %i.iw, %i.ix                ; 3 uses
@@ -544,14 +533,13 @@ bb.i:                                             ; preds = %bb.h
   br label %.loopexit
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
-  %.048.i = phi i32 [ %4, %.lr.ph.i ], [ 1, %.lr.ph.i.preheader ] ; 2 uses
+  %.048.i = phi i32 [ %5, %.lr.ph.i ], [ 1, %.lr.ph.i.preheader ] ; 2 uses
   %i.az = phi <2 x double> [ %i.bq, %.lr.ph.i ], [ %i.aw, %.lr.ph.i.preheader ] ; 4 uses
   %i.ba = phi <2 x double> [ %i.az, %.lr.ph.i ], [ <double 0.000000e+00, double 1.000000e+00>, %.lr.ph.i.preheader ]
-  %i.bb = uitofp nneg i32 %.048.i to double       ; 2 uses
+  %i.bb = uitofp nneg i32 %.048.i to double       ; 3 uses
   %i.bc = tail call double @llvm.fmuladd.f64(double %i.bb, double 2.000000e+00, double 1.000000e+00)
   %i.bd = fneg double %i.bb
-  %4 = add nuw nsw i32 %.048.i, 1                 ; 3 uses
-  %5 = uitofp nneg i32 %4 to double
+  %4 = fadd double %i.bb, 1.000000e+00
   %i.be = fneg <2 x double> %i.az
   %i.bf = shufflevector <2 x double> %i.az, <2 x double> %i.be, <2 x i32> <i32 1, i32 2>
   %i.bg = fmul <2 x double> %i.ax, %i.bf
@@ -562,10 +550,11 @@ bb.i:                                             ; preds = %bb.h
   %i.bl = insertelement <2 x double> poison, double %i.bc, i64 0
   %i.bm = shufflevector <2 x double> %i.bl, <2 x double> poison, <2 x i32> zeroinitializer
   %i.bn = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bm, <2 x double> %i.bh, <2 x double> %i.bk)
-  %i.bo = insertelement <2 x double> poison, double %5, i64 0
+  %i.bo = insertelement <2 x double> poison, double %4, i64 0
   %i.bp = shufflevector <2 x double> %i.bo, <2 x double> poison, <2 x i32> zeroinitializer
   %i.bq = fdiv <2 x double> %i.bn, %i.bp          ; 2 uses
-  %exitcond.not.i = icmp eq i32 %4, %1
+  %5 = add nuw nsw i32 %.048.i, 1                 ; 2 uses
+  %exitcond.not.i = icmp eq i32 %5, %1
   br i1 %exitcond.not.i, label %.loopexit, label %.lr.ph.i
 
 .loopexit:                                        ; preds = %.lr.ph.i, %bb.h, %bb.i
@@ -968,14 +957,13 @@ bb.e:                                             ; preds = %bb.c
   br label %bb.f
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %.048 = phi i32 [ %5, %.lr.ph ], [ 1, %.lr.ph.preheader ] ; 2 uses
+  %.048 = phi i32 [ %6, %.lr.ph ], [ 1, %.lr.ph.preheader ] ; 2 uses
   %i.h = phi <2 x double> [ %i.y, %.lr.ph ], [ %i.c, %.lr.ph.preheader ] ; 4 uses
   %i.i = phi <2 x double> [ %i.h, %.lr.ph ], [ <double 0.000000e+00, double 1.000000e+00>, %.lr.ph.preheader ]
-  %i.j = uitofp nneg i32 %.048 to double          ; 2 uses
+  %i.j = uitofp nneg i32 %.048 to double          ; 3 uses
   %i.k = tail call double @llvm.fmuladd.f64(double %i.j, double 2.000000e+00, double 1.000000e+00)
   %i.l = fneg double %i.j
-  %5 = add nuw nsw i32 %.048, 1                   ; 3 uses
-  %6 = uitofp nneg i32 %5 to double
+  %5 = fadd double %i.j, 1.000000e+00
   %i.m = fneg <2 x double> %i.h
   %i.n = shufflevector <2 x double> %i.h, <2 x double> %i.m, <2 x i32> <i32 1, i32 2>
   %i.o = fmul <2 x double> %i.d, %i.n
@@ -986,10 +974,11 @@ bb.e:                                             ; preds = %bb.c
   %i.t = insertelement <2 x double> poison, double %i.k, i64 0
   %i.u = shufflevector <2 x double> %i.t, <2 x double> poison, <2 x i32> zeroinitializer
   %i.v = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.u, <2 x double> %i.p, <2 x double> %i.s)
-  %i.w = insertelement <2 x double> poison, double %6, i64 0
+  %i.w = insertelement <2 x double> poison, double %5, i64 0
   %i.x = shufflevector <2 x double> %i.w, <2 x double> poison, <2 x i32> zeroinitializer
   %i.y = fdiv <2 x double> %i.v, %i.x             ; 3 uses
-  %exitcond.not = icmp eq i32 %5, %0
+  %6 = add nuw nsw i32 %.048, 1                   ; 2 uses
+  %exitcond.not = icmp eq i32 %6, %0
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph
 
 bb.f:                                             ; preds = %._crit_edge, %bb.e, %bb.d, %bb.b

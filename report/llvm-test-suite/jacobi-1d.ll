@@ -165,26 +165,25 @@ polybench_alloc_data.exit27:                      ; preds = %polybench_alloc_dat
 
 vector.body:                                      ; preds = %polybench_alloc_data.exit27, %vector.body
   %index = phi i64 [ %index.next.1, %vector.body ], [ 0, %polybench_alloc_data.exit27 ] ; 4 uses
-  %vec.ind = phi <2 x i32> [ %vec.ind.next.1, %vector.body ], [ <i32 0, i32 1>, %polybench_alloc_data.exit27 ] ; 5 uses
-  %2 = add <2 x i32> %vec.ind, splat (i32 2)
-  %3 = uitofp nneg <2 x i32> %2 to <2 x double>
+  %vec.ind = phi <2 x i32> [ %vec.ind.next.1, %vector.body ], [ <i32 0, i32 1>, %polybench_alloc_data.exit27 ] ; 3 uses
+  %2 = uitofp nneg <2 x i32> %vec.ind to <2 x double> ; 2 uses
+  %3 = fadd <2 x double> %2, splat (double 2.000000e+00)
   %i.w = fdiv <2 x double> %3, splat (double 2.000000e+03)
   %i.x = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %index
   store <2 x double> %i.w, ptr %i.x, align 8, !tbaa !18
-  %4 = add <2 x i32> %vec.ind, splat (i32 3)
-  %5 = uitofp nneg <2 x i32> %4 to <2 x double>
-  %i.y = fdiv <2 x double> %5, splat (double 2.000000e+03)
+  %4 = fadd <2 x double> %2, splat (double 3.000000e+00)
+  %i.y = fdiv <2 x double> %4, splat (double 2.000000e+03)
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %index
   store <2 x double> %i.y, ptr %i.z, align 8, !tbaa !18
   %index.next = or disjoint i64 %index, 2         ; 2 uses
-  %i.aa = add <2 x i32> %vec.ind, splat (i32 4)
-  %i.ab = uitofp nneg <2 x i32> %i.aa to <2 x double>
-  %i.ac = fdiv <2 x double> %i.ab, splat (double 2.000000e+03)
+  %i.aa = add <2 x i32> %vec.ind, splat (i32 2)
+  %i.ab = uitofp nneg <2 x i32> %i.aa to <2 x double> ; 2 uses
+  %5 = fadd <2 x double> %i.ab, splat (double 2.000000e+00)
+  %i.ac = fdiv <2 x double> %5, splat (double 2.000000e+03)
   %i.ad = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %index.next
   store <2 x double> %i.ac, ptr %i.ad, align 8, !tbaa !18
-  %6 = add <2 x i32> %vec.ind, splat (i32 5)
-  %7 = uitofp nneg <2 x i32> %6 to <2 x double>
-  %i.ae = fdiv <2 x double> %7, splat (double 2.000000e+03)
+  %6 = fadd <2 x double> %i.ab, splat (double 3.000000e+00)
+  %i.ae = fdiv <2 x double> %6, splat (double 2.000000e+03)
   %i.af = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %index.next
   store <2 x double> %i.ae, ptr %i.af, align 8, !tbaa !18
   %index.next.1 = add nuw nsw i64 %index, 4       ; 2 uses
@@ -194,32 +193,28 @@ vector.body:                                      ; preds = %polybench_alloc_dat
 
 scalar.ph:                                        ; preds = %polybench_alloc_data.exit27, %scalar.ph
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i.1, %scalar.ph ], [ 0, %polybench_alloc_data.exit27 ] ; 5 uses
-  %i.ah = trunc i64 %indvars.iv.i to i32          ; 2 uses
-  %8 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv.i
-  %9 = add nuw nsw i32 %i.ah, 2
-  %i.ai = uitofp nneg i32 %9 to double
-  %10 = add nuw nsw i32 %i.ah, 3
-  %11 = uitofp nneg i32 %10 to double
-  %12 = insertelement <2 x double> poison, double %i.ai, i64 0
-  %13 = insertelement <2 x double> %12, double %11, i64 1
-  %i.aj = fdiv <2 x double> %13, splat (double 2.000000e+03) ; 2 uses
+  %i.ah = trunc nuw nsw i64 %indvars.iv.i to i32
+  %i.ai = uitofp nneg i32 %i.ah to double
+  %7 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv.i
+  %8 = insertelement <2 x double> poison, double %i.ai, i64 0
+  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer
+  %10 = fadd <2 x double> %9, <double 2.000000e+00, double 3.000000e+00>
+  %i.aj = fdiv <2 x double> %10, splat (double 2.000000e+03) ; 2 uses
   %i.ak = extractelement <2 x double> %i.aj, i64 0
-  store double %i.ak, ptr %8, align 8, !tbaa !18
+  store double %i.ak, ptr %7, align 8, !tbaa !18
   %i.al = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %indvars.iv.i
   %i.am = extractelement <2 x double> %i.aj, i64 1
   store double %i.am, ptr %i.al, align 8, !tbaa !18
   %indvars.iv.next.i = or disjoint i64 %indvars.iv.i, 1 ; 3 uses
-  %i.an = trunc i64 %indvars.iv.next.i to i32     ; 2 uses
-  %14 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv.next.i
-  %15 = add nuw nsw i32 %i.an, 2
-  %i.ao = uitofp nneg i32 %15 to double
-  %16 = add nuw nsw i32 %i.an, 3
-  %17 = uitofp nneg i32 %16 to double
-  %18 = insertelement <2 x double> poison, double %i.ao, i64 0
-  %19 = insertelement <2 x double> %18, double %17, i64 1
-  %i.ap = fdiv <2 x double> %19, splat (double 2.000000e+03) ; 2 uses
+  %i.an = trunc nuw nsw i64 %indvars.iv.next.i to i32
+  %i.ao = uitofp nneg i32 %i.an to double
+  %11 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv.next.i
+  %12 = insertelement <2 x double> poison, double %i.ao, i64 0
+  %13 = shufflevector <2 x double> %12, <2 x double> poison, <2 x i32> zeroinitializer
+  %14 = fadd <2 x double> %13, <double 2.000000e+00, double 3.000000e+00>
+  %i.ap = fdiv <2 x double> %14, splat (double 2.000000e+03) ; 2 uses
   %i.aq = extractelement <2 x double> %i.ap, i64 0
-  store double %i.aq, ptr %14, align 8, !tbaa !18
+  store double %i.aq, ptr %11, align 8, !tbaa !18
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %indvars.iv.next.i
   %i.as = extractelement <2 x double> %i.ap, i64 1
   store double %i.as, ptr %i.ar, align 8, !tbaa !18
@@ -387,26 +382,25 @@ vector.memcheck118:                               ; preds = %.unr-lcssa
 
 vector.body121:                                   ; preds = %vector.memcheck118, %vector.body121
   %index122 = phi i64 [ %index.next124.1, %vector.body121 ], [ 0, %vector.memcheck118 ] ; 4 uses
-  %vec.ind123 = phi <2 x i32> [ %vec.ind.next125.1, %vector.body121 ], [ <i32 0, i32 1>, %vector.memcheck118 ] ; 5 uses
-  %20 = add <2 x i32> %vec.ind123, splat (i32 2)
-  %21 = uitofp nneg <2 x i32> %20 to <2 x double>
-  %i.dr = fdiv <2 x double> %21, splat (double 2.000000e+03)
+  %vec.ind123 = phi <2 x i32> [ %vec.ind.next125.1, %vector.body121 ], [ <i32 0, i32 1>, %vector.memcheck118 ] ; 3 uses
+  %15 = uitofp nneg <2 x i32> %vec.ind123 to <2 x double> ; 2 uses
+  %16 = fadd <2 x double> %15, splat (double 2.000000e+00)
+  %i.dr = fdiv <2 x double> %16, splat (double 2.000000e+03)
   %i.ds = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %index122
   store <2 x double> %i.dr, ptr %i.ds, align 8, !tbaa !18
-  %22 = add <2 x i32> %vec.ind123, splat (i32 3)
-  %23 = uitofp nneg <2 x i32> %22 to <2 x double>
-  %i.dt = fdiv <2 x double> %23, splat (double 2.000000e+03)
+  %17 = fadd <2 x double> %15, splat (double 3.000000e+00)
+  %i.dt = fdiv <2 x double> %17, splat (double 2.000000e+03)
   %i.du = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %index122
   store <2 x double> %i.dt, ptr %i.du, align 8, !tbaa !18
   %index.next124 = or disjoint i64 %index122, 2   ; 2 uses
-  %i.dv = add <2 x i32> %vec.ind123, splat (i32 4)
-  %i.dw = uitofp nneg <2 x i32> %i.dv to <2 x double>
-  %i.dx = fdiv <2 x double> %i.dw, splat (double 2.000000e+03)
+  %i.dv = add <2 x i32> %vec.ind123, splat (i32 2)
+  %i.dw = uitofp nneg <2 x i32> %i.dv to <2 x double> ; 2 uses
+  %18 = fadd <2 x double> %i.dw, splat (double 2.000000e+00)
+  %i.dx = fdiv <2 x double> %18, splat (double 2.000000e+03)
   %i.dy = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %index.next124
   store <2 x double> %i.dx, ptr %i.dy, align 8, !tbaa !18
-  %24 = add <2 x i32> %vec.ind123, splat (i32 5)
-  %25 = uitofp nneg <2 x i32> %24 to <2 x double>
-  %i.dz = fdiv <2 x double> %25, splat (double 2.000000e+03)
+  %19 = fadd <2 x double> %i.dw, splat (double 3.000000e+00)
+  %i.dz = fdiv <2 x double> %19, splat (double 2.000000e+03)
   %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %index.next124
   store <2 x double> %i.dz, ptr %i.ea, align 8, !tbaa !18
   %index.next124.1 = add nuw nsw i64 %index122, 4 ; 2 uses
@@ -416,32 +410,28 @@ vector.body121:                                   ; preds = %vector.memcheck118,
 
 kernel_jacobi_1d.exit:                            ; preds = %vector.memcheck118, %kernel_jacobi_1d.exit
   %indvars.iv28 = phi i64 [ %indvars.iv.next29.1, %kernel_jacobi_1d.exit ], [ 0, %vector.memcheck118 ] ; 5 uses
-  %i.ec = trunc i64 %indvars.iv28 to i32          ; 2 uses
-  %26 = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %indvars.iv28
-  %27 = add nuw nsw i32 %i.ec, 2
-  %i.ed = uitofp nneg i32 %27 to double
-  %28 = add nuw nsw i32 %i.ec, 3
-  %29 = uitofp nneg i32 %28 to double
-  %30 = insertelement <2 x double> poison, double %i.ed, i64 0
-  %31 = insertelement <2 x double> %30, double %29, i64 1
-  %i.ee = fdiv <2 x double> %31, splat (double 2.000000e+03) ; 2 uses
+  %i.ec = trunc nuw nsw i64 %indvars.iv28 to i32
+  %i.ed = uitofp nneg i32 %i.ec to double
+  %20 = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %indvars.iv28
+  %21 = insertelement <2 x double> poison, double %i.ed, i64 0
+  %22 = shufflevector <2 x double> %21, <2 x double> poison, <2 x i32> zeroinitializer
+  %23 = fadd <2 x double> %22, <double 2.000000e+00, double 3.000000e+00>
+  %i.ee = fdiv <2 x double> %23, splat (double 2.000000e+03) ; 2 uses
   %i.ef = extractelement <2 x double> %i.ee, i64 0
-  store double %i.ef, ptr %26, align 8, !tbaa !18
+  store double %i.ef, ptr %20, align 8, !tbaa !18
   %i.eg = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %indvars.iv28
   %i.eh = extractelement <2 x double> %i.ee, i64 1
   store double %i.eh, ptr %i.eg, align 8, !tbaa !18
   %indvars.iv.next29 = or disjoint i64 %indvars.iv28, 1 ; 3 uses
-  %i.ei = trunc i64 %indvars.iv.next29 to i32     ; 2 uses
-  %32 = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %indvars.iv.next29
-  %33 = add nuw nsw i32 %i.ei, 2
-  %i.ej = uitofp nneg i32 %33 to double
-  %34 = add nuw nsw i32 %i.ei, 3
-  %35 = uitofp nneg i32 %34 to double
-  %36 = insertelement <2 x double> poison, double %i.ej, i64 0
-  %37 = insertelement <2 x double> %36, double %35, i64 1
-  %i.ek = fdiv <2 x double> %37, splat (double 2.000000e+03) ; 2 uses
+  %i.ei = trunc nuw nsw i64 %indvars.iv.next29 to i32
+  %i.ej = uitofp nneg i32 %i.ei to double
+  %24 = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %indvars.iv.next29
+  %25 = insertelement <2 x double> poison, double %i.ej, i64 0
+  %26 = shufflevector <2 x double> %25, <2 x double> poison, <2 x i32> zeroinitializer
+  %27 = fadd <2 x double> %26, <double 2.000000e+00, double 3.000000e+00>
+  %i.ek = fdiv <2 x double> %27, splat (double 2.000000e+03) ; 2 uses
   %i.el = extractelement <2 x double> %i.ek, i64 0
-  store double %i.el, ptr %32, align 8, !tbaa !18
+  store double %i.el, ptr %24, align 8, !tbaa !18
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %indvars.iv.next29
   %i.en = extractelement <2 x double> %i.ek, i64 1
   store double %i.en, ptr %i.em, align 8, !tbaa !18

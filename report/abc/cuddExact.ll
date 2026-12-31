@@ -173,28 +173,27 @@ bb.k:                                             ; preds = %._crit_edge
 
 bb.l:                                             ; preds = %bb.k
   %i.by = add nuw nsw i32 %i.bw, 3
-  %i.bz = lshr i32 %i.by, 1                       ; 2 uses
-  %i.ca = uitofp nneg i32 %i.bz to double         ; 2 uses
-  %3 = add nuw nsw i32 %i.bz, 1
-  %i.cb = uitofp nneg i32 %3 to double            ; 2 uses
-  %4 = uitofp nneg i32 %i.bw to double            ; 2 uses
-  %i.cc = fcmp ugt double %i.cb, %4
+  %i.bz = lshr i32 %i.by, 1
+  %i.ca = uitofp nneg i32 %i.bz to double         ; 3 uses
+  %i.cb = uitofp nneg i32 %i.bw to double         ; 2 uses
+  %.01619 = fadd double %i.ca, 1.000000e+00       ; 2 uses
+  %i.cc = fcmp ugt double %.01619, %i.cb
   br i1 %i.cc, label %getMaxBinomial.exit, label %.lr.ph.preheader690
 
 .lr.ph.preheader690:                              ; preds = %bb.l
-  %i.cd = insertelement <2 x double> <double poison, double 2.000000e+00>, double %i.cb, i64 0
+  %i.cd = insertelement <2 x double> <double poison, double 2.000000e+00>, double %.01619, i64 0
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader690, %.lr.ph
   %.021 = phi double [ %i.ci, %.lr.ph ], [ %i.ca, %.lr.ph.preheader690 ]
   %i.ce = phi <2 x double> [ %i.cj, %.lr.ph ], [ %i.cd, %.lr.ph.preheader690 ] ; 3 uses
   %i.cf = extractelement <2 x double> %i.ce, i64 0
-  %i.cg = fmul double %.021, %i.cf
+  %i.cg = fmul double %i.cf, %.021
   %i.ch = extractelement <2 x double> %i.ce, i64 1
   %i.ci = fdiv double %i.cg, %i.ch                ; 2 uses
   %i.cj = fadd <2 x double> %i.ce, splat (double 1.000000e+00) ; 2 uses
   %i.ck = extractelement <2 x double> %i.cj, i64 0
-  %i.cl = fcmp ugt double %i.ck, %4
+  %i.cl = fcmp ugt double %i.ck, %i.cb
   br i1 %i.cl, label %getMaxBinomial.exit, label %.lr.ph, !llvm.loop !41
 
 getMaxBinomial.exit:                              ; preds = %.lr.ph, %bb.l
