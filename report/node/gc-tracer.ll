@@ -205,52 +205,56 @@ _ZN2v84base9LockGuardINS0_5MutexEED2Ev.exit:
   %i.e = load <2 x i64>, ptr %i.c, align 8
   %i.f = add nsw <2 x i64> %i.e, %i.d
   store <2 x i64> %i.f, ptr %i.c, align 8
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 6328
+  store <2 x i64> zeroinitializer, ptr %i.b, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 6328 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1440 ; 2 uses
   %i.i = load <2 x i64>, ptr %i.g, align 8
   %i.j = load <2 x i64>, ptr %i.h, align 8
   %i.k = add nsw <2 x i64> %i.j, %i.i
   store <2 x i64> %i.k, ptr %i.h, align 8
-  store <4 x i64> zeroinitializer, ptr %i.b, align 8
+  store <2 x i64> zeroinitializer, ptr %i.g, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 6344 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1456 ; 2 uses
   %i.n = load <2 x i64>, ptr %i.l, align 8
   %i.o = load <2 x i64>, ptr %i.m, align 8
   %i.p = add nsw <2 x i64> %i.o, %i.n
   store <2 x i64> %i.p, ptr %i.m, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 6360
+  store <2 x i64> zeroinitializer, ptr %i.l, align 8
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 6360 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 1472 ; 2 uses
   %i.s = load <2 x i64>, ptr %i.q, align 8
   %i.t = load <2 x i64>, ptr %i.r, align 8
   %i.u = add nsw <2 x i64> %i.t, %i.s
   store <2 x i64> %i.u, ptr %i.r, align 8
-  store <4 x i64> zeroinitializer, ptr %i.l, align 8
+  store <2 x i64> zeroinitializer, ptr %i.q, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 6376 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 1488 ; 2 uses
   %i.x = load <2 x i64>, ptr %i.v, align 8
   %i.y = load <2 x i64>, ptr %i.w, align 8
   %i.z = add nsw <2 x i64> %i.y, %i.x
   store <2 x i64> %i.z, ptr %i.w, align 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 6392
+  store <2 x i64> zeroinitializer, ptr %i.v, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 6392 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 1504 ; 2 uses
   %i.ac = load <2 x i64>, ptr %i.aa, align 8
   %i.ad = load <2 x i64>, ptr %i.ab, align 8
   %i.ae = add nsw <2 x i64> %i.ad, %i.ac
   store <2 x i64> %i.ae, ptr %i.ab, align 8
-  store <4 x i64> zeroinitializer, ptr %i.v, align 8
+  store <2 x i64> zeroinitializer, ptr %i.aa, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 6408 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 1520 ; 2 uses
   %i.ah = load <2 x i64>, ptr %i.af, align 8
   %i.ai = load <2 x i64>, ptr %i.ag, align 8
   %i.aj = add nsw <2 x i64> %i.ai, %i.ah
   store <2 x i64> %i.aj, ptr %i.ag, align 8
-  %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 6424
+  store <2 x i64> zeroinitializer, ptr %i.af, align 8
+  %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 6424 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 1536 ; 2 uses
   %i.am = load <2 x i64>, ptr %i.ak, align 8
   %i.an = load <2 x i64>, ptr %i.al, align 8
   %i.ao = add nsw <2 x i64> %i.an, %i.am
   store <2 x i64> %i.ao, ptr %i.al, align 8
-  store <4 x i64> zeroinitializer, ptr %i.af, align 8
+  store <2 x i64> zeroinitializer, ptr %i.ak, align 8
   tail call void @_ZN2v84base5Mutex6UnlockEv(ptr noundef nonnull align 8 dereferenceable(8) %i.a) #19
   ret void
 }

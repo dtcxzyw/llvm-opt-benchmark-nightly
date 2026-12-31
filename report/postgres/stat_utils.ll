@@ -205,20 +205,26 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 16
   store i64 %i.i, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store <4 x i64> zeroinitializer, ptr %i.k, align 8
+  store <2 x i64> zeroinitializer, ptr %i.k, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store <2 x i64> zeroinitializer, ptr %6, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 88
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 56
-  store <4 x i64> zeroinitializer, ptr %i.l, align 8
-  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 152
-  store i64 0, ptr %i.o, align 8
+  store <2 x i64> zeroinitializer, ptr %i.l, align 8
+  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 136
+  store <2 x i64> zeroinitializer, ptr %i.n, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %3, i64 104
+  store <2 x i64> zeroinitializer, ptr %i.o, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  store <2 x i64> zeroinitializer, ptr %7, align 8
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 152
   store <4 x i8> zeroinitializer, ptr %i.m, align 1
-  store <4 x i64> zeroinitializer, ptr %i.n, align 8
-  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 120
-  store <4 x i64> zeroinitializer, ptr %i.p, align 8
+  store <2 x i64> zeroinitializer, ptr %8, align 8
+  %i.q = getelementptr inbounds nuw i8, ptr %3, i64 120
+  store <2 x i64> zeroinitializer, ptr %i.q, align 8
   store <16 x i8> zeroinitializer, ptr %4, align 1
-  %i.q = getelementptr inbounds nuw i8, ptr %3, i64 160
-  store i64 0, ptr %i.q, align 8
+  store <2 x i64> zeroinitializer, ptr %i.p, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i8 0, ptr %i.r, align 1
   br label %.rtcont

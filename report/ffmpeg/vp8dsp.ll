@@ -203,11 +203,12 @@ define internal void @vp7_idct_add_c(ptr nofree noundef captures(none) %0, ptr n
   %i.aq = mul nsw i32 %i.ak, 30274
   %i.ar = mul nsw i32 %i.ao, 12540
   %i.as = add nsw i32 %i.ar, %i.aq                ; 2 uses
+  store <2 x i64> zeroinitializer, ptr %1, align 8, !tbaa !13
   %i.at = add i32 %i.as, %i.af
   %i.au = sub i32 %i.af, %i.as
   %i.av = add i32 %i.ap, %i.ah
   %i.aw = sub i32 %i.ah, %i.ap
-  %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.ay = load i16, ptr %i.ax, align 8, !tbaa !16
   %i.az = sext i16 %i.ay to i32                   ; 2 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 20
@@ -255,7 +256,7 @@ define internal void @vp7_idct_add_c(ptr nofree noundef captures(none) %0, ptr n
   %i.co = mul nsw i32 %i.ci, 30274
   %i.cp = mul nsw i32 %i.cm, 12540
   %i.cq = add nsw i32 %i.cp, %i.co                ; 2 uses
-  store <4 x i64> zeroinitializer, ptr %1, align 8, !tbaa !13
+  store <2 x i64> zeroinitializer, ptr %i.ax, align 8, !tbaa !13
   %i.cr = add i32 %i.cq, %i.cd
   %i.cs = sub i32 %i.cd, %i.cq
   %i.ct = add i32 %i.cn, %i.cf

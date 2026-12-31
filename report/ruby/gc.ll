@@ -205,7 +205,7 @@ bb.bz:                                            ; preds = %bb.by, %rgengc_reme
   br i1 %.not45, label %rgengc_rememberset_mark.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.bz, %bb.ch
-  %.pn46 = phi ptr [ %.pn, %bb.ch ], [ %.pn44, %bb.bz ] ; 43 uses
+  %.pn46 = phi ptr [ %.pn, %bb.ch ], [ %.pn44, %bb.bz ] ; 42 uses
   %i.oi = getelementptr i8, ptr %.pn46, i64 -44   ; 2 uses
   %i.oj = load i8, ptr %i.oi, align 4             ; 2 uses
   %i.ok = and i8 %i.oj, 6
@@ -225,7 +225,8 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.ot = and <2 x i64> %i.os, %i.or
   %i.ou = or <2 x i64> %i.ot, %i.oq               ; 2 uses
   store <2 x i64> %i.ou, ptr %i.c, align 16, !tbaa !571
-  %i.ov = getelementptr i8, ptr %.pn46, i64 864
+  store <2 x i64> zeroinitializer, ptr %i.on, align 8, !tbaa !571
+  %i.ov = getelementptr i8, ptr %.pn46, i64 864   ; 2 uses
   %i.ow = getelementptr i8, ptr %.pn46, i64 448
   %i.ox = getelementptr i8, ptr %.pn46, i64 32
   %i.oy = load <2 x i64>, ptr %i.ov, align 8, !tbaa !571
@@ -234,7 +235,7 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.pb = and <2 x i64> %i.pa, %i.oz
   %i.pc = or <2 x i64> %i.pb, %i.oy
   store <2 x i64> %i.pc, ptr %i.nu, align 16, !tbaa !571
-  store <4 x i64> zeroinitializer, ptr %i.on, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.ov, align 8, !tbaa !571
   %i.pd = getelementptr i8, ptr %.pn46, i64 880   ; 2 uses
   %i.pe = getelementptr i8, ptr %.pn46, i64 464
   %i.pf = getelementptr i8, ptr %.pn46, i64 48
@@ -244,7 +245,8 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.pj = and <2 x i64> %i.pi, %i.ph
   %i.pk = or <2 x i64> %i.pj, %i.pg
   store <2 x i64> %i.pk, ptr %i.nv, align 16, !tbaa !571
-  %i.pl = getelementptr i8, ptr %.pn46, i64 896
+  store <2 x i64> zeroinitializer, ptr %i.pd, align 8, !tbaa !571
+  %i.pl = getelementptr i8, ptr %.pn46, i64 896   ; 2 uses
   %i.pm = getelementptr i8, ptr %.pn46, i64 480
   %i.pn = getelementptr i8, ptr %.pn46, i64 64
   %i.po = load <2 x i64>, ptr %i.pl, align 8, !tbaa !571
@@ -253,7 +255,7 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.pr = and <2 x i64> %i.pq, %i.pp
   %i.ps = or <2 x i64> %i.pr, %i.po
   store <2 x i64> %i.ps, ptr %i.nw, align 16, !tbaa !571
-  store <4 x i64> zeroinitializer, ptr %i.pd, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.pl, align 8, !tbaa !571
   %i.pt = getelementptr i8, ptr %.pn46, i64 912   ; 2 uses
   %i.pu = getelementptr i8, ptr %.pn46, i64 496
   %i.pv = getelementptr i8, ptr %.pn46, i64 80
@@ -263,7 +265,8 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.pz = and <2 x i64> %i.py, %i.px
   %i.qa = or <2 x i64> %i.pz, %i.pw
   store <2 x i64> %i.qa, ptr %i.nx, align 16, !tbaa !571
-  %i.qb = getelementptr i8, ptr %.pn46, i64 928
+  store <2 x i64> zeroinitializer, ptr %i.pt, align 8, !tbaa !571
+  %i.qb = getelementptr i8, ptr %.pn46, i64 928   ; 2 uses
   %i.qc = getelementptr i8, ptr %.pn46, i64 512
   %i.qd = getelementptr i8, ptr %.pn46, i64 96
   %i.qe = load <2 x i64>, ptr %i.qb, align 8, !tbaa !571
@@ -272,7 +275,7 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.qh = and <2 x i64> %i.qg, %i.qf
   %i.qi = or <2 x i64> %i.qh, %i.qe
   store <2 x i64> %i.qi, ptr %i.ny, align 16, !tbaa !571
-  store <4 x i64> zeroinitializer, ptr %i.pt, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.qb, align 8, !tbaa !571
   %i.qj = getelementptr i8, ptr %.pn46, i64 944   ; 2 uses
   %i.qk = getelementptr i8, ptr %.pn46, i64 528
   %i.ql = getelementptr i8, ptr %.pn46, i64 112
@@ -282,7 +285,8 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.qp = and <2 x i64> %i.qo, %i.qn
   %i.qq = or <2 x i64> %i.qp, %i.qm
   store <2 x i64> %i.qq, ptr %i.nz, align 16, !tbaa !571
-  %i.qr = getelementptr i8, ptr %.pn46, i64 960
+  store <2 x i64> zeroinitializer, ptr %i.qj, align 8, !tbaa !571
+  %i.qr = getelementptr i8, ptr %.pn46, i64 960   ; 2 uses
   %i.qs = getelementptr i8, ptr %.pn46, i64 544
   %i.qt = getelementptr i8, ptr %.pn46, i64 128
   %i.qu = load <2 x i64>, ptr %i.qr, align 8, !tbaa !571
@@ -291,7 +295,7 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.qx = and <2 x i64> %i.qw, %i.qv
   %i.qy = or <2 x i64> %i.qx, %i.qu
   store <2 x i64> %i.qy, ptr %i.oa, align 16, !tbaa !571
-  store <4 x i64> zeroinitializer, ptr %i.qj, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.qr, align 8, !tbaa !571
   %i.qz = getelementptr i8, ptr %.pn46, i64 976   ; 2 uses
   %i.ra = getelementptr i8, ptr %.pn46, i64 560
   %i.rb = getelementptr i8, ptr %.pn46, i64 144
@@ -301,7 +305,8 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.rf = and <2 x i64> %i.re, %i.rd
   %i.rg = or <2 x i64> %i.rf, %i.rc
   store <2 x i64> %i.rg, ptr %i.ob, align 16, !tbaa !571
-  %i.rh = getelementptr i8, ptr %.pn46, i64 992
+  store <2 x i64> zeroinitializer, ptr %i.qz, align 8, !tbaa !571
+  %i.rh = getelementptr i8, ptr %.pn46, i64 992   ; 2 uses
   %i.ri = getelementptr i8, ptr %.pn46, i64 576
   %i.rj = getelementptr i8, ptr %.pn46, i64 160
   %i.rk = load <2 x i64>, ptr %i.rh, align 8, !tbaa !571
@@ -310,7 +315,7 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.rn = and <2 x i64> %i.rm, %i.rl
   %i.ro = or <2 x i64> %i.rn, %i.rk
   store <2 x i64> %i.ro, ptr %i.oc, align 16, !tbaa !571
-  store <4 x i64> zeroinitializer, ptr %i.qz, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.rh, align 8, !tbaa !571
   %i.rp = getelementptr i8, ptr %.pn46, i64 1008  ; 2 uses
   %i.rq = getelementptr i8, ptr %.pn46, i64 592
   %i.rr = getelementptr i8, ptr %.pn46, i64 176
@@ -320,7 +325,8 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.rv = and <2 x i64> %i.ru, %i.rt
   %i.rw = or <2 x i64> %i.rv, %i.rs
   store <2 x i64> %i.rw, ptr %i.od, align 16, !tbaa !571
-  %i.rx = getelementptr i8, ptr %.pn46, i64 1024
+  store <2 x i64> zeroinitializer, ptr %i.rp, align 8, !tbaa !571
+  %i.rx = getelementptr i8, ptr %.pn46, i64 1024  ; 2 uses
   %i.ry = getelementptr i8, ptr %.pn46, i64 608
   %i.rz = getelementptr i8, ptr %.pn46, i64 192
   %i.sa = load <2 x i64>, ptr %i.rx, align 8, !tbaa !571
@@ -329,19 +335,17 @@ bb.ca:                                            ; preds = %.lr.ph
   %i.sd = and <2 x i64> %i.sc, %i.sb
   %i.se = or <2 x i64> %i.sd, %i.sa
   store <2 x i64> %i.se, ptr %i.oe, align 16, !tbaa !571
-  store <4 x i64> zeroinitializer, ptr %i.rp, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.rx, align 8, !tbaa !571
   %i.sf = getelementptr i8, ptr %.pn46, i64 1040  ; 2 uses
   %i.sg = getelementptr i8, ptr %.pn46, i64 624
   %i.sh = getelementptr i8, ptr %.pn46, i64 208
-  %12 = getelementptr i8, ptr %.pn46, i64 1048
   %i.si = load <2 x i64>, ptr %i.sf, align 8, !tbaa !571
-  store i64 0, ptr %i.sf, align 8, !tbaa !571
   %i.sj = load <2 x i64>, ptr %i.sg, align 8, !tbaa !571
   %i.sk = load <2 x i64>, ptr %i.sh, align 8, !tbaa !571
   %i.sl = and <2 x i64> %i.sk, %i.sj
   %i.sm = or <2 x i64> %i.sl, %i.si
   store <2 x i64> %i.sm, ptr %i.of, align 16, !tbaa !571
-  store i64 0, ptr %12, align 8, !tbaa !571
+  store <2 x i64> zeroinitializer, ptr %i.sf, align 8, !tbaa !571
   %i.sn = and i8 %i.oj, -3
   store i8 %i.sn, ptr %i.oi, align 4
   %i.so = trunc i64 %i.om to i16
