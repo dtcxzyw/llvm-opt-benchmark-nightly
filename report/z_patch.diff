@@ -1,0 +1,559 @@
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfo.h b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+index 203112ab7d93e..709f46437ddd9 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfo.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+@@ -2084,6 +2084,12 @@ class TargetTransformInfo {
+   /// of this heuristic.
+   LLVM_ABI bool preferSLPInstCountCheck() const;
+ 
++  /// When throughput costs tie, should SLP prefer one vector store over the
++  /// consecutive scalar stores of \p Values? Each store contributes one value,
++  /// including duplicates.
++  LLVM_ABI bool preferVectorizedConstantStore(ArrayRef<Value *> Values,
++                                              unsigned AddressSpace) const;
++
+   /// \returns True if the target prefers reductions of \p Kind to be performed
+   /// in the loop.
+   LLVM_ABI bool preferInLoopReduction(RecurKind Kind, Type *Ty) const;
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+index 9ffca5a8a05a8..a8fb7d18eb6f1 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+@@ -1208,6 +1208,11 @@ class LLVM_ABI TargetTransformInfoImplBase {
+ 
+   virtual bool preferSLPInstCountCheck() const { return true; }
+ 
++  virtual bool preferVectorizedConstantStore(ArrayRef<Value *> Values,
++                                             unsigned AddressSpace) const {
++    return false;
++  }
++
+   virtual bool preferPredicatedReductionSelect() const { return false; }
+ 
+   virtual bool preferEpilogueVectorization(ElementCount Iters) const {
+diff --git a/llvm/include/llvm/CodeGen/TargetLowering.h b/llvm/include/llvm/CodeGen/TargetLowering.h
+index 9f0065810098a..db8cce95d2e81 100644
+--- a/llvm/include/llvm/CodeGen/TargetLowering.h
++++ b/llvm/include/llvm/CodeGen/TargetLowering.h
+@@ -731,10 +731,12 @@ class LLVM_ABI TargetLoweringBase {
+ 
+   /// Return true if it is expected to be cheaper to do a store of vector
+   /// constant with the given size and type for the address space than to
+-  /// store the individual scalar element constants.
++  /// store the individual scalar element constants. HasNonImmediate indicates
++  /// that at least one integer constant cannot be stored as an immediate.
+   virtual bool storeOfVectorConstantIsCheap(bool IsZero, EVT MemVT,
+                                             unsigned NumElem,
+-                                            unsigned AddrSpace) const {
++                                            unsigned AddrSpace,
++                                            bool HasNonImmediate) const {
+     return IsZero;
+   }
+ 
+diff --git a/llvm/lib/Analysis/TargetTransformInfo.cpp b/llvm/lib/Analysis/TargetTransformInfo.cpp
+index 02879145d87ed..a3e7b88ca285d 100644
+--- a/llvm/lib/Analysis/TargetTransformInfo.cpp
++++ b/llvm/lib/Analysis/TargetTransformInfo.cpp
+@@ -1619,6 +1619,11 @@ bool TargetTransformInfo::preferSLPInstCountCheck() const {
+   return TTIImpl->preferSLPInstCountCheck();
+ }
+ 
++bool TargetTransformInfo::preferVectorizedConstantStore(
++    ArrayRef<Value *> Values, unsigned AddressSpace) const {
++  return TTIImpl->preferVectorizedConstantStore(Values, AddressSpace);
++}
++
+ bool TargetTransformInfo::preferPredicatedReductionSelect() const {
+   return TTIImpl->preferPredicatedReductionSelect();
+ }
+diff --git a/llvm/lib/CodeGen/SelectionDAG/DAGCombiner.cpp b/llvm/lib/CodeGen/SelectionDAG/DAGCombiner.cpp
+index 9293908a08ace..274f4b9f22281 100644
+--- a/llvm/lib/CodeGen/SelectionDAG/DAGCombiner.cpp
++++ b/llvm/lib/CodeGen/SelectionDAG/DAGCombiner.cpp
+@@ -24475,14 +24475,21 @@ bool DAGCombiner::tryStoreMergeOfConstants(
+     unsigned LastLegalVectorType = 1;
+     bool LastIntegerTrunc = false;
+     bool NonZero = false;
++    bool HasNonImmediate = false;
+     unsigned FirstZeroAfterNonZero = NumConsecutiveStores;
+     for (unsigned i = 0; i < NumConsecutiveStores; ++i) {
+       StoreSDNode *ST = cast<StoreSDNode>(StoreNodes[i].MemNode);
+       SDValue StoredVal = ST->getValue();
+       bool IsElementZero = false;
+-      if (ConstantSDNode *C = dyn_cast<ConstantSDNode>(StoredVal))
++      if (auto *C = dyn_cast<ConstantSDNode>(StoredVal)) {
+         IsElementZero = C->isZero();
+-      else if (ConstantFPSDNode *C = dyn_cast<ConstantFPSDNode>(StoredVal))
++        // The immediate query takes a signed 64-bit value. Do not inspect
++        // opaque constants or price the untruncated value of a narrow store.
++        if (AllowVectors && !HasNonImmediate && !IsElementZero &&
++            !C->isOpaque() && StoredVal.getValueType() == MemVT &&
++            MemVT.getSizeInBits() <= 64)
++          HasNonImmediate = !TLI.isLegalStoreImmediate(C->getSExtValue());
++      } else if (ConstantFPSDNode *C = dyn_cast<ConstantFPSDNode>(StoredVal))
+         IsElementZero = C->getConstantFPValue()->isNullValue();
+       else if (ISD::isBuildVectorAllZeros(StoredVal))
+         IsElementZero = true;
+@@ -24528,8 +24535,9 @@ bool DAGCombiner::tryStoreMergeOfConstants(
+ 
+       // We only use vectors if the target allows it and the function is not
+       // marked with the noimplicitfloat attribute.
+-      if (TLI.storeOfVectorConstantIsCheap(!NonZero, MemVT, i + 1, FirstStoreAS) &&
+-          AllowVectors) {
++      if (AllowVectors &&
++          TLI.storeOfVectorConstantIsCheap(!NonZero, MemVT, i + 1, FirstStoreAS,
++                                           HasNonImmediate)) {
+         // Find a legal type for the vector store.
+         unsigned Elts = (i + 1) * NumMemElts;
+         EVT Ty = EVT::getVectorVT(Context, MemVT.getScalarType(), Elts);
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.cpp b/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.cpp
+index 7b495280ad31f..b8947d6683ff5 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.cpp
++++ b/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.cpp
+@@ -981,9 +981,9 @@ bool AMDGPUTargetLowering::isFNegFree(EVT VT) const {
+   return EltVT == MVT::f32 || EltVT == MVT::f64 || EltVT == MVT::bf16;
+ }
+ 
+-bool AMDGPUTargetLowering:: storeOfVectorConstantIsCheap(bool IsZero, EVT MemVT,
+-                                                         unsigned NumElem,
+-                                                         unsigned AS) const {
++bool AMDGPUTargetLowering::storeOfVectorConstantIsCheap(
++    bool IsZero, EVT MemVT, unsigned NumElem, unsigned AS,
++    bool HasNonImmediate) const {
+   return true;
+ }
+ 
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.h b/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.h
+index 16ef22e623f1c..0acf747eb1540 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.h
++++ b/llvm/lib/Target/AMDGPU/AMDGPUISelLowering.h
+@@ -261,9 +261,9 @@ class AMDGPUTargetLowering : public TargetLowering {
+                                const MachineMemOperand &MMO) const final;
+   bool shouldCombineMemoryType(EVT VT) const;
+ 
+-  bool storeOfVectorConstantIsCheap(bool IsZero, EVT MemVT,
+-                                    unsigned NumElem,
+-                                    unsigned AS) const override;
++  bool storeOfVectorConstantIsCheap(bool IsZero, EVT MemVT, unsigned NumElem,
++                                    unsigned AS,
++                                    bool HasNonImmediate) const override;
+   bool aggressivelyPreferBuildVectorSources(EVT VecVT) const override;
+   bool isCheapToSpeculateCttz(Type *Ty) const override;
+   bool isCheapToSpeculateCtlz(Type *Ty) const override;
+diff --git a/llvm/lib/Target/RISCV/RISCVISelLowering.h b/llvm/lib/Target/RISCV/RISCVISelLowering.h
+index 3c0b1da95e070..196124b28cb1b 100644
+--- a/llvm/lib/Target/RISCV/RISCVISelLowering.h
++++ b/llvm/lib/Target/RISCV/RISCVISelLowering.h
+@@ -223,7 +223,8 @@ class RISCVTargetLowering : public TargetLowering {
+   }
+ 
+   bool storeOfVectorConstantIsCheap(bool IsZero, EVT MemVT, unsigned NumElem,
+-                                    unsigned AddrSpace) const override {
++                                    unsigned AddrSpace,
++                                    bool HasNonImmediate) const override {
+     // Replacing 4 or more element stores is a net reduction in instructions
+     // even after accounting for the vmv.v.i needed to materialize the zero
+     // vector.  MemVT may already be a vector, since memset lowers to LMUL1
+diff --git a/llvm/lib/Target/X86/X86ISelLowering.cpp b/llvm/lib/Target/X86/X86ISelLowering.cpp
+index 1826233126896..4361c426af0f7 100644
+--- a/llvm/lib/Target/X86/X86ISelLowering.cpp
++++ b/llvm/lib/Target/X86/X86ISelLowering.cpp
+@@ -37296,6 +37296,15 @@ bool X86TargetLowering::isLegalStoreImmediate(int64_t Imm) const {
+   return isInt<32>(Imm);
+ }
+ 
++bool X86TargetLowering::storeOfVectorConstantIsCheap(
++    bool IsZero, EVT MemVT, unsigned NumElem, unsigned AddrSpace,
++    bool HasNonImmediate) const {
++  // A constant-pool load and a store replace more than two scalar stores.
++  // Even a pair saves an instruction if a scalar needs a register first.
++  return IsZero || NumElem > 2 ||
++         (NumElem == 2 && MemVT == MVT::i64 && HasNonImmediate);
++}
++
+ bool X86TargetLowering::isTruncateFree(EVT VT1, EVT VT2) const {
+   if (!VT1.isScalarInteger() || !VT2.isScalarInteger())
+     return false;
+diff --git a/llvm/lib/Target/X86/X86ISelLowering.h b/llvm/lib/Target/X86/X86ISelLowering.h
+index e1afbdca8595a..a62c75d1f1f96 100644
+--- a/llvm/lib/Target/X86/X86ISelLowering.h
++++ b/llvm/lib/Target/X86/X86ISelLowering.h
+@@ -602,11 +602,8 @@ namespace llvm {
+                               bool MathUsed) const override;
+ 
+     bool storeOfVectorConstantIsCheap(bool IsZero, EVT MemVT, unsigned NumElem,
+-                                      unsigned AddrSpace) const override {
+-      // If we can replace more than 2 scalar stores, there will be a reduction
+-      // in instructions even after we add a vector constant load.
+-      return IsZero || NumElem > 2;
+-    }
++                                      unsigned AddrSpace,
++                                      bool HasNonImmediate) const override;
+ 
+     bool isLoadBitCastBeneficial(EVT LoadVT, EVT BitcastVT,
+                                  const SelectionDAG &DAG,
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+index 2f9c7d3083d2a..651d6c6b99e6c 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+@@ -8530,6 +8530,27 @@ bool X86TTIImpl::isVectorShiftByScalarCheap(Type *Ty) const {
+   return true;
+ }
+ 
++bool X86TTIImpl::preferVectorizedConstantStore(ArrayRef<Value *> Values,
++                                               unsigned AddressSpace) const {
++  // Wider chains may be split into multiple stores. Only break ties for
++  // two i64 stores that fit in one XMM register.
++  if (Values.size() != 2 || !ST->is64Bit() || !TLI->isTypeLegal(MVT::v2i64))
++    return false;
++
++  bool IsZero = true;
++  bool HasNonImmediate = false;
++  for (Value *V : Values) {
++    auto *C = dyn_cast<ConstantInt>(V);
++    if (!C || !C->getType()->isIntegerTy(64))
++      return false;
++    IsZero &= C->isZero();
++    HasNonImmediate |= !TLI->isLegalStoreImmediate(C->getSExtValue());
++  }
++
++  return TLI->storeOfVectorConstantIsCheap(IsZero, MVT::i64, Values.size(),
++                                           AddressSpace, HasNonImmediate);
++}
++
+ unsigned X86TTIImpl::getStoreMinimumVF(unsigned VF, Type *ScalarMemTy,
+                                        Type *ScalarValTy, Align Alignment,
+                                        unsigned AddrSpace) const {
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.h b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+index 502d7a9bc4536..3429d97a86618 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.h
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+@@ -249,6 +249,8 @@ class X86TTIImpl final : public BasicTTIImplBase<X86TTIImpl> {
+   TTI::MemCmpExpansionOptions
+   enableMemCmpExpansion(bool OptSize, bool IsZeroCmp) const override;
+   bool preferAlternateOpcodeVectorization() const override { return false; }
++  bool preferVectorizedConstantStore(ArrayRef<Value *> Values,
++                                     unsigned AddressSpace) const override;
+   bool prefersVectorizedAddressing() const override;
+   bool supportsEfficientVectorElementLoadStore() const override;
+   bool enableInterleavedAccessVectorization() const override;
+diff --git a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+index b3d57edfcd41b..0b351b1dd8392 100644
+--- a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
++++ b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+@@ -355,6 +355,21 @@ class slpvectorizer::BoUpSLP {
+   /// Checks if the stored values of the root stores are split into halves.
+   bool isSplittingStoredValues() const { return SplitStoredValues; }
+ 
++  /// Let the target break ties for a plain chain of constant stores. It may
++  /// know which constants need a register even when the store costs are equal.
++  bool preferVectorizedConstantStore() const {
++    const TreeEntry &E = Candidate.getRootNode();
++    if (CostKind != TTI::TCK_RecipThroughput ||
++        E.State != TreeEntry::Vectorize || E.getInterleaveFactor() ||
++        E.getOpcode() != Instruction::Store)
++      return false;
++    ArrayRef<Value *> Values = E.getOperand(0);
++    auto *SI = cast<StoreInst>(E.getMainOp());
++    return all_of(Values, IsaPred<Constant>) &&
++           TTI->preferVectorizedConstantStore(Values,
++                                              SI->getPointerAddressSpace());
++  }
++
+   /// Checks if the graph is built for the \p Stores and their stored values,
+   /// looking through the vectorized cast node, are vectorized as the alternate
+   /// node with the different opcodes in the halves.
+@@ -33109,7 +33124,9 @@ std::optional<bool> SLPVectorizerPass::vectorizeStoreChainImpl(
+     UnsplitCost = Cost;
+     return false;
+   }
+-  if (Cost < -R.getCostThreshold() &&
++  if ((Cost < -R.getCostThreshold() ||
++       (Cost == 0 && R.getCostThreshold() == 0 &&
++        R.preferVectorizedConstantStore())) &&
+       (!R.isSplittingStoredValues() || Cost < UnsplitCost)) {
+     LLVM_DEBUG(dbgs() << "SLP: Decided to vectorize cost = " << Cost << "\n");
+ 
+diff --git a/llvm/test/CodeGen/X86/merge-store-constants.ll b/llvm/test/CodeGen/X86/merge-store-constants.ll
+index 8030d5f08fa57..e352e4b408c28 100644
+--- a/llvm/test/CodeGen/X86/merge-store-constants.ll
++++ b/llvm/test/CodeGen/X86/merge-store-constants.ll
+@@ -26,10 +26,6 @@ define void @big_nonzero_16_bytes(ptr nocapture %a) {
+   ret void
+ }
+ 
+-; TODO: We assumed that two 64-bit stores were better than 1 vector load and 1 vector store.
+-; But if the 64-bit constants can't be represented as sign-extended 32-bit constants, then
+-; it takes extra instructions to do this in scalar.
+-
+ define void @big_nonzero_16_bytes_big64bit_constants(ptr nocapture %a) {
+ ; X32-LABEL: big_nonzero_16_bytes_big64bit_constants:
+ ; X32:       # %bb.0:
+@@ -40,10 +36,8 @@ define void @big_nonzero_16_bytes_big64bit_constants(ptr nocapture %a) {
+ ;
+ ; X64-LABEL: big_nonzero_16_bytes_big64bit_constants:
+ ; X64:       # %bb.0:
+-; X64-NEXT:    movabsq $4294967297, %rax # imm = 0x100000001
+-; X64-NEXT:    movq %rax, (%rdi)
+-; X64-NEXT:    movabsq $12884901889, %rax # imm = 0x300000001
+-; X64-NEXT:    movq %rax, 8(%rdi)
++; X64-NEXT:    vmovaps {{.*#+}} xmm0 = [4294967297,12884901889]
++; X64-NEXT:    vmovups %xmm0, (%rdi)
+ ; X64-NEXT:    retq
+   %arrayidx1 = getelementptr inbounds i64, ptr %a, i64 1
+ 
+@@ -52,6 +46,65 @@ define void @big_nonzero_16_bytes_big64bit_constants(ptr nocapture %a) {
+   ret void
+ }
+ 
++; A pair of scalar stores can encode two sign-extended imm32 values.
++
++define void @fits_imm32(ptr %p) {
++; X32-LABEL: fits_imm32:
++; X32:       # %bb.0:
++; X32-NEXT:    movl {{[0-9]+}}(%esp), %eax
++; X32-NEXT:    vmovaps {{.*#+}} xmm0 = [2147483648,4294967295,2147483647,0]
++; X32-NEXT:    vmovups %xmm0, (%eax)
++; X32-NEXT:    retl
++;
++; X64-LABEL: fits_imm32:
++; X64:       # %bb.0:
++; X64-NEXT:    movq $-2147483648, (%rdi) # imm = 0x80000000
++; X64-NEXT:    movq $2147483647, 8(%rdi) # imm = 0x7FFFFFFF
++; X64-NEXT:    retq
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 -2147483648, ptr %p, align 8
++  store i64 2147483647, ptr %q, align 8
++  ret void
++}
++
++define void @needs_reg_first(ptr %p) {
++; X32-LABEL: needs_reg_first:
++; X32:       # %bb.0:
++; X32-NEXT:    movl {{[0-9]+}}(%esp), %eax
++; X32-NEXT:    vmovaps {{.*#+}} xmm0 = [2147483647,4294967295,1,0]
++; X32-NEXT:    vmovups %xmm0, (%eax)
++; X32-NEXT:    retl
++;
++; X64-LABEL: needs_reg_first:
++; X64:       # %bb.0:
++; X64-NEXT:    vmovaps {{.*#+}} xmm0 = [18446744071562067967,1]
++; X64-NEXT:    vmovups %xmm0, (%rdi)
++; X64-NEXT:    retq
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 -2147483649, ptr %p, align 8
++  store i64 1, ptr %q, align 8
++  ret void
++}
++
++define void @needs_reg_second(ptr %p) {
++; X32-LABEL: needs_reg_second:
++; X32:       # %bb.0:
++; X32-NEXT:    movl {{[0-9]+}}(%esp), %eax
++; X32-NEXT:    vmovaps {{.*#+}} xmm0 = [1,0,2147483648,0]
++; X32-NEXT:    vmovups %xmm0, (%eax)
++; X32-NEXT:    retl
++;
++; X64-LABEL: needs_reg_second:
++; X64:       # %bb.0:
++; X64-NEXT:    vmovaps {{.*#+}} xmm0 = [1,2147483648]
++; X64-NEXT:    vmovups %xmm0, (%rdi)
++; X64-NEXT:    retq
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p, align 8
++  store i64 2147483648, ptr %q, align 8
++  ret void
++}
++
+ ; Splats may be an opportunity to use a broadcast op.
+ 
+ define void @big_nonzero_32_bytes_splat(ptr nocapture %a) {
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll b/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll
+new file mode 100644
+index 0000000000000..72dd625f8b6b7
+--- /dev/null
++++ b/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll
+@@ -0,0 +1,183 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
++; RUN: opt < %s -S -mtriple=x86_64-- -mcpu=x86-64 -passes=slp-vectorizer | FileCheck %s --check-prefixes=CHECK,SSE
++; RUN: opt < %s -S -mtriple=x86_64-- -mcpu=skylake-avx512 -passes=slp-vectorizer | FileCheck %s --check-prefixes=CHECK,AVX
++; RUN: opt < %s -S -mtriple=x86_64-- -mcpu=x86-64 -passes=slp-vectorizer -slp-threshold=1 | FileCheck %s --check-prefix=THRESHOLD
++
++; The unadjusted cost of a pair is zero. Test both ends of the range of
++; sign-extended immediates and both orders of a mixed pair.
++
++define void @zero_pair(ptr %p) {
++; CHECK-LABEL: @zero_pair(
++; CHECK-NEXT:    store <2 x i64> zeroinitializer, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @zero_pair(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 0, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 0, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 0, ptr %p, align 8
++  store i64 0, ptr %q, align 8
++  ret void
++}
++
++define void @fits_imm32(ptr %p) {
++; CHECK-LABEL: @fits_imm32(
++; CHECK-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; CHECK-NEXT:    store i64 -2147483648, ptr [[P]], align 8
++; CHECK-NEXT:    store i64 2147483647, ptr [[Q]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @fits_imm32(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 -2147483648, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 2147483647, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 -2147483648, ptr %p, align 8
++  store i64 2147483647, ptr %q, align 8
++  ret void
++}
++
++define void @small_splat(ptr %p) {
++; CHECK-LABEL: @small_splat(
++; CHECK-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; CHECK-NEXT:    store i64 7, ptr [[P]], align 8
++; CHECK-NEXT:    store i64 7, ptr [[Q]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @small_splat(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 7, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 7, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 7, ptr %p, align 8
++  store i64 7, ptr %q, align 8
++  ret void
++}
++
++define void @needs_reg_first(ptr %p) {
++; CHECK-LABEL: @needs_reg_first(
++; CHECK-NEXT:    store <2 x i64> <i64 -2147483649, i64 1>, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @needs_reg_first(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 -2147483649, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 1, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 -2147483649, ptr %p, align 8
++  store i64 1, ptr %q, align 8
++  ret void
++}
++
++define void @needs_reg_second(ptr %p) {
++; CHECK-LABEL: @needs_reg_second(
++; CHECK-NEXT:    store <2 x i64> <i64 1, i64 2147483648>, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @needs_reg_second(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 1, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 2147483648, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p, align 8
++  store i64 2147483648, ptr %q, align 8
++  ret void
++}
++
++; Before instruction selection, constant hoisting can rewrite the second
++; value as an add of the first. SLP still sees both constants here.
++define void @nearby_constants(ptr %p) {
++; CHECK-LABEL: @nearby_constants(
++; CHECK-NEXT:    store <2 x i64> <i64 4294967295, i64 4294967296>, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @nearby_constants(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 4294967295, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 4294967296, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 4294967295, ptr %p, align 8
++  store i64 4294967296, ptr %q, align 8
++  ret void
++}
++
++define void @large_splat(ptr %p) {
++; CHECK-LABEL: @large_splat(
++; CHECK-NEXT:    store <2 x i64> splat (i64 4294967297), ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @large_splat(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    store i64 4294967297, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 4294967297, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 4294967297, ptr %p, align 8
++  store i64 4294967297, ptr %q, align 8
++  ret void
++}
++
++define void @separated(ptr %p) {
++; CHECK-LABEL: @separated(
++; CHECK-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 2
++; CHECK-NEXT:    store i64 4294967295, ptr [[P]], align 8
++; CHECK-NEXT:    store i64 4294967296, ptr [[Q]], align 8
++; CHECK-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @separated(
++; THRESHOLD-NEXT:    [[Q:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 2
++; THRESHOLD-NEXT:    store i64 4294967295, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 4294967296, ptr [[Q]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 2
++  store i64 4294967295, ptr %p, align 8
++  store i64 4294967296, ptr %q, align 8
++  ret void
++}
++
++; A single legal wide store is already profitable without the tie-break.
++define void @four_constants(ptr %p) {
++; SSE-LABEL: @four_constants(
++; SSE-NEXT:    [[P2:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 2
++; SSE-NEXT:    store <2 x i64> <i64 4294967297, i64 12884901889>, ptr [[P]], align 8
++; SSE-NEXT:    store <2 x i64> <i64 21474836481, i64 30064771073>, ptr [[P2]], align 8
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: @four_constants(
++; AVX-NEXT:    store <4 x i64> <i64 4294967297, i64 12884901889, i64 21474836481, i64 30064771073>, ptr [[P:%.*]], align 8
++; AVX-NEXT:    ret void
++;
++; THRESHOLD-LABEL: @four_constants(
++; THRESHOLD-NEXT:    [[P1:%.*]] = getelementptr inbounds i64, ptr [[P:%.*]], i64 1
++; THRESHOLD-NEXT:    [[P2:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; THRESHOLD-NEXT:    [[P3:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 3
++; THRESHOLD-NEXT:    store i64 4294967297, ptr [[P]], align 8
++; THRESHOLD-NEXT:    store i64 12884901889, ptr [[P1]], align 8
++; THRESHOLD-NEXT:    store i64 21474836481, ptr [[P2]], align 8
++; THRESHOLD-NEXT:    store i64 30064771073, ptr [[P3]], align 8
++; THRESHOLD-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  %p2 = getelementptr inbounds i64, ptr %p, i64 2
++  %p3 = getelementptr inbounds i64, ptr %p, i64 3
++  store i64 4294967297, ptr %p, align 8
++  store i64 12884901889, ptr %p1, align 8
++  store i64 21474836481, ptr %p2, align 8
++  store i64 30064771073, ptr %p3, align 8
++  ret void
++}
