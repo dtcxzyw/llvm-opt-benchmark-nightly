@@ -204,11 +204,12 @@ _RINvNtCs2vKOLqTMYjT_3std2fs8metadataRNtNtNtB4_3ffi6os_str5OsStrECs2szWGFz6wmN_7
   %i.af = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.ag = load ptr, ptr %i.af, align 8, !nonnull !4 ; 18 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.n, i64 16
-  %i.ai = load i64, ptr %i.ah, align 8            ; 2 uses
+  %i.ai = load i64, ptr %i.ah, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   br i1 %i.ae, label %.thread114, label %bb.d
 
 bb.d:                                             ; preds = %_RINvNtCs2vKOLqTMYjT_3std2fs8metadataRNtNtNtB4_3ffi6os_str5OsStrECs2szWGFz6wmN_7uu_test.exit41
+  %7 = icmp eq i64 %i.ai, 3                       ; 4 uses
   br i1 %i.y, label %bb.f, label %bb.g
 
 .thread114:                                       ; preds = %bb.h, %bb.i, %bb.t, %bb.w, %_RINvNtCs2vKOLqTMYjT_3std2fs8metadataRNtNtNtB4_3ffi6os_str5OsStrECs2szWGFz6wmN_7uu_test.exit41
@@ -248,20 +249,18 @@ _RNvXsC_NtCs7tKScEop1B6_5alloc6stringNtCs46VsjAK4zfE_10os_display6QuotedNtB5_12S
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   br i1 %i.y, label %bb.ad, label %bb.ag
 
-bb.f:                                             ; preds = %.thread105, %bb.d
-  %7 = icmp eq i64 %i.ai, 3                       ; 2 uses
+bb.f:                                             ; preds = %bb.d
   %or.cond30 = select i1 %i.ac, i1 %7, i1 false
   br i1 %or.cond30, label %bb.u, label %bb.t
 
 bb.g:                                             ; preds = %bb.d
-  %8 = icmp eq i64 %i.ai, 3                       ; 2 uses
   br i1 %i.ac, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  br i1 %8, label %.thread.thread, label %.thread114
+  br i1 %7, label %.thread.thread, label %.thread114
 
 bb.i:                                             ; preds = %bb.g
-  br i1 %8, label %bb.j, label %.thread114
+  br i1 %7, label %bb.j, label %.thread114
 
 bb.j:                                             ; preds = %bb.i
   %i.an = load i16, ptr %i.ag, align 1
@@ -407,7 +406,7 @@ bb.p:                                             ; preds = %.thread111, %bb.v, 
   %i.cy = icmp ne i16 %i.cx, 0
   %i.cz = zext i1 %i.cy to i32
   %i.da = icmp eq i32 %i.cz, 0
-  br i1 %i.da, label %bb.q, label %bb.f
+  br i1 %i.da, label %bb.q, label %bb.u
 
 bb.q:                                             ; preds = %.thread105
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
@@ -482,7 +481,7 @@ _RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultNtNtCs2vKOLqTMYjT_3std4time10Syste
 bb.t:                                             ; preds = %bb.f
   br i1 %7, label %.thread111, label %.thread114
 
-bb.u:                                             ; preds = %bb.f
+bb.u:                                             ; preds = %.thread105, %bb.f
   %i.dp = load i16, ptr %i.ag, align 1
   %i.dq = xor i16 %i.dp, 28461
   %i.dr = getelementptr i8, ptr %i.ag, i64 2

@@ -205,19 +205,13 @@ bb.g:                                             ; preds = %bb.f
   %.pre159 = load i64, ptr %.phi.trans.insert158, align 8, !alias.scope !20828
   %.phi.trans.insert160 = getelementptr inbounds nuw i8, ptr %2, i64 24
   %.pre161 = load i64, ptr %.phi.trans.insert160, align 8
-  %i.x = icmp eq i64 %.pre157, 0
-  %i.y = icmp eq i64 %.pre159, 0
-  %i.z = icmp eq i64 %.pre161, 0
-  br label %8, !dbg !20881
-
-8:                                                ; preds = %._crit_edge, %bb.h
-  %9 = phi i1 [ %i.z, %._crit_edge ], [ true, %bb.h ]
-  %10 = phi i1 [ %i.y, %._crit_edge ], [ true, %bb.h ]
-  %11 = phi i1 [ %i.x, %._crit_edge ], [ true, %bb.h ]
-  %12 = icmp eq i64 %.pre156, 0, !dbg !20882
-  %or.cond.i = select i1 %12, i1 %11, i1 false, !dbg !20882
-  %or.cond5.i = select i1 %or.cond.i, i1 %10, i1 false, !dbg !20882
-  %or.cond155 = select i1 %or.cond5.i, i1 %9, i1 false, !dbg !20882
+  %8 = icmp eq i64 %.pre157, 0
+  %i.x = icmp eq i64 %.pre159, 0
+  %i.y = icmp eq i64 %.pre161, 0
+  %i.z = icmp eq i64 %.pre156, 0, !dbg !20882
+  %or.cond.i = select i1 %i.z, i1 %8, i1 false, !dbg !20882
+  %or.cond5.i = select i1 %or.cond.i, i1 %i.x, i1 false, !dbg !20882
+  %or.cond155 = select i1 %or.cond5.i, i1 %i.y, i1 false, !dbg !20882
   br i1 %or.cond155, label %bb.x, label %_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit.thread, !dbg !20882
 
 bb.h:                                             ; preds = %bb.g
@@ -234,7 +228,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ai = load i64, ptr %i.ah, align 8            ; 2 uses
   %i.aj = icmp eq i64 %i.ai, 0
   %or.cond = select i1 %or.cond5.i88, i1 %i.aj, i1 false, !dbg !20883
-  br i1 %or.cond, label %8, label %_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit90.thread, !dbg !20883
+  br i1 %or.cond, label %bb.x, label %_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit90.thread, !dbg !20883
 
 _RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit90.thread: ; preds = %bb.h
   %i.ak = mul i64 %.pre156, 2419200000000000, !dbg !20884
@@ -456,11 +450,11 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecTj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !dbg !20879
   br label %bb.d, !dbg !20878
 
-_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit.thread: ; preds = %bb.x, %bb.x, %8
+_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit.thread: ; preds = %bb.x, %bb.x, %._crit_edge
   %i.ca = icmp eq i8 %i.t, 1, !dbg !20932
   br i1 %i.ca, label %switch.lookup175, label %bb.ae, !dbg !20932
 
-bb.x:                                             ; preds = %8
+bb.x:                                             ; preds = %bb.h, %._crit_edge
   %.val85 = load i8, ptr %i.o, align 1, !dbg !20933, !range !1117, !noundef !769 ; 2 uses
   switch i8 %.val85, label %bb.y [
     i8 1, label %_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration7is_zero.exit.thread

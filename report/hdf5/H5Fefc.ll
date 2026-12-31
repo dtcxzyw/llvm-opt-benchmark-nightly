@@ -202,8 +202,8 @@ bb.aa:                                            ; preds = %bb.z
   br label %.thread133
 
 bb.ab:                                            ; preds = %bb.z, %.critedge
-  %.2106 = phi ptr [ %.1105141, %.critedge ], [ %i.bq, %bb.z ] ; 15 uses
-  %i.bv = getelementptr inbounds nuw i8, ptr %.2106, i64 8 ; 3 uses
+  %.2106 = phi ptr [ %.1105141, %.critedge ], [ %i.bq, %bb.z ] ; 14 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %.2106, i64 8 ; 4 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.2106, i8 0, i64 16, i1 false), !tbaa !68
   %i.bw = call fastcc i32 @H5F__efc_open_file(i1 noundef zeroext %0, ptr noundef nonnull %i.bv, ptr noundef %3, i32 noundef %4, i64 noundef %5, i64 noundef %6)
   %i.bx = icmp slt i32 %i.bw, 0
@@ -301,8 +301,7 @@ bb.ap:                                            ; preds = %bb.an, %bb.ao, %bb.
   br label %.thread133
 
 bb.aq:                                            ; preds = %bb.ai, %bb.ag
-  %8 = getelementptr inbounds nuw i8, ptr %.2106, i64 8
-  %i.di = load ptr, ptr %8, align 8, !tbaa !34    ; 2 uses
+  %i.di = load ptr, ptr %i.bv, align 8, !tbaa !34 ; 2 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %i.di, i64 32 ; 2 uses
   %i.dk = load i32, ptr %i.dj, align 8, !tbaa !63
   %i.dl = add i32 %i.dk, -1
@@ -326,7 +325,7 @@ bb.as:                                            ; preds = %bb.ac, %bb.x, %bb.a
   br label %.thread133
 
 .thread133:                                       ; preds = %bb.j, %bb.n, %bb.aa, %bb.y, %bb.g, %bb.e, %bb.c, %.critedge127, %bb.i, %bb.ae, %bb.ap, %bb.as, %bb.a
-  %.2 = phi i32 [ -1, %bb.as ], [ -1, %bb.c ], [ 0, %bb.a ], [ 0, %.critedge127 ], [ -1, %bb.j ], [ -1, %bb.n ], [ -1, %bb.aa ], [ 0, %bb.i ], [ -1, %bb.y ], [ 0, %bb.ae ], [ 0, %bb.ap ], [ -1, %bb.g ], [ -1, %bb.e ]
+  %.2 = phi i32 [ -1, %bb.as ], [ 0, %bb.a ], [ 0, %.critedge127 ], [ -1, %bb.j ], [ -1, %bb.n ], [ -1, %bb.aa ], [ 0, %bb.i ], [ -1, %bb.y ], [ 0, %bb.ae ], [ 0, %bb.ap ], [ -1, %bb.g ], [ -1, %bb.e ], [ -1, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #6
   ret i32 %.2
 }

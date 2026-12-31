@@ -205,15 +205,15 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !717)
   %i.d = load ptr, ptr %1, align 8, !alias.scope !717, !nonnull !5 ; 2 uses
   %.not.i32 = icmp eq i64 %i.b, 0
-  br i1 %.not.i32, label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit, label %.lr.ph
+  br i1 %.not.i32, label %bb.e, label %.lr.ph
 
 bb.c:                                             ; preds = %.lr.ph
   %.not.i = icmp eq i64 %i.f, 0
-  br i1 %.not.i, label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit, label %.lr.ph
+  br i1 %.not.i, label %bb.e, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.c
   %i.e = phi i64 [ %i.f, %bb.c ], [ %i.b, %bb.b ]
-  %i.f = add nsw i64 %i.e, -1                     ; 9 uses
+  %i.f = add nsw i64 %i.e, -1                     ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.f
   %i.h = load i8, ptr %i.g, align 1, !noalias !718, !noundef !5 ; 2 uses
   switch i8 %i.h, label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit [
@@ -231,17 +231,14 @@ _RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.l
 _RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit: ; preds = %.lr.ph
   br label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread
 
-_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit: ; preds = %bb.c, %.lr.ph, %bb.b
-  %2 = phi i64 [ 0, %bb.b ], [ 0, %bb.c ], [ %i.f, %.lr.ph ]
-  %.sroa.8.0.i = phi i8 [ 0, %bb.b ], [ 0, %bb.c ], [ %i.h, %.lr.ph ] ; 2 uses
-  %3 = icmp eq i8 %.sroa.8.0.i, 0
-  br i1 %3, label %bb.e, label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread
+_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit: ; preds = %.lr.ph
+  br label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread
 
 bb.d:                                             ; preds = %bb.a
   store i8 17, ptr %0, align 8
   br label %bb.f
 
-bb.e:                                             ; preds = %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit
+bb.e:                                             ; preds = %bb.c, %bb.b
   store i8 9, ptr %0, align 8
   %.sroa.45.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 22, ptr %.sroa.45.0..sroa_idx, align 1
@@ -256,14 +253,13 @@ _RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.t
 _RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37: ; preds = %.lr.ph
   br label %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread
 
-_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread: ; preds = %.lr.ph, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit27, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.loopexit11, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit
+_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread: ; preds = %.lr.ph, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit27, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.loopexit11, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit
   %.sroa.0.0.i22 = phi i8 [ 5, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.loopexit11 ], [ 2, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit27 ], [ 1, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit ], [ 3, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37 ], [ 4, %.lr.ph ]
-  %.sroa.8.0.i21 = phi i8 [ %.sroa.8.0.i, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.loopexit11 ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit27 ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37 ], [ 0, %.lr.ph ]
-  %4 = phi i64 [ %2, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit ], [ %i.f, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.loopexit11 ], [ %i.f, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit27 ], [ %i.f, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit ], [ %i.f, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37 ], [ %i.f, %.lr.ph ]
+  %.sroa.8.0.i21 = phi i8 [ %i.h, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.loopexit11 ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit27 ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit ], [ 0, %_RNvNtNtNtCs7ZUl82OSlxp_6rustls4msgs7message7inbound19unpad_tls13_payload.exit.thread.loopexit37 ], [ 0, %.lr.ph ]
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.d, ptr %i.i, align 8
   %.sroa.49.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %4, ptr %.sroa.49.0..sroa_idx, align 8
+  store i64 %i.f, ptr %.sroa.49.0..sroa_idx, align 8
   %.sroa.510.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 %.sroa.0.0.i22, ptr %.sroa.510.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 25

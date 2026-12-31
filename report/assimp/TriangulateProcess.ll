@@ -205,22 +205,22 @@ bb.g:                                             ; preds = %.lr.ph.us, %bb.f
 ._crit_edge.us:                                   ; preds = %._crit_edge.us.preheader, %bb.p
   %.260.us = phi ptr [ %.361.us, %bb.p ], [ %.15975.us, %._crit_edge.us.preheader ] ; 3 uses
   %.156.us = phi ptr [ %.257.us, %bb.p ], [ %.05576.us, %._crit_edge.us.preheader ] ; 7 uses
-  %.253.us = phi ptr [ %.354.us, %bb.p ], [ %i.as, %._crit_edge.us.preheader ] ; 10 uses
+  %.253.us = phi ptr [ %.354.us, %bb.p ], [ %i.as, %._crit_edge.us.preheader ] ; 9 uses
   %.149.us = phi ptr [ %.050.us, %bb.p ], [ %.04877.us, %._crit_edge.us.preheader ] ; 5 uses
   %.2.us = phi i32 [ %.3.us, %bb.p ], [ %.2.us.ph, %._crit_edge.us.preheader ] ; 5 uses
   %.043.us = phi i32 [ %.1.us, %bb.p ], [ %.020, %._crit_edge.us.preheader ] ; 6 uses
   %i.at = icmp sgt i32 %.2.us, 0
+  %2 = icmp ne ptr %.253.us, null                 ; 3 uses
   br i1 %i.at, label %.critedge.thread.us, label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge.us
   %i.au = icmp sgt i32 %.043.us, 0
-  %2 = icmp ne ptr %.253.us, null                 ; 2 uses
   %i.av = select i1 %i.au, i1 %2, i1 false
   br i1 %i.av, label %.critedge.us, label %.loopexit.us
 
 .critedge.us:                                     ; preds = %bb.h
   %i.aw = icmp eq i32 %.2.us, 0
-  br i1 %i.aw, label %bb.i, label %.critedge.thread.us
+  br i1 %i.aw, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %.critedge.us
   %i.ax = getelementptr inbounds nuw i8, ptr %.253.us, i64 56
@@ -228,10 +228,9 @@ bb.i:                                             ; preds = %.critedge.us
   %i.az = add nsw i32 %.043.us, -1
   br label %bb.n
 
-.critedge.thread.us:                              ; preds = %.critedge.us, %._crit_edge.us
+.critedge.thread.us:                              ; preds = %._crit_edge.us
   %i.ba = icmp ne i32 %.043.us, 0
-  %3 = icmp ne ptr %.253.us, null
-  %or.cond.us = select i1 %i.ba, i1 %3, i1 false
+  %or.cond.us = select i1 %i.ba, i1 %2, i1 false
   br i1 %or.cond.us, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %.critedge.thread.us
@@ -240,7 +239,7 @@ bb.j:                                             ; preds = %.critedge.thread.us
   %i.bd = add nsw i32 %.2.us, -1
   br label %bb.n
 
-bb.k:                                             ; preds = %.critedge.thread.us
+bb.k:                                             ; preds = %.critedge.thread.us, %.critedge.us
   %i.be = getelementptr inbounds nuw i8, ptr %.156.us, i64 40
   %i.bf = load i32, ptr %i.be, align 8
   %i.bg = getelementptr inbounds nuw i8, ptr %.253.us, i64 40
