@@ -205,7 +205,7 @@ _ZNK8facebook5velox4exec12VectorReaderIiEixEm.exit73: ; preds = %.noexc18, %bb.d
   %.0.i72 = phi i32 [ %i.rj, %bb.db ], [ %i.re, %bb.da ], [ %i.px, %.noexc18 ]
   %i.rk = sext i32 %.0.i72 to i64
   %i.rl = getelementptr inbounds [4 x i8], ptr %i.qw, i64 %i.rk
-  %i.rm = load i32, ptr %i.rl, align 4, !tbaa !1243, !noalias !14850 ; 5 uses
+  %i.rm = load i32, ptr %i.rl, align 4, !tbaa !1243, !noalias !14850 ; 4 uses
   %i.rn = icmp slt i32 %i.rm, 0
   br i1 %i.rn, label %.noexc20, label %bb.de, !prof !1249
 
@@ -299,7 +299,7 @@ bb.dh:                                            ; preds = %_ZN8facebook5velox9
 
 .noexc26:                                         ; preds = %..noexc26_crit_edge, %_ZN8facebook5velox9functions12_GLOBAL__N_118PoissonCDFFunctionINS0_4exec10VectorExecEE4callIiEEvRddT_.exit.i53
   %i.rz = phi double [ %.pre66, %..noexc26_crit_edge ], [ %i.qt, %_ZN8facebook5velox9functions12_GLOBAL__N_118PoissonCDFFunctionINS0_4exec10VectorExecEE4callIiEEvRddT_.exit.i53 ] ; 4 uses
-  %i.sa = uitofp nneg i32 %i.rm to double         ; 2 uses
+  %i.sa = uitofp nneg i32 %i.rm to double         ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !14851
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !14851
   store double %i.rz, ptr %i.a, align 8, !tbaa !1259, !noalias !14851
@@ -334,8 +334,8 @@ bb.dk:                                            ; preds = %bb.dj
   br label %_ZN8facebook5velox6StatusD2Ev.exit100
 
 bb.dl:                                            ; preds = %bb.dj
-  %38 = add nuw i32 %i.rm, 1
-  %39 = uitofp i32 %38 to x86_fp80
+  %38 = fadd double %i.sa, 1.000000e+00
+  %39 = fpext double %38 to x86_fp80
   %i.sg = fpext double %i.rz to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #41, !noalias !14851
   %i.sh = invoke noundef x86_fp80 @_ZN5boost4math6detail20gamma_incomplete_impIeNS0_8policies6policyINS3_13promote_floatILb0EEENS3_14promote_doubleILb0EEENS3_14default_policyES9_S9_S9_S9_S9_S9_S9_S9_S9_S9_EEEET_SB_SB_bbRKT0_PSB_(x86_fp80 noundef %39, x86_fp80 noundef %i.sg, i1 noundef zeroext true, i1 noundef zeroext true, ptr noundef nonnull align 1 dereferenceable(1) %6, ptr noundef null)
@@ -738,7 +738,7 @@ bb.bp:                                            ; preds = %.lr.ph, %_ZZN8faceb
   %i.it = load ptr, ptr %.sroa.425.0..sroa_idx, align 8, !tbaa !2393, !nonnull !1318, !align !1581
   %i.iu = load ptr, ptr %.sroa.526.0..sroa_idx, align 8, !tbaa !2394, !nonnull !1318, !align !1582
   %i.iv = load double, ptr %i.it, align 8, !tbaa !1259, !noalias !15032 ; 5 uses
-  %i.iw = load i32, ptr %i.iu, align 4, !tbaa !1243, !noalias !15033 ; 5 uses
+  %i.iw = load i32, ptr %i.iu, align 4, !tbaa !1243, !noalias !15033 ; 4 uses
   %i.ix = icmp slt i32 %i.iw, 0
   br i1 %i.ix, label %.noexc24, label %bb.bs, !prof !1249
 
@@ -832,7 +832,7 @@ bb.bw:                                            ; preds = %bb.bv
 
 .noexc28:                                         ; preds = %..noexc28_crit_edge, %bb.bv
   %i.jj = phi double [ %.pre67, %..noexc28_crit_edge ], [ %i.iv, %bb.bv ] ; 4 uses
-  %i.jk = uitofp nneg i32 %i.iw to double         ; 2 uses
+  %i.jk = uitofp nneg i32 %i.iw to double         ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !15034
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !15034
   store double %i.jj, ptr %i.s, align 8, !tbaa !1259, !noalias !15034
@@ -867,8 +867,8 @@ bb.bz:                                            ; preds = %bb.by
   br label %_ZN8facebook5velox6StatusD2Ev.exit96
 
 bb.ca:                                            ; preds = %bb.by
-  %112 = add nuw i32 %i.iw, 1
-  %113 = uitofp i32 %112 to x86_fp80
+  %112 = fadd double %i.jk, 1.000000e+00
+  %113 = fpext double %112 to x86_fp80
   %i.jq = fpext double %i.jj to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %82) #41, !noalias !15034
   %i.jr = invoke noundef x86_fp80 @_ZN5boost4math6detail20gamma_incomplete_impIeNS0_8policies6policyINS3_13promote_floatILb0EEENS3_14promote_doubleILb0EEENS3_14default_policyES9_S9_S9_S9_S9_S9_S9_S9_S9_S9_EEEET_SB_SB_bbRKT0_PSB_(x86_fp80 noundef %113, x86_fp80 noundef %i.jq, i1 noundef zeroext true, i1 noundef zeroext true, ptr noundef nonnull align 1 dereferenceable(1) %82, ptr noundef null)
@@ -1271,7 +1271,7 @@ bb.fd:                                            ; preds = %.lr.ph62, %_ZZN8fac
   %i.ty = load ptr, ptr %i.tw, align 8, !tbaa !1948, !noalias !15051
   %i.tz = sext i32 %i.tu to i64                   ; 2 uses
   %i.ua = getelementptr inbounds [4 x i8], ptr %i.ty, i64 %i.tz
-  %i.ub = load i32, ptr %i.ua, align 4, !tbaa !1243, !noalias !15051 ; 5 uses
+  %i.ub = load i32, ptr %i.ua, align 4, !tbaa !1243, !noalias !15051 ; 4 uses
   %i.uc = icmp slt i32 %i.ub, 0
   br i1 %i.uc, label %.noexc19, label %bb.fg, !prof !1249
 
@@ -1365,7 +1365,7 @@ bb.fj:                                            ; preds = %_ZN8facebook5velox9
 
 .noexc25:                                         ; preds = %..noexc25_crit_edge, %_ZN8facebook5velox9functions12_GLOBAL__N_118PoissonCDFFunctionINS0_4exec10VectorExecEE4callIiEEvRddT_.exit.i46
   %i.uo = phi double [ %.pre64, %..noexc25_crit_edge ], [ %i.tx, %_ZN8facebook5velox9functions12_GLOBAL__N_118PoissonCDFFunctionINS0_4exec10VectorExecEE4callIiEEvRddT_.exit.i46 ] ; 4 uses
-  %i.up = uitofp nneg i32 %i.ub to double         ; 2 uses
+  %i.up = uitofp nneg i32 %i.ub to double         ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !15052
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !15052
   store double %i.uo, ptr %i.m, align 8, !tbaa !1259, !noalias !15052
@@ -1400,8 +1400,8 @@ bb.fm:                                            ; preds = %bb.fl
   br label %_ZN8facebook5velox6StatusD2Ev.exit91
 
 bb.fn:                                            ; preds = %bb.fl
-  %114 = add nuw i32 %i.ub, 1
-  %115 = uitofp i32 %114 to x86_fp80
+  %114 = fadd double %i.up, 1.000000e+00
+  %115 = fpext double %114 to x86_fp80
   %i.uv = fpext double %i.uo to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %56) #41, !noalias !15052
   %i.uw = invoke noundef x86_fp80 @_ZN5boost4math6detail20gamma_incomplete_impIeNS0_8policies6policyINS3_13promote_floatILb0EEENS3_14promote_doubleILb0EEENS3_14default_policyES9_S9_S9_S9_S9_S9_S9_S9_S9_S9_EEEET_SB_SB_bbRKT0_PSB_(x86_fp80 noundef %115, x86_fp80 noundef %i.uv, i1 noundef zeroext true, i1 noundef zeroext true, ptr noundef nonnull align 1 dereferenceable(1) %56, ptr noundef null)
@@ -1804,7 +1804,7 @@ bb.is:                                            ; preds = %.lr.ph72, %_ZZN8fac
   %i.afm = sext i32 %i.afi to i64                 ; 2 uses
   %i.afn = getelementptr inbounds [8 x i8], ptr %i.afl, i64 %i.afm
   %i.afo = load double, ptr %i.afn, align 8, !tbaa !1259, !noalias !15068 ; 5 uses
-  %i.afp = load i32, ptr %i.afk, align 4, !tbaa !1243, !noalias !15069 ; 5 uses
+  %i.afp = load i32, ptr %i.afk, align 4, !tbaa !1243, !noalias !15069 ; 4 uses
   %i.afq = icmp slt i32 %i.afp, 0
   br i1 %i.afq, label %.noexc18, label %bb.iv, !prof !1249
 
@@ -1898,7 +1898,7 @@ bb.iy:                                            ; preds = %_ZN8facebook5velox9
 
 .noexc2493:                                       ; preds = %..noexc24_crit_edge, %_ZN8facebook5velox9functions12_GLOBAL__N_118PoissonCDFFunctionINS0_4exec10VectorExecEE4callIiEEvRddT_.exit.i4590
   %i.agc = phi double [ %.pre6491, %..noexc24_crit_edge ], [ %i.afo, %_ZN8facebook5velox9functions12_GLOBAL__N_118PoissonCDFFunctionINS0_4exec10VectorExecEE4callIiEEvRddT_.exit.i4590 ] ; 4 uses
-  %i.agd = uitofp nneg i32 %i.afp to double       ; 2 uses
+  %i.agd = uitofp nneg i32 %i.afp to double       ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !15070
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !15070
   store double %i.agc, ptr %i.g, align 8, !tbaa !1259, !noalias !15070
@@ -1933,8 +1933,8 @@ bb.jb:                                            ; preds = %bb.ja
   br label %_ZN8facebook5velox6StatusD2Ev.exit90
 
 bb.jc:                                            ; preds = %bb.ja
-  %116 = add nuw i32 %i.afp, 1
-  %117 = uitofp i32 %116 to x86_fp80
+  %116 = fadd double %i.agd, 1.000000e+00
+  %117 = fpext double %116 to x86_fp80
   %i.agj = fpext double %i.agc to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #41, !noalias !15070
   %i.agk = invoke noundef x86_fp80 @_ZN5boost4math6detail20gamma_incomplete_impIeNS0_8policies6policyINS3_13promote_floatILb0EEENS3_14promote_doubleILb0EEENS3_14default_policyES9_S9_S9_S9_S9_S9_S9_S9_S9_S9_EEEET_SB_SB_bbRKT0_PSB_(x86_fp80 noundef %117, x86_fp80 noundef %i.agj, i1 noundef zeroext true, i1 noundef zeroext true, ptr noundef nonnull align 1 dereferenceable(1) %28, ptr noundef null)
@@ -2337,7 +2337,7 @@ bb.mf:                                            ; preds = %.lr.ph89, %_ZZN8fac
   %i.aqw = load double, ptr %i.aqv, align 8, !tbaa !1259, !noalias !15086 ; 5 uses
   %i.aqx = load ptr, ptr %i.aqs, align 8, !tbaa !1948, !noalias !15087
   %i.aqy = getelementptr inbounds [4 x i8], ptr %i.aqx, i64 %i.aqu
-  %i.aqz = load i32, ptr %i.aqy, align 4, !tbaa !1243, !noalias !15087 ; 5 uses
+  %i.aqz = load i32, ptr %i.aqy, align 4, !tbaa !1243, !noalias !15087 ; 4 uses
   %i.ara = icmp slt i32 %i.aqz, 0
   br i1 %i.ara, label %.noexc18130, label %bb.mi, !prof !1249
 
@@ -2431,7 +2431,7 @@ bb.ml:                                            ; preds = %_ZNK8facebook5velox
 
 .noexc24144:                                      ; preds = %..noexc24_crit_edge142, %_ZNK8facebook5velox4exec21SimpleFunctionAdapterINS0_4core9UDFHolderINS0_9functions12_GLOBAL__N_118PoissonCDFFunctionINS1_10VectorExecEEES8_dNS0_15ConstantCheckerIJdiEEEJdiEEEE14doApplyNotNullILm1EKNS1_16FlatVectorReaderIiEEJdETnNSt9enable_ifIXneT_L_ZNSC_8num_argsEEEiE4typeELi0EEENS0_6StatusEmRdRbRT0_DpRKT1_.exit.i45
   %i.arm = phi double [ %.pre64141, %..noexc24_crit_edge142 ], [ %i.aqw, %_ZNK8facebook5velox4exec21SimpleFunctionAdapterINS0_4core9UDFHolderINS0_9functions12_GLOBAL__N_118PoissonCDFFunctionINS1_10VectorExecEEES8_dNS0_15ConstantCheckerIJdiEEEJdiEEEE14doApplyNotNullILm1EKNS1_16FlatVectorReaderIiEEJdETnNSt9enable_ifIXneT_L_ZNSC_8num_argsEEEiE4typeELi0EEENS0_6StatusEmRdRbRT0_DpRKT1_.exit.i45 ] ; 4 uses
-  %i.arn = uitofp nneg i32 %i.aqz to double       ; 2 uses
+  %i.arn = uitofp nneg i32 %i.aqz to double       ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !15088
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !15088
   store double %i.arm, ptr %i.a, align 8, !tbaa !1259, !noalias !15088
@@ -2466,8 +2466,8 @@ bb.mo:                                            ; preds = %bb.mn
   br label %_ZN8facebook5velox6StatusD2Ev.exit90152
 
 bb.mp:                                            ; preds = %bb.mn
-  %118 = add nuw i32 %i.aqz, 1
-  %119 = uitofp i32 %118 to x86_fp80
+  %118 = fadd double %i.arn, 1.000000e+00
+  %119 = fpext double %118 to x86_fp80
   %i.art = fpext double %i.arm to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #41, !noalias !15088
   %i.aru = invoke noundef x86_fp80 @_ZN5boost4math6detail20gamma_incomplete_impIeNS0_8policies6policyINS3_13promote_floatILb0EEENS3_14promote_doubleILb0EEENS3_14default_policyES9_S9_S9_S9_S9_S9_S9_S9_S9_S9_EEEET_SB_SB_bbRKT0_PSB_(x86_fp80 noundef %119, x86_fp80 noundef %i.art, i1 noundef zeroext true, i1 noundef zeroext true, ptr noundef nonnull align 1 dereferenceable(1) %2, ptr noundef null)

@@ -205,7 +205,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -229,9 +229,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -355,8 +354,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -759,7 +759,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -783,9 +783,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -909,8 +908,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -1313,7 +1313,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -1337,9 +1337,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -1463,8 +1462,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -1867,7 +1867,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -1891,9 +1891,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -2017,8 +2016,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -2421,7 +2421,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -2445,9 +2445,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -2571,8 +2570,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -2975,7 +2975,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -2999,9 +2999,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -3125,8 +3124,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -3529,7 +3529,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -3553,9 +3553,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -3679,8 +3678,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -4083,7 +4083,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.lz, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.ma = ptrtoint ptr %.3 to i64
   %i.mb = sub i64 %i.ma, %i.b                     ; 2 uses
-  %i.mc = uitofp nneg i64 %i.d to double
+  %i.mc = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.md = uitofp i64 %i.mb to double
   %i.me = fmul nnan double %i.mc, f0x3FEF5C28F5C28F5C
   %i.mf = fcmp ogt double %i.me, %i.md
@@ -4107,9 +4107,8 @@ bb.aw:                                            ; preds = %CreateCommands.exit
   br i1 %i.mn, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.mo = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.mc, 8.000000e+00
+  %i.mo = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.mp = fdiv double %i.mo, 4.300000e+01
   %i.mq = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.mr = fcmp uge double %i.mq, %i.mp
@@ -4233,8 +4232,9 @@ bb.ax:                                            ; preds = %ShouldCompress.exit
   %i.po = lshr exact i64 %i.pn, 3
   %i.pp = getelementptr inbounds nuw i8, ptr %7, i64 %i.po
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pp, ptr nonnull readonly align 1 %.0.i263, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.pq = load i64, ptr %6, align 8, !tbaa !14
-  %i.pr = add i64 %i.pq, %8                       ; 2 uses
+  %i.pr = add i64 %i.pq, %9                       ; 2 uses
   store i64 %i.pr, ptr %6, align 8, !tbaa !14
   %i.ps = lshr i64 %i.pr, 3
   %i.pt = getelementptr inbounds nuw i8, ptr %7, i64 %i.ps
@@ -4637,7 +4637,7 @@ CreateCommands.exit:                              ; preds = %.thread125, %EmitIn
   %.3 = phi ptr [ %i.om, %EmitInsertLen.exit35 ], [ %.0, %.thread125 ]
   %i.on = ptrtoint ptr %.3 to i64
   %i.oo = sub i64 %i.on, %i.b                     ; 2 uses
-  %i.op = uitofp nneg i64 %i.d to double
+  %i.op = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.oq = uitofp i64 %i.oo to double
   %i.or = fmul nnan double %i.op, f0x3FEF5C28F5C28F5C
   %i.os = fcmp ogt double %i.or, %i.oq
@@ -4661,9 +4661,8 @@ bb.az:                                            ; preds = %CreateCommands.exit
   br i1 %i.pa, label %.lr.ph.i, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph.i
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.pb = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.op, 8.000000e+00
+  %i.pb = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.pc = fdiv double %i.pb, 4.300000e+01
   %i.pd = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.pe = fcmp uge double %i.pd, %i.pc
@@ -4787,8 +4786,9 @@ bb.ba:                                            ; preds = %ShouldCompress.exit
   %i.sb = lshr exact i64 %i.sa, 3
   %i.sc = getelementptr inbounds nuw i8, ptr %7, i64 %i.sb
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.sc, ptr nonnull readonly align 1 %.0.i284, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.sd = load i64, ptr %6, align 8, !tbaa !14
-  %i.se = add i64 %i.sd, %8                       ; 2 uses
+  %i.se = add i64 %i.sd, %9                       ; 2 uses
   store i64 %i.se, ptr %6, align 8, !tbaa !14
   %i.sf = lshr i64 %i.se, 3
   %i.sg = getelementptr inbounds nuw i8, ptr %7, i64 %i.sf
@@ -5191,7 +5191,7 @@ CreateCommands.exit:                              ; preds = %.thread124, %EmitIn
   %.3 = phi ptr [ %i.om, %EmitInsertLen.exit35 ], [ %.087, %.thread124 ]
   %i.on = ptrtoint ptr %.3 to i64
   %i.oo = sub i64 %i.on, %i.b                     ; 2 uses
-  %i.op = uitofp nneg i64 %i.d to double
+  %i.op = uitofp nneg i64 %i.d to double          ; 2 uses
   %i.oq = uitofp i64 %i.oo to double
   %i.or = fmul nnan double %i.op, f0x3FEF5C28F5C28F5C
   %i.os = fcmp ogt double %i.or, %i.oq
@@ -5215,9 +5215,8 @@ bb.az:                                            ; preds = %CreateCommands.exit
   br i1 %i.pa, label %.lr.ph, label %ShouldCompress.exit, !llvm.loop !3
 
 ShouldCompress.exit:                              ; preds = %.lr.ph
-  %8 = shl nuw nsw i64 %i.d, 3                    ; 2 uses
-  %9 = uitofp nneg i64 %8 to double
-  %i.pb = fmul nnan double %9, f0x3FEF5C28F5C28F5C
+  %8 = fmul nnan double %i.op, 8.000000e+00
+  %i.pb = fmul nnan double %8, f0x3FEF5C28F5C28F5C
   %i.pc = fdiv double %i.pb, 4.300000e+01
   %i.pd = tail call double @BrotliBitsEntropy(ptr noundef nonnull %0, i64 noundef 256) #9
   %i.pe = fcmp uge double %i.pd, %i.pc
@@ -5341,8 +5340,9 @@ bb.ba:                                            ; preds = %ShouldCompress.exit
   %i.sb = lshr exact i64 %i.sa, 3
   %i.sc = getelementptr inbounds nuw i8, ptr %7, i64 %i.sb
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.sc, ptr nonnull readonly align 1 %.0.i284, i64 %i.d, i1 false)
+  %9 = shl nuw nsw i64 %i.d, 3
   %i.sd = load i64, ptr %6, align 8, !tbaa !14
-  %i.se = add i64 %i.sd, %8                       ; 2 uses
+  %i.se = add i64 %i.sd, %9                       ; 2 uses
   store i64 %i.se, ptr %6, align 8, !tbaa !14
   %i.sf = lshr i64 %i.se, 3
   %i.sg = getelementptr inbounds nuw i8, ptr %7, i64 %i.sf

@@ -205,13 +205,13 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.h = tail call i32 @llvm.umax.i32(i32 %4, i32 3)
   %i.i = tail call i32 @llvm.umin.i32(i32 %i.h, i32 512) ; 2 uses
-  %i.j = uitofp nneg i32 %i.i to float
-  %6 = add nsw i32 %i.i, -1                       ; 2 uses
-  %7 = uitofp nneg i32 %6 to float
-  %i.k = fmul nnan float %7, f0x40C90FDB
+  %i.j = uitofp nneg i32 %i.i to float            ; 2 uses
+  %6 = fadd nnan ninf float %i.j, -1.000000e+00
+  %i.k = fmul nnan float %6, f0x40C90FDB
   %i.l = fdiv float %i.k, %i.j
   %i.m = fadd float %2, -5.000000e-01
-  tail call void @_ZN10ImDrawList9PathArcToERK6ImVec2fffi(ptr noundef nonnull align 8 dereferenceable(224) %0, ptr noundef nonnull align 4 dereferenceable(8) %1, float noundef %i.m, float noundef 0.000000e+00, float noundef %i.l, i32 noundef %6)
+  %7 = add nsw i32 %i.i, -1
+  tail call void @_ZN10ImDrawList9PathArcToERK6ImVec2fffi(ptr noundef nonnull align 8 dereferenceable(224) %0, ptr noundef nonnull align 4 dereferenceable(8) %1, float noundef %i.m, float noundef 0.000000e+00, float noundef %i.l, i32 noundef %7)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 80
   %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !251
   br label %bb.e
@@ -252,12 +252,12 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.g = tail call i32 @llvm.umax.i32(i32 %4, i32 3)
   %i.h = tail call i32 @llvm.umin.i32(i32 %i.g, i32 512) ; 2 uses
-  %i.i = uitofp nneg i32 %i.h to float
-  %5 = add nsw i32 %i.h, -1                       ; 2 uses
-  %6 = uitofp nneg i32 %5 to float
-  %7 = fmul nnan float %6, f0x40C90FDB
-  %8 = fdiv float %7, %i.i
-  tail call void @_ZN10ImDrawList9PathArcToERK6ImVec2fffi(ptr noundef nonnull align 8 dereferenceable(224) %0, ptr noundef nonnull align 4 dereferenceable(8) %1, float noundef %2, float noundef 0.000000e+00, float noundef %8, i32 noundef %5)
+  %i.i = uitofp nneg i32 %i.h to float            ; 2 uses
+  %5 = fadd nnan ninf float %i.i, -1.000000e+00
+  %6 = fmul nnan float %5, f0x40C90FDB
+  %7 = fdiv float %6, %i.i
+  %8 = add nsw i32 %i.h, -1
+  tail call void @_ZN10ImDrawList9PathArcToERK6ImVec2fffi(ptr noundef nonnull align 8 dereferenceable(224) %0, ptr noundef nonnull align 4 dereferenceable(8) %1, float noundef %2, float noundef 0.000000e+00, float noundef %7, i32 noundef %8)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 80
   %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !251
   br label %bb.e
@@ -660,12 +660,12 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.p = tail call i32 @llvm.umax.i32(i32 %i.i, i32 3) ; 2 uses
-  %i.q = uitofp nneg i32 %i.p to float
-  %4 = add nsw i32 %i.p, -1                       ; 2 uses
-  %5 = uitofp nneg i32 %4 to float
-  %6 = fmul nnan float %5, f0x40C90FDB
-  %7 = fdiv float %6, %i.q
-  call void @_ZN10ImDrawList9PathArcToERK6ImVec2fffi(ptr noundef nonnull align 8 dereferenceable(224) %0, ptr noundef nonnull readonly align 4 dereferenceable(8) %3, float noundef %i.e, float noundef 0.000000e+00, float noundef %7, i32 noundef %4)
+  %i.q = uitofp nneg i32 %i.p to float            ; 2 uses
+  %4 = fadd nnan ninf float %i.q, -1.000000e+00
+  %5 = fmul nnan float %4, f0x40C90FDB
+  %6 = fdiv float %5, %i.q
+  %7 = add nsw i32 %i.p, -1
+  call void @_ZN10ImDrawList9PathArcToERK6ImVec2fffi(ptr noundef nonnull align 8 dereferenceable(224) %0, ptr noundef nonnull readonly align 4 dereferenceable(8) %3, float noundef %i.e, float noundef 0.000000e+00, float noundef %6, i32 noundef %7)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 80
   %.pre.i = load i32, ptr %.phi.trans.insert.i, align 8, !tbaa !251
   br label %bb.e

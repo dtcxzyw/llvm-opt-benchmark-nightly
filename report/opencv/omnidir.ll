@@ -204,7 +204,7 @@ bb.dr:                                            ; preds = %bb.dq
 
 bb.ds:                                            ; preds = %.lr.ph, %bb.es
   %.not474 = phi i1 [ %.not470, %.lr.ph ], [ %.not, %bb.es ]
-  %.0102473 = phi i32 [ 0, %.lr.ph ], [ %113, %bb.es ] ; 2 uses
+  %.0102473 = phi i32 [ 0, %.lr.ph ], [ %114, %bb.es ] ; 2 uses
   %.0103472 = phi double [ 1.000000e+00, %.lr.ph ], [ %i.mp, %bb.es ]
   %i.lo = fcmp ugt double %.0103472, %.pre        ; 2 uses
   %or.cond321 = select i1 %i.lm, i1 true, i1 %i.lo
@@ -272,10 +272,9 @@ bb.ed:                                            ; preds = %bb.ec, %bb.dv
   br label %.loopexit.split-lp
 
 bb.ee:                                            ; preds = %bb.ds
-  %i.lw = uitofp nneg i32 %.0102473 to double
-  %113 = add nuw i32 %.0102473, 1                 ; 3 uses
-  %114 = uitofp i32 %113 to double
-  %i.lx = call double @pow(double noundef f0x3FEFAE147AE147AE, double noundef %114) #22
+  %i.lw = uitofp nneg i32 %.0102473 to double     ; 2 uses
+  %113 = fadd double %i.lw, 1.000000e+00
+  %i.lx = call double @pow(double noundef f0x3FEFAE147AE147AE, double noundef %113) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %64) #22
   call void @_ZN2cv3MatC1Ev(ptr noundef nonnull align 8 dereferenceable(208) %64) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %65) #22
@@ -447,7 +446,8 @@ bb.es:                                            ; preds = %bb.er
   call void @llvm.lifetime.end.p0(ptr nonnull %65) #22
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %64) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #22
-  %.not = icmp slt i32 %113, %i.jy                ; 2 uses
+  %114 = add nuw nsw i32 %.0102473, 1             ; 2 uses
+  %.not = icmp slt i32 %114, %i.jy                ; 2 uses
   %or.cond = select i1 %i.jx, i1 true, i1 %.not
   br i1 %or.cond, label %bb.ds, label %._crit_edge, !llvm.loop !530
 
@@ -850,7 +850,7 @@ bb.dg:                                            ; preds = %bb.df
 
 bb.dh:                                            ; preds = %.lr.ph, %bb.ed
   %.not265587 = phi i1 [ %.not265583, %.lr.ph ], [ %.not265, %bb.ed ]
-  %.0124586 = phi i32 [ 0, %.lr.ph ], [ %154, %bb.ed ] ; 2 uses
+  %.0124586 = phi i32 [ 0, %.lr.ph ], [ %155, %bb.ed ] ; 2 uses
   %.0125585 = phi double [ 1.000000e+00, %.lr.ph ], [ %i.oa, %bb.ed ]
   %i.nb = fcmp ugt double %.0125585, %.pre        ; 2 uses
   %or.cond388 = select i1 %i.mz, i1 true, i1 %i.nb
@@ -902,10 +902,9 @@ bb.do:                                            ; preds = %bb.dn, %bb.dk
   br label %.loopexit.split-lp
 
 bb.dp:                                            ; preds = %bb.dh
-  %i.nh = uitofp nneg i32 %.0124586 to double
-  %154 = add nuw i32 %.0124586, 1                 ; 3 uses
-  %155 = uitofp i32 %154 to double
-  %i.ni = call double @pow(double noundef f0x3FEFAE147AE147AE, double noundef %155) #22
+  %i.nh = uitofp nneg i32 %.0124586 to double     ; 2 uses
+  %154 = fadd double %i.nh, 1.000000e+00
+  %i.ni = call double @pow(double noundef f0x3FEFAE147AE147AE, double noundef %154) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %88) #22
   call void @_ZN2cv3MatC1Ev(ptr noundef nonnull align 8 dereferenceable(208) %88) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %89) #22
@@ -1103,7 +1102,8 @@ bb.ed:                                            ; preds = %bb.ec
   call void @llvm.lifetime.end.p0(ptr nonnull %89) #22
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %88) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %88) #22
-  %.not265 = icmp slt i32 %154, %i.la             ; 2 uses
+  %155 = add nuw nsw i32 %.0124586, 1             ; 2 uses
+  %.not265 = icmp slt i32 %155, %i.la             ; 2 uses
   %or.cond = select i1 %i.kz, i1 true, i1 %.not265
   br i1 %or.cond, label %bb.dh, label %._crit_edge, !llvm.loop !889
 

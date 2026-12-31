@@ -202,8 +202,8 @@ bb.ai:                                            ; preds = %_ZN7testing15Assert
   ret void
 
 bb.aj:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit57, %_ZN7testing15AssertionResultD2Ev.exit68
-  %.069 = phi i32 [ 2, %_ZN7testing15AssertionResultD2Ev.exit57 ], [ %13, %_ZN7testing15AssertionResultD2Ev.exit68 ] ; 2 uses
-  %i.bv = uitofp nneg i32 %.069 to double         ; 4 uses
+  %.069 = phi i32 [ 2, %_ZN7testing15AssertionResultD2Ev.exit57 ], [ %14, %_ZN7testing15AssertionResultD2Ev.exit68 ] ; 2 uses
+  %i.bv = uitofp nneg i32 %.069 to double         ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #15
   %i.bw = call double @log(double noundef %i.bv) #15 ; 2 uses
   %i.bx = fdiv double 1.000000e+00, %i.bv         ; 4 uses
@@ -216,9 +216,8 @@ bb.aj:                                            ; preds = %_ZN7testing15Assert
   %i.ce = fneg double %i.bx
   %i.cf = fmul double %i.cd, %i.ce
   %i.cg = call noundef double @llvm.fmuladd.f64(double %i.cf, double %i.bx, double %i.cc)
-  %13 = add nuw nsw i32 %.069, 1                  ; 3 uses
-  %14 = uitofp nneg i32 %13 to double
-  %i.ch = call double @lgamma(double noundef %14) #15
+  %13 = fadd double %i.bv, 1.000000e+00
+  %i.ch = call double @lgamma(double noundef %13) #15
   call void @_ZN7testing8internal20DoubleNearPredFormatEPKcS2_S2_ddd(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %10, ptr noundef nonnull @.str.47, ptr noundef nonnull @.str.48, ptr noundef nonnull @.str.49, double noundef %i.cg, double noundef %i.ch, double noundef 3.000000e-05)
   %i.ci = load i8, ptr %10, align 8, !tbaa !32, !range !33, !noundef !34
   %i.cj = trunc nuw i8 %i.ci to i1
@@ -326,7 +325,8 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit68:          ; preds = %bb.at, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i66
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #15
-  %exitcond.not = icmp eq i32 %13, 50
+  %14 = add nuw nsw i32 %.069, 1                  ; 2 uses
+  %exitcond.not = icmp eq i32 %14, 50
   br i1 %exitcond.not, label %bb.ai, label %bb.aj, !llvm.loop !84
 
 bb.av:                                            ; preds = %_ZN7testing7MessageD2Ev.exit63, %_ZN7testing7MessageD2Ev.exit52, %_ZN7testing7MessageD2Ev.exit39, %_ZN7testing7MessageD2Ev.exit31
