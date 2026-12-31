@@ -204,13 +204,13 @@ Gia_ObjIsMuxId.exit.thread:                       ; preds = %bb.c, %Gia_ObjIsMux
   br i1 %narrow.i.not, label %Gia_ObjIsXor.exit.thread, label %Gia_ObjIsXor.exit
 
 Gia_ObjIsXor.exit:                                ; preds = %Gia_ObjIsMuxId.exit.thread
-  %i.bl = trunc i64 %.val49 to i32                ; 2 uses
+  %i.bl = trunc i64 %.val49 to i32                ; 3 uses
   %i.bm = and i32 %i.bl, 536870911
-  %i.bn = lshr i64 %.val49, 32                    ; 2 uses
+  %i.bn = lshr i64 %.val49, 32                    ; 3 uses
   %i.bo = trunc nuw i64 %i.bn to i32
   %i.bp = and i32 %i.bo, 536870911
   %.not78 = icmp samesign ult i32 %i.bm, %i.bp
-  br i1 %.not78, label %bb.d, label %Gia_ObjIsXor.exit.thread
+  br i1 %.not78, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %Gia_ObjIsXor.exit
   %i.bq = sub nsw i64 0, %i.bj
@@ -238,22 +238,27 @@ bb.d:                                             ; preds = %Gia_ObjIsXor.exit
   %i.ck = getelementptr i8, ptr %i.cg, i64 12
   br label %.sink.split
 
-Gia_ObjIsXor.exit.thread:                         ; preds = %Gia_ObjIsMuxId.exit.thread, %Gia_ObjIsXor.exit
+Gia_ObjIsXor.exit.thread:                         ; preds = %Gia_ObjIsMuxId.exit.thread
   %.not81 = xor i1 %i.bk, true
   %narrow.not = or i1 %.not.i, %i.bk
-  br i1 %narrow.not, label %bb.f, label %bb.e
+  br i1 %narrow.not, label %bb.f, label %..thread_crit_edge
 
-bb.e:                                             ; preds = %Gia_ObjIsXor.exit.thread
+..thread_crit_edge:                               ; preds = %Gia_ObjIsXor.exit.thread
+  %.pre89 = trunc i64 %.val49 to i32
+  %.pre90 = lshr i64 %.val49, 32
+  br label %bb.e
+
+bb.e:                                             ; preds = %..thread_crit_edge, %Gia_ObjIsXor.exit
+  %.pre-phi91 = phi i64 [ %.pre90, %..thread_crit_edge ], [ %i.bn, %Gia_ObjIsXor.exit ]
+  %.pre-phi = phi i32 [ %.pre89, %..thread_crit_edge ], [ %i.bl, %Gia_ObjIsXor.exit ]
   %i.cl = sub nsw i64 0, %i.bj
   %i.cm = getelementptr inbounds [12 x i8], ptr %i.t, i64 %i.cl
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 8
   %i.co = load i32, ptr %i.cn, align 4, !tbaa !41
-  %1 = trunc i64 %.val49 to i32
-  %i.cp = lshr i32 %1, 29
+  %i.cp = lshr i32 %.pre-phi, 29
   %i.cq = and i32 %i.cp, 1
   %i.cr = xor i32 %i.co, %i.cq                    ; 2 uses
-  %2 = lshr i64 %.val49, 32
-  %i.cs = and i64 %2, 536870911
+  %i.cs = and i64 %.pre-phi91, 536870911
   %i.ct = sub nsw i64 0, %i.cs
   %i.cu = getelementptr inbounds [12 x i8], ptr %i.t, i64 %i.ct
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 8

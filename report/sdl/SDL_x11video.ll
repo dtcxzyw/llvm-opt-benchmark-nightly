@@ -202,7 +202,7 @@ bb.a:
   %i.b = alloca i64, align 8                      ; 4 uses
   %i.c = alloca i64, align 8                      ; 7 uses
   %i.d = alloca i64, align 8                      ; 5 uses
-  %i.e = alloca ptr, align 8                      ; 9 uses
+  %i.e = alloca ptr, align 8                      ; 10 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1664 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8              ; 99 uses
   %i.h = tail call i32 @getpid() #5               ; 2 uses
@@ -454,7 +454,7 @@ bb.a:
   %i.gw = getelementptr inbounds nuw i8, ptr %i.g, i64 568
   store i64 %i.gv, ptr %i.gw, align 8
   %.val = load ptr, ptr %i.f, align 8             ; 2 uses
-  %i.gx = load ptr, ptr %.val, align 8            ; 7 uses
+  %i.gx = load ptr, ptr %.val, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #5
@@ -498,7 +498,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not23, label %.thread4, label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.thread
-  %.03 = phi i64 [ %i.hq, %.thread ], [ 0, %bb.c ] ; 4 uses
+  %.03 = phi i64 [ %i.hq, %.thread ], [ 0, %bb.c ] ; 3 uses
   %i.hr = load ptr, ptr @X11_XFree, align 8
   %i.hs = call i32 %i.hr(ptr noundef nonnull %.pr) #5, !inline_history !4 ; 0 uses
   store ptr null, ptr %i.e, align 8
@@ -512,45 +512,52 @@ bb.e:                                             ; preds = %bb.d
   %i.hw = load i64, ptr %i.c, align 8
   %i.hx = icmp ne i64 %i.hw, 0
   %or.cond = select i1 %i.hv, i1 %i.hx, i1 false
-  %.pre.pre = load ptr, ptr %i.e, align 8         ; 3 uses
-  br i1 %or.cond, label %bb.f, label %1
+  %.pre.pre = load ptr, ptr %i.e, align 8         ; 4 uses
+  br i1 %or.cond, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.hy = load i64, ptr %.pre.pre, align 8
   %.not25 = icmp eq i64 %.03, %i.hy
-  br i1 %.not25, label %bb.g, label %1
+  %1 = load ptr, ptr @X11_XFree, align 8
+  %2 = call i32 %1(ptr noundef nonnull %.pre.pre) #5, !inline_history !4 ; 0 uses
+  store ptr null, ptr %i.e, align 8
+  %3 = load ptr, ptr @X11_XSync, align 8
+  %4 = call i32 %3(ptr noundef nonnull %i.gx, i32 noundef 0) #5, !inline_history !4 ; 0 uses
+  %5 = load ptr, ptr @X11_XSetErrorHandler, align 8
+  %6 = load ptr, ptr @handler, align 8
+  %7 = call ptr %5(ptr noundef %6) #5, !inline_history !4 ; 0 uses
+  br i1 %.not25, label %bb.h, label %X11_CheckWindowManager.exit
 
-1:                                                ; preds = %bb.f, %bb.e
-  br label %bb.g
-
-bb.g:                                             ; preds = %1, %bb.f
-  %.2 = phi i64 [ 0, %1 ], [ %.03, %bb.f ]        ; 2 uses
+bb.g:                                             ; preds = %bb.e
   %i.hz = icmp ne ptr %.pre.pre, null
   %or.cond3 = select i1 %i.hv, i1 %i.hz, i1 false
-  br i1 %or.cond3, label %bb.h, label %.thread4
+  br i1 %or.cond3, label %bb.i, label %.thread4
 
-bb.h:                                             ; preds = %bb.g
-  %2 = load ptr, ptr @X11_XFree, align 8
-  %3 = call i32 %2(ptr noundef nonnull %.pre.pre) #5, !inline_history !4 ; 0 uses
-  store ptr null, ptr %i.e, align 8
-  br label %.thread4
+bb.h:                                             ; preds = %bb.f
+  %8 = getelementptr inbounds nuw i8, ptr %.val, i64 184
+  store i8 1, ptr %8, align 8
+  br label %X11_CheckWindowManager.exit
 
-.thread4:                                         ; preds = %bb.a, %bb.c, %bb.g, %bb.h, %bb.d
-  %.3 = phi i64 [ %.2, %bb.h ], [ %.2, %bb.g ], [ 0, %bb.d ], [ 0, %bb.c ], [ 0, %bb.a ]
+.thread4:                                         ; preds = %bb.a, %bb.c, %bb.d, %bb.g
   %i.ia = load ptr, ptr @X11_XSync, align 8
   %i.ib = call i32 %i.ia(ptr noundef nonnull %i.gx, i32 noundef 0) #5, !inline_history !4 ; 0 uses
   %i.ic = load ptr, ptr @X11_XSetErrorHandler, align 8
   %i.id = load ptr, ptr @handler, align 8
   %i.ie = call ptr %i.ic(ptr noundef %i.id) #5, !inline_history !4 ; 0 uses
-  %.not26 = icmp eq i64 %.3, 0
-  br i1 %.not26, label %X11_CheckWindowManager.exit, label %bb.i
-
-bb.i:                                             ; preds = %.thread4
-  %4 = getelementptr inbounds nuw i8, ptr %.val, i64 184
-  store i8 1, ptr %4, align 8
   br label %X11_CheckWindowManager.exit
 
-X11_CheckWindowManager.exit:                      ; preds = %bb.i, %.thread4
+bb.i:                                             ; preds = %bb.g
+  %9 = load ptr, ptr @X11_XFree, align 8
+  %10 = call i32 %9(ptr noundef nonnull %.pre.pre) #5, !inline_history !4 ; 0 uses
+  store ptr null, ptr %i.e, align 8
+  %11 = load ptr, ptr @X11_XSync, align 8
+  %12 = call i32 %11(ptr noundef nonnull %i.gx, i32 noundef 0) #5, !inline_history !4 ; 0 uses
+  %13 = load ptr, ptr @X11_XSetErrorHandler, align 8
+  %14 = load ptr, ptr @handler, align 8
+  %15 = call ptr %13(ptr noundef %14) #5, !inline_history !4 ; 0 uses
+  br label %X11_CheckWindowManager.exit
+
+X11_CheckWindowManager.exit:                      ; preds = %bb.i, %.thread4, %bb.h, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #5

@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.bz = getelementptr inbounds nuw i8, ptr %.0228.lcssa, i64 8
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !216 ; 3 uses
   %.not254422 = icmp eq ptr %i.ca, null
-  br i1 %.not254422, label %.thread303, label %.lr.ph425
+  br i1 %.not254422, label %bb.ab, label %.lr.ph425
 
 .lr.ph425:                                        ; preds = %bb.r
   %.not255 = icmp eq ptr %3, null
@@ -216,7 +216,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.cb = getelementptr inbounds nuw i8, ptr %.0192423.us, i64 8
   %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !216 ; 2 uses
   %.not254.us = icmp eq ptr %i.cc, null
-  br i1 %.not254.us, label %.thread303, label %.lr.ph425.split.us
+  br i1 %.not254.us, label %bb.ab, label %.lr.ph425.split.us
 
 .lr.ph425.split:                                  ; preds = %.lr.ph425, %bb.s
   %.0192423 = phi ptr [ %i.cz, %bb.s ], [ %i.ca, %.lr.ph425 ] ; 3 uses
@@ -409,20 +409,22 @@ _skip_piece_on_tags.exit.thread:                  ; preds = %bb.w, %bb.v, %bb.y,
   %.not257 = icmp eq ptr %.0191, %.0228.lcssa
   br i1 %.not257, label %.thread303, label %bb.t
 
-.thread303:                                       ; preds = %bb.s, %_skip_piece_on_tags.exit.thread, %.lr.ph425.split.us, %bb.r, %.preheader, %bb.z, %bb.aa
-  %.5214 = phi ptr [ %i.ge, %bb.z ], [ %i.aj, %.preheader ], [ %i.ge, %bb.aa ], [ %i.aj, %_skip_piece_on_tags.exit.thread ], [ %i.aj, %bb.r ], [ %i.aj, %.lr.ph425.split.us ], [ %i.aj, %bb.s ] ; 2 uses
-  %.5207 = phi ptr [ %i.gc, %bb.z ], [ null, %.preheader ], [ %i.gc, %bb.aa ], [ null, %_skip_piece_on_tags.exit.thread ], [ null, %bb.r ], [ null, %.lr.ph425.split.us ], [ null, %bb.s ] ; 2 uses
-  %.5201 = phi ptr [ %i.gd, %bb.z ], [ null, %.preheader ], [ %i.gd, %bb.aa ], [ null, %_skip_piece_on_tags.exit.thread ], [ null, %bb.r ], [ null, %.lr.ph425.split.us ], [ null, %bb.s ]
+.thread303:                                       ; preds = %bb.s, %_skip_piece_on_tags.exit.thread, %.preheader, %bb.z, %bb.aa
+  %.5214 = phi ptr [ %i.ge, %bb.z ], [ %i.aj, %.preheader ], [ %i.ge, %bb.aa ], [ %i.aj, %_skip_piece_on_tags.exit.thread ], [ %i.aj, %bb.s ] ; 2 uses
+  %.5207 = phi ptr [ %i.gc, %bb.z ], [ null, %.preheader ], [ %i.gc, %bb.aa ], [ null, %_skip_piece_on_tags.exit.thread ], [ null, %bb.s ] ; 2 uses
+  %.5201 = phi ptr [ %i.gd, %bb.z ], [ null, %.preheader ], [ %i.gd, %bb.aa ], [ null, %_skip_piece_on_tags.exit.thread ], [ null, %bb.s ]
   %.not264.not = icmp eq ptr %.5207, null         ; 2 uses
   %.5201.mux = select i1 %.not264.not, ptr %i.bn, ptr %.5201
   br i1 %.not264.not, label %bb.ab, label %bb.ac
 
-bb.ab:                                            ; preds = %.thread303
+bb.ab:                                            ; preds = %.lr.ph425.split.us, %bb.r, %.thread303
+  %.5214492 = phi ptr [ %.5214, %.thread303 ], [ %i.aj, %bb.r ], [ %i.aj, %.lr.ph425.split.us ]
   %i.gm = getelementptr inbounds nuw i8, ptr %.0228.lcssa, i64 8
   %i.gn = load ptr, ptr %i.gm, align 8, !tbaa !216
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.thread303, %bb.ab
+  %.5214493 = phi ptr [ %.5214, %.thread303 ], [ %.5214492, %bb.ab ] ; 2 uses
   %.6208 = phi ptr [ %.5207, %.thread303 ], [ %i.gn, %bb.ab ] ; 2 uses
   %.6 = phi ptr [ %.5201.mux, %.thread303 ], [ %i.bn, %bb.ab ]
   %.not265432 = icmp eq ptr %.6208, null
@@ -461,7 +463,7 @@ bb.ad:                                            ; preds = %.lr.ph439, %bb.ar
   %.0177436 = phi i32 [ 0, %.lr.ph439 ], [ %.2179, %bb.ar ] ; 5 uses
   %.0182435 = phi ptr [ %.6, %.lr.ph439 ], [ %.2184, %bb.ar ] ; 6 uses
   %.0187434 = phi i32 [ 0, %.lr.ph439 ], [ %.2189, %bb.ar ] ; 7 uses
-  %.6215433 = phi ptr [ %.5214, %.lr.ph439 ], [ %.8, %bb.ar ] ; 5 uses
+  %.6215433 = phi ptr [ %.5214493, %.lr.ph439 ], [ %.8, %bb.ar ] ; 5 uses
   %i.hg = load ptr, ptr %.0176437, align 8, !tbaa !102 ; 26 uses
   %i.hh = getelementptr inbounds nuw i8, ptr %i.hg, i64 32
   %i.hi = load i32, ptr %i.hh, align 16, !tbaa !121
@@ -771,7 +773,7 @@ bb.at:                                            ; preds = %bb.as
   br label %.thread370
 
 .thread370:                                       ; preds = %bb.ac, %bb.at, %.thread351
-  %.10357490 = phi ptr [ %.8, %bb.at ], [ %.8, %.thread351 ], [ %.5214, %bb.ac ] ; 4 uses
+  %.10357490 = phi ptr [ %.8, %bb.at ], [ %.8, %.thread351 ], [ %.5214493, %bb.ac ] ; 4 uses
   %.2218376 = phi ptr [ %i.nt, %bb.at ], [ %i.bn, %.thread351 ], [ %i.bn, %bb.ac ] ; 2 uses
   %i.nv = icmp eq ptr %3, null
   br i1 %i.nv, label %bb.aw, label %bb.au

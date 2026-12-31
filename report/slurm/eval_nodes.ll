@@ -202,12 +202,12 @@ bb.jw:                                            ; preds = %bb.jv, %bb.ju
   br i1 %i.ann, label %.preheader591.us, label %.critedge3.sink.split
 
 .preheader591.us:                                 ; preds = %.preheader591.lr.ph, %bb.mb
-  %.2415770199.us = phi i32 [ %.9422.us, %bb.mb ], [ %.1414892, %.preheader591.lr.ph ] ; 10 uses
-  %.3406771198.us = phi i32 [ %.10.us, %bb.mb ], [ %.2405893, %.preheader591.lr.ph ] ; 9 uses
-  %.2395772197.us = phi i32 [ %.9402.us, %bb.mb ], [ %.1394894, %.preheader591.lr.ph ] ; 4 uses
+  %.2415770199.us = phi i32 [ %.9422571.us, %bb.mb ], [ %.1414892, %.preheader591.lr.ph ] ; 10 uses
+  %.3406771198.us = phi i32 [ %.10573.us, %bb.mb ], [ %.2405893, %.preheader591.lr.ph ] ; 9 uses
+  %.2395772197.us = phi i32 [ %.9402575.us, %bb.mb ], [ %.1394894, %.preheader591.lr.ph ] ; 4 uses
   %.0372773196.us = phi i32 [ %.3375.us, %bb.mb ], [ 0, %.preheader591.lr.ph ]
   %.0364774195.us = phi i64 [ %.3367.us, %bb.mb ], [ 0, %.preheader591.lr.ph ]
-  %.2356775194.us = phi i64 [ %.9363.us, %bb.mb ], [ %.1355895, %.preheader591.lr.ph ] ; 4 uses
+  %.2356775194.us = phi i64 [ %.9363577.us, %bb.mb ], [ %.1355895, %.preheader591.lr.ph ] ; 4 uses
   store i32 0, ptr %i.a, align 4
   %.0.i520.us = sub i32 %.3406771198.us, %i.anl
   %.pre812.us = load ptr, ptr %i.d, align 8       ; 2 uses
@@ -547,13 +547,13 @@ bb.la:                                            ; preds = %.lr.ph703.us
 bb.lb:                                            ; preds = %bb.la
   %i.asa = load i8, ptr %i.abv, align 1, !range !10, !noundef !11
   %i.asb = trunc nuw i8 %i.asa to i1
-  br i1 %i.asb, label %bb.lc, label %.loopexit585.us
+  br i1 %i.asb, label %bb.lc, label %bb.ma
 
 bb.lc:                                            ; preds = %bb.lb
   %i.asc = load ptr, ptr %i.abs, align 8
   %i.asd = load i32, ptr %i.anj, align 8
   %i.ase = call zeroext i1 @gres_sched_test(ptr noundef %i.asc, i32 noundef %i.asd) #8
-  br i1 %i.ase, label %.loopexit585.us, label %._crit_edge822.us
+  br i1 %i.ase, label %bb.ma, label %._crit_edge822.us
 
 ._crit_edge822.us:                                ; preds = %bb.lc
   %.pre823.us = load i32, ptr %i.a, align 4
@@ -746,13 +746,13 @@ bb.lq:                                            ; preds = %.lr.ph746.us
 bb.lr:                                            ; preds = %bb.lq
   %i.aup = load i8, ptr %i.abv, align 1, !range !10, !noundef !11
   %i.auq = trunc nuw i8 %i.aup to i1
-  br i1 %i.auq, label %bb.ls, label %.loopexit585.us
+  br i1 %i.auq, label %bb.ls, label %bb.ma
 
 bb.ls:                                            ; preds = %bb.lr
   %i.aur = load ptr, ptr %i.abs, align 8
   %i.aus = load i32, ptr %i.anj, align 8
   %i.aut = call zeroext i1 @gres_sched_test(ptr noundef %i.aur, i32 noundef %i.aus) #8
-  br i1 %i.aut, label %.loopexit585.us, label %._crit_edge834.us
+  br i1 %i.aut, label %bb.ma, label %._crit_edge834.us
 
 ._crit_edge834.us:                                ; preds = %bb.ls
   %.pre835.us = load i32, ptr %i.a, align 4
@@ -822,23 +822,31 @@ bb.lz:                                            ; preds = %bb.ly, %bb.lx, %bb.
   %.not494.not.us = icmp slt i32 %i.avu, %i.atj
   br i1 %.not494.not.us, label %.lr.ph746.us, label %.loopexit585.us, !llvm.loop !41
 
-.loopexit585.us:                                  ; preds = %.lr.ph703.us, %bb.lb, %bb.lc, %bb.lh, %.lr.ph746.us, %bb.lr, %bb.ls, %bb.lz, %.loopexit587.us, %._crit_edge667.us
-  %.9422.us = phi i32 [ %.3416.lcssa.us, %._crit_edge667.us ], [ %.2415770199.us, %.loopexit587.us ], [ %.8421.us, %bb.lz ], [ %.7420740.us, %bb.ls ], [ %.7420740.us, %bb.lr ], [ %.7420740.us, %.lr.ph746.us ], [ %.6419.us, %bb.lh ], [ %.5418697.us, %bb.lc ], [ %.5418697.us, %bb.lb ], [ %.5418697.us, %.lr.ph703.us ] ; 3 uses
-  %.10.us = phi i32 [ %.4407.lcssa.us, %._crit_edge667.us ], [ %.3406771198.us, %.loopexit587.us ], [ %.9412.us, %bb.lz ], [ %.8411741.us, %bb.ls ], [ %.8411741.us, %bb.lr ], [ %.8411741.us, %.lr.ph746.us ], [ %.7410.us, %bb.lh ], [ %.6409698.us, %bb.lc ], [ %.6409698.us, %bb.lb ], [ %.6409698.us, %.lr.ph703.us ] ; 3 uses
-  %.9402.us = phi i32 [ %.3396.lcssa.us, %._crit_edge667.us ], [ %.2395772197.us, %.loopexit587.us ], [ %.8401.us, %bb.lz ], [ %.7400742.us, %bb.ls ], [ %.7400742.us, %bb.lr ], [ %.7400742.us, %.lr.ph746.us ], [ %.6399.us, %bb.lh ], [ %.5398699.us, %bb.lc ], [ %.5398699.us, %bb.lb ], [ %.5398699.us, %.lr.ph703.us ]
-  %.9363.us = phi i64 [ %.3357.lcssa.us, %._crit_edge667.us ], [ %.2356775194.us, %.loopexit587.us ], [ %.8362.us, %bb.lz ], [ %.7361743.us, %bb.ls ], [ %.7361743.us, %bb.lr ], [ %.7361743.us, %.lr.ph746.us ], [ %.6360.us, %bb.lh ], [ %.5359700.us, %bb.lc ], [ %.5359700.us, %bb.lb ], [ %.5359700.us, %.lr.ph703.us ]
+.loopexit585.us:                                  ; preds = %.lr.ph703.us, %bb.lh, %.lr.ph746.us, %bb.lz, %.loopexit587.us, %._crit_edge667.us
+  %.9422.us = phi i32 [ %.3416.lcssa.us, %._crit_edge667.us ], [ %.2415770199.us, %.loopexit587.us ], [ %.8421.us, %bb.lz ], [ %.7420740.us, %.lr.ph746.us ], [ %.6419.us, %bb.lh ], [ %.5418697.us, %.lr.ph703.us ] ; 3 uses
+  %.10.us = phi i32 [ %.4407.lcssa.us, %._crit_edge667.us ], [ %.3406771198.us, %.loopexit587.us ], [ %.9412.us, %bb.lz ], [ %.8411741.us, %.lr.ph746.us ], [ %.7410.us, %bb.lh ], [ %.6409698.us, %.lr.ph703.us ] ; 3 uses
+  %.9402.us = phi i32 [ %.3396.lcssa.us, %._crit_edge667.us ], [ %.2395772197.us, %.loopexit587.us ], [ %.8401.us, %bb.lz ], [ %.7400742.us, %.lr.ph746.us ], [ %.6399.us, %bb.lh ], [ %.5398699.us, %.lr.ph703.us ] ; 2 uses
+  %.9363.us = phi i64 [ %.3357.lcssa.us, %._crit_edge667.us ], [ %.2356775194.us, %.loopexit587.us ], [ %.8362.us, %bb.lz ], [ %.7361743.us, %.lr.ph746.us ], [ %.6360.us, %bb.lh ], [ %.5359700.us, %.lr.ph703.us ] ; 2 uses
   %i.avw = icmp slt i32 %.10.us, 1
   %i.avx = icmp slt i32 %.9422.us, 1
   %or.cond19.us = select i1 %i.avw, i1 %i.avx, i1 false
   br i1 %or.cond19.us, label %bb.ma, label %bb.mb
 
-bb.ma:                                            ; preds = %.loopexit585.us
+bb.ma:                                            ; preds = %bb.lb, %bb.lc, %bb.lr, %bb.ls, %.loopexit585.us
+  %.9363578.us = phi i64 [ %.9363.us, %.loopexit585.us ], [ %.7361743.us, %bb.lr ], [ %.7361743.us, %bb.ls ], [ %.5359700.us, %bb.lc ], [ %.5359700.us, %bb.lb ]
+  %.9402576.us = phi i32 [ %.9402.us, %.loopexit585.us ], [ %.7400742.us, %bb.lr ], [ %.7400742.us, %bb.ls ], [ %.5398699.us, %bb.lc ], [ %.5398699.us, %bb.lb ]
+  %.10574.us = phi i32 [ %.10.us, %.loopexit585.us ], [ %.8411741.us, %bb.lr ], [ %.8411741.us, %bb.ls ], [ %.6409698.us, %bb.lc ], [ %.6409698.us, %bb.lb ]
+  %.9422572.us = phi i32 [ %.9422.us, %.loopexit585.us ], [ %.7420740.us, %bb.lr ], [ %.7420740.us, %bb.ls ], [ %.5418697.us, %bb.lc ], [ %.5418697.us, %bb.lb ]
   %i.avy = load ptr, ptr %i.abs, align 8
   %i.avz = load i32, ptr %i.anj, align 8
   %i.awa = call zeroext i1 @gres_sched_test(ptr noundef %i.avy, i32 noundef %i.avz) #8
   br i1 %i.awa, label %.thread524, label %bb.mb
 
 bb.mb:                                            ; preds = %bb.ma, %.loopexit585.us
+  %.9363577.us = phi i64 [ %.9363578.us, %bb.ma ], [ %.9363.us, %.loopexit585.us ]
+  %.9402575.us = phi i32 [ %.9402576.us, %bb.ma ], [ %.9402.us, %.loopexit585.us ]
+  %.10573.us = phi i32 [ %.10574.us, %bb.ma ], [ %.10.us, %.loopexit585.us ] ; 2 uses
+  %.9422571.us = phi i32 [ %.9422572.us, %bb.ma ], [ %.9422.us, %.loopexit585.us ] ; 2 uses
   %i.awb = load ptr, ptr %i.b, align 8
   %i.awc = sext i32 %.3375.us to i64              ; 2 uses
   %i.awd = getelementptr inbounds [4 x i8], ptr %i.awb, i64 %i.awc
@@ -855,8 +863,8 @@ bb.mb:                                            ; preds = %bb.ma, %.loopexit58
   br label %.critedge3
 
 .critedge3:                                       ; preds = %bb.kq, %._crit_edge654.us, %bb.mb, %.lr.ph448, %.critedge3.sink.split, %.lr.ph778, %.loopexit593
-  %.2415605 = phi i32 [ %.2415770199.us, %.lr.ph448 ], [ %.1414892, %.loopexit593 ], [ %.1414892, %.critedge3.sink.split ], [ %.1414892, %.lr.ph778 ], [ %.9422.us, %bb.mb ], [ %.2415770199.us, %bb.kq ], [ %.2415770199.us, %._crit_edge654.us ]
-  %.3406602 = phi i32 [ %.3406771198.us, %.lr.ph448 ], [ %.2405893, %.loopexit593 ], [ %.2405893, %.critedge3.sink.split ], [ %.2405893, %.lr.ph778 ], [ %.10.us, %bb.mb ], [ %.3406771198.us, %bb.kq ], [ %.3406771198.us, %._crit_edge654.us ]
+  %.2415605 = phi i32 [ %.2415770199.us, %.lr.ph448 ], [ %.1414892, %.loopexit593 ], [ %.1414892, %.critedge3.sink.split ], [ %.1414892, %.lr.ph778 ], [ %.9422571.us, %bb.mb ], [ %.2415770199.us, %bb.kq ], [ %.2415770199.us, %._crit_edge654.us ]
+  %.3406602 = phi i32 [ %.3406771198.us, %.lr.ph448 ], [ %.2405893, %.loopexit593 ], [ %.2405893, %.critedge3.sink.split ], [ %.2405893, %.lr.ph778 ], [ %.10573.us, %bb.mb ], [ %.3406771198.us, %bb.kq ], [ %.3406771198.us, %._crit_edge654.us ]
   %i.awh = icmp slt i32 %.2415605, 1
   br i1 %i.awh, label %bb.mc, label %.thread524.thread581
 

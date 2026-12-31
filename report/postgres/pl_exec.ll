@@ -202,9 +202,9 @@ bb.n:                                             ; preds = %bb.m
 expanded_record_get_tupdesc.exit:                 ; preds = %bb.m, %bb.n
   %.0.i75 = phi ptr [ %i.an, %bb.n ], [ %i.am, %bb.m ] ; 2 uses
   %i.ao = load i32, ptr %.0.i75, align 8          ; 4 uses
-  %i.ap = load i32, ptr %3, align 8
+  %i.ap = load i32, ptr %3, align 8               ; 2 uses
   %.not.i76 = icmp eq i32 %i.ao, %i.ap
-  br i1 %.not.i76, label %.preheader.i, label %compatible_tupdescs.exit.thread
+  br i1 %.not.i76, label %.preheader.i, label %bb.y
 
 .preheader.i:                                     ; preds = %expanded_record_get_tupdesc.exit
   %i.aq = sext i32 %i.ao to i64
@@ -313,15 +313,20 @@ assign_record_var.exit78:                         ; preds = %bb.w, %bb.x
   store ptr %.0.i, ptr %i.cc, align 8
   br label %.critedge
 
-compatible_tupdescs.exit.thread:                  ; preds = %.lr.ph.i, %bb.s, %bb.t, %bb.r, %bb.p, %expanded_record_get_tupdesc.exit, %bb.a
-  %.2 = phi ptr [ null, %bb.a ], [ %.0.i, %expanded_record_get_tupdesc.exit ], [ %.0.i, %bb.p ], [ %.0.i, %bb.r ], [ %.0.i, %bb.t ], [ %.0.i, %bb.s ], [ %.0.i, %.lr.ph.i ] ; 2 uses
+compatible_tupdescs.exit.thread:                  ; preds = %.lr.ph.i, %bb.s, %bb.t, %bb.r, %bb.p, %bb.a
+  %.2 = phi ptr [ null, %bb.a ], [ %.0.i, %bb.p ], [ %.0.i, %bb.r ], [ %.0.i, %bb.t ], [ %.0.i, %bb.s ], [ %.0.i, %.lr.ph.i ] ; 2 uses
   %i.cg = icmp ne ptr %3, null
   %i.ch = icmp ne ptr %2, null
   %or.cond3 = and i1 %i.ch, %i.cg
-  br i1 %or.cond3, label %bb.y, label %bb.ab
+  br i1 %or.cond3, label %thread-pre-split, label %bb.ab
 
-bb.y:                                             ; preds = %compatible_tupdescs.exit.thread
-  %4 = load i32, ptr %3, align 8                  ; 2 uses
+thread-pre-split:                                 ; preds = %compatible_tupdescs.exit.thread
+  %.pr = load i32, ptr %3, align 8
+  br label %bb.y
+
+bb.y:                                             ; preds = %expanded_record_get_tupdesc.exit, %thread-pre-split
+  %4 = phi i32 [ %.pr, %thread-pre-split ], [ %i.ap, %expanded_record_get_tupdesc.exit ] ; 2 uses
+  %.284 = phi ptr [ %.2, %thread-pre-split ], [ %.0.i, %expanded_record_get_tupdesc.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
   %i.ci = icmp ult i32 %4, 65
@@ -343,7 +348,7 @@ bb.aa:                                            ; preds = %bb.y, %bb.z
   %.058 = phi ptr [ %i.cp, %bb.z ], [ %i.a, %bb.y ] ; 2 uses
   %.057 = phi ptr [ %i.cr, %bb.z ], [ %i.b, %bb.y ] ; 2 uses
   call void @heap_deform_tuple(ptr noundef nonnull %2, ptr noundef nonnull %3, ptr noundef %.058, ptr noundef %.057) #10
-  call fastcc void @exec_move_row_from_fields(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %.2, ptr noundef %.058, ptr noundef %.057, ptr noundef nonnull %3)
+  call fastcc void @exec_move_row_from_fields(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %.284, ptr noundef %.058, ptr noundef %.057, ptr noundef nonnull %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
   br label %.critedge

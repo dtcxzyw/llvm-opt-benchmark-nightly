@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.u
   %i.do = getelementptr inbounds nuw i8, ptr %i.dg, i64 48 ; 2 uses
   %i.dp = load i32, ptr %i.do, align 8
   %.not.i149 = icmp eq i32 %i.dp, 0
-  br i1 %.not.i149, label %stbi__get8.exit154, label %bb.x
+  br i1 %.not.i149, label %.preheader190.preheader, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dg, i64 16
@@ -250,17 +250,22 @@ stbi__refill_buffer.exit.i151:                    ; preds = %bb.z, %bb.y
   store ptr %i.en, ptr %i.dh, align 8
   br label %stbi__get8.exit154
 
-stbi__get8.exit154:                               ; preds = %bb.v, %bb.w, %stbi__refill_buffer.exit.i151
-  %.0.i153 = phi i8 [ %i.dn, %bb.v ], [ %i.em, %stbi__refill_buffer.exit.i151 ], [ 0, %bb.w ] ; 3 uses
-  %i.eo = and i8 %.0.i153, 15                     ; 3 uses
+stbi__get8.exit154:                               ; preds = %bb.v, %stbi__refill_buffer.exit.i151
+  %.0.i153 = phi i8 [ %i.dn, %bb.v ], [ %i.em, %stbi__refill_buffer.exit.i151 ] ; 3 uses
+  %i.eo = and i8 %.0.i153, 15                     ; 2 uses
   %i.ep = icmp ugt i8 %.0.i153, 31
   %i.eq = icmp samesign ugt i8 %i.eo, 3
   %or.cond4 = select i1 %i.ep, i1 true, i1 %i.eq
-  br i1 %or.cond4, label %.critedge141.sink.split, label %.preheader190
+  br i1 %or.cond4, label %.critedge141.sink.split, label %.preheader190.preheader
 
-.preheader190:                                    ; preds = %stbi__get8.exit154, %stbi__get8.exit160
-  %indvars.iv217 = phi i64 [ %indvars.iv.next218, %stbi__get8.exit160 ], [ 0, %stbi__get8.exit154 ] ; 2 uses
-  %.0112197 = phi i32 [ %i.gb, %stbi__get8.exit160 ], [ 0, %stbi__get8.exit154 ]
+.preheader190.preheader:                          ; preds = %bb.w, %stbi__get8.exit154
+  %2 = phi i8 [ %i.eo, %stbi__get8.exit154 ], [ 0, %bb.w ] ; 2 uses
+  %.0.i153306 = phi i8 [ %.0.i153, %stbi__get8.exit154 ], [ 0, %bb.w ]
+  br label %.preheader190
+
+.preheader190:                                    ; preds = %.preheader190.preheader, %stbi__get8.exit160
+  %indvars.iv217 = phi i64 [ 0, %.preheader190.preheader ], [ %indvars.iv.next218, %stbi__get8.exit160 ] ; 2 uses
+  %.0112197 = phi i32 [ 0, %.preheader190.preheader ], [ %i.gb, %stbi__get8.exit160 ]
   %i.er = load ptr, ptr %0, align 8               ; 11 uses
   %i.es = getelementptr inbounds nuw i8, ptr %i.er, i64 192 ; 4 uses
   %i.et = load ptr, ptr %i.es, align 8            ; 3 uses
@@ -340,8 +345,8 @@ bb.af:                                            ; preds = %stbi__get8.exit160
 
 bb.ag:                                            ; preds = %bb.af
   %i.gd = add nsw i32 %.2199, -17
-  %i.ge = icmp ult i8 %.0.i153, 16                ; 2 uses
-  %i.gf = zext nneg i8 %i.eo to i64               ; 3 uses
+  %i.ge = icmp ult i8 %.0.i153306, 16             ; 2 uses
+  %i.gf = zext nneg i8 %2 to i64                  ; 3 uses
   br i1 %i.ge, label %bb.ah, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ag
@@ -445,7 +450,7 @@ stbi__get8.exit166:                               ; preds = %bb.ak, %bb.al, %stb
   br i1 %i.ge, label %stbi__build_fast_ac.exit, label %bb.ap
 
 bb.ap:                                            ; preds = %._crit_edge
-  %i.hw = zext nneg i8 %i.eo to i64               ; 2 uses
+  %i.hw = zext nneg i8 %2 to i64                  ; 2 uses
   %i.hx = getelementptr inbounds nuw [1024 x i8], ptr %i.df, i64 %i.hw
   %i.hy = getelementptr inbounds nuw [1680 x i8], ptr %i.dd, i64 %i.hw ; 3 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 1024

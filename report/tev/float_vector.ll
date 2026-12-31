@@ -182,7 +182,7 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.h
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !29
-  %i.r = tail call ptr %i.q(i64 noundef %i.g) #3, !inline_history !35 ; 2 uses
+  %i.r = tail call ptr %i.q(i64 noundef %i.g) #3, !inline_history !35 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   store ptr %i.r, ptr %i.s, align 8, !tbaa !31
   %i.t = icmp eq ptr %i.r, null
@@ -199,10 +199,14 @@ exr_attr_float_vector_init.exit:                  ; preds = %bb.i
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !32
   %i.x = tail call i32 %i.w(ptr noundef nonnull %0, i32 noundef 1) #3, !inline_history !35 ; 2 uses
   %i.y = icmp eq i32 %i.x, 0
-  br i1 %i.y, label %bb.j, label %exr_attr_float_vector_init.exit.thread
+  br i1 %i.y, label %exr_attr_float_vector_init.exit._crit_edge, label %exr_attr_float_vector_init.exit.thread
 
-bb.j:                                             ; preds = %exr_attr_float_vector_init.exit.thread33, %exr_attr_float_vector_init.exit
-  %4 = load ptr, ptr %i.s, align 8, !tbaa !31
+exr_attr_float_vector_init.exit._crit_edge:       ; preds = %exr_attr_float_vector_init.exit
+  %.pre = load ptr, ptr %i.s, align 8, !tbaa !31
+  br label %bb.j
+
+bb.j:                                             ; preds = %exr_attr_float_vector_init.exit._crit_edge, %exr_attr_float_vector_init.exit.thread33
+  %4 = phi ptr [ %.pre, %exr_attr_float_vector_init.exit._crit_edge ], [ %i.r, %exr_attr_float_vector_init.exit.thread33 ]
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %4, ptr nonnull align 4 %2, i64 %i.g, i1 false)
   br label %exr_attr_float_vector_init.exit.thread
 

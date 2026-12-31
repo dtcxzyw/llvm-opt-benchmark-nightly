@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.i, %bb.j, %bb.h
   %.044 = phi double [ %.val78, %bb.h ], [ -1.000000e+00, %bb.j ], [ %i.t, %bb.i ] ; 4 uses
   %.not65 = icmp eq i64 %i.i, 0
-  br i1 %.not65, label %bb.v, label %bb.l
+  br i1 %.not65, label %bb.w, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.w = getelementptr i8, ptr %i.h, i64 16
@@ -263,15 +263,17 @@ bb.u:                                             ; preds = %bb.t
   %.not71 = icmp eq ptr %i.aj, null
   br i1 %.not71, label %.thread102, label %bb.ab
 
-bb.v:                                             ; preds = %bb.s, %bb.t, %bb.q, %bb.k
-  %.2 = phi double [ %.1, %bb.s ], [ 1.000000e-09, %bb.k ], [ %.1, %bb.t ], [ %.043, %bb.q ] ; 3 uses
-  %.0 = phi double [ %.val76, %bb.s ], [ 0.000000e+00, %bb.k ], [ %i.ah, %bb.t ], [ 0.000000e+00, %bb.q ] ; 2 uses
+bb.v:                                             ; preds = %bb.s, %bb.t, %bb.q
+  %.2 = phi double [ %.1, %bb.s ], [ %.043, %bb.q ], [ %.1, %bb.t ] ; 2 uses
+  %.0 = phi double [ %.val76, %bb.s ], [ 0.000000e+00, %bb.q ], [ %i.ah, %bb.t ] ; 2 uses
   %i.ak = fcmp olt double %.2, 0.000000e+00
   %i.al = fcmp olt double %.0, 0.000000e+00
   %or.cond = or i1 %i.ak, %i.al
   br i1 %or.cond, label %.thread102, label %bb.w
 
-bb.w:                                             ; preds = %bb.v
+bb.w:                                             ; preds = %bb.k, %bb.v
+  %.091 = phi double [ %.0, %bb.v ], [ 0.000000e+00, %bb.k ]
+  %.290 = phi double [ %.2, %bb.v ], [ 1.000000e-09, %bb.k ] ; 2 uses
   %i.am = fcmp oeq double %.045, %.044
   br i1 %i.am, label %math_isclose_impl.exit.thread, label %bb.x
 
@@ -286,19 +288,19 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.x
   %i.ar = fsub double %.044, %.045
   %i.as = call double @llvm.fabs.f64(double %i.ar) ; 3 uses
-  %i.at = fmul double %.044, %.2
+  %i.at = fmul double %.044, %.290
   %i.au = call double @llvm.fabs.f64(double %i.at)
   %i.av = fcmp ugt double %i.as, %i.au
   br i1 %i.av, label %bb.z, label %math_isclose_impl.exit.thread
 
 bb.z:                                             ; preds = %bb.y
-  %i.aw = fmul double %.045, %.2
+  %i.aw = fmul double %.045, %.290
   %i.ax = call double @llvm.fabs.f64(double %i.aw)
   %i.ay = fcmp ugt double %i.as, %i.ax
   br i1 %i.ay, label %bb.aa, label %math_isclose_impl.exit.thread
 
 bb.aa:                                            ; preds = %bb.z
-  %i.az = fcmp ole double %i.as, %.0
+  %i.az = fcmp ole double %i.as, %.091
   %i.ba = zext i1 %i.az to i64
   br label %math_isclose_impl.exit.thread
 

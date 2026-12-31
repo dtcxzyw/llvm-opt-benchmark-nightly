@@ -204,14 +204,14 @@ bb.a:
   %i.h = alloca ptr, align 8                      ; 4 uses
   %i.i = alloca i32, align 4                      ; 6 uses
   %4 = alloca %struct.timeval, align 8            ; 7 uses
-  %i.j = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %1) #21 ; 11 uses
+  %i.j = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %1) #21 ; 12 uses
   %i.k = add i64 %i.j, -5
   %i.l = icmp ult i64 %i.k, 2
   br i1 %i.l, label %str_matches_option.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.m = icmp ugt i64 %i.j, 6
-  br i1 %i.m, label %str_matches_option.exit, label %str_matches_option.exit135.thread
+  br i1 %i.m, label %str_matches_option.exit, label %str_matches_option.exit156.thread
 
 str_matches_option.exit:                          ; preds = %bb.a, %bb.b
   %.sink20.i = phi i64 [ %i.j, %bb.a ], [ 6, %bb.b ]
@@ -274,7 +274,7 @@ str_matches_option.exit.thread:                   ; preds = %str_matches_option.
 
 bb.h:                                             ; preds = %str_matches_option.exit.thread
   %i.ae = icmp ugt i64 %i.j, 8
-  br i1 %i.ae, label %str_matches_option.exit135, label %str_matches_option.exit135.thread
+  br i1 %i.ae, label %str_matches_option.exit135, label %str_matches_option.exit156.thread
 
 str_matches_option.exit135:                       ; preds = %str_matches_option.exit.thread, %bb.h
   %.sink20.i133 = phi i64 [ %i.j, %str_matches_option.exit.thread ], [ 8, %bb.h ]
@@ -323,8 +323,8 @@ bb.k:                                             ; preds = %bb.j
   store i64 %i.aq, ptr %.sroa.4167.0..sroa_idx, align 8
   br label %.thread173
 
-str_matches_option.exit135.thread:                ; preds = %bb.b, %bb.h, %str_matches_option.exit135
-  %i.av = and i64 %i.j, -2                        ; 2 uses
+str_matches_option.exit135.thread:                ; preds = %str_matches_option.exit135
+  %i.av = and i64 %i.j, -2
   %i.aw = icmp eq i64 %i.av, 22
   br i1 %i.aw, label %str_matches_option.exit144, label %bb.l
 
@@ -336,7 +336,7 @@ str_matches_option.exit144:                       ; preds = %str_matches_option.
   %.sink20.i142 = phi i64 [ %i.j, %str_matches_option.exit135.thread ], [ 23, %bb.l ]
   %i.ay = tail call i32 @strncmp(ptr noundef nonnull readonly %1, ptr noundef nonnull @.str.59, i64 noundef %.sink20.i142) #21
   %.not.i143.not = icmp eq i32 %i.ay, 0
-  br i1 %.not.i143.not, label %bb.m, label %str_matches_option.exit144.thread
+  br i1 %.not.i143.not, label %bb.m, label %str_matches_option.exit156
 
 bb.m:                                             ; preds = %str_matches_option.exit144
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #19
@@ -379,16 +379,17 @@ bb.o:                                             ; preds = %bb.n
   store i64 %i.bj, ptr %.sroa.4.0..sroa_idx, align 8
   br label %.thread173
 
-str_matches_option.exit144.thread:                ; preds = %bb.l, %str_matches_option.exit144
-  %i.bo = icmp eq i64 %i.av, 12
+str_matches_option.exit144.thread:                ; preds = %bb.l
+  %5 = and i64 %i.j, 30
+  %i.bo = icmp eq i64 %5, 12
   br i1 %i.bo, label %str_matches_option.exit156, label %bb.p
 
 bb.p:                                             ; preds = %str_matches_option.exit144.thread
-  %i.bp = icmp ugt i64 %i.j, 13
+  %i.bp = icmp samesign ugt i64 %i.j, 13
   br i1 %i.bp, label %str_matches_option.exit156, label %str_matches_option.exit156.thread
 
-str_matches_option.exit156:                       ; preds = %str_matches_option.exit144.thread, %bb.p
-  %.sink20.i154 = phi i64 [ %i.j, %str_matches_option.exit144.thread ], [ 13, %bb.p ]
+str_matches_option.exit156:                       ; preds = %str_matches_option.exit144.thread, %str_matches_option.exit144, %bb.p
+  %.sink20.i154 = phi i64 [ %i.j, %str_matches_option.exit144.thread ], [ 13, %bb.p ], [ 13, %str_matches_option.exit144 ]
   %i.bq = tail call i32 @strncmp(ptr noundef nonnull readonly %1, ptr noundef nonnull @.str.61, i64 noundef %.sink20.i154) #21
   %.not.i155.not = icmp eq i32 %i.bq, 0
   br i1 %.not.i155.not, label %bb.q, label %str_matches_option.exit156.thread
@@ -418,7 +419,7 @@ strtoint_clipped.exit:                            ; preds = %bb.r
   store i32 %.0.i157.ph, ptr %i.bz, align 8
   br label %.thread173
 
-str_matches_option.exit156.thread:                ; preds = %bb.p, %str_matches_option.exit156
+str_matches_option.exit156.thread:                ; preds = %bb.b, %bb.h, %bb.p, %str_matches_option.exit156
   %i.ca = tail call fastcc i32 @str_matches_option(ptr noundef nonnull %1, ptr noundef nonnull @.str.63)
   %.not107 = icmp eq i32 %i.ca, 0
   br i1 %.not107, label %bb.v, label %bb.s

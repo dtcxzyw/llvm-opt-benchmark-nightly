@@ -205,7 +205,7 @@ bb.ah:                                            ; preds = %.sink.split, %bb.ag
   %i.ce = load ptr, ptr %.sroa.0124.0155, align 8, !tbaa !171 ; 17 uses
   %i.cf = tail call noundef i64 @_ZNK12lldb_private11ConstString9GetLengthEv(ptr noundef nonnull align 8 dereferenceable(8) %.sroa.0124.0155) #22
   %.not.i.i.i = icmp eq i64 %i.cf, 2
-  br i1 %.not.i.i.i, label %bb.ai, label %_ZL13GetGenericNumN4llvm9StringRefE.exit.thread
+  br i1 %.not.i.i.i, label %bb.ai, label %2
 
 bb.ai:                                            ; preds = %bb.ah
   %i.cg = load i16, ptr %i.ce, align 1
@@ -324,11 +324,13 @@ _ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit101: ; preds = %.thread
   %i.ed = icmp ne i16 %i.ec, 14177
   %i.ee = zext i1 %i.ed to i32
   %.not.i116 = icmp eq i32 %i.ee, 0
-  %spec.select = select i1 %.not.i116, i32 12, i32 -1
+  br i1 %.not.i116, label %_ZL13GetGenericNumN4llvm9StringRefE.exit.thread, label %2
+
+2:                                                ; preds = %bb.ah, %.thread251
   br label %_ZL13GetGenericNumN4llvm9StringRefE.exit.thread
 
-_ZL13GetGenericNumN4llvm9StringRefE.exit.thread:  ; preds = %.thread251, %_ZN4llvmneENS_9StringRefES0_.exit.i.1, %_ZN4llvmneENS_9StringRefES0_.exit.i, %bb.ai, %_ZN4llvmneENS_9StringRefES0_.exit.i24.1, %_ZN4llvmneENS_9StringRefES0_.exit.i24, %_ZN4llvmneENS_9StringRefES0_.exit.i41.1, %_ZN4llvmneENS_9StringRefES0_.exit.i41, %_ZN4llvmneENS_9StringRefES0_.exit.1, %_ZN4llvmneENS_9StringRefES0_.exit, %.thread225, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit83, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit101, %.thread238, %bb.aj, %_ZN4llvm12StringSwitchIjjE5CasesESt16initializer_listINS_13StringLiteralEEj.exit47, %.thread, %bb.ah
-  %i.ef = phi i32 [ %spec.select, %.thread251 ], [ -1, %bb.ah ], [ 6, %.thread ], [ 3, %_ZN4llvmneENS_9StringRefES0_.exit.i.1 ], [ 3, %_ZN4llvmneENS_9StringRefES0_.exit.i ], [ 0, %bb.ai ], [ 1, %_ZN4llvmneENS_9StringRefES0_.exit.i24.1 ], [ 1, %_ZN4llvmneENS_9StringRefES0_.exit.i24 ], [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.i41.1 ], [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.i41 ], [ 13, %_ZN4llvmneENS_9StringRefES0_.exit.1 ], [ 13, %_ZN4llvmneENS_9StringRefES0_.exit ], [ 8, %.thread225 ], [ 9, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit83 ], [ 11, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit101 ], [ 10, %.thread238 ], [ 7, %bb.aj ], [ 5, %_ZN4llvm12StringSwitchIjjE5CasesESt16initializer_listINS_13StringLiteralEEj.exit47 ]
+_ZL13GetGenericNumN4llvm9StringRefE.exit.thread:  ; preds = %.thread251, %_ZN4llvmneENS_9StringRefES0_.exit.i24.1, %_ZN4llvmneENS_9StringRefES0_.exit.i24, %_ZN4llvmneENS_9StringRefES0_.exit.i41.1, %_ZN4llvmneENS_9StringRefES0_.exit.i41, %_ZN4llvmneENS_9StringRefES0_.exit.i, %_ZN4llvmneENS_9StringRefES0_.exit.i.1, %_ZN4llvmneENS_9StringRefES0_.exit.1, %_ZN4llvmneENS_9StringRefES0_.exit, %.thread225, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit83, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit101, %.thread238, %bb.aj, %_ZN4llvm12StringSwitchIjjE5CasesESt16initializer_listINS_13StringLiteralEEj.exit47, %.thread, %bb.ai, %2
+  %i.ef = phi i32 [ -1, %2 ], [ 0, %bb.ai ], [ 1, %_ZN4llvmneENS_9StringRefES0_.exit.i24.1 ], [ 1, %_ZN4llvmneENS_9StringRefES0_.exit.i24 ], [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.i41.1 ], [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.i41 ], [ 3, %_ZN4llvmneENS_9StringRefES0_.exit.i ], [ 3, %_ZN4llvmneENS_9StringRefES0_.exit.i.1 ], [ 13, %_ZN4llvmneENS_9StringRefES0_.exit.1 ], [ 13, %_ZN4llvmneENS_9StringRefES0_.exit ], [ 8, %.thread225 ], [ 9, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit83 ], [ 11, %_ZN4llvm12StringSwitchIjjE4CaseENS_13StringLiteralEj.exit101 ], [ 10, %.thread238 ], [ 7, %bb.aj ], [ 5, %_ZN4llvm12StringSwitchIjjE5CasesESt16initializer_listINS_13StringLiteralEEj.exit47 ], [ 6, %.thread ], [ 12, %.thread251 ]
   %i.eg = getelementptr inbounds nuw i8, ptr %.sroa.0124.0155, i64 48
   store i32 %i.ef, ptr %i.eg, align 8, !tbaa !453
   %i.eh = getelementptr inbounds nuw i8, ptr %.sroa.0124.0155, i64 120 ; 2 uses

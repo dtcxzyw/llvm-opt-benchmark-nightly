@@ -204,7 +204,7 @@ bb.ab:                                            ; preds = %.lr.ph206, %.thread
 bb.ac:                                            ; preds = %._crit_edge189
   %i.dv = sub nuw i64 %.lcssa, %i.dt
   invoke void @_ZNSt3__16vectorIfNS_9allocatorIfEEE8__appendEm(ptr noundef nonnull align 8 dereferenceable(24) %6, i64 noundef %i.dv)
-          to label %_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit unwind label %bb.ah
+          to label %.preheader.preheader unwind label %bb.ah
 
 bb.ad:                                            ; preds = %._crit_edge189.thread, %._crit_edge189
   %i.dw = phi i64 [ %i.dh, %._crit_edge189.thread ], [ %i.dt, %._crit_edge189 ]
@@ -218,12 +218,15 @@ bb.ae:                                            ; preds = %bb.ad
   store ptr %i.dz, ptr %i.bw, align 8, !tbaa !130
   br label %_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit
 
-_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit: ; preds = %bb.ac, %bb.ad, %bb.ae
-  br i1 %brmerge, label %._crit_edge200.split, label %.preheader
+_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit: ; preds = %bb.ad, %bb.ae
+  br i1 %brmerge, label %._crit_edge200.split, label %.preheader.preheader
 
-.preheader:                                       ; preds = %_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit, %._crit_edge194
-  %.085198 = phi i64 [ %i.ff, %._crit_edge194 ], [ 0, %_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit ] ; 11 uses
-  %.086197 = phi i64 [ %.us-phi196, %._crit_edge194 ], [ 0, %_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit ] ; 4 uses
+.preheader.preheader:                             ; preds = %bb.ac, %_ZNSt3__16vectorIfNS_9allocatorIfEEE6resizeEm.exit
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader.preheader, %._crit_edge194
+  %.085198 = phi i64 [ %i.ff, %._crit_edge194 ], [ 0, %.preheader.preheader ] ; 11 uses
+  %.086197 = phi i64 [ %.us-phi196, %._crit_edge194 ], [ 0, %.preheader.preheader ] ; 4 uses
   %i.ea = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %.085198
   %i.eb = load i32, ptr %i.ea, align 4, !tbaa !17 ; 2 uses
   %i.ec = icmp eq i32 %i.eb, 0

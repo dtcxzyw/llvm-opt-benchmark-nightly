@@ -202,20 +202,26 @@ bb.a:
   %i.d = tail call noundef i64 %i.c(ptr noundef nonnull align 8 dereferenceable(8) %1), !inline_history !0 ; 2 uses
   %i.e = add i64 %i.d, -1                         ; 2 uses
   %.not = icmp eq i64 %i.e, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph
+  br i1 %.not, label %._crit_edge.thread, label %.lr.ph
+
+._crit_edge.thread:                               ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
+  %3 = load double, ptr %2, align 8, !tbaa !25
+  %4 = fadd double %3, 0.000000e+00
+  store double %4, ptr %2, align 8, !tbaa !25
+  br label %bb.e
 
 .lr.ph:                                           ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   br label %bb.b
 
-._crit_edge:                                      ; preds = %bb.d, %bb.a
-  %.0.lcssa = phi double [ 0.000000e+00, %bb.a ], [ %.1, %bb.d ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.d
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.i = load double, ptr %i.h, align 8, !tbaa !25
-  %i.j = fadd double %.0.lcssa, %i.i
+  %i.j = fadd double %.1, %i.i
   store double %i.j, ptr %i.h, align 8, !tbaa !25
-  %i.k = fcmp oeq double %.0.lcssa, 0.000000e+00
+  %i.k = fcmp oeq double %.1, 0.000000e+00
   %i.l = icmp ne i64 %i.d, 0
   %or.cond = and i1 %i.l, %i.k
   br i1 %or.cond, label %bb.e, label %bb.f
@@ -282,11 +288,11 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
-  %.1 = phi double [ %i.ab, %bb.c ], [ %.031, %bb.b ] ; 2 uses
+  %.1 = phi double [ %i.ab, %bb.c ], [ %.031, %bb.b ] ; 3 uses
   %exitcond.not = icmp eq i64 %i.q, %i.e
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !39
 
-bb.e:                                             ; preds = %._crit_edge
+bb.e:                                             ; preds = %._crit_edge.thread, %._crit_edge
   %i.bi = load ptr, ptr %1, align 8, !tbaa !29
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 24
   %i.bk = load ptr, ptr %i.bj, align 8

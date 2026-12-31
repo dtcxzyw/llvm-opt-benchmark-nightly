@@ -204,7 +204,7 @@ define internal void @_ZL20C_A_T_C_H_T_E_S_T_35v() #1 personality ptr @__gxx_per
 bb.a:
   %0 = alloca %"class.Catch::StringRef", align 8  ; 5 uses
   %1 = alloca [4 x %"struct.vcpkg::Path"], align 8 ; 21 uses
-  %2 = alloca %"struct.vcpkg::Path", align 8      ; 9 uses
+  %2 = alloca %"struct.vcpkg::Path", align 8      ; 10 uses
   %3 = alloca %"struct.vcpkg::Path", align 8      ; 9 uses
   %4 = alloca %"struct.vcpkg::LineInfo", align 8  ; 6 uses
   %5 = alloca %"class.Catch::UnaryExpr", align 8  ; 10 uses
@@ -607,7 +607,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 bb.bv:                                            ; preds = %.noexc88
   %i.gt = landingpad { ptr, i32 }
           cleanup
-  br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #23, !noalias !290
+  br label %.preheader.preheader.i
 
 bb.bw:                                            ; preds = %bb.bo
   %i.gu = landingpad { ptr, i32 }
@@ -699,7 +700,7 @@ _ZN5vcpkg4PathD2Ev.exit39.i:                      ; preds = %.loopexit17.i, %_ZN
 bb.bz:                                            ; preds = %_ZN5vcpkg4PathD2Ev.exit39.i, %bb.bw
   %.321.i = phi ptr [ %.220.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ %i.fe, %bb.bw ] ; 2 uses
   %.pn.pn.pn.i = phi { ptr, i32 } [ %.pn.pn.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ %i.gu, %bb.bw ] ; 2 uses
-  %.2.i = phi i1 [ %.1.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ false, %bb.bw ] ; 2 uses
+  %.2.i = phi i1 [ %.1.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ false, %bb.bw ]
   %i.hy = load ptr, ptr %2, align 8, !tbaa !33, !noalias !290 ; 2 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.ia = icmp eq ptr %i.hy, %i.hz
@@ -711,17 +712,19 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @_ZdlPvm(ptr noundef %i.hy, i64 noundef %i.ic) #24, !noalias !290
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i
 
-_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i: ; preds = %bb.bz, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i, %bb.bv
-  %.422.i = phi ptr [ %i.fe, %bb.bv ], [ %.321.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i ], [ %.321.i, %bb.bz ] ; 2 uses
-  %.pn.pn.pn.pn.i = phi { ptr, i32 } [ %i.gt, %bb.bv ], [ %.pn.pn.pn.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i ], [ %.pn.pn.pn.i, %bb.bz ]
-  %.3.i = phi i1 [ false, %bb.bv ], [ %.2.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i ], [ %.2.i, %bb.bz ]
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i: ; preds = %bb.bz, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23, !noalias !290
-  %i.id = icmp eq ptr %1, %.422.i
-  %or.cond.i = select i1 %.3.i, i1 true, i1 %i.id
-  br i1 %or.cond.i, label %.loopexit.i, label %.preheader.i
+  %i.id = icmp eq ptr %1, %.321.i
+  %or.cond.i = select i1 %.2.i, i1 true, i1 %i.id
+  br i1 %or.cond.i, label %.loopexit.i, label %.preheader.preheader.i
 
-.preheader.i:                                     ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i, %_ZN5vcpkg4PathD2Ev.exit45.i
-  %i.ie = phi ptr [ %i.if, %_ZN5vcpkg4PathD2Ev.exit45.i ], [ %.422.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ] ; 2 uses
+.preheader.preheader.i:                           ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i, %bb.bv
+  %.pn.pn.pn.pn54.i = phi { ptr, i32 } [ %i.gt, %bb.bv ], [ %.pn.pn.pn.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ]
+  %.42253.i = phi ptr [ %i.fe, %bb.bv ], [ %.321.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ]
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %_ZN5vcpkg4PathD2Ev.exit45.i, %.preheader.preheader.i
+  %i.ie = phi ptr [ %i.if, %_ZN5vcpkg4PathD2Ev.exit45.i ], [ %.42253.i, %.preheader.preheader.i ] ; 2 uses
   %i.if = getelementptr inbounds i8, ptr %i.ie, i64 -32 ; 3 uses
   %i.ig = load ptr, ptr %i.if, align 8, !tbaa !33, !noalias !290 ; 2 uses
   %i.ih = getelementptr inbounds i8, ptr %i.ie, i64 -16 ; 2 uses
@@ -739,6 +742,7 @@ _ZN5vcpkg4PathD2Ev.exit45.i:                      ; preds = %.preheader.i, %_ZNK
   br i1 %i.il, label %.loopexit.i, label %.preheader.i
 
 .loopexit.i:                                      ; preds = %_ZN5vcpkg4PathD2Ev.exit45.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i
+  %.pn.pn.pn.pn55.i = phi { ptr, i32 } [ %.pn.pn.pn.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ], [ %.pn.pn.pn.pn54.i, %_ZN5vcpkg4PathD2Ev.exit45.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #23, !noalias !290
   br label %.body89
 
@@ -1004,7 +1008,7 @@ bb.cs:                                            ; preds = %bb.cr, %bb.cg
   br label %.body89
 
 .body89:                                          ; preds = %bb.cf, %.loopexit.i, %bb.cs
-  %.pn45.pn.pn = phi { ptr, i32 } [ %.pn45.pn, %bb.cs ], [ %i.jv, %bb.cf ], [ %.pn.pn.pn.pn.i, %.loopexit.i ]
+  %.pn45.pn.pn = phi { ptr, i32 } [ %.pn45.pn, %bb.cs ], [ %i.jv, %bb.cf ], [ %.pn.pn.pn.pn55.i, %.loopexit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %44) #23
   br label %.loopexit.split-lp
 
@@ -1407,7 +1411,7 @@ define internal void @_ZL20C_A_T_C_H_T_E_S_T_39v() #1 personality ptr @__gxx_per
 bb.a:
   %0 = alloca %"class.Catch::StringRef", align 8  ; 5 uses
   %1 = alloca [4 x %"struct.vcpkg::Path"], align 8 ; 21 uses
-  %2 = alloca %"struct.vcpkg::Path", align 8      ; 9 uses
+  %2 = alloca %"struct.vcpkg::Path", align 8      ; 10 uses
   %3 = alloca %"struct.vcpkg::Path", align 8      ; 9 uses
   %4 = alloca %"struct.vcpkg::LineInfo", align 8  ; 6 uses
   %5 = alloca %"class.Catch::UnaryExpr", align 8  ; 10 uses
@@ -1810,7 +1814,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 bb.bv:                                            ; preds = %.noexc88
   %i.gt = landingpad { ptr, i32 }
           cleanup
-  br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #23, !noalias !326
+  br label %.preheader.preheader.i
 
 bb.bw:                                            ; preds = %bb.bo
   %i.gu = landingpad { ptr, i32 }
@@ -1902,7 +1907,7 @@ _ZN5vcpkg4PathD2Ev.exit39.i:                      ; preds = %.loopexit17.i, %_ZN
 bb.bz:                                            ; preds = %_ZN5vcpkg4PathD2Ev.exit39.i, %bb.bw
   %.321.i = phi ptr [ %.220.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ %i.fe, %bb.bw ] ; 2 uses
   %.pn.pn.pn.i = phi { ptr, i32 } [ %.pn.pn.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ %i.gu, %bb.bw ] ; 2 uses
-  %.2.i = phi i1 [ %.1.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ false, %bb.bw ] ; 2 uses
+  %.2.i = phi i1 [ %.1.i, %_ZN5vcpkg4PathD2Ev.exit39.i ], [ false, %bb.bw ]
   %i.hy = load ptr, ptr %2, align 8, !tbaa !33, !noalias !326 ; 2 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.ia = icmp eq ptr %i.hy, %i.hz
@@ -1914,17 +1919,19 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @_ZdlPvm(ptr noundef %i.hy, i64 noundef %i.ic) #24, !noalias !326
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i
 
-_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i: ; preds = %bb.bz, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i, %bb.bv
-  %.422.i = phi ptr [ %i.fe, %bb.bv ], [ %.321.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i ], [ %.321.i, %bb.bz ] ; 2 uses
-  %.pn.pn.pn.pn.i = phi { ptr, i32 } [ %i.gt, %bb.bv ], [ %.pn.pn.pn.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i ], [ %.pn.pn.pn.i, %bb.bz ]
-  %.3.i = phi i1 [ false, %bb.bv ], [ %.2.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i ], [ %.2.i, %bb.bz ]
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i: ; preds = %bb.bz, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i40.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23, !noalias !326
-  %i.id = icmp eq ptr %1, %.422.i
-  %or.cond.i = select i1 %.3.i, i1 true, i1 %i.id
-  br i1 %or.cond.i, label %.loopexit.i, label %.preheader.i
+  %i.id = icmp eq ptr %1, %.321.i
+  %or.cond.i = select i1 %.2.i, i1 true, i1 %i.id
+  br i1 %or.cond.i, label %.loopexit.i, label %.preheader.preheader.i
 
-.preheader.i:                                     ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i, %_ZN5vcpkg4PathD2Ev.exit45.i
-  %i.ie = phi ptr [ %i.if, %_ZN5vcpkg4PathD2Ev.exit45.i ], [ %.422.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ] ; 2 uses
+.preheader.preheader.i:                           ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i, %bb.bv
+  %.pn.pn.pn.pn54.i = phi { ptr, i32 } [ %i.gt, %bb.bv ], [ %.pn.pn.pn.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ]
+  %.42253.i = phi ptr [ %i.fe, %bb.bv ], [ %.321.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ]
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %_ZN5vcpkg4PathD2Ev.exit45.i, %.preheader.preheader.i
+  %i.ie = phi ptr [ %i.if, %_ZN5vcpkg4PathD2Ev.exit45.i ], [ %.42253.i, %.preheader.preheader.i ] ; 2 uses
   %i.if = getelementptr inbounds i8, ptr %i.ie, i64 -32 ; 3 uses
   %i.ig = load ptr, ptr %i.if, align 8, !tbaa !33, !noalias !326 ; 2 uses
   %i.ih = getelementptr inbounds i8, ptr %i.ie, i64 -16 ; 2 uses
@@ -1942,6 +1949,7 @@ _ZN5vcpkg4PathD2Ev.exit45.i:                      ; preds = %.preheader.i, %_ZNK
   br i1 %i.il, label %.loopexit.i, label %.preheader.i
 
 .loopexit.i:                                      ; preds = %_ZN5vcpkg4PathD2Ev.exit45.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i
+  %.pn.pn.pn.pn55.i = phi { ptr, i32 } [ %.pn.pn.pn.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i41.i ], [ %.pn.pn.pn.pn54.i, %_ZN5vcpkg4PathD2Ev.exit45.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #23, !noalias !326
   br label %.body89
 
@@ -2207,7 +2215,7 @@ bb.cs:                                            ; preds = %bb.cr, %bb.cg
   br label %.body89
 
 .body89:                                          ; preds = %bb.cf, %.loopexit.i, %bb.cs
-  %.pn45.pn.pn = phi { ptr, i32 } [ %.pn45.pn, %bb.cs ], [ %i.jv, %bb.cf ], [ %.pn.pn.pn.pn.i, %.loopexit.i ]
+  %.pn45.pn.pn = phi { ptr, i32 } [ %.pn45.pn, %bb.cs ], [ %i.jv, %bb.cf ], [ %.pn.pn.pn.pn55.i, %.loopexit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %44) #23
   br label %.loopexit.split-lp
 

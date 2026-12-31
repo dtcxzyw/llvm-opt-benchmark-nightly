@@ -202,14 +202,16 @@ bb.gy:                                            ; preds = %bb.gx
 
 bb.gz:                                            ; preds = %bb.gy, %bb.gx
   store i32 %i.jj, ptr %i.an, align 4, !tbaa !42
-  br i1 %i.e, label %bb.hb, label %bb.ha, !prof !15, !nosanitize !14
+  br i1 %i.e, label %bb.ha, label %bb.hb, !prof !15, !nosanitize !14
 
 bb.ha:                                            ; preds = %bb.gz
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @62, i64 %i.b) #5, !nosanitize !14
-  br label %bb.hb, !nosanitize !14
+  %2 = load ptr, ptr %0, align 64, !tbaa !43
+  call void @zng_flush_pending(ptr noundef %2) #5
+  br label %.critedge132
 
-bb.hb:                                            ; preds = %bb.ha, %bb.gz
-  br i1 %invariant.op, label %bb.hd, label %bb.hc, !prof !15, !nosanitize !14
+bb.hb:                                            ; preds = %bb.gz
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @62, i64 %i.b) #5, !nosanitize !14
+  br i1 %invariant.op, label %bb.hd, label %bb.hc, !prof !44, !nosanitize !14
 
 bb.hc:                                            ; preds = %bb.hb
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @64, i64 %i.b) #5, !nosanitize !14
@@ -218,14 +220,14 @@ bb.hc:                                            ; preds = %bb.hb
 bb.hd:                                            ; preds = %bb.hc, %bb.hb
   %i.jk = load ptr, ptr %0, align 64, !tbaa !43
   call void @zng_flush_pending(ptr noundef %i.jk) #5
-  br i1 %i.d, label %.critedge132, label %bb.he, !prof !15, !nosanitize !14
+  br i1 %i.d, label %.critedge132, label %bb.he, !prof !44, !nosanitize !14
 
 bb.he:                                            ; preds = %bb.hd
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @65, i64 %i.b) #5, !nosanitize !14
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @66, i64 %i.b) #5, !nosanitize !14
   br label %.critedge132, !nosanitize !14
 
-.critedge132:                                     ; preds = %bb.hd, %bb.he
+.critedge132:                                     ; preds = %bb.hd, %bb.ha, %bb.he
   %i.jl = load ptr, ptr %0, align 64, !tbaa !43   ; 3 uses
   %i.jm = icmp ne ptr %i.jl, null, !nosanitize !14
   %i.jn = ptrtoint ptr %i.jl to i64, !nosanitize !14 ; 2 uses
@@ -250,7 +252,7 @@ bb.hh:                                            ; preds = %bb.hg
   br label %bb.hi, !nosanitize !14
 
 bb.hi:                                            ; preds = %bb.hh, %bb.hg
-  %i.jv = load i32, ptr %i.jr, align 8, !tbaa !46
+  %i.jv = load i32, ptr %i.jr, align 8, !tbaa !47
   %i.jw = icmp eq i32 %i.jv, 0
   br i1 %i.jw, label %.loopexit, label %.backedge
 
@@ -263,7 +265,7 @@ bb.hk:                                            ; preds = %bb.hj
 
 bb.hl:                                            ; preds = %bb.hk, %bb.hj
   %i.jx = getelementptr inbounds nuw i8, ptr %0, i64 5980
-  store i32 0, ptr %i.jx, align 4, !tbaa !47
+  store i32 0, ptr %i.jx, align 4, !tbaa !48
   %i.jy = icmp eq i32 %1, 4
   br i1 %i.jy, label %bb.hm, label %bb.jd
 
@@ -407,15 +409,17 @@ bb.is:                                            ; preds = %bb.ir
 
 bb.it:                                            ; preds = %bb.is, %bb.ir
   store i32 %i.ku, ptr %i.an, align 4, !tbaa !42
-  br i1 %i.e, label %bb.iv, label %bb.iu, !prof !15, !nosanitize !14
+  br i1 %i.e, label %bb.iu, label %bb.iv, !prof !15, !nosanitize !14
 
 bb.iu:                                            ; preds = %bb.it
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @87, i64 %i.b) #5, !nosanitize !14
-  br label %bb.iv, !nosanitize !14
+  %3 = load ptr, ptr %0, align 64, !tbaa !43
+  call void @zng_flush_pending(ptr noundef %3) #5
+  br label %.critedge134
 
-bb.iv:                                            ; preds = %bb.iu, %bb.it
+bb.iv:                                            ; preds = %bb.it
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @87, i64 %i.b) #5, !nosanitize !14
   %i.kv = and i1 %i.a, %i.d, !nosanitize !14
-  br i1 %i.kv, label %bb.ix, label %bb.iw, !prof !15, !nosanitize !14
+  br i1 %i.kv, label %bb.ix, label %bb.iw, !prof !44, !nosanitize !14
 
 bb.iw:                                            ; preds = %bb.iv
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @88, i64 %i.b) #5, !nosanitize !14
@@ -424,14 +428,14 @@ bb.iw:                                            ; preds = %bb.iv
 bb.ix:                                            ; preds = %bb.iw, %bb.iv
   %i.kw = load ptr, ptr %0, align 64, !tbaa !43
   call void @zng_flush_pending(ptr noundef %i.kw) #5
-  br i1 %i.d, label %.critedge134, label %bb.iy, !prof !15, !nosanitize !14
+  br i1 %i.d, label %.critedge134, label %bb.iy, !prof !44, !nosanitize !14
 
 bb.iy:                                            ; preds = %bb.ix
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @89, i64 %i.b) #5, !nosanitize !14
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @90, i64 %i.b) #5, !nosanitize !14
   br label %.critedge134, !nosanitize !14
 
-.critedge134:                                     ; preds = %bb.ix, %bb.iy
+.critedge134:                                     ; preds = %bb.ix, %bb.iu, %bb.iy
   %i.kx = load ptr, ptr %0, align 64, !tbaa !43   ; 3 uses
   %i.ky = icmp ne ptr %i.kx, null, !nosanitize !14
   %i.kz = ptrtoint ptr %i.kx to i64, !nosanitize !14 ; 2 uses
@@ -456,7 +460,7 @@ bb.jb:                                            ; preds = %bb.ja
   br label %bb.jc, !nosanitize !14
 
 bb.jc:                                            ; preds = %bb.jb, %bb.ja
-  %i.lh = load i32, ptr %i.ld, align 8, !tbaa !46
+  %i.lh = load i32, ptr %i.ld, align 8, !tbaa !47
   %i.li = icmp eq i32 %i.lh, 0
   %. = select i1 %i.li, i32 2, i32 3
   br label %.loopexit
@@ -620,15 +624,17 @@ bb.ko:                                            ; preds = %bb.kn
 
 bb.kp:                                            ; preds = %bb.ko, %bb.kn
   store i32 %i.mf, ptr %i.an, align 4, !tbaa !42
-  br i1 %i.e, label %bb.kr, label %bb.kq, !prof !15, !nosanitize !14
+  br i1 %i.e, label %bb.kq, label %bb.kr, !prof !15, !nosanitize !14
 
 bb.kq:                                            ; preds = %bb.kp
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @111, i64 %i.b) #5, !nosanitize !14
-  br label %bb.kr, !nosanitize !14
+  %4 = load ptr, ptr %0, align 64, !tbaa !43
+  call void @zng_flush_pending(ptr noundef %4) #5
+  br label %.critedge136
 
-bb.kr:                                            ; preds = %bb.kq, %bb.kp
+bb.kr:                                            ; preds = %bb.kp
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @111, i64 %i.b) #5, !nosanitize !14
   %i.mg = and i1 %i.a, %i.d, !nosanitize !14
-  br i1 %i.mg, label %bb.kt, label %bb.ks, !prof !15, !nosanitize !14
+  br i1 %i.mg, label %bb.kt, label %bb.ks, !prof !44, !nosanitize !14
 
 bb.ks:                                            ; preds = %bb.kr
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @112, i64 %i.b) #5, !nosanitize !14
@@ -637,14 +643,14 @@ bb.ks:                                            ; preds = %bb.kr
 bb.kt:                                            ; preds = %bb.ks, %bb.kr
   %i.mh = load ptr, ptr %0, align 64, !tbaa !43
   call void @zng_flush_pending(ptr noundef %i.mh) #5
-  br i1 %i.d, label %.critedge136, label %bb.ku, !prof !15, !nosanitize !14
+  br i1 %i.d, label %.critedge136, label %bb.ku, !prof !44, !nosanitize !14
 
 bb.ku:                                            ; preds = %bb.kt
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @113, i64 %i.b) #5, !nosanitize !14
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @114, i64 %i.b) #5, !nosanitize !14
   br label %.critedge136, !nosanitize !14
 
-.critedge136:                                     ; preds = %bb.kt, %bb.ku
+.critedge136:                                     ; preds = %bb.kt, %bb.kq, %bb.ku
   %i.mi = load ptr, ptr %0, align 64, !tbaa !43   ; 3 uses
   %i.mj = icmp ne ptr %i.mi, null, !nosanitize !14
   %i.mk = ptrtoint ptr %i.mi to i64, !nosanitize !14 ; 2 uses
@@ -669,7 +675,7 @@ bb.kx:                                            ; preds = %bb.kw
   br label %bb.ky, !nosanitize !14
 
 bb.ky:                                            ; preds = %bb.kx, %bb.kw
-  %i.ms = load i32, ptr %i.mo, align 8, !tbaa !46
+  %i.ms = load i32, ptr %i.mo, align 8, !tbaa !47
   %i.mt = icmp eq i32 %i.ms, 0
   br i1 %i.mt, label %.loopexit, label %bb.kz
 
@@ -773,8 +779,9 @@ attributes #6 = { nomerge nounwind }
 !41 = !{!28, !9, i64 5956}
 !42 = !{!28, !9, i64 116}
 !43 = !{!28, !17, i64 0}
-!44 = !{!"p1 _ZTS14internal_state", !16, i64 0}
-!45 = !{!"zng_stream_s", !18, i64 0, !9, i64 8, !26, i64 16, !18, i64 24, !9, i64 32, !26, i64 40, !18, i64 48, !44, i64 56, !16, i64 64, !16, i64 72, !16, i64 80, !9, i64 88, !9, i64 92, !26, i64 96}
-!46 = !{!45, !9, i64 32}
-!47 = !{!28, !9, i64 5980}
+!44 = !{!"branch_weights", i32 0, i32 -2147483648}
+!45 = !{!"p1 _ZTS14internal_state", !16, i64 0}
+!46 = !{!"zng_stream_s", !18, i64 0, !9, i64 8, !26, i64 16, !18, i64 24, !9, i64 32, !26, i64 40, !18, i64 48, !45, i64 56, !16, i64 64, !16, i64 72, !16, i64 80, !9, i64 88, !9, i64 92, !26, i64 96}
+!47 = !{!46, !9, i64 32}
+!48 = !{!28, !9, i64 5980}
 end_hunk_0

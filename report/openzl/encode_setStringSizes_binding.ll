@@ -60,7 +60,7 @@ target triple = "x86_64-pc-linux-gnu"
 define { i32, i64 } @EI_setStringLens(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %3 = alloca %struct.ZL_CopyParam, align 8       ; 5 uses
-  %4 = alloca %struct.ZL_RefParam, align 8        ; 6 uses
+  %4 = alloca %struct.ZL_RefParam, align 8        ; 7 uses
   %5 = alloca %struct.ZL_SetStringLensState_s, align 8 ; 4 uses
   %6 = alloca %struct.ZL_ErrorContext, align 8    ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
@@ -94,7 +94,11 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #5
   %i.o = icmp eq ptr %i.n, null
   %i.p = select i1 %.not.i, i1 true, i1 %i.o
-  br i1 %i.p, label %getStringLens.exit, label %bb.d
+  br i1 %i.p, label %getStringLens.exit.thread, label %bb.d
+
+getStringLens.exit.thread:                        ; preds = %bb.c
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #5
+  br label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.q = load ptr, ptr %i.n, align 8, !tbaa !20
@@ -106,16 +110,16 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #5
   br label %getStringLens.exit
 
-getStringLens.exit:                               ; preds = %bb.b, %bb.c, %bb.d
-  %.sroa.0.1 = phi ptr [ %i.h, %bb.b ], [ %i.s, %bb.d ], [ null, %bb.c ] ; 3 uses
-  %.sroa.4.1 = phi i64 [ %i.k, %bb.b ], [ %i.t, %bb.d ], [ -1, %bb.c ] ; 5 uses
+getStringLens.exit:                               ; preds = %bb.b, %bb.d
+  %.sroa.0.1 = phi ptr [ %i.h, %bb.b ], [ %i.s, %bb.d ] ; 3 uses
+  %.sroa.4.1 = phi i64 [ %i.k, %bb.b ], [ %i.t, %bb.d ] ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #5
   %i.u = icmp ne i64 %.sroa.4.1, 0
   %i.v = icmp eq ptr %.sroa.0.1, null
   %i.w = select i1 %i.u, i1 %i.v, i1 false
   br i1 %i.w, label %bb.e, label %bb.f, !prof !32
 
-bb.e:                                             ; preds = %getStringLens.exit
+bb.e:                                             ; preds = %getStringLens.exit.thread, %getStringLens.exit
   %i.x = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @EI_setStringLens.__zl_static_error_info, ptr noundef nonnull %6, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 85, i32 noundef 50, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #5 ; 2 uses
   %i.y = extractvalue { i32, ptr } %i.x, 0        ; 2 uses
   %i.z = extractvalue { i32, ptr } %i.x, 1        ; 2 uses
@@ -139,7 +143,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.f
   %i.ag = call ptr @ENC_refTypedStream(ptr noundef %0, i32 noundef 0, i64 noundef 1, i64 noundef %i.d, ptr noundef %i.c, i64 noundef 0) #5 ; 3 uses
   %.not61 = icmp eq ptr %i.ag, null
-  br i1 %.not61, label %.thread70, label %bb.i, !prof !32
+  br i1 %.not61, label %.thread70, label %bb.i, !prof !34
 
 .thread70:                                        ; preds = %bb.h
   %i.ah = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @EI_setStringLens.__zl_static_error_info.14, ptr noundef nonnull %6, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 101, i32 noundef 70, ptr noundef nonnull @.str.16, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, ptr noundef null, ptr noundef null) #5 ; 2 uses
@@ -152,7 +156,7 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.h
   %i.al = call ptr @ZL_Data_reserveStringLens(ptr noundef nonnull %i.ag, i64 noundef %.sroa.4.1) #5 ; 2 uses
   %.not62 = icmp eq ptr %i.al, null
-  br i1 %.not62, label %.thread73, label %bb.j, !prof !32
+  br i1 %.not62, label %.thread73, label %bb.j, !prof !34
 
 .thread73:                                        ; preds = %bb.i
   %i.am = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @EI_setStringLens.__zl_static_error_info.20, ptr noundef nonnull %6, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 104, i32 noundef 70, ptr noundef nonnull @.str.16, ptr noundef nonnull @.str.22, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, ptr noundef null, ptr noundef null) #5 ; 2 uses
@@ -260,16 +264,16 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store ptr %4, ptr %i.e, align 8, !tbaa !34
+  store ptr %4, ptr %i.e, align 8, !tbaa !35
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 24
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !35
+  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !36
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %6, i8 0, i64 104, i1 false)
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 57, ptr %i.g, align 8, !tbaa !36
+  store i32 57, ptr %i.g, align 8, !tbaa !37
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store ptr %5, ptr %i.h, align 8, !tbaa !41
+  store ptr %5, ptr %i.h, align 8, !tbaa !42
   %i.i = call i32 @ZL_Compressor_registerParameterizedNode(ptr noundef %0, ptr noundef nonnull %6) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #5
@@ -295,9 +299,9 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.e = shl i64 %3, 2
   store i64 %i.e, ptr %i.d, align 8, !tbaa !18
-  store ptr %5, ptr %i.a, align 8, !tbaa !43
+  store ptr %5, ptr %i.a, align 8, !tbaa !44
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store i64 1, ptr %i.f, align 8, !tbaa !44
+  store i64 1, ptr %i.f, align 8, !tbaa !45
   call void @ZL_Edge_runNode_withParams(ptr dead_on_unwind writable sret(%union.ZL_Result_ZL_EdgeList_u) align 8 %0, ptr noundef %1, i32 57, ptr noundef nonnull %4) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #5
   ret void
@@ -359,17 +363,18 @@ attributes #6 = { nounwind willreturn memory(none) }
 !29 = !{!28, !26, i64 0}
 !30 = !{!"p1 _ZTS10ZL_Input_s", !11, i64 0}
 !31 = !{!30, !30, i64 0}
-!32 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!32 = !{!"branch_weights", !"expected", i32 0, i32 -2147483648}
 !33 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!34 = !{!11, !11, i64 0}
-!35 = !{!14, !14, i64 0}
-!36 = !{!12, !8, i64 0}
-!37 = !{!"", !7, i64 0}
-!38 = !{!"", !37, i64 0}
-!39 = !{!"", !11, i64 0, !14, i64 8, !38, i64 16}
-!40 = !{!"", !13, i64 0, !12, i64 8, !11, i64 16, !38, i64 24, !39, i64 56}
-!41 = !{!40, !11, i64 16}
-!42 = !{!"", !11, i64 0, !14, i64 8}
-!43 = !{!42, !11, i64 0}
-!44 = !{!42, !14, i64 8}
+!34 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!35 = !{!11, !11, i64 0}
+!36 = !{!14, !14, i64 0}
+!37 = !{!12, !8, i64 0}
+!38 = !{!"", !7, i64 0}
+!39 = !{!"", !38, i64 0}
+!40 = !{!"", !11, i64 0, !14, i64 8, !39, i64 16}
+!41 = !{!"", !13, i64 0, !12, i64 8, !11, i64 16, !39, i64 24, !40, i64 56}
+!42 = !{!41, !11, i64 16}
+!43 = !{!"", !11, i64 0, !14, i64 8}
+!44 = !{!43, !11, i64 0}
+!45 = !{!43, !14, i64 8}
 end_hunk_0

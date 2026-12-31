@@ -205,7 +205,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab
   %.not78 = icmp ugt i64 %.8152.i, 16777216
-  br i1 %.not78, label %bb.ao, label %bb.ad
+  br i1 %.not78, label %.noexc97, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.em = uitofp nneg i64 %.8152.i to float       ; 2 uses
@@ -243,7 +243,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ex = getelementptr inbounds nuw [8 x i8], ptr @_ZN14arrow_vendored10fast_floatL18max_mantissa_floatE, i64 %.6140.i
   %i.ey = load i64, ptr %i.ex, align 8, !tbaa !65
   %.not77 = icmp ugt i64 %.8152.i, %i.ey
-  br i1 %.not77, label %bb.ao, label %bb.ak
+  br i1 %.not77, label %.noexc97, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.ez = icmp eq i64 %.8152.i, 0
@@ -266,9 +266,9 @@ bb.an:                                            ; preds = %bb.am
   store float %i.fe, ptr %2, align 4, !tbaa !73
   br label %bb.bc
 
-bb.ao:                                            ; preds = %bb.ac, %bb.aj, %bb.ai, %bb.aa
+bb.ao:                                            ; preds = %bb.ai, %bb.aa
   %i.ff = icmp eq i64 %.8152.i, 0
-  %i.fg = icmp slt i64 %.6140.i, -65              ; 2 uses
+  %i.fg = icmp slt i64 %.6140.i, -65              ; 4 uses
   %or.cond171 = or i1 %i.fg, %i.ff
   br i1 %or.cond171, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit90, label %bb.ap
 
@@ -276,7 +276,8 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fh = icmp sgt i64 %.6140.i, 38
   br i1 %i.fh, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit90, label %.noexc97
 
-.noexc97:                                         ; preds = %bb.ap
+.noexc97:                                         ; preds = %bb.ac, %bb.aj, %bb.ap
+  %6 = phi i1 [ %i.fg, %bb.ap ], [ false, %bb.aj ], [ false, %bb.ac ] ; 3 uses
   %i.fi = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.8152.i, i1 true) ; 2 uses
   %i.fj = trunc nuw nsw i64 %i.fi to i32
   %i.fk = shl i64 %.8152.i, %i.fi                 ; 2 uses
@@ -363,6 +364,7 @@ bb.as:                                            ; preds = %_ZN14arrow_vendored
   br label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit90
 
 _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit90: ; preds = %bb.as, %bb.aq, %bb.ap, %bb.ao, %bb.ar
+  %7 = phi i1 [ %6, %bb.aq ], [ %i.fg, %bb.ao ], [ %i.fg, %bb.ap ], [ %6, %bb.ar ], [ %6, %bb.as ]
   %.sroa.0138.2 = phi i64 [ 0, %bb.aq ], [ 0, %bb.ao ], [ 0, %bb.ap ], [ %i.gv, %bb.ar ], [ %spec.select, %bb.as ] ; 3 uses
   %.sroa.19144.1 = phi i32 [ 0, %bb.aq ], [ 0, %bb.ao ], [ 255, %bb.ap ], [ %i.gx, %bb.ar ], [ %spec.select185, %bb.as ] ; 3 uses
   br i1 %i.ee, label %bb.at, label %.thread167
@@ -370,7 +372,7 @@ _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17ad
 bb.at:                                            ; preds = %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit90
   %i.hl = add i64 %.8152.i, 1                     ; 3 uses
   %i.hm = icmp eq i64 %i.hl, 0
-  %or.cond178 = or i1 %i.fg, %i.hm
+  %or.cond178 = or i1 %7, %i.hm
   br i1 %or.cond178, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIfEEEENS0_17adjusted_mantissaElm.exit, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
@@ -773,7 +775,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab
   %.not78 = icmp ugt i64 %.8152.i, 9007199254740992
-  br i1 %.not78, label %bb.ao, label %bb.ad
+  br i1 %.not78, label %bb.aq, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.em = uitofp nneg i64 %.8152.i to double      ; 2 uses
@@ -811,7 +813,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ex = getelementptr inbounds nuw [8 x i8], ptr @_ZN14arrow_vendored10fast_floatL19max_mantissa_doubleE, i64 %.6140.i
   %i.ey = load i64, ptr %i.ex, align 8, !tbaa !65
   %.not77 = icmp ugt i64 %.8152.i, %i.ey
-  br i1 %.not77, label %bb.ao, label %bb.ak
+  br i1 %.not77, label %bb.aq, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.ez = icmp eq i64 %.8152.i, 0
@@ -834,9 +836,9 @@ bb.an:                                            ; preds = %bb.am
   store double %i.fe, ptr %2, align 8, !tbaa !76
   br label %bb.bi
 
-bb.ao:                                            ; preds = %bb.ac, %bb.aj, %bb.ai, %bb.aa
+bb.ao:                                            ; preds = %bb.ai, %bb.aa
   %i.ff = icmp eq i64 %.8152.i, 0
-  %i.fg = icmp slt i64 %.6140.i, -342             ; 2 uses
+  %i.fg = icmp slt i64 %.6140.i, -342             ; 4 uses
   %or.cond162 = or i1 %i.fg, %i.ff
   br i1 %or.cond162, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit92, label %bb.ap
 
@@ -844,7 +846,8 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fh = icmp sgt i64 %.6140.i, 308
   br i1 %i.fh, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit92, label %bb.aq
 
-bb.aq:                                            ; preds = %bb.ap
+bb.aq:                                            ; preds = %bb.ac, %bb.aj, %bb.ap
+  %6 = phi i1 [ %i.fg, %bb.ap ], [ false, %bb.aj ], [ false, %bb.ac ] ; 3 uses
   %i.fi = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.8152.i, i1 true) ; 2 uses
   %i.fj = trunc nuw nsw i64 %i.fi to i32
   %i.fk = shl i64 %.8152.i, %i.fi                 ; 2 uses
@@ -931,6 +934,7 @@ bb.au:                                            ; preds = %_ZN14arrow_vendored
   br label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit92
 
 _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit92: ; preds = %bb.au, %bb.as, %bb.ap, %bb.ao, %bb.at
+  %7 = phi i1 [ %6, %bb.as ], [ %i.fg, %bb.ao ], [ %i.fg, %bb.ap ], [ %6, %bb.at ], [ %6, %bb.au ]
   %.sroa.0129.2 = phi i64 [ 0, %bb.as ], [ 0, %bb.ao ], [ 0, %bb.ap ], [ %i.gv, %bb.at ], [ %spec.select, %bb.au ] ; 3 uses
   %.sroa.19135.1 = phi i32 [ 0, %bb.as ], [ 0, %bb.ao ], [ 2047, %bb.ap ], [ %i.gx, %bb.at ], [ %spec.select176, %bb.au ] ; 3 uses
   br i1 %i.ee, label %bb.av, label %.thread158
@@ -938,7 +942,7 @@ _ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17ad
 bb.av:                                            ; preds = %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit92
   %i.hl = add i64 %.8152.i, 1                     ; 3 uses
   %i.hm = icmp eq i64 %i.hl, 0
-  %or.cond169 = or i1 %i.fg, %i.hm
+  %or.cond169 = or i1 %7, %i.hm
   br i1 %or.cond169, label %_ZN14arrow_vendored10fast_float13compute_floatINS0_13binary_formatIdEEEENS0_17adjusted_mantissaElm.exit, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av

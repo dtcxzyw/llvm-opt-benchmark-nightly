@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.u
   %i.do = getelementptr inbounds nuw i8, ptr %i.dg, i64 48 ; 2 uses
   %i.dp = load i32, ptr %i.do, align 8, !tbaa !27
   %.not.i148 = icmp eq i32 %i.dp, 0
-  br i1 %.not.i148, label %_ZL10stbi__get8P13stbi__context.exit153, label %bb.x
+  br i1 %.not.i148, label %.preheader189.preheader, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dg, i64 16
@@ -250,22 +250,27 @@ _ZL19stbi__refill_bufferP13stbi__context.exit.i150: ; preds = %bb.z, %bb.y
   store ptr %i.en, ptr %i.dh, align 8, !tbaa !30
   br label %_ZL10stbi__get8P13stbi__context.exit153
 
-_ZL10stbi__get8P13stbi__context.exit153:          ; preds = %bb.v, %bb.w, %_ZL19stbi__refill_bufferP13stbi__context.exit.i150
-  %.0.i152 = phi i8 [ %i.dn, %bb.v ], [ %i.em, %_ZL19stbi__refill_bufferP13stbi__context.exit.i150 ], [ 0, %bb.w ] ; 3 uses
-  %i.eo = and i8 %.0.i152, 15                     ; 3 uses
+_ZL10stbi__get8P13stbi__context.exit153:          ; preds = %bb.v, %_ZL19stbi__refill_bufferP13stbi__context.exit.i150
+  %.0.i152 = phi i8 [ %i.dn, %bb.v ], [ %i.em, %_ZL19stbi__refill_bufferP13stbi__context.exit.i150 ] ; 3 uses
+  %i.eo = and i8 %.0.i152, 15                     ; 2 uses
   %i.ep = icmp ugt i8 %.0.i152, 31
   %i.eq = icmp samesign ugt i8 %i.eo, 3
   %or.cond4 = select i1 %i.ep, i1 true, i1 %i.eq
-  br i1 %or.cond4, label %bb.aa, label %.preheader189
+  br i1 %or.cond4, label %bb.aa, label %.preheader189.preheader
+
+.preheader189.preheader:                          ; preds = %bb.w, %_ZL10stbi__get8P13stbi__context.exit153
+  %2 = phi i8 [ %i.eo, %_ZL10stbi__get8P13stbi__context.exit153 ], [ 0, %bb.w ] ; 2 uses
+  %.0.i152374 = phi i8 [ %.0.i152, %_ZL10stbi__get8P13stbi__context.exit153 ], [ 0, %bb.w ]
+  br label %.preheader189
 
 bb.aa:                                            ; preds = %_ZL10stbi__get8P13stbi__context.exit153
   %i.er = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_ZL22stbi__g_failure_reason)
   store ptr @.str.49, ptr %i.er, align 8, !tbaa !19
   br label %.critedge140
 
-.preheader189:                                    ; preds = %_ZL10stbi__get8P13stbi__context.exit153, %_ZL10stbi__get8P13stbi__context.exit159
-  %indvars.iv215 = phi i64 [ %indvars.iv.next216, %_ZL10stbi__get8P13stbi__context.exit159 ], [ 0, %_ZL10stbi__get8P13stbi__context.exit153 ] ; 2 uses
-  %.0111195 = phi i32 [ %i.gc, %_ZL10stbi__get8P13stbi__context.exit159 ], [ 0, %_ZL10stbi__get8P13stbi__context.exit153 ]
+.preheader189:                                    ; preds = %.preheader189.preheader, %_ZL10stbi__get8P13stbi__context.exit159
+  %indvars.iv215 = phi i64 [ 0, %.preheader189.preheader ], [ %indvars.iv.next216, %_ZL10stbi__get8P13stbi__context.exit159 ] ; 2 uses
+  %.0111195 = phi i32 [ 0, %.preheader189.preheader ], [ %i.gc, %_ZL10stbi__get8P13stbi__context.exit159 ]
   %i.es = load ptr, ptr %0, align 8, !tbaa !55    ; 11 uses
   %i.et = getelementptr inbounds nuw i8, ptr %i.es, i64 192 ; 4 uses
   %i.eu = load ptr, ptr %i.et, align 8, !tbaa !30 ; 3 uses
@@ -341,8 +346,8 @@ _ZL10stbi__get8P13stbi__context.exit159:          ; preds = %bb.ab, %bb.ac, %_ZL
 
 bb.ag:                                            ; preds = %_ZL10stbi__get8P13stbi__context.exit159
   %i.gd = add nsw i32 %.2197, -17
-  %i.ge = icmp ult i8 %.0.i152, 16                ; 2 uses
-  %i.gf = zext nneg i8 %i.eo to i64               ; 3 uses
+  %i.ge = icmp ult i8 %.0.i152374, 16             ; 2 uses
+  %i.gf = zext nneg i8 %2 to i64                  ; 3 uses
   br i1 %i.ge, label %bb.ah, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ag
@@ -446,7 +451,7 @@ _ZL10stbi__get8P13stbi__context.exit165:          ; preds = %bb.ak, %bb.al, %_ZL
   br i1 %i.ge, label %_ZL19stbi__build_fast_acPsP13stbi__huffman.exit, label %bb.ap
 
 bb.ap:                                            ; preds = %._crit_edge
-  %i.hw = zext nneg i8 %i.eo to i64               ; 2 uses
+  %i.hw = zext nneg i8 %2 to i64                  ; 2 uses
   %i.hx = getelementptr inbounds nuw [1024 x i8], ptr %i.df, i64 %i.hw
   %i.hy = getelementptr inbounds nuw [1680 x i8], ptr %i.dd, i64 %i.hw ; 3 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 1024

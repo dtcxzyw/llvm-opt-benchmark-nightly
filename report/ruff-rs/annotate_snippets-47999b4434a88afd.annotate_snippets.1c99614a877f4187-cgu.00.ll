@@ -205,7 +205,7 @@ _RNvNtNtCs2sepWsjoOnX_17annotate_snippets8renderer6render27draw_col_separator_no
   %.sroa.0.0.in.i340 = getelementptr inbounds nuw i8, ptr %.sroa.11.16.copyload, i64 8 ; 2 uses
   %i.yx = icmp eq i64 %i.yi, 0                    ; 3 uses
   %.128 = select i1 %.not108, ptr %.sroa.065.0.lcssa.i1547, ptr %.sroa.11.16.copyload ; 3 uses
-  %i.yy = icmp eq ptr %.128, null
+  %i.yy = icmp eq ptr %.128, null                 ; 2 uses
   %.sroa.32.0.in.i.i = getelementptr inbounds nuw i8, ptr %.128, i64 16
   %.sroa.01.0.in.i.i = getelementptr inbounds nuw i8, ptr %.128, i64 8
   %spec.select = and i1 %i.yx, %i.up
@@ -443,7 +443,7 @@ bb.gv:                                            ; preds = %bb.gs
   %i.aas = load i8, ptr %i.uv, align 8, !range !805, !noundef !5 ; 7 uses
   %i.aat = getelementptr inbounds nuw i8, ptr %i.aar, i64 64 ; 2 uses
   %i.aau = load i64, ptr %i.aat, align 8, !range !4, !noundef !5
-  %.not110 = icmp eq i64 %i.aau, -2               ; 5 uses
+  %.not110 = icmp eq i64 %i.aau, -2               ; 6 uses
   %.127 = select i1 %.not110, ptr null, ptr %i.aat
   %i.aav = load i64, ptr %i.aar, align 8, !range !12, !noundef !5 ; 4 uses
   %i.aaw = getelementptr inbounds nuw i8, ptr %i.aar, i64 8
@@ -846,16 +846,19 @@ bb.sk:                                            ; preds = %.noexc481
 _RINvYNtNtNtCs4NRVxsYgnAr_4core3str4iter5LinesNtNtNtNtB9_4iter6traits8iterator8Iterator4foldjNCNvYB3_BH_5count0ECs2sepWsjoOnX_17annotate_snippets.exit.i: ; preds = %.noexc.i280, %_RNvMsf_NtNtCs4NRVxsYgnAr_4core3str4iterINtB5_13SplitInternalcE7get_endCs2sepWsjoOnX_17annotate_snippets.exit.i.i.i.i451
   %.sroa.0.0.i.i275.lcssa.ph = phi i64 [ %i.bqg, %.noexc.i280 ], [ %.sroa.0.0.i.i2751221, %_RNvMsf_NtNtCs4NRVxsYgnAr_4core3str4iterINtB5_13SplitInternalcE7get_endCs2sepWsjoOnX_17annotate_snippets.exit.i.i.i.i451 ]
   %i.bqh = icmp ugt i64 %.sroa.0.0.i.i275.lcssa.ph, 1 ; 4 uses
-  %brmerge656.i = or i1 %i.yy, %.not110
-  br i1 %brmerge656.i, label %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i, label %bb.sl
+  br i1 %.not110, label %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i, label %4
+
+4:                                                ; preds = %_RINvYNtNtNtCs4NRVxsYgnAr_4core3str4iter5LinesNtNtNtNtB9_4iter6traits8iterator8Iterator4foldjNCNvYB3_BH_5count0ECs2sepWsjoOnX_17annotate_snippets.exit.i
+  br i1 %i.yy, label %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i.thread, label %bb.sl
 
 _RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i: ; preds = %bb.sm, %_RINvYNtNtNtCs4NRVxsYgnAr_4core3str4iter5LinesNtNtNtNtB9_4iter6traits8iterator8Iterator4foldjNCNvYB3_BH_5count0ECs2sepWsjoOnX_17annotate_snippets.exit.i
-  %.sroa.0104.0.shrunk.i = phi i1 [ %.not110, %_RINvYNtNtNtCs4NRVxsYgnAr_4core3str4iter5LinesNtNtNtNtB9_4iter6traits8iterator8Iterator4foldjNCNvYB3_BH_5count0ECs2sepWsjoOnX_17annotate_snippets.exit.i ], [ %i.bqj, %bb.sm ] ; 2 uses
+  %.sroa.0104.0.shrunk.i = phi i1 [ %i.bqj, %bb.sm ], [ %i.yy, %_RINvYNtNtNtCs4NRVxsYgnAr_4core3str4iter5LinesNtNtNtNtB9_4iter6traits8iterator8Iterator4foldjNCNvYB3_BH_5count0ECs2sepWsjoOnX_17annotate_snippets.exit.i ] ; 2 uses
+  %or.cond2.not.i = or i1 %.not110, %.sroa.0104.0.shrunk.i
   %.not156.i = icmp eq i64 %i.aav, 0
-  %or.cond186.i = and i1 %.not156.i, %.sroa.0104.0.shrunk.i
+  %or.cond186.i = and i1 %.not156.i, %or.cond2.not.i
   br i1 %or.cond186.i, label %bb.sn, label %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i.thread
 
-bb.sl:                                            ; preds = %_RINvYNtNtNtCs4NRVxsYgnAr_4core3str4iter5LinesNtNtNtNtB9_4iter6traits8iterator8Iterator4foldjNCNvYB3_BH_5count0ECs2sepWsjoOnX_17annotate_snippets.exit.i
+bb.sl:                                            ; preds = %4
   call void @llvm.experimental.noalias.scope.decl(metadata !897)
   call void @llvm.experimental.noalias.scope.decl(metadata !898)
   %.sroa.3.0.in.i.i = getelementptr inbounds nuw i8, ptr %i.aar, i64 80
@@ -872,8 +875,8 @@ bb.sm:                                            ; preds = %bb.sl
   %i.bqj = icmp eq i32 %bcmp.i.i.i321, 0
   br label %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i
 
-_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i.thread: ; preds = %bb.sl, %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i
-  %.sroa.0104.0.shrunk.i550 = phi i1 [ %.sroa.0104.0.shrunk.i, %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i ], [ false, %bb.sl ] ; 3 uses
+_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i.thread: ; preds = %bb.sl, %4, %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i
+  %.not522.i = phi i1 [ false, %4 ], [ %.sroa.0104.0.shrunk.i, %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i ], [ false, %bb.sl ]
   br i1 %.sroa.049.0, label %bb.sr, label %bb.ss
 
 bb.sn:                                            ; preds = %_RNvXs8_NtCscdodAO9FK5_5alloc6borrowINtB5_3CoweENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCs2sepWsjoOnX_17annotate_snippets.exit.i
@@ -951,13 +954,14 @@ bb.sx:                                            ; preds = %.lr.ph1959
 
 bb.sy:                                            ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ab), !noalias !891
+  %.not1.i.not.i = or i1 %.not110, %.not522.i     ; 3 uses
   %.sroa.0108.0.in.i = getelementptr inbounds nuw i8, ptr %i.aar, i64 72
   %.sroa.0108.0.i = load ptr, ptr %.sroa.0108.0.in.i, align 8, !alias.scope !889, !nonnull !5
   %.sroa.5.0.in.i = getelementptr inbounds nuw i8, ptr %i.aar, i64 80
   %.sroa.5.0.i = load i64, ptr %.sroa.5.0.in.i, align 8, !alias.scope !889
-  %.sroa.5.sroa.4.0.i = select i1 %.sroa.0104.0.shrunk.i550, i64 undef, i64 %.sroa.5.0.i
-  %.sroa.5.sroa.0.0.i = select i1 %.sroa.0104.0.shrunk.i550, ptr undef, ptr %.sroa.0108.0.i
-  %.sroa.07.0.i283 = select i1 %.sroa.0104.0.shrunk.i550, i64 -2, i64 -1
+  %.sroa.5.sroa.4.0.i = select i1 %.not1.i.not.i, i64 undef, i64 %.sroa.5.0.i
+  %.sroa.5.sroa.0.0.i = select i1 %.not1.i.not.i, ptr undef, ptr %.sroa.0108.0.i
+  %.sroa.07.0.i283 = select i1 %.not1.i.not.i, i64 -2, i64 -1
   %i.bqw = add i64 %i.bqt, 1
   store i64 %.sroa.07.0.i283, ptr %i.vb, align 8, !noalias !891
   store ptr %.sroa.5.sroa.0.0.i, ptr %.sroa.5.0..sroa_idx.i284, align 8, !noalias !891

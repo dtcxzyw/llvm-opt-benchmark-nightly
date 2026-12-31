@@ -202,8 +202,8 @@ bb.n:                                             ; preds = %bb.l, %bb.j, %bb.f,
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.e
-  %.1225 = phi i64 [ %.0.copyload.i261, %bb.e ], [ %.0224, %bb.n ] ; 4 uses
-  %i.bc = and i64 %.1225, 4294967295              ; 3 uses
+  %.1225 = phi i64 [ %.0.copyload.i261, %bb.e ], [ %.0224, %bb.n ] ; 3 uses
+  %i.bc = and i64 %.1225, 4294967295              ; 4 uses
   %i.bd = icmp ult i64 %.1225, -844424930131968
   %.not231 = icmp eq i64 %i.bc, 0
   %or.cond = or i1 %i.bd, %.not231
@@ -217,7 +217,7 @@ bb.p:                                             ; preds = %bb.o
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i265) #8, !srcloc !13
   %i.bg = and i32 %.0.copyload.i265, 2147483647
   %.not232 = icmp eq i32 %i.bg, 0
-  br i1 %.not232, label %bb.q, label %bb.t
+  br i1 %.not232, label %bb.q, label %bb.u
 
 bb.q:                                             ; preds = %bb.p, %bb.o
   %.val242 = load ptr, ptr %i.e, align 8, !tbaa !12
@@ -267,18 +267,22 @@ bb.s:                                             ; preds = %bb.r
   store i64 %i.by, ptr %i.ca, align 1
   br label %bb.t
 
-bb.t:                                             ; preds = %bb.p, %bb.r, %bb.s
-  %.2 = phi i64 [ %.1225, %bb.r ], [ %i.by, %bb.s ], [ %.1225, %bb.p ] ; 2 uses
-  %.1 = phi i64 [ %i.bc, %bb.r ], [ %i.bx, %bb.s ], [ 1, %bb.p ]
+bb.t:                                             ; preds = %bb.r, %bb.s
+  %.2 = phi i64 [ %.1225, %bb.r ], [ %i.by, %bb.s ] ; 2 uses
+  %.1 = phi i64 [ %i.bc, %bb.r ], [ %i.bx, %bb.s ]
   %i.cb = icmp ult i64 %.2, -844424930131968
   %.not235 = icmp eq i64 %.1, 0
   %or.cond237 = or i1 %i.cb, %.not235
-  br i1 %or.cond237, label %bb.v, label %bb.u
+  br i1 %or.cond237, label %bb.v, label %..thread_crit_edge
 
-bb.u:                                             ; preds = %bb.t
-  %4 = and i64 %.2, 4294967295
+..thread_crit_edge:                               ; preds = %bb.t
+  %.pre = and i64 %.2, 4294967295
+  br label %bb.u
+
+bb.u:                                             ; preds = %..thread_crit_edge, %bb.p
+  %.pre-phi = phi i64 [ %.pre, %..thread_crit_edge ], [ %i.bc, %bb.p ]
   %.val = load ptr, ptr %i.e, align 8, !tbaa !12
-  %i.cc = getelementptr inbounds nuw i8, ptr %.val, i64 %4
+  %i.cc = getelementptr inbounds nuw i8, ptr %.val, i64 %.pre-phi
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 4
   %.0.copyload.i271 = load i32, ptr %i.cd, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i271) #8, !srcloc !13

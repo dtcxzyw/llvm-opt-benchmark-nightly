@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.e
   %i.v = add nuw nsw i64 %4, 4095
   %i.w = and i64 %i.v, 9223372036854771712
-  br label %sz_s2u.exit
+  br label %bb.s
 
 bb.h:                                             ; preds = %bb.a
   %i.x = icmp ult i64 %4, 14337
@@ -302,19 +302,20 @@ sz_s2u_compute.exit64:                            ; preds = %bb.o, %bb.q, %bb.r
   %..0.i = select i1 %i.bp, i64 0, i64 %.0.i61
   br label %sz_s2u.exit
 
-sz_s2u.exit:                                      ; preds = %.thread98, %sz_s2u.exit25.i, %bb.c, %bb.f, %bb.g
-  %12 = phi i64 [ %.0.i24.i, %sz_s2u.exit25.i ], [ %i.k, %bb.c ], [ %i.u, %bb.f ], [ %i.w, %bb.g ], [ %..0.i, %.thread98 ] ; 26 uses
+sz_s2u.exit:                                      ; preds = %.thread98, %sz_s2u.exit25.i, %bb.c, %bb.f
+  %12 = phi i64 [ %.0.i24.i, %sz_s2u.exit25.i ], [ %i.k, %bb.c ], [ %i.u, %bb.f ], [ %..0.i, %.thread98 ] ; 2 uses
   %i.bq = icmp eq i64 %12, 0
   %i.br = icmp samesign ugt i64 %4, 8070450532247928832
   %i.bs = or i1 %i.br, %i.bq
   br i1 %i.bs, label %arena_sdalloc.exit, label %bb.s, !prof !198
 
-bb.s:                                             ; preds = %sz_s2u.exit
+bb.s:                                             ; preds = %bb.g, %sz_s2u.exit
+  %13 = phi i64 [ %i.w, %bb.g ], [ %12, %sz_s2u.exit ] ; 25 uses
   br i1 %7, label %bb.t, label %bb.v, !prof !102
 
 bb.t:                                             ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18
-  %i.bt = call zeroext i1 @je_arena_ralloc_no_move(ptr noundef %0, ptr noundef %2, i64 noundef %3, i64 noundef %12, i64 noundef 0, i1 noundef zeroext %6, ptr noundef nonnull %i.b)
+  %i.bt = call zeroext i1 @je_arena_ralloc_no_move(ptr noundef %0, ptr noundef %2, i64 noundef %3, i64 noundef %13, i64 noundef 0, i1 noundef zeroext %6, ptr noundef nonnull %i.b)
   br i1 %i.bt, label %.critedge, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
@@ -323,7 +324,7 @@ bb.u:                                             ; preds = %bb.t
   %not. = zext nneg i8 %i.bv to i32
   %i.bw = ptrtoint ptr %2 to i64
   %i.bx = getelementptr inbounds nuw i8, ptr %9, i64 8
-  tail call void @je_hook_invoke_expand(i32 noundef %not., ptr noundef %2, i64 noundef %3, i64 noundef %12, i64 noundef %i.bw, ptr noundef nonnull %i.bx) #18
+  tail call void @je_hook_invoke_expand(i32 noundef %not., ptr noundef %2, i64 noundef %3, i64 noundef %13, i64 noundef %i.bw, ptr noundef nonnull %i.bx) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18
   br label %arena_sdalloc.exit
 
@@ -333,23 +334,23 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %.critedge, %bb.s
   %i.by = icmp ugt i64 %3, 16383
-  %i.bz = icmp ugt i64 %12, 16383
+  %i.bz = icmp ugt i64 %13, 16383
   %or.cond = and i1 %i.by, %i.bz
   br i1 %or.cond, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v
-  %i.ca = tail call ptr @je_large_ralloc(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %12, i64 noundef %5, i1 noundef zeroext %6, ptr noundef %8, ptr noundef %9) #18
+  %i.ca = tail call ptr @je_large_ralloc(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %13, i64 noundef %5, i1 noundef zeroext %6, ptr noundef %8, ptr noundef %9) #18
   br label %arena_sdalloc.exit
 
 bb.x:                                             ; preds = %bb.v
   br i1 %i.c, label %bb.y, label %bb.bb
 
 bb.y:                                             ; preds = %bb.x
-  %i.cb = icmp ult i64 %12, 4097                  ; 2 uses
+  %i.cb = icmp ult i64 %13, 4097                  ; 2 uses
   br i1 %i.cb, label %bb.z, label %bb.aa, !prof !102
 
 bb.z:                                             ; preds = %bb.y
-  %i.cc = add nuw nsw i64 %12, 7
+  %i.cc = add nuw nsw i64 %13, 7
   %i.cd = lshr i64 %i.cc, 3
   %i.ce = getelementptr inbounds nuw i8, ptr @je_sz_size2index_tab, i64 %i.cd
   %i.cf = load i8, ptr %i.ce, align 1, !tbaa !103
@@ -357,16 +358,16 @@ bb.z:                                             ; preds = %bb.y
   br label %sz_size2index.exit
 
 bb.aa:                                            ; preds = %bb.y
-  %i.ch = icmp ugt i64 %12, 8070450532247928832
+  %i.ch = icmp ugt i64 %13, 8070450532247928832
   br i1 %i.ch, label %sz_size2index.exit, label %bb.ab, !prof !104
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.ci = shl nuw i64 %12, 1
+  %i.ci = shl nuw i64 %13, 1
   %i.cj = add i64 %i.ci, -1
   %i.ck = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, -2305843009213693952) %i.cj, i1 true) ; 2 uses
   %i.cl = trunc nuw nsw i64 %i.ck to i32
   %i.cm = sub nuw nsw i64 60, %i.ck
-  %i.cn = add nsw i64 %12, -1
+  %i.cn = add nsw i64 %13, -1
   %i.co = lshr i64 %i.cn, %i.cm
   %i.cp = trunc i64 %i.co to i32
   %i.cq = and i32 %i.cp, 3
@@ -426,7 +427,7 @@ bb.ah:                                            ; preds = %cache_bin_alloc_imp
   br i1 %i.dj, label %bb.ai, label %bb.aj, !prof !104
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.dk = tail call ptr @je_arena_malloc_hard(ptr noundef %0, ptr noundef nonnull %i.dh, i64 noundef range(i64 1, 0) %12, i32 noundef %.0.i82, i1 noundef zeroext %6, i1 noundef zeroext true)
+  %i.dk = tail call ptr @je_arena_malloc_hard(ptr noundef %0, ptr noundef nonnull %i.dh, i64 noundef range(i64 1, 0) %13, i32 noundef %.0.i82, i1 noundef zeroext %6, i1 noundef zeroext true)
   br label %.thread
 
 .thread:                                          ; preds = %cache_bin_alloc_impl.exit, %bb.ai
@@ -511,7 +512,7 @@ bb.as:                                            ; preds = %cache_bin_alloc_imp
   br i1 %i.cb, label %bb.at, label %bb.au, !prof !102
 
 bb.at:                                            ; preds = %bb.as
-  %i.ek = add nuw nsw i64 %12, 7
+  %i.ek = add nuw nsw i64 %13, 7
   %i.el = lshr i64 %i.ek, 3
   %i.em = getelementptr inbounds nuw i8, ptr @je_sz_size2index_tab, i64 %i.el
   %i.en = load i8, ptr %i.em, align 1, !tbaa !103
@@ -521,28 +522,28 @@ bb.at:                                            ; preds = %bb.as
   br label %sz_s2u.exit.i86
 
 bb.au:                                            ; preds = %bb.as
-  %i.er = icmp ugt i64 %12, 8070450532247928832
+  %i.er = icmp ugt i64 %13, 8070450532247928832
   br i1 %i.er, label %sz_s2u.exit.i86, label %bb.av, !prof !104
 
 bb.av:                                            ; preds = %bb.au
-  %i.es = icmp samesign ugt i64 %12, 14336
+  %i.es = icmp samesign ugt i64 %13, 14336
   %i.et = load i8, ptr @je_opt_disable_large_size_classes, align 1, !range !96
   %i.eu = trunc nuw i8 %i.et to i1
   %or.cond84 = select i1 %i.es, i1 %i.eu, i1 false
   br i1 %or.cond84, label %bb.ax, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
-  %i.ev = shl nuw i64 %12, 1
+  %i.ev = shl nuw i64 %13, 1
   %i.ew = add i64 %i.ev, -1
   %i.ex = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, -2305843009213693952) %i.ew, i1 true) ; 2 uses
   %notmask.i.i85 = ashr exact i64 -1152921504606846976, %i.ex
   %i.ey = lshr i64 1152921504606846975, %i.ex
-  %i.ez = add nuw nsw i64 %i.ey, %12
+  %i.ez = add nuw nsw i64 %i.ey, %13
   %i.fa = and i64 %i.ez, %notmask.i.i85
   br label %sz_s2u.exit.i86
 
 bb.ax:                                            ; preds = %bb.av
-  %i.fb = add nuw nsw i64 %12, 4095
+  %i.fb = add nuw nsw i64 %13, 4095
   %i.fc = and i64 %i.fb, 9223372036854771712
   br label %sz_s2u.exit.i86
 
@@ -570,18 +571,18 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay, %sz_
   br label %arena_ralloc_move_helper.exit
 
 .critedge.i:                                      ; preds = %bb.an, %bb.am, %sz_size2index.exit
-  %i.fk = tail call ptr @je_arena_malloc_hard(ptr noundef %0, ptr noundef %1, i64 noundef range(i64 1, 0) %12, i32 noundef %.0.i82, i1 noundef zeroext %6, i1 noundef zeroext %7)
+  %i.fk = tail call ptr @je_arena_malloc_hard(ptr noundef %0, ptr noundef %1, i64 noundef range(i64 1, 0) %13, i32 noundef %.0.i82, i1 noundef zeroext %6, i1 noundef zeroext %7)
   br label %arena_ralloc_move_helper.exit
 
 bb.bb:                                            ; preds = %bb.x
-  %i.fl = icmp ult i64 %12, 14337
+  %i.fl = icmp ult i64 %13, 14337
   %i.fm = icmp samesign ult i64 %5, 4097
   %or.cond.i87 = and i1 %i.fm, %i.fl
   br i1 %or.cond.i87, label %bb.bc, label %bb.bg
 
 bb.bc:                                            ; preds = %bb.bb
   %i.fn = add nsw i64 %5, -1
-  %i.fo = add nuw nsw i64 %i.fn, %12
+  %i.fo = add nuw nsw i64 %i.fn, %13
   %i.fp = sub nsw i64 0, %5
   %i.fq = and i64 %i.fo, %i.fp                    ; 5 uses
   %i.fr = icmp samesign ult i64 %i.fq, 4097
@@ -620,11 +621,11 @@ sz_s2u.exit25.i89:                                ; preds = %bb.bf, %bb.bd
   br i1 %i.gi, label %sz_sa2u.exit93, label %.thread58
 
 bb.bg:                                            ; preds = %bb.bb
-  %i.gj = icmp ult i64 %12, 16385
+  %i.gj = icmp ult i64 %13, 16385
   br i1 %i.gj, label %.thread58, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
-  %i.gk = icmp ugt i64 %12, 8070450532247928832
+  %i.gk = icmp ugt i64 %13, 8070450532247928832
   br i1 %i.gk, label %arena_sdalloc.exit, label %bb.bi, !prof !104
 
 bb.bi:                                            ; preds = %bb.bh
@@ -633,7 +634,7 @@ bb.bi:                                            ; preds = %bb.bh
   br i1 %i.gm, label %sz_s2u_compute.exit25, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.gn = shl nuw i64 %12, 1
+  %i.gn = shl nuw i64 %13, 1
   %i.go = add i64 %i.gn, -1
   %i.gp = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, -2305843009213693952) %i.go, i1 true) ; 2 uses
   %notmask.i90 = ashr exact i64 -1152921504606846976, %i.gp
@@ -643,9 +644,9 @@ bb.bj:                                            ; preds = %bb.bi
 sz_s2u_compute.exit25:                            ; preds = %bb.bi, %bb.bj
   %.sink76 = phi i64 [ %i.gq, %bb.bj ], [ 4095, %bb.bi ]
   %notmask.i.sink = phi i64 [ %notmask.i90, %bb.bj ], [ 9223372036854771712, %bb.bi ]
-  %i.gr = add nuw nsw i64 %.sink76, %12
+  %i.gr = add nuw nsw i64 %.sink76, %13
   %i.gs = and i64 %i.gr, %notmask.i.sink          ; 2 uses
-  %i.gt = icmp samesign ult i64 %i.gs, %12
+  %i.gt = icmp samesign ult i64 %i.gs, %13
   br i1 %i.gt, label %arena_sdalloc.exit, label %.thread58
 
 .thread58:                                        ; preds = %bb.be, %sz_s2u.exit25.i89, %sz_s2u_compute.exit25, %bb.bg
@@ -686,7 +687,7 @@ isdalloct.exit:                                   ; preds = %arena_ralloc_move_h
   %i.hl = trunc nuw i8 %i.hk to i1
   %i.hm = select i1 %i.hl, i32 3, i32 4
   call void @je_hook_invoke_dalloc(i32 noundef %i.hm, ptr noundef %2, ptr noundef nonnull %i.hj) #18
-  %i.hn = call i64 @llvm.umin.i64(i64 %12, i64 %3)
+  %i.hn = call i64 @llvm.umin.i64(i64 %13, i64 %3)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.0, ptr align 1 %2, i64 %i.hn, i1 false)
   %i.ho = icmp eq ptr %0, null
   %i.hp = icmp eq ptr %8, null

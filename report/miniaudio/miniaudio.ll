@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.b
   %or.cond5.i = select i1 %i.i, i1 true, i1 %i.j
   br i1 %or.cond5.i, label %ma_channel_map_copy.exit, label %.preheader.i, !llvm.loop !5
 
-ma_channel_map_copy.exit:                         ; preds = %.preheader.i, %bb.d, %bb.c, %bb.a
+ma_channel_map_copy.exit:                         ; preds = %.preheader.i, %bb.d, %bb.a, %bb.c
   ret void
 }
 
@@ -608,8 +608,8 @@ bb.j:                                             ; preds = %bb.j, %.preheader.i
   %i.an = atomicrmw volatile xchg ptr %i.am, i64 %i.ai seq_cst, align 8 ; 0 uses
   br label %ma_paged_audio_buffer_data_allocate_page.exit
 
-ma_paged_audio_buffer_data_allocate_page.exit:    ; preds = %.thread.i, %ma_malloc.exit.i, %bb.d, %bb.b, %bb.a
-  %.0 = phi i32 [ -4, %bb.b ], [ -4, %ma_malloc.exit.i ], [ -4, %bb.d ], [ -2, %bb.a ], [ 0, %.thread.i ]
+ma_paged_audio_buffer_data_allocate_page.exit:    ; preds = %ma_malloc.exit.i, %bb.d, %bb.b, %bb.a, %.thread.i
+  %.0 = phi i32 [ 0, %.thread.i ], [ -4, %ma_malloc.exit.i ], [ -4, %bb.d ], [ -2, %bb.a ], [ -4, %bb.b ]
   ret i32 %.0
 }
 
@@ -1012,7 +1012,7 @@ bb.ae:                                            ; preds = %ma_dr_mp3_bs_get_bi
   %i.fd = sext i32 %i.fc to i64
   %i.fe = getelementptr inbounds i8, ptr %i.eq, i64 %i.fd ; 10 uses
   %i.ff = load i8, ptr %i.fe, align 1, !tbaa !119
-  switch i8 %i.ff, label %.thread330.i [
+  switch i8 %i.ff, label %.thread332.i [
     i8 88, label %bb.af
     i8 73, label %bb.ai
   ]
@@ -1021,13 +1021,13 @@ bb.af:                                            ; preds = %bb.ae
   %i.fg = getelementptr inbounds nuw i8, ptr %i.fe, i64 1
   %i.fh = load i8, ptr %i.fg, align 1, !tbaa !119
   %i.fi = icmp eq i8 %i.fh, 105
-  br i1 %i.fi, label %bb.ag, label %.thread330.i
+  br i1 %i.fi, label %bb.ag, label %.thread332.i
 
 bb.ag:                                            ; preds = %bb.af
   %i.fj = getelementptr inbounds nuw i8, ptr %i.fe, i64 2
   %i.fk = load i8, ptr %i.fj, align 1, !tbaa !119
   %i.fl = icmp eq i8 %i.fk, 110
-  br i1 %i.fl, label %bb.ah, label %.thread330.i
+  br i1 %i.fl, label %bb.ah, label %.thread332.i
 
 bb.ah:                                            ; preds = %bb.ag
   %i.fm = getelementptr inbounds nuw i8, ptr %i.fe, i64 3
@@ -1039,13 +1039,13 @@ bb.ai:                                            ; preds = %bb.ae
   %i.fp = getelementptr inbounds nuw i8, ptr %i.fe, i64 1
   %i.fq = load i8, ptr %i.fp, align 1, !tbaa !119
   %i.fr = icmp eq i8 %i.fq, 110
-  br i1 %i.fr, label %bb.aj, label %.thread330.i
+  br i1 %i.fr, label %bb.aj, label %.thread332.i
 
 bb.aj:                                            ; preds = %bb.ai
   %i.fs = getelementptr inbounds nuw i8, ptr %i.fe, i64 2
   %i.ft = load i8, ptr %i.fs, align 1, !tbaa !119
   %i.fu = icmp eq i8 %i.ft, 102
-  br i1 %i.fu, label %bb.ak, label %.thread330.i
+  br i1 %i.fu, label %bb.ak, label %.thread332.i
 
 bb.ak:                                            ; preds = %bb.aj
   %i.fv = getelementptr inbounds nuw i8, ptr %i.fe, i64 3
@@ -1053,9 +1053,9 @@ bb.ak:                                            ; preds = %bb.aj
   %i.fx = icmp eq i8 %i.fw, 111
   br label %.thread330.i
 
-.thread330.i:                                     ; preds = %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae
-  %10 = phi i1 [ false, %bb.aj ], [ false, %bb.ai ], [ false, %bb.ae ], [ false, %bb.ak ], [ %i.fo, %bb.ah ], [ false, %bb.af ], [ false, %bb.ag ] ; 2 uses
-  %11 = phi i1 [ false, %bb.aj ], [ false, %bb.ai ], [ false, %bb.ae ], [ %i.fx, %bb.ak ], [ false, %bb.ah ], [ false, %bb.af ], [ false, %bb.ag ] ; 2 uses
+.thread330.i:                                     ; preds = %bb.ak, %bb.ah
+  %10 = phi i1 [ false, %bb.ak ], [ %i.fo, %bb.ah ] ; 2 uses
+  %11 = phi i1 [ %i.fx, %bb.ak ], [ false, %bb.ah ] ; 2 uses
   %or.cond59.i = select i1 %10, i1 true, i1 %11
   br i1 %or.cond59.i, label %bb.al, label %.thread332.i
 
@@ -1154,7 +1154,7 @@ bb.au:                                            ; preds = %bb.at, %bb.as, %bb.
   %.not300.i = icmp eq i32 %.0248.i, -1
   br i1 %.not300.i, label %bb.az, label %bb.ay
 
-.thread332.i:                                     ; preds = %.thread330.i, %ma_dr_mp3_bs_get_bits.exit.i
+.thread332.i:                                     ; preds = %.thread330.i, %bb.aj, %bb.ai, %bb.ag, %bb.af, %bb.ae, %ma_dr_mp3_bs_get_bits.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #55
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #55
   br label %bb.az
@@ -1557,7 +1557,7 @@ bb.w:                                             ; preds = %ma_dr_mp3_bs_get_bi
   %i.dm = sext i32 %i.dl to i64
   %i.dn = getelementptr inbounds i8, ptr %i.cz, i64 %i.dm ; 10 uses
   %i.do = load i8, ptr %i.dn, align 1, !tbaa !119
-  switch i8 %i.do, label %.thread330.i [
+  switch i8 %i.do, label %.thread332.i [
     i8 88, label %bb.x
     i8 73, label %bb.aa
   ]
@@ -1566,13 +1566,13 @@ bb.x:                                             ; preds = %bb.w
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dn, i64 1
   %i.dq = load i8, ptr %i.dp, align 1, !tbaa !119
   %i.dr = icmp eq i8 %i.dq, 105
-  br i1 %i.dr, label %bb.y, label %.thread330.i
+  br i1 %i.dr, label %bb.y, label %.thread332.i
 
 bb.y:                                             ; preds = %bb.x
   %i.ds = getelementptr inbounds nuw i8, ptr %i.dn, i64 2
   %i.dt = load i8, ptr %i.ds, align 1, !tbaa !119
   %i.du = icmp eq i8 %i.dt, 110
-  br i1 %i.du, label %bb.z, label %.thread330.i
+  br i1 %i.du, label %bb.z, label %.thread332.i
 
 bb.z:                                             ; preds = %bb.y
   %i.dv = getelementptr inbounds nuw i8, ptr %i.dn, i64 3
@@ -1584,13 +1584,13 @@ bb.aa:                                            ; preds = %bb.w
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dn, i64 1
   %i.dz = load i8, ptr %i.dy, align 1, !tbaa !119
   %i.ea = icmp eq i8 %i.dz, 110
-  br i1 %i.ea, label %bb.ab, label %.thread330.i
+  br i1 %i.ea, label %bb.ab, label %.thread332.i
 
 bb.ab:                                            ; preds = %bb.aa
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dn, i64 2
   %i.ec = load i8, ptr %i.eb, align 1, !tbaa !119
   %i.ed = icmp eq i8 %i.ec, 102
-  br i1 %i.ed, label %bb.ac, label %.thread330.i
+  br i1 %i.ed, label %bb.ac, label %.thread332.i
 
 bb.ac:                                            ; preds = %bb.ab
   %i.ee = getelementptr inbounds nuw i8, ptr %i.dn, i64 3
@@ -1598,9 +1598,9 @@ bb.ac:                                            ; preds = %bb.ab
   %i.eg = icmp eq i8 %i.ef, 111
   br label %.thread330.i
 
-.thread330.i:                                     ; preds = %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w
-  %6 = phi i1 [ false, %bb.ab ], [ false, %bb.aa ], [ false, %bb.w ], [ false, %bb.ac ], [ %i.dx, %bb.z ], [ false, %bb.x ], [ false, %bb.y ] ; 2 uses
-  %7 = phi i1 [ false, %bb.ab ], [ false, %bb.aa ], [ false, %bb.w ], [ %i.eg, %bb.ac ], [ false, %bb.z ], [ false, %bb.x ], [ false, %bb.y ] ; 2 uses
+.thread330.i:                                     ; preds = %bb.ac, %bb.z
+  %6 = phi i1 [ false, %bb.ac ], [ %i.dx, %bb.z ] ; 2 uses
+  %7 = phi i1 [ %i.eg, %bb.ac ], [ false, %bb.z ] ; 2 uses
   %or.cond59.i = select i1 %6, i1 true, i1 %7
   br i1 %or.cond59.i, label %bb.ad, label %.thread332.i
 
@@ -1699,7 +1699,7 @@ bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.
   %.not300.i = icmp eq i32 %.0248.i, -1
   br i1 %.not300.i, label %ma_dr_mp3_init_internal.exit, label %bb.aq
 
-.thread332.i:                                     ; preds = %.thread330.i, %ma_dr_mp3_bs_get_bits.exit.i
+.thread332.i:                                     ; preds = %.thread330.i, %bb.ab, %bb.aa, %bb.y, %bb.x, %bb.w, %ma_dr_mp3_bs_get_bits.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #55
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #55
   br label %ma_dr_mp3_init_internal.exit
@@ -2102,7 +2102,7 @@ bb.w:                                             ; preds = %ma_dr_mp3_bs_get_bi
   %i.dm = sext i32 %i.dl to i64
   %i.dn = getelementptr inbounds i8, ptr %i.cz, i64 %i.dm ; 10 uses
   %i.do = load i8, ptr %i.dn, align 1, !tbaa !119
-  switch i8 %i.do, label %.thread330.i [
+  switch i8 %i.do, label %.thread332.i [
     i8 88, label %bb.x
     i8 73, label %bb.aa
   ]
@@ -2111,13 +2111,13 @@ bb.x:                                             ; preds = %bb.w
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dn, i64 1
   %i.dq = load i8, ptr %i.dp, align 1, !tbaa !119
   %i.dr = icmp eq i8 %i.dq, 105
-  br i1 %i.dr, label %bb.y, label %.thread330.i
+  br i1 %i.dr, label %bb.y, label %.thread332.i
 
 bb.y:                                             ; preds = %bb.x
   %i.ds = getelementptr inbounds nuw i8, ptr %i.dn, i64 2
   %i.dt = load i8, ptr %i.ds, align 1, !tbaa !119
   %i.du = icmp eq i8 %i.dt, 110
-  br i1 %i.du, label %bb.z, label %.thread330.i
+  br i1 %i.du, label %bb.z, label %.thread332.i
 
 bb.z:                                             ; preds = %bb.y
   %i.dv = getelementptr inbounds nuw i8, ptr %i.dn, i64 3
@@ -2129,13 +2129,13 @@ bb.aa:                                            ; preds = %bb.w
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dn, i64 1
   %i.dz = load i8, ptr %i.dy, align 1, !tbaa !119
   %i.ea = icmp eq i8 %i.dz, 110
-  br i1 %i.ea, label %bb.ab, label %.thread330.i
+  br i1 %i.ea, label %bb.ab, label %.thread332.i
 
 bb.ab:                                            ; preds = %bb.aa
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dn, i64 2
   %i.ec = load i8, ptr %i.eb, align 1, !tbaa !119
   %i.ed = icmp eq i8 %i.ec, 102
-  br i1 %i.ed, label %bb.ac, label %.thread330.i
+  br i1 %i.ed, label %bb.ac, label %.thread332.i
 
 bb.ac:                                            ; preds = %bb.ab
   %i.ee = getelementptr inbounds nuw i8, ptr %i.dn, i64 3
@@ -2143,9 +2143,9 @@ bb.ac:                                            ; preds = %bb.ab
   %i.eg = icmp eq i8 %i.ef, 111
   br label %.thread330.i
 
-.thread330.i:                                     ; preds = %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w
-  %6 = phi i1 [ false, %bb.ab ], [ false, %bb.aa ], [ false, %bb.w ], [ false, %bb.ac ], [ %i.dx, %bb.z ], [ false, %bb.x ], [ false, %bb.y ] ; 2 uses
-  %7 = phi i1 [ false, %bb.ab ], [ false, %bb.aa ], [ false, %bb.w ], [ %i.eg, %bb.ac ], [ false, %bb.z ], [ false, %bb.x ], [ false, %bb.y ] ; 2 uses
+.thread330.i:                                     ; preds = %bb.ac, %bb.z
+  %6 = phi i1 [ false, %bb.ac ], [ %i.dx, %bb.z ] ; 2 uses
+  %7 = phi i1 [ %i.eg, %bb.ac ], [ false, %bb.z ] ; 2 uses
   %or.cond59.i = select i1 %6, i1 true, i1 %7
   br i1 %or.cond59.i, label %bb.ad, label %.thread332.i
 
@@ -2244,7 +2244,7 @@ bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.
   %.not300.i = icmp eq i32 %.0248.i, -1
   br i1 %.not300.i, label %ma_dr_mp3_init_internal.exit, label %bb.aq
 
-.thread332.i:                                     ; preds = %.thread330.i, %ma_dr_mp3_bs_get_bits.exit.i
+.thread332.i:                                     ; preds = %.thread330.i, %bb.ab, %bb.aa, %bb.y, %bb.x, %bb.w, %ma_dr_mp3_bs_get_bits.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #55
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #55
   br label %ma_dr_mp3_init_internal.exit
@@ -2647,7 +2647,7 @@ bb.bq:                                            ; preds = %bb.bp
   call fastcc void @ma_resource_manager_inline_notification_wait(ptr noundef %10)
   br label %ma_free.exit112.thread
 
-bb.br:                                            ; preds = %bb.bo, %bb.bn, %bb.bm
+bb.br:                                            ; preds = %bb.bm, %bb.bn, %bb.bo
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #55
   %i.it = getelementptr inbounds nuw i8, ptr %.0122, i64 8
   %i.iu = atomicrmw xchg ptr %i.it, i32 %spec.store.select seq_cst, align 8 ; 0 uses
@@ -2661,7 +2661,7 @@ bb.bs:                                            ; preds = %bb.bg
   %i.iy = icmp eq ptr %.0122, null
   br i1 %i.iy, label %ma_free.exit112.thread, label %bb.bt
 
-.sink.split:                                      ; preds = %ma_free.exit109, %bb.bk, %bb.br
+.sink.split:                                      ; preds = %bb.bk, %ma_free.exit109, %bb.br
   %.3177183.ph = phi i32 [ %i.ik, %bb.br ], [ %i.if, %bb.bk ], [ %i.ii, %ma_free.exit109 ]
   call fastcc void @ma_resource_manager_data_buffer_node_remove(ptr noundef %0, ptr noundef nonnull %.0122)
   br label %bb.bt
@@ -2678,8 +2678,8 @@ bb.bu:                                            ; preds = %bb.bt
   call void %i.ja(ptr noundef nonnull %.0122, ptr noundef %i.jb) #55, !inline_history !134
   br label %ma_free.exit112.thread
 
-ma_free.exit112.thread:                           ; preds = %.thread178, %bb.bh, %bb.bp, %bb.bq, %bb.br, %bb.bs, %bb.bt, %bb.bu
-  %.3127130 = phi i32 [ 0, %bb.br ], [ %.3177183, %bb.bu ], [ %.3177183, %bb.bt ], [ -3, %bb.bs ], [ 0, %bb.bq ], [ 0, %bb.bp ], [ 0, %bb.bh ], [ 0, %.thread178 ] ; 3 uses
+ma_free.exit112.thread:                           ; preds = %bb.bh, %bb.bp, %bb.bq, %bb.br, %.thread178, %bb.bs, %bb.bt, %bb.bu
+  %.3127130 = phi i32 [ 0, %.thread178 ], [ %.3177183, %bb.bu ], [ %.3177183, %bb.bt ], [ -3, %bb.bs ], [ 0, %bb.br ], [ 0, %bb.bq ], [ 0, %bb.bp ], [ 0, %bb.bh ] ; 3 uses
   %i.jc = getelementptr inbounds nuw i8, ptr %.0122, i64 20
   %i.jd = load i32, ptr %i.jc, align 4, !tbaa !889
   %.not91 = icmp eq i32 %i.jd, 0
@@ -3082,7 +3082,7 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.ee, label %.loopexit318, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  br i1 %.not139, label %ma_dr_flac__free_from_callbacks.exit425, label %bb.ad
+  br i1 %.not139, label %bb.dx, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.ef = zext nneg i32 %i.eb to i64              ; 4 uses
@@ -3199,7 +3199,7 @@ bb.ar:                                            ; preds = %bb.aa
   br i1 %i.fd, label %.loopexit318, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar
-  br i1 %.not139, label %ma_dr_flac__free_from_callbacks.exit425, label %bb.at
+  br i1 %.not139, label %bb.dx, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
   %i.fe = zext nneg i32 %i.eb to i64              ; 6 uses
@@ -3304,7 +3304,7 @@ bb.bi:                                            ; preds = %bb.aa
   br i1 %i.gh, label %.loopexit318, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
-  br i1 %.not139, label %ma_dr_flac__free_from_callbacks.exit425, label %bb.bk
+  br i1 %.not139, label %bb.dx, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
   %i.gi = zext nneg i32 %i.eb to i64              ; 5 uses
@@ -3504,7 +3504,7 @@ bb.bz:                                            ; preds = %bb.aa
   br i1 %i.im, label %.loopexit318, label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz
-  br i1 %.not139, label %ma_dr_flac__free_from_callbacks.exit425, label %bb.cb
+  br i1 %.not139, label %bb.dx, label %bb.cb
 
 bb.cb:                                            ; preds = %bb.ca
   %i.in = call i64 %.0116(ptr noundef %.0113, ptr noundef nonnull %i.dg, i64 noundef 4) #55, !inline_history !2960
@@ -3822,14 +3822,16 @@ ma_dr_flac__free_from_callbacks.exit425.sink.split: ; preds = %bb.bh, %bb.bd, %.
   call void %.sroa.83.0(ptr noundef nonnull %.0.i461.sink, ptr noundef %.sroa.0.0) #55
   br label %ma_dr_flac__free_from_callbacks.exit425
 
-ma_dr_flac__free_from_callbacks.exit425:          ; preds = %ma_dr_flac__free_from_callbacks.exit425.sink.split, %bb.dp, %bb.dn, %bb.dk, %bb.ca, %bb.bj, %bb.as, %bb.ak, %bb.ac
-  %.1333 = phi i64 [ %.0332227, %bb.dk ], [ %.0332227, %bb.dp ], [ %.0332227, %bb.dn ], [ %.0332227, %bb.ac ], [ %.0332227, %bb.ca ], [ %i.ec, %bb.ak ], [ %.0332227, %bb.bj ], [ %.0332227, %bb.as ], [ %.1333.ph, %ma_dr_flac__free_from_callbacks.exit425.sink.split ] ; 3 uses
-  %.1330 = phi i32 [ %.0329228, %bb.dk ], [ %.0329228, %bb.dp ], [ %.0329228, %bb.dn ], [ %.0329228, %bb.ac ], [ %.0329228, %bb.ca ], [ %i.eb, %bb.ak ], [ %.0329228, %bb.bj ], [ %.0329228, %bb.as ], [ %.1330.ph, %ma_dr_flac__free_from_callbacks.exit425.sink.split ] ; 3 uses
+ma_dr_flac__free_from_callbacks.exit425:          ; preds = %ma_dr_flac__free_from_callbacks.exit425.sink.split, %bb.dp, %bb.dn, %bb.dk, %bb.ak
+  %.1333 = phi i64 [ %.0332227, %bb.dk ], [ %.0332227, %bb.dp ], [ %.0332227, %bb.dn ], [ %i.ec, %bb.ak ], [ %.1333.ph, %ma_dr_flac__free_from_callbacks.exit425.sink.split ] ; 2 uses
+  %.1330 = phi i32 [ %.0329228, %bb.dk ], [ %.0329228, %bb.dp ], [ %.0329228, %bb.dn ], [ %i.eb, %bb.ak ], [ %.1330.ph, %ma_dr_flac__free_from_callbacks.exit425.sink.split ] ; 2 uses
   %i.lr = icmp ne i32 %i.eb, 0
   %or.cond15146 = and i1 %.not139, %i.lr
   br i1 %or.cond15146, label %bb.dx, label %ma_dr_flac__free_from_callbacks.exit425.thread
 
-bb.dx:                                            ; preds = %ma_dr_flac__free_from_callbacks.exit425
+bb.dx:                                            ; preds = %bb.ac, %bb.as, %bb.bj, %bb.ca, %ma_dr_flac__free_from_callbacks.exit425
+  %.133089 = phi i32 [ %.1330, %ma_dr_flac__free_from_callbacks.exit425 ], [ %.0329228, %bb.ca ], [ %.0329228, %bb.bj ], [ %.0329228, %bb.as ], [ %.0329228, %bb.ac ] ; 2 uses
+  %.133388 = phi i64 [ %.1333, %ma_dr_flac__free_from_callbacks.exit425 ], [ %.0332227, %bb.ca ], [ %.0332227, %bb.bj ], [ %.0332227, %bb.as ], [ %.0332227, %bb.ac ] ; 2 uses
   %i.ls = call i32 %.0115(ptr noundef %.0113, i32 noundef %i.eb, i32 noundef 1) #55, !inline_history !2960
   %.not410 = icmp eq i32 %i.ls, 0
   br i1 %.not410, label %.thread81, label %ma_dr_flac__free_from_callbacks.exit425.thread
@@ -3845,8 +3847,8 @@ ma_dr_flac__free_from_callbacks.exit425.thread.thread: ; preds = %bb.dl, %bb.do
   br label %ma_dr_flac__free_from_callbacks.exit
 
 ma_dr_flac__free_from_callbacks.exit425.thread:   ; preds = %bb.dm, %bb.do, %bb.aj, %ma_dr_flac__free_from_callbacks.exit485, %bb.dj, %.thread72, %bb.dw, %bb.dx, %ma_dr_flac__free_from_callbacks.exit425
-  %.133080 = phi i32 [ %.1330, %ma_dr_flac__free_from_callbacks.exit425 ], [ %.1330, %bb.dx ], [ %.0329228, %bb.dw ], [ %.0329228, %bb.aj ], [ %.0329228, %.thread72 ], [ %.0329228, %bb.do ], [ %.0329228, %bb.dj ], [ %.0329228, %bb.dm ], [ %.0329228, %ma_dr_flac__free_from_callbacks.exit485 ] ; 2 uses
-  %.133379 = phi i64 [ %.1333, %ma_dr_flac__free_from_callbacks.exit425 ], [ %.1333, %bb.dx ], [ %.0332227, %bb.dw ], [ %.0332227, %bb.aj ], [ %.0332227, %.thread72 ], [ %.0332227, %bb.do ], [ %.0332227, %bb.dj ], [ %.0332227, %bb.dm ], [ %.0332227, %ma_dr_flac__free_from_callbacks.exit485 ] ; 2 uses
+  %.133080 = phi i32 [ %.1330, %ma_dr_flac__free_from_callbacks.exit425 ], [ %.133089, %bb.dx ], [ %.0329228, %bb.dw ], [ %.0329228, %bb.aj ], [ %.0329228, %.thread72 ], [ %.0329228, %bb.do ], [ %.0329228, %bb.dj ], [ %.0329228, %bb.dm ], [ %.0329228, %ma_dr_flac__free_from_callbacks.exit485 ] ; 2 uses
+  %.133379 = phi i64 [ %.1333, %ma_dr_flac__free_from_callbacks.exit425 ], [ %.133388, %bb.dx ], [ %.0332227, %bb.dw ], [ %.0332227, %bb.aj ], [ %.0332227, %.thread72 ], [ %.0332227, %bb.do ], [ %.0332227, %bb.dj ], [ %.0332227, %bb.dm ], [ %.0332227, %ma_dr_flac__free_from_callbacks.exit485 ] ; 2 uses
   %i.lx = zext nneg i32 %i.eb to i64
   %i.ly = add i64 %i.ec, %i.lx                    ; 2 uses
   %.not411 = icmp sgt i32 %i.dx, -1
@@ -3886,8 +3888,8 @@ bb.dz:                                            ; preds = %.loopexit318
 
 ma_dr_flac__free_from_callbacks.exit:             ; preds = %ma_dr_flac__free_from_callbacks.exit425.thread, %.thread81, %ma_dr_flac__free_from_callbacks.exit425.thread.thread
   %.1336.ph = phi i64 [ %i.lw, %ma_dr_flac__free_from_callbacks.exit425.thread.thread ], [ %i.lu, %.thread81 ], [ %i.ly, %ma_dr_flac__free_from_callbacks.exit425.thread ]
-  %.2334.ph = phi i64 [ %.0332227, %ma_dr_flac__free_from_callbacks.exit425.thread.thread ], [ %.1333, %.thread81 ], [ %.133379, %ma_dr_flac__free_from_callbacks.exit425.thread ]
-  %.2331.ph = phi i32 [ %.0329228, %ma_dr_flac__free_from_callbacks.exit425.thread.thread ], [ %.1330, %.thread81 ], [ %.133080, %ma_dr_flac__free_from_callbacks.exit425.thread ]
+  %.2334.ph = phi i64 [ %.0332227, %ma_dr_flac__free_from_callbacks.exit425.thread.thread ], [ %.133388, %.thread81 ], [ %.133379, %ma_dr_flac__free_from_callbacks.exit425.thread ]
+  %.2331.ph = phi i32 [ %.0329228, %ma_dr_flac__free_from_callbacks.exit425.thread.thread ], [ %.133089, %.thread81 ], [ %.133080, %ma_dr_flac__free_from_callbacks.exit425.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #55
   %i.mc = udiv i32 %.2331.ph, 18                  ; 2 uses
   %i.md = mul nuw nsw i32 %i.mc, 24
@@ -4290,7 +4292,7 @@ bb.bf:                                            ; preds = %ma_dr_mp3_bs_get_bi
   %i.ge = sext i32 %i.gd to i64                   ; 2 uses
   %i.gf = getelementptr inbounds i8, ptr %i.fr, i64 %i.ge ; 11 uses
   %i.gg = load i8, ptr %i.gf, align 1, !tbaa !119
-  switch i8 %i.gg, label %.thread330 [
+  switch i8 %i.gg, label %.thread332 [
     i8 88, label %bb.bg
     i8 73, label %bb.bj
   ]
@@ -4299,13 +4301,13 @@ bb.bg:                                            ; preds = %bb.bf
   %i.gh = getelementptr inbounds nuw i8, ptr %i.gf, i64 1
   %i.gi = load i8, ptr %i.gh, align 1, !tbaa !119
   %i.gj = icmp eq i8 %i.gi, 105
-  br i1 %i.gj, label %bb.bh, label %.thread330
+  br i1 %i.gj, label %bb.bh, label %.thread332
 
 bb.bh:                                            ; preds = %bb.bg
   %i.gk = getelementptr inbounds nuw i8, ptr %i.gf, i64 2
   %i.gl = load i8, ptr %i.gk, align 1, !tbaa !119
   %i.gm = icmp eq i8 %i.gl, 110
-  br i1 %i.gm, label %bb.bi, label %.thread330
+  br i1 %i.gm, label %bb.bi, label %.thread332
 
 bb.bi:                                            ; preds = %bb.bh
   %i.gn = getelementptr inbounds nuw i8, ptr %i.gf, i64 3
@@ -4317,13 +4319,13 @@ bb.bj:                                            ; preds = %bb.bf
   %i.gq = getelementptr inbounds nuw i8, ptr %i.gf, i64 1
   %i.gr = load i8, ptr %i.gq, align 1, !tbaa !119
   %i.gs = icmp eq i8 %i.gr, 110
-  br i1 %i.gs, label %bb.bk, label %.thread330
+  br i1 %i.gs, label %bb.bk, label %.thread332
 
 bb.bk:                                            ; preds = %bb.bj
   %i.gt = getelementptr inbounds nuw i8, ptr %i.gf, i64 2
   %i.gu = load i8, ptr %i.gt, align 1, !tbaa !119
   %i.gv = icmp eq i8 %i.gu, 102
-  br i1 %i.gv, label %bb.bl, label %.thread330
+  br i1 %i.gv, label %bb.bl, label %.thread332
 
 bb.bl:                                            ; preds = %bb.bk
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gf, i64 3
@@ -4331,9 +4333,9 @@ bb.bl:                                            ; preds = %bb.bk
   %i.gy = icmp eq i8 %i.gx, 111
   br label %.thread330
 
-.thread330:                                       ; preds = %bb.bf, %bb.bg, %bb.bh, %bb.bi, %bb.bl, %bb.bk, %bb.bj
-  %15 = phi i1 [ false, %bb.bk ], [ false, %bb.bj ], [ false, %bb.bf ], [ false, %bb.bl ], [ %i.gp, %bb.bi ], [ false, %bb.bg ], [ false, %bb.bh ] ; 3 uses
-  %16 = phi i1 [ false, %bb.bk ], [ false, %bb.bj ], [ false, %bb.bf ], [ %i.gy, %bb.bl ], [ false, %bb.bi ], [ false, %bb.bg ], [ false, %bb.bh ] ; 2 uses
+.thread330:                                       ; preds = %bb.bi, %bb.bl
+  %15 = phi i1 [ false, %bb.bl ], [ %i.gp, %bb.bi ] ; 3 uses
+  %16 = phi i1 [ %i.gy, %bb.bl ], [ false, %bb.bi ] ; 2 uses
   %or.cond59 = select i1 %15, i1 true, i1 %16
   br i1 %or.cond59, label %bb.bm, label %.thread332
 
@@ -4444,7 +4446,7 @@ bb.bx:                                            ; preds = %bb.bw
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #55
   br label %bb.by
 
-.thread332:                                       ; preds = %ma_dr_mp3_bs_get_bits.exit, %.thread330
+.thread332:                                       ; preds = %bb.bf, %bb.bg, %bb.bh, %ma_dr_mp3_bs_get_bits.exit, %.thread330, %bb.bk, %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #55
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #55
   br label %bb.cd

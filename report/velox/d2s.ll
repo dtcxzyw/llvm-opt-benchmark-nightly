@@ -165,7 +165,7 @@ bb.b:                                             ; preds = %bb.a
   %i.av = lshr i128 %i.au, %i.ad
   %i.aw = trunc i128 %i.av to i64                 ; 4 uses
   %i.ax = icmp ult i32 %i.o, 22
-  br i1 %i.ax, label %bb.c, label %bb.j
+  br i1 %i.ax, label %bb.c, label %bb.k
 
 bb.c:                                             ; preds = %bb.b
   %i.ay = trunc i64 %i.f to i32
@@ -233,7 +233,7 @@ multipleOfPowerOf5.exit200:                       ; preds = %.preheader270
   %i.bw = icmp uge i32 %.08, %i.o
   %.neg177 = sext i1 %i.bw to i64
   %i.bx = add i64 %.neg177, %i.af
-  br label %bb.j
+  br label %bb.k
 
 bb.g:                                             ; preds = %bb.a
   %i.by = mul i32 %.0, -732923
@@ -291,7 +291,7 @@ bb.g:                                             ; preds = %bb.a
 
 bb.h:                                             ; preds = %bb.g
   %i.do = icmp ult i32 %i.cb, 63
-  br i1 %i.do, label %bb.i, label %bb.j
+  br i1 %i.do, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %bb.h
   %i.dp = zext nneg i32 %i.cb to i64
@@ -301,13 +301,13 @@ bb.i:                                             ; preds = %bb.h
   %i.ds = icmp eq i64 %i.dr, 0
   br label %bb.j
 
-bb.j:                                             ; preds = %bb.i, %bb.h, %bb.b, %multipleOfPowerOf5.exit197, %multipleOfPowerOf5.exit200, %multipleOfPowerOf5.exit
-  %.0223 = phi i64 [ %i.af, %multipleOfPowerOf5.exit ], [ %i.af, %multipleOfPowerOf5.exit197 ], [ %i.bx, %multipleOfPowerOf5.exit200 ], [ %i.af, %bb.b ], [ %i.cu, %bb.h ], [ %i.cu, %bb.i ] ; 3 uses
-  %.0214 = phi i64 [ %i.ap, %multipleOfPowerOf5.exit ], [ %i.ap, %multipleOfPowerOf5.exit197 ], [ %i.ap, %multipleOfPowerOf5.exit200 ], [ %i.ap, %bb.b ], [ %i.de, %bb.h ], [ %i.de, %bb.i ] ; 3 uses
-  %.3141.shrunk = phi i1 [ %i.bi, %multipleOfPowerOf5.exit ], [ false, %multipleOfPowerOf5.exit197 ], [ false, %multipleOfPowerOf5.exit200 ], [ false, %bb.b ], [ false, %bb.h ], [ %i.ds, %bb.i ] ; 2 uses
-  %.3135.shrunk = phi i1 [ false, %multipleOfPowerOf5.exit ], [ %i.bq, %multipleOfPowerOf5.exit197 ], [ false, %multipleOfPowerOf5.exit200 ], [ false, %bb.b ], [ false, %bb.h ], [ false, %bb.i ] ; 2 uses
-  %.0131 = phi i32 [ %i.o, %multipleOfPowerOf5.exit ], [ %i.o, %multipleOfPowerOf5.exit197 ], [ %i.o, %multipleOfPowerOf5.exit200 ], [ %i.o, %bb.b ], [ %i.cc, %bb.h ], [ %i.cc, %bb.i ] ; 2 uses
-  %.0128 = phi i64 [ %i.aw, %multipleOfPowerOf5.exit ], [ %i.aw, %multipleOfPowerOf5.exit197 ], [ %i.aw, %multipleOfPowerOf5.exit200 ], [ %i.aw, %bb.b ], [ %i.dl, %bb.h ], [ %i.dl, %bb.i ] ; 4 uses
+bb.j:                                             ; preds = %bb.i, %multipleOfPowerOf5.exit197, %multipleOfPowerOf5.exit
+  %.0223 = phi i64 [ %i.af, %multipleOfPowerOf5.exit ], [ %i.af, %multipleOfPowerOf5.exit197 ], [ %i.cu, %bb.i ] ; 2 uses
+  %.0214 = phi i64 [ %i.ap, %multipleOfPowerOf5.exit ], [ %i.ap, %multipleOfPowerOf5.exit197 ], [ %i.de, %bb.i ] ; 2 uses
+  %.3141.shrunk = phi i1 [ %i.bi, %multipleOfPowerOf5.exit ], [ false, %multipleOfPowerOf5.exit197 ], [ %i.ds, %bb.i ] ; 2 uses
+  %.3135.shrunk = phi i1 [ false, %multipleOfPowerOf5.exit ], [ %i.bq, %multipleOfPowerOf5.exit197 ], [ false, %bb.i ] ; 2 uses
+  %.0131 = phi i32 [ %i.o, %multipleOfPowerOf5.exit ], [ %i.o, %multipleOfPowerOf5.exit197 ], [ %i.cc, %bb.i ] ; 2 uses
+  %.0128 = phi i64 [ %i.aw, %multipleOfPowerOf5.exit ], [ %i.aw, %multipleOfPowerOf5.exit197 ], [ %i.dl, %bb.i ] ; 2 uses
   %or.cond = select i1 %.3135.shrunk, i1 true, i1 %.3141.shrunk
   br i1 %or.cond, label %.preheader268, label %bb.k
 
@@ -413,15 +413,19 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.b,
   %i.fh = add i64 %.5, %i.fg
   br label %bb.o
 
-bb.k:                                             ; preds = %bb.j
-  %i.fi = udiv i64 %.0223, 100                    ; 2 uses
-  %i.fj = udiv i64 %.0214, 100                    ; 2 uses
+bb.k:                                             ; preds = %bb.h, %bb.b, %multipleOfPowerOf5.exit200, %bb.j
+  %.0128242 = phi i64 [ %.0128, %bb.j ], [ %i.dl, %bb.h ], [ %i.aw, %multipleOfPowerOf5.exit200 ], [ %i.aw, %bb.b ] ; 3 uses
+  %.0131241 = phi i32 [ %.0131, %bb.j ], [ %i.cc, %bb.h ], [ %i.o, %multipleOfPowerOf5.exit200 ], [ %i.o, %bb.b ]
+  %.0214239 = phi i64 [ %.0214, %bb.j ], [ %i.de, %bb.h ], [ %i.ap, %multipleOfPowerOf5.exit200 ], [ %i.ap, %bb.b ] ; 2 uses
+  %.0223238 = phi i64 [ %.0223, %bb.j ], [ %i.cu, %bb.h ], [ %i.bx, %multipleOfPowerOf5.exit200 ], [ %i.af, %bb.b ] ; 2 uses
+  %i.fi = udiv i64 %.0223238, 100                 ; 2 uses
+  %i.fj = udiv i64 %.0214239, 100                 ; 2 uses
   %i.fk = icmp samesign ugt i64 %i.fi, %i.fj
   br i1 %i.fk, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.fl = udiv i64 %.0128, 100                    ; 2 uses
-  %i.fm = trunc i64 %.0128 to i32
+  %i.fl = udiv i64 %.0128242, 100                 ; 2 uses
+  %i.fm = trunc i64 %.0128242 to i32
   %i.fn = trunc i64 %i.fl to i32
   %.neg179 = mul i32 %i.fn, -100
   %i.fo = add i32 %.neg179, %i.fm
@@ -430,10 +434,10 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
-  %.5228 = phi i64 [ %i.fi, %bb.l ], [ %.0223, %bb.k ]
-  %.6220 = phi i64 [ %i.fj, %bb.l ], [ %.0214, %bb.k ] ; 2 uses
+  %.5228 = phi i64 [ %i.fi, %bb.l ], [ %.0223238, %bb.k ]
+  %.6220 = phi i64 [ %i.fj, %bb.l ], [ %.0214239, %bb.k ] ; 2 uses
   %.5162 = phi i32 [ 2, %bb.l ], [ 0, %bb.k ]     ; 2 uses
-  %.6 = phi i64 [ %i.fl, %bb.l ], [ %.0128, %bb.k ] ; 2 uses
+  %.6 = phi i64 [ %i.fl, %bb.l ], [ %.0128242, %bb.k ] ; 2 uses
   %.0127 = phi i64 [ %i.fq, %bb.l ], [ 0, %bb.k ]
   %i.fr = udiv i64 %.5228, 10                     ; 2 uses
   %i.fs = udiv i64 %.6220, 10                     ; 2 uses
@@ -472,7 +476,7 @@ bb.n:                                             ; preds = %._crit_edge, %bb.m
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %.thread246
-  %.0131340 = phi i32 [ %.0131341, %.thread246 ], [ %.0131, %bb.n ]
+  %.0131340 = phi i32 [ %.0131341, %.thread246 ], [ %.0131241, %bb.n ]
   %.8165 = phi i32 [ %.4161, %.thread246 ], [ %.6163.lcssa, %bb.n ]
   %.0150 = phi i64 [ %i.fh, %.thread246 ], [ %i.gg, %bb.n ]
   %i.gh = add nsw i32 %.8165, %.0131340

@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %.lr.ph122, %bb.f
   %i.ba = uitofp i32 %.3 to double                ; 2 uses
   %i.bb = fdiv double %i.ba, 9.000000e-01         ; 3 uses
   %sqrt = tail call double @llvm.sqrt.f64(double %i.bb)
-  %i.bc = fptosi double %sqrt to i32              ; 6 uses
+  %i.bc = fptosi double %sqrt to i32              ; 5 uses
   %i.bd = add nsw i32 %.val40, %.val39
   %i.be = getelementptr i8, ptr %0, i64 40        ; 3 uses
   %.val87 = load ptr, ptr %i.be, align 8, !tbaa !34
@@ -215,10 +215,10 @@ bb.g:                                             ; preds = %.lr.ph122, %bb.f
   %i.bh = getelementptr i8, ptr %.val38, i64 4
   %.val38.val = load i32, ptr %i.bh, align 4, !tbaa !30
   %i.bi = add nsw i32 %.val38.val, %.val.val      ; 7 uses
-  %i.bj = uitofp nneg i32 %i.bc to double         ; 7 uses
+  %i.bj = uitofp nneg i32 %i.bc to double         ; 8 uses
   %i.bk = fdiv double %i.bb, %i.bj
-  %i.bl = fptosi double %i.bk to i32              ; 4 uses
-  %i.bm = uitofp nneg i32 %i.bl to double         ; 5 uses
+  %i.bl = fptosi double %i.bk to i32              ; 2 uses
+  %i.bm = uitofp nneg i32 %i.bl to double         ; 7 uses
   %i.bn = fmul nnan double %i.bj, %i.bm           ; 3 uses
   %i.bo = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.47, i32 noundef 1) ; 0 uses
   %i.bp = udiv i32 %.3, %i.bd
@@ -283,9 +283,8 @@ Vec_PtrAlloc.exit:                                ; preds = %Io_NtkWriteScl.exit
   %.promoted273 = phi ptr [ %i.cw, %bb.h ], [ null, %Io_NtkWriteScl.exit ] ; 3 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cr, i64 8 ; 5 uses
   store ptr %.promoted273, ptr %i.cx, align 8, !tbaa !31
-  %2 = shl nuw i32 %i.bl, 1
-  %3 = uitofp i32 %2 to double
-  %i.cy = tail call nnan double @llvm.fmuladd.f64(double %i.bj, double 2.000000e+00, double %3)
+  %2 = fmul nnan double %i.bm, 2.000000e+00
+  %i.cy = tail call nnan double @llvm.fmuladd.f64(double %i.bj, double 2.000000e+00, double %2)
   %i.cz = uitofp i32 %i.bi to double
   %i.da = fdiv double %i.bj, %i.cy
   %i.db = fmul double %i.da, %i.cz
@@ -688,8 +687,10 @@ Io_NtkOrderingPads.exit:                          ; preds = %bb.aa, %Extra_Progr
   br i1 %cond, label %._crit_edge295, label %.lr.ph291
 
 .lr.ph291:                                        ; preds = %Io_NtkOrderingPads.exit
-  %4 = add nuw i32 %i.bl, 2                       ; 2 uses
+  %3 = fadd double %i.bm, 2.000000e+00
+  %4 = tail call double @llvm.ceil.f64(double %3)
   %.val184 = load ptr, ptr %i.fn, align 8, !tbaa !31 ; 4 uses
+  %5 = fptosi double %4 to i32                    ; 2 uses
   %i.wg = load ptr, ptr %.val184, align 8, !tbaa !32 ; 3 uses
   %i.wh = getelementptr i8, ptr %i.wg, i64 20
   %.val211.peel = load i32, ptr %i.wh, align 4
@@ -710,7 +711,7 @@ Io_NtkOrderingPads.exit:                          ; preds = %bb.aa, %Extra_Progr
   %i.wo = load ptr, ptr %i.wn, align 8, !tbaa !32
   %i.wp = tail call ptr @Abc_ObjName(ptr noundef %i.wo) #16
   %i.wq = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull %.str.77..str.78, ptr noundef %i.wp) #16 ; 0 uses
-  %i.wr = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.79, i32 noundef 0, i32 noundef %4, ptr noundef nonnull @.str.58) #16 ; 0 uses
+  %i.wr = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.79, i32 noundef 0, i32 noundef %5, ptr noundef nonnull @.str.58) #16 ; 0 uses
   %cond49 = icmp eq i32 %i.dc, 1
   br i1 %cond49, label %.lr.ph294, label %.peel.next.preheader
 
@@ -780,7 +781,7 @@ Io_NtkOrderingPads.exit:                          ; preds = %bb.aa, %Extra_Progr
   %i.ya = fadd double %.0163289, 1.000000e+00
   %.1164 = select i1 %i.xz, double %i.ya, double %.0163289 ; 2 uses
   %i.yb = fptosi double %.1164 to i32
-  %i.yc = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.79, i32 noundef %i.yb, i32 noundef %4, ptr noundef nonnull @.str.58) #16 ; 0 uses
+  %i.yc = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.79, i32 noundef %i.yb, i32 noundef %5, ptr noundef nonnull @.str.58) #16 ; 0 uses
   %i.yd = fadd double %i.wf, %.1164
   %indvars.iv.next = add nuw nsw i64 %indvars.iv89, 1 ; 2 uses
   %exitcond350.not = icmp eq i64 %indvars.iv.next, %i.ws
@@ -888,8 +889,10 @@ bb.er:                                            ; preds = %.lr.ph300, %bb.er
   br i1 %i.aai, label %.lr.ph306, label %._crit_edge307
 
 .lr.ph306:                                        ; preds = %._crit_edge301
-  %5 = add nuw i32 %i.bc, 2
+  %6 = fadd double %i.bj, 2.000000e+00
+  %7 = tail call double @llvm.ceil.f64(double %6)
   %.val181 = load ptr, ptr %i.fn, align 8, !tbaa !31
+  %8 = fptosi double %7 to i32
   br label %bb.es
 
 bb.es:                                            ; preds = %.lr.ph306, %bb.es
@@ -927,7 +930,7 @@ bb.es:                                            ; preds = %.lr.ph306, %bb.es
   %i.abd = fadd double %.2161303, 1.000000e+00
   %.3162 = select i1 %i.abc, double %i.abd, double %.2161303 ; 2 uses
   %i.abe = fptosi double %.3162 to i32
-  %i.abf = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.79, i32 noundef %5, i32 noundef %i.abe, ptr noundef nonnull @.str.81) #16 ; 0 uses
+  %i.abf = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.79, i32 noundef %8, i32 noundef %i.abe, ptr noundef nonnull @.str.81) #16 ; 0 uses
   %i.abg = fadd double %i.aah, %.3162
   %i.abh = add nuw i32 %.3158304, 1               ; 2 uses
   %exitcond356.not = icmp eq i32 %i.abh, %i.bi

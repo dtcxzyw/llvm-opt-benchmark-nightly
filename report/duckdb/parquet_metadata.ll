@@ -204,8 +204,8 @@ bb.a:
   %20 = alloca [8 x %"struct.std::pair"], align 8 ; 49 uses
   %21 = alloca %"class.duckdb::vector.511", align 8 ; 11 uses
   %22 = alloca [8 x %"struct.std::pair.518"], align 8 ; 49 uses
-  %23 = alloca %"class.duckdb::Value", align 8    ; 8 uses
-  %24 = alloca %"class.duckdb::Value", align 8    ; 7 uses
+  %23 = alloca %"class.duckdb::Value", align 8    ; 10 uses
+  %24 = alloca %"class.duckdb::Value", align 8    ; 8 uses
   %25 = alloca %"class.duckdb::Value", align 8    ; 7 uses
   %26 = alloca %"class.duckdb::Value", align 8    ; 7 uses
   %27 = alloca %"class.duckdb::Value", align 8    ; 8 uses
@@ -608,17 +608,20 @@ bb.ih:                                            ; preds = %bb.ig, %bb.if
 bb.ii:                                            ; preds = %bb.hb
   %i.wl = landingpad { ptr, i32 }
           cleanup
-  br label %bb.iz
+  call void @llvm.lifetime.end.p0(ptr nonnull %24) #27, !noalias !810
+  call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %23) #27
+  call void @llvm.lifetime.end.p0(ptr nonnull %23) #27, !noalias !810
+  br label %.preheader.preheader.i
 
 bb.ij:                                            ; preds = %bb.hc
   %i.wm = landingpad { ptr, i32 }
           cleanup
-  br label %bb.iy
+  br label %bb.iz
 
 bb.ik:                                            ; preds = %bb.hd
   %i.wn = landingpad { ptr, i32 }
           cleanup
-  br label %95
+  br label %bb.iy
 
 bb.il:                                            ; preds = %bb.hg, %bb.hf
   %i.wo = landingpad { ptr, i32 }
@@ -736,44 +739,43 @@ bb.ix:                                            ; preds = %bb.iw, %bb.iv, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #27, !noalias !810
   %i.wx = xor i1 %.11.i, true
   call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %26) #27
-  br label %95
-
-95:                                               ; preds = %bb.ix, %bb.ik
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %bb.ix ], [ %i.wn, %bb.ik ]
-  %.1046.i = phi ptr [ %.844.i, %bb.ix ], [ %i.tm, %bb.ik ]
-  %.13.i = phi i1 [ %i.wx, %bb.ix ], [ false, %bb.ik ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %26) #27, !noalias !810
-  call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %25) #27
   br label %bb.iy
 
-bb.iy:                                            ; preds = %95, %bb.ij
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i.a = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %95 ], [ %i.wm, %bb.ij ]
-  %.1248.i.a = phi ptr [ %.1046.i, %95 ], [ %i.tf, %bb.ij ]
-  %.15.i.a = phi i1 [ %.13.i, %95 ], [ false, %bb.ij ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %25) #27, !noalias !810
-  call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %24) #27
+bb.iy:                                            ; preds = %bb.ix, %bb.ik
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i.a = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %bb.ix ], [ %i.wn, %bb.ik ]
+  %.1248.i.a = phi ptr [ %.844.i, %bb.ix ], [ %i.tm, %bb.ik ]
+  %.15.i.a = phi i1 [ %i.wx, %bb.ix ], [ false, %bb.ik ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %26) #27, !noalias !810
+  call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %25) #27
   br label %bb.iz
 
-bb.iz:                                            ; preds = %bb.iy, %bb.ii
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i.a, %bb.iy ], [ %i.wl, %bb.ii ] ; 2 uses
-  %.1450.i = phi ptr [ %.1248.i.a, %bb.iy ], [ %i.sy, %bb.ii ] ; 2 uses
-  %.17.i = phi i1 [ %.15.i.a, %bb.iy ], [ false, %bb.ii ]
+bb.iz:                                            ; preds = %bb.iy, %bb.ij
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i.a, %bb.iy ], [ %i.wm, %bb.ij ] ; 2 uses
+  %.1450.i = phi ptr [ %.1248.i.a, %bb.iy ], [ %i.tf, %bb.ij ] ; 2 uses
+  %.17.i = phi i1 [ %.15.i.a, %bb.iy ], [ false, %bb.ij ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %25) #27, !noalias !810
+  call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %24) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #27, !noalias !810
   call void @_ZN6duckdb5ValueD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %23) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #27, !noalias !810
   %i.wy = icmp eq ptr %22, %.1450.i
   %or.cond.i = select i1 %.17.i, i1 true, i1 %i.wy
-  br i1 %or.cond.i, label %.loopexit.i, label %.preheader.i
+  br i1 %or.cond.i, label %.loopexit.i, label %.preheader.preheader.i
 
-.preheader.i:                                     ; preds = %bb.iz, %.preheader.i
-  %i.wz = phi ptr [ %i.xa, %.preheader.i ], [ %.1450.i, %bb.iz ]
+.preheader.preheader.i:                           ; preds = %bb.iz, %bb.ii
+  %.1450327.i = phi ptr [ %i.sy, %bb.ii ], [ %.1450.i, %bb.iz ]
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn326.i = phi { ptr, i32 } [ %i.wl, %bb.ii ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %bb.iz ]
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %.preheader.i, %.preheader.preheader.i
+  %i.wz = phi ptr [ %i.xa, %.preheader.i ], [ %.1450327.i, %.preheader.preheader.i ]
   %i.xa = getelementptr inbounds i8, ptr %i.wz, i64 -96 ; 3 uses
   call void @_ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6duckdb5ValueEED2Ev(ptr noundef nonnull align 8 dereferenceable(96) %i.xa) #27
   %i.xb = icmp eq ptr %i.xa, %22
   br i1 %i.xb, label %.loopexit.i, label %.preheader.i
 
 .loopexit.i:                                      ; preds = %.preheader.i, %bb.iz, %.thread276.i
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn281.i = phi { ptr, i32 } [ %i.wk, %.thread276.i ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %bb.iz ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %.preheader.i ]
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn281.i = phi { ptr, i32 } [ %i.wk, %.thread276.i ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.i, %bb.iz ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn326.i, %.preheader.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #27, !noalias !810
   br label %.body350
 

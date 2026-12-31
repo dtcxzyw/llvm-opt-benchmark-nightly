@@ -204,7 +204,7 @@ bb.z:                                             ; preds = %.thread215
   %i.mh = zext nneg i32 %i.bn to i64
   %i.mi = getelementptr inbounds nuw i8, ptr @scan8, i64 %i.mh
   %i.mj = load i8, ptr %i.mi, align 1, !tbaa !63
-  %i.mk = zext i8 %i.mj to i64
+  %i.mk = zext i8 %i.mj to i64                    ; 2 uses
   %i.ml = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %i.mk ; 2 uses
   %i.mm = getelementptr inbounds nuw i8, ptr %i.ml, i64 32
   store i32 %i.mg, ptr %i.mm, align 4, !tbaa !63
@@ -215,9 +215,9 @@ bb.z:                                             ; preds = %.thread215
 bb.aa:                                            ; preds = %bb.z
   %i.mo = getelementptr inbounds nuw i8, ptr %i.ml, i64 36
   store i32 %i.mg, ptr %i.mo, align 4, !tbaa !63
-  br label %.thread215._crit_edge
+  br label %5
 
-.thread215._crit_edge:                            ; preds = %.thread215, %bb.z, %bb.aa
+.thread215._crit_edge:                            ; preds = %.thread215, %bb.z
   %i.mp = icmp samesign ult i32 %.0146236, 8
   %or.cond7 = select i1 %i.aj, i1 %i.mp, i1 false
   br i1 %or.cond7, label %bb.ab, label %bb.ac
@@ -227,12 +227,16 @@ bb.ab:                                            ; preds = %.thread215._crit_ed
   %i.mr = getelementptr inbounds nuw i8, ptr @scan8, i64 %i.mq
   %i.ms = load i8, ptr %i.mr, align 1, !tbaa !63
   %i.mt = zext i8 %i.ms to i64
-  %5 = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %i.mt
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 1604
-  store i32 %i.mg, ptr %6, align 4, !tbaa !63
+  br label %5
+
+5:                                                ; preds = %bb.ab, %bb.aa
+  %.pre-phi250 = phi i64 [ %i.mt, %bb.ab ], [ %i.mk, %bb.aa ]
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %.pre-phi250
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 1604
+  store i32 %i.mg, ptr %7, align 4, !tbaa !63
   br label %bb.ac
 
-bb.ac:                                            ; preds = %bb.ab, %.thread215._crit_edge
+bb.ac:                                            ; preds = %5, %.thread215._crit_edge
   br i1 %or.cond9, label %bb.ad, label %.critedge
 
 bb.ad:                                            ; preds = %bb.ac

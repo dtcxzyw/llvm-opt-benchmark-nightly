@@ -202,7 +202,7 @@ bb.i:                                             ; preds = %bb.i, %.epil.prehea
 .preheader82:                                     ; preds = %.lr.ph.split, %.loopexit81
   %indvars.iv152 = phi i64 [ %indvars.iv.next153, %.loopexit81 ], [ 0, %.lr.ph.split ] ; 12 uses
   %i.dn = phi i32 [ %i.go, %.loopexit81 ], [ %i.q, %.lr.ph.split ] ; 4 uses
-  %.060102 = phi i32 [ %spec.select229, %.loopexit81 ], [ 0, %.lr.ph.split ] ; 2 uses
+  %.060102 = phi i32 [ %.161, %.loopexit81 ], [ 0, %.lr.ph.split ] ; 3 uses
   %i.do = load i32, ptr %i.s, align 4, !tbaa !41  ; 3 uses
   %i.dp = icmp slt i32 %i.do, 1                   ; 2 uses
   %.not7884 = icmp slt i32 %i.dn, 0
@@ -294,8 +294,8 @@ bb.j:                                             ; preds = %bb.j, %.epil.prehea
   br i1 %exitcond141.not, label %.loopexit83, label %.preheader79
 
 .loopexit83:                                      ; preds = %._crit_edge
-  %i.fb = fcmp ogt double %.lcssa240, f0x3D19000000000000 ; 2 uses
-  br i1 %i.dp, label %.loopexit81, label %.preheader.preheader
+  %i.fb = fcmp ogt double %.lcssa240, f0x3D19000000000000
+  br i1 %i.dp, label %.loopexit81.loopexit130.a, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.loopexit83
   %wide.trip.count150 = zext nneg i32 %i.do to i64
@@ -377,20 +377,25 @@ bb.k:                                             ; preds = %bb.k, %.epil.prehea
   %.lcssa241 = phi double [ %i.gf, %._crit_edge93.unr-lcssa ], [ %i.gl, %bb.k ] ; 2 uses
   %indvars.iv.next148 = add nuw nsw i64 %indvars.iv147, 1 ; 2 uses
   %exitcond151.not = icmp eq i64 %indvars.iv.next148, %wide.trip.count150
-  br i1 %exitcond151.not, label %.loopexit81.loopexit130.a, label %.preheader
+  br i1 %exitcond151.not, label %.loopexit81.loopexit130, label %.preheader
 
-.loopexit81.loopexit130.a:                        ; preds = %._crit_edge93
+.loopexit81.loopexit130:                          ; preds = %._crit_edge93
   %3 = fcmp ogt double %.lcssa241, f0x3D19000000000000
-  %i.gm = select i1 %i.fb, i1 true, i1 %3
+  br label %.loopexit81.loopexit130.a
+
+.loopexit81.loopexit130.a:                        ; preds = %.loopexit81.loopexit130, %.loopexit83
+  %.0.lcssa = phi i1 [ false, %.loopexit83 ], [ %3, %.loopexit81.loopexit130 ]
+  %i.gm = select i1 %i.fb, i1 true, i1 %.0.lcssa  ; 2 uses
+  %spec.select231 = select i1 %i.gm, i32 %.060102, i32 -1
+  %4 = zext i1 %i.gm to i32
+  %spec.select232 = add nsw i32 %.060102, %4
   br label %.loopexit81
 
-.loopexit81:                                      ; preds = %.preheader82, %.loopexit81.loopexit130.a, %.loopexit83
-  %.057.lcssa205 = phi i1 [ %i.fb, %.loopexit83 ], [ false, %.preheader82 ], [ %i.gm, %.loopexit81.loopexit130.a ] ; 2 uses
-  %spec.select228 = select i1 %.057.lcssa205, i32 %.060102, i32 -1
-  %4 = zext i1 %.057.lcssa205 to i32
-  %spec.select229 = add nuw nsw i32 %.060102, %4  ; 2 uses
+.loopexit81:                                      ; preds = %.loopexit81.loopexit130.a, %.preheader82
+  %.sink188 = phi i32 [ -1, %.preheader82 ], [ %spec.select231, %.loopexit81.loopexit130.a ]
+  %.161 = phi i32 [ %.060102, %.preheader82 ], [ %spec.select232, %.loopexit81.loopexit130.a ] ; 2 uses
   %i.gn = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv152
-  store i32 %spec.select228, ptr %i.gn, align 4, !tbaa !36
+  store i32 %.sink188, ptr %i.gn, align 4, !tbaa !36
   %indvars.iv.next153 = add nuw nsw i64 %indvars.iv152, 1 ; 2 uses
   %i.go = load i32, ptr %i.p, align 8, !tbaa !42  ; 2 uses
   %i.gp = sext i32 %i.go to i64
@@ -398,7 +403,7 @@ bb.k:                                             ; preds = %bb.k, %.epil.prehea
   br i1 %i.gq, label %.preheader82, label %._crit_edge104
 
 ._crit_edge104:                                   ; preds = %.loopexit81, %.loopexit83.us.thread, %.loopexit81.us.thread
-  %.060.lcssa = phi i32 [ %.161.us, %.loopexit81.us.thread ], [ %.161.us119, %.loopexit83.us.thread ], [ %spec.select229, %.loopexit81 ] ; 2 uses
+  %.060.lcssa = phi i32 [ %.161.us, %.loopexit81.us.thread ], [ %.161.us119, %.loopexit83.us.thread ], [ %.161, %.loopexit81 ] ; 2 uses
   %i.gr = icmp slt i32 %.060.lcssa, 1
   br i1 %i.gr, label %.loopexit, label %bb.l
 

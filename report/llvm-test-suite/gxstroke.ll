@@ -201,9 +201,9 @@ bb.u:                                             ; preds = %bb.t, %bb.r, %bb.s,
   br i1 %i.em, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader, %.thread226.a
-  %.0238 = phi float [ %8, %.thread226.a ], [ %i.ej, %.preheader ]
+  %.0238 = phi float [ %12, %.thread226.a ], [ %i.ej, %.preheader ] ; 3 uses
   %.1237 = phi i32 [ %.3, %.thread226.a ], [ %.0158254, %.preheader ] ; 5 uses
-  %.1160236 = phi float [ %i.fu, %.thread226.a ], [ %.0159253, %.preheader ] ; 2 uses
+  %.1160236 = phi float [ %i.fu, %.thread226.a ], [ %.0159253, %.preheader ] ; 4 uses
   %.1163235 = phi i32 [ %spec.store.select, %.thread226.a ], [ %.0162252, %.preheader ]
   %.1166234 = phi i8 [ %i.fp, %.thread226.a ], [ %.0165251, %.preheader ]
   %.1169233 = phi i32 [ %.2170230, %.thread226.a ], [ %.0168250, %.preheader ] ; 3 uses
@@ -217,7 +217,11 @@ bb.u:                                             ; preds = %bb.t, %bb.r, %bb.s,
   %i.es = fptosi float %i.er to i64
   %i.et = add nsw i64 %.1174232, %i.es            ; 5 uses
   %.not208 = icmp eq i8 %.1166234, 0
-  br i1 %.not208, label %.thread226.a, label %bb.v
+  br i1 %.not208, label %.thread226, label %bb.v
+
+.thread226:                                       ; preds = %.lr.ph
+  %8 = fsub float %.0238, %.1160236
+  br label %.thread226.a
 
 bb.v:                                             ; preds = %.lr.ph
   store i64 %.1176231, ptr %4, align 8, !tbaa !41
@@ -272,31 +276,34 @@ bb.z:                                             ; preds = %bb.x, %bb.y
 
 .thread286:                                       ; preds = %bb.z
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %5, ptr noundef nonnull align 8 dereferenceable(168) %4, i64 168, i1 false), !tbaa.struct !100
+  %9 = fsub float %.0238, %.1160236
   br label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
   %i.fl = add nsw i32 %.1237, -1
   %i.fm = call i32 %1(i32 noundef %i.fl, ptr noundef nonnull %5, ptr noundef nonnull %4, ptr noundef %2) #7 ; 0 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %5, ptr noundef nonnull align 8 dereferenceable(168) %4, i64 168, i1 false), !tbaa.struct !100
+  %10 = fsub float %.0238, %.1160236              ; 2 uses
   %i.fn = icmp eq i32 %.1237, -1
   br i1 %i.fn, label %.thread226.a, label %bb.ab
 
 bb.ab:                                            ; preds = %.thread286, %bb.aa
+  %11 = phi float [ %9, %.thread286 ], [ %10, %bb.aa ]
   %i.fo = call i32 %1(i32 noundef %.1237, ptr noundef nonnull %5, ptr noundef null, ptr noundef %2) #7 ; 0 uses
   br label %.thread226.a
 
-.thread226.a:                                     ; preds = %.lr.ph, %bb.ab, %bb.aa
-  %i.fp = phi i8 [ 0, %bb.ab ], [ 0, %bb.aa ], [ 1, %.lr.ph ] ; 2 uses
-  %.2170230 = phi i32 [ %i.fj, %bb.ab ], [ %i.fj, %bb.aa ], [ %.1169233, %.lr.ph ] ; 2 uses
-  %.3 = phi i32 [ 0, %bb.ab ], [ 0, %bb.aa ], [ %.1237, %.lr.ph ] ; 2 uses
-  %8 = fsub float %.0238, %.1160236               ; 3 uses
+.thread226.a:                                     ; preds = %.thread226, %bb.ab, %bb.aa
+  %i.fp = phi i8 [ 0, %bb.ab ], [ 0, %bb.aa ], [ 1, %.thread226 ] ; 2 uses
+  %12 = phi float [ %11, %bb.ab ], [ %10, %bb.aa ], [ %8, %.thread226 ] ; 3 uses
+  %.2170230 = phi i32 [ %i.fj, %bb.ab ], [ %i.fj, %bb.aa ], [ %.1169233, %.thread226 ] ; 2 uses
+  %.3 = phi i32 [ 0, %bb.ab ], [ 0, %bb.aa ], [ %.1237, %.thread226 ] ; 2 uses
   %i.fq = add nsw i32 %.1163235, 1                ; 2 uses
   %i.fr = icmp eq i32 %i.fq, %i.g
   %spec.store.select = select i1 %i.fr, i32 0, i32 %i.fq ; 3 uses
   %i.fs = sext i32 %spec.store.select to i64
   %i.ft = getelementptr inbounds [4 x i8], ptr %i.e, i64 %i.fs
   %i.fu = load float, ptr %i.ft, align 4, !tbaa !69 ; 3 uses
-  %i.fv = fcmp ogt float %8, %i.fu
+  %i.fv = fcmp ogt float %12, %i.fu
   br i1 %i.fv, label %.lr.ph, label %._crit_edge, !llvm.loop !62
 
 ._crit_edge:                                      ; preds = %.thread226.a, %.preheader
@@ -307,7 +314,7 @@ bb.ab:                                            ; preds = %.thread286, %bb.aa
   %.1163.lcssa = phi i32 [ %.0162252, %.preheader ], [ %spec.store.select, %.thread226.a ]
   %.1160.lcssa = phi float [ %.0159253, %.preheader ], [ %i.fu, %.thread226.a ]
   %.1.lcssa = phi i32 [ %.0158254, %.preheader ], [ %.3, %.thread226.a ] ; 4 uses
-  %.0.lcssa = phi float [ %i.ej, %.preheader ], [ %8, %.thread226.a ]
+  %.0.lcssa = phi float [ %i.ej, %.preheader ], [ %12, %.thread226.a ]
   %.not205 = icmp eq i8 %.1166.lcssa, 0
   br i1 %.not205, label %bb.aj, label %bb.ac
 

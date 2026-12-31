@@ -205,9 +205,9 @@ bb.bi:                                            ; preds = %_ZNSt13_Bvector_bas
   call void @_ZdlPvm(ptr noundef %i.ou, i64 noundef %i.or) #32
   br label %.loopexit4603
 
-.loopexit4604:                                    ; preds = %bb.ar, %bb.at, %bb.av, %bb.ax, %bb.ay, %bb.aw, %bb.au, %bb.as, %bb.aq
-  %.71079 = phi ptr [ %i.bu, %bb.aq ], [ %i.ce, %bb.ar ], [ %i.co, %bb.as ], [ %i.cy, %bb.at ], [ %i.di, %bb.au ], [ %i.ds, %bb.av ], [ %i.ec, %bb.aw ], [ %i.em, %bb.ax ], [ %i.ev, %bb.ay ]
-  %.pn1400.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.kr, %bb.aq ], [ %i.ks, %bb.ar ], [ %i.kt, %bb.as ], [ %i.ku, %bb.at ], [ %i.kv, %bb.au ], [ %i.kw, %bb.av ], [ %i.kx, %bb.aw ], [ %i.ky, %bb.ax ], [ %i.kz, %bb.ay ]
+.loopexit4604:                                    ; preds = %bb.aq, %bb.ar, %bb.as, %bb.at, %bb.au, %bb.av, %bb.aw, %bb.ax, %bb.ay
+  %.71079 = phi ptr [ %i.ev, %bb.ay ], [ %i.em, %bb.ax ], [ %i.ec, %bb.aw ], [ %i.ds, %bb.av ], [ %i.di, %bb.au ], [ %i.cy, %bb.at ], [ %i.co, %bb.as ], [ %i.ce, %bb.ar ], [ %i.bu, %bb.aq ]
+  %.pn1400.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.kz, %bb.ay ], [ %i.ky, %bb.ax ], [ %i.kx, %bb.aw ], [ %i.kw, %bb.av ], [ %i.kv, %bb.au ], [ %i.ku, %bb.at ], [ %i.kt, %bb.as ], [ %i.ks, %bb.ar ], [ %i.kr, %bb.aq ]
   br label %.preheader4602
 
 .preheader4602:                                   ; preds = %.loopexit4604, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2037
@@ -233,7 +233,7 @@ _ZNSt13_Bvector_baseISaIbEED2Ev.exit2037:         ; preds = %.preheader4602, %bb
   %i.pg = icmp eq ptr %i.ow, %14
   br i1 %i.pg, label %.loopexit4603, label %.preheader4602
 
-.loopexit4603:                                    ; preds = %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2037, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2035.8, %bb.bi, %.thread
+.loopexit4603:                                    ; preds = %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2037, %bb.bi, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2035.8, %.thread
   %.pn1400.pn.pn.pn.pn.pn.pn.pn.pn.pn4439 = phi { ptr, i32 } [ %i.kq, %.thread ], [ %eh.lpad-body38415255, %bb.bi ], [ %eh.lpad-body38415255, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2035.8 ], [ %.pn1400.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit2037 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #28
   br label %_ZNSt6vectorIN8nlohmann23json_abi_ldvcmp_v3_12_06detail7value_tESaIS3_EED2Ev.exit2151
@@ -636,7 +636,7 @@ _ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2115: ; preds = %bb.fd, %bb.fe
   br i1 %i.acc, label %.body2056.thread, label %bb.fd
 
 .body2056.thread:                                 ; preds = %_ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2115, %_ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2112.8, %bb.fc, %_ZNSt12_Vector_baseISt16partial_orderingSaIS0_EED2Ev.exit.i
-  %.pn1419.pn.pn.pn.pn.pn.pn.pn.pn.pn4444 = phi { ptr, i32 } [ %i.te, %_ZNSt12_Vector_baseISt16partial_orderingSaIS0_EED2Ev.exit.i ], [ %i.zc, %_ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2112.8 ], [ %i.zc, %bb.fc ], [ %.pn1419.pn.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2115 ]
+  %.pn1419.pn.pn.pn.pn.pn.pn.pn.pn.pn4444 = phi { ptr, i32 } [ %i.zc, %_ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2112.8 ], [ %i.te, %_ZNSt12_Vector_baseISt16partial_orderingSaIS0_EED2Ev.exit.i ], [ %i.zc, %bb.fc ], [ %.pn1419.pn.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNSt6vectorISt16partial_orderingSaIS0_EED2Ev.exit2115 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #28
   br label %bb.ib
 
@@ -1039,7 +1039,7 @@ bb.is:                                            ; preds = %bb.ir
   store i8 7, ptr %i.amh, align 8, !tbaa !73
   store double +qnan, ptr %i.ami, align 8, !tbaa !46
   %i.amj = getelementptr inbounds nuw i8, ptr %63, i64 232
-  %i.amk = getelementptr inbounds nuw i8, ptr %63, i64 240 ; 3 uses
+  %i.amk = getelementptr inbounds nuw i8, ptr %63, i64 240 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.amj, i8 0, i64 24, i1 false)
   store i8 3, ptr %i.amk, align 8, !tbaa !73
   %i.aml = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #29
@@ -1048,7 +1048,6 @@ bb.is:                                            ; preds = %bb.ir
 .body3843:                                        ; preds = %bb.is
   %i.amm = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dataD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(24) %i.amk) #28
   br label %.body2152
 
 bb.it:                                            ; preds = %bb.is
@@ -1062,7 +1061,7 @@ bb.it:                                            ; preds = %bb.is
   %i.amq = getelementptr inbounds nuw i8, ptr %63, i64 248
   store ptr %i.aml, ptr %i.amq, align 8, !tbaa !46
   %i.amr = getelementptr inbounds nuw i8, ptr %63, i64 256
-  %i.ams = getelementptr inbounds nuw i8, ptr %63, i64 264 ; 3 uses
+  %i.ams = getelementptr inbounds nuw i8, ptr %63, i64 264 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.amr, i8 0, i64 24, i1 false)
   store i8 3, ptr %i.ams, align 8, !tbaa !73
   %i.amt = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #29
@@ -1071,7 +1070,6 @@ bb.it:                                            ; preds = %bb.is
 .body3854:                                        ; preds = %bb.it
   %i.amu = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dataD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(24) %i.ams) #28
   br label %.body2152
 
 bb.iu:                                            ; preds = %bb.it
@@ -1474,34 +1472,40 @@ bb.sn:                                            ; preds = %.loopexit4593, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %65) #28
   br label %bb.so
 
-bb.so:                                            ; preds = %.loopexit4590, %bb.sd
+bb.so:                                            ; preds = %bb.sd, %.loopexit4590
   %.201177 = phi i1 [ %.191176, %.loopexit4590 ], [ false, %bb.sd ]
-  %.201131 = phi ptr [ %.191130, %.loopexit4590 ], [ %i.anf, %bb.sd ]
-  %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.loopexit4590 ], [ %i.dul, %bb.sd ]
+  %.201131 = phi ptr [ %.191130, %.loopexit4590 ], [ %i.anf, %bb.sd ] ; 2 uses
+  %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.loopexit4590 ], [ %i.dul, %bb.sd ] ; 2 uses
   %i.dwl = getelementptr inbounds nuw i8, ptr %64, i64 48
   call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_06detail8json_refINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEEvEEED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.dwl) #28
   %i.dwm = getelementptr inbounds nuw i8, ptr %64, i64 24
   call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_06detail8json_refINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEEvEEED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.dwm) #28
   call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_06detail8json_refINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEEvEEED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %64) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #28
-  br label %.body2152
+  %266 = icmp eq ptr %63, %.201131
+  %or.cond25 = select i1 %.201177, i1 true, i1 %266
+  br i1 %or.cond25, label %.loopexit4589, label %.preheader4588.preheader
 
-.body2152:                                        ; preds = %.body3843, %.body3854, %bb.so
-  %.211178 = phi i1 [ %.201177, %bb.so ], [ false, %.body3843 ], [ false, %.body3854 ]
-  %.211132 = phi ptr [ %.201131, %bb.so ], [ %i.amk, %.body3843 ], [ %i.ams, %.body3854 ] ; 2 uses
-  %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.so ], [ %i.amm, %.body3843 ], [ %i.amu, %.body3854 ]
-  %266 = icmp eq ptr %63, %.211132
-  %or.cond25 = select i1 %.211178, i1 true, i1 %266
-  br i1 %or.cond25, label %.loopexit4589, label %.preheader4588
+.body2152:                                        ; preds = %.body3843, %.body3854
+  %.sink5424 = phi ptr [ %i.ams, %.body3854 ], [ %i.amk, %.body3843 ] ; 2 uses
+  %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn5288.ph = phi { ptr, i32 } [ %i.amu, %.body3854 ], [ %i.amm, %.body3843 ]
+  call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dataD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(24) %.sink5424) #28
+  br label %.preheader4588.preheader
 
-.preheader4588:                                   ; preds = %.body2152, %.preheader4588
-  %i.dwn = phi ptr [ %i.dwo, %.preheader4588 ], [ %.211132, %.body2152 ]
+.preheader4588.preheader:                         ; preds = %.body2152, %bb.so
+  %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn5288 = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.so ], [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn5288.ph, %.body2152 ]
+  %.2111325287 = phi ptr [ %.201131, %bb.so ], [ %.sink5424, %.body2152 ]
+  br label %.preheader4588
+
+.preheader4588:                                   ; preds = %.preheader4588.preheader, %.preheader4588
+  %i.dwn = phi ptr [ %i.dwo, %.preheader4588 ], [ %.2111325287, %.preheader4588.preheader ]
   %i.dwo = getelementptr inbounds i8, ptr %i.dwn, i64 -24 ; 3 uses
   call void @_ZN8nlohmann23json_abi_ldvcmp_v3_12_06detail8json_refINS0_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES5_IhSaIhEEvEEED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.dwo) #28
   %i.dwp = icmp eq ptr %i.dwo, %63
   br i1 %i.dwp, label %.loopexit4589, label %.preheader4588
 
-.loopexit4589:                                    ; preds = %.preheader4588, %.body2152
+.loopexit4589:                                    ; preds = %.preheader4588, %bb.so
+  %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn5289 = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.so ], [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn5288, %.preheader4588 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %63) #28
   br label %_ZN8nlohmann23json_abi_ldvcmp_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit3798
 
@@ -1904,7 +1908,7 @@ bb.bjs:                                           ; preds = %bb.bjr
   unreachable
 
 _ZN8nlohmann23json_abi_ldvcmp_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit3798: ; preds = %bb.bjr, %.loopexit4589
-  %.pn1828.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.loopexit4589 ], [ %.pn1828.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.bjr ]
+  %.pn1828.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn1442.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn5289, %.loopexit4589 ], [ %.pn1828.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.bjr ]
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #28
   br label %bb.blg
 

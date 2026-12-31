@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %vma_start_write.exi
   %i.bx = load i64, ptr %i.bw, align 32
   %i.by = and i64 %i.bx, 1048576
   %.not.i28 = icmp eq i64 %i.by, 0
-  br i1 %.not.i28, label %copy_vma_and_data.exit, label %bb.n
+  br i1 %.not.i28, label %4, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.bz = getelementptr i8, ptr %0, i64 96        ; 2 uses
@@ -211,7 +211,7 @@ bb.n:                                             ; preds = %bb.m
   %i.cc = load i32, ptr @vm_committed_as_batch, align 4
   call void @percpu_counter_add_batch(ptr noundef @vm_committed_as, i64 noundef %i.cb, i32 noundef %i.cc) #7
   store i64 0, ptr %i.bz, align 8
-  br label %copy_vma_and_data.exit
+  br label %4
 
 bb.o:                                             ; preds = %vma_start_write.exit
   %i.cd = load ptr, ptr %i.a, align 8             ; 3 uses
@@ -280,14 +280,18 @@ bb.t:                                             ; preds = %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #6
   br label %copy_vma_and_data.exit.thread
 
-copy_vma_and_data.exit.thread:                    ; preds = %.thread54, %bb.t, %bb.r, %bb.s
+4:                                                ; preds = %bb.m, %bb.n
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  br label %vrm_calc_charge.exit
+
+copy_vma_and_data.exit.thread:                    ; preds = %bb.s, %bb.r, %bb.t, %.thread54
   %.052 = phi i32 [ %.057, %.thread54 ], [ 0, %bb.t ], [ 0, %bb.r ], [ 0, %bb.s ] ; 2 uses
   %i.dc = load ptr, ptr %i.a, align 8
   call void @fixup_hugetlb_reservations(ptr noundef %i.dc) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   %i.dd = icmp eq i32 %.052, 0                    ; 2 uses
-  %4 = sext i32 %.052 to i64
   %i.de = getelementptr i8, ptr %i.e, i64 648     ; 3 uses
   %i.df = load i64, ptr %i.de, align 8            ; 2 uses
   %i.dg = load i64, ptr %i.bs, align 8
@@ -301,11 +305,6 @@ copy_vma_and_data.exit.thread:                    ; preds = %.thread54, %bb.t, %
   %i.dn = and i64 %i.dm, 8192
   %.not.i30 = icmp eq i64 %i.dn, 0
   br i1 %.not.i30, label %vrm_stat_account.exit, label %bb.u
-
-copy_vma_and_data.exit:                           ; preds = %bb.m, %bb.n
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
-  br label %vrm_calc_charge.exit
 
 bb.u:                                             ; preds = %copy_vma_and_data.exit.thread
   %i.do = getelementptr i8, ptr %i.di, i64 664    ; 2 uses
@@ -496,14 +495,18 @@ vm_flags_set.exit32:                              ; preds = %bb.aj, %__is_vma_wr
 bb.ak:                                            ; preds = %bb.ab, %vm_flags_set.exit32, %bb.ag, %bb.aa
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #6
   store i64 %i.df, ptr %i.de, align 8
-  br i1 %i.dd, label %bb.al, label %vrm_calc_charge.exit
+  br i1 %i.dd, label %bb.al, label %5
+
+5:                                                ; preds = %bb.ak
+  %6 = sext i32 %.052 to i64
+  br label %vrm_calc_charge.exit
 
 bb.al:                                            ; preds = %.thread47, %bb.ak
   %i.gm = load i64, ptr %i.bo, align 8
   br label %vrm_calc_charge.exit
 
-vrm_calc_charge.exit:                             ; preds = %bb.ak, %prep_move_vma.exit, %check_map_count_against_split.exit, %bb.h, %bb.al, %copy_vma_and_data.exit
-  %.0 = phi i64 [ %.027, %prep_move_vma.exit ], [ -12, %bb.h ], [ -12, %copy_vma_and_data.exit ], [ -12, %check_map_count_against_split.exit ], [ %i.gm, %bb.al ], [ %4, %bb.ak ]
+vrm_calc_charge.exit:                             ; preds = %prep_move_vma.exit, %check_map_count_against_split.exit, %bb.h, %5, %bb.al, %4
+  %.0 = phi i64 [ %.027, %prep_move_vma.exit ], [ -12, %bb.h ], [ -12, %4 ], [ %6, %5 ], [ %i.gm, %bb.al ], [ -12, %check_map_count_against_split.exit ]
   ret i64 %.0
 }
 

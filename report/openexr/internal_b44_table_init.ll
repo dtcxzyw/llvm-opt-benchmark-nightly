@@ -24,7 +24,7 @@ declare void @call_once(ptr noundef, ptr noundef) local_unnamed_addr #1
 define internal void @init_b44_tables() #2 {
 bb.a:
   %i.a = load ptr, ptr @exrcore_logTable, align 8, !tbaa !11
-  %i.b = load ptr, ptr @exrcore_expTable, align 8 ; 2 uses
+  %i.b = load ptr, ptr @exrcore_expTable, align 8 ; 3 uses
   br label %bb.c
 
 bb.b:                                             ; preds = %b44_convertToLinear.exit
@@ -44,15 +44,23 @@ b44_convertFromLinear.exit.thread:                ; preds = %bb.c
 
 bb.d:                                             ; preds = %bb.c
   %or.cond = icmp sgt i16 %i.c, 21899
-  br i1 %or.cond, label %b44_convertFromLinear.exit, label %bb.e
+  br i1 %or.cond, label %b44_convertFromLinear.exit.thread12, label %bb.e
+
+b44_convertFromLinear.exit.thread12:              ; preds = %bb.d
+  %0 = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %indvars.iv
+  store i16 31743, ptr %0, align 2, !tbaa !13
+  %indvars.iv.tr36 = trunc nuw nsw i64 %indvars.iv to i32
+  %.pre20 = shl nuw nsw i32 %indvars.iv.tr36, 13
+  %.pre22 = and i32 %.pre20, 268427264
+  br label %bb.u
 
 bb.e:                                             ; preds = %bb.d
   %indvars.iv.tr = trunc nuw nsw i64 %indvars.iv to i32
   %i.g = shl nuw nsw i32 %indvars.iv.tr, 13
-  %i.h = and i32 %i.g, 268427264                  ; 6 uses
+  %i.h = and i32 %i.g, 268427264                  ; 7 uses
   %indvars.iv.tr24 = trunc nuw i64 %indvars.iv to i32
   %i.i = shl nuw i32 %indvars.iv.tr24, 16
-  %i.j = and i32 %i.i, -2147483648                ; 3 uses
+  %i.j = and i32 %i.i, -2147483648                ; 4 uses
   %i.k = icmp samesign ugt i32 %i.h, 8388607
   br i1 %i.k, label %bb.f, label %bb.i, !prof !14
 
@@ -164,26 +172,22 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   %i.bo = add nuw i16 %i.bk, 1
   br label %b44_convertFromLinear.exit
 
-b44_convertFromLinear.exit:                       ; preds = %bb.d, %bb.l, %bb.m, %bb.o, %bb.p, %bb.q, %bb.s, %bb.t
-  %.06 = phi i16 [ 31743, %bb.d ], [ %i.bk, %bb.s ], [ %i.ae, %bb.q ], [ %i.ap, %bb.m ], [ %i.ar, %bb.o ], [ %i.az, %bb.p ], [ %i.ah, %bb.l ], [ %i.bo, %bb.t ]
+b44_convertFromLinear.exit:                       ; preds = %bb.l, %bb.m, %bb.o, %bb.p, %bb.q, %bb.s, %bb.t
+  %.06 = phi i16 [ %i.bo, %bb.t ], [ %i.bk, %bb.s ], [ %i.ae, %bb.q ], [ %i.ap, %bb.m ], [ %i.ar, %bb.o ], [ %i.az, %bb.p ], [ %i.ah, %bb.l ]
   %i.bp = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %indvars.iv
   store i16 %.06, ptr %i.bp, align 2, !tbaa !13
   %i.bq = icmp samesign ugt i64 %indvars.iv, 32768
   br i1 %i.bq, label %b44_convertToLinear.exit, label %bb.u
 
-bb.u:                                             ; preds = %b44_convertFromLinear.exit
-  %indvars.iv.tr25 = trunc nuw nsw i64 %indvars.iv to i32
-  %0 = shl nuw nsw i32 %indvars.iv.tr25, 13
-  %1 = and i32 %0, 268427264                      ; 6 uses
-  %indvars.iv.tr26 = trunc nuw nsw i64 %indvars.iv to i32
-  %2 = shl nuw i32 %indvars.iv.tr26, 16
-  %3 = and i32 %2, -2147483648                    ; 3 uses
-  %i.br = icmp samesign ugt i32 %1, 8388607
+bb.u:                                             ; preds = %b44_convertFromLinear.exit.thread12, %b44_convertFromLinear.exit
+  %.pre-phi29 = phi i32 [ 0, %b44_convertFromLinear.exit.thread12 ], [ %i.j, %b44_convertFromLinear.exit ] ; 3 uses
+  %.pre-phi23 = phi i32 [ %.pre22, %b44_convertFromLinear.exit.thread12 ], [ %i.h, %b44_convertFromLinear.exit ] ; 6 uses
+  %i.br = icmp samesign ugt i32 %.pre-phi23, 8388607
   br i1 %i.br, label %bb.v, label %bb.y, !prof !14
 
 bb.v:                                             ; preds = %bb.u
-  %i.bs = or disjoint i32 %1, %3                  ; 2 uses
-  %i.bt = icmp samesign ult i32 %1, 260046848
+  %i.bs = or disjoint i32 %.pre-phi23, %.pre-phi29 ; 2 uses
+  %i.bt = icmp samesign ult i32 %.pre-phi23, 260046848
   br i1 %i.bt, label %bb.w, label %bb.x, !prof !14
 
 bb.w:                                             ; preds = %bb.v
@@ -195,21 +199,21 @@ bb.x:                                             ; preds = %bb.v
   br label %half_to_float.exit8
 
 bb.y:                                             ; preds = %bb.u
-  %.not = icmp eq i32 %1, 0
+  %.not = icmp eq i32 %.pre-phi23, 0
   br i1 %.not, label %half_to_float.exit8, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  %i.bw = tail call range(i32 9, 33) i32 @llvm.ctlz.i32(i32 %1, i1 true)
+  %i.bw = tail call range(i32 9, 33) i32 @llvm.ctlz.i32(i32 %.pre-phi23, i1 true)
   %i.bx = add nsw i32 %i.bw, -8                   ; 2 uses
-  %i.by = shl i32 %1, %i.bx
-  %i.bz = or i32 %3, %i.by
+  %i.by = shl i32 %.pre-phi23, %i.bx
+  %i.bz = or i32 %.pre-phi29, %i.by
   %i.ca = or i32 %i.bz, 947912704
   %i.cb = shl nuw nsw i32 %i.bx, 23
   %i.cc = sub nuw i32 %i.ca, %i.cb
   br label %half_to_float.exit8
 
 half_to_float.exit8:                              ; preds = %bb.y, %bb.z, %bb.w, %bb.x
-  %.sroa.0.0 = phi i32 [ %i.bu, %bb.w ], [ %i.bv, %bb.x ], [ %i.cc, %bb.z ], [ %3, %bb.y ]
+  %.sroa.0.0 = phi i32 [ %i.bu, %bb.w ], [ %i.bv, %bb.x ], [ %i.cc, %bb.z ], [ %.pre-phi29, %bb.y ]
   %i.cd = bitcast i32 %.sroa.0.0 to float
   %i.ce = tail call float @logf(float noundef %i.cd) #6
   %i.cf = fmul float %i.ce, 8.000000e+00          ; 2 uses

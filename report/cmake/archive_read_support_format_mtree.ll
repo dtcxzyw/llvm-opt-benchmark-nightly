@@ -205,21 +205,25 @@ next_line.exit:                                   ; preds = %.lr.ph, %bb.p, %bb.
   br i1 %i.ax, label %next_line.exit.thread, label %next_line.exit.thread374
 
 next_line.exit.thread374:                         ; preds = %bb.i, %.loopexit.i, %next_line.exit
-  %.251385 = phi i64 [ %i.aw, %next_line.exit ], [ %i.o, %bb.i ], [ %i.p, %.loopexit.i ] ; 5 uses
+  %.promoted = phi i64 [ %i.ag, %next_line.exit ], [ %i.f, %bb.i ], [ %i.f, %.loopexit.i ] ; 3 uses
+  %.251385 = phi i64 [ %i.aw, %next_line.exit ], [ %i.o, %bb.i ], [ %i.p, %.loopexit.i ] ; 7 uses
   %.3124383 = phi i64 [ %.sink, %next_line.exit ], [ 2, %bb.i ], [ 1, %.loopexit.i ] ; 7 uses
   %.2127382 = phi i64 [ %i.af, %next_line.exit ], [ %.0125, %bb.i ], [ %.0125, %.loopexit.i ] ; 3 uses
-  %.3131381 = phi ptr [ %i.au, %next_line.exit ], [ %.0128, %bb.i ], [ %.0128, %.loopexit.i ] ; 4 uses
-  %.promoted380 = phi i64 [ %i.ag, %next_line.exit ], [ %i.f, %bb.i ], [ %i.f, %.loopexit.i ] ; 2 uses
-  br i1 %.not, label %.lr.ph274.preheader, label %bb.s
+  %.3131381 = phi ptr [ %i.au, %next_line.exit ], [ %.0128, %bb.i ], [ %.0128, %.loopexit.i ] ; 5 uses
+  br i1 %.not, label %.preheader, label %bb.s
 
-.lr.ph274.preheader:                              ; preds = %next_line.exit.thread374
-  %scevgep = getelementptr i8, ptr %.3131381, i64 %.251385 ; 2 uses
+.preheader:                                       ; preds = %next_line.exit.thread374
+  %2 = icmp sgt i64 %.251385, 0
+  br i1 %2, label %.lr.ph274.preheader, label %.critedgethread-pre-split
+
+.lr.ph274.preheader:                              ; preds = %.preheader
+  %scevgep = getelementptr i8, ptr %.3131381, i64 %.251385
   br label %.lr.ph274
 
 .lr.ph274:                                        ; preds = %.lr.ph274.preheader, %.critedge3
   %.059273 = phi i64 [ %i.bc, %.critedge3 ], [ %.251385, %.lr.ph274.preheader ] ; 3 uses
   %.1129272 = phi ptr [ %i.ba, %.critedge3 ], [ %.3131381, %.lr.ph274.preheader ] ; 3 uses
-  %i.ay = phi i64 [ %i.bb, %.critedge3 ], [ %.promoted380, %.lr.ph274.preheader ] ; 2 uses
+  %i.ay = phi i64 [ %i.bb, %.critedge3 ], [ %.promoted, %.lr.ph274.preheader ] ; 2 uses
   %i.az = load i8, ptr %.1129272, align 1, !tbaa !42 ; 2 uses
   switch i8 %i.az, label %.critedge [
     i8 32, label %.critedge3
@@ -234,14 +238,17 @@ next_line.exit.thread374:                         ; preds = %bb.i, %.loopexit.i,
   %i.bd = icmp sgt i64 %.059273, 1
   br i1 %i.bd, label %.lr.ph274, label %.critedgethread-pre-split, !llvm.loop !106
 
-.critedgethread-pre-split:                        ; preds = %.critedge3
-  %.pr139 = load i8, ptr %scevgep, align 1, !tbaa !42
+.critedgethread-pre-split:                        ; preds = %.critedge3, %.preheader
+  %3 = phi i64 [ %.promoted, %.preheader ], [ %i.bb, %.critedge3 ]
+  %.1129.lcssa = phi ptr [ %.3131381, %.preheader ], [ %scevgep, %.critedge3 ] ; 2 uses
+  %.059.lcssa = phi i64 [ %.251385, %.preheader ], [ 0, %.critedge3 ]
+  %.pr139 = load i8, ptr %.1129.lcssa, align 1, !tbaa !42
   br label %.critedge
 
 .critedge:                                        ; preds = %.lr.ph274, %.critedgethread-pre-split
-  %i.be = phi i64 [ %i.bb, %.critedgethread-pre-split ], [ %i.ay, %.lr.ph274 ] ; 2 uses
-  %.1129202 = phi ptr [ %scevgep, %.critedgethread-pre-split ], [ %.1129272, %.lr.ph274 ] ; 12 uses
-  %.059194 = phi i64 [ 0, %.critedgethread-pre-split ], [ %.059273, %.lr.ph274 ] ; 25 uses
+  %i.be = phi i64 [ %3, %.critedgethread-pre-split ], [ %i.ay, %.lr.ph274 ] ; 2 uses
+  %.1129202 = phi ptr [ %.1129.lcssa, %.critedgethread-pre-split ], [ %.1129272, %.lr.ph274 ] ; 12 uses
+  %.059194 = phi i64 [ %.059.lcssa, %.critedgethread-pre-split ], [ %.059273, %.lr.ph274 ] ; 25 uses
   %i.bf = phi i8 [ %.pr139, %.critedgethread-pre-split ], [ %i.az, %.lr.ph274 ] ; 3 uses
   switch i8 %i.bf, label %bb.x [
     i8 35, label %bb.r
@@ -281,7 +288,7 @@ bb.v:                                             ; preds = %bb.u
 bb.w:                                             ; preds = %bb.u, %bb.v, %bb.t
   %.256 = phi i32 [ %.054.ph, %bb.t ], [ %i.bp, %bb.v ], [ %.054.ph, %bb.u ]
   %.150 = phi i32 [ %.049.ph, %bb.t ], [ 0, %bb.v ], [ 0, %bb.u ]
-  %i.br = sub nsw i64 %.promoted380, %.251385     ; 2 uses
+  %i.br = sub nsw i64 %.promoted, %.251385        ; 2 uses
   store i64 %i.br, ptr %i.a, align 8, !tbaa !47
   br label %.outer
 
@@ -467,8 +474,8 @@ bb.am:                                            ; preds = %.thread143, %bb.al
   br i1 %i.dt, label %.thread157, label %bb.at
 
 bb.an:                                            ; preds = %.critedge
-  %2 = icmp samesign ugt i64 %.059194, 4
-  br i1 %2, label %bb.ao, label %next_line.exit.thread
+  %4 = icmp sgt i64 %.059194, 4
+  br i1 %4, label %bb.ao, label %next_line.exit.thread
 
 bb.ao:                                            ; preds = %bb.an
   %i.du = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %.1129202, ptr noundef nonnull dereferenceable(5) @.str.5, i64 noundef 4) #20

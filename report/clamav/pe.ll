@@ -205,7 +205,7 @@ bb.a:
   %i.e = alloca ptr, align 8                      ; 5 uses
   %i.f = alloca [4096 x i8], align 16             ; 84 uses
   %i.g = alloca ptr, align 8                      ; 191 uses
-  %i.h = alloca i32, align 4                      ; 10 uses
+  %i.h = alloca i32, align 4                      ; 11 uses
   %i.i = alloca i32, align 4                      ; 46 uses
   %1 = alloca %struct.cli_pe_hook_data, align 8   ; 17 uses
   %i.j = alloca i32, align 4                      ; 5 uses
@@ -608,30 +608,36 @@ bb.mi:                                            ; preds = %bb.mg
   %i.aps = load i32, ptr %i.i, align 4            ; 2 uses
   %.not2618 = icmp ugt i32 %i.aps, %i.apj
   %or.cond2891 = select i1 %i.apr, i1 %.not2618, i1 false
-  br i1 %or.cond2891, label %cli_rawaddr.exit, label %bb.mj
+  br i1 %or.cond2891, label %3, label %bb.mj
 
 bb.mj:                                            ; preds = %bb.mi
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.59, i32 noundef %i.apj, i32 noundef %i.aps) #22
   call void @cli_exe_info_destroy(ptr noundef nonnull %2) #22
   br label %.thread2997
 
-cli_rawaddr.exit:                                 ; preds = %bb.mi
-  %3 = load i32, ptr %i.aji, align 1, !tbaa !39
-  %4 = load i32, ptr %i.aoy, align 4, !tbaa !39
-  %5 = sub i32 %3, %4                             ; 3 uses
-  %6 = load i32, ptr %i.km, align 8, !tbaa !31
-  %7 = icmp uge i32 %5, %6
-  %i.apt = zext i32 %5 to i64
-  %.not36.i = icmp ule i64 %i.ae, %i.apt
-  %narrow = select i1 %7, i1 true, i1 %.not36.i   ; 3 uses
-  %.sink.i = zext i1 %narrow to i32
-  %.030.i = select i1 %narrow, i32 0, i32 %5      ; 3 uses
+3:                                                ; preds = %bb.mi
+  %4 = load i32, ptr %i.aji, align 1, !tbaa !39
+  %5 = load i32, ptr %i.aoy, align 4, !tbaa !39
+  %6 = sub i32 %4, %5                             ; 3 uses
+  %7 = load i32, ptr %i.km, align 8, !tbaa !31
+  %8 = icmp ult i32 %6, %7
+  br i1 %8, label %cli_rawaddr.exit, label %cli_rawaddr.exit.thread
+
+cli_rawaddr.exit.thread:                          ; preds = %3
+  store i32 1, ptr %i.h, align 4, !tbaa !16
+  br label %bb.mk
+
+cli_rawaddr.exit:                                 ; preds = %3
+  %i.apt = zext i32 %6 to i64
+  %.not36.i = icmp ule i64 %i.ae, %i.apt          ; 3 uses
+  %.sink.i = zext i1 %.not36.i to i32
+  %.030.i = select i1 %.not36.i, i32 0, i32 %6    ; 3 uses
   store i32 %.sink.i, ptr %i.h, align 4, !tbaa !16
   %i.apu = icmp eq i32 %.030.i, 0
-  %or.cond115 = and i1 %i.apu, %narrow
+  %or.cond115 = and i1 %.not36.i, %i.apu
   br i1 %or.cond115, label %bb.mk, label %bb.ml
 
-bb.mk:                                            ; preds = %cli_rawaddr.exit
+bb.mk:                                            ; preds = %cli_rawaddr.exit.thread, %cli_rawaddr.exit
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.74) #22
   br label %.loopexit
 

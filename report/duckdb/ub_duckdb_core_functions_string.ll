@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.h,
   %.0925.i = phi ptr [ %i.an, %.lr.ph.splitthread-pre-split.i ], [ %i.g, %.lr.ph.i ] ; 3 uses
   %.01724.i = phi i64 [ %i.bb, %.lr.ph.splitthread-pre-split.i ], [ %i.h, %.lr.ph.i ] ; 4 uses
   %i.ap = icmp eq i64 %i.ao, 0
-  br i1 %i.ap, label %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i, label %bb.i
+  br i1 %i.ap, label %bb.k, label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph.split.i
   %i.aq = load ptr, ptr %7, align 8, !tbaa !335
@@ -227,15 +227,16 @@ bb.j:                                             ; preds = %.noexc
   %spec.select.i.i = call i64 @llvm.umin.i64(i64 %i.aw, i64 %i.ar)
   br label %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i
 
-_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i: ; preds = %.noexc17, %.noexc, %.lr.ph.split.i
-  %.2.i.i = phi i64 [ 0, %.lr.ph.split.i ], [ %spec.select.i.i, %.noexc17 ], [ %i.ar, %.noexc ] ; 3 uses
+_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i: ; preds = %.noexc17, %.noexc
+  %.2.i.i = phi i64 [ %i.ar, %.noexc ], [ %spec.select.i.i, %.noexc17 ] ; 3 uses
   %i.ax = icmp ule i64 %.2.i.i, %.01724.i
   %i.ay = icmp ne i64 %.2.i.i, -1
   %or.cond.not.i.i = and i1 %i.ay, %i.ax
   br i1 %or.cond.not.i.i, label %bb.k, label %.loopexit
 
-bb.k:                                             ; preds = %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i
-  %i.az = add nuw i64 %.2.i.i, 1                  ; 3 uses
+bb.k:                                             ; preds = %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i, %.lr.ph.split.i
+  %.2.i21.i = phi i64 [ %.2.i.i, %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i ], [ 0, %.lr.ph.split.i ]
+  %i.az = add nuw i64 %.2.i21.i, 1                ; 3 uses
   %i.ba = add i64 %i.az, %.0726.i                 ; 2 uses
   %i.bb = sub i64 %.01724.i, %i.az                ; 2 uses
   %.not.i = icmp eq i64 %i.bb, 0
@@ -638,7 +639,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.h,
   %.0925.i = phi ptr [ %i.an, %.lr.ph.splitthread-pre-split.i ], [ %i.g, %.lr.ph.i ] ; 3 uses
   %.01724.i = phi i64 [ %i.bb, %.lr.ph.splitthread-pre-split.i ], [ %i.h, %.lr.ph.i ] ; 4 uses
   %i.ap = icmp eq i64 %i.ao, 0
-  br i1 %i.ap, label %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i, label %bb.i
+  br i1 %i.ap, label %bb.k, label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph.split.i
   %i.aq = load ptr, ptr %7, align 8, !tbaa !335
@@ -660,15 +661,16 @@ bb.j:                                             ; preds = %.noexc
   %spec.select.i.i = call i64 @llvm.umin.i64(i64 %i.aw, i64 %i.ar)
   br label %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i
 
-_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i: ; preds = %.noexc32, %.noexc, %.lr.ph.split.i
-  %.2.i.i = phi i64 [ 0, %.lr.ph.split.i ], [ %spec.select.i.i, %.noexc32 ], [ %i.ar, %.noexc ] ; 3 uses
+_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i: ; preds = %.noexc32, %.noexc
+  %.2.i.i = phi i64 [ %i.ar, %.noexc ], [ %spec.select.i.i, %.noexc32 ] ; 3 uses
   %i.ax = icmp ule i64 %.2.i.i, %.01724.i
   %i.ay = icmp ne i64 %.2.i.i, -1
   %or.cond.not.i.i = and i1 %i.ay, %i.ax
   br i1 %or.cond.not.i.i, label %bb.k, label %.loopexit10
 
-bb.k:                                             ; preds = %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i
-  %i.az = add nuw i64 %.2.i.i, 1                  ; 3 uses
+bb.k:                                             ; preds = %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i, %.lr.ph.split.i
+  %.2.i21.i = phi i64 [ %.2.i.i, %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.i ], [ 0, %.lr.ph.split.i ]
+  %i.az = add nuw i64 %.2.i21.i, 1                ; 3 uses
   %i.ba = add i64 %i.az, %.0726.i                 ; 2 uses
   %i.bb = sub i64 %.01724.i, %i.az                ; 2 uses
   %.not.i = icmp eq i64 %i.bb, 0
@@ -724,7 +726,7 @@ bb.n:                                             ; preds = %.loopexit10
   %.0925 = phi ptr [ %i.bk, %.lr.ph.splitthread-pre-split ], [ %i.g, %bb.n ] ; 3 uses
   %.01724 = phi i64 [ %i.by, %.lr.ph.splitthread-pre-split ], [ %i.h, %bb.n ] ; 4 uses
   %i.bm = icmp eq i64 %i.bl, 0
-  br i1 %i.bm, label %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %bb.o
+  br i1 %i.bm, label %bb.q, label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph.split
   %i.bn = load ptr, ptr %10, align 8, !tbaa !335
@@ -746,15 +748,16 @@ bb.p:                                             ; preds = %.noexc41
   %spec.select.i = call i64 @llvm.umin.i64(i64 %i.bt, i64 %i.bo)
   br label %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
 
-_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %.lr.ph.split, %.noexc41, %.noexc42
-  %.2.i = phi i64 [ 0, %.lr.ph.split ], [ %spec.select.i, %.noexc42 ], [ %i.bo, %.noexc41 ] ; 3 uses
+_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %.noexc41, %.noexc42
+  %.2.i = phi i64 [ %i.bo, %.noexc41 ], [ %spec.select.i, %.noexc42 ] ; 3 uses
   %i.bu = icmp ule i64 %.2.i, %.01724
   %i.bv = icmp ne i64 %.2.i, -1
   %or.cond.not.i39 = and i1 %i.bv, %i.bu
   br i1 %or.cond.not.i39, label %bb.q, label %.loopexit
 
-bb.q:                                             ; preds = %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
-  %i.bw = add nuw i64 %.2.i, 1                    ; 3 uses
+bb.q:                                             ; preds = %.lr.ph.split, %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
+  %.2.i21 = phi i64 [ %.2.i, %_ZN6duckdbL4FindEPKcmRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ 0, %.lr.ph.split ]
+  %i.bw = add nuw i64 %.2.i21, 1                  ; 3 uses
   %i.bx = add i64 %i.bw, %.0726                   ; 2 uses
   %i.by = sub i64 %.01724, %i.bw                  ; 2 uses
   %.not40 = icmp eq i64 %i.by, 0

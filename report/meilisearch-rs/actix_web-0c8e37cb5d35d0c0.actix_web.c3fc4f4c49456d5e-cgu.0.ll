@@ -205,25 +205,13 @@ bb.g:                                             ; preds = %bb.f
 
 .split.i.i:                                       ; preds = %bb.g
   %i.y = icmp eq i64 %i.v, %.sroa.5.0.i
-  br i1 %i.y, label %bb.i, label %.invoke.invoke
+  br i1 %i.y, label %bb.i, label %.invoke111
 
 bb.h:                                             ; preds = %bb.g
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i24, i64 %i.v
   %i.aa = load i8, ptr %i.z, align 1, !alias.scope !799, !noalias !800, !noundef !42
   %i.ab = icmp sgt i8 %i.aa, -65
-  br i1 %i.ab, label %bb.i, label %.invoke.invoke
-
-.invoke.invoke:                                   ; preds = %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i", %.split.i.i41, %bb.s, %.split7.i.i, %bb.u, %bb.j, %.split.i.i34, %bb.h, %.split.i.i
-  %1 = phi ptr [ %.sroa.0.0.i24, %bb.j ], [ %.sroa.0.0.i24, %.split.i.i ], [ %.sroa.0.0.i24, %bb.h ], [ %.sroa.0.0.i24, %.split.i.i34 ], [ %.sroa.03.0.i, %bb.u ], [ %.sroa.03.0.i, %.split7.i.i ], [ %.sroa.03.0.i, %bb.s ], [ %.sroa.03.0.i, %.split.i.i41 ], [ %.sroa.03.0.i, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
-  %2 = phi i64 [ %.sroa.5.0.i, %bb.j ], [ %.sroa.5.0.i, %.split.i.i ], [ %.sroa.5.0.i, %bb.h ], [ %.sroa.5.0.i, %.split.i.i34 ], [ %.sroa.5.0.i39, %bb.u ], [ %.sroa.5.0.i39, %.split7.i.i ], [ %.sroa.5.0.i39, %bb.s ], [ %.sroa.5.0.i39, %.split.i.i41 ], [ %.sroa.5.0.i39, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
-  %3 = phi i64 [ 0, %bb.j ], [ 0, %.split.i.i ], [ 0, %bb.h ], [ 0, %.split.i.i34 ], [ %i.bk, %bb.u ], [ %i.bk, %.split7.i.i ], [ %i.bk, %bb.s ], [ %i.bk, %.split.i.i41 ], [ %i.bk, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
-  %4 = phi i64 [ %i.v, %bb.j ], [ %i.v, %.split.i.i ], [ %i.v, %bb.h ], [ %i.v, %.split.i.i34 ], [ %.sroa.0.0.i37, %bb.u ], [ %.sroa.0.0.i37, %.split7.i.i ], [ %.sroa.0.0.i37, %bb.s ], [ %.sroa.0.0.i37, %.split.i.i41 ], [ %.sroa.0.0.i37, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
-  %5 = phi ptr [ @318, %bb.j ], [ @318, %.split.i.i ], [ @318, %bb.h ], [ @318, %.split.i.i34 ], [ @319, %bb.u ], [ @319, %.split7.i.i ], [ @319, %bb.s ], [ @319, %.split.i.i41 ], [ @319, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
-  invoke void @_ZN4core3str16slice_error_fail17h34415ed9969dc080E(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %1, i64 noundef %2, i64 noundef %3, i64 noundef %4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %5) #52
-          to label %.invoke.cont unwind label %.thread80, !noalias !800
-
-.invoke.cont:                                     ; preds = %.invoke.invoke
-  unreachable
+  br i1 %i.ab, label %bb.i, label %.invoke111
 
 bb.i:                                             ; preds = %.split.i.i, %bb.h
   %.not.i26 = icmp eq i64 %i.v, 5                 ; 2 uses
@@ -248,13 +236,13 @@ bb.i:                                             ; preds = %.split.i.i, %bb.h
 
 .split.i.i34:                                     ; preds = %.thread88
   %i.am = icmp eq i64 %i.v, %.sroa.5.0.i
-  br i1 %i.am, label %bb.v, label %.invoke.invoke
+  br i1 %i.am, label %bb.v, label %.invoke111
 
 bb.j:                                             ; preds = %.thread88
   %i.an = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i24, i64 %i.v
   %i.ao = load i8, ptr %i.an, align 1, !alias.scope !801, !noalias !802, !noundef !42
   %i.ap = icmp sgt i8 %i.ao, -65
-  br i1 %i.ap, label %bb.v, label %.invoke.invoke
+  br i1 %i.ap, label %bb.v, label %.invoke111
 
 bb.k:                                             ; preds = %"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit"
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
@@ -312,7 +300,7 @@ bb.o:                                             ; preds = %bb.l
   %i.bk = add i64 %i.bj, 1                        ; 12 uses
   %.not.i.i40 = icmp ugt i64 %i.bk, %.sroa.0.0.i37
   %i.bl = ptrtoint ptr %.val12.i to i64
-  br i1 %.not.i.i40, label %.invoke.invoke, label %bb.p
+  br i1 %.not.i.i40, label %.invoke111, label %bb.p
 
 bb.p:                                             ; preds = %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i"
   %i.bm = icmp eq i64 %i.bk, 0
@@ -328,13 +316,13 @@ bb.r:                                             ; preds = %bb.s, %.split.i.i41
 
 .split.i.i41:                                     ; preds = %bb.q
   %i.bo = icmp eq i64 %i.bk, %.sroa.5.0.i39
-  br i1 %i.bo, label %bb.r, label %.invoke.invoke
+  br i1 %i.bo, label %bb.r, label %.invoke111
 
 bb.s:                                             ; preds = %bb.q
   %i.bp = getelementptr inbounds nuw i8, ptr %.sroa.03.0.i, i64 %i.bk
   %i.bq = load i8, ptr %i.bp, align 1, !alias.scope !804, !noalias !805, !noundef !42
   %i.br = icmp sgt i8 %i.bq, -65
-  br i1 %i.br, label %bb.r, label %.invoke.invoke
+  br i1 %i.br, label %bb.r, label %.invoke111
 
 bb.t:                                             ; preds = %bb.r
   %.not6.i.i = icmp ult i64 %.sroa.0.0.i37, %.sroa.5.0.i39
@@ -342,13 +330,25 @@ bb.t:                                             ; preds = %bb.r
 
 .split7.i.i:                                      ; preds = %bb.t
   %i.bs = icmp eq i64 %.sroa.0.0.i37, %.sroa.5.0.i39
-  br i1 %i.bs, label %bb.z, label %.invoke.invoke
+  br i1 %i.bs, label %bb.z, label %.invoke111
 
 bb.u:                                             ; preds = %bb.t
   %i.bt = getelementptr inbounds nuw i8, ptr %.sroa.03.0.i, i64 %.sroa.0.0.i37
   %i.bu = load i8, ptr %i.bt, align 1, !alias.scope !804, !noalias !805, !noundef !42
   %i.bv = icmp sgt i8 %i.bu, -65
-  br i1 %i.bv, label %bb.z, label %.invoke.invoke
+  br i1 %i.bv, label %bb.z, label %.invoke111
+
+.invoke111:                                       ; preds = %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i", %.split.i.i41, %bb.s, %.split7.i.i, %bb.u, %bb.h, %.split.i.i, %bb.j, %.split.i.i34
+  %1 = phi ptr [ %.sroa.0.0.i24, %bb.h ], [ %.sroa.0.0.i24, %.split.i.i34 ], [ %.sroa.0.0.i24, %bb.j ], [ %.sroa.0.0.i24, %.split.i.i ], [ %.sroa.03.0.i, %bb.u ], [ %.sroa.03.0.i, %.split7.i.i ], [ %.sroa.03.0.i, %bb.s ], [ %.sroa.03.0.i, %.split.i.i41 ], [ %.sroa.03.0.i, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
+  %2 = phi i64 [ %.sroa.5.0.i, %bb.h ], [ %.sroa.5.0.i, %.split.i.i34 ], [ %.sroa.5.0.i, %bb.j ], [ %.sroa.5.0.i, %.split.i.i ], [ %.sroa.5.0.i39, %bb.u ], [ %.sroa.5.0.i39, %.split7.i.i ], [ %.sroa.5.0.i39, %bb.s ], [ %.sroa.5.0.i39, %.split.i.i41 ], [ %.sroa.5.0.i39, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
+  %3 = phi i64 [ 0, %bb.h ], [ 0, %.split.i.i34 ], [ 0, %bb.j ], [ 0, %.split.i.i ], [ %i.bk, %bb.u ], [ %i.bk, %.split7.i.i ], [ %i.bk, %bb.s ], [ %i.bk, %.split.i.i41 ], [ %i.bk, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
+  %4 = phi i64 [ %i.v, %bb.h ], [ %i.v, %.split.i.i34 ], [ %i.v, %bb.j ], [ %i.v, %.split.i.i ], [ %.sroa.0.0.i37, %bb.u ], [ %.sroa.0.0.i37, %.split7.i.i ], [ %.sroa.0.0.i37, %bb.s ], [ %.sroa.0.0.i37, %.split.i.i41 ], [ %.sroa.0.0.i37, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
+  %5 = phi ptr [ @318, %bb.h ], [ @318, %.split.i.i34 ], [ @318, %bb.j ], [ @318, %.split.i.i ], [ @319, %bb.u ], [ @319, %.split7.i.i ], [ @319, %bb.s ], [ @319, %.split.i.i41 ], [ @319, %"_ZN4mime4Mime7subtype28_$u7b$$u7b$closure$u7d$$u7d$17h265b7bf907bc64d6E.exit.i" ]
+  invoke void @_ZN4core3str16slice_error_fail17h34415ed9969dc080E(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %1, i64 noundef %2, i64 noundef %3, i64 noundef %4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %5) #52
+          to label %.cont112 unwind label %6, !noalias !805
+
+.cont112:                                         ; preds = %.invoke111
+  unreachable
 
 bb.v:                                             ; preds = %.split.i.i34, %bb.j
   br i1 %.not.i26, label %"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit46", label %"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit46.thread"
@@ -395,15 +395,9 @@ bb.y:                                             ; preds = %"_ZN4core3ptr33drop
   br label %"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE.exit62"
 
 "_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE.exit62": ; preds = %.lr.ph.i, %"_ZN4core3ptr33drop_in_place$LT$mime..Source$GT$17h54fe0fc51dd68f85E.exit.i", %bb.y, %.thread97, %"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE.exit55", %bb.e, %bb.af, %"_ZN4core3ptr33drop_in_place$LT$mime..Source$GT$17h54fe0fc51dd68f85E.exit.i58"
-  %.sroa.05.1 = phi i1 [ true, %bb.af ], [ true, %.thread97 ], [ %.sroa.05.2, %"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE.exit55" ], [ true, %"_ZN4core3ptr33drop_in_place$LT$mime..Source$GT$17h54fe0fc51dd68f85E.exit.i58" ], [ true, %bb.e ], [ false, %"_ZN4core3ptr33drop_in_place$LT$mime..Source$GT$17h54fe0fc51dd68f85E.exit.i" ], [ false, %bb.y ], [ true, %.lr.ph.i ]
+  %.sroa.05.1 = phi i1 [ true, %.thread97 ], [ true, %bb.af ], [ true, %"_ZN4core3ptr33drop_in_place$LT$mime..Source$GT$17h54fe0fc51dd68f85E.exit.i58" ], [ true, %bb.e ], [ false, %"_ZN4core3ptr33drop_in_place$LT$mime..Source$GT$17h54fe0fc51dd68f85E.exit.i" ], [ %.sroa.05.2, %"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE.exit55" ], [ false, %bb.y ], [ true, %.lr.ph.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   br label %bb.d
-
-.thread80:                                        ; preds = %.invoke.invoke
-  %6 = landingpad { ptr, i32 }
-          cleanup
-  call fastcc void @"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE"(ptr noalias noundef align 8 dereferenceable(88) %i.c) #53
-  resume { ptr, i32 } %6
 
 bb.z:                                             ; preds = %bb.u, %.split7.i.i, %bb.r
   %i.ck = sub nuw i64 %.sroa.0.0.i37, %i.bk
@@ -456,7 +450,13 @@ bb.ad:                                            ; preds = %"_ZN4core3ptr33drop
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE.exit62"
 
-"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit46.thread": ; preds = %bb.f, %"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit46", %bb.v
+6:                                                ; preds = %.invoke111
+  %7 = landingpad { ptr, i32 }
+          cleanup
+  call fastcc void @"_ZN4core3ptr31drop_in_place$LT$mime..Mime$GT$17h5477106f377882faE"(ptr noalias noundef align 8 dereferenceable(88) %i.c) #53
+  resume { ptr, i32 } %7
+
+"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit46.thread": ; preds = %bb.f, %bb.v, %"_ZN51_$LT$mime..Name$u20$as$u20$core..cmp..PartialEq$GT$2eq17h560dd0a4122d8a33E.exit46"
   call void @llvm.experimental.noalias.scope.decl(metadata !810)
   %i.dc = icmp eq i8 %i.p, 0
   %i.dd = icmp eq ptr %.val7.i, null
@@ -859,7 +859,7 @@ bb.y:                                             ; preds = %bb.x
   %i.et = getelementptr inbounds nuw i8, ptr %1, i64 2192 ; 5 uses
   %i.eu = getelementptr inbounds nuw i8, ptr %1, i64 1776 ; 9 uses
   %i.ev = getelementptr inbounds nuw i8, ptr %1, i64 1784 ; 8 uses
-  %i.ew = getelementptr inbounds nuw i8, ptr %1, i64 2248 ; 12 uses
+  %i.ew = getelementptr inbounds nuw i8, ptr %1, i64 2248 ; 11 uses
   %i.ex = getelementptr inbounds nuw i8, ptr %1, i64 2196 ; 3 uses
   %i.ey = getelementptr inbounds nuw i8, ptr %1, i64 2216 ; 9 uses
   %i.ez = getelementptr inbounds nuw i8, ptr %1, i64 2160 ; 5 uses
@@ -1262,8 +1262,8 @@ bb.bm:                                            ; preds = %bb.bl
   store i16 %i.qa, ptr %i.fx, align 4
   br label %bb.aa
 
-bb.bn:                                            ; preds = %bb.bj, %.noexc214
-  %.sroa.0.10 = phi i32 [ %.sroa.0.03961346, %.noexc214 ], [ %i.kf, %bb.bj ]
+bb.bn:                                            ; preds = %.noexc214, %bb.bj
+  %.sroa.0.10 = phi i32 [ %i.kf, %bb.bj ], [ %.sroa.0.03961346, %.noexc214 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !3038
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !3038
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !3038
@@ -1666,7 +1666,7 @@ bb.dr:                                            ; preds = %bb.ad
   %i.wu = and i32 %i.wt, 3
   %i.wv = zext nneg i32 %i.wu to i64
   %i.ww = getelementptr inbounds nuw [4 x i8], ptr %i.fi, i64 %i.wv
-  %i.wx = load i32, ptr %i.ww, align 4, !noundef !42
+  %i.wx = load i32, ptr %i.ww, align 4, !noundef !42 ; 2 uses
   store i32 %i.wx, ptr %i.ew, align 8
   br label %_ZN19brotli_decompressor6decode20ReadDistanceInternal17h8ffb2d7ac17d594cE.exit.thread
 
@@ -1840,7 +1840,7 @@ bb.eg:                                            ; preds = %bb.ef
   %i.zz = and i32 %i.zy, 3
   %i.aaa = zext nneg i32 %i.zz to i64
   %i.aab = getelementptr inbounds nuw [4 x i8], ptr %i.fi, i64 %i.aaa
-  %i.aac = load i32, ptr %i.aab, align 4, !alias.scope !3073, !noundef !42
+  %i.aac = load i32, ptr %i.aab, align 4, !alias.scope !3073, !noundef !42 ; 2 uses
   store i32 %i.aac, ptr %i.ew, align 8, !alias.scope !3073
   store i32 1, ptr %i.fd, align 4, !alias.scope !3073
   br label %_ZN19brotli_decompressor6decode26TakeDistanceFromRingBuffer17h24645b19c25e837aE.exit.i
@@ -1862,16 +1862,17 @@ bb.eh:                                            ; preds = %bb.ef
 bb.ei:                                            ; preds = %bb.eh
   %i.aao = sub i32 %i.aaj, %i.aal                 ; 2 uses
   %i.aap = icmp slt i32 %i.aao, 1
-  %spec.store.select.i.i = select i1 %i.aap, i32 2147483647, i32 %i.aao
+  %spec.store.select.i.i = select i1 %i.aap, i32 2147483647, i32 %i.aao ; 2 uses
   store i32 %spec.store.select.i.i, ptr %i.ew, align 8, !alias.scope !3073
   br label %_ZN19brotli_decompressor6decode26TakeDistanceFromRingBuffer17h24645b19c25e837aE.exit.i
 
 bb.ej:                                            ; preds = %bb.eh
-  %i.aaq = add i32 %i.aaj, %i.aal
+  %i.aaq = add i32 %i.aaj, %i.aal                 ; 2 uses
   store i32 %i.aaq, ptr %i.ew, align 8, !alias.scope !3073
   br label %_ZN19brotli_decompressor6decode26TakeDistanceFromRingBuffer17h24645b19c25e837aE.exit.i
 
 _ZN19brotli_decompressor6decode26TakeDistanceFromRingBuffer17h24645b19c25e837aE.exit.i: ; preds = %bb.ej, %bb.ei, %bb.eg
+  %4 = phi i32 [ %i.aaq, %bb.ej ], [ %spec.store.select.i.i, %bb.ei ], [ %i.aac, %bb.eg ]
   %i.aar = load i32, ptr %i.ez, align 8, !alias.scope !3062, !noundef !42
   %i.aas = add i32 %i.aar, -1
   store i32 %i.aas, ptr %i.ez, align 8, !alias.scope !3062
@@ -1888,7 +1889,7 @@ bb.el:                                            ; preds = %bb.ek
 
 bb.em:                                            ; preds = %bb.fd, %bb.fb, %bb.ek
   %i.aaw = phi i32 [ %i.ahl, %bb.fb ], [ %i.aiq, %bb.fd ], [ %i.zs, %bb.ek ]
-  %i.aax = add i32 %i.aaw, -15
+  %i.aax = add i32 %i.aaw, -15                    ; 2 uses
   store i32 %i.aax, ptr %i.ew, align 8, !alias.scope !3062
   %i.aay = load i32, ptr %i.ez, align 8, !alias.scope !3062, !noundef !42
   %i.aaz = add i32 %i.aay, -1
@@ -2291,6 +2292,7 @@ bb.fe:                                            ; preds = %.noexc261
   br label %.thread407
 
 _ZN19brotli_decompressor6decode20ReadDistanceInternal17h8ffb2d7ac17d594cE.exit.thread: ; preds = %_ZN19brotli_decompressor6decode26TakeDistanceFromRingBuffer17h24645b19c25e837aE.exit.i, %bb.em, %bb.dr
+  %5 = phi i32 [ %4, %_ZN19brotli_decompressor6decode26TakeDistanceFromRingBuffer17h24645b19c25e837aE.exit.i ], [ %i.aax, %bb.em ], [ %i.wx, %bb.dr ] ; 5 uses
   %i.air = load i32, ptr %i.fj, align 4, !noundef !42 ; 2 uses
   %i.ais = load i32, ptr %i.fk, align 4, !noundef !42 ; 2 uses
   %.not126 = icmp eq i32 %i.air, %i.ais
@@ -2309,8 +2311,7 @@ bb.ff:                                            ; preds = %_ZN19brotli_decompr
 bb.fg:                                            ; preds = %.sink.split1459, %_ZN19brotli_decompressor6decode20ReadDistanceInternal17h8ffb2d7ac17d594cE.exit.thread
   %i.aiv = phi i32 [ %i.air, %_ZN19brotli_decompressor6decode20ReadDistanceInternal17h8ffb2d7ac17d594cE.exit.thread ], [ %.sink1461, %.sink.split1459 ] ; 2 uses
   %i.aiw = load i32, ptr %i.fn, align 4, !noundef !42 ; 19 uses
-  %4 = load i32, ptr %i.ew, align 8, !noundef !42 ; 5 uses
-  %i.aix = icmp sgt i32 %4, %i.aiv
+  %i.aix = icmp sgt i32 %5, %i.aiv
   br i1 %i.aix, label %bb.fi, label %bb.fj
 
 bb.fh:                                            ; preds = %bb.ff
@@ -2320,7 +2321,7 @@ bb.fh:                                            ; preds = %bb.ff
   br label %.sink.split1459
 
 bb.fi:                                            ; preds = %bb.fg
-  %i.ajb = icmp sgt i32 %4, 2147483644
+  %i.ajb = icmp sgt i32 %5, 2147483644
   br i1 %i.ajb, label %bb.fs, label %bb.fr
 
 bb.fj:                                            ; preds = %bb.fg
@@ -2328,13 +2329,13 @@ bb.fj:                                            ; preds = %bb.fg
   %i.ajd = and i32 %i.ajc, 3
   %i.aje = zext nneg i32 %i.ajd to i64
   %i.ajf = getelementptr inbounds nuw [4 x i8], ptr %i.fi, i64 %i.aje
-  store i32 %4, ptr %i.ajf, align 4
+  store i32 %5, ptr %i.ajf, align 4
   %i.ajg = add i32 %i.ajc, 1
   store i32 %i.ajg, ptr %i.fh, align 8
   %i.ajh = load i32, ptr %i.ey, align 8, !noundef !42
   %i.aji = sub i32 %i.ajh, %i.aiw
   store i32 %i.aji, ptr %i.ey, align 8
-  %i.ajj = sub i32 %.sroa.013.01349, %4
+  %i.ajj = sub i32 %.sroa.013.01349, %5
   %i.ajk = load i32, ptr %i.ex, align 4, !noundef !42
   %i.ajl = and i32 %i.ajk, %i.ajj                 ; 4 uses
   %i.ajm = add i32 %i.aiw, %.sroa.013.01349       ; 3 uses
@@ -2452,7 +2453,7 @@ bb.ft:                                            ; preds = %bb.fr
   %i.akt = getelementptr inbounds nuw [4 x i8], ptr @220, i64 %i.aks
   %i.aku = load i32, ptr %i.akt, align 4, !noundef !42
   %i.akv = xor i32 %i.aiv, -1
-  %i.akw = add i32 %4, %i.akv                     ; 2 uses
+  %i.akw = add i32 %5, %i.akv                     ; 2 uses
   %i.akx = getelementptr inbounds nuw i8, ptr @221, i64 %i.aks
   %i.aky = load i8, ptr %i.akx, align 1, !noundef !42 ; 2 uses
   %i.akz = zext i8 %i.aky to i64
@@ -2649,10 +2650,10 @@ bb.gl:                                            ; preds = %bb.gj
   store i8 14, ptr %i.es, align 2
   br label %.thread407
 
-.thread407:                                       ; preds = %bb.cp, %bb.ca, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206", %bb.bl, %bb.dt, %bb.fr, %bb.ft, %bb.af, %bb.bn, %bb.fe, %bb.ed, %bb.bx, %bb.cm, %bb.cs, %bb.dn, %bb.ge, %.loopexit430, %bb.gd, %bb.gl, %bb.gk
-  %.sroa.0.1 = phi i32 [ %i.uz, %bb.cs ], [ %.sroa.0.2, %bb.cm ], [ %.sroa.0.03961345, %bb.fe ], [ %i.ani, %bb.gl ], [ %i.gk, %bb.gk ], [ 0, %bb.dn ], [ %.sroa.0.7, %.loopexit430 ], [ %i.aiw, %bb.ge ], [ %i.aiw, %bb.gd ], [ %.sroa.0.2, %bb.bx ], [ %.sroa.0.03961345, %bb.ed ], [ %.sroa.0.10, %bb.bn ], [ %.sroa.0.03961346, %bb.af ], [ %i.aiw, %bb.ft ], [ %i.aiw, %bb.fr ], [ %.sroa.0.03961346, %bb.bl ], [ %.sroa.0.03961345, %bb.dt ], [ %i.ae, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206" ], [ %.sroa.0.2, %bb.ca ], [ %.sroa.0.2, %bb.cp ]
-  %.sroa.041.1 = phi i32 [ 1, %bb.cs ], [ 2, %bb.cm ], [ 2, %bb.fe ], [ 1, %bb.gl ], [ 1, %bb.gk ], [ 1, %bb.dn ], [ %.sroa.041.5, %.loopexit430 ], [ 1, %bb.ge ], [ 1, %bb.gd ], [ 2, %bb.bx ], [ 2, %bb.ed ], [ 2, %bb.bn ], [ 2, %bb.af ], [ -11, %bb.ft ], [ -12, %bb.fr ], [ 2, %bb.bl ], [ 2, %bb.dt ], [ -31, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206" ], [ -13, %bb.cp ], [ 2, %bb.ca ] ; 2 uses
-  %.sroa.013.1 = phi i32 [ %i.uu, %bb.cs ], [ %.sroa.013.2, %bb.cm ], [ %.sroa.013.01349, %bb.fe ], [ %.sroa.013.11, %bb.gl ], [ %i.gh, %bb.gk ], [ %.sroa.013.4, %bb.dn ], [ %.sroa.013.7, %.loopexit430 ], [ %.sroa.013.9, %bb.ge ], [ %.pre-phi, %bb.gd ], [ %.sroa.013.2, %bb.bx ], [ %.sroa.013.01349, %bb.ed ], [ %.sroa.013.01350, %bb.bn ], [ %.sroa.013.01350, %bb.af ], [ %.sroa.013.01349, %bb.ft ], [ %.sroa.013.01349, %bb.fr ], [ %.sroa.013.01350, %bb.bl ], [ %.sroa.013.01349, %bb.dt ], [ %i.ac, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206" ], [ %.sroa.013.2, %bb.ca ], [ %.sroa.013.2, %bb.cp ]
+.thread407:                                       ; preds = %bb.cp, %bb.ca, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206", %bb.bl, %bb.dt, %bb.fr, %bb.ft, %bb.af, %bb.ed, %bb.fe, %bb.bx, %bb.cm, %bb.cs, %bb.dn, %bb.ge, %.loopexit430, %bb.gd, %bb.gl, %bb.gk, %bb.bn
+  %.sroa.0.1 = phi i32 [ %i.gk, %bb.gk ], [ %.sroa.0.2, %bb.bx ], [ %.sroa.0.10, %bb.bn ], [ %i.ani, %bb.gl ], [ %.sroa.0.03961345, %bb.ed ], [ 0, %bb.dn ], [ %.sroa.0.7, %.loopexit430 ], [ %i.aiw, %bb.ge ], [ %i.aiw, %bb.gd ], [ %.sroa.0.2, %bb.cm ], [ %i.uz, %bb.cs ], [ %.sroa.0.03961345, %bb.fe ], [ %i.ae, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206" ], [ %.sroa.0.03961346, %bb.bl ], [ %.sroa.0.03961346, %bb.af ], [ %i.aiw, %bb.ft ], [ %i.aiw, %bb.fr ], [ %.sroa.0.03961345, %bb.dt ], [ %.sroa.0.2, %bb.ca ], [ %.sroa.0.2, %bb.cp ]
+  %.sroa.041.1 = phi i32 [ 1, %bb.gk ], [ 2, %bb.bx ], [ 2, %bb.bn ], [ 1, %bb.gl ], [ 2, %bb.ed ], [ 1, %bb.dn ], [ %.sroa.041.5, %.loopexit430 ], [ 1, %bb.ge ], [ 1, %bb.gd ], [ 2, %bb.cm ], [ 1, %bb.cs ], [ 2, %bb.fe ], [ -31, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206" ], [ 2, %bb.bl ], [ 2, %bb.af ], [ -11, %bb.ft ], [ -12, %bb.fr ], [ 2, %bb.dt ], [ -13, %bb.cp ], [ 2, %bb.ca ] ; 2 uses
+  %.sroa.013.1 = phi i32 [ %i.gh, %bb.gk ], [ %.sroa.013.2, %bb.bx ], [ %.sroa.013.01350, %bb.bn ], [ %.sroa.013.11, %bb.gl ], [ %.sroa.013.01349, %bb.ed ], [ %.sroa.013.4, %bb.dn ], [ %.sroa.013.7, %.loopexit430 ], [ %.sroa.013.9, %bb.ge ], [ %.pre-phi, %bb.gd ], [ %.sroa.013.2, %bb.cm ], [ %i.uu, %bb.cs ], [ %.sroa.013.01349, %bb.fe ], [ %i.ac, %"_ZN19brotli_decompressor7huffman42HuffmanTreeGroup$LT$AllocU32$C$AllocHC$GT$18build_hgroup_cache17hdfc64c5da805aaf9E.exit206" ], [ %.sroa.013.01350, %bb.bl ], [ %.sroa.013.01350, %bb.af ], [ %.sroa.013.01349, %bb.ft ], [ %.sroa.013.01349, %bb.fr ], [ %.sroa.013.01349, %bb.dt ], [ %.sroa.013.2, %bb.ca ], [ %.sroa.013.2, %bb.cp ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r)

@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %.critedge.thread926
 
 .lr.ph:                                           ; preds = %bb.s, %bb.t
   %.0234274 = phi i32 [ %i.gz, %bb.t ], [ %spec.select346, %bb.s ] ; 3 uses
-  %.0237273 = phi i32 [ %i.ha, %bb.t ], [ %i.fu, %bb.s ] ; 4 uses
+  %.0237273 = phi i32 [ %i.ha, %bb.t ], [ %i.fu, %bb.s ] ; 3 uses
   %i.gq = zext nneg i32 %.0234274 to i64
   %i.gr = getelementptr i8, ptr %i.gb, i64 %i.gq
   %i.gs = getelementptr i8, ptr %i.gr, i64 -1
@@ -215,7 +215,7 @@ bb.s:                                             ; preds = %.critedge.thread926
   %i.gw = getelementptr i8, ptr %i.gv, i64 -1
   %i.gx = load i8, ptr %i.gw, align 1, !tbaa !26
   %i.gy = icmp eq i8 %i.gt, %i.gx
-  br i1 %i.gy, label %bb.t, label %.critedge362
+  br i1 %i.gy, label %bb.t, label %bb.v
 
 bb.t:                                             ; preds = %.lr.ph
   %i.gz = add nsw i32 %.0234274, -1               ; 3 uses
@@ -225,9 +225,9 @@ bb.t:                                             ; preds = %.lr.ph
   %or.cond361 = and i1 %i.hb, %i.hc
   br i1 %or.cond361, label %.lr.ph, label %.critedge362, !llvm.loop !78
 
-.critedge362:                                     ; preds = %.lr.ph, %bb.t, %bb.s
-  %.0237.lcssa = phi i32 [ %i.fu, %bb.s ], [ %.0237273, %.lr.ph ], [ %i.ha, %bb.t ] ; 2 uses
-  %.0234.lcssa = phi i32 [ %spec.select346, %bb.s ], [ %.0234274, %.lr.ph ], [ %i.gz, %bb.t ] ; 3 uses
+.critedge362:                                     ; preds = %bb.t, %bb.s
+  %.0237.lcssa = phi i32 [ %i.fu, %bb.s ], [ %i.ha, %bb.t ] ; 2 uses
+  %.0234.lcssa = phi i32 [ %spec.select346, %bb.s ], [ %i.gz, %bb.t ] ; 3 uses
   %i.hd = icmp eq i32 %.0234.lcssa, 0
   %i.he = icmp eq i32 %.0237.lcssa, 0
   %or.cond3 = select i1 %i.hd, i1 true, i1 %i.he
@@ -238,7 +238,8 @@ bb.u:                                             ; preds = %.critedge362
   %i.hg = add nsw i32 %.0237.lcssa, %i.gm
   br label %extend_bw.exit
 
-bb.v:                                             ; preds = %.critedge362
+bb.v:                                             ; preds = %.lr.ph, %.critedge362
+  %.0234275 = phi i32 [ %.0234.lcssa, %.critedge362 ], [ %.0234274, %.lr.ph ]
   %i.hh = add nsw i32 %i.fu, %spec.select346      ; 2 uses
   %i.hi = add nsw i32 %i.hh, 1                    ; 3 uses
   %i.hj = sext i32 %i.hi to i64
@@ -289,7 +290,7 @@ middle.block1153:                                 ; preds = %vector.body1150
 
 ._crit_edge:                                      ; preds = %.lr.ph281.a, %middle.block1153, %bb.v
   %i.ht = getelementptr inbounds [4 x i8], ptr %i.hl, i64 %i.gg ; 3 uses
-  store i32 %.0234.lcssa, ptr %i.ht, align 4, !tbaa !10
+  store i32 %.0234275, ptr %i.ht, align 4, !tbaa !10
   %i.hu = shl nuw nsw i32 %i.go, 2
   %i.hv = zext nneg i32 %i.hu to i64              ; 2 uses
   %i.hw = call ptr @xmalloc(i64 noundef %i.hv) #17 ; 12 uses

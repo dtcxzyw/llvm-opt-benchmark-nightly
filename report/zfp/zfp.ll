@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.c = trunc nuw nsw i64 %1 to i32
   %i.d = add nuw nsw i32 %i.c, 1                  ; 2 uses
-  br label %bb.i
+  br label %bb.j
 
 bb.d:                                             ; preds = %bb.b
   %i.e = icmp samesign ult i64 %1, 2176
@@ -217,12 +217,12 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   %i.h = icmp eq i64 %1, 2176
-  br i1 %i.h, label %bb.i, label %bb.g
+  br i1 %i.h, label %bb.j, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.i = trunc nuw nsw i64 %1 to i32
   %i.j = add nsw i32 %i.i, -3251
-  br label %bb.i
+  br label %bb.j
 
 bb.h:                                             ; preds = %bb.a
   %i.k = trunc i64 %1 to i32
@@ -242,62 +242,66 @@ bb.h:                                             ; preds = %bb.a
   %i.y = add nsw i32 %i.x, -16495
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.f, %bb.c, %bb.g, %bb.e, %bb.h
-  %.023 = phi i32 [ %i.d, %bb.c ], [ 1, %bb.e ], [ %i.n, %bb.h ], [ 1, %bb.g ], [ 1, %bb.f ] ; 5 uses
-  %.022 = phi i32 [ %i.d, %bb.c ], [ 16658, %bb.e ], [ %i.r, %bb.h ], [ 16658, %bb.g ], [ 16658, %bb.f ] ; 6 uses
-  %2 = phi i32 [ 64, %bb.c ], [ %i.g, %bb.e ], [ %i.v, %bb.h ], [ 64, %bb.g ], [ 64, %bb.f ] ; 4 uses
-  %3 = phi i32 [ -1074, %bb.c ], [ -1074, %bb.e ], [ %i.y, %bb.h ], [ %i.j, %bb.g ], [ -1075, %bb.f ] ; 5 uses
+bb.i:                                             ; preds = %bb.e, %bb.h
+  %.023 = phi i32 [ %i.n, %bb.h ], [ 1, %bb.e ]   ; 2 uses
+  %.022 = phi i32 [ %i.r, %bb.h ], [ 16658, %bb.e ] ; 2 uses
+  %.021 = phi i32 [ %i.v, %bb.h ], [ %i.g, %bb.e ] ; 2 uses
+  %.0 = phi i32 [ %i.y, %bb.h ], [ -1074, %bb.e ]
   %i.z = icmp samesign ule i32 %.023, %.022
-  %i.aa = icmp samesign ult i32 %2, 65
+  %i.aa = icmp samesign ult i32 %.021, 65
   %or.cond3.i = and i1 %i.z, %i.aa
   br i1 %or.cond3.i, label %bb.j, label %zfp_stream_compression_mode.exit
 
-bb.j:                                             ; preds = %bb.i
-  store i32 %.023, ptr %0, align 8, !tbaa !36
+bb.j:                                             ; preds = %bb.i, %bb.c, %bb.g, %bb.f
+  %.023.sink = phi i32 [ 1, %bb.f ], [ %i.d, %bb.c ], [ 1, %bb.g ], [ %.023, %bb.i ] ; 4 uses
+  %.022.sink = phi i32 [ 16658, %bb.f ], [ %i.d, %bb.c ], [ 16658, %bb.g ], [ %.022, %bb.i ] ; 5 uses
+  %.021.sink = phi i32 [ 64, %bb.f ], [ 64, %bb.c ], [ 64, %bb.g ], [ %.021, %bb.i ] ; 3 uses
+  %.0.sink = phi i32 [ -1075, %bb.f ], [ -1074, %bb.c ], [ %i.j, %bb.g ], [ %.0, %bb.i ] ; 5 uses
+  store i32 %.023.sink, ptr %0, align 8, !tbaa !36
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.022, ptr %i.ab, align 4, !tbaa !37
+  store i32 %.022.sink, ptr %i.ab, align 4, !tbaa !37
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %2, ptr %i.ac, align 8, !tbaa !38
+  store i32 %.021.sink, ptr %i.ac, align 8, !tbaa !38
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %3, ptr %i.ad, align 4, !tbaa !39
-  %i.ae = icmp eq i32 %.023, 1
-  %i.af = icmp eq i32 %.022, 16658
+  store i32 %.0.sink, ptr %i.ad, align 4, !tbaa !39
+  %i.ae = icmp eq i32 %.023.sink, 1
+  %i.af = icmp eq i32 %.022.sink, 16658
   %or.cond32.i = and i1 %i.ae, %i.af
-  %i.ag = icmp eq i32 %2, 64
+  %i.ag = icmp eq i32 %.021.sink, 64
   %or.cond33.i = and i1 %or.cond32.i, %i.ag
-  %i.ah = icmp eq i32 %3, -1074
+  %i.ah = icmp eq i32 %.0.sink, -1074
   %or.cond = select i1 %or.cond33.i, i1 %i.ah, i1 false
   br i1 %or.cond, label %zfp_stream_compression_mode.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.ai = icmp eq i32 %.023, %.022
-  %4 = icmp samesign ult i32 %.022, 16659
-  %or.cond35.i = and i1 %i.ai, %4
-  %i.aj = icmp samesign ugt i32 %2, 63            ; 2 uses
+  %i.ai = icmp eq i32 %.023.sink, %.022.sink
+  %2 = icmp slt i32 %.022.sink, 16659
+  %or.cond35.i = and i1 %i.ai, %2
+  %i.aj = icmp samesign ugt i32 %.021.sink, 63    ; 2 uses
   %or.cond42.i = select i1 %or.cond35.i, i1 %i.aj, i1 false
-  %i.ak = icmp eq i32 %3, -1074
+  %i.ak = icmp eq i32 %.0.sink, -1074
   %or.cond31 = select i1 %or.cond42.i, i1 %i.ak, i1 false
   br i1 %or.cond31, label %zfp_stream_compression_mode.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.al = icmp samesign ult i32 %.023, 2
-  %i.am = icmp samesign ugt i32 %.022, 16657
+  %i.al = icmp samesign ult i32 %.023.sink, 2
+  %i.am = icmp samesign ugt i32 %.022.sink, 16657
   %or.cond43.i = and i1 %i.al, %i.am
   br i1 %or.cond43.i, label %bb.m, label %zfp_stream_compression_mode.exit
 
 bb.m:                                             ; preds = %bb.l
-  %i.an = icmp ne i32 %3, -1074                   ; 2 uses
+  %i.an = icmp ne i32 %.0.sink, -1074             ; 2 uses
   %brmerge.not.i = select i1 %i.an, i1 %i.aj, i1 false
   %.mux.i = select i1 %i.an, i32 1, i32 3
   br i1 %brmerge.not.i, label %bb.n, label %zfp_stream_compression_mode.exit
 
 bb.n:                                             ; preds = %bb.m
-  %i.ao = icmp sgt i32 %3, -1075
+  %i.ao = icmp sgt i32 %.0.sink, -1075
   %spec.select.i = select i1 %i.ao, i32 4, i32 5
   br label %zfp_stream_compression_mode.exit
 
 zfp_stream_compression_mode.exit:                 ; preds = %bb.k, %bb.j, %bb.i, %bb.n, %bb.m, %bb.l
-  %.024 = phi i32 [ %spec.select.i, %bb.n ], [ 1, %bb.l ], [ 0, %bb.i ], [ 1, %bb.j ], [ 2, %bb.k ], [ %.mux.i, %bb.m ]
+  %.024 = phi i32 [ 0, %bb.i ], [ 1, %bb.l ], [ %spec.select.i, %bb.n ], [ 1, %bb.j ], [ 2, %bb.k ], [ %.mux.i, %bb.m ]
   ret i32 %.024
 }
 
@@ -700,7 +704,7 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %.thread
   %i.bq = trunc nuw nsw i64 %.02648 to i32
   %i.br = add nuw nsw i32 %i.bq, 1                ; 2 uses
-  br label %bb.v
+  br label %bb.w
 
 bb.q:                                             ; preds = %.thread
   %i.bs = icmp samesign ult i64 %.02648, 2176
@@ -713,12 +717,12 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q
   %i.bv = icmp eq i64 %.02648, 2176
-  br i1 %i.bv, label %bb.v, label %bb.t
+  br i1 %i.bv, label %bb.w, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
   %i.bw = trunc nuw nsw i64 %.02648 to i32
   %i.bx = add nsw i32 %i.bw, -3251
-  br label %bb.v
+  br label %bb.w
 
 bb.u:                                             ; preds = %bb.o
   %i.by = trunc i64 %i.bm to i32
@@ -738,29 +742,34 @@ bb.u:                                             ; preds = %bb.o
   %i.cm = add nsw i32 %i.cl, -16495
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s, %bb.r, %bb.p
-  %.33246 = phi i64 [ %.33247, %bb.p ], [ %.33247, %bb.r ], [ %i.bn, %bb.u ], [ %.33247, %bb.t ], [ %.33247, %bb.s ]
-  %.023.i = phi i32 [ %i.br, %bb.p ], [ 1, %bb.r ], [ %i.cb, %bb.u ], [ 1, %bb.t ], [ 1, %bb.s ] ; 2 uses
-  %.022.i = phi i32 [ %i.br, %bb.p ], [ 16658, %bb.r ], [ %i.cf, %bb.u ], [ 16658, %bb.t ], [ 16658, %bb.s ] ; 2 uses
-  %3 = phi i32 [ 64, %bb.p ], [ %i.bu, %bb.r ], [ %i.cj, %bb.u ], [ 64, %bb.t ], [ 64, %bb.s ] ; 2 uses
-  %4 = phi i32 [ -1074, %bb.p ], [ -1074, %bb.r ], [ %i.cm, %bb.u ], [ %i.bx, %bb.t ], [ -1075, %bb.s ]
+bb.v:                                             ; preds = %bb.u, %bb.r
+  %.33249 = phi i64 [ %i.bn, %bb.u ], [ %.33247, %bb.r ]
+  %.023.i = phi i32 [ %i.cb, %bb.u ], [ 1, %bb.r ] ; 2 uses
+  %.022.i = phi i32 [ %i.cf, %bb.u ], [ 16658, %bb.r ] ; 2 uses
+  %.021.i = phi i32 [ %i.cj, %bb.u ], [ %i.bu, %bb.r ] ; 2 uses
+  %.0.i41 = phi i32 [ %i.cm, %bb.u ], [ -1074, %bb.r ]
   %i.cn = icmp samesign ule i32 %.023.i, %.022.i
-  %i.co = icmp samesign ult i32 %3, 65
+  %i.co = icmp samesign ult i32 %.021.i, 65
   %or.cond3.i.i = and i1 %i.cn, %i.co
   br i1 %or.cond3.i.i, label %bb.w, label %zfp_stream_set_mode.exit
 
-bb.w:                                             ; preds = %bb.v
-  store i32 %.023.i, ptr %0, align 8, !tbaa !36
+bb.w:                                             ; preds = %bb.v, %bb.t, %bb.s, %bb.p
+  %.33248 = phi i64 [ %.33247, %bb.s ], [ %.33247, %bb.p ], [ %.33247, %bb.t ], [ %.33249, %bb.v ]
+  %.023.sink.i = phi i32 [ 1, %bb.s ], [ %i.br, %bb.p ], [ 1, %bb.t ], [ %.023.i, %bb.v ]
+  %.022.sink.i = phi i32 [ 16658, %bb.s ], [ %i.br, %bb.p ], [ 16658, %bb.t ], [ %.022.i, %bb.v ]
+  %.021.sink.i = phi i32 [ 64, %bb.s ], [ 64, %bb.p ], [ 64, %bb.t ], [ %.021.i, %bb.v ]
+  %.0.sink.i = phi i32 [ -1075, %bb.s ], [ -1074, %bb.p ], [ %i.bx, %bb.t ], [ %.0.i41, %bb.v ]
+  store i32 %.023.sink.i, ptr %0, align 8, !tbaa !36
   %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.022.i, ptr %i.cp, align 4, !tbaa !37
+  store i32 %.022.sink.i, ptr %i.cp, align 4, !tbaa !37
   %i.cq = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %3, ptr %i.cq, align 8, !tbaa !38
+  store i32 %.021.sink.i, ptr %i.cq, align 8, !tbaa !38
   %i.cr = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %4, ptr %i.cr, align 4, !tbaa !39
+  store i32 %.0.sink.i, ptr %i.cr, align 4, !tbaa !39
   br label %zfp_stream_set_mode.exit
 
 zfp_stream_set_mode.exit:                         ; preds = %bb.w, %bb.g, %bb.v, %bb.m, %bb.b, %bb.c, %bb.d, %bb.e
-  %.3 = phi i64 [ 0, %bb.v ], [ 0, %bb.b ], [ %.231, %bb.m ], [ 0, %bb.e ], [ 0, %bb.d ], [ 0, %bb.c ], [ 0, %bb.g ], [ %.33246, %bb.w ]
+  %.3 = phi i64 [ 0, %bb.v ], [ 0, %bb.b ], [ %.231, %bb.m ], [ 0, %bb.e ], [ 0, %bb.d ], [ 0, %bb.c ], [ 0, %bb.g ], [ %.33248, %bb.w ]
   ret i64 %.3
 }
 

@@ -204,7 +204,7 @@ declare ptr @slurm_bit_copy(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define internal fastcc i32 @_job_count_bitmap(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr noundef %3, i32 noundef range(i32 -2147483648, 65535) %4, i32 noundef range(i32 -2147483648, 98301) %5, i16 noundef zeroext range(i16 0, 3) %6) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca i32, align 4                      ; 12 uses
+  %i.a = alloca i32, align 4                      ; 13 uses
   %.not = icmp eq i16 %6, 1                       ; 3 uses
   br i1 %.not, label %bb.e, label %bb.b
 
@@ -337,7 +337,12 @@ bb.p:                                             ; preds = %bb.o
   %i.bf = load i16, ptr @cr_type, align 2
   %i.bg = and i16 %i.bf, 16
   %.not94 = icmp eq i16 %i.bg, 0
-  br i1 %.not94, label %bb.r, label %bb.q
+  br i1 %.not94, label %..thread_crit_edge, label %bb.q
+
+..thread_crit_edge:                               ; preds = %bb.p
+  %.pre = load ptr, ptr %0, align 8
+  %.pre121 = load i32, ptr %i.a, align 4
+  br label %._crit_edge118
 
 bb.q:                                             ; preds = %bb.p
   %i.bh = load ptr, ptr %i.o, align 8
@@ -345,16 +350,16 @@ bb.q:                                             ; preds = %bb.p
   %i.bj = load i64, ptr %i.bi, align 8
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o
-  %.2 = phi i64 [ %.1111, %bb.o ], [ %i.bj, %bb.q ], [ 0, %bb.p ] ; 6 uses
+bb.r:                                             ; preds = %bb.q, %bb.o
+  %.2 = phi i64 [ %.1111, %bb.o ], [ %i.bj, %bb.q ] ; 4 uses
   %i.bk = icmp ne i64 %.2, 0
   %or.cond3 = select i1 %i.m, i1 true, i1 %i.bk
-  %.pre.a = load ptr, ptr %0, align 8             ; 2 uses
-  %.pre117 = load i32, ptr %i.a, align 4
-  %7 = sext i32 %.pre117 to i64                   ; 6 uses
+  %.pre.a = load ptr, ptr %0, align 8             ; 3 uses
+  %.pre117 = load i32, ptr %i.a, align 4          ; 3 uses
   br i1 %or.cond3, label %bb.s, label %._crit_edge118
 
 bb.s:                                             ; preds = %bb.r
+  %7 = sext i32 %.pre117 to i64                   ; 2 uses
   %i.bl = getelementptr inbounds [32 x i8], ptr %.pre.a, i64 %7
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 8
   %i.bn = load i64, ptr %i.bm, align 8
@@ -375,15 +380,19 @@ bb.t:                                             ; preds = %bb.s
   call void @slurm_bit_clear(ptr noundef %3, i64 noundef %7) #9
   br label %bb.y
 
-._crit_edge118:                                   ; preds = %bb.r, %bb.s
-  %i.by = getelementptr inbounds [32 x i8], ptr %.pre.a, i64 %7 ; 2 uses
+._crit_edge118:                                   ; preds = %..thread_crit_edge, %bb.r, %bb.s
+  %8 = phi i32 [ %.pre117, %bb.r ], [ %.pre117, %bb.s ], [ %.pre121, %..thread_crit_edge ]
+  %9 = phi ptr [ %.pre.a, %bb.r ], [ %.pre.a, %bb.s ], [ %.pre, %..thread_crit_edge ]
+  %.2105 = phi i64 [ 0, %bb.r ], [ %.2, %bb.s ], [ 0, %..thread_crit_edge ] ; 3 uses
+  %10 = sext i32 %8 to i64                        ; 4 uses
+  %i.by = getelementptr inbounds [32 x i8], ptr %9, i64 %10 ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 16
   %i.ca = load i16, ptr %i.bz, align 8
   %.not95 = icmp eq i16 %i.ca, 0
   br i1 %.not95, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %._crit_edge118
-  call void @slurm_bit_clear(ptr noundef %3, i64 noundef %7) #9
+  call void @slurm_bit_clear(ptr noundef %3, i64 noundef %10) #9
   br label %bb.y
 
 bb.v:                                             ; preds = %._crit_edge118
@@ -417,17 +426,17 @@ bb.v:                                             ; preds = %._crit_edge118
   br i1 %or.cond101, label %bb.x, label %bb.w
 
 bb.w:                                             ; preds = %._crit_edge
-  call void @slurm_bit_set(ptr noundef %3, i64 noundef %7) #9
+  call void @slurm_bit_set(ptr noundef %3, i64 noundef %10) #9
   %i.ck = add nsw i32 %.081110, 1
   br label %bb.y
 
 bb.x:                                             ; preds = %._crit_edge
-  call void @slurm_bit_clear(ptr noundef %3, i64 noundef %7) #9
+  call void @slurm_bit_clear(ptr noundef %3, i64 noundef %10) #9
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.w, %bb.x, %bb.u, %bb.t, %bb.n, %bb.l
   %.182 = phi i32 [ %.081110, %bb.l ], [ %i.bd, %bb.n ], [ %.081110, %bb.t ], [ %.081110, %bb.u ], [ %i.ck, %bb.w ], [ %.081110, %bb.x ] ; 2 uses
-  %.3 = phi i64 [ %.1111, %bb.l ], [ %.1111, %bb.n ], [ %.2, %bb.t ], [ %.2, %bb.u ], [ %.2, %bb.w ], [ %.2, %bb.x ]
+  %.3 = phi i64 [ %.1111, %bb.l ], [ %.1111, %bb.n ], [ %.2, %bb.t ], [ %.2105, %bb.u ], [ %.2105, %bb.w ], [ %.2105, %bb.x ]
   %i.cl = load i32, ptr %i.a, align 4
   %i.cm = add nsw i32 %i.cl, 1
   store i32 %i.cm, ptr %i.a, align 4

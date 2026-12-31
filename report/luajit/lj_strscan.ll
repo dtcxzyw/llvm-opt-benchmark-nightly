@@ -204,10 +204,10 @@ strscan_double.exit:                              ; preds = %bb.i, %bb.j
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, errnomem: readwrite, target_mem: none) uwtable
 define internal fastcc noundef i32 @strscan_dec(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef range(i32 0, 2) %5, i32 noundef %6) unnamed_addr #4 {
 bb.a:
-  %i.a = alloca [512 x i8], align 16              ; 23 uses
+  %i.a = alloca [512 x i8], align 16              ; 24 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %.not = icmp eq i32 %6, 0
-  br i1 %.not, label %._crit_edge365.thread, label %bb.b
+  br i1 %.not, label %._crit_edge373.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call i32 @llvm.usub.sat.i32(i32 %6, i32 800)
@@ -395,22 +395,24 @@ bb.r:                                             ; preds = %bb.p
   %i.bo = icmp ugt i32 %i.bn, 800
   br i1 %i.bo, label %.preheader341, label %.thread304, !llvm.loop !22
 
+._crit_edge373.thread:                            ; preds = %bb.a
+  store i8 0, ptr %i.a, align 16, !tbaa !9
+  br label %bb.u
+
 .loopexit343:                                     ; preds = %.lr.ph356.preheader, %.preheader342
-  %.4235 = phi i32 [ %i.bd, %.lr.ph356.preheader ], [ %.1232, %.preheader342 ] ; 2 uses
-  %.4226 = phi i32 [ %i.bf, %.lr.ph356.preheader ], [ %.0222, %.preheader342 ] ; 2 uses
-  %.5221.idx = phi i64 [ %i.ay, %.lr.ph356.preheader ], [ %.2218.idx, %.preheader342 ] ; 2 uses
-  %.5221.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.5221.idx ; 5 uses
+  %.4235 = phi i32 [ %.1232, %.preheader342 ], [ %i.bd, %.lr.ph356.preheader ] ; 2 uses
+  %.4226 = phi i32 [ %.0222, %.preheader342 ], [ %i.bf, %.lr.ph356.preheader ] ; 2 uses
+  %.5221.idx = phi i64 [ %.2218.idx, %.preheader342 ], [ %i.ay, %.lr.ph356.preheader ] ; 3 uses
+  %.5221.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.5221.idx
   %i.bp = icmp samesign ult i32 %.4226, 21
   %i.bq = icmp eq i32 %.4235, 0
   %or.cond = and i1 %i.bq, %i.bp
   br i1 %or.cond, label %bb.s, label %.thread304
 
-._crit_edge365.thread:                            ; preds = %bb.a
-  store i8 0, ptr %i.a, align 16, !tbaa !9
-  br label %bb.u
-
 bb.s:                                             ; preds = %.loopexit343
   %i.br = load i8, ptr %i.a, align 16, !tbaa !9   ; 2 uses
+  %7 = icmp eq i32 %.4226, 20
+  %.5221318.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.5221.idx ; 4 uses
   %i.bs = zext i8 %i.br to i64                    ; 2 uses
   %i.bt = icmp sgt i64 %.5221.idx, 1
   br i1 %i.bt, label %.lr.ph364.preheader, label %._crit_edge365
@@ -427,12 +429,11 @@ bb.s:                                             ; preds = %.loopexit343
   %i.bw = zext i8 %i.bv to i64
   %i.bx = add i64 %i.bu, %i.bw                    ; 2 uses
   %.0212 = getelementptr inbounds nuw i8, ptr %.0212362, i64 1 ; 2 uses
-  %i.by = icmp ult ptr %.0212, %.5221.ptr
+  %i.by = icmp ult ptr %.0212, %.5221318.ptr
   br i1 %i.by, label %.lr.ph364, label %._crit_edge365, !llvm.loop !23
 
 ._crit_edge365:                                   ; preds = %.lr.ph364, %bb.s
   %.0211.lcssa = phi i64 [ %i.bs, %bb.s ], [ %i.bx, %.lr.ph364 ] ; 3 uses
-  %7 = icmp eq i32 %.4226, 20
   br i1 %7, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %._crit_edge365
@@ -441,9 +442,9 @@ bb.t:                                             ; preds = %._crit_edge365
   %or.cond4 = select i1 %i.bz, i1 true, i1 %i.ca
   br i1 %or.cond4, label %.thread304, label %bb.u
 
-bb.u:                                             ; preds = %._crit_edge365.thread, %bb.t, %._crit_edge365
-  %.0211.lcssa471 = phi i64 [ 0, %._crit_edge365.thread ], [ %.0211.lcssa, %bb.t ], [ %.0211.lcssa, %._crit_edge365 ] ; 8 uses
-  %.5221.ptr460465470 = phi ptr [ %i.a, %._crit_edge365.thread ], [ %.5221.ptr, %bb.t ], [ %.5221.ptr, %._crit_edge365 ]
+bb.u:                                             ; preds = %._crit_edge373.thread, %bb.t, %._crit_edge365
+  %.0211.lcssa471 = phi i64 [ 0, %._crit_edge373.thread ], [ %.0211.lcssa, %bb.t ], [ %.0211.lcssa, %._crit_edge365 ] ; 8 uses
+  %.5221.ptr460465470 = phi ptr [ %i.a, %._crit_edge373.thread ], [ %.5221318.ptr, %bb.t ], [ %.5221318.ptr, %._crit_edge365 ]
   switch i32 %2, label %bb.ab [
     i32 3, label %bb.v
     i32 4, label %bb.y
@@ -506,7 +507,7 @@ bb.ac:                                            ; preds = %bb.ab
   br label %.thread312
 
 .thread304:                                       ; preds = %bb.r, %bb.q, %bb.t, %.loopexit343
-  %.5221310 = phi ptr [ %.5221.ptr, %bb.t ], [ %.5221.ptr, %.loopexit343 ], [ %.2218.ptr, %bb.q ], [ %.2218.ptr, %bb.r ] ; 2 uses
+  %.5221310 = phi ptr [ %.5221318.ptr, %bb.t ], [ %.5221.ptr, %.loopexit343 ], [ %.2218.ptr, %bb.q ], [ %.2218.ptr, %bb.r ] ; 2 uses
   %.4235309 = phi i32 [ 0, %bb.t ], [ %.4235, %.loopexit343 ], [ %.1232, %bb.q ], [ %.1232, %bb.r ] ; 2 uses
   %i.cr = icmp eq i32 %2, 3
   br i1 %i.cr, label %bb.ad, label %.thread316

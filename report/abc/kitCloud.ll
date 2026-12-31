@@ -204,7 +204,7 @@ Kit_TruthFill.exit.thread:                        ; preds = %bb.c
   %i.n = getelementptr i8, ptr %6, i64 4          ; 2 uses
   %.val395061 = load i32, ptr %i.n, align 4, !tbaa !20
   %i.o = icmp sgt i32 %.val395061, 1
-  br i1 %i.o, label %.lr.ph.split.preheader, label %.critedge
+  br i1 %i.o, label %.lr.ph.split.preheader, label %select.unfold.preheader44
 
 .lr.ph.split.preheader:                           ; preds = %Kit_TruthFill.exit.thread
   %i.p = getelementptr i8, ptr %6, i64 8
@@ -478,21 +478,22 @@ Kit_TruthMuxPhase.exit:                           ; preds = %vector.body104, %se
   %i.fo = icmp slt i64 %indvars.iv.next59, %i.fn
   br i1 %i.fo, label %.lr.ph.split, label %.critedge, !llvm.loop !52
 
-.critedge:                                        ; preds = %Kit_TruthMuxPhase.exit, %Kit_TruthFill.exit.thread, %.lr.ph.split.us, %Kit_TruthFill.exit
-  %.035.lcssa = phi ptr [ %i.e, %Kit_TruthFill.exit ], [ %i.aa, %.lr.ph.split.us ], [ %i.e, %Kit_TruthFill.exit.thread ], [ %i.aq, %Kit_TruthMuxPhase.exit ] ; 3 uses
-  %.sroa.06.0.lcssa = phi i32 [ undef, %Kit_TruthFill.exit ], [ %i.y, %.lr.ph.split.us ], [ undef, %Kit_TruthFill.exit.thread ], [ %i.ac, %Kit_TruthMuxPhase.exit ]
+.critedge:                                        ; preds = %Kit_TruthMuxPhase.exit, %.lr.ph.split.us, %Kit_TruthFill.exit
+  %.035.lcssa = phi ptr [ %i.e, %Kit_TruthFill.exit ], [ %i.aa, %.lr.ph.split.us ], [ %i.aq, %Kit_TruthMuxPhase.exit ] ; 2 uses
+  %.sroa.06.0.lcssa = phi i32 [ undef, %Kit_TruthFill.exit ], [ %i.y, %.lr.ph.split.us ], [ %i.ac, %Kit_TruthMuxPhase.exit ]
   %.not = icmp sgt i32 %.sroa.06.0.lcssa, -1
   %brmerge = or i1 %i.i, %.not
   br i1 %brmerge, label %Kit_TruthNot.exit, label %select.unfold.preheader44
 
-select.unfold.preheader44:                        ; preds = %.critedge
-  %i.fp = zext nneg i32 %spec.select to i64       ; 3 uses
+select.unfold.preheader44:                        ; preds = %Kit_TruthFill.exit.thread, %.critedge
+  %.035.lcssa70 = phi ptr [ %.035.lcssa, %.critedge ], [ %i.e, %Kit_TruthFill.exit.thread ] ; 4 uses
+  %i.fp = zext i32 %spec.select to i64            ; 3 uses
   %min.iters.check125 = icmp ult i32 %spec.select, 8
   br i1 %min.iters.check125, label %select.unfold47, label %vector.ph126
 
 vector.ph126:                                     ; preds = %select.unfold.preheader44
-  %n.vec127 = and i64 %i.fp, 2147483640
-  %invariant.gep = getelementptr [4 x i8], ptr %.035.lcssa, i64 %i.fp
+  %n.vec127 = and i64 %i.fp, 4294967288
+  %invariant.gep = getelementptr [4 x i8], ptr %.035.lcssa70, i64 %i.fp
   br label %vector.body128
 
 vector.body128:                                   ; preds = %vector.body128, %vector.ph126
@@ -514,7 +515,7 @@ vector.body128:                                   ; preds = %vector.body128, %ve
 select.unfold47:                                  ; preds = %select.unfold.preheader44, %select.unfold47
   %indvars.iv45 = phi i64 [ %indvars.iv.next46, %select.unfold47 ], [ %i.fp, %select.unfold.preheader44 ] ; 2 uses
   %indvars.iv.next46 = add nsw i64 %indvars.iv45, -1 ; 2 uses
-  %i.fw = getelementptr inbounds nuw [4 x i8], ptr %.035.lcssa, i64 %indvars.iv.next46 ; 2 uses
+  %i.fw = getelementptr inbounds nuw [4 x i8], ptr %.035.lcssa70, i64 %indvars.iv.next46 ; 2 uses
   %i.fx = load i32, ptr %i.fw, align 4, !tbaa !16
   %i.fy = xor i32 %i.fx, -1
   store i32 %i.fy, ptr %i.fw, align 4, !tbaa !16
@@ -522,7 +523,8 @@ select.unfold47:                                  ; preds = %select.unfold.prehe
   br i1 %i.fz, label %select.unfold47, label %Kit_TruthNot.exit, !llvm.loop !54
 
 Kit_TruthNot.exit:                                ; preds = %vector.body128, %select.unfold47, %.critedge
-  ret ptr %.035.lcssa
+  %.035.lcssa71 = phi ptr [ %.035.lcssa, %.critedge ], [ %.035.lcssa70, %select.unfold47 ], [ %.035.lcssa70, %vector.body128 ]
+  ret ptr %.035.lcssa71
 }
 
 ; Function Attrs: nounwind memory(readwrite, target_mem: none) uwtable

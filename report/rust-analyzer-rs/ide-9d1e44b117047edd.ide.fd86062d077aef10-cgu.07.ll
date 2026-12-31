@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
           to label %bb.f unwind label %bb.e       ; 16 uses
 
 .thread100:                                       ; preds = %bb.bc, %bb.bd, %bb.ay, %bb.ax, %.body, %bb.e
-  %.pn43.pn = phi { ptr, i32 } [ %i.cv, %bb.ay ], [ %.pn43, %.body ], [ %i.v, %bb.e ], [ %i.cv, %bb.ax ], [ %.pn43, %bb.bd ], [ %.pn43, %bb.bc ] ; 2 uses
+  %.pn43.pn = phi { ptr, i32 } [ %i.cv, %bb.ay ], [ %.pn43, %.body ], [ %i.v, %bb.e ], [ %i.cv, %bb.ax ], [ %.pn43114, %bb.bd ], [ %.pn43114, %bb.bc ] ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.o, i64 48 ; 2 uses
   %i.s = load i32, ptr %i.r, align 4, !noundef !6
   %i.t = add i32 %i.s, -1                         ; 2 uses
@@ -235,10 +235,10 @@ bb.g:                                             ; preds = %bb.f
   %.not42 = icmp eq ptr %.sroa.0.0.i69108, null
   br i1 %.not42, label %.thread, label %.thread96
 
-.body:                                            ; preds = %bb.al, %.body72, %bb.am, %bb.s, %bb.r, %bb.h
-  %.sroa.087.1 = phi ptr [ %i.q, %bb.s ], [ %.sroa.087.2, %bb.h ], [ %i.q, %bb.r ], [ %.sroa.087.3, %bb.am ], [ %.sroa.087.3, %.body72 ], [ %.sroa.087.3, %bb.al ] ; 3 uses
-  %.pn43 = phi { ptr, i32 } [ %i.aq, %bb.s ], [ %i.y, %bb.h ], [ %i.aq, %bb.r ], [ %.pn, %bb.am ], [ %.pn, %.body72 ], [ %.pn, %bb.al ] ; 3 uses
-  %.sroa.05.1 = phi i1 [ true, %bb.s ], [ %.sroa.05.2, %bb.h ], [ true, %bb.r ], [ true, %bb.am ], [ true, %.body72 ], [ true, %bb.al ]
+.body:                                            ; preds = %bb.al, %.body72, %bb.am, %bb.h
+  %.sroa.087.1 = phi ptr [ %.sroa.087.3, %.body72 ], [ %.sroa.087.2, %bb.h ], [ %.sroa.087.3, %bb.al ], [ %.sroa.087.3, %bb.am ] ; 2 uses
+  %.pn43 = phi { ptr, i32 } [ %.pn, %.body72 ], [ %i.y, %bb.h ], [ %.pn, %bb.al ], [ %.pn, %bb.am ] ; 2 uses
+  %.sroa.05.1 = phi i1 [ true, %.body72 ], [ %.sroa.05.2, %bb.h ], [ true, %bb.al ], [ true, %bb.am ]
   %i.x = icmp ne ptr %.sroa.087.1, null
   %or.cond = and i1 %i.x, %.sroa.05.1
   br i1 %or.cond, label %bb.bc, label %.thread100
@@ -325,11 +325,11 @@ bb.r:                                             ; preds = %bb.q, %bb.n, %bb.l
   %i.at = add i32 %i.as, -1                       ; 2 uses
   store i32 %i.at, ptr %i.ar, align 4
   %i.au = icmp eq i32 %i.at, 0
-  br i1 %i.au, label %bb.s, label %.body
+  br i1 %i.au, label %bb.s, label %bb.bc
 
 bb.s:                                             ; preds = %bb.r
   invoke void @_RNvNtCs9GitHPCrz2Q_5rowan6cursor4free(ptr noundef nonnull %i.w) #34
-          to label %.body unwind label %bb.v
+          to label %bb.bc unwind label %bb.v
 
 bb.t:                                             ; preds = %bb.p
   %i.av = getelementptr inbounds nuw i8, ptr %i.w, i64 48 ; 2 uses
@@ -626,8 +626,11 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9genera
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   ret void
 
-bb.bc:                                            ; preds = %.body
-  %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.087.1, i64 48 ; 2 uses
+bb.bc:                                            ; preds = %bb.r, %bb.s, %.body
+  %.pn43114 = phi { ptr, i32 } [ %.pn43, %.body ], [ %i.aq, %bb.s ], [ %i.aq, %bb.r ] ; 2 uses
+  %.sroa.087.1113 = phi ptr [ %.sroa.087.1, %.body ], [ %i.q, %bb.s ], [ %i.q, %bb.r ] ; 3 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.087.1113) ]
+  %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.087.1113, i64 48 ; 2 uses
   %i.dh = load i32, ptr %i.dg, align 4, !noundef !6
   %i.di = add i32 %i.dh, -1                       ; 2 uses
   store i32 %i.di, ptr %i.dg, align 4
@@ -635,7 +638,7 @@ bb.bc:                                            ; preds = %.body
   br i1 %i.dj, label %bb.bd, label %.thread100
 
 bb.bd:                                            ; preds = %bb.bc
-  invoke void @_RNvNtCs9GitHPCrz2Q_5rowan6cursor4free(ptr noundef nonnull %.sroa.087.1) #34
+  invoke void @_RNvNtCs9GitHPCrz2Q_5rowan6cursor4free(ptr noundef nonnull %.sroa.087.1113) #34
           to label %.thread100 unwind label %bb.as
 
 bb.be:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes10SourceFileECslLuZgPVt6hg_3ide.exit

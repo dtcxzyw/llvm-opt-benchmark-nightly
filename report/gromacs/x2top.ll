@@ -204,10 +204,11 @@ bb.f:                                             ; preds = %bb.e
   %i.y = fadd float %i.x, 3.600000e+03
   %i.z = fptosi float %i.y to i32
   %i.aa = srem i32 %i.z, 360                      ; 2 uses
+  %8 = sitofp i32 %i.aa to float                  ; 2 uses
   %i.ab = icmp sgt i32 %i.aa, 180
-  %8 = select i1 %i.ab, i32 -180, i32 180
-  %9 = add nsw i32 %8, %i.aa
-  %10 = sitofp i32 %9 to float
+  %9 = fadd float %8, -3.600000e+02
+  %spec.select = select i1 %i.ab, float %9, float %8
+  %10 = fadd float %spec.select, 1.800000e+02
   store float %10, ptr %0, align 4, !tbaa !40
   br label %.loopexit
 

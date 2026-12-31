@@ -60,7 +60,7 @@ bb.a:
   %5 = alloca %"class.Eigen::Matrix", align 8     ; 10 uses
   %6 = alloca %"class.Eigen::Matrix.9", align 8   ; 8 uses
   %7 = alloca %"class.Eigen::Matrix.18", align 8  ; 8 uses
-  %8 = alloca %"class.Eigen::Matrix.27", align 8  ; 12 uses
+  %8 = alloca %"class.Eigen::Matrix.27", align 8  ; 13 uses
   %9 = alloca %"class.Eigen::Matrix.27", align 8  ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
   call void @_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EEC2ERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %4, ptr noundef nonnull align 8 dereferenceable(24) %0)
@@ -241,14 +241,15 @@ bb.l:                                             ; preds = %bb.i, %bb.k
   %i.bs = getelementptr [4 x i8], ptr %i.v, i64 %indvars.iv209 ; 5 uses
   br i1 %i.x, label %.epil.preheader, label %.preheader154.new
 
-_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split: ; preds = %._crit_edge170, %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit.preheader, %.preheader154.lr.ph
-  %i.bt = getelementptr inbounds nuw i8, ptr %8, i64 16
+_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split: ; preds = %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit.preheader, %.preheader154.lr.ph
+  %i.bt = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
   %i.bu = icmp eq i64 %i.q, 0
   %i.bv = icmp eq i64 %i.t, 0
   %or.cond.i = or i1 %i.bu, %i.bv
   br i1 %or.cond.i, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit, label %bb.m
 
-bb.m:                                             ; preds = %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split
+bb.m:                                             ; preds = %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split.thread, %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split
+  %10 = phi ptr [ %12, %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split.thread ], [ %i.bt, %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split ]
   %i.bw = sdiv i64 9223372036854775807, %i.t
   %i.bx = icmp sgt i64 %i.q, %i.bw
   br i1 %i.bx, label %bb.n, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit
@@ -263,6 +264,7 @@ bb.n:                                             ; preds = %bb.m
   unreachable
 
 _ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit: ; preds = %bb.m, %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split
+  %11 = phi ptr [ %10, %bb.m ], [ %i.bt, %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split ]
   %i.bz = mul nsw i64 %i.t, %i.q
   invoke void @_ZN5Eigen12DenseStorageIiLin1ELin1ELin1ELi0EE6resizeElll(ptr noundef nonnull align 8 dereferenceable(24) %3, i64 noundef %i.bz, i64 noundef %i.q, i64 noundef %i.t)
           to label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE10resizeLikeIS2_EEvRKNS_9EigenBaseIT_EE.exit.preheader unwind label %bb.u
@@ -273,7 +275,7 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE10resizeLikeIS
   br i1 %i.cb, label %.preheader.lr.ph, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE10resizeLikeIS2_EEvRKNS_9EigenBaseIT_EE.exit._crit_edge
 
 .preheader.lr.ph:                                 ; preds = %_ZN5Eigen15PlainObjectBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE10resizeLikeIS2_EEvRKNS_9EigenBaseIT_EE.exit.preheader
-  %i.cc = load i64, ptr %i.bt, align 8, !tbaa !19 ; 5 uses
+  %i.cc = load i64, ptr %11, align 8, !tbaa !19   ; 5 uses
   %i.cd = icmp sgt i64 %i.cc, 0
   %i.ce = load ptr, ptr %8, align 8               ; 4 uses
   %i.cf = ptrtoaddr ptr %i.ce to i64              ; 2 uses
@@ -601,7 +603,11 @@ bb.t:                                             ; preds = %bb.t, %.epil.prehea
 ._crit_edge170:                                   ; preds = %bb.t, %._crit_edge170.unr-lcssa
   %indvars.iv.next210 = add nuw nsw i64 %indvars.iv209, 1 ; 2 uses
   %exitcond212.not = icmp eq i64 %indvars.iv.next210, %i.q
-  br i1 %exitcond212.not, label %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split, label %.preheader154, !llvm.loop !54
+  br i1 %exitcond212.not, label %_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split.thread, label %.preheader154, !llvm.loop !54
+
+_ZN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEC2IS1_EERKNS_9EigenBaseIT_EE.exit._crit_edge.split.thread: ; preds = %._crit_edge170
+  %12 = getelementptr inbounds nuw i8, ptr %8, i64 16
+  br label %bb.m
 
 .preheader154.new:                                ; preds = %.preheader154, %.preheader154.new
   %indvars.iv205 = phi i64 [ %indvars.iv.next206.3, %.preheader154.new ], [ 0, %.preheader154 ] ; 5 uses

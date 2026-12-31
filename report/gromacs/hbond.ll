@@ -205,13 +205,15 @@ bb.p:                                             ; preds = %.lr.ph, %bb.v
   %.sroa.09.024 = phi ptr [ %.pre258, %.lr.ph ], [ %.sroa.09.1, %bb.v ] ; 5 uses
   %.sroa.014.023 = phi ptr [ %i.gx, %.lr.ph ], [ %.sroa.014.1, %bb.v ] ; 4 uses
   %i.hc = icmp eq ptr %.sroa.09.024, %i.hb
-  %9 = trunc nuw i8 %.0525 to i1
-  %10 = trunc nuw i8 %.026 to i1
-  %11 = select i1 %9, i1 %10, i1 false
-  %or.cond21 = select i1 %i.hc, i1 true, i1 %11
-  br i1 %or.cond21, label %.critedge, label %bb.q
+  br i1 %i.hc, label %.critedge, label %9
 
-bb.q:                                             ; preds = %bb.p
+9:                                                ; preds = %bb.p
+  %10 = trunc nuw i8 %.0525 to i1
+  %11 = trunc nuw i8 %.026 to i1
+  %12 = select i1 %10, i1 %11, i1 false
+  br i1 %12, label %bb.w, label %bb.q
+
+bb.q:                                             ; preds = %9
   %i.hd = load i32, ptr %.sroa.014.023, align 4, !tbaa !114 ; 2 uses
   %i.he = load i32, ptr %.sroa.09.024, align 4, !tbaa !114 ; 2 uses
   %i.hf = icmp eq i32 %i.hd, %i.he
@@ -250,7 +252,7 @@ bb.v:                                             ; preds = %bb.t, %bb.u, %bb.r
   %i.hn = select i1 %i.hl, i1 %i.hm, i1 false
   br i1 %i.hn, label %bb.w, label %_ZNK3gmx15analysismodules12_GLOBAL__N_15Hbond12checkOverlapEv.exit
 
-bb.w:                                             ; preds = %.critedge
+bb.w:                                             ; preds = %9, %.critedge
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #29

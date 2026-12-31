@@ -204,11 +204,11 @@ bb.a:
   %19 = alloca %"class.casadi::Matrix", align 8   ; 11 uses
   %20 = alloca %"class.std::map.66", align 8      ; 17 uses
   %21 = alloca [4 x %"struct.std::pair.72"], align 8 ; 55 uses
-  %22 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
-  %23 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
-  %24 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
-  %25 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
-  %26 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
+  %22 = alloca %"class.casadi::Matrix", align 8   ; 13 uses
+  %23 = alloca %"class.casadi::Matrix", align 8   ; 11 uses
+  %24 = alloca %"class.casadi::Matrix", align 8   ; 11 uses
+  %25 = alloca %"class.casadi::Matrix", align 8   ; 11 uses
+  %26 = alloca %"class.casadi::Matrix", align 8   ; 11 uses
   %27 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
   %28 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
   %29 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
@@ -611,7 +611,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i214:
   br label %.body217.thread
 
 _ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6casadi6MatrixINS7_6SXElemEEEEC2IRA2_KcRSA_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISI_SJ_EEEbE4typeELb1EEEOSI_OSJ_.exit: ; preds = %bb.am
-  %i.fq = getelementptr inbounds nuw i8, ptr %21, i64 72 ; 6 uses
+  %i.fq = getelementptr inbounds nuw i8, ptr %21, i64 72 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #24
   invoke void @_ZN6casadi6MatrixINS_6SXElemEE7vertcatERKSt6vectorIS2_SaIS2_EE(ptr dead_on_unwind nonnull writable sret(%"class.casadi::Matrix") align 8 %22, ptr noundef nonnull align 8 dereferenceable(24) %16)
           to label %bb.ao unwind label %bb.cw
@@ -630,16 +630,16 @@ bb.ao:                                            ; preds = %_ZNSt4pairIKNSt7__c
 
 bb.ap:                                            ; preds = %bb.ao
   %i.fv = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   %i.fw = load ptr, ptr %i.fq, align 8, !tbaa !19 ; 2 uses
   %i.fx = icmp eq ptr %i.fw, %i.fr
-  br i1 %i.fx, label %.body221, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
+  br i1 %i.fx, label %bb.dr, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.ap
   %i.fy = load i64, ptr %i.fr, align 8, !tbaa !20
   %i.fz = add i64 %i.fy, 1
   call void @_ZdlPvm(ptr noundef %i.fw, i64 noundef %i.fz) #25
-  br label %.body221
+  br label %bb.dr
 
 _ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6casadi6MatrixINS7_6SXElemEEEEC2IRA2_KcSA_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISH_SI_EEEbE4typeELb1EEEOSH_OSI_.exit: ; preds = %bb.ao
   %i.ga = getelementptr inbounds nuw i8, ptr %21, i64 144 ; 14 uses
@@ -1042,17 +1042,22 @@ bb.cv:                                            ; preds = %bb.cu, %bb.ct
 bb.cw:                                            ; preds = %_ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6casadi6MatrixINS7_6SXElemEEEEC2IRA2_KcRSA_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISI_SJ_EEEbE4typeELb1EEEOSI_OSJ_.exit
   %i.rr = landingpad { ptr, i32 }
           cleanup
-  br label %.body217
+  br label %.body221
 
 bb.cx:                                            ; preds = %_ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6casadi6MatrixINS7_6SXElemEEEEC2IRA2_KcSA_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISH_SI_EEEbE4typeELb1EEEOSH_OSI_.exit
   %i.rs = landingpad { ptr, i32 }
           cleanup
-  br label %bb.ds
+  call void @llvm.lifetime.end.p0(ptr nonnull %26) #24
+  call void @llvm.lifetime.end.p0(ptr nonnull %25) #24
+  call void @llvm.lifetime.end.p0(ptr nonnull %24) #24
+  call void @llvm.lifetime.end.p0(ptr nonnull %23) #24
+  call void @_ZN6casadi6MatrixINS_6SXElemEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %22) #24
+  br label %.body221
 
 bb.cy:                                            ; preds = %bb.aq
   %i.rt = landingpad { ptr, i32 }
           cleanup
-  br label %bb.dr
+  br label %bb.ds
 
 bb.cz:                                            ; preds = %_ZN6casadi6mtimesERKNS_6MatrixINS_6SXElemEEES4_.exit
   %i.ru = landingpad { ptr, i32 }
@@ -1177,40 +1182,37 @@ bb.dq:                                            ; preds = %bb.dp, %bb.cz
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #24
   call void @_ZN6casadi6MatrixINS_6SXElemEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %25) #24
-  br label %bb.dr
-
-bb.dr:                                            ; preds = %bb.dq, %bb.cy
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.dq ], [ %i.rt, %bb.cy ]
-  %.830 = phi ptr [ %.729, %bb.dq ], [ %i.ga, %bb.cy ]
-  %.11 = phi i1 [ %.10, %bb.dq ], [ false, %bb.cy ]
-  call void @_ZN6casadi6MatrixINS_6SXElemEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %26) #24
   br label %bb.ds
 
-bb.ds:                                            ; preds = %bb.dr, %bb.cx
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.dr ], [ %i.rs, %bb.cx ]
-  %.931 = phi ptr [ %.830, %bb.dr ], [ %i.ga, %bb.cx ]
-  %.12 = phi i1 [ %.11, %bb.dr ], [ false, %bb.cx ]
+bb.dr:                                            ; preds = %bb.ap, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
+  call void @_ZN6casadi6MatrixINS_6SXElemEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %22) #24
+  br label %.body221
+
+bb.ds:                                            ; preds = %bb.cy, %bb.dq
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.dq ], [ %i.rt, %bb.cy ] ; 2 uses
+  %.931 = phi ptr [ %.729, %bb.dq ], [ %i.ga, %bb.cy ] ; 2 uses
+  %.12 = phi i1 [ %.10, %bb.dq ], [ false, %bb.cy ]
+  call void @_ZN6casadi6MatrixINS_6SXElemEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %26) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #24
-  br label %.body221
-
-.body221:                                         ; preds = %bb.ap, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i, %bb.ds
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.ds ], [ %i.fv, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ], [ %i.fv, %bb.ap ]
-  %.1032 = phi ptr [ %.931, %bb.ds ], [ %i.fq, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ], [ %i.fq, %bb.ap ]
-  %.13 = phi i1 [ %.12, %bb.ds ], [ false, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ], [ false, %bb.ap ]
   call void @_ZN6casadi6MatrixINS_6SXElemEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %22) #24
+  call void @llvm.lifetime.end.p0(ptr nonnull %22) #24
+  %46 = icmp eq ptr %21, %.931
+  %or.cond = select i1 %.12, i1 true, i1 %46
+  br i1 %or.cond, label %.body217.thread, label %.body217
+
+.body221:                                         ; preds = %bb.cw, %bb.dr, %bb.cx
+  %.1032 = phi ptr [ %i.ga, %bb.cx ], [ %i.fq, %bb.dr ], [ %i.fq, %bb.cw ]
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn693.ph = phi { ptr, i32 } [ %i.rs, %bb.cx ], [ %i.fv, %bb.dr ], [ %i.rr, %bb.cw ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %22) #24
   br label %.body217
 
-.body217:                                         ; preds = %bb.cw, %.body221
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.body221 ], [ %i.rr, %bb.cw ] ; 2 uses
-  %.1133 = phi ptr [ %.1032, %.body221 ], [ %i.fq, %bb.cw ] ; 2 uses
-  %.14 = phi i1 [ %.13, %.body221 ], [ false, %bb.cw ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %22) #24
-  %46 = icmp eq ptr %21, %.1133
-  %or.cond = select i1 %.14, i1 true, i1 %46
-  br i1 %or.cond, label %.body217.thread, label %.preheader
+.body217:                                         ; preds = %.body221, %bb.ds
+  %.1133 = phi ptr [ %.931, %bb.ds ], [ %.1032, %.body221 ]
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn693 = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.ds ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn693.ph, %.body221 ]
+  br label %.preheader
 
 .preheader:                                       ; preds = %.body217, %.preheader
   %i.se = phi ptr [ %i.sf, %.preheader ], [ %.1133, %.body217 ]
@@ -1219,8 +1221,8 @@ bb.ds:                                            ; preds = %bb.dr, %bb.cx
   %i.sg = icmp eq ptr %i.sf, %21
   br i1 %i.sg, label %.body217.thread, label %.preheader
 
-.body217.thread:                                  ; preds = %.preheader, %bb.an, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i214, %.body217
-  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn491 = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.body217 ], [ %i.fl, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i214 ], [ %i.fl, %bb.an ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.preheader ]
+.body217.thread:                                  ; preds = %.preheader, %bb.an, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i214, %bb.ds
+  %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn491 = phi { ptr, i32 } [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.ds ], [ %i.fl, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i214 ], [ %i.fl, %bb.an ], [ %.pn105.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn693, %.preheader ]
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #24
   br label %bb.ex
 

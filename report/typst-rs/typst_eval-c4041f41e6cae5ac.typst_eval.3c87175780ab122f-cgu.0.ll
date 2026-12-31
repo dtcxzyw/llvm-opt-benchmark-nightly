@@ -205,10 +205,10 @@ bb.cx:                                            ; preds = %bb.da, %bb.cp
           to label %bb.db unwind label %bb.cy, !noalias !15669 ; 2 uses
 
 .body216.i.i:                                     ; preds = %bb.gx, %bb.gk, %bb.gj, %bb.el, %bb.ek, %bb.dp, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i, %bb.cy
-  %.sroa.0143.0.i.i = phi i8 [ %.sroa.0143.2.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.sroa.0143.2.i.i, %bb.gx ], [ 1, %bb.ek ], [ 1, %bb.cy ], [ 1, %bb.el ], [ %.sroa.0143.6.i.i, %bb.gk ], [ %.sroa.0143.6.i.i, %bb.gj ], [ 1, %bb.dp ]
-  %.sroa.0145.0.i.i = phi i8 [ %.sroa.0145.2.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.sroa.0145.2.i.i, %bb.gx ], [ 1, %bb.ek ], [ 1, %bb.cy ], [ 1, %bb.el ], [ %.sroa.0145.6.i.i, %bb.gk ], [ %.sroa.0145.6.i.i, %bb.gj ], [ 1, %bb.dp ]
-  %.sroa.0147.3.i.i = phi i8 [ %.sroa.0147.5.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.sroa.0147.5.i.i, %bb.gx ], [ 0, %bb.ek ], [ 1, %bb.cy ], [ 0, %bb.el ], [ %.sroa.0147.7.i.i, %bb.gk ], [ %.sroa.0147.7.i.i, %bb.gj ], [ 1, %bb.dp ]
-  %.pn194.i.i = phi { ptr, i32 } [ %.pn192.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.pn192.i.i, %bb.gx ], [ %i.aby, %bb.ek ], [ %i.xx, %bb.cy ], [ %i.aby, %bb.el ], [ %i.aes, %bb.gk ], [ %i.aes, %bb.gj ], [ %i.aaa, %bb.dp ]
+  %.sroa.0143.0.i.i = phi i8 [ %.sroa.0143.2.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.sroa.0143.2472.i.i, %bb.gx ], [ 1, %bb.ek ], [ 1, %bb.cy ], [ 1, %bb.el ], [ %.sroa.0143.6.i.i, %bb.gk ], [ %.sroa.0143.6.i.i, %bb.gj ], [ 1, %bb.dp ]
+  %.sroa.0145.0.i.i = phi i8 [ %.sroa.0145.2.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.sroa.0145.2473.i.i, %bb.gx ], [ 1, %bb.ek ], [ 1, %bb.cy ], [ 1, %bb.el ], [ %.sroa.0145.6.i.i, %bb.gk ], [ %.sroa.0145.6.i.i, %bb.gj ], [ 1, %bb.dp ]
+  %.sroa.0147.3.i.i = phi i8 [ %.sroa.0147.5.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.sroa.0147.5474.i.i, %bb.gx ], [ 0, %bb.ek ], [ 1, %bb.cy ], [ 0, %bb.el ], [ %.sroa.0147.7.i.i, %bb.gk ], [ %.sroa.0147.7.i.i, %bb.gj ], [ 1, %bb.dp ]
+  %.pn194.i.i = phi { ptr, i32 } [ %.pn192.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ], [ %.pn192475.i.i, %bb.gx ], [ %i.aby, %bb.ek ], [ %i.xx, %bb.cy ], [ %i.aby, %bb.el ], [ %i.aes, %bb.gk ], [ %i.aes, %bb.gj ], [ %i.aaa, %bb.dp ]
   %i.xq = load i64, ptr %i.ao, align 8, !range !84, !noalias !15667, !noundef !34 ; 3 uses
   %i.xr = icmp ne i64 %i.xq, -2
   %i.xs = trunc nuw i8 %.sroa.0143.0.i.i to i1
@@ -278,13 +278,13 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11fou
   %i.yp = invoke { ptr, ptr } @_RNvMs10_NtCs5PEMdK7bMAG_12typst_syntax3astNtB6_6Params8children(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.022.0.i.i)
           to label %bb.dc unwind label %.loopexit.split-lp.loopexit.split-lp.i.i, !noalias !15669 ; 2 uses
 
-_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i: ; preds = %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %.body226.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i, %bb.dn, %.loopexit.split-lp.loopexit.split-lp.i.i
-  %11 = phi i64 [ %i.zf, %bb.dn ], [ %i.adz, %.body226.i.i ], [ %i.zf, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %i.ys, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ %i.zf, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
-  %.sroa.0138.0.i.i = phi i8 [ %.sroa.0138.4.i.i, %bb.dn ], [ 1, %.body226.i.i ], [ %.sroa.0138.3.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %.sroa.0138.1.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
-  %.sroa.0143.2.i.i = phi i8 [ 1, %bb.dn ], [ 1, %.body226.i.i ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %.sroa.0143.3.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %.sroa.0145.2.i.i = phi i8 [ 1, %bb.dn ], [ 1, %.body226.i.i ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %.sroa.0145.3.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %.sroa.0147.5.i.i = phi i8 [ 1, %bb.dn ], [ 1, %.body226.i.i ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %.sroa.0147.6.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %.pn192.i.i = phi { ptr, i32 } [ %i.zz, %bb.dn ], [ %i.aeg, %.body226.i.i ], [ %.pn186.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %lpad.loopexit.split-lp327.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ %lpad.loopexit.split-lp892, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i: ; preds = %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i, %bb.dn, %.loopexit.split-lp.loopexit.split-lp.i.i
+  %11 = phi i64 [ %i.zf, %bb.dn ], [ %i.ys, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ %i.zf, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %i.zf, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.0138.0.i.i = phi i8 [ %.sroa.0138.4.i.i, %bb.dn ], [ %.sroa.0138.1.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ %.sroa.0138.3.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.0143.2.i.i = phi i8 [ 1, %bb.dn ], [ %.sroa.0143.3.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.sroa.0145.2.i.i = phi i8 [ 1, %bb.dn ], [ %.sroa.0145.3.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.sroa.0147.5.i.i = phi i8 [ 1, %bb.dn ], [ %.sroa.0147.6.ph.ph.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ 1, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.pn192.i.i = phi { ptr, i32 } [ %i.zz, %bb.dn ], [ %lpad.loopexit.split-lp327.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i ], [ %.pn186.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs5cbCQMMIObr_10typst_eval4flow9FlowEventEBF_.exit.i.i ], [ %lpad.loopexit.split-lp892, %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %i.yq = icmp ne i64 %11, -1
   %i.yr = trunc nuw i8 %.sroa.0138.0.i.i to i1
   %or.cond13.i.i = select i1 %i.yq, i1 %i.yr, i1 false
@@ -687,7 +687,7 @@ bb.ga:                                            ; preds = %bb.fz
           to label %bb.gb unwind label %.loopexit.split-lp.loopexit.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !15669
 
 bb.gb:                                            ; preds = %bb.ga
-  %i.adz = load i64, ptr %i.af, align 8, !range !55, !noalias !15667, !noundef !34 ; 5 uses
+  %i.adz = load i64, ptr %i.af, align 8, !range !55, !noalias !15667, !noundef !34 ; 4 uses
   %i.aea = icmp eq i64 %i.adz, -1
   %i.aeb = load ptr, ptr %.sroa.4164.0..sroa_idx.i.i, align 8, !noalias !15667 ; 4 uses
   %i.aec = load i64, ptr %.sroa.5165.0..sroa_idx.i.i, align 8, !noalias !15667 ; 4 uses
@@ -734,7 +734,7 @@ bb.gh:                                            ; preds = %_RNvXsp_NtCs1xwejQu
   store i64 %i.adz, ptr %i.aa, align 8, !noalias !15667
   store ptr %i.aeb, ptr %i.yv, align 8, !noalias !15667
   store i64 %i.aec, ptr %i.yw, align 8, !noalias !15667
-  br label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i
+  br label %bb.gx
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgEEECs5cbCQMMIObr_10typst_eval.exit.i.i: ; preds = %bb.gh, %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs5cbCQMMIObr_10typst_eval.exit.i.i.i.i, %bb.gd
   store i64 %i.adz, ptr %i.aa, align 8, !noalias !15667
@@ -910,7 +910,11 @@ bb.gw:                                            ; preds = %_RINvNtCs3oUPovFnLW
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgEECs5cbCQMMIObr_10typst_eval(ptr noalias nofree noundef readonly align 8 dereferenceable(16) %i.agg)
           to label %.noexc7 unwind label %bb.kp, !noalias !15669, !inline_history !16
 
-bb.gx:                                            ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i
+bb.gx:                                            ; preds = %.body226.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i
+  %.pn192475.i.i = phi { ptr, i32 } [ %i.aeg, %.body226.i.i ], [ %.pn192.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ]
+  %.sroa.0147.5474.i.i = phi i8 [ 1, %.body226.i.i ], [ %.sroa.0147.5.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ]
+  %.sroa.0145.2473.i.i = phi i8 [ 1, %.body226.i.i ], [ %.sroa.0145.2.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ]
+  %.sroa.0143.2472.i.i = phi i8 [ 1, %.body226.i.i ], [ %.sroa.0143.2.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args4ArgsECs5cbCQMMIObr_10typst_eval.exit211.i.i ]
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgEECs5cbCQMMIObr_10typst_eval(ptr noalias nofree noundef align 8 dereferenceable(24) %i.aa) #44
           to label %.body216.i.i unwind label %bb.dq, !noalias !15669
 

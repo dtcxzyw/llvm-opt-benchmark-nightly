@@ -204,7 +204,7 @@ bb.au:                                            ; preds = %.thread4.tail.threa
   unreachable
 
 bb.av:                                            ; preds = %.thread4.tail.thread
-  %i.fv = load i32, ptr %i.a, align 4, !tbaa !61  ; 3 uses
+  %i.fv = load i32, ptr %i.a, align 4, !tbaa !61  ; 4 uses
   %i.fw = icmp sgt i32 %i.fv, 0
   br i1 %i.fw, label %.lr.ph46, label %find_unique.exit.thread
 
@@ -253,7 +253,7 @@ bb.aw:                                            ; preds = %.lr.ph46.split.us.s
 
 .split.us:                                        ; preds = %.lr.ph46.split.us.split
   %i.gl = add nuw nsw i32 %.02744.us, 1           ; 2 uses
-  br label %find_unique.exit
+  br label %bb.bf
 
 bb.ax:                                            ; preds = %.lr.ph46.split
   %.not34 = icmp eq i32 %.045, 0
@@ -310,19 +310,25 @@ bb.be:                                            ; preds = %._crit_edge79, %bb.
   %exitcond.not = icmp eq i32 %.pre-phi59, %i.go
   br i1 %exitcond.not, label %find_unique.exit, label %bb.bb, !llvm.loop !123
 
-find_unique.exit:                                 ; preds = %bb.be, %bb.az, %bb.aw, %.split.us, %bb.as, %bb.ar, %bb.at, %bb.ao
-  %.057 = phi i32 [ %i.fe, %bb.ao ], [ %i.fh, %bb.as ], [ %i.fh, %bb.ar ], [ 1, %bb.at ], [ %i.gl, %.split.us ], [ %.1.us, %bb.aw ], [ %.180, %bb.az ], [ %.380, %bb.be ] ; 5 uses
-  %.056 = phi i32 [ %i.fe, %bb.ao ], [ %i.fn, %bb.as ], [ %i.fl, %bb.ar ], [ %i.fs, %bb.at ], [ %i.gl, %.split.us ], [ %.1.us, %bb.aw ], [ %.180, %bb.az ], [ %.380, %bb.be ] ; 6 uses
+find_unique.exit:                                 ; preds = %bb.be, %bb.az, %bb.aw, %bb.as, %bb.ar, %bb.at, %bb.ao
+  %.057 = phi i32 [ %i.fe, %bb.ao ], [ %i.fh, %bb.as ], [ %i.fh, %bb.ar ], [ 1, %bb.at ], [ %.1.us, %bb.aw ], [ %.180, %bb.az ], [ %.380, %bb.be ] ; 2 uses
+  %.056 = phi i32 [ %i.fe, %bb.ao ], [ %i.fn, %bb.as ], [ %i.fl, %bb.ar ], [ %i.fs, %bb.at ], [ %.1.us, %bb.aw ], [ %.180, %bb.az ], [ %.380, %bb.be ] ; 2 uses
   %i.gx = icmp slt i32 %.056, 1
   %i.gy = icmp slt i32 %.057, 1
   %or.cond81 = select i1 %i.gx, i1 true, i1 %i.gy
-  br i1 %or.cond81, label %find_unique.exit.thread, label %bb.bf
+  br i1 %or.cond81, label %find_unique.exit.thread, label %find_unique.exit._crit_edge
 
-bb.bf:                                            ; preds = %find_unique.exit
-  %7 = load i32, ptr %i.a, align 4, !tbaa !61
-  %i.gz = icmp sle i32 %.056, %7
-  %8 = icmp samesign ule i32 %.057, %.056         ; 2 uses
-  %.not75 = icmp eq i32 %.057, %.056
+find_unique.exit._crit_edge:                      ; preds = %find_unique.exit
+  %.pre47 = load i32, ptr %i.a, align 4, !tbaa !61
+  br label %bb.bf
+
+bb.bf:                                            ; preds = %find_unique.exit._crit_edge, %.split.us
+  %7 = phi i32 [ %i.fv, %.split.us ], [ %.pre47, %find_unique.exit._crit_edge ]
+  %.05614 = phi i32 [ %i.gl, %.split.us ], [ %.056, %find_unique.exit._crit_edge ] ; 5 uses
+  %.05713 = phi i32 [ %i.gl, %.split.us ], [ %.057, %find_unique.exit._crit_edge ] ; 4 uses
+  %i.gz = icmp sle i32 %.05614, %7
+  %8 = icmp sle i32 %.05713, %.05614              ; 2 uses
+  %.not75 = icmp eq i32 %.05713, %.05614
   %i.ha = select i1 %.not74, i1 %8, i1 %.not75
   %or.cond79 = select i1 %i.gz, i1 %i.ha, i1 false
   br i1 %or.cond79, label %.preheader, label %find_unique.exit.thread
@@ -331,16 +337,15 @@ bb.bf:                                            ; preds = %find_unique.exit
   br i1 %8, label %.lr.ph20.preheader, label %.loopexit
 
 .lr.ph20.preheader:                               ; preds = %.preheader
-  %i.hb = zext nneg i32 %.057 to i64              ; 3 uses
-  %9 = add nuw i32 %.056, 1
-  %i.hc = sub nuw nsw i32 %.056, %.057            ; 2 uses
-  %narrow = add nuw i32 %i.hc, 1
-  %10 = zext i32 %narrow to i64                   ; 2 uses
+  %i.hb = zext i32 %.05713 to i64                 ; 3 uses
+  %i.hc = sub i32 %.05614, %.05713                ; 2 uses
+  %9 = zext i32 %i.hc to i64
+  %10 = add nuw nsw i64 %9, 1                     ; 2 uses
   %min.iters.check235 = icmp ult i32 %i.hc, 7
   br i1 %min.iters.check235, label %.lr.ph20.preheader263, label %vector.ph236
 
 vector.ph236:                                     ; preds = %.lr.ph20.preheader
-  %n.vec237 = and i64 %10, 4294967288             ; 3 uses
+  %n.vec237 = and i64 %10, 8589934584             ; 3 uses
   %i.hd = add nuw nsw i64 %n.vec237, %i.hb
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %.058, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -359,7 +364,7 @@ vector.body238:                                   ; preds = %vector.body238, %ve
   br i1 %i.hg, label %middle.block241, label %vector.body238, !llvm.loop !124
 
 middle.block241:                                  ; preds = %vector.body238
-  %cmp.n242 = icmp eq i64 %n.vec237, %10
+  %cmp.n242 = icmp eq i64 %10, %n.vec237
   br i1 %cmp.n242, label %.loopexit, label %.lr.ph20.preheader263
 
 .lr.ph20.preheader263:                            ; preds = %.lr.ph20.preheader, %middle.block241
@@ -389,14 +394,14 @@ _.exit86:                                         ; preds = %find_unique.exit.th
   br label %.loopexit
 
 .lr.ph20:                                         ; preds = %.lr.ph20.preheader263, %.lr.ph20
-  %indvars.iv87 = phi i64 [ %indvars.iv.next88, %.lr.ph20 ], [ %indvars.iv87.ph, %.lr.ph20.preheader263 ] ; 2 uses
+  %indvars.iv87 = phi i64 [ %indvars.iv.next88, %.lr.ph20 ], [ %indvars.iv87.ph, %.lr.ph20.preheader263 ] ; 3 uses
   %i.hq = getelementptr [4 x i8], ptr %i.f, i64 %indvars.iv87
   %i.hr = getelementptr i8, ptr %i.hq, i64 -4
   store i32 %.058, ptr %i.hr, align 4, !tbaa !16
-  %indvars.iv.next88 = add nuw nsw i64 %indvars.iv87, 1 ; 2 uses
-  %lftr.wideiv = trunc i64 %indvars.iv.next88 to i32
-  %exitcond.not48 = icmp eq i32 %9, %lftr.wideiv
-  br i1 %exitcond.not48, label %.loopexit, label %.lr.ph20, !llvm.loop !125
+  %indvars.iv.next88 = add nuw nsw i64 %indvars.iv87, 1
+  %lftr.wideiv = trunc nuw i64 %indvars.iv87 to i32
+  %.not76.not = icmp sgt i32 %.05614, %lftr.wideiv
+  br i1 %.not76.not, label %.lr.ph20, label %.loopexit, !llvm.loop !125
 
 .loopexit:                                        ; preds = %.lr.ph20, %middle.block241, %.preheader, %.lr.ph135, %_.exit86
   %i.hs = getelementptr inbounds nuw i8, ptr %.06322134, i64 16 ; 2 uses

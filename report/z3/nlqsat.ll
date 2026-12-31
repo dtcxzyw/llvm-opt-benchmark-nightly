@@ -205,11 +205,11 @@ declare noundef nonnull align 8 dereferenceable(24) ptr @_ZN5nlsat6solver9get_at
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden i64 @_ZN2qe6nlqsat9get_levelEN3sat7literalE(ptr noundef nonnull align 8 dereferenceable(656) %0, i32 %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.qe::max_level", align 4    ; 5 uses
+  %2 = alloca %"struct.qe::max_level", align 4    ; 6 uses
   %3 = alloca %class.svector.8, align 8           ; 8 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   store i32 -1, ptr %2, align 4, !tbaa !143
-  %i.a = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 3 uses
   store i32 -1, ptr %i.a, align 4, !tbaa !144
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.c = lshr i32 %1, 1                           ; 6 uses
@@ -295,7 +295,7 @@ _ZNK9table2mapI17default_map_entryIjN2qe9max_levelEE6u_hash4u_eqE4findERKjRS2_.e
 bb.h:                                             ; preds = %.loopexit
   %i.ae = load ptr, ptr %3, align 8, !tbaa !165   ; 4 uses
   %i.af = icmp eq ptr %i.ae, null
-  br i1 %i.af, label %._crit_edge, label %_ZN6vectorIjLb0EjE3endEv.exit
+  br i1 %i.af, label %._crit_edge.thread, label %_ZN6vectorIjLb0EjE3endEv.exit
 
 _ZN6vectorIjLb0EjE3endEv.exit:                    ; preds = %bb.h
   %i.ag = getelementptr inbounds i8, ptr %i.ae, i64 -4
@@ -304,26 +304,29 @@ _ZN6vectorIjLb0EjE3endEv.exit:                    ; preds = %bb.h
   %i.aj = shl nuw nsw i64 %i.ai, 2
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ae, i64 %i.aj
   %.not42 = icmp eq i32 %i.ah, 0
-  br i1 %.not42, label %._crit_edge, label %.lr.ph
+  br i1 %.not42, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN6vectorIjLb0EjE3endEv.exit
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 176
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !169 ; 3 uses
   %i.an = icmp eq ptr %i.am, null
-  br i1 %i.an, label %._crit_edge, label %.lr.ph.split
+  br i1 %i.an, label %._crit_edge.thread, label %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   %i.ao = getelementptr inbounds i8, ptr %i.am, i64 -4
   %i.ap = load i32, ptr %i.ao, align 4, !tbaa !157
   br label %_ZNK6vectorIN2qe9max_levelELb0EjE4sizeEv.exit
 
-._crit_edge:                                      ; preds = %bb.n, %.lr.ph, %bb.h, %_ZN6vectorIjLb0EjE3endEv.exit
-  %.lcssa41 = phi i32 [ -1, %_ZN6vectorIjLb0EjE3endEv.exit ], [ -1, %.lr.ph ], [ -1, %bb.h ], [ %.0.i21, %bb.n ] ; 2 uses
-  %.lcssa = phi i32 [ -1, %_ZN6vectorIjLb0EjE3endEv.exit ], [ -1, %.lr.ph ], [ -1, %bb.h ], [ %.0.i.i72, %bb.n ] ; 2 uses
-  store i32 %.lcssa, ptr %2, align 4
-  store i32 %.lcssa41, ptr %i.a, align 4
-  %i.aq = icmp eq i32 %.lcssa, -1
-  %i.ar = icmp eq i32 %.lcssa41, -1
+._crit_edge.thread:                               ; preds = %.lr.ph, %_ZN6vectorIjLb0EjE3endEv.exit, %bb.h
+  store i32 -1, ptr %2, align 4
+  store i32 -1, ptr %i.a, align 4
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i
+
+._crit_edge:                                      ; preds = %bb.n
+  store i32 %.0.i.i72, ptr %2, align 4
+  store i32 %.0.i21, ptr %i.a, align 4
+  %i.aq = icmp eq i32 %.0.i.i72, -1
+  %i.ar = icmp eq i32 %.0.i21, -1
   %i.as = select i1 %i.aq, i1 %i.ar, i1 false
   br i1 %i.as, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i, label %bb.q
 
@@ -362,7 +365,7 @@ _ZN2qe9max_level5mergeERjj.exit.i.then:           ; preds = %bb.k, %bb.j, %_ZNK6
   br label %_ZN2qe9max_level5mergeERjj.exit.i.cont
 
 _ZN2qe9max_level5mergeERjj.exit.i.cont:           ; preds = %_ZNK6vectorIN2qe9max_levelELb0EjE4sizeEv.exit, %_ZN2qe9max_level5mergeERjj.exit.i.then
-  %.0.i.i72 = phi i32 [ %.0.i.i.ph, %_ZN2qe9max_level5mergeERjj.exit.i.then ], [ %i.au, %_ZNK6vectorIN2qe9max_levelELb0EjE4sizeEv.exit ] ; 2 uses
+  %.0.i.i72 = phi i32 [ %.0.i.i.ph, %_ZN2qe9max_level5mergeERjj.exit.i.then ], [ %i.au, %_ZNK6vectorIN2qe9max_levelELb0EjE4sizeEv.exit ] ; 3 uses
   %i.bb = phi i32 [ %.then.val, %_ZN2qe9max_level5mergeERjj.exit.i.then ], [ -1, %_ZNK6vectorIN2qe9max_levelELb0EjE4sizeEv.exit ] ; 3 uses
   %i.bc = icmp eq i32 %i.av, -1
   br i1 %i.bc, label %bb.n, label %bb.l
@@ -376,12 +379,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l, %_ZN2qe9max_level5mergeERjj.exit.i.cont
-  %.0.i21 = phi i32 [ %.sroa.speculated.i, %bb.m ], [ %i.bb, %_ZN2qe9max_level5mergeERjj.exit.i.cont ], [ %i.av, %bb.l ] ; 2 uses
+  %.0.i21 = phi i32 [ %.sroa.speculated.i, %bb.m ], [ %i.bb, %_ZN2qe9max_level5mergeERjj.exit.i.cont ], [ %i.av, %bb.l ] ; 3 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.01043, i64 4 ; 2 uses
   %.not = icmp eq ptr %i.be, %i.ak
   br i1 %.not, label %._crit_edge, label %_ZNK6vectorIN2qe9max_levelELb0EjE4sizeEv.exit
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i: ; preds = %._crit_edge
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i: ; preds = %._crit_edge.thread, %._crit_edge
   %i.bf = call ptr @__cxa_allocate_exception(i64 40) #19 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.bg = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 5 uses
