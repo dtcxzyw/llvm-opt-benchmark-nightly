@@ -204,7 +204,7 @@ _ZN12_GLOBAL__N_19EMDSolver8calcCostERKN2cv3MatES4_iPFfPKfS6_iES4_.exit.thread: 
 
 bb.de:                                            ; preds = %.lr.ph61, %.loopexit
   %.pre5097 = phi i32 [ %i.rq, %.lr.ph61 ], [ %.pre5098, %.loopexit ] ; 7 uses
-  %i.sa = phi i32 [ %.pre96, %.lr.ph61 ], [ %i.vb, %.loopexit ] ; 12 uses
+  %i.sa = phi i32 [ %.pre96, %.lr.ph61 ], [ %i.vb, %.loopexit ] ; 11 uses
   %i.sb = phi i32 [ %i.rq, %.lr.ph61 ], [ %i.vc, %.loopexit ] ; 3 uses
   %indvars.iv66 = phi i64 [ 0, %.lr.ph61 ], [ %indvars.iv.next67, %.loopexit ] ; 4 uses
   %.03858 = phi float [ 0.000000e+00, %.lr.ph61 ], [ %.4, %.loopexit ] ; 6 uses
@@ -220,13 +220,11 @@ bb.de:                                            ; preds = %.lr.ph61, %.loopexi
 
 .lr.ph45:                                         ; preds = %.preheader52
   %.val45 = load ptr, ptr %i.qa, align 8, !tbaa !177
-  %42 = trunc nuw nsw i64 %indvars.iv66 to i32
-  %43 = mul nuw nsw i32 %i.sa, %42
-  %i.sh = zext nneg i32 %43 to i64
-  %44 = getelementptr inbounds nuw [4 x i8], ptr %.val45, i64 %i.sh
-  %45 = zext nneg i32 %i.sa to i64
-  %i.si = shl nuw nsw i64 %45, 2
-  call void @llvm.memset.p0.i64(ptr align 4 %44, i8 0, i64 %i.si, i1 false), !tbaa !21
+  %i.sh = zext nneg i32 %i.sa to i64              ; 2 uses
+  %42 = mul nuw nsw i64 %indvars.iv66, %i.sh
+  %43 = getelementptr inbounds nuw [4 x i8], ptr %.val45, i64 %42
+  %i.si = shl nuw nsw i64 %i.sh, 2
+  call void @llvm.memset.p0.i64(ptr align 4 %43, i8 0, i64 %i.si, i1 false), !tbaa !21
   br label %.loopexit
 
 .preheader46:                                     ; preds = %bb.de

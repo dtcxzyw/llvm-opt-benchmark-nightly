@@ -204,10 +204,9 @@ get_hfi_length_unsigned.exit:                     ; preds = %bb.j
 
 test_length.exit:                                 ; preds = %bb.k, %get_hfi_length_unsigned.exit
   %i.v = phi ptr [ %.pre, %get_hfi_length_unsigned.exit ], [ null, %bb.k ]
-  %5 = phi i32 [ %2, %get_hfi_length_unsigned.exit ], [ 0, %bb.k ] ; 3 uses
   %i.w = getelementptr i8, ptr %0, i64 24         ; 5 uses
   %i.x = load ptr, ptr %i.w, align 8
-  %i.y = tail call fastcc i32 @get_uint_value(ptr noundef %i.x, ptr noundef %i.v, i32 noundef %i.b, i32 noundef %5, i32 noundef %3) ; 2 uses
+  %i.y = tail call fastcc i32 @get_uint_value(ptr noundef %i.x, ptr noundef %i.v, i32 noundef %i.b, i32 noundef %2, i32 noundef %3) ; 2 uses
   %.not78 = icmp eq ptr %4, null
   br i1 %.not78, label %bb.o, label %bb.m
 
@@ -231,7 +230,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.m, %bb.n, %test_length.exit
   %i.ah = load ptr, ptr %i.r, align 8
-  %i.ai = tail call fastcc i32 @get_full_length(ptr noundef %i.m, ptr noundef %i.ah, i32 noundef %i.b, i32 noundef %2, i32 noundef %5, i32 noundef %3)
+  %i.ai = tail call fastcc i32 @get_full_length(ptr noundef %i.m, ptr noundef %i.ah, i32 noundef %i.b, i32 noundef %2, i32 noundef %2, i32 noundef %3)
   %i.aj = load i32, ptr %i.a, align 8
   %i.ak = tail call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %i.aj, i32 %i.ai) ; 2 uses
   %i.al = extractvalue { i32, i1 } %i.ak, 1
@@ -369,7 +368,7 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
 
 bb.ag:                                            ; preds = %proto_item_is_hidden.exit.thread, %proto_item_is_hidden.exit, %bb.ae, %bb.aa
   %i.co = load ptr, ptr %i.r, align 8
-  %i.cp = tail call fastcc ptr @new_field_info(ptr noundef %i.bb, ptr noundef nonnull %i.ba, ptr noundef %i.co, i32 noundef %i.b, i32 noundef %5)
+  %i.cp = tail call fastcc ptr @new_field_info(ptr noundef %i.bb, ptr noundef nonnull %i.ba, ptr noundef %i.co, i32 noundef %i.b, i32 noundef %2)
   %i.cq = load ptr, ptr %i.w, align 8
   %i.cr = load ptr, ptr %i.r, align 8
   %i.cs = tail call fastcc ptr @proto_tree_new_item(ptr noundef %i.cp, ptr noundef %i.cq, ptr noundef %i.cr, i32 noundef %i.b, i32 noundef %2, i32 noundef %3)
@@ -772,10 +771,9 @@ get_hfi_length_unsigned.exit:                     ; preds = %bb.j
 
 test_length.exit:                                 ; preds = %bb.k, %get_hfi_length_unsigned.exit
   %i.w = phi ptr [ %.pre, %get_hfi_length_unsigned.exit ], [ null, %bb.k ]
-  %5 = phi i32 [ %2, %get_hfi_length_unsigned.exit ], [ 0, %bb.k ] ; 3 uses
   %i.x = getelementptr i8, ptr %0, i64 24         ; 5 uses
   %i.y = load ptr, ptr %i.x, align 8
-  %i.z = tail call fastcc i32 @get_int_value(ptr noundef %i.y, ptr noundef %i.w, i32 noundef %i.b, i32 noundef %5, i32 noundef %3) ; 3 uses
+  %i.z = tail call fastcc i32 @get_int_value(ptr noundef %i.y, ptr noundef %i.w, i32 noundef %i.b, i32 noundef %2, i32 noundef %3) ; 3 uses
   %.not82 = icmp eq ptr %4, null
   br i1 %.not82, label %bb.p, label %bb.m
 
@@ -819,7 +817,7 @@ ws_sign_ext32.exit:                               ; preds = %bb.m, %bb.n, %bb.o
 
 bb.p:                                             ; preds = %ws_sign_ext32.exit, %test_length.exit
   %i.aq = load ptr, ptr %i.s, align 8
-  %i.ar = tail call fastcc i32 @get_full_length(ptr noundef %i.m, ptr noundef %i.aq, i32 noundef %i.b, i32 noundef %2, i32 noundef %5, i32 noundef %3)
+  %i.ar = tail call fastcc i32 @get_full_length(ptr noundef %i.m, ptr noundef %i.aq, i32 noundef %i.b, i32 noundef %2, i32 noundef %2, i32 noundef %3)
   %i.as = load i32, ptr %i.a, align 8
   %i.at = tail call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %i.as, i32 %i.ar) ; 2 uses
   %i.au = extractvalue { i32, i1 } %i.at, 1
@@ -957,7 +955,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
 
 bb.ah:                                            ; preds = %proto_item_is_hidden.exit.thread, %proto_item_is_hidden.exit, %bb.af, %bb.ab
   %i.cx = load ptr, ptr %i.s, align 8
-  %i.cy = tail call fastcc ptr @new_field_info(ptr noundef %i.bk, ptr noundef nonnull %i.bj, ptr noundef %i.cx, i32 noundef %i.b, i32 noundef %5)
+  %i.cy = tail call fastcc ptr @new_field_info(ptr noundef %i.bk, ptr noundef nonnull %i.bj, ptr noundef %i.cx, i32 noundef %i.b, i32 noundef %2)
   %i.cz = load ptr, ptr %i.x, align 8
   %i.da = load ptr, ptr %i.s, align 8
   %i.db = tail call fastcc ptr @proto_tree_new_item(ptr noundef %i.cy, ptr noundef %i.cz, ptr noundef %i.da, i32 noundef %i.b, i32 noundef %2, i32 noundef %3)

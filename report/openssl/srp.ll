@@ -134,7 +134,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %bb.a
-  %.0270 = phi i32 [ 0, %bb.a ], [ %.0270.be, %.backedge ] ; 26 uses
+  %.0270 = phi i32 [ 0, %bb.a ], [ %.0270.be, %.backedge ] ; 25 uses
   %.0260 = phi i32 [ -1, %bb.a ], [ %.0260.be, %.backedge ] ; 16 uses
   %.0255 = phi ptr [ null, %bb.a ], [ %.0255.be, %.backedge ] ; 13 uses
   %.0253 = phi ptr [ null, %bb.a ], [ %.0253.be, %.backedge ] ; 13 uses
@@ -366,10 +366,10 @@ bb.am:                                            ; preds = %bb.al, %bb.ak
   br i1 %i.be, label %.thread384, label %bb.an
 
 bb.an:                                            ; preds = %bb.am, %bb.ac
-  %.0286 = phi ptr [ %i.as, %bb.am ], [ null, %bb.ac ] ; 5 uses
+  %.0286 = phi ptr [ %i.as, %bb.am ], [ null, %bb.ac ] ; 7 uses
   %.2241 = phi ptr [ %i.bd, %bb.am ], [ %.0239, %bb.ac ] ; 7 uses
-  %.not314 = icmp eq i32 %.0270, 0                ; 7 uses
-  br i1 %.not314, label %bb.ap, label %bb.ao
+  %.not314 = icmp ne i32 %.0270, 0                ; 9 uses
+  br i1 %.not314, label %bb.ao, label %bb.ap
 
 bb.ao:                                            ; preds = %bb.an
   %i.bf = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -377,7 +377,7 @@ bb.ao:                                            ; preds = %bb.an
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao, %bb.an
-  %i.bh = call ptr @load_index(ptr noundef nonnull %.2241, ptr noundef null) #6 ; 16 uses
+  %i.bh = call ptr @load_index(ptr noundef nonnull %.2241, ptr noundef null) #6 ; 18 uses
   %i.bi = icmp eq ptr %i.bh, null
   br i1 %i.bi, label %bb.aq, label %.preheader399
 
@@ -450,7 +450,7 @@ bb.av:                                            ; preds = %bb.ar, %bb.au
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader399
   %.0283.lcssa = phi i32 [ -1, %.preheader399 ], [ %.2285, %._crit_edge.loopexit ] ; 3 uses
   %.0281.lcssa = phi i1 [ false, %.preheader399 ], [ %i.cm, %._crit_edge.loopexit ]
-  br i1 %.not314, label %bb.ax, label %bb.aw
+  br i1 %.not314, label %bb.aw, label %bb.ax
 
 bb.aw:                                            ; preds = %._crit_edge
   %i.cn = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -485,7 +485,7 @@ bb.bb:                                            ; preds = %bb.ba
   br label %.thread384
 
 bb.bc:                                            ; preds = %bb.ba, %bb.az
-  br i1 %.not314, label %.thread, label %bb.bd
+  br i1 %.not314, label %bb.bd, label %.thread
 
 bb.bd:                                            ; preds = %bb.bc
   %i.cz = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -719,7 +719,7 @@ bb.ce:                                            ; preds = %bb.cc
   br label %.loopexit
 
 bb.cf:                                            ; preds = %bb.ce
-  br i1 %.not314, label %bb.ch, label %bb.cg
+  br i1 %.not314, label %bb.cg, label %bb.ch
 
 bb.cg:                                            ; preds = %bb.cf
   %i.gn = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -778,7 +778,7 @@ bb.ck:                                            ; preds = %.thread344, %bb.ci,
   br label %.thread365
 
 bb.cl:                                            ; preds = %bb.ck, %bb.ce
-  br i1 %.not314, label %bb.cn, label %bb.cm
+  br i1 %.not314, label %bb.cm, label %bb.cn
 
 bb.cm:                                            ; preds = %bb.cl
   %i.ht = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -877,9 +877,9 @@ bb.cy:                                            ; preds = %bb.cw
   br i1 %i.jj, label %.thread371, label %bb.bg
 
 .thread371:                                       ; preds = %.loopexit, %bb.bg
-  %.9 = phi i32 [ %.0272, %bb.bg ], [ %.7279, %.loopexit ] ; 6 uses
+  %.9 = phi i32 [ %.0272, %bb.bg ], [ %.7279, %.loopexit ] ; 4 uses
   %.7 = phi i32 [ %.0262, %bb.bg ], [ %.5, %.loopexit ]
-  br i1 %.not314, label %bb.da, label %bb.cz
+  br i1 %.not314, label %bb.cz, label %bb.da
 
 bb.cz:                                            ; preds = %.thread371
   %i.jk = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -924,12 +924,12 @@ bb.dc:                                            ; preds = %.lr.ph469, %bb.db
   br i1 %i.kd, label %.lr.ph469, label %._crit_edge470, !llvm.loop !36
 
 ._crit_edge470:                                   ; preds = %bb.dc, %.preheader
-  br i1 %.not314, label %bb.dd, label %.thread377
+  br i1 %.not314, label %.thread377, label %bb.dd
 
 bb.dd:                                            ; preds = %._crit_edge470
   %i.ke = call i32 @save_index(ptr noundef nonnull %.2241, ptr noundef nonnull @.str.82, ptr noundef nonnull %i.bh) #6
   %.not326 = icmp eq i32 %i.ke, 0
-  br i1 %.not326, label %.thread365, label %bb.de
+  br i1 %.not326, label %bb.dj, label %bb.de
 
 .thread377:                                       ; preds = %._crit_edge470
   %i.kf = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -941,7 +941,7 @@ bb.dd:                                            ; preds = %._crit_edge470
 bb.de:                                            ; preds = %bb.dd
   %i.ki = call i32 @rotate_index(ptr noundef nonnull %.2241, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.84) #6
   %.not327 = icmp eq i32 %i.ki, 0
-  br i1 %.not327, label %.thread365, label %bb.dg
+  br i1 %.not327, label %bb.dj, label %bb.dg
 
 .thread380:                                       ; preds = %.thread377
   %i.kj = load ptr, ptr @bio_err, align 8, !tbaa !14
@@ -967,12 +967,11 @@ bb.dg:                                            ; preds = %bb.de, %bb.df, %bb.
   %.not = icmp eq i32 %.0270, 0
   br i1 %.not, label %bb.dj, label %bb.di
 
-.thread365:                                       ; preds = %bb.cq, %bb.cr, %bb.cs, %bb.ct, %bb.cv, %bb.cp, %.thread348, %.thread339, %.thread380, %.thread377, %bb.de, %bb.dd, %bb.dg
-  %.0280 = phi i32 [ 1, %bb.dd ], [ 1, %.thread377 ], [ 1, %.thread380 ], [ %i.kp, %bb.dg ], [ 1, %bb.de ], [ 1, %.thread339 ], [ 1, %.thread348 ], [ 1, %bb.cp ], [ 1, %bb.cv ], [ 1, %bb.ct ], [ 1, %bb.cs ], [ 1, %bb.cr ], [ 1, %bb.cq ] ; 3 uses
-  %.10 = phi i32 [ %.9, %bb.dd ], [ %.9, %.thread377 ], [ %.9, %.thread380 ], [ %.9, %bb.dg ], [ %.9, %bb.de ], [ %.1273.ph, %.thread339 ], [ %i.hs, %.thread348 ], [ %i.if, %bb.cp ], [ %.0272, %bb.cv ], [ %.0272, %bb.ct ], [ %.0272, %bb.cs ], [ %.0272, %bb.cr ], [ %.0272, %bb.cq ] ; 2 uses
-  %2 = icmp ne i32 %.10, 0
-  %i.kq = icmp ne i32 %.0270, 0                   ; 2 uses
-  %or.cond30 = select i1 %2, i1 %i.kq, i1 false
+.thread365:                                       ; preds = %bb.cq, %bb.cr, %bb.cs, %bb.ct, %bb.cv, %bb.cp, %.thread348, %.thread339, %.thread380, %.thread377, %bb.dg
+  %.0280 = phi i32 [ 1, %.thread348 ], [ 1, %.thread377 ], [ 1, %.thread380 ], [ %i.kp, %bb.dg ], [ 1, %bb.cp ], [ 1, %.thread339 ], [ 1, %bb.cv ], [ 1, %bb.ct ], [ 1, %bb.cs ], [ 1, %bb.cr ], [ 1, %bb.cq ] ; 3 uses
+  %.10 = phi i32 [ %i.hs, %.thread348 ], [ %.9, %.thread377 ], [ %.9, %.thread380 ], [ %.9, %bb.dg ], [ %i.if, %bb.cp ], [ %.1273.ph, %.thread339 ], [ %.0272, %bb.cv ], [ %.0272, %bb.ct ], [ %.0272, %bb.cs ], [ %.0272, %bb.cr ], [ %.0272, %bb.cq ] ; 2 uses
+  %i.kq = icmp ne i32 %.10, 0
+  %or.cond30 = and i1 %i.kq, %.not314
   br i1 %or.cond30, label %.split, label %bb.dh
 
 .split:                                           ; preds = %.thread365
@@ -981,7 +980,7 @@ bb.dg:                                            ; preds = %bb.de, %bb.df, %bb.
   br label %bb.di
 
 bb.dh:                                            ; preds = %.thread365
-  br i1 %i.kq, label %bb.di, label %bb.dj
+  br i1 %.not314, label %bb.di, label %bb.dj
 
 bb.di:                                            ; preds = %.split, %.thread384, %bb.dh
   %.0288390398 = phi ptr [ %.0288.ph, %.thread384 ], [ %i.bh, %bb.dh ], [ %i.bh, %.split ]
@@ -991,10 +990,10 @@ bb.di:                                            ; preds = %.split, %.thread384
   %i.ku = call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %i.kt, ptr noundef nonnull @.str.87, i32 noundef %.0280392393) #6 ; 0 uses
   br label %bb.dj
 
-bb.dj:                                            ; preds = %.thread384, %bb.di, %bb.dh
-  %.0288390397 = phi ptr [ %.0288.ph, %.thread384 ], [ %.0288390398, %bb.di ], [ %i.bh, %bb.dh ]
-  %.1287391395 = phi ptr [ %.1287.ph, %.thread384 ], [ %.1287391396, %bb.di ], [ %.0286, %bb.dh ]
-  %.0280392394 = phi i32 [ %.0280.ph, %.thread384 ], [ %.0280392393, %bb.di ], [ %.0280, %bb.dh ] ; 2 uses
+bb.dj:                                            ; preds = %bb.de, %bb.dd, %.thread384, %bb.di, %bb.dh
+  %.0288390397 = phi ptr [ %.0288.ph, %.thread384 ], [ %.0288390398, %bb.di ], [ %i.bh, %bb.dh ], [ %i.bh, %bb.dd ], [ %i.bh, %bb.de ]
+  %.1287391395 = phi ptr [ %.1287.ph, %.thread384 ], [ %.1287391396, %bb.di ], [ %.0286, %bb.dh ], [ %.0286, %bb.dd ], [ %.0286, %bb.de ]
+  %.0280392394 = phi i32 [ %.0280.ph, %.thread384 ], [ %.0280392393, %bb.di ], [ %.0280, %bb.dh ], [ 1, %bb.dd ], [ 1, %bb.de ] ; 2 uses
   %i.kv = load ptr, ptr %i.a, align 8, !tbaa !12
   call void @CRYPTO_free(ptr noundef %i.kv, ptr noundef nonnull @.str.70, i32 noundef 617) #6
   %i.kw = load ptr, ptr %i.b, align 8, !tbaa !12

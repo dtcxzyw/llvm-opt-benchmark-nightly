@@ -202,7 +202,7 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.o, %bb.n
   %i.ar = phi ptr [ %i.ak, %bb.o ], [ %i.al, %bb.n ] ; 2 uses
   %.1222272 = phi ptr [ %.1222, %bb.o ], [ %.1222273, %bb.n ] ; 2 uses
-  %.1225269 = phi ptr [ %i.s, %bb.o ], [ %.1225270, %bb.n ] ; 4 uses
+  %.1225269 = phi ptr [ %i.s, %bb.o ], [ %.1225270, %bb.n ] ; 3 uses
   %.1227266 = phi ptr [ %i.q, %bb.o ], [ %.1227267, %bb.n ] ; 3 uses
   %.not184 = icmp eq ptr %.1222272, null
   br i1 %.not184, label %bb.s, label %bb.r
@@ -304,8 +304,8 @@ bb.ad:                                            ; preds = %bb.ab
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ac, %bb.ad, %bb.aa
-  %.not190 = icmp eq ptr %.1225269, null
-  br i1 %.not190, label %bb.ai, label %bb.af
+  %.not190 = icmp ne ptr %.1225269, null          ; 2 uses
+  br i1 %.not190, label %bb.af, label %bb.ai
 
 bb.af:                                            ; preds = %bb.ae
   %i.cd = load ptr, ptr %.1225269, align 8, !tbaa !12 ; 4 uses
@@ -411,10 +411,9 @@ bb.ar:                                            ; preds = %bb.ap
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.aq, %bb.ar, %bb.ao
-  %3 = icmp ne ptr %.1225269, null
   %i.dx = load ptr, ptr %i.f, align 8             ; 6 uses
   %i.dy = icmp ne ptr %i.dx, null                 ; 2 uses
-  %or.cond7 = select i1 %3, i1 %i.dy, i1 false
+  %or.cond7 = select i1 %.not190, i1 %i.dy, i1 false
   br i1 %or.cond7, label %bb.at, label %bb.aw
 
 bb.at:                                            ; preds = %bb.as
@@ -693,13 +692,13 @@ bb.p:                                             ; preds = %bb.n
 bb.q:                                             ; preds = %bb.o, %bb.p, %bb.m
   %.not161269 = phi i1 [ false, %bb.p ], [ false, %bb.o ], [ true, %bb.m ]
   %i.at = phi ptr [ %i.am, %bb.p ], [ %i.am, %bb.o ], [ %i.al, %bb.m ]
-  %.1192253262 = phi ptr [ %.1192253261, %bb.p ], [ %.1192253261, %bb.o ], [ %.1192.ph, %bb.m ] ; 4 uses
-  %.1194252 = phi ptr [ %.1194250263, %bb.p ], [ %.1194250263, %bb.o ], [ null, %bb.m ]
-  %.not163 = icmp eq ptr %.1192253262, null
-  br i1 %.not163, label %bb.u, label %bb.r
+  %.1192253262 = phi ptr [ %.1194250263, %bb.p ], [ %.1194250263, %bb.o ], [ null, %bb.m ]
+  %.1194252 = phi ptr [ %.1192253261, %bb.p ], [ %.1192253261, %bb.o ], [ %.1192.ph, %bb.m ] ; 3 uses
+  %.not163 = icmp ne ptr %.1194252, null          ; 2 uses
+  br i1 %.not163, label %bb.r, label %bb.u
 
 bb.r:                                             ; preds = %bb.q
-  %i.au = load ptr, ptr %.1192253262, align 8, !tbaa !12 ; 4 uses
+  %i.au = load ptr, ptr %.1194252, align 8, !tbaa !12 ; 4 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 24
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !12
   %.not164 = icmp eq ptr %i.aw, null
@@ -735,7 +734,7 @@ bb.v:                                             ; preds = %bb.u
   br i1 %.not161269, label %bb.z, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %i.bk = load ptr, ptr %.1194252, align 8, !tbaa !12 ; 4 uses
+  %i.bk = load ptr, ptr %.1192253262, align 8, !tbaa !12 ; 4 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 24
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !12
   %.not167 = icmp eq ptr %i.bm, null
@@ -758,14 +757,13 @@ bb.y:                                             ; preds = %bb.w
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.x, %bb.y, %bb.v
-  %2 = icmp ne ptr %.1192253262, null
   %i.bu = load ptr, ptr %i.d, align 8             ; 6 uses
   %i.bv = icmp ne ptr %i.bu, null                 ; 2 uses
-  %or.cond = select i1 %2, i1 %i.bv, i1 false
+  %or.cond = select i1 %.not163, i1 %i.bv, i1 false
   br i1 %or.cond, label %bb.aa, label %bb.ad
 
 bb.aa:                                            ; preds = %bb.z
-  %i.bw = load ptr, ptr %.1192253262, align 8, !tbaa !12 ; 4 uses
+  %i.bw = load ptr, ptr %.1194252, align 8, !tbaa !12 ; 4 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 24
   %i.by = load ptr, ptr %i.bx, align 8, !tbaa !12
   %.not168 = icmp eq ptr %i.by, null

@@ -205,7 +205,6 @@ lazy_queue_put.exit192:                           ; preds = %bb.bo, %bb.bp
   br label %bb.bq
 
 bb.bq:                                            ; preds = %lazy_queue_put.exit192, %sane_qsort.exit
-  %.2366 = phi ptr [ %.2, %lazy_queue_put.exit192 ], [ null, %sane_qsort.exit ]
   %i.ic = phi i8 [ 0, %lazy_queue_put.exit192 ], [ %.pre312, %sane_qsort.exit ] ; 2 uses
   %.2132 = phi i64 [ %.0130260, %lazy_queue_put.exit192 ], [ %i.ch, %sane_qsort.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
@@ -546,7 +545,7 @@ bb.cs:                                            ; preds = %bb.cr
 _.exit214:                                        ; preds = %bb.cr, %bb.cs
   %.0.i213 = phi ptr [ %i.mv, %bb.cs ], [ @.str.85, %bb.cr ]
   %i.mw = load i32, ptr @max_candidates, align 4, !tbaa !12
-  %i.mx = getelementptr inbounds nuw i8, ptr %.2366, i64 8
+  %i.mx = getelementptr inbounds nuw i8, ptr %.2, i64 8
   %i.my = call ptr @oid_to_hex(ptr noundef nonnull %i.mx) #14
   %i.mz = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.mt, ptr noundef %.0.i213, i32 noundef %i.mw, ptr noundef %i.my) #16 ; 0 uses
   br label %bb.ct

@@ -204,7 +204,7 @@ bb.y:                                             ; preds = %bb.x
 
 TransactionIdOlder.exit155:                       ; preds = %.thread, %TransactionIdOlder.exit148.thread, %TransactionIdOlder.exit148, %bb.x, %bb.y
   %.not.i149241 = phi i1 [ false, %bb.y ], [ false, %bb.x ], [ true, %TransactionIdOlder.exit148 ], [ true, %TransactionIdOlder.exit148.thread ], [ false, %.thread ]
-  %.0.i147237 = phi i32 [ %.0.i147, %bb.y ], [ %.0.i147, %bb.x ], [ %.0.i147, %TransactionIdOlder.exit148 ], [ %.0.i133188195, %TransactionIdOlder.exit148.thread ], [ %.0.i133188195, %.thread ] ; 8 uses
+  %.0.i147237 = phi i32 [ %.0.i147, %bb.y ], [ %.0.i147, %bb.x ], [ %.0.i147, %TransactionIdOlder.exit148 ], [ %.0.i133188195, %TransactionIdOlder.exit148.thread ], [ %.0.i133188195, %.thread ] ; 7 uses
   %.0.i140197233 = phi i32 [ %.0.i140197, %bb.y ], [ %.0.i140197, %bb.x ], [ 0, %TransactionIdOlder.exit148 ], [ 0, %TransactionIdOlder.exit148.thread ], [ %.0.i140196, %.thread ] ; 6 uses
   %.0.i154 = phi i32 [ %..i153, %bb.y ], [ %.0.i140197, %bb.x ], [ %i.em, %TransactionIdOlder.exit148 ], [ 0, %TransactionIdOlder.exit148.thread ], [ %.0.i140196, %.thread ] ; 9 uses
   store i32 %.0.i154, ptr %i.f, align 4
@@ -251,8 +251,7 @@ TransactionIdOlder.exit169:                       ; preds = %TransactionIdOlder.
   br i1 %.not.i170, label %TransactionIdOlder.exit176, label %TransactionIdOlder.exit169.thread
 
 TransactionIdOlder.exit169.thread:                ; preds = %TransactionIdOlder.exit162.thread, %bb.ab, %TransactionIdOlder.exit169
-  %.0.i147239 = phi i32 [ 0, %TransactionIdOlder.exit169 ], [ %.0.i147237, %bb.ab ], [ %.0.i147237, %TransactionIdOlder.exit162.thread ] ; 2 uses
-  %.0.i168203 = phi i32 [ %.0.i154, %TransactionIdOlder.exit169 ], [ %..i167, %bb.ab ], [ %.0.i161200, %TransactionIdOlder.exit162.thread ] ; 5 uses
+  %.0.i168203 = phi i32 [ %.0.i154, %TransactionIdOlder.exit169 ], [ %.0.i161200, %TransactionIdOlder.exit162.thread ], [ %..i167, %bb.ab ] ; 5 uses
   br i1 %.not.i149241, label %TransactionIdOlder.exit176, label %bb.ac
 
 bb.ac:                                            ; preds = %TransactionIdOlder.exit169.thread
@@ -267,12 +266,11 @@ bb.ac:                                            ; preds = %TransactionIdOlder.
   br label %TransactionIdOlder.exit176
 
 TransactionIdOlder.exit176:                       ; preds = %TransactionIdOlder.exit169, %TransactionIdOlder.exit169.thread, %bb.ac
-  %.0.i147238 = phi i32 [ %.0.i147239, %bb.ac ], [ %.0.i147239, %TransactionIdOlder.exit169.thread ], [ 0, %TransactionIdOlder.exit169 ]
   %.0.i175 = phi i32 [ %..i174, %bb.ac ], [ %.0.i168203, %TransactionIdOlder.exit169.thread ], [ %.0.i140197233, %TransactionIdOlder.exit169 ]
   store i32 %.0.i175, ptr %i.o, align 8
   %i.fi = load i64, ptr %0, align 8               ; 2 uses
   %i.fj = trunc i64 %i.fi to i32
-  %i.fk = sub i32 %.0.i147238, %i.fj
+  %i.fk = sub i32 %.0.i147237, %i.fj
   %i.fl = sext i32 %i.fk to i64
   %i.fm = add i64 %i.fi, %i.fl                    ; 4 uses
   store i64 %i.fm, ptr getelementptr inbounds nuw (i8, ptr @GlobalVisSharedRels, i64 8), align 8

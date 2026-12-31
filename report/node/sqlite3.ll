@@ -206,9 +206,9 @@ sqlite3_msize.exit.i175:                          ; preds = %.thread198, %bb.ao
   br label %bb.ap
 
 bb.ap:                                            ; preds = %sqlite3_msize.exit.i175, %bb.an
-  %i.du = phi ptr [ %i.dp, %sqlite3_msize.exit.i175 ], [ %i.dj, %bb.an ] ; 4 uses
-  %.1140195204 = phi i32 [ %.1140195203209, %sqlite3_msize.exit.i175 ], [ %i.dk, %bb.an ] ; 4 uses
-  %.0128197 = phi ptr [ %.0128196202210, %sqlite3_msize.exit.i175 ], [ %.0.i8.i, %bb.an ] ; 4 uses
+  %i.du = phi ptr [ %i.dj, %bb.an ], [ %i.dp, %sqlite3_msize.exit.i175 ] ; 4 uses
+  %.1140195204 = phi i32 [ %i.dk, %bb.an ], [ %.1140195203209, %sqlite3_msize.exit.i175 ] ; 4 uses
+  %.0128197 = phi ptr [ %.0.i8.i, %bb.an ], [ %.0128196202210, %sqlite3_msize.exit.i175 ] ; 4 uses
   %i.dv = icmp eq ptr %.0128197, null
   br i1 %i.dv, label %sessionFree.exit, label %bb.aq
 
@@ -611,7 +611,7 @@ sessionBufferGrow.exit.thread10.i224:             ; preds = %sessionBufferGrow.e
   %.055160 = phi ptr [ %i.px, %.thread173 ], [ %i.pz, %.loopexit234 ], [ %i.p, %sessionChangesetFindTable.exit ] ; 15 uses
   %i.qc = getelementptr inbounds nuw i8, ptr %1, i64 88 ; 2 uses
   %i.qd = load i32, ptr %i.qc, align 8, !tbaa !3826
-  %i.qe = tail call fastcc i32 @sessionGrowHash(ptr noundef null, i32 noundef %i.qd, ptr noundef %.172)
+  %i.qe = tail call fastcc i32 @sessionGrowHash(ptr noundef null, i32 noundef %i.qd, ptr noundef nonnull %.172)
   %.not64 = icmp eq i32 %i.qe, 0
   br i1 %.not64, label %bb.dj, label %sessionChangeMerge.exit.thread.thread
 
@@ -623,7 +623,7 @@ bb.dj:                                            ; preds = %.thread146
   %i.qj = zext i1 %i.qi to i32
   %i.qk = getelementptr inbounds nuw i8, ptr %.172, i64 68
   %i.ql = load i32, ptr %i.qk, align 4, !tbaa !3787
-  %i.qm = tail call fastcc i32 @sessionChangeHash(ptr noundef %.172, i32 noundef %i.qj, ptr noundef %.055160, i32 noundef %i.ql)
+  %i.qm = tail call fastcc i32 @sessionChangeHash(ptr noundef nonnull %.172, i32 noundef %i.qj, ptr noundef %.055160, i32 noundef %i.ql)
   %i.qn = getelementptr inbounds nuw i8, ptr %.172, i64 72 ; 2 uses
   %i.qo = load ptr, ptr %i.qn, align 8, !tbaa !3788
   %i.qp = sext i32 %i.qm to i64                   ; 2 uses
@@ -652,7 +652,7 @@ bb.dm:                                            ; preds = %bb.dl, %bb.dk
   %.051 = phi i32 [ %i.qs, %bb.dl ], [ 0, %bb.dk ]
   %i.qx = getelementptr inbounds nuw i8, ptr %i.qt, i64 16
   %i.qy = load ptr, ptr %i.qx, align 8, !tbaa !3797 ; 8 uses
-  %i.qz = tail call fastcc i32 @sessionChangeEqual(ptr noundef %.172, i32 noundef %.052, ptr noundef %i.qy, i32 noundef %.051, ptr noundef %.055160)
+  %i.qz = tail call fastcc i32 @sessionChangeEqual(ptr noundef nonnull %.172, i32 noundef %.052, ptr noundef %i.qy, i32 noundef %.051, ptr noundef %.055160)
   %.not67 = icmp eq i32 %i.qz, 0
   br i1 %.not67, label %bb.dn, label %bb.ed
 
@@ -1055,7 +1055,7 @@ sessionBufferGrow.exit.sessionBufferGrow.exit.thread5_crit_edge: ; preds = %sqli
   br label %sessionAppendByte.exit348.thread
 
 sessionAppendByte.exit348.sink.split:             ; preds = %bb.fg, %sqlite3_realloc64.exit.i, %bb.ff, %bb.fa, %sqlite3_realloc64.exit.i.i326, %bb.ez, %bb.al, %sqlite3_realloc64.exit.i.i118, %bb.ak
-  %.2400403.ph = phi ptr [ %.2.ph, %bb.ez ], [ %.163409, %bb.ak ], [ %.2.ph, %bb.ff ], [ %.2.ph, %bb.fa ], [ %.163409, %bb.al ], [ %.163409, %sqlite3_realloc64.exit.i.i118 ], [ %.2.ph, %sqlite3_realloc64.exit.i.i326 ], [ %.2.ph, %sqlite3_realloc64.exit.i ], [ %.2.ph, %bb.fg ]
+  %.2400403.ph = phi ptr [ %.163409, %bb.al ], [ %.163409, %bb.ak ], [ %.2.ph, %bb.ff ], [ %.2.ph, %bb.fa ], [ %.2.ph, %bb.ez ], [ %.163409, %sqlite3_realloc64.exit.i.i118 ], [ %.2.ph, %sqlite3_realloc64.exit.i.i326 ], [ %.2.ph, %sqlite3_realloc64.exit.i ], [ %.2.ph, %bb.fg ]
   store i32 7, ptr %i.f, align 4, !tbaa !2802
   br label %.critedge
 
@@ -1458,7 +1458,7 @@ bb.ff:                                            ; preds = %.lr.ph841, %bb.fu
   %i.avn = getelementptr inbounds nuw i8, ptr %i.avj, i64 12
   %i.avo = load i8, ptr %i.avn, align 4, !tbaa !3967
   %i.avp = zext i8 %i.avo to i32
-  %i.avq = add i32 %.1488825, %i.auz
+  %i.avq = add nuw i32 %.1488825, %i.auz
   %i.avr = add i32 %i.avq, %i.avm
   %i.avs = add i32 %i.avr, %i.avp                 ; 3 uses
   %i.avt = zext i32 %i.avs to i64
@@ -1861,8 +1861,8 @@ bb.a:
   %10 = alloca %struct.NameContext, align 8       ; 11 uses
   %i.a = alloca i32, align 4                      ; 6 uses
   %i.b = alloca i32, align 4                      ; 7 uses
-  %i.c = alloca i32, align 4                      ; 5 uses
-  %i.d = alloca i32, align 4                      ; 5 uses
+  %i.c = alloca i32, align 4                      ; 4 uses
+  %i.d = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #58
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #58
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #58
@@ -2265,9 +2265,7 @@ bb.el:                                            ; preds = %bb.ek, %bb.ej
 
 bb.em:                                            ; preds = %bb.el
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #58
-  store i32 0, ptr %i.c, align 4, !tbaa !2802
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #58
-  store i32 0, ptr %i.d, align 4, !tbaa !2802
   %cond = icmp eq i32 %.2740, 0
   br i1 %cond, label %.thread99, label %bb.en
 
@@ -2670,10 +2668,10 @@ switch.early.test148.i.3:                         ; preds = %sqlite3Fts3ReadInt.
   ]
 
 .thread438:                                       ; preds = %.critedge.i, %bb.f, %.preheader199, %switch.early.test148.i.3, %bb.n, %bb.m
-  %.0121.i.lcssa399403414424444 = phi i32 [ %.0121.i252, %switch.early.test148.i.3 ], [ %.0121.i252, %bb.n ], [ 3, %bb.m ], [ 1, %.preheader199 ], [ 2, %bb.f ], [ %.071285, %.critedge.i ] ; 6 uses
-  %.0122.i.lcssa398404413426443 = phi ptr [ %.0122.i251, %switch.early.test148.i.3 ], [ %.0122.i251, %bb.n ], [ %.0122.i251, %bb.m ], [ %.0122.i251, %.preheader199 ], [ %.0122.i251, %bb.f ], [ %.069288, %.critedge.i ] ; 6 uses
-  %i.da = phi i64 [ %i.z, %switch.early.test148.i.3 ], [ %i.z, %bb.n ], [ %i.z, %bb.m ], [ %i.z, %.preheader199 ], [ %i.z, %bb.f ], [ 0, %.critedge.i ]
-  %i.db = phi i32 [ %i.aa, %switch.early.test148.i.3 ], [ %i.aa, %bb.n ], [ %i.aa, %bb.m ], [ %i.aa, %.preheader199 ], [ %i.aa, %bb.f ], [ 0, %.critedge.i ] ; 4 uses
+  %.0121.i.lcssa399403414424444 = phi i32 [ 3, %bb.m ], [ %.0121.i252, %switch.early.test148.i.3 ], [ %.0121.i252, %bb.n ], [ 1, %.preheader199 ], [ 2, %bb.f ], [ %.071285, %.critedge.i ] ; 6 uses
+  %.0122.i.lcssa398404413426443 = phi ptr [ %.0122.i251, %bb.m ], [ %.0122.i251, %switch.early.test148.i.3 ], [ %.0122.i251, %bb.n ], [ %.0122.i251, %.preheader199 ], [ %.0122.i251, %bb.f ], [ %.069288, %.critedge.i ] ; 6 uses
+  %i.da = phi i64 [ %i.z, %bb.m ], [ %i.z, %switch.early.test148.i.3 ], [ %i.z, %bb.n ], [ %i.z, %.preheader199 ], [ %i.z, %bb.f ], [ 0, %.critedge.i ]
+  %i.db = phi i32 [ %i.aa, %bb.m ], [ %i.aa, %switch.early.test148.i.3 ], [ %i.aa, %bb.n ], [ %i.aa, %.preheader199 ], [ %i.aa, %bb.f ], [ 0, %.critedge.i ] ; 4 uses
   %i.dc = load i8, ptr %.0122.i.lcssa398404413426443, align 1, !tbaa !2968
   switch i8 %i.dc, label %bb.bn [
     i8 34, label %.preheader198
@@ -3076,13 +3074,13 @@ bb.gu:                                            ; preds = %bb.gs
   br label %bb.gv
 
 thread-pre-split.thread:                          ; preds = %fts5IterClose.exit, %sqlite3Fts5BufferAppendBlob.exit.thread, %bb.k, %thread-pre-split, %sqlite3_malloc64.exit.thread.i.i.i210
-  %.sroa.0.2477481 = phi ptr [ %.sroa.0.2.ph, %thread-pre-split ], [ %.sroa.0.2.ph, %sqlite3_malloc64.exit.thread.i.i.i210 ], [ null, %bb.k ], [ %.sroa.0.1282, %sqlite3Fts5BufferAppendBlob.exit.thread ], [ %.sroa.0.1.ph, %fts5IterClose.exit ]
-  %.0126319476 = phi ptr [ %.0126341, %thread-pre-split ], [ %.0126341, %sqlite3_malloc64.exit.thread.i.i.i210 ], [ null, %bb.k ], [ %.0126341, %sqlite3Fts5BufferAppendBlob.exit.thread ], [ %.1127, %fts5IterClose.exit ]
-  tail call fastcc void @fts5TokendataIterDelete(ptr noundef %.0126319476), !inline_history !11614
+  %.sroa.0.2477481 = phi ptr [ %.0126341, %thread-pre-split ], [ %.0126341, %sqlite3_malloc64.exit.thread.i.i.i210 ], [ null, %bb.k ], [ %.0126341, %sqlite3Fts5BufferAppendBlob.exit.thread ], [ %.1127, %fts5IterClose.exit ]
+  %.0126319476 = phi ptr [ %.sroa.0.2.ph, %thread-pre-split ], [ %.sroa.0.2.ph, %sqlite3_malloc64.exit.thread.i.i.i210 ], [ null, %bb.k ], [ %.sroa.0.1282, %sqlite3Fts5BufferAppendBlob.exit.thread ], [ %.sroa.0.1.ph, %fts5IterClose.exit ]
+  tail call fastcc void @fts5TokendataIterDelete(ptr noundef %.sroa.0.2477481), !inline_history !11614
   br label %bb.gv
 
 bb.gv:                                            ; preds = %bb.gt, %bb.gu, %thread-pre-split.thread
-  %.sroa.0.2477480 = phi ptr [ %.sroa.0.2.ph, %bb.gt ], [ %.sroa.0.2.ph, %bb.gu ], [ %.sroa.0.2477481, %thread-pre-split.thread ] ; 4 uses
+  %.sroa.0.2477480 = phi ptr [ %.sroa.0.2.ph, %bb.gt ], [ %.sroa.0.2.ph, %bb.gu ], [ %.0126319476, %thread-pre-split.thread ] ; 4 uses
   %.0129300 = phi ptr [ %i.acl, %bb.gt ], [ %i.acl, %bb.gu ], [ null, %thread-pre-split.thread ] ; 2 uses
   tail call fastcc void @fts5StructureRelease(ptr noundef %i.ba), !inline_history !11614
   %i.act = icmp eq ptr %.sroa.0.2477480, null

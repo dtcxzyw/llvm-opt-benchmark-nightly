@@ -205,7 +205,7 @@ bb.aj:                                            ; preds = %H5SM__create_index.
   %i.dm = phi ptr [ %i.aq, %bb.p ], [ %.pre94, %H5SM__create_index.exit._crit_edge ]
   %.059 = phi i32 [ 0, %bb.p ], [ 2, %H5SM__create_index.exit._crit_edge ] ; 21 uses
   %i.dn = getelementptr inbounds [72 x i8], ptr %i.dm, i64 %i.dl ; 11 uses
-  %i.do = trunc i32 %2 to i1                      ; 16 uses
+  %i.do = trunc i32 %2 to i1                      ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
   store ptr null, ptr %i.b, align 8, !tbaa !61
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #11
@@ -608,7 +608,6 @@ bb.da:                                            ; preds = %.critedge
   br label %.thread164
 
 .thread164:                                       ; preds = %bb.da, %.critedge, %bb.be, %bb.bz, %bb.cc, %.thread156, %bb.cw, %bb.cy, %bb.cn, %bb.ch, %bb.au, %bb.bk, %bb.bs, %bb.bp, %bb.bw
-  %13 = phi i1 [ %i.do, %bb.au ], [ %i.do, %bb.da ], [ %i.do, %.critedge ], [ %i.do, %bb.bz ], [ %i.do, %bb.cc ], [ false, %.thread156 ], [ false, %bb.cn ], [ false, %bb.cw ], [ false, %bb.cy ], [ false, %bb.ch ], [ false, %bb.bk ], [ %i.do, %bb.be ], [ %i.do, %bb.bp ], [ true, %bb.bs ], [ false, %bb.bw ] ; 3 uses
   %.361 = phi i32 [ %.059, %bb.au ], [ %.2, %bb.da ], [ %.2, %.critedge ], [ %.059, %bb.bz ], [ %.059, %bb.cc ], [ %.059, %.thread156 ], [ %.059, %bb.cn ], [ %.059, %bb.cw ], [ %.059, %bb.cy ], [ %.059, %bb.ch ], [ %.059, %bb.bk ], [ %.059, %bb.be ], [ %.059, %bb.bp ], [ %.059, %bb.bs ], [ %.059, %bb.bw ] ; 3 uses
   %.9175 = phi i32 [ -1, %bb.au ], [ -1, %bb.da ], [ 0, %.critedge ], [ -1, %bb.bz ], [ -1, %bb.cc ], [ -1, %.thread156 ], [ -1, %bb.cn ], [ -1, %bb.cw ], [ -1, %bb.cy ], [ -1, %bb.ch ], [ -1, %bb.bk ], [ -1, %bb.be ], [ -1, %bb.bp ], [ -1, %bb.bs ], [ -1, %bb.bw ]
   %.6111171 = phi ptr [ null, %bb.au ], [ %.5110, %bb.da ], [ %.5110, %.critedge ], [ %.0105, %bb.bz ], [ %.0105, %bb.cc ], [ %.0105, %.thread156 ], [ %.0105, %bb.cn ], [ null, %bb.cw ], [ %.1106, %bb.cy ], [ %.0105, %bb.ch ], [ null, %bb.bk ], [ null, %bb.be ], [ null, %bb.bp ], [ %i.hp, %bb.bs ], [ %i.hp, %bb.bw ] ; 2 uses
@@ -639,7 +638,6 @@ bb.de:                                            ; preds = %bb.dd
   br label %.thread183
 
 .thread183:                                       ; preds = %bb.al, %bb.an, %bb.ap, %bb.ar, %bb.de, %bb.dd, %bb.dc
-  %14 = phi i1 [ %i.do, %bb.al ], [ %i.do, %bb.an ], [ %i.do, %bb.ap ], [ %i.do, %bb.ar ], [ %13, %bb.dc ], [ %13, %bb.de ], [ %13, %bb.dd ]
   %.462 = phi i32 [ %.059, %bb.al ], [ %.059, %bb.an ], [ %.059, %bb.ap ], [ %.059, %bb.ar ], [ %.361, %bb.dc ], [ %.361, %bb.de ], [ %.361, %bb.dd ] ; 2 uses
   %.0104174188 = phi ptr [ null, %bb.al ], [ null, %bb.an ], [ %i.dy, %bb.ap ], [ %i.dy, %bb.ar ], [ %i.dy, %bb.dc ], [ %i.dy, %bb.de ], [ %i.dy, %bb.dd ] ; 2 uses
   %.11 = phi i32 [ -1, %bb.al ], [ -1, %bb.an ], [ -1, %bb.ap ], [ -1, %bb.ar ], [ %.10, %bb.dc ], [ -1, %bb.de ], [ %.10, %bb.dd ] ; 2 uses
@@ -650,7 +648,7 @@ bb.de:                                            ; preds = %bb.dd
 bb.df:                                            ; preds = %.thread183
   %i.mb = getelementptr inbounds nuw i8, ptr %i.dn, i64 48
   %i.mc = load i64, ptr %i.mb, align 8, !tbaa !53
-  %i.md = select i1 %14, i32 0, i32 2
+  %i.md = select i1 %i.do, i32 0, i32 2
   %i.me = call i32 @H5AC_unprotect(ptr noundef %0, ptr noundef nonnull @H5AC_SOHM_LIST, i64 noundef %i.mc, ptr noundef nonnull %i.ma, i32 noundef %i.md) #11
   %i.mf = icmp slt i32 %i.me, 0
   br i1 %i.mf, label %bb.dg, label %bb.dh

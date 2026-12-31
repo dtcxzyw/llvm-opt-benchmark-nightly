@@ -205,8 +205,8 @@ bb.n:                                             ; preds = %.thread310, %.threa
   %i.eq = phi i32 [ %i.ec, %.thread333 ], [ 1, %.thread310 ] ; 2 uses
   %i.er = phi i1 [ false, %.thread333 ], [ true, %.thread310 ]
   %i.es = phi i32 [ %i.br, %.thread333 ], [ 1, %.thread310 ] ; 3 uses
-  %i.et = phi i32 [ %i.ca, %.thread333 ], [ 1, %.thread310 ] ; 9 uses
-  %i.eu = phi i32 [ %i.cd, %.thread333 ], [ %i.ax, %.thread310 ] ; 9 uses
+  %i.et = phi i32 [ %i.ca, %.thread333 ], [ 1, %.thread310 ] ; 7 uses
+  %i.eu = phi i32 [ %i.cd, %.thread333 ], [ %i.ax, %.thread310 ] ; 6 uses
   %i.ev = phi i32 [ %i.cf, %.thread333 ], [ %i.ax, %.thread310 ] ; 2 uses
   %i.ew = phi i32 [ %i.cr, %.thread333 ], [ 0, %.thread310 ] ; 2 uses
   %i.ex = phi i32 [ %i.cv, %.thread333 ], [ %i.be, %.thread310 ] ; 6 uses
@@ -464,8 +464,6 @@ bb.at:                                            ; preds = %bb.am, %bb.al, %bb.
 
 .thread335:                                       ; preds = %bb.ap, %bb.an, %bb.aq, %bb.ar, %bb.aj, %bb.ah, %bb.ak, %bb.af, %bb.at
   %.0138339 = phi i32 [ 0, %bb.af ], [ 3, %bb.at ], [ 3, %bb.ak ], [ 3, %bb.ah ], [ 3, %bb.aj ], [ 3, %bb.ap ], [ 3, %bb.ar ], [ 3, %bb.aq ], [ 3, %bb.an ] ; 4 uses
-  %31 = phi i32 [ %i.et, %bb.af ], [ %i.et, %bb.at ], [ 1, %bb.ak ], [ %i.et, %bb.ah ], [ 1, %bb.aj ], [ 3, %bb.ap ], [ 3, %bb.ar ], [ 3, %bb.aq ], [ %i.et, %bb.an ] ; 2 uses
-  %32 = phi i32 [ %i.eu, %bb.af ], [ %i.eu, %bb.at ], [ 3, %bb.ak ], [ %i.eu, %bb.ah ], [ 3, %bb.aj ], [ 3, %bb.ap ], [ 3, %bb.ar ], [ 3, %bb.aq ], [ %i.eu, %bb.an ]
   %i.hm = icmp eq i32 %11, 1
   %or.cond29 = and i1 %i.hm, %13
   br i1 %or.cond29, label %bb.au, label %.thread349
@@ -492,16 +490,16 @@ bb.ax:                                            ; preds = %bb.aw
   %i.hw = getelementptr inbounds nuw i8, ptr %i.v, i64 218
   %i.hx = load i8, ptr %i.hw, align 2, !tbaa !72, !range !68, !noundef !69
   %i.hy = trunc nuw i8 %i.hx to i1
-  %i.hz = icmp eq i32 %31, 3
+  %i.hz = icmp eq i32 %i.et, 3
   %or.cond31 = select i1 %i.hy, i1 %i.hz, i1 false
   br i1 %or.cond31, label %bb.az, label %.thread349
 
 bb.ay:                                            ; preds = %bb.aw, %bb.av, %bb.au
-  %.old30 = icmp eq i32 %31, 3
+  %.old30 = icmp eq i32 %i.et, 3
   br i1 %.old30, label %bb.az, label %.thread349
 
 bb.az:                                            ; preds = %bb.ax, %bb.ay
-  %i.ia = icmp eq i32 %32, 3
+  %i.ia = icmp eq i32 %i.eu, 3
   %i.ib = icmp eq i32 %i.ez, 1
   %or.cond34 = select i1 %i.ia, i1 %i.ib, i1 false
   %i.ic = icmp eq i32 %i.fd, 1

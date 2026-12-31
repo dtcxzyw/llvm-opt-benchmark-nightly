@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %.thread82.us
   br i1 %i.be, label %.thread84, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  switch i16 %.045.ph.us.us, label %.unreachabledefault [
+  switch i16 %.045.ph.us.us, label %bb.k [
     i16 0, label %bb.j
     i16 45, label %bb.i
     i16 47, label %.invoke168
@@ -221,7 +221,7 @@ bb.j:                                             ; preds = %bb.h
   %i.bg = invoke noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeStringaSERKS0_(ptr noundef nonnull align 8 dereferenceable(64) %i.bf, ptr noundef nonnull align 8 dereferenceable(64) %10)
           to label %bb.k unwind label %.split116.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-bb.k:                                             ; preds = %.invoke168
+bb.k:                                             ; preds = %.invoke168, %bb.h
   %i.bh = add nuw nsw i32 %.043.ph.ph.us, 1
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %10) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #8
@@ -417,7 +417,7 @@ bb.ab:                                            ; preds = %.thread82
   br label %.split113
 
 bb.ac:                                            ; preds = %bb.ab
-  switch i16 %.045.ph, label %.unreachabledefault [
+  switch i16 %.045.ph, label %bb.af [
     i16 0, label %.invoke169
     i16 45, label %bb.ad
     i16 47, label %bb.ae
@@ -434,10 +434,7 @@ bb.ad:                                            ; preds = %bb.ac
 bb.ae:                                            ; preds = %bb.ac
   br label %.invoke169
 
-.unreachabledefault:                              ; preds = %bb.ac, %bb.h
-  unreachable
-
-bb.af:                                            ; preds = %.invoke169
+bb.af:                                            ; preds = %.invoke169, %bb.ac
   %i.dx = add nuw nsw i32 %.043.ph.ph, 1
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %10) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #8

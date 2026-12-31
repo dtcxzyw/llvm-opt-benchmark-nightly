@@ -204,8 +204,8 @@ igb_receive_assign.exit:                          ; preds = %bb.fo, %.critedge, 
   %i.atj = getelementptr inbounds nuw i8, ptr %6, i64 88 ; 2 uses
   %i.atk = getelementptr inbounds nuw i8, ptr %6, i64 89 ; 2 uses
   %i.atl = getelementptr inbounds nuw i8, ptr %6, i64 64
-  %i.atm = getelementptr inbounds nuw i8, ptr %6, i64 66 ; 11 uses
-  %i.atn = getelementptr inbounds nuw i8, ptr %6, i64 72 ; 6 uses
+  %i.atm = getelementptr inbounds nuw i8, ptr %6, i64 66 ; 7 uses
+  %i.atn = getelementptr inbounds nuw i8, ptr %6, i64 72 ; 4 uses
   %i.ato = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 5 uses
   %i.atp = getelementptr inbounds nuw i8, ptr %6, i64 80 ; 2 uses
   %i.atq = getelementptr inbounds nuw i8, ptr %6, i64 32
@@ -608,13 +608,8 @@ igb_write_header_to_rx_buffers.exit:              ; preds = %bb.is, %bb.in, %bb.
   br i1 %.not128, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %igb_write_header_to_rx_buffers.exit, %bb.jd
-  %11 = phi i8 [ %19, %bb.jd ], [ 1, %igb_write_header_to_rx_buffers.exit ]
-  %.pre4245 = phi i8 [ %.pre4247, %bb.jd ], [ 1, %igb_write_header_to_rx_buffers.exit ]
-  %.pre150241 = phi i8 [ %.pre150243, %bb.jd ], [ 1, %igb_write_header_to_rx_buffers.exit ]
   %i.bbw = phi ptr [ %i.bdq, %bb.jd ], [ %i.bbu, %igb_write_header_to_rx_buffers.exit ]
   %i.bbx = phi ptr [ %i.bdr, %bb.jd ], [ %i.bbu, %igb_write_header_to_rx_buffers.exit ] ; 4 uses
-  %12 = phi i8 [ %20, %bb.jd ], [ 1, %igb_write_header_to_rx_buffers.exit ] ; 2 uses
-  %.pre4.i16 = phi i8 [ %.pre4.i17, %bb.jd ], [ 1, %igb_write_header_to_rx_buffers.exit ] ; 2 uses
   %.pre.i = phi i8 [ %.pre.i14, %bb.jd ], [ 1, %igb_write_header_to_rx_buffers.exit ] ; 2 uses
   %.4131 = phi i64 [ %i.bdl, %bb.jd ], [ %.3, %igb_write_header_to_rx_buffers.exit ] ; 2 uses
   %i.bby = phi i64 [ %i.bds, %bb.jd ], [ %i.bbt, %igb_write_header_to_rx_buffers.exit ] ; 4 uses
@@ -631,8 +626,6 @@ igb_write_header_to_rx_buffers.exit:              ; preds = %bb.is, %bb.in, %bb.
   br label %bb.iu
 
 bb.iu:                                            ; preds = %bb.jb, %.lr.ph.i
-  %13 = phi i8 [ %12, %.lr.ph.i ], [ %i.bdk, %bb.jb ]
-  %.pre4.i = phi i8 [ %.pre4.i16, %.lr.ph.i ], [ %i.bdk, %bb.jb ]
   %i.bcf = phi i8 [ %.pre.i, %.lr.ph.i ], [ %i.bdk, %bb.jb ] ; 3 uses
   %.03.i = phi ptr [ %i.bce, %.lr.ph.i ], [ %i.bdb, %bb.jb ] ; 3 uses
   %.0362.i = phi i64 [ %i.bcc, %.lr.ph.i ], [ %i.bdc, %bb.jb ] ; 2 uses
@@ -645,15 +638,15 @@ bb.iv:                                            ; preds = %bb.iu
 
 bb.iw:                                            ; preds = %bb.iu
   %i.bch = zext nneg i8 %i.bcf to i64             ; 2 uses
-  %i.bci = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %i.bch
-  %i.bcj = load i16, ptr %i.bci, align 2          ; 4 uses
+  %i.bci = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %i.bch ; 2 uses
+  %i.bcj = load i16, ptr %i.bci, align 2          ; 3 uses
   %i.bck = zext i16 %i.bcj to i32                 ; 2 uses
   %i.bcl = sub i32 %.pre128, %i.bck
   %i.bcm = zext i32 %i.bcl to i64
   %i.bcn = call i64 @llvm.umin.i64(i64 %.0362.i, i64 %i.bcm) ; 5 uses
   %i.bco = trunc nuw i64 %i.bcn to i32
   %i.bcp = getelementptr inbounds nuw [8 x i8], ptr %i.atn, i64 %i.bch
-  %i.bcq = load i64, ptr %i.bcp, align 8          ; 4 uses
+  %i.bcq = load i64, ptr %i.bcp, align 8          ; 2 uses
   %i.bcr = load i32, ptr @trace_events_enabled_count, align 4
   %.not37.i = icmp eq i32 %i.bcr, 0
   br i1 %.not37.i, label %trace_igb_rx_desc_buff_write.exit.i, label %bb.ix, !prof !8
@@ -672,27 +665,17 @@ bb.iy:                                            ; preds = %bb.ix
 bb.iz:                                            ; preds = %bb.iy
   %i.bcv = zext nneg i8 %i.bcf to i32
   call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.24, i32 noundef %i.bcv, i64 noundef %i.bcq, i32 noundef %i.bck, ptr noundef %.03.i, i32 noundef %i.bco) #12
-  %.pre5.i = zext i8 %.pre4.i to i64              ; 2 uses
-  %.phi.trans.insert.i = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %.pre5.i
-  %.pre6.i = load i16, ptr %.phi.trans.insert.i, align 2
-  %.phi.trans.insert7.i = getelementptr inbounds nuw [8 x i8], ptr %i.atn, i64 %.pre5.i
-  %.pre8.i = load i64, ptr %.phi.trans.insert7.i, align 8
   br label %trace_igb_rx_desc_buff_write.exit.i
 
 trace_igb_rx_desc_buff_write.exit.i:              ; preds = %bb.iz, %bb.iy, %bb.ix, %bb.iw
-  %14 = phi i64 [ %i.bcq, %bb.iw ], [ %i.bcq, %bb.ix ], [ %.pre8.i, %bb.iz ], [ %i.bcq, %bb.iy ]
-  %15 = phi i16 [ %i.bcj, %bb.iw ], [ %i.bcj, %bb.ix ], [ %.pre6.i, %bb.iz ], [ %i.bcj, %bb.iy ]
-  %i.bcw = zext i16 %15 to i64
-  %i.bcx = add i64 %14, %i.bcw
+  %i.bcw = zext i16 %i.bcj to i64
+  %i.bcx = add i64 %i.bcq, %i.bcw
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !13
   fence seq_cst
   %i.bcy = call i32 @address_space_rw(ptr noundef nonnull %i.ayc, i64 noundef %i.bcx, i64 4294967296, ptr noundef %.03.i, i64 noundef range(i64 0, 4294967296) %i.bcn, i1 noundef zeroext true) #12 ; 0 uses
-  %16 = zext i8 %13 to i64
-  %17 = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %16 ; 2 uses
-  %18 = load i16, ptr %17, align 2
   %i.bcz = trunc i64 %i.bcn to i16
-  %i.bda = add i16 %18, %i.bcz
-  store i16 %i.bda, ptr %17, align 2
+  %i.bda = add i16 %i.bcj, %i.bcz
+  store i16 %i.bda, ptr %i.bci, align 2
   %i.bdb = getelementptr inbounds nuw i8, ptr %.03.i, i64 %i.bcn
   %i.bdc = sub i64 %.0362.i, %i.bcn               ; 2 uses
   %i.bdd = load i8, ptr %i.ats, align 2           ; 3 uses
@@ -709,17 +692,12 @@ bb.ja:                                            ; preds = %trace_igb_rx_desc_b
   br label %bb.jb
 
 bb.jb:                                            ; preds = %bb.ja, %trace_igb_rx_desc_buff_write.exit.i
-  %i.bdk = phi i8 [ %i.bdj, %bb.ja ], [ %i.bdd, %trace_igb_rx_desc_buff_write.exit.i ] ; 9 uses
+  %i.bdk = phi i8 [ %i.bdj, %bb.ja ], [ %i.bdd, %trace_igb_rx_desc_buff_write.exit.i ] ; 2 uses
   %.not.i71 = icmp eq i64 %i.bdc, 0
   br i1 %.not.i71, label %igb_write_payload_frag_to_rx_buffers.exit, label %bb.iu, !llvm.loop !17
 
 igb_write_payload_frag_to_rx_buffers.exit:        ; preds = %bb.jb, %.lr.ph
-  %19 = phi i8 [ %11, %.lr.ph ], [ %i.bdk, %bb.jb ] ; 2 uses
-  %.pre4247 = phi i8 [ %.pre4245, %.lr.ph ], [ %i.bdk, %bb.jb ] ; 2 uses
-  %.pre150243 = phi i8 [ %.pre150241, %.lr.ph ], [ %i.bdk, %bb.jb ] ; 2 uses
-  %20 = phi i8 [ %12, %.lr.ph ], [ %i.bdk, %bb.jb ]
-  %.pre4.i17 = phi i8 [ %.pre4.i16, %.lr.ph ], [ %i.bdk, %bb.jb ]
-  %.pre.i14 = phi i8 [ %.pre.i, %.lr.ph ], [ %i.bdk, %bb.jb ]
+  %.pre.i14 = phi i8 [ %.pre.i, %.lr.ph ], [ %i.bdk, %bb.jb ] ; 2 uses
   %i.bdl = sub nuw i64 %.4131, %i.bcc             ; 2 uses
   %i.bdm = add i64 %i.bcc, %i.bby                 ; 3 uses
   store i64 %i.bdm, ptr %i.att, align 8
@@ -741,9 +719,7 @@ bb.jd:                                            ; preds = %bb.jc, %igb_write_p
   br i1 %.not31, label %._crit_edge, label %.lr.ph, !llvm.loop !18
 
 ._crit_edge:                                      ; preds = %bb.jd, %igb_write_header_to_rx_buffers.exit
-  %21 = phi i8 [ 1, %igb_write_header_to_rx_buffers.exit ], [ %19, %bb.jd ]
-  %.pre4246 = phi i8 [ 1, %igb_write_header_to_rx_buffers.exit ], [ %.pre4247, %bb.jd ]
-  %.pre150 = phi i8 [ 1, %igb_write_header_to_rx_buffers.exit ], [ %.pre150243, %bb.jd ]
+  %.pre150 = phi i8 [ 1, %igb_write_header_to_rx_buffers.exit ], [ %.pre.i14, %bb.jd ]
   %i.bdt = phi i64 [ %i.bbt, %igb_write_header_to_rx_buffers.exit ], [ %i.bds, %bb.jd ] ; 3 uses
   %i.bdu = phi ptr [ %i.bbu, %igb_write_header_to_rx_buffers.exit ], [ %i.bdq, %bb.jd ] ; 3 uses
   %i.bdv = add i64 %i.bbv, %.pre19220
@@ -757,8 +733,6 @@ bb.je:                                            ; preds = %._crit_edge
   br i1 %.not1149.not, label %.lr.ph151, label %igb_write_to_rx_buffers.exit
 
 .lr.ph151:                                        ; preds = %bb.je, %bb.jl
-  %22 = phi i8 [ %i.bfc, %bb.jl ], [ %21, %bb.je ]
-  %.pre4 = phi i8 [ %i.bfc, %bb.jl ], [ %.pre4246, %bb.je ]
   %i.bdx = phi i8 [ %i.bfc, %bb.jl ], [ %.pre150, %bb.je ] ; 3 uses
   %.03 = phi ptr [ %i.bet, %bb.jl ], [ @igb_write_payload_to_rx_buffers.fcs_pad, %bb.je ] ; 3 uses
   %.0362 = phi i64 [ %i.beu, %bb.jl ], [ 4, %bb.je ] ; 2 uses
@@ -771,15 +745,15 @@ bb.jf:                                            ; preds = %.lr.ph151
 
 bb.jg:                                            ; preds = %.lr.ph151
   %i.bdz = zext nneg i8 %i.bdx to i64             ; 2 uses
-  %i.bea = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %i.bdz
-  %i.beb = load i16, ptr %i.bea, align 2          ; 4 uses
+  %i.bea = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %i.bdz ; 2 uses
+  %i.beb = load i16, ptr %i.bea, align 2          ; 3 uses
   %i.bec = zext i16 %i.beb to i32                 ; 2 uses
   %i.bed = sub i32 %.pre128, %i.bec
   %i.bee = zext i32 %i.bed to i64
   %i.bef = call i64 @llvm.umin.i64(i64 %.0362, i64 %i.bee) ; 5 uses
   %i.beg = trunc nuw i64 %i.bef to i32
   %i.beh = getelementptr inbounds nuw [8 x i8], ptr %i.atn, i64 %i.bdz
-  %i.bei = load i64, ptr %i.beh, align 8          ; 4 uses
+  %i.bei = load i64, ptr %i.beh, align 8          ; 2 uses
   %i.bej = load i32, ptr @trace_events_enabled_count, align 4
   %.not37 = icmp eq i32 %i.bej, 0
   br i1 %.not37, label %trace_igb_rx_desc_buff_write.exit, label %bb.jh, !prof !8
@@ -798,27 +772,17 @@ bb.ji:                                            ; preds = %bb.jh
 bb.jj:                                            ; preds = %bb.ji
   %i.ben = zext nneg i8 %i.bdx to i32
   call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.24, i32 noundef %i.ben, i64 noundef %i.bei, i32 noundef %i.bec, ptr noundef %.03, i32 noundef %i.beg) #12
-  %.pre5 = zext i8 %.pre4 to i64                  ; 2 uses
-  %.phi.trans.insert154 = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %.pre5
-  %.pre6 = load i16, ptr %.phi.trans.insert154, align 2
-  %.phi.trans.insert7 = getelementptr inbounds nuw [8 x i8], ptr %i.atn, i64 %.pre5
-  %.pre8 = load i64, ptr %.phi.trans.insert7, align 8
   br label %trace_igb_rx_desc_buff_write.exit
 
 trace_igb_rx_desc_buff_write.exit:                ; preds = %bb.jg, %bb.jh, %bb.jj, %bb.ji
-  %23 = phi i64 [ %i.bei, %bb.jg ], [ %i.bei, %bb.jh ], [ %.pre8, %bb.jj ], [ %i.bei, %bb.ji ]
-  %24 = phi i16 [ %i.beb, %bb.jg ], [ %i.beb, %bb.jh ], [ %.pre6, %bb.jj ], [ %i.beb, %bb.ji ]
-  %i.beo = zext i16 %24 to i64
-  %i.bep = add i64 %23, %i.beo
+  %i.beo = zext i16 %i.beb to i64
+  %i.bep = add i64 %i.bei, %i.beo
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !13
   fence seq_cst
   %i.beq = call i32 @address_space_rw(ptr noundef nonnull %i.ayc, i64 noundef %i.bep, i64 4294967296, ptr noundef %.03, i64 noundef range(i64 0, 4294967296) %i.bef, i1 noundef zeroext true) #12 ; 0 uses
-  %25 = zext i8 %22 to i64
-  %26 = getelementptr inbounds nuw [2 x i8], ptr %i.atm, i64 %25 ; 2 uses
-  %27 = load i16, ptr %26, align 2
   %i.ber = trunc i64 %i.bef to i16
-  %i.bes = add i16 %27, %i.ber
-  store i16 %i.bes, ptr %26, align 2
+  %i.bes = add i16 %i.beb, %i.ber
+  store i16 %i.bes, ptr %i.bea, align 2
   %i.bet = getelementptr inbounds nuw i8, ptr %.03, i64 %i.bef
   %i.beu = sub i64 %.0362, %i.bef                 ; 2 uses
   %i.bev = load i8, ptr %i.ats, align 2           ; 3 uses
@@ -835,7 +799,7 @@ bb.jk:                                            ; preds = %trace_igb_rx_desc_b
   br label %bb.jl
 
 bb.jl:                                            ; preds = %bb.jk, %trace_igb_rx_desc_buff_write.exit
-  %i.bfc = phi i8 [ %i.bfb, %bb.jk ], [ %i.bev, %trace_igb_rx_desc_buff_write.exit ] ; 3 uses
+  %i.bfc = phi i8 [ %i.bfb, %bb.jk ], [ %i.bev, %trace_igb_rx_desc_buff_write.exit ]
   %.not155 = icmp eq i64 %i.beu, 0
   br i1 %.not155, label %igb_write_to_rx_buffers.exit, label %.lr.ph151, !llvm.loop !17
 

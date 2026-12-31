@@ -202,7 +202,6 @@ bb.at:                                            ; preds = %.loopexit292, %bb.a
   br i1 %exitcond362.not, label %._crit_edge320, label %.lr.ph319, !llvm.loop !26
 
 ._crit_edge320:                                   ; preds = %bb.at, %bb.am
-  %13 = phi i1 [ false, %bb.am ], [ %i.dn, %bb.at ]
   %i.hs = load i32, ptr getelementptr inbounds nuw (i8, ptr @bb_state, i64 96), align 8
   %.not336 = icmp eq i32 %i.hs, 0
   br i1 %.not336, label %._crit_edge325, label %.lr.ph324.preheader
@@ -265,7 +264,7 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay
   store ptr null, ptr %i.al, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ae)
   store ptr %i.dm, ptr %i.ae, align 8
-  br i1 %13, label %.lr.ph176, label %_bb_free_pools.exit
+  br i1 %i.dn, label %.lr.ph176, label %_bb_free_pools.exit
 
 .lr.ph176:                                        ; preds = %bb.ba
   %wide.trip.count = and i64 %i.dj, 2147483647
@@ -668,7 +667,7 @@ bb.h:                                             ; preds = %bb.g, %bb.e
   br i1 %.not5269, label %.sink.split, label %.lr.ph75
 
 .lr.ph75:                                         ; preds = %bb.h, %.thread
-  %.03773 = phi i1 [ %.2163, %.thread ], [ false, %bb.h ] ; 6 uses
+  %.03773 = phi i1 [ %.2163, %.thread ], [ false, %bb.h ] ; 5 uses
   %.03972 = phi i1 [ %.241, %.thread ], [ false, %bb.h ]
   %.04271 = phi i32 [ %.143, %.thread ], [ 0, %bb.h ] ; 4 uses
   %.04570 = phi ptr [ %i.be, %.thread ], [ %i.s, %bb.h ] ; 7 uses
@@ -734,7 +733,6 @@ bb.q:                                             ; preds = %bb.p
   br label %.critedge162
 
 .critedge162:                                     ; preds = %bb.o, %bb.n, %bb.p, %bb.q
-  %.03774 = phi i1 [ %.03773, %bb.q ], [ %.03773, %bb.p ], [ false, %bb.n ], [ true, %bb.o ]
   %.247 = phi ptr [ %.04570, %bb.q ], [ %.04570, %bb.p ], [ %i.ac, %bb.n ], [ %.14666.us, %bb.o ] ; 5 uses
   %i.am = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.247) #17 ; 2 uses
   %i.an = shl i64 %i.am, 32                       ; 2 uses
@@ -763,7 +761,7 @@ bb.r:                                             ; preds = %.critedge162
   br label %bb.s
 
 bb.s:                                             ; preds = %.critedge162, %bb.r
-  %.138 = phi i1 [ %i.bb, %bb.r ], [ %.03774, %.critedge162 ]
+  %.138 = phi i1 [ %i.bb, %bb.r ], [ %.03773, %.critedge162 ]
   call void @_xstrcat(ptr noundef nonnull %i.m, ptr noundef nonnull %.247) #14
   br label %.thread
 

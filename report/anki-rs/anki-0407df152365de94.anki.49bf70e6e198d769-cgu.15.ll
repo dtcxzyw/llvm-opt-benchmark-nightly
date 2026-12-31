@@ -205,7 +205,7 @@ bb.a:
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %"_ZN58_$LT$alloc..string..String$u20$as$u20$core..fmt..Write$GT$10write_char17h5a9d960cd3ba5c32E.exit.i", %.lr.ph.lr.ph.i
-  %.sroa.01.0.ph94.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %i.bm, %"_ZN58_$LT$alloc..string..String$u20$as$u20$core..fmt..Write$GT$10write_char17h5a9d960cd3ba5c32E.exit.i" ] ; 12 uses
+  %.sroa.01.0.ph94.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %i.bm, %"_ZN58_$LT$alloc..string..String$u20$as$u20$core..fmt..Write$GT$10write_char17h5a9d960cd3ba5c32E.exit.i" ] ; 11 uses
   br label %bb.b
 
 .outer._crit_edge.i:                              ; preds = %bb.f
@@ -213,7 +213,7 @@ bb.a:
   br i1 %i.c, label %_ZN13fluent_syntax7unicode8unescape17hcb73cf0008a35ae3E.exit.thread.sink.split, label %bb.c
 
 bb.b:                                             ; preds = %bb.f, %.lr.ph.i
-  %.sroa.01.089.i = phi i64 [ %.sroa.01.0.ph94.i, %.lr.ph.i ], [ %i.l, %bb.f ] ; 6 uses
+  %.sroa.01.089.i = phi i64 [ %.sroa.01.0.ph94.i, %.lr.ph.i ], [ %i.l, %bb.f ] ; 7 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.01.089.i
   %i.e = load i8, ptr %i.d, align 1, !alias.scope !783, !noundef !41
   %i.f = icmp eq i8 %i.e, 92
@@ -256,8 +256,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.q, label %bb.j, label %split.i
 
 bb.i:                                             ; preds = %bb.j, %bb.e
-  %.sroa.01.089.i12 = phi i64 [ %.sroa.01.089.i, %bb.j ], [ %.sroa.01.0.ph94.i, %bb.e ] ; 2 uses
-  %i.r = add nuw i64 %.sroa.01.089.i12, 1         ; 5 uses
+  %i.r = add nuw i64 %.sroa.01.089.i, 1           ; 5 uses
   %i.s = icmp ult i64 %i.r, %2
   br i1 %i.s, label %bb.k, label %.thread77.i
 
@@ -389,7 +388,7 @@ bb.v:                                             ; preds = %bb.t
   br i1 %i.bn, label %.lr.ph.i, label %_ZN13fluent_syntax7unicode8unescape17hcb73cf0008a35ae3E.exit.thread
 
 bb.w:                                             ; preds = %bb.k, %bb.k
-  %i.bo = add nuw i64 %.sroa.01.089.i12, 2        ; 5 uses
+  %i.bo = add nuw i64 %.sroa.01.089.i, 2          ; 5 uses
   %i.bp = icmp eq i8 %i.v, 117
   %..i = select i1 %i.bp, i64 4, i64 6            ; 3 uses
   %i.bq = add i64 %..i, %i.r                      ; 3 uses

@@ -205,7 +205,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.au, %bb.
   %i.gl = add i64 %.5.i, %i.gj
   %i.gm = sub i64 %i.gl, %i.gk
   %i.gn = add nsw i64 %i.gm, %.0.i.lcssa
-  br label %.thread422
+  br label %bb.be
 
 _ZN17duckdb_fast_float19parse_number_stringEPKcS1_cNS_12chars_formatEb.exit.thread: ; preds = %bb.j, %bb.k, %bb.g, %.split, %bb.w, %bb.t, %.split133, %bb.ai, %bb.ah, %bb.aq, %bb.ap, %bb.ao, %bb.av, %bb.aw, %bb.d, %bb.aj, %bb.ak, %bb.x, %bb.c
   %i.go = tail call { ptr, i32 } @_ZN17duckdb_fast_float6detail12parse_infnanIdEENS_17from_chars_resultEPKcS4_RT_(ptr noundef nonnull %0, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(8) %2) #46 ; 2 uses
@@ -218,7 +218,7 @@ bb.ay:                                            ; preds = %bb.al, %.critedge.i
   %or.cond218.a = icmp ult i64 %i.gr, -45
   %i.gs = icmp ugt i64 %.4204.i, 9007199254740992
   %or.cond220 = select i1 %or.cond218.a, i1 true, i1 %i.gs
-  br i1 %or.cond220, label %.thread422, label %bb.az
+  br i1 %or.cond220, label %bb.be, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
   %i.gt = uitofp nneg i64 %.4204.i to double      ; 2 uses
@@ -248,29 +248,24 @@ bb.bd:                                            ; preds = %bb.bc
   store double %i.hc, ptr %2, align 8, !tbaa !1065
   br label %bb.bo
 
-.thread422:                                       ; preds = %._crit_edge325, %bb.ay
-  %.sroa.093.0.ph431 = phi i64 [ %.4187.i, %bb.ay ], [ %i.gn, %._crit_edge325 ] ; 2 uses
-  %.sroa.7.0.ph430 = phi i64 [ %.4204.i, %bb.ay ], [ %.6206.i.lcssa, %._crit_edge325 ] ; 2 uses
-  %.sroa.26.2.ph429 = phi i1 [ false, %bb.ay ], [ true, %._crit_edge325 ] ; 2 uses
+bb.be:                                            ; preds = %._crit_edge325, %.thread422.thread, %bb.ay
+  %.sroa.093.0.ph431 = phi i64 [ %.4187.i, %bb.ay ], [ %i.gn, %._crit_edge325 ], [ %i.fo, %.thread422.thread ] ; 9 uses
+  %.sroa.7.0.ph430 = phi i64 [ %.4204.i, %bb.ay ], [ %.6206.i.lcssa, %._crit_edge325 ], [ %i.ez, %.thread422.thread ] ; 4 uses
+  %.sroa.26.2.ph429 = phi i1 [ false, %bb.ay ], [ true, %._crit_edge325 ], [ true, %.thread422.thread ] ; 2 uses
   %6 = icmp eq i64 %.sroa.7.0.ph430, 0
-  br i1 %6, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66, label %bb.be
-
-bb.be:                                            ; preds = %.thread422.thread, %.thread422
-  %.sroa.26.2.ph429451 = phi i1 [ true, %.thread422.thread ], [ %.sroa.26.2.ph429, %.thread422 ] ; 6 uses
-  %.sroa.7.0.ph430450 = phi i64 [ %i.ez, %.thread422.thread ], [ %.sroa.7.0.ph430, %.thread422 ] ; 8 uses
-  %.sroa.093.0.ph431447 = phi i64 [ %i.fo, %.thread422.thread ], [ %.sroa.093.0.ph431, %.thread422 ] ; 11 uses
-  %i.hd = icmp slt i64 %.sroa.093.0.ph431447, -342
-  br i1 %i.hd, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66, label %bb.bf
+  %i.hd = icmp slt i64 %.sroa.093.0.ph431, -342   ; 2 uses
+  %or.cond219 = or i1 %6, %i.hd
+  br i1 %or.cond219, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
-  %i.he = icmp sgt i64 %.sroa.093.0.ph431447, 308
+  %i.he = icmp sgt i64 %.sroa.093.0.ph431, 308
   br i1 %i.he, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66, label %.noexc
 
 .noexc:                                           ; preds = %bb.bf
-  %i.hf = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.sroa.7.0.ph430450, i1 true) ; 2 uses
+  %i.hf = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.sroa.7.0.ph430, i1 true) ; 2 uses
   %i.hg = trunc nuw nsw i64 %i.hf to i32
-  %i.hh = shl i64 %.sroa.7.0.ph430450, %i.hf      ; 2 uses
-  %i.hi = trunc nsw i64 %.sroa.093.0.ph431447 to i32 ; 2 uses
+  %i.hh = shl i64 %.sroa.7.0.ph430, %i.hf         ; 2 uses
+  %i.hi = trunc nsw i64 %.sroa.093.0.ph431 to i32 ; 2 uses
   %i.hj = shl nsw i32 %i.hi, 1
   %i.hk = sext i32 %i.hj to i64
   %i.hl = getelementptr [8 x i8], ptr @_ZN17duckdb_fast_float15powers_templateIvE17power_of_five_128E, i64 %i.hk ; 2 uses
@@ -300,7 +295,7 @@ _ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exi
   %.pn240 = phi i64 [ %i.hz, %.noexc73 ], [ %i.hr, %.noexc ] ; 2 uses
   %spec.select.i72.pn = phi i64 [ %spec.select.i72, %.noexc73 ], [ %i.ht, %.noexc ] ; 3 uses
   %i.ic = icmp ne i64 %.pn240, -1
-  %i.id = add nsw i64 %.sroa.093.0.ph431447, 27
+  %i.id = add nsw i64 %.sroa.093.0.ph431, 27
   %i.ie = icmp ult i64 %i.id, 83
   %or.cond.i54 = or i1 %i.ie, %i.ic
   br i1 %or.cond.i54, label %.critedge.i60, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread
@@ -328,14 +323,14 @@ bb.bg:                                            ; preds = %.critedge.i60
   %i.ir = lshr i64 %i.ii, %i.iq                   ; 2 uses
   %i.is = and i64 %i.ir, 1
   %i.it = add nuw nsw i64 %i.is, %i.ir            ; 2 uses
-  %i.iu = lshr i64 %i.it, 1                       ; 2 uses
+  %i.iu = lshr i64 %i.it, 1
   %i.iv = icmp samesign ugt i64 %i.it, 9007199254740991
-  %i.iw = zext i1 %i.iv to i32                    ; 2 uses
-  br i1 %.sroa.26.2.ph429451, label %bb.bh, label %bb.bn
+  %i.iw = zext i1 %i.iv to i32
+  br label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66
 
 .split454:                                        ; preds = %.critedge.i60
   %i.ix = icmp ult i64 %.pn240, 2
-  %i.iy = add nsw i64 %.sroa.093.0.ph431447, 4
+  %i.iy = add nsw i64 %.sroa.093.0.ph431, 4
   %i.iz = icmp ult i64 %i.iy, 28
   %or.cond222.not242 = and i1 %i.iz, %i.ix
   %i.ja = and i64 %i.ii, 3
@@ -355,40 +350,35 @@ bb.bg:                                            ; preds = %.critedge.i60
   %i.jj = and i64 %i.jh, 9218868437227405311
   %.not28.i62 = icmp samesign ugt i32 %.sroa.19117.0, 2046 ; 2 uses
   %.not = select i1 %.not28.i62, i1 true, i1 %.not27.i61
-  %spec.select235.a = select i1 %.not, i64 0, i64 %i.jj ; 2 uses
-  %spec.select236.a = select i1 %.not28.i62, i32 2047, i32 %.sroa.19117.0 ; 2 uses
-  br i1 %.sroa.26.2.ph429451, label %bb.bh, label %bb.bn
+  %spec.select235.a = select i1 %.not, i64 0, i64 %i.jj
+  %spec.select236.a = select i1 %.not28.i62, i32 2047, i32 %.sroa.19117.0
+  br label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66
 
-_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66: ; preds = %bb.bg, %bb.bf, %.thread422, %bb.be
-  %.sroa.26.2.ph429452 = phi i1 [ %.sroa.26.2.ph429451, %bb.bf ], [ %.sroa.26.2.ph429, %.thread422 ], [ %.sroa.26.2.ph429451, %bb.be ], [ %.sroa.26.2.ph429451, %bb.bg ]
-  %.sroa.093.0.ph431449 = phi i64 [ %.sroa.093.0.ph431447, %bb.bf ], [ %.sroa.093.0.ph431, %.thread422 ], [ %.sroa.093.0.ph431447, %bb.be ], [ %.sroa.093.0.ph431447, %bb.bg ]
-  %.sroa.7.0160 = phi i64 [ %.sroa.7.0.ph430450, %bb.bf ], [ 0, %.thread422 ], [ %.sroa.7.0.ph430450, %bb.be ], [ %.sroa.7.0.ph430450, %bb.bg ]
-  %.sroa.19117.1 = phi i32 [ 2047, %bb.bf ], [ 0, %.thread422 ], [ 0, %bb.be ], [ 0, %bb.bg ] ; 2 uses
-  br i1 %.sroa.26.2.ph429452, label %bb.bh, label %bb.bn
+_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66: ; preds = %.split454, %bb.bg, %bb.bf, %bb.be, %.split453
+  %.sroa.0111.2 = phi i64 [ 0, %bb.bf ], [ 0, %bb.be ], [ 0, %bb.bg ], [ %i.iu, %.split453 ], [ %spec.select235.a, %.split454 ] ; 2 uses
+  %.sroa.19117.1 = phi i32 [ 2047, %bb.bf ], [ 0, %bb.be ], [ 0, %bb.bg ], [ %i.iw, %.split453 ], [ %spec.select236.a, %.split454 ] ; 2 uses
+  br i1 %.sroa.26.2.ph429, label %bb.bh, label %bb.bn
 
 _ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread: ; preds = %_ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exit
-  br i1 %.sroa.26.2.ph429451, label %bb.bh, label %.thread213
+  br i1 %.sroa.26.2.ph429, label %bb.bh, label %.thread213
 
-bb.bh:                                            ; preds = %.split454, %.split453, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66
-  %.sroa.093.0.ph431448 = phi i64 [ %.sroa.093.0.ph431447, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread ], [ %.sroa.093.0.ph431449, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ], [ %.sroa.093.0.ph431447, %.split453 ], [ %.sroa.093.0.ph431447, %.split454 ] ; 5 uses
-  %.sroa.19117.1438 = phi i32 [ -1, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread ], [ %.sroa.19117.1, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ], [ %i.iw, %.split453 ], [ %spec.select236.a, %.split454 ] ; 3 uses
-  %.sroa.0111.2437 = phi i64 [ 0, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread ], [ 0, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ], [ %i.iu, %.split453 ], [ %spec.select235.a, %.split454 ] ; 2 uses
-  %.sroa.7.0160435 = phi i64 [ %.sroa.7.0.ph430450, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread ], [ %.sroa.7.0160, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ], [ %.sroa.7.0.ph430450, %.split453 ], [ %.sroa.7.0.ph430450, %.split454 ]
-  %i.jk = add i64 %.sroa.7.0160435, 1             ; 3 uses
+bb.bh:                                            ; preds = %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66
+  %.sroa.19117.1436 = phi i32 [ -1, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread ], [ %.sroa.19117.1, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ] ; 3 uses
+  %.sroa.0111.2435 = phi i64 [ 0, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66.thread ], [ %.sroa.0111.2, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ] ; 2 uses
+  %i.jk = add i64 %.sroa.7.0.ph430, 1             ; 3 uses
   %i.jl = icmp eq i64 %i.jk, 0
-  %7 = icmp slt i64 %.sroa.093.0.ph431448, -342
-  %or.cond227 = or i1 %7, %i.jl
+  %or.cond227 = or i1 %i.jl, %i.hd
   br i1 %or.cond227, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.jm = icmp sgt i64 %.sroa.093.0.ph431448, 308
+  %i.jm = icmp sgt i64 %.sroa.093.0.ph431, 308
   br i1 %i.jm, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit, label %.noexc76
 
 .noexc76:                                         ; preds = %bb.bi
   %i.jn = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.jk, i1 true) ; 2 uses
   %i.jo = trunc nuw nsw i64 %i.jn to i32
   %i.jp = shl i64 %i.jk, %i.jn                    ; 2 uses
-  %i.jq = trunc nsw i64 %.sroa.093.0.ph431448 to i32 ; 2 uses
+  %i.jq = trunc nsw i64 %.sroa.093.0.ph431 to i32 ; 2 uses
   %i.jr = shl nsw i32 %i.jq, 1
   %i.js = sext i32 %i.jr to i64
   %i.jt = getelementptr [8 x i8], ptr @_ZN17duckdb_fast_float15powers_templateIvE17power_of_five_128E, i64 %i.js ; 2 uses
@@ -418,7 +408,7 @@ _ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exi
   %.pn244 = phi i64 [ %i.kh, %.noexc77 ], [ %i.jz, %.noexc76 ] ; 2 uses
   %spec.select.i75.pn = phi i64 [ %spec.select.i75, %.noexc77 ], [ %i.kb, %.noexc76 ] ; 3 uses
   %i.kk = icmp ne i64 %.pn244, -1
-  %i.kl = add nsw i64 %.sroa.093.0.ph431448, 27
+  %i.kl = add nsw i64 %.sroa.093.0.ph431, 27
   %i.km = icmp ult i64 %i.kl, 83
   %or.cond.i51 = or i1 %i.km, %i.kk
   br i1 %or.cond.i51, label %.critedge.i52, label %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit
@@ -430,9 +420,9 @@ _ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exi
   %i.kq = lshr i64 %spec.select.i75.pn, %i.kp     ; 5 uses
   %i.kr = mul nsw i32 %i.jq, 217706
   %i.ks = ashr i32 %i.kr, 16
-  %8 = add nsw i32 %i.ks, 1086
-  %9 = sub nsw i32 %8, %i.jo
-  %i.kt = add nsw i32 %9, %i.ko                   ; 3 uses
+  %reass.sub332 = sub nsw i32 %i.ks, %i.jo
+  %7 = add nsw i32 %reass.sub332, 1086
+  %i.kt = add nsw i32 %7, %i.ko                   ; 3 uses
   %i.ku = icmp slt i32 %i.kt, 1
   br i1 %i.ku, label %bb.bj, label %bb.bl
 
@@ -453,7 +443,7 @@ bb.bk:                                            ; preds = %bb.bj
 
 bb.bl:                                            ; preds = %.critedge.i52
   %i.le = icmp ult i64 %.pn244, 2
-  %i.lf = add nsw i64 %.sroa.093.0.ph431448, 4
+  %i.lf = add nsw i64 %.sroa.093.0.ph431, 4
   %i.lg = icmp ult i64 %i.lf, 28
   %or.cond229.not247 = and i1 %i.lg, %i.le
   %i.lh = and i64 %i.kq, 3
@@ -480,9 +470,9 @@ bb.bl:                                            ; preds = %.critedge.i52
 _ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit: ; preds = %bb.bl, %bb.bj, %_ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exit78, %bb.bi, %bb.bh, %bb.bk
   %.sroa.0103.2 = phi i64 [ 0, %bb.bi ], [ 0, %bb.bh ], [ 0, %_ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exit78 ], [ %i.lb, %bb.bk ], [ %spec.select237.a, %bb.bl ], [ 0, %bb.bj ]
   %.sroa.19.1 = phi i32 [ 2047, %bb.bi ], [ 0, %bb.bh ], [ -1, %_ZN17duckdb_fast_float29compute_product_approximationILi55EEENS_8value128Elm.exit78 ], [ %i.ld, %bb.bk ], [ %spec.select238, %bb.bl ], [ 0, %bb.bj ]
-  %.not87 = icmp ne i64 %.sroa.0111.2437, %.sroa.0103.2
-  %i.lr = icmp ne i32 %.sroa.19117.1438, %.sroa.19.1
-  %i.ls = icmp slt i32 %.sroa.19117.1438, 0
+  %.not87 = icmp ne i64 %.sroa.0111.2435, %.sroa.0103.2
+  %i.lr = icmp ne i32 %.sroa.19117.1436, %.sroa.19.1
+  %i.ls = icmp slt i32 %.sroa.19117.1436, 0
   %i.lt = or i1 %i.ls, %i.lr
   %or.cond234 = select i1 %.not87, i1 true, i1 %i.lt
   br i1 %or.cond234, label %.thread213, label %bb.bn
@@ -496,9 +486,9 @@ bb.bm:                                            ; preds = %.thread213
   %.fca.1.extract = extractvalue { i64, i32 } %i.lu, 1
   br label %bb.bn
 
-bb.bn:                                            ; preds = %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66, %.split453, %.split454, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit, %bb.bm
-  %.sroa.690.1 = phi i32 [ %.fca.1.extract, %bb.bm ], [ %.sroa.19117.1438, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit ], [ %.sroa.19117.1, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ], [ %i.iw, %.split453 ], [ %spec.select236.a, %.split454 ]
-  %.sroa.088.0 = phi i64 [ %.fca.0.extract, %bb.bm ], [ %.sroa.0111.2437, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit ], [ 0, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ], [ %i.iu, %.split453 ], [ %spec.select235.a, %.split454 ]
+bb.bn:                                            ; preds = %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit, %bb.bm
+  %.sroa.690.1 = phi i32 [ %.fca.1.extract, %bb.bm ], [ %.sroa.19117.1436, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit ], [ %.sroa.19117.1, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ]
+  %.sroa.088.0 = phi i64 [ %.fca.0.extract, %bb.bm ], [ %.sroa.0111.2435, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit ], [ %.sroa.0111.2, %_ZN17duckdb_fast_float13compute_floatINS_13binary_formatIdEEEENS_17adjusted_mantissaElm.exit66 ]
   %i.lv = zext i32 %.sroa.690.1 to i64
   %i.lw = shl i64 %i.lv, 52
   %i.lx = or i64 %i.lw, %.sroa.088.0              ; 2 uses
