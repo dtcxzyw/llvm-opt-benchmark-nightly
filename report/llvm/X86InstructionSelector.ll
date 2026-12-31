@@ -204,10 +204,10 @@ bb.df:                                            ; preds = %_ZNK4llvm19MachineR
 bb.dg:                                            ; preds = %bb.df
   %.mask.i.i.i = and i64 %.sroa.062.0.copyload, -1152921504606846976
   %i.xo = icmp eq i64 %.mask.i.i.i, 4611686018427387904 ; 3 uses
-  %i.xp = lshr i64 %.sroa.062.0.copyload, 60
+  %i.xp = lshr i64 %.sroa.062.0.copyload, 60      ; 2 uses
   %.off.i.i.i = add nsw i64 %i.xp, -1
   %switch.i.i.i = icmp ult i64 %.off.i.i.i, 3     ; 2 uses
-  %i.xq = trunc i64 %.sroa.062.0.copyload to i1   ; 2 uses
+  %i.xq = trunc i64 %.sroa.062.0.copyload to i1   ; 3 uses
   %i.xr = icmp slt i64 %.sroa.062.0.copyload, -8070450532247928832 ; 2 uses
   %i.xs = lshr i64 %.sroa.062.0.copyload, 44      ; 2 uses
   %i.xt = and i64 %i.xs, 65535                    ; 3 uses
@@ -219,7 +219,9 @@ bb.dg:                                            ; preds = %bb.df
   %i.xx = trunc i64 %i.xw to i32                  ; 2 uses
   %spec.select.i.i.i = or i1 %i.xr, %i.xo
   %i.xy = and i64 %i.xu, 4294967295
-  %i.xz = select i1 %spec.select.i.i.i, i64 %i.xt, i64 %i.xy ; 3 uses
+  %i.xz = select i1 %spec.select.i.i.i, i64 %i.xt, i64 %i.xy ; 4 uses
+  %53 = add nsw i64 %i.xp, -4
+  %switch.i.i.i62 = icmp ult i64 %53, -3          ; 3 uses
   %i.ya = and i64 %i.xw, 4294967295               ; 2 uses
   %brmerge = select i1 %i.xo, i1 true, i1 %switch.i.i.i
   br i1 %brmerge, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit", label %_ZNK4llvm3LLT13getSizeInBitsEv.exit.i
@@ -236,7 +238,7 @@ bb.dh:                                            ; preds = %_ZNK4llvm3LLT13getS
   br i1 %i.yb, label %select.unfold, label %bb.di
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit.thread": ; preds = %_ZNK4llvm3LLT13getSizeInBitsEv.exit.i
-  switch i32 %i.xx, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69" [
+  switch i32 %i.xx, label %.thread20.thread [
     i32 8, label %select.unfold
     i32 16, label %.loopexit.fold.split
     i32 32, label %.loopexit.fold.split82
@@ -264,19 +266,32 @@ bb.dj:                                            ; preds = %_ZNK4llvm3LLT13getS
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread73": ; preds = %.thread
   %trunc126 = trunc nuw i64 %i.xz to i32
-  switch i32 %trunc126, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69" [
+  switch i32 %trunc126, label %.thread20 [
     i32 16, label %select.unfold
     i32 32, label %.loopexit.fold.split82
   ]
 
 "_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread": ; preds = %_ZNK4llvm3LLT13getSizeInBitsEv.exit.i43
-  switch i32 %i.xx, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69" [
+  switch i32 %i.xx, label %.thread20.thread [
     i32 16, label %.loopexit.fold.split
     i32 32, label %select.unfold
   ]
 
-"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit.thread", %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread", %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread73", %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread75"
-  %.sroa.07.0.i7.i66 = phi i64 [ %i.xz, %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread73" ], [ %i.xt, %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread75" ], [ %i.ya, %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit.thread" ], [ %i.ya, %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread" ]
+.thread20.thread:                                 ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit.thread", %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread"
+  %.mux76 = select i1 %switch.i.i.i62, i64 %i.ya, i64 %i.xz
+  br label %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69"
+
+.thread20:                                        ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread73"
+  %brmerge38.not = and i1 %switch.i.i.i62, %i.xq
+  %.mux = select i1 %switch.i.i.i62, i64 %i.ya, i64 %i.xz
+  br i1 %brmerge38.not, label %54, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69"
+
+54:                                               ; preds = %.thread20
+  call void @_ZN4llvm24reportFatalInternalErrorEPKc(ptr noundef nonnull @.str.3) #24
+  unreachable
+
+"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit69": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread75", %.thread20.thread, %.thread20
+  %.sroa.07.0.i7.i66 = phi i64 [ %.mux76, %.thread20.thread ], [ %.mux, %.thread20 ], [ %i.xt, %"_ZN9__gnu_cxx5__ops10_Iter_predIZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS4_19MachineRegisterInfoERNS4_15MachineFunctionEE3$_0EclIPKZNKS3_15selectMulDivRemES6_S8_SA_E14MulDivRemEntryEEbT_.exit49.thread75" ]
   %i.yc = icmp eq i64 %.sroa.07.0.i7.i66, 64
   br i1 %i.yc, label %select.unfold, label %_ZNK12_GLOBAL__N_122X86InstructionSelector15selectMulDivRemERN4llvm12MachineInstrERNS1_19MachineRegisterInfoERNS1_15MachineFunctionE.exit
 

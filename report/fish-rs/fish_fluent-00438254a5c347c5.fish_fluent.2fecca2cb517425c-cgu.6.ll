@@ -8,22 +8,23 @@ target triple = "x86_64-unknown-linux-gnu"
 @0 = private unnamed_addr constant [101 x i8] c"/home/opt-bench/.cargo/git/checkouts/fluent-rs-d2e3265f5591e5e5/cf712bc/fluent-syntax/src/unicode.rs\00", align 1
 @1 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00w\00\00\00\1B\00\00\00" }>, align 8
 @2 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00]\00\00\00\1F\00\00\00" }>, align 8
-@3 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00h\00\00\00\11\00\00\00" }>, align 8
-@4 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00i\00\00\005\00\00\00" }>, align 8
-@5 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00m\00\00\00\09\00\00\00" }>, align 8
-@6 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\04\00\00\00\00\00\00\00\04\00\00\00\00\00\00\00", ptr @_RNvXsw_NtCslLGyqsphxMB_10widestring5errorNtB5_16DecodeUtf32ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt }>, align 8
-@7 = private unnamed_addr constant [43 x i8] c"called `Result::unwrap()` on an `Err` value", align 1
-@8 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\00\00\00\00\00\00", ptr @_RNvXsK_NtCs3oUPovFnLWP_4core3fmtNtB5_5ErrorNtB5_5Debug3fmt }>, align 8
-@9 = private unnamed_addr constant [105 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/widestring-1.2.1/src/utfstr/iter.rs\00", align 1
-@10 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @9, [16 x i8] c"h\00\00\00\00\00\00\00_\00\00\00$\00\00\00" }>, align 8
-@11 = private unnamed_addr constant <{ ptr, [16 x i8], ptr, ptr, ptr }> <{ ptr @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1xwejQucwHj_5alloc6string6StringECs476pBYQK2Ku_11fish_fluent, [16 x i8] c"\18\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write9write_str, ptr @_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write10write_char, ptr @_RNvYNtNtCs1xwejQucwHj_5alloc6string6StringNtNtCs3oUPovFnLWP_4core3fmt5Write9write_fmtCs476pBYQK2Ku_11fish_fluent }>, align 8
-@12 = private unnamed_addr constant [55 x i8] c"a Display implementation returned an error unexpectedly", align 1
-@13 = private unnamed_addr constant [76 x i8] c"/rustc/787af2b8c80638c51a4fc8e44f84e6891f243ec7/library/alloc/src/string.rs\00", align 1
-@14 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @13, [16 x i8] c"K\00\00\00\00\00\00\00\96\0B\00\00\0E\00\00\00" }>, align 8
-@15 = private unnamed_addr constant [5 x i8] c"Error", align 1
-@16 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRmNtB6_5Debug3fmtCs476pBYQK2Ku_11fish_fluent }>, align 8
-@17 = private unnamed_addr constant [16 x i8] c"DecodeUtf32Error", align 1
-@18 = private unnamed_addr constant [4 x i8] c"code", align 1
+@3 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00`\00\00\00\09\00\00\00" }>, align 8
+@4 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00h\00\00\00\11\00\00\00" }>, align 8
+@5 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00i\00\00\005\00\00\00" }>, align 8
+@6 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"d\00\00\00\00\00\00\00m\00\00\00\09\00\00\00" }>, align 8
+@7 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\04\00\00\00\00\00\00\00\04\00\00\00\00\00\00\00", ptr @_RNvXsw_NtCslLGyqsphxMB_10widestring5errorNtB5_16DecodeUtf32ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt }>, align 8
+@8 = private unnamed_addr constant [43 x i8] c"called `Result::unwrap()` on an `Err` value", align 1
+@9 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\00\00\00\00\00\00", ptr @_RNvXsK_NtCs3oUPovFnLWP_4core3fmtNtB5_5ErrorNtB5_5Debug3fmt }>, align 8
+@10 = private unnamed_addr constant [105 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/widestring-1.2.1/src/utfstr/iter.rs\00", align 1
+@11 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @10, [16 x i8] c"h\00\00\00\00\00\00\00_\00\00\00$\00\00\00" }>, align 8
+@12 = private unnamed_addr constant <{ ptr, [16 x i8], ptr, ptr, ptr }> <{ ptr @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1xwejQucwHj_5alloc6string6StringECs476pBYQK2Ku_11fish_fluent, [16 x i8] c"\18\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write9write_str, ptr @_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write10write_char, ptr @_RNvYNtNtCs1xwejQucwHj_5alloc6string6StringNtNtCs3oUPovFnLWP_4core3fmt5Write9write_fmtCs476pBYQK2Ku_11fish_fluent }>, align 8
+@13 = private unnamed_addr constant [55 x i8] c"a Display implementation returned an error unexpectedly", align 1
+@14 = private unnamed_addr constant [76 x i8] c"/rustc/787af2b8c80638c51a4fc8e44f84e6891f243ec7/library/alloc/src/string.rs\00", align 1
+@15 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @14, [16 x i8] c"K\00\00\00\00\00\00\00\96\0B\00\00\0E\00\00\00" }>, align 8
+@16 = private unnamed_addr constant [5 x i8] c"Error", align 1
+@17 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRmNtB6_5Debug3fmtCs476pBYQK2Ku_11fish_fluent }>, align 8
+@18 = private unnamed_addr constant [16 x i8] c"DecodeUtf32Error", align 1
+@19 = private unnamed_addr constant [4 x i8] c"code", align 1
 
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs1xwejQucwHj_5alloc6string6StringEECs476pBYQK2Ku_11fish_fluent(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -426,7 +427,7 @@ _RINvNtCscScUiD58tfT_13fluent_syntax7unicode8unescapeNtNtCs1xwejQucwHj_5alloc6st
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write10write_char.exit.i, %.lr.ph.lr.ph.i
-  %.sroa.01.0.ph87.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %i.ba, %_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write10write_char.exit.i ] ; 14 uses
+  %.sroa.01.0.ph87.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %i.ba, %_RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Write10write_char.exit.i ] ; 13 uses
   br label %bb.b
 
 .outer._crit_edge.i:                              ; preds = %bb.ac
@@ -436,7 +437,7 @@ _RINvNtCscScUiD58tfT_13fluent_syntax7unicode8unescapeNtNtCs1xwejQucwHj_5alloc6st
   br i1 %i.g, label %_RINvNtCscScUiD58tfT_13fluent_syntax7unicode8unescapeNtNtCs1xwejQucwHj_5alloc6string6StringECs476pBYQK2Ku_11fish_fluent.exit, label %bb.c
 
 bb.b:                                             ; preds = %bb.ac, %.lr.ph.i
-  %.sroa.01.082.i = phi i64 [ %.sroa.01.0.ph87.i, %.lr.ph.i ], [ %i.cj, %bb.ac ] ; 7 uses
+  %.sroa.01.082.i = phi i64 [ %.sroa.01.0.ph87.i, %.lr.ph.i ], [ %i.cj, %bb.ac ] ; 10 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.01.082.i
   %i.i = load i8, ptr %i.h, align 1, !alias.scope !67, !noundef !5
   %.not44.i = icmp eq i8 %i.i, 92
@@ -472,7 +473,7 @@ _RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit51.thread.i: ; preds = %
 
 bb.e:                                             ; preds = %bb.b
   %.not45.i = icmp eq i64 %.sroa.01.0.ph87.i, %.sroa.01.082.i
-  br i1 %.not45.i, label %bb.h, label %bb.f
+  br i1 %.not45.i, label %3, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.s = icmp eq i64 %.sroa.01.0.ph87.i, 0
@@ -483,6 +484,11 @@ bb.g:                                             ; preds = %bb.f
   %i.u = load i8, ptr %i.t, align 1, !alias.scope !73, !noundef !5
   %i.v = icmp sgt i8 %i.u, -65
   br i1 %i.v, label %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit48.i, label %split.i, !prof !6
+
+3:                                                ; preds = %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit48.i, %bb.e
+  %4 = add nuw i64 %.sroa.01.082.i, 1             ; 4 uses
+  %5 = icmp eq i64 %.sroa.01.082.i, -1
+  br i1 %5, label %6, label %bb.h
 
 split.i:                                          ; preds = %bb.g
   tail call void @_RNvNtCs3oUPovFnLWP_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, i64 noundef %.sroa.01.0.ph87.i, i64 noundef %.sroa.01.082.i, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #13
@@ -501,16 +507,18 @@ _RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit48.i: ; preds = %bb.g, %
   %.pre.i.i.i53.i = load i64, ptr %i.d, align 8, !alias.scope !75
   %i.ac = add i64 %.pre.i.i.i53.i, %i.w
   store i64 %i.ac, ptr %i.d, align 8, !alias.scope !75
-  br label %bb.h
+  br label %3
 
-bb.h:                                             ; preds = %bb.e, %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit48.i
-  %.sroa.01.082.i20 = phi i64 [ %.sroa.01.082.i, %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit48.i ], [ %.sroa.01.0.ph87.i, %bb.e ] ; 3 uses
-  %3 = add nuw i64 %.sroa.01.082.i, 1             ; 4 uses
-  %i.ad = icmp ult i64 %3, %2
+bb.h:                                             ; preds = %3
+  %i.ad = icmp ult i64 %4, %2
   br i1 %i.ad, label %bb.i, label %bb.l
 
+6:                                                ; preds = %3
+  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #13
+  unreachable
+
 bb.i:                                             ; preds = %bb.h
-  %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 %3
+  %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 %4
   %i.af = load i8, ptr %i.ae, align 1, !alias.scope !67, !noundef !5 ; 2 uses
   switch i8 %i.af, label %.thread.i [
     i8 92, label %bb.j
@@ -527,22 +535,22 @@ bb.k:                                             ; preds = %bb.i
 
 .thread.i:                                        ; preds = %bb.k, %bb.j, %bb.i
   %.sroa.016.0.ph.i = phi i32 [ 65533, %bb.i ], [ 34, %bb.k ], [ 92, %bb.j ]
-  %i.ag = add nuw i64 %.sroa.01.082.i20, 2
+  %i.ag = add nuw i64 %.sroa.01.082.i, 2
   br label %bb.u
 
 bb.l:                                             ; preds = %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit.thread68.i, %bb.h
   %.sroa.016.0.i = phi i32 [ %i.az, %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit.thread68.i ], [ 65533, %bb.h ]
-  %.sroa.01.1.i = phi i64 [ %i.al, %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit.thread68.i ], [ %3, %bb.h ] ; 2 uses
+  %.sroa.01.1.i = phi i64 [ %i.al, %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit.thread68.i ], [ %4, %bb.h ] ; 2 uses
   %i.ah = add nuw i64 %.sroa.01.1.i, 1
   %i.ai = icmp eq i64 %.sroa.01.1.i, -1
   br i1 %i.ai, label %bb.ab, label %bb.u
 
 bb.m:                                             ; preds = %bb.i, %bb.i
-  %i.aj = add nuw i64 %.sroa.01.082.i20, 2        ; 5 uses
+  %i.aj = add nuw i64 %.sroa.01.082.i, 2          ; 5 uses
   %i.ak = icmp eq i8 %i.af, 117
   %..i = select i1 %i.ak, i64 4, i64 6            ; 3 uses
-  %i.al = add i64 %..i, %3                        ; 2 uses
-  %.not91.i = icmp ugt i64 %i.al, %.sroa.01.082.i20
+  %i.al = add i64 %..i, %4                        ; 2 uses
+  %.not91.i = icmp ugt i64 %i.al, %.sroa.01.082.i
   br i1 %.not91.i, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
@@ -551,7 +559,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.an, label %bb.t, label %bb.p
 
 bb.o:                                             ; preds = %bb.m
-  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #13
+  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #13
   unreachable
 
 bb.p:                                             ; preds = %bb.n
@@ -589,7 +597,7 @@ _RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit.thread68.i: ; preds = %
   br label %bb.l
 
 bb.t:                                             ; preds = %bb.n
-  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #13
+  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @5) #13
   unreachable
 
 bb.u:                                             ; preds = %bb.l, %.thread.i
@@ -670,7 +678,7 @@ _RNvXsZ_NtCs1xwejQucwHj_5alloc6stringNtB5_6StringNtNtCs3oUPovFnLWP_4core3fmt5Wri
   br i1 %i.ci, label %.lr.ph.i, label %_RINvNtCscScUiD58tfT_13fluent_syntax7unicode8unescapeNtNtCs1xwejQucwHj_5alloc6string6StringECs476pBYQK2Ku_11fish_fluent.exit.thread
 
 bb.ab:                                            ; preds = %bb.l
-  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @5) #13
+  tail call void @_RNvNtNtCs3oUPovFnLWP_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @6) #13
   unreachable
 
 bb.ac:                                            ; preds = %bb.b
@@ -1073,7 +1081,7 @@ bb.a:
   store i64 1610612768, ptr %i.g, align 8, !noalias !171
   store ptr %i.d, ptr %i.c, align 8, !noalias !171
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store ptr @11, ptr %i.h, align 8, !noalias !171
+  store ptr @12, ptr %i.h, align 8, !noalias !171
   %.idx = shl nuw nsw i64 %.val1, 2
   %i.i = getelementptr inbounds nuw i8, ptr %.val, i64 %.idx
   %.not.not.not.i.not.not.not.i.not.i11 = icmp eq i64 %.val1, 0
@@ -1113,11 +1121,11 @@ bb.c:                                             ; preds = %.lr.ph
           to label %.body unwind label %bb.d, !noalias !171
 
 .invoke.i:                                        ; preds = %.noexc5.i, %.split.i.i.i.i
-  %i.r = phi ptr [ @7, %.split.i.i.i.i ], [ @12, %.noexc5.i ]
+  %i.r = phi ptr [ @8, %.split.i.i.i.i ], [ @13, %.noexc5.i ]
   %i.s = phi i64 [ 43, %.split.i.i.i.i ], [ 55, %.noexc5.i ]
   %i.t = phi ptr [ %i.b, %.split.i.i.i.i ], [ %i.a, %.noexc5.i ]
-  %i.u = phi ptr [ @6, %.split.i.i.i.i ], [ @8, %.noexc5.i ]
-  %i.v = phi ptr [ @10, %.split.i.i.i.i ], [ @14, %.noexc5.i ]
+  %i.u = phi ptr [ @7, %.split.i.i.i.i ], [ @9, %.noexc5.i ]
+  %i.v = phi ptr [ @11, %.split.i.i.i.i ], [ @15, %.noexc5.i ]
   invoke void @_RNvNtCs3oUPovFnLWP_4core6result13unwrap_failed(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.r, i64 noundef %i.s, ptr noundef nonnull %i.t, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.u, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.v) #13
           to label %.cont.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !171
 
@@ -1192,7 +1200,7 @@ bb.a:
   store i64 1610612768, ptr %i.g, align 8, !noalias !184
   store ptr %i.d, ptr %i.c, align 8, !noalias !184
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store ptr @11, ptr %i.h, align 8, !noalias !184
+  store ptr @12, ptr %i.h, align 8, !noalias !184
   %.idx = shl nuw nsw i64 %.val1, 2
   %i.i = getelementptr inbounds nuw i8, ptr %.val, i64 %.idx
   %.not.not.not.i.not.not.not.i.not.i11 = icmp eq i64 %.val1, 0
@@ -1232,11 +1240,11 @@ bb.c:                                             ; preds = %.lr.ph
           to label %bb.e unwind label %bb.d, !noalias !184
 
 .invoke.i:                                        ; preds = %.noexc5.i, %.split.i.i.i.i
-  %i.r = phi ptr [ @7, %.split.i.i.i.i ], [ @12, %.noexc5.i ]
+  %i.r = phi ptr [ @8, %.split.i.i.i.i ], [ @13, %.noexc5.i ]
   %i.s = phi i64 [ 43, %.split.i.i.i.i ], [ 55, %.noexc5.i ]
   %i.t = phi ptr [ %i.b, %.split.i.i.i.i ], [ %i.a, %.noexc5.i ]
-  %i.u = phi ptr [ @6, %.split.i.i.i.i ], [ @8, %.noexc5.i ]
-  %i.v = phi ptr [ @10, %.split.i.i.i.i ], [ @14, %.noexc5.i ]
+  %i.u = phi ptr [ @7, %.split.i.i.i.i ], [ @9, %.noexc5.i ]
+  %i.v = phi ptr [ @11, %.split.i.i.i.i ], [ @15, %.noexc5.i ]
   invoke void @_RNvNtCs3oUPovFnLWP_4core6result13unwrap_failed(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.r, i64 noundef %i.s, ptr noundef nonnull %i.t, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.u, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.v) #13
           to label %.cont.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !184
 
@@ -1264,7 +1272,7 @@ _RNvXsC_NtCs1xwejQucwHj_5alloc6stringNtNtCslLGyqsphxMB_10widestring9utfstring11U
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal noundef zeroext i1 @_RNvXsK_NtCs3oUPovFnLWP_4core3fmtNtB5_5ErrorNtB5_5Debug3fmt(ptr noalias nofree nonnull readonly captures(none) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 {
 bb.a:
-  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @15, i64 noundef 5)
+  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @16, i64 noundef 5)
   ret i1 %i.a
 }
 
@@ -1548,7 +1556,7 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr %0, ptr %i.a, align 8
-  %i.b = call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter26debug_struct_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @17, i64 noundef 16, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @18, i64 noundef 4, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @16)
+  %i.b = call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter26debug_struct_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @18, i64 noundef 16, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @19, i64 noundef 4, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @17)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret i1 %i.b
 }

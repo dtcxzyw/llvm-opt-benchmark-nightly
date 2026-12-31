@@ -205,7 +205,7 @@ bb.hw:                                            ; preds = %bb.hv
   call void @_RNvMsn_NtNtCs8bmpqCyVStp_5alloc3rcs3arcINtB5_3ArcINtNtB9_3vec3VecmEE9drop_slowCs14oev6PcGN6_12con_ron_core(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(8) %i.acb)
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_.exit
 
-_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_.exit170: ; preds = %bb.hh, %bb.gx, %bb.gq, %bb.gr, %bb.he, %bb.ib, %bb.ia, %bb.hz, %bb.hy, %.thread337, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_.exit
+_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_.exit170: ; preds = %bb.hh, %bb.he, %bb.gr, %bb.gq, %bb.gx, %bb.ib, %bb.ia, %bb.hz, %bb.hy, %.thread337, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p)
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core5arena5store9ENodeViewEBH_.exit
 
@@ -608,7 +608,7 @@ bb.gm:                                            ; preds = %_RNvMsZ_NtNtCs14oev
   %.sroa.83.sroa.0.0 = phi i32 [ %.sroa.0.0.i166, %.noexc17 ], [ %.sroa.83.sroa.0.0.extract.trunc181, %bb.ep ], [ %.sroa.83.sroa.0.0.extract.trunc185, %bb.gc ], [ undef, %bb.er ], [ %.sroa.83.sroa.0.0.extract.trunc179, %bb.ek ], [ %i.zl, %bb.ga ], [ %i.uc, %bb.et ], [ %.sroa.83.sroa.0.0.extract.trunc178, %bb.dt ], [ %i.yk, %bb.ft ], [ undef, %bb.dv ], [ %.sroa.83.sroa.0.0.extract.trunc184, %bb.fl ], [ %i.qq, %bb.dx ], [ %i.yy, %bb.fz ], [ %i.vn, %bb.fd ], [ undef, %bb.fn ], [ %i.sb, %bb.eh ], [ %.sroa.0.0.i164, %.noexc16 ], [ %.sroa.0.0.i162, %.noexc ], [ %.sroa.14.0, %_RNvMsZ_NtNtCs14oev6PcGN6_12con_ron_core5arena5storeNtB5_6EStore9view_bind.exit.i ], [ %i.rn, %bb.eb ], [ %i.uz, %bb.ex ], [ %i.so, %bb.ei ], [ %i.xn, %bb.fp ], [ %.sroa.83.sroa.0.0.extract.trunc182, %bb.fg ], [ %i.wa, %bb.fe ] ; 3 uses
   %.sroa.108.0 = phi i64 [ %i.ys, %.noexc17 ], [ undef, %bb.ep ], [ undef, %bb.gc ], [ undef, %bb.er ], [ undef, %bb.ek ], [ undef, %bb.ga ], [ undef, %bb.et ], [ undef, %bb.dt ], [ %i.yi, %bb.ft ], [ undef, %bb.dv ], [ undef, %bb.fl ], [ undef, %bb.dx ], [ undef, %bb.fz ], [ undef, %bb.fd ], [ undef, %bb.fn ], [ undef, %bb.eh ], [ %i.vh, %.noexc16 ], [ %i.rv, %.noexc ], [ undef, %_RNvMsZ_NtNtCs14oev6PcGN6_12con_ron_core5arena5storeNtB5_6EStore9view_bind.exit.i ], [ %i.rl, %bb.eb ], [ %i.ux, %bb.ex ], [ undef, %bb.ei ], [ undef, %bb.fp ], [ undef, %bb.fg ], [ undef, %bb.fe ] ; 2 uses
   %.sroa.64.0 = phi i32 [ undef, %.noexc17 ], [ %i.ti, %bb.ep ], [ undef, %bb.gc ], [ %i.tr, %bb.er ], [ undef, %bb.ek ], [ %i.zj, %bb.ga ], [ %i.ua, %bb.et ], [ %i.pw, %bb.dt ], [ %i.yh, %bb.ft ], [ %i.qf, %bb.dv ], [ %i.wt, %bb.fl ], [ %i.qo, %bb.dx ], [ %i.yw, %bb.fz ], [ %i.vl, %bb.fd ], [ %i.xc, %bb.fn ], [ %i.rz, %bb.eh ], [ undef, %.noexc16 ], [ undef, %.noexc ], [ %.sroa.7.0, %_RNvMsZ_NtNtCs14oev6PcGN6_12con_ron_core5arena5storeNtB5_6EStore9view_bind.exit.i ], [ %i.rk, %bb.eb ], [ %i.uw, %bb.ex ], [ %i.sm, %bb.ei ], [ %i.xl, %bb.fp ], [ undef, %bb.fg ], [ %i.vy, %bb.fe ] ; 4 uses
-  %.sroa.0175.0 = phi i32 [ 8, %.noexc17 ], [ 1, %bb.ep ], [ 0, %bb.gc ], [ 2, %bb.er ], [ 0, %bb.ek ], [ 4, %bb.ga ], [ 3, %bb.et ], [ 1, %bb.dt ], [ 9, %bb.ft ], [ 2, %bb.dv ], [ 1, %bb.fl ], [ 3, %bb.dx ], [ 7, %bb.fz ], [ 7, %bb.fd ], [ 2, %bb.fn ], [ 7, %bb.eh ], [ 8, %.noexc16 ], [ 8, %.noexc ], [ %.sroa.0.0.i.i, %_RNvMsZ_NtNtCs14oev6PcGN6_12con_ron_core5arena5storeNtB5_6EStore9view_bind.exit.i ], [ 9, %bb.eb ], [ 9, %bb.ex ], [ 4, %bb.ei ], [ 3, %bb.fp ], [ 0, %bb.fg ], [ 4, %bb.fe ] ; 7 uses
+  %.sroa.0175.0 = phi i32 [ 8, %.noexc17 ], [ 1, %bb.ep ], [ 0, %bb.gc ], [ 2, %bb.er ], [ 0, %bb.ek ], [ 4, %bb.ga ], [ 3, %bb.et ], [ 1, %bb.dt ], [ 9, %bb.ft ], [ 2, %bb.dv ], [ 1, %bb.fl ], [ 3, %bb.dx ], [ 7, %bb.fz ], [ 7, %bb.fd ], [ 2, %bb.fn ], [ 7, %bb.eh ], [ 8, %.noexc16 ], [ 8, %.noexc ], [ %.sroa.0.0.i.i, %_RNvMsZ_NtNtCs14oev6PcGN6_12con_ron_core5arena5storeNtB5_6EStore9view_bind.exit.i ], [ 9, %bb.eb ], [ 9, %bb.ex ], [ 4, %bb.ei ], [ 3, %bb.fp ], [ 0, %bb.fg ], [ 4, %bb.fe ] ; 6 uses
   %.sroa.83.sroa.25.0.insert.ext = zext i32 %.sroa.83.sroa.25.0 to i64
   %.sroa.83.sroa.25.0.insert.shift = shl nuw i64 %.sroa.83.sroa.25.0.insert.ext, 32
   %.sroa.83.sroa.0.0.insert.ext = zext i32 %.sroa.83.sroa.0.0 to i64
@@ -654,7 +654,7 @@ bb.gq:                                            ; preds = %bb.gm
   store i64 -1, ptr %0, align 8
   %i.aao = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   call fastcc void @_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_(ptr noalias nofree noundef align 8 dereferenceable(16) %i.aao)
-  br label %.thread392
+  br label %11
 
 bb.gr:                                            ; preds = %bb.gn
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u)
@@ -700,15 +700,13 @@ bb.gw:                                            ; preds = %bb.gr, %bb.gv
   %i.aax = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 2, ptr %i.aax, align 8
   store i64 -1, ptr %0, align 8
-  %11 = icmp eq i32 %.sroa.0175.0, 8
-  br i1 %11, label %bb.hg, label %.thread392
+  br label %11
 
 bb.gx:                                            ; preds = %bb.gm
   %i.aay = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 2, ptr %i.aay, align 8
   store i64 -1, ptr %0, align 8
-  %12 = icmp eq i32 %.sroa.0175.0, 8
-  br i1 %12, label %bb.hg, label %.thread392
+  br label %11
 
 bb.gy:                                            ; preds = %bb.go
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
@@ -826,11 +824,15 @@ bb.hf:                                            ; preds = %bb.he, %bb.hd
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r)
   br label %.thread392
 
-.thread392:                                       ; preds = %bb.hf, %bb.hb, %bb.gw, %.split.thread, %.thread390, %bb.hg, %.thread320, %bb.gx
+11:                                               ; preds = %bb.gx, %.thread390, %.split.thread
+  %12 = icmp eq i32 %.sroa.0175.0, 8
+  br i1 %12, label %bb.hg, label %.thread392
+
+.thread392:                                       ; preds = %bb.hf, %bb.hb, %bb.gw, %bb.hg, %.thread320, %11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v)
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core5arena5store9ENodeViewEBH_.exit
 
-bb.hg:                                            ; preds = %.thread390, %bb.gx
+bb.hg:                                            ; preds = %11
   call fastcc void @_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4expr7LiteralEBH_(ptr noalias nofree noundef align 8 dereferenceable(16) %.sroa.5215.0..sroa_idx)
   br label %.thread392
 
@@ -1233,9 +1235,9 @@ _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtNtCs14oev6PcGN6_12con_ron_core3ron8
   resume { ptr, i32 } %eh.lpad-body.i
 
 _RNvMs0_NtNtCs14oev6PcGN6_12con_ron_core3ron8hashmap2INtB5_8HashMap2NtNtNtB9_5arena6handle4NIdxINtNtCs8bmpqCyVStp_5alloc3vec3VecINtNtNtNtB9_8frontend5olean4spec7ImportFB13_EEE6removeB9_.exit: ; preds = %bb.c, %tailrecurse.i.i, %bb.e, %tailrecurse.outer.i.i, %bb.j, %bb.k, %tailrecurse.i14.i, %bb.a
-  %.sink92 = phi i64 [ %i.q, %tailrecurse.outer.i.i ], [ 0, %bb.a ], [ %i.q, %bb.j ], [ %i.q, %tailrecurse.i14.i ], [ %i.q, %bb.k ], [ 0, %bb.e ], [ 0, %tailrecurse.i.i ], [ 0, %bb.c ]
-  %.sink90 = phi ptr [ %.sroa.6.0.copyload.i, %tailrecurse.outer.i.i ], [ inttoptr (i64 4 to ptr), %bb.a ], [ %.sroa.6.0.copyload.i, %bb.j ], [ %.sroa.6.0.copyload.i, %tailrecurse.i14.i ], [ %.sroa.6.0.copyload.i, %bb.k ], [ inttoptr (i64 4 to ptr), %bb.e ], [ inttoptr (i64 4 to ptr), %tailrecurse.i.i ], [ inttoptr (i64 4 to ptr), %bb.c ]
-  %.sink = phi i64 [ %.sroa.7.sroa.0.0.copyload.i, %tailrecurse.outer.i.i ], [ 0, %bb.a ], [ %.sroa.7.sroa.0.0.copyload.i, %bb.j ], [ %.sroa.7.sroa.0.0.copyload.i, %tailrecurse.i14.i ], [ %.sroa.7.sroa.0.0.copyload.i, %bb.k ], [ 0, %bb.e ], [ 0, %tailrecurse.i.i ], [ 0, %bb.c ]
+  %.sink92 = phi i64 [ 0, %bb.a ], [ %i.q, %tailrecurse.outer.i.i ], [ %i.q, %bb.j ], [ %i.q, %tailrecurse.i14.i ], [ %i.q, %bb.k ], [ 0, %bb.e ], [ 0, %tailrecurse.i.i ], [ 0, %bb.c ]
+  %.sink90 = phi ptr [ inttoptr (i64 4 to ptr), %bb.a ], [ %.sroa.6.0.copyload.i, %tailrecurse.outer.i.i ], [ %.sroa.6.0.copyload.i, %bb.j ], [ %.sroa.6.0.copyload.i, %tailrecurse.i14.i ], [ %.sroa.6.0.copyload.i, %bb.k ], [ inttoptr (i64 4 to ptr), %bb.e ], [ inttoptr (i64 4 to ptr), %tailrecurse.i.i ], [ inttoptr (i64 4 to ptr), %bb.c ]
+  %.sink = phi i64 [ 0, %bb.a ], [ %.sroa.7.sroa.0.0.copyload.i, %tailrecurse.outer.i.i ], [ %.sroa.7.sroa.0.0.copyload.i, %bb.j ], [ %.sroa.7.sroa.0.0.copyload.i, %tailrecurse.i14.i ], [ %.sroa.7.sroa.0.0.copyload.i, %bb.k ], [ 0, %bb.e ], [ 0, %tailrecurse.i.i ], [ 0, %bb.c ]
   store i64 %.sink92, ptr %0, align 8
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink90, ptr %i.bm, align 8

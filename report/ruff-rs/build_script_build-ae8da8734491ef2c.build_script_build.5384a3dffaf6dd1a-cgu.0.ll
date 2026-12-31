@@ -204,7 +204,7 @@ _RNvXs7_NtNtCs4NRVxsYgnAr_4core3cmp5implsReNtB7_9PartialEq2neCs7az1WFGIbIA_18bui
 bb.af:                                            ; preds = %_RNvXs7_NtNtCs4NRVxsYgnAr_4core3cmp5implsReNtB7_9PartialEq2neCs7az1WFGIbIA_18build_script_build.exit.i
   %i.dh = getelementptr inbounds nuw i8, ptr %.val6.i, i64 %.val7.i ; 6 uses
   %i.di = ptrtoint ptr %i.cw to i64
-  %.not68.i = icmp eq i64 %.val7.i, %i.cr
+  %.not68.i = icmp eq i64 %.val7.i, %i.cr         ; 2 uses
   br i1 %.not68.i, label %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
@@ -288,7 +288,7 @@ _RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6trait
   %.sroa.26.0.i = phi i64 [ %i.es, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit15.i ], [ %i.gx, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i ] ; 3 uses
   %.sroa.2.0.i = phi ptr [ %.sroa.2.4.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit15.i ], [ %.sroa.2.2.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i ] ; 10 uses
   %i.et = phi i32 [ %.sroa.4.0.ph.i9.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit15.i ], [ %.sroa.4.0.ph.i.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i ] ; 7 uses
-  %.pn15.i = phi i64 [ 0, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit15.i ], [ %.sroa.26.0.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i ] ; 2 uses
+  %.pn15.i = phi i64 [ 0, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit15.i ], [ %.sroa.26.0.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i ] ; 3 uses
   %i.eu = phi ptr [ %i.cw, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit15.i ], [ %.sroa.2.0.i, %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str4iterNtB5_11CharIndicesNtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i ]
   switch i32 %i.et, label %bb.ao [
     i32 32, label %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i
@@ -345,7 +345,7 @@ _RNvXs3_NtNtCs4NRVxsYgnAr_4core3str7patternNvMNtNtB9_4char7methodsc13is_whitespa
 _RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i: ; preds = %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str7patternNvMNtNtB9_4char7methodsc13is_whitespaceNtB5_11MultiCharEq7matchesCs7az1WFGIbIA_18build_script_build.exit.i.i.i.i, %.lr.ph.i.i16.i, %.lr.ph.i.i16.i, %.lr.ph.i.i16.i, %.lr.ph.i.i16.i, %.lr.ph.i.i16.i, %.lr.ph.i.i16.i
   %i.fl = ptrtoint ptr %.sroa.2.0.i to i64
   %i.fm = icmp eq ptr %.sroa.2.0.i, %i.dh
-  br i1 %i.fm, label %.thread131.i.a, label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i.i
+  br i1 %i.fm, label %.thread131.i, label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i.i
 
 _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7az1WFGIbIA_18build_script_build.exit.i.i: ; preds = %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i
   %i.fn = getelementptr inbounds nuw i8, ptr %.sroa.2.0.i, i64 1 ; 3 uses
@@ -433,12 +433,13 @@ bb.bb:                                            ; preds = %_RNvXs3_NtNtCs4NRVx
   br label %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i
 
 _RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i: ; preds = %bb.bb, %bb.af
-  %spec.select66.i = phi i64 [ 0, %bb.af ], [ %i.hb, %bb.bb ] ; 2 uses
-  %spec.select.i = phi i64 [ 0, %bb.af ], [ %.pn15.i, %bb.bb ] ; 3 uses
+  %spec.select66.i = phi i64 [ 0, %bb.af ], [ %.pn15.i, %bb.bb ]
+  %spec.select.i = phi i64 [ undef, %bb.af ], [ %.pn15.i, %bb.bb ]
   %.sroa.26.1.i = phi i64 [ 0, %bb.af ], [ %.sroa.26.0.i, %bb.bb ]
   %.sroa.2.1.i = phi ptr [ %i.cw, %bb.af ], [ %.sroa.2.0.i, %bb.bb ] ; 6 uses
+  %.sroa.4.0.i = phi i64 [ undef, %bb.af ], [ %i.hb, %bb.bb ]
   %i.hc = icmp eq ptr %.sroa.2.1.i, %i.dh
-  br i1 %i.hc, label %.thread131.i.a, label %.lr.ph.i.i4.i
+  br i1 %i.hc, label %_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i, label %.lr.ph.i.i4.i
 
 .lr.ph.i.i4.i:                                    ; preds = %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i, %_RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i
   %i.hd = phi ptr [ %i.in, %_RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i ], [ %i.dh, %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i ] ; 5 uses
@@ -577,7 +578,7 @@ _RNvXs3_NtNtCs4NRVxsYgnAr_4core3str7patternNvMNtNtB9_4char7methodsc13is_whitespa
 
 _RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i: ; preds = %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str7patternNvMNtNtB9_4char7methodsc13is_whitespaceNtB5_11MultiCharEq7matchesCs7az1WFGIbIA_18build_script_build.exit.i.i.i6.i, %bb.bo, %bb.bo, %bb.bo, %bb.bo, %bb.bo, %bb.bo
   %i.je = icmp eq ptr %.sroa.2.1.i, %i.in
-  br i1 %i.je, label %.thread131.i.a, label %.lr.ph.i.i4.i
+  br i1 %i.je, label %_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i, label %.lr.ph.i.i4.i
 
 .split.i:                                         ; preds = %_RNvXs3_NtNtCs4NRVxsYgnAr_4core3str7patternNvMNtNtB9_4char7methodsc13is_whitespaceNtB5_11MultiCharEq7matchesCs7az1WFGIbIA_18build_script_build.exit.i.i.i6.i, %bb.bq, %bb.bp
   %i.jf = ptrtoint ptr %i.hd to i64
@@ -586,9 +587,15 @@ _RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_
   %i.ji = add i64 %i.jh, %i.jf
   br label %.thread131.i.a
 
-.thread131.i.a:                                   ; preds = %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i, %_RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i, %.split.i, %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i
-  %0 = phi i64 [ %spec.select.i, %.split.i ], [ %spec.select.i, %_RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i ], [ %spec.select.i, %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i ], [ 0, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i ] ; 3 uses
-  %1 = phi i64 [ %i.ji, %.split.i ], [ %spec.select66.i, %_RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i ], [ %spec.select66.i, %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i ], [ 0, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i ] ; 2 uses
+_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i: ; preds = %_RNvXs9_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher9next_backCs7az1WFGIbIA_18build_script_build.exit.i.i.i, %_RNvXso_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher11next_rejectCs7az1WFGIbIA_18build_script_build.exit.i
+  br i1 %.not68.i, label %.thread131.i, label %.thread131.i.a
+
+.thread131.i:                                     ; preds = %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_19MultiCharEqSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_8Searcher4nextCs7az1WFGIbIA_18build_script_build.exit.i.i.i, %_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i
+  br label %.thread131.i.a
+
+.thread131.i.a:                                   ; preds = %.thread131.i, %_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i, %.split.i
+  %0 = phi i64 [ %spec.select66.i, %.split.i ], [ 0, %.thread131.i ], [ %spec.select.i, %_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i ] ; 3 uses
+  %1 = phi i64 [ %i.ji, %.split.i ], [ 0, %.thread131.i ], [ %.sroa.4.0.i, %_RNvXsp_NtNtCs4NRVxsYgnAr_4core3str7patternINtB5_21CharPredicateSearcherNvMNtNtB9_4char7methodsc13is_whitespaceENtB5_15ReverseSearcher16next_reject_backCs7az1WFGIbIA_18build_script_build.exit.i ] ; 2 uses
   %i.jj = sub nuw i64 %1, %0                      ; 3 uses
   %i.jk = getelementptr inbounds nuw i8, ptr %i.cw, i64 %0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !82

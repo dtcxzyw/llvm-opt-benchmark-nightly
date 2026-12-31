@@ -205,9 +205,9 @@ bb.a:
           to label %bb.c unwind label %bb.b
 
 .body198:                                         ; preds = %bb.cq, %bb.b, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit
-  %.sroa.050.0 = phi i8 [ %.sroa.050.3, %bb.cq ], [ %.sroa.050.3, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.sroa.050.1, %bb.b ]
-  %.sroa.048.0 = phi i8 [ %.sroa.048.2, %bb.cq ], [ %.sroa.048.2, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.sroa.048.1, %bb.b ]
-  %.pn101.pn.pn = phi { ptr, i32 } [ %i.hc, %bb.cq ], [ %.pn97.pn.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit ], [ %i.ai, %bb.b ] ; 5 uses
+  %.sroa.050.0 = phi i8 [ %.sroa.050.3, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.sroa.050.1, %bb.b ], [ %.sroa.050.3, %bb.cq ]
+  %.sroa.048.0 = phi i8 [ %.sroa.048.2, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.sroa.048.1, %bb.b ], [ %.sroa.048.2, %bb.cq ]
+  %.pn101.pn.pn = phi { ptr, i32 } [ %.pn97.pn.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit ], [ %i.ai, %bb.b ], [ %i.hc, %bb.cq ] ; 5 uses
   %i.ah = icmp eq ptr %.0.val, null
   br i1 %i.ah, label %bb.du, label %bb.dv
 
@@ -610,7 +610,7 @@ bb.cx:                                            ; preds = %bb.cw
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11RecordFieldECsiU5vK8fN4ZC_11ide_assists.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14TupleFieldListECsiU5vK8fN4ZC_11ide_assists.exit203: ; preds = %.invoke, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14TupleFieldListECsiU5vK8fN4ZC_11ide_assists.exit, %bb.cg, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4NameECsiU5vK8fN4ZC_11ide_assists.exit, %bb.q, %.noexc221, %bb.dw, %bb.cu, %bb.cv, %bb.dv, %bb.du
-  %.pn.pn.pn = phi { ptr, i32 } [ %.pn101.pn.pn, %.invoke ], [ %.pn101.pn.pn, %bb.du ], [ %.pn101.pn.pn, %bb.dw ], [ %.pn101.pn.pn, %.noexc221 ], [ %.pn101.pn.pn, %bb.dv ], [ %i.hg, %bb.cv ], [ %i.hg, %bb.cu ], [ %.pn101.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14TupleFieldListECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.pn.pn, %bb.q ], [ %.pn.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4NameECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.pn101.pn, %bb.cg ]
+  %.pn.pn.pn = phi { ptr, i32 } [ %.pn.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4NameECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.pn101.pn.pn, %bb.du ], [ %.pn101.pn.pn, %bb.dw ], [ %.pn101.pn.pn, %.noexc221 ], [ %.pn101.pn.pn, %bb.dv ], [ %i.hg, %bb.cv ], [ %i.hg, %bb.cu ], [ %.pn101.pn.pn, %.invoke ], [ %.pn101.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14TupleFieldListECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.pn.pn, %bb.q ], [ %.pn101.pn, %bb.cg ]
   resume { ptr, i32 } %.pn.pn.pn
 
 bb.cy:                                            ; preds = %bb.cn
@@ -1013,7 +1013,7 @@ bb.kh:                                            ; preds = %bb.kf
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes12GenericParamEECsiU5vK8fN4ZC_11ide_assists(ptr noalias nofree noundef align 8 dereferenceable(24) %i.be) #29
           to label %.body108.i unwind label %bb.jb, !noalias !2298
 
-.body502:                                         ; preds = %.thread973.thread, %bb.xc, %bb.ki, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit652
+.body502:                                         ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit652, %.thread973.thread, %bb.xc, %bb.ki
   %.pn225.pn = phi { ptr, i32 } [ %.pn2259801169, %bb.xc ], [ %.pn225, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit652 ], [ %i.zz, %bb.ki ], [ %.pn2259801169, %.thread973.thread ] ; 2 uses
   %.sroa.091.9 = phi i8 [ %.sroa.091.119811167, %bb.xc ], [ %.sroa.091.11, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit652 ], [ 1, %bb.ki ], [ %.sroa.091.119811167, %.thread973.thread ] ; 2 uses
   %.sroa.088.0 = phi i8 [ %.sroa.088.29821165, %bb.xc ], [ %.sroa.088.2, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit652 ], [ %.sroa.088.1, %bb.ki ], [ %.sroa.088.29821165, %.thread973.thread ]
@@ -1058,17 +1058,19 @@ bb.kl:                                            ; preds = %.thread924, %bb.kj
           to label %bb.kn unwind label %bb.km     ; 2 uses
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit652: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650, %bb.km
-  %.sroa.0.1.i772 = phi ptr [ %.sroa.0.1.i782, %bb.km ], [ %.sroa.0.1.i927, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.sroa.0.1.i927, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ] ; 2 uses
+  %.not187846 = phi i1 [ %.not187847, %bb.km ], [ %.not187965, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.not187965, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ]
+  %.sroa.0.1.i772 = phi ptr [ %.sroa.0.1.i782, %bb.km ], [ %.sroa.0.1.i927, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.sroa.0.1.i927, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ]
   %.pn225 = phi { ptr, i32 } [ %i.aae, %bb.km ], [ %.pn222.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.pn222.pn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ] ; 2 uses
   %.sroa.091.11 = phi i8 [ %.sroa.086.1, %bb.km ], [ %.sroa.091.33, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.sroa.091.33, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ] ; 2 uses
   %.sroa.088.2 = phi i8 [ %.sroa.088.3, %bb.km ], [ %.sroa.088.12, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.sroa.088.12, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ] ; 2 uses
   %.sroa.086.0 = phi i8 [ %.sroa.086.1, %bb.km ], [ %.sroa.086.20, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i650 ], [ %.sroa.086.20, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit720 ]
   %i.aad = trunc nuw i8 %.sroa.086.0 to i1
-  %7 = icmp ne ptr %.sroa.0.1.i772, null
-  %or.cond1213.not = and i1 %7, %i.aad
-  br i1 %or.cond1213.not, label %.thread973.thread, label %.body502
+  %.not1055 = xor i1 %i.aad, true
+  %brmerge1056 = or i1 %.not187846, %.not1055
+  br i1 %brmerge1056, label %.body502, label %.thread973.thread
 
 bb.km:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i678, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i647, %bb.mp, %bb.lh, %bb.kl, %bb.kk
+  %.not187847 = phi i1 [ %.not187965, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i678 ], [ %.not187965, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i647 ], [ false, %bb.mp ], [ false, %bb.lh ], [ false, %bb.kk ], [ true, %bb.kl ]
   %.sroa.0.1.i782 = phi ptr [ %.sroa.0.1.i927, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i678 ], [ %.sroa.0.1.i927, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i647 ], [ %.sroa.0.1.i971, %bb.mp ], [ %.sroa.0.1.i971, %bb.lh ], [ %.sroa.0.1.i971, %bb.kk ], [ null, %bb.kl ]
   %.sroa.088.3 = phi i8 [ 0, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i678 ], [ %.sroa.088.11, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i647 ], [ 1, %bb.mp ], [ 1, %bb.lh ], [ 1, %bb.kk ], [ 1, %bb.kl ]
   %.sroa.086.1 = phi i8 [ 0, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i678 ], [ %.sroa.086.19, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i647 ], [ 1, %bb.mp ], [ 1, %bb.lh ], [ 1, %bb.kk ], [ 1, %bb.kl ] ; 2 uses
@@ -1082,8 +1084,8 @@ bb.kn:                                            ; preds = %bb.kl
   br label %bb.ko
 
 bb.ko:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535, %bb.kn
-  %.not187965 = phi i1 [ false, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ true, %bb.kn ] ; 2 uses
-  %.sroa.0.1.i927 = phi ptr [ %.sroa.0.1.i971, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ null, %bb.kn ] ; 10 uses
+  %.not187965 = phi i1 [ false, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ true, %bb.kn ] ; 7 uses
+  %.sroa.0.1.i927 = phi ptr [ %.sroa.0.1.i971, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ null, %bb.kn ] ; 9 uses
   %.sroa.3.0 = phi ptr [ %i.aaz, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ %i.aag, %bb.kn ]
   %.sroa.030.0 = phi i64 [ %i.aay, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ %i.aaf, %bb.kn ]
   %.sroa.027.0 = phi ptr [ %.sroa.027.1, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit535 ], [ null, %bb.kn ] ; 7 uses
@@ -1486,11 +1488,11 @@ bb.vl:                                            ; preds = %bb.nn
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit649: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11WhereClauseEECsiU5vK8fN4ZC_11ide_assists.exit553, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i647
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ci)
   %i.auz = trunc nuw i8 %.sroa.086.19 to i1
-  %8 = icmp ne ptr %.sroa.0.1.i927, null
-  %or.cond.not = and i1 %8, %i.auz
-  br i1 %or.cond.not, label %bb.vm, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes16GenericParamListEECsiU5vK8fN4ZC_11ide_assists.exit654
+  %.not1054 = xor i1 %i.auz, true
+  %brmerge = or i1 %.not187965, %.not1054
+  br i1 %brmerge, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes16GenericParamListEECsiU5vK8fN4ZC_11ide_assists.exit654, label %bb.vm
 
-_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes16GenericParamListEECsiU5vK8fN4ZC_11ide_assists.exit654: ; preds = %bb.vm, %bb.vn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit649
+_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes16GenericParamListEECsiU5vK8fN4ZC_11ide_assists.exit654: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4TypeECsiU5vK8fN4ZC_11ide_assists.exit649, %bb.vm, %bb.vn
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cj)
   %i.ava = trunc nuw i8 %.sroa.088.11 to i1
   br i1 %i.ava, label %bb.lk, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes16GenericParamListEECsiU5vK8fN4ZC_11ide_assists.exit524
@@ -1893,8 +1895,8 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9genera
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECsiU5vK8fN4ZC_11ide_assists.exit59
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECsiU5vK8fN4ZC_11ide_assists.exit59: ; preds = %bb.p, %bb.n, %.thread, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11ClosureExprECsiU5vK8fN4ZC_11ide_assists.exit49, %bb.aw, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i57
-  %.not131953 = phi i1 [ false, %bb.aw ], [ true, %.thread ], [ false, %bb.p ], [ false, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i57 ], [ false, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11ClosureExprECsiU5vK8fN4ZC_11ide_assists.exit49 ], [ true, %bb.n ]
-  %i.dh = phi i64 [ %i.ae, %bb.aw ], [ -1, %.thread ], [ %i.ae, %bb.p ], [ %i.ae, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i57 ], [ %i.ae, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11ClosureExprECsiU5vK8fN4ZC_11ide_assists.exit49 ], [ -1, %bb.n ] ; 2 uses
+  %.not131953 = phi i1 [ false, %bb.aw ], [ true, %.thread ], [ false, %bb.p ], [ false, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i57 ], [ false, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11ClosureExprECsiU5vK8fN4ZC_11ide_assists.exit49 ], [ true, %bb.n ] ; 2 uses
+  %i.dh = phi i64 [ %i.ae, %bb.aw ], [ -1, %.thread ], [ %i.ae, %bb.p ], [ %i.ae, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i57 ], [ %i.ae, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11ClosureExprECsiU5vK8fN4ZC_11ide_assists.exit49 ], [ -1, %bb.n ]
   %i.di = phi ptr [ %i.af, %bb.aw ], [ undef, %.thread ], [ %i.af, %bb.p ], [ %i.af, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECsiU5vK8fN4ZC_11ide_assists.exit.sink.split.i57 ], [ %i.af, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes11ClosureExprECsiU5vK8fN4ZC_11ide_assists.exit49 ], [ %i.af, %bb.n ] ; 5 uses
   %i.dj = invoke noundef nonnull ptr @_RNvMNtNtNtCsjJXvCMGntp8_6syntax3ast14syntax_factory12constructorsNtB4_13SyntaxFactory4name(ptr noundef nonnull align 8 %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2)
           to label %bb.ax unwind label %bb.bl
@@ -2021,8 +2023,7 @@ bb.bk:                                            ; preds = %.body62
 bb.bl:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECsiU5vK8fN4ZC_11ide_assists.exit59, %bb.ax
   %lpad.thr_comm.split-lp = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %4 = icmp eq i64 %i.dh, -1
-  br i1 %4, label %common.resume, label %.thread59
+  br i1 %.not131953, label %common.resume, label %.thread59
 
 .thread59:                                        ; preds = %.body, %bb.r, %.thread69, %bb.bl
   %.pn24.ph64 = phi { ptr, i32 } [ %lpad.thr_comm, %.thread69 ], [ %lpad.thr_comm.split-lp, %bb.bl ], [ %.pn, %.body ], [ %.pn, %bb.r ] ; 2 uses

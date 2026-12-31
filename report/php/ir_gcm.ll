@@ -204,7 +204,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph750, %ir_is_good_bb_order.exit.thread
-  %.0564748 = phi i1 [ false, %.lr.ph750 ], [ %1, %ir_is_good_bb_order.exit.thread ] ; 3 uses
+  %.0564748 = phi i1 [ false, %.lr.ph750 ], [ %1, %ir_is_good_bb_order.exit.thread ]
   %.0569745 = phi ptr [ %i.t, %.lr.ph750 ], [ %i.bt, %ir_is_good_bb_order.exit.thread ] ; 5 uses
   %.0571742 = phi i32 [ 2, %.lr.ph750 ], [ %i.bs, %ir_is_good_bb_order.exit.thread ] ; 5 uses
   %.0573741 = phi i32 [ %i.n, %.lr.ph750 ], [ %i.aa, %ir_is_good_bb_order.exit.thread ] ; 2 uses
@@ -229,7 +229,7 @@ bb.b:                                             ; preds = %.lr.ph750, %ir_is_g
   %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 4 ; 2 uses
   switch i16 %i.ak, label %.lr.ph739 [
     i16 1, label %ir_is_good_bb_order.exit
-    i16 0, label %ir_is_good_bb_order.exit.thread
+    i16 0, label %ir_is_good_bb_order.exit.thread709
   ]
 
 .lr.ph739:                                        ; preds = %bb.b
@@ -288,7 +288,7 @@ bb.i:                                             ; preds = %bb.h
   %i.bk = getelementptr inbounds nuw i8, ptr %.030.i738, i64 4
   %i.bl = add nsw i32 %.031.i737, -1              ; 2 uses
   %.not.i = icmp eq i32 %i.bl, 0
-  br i1 %.not.i, label %ir_is_good_bb_order.exit.thread, label %bb.c, !llvm.loop !113
+  br i1 %.not.i, label %ir_is_good_bb_order.exit.thread709, label %bb.c, !llvm.loop !113
 
 ir_is_good_bb_order.exit:                         ; preds = %bb.b
   %i.bm = load ptr, ptr %i.v, align 8, !tbaa !31
@@ -298,12 +298,13 @@ ir_is_good_bb_order.exit:                         ; preds = %bb.b
   %i.bq = load i32, ptr %i.bp, align 4, !tbaa !38
   %i.br = icmp ult i32 %i.bq, %.0571742
   %cond.fr = freeze i1 %i.br
-  %not.cond.fr = xor i1 %cond.fr, true
-  %spec.select = select i1 %not.cond.fr, i1 true, i1 %.0564748
+  br i1 %cond.fr, label %ir_is_good_bb_order.exit.thread709, label %ir_is_good_bb_order.exit.thread
+
+ir_is_good_bb_order.exit.thread709:               ; preds = %.critedge.i, %bb.b, %ir_is_good_bb_order.exit
   br label %ir_is_good_bb_order.exit.thread
 
-ir_is_good_bb_order.exit.thread:                  ; preds = %bb.i, %bb.h, %.critedge.i, %bb.b, %ir_is_good_bb_order.exit
-  %1 = phi i1 [ %.0564748, %bb.b ], [ %spec.select, %ir_is_good_bb_order.exit ], [ true, %bb.i ], [ %.0564748, %.critedge.i ], [ true, %bb.h ] ; 2 uses
+ir_is_good_bb_order.exit.thread:                  ; preds = %bb.i, %bb.h, %ir_is_good_bb_order.exit, %ir_is_good_bb_order.exit.thread709
+  %1 = phi i1 [ %.0564748, %ir_is_good_bb_order.exit.thread709 ], [ true, %ir_is_good_bb_order.exit ], [ true, %bb.h ], [ true, %bb.i ] ; 2 uses
   %i.bs = add nuw i32 %.0571742, 1                ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.0569745, i64 52
   %exitcond = icmp eq i32 %i.bs, %umax

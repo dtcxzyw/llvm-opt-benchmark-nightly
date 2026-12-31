@@ -202,7 +202,7 @@ rht_lock.exit:                                    ; preds = %bb.n, %bb.l
   %i.ci = select i1 %.not.i.i, i64 %i.ch, i64 %i.cf ; 2 uses
   %i.cj = inttoptr i64 %i.ci to ptr               ; 7 uses
   %i.ck = trunc i64 %i.ci to i1
-  br i1 %i.ck, label %rhashtable_lookup_one.exit.thread, label %.lr.ph
+  br i1 %i.ck, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %rht_lock.exit
   br i1 %.not67, label %.lr.ph.split.us, label %.lr.ph.split
@@ -337,17 +337,19 @@ bb.u:                                             ; preds = %bb.q, %bb.p
 ._crit_edge:                                      ; preds = %bb.u, %.lr.ph24, %.lr.ph.split.us
   %.045.lcssa = phi i32 [ %i.cl, %.lr.ph.split.us ], [ %i.da, %.lr.ph24 ], [ %i.df, %bb.u ]
   %i.dy = icmp slt i32 %.045.lcssa, 1
-  br i1 %i.dy, label %bb.v, label %rhashtable_lookup_one.exit.thread
+  br i1 %i.dy, label %bb.v, label %._crit_edge.thread
 
 bb.v:                                             ; preds = %._crit_edge
   %i.dz = load i8, ptr %i.l, align 2, !range !31, !noundef !32
   %i.ea = trunc nuw i8 %i.dz to i1
-  %spec.select = select i1 %i.ea, ptr inttoptr (i64 -2 to ptr), ptr inttoptr (i64 -11 to ptr)
+  br i1 %i.ea, label %._crit_edge.thread, label %rhashtable_lookup_one.exit.thread
+
+._crit_edge.thread:                               ; preds = %rht_lock.exit, %bb.v, %._crit_edge
   br label %rhashtable_lookup_one.exit.thread
 
-rhashtable_lookup_one.exit.thread:                ; preds = %bb.v, %._crit_edge, %rht_lock.exit, %bb.t, %bb.s
-  %.not.i70104 = phi i1 [ false, %bb.v ], [ true, %bb.s ], [ true, %bb.t ], [ false, %rht_lock.exit ], [ false, %._crit_edge ]
-  %.269.ph = phi ptr [ %spec.select, %bb.v ], [ null, %bb.s ], [ null, %bb.t ], [ inttoptr (i64 -2 to ptr), %rht_lock.exit ], [ inttoptr (i64 -2 to ptr), %._crit_edge ]
+rhashtable_lookup_one.exit.thread:                ; preds = %bb.t, %bb.s, %._crit_edge.thread, %bb.v
+  %.not.i70104 = phi i1 [ false, %bb.v ], [ true, %bb.s ], [ false, %._crit_edge.thread ], [ true, %bb.t ]
+  %.269.ph = phi ptr [ inttoptr (i64 -11 to ptr), %bb.v ], [ null, %bb.s ], [ inttoptr (i64 -2 to ptr), %._crit_edge.thread ], [ null, %bb.t ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #16
   br label %bb.w
 
